@@ -523,7 +523,7 @@ BSShaderAccumulator* BSShaderAccumulator::Construct(unsigned int maxPasses /* sr
     this->silhouetteColor = {0.0f, 0.0f, 0.0f, 0.0f};
     this->shadowLight = nullptr;
     this->eyePosition = {0.0f, 0.0f, 0.0f};
-    this->unk178[0] = 0;
+    this->useShadowMask[0] = 0;
 
     AllocTagScope tag(0x20);
     this->unkB8 = 1;
@@ -543,16 +543,16 @@ BSShaderAccumulator* BSShaderAccumulator::Construct(unsigned int maxPasses /* sr
     }
 
     this->drawDecals = true;
-    this->unk12D = false;
+    this->drawBlendedDecals = false;
     this->silhouetteColor = {0.3f, 0.3f, 0.3f, 1.0f};
     this->worldGeometry = false;
     this->firstPerson = false;
-    this->unk160 = 0;
-    this->unk164 = 0;
+    this->shadowLightNumber = 0;
+    this->shadowLightMaskBit = 0;
     this->unk168 = 0;
     this->eyePosition = {NiPoint3_ZERO, g_HighProcessData_ctor_float, g_HighProcessData_ctor_float_2};
     this->unk12A = false;
-    this->unk12E = false;
+    this->isDirectionalShadowMap = false;
     return this;
 }
 
@@ -607,8 +607,8 @@ char BSShaderAccumulator::ProcessGeometry(BSGeometry* geometry /* src: GUESS (hi
         return 1;
     }
     char dispatchResult = ((char (*)(int*, char*, char*, char*))g_BSShaderManager_Initialize_data_2[(int)accumulator->renderMode])((int*)accumulator, (char*)geometry, (char*)shader, passData);  // src: GUESS (low)
-    int updateMode = accumulator->unk160;  // src: GUESS (medium)
-    int updateFlags = accumulator->unk164;  // src: GUESS (medium)
+    int updateMode = accumulator->shadowLightNumber;  // src: GUESS (medium)
+    int updateFlags = accumulator->shadowLightMaskBit;  // src: GUESS (medium)
     if (updateMode) {
         // Re-read geometry->shaderProperty: the dispatch above may have changed it.
         BSShaderLightData* flagTarget = (BSShaderLightData*)geometry->shaderProperty->lightData;  // src: GUESS (medium)
@@ -636,7 +636,7 @@ bool BSShaderAccumulator::RegisterObject(BSGeometry* geometry /* src: GUESS (hig
     SKD_FN(14151e4e0);
     uint64_t flags = shaderProperty->flags;
     if (((flags & 0x4000000ULL) > 0 || (flags & 0x8000000ULL) > 0) && !*(uint8_t*)&this->drawDecals) {
-        if (!*(uint8_t*)&this->unk12D)
+        if (!*(uint8_t*)&this->drawBlendedDecals)
             return true;
         if ((flags & 0x100000000ULL) <= 0)
             return true;
@@ -838,7 +838,7 @@ char BSShaderAccumulator::ProcessShaderPasses(BSGeometry* geometry /* src: GUESS
     NiAlphaProperty* alphaProp;  // src: GUESS (low)
     Struct_14151ec10_renderPasses* renderPasses;  // src: GUESS (medium)
     Struct_14151ec10_node* node;  // src: GUESS (medium)
-    if (((propFlags & 0x4000000ULL) <= 0 && (propFlags & 0x8000000ULL) <= 0) || *((char*)&this->drawDecals) || (*((char*)&this->unk12D) && (propFlags & 0x100000000ULL) > 0 && (propFlags & 0x40000ULL) > 0 && (alphaProp = geometry->alphaProperty) != 0 && (*(unsigned char*)&alphaProp->alphaFlags & 1) != 0)) {
+    if (((propFlags & 0x4000000ULL) <= 0 && (propFlags & 0x8000000ULL) <= 0) || *((char*)&this->drawDecals) || (*((char*)&this->drawBlendedDecals) && (propFlags & 0x100000000ULL) > 0 && (propFlags & 0x40000ULL) > 0 && (alphaProp = geometry->alphaProperty) != 0 && (*(unsigned char*)&alphaProp->alphaFlags & 1) != 0)) {
         renderPasses = (Struct_14151ec10_renderPasses*)shaderProp->GetRenderPasses_ShadowMapOrMask(geometry, this->renderMode, this);
         shaderProp->lastAccumulatedFrameCount = g_BSGraphics_Renderer_End_count;
         if (renderPasses) {

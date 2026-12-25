@@ -606,7 +606,7 @@ long long AttackBlockHandler::CastSpell(MagicCaster* caster /* src: GUESS (high)
     Actor* outRef = 0;  // src: GUESS (medium)
     // only resolve the extra reference when the flag bit is set and the caster is not valid
     if ((((PlayerCharacter*)g_pPlayer)->playerFlags.dragonRideTargetLocked & 4) && !casterValid) {
-        unsigned handle = g_pPlayer->unk9CC;  // src: GUESS (high)
+        unsigned handle = g_pPlayer->lockedTargetHandle;  // src: GUESS (high)
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &outRef);
         refObj = outRef;
     }

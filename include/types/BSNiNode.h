@@ -146,7 +146,7 @@ static_assert(offsetof(BSNiNode, flags) == 0xF4, "BSNiNode layout");
 static_assert(offsetof(BSNiNode, userData) == 0xF8, "BSNiNode layout");
 static_assert(offsetof(BSNiNode, fadeAmount) == 0x100, "BSNiNode layout");
 static_assert(offsetof(BSNiNode, lastUpdatedFrameCounter) == 0x104, "BSNiNode layout");
-static_assert(offsetof(BSNiNode, unk108) == 0x108, "BSNiNode layout");
+static_assert(offsetof(BSNiNode, lodMode) == 0x108, "BSNiNode layout");
 static_assert(offsetof(BSNiNode, flags02) == 0x109, "BSNiNode layout");
 static_assert(offsetof(BSNiNode, unk10A) == 0x10A, "BSNiNode layout");
 static_assert(offsetof(BSNiNode, pad10C) == 0x10C, "BSNiNode layout");

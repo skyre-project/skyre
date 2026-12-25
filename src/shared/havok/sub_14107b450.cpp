@@ -72,8 +72,8 @@ extern "C" void sub_14107b450(char* ctx /* src: GUESS (low) */, bhkRigidBody* ri
         outBodies->data[bodyCount] = refObj;
         ++outBodies->count;
         // gather children whose type chain matches DAT_143337a70
-        for (unsigned i = 0; i < rigidBody->unk28.size; i++) {  // src: GUESS (medium)
-            char* child = ((char**)*(char**)&rigidBody->unk28.data)[i];  // src: GUESS (medium)
+        for (unsigned i = 0; i < rigidBody->constraints.size; i++) {  // src: GUESS (medium)
+            char* child = ((char**)*(char**)&rigidBody->constraints.data)[i];  // src: GUESS (medium)
             if (child) {
                 Struct_14107b450_typeInfo* typeInfo = (Struct_14107b450_typeInfo*)((NiObject*)child)->GetRTTI();  // src: GUESS (low)
                 char matched;  // src: GUESS (low)

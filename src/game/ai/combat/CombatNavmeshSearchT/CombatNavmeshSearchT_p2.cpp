@@ -668,7 +668,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFindTargetL
                 float dy1 = cy - pBounds[5];
                 float dz1 = cz - pBounds[6];
                 if (rad1 >= maxFloat || (dx1 * dx1 + dy1 * dy1 + dz1 * dz1) <= (rad1 * rad1)) {
-                    CombatNavmeshSearchFilter* filterArr = (CombatNavmeshSearchFilter*)*(char**)&this->unk1D8;
+                    CombatNavmeshSearchFilter* filterArr = (CombatNavmeshSearchFilter*)*(char**)&this->blockedEdges;
                     bool foundInFilter = false;
                     if (filterArr) {
                         uint32_t foundIdx = 0xFFFFFFFF;
@@ -792,7 +792,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFindTargetL
                                     }
                                     NavSearchNodePage* nextPtr = (NavSearchNodePage*)node->unk58;
                                     if (nextPtr) {
-                                        nextPtr->unk50 = (uint64_t)node->unk50;
+                                        nextPtr->prevLink = (uint64_t)node->unk50;
                                     }
                                     node->unk50 = 0;
                                     node->unk58 = 0;
@@ -933,7 +933,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyStandard(ch
                 float dy1 = cy - pBounds[5];
                 float dz1 = cz - pBounds[6];
                 if (rad1 >= maxFloat || (dx1 * dx1 + dy1 * dy1 + dz1 * dz1) <= (rad1 * rad1)) {
-                    CombatNavmeshSearchFilter* filterArr = (CombatNavmeshSearchFilter*)*(char**)&this->unk1D8;
+                    CombatNavmeshSearchFilter* filterArr = (CombatNavmeshSearchFilter*)*(char**)&this->blockedEdges;
                     bool foundInFilter = false;
                     if (filterArr) {
                         uint32_t foundIdx = 0xFFFFFFFF;
@@ -1057,7 +1057,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyStandard(ch
                                     }
                                     NavSearchNodePage* nextPtr = (NavSearchNodePage*)node->unk58;
                                     if (nextPtr) {
-                                        nextPtr->unk50 = (uint64_t)node->unk50;
+                                        nextPtr->prevLink = (uint64_t)node->unk50;
                                     }
                                     node->unk50 = 0;
                                     node->unk58 = 0;
@@ -1199,7 +1199,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlankDistan
                 float dy0 = cy - params[5];
                 float dz0 = cz - params[6];
                 if (maxR >= fltMax || (dx0 * dx0 + dy0 * dy0 + dz0 * dz0) <= (maxR * maxR)) {
-                    CombatNavmeshSearchFilter* blockedList = (CombatNavmeshSearchFilter*)*(char**)&this->unk1D8;
+                    CombatNavmeshSearchFilter* blockedList = (CombatNavmeshSearchFilter*)*(char**)&this->blockedEdges;
                     bool isBlocked = false;
                     if (blockedList) {
                         uint32_t idx = 0xFFFFFFFF;
@@ -1312,7 +1312,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyFlankDistan
                                 *prevPtr = (uint64_t)node->unk58;
                             NavSearchNodePage* nextPtr = (NavSearchNodePage*)node->unk58;
                             if (nextPtr)
-                                nextPtr->unk50 = (uint64_t)node->unk50;
+                                nextPtr->prevLink = (uint64_t)node->unk50;
                             node->unk50 = 0;
                             node->unk58 = 0;
                             node->unk00 = totalCost;
@@ -1435,7 +1435,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyLocation(ch
                 float dy1 = cy - pBounds[5];
                 float dz1 = cz - pBounds[6];
                 if (rad1 >= maxFloat || (dx1 * dx1 + dy1 * dy1 + dz1 * dz1) <= (rad1 * rad1)) {
-                    CombatNavmeshSearchFilter* filterArr = (CombatNavmeshSearchFilter*)*(char**)&this->unk1D8;
+                    CombatNavmeshSearchFilter* filterArr = (CombatNavmeshSearchFilter*)*(char**)&this->blockedEdges;
                     bool foundInFilter = false;
                     if (filterArr) {
                         uint32_t foundIdx = 0xFFFFFFFF;
@@ -1559,7 +1559,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyLocation(ch
                                     }
                                     NavSearchNodePage* nextPtr = (NavSearchNodePage*)node->unk58;
                                     if (nextPtr) {
-                                        nextPtr->unk50 = (uint64_t)node->unk50;
+                                        nextPtr->prevLink = (uint64_t)node->unk50;
                                     }
                                     node->unk50 = 0;
                                     node->unk58 = 0;

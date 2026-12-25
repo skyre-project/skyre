@@ -63,8 +63,8 @@ struct BGSArtObjectCloneTask : public BSQueuedResourceCollection {
 
 static_assert(sizeof(BGSArtObjectCloneTask) == 0x90, "BGSArtObjectCloneTask layout");
 static_assert(offsetof(BGSArtObjectCloneTask, refCount) == 0x08, "BGSArtObjectCloneTask layout");
-static_assert(offsetof(BGSArtObjectCloneTask, unk0C) == 0x0C, "BGSArtObjectCloneTask layout");
-static_assert(offsetof(BGSArtObjectCloneTask, unk10) == 0x10, "BGSArtObjectCloneTask layout");
+static_assert(offsetof(BGSArtObjectCloneTask, taskState) == 0x0C, "BGSArtObjectCloneTask layout");
+static_assert(offsetof(BGSArtObjectCloneTask, taskKey) == 0x10, "BGSArtObjectCloneTask layout");
 static_assert(offsetof(BGSArtObjectCloneTask, context) == 0x18, "BGSArtObjectCloneTask layout");
 static_assert(offsetof(BGSArtObjectCloneTask, parent) == 0x20, "BGSArtObjectCloneTask layout");
 static_assert(offsetof(BGSArtObjectCloneTask, children) == 0x28, "BGSArtObjectCloneTask layout");
@@ -74,8 +74,8 @@ static_assert(offsetof(BGSArtObjectCloneTask, state) == 0x40, "BGSArtObjectClone
 static_assert(offsetof(BGSArtObjectCloneTask, next) == 0x48, "BGSArtObjectCloneTask layout");
 static_assert(offsetof(BGSArtObjectCloneTask, busyCount) == 0x50, "BGSArtObjectCloneTask layout");
 static_assert(offsetof(BGSArtObjectCloneTask, unk54) == 0x54, "BGSArtObjectCloneTask layout");
-static_assert(offsetof(BGSArtObjectCloneTask, unk58) == 0x58, "BGSArtObjectCloneTask layout");
-static_assert(offsetof(BGSArtObjectCloneTask, unk60) == 0x60, "BGSArtObjectCloneTask layout");
+static_assert(offsetof(BGSArtObjectCloneTask, entryCapacity) == 0x58, "BGSArtObjectCloneTask layout");
+static_assert(offsetof(BGSArtObjectCloneTask, entryData) == 0x60, "BGSArtObjectCloneTask layout");
 static_assert(offsetof(BGSArtObjectCloneTask, unk70) == 0x70, "BGSArtObjectCloneTask layout");
 static_assert(offsetof(BGSArtObjectCloneTask, artObject) == 0x78, "BGSArtObjectCloneTask layout");
 static_assert(offsetof(BGSArtObjectCloneTask, unk80) == 0x80, "BGSArtObjectCloneTask layout");

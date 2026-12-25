@@ -53,9 +53,9 @@ extern "C" int sub_140a74fc0(basic_filebuf* self /* src: GUESS (medium) */, unsi
     }
     if (!self->unk80)
         return -1;
-    if (sub_10000000000000125(self) == (char*)&sb->unk70)
-        sub_1000000000000012a(self, (char*)self->unk88, (char*)self->unk88, (char*)self->myfile);
-    Opaque_140a74f70_facet* cvt = (Opaque_140a74f70_facet*)self->unk68;  // src: GUESS (medium) (codecvt facet pointer)
+    if (sub_10000000000000125(self) == (char*)&sb->pushbackChar)
+        sub_1000000000000012a(self, (char*)self->savedGetBegin, (char*)self->savedGetBegin, (char*)self->savedGetEnd);
+    Opaque_140a74f70_facet* cvt = (Opaque_140a74f70_facet*)self->codecvtFacet;  // src: GUESS (medium) (codecvt facet pointer)
     if (!cvt) {
         int rc = sub_100000000000001d6((char)c, self->unk80);  // src: GUESS (medium) (fputc result)
         if (rc != -1)
@@ -63,13 +63,13 @@ extern "C" int sub_140a74fc0(basic_filebuf* self /* src: GUESS (medium) */, unsi
         return -1;
     }
     ch_byte = c;
-    status = sub_10000000000000150(cvt, &sb->unk74, &ch_byte, from_end, &from_next, out_buf, out_end, &out_next);
+    status = sub_10000000000000150(cvt, &sb->conversionState, &ch_byte, from_end, &from_next, out_buf, out_end, &out_next);
     if (status < 0)
         return -1;
     if (status <= 1) {
         size_t written;  // src: GUESS (medium) (bytes converted for fwrite)
         if (out_next == out_buf || (written = out_next - out_buf, written == sub_100000000000001df(out_buf, 1, written, self->unk80))) {
-            sb->unk71 = 1;
+            sb->needsUnshift = 1;
             if (from_next != &ch_byte)
                 return c;
         }

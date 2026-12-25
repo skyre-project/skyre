@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderISDisplayDepth, psConstantNames) == 0x1
 static_assert(offsetof(BSImagespaceShaderISDisplayDepth, samplerNames) == 0x168, "BSImagespaceShaderISDisplayDepth layout");
 static_assert(offsetof(BSImagespaceShaderISDisplayDepth, uavNames) == 0x180, "BSImagespaceShaderISDisplayDepth layout");
 static_assert(offsetof(BSImagespaceShaderISDisplayDepth, computeShader) == 0x198, "BSImagespaceShaderISDisplayDepth layout");
-static_assert(offsetof(BSImagespaceShaderISDisplayDepth, unk1A0) == 0x1A0, "BSImagespaceShaderISDisplayDepth layout");
+static_assert(offsetof(BSImagespaceShaderISDisplayDepth, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISDisplayDepth layout");
 static_assert(offsetof(BSImagespaceShaderISDisplayDepth, isComputeShader) == 0x1A1, "BSImagespaceShaderISDisplayDepth layout");

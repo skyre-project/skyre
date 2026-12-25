@@ -7,6 +7,6 @@
 extern "C" bool sub_140150db0(const MagicItem* a1) {
     const QueuedFile* p = a1->preloadedItem;
     if (p)
-        return (const uint32_t)p->unk0C == 5;
+        return (const uint32_t)p->taskState == 5;
     return false;
 }

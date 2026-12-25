@@ -142,7 +142,7 @@ static_assert(offsetof(BSSkinnedDecalTriShape, flags) == 0xF4, "BSSkinnedDecalTr
 static_assert(offsetof(BSSkinnedDecalTriShape, userData) == 0xF8, "BSSkinnedDecalTriShape layout");
 static_assert(offsetof(BSSkinnedDecalTriShape, fadeAmount) == 0x100, "BSSkinnedDecalTriShape layout");
 static_assert(offsetof(BSSkinnedDecalTriShape, lastUpdatedFrameCounter) == 0x104, "BSSkinnedDecalTriShape layout");
-static_assert(offsetof(BSSkinnedDecalTriShape, unk108) == 0x108, "BSSkinnedDecalTriShape layout");
+static_assert(offsetof(BSSkinnedDecalTriShape, lodMode) == 0x108, "BSSkinnedDecalTriShape layout");
 static_assert(offsetof(BSSkinnedDecalTriShape, flags02) == 0x109, "BSSkinnedDecalTriShape layout");
 static_assert(offsetof(BSSkinnedDecalTriShape, unk10A) == 0x10A, "BSSkinnedDecalTriShape layout");
 static_assert(offsetof(BSSkinnedDecalTriShape, pad10C) == 0x10C, "BSSkinnedDecalTriShape layout");

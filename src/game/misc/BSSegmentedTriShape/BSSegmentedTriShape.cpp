@@ -158,16 +158,16 @@ NiObject* BSSegmentedTriShape::CreateClone(void* cloningProcess__p) {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(oldSegs, false);
     }
-    if (src->unk138) {
-        dst->numSegments = src->unk140;
+    if (src->segments) {
+        dst->numSegments = src->segmentCount;
         dst->flags148 = *(uint8_t*)&src->unk148;
-        dst->segments = new SegmentEntry[src->unk140];
+        dst->segments = new SegmentEntry[src->segmentCount];
         unsigned int i = 0;  // src: GUESS (high)
-        if (src->unk140 > 0) {
+        if (src->segmentCount > 0) {
             do {
-                dst->segments[i] = ((SegmentEntry*)src->unk138)[i];
+                dst->segments[i] = ((SegmentEntry*)src->segments)[i];
                 ++i;
-            } while (i < src->unk140);
+            } while (i < src->segmentCount);
         }
     } else {
         dst->segments = nullptr;
@@ -181,40 +181,40 @@ NiObject* BSSegmentedTriShape::CreateClone(void* cloningProcess__p) {
 char* BSSegmentedTriShape::LoadBinary_140f1da70(NiStream* a2) {
     SKD_FN(140f1da70);
     NiTriShape_LoadBinary((char*)this, (char*)a2);
-    Opaque_140f1da70_oldTable* oldTable = (Opaque_140f1da70_oldTable*)this->unk138;  // src: GUESS (medium) previous record table, freed below
+    Opaque_140f1da70_oldTable* oldTable = (Opaque_140f1da70_oldTable*)this->segments;  // src: GUESS (medium) previous record table, freed below
     if (oldTable) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);
     }
     NiBinaryStream* stream = a2->iStr;  // src: GUESS (medium) stream vtbl object
     int bytesRead = 4;  // src: GUESS (low) in/out byte count for stream read
-    *(int*)&stream->_absoluteCurrentPos += (((FnStream)stream->_readFn))(stream, &this->unk140, 4, &bytesRead, 1);
-    u64 tableBytes = (unsigned long long)this->unk140 * 0x14ull;  // src: GUESS (high) 20 bytes per record
+    *(int*)&stream->_absoluteCurrentPos += (((FnStream)stream->_readFn))(stream, &this->segmentCount, 4, &bytesRead, 1);
+    u64 tableBytes = (unsigned long long)this->segmentCount * 0x14ull;  // src: GUESS (high) 20 bytes per record
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     char* ret = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, tableBytes, 0, false);  // src: GUESS (medium) new table
-    this->unk138 = ret;
-    for (unsigned recordIndex = 0; recordIndex < this->unk140; ++recordIndex) {
+    this->segments = ret;
+    for (unsigned recordIndex = 0; recordIndex < this->segmentCount; ++recordIndex) {
         NiBinaryStream* recStream = a2->iStr;  // src: GUESS (low)
         int readSize = 1;  // src: GUESS (low) in/out byte count for stream read
         *(int*)&recStream->_absoluteCurrentPos += (((FnStream)recStream->_readFn))(recStream, &bytesRead, 1, &readSize, 1);
         size_t recordOffset = (size_t)recordIndex * 20;  // src: GUESS (high) 20-byte records
-        Opaque_140f1da70_rec* rec = (Opaque_140f1da70_rec*)((char*)this->unk138 + recordOffset);  // src: GUESS (medium) current record base
+        Opaque_140f1da70_rec* rec = (Opaque_140f1da70_rec*)((char*)this->segments + recordOffset);  // src: GUESS (medium) current record base
         NiBinaryStream* recStream2 = a2->iStr;  // src: GUESS (low)
         readSize = 4;
         *(int*)&recStream2->_absoluteCurrentPos += (((FnStream)recStream2->_readFn))(recStream2, rec, 4, &readSize, 1);
-        Opaque_140f1da70_rec4* rec4 = (Opaque_140f1da70_rec4*)((char*)this->unk138 + recordOffset + 4);  // src: GUESS (medium) record field at +4
+        Opaque_140f1da70_rec4* rec4 = (Opaque_140f1da70_rec4*)((char*)this->segments + recordOffset + 4);  // src: GUESS (medium) record field at +4
         NiBinaryStream* recStream3 = a2->iStr;  // src: GUESS (low)
         readSize = 4;
         *(int*)&recStream3->_absoluteCurrentPos += (((FnStream)recStream3->_readFn))(recStream3, rec4, 4, &readSize, 1);
-        *(char*)((char*)this->unk138 + recordOffset + 8) = 0;
-        char* table = (char*)this->unk138;  // src: GUESS (medium) record table base
+        *(char*)((char*)this->segments + recordOffset + 8) = 0;
+        char* table = (char*)this->segments;  // src: GUESS (medium) record table base
         unsigned value = *(unsigned*)(table + recordOffset + 4);  // src: GUESS (low) field read from record +4
         if (value) {
             *(unsigned*)(table + recordOffset + 0xC) = value;
             ret = (char*)(size_t)value;
         } else {
             *(unsigned*)(table + recordOffset + 0xC) = 0;
-            ret = (char*)this->unk138;
+            ret = (char*)this->segments;
             *(unsigned*)(ret + recordOffset) = 0;
         }
     }
@@ -230,23 +230,23 @@ void BSSegmentedTriShape::SaveBinary(NiStream* streamCtx /* src: GUESS (medium) 
     NiStream* ctx = streamCtx;  // src: GUESS (medium)
     NiBinaryStream* stream = ctx->oStr;  // src: GUESS (medium)
     int count = 4;  // src: GUESS (medium)
-    int written = (((int (*)(void*, void*, int, void*, int))stream->_writeFn))(stream, &this->unk140, 4, &count, 1);  // src: GUESS (medium)
+    int written = (((int (*)(void*, void*, int, void*, int))stream->_writeFn))(stream, &this->segmentCount, 4, &count, 1);  // src: GUESS (medium)
     *(int*)&stream->_absoluteCurrentPos += written;
     // per-record loop: each record writes a 1-byte flag, then two 4-byte fields from a 0x14-byte stride array
-    for (unsigned recordIndex = 0; recordIndex < this->unk140; recordIndex = recordIndex + 1) {  // src: GUESS (medium)
+    for (unsigned recordIndex = 0; recordIndex < this->segmentCount; recordIndex = recordIndex + 1) {  // src: GUESS (medium)
         NiBinaryStream* sizeStream = ctx->oStr;  // src: GUESS (medium)
         *(unsigned char*)&count = 0;
         int flagSize = 1;  // src: GUESS (medium)
         *(int*)&sizeStream->_absoluteCurrentPos += (((int (*)(void*, void*, int, void*, int))sizeStream->_writeFn))(sizeStream, &count, 1, &flagSize, 1);
         NiBinaryStream* payloadStream = ctx->oStr;  // src: GUESS (medium)
         u64 recordOffset = (u64)recordIndex * 0x14;  // src: GUESS (medium) [retyped recordOffset -> u64: GUESS (confidence: low), read off the code]
-        Opaque_140f1dcb0_recordPtr* recordPtr = (Opaque_140f1dcb0_recordPtr*)((char*)this->unk138 + recordOffset);  // src: GUESS (medium)
+        Opaque_140f1dcb0_recordPtr* recordPtr = (Opaque_140f1dcb0_recordPtr*)((char*)this->segments + recordOffset);  // src: GUESS (medium)
         count = 4;
         int firstWritten = (((int (*)(void*, void*, int, void*, int))payloadStream->_writeFn))(payloadStream, recordPtr, 4, &count, 1);  // src: GUESS (medium)
         count = 4;
         *(int*)&payloadStream->_absoluteCurrentPos += firstWritten;
         NiBinaryStream* tailStream = ctx->oStr;  // src: GUESS (medium)
-        written = (((int (*)(void*, void*, int, void*, int))tailStream->_writeFn))(tailStream, (char*)this->unk138 + recordOffset + 4, 4, &count, 1);
+        written = (((int (*)(void*, void*, int, void*, int))tailStream->_writeFn))(tailStream, (char*)this->segments + recordOffset + 4, 4, &count, 1);
         *(int*)&tailStream->_absoluteCurrentPos += written;
     }
     return;  // src: GUESS (low)
@@ -258,7 +258,7 @@ void BSSegmentedTriShape::Destruct() {
     SKD_FN(140f1e010);
     try {
         (*(void**)this) = BSSegmentedTriShape_vftable;
-        Opaque_140f1da70_oldTable* allocation = (Opaque_140f1da70_oldTable*)this->unk138;  // src: GUESS (medium) field freed below
+        Opaque_140f1da70_oldTable* allocation = (Opaque_140f1da70_oldTable*)this->segments;  // src: GUESS (medium) field freed below
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(allocation, false);
@@ -285,8 +285,8 @@ BSSegmentedTriShape* BSSegmentedTriShape::Construct() {
     this->Construct_140f183f0();
     (*(const BSSegmentedTriShape_vtbl**)this) = (const BSSegmentedTriShape_vtbl*)BSSegmentedTriShape_vftable;
     // unk140/unk144 are two uint32s; zeroed with one 8-byte store
-    *(unsigned long long*)&this->unk140 = 0;
-    this->unk138 = 0;
+    *(unsigned long long*)&this->segmentCount = 0;
+    this->segments = 0;
     // unk148 is int8; the original writes 2 bytes
     this->unk148 = 0;
     return this;
@@ -299,7 +299,7 @@ BSSegmentedTriShape* BSSegmentedTriShape::DeletingDtor(char freeStorage /* src: 
     try {
         (*(void**)this) = BSSegmentedTriShape_vftable;
         // buffer at +0x138 is released below
-        Opaque_140f1da70_oldTable* buffer = (Opaque_140f1da70_oldTable*)this->unk138;  // src: GUESS (low)
+        Opaque_140f1da70_oldTable* buffer = (Opaque_140f1da70_oldTable*)this->segments;  // src: GUESS (low)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
@@ -366,8 +366,8 @@ BSSegmentedTriShape* BSSegmentedTriShape::CreateObject_140f1de00() {
         obj->Construct_140f183f0();
         (*(void**)obj) = BSSegmentedTriShape_vftable;
         // zero unk138 and unk140/unk144 with 8-byte stores
-        *(unsigned long long*)&obj->unk140 = 0;
-        obj->unk138 = nullptr;
+        *(unsigned long long*)&obj->segmentCount = 0;
+        obj->segments = nullptr;
         obj->unk148 = 0;
         return obj;
     }
@@ -392,8 +392,8 @@ BSSegmentedTriShape* BSSegmentedTriShape::Create() {
     if (obj) {
         obj->Construct_140f183f0();
         (*(void**)obj) = BSSegmentedTriShape_vftable;
-        *(unsigned long long*)&obj->unk140 = 0;
-        obj->unk138 = nullptr;
+        *(unsigned long long*)&obj->segmentCount = 0;
+        obj->segments = nullptr;
         obj->unk148 = 0;
         return obj;
     }

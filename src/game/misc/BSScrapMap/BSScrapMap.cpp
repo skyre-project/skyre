@@ -91,9 +91,9 @@ void BSScrapMap::Destruct_1401edcb0() {
     BSScrapMap* self = this;
     *(long long*)self = (long long)vtbl_1417fb440;
     unsigned bucketIndex = 0;  // src: GUESS (medium) loop counter over bucket array
-    if ((int)*(long long*)&self->unk08 != 0) {
+    if ((int)*(long long*)&self->bucketCount != 0) {
         do {
-            long long* node = ((long long**)self->unk10)[(unsigned long long)bucketIndex];  // src: GUESS (medium) head of bucket chain
+            long long* node = ((long long**)self->buckets)[(unsigned long long)bucketIndex];  // src: GUESS (medium) head of bucket chain
             while (node != 0) {
                 long long* nextNode = (long long*)*node;  // src: GUESS (medium) saved before the node is freed
                 try {
@@ -105,15 +105,15 @@ void BSScrapMap::Destruct_1401edcb0() {
                 node = nextNode;
             }
             ++bucketIndex;
-        } while (bucketIndex < self->unk08);
+        } while (bucketIndex < self->bucketCount);
     }
     self->unk18 = 0;
     try {
-        ((ScrapHeap*)self->unk20)->Deallocate((unsigned long long)self->unk10);
+        ((ScrapHeap*)self->unk20)->Deallocate((unsigned long long)self->buckets);
     } catch (...) { throw; }
-    self->unk10 = 0;
+    self->buckets = 0;
     self->unk18 = 0;
-    self->unk08 = 0;
+    self->bucketCount = 0;
     *(long long*)self = (long long)vtbl_1417fb400;
 }
 
@@ -133,9 +133,9 @@ void BSScrapMap::Destruct_1402d0cf0() {
     SKD_FN(1402d0cf0);
     *((void**)this) = vtbl_141824590;  // derived vtable while nodes are torn down
     unsigned bucketIndex = 0;  // src: GUESS (medium)
-    if (this->unk08 != 0) {
+    if (this->bucketCount != 0) {
         do {
-            void** node = ((void***)this->unk10)[bucketIndex];  // src: GUESS (medium)
+            void** node = ((void***)this->buckets)[bucketIndex];  // src: GUESS (medium)
             while (node) {
                 void** nextNode = (void**)*node;  // src: GUESS (medium)
                 // virtual slots 0x20 and 0x30 are called on each node before it is unlinked
@@ -144,13 +144,13 @@ void BSScrapMap::Destruct_1402d0cf0() {
                 node = nextNode;
             }
             ++bucketIndex;
-        } while (bucketIndex < this->unk08);
+        } while (bucketIndex < this->bucketCount);
     }
     this->unk18 = 0;
-    ((ScrapHeap*)this->unk20)->Deallocate((unsigned long long)this->unk10);  // release bucket storage to ScrapHeap
-    this->unk10 = nullptr;
+    ((ScrapHeap*)this->unk20)->Deallocate((unsigned long long)this->buckets);  // release bucket storage to ScrapHeap
+    this->buckets = nullptr;
     this->unk18 = 0;
-    this->unk08 = 0;
+    this->bucketCount = 0;
     *((void**)this) = vtbl_141824550;  // reset to base vtable
 }
 
@@ -173,8 +173,8 @@ void** BSScrapMap::Destruct_140304050() {
     Struct_140304050_next* next;  // src: GUESS (high)
     // Reset the vtable to the map's teardown table before freeing nodes.
     *(void***)this = (void**)BSScrapMap_int_bool_vftable;
-    for (i = 0; i < this->unk08; ++i) {
-        node = ((char**)this->unk10)[(u64)i];
+    for (i = 0; i < this->bucketCount; ++i) {
+        node = ((char**)this->buckets)[(u64)i];
         while (node) {
             next = (Struct_140304050_next*)node;
             node = (char*)next->unk00;
@@ -184,10 +184,10 @@ void** BSScrapMap::Destruct_140304050() {
         }
     }
     this->unk18 = 0;
-    ((ScrapHeap*)this->unk20)->Deallocate((u64)this->unk10);
-    this->unk10 = 0;
+    ((ScrapHeap*)this->unk20)->Deallocate((u64)this->buckets);
+    this->buckets = 0;
     this->unk18 = 0;
-    this->unk08 = 0;
+    this->bucketCount = 0;
     *(void***)this = (void**)BSMapBase_int_bool_vftable;
     return (void**)BSMapBase_int_bool_vftable;
 }
@@ -198,8 +198,8 @@ void** BSScrapMap::Destruct_TESObjectREFR() {
     SKD_FN(140304110);
     *(void**)this = BSScrapMap_TESObjectREFR_Ptr_bool_vftable;
     unsigned bucket = 0;  // src: GUESS (medium) loop index over bucket array
-    for (; bucket < this->unk08; ++bucket) {
-        Struct_140304110_next* next = (Struct_140304110_next*)*ARRAY_ELEMENT(char*, this->unk10, bucket);  // src: GUESS (medium) chain walk cursor
+    for (; bucket < this->bucketCount; ++bucket) {
+        Struct_140304110_next* next = (Struct_140304110_next*)*ARRAY_ELEMENT(char*, this->buckets, bucket);  // src: GUESS (medium) chain walk cursor
         while (next) {
             Struct_140304110_next* node = next;  // src: GUESS (medium) entry being torn down
             next = next->unk00;
@@ -209,10 +209,10 @@ void** BSScrapMap::Destruct_TESObjectREFR() {
         }
     }
     this->unk18 = 0;
-    ((ScrapHeap*)this->unk20)->Deallocate((unsigned long long)this->unk10);
-    this->unk10 = 0;
+    ((ScrapHeap*)this->unk20)->Deallocate((unsigned long long)this->buckets);
+    this->buckets = 0;
     this->unk18 = 0;
-    this->unk08 = 0;
+    this->bucketCount = 0;
     *(void**)this = BSMapBase_TESObjectREFR_Ptr_bool_vftable;
     return (void**)BSMapBase_TESObjectREFR_Ptr_bool_vftable;
 }
@@ -243,8 +243,8 @@ void** BSScrapMap::Destruct_BGSImpactData() {
     SKD_FN(14031f1f0);
     *(void**)this = BSScrapMap_BGSImpactData_Ptr_bool_vftable;
     unsigned int bucketIndex;  // src: GUESS (medium)
-    for (bucketIndex = 0; bucketIndex < this->unk08; ++bucketIndex) {
-        char** node = *ARRAY_ELEMENT(char**, this->unk10, bucketIndex);  // src: GUESS (medium)
+    for (bucketIndex = 0; bucketIndex < this->bucketCount; ++bucketIndex) {
+        char** node = *ARRAY_ELEMENT(char**, this->buckets, bucketIndex);  // src: GUESS (medium)
         while (node) {
             Struct_140304050_next* entry = (Struct_140304050_next*)node;  // src: GUESS (medium)
             node = (char**)entry->unk00;
@@ -254,10 +254,10 @@ void** BSScrapMap::Destruct_BGSImpactData() {
         }
     }
     this->unk18 = 0;
-    ((ScrapHeap*)this->unk20)->Deallocate((u64)this->unk10);
-    this->unk10 = 0;
+    ((ScrapHeap*)this->unk20)->Deallocate((u64)this->buckets);
+    this->buckets = 0;
     this->unk18 = 0;
-    this->unk08 = 0;
+    this->bucketCount = 0;
     *(void**)this = BSMapBase_BGSImpactData_Ptr_bool_vftable;
     return (void**)BSMapBase_BGSImpactData_Ptr_bool_vftable;
 }
@@ -267,8 +267,8 @@ void** BSScrapMap::Destruct_BGSImpactData() {
 void** BSScrapMap::Destruct_BGSTextureSet() {
     SKD_FN(14031f2b0);
     *(void**)this = BSScrapMap_BGSTextureSet_Ptr_bool_vftable;
-    for (unsigned bucketIndex = 0; bucketIndex < this->unk08; ++bucketIndex) {  // src: GUESS (low)
-        Struct_14031f2b0_current* node = (Struct_14031f2b0_current*)*ARRAY_ELEMENT(char*, this->unk10, bucketIndex);  // src: GUESS (medium)
+    for (unsigned bucketIndex = 0; bucketIndex < this->bucketCount; ++bucketIndex) {  // src: GUESS (low)
+        Struct_14031f2b0_current* node = (Struct_14031f2b0_current*)*ARRAY_ELEMENT(char*, this->buckets, bucketIndex);  // src: GUESS (medium)
         while (node) {
             Struct_14031f2b0_current* current = node;  // src: GUESS (medium)
             node = node->unk00;
@@ -278,10 +278,10 @@ void** BSScrapMap::Destruct_BGSTextureSet() {
         }
     }
     this->unk18 = 0;
-    ((ScrapHeap*)this->unk20)->Deallocate((u64)this->unk10);
-    this->unk10 = 0;
+    ((ScrapHeap*)this->unk20)->Deallocate((u64)this->buckets);
+    this->buckets = 0;
     this->unk18 = 0;
-    this->unk08 = 0;
+    this->bucketCount = 0;
     *(void**)this = BSMapBase_BGSTextureSet_Ptr_bool_vftable;
     return (void**)BSMapBase_BGSTextureSet_Ptr_bool_vftable;
 }
@@ -312,8 +312,8 @@ BSScrapMap* BSScrapMap::DeletingDtor_BGSTextureSet(char flags /* src: GUESS (med
 void** BSScrapMap::Destruct_TESGlobal() {
     SKD_FN(14061e7c0);
     *(void**)this = BSScrapMap_TESGlobal_Ptr_bool_vftable;
-    for (unsigned int bucketIdx = 0; bucketIdx < this->unk08; ++bucketIdx) {  // src: GUESS (low)
-        Struct_14061e7c0_entry* node = (Struct_14061e7c0_entry*)((char**)this->unk10)[(unsigned long long)bucketIdx];  // src: GUESS (medium)
+    for (unsigned int bucketIdx = 0; bucketIdx < this->bucketCount; ++bucketIdx) {  // src: GUESS (low)
+        Struct_14061e7c0_entry* node = (Struct_14061e7c0_entry*)((char**)this->buckets)[(unsigned long long)bucketIdx];  // src: GUESS (medium)
         while (node) {
             Struct_14061e7c0_entry* entry = node;  // src: GUESS (medium)
             node = node->unk00;
@@ -324,10 +324,10 @@ void** BSScrapMap::Destruct_TESGlobal() {
     }
     this->unk18 = 0;
     // Frees the bucket array (ScrapHeap::Deallocate).
-    ((ScrapHeap*)this->unk20)->Deallocate((unsigned long long)this->unk10);
-    this->unk10 = 0;
+    ((ScrapHeap*)this->unk20)->Deallocate((unsigned long long)this->buckets);
+    this->buckets = 0;
     this->unk18 = 0;
-    this->unk08 = 0;
+    this->bucketCount = 0;
     *(void**)this = BSMapBase_TESGlobal_Ptr_bool_vftable;
     return (void**)BSMapBase_TESGlobal_Ptr_bool_vftable;
 }
@@ -347,8 +347,8 @@ void** BSScrapMap::Destruct_14086f060() {
     SKD_FN(14086f060);
     *(char**)this = BSScrapMap_int_CombatBehaviorThread_Ptr_vftable;
     unsigned int bucketIndex = 0;  // src: GUESS (high) loop index over bucket count at +0x8
-    for (bucketIndex = 0; bucketIndex < this->unk08; ++bucketIndex) {
-        Struct_14086f060_current* node = (Struct_14086f060_current*)((void**)this->unk10)[bucketIndex];  // src: GUESS (medium) head of bucket chain
+    for (bucketIndex = 0; bucketIndex < this->bucketCount; ++bucketIndex) {
+        Struct_14086f060_current* node = (Struct_14086f060_current*)((void**)this->buckets)[bucketIndex];  // src: GUESS (medium) head of bucket chain
         while (node) {
             Struct_14086f060_current* current = node;  // src: GUESS (medium) node being released this pass
             node = node->unk00;
@@ -359,10 +359,10 @@ void** BSScrapMap::Destruct_14086f060() {
     }
     this->unk18 = 0;
     // free the bucket array
-    ((ScrapHeap*)this->unk20)->Deallocate((uint64_t)this->unk10);
-    this->unk10 = 0;
+    ((ScrapHeap*)this->unk20)->Deallocate((uint64_t)this->buckets);
+    this->buckets = 0;
     this->unk18 = 0;
-    this->unk08 = 0;
+    this->bucketCount = 0;
     *(char**)this = BSMapBase_int_CombatBehaviorThread_Ptr_vftable;
     return (void**)BSMapBase_int_CombatBehaviorThread_Ptr_vftable;
 }

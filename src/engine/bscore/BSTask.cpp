@@ -68,10 +68,10 @@ __int64 BSTask::DecRefHandle() {
     volatile long* refCount = (volatile long*)&this->refCount;  // src: GUESS (medium)
     if (this)
         _InterlockedIncrement(refCount);
-    SynchronizedPriorityQueue* manager = ioManager->unkE0;  // src: GUESS (medium)
-    long long owner = ((long long*)manager->unk08)[(unsigned char)(this->unk10 >> 16)];  // src: GUESS (medium)
+    SynchronizedPriorityQueue* manager = ioManager->postProcessQueue;  // src: GUESS (medium)
+    long long owner = ((long long*)manager->queues)[(unsigned char)(this->unk10 >> 16)];  // src: GUESS (medium)
     long long ownerLock;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor(&ownerLock, (void*)&((SynchronizedQueue*)owner)->unk34);
+    BSAutoLock_BSSpinLock_ctor(&ownerLock, (void*)&((SynchronizedQueue*)owner)->queueLock);
     void* handler = sub_14019cdb0((SynchronizedQueue*)owner);  // src: GUESS (low)
     sub_14019d530(handler, &objectCopy);
     {

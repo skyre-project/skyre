@@ -330,24 +330,24 @@ LoadedAreaBound* LoadedAreaBound::Construct(float extra0 /* src: GUESS (low) */,
     self->_refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     *(void**)self = LoadedAreaBound_vftable;
-    refPtrs = (volatile long**)&self->unk10;
+    refPtrs = (volatile long**)&self->boundaryPhantoms;
     remaining = 6;
-    EHVectorConstructorIterator(&self->unk10, 8, 6, sub_140403010, (void(__cdecl*)(void*))NiPointer_dtor_03190);  // src: GUESS (low)
+    EHVectorConstructorIterator(&self->boundaryPhantoms, 8, 6, sub_140403010, (void(__cdecl*)(void*))NiPointer_dtor_03190);  // src: GUESS (low)
     self->currentCell = 0;
-    *(unsigned long long*)&self->unk54 = 0;
-    self->unk5C = 0;
-    self->unk60 = g_LoadedAreaBound_ctor_data;
-    self->unk70 = 0;
-    self->unk78.x = NiPoint3_ZERO;
-    self->unk78.y = g_HighProcessData_ctor_float;
-    self->unk78.z = g_HighProcessData_ctor_float_2;
-    self->unk84.x = NiPoint3_ZERO;
-    self->unk84.y = g_HighProcessData_ctor_float;
-    self->unk84.z = g_HighProcessData_ctor_float_2;
-    self->unk90 = extra0;
-    self->unk94 = extra1;
-    self->unk98 = extra2;
-    self->unk9C = extra3;
+    *(unsigned long long*)&self->contactBodyCapacity = 0;
+    self->contactBodyLastFreeIndex = 0;
+    self->contactBodySentinel = g_LoadedAreaBound_ctor_data;
+    self->contactBodyEntries = 0;
+    self->boundsMax.x = NiPoint3_ZERO;
+    self->boundsMax.y = g_HighProcessData_ctor_float;
+    self->boundsMax.z = g_HighProcessData_ctor_float_2;
+    self->boundsMin.x = NiPoint3_ZERO;
+    self->boundsMin.y = g_HighProcessData_ctor_float;
+    self->boundsMin.z = g_HighProcessData_ctor_float_2;
+    self->phantomInnerMargin = extra0;
+    self->phantomOuterMargin = extra1;
+    self->exteriorExtraHeight = extra2;
+    self->bounceVelocityScale = extra3;
     do {
         refObj = (NiRefObject*)*refPtrs;
         if (*refPtrs) {
@@ -371,7 +371,7 @@ unsigned LoadedAreaBound::sub_140400e30(TESObjectCELL* refr /* src: GUESS (mediu
     unsigned oldTag = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x34;
     bhkWorld* world = refr->GetbhkWorld();  // src: GUESS (medium)
-    volatile long** faceSlot = (volatile long**)&this->unk10;  // src: GUESS (medium)
+    volatile long** faceSlot = (volatile long**)&this->boundaryPhantoms;  // src: GUESS (medium)
     for (unsigned face = 0; face < 6; ++face, ++faceSlot) {
         PhantomInfo info;
         info.arrData = 0;
@@ -380,9 +380,9 @@ unsigned LoadedAreaBound::sub_140400e30(TESObjectCELL* refr /* src: GUESS (mediu
         info.filter = 0;
         info.v8 = 0;
         info.kind = 2;
-        float e = (*(char*)&refr->cellFlags & 1) ? 0.0f : this->unk98;
-        float px = this->unk90;
-        float py = this->unk94;
+        float e = (*(char*)&refr->cellFlags & 1) ? 0.0f : this->exteriorExtraHeight;
+        float px = this->phantomInnerMargin;
+        float py = this->phantomOuterMargin;
         float mnx = queryBox[0], mny = queryBox[1], mnz = queryBox[2];
         float mxx = queryBox[4], mxy = queryBox[5], mxz = queryBox[6];
         float X0, X1, X2, M0, M1, M2;
@@ -516,7 +516,7 @@ void LoadedAreaBound::Destruct_1404000a0() {
 // sub_140400d80  name: LoadedAreaBound::Clear  // src: LE_MAP (?Clear@LoadedAreaBound@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 long long LoadedAreaBound::Clear() {
     SKD_FN(140400d80);
-    char** slot = (char**)&this->unk10;  // src: GUESS (medium) first of 6 refcounted slots
+    char** slot = (char**)&this->boundaryPhantoms;  // src: GUESS (medium) first of 6 refcounted slots
     long long lastResult;  // src: GUESS (low) holds last call/interlock result
     this->currentCell = 0;
     s64 remaining = 6;  // src: GUESS (medium) slot loop counter
@@ -531,9 +531,9 @@ long long LoadedAreaBound::Clear() {
         ++slot;
         --remaining;
     } while (remaining);
-    Struct_140400d80_record* record = (Struct_140400d80_record*)this->unk70;  // src: GUESS (medium) array of 0x18-byte records
+    Struct_140400d80_record* record = (Struct_140400d80_record*)this->contactBodyEntries;  // src: GUESS (medium) array of 0x18-byte records
     if (record) {
-        int count = this->unk54;  // src: GUESS (medium) number of records
+        int count = this->contactBodyCapacity;  // src: GUESS (medium) number of records
         if (count) {
             do {
                 --count;
@@ -543,13 +543,13 @@ long long LoadedAreaBound::Clear() {
                 }
                 ++record;
             } while (count);
-            count = this->unk54;
+            count = this->contactBodyCapacity;
         }
         this->unk58 = count;
-        this->unk5C = count;
+        this->contactBodyLastFreeIndex = count;
     } else {
-        *(long long*)&this->unk54 = 0;
-        this->unk5C = 0;
+        *(long long*)&this->contactBodyCapacity = 0;
+        this->contactBodyLastFreeIndex = 0;
     }
     return lastResult;  // src: GUESS (low)
 }

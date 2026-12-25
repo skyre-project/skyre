@@ -18,7 +18,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
 extern "C" void sub_141599e90(BSGameDataSystemUtility* self /* src: GUESS (high) */) {
-    Struct_141599e90_holder* holder = (Struct_141599e90_holder*)&self->unk6B8;  // src: GUESS (medium)
+    Struct_141599e90_holder* holder = (Struct_141599e90_holder*)&self->installedDlcIds;  // src: GUESS (medium)
     char* entry = (char*)holder->unk00;  // src: GUESS (medium)
     if (entry) {
         unsigned int count = holder->unk10;  // src: GUESS (medium)

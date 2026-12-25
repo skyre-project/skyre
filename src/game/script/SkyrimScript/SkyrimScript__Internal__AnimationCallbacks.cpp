@@ -345,17 +345,17 @@ bool SkyrimScript__Internal__AnimationCallbacks::ReadCallbacks(long long ctx /* 
                 newRec->_refCount = 0;
                 *(void**)newRec = SkyrimScript_Internal_CallbackList_vftable;
                 *(long long*)&newRec->handlePolicy = payload;
-                newRec->unk18 = groupId;
-                slotCursor = (char*)&newRec->unk20;
+                newRec->formID = groupId;
+                slotCursor = (char*)&newRec->eventName;
                 Opaque_1409aee80_listSrc* listSrc = (Opaque_1409aee80_listSrc*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
-                BSFixedString_ctor_b1040((void**)&newRec->unk20, (void* const*)listSrc);
-                slotCursor = (char*)&newRec->unk28;
-                BSTArrayHeapAllocator_ctor((char*)&newRec->unk28);
-                BSTArrayBase_ctor((char*)&newRec->unk28.size);
-                *(long long*)&newRec->unk40.capacity = 0;
-                newRec->unk40.good = 0;
-                newRec->unk40.sentinel = g_SkyrimScript_Internal_AnimationCallbacks_Load_data;
-                newRec->unk40.entries = 0;
+                BSFixedString_ctor_b1040((void**)&newRec->eventName, (void* const*)listSrc);
+                slotCursor = (char*)&newRec->pendingLatentReturns;
+                BSTArrayHeapAllocator_ctor((char*)&newRec->pendingLatentReturns);
+                BSTArrayBase_ctor((char*)&newRec->pendingLatentReturns.size);
+                *(long long*)&newRec->registeredHandles.capacity = 0;
+                newRec->registeredHandles.good = 0;
+                newRec->registeredHandles.sentinel = g_SkyrimScript_Internal_AnimationCallbacks_Load_data;
+                newRec->registeredHandles.entries = 0;
             } else {
                 newRec = 0;
             }

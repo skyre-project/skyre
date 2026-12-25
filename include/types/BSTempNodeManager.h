@@ -151,7 +151,7 @@ static_assert(offsetof(BSTempNodeManager, flags) == 0xF4, "BSTempNodeManager lay
 static_assert(offsetof(BSTempNodeManager, userData) == 0xF8, "BSTempNodeManager layout");
 static_assert(offsetof(BSTempNodeManager, fadeAmount) == 0x100, "BSTempNodeManager layout");
 static_assert(offsetof(BSTempNodeManager, lastUpdatedFrameCounter) == 0x104, "BSTempNodeManager layout");
-static_assert(offsetof(BSTempNodeManager, unk108) == 0x108, "BSTempNodeManager layout");
+static_assert(offsetof(BSTempNodeManager, lodMode) == 0x108, "BSTempNodeManager layout");
 static_assert(offsetof(BSTempNodeManager, flags02) == 0x109, "BSTempNodeManager layout");
 static_assert(offsetof(BSTempNodeManager, unk10A) == 0x10A, "BSTempNodeManager layout");
 static_assert(offsetof(BSTempNodeManager, pad10C) == 0x10C, "BSTempNodeManager layout");

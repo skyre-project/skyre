@@ -164,7 +164,7 @@ static_assert(offsetof(NiParticles, flags) == 0xF4, "NiParticles layout");
 static_assert(offsetof(NiParticles, userData) == 0xF8, "NiParticles layout");
 static_assert(offsetof(NiParticles, fadeAmount) == 0x100, "NiParticles layout");
 static_assert(offsetof(NiParticles, lastUpdatedFrameCounter) == 0x104, "NiParticles layout");
-static_assert(offsetof(NiParticles, unk108) == 0x108, "NiParticles layout");
+static_assert(offsetof(NiParticles, lodMode) == 0x108, "NiParticles layout");
 static_assert(offsetof(NiParticles, flags02) == 0x109, "NiParticles layout");
 static_assert(offsetof(NiParticles, unk10A) == 0x10A, "NiParticles layout");
 static_assert(offsetof(NiParticles, pad10C) == 0x10C, "NiParticles layout");

@@ -248,7 +248,7 @@ char BShkbAnimationGraph::SetAnimationForSlot(short slotIndex /* src: GUESS (med
     }
     int bitMask = 1 << bitIdx;  // src: GUESS (medium)
     hkbCharacter* ownerSet = (hkbCharacter*)&this->characterInstance;  // src: GUESS (medium) [retyped ownerSet -> hkbCharacter: GUESS (confidence: medium), read off the code]
-    BShkbUtils_SetBindingTracksFromAnnotations(ownerSet, slotU, ownerId, &projectDB2->unkA0, (bitMask & flagWord) == 0);
+    BShkbUtils_SetBindingTracksFromAnnotations(ownerSet, slotU, ownerId, &projectDB2->boneNameMap, (bitMask & flagWord) == 0);
     if (ownerId) {
         ShkbGraphVariableStore* projectDB3 = (ShkbGraphVariableStore*)this->projectDBData;  // src: GUESS (medium)
         unsigned flagCount2 = projectDB3->unk68;  // src: GUESS (medium)
@@ -279,7 +279,7 @@ char BShkbAnimationGraph::SetAnimationForSlot(short slotIndex /* src: GUESS (med
                     char* refByte = refTable + refIdx;  // src: GUESS (medium)
                     if (*refByte) {
                         --*(unsigned char*)refByte;
-                        if (!*(((char*)this->projectDBData->unk130.data) + refIdx))
+                        if (!*(((char*)this->projectDBData->animationUseCounts.data) + refIdx))
                             ReleaseAnimationOfClip(ownerSet, clipGen);
                     }
                 }

@@ -282,7 +282,7 @@ void BGSDynamicPersistenceManager::RunQueuedTasks() {
     for (i = 0; i < arr.count; ++i) {
         Struct_140205600_slot* slot = (Struct_140205600_slot*)&arr.data[i];  // src: GUESS (medium) element slot
         BSTask* obj = (BSTask*)slot->unk00;  // src: GUESS (medium) element object
-        if (obj->unk0C != 6) {
+        if (obj->taskState != 6) {
             obj->Run();
             obj->Finish();
         }
@@ -294,7 +294,7 @@ void BGSDynamicPersistenceManager::RunQueuedTasks() {
             QueuedPromoteLocationReferencesTask* entry = (QueuedPromoteLocationReferencesTask*)((char**)*(char**)self)[j];  // src: GUESS (medium) array entry [retyped entry -> QueuedPromoteLocationReferencesTask: GUESS (confidence: medium), read off the code]
             if (entry)
                 _InterlockedIncrement((volatile long*)&entry->refCount);
-            if (!entry->unk0C)
+            if (!entry->taskState)
                 pIOManager->AddTask(entry);
             if (_InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) == 1)
                 ((void (*)(void*, unsigned))(*(QueuedPromoteLocationReferencesTask_vtbl**)entry)->__vecDelDtor)(entry, 1);

@@ -76,8 +76,8 @@ void SkyrimScript__Internal__CallbackList::FlushPendingEvents() {
     unsigned* tag = &core1_tlsAllocTag;  // src: GUESS (medium) -- TLS alloc tag slot
     unsigned saved = *tag;  // src: GUESS (medium) -- tag to restore on exit
     *tag = 0x14;
-    for (unsigned i = 0; i < this->unk28.size; ++i) {  // src: GUESS (high) -- loop index over queue count
-        Struct_1409add90_entry* entry = (Struct_1409add90_entry*)((char**)this->unk28.data)[i];  // src: GUESS (medium) -- queued event entry
+    for (unsigned i = 0; i < this->pendingLatentReturns.size; ++i) {  // src: GUESS (high) -- loop index over queue count
+        Struct_1409add90_entry* entry = (Struct_1409add90_entry*)((char**)this->pendingLatentReturns.data)[i];  // src: GUESS (medium) -- queued event entry
         int delay = entry->unk04;  // src: GUESS (medium) -- delay counter
         if (delay) {
             entry->unk04 = --delay;
@@ -91,18 +91,18 @@ void SkyrimScript__Internal__CallbackList::FlushPendingEvents() {
         target->ReturnFromLatent(entry->unk08, &var);
         BSScript_Variable_Cleanup(&var);
     }
-    ReleaseRefCountedArrayEntries_b1540(&this->unk28, 1);
+    ReleaseRefCountedArrayEntries_b1540(&this->pendingLatentReturns, 1);
 
     SkyrimScript__HandlePolicy* sink = this->handlePolicy;  // src: GUESS (medium) -- report sink
-    char* table = (char*)(this->unk40.entries);  // src: GUESS (medium) -- hash table storage
+    char* table = (char*)(this->registeredHandles.entries);  // src: GUESS (medium) -- hash table storage
     Struct_1409add90_slot* slot = 0;  // src: GUESS (medium) -- scan cursor
     char* tableEnd = 0;  // src: GUESS (medium) -- end of table
     char* scanEnd = 0;  // src: GUESS (medium) -- end of scan range
     if (table) {
-        scanEnd = table + 0x18ull * this->unk40.capacity;
+        scanEnd = table + 0x18ull * this->registeredHandles.capacity;
         slot = (Struct_1409add90_slot*)table;
         while ((char*)slot < scanEnd && !slot->unk10) ++slot;
-        tableEnd = table + 0x18ull * this->unk40.capacity;
+        tableEnd = table + 0x18ull * this->registeredHandles.capacity;
     }
     while ((char*)slot != tableEnd) {
         Opaque_1409add90_key* key = (Opaque_1409add90_key*)*(void**)slot;  // src: GUESS (medium) -- slot key
@@ -115,9 +115,9 @@ void SkyrimScript__Internal__CallbackList::FlushPendingEvents() {
     }
 
     unsigned n;  // src: GUESS (medium) -- capacity / count
-    Struct_1409add90_slot* s = (Struct_1409add90_slot*)(this->unk40.entries);  // src: GUESS (medium) -- table walk cursor
+    Struct_1409add90_slot* s = (Struct_1409add90_slot*)(this->registeredHandles.entries);  // src: GUESS (medium) -- table walk cursor
     if (s) {
-        n = this->unk40.capacity;
+        n = this->registeredHandles.capacity;
         if (n) {
             unsigned k = n;  // src: GUESS (high) -- remaining slots
             do {
@@ -133,13 +133,13 @@ void SkyrimScript__Internal__CallbackList::FlushPendingEvents() {
                 }
                 ++s;
             } while (k);
-            n = this->unk40.capacity;
+            n = this->registeredHandles.capacity;
         }
     } else {
-        this->unk40.capacity = 0;
+        this->registeredHandles.capacity = 0;
         n = 0;
     }
-    this->unk40.free = n;  // free counter reset to capacity
-    this->unk40.good = n;  // size counter reset to capacity
+    this->registeredHandles.free = n;  // free counter reset to capacity
+    this->registeredHandles.good = n;  // size counter reset to capacity
     *tag = saved;
 }

@@ -669,25 +669,25 @@ void BGSSynchronizedAnimationManager::LoadGame(BGSLoadGameBuffer* reader /* src:
         BGSLoadGameBuffer_LoadDataEndian(reader, &rec->sceneLocalTimeOffset, 4, 4);
         BGSLoadGameBuffer_LoadDataEndian(reader, &rec->currentNumCharactersInScene, 4, 4);
 
-        void* buf1 = &rec->unk28;  // src: GUESS (low) inline or heap buffer
-        if (rec->unk20 >= 0)
-            buf1 = rec->unk28;
+        void* buf1 = &rec->charactersData;  // src: GUESS (low) inline or heap buffer
+        if (rec->charactersCapacity >= 0)
+            buf1 = rec->charactersData;
         if (buf1) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&rec->unk20);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&rec->charactersCapacity);
             rec->unk60.size = 0;
         }
 
-        void* buf2 = &rec->unk80;  // src: GUESS (low) inline or heap buffer
-        if (rec->unk78 >= 0)
-            buf2 = rec->unk80;
+        void* buf2 = &rec->characterHandles;  // src: GUESS (low) inline or heap buffer
+        if (rec->characterHandlesCapacity >= 0)
+            buf2 = rec->characterHandles;
         if (buf2) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&rec->unk78);
-            rec->unk88 = 0;
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&rec->characterHandlesCapacity);
+            rec->characterHandleCount = 0;
         }
 
         unsigned subCount;  // src: GUESS (medium) sub-entry count for this record
         BGSLoadGameBuffer_LoadDataEndian(reader, &subCount, 4, 4);
-        rec->unk1C = subCount;
+        rec->requiredCharacterCount = subCount;
 
         unsigned j = 0;  // src: GUESS (medium) sub-entry loop index
         if (subCount) {

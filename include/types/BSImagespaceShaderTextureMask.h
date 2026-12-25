@@ -85,5 +85,5 @@ static_assert(offsetof(BSImagespaceShaderTextureMask, psConstantNames) == 0x150,
 static_assert(offsetof(BSImagespaceShaderTextureMask, samplerNames) == 0x168, "BSImagespaceShaderTextureMask layout");
 static_assert(offsetof(BSImagespaceShaderTextureMask, uavNames) == 0x180, "BSImagespaceShaderTextureMask layout");
 static_assert(offsetof(BSImagespaceShaderTextureMask, computeShader) == 0x198, "BSImagespaceShaderTextureMask layout");
-static_assert(offsetof(BSImagespaceShaderTextureMask, unk1A0) == 0x1A0, "BSImagespaceShaderTextureMask layout");
+static_assert(offsetof(BSImagespaceShaderTextureMask, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderTextureMask layout");
 static_assert(offsetof(BSImagespaceShaderTextureMask, isComputeShader) == 0x1A1, "BSImagespaceShaderTextureMask layout");

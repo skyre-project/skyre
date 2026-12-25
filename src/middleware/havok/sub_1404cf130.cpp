@@ -28,10 +28,10 @@ extern "C" void sub_1404cf130(NavMeshObstacleManager* a1, bhkRefObject* a2) {
     }
     char* s = (char*)a2->referencedObject;
     if (s) {
-        sub_140b4ad60(s, a1->unk190);
+        sub_140b4ad60(s, a1->deactivationListener);
         char* s2 = (char*)a2->referencedObject;
         if (s2)
-            hkpEntity_addEntityListener(s2, a1->unk198);
+            hkpEntity_addEntityListener(s2, a1->removalListener);
     }
     if (r) {
         char* p2 = (char*)r->userData;

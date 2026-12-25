@@ -403,7 +403,7 @@ void BGSSaveGameBuffer::SaveDataEndian(const void* src /* src: GUESS (medium) */
     uint32_t oldLen = this->bufferPosition;  // src: GUESS (medium) -- length before append
     uint32_t newLen = oldLen + n;  // src: GUESS (medium) -- length after append
     BGSSaveGameBuffer_ExpandBuffer(this, newLen);
-    if (!((BGSSaveLoadManager*)pSaveLoadManager)->unk120)
+    if (!((BGSSaveLoadManager*)pSaveLoadManager)->isMeasuringSaveSize)
         memcpy((char*)this->buffer + oldLen, src, n);
     if (newLen > this->bufferPosition)
         this->bufferPosition = newLen;
@@ -508,7 +508,7 @@ long long BGSSaveGameBuffer::Save(void* handler__p, int count /* src: GUESS (med
     int flag;  // src: GUESS (low)
     long long data;  // src: GUESS (medium)
     // global flag byte at +0x120 selects the no-buffer path (data = 0)
-    if (((BGSSaveLoadManager*)pSaveLoadManager)->unk120) {
+    if (((BGSSaveLoadManager*)pSaveLoadManager)->isMeasuringSaveSize) {
         if (!count)
             return returnValue;  // src: GUESS (low)
         data = 0;

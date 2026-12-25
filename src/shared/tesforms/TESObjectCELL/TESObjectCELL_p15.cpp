@@ -95,8 +95,8 @@ __forceinline bool IsInterior(const TESObjectCELL* cell) {
 }
 
 // Two arrays of handles in LOADED_CELL_DATA.
-__forceinline void* PathReferences(TESObjectCELL* cell) { return (char*)&cell->loadedData->unk118; }
-__forceinline void* LoadedActors(TESObjectCELL* cell) { return (char*)&cell->loadedData->unk148; }
+__forceinline void* PathReferences(TESObjectCELL* cell) { return (char*)&cell->loadedData->movingRefs; }
+__forceinline void* LoadedActors(TESObjectCELL* cell) { return (char*)&cell->loadedData->skyCellActorRefs; }
 
 __forceinline void AddToTable(TESObjectCELL* cell, TESObjectREFR* reference) {
     {
@@ -165,7 +165,7 @@ __forceinline void Drop3D(Actor* actor) {
         TaskQueueInterface_QueueSet3DNull(TaskQueueInterface_pInstance, actor);
         return;
     }
-    clib::BSSpinLock* lock = &actor->unk90;
+    clib::BSSpinLock* lock = &actor->referenceLock;
     const uint32_t thread = GetCurrentThreadId();
     if (lock->owningThread == thread)
         _InterlockedIncrement(spinlock::Count(lock));

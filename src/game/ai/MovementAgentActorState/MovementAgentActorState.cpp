@@ -226,11 +226,11 @@ MovementAgentActorState* MovementAgentActorState::Construct_1411ca500() {
     if (params) {
         params->_refCount = 0;
         *(void**)params = MovementParameters_vftable;
-        *(int*)&params->unk10 = 0;
-        params->unk14 = 1.0f;
-        params->unk18 = 1.0f;
-        params->unk1C = 1.0f;
-        params->unk20 = 1.0f;
+        *(int*)&params->maxSpeed = 0;
+        params->acceleration = 1.0f;
+        params->deceleration = 1.0f;
+        params->maxRotationSpeed = 1.0f;
+        params->angleAcceleration = 1.0f;
     } else {
         params = 0;
     }
@@ -428,8 +428,8 @@ bool MovementAgentActorState::IsMovementBlocked() {
 long long MovementAgentActorState::SaveGame(PathingStreamSaveGame* target /* src: GUESS (low) */) {
     SKD_FN(1411cade0);
     BSPathingFaceTarget_Write(&this->unk30, target);
-    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(target))->DoWrite_1)(target, this->parameters->unk1C);
-    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(target))->DoWrite_1)(target, this->parameters->unk20);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(target))->DoWrite_1)(target, this->parameters->maxRotationSpeed);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(target))->DoWrite_1)(target, this->parameters->angleAcceleration);
     ((void (*)(void*, unsigned))(*(PathingStreamSaveGame_vtbl**)(target))->DoWrite_4)(target, this->state);
     return ((long long (*)(void*, unsigned))(*(PathingStreamSaveGame_vtbl**)(target))->DoWrite_4)(target, this->priority);
 }

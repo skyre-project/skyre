@@ -530,7 +530,7 @@ __forceinline void MeasureVisibility(const FlareEffect* flare) {
     const unsigned kFirstTechnique = 5;  // one for each of the four frames
     ImageSpaceManager* const manager = ImageSpaceManager_pInstance;
     VisibilityEffect* const visibility = Visibility();
-    BSTriShape* const shape = (BSTriShape*)manager->unk48;
+    BSTriShape* const shape = (BSTriShape*)manager->fullScreenShape;
     ImageSpaceShaderParam* const parameter = ((ImageSpaceShaderParam**)flare->effectParams.data)[0];
     g_Main_Swap_int_2 = kFirstTechnique + (g_BSGraphics_ProcessImageSpaceShaderQueue_int < 3 ? g_BSGraphics_ProcessImageSpaceShaderQueue_int : 3);
     sub_141554f90(visibility->target, sub_141015790());

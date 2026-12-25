@@ -96,7 +96,7 @@ struct TagScope {
 extern "C" long long sub_141178610(void) {
     TagScope tag;  // src: GUESS (medium)
     DebugText* tls_ctx = DebugText_Instance(true);  // src: GUESS (low)
-    Struct_141178610_pending_ptr* pending_ptr = (Struct_141178610_pending_ptr*)&tls_ctx->unk20;  // src: GUESS (low)
+    Struct_141178610_pending_ptr* pending_ptr = (Struct_141178610_pending_ptr*)&tls_ctx->textEntries;  // src: GUESS (low)
     if (pending_ptr->unk00) {
         BSTArrayHeapAllocator_Deallocate(pending_ptr);
         pending_ptr->unk10 = 0;

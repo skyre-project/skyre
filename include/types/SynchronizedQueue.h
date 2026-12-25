@@ -35,9 +35,9 @@ struct SynchronizedQueue : public InterfacedClass {
 
     // flat union member was: const SynchronizedQueue_vtbl* vtbl;           // classhdr: vtable access
 
-    uint64_t unk28;                           // 28  std::uint64_t
+    uint64_t threadLocalSlots;                // 28  std::uint64_t  // src: GUESS (confidence: medium) (holds the TLS index used to get or create the calling thread's queue)
     uint32_t unk30;                           // 30  std::uint32_t
-    uint32_t unk34;                           // 34  std::uint32_t
+    uint32_t queueLock;                       // 34  std::uint32_t  // src: GUESS (confidence: high) (taken as a spin lock around every access to the per thread queue)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD SynchronizedQueue* Construct_14019a310(int cap /* src: GUESS (medium) */, int prio /* src: GUESS (medium) */); // sub_14019a310
@@ -58,6 +58,6 @@ static_assert(offsetof(SynchronizedQueue, unk08) == 0x08, "SynchronizedQueue lay
 static_assert(offsetof(SynchronizedQueue, unk10) == 0x10, "SynchronizedQueue layout");
 static_assert(offsetof(SynchronizedQueue, unk18) == 0x18, "SynchronizedQueue layout");
 static_assert(offsetof(SynchronizedQueue, unk20) == 0x20, "SynchronizedQueue layout");
-static_assert(offsetof(SynchronizedQueue, unk28) == 0x28, "SynchronizedQueue layout");
+static_assert(offsetof(SynchronizedQueue, threadLocalSlots) == 0x28, "SynchronizedQueue layout");
 static_assert(offsetof(SynchronizedQueue, unk30) == 0x30, "SynchronizedQueue layout");
-static_assert(offsetof(SynchronizedQueue, unk34) == 0x34, "SynchronizedQueue layout");
+static_assert(offsetof(SynchronizedQueue, queueLock) == 0x34, "SynchronizedQueue layout");

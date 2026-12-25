@@ -193,7 +193,7 @@ void PlayerCamera::StopFurnitureMode(bool force /* src: GUESS (high) */) {
             return;
         }
         u32 idx = 0xffffffff;  // src: GUESS (medium) index of primary in small array
-        u32 n = this->unkB0;  // src: GUESS (medium) small-array size
+        u32 n = this->tempReturnStateCount;  // src: GUESS (medium) small-array size
         for (u32 i = 0; i < n; ++i) {  // src: GUESS (high) loop index
             if (idx != 0xffffffff) break;
             char** d = (this->tempReturnStates.unk00 < 0) ? (char**)&this->tempReturnStates.unk08 : (char**)this->tempReturnStates.unk08;  // src: GUESS (low) small-array data
@@ -322,10 +322,10 @@ void PlayerCamera::StopAnimatedMode() {
 void PlayerCamera::RefreshCameraState_1408fa270() {
     SKD_FN(1408fa270);
     // unk165 is the dirty flag; a set flag means the camera state must be refreshed
-    if ((char)this->unk165 != 0) {
+    if ((char)this->isStatePopPending != 0) {
         TESCameraState* refreshed = this->PopState();  // src: GUESS (low)
         this->SetState(refreshed);
-        this->unk165 = 0;
+        this->isStatePopPending = 0;
     }
 }
 
@@ -367,21 +367,21 @@ float* PlayerCamera::ApplyCameraShake(float* out /* src: GUESS (high) */, float*
 // sub_1408fa4a0: release old *(self+0x120), lazy-init pool, alloc 16 bytes, store into self+0x120 and return it.
 void* PlayerCamera::InitCameraCaster(int initValue /* src: GUESS (low) */) {
     SKD_FN(1408fa4a0);
-    Struct_1405573c0* oldObj = (Struct_1405573c0*)this->unk120;  // src: GUESS (medium) (same object type as the replacement below)
+    Struct_1405573c0* oldObj = (Struct_1405573c0*)this->cameraCaster;  // src: GUESS (medium) (same object type as the replacement below)
     if (oldObj) {
         NiPointerPair_dtor(oldObj);
         operator_delete_sized(oldObj, 16);
     }
-    this->unk120 = 0;
+    this->cameraCaster = 0;
     // one-time init of the pool before the first allocation
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     Struct_1405573c0* newObj = (Struct_1405573c0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
     if (newObj) {
         newObj = sub_1405573c0(newObj, fCameraCasterSize_Camera, initValue);  // src: GUESS (low)
-        this->unk120 = newObj;
+        this->cameraCaster = newObj;
     } else {
-        this->unk120 = 0;
+        this->cameraCaster = 0;
     }
     return newObj;  // src: GUESS (low)
 }

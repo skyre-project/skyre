@@ -270,16 +270,16 @@ struct LockRelease {
 SynchronizedMap* SynchronizedMap::Construct(unsigned int bucketCount /* src: GUESS (medium) */, unsigned int lockCount /* src: GUESS (low) */, int initValue /* src: GUESS (low) */) {
     SKD_FN(140fc3ce0);
     (*(void**)this) = vtbl_141a68a58;
-    *(uint64_t*)&this->unk34 = 0;
+    *(uint64_t*)&this->lock = 0;
     TagScope scope(4);
-    this->unk30 = 0;
+    this->entryCount = 0;
     this->unk10 = lockCount;
-    this->unk18 = new ZeroPtr[lockCount];
-    this->unk08 = new RawSlot[bucketCount];
+    this->buckets = new ZeroPtr[lockCount];
+    this->hazardPointers = new RawSlot[bucketCount];
     *(int32_t*)&this->unk20 = initValue;
     Struct_140fc3e90* poolObj = (Struct_140fc3e90*)SubObj::operator new(sizeof(SubObj));  // src: GUESS (medium)
     char* poolHead = poolObj ? SynchronizedMap_Initialize((char*)poolObj, bucketCount) : nullptr;  // src: GUESS (medium)
-    *(char**)&this->unk28 = poolHead;
+    *(char**)&this->threadSlots = poolHead;
     return this;  // src: GUESS (low)
 }
 
@@ -289,12 +289,12 @@ void** SynchronizedMap::DeletingDtor(bool) {
     SKD_FN(140fc4130);
     *((void**)this) = SynchronizedMap_int64_NiPointer_BSTask_vftable;
     this->Clear(true);
-    Opaque_140fc4130_blockAt18* blockAt18 = (Opaque_140fc4130_blockAt18*)this->unk18;  // src: GUESS (low)
+    Opaque_140fc4130_blockAt18* blockAt18 = (Opaque_140fc4130_blockAt18*)this->buckets;  // src: GUESS (low)
     // one-time init guard for the MM singleton (2 = ready)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(blockAt18, false);
-    Opaque_140fc4130_blockAt8* blockAt8 = (Opaque_140fc4130_blockAt8*)this->unk08;  // src: GUESS (low)
+    Opaque_140fc4130_blockAt8* blockAt8 = (Opaque_140fc4130_blockAt8*)this->hazardPointers;  // src: GUESS (low)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(blockAt8, false);
@@ -324,9 +324,9 @@ void* SynchronizedMap::CreateBucketIterator(unsigned bucketIndex /* src: GUESS (
     Struct_140fc4880_cursor* cursor = (Struct_140fc4880_cursor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)
     if (cursor) {
         unsigned bucketSlot = bucketIndex * 3;  // src: GUESS (medium) // 3 pointers per bucket
-        Opaque_140fc4880_p2* p2 = (Opaque_140fc4880_p2*)&((Struct_SynchronizedMap_unk08_el*)this->unk08)[(bucketSlot + 2)];  // src: GUESS (medium)
-        Opaque_140fc4880_p1* p1 = (Opaque_140fc4880_p1*)&((Struct_SynchronizedMap_unk08_el*)this->unk08)[(bucketSlot + 1)];  // src: GUESS (medium)
-        Opaque_140fc4880_p0* p0 = (Opaque_140fc4880_p0*)&((Struct_SynchronizedMap_unk08_el*)this->unk08)[bucketSlot];  // src: GUESS (medium)
+        Opaque_140fc4880_p2* p2 = (Opaque_140fc4880_p2*)&((Struct_SynchronizedMap_unk08_el*)this->hazardPointers)[(bucketSlot + 2)];  // src: GUESS (medium)
+        Opaque_140fc4880_p1* p1 = (Opaque_140fc4880_p1*)&((Struct_SynchronizedMap_unk08_el*)this->hazardPointers)[(bucketSlot + 1)];  // src: GUESS (medium)
+        Opaque_140fc4880_p0* p0 = (Opaque_140fc4880_p0*)&((Struct_SynchronizedMap_unk08_el*)this->hazardPointers)[bucketSlot];  // src: GUESS (medium)
         cursor->unk28 = 0;
         cursor->unk30 = 0;
         cursor->unk00 = this;
@@ -345,7 +345,7 @@ void* SynchronizedMap::CreateBucketIterator(unsigned bucketIndex /* src: GUESS (
 void SynchronizedMap::DecrementCount() {
     SKD_FN(140fc49a0);
     IOManager* self /* src: GUESS (medium) */ = (IOManager*)this;
-    _InterlockedDecrement(reinterpret_cast<volatile long*>((char*)&self->unk30));
+    _InterlockedDecrement(reinterpret_cast<volatile long*>((char*)&self->mapEntryCount));
 }
 
 // sub_140fc4e70  name: LockFreeMap<__int64,NiPointer<BSTask> >::GetAt  // src: LE_MAP (?GetAt@?$LockFreeMap@_JV?$NiPointer@VBSTask@@@@@@UAE_N_JAAV?$NiPointer@VBSTask@@@@@Z, grow rv6 G2)
@@ -353,7 +353,7 @@ void SynchronizedMap::DecrementCount() {
 unsigned int SynchronizedMap::Find(Opaque_140fc4e70_key* key /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     SKD_FN(140fc4e70);
     LockRel g;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor((void**)&g.p, (volatile unsigned long*)&this->unk34);
+    BSAutoLock_BSSpinLock_ctor((void**)&g.p, (volatile unsigned long*)&this->lock);
     SynchronizedMapEntry* slot = SynchronizedMap_GetOrCreateThreadSlot(this);  // src: GUESS (medium)
     unsigned bucket = ((unsigned (*)(void*, void*))(*(BSTaskManager_vtbl**)(slot->next))->vf8)(slot->next, key);  // src: GUESS (medium)
     bool found = SynchronizedMap_FindInBucket_c49c0((Ctx*)slot, bucket, key);  // src: GUESS (medium)
@@ -388,7 +388,7 @@ unsigned int SynchronizedMap::Insert(unsigned int value /* src: GUESS (low) */, 
     {
         LockGuard g;
         g.p = 0;
-        BSAutoLock_BSSpinLock_ctor(&g.p, (volatile unsigned long*)&this->unk34);
+        BSAutoLock_BSSpinLock_ctor(&g.p, (volatile unsigned long*)&this->lock);
         SynchronizedMapEntry* target = SynchronizedMap_GetOrCreateThreadSlot(this);  // src: GUESS (medium)
         result = sub_140fc5870(target, value, refHolder);
     }
@@ -424,7 +424,7 @@ unsigned int SynchronizedMap::ForEach(void** handle /* src: GUESS (low) */) {
 unsigned int SynchronizedMap::Remove(unsigned long long key /* src: GUESS (low) */) {
     SKD_FN(140fc5bb0);
     LockGuard_140fc5bb0 g;
-    BSAutoLock_BSSpinLock_ctor(&g.p, (volatile unsigned long*)&this->unk34);
+    BSAutoLock_BSSpinLock_ctor(&g.p, (volatile unsigned long*)&this->lock);
     SynchronizedMapEntry* obj = SynchronizedMap_GetOrCreateThreadSlot(this);  // src: GUESS (medium)
     BSTaskManager* inner = obj->next;  // src: GUESS (low)
     unsigned int vfuncResult = ((unsigned int (*)(void*, unsigned long long))(*(BSTaskManager_vtbl**)inner)->vf8)(inner, key);  // src: GUESS (low)
@@ -456,7 +456,7 @@ unsigned char SynchronizedMap::Lookup(int mode /* src: GUESS (low) */, __int64 a
             }
         }
     } g;  // src: GUESS (low)
-    BSAutoLock_BSSpinLock_ctor((void**)&g.slot, (volatile unsigned long*)&this->unk34);
+    BSAutoLock_BSSpinLock_ctor((void**)&g.slot, (volatile unsigned long*)&this->lock);
     Opaque_140fc5f40_ctx* ctx = (Opaque_140fc5f40_ctx*)SynchronizedMap_GetOrCreateThreadSlot(this);  // src: GUESS (low)
     unsigned char result = LockFreeBucketInsert((unsigned long long)ctx, mode, a3, a4, a5);  // src: GUESS (low)
     return result;
@@ -467,7 +467,7 @@ unsigned char SynchronizedMap::Lookup(int mode /* src: GUESS (low) */, __int64 a
 unsigned int SynchronizedMap::Insert_140fc5ff0(Opaque_140fc5ff0_key* key /* src: GUESS (low) */, Opaque_140fc5ff0_value* value /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     SKD_FN(140fc5ff0);
     LockRelease guard;
-    BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&this->unk34);
+    BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&this->lock);
     SynchronizedMapEntry* holder = SynchronizedMap_GetOrCreateThreadSlot(this);  // src: GUESS (medium) wrapper around the held object
     BSTaskManager* obj = holder->next;
     int queryResult = ((int (*)(void*, void*))(*(BSTaskManager_vtbl**)obj)->vf8)(obj, key);  // src: GUESS (low) result of vtable query

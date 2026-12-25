@@ -1283,7 +1283,7 @@ void BGSSaveLoadGame::InitForms(bool flag /* src: GUESS (medium) */) {
     SKD_FN(140615af0);
     SpinGuard guard(&SaveLoadInitFormsLock);  // src: GUESS (low)
     this->globalFlags |= 8;
-    if (flag) pIOManager->unkE8 = 5;
+    if (flag) pIOManager->loadQueuedPriority = 5;
     LoadFormBuffer loadBuf;  // src: GUESS (low)
     RefQueue pinQueue;  // src: GUESS (low)
     for (unsigned i = 0; i < ((RecArr*)&this->loadFormData)->size; ++i) {

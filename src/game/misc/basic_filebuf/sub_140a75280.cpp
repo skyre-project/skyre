@@ -22,14 +22,14 @@ extern "C" fpos_t* sub_140a75280(basic_filebuf* self /* src: GUESS (high) */, fp
     fpos_t position;  // src: GUESS (medium)
     fpos_t result;  // src: GUESS (medium)
     // Adjust for the one-char pushback buffer when seeking relative to the current position.
-    if (sub_10000000000000126(self) == (char*)&self->unk70 && whence == 1 && !self->unk68)
+    if (sub_10000000000000126(self) == (char*)&self->pushbackChar && whence == 1 && !self->codecvtFacet)
         --offset;
     if (!self->unk80 || !self->_Endwrite() || ((offset || whence != 1) && sub_100000000000001de(self->unk80, offset, whence)) || sub_100000000000001d5(self->unk80, &position)) {
         *out = -1LL;
         result = 0;
     } else {
         std_basic_filebuf_char_std_char_traits_char_Reset_back(self);
-        result = *(long long*)&self->unk74;
+        result = *(long long*)&self->conversionState;
         *out = position;
     }
     out[1] = 0;

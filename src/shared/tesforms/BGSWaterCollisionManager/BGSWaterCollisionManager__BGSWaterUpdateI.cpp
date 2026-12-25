@@ -524,8 +524,8 @@ BGSWaterCollisionManager__BGSWaterUpdateI* BGSWaterCollisionManager__BGSWaterUpd
     this->unk08 = 0;
     BSTArrayHeapAllocator_ctor((char*)&this->unk10);
     BSTArrayBase_ctor((char*)&this->unk10.size);
-    this->unk28 = 0;
-    this->unk30 = nullptr;
+    this->next = 0;
+    this->waterType = nullptr;
     this->unk38 = nullptr;
     BGSWaterCollisionManager_BGSWaterUpdateI_AddToList(this);
     return this;
@@ -586,10 +586,10 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::Destruct_140524ee0() {
                 goto LABEL_17;
         }
         if (prev)
-            prev->unk28 = (void*)this->unk28;
+            prev->unk28 = (void*)this->next;
         else
-            BGSWaterCollisionManager_BGSWaterUpdateI_pHead = (void*)this->unk28;
-        *(void**)&this->unk28 = 0;
+            BGSWaterCollisionManager_BGSWaterUpdateI_pHead = (void*)this->next;
+        *(void**)&this->next = 0;
     }
 LABEL_17:
     if (*(void**)&this->unk10) {
@@ -620,13 +620,13 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::RemoveNodeFromList() {
     Struct_140525040_curNode* prevNode = 0;  // src: GUESS (high)
     for (Struct_140525040_curNode* curNode = (Struct_140525040_curNode*)(*(char**)&BGSWaterCollisionManager_BGSWaterUpdateI_pHead); curNode; curNode = (Struct_140525040_curNode*)curNode->unk28) {  // src: GUESS (high)
         if ((char*)curNode == (char*)this) {
-            char* nextNode = (char*)this->unk28;  // src: GUESS (high)
+            char* nextNode = (char*)this->next;  // src: GUESS (high)
             // Splice the matched node out: patch the predecessor or the list head.
             if (prevNode)
                 prevNode->unk28 = nextNode;
             else
                 BGSWaterCollisionManager_BGSWaterUpdateI_pHead = nextNode;
-            *(char**)&this->unk28 = 0;
+            *(char**)&this->next = 0;
             return;
         }
         prevNode = curNode;
@@ -642,7 +642,7 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::RegisterCollisionNode() {
         if ((char*)cur == (char*)this)
             return;
     }
-    *(char**)&this->unk28 = ((char*)BGSWaterCollisionManager_BGSWaterUpdateI_pHead);
+    *(char**)&this->next = ((char*)BGSWaterCollisionManager_BGSWaterUpdateI_pHead);
     BGSWaterCollisionManager_BGSWaterUpdateI_pHead = this;
 }
 
@@ -657,7 +657,7 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::ProcessWaterCollisions(float del
         do {
             char* entryTable = (char*)(*(void**)&this->unk10);  // src: GUESS (low)
             Struct_140525280_entry* entry = (Struct_140525280_entry*)*(char**)(entryTable + entryOffset);  // src: GUESS (medium)
-            char* unk30Val = (char*)this->unk30;  // src: GUESS (low)
+            char* unk30Val = (char*)this->waterType;  // src: GUESS (low)
             unsigned char isWaterUpdate = ((unsigned char (*)(char*))(*(const BGSWaterCollisionManager__BGSWaterUpdateI_vtbl**)this)->vf6)((char*)this);  // src: GUESS (low)
             Struct_140fcca40* callbackCtx = (Struct_140fcca40*)this->unk38;  // src: GUESS (low)
             TESObjectREFR* refRaw = 0;  // src: GUESS (medium)
@@ -848,7 +848,7 @@ unsigned int BGSWaterCollisionManager__BGSWaterUpdateI::RegisterCollisionRef(cha
         reference = (TESObjectREFR*)g_pPlayer;  // the player
         if (owner)
             bodyObject = owner->userData;
-        Struct_140525280_unk30Val* underwater = (Struct_140525280_unk30Val*)this->unk30;
+        Struct_140525280_unk30Val* underwater = (Struct_140525280_unk30Val*)this->waterType;
         TESWaterSystem_SetCurrentWaterType(TESWaterSystem_pInstance, underwater);
         if (underwater->imageSpace)
             ImageSpaceManager_SetUnderwaterBaseData(ImageSpaceManager_pInstance, &underwater->imageSpace->data);
@@ -1152,7 +1152,7 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::UpdateCameraInWater() {
             // vtable slot 2 is a predicate; slot 3 runs only when it returns true
             if ((*(unsigned char (**)(void*))(*(char**)pendingNode + 0x10))(pendingNode))
                 pendingNode->vf3();
-            pendingNode = (BGSWaterCollisionManager__BGSWaterUpdateI*)pendingNode->unk28;  // next link within the node
+            pendingNode = (BGSWaterCollisionManager__BGSWaterUpdateI*)pendingNode->next;  // next link within the node
         } while (pendingNode);
     }
 }

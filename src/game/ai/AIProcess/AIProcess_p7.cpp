@@ -1340,7 +1340,7 @@ void AIProcess::UpdateMountPathPackage(Actor* actor /* src: GUESS (high) */) {
                         if (!found) {
                             PlayerCharacter* g = ((PlayerCharacter*)g_pPlayer);
                             if ((*(unsigned char*)&g->playerFlags.dragonRideTargetLocked & 4u) != 0) {
-                                unsigned int cachedHandle = g->unk9CC;  // src: GUESS (low)
+                                unsigned int cachedHandle = g->lockedTargetHandle;  // src: GUESS (low)
                                 RefPtr cachedRef;  // src: GUESS (low)
                                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&cachedHandle, &cachedRef.p);
                                 if (cachedRef.p &&
@@ -1560,11 +1560,11 @@ bool AIProcess::SetAnimationGraphManager(void* target__p) {
     if (target->ptr) {
         *(char**)&this->middleHigh->animationVariableCache = (char*)&target->ptr->unk70;
         LockH lk((char*)&this->middleHigh->lock);  // src: GUESS (medium) scoped lock over the cached-id update
-        if (((Struct_MiddleHighProcessData_unk1B8_data*)this->middleHigh->unk1B8.data)->unk38) {
+        if (((Struct_MiddleHighProcessData_unk1B8_data*)this->middleHigh->animationSets.data)->unk38) {
             TESBoundObject* idSrcA = (TESBoundObject*)AIProcess_GetEquippedLeftHand(this);  // src: GUESS (low)
-            this->middleHigh->unk304 = BGSEquipType_GetEquipTypeID(idSrcA);
+            this->middleHigh->loadedLeftHandEquipType = BGSEquipType_GetEquipTypeID(idSrcA);
             TESBoundObject* idSrcB = (TESBoundObject*)AIProcess_GetEquippedRightHand(this);  // src: GUESS (low)
-            this->middleHigh->unk306 = BGSEquipType_GetEquipTypeID(idSrcB);
+            this->middleHigh->loadedRightHandEquipType = BGSEquipType_GetEquipTypeID(idSrcB);
         }
     } else if (keep.p) {
         this->middleHigh->animationVariableCache = nullptr;
@@ -1748,7 +1748,7 @@ void* AIProcess::TryReserveProjectileClones() {
                 Opaque_140727550_alloc* alloc = (Opaque_140727550_alloc*)MemoryManager_Allocate_0b9f0(16);  // src: GUESS (low)
                 if (alloc) {
                     Struct_140727550_allocInit* allocInit = (Struct_140727550_allocInit*)sub_140222650(alloc, guard.p, cmpResult);  // src: GUESS (low)
-                    NiPointer_Assign_35240(&this->middleHigh->unk278, allocInit);
+                    NiPointer_Assign_35240(&this->middleHigh->projectileClones, allocInit);
                 }
             }
         }
@@ -2326,11 +2326,11 @@ void AIProcess::ProcessDialogue_MiddleHigh(Actor* a2) {
                         else
                             controller = targetData->unk20;
                         if (!controller || controller->unk24 == 0x1C) {
-                            if (scene && scene->unkB2 && !Actor_IsPathing(targetRef.p) &&
+                            if (scene && scene->isPaused && !Actor_IsPathing(targetRef.p) &&
                                 ((float (*)(long long, TESObjectREFR*, int, int))TESObjectREFR_GetDistanceSqFromReference)(targetRef.p, a2, 0, 0) < range * range)
-                                scene->unkB2 = 0;
+                                scene->isPaused = 0;
                             done = true;
-                        } else if (scene && *(char*)((long long)scene + 0xB5) && scene->unkB2) {
+                        } else if (scene && *(char*)((long long)scene + 0xB5) && scene->isPaused) {
                             BGSScene_SetSceneActive(scene, 0);
                         }
                     }

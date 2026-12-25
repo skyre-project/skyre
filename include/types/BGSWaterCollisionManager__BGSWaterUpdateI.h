@@ -38,8 +38,8 @@ struct BGSWaterCollisionManager__BGSWaterUpdateI {
     uint32_t unk08;                           // 08  std::uint32_t
     unsigned char _pad_C[0x4];
     clib::BSTArray<void> unk10;               // 10  BSTArray<void>
-    int64_t unk28;                            // 28  std::int64_t
-    void* unk30;                              // 30
+    int64_t next;                             // 28  std::int64_t  // src: GUESS (confidence: high) (links the global list of water updaters; walked, spliced and pushed at the head)
+    void* waterType;                          // 30  // src: GUESS (confidence: high) (passed to SetCurrentWaterType, and its image space sets the underwater data)
     void* unk38;                              // 38
 
     // ---- class methods (classhdr.py) ----
@@ -62,6 +62,6 @@ struct BGSWaterCollisionManager__BGSWaterUpdateI {
 static_assert(sizeof(BGSWaterCollisionManager__BGSWaterUpdateI) == 0x40, "BGSWaterCollisionManager__BGSWaterUpdateI layout");
 static_assert(offsetof(BGSWaterCollisionManager__BGSWaterUpdateI, unk08) == 0x08, "BGSWaterCollisionManager__BGSWaterUpdateI layout");
 static_assert(offsetof(BGSWaterCollisionManager__BGSWaterUpdateI, unk10) == 0x10, "BGSWaterCollisionManager__BGSWaterUpdateI layout");
-static_assert(offsetof(BGSWaterCollisionManager__BGSWaterUpdateI, unk28) == 0x28, "BGSWaterCollisionManager__BGSWaterUpdateI layout");
-static_assert(offsetof(BGSWaterCollisionManager__BGSWaterUpdateI, unk30) == 0x30, "BGSWaterCollisionManager__BGSWaterUpdateI layout");
+static_assert(offsetof(BGSWaterCollisionManager__BGSWaterUpdateI, next) == 0x28, "BGSWaterCollisionManager__BGSWaterUpdateI layout");
+static_assert(offsetof(BGSWaterCollisionManager__BGSWaterUpdateI, waterType) == 0x30, "BGSWaterCollisionManager__BGSWaterUpdateI layout");
 static_assert(offsetof(BGSWaterCollisionManager__BGSWaterUpdateI, unk38) == 0x38, "BGSWaterCollisionManager__BGSWaterUpdateI layout");

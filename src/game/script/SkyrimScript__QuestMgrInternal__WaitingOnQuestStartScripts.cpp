@@ -192,9 +192,9 @@ void SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts::ResumeAllScript
                 unsigned int f8 = entry->field8;
                 SkyrimScript__QuestCallbackMgr* mgr = (SkyrimScript__QuestCallbackMgr*)GameScript_QuestCallbackMgr_pInstance;
                 {
-                    LockGuard guard((volatile unsigned long*)&mgr->unk58);  // src: GUESS (confidence: low) (read off the code: member SkyrimScript__QuestCallbackMgr)
+                    LockGuard guard((volatile unsigned long*)&mgr->questStageCallbacksLock);  // src: GUESS (confidence: low) (read off the code: member SkyrimScript__QuestCallbackMgr)
                     RefPtr item;
-                    clib::BSTScatterTable* map = &mgr->unk60;  // src: GUESS (confidence: low) (read off the code: map -> clib::BSTScatterTable)
+                    clib::BSTScatterTable* map = &mgr->questStageCallbacks;  // src: GUESS (confidence: low) (read off the code: map -> clib::BSTScatterTable)
                     bool found = sub_1409cb510((char*)map, &key, &item.p);
                     volatile Struct_1409c83f0_p* p = (Struct_1409c83f0_p*)item.p;
                     if (found && p) {

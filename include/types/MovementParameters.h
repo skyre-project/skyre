@@ -44,11 +44,11 @@ struct MovementParameters : public IMovementParameters {
 
     // flat union member was: const MovementParameters_vtbl* vtbl;          // classhdr: vtable access
 
-    float unk10;                              // 10
-    float unk14;                              // 14
-    float unk18;                              // 18
-    float unk1C;                              // 1C
-    float unk20;                              // 20
+    float maxSpeed;                           // 10  // src: GUESS (confidence: high) (returned by GetMaxSpeed)
+    float acceleration;                       // 14  // src: GUESS (confidence: high) (returned by GetAcceleration)
+    float deceleration;                       // 18  // src: GUESS (confidence: high) (returned by GetDeceleration)
+    float maxRotationSpeed;                   // 1C  // src: GUESS (confidence: high) (returned by GetMaxRotationSpeed)
+    float angleAcceleration;                  // 20  // src: GUESS (confidence: high) (returned by GetAngleAcceleration)
     unsigned char _pad_24[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -62,8 +62,8 @@ struct MovementParameters : public IMovementParameters {
 
 static_assert(sizeof(MovementParameters) == 0x28, "MovementParameters layout");
 static_assert(offsetof(MovementParameters, _refCount) == 0x08, "MovementParameters layout");
-static_assert(offsetof(MovementParameters, unk10) == 0x10, "MovementParameters layout");
-static_assert(offsetof(MovementParameters, unk14) == 0x14, "MovementParameters layout");
-static_assert(offsetof(MovementParameters, unk18) == 0x18, "MovementParameters layout");
-static_assert(offsetof(MovementParameters, unk1C) == 0x1C, "MovementParameters layout");
-static_assert(offsetof(MovementParameters, unk20) == 0x20, "MovementParameters layout");
+static_assert(offsetof(MovementParameters, maxSpeed) == 0x10, "MovementParameters layout");
+static_assert(offsetof(MovementParameters, acceleration) == 0x14, "MovementParameters layout");
+static_assert(offsetof(MovementParameters, deceleration) == 0x18, "MovementParameters layout");
+static_assert(offsetof(MovementParameters, maxRotationSpeed) == 0x1C, "MovementParameters layout");
+static_assert(offsetof(MovementParameters, angleAcceleration) == 0x20, "MovementParameters layout");

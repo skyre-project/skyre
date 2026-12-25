@@ -153,7 +153,7 @@ static_assert(offsetof(BSBlastNode, flags) == 0xF4, "BSBlastNode layout");
 static_assert(offsetof(BSBlastNode, userData) == 0xF8, "BSBlastNode layout");
 static_assert(offsetof(BSBlastNode, fadeAmount) == 0x100, "BSBlastNode layout");
 static_assert(offsetof(BSBlastNode, lastUpdatedFrameCounter) == 0x104, "BSBlastNode layout");
-static_assert(offsetof(BSBlastNode, unk108) == 0x108, "BSBlastNode layout");
+static_assert(offsetof(BSBlastNode, lodMode) == 0x108, "BSBlastNode layout");
 static_assert(offsetof(BSBlastNode, flags02) == 0x109, "BSBlastNode layout");
 static_assert(offsetof(BSBlastNode, unk10A) == 0x10A, "BSBlastNode layout");
 static_assert(offsetof(BSBlastNode, pad10C) == 0x10C, "BSBlastNode layout");

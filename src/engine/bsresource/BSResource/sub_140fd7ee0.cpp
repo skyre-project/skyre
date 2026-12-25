@@ -24,9 +24,9 @@ extern "C" uint32_t sub_140fd7ee0(BSQueuedResourceCollection* self) {
     uint32_t result = 0;  // src: GUESS (medium)
     for (uint32_t i = 0; i < count; ++i) {  // src: GUESS (high)
         // Inline storage is used when the flag at +0x58 is negative.
-        const Elem* base = self->unk58 < 0
-                               ? (const Elem*)&self->unk60
-                               : *(const Elem**)&self->unk60;  // src: GUESS (medium)
+        const Elem* base = self->entryCapacity < 0
+                               ? (const Elem*)&self->entryData
+                               : *(const Elem**)&self->entryData;  // src: GUESS (medium)
         const Struct_140fd7ee0_item* item = (Struct_140fd7ee0_item*)base[i].ptr;  // src: GUESS (medium)
         uint32_t inc = 0;  // src: GUESS (medium)
         if (item) {

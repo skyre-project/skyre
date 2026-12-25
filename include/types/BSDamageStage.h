@@ -156,7 +156,7 @@ static_assert(offsetof(BSDamageStage, flags) == 0xF4, "BSDamageStage layout");
 static_assert(offsetof(BSDamageStage, userData) == 0xF8, "BSDamageStage layout");
 static_assert(offsetof(BSDamageStage, fadeAmount) == 0x100, "BSDamageStage layout");
 static_assert(offsetof(BSDamageStage, lastUpdatedFrameCounter) == 0x104, "BSDamageStage layout");
-static_assert(offsetof(BSDamageStage, unk108) == 0x108, "BSDamageStage layout");
+static_assert(offsetof(BSDamageStage, lodMode) == 0x108, "BSDamageStage layout");
 static_assert(offsetof(BSDamageStage, flags02) == 0x109, "BSDamageStage layout");
 static_assert(offsetof(BSDamageStage, unk10A) == 0x10A, "BSDamageStage layout");
 static_assert(offsetof(BSDamageStage, pad10C) == 0x10C, "BSDamageStage layout");

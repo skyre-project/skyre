@@ -85,5 +85,5 @@ static_assert(offsetof(BSImagespaceShaderISUpsampleDynamicResolution, psConstant
 static_assert(offsetof(BSImagespaceShaderISUpsampleDynamicResolution, samplerNames) == 0x168, "BSImagespaceShaderISUpsampleDynamicResolution layout");
 static_assert(offsetof(BSImagespaceShaderISUpsampleDynamicResolution, uavNames) == 0x180, "BSImagespaceShaderISUpsampleDynamicResolution layout");
 static_assert(offsetof(BSImagespaceShaderISUpsampleDynamicResolution, computeShader) == 0x198, "BSImagespaceShaderISUpsampleDynamicResolution layout");
-static_assert(offsetof(BSImagespaceShaderISUpsampleDynamicResolution, unk1A0) == 0x1A0, "BSImagespaceShaderISUpsampleDynamicResolution layout");
+static_assert(offsetof(BSImagespaceShaderISUpsampleDynamicResolution, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISUpsampleDynamicResolution layout");
 static_assert(offsetof(BSImagespaceShaderISUpsampleDynamicResolution, isComputeShader) == 0x1A1, "BSImagespaceShaderISUpsampleDynamicResolution layout");

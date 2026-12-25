@@ -319,7 +319,7 @@ inline void linkTri(char* nav, unsigned short tri, int edge, unsigned short link
 }
 
 inline void pushEdge(char* owner, void* p, unsigned short tri, unsigned edge) {
-    char* arr = (char*)&((NavMeshObstacleManager*)owner)->unk210.data;  // BSTArray {data +0, cap +8, size +0x10}, 0x18-byte elements
+    char* arr = (char*)&((NavMeshObstacleManager*)owner)->pendingEdgeUpdates.data;  // BSTArray {data +0, cap +8, size +0x10}, 0x18-byte elements
     Functor fn;
     fn.vtbl = vtbl_1417e16e8;
     fn.arr = arr;
@@ -563,7 +563,7 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
 
     HashMapW map;
     {
-        unsigned count = this->unk200;
+        unsigned count = this->processedTaskCount;
         unsigned cap;
         if (count) {
             cap = 1;
@@ -602,9 +602,9 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
 
     {
         void* ctx[3] = {&A, &Q, &map};
-        unsigned n = this->unk200;
+        unsigned n = this->processedTaskCount;
         if (n) {
-            char** it = (char**)this->unk1F0;
+            char** it = (char**)this->processedTasks;
             char** end = it + n;
             for (; it != end; ++it) {
                 if (sub_1404d3320(ctx, *it) != 1)

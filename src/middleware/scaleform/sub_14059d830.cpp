@@ -29,7 +29,7 @@ struct TagScope {
 
 extern "C" SynchronizedQueue* sub_14059d830(SynchronizedQueue* self /* src: GUESS (medium) */, unsigned int a2, int maxCount /* src: GUESS (medium) */) {
     *(void**)self = SynchronizedQueue_TextureCreator_createTask_Ptr_vftable;
-    *(unsigned long long*)&self->unk34 = 0;
+    *(unsigned long long*)&self->queueLock = 0;
     char* tls = (char*)__readgsqword(0x58);
     int* p = (int*)(((char**)tls)[(unsigned long long)g_tls_index] + 0x768);
     TagScope ts(p);
@@ -58,6 +58,6 @@ extern "C" SynchronizedQueue* sub_14059d830(SynchronizedQueue* self /* src: GUES
     Struct_14019a5f0* table = 0;
     if (lockMemory)
         table = SynchronizedQueue_AllocateTable(lockMemory, a2);
-    *(void**)&self->unk28 = table;
+    *(void**)&self->threadLocalSlots = table;
     return self;
 }

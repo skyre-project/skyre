@@ -354,7 +354,7 @@ float CombatAIFormulas::CalcModifiedOffensiveMult(Actor* apActor /* name src: FO
     float baseValue = state->generalData.offensiveMult;  // src: GUESS (medium)
     // Only scale when the ratio is under the threshold and the actor's combat target matches.
     if (ratio < (*(float*)&kFloat_1_copy10) && apActor->currentCombatTarget == hPlayer) {
-        unsigned level = g_pPlayer->unkAD0;  // src: GUESS (low)
+        unsigned level = g_pPlayer->attackingCombatantCount;  // src: GUESS (low)
         if (level > 1) {
             float powered = crt_powf(ratio, (float)(long long)level - 1.0f);  // src: GUESS (low)
             baseValue = baseValue * _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(powered), _mm_set_ss(fCombatGroupOffensiveMultMin)));

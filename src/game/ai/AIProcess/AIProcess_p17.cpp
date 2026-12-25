@@ -2185,7 +2185,7 @@ void AIProcess::ProcessAlarm_Low(Actor* actorArg /* src: GUESS (medium) */) {
 void AIProcess::RemoveSpokenToActor(Actor* key /* src: GUESS (medium) */) {
     SKD_FN(1406f3840);
     if (this->high != 0 && key != 0) {
-        SpinG g((char*)&this->high->unk048);  // src: GUESS (medium) lock guarding high-process list
+        SpinG g((char*)&this->high->lastSpokenToLock);  // src: GUESS (medium) lock guarding high-process list
         char buf[8];  // src: GUESS (low) scratch for key conversion
         unsigned* keyPtr = key->GetHandle((unsigned*)buf);  // src: GUESS (medium) key handle via TESObjectREFR::GetHandle
         HighProcessData* highList = this->high;  // src: GUESS (medium)
@@ -2672,13 +2672,13 @@ float AIProcess::GetRegenDelay(int which /* src: GUESS (high) */) {
 long long AIProcess::ReleaseHighProcessRefObject() {
     SKD_FN(1407022e0);
     HighProcessData* highData = this->high;  // src: GUESS (medium) (this->high)
-    if (highData && highData->unk1E8) {
+    if (highData && highData->phantom) {
         unsigned* slot = (unsigned*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium) (TLS tag slot)
         TagScope_1407022e0 tagScope(slot);  // src: GUESS (medium) (RAII tag restore)
         HighProcessData* highAgain = this->high;  // src: GUESS (low) (re-read of this->high)
-        NiRefObject* refObj = highAgain->unk1E8;  // src: GUESS (low) (refcounted NiRefObject)
+        NiRefObject* refObj = highAgain->phantom;  // src: GUESS (low) (refcounted NiRefObject)
         if (refObj) {
-            highAgain->unk1E8 = nullptr;
+            highAgain->phantom = nullptr;
             if (_InterlockedExchangeAdd((volatile long*)refObj + 2, -1) == 1)
                 refObj->DeleteThis();
         }
@@ -3393,16 +3393,16 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
         if (shots > 0 && ((Struct_140710480_hi*)hi)->unk448 >= shots) {
             ++((Struct_140710480_hi*)hi)->unk44C;
             ((Struct_140710480_high*)self_->high)->unk44A = -1;
-            *(short*)&self_->high->unk448 = 0;
+            *(short*)&self_->high->procedureUseCount = 0;
             unsigned char wt;  // src: GUESS (low) (weapon type)
             if (weapon && (wt = ((Struct_140710480_weapon*)weapon)->unk19D, (unsigned char)(wt - 7) <= 2) &&
                 ((unsigned char)(wt - 7) & 0xFD) != 0 && !pd->unk1D &&
                 ((Struct_140710480_high*)self_->high)->unk44C >= (int)pd->unk1E) {
                 ((void (*)(char*, bool))vt((char*)actor)[0x530 / 8])((char*)actor, false);
                 ActorEquipManager_UnequipObject(ActorEquipManager_pInstance, (long long)actor, (long long)weapon, 0, 1, 0, 1, 0, 1, 0, 0);
-                *(int*)&self_->high->unk2A8 = 0;
+                *(int*)&self_->high->actionDelayTimer = 0;
             } else if (pd->unk1C) {
-                *(float*)&self_->high->unk2A8 =
+                *(float*)&self_->high->actionDelayTimer =
                     BSRandom_Float(pd->unk24, pd->unk28);
             }
         }
@@ -3536,7 +3536,7 @@ check_alive:
             this->AimAtTarget(actor, (TESObjectREFR*)tgtRef, 0, SettingF(Setting_fAIUseWeaponToleranceDegrees) * kFloat_0p01745329);
         if (!PackageCheck((char*)pkg, (char*)actor) && Actor_GetAttackState((char*)actor) == 0xFFFFFFFF)
             this->AddToProcedureIndexRunning(actor, -1);
-        *(float*)&self_->high->unk2A8 = *(float*)&self_->high->unk2A8 - appTimer_2;
+        *(float*)&self_->high->actionDelayTimer = *(float*)&self_->high->actionDelayTimer - appTimer_2;
         goto notify;
     }
 
@@ -3579,7 +3579,7 @@ check_alive:
                 tActor = tgtRef;
             if (tActor && (int)roll >= 0x28 && (Actor_GetAttackState(tActor) == 2 || Actor_GetAttackState(tActor) == 4)) {
                 ReturnFalse_9fa40((char*)actor, true);
-                *(unsigned int*)&self_->high->unk2A8 = 0x3F99999A;  // 1.2f
+                *(unsigned int*)&self_->high->actionDelayTimer = 0x3F99999A;  // 1.2f
                 goto done_false;
             }
             int table[12] = {0x5E, 10, 0x60, 10, 0x5C, 10, 0x5F, 10, 0x1A, 0x1E, 0x20, 0x1E};  // src: GUESS (medium) (action/weight pairs)
@@ -3601,9 +3601,9 @@ check_alive:
             if (actor->IsTargetable() && !sub_1407216e0((char*)this) && !ActorState_DoGetMoveModeBits((char*)&static_cast<ActorState&>(*actor), 0x400))
                 action = 0x5C;
             if (sub_14069c160(actor)) {
-                *(unsigned int*)&self_->high->unk2A8 = 0x3F4CCCCD;  // 0.8f
+                *(unsigned int*)&self_->high->actionDelayTimer = 0x3F4CCCCD;  // 0.8f
             } else if (action != -1 && ReturnFalse_9fa30((char*)actor, action)) {
-                *(unsigned int*)&self_->high->unk2A8 = 0x3F4CCCCD;
+                *(unsigned int*)&self_->high->actionDelayTimer = 0x3F4CCCCD;
             }
         }
     }
@@ -4604,7 +4604,7 @@ bool AIProcess::ProcessDialogueActivate_High(char* actor) {
                 }
                 if (((TESObjectREFR*)actor)->GetCurrentScene()) {
                     BGSScene* mid = ((TESObjectREFR*)actor)->GetCurrentScene();
-                    mid->unkB2 = 0;
+                    mid->isPaused = 0;
                 }
                 this->AddToProcedureIndexRunning((Actor*)actor, 1);
             }

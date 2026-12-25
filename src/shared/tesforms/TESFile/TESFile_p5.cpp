@@ -28,21 +28,21 @@ typedef clib::BSTArray<Struct_1401cb700_cellOffset> CellOffsets;
 unsigned TESFile::TESRewind(bool readFirst /* src: GUESS (high) */) {
     SKD_FN(1401cd2b0);
     int rewindMode = kInt32_0;  // src: GUESS (medium) global seek mode, 0=start 1=clamp 2=end
-    if (bLoadEsmInMemory_Archive && this->unk029) {
-        if (this->unk018 && this->unk20) {
-            unsigned imageSize = this->unk20;  // src: GUESS (medium) preloaded image size
+    if (bLoadEsmInMemory_Archive && this->isInMemory) {
+        if (this->memoryBuffer && this->memoryBufferSize) {
+            unsigned imageSize = this->memoryBufferSize;  // src: GUESS (medium) preloaded image size
             switch (rewindMode) {
             case 0:
-                this->unk24 = 0;
+                this->memoryReadOffset = 0;
                 break;
             case 1: {
-                unsigned cursor = this->unk24;  // src: GUESS (medium) image cursor
+                unsigned cursor = this->memoryReadOffset;  // src: GUESS (medium) image cursor
                 if (imageSize < cursor) cursor = imageSize;
-                this->unk24 = cursor;
+                this->memoryReadOffset = cursor;
                 break;
             }
             case 2:
-                this->unk24 = imageSize;
+                this->memoryReadOffset = imageSize;
                 break;
             }
         }
@@ -84,11 +84,11 @@ bool TESFile::GetNextForm(bool noSubrec) {
         return false;
     }
     int seekPos;  // src: GUESS (medium) (result of the seek)
-    if (bLoadEsmInMemory_Archive && this->unk029) {
+    if (bLoadEsmInMemory_Archive && this->isInMemory) {
         // preload cursor path: re-seek only when the cursor is out of step
-        if (this->unk24 != headerOffset) {
+        if (this->memoryReadOffset != headerOffset) {
             TESFile_SeekRaw(this, headerOffset, kInt32_0);
-            headerOffset = this->unk24;
+            headerOffset = this->memoryReadOffset;
             this->fileOffset = headerOffset;
         }
         seekPos = headerOffset;
@@ -127,25 +127,25 @@ bool TESFile::GetNextForm(bool noSubrec) {
 unsigned TESFile::ReadFirstHeader() {
     SKD_FN(1401cecc0);
     unsigned status = (unsigned char)bLoadEsmInMemory_Archive;  // src: GUESS (medium)
-    bool fromMemory = bLoadEsmInMemory_Archive && this->unk029;  // src: GUESS (low)
-    bool noSource = fromMemory ? ((void*)this->unk018 == 0) : (this->file == nullptr);  // src: GUESS (low)
+    bool fromMemory = bLoadEsmInMemory_Archive && this->isInMemory;  // src: GUESS (low)
+    bool noSource = fromMemory ? ((void*)this->memoryBuffer == 0) : (this->file == nullptr);  // src: GUESS (low)
     if (!noSource) {
         int readMode = kInt32_0;  // src: GUESS (medium)
-        if (bLoadEsmInMemory_Archive && this->unk029) {
-            if (this->unk018 && this->unk20) {
-                unsigned limit = this->unk20;  // src: GUESS (medium)
+        if (bLoadEsmInMemory_Archive && this->isInMemory) {
+            if (this->memoryBuffer && this->memoryBufferSize) {
+                unsigned limit = this->memoryBufferSize;  // src: GUESS (medium)
                 switch (readMode) {
                 case 0:
-                    this->unk24 = 0;
+                    this->memoryReadOffset = 0;
                     break;
                 case 1: {
-                    unsigned pos = this->unk24;  // src: GUESS (low)
+                    unsigned pos = this->memoryReadOffset;  // src: GUESS (low)
                     if (limit < pos) pos = limit;
-                    this->unk24 = pos;
+                    this->memoryReadOffset = pos;
                     break;
                 }
                 case 2:
-                    this->unk24 = limit;
+                    this->memoryReadOffset = limit;
                     break;
                 }
             }

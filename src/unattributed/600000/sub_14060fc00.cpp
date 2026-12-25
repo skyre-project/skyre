@@ -16,7 +16,7 @@ extern "C" void* sub_14060fc00(Opaque_14060fc00_instance* instance /* src: GUESS
         // Publish the argument as a global before the init helpers run.
         g_Main_ptr = instance;
         BSWin32SystemUtility_func();
-        *(void**)&((BSGameDataSystemUtility*)(sub_1415999d0()))->unk6B0 = (void*)sub_14060fc70;
+        *(void**)&((BSGameDataSystemUtility*)(sub_1415999d0()))->searchPathAddedCallback = (void*)sub_14060fc70;
     } catch (...) {
         throw;
     }

@@ -50,7 +50,7 @@ BGSQueuedGrassModelHandles* BGSQueuedGrassModelHandles::Construct(unsigned long 
         self->unk00 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable;
         self->unk38 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotify;
         // Initial state dword; 0x80000000 is the value the ctor sets.
-        this->unk58 = 0x80000000u;
+        this->entryCapacity = 0x80000000u;
         BSTArrayBase_ctor(&self->unk80);
         // Switch to the derived vtables.
         self->unk00 = BGSQueuedGrassModelHandles_vftable;

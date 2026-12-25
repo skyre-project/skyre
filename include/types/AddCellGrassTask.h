@@ -56,7 +56,7 @@ struct AddCellGrassTask : public QueuedFile {
 
 static_assert(sizeof(AddCellGrassTask) == 0x50, "AddCellGrassTask layout");
 static_assert(offsetof(AddCellGrassTask, refCount) == 0x08, "AddCellGrassTask layout");
-static_assert(offsetof(AddCellGrassTask, unk0C) == 0x0C, "AddCellGrassTask layout");
+static_assert(offsetof(AddCellGrassTask, taskState) == 0x0C, "AddCellGrassTask layout");
 static_assert(offsetof(AddCellGrassTask, unk10) == 0x10, "AddCellGrassTask layout");
 static_assert(offsetof(AddCellGrassTask, context) == 0x18, "AddCellGrassTask layout");
 static_assert(offsetof(AddCellGrassTask, parent) == 0x20, "AddCellGrassTask layout");

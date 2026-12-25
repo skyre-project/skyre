@@ -222,10 +222,10 @@ __forceinline void Insert(EntryArray* entries, unsigned child, void* state) {
 __forceinline void UpdateChildren(BGSProcedureTreeSimultaneous* self, NodeContext* context, EntryArray* entries) {
     ConditionEvalContext conditionContext;
     ConditionCheckParams_ctor((char*)&conditionContext);
-    conditionContext.unk00 = context->shared->actor;
+    conditionContext.subject = context->shared->actor;
     ConditionCheckParams_InitFromForm((char*)&conditionContext, ((Struct_140459120_UpdateChildren_package*)context->shared->package)->unk08);
-    conditionContext.unk20 = context->shared->actor;
-    conditionContext.unk30 = (Struct_14044bcd0*)context->shared->quest;
+    conditionContext.packageActor = context->shared->actor;
+    conditionContext.packageData = (Struct_14044bcd0*)context->shared->quest;
 
     for (unsigned i = 0, count = self->unk20; i < count; ++i) {
         TreeItem* child = ((TreeItem**)self->unk10)[i];

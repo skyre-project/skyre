@@ -263,11 +263,11 @@ long long CombatBehaviorHover::Enter() {
     CombatThreadContext* sel = (CombatThreadContext*)*(char**)(((Struct_1408a9a40_ptr_tls6a0*)ptr_tls6a0)->unk158 + 0x20);
     HandleRef h1;
     Character* actor;  // src: GUESS (confidence: medium) (read off the code: actor -> Character)
-    if (sel->unkC8) {
-        actor = (Character*)sel->unkD0;
+    if (sel->useActorPointers) {
+        actor = (Character*)sel->actor;
         h1.handle = 0;
     } else {
-        h1.handle = sel->unk28;
+        h1.handle = sel->actorHandle;
         actor = nullptr;
     }
     h1.ptr = (char*)actor;
@@ -279,11 +279,11 @@ long long CombatBehaviorHover::Enter() {
     sel = (CombatThreadContext*)*(char**)(((Struct_1408a9a40_ptr_tls6a0*)ptr_tls6a0)->unk158 + 0x20);
     HandleRef h2;
     TESObjectREFR* target;
-    if (sel->unkC8) {
-        target = (TESObjectREFR*)sel->unkD8;
+    if (sel->useActorPointers) {
+        target = (TESObjectREFR*)sel->target;
         h2.handle = 0;
     } else {
-        h2.handle = sel->unk2C;
+        h2.handle = sel->targetHandle;
         target = nullptr;
     }
     h2.ptr = (char*)target;

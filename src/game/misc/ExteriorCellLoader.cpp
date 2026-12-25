@@ -755,7 +755,7 @@ void ExteriorCellLoader::QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (me
         if (task) {
             *(void**)task = BSTask_vftable;
             task->refCount = 0;
-            task->unk0C = 0;
+            task->taskState = 0;
             *(void**)&task->unk10 = 0;
             _InterlockedIncrement((volatile long*)&g_QueuedReference_AttachDistant3D_data);
             ((Struct_1402a1b90_task*)task)->unk12 = 0;

@@ -252,9 +252,9 @@ NavMeshSearchClosePoint* NavMeshSearchClosePoint::Construct() {
     *(u64*)&((Struct_1404e77c0_listHead*)listHead)->unk18 = 0;
     *(u64*)&((Struct_1404e77c0_listHead*)listHead)->unk20 = 0;
     *(u64*)&((Struct_1404e77c0_listHead*)listHead)->unk28 = 0;
-    this->unk38 = 0;
+    this->allocatedNodeCount = 0;
     *(u64*)&self->nodeMapCapacity = 0;
-    this->unk54 = 0;
+    this->nodeMapGood = 0;
     *(void**)&this->nodeMapSentinel = g_NavMeshSearchClosePoint_ctor_data;
     self->nodeMapEntries = 0;
     this->searchQueueMaxFitness = 0xBF800000u;  // float -1.0f
@@ -263,7 +263,7 @@ NavMeshSearchClosePoint* NavMeshSearchClosePoint::Construct() {
     self->lastSearchedNode = 0;
     self->startAStarNode = 0;
     this->connectedNodesCapacity = 0x80000000u;
-    BSTArrayBase_ctor(&self->unk150);  // src: GUESS (low)
+    BSTArrayBase_ctor(&self->connectedNodesCount);  // src: GUESS (low)
     self->unk158 = 0;  // single-byte store through char*; kept as-is
     *(void**)self = vtbl_1418de238;
     self->currentRequest = 0;

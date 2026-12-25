@@ -29,7 +29,7 @@ extern "C" void sub_141179c60(DebugText* self /* src: GUESS (high) */, int id /*
     unsigned short index = 0;  // src: GUESS (medium)
     while (index < self->unk28) {
         unsigned slot = index++;  // src: GUESS (medium)
-        Struct_141179c60_entry* entry = (Struct_141179c60_entry*)*(char**)((char*)self->unk20 + 8 * slot);  // src: GUESS (medium)
+        Struct_141179c60_entry* entry = (Struct_141179c60_entry*)*(char**)((char*)self->textEntries + 8 * slot);  // src: GUESS (medium)
         if (entry) {
             Struct_141179c60_node* node = (Struct_141179c60_node*)(*(char* (**)(void*))(*(char**)entry + 0x10))(entry);  // src: GUESS (medium)
             if (node) {

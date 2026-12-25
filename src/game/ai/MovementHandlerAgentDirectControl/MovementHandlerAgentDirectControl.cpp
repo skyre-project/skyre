@@ -221,15 +221,15 @@ MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl::Construct_
         // derived vtables replace the base ones set by the base ctor
         (*(void**)this) = MovementHandlerAgentDirectControl_vftable;
         this->__vftable_IMovementHandlerAgent_ = MovementHandlerAgentDirectControl_vftable_IMovementHandlerAgent;
-        this->unk20 = NiPoint3_ZERO;
-        this->unk24 = g_HighProcessData_ctor_float;
+        this->movementDirectionEulerX = NiPoint3_ZERO;
+        this->movementDirectionEulerY = g_HighProcessData_ctor_float;
         this->unk28 = g_HighProcessData_ctor_float_2;
-        this->unk2C = 0;
-        this->unk30 = NiPoint3_ZERO;
-        this->unk34 = g_HighProcessData_ctor_float;
-        this->unk38 = g_HighProcessData_ctor_float_2;
-        *(unsigned long long*)&this->unk3C = 0;  // 8-byte store spans unk3C and padding
-        this->unk44 = 0;
+        this->movementSpeed = 0;
+        this->movementRotationSpeedMultX = NiPoint3_ZERO;
+        this->movementRotationSpeedMultY = g_HighProcessData_ctor_float;
+        this->movementRotationSpeedMultZ = g_HighProcessData_ctor_float_2;
+        *(unsigned long long*)&this->directionRampTime = 0;  // 8-byte store spans unk3C and padding
+        this->rotationSpeedRampTime = 0;
         this->registerInterface = nullptr;  // 8-byte store, keeps the original width
         BSReadWriteLock_ctor((unsigned int*)&this->lock[0]);  // sub-object at +0x50
         this->targetMovementDirectionEulerX = NiPoint3_ZERO;
@@ -250,14 +250,14 @@ MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl::Construct_
 void MovementHandlerAgentDirectControl::RefreshCachedAgentState() {
     SKD_FN(1407a2a70);
     // this+0x10 is an object of unknown class; its vtable slots are called directly
-    this->movementState->DoGetMovementRotation((clib::NiPoint3*)&this->unk20);
+    this->movementState->DoGetMovementRotation((clib::NiPoint3*)&this->movementDirectionEulerX);
     this->movementState->DoGetMovementSpeed();
     float f = this->movementState->DoGetMovementSpeed();  // src: GUESS (low)
-    this->unk2C = IMovementState_NormalizeSpeed((void*)this->movementState, f);
-    this->unk30 = NiPoint3_ZERO;
-    this->unk34 = g_HighProcessData_ctor_float;
+    this->movementSpeed = IMovementState_NormalizeSpeed((void*)this->movementState, f);
+    this->movementRotationSpeedMultX = NiPoint3_ZERO;
+    this->movementRotationSpeedMultY = g_HighProcessData_ctor_float;
     float g = this->movementState->DoGetRotationSpeed();  // src: GUESS (low)
-    this->unk38 = IMovementState_NormalizeRotationSpeed((void*)this->movementState, g);  // retail: xmm1 = vfunc +0x30 result
+    this->movementRotationSpeedMultZ = IMovementState_NormalizeRotationSpeed((void*)this->movementState, g);  // retail: xmm1 = vfunc +0x30 result
 }
 
 // sub_1407a2bc0  name: MovementHandlerAgentDirectControl::UpdateSmallDelta  // src: LE_MAP (?UpdateSmallDelta@MovementHandlerAgentDirectControl@@UAEXAAUMovementHandlerAgentUpdateDataSmallDelta@@@Z, matched by vtable slot 0x2 of MovementHandlerAgentDirectControl (+0x18))
@@ -454,7 +454,7 @@ float MovementHandlerAgentDirectControl::GetMovementSpeed() {
     try {
         void* lock = &this->lock[0];  // src: GUESS (medium) lock sits in the 0x50 padding
         ((void (*)(void* lock))BSReadWriteLock_LockForRead)(lock);
-        float value = this->unk2C;  // src: GUESS (medium) unk2C is uint32 in header; read as float here
+        float value = this->movementSpeed;  // src: GUESS (medium) unk2C is uint32 in header; read as float here
         if (lock)
             BSReadWriteLock_UnlockForRead(lock);
         return value;  // src: GUESS (low)

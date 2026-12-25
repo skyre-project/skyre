@@ -515,9 +515,9 @@ struct Explosion_1407e3d50 : ExplosionBase {
         *(uint64_t*)&self->lifetime = 0x40400000ULL;
         *(uint64_t*)&self->radius = 0;
         self->damageMult = 1.0f;
-        self->unkC0 = nullptr;
-        self->unkC8 = nullptr;
-        self->unkD0 = nullptr;
+        self->phantom = nullptr;
+        self->firstTarget = nullptr;
+        self->nextTargetNode = nullptr;
         self->sound01.soundID = 0xFFFFFFFFU;
         self->sound01.assumeSuccess = false;
         self->sound01.state = 0;
@@ -531,7 +531,7 @@ struct Explosion_1407e3d50 : ExplosionBase {
         self->magicCaster = nullptr;
         self->weaponSource = nullptr;
         *(uint64_t*)&self->frameCount = 0;
-        *(uint64_t*)&self->unk124.y = 0;
+        *(uint64_t*)&self->impactPosition.y = 0;
         *(uint64_t*)&self->negativeVelocity.x = 0;
         self->negativeVelocity.z = 0.0f;
         self->damage = -1.0f;
@@ -592,9 +592,9 @@ struct Explosion_1407e3d50 : ExplosionBase {
         }
         *(Helper68**)&self->magicCaster = helperObj;
 
-        self->unk124.x = NiPoint3_ZERO;
-        self->unk124.y = g_HighProcessData_ctor_float;
-        self->unk124.z = g_HighProcessData_ctor_float_2;
+        self->impactPosition.x = NiPoint3_ZERO;
+        self->impactPosition.y = g_HighProcessData_ctor_float;
+        self->impactPosition.z = g_HighProcessData_ctor_float_2;
         self->negativeVelocity.x = NiPoint3_ZERO;
         self->negativeVelocity.y = g_HighProcessData_ctor_float;
         self->negativeVelocity.z = g_HighProcessData_ctor_float_2;
@@ -1029,9 +1029,9 @@ Explosion* Explosion::Construct_1407e3be0() {
     *(unsigned int*)&this->imodRadius = 0;
     // radius defaults to 1.0f (0x3F800000)
     *(unsigned int*)&this->damageMult = 0x3F800000u;
-    this->unkC0 = nullptr;
-    this->unkC8 = nullptr;
-    this->unkD0 = nullptr;
+    this->phantom = nullptr;
+    this->firstTarget = nullptr;
+    this->nextTargetNode = nullptr;
     *(unsigned char*)&this->sound01.assumeSuccess = 0;
     this->sound01.state = 0;
     // sound handles start with soundID = -1 (no sound)
@@ -1046,7 +1046,7 @@ Explosion* Explosion::Construct_1407e3be0() {
     *(long long*)&((TESObjectWEAP*)this->magicCaster) = 0;
     this->weaponSource = nullptr;
     *(long long*)&this->frameCount = 0;
-    *(long long*)&this->unk124.y = 0;
+    *(long long*)&this->impactPosition.y = 0;
     *(long long*)&this->negativeVelocity.x = 0;
     *(unsigned*)&this->negativeVelocity.z = 0;
     // damage = -1.0f (0xBF800000)
@@ -1054,9 +1054,9 @@ Explosion* Explosion::Construct_1407e3be0() {
     // unk140 = 1.0f and the adjacent field is cleared in the same 8-byte store
     *(long long*)&this->scale = 0x3F800000LL;
     // default vectors copied from float globals
-    this->unk124.x = NiPoint3_ZERO;
-    this->unk124.y = g_HighProcessData_ctor_float;
-    this->unk124.z = g_HighProcessData_ctor_float_2;
+    this->impactPosition.x = NiPoint3_ZERO;
+    this->impactPosition.y = g_HighProcessData_ctor_float;
+    this->impactPosition.z = g_HighProcessData_ctor_float_2;
     this->negativeVelocity.x = NiPoint3_ZERO;
     this->negativeVelocity.y = g_HighProcessData_ctor_float;
     this->negativeVelocity.z = g_HighProcessData_ctor_float_2;
@@ -1083,9 +1083,9 @@ void** Explosion::ReleaseMembers() {
     {
         TagScope tag;  // src: GUESS (low)
         // list head lives at unkC8; drained below
-        unsigned long long* listHead = (unsigned long long*)&this->unkC8;  // src: GUESS (medium)
+        unsigned long long* listHead = (unsigned long long*)&this->firstTarget;  // src: GUESS (medium)
     LABEL_2:
-        while (this->unkD0 || *listHead) {
+        while (this->nextTargetNode || *listHead) {
             Struct_1407e4090* bucket = (Struct_1407e4090*)*listHead;  // src: GUESS (low)
             if (bucket) {
                 unsigned long long i = (unsigned long long)bucket->unk10;  // src: GUESS (low)
@@ -1104,9 +1104,9 @@ void** Explosion::ReleaseMembers() {
                 Explosion_FreeChildNodes(&bucket->unk08, 0);
                 operator_delete_sized(bucket, 0x18);
             }
-            Struct_1407e5750* front = this->unkD0;  // src: GUESS (low)
+            Struct_1407e5750* front = this->nextTargetNode;  // src: GUESS (low)
             if (front) {
-                this->unkD0 = front->unk08;
+                this->nextTargetNode = front->unk08;
                 *listHead = (unsigned long long)front->unk00;
                 front->unk08 = 0;
                 ClearSinglyLinkedList_e9a20(front, 0);
@@ -1132,8 +1132,8 @@ void** Explosion::ReleaseMembers() {
     NiPointLight* lightRef = this->light;  // src: GUESS (medium)
     if (lightRef && _InterlockedExchangeAdd((volatile long*)&lightRef->_refCount, -1) == 1)
         lightRef->DeleteThis();
-    ClearSinglyLinkedList_e9a20(&this->unkC8, 0);
-    bhkSimpleShapePhantom* ref = (bhkSimpleShapePhantom*)this->unkC0;  // src: GUESS (medium)
+    ClearSinglyLinkedList_e9a20(&this->firstTarget, 0);
+    bhkSimpleShapePhantom* ref = (bhkSimpleShapePhantom*)this->phantom;  // src: GUESS (medium)
     if (ref && _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
         ((NiRefObject*)ref)->DeleteThis();
     NiPointer_Release_9adc0(&this->explosionDBHandle);
@@ -1346,7 +1346,7 @@ void Explosion::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     WriteStream((char*)buf, &this->frameCount, 4, 4);
     WriteStream((char*)buf, &this->hitTime, 4, 4);
     WriteStream((char*)buf, &this->damageMult, 4, 4);
-    WriteStream((char*)buf, &this->unk124, 12, 4);
+    WriteStream((char*)buf, &this->impactPosition, 12, 4);
     WriteStream((char*)buf, &this->negativeVelocity, 12, 4);
     WriteStream((char*)buf, &this->damage, 4, 4);
 
@@ -1407,14 +1407,14 @@ void Explosion::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_PDB 
         obj->DecRefCount();
     }
     this->damageMult = 1.0f;
-    this->unk124.x = NiPoint3_ZERO;
-    this->unk124.y = g_HighProcessData_ctor_float;
-    this->unk124.z = g_HighProcessData_ctor_float_2;
+    this->impactPosition.x = NiPoint3_ZERO;
+    this->impactPosition.y = g_HighProcessData_ctor_float;
+    this->impactPosition.z = g_HighProcessData_ctor_float_2;
     this->negativeVelocity.x = NiPoint3_ZERO;
     this->negativeVelocity.y = g_HighProcessData_ctor_float;
     this->negativeVelocity.z = g_HighProcessData_ctor_float_2;
-    while (this->unkD0 != 0 || this->unkC8 != 0) {
-        Struct_1407e4090* blk = this->unkC8;  // src: GUESS (medium) (current queue block)
+    while (this->nextTargetNode != 0 || this->firstTarget != 0) {
+        Struct_1407e4090* blk = this->firstTarget;  // src: GUESS (medium) (current queue block)
         if (blk) {
             Struct_1407e4090* next = (Struct_1407e4090*)blk->unk10;  // src: GUESS (medium) (head of node chain)
             if (next) {
@@ -1434,15 +1434,15 @@ void Explosion::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_PDB 
             ((void* (*)(void** a1))Explosion_FreeChildNodes)(&blk->unk08);
             operator_delete_sized(blk, 0x18);
         }
-        Struct_1407e5750* pend = this->unkD0;  // src: GUESS (medium) (pending block list head)
+        Struct_1407e5750* pend = this->nextTargetNode;  // src: GUESS (medium) (pending block list head)
         if (pend) {
-            this->unkD0 = pend->unk08;
-            this->unkC8 = pend->unk00;
+            this->nextTargetNode = pend->unk08;
+            this->firstTarget = pend->unk00;
             pend->unk08 = 0;
             ClearNodeList_e9fd0((long long*)pend, 0, 0);
             operator_delete_sized(pend, 0x10);
         } else {
-            this->unkC8 = 0;
+            this->firstTarget = 0;
         }
     }
 }
@@ -1453,15 +1453,15 @@ void Explosion::FindTargets() {
     SKD_FN(1407e5a70);
     // Seeds the output list with the player entry before walking the actor array.
     unsigned* playerEntry = (unsigned*)Explosion_AddTarget(this, g_pPlayer, false, true);  // src: GUESS (low)
-    if (this->unkC0) {
+    if (this->phantom) {
         char* filter = (char*)this->GetOwnerActor();  // src: GUESS (low)
         int loopIndex = 0;  // src: GUESS (high)
-        Struct_1407e5a70_processList* processList = (Struct_1407e5a70_processList*)*(char**)&((bhkSerializable*)(*(uint64_t*)&this->unkC0))->referencedObject;  // src: GUESS (medium)
+        Struct_1407e5a70_processList* processList = (Struct_1407e5a70_processList*)*(char**)&((bhkSerializable*)(*(uint64_t*)&this->phantom))->referencedObject;  // src: GUESS (medium)
         ((hkpPhantom*)processList)->ensureDeterministicOrder();
         if (processList->unk1A8 > 0) {
             long long byteOffset = 0;  // src: GUESS (high)
             do {
-                Struct_1407e5a70_procListA* procListA = (Struct_1407e5a70_procListA*)*(char**)&((bhkSerializable*)(*(uint64_t*)&this->unkC0))->referencedObject;  // src: GUESS (medium)
+                Struct_1407e5a70_procListA* procListA = (Struct_1407e5a70_procListA*)*(char**)&((bhkSerializable*)(*(uint64_t*)&this->phantom))->referencedObject;  // src: GUESS (medium)
                 ((hkpPhantom*)procListA)->ensureDeterministicOrder();
                 NiAVObject* entry = (NiAVObject*)*(char**)(procListA->unk1A0 + byteOffset);  // src: GUESS (medium)
                 NiAVObject* collidable = TESHavokUtilities_FindCollidableObject(entry);  // src: GUESS (medium)
@@ -1470,7 +1470,7 @@ void Explosion::FindTargets() {
                 if (refr) {
                     Actor* actorPtr = (Actor*)((refr->formType == FormType::kActorCharacter) ? ((char*)refr) : nullptr);  // src: GUESS (medium)
                     if (!actorPtr || (!actorPtr->IsGhost() && (!filter || ((Actor*)filter)->CheckValidTarget(actorPtr)))) {
-                        Struct_1407e5a70_procListA* procListB = (Struct_1407e5a70_procListA*)*(char**)&((bhkSerializable*)(*(uint64_t*)&this->unkC0))->referencedObject;  // src: GUESS (medium)
+                        Struct_1407e5a70_procListA* procListB = (Struct_1407e5a70_procListA*)*(char**)&((bhkSerializable*)(*(uint64_t*)&this->phantom))->referencedObject;  // src: GUESS (medium)
                         ((hkpPhantom*)procListB)->ensureDeterministicOrder();
                         Struct_1407e5a70_procEntry* procEntry = (Struct_1407e5a70_procEntry*)*(char**)(procListB->unk1A0 + byteOffset);  // src: GUESS (medium)
                         bool flagResult = false;  // src: GUESS (low)
@@ -1502,7 +1502,7 @@ void Explosion::FindTargets() {
                 }
                 ++loopIndex;
                 byteOffset += 8;
-                Struct_1407e5a70_processList* procListC = (Struct_1407e5a70_processList*)*(char**)&((bhkSerializable*)(*(uint64_t*)&this->unkC0))->referencedObject;  // src: GUESS (medium)
+                Struct_1407e5a70_processList* procListC = (Struct_1407e5a70_processList*)*(char**)&((bhkSerializable*)(*(uint64_t*)&this->phantom))->referencedObject;  // src: GUESS (medium)
                 ((hkpPhantom*)procListC)->ensureDeterministicOrder();
                 if (loopIndex >= procListC->unk1A8)
                     break;
@@ -1708,7 +1708,7 @@ void Explosion::ProcessTargets() {
     const unsigned int kTargetsProcessed = 1 << 2;  // src: COMMONLIB (Explosion::Flags)
     this->flags |= kTargetsProcessed;
     const TargetNode* next;
-    for (const TargetNode* node = (const TargetNode*)&this->unkC8; node; node = next) {
+    for (const TargetNode* node = (const TargetNode*)&this->firstTarget; node; node = next) {
         next = node->next;
         const Target* const target = node->target;
         if (!next && !target) return;
@@ -1726,7 +1726,7 @@ void Explosion::ProcessTargets() {
 // (rbp+0x190, 0x38), collectors (rbp+0x5E0 ray hits, rbp+0x3C0 bodies, rbp+0x18 contact points).
 void Explosion::ApplyImpactDecals() {
     SKD_FN(1407e6850);
-    if (!this->unkC0)
+    if (!this->phantom)
         return;
     if ((int32_t)this->frameCount > 0) {
         uint32_t f = this->flags;
@@ -1764,9 +1764,9 @@ void Explosion::ApplyImpactDecals() {
     collector.earlyOut = kFloat_3p40282e38;
     sub_140b3b200();
     {
-        bhkSerializable* phantom = this->unkC0;
+        bhkSerializable* phantom = this->phantom;
         if (phantom->GetWorld1()) {
-            bhkSimpleShapePhantom_GetFixedClosestPoints(this->unkC0, &collector);
+            bhkSimpleShapePhantom_GetFixedClosestPoints(this->phantom, &collector);
             if (collector.numPoints >= 2)
                 quicksort_partition_records64(buf, 0, collector.numPoints - 1, 0);
         }
@@ -1842,7 +1842,7 @@ void Explosion::ApplyImpactDecals() {
                     _mm_store_ps((float*)((Struct_1407e6850_ray*)ray)->unk00, _mm_set_ps(0.0f, oz * toHavok, oy * toHavok, ox * toHavok));
                     _mm_store_ps((float*)((Struct_1407e6850_ray*)ray)->unk90, _mm_set_ps(0.0f, dz * toHavok, dy * toHavok, dx * toHavok));
                     {
-                        char* body = ((char*)this->unkC0->referencedObject);
+                        char* body = ((char*)this->phantom->referencedObject);
                         *(uint32_t*)&((Struct_1407e6850_ray*)ray)->unk24 = body ? ((Struct_1407e6850_body*)body)->unk4C : 0;
                     }
                     *(void**)&((Struct_1407e6850_ray*)ray)->unkB8 = &rayHits;
@@ -1891,9 +1891,9 @@ void Explosion::ApplyImpactDecals() {
                         } while (!hitFound);
 
                         if (hitFound) {
-                            this->unk124.x = posGame[0];
-                            this->unk124.y = posGame[1];
-                            this->unk124.z = posGame[2];
+                            this->impactPosition.x = posGame[0];
+                            this->impactPosition.y = posGame[1];
+                            this->impactPosition.z = posGame[2];
                             float* normDst = (float*)&this->negativeVelocity;
                             if (NiPoint3_ZERO == normDst[0] && g_HighProcessData_ctor_float == normDst[1] && g_HighProcessData_ctor_float_2 == normDst[2]) {
                                 normDst[0] = norm[0];
@@ -2056,9 +2056,9 @@ void Explosion::ApplyImpactDecals() {
                                                         *(uint8_t*)&((Struct_1407e6850_dd*)dd)->unkBF = 0;
                                                         *(uint32_t*)&((Struct_1407e6850_dd*)dd)->unkC0 = 0;
 
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk00 = this->unk124.x;
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk04 = this->unk124.y;
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk08 = this->unk124.z;
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk00 = this->impactPosition.x;
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk04 = this->impactPosition.y;
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk08 = this->impactPosition.z;
                                                         *(float*)&((Struct_1407e6850_dd*)dd)->unk0C = normDst[0];
                                                         *(float*)&((Struct_1407e6850_dd*)dd)->unk10 = normDst[1];
                                                         *(float*)&((Struct_1407e6850_dd*)dd)->unk14 = normDst[2];
@@ -2411,12 +2411,12 @@ long long Explosion::Release3DRelatedData() {
                 sub_14104ca70(obj3D, 1, 0);
         }
         *tlsTag = 0x34;
-        bhkSerializable* unkC0Obj = (bhkSerializable*)*(char**)&(*(uint64_t*)&this->unkC0);  // src: GUESS (low)
+        bhkSerializable* unkC0Obj = (bhkSerializable*)*(char**)&(*(uint64_t*)&this->phantom);  // src: GUESS (low)
         if (unkC0Obj)
             ((void (*)(char*))(*(const bhkSerializable_vtbl**)unkC0Obj)->RemoveFromCurrentWorld)((char*)unkC0Obj);
-        NiRefObject* unkC0Ref = (NiRefObject*)*(volatile long**)&(*(uint64_t*)&this->unkC0);  // src: GUESS (low)
+        NiRefObject* unkC0Ref = (NiRefObject*)*(volatile long**)&(*(uint64_t*)&this->phantom);  // src: GUESS (low)
         if (unkC0Ref) {
-            this->unkC0 = nullptr;
+            this->phantom = nullptr;
             if (_InterlockedExchangeAdd((volatile long*)&unkC0Ref->_refCount, -1) == 1)
                 unkC0Ref->DeleteThis();
         }

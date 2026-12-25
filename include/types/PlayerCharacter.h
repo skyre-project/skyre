@@ -615,12 +615,12 @@ struct PlayerCharacter : public Character {
     uint32_t mostRecentAction;                // 8A0  PLAYER_ACTION
     uint32_t actorDoingPlayerCommand;         // 8A4  ActorHandle
     unsigned char grabSpring[0x28];                    // 8A8  BSTSmallArray<hkRefPtr<bhkMouseSpringAction>, 4>
-    int32_t unk8D0;                           // 8D0  std::int32_t
+    int32_t grabSpringCount;                  // 8D0  std::int32_t  // src: GUESS (confidence: high) (size word of the grabSpring array; nonzero means springs are destroyed)
     unsigned char _pad_8D4[0x4];
     uint32_t grabbedObject;                   // 8D8  ObjectRefHandle
     float grabObjectWeight;                   // 8DC
     float grabDistance;                       // 8E0
-    float unk8E4;                             // 8E4
+    float openCloseActivateTimer;             // 8E4  // src: GUESS (confidence: medium) (set to 5 s on activating an open/close object, counts down to clear its flag)
     uint64_t unk8E8;                          // 8E8  std::uint64_t
     uint32_t secondsToSleepPerUpdate;         // 8F0  std::uint32_t  // src: FO4_PDB +0x8F0 (old: unk8F0)
     uint32_t sleepSeconds;                    // 8F4  std::uint32_t
@@ -651,7 +651,7 @@ struct PlayerCharacter : public Character {
     int32_t characterSeed;                    // 990  std::int32_t
     uint32_t unk994;                          // 994  std::uint32_t
     TESForm* lastKnownGoodLocation;           // 998
-    uint32_t unk9A0;                          // 9A0  std::uint32_t
+    uint32_t cachedSoundID;                   // 9A0  std::uint32_t  // src: GUESS (confidence: medium) (sound id remembered so the same cached sound handle can be replayed)
     uint32_t unk9A4;                          // 9A4  std::uint32_t
     BSLight* firstPersonLight;                // 9A8  NiPointer<BSLight>
     BSLight* thirdPersonLight;                // 9B0  NiPointer<BSLight>
@@ -659,7 +659,7 @@ struct PlayerCharacter : public Character {
     float lastDropAngleMod;                   // 9BC
     Struct_14073b010* skills;                 // 9C0  PlayerSkills*  (retail code: Struct_14073b010)
     uint32_t autoAimActor;                    // 9C8  ActorHandle
-    uint32_t unk9CC;                          // 9CC  RefHandle
+    uint32_t lockedTargetHandle;              // 9CC  RefHandle  // src: GUESS (confidence: high) (target while the dragon ride target lock is on; camera copies it as lock handle)
     uint64_t unk9D0;                          // 9D0  std::uint64_t
     NiAVObject* targeted3D;                   // 9D8  NiPointer<NiAVObject>
     CombatGroup* combatGroup;                 // 9E0
@@ -673,7 +673,7 @@ struct PlayerCharacter : public Character {
     float drawSheatheSafetyTimer;             // A28
     uint32_t unkA2C;                          // A2C  std::uint32_t
     uint8_t unkA30[160];                      // A30  std::uint8_t [0xA0]
-    uint32_t unkAD0;                          // AD0  std::uint32_t
+    uint32_t attackingCombatantCount;         // AD0  std::uint32_t  // src: GUESS (confidence: medium) (counts enemies targeting the player, recently seeing and in attack range)
     uint32_t activeCombatantCount;            // AD4  std::uint32_t  // src: FO4_PDB +0xAD4 (old: unkAD4)
     BGSLocation* currentLocation;             // AD8
     clib::AITimeStamp cachedVelocityTimeStamp; // AE0  AITimeStamp
@@ -707,9 +707,9 @@ struct PlayerCharacter : public Character {
     uint64_t unkB90;                          // B90  std::uint64_t
     int32_t unkB98;                           // B98  std::int32_t
     uint32_t padB9C;                          // B9C  std::uint32_t
-    uint64_t unkBA0;                          // BA0  std::uint64_t
+    uint64_t currentAlchemyEffect;            // BA0  std::uint64_t  // src: GUESS (confidence: high) (set to the effect while its strength is computed; a condition reads its keywords)
     InventoryEntryData* temperingItem;        // BA8
-    clib::BSTSmallArray<32> unkBB0;           // BB0  BSTSmallArray<void*, 4>
+    clib::BSTSmallArray<32> bowDrawTimers;    // BB0  BSTSmallArray<void*, 4>  // src: GUESS (confidence: medium) (per-shot records of draw time and tick stamp, filled only for bows)
     Struct_14075d0a0* preTransformationData;  // BE0  PreTransformationData*  (retail code: Struct_14075d0a0)
     clib::PlayerCharacter__PlayerFlags playerFlags; // BE8  PlayerFlags
 
@@ -995,7 +995,7 @@ static_assert(offsetof(PlayerCharacter, data) == 0x40, "PlayerCharacter layout")
 static_assert(offsetof(PlayerCharacter, parentCell) == 0x60, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, loadedData) == 0x68, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, extraList) == 0x70, "PlayerCharacter layout");
-static_assert(offsetof(PlayerCharacter, unk90) == 0x90, "PlayerCharacter layout");
+static_assert(offsetof(PlayerCharacter, referenceLock) == 0x90, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, refScale) == 0x98, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, modelState) == 0x9A, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, preDestroyed) == 0x9B, "PlayerCharacter layout");
@@ -1027,7 +1027,7 @@ static_assert(offsetof(PlayerCharacter, underWaterTimer) == 0x114, "PlayerCharac
 static_assert(offsetof(PlayerCharacter, thiefCrimeStamp) == 0x118, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, actionValue) == 0x11C, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, timerOnAction) == 0x120, "PlayerCharacter layout");
-static_assert(offsetof(PlayerCharacter, unk124) == 0x124, "PlayerCharacter layout");
+static_assert(offsetof(PlayerCharacter, headTrackNewTargetTimer) == 0x124, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, editorLocCoord) == 0x128, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, editorLocRot) == 0x134, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, editorLocForm) == 0x138, "PlayerCharacter layout");
@@ -1040,7 +1040,7 @@ static_assert(offsetof(PlayerCharacter, vendorFaction) == 0x168, "PlayerCharacte
 static_assert(offsetof(PlayerCharacter, calculateVendorFactionTimer) == 0x170, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, emotionType) == 0x174, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, emotionValue) == 0x178, "PlayerCharacter layout");
-static_assert(offsetof(PlayerCharacter, unk17C) == 0x17C, "PlayerCharacter layout");
+static_assert(offsetof(PlayerCharacter, speakingEmotionValue) == 0x17C, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, unk180) == 0x180, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, intimidateBribeDayStamp) == 0x184, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, castPowerItems) == 0x188, "PlayerCharacter layout");
@@ -1048,7 +1048,7 @@ static_assert(offsetof(PlayerCharacter, addedSpells) == 0x190, "PlayerCharacter 
 static_assert(offsetof(PlayerCharacter, magicCasters) == 0x1A8, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, selectedSpells) == 0x1C8, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, selectedPower) == 0x1E8, "PlayerCharacter layout");
-static_assert(offsetof(PlayerCharacter, unk1F0) == 0x1F0, "PlayerCharacter layout");
+static_assert(offsetof(PlayerCharacter, cartHandle) == 0x1F0, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, pad1F4) == 0x1F4, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, race) == 0x1F8, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, equippedWeight) == 0x200, "PlayerCharacter layout");
@@ -1066,9 +1066,9 @@ static_assert(offsetof(PlayerCharacter, armorRating) == 0x270, "PlayerCharacter 
 static_assert(offsetof(PlayerCharacter, armorBaseFactorSum) == 0x274, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, soundCallBackSet) == 0x278, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, unk279) == 0x279, "PlayerCharacter layout");
-static_assert(offsetof(PlayerCharacter, unk27A) == 0x27A, "PlayerCharacter layout");
+static_assert(offsetof(PlayerCharacter, hasRagDoll) == 0x27A, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, unk27B) == 0x27B, "PlayerCharacter layout");
-static_assert(offsetof(PlayerCharacter, unk27C) == 0x27C, "PlayerCharacter layout");
+static_assert(offsetof(PlayerCharacter, visibilityFlags) == 0x27C, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, unk280) == 0x280, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, unk288) == 0x288, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, unk290) == 0x290, "PlayerCharacter layout");
@@ -1154,11 +1154,11 @@ static_assert(offsetof(PlayerCharacter, playerActionObjects) == 0x7EC, "PlayerCh
 static_assert(offsetof(PlayerCharacter, mostRecentAction) == 0x8A0, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, actorDoingPlayerCommand) == 0x8A4, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, grabSpring) == 0x8A8, "PlayerCharacter layout");
-static_assert(offsetof(PlayerCharacter, unk8D0) == 0x8D0, "PlayerCharacter layout");
+static_assert(offsetof(PlayerCharacter, grabSpringCount) == 0x8D0, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, grabbedObject) == 0x8D8, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, grabObjectWeight) == 0x8DC, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, grabDistance) == 0x8E0, "PlayerCharacter layout");
-static_assert(offsetof(PlayerCharacter, unk8E4) == 0x8E4, "PlayerCharacter layout");
+static_assert(offsetof(PlayerCharacter, openCloseActivateTimer) == 0x8E4, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, unk8E8) == 0x8E8, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, secondsToSleepPerUpdate) == 0x8F0, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, sleepSeconds) == 0x8F4, "PlayerCharacter layout");
@@ -1189,7 +1189,7 @@ static_assert(offsetof(PlayerCharacter, totalPlayingTime) == 0x988, "PlayerChara
 static_assert(offsetof(PlayerCharacter, characterSeed) == 0x990, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, unk994) == 0x994, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, lastKnownGoodLocation) == 0x998, "PlayerCharacter layout");
-static_assert(offsetof(PlayerCharacter, unk9A0) == 0x9A0, "PlayerCharacter layout");
+static_assert(offsetof(PlayerCharacter, cachedSoundID) == 0x9A0, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, unk9A4) == 0x9A4, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, firstPersonLight) == 0x9A8, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, thirdPersonLight) == 0x9B0, "PlayerCharacter layout");
@@ -1197,7 +1197,7 @@ static_assert(offsetof(PlayerCharacter, dropAngleMod) == 0x9B8, "PlayerCharacter
 static_assert(offsetof(PlayerCharacter, lastDropAngleMod) == 0x9BC, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, skills) == 0x9C0, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, autoAimActor) == 0x9C8, "PlayerCharacter layout");
-static_assert(offsetof(PlayerCharacter, unk9CC) == 0x9CC, "PlayerCharacter layout");
+static_assert(offsetof(PlayerCharacter, lockedTargetHandle) == 0x9CC, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, unk9D0) == 0x9D0, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, targeted3D) == 0x9D8, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, combatGroup) == 0x9E0, "PlayerCharacter layout");
@@ -1211,7 +1211,7 @@ static_assert(offsetof(PlayerCharacter, chaseTimer) == 0xA24, "PlayerCharacter l
 static_assert(offsetof(PlayerCharacter, drawSheatheSafetyTimer) == 0xA28, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, unkA2C) == 0xA2C, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, unkA30) == 0xA30, "PlayerCharacter layout");
-static_assert(offsetof(PlayerCharacter, unkAD0) == 0xAD0, "PlayerCharacter layout");
+static_assert(offsetof(PlayerCharacter, attackingCombatantCount) == 0xAD0, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, activeCombatantCount) == 0xAD4, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, currentLocation) == 0xAD8, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, cachedVelocityTimeStamp) == 0xAE0, "PlayerCharacter layout");
@@ -1245,8 +1245,8 @@ static_assert(offsetof(PlayerCharacter, unkB88) == 0xB88, "PlayerCharacter layou
 static_assert(offsetof(PlayerCharacter, unkB90) == 0xB90, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, unkB98) == 0xB98, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, padB9C) == 0xB9C, "PlayerCharacter layout");
-static_assert(offsetof(PlayerCharacter, unkBA0) == 0xBA0, "PlayerCharacter layout");
+static_assert(offsetof(PlayerCharacter, currentAlchemyEffect) == 0xBA0, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, temperingItem) == 0xBA8, "PlayerCharacter layout");
-static_assert(offsetof(PlayerCharacter, unkBB0) == 0xBB0, "PlayerCharacter layout");
+static_assert(offsetof(PlayerCharacter, bowDrawTimers) == 0xBB0, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, preTransformationData) == 0xBE0, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, playerFlags) == 0xBE8, "PlayerCharacter layout");

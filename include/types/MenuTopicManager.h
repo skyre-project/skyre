@@ -59,10 +59,10 @@ struct MenuTopicManager {
     bool shutMenu;                            // B3
     bool rumorTopicAdded;                     // B4
     bool waitingToAdvance;                    // B5
-    bool unkB6;                               // B6
-    bool unkB7;                               // B7
-    bool unkB8;                               // B8
-    bool unkB9;                               // B9
+    bool advanceRequested;                    // B6  // src: GUESS (confidence: high) (UpdateSpeaker advances the dialogue when set; AdvanceDialogue clears it)
+    bool skipFirstDialogue;                   // B7  // src: GUESS (confidence: medium) (when set, line selection starts at the second entry of the dialogue list)
+    bool topicListPending;                    // B8  // src: GUESS (confidence: medium) (when set, the next advance shows the topic list)
+    bool skipNextVoiceAdvance;                // B9  // src: GUESS (confidence: medium) (when set, the voice end callback does not advance the dialogue and clears it)
     bool canSkip;                             // BA
     bool unkBB;                               // BB
     uint16_t padBC;                           // BC  std::uint16_t
@@ -123,10 +123,10 @@ static_assert(offsetof(MenuTopicManager, forceGoodbye) == 0xB2, "MenuTopicManage
 static_assert(offsetof(MenuTopicManager, shutMenu) == 0xB3, "MenuTopicManager layout");
 static_assert(offsetof(MenuTopicManager, rumorTopicAdded) == 0xB4, "MenuTopicManager layout");
 static_assert(offsetof(MenuTopicManager, waitingToAdvance) == 0xB5, "MenuTopicManager layout");
-static_assert(offsetof(MenuTopicManager, unkB6) == 0xB6, "MenuTopicManager layout");
-static_assert(offsetof(MenuTopicManager, unkB7) == 0xB7, "MenuTopicManager layout");
-static_assert(offsetof(MenuTopicManager, unkB8) == 0xB8, "MenuTopicManager layout");
-static_assert(offsetof(MenuTopicManager, unkB9) == 0xB9, "MenuTopicManager layout");
+static_assert(offsetof(MenuTopicManager, advanceRequested) == 0xB6, "MenuTopicManager layout");
+static_assert(offsetof(MenuTopicManager, skipFirstDialogue) == 0xB7, "MenuTopicManager layout");
+static_assert(offsetof(MenuTopicManager, topicListPending) == 0xB8, "MenuTopicManager layout");
+static_assert(offsetof(MenuTopicManager, skipNextVoiceAdvance) == 0xB9, "MenuTopicManager layout");
 static_assert(offsetof(MenuTopicManager, canSkip) == 0xBA, "MenuTopicManager layout");
 static_assert(offsetof(MenuTopicManager, unkBB) == 0xBB, "MenuTopicManager layout");
 static_assert(offsetof(MenuTopicManager, padBC) == 0xBC, "MenuTopicManager layout");

@@ -164,7 +164,7 @@ static_assert(offsetof(BSLODTriShape, flags) == 0xF4, "BSLODTriShape layout");
 static_assert(offsetof(BSLODTriShape, userData) == 0xF8, "BSLODTriShape layout");
 static_assert(offsetof(BSLODTriShape, fadeAmount) == 0x100, "BSLODTriShape layout");
 static_assert(offsetof(BSLODTriShape, lastUpdatedFrameCounter) == 0x104, "BSLODTriShape layout");
-static_assert(offsetof(BSLODTriShape, unk108) == 0x108, "BSLODTriShape layout");
+static_assert(offsetof(BSLODTriShape, lodMode) == 0x108, "BSLODTriShape layout");
 static_assert(offsetof(BSLODTriShape, flags02) == 0x109, "BSLODTriShape layout");
 static_assert(offsetof(BSLODTriShape, unk10A) == 0x10A, "BSLODTriShape layout");
 static_assert(offsetof(BSLODTriShape, pad10C) == 0x10C, "BSLODTriShape layout");

@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderHDRDownSample16Lum, psConstantNames) ==
 static_assert(offsetof(BSImagespaceShaderHDRDownSample16Lum, samplerNames) == 0x168, "BSImagespaceShaderHDRDownSample16Lum layout");
 static_assert(offsetof(BSImagespaceShaderHDRDownSample16Lum, uavNames) == 0x180, "BSImagespaceShaderHDRDownSample16Lum layout");
 static_assert(offsetof(BSImagespaceShaderHDRDownSample16Lum, computeShader) == 0x198, "BSImagespaceShaderHDRDownSample16Lum layout");
-static_assert(offsetof(BSImagespaceShaderHDRDownSample16Lum, unk1A0) == 0x1A0, "BSImagespaceShaderHDRDownSample16Lum layout");
+static_assert(offsetof(BSImagespaceShaderHDRDownSample16Lum, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderHDRDownSample16Lum layout");
 static_assert(offsetof(BSImagespaceShaderHDRDownSample16Lum, isComputeShader) == 0x1A1, "BSImagespaceShaderHDRDownSample16Lum layout");

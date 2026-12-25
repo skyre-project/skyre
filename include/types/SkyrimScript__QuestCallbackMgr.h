@@ -29,21 +29,21 @@ struct SkyrimScript__QuestCallbackMgr {
     void* __vftable_BSTEventSink;             // 08
     void* __vftable_BSTEventSink_10;          // 10
     uint8_t unk18[4];                         // 18  std::uint8_t [0x4]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint32_t unk1C;                           // 1C  std::uint32_t
+    uint32_t questStartCallbacksLock;         // 1C  std::uint32_t  // src: GUESS (confidence: high) (lock taken in WaitForQuestStartImpl around its callback table)
     unsigned char _pad_20[0x8];
     uint8_t unk28[8];                         // 28  src: SHAPE (embedded object: only its address is taken)
-    uint8_t unk30[4];                         // 30  std::uint8_t [0x4]
+    uint8_t questStartCallbacks[4];           // 30  std::uint8_t [0x4]  // src: GUESS (confidence: medium) (callback table filled by WaitForQuestStartImpl under its own lock)
     uint32_t unk34;                           // 34  std::uint32_t
     unsigned char _pad_38[0x4];
     uint32_t unk3C;                           // 3C  std::uint32_t
     uint64_t unk40;                           // 40  std::uint64_t
     unsigned char _pad_48[0x8];
     uint64_t unk50;                           // 50  std::uint64_t
-    uint64_t unk58;                           // 58  std::uint64_t
-    clib::BSTScatterTable unk60;              // 60  BSTScatterTable
-    uint64_t unk90;                           // 90  std::uint64_t
+    uint64_t questStageCallbacksLock;         // 58  std::uint64_t  // src: GUESS (confidence: high) (spin lock taken around every use of the quest stage callback table)
+    clib::BSTScatterTable questStageCallbacks; // 60  BSTScatterTable  // src: GUESS (confidence: high) (table that WaitForQuestStage adds to and the stage done event looks up)
+    uint64_t eventProcessedCallbacksLock;     // 90  std::uint64_t  // src: GUESS (confidence: medium) (lock of the table that the event processed handler looks up)
     uint8_t unk98[8];                         // 98  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unkA0[4];                         // A0  std::uint8_t [0x4]
+    uint8_t eventProcessedCallbacks[4];       // A0  std::uint8_t [0x4]  // src: GUESS (confidence: medium) (third saved callback table, served by the event processed handler)
     uint32_t unkA4;                           // A4  std::uint32_t
     unsigned char _pad_A8[0x4];
     uint32_t unkAC;                           // AC  std::uint32_t
@@ -69,18 +69,18 @@ static_assert(sizeof(SkyrimScript__QuestCallbackMgr) == 0xC8, "SkyrimScript__Que
 static_assert(offsetof(SkyrimScript__QuestCallbackMgr, __vftable_BSTEventSink) == 0x08, "SkyrimScript__QuestCallbackMgr layout");
 static_assert(offsetof(SkyrimScript__QuestCallbackMgr, __vftable_BSTEventSink_10) == 0x10, "SkyrimScript__QuestCallbackMgr layout");
 static_assert(offsetof(SkyrimScript__QuestCallbackMgr, unk18) == 0x18, "SkyrimScript__QuestCallbackMgr layout");
-static_assert(offsetof(SkyrimScript__QuestCallbackMgr, unk1C) == 0x1C, "SkyrimScript__QuestCallbackMgr layout");
+static_assert(offsetof(SkyrimScript__QuestCallbackMgr, questStartCallbacksLock) == 0x1C, "SkyrimScript__QuestCallbackMgr layout");
 static_assert(offsetof(SkyrimScript__QuestCallbackMgr, unk28) == 0x28, "SkyrimScript__QuestCallbackMgr layout");
-static_assert(offsetof(SkyrimScript__QuestCallbackMgr, unk30) == 0x30, "SkyrimScript__QuestCallbackMgr layout");
+static_assert(offsetof(SkyrimScript__QuestCallbackMgr, questStartCallbacks) == 0x30, "SkyrimScript__QuestCallbackMgr layout");
 static_assert(offsetof(SkyrimScript__QuestCallbackMgr, unk34) == 0x34, "SkyrimScript__QuestCallbackMgr layout");
 static_assert(offsetof(SkyrimScript__QuestCallbackMgr, unk3C) == 0x3C, "SkyrimScript__QuestCallbackMgr layout");
 static_assert(offsetof(SkyrimScript__QuestCallbackMgr, unk40) == 0x40, "SkyrimScript__QuestCallbackMgr layout");
 static_assert(offsetof(SkyrimScript__QuestCallbackMgr, unk50) == 0x50, "SkyrimScript__QuestCallbackMgr layout");
-static_assert(offsetof(SkyrimScript__QuestCallbackMgr, unk58) == 0x58, "SkyrimScript__QuestCallbackMgr layout");
-static_assert(offsetof(SkyrimScript__QuestCallbackMgr, unk60) == 0x60, "SkyrimScript__QuestCallbackMgr layout");
-static_assert(offsetof(SkyrimScript__QuestCallbackMgr, unk90) == 0x90, "SkyrimScript__QuestCallbackMgr layout");
+static_assert(offsetof(SkyrimScript__QuestCallbackMgr, questStageCallbacksLock) == 0x58, "SkyrimScript__QuestCallbackMgr layout");
+static_assert(offsetof(SkyrimScript__QuestCallbackMgr, questStageCallbacks) == 0x60, "SkyrimScript__QuestCallbackMgr layout");
+static_assert(offsetof(SkyrimScript__QuestCallbackMgr, eventProcessedCallbacksLock) == 0x90, "SkyrimScript__QuestCallbackMgr layout");
 static_assert(offsetof(SkyrimScript__QuestCallbackMgr, unk98) == 0x98, "SkyrimScript__QuestCallbackMgr layout");
-static_assert(offsetof(SkyrimScript__QuestCallbackMgr, unkA0) == 0xA0, "SkyrimScript__QuestCallbackMgr layout");
+static_assert(offsetof(SkyrimScript__QuestCallbackMgr, eventProcessedCallbacks) == 0xA0, "SkyrimScript__QuestCallbackMgr layout");
 static_assert(offsetof(SkyrimScript__QuestCallbackMgr, unkA4) == 0xA4, "SkyrimScript__QuestCallbackMgr layout");
 static_assert(offsetof(SkyrimScript__QuestCallbackMgr, unkAC) == 0xAC, "SkyrimScript__QuestCallbackMgr layout");
 static_assert(offsetof(SkyrimScript__QuestCallbackMgr, unkB0) == 0xB0, "SkyrimScript__QuestCallbackMgr layout");

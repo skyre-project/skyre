@@ -92,17 +92,17 @@ MovementPlannerAgentKeepOffset* MovementPlannerAgentKeepOffset::Construct_1407a8
     this->__vftable_IMovementPlannerAgent_ = MovementPlannerAgentKeepOffset_vftable_IMovementPlannerAgent;
     (*(void**)&static_cast<IMovementSetKeepOffsetFromActor&>(*this)) = MovementPlannerAgentKeepOffset_vftable_IMovementSetKeepOffsetFromActor;
     // zero-fills the 8-byte slot at 0x28
-    this->unk28 = nullptr;
-    BSReadWriteLock_ctor(&this->unk30);
-    this->unk38 = BSUntypedPointerHandle_16_10_hNull;
-    this->unk3C = NiPoint3_ZERO;
-    this->unk40 = g_HighProcessData_ctor_float;
-    this->unk44 = g_HighProcessData_ctor_float_2;
-    this->unk48 = NiPoint3_ZERO;
-    this->unk4C = g_HighProcessData_ctor_float;
-    this->unk50 = g_HighProcessData_ctor_float_2;
+    this->movementController = nullptr;
+    BSReadWriteLock_ctor(&this->dataLock);
+    this->targetHandle = BSUntypedPointerHandle_16_10_hNull;
+    this->offsetX = NiPoint3_ZERO;
+    this->offsetY = g_HighProcessData_ctor_float;
+    this->offsetZ = g_HighProcessData_ctor_float_2;
+    this->offsetAngleX = NiPoint3_ZERO;
+    this->offsetAngleY = g_HighProcessData_ctor_float;
+    this->offsetAngleZ = g_HighProcessData_ctor_float_2;
     // zero-fills unk54 and unk58 with one 8-byte store
-    *(unsigned long long*)(&this->unk54) = 0;
+    *(unsigned long long*)(&this->catchUpRadius) = 0;
     return this;
 }
 
@@ -112,10 +112,10 @@ void MovementPlannerAgentKeepOffset::Destruct_1407a8590() {
     (*(void**)this) = MovementPlannerAgentKeepOffset_vftable;
     this->__vftable_IMovementPlannerAgent_ = MovementPlannerAgentKeepOffset_vftable_IMovementPlannerAgent;
     (*(void**)&static_cast<IMovementSetKeepOffsetFromActor&>(*this)) = MovementPlannerAgentKeepOffset_vftable_IMovementSetKeepOffsetFromActor;
-    MovementControllerAI* ownedObj = (MovementControllerAI*)this->unk28;  // src: GUESS (low)
+    MovementControllerAI* ownedObj = (MovementControllerAI*)this->movementController;  // src: GUESS (low)
     if (ownedObj) {
         ((void (*)(void*, void*))(*(MovementControllerAI_vtbl**)ownedObj)->UnregisterInterface)(ownedObj, IMovementSetKeepOffsetFromActor_TypeString);
-        this->unk28 = 0;
+        this->movementController = 0;
     }
     IMovementInterface_dtor_15fa0((void**)this + 4);
     this->Destruct();
@@ -125,10 +125,10 @@ void MovementPlannerAgentKeepOffset::Destruct_1407a8590() {
 // sub_1407a8640: if (self->+0x28) call its vtable[4](obj, &DAT_14324fe48); then self->+0x28 = NULL
 void MovementPlannerAgentKeepOffset::Shutdown() {
     SKD_FN(1407a8640);
-    MovementControllerAI* obj = (MovementControllerAI*)this->unk28;  // src: GUESS (medium) object held at +0x28, type unknown
+    MovementControllerAI* obj = (MovementControllerAI*)this->movementController;  // src: GUESS (medium) object held at +0x28, type unknown
     if (obj) {
         ((void (*)(void*, void*))(*(MovementControllerAI_vtbl**)obj)->UnregisterInterface)(obj, IMovementSetKeepOffsetFromActor_TypeString);
-        this->unk28 = 0;
+        this->movementController = 0;
     }
 }
 
@@ -136,7 +136,7 @@ void MovementPlannerAgentKeepOffset::Shutdown() {
 long long MovementPlannerAgentKeepOffset::SaveGame(PathingStreamSaveGame* target /* src: GUESS (low) */) {
     SKD_FN(1407a8b90);
     Struct_1407a8b90_heldObj* heldObj = 0;  // src: GUESS (medium) out-param of BSPointerHandle::get
-    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->unk38, (char**)&heldObj);
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->targetHandle, (char**)&heldObj);
     Struct_1407a8b90_refObj* refObj = (Struct_1407a8b90_refObj*)heldObj;  // src: GUESS (medium) object behind the handle
     unsigned count;  // src: GUESS (medium) count read at refObj+0x14
     if (refObj)
@@ -144,14 +144,14 @@ long long MovementPlannerAgentKeepOffset::SaveGame(PathingStreamSaveGame* target
     else
         count = 0;
     ((void (*)(void*, unsigned))(*(PathingStreamSaveGame_vtbl**)(target))->DoWriteNumericID)(target, count);
-    target->DoWrite_1(this->unk3C);
-    target->DoWrite_1(this->unk40);
-    target->DoWrite_1(this->unk44);
-    target->DoWrite_1(this->unk48);
-    target->DoWrite_1(this->unk4C);
-    target->DoWrite_1(this->unk50);
-    target->DoWrite_1(this->unk54);
-    long long result = ((long long (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(target))->DoWrite_1)(target, this->unk58);
+    target->DoWrite_1(this->offsetX);
+    target->DoWrite_1(this->offsetY);
+    target->DoWrite_1(this->offsetZ);
+    target->DoWrite_1(this->offsetAngleX);
+    target->DoWrite_1(this->offsetAngleY);
+    target->DoWrite_1(this->offsetAngleZ);
+    target->DoWrite_1(this->catchUpRadius);
+    long long result = ((long long (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(target))->DoWrite_1)(target, this->followRadius);
     if (refObj) {
         // release the held ref; destroy when the low bits of the count reach zero
         result = (unsigned)_InterlockedDecrement(&refObj->unk28);
@@ -173,16 +173,16 @@ long long MovementPlannerAgentKeepOffset::LoadGame(PathingStreamLoadGame* reader
         // only actor characters get the extra value
         TESForm* actor = (form->formType == FormType::kActorCharacter) ? form : 0;  // src: GUESS (medium) (actor-type filter)
         if (actor)
-            this->unk38 = *Actor_GetActorHandle((char*)form, (unsigned*)&scratch);
+            this->targetHandle = *Actor_GetActorHandle((char*)form, (unsigned*)&scratch);
     }
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->unk3C);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->unk40);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->unk44);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->unk48);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->unk4C);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->unk50);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->unk54);
-    return ((long long (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->unk58);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->offsetX);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->offsetY);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->offsetZ);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->offsetAngleX);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->offsetAngleY);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->offsetAngleZ);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->catchUpRadius);
+    return ((long long (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->followRadius);
 }
 
 // sub_1407a8de0  name: MovementPlannerAgentKeepOffset::`scalar deleting destructor'  // src: LE_MAP (??_GMovementPlannerAgentKeepOffset@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementPlannerAgentKeepOffset)
@@ -193,10 +193,10 @@ MovementPlannerAgentKeepOffset* MovementPlannerAgentKeepOffset::DeletingDtor(cha
     (*(void**)this) = MovementPlannerAgentKeepOffset_vftable;
     this->__vftable_IMovementPlannerAgent_ = MovementPlannerAgentKeepOffset_vftable_IMovementPlannerAgent;
     (*(void**)&static_cast<IMovementSetKeepOffsetFromActor&>(*this)) = MovementPlannerAgentKeepOffset_vftable_IMovementSetKeepOffsetFromActor;
-    MovementControllerAI* iface = (MovementControllerAI*)this->unk28;  // src: GUESS (low)
+    MovementControllerAI* iface = (MovementControllerAI*)this->movementController;  // src: GUESS (low)
     if (iface) {
         ((void (*)(void*, void*))(*(MovementControllerAI_vtbl**)iface)->UnregisterInterface)(iface, IMovementSetKeepOffsetFromActor_TypeString);
-        this->unk28 = 0;
+        this->movementController = 0;
     }
     IMovementInterface_dtor_15fa0((void**)this + 4);
     this->Destruct();
@@ -210,7 +210,7 @@ MovementPlannerAgentKeepOffset* MovementPlannerAgentKeepOffset::DeletingDtor(cha
 int64_t MovementPlannerAgentKeepOffset::RegisterWithController_1407a8610(MovementControllerAI* a2) {
     SKD_FN(1407a8610);
     MovementPlannerAgentKeepOffset* a1 = this;
-    a1->unk28 = a2;
+    a1->movementController = a2;
     return ((int64_t (*)(void*, void*, void*))(*(MovementControllerAI_vtbl**)a2)->RegisterInterface)(a2, IMovementSetKeepOffsetFromActor_TypeString, ((Struct_1407a8610_a1_2*)a1)->unk20);
 }
 

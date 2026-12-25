@@ -166,11 +166,11 @@ void CombatBehaviorFaceAngle::Update() {
     Struct_1408bb510_resolvedRef* resolvedRef = 0;  // src: GUESS (medium) -- refcounted handle target, released at end
     Struct_1408bb510_target* target;  // src: GUESS (medium) -- attacker actor
     unsigned handle;  // src: GUESS (high) -- BSPointerHandle value
-    if (combatCtl->unkC8) {
-        target = (Struct_1408bb510_target*)combatCtl->unkD0;
+    if (combatCtl->useActorPointers) {
+        target = (Struct_1408bb510_target*)combatCtl->actor;
         handle = 0;
     } else {
-        handle = combatCtl->unk28;
+        handle = combatCtl->actorHandle;
         target = 0;
     }
     offsetY *= 256.0f;

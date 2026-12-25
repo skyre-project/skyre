@@ -585,7 +585,7 @@ inline void releaseRef(char* p) {
 inline void requestClose(char* self) {
     UIUtils_PlayMenuSound_920a0(g_pInterfaceStrings->uiMenuCancel.data);
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->statsMenu, 3, nullptr);
-    *(char*)&((StatsMenu*)self)->unk324 = 1;
+    *(char*)&((StatsMenu*)self)->shouldCloseTweenMenu = 1;
 }
 
 inline void freeStr(char* data) {
@@ -751,8 +751,8 @@ __forceinline void introDone(char* self, char* intro) {
         if (idle)
             idle->Activate(0, 0, kFloat_1_copy10, 0.0f, nullptr, 0);
     }
-    NiPointer_NiRefObject_assign(&((StatsMenu*)self)->unk2B8, ImageSpaceModifierInstanceForm_CreateInstance(g_strSkillMenuIdle));
-    UI3DSceneManager_AddImageSpaceMod(UI3DSceneManager_pInstance, &((StatsMenu*)self)->unk2B8);
+    NiPointer_NiRefObject_assign(&((StatsMenu*)self)->idleImageSpaceMod, ImageSpaceModifierInstanceForm_CreateInstance(g_strSkillMenuIdle));
+    UI3DSceneManager_AddImageSpaceMod(UI3DSceneManager_pInstance, &((StatsMenu*)self)->idleImageSpaceMod);
     char* tree = (char*)((StatsMenu*)self)->GetSkillNode(*(unsigned*)&((StatsMenu*)self)->selectedTree);
     if (!tree)
         return;
@@ -827,21 +827,21 @@ __forceinline unsigned onUpdate(char* self) {
         if (all)
             StatsMenu_InitializeScene((StatsMenu*)self);
     } else {
-        if (*(unsigned char*)&((StatsMenu*)self)->unk321) {
+        if (*(unsigned char*)&((StatsMenu*)self)->isMovieLoaded) {
             char* mv = *(char**)&((StatsMenu*)self)->uiMovie;
             ((VGetVar)(*(const GFxMovieView_vtbl**)mv)->GetVariable)(mv, &((StatsMenu*)self)->beastSkillHolder, "StatsMenuBaseInstance.BeastSkillHolder");  // class: GUESS (confidence: medium) (read, not recorded)
             StatsMenu_InitSkills(self);
             ((StatsMenu*)self)->SendDirectionToMovie();
             StatsMenu_SetPlayerInfo((IMenu*)self);
             StatsMenu_UpdateDescriptionCard((StatsMenu*)self);
-            ((StatsMenu*)self)->unk321 = 0;
+            ((StatsMenu*)self)->isMovieLoaded = 0;
             char* task = *(char**)&((StatsMenu*)self)->movieLoadTask;
             if (task) {
                 ((StatsMenu*)self)->movieLoadTask = nullptr;
                 releaseRef(task);
             }
         }
-        if (*(int*)&((StatsMenu*)self)->unk1D0 < 0x18)
+        if (*(int*)&((StatsMenu*)self)->constellationStage < 0x18)
             StatsMenu_AddConstellationStage(self);
     }
 
@@ -864,7 +864,7 @@ __forceinline unsigned onUpdate(char* self) {
 
     if (!*(unsigned char*)&((StatsMenu*)self)->is3dInitialized)
         goto tail;
-    if (*(unsigned*)&((StatsMenu*)self)->menuState - 2 > 1 && *(int*)&((StatsMenu*)self)->unk1D0 >= 0x18)
+    if (*(unsigned*)&((StatsMenu*)self)->menuState - 2 > 1 && *(int*)&((StatsMenu*)self)->constellationStage >= 0x18)
         updateScene(self);
     if (*(unsigned char*)&((StatsMenu*)self)->is3dInitialized) {
         g_Inventory3DManager_Render_int = 0;
@@ -906,7 +906,7 @@ __forceinline unsigned onHide(char* self, char* msg) {
         char* intro = *(char**)&((StatsMenu*)self)->cameraIntro;
         if (intro && *(int*)&((NiControllerSequence*)intro)->state && ((NiControllerSequence*)intro)->endKeyTime > ((NiControllerSequence*)intro)->lastScaledTime)
             return 1;
-        if (*(unsigned char*)&((StatsMenu*)self)->unk324)
+        if (*(unsigned char*)&((StatsMenu*)self)->shouldCloseTweenMenu)
             g_pUIMessageQueue->AddMessage((char*)&((InterfaceStrings*)strs)->tweenMenu.data, 3, nullptr);
         return 0;
     }
@@ -947,7 +947,7 @@ __forceinline unsigned onHide(char* self, char* msg) {
     ShowFaderMenu(0, 1, kFloat_0p5_copy3, 0, 0.0f);
     ((StatsMenu*)self)->UpdatePerkText(0);
     char* soundMgr = PlayerCamera_pInstance;  // src: GUESS (low) (global passed to the sound-stop/play helpers)
-    if (*(unsigned char*)&((StatsMenu*)self)->unk324)
+    if (*(unsigned char*)&((StatsMenu*)self)->shouldCloseTweenMenu)
         sub_1408f99e0(soundMgr);
     else
         sub_1408f99c0(soundMgr, 1);
@@ -1741,12 +1741,12 @@ StatsMenu* StatsMenu::Construct() {
 
     this->menuState = 2;
     this->statsNode = nullptr;
-    this->unk1D0 = 6;
+    this->constellationStage = 6;
     this->unk1D4.x = NiPoint3_ZERO;
     this->unk1D4.y = g_HighProcessData_ctor_float;
     this->unk1D4.z = g_HighProcessData_ctor_float_2;
 
-    *(uint64_t*)&this->unk1E0 = 0;
+    *(uint64_t*)&this->skyCameraPosition = 0;
     *(uint64_t*)&this->unk1E8 = 0;
     *(uint64_t*)&this->skillsLookAt.y = 0;
     *(uint64_t*)&this->starCameraOffset.x = 0;
@@ -1760,18 +1760,18 @@ StatsMenu* StatsMenu::Construct() {
     this->unk238 = 0;
     _ReadWriteBarrier();
 
-    *(uint64_t*)&this->unk250 = 0;
-    *(uint32_t*)&this->unk258 = 0;
-    *(uint64_t*)&this->unk26C = 0;
-    *(uint64_t*)&this->unk274 = 0;
-    *(uint64_t*)&this->unk27C = 0;
+    *(uint64_t*)&this->cameraStartPosX = 0;
+    *(uint32_t*)&this->cameraStartPosZ = 0;
+    *(uint64_t*)&this->cameraEndPosX = 0;
+    *(uint64_t*)&this->cameraEndPosZ = 0;
+    *(uint64_t*)&this->cameraAnimDuration = 0;
     this->cameraPosition = nullptr;
     this->cameraIntro = nullptr;
     this->cameraOutro = nullptr;
     this->idle = nullptr;
     this->skydomeNodeController = nullptr;
-    this->unk2B0 = nullptr;
-    this->unk2B8 = nullptr;
+    this->transitionImageSpaceMod = nullptr;
+    this->idleImageSpaceMod = nullptr;
     _ReadWriteBarrier();
 
     tmp_slot = &this->statsNodes;
@@ -1787,7 +1787,7 @@ StatsMenu* StatsMenu::Construct() {
     this->beastSkillHolder.type = 0;
     this->numSelectableTrees = 0x12;
     *(uint64_t*)&this->flags = 0x100;
-    *(uint16_t*)&this->unk324 = 0;
+    *(uint16_t*)&this->shouldCloseTweenMenu = 0;
 
     if (g_StatsMenu_flag == 0) {
         this->selectedTree = g_StatsMenu_int;
@@ -1802,7 +1802,7 @@ StatsMenu* StatsMenu::Construct() {
 
     this->screenHeight = (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_34;
     this->screenWidth = (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_33;
-    *(uint64_t*)&this->unk1E0 = 0;
+    *(uint64_t*)&this->skyCameraPosition = 0;
     this->unk1E8 = 0;
 
     float f0 = fStatsSkillsLookAtX;
@@ -2454,7 +2454,7 @@ __forceinline void HighlightSkill(StatsMenu* menu) {
 __forceinline void TurnSky(StatsMenu* menu, float right, float up) {
     const unsigned char kMustStay = 1 << 2;  // src: GUESS (medium)
     const int kHide = 3;  // src: COMMONLIB (UI_MESSAGE_TYPE)
-    menu->unk320 = 0;
+    menu->hasReachedTree = 0;
     if (up < -0.9f && !(((const unsigned char*)&g_pPlayer->playerFlags)[1] & kMustStay)) {
         UIUtils_PlayMenuSound_920a0(g_pInterfaceStrings->uiMenuCancel.data);
         g_pUIMessageQueue->AddMessage((char*)&g_pInterfaceStrings->statsMenu, kHide, nullptr);
@@ -2559,7 +2559,7 @@ __forceinline View ViewOfStar(StatsMenu* menu, Star* star) {
     StatsMenu_GetNodeInfo((char*)menu, (long long*)&camera, &perk, (long long**)&menu->statsNode);  // GetNodeInfo
     if (camera && menu->statsNode) {
         view.place = PlaceOf(camera);
-        view.direction = view.place - ((const Vector&)menu->starLookAt + PlaceOf(menu->statsNode->unk50));
+        view.direction = view.place - ((const Vector&)menu->starLookAt + PlaceOf(menu->statsNode->node3D));
     }
     StatsMenu_UpdateDescriptionCard(menu);
     return view;
@@ -2570,7 +2570,7 @@ __forceinline View GoBackToSky(StatsMenu* menu, const NiNode* skill) {
     menu->UpdatePerkText(0);
     menu->SendDirectionToMovie();
     menu->menuState = kSky;
-    view.place = *(const Vector*)&menu->unk1E0;
+    view.place = *(const Vector*)&menu->skyCameraPosition;
     view.direction = view.place - (PlaceOf(skill) + (const Vector&)menu->skillsLookAt);
     menu->InitSkills();
     StatsMenu_UpdateDescriptionCard(menu);
@@ -2691,7 +2691,7 @@ void StatsMenu::UpdatePlayerInfo() {
 void StatsMenu::AddConstellationStage() {
     SKD_FN(14097eef0);
     unsigned int actorValueId = 0x9E;  // src: GUESS (medium) (passed to ActorValueList::GetActorValueInfo)
-    int stage = this->unk1D0;  // src: GUESS (low)
+    int stage = this->constellationStage;  // src: GUESS (low)
     if (stage == 7) {
         actorValueId = 0x9F;
     } else if (stage > 7) {
@@ -2707,7 +2707,7 @@ void StatsMenu::AddConstellationStage() {
     ActorValueInfo* avInfo = (ActorValueInfo*)ActorValueList_GetActorValueInfo(actorValueId);  // src: GUESS (medium) (ActorValueList::GetActorValueInfo result)
     BGSSkillPerkTreeNode* avInfoNode = avInfo->perkTree;  // src: GUESS (low)
     if (avInfoNode && (!(g_StatsMenu_flag) || (actorValueId - 0x9E) <= 1)) {
-        long long collected = (long long)this->GetSkillNode((int)this->unk1D0 - 6);  // src: GUESS (low)
+        long long collected = (long long)this->GetSkillNode((int)this->constellationStage - 6);  // src: GUESS (low)
         if (collected) {
             BSFadeNode* obj90 = this->linesNode;
             BSFadeNode* obj88 = this->starsNode;
@@ -2762,7 +2762,7 @@ void StatsMenu::AddConstellationStage() {
             }
         }
     }
-    ++*(int*)&this->unk1D0;
+    ++*(int*)&this->constellationStage;
 }
 
 // sub_14097fa20  name: StatsMenu::UpdatePerkText  // src: EXE ('StatsMenu.PerkNamesA')
@@ -2845,19 +2845,19 @@ void StatsMenu::InitOrderedSkills() {
 // locals: src: GUESS (confidence: medium) (named from their use)
 void StatsMenu::StartCameraAnimating(Opaque_140980280_a2* a2, unsigned int* blendColor /* src: GUESS (medium) */, float value /* src: GUESS (low) */) {
     SKD_FN(140980280);
-    this->unk27C = value;
-    float* startRotation = &this->unk240;
+    this->cameraAnimDuration = value;
+    float* startRotation = &this->cameraStartRotation;
     *(float*)&this->unk278 = appTimer;
-    NiQuaternion_FromRotation(&this->unk240, (const float*)&this->camera->world);
+    NiQuaternion_FromRotation(&this->cameraStartRotation, (const float*)&this->camera->world);
     NiCamera* camera = this->camera;
     float* endRotation = &this->unk25C;
-    this->unk250 = camera->world.translate.x;
+    this->cameraStartPosX = camera->world.translate.x;
     this->unk254 = camera->world.translate.y;
-    this->unk258 = camera->world.translate.z;
+    this->cameraStartPosZ = camera->world.translate.z;
     NiQuaternion_FromRotation(&this->unk25C, (const float*)a2);
-    *(unsigned int*)&this->unk26C = blendColor[0];
-    *(unsigned int*)&this->unk270 = blendColor[1];
-    *(unsigned int*)&this->unk274 = blendColor[2];
+    *(unsigned int*)&this->cameraEndPosX = blendColor[0];
+    *(unsigned int*)&this->cameraEndPosY = blendColor[1];
+    *(unsigned int*)&this->cameraEndPosZ = blendColor[2];
 
     float s = ((startRotation[0] * startRotation[0] + startRotation[1] * startRotation[1]) + startRotation[2] * startRotation[2]) + startRotation[3] * startRotation[3];
     __m128 inv = _mm_div_ss(_mm_set_ss(1.0f), _mm_sqrt_ss(_mm_set_ss(s)));
@@ -2914,7 +2914,7 @@ void StatsMenu::SelectPerk() {
     }
 
     BGSSkillPerkTreeNode* perkTree = ((ActorValueInfo * (*)(unsigned int a1)) ActorValueList_GetActorValueInfo)(actorValue)->perkTree;
-    int targetIndex = self->statsNode->unk48;  // src: GUESS (low)
+    int targetIndex = self->statsNode->perkNodeIndex;  // src: GUESS (low)
 
     PerkFindData finder(targetIndex);
     sub_1409812b0(perkTree, finder.base);
@@ -3012,5 +3012,5 @@ void StatsMenu::SelectPerk() {
 // sub_14097bd20  name: StatsMenu::MovieLoaded  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of IMenu; the LE vtable of the class has the same number of slots and this function there)
 void StatsMenu::MovieLoaded() {
     SKD_FN(14097bd20);
-    this->unk321 = 1;
+    this->isMovieLoaded = 1;
 }

@@ -146,7 +146,7 @@ static_assert(offsetof(BSCubeMapCamera, flags) == 0xF4, "BSCubeMapCamera layout"
 static_assert(offsetof(BSCubeMapCamera, userData) == 0xF8, "BSCubeMapCamera layout");
 static_assert(offsetof(BSCubeMapCamera, fadeAmount) == 0x100, "BSCubeMapCamera layout");
 static_assert(offsetof(BSCubeMapCamera, lastUpdatedFrameCounter) == 0x104, "BSCubeMapCamera layout");
-static_assert(offsetof(BSCubeMapCamera, unk108) == 0x108, "BSCubeMapCamera layout");
+static_assert(offsetof(BSCubeMapCamera, lodMode) == 0x108, "BSCubeMapCamera layout");
 static_assert(offsetof(BSCubeMapCamera, flags02) == 0x109, "BSCubeMapCamera layout");
 static_assert(offsetof(BSCubeMapCamera, unk10A) == 0x10A, "BSCubeMapCamera layout");
 static_assert(offsetof(BSCubeMapCamera, pad10C) == 0x10C, "BSCubeMapCamera layout");

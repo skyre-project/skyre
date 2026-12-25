@@ -53,13 +53,13 @@ struct SkyrimScript__ObjectBindPolicy : public BSScript__ObjectBindPolicy {
     // flat union member was: const SkyrimScript__ObjectBindPolicy_vtbl* vtbl; // classhdr: vtable access
 
     clib::BSSpinLock lock;                    // 50  mutable BSSpinLock  // src: GUESS (confidence: high) +0x50 (old: unk50)
-    unsigned char unk58;                      // 58  std::byte
-    unsigned char unk59;                      // 59  std::byte
-    unsigned char unk5A;                      // 5A  std::byte
+    unsigned char initializesImmediately;     // 58  std::byte  // src: GUESS (confidence: medium) (when set, Bind initialises properties at once instead of queueing the script)
+    unsigned char isSaveLoading;              // 59  std::byte  // src: GUESS (confidence: high) (set by StartSaveLoad and cleared by EndSaveLoad)
+    unsigned char boundHandleTrackingStopped; // 5A  std::byte  // src: GUESS (confidence: medium) (when set, no more handles are added to the bound handle set)
     unsigned char _pad_5B[0x5];
-    clib::BSTScatterTable unk60;              // 60  BSTHashMap<UnkKey, UnkValue>
-    clib::BSTArray<void> unk90;               // 90  BSTArray<void>
-    clib::BSTScatterTable unkA8;              // A8  BSTSet<VMHandle>
+    clib::BSTScatterTable waitingScripts;     // 60  BSTHashMap<UnkKey, UnkValue>  // src: GUESS (confidence: high) (hash map from handle to scripts waiting for their properties to be set)
+    clib::BSTArray<void> unfilledAliasHandles; // 90  BSTArray<void>  // src: GUESS (confidence: high) (InitScriptsImpl adds alias handles nothing fills yet; rebound after load)
+    clib::BSTScatterTable boundHandles;       // A8  BSTSet<VMHandle>  // src: GUESS (confidence: high) (hash set of handles added by AddBoundInfoImpl and NoteThing)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void sub_1409bbec0(char* target /* src: GUESS (low) second argument passed through to the collect and consume calls */); // sub_1409bbec0
@@ -95,9 +95,9 @@ static_assert(offsetof(SkyrimScript__ObjectBindPolicy, bindInterface) == 0x10, "
 static_assert(offsetof(SkyrimScript__ObjectBindPolicy, attachedScriptsLock) == 0x18, "SkyrimScript__ObjectBindPolicy layout");
 static_assert(offsetof(SkyrimScript__ObjectBindPolicy, attachedScripts) == 0x20, "SkyrimScript__ObjectBindPolicy layout");
 static_assert(offsetof(SkyrimScript__ObjectBindPolicy, lock) == 0x50, "SkyrimScript__ObjectBindPolicy layout");
-static_assert(offsetof(SkyrimScript__ObjectBindPolicy, unk58) == 0x58, "SkyrimScript__ObjectBindPolicy layout");
-static_assert(offsetof(SkyrimScript__ObjectBindPolicy, unk59) == 0x59, "SkyrimScript__ObjectBindPolicy layout");
-static_assert(offsetof(SkyrimScript__ObjectBindPolicy, unk5A) == 0x5A, "SkyrimScript__ObjectBindPolicy layout");
-static_assert(offsetof(SkyrimScript__ObjectBindPolicy, unk60) == 0x60, "SkyrimScript__ObjectBindPolicy layout");
-static_assert(offsetof(SkyrimScript__ObjectBindPolicy, unk90) == 0x90, "SkyrimScript__ObjectBindPolicy layout");
-static_assert(offsetof(SkyrimScript__ObjectBindPolicy, unkA8) == 0xA8, "SkyrimScript__ObjectBindPolicy layout");
+static_assert(offsetof(SkyrimScript__ObjectBindPolicy, initializesImmediately) == 0x58, "SkyrimScript__ObjectBindPolicy layout");
+static_assert(offsetof(SkyrimScript__ObjectBindPolicy, isSaveLoading) == 0x59, "SkyrimScript__ObjectBindPolicy layout");
+static_assert(offsetof(SkyrimScript__ObjectBindPolicy, boundHandleTrackingStopped) == 0x5A, "SkyrimScript__ObjectBindPolicy layout");
+static_assert(offsetof(SkyrimScript__ObjectBindPolicy, waitingScripts) == 0x60, "SkyrimScript__ObjectBindPolicy layout");
+static_assert(offsetof(SkyrimScript__ObjectBindPolicy, unfilledAliasHandles) == 0x90, "SkyrimScript__ObjectBindPolicy layout");
+static_assert(offsetof(SkyrimScript__ObjectBindPolicy, boundHandles) == 0xA8, "SkyrimScript__ObjectBindPolicy layout");

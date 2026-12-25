@@ -61,11 +61,11 @@ struct MovementAgentPathFollowerFlight : public MovementAgent {
     void* __vftable_IMovementQueryPathFollowing_; // 28
     void* __vftable_IMovementQueryFlight_;    // 30
     uint32_t unk38;                           // 38  std::uint32_t
-    float unk3C;                              // 3C
-    void* unk40;                              // 40
+    float distanceAlongCurve;                 // 3C  // src: GUESS (confidence: high) (advanced each update and compared with the curve length)
+    void* pathingRequest;                     // 40  // src: GUESS (confidence: high) (ref counted, saved and loaded with DoWritePathingRequest)
     void* path;                               // 48  // src: FO4_PDB (confidence: medium) MovementAgentPathFollowerFlight::spPath (old: unk48)
-    float unk50;                              // 50
-    float unk54;                              // 54
+    float totalPathDistance;                  // 50  // src: GUESS (confidence: medium) (set to past plus current curve length once the curve reaches the goal)
+    float previousCurvesDistance;             // 54  // src: GUESS (confidence: high) (adds the distance along the old curve when a new curve starts)
     uint32_t curPathNodeIndex;                // 58  std::uint32_t  // src: FO4_PDB (confidence: high) MovementAgentPathFollowerFlight::uiCurPathNodeIndex (old: unk58)
     uint32_t lastPathNodeIndex;               // 5C  std::uint32_t  // src: FO4_PDB (confidence: medium) MovementAgentPathFollowerFlight::uiLastPathNodeIndex (old: unk5C)
     clib::BSTArray<void> curve;               // 60  BSTArray<void>  // src: FO4_PDB (confidence: medium) MovementAgentPathFollowerFlight::Curve (old: unk60)
@@ -109,11 +109,11 @@ static_assert(offsetof(MovementAgentPathFollowerFlight, __vftable_IMovementPathM
 static_assert(offsetof(MovementAgentPathFollowerFlight, __vftable_IMovementQueryPathFollowing_) == 0x28, "MovementAgentPathFollowerFlight layout");
 static_assert(offsetof(MovementAgentPathFollowerFlight, __vftable_IMovementQueryFlight_) == 0x30, "MovementAgentPathFollowerFlight layout");
 static_assert(offsetof(MovementAgentPathFollowerFlight, unk38) == 0x38, "MovementAgentPathFollowerFlight layout");
-static_assert(offsetof(MovementAgentPathFollowerFlight, unk3C) == 0x3C, "MovementAgentPathFollowerFlight layout");
-static_assert(offsetof(MovementAgentPathFollowerFlight, unk40) == 0x40, "MovementAgentPathFollowerFlight layout");
+static_assert(offsetof(MovementAgentPathFollowerFlight, distanceAlongCurve) == 0x3C, "MovementAgentPathFollowerFlight layout");
+static_assert(offsetof(MovementAgentPathFollowerFlight, pathingRequest) == 0x40, "MovementAgentPathFollowerFlight layout");
 static_assert(offsetof(MovementAgentPathFollowerFlight, path) == 0x48, "MovementAgentPathFollowerFlight layout");
-static_assert(offsetof(MovementAgentPathFollowerFlight, unk50) == 0x50, "MovementAgentPathFollowerFlight layout");
-static_assert(offsetof(MovementAgentPathFollowerFlight, unk54) == 0x54, "MovementAgentPathFollowerFlight layout");
+static_assert(offsetof(MovementAgentPathFollowerFlight, totalPathDistance) == 0x50, "MovementAgentPathFollowerFlight layout");
+static_assert(offsetof(MovementAgentPathFollowerFlight, previousCurvesDistance) == 0x54, "MovementAgentPathFollowerFlight layout");
 static_assert(offsetof(MovementAgentPathFollowerFlight, curPathNodeIndex) == 0x58, "MovementAgentPathFollowerFlight layout");
 static_assert(offsetof(MovementAgentPathFollowerFlight, lastPathNodeIndex) == 0x5C, "MovementAgentPathFollowerFlight layout");
 static_assert(offsetof(MovementAgentPathFollowerFlight, curve) == 0x60, "MovementAgentPathFollowerFlight layout");

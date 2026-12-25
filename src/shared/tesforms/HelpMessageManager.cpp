@@ -32,9 +32,9 @@ void HelpMessageManager::LoadItemAndStringArrays(BGSLoadGameBuffer* buf /* src: 
     u64 byteOff = 0;  // src: GUESS (low)
     u64 newCount64 = newCount;  // src: GUESS (medium)
     if (!newCount) {
-        char* items = (char*)this->unk10.data;  // src: GUESS (medium)
+        char* items = (char*)this->messages.data;  // src: GUESS (medium)
         if (items) {
-            unsigned int oldCount = this->unk10.size;  // src: GUESS (medium)
+            unsigned int oldCount = this->messages.size;  // src: GUESS (medium)
             if (oldCount) {
                 size_t n = oldCount;  // src: GUESS (low)
                 do {
@@ -45,31 +45,31 @@ void HelpMessageManager::LoadItemAndStringArrays(BGSLoadGameBuffer* buf /* src: 
                 } while (n);
             }
         }
-        this->unk10.size = newCount64;
+        this->messages.size = newCount64;
     } else {
-        unsigned int oldCount2 = this->unk10.size;  // src: GUESS (medium)
+        unsigned int oldCount2 = this->messages.size;  // src: GUESS (medium)
         if (newCount == oldCount2) {
-            this->unk10.size = newCount64;
+            this->messages.size = newCount64;
         } else {
-            unsigned int capacity = this->unk10.capacity;  // src: GUESS (medium)
+            unsigned int capacity = this->messages.capacity;  // src: GUESS (medium)
             if ((unsigned int)newCount64 <= capacity) {
                 if ((unsigned int)newCount64 < oldCount2) {
-                    sub_140932250(&this->unk10, newCount64, oldCount2 - (unsigned int)newCount64);
+                    sub_140932250(&this->messages, newCount64, oldCount2 - (unsigned int)newCount64);
                 } else {
-                    sub_1409321c0((void**)&this->unk10, oldCount2, (unsigned int)newCount64 - oldCount2);
+                    sub_1409321c0((void**)&this->messages, oldCount2, (unsigned int)newCount64 - oldCount2);
                 }
-                this->unk10.size = newCount64;
+                this->messages.size = newCount64;
             } else {
-                clib::BSTArray<void>* arrPtr = &this->unk10;  // src: GUESS (low) [retyped arrPtr -> clib::BSTArray<void>: GUESS (confidence: medium), read off the code]
+                clib::BSTArray<void>* arrPtr = &this->messages;  // src: GUESS (low) [retyped arrPtr -> clib::BSTArray<void>: GUESS (confidence: medium), read off the code]
                 bool resized;  // src: GUESS (medium)
                 if (capacity)
                     resized = BSTArrayHeapAllocator_Reallocate(arrPtr, newCount64, oldCount2, 0, 0, 0x20);
                 else
                     resized = BSTArrayHeapAllocator_Allocate(arrPtr, newCount64, 0x20);
                 if (resized) {
-                    oldCount2 = this->unk10.size;
-                    sub_1409321c0((void**)&this->unk10, oldCount2, (unsigned int)newCount64 - oldCount2);
-                    this->unk10.size = newCount64;
+                    oldCount2 = this->messages.size;
+                    sub_1409321c0((void**)&this->messages, oldCount2, (unsigned int)newCount64 - oldCount2);
+                    this->messages.size = newCount64;
                 }
             }
         }
@@ -78,7 +78,7 @@ void HelpMessageManager::LoadItemAndStringArrays(BGSLoadGameBuffer* buf /* src: 
     if ((unsigned int)newCount64) {
         size_t off = 0;  // src: GUESS (low)
         do {
-            Struct_140931ab0_item* item = (Struct_140931ab0_item*)((char*)this->unk10.data + off);  // src: GUESS (medium)
+            Struct_140931ab0_item* item = (Struct_140931ab0_item*)((char*)this->messages.data + off);  // src: GUESS (medium)
             buf->LoadStringA_140637c30(item);
             buf->LoadStringA_140637c30(&item->unk08);
             buf->LoadDataEndian(&item->unk10, 4u);
@@ -93,9 +93,9 @@ void HelpMessageManager::LoadItemAndStringArrays(BGSLoadGameBuffer* buf /* src: 
     unsigned int strCount = buf->ReadVarCount();  // src: GUESS (medium)
     u64 strCount64 = strCount;  // src: GUESS (medium)
     if (!strCount) {
-        char** strs = (char**)this->unk28.data;  // src: GUESS (medium)
+        char** strs = (char**)this->completedEvents.data;  // src: GUESS (medium)
         if (strs) {
-            unsigned int oldStrCount = this->unk28.size;  // src: GUESS (medium)
+            unsigned int oldStrCount = this->completedEvents.size;  // src: GUESS (medium)
             if (oldStrCount) {
                 size_t n2 = oldStrCount;  // src: GUESS (low)
                 do {
@@ -105,16 +105,16 @@ void HelpMessageManager::LoadItemAndStringArrays(BGSLoadGameBuffer* buf /* src: 
                 } while (n2);
             }
         }
-        this->unk28.size = strCount64;
+        this->completedEvents.size = strCount64;
     } else {
-        unsigned int oldStrCount2 = this->unk28.size;  // src: GUESS (medium)
+        unsigned int oldStrCount2 = this->completedEvents.size;  // src: GUESS (medium)
         if (strCount == oldStrCount2) {
-            this->unk28.size = strCount64;
+            this->completedEvents.size = strCount64;
         } else {
-            unsigned int strCapacity = this->unk28.capacity;  // src: GUESS (medium)
+            unsigned int strCapacity = this->completedEvents.capacity;  // src: GUESS (medium)
             char** fillStart;  // src: GUESS (low)
             if ((unsigned int)strCount64 <= strCapacity) {
-                char** strsBase = (char**)this->unk28.data;  // src: GUESS (low)
+                char** strsBase = (char**)this->completedEvents.data;  // src: GUESS (low)
                 if ((unsigned int)strCount64 < oldStrCount2) {
                     char** p = strsBase + strCount64;  // src: GUESS (low)
                     unsigned int delta = oldStrCount2 - (unsigned int)strCount64;  // src: GUESS (low)
@@ -126,24 +126,24 @@ void HelpMessageManager::LoadItemAndStringArrays(BGSLoadGameBuffer* buf /* src: 
                             --n3;
                         } while (n3);
                     }
-                    this->unk28.size = strCount64;
+                    this->completedEvents.size = strCount64;
                     goto after_second_resize;
                 }
                 fillStart = strsBase + oldStrCount2;
             } else {
                 bool resized2;  // src: GUESS (medium)
                 if (strCapacity)
-                    resized2 = BSTArrayHeapAllocator_Reallocate(&this->unk28, strCount64, oldStrCount2, 0, 0, 8);
+                    resized2 = BSTArrayHeapAllocator_Reallocate(&this->completedEvents, strCount64, oldStrCount2, 0, 0, 8);
                 else
-                    resized2 = BSTArrayHeapAllocator_Allocate(&this->unk28, strCount64, 8);
+                    resized2 = BSTArrayHeapAllocator_Allocate(&this->completedEvents, strCount64, 8);
                 if (!resized2)
                     goto after_second_resize;
-                oldStrCount2 = this->unk28.size;
-                fillStart = (char**)this->unk28.data + oldStrCount2;
+                oldStrCount2 = this->completedEvents.size;
+                fillStart = (char**)this->completedEvents.data + oldStrCount2;
             }
             if ((unsigned int)strCount64 != oldStrCount2)
                 memset(fillStart, 0, 8ULL * ((unsigned int)strCount64 - oldStrCount2));
-            this->unk28.size = strCount64;
+            this->completedEvents.size = strCount64;
         }
     }
 
@@ -151,11 +151,11 @@ after_second_resize:
     if ((unsigned int)strCount64) {
         size_t n4 = strCount64;  // src: GUESS (low)
         do {
-            buf->LoadStringA_140637c30((char*)this->unk28.data + byteOff);
+            buf->LoadStringA_140637c30((char*)this->completedEvents.data + byteOff);
             byteOff += 8;
             --n4;
         } while (n4);
     }
 
-    buf->LoadDataEndian(&this->unk40, 4u);
+    buf->LoadDataEndian(&this->currentMessageIndex, 4u);
 }

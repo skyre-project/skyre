@@ -55,20 +55,20 @@ struct NavMeshSearchHide : public BSNavmeshSearch {
 
 static_assert(sizeof(NavMeshSearchHide) == 0x208, "NavMeshSearchHide layout");
 static_assert(offsetof(NavMeshSearchHide, nodeHeap) == 0x08, "NavMeshSearchHide layout");
-static_assert(offsetof(NavMeshSearchHide, unk10) == 0x10, "NavMeshSearchHide layout");
-static_assert(offsetof(NavMeshSearchHide, unk18) == 0x18, "NavMeshSearchHide layout");
-static_assert(offsetof(NavMeshSearchHide, unk20) == 0x20, "NavMeshSearchHide layout");
-static_assert(offsetof(NavMeshSearchHide, unk28) == 0x28, "NavMeshSearchHide layout");
-static_assert(offsetof(NavMeshSearchHide, unk30) == 0x30, "NavMeshSearchHide layout");
-static_assert(offsetof(NavMeshSearchHide, unk38) == 0x38, "NavMeshSearchHide layout");
+static_assert(offsetof(NavMeshSearchHide, nodePageTailLink) == 0x10, "NavMeshSearchHide layout");
+static_assert(offsetof(NavMeshSearchHide, currentNodePage) == 0x18, "NavMeshSearchHide layout");
+static_assert(offsetof(NavMeshSearchHide, freeNodePages) == 0x20, "NavMeshSearchHide layout");
+static_assert(offsetof(NavMeshSearchHide, nextNodeSlot) == 0x28, "NavMeshSearchHide layout");
+static_assert(offsetof(NavMeshSearchHide, oldestNodeSlot) == 0x30, "NavMeshSearchHide layout");
+static_assert(offsetof(NavMeshSearchHide, allocatedNodeCount) == 0x38, "NavMeshSearchHide layout");
 static_assert(offsetof(NavMeshSearchHide, unk40) == 0x40, "NavMeshSearchHide layout");
 static_assert(offsetof(NavMeshSearchHide, nodeMapCapacity) == 0x4C, "NavMeshSearchHide layout");
 static_assert(offsetof(NavMeshSearchHide, nodeMapFree) == 0x50, "NavMeshSearchHide layout");
-static_assert(offsetof(NavMeshSearchHide, unk54) == 0x54, "NavMeshSearchHide layout");
+static_assert(offsetof(NavMeshSearchHide, nodeMapGood) == 0x54, "NavMeshSearchHide layout");
 static_assert(offsetof(NavMeshSearchHide, nodeMapSentinel) == 0x58, "NavMeshSearchHide layout");
 static_assert(offsetof(NavMeshSearchHide, nodeMapEntries) == 0x68, "NavMeshSearchHide layout");
 static_assert(offsetof(NavMeshSearchHide, searchQueueMaxFitness) == 0x70, "NavMeshSearchHide layout");
-static_assert(offsetof(NavMeshSearchHide, unk78) == 0x78, "NavMeshSearchHide layout");
+static_assert(offsetof(NavMeshSearchHide, openNodeBuckets) == 0x78, "NavMeshSearchHide layout");
 static_assert(offsetof(NavMeshSearchHide, unk110) == 0x110, "NavMeshSearchHide layout");
 static_assert(offsetof(NavMeshSearchHide, bestNodeSoFar) == 0x118, "NavMeshSearchHide layout");
 static_assert(offsetof(NavMeshSearchHide, lastSearchedNode) == 0x120, "NavMeshSearchHide layout");
@@ -77,7 +77,7 @@ static_assert(offsetof(NavMeshSearchHide, connectedNodesCapacity) == 0x130, "Nav
 static_assert(offsetof(NavMeshSearchHide, connectedNodesData) == 0x138, "NavMeshSearchHide layout");
 static_assert(offsetof(NavMeshSearchHide, connectedNodesSize) == 0x140, "NavMeshSearchHide layout");
 static_assert(offsetof(NavMeshSearchHide, isRunningInTasklet) == 0x148, "NavMeshSearchHide layout");
-static_assert(offsetof(NavMeshSearchHide, unk150) == 0x150, "NavMeshSearchHide layout");
+static_assert(offsetof(NavMeshSearchHide, connectedNodesCount) == 0x150, "NavMeshSearchHide layout");
 static_assert(offsetof(NavMeshSearchHide, unk158) == 0x158, "NavMeshSearchHide layout");
 static_assert(offsetof(NavMeshSearchHide, unk160) == 0x160, "NavMeshSearchHide layout");
 static_assert(offsetof(NavMeshSearchHide, unk168) == 0x168, "NavMeshSearchHide layout");

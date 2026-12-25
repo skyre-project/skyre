@@ -130,11 +130,11 @@ void CombatBehaviorFleeToAlly::Enter() {
     CombatThreadContext* combatCtl = (CombatThreadContext*)*(char**)(((Struct_14089f240_ptr_tls6a0*)ptr_tls6a0)->unk158 + 0x20);  // src: GUESS (medium)
     char* attacker;  // src: GUESS (high)
     unsigned attackerHandle;  // src: GUESS (medium)
-    if (combatCtl->unkC8) {
-        attacker = (char*)combatCtl->unkD0;
+    if (combatCtl->useActorPointers) {
+        attacker = (char*)combatCtl->actor;
         attackerHandle = 0;
     } else {
-        attackerHandle = combatCtl->unk28;
+        attackerHandle = combatCtl->actorHandle;
         attacker = 0;
     }
     char* attackerRef = 0;  // src: GUESS (medium)
@@ -145,11 +145,11 @@ void CombatBehaviorFleeToAlly::Enter() {
     combatCtl = (CombatThreadContext*)*(char**)(((Struct_14089f240_ptr_tls6a0*)ptr_tls6a0)->unk158 + 0x20);
     Actor* target;  // src: GUESS (high) [retyped target -> Actor: GUESS (confidence: medium), read off the code]
     unsigned targetHandle;  // src: GUESS (medium)
-    if (combatCtl->unkC8) {
-        target = (Actor*)combatCtl->unkD8;
+    if (combatCtl->useActorPointers) {
+        target = (Actor*)combatCtl->target;
         targetHandle = 0;
     } else {
-        targetHandle = combatCtl->unk2C;
+        targetHandle = combatCtl->targetHandle;
         target = 0;
     }
     Actor* targetRef = 0;  // src: GUESS (medium)

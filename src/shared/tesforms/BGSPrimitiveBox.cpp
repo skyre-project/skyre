@@ -99,11 +99,11 @@ extern "C" char DAT_1417fffd0[];
 bool BGSPrimitiveBox::IsInside(float* aPoint /* name src: FO4_PDB */) {
     SKD_FN(140213340);
     bool inside = false;  // src: GUESS (medium)
-    if (aPoint[0] >= -this->unk0C) {
+    if (aPoint[0] >= -this->halfExtentX) {
         float y = aPoint[1];  // src: GUESS (medium)
-        if (y >= -this->unk10) {
+        if (y >= -this->halfExtentY) {
             float z = aPoint[2];  // src: GUESS (medium)
-            if (z >= -this->unk14 && aPoint[0] <= this->unk0C && y <= this->unk10 && z <= this->unk14)
+            if (z >= -this->halfExtentZ && aPoint[0] <= this->halfExtentX && y <= this->halfExtentY && z <= this->halfExtentZ)
                 return true;
         }
     }
@@ -158,7 +158,7 @@ void BGSPrimitiveBox::SetRadii_1402132f0(float* extents /* src: GUESS (medium) *
     extents[0] = fabsf(extents[0]);
     extents[1] = fabsf(extents[1]);
     extents[2] = fabsf(extents[2]);
-    *(unsigned int*)&this->unk0C = *(unsigned*)&extents[0];
-    this->unk10 = extents[1];
-    this->unk14 = extents[2];
+    *(unsigned int*)&this->halfExtentX = *(unsigned*)&extents[0];
+    this->halfExtentY = extents[1];
+    this->halfExtentZ = extents[2];
 }

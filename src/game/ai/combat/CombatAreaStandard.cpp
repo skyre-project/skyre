@@ -140,9 +140,9 @@ void CombatAreaStandard::UpdateWatchedPosition() {
         target = targetRef;
     }
 
-    unsigned char wasActive = this->unk2D;  // src: GUESS (medium)
+    unsigned char wasActive = this->isActive;  // src: GUESS (medium)
     bool active = !(int)self->Actor::GetProcessLevel() && !CombatController_IsFleeing((char*)this->combatController);  // src: GUESS (high)
-    this->unk2D = active;
+    this->isActive = active;
     if (active) {
         float held = AITimer_fTimer - ((Struct_14080f270_state*)this->combatController->state)->unk28;  // src: GUESS (medium)
         bool take = true;  // src: GUESS (medium)
@@ -190,7 +190,7 @@ void CombatAreaStandard::UpdateWatchedPosition() {
             this->locationZ = tz;
         }
     }
-    *(float*)&this->unk20 = AITimer_fTimer;
+    *(float*)&this->updateTimer = AITimer_fTimer;
     ((Struct_14080f270_this*)this)->unk24 = 0x3f800000u;
     ReleaseRef((char*)targetRef);
     ReleaseRef((char*)actorRef);
@@ -241,10 +241,10 @@ CombatAreaStandard* CombatAreaStandard::Construct_14080f1f0(CombatController* a2
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     this->owner = 0;
     this->combatController = a2;
-    this->unk20 = 0;
+    this->updateTimer = 0;
     *(void**)this = vtbl_1419447f8;
-    this->unk28 = 1;
-    *(uint16_t*)&this->unk2C = 0x101;
+    this->priority = 1;
+    *(uint16_t*)&this->isEnabled = 0x101;
     *(uint32_t*)&this->locationX = a3->x;
     *(uint32_t*)&this->locationY = a3->y;
     *(uint32_t*)&this->locationZ = a3->z;

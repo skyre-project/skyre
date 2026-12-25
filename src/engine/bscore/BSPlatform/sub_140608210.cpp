@@ -37,10 +37,10 @@ struct Rec40 {
 
 extern "C" unsigned sub_140608210(InstalledContent* self_ /* src: GUESS (medium) */, clib::BSTArray<void>* out /* src: GUESS (medium) */) {
     unsigned i = 0;  // src: GUESS (high)
-    if (!self_->unk28.size)
+    if (!self_->pluginEntries.size)
         return out->size;
     do {
-        Struct_140608210_entry* entry = (Struct_140608210_entry*)*(char**)((char*)self_->unk28.data + 8 * (size_t)i);  // src: GUESS (medium)
+        Struct_140608210_entry* entry = (Struct_140608210_entry*)*(char**)((char*)self_->pluginEntries.data + 8 * (size_t)i);  // src: GUESS (medium)
         Slot8 first;  // src: GUESS (low)
         Slot8 second;  // src: GUESS (low)
         Rec40 rec;  // src: GUESS (low)
@@ -60,6 +60,6 @@ extern "C" unsigned sub_140608210(InstalledContent* self_ /* src: GUESS (medium)
             BSPlatform_ContentId_ContentId_Copy(dst + 0x10, rec.d);
         }
         i++;
-    } while (i < self_->unk28.size);
+    } while (i < self_->pluginEntries.size);
     return out->size;
 }

@@ -79,7 +79,7 @@ extern "C" char sub_140fc5c60(SynchronizedMapEntry* ctx /* src: GUESS (medium) *
         node->unk08 = ctx->unk38;
         ++ctx->state;
         ctx->unk38 = (unsigned long long)node;
-        if (ctx->state == (ctx->next->unk20)) {
+        if (ctx->state == (ctx->next->pruneThreshold)) {
             BSSynchronizedMap_PruneStaleNodes(ctx);
             ctx->next->vfF();
             ret = 1;

@@ -49,7 +49,7 @@ struct AttachDistant3DTask : public IOTask {
 
 static_assert(sizeof(AttachDistant3DTask) == 0x28, "AttachDistant3DTask layout");
 static_assert(offsetof(AttachDistant3DTask, refCount) == 0x08, "AttachDistant3DTask layout");
-static_assert(offsetof(AttachDistant3DTask, unk0C) == 0x0C, "AttachDistant3DTask layout");
+static_assert(offsetof(AttachDistant3DTask, taskState) == 0x0C, "AttachDistant3DTask layout");
 static_assert(offsetof(AttachDistant3DTask, unk10) == 0x10, "AttachDistant3DTask layout");
 static_assert(offsetof(AttachDistant3DTask, ref) == 0x18, "AttachDistant3DTask layout");
 static_assert(offsetof(AttachDistant3DTask, node) == 0x20, "AttachDistant3DTask layout");

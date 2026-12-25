@@ -158,7 +158,7 @@ void BGSProcedureSandboxExecState::PickProcedure(unsigned long long** pkgRefHold
         }
     }
 
-    if (this->unk78 - *(float*)AITimer_fTimer <= 0.0f || forceFlag)
+    if (this->nextScanTime - *(float*)AITimer_fTimer <= 0.0f || forceFlag)
         BGSProcedureSandboxExecState_ScanWorld((char*)this, actor, forceFlag);
 
     int pick /* src: GUESS (medium) */ = this->SelectNextProcedure(actor);
@@ -197,13 +197,13 @@ void BGSProcedureSandboxExecState::PickProcedure(unsigned long long** pkgRefHold
             Actor_ClearLookAtTarget(actorForm);
             AIProcess_SetupNewPackage(actorBase);
             noSwitch = 0;
-            this->unk88 = *curHandle;
+            this->previousTargetObjectHandle = *curHandle;
             unsigned char spotFlag /* src: GUESS (medium) */ = this->currentTargetMarker;
             if (curRef)
                 TESObjectREFR_SetMarkerReserved((long long*)curRef, spotFlag, actor, 0, 0);
             int entHandle /* src: GUESS (medium) */ = ent->unk00;
             this->SetProcedureAndTarget(pkgRefHolder, ent->unk04, &entHandle);
-            bump((char*)&this->unkA4);
+            bump((char*)&this->procedureWeights);
             bump((char*)&this->unkA5);
             bump((char*)&this->unkA6);
             bump((char*)&this->unkA7);
@@ -227,7 +227,7 @@ void BGSProcedureSandboxExecState::PickProcedure(unsigned long long** pkgRefHold
             if (this->procedure == 2) {
                 this->procedure = -1;
                 Opaque_14047fff0_oldRef* oldRef /* src: GUESS (medium) */ = 0;
-                BSPointerHandleManagerInterface_GetSmartPointer(&this->unk88, (char**)&oldRef);
+                BSPointerHandleManagerInterface_GetSmartPointer(&this->previousTargetObjectHandle, (char**)&oldRef);
                 if (oldRef) {
                     unsigned handleBuf[2] /* src: GUESS (low) */;
                     unsigned* handlePtr /* src: GUESS (low) */ = TESObjectREFR_GetMarkerUser((char*)oldRef, handleBuf, spotFlag, 0);
@@ -236,7 +236,7 @@ void BGSProcedureSandboxExecState::PickProcedure(unsigned long long** pkgRefHold
                     if (!owner || owner == (char*)actor) {
                         TESObjectREFR_SetMarkerReserved((long long*)oldRef, reserved, actor, 1, 0);
                         this->procedure = 2;
-                        *curHandle = this->unk88;
+                        *curHandle = this->previousTargetObjectHandle;
                         this->currentTargetMarker = spotFlag;
                         BSPointerHandleManagerInterface_GetSmartPointer(curHandle, (char**)&newCur);
                     }
@@ -274,11 +274,11 @@ void BGSProcedureSandboxExecState::PickProcedure(unsigned long long** pkgRefHold
         bool have /* src: GUESS (medium) */ = false;
         if (mode) {
             if ((unsigned)(mode - 1) <= 2) {
-                flag = this->unkAD;
+                flag = this->hasChairTarget;
                 have = true;
             }
         } else {
-            flag = this->unkAE;
+            flag = this->hasBedTarget;
             have = true;
         }
         if (have && flag) {
@@ -286,9 +286,9 @@ void BGSProcedureSandboxExecState::PickProcedure(unsigned long long** pkgRefHold
             int s /* src: GUESS (medium) */ = this->procedure;
             if (s != want && (s != 2 || want != 3)) {
                 if (mode)
-                    this->unkAD = 0;
+                    this->hasChairTarget = 0;
                 else
-                    this->unkAE = 0;
+                    this->hasBedTarget = 0;
             }
         }
     }

@@ -133,7 +133,7 @@ extern "C" unsigned int sub_1409824d0(Struct_1409824d0_b* b /* src: GUESS (mediu
     float px = ((float)U((char*)b, 0x80) * half - ((float)U((char*)rec, 0x4c) + F((char*)rec, 0x60))) * fStatsStarXIncrement;
     float py = gy * fStatsStarYIncrement;
     float pz = fStatsStarZInitialOffset - gy * fStatsStarZIncrement;
-    NiNode* o = node0->unk50;
+    NiNode* o = node0->node3D;
     o->local.translate.x = px;
     o->local.translate.y = py;
     o->local.translate.z = pz;
@@ -143,7 +143,7 @@ extern "C" unsigned int sub_1409824d0(Struct_1409824d0_b* b /* src: GUESS (mediu
     char* ni = mem ? NiNode_Ctor(mem, 0) : nullptr;
     mem = mmAlloc(0x68);
     StatsNode* node1 = (StatsNode*)(mem ? StatsNode_ctor(mem, U((char*)b, 0x48), 1, U((char*)rec, 8) + U((char*)b, 0x48), ni, nullptr) : nullptr);
-    NiAVObject* o1 = (NiAVObject*)*(char**)&node1->unk50;
+    NiAVObject* o1 = (NiAVObject*)*(char**)&node1->node3D;
     o1->local.translate.x = px + F((char*)b, 0x68);
     o1->local.translate.y = py + F((char*)b, 0x6c);
     o1->local.translate.z = pz + F((char*)b, 0x70);
@@ -213,7 +213,7 @@ extern "C" unsigned int sub_1409824d0(Struct_1409824d0_b* b /* src: GUESS (mediu
             }
             if (ln)
                 _InterlockedIncrement((volatile long*)&ln->unk18);
-            Struct_1409824d0_arr* arr = (Struct_1409824d0_arr*)&node0->unk28;
+            Struct_1409824d0_arr* arr = (Struct_1409824d0_arr*)&node0->linkLines;
             void* f[2];
             f[0] = vtbl_1417e16e8;
             f[1] = arr;
@@ -223,7 +223,7 @@ extern "C" unsigned int sub_1409824d0(Struct_1409824d0_b* b /* src: GUESS (mediu
                 if (ln)
                     _InterlockedIncrement((volatile long*)&ln->unk18);
             }
-            NiNode* g = node0->unk50;
+            NiNode* g = node0->node3D;
             ((VAttach)vfn(g, 0x1a8))((char*)g, line, true);
             if (ln && _InterlockedExchangeAdd((volatile long*)&ln->unk18, -1) == 1)
                 ((VDtor)vfn(ln, 0))((char*)ln, 1);

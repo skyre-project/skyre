@@ -119,7 +119,7 @@ BSImagespaceShaderISSAORawAOCS* BSImagespaceShaderISSAORawAOCS::Construct() {
         if (idx != 0xFFFFFFFFu)
             ((char**)arr->unk00)[idx] = str_GOutputBuffer;
     }
-    *(unsigned short*)&this->unk1A0 = 0x101;
+    *(unsigned short*)&this->skipsGeometrySetup = 0x101;
     this->BSImagespaceShader::LoadShaders();
     return this;
 }

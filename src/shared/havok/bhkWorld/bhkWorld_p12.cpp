@@ -98,15 +98,15 @@ struct OwnerLock {
 void bhkWorld::RemoveBatchedEntities() {
     SKD_FN(14104e210);
     TagScope ts((int*)(*((char**)__readgsqword(0x58) + *(unsigned*)g_tls_index) + 0x768));
-    unsigned pendingCount = this->unkC6F0;  // src: GUESS (medium)
+    unsigned pendingCount = this->pendingRemoveEntityCount;  // src: GUESS (medium)
     if (pendingCount) {
         // Clamp the pending count to the list capacity (0xBB8 entries).
         if (pendingCount >= 0xBB8)
-            this->unkC6F0 = 0xBB8;
+            this->pendingRemoveEntityCount = 0xBB8;
         char* owner = (char*)this->GetWorld1();  // src: GUESS (medium)
         if (owner) {
             OwnerLock lock(owner);
-            int liveCount = this->unkC6F0;  // src: GUESS (medium)
+            int liveCount = this->pendingRemoveEntityCount;  // src: GUESS (medium)
             s64 count64 = liveCount;  // src: GUESS (medium)
             if (liveCount > 0) {
                 // Compact: move entries with a non-null field at +0x10 to the front.
@@ -132,7 +132,7 @@ void bhkWorld::RemoveBatchedEntities() {
                     hkpWorld_removeEntityBatch(owner, &((Struct_14104e210_this*)this)->unk980, liveCount);
             }
             unsigned int idx = 0;  // src: GUESS (medium)
-            unsigned int queuedCount = this->unkC6F0;  // src: GUESS (medium)
+            unsigned int queuedCount = this->pendingRemoveEntityCount;  // src: GUESS (medium)
             if (queuedCount) {
                 do {
                     Struct_14104e210_entry* entry = (Struct_14104e210_entry*)*(char**)((char*)&((Struct_14104e210_this*)this)->unk980 + 8 * (unsigned long long)idx);  // src: GUESS (medium)
@@ -150,12 +150,12 @@ void bhkWorld::RemoveBatchedEntities() {
                     }
                     hkReferencedObject_RemoveReference((RefObj*)entry);
                     idx = idx + 1;
-                    queuedCount = this->unkC6F0;
+                    queuedCount = this->pendingRemoveEntityCount;
                 } while (idx < queuedCount);
             }
             // Clear the processed slots and reset the count.
             memset(&((Struct_14104e210_this*)this)->unk980, 0, 8 * (size_t)queuedCount);
-            this->unkC6F0 = 0;
+            this->pendingRemoveEntityCount = 0;
         }
     }
 }

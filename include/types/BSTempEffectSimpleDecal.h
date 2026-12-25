@@ -113,13 +113,13 @@ struct BSTempEffectSimpleDecal : public BSTempEffect {
 
     // flat union member was: const BSTempEffectSimpleDecal_vtbl* vtbl;     // classhdr: vtable access
 
-    uint8_t unk30;                            // 30  std::uint8_t
+    uint8_t usesOcclusionQuery;               // 30  std::uint8_t  // src: GUESS (confidence: medium) (set for large meshes when decal occlusion queries are on; delays finalizing)
     uint8_t finalize;                         // 31  std::uint8_t  // src: FNV_XBOX_PDB
     bool manualSaveLoad;                      // 32  // src: FO4_PDB +0x32 (old: unk32)
     unsigned char _pad_33[0x3];
     uint16_t unk36;                           // 36  std::uint16_t
     void* occlusionQuery;                     // 38  BSGraphics::OcclusionQuery*
-    uint32_t unk40;                           // 40  std::uint32_t
+    uint32_t occlusionQueryResult;            // 40  std::uint32_t  // src: GUESS (confidence: medium) (CheckOcclusionQueryResults stores the query result here, updater reads it)
     uint32_t unk44;                           // 44  std::uint32_t
     BSGeometry* effect3D;                     // 48  NiPointer<BSGeometry>
     uint32_t state;                           // 50  std::uint32_t
@@ -134,17 +134,17 @@ struct BSTempEffectSimpleDecal : public BSTempEffect {
     clib::NiPoint3 origin2;                   // 80  NiPoint3
     clib::NiPoint3 direction2;                // 8C  NiPoint3
     clib::NiFrustumPlanes planes;             // 98  NiFrustumPlanes
-    void* unk108;                             // 108
-    uint64_t unk110;                          // 110  std::uint64_t
-    void* unk118;                             // 118
-    uint64_t unk120;                          // 120  std::uint64_t
-    void* unk128;                             // 128
-    uint64_t unk130;                          // 130  std::uint64_t
+    void* vertexPositions;                    // 108  // src: GUESS (confidence: medium) (final array of 12 bytes per vertex, passed to tangent space generation)
+    uint64_t buildNormals;                    // 110  std::uint64_t  // src: GUESS (confidence: medium) (from its uses)
+    void* vertexNormals;                      // 118  // src: GUESS (confidence: medium) (from its uses)
+    uint64_t buildUVs;                        // 120  std::uint64_t  // src: GUESS (confidence: medium) (from its uses)
+    void* vertexUVs;                          // 128  // src: GUESS (confidence: medium) (final copy of the texture coordinate buffer, passed to tangent space generation)
+    uint64_t buildColors;                     // 130  std::uint64_t  // src: GUESS (confidence: medium) (from its uses)
     void* unk138;                             // 138
-    uint64_t unk140;                          // 140  std::uint64_t
-    void* unk148;                             // 148
-    uint64_t unk150;                          // 150  std::uint64_t
-    clib::BSTArray<void*> unk158;             // 158  BSTArray<void*>
+    uint64_t buildTriangleIndices;            // 140  std::uint64_t  // src: GUESS (confidence: medium) (from its uses)
+    void* triangleIndices;                    // 148  // src: GUESS (confidence: medium) (final index array passed to tangent space generation with the triangle count)
+    uint64_t vertexRemap;                     // 150  std::uint64_t  // src: GUESS (confidence: high) (int16 per source vertex, filled with -1, maps to the new vertex index)
+    clib::BSTArray<void*> weldVertices;       // 158  BSTArray<void*>  // src: GUESS (confidence: medium) (position and index nodes that AddPolygon searches to merge close vertices)
     BGSDecalNode* decalNode;                  // 170  NiPointer<BGSDecalNode>
     BSTriShape* avShape;                      // 178  NiPointer<BSTriShape>
     float unk180;                             // 180
@@ -205,12 +205,12 @@ static_assert(offsetof(BSTempEffectSimpleDecal, pad25) == 0x25, "BSTempEffectSim
 static_assert(offsetof(BSTempEffectSimpleDecal, pad26) == 0x26, "BSTempEffectSimpleDecal layout");
 static_assert(offsetof(BSTempEffectSimpleDecal, effectID) == 0x28, "BSTempEffectSimpleDecal layout");
 static_assert(offsetof(BSTempEffectSimpleDecal, pad2C) == 0x2C, "BSTempEffectSimpleDecal layout");
-static_assert(offsetof(BSTempEffectSimpleDecal, unk30) == 0x30, "BSTempEffectSimpleDecal layout");
+static_assert(offsetof(BSTempEffectSimpleDecal, usesOcclusionQuery) == 0x30, "BSTempEffectSimpleDecal layout");
 static_assert(offsetof(BSTempEffectSimpleDecal, finalize) == 0x31, "BSTempEffectSimpleDecal layout");
 static_assert(offsetof(BSTempEffectSimpleDecal, manualSaveLoad) == 0x32, "BSTempEffectSimpleDecal layout");
 static_assert(offsetof(BSTempEffectSimpleDecal, unk36) == 0x36, "BSTempEffectSimpleDecal layout");
 static_assert(offsetof(BSTempEffectSimpleDecal, occlusionQuery) == 0x38, "BSTempEffectSimpleDecal layout");
-static_assert(offsetof(BSTempEffectSimpleDecal, unk40) == 0x40, "BSTempEffectSimpleDecal layout");
+static_assert(offsetof(BSTempEffectSimpleDecal, occlusionQueryResult) == 0x40, "BSTempEffectSimpleDecal layout");
 static_assert(offsetof(BSTempEffectSimpleDecal, unk44) == 0x44, "BSTempEffectSimpleDecal layout");
 static_assert(offsetof(BSTempEffectSimpleDecal, effect3D) == 0x48, "BSTempEffectSimpleDecal layout");
 static_assert(offsetof(BSTempEffectSimpleDecal, state) == 0x50, "BSTempEffectSimpleDecal layout");
@@ -225,17 +225,17 @@ static_assert(offsetof(BSTempEffectSimpleDecal, direction1) == 0x74, "BSTempEffe
 static_assert(offsetof(BSTempEffectSimpleDecal, origin2) == 0x80, "BSTempEffectSimpleDecal layout");
 static_assert(offsetof(BSTempEffectSimpleDecal, direction2) == 0x8C, "BSTempEffectSimpleDecal layout");
 static_assert(offsetof(BSTempEffectSimpleDecal, planes) == 0x98, "BSTempEffectSimpleDecal layout");
-static_assert(offsetof(BSTempEffectSimpleDecal, unk108) == 0x108, "BSTempEffectSimpleDecal layout");
-static_assert(offsetof(BSTempEffectSimpleDecal, unk110) == 0x110, "BSTempEffectSimpleDecal layout");
-static_assert(offsetof(BSTempEffectSimpleDecal, unk118) == 0x118, "BSTempEffectSimpleDecal layout");
-static_assert(offsetof(BSTempEffectSimpleDecal, unk120) == 0x120, "BSTempEffectSimpleDecal layout");
-static_assert(offsetof(BSTempEffectSimpleDecal, unk128) == 0x128, "BSTempEffectSimpleDecal layout");
-static_assert(offsetof(BSTempEffectSimpleDecal, unk130) == 0x130, "BSTempEffectSimpleDecal layout");
+static_assert(offsetof(BSTempEffectSimpleDecal, vertexPositions) == 0x108, "BSTempEffectSimpleDecal layout");
+static_assert(offsetof(BSTempEffectSimpleDecal, buildNormals) == 0x110, "BSTempEffectSimpleDecal layout");
+static_assert(offsetof(BSTempEffectSimpleDecal, vertexNormals) == 0x118, "BSTempEffectSimpleDecal layout");
+static_assert(offsetof(BSTempEffectSimpleDecal, buildUVs) == 0x120, "BSTempEffectSimpleDecal layout");
+static_assert(offsetof(BSTempEffectSimpleDecal, vertexUVs) == 0x128, "BSTempEffectSimpleDecal layout");
+static_assert(offsetof(BSTempEffectSimpleDecal, buildColors) == 0x130, "BSTempEffectSimpleDecal layout");
 static_assert(offsetof(BSTempEffectSimpleDecal, unk138) == 0x138, "BSTempEffectSimpleDecal layout");
-static_assert(offsetof(BSTempEffectSimpleDecal, unk140) == 0x140, "BSTempEffectSimpleDecal layout");
-static_assert(offsetof(BSTempEffectSimpleDecal, unk148) == 0x148, "BSTempEffectSimpleDecal layout");
-static_assert(offsetof(BSTempEffectSimpleDecal, unk150) == 0x150, "BSTempEffectSimpleDecal layout");
-static_assert(offsetof(BSTempEffectSimpleDecal, unk158) == 0x158, "BSTempEffectSimpleDecal layout");
+static_assert(offsetof(BSTempEffectSimpleDecal, buildTriangleIndices) == 0x140, "BSTempEffectSimpleDecal layout");
+static_assert(offsetof(BSTempEffectSimpleDecal, triangleIndices) == 0x148, "BSTempEffectSimpleDecal layout");
+static_assert(offsetof(BSTempEffectSimpleDecal, vertexRemap) == 0x150, "BSTempEffectSimpleDecal layout");
+static_assert(offsetof(BSTempEffectSimpleDecal, weldVertices) == 0x158, "BSTempEffectSimpleDecal layout");
 static_assert(offsetof(BSTempEffectSimpleDecal, decalNode) == 0x170, "BSTempEffectSimpleDecal layout");
 static_assert(offsetof(BSTempEffectSimpleDecal, avShape) == 0x178, "BSTempEffectSimpleDecal layout");
 static_assert(offsetof(BSTempEffectSimpleDecal, unk180) == 0x180, "BSTempEffectSimpleDecal layout");

@@ -21,8 +21,8 @@ extern "C" unsigned int sub_1415e7af0(UI_image3* uiImage, const float* a2, Struc
     float x = a2[0];
     float y = a2[1];
     for (; cur; cur = cur->parent) {
-        x -= cur->unk0C;
-        y -= cur->unk10;
+        x -= cur->offsetX;
+        y -= cur->offsetY;
     }
     if (x <= uiImage->right && x >= uiImage->left &&
         y <= uiImage->bottom && y >= uiImage->top) {

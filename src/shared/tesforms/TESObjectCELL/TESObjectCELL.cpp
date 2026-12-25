@@ -666,11 +666,11 @@ void TESObjectCELL::UpdateReferences() {
         f6 = fCellAppTime;
         if (this->loadedData) {
             TagScope_1402b79e0 ts(((char**)__readgsqword(0x58))[g_tls_index]);
-            unsigned count = this->loadedData->unk50;  // src: GUESS (medium)
+            unsigned count = this->loadedData->animatedRefCount;  // src: GUESS (medium)
             unsigned index = 0;  // src: GUESS (medium)
             if (count) {
                 do {
-                    char* children = *(char**)&this->loadedData->unk40;  // src: GUESS (medium)
+                    char* children = *(char**)&this->loadedData->animatedRefs;  // src: GUESS (medium)
                     Struct_1402b79e0_ref* ref = 0;  // src: GUESS (medium)
                     BSPointerHandleManagerInterface_GetSmartPointer(ARRAY_ELEMENT(unsigned, children, index), (char**)&ref);
                     Struct_1402b79e0_heldRef* heldRef = (Struct_1402b79e0_heldRef*)ref;  // src: GUESS (medium)
@@ -683,10 +683,10 @@ void TESObjectCELL::UpdateReferences() {
                         ++index;
                     } else {
                         LOADED_CELL_DATA* tmpTemplate = this->loadedData;  // src: GUESS (medium)
-                        unsigned* countPtr = &tmpTemplate->unk50;  // src: GUESS (medium)
+                        unsigned* countPtr = &tmpTemplate->animatedRefCount;  // src: GUESS (medium)
                         unsigned c = *countPtr - index - 1;
                         int moveCount = (c < 1) ? (int)c : 1;  // src: GUESS (low)
-                        ((void (*)(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(countPtr, (char*)tmpTemplate->unk40, index, *countPtr - moveCount, moveCount, 4);
+                        ((void (*)(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(countPtr, (char*)tmpTemplate->animatedRefs, index, *countPtr - moveCount, moveCount, 4);
                         --*countPtr;
                         --count;
                     }

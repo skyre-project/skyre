@@ -191,11 +191,11 @@ void CombatBehaviorFallbackToRanged::Enter() {
     HandlePair pair1;  // src: GUESS (low)
     Actor* subject;  // src: GUESS (medium) first ref, the actor fleeing
     unsigned handle1;  // src: GUESS (medium)
-    if (ctx->unkC8) {
-        subject = (Actor*)ctx->unkD0;
+    if (ctx->useActorPointers) {
+        subject = (Actor*)ctx->actor;
         handle1 = 0;
     } else {
-        handle1 = ctx->unk28;
+        handle1 = ctx->actorHandle;
         subject = nullptr;
     }
     pair1.handle = handle1;
@@ -213,11 +213,11 @@ void CombatBehaviorFallbackToRanged::Enter() {
     HandlePair pair2;  // src: GUESS (low)
     TESObjectREFR* target;  // src: GUESS (medium) second ref, the threat to flee from
     unsigned handle2;  // src: GUESS (medium)
-    if (targetCtx->unkC8) {
-        target = (TESObjectREFR*)targetCtx->unkD8;
+    if (targetCtx->useActorPointers) {
+        target = (TESObjectREFR*)targetCtx->target;
         handle2 = 0;
     } else {
-        handle2 = targetCtx->unk2C;
+        handle2 = targetCtx->targetHandle;
         target = nullptr;
     }
     pair2.handle = handle2;

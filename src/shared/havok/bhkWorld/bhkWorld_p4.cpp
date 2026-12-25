@@ -395,16 +395,16 @@ void bhkWorld::Add(hkpConstraintInstance* obj /* src: GUESS (medium) */) {
     hkpWorld* world = this->GetWorld1();  // src: GUESS (medium) vfn 0x138 target
     if (!world) return;
     CellLockGuard g((char*)this, 1);  // src: GUESS (low) scope guard holding the cell write lock
-    if (this->unkC6E0 > 0) {
-        if (this->unkC6EC >= 200) {
+    if (this->addBatchDepth > 0) {
+        if (this->pendingConstraintCount >= 200) {
             bhkWorld_ProcessDeferredQueue(this);
             this->FlushPendingRemovals();
             this->AddBatchedActions();
             bhkWorld_AddBatchedConstraints(this);
         }
         obj->AddReference();
-        ((hkpConstraintInstance**)&this->unk0340)[this->unkC6EC] = obj;
-        ++this->unkC6EC;
+        ((hkpConstraintInstance**)&this->pendingConstraintsAndRemovals)[this->pendingConstraintCount] = obj;
+        ++this->pendingConstraintCount;
     } else if (obj && !obj->owner) {
         hkpEntity* entityA = obj->entities[0];  // src: GUESS (low) first constraint entity
         if (entityA && !entityA->simulationIsland) return;
@@ -423,7 +423,7 @@ void bhkWorld::AddEntity(BGSAcousticSpaceListener* item /* src: GUESS (medium) *
         WorldLock g(this);  // src: GUESS (low) -- scope guard holding the world lock
         sub_140b58e40((ahkpWorld*)world, (long long)item);  // src: GUESS (low)
     }
-    Struct_14104a1f0_arr* arr = (Struct_14104a1f0_arr*)&this->unkC560;  // src: GUESS (medium) -- BSTArray<void*> at C560 (size at +8, capacity at +0xc)
+    Struct_14104a1f0_arr* arr = (Struct_14104a1f0_arr*)&this->ownedListeners;  // src: GUESS (medium) -- BSTArray<void*> at C560 (size at +8, capacity at +0xc)
     int n = arr->unk08;  // src: GUESS (medium) -- current element count
     if ((unsigned)n == (arr->unk0C & 0x3fffffff)) {
         hkArrayUtil_reserveMore((void***)fn_1420bce08, arr, 8);
@@ -468,13 +468,13 @@ hkpWorld* bhkWorld::AddEntity_14104a3c0(long long entity /* src: GUESS (medium) 
             }
         }
     }
-    int arrayCount = this->unkC568;  // src: GUESS (medium)
-    if (arrayCount == (int)((*(unsigned*)&this->unkC56C) & 0x3FFFFFFF)) {
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &this->unkC560, 8);
-        arrayCount = this->unkC568;
+    int arrayCount = this->ownedListenerCount;  // src: GUESS (medium)
+    if (arrayCount == (int)((*(unsigned*)&this->ownedListenerCapacityAndFlags) & 0x3FFFFFFF)) {
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &this->ownedListeners, 8);
+        arrayCount = this->ownedListenerCount;
     }
-    ((long long*)this->unkC560)[arrayCount] = entity;
-    ++this->unkC568;
+    ((long long*)this->ownedListeners)[arrayCount] = entity;
+    ++this->ownedListenerCount;
     hkpWorld* worldAfter = this->GetWorld1();  // src: GUESS (medium)
     hkpWorld* result = worldAfter;  // src: GUESS (confidence: low) (read off the code: result -> hkpWorld)
     if (worldAfter) {
@@ -498,7 +498,7 @@ hkpWorld* bhkWorld::AddEntity_14104a3c0(long long entity /* src: GUESS (medium) 
             }
         }
     }
-    this->unkC5C0 = entity;
+    this->trapEntityListener = entity;
     return result;
 }
 
@@ -527,19 +527,19 @@ char bhkWorld::Remove(hkpWorldObject* worldObject /* src: GUESS (medium) */) {
     if (flags & kAnyChangePending)
         return true;
 
-    const bool mustWait = this->unkC6E4 != 0;
+    const bool mustWait = this->removeBatchDepth != 0;
     if (!mustWait) {
         unsigned char result;
         return *havokWorld->RemoveEntity(&result, (char*)worldObject) != 0;
     }
 
     flags |= kRemovePending;
-    if (this->unkC6F0 >= kMaxPendingRemovals)
+    if (this->pendingRemoveEntityCount >= kMaxPendingRemovals)
         this->ReleasePendingObjects(true);
     worldObject->AddReference();
     hkpWorldObject** pendingRemovals = (hkpWorldObject**)&((Struct_14104a570_this*)this)->unk980;
-    pendingRemovals[this->unkC6F0] = worldObject;
-    ++this->unkC6F0;
+    pendingRemovals[this->pendingRemoveEntityCount] = worldObject;
+    ++this->pendingRemoveEntityCount;
     return true;
 }
 
@@ -552,12 +552,12 @@ bool bhkWorld::Remove(hkpConstraintInstance* item /* src: GUESS (medium) */) {
     hkpWorld* target = this->GetWorld1();  // src: GUESS (medium)
     if (target == 0 || item == 0) return false;
     OwnerLock ownerLock((void**)this);  // src: GUESS (low)
-    if (this->unkC6E4 != 0) {
+    if (this->removeBatchDepth != 0) {
         // queue mode set: buffer the item in the pending ring, flushing first when full
-        if (this->unkC6EC >= 200) this->ReleasePendingObjects(true);
+        if (this->pendingConstraintCount >= 200) this->ReleasePendingObjects(true);
         item->AddReference();
-        ((long long*)this)[this->unkC6EC + 0x68] = (long long)item;
-        this->unkC6EC = (int)this->unkC6EC + 1;
+        ((long long*)this)[this->pendingConstraintCount + 0x68] = (long long)item;
+        this->pendingConstraintCount = (int)this->pendingConstraintCount + 1;
     } else {
         // out-parameter scratch buffer for the direct hand-off
         char tmp[8];  // src: GUESS (low)
@@ -577,7 +577,7 @@ bool bhkWorld::Remove(hkpConstraintInstance* item /* src: GUESS (medium) */) {
 void bhkWorld::AddBatchedActions() {
     SKD_FN(14104ee70);
     TagScope tag(0x31);  // src: GUESS (medium) alloc tag scope
-    unsigned& count = this->unkC6E8;  // src: GUESS (medium) pending-removal count
+    unsigned& count = this->pendingActionCount;  // src: GUESS (medium) pending-removal count
     if (!count) return;
     if (count >= 100) count = 100;
     hkpWorld* world = this->GetWorld1();  // src: GUESS (medium) owning havok world
@@ -585,7 +585,7 @@ void bhkWorld::AddBatchedActions() {
     WorldLock_14104ee70 lk((char*)this->GetWorld2());  // src: GUESS (medium) lock guard
     unsigned i;  // src: GUESS (high) loop index
     for (i = 0; i < count; ++i) {
-        Struct_14104ee70_slot* slot = (Struct_14104ee70_slot*)((char**)&this->unk0020[0] + i);  // src: GUESS (medium) entry slot
+        Struct_14104ee70_slot* slot = (Struct_14104ee70_slot*)((char**)&this->pendingActions[0] + i);  // src: GUESS (medium) entry slot
         Struct_14104ee70_ent* ent = (Struct_14104ee70_ent*)slot->unk00;  // src: GUESS (medium) physics entity
         if (ent && !ent->unk10) {
             HkPtrArray list;  // src: GUESS (high) hkArray of partners
@@ -610,7 +610,7 @@ void bhkWorld::AddBatchedActions() {
         }
         if (ent) hkReferencedObject_RemoveReference(ent);
     }
-    memset(this->unk0020, 0, (unsigned long long)count * 8);
+    memset(this->pendingActions, 0, (unsigned long long)count * 8);
     count = 0;
 }
 

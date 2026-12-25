@@ -127,12 +127,12 @@ void bhkObstacleRemovalListener::entityRemovedCallback(char* keyHolder__p /* src
     unsigned hash = 0;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, key);
 
-    Bucket64* buckets = (Bucket64*)mgr->unkB8.entries;  // src: GUESS (medium)
+    Bucket64* buckets = (Bucket64*)mgr->collisionObstacles.entries;  // src: GUESS (medium)
     if (buckets) {
-        unsigned mask = mgr->unkB8.capacity - 1;  // src: GUESS (medium)
+        unsigned mask = mgr->collisionObstacles.capacity - 1;  // src: GUESS (medium)
         Bucket64* b = &buckets[hash & mask];  // src: GUESS (medium)
         if (b->next != nullptr) {
-            Bucket64* sentinel = (Bucket64*)mgr->unkB8.sentinel;  // src: GUESS (medium)
+            Bucket64* sentinel = (Bucket64*)mgr->collisionObstacles.sentinel;  // src: GUESS (medium)
             do {
                 if (b->key == key) {
                     Struct_1404d1360_val* val = (Struct_1404d1360_val*)b->val;  // src: GUESS (medium)

@@ -73,7 +73,7 @@ char* BSGameSound::Construct(unsigned int* resourceID /* src: GUESS (high) */) {
     this->resourceID.ext = resourceID[1];
     *(unsigned int*)&this->resourceID.unk08 = resourceID[2];
     *(uint64_t*)&this->soundID = 0;
-    *(uint64_t*)&this->unk54 = 0;
+    *(uint64_t*)&this->sourceID = 0;
     // flags = 0x100, durationMilliseconds = 0 (one 64-bit store)
     *(uint64_t*)&this->flags = 0x100;
     *(uint64_t*)&this->staticAttenuation = 0;
@@ -83,7 +83,7 @@ char* BSGameSound::Construct(unsigned int* resourceID /* src: GUESS (high) */) {
     *(uint64_t*)&this->unk78 = 0;
     // listenerDistance = FLT_MAX
     *(unsigned int*)&this->listenerDistance = 0x7F7FFFFFu;
-    this->unk88 = 0;
+    this->destroyCallback = 0;
     this->unk90 = nullptr;
     this->unk98 = 0;
     this->unkA0 = 0;
@@ -151,7 +151,7 @@ L10:
     soundTypeVal = self->soundType;
     if (!(soundTypeVal & 0x10)) {
         flagsVal = self->flags;
-        if (!(flagsVal & 0x20000) && (flagsVal & 0x20) && (soundTypeVal & 0x3800) && !(soundTypeVal & 0x1000) && self->unk74 < self->listenerDistance) {
+        if (!(flagsVal & 0x20000) && (flagsVal & 0x20) && (soundTypeVal & 0x3800) && !(soundTypeVal & 0x1000) && self->maxDistance < self->listenerDistance) {
             self->StopImpl();
             self->flags |= 0x20000u;
             return 1;
@@ -159,7 +159,7 @@ L10:
     }
 L17:
     flagsNow = self->flags;
-    if ((flagsNow & 0x20000) && !(flagsNow & 0x40) && self->unk74 > self->listenerDistance) {
+    if ((flagsNow & 0x20000) && !(flagsNow & 0x40) && self->maxDistance > self->listenerDistance) {
         // unk90 is the stored completion callback; it is cleared after being invoked
         callback = *(void (**)(void*, unsigned int))&self->unk90;
         self->flags = flagsNow & ~0x20000u;
@@ -297,7 +297,7 @@ bool BSGameSound::IsSoundFinished() {
 // sub_140cd5910: copies a configuration block from src to dst (flags keep dst bit 15), then tail-calls sub_140cd1240(src+8, dst+8)
 char BSGameSound::Copy_140cd5910(const BSXAudio2GameSound* src /* src: GUESS (high) */) {
     SKD_FN(140cd5910);
-    this->unk54 = src->unk54;
+    this->sourceID = src->sourceID;
     this->unk58 = src->unk58;
     *(uint32_t*)&this->resourceID.unk08 = *(const uint32_t*)&src->resourceID.unk08[0];
     this->resourceID.dir = src->resourceID.dir;
@@ -316,11 +316,11 @@ char BSGameSound::Copy_140cd5910(const BSXAudio2GameSound* src /* src: GUESS (hi
     this->distanceAttenuation = src->distanceAttenuation;
     *(uint32_t*)&this->volume = *(const uint32_t*)&src->volume;
     *(uint32_t*)&this->unk78 = *(const uint32_t*)&src->unk78;
-    *(uint32_t*)&this->unk74 = *(const uint32_t*)&src->unk74;
+    *(uint32_t*)&this->maxDistance = *(const uint32_t*)&src->maxDistance;
     this->audioBytes = src->audioBytes;
     this->frequency = src->frequency;
     this->freqVariance = src->freqVariance;
-    this->unk88 = src->unk88;
+    this->destroyCallback = src->destroyCallback;
     this->unk90 = src->unk90;
     this->unk98 = src->unk98;
     this->unkA0 = src->unkA0;
@@ -418,7 +418,7 @@ float BSGameSound::GetVolume_140cd5c70() {
     SKD_FN(140cd5c70);
     BSISoundOutputModel* outputModel = this->outputModel;  // src: GUESS (high)
     if (!outputModel || !outputModel->DoGetAttenuatesWithDistance())
-        return this->unk74;
+        return this->maxDistance;
     char* subObject = (char*)(*(BSISoundOutputModel_vtbl**)(this->outputModel))->DoGetAttenuation(this->outputModel);  // src: GUESS (low)
     return (*(float (**)(void*))(*(char**)subObject + 8))(subObject);
 }

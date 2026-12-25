@@ -197,11 +197,11 @@ struct RawInit {
         q->unk28 = 0;
         q->unk30 = 0;
         *(long long*)&self->nodeMapCapacity = 0;
-        self->unk54 = 0;
+        self->nodeMapGood = 0;
         *(void**)&self->nodeMapSentinel = g_TeleportDoorSearch_ctor_data;
         self->nodeMapEntries = 0;
         self->searchQueueMaxFitness = 0xbf800000u;
-        crt_memset(self->unk78, 0, 0xa0);
+        crt_memset(self->openNodeBuckets, 0, 0xa0);
         self->bestNodeSoFar = 0;
         self->lastSearchedNode = 0;
         self->startAStarNode = 0;

@@ -16,12 +16,12 @@ struct BasicArrayImplementation {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BasicArrayImplementation();         // slot 000 (no vtable struct)
 
-    uint16_t unk08;                           // 08  std::uint16_t
+    uint16_t memSizeAndFlags;                 // 08  std::uint16_t  // src: GUESS (confidence: medium) (block size given back on delete, 0xFFFF means the default size)
     unsigned char _pad_A[0x6];
-    void* unk10;                              // 10
-    int32_t unk18;                            // 18  std::int32_t
-    int32_t unk1C;                            // 1C  std::int32_t
-    void* unk20;                              // 20
+    void* elements;                           // 10  // src: GUESS (confidence: high) (element buffer, freed through the allocator and regrown by setSize)
+    int32_t elementCount;                     // 18  std::int32_t  // src: GUESS (confidence: high) (set to 0 by clear and the destructor, count of the array at the buffer)
+    int32_t capacityAndFlags;                 // 1C  std::int32_t  // src: GUESS (confidence: high) (low 30 bits are capacity, top bit set means the buffer is not freed)
+    void* allocator;                          // 20  // src: GUESS (confidence: high) (its virtual functions free and grow the element buffer)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BasicArrayImplementation* DeletingDtor_UChar(char flags /* src: GUESS (medium) */); // sub_140c5dbb0
@@ -35,8 +35,8 @@ struct BasicArrayImplementation {
 };
 
 static_assert(sizeof(BasicArrayImplementation) == 0x28, "BasicArrayImplementation layout");
-static_assert(offsetof(BasicArrayImplementation, unk08) == 0x08, "BasicArrayImplementation layout");
-static_assert(offsetof(BasicArrayImplementation, unk10) == 0x10, "BasicArrayImplementation layout");
-static_assert(offsetof(BasicArrayImplementation, unk18) == 0x18, "BasicArrayImplementation layout");
-static_assert(offsetof(BasicArrayImplementation, unk1C) == 0x1C, "BasicArrayImplementation layout");
-static_assert(offsetof(BasicArrayImplementation, unk20) == 0x20, "BasicArrayImplementation layout");
+static_assert(offsetof(BasicArrayImplementation, memSizeAndFlags) == 0x08, "BasicArrayImplementation layout");
+static_assert(offsetof(BasicArrayImplementation, elements) == 0x10, "BasicArrayImplementation layout");
+static_assert(offsetof(BasicArrayImplementation, elementCount) == 0x18, "BasicArrayImplementation layout");
+static_assert(offsetof(BasicArrayImplementation, capacityAndFlags) == 0x1C, "BasicArrayImplementation layout");
+static_assert(offsetof(BasicArrayImplementation, allocator) == 0x20, "BasicArrayImplementation layout");

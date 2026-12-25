@@ -446,7 +446,7 @@ unsigned long long MovementAgentPathFollowerStandard::StartMovingTowardsHalfwayP
         if (entryRef && _InterlockedExchangeAdd((volatile long*)&entryRef->_refCount, -1) == 1)
             ((PolymorphicObject*)entryRef)->DeletingDtor(1);
     }
-    *(float*)&this->unkC8 = blend;
+    *(float*)&this->checkedParameter = blend;
     unsigned long long result = sub_141245e50((char*)&this->followPathToParameterState, target, blend, 0.0f, this->nextActionParameter, (unsigned long long)(&this->checkParameterReachedFunctor));  // src: GUESS (high)
     this->state = 4;
     this->pathFollowerState = (IPathFollowerState*)&this->followPathToParameterState;

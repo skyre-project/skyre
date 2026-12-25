@@ -61,7 +61,7 @@ struct CellLoaderTask : public IOTask {
 
 static_assert(sizeof(CellLoaderTask) == 0x40, "CellLoaderTask layout");
 static_assert(offsetof(CellLoaderTask, refCount) == 0x08, "CellLoaderTask layout");
-static_assert(offsetof(CellLoaderTask, unk0C) == 0x0C, "CellLoaderTask layout");
+static_assert(offsetof(CellLoaderTask, taskState) == 0x0C, "CellLoaderTask layout");
 static_assert(offsetof(CellLoaderTask, unk10) == 0x10, "CellLoaderTask layout");
 static_assert(offsetof(CellLoaderTask, loader) == 0x18, "CellLoaderTask layout");
 static_assert(offsetof(CellLoaderTask, world) == 0x20, "CellLoaderTask layout");

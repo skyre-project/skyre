@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderISParallaxMaskBlurHCS, psConstantNames)
 static_assert(offsetof(BSImagespaceShaderISParallaxMaskBlurHCS, samplerNames) == 0x168, "BSImagespaceShaderISParallaxMaskBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderISParallaxMaskBlurHCS, uavNames) == 0x180, "BSImagespaceShaderISParallaxMaskBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderISParallaxMaskBlurHCS, computeShader) == 0x198, "BSImagespaceShaderISParallaxMaskBlurHCS layout");
-static_assert(offsetof(BSImagespaceShaderISParallaxMaskBlurHCS, unk1A0) == 0x1A0, "BSImagespaceShaderISParallaxMaskBlurHCS layout");
+static_assert(offsetof(BSImagespaceShaderISParallaxMaskBlurHCS, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISParallaxMaskBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderISParallaxMaskBlurHCS, isComputeShader) == 0x1A1, "BSImagespaceShaderISParallaxMaskBlurHCS layout");

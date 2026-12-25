@@ -140,7 +140,7 @@ QueuedPromoteLargeReferencesTask* QueuedPromoteLargeReferencesTask::Construct(TE
     SKD_FN(1402939f0);
     *(void**)this = vtbl_1417eeea8;
     this->refCount = 0;
-    this->unk0C = 0;
+    this->taskState = 0;
     *(long long*)&this->unk10 = 0;
     _InterlockedIncrement(&g_QueuedReference_AttachDistant3D_data);
     // Clear bits 16-23 of the word at +0x10, then set bit 17.
@@ -186,12 +186,12 @@ long long QueuedPromoteLargeReferencesTask::Finish_140293f50() {
     QueuedPromoteLargeReferencesTask* selfRef = this;  // src: GUESS (low)
     if (this)
         _InterlockedIncrement((volatile long*)&this->refCount);
-    SynchronizedPriorityQueue* entryTable = ioManager->unkE0;  // src: GUESS (medium)
+    SynchronizedPriorityQueue* entryTable = ioManager->postProcessQueue;  // src: GUESS (medium)
     unsigned int tableIdx = (this->unk10) >> 16;  // src: GUESS (medium)
-    SynchronizedQueue* slotEntry = (SynchronizedQueue*)((char**)entryTable->unk08)[(unsigned char)tableIdx];  // src: GUESS (medium)
+    SynchronizedQueue* slotEntry = (SynchronizedQueue*)((char**)entryTable->queues)[(unsigned char)tableIdx];  // src: GUESS (medium)
     Struct_140293f50_guardObj* guardHolder;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor((void**)&guardHolder, (volatile unsigned long*)&slotEntry->unk34);
-    Struct_140293f50_tlsSlot* tlsSlot = (Struct_140293f50_tlsSlot*)slotEntry->unk28;  // src: GUESS (medium)
+    BSAutoLock_BSSpinLock_ctor((void**)&guardHolder, (volatile unsigned long*)&slotEntry->queueLock);
+    Struct_140293f50_tlsSlot* tlsSlot = (Struct_140293f50_tlsSlot*)slotEntry->threadLocalSlots;  // src: GUESS (medium)
     void* tlsValue = TlsGetValue(tlsSlot->unk04);  // src: GUESS (medium)
     if (!tlsValue) {
         tlsValue = 0;

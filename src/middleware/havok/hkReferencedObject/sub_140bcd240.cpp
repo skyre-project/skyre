@@ -771,13 +771,13 @@ extern "C" bool sub_140bcd240(BShkbAnimationGraph* a1, const char* a2, bool a3) 
                 ReleaseAssign((void**)&a1->behaviorGraph, BShkbUtils_CloneRootGraph((char*)&a1->characterInstance, proj.p));
                 notLoaded = false;
 
-                unsigned base = BShkbUtils_LoadCharacterAsset(CStr(dir.s), (char*)&a1->characterInstance, a3, (char*)&a1->projectDBData->unkA0[0], info.p[0]);
+                unsigned base = BShkbUtils_LoadCharacterAsset(CStr(dir.s), (char*)&a1->characterInstance, a3, (char*)&a1->projectDBData->boneNameMap[0], info.p[0]);
                 if (!a3 && *(void**)&a1->projectDBData->animationBindingSet) {
                     BSTArray_SetSize_dc160(info.p[1], base);
                     BShkbUtils_SetResourceIDs(CStr(dir.s), (char*)&a1->characterInstance, info.p[1]);
 
                     Struct_140bcd240_bf* bf = (Struct_140bcd240_bf*)info.p[2];
-                    unsigned words = (*(unsigned*)&a1->projectDBData->unk40.size + 0x1F) >> 5;
+                    unsigned words = (*(unsigned*)&a1->projectDBData->animationSlots.size + 0x1F) >> 5;
                     if (words > *(unsigned*)&bf->unk10) {
                         if (words > 1) {
                             if (MemoryManager_Instance_uiinitFence != 2) ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);

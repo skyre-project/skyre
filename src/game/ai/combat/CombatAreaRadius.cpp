@@ -200,10 +200,10 @@ void CombatAreaRadius::Save(BGSSaveGameBuffer* stream /* src: GUESS (medium) */)
     CombatObject_SaveGame();
     BGSSaveGameBuffer_SaveFormID_39b00(stream, (unsigned long long)this->owner, 0u);
     unsigned flags = 0;  // src: GUESS (low) -- always passed as 0 here
-    BGSSaveGameBuffer_SaveDataEndian(stream, &this->unk28, 4u, 4u, flags);
-    BGSSaveGameBuffer_SaveDataEndian(stream, &this->unk2C, 1u, 1u, flags);
-    BGSSaveGameBuffer_SaveDataEndian(stream, &this->unk2D, 1u, 1u, flags);
-    AITimer_SaveGame((float*)&this->unk20, stream);
+    BGSSaveGameBuffer_SaveDataEndian(stream, &this->priority, 4u, 4u, flags);
+    BGSSaveGameBuffer_SaveDataEndian(stream, &this->isEnabled, 1u, 1u, flags);
+    BGSSaveGameBuffer_SaveDataEndian(stream, &this->isActive, 1u, 1u, flags);
+    AITimer_SaveGame((float*)&this->updateTimer, stream);
     BGSWorldLocation_SaveGame((char*)&this->locationX, stream);
     BGSSaveGameBuffer_SaveDataEndian(stream, &this->combatAreaStandardRadius, 4u, 4u, flags);
 }
@@ -217,10 +217,10 @@ void CombatAreaRadius::Load(BGSLoadGameBuffer* stream /* src: GUESS (medium) */)
     unsigned key = 0;  // src: GUESS (medium) lookup key read from the stream
     stream->ReadTag3((int*)&key);
     this->owner = TESForm_GetFormByNumericID(key);
-    stream->LoadDataEndian(&this->unk28, 4u);
-    stream->LoadDataEndian(&this->unk2C, 1u);
-    stream->LoadDataEndian(&this->unk2D, 1u);
-    AITimer_LoadGame((float*)&this->unk20, stream);
+    stream->LoadDataEndian(&this->priority, 4u);
+    stream->LoadDataEndian(&this->isEnabled, 1u);
+    stream->LoadDataEndian(&this->isActive, 1u);
+    AITimer_LoadGame((float*)&this->updateTimer, stream);
     BGSWorldLocation_LoadGame(&this->locationX, stream);
     stream->LoadDataEndian(&this->combatAreaStandardRadius, 4u);
 }

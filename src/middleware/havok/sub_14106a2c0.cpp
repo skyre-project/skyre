@@ -13,8 +13,8 @@ struct RefV1 {  // retail releases through vtable slot 1 (NiRefObject::DeleteThi
 extern "C" long long* sub_14106a2c0(bhkCharRigidBodyController* self) {
     long long* p = 0;
     RefV1 g;
-    if (self->unk278 < 2) {
-        p = ((long long**)(&self->shapes[0]))[(long long)self->unk278];
+    if (self->currentShapeIndex < 2) {
+        p = ((long long**)(&self->shapes[0]))[(long long)self->currentShapeIndex];
         if (p != 0) _InterlockedIncrement((volatile long*)(p + 1));
         g.p = (char*)p;
     }

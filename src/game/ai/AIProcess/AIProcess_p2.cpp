@@ -527,7 +527,7 @@ bool AIProcess::LoadInstantInteractionAnimations(Actor* animSource /* src: GUESS
     SKD_FN(1406f2770);
     bool initialized = false;  // src: GUESS (medium)
     MiddleHighProcessData* inner = this->middleHigh;  // src: GUESS (low)
-    if (inner && !inner->unk230) {
+    if (inner && !inner->instantInteractionCallback) {
         actionData->flags = 1;
         actionData->Process();
         Struct_1406f2770_guard* guard;  // src: GUESS (medium)
@@ -541,11 +541,11 @@ bool AIProcess::LoadInstantInteractionAnimations(Actor* animSource /* src: GUESS
                 newObj = allocated->Construct(animSource, (void* const*)&actionData->animEvent);
             else
                 newObj = 0;
-            BSTSmartPointer_InstantInteractionCallback_assign(&this->middleHigh->unk230, newObj);
+            BSTSmartPointer_InstantInteractionCallback_assign(&this->middleHigh->instantInteractionCallback, newObj);
             MiddleHighProcessData* inner2 = this->middleHigh;  // src: GUESS (low)
-            Struct_1406f2770_child* child = (Struct_1406f2770_child*)inner2->unk1B8.data;  // src: GUESS (low)
-            child->unk80 = sub_1407da170(&actionData->animEvent, animSource, 4, 5, inner2->unk230, &inner2->lock, 1);
-            initialized = ((Struct_1406f2770_data*)this->middleHigh->unk1B8.data)->unk80 != 0;
+            Struct_1406f2770_child* child = (Struct_1406f2770_child*)inner2->animationSets.data;  // src: GUESS (low)
+            child->unk80 = sub_1407da170(&actionData->animEvent, animSource, 4, 5, inner2->instantInteractionCallback, &inner2->lock, 1);
+            initialized = ((Struct_1406f2770_data*)this->middleHigh->animationSets.data)->unk80 != 0;
         }
         Struct_1406f2770_guard* lockHeld = guard;  // src: GUESS (low)
         if (lockHeld) {

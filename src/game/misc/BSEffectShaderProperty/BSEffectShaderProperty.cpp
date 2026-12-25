@@ -585,8 +585,8 @@ void* BSEffectShaderProperty::GetRenderPasses(BSGeometry* geometry /* src: GUESS
         ch = BSShaderManager_ucCurrentMeshLODLevel[0];
         if ((unsigned char)ch == 0xff) {
             BSFadeNode* fadeNode = this->fadeNode;
-            ch = fadeNode->unk152 & 0xF;
-            fadeComplete = fadeNode->unk153 >> 7;
+            ch = fadeNode->meshLODLevels & 0xF;
+            fadeComplete = fadeNode->fadeStateFlags >> 7;
         } else {
             fadeComplete = 1;
         }
@@ -651,7 +651,7 @@ void* BSEffectShaderProperty::GetRenderPasses(BSGeometry* geometry /* src: GUESS
             ((Struct_141529cb0_lightData*)this->lightData)->unk20 = 0;
         }
     }
-    if (((geometry->flags >> 27) & 1) != 0 && (this->fadeNode->unk153 & 0x70) != 0x20) {
+    if (((geometry->flags >> 27) & 1) != 0 && (this->fadeNode->fadeStateFlags & 0x70) != 0x20) {
         BSRenderPass* renderPass = 0;
         BSRenderPass* v25 = 0;
         BSRenderPass* next = (BSRenderPass*)*(char**)passList;  // src: GUESS (low)
@@ -660,7 +660,7 @@ void* BSEffectShaderProperty::GetRenderPasses(BSGeometry* geometry /* src: GUESS
             do {
                 BSRenderPass* v28 = (BSRenderPass*)BSShader_MakeRenderPass(BSEffectShader_pInstance, this, next->geometry, next->passEnum, 0, 0);
                 v28->extraParam = next->extraParam;
-                v28->LODMode = (this->fadeNode->unk152 & 0xF) | 0x80;
+                v28->LODMode = (this->fadeNode->meshLODLevels & 0xF) | 0x80;
                 v28->accumulationHint = 9;
                 unsigned char numLights = next->numLights;
                 Struct_14151a160* v30 = (Struct_14151a160*)(numLights ? (char*)next->sceneLights : 0);

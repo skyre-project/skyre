@@ -1917,13 +1917,13 @@ char* TESForm::Update3DFlagsForRef(TESObjectREFR* ref /* src: GUESS (high) */, u
     BSFadeNode* node = fadeNode;  // src: GUESS (medium)
     if (fadeNode) {
         if (ref->GetFullLODRef()) {
-            *(char*)&node->unk153 &= 0xfa;
-            *(char*)&node->unk153 |= 0xa;
+            *(char*)&node->fadeStateFlags &= 0xfa;
+            *(char*)&node->fadeStateFlags |= 0xa;
         }
         unsigned char bit13 = (formObj->formFlags >> 13) & 1;  // src: GUESS (high)
         float scale = bit13 ? fSkyCellRefProcessDistanceMult : (float)(unsigned int)uGridsToLoad_General;  // src: GUESS (low)
         ConfigureFadeNodeRange((char*)node, scale, bit13);  // src: GUESS (low)
-        char lodCheck = (bEnableStippleFade_Display != 0 && (char)node->unk154 != 0);  // src: GUESS (low)
+        char lodCheck = (bEnableStippleFade_Display != 0 && (char)node->canStippleFade != 0);  // src: GUESS (low)
         TESBoundObject* baseObj = ref->data.objectReference;  // src: GUESS (medium)
         bool setFlags = false;  // src: GUESS (low)
         if (((baseObj->formFlags & 0x40) != 0 || (char)baseObj->formType == 0x26) && !lodCheck)
@@ -1934,8 +1934,8 @@ char* TESForm::Update3DFlagsForRef(TESObjectREFR* ref /* src: GUESS (high) */, u
             node->flags |= 0x8000u;
             *(unsigned int*)&node->currentFade = 0x3f800000u;
         } else if (TESObjectREFR_GetVisibleDistant((char*)ref)) {
-            *(char*)&node->unk153 &= 0xf6;
-            *(char*)&node->unk153 |= 6;
+            *(char*)&node->fadeStateFlags &= 0xf6;
+            *(char*)&node->fadeStateFlags |= 6;
         }
         bool shouldCall;  // src: GUESS (medium)
         if (TES_bLoadingMenuOpen == 0 && (pSaveLoadGame->globalFlags & 2) == 0) {

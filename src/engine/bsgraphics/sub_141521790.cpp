@@ -33,7 +33,7 @@ extern "C" DWORD sub_141521790() {
         BSSpinLockState* lockSource = BSGraphics_GetThreadRenderContext();  // src: GUESS (low)
         Struct_141521790_lockRecord* spinLock;  // src: GUESS (medium) filled by BSAutoLock ctor
         BSAutoLock_BSSpinLock_ctor((void**)&spinLock, (volatile unsigned long*)lockSource);
-        BSRenderPass* renderPass = (BSRenderPass*)(BSShader_MakeRenderPass(BSUtilityShader_pInstance, 0, ImageSpaceManager_pInstance->unk48, 0x122d, 0, 0));  // src: GUESS (medium)
+        BSRenderPass* renderPass = (BSRenderPass*)(BSShader_MakeRenderPass(BSUtilityShader_pInstance, 0, ImageSpaceManager_pInstance->fullScreenShape, 0x122d, 0, 0));  // src: GUESS (medium)
         sub_141560340(renderPass, renderPass->passEnum, 0, 0);
         renderPass->ClearRenderPass();
         DWORD status = BSBatchRenderer_EndPass(0);  // src: GUESS (low)

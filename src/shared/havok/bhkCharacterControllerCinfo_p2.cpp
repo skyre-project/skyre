@@ -43,7 +43,7 @@ void bhkCharacterControllerCinfo::Destruct() {
         hkReferencedObject_RemoveReference(stateMgr);
     this->characterStateManager = 0;
     // two ref-counted slots at +0x90, released in order
-    volatile long** slots = (volatile long**)&this->unk90[0];  // src: GUESS (medium)
+    volatile long** slots = (volatile long**)&this->collisionShapes[0];  // src: GUESS (medium)
     int remaining = 2;  // src: GUESS (medium)
     do {
         NiRefObject* slot = (NiRefObject*)*slots;  // src: GUESS (medium)
@@ -55,7 +55,7 @@ void bhkCharacterControllerCinfo::Destruct() {
         ++slots;
         --remaining;
     } while (remaining);
-    CRT_EHVectorDestructorIterator(&this->unk90[0], 8, 2, SmartPointerRelease);
+    CRT_EHVectorDestructorIterator(&this->collisionShapes[0], 8, 2, SmartPointerRelease);
     stateMgr = this->characterStateManager;
     if (stateMgr)
         hkReferencedObject_RemoveReference(stateMgr);
@@ -79,7 +79,7 @@ bhkCharacterControllerCinfo* bhkCharacterControllerCinfo::DeletingDtor(char flag
     if (stateRef)
         hkReferencedObject_RemoveReference(stateRef);
     this->characterStateManager = nullptr;
-    char** slotPtr = (char**)(&this->unk90[0]);  // src: GUESS (low)
+    char** slotPtr = (char**)(&this->collisionShapes[0]);  // src: GUESS (low)
     int remaining = 2;  // src: GUESS (low)
     do {
         Opaque_141069710_slotObj* slotObj = (Opaque_141069710_slotObj*)*slotPtr;  // src: GUESS (medium)
@@ -90,7 +90,7 @@ bhkCharacterControllerCinfo* bhkCharacterControllerCinfo::DeletingDtor(char flag
         ++slotPtr;
         --remaining;
     } while (remaining);
-    CRT_EHVectorDestructorIterator(&this->unk90[0], 8, 2, SmartPointerRelease);  // src: GUESS (low)
+    CRT_EHVectorDestructorIterator(&this->collisionShapes[0], 8, 2, SmartPointerRelease);  // src: GUESS (low)
     hkpCharacterStateManager* lateStateRef = this->characterStateManager;  // src: GUESS (medium)
     if (lateStateRef)
         hkReferencedObject_RemoveReference(lateStateRef);

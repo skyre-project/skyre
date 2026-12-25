@@ -51,7 +51,7 @@ struct QueuedPromoteLargeReferencesTask : public QueuedPromoteReferencesTask {
 
 static_assert(sizeof(QueuedPromoteLargeReferencesTask) == 0x58, "QueuedPromoteLargeReferencesTask layout");
 static_assert(offsetof(QueuedPromoteLargeReferencesTask, refCount) == 0x08, "QueuedPromoteLargeReferencesTask layout");
-static_assert(offsetof(QueuedPromoteLargeReferencesTask, unk0C) == 0x0C, "QueuedPromoteLargeReferencesTask layout");
+static_assert(offsetof(QueuedPromoteLargeReferencesTask, taskState) == 0x0C, "QueuedPromoteLargeReferencesTask layout");
 static_assert(offsetof(QueuedPromoteLargeReferencesTask, unk10) == 0x10, "QueuedPromoteLargeReferencesTask layout");
 static_assert(offsetof(QueuedPromoteLargeReferencesTask, refDataArray) == 0x18, "QueuedPromoteLargeReferencesTask layout");
 static_assert(offsetof(QueuedPromoteLargeReferencesTask, promotedRefsArray) == 0x30, "QueuedPromoteLargeReferencesTask layout");

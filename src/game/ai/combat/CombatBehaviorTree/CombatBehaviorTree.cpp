@@ -536,11 +536,11 @@ char* CombatBehaviorTree::GetTarget() {
     SKD_FN(140874360);
     CombatThreadContext* ctx = (CombatThreadContext*)((Struct_140874360_unk158*)(((Struct_1408742a0_boot_tls6a0_140874360*)ptr_tls6a0)->unk158))->unk20;  // src: GUESS (medium)
     HandlePair_140874360 hp;  // src: GUESS (medium)
-    if (ctx->unkC8 != 0) {
-        hp.ptr = (char*)ctx->unkD8;
+    if (ctx->useActorPointers != 0) {
+        hp.ptr = (char*)ctx->target;
         hp.handle = 0;
     } else {
-        hp.handle = ctx->unk2C;
+        hp.handle = ctx->targetHandle;
         hp.ptr = nullptr;
     }
 

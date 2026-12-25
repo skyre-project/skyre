@@ -222,11 +222,11 @@ extern "C" bool sub_141053d20(int a1, long long* a2, long long* a3, NiAVObject* 
         return false;
 
     Struct_141053d20_foundConstraint* foundConstraint = nullptr;
-    uint32_t count = rbA->unk28.size;
+    uint32_t count = rbA->constraints.size;
     uint32_t idx = 0;
     if (count) {
         while (!foundConstraint) {
-            char** arr = *(char***)&rbA->unk28.data;
+            char** arr = *(char***)&rbA->constraints.data;
             char* elem = arr[idx];
             if (elem) {
                 char* c = IsKindOf(elem, g_strbhkConstraint) ? elem : nullptr;
@@ -243,7 +243,7 @@ extern "C" bool sub_141053d20(int a1, long long* a2, long long* a3, NiAVObject* 
                     }
                 }
             }
-            if (++idx >= rbA->unk28.size) {
+            if (++idx >= rbA->constraints.size) {
                 if (!foundConstraint)
                     goto create_path;
                 break;

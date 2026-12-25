@@ -34,8 +34,8 @@ void BSGameDataSystemUtility::Destruct() {
     SKD_FN(141599a60);
     // Vptr is reset to the base class table before member teardown.
     (*(void**)this) = BSGameDataSystemUtility_vftable;
-    BSTArray_BSFixedString_dtor((char**)&this->unk6B8);
-    BSTArray_BSFixedString_dtor((char**)&this->unk698);
+    BSTArray_BSFixedString_dtor((char**)&this->installedDlcIds);
+    BSTArray_BSFixedString_dtor((char**)&this->addedSearchPaths);
     BSTArray_BSFixedString_dtor((char**)&this->unk680);
     BSTArray_BSFixedString_dtor((char**)&this->unk660);
 }
@@ -60,12 +60,12 @@ void* BSGameDataSystemUtility::Construct() {
     BSTArrayBase_ctor((long long*)this + 0xd2);  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor((long long*)this + 0xd3);  // src: GUESS (low)
     BSTArrayBase_ctor((long long*)this + 0xd5);  // src: GUESS (low)
-    this->unk6B0 = 0;
+    this->searchPathAddedCallback = 0;
     BSTArrayHeapAllocator_ctor((long long*)this + 0xd7);  // src: GUESS (low)
     BSTArrayBase_ctor((long long*)this + 0xd9);  // src: GUESS (low)
-    this->unk6D0 = 0;
+    this->dlcAddedCallback = 0;
     ((Struct_14159a430_this*)((long long*)this))->unk10 = 0;
-    this->unk454 = 0;
+    this->gamePath = 0;
     ((Struct_14159a430_this*)((long long*)this))->unk558 = 0;
     return this;  // src: GUESS (low)
 }
@@ -74,8 +74,8 @@ void* BSGameDataSystemUtility::Construct() {
 BSGameDataSystemUtility* BSGameDataSystemUtility::DeletingDtor(char flag /* src: GUESS (medium) */) {
     SKD_FN(14159a600);
     (*(void**)this) = BSGameDataSystemUtility_vftable;
-    BSTArray_BSFixedString_dtor((char**)&this->unk6B8);
-    BSTArray_BSFixedString_dtor((char**)&this->unk698);
+    BSTArray_BSFixedString_dtor((char**)&this->installedDlcIds);
+    BSTArray_BSFixedString_dtor((char**)&this->addedSearchPaths);
     BSTArray_BSFixedString_dtor((char**)&this->unk680);
     BSTArray_BSFixedString_dtor((char**)&this->unk660);
     // flag bit 0 requests freeing the object (scalar deleting destructor)

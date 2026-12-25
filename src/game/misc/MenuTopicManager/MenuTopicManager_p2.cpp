@@ -154,7 +154,7 @@ void MenuTopicManager::sub_1405eec80(long long* l__p, bool flag) {
     this->selectedResponseNode = nullptr;
     *(char*)&this->rumorTopicAdded = 0;
     if (flag) {
-        *(char*)&this->unkB7 = 0;
+        *(char*)&this->skipFirstDialogue = 0;
     } else {
         if (!l) return;
         l = l->unk08;
@@ -346,7 +346,7 @@ bool MenuTopicManager::Initialize(TESObjectREFR* speakerRef /* src: GUESS (mediu
             // walk the topic chain: stop at the first entry whose type slot is not "1"
             long long* it = (long long*)this->dialogueList;
             *(long long**)&this->selectedResponseNode = it;
-            if (*(char*)&this->unkB7 && it) {
+            if (*(char*)&this->skipFirstDialogue && it) {
                 it = (long long*)it[1];
                 *(long long**)&this->selectedResponseNode = it;
             }

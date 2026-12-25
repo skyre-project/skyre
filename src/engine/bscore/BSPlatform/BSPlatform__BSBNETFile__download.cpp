@@ -30,9 +30,9 @@ BSPlatform__BSBNETFile__download* BSPlatform__BSBNETFile__download::download() {
     BSPlatform__BSBNETFile__download* self /* src: GUESS (high) */ = this;
     BSPlatform__BSBNETFile__download* base = self;  // src: GUESS (medium) byte view of the object for field offsets
     *(void**)base = BSPlatform_BSBNETFile_download_vftable;
-    base->unk08.data = nullptr;
-    *(unsigned int*)&base->unk08.size = 0;
-    BSPlatform_ContentId_ctor_5ac80(&base->unk18[0]);
+    base->fileName.data = nullptr;
+    *(unsigned int*)&base->fileName.size = 0;
+    BSPlatform_ContentId_ctor_5ac80(&base->contentId[0]);
     sub_140ce7930(&base->unk40[0], 0, nullptr, nullptr);  // BSPlatform::BSPlatformRecord::BSPlatformRecord
     base->unk58.data = nullptr;
     *(unsigned int*)&base->unk58.size = 0;
@@ -47,17 +47,17 @@ BSPlatform__BSBNETFile__download* BSPlatform__BSBNETFile__download::download() {
 void BSPlatform__BSBNETFile__download::SetRequestStrings(bool flag /* src: GUESS (low) */, char* src /* src: GUESS (low) */, unsigned long long srcCount /* src: GUESS (low) */) {
     SKD_FN(141292e50);
     unsigned len = 0;  // src: GUESS (low) (0xFFFFFFFF on allocation failure)
-    char* oldBuf = this->unk08.data;  // src: GUESS (medium)
-    unsigned short cap = this->unk08.capacity;  // src: GUESS (medium)
+    char* oldBuf = this->fileName.data;  // src: GUESS (medium)
+    unsigned short cap = this->fileName.capacity;  // src: GUESS (medium)
     char* buf = oldBuf;  // src: GUESS (low)
     char* newBuf = oldBuf;  // src: GUESS (low)
     int ok = 1;  // src: GUESS (low)
     if (!cap) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         newBuf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, 0);
-        this->unk08.data = newBuf;
+        this->fileName.data = newBuf;
         cap = newBuf != 0;
-        this->unk08.capacity = (unsigned char)cap;
+        this->fileName.capacity = (unsigned char)cap;
         flag = newBuf != 0;
         buf = newBuf;
         if (!newBuf) len = 0xFFFFFFFF;
@@ -65,7 +65,7 @@ void BSPlatform__BSBNETFile__download::SetRequestStrings(bool flag /* src: GUESS
     unsigned short shortLen = 0xFFFF;  // src: GUESS (low)
     if (buf) {
         if (!cap) {
-            this->unk08.size = 0;
+            this->fileName.size = 0;
             goto L18;
         }
         srcCount = len;
@@ -82,20 +82,20 @@ void BSPlatform__BSBNETFile__download::SetRequestStrings(bool flag /* src: GUESS
     }
     goto L23;
 L14:
-    *(unsigned char*)(len + this->unk08.data) = 0;
+    *(unsigned char*)(len + this->fileName.data) = 0;
     {
         unsigned short len16 = 0xFFFF;  // src: GUESS (low)
         if (len <= 0xFFFF) len16 = len;
-        this->unk08.size = len16;
+        this->fileName.size = len16;
     }
-    newBuf = this->unk08.data;
+    newBuf = this->fileName.data;
 L18:
     if (oldBuf != newBuf && oldBuf) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(oldBuf, 0);
     }
 L23:
-    BSPlatform_ContentId_Clear((char*)&this->unk18[0], flag, (long long)src, srcCount);
+    BSPlatform_ContentId_Clear((char*)&this->contentId[0], flag, (long long)src, srcCount);
     sub_140ce80e0(&this->unk40[0]);
 
     unsigned len2 = 0;  // src: GUESS (low)

@@ -21,7 +21,7 @@ extern "C" void sub_1410735a0(void* a1);
 extern "C" void bhkRagdollController_SetRagdollState(void* a1);  // 141073500
 
 extern "C" void sub_141073830(bhkRagdollController* self /* src: GUESS (medium) */) {
-    Struct_14106df60* owner = self->unk50;  // src: GUESS (medium)
+    Struct_14106df60* owner = self->ragdollInstance;  // src: GUESS (medium)
     if (!owner) return;
     for (int index = 0; index < ((Struct_141073830_unk40*)owner->unk40)->unk30; ++index) {  // src: GUESS (medium)
         long long entryIndex = ((int*)owner->unk30)[index];  // src: GUESS (medium)
@@ -29,7 +29,7 @@ extern "C" void sub_141073830(bhkRagdollController* self /* src: GUESS (medium) 
             Opaque_141073830_entry* entry = (Opaque_141073830_entry*)((char**)owner->unk10)[entryIndex];  // src: GUESS (medium)
             if (entry) {
                 unsigned slot = 0xFFFFFFFF;  // src: GUESS (low)
-                Struct_141072d10* table = (Struct_141072d10*)*(char**)((char*)self->unk358 + 0x30);  // src: GUESS (low)
+                Struct_141072d10* table = (Struct_141072d10*)*(char**)((char*)self->shareData + 0x30);  // src: GUESS (low)
                 unsigned j = 0;  // src: GUESS (low)
                 unsigned slotCount = table->unk50;  // src: GUESS (low)
                 if (slotCount) {
@@ -49,6 +49,6 @@ extern "C" void sub_141073830(bhkRagdollController* self /* src: GUESS (medium) 
                 }
             }
         }
-        owner = self->unk50;
+        owner = self->ragdollInstance;
     }
 }

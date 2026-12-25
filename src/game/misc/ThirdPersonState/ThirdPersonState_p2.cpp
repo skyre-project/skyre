@@ -162,19 +162,19 @@ long long ThirdPersonState::UpdateTranslation() {
 void ThirdPersonState::SetAnimatedBone(char* newRef /* src: GUESS (medium) */, unsigned char clearOnly /* src: GUESS (medium) */) {
     SKD_FN(1408fdfe0);
     // Swap the ref-counted pointer at +0xa0 (ThirdPersonState::unkA0): add-ref new, release old.
-    Struct_1408fdfe0_old* old = (Struct_1408fdfe0_old*)(*(char**)&this->unkA0);  // src: GUESS (medium)
+    Struct_1408fdfe0_old* old = (Struct_1408fdfe0_old*)(*(char**)&this->animatedBoneNode);  // src: GUESS (medium)
     if ((char*)old != newRef) {
         if (newRef) _InterlockedIncrement((volatile long*)&((NiRefObject*)newRef)->_refCount);
-        this->unkA0 = newRef;
+        this->animatedBoneNode = newRef;
         if (old) {
             if (_InterlockedExchangeAdd((volatile long*)&old->unk08, -1) == 1) ((NiRefObject*)old)->DeleteThis();  // class: RECORDED (memory, call not seen)
         }
     }
-    Struct_1408fdfe0_cur* cur = (Struct_1408fdfe0_cur*)(*(char**)&this->unkA0);  // src: GUESS (medium)
+    Struct_1408fdfe0_cur* cur = (Struct_1408fdfe0_cur*)(*(char**)&this->animatedBoneNode);  // src: GUESS (medium)
     void* name = cur ? (void*)&cur->unk10 : InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)
     BSFixedString_assign_b11e0(&this->animatedBoneName, name);
-    cur = (Struct_1408fdfe0_cur*)(*(char**)&this->unkA0);
-    *(float*)&this->unkD0 = cur ? 1.0f : -1.0f;
+    cur = (Struct_1408fdfe0_cur*)(*(char**)&this->animatedBoneNode);
+    *(float*)&this->animationBlendRate = cur ? 1.0f : -1.0f;
     if (clearOnly == 0) {
         this->animationBlend = cur ? 1.0f : 0.0f;
         return;
@@ -341,18 +341,18 @@ ThirdPersonState* ThirdPersonState::Construct(PlayerCamera* camera /* src: GUESS
     *(uint64_t*)&this->unk8C = 0x7F7FFFFFULL;
     *(uint64_t*)&this->collisionPos.y = 0;
     *(uint32_t*)&this->collisionPosValid = 0x7F7FFFFFU;
-    this->unkA0 = 0;
+    this->animatedBoneNode = 0;
     this->animatedBoneName.data = 0;
 
     _mm_storeu_ps((float*)&this->animationRotation, NiQuaternion_IDENTITY);
 
     *(float*)&this->unkC0 = NiPoint3_ZERO;
     ((Struct_1408fd210_self*)this)->unkC4 = g_HighProcessData_ctor_float;
-    this->unkC8 = g_HighProcessData_ctor_float_2;
+    this->animationTranslationZ = g_HighProcessData_ctor_float_2;
 
     *(uint32_t*)&this->animationBlend = 0;
     // 0x3F800000 is 1.0f.
-    this->unkD0 = 0x3F800000U;
+    this->animationBlendRate = 0x3F800000U;
 
     this->freeRotation.x = NiPoint2_ZERO;
     this->freeRotation.y = g_PlayerControls_Ctor_float;

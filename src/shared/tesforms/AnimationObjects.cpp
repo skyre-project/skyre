@@ -449,7 +449,7 @@ unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (
             void* functor[2];  // src: GUESS (low) -- callback object passed to the array-grow helper
             functor[0] = vtbl_1417e16e8;
             functor[1] = arr;
-            unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, functor, arr->refCount, 0x28);  // src: GUESS (medium) -- index of the reserved slot
+            unsigned idx = BSTArrayBase_AddUninitialized(&arr->taskKey, functor, arr->refCount, 0x28);  // src: GUESS (medium) -- index of the reserved slot
             functor[0] = vtbl_1417e1408;
             if (idx != 0xFFFFFFFFu) {
                 Struct_1407d7dc0_e* e = (Struct_1407d7dc0_e*)&((Struct_1407d7dc0_arr_el*)(*(char**)arr))[(unsigned long long)idx];  // src: GUESS (medium) -- new element

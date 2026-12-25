@@ -273,12 +273,12 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
             }
             float scale = *(float*)kFloat_69p99125;  // src: GUESS (medium)
             float* f = (float*)v;
-            this->unk78.x = f[4] * scale;
-            this->unk78.y = f[5] * scale;
-            this->unk78.z = f[6] * scale;
-            this->unk84.x = f[0] * scale;
-            this->unk84.y = f[1] * scale;
-            this->unk84.z = f[2] * scale;
+            this->boundsMax.x = f[4] * scale;
+            this->boundsMax.y = f[5] * scale;
+            this->boundsMax.z = f[6] * scale;
+            this->boundsMin.x = f[0] * scale;
+            this->boundsMin.y = f[1] * scale;
+            this->boundsMin.z = f[2] * scale;
             ::sub_140400e30(this, world, f);
             this->currentCell = world;
             LoadedAreaBound_ResetObjectsInBounds(this);
@@ -287,7 +287,7 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
 
     if (!world) {
         this->currentCell = nullptr;
-        char** slot = (char**)&this->unk10;
+        char** slot = (char**)&this->boundaryPhantoms;
         for (int i = 6; i != 0; --i, ++slot) {
             NiRefObject* p = (NiRefObject*)*slot;
             if (p) {
@@ -318,7 +318,7 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
         slotActive = 0;
         if ((((Struct_140400180_currentCell*)this->currentCell)->unk40 & 1) || i == 0)
             slotActive = 1;
-        Struct_140400180_phantom* phantom = (Struct_140400180_phantom*)((Struct_140400180_i*)(((char**)(&this->unk10))[(unsigned long long)i]))->unk10;
+        Struct_140400180_phantom* phantom = (Struct_140400180_phantom*)((Struct_140400180_i*)(((char**)(&this->boundaryPhantoms))[(unsigned long long)i]))->unk10;
         ((hkpPhantom*)phantom)->ensureDeterministicOrder();
         long long count = phantom->unk118;
         if (!count)
@@ -401,9 +401,9 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
                 unsigned h;
                 BSCRC32_CRC_8Bytes(&h, (unsigned long long)rb);
                 bool skipImpulse = false;
-                char* ents = (char*)this->unk70;
+                char* ents = (char*)this->contactBodyEntries;
                 if (ents) {
-                    Struct_140400180_e* e = (Struct_140400180_e*)&((Struct_LoadedAreaBound_unk70_el*)ents)[(unsigned long long)(h & (this->unk54 - 1))];
+                    Struct_140400180_e* e = (Struct_140400180_e*)&((Struct_LoadedAreaBound_unk70_el*)ents)[(unsigned long long)(h & (this->contactBodyCapacity - 1))];
                     if (e->unk10) {
                         for (;;) {
                             if (*(char**)e == (char*)rb) {
@@ -412,7 +412,7 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
                                 break;
                             }
                             e = e->unk10;
-                            if ((char*)e == (char*)this->unk60)
+                            if ((char*)e == (char*)this->contactBodySentinel)
                                 break;
                         }
                     }
@@ -420,7 +420,7 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
                 if (!skipImpulse) {
                     Struct_140400180_motion* motion = (Struct_140400180_motion*)*(char**)&rb->referencedObject;
                     const float* axis = motion ? (const float*)&motion->unk230 : (const float*)kVec4_Zero_copy2;
-                    float s = this->unk9C;
+                    float s = this->bounceVelocityScale;
                     if (i != 1)
                         s = -s;
                     __declspec(align(16)) float imp[4];

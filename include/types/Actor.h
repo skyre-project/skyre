@@ -718,7 +718,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     int32_t thiefCrimeStamp;                  // 118  std::int32_t
     int32_t actionValue;                      // 11C  std::int32_t
     float timerOnAction;                      // 120
-    uint32_t unk124;                          // 124  std::uint32_t
+    uint32_t headTrackNewTargetTimer;         // 124  std::uint32_t  // src: GUESS (confidence: medium) (float counted down in ProcessTracking, set from the new-target delay settings)
     clib::NiPoint3 editorLocCoord;            // 128  NiPoint3
     float editorLocRot;                       // 134
     TESForm* editorLocForm;                   // 138
@@ -731,7 +731,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     clib::AITimeStamp calculateVendorFactionTimer; // 170  AITimeStamp
     uint32_t emotionType;                     // 174  EmotionType
     uint32_t emotionValue;                    // 178  std::uint32_t
-    uint32_t unk17C;                          // 17C  std::uint32_t
+    uint32_t speakingEmotionValue;            // 17C  std::uint32_t  // src: GUESS (confidence: high) (set with the emotion value of a spoken line; UpdateEmotion varies around it)
     float unk180;                             // 180
     uint32_t intimidateBribeDayStamp;         // 184  std::uint32_t
     uint64_t castPowerItems;                  // 188  std::uint64_t  // src: FO4_PDB +0x188 (old: unk188)
@@ -739,7 +739,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     ActorMagicCaster* magicCasters[4];        // 1A8
     MagicItem* selectedSpells[4];             // 1C8
     TESForm* selectedPower;                   // 1E8
-    uint32_t unk1F0;                          // 1F0  std::uint32_t
+    uint32_t cartHandle;                      // 1F0  std::uint32_t  // src: GUESS (confidence: medium) (reference handle set in SetCart, which also sets or clears the sit state)
     uint32_t pad1F4;                          // 1F4  std::uint32_t
     TESRace* race;                            // 1F8
     float equippedWeight;                     // 200
@@ -757,9 +757,9 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     float armorBaseFactorSum;                 // 274
     int8_t soundCallBackSet;                  // 278  std::int8_t
     uint8_t unk279;                           // 279  std::uint8_t
-    uint8_t unk27A;                           // 27A  std::uint8_t
+    uint8_t hasRagDoll;                       // 27A  std::uint8_t  // src: GUESS (confidence: medium) (returned by Character::HasRagDoll and stored by SetRagDoll)
     uint8_t unk27B;                           // 27B  std::uint8_t
-    uint32_t unk27C;                          // 27C  std::uint32_t
+    uint32_t visibilityFlags;                 // 27C  std::uint32_t  // src: GUESS (confidence: medium) (low 4 bits written by HighActorCuller::Operate from the 3D's fade and culling test)
     uint64_t unk280;                          // 280  std::uint64_t
     uint64_t unk288;                          // 288  std::uint64_t
     clib::BV_Actor_unk290 unk290;             // 290  REX::W32::CRITICAL_SECTION (view: our accesses)
@@ -1772,7 +1772,7 @@ static_assert(offsetof(Actor, data) == 0x40, "Actor layout");
 static_assert(offsetof(Actor, parentCell) == 0x60, "Actor layout");
 static_assert(offsetof(Actor, loadedData) == 0x68, "Actor layout");
 static_assert(offsetof(Actor, extraList) == 0x70, "Actor layout");
-static_assert(offsetof(Actor, unk90) == 0x90, "Actor layout");
+static_assert(offsetof(Actor, referenceLock) == 0x90, "Actor layout");
 static_assert(offsetof(Actor, refScale) == 0x98, "Actor layout");
 static_assert(offsetof(Actor, modelState) == 0x9A, "Actor layout");
 static_assert(offsetof(Actor, preDestroyed) == 0x9B, "Actor layout");
@@ -1804,7 +1804,7 @@ static_assert(offsetof(Actor, underWaterTimer) == 0x114, "Actor layout");
 static_assert(offsetof(Actor, thiefCrimeStamp) == 0x118, "Actor layout");
 static_assert(offsetof(Actor, actionValue) == 0x11C, "Actor layout");
 static_assert(offsetof(Actor, timerOnAction) == 0x120, "Actor layout");
-static_assert(offsetof(Actor, unk124) == 0x124, "Actor layout");
+static_assert(offsetof(Actor, headTrackNewTargetTimer) == 0x124, "Actor layout");
 static_assert(offsetof(Actor, editorLocCoord) == 0x128, "Actor layout");
 static_assert(offsetof(Actor, editorLocRot) == 0x134, "Actor layout");
 static_assert(offsetof(Actor, editorLocForm) == 0x138, "Actor layout");
@@ -1817,7 +1817,7 @@ static_assert(offsetof(Actor, vendorFaction) == 0x168, "Actor layout");
 static_assert(offsetof(Actor, calculateVendorFactionTimer) == 0x170, "Actor layout");
 static_assert(offsetof(Actor, emotionType) == 0x174, "Actor layout");
 static_assert(offsetof(Actor, emotionValue) == 0x178, "Actor layout");
-static_assert(offsetof(Actor, unk17C) == 0x17C, "Actor layout");
+static_assert(offsetof(Actor, speakingEmotionValue) == 0x17C, "Actor layout");
 static_assert(offsetof(Actor, unk180) == 0x180, "Actor layout");
 static_assert(offsetof(Actor, intimidateBribeDayStamp) == 0x184, "Actor layout");
 static_assert(offsetof(Actor, castPowerItems) == 0x188, "Actor layout");
@@ -1825,7 +1825,7 @@ static_assert(offsetof(Actor, addedSpells) == 0x190, "Actor layout");
 static_assert(offsetof(Actor, magicCasters) == 0x1A8, "Actor layout");
 static_assert(offsetof(Actor, selectedSpells) == 0x1C8, "Actor layout");
 static_assert(offsetof(Actor, selectedPower) == 0x1E8, "Actor layout");
-static_assert(offsetof(Actor, unk1F0) == 0x1F0, "Actor layout");
+static_assert(offsetof(Actor, cartHandle) == 0x1F0, "Actor layout");
 static_assert(offsetof(Actor, pad1F4) == 0x1F4, "Actor layout");
 static_assert(offsetof(Actor, race) == 0x1F8, "Actor layout");
 static_assert(offsetof(Actor, equippedWeight) == 0x200, "Actor layout");
@@ -1843,9 +1843,9 @@ static_assert(offsetof(Actor, armorRating) == 0x270, "Actor layout");
 static_assert(offsetof(Actor, armorBaseFactorSum) == 0x274, "Actor layout");
 static_assert(offsetof(Actor, soundCallBackSet) == 0x278, "Actor layout");
 static_assert(offsetof(Actor, unk279) == 0x279, "Actor layout");
-static_assert(offsetof(Actor, unk27A) == 0x27A, "Actor layout");
+static_assert(offsetof(Actor, hasRagDoll) == 0x27A, "Actor layout");
 static_assert(offsetof(Actor, unk27B) == 0x27B, "Actor layout");
-static_assert(offsetof(Actor, unk27C) == 0x27C, "Actor layout");
+static_assert(offsetof(Actor, visibilityFlags) == 0x27C, "Actor layout");
 static_assert(offsetof(Actor, unk280) == 0x280, "Actor layout");
 static_assert(offsetof(Actor, unk288) == 0x288, "Actor layout");
 static_assert(offsetof(Actor, unk290) == 0x290, "Actor layout");

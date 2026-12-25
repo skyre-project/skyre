@@ -817,7 +817,7 @@ void PlayerCamera::ReleaseMembers() {
     if (arr) {
         if ((int)flags >= 0)
             base = (char**)*base;
-        u64 n = this->unkB0;  // src: GUESS (low)
+        u64 n = this->tempReturnStateCount;  // src: GUESS (low)
         if (n) {
             do {
                 char* ref = *base;  // src: GUESS (medium)
@@ -828,16 +828,16 @@ void PlayerCamera::ReleaseMembers() {
             } while (n);
         }
         BSTSmallArrayHeapAllocatorCore_Deallocate((int*)&this->tempReturnStates);
-        this->unkB0 = 0;
+        this->tempReturnStateCount = 0;
     }
     sub_140558420();
 
-    char* buf = (char*)this->unk120;  // src: GUESS (low)
+    char* buf = (char*)this->cameraCaster;  // src: GUESS (low)
     if (buf) {
         NiPointerPair_dtor(buf);
         operator_delete_sized(buf, 0x10);
     }
-    this->unk120 = 0;
+    this->cameraCaster = 0;
 
     bhkRigidBody* ref128 = this->rigidBody;  // src: GUESS (medium)
     if (ref128 && _InterlockedExchangeAdd((volatile long*)&ref128->_refCount, -1) == 1)
@@ -1037,7 +1037,7 @@ unsigned char PlayerCamera::IsInFurnitureMode() {
     SKD_FN(1408f9500);
     TESCameraState* rdi = this->cameraStates[5];
     if ((void*)this->currentState == rdi) return 1;
-    unsigned int cnt = this->unkB0;
+    unsigned int cnt = this->tempReturnStateCount;
     TESCameraState** arr = (this->tempReturnStates.unk00 >= 0) ? (TESCameraState**)this->tempReturnStates.unk08 : (TESCameraState**)&this->tempReturnStates.unk08;  // src: COMMONLIB (tempReturnStates: BSTSmallArray<BSTSmartPointer<TESCameraState>>)
     for (unsigned int i = 0; i < cnt; i++) {
         if (arr[i] == rdi) return 1;
@@ -1162,7 +1162,7 @@ char PlayerCamera::TryQueueFeedTarget(char* unusedArg /* src: GUESS (low) */, bo
             this->SetState(item);
         }
         // Mark the queue as updated.
-        this->unk165 = 1;
+        this->isStatePopPending = 1;
     }
     return isFull;  // src: GUESS (low)
 }
@@ -1270,7 +1270,7 @@ bool PlayerCamera::ApplyCameraCaster(float* a2, bool a3) {
                 }
             }
 
-            if (this->unk120 != nullptr) {
+            if (this->cameraCaster != nullptr) {
                 TESObjectCELL* cell = playerRef->parentCell;  // src: GUESS (low)
                 if (cell) {
                     bhkWorld* world = cell->GetbhkWorld();  // src: GUESS (low)
@@ -1282,7 +1282,7 @@ bool PlayerCamera::ApplyCameraCaster(float* a2, bool a3) {
                             rad = fCameraCasterBleedOutSize_Camera;
                         else
                             rad = fCameraCasterSize_Camera;
-                        CameraCaster_Pick(this->unk120, world, &pos1.x, &pos2.x, &hit, &hitRef, rad);  // src: GUESS (low)
+                        CameraCaster_Pick(this->cameraCaster, world, &pos1.x, &pos2.x, &hit, &hitRef, rad);  // src: GUESS (low)
                     }
                 }
             }
@@ -1333,7 +1333,7 @@ bool PlayerCamera::ApplyCameraCaster(float* a2, bool a3) {
             float v41 = fCharControllerCheckHeightOffset_Camera;
             float v42 = fCameraCasterTargetSize_Camera;
             float v43 = Actor_GetHeight((void**)playerRef);
-            if (CameraCaster_KeepOutOfCharacter(this->unk120, playerRef, &pos2.x, v42 * kFloat_0p0142875, v43 - v41)) {
+            if (CameraCaster_KeepOutOfCharacter(this->cameraCaster, playerRef, &pos2.x, v42 * kFloat_0p0142875, v43 - v41)) {
                 char* v44 = hitRef;
                 if (!hitRef)
                     v44 = (char*)(g_pPlayer);
@@ -1657,7 +1657,7 @@ void PlayerCamera::SaveGame(BGSSaveGameBuffer* buf) {
     }
 
     SaveDataEndian(buf, &this->originalPitchToZero, 4, 4, 0);
-    SaveDataEndian(buf, &this->unk15C, 4, 4, 0);
+    SaveDataEndian(buf, &this->originalPitch, 4, 4, 0);
     SaveDataEndian(buf, &this->zeroOutPitch, 1, 1, 0);
 
     RefObj_1408fb7d0* restore1 = nullptr;

@@ -1088,10 +1088,10 @@ __int64 NiCollisionTraversals::HandleCollisions(float value /* src: GUESS (low) 
     out->unk00 = 0;
     NiCollisionTarget* unk10 = pairA->unk10;
     NiCollisionTarget* collisionTarget = pairB->unk10;
-    collisionContactRecord->unk00 = pairA->unk08;
-    collisionContactRecord->unk10 = (long long)pairA->unk10;
-    collisionContactRecord->unk08 = pairB->unk08;
-    collisionContactRecord->unk18 = (long long)pairB->unk10;
+    collisionContactRecord->rootA = pairA->unk08;
+    collisionContactRecord->objectA = (long long)pairA->unk10;
+    collisionContactRecord->rootB = pairB->unk08;
+    collisionContactRecord->objectB = (long long)pairB->unk10;
 
     switch (NiCollisionData_GetCollisionTestType(unk10, collisionTarget)) {
     case 0:
@@ -1131,11 +1131,11 @@ __int64 NiCollisionTraversals::HandleCollisions(float value /* src: GUESS (low) 
                 value,
                 unk10,
                 collisionTarget,
-                &collisionContactRecord->unk20,
-                &collisionContactRecord->unk24,
+                &collisionContactRecord->collisionTime,
+                &collisionContactRecord->contactPoint,
                 1,
-                &collisionContactRecord->unk30,
-                &collisionContactRecord->unk3C)) {
+                &collisionContactRecord->normalA,
+                &collisionContactRecord->normalB)) {
             out->unk00 = 1;
             return NiCollisionData_FindCollisionProcessing((NiCollisionData*)listNode, collisionContactRecord, listNode->unk30, reloadedListNode->unk30);
         }
@@ -1162,11 +1162,11 @@ __int64 NiCollisionTraversals::HandleCollisions(float value /* src: GUESS (low) 
                 value,
                 unk10,
                 collisionTarget,
-                &collisionContactRecord->unk20,
-                &collisionContactRecord->unk24,
+                &collisionContactRecord->collisionTime,
+                &collisionContactRecord->contactPoint,
                 1,
-                &collisionContactRecord->unk30,
-                &collisionContactRecord->unk3C)) {
+                &collisionContactRecord->normalA,
+                &collisionContactRecord->normalB)) {
             out->unk00 = 1;
             return NiCollisionData_FindCollisionProcessing((NiCollisionData*)listNode, collisionContactRecord, listNode->unk30, reloadedListNode->unk30);
         }

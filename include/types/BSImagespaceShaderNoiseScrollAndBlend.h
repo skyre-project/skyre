@@ -88,5 +88,5 @@ static_assert(offsetof(BSImagespaceShaderNoiseScrollAndBlend, psConstantNames) =
 static_assert(offsetof(BSImagespaceShaderNoiseScrollAndBlend, samplerNames) == 0x168, "BSImagespaceShaderNoiseScrollAndBlend layout");
 static_assert(offsetof(BSImagespaceShaderNoiseScrollAndBlend, uavNames) == 0x180, "BSImagespaceShaderNoiseScrollAndBlend layout");
 static_assert(offsetof(BSImagespaceShaderNoiseScrollAndBlend, computeShader) == 0x198, "BSImagespaceShaderNoiseScrollAndBlend layout");
-static_assert(offsetof(BSImagespaceShaderNoiseScrollAndBlend, unk1A0) == 0x1A0, "BSImagespaceShaderNoiseScrollAndBlend layout");
+static_assert(offsetof(BSImagespaceShaderNoiseScrollAndBlend, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderNoiseScrollAndBlend layout");
 static_assert(offsetof(BSImagespaceShaderNoiseScrollAndBlend, isComputeShader) == 0x1A1, "BSImagespaceShaderNoiseScrollAndBlend layout");

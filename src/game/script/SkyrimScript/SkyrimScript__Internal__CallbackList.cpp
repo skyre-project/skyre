@@ -354,8 +354,8 @@ unsigned SkyrimScript__Internal__CallbackList::Flush() {
     unsigned prevAllocTag = core1_tlsAllocTag;  // src: GUESS (medium) saved tag, restored at exit
     core1_tlsAllocTag = 0x14;
     unsigned index;  // src: GUESS (medium)
-    for (index = 0; index < this->unk28.size; ++index) {
-        Struct_1409adbb0_entry* entry = (Struct_1409adbb0_entry*)((char**)this->unk28.data)[(unsigned long long)index];  // src: GUESS (medium) pending entry
+    for (index = 0; index < this->pendingLatentReturns.size; ++index) {
+        Struct_1409adbb0_entry* entry = (Struct_1409adbb0_entry*)((char**)this->pendingLatentReturns.data)[(unsigned long long)index];  // src: GUESS (medium) pending entry
         int refCount = entry->unk04;  // src: GUESS (medium)
         if (refCount) {
             int newRefCount = refCount - 1;  // src: GUESS (medium)
@@ -370,12 +370,12 @@ unsigned SkyrimScript__Internal__CallbackList::Flush() {
         target->ReturnFromLatent(entry->unk08, &variant);
         BSScript_Variable_Cleanup(&variant);
     }
-    ReleaseRefCountedArrayEntries_b1540(&this->unk28, 1);
+    ReleaseRefCountedArrayEntries_b1540(&this->pendingLatentReturns, 1);
     Struct_1409adbb0_cursor* cursor = 0;  // src: GUESS (medium) current hash slot
     char* cursorEnd = 0;  // src: GUESS (medium) one past last slot
-    char* table = (char*)(this->unk40.entries);  // src: GUESS (medium)
+    char* table = (char*)(this->registeredHandles.entries);  // src: GUESS (medium)
     if (table) {
-        cursorEnd = (char*)&((Struct_1409adbb0_next_el*)table)[this->unk40.capacity];
+        cursorEnd = (char*)&((Struct_1409adbb0_next_el*)table)[this->registeredHandles.capacity];
         unsigned char foundOccupied = 0;  // src: GUESS (low)
         cursor = (Struct_1409adbb0_cursor*)table;
         do {
@@ -388,8 +388,8 @@ unsigned SkyrimScript__Internal__CallbackList::Flush() {
         } while (!foundOccupied);
     }
     for (;;) {
-        char* curTable = (char*)(this->unk40.entries);  // src: GUESS (medium)
-        char* endSlot = curTable ? (char*)&((Struct_1409adbb0_next_el*)curTable)[this->unk40.capacity] : 0;  // src: GUESS (medium)
+        char* curTable = (char*)(this->registeredHandles.entries);  // src: GUESS (medium)
+        char* endSlot = curTable ? (char*)&((Struct_1409adbb0_next_el*)curTable)[this->registeredHandles.capacity] : 0;  // src: GUESS (medium)
         if ((char*)cursor == endSlot)
             break;
         Struct_1409adbb0_held* held = 0;  // src: GUESS (medium) string holder with extra ref
@@ -418,14 +418,14 @@ bool SkyrimScript__Internal__CallbackList::sub_1409adfc0(char* predicate /* src:
     SKD_FN(1409adfc0);
     SkyrimScript__SaveFileHandleReaderWriter* pred = (SkyrimScript__SaveFileHandleReaderWriter*)predicate;  // src: GUESS (medium) [retyped pred -> SkyrimScript__SaveFileHandleReaderWriter: GUESS (confidence: medium), read off the code]
     // sub_1402fedf0 is Stream::WriteStringWithLength; any failure aborts validation.
-    if (Stream_WriteStringWithLength(ctx, this->unk20.data, 0) ||
-        ChkB0(ctx, this->unk28.size))
+    if (Stream_WriteStringWithLength(ctx, this->eventName.data, 0) ||
+        ChkB0(ctx, this->pendingLatentReturns.size))
         return false;
-    u64 count = this->unk28.size;  // src: GUESS (medium)
+    u64 count = this->pendingLatentReturns.size;  // src: GUESS (medium)
     char* itEnd = 0;  // src: GUESS (medium)
     int chainOk = 1;  // src: GUESS (medium)
     if ((unsigned)count) {
-        char** it = (char**)this->unk28.data;  // src: GUESS (medium)
+        char** it = (char**)this->pendingLatentReturns.data;  // src: GUESS (medium)
         char** end = it + count;  // src: GUESS (medium)
         for (; it != end; ++it) {
             Struct_1409adfc0_entry* entry = (Struct_1409adfc0_entry*)*it;  // src: GUESS (medium)
@@ -451,16 +451,16 @@ bool SkyrimScript__Internal__CallbackList::sub_1409adfc0(char* predicate /* src:
         }
         pred = (SkyrimScript__SaveFileHandleReaderWriter*)predicate;
     }
-    if (ChkB0(ctx, this->unk40.capacity - this->unk40.free))
+    if (ChkB0(ctx, this->registeredHandles.capacity - this->registeredHandles.free))
         return false;
     bool allOk = true;  // src: GUESS (medium)
     Struct_1409adfc0_cur* cur = 0;  // src: GUESS (medium)
     char* curEnd = 0;  // src: GUESS (medium)
-    char* base = (char*)(this->unk40.entries);  // src: GUESS (medium)
+    char* base = (char*)(this->registeredHandles.entries);  // src: GUESS (medium)
     if (base) {
-        curEnd = base + 0x18ULL * this->unk40.capacity;
+        curEnd = base + 0x18ULL * this->registeredHandles.capacity;
         char done = 0;  // src: GUESS (medium)
-        cur = (Struct_1409adfc0_cur*)(this->unk40.entries);
+        cur = (Struct_1409adfc0_cur*)(this->registeredHandles.entries);
         do {
             if ((char*)cur >= curEnd)
                 break;
@@ -469,7 +469,7 @@ bool SkyrimScript__Internal__CallbackList::sub_1409adfc0(char* predicate /* src:
             else
                 ++cur;
         } while (!done);
-        itEnd = base + 0x18ULL * this->unk40.capacity;
+        itEnd = base + 0x18ULL * this->registeredHandles.capacity;
     }
     while ((char*)cur != itEnd) {
         if (chainOk != 1)
@@ -495,7 +495,7 @@ unsigned char SkyrimScript__Internal__CallbackList::LoadStreamedEntryTables(void
     unsigned int entryCount = 0;  // src: GUESS (medium)
     bool ok;  // src: GUESS (medium)
 
-    if (BSScript_ReadLengthPrefixedString(stream, &this->unk20, false) != 0 || !read_u32(stream, &entryCount)) {
+    if (BSScript_ReadLengthPrefixedString(stream, &this->eventName, false) != 0 || !read_u32(stream, &entryCount)) {
         ok = false;
     } else {
         ok = true;
@@ -526,10 +526,10 @@ unsigned char SkyrimScript__Internal__CallbackList::LoadStreamedEntryTables(void
             }
 
             if (ok) {
-                IAllocatorFunctor allocFunc((char*)&this->unk28);  // src: GUESS (low)
-                unsigned int slot = BSTArrayBase_AddUninitialized(&this->unk28.size, &allocFunc, this->unk28.capacity, 8);  // src: GUESS (medium)
+                IAllocatorFunctor allocFunc((char*)&this->pendingLatentReturns);  // src: GUESS (low)
+                unsigned int slot = BSTArrayBase_AddUninitialized(&this->pendingLatentReturns.size, &allocFunc, this->pendingLatentReturns.capacity, 8);  // src: GUESS (medium)
                 if (slot != 0xFFFFFFFF) {
-                    Item1** items = (Item1**)this->unk28.data;  // src: GUESS (medium)
+                    Item1** items = (Item1**)this->pendingLatentReturns.data;  // src: GUESS (medium)
                     Item1* item = sp1.p;  // src: GUESS (medium)
                     items[slot] = item;
                     if (item)
@@ -559,7 +559,7 @@ start_loop2:
             if (!ok)
                 break;
 
-            Item2* n2 = new Item2(this->unk18, (void* const*)&this->unk20);
+            Item2* n2 = new Item2(this->formID, (void* const*)&this->eventName);
             if (n2 != cur2) {
                 Item2* old2 = cur2;
                 if (n2)
@@ -581,7 +581,7 @@ start_loop2:
             if (ok) {
                 unsigned long long key = cur2->f8;  // src: GUESS (medium)
                 char discard;  // src: GUESS (low)
-                BSTScrapHashMap_Insert_b0ae0((Map*)((char*)SCATTER_BODY(&this->unk40)), &key, (volatile long**)&sp2.p, &discard);
+                BSTScrapHashMap_Insert_b0ae0((Map*)((char*)SCATTER_BODY(&this->registeredHandles)), &key, (volatile long**)&sp2.p, &discard);
                 SkyrimScript__HandlePolicy* notifier = this->handlePolicy;  // src: GUESS (low)
                 typedef void(__fastcall * VFn48)(void*, uint64_t);
                 VFn48 fn48 = *(VFn48*)(*(char**)notifier + 0x48);
@@ -603,9 +603,9 @@ SkyrimScript__Internal__CallbackList* SkyrimScript__Internal__CallbackList::Dest
     char* end = 0;  // src: GUESS (medium)
     Struct_1409b1150_it* it = 0;  // src: GUESS (medium)
     char* last = 0;  // src: GUESS (medium)
-    char* entries = (char*)(this->unk40.entries);  // src: GUESS (medium)
+    char* entries = (char*)(this->registeredHandles.entries);  // src: GUESS (medium)
     if (entries) {
-        last = (char*)&((Struct_1409adbb0_next_el*)entries)[this->unk40.capacity];
+        last = (char*)&((Struct_1409adbb0_next_el*)entries)[this->registeredHandles.capacity];
         unsigned char found = 0;  // src: GUESS (low)
         it = (Struct_1409b1150_it*)entries;
         do {
@@ -615,18 +615,18 @@ SkyrimScript__Internal__CallbackList* SkyrimScript__Internal__CallbackList::Dest
             else
                 ++it;
         } while (!found);
-        end = (char*)&((Struct_1409adbb0_next_el*)entries)[this->unk40.capacity];
+        end = (char*)&((Struct_1409adbb0_next_el*)entries)[this->registeredHandles.capacity];
     }
     while ((char*)it != end) {
         handler->ReleaseHandle((unsigned long long)(*(void**)it));
         do ++it;
         while ((char*)it < last && !it->unk10);
     }
-    sub_1409b0600((char*)SCATTER_BODY(&this->unk40), (void*)EmptyFunction_b1860, true);
-    ReleaseRefCountedArrayEntries_b1540(&this->unk28, 1);
-    BSTArrayBase_dtor_e0ca0(&this->unk28.size);
-    BSTArrayHeapAllocator_dtor(&this->unk28);
-    BSFixedString_Release(&this->unk20);
+    sub_1409b0600((char*)SCATTER_BODY(&this->registeredHandles), (void*)EmptyFunction_b1860, true);
+    ReleaseRefCountedArrayEntries_b1540(&this->pendingLatentReturns, 1);
+    BSTArrayBase_dtor_e0ca0(&this->pendingLatentReturns.size);
+    BSTArrayHeapAllocator_dtor(&this->pendingLatentReturns);
+    BSFixedString_Release(&this->eventName);
     if (flags & 1) operator_delete_sized(this, 0x70);  // flag bit 1: free the owning allocation
     return this;
 }
@@ -644,9 +644,9 @@ long long SkyrimScript__Internal__CallbackList::FindAndAcquire(long long key /* 
     void* outNodes[8];  // src: GUESS (low) out-slot array passed to sub_1409b0ae0
     Opaque_1409b1300_extra* extra;  // src: GUESS (low) second out-slot passed to sub_1409b0ae0
     BSCRC32_CRC_8Bytes(&hash, key);
-    long long bucketArray = (long long)self->unk40.entries;  // src: GUESS (medium) bucket array base
+    long long bucketArray = (long long)self->registeredHandles.entries;  // src: GUESS (medium) bucket array base
     if (bucketArray) {
-        Struct_1409b1300_node* node = &((Struct_1409b1300_node*)bucketArray)[(hash & (unsigned)((int)self->unk40.capacity - 1))];  // src: GUESS (medium) bucket node
+        Struct_1409b1300_node* node = &((Struct_1409b1300_node*)bucketArray)[(hash & (unsigned)((int)self->registeredHandles.capacity - 1))];  // src: GUESS (medium) bucket node
         bool atEnd = node->unk10 == 0;  // src: GUESS (medium) end-of-chain flag
         while (!atEnd) {
             if (node->unk00 == (unsigned long long)lookupKey) {
@@ -659,7 +659,7 @@ long long SkyrimScript__Internal__CallbackList::FindAndAcquire(long long key /* 
                 break;
             }
             node = (Struct_1409b1300_node*)node->unk10;
-            atEnd = ((unsigned long long*)node == (unsigned long long*)self->unk40.sentinel);
+            atEnd = ((unsigned long long*)node == (unsigned long long*)self->registeredHandles.sentinel);
         }
     }
     int* tlsSlot = (int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium) per-thread tag slot
@@ -670,12 +670,12 @@ long long SkyrimScript__Internal__CallbackList::FindAndAcquire(long long key /* 
     Struct_1409b1300_newNode* newNode = (Struct_1409b1300_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) pooled node from allocator
     outNodes[0] = newNode;
     if (newNode) {
-        int flags = self->unk18;  // src: GUESS (low) copied into the new node
+        int flags = self->formID;  // src: GUESS (low) copied into the new node
         *(int*)newNode = 0;
         newNode->unk08 = lookupKey;
         newNode->unk10 = flags;
         outNodes[2] = &((Struct_1409b1300_newNode_2*)newNode)->unk18;
-        BSFixedString_ctor_b1040(&((Struct_1409b1300_newNode_2*)newNode)->unk18, (void* const*)&self->unk20);
+        BSFixedString_ctor_b1040(&((Struct_1409b1300_newNode_2*)newNode)->unk18, (void* const*)&self->eventName);
     } else {
         newNode = 0;
     }
@@ -684,7 +684,7 @@ long long SkyrimScript__Internal__CallbackList::FindAndAcquire(long long key /* 
         _InterlockedIncrement((volatile long*)newNode);
         lookupKey = savedKey;
     }
-    ((void (*)(char* self, long long* key, void** out, void** extra))BSTScrapHashMap_Insert_b0ae0)((char*)SCATTER_BODY(&self->unk40), &savedKey, outNodes, (void**)&extra);
+    ((void (*)(char* self, long long* key, void** out, void** extra))BSTScrapHashMap_Insert_b0ae0)((char*)SCATTER_BODY(&self->registeredHandles), &savedKey, outNodes, (void**)&extra);
     if (newNode) {
         if (_InterlockedExchangeAdd((volatile long*)newNode, -1) == 1) {
             BSFixedString_Release((clib::BSFixedString*)(&((Struct_1409b1300_newNode_2*)newNode)->unk18));
@@ -707,10 +707,10 @@ unsigned int SkyrimScript__Internal__CallbackList::UnregisterKey(unsigned long l
 
     unsigned int keyHash;  // src: GUESS (high)
     BSCRC32_CRC_8Bytes(&keyHash, key);
-    char* base = (char*)(this->unk40.entries);  // src: GUESS (medium) (bucket array)
+    char* base = (char*)(this->registeredHandles.entries);  // src: GUESS (medium) (bucket array)
     if (base) {
-        Node* node = &((Node*)base)[((unsigned long long)(this->unk40.capacity - 1) & keyHash)];  // src: GUESS (medium)
-        for (bool i = node->next == 0; !i; i = node == (Node*)this->unk40.sentinel) {  // src: GUESS (low) (loop-done flag)
+        Node* node = &((Node*)base)[((unsigned long long)(this->registeredHandles.capacity - 1) & keyHash)];  // src: GUESS (medium)
+        for (bool i = node->next == 0; !i; i = node == (Node*)this->registeredHandles.sentinel) {  // src: GUESS (low) (loop-done flag)
             if (node->key == key) {
                 SkyrimScript__HandlePolicy* obj = this->handlePolicy;  // src: GUESS (medium) (object notified before unlink)
                 obj->ReleaseHandle(key);
@@ -722,19 +722,19 @@ unsigned int SkyrimScript__Internal__CallbackList::UnregisterKey(unsigned long l
 
     unsigned int keyHash2;  // src: GUESS (high)
     BSCRC32_CRC_8Bytes(&keyHash2, key);
-    base = (char*)(this->unk40.entries);
+    base = (char*)(this->registeredHandles.entries);
     if (base) {
-        Node* bucket = &((Node*)base)[((unsigned long long)(this->unk40.capacity - 1) & keyHash2)];  // src: GUESS (medium)
+        Node* bucket = &((Node*)base)[((unsigned long long)(this->registeredHandles.capacity - 1) & keyHash2)];  // src: GUESS (medium)
         if (bucket->next) {
             Node* prev = nullptr;  // src: GUESS (medium)
             while (bucket->key != key) {
                 prev = bucket;
                 bucket = bucket->next;
-                if (bucket == (Node*)this->unk40.sentinel)
+                if (bucket == (Node*)this->registeredHandles.sentinel)
                     goto done;
             }
             Node* nextNode = bucket->next;  // src: GUESS (medium)
-            Node* end = (Node*)this->unk40.sentinel;  // src: GUESS (medium) (chain sentinel)
+            Node* end = (Node*)this->registeredHandles.sentinel;  // src: GUESS (medium) (chain sentinel)
             if (nextNode == end) {
                 if (prev)
                     prev->next = end;
@@ -759,7 +759,7 @@ unsigned int SkyrimScript__Internal__CallbackList::UnregisterKey(unsigned long l
                 }
                 nextNode->next = 0;
             }
-            ++this->unk40.free;
+            ++this->registeredHandles.free;
         }
     }
 done:

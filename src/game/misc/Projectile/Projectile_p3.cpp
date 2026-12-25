@@ -245,7 +245,7 @@ void Projectile::LoadGame(BGSLoadFormBuffer* buf__p /* src: GUESS (high) */) {
     BGSLoadGameBuffer_LoadData(buf, (float*)&this->followOffset, 0x24);
     BGSLoadGameBuffer_LoadDataEndian(buf, &this->followOffset.translate, 0xC, 4);
     BGSLoadGameBuffer_LoadDataEndian(buf, &this->followOffset.scale, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(buf, &this->unk1B0, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buf, &this->spreadAngles, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(buf, ((Struct_1407fb3b0_this*)this)->unk1B4, 4, 4);
 
     int refVal = -1;  // src: GUESS (low) (object ref id, -1 when absent)

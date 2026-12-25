@@ -375,7 +375,7 @@ void** BGSSaveLoadManager::Destruct() {
     *(char**)this = BGSSaveLoadManager_vftable;
     ((Struct_1406220c0_this*)this)->unk08 = BGSSaveLoadManager_vftable_BSTEventSink;
     ((Struct_1406220c0_this*)this)->unk10 = BGSSaveLoadManager_vftable_BSTEventSink_2;
-    this->unk348 = 0;
+    this->isThreadRunning = 0;
     SetEvent(this->eventHandle);
     BSThread_Close(&this->saveLoadThread);
     sub_140967680(&static_cast<BSTEventSinkT<RaceSexMenuEvent__NameChangedEvent>&>(*this));
@@ -384,17 +384,17 @@ void** BGSSaveLoadManager::Destruct() {
     BSWin32SaveDataSystemUtility* saveUtil = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
     sub_1406309a0(&saveUtil->sinks, this);
     this->ClearSaveEntries((clib::BSTArray<void>*)&this->saveGameList);
-    char* obj2b8 = (char*)this->unk2B8;  // src: GUESS (low)
+    char* obj2b8 = (char*)this->pendingLoadEntry;  // src: GUESS (low)
     if (obj2b8) {
         BGSSaveLoadManager_DestroyMembers(obj2b8);
         operator_delete_sized(obj2b8, 0x78);
     }
-    *(char**)&this->unk3B8 = BSTMessageQueue_saveload_Request_BSTSmartPointerIntrusiveRefCount_vftable;
-    *(char**)&this->unk358 = BSTMessageQueue_saveload_Request_BSTSmartPointerIntrusiveRefCount_vftable;
+    *(char**)&this->mainThreadRequestQueue = BSTMessageQueue_saveload_Request_BSTSmartPointerIntrusiveRefCount_vftable;
+    *(char**)&this->workerRequestQueue = BSTMessageQueue_saveload_Request_BSTSmartPointerIntrusiveRefCount_vftable;
     CloseHandle(this->eventHandle);
     BSThread_dtor_e3fe0((char*)&this->saveLoadThread);
-    BSTArray_BSFixedString_dtor((char**)&this->unk2D8);
-    BSTArray_BSFixedString_dtor((char**)&this->unk2C0);
+    BSTArray_BSFixedString_dtor((char**)&this->pendingPluginNames);
+    BSTArray_BSFixedString_dtor((char**)&this->contentNamesToApply);
     if (this->lastFileName.data)
         this->lastFileName.data = nullptr;
     Struct_1406220c0_eventQueue* eventQueue = (Struct_1406220c0_eventQueue*)&this->saveGameList;  // src: GUESS (low)
@@ -445,7 +445,7 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessSaveLoadRequest(void** request /
                     if ((int)cmdHold->unk0C >= 0)
                         sub_14062a160(&this->saveLoadThread, &cmdHold);
                     else
-                        ((BSTMessageQueue*)&this->unk3B8)->Push(&cmdHold);
+                        ((BSTMessageQueue*)&this->mainThreadRequestQueue)->Push(&cmdHold);
                     releaseObj(cmdHold);
                 }
             }
@@ -489,7 +489,7 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessSaveLoadRequest(void** request /
             ((void (*)(void*, const char*, char*, int, int))(*(BSWin32SaveDataSystemUtility_vtbl**)(util2))->PrepareFileSavePath)(util2, nm ? nm : "", v55, 0, 0);
             BGSSaveLoadStatsMap_OutputSaveLoadStats(v55, sub_14159b410((char*)payload));
         }
-        if (this->unk118) {
+        if (this->isSaveListBuilt) {
             BSSaveDataSystemUtility_Entry_ctor(v53);
             const char* nm = (const char*)saveInfo->unkBB0;
             sub_14159ad60(v53, nm ? nm : "");
@@ -602,7 +602,7 @@ void BGSSaveLoadManager::RefreshSaveFileStates(Opaque_140623590_context* a2__p /
                 unsigned oldTag = *tagSlot;  // src: GUESS (medium)
                 *tagSlot = 0x5B;
                 BSString_Assign_9ebc0(this->lastFileFullName, str, 0);
-                this->unk250 = 0xFFFFFFFF;
+                this->lastFileDeviceID = 0xFFFFFFFF;
                 *tagSlot = oldTag;
             }
         }
@@ -760,7 +760,7 @@ void BGSSaveLoadManager::DispatchByFlagSign(void* a2__p) {
     SKD_FN(1406259e0);
     Struct_1406259e0_a2* a2 = (Struct_1406259e0_a2*)a2__p;
     if (a2->unk00->unk0C < 0) {
-        void* sub = &this->unk3B8;
+        void* sub = &this->mainThreadRequestQueue;
         (*(void (**)(void*, void**))(*(char**)sub + 0x8))(sub, (void**)a2);
     } else {
         sub_14062a160(&this->saveLoadThread, a2);
@@ -775,8 +775,8 @@ void BGSSaveLoadManager::ProcessPendingStateTransition() {
     IAllocatorFunctor func;
     BSTArr arr;
 
-    if (this->unk2F0 != 0) {
-        this->unk2F0 = 0;
+    if (this->mustResetBeforeContentChange != 0) {
+        this->mustResetBeforeContentChange = 0;
         unsigned int state = g_LoadGameDifferentLoadOrderCallBack_Run_int;
         if (state == 0) {
             BSTArrayHeapAllocator_ctor((char*)&arr.data);
@@ -853,9 +853,9 @@ void BGSSaveLoadManager::ProcessPendingStateTransition() {
                 } while (j < g_ProcessPendingStateTransition_BSTArrayBase);
             }
             BGSSaveLoadManager* g = pSaveLoadManager;
-            char** oldData = (char**)g->unk2D8.data;
+            char** oldData = (char**)g->pendingPluginNames.data;
             if (oldData) {
-                unsigned int oldCnt = g->unk2D8.size;
+                unsigned int oldCnt = g->pendingPluginNames.size;
                 if (oldCnt) {
                     size_t rem = oldCnt;
                     do {
@@ -864,10 +864,10 @@ void BGSSaveLoadManager::ProcessPendingStateTransition() {
                         --rem;
                     } while (rem);
                 }
-                BSTArrayHeapAllocator_Deallocate((void**)&g->unk2D8);
-                g->unk2D8.size = 0;
+                BSTArrayHeapAllocator_Deallocate((void**)&g->pendingPluginNames);
+                g->pendingPluginNames.size = 0;
             }
-            BSTArray_BSFixedString_assign(&arr, (BSTArr*)&g->unk2D8.data);
+            BSTArray_BSFixedString_assign(&arr, (BSTArr*)&g->pendingPluginNames.data);
             sub_140608820(g_pInstalledContent, (char*)&arr);
             char* p = g_ProcessPendingStateTransition_BSTArrayHeapAllocator;
             if (p) {
@@ -954,17 +954,17 @@ void BGSSaveLoadManager::ProcessPendingStateTransition() {
             }
             BSTArray_BSFixedString_dtor((char**)&arr);
         } else if (state == 4) {
-            sub_140a69f30(g_Main_Init_ptr, (char*)&pSaveLoadManager->unk2C0);
+            sub_140a69f30(g_Main_Init_ptr, (char*)&pSaveLoadManager->contentNamesToApply);
             *(unsigned short*)((Struct_140626e00_DAT_143230530*)appMain)->unk11 = 0x101;
             ((Struct_140626e00_DAT_143223e60*)pSaveLoadManager)->unk2B0 = 1;
             ((Struct_140626e00_a1*)this)->unk2B1 = 1;
         }
     } else if (((Struct_140626e00_a1*)this)->unk2B1 != 0) {
-        this->unk2B2 = 1;
-        BGSSaveLoadFileEntry* v28 = (BGSSaveLoadFileEntry*)this->unk2B8;
+        this->isReplayingPendingLoad = 1;
+        BGSSaveLoadFileEntry* v28 = (BGSSaveLoadFileEntry*)this->pendingLoadEntry;
         if (v28) {
             if (!sub_140614900(v28)) {
-                UISaveLoadManager_LoadEntry_Thunk(UISaveLoadManager_pInstance, (long long)this->unk2B8);
+                UISaveLoadManager_LoadEntry_Thunk(UISaveLoadManager_pInstance, (long long)this->pendingLoadEntry);
             }
         } else {
             (reinterpret_cast<void (*)(__int64)>(BGSSaveLoadManager_LoadMostRecentSaveGame_On_PSaveLoadManager))(UISaveLoadManager_pInstance);

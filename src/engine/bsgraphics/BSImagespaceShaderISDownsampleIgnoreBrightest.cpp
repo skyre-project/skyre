@@ -112,7 +112,7 @@ BSImagespaceShaderISDownsampleIgnoreBrightest* BSImagespaceShaderISDownsampleIgn
         if (idx != 0xFFFFFFFFu)
             ((char**)arr->unk00)[idx] = str_MotionVectors;
     }
-    *(unsigned short*)&this->unk1A0 = 0x1;
+    *(unsigned short*)&this->skipsGeometrySetup = 0x1;
     this->BSImagespaceShader::LoadShaders();
     return this;
 }

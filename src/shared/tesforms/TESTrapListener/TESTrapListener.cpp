@@ -340,11 +340,11 @@ struct RefGuard {
 TESTrapListener* TESTrapListener::Construct() {
     SKD_FN(1404078c0);
     BGSZoneTargetListener_ctor(this);
-    this->unk10 = 0;
+    this->trackedObjects = 0;
     // 4-byte store into the 8-byte field at 0x18, kept as-is
     this->bhkTrapListener::unk08 = 0;
     // flag byte at 0x1c has no header member
-    this->unk0C = 1;
+    this->isEnabled = 1;
     (*(void**)this) = vtbl_141867ed0;
     (*(void**)&static_cast<bhkTrapListener&>(*this)) = vtbl_141867ef0;
     this->__vftable_hkpPhantomListener_ = vtbl_141867f48;
@@ -580,7 +580,7 @@ TESTrapListener* TESTrapListener::DeletingDtor(char freeSelf /* src: GUESS (medi
     }
     this->unk30 = 0;
     this->__vftable_hkpPhantomListener_ = hkpPhantomListener_vftable;
-    sub_1403f67b0(&this->unk10);
+    sub_1403f67b0(&this->trackedObjects);
     (*(void**)&static_cast<bhkTrapListener&>(*this)) = hkpEntityListener_vftable;
     this->Destruct();
     if (freeSelf & 1)
@@ -702,7 +702,7 @@ BGSZoneTargetListener* TESTrapListener::GetListener(TESObjectREFR* self) {
         if (cell != nullptr) {
             bhkWorld* world = cell->GetbhkWorld();  // src: GUESS (medium) (GetbhkWorld result)
             if (world != nullptr) {
-                char* inner = (char*)world->unkC5C0;  // src: GUESS (low) (embedded listener pointer)
+                char* inner = (char*)world->trapEntityListener;  // src: GUESS (low) (embedded listener pointer)
                 BGSZoneTargetListener* listener = (BGSZoneTargetListener*)(inner - 0x10);  // src: GUESS (medium) (listener base is 0x10 before the embedded object)
                 if (inner == 0) listener = 0;
                 return listener;
@@ -729,7 +729,7 @@ __int64 TESTrapListener::GetListener_140407a10(int* handle /* src: GUESS (high) 
             // bhkWorld lookup; the +0xC5C0 slot holds a pointer offset by 0x10
             ::bhkWorld* bhkWorld = owner->GetbhkWorld();  // src: GUESS (medium) [retyped bhkWorld -> bhkWorld: GUESS (confidence: medium), read off the code]
             if (bhkWorld) {
-                __int64 cachedPtr = bhkWorld->unkC5C0;  // src: GUESS (low)
+                __int64 cachedPtr = bhkWorld->trapEntityListener;  // src: GUESS (low)
                 result = cachedPtr ? cachedPtr - 0x10 : 0;
             }
         }

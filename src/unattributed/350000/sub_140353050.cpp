@@ -32,10 +32,10 @@ extern "C" char sub_140353050(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
                 BSFadeNode* child = node->AsFadeNode();  // src: GUESS (low)
                 BSFadeNode* slot = child;  // src: GUESS (low)
                 if (child) {
-                    if (((char)slot->unk153 & 0xF) == 9) {
+                    if (((char)slot->fadeStateFlags & 0xF) == 9) {
                         char bits = TES_GetLODMult(item->data.objectReference);  // src: GUESS (low)
-                        *(char*)&slot->unk153 &= 0xF0;
-                        *(char*)&slot->unk153 |= bits & 0xF;
+                        *(char*)&slot->fadeStateFlags &= 0xF0;
+                        *(char*)&slot->fadeStateFlags |= bits & 0xF;
                     }
                 }
             }

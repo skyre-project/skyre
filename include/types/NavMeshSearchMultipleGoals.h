@@ -51,20 +51,20 @@ struct NavMeshSearchMultipleGoals : public BSNavmeshSearch {
 
 static_assert(sizeof(NavMeshSearchMultipleGoals) == 0x1D8, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, nodeHeap) == 0x08, "NavMeshSearchMultipleGoals layout");
-static_assert(offsetof(NavMeshSearchMultipleGoals, unk10) == 0x10, "NavMeshSearchMultipleGoals layout");
-static_assert(offsetof(NavMeshSearchMultipleGoals, unk18) == 0x18, "NavMeshSearchMultipleGoals layout");
-static_assert(offsetof(NavMeshSearchMultipleGoals, unk20) == 0x20, "NavMeshSearchMultipleGoals layout");
-static_assert(offsetof(NavMeshSearchMultipleGoals, unk28) == 0x28, "NavMeshSearchMultipleGoals layout");
-static_assert(offsetof(NavMeshSearchMultipleGoals, unk30) == 0x30, "NavMeshSearchMultipleGoals layout");
-static_assert(offsetof(NavMeshSearchMultipleGoals, unk38) == 0x38, "NavMeshSearchMultipleGoals layout");
+static_assert(offsetof(NavMeshSearchMultipleGoals, nodePageTailLink) == 0x10, "NavMeshSearchMultipleGoals layout");
+static_assert(offsetof(NavMeshSearchMultipleGoals, currentNodePage) == 0x18, "NavMeshSearchMultipleGoals layout");
+static_assert(offsetof(NavMeshSearchMultipleGoals, freeNodePages) == 0x20, "NavMeshSearchMultipleGoals layout");
+static_assert(offsetof(NavMeshSearchMultipleGoals, nextNodeSlot) == 0x28, "NavMeshSearchMultipleGoals layout");
+static_assert(offsetof(NavMeshSearchMultipleGoals, oldestNodeSlot) == 0x30, "NavMeshSearchMultipleGoals layout");
+static_assert(offsetof(NavMeshSearchMultipleGoals, allocatedNodeCount) == 0x38, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, unk40) == 0x40, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, nodeMapCapacity) == 0x4C, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, nodeMapFree) == 0x50, "NavMeshSearchMultipleGoals layout");
-static_assert(offsetof(NavMeshSearchMultipleGoals, unk54) == 0x54, "NavMeshSearchMultipleGoals layout");
+static_assert(offsetof(NavMeshSearchMultipleGoals, nodeMapGood) == 0x54, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, nodeMapSentinel) == 0x58, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, nodeMapEntries) == 0x68, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, searchQueueMaxFitness) == 0x70, "NavMeshSearchMultipleGoals layout");
-static_assert(offsetof(NavMeshSearchMultipleGoals, unk78) == 0x78, "NavMeshSearchMultipleGoals layout");
+static_assert(offsetof(NavMeshSearchMultipleGoals, openNodeBuckets) == 0x78, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, unk110) == 0x110, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, bestNodeSoFar) == 0x118, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, lastSearchedNode) == 0x120, "NavMeshSearchMultipleGoals layout");
@@ -73,7 +73,7 @@ static_assert(offsetof(NavMeshSearchMultipleGoals, connectedNodesCapacity) == 0x
 static_assert(offsetof(NavMeshSearchMultipleGoals, connectedNodesData) == 0x138, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, connectedNodesSize) == 0x140, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, isRunningInTasklet) == 0x148, "NavMeshSearchMultipleGoals layout");
-static_assert(offsetof(NavMeshSearchMultipleGoals, unk150) == 0x150, "NavMeshSearchMultipleGoals layout");
+static_assert(offsetof(NavMeshSearchMultipleGoals, connectedNodesCount) == 0x150, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, unk158) == 0x158, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, unk160) == 0x160, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, unk168) == 0x168, "NavMeshSearchMultipleGoals layout");

@@ -7909,11 +7909,11 @@ bool CombatBehaviorTreeNodeObjectBase::Execute() {
     CombatThreadContext* ctx = (CombatThreadContext*)*(char**)(((Struct_140881900_tls_6a0*)ptr_tls6a0)->unk158 + 0x20);  // src: GUESS (medium)
     unsigned handle;  // src: GUESS (medium)
     Actor* actingRef;  // src: GUESS (medium)
-    if (ctx->unkC8) {
-        actingRef = (Actor*)ctx->unkD0;
+    if (ctx->useActorPointers) {
+        actingRef = (Actor*)ctx->actor;
         handle = 0;
     } else {
-        handle = ctx->unk28;
+        handle = ctx->actorHandle;
         actingRef = 0;
     }
     Actor* actingHeld = 0;  // src: GUESS (medium)  // holds the looked-up acting ref, released at the end

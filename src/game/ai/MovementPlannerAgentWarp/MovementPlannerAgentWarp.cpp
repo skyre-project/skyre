@@ -611,7 +611,7 @@ void MovementPlannerAgentWarp::UpdateSmallDelta(float* deltaTime /* src: GUESS (
         const bool isPlaceVisible = IsOnScreen(agent);
         agent->warpTimer -= *deltaTime;
         const unsigned char kUnk7 = 7;
-        const bool mayBeSeen = (agent->actor->unk27C & kUnk7) == kUnk7 || isPlaceVisible;
+        const bool mayBeSeen = (agent->actor->visibilityFlags & kUnk7) == kUnk7 || isPlaceVisible;
         if (mayBeSeen && agent->warpTimer > 0.0f) break;
         Warp(agent);
         agent->state = kIdle;

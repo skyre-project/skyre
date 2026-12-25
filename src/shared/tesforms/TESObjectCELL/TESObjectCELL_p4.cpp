@@ -578,22 +578,22 @@ void TESObjectCELL::FreeLoadedData() {
     Guard lk((Lock*)&this->spinLock);
     LOADED_CELL_DATA* tmpl = this->loadedData;  // src: GUESS (medium)
     if (tmpl) {
-        for (LNode* i = (LNode*)tmpl->unkF8; i; tmpl->unkF8 = i) {
+        for (LNode* i = (LNode*)tmpl->activatingRefsNext; i; tmpl->activatingRefsNext = i) {
             LNode** n = &i->next;
             i = i->next;
             *n = 0;
-            LNode* s = (LNode*)tmpl->unkF8;
+            LNode* s = (LNode*)tmpl->activatingRefsNext;
             if (s) {
                 BSSimpleList_Clear_7f760(s, 0, 0);
                 operator_delete_sized(s, 0x10);
             }
         }
-        tmpl->unkF0 = 0;
+        tmpl->activatingRefs = 0;
         LOADED_CELL_DATA* tmpl2 = this->loadedData;  // src: GUESS (low)
         unsigned ci = 0;
-        unsigned cnt = tmpl2->unkB8;
+        unsigned cnt = tmpl2->multiboundRefMapSize;
         if (cnt) {
-            HNode** bk = (HNode**)tmpl2->unkC0;
+            HNode** bk = (HNode**)tmpl2->multiboundRefMapBuckets;
             HNode* nd;
             for (;;) {
                 nd = bk[ci];
@@ -612,13 +612,13 @@ void TESObjectCELL::FreeLoadedData() {
                 nd = nd->next;
                 if (!nd) {
                     unsigned k2 = cur->key;
-                    unsigned long long idx = (unsigned long long)((HT*)&o->unkB0)->Hash(&k2) + 1;
-                    unsigned c2 = o->unkB8;
+                    unsigned long long idx = (unsigned long long)((HT*)&o->multiboundRefMap)->Hash(&k2) + 1;
+                    unsigned c2 = o->multiboundRefMapSize;
                     if ((unsigned)idx >= c2) {
                         nd = 0;
                     } else {
                         for (;;) {
-                            nd = ((HNode**)o->unkC0)[idx];
+                            nd = ((HNode**)o->multiboundRefMapBuckets)[idx];
                             if (nd) break;
                             idx = (unsigned)(idx + 1);
                             if ((unsigned)idx >= c2) {

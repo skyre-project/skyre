@@ -11,12 +11,12 @@ extern "C" void* sub_14019cdb0(SynchronizedQueue*);
 extern "C" bool sub_14019d160(void*, void*);
 extern "C" bool sub_140fc7530(SynchronizedPriorityQueue* self, Opaque_140fc7530_arg* arg) {
     unsigned index = 0;  // src: GUESS (medium) loop index over child array
-    if (self->unk10 > index) {
+    if (self->queueCount > index) {
         do {
-            SynchronizedQueue* child = (SynchronizedQueue*)((char**)self->unk08)[index];  // src: GUESS (medium) array element at self+8
+            SynchronizedQueue* child = (SynchronizedQueue*)((char**)self->queues)[index];  // src: GUESS (medium) array element at self+8
             char accepted;  // src: GUESS (medium) handler's accept result
             {
-                LockGuard guard(((char*)&child->unk34));  // src: GUESS (medium) lock held while querying handler
+                LockGuard guard(((char*)&child->queueLock));  // src: GUESS (medium) lock held while querying handler
                 accepted = sub_14019d160(sub_14019cdb0(child), arg);
             }
             if (accepted) {
@@ -24,7 +24,7 @@ extern "C" bool sub_140fc7530(SynchronizedPriorityQueue* self, Opaque_140fc7530_
                 return true;
             }
             index++;
-        } while (index < self->unk10);
+        } while (index < self->queueCount);
     }
     return false;
 }

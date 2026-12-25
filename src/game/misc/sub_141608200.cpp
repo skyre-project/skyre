@@ -32,10 +32,10 @@ extern "C" void sub_141608200(UI_Text2* self) {
         pos[2] = posZ;
         pos[3] = posW;
         for (; node; node = node->parent) {
-            posX = posX + node->unk0C;
-            posZ = posZ + node->unk0C;
-            posY = posY + node->unk10;
-            posW = posW + node->unk10;
+            posX = posX + node->offsetX;
+            posZ = posZ + node->offsetX;
+            posY = posY + node->offsetY;
+            posW = posW + node->offsetY;
         }
         pos[0] = posX;
         pos[1] = posY;

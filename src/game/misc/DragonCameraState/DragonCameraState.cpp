@@ -152,14 +152,14 @@ DragonCameraState* DragonCameraState::Construct(PlayerCamera* playerCamera /* sr
     (*(void**)this) = DragonCameraState_vftable;
     this->__vftable_PlayerInputHandler_ = DragonCameraState_vftable_PlayerInputHandler;
     this->dragonHandle = BSUntypedPointerHandle_16_10_hNull;
-    this->unkEC = 0;
-    this->unkF0 = 0;
-    this->unkF4 = 0x3f800000u;
+    this->prevDragonYaw = 0;
+    this->isFreeYawClamped = 0;
+    this->blendProgress = 0x3f800000u;
     *(unsigned char*)&this->lockedOnTarget = 0;
-    this->unkFC = NiPoint2_ZERO;
-    this->unk100 = g_PlayerControls_Ctor_float;
+    this->blendStartYaw = NiPoint2_ZERO;
+    this->blendStartPitch = g_PlayerControls_Ctor_float;
     this->unk104 = NiPoint2_ZERO;
-    this->unk108 = g_PlayerControls_Ctor_float;
+    this->targetPitch = g_PlayerControls_Ctor_float;
     this->targetLockHandle = BSUntypedPointerHandle_16_10_hNull;
     return this;
 }
@@ -169,7 +169,7 @@ DragonCameraState* DragonCameraState::Construct(PlayerCamera* playerCamera /* sr
 void DragonCameraState::Begin() {
     SKD_FN(14055c740);
     s64 result = (long long)this->Begin_1408fd390();
-    this->unkEC = 0;
+    this->prevDragonYaw = 0;
     return;
 }
 
@@ -178,7 +178,7 @@ void DragonCameraState::Begin() {
 void DragonCameraState::End() {
     SKD_FN(14055c770);
     s64 result = ThirdPersonState_End(this);
-    this->unkF0 = 0;
+    this->isFreeYawClamped = 0;
     return;
 }
 
@@ -206,7 +206,7 @@ void DragonCameraState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */)
     uint32_t handle;  // src: GUESS (medium) (dragonHandle copied for smart-pointer lookup)
     char* smartPtr;  // src: GUESS (medium) (out param of GetSmartPointer)
     this->ThirdPersonState::SaveGame(buf);
-    ((void (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->unkF0, 1, 1, 0);
+    ((void (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->isFreeYawClamped, 1, 1, 0);
     handle = this->dragonHandle;
     smartPtr = 0;
     sub_14018ff80(&handle, &smartPtr);
@@ -216,7 +216,7 @@ void DragonCameraState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */)
         // scope ends the refcount release on target
         RelGuard g = {target};
     }
-    return (void)(((unsigned long long (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->unkEC, 4, 4, 0));
+    return (void)(((unsigned long long (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->prevDragonYaw, 4, 4, 0));
 }
 
 // sub_14055c980  name: DragonCameraState::LoadGame  // src: COMMONLIB (vtable slot 0x7: void LoadGame(BGSLoadFormBuffer* a_buf) override)
@@ -229,7 +229,7 @@ int DragonCameraState::LoadGame_14055c980(BGSLoadGameBuffer* buf /* src: GUESS (
     TESObjectREFR* cachedRef;  // src: GUESS (low)
     unsigned refHandle;  // src: GUESS (medium)
     this->ThirdPersonState::LoadGame(buf);
-    buf->LoadDataEndian(&this->unkF0, 1);
+    buf->LoadDataEndian(&this->isFreeYawClamped, 1);
     formKey = 0;
     buf->ReadTag3((int*)&formKey);
     TESForm* form = TESForm_GetFormByNumericID(formKey);  // src: GUESS (medium)
@@ -241,7 +241,7 @@ int DragonCameraState::LoadGame_14055c980(BGSLoadGameBuffer* buf /* src: GUESS (
         refHandle = BSUntypedPointerHandle_16_10_hNull;
     }
     this->dragonHandle = refHandle;
-    buf->LoadDataEndian(&this->unkEC, 4);
+    buf->LoadDataEndian(&this->prevDragonYaw, 4);
     smartPtrOut = 0;
     char found = sub_14018ff80(&this->dragonHandle, (char**)&smartPtrOut);  // src: GUESS (low)
     cachedRef = smartPtrOut;
@@ -272,15 +272,15 @@ void DragonCameraState::Revert(BGSLoadGameBuffer* buf) {
     SKD_FN(14055cab0);
     // base state reset first, then this class's own fields
     ThirdPersonState_Revert(this);
-    this->unkF0 = 0;
+    this->isFreeYawClamped = 0;
     this->dragonHandle = BSUntypedPointerHandle_16_10_hNull;
-    *(int*)&this->unkEC = 0;
-    this->unkF4 = 0x3f800000u;
+    *(int*)&this->prevDragonYaw = 0;
+    this->blendProgress = 0x3f800000u;
     *(unsigned char*)&this->lockedOnTarget = 0;
-    this->unkFC = NiPoint2_ZERO;
-    this->unk100 = g_PlayerControls_Ctor_float;
+    this->blendStartYaw = NiPoint2_ZERO;
+    this->blendStartPitch = g_PlayerControls_Ctor_float;
     this->unk104 = NiPoint2_ZERO;
-    this->unk108 = g_PlayerControls_Ctor_float;
+    this->targetPitch = g_PlayerControls_Ctor_float;
     int lockHandle = (BSUntypedPointerHandle_16_10_hNull);  // src: GUESS (low)
     this->targetLockHandle = lockHandle;
     return;  // src: GUESS (low)
@@ -364,7 +364,7 @@ void DragonCameraState::UpdateRotation_14055cdf0() {
     float dragonYaw = dragon->GetHeading(0);  // src: GUESS (low) current yaw of dragon
 
     if (Actor_GetCurrentMovementSpeed_Process((char*)dragon) != 0.0f && sub_1406ab930(dragon)) {
-        float wrappedDelta = WrapAngle(this->unkEC - dragonYaw, kNegPi, kTwoPi, kPi);  // src: GUESS (low) yaw delta
+        float wrappedDelta = WrapAngle(this->prevDragonYaw - dragonYaw, kNegPi, kTwoPi, kPi);  // src: GUESS (low) yaw delta
         float newYaw = wrappedDelta + this->freeRotation.x;  // src: GUESS (low) updated free yaw
         this->freeRotation.x = newYaw;
 
@@ -389,18 +389,18 @@ void DragonCameraState::UpdateRotation_14055cdf0() {
             float negLimit2 = -limit2;
             if (curFreeX > limit2) {
                 this->freeRotation.x = limit2;
-                this->unkF0 = 1;
-                this->unkEC = dragonYaw;
+                this->isFreeYawClamped = 1;
+                this->prevDragonYaw = dragonYaw;
             } else {
                 if (curFreeX < negLimit2) {
                     this->freeRotation.x = negLimit2;
                 }
-                this->unkF0 = 1;
-                this->unkEC = dragonYaw;
+                this->isFreeYawClamped = 1;
+                this->prevDragonYaw = dragonYaw;
             }
         } else {
-            this->unkF0 = 0;
-            this->unkEC = dragonYaw;
+            this->isFreeYawClamped = 0;
+            this->prevDragonYaw = dragonYaw;
         }
         return;
     }
@@ -408,7 +408,7 @@ void DragonCameraState::UpdateRotation_14055cdf0() {
     bool fallback = true;
     PlayerCharacter* player = g_pPlayer;
     if ((*(uint8_t*)&player->playerFlags.dragonRideTargetLocked & 4) != 0) {
-        unsigned playerHandle = player->unk9CC;  // src: GUESS (medium) player's target handle
+        unsigned playerHandle = player->lockedTargetHandle;  // src: GUESS (medium) player's target handle
         RefGuard targetGuard;  // src: GUESS (medium) resolved target ref
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&playerHandle, &targetGuard.p);
         Struct_14055cdf0_targetRef* targetRef = (Struct_14055cdf0_targetRef*)targetGuard.p;  // src: GUESS (medium) target ref pointer
@@ -432,20 +432,20 @@ void DragonCameraState::UpdateRotation_14055cdf0() {
             CombatUtilities_GetAngleToProjectedPoint(angles, fromPos, toPos);
 
             if (!*(char*)&this->lockedOnTarget) {
-                this->unkF4 = 0;
+                this->blendProgress = 0;
                 *(char*)&this->lockedOnTarget = 1;
-                *(uint64_t*)&this->unkFC = *(uint64_t*)&this->unk104;
+                *(uint64_t*)&this->blendStartYaw = *(uint64_t*)&this->unk104;
             }
-            if (this->targetLockHandle != g_pPlayer->unk9CC) {
-                *(uint64_t*)&this->unkFC = *(uint64_t*)&this->unk104;
-                this->unkF4 = 0;
-                this->targetLockHandle = g_pPlayer->unk9CC;
+            if (this->targetLockHandle != g_pPlayer->lockedTargetHandle) {
+                *(uint64_t*)&this->blendStartYaw = *(uint64_t*)&this->unk104;
+                this->blendProgress = 0;
+                this->targetLockHandle = g_pPlayer->lockedTargetHandle;
             }
 
             float yaw = WrapAngle(angles[2], kNegPi, kTwoPi, kPi);
             angles[2] = yaw;
             this->unk104 = yaw;
-            this->unk108 = angles[0];
+            this->targetPitch = angles[0];
             fallback = false;
         }
     } else {
@@ -456,35 +456,35 @@ void DragonCameraState::UpdateRotation_14055cdf0() {
 
     if (fallback) {
         if (*(char*)&this->lockedOnTarget) {
-            this->unkF4 = 0;
+            this->blendProgress = 0;
             *(char*)&this->lockedOnTarget = 0;
-            *(uint64_t*)&this->unkFC = *(uint64_t*)&this->unk104;
+            *(uint64_t*)&this->blendStartYaw = *(uint64_t*)&this->unk104;
         }
         WrapAngleToRange((float*)&this->freeRotation, kNegPi, kPi);
         float wrappedYaw = WrapAngle(dragonYaw + this->freeRotation.x, kNegPi, kTwoPi, kPi);  // src: GUESS (low) fallback yaw
         this->unk104 = wrappedYaw;
-        this->unk108 = -this->freeRotation.y;
+        this->targetPitch = -this->freeRotation.y;
     }
 
     float curYaw = this->unk104;
-    float curPitch = this->unk108;
+    float curPitch = this->targetPitch;
     if (fDragonCameraDollyTime_Camera != 0.0f) {
-        float prevYaw = this->unkFC;
-        float t = *(float*)&this->unkF4;
+        float prevYaw = this->blendStartYaw;
+        float t = *(float*)&this->blendProgress;
         curYaw = (curYaw - prevYaw) * t + prevYaw;
-        float prevPitch = this->unk100;
+        float prevPitch = this->blendStartPitch;
         curPitch = (curPitch - prevPitch) * t + prevPitch;
     }
     NiQuaternion_FromEulerAnglesXYZ((float*)&this->rotation, curPitch, 0.0f, curYaw);
 
-    float interp = *(float*)&this->unkF4;
+    float interp = *(float*)&this->blendProgress;
     if (interp < 1.0f) {
         float nextInterp = (appTimer_2 / fDragonCameraDollyTime_Camera) + interp;
-        *(float*)&this->unkF4 = nextInterp;
+        *(float*)&this->blendProgress = nextInterp;
         if (nextInterp > 1.0f) {
-            *(float*)&this->unkF4 = 1.0f;
+            *(float*)&this->blendProgress = 1.0f;
         } else if (nextInterp < 0.0f) {
-            *(float*)&this->unkF4 = 0.0f;
+            *(float*)&this->blendProgress = 0.0f;
         }
     }
 }
@@ -539,14 +539,14 @@ void DragonCameraState::Init_14055cbc0() {
     *(uint32_t*)&this->posOffsetExpected.y = *(uint32_t*)&this->posOffsetActual.y;
     *(uint32_t*)&this->posOffsetExpected.z = *(uint32_t*)&this->posOffsetActual.z;
 
-    *(float*)&this->unkF4 = 1.0f;
+    *(float*)&this->blendProgress = 1.0f;
     this->lockedOnTarget = 0;
 
-    this->unkFC = NiPoint2_ZERO;
-    this->unk100 = g_PlayerControls_Ctor_float;
+    this->blendStartYaw = NiPoint2_ZERO;
+    this->blendStartPitch = g_PlayerControls_Ctor_float;
     _ReadWriteBarrier();
     this->unk104 = NiPoint2_ZERO;
-    this->unk108 = g_PlayerControls_Ctor_float;
+    this->targetPitch = g_PlayerControls_Ctor_float;
 
     this->targetLockHandle = (*(uint32_t*)&BSUntypedPointerHandle_16_10_hNull);
 }

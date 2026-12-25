@@ -36,10 +36,10 @@ struct BGSPrimitiveBox : public BGSPrimitive {
 
     // flat union member was: const BGSPrimitiveBox_vtbl* vtbl;             // classhdr: vtable access
 
-    uint32_t unk08;                           // 08  std::uint32_t  // src: SHAPE (gap member: 3 accesses in 2 functions, width from our code; no class evidence)
-    float unk0C;                              // 0C
-    float unk10;                              // 10
-    float unk14;                              // 14
+    uint32_t primitiveType;                   // 08  std::uint32_t  // src: SHAPE (gap member: 3 accesses in 2 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (switched on as box, sphere or plane when the shape is made)
+    float halfExtentX;                        // 0C  // src: GUESS (confidence: high) (IsInside tests the point X between minus and plus this value)
+    float halfExtentY;                        // 10  // src: GUESS (confidence: high) (IsInside tests the point Y between minus and plus this value)
+    float halfExtentZ;                        // 14  // src: GUESS (confidence: high) (IsInside tests the point Z between minus and plus this value)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool IsInside(float* aPoint /* name src: FO4_PDB */);      // sub_140213340
@@ -50,7 +50,7 @@ struct BGSPrimitiveBox : public BGSPrimitive {
 };
 
 static_assert(sizeof(BGSPrimitiveBox) == 0x18, "BGSPrimitiveBox layout");
-static_assert(offsetof(BGSPrimitiveBox, unk08) == 0x08, "BGSPrimitiveBox layout");
-static_assert(offsetof(BGSPrimitiveBox, unk0C) == 0x0C, "BGSPrimitiveBox layout");
-static_assert(offsetof(BGSPrimitiveBox, unk10) == 0x10, "BGSPrimitiveBox layout");
-static_assert(offsetof(BGSPrimitiveBox, unk14) == 0x14, "BGSPrimitiveBox layout");
+static_assert(offsetof(BGSPrimitiveBox, primitiveType) == 0x08, "BGSPrimitiveBox layout");
+static_assert(offsetof(BGSPrimitiveBox, halfExtentX) == 0x0C, "BGSPrimitiveBox layout");
+static_assert(offsetof(BGSPrimitiveBox, halfExtentY) == 0x10, "BGSPrimitiveBox layout");
+static_assert(offsetof(BGSPrimitiveBox, halfExtentZ) == 0x14, "BGSPrimitiveBox layout");

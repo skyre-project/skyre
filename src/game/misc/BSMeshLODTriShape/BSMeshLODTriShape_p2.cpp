@@ -14,7 +14,7 @@ long long BSMeshLODTriShape::CopyMembers(BSMeshLODTriShape* dst /* src: GUESS (m
     dst->unk160 = this->unk160;
     dst->unk164 = this->unk164;
     dst->unk168 = this->unk168;
-    unsigned char result = this->unk108;  // this: GUESS (medium)
-    dst->unk108 = result;
+    unsigned char result = this->lodMode;  // this: GUESS (medium)
+    dst->lodMode = result;
     return result;
 }

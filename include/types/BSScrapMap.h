@@ -59,7 +59,7 @@ struct BSScrapMap : public BSMapBase {
 };
 
 static_assert(sizeof(BSScrapMap) == 0x28, "BSScrapMap layout");
-static_assert(offsetof(BSScrapMap, unk08) == 0x08, "BSScrapMap layout");
-static_assert(offsetof(BSScrapMap, unk10) == 0x10, "BSScrapMap layout");
+static_assert(offsetof(BSScrapMap, bucketCount) == 0x08, "BSScrapMap layout");
+static_assert(offsetof(BSScrapMap, buckets) == 0x10, "BSScrapMap layout");
 static_assert(offsetof(BSScrapMap, unk18) == 0x18, "BSScrapMap layout");
 static_assert(offsetof(BSScrapMap, unk20) == 0x20, "BSScrapMap layout");

@@ -110,7 +110,7 @@ void bhkRigidBody::AddLinkedObject(bhkConstraint* obj) {
             }
         }
         if (hit) {
-            Struct_141059220_arr* arr = (Struct_141059220_arr*)&this->unk28;  // src: GUESS (medium) (BSTArray at +0x28: data at 0, size at 8)
+            Struct_141059220_arr* arr = (Struct_141059220_arr*)&this->constraints;  // src: GUESS (medium) (BSTArray at +0x28: data at 0, size at 8)
             struct {
                 void* vt;
                 void* a;
@@ -133,14 +133,14 @@ void bhkRigidBody::ForEachChildEntity(bhkWorld* world /* src: GUESS (low) */) {
     unsigned index = 0;  // src: GUESS (high) loop index over unk28
     unsigned char flags = *((unsigned char*)&this->world);  // src: GUESS (medium) flag byte at +0x20
     bool filterEnabled = (unsigned char)(flags >> 2) & 1;  // src: GUESS (medium) flag bit 2 gates filtering
-    for (; index < this->unk28.size; index = index + 1) {
+    for (; index < this->constraints.size; index = index + 1) {
         bool matches = false;  // src: GUESS (medium) set when both chains match
         if (filterEnabled) {
-            bhkBallSocketConstraintChain* entry = (bhkBallSocketConstraintChain*)((void**)this->unk28.data)[(unsigned long long)index];  // src: GUESS (medium) array element [retyped entry -> bhkBallSocketConstraintChain: GUESS (confidence: medium), read off the code]
+            bhkBallSocketConstraintChain* entry = (bhkBallSocketConstraintChain*)((void**)this->constraints.data)[(unsigned long long)index];  // src: GUESS (medium) array element [retyped entry -> bhkBallSocketConstraintChain: GUESS (confidence: medium), read off the code]
             if (entry) {
                 Opaque_141059330_chainA* chainA = (Opaque_141059330_chainA*)entry->GetRTTI();  // src: GUESS (medium) result of vt+0x10
                 if (chainA && chain_has((RttiLink*)chainA, g_strbhkConstraint)) {
-                    bhkBallSocketConstraintChain* entryB = ((bhkBallSocketConstraintChain**)this->unk28.data)[(unsigned long long)index];  // src: GUESS (medium) same element re-read [retyped entryB -> bhkBallSocketConstraintChain: GUESS (confidence: medium), read off the code]
+                    bhkBallSocketConstraintChain* entryB = ((bhkBallSocketConstraintChain**)this->constraints.data)[(unsigned long long)index];  // src: GUESS (medium) same element re-read [retyped entryB -> bhkBallSocketConstraintChain: GUESS (confidence: medium), read off the code]
                     if (entryB) {
                         Opaque_141059330_chainB* chainB = (Opaque_141059330_chainB*)entryB->GetRTTI();  // src: GUESS (medium) result of vt+0x10
                         if (chainB && chain_has((RttiLink*)chainB, bhkFixedConstraint_ms_RTTI))
@@ -150,7 +150,7 @@ void bhkRigidBody::ForEachChildEntity(bhkWorld* world /* src: GUESS (low) */) {
             }
         }
         if (!filterEnabled || matches) {
-            bhkSerializable* target = ((bhkSerializable**)this->unk28.data)[(unsigned long long)index];  // src: GUESS (medium) element to call
+            bhkSerializable* target = ((bhkSerializable**)this->constraints.data)[(unsigned long long)index];  // src: GUESS (medium) element to call
             target->MoveToWorld(world);
         }
     }

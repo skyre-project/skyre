@@ -294,7 +294,7 @@ const unsigned int kStateLoading = 0x20000000;  // src: GUESS (confidence: low) 
 BSQueuedResourceCollection* BSQueuedResourceCollection::ScalarDeletingDtor(bool freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1401524f0);
     try {
-        sub_140152970(&this->unk58, true);
+        sub_140152970(&this->entryCapacity, true);
         BSTArrayBase_dtor_e0ca0();
         BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);
         QueuedFile_dtor_c79a0((QueuedFile*)this);
@@ -319,8 +319,8 @@ void BSQueuedResourceCollection::Run() {
     unsigned long long remaining = this->unk80;  // src: GUESS (medium) entry count
     do {
         Struct_140197870* pumpCtx = (Struct_140197870*)BSResource_EntryDB_BSModelDB_D_pInstance;  // src: GUESS (low) global whose +0xd0 is the pump context
-        char* entries = (char*)&this->unk60;  // src: GUESS (medium) entry array base
-        if (this->unk58 >= 0) entries = (char*)this->unk60;
+        char* entries = (char*)&this->entryData;  // src: GUESS (medium) entry array base
+        if (this->entryCapacity >= 0) entries = (char*)this->entryData;
         if (*(char**)(entryOffset + entries) != 0) {
             int tries = 8;  // src: GUESS (medium) pump attempts before the heavier call
             unsigned int typeBits = ((Struct_140153290_entries*)(*(char**)(entryOffset + entries)))->unk0C & 0x70000000u;  // src: GUESS (high) masked type nibble
@@ -346,7 +346,7 @@ void BSQueuedResourceCollection::Run() {
 // sub_14019bb30: teardown of object at +0x58/+0x38 subobjects, conditional free (size 0x308) on flag bit 0; returns this.
 BSQueuedResourceCollection* BSQueuedResourceCollection::DeletingDtor_14019bb30(char flags /* src: GUESS (medium) */) {
     SKD_FN(14019bb30);
-    sub_14019aa30(&this->unk58);  // src: GUESS (low)
+    sub_14019aa30(&this->entryCapacity);  // src: GUESS (low)
     BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);  // src: GUESS (low)
     QueuedFile_dtor_c79a0((QueuedFile*)this);  // src: GUESS (low)
     if (flags & 1)
@@ -358,7 +358,7 @@ BSQueuedResourceCollection* BSQueuedResourceCollection::DeletingDtor_14019bb30(c
 // sub_14019c920: walk record array at this+0x60 (stride 0x10), destroy each entry, reset count at +0x2a8.
 void BSQueuedResourceCollection::Clear() {
     SKD_FN(14019c920);
-    Struct_14019c920_list* list = (Struct_14019c920_list*)&this->unk58;  // src: GUESS (medium)
+    Struct_14019c920_list* list = (Struct_14019c920_list*)&this->entryCapacity;  // src: GUESS (medium)
     int count = list->unk00;  // src: GUESS (medium)
     char** entries = (char**)&list->unk08;  // src: GUESS (medium)
     void* base = entries;  // src: GUESS (low)
@@ -386,7 +386,7 @@ void BSQueuedResourceCollection::Clear() {
 // sub_14025d6b0: runs sub_14025d580/sub_140ecd3f0/sub_140fc79a0 on this, conditionally sub_1415a743c(this,0x78), returns this.
 BSQueuedResourceCollection* BSQueuedResourceCollection::ScalarDeletingDestructor(char flags /* src: GUESS (low) */) {
     SKD_FN(14025d6b0);
-    BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear(&this->unk58);  // src: GUESS (low)
+    BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear(&this->entryCapacity);  // src: GUESS (low)
     BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);  // src: GUESS (low)
     QueuedFile_dtor_c79a0((QueuedFile*)this);  // src: GUESS (low)
     // bit 0 of flags selects the extra call with 0x78
@@ -399,7 +399,7 @@ BSQueuedResourceCollection* BSQueuedResourceCollection::ScalarDeletingDestructor
 // Tears down the record array at this+0x58: per-element helpers, then reset count to 0.
 __int64 BSQueuedResourceCollection::ClearRecords() {
     SKD_FN(14025d870);
-    Struct_14025d870_recordBlock* recordBlock = (Struct_14025d870_recordBlock*)&this->unk58;  // src: GUESS (medium)
+    Struct_14025d870_recordBlock* recordBlock = (Struct_14025d870_recordBlock*)&this->entryCapacity;  // src: GUESS (medium)
     int storageFlags = recordBlock->unk00;  // src: GUESS (low) sign bit selects inline vs heap storage
     __int64* elements = &recordBlock->unk08;  // src: GUESS (medium)
     __int64 elemHead = (__int64)(&recordBlock->unk08);  // src: GUESS (medium)
@@ -436,9 +436,9 @@ unsigned BSQueuedResourceCollection::DoGetBusyHandleCount_EntryDB() {
         unsigned long long remaining = entryCount;  // src: GUESS (medium) (loop counter)
         do {
             // Array is inline at +0x60 when the dword at +0x58 is negative, otherwise it is a heap pointer.
-            char* base = (char*)&this->unk60;
-            if (this->unk58 >= 0)
-                base = (char*)this->unk60;
+            char* base = (char*)&this->entryData;
+            if (this->entryCapacity >= 0)
+                base = (char*)this->entryData;
             Struct_14025d8f0_entryObj* entryObj = (Struct_14025d8f0_entryObj*)*(char**)(base + byteOffset);  // src: GUESS (medium) (first pointer of entry)
             unsigned hit = 0;  // src: GUESS (high) (1 when state bits are clear)
             if (entryObj)
@@ -456,7 +456,7 @@ unsigned BSQueuedResourceCollection::DoGetBusyHandleCount_EntryDB() {
 // (DAT_14219dee8), bucket bias = byte 2 of the dword at +0x10. Tail-calls sub_140ecd500.
 void BSQueuedResourceCollection::QueueJobNode() {
     SKD_FN(14025d950);
-    BSTaskPool_QueueDeferredJob(BSResource_EntryDB_BSModelDB_D_pInstance, (char*)((Struct_14025d950_this*)this)->unk38, (unsigned char)(this->unk10 >> 16));
+    BSTaskPool_QueueDeferredJob(BSResource_EntryDB_BSModelDB_D_pInstance, (char*)((Struct_14025d950_this*)this)->unk38, (unsigned char)(this->taskKey >> 16));
 }
 
 // sub_14025d980  name: BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,1>::Run  // src: LE_MAP (?Run@?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@$00@@UAEXXZ, matched by vtable slot 0x1 of ?$BSQueuedResourceCollection@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@$00 +2 more)
@@ -470,9 +470,9 @@ void BSQueuedResourceCollection::WaitForPendingRecords() {
         unsigned long long remaining = this->unk70;  // src: GUESS (medium) (entry count)
         do {
             Struct_140197870* manager = (Struct_140197870*)(*(void**)&BSResource_EntryDB_BSModelDB_D_pInstance);  // src: GUESS (low) (global read each iteration)
-            char* records = (char*)&this->unk60;  // src: GUESS (medium) (inline array or pointer at +0x60)
-            if (this->unk58 >= 0) {
-                records = (char*)this->unk60;
+            char* records = (char*)&this->entryData;  // src: GUESS (medium) (inline array or pointer at +0x60)
+            if (this->entryCapacity >= 0) {
+                records = (char*)this->entryData;
             }
             if (*(void**)(records + byteOffset) != nullptr) {
                 int spins = 8;  // src: GUESS (medium) (retry budget before the wait call)
@@ -503,7 +503,7 @@ BSQueuedResourceCollection* BSQueuedResourceCollection::DeletingDtor_1404349c0(i
     int deleteFlags = flags;  // src: GUESS (medium) copy of the arg, tested for bit 0 after teardown
     try {
         // clear the entry list at +0x58 before tearing down the members
-        BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear_34ae0(&this->unk58, true);
+        BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear_34ae0(&this->entryCapacity, true);
         ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&this->unk80);
         BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);
         QueuedFile_dtor_c79a0((QueuedFile*)this);
@@ -525,9 +525,9 @@ long long BSQueuedResourceCollection::FlushEntries() {
         unsigned long long offset = 0;  // src: GUESS (medium) byte offset into entry array
         u64 remaining = count;  // src: GUESS (medium) loop counter
         do {
-            char* base = (char*)&this->unk60;  // src: GUESS (medium) entry array base
-            if (this->unk58 >= 0)
-                base = (char*)this->unk60;
+            char* base = (char*)&this->entryData;  // src: GUESS (medium) entry array base
+            if (this->entryCapacity >= 0)
+                base = (char*)this->entryData;
             Struct_140434c70_mgr* mgr = (Struct_140434c70_mgr*)g_BSResource_EntryDB_BSFaceGenDB_pInstance;  // src: GUESS (low) global manager object
             Struct_140434c70_slot* slot = (Struct_140434c70_slot*)(base + offset);  // src: GUESS (medium) current entry slot
             ret = (unsigned long long)slot->unk00;
@@ -560,8 +560,8 @@ long long BSQueuedResourceCollection::FlushEntries() {
 // Drains a lock-protected record array: CAS-acquire each entry, push onto a shared free list, then finalize the container.
 long long BSQueuedResourceCollection::ReleaseEntries() {
     SKD_FN(140546d20);
-    Struct_140546d20_list* list = (Struct_140546d20_list*)&this->unk58;  // src: GUESS (medium)  // lock/container block at +0x58
-    int state = this->unk58;  // src: GUESS (medium)  // sign bit selects the active head
+    Struct_140546d20_list* list = (Struct_140546d20_list*)&this->entryCapacity;  // src: GUESS (medium)  // lock/container block at +0x58
+    int state = this->entryCapacity;  // src: GUESS (medium)  // sign bit selects the active head
     long long* entry = &list->unk08;  // src: GUESS (medium)  // first record slot
     long long ret = (long long)(&list->unk08);  // src: GUESS (low)
     if (state >= 0)
@@ -613,7 +613,7 @@ long long BSQueuedResourceCollection::ReleaseEntries() {
 // sub_140546ec0: forwards embedded node (+0x38) and priority/bias byte from (+0x10) to sub_140ecd500 on DAT_1432045f0
 void BSQueuedResourceCollection::EnqueueNode() {
     SKD_FN(140546ec0);
-    uint32_t flags = this->unk10;  // src: GUESS (medium) bias byte sits in bits 16-23
+    uint32_t flags = this->taskKey;  // src: GUESS (medium) bias byte sits in bits 16-23
     BSTaskPool_QueueDeferredJob(BSResource_EntryDB_BShkbHkxDB_pInstance, (char*)((Struct_14025d950_this*)this)->unk38, (uint8_t)(flags >> 16));
 }
 
@@ -628,9 +628,9 @@ long long BSQueuedResourceCollection::Run_140547590() {
         unsigned long long offset = 0;  // src: GUESS (medium)
         u64 remaining = count;  // src: GUESS (medium)
         do {
-            char* base = (char*)&this->unk60;  // src: GUESS (medium)
-            if (this->unk58 >= 0)
-                base = (char*)this->unk60;
+            char* base = (char*)&this->entryData;  // src: GUESS (medium)
+            if (this->entryCapacity >= 0)
+                base = (char*)this->entryData;
             Struct_140547590_manager* manager = (Struct_140547590_manager*)(*(void**)&BSResource_EntryDB_BShkbHkxDB_pInstance);  // src: GUESS (medium)
             Struct_140434c70_slot* entryPtr = (Struct_140434c70_slot*)(base + offset);  // src: GUESS (medium)
             lastFlags = (unsigned long long)entryPtr->unk00;
@@ -664,7 +664,7 @@ long long BSQueuedResourceCollection::Run_140547590() {
 // sub_140bc6af0: init sub-objects at +0x58/+0x38, conditional release of a1 (size 0x88) when bit0 of a2 set; returns a1
 BSQueuedResourceCollection* BSQueuedResourceCollection::DeletingDtor_140bc6af0(char flags /* src: GUESS (medium) */) {
     SKD_FN(140bc6af0);
-    BShkbHkxDB_QueuedHandles_Clear(&this->unk58);  // src: GUESS (low)
+    BShkbHkxDB_QueuedHandles_Clear(&this->entryCapacity);  // src: GUESS (low)
     BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);  // src: GUESS (low)
     QueuedFile_dtor_c79a0((QueuedFile*)this);  // src: GUESS (low)
     // bit0 of flags requests freeing this (0x88 bytes)
@@ -677,7 +677,7 @@ BSQueuedResourceCollection* BSQueuedResourceCollection::DeletingDtor_140bc6af0(c
 // sub_140fd7600: tear down sub-objects at +0x58, +0x38, base; optionally free self (size 0x88); returns self.
 BSQueuedResourceCollection* BSQueuedResourceCollection::DeletingDtor_140fd7600(char flags /* src: GUESS (low) */) {
     SKD_FN(140fd7600);
-    sub_140fd6f30(&this->unk58);  // src: GUESS (low)
+    sub_140fd6f30(&this->entryCapacity);  // src: GUESS (low)
     BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);  // sub-object at +0x38
     QueuedFile_dtor_c79a0((QueuedFile*)this);  // src: GUESS (low)
     if (flags & 1)
@@ -689,7 +689,7 @@ BSQueuedResourceCollection* BSQueuedResourceCollection::DeletingDtor_140fd7600(c
 // sub_140fd7e20: tear down a 16-byte-record array at this+0x58 (per-record callbacks, then container reset, count=0)
 void BSQueuedResourceCollection::ClearEntries() {
     SKD_FN(140fd7e20);
-    Struct_140fd7e20_arr* arr = (Struct_140fd7e20_arr*)&this->unk58;  // src: GUESS (medium) record array at this+0x58
+    Struct_140fd7e20_arr* arr = (Struct_140fd7e20_arr*)&this->entryCapacity;  // src: GUESS (medium) record array at this+0x58
     int flags = arr->unk00;  // src: GUESS (low) sign bit gates the indirect pointer
     void** recs = (void**)&arr->unk08;  // src: GUESS (medium) inline or heap record storage
     void** ptr = recs;  // src: GUESS (low) base of records to tear down
@@ -726,7 +726,7 @@ long long BSQueuedResourceCollection::FlushResources() {
     long long offset = 0;  // src: GUESS (medium) byte offset into slot array
     u64 remaining = count;  // src: GUESS (medium) loop counter
     do {
-        long long slotBase = (this->unk58 >= 0) ? (long long)this->unk60 : (long long)(&this->unk60);  // src: GUESS (medium) slot array base
+        long long slotBase = (this->entryCapacity >= 0) ? (long long)this->entryData : (long long)(&this->entryData);  // src: GUESS (medium) slot array base
         Struct_140fd8980_resMgr* resMgr = (Struct_140fd8980_resMgr*)g_BSTSingletonSDMBase_QInstancePtr_pinstanceS;  // src: GUESS (low) global helper object
         s64* entry = (s64*)(offset + slotBase);
         retVal = (Struct_140fd8980_retVal*)*entry;
@@ -766,11 +766,11 @@ void BSQueuedResourceCollection::AppendRefNameEntry(Struct_140bc6940** refHandle
             BSFixedString_ctor_b1040(&tmpStr, strSrc);
             Functor allocFunctor;  // src: GUESS (medium) -- allocator for the array grow
             allocFunctor.vt = &vtbl_1417ff7a0;
-            allocFunctor.p = (char*)&this->unk58;
-            unsigned count = this->unk58 & 0x7FFFFFFFu;  // src: GUESS (medium) -- element count, high bit is heap flag
+            allocFunctor.p = (char*)&this->entryCapacity;
+            unsigned count = this->entryCapacity & 0x7FFFFFFFu;  // src: GUESS (medium) -- element count, high bit is heap flag
             unsigned index = BSTArrayBase_AddUninitialized(&this->unk80, (IAllocatorFunctor*)&allocFunctor, count, 0x10);  // src: GUESS (medium) -- new slot index
             allocFunctor.vt = &vtbl_1417e1408;
-            char* base = (this->unk58 >= 0) ? (char*)this->unk60 : (char*)&this->unk60;  // src: GUESS (medium) -- inline vs heap storage
+            char* base = (this->entryCapacity >= 0) ? (char*)this->entryData : (char*)&this->entryData;  // src: GUESS (medium) -- inline vs heap storage
             void** slot = (void**)&((Struct_140bc7470_base_el*)base)[(size_t)index];  // src: GUESS (medium) -- 16-byte element
             *slot = ref.p;
             ref.p = 0;  // ownership moved into the array slot

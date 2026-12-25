@@ -599,14 +599,14 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* a2, float* a3) {
             sub_1411d1e20(agent, req, ((MovementPathRecord*)agent->path)->goalIndex - 1);
             Struct_1411cd150_p* p = (Struct_1411cd150_p*)*pathPtrAddr;  // src: GUESS (medium) current path
             if (p->unkA8) {
-                PathFollower_SetTargetLocation((char*)&a1->unk88, req, (char*)&(*(unsigned int*)&a1->checkGoalReachedFunctor), zero, (unsigned long long)&a1->unkC8);
+                PathFollower_SetTargetLocation((char*)&a1->unk88, req, (char*)&(*(unsigned int*)&a1->checkGoalReachedFunctor), zero, (unsigned long long)&a1->checkedParameter);
                 *(unsigned int*)&a1->lastParameter = 9;
                 a1->storedIdle = &a1->unk88;
             } else if (p->unk8C == p->unk80 - 1) {
                 *(unsigned int*)&a1->lastParameter = 0xc;
                 a1->storedIdle = nullptr;
             } else {
-                PathFollower_SetTargetLocation((char*)&a1->unk88, req, (char*)&(*(unsigned int*)&a1->checkGoalReachedFunctor), zero, (unsigned long long)&a1->unkC8);
+                PathFollower_SetTargetLocation((char*)&a1->unk88, req, (char*)&(*(unsigned int*)&a1->checkGoalReachedFunctor), zero, (unsigned long long)&a1->checkedParameter);
                 *(unsigned int*)&a1->lastParameter = 0xb;
                 a1->storedIdle = &a1->unk88;
             }
@@ -681,7 +681,7 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* a2, float* a3) {
         continue;
     label69: {
         float f = MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(agent);  // src: GUESS (low) distance value
-        PathFollower_SetTargetLocation((char*)&a1->unk88, req, (char*)&(*(unsigned int*)&a1->checkGoalReachedFunctor), f, (unsigned long long)&a1->unkC8);
+        PathFollower_SetTargetLocation((char*)&a1->unk88, req, (char*)&(*(unsigned int*)&a1->checkGoalReachedFunctor), f, (unsigned long long)&a1->checkedParameter);
         *(unsigned int*)&a1->lastParameter = 0xa;
         a1->storedIdle = &a1->unk88;
     }
@@ -690,7 +690,7 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* a2, float* a3) {
         MovementAgentPathFollowerStandard_StartRotatingTowardsGoal((char*)agent);
         continue;
     label78:
-        PathFollower_SetTargetLocation((char*)&a1->unk88, req, (char*)&(*(unsigned int*)&a1->checkGoalReachedFunctor), zero, (unsigned long long)&a1->unkC8);
+        PathFollower_SetTargetLocation((char*)&a1->unk88, req, (char*)&(*(unsigned int*)&a1->checkGoalReachedFunctor), zero, (unsigned long long)&a1->checkedParameter);
         *(unsigned int*)&a1->lastParameter = 8;
         a1->storedIdle = &a1->unk88;
         continue;

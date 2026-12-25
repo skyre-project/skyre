@@ -74,7 +74,7 @@ extern "C" char sub_140fc5870(SynchronizedMapEntry* state /* src: GUESS (low) */
         owner = state->next;
         count = state->state;
         state->unk38 = (unsigned long long)node;
-        if (count == (int)owner->unk20) {
+        if (count == (int)owner->pruneThreshold) {
             BSSynchronizedMap_PruneStaleNodes(state);
             state->next->vfF();
             ok = 1;

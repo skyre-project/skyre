@@ -549,7 +549,7 @@ unsigned char TelekinesisEffect::TryGrabTarget() {
 void TelekinesisEffect::Update(float a2) {
     SKD_FN(1405e5cb0);
     PlayerCharacter* mgr = g_pPlayer;
-    unsigned count = mgr->unk8D0;
+    unsigned count = mgr->grabSpringCount;
     if (count) {
         char** base = &(((Struct_1405e5cb0_mgr_3*)mgr)->unk8B0);
         char** cur = base;

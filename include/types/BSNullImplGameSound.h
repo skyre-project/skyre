@@ -91,7 +91,7 @@ static_assert(offsetof(BSNullImplGameSound, soundMessageList) == 0x30, "BSNullIm
 static_assert(offsetof(BSNullImplGameSound, resourceID) == 0x40, "BSNullImplGameSound layout");
 static_assert(offsetof(BSNullImplGameSound, soundID) == 0x4C, "BSNullImplGameSound layout");
 static_assert(offsetof(BSNullImplGameSound, soundType) == 0x50, "BSNullImplGameSound layout");
-static_assert(offsetof(BSNullImplGameSound, unk54) == 0x54, "BSNullImplGameSound layout");
+static_assert(offsetof(BSNullImplGameSound, sourceID) == 0x54, "BSNullImplGameSound layout");
 static_assert(offsetof(BSNullImplGameSound, unk58) == 0x58, "BSNullImplGameSound layout");
 static_assert(offsetof(BSNullImplGameSound, flags) == 0x5C, "BSNullImplGameSound layout");
 static_assert(offsetof(BSNullImplGameSound, durationMilliseconds) == 0x60, "BSNullImplGameSound layout");
@@ -102,12 +102,12 @@ static_assert(offsetof(BSNullImplGameSound, distanceAttenuation) == 0x6A, "BSNul
 static_assert(offsetof(BSNullImplGameSound, faderAttenuation) == 0x6C, "BSNullImplGameSound layout");
 static_assert(offsetof(BSNullImplGameSound, pad6E) == 0x6E, "BSNullImplGameSound layout");
 static_assert(offsetof(BSNullImplGameSound, volume) == 0x70, "BSNullImplGameSound layout");
-static_assert(offsetof(BSNullImplGameSound, unk74) == 0x74, "BSNullImplGameSound layout");
+static_assert(offsetof(BSNullImplGameSound, maxDistance) == 0x74, "BSNullImplGameSound layout");
 static_assert(offsetof(BSNullImplGameSound, unk78) == 0x78, "BSNullImplGameSound layout");
 static_assert(offsetof(BSNullImplGameSound, audioBytes) == 0x7C, "BSNullImplGameSound layout");
 static_assert(offsetof(BSNullImplGameSound, listenerDistance) == 0x80, "BSNullImplGameSound layout");
 static_assert(offsetof(BSNullImplGameSound, unk84) == 0x84, "BSNullImplGameSound layout");
-static_assert(offsetof(BSNullImplGameSound, unk88) == 0x88, "BSNullImplGameSound layout");
+static_assert(offsetof(BSNullImplGameSound, destroyCallback) == 0x88, "BSNullImplGameSound layout");
 static_assert(offsetof(BSNullImplGameSound, unk90) == 0x90, "BSNullImplGameSound layout");
 static_assert(offsetof(BSNullImplGameSound, unk98) == 0x98, "BSNullImplGameSound layout");
 static_assert(offsetof(BSNullImplGameSound, unkA0) == 0xA0, "BSNullImplGameSound layout");

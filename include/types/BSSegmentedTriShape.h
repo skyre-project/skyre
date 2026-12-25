@@ -124,8 +124,8 @@ struct BSSegmentedTriShape : public NiTriShape {
 
     // flat union member was: const BSSegmentedTriShape_vtbl* vtbl;         // classhdr: vtable access
 
-    void* unk138;                             // 138
-    uint32_t unk140;                          // 140  std::uint32_t
+    void* segments;                           // 138  // src: GUESS (confidence: high) (array of 20-byte segment records, loaded, saved and cloned)
+    uint32_t segmentCount;                    // 140  std::uint32_t  // src: GUESS (confidence: high) (record count read from the stream and used as the loop bound)
     uint32_t unk144;                          // 144  std::uint32_t
     uint16_t unk148;                          // 148  std::uint16_t
     unsigned char _pad_14A[0x6];
@@ -161,7 +161,7 @@ static_assert(offsetof(BSSegmentedTriShape, flags) == 0xF4, "BSSegmentedTriShape
 static_assert(offsetof(BSSegmentedTriShape, userData) == 0xF8, "BSSegmentedTriShape layout");
 static_assert(offsetof(BSSegmentedTriShape, fadeAmount) == 0x100, "BSSegmentedTriShape layout");
 static_assert(offsetof(BSSegmentedTriShape, lastUpdatedFrameCounter) == 0x104, "BSSegmentedTriShape layout");
-static_assert(offsetof(BSSegmentedTriShape, unk108) == 0x108, "BSSegmentedTriShape layout");
+static_assert(offsetof(BSSegmentedTriShape, lodMode) == 0x108, "BSSegmentedTriShape layout");
 static_assert(offsetof(BSSegmentedTriShape, flags02) == 0x109, "BSSegmentedTriShape layout");
 static_assert(offsetof(BSSegmentedTriShape, unk10A) == 0x10A, "BSSegmentedTriShape layout");
 static_assert(offsetof(BSSegmentedTriShape, pad10C) == 0x10C, "BSSegmentedTriShape layout");
@@ -170,7 +170,7 @@ static_assert(offsetof(BSSegmentedTriShape, spEffectState) == 0x118, "BSSegmente
 static_assert(offsetof(BSSegmentedTriShape, spModelData) == 0x120, "BSSegmentedTriShape layout");
 static_assert(offsetof(BSSegmentedTriShape, spSkinInstance) == 0x128, "BSSegmentedTriShape layout");
 static_assert(offsetof(BSSegmentedTriShape, unk130) == 0x130, "BSSegmentedTriShape layout");
-static_assert(offsetof(BSSegmentedTriShape, unk138) == 0x138, "BSSegmentedTriShape layout");
-static_assert(offsetof(BSSegmentedTriShape, unk140) == 0x140, "BSSegmentedTriShape layout");
+static_assert(offsetof(BSSegmentedTriShape, segments) == 0x138, "BSSegmentedTriShape layout");
+static_assert(offsetof(BSSegmentedTriShape, segmentCount) == 0x140, "BSSegmentedTriShape layout");
 static_assert(offsetof(BSSegmentedTriShape, unk144) == 0x144, "BSSegmentedTriShape layout");
 static_assert(offsetof(BSSegmentedTriShape, unk148) == 0x148, "BSSegmentedTriShape layout");

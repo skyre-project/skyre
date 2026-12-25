@@ -40,11 +40,11 @@ struct EntryDB {
     uint32_t unk120;                          // 120  std::uint32_t
     unsigned char _pad_124[0x8];
     uint32_t unk12C;                          // 12C  std::uint32_t
-    void* unk130;                             // 130  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
+    void* loadQueues;                         // 130  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (array of 8 locked queues drained by CancelLoads and merged between each other)
     unsigned char unk138[0x8];                // 138
     void* unk140;                             // 140  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_148[0xA8];
-    uint32_t unk1F0;                          // 1F0  std::uint32_t
+    uint32_t loadQueueCursor;                 // 1F0  std::uint32_t  // src: GUESS (confidence: medium) (advanced atomically to pick the next of 8 queues in CancelLoads and merges)
     unsigned char _pad_1F4[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -96,6 +96,6 @@ static_assert(offsetof(EntryDB, unk118) == 0x118, "EntryDB layout");
 static_assert(offsetof(EntryDB, unk11C) == 0x11C, "EntryDB layout");
 static_assert(offsetof(EntryDB, unk120) == 0x120, "EntryDB layout");
 static_assert(offsetof(EntryDB, unk12C) == 0x12C, "EntryDB layout");
-static_assert(offsetof(EntryDB, unk130) == 0x130, "EntryDB layout");
+static_assert(offsetof(EntryDB, loadQueues) == 0x130, "EntryDB layout");
 static_assert(offsetof(EntryDB, unk140) == 0x140, "EntryDB layout");
-static_assert(offsetof(EntryDB, unk1F0) == 0x1F0, "EntryDB layout");
+static_assert(offsetof(EntryDB, loadQueueCursor) == 0x1F0, "EntryDB layout");

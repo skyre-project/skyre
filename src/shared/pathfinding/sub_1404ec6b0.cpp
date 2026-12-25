@@ -29,7 +29,7 @@ extern "C" bool sub_1404ec7e0(AStarSearch* state /* src: GUESS (low) (poll targe
 extern "C" long long sub_1404ec6b0(NavMeshSearchFitSphere* self /* src: GUESS (high) (object is accessed as base + offset throughout) */) {
     Struct_1404ec6b0_node* node = 0;  // src: GUESS (medium) (popped list node, 0 if none)
     unsigned int index = 0;  // src: GUESS (medium) (bucket index, capped at 20)
-    long long* slot = (long long*)&self->unk78;  // src: GUESS (medium) (cursor into bucket array)
+    long long* slot = (long long*)&self->openNodeBuckets;  // src: GUESS (medium) (cursor into bucket array)
     while (!*slot) {
         ++index;
         ++slot;

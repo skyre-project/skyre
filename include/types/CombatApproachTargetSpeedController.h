@@ -38,13 +38,13 @@ struct CombatApproachTargetSpeedController : public CombatPathSpeedController {
     // flat union member was: const CombatApproachTargetSpeedController_vtbl* vtbl; // classhdr: vtable access
 
     uint32_t refHandle;                       // 10  std::uint32_t  // src: GUESS (confidence: high) +0x10 (old: unk10)
-    float unk14;                              // 14
-    float unk18;                              // 18
-    float unk1C;                              // 1C
-    int32_t unk20;                            // 20  std::int32_t
-    float unk24;                              // 24
-    float unk28;                              // 28
-    uint32_t unk2C;                           // 2C  std::uint32_t
+    float slowdownRange;                      // 14  // src: GUESS (confidence: medium) (added to the slowdown distance to decide when to slow near the target)
+    float fullSpeedDistance;                  // 18  // src: GUESS (confidence: medium) (farther than this from the target the actor moves at top speed)
+    float distanceToGoal;                     // 1C  // src: GUESS (confidence: high) (written by GetDistanceToCurrentGoal, floor for the target distance)
+    int32_t maxSpeedType;                     // 20  std::int32_t  // src: GUESS (confidence: medium) (speed kind passed to CalculateSpeed as the top speed, 4 allows sprint)
+    float updateTimerStart;                   // 24  // src: GUESS (confidence: high) (set to the AI timer after each update, saved with AITimer SaveGame)
+    float updateTimerDelay;                   // 28  // src: GUESS (confidence: high) (next update is skipped until this long after the timer start)
+    uint32_t isSlowingDown;                   // 2C  std::uint32_t  // src: GUESS (confidence: high) (bit 0 set while the actor uses the slowdown deceleration)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatApproachTargetSpeedController* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140888750
@@ -56,10 +56,10 @@ static_assert(sizeof(CombatApproachTargetSpeedController) == 0x30, "CombatApproa
 static_assert(offsetof(CombatApproachTargetSpeedController, _refCount) == 0x08, "CombatApproachTargetSpeedController layout");
 static_assert(offsetof(CombatApproachTargetSpeedController, unk0C) == 0x0C, "CombatApproachTargetSpeedController layout");
 static_assert(offsetof(CombatApproachTargetSpeedController, refHandle) == 0x10, "CombatApproachTargetSpeedController layout");
-static_assert(offsetof(CombatApproachTargetSpeedController, unk14) == 0x14, "CombatApproachTargetSpeedController layout");
-static_assert(offsetof(CombatApproachTargetSpeedController, unk18) == 0x18, "CombatApproachTargetSpeedController layout");
-static_assert(offsetof(CombatApproachTargetSpeedController, unk1C) == 0x1C, "CombatApproachTargetSpeedController layout");
-static_assert(offsetof(CombatApproachTargetSpeedController, unk20) == 0x20, "CombatApproachTargetSpeedController layout");
-static_assert(offsetof(CombatApproachTargetSpeedController, unk24) == 0x24, "CombatApproachTargetSpeedController layout");
-static_assert(offsetof(CombatApproachTargetSpeedController, unk28) == 0x28, "CombatApproachTargetSpeedController layout");
-static_assert(offsetof(CombatApproachTargetSpeedController, unk2C) == 0x2C, "CombatApproachTargetSpeedController layout");
+static_assert(offsetof(CombatApproachTargetSpeedController, slowdownRange) == 0x14, "CombatApproachTargetSpeedController layout");
+static_assert(offsetof(CombatApproachTargetSpeedController, fullSpeedDistance) == 0x18, "CombatApproachTargetSpeedController layout");
+static_assert(offsetof(CombatApproachTargetSpeedController, distanceToGoal) == 0x1C, "CombatApproachTargetSpeedController layout");
+static_assert(offsetof(CombatApproachTargetSpeedController, maxSpeedType) == 0x20, "CombatApproachTargetSpeedController layout");
+static_assert(offsetof(CombatApproachTargetSpeedController, updateTimerStart) == 0x24, "CombatApproachTargetSpeedController layout");
+static_assert(offsetof(CombatApproachTargetSpeedController, updateTimerDelay) == 0x28, "CombatApproachTargetSpeedController layout");
+static_assert(offsetof(CombatApproachTargetSpeedController, isSlowingDown) == 0x2C, "CombatApproachTargetSpeedController layout");

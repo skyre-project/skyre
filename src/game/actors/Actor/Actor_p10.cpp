@@ -2400,7 +2400,7 @@ void Actor::FixupPositionAfter3DLoad() {
 // sub_1407361e0  name: Actor::IsHandleValid  // src: GUESS (confidence: medium) (Checks handle index, generation bits and live flag in a 16-byte handle table, returns validity boole)
 bool Actor::IsHandleValid() {
     SKD_FN(1407361e0);
-    uint32_t handle = this->unk1F0;  // src: GUESS (medium)
+    uint32_t handle = this->cartHandle;  // src: GUESS (medium)
     uint32_t index = handle & 0xfffff;  // src: GUESS (medium)
     Struct_1407361e0_entry* entry = &((Struct_1407361e0_entry*)BSPointerHandleManager_5_HandleEntries)[(uint64_t)index];  // src: GUESS (medium)
     uint32_t entryFlags = entry->unk00;  // src: GUESS (low)

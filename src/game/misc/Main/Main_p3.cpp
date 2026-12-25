@@ -2542,26 +2542,26 @@ void Main::PerformGameReset() {
         DWORD tid = GetCurrentThreadId();
         _mm_lfence();
         bool locked;
-        if (p->unk90.owningThread == tid) {
-            _InterlockedIncrement((volatile long*)&p->unk90.lockCount);
+        if (p->referenceLock.owningThread == tid) {
+            _InterlockedIncrement((volatile long*)&p->referenceLock.lockCount);
             locked = true;
         } else {
-            locked = (_InterlockedCompareExchange((volatile long*)&p->unk90.lockCount, 1, 0) == 0);
+            locked = (_InterlockedCompareExchange((volatile long*)&p->referenceLock.lockCount, 1, 0) == 0);
             if (locked) {
-                p->unk90.owningThread = tid;
+                p->referenceLock.owningThread = tid;
                 _mm_sfence();
             }
         }
         if (locked) {
             ((void (*)(char*, void*, void*))(*(PlayerCharacter_vtbl**)p)->Set3D)((char*)p, 0, 0);
             _mm_lfence();
-            if (p->unk90.owningThread == GetCurrentThreadId()) {
-                if (p->unk90.lockCount == 1) {
-                    p->unk90.owningThread = 0;
+            if (p->referenceLock.owningThread == GetCurrentThreadId()) {
+                if (p->referenceLock.lockCount == 1) {
+                    p->referenceLock.owningThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&p->unk90.lockCount, 0, 1);
+                    _InterlockedCompareExchange((volatile long*)&p->referenceLock.lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&p->unk90.lockCount);
+                    _InterlockedDecrement((volatile long*)&p->referenceLock.lockCount);
                 }
             }
         }

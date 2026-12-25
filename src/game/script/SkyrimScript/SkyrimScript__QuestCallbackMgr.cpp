@@ -856,17 +856,17 @@ void* SkyrimScript__QuestCallbackMgr::Script_1409c6260() {
     (*(void**)base) = SkyrimScript_QuestCallbackMgr_vftable;
     ((Struct_1409c6260_base*)base)->unk08 = SkyrimScript_QuestCallbackMgr_vftable_BSTEventSink;
     ((Struct_1409c6260_base*)base)->unk10 = SkyrimScript_QuestCallbackMgr_vftable_BSTEventSink_2;
-    *(unsigned long long*)&base->unk1C = 0;
+    *(unsigned long long*)&base->questStartCallbacksLock = 0;
     *(unsigned long long*)&base->unk34 = 0;
     base->unk3C = 0;
     *(void**)&base->unk40 = g_Script_ctor_c6260_data_3;
     base->unk50 = 0;
-    base->unk58 = 0;
-    *(unsigned long long*)&base->unk60.capacity = 0;
-    base->unk60.good = 0;
-    base->unk60.sentinel = g_Script_ctor_c6260_data_2;
-    base->unk60.entries = 0;
-    base->unk90 = 0;
+    base->questStageCallbacksLock = 0;
+    *(unsigned long long*)&base->questStageCallbacks.capacity = 0;
+    base->questStageCallbacks.good = 0;
+    base->questStageCallbacks.sentinel = g_Script_ctor_c6260_data_2;
+    base->questStageCallbacks.entries = 0;
+    base->eventProcessedCallbacksLock = 0;
     *(unsigned long long*)&base->unkA4 = 0;
     base->unkAC = 0;
     *(void**)&base->unkB0 = g_Script_ctor_c6260_data;
@@ -888,9 +888,9 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::RemoveCallbackRecord(void* 
     SKD_FN(1409c6800);
     RecGuard guard;
     Struct_1409c6800_entry* entryOut = 0;  // src: GUESS (low)
-    clib::BSTScatterTable* table = &this->unk60;  // src: GUESS (low) [retyped table -> clib::BSTScatterTable: GUESS (confidence: medium), read off the code]
+    clib::BSTScatterTable* table = &this->questStageCallbacks;  // src: GUESS (low) [retyped table -> clib::BSTScatterTable: GUESS (confidence: medium), read off the code]
     // acquire the manager's spin lock (at +0x58) for the duration of the lookup
-    BSAutoLock_BSSpinLock_ctor(guard.g, (volatile unsigned long*)&this->unk58);
+    BSAutoLock_BSSpinLock_ctor(guard.g, (volatile unsigned long*)&this->questStageCallbacksLock);
     bool found = sub_1409cb510(table, record, (void**)&entryOut);  // src: GUESS (low)
     Struct_1409c6800_entry* entry = entryOut;  // src: GUESS (low)
     if (found && entryOut) {
@@ -1125,9 +1125,9 @@ SkyrimScript__QuestCallbackMgr* SkyrimScript__QuestCallbackMgr::Construct(char f
     Opaque_1409cb120_holderC* holderC = (Opaque_1409cb120_holderC*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (third singleton fetch)
     BSTEventSource_RemoveListener_cc910(holderC, (void**)this + 2);  // src: GUESS (low)
     // register sub-listeners embedded in the object
-    sub_1409ca190(this->unkA0, (void*)EmptyFunction_cb8f0, true);  // src: GUESS (low)
-    sub_1409ca290(&this->unk60.pad08, (void*)EmptyFunction_cb910, true);  // src: GUESS (low)
-    ReleaseRefCountedEntries_ca390(this->unk30, (void*)EmptyFunction_cb920, true);  // src: GUESS (low)
+    sub_1409ca190(this->eventProcessedCallbacks, (void*)EmptyFunction_cb8f0, true);  // src: GUESS (low)
+    sub_1409ca290(&this->questStageCallbacks.pad08, (void*)EmptyFunction_cb910, true);  // src: GUESS (low)
+    ReleaseRefCountedEntries_ca390(this->questStartCallbacks, (void*)EmptyFunction_cb920, true);  // src: GUESS (low)
     // final vtable values
     this->__vftable_BSTEventSink_10 = BSTEventSink_BGSEventProcessedEvent_vftable;
     this->__vftable_BSTEventSink = BSTEventSink_TESQuestStartStopEvent_vftable;
@@ -1225,8 +1225,8 @@ bool SkyrimScript__QuestCallbackMgr::SaveGame(BSMemStorage* memStorage) {
 // sub_1409c66c0: looks up an entry by key under a lock, invokes sub_1409c8bb0, and removes the entry if empty.
 void SkyrimScript__QuestCallbackMgr::RemoveEventHandler(unsigned key /* src: GUESS (medium) */, int handler /* src: GUESS (low) */, int context /* src: GUESS (low) */) {
     SKD_FN(1409c66c0);
-    clib::BSTScatterTable* table = &this->unk60;  // src: GUESS (medium) (event table at +0x60, guarded by lock at +0x58) [retyped table -> clib::BSTScatterTable: GUESS (confidence: medium), read off the code]
-    LockGuard_1409c66c0 guard((volatile unsigned long*)&this->unk58);  // src: GUESS (medium)
+    clib::BSTScatterTable* table = &this->questStageCallbacks;  // src: GUESS (medium) (event table at +0x60, guarded by lock at +0x58) [retyped table -> clib::BSTScatterTable: GUESS (confidence: medium), read off the code]
+    LockGuard_1409c66c0 guard((volatile unsigned long*)&this->questStageCallbacksLock);  // src: GUESS (medium)
     EntryPtr_1409c66c0 ptr;  // src: GUESS (medium)
     bool found = ((bool (*)(void* a1, void* a2, void* a3))sub_1409cb510)(table, &key, &ptr.p);  // src: GUESS (medium)
     volatile Struct_1409c66c0_cur* cur = (Struct_1409c66c0_cur*)ptr.p;  // src: GUESS (medium)
@@ -1248,7 +1248,7 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
     bool ok;
 
     {
-        LockGuard1 guard1((volatile unsigned long*)&this->unk1C);
+        LockGuard1 guard1((volatile unsigned long*)&this->questStartCallbacksLock);
 
         uint32_t tmp66;
         ok = ReadU32(a2, &count1, &tmp66);
@@ -1320,7 +1320,7 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
                         }
                     }
                     if (ok)
-                        BSTHashMap_SetAt_caa60((char*)&this->unk30[0], (unsigned*)&key1, &ptr1);
+                        BSTHashMap_SetAt_caa60((char*)&this->questStartCallbacks[0], (unsigned*)&key1, &ptr1);
                 }
                 if (++i1 >= count1)
                     break;
@@ -1334,7 +1334,7 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
 
     if (ok) {
         SpinLock_1409c7330* lock2Slot;
-        AcquireSpinLock_1409c7330((SpinLock_1409c7330*)&this->unk58, &lock2Slot);
+        AcquireSpinLock_1409c7330((SpinLock_1409c7330*)&this->questStageCallbacksLock, &lock2Slot);
 
         uint32_t tmp68;
         ok = ReadU32(a2, &count1, &tmp68);
@@ -1371,7 +1371,7 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
 
                 ok = sub_1409c8ed0((char*)ptr2, a2);
                 if (ok)
-                    BSTScatterTable_InsertOrAssign_ca870((Table_1409c7330*)((char*)SCATTER_BODY(&this->unk60)), (const unsigned int*)&key1, &ptr2);
+                    BSTScatterTable_InsertOrAssign_ca870((Table_1409c7330*)((char*)SCATTER_BODY(&this->questStageCallbacks)), (const unsigned int*)&key1, &ptr2);
             }
         }
         if (ptr2 && _InterlockedExchangeAdd(ptr2, -1) == 1) {
@@ -1383,7 +1383,7 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
 
         if (ok) {
             SpinLock_1409c7330* lock3Slot;
-            AcquireSpinLock_1409c7330((SpinLock_1409c7330*)&this->unk90, &lock3Slot);
+            AcquireSpinLock_1409c7330((SpinLock_1409c7330*)&this->eventProcessedCallbacksLock, &lock3Slot);
 
             int key3 = 0;
             uint32_t tmp69;
@@ -1456,7 +1456,7 @@ bool SkyrimScript__QuestCallbackMgr::Load(void* a2__p) {
                             }
                         }
                         if (ok)
-                            BSTHashMap_InsertOrUpdate_ca490((char*)&this->unkA0[0], (unsigned*)&key3, &ptr3);
+                            BSTHashMap_InsertOrUpdate_ca490((char*)&this->eventProcessedCallbacks[0], (unsigned*)&key3, &ptr3);
                     }
                     if (++i3 >= count1)
                         break;

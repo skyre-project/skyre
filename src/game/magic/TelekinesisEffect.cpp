@@ -74,7 +74,7 @@ void TelekinesisEffect::Finish() {
     SKD_FN(1405e5fc0);
     TelekinesisEffect* ctx = this;  // src: GUESS (medium) context passed by address to the predicate
     PlayerCharacter* g = g_pPlayer;  // src: GUESS (low) global list object
-    unsigned int count = g->unk8D0;  // src: GUESS (medium) element count
+    unsigned int count = g->grabSpringCount;  // src: GUESS (medium) element count
     if (count) {
         void** arrBase = &(((Struct_1405e5fc0_g_2*)g)->unk8B0);  // src: GUESS (medium) inline array base
         void** it = &(((Struct_1405e5fc0_g_2*)g)->unk8B0);  // src: GUESS (medium) iterator

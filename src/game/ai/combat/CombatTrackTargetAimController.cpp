@@ -155,14 +155,14 @@ void CombatTrackTargetAimController::UpdateTargetPosition() {
                 this->targetLocationX = pos.x;
                 this->targetLocationY = pos.y;
                 this->targetLocationZ = pos.z;
-                this->unk40 = AITimer_fTimer;
+                this->lastUpdateTime = AITimer_fTimer;
                 *(unsigned int*)&this->combatAimTrackTargetUpdateTime = 0;
                 *(unsigned*)&this->ownerID |= 1u;
             } else if (this->GetTargetRelationship()) {
                 this->targetLocationX = target2->data.location.x;
                 this->targetLocationY = target2->data.location.y;
                 this->targetLocationZ = target2->data.location.z;
-                this->unk40 = AITimer_fTimer;
+                this->lastUpdateTime = AITimer_fTimer;
                 *(unsigned int*)&this->combatAimTrackTargetUpdateTime = 0;
                 *(unsigned*)&this->ownerID |= 1u;
             }
@@ -171,7 +171,7 @@ void CombatTrackTargetAimController::UpdateTargetPosition() {
 
     // every path ends here (retail +0x1c1 falls into +0x1c5): the interval is restarted on success too
     float t1 = fCombatAimTrackTargetUpdateTime;  // src: GUESS (low)
-    this->unk40 = AITimer_fTimer;
+    this->lastUpdateTime = AITimer_fTimer;
     this->combatAimTrackTargetUpdateTime = t1;
 }
 
@@ -196,7 +196,7 @@ void* CombatTrackTargetAimController::Clone_14080ae40() {
         clone->priority = this->priority;
         clone->currentPriority = this->currentPriority;
         clone->ownerID = this->ownerID;
-        *(double*)&clone->unk40 = *(double*)&this->unk40;
+        *(double*)&clone->lastUpdateTime = *(double*)&this->lastUpdateTime;
         *(void**)clone = CombatTrackTargetAimController_vftable;
         clone->maxDistance = this->maxDistance;
         clone->trackLastSeen = this->trackLastSeen;

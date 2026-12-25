@@ -33,7 +33,7 @@ unsigned long long BGSSaveGameBuffer::WriteTag3(unsigned long long other) {
     unsigned end = pos + 3;  // src: GUESS (high) (end offset after the 3 bytes)
     BGSSaveGameBuffer_ExpandBuffer(this, end);
     unsigned long long ret = (unsigned long long)pSaveLoadManager;  // src: GUESS (low) (return value)
-    if (((BGSSaveLoadManager*)pSaveLoadManager)->unk120 == 0) {
+    if (((BGSSaveLoadManager*)pSaveLoadManager)->isMeasuringSaveSize == 0) {
         Tag3* dst = (Tag3*)((char*)this->buffer + pos);  // src: GUESS (medium) (destination record)
         dst->a = t.a;
         dst->b = t.b;

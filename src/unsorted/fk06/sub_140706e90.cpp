@@ -355,7 +355,7 @@ __forceinline Outcome RunProcedure(AIProcess* process, Actor* actor, TESPackage*
 
 // Returns false if the update of the process ends here.
 __forceinline bool RunPackage(AIProcess* process, Actor* actor, TESPackage* oldPackage, bool isSittingOrAsleep, float seconds) {
-    const float& timeLimit = (float&)process->high->unk378;  // in hundredths of an hour; 0: none
+    const float& timeLimit = (float&)process->high->packageTimeLimit;  // in hundredths of an hour; 0: none
     if (timeLimit != 0.0f) {
         const float spent = fabsf(Calendar_GetHour(Calendar_pInstance) - process->currentPackage.packageStartTime) * 100.0f;
         if (spent >= timeLimit) {
@@ -419,7 +419,7 @@ __forceinline void ForgetObjects(AIProcess* process) {
 // Ends the package, or lets it begin anew. Returns false if the update of the process ends here.
 __forceinline bool FinishPackage(AIProcess* process, Actor* actor, TESPackage* package) {
     if (!AIProcess_GetRunOncePackage(process))
-        (float&)process->high->unk378 = 0.0f;
+        (float&)process->high->packageTimeLimit = 0.0f;
     const int type = (int)package->procedureType;
     const unsigned char packType = package->packData.packType;
     const bool isOver = type == 0 ? IsAtLocation(package, actor) : type != 3 && packType != 3 && packType != 4;

@@ -44,7 +44,7 @@ struct _A0x207ffa87__AudioLoadTask : public QueuedFile {
 
 static_assert(sizeof(_A0x207ffa87__AudioLoadTask) == 0x38, "_A0x207ffa87__AudioLoadTask layout");
 static_assert(offsetof(_A0x207ffa87__AudioLoadTask, refCount) == 0x08, "_A0x207ffa87__AudioLoadTask layout");
-static_assert(offsetof(_A0x207ffa87__AudioLoadTask, unk0C) == 0x0C, "_A0x207ffa87__AudioLoadTask layout");
+static_assert(offsetof(_A0x207ffa87__AudioLoadTask, taskState) == 0x0C, "_A0x207ffa87__AudioLoadTask layout");
 static_assert(offsetof(_A0x207ffa87__AudioLoadTask, unk10) == 0x10, "_A0x207ffa87__AudioLoadTask layout");
 static_assert(offsetof(_A0x207ffa87__AudioLoadTask, context) == 0x18, "_A0x207ffa87__AudioLoadTask layout");
 static_assert(offsetof(_A0x207ffa87__AudioLoadTask, parent) == 0x20, "_A0x207ffa87__AudioLoadTask layout");

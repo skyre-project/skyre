@@ -283,9 +283,9 @@ void QueuedReference::DoAttach_140193d60() {
             char accepted = TES_IsCellLoaded(g_tes, ref->parentCell, 0);  // src: GUESS (medium)
             if (accepted != 0) {
                 if (self_->baseModelIndex != 0xffffffff && self_->unk80 != 0) {
-                    long long dataBase = (-1 < self_->unk58)  // src: GUESS (medium)
-                                             ? self_->unk60
-                                             : (long long)&param_1->unk60;
+                    long long dataBase = (-1 < self_->entryCapacity)  // src: GUESS (medium)
+                                             ? self_->entryData
+                                             : (long long)&param_1->entryData;
                     s64* slot = (s64*)((unsigned long long)(*(uint32_t*)&self_->baseModelIndex) * 0x10 + dataBase);  // src: GUESS (medium)
                     Struct_140193d60_s* s = (Struct_140193d60_s*)*slot;  // src: GUESS (low)
                     p7 = ref;

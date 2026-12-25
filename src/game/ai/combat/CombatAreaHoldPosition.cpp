@@ -100,9 +100,9 @@ CombatAreaHoldPosition* CombatAreaHoldPosition::Construct_14080f590(char* owner 
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     *(char**)&this->combatController = owner;
     this->owner = 0;
-    this->unk20 = 0;
-    this->unk28 = 1;
-    *(unsigned short*)&self->unk2C = 0x101;
+    this->updateTimer = 0;
+    this->priority = 1;
+    *(unsigned short*)&self->isEnabled = 0x101;
     *(void**)self = CombatAreaRadius_vftable;
     *(unsigned int*)&self->locationX = ((unsigned*)srcBlock)[0];
     *(unsigned int*)&self->locationY = ((unsigned*)srcBlock)[1];
@@ -114,11 +114,11 @@ CombatAreaHoldPosition* CombatAreaHoldPosition::Construct_14080f590(char* owner 
     *(uint32_t*)&this->unk58 = 0;
     unsigned* srcPtr = src->GetHandle(&tmpVal);  // src: GUESS (medium)
     this->refHandle = *srcPtr;
-    *(unsigned int*)&self->unk20 = AITimer_fTimer;
+    *(unsigned int*)&self->updateTimer = AITimer_fTimer;
     ((Struct_14080f590_self*)self)->unk24 = 0x3e800000u;
     // Final vtable for the HoldPosition class.
     *(void**)self = CombatAreaHoldPosition_vftable;
-    this->unk28 = 3;
+    this->priority = 3;
     return self;
 }
 
@@ -143,7 +143,7 @@ __int64 CombatAreaHoldPosition::Update_14080f730() {
                         this->locationSpace = rec->unk10;
                     }
                 } else {
-                    this->unk2C = 0;
+                    this->isEnabled = 0;
                 }
             }
             now = (*(float*)&AITimer_fTimer);
@@ -155,9 +155,9 @@ __int64 CombatAreaHoldPosition::Update_14080f730() {
     if ((char)(__int64)result ||
         (result = (Struct_14080f730_result*)this->combatController,
          fCombatRangedDistance > result->unk10->unk1B8)) {
-        this->unk2C = 0;
+        this->isEnabled = 0;
     }
-    *(float*)&this->unk20 = (*(float*)&AITimer_fTimer);
+    *(float*)&this->updateTimer = (*(float*)&AITimer_fTimer);
     ((Struct_14080f590_self*)this)->unk24 = 0x3f800000u;
     return (__int64)result;  // src: GUESS (low)
 }

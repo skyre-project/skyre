@@ -35,11 +35,11 @@ int SkyrimScript__ObjectBindPolicy::LookupBinding(unsigned long long key /* src:
     BSAutoLock_BSSpinLock_ctor(&lockState, &this->lock);
     BSCRC32_CRC_8Bytes(&hash, key);
 
-    Struct_1409bc3f0* entries = (Struct_1409bc3f0*)this->unkA8.entries;
-    if (entries && (entry = &((Struct_1409bc750_entry*)entries)[((size_t)(this->unkA8.capacity - 1) & hash)], entry->unk08)) {
+    Struct_1409bc3f0* entries = (Struct_1409bc3f0*)this->boundHandles.entries;
+    if (entries && (entry = &((Struct_1409bc750_entry*)entries)[((size_t)(this->boundHandles.capacity - 1) & hash)], entry->unk08)) {
         while (entry->unk00 != (void*)key) {
             entry = (Struct_1409bc750_entry*)entry->unk08;
-            if ((void**)entry == (void**)this->unkA8.sentinel)
+            if ((void**)entry == (void**)this->boundHandles.sentinel)
                 goto LABEL_5;
         }
         result = (int)(size_t)entry;

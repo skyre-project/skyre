@@ -36,7 +36,7 @@ void PlayerCamera::StopBleedoutMode(unsigned char flag /* src: GUESS (medium) */
         PlayerCameraTransitionState_SetTargets(primary, &this->currentState, &h.p, flagValue, 0);
         this->SetState(primary);
     } else {
-        unsigned count = this->unkB0;  // src: GUESS (medium) (small array count)
+        unsigned count = this->tempReturnStateCount;  // src: GUESS (medium) (small array count)
         unsigned index = 0xffffffffu;  // src: GUESS (medium)
         unsigned i = 0;  // src: GUESS (medium) (loop index over small array)
         if (count != 0) {

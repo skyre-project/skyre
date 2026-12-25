@@ -1176,7 +1176,7 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
                 uint32_t prevState = scrap.state;
                 CombatNavmeshSearchT* solver = (CombatNavmeshSearchT*)(char*)((CombatPathBuilder*)self)->CreateSearch();
                 ((void (*)(char*, void*, float))(*(CombatNavmeshSearchT_vtbl**)solver)->AddStartNode)((char*)solver, &goal, 0.0f);
-                *(ScrapArray_1408e0f50**)&solver->unk1D8 = &scrap.arr;
+                *(ScrapArray_1408e0f50**)&solver->blockedEdges = &scrap.arr;
                 success = ((bool (*)(char*))(*(CombatNavmeshSearchT_vtbl**)solver)->Search)((char*)solver);
                 if (!success) {
                     uint32_t cnt = solver->nodeArraySize;

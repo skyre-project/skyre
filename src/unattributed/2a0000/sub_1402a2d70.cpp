@@ -70,9 +70,9 @@ struct LockGuard {
 
 extern "C" void sub_1402a2d70(SynchronizedQueue* self /* src: GUESS (medium) */, Opaque_1402a2d70_context* context /* src: GUESS (low) */) {
     // lock at self+0x34 guards the per-thread TLS slot table
-    LockGuard guard((SpinLock*)&self->unk34);  // src: GUESS (medium)
+    LockGuard guard((SpinLock*)&self->queueLock);  // src: GUESS (medium)
 
-    Struct_14019a5f0* tlsInfo = (Struct_14019a5f0*)self->unk28;  // src: GUESS (medium)
+    Struct_14019a5f0* tlsInfo = (Struct_14019a5f0*)self->threadLocalSlots;  // src: GUESS (medium)
     void* slotValue = TlsGetValue(tlsInfo->unk04);  // src: GUESS (medium)
     if (!slotValue) {
         slotValue = nullptr;

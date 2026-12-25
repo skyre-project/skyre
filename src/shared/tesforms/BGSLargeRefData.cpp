@@ -267,9 +267,9 @@ bool BGSLargeRefData::IsLargeRef(TESObjectREFR* self) {
                 BGSPrimitiveBox* primBox = ExtraDataList_GetPrimitive(&self->extraList);  // src: GUESS (medium)
                 float magnitude;  // src: GUESS (medium)
                 if (primBox) {
-                    float boxX = primBox->unk0C;  // src: GUESS (medium)
-                    float boxY = primBox->unk10;  // src: GUESS (medium)
-                    float boxZ = primBox->unk14;  // src: GUESS (medium)
+                    float boxX = primBox->halfExtentX;  // src: GUESS (medium)
+                    float boxY = primBox->halfExtentY;  // src: GUESS (medium)
+                    float boxZ = primBox->halfExtentZ;  // src: GUESS (medium)
                     magnitude = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(boxX * boxX + boxY * boxY + boxZ * boxZ)));
                 } else {
                     float ownerMag = self->data.objectReference->GetBoundRadius();  // src: GUESS (low)

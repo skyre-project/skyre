@@ -48,7 +48,7 @@ struct MiddleHighProcessData {
     AnimResponse* animResponse;               // F8  BSTSmartPointer<AnimResponse>
     clib::BSTArray<void> commandedActors;     // 100  BSTArray<CommandedActorData>
     NiNode* damageRootNode[6];                // 118
-    NiAVObject* unk148;                       // 148
+    NiAVObject* weaponNode;                   // 148  // src: GUESS (confidence: medium) (node named WEAPON found in the model in SetModel; returned by GetWeaponBone)
     NiNode* weaponBone;                       // 150
     NiAVObject* headNode;                     // 158
     NiAVObject* torsoNode;                    // 160
@@ -62,12 +62,12 @@ struct MiddleHighProcessData {
     clib::BSSimpleList<ActiveEffect*>* activeEffects; // 1A0  BSSimpleList<ActiveEffect*>*
     BSAnimationGraphManager* animationGraphManager; // 1A8  BSTSmartPointer<BSAnimationGraphManager>
     BSAnimationGraphVariableCache* animationVariableCache; // 1B0
-    clib::BSTArray<void*> unk1B8;             // 1B8  BSTArray<void*>
+    clib::BSTArray<void*> animationSets;      // 1B8  BSTArray<void*>  // src: GUESS (confidence: medium) (five 0x20-byte entries holding loaded animation data and requests; see ClearAnimationSets)
     clib::BSTArray<void*> subGraphIdleManagerRootA; // 1D0  BSTArray<void*>  // src: FO4_PDB +0x1D0 (old: unk1D0)
     clib::BSSpinLock lock;                    // 1E8  mutable BSSpinLock  // src: GUESS (confidence: high) +0x1E8 (old: unk1E8)
-    void* unk1F0;                             // 1F0
-    uint16_t unk1F8;                          // 1F8  std::uint16_t
-    uint16_t unk1FA;                          // 1FA  std::uint16_t
+    void* weaponAnimationCallback;            // 1F0  // src: GUESS (confidence: medium) (ref-counted callback made when requesting weapon-change animations, then released)
+    uint16_t requestedLeftHandEquipType;      // 1F8  std::uint16_t  // src: GUESS (confidence: medium) (left hand equip type ID of the weapon animations requested, 0xFFFF none)
+    uint16_t requestedRightHandEquipType;     // 1FA  std::uint16_t  // src: GUESS (confidence: medium) (right hand equip type ID of the weapon animations requested, 0xFFFF none)
     uint32_t weaponChangeClearTime;           // 1FC  std::uint32_t  // src: EXE +0x1FC (old: unk1FC)
     uint32_t idleChangeClearTime;             // 200  std::uint32_t  // src: EXE +0x200 (old: unk200)
     float headHeightOffset;                   // 204
@@ -78,7 +78,7 @@ struct MiddleHighProcessData {
     uint32_t pad21C;                          // 21C  std::uint32_t
     InventoryEntryData* leftHand;             // 220
     TESIdleForm* furnitureIdle;               // 228
-    void* unk230;                             // 230
+    void* instantInteractionCallback;         // 230  // src: GUESS (confidence: high) (set through the InstantInteractionCallback smart pointer when loading those animations)
     BSFaceGenAnimationData* faceAnimationData; // 238
     MagicItem* currentPackageSpell;           // 240
     uint64_t lastBoundWeapon;                 // 248  std::uint64_t  // src: FO4_PDB +0x248 (old: unk248)
@@ -87,12 +87,12 @@ struct MiddleHighProcessData {
     InventoryEntryData* rightHand;            // 260
     InventoryEntryData* bothHands;            // 268
     QueuedFile* bodyPartPreload;              // 270  NiPointer<QueuedFile>
-    void* unk278;                             // 278
+    void* projectileClones;                   // 278  // src: GUESS (confidence: medium) (object made from projectile model and pre-clone count in TryReserveProjectileClones)
     TESIdleForm* lastIdlePlayed;              // 280
     AIPerkData* perkData;                     // 288
     uint32_t pursueTimer;                     // 290  std::uint32_t  // src: FO4_PDB +0x290 (old: unk290)
     uint32_t currentFurnitureSubgraphID;      // 294  std::uint32_t
-    float unk298;                             // 298
+    float sitWaitTimer;                       // 298  // src: GUESS (confidence: medium) (seconds counted down before sitting, -1 when not waiting)
     float unk29C;                             // 29C
     float packageIdleTimer;                   // 2A0  // src: FO4_PDB +0x2A0 (old: unk2A0)
     float equippedWeight;                     // 2A4  // src: FO4_PDB +0x2A4 (old: unk2A4)
@@ -118,8 +118,8 @@ struct MiddleHighProcessData {
     uint32_t deferredKill;                    // 2F8  std::uint32_t  // src: FO4_PDB +0x2F8 (old: unk2F8)
     uint32_t unk2FC;                          // 2FC  std::uint32_t
     uint32_t useItem;                         // 300  std::uint32_t  // src: FO4_PDB (confidence: medium) MiddleHighProcessData::eUseItem (old: unk300)
-    uint16_t unk304;                          // 304  std::uint16_t
-    uint16_t unk306;                          // 306  std::uint16_t
+    uint16_t loadedLeftHandEquipType;         // 304  std::uint16_t  // src: GUESS (confidence: medium) (left hand equip type ID, copied from the requested one once animations are swapped in)
+    uint16_t loadedRightHandEquipType;        // 306  std::uint16_t  // src: GUESS (confidence: medium) (right hand equip type ID, copied from the requested one once animations are swapped in)
     uint64_t animActionSuccess;               // 308  std::uint64_t  // src: FO4_PDB (confidence: high) MiddleHighProcessData::iAnimActionSuccess (old: unk308)
     uint8_t unk310;                           // 310  std::uint8_t
     uint8_t update3DModel;                    // 311  REX::TEnumSet<RESET_3D_FLAGS, std::uint8_t>
@@ -149,8 +149,8 @@ struct MiddleHighProcessData {
     bool isFleeing;                           // 32B
     bool instantGetOut;                       // 32C  // src: FO4_PDB +0x32C (old: unk32C)
     bool hostileGuard;                        // 32D
-    bool unk32E;                              // 32E
-    bool unk32F;                              // 32F
+    bool hasWaitedBeforeSitting;              // 32E  // src: GUESS (confidence: medium) (set after a 2.5 s wait; SitOrSleep waits while it is false)
+    bool isIdleClearTimerRunning;             // 32F  // src: GUESS (confidence: medium) (while true UpdateAnimationTimers counts down idleChangeClearTime)
     bool stopIdleFailed;                      // 330  // src: FO4_PDB +0x330 (old: unk330)
     bool killQueued;                          // 331
     bool inDeferredKill;                      // 332
@@ -182,7 +182,7 @@ static_assert(offsetof(MiddleHighProcessData, pad0F4) == 0xF4, "MiddleHighProces
 static_assert(offsetof(MiddleHighProcessData, animResponse) == 0xF8, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, commandedActors) == 0x100, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, damageRootNode) == 0x118, "MiddleHighProcessData layout");
-static_assert(offsetof(MiddleHighProcessData, unk148) == 0x148, "MiddleHighProcessData layout");
+static_assert(offsetof(MiddleHighProcessData, weaponNode) == 0x148, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, weaponBone) == 0x150, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, headNode) == 0x158, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, torsoNode) == 0x160, "MiddleHighProcessData layout");
@@ -196,12 +196,12 @@ static_assert(offsetof(MiddleHighProcessData, headDeferredHideLimb) == 0x198, "M
 static_assert(offsetof(MiddleHighProcessData, activeEffects) == 0x1A0, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, animationGraphManager) == 0x1A8, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, animationVariableCache) == 0x1B0, "MiddleHighProcessData layout");
-static_assert(offsetof(MiddleHighProcessData, unk1B8) == 0x1B8, "MiddleHighProcessData layout");
+static_assert(offsetof(MiddleHighProcessData, animationSets) == 0x1B8, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, subGraphIdleManagerRootA) == 0x1D0, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, lock) == 0x1E8, "MiddleHighProcessData layout");
-static_assert(offsetof(MiddleHighProcessData, unk1F0) == 0x1F0, "MiddleHighProcessData layout");
-static_assert(offsetof(MiddleHighProcessData, unk1F8) == 0x1F8, "MiddleHighProcessData layout");
-static_assert(offsetof(MiddleHighProcessData, unk1FA) == 0x1FA, "MiddleHighProcessData layout");
+static_assert(offsetof(MiddleHighProcessData, weaponAnimationCallback) == 0x1F0, "MiddleHighProcessData layout");
+static_assert(offsetof(MiddleHighProcessData, requestedLeftHandEquipType) == 0x1F8, "MiddleHighProcessData layout");
+static_assert(offsetof(MiddleHighProcessData, requestedRightHandEquipType) == 0x1FA, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, weaponChangeClearTime) == 0x1FC, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, idleChangeClearTime) == 0x200, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, headHeightOffset) == 0x204, "MiddleHighProcessData layout");
@@ -212,7 +212,7 @@ static_assert(offsetof(MiddleHighProcessData, commandingActor) == 0x218, "Middle
 static_assert(offsetof(MiddleHighProcessData, pad21C) == 0x21C, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, leftHand) == 0x220, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, furnitureIdle) == 0x228, "MiddleHighProcessData layout");
-static_assert(offsetof(MiddleHighProcessData, unk230) == 0x230, "MiddleHighProcessData layout");
+static_assert(offsetof(MiddleHighProcessData, instantInteractionCallback) == 0x230, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, faceAnimationData) == 0x238, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, currentPackageSpell) == 0x240, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, lastBoundWeapon) == 0x248, "MiddleHighProcessData layout");
@@ -221,12 +221,12 @@ static_assert(offsetof(MiddleHighProcessData, penetrationDetectUtil) == 0x258, "
 static_assert(offsetof(MiddleHighProcessData, rightHand) == 0x260, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, bothHands) == 0x268, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, bodyPartPreload) == 0x270, "MiddleHighProcessData layout");
-static_assert(offsetof(MiddleHighProcessData, unk278) == 0x278, "MiddleHighProcessData layout");
+static_assert(offsetof(MiddleHighProcessData, projectileClones) == 0x278, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, lastIdlePlayed) == 0x280, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, perkData) == 0x288, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, pursueTimer) == 0x290, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, currentFurnitureSubgraphID) == 0x294, "MiddleHighProcessData layout");
-static_assert(offsetof(MiddleHighProcessData, unk298) == 0x298, "MiddleHighProcessData layout");
+static_assert(offsetof(MiddleHighProcessData, sitWaitTimer) == 0x298, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, unk29C) == 0x29C, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, packageIdleTimer) == 0x2A0, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, equippedWeight) == 0x2A4, "MiddleHighProcessData layout");
@@ -252,8 +252,8 @@ static_assert(offsetof(MiddleHighProcessData, tickCount) == 0x2F0, "MiddleHighPr
 static_assert(offsetof(MiddleHighProcessData, deferredKill) == 0x2F8, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, unk2FC) == 0x2FC, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, useItem) == 0x300, "MiddleHighProcessData layout");
-static_assert(offsetof(MiddleHighProcessData, unk304) == 0x304, "MiddleHighProcessData layout");
-static_assert(offsetof(MiddleHighProcessData, unk306) == 0x306, "MiddleHighProcessData layout");
+static_assert(offsetof(MiddleHighProcessData, loadedLeftHandEquipType) == 0x304, "MiddleHighProcessData layout");
+static_assert(offsetof(MiddleHighProcessData, loadedRightHandEquipType) == 0x306, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, animActionSuccess) == 0x308, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, unk310) == 0x310, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, update3DModel) == 0x311, "MiddleHighProcessData layout");
@@ -283,8 +283,8 @@ static_assert(offsetof(MiddleHighProcessData, dyingFromBleedout) == 0x32A, "Midd
 static_assert(offsetof(MiddleHighProcessData, isFleeing) == 0x32B, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, instantGetOut) == 0x32C, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, hostileGuard) == 0x32D, "MiddleHighProcessData layout");
-static_assert(offsetof(MiddleHighProcessData, unk32E) == 0x32E, "MiddleHighProcessData layout");
-static_assert(offsetof(MiddleHighProcessData, unk32F) == 0x32F, "MiddleHighProcessData layout");
+static_assert(offsetof(MiddleHighProcessData, hasWaitedBeforeSitting) == 0x32E, "MiddleHighProcessData layout");
+static_assert(offsetof(MiddleHighProcessData, isIdleClearTimerRunning) == 0x32F, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, stopIdleFailed) == 0x330, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, killQueued) == 0x331, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, inDeferredKill) == 0x332, "MiddleHighProcessData layout");

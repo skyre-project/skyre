@@ -101,7 +101,7 @@ extern "C" void sub_140902270(BarterMenu* a1) {
         BarterMenu_RefreshContainerItemList(a1);
     }
 
-    int mode = a1->unkA0;
+    int mode = a1->sortMode;
     bool flag;
     ItemList* h;
 

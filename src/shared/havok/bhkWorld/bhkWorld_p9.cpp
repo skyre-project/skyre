@@ -20,8 +20,8 @@ struct WLock {
 void bhkWorld::AddPhysicsStepListener(char* item /* src: GUESS (medium) */) {
     SKD_FN(14104fa60);
     TagScope scope(0x30);  // allocation tag for the array growth below (src: GUESS (low))
-    WLock worldLock((char*)&this->unkC5A0);  // world lock guarding the array (src: GUESS (low))
-    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->unkC530;  // src: GUESS (medium)
+    WLock worldLock((char*)&this->stepListenerLock);  // world lock guarding the array (src: GUESS (low))
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->stepListeners;  // src: GUESS (medium)
     int matchIdx = -1;  // src: GUESS (medium)
     unsigned pos = 0;  // src: GUESS (low)
     unsigned count = arr->size;  // src: GUESS (medium)

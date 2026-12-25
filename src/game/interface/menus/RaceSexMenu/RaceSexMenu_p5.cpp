@@ -82,19 +82,19 @@ RaceSexMenu* RaceSexMenu::Construct() {
     *(short*)&this->registered = 0;
     *(void**)this = RaceSexMenu_vftable;
     *(void**)&static_cast<MenuEventHandler&>(*this) = RaceSexMenu_vftable_MenuEventHandler;
-    EHVectorConstructorIterator(&this->unk040[0], 0x18, 7, sub_1403eaef0, sub_140390cf0);  // src: GUESS (low)
+    EHVectorConstructorIterator(&this->headPartsByType[0], 0x18, 7, sub_1403eaef0, sub_140390cf0);  // src: GUESS (low)
     TESCamera_ctor((char*)&this->camera);  // src: GUESS (low)
     this->camera.__vftable = RaceSexCamera_vftable;
     *(unsigned long long*)&this->camera.unk38 = 0;
     *(int*)&this->camera.unk40 = 0;
-    EHVectorConstructorIterator(&this->unk140[0], 0x18, 2, sub_140972570, sub_140972740);  // src: GUESS (low)
+    EHVectorConstructorIterator(&this->racesBySex[0], 0x18, 2, sub_140972570, sub_140972740);  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor((char*)&this->unk170);  // src: GUESS (low)
     BSTArrayBase_ctor((char*)&this->unk170.size);  // src: GUESS (low)
-    this->unk188 = 0;
+    this->raceIndex = 0;
     *(int*)&this->lookAtOnGain = 0;
     *(short*)&this->unk19C = 0;
     this->unk19E = 1;
-    this->unk1A0 = 0;
+    this->isClosing = 0;
     *(int*)&this->unk1A2 = 0;
     AppResourceCaching_Resume();
     this->menuFlags = 0x709;
@@ -113,7 +113,7 @@ RaceSexMenu* RaceSexMenu::Construct() {
             break;
         ++actualStr;
     } while (curChar);
-    this->unk1A1 = diff != 0;
+    this->hasCustomName = diff != 0;
     *(float*)&this->unk194 = (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_33;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -155,10 +155,10 @@ void RaceSexMenu::Construct_140967b40() {
         }
         BSTArrayBase_dtor_e0ca0(&this->unk170.size);
         BSTArrayHeapAllocator_dtor(&this->unk170);
-        CRT_EHVectorDestructorIterator(this->unk140, 0x18, 2, sub_140972740);
+        CRT_EHVectorDestructorIterator(this->racesBySex, 0x18, 2, sub_140972740);
         this->camera.__vftable = RaceSexCamera_vftable;
         TESCamera_dtor_58cf0(&this->camera);
-        CRT_EHVectorDestructorIterator(this->unk040, 0x18, 7, (void (*)(void*))sub_140390cf0);
+        CRT_EHVectorDestructorIterator(this->headPartsByType, 0x18, 7, (void (*)(void*))sub_140390cf0);
         *(void**)&static_cast<MenuEventHandler&>(*this) = MenuEventHandler_vftable;
     } catch (...) {
         throw;

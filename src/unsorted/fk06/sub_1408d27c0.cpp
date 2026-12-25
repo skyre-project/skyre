@@ -330,7 +330,7 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* a1, Struct_1408d27c0_a2_2* a
                 float dy1 = cy - p168[5];
                 float dz1 = cz - p168[6];
                 if (rad1 >= max_flt || (dx1 * dx1 + dy1 * dy1 + dz1 * dz1) <= (rad1 * rad1)) {
-                    CombatNavmeshSearchFilter* v22 = (CombatNavmeshSearchFilter*)(*(char**)&a1->unk1D8);
+                    CombatNavmeshSearchFilter* v22 = (CombatNavmeshSearchFilter*)(*(char**)&a1->blockedEdges);
                     bool found = false;
                     if (v22) {
                         uint32_t count = v22->count;
@@ -455,7 +455,7 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* a1, Struct_1408d27c0_a2_2* a
                                     }
                                     NavSearchNodePage* next = (NavSearchNodePage*)node->unk58;
                                     if (next) {
-                                        next->unk50 = (uint64_t)node->unk50;
+                                        next->prevLink = (uint64_t)node->unk50;
                                     }
                                     node->unk50 = 0;
                                     node->unk58 = 0;

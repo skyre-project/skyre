@@ -345,13 +345,13 @@ void BSWaterShader::SetupGeometry(char* passArg) {
     Struct_14154ddd0* mat = (Struct_14154ddd0*)geom->material;  // rsp+0x48
     BSShaderProgramData* vsHolder = (BSShaderProgramData*)*(char**)BSGraphics_pDefaultContext;  // rsp+0x50
     BSPixelShaderState* psHolder = (BSPixelShaderState*)*(char**)g_BSGraphics_SetPixelShader_pBSPixelShaderState;  // rsp+0x30
-    Struct_14154ddd0_psBuf* vsBuf = (Struct_14154ddd0_psBuf*)&vsHolder->unk38;  // r13
+    Struct_14154ddd0_psBuf* vsBuf = (Struct_14154ddd0_psBuf*)&vsHolder->perGeometryBuffer;  // r13
     if (vsBuf->unk00) {
         Mapped mp;  // rbp-0x70
         ((MapFn)(*(void***)ctx())[0x70 / 8])(ctx(), (char*)vsBuf->unk00, 0, 4, 0, &mp);
         vsBuf->unk08 = mp.pData;
     }
-    Struct_14154ddd0_psBuf* psBuf = (Struct_14154ddd0_psBuf*)&psHolder->unk30;  // rbx / rsp+0x40
+    Struct_14154ddd0_psBuf* psBuf = (Struct_14154ddd0_psBuf*)&psHolder->perGeometryBuffer;  // rbx / rsp+0x40
     if (psBuf->unk00) {
         Mapped mp;  // rbp-0x60
         ((MapFn)(*(void***)ctx())[0x70 / 8])(ctx(), (char*)psBuf->unk00, 0, 4, 0, &mp);
@@ -388,7 +388,7 @@ void BSWaterShader::SetupGeometry(char* passArg) {
 
     unsigned nLights = (lights < 8) ? lights : 0;  // r12d, rbp+0x1f8
     if (!nLights) {
-        float* dst = (float*)psHolder->unk38 + (unsigned long long)((BSPixelShaderState*)(*(char**)g_BSGraphics_SetPixelShader_pBSPixelShaderState))->unk40;
+        float* dst = (float*)psHolder->perGeometryData + (unsigned long long)((BSPixelShaderState*)(*(char**)g_BSGraphics_SetPixelShader_pBSPixelShaderState))->unk40;
         Mat m30, m70, bias;
         NiTransform_ToCameraRelativeMatrix(m30.m, xf);
         const void* proj = *(char*)g_ToggleWaterJittering_Execute_flag ? (const void*)g_BSGraphics_UpdatePerFrameConstants_vector_4 : (const void*)g_BSWaterShader_SetupGeometry_vector;
@@ -414,7 +414,7 @@ void BSWaterShader::SetupGeometry(char* passArg) {
         }
     }
     {
-        float* d = (float*)psHolder->unk38;
+        float* d = (float*)psHolder->perGeometryData;
         u64 iPlane = psHolder->unk47;
         u64 iUv = psHolder->unk49;
         float nx = geom->plane.normal.x;

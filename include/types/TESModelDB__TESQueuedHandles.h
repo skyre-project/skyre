@@ -56,8 +56,8 @@ struct TESModelDB__TESQueuedHandles : public BSModelDB__QueuedHandles {
 
 static_assert(sizeof(TESModelDB__TESQueuedHandles) == 0x88, "TESModelDB__TESQueuedHandles layout");
 static_assert(offsetof(TESModelDB__TESQueuedHandles, refCount) == 0x08, "TESModelDB__TESQueuedHandles layout");
-static_assert(offsetof(TESModelDB__TESQueuedHandles, unk0C) == 0x0C, "TESModelDB__TESQueuedHandles layout");
-static_assert(offsetof(TESModelDB__TESQueuedHandles, unk10) == 0x10, "TESModelDB__TESQueuedHandles layout");
+static_assert(offsetof(TESModelDB__TESQueuedHandles, taskState) == 0x0C, "TESModelDB__TESQueuedHandles layout");
+static_assert(offsetof(TESModelDB__TESQueuedHandles, taskKey) == 0x10, "TESModelDB__TESQueuedHandles layout");
 static_assert(offsetof(TESModelDB__TESQueuedHandles, context) == 0x18, "TESModelDB__TESQueuedHandles layout");
 static_assert(offsetof(TESModelDB__TESQueuedHandles, parent) == 0x20, "TESModelDB__TESQueuedHandles layout");
 static_assert(offsetof(TESModelDB__TESQueuedHandles, children) == 0x28, "TESModelDB__TESQueuedHandles layout");
@@ -67,8 +67,8 @@ static_assert(offsetof(TESModelDB__TESQueuedHandles, state) == 0x40, "TESModelDB
 static_assert(offsetof(TESModelDB__TESQueuedHandles, next) == 0x48, "TESModelDB__TESQueuedHandles layout");
 static_assert(offsetof(TESModelDB__TESQueuedHandles, busyCount) == 0x50, "TESModelDB__TESQueuedHandles layout");
 static_assert(offsetof(TESModelDB__TESQueuedHandles, unk54) == 0x54, "TESModelDB__TESQueuedHandles layout");
-static_assert(offsetof(TESModelDB__TESQueuedHandles, unk58) == 0x58, "TESModelDB__TESQueuedHandles layout");
-static_assert(offsetof(TESModelDB__TESQueuedHandles, unk60) == 0x60, "TESModelDB__TESQueuedHandles layout");
+static_assert(offsetof(TESModelDB__TESQueuedHandles, entryCapacity) == 0x58, "TESModelDB__TESQueuedHandles layout");
+static_assert(offsetof(TESModelDB__TESQueuedHandles, entryData) == 0x60, "TESModelDB__TESQueuedHandles layout");
 static_assert(offsetof(TESModelDB__TESQueuedHandles, unk70) == 0x70, "TESModelDB__TESQueuedHandles layout");
 static_assert(offsetof(TESModelDB__TESQueuedHandles, artObject) == 0x78, "TESModelDB__TESQueuedHandles layout");
 static_assert(offsetof(TESModelDB__TESQueuedHandles, unk80) == 0x80, "TESModelDB__TESQueuedHandles layout");

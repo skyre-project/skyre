@@ -61,8 +61,8 @@ struct BSTextureDB__QueuedHandles : public BSQueuedResourceCollection {
 
 static_assert(sizeof(BSTextureDB__QueuedHandles) == 0x88, "BSTextureDB__QueuedHandles layout");
 static_assert(offsetof(BSTextureDB__QueuedHandles, refCount) == 0x08, "BSTextureDB__QueuedHandles layout");
-static_assert(offsetof(BSTextureDB__QueuedHandles, unk0C) == 0x0C, "BSTextureDB__QueuedHandles layout");
-static_assert(offsetof(BSTextureDB__QueuedHandles, unk10) == 0x10, "BSTextureDB__QueuedHandles layout");
+static_assert(offsetof(BSTextureDB__QueuedHandles, taskState) == 0x0C, "BSTextureDB__QueuedHandles layout");
+static_assert(offsetof(BSTextureDB__QueuedHandles, taskKey) == 0x10, "BSTextureDB__QueuedHandles layout");
 static_assert(offsetof(BSTextureDB__QueuedHandles, context) == 0x18, "BSTextureDB__QueuedHandles layout");
 static_assert(offsetof(BSTextureDB__QueuedHandles, parent) == 0x20, "BSTextureDB__QueuedHandles layout");
 static_assert(offsetof(BSTextureDB__QueuedHandles, children) == 0x28, "BSTextureDB__QueuedHandles layout");
@@ -72,8 +72,8 @@ static_assert(offsetof(BSTextureDB__QueuedHandles, state) == 0x40, "BSTextureDB_
 static_assert(offsetof(BSTextureDB__QueuedHandles, next) == 0x48, "BSTextureDB__QueuedHandles layout");
 static_assert(offsetof(BSTextureDB__QueuedHandles, busyCount) == 0x50, "BSTextureDB__QueuedHandles layout");
 static_assert(offsetof(BSTextureDB__QueuedHandles, unk54) == 0x54, "BSTextureDB__QueuedHandles layout");
-static_assert(offsetof(BSTextureDB__QueuedHandles, unk58) == 0x58, "BSTextureDB__QueuedHandles layout");
-static_assert(offsetof(BSTextureDB__QueuedHandles, unk60) == 0x60, "BSTextureDB__QueuedHandles layout");
+static_assert(offsetof(BSTextureDB__QueuedHandles, entryCapacity) == 0x58, "BSTextureDB__QueuedHandles layout");
+static_assert(offsetof(BSTextureDB__QueuedHandles, entryData) == 0x60, "BSTextureDB__QueuedHandles layout");
 static_assert(offsetof(BSTextureDB__QueuedHandles, unk70) == 0x70, "BSTextureDB__QueuedHandles layout");
 static_assert(offsetof(BSTextureDB__QueuedHandles, artObject) == 0x78, "BSTextureDB__QueuedHandles layout");
 static_assert(offsetof(BSTextureDB__QueuedHandles, unk80) == 0x80, "BSTextureDB__QueuedHandles layout");

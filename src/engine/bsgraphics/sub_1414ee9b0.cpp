@@ -39,9 +39,9 @@ extern "C" long long sub_1414ee9b0(int slotIndex /* src: GUESS (medium) */, int 
             g_BSGraphics_Renderer_Init_07b70_ptr = tableEntry;
         }
         sub_14100bcd0(BSGraphics_gRenderer,
-                      (BSGeometryRendererData*)*(void**)(((char*)ImageSpaceManager_pInstance->unk48) + 0x138),
+                      (BSGeometryRendererData*)*(void**)(((char*)ImageSpaceManager_pInstance->fullScreenShape) + 0x138),
                       0,
-                      *(unsigned short*)(((char*)ImageSpaceManager_pInstance->unk48) + 0x158));
+                      *(unsigned short*)(((char*)ImageSpaceManager_pInstance->fullScreenShape) + 0x158));
         if (g_BSGraphics_Renderer_Init_07b70_ptr) {
             g_BSGraphics_Renderer_Init_07b70_index |= 1u;
             g_BSGraphics_Renderer_Init_07b70_ptr = 0;

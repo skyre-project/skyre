@@ -115,13 +115,13 @@ struct BGSScene : public TESForm {
     uint32_t padA4;                           // A4  std::uint32_t
     clib::TESCondition conditions;            // A8  TESCondition
     bool isPlaying;                           // B0
-    uint8_t unkB1;                            // B1  std::uint8_t
-    uint8_t unkB2;                            // B2  std::uint8_t
-    uint8_t unkB3;                            // B3  std::uint8_t
-    uint8_t unkB4;                            // B4  std::uint8_t
-    uint8_t unkB5;                            // B5  std::uint8_t
-    uint8_t unkB6;                            // B6  std::uint8_t
-    uint8_t unkB7;                            // B7  std::uint8_t
+    uint8_t arePhaseActionsComplete;          // B1  std::uint8_t  // src: GUESS (confidence: medium) (set when every action passes the complete check, handed to EndPhase, then cleared)
+    uint8_t isPaused;                         // B2  std::uint8_t  // src: GUESS (confidence: medium) (set when the scene starts or an actor action interrupts; RunScene returns while set)
+    uint8_t isScriptCallbackReceived;         // B3  std::uint8_t  // src: GUESS (confidence: medium) (set by ScriptCallback, the reply to the start or end script event)
+    uint8_t isStopPending;                    // B4  std::uint8_t  // src: GUESS (confidence: medium) (set after the end script event is sent; Update stops the scene once the reply arrives)
+    uint8_t isRandomScene;                    // B5  std::uint8_t  // src: GUESS (confidence: high) (set for AIDA story event scenes; gates the random scene timer and UpdateRandomScene)
+    uint8_t isPausedForCombat;                // B6  std::uint8_t  // src: GUESS (confidence: medium) (set by outside actor action 1, sent when the actor is in combat)
+    uint8_t isPausedForPlayerDialogue;        // B7  std::uint8_t  // src: GUESS (confidence: medium) (set by outside actor action 2 talking to player, cleared when the menu closes)
     uint8_t unkB8;                            // B8  std::uint8_t
     unsigned char _pad_B9[0x3];
     uint32_t startPhase;                      // BC  std::uint32_t  // src: FO4_PDB +0xBC (old: unkBC)
@@ -185,13 +185,13 @@ static_assert(offsetof(BGSScene, flags) == 0xA0, "BGSScene layout");
 static_assert(offsetof(BGSScene, padA4) == 0xA4, "BGSScene layout");
 static_assert(offsetof(BGSScene, conditions) == 0xA8, "BGSScene layout");
 static_assert(offsetof(BGSScene, isPlaying) == 0xB0, "BGSScene layout");
-static_assert(offsetof(BGSScene, unkB1) == 0xB1, "BGSScene layout");
-static_assert(offsetof(BGSScene, unkB2) == 0xB2, "BGSScene layout");
-static_assert(offsetof(BGSScene, unkB3) == 0xB3, "BGSScene layout");
-static_assert(offsetof(BGSScene, unkB4) == 0xB4, "BGSScene layout");
-static_assert(offsetof(BGSScene, unkB5) == 0xB5, "BGSScene layout");
-static_assert(offsetof(BGSScene, unkB6) == 0xB6, "BGSScene layout");
-static_assert(offsetof(BGSScene, unkB7) == 0xB7, "BGSScene layout");
+static_assert(offsetof(BGSScene, arePhaseActionsComplete) == 0xB1, "BGSScene layout");
+static_assert(offsetof(BGSScene, isPaused) == 0xB2, "BGSScene layout");
+static_assert(offsetof(BGSScene, isScriptCallbackReceived) == 0xB3, "BGSScene layout");
+static_assert(offsetof(BGSScene, isStopPending) == 0xB4, "BGSScene layout");
+static_assert(offsetof(BGSScene, isRandomScene) == 0xB5, "BGSScene layout");
+static_assert(offsetof(BGSScene, isPausedForCombat) == 0xB6, "BGSScene layout");
+static_assert(offsetof(BGSScene, isPausedForPlayerDialogue) == 0xB7, "BGSScene layout");
 static_assert(offsetof(BGSScene, unkB8) == 0xB8, "BGSScene layout");
 static_assert(offsetof(BGSScene, startPhase) == 0xBC, "BGSScene layout");
 static_assert(offsetof(BGSScene, aiWalkAwayTimerForConversation) == 0xC0, "BGSScene layout");

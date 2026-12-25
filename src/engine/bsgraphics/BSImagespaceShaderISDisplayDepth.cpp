@@ -28,7 +28,7 @@ BSImagespaceShaderISDisplayDepth* BSImagespaceShaderISDisplayDepth::BSImagespace
     imagespace::Add(imagespace::PixelConstantNames(this), "Color");
     imagespace::Add(imagespace::SamplerNames(this), "DepthSampler");
     imagespace::Add(imagespace::SamplerNames(this), "uintStencilSampler");
-    this->unk1A0 = true;
+    this->skipsGeometrySetup = true;
     this->isComputeShader = false;
     this->BSImagespaceShader::LoadShaders();
     return this;

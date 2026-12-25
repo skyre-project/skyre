@@ -319,7 +319,7 @@ static_assert(offsetof(GrenadeProjectile, data) == 0x40, "GrenadeProjectile layo
 static_assert(offsetof(GrenadeProjectile, parentCell) == 0x60, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, loadedData) == 0x68, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, extraList) == 0x70, "GrenadeProjectile layout");
-static_assert(offsetof(GrenadeProjectile, unk90) == 0x90, "GrenadeProjectile layout");
+static_assert(offsetof(GrenadeProjectile, referenceLock) == 0x90, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, refScale) == 0x98, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, modelState) == 0x9A, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, preDestroyed) == 0x9B, "GrenadeProjectile layout");
@@ -327,8 +327,8 @@ static_assert(offsetof(GrenadeProjectile, pad9C) == 0x9C, "GrenadeProjectile lay
 static_assert(offsetof(GrenadeProjectile, impacts) == 0xA0, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, followOffset) == 0xB0, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, unk0E4) == 0xE4, "GrenadeProjectile layout");
-static_assert(offsetof(GrenadeProjectile, unk0E8) == 0xE8, "GrenadeProjectile layout");
-static_assert(offsetof(GrenadeProjectile, unk0F0) == 0xF0, "GrenadeProjectile layout");
+static_assert(offsetof(GrenadeProjectile, phantom) == 0xE8, "GrenadeProjectile layout");
+static_assert(offsetof(GrenadeProjectile, phantomLock) == 0xF0, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, velocity) == 0xF8, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, linearVelocity) == 0x104, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, light) == 0x110, "GrenadeProjectile layout");
@@ -338,7 +338,7 @@ static_assert(offsetof(GrenadeProjectile, shooter) == 0x128, "GrenadeProjectile 
 static_assert(offsetof(GrenadeProjectile, desiredTarget) == 0x12C, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, sndHandle) == 0x130, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, sndCountdown) == 0x13C, "GrenadeProjectile layout");
-static_assert(offsetof(GrenadeProjectile, unk148) == 0x148, "GrenadeProjectile layout");
+static_assert(offsetof(GrenadeProjectile, aimTargetHandle) == 0x148, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, inventoryEntryData) == 0x150, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, explosion) == 0x158, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, spell) == 0x160, "GrenadeProjectile layout");
@@ -356,7 +356,7 @@ static_assert(offsetof(GrenadeProjectile, weaponDamage) == 0x1A0, "GrenadeProjec
 static_assert(offsetof(GrenadeProjectile, alpha) == 0x1A4, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, explosionTimer) == 0x1A8, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, minesBlinkSlow) == 0x1AC, "GrenadeProjectile layout");
-static_assert(offsetof(GrenadeProjectile, unk1B0) == 0x1B0, "GrenadeProjectile layout");
+static_assert(offsetof(GrenadeProjectile, spreadAngles) == 0x1B0, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, weaponSource) == 0x1B8, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, ammoSource) == 0x1C0, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, distanceMoved) == 0x1C8, "GrenadeProjectile layout");

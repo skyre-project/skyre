@@ -438,9 +438,9 @@ extern "C" void sub_140707c70(AIProcess* a1, Actor* a2, bool a3, int a4, bool a5
             ((char*)targetActor) != (char*)a2 &&
             ((char*)targetActor) != (char*)g_pPlayer &&
             (!targetActor->Get3D2() ||
-             (targetActor->unk27C & 7) != 7) &&
+             (targetActor->visibilityFlags & 7) != 7) &&
             (!a2->Get3D2() ||
-             (a2->unk27C & 7) != 7)) {
+             (a2->visibilityFlags & 7) != 7)) {
             long long cell = (long long)targetActor->parentCell;
             long long ws = (long long)targetActor->GetWorldSpace();
             Actor_WarpActorAndFollowers_845f0(a2, &targetActor->data.location, targetActor->data.angle.z, 0.0f, cell, ws, 1, 1, 1);

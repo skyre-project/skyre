@@ -22,7 +22,7 @@ extern "C" char sub_1405e63e0(ActorMagicCaster* self /* src: GUESS (medium) */, 
             return 1;
         Actor* candidate = self->GetCasterAsActor();  // src: GUESS (medium)
         if (candidate) {
-            if (((void*)candidate) == TESObjectREFR_pPlayerRefr && g_pPlayer->unk8D0 == 0)
+            if (((void*)candidate) == TESObjectREFR_pPlayerRefr && g_pPlayer->grabSpringCount == 0)
                 return 1;
             int cachedId = g_MagicTarget_TryGetCachedId_int;  // src: GUESS (medium)
             if (g_MagicTarget_TryGetCachedId_int == -1) {

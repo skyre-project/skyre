@@ -78,29 +78,29 @@ void** PointerArrayImplementation::Destruct() {
     SKD_FN(140c5d900);
     int index = 0;  // src: GUESS (medium) loop counter over element array
     *(void**)this = PointerArrayImplementation_vftable;
-    if (this->unk18 > 0) {
+    if (this->elementCount > 0) {
         long long byteOffset = 0;  // src: GUESS (medium) element byte offset, 8 per entry
         do {
-            char* elements = (char*)this->unk10;  // src: GUESS (medium) element array
+            char* elements = (char*)this->elements;  // src: GUESS (medium) element array
             Opaque_140c5d900_element* element = (Opaque_140c5d900_element*)*(char**)(elements + byteOffset);  // src: GUESS (medium) element pointer
             release_ref((Struct_140c5d900_release_ref_obj*)element);
             ++index;
             byteOffset += 8;
-        } while (index < this->unk18);
+        } while (index < this->elementCount);
     }
     Struct_140c5d900_owner* owner = (Struct_140c5d900_owner*)this->unk28;  // src: GUESS (low) trailing refcounted object
     release_ref((Struct_140c5d900_release_ref_obj*)owner);
     this->unk28 = 0;
-    hkMemoryAllocator* allocator = (hkMemoryAllocator*)this->unk20;  // src: GUESS (medium) allocator used to free buffer
+    hkMemoryAllocator* allocator = (hkMemoryAllocator*)this->allocator;  // src: GUESS (medium) allocator used to free buffer
     *(void**)this = BasicArrayImplementation_hkDataObjectImpl_Ptr_8_vftable;
-    int capacity = this->unk1C;  // src: GUESS (medium) element capacity, sign bit = unowned
-    this->unk18 = 0;
+    int capacity = this->capacityAndFlags;  // src: GUESS (medium) element capacity, sign bit = unowned
+    this->elementCount = 0;
     if (capacity >= 0) {
         unsigned byteSize = ((unsigned)capacity & 0x3fffffffu) << 3;  // src: GUESS (medium) 8-byte entries
-        allocator->bufFree(this->unk10, byteSize);
+        allocator->bufFree(this->elements, byteSize);
     }
-    this->unk10 = 0;
-    this->unk1C = 0x80000000;
+    this->elements = 0;
+    this->capacityAndFlags = 0x80000000;
     *(void**)this = hkDataRefCounted_vftable;
     return (void**)hkDataRefCounted_vftable;
 }
@@ -115,7 +115,7 @@ PointerArrayImplementation* PointerArrayImplementation::DeletingDtor(char flags 
         crt_global_delete(this, 0x30);
         return this;
     }
-    unsigned short capacity = this->unk08;  // src: GUESS (low)
+    unsigned short capacity = this->memSizeAndFlags;  // src: GUESS (low)
     unsigned int allocSize;  // src: GUESS (medium)
     // 0xFFFF is a sentinel meaning "use the default 0x30 size"
     if (capacity == 0xFFFF)
@@ -134,13 +134,13 @@ __int64 PointerArrayImplementation::setObject(int index /* src: GUESS (high) */,
     if (newObj)
         ++((hkDataObjectDict*)newObj)->count;  // src: GUESS (confidence: medium) (read off the code: member hkDataObjectDict)
     __int64 off = (__int64)index * 8;  // src: GUESS (high)
-    __int64 base = (int64_t)this->unk10;  // src: GUESS (medium)
+    __int64 base = (int64_t)this->elements;  // src: GUESS (medium)
     Struct_140c63470_oldObj* oldObj = (Struct_140c63470_oldObj*)*(char**)(off + base);  // src: GUESS (medium)
     if (oldObj) {
         // Release the previous entry; drop it when the count hits zero
         if ((oldObj->unk0C)-- == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
-        base = (int64_t)this->unk10;
+        base = (int64_t)this->elements;
     }
     *(char**)(off + base) = newObj;
     return base;  // src: GUESS (low)
@@ -158,12 +158,12 @@ void* PointerArrayImplementation::Construct_140c5d680(hkPooledAllocator* a2, hkD
     SKD_FN(140c5d680);
     void* self = (void*)this;  // src: GUESS (confidence: low) (read off the code: a3 -> hkDataClassDict)
     PointerArrayImplementation* p = (PointerArrayImplementation*)self;
-    *reinterpret_cast<uint64_t*>((char*)&p->unk08) = 0xFFFF;
-    p->unk10 = 0;
-    p->unk18 = 0;
-    p->unk1C = 0x80000000u;
+    *reinterpret_cast<uint64_t*>((char*)&p->memSizeAndFlags) = 0xFFFF;
+    p->elements = 0;
+    p->elementCount = 0;
+    p->capacityAndFlags = 0x80000000u;
     *reinterpret_cast<void**>((char*)((Struct_140c5d680_p*)p)->unk00) = vtbl_141a18288;
-    p->unk20 = a2;
+    p->allocator = a2;
     if (a3) {
         ++*reinterpret_cast<uint32_t*>(&a3->count);
     }

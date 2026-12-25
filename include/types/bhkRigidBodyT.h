@@ -143,6 +143,6 @@ static_assert(offsetof(bhkRigidBodyT, unk0C) == 0x0C, "bhkRigidBodyT layout");
 static_assert(offsetof(bhkRigidBodyT, referencedObject) == 0x10, "bhkRigidBodyT layout");
 static_assert(offsetof(bhkRigidBodyT, serializable) == 0x18, "bhkRigidBodyT layout");
 static_assert(offsetof(bhkRigidBodyT, world) == 0x20, "bhkRigidBodyT layout");
-static_assert(offsetof(bhkRigidBodyT, unk28) == 0x28, "bhkRigidBodyT layout");
+static_assert(offsetof(bhkRigidBodyT, constraints) == 0x28, "bhkRigidBodyT layout");
 static_assert(offsetof(bhkRigidBodyT, rotation) == 0x40, "bhkRigidBodyT layout");
 static_assert(offsetof(bhkRigidBodyT, translation) == 0x50, "bhkRigidBodyT layout");

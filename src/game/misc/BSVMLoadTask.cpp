@@ -117,8 +117,8 @@ __int64 BSVMLoadTask::Finish_1401e7ab0() {
     BSVMLoadTask* taskRef = this;  // src: GUESS (medium) task pointer passed to callee
     if (this)
         _InterlockedIncrement((volatile long*)&this->refCount);
-    SynchronizedPriorityQueue* subMgr = ioMgr->unkE0;  // src: GUESS (low) sub-manager at IOManager+E0
-    Struct_1401e7ab0_slot* slot = (Struct_1401e7ab0_slot*)((char**)subMgr->unk08)[(unsigned char)(*(int*)((__int64)this + 0x10) >> 16)];  // src: GUESS (low) per-slot entry
+    SynchronizedPriorityQueue* subMgr = ioMgr->postProcessQueue;  // src: GUESS (low) sub-manager at IOManager+E0
+    Struct_1401e7ab0_slot* slot = (Struct_1401e7ab0_slot*)((char**)subMgr->queues)[(unsigned char)(*(int*)((__int64)this + 0x10) >> 16)];  // src: GUESS (low) per-slot entry
     void* cached;  // src: GUESS (medium) TLS-cached value
     {
         LockRelease g;  // src: GUESS (medium) scoped lock release guard

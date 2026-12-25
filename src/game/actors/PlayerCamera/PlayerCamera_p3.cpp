@@ -25,7 +25,7 @@ bool PlayerCamera::IsReferenceStateActive() {
     SKD_FN(1408fc810);
     TESCameraState* ref = this->cameraStates[2];  // src: GUESS (medium) reference node at +0xc8
     if (this->currentState == ref) return true;
-    unsigned count = this->unkB0;  // src: GUESS (medium) element count of the small array
+    unsigned count = this->tempReturnStateCount;  // src: GUESS (medium) element count of the small array
     unsigned foundIdx = 0xffffffffu;  // src: GUESS (low) index of a matching entry, or -1
     unsigned index = 0;  // src: GUESS (medium) scan position
     if (count != 0) {

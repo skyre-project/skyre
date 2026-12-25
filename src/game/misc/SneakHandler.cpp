@@ -60,7 +60,7 @@ long long SneakHandler::ProcessButton(ButtonEvent* event /* src: GUESS (medium) 
         // Only act on a held-down event with a non-zero value.
         if (event->value != 0.0f && event->heldDownSecs == 0.0f) {
             if (((PlayerCharacter*)g_pPlayer)->playerFlags.dragonRideTargetLocked & 4) {
-                unsigned handle = g_pPlayer->unk9CC;  // src: GUESS (medium)
+                unsigned handle = g_pPlayer->lockedTargetHandle;  // src: GUESS (medium)
                 Struct_1407b3a80_fetched* fetched = 0;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &fetched);
                 Struct_1407b3a80_fetched* held = fetched;  // src: GUESS (medium)

@@ -120,7 +120,7 @@ void* BGSArtObjectCloneTask::Destruct() {
         RcRel g;
         g.p = *(void**)&this->unk80;
     }
-    BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear(&this->unk58);
+    BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear(&this->entryCapacity);
     BSResource_IEntryDB_PostFlushNotify_dtor(fields + 7);
     return QueuedFile_dtor_c79a0((QueuedFile*)this);
 }
@@ -146,11 +146,11 @@ void BGSArtObjectCloneTask::AddCloneEntry() {
         BSFixedString_ctor_b1040(&nameCopy.p, &name.p);
         Functor allocFunctor;  // src: GUESS (medium)
         allocFunctor.vtbl = vtbl_1417eab50;
-        allocFunctor.array = &this->unk58;
+        allocFunctor.array = &this->entryCapacity;
         unsigned index = BSTArrayBase_AddUninitialized(&this->unk70, (IAllocatorFunctor*)&allocFunctor,  // src: GUESS (low)
-                                                       (uint32_t)this->unk58 & 0x7FFFFFFFu, 0x10);  // src: GUESS (medium)
+                                                       (uint32_t)this->entryCapacity & 0x7FFFFFFFu, 0x10);  // src: GUESS (medium)
         allocFunctor.vtbl = vtbl_1417e1408;
-        char* elemBase = ((int)((uint32_t)this->unk58) >= 0) ? (char*)this->unk60 : (char*)&this->unk60;  // src: GUESS (medium)
+        char* elemBase = ((int)((uint32_t)this->entryCapacity) >= 0) ? (char*)this->entryData : (char*)&this->entryData;  // src: GUESS (medium)
         void** elem = (void**)&((Struct_14025d340_elemBase_el*)elemBase)[index];  // src: GUESS (medium)
         elem[0] = moved.p;
         moved.p = 0;
@@ -168,12 +168,12 @@ void BGSArtObjectCloneTask::TryQueueUpdate() {
     SKD_FN(14025d480);
     if ((int)this->unk70 == 0)
         return;
-    void** firstEntry = (void**)&this->unk60;  // src: GUESS (medium) array slot pointer at +0x60
-    if ((int)((uint32_t)this->unk58) >= 0)
+    void** firstEntry = (void**)&this->entryData;  // src: GUESS (medium) array slot pointer at +0x60
+    if ((int)((uint32_t)this->entryCapacity) >= 0)
         firstEntry = (void**)*firstEntry;
     if (*firstEntry == 0)
         return;
-    if ((int)this->unk0C == 6)
+    if ((int)this->taskState == 6)
         return;
     BackgroundProcessThread_QueueObjectToBucket(*(char**)&((Struct_140195980*)(*(char**)ModelLoader_pInstance))->unkB0, (void**)this);
 }
@@ -212,7 +212,7 @@ BGSArtObjectCloneTask* BGSArtObjectCloneTask::DeletingDtor(char flags /* src: GU
         if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
             refObj->DeleteThis();
         // Member at 0x58 is cleared via BSSmallArray::Clear.
-        BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear(&this->unk58);  // src: GUESS (low)
+        BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear(&this->entryCapacity);  // src: GUESS (low)
         BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);  // src: GUESS (low)
         QueuedFile_dtor_c79a0((QueuedFile*)this);  // src: GUESS (low)
         // Bit 0 of flags requests freeing the object itself (size 0x90).

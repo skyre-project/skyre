@@ -9,7 +9,7 @@ extern "C" unsigned long long sub_1405f0a10(char* self, char* src);
 extern "C" unsigned long long sub_1402e0620() {
     if (((MenuTopicManager*)MenuTopicManager_pInstance)->waitingToAdvance != 0) {
         ((MenuTopicManager*)MenuTopicManager_pInstance)->canSkip = true;
-        ((MenuTopicManager*)MenuTopicManager_pInstance)->unkB6 = true;
+        ((MenuTopicManager*)MenuTopicManager_pInstance)->advanceRequested = true;
     }
     return sub_1405f0a10(MenuTopicManager_pInstance, nullptr);
 }

@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderISDownsampleIgnoreBrightestCS, psConsta
 static_assert(offsetof(BSImagespaceShaderISDownsampleIgnoreBrightestCS, samplerNames) == 0x168, "BSImagespaceShaderISDownsampleIgnoreBrightestCS layout");
 static_assert(offsetof(BSImagespaceShaderISDownsampleIgnoreBrightestCS, uavNames) == 0x180, "BSImagespaceShaderISDownsampleIgnoreBrightestCS layout");
 static_assert(offsetof(BSImagespaceShaderISDownsampleIgnoreBrightestCS, computeShader) == 0x198, "BSImagespaceShaderISDownsampleIgnoreBrightestCS layout");
-static_assert(offsetof(BSImagespaceShaderISDownsampleIgnoreBrightestCS, unk1A0) == 0x1A0, "BSImagespaceShaderISDownsampleIgnoreBrightestCS layout");
+static_assert(offsetof(BSImagespaceShaderISDownsampleIgnoreBrightestCS, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISDownsampleIgnoreBrightestCS layout");
 static_assert(offsetof(BSImagespaceShaderISDownsampleIgnoreBrightestCS, isComputeShader) == 0x1A1, "BSImagespaceShaderISDownsampleIgnoreBrightestCS layout");

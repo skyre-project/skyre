@@ -327,7 +327,7 @@ void BGSOpenCloseForm::HandleActivate(TESObjectREFR* self, TESObjectREFR* activa
             if (!form || !((char (*)(char*))(*(const BGSOpenCloseForm_vtbl**)form)->GetBlockActivatesWhileOpening)(form)) return;  // class: GUESS (confidence: medium) (read, not recorded)
             PlayerCharacter* const player = (PlayerCharacter*)g_pPlayer;
             *(unsigned char*)&player->playerFlags.greetingPlayer |= 1 << 5;
-            *(float*)&player->unk8E4 = 5.0f;  // seconds; src: GUESS (medium)
+            *(float*)&player->openCloseActivateTimer = 5.0f;  // seconds; src: GUESS (medium)
             return;
         }
     } else {
@@ -381,7 +381,7 @@ void BGSOpenCloseForm::HandleAnimEnd(TESObjectREFR* self, NiControllerSequence* 
                 // previous activator was the player: clear its flag bits
                 PlayerCharacter* g = (PlayerCharacter*)g_pPlayer;  // src: GUESS (medium) (player reference)
                 *(char*)&g->playerFlags.greetingPlayer &= 0xdf;
-                *(uint32_t*)&g->unk8E4 = 0;
+                *(uint32_t*)&g->openCloseActivateTimer = 0;
             }
         }
         SP h2;  // src: GUESS (low) (smart pointer built from cur)

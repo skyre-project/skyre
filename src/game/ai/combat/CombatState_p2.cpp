@@ -1195,19 +1195,19 @@ void CombatState::TargetChanged() {
                 int hitCount = 0;  // src: GUESS (low)
                 CombatGroup_GetTargetDetectionData(*(void**)self->unk98, targetRef, &hitCount, &self->unk20, flagsPtr, (char*)&self->unk06);
                 self->unk05 = hitCount > 0;
-                self->targetObstructed = (char)stateEntry->unk15 == 0;
+                self->targetObstructed = (char)stateEntry->has360LOS == 0;
                 self->unk08 = 0;
                 self->unk0C = 0;
                 if (*flagsPtr) {
-                    *(char*)&self->unk08 = stateEntry->unk14;
-                    char stateFlag = stateEntry->unk15;  // src: GUESS (low)
+                    *(char*)&self->unk08 = stateEntry->hasLOS;
+                    char stateFlag = stateEntry->has360LOS;  // src: GUESS (low)
                     ((Struct_1408564d0_self_2*)self)->unk09 = stateFlag;
-                    self->unk0C = stateEntry->unk16;
+                    self->unk0C = stateEntry->losValue;
                     if (stateFlag) {
                         self->unk1C = (*(float*)&AITimer_fTimer);
-                        self->unk10 = stateEntry->unk1C.x;
-                        self->unk14 = stateEntry->unk1C.y;
-                        self->unk18 = stateEntry->unk1C.z;
+                        self->unk10 = stateEntry->lastSeenLocation.x;
+                        self->unk14 = stateEntry->lastSeenLocation.y;
+                        self->unk18 = stateEntry->lastSeenLocation.z;
                     }
                     CombatController* actorOwner = (CombatController*)self->unk98;  // src: GUESS (medium)
                     if (actorOwner->inactive) {
@@ -1357,20 +1357,20 @@ char CombatState::UpdateDetection(Actor* target /* src: GUESS (medium) */, Detec
         ((bool (*)(void* p, Actor* a2, void* out, void* p4, void* p5, void* p6))CombatGroup_GetTargetDetectionData)(*(void**)(self->unk98), target, &keyOut, &self->unk20[0], &self->unk07, &self->unk06);
         self->unk05 = (int)keyOut > 0;
         self->unk08 = 0;
-        ret = ((char)record->unk15 == 0);
+        ret = ((char)record->has360LOS == 0);
         self->unk0C = 0;
         self->unk0A = ret;
         if (self->unk07 != 0) {
-            *(char*)&self->unk08 = record->unk14;
-            char flag = record->unk15;  // src: GUESS (low) flag byte from record
+            *(char*)&self->unk08 = record->hasLOS;
+            char flag = record->has360LOS;  // src: GUESS (low) flag byte from record
             ((Struct_140857030_self*)self)->unk09 = flag;
-            ret = (unsigned char)(char)record->unk16;
+            ret = (unsigned char)(char)record->losValue;
             self->unk0C = ret;
             if (flag) {
                 self->unk1C = (*(float*)&AITimer_fTimer);
-                self->unk10 = *(int*)&record->unk1C.x;
-                self->unk14 = *(int*)&record->unk1C.y;
-                ret = *(unsigned int*)&record->unk1C.z;
+                self->unk10 = *(int*)&record->lastSeenLocation.x;
+                self->unk14 = *(int*)&record->lastSeenLocation.y;
+                ret = *(unsigned int*)&record->lastSeenLocation.z;
                 self->unk18 = ret;
             }
             Actor* owner = (Actor*)self->unk98;  // src: GUESS (medium) object whose flag gates the refresh call

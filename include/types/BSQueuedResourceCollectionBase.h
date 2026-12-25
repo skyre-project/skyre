@@ -75,7 +75,7 @@ struct BSQueuedResourceCollectionBase : public QueuedFile, public BSResource__IE
 
 static_assert(sizeof(BSQueuedResourceCollectionBase) == 0x58, "BSQueuedResourceCollectionBase layout");
 static_assert(offsetof(BSQueuedResourceCollectionBase, refCount) == 0x08, "BSQueuedResourceCollectionBase layout");
-static_assert(offsetof(BSQueuedResourceCollectionBase, unk0C) == 0x0C, "BSQueuedResourceCollectionBase layout");
+static_assert(offsetof(BSQueuedResourceCollectionBase, taskState) == 0x0C, "BSQueuedResourceCollectionBase layout");
 static_assert(offsetof(BSQueuedResourceCollectionBase, unk10) == 0x10, "BSQueuedResourceCollectionBase layout");
 static_assert(offsetof(BSQueuedResourceCollectionBase, context) == 0x18, "BSQueuedResourceCollectionBase layout");
 static_assert(offsetof(BSQueuedResourceCollectionBase, parent) == 0x20, "BSQueuedResourceCollectionBase layout");

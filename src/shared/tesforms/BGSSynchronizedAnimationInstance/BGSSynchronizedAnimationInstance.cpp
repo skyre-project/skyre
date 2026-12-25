@@ -349,13 +349,13 @@ unsigned int BGSSynchronizedAnimationInstance::getCharactersAtMarksImpl() {
     unsigned count = this->unk60.size;  // src: GUESS (high) entry count from unk70
     Struct_14054e8c0_entry* entry = 0;  // src: GUESS (medium) current entry pointer
     if (count) {
-        entry = (Struct_14054e8c0_entry*)((this->unk20 >= 0) ? (char*)this->unk28 : ((char*)&this->unk28));
+        entry = (Struct_14054e8c0_entry*)((this->charactersCapacity >= 0) ? (char*)this->charactersData : ((char*)&this->charactersData));
     }
     while (1) {
         unsigned flagBits = acc | 1;  // src: GUESS (low) temporary bit pattern
         char* end = 0;  // src: GUESS (medium) one past the last entry
         if (count) {
-            char* base = (this->unk20 >= 0) ? (char*)this->unk28 : ((char*)&this->unk28);  // src: GUESS (medium) entry array base
+            char* base = (this->charactersCapacity >= 0) ? (char*)this->charactersData : ((char*)&this->charactersData);  // src: GUESS (medium) entry array base
             end = (char*)&((Struct_14054e8c0_base_el*)base)[(unsigned long long)count];
         }
         if ((char*)entry == end || !more) break;
@@ -433,8 +433,8 @@ static_assert(sizeof(CharacterData) == 0x18, "retail layout");
 
 // Two of them have their place within the object itself (BSTSmallArray).
 __forceinline CharacterData* DataOf(BGSSynchronizedAnimationInstance* instance) {
-    const bool isWithin = instance->unk20 < 0;
-    return isWithin ? (CharacterData*)&instance->unk28 : (CharacterData*)instance->unk28;
+    const bool isWithin = instance->charactersCapacity < 0;
+    return isWithin ? (CharacterData*)&instance->charactersData : (CharacterData*)instance->charactersData;
 }
 
 // Moves all of them from the instance to the array. Returns whether one is dead.
@@ -449,7 +449,7 @@ __forceinline bool TakeCharacters(BGSSynchronizedAnimationInstance* instance, Ch
             refs::Release(static_cast<BSHandleRefObject*>(character));
     }
     if (DataOf(instance)) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&instance->unk20);
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&instance->charactersCapacity);
         instance->unk60.size = 0;
     }
     return isAnyDead;
@@ -530,14 +530,14 @@ __forceinline void SimulateAgain(Actor* actor) {
 void BGSSynchronizedAnimationInstance::removeCharacterFromSceneImpl() {
     SKD_FN(14054f110);
     using namespace paired_animation;
-    Characters characters(this->unk1C);
+    Characters characters(this->requiredCharacterCount);
     bool isAnyDead = false;
     {
         const WriteLock lock((char*)&this->characterALock);
         unsigned int& numLeft = this->currentNumCharactersInScene;
         const bool isNoneLeft = numLeft == 0;
         if (!isNoneLeft) --numLeft;
-        if (isNoneLeft || numLeft < this->unk1C) isAnyDead = TakeCharacters(this, characters);
+        if (isNoneLeft || numLeft < this->requiredCharacterCount) isAnyDead = TakeCharacters(this, characters);
     }
     for (unsigned int i = 0; i < characters.size; ++i) {
         TESObjectREFR* const character = characters.data[i];
@@ -556,11 +556,11 @@ BGSSynchronizedAnimationInstance* BGSSynchronizedAnimationInstance::DeletingDtor
         HkBase* base = (HkBase*)this;  // src: GUESS (medium)
         base->vftable = &vtbl_1418ea810;
 
-        unsigned int count = this->unk88;  // src: GUESS (medium)
+        unsigned int count = this->characterHandleCount;  // src: GUESS (medium)
         for (unsigned int i = 0; i < count; ++i) {  // src: GUESS (medium)
-            unsigned* arr = (unsigned*)&this->unk80;  // src: GUESS (medium)
-            if (this->unk78 >= 0) {
-                arr = (unsigned*)this->unk80;
+            unsigned* arr = (unsigned*)&this->characterHandles;  // src: GUESS (medium)
+            if (this->characterHandlesCapacity >= 0) {
+                arr = (unsigned*)this->characterHandles;
             }
             RefGuard guard;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer(&arr[i], &guard.p);
@@ -577,22 +577,22 @@ BGSSynchronizedAnimationInstance* BGSSynchronizedAnimationInstance::DeletingDtor
         }
 
         // Pick the inline or heap-allocated array, then release it if present.
-        void* ptr1 = &this->unk80;  // src: GUESS (medium)
-        if (this->unk78 >= 0) {
-            ptr1 = this->unk80;
+        void* ptr1 = &this->characterHandles;  // src: GUESS (medium)
+        if (this->characterHandlesCapacity >= 0) {
+            ptr1 = this->characterHandles;
         }
         if (ptr1) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&this->unk78);
-            this->unk88 = 0;
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&this->characterHandlesCapacity);
+            this->characterHandleCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&this->unk88);
+        BSTArrayBase_dtor_e0ca0(&this->characterHandleCount);
 
-        void* ptr2 = &this->unk28;  // src: GUESS (medium)
-        if (this->unk20 >= 0) {
-            ptr2 = this->unk28;
+        void* ptr2 = &this->charactersData;  // src: GUESS (medium)
+        if (this->charactersCapacity >= 0) {
+            ptr2 = this->charactersData;
         }
         if (ptr2) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&this->unk20);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&this->charactersCapacity);
             this->unk60.size = 0;
         }
         BSTArrayBase_dtor_e0ca0(&this->unk60.size);

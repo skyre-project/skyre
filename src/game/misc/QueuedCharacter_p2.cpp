@@ -123,14 +123,14 @@ void QueuedCharacter::FinishLoad() {
                 cullFlag = 1;
 
             TESNPC_InitParts(npc, ref, &dbHandle, cullFlag);
-            BipedAnim_QueueBipedParts(dbHandle, (this->unk10 >> 0x10) & 0xff, (unsigned long long)&this->unk2E8, this);
+            BipedAnim_QueueBipedParts(dbHandle, (this->taskKey >> 0x10) & 0xff, (unsigned long long)&this->unk2E8, this);
 
             if (character->currentProcess != nullptr && AIProcess_Test3DUpdateFlags((long long)character->currentProcess, 0x20) == 0)
                 AIProcess_ClearAll3DUpdateFlags((long long)character->currentProcess);
 
             if (((npc->race->data.flags >> 1) & 1) != 0 &&
                 ((TESObjectREFR*)ref)->GetFaceNodeSkinned() == nullptr) {
-                unsigned keyv = (this->unk10 >> 0x10) & 0xff;
+                unsigned keyv = (this->taskKey >> 0x10) & 0xff;
                 char buf70[8];
                 unsigned* pk = TESObjectREFR_GetHandle_f60c0(ref, buf70);
                 unsigned s53 = *tlsTag;

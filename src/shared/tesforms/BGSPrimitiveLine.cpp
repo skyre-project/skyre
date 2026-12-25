@@ -25,9 +25,9 @@ void BGSPrimitiveLine::SetRadii(float* extents /* src: GUESS (medium) */) {
     extents[2] = fabsf(extents[2]);
     _ReadWriteBarrier();
     // Copy the three floats' raw bits into dst at offset 0xC.
-    *(int*)&dst->unk0C = ((int*)extents)[0];
-    *(int*)&dst->unk10 = ((int*)extents)[1];
-    *(int*)&dst->unk14 = ((int*)extents)[2];
+    *(int*)&dst->halfExtentX = ((int*)extents)[0];
+    *(int*)&dst->halfExtentY = ((int*)extents)[1];
+    *(int*)&dst->halfExtentZ = ((int*)extents)[2];
 }
 
 // sub_140213a20  name: BGSPrimitiveLine::`scalar deleting destructor'  // src: LE_MAP (??_GBGSPrimitiveLine@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSPrimitiveLine)

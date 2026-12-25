@@ -56,12 +56,12 @@ extern "C" bool sub_14037fa50(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptD
     BSString dirStr;
     const char* subDir1 = off_1420B4760;
     BSWin32GameDataSystemUtility* base1 = (BSWin32GameDataSystemUtility*)sub_1415999d0();
-    FormatString_27190(&dirStr, "%s%s/", (char*)&base1->unk454, subDir1);
+    FormatString_27190(&dirStr, "%s%s/", (char*)&base1->gamePath, subDir1);
 
     FixedBuf manifestBuf;
     const char* subDir2 = off_1420B4760;
     BSWin32GameDataSystemUtility* base2 = (BSWin32GameDataSystemUtility*)sub_1415999d0();
-    BSString_Format_c9390(manifestBuf.buf, "%s%s/%s.manifest", (char*)&base2->unk454, subDir2, nameBuf);
+    BSString_Format_c9390(manifestBuf.buf, "%s%s/%s.manifest", (char*)&base2->gamePath, subDir2, nameBuf);
 
     FixedBuf ckmBuf;
     const char* def = str_Empty_19;

@@ -49,7 +49,7 @@ struct AudioLoadToCacheTask : public _A0x207ffa87__AudioLoadTask {
 
 static_assert(sizeof(AudioLoadToCacheTask) == 0x40, "AudioLoadToCacheTask layout");
 static_assert(offsetof(AudioLoadToCacheTask, refCount) == 0x08, "AudioLoadToCacheTask layout");
-static_assert(offsetof(AudioLoadToCacheTask, unk0C) == 0x0C, "AudioLoadToCacheTask layout");
+static_assert(offsetof(AudioLoadToCacheTask, taskState) == 0x0C, "AudioLoadToCacheTask layout");
 static_assert(offsetof(AudioLoadToCacheTask, unk10) == 0x10, "AudioLoadToCacheTask layout");
 static_assert(offsetof(AudioLoadToCacheTask, context) == 0x18, "AudioLoadToCacheTask layout");
 static_assert(offsetof(AudioLoadToCacheTask, parent) == 0x20, "AudioLoadToCacheTask layout");

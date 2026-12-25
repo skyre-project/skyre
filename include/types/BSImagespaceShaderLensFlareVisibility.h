@@ -101,7 +101,7 @@ static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, psConstantNames) =
 static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, samplerNames) == 0x168, "BSImagespaceShaderLensFlareVisibility layout");
 static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, uavNames) == 0x180, "BSImagespaceShaderLensFlareVisibility layout");
 static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, computeShader) == 0x198, "BSImagespaceShaderLensFlareVisibility layout");
-static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, unk1A0) == 0x1A0, "BSImagespaceShaderLensFlareVisibility layout");
+static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderLensFlareVisibility layout");
 static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, isComputeShader) == 0x1A1, "BSImagespaceShaderLensFlareVisibility layout");
 static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, unk1A8) == 0x1A8, "BSImagespaceShaderLensFlareVisibility layout");
 static_assert(offsetof(BSImagespaceShaderLensFlareVisibility, unk1B0) == 0x1B0, "BSImagespaceShaderLensFlareVisibility layout");

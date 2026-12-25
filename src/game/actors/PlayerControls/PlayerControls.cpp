@@ -618,7 +618,7 @@ struct Cursor {  // MenuCursor; src: COMMONLIB for the names
 __forceinline bool IsInputIgnored(const PlayerControls* self) {
     if (((const UI*)UI_pInstance)->numPausesGame > 0) return true;
     if (UI_GetMenuOpen_69530(UI_pInstance, (Struct_141169d20*)&g_pInterfaceStrings->faderMenu)) {
-        const unsigned handle = g_pPlayer->unk1F0;
+        const unsigned handle = g_pPlayer->cartHandle;
         const refhandle::TableEntry& entry = ((const refhandle::TableEntry*)BSPointerHandleManager_5_HandleEntries)[handle & refhandle::kIndexMask];
         if (!(entry.state & refhandle::kInUse) || (entry.state & refhandle::kAgeMask) != (handle & refhandle::kAgeMask)) return true;
         if (entry.object->_refCount >> refhandle::kOwnHandleShift != (handle & refhandle::kIndexMask)) return true;
@@ -1278,7 +1278,7 @@ bool PlayerControls::ShouldProcessPlayerInput() {
         return false;
     // sub_141169530 = TESObjectREFR::IsFlag40Set
     if (((bool (*)(void* self, void* p2))UI_GetMenuOpen_69530)(globalState, &g_pInterfaceStrings->faderMenu)) {
-        unsigned playerFlags = g_pPlayer->unk1F0;  // src: GUESS (low)
+        unsigned playerFlags = g_pPlayer->cartHandle;  // src: GUESS (low)
         unsigned slotIndex = playerFlags & 0xfffff;  // src: GUESS (low)
         Struct_1407b0010_entry* entry = (Struct_1407b0010_entry*)(((char*)BSPointerHandleManager_5_HandleEntries) + ((size_t)slotIndex << 4));  // src: GUESS (low)
         if (!(entry->unk00 & 0x4000000))

@@ -89,9 +89,9 @@ __forceinline void Append(List<T*>* list, T* item) {
     if (index != 0xFFFFFFFF) list->items[index] = item;
 }
 
-__forceinline const unsigned short* TouchedTriangles(const Hole* hole) { return (const unsigned short*)hole->undo->unk30.data; }
+__forceinline const unsigned short* TouchedTriangles(const Hole* hole) { return (const unsigned short*)hole->undo->touchedTriangles.data; }
 __forceinline bool IsTouched(const Hole* hole, unsigned short triangle) {
-    const unsigned count = hole->undo->unk30.size;
+    const unsigned count = hole->undo->touchedTriangles.size;
     for (unsigned i = 0; i < count; ++i)
         if (TouchedTriangles(hole)[i] == triangle) return true;
     return false;
@@ -163,7 +163,7 @@ void AddEdge(Hole* hole, unsigned short index, const Triangle* triangle, int sid
 
 extern "C" void sub_14124d020(Struct_14124b080* cutHole /* src: GUESS (medium) */) {
     Hole* const hole = (Hole*)cutHole;
-    for (unsigned i = 0; i < hole->undo->unk30.size; ++i) {
+    for (unsigned i = 0; i < hole->undo->touchedTriangles.size; ++i) {
         const unsigned short index = TouchedTriangles(hole)[i];
         const Triangle* const triangle = (const Triangle*)hole->navmesh->triangles.data + index;
         for (int side = 0; side < 3; ++side) {

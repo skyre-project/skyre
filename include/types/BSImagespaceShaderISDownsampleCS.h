@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderISDownsampleCS, psConstantNames) == 0x1
 static_assert(offsetof(BSImagespaceShaderISDownsampleCS, samplerNames) == 0x168, "BSImagespaceShaderISDownsampleCS layout");
 static_assert(offsetof(BSImagespaceShaderISDownsampleCS, uavNames) == 0x180, "BSImagespaceShaderISDownsampleCS layout");
 static_assert(offsetof(BSImagespaceShaderISDownsampleCS, computeShader) == 0x198, "BSImagespaceShaderISDownsampleCS layout");
-static_assert(offsetof(BSImagespaceShaderISDownsampleCS, unk1A0) == 0x1A0, "BSImagespaceShaderISDownsampleCS layout");
+static_assert(offsetof(BSImagespaceShaderISDownsampleCS, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISDownsampleCS layout");
 static_assert(offsetof(BSImagespaceShaderISDownsampleCS, isComputeShader) == 0x1A1, "BSImagespaceShaderISDownsampleCS layout");

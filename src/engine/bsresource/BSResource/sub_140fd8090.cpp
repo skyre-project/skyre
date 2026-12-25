@@ -19,7 +19,7 @@ extern "C" void BSTaskPool_QueueDeferredJob(void* self /* src: GUESS (low) */, B
 
 extern "C" void sub_140fd8090(BSQueuedResourceCollection* self /* src: GUESS (medium) */) {
     // dword at +0x10 holds a packed value; its byte 2 is passed as the bias
-    unsigned int header = self->unk10;  // src: GUESS (low)
+    unsigned int header = self->taskKey;  // src: GUESS (low)
     // callee is BSTaskPool::QueueDeferredJob (known name, comment only)
     BSTaskPool_QueueDeferredJob(g_BSTSingletonSDMBase_QInstancePtr_pinstanceS, (BSResource__IEntryDB__PostFlushNotify*)((Struct_140fd8090_self*)self)->unk38, (unsigned char)(header >> 16));
 }

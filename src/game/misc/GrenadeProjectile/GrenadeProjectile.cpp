@@ -405,26 +405,26 @@ unsigned long GrenadeProjectile::OnKill_1407ebd40() {
     DWORD threadId = GetCurrentThreadId();  // src: GUESS (high) (current thread id used as owner)
     _mm_lfence();
     long status;  // src: GUESS (medium) (holds lock acquire/owner result)
-    if (this->unk90.owningThread == threadId) {
-        _InterlockedIncrement((volatile long*)&this->unk90.lockCount);  // recursive re-entry: bump count
+    if (this->referenceLock.owningThread == threadId) {
+        _InterlockedIncrement((volatile long*)&this->referenceLock.lockCount);  // recursive re-entry: bump count
     } else {
-        status = _InterlockedCompareExchange((volatile long*)&this->unk90.lockCount, 1, 0);
+        status = _InterlockedCompareExchange((volatile long*)&this->referenceLock.lockCount, 1, 0);
         if (status)
             return status;
-        this->unk90.owningThread = threadId;
+        this->referenceLock.owningThread = threadId;
         _mm_sfence();
     }
     // virtual slot +0x360 (no typed header available for this class yet)
     (*(void (**)(char*, unsigned int, unsigned char))(*(char**)this + 0x360))((char*)this, 0, 1);
     _mm_lfence();
     status = GetCurrentThreadId();
-    if (this->unk90.owningThread == (DWORD)status) {
-        if ((long)(this->unk90.lockCount) == 1) {
-            this->unk90.owningThread = 0;  // release owner before dropping count
+    if (this->referenceLock.owningThread == (DWORD)status) {
+        if ((long)(this->referenceLock.lockCount) == 1) {
+            this->referenceLock.owningThread = 0;  // release owner before dropping count
             _mm_mfence();
-            return _InterlockedCompareExchange((volatile long*)&this->unk90.lockCount, 0, 1);
+            return _InterlockedCompareExchange((volatile long*)&this->referenceLock.lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&this->unk90.lockCount);
+            _InterlockedDecrement((volatile long*)&this->referenceLock.lockCount);
         }
     }
     return status;

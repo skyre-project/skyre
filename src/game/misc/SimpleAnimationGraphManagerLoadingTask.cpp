@@ -16,7 +16,7 @@ void* SimpleAnimationGraphManagerLoadingTask::Destruct() {
         (*(void**)this) = SimpleAnimationGraphManagerLoadingTask_vftable;
         this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = SimpleAnimationGraphManagerLoadingTask_vftable_BSResource_IEntryDB_PostFlushNotify;
         // Initialise the sub-object only when the counter at +0xC is below 4.
-        if ((int)this->unk0C < 4)
+        if ((int)this->taskState < 4)
             this->CancelLoadingTask();
         return (void*)this->Construct_140554780();
     } catch (...) {
@@ -31,7 +31,7 @@ SimpleAnimationGraphManagerLoadingTask* SimpleAnimationGraphManagerLoadingTask::
     (*(void**)this) = SimpleAnimationGraphManagerLoadingTask_vftable;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = SimpleAnimationGraphManagerLoadingTask_vftable_BSResource_IEntryDB_PostFlushNotify;
     // 0xC is inside the undeclared base padding; left as a raw read
-    if ((int)this->unk0C < 4)
+    if ((int)this->taskState < 4)
         this->CancelLoadingTask();
     this->Construct_140554780();
     if (flags & 1)

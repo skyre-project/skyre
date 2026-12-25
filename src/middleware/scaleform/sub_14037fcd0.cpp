@@ -39,7 +39,7 @@ extern "C" char sub_14037fcd0(SCRIPT_PARAMETER* a1, SCRIPT_FUNCTION__ScriptData*
         v15 = 0;
         const char* v9 = g_pszMods;
         BSWin32GameDataSystemUtility* v10 = (BSWin32GameDataSystemUtility*)sub_1415999d0();
-        BSString_Format_c9390(v13, "%s%s/%s.manifest", (const char*)&v10->unk454, v9, v16);
+        BSString_Format_c9390(v13, "%s%s/%s.manifest", (const char*)&v10->gamePath, v9, v16);
         const char* v11 = str_Empty_19;
         if (v14)
             v11 = v14;

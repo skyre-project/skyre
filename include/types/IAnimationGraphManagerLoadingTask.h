@@ -56,9 +56,9 @@ struct IAnimationGraphManagerLoadingTask : public BShkbHkxDB__QueuedHandles {
 
     // flat union member was: const IAnimationGraphManagerLoadingTask_vtbl* vtbl; // classhdr: vtable access
 
-    uint8_t unk98[264];                       // 98  std::uint8_t
-    uint8_t unk1A0[296];                      // 1A0  src: SHAPE (embedded object: only its address is taken)
-    uint32_t unk2C8;                          // 2C8  std::uint32_t
+    uint8_t projectEntries[264];              // 98  std::uint8_t  // src: GUESS (confidence: medium) (two 0x118-byte animation project slots, filled with names in the constructor)
+    uint8_t projectNames[296];                // 1A0  src: SHAPE (embedded object: only its address is taken)  // src: GUESS (confidence: medium) (name strings read at entry stride and queued for animation loading)
+    uint32_t loadState;                       // 2C8  std::uint32_t  // src: GUESS (confidence: high) (atomic state: 0 idle, 1 queued, 2 processing, 3 done, 4 cancelled)
     unsigned char _pad_2CC[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -76,8 +76,8 @@ struct IAnimationGraphManagerLoadingTask : public BShkbHkxDB__QueuedHandles {
 
 static_assert(sizeof(IAnimationGraphManagerLoadingTask) == 0x2D0, "IAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(IAnimationGraphManagerLoadingTask, refCount) == 0x08, "IAnimationGraphManagerLoadingTask layout");
-static_assert(offsetof(IAnimationGraphManagerLoadingTask, unk0C) == 0x0C, "IAnimationGraphManagerLoadingTask layout");
-static_assert(offsetof(IAnimationGraphManagerLoadingTask, unk10) == 0x10, "IAnimationGraphManagerLoadingTask layout");
+static_assert(offsetof(IAnimationGraphManagerLoadingTask, taskState) == 0x0C, "IAnimationGraphManagerLoadingTask layout");
+static_assert(offsetof(IAnimationGraphManagerLoadingTask, taskKey) == 0x10, "IAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(IAnimationGraphManagerLoadingTask, context) == 0x18, "IAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(IAnimationGraphManagerLoadingTask, parent) == 0x20, "IAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(IAnimationGraphManagerLoadingTask, children) == 0x28, "IAnimationGraphManagerLoadingTask layout");
@@ -87,13 +87,13 @@ static_assert(offsetof(IAnimationGraphManagerLoadingTask, state) == 0x40, "IAnim
 static_assert(offsetof(IAnimationGraphManagerLoadingTask, next) == 0x48, "IAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(IAnimationGraphManagerLoadingTask, busyCount) == 0x50, "IAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(IAnimationGraphManagerLoadingTask, unk54) == 0x54, "IAnimationGraphManagerLoadingTask layout");
-static_assert(offsetof(IAnimationGraphManagerLoadingTask, unk58) == 0x58, "IAnimationGraphManagerLoadingTask layout");
-static_assert(offsetof(IAnimationGraphManagerLoadingTask, unk60) == 0x60, "IAnimationGraphManagerLoadingTask layout");
+static_assert(offsetof(IAnimationGraphManagerLoadingTask, entryCapacity) == 0x58, "IAnimationGraphManagerLoadingTask layout");
+static_assert(offsetof(IAnimationGraphManagerLoadingTask, entryData) == 0x60, "IAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(IAnimationGraphManagerLoadingTask, unk70) == 0x70, "IAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(IAnimationGraphManagerLoadingTask, artObject) == 0x78, "IAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(IAnimationGraphManagerLoadingTask, unk80) == 0x80, "IAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(IAnimationGraphManagerLoadingTask, unk88) == 0x88, "IAnimationGraphManagerLoadingTask layout");
 static_assert(offsetof(IAnimationGraphManagerLoadingTask, unk90) == 0x90, "IAnimationGraphManagerLoadingTask layout");
-static_assert(offsetof(IAnimationGraphManagerLoadingTask, unk98) == 0x98, "IAnimationGraphManagerLoadingTask layout");
-static_assert(offsetof(IAnimationGraphManagerLoadingTask, unk1A0) == 0x1A0, "IAnimationGraphManagerLoadingTask layout");
-static_assert(offsetof(IAnimationGraphManagerLoadingTask, unk2C8) == 0x2C8, "IAnimationGraphManagerLoadingTask layout");
+static_assert(offsetof(IAnimationGraphManagerLoadingTask, projectEntries) == 0x98, "IAnimationGraphManagerLoadingTask layout");
+static_assert(offsetof(IAnimationGraphManagerLoadingTask, projectNames) == 0x1A0, "IAnimationGraphManagerLoadingTask layout");
+static_assert(offsetof(IAnimationGraphManagerLoadingTask, loadState) == 0x2C8, "IAnimationGraphManagerLoadingTask layout");

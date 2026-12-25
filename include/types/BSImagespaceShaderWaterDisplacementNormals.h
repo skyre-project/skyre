@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderWaterDisplacementNormals, psConstantNam
 static_assert(offsetof(BSImagespaceShaderWaterDisplacementNormals, samplerNames) == 0x168, "BSImagespaceShaderWaterDisplacementNormals layout");
 static_assert(offsetof(BSImagespaceShaderWaterDisplacementNormals, uavNames) == 0x180, "BSImagespaceShaderWaterDisplacementNormals layout");
 static_assert(offsetof(BSImagespaceShaderWaterDisplacementNormals, computeShader) == 0x198, "BSImagespaceShaderWaterDisplacementNormals layout");
-static_assert(offsetof(BSImagespaceShaderWaterDisplacementNormals, unk1A0) == 0x1A0, "BSImagespaceShaderWaterDisplacementNormals layout");
+static_assert(offsetof(BSImagespaceShaderWaterDisplacementNormals, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderWaterDisplacementNormals layout");
 static_assert(offsetof(BSImagespaceShaderWaterDisplacementNormals, isComputeShader) == 0x1A1, "BSImagespaceShaderWaterDisplacementNormals layout");

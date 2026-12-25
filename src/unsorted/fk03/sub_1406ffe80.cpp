@@ -27,7 +27,7 @@ extern "C" int sub_1406ffe80(const AIProcess* aiProcess, int which /* src: GUESS
     const HighProcessData* p = aiProcess->high;
     if (p) {
         if (which == 0)
-            return (const int16_t)*(const short*)&p->unk3F8;
+            return (const int16_t)*(const short*)&p->replacedItemTypes;
         if (which == 1)
             return (const int16_t)(*(const short*)&((Struct_1406ffe80_p_2*)p)->unk3FA);
     }

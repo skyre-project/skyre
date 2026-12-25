@@ -89,10 +89,10 @@ NiObject* NiVectorExtraData::CreateClone(void* cloning__p /* src: GUESS (medium)
     TagScope scope(0x3E);  // src: GUESS (low)
     Struct_140f19ea0_clone* clone = (Struct_140f19ea0_clone*)new NiVectorExtraData_140f19ea0();  // src: GUESS (medium)
     NiExtraData_CopyMembers((char*)this, (char*)clone, cloning);  // src: GUESS (low)
-    clone->unk18 = this->unk18;
-    clone->unk1C = *(uint32_t*)&this->unk1C;
-    clone->unk20 = this->unk20;
-    clone->unk24 = this->unk24;
+    clone->unk18 = this->vectorX;
+    clone->unk1C = *(uint32_t*)&this->vectorY;
+    clone->unk20 = this->vectorZ;
+    clone->unk24 = this->vectorW;
     return (NiObject*)(clone);  // src: GUESS (low)
 }
 
@@ -105,19 +105,19 @@ void NiVectorExtraData::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     // Each component read goes through the stream's binary-stream read vfunc (+0x10) and adds its byte count to the stream counter (+8).
     NiBinaryStream* ioStream = stream->iStr;  // src: GUESS (medium)
     bytesRequested = 4;
-    int count0 = ((int (*)(void*, void*, int, int*, int))ioStream->_readFn)(ioStream, &this->unk18, 4, &bytesRequested, 1);  // src: GUESS (medium)
+    int count0 = ((int (*)(void*, void*, int, int*, int))ioStream->_readFn)(ioStream, &this->vectorX, 4, &bytesRequested, 1);  // src: GUESS (medium)
     bytesRequested = 4;
     *(int*)&ioStream->_absoluteCurrentPos += count0;
     NiBinaryStream* ioStream1 = stream->iStr;  // src: GUESS (medium)
-    int count1 = ((int (*)(void*, void*, int, int*, int))ioStream1->_readFn)(ioStream1, &this->unk1C, 4, &bytesRequested, 1);  // src: GUESS (medium)
+    int count1 = ((int (*)(void*, void*, int, int*, int))ioStream1->_readFn)(ioStream1, &this->vectorY, 4, &bytesRequested, 1);  // src: GUESS (medium)
     bytesRequested = 4;
     *(int*)&ioStream1->_absoluteCurrentPos += count1;
     NiBinaryStream* ioStream2 = stream->iStr;  // src: GUESS (medium)
-    int count2 = ((int (*)(void*, void*, int, int*, int))ioStream2->_readFn)(ioStream2, &this->unk20, 4, &bytesRequested, 1);  // src: GUESS (medium)
+    int count2 = ((int (*)(void*, void*, int, int*, int))ioStream2->_readFn)(ioStream2, &this->vectorZ, 4, &bytesRequested, 1);  // src: GUESS (medium)
     bytesRequested = 4;
     *(int*)&ioStream2->_absoluteCurrentPos += count2;
     NiBinaryStream* ioStream3 = stream->iStr;  // src: GUESS (medium)
-    int lastCount = ((int (*)(void*, void*, int, int*, int))ioStream3->_readFn)(ioStream3, &this->unk24, 4, &bytesRequested, 1);  // src: GUESS (medium)
+    int lastCount = ((int (*)(void*, void*, int, int*, int))ioStream3->_readFn)(ioStream3, &this->vectorW, 4, &bytesRequested, 1);  // src: GUESS (medium)
     *(int*)&ioStream3->_absoluteCurrentPos += lastCount;
     return;  // src: GUESS (low)
 }
@@ -134,19 +134,19 @@ void NiVectorExtraData::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     outStream = kStream->oStr;
     count = 4;
     // Each field is written through the output stream's vfunc at slot 3; written count is added to outStream+8.
-    written = (((Fn)outStream->_writeFn))(outStream, &this->unk18, 4, &count, 1);
+    written = (((Fn)outStream->_writeFn))(outStream, &this->vectorX, 4, &count, 1);
     count = 4;
     *(int*)&outStream->_absoluteCurrentPos += written;
     outStream = kStream->oStr;
-    written = (((Fn)outStream->_writeFn))(outStream, &this->unk1C, 4, &count, 1);
+    written = (((Fn)outStream->_writeFn))(outStream, &this->vectorY, 4, &count, 1);
     count = 4;
     *(int*)&outStream->_absoluteCurrentPos += written;
     outStream = kStream->oStr;
-    written = (((Fn)outStream->_writeFn))(outStream, &this->unk20, 4, &count, 1);
+    written = (((Fn)outStream->_writeFn))(outStream, &this->vectorZ, 4, &count, 1);
     count = 4;
     *(int*)&outStream->_absoluteCurrentPos += written;
     outStream = kStream->oStr;
-    written = (((Fn)outStream->_writeFn))(outStream, &this->unk24, 4, &count, 1);
+    written = (((Fn)outStream->_writeFn))(outStream, &this->vectorW, 4, &count, 1);
     *(int*)&outStream->_absoluteCurrentPos += written;
     return;  // src: GUESS (low)
 }
@@ -158,10 +158,10 @@ NiVectorExtraData* NiVectorExtraData::Construct_140f1a2d0(unsigned int* pfVector
     // base ctor runs first, then the vptr is overwritten with this class's vtable
     this->Construct_140ef9a70();
     *(void**)this = NiVectorExtraData_vftable;
-    this->unk18 = pfVector4[0];
-    *(uint32_t*)&this->unk1C = pfVector4[1];
-    this->unk20 = pfVector4[2];
-    this->unk24 = pfVector4[3];
+    this->vectorX = pfVector4[0];
+    *(uint32_t*)&this->vectorY = pfVector4[1];
+    this->vectorZ = pfVector4[2];
+    this->vectorW = pfVector4[3];
     return this;
 }
 
@@ -175,10 +175,10 @@ NiVectorExtraData* NiVectorExtraData::Construct_140f1a320(void* v__p) {
     unsigned x = v->x;  // src: GUESS (high) copied vec3 component
     float y = v->y;  // src: GUESS (high) copied vec3 component
     float z = v->z;  // src: GUESS (high) copied vec3 component
-    this->unk18 = x;
-    this->unk1C = y;  // unk1C is typed as uint32, so the float store stays a raw write
-    *(float*)&this->unk20 = z;  // unk20 is typed as uint32, so the float store stays a raw write
-    this->unk24 = 0;
+    this->vectorX = x;
+    this->vectorY = y;  // unk1C is typed as uint32, so the float store stays a raw write
+    *(float*)&this->vectorZ = z;  // unk20 is typed as uint32, so the float store stays a raw write
+    this->vectorW = 0;
     return this;
 }
 
@@ -209,11 +209,11 @@ unsigned int NiVectorExtraData::CopyMembers_140f19f90(NiVectorExtraData* pDest /
     SKD_FN(140f19f90);
     // Base-class copy runs first; the derived fields are copied after it.
     ((void (*)(NiExtraData* src, NiExtraData* dst, NiCloningProcess*))NiExtraData_CopyMembers)(this, pDest, kCloning);
-    pDest->unk18 = this->unk18;
-    pDest->unk1C = this->unk1C;
-    pDest->unk20 = this->unk20;
-    unsigned int r = this->unk24;  // src: GUESS (low)
-    pDest->unk24 = r;
+    pDest->vectorX = this->vectorX;
+    pDest->vectorY = this->vectorY;
+    pDest->vectorZ = this->vectorZ;
+    unsigned int r = this->vectorW;  // src: GUESS (low)
+    pDest->vectorW = r;
     return r;
 }
 
@@ -241,8 +241,8 @@ NiVectorExtraData* NiVectorExtraData::Create_140f1a210() {
         obj->Construct_140ef9a70();
         *(void**)obj = NiVectorExtraData_vftable;
         // defaults for the two 8-byte fields past the header
-        *(unsigned long long*)&obj->unk20 = 0;
-        *(unsigned long long*)&obj->unk18 = 0;
+        *(unsigned long long*)&obj->vectorZ = 0;
+        *(unsigned long long*)&obj->vectorX = 0;
     }
     return obj;
 }

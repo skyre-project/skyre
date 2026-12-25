@@ -13,18 +13,18 @@ bool BShkbHkxDB__ProjectDBData::BeginInit(unsigned long long* arInitData /* name
     if (claimed) {
         arInitData[0] = (unsigned long long)(&this->unk28);
         arInitData[7] = (unsigned long long)(&this->unk100);
-        arInitData[1] = (unsigned long long)(&this->unk40);
-        arInitData[8] = (unsigned long long)(&this->unk130);
-        arInitData[2] = (unsigned long long)(&this->unk58[0]);
+        arInitData[1] = (unsigned long long)(&this->animationSlots);
+        arInitData[8] = (unsigned long long)(&this->animationUseCounts);
+        arInitData[2] = (unsigned long long)(&this->annotatedSlotFlags[0]);
         arInitData[9] = (unsigned long long)(&this->identifier);
         arInitData[3] = (unsigned long long)(&this->unk70);
         arInitData[10] = (unsigned long long)(&this->animationBindingSet);
-        arInitData[4] = (unsigned long long)(&this->unkA0);
+        arInitData[4] = (unsigned long long)(&this->boneNameMap);
         arInitData[11] = (unsigned long long)(&this->characterPropertyIdMap);
-        arInitData[5] = (unsigned long long)(&this->unkD0);
-        arInitData[12] = (unsigned long long)(&this->unk170);
-        arInitData[6] = (unsigned long long)(&this->unkE8);
-        arInitData[13] = (unsigned long long)(&this->unk178);
+        arInitData[5] = (unsigned long long)(&this->eventNames);
+        arInitData[12] = (unsigned long long)(&this->unconstrainedCharacterSetup);
+        arInitData[6] = (unsigned long long)(&this->stateNames);
+        arInitData[13] = (unsigned long long)(&this->constrainedCharacterSetup);
         return claimed;  // src: GUESS (low)
     }
     unsigned spinCount = 0;  // src: GUESS (medium) bounded wait counter

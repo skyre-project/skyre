@@ -571,14 +571,14 @@ unsigned char AIProcess::CalculateFurnitureEntryPointandAnimation(long long* tar
                     if (lVar4t != (long long)lVar5t->furnitureIdle) {
                         unsigned long* pDVar12 = (unsigned long*)&lVar5t->lock;
                         BSRecursiveLock_Lock(pDVar12, 0);
-                        Struct_140725400_lv1* lv1 = (Struct_140725400_lv1*)*(long long*)&this->middleHigh->unk1B8.data;
+                        Struct_140725400_lv1* lv1 = (Struct_140725400_lv1*)*(long long*)&this->middleHigh->animationSets.data;
                         if (lv1->unk98 == 0) {
                             if (lv1->unk80 != 0) AnimationFileManagerSingleton_CancelRequest(g_pAnimationFileManagerSingleton, 0);
                         } else {
                             ReturnObjectArrayToPool((unsigned long long)&lv1->unk88[0], 1);
                         }
-                        ((Struct_140725400_x1b8*)(*(long long*)&this->middleHigh->unk1B8.data))->unk80 = 0;
-                        lv1 = (Struct_140725400_lv1*)*(long long*)&this->middleHigh->unk1B8.data;
+                        ((Struct_140725400_x1b8*)(*(long long*)&this->middleHigh->animationSets.data))->unk80 = 0;
+                        lv1 = (Struct_140725400_lv1*)*(long long*)&this->middleHigh->animationSets.data;
                         long long uVar6 = sub_1407da2b0(lVar4t + 0x50, targetRef, 4, (char)((targetRef == (long long*)TESObjectREFR_pPlayerRefr) + 1), (void*)sub_14072bae0, this, (long long)this->middleHigh + 0x1e8, 1);
                         lv1->unk80 = uVar6;
                         if (pDVar12 != 0 && *pDVar12 == GetCurrentThreadId()) {

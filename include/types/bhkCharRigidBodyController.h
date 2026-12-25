@@ -122,7 +122,7 @@ static_assert(offsetof(bhkCharRigidBodyController, up) == 0x100, "bhkCharRigidBo
 static_assert(offsetof(bhkCharRigidBodyController, supportNorm) == 0x110, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, collisionBound) == 0x120, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, bumperCollisionBound) == 0x150, "bhkCharRigidBodyController layout");
-static_assert(offsetof(bhkCharRigidBodyController, unk180) == 0x180, "bhkCharRigidBodyController layout");
+static_assert(offsetof(bhkCharRigidBodyController, linearVelocity) == 0x180, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, unk188) == 0x188, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, orientationCtrl) == 0x190, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, pad198) == 0x198, "bhkCharRigidBodyController layout");
@@ -151,7 +151,7 @@ static_assert(offsetof(bhkCharRigidBodyController, speedPct) == 0x264, "bhkCharR
 static_assert(offsetof(bhkCharRigidBodyController, pushCount) == 0x268, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, shapeType) == 0x26C, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, unk270) == 0x270, "bhkCharRigidBodyController layout");
-static_assert(offsetof(bhkCharRigidBodyController, unk278) == 0x278, "bhkCharRigidBodyController layout");
+static_assert(offsetof(bhkCharRigidBodyController, currentShapeIndex) == 0x278, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, sizedShapeType) == 0x27C, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, shapes) == 0x280, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, radius) == 0x290, "bhkCharRigidBodyController layout");
@@ -170,11 +170,11 @@ static_assert(offsetof(bhkCharRigidBodyController, damageImpacts) == 0x2D0, "bhk
 static_assert(offsetof(bhkCharRigidBodyController, maxSlope) == 0x300, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, surfaceMaterial) == 0x304, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, supportLayer) == 0x308, "bhkCharRigidBodyController layout");
-static_assert(offsetof(bhkCharRigidBodyController, unk30C) == 0x30C, "bhkCharRigidBodyController layout");
+static_assert(offsetof(bhkCharRigidBodyController, supportHeightOffset) == 0x30C, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, unk310) == 0x310, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, numCollisions) == 0x314, "bhkCharRigidBodyController layout");
-static_assert(offsetof(bhkCharRigidBodyController, unk318) == 0x318, "bhkCharRigidBodyController layout");
-static_assert(offsetof(bhkCharRigidBodyController, unk31D) == 0x31D, "bhkCharRigidBodyController layout");
+static_assert(offsetof(bhkCharRigidBodyController, stickyCollisionGroup) == 0x318, "bhkCharRigidBodyController layout");
+static_assert(offsetof(bhkCharRigidBodyController, stopsOnTargetContact) == 0x31D, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, fakeSupport) == 0x31E, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, unk31F) == 0x31F, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, useBumper) == 0x320, "bhkCharRigidBodyController layout");

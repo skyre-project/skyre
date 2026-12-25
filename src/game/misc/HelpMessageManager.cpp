@@ -182,9 +182,9 @@ static_assert(sizeof(Struct_140931f70_slot) == 0x20, "Struct_140931f70_slot layo
 // Tears down two owned arrays in-place, resets counts, then tail-calls sub_140645140 with the global.
 void HelpMessageManager::sub_140931d60() {
     SKD_FN(140931d60);
-    Struct_140931d60_entry* entries = (Struct_140931d60_entry*)(*(void**)&this->unk10);  // src: GUESS (medium) (array of 0x20-byte records)
+    Struct_140931d60_entry* entries = (Struct_140931d60_entry*)(*(void**)&this->messages);  // src: GUESS (medium) (array of 0x20-byte records)
     if (entries) {
-        unsigned int entryCount = this->unk10.size;  // src: GUESS (medium) (count of entries)
+        unsigned int entryCount = this->messages.size;  // src: GUESS (medium) (count of entries)
         if (entryCount) {
             u64 remaining = entryCount;  // src: GUESS (medium) (loop counter)
             do {
@@ -194,12 +194,12 @@ void HelpMessageManager::sub_140931d60() {
                 --remaining;
             } while (remaining);
         }
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk10);
-        this->unk10.size = 0;
+        BSTArrayHeapAllocator_Deallocate((void**)&this->messages);
+        this->messages.size = 0;
     }
-    Struct_140931d60_item* items = (Struct_140931d60_item*)this->unk28.data;  // src: GUESS (medium) (array of 8-byte handles)
+    Struct_140931d60_item* items = (Struct_140931d60_item*)this->completedEvents.data;  // src: GUESS (medium) (array of 8-byte handles)
     if (items) {
-        unsigned int itemCount = this->unk28.size;  // src: GUESS (medium) (count of items)
+        unsigned int itemCount = this->completedEvents.size;  // src: GUESS (medium) (count of items)
         if (itemCount) {
             u64 remainingItems = itemCount;  // src: GUESS (medium) (loop counter)
             do {
@@ -208,10 +208,10 @@ void HelpMessageManager::sub_140931d60() {
                 --remainingItems;
             } while (remainingItems);
         }
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk28);
-        this->unk28.size = 0;
+        BSTArrayHeapAllocator_Deallocate((void**)&this->completedEvents);
+        this->completedEvents.size = 0;
     }
-    this->unk40 = 0xFFFFFFFFu;
+    this->currentMessageIndex = 0xFFFFFFFFu;
     Opaque_140931d60_sched* sched = (Opaque_140931d60_sched*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low) (returned object passed to sub_140935ee0)
     UIMessageQueue_CreateAndAddHUDMessage(sched);
     BSTEventSource_UnregisterSink_45140(g_Main_ctor_ptr, this);
@@ -225,7 +225,7 @@ BSEventNotifyControl HelpMessageManager::ProcessEvent(void** objRef /* src: GUES
         return BSEventNotifyControl::kContinue;
     void* obj = *objRef;  // src: GUESS (medium)
     u64* key = (u64*)((InputEvent*)obj)->QUserEvent();  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
-    unsigned int count = this->unk10.size;  // src: GUESS (medium)
+    unsigned int count = this->messages.size;  // src: GUESS (medium)
     unsigned int i = 0;  // src: GUESS (medium)
     unsigned int match = 0xFFFFFFFFu;  // src: GUESS (medium)
     while (i < count) {
@@ -233,25 +233,25 @@ BSEventNotifyControl HelpMessageManager::ProcessEvent(void** objRef /* src: GUES
             break;
         match = i;
         unsigned long long idx = i++;  // src: GUESS (medium)
-        if (((Struct_HelpMessageManager_unk10_el*)(*(void**)&this->unk10))[idx].unk00 != *key)
+        if (((Struct_HelpMessageManager_unk10_el*)(*(void**)&this->messages))[idx].unk00 != *key)
             match = 0xFFFFFFFFu;
     }
     if (match >= count)
         return BSEventNotifyControl::kContinue;
-    Struct_140931e80_cur* entry = (Struct_140931e80_cur*)&((Struct_HelpMessageManager_unk10_el*)(*(void**)&this->unk10))[match];  // src: GUESS (medium)
-    if (match != this->unk40) {
-        BSTArray_AppendPointer_2e490(&this->unk28, entry);
+    Struct_140931e80_cur* entry = (Struct_140931e80_cur*)&((Struct_HelpMessageManager_unk10_el*)(*(void**)&this->messages))[match];  // src: GUESS (medium)
+    if (match != this->currentMessageIndex) {
+        BSTArray_AppendPointer_2e490(&this->completedEvents, entry);
         return BSEventNotifyControl::kContinue;
     }
     entry->unk18 = 0;
-    if (this->unk40 >= this->unk10.size)
+    if (this->currentMessageIndex >= this->messages.size)
         return BSEventNotifyControl::kContinue;
     void* handle = InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
     UIMessageQueue_CreateAndAddHUDMessage(handle);
-    Struct_140931e80_cur* cur = (Struct_140931e80_cur*)&((Struct_HelpMessageManager_unk10_el*)(*(void**)&this->unk10))[this->unk40];  // src: GUESS (medium)
+    Struct_140931e80_cur* cur = (Struct_140931e80_cur*)&((Struct_HelpMessageManager_unk10_el*)(*(void**)&this->messages))[this->currentMessageIndex];  // src: GUESS (medium)
     if (cur->unk18 == 0)
-        BSTArray_AppendPointer_2e490(&this->unk28, cur);
-    this->unk40 = 0xFFFFFFFFu;
+        BSTArray_AppendPointer_2e490(&this->completedEvents, cur);
+    this->currentMessageIndex = 0xFFFFFFFFu;
     return BSEventNotifyControl::kContinue;
 }
 
@@ -272,7 +272,7 @@ HelpMessageManager* HelpMessageManager::DeletingDtor(char deleteFlags /* src: GU
 // Reconstructs sub_1409311c0: searches two arrays for a matching key, registering and appending a new entry if not found.
 void HelpMessageManager::AddHelpMessage(void* const* key1 /* src: GUESS (medium) */, void* const* key2 /* src: GUESS (medium) */, float scale /* src: GUESS (low) */, float weight /* src: GUESS (low) */, int prio /* src: GUESS (low) */) {
     SKD_FN(1409311c0);
-    Struct_1409311c0_list* list = (Struct_1409311c0_list*)&this->unk10;  // src: GUESS (medium)
+    Struct_1409311c0_list* list = (Struct_1409311c0_list*)&this->messages;  // src: GUESS (medium)
     int slotPrio = -1;  // src: GUESS (medium)
 
     unsigned int matchIdx1 = 0xFFFFFFFF;  // src: GUESS (medium)
@@ -291,13 +291,13 @@ void HelpMessageManager::AddHelpMessage(void* const* key1 /* src: GUESS (medium)
     }
 
     unsigned int matchIdx2 = 0xFFFFFFFF;  // src: GUESS (medium)
-    unsigned int count2 = this->unk28.size;  // src: GUESS (medium)
+    unsigned int count2 = this->completedEvents.size;  // src: GUESS (medium)
     unsigned int loop2 = 0;  // src: GUESS (medium)
     if (count2) {
         do {
             if (matchIdx2 != 0xFFFFFFFF) break;
             matchIdx2 = loop2;
-            if (((void**)this->unk28.data)[loop2] != *key1)
+            if (((void**)this->completedEvents.data)[loop2] != *key1)
                 matchIdx2 = 0xFFFFFFFF;
             ++loop2;
         } while (loop2 < count2);
@@ -305,7 +305,7 @@ void HelpMessageManager::AddHelpMessage(void* const* key1 /* src: GUESS (medium)
             return;
     }
 
-    if (this->unk10.size == 0) {
+    if (this->messages.size == 0) {
         BSTEventSource_RegisterSink_44f40(g_Main_ctor_ptr, this);
     }
 
@@ -328,11 +328,11 @@ void HelpMessageManager::AddHelpMessage(void* const* key1 /* src: GUESS (medium)
 // sub_140931e30  name: HelpMessageManager::EndCurrentShowing  // src: FO4_PDB (?EndCurrentShowing@HelpMessageManager@@IEAAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.0, 2.2 above the next one)
 void HelpMessageManager::EndCurrentShowing() {
     SKD_FN(140931e30);
-    uint32_t index = this->unk40;  // src: GUESS (low)
-    uint32_t count = this->unk10.size;  // src: GUESS (low)
+    uint32_t index = this->currentMessageIndex;  // src: GUESS (low)
+    uint32_t count = this->messages.size;  // src: GUESS (low)
     if (index < count) {
-        ((HUDData * (*)(const void* p)) UIMessageQueue_CreateAndAddHUDMessage)((char*)(*(void**)&this->unk10) + 8 + (size_t)index * 0x20);
-        count = this->unk10.size;
+        ((HUDData * (*)(const void* p)) UIMessageQueue_CreateAndAddHUDMessage)((char*)(*(void**)&this->messages) + 8 + (size_t)index * 0x20);
+        count = this->messages.size;
     }
     if (count)
         BSTEventSource_RegisterSink_44f40(g_Main_ctor_ptr, this);
@@ -386,18 +386,18 @@ void HelpMessageManager::Serialize(BGSSaveGameBuffer* buf, void* extra3__p, void
 // sub_140931f70: bounds-checked slot release (dec refcount at +0x18, clear +0x1C), then re-arm current index at +0x40.
 void HelpMessageManager::ReleaseSlot(unsigned int index /* src: GUESS (medium) */) {
     SKD_FN(140931f70);
-    if (index < this->unk10.size) {
-        Struct_140931f70_slot* slot = (Struct_140931f70_slot*)((char*)this->unk10.data + ((unsigned long long)index << 5));  // src: GUESS (medium)
+    if (index < this->messages.size) {
+        Struct_140931f70_slot* slot = (Struct_140931f70_slot*)((char*)this->messages.data + ((unsigned long long)index << 5));  // src: GUESS (medium)
         ((HUDData * (*)(const void* p)) UIMessageQueue_CreateAndAddHUDMessage)(&slot->unk08);
         --slot->unk18;
         slot->unk1C = 0;
         // Re-arm the current index; only touch its slot if it is still in range.
-        unsigned int currentIndex = this->unk40;  // src: GUESS (medium)
-        if (currentIndex < this->unk10.size) {
-            Struct_140931f70_currentSlot* currentSlot = (Struct_140931f70_currentSlot*)((char*)this->unk10.data + ((unsigned long long)currentIndex << 5));  // src: GUESS (medium)
+        unsigned int currentIndex = this->currentMessageIndex;  // src: GUESS (medium)
+        if (currentIndex < this->messages.size) {
+            Struct_140931f70_currentSlot* currentSlot = (Struct_140931f70_currentSlot*)((char*)this->messages.data + ((unsigned long long)currentIndex << 5));  // src: GUESS (medium)
             if (!currentSlot->unk18)
-                ((unsigned int (*)(void* p, void* q))BSTArray_AppendPointer_2e490)(&this->unk28, currentSlot);
+                ((unsigned int (*)(void* p, void* q))BSTArray_AppendPointer_2e490)(&this->completedEvents, currentSlot);
         }
-        this->unk40 = index;
+        this->currentMessageIndex = index;
     }
 }

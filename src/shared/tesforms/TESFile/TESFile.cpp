@@ -314,7 +314,7 @@ struct NewFile {  // a BSFile
 const unsigned kNotFound = 2, kNoAccess = 9;
 
 __forceinline bool IsKeptInMemory(const TESFile* self) { return bLoadEsmInMemory_Archive && IsPreloadedMaster(self->fileName); }
-__forceinline void*& Data(TESFile* self) { return *(void**)&self->unk018; }  // the whole file
+__forceinline void*& Data(TESFile* self) { return *(void**)&self->memoryBuffer; }  // the whole file
 __forceinline void FreeData(TESFile* self) {
     MemoryManager_Free_0bac0(Data(self));
     Data(self) = nullptr;
@@ -390,19 +390,19 @@ __forceinline void Close(TESFile* self) {
     self->file = nullptr;
 }
 __forceinline bool ReadWholeFile(TESFile* self) {
-    if (Data(self) && self->bufferAllocSize != self->unk20) FreeData(self);
+    if (Data(self) && self->bufferAllocSize != self->memoryBufferSize) FreeData(self);
     if (!Data(self)) Data(self) = MemoryManager_Allocate_0ba30(self->bufferAllocSize);
     const unsigned size = self->bufferAllocSize;
     if (self->file->ReadF(Data(self), size) != size) {
-        self->unk20 = 0;
-        self->unk24 = 0;
+        self->memoryBufferSize = 0;
+        self->memoryReadOffset = 0;
         Close(self);
         FreeData(self);
         return false;
     }
-    self->unk20 = size;
-    self->unk24 = 0;  // the place where it is read
-    self->unk029 = true;  // it is in memory
+    self->memoryBufferSize = size;
+    self->memoryReadOffset = 0;  // the place where it is read
+    self->isInMemory = true;  // it is in memory
     self->filesize = size;
     Close(self);
     return true;
@@ -796,10 +796,10 @@ bool TESFile::SeekNextForm(bool skipIgnored, bool noSubrec) {
                 return false;
             }
             int seekResult;  // src: GUESS (medium)
-            if (bLoadEsmInMemory_Archive && this->unk029) {
-                if (this->unk24 != nextOffset) {
+            if (bLoadEsmInMemory_Archive && this->isInMemory) {
+                if (this->memoryReadOffset != nextOffset) {
                     TESFile_SeekRaw(this, nextOffset, kInt32_0);
-                    nextOffset = this->unk24;
+                    nextOffset = this->memoryReadOffset;
                     this->fileOffset = nextOffset;
                 }
                 seekResult = nextOffset;
@@ -859,8 +859,8 @@ unsigned int TESFile::GetTESForm() {
 char TESFile::Seek(unsigned off /* src: GUESS (high) */) {
     SKD_FN(1401cd860);
     bool needOpen;  // src: GUESS (medium) (true when the stream handle must be reopened)
-    if (bLoadEsmInMemory_Archive && this->unk029)
-        needOpen = this->unk018 == 0;
+    if (bLoadEsmInMemory_Archive && this->isInMemory)
+        needOpen = this->memoryBuffer == 0;
     else
         needOpen = this->file == nullptr;
     if (needOpen)
@@ -881,9 +881,9 @@ char TESFile::Seek(unsigned off /* src: GUESS (high) */) {
     TESFile_SeekRaw(this, (int)off, (unsigned)kInt32_0);
 
     unsigned end;  // src: GUESS (medium) (stream end offset, 0xFFFFFFFF means invalid)
-    if (bLoadEsmInMemory_Archive && this->unk029) {
-        if (this->unk018)
-            end = this->unk24;
+    if (bLoadEsmInMemory_Archive && this->isInMemory) {
+        if (this->memoryBuffer)
+            end = this->memoryReadOffset;
         else
             end = 0;
     } else {
@@ -938,11 +938,11 @@ TESFile* TESFile::GetThreadSafeFile(unsigned int token /* src: GUESS (low) */) {
     SKD_FN(1401ce7e0);
     TESFile* tail = this;  // src: GUESS (medium)
     TESFile* cur;  // src: GUESS (medium)
-    if (!bLoadEsmInMemory_Archive || !this->unk029) {
+    if (!bLoadEsmInMemory_Archive || !this->isInMemory) {
         if (this->file) goto LABEL_7;
         goto LABEL_6;
     }
-    if (!this->unk018) {
+    if (!this->memoryBuffer) {
     LABEL_6:
         // Lazy-open the file's path/name when it has not been set up yet
         ((bool (*)(char* self, const char* dir, const char* name, unsigned mode, bool forceWrite))TESFile_OpenTES_ca490)((char*)this, this->path, this->fileName, 0, false);
@@ -1204,8 +1204,8 @@ bool TESFile::OpenTES_1401ca490(const char* folder /* src: GUESS (high) */, cons
     if (folder != self->path) strcpy_s(self->path, folder);
     if (name != self->fileName) strcpy_s(self->fileName, name);
 
-    if (bLoadEsmInMemory_Archive && self->unk029) {
-        if (Data(self) && !self->unk028 && mode == kRead) TESFile_ReadFirstHeader(self);
+    if (bLoadEsmInMemory_Archive && self->isInMemory) {
+        if (Data(self) && !self->ownsMemoryBuffer && mode == kRead) TESFile_ReadFirstHeader(self);
         TESFile_TESRewind(self, true);
         return true;
     }
@@ -1227,7 +1227,7 @@ bool TESFile::OpenTES_1401ca490(const char* folder /* src: GUESS (high) */, cons
     self->version = kOldVersion;  // once more, as an old file
     if (Data(self)) {
         FreeData(self);
-        self->unk029 = false;
+        self->isInMemory = false;
     }
     return sub_1401ca490(((TESFileHandle*)this), folder, name, mode, false);
 }

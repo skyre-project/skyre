@@ -60,15 +60,15 @@ extern "C" void sub_14054f7d0(Struct_14054f7d0_self* self, long long* out, unsig
     o->unk08 = 0x1FFFF;
     *(void**)o = vtbl_1418ea810;
     BSReadWriteLock_ctor(&o->characterALock);
-    o->unk1C = a3;
-    o->unk20 = 0x80000000;
+    o->requiredCharacterCount = a3;
+    o->charactersCapacity = 0x80000000;
     BSTArrayBase_ctor(&o->unk60.size);
     {
-        Functor f(vtbl_1418eaa78, (char*)&o->unk20);
+        Functor f(vtbl_1418eaa78, (char*)&o->charactersCapacity);
         BSTArrayBase_InitialReserve(&o->unk60.size, &f, a3, 0x18);
     }
-    o->unk78 = 0x80000000;
-    BSTArrayBase_ctor(&o->unk88);
+    o->characterHandlesCapacity = 0x80000000;
+    BSTArrayBase_ctor(&o->characterHandleCount);
     *(long long*)&o->currentNumCharactersInScene = 0;
     o->unk98 = 0;
     hkReferencedObject_AddReference(o);

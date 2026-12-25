@@ -216,13 +216,13 @@ __forceinline NiRefObject* MakeSpeedController(float range) {
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     *(const void**)controller = vtbl_14195a878;
     controller->refHandle = CurrentController()->target;
-    controller->unk14 = range;
-    controller->unk18 = range + fCombatFlankingStalkRange;  // slow from here on
-    controller->unk1C = FLT_MAX;
-    controller->unk20 = 3;
-    controller->unk24 = 0.0f;
-    controller->unk28 = 0.0f;
-    controller->unk2C = 0;
+    controller->slowdownRange = range;
+    controller->fullSpeedDistance = range + fCombatFlankingStalkRange;  // slow from here on
+    controller->distanceToGoal = FLT_MAX;
+    controller->maxSpeedType = 3;
+    controller->updateTimerStart = 0.0f;
+    controller->updateTimerDelay = 0.0f;
+    controller->isSlowingDown = 0;
     return (NiRefObject*)controller;
 }
 

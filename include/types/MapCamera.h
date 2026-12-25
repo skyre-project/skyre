@@ -35,16 +35,16 @@ struct MapCamera : public TESCamera {
     // flat union member was: const MapCamera_vtbl* vtbl;                   // classhdr: vtable access
 
     clib::BV_MapCamera_unk38 unk38;           // 38  BSTPoint2<float> (view: our accesses)
-    unsigned char unk40[0xC];                         // 40  BSTPoint3<float>
+    unsigned char mapPosition[0xC];                   // 40  BSTPoint3<float>  // src: GUESS (confidence: high) (copied from the map position argument of SetMapCameraRoot)
     uint32_t unk4C;                           // 4C  std::uint32_t
     TESWorldSpace* worldSpace;                // 50
     IMapCameraCallbacks* mapCameraCallbacks;  // 58  // src: GUESS (confidence: medium) +0x58 (old: unk58)
-    uint32_t unk60;                           // 60  std::uint32_t
+    uint32_t activeWorldStateIndex;           // 60  std::uint32_t  // src: GUESS (confidence: high) (selects which of the two world states is used)
     uint32_t unk64;                           // 64  std::uint32_t
-    void* unk68[2];                           // 68  BSTSmartPointer<MapCameraStates::World> [2]
-    void* unk78;                              // 78
-    void* unk80;                              // 80
-    uint8_t unk88;                            // 88  std::uint8_t
+    void* worldStates[2];                     // 68  BSTSmartPointer<MapCameraStates::World> [2]  // src: GUESS (confidence: high) (the two World camera states made in Init)
+    void* exitState;                          // 78  // src: GUESS (confidence: high) (holds the ExitState made in Init)
+    void* transitionState;                    // 80  // src: GUESS (confidence: high) (holds the MapTransitionState made in Init, set as state to move the view)
+    uint8_t wasPlayerHidden;                  // 88  std::uint8_t  // src: GUESS (confidence: medium) (hidden bit of the player 3D saved before hiding, restored when shown)
     uint8_t pad89;                            // 89  std::uint8_t
     uint16_t pad8A;                           // 8A  std::uint16_t
     uint32_t pad8C;                           // 8C  std::uint32_t
@@ -72,16 +72,16 @@ static_assert(offsetof(MapCamera, pad31) == 0x31, "MapCamera layout");
 static_assert(offsetof(MapCamera, pad32) == 0x32, "MapCamera layout");
 static_assert(offsetof(MapCamera, pad34) == 0x34, "MapCamera layout");
 static_assert(offsetof(MapCamera, unk38) == 0x38, "MapCamera layout");
-static_assert(offsetof(MapCamera, unk40) == 0x40, "MapCamera layout");
+static_assert(offsetof(MapCamera, mapPosition) == 0x40, "MapCamera layout");
 static_assert(offsetof(MapCamera, unk4C) == 0x4C, "MapCamera layout");
 static_assert(offsetof(MapCamera, worldSpace) == 0x50, "MapCamera layout");
 static_assert(offsetof(MapCamera, mapCameraCallbacks) == 0x58, "MapCamera layout");
-static_assert(offsetof(MapCamera, unk60) == 0x60, "MapCamera layout");
+static_assert(offsetof(MapCamera, activeWorldStateIndex) == 0x60, "MapCamera layout");
 static_assert(offsetof(MapCamera, unk64) == 0x64, "MapCamera layout");
-static_assert(offsetof(MapCamera, unk68) == 0x68, "MapCamera layout");
-static_assert(offsetof(MapCamera, unk78) == 0x78, "MapCamera layout");
-static_assert(offsetof(MapCamera, unk80) == 0x80, "MapCamera layout");
-static_assert(offsetof(MapCamera, unk88) == 0x88, "MapCamera layout");
+static_assert(offsetof(MapCamera, worldStates) == 0x68, "MapCamera layout");
+static_assert(offsetof(MapCamera, exitState) == 0x78, "MapCamera layout");
+static_assert(offsetof(MapCamera, transitionState) == 0x80, "MapCamera layout");
+static_assert(offsetof(MapCamera, wasPlayerHidden) == 0x88, "MapCamera layout");
 static_assert(offsetof(MapCamera, pad89) == 0x89, "MapCamera layout");
 static_assert(offsetof(MapCamera, pad8A) == 0x8A, "MapCamera layout");
 static_assert(offsetof(MapCamera, pad8C) == 0x8C, "MapCamera layout");

@@ -35,7 +35,7 @@ extern "C" long long sub_14123e6b0(BSPathSmootherPOVSearch* self /* src: GUESS (
     bool done;  // src: GUESS (medium) result of the pump call
     head = 0;
     slotIndex = 0;
-    slot = (long long*)&self->unk78;
+    slot = (long long*)&self->openNodeBuckets;
     while (!*slot) {
         ++slotIndex;
         ++slot;
@@ -59,7 +59,7 @@ LABEL_9:
     *(char**)&self->bestNodeSoFar = (char*)head;
     do {
         done = TimedEventQueue_Update(self);
-        if (self->unk1A0) {
+        if (self->isOnTaskletThread) {
             // Yield briefly every 50 pumps so the worker does not spin a core.
             if (++pumpCounter == 0x32) {
                 pumpCounter = 0;

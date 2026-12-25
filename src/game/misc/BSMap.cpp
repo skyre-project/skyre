@@ -36,10 +36,10 @@ void BSMap::Destruct() {
     void** remaining;  // src: GUESS (medium) head of bucket chain left after draining
     *(void**)this = BSMap_BSFadeNode_Ptr_int_vftable;
     size_t bucketIndex = 0;  // src: GUESS (high) loop counter over bucket count
-    if (this->unk08) {
+    if (this->bucketCount) {
         do {
-            for (remaining = (void**)this->unk10; remaining[bucketIndex]; remaining = (void**)this->unk10) {
-                char* buckets = (char*)this->unk10;  // src: GUESS (medium) bucket array
+            for (remaining = (void**)this->buckets; remaining[bucketIndex]; remaining = (void**)this->buckets) {
+                char* buckets = (char*)this->buckets;  // src: GUESS (medium) bucket array
                 Struct_141521980_node* node = (Struct_141521980_node*)((void***)buckets)[bucketIndex];  // src: GUESS (medium) entry being removed
                 ((void**)buckets)[bucketIndex] = node->unk00;
                 // vfuncs +0x20 and +0x30 of the map's current vtable release each entry
@@ -47,9 +47,9 @@ void BSMap::Destruct() {
                 ((void (*)(char*, void**))(*(const BSMapBase_vtbl**)this)->DeleteItem)((char*)this, (void**)node);  // class: GUESS (confidence: medium) (read, not recorded)
             }
             bucketIndex = (unsigned int)(bucketIndex + 1);
-        } while ((unsigned int)bucketIndex < this->unk08);
+        } while ((unsigned int)bucketIndex < this->bucketCount);
     } else {
-        remaining = (void**)this->unk10;
+        remaining = (void**)this->buckets;
     }
     this->unk18 = 0;
     *(void**)this = BSMapBase_BSFadeNode_Ptr_int_vftable;

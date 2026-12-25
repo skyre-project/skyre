@@ -323,7 +323,7 @@ call:
 void AIProcess::ClearHolderArray() {
     SKD_FN(1406f3ad0);
     if (this->high != nullptr) {
-        SpinG33 lk(((char*)&this->high->unk048));  // lock the holder's spin lock for the whole clear
+        SpinG33 lk(((char*)&this->high->lastSpokenToLock));  // lock the holder's spin lock for the whole clear
         HighProcessData* holder = this->high;  // src: GUESS (medium)
         if (holder->lastSpokenToArray.data != 0) {
             BSTArrayHeapAllocator_Deallocate(&holder->lastSpokenToArray);
@@ -338,7 +338,7 @@ NiNode* AIProcess::GetAttachmentNode(void** handleRef /* src: GUESS (low) */) {
     SKD_FN(140721400);
     MiddleHighProcessData* owner = this->middleHigh;  // src: GUESS (medium) owner taken from +0x08 field
     if (owner) {
-        if ((*handleRef) == nullptr) return (NiNode*)owner->unk148;
+        if ((*handleRef) == nullptr) return (NiNode*)owner->weaponNode;
         FixedStrings* fixedStrings = FixedStrings_GetSingleton();  // src: GUESS (medium) FixedStrings singleton
         return BSUtilities_GetObjectByName(((Struct_140721400_handleRef*)(*(char**)handleRef))->unk08, &fixedStrings->weapon, true);
     }

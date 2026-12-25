@@ -90,7 +90,7 @@ static_assert(offsetof(BSImagespaceShaderISTemporalAA, psConstantNames) == 0x150
 static_assert(offsetof(BSImagespaceShaderISTemporalAA, samplerNames) == 0x168, "BSImagespaceShaderISTemporalAA layout");
 static_assert(offsetof(BSImagespaceShaderISTemporalAA, uavNames) == 0x180, "BSImagespaceShaderISTemporalAA layout");
 static_assert(offsetof(BSImagespaceShaderISTemporalAA, computeShader) == 0x198, "BSImagespaceShaderISTemporalAA layout");
-static_assert(offsetof(BSImagespaceShaderISTemporalAA, unk1A0) == 0x1A0, "BSImagespaceShaderISTemporalAA layout");
+static_assert(offsetof(BSImagespaceShaderISTemporalAA, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISTemporalAA layout");
 static_assert(offsetof(BSImagespaceShaderISTemporalAA, isComputeShader) == 0x1A1, "BSImagespaceShaderISTemporalAA layout");
 static_assert(offsetof(BSImagespaceShaderISTemporalAA, unk1A8) == 0x1A8, "BSImagespaceShaderISTemporalAA layout");
 static_assert(offsetof(BSImagespaceShaderISTemporalAA, unk1B0) == 0x1B0, "BSImagespaceShaderISTemporalAA layout");

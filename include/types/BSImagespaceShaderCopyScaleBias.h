@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderCopyScaleBias, psConstantNames) == 0x15
 static_assert(offsetof(BSImagespaceShaderCopyScaleBias, samplerNames) == 0x168, "BSImagespaceShaderCopyScaleBias layout");
 static_assert(offsetof(BSImagespaceShaderCopyScaleBias, uavNames) == 0x180, "BSImagespaceShaderCopyScaleBias layout");
 static_assert(offsetof(BSImagespaceShaderCopyScaleBias, computeShader) == 0x198, "BSImagespaceShaderCopyScaleBias layout");
-static_assert(offsetof(BSImagespaceShaderCopyScaleBias, unk1A0) == 0x1A0, "BSImagespaceShaderCopyScaleBias layout");
+static_assert(offsetof(BSImagespaceShaderCopyScaleBias, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderCopyScaleBias layout");
 static_assert(offsetof(BSImagespaceShaderCopyScaleBias, isComputeShader) == 0x1A1, "BSImagespaceShaderCopyScaleBias layout");

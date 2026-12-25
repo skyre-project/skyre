@@ -129,7 +129,7 @@ int BGSScene__CanActorsRunSceneFunctor::sub_1403a9a00(unsigned int aliasId /* sr
                             }
                             unsigned int stageIdx = flagBits - 1;  // src: GUESS (low)
                             if (stageIdx == 0) {
-                                sceneOwner->unkB2 = 1;
+                                sceneOwner->isPaused = 1;
                             } else if (stageIdx == 1) {
                                 sceneOwner->SetSceneActive(0, 0, 0);
                             }

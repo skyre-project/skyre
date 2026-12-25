@@ -210,33 +210,33 @@ void* CombatCoverLocation::Destruct() {
 void CombatCoverLocation::Save(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(140814b50);
     CombatObject_SaveGame();
-    put((char*)apSaveGameBuffer, &this->unk10[0], 1, 1);
+    put((char*)apSaveGameBuffer, &this->coverHeightSteps[0], 1, 1);
     put((char*)apSaveGameBuffer, &this->unk11[0], 1, 1);
     put((char*)apSaveGameBuffer, &this->unk12[0], 1, 1);
-    put((char*)apSaveGameBuffer, &this->unk13[0], 1, 1);
+    put((char*)apSaveGameBuffer, &this->isLedge[0], 1, 1);
     {
         Guard guard((char*)apSaveGameBuffer);  // src: GUESS (low) -- RAII scope for the vtable-dispatched writes
         unsigned count = 0;  // src: GUESS (low)
-        unsigned* countPtr = (unsigned*)this->unk18;  // src: GUESS (medium)
+        unsigned* countPtr = (unsigned*)this->navMeshInfo;  // src: GUESS (medium)
         if (countPtr)
             count = *countPtr;
         (*(void (**)(void*, unsigned))(*(char**)guard.v + 0x58))(guard.v, count);
         (*(void (**)(void*, unsigned))(*(char**)guard.v + 0x30))(guard.v, this->unk20);
         (*(void (**)(void*, unsigned))(*(char**)guard.v + 0x28))(guard.v, this->unk28);
-        put((char*)apSaveGameBuffer, &this->unk30[0], 4, 4);
-        put((char*)apSaveGameBuffer, &this->unk34[0], 0x18, 4);
-        put((char*)apSaveGameBuffer, &this->unk4C[0], 0xC, 4);
-        put((char*)apSaveGameBuffer, &this->unk58[0], 0xC, 4);
-        put((char*)apSaveGameBuffer, &this->unk64[0], 4, 4);
+        put((char*)apSaveGameBuffer, &this->edgeKey[0], 4, 4);
+        put((char*)apSaveGameBuffer, &this->edgeEndPoints[0], 0x18, 4);
+        put((char*)apSaveGameBuffer, &this->coverNormal[0], 0xC, 4);
+        put((char*)apSaveGameBuffer, &this->edgeDirection[0], 0xC, 4);
+        put((char*)apSaveGameBuffer, &this->edgeLength[0], 4, 4);
     }
-    int unk68Val = this->unk68;  // src: GUESS (low)
+    int unk68Val = this->actorHandle;  // src: GUESS (low)
     apSaveGameBuffer->WriteObjectHandle((unsigned*)&unk68Val, 0);
-    put((char*)apSaveGameBuffer, &this->unk6C[0], 0xC, 4);
-    put((char*)apSaveGameBuffer, &this->unk78[0], 0xC, 4);
-    put((char*)apSaveGameBuffer, &this->unk84[0], 0xC, 4);
-    put((char*)apSaveGameBuffer, &this->unk90[0], 4, 4);
+    put((char*)apSaveGameBuffer, &this->coverPosition[0], 0xC, 4);
+    put((char*)apSaveGameBuffer, &this->attackPosition[0], 0xC, 4);
+    put((char*)apSaveGameBuffer, &this->threatPosition[0], 0xC, 4);
+    put((char*)apSaveGameBuffer, &this->coverMapKey[0], 4, 4);
     put((char*)apSaveGameBuffer, &this->unk94[0], 4, 4);
-    put((char*)apSaveGameBuffer, &this->unk98[0], 4, 4);
+    put((char*)apSaveGameBuffer, &this->distanceAlongEdge[0], 4, 4);
 }
 
 // sub_140816230  name: CombatCoverLocation::`scalar deleting destructor'  // src: LE_MAP (??_GCombatCoverLocation@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatCoverLocation)
@@ -255,10 +255,10 @@ CombatCoverLocation* CombatCoverLocation::DeletingDtor(unsigned int flags) {
 unsigned int CombatCoverLocation::LoadGame_140814d90(BGSLoadGameBuffer* buf) {
     SKD_FN(140814d90);
     CombatObject_LoadGame();
-    buf->LoadDataEndian(&this->unk10[0], 1u);
+    buf->LoadDataEndian(&this->coverHeightSteps[0], 1u);
     buf->LoadDataEndian(&this->unk11[0], 1u);
     buf->LoadDataEndian(&this->unk12[0], 1u);
-    buf->LoadDataEndian(&this->unk13[0], 1u);
+    buf->LoadDataEndian(&this->isLedge[0], 1u);
 
     {
         ScopedReader reader(buf);
@@ -266,26 +266,26 @@ unsigned int CombatCoverLocation::LoadGame_140814d90(BGSLoadGameBuffer* buf) {
         (*(void(__fastcall**)(ScopedReader*, unsigned int*))((char*)reader.data[0] + 0x60))(&reader, &formId);
         if (formId != 0) {
             void* mgr = BSNavmeshInfoMap_pInstance;
-            this->unk18 = (*(void*(__fastcall**)(void*, unsigned int))(*(char**)mgr + 0x10))(mgr, formId);
+            this->navMeshInfo = (*(void*(__fastcall**)(void*, unsigned int))(*(char**)mgr + 0x10))(mgr, formId);
         } else {
-            this->unk18 = nullptr;
+            this->navMeshInfo = nullptr;
         }
         (*(void(__fastcall**)(ScopedReader*, char*))((char*)reader.data[0] + 0x30))(&reader, (char*)&this->unk20);
         (*(void(__fastcall**)(ScopedReader*, char*))((char*)reader.data[0] + 0x28))(&reader, (char*)&this->unk28);
-        buf->LoadDataEndian(&this->unk30[0], 4u);
-        buf->LoadDataEndian(&this->unk34[0], 0x18u);
-        buf->LoadDataEndian(&this->unk4C[0], 0xCu);
-        buf->LoadDataEndian(&this->unk58[0], 0xCu);
-        buf->LoadDataEndian(&this->unk64[0], 4u);
+        buf->LoadDataEndian(&this->edgeKey[0], 4u);
+        buf->LoadDataEndian(&this->edgeEndPoints[0], 0x18u);
+        buf->LoadDataEndian(&this->coverNormal[0], 0xCu);
+        buf->LoadDataEndian(&this->edgeDirection[0], 0xCu);
+        buf->LoadDataEndian(&this->edgeLength[0], 4u);
     }
 
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(buf, &this->unk68);
-    buf->LoadDataEndian(&this->unk6C[0], 0xCu);
-    buf->LoadDataEndian(&this->unk78[0], 0xCu);
-    buf->LoadDataEndian(&this->unk84[0], 0xCu);
-    buf->LoadDataEndian(&this->unk90[0], 4u);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(buf, &this->actorHandle);
+    buf->LoadDataEndian(&this->coverPosition[0], 0xCu);
+    buf->LoadDataEndian(&this->attackPosition[0], 0xCu);
+    buf->LoadDataEndian(&this->threatPosition[0], 0xCu);
+    buf->LoadDataEndian(&this->coverMapKey[0], 4u);
     buf->LoadDataEndian(&this->unk94[0], 4u);
-    buf->LoadDataEndian(&this->unk98[0], 4u);
+    buf->LoadDataEndian(&this->distanceAlongEdge[0], 4u);
 
     return (unsigned int)(bool)(sub_1408127e0(((Struct_140814d90_DAT_143254a78*)(*(char**)&pCombatManager))->unk30, this));
 }

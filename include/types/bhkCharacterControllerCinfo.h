@@ -38,14 +38,14 @@ struct bhkCharacterControllerCinfo {
     uint32_t unk18;                           // 18  std::uint32_t
     unsigned char _pad_1C[0x4];
     int64_t unk20;                            // 20  std::int64_t
-    int32_t unk28;                            // 28  std::int32_t
-    uint32_t unk2C;                           // 2C  std::uint32_t
+    int32_t acrobatics;                       // 28  std::int32_t  // src: GUESS (confidence: high) (set from Actor GetAcrobatics and copied to the controller acrobatics)
+    uint32_t gravity;                         // 2C  std::uint32_t  // src: GUESS (confidence: high) (defaults to 1.0 and is copied to the controller gravity)
     unsigned char _pad_30[0x8];
     void* unk38;                              // 38
     void* niShape;                            // 40  // src: FO4_PDB +0x40 (old: unk40)
     hkpCharacterStateManager* characterStateManager; // 48  (run time: hkpCharacterStateManager)  // src: GUESS (confidence: medium) +0x48 (old: unk48)
     int32_t unk50;                            // 50  std::int32_t
-    int32_t unk54;                            // 54  std::int32_t
+    int32_t scale;                            // 54  std::int32_t  // src: GUESS (confidence: high) (defaults to 1.0 and receives the actor's GetScale value)
     int64_t unk58;                            // 58  std::int64_t
     int32_t unk60;                            // 60  std::int32_t
     int32_t unk64;                            // 64  std::int32_t
@@ -55,7 +55,7 @@ struct bhkCharacterControllerCinfo {
     int32_t unk74;                            // 74  std::int32_t
     unsigned char _pad_78[0x8];
     uint8_t unk80[16];                        // 80  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unk90[16];                        // 90  std::uint8_t [0x10]
+    uint8_t collisionShapes[16];              // 90  std::uint8_t [0x10]  // src: GUESS (confidence: medium) (two smart pointers that SetShapes takes over as the shape cache)
     int32_t unkA0;                            // A0  std::int32_t
     int8_t unkA4;                             // A4  std::int8_t
     int8_t unkA5;                             // A5  std::int8_t
@@ -72,13 +72,13 @@ static_assert(sizeof(bhkCharacterControllerCinfo) == 0xA8, "bhkCharacterControll
 static_assert(offsetof(bhkCharacterControllerCinfo, unk10) == 0x10, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, unk18) == 0x18, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, unk20) == 0x20, "bhkCharacterControllerCinfo layout");
-static_assert(offsetof(bhkCharacterControllerCinfo, unk28) == 0x28, "bhkCharacterControllerCinfo layout");
-static_assert(offsetof(bhkCharacterControllerCinfo, unk2C) == 0x2C, "bhkCharacterControllerCinfo layout");
+static_assert(offsetof(bhkCharacterControllerCinfo, acrobatics) == 0x28, "bhkCharacterControllerCinfo layout");
+static_assert(offsetof(bhkCharacterControllerCinfo, gravity) == 0x2C, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, unk38) == 0x38, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, niShape) == 0x40, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, characterStateManager) == 0x48, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, unk50) == 0x50, "bhkCharacterControllerCinfo layout");
-static_assert(offsetof(bhkCharacterControllerCinfo, unk54) == 0x54, "bhkCharacterControllerCinfo layout");
+static_assert(offsetof(bhkCharacterControllerCinfo, scale) == 0x54, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, unk58) == 0x58, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, unk60) == 0x60, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, unk64) == 0x64, "bhkCharacterControllerCinfo layout");
@@ -86,7 +86,7 @@ static_assert(offsetof(bhkCharacterControllerCinfo, unk68) == 0x68, "bhkCharacte
 static_assert(offsetof(bhkCharacterControllerCinfo, unk6C) == 0x6C, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, unk74) == 0x74, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, unk80) == 0x80, "bhkCharacterControllerCinfo layout");
-static_assert(offsetof(bhkCharacterControllerCinfo, unk90) == 0x90, "bhkCharacterControllerCinfo layout");
+static_assert(offsetof(bhkCharacterControllerCinfo, collisionShapes) == 0x90, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, unkA0) == 0xA0, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, unkA4) == 0xA4, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, unkA5) == 0xA5, "bhkCharacterControllerCinfo layout");

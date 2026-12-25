@@ -200,7 +200,7 @@ long long QueuedFile::Cancel(int previousState /* src: GUESS (medium) */, Opaque
         if (previousState == 1) {
             ret = ((long long (*)(void*, void*))(*(const IOManager_vtbl**)pIOManager)->AddTask)(pIOManager, this);  // class: GUESS (confidence: medium) (read, not recorded)
         } else {
-            ret = (unsigned int)_InterlockedCompareExchange((volatile long*)&this->unk0C, previousState, this->unk0C);
+            ret = (unsigned int)_InterlockedCompareExchange((volatile long*)&this->taskState, previousState, this->taskState);
             _mm_mfence();
         }
     } else {
@@ -356,7 +356,7 @@ long long QueuedFile::CheckFinished() {
             *(unsigned int*)&this->additionalParents = 5;
             break;
         case 5u:
-            if ((int)this->unk0C >= 4) {
+            if ((int)this->taskState >= 4) {
                 ret = _InterlockedCompareExchange((volatile long*)&this->additionalParents, 6, 5);
                 if ((int)ret == 5) {
                     ret = ((long long (*)(void*))(*(QueuedFile_vtbl**)this)->DoOnTaskFinished)(this);

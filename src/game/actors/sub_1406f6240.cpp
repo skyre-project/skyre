@@ -38,8 +38,8 @@ extern "C" void sub_1406f6240(AIProcess* t, Struct_1402474c0* a, Actor* c, Opaqu
         TESRace* raceData = c->race;  // src: GUESS (medium)
         unsigned count = raceData->phonemeTargets.size;  // src: GUESS (medium)
         if (count == 0 && ((raceData->data.flags >> 1) & 1)) count = 0x10;
-        *(float*)&o->unk3C0 = appTimer_2 + *(float*)&o->unk3C0;
-        float f = *(float*)&t->high->unk3C0;
+        *(float*)&o->lipAnimTime = appTimer_2 + *(float*)&o->lipAnimTime;
+        float f = *(float*)&t->high->lipAnimTime;
         int frame = f * 30.0f;  // src: GUESS (low)
         if (count != 0) {
             u64 byteOffset = (unsigned long long)count << 3;  // src: GUESS (medium)

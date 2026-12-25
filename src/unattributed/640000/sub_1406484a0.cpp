@@ -140,7 +140,7 @@ extern "C" unsigned int sub_1406484a0(Struct_1406484a0_archiveList* archiveList 
                 path.ptr = nullptr;
                 path.len = 0;
                 BSGameDataSystemUtility* tls = sub_1415999d0();
-                BSString_Format_c9390(path.buf, "%sdata/", (char*)&tls->unk454);
+                BSString_Format_c9390(path.buf, "%sdata/", (char*)&tls->gamePath);
 
                 const char* dir = path.ptr ? path.ptr : str_Empty_19;
                 ArchiveObj* obj = new ArchiveObj(dir, *it);

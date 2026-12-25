@@ -1071,7 +1071,7 @@ extern "C" char DAT_1417efb40[];
 void TESObjectCELL::QueueValidRefHandles(Opaque_1402b9b90_queue* queue /* src: GUESS (low) */) {
     SKD_FN(1402b9b90);
     LOADED_CELL_DATA* tmpl = this->loadedData;  // src: GUESS (medium)
-    unsigned count = tmpl->unk50;  // src: GUESS (low)
+    unsigned count = tmpl->animatedRefCount;  // src: GUESS (low)
     unsigned i = 0;  // src: GUESS (medium)
     if (count) {
         do {
@@ -1098,13 +1098,13 @@ void TESObjectCELL::QueueValidRefHandles(Opaque_1402b9b90_queue* queue /* src: G
                 ++i;
             } else {
                 LOADED_CELL_DATA* tmpl2 = this->loadedData;  // src: GUESS (medium)
-                unsigned* sizePtr = &tmpl2->unk50;  // src: GUESS (medium)
+                unsigned* sizePtr = &tmpl2->animatedRefCount;  // src: GUESS (medium)
                 unsigned curSize = *sizePtr;  // src: GUESS (low)
                 unsigned rem = curSize - i - 1;  // src: GUESS (low)
                 unsigned n = 1;  // src: GUESS (low)
                 if (rem < 1)
                     n = rem;
-                BSTArrayBase_MoveItems(sizePtr, (char*)tmpl2->unk40, i, curSize - n, n, 4);
+                BSTArrayBase_MoveItems(sizePtr, (char*)tmpl2->animatedRefs, i, curSize - n, n, 4);
                 --*sizePtr;
                 --count;
             }
@@ -1343,8 +1343,8 @@ void TESObjectCELL::UpdateManagedNodeTransforms() {
         lighting = (BGSLightingTemplate*)this->loadedData;
     }
     if (lighting) {
-        walk((char*)this, (char*)tmpl, &p, offsetof(LOADED_CELL_DATA, unk40), offsetof(LOADED_CELL_DATA, unk50));
-        walk((char*)this, (char*)tmpl, &p, offsetof(LOADED_CELL_DATA, unk58), offsetof(LOADED_CELL_DATA, unk68));
+        walk((char*)this, (char*)tmpl, &p, offsetof(LOADED_CELL_DATA, animatedRefs), offsetof(LOADED_CELL_DATA, animatedRefCount));
+        walk((char*)this, (char*)tmpl, &p, offsetof(LOADED_CELL_DATA, flickeringLightRefs), offsetof(LOADED_CELL_DATA, unk68));
     }
 }
 
@@ -1355,13 +1355,13 @@ void TESObjectCELL::DispatchChunkedWork(void* ctx /* src: GUESS (low) */) {
     if (this->cellState == 7) {
         LOADED_CELL_DATA* tmpl = this->loadedData;  // src: GUESS (medium)
         if (tmpl) {
-            if (tmpl->unk50) {
+            if (tmpl->animatedRefCount) {
                 unsigned base = 0;  // src: GUESS (medium)
                 unsigned step = uiTESAnimationBatchSize_Jobs;  // src: GUESS (medium)
                 do {
                     Ent ent;  // src: GUESS (medium)
                     ent.idx = base;
-                    unsigned count = tmpl->unk50;  // src: GUESS (medium)
+                    unsigned count = tmpl->animatedRefCount;  // src: GUESS (medium)
                     unsigned end = base + step;  // src: GUESS (medium)
                     if (end < count)
                         count = end;
@@ -1381,7 +1381,7 @@ void TESObjectCELL::DispatchChunkedWork(void* ctx /* src: GUESS (low) */) {
                     step = uiTESAnimationBatchSize_Jobs;
                     base += step;
                     tmpl = this->loadedData;
-                } while (base < tmpl->unk50);
+                } while (base < tmpl->animatedRefCount);
             }
         }
     }
@@ -1397,8 +1397,8 @@ void TESObjectCELL::RunAnimations() {
     if (!lighting)
         return;
     unsigned index = 0;  // src: GUESS (high)
-    for (; index < lighting->unk50; lighting = this->loadedData) {
-        char* handleArray = (char*)lighting->unk40;  // src: GUESS (medium)
+    for (; index < lighting->animatedRefCount; lighting = this->loadedData) {
+        char* handleArray = (char*)lighting->animatedRefs;  // src: GUESS (medium)
         TESObjectREFR* resolved = nullptr;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(ARRAY_ELEMENT(unsigned, handleArray, index), (char**)&resolved);
         TESObjectREFR* ref = resolved;  // src: GUESS (medium)
@@ -1512,7 +1512,7 @@ unsigned char TESObjectCELL::IsFormValidForCellTarget(TESForm* form /* src: GUES
         Struct_1402bb860_resolved* resolved;  // src: GUESS (low)
         LOADED_CELL_DATA* lighting = this->loadedData;  // src: GUESS (medium)
         if (lighting) {
-            resolved = (Struct_1402bb860_resolved*)lighting->unk160;
+            resolved = (Struct_1402bb860_resolved*)lighting->encounterZone;
         } else {
             resolved = (Struct_1402bb860_resolved*)ExtraDataList_GetEncounterZone(&this->extraList);
             if (resolved) goto L11;
@@ -2242,7 +2242,7 @@ void TESObjectCELL::RemoveDecalRef(int* key /* src: GUESS (medium) */) {
             do {
                 if (found != 0xffffffffu) goto doit;
                 unsigned hit = i;  // src: GUESS (medium)
-                if (((int*)lighting->unk130)[(unsigned long long)i] != *key) hit = 0xffffffffu;
+                if (((int*)lighting->decalRefs)[(unsigned long long)i] != *key) hit = 0xffffffffu;
                 ++i;
                 found = hit;
             } while (i < count);
@@ -2252,7 +2252,7 @@ void TESObjectCELL::RemoveDecalRef(int* key /* src: GUESS (medium) */) {
             unsigned c = 1;  // src: GUESS (low)
             if (avail < c) c = avail;
             int* cnt = (int*)&lighting->unk140;  // src: GUESS (medium)
-            ((void (*)(void*, void*, unsigned, unsigned, unsigned, unsigned))BSTArrayBase_MoveItems)(cnt, lighting->unk130, found, count - c, c, 4);
+            ((void (*)(void*, void*, unsigned, unsigned, unsigned, unsigned))BSTArrayBase_MoveItems)(cnt, lighting->decalRefs, found, count - c, c, 4);
             *cnt += -1;
         }
     }

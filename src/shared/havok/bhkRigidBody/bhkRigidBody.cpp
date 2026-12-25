@@ -819,7 +819,7 @@ bhkRigidBody* bhkRigidBody::Construct_1402f7c40(void* info /* src: GUESS (low) *
     ((void**)this)[0] = bhkRigidBody_vftable;
     {
         MemberRef subObj;  // src: GUESS (low) member sub-object at +0x28
-        subObj.p = (char*)&this->unk28;
+        subObj.p = (char*)&this->constraints;
         BSTArrayHeapAllocator_ctor(subObj.p);
         BSTArrayBase_ctor(subObj.p + 0x10);
     }
@@ -943,8 +943,8 @@ unsigned int bhkRigidBody::RegisterStreamables_141056b40(NiStream* stream /* src
     bool registered = bhkWorldObject_RegisterStreamables(this, stream);  // src: GUESS (medium) (base-class result, tested below)
     if (!registered)
         return (unsigned int)(bool)(false);
-    for (unsigned index = 0; index < this->unk28.size; ++index) {  // src: GUESS (high) (loop over BSTArray count)
-        char* object = ((char**)this->unk28.data)[(size_t)index];  // src: GUESS (medium) (array element)
+    for (unsigned index = 0; index < this->constraints.size; ++index) {  // src: GUESS (high) (loop over BSTArray count)
+        char* object = ((char**)this->constraints.data)[(size_t)index];  // src: GUESS (medium) (array element)
         (*(void (**)(void*, void*))(*(char**)object + 0xd0))(object, stream);
     }
     return (unsigned int)(bool)(registered);
@@ -963,12 +963,12 @@ void bhkRigidBody::SaveBinary(NiStream* stream) {
         bhkRigidBody_EndianSwap((char*)cleanupHandle);
     this->bhkEntity::SaveBinary(stream);
     NiBinaryStream* outStr = stream->oStr;  // src: GUESS (medium)
-    count = this->unk28.size;
+    count = this->constraints.size;
     ioSize = 4;
     *(int*)&outStr->_absoluteCurrentPos += (((int (*)(void*, int*, int, int*, int))outStr->_writeFn))(outStr, &count, 4, &ioSize, 1);
     unsigned childIndex = 0;  // src: GUESS (high)
-    for (; childIndex < this->unk28.size; childIndex = childIndex + 1)
-        stream->SaveLinkID((NiObject*)(this->unk28.items[childIndex]));
+    for (; childIndex < this->constraints.size; childIndex = childIndex + 1)
+        stream->SaveLinkID((NiObject*)(this->constraints.items[childIndex]));
     NiBinaryStream* outStrTrailer = stream->oStr;  // src: GUESS (medium)
     ioSize = 2;
     // &this->world is the field address at +0x20 that the record is written from
@@ -998,9 +998,9 @@ void* bhkRigidBody::DestroyBase() {
         (*(void**)this) = bhkRigidBody_vftable;
         {
             TagScope33 tagScope;
-            RefObj** refArray = (RefObj**)this->unk28.data;  // src: GUESS (medium) (array of ref-counted entries)
+            RefObj** refArray = (RefObj**)this->constraints.data;  // src: GUESS (medium) (array of ref-counted entries)
             if (refArray) {
-                unsigned count = this->unk28.size;  // src: GUESS (medium) (element count of unk28)
+                unsigned count = this->constraints.size;  // src: GUESS (medium) (element count of unk28)
                 if (count) {
                     u64 remaining = count;  // src: GUESS (medium) (loop counter)
                     do {
@@ -1011,13 +1011,13 @@ void* bhkRigidBody::DestroyBase() {
                         --remaining;
                     } while (remaining);
                 }
-                BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&this->unk28);
-                this->unk28.size = 0;
+                BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&this->constraints);
+                this->constraints.size = 0;
             }
             bhkEntity_Kill(this);
         }
         --bhkRigidBody_iCount;
-        BSTArray_dtor_f7e70(&this->unk28);
+        BSTArray_dtor_f7e70(&this->constraints);
         return bhkEntity_dtor_82fd0(this);
     } catch (...) {
         throw;
@@ -1246,15 +1246,15 @@ void bhkRigidBody::CloneNodeHierarchy(char* dstNode /* src: GUESS (medium) */, c
         sub_141047ba0(dstNode);
     }
     unsigned idx = 0;  // src: GUESS (high)
-    if (this->unk28.size) {
+    if (this->constraints.size) {
         do {
-            NiObject* child = ((NiObject**)this->unk28.data)[(size_t)idx];  // src: GUESS (medium)
+            NiObject* child = ((NiObject**)this->constraints.data)[(size_t)idx];  // src: GUESS (medium)
             // vtbl slot 0xB8 (index 0x17): recursive clone of child with state
             bhkConstraint* childRes = (bhkConstraint*)child->CreateClone(state);  // src: GUESS (medium)
             // bhkRigidBody::AddLinkedObject
             ((bhkRigidBody*)dstNode)->AddLinkedObject(childRes);
             idx++;
-        } while (idx < this->unk28.size);
+        } while (idx < this->constraints.size);
     }
 }
 
@@ -1337,8 +1337,8 @@ char bhkRigidBody::RemoveFromCurrentWorld_141058610() {
     unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium) saved alloc tag
     core1_tlsAllocTag = 0x33;
     ((Struct_141058610_this*)this)->unk22 = 0;  // no header member at +0x22
-    for (unsigned i = 0; i < this->unk28.size; ++i) {  // src: GUESS (high) loop index
-        bhkEntity* entity = (bhkEntity*)this->unk28.items[i];  // src: GUESS (medium) element is a bhkEntity
+    for (unsigned i = 0; i < this->constraints.size; ++i) {  // src: GUESS (high) loop index
+        bhkEntity* entity = (bhkEntity*)this->constraints.items[i];  // src: GUESS (medium) element is a bhkEntity
         // vtbl slot 0x2A (+0x150) is RemoveFromCurrentWorld
         entity->RemoveFromCurrentWorld();
     }
@@ -1608,9 +1608,9 @@ void bhkRigidBody::ApplyHardKeyframe(float* targetPos /* src: GUESS (high) */, f
 void bhkRigidBody::Kill(__int64 unkArg /* src: GUESS (low) */) {
     SKD_FN(14105a760);
     TagScope scope(0x33);  // src: GUESS (medium) RAII tag restore around the body
-    RefObj_14105a760** arr = (RefObj_14105a760**)this->unk28.data;  // src: GUESS (high) array of refcounted items
+    RefObj_14105a760** arr = (RefObj_14105a760**)this->constraints.data;  // src: GUESS (high) array of refcounted items
     if (arr) {
-        uint32_t count = this->unk28.size;  // src: GUESS (high) element count
+        uint32_t count = this->constraints.size;  // src: GUESS (high) element count
         if (count) {
             size_t n = count;  // src: GUESS (high) loop counter
             do {
@@ -1624,8 +1624,8 @@ void bhkRigidBody::Kill(__int64 unkArg /* src: GUESS (low) */) {
             } while (n);
         }
         // BSTArrayBase::FreeBuffer on the element array, then mark it empty
-        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&this->unk28);
-        this->unk28.size = 0;
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&this->constraints);
+        this->constraints.size = 0;
     }
     // base teardown (bhkEntity::Unk_30)
     this->bhkEntity::Kill(unkArg);
@@ -1654,7 +1654,7 @@ bhkRigidBody* bhkRigidBody::Construct_14105c530() {
         *(char**)this = bhkEntity_vftable;
         g_TESObjectREFR_BuildAcousticSpaceRigidBody_count++;
         *(char**)this = bhkRigidBody_vftable;
-        Struct_14105c530_subobj* subobj = (Struct_14105c530_subobj*)&this->unk28;  // src: GUESS (medium)
+        Struct_14105c530_subobj* subobj = (Struct_14105c530_subobj*)&this->constraints;  // src: GUESS (medium)
         BSTArrayHeapAllocator_ctor((char*)subobj);
         BSTArrayBase_ctor((char*)&subobj->unk10);
         bhkRigidBody_iCount++;
@@ -1798,27 +1798,27 @@ void bhkRigidBody::RemoveActionConstraints() {
     SKD_FN(14105a3e0);
     TagScope_14105a3e0 ts(0x33);  // allocations made below are tagged 0x33
     u64 idx = 0;  // src: GUESS (high)
-    if (this->unk28.size != 0) {
+    if (this->constraints.size != 0) {
         do {
             // call vfunc slot 0x150 on each entry
-            Struct_14105a3e0_entry* entry = (Struct_14105a3e0_entry*)((void***)*(char**)&this->unk28.data)[idx];  // src: GUESS (medium)
+            Struct_14105a3e0_entry* entry = (Struct_14105a3e0_entry*)((void***)*(char**)&this->constraints.data)[idx];  // src: GUESS (medium)
             ((void (*)(void*))((void**)entry->unk00)[0x150 / 8])(entry);
             unsigned next = (unsigned)idx + 1;  // src: GUESS (high)
             idx = next;
-        } while (idx < this->unk28.size);
+        } while (idx < this->constraints.size);
     }
-    void** cur = (void**)this->unk28.data;  // src: GUESS (medium)
+    void** cur = (void**)this->constraints.data;  // src: GUESS (medium)
     if (cur) {
-        if (this->unk28.size != 0) {
+        if (this->constraints.size != 0) {
             // release each entry that is non-null
-            unsigned long long remaining = this->unk28.size;  // src: GUESS (high)
+            unsigned long long remaining = this->constraints.size;  // src: GUESS (high)
             do {
                 if (*cur) ni_dec(*cur);
                 cur++;
                 remaining--;
             } while (remaining != 0);
         }
-        ((void (*)(void*))BSTArrayHeapAllocator_Deallocate)(&this->unk28);
-        this->unk28.size = 0;
+        ((void (*)(void*))BSTArrayHeapAllocator_Deallocate)(&this->constraints);
+        this->constraints.size = 0;
     }
 }

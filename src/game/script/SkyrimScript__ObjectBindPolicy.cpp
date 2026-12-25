@@ -71,26 +71,26 @@ unsigned SkyrimScript__ObjectBindPolicy::ClearAllCallbacks() {
     core1_tlsAllocTag = 0x16;
     Opaque_1409bc0c0_guard* guard = 0;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&this->lock);
-    this->unk58 = 1;
-    this->unk5A = 1;
-    unsigned ptrCount = this->unk90.size;  // src: GUESS (medium)
+    this->initializesImmediately = 1;
+    this->boundHandleTrackingStopped = 1;
+    unsigned ptrCount = this->unfilledAliasHandles.size;  // src: GUESS (medium)
     if (ptrCount) {
-        char** ptrIt = *(char***)&this->unk90;  // src: GUESS (medium)
+        char** ptrIt = *(char***)&this->unfilledAliasHandles;  // src: GUESS (medium)
         char** ptrEnd = ptrIt + ptrCount;  // src: GUESS (medium)
         for (; ptrIt != ptrEnd; ++ptrIt)
             ::sub_1409bbec0(this, *ptrIt);
     }
-    if (*(void**)&this->unk90) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk90);
-        this->unk90.size = 0;
+    if (*(void**)&this->unfilledAliasHandles) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->unfilledAliasHandles);
+        this->unfilledAliasHandles.size = 0;
     }
-    char* tableSelf = (char*)SCATTER_BODY(&this->unk60);  // src: GUESS (medium)
+    char* tableSelf = (char*)SCATTER_BODY(&this->waitingScripts);  // src: GUESS (medium)
     Struct_1409bc0c0_entry* entry = 0;  // src: GUESS (medium)
     char* entryEnd = 0;  // src: GUESS (medium)
     char* lastEntry;  // src: GUESS (medium)
-    char* tableBase = (char*)this->unk60.entries;  // src: GUESS (medium)
+    char* tableBase = (char*)this->waitingScripts.entries;  // src: GUESS (medium)
     if (tableBase) {
-        entryEnd = tableBase + (unsigned long long)this->unk60.capacity * 0x30;
+        entryEnd = tableBase + (unsigned long long)this->waitingScripts.capacity * 0x30;
         entry = (Struct_1409bc0c0_entry*)tableBase;
         bool foundOccupied = false;  // src: GUESS (medium)
         do {
@@ -101,7 +101,7 @@ unsigned SkyrimScript__ObjectBindPolicy::ClearAllCallbacks() {
             else
                 ++entry;
         } while (!foundOccupied);
-        lastEntry = tableBase + (unsigned long long)this->unk60.capacity * 0x30;
+        lastEntry = tableBase + (unsigned long long)this->waitingScripts.capacity * 0x30;
     } else {
         lastEntry = 0;
     }
@@ -150,7 +150,7 @@ unsigned long SkyrimScript__ObjectBindPolicy::sub_1409bc370() {
     Struct_1409bc370_lockRecord* lockRecord;  // src: GUESS (medium) recursive-lock record filled by BSAutoLock
     DWORD result;  // src: GUESS (low) return value of sub_1409bc0c0, then thread id
     BSAutoLock_BSSpinLock_ctor((void**)&lockRecord, (volatile unsigned long*)&this->lock);
-    this->unk59 = 0;
+    this->isSaveLoading = 0;
     result = this->ClearAllCallbacks();
     Struct_1409bc370_lockRecord* owner = lockRecord;  // src: GUESS (medium) owner record; +0 thread id, +4 recursion count
     if (owner) {
@@ -183,10 +183,10 @@ unsigned int SkyrimScript__ObjectBindPolicy::ResetBindings() {
     unsigned int restoreTag = savedTag;  // src: GUESS (medium)
     *tlsTag = 0x18;
     BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)&this->lock);
-    BSTScatterTable_Clear_bf770((char*)SCATTER_BODY(&this->unk60), (void**)&scriptsGuard, true);
-    if (*(void**)&this->unk90) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk90);
-        this->unk90.size = 0;
+    BSTScatterTable_Clear_bf770((char*)SCATTER_BODY(&this->waitingScripts), (void**)&scriptsGuard, true);
+    if (*(void**)&this->unfilledAliasHandles) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->unfilledAliasHandles);
+        this->unfilledAliasHandles.size = 0;
     }
     Struct_1409bc370_lockRecord* owner = lockGuard;  // src: GUESS (low)
     if (owner && (_mm_lfence(), returnValue = GetCurrentThreadId(), owner->unk00 == returnValue)) {

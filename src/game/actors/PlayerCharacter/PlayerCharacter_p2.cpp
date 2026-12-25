@@ -1489,7 +1489,7 @@ void PlayerCharacter::Update(float a2) {
 
     if (AIProcess_GetFadeState((long long)this->currentProcess) &&
         AIProcess_FadeUpdate((long long)this->currentProcess, this, 0.0f)) {
-        if (this->unk8D0) {
+        if (this->grabSpringCount) {
             this->DestroyMouseSprings();
         }
         this->Update_14067a7e0(a2);
@@ -1536,7 +1536,7 @@ void PlayerCharacter::Update(float a2) {
         float posY = this->data.location.y;
         float posZ = this->data.location.z;
 
-        if ((int)this->grabType == 1 && this->unk8D0 != 0) {
+        if ((int)this->grabType == 1 && this->grabSpringCount != 0) {
             this->UpdateMouseSprings();
         }
         PlayerCharacter_HavokActivateDroppedReference(this);
@@ -1900,7 +1900,7 @@ __forceinline void SetUpArms(PlayerCharacter* player) {
     model->flags02 |= kUnk10;
     BSShaderProperty_SetFadeNodeRecurse(player->firstPerson3D, model);
     model->userData = player;
-    model->unk154 = 0;
+    model->canStippleFade = 0;
 }
 
 __forceinline void SetUpCollision(PlayerCharacter* player, NiAVObject* body) {
@@ -2339,7 +2339,7 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     BGSSaveGameBuffer_SaveDataEndian(buf, &flag, 1u, 1u, 0u);
     BGSSaveGameBuffer_SaveDataEndian(buf, &this->byCharGenFlag, 1u, 1u, 0u);
 
-    Struct_14074cec0_arrBB0* arrBB0 = (Struct_14074cec0_arrBB0*)&this->unkBB0;
+    Struct_14074cec0_arrBB0* arrBB0 = (Struct_14074cec0_arrBB0*)&this->bowDrawTimers;
     unsigned countBB0 = arrBB0 ? arrBB0->unk28 : 0;
     BGSSaveGameBuffer_SaveVariableSizedValue(buf, countBB0, 0, 0);
     for (unsigned idx = 0; idx < countBB0; ++idx) {
@@ -2382,7 +2382,7 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     BGSSaveGameBuffer_SaveDataEndian(buf, &flag, 1u, 1u, 0u);
 
     BGSSaveGameBuffer_SaveDataEndian(buf, &this->vampireFeedDetection, 4u, 4u, 0u);
-    BGSSaveGameBuffer_SaveDataEndian(buf, &this->unk8E4, 4u, 4u, 0u);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &this->openCloseActivateTimer, 4u, 4u, 0u);
 
     for (int k = 0; k < 7; ++k) {
         BGSSaveGameBuffer_SaveDataEndian(buf, &((unsigned int*)this->crimeCounts)[k], 4u, 4u, 0u);
@@ -3088,7 +3088,7 @@ void PlayerCharacter::PostCreateAnimationGraphManager(long long* animGraphMgr /*
     if (actor && actor->unk50 == 2) {
         Struct_140765930* actorAgain = (Struct_140765930*)*animGraphMgr;  // src: GUESS (medium)
         // Initialise the actor's sub-state once when its field at +0xb0 is zero and the self flag is clear.
-        if (actor->unkB0 == 0 && !(((char*)&self->unkBB0.capacity)[3] & 1)) {
+        if (actor->unkB0 == 0 && !(((char*)&self->bowDrawTimers.capacity)[3] & 1)) {
             BSAnimationGraphManager_SetActiveGraph((char*)actor, 1);
             actorAgain = (Struct_140765930*)*animGraphMgr;
         }
@@ -3226,7 +3226,7 @@ void PlayerCharacter::ApplyAutoAimActor(Projectile* projectile /* src: GUESS (lo
             float ty = pos[1];
             float tz = pos[2];
             if (projectile) {
-                uint32_t* pHandle = (uint32_t*)projectile->unk148;
+                uint32_t* pHandle = (uint32_t*)projectile->aimTargetHandle;
                 if (pHandle) {
                     *pHandle = procCtx->unk0C;
                 }
@@ -3436,7 +3436,7 @@ clamp_turn:
                 Struct_140289810* subProc = (Struct_140289810*)proc->weaponData.rangedData;
                 uint8_t state = subProc ? subProc->unk18 : g_BGSProjectile_GetPreCloneCount_flag;
                 if (state > 1u) {
-                    float offYaw = projectile ? *(float*)&projectile->unk1B0 : 0.0f;
+                    float offYaw = projectile ? *(float*)&projectile->spreadAngles : 0.0f;
                     float mult = fVatsShotgunSpreadRatio;
                     yaw += offYaw * mult;
                     float offPitch = projectile ? ((Struct_140777c00_projectile*)projectile)->unk1B4 : 0.0f;
@@ -3444,7 +3444,7 @@ clamp_turn:
                 }
             }
         } else {
-            float offYaw = projectile ? *(float*)&projectile->unk1B0 : 0.0f;
+            float offYaw = projectile ? *(float*)&projectile->spreadAngles : 0.0f;
             yaw += offYaw;
             float offPitch = projectile ? ((Struct_140777c00_projectile*)projectile)->unk1B4 : 0.0f;
             clampedPitch += offPitch;

@@ -450,13 +450,13 @@ NiObject* bhkRigidBody::CreateClone(void* ctx__p /* src: GUESS (medium) (NiCloni
             node->collisionFilterInfo = cloneFlags;
         sub_141047ba0(clone);
     }
-    if (this->unk28.size > 0) {
+    if (this->constraints.size > 0) {
         do {
-            NiObject* childObj = ((NiObject*)this->unk28.items[childIdx]);  // src: GUESS (medium) (child in unk28 array)
+            NiObject* childObj = ((NiObject*)this->constraints.items[childIdx]);  // src: GUESS (medium) (child in unk28 array)
             bhkConstraint* childResult = (bhkConstraint*)childObj->CreateClone(ctx);  // src: GUESS (low) (result of child clone call)
             bhkRigidBody_AddLinkedObject((char*)clone, childResult);
             ++childIdx;
-        } while (childIdx < this->unk28.size);
+        } while (childIdx < this->constraints.size);
     }
     ((void (*)(char*, bool))(*(bhkRigidBody_vtbl**)(this))->SetHavokAssertState)((char*)this, true);
     SpinLock_Release();

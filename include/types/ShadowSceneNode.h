@@ -262,7 +262,7 @@ static_assert(offsetof(ShadowSceneNode, flags) == 0xF4, "ShadowSceneNode layout"
 static_assert(offsetof(ShadowSceneNode, userData) == 0xF8, "ShadowSceneNode layout");
 static_assert(offsetof(ShadowSceneNode, fadeAmount) == 0x100, "ShadowSceneNode layout");
 static_assert(offsetof(ShadowSceneNode, lastUpdatedFrameCounter) == 0x104, "ShadowSceneNode layout");
-static_assert(offsetof(ShadowSceneNode, unk108) == 0x108, "ShadowSceneNode layout");
+static_assert(offsetof(ShadowSceneNode, lodMode) == 0x108, "ShadowSceneNode layout");
 static_assert(offsetof(ShadowSceneNode, flags02) == 0x109, "ShadowSceneNode layout");
 static_assert(offsetof(ShadowSceneNode, unk10A) == 0x10A, "ShadowSceneNode layout");
 static_assert(offsetof(ShadowSceneNode, pad10C) == 0x10C, "ShadowSceneNode layout");

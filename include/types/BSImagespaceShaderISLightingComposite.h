@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderISLightingComposite, psConstantNames) =
 static_assert(offsetof(BSImagespaceShaderISLightingComposite, samplerNames) == 0x168, "BSImagespaceShaderISLightingComposite layout");
 static_assert(offsetof(BSImagespaceShaderISLightingComposite, uavNames) == 0x180, "BSImagespaceShaderISLightingComposite layout");
 static_assert(offsetof(BSImagespaceShaderISLightingComposite, computeShader) == 0x198, "BSImagespaceShaderISLightingComposite layout");
-static_assert(offsetof(BSImagespaceShaderISLightingComposite, unk1A0) == 0x1A0, "BSImagespaceShaderISLightingComposite layout");
+static_assert(offsetof(BSImagespaceShaderISLightingComposite, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISLightingComposite layout");
 static_assert(offsetof(BSImagespaceShaderISLightingComposite, isComputeShader) == 0x1A1, "BSImagespaceShaderISLightingComposite layout");

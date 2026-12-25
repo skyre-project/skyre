@@ -257,8 +257,8 @@ BSPathEventManager* BSPathEventManager::Construct() {
   self->unk00 = BSPathEventManager_vftable;
   *(unsigned long long*)((Struct_141211670_self_2*)self)->unk74 = 0;
   this->unk7C = 0;
-  *(void**)&this->unk80 = g_BSPathEventManager_ctor_data;
-  this->unk90 = 0;
+  *(void**)&this->requestMapSentinel = g_BSPathEventManager_ctor_data;
+  this->requestMapEntries = 0;
   this->nextUniqueID = 0;
   return (BSPathEventManager*)self;  // src: GUESS (low)
 }
@@ -280,10 +280,10 @@ BSPathEventManager* BSPathEventManager::DeletingDtor(uint32_t flags /* src: GUES
 void BSPathEventManager::Destruct_141211750() {
     SKD_FN(141211750);
     *(void***)this = ((void**)vtbl_141ac3c18);
-    Struct_141211750_entries* entries = (Struct_141211750_entries*)*(char**)&this->unk90;  // src: GUESS (medium)
+    Struct_141211750_entries* entries = (Struct_141211750_entries*)*(char**)&this->requestMapEntries;  // src: GUESS (medium)
     uint32_t count;  // src: GUESS (medium)
     if (entries) {
-        count = this->unk74;
+        count = this->requestMapCapacity;
         if (count) {
             // free each non-null per-entry object, then re-read the count
             void** slot = (void**)&entries->unk10;  // src: GUESS (medium)
@@ -296,16 +296,16 @@ void BSPathEventManager::Destruct_141211750() {
                 }
                 slot += 3;
             } while (count);
-            count = this->unk74;
+            count = this->requestMapCapacity;
         }
     } else {
-        this->unk74 = 0;
+        this->requestMapCapacity = 0;
         count = 0;
     }
-    this->unk78 = count;
+    this->requestMapFreeCount = count;
     this->unk7C = count;
-    ((void (*)(void* self /* src: GUESS (medium) */))sub_141211ec0)(&this->unk70);
-    ((void (*)(BSTEventSource* self /* src: GUESS (medium) */))sub_141211e00)((BSTEventSource*)&this->unk10);
+    ((void (*)(void* self /* src: GUESS (medium) */))sub_141211ec0)(&this->requestMap);
+    ((void (*)(BSTEventSource* self /* src: GUESS (medium) */))sub_141211e00)((BSTEventSource*)&this->eventSource);
     (*(void**)&BSPathEventManager_pInstance) = nullptr;
 }
 
@@ -322,9 +322,9 @@ unsigned BSPathEventManager::AddRequest(unsigned long long hashKey /* src: GUESS
     if (!hashKey)
         return 0xFFFFFFFFu;
     BSCRC32_CRC_8Bytes(&slot, hashKey);
-    Opaque_141211750_entries* bucketArray = (Opaque_141211750_entries*)*(void**)&this->unk90;  // src: GUESS (medium)
+    Opaque_141211750_entries* bucketArray = (Opaque_141211750_entries*)*(void**)&this->requestMapEntries;  // src: GUESS (medium)
     if (bucketArray) {
-        Struct_141211840_bucket* bucket = &((Struct_141211840_bucket*)bucketArray)[(uint64_t)((*(unsigned*)&slot) & (this->unk74 - 1))];  // src: GUESS (medium)
+        Struct_141211840_bucket* bucket = &((Struct_141211840_bucket*)bucketArray)[(uint64_t)((*(unsigned*)&slot) & (this->requestMapCapacity - 1))];  // src: GUESS (medium)
         bool atEnd = bucket->unk10 == 0;  // src: GUESS (medium)
         while (!atEnd) {
             if (bucket->unk00 == hashKey) {
@@ -334,7 +334,7 @@ unsigned BSPathEventManager::AddRequest(unsigned long long hashKey /* src: GUESS
                 break;
             }
             bucket = (Struct_141211840_bucket*)bucket->unk10;
-            atEnd = (char*)bucket == (char*)this->unk80;
+            atEnd = (char*)bucket == (char*)this->requestMapSentinel;
         }
     }
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -353,7 +353,7 @@ unsigned BSPathEventManager::AddRequest(unsigned long long hashKey /* src: GUESS
     }
     {
         Struct_141211840_newEntry* newEntry = (Struct_141211840_newEntry*)entry;  // src: GUESS (low)
-        BSScatterTable_Insert_11bc0((char*)&this->unk70, &key, &newEntry, &slot);
+        BSScatterTable_Insert_11bc0((char*)&this->requestMap, &key, &newEntry, &slot);
     }
 LABEL_14:
     counterValue = this->nextUniqueID;

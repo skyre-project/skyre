@@ -87,5 +87,5 @@ static_assert(offsetof(BSImagespaceShaderISDepthOfFieldBlurHCS, psConstantNames)
 static_assert(offsetof(BSImagespaceShaderISDepthOfFieldBlurHCS, samplerNames) == 0x168, "BSImagespaceShaderISDepthOfFieldBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderISDepthOfFieldBlurHCS, uavNames) == 0x180, "BSImagespaceShaderISDepthOfFieldBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderISDepthOfFieldBlurHCS, computeShader) == 0x198, "BSImagespaceShaderISDepthOfFieldBlurHCS layout");
-static_assert(offsetof(BSImagespaceShaderISDepthOfFieldBlurHCS, unk1A0) == 0x1A0, "BSImagespaceShaderISDepthOfFieldBlurHCS layout");
+static_assert(offsetof(BSImagespaceShaderISDepthOfFieldBlurHCS, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISDepthOfFieldBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderISDepthOfFieldBlurHCS, isComputeShader) == 0x1A1, "BSImagespaceShaderISDepthOfFieldBlurHCS layout");

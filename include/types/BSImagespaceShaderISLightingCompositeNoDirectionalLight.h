@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderISLightingCompositeNoDirectionalLight, 
 static_assert(offsetof(BSImagespaceShaderISLightingCompositeNoDirectionalLight, samplerNames) == 0x168, "BSImagespaceShaderISLightingCompositeNoDirectionalLight layout");
 static_assert(offsetof(BSImagespaceShaderISLightingCompositeNoDirectionalLight, uavNames) == 0x180, "BSImagespaceShaderISLightingCompositeNoDirectionalLight layout");
 static_assert(offsetof(BSImagespaceShaderISLightingCompositeNoDirectionalLight, computeShader) == 0x198, "BSImagespaceShaderISLightingCompositeNoDirectionalLight layout");
-static_assert(offsetof(BSImagespaceShaderISLightingCompositeNoDirectionalLight, unk1A0) == 0x1A0, "BSImagespaceShaderISLightingCompositeNoDirectionalLight layout");
+static_assert(offsetof(BSImagespaceShaderISLightingCompositeNoDirectionalLight, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISLightingCompositeNoDirectionalLight layout");
 static_assert(offsetof(BSImagespaceShaderISLightingCompositeNoDirectionalLight, isComputeShader) == 0x1A1, "BSImagespaceShaderISLightingCompositeNoDirectionalLight layout");

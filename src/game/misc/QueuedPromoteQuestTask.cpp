@@ -297,7 +297,7 @@ long long QueuedPromoteQuestTask::Finish_1403df6e0() {
     QueuedPromoteQuestTask* selfRef = this;  // src: GUESS (medium) (address of this passed by pointer)
     if (this)
         _InterlockedIncrement((volatile long*)&this->refCount);
-    void** mgr = (void**)ioMgr->unkE0;  // src: GUESS (medium) (manager object with vtable)
+    void** mgr = (void**)ioMgr->postProcessQueue;  // src: GUESS (medium) (manager object with vtable)
     int slotKey = this->unk10;  // src: GUESS (medium) (key packed in task header)
     unsigned char bucket = slotKey >> 16;  // src: GUESS (medium) (high bits select bucket)
     Struct_1403df6e0_entry* entry = (Struct_1403df6e0_entry*)((void**)((Struct_IOManager_unkE0*)mgr)->unk08)[bucket];  // src: GUESS (medium) (table entry for bucket)

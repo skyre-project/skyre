@@ -206,10 +206,10 @@ PathingDoor* PathingDoor::Construct(int value /* src: GUESS (low) */) {
         (*(void**)this) = PathingDoor_vftable;
         this->doorID = value;
         this->doorHandle = 0;
-        BSPathingLocation_ctor_b65c0(&this->unk18[0]);
-        BSPathingLocation_ctor_b65c0(&this->unk48[0]);
-        this->unk42 |= 2;
-        this->unk72 |= 2;
+        BSPathingLocation_ctor_b65c0(&this->thisSideLocation[0]);
+        BSPathingLocation_ctor_b65c0(&this->otherSideLocation[0]);
+        this->thisSideLocationFlags |= 2;
+        this->otherSideLocationFlags |= 2;
     } catch (...) {
         throw;
     }
@@ -229,8 +229,8 @@ unsigned int PathingDoor::GetStaticTypeID() {
 unsigned int PathingDoor::Read(PathingStreamMasterFileRead* arStream /* name src: FO4_PDB */) {
     SKD_FN(1404e0f00);
     ((void (*)(void*, void*))(*(PathingStreamMasterFileRead_vtbl**)(arStream))->DoReadNumericID_C)(arStream, &this->doorID);
-    this->unk42 |= 2;  // flag bit set on both status bytes
-    this->unk72 |= 2;
+    this->thisSideLocationFlags |= 2;  // flag bit set on both status bytes
+    this->otherSideLocationFlags |= 2;
     unsigned int value = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium)
     this->doorHandle = value;
     return value;  // src: GUESS (low)
@@ -376,7 +376,7 @@ unsigned int PathingDoor::IsClosing_1404e1200() {
 unsigned int PathingDoor::GetThisSideDoorLoc(void* outRec /* src: GUESS (medium) */) {
     SKD_FN(1404e12e0);
     bool bound;  // src: GUESS (medium)
-    unsigned char boundFlag = this->unk42 & 2;  // src: GUESS (medium)
+    unsigned char boundFlag = this->thisSideLocationFlags & 2;  // src: GUESS (medium)
     bound = (boundFlag == 0);
     if (boundFlag) {
         int handle = this->doorHandle;  // src: GUESS (medium)
@@ -405,13 +405,13 @@ unsigned int PathingDoor::GetThisSideDoorLoc(void* outRec /* src: GUESS (medium)
             void* targetRecord = TESObjectREFR_GetLinkedDoorTeleportPosition(ref);  // src: GUESS (medium)
             Buf b;
             const Rec* locResult = (const Rec*)pathingWorld->MakePathingLocation(b.d, targetRecord, parentCellRaw, worldspace);  // src: GUESS (medium) [retyped locResult -> Rec: GUESS (confidence: medium), read off the code]
-            BSPathingLocation_assign((Rec*)&this->unk18[0], locResult);
+            BSPathingLocation_assign((Rec*)&this->thisSideLocation[0], locResult);
             bound = true;
         }
         if (ref && ((_InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) - 1) & 0x3ff) == 0)
             static_cast<BSHandleRefObject&>(*ref).DeleteThis();
     }
-    BSPathingLocation_assign((Rec*)outRec, (const Rec*)&this->unk18[0]);
+    BSPathingLocation_assign((Rec*)outRec, (const Rec*)&this->thisSideLocation[0]);
     return (unsigned int)(bool)(bound);
 }
 
@@ -419,7 +419,7 @@ unsigned int PathingDoor::GetThisSideDoorLoc(void* outRec /* src: GUESS (medium)
 // sub_1404e1450: resolve cached form/handle for a1, refresh ref at a1+0x48, copy result to a2; returns refresh flag.
 unsigned int PathingDoor::GetOtherSideDoorLoc(char* arRetLocation /* name src: FO4_PDB */) {
     SKD_FN(1404e1450);
-    unsigned char stateBits /* src: GUESS (low) */ = this->unk72 & 2;
+    unsigned char stateBits /* src: GUESS (low) */ = this->otherSideLocationFlags & 2;
     bool refreshed /* src: GUESS (medium) */ = (stateBits == 0);
     if (stateBits) {
         int cachedHandle /* src: GUESS (low) */ = this->doorHandle;
@@ -454,7 +454,7 @@ unsigned int PathingDoor::GetOtherSideDoorLoc(char* arRetLocation /* name src: F
                 void* targetRecord /* src: GUESS (medium) */ = TESObjectREFR_GetLinkedDoorTeleportPosition((TESObjectREFR*)resolvedRef);
                 TmpBuf scratch /* src: GUESS (low) */;
                 void* pathingLocation /* src: GUESS (medium) */ = ((Pathing*)dataHandle)->MakePathingLocation(scratch.buf, targetRecord, ownerData, worldspace);
-                BSPathingLocation_assign((Rec*)&this->unk48[0], (const Rec*)pathingLocation);
+                BSPathingLocation_assign((Rec*)&this->otherSideLocation[0], (const Rec*)pathingLocation);
                 refreshed = true;
             }
             if (resolvedRefCopy) {
@@ -473,7 +473,7 @@ unsigned int PathingDoor::GetOtherSideDoorLoc(char* arRetLocation /* name src: F
             }
         }
     }
-    BSPathingLocation_assign((Rec*)arRetLocation, (const Rec*)&this->unk48[0]);
+    BSPathingLocation_assign((Rec*)arRetLocation, (const Rec*)&this->otherSideLocation[0]);
     return (unsigned int)(bool)(refreshed);
 }
 
@@ -620,10 +620,10 @@ long long PathingDoor::GetOtherSideDoor(long long* aspOutMatchingDoor /* name sr
                 *(void**)newDoor = PathingDoor_vftable;
                 newDoor->doorID = unk14Val;
                 newDoor->doorHandle = 0;
-                BSPathingLocation_ctor_b65c0(&newDoor->unk18[0]);
-                BSPathingLocation_ctor_b65c0(&door->unk48[0]);
-                door->unk42 |= 2;
-                door->unk72 |= 2;
+                BSPathingLocation_ctor_b65c0(&newDoor->thisSideLocation[0]);
+                BSPathingLocation_ctor_b65c0(&door->otherSideLocation[0]);
+                door->thisSideLocationFlags |= 2;
+                door->otherSideLocationFlags |= 2;
             } else {
                 door = 0;
             }
@@ -747,8 +747,8 @@ void* PathingDoor::DeletingDtor(char flags /* src: GUESS (medium) */) {
     SKD_FN(1404e2030);
     PathingDoor* base = this;  // byte view for the member offsets below (src: GUESS (low))
     *(void**)base = PathingDoor_vftable;
-    BSPathingLocation_dtor_b6ab0(&base->unk48[0]);  // src: GUESS (low)
-    BSPathingLocation_dtor_b6ab0(&base->unk18[0]);  // src: GUESS (low)
+    BSPathingLocation_dtor_b6ab0(&base->otherSideLocation[0]);  // src: GUESS (low)
+    BSPathingLocation_dtor_b6ab0(&base->thisSideLocation[0]);  // src: GUESS (low)
     *(void**)base = BSPathingDoor_vftable;
     if (flags & 1)
         operator_delete_sized(base, 0x78);
@@ -760,8 +760,8 @@ void* PathingDoor::DeletingDtor(char flags /* src: GUESS (medium) */) {
 void* PathingDoor::Destruct_1404e0dc0() {
     SKD_FN(1404e0dc0);
     (*(void**)this) = PathingDoor_vftable;
-    BSPathingLocation_dtor_b6ab0(&this->unk48[0]);
-    BSPathingLocation_dtor_b6ab0(&this->unk18[0]);
+    BSPathingLocation_dtor_b6ab0(&this->otherSideLocation[0]);
+    BSPathingLocation_dtor_b6ab0(&this->thisSideLocation[0]);
     (*(void**)this) = BSPathingDoor_vftable;
     return BSPathingDoor_vftable;
 }

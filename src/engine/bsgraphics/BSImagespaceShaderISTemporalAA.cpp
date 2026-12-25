@@ -46,7 +46,7 @@ BSImagespaceShaderISTemporalAA* BSImagespaceShaderISTemporalAA::BSImagespaceShad
     imagespace::ReserveMore(imagespace::PixelConstantNames(this), 6);
     imagespace::Add(imagespace::PixelConstantNames(this), kPixelConstants);
     imagespace::Add(imagespace::SamplerNames(this), kSamplers);
-    this->unk1A0 = true;
+    this->skipsGeometrySetup = true;
     this->isComputeShader = false;
     this->BSImagespaceShader::LoadShaders();
     return this;

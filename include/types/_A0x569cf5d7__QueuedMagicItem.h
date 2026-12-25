@@ -51,8 +51,8 @@ struct _A0x569cf5d7__QueuedMagicItem : public AnimationSystemUtils__TESModelAndA
 
 static_assert(sizeof(_A0x569cf5d7__QueuedMagicItem) == 0xA8, "_A0x569cf5d7__QueuedMagicItem layout");
 static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, refCount) == 0x08, "_A0x569cf5d7__QueuedMagicItem layout");
-static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, unk0C) == 0x0C, "_A0x569cf5d7__QueuedMagicItem layout");
-static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, unk10) == 0x10, "_A0x569cf5d7__QueuedMagicItem layout");
+static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, taskState) == 0x0C, "_A0x569cf5d7__QueuedMagicItem layout");
+static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, taskKey) == 0x10, "_A0x569cf5d7__QueuedMagicItem layout");
 static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, context) == 0x18, "_A0x569cf5d7__QueuedMagicItem layout");
 static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, parent) == 0x20, "_A0x569cf5d7__QueuedMagicItem layout");
 static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, children) == 0x28, "_A0x569cf5d7__QueuedMagicItem layout");
@@ -62,8 +62,8 @@ static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, state) == 0x40, "_A0x569cf
 static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, next) == 0x48, "_A0x569cf5d7__QueuedMagicItem layout");
 static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, busyCount) == 0x50, "_A0x569cf5d7__QueuedMagicItem layout");
 static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, unk54) == 0x54, "_A0x569cf5d7__QueuedMagicItem layout");
-static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, unk58) == 0x58, "_A0x569cf5d7__QueuedMagicItem layout");
-static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, unk60) == 0x60, "_A0x569cf5d7__QueuedMagicItem layout");
+static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, entryCapacity) == 0x58, "_A0x569cf5d7__QueuedMagicItem layout");
+static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, entryData) == 0x60, "_A0x569cf5d7__QueuedMagicItem layout");
 static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, unk70) == 0x70, "_A0x569cf5d7__QueuedMagicItem layout");
 static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, artObject) == 0x78, "_A0x569cf5d7__QueuedMagicItem layout");
 static_assert(offsetof(_A0x569cf5d7__QueuedMagicItem, unk80) == 0x80, "_A0x569cf5d7__QueuedMagicItem layout");

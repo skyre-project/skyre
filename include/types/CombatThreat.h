@@ -37,25 +37,25 @@ struct CombatThreat : public CombatObject {
 
     // flat union member was: const CombatThreat_vtbl* vtbl;                // classhdr: vtable access
 
-    uint32_t unk10;                           // 10  std::uint32_t
-    int32_t unk14;                            // 14  std::int32_t
-    uint32_t unk18;                           // 18  std::uint32_t
-    uint32_t unk1C;                           // 1C  std::uint32_t
-    uint32_t unk20;                           // 20  std::uint32_t
-    uint32_t unk24;                           // 24  std::uint32_t
-    uint32_t unk28;                           // 28  std::uint32_t
-    uint32_t unk2C;                           // 2C  std::uint32_t
-    float lock;                               // 30  // src: GUESS (confidence: high) +0x30 (old: unk30)
-    uint8_t unk34[4];                         // 34  std::uint8_t [0x4]
-    uint64_t unk38;                           // 38  std::uint64_t
-    uint8_t unk40[4];                         // 40  std::uint8_t [0x4]
-    int32_t unk44;                            // 44  std::int32_t
-    void* unk48;                              // 48  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
-    void* unk50;                              // 50  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
-    float unk58;                              // 58
-    float unk5C;                              // 5C  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
-    uint32_t unk60;                           // 60  std::uint32_t  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
-    uint32_t unk64;                           // 64  std::uint32_t  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
+    uint32_t sourceFormID;                    // 10  std::uint32_t  // src: GUESS (confidence: high) (form ID of the source reference, saved with SaveFormID)
+    int32_t sourceHandle;                     // 14  std::int32_t  // src: GUESS (confidence: high) (handle of the source reference, resolved each update to refresh position and angle)
+    uint32_t positionX;                       // 18  std::uint32_t  // src: GUESS (confidence: high) (first of three source coordinates, used as the shape origin and in distance checks)
+    uint32_t positionY;                       // 1C  std::uint32_t  // src: GUESS (confidence: high) (second source coordinate, used with the x and z position in distance checks)
+    uint32_t positionZ;                       // 20  std::uint32_t  // src: GUESS (confidence: high) (third source coordinate, used with the x and y position in distance checks)
+    uint32_t angleX;                          // 24  std::uint32_t  // src: GUESS (confidence: high) (first of three angles copied from the source and used to build the cone rotation matrix)
+    uint32_t angleY;                          // 28  std::uint32_t  // src: GUESS (confidence: high) (second of the three source angles passed to the rotation matrix)
+    uint32_t angleZ;                          // 2C  std::uint32_t  // src: GUESS (confidence: high) (third of the three source angles passed to the rotation matrix)
+    float radius;                             // 30  // src: GUESS (confidence: high) (radius of the shape CreateCollisionShape builds around the threat)
+    uint8_t damage[4];                        // 34  std::uint8_t [0x4]  // src: GUESS (confidence: medium) (given the summed weapon and spell damage, totalled over threats and divided by health)
+    uint64_t coneLengthAndAngle;              // 38  std::uint64_t  // src: GUESS (confidence: medium) (two floats: length of the cone along the rotation, then its angle in radians)
+    uint8_t expireTime[4];                    // 40  std::uint8_t [0x4]  // src: GUESS (confidence: high) (set to the AI timer plus a lifetime, the threat is dropped once the timer passes it)
+    int32_t shooterHandle;                    // 44  std::int32_t  // src: GUESS (confidence: high) (copied from a projectile's shooter; that actor skips the threat in location checks)
+    void* cachedNode;                         // 48  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (3D node last seen for a non-projectile source, the body is looked up again if it changes)
+    void* cachedRigidBody;                    // 50  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (rigid body of the cached node, its linear velocity gives the threat velocity)
+    float velocityX;                          // 58  // src: GUESS (confidence: high) (filled by GetLinearVelocity, scaled by a time to sweep the threat shape)
+    float velocityY;                          // 5C  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (second velocity component, multiplied by the time scale when building the shape)
+    uint32_t velocityZ;                       // 60  std::uint32_t  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (third velocity component, multiplied by the time scale when building the shape)
+    uint32_t velocityUpdateTime;              // 64  std::uint32_t  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (starts at minimum float, velocity is refreshed when it is older than the cache time)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void InitFromReference(Struct_140863620* src, float paramA /* src: GUESS (low) */, float paramB /* src: GUESS (low) */, float timeOffset /* src: GUESS (medium) */); // sub_140863620
@@ -72,22 +72,22 @@ struct CombatThreat : public CombatObject {
 static_assert(sizeof(CombatThreat) == 0x68, "CombatThreat layout");
 static_assert(offsetof(CombatThreat, _refCount) == 0x08, "CombatThreat layout");
 static_assert(offsetof(CombatThreat, unk0C) == 0x0C, "CombatThreat layout");
-static_assert(offsetof(CombatThreat, unk10) == 0x10, "CombatThreat layout");
-static_assert(offsetof(CombatThreat, unk14) == 0x14, "CombatThreat layout");
-static_assert(offsetof(CombatThreat, unk18) == 0x18, "CombatThreat layout");
-static_assert(offsetof(CombatThreat, unk1C) == 0x1C, "CombatThreat layout");
-static_assert(offsetof(CombatThreat, unk20) == 0x20, "CombatThreat layout");
-static_assert(offsetof(CombatThreat, unk24) == 0x24, "CombatThreat layout");
-static_assert(offsetof(CombatThreat, unk28) == 0x28, "CombatThreat layout");
-static_assert(offsetof(CombatThreat, unk2C) == 0x2C, "CombatThreat layout");
-static_assert(offsetof(CombatThreat, lock) == 0x30, "CombatThreat layout");
-static_assert(offsetof(CombatThreat, unk34) == 0x34, "CombatThreat layout");
-static_assert(offsetof(CombatThreat, unk38) == 0x38, "CombatThreat layout");
-static_assert(offsetof(CombatThreat, unk40) == 0x40, "CombatThreat layout");
-static_assert(offsetof(CombatThreat, unk44) == 0x44, "CombatThreat layout");
-static_assert(offsetof(CombatThreat, unk48) == 0x48, "CombatThreat layout");
-static_assert(offsetof(CombatThreat, unk50) == 0x50, "CombatThreat layout");
-static_assert(offsetof(CombatThreat, unk58) == 0x58, "CombatThreat layout");
-static_assert(offsetof(CombatThreat, unk5C) == 0x5C, "CombatThreat layout");
-static_assert(offsetof(CombatThreat, unk60) == 0x60, "CombatThreat layout");
-static_assert(offsetof(CombatThreat, unk64) == 0x64, "CombatThreat layout");
+static_assert(offsetof(CombatThreat, sourceFormID) == 0x10, "CombatThreat layout");
+static_assert(offsetof(CombatThreat, sourceHandle) == 0x14, "CombatThreat layout");
+static_assert(offsetof(CombatThreat, positionX) == 0x18, "CombatThreat layout");
+static_assert(offsetof(CombatThreat, positionY) == 0x1C, "CombatThreat layout");
+static_assert(offsetof(CombatThreat, positionZ) == 0x20, "CombatThreat layout");
+static_assert(offsetof(CombatThreat, angleX) == 0x24, "CombatThreat layout");
+static_assert(offsetof(CombatThreat, angleY) == 0x28, "CombatThreat layout");
+static_assert(offsetof(CombatThreat, angleZ) == 0x2C, "CombatThreat layout");
+static_assert(offsetof(CombatThreat, radius) == 0x30, "CombatThreat layout");
+static_assert(offsetof(CombatThreat, damage) == 0x34, "CombatThreat layout");
+static_assert(offsetof(CombatThreat, coneLengthAndAngle) == 0x38, "CombatThreat layout");
+static_assert(offsetof(CombatThreat, expireTime) == 0x40, "CombatThreat layout");
+static_assert(offsetof(CombatThreat, shooterHandle) == 0x44, "CombatThreat layout");
+static_assert(offsetof(CombatThreat, cachedNode) == 0x48, "CombatThreat layout");
+static_assert(offsetof(CombatThreat, cachedRigidBody) == 0x50, "CombatThreat layout");
+static_assert(offsetof(CombatThreat, velocityX) == 0x58, "CombatThreat layout");
+static_assert(offsetof(CombatThreat, velocityY) == 0x5C, "CombatThreat layout");
+static_assert(offsetof(CombatThreat, velocityZ) == 0x60, "CombatThreat layout");
+static_assert(offsetof(CombatThreat, velocityUpdateTime) == 0x64, "CombatThreat layout");

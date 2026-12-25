@@ -452,7 +452,7 @@ void BSFaceGenAnimationData::ResetKeyFrames(float f /* src: GUESS (low) */, unsi
 void BSFaceGenAnimationData::SetEnabled(char state /* src: GUESS (medium) */) {
     SKD_FN(140423d40);
     // Byte at 0x21B (unk21B in the header) is kept as a raw char access: the code compares it as signed char.
-    if (state != *((char*)&this->unk21B)) {
+    if (state != *((char*)&this->isExternalOverrideEnabled)) {
         if (state) {
             // Reset and activate the three keyframes at 0x40, 0x60, 0x80 (expressionKeyFrame2, modifierKeyFrame, phenomeKeyFrame).
             BSFaceGenKeyframeMultiple_SetTimer((BSFaceGenKeyframeMultiple*)&this->expressionKeyFrame2, 0.0f);
@@ -462,7 +462,7 @@ void BSFaceGenAnimationData::SetEnabled(char state /* src: GUESS (medium) */) {
             BSFaceGenKeyframeMultiple_SetTimer((BSFaceGenKeyframeMultiple*)&this->phenomeKeyFrame, 0.0f);
             (*(void (**)(void*, char))(*(char**)&this->phenomeKeyFrame + 0x20))(&this->phenomeKeyFrame, 1);
         }
-        this->unk21B = state;
+        this->isExternalOverrideEnabled = state;
     }
 }
 
@@ -473,15 +473,15 @@ void BSFaceGenAnimationData::SetEnabled(char state /* src: GUESS (medium) */) {
 // fade factor <= 0; +0xc0/+0x100/+0x140 when == 0), release the lock, set +0x215. Both paths set +0x217.
 unsigned BSFaceGenAnimationData::ToggleCompositeEffect(char enable /* src: GUESS (medium) */, char targetZero /* src: GUESS (low) */) {
     SKD_FN(140424410);
-    unsigned char state = this->unk21A;  // src: GUESS (medium)
+    unsigned char state = this->isDead;  // src: GUESS (medium)
     unsigned result;  // src: GUESS (medium)
     if (enable != 0) {
         if (state != 0) return state;
         result = this->Reset(targetZero ? 0.0f : 1.0f, true, true, false, true);
-        this->unk21A = enable;
+        this->isDead = enable;
     } else {
         if (state == 0) return 0;
-        this->unk21A = 0;
+        this->isDead = 0;
         float fadeFactor = targetZero ? 0.0f : 1.0f;  // src: GUESS (medium)
         unsigned* lock = (unsigned*)&this->lock;  // src: GUESS (medium)
         BSRecursiveLock_Lock(lock, 0);
@@ -533,7 +533,7 @@ unsigned BSFaceGenAnimationData::ToggleCompositeEffect(char enable /* src: GUESS
         }
         ((Struct_140424410_this*)this)->unk215 = 1;
     }
-    this->unk217 = 1;
+    this->hasChanged = 1;
     return result;
 }
 
@@ -750,7 +750,7 @@ bool BSFaceGenAnimationData::UpdateEyeMovement(float dt /* src: GUESS (medium) *
     SKD_FN(1404256e0);
     Struct_1404256e0_lk* lk = (Struct_1404256e0_lk*)&this->lock;  // recursive lock at 0x220
     BSRecursiveLock_Lock((unsigned*)lk, 0);
-    unsigned char state = this->unk21A;  // src: GUESS (low)
+    unsigned char state = this->isDead;  // src: GUESS (low)
     bool result = (state == 0);  // src: GUESS (medium)
     if (!state) {
         result = true;
@@ -802,13 +802,13 @@ void BSFaceGenAnimationData::UpdateHeadTracking(void* out__p, float deltaTime /*
     SKD_FN(140425fe0);
     M3* out /* src: GUESS (medium) */ = (M3*)out__p;
     *out = NiMatrix3_IDENTITY;
-    if (this->unk21A != 0)
+    if (this->isDead != 0)
         return;
 
     float curYaw = *(float*)&this->nk1B4;  // src: GUESS (medium)
     float diffYaw = (*(float*)&this->unk1F0) - curYaw;  // src: GUESS (medium)
     float curPitch = *(float*)&this->unk1B8;  // src: GUESS (medium)
-    float diffPitch = (*(float*)&this->unk1F4) - curPitch;  // src: GUESS (medium)
+    float diffPitch = (*(float*)&this->headPitchTarget) - curPitch;  // src: GUESS (medium)
 
     if (diffYaw > kFloat_3p141593)
         diffYaw += kFloat_Neg6p283185;
@@ -820,7 +820,7 @@ void BSFaceGenAnimationData::UpdateHeadTracking(void* out__p, float deltaTime /*
     if (diffPitch < kFloat_Neg3p141593)
         diffPitch += kFloat_6p283185;
 
-    float stepYaw = deltaTime * (*(float*)&this->unk1DC);  // src: GUESS (medium)
+    float stepYaw = deltaTime * (*(float*)&this->headHeadingSpeed);  // src: GUESS (medium)
     float stepPitch = deltaTime * (*(float*)&this->unk1E0);  // src: GUESS (medium)
 
     if (diffYaw <= stepYaw)
@@ -837,7 +837,7 @@ void BSFaceGenAnimationData::UpdateHeadTracking(void* out__p, float deltaTime /*
     float limPitchMin = clamp_max(clamp_min(fTrackMinZ * degToRad, 0.0f), kFloat_Neg1p570796);  // src: GUESS (medium)
     float limPitchMax = clamp_min(clamp_max(fTrackMaxZ * degToRad, 0.0f), kFloat_1p570796);  // src: GUESS (medium)
 
-    float baseYaw = *(float*)&this->unk1AC;  // src: GUESS (medium)
+    float baseYaw = *(float*)&this->headBaseHeading;  // src: GUESS (medium)
     float maxYaw = limYaw * kFloat_0p75 + baseYaw;  // src: GUESS (medium)
     float minYaw = baseYaw - limYaw * kFloat_0p75;  // src: GUESS (medium)
 
@@ -847,7 +847,7 @@ void BSFaceGenAnimationData::UpdateHeadTracking(void* out__p, float deltaTime /*
         *(float*)&this->nk1B4 = minYaw;
     }
 
-    float basePitch = *(float*)&this->unk1B0;  // src: GUESS (medium)
+    float basePitch = *(float*)&this->headBasePitch;  // src: GUESS (medium)
     float maxPitch = limPitchMax * kFloat_0p5_copy3 + basePitch;  // src: GUESS (medium)
     float minPitch = limPitchMin * kFloat_0p5_copy3 + basePitch;  // src: GUESS (medium)
     float checkPitch = *(float*)&this->unk1B8;  // src: GUESS (medium)
@@ -936,7 +936,7 @@ long long BSFaceGenAnimationData::SetFloatParameter(unsigned index /* src: GUESS
     blk.c = 0;
     for (int i = 0; i < 12; ++i) blk.v[i] = 0.0f;
     // Flags at 0x21A/0x21D/0x21E gate the write.
-    if (!this->exprOverride && !this->unk21A && !this->unk21D) {
+    if (!this->exprOverride && !this->isDead && !this->unk21D) {
         returnValue = index + 7;
         if (index <= 7) {
             blk.v[index + 7] = value;
@@ -1001,19 +1001,19 @@ unsigned BSFaceGenAnimationData::Update_140424ae0(float seconds, unsigned char i
     SKD_FN(140424ae0);
     using namespace face_animation;
     BSRecursiveLock_Lock((unsigned*)&this->lock, 0);
-    this->unk217 = false;  // has anything changed?
+    this->hasChanged = false;  // has anything changed?
     if (isBlinking) this->UpdateBlinking(seconds);
-    const bool isDead = this->unk21A != 0;
+    const bool isDead = this->isDead != 0;
     if (isDead && !AreEyesShut(this) && this->eyesBlinkingStage != kShut) {
         ResetFace(this);
         ShutEyes(this);
-        this->unk217 = true;
+        this->hasChanged = true;
         this->eyesBlinkingStage = kShut;
         this->eyesBlinkingTimer = 0.0f;
     }
     if (seconds > 0.0f) {
         // What is set from outside is taken over only while there is something set, and once more when `unk21B` has just been set.
-        const bool takesAll = this->unk21B && !this->unk21C;
+        const bool takesAll = this->isExternalOverrideEnabled && !this->unk21C;
 
         const bool hasExpression = Methods(this->expressionKeyFrame)->TransitionUpdate(seconds, this->transitionTargetKeyFrame);
         const bool isExpressionSet = takesAll || Methods(this->expressionKeyFrame2)->NotZero();
@@ -1031,13 +1031,13 @@ unsigned BSFaceGenAnimationData::Update_140424ae0(float seconds, unsigned char i
         const bool isCustomSet = takesAll || Methods(this->customKeyFrame)->NotZero();
         if (isCustomSet) Methods(this->custom3)->Copy((BSFaceGenKeyframe*)&this->customKeyFrame);
 
-        this->unk217 |= hasNewExpression || hasNewModifiers || hasNewPhonemes || isCustomSet;
+        this->hasChanged |= hasNewExpression || hasNewModifiers || hasNewPhonemes || isCustomSet;
         if (const LipAnimation* const speech = SpeechOf(this))
             if (this->phoneme1.timer > speech->EndTime()) ReleaseSpeech(this);
     }
-    this->unk21C = this->unk21B;
+    this->unk21C = this->isExternalOverrideEnabled;
     Unlock((unsigned*)&this->lock);
-    return this->unk217;
+    return this->hasChanged;
 }
 
 // sub_1404231a0  name: BSFaceGenAnimationData::ReleaseLipHandleIfFinished  // src: FO4_PDB (?ReleaseLipHandleIfFinished@BSFaceGenAnimationData@@IEAAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.6, 4.3 above the next one)

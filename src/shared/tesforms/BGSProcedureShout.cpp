@@ -269,7 +269,7 @@ __forceinline float& StateTime(BGSProcedureShoutExecState* state) {
 }
 
 __forceinline bool DestinationReady(BGSProcedureShoutExecState* state) {
-    return state->unk18 && ((TestFn)((const IAIWorldLocation_vtbl*)(VTable(state->unk18)))->IsValid)(state->unk18);  // class: GUESS (confidence: medium) (read, not recorded)
+    return state->shoutLocation && ((TestFn)((const IAIWorldLocation_vtbl*)(VTable(state->shoutLocation)))->IsValid)(state->shoutLocation);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
 __forceinline HandleEntry* SkipFree(HandleEntry* entry, HandleEntry* end) {
@@ -467,11 +467,11 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
     float degToRad = kFloat_0p01745329;
     RefPtr lookTarget;  // the target to face at the end, when both it and the actor are inside the shout location
 
-    if (state->unk14 == kShoutState_Finishing) {
+    if (state->shoutState == kShoutState_Finishing) {
         RefPtr target;
-        BSPointerHandleManagerInterface_GetSmartPointer(&state->unk34, &target.p);
-        if (((ActorTestFn)((const IAIWorldLocation_vtbl*)(VTable(state->unk18)))->IsInSameSpaceAs)(state->unk18, actor) &&  // class: GUESS (confidence: medium) (read, not recorded)
-            ((ActorTestFn)((const IAIWorldLocation_vtbl*)(VTable(state->unk18)))->IsInSameSpaceAs)(state->unk18, target.p) && target.p) {  // class: GUESS (confidence: medium) (read, not recorded)
+        BSPointerHandleManagerInterface_GetSmartPointer(&state->targetHandle, &target.p);
+        if (((ActorTestFn)((const IAIWorldLocation_vtbl*)(VTable(state->shoutLocation)))->IsInSameSpaceAs)(state->shoutLocation, actor) &&  // class: GUESS (confidence: medium) (read, not recorded)
+            ((ActorTestFn)((const IAIWorldLocation_vtbl*)(VTable(state->shoutLocation)))->IsInSameSpaceAs)(state->shoutLocation, target.p) && target.p) {  // class: GUESS (confidence: medium) (read, not recorded)
             _InterlockedIncrement((volatile long*)&((Struct_140483b70_p*)target.p)->unk28[0]);
             lookTarget.p = target.p;
         }
@@ -514,7 +514,7 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
             return;
         }
 
-        if (!state->unk28 && !state->unk30) {
+        if (!state->unk28 && !state->shoutObjectType) {
             // Package parameter 1: the shout itself, or the kind of shout to use.
             Opaque_140483b70_shoutRef* shoutRef = (Opaque_140483b70_shoutRef*)((PackageParam*)((void* (*)(void* params, unsigned index, void* package))BGSProcedureBase_ParameterArray_GetParam)(params, 1, package))->dataRef;
             switch (PackageTarget_GetTargType((char*)shoutRef)) {
@@ -522,13 +522,13 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
                 TESShout* shout = (TESShout*)PackageTarget_GetTargObject((char*)shoutRef);
                 if (shout && ((TESForm*)shout)->formType == 0x77) {
                     state->unk28 = shout;
-                    state->unk30 = TESPackage_GetObjectTypeFromForm(shout);
+                    state->shoutObjectType = TESPackage_GetObjectTypeFromForm(shout);
                 }
                 break;
             }
             case 2:
                 state->unk28 = nullptr;
-                state->unk30 = PackageTarget_GetTargObjectType((char*)shoutRef);
+                state->shoutObjectType = PackageTarget_GetTargObjectType((char*)shoutRef);
                 break;
             case 0:
             case 3:
@@ -536,8 +536,8 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
                 BGSProcessContext_SetNodeFailed((char*)context);
                 break;
             }
-            if (!state->unk28 && !state->unk30) {
-                state->unk14 = kShoutState_NoShoutChosen;
+            if (!state->unk28 && !state->shoutObjectType) {
+                state->shoutState = kShoutState_NoShoutChosen;
                 Actor_ClearLookAtTarget(actor);
                 AIProcess_SetScriptHeadtrackTarget((char*)process, nullptr);
                 return;
@@ -545,7 +545,7 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
         }
 
         RefPtr target;
-        BSPointerHandleManagerInterface_GetSmartPointer(&state->unk34, &target.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(&state->targetHandle, &target.p);
         if (!target.p) {
             // Package parameter 2: the target selector; try its choices until one gives a handle.
             void* selectContext[2] = {actor, context->info->owner};
@@ -553,43 +553,43 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
             char* selector = param ? param - 8 : nullptr;
             typedef unsigned int* (*SelectFn)(void*, unsigned int*, void**);
             unsigned int handle;
-            state->unk34 = *((SelectFn)((const IAIWorldLocation_vtbl*)(VTable(selector)))->GetRefDistanceSqFrom)(selector, &handle, selectContext);  // class: GUESS (confidence: low) (read, not recorded)
-            while (state->unk34 == BSUntypedPointerHandle_16_10_hNull && ((TestFn)((const IAIWorldLocation_vtbl*)(VTable(selector)))->GetParentCell)(selector)) {  // class: GUESS (confidence: low) (read, not recorded)
+            state->targetHandle = *((SelectFn)((const IAIWorldLocation_vtbl*)(VTable(selector)))->GetRefDistanceSqFrom)(selector, &handle, selectContext);  // class: GUESS (confidence: low) (read, not recorded)
+            while (state->targetHandle == BSUntypedPointerHandle_16_10_hNull && ((TestFn)((const IAIWorldLocation_vtbl*)(VTable(selector)))->GetParentCell)(selector)) {  // class: GUESS (confidence: low) (read, not recorded)
                 ((void (*)(void*))((const IAIWorldLocation_vtbl*)(VTable(selector)))->GetWorldSpace)(selector);  // class: GUESS (confidence: low) (read, not recorded)
-                state->unk34 = *((SelectFn)((const IAIWorldLocation_vtbl*)(VTable(selector)))->GetRefDistanceSqFrom)(selector, &handle, selectContext);  // class: GUESS (confidence: low) (read, not recorded)
+                state->targetHandle = *((SelectFn)((const IAIWorldLocation_vtbl*)(VTable(selector)))->GetRefDistanceSqFrom)(selector, &handle, selectContext);  // class: GUESS (confidence: low) (read, not recorded)
             }
-            BSPointerHandleManagerInterface_GetSmartPointer(&state->unk34, &target.p);
+            BSPointerHandleManagerInterface_GetSmartPointer(&state->targetHandle, &target.p);
         }
 
         if (!target.p) {
-            state->unk14 = kShoutState_NoTarget;
+            state->shoutState = kShoutState_NoTarget;
         } else {
-            unsigned int targetHandle = state->unk34;
+            unsigned int targetHandle = state->targetHandle;
             process->SetTarget(actor, &targetHandle);
-            if (((ActorTestFn)((const IAIWorldLocation_vtbl*)(VTable(state->unk18)))->IsInSameSpaceAs)(state->unk18, actor) &&  // class: GUESS (confidence: medium) (read, not recorded)
-                ((ActorTestFn)((const IAIWorldLocation_vtbl*)(VTable(state->unk18)))->IsInSameSpaceAs)(state->unk18, target.p)) {  // class: GUESS (confidence: medium) (read, not recorded)
+            if (((ActorTestFn)((const IAIWorldLocation_vtbl*)(VTable(state->shoutLocation)))->IsInSameSpaceAs)(state->shoutLocation, actor) &&  // class: GUESS (confidence: medium) (read, not recorded)
+                ((ActorTestFn)((const IAIWorldLocation_vtbl*)(VTable(state->shoutLocation)))->IsInSameSpaceAs)(state->shoutLocation, target.p)) {  // class: GUESS (confidence: medium) (read, not recorded)
                 _InterlockedIncrement((volatile long*)&((Struct_140483b70_p*)target.p)->unk28[0]);
                 lookTarget.p = target.p;
             }
 
-            if (holdPosition || ((ActorTestFn)((const IAIWorldLocation_vtbl*)(VTable(state->unk18)))->IsRefAt)(state->unk18, actor)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                state->unk10 = kShoutPosition_Ready;
+            if (holdPosition || ((ActorTestFn)((const IAIWorldLocation_vtbl*)(VTable(state->shoutLocation)))->IsRefAt)(state->shoutLocation, actor)) {  // class: GUESS (confidence: medium) (read, not recorded)
+                state->shoutPosition = kShoutPosition_Ready;
             } else {
                 // Not at the shout location yet: run a travel procedure to it.
-                if (!state->unk20) {
+                if (!state->travelState) {
                     void* travel = nullptr;
                     Opaque_140483b70_creator* creator = (Opaque_140483b70_creator*)BSTScatterTable_Lookup_5d070((char*)sub_14045adc0(), &(*(unsigned long long*)&BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName));
                     if (creator)
                         travel = ((void* (*)(void*))((const AutoRegisterCreator_vtbl*)(VTable(creator)))->Create)(creator);  // class: GUESS (confidence: medium) (read, not recorded)
-                    state->unk20 = travel;
-                    ((long long (*)(void* travelState, void* destination))BGSProcedureTravelExecState_Init)(travel, state->unk18);
+                    state->travelState = travel;
+                    ((long long (*)(void* travelState, void* destination))BGSProcedureTravelExecState_Init)(travel, state->shoutLocation);
                 }
-                if (state->unk20)
-                    ((long long (*)(void* travelState, void** context, unsigned char rideHorse))BGSProcedureTravelExecState_Process)(state->unk20, (void**)context, 0);
-                state->unk10 = kShoutPosition_Moving;
+                if (state->travelState)
+                    ((long long (*)(void* travelState, void** context, unsigned char rideHorse))BGSProcedureTravelExecState_Process)(state->travelState, (void**)context, 0);
+                state->shoutPosition = kShoutPosition_Moving;
             }
 
-            if (!state->unk28 && state->unk30 == 0x1C) {
+            if (!state->unk28 && state->shoutObjectType == 0x1C) {
                 // Any shout of the actor's own spell list will do.
                 Struct_140483b70_base* base = (Struct_140483b70_base*)actor->data.objectReference;
                 for (unsigned int i = 0;; ++i) {
@@ -605,7 +605,7 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
             }
 
             if (!state->unk28) {
-                state->unk14 = kShoutState_NoShoutFound;
+                state->shoutState = kShoutState_NoShoutFound;
             } else {
                 bool avoidOthers = ParamIsTrue(params, 3, package);
                 actor->SetSelectedPower((long long*)state->unk28);
@@ -631,29 +631,29 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
                                 StateTime(state) = time > 0.0f ? time : 0.0f;
                             } else {
                                 unsigned int castState = sub_1406d9250((char*)actor);
-                                if (state->unk14 != kShoutState_Starting || (castState != 0 && castState != 6)) {
+                                if (state->shoutState != kShoutState_Starting || (castState != 0 && castState != 6)) {
                                     float time = context->info->deltaTime + StateTime(state);
                                     StateTime(state) = time < fAIShoutMinAimSeconds ? time : fAIShoutMinAimSeconds;
                                 }
                             }
                         }
                     } else if (!process->AimAtTarget(actor, (TESObjectREFR*)target.p, 0, fAIShoutToleranceDegrees * degToRad)) {
-                        state->unk10 = kShoutPosition_Turning;
+                        state->shoutPosition = kShoutPosition_Turning;
                     }
                 }
                 if (avoidOthers && IsShoutBlocked(actor, target.p, degToRad))
-                    state->unk10 = kShoutPosition_Blocked;
+                    state->shoutPosition = kShoutPosition_Blocked;
 
-                switch (state->unk14) {
+                switch (state->shoutState) {
                 case kShoutState_WaitForIdle:
                     if (sub_1406d9250((char*)actor) == 0)
-                        state->unk14 = kShoutState_Position;
+                        state->shoutState = kShoutState_Position;
                     break;
                 case kShoutState_Position: {
-                    if (state->unk10 != kShoutPosition_Ready)
+                    if (state->shoutPosition != kShoutPosition_Ready)
                         break;
                     RefPtr shoutTarget;
-                    BSPointerHandleManagerInterface_GetSmartPointer(&state->unk34, &shoutTarget.p);
+                    BSPointerHandleManagerInterface_GetSmartPointer(&state->targetHandle, &shoutTarget.p);
                     if (!shoutTarget.p)
                         break;
                     TESShout* shout = state->unk28;
@@ -662,13 +662,13 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
                         break;
                     if (caster->currentSpell) {
                         caster->ReleaseCast(nullptr, 1);
-                        state->unk14 = kShoutState_Finishing;
+                        state->shoutState = kShoutState_Finishing;
                     } else {
                         caster = ShoutCaster(actor);
                         ((void (*)(void*))((const MagicCaster_vtbl*)(VTable(caster)))->SetSkipCheckCast)(caster);  // class: GUESS (confidence: medium) (read, not recorded)
                         if (actor->Shout(shout, TESShout_GetHighestVariation(shout), (Actor*)shoutTarget.p)) {
                             StateTime(state) = 0.0f;
-                            state->unk14 = kShoutState_Starting;
+                            state->shoutState = kShoutState_Starting;
                         }
                     }
                     break;
@@ -676,12 +676,12 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
                 case kShoutState_Starting: {
                     unsigned int castState = sub_1406d9250((char*)actor);
                     if (castState == 5) {
-                        state->unk14 = kShoutState_Shouting;
+                        state->shoutState = kShoutState_Shouting;
                     } else if (castState == 0 || castState == 6) {
                         StateTime(state) = context->info->deltaTime + StateTime(state);
                         if (StateTime(state) > fAIShoutRetryDelaySeconds) {
                             StateTime(state) = 0.0f;
-                            state->unk14 = kShoutState_WaitForIdle;
+                            state->shoutState = kShoutState_WaitForIdle;
                         }
                     }
                     break;
@@ -689,7 +689,7 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
                 case kShoutState_Shouting:
                     if (sub_1406d9250((char*)actor) == 0) {
                         StateTime(state) = 0.0f;
-                        state->unk14 = kShoutState_Finishing;
+                        state->shoutState = kShoutState_Finishing;
                     }
                     break;
                 }

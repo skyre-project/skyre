@@ -537,11 +537,11 @@ void ActorMover::StopMoving(float speedScale /* src: GUESS (medium) */) {
                     float baseSpeed = Actor_GetNormalizedAcceleration(this->actor);  // src: GUESS (low)
                     segment->_refCount = 0;
                     *(void**)segment = vtbl_1418cc528;
-                    segment->unk10 = 2.0f;
-                    segment->unk14 = baseSpeed;
-                    segment->unk18 = scaledSpeed;
-                    segment->unk1C = 2.0f;
-                    segment->unk20 = altSpeed;
+                    segment->maxSpeed = 2.0f;
+                    segment->acceleration = baseSpeed;
+                    segment->deceleration = scaledSpeed;
+                    segment->maxRotationSpeed = 2.0f;
+                    segment->angleAcceleration = altSpeed;
                 } else {
                     segment = 0;
                 }

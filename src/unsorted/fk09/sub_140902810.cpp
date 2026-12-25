@@ -136,7 +136,7 @@ struct TempArray {
 
 extern "C" void sub_140902810(BarterMenu* a1) {
     BarterMenu* self = a1;
-    Struct_140902810_arr* arr = (Struct_140902810_arr*)&a1->unk80;
+    Struct_140902810_arr* arr = (Struct_140902810_arr*)&a1->pendingRefreshItems;
 
     __int64* it1 = nullptr;
     if (arr->unk10)

@@ -47,7 +47,7 @@ bool DebugText::GetDebugText(char* outBuffer /* src: GUESS (medium) */, float x 
     *outBuffer = 0;
     // entries live at +0x20 (array), count at +0x30
     while (index < this->unk30) {
-        Struct_1411796a0_entryPtr* entryPtr = (Struct_1411796a0_entryPtr*)*(char***)((char*)this->unk20 + 8 * index);  // src: GUESS (medium)
+        Struct_1411796a0_entryPtr* entryPtr = (Struct_1411796a0_entryPtr*)*(char***)((char*)this->textEntries + 8 * index);  // src: GUESS (medium)
         Struct_1411796a0_record* record = (Struct_1411796a0_record*)entryPtr->unk00;  // src: GUESS (medium)
         if (x == record->unk00 && y == record->unk04 && record->unk08 == key) {
             unsigned long long textLen = record->unk20;  // src: GUESS (medium)

@@ -44,24 +44,24 @@ void ConditionCheckParams::InitFromForm(TESPackage* apScopeForm /* name src: FO4
     unsigned char formType = apScopeForm->formType;  // src: GUESS (high) (form type byte at +0x1a)
     switch (formType) {
     case 0x4c:
-        self->unk10 = ((Struct_Actor_boolBits*)(*(char**)&apScopeForm->packData.packFlags))->unk40;
+        self->quest = ((Struct_Actor_boolBits*)(*(char**)&apScopeForm->packData.packFlags))->unk40;
         break;
     case 0x4d:
-        self->unk10 = apScopeForm;
+        self->quest = apScopeForm;
         break;
     case 0x4f: {
         TESCustomPackageData* cell = apScopeForm->GetCustomPackageData();  // src: GUESS (medium) (cell pointer per comment)
-        self->unk10 = apScopeForm->ownerQuest;
-        if (cell) *(void**)&self->unk30 = &cell->data;
+        self->quest = apScopeForm->ownerQuest;
+        if (cell) *(void**)&self->packageData = &cell->data;
         break;
     }
     case 0x7a:
-        self->unk10 = apScopeForm->onEnd.idle;
+        self->quest = apScopeForm->onEnd.idle;
         break;
     }
-    if (self->unk10) {
-        self->unk18 = ((Struct_ConditionEvalContext_unk10*)self->unk10)->unk240;
+    if (self->quest) {
+        self->startEventData = ((Struct_ConditionEvalContext_unk10*)self->quest)->unk240;
         return;
     }
-    self->unk18 = 0;
+    self->startEventData = 0;
 }

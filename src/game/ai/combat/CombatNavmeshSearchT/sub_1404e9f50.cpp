@@ -18,7 +18,7 @@ extern "C" bool CombatNavmeshSearchT_AdvanceSearch(void* self);  // 1404ea080
 extern "C" long long sub_1404e9f50(CombatNavmeshSearch* self /* src: GUESS (medium) */) {
     Struct_1404e9f50_node* node = 0;  // src: GUESS (medium)
     unsigned int slotIndex = 0;  // src: GUESS (medium)
-    long long* slot = (long long*)&self->unk78;  // src: GUESS (medium)
+    long long* slot = (long long*)&self->openNodeBuckets;  // src: GUESS (medium)
     unsigned long long next;  // src: GUESS (medium)
     int spinCount;  // src: GUESS (medium)
     bool searchDone;  // src: GUESS (medium)

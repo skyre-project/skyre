@@ -77,7 +77,7 @@ struct CombatNavmeshSearchT {
     uint64_t nodeMapEntries;                  // 68  std::uint64_t  // src: FO4_PDB +0x68 (old: unk68)
     uint32_t searchQueueMaxFitness;           // 70  std::uint32_t  // src: FO4_PDB +0x70 (old: unk70)
     unsigned char _pad_74[0x4];
-    uint8_t unk78[152];                       // 78  std::uint8_t [0x98]  // src: SHAPE (embedded object: its address taken at 14 sites in 13 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t searchQueueBuckets[152];          // 78  std::uint8_t [0x98]  // src: SHAPE (embedded object: its address taken at 14 sites in 13 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (20 list heads cleared by reset and scanned to pop the lowest bucket node)
     void* unk110;                             // 110
     uint64_t bestNodeSoFar;                   // 118  std::uint64_t  // src: FO4_PDB +0x118 (old: unk118)
     uint64_t lastSearchedNode;                // 120  std::uint64_t  // src: FO4_PDB +0x120 (old: unk120)
@@ -107,7 +107,7 @@ struct CombatNavmeshSearchT {
     unsigned char _pad_1C4[0x4];
     uint8_t unk1C8[8];                        // 1C8  std::uint8_t [0x8]
     uint64_t alternateGoalNode;               // 1D0  std::uint64_t  // src: FO4_PDB +0x1D0 (old: unk1D0)
-    uint64_t unk1D8;                          // 1D8  std::uint64_t
+    uint64_t blockedEdges;                    // 1D8  std::uint64_t  // src: GUESS (confidence: medium) (list of navmesh+triangle+edge; GetNodeConnections skips edges found in it)
     uint32_t state;                           // 1E0  std::uint32_t  // src: FO4_PDB +0x1E0 (old: unk1E0)
     unsigned char _pad_1E4[0x4];
     uint32_t unk1E8;                          // 1E8  std::uint32_t  // src: SHAPE (gap member: 9 accesses in 1 functions, width from our code; no class evidence)
@@ -261,7 +261,7 @@ static_assert(offsetof(CombatNavmeshSearchT, unk54) == 0x54, "CombatNavmeshSearc
 static_assert(offsetof(CombatNavmeshSearchT, nodeMapSentinel) == 0x58, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, nodeMapEntries) == 0x68, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, searchQueueMaxFitness) == 0x70, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, unk78) == 0x78, "CombatNavmeshSearchT layout");
+static_assert(offsetof(CombatNavmeshSearchT, searchQueueBuckets) == 0x78, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, unk110) == 0x110, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, bestNodeSoFar) == 0x118, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, lastSearchedNode) == 0x120, "CombatNavmeshSearchT layout");
@@ -283,7 +283,7 @@ static_assert(offsetof(CombatNavmeshSearchT, unk1B8) == 0x1B8, "CombatNavmeshSea
 static_assert(offsetof(CombatNavmeshSearchT, unk1C0) == 0x1C0, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, unk1C8) == 0x1C8, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, alternateGoalNode) == 0x1D0, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, unk1D8) == 0x1D8, "CombatNavmeshSearchT layout");
+static_assert(offsetof(CombatNavmeshSearchT, blockedEdges) == 0x1D8, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, state) == 0x1E0, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, unk1E8) == 0x1E8, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, unk1EC) == 0x1EC, "CombatNavmeshSearchT layout");

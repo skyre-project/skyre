@@ -168,7 +168,7 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
     SKD_FN(1415525b0);
     (void)((void*)this);
     BSShaderProgramData* vsGroup = (BSShaderProgramData*)BSGraphics_pDefaultContext;
-    Struct_1415525b0_psBufPair* vsBufPair = (Struct_1415525b0_psBufPair*)&vsGroup->unk38;
+    Struct_1415525b0_psBufPair* vsBufPair = (Struct_1415525b0_psBufPair*)&vsGroup->perGeometryBuffer;
     BSPixelShaderState* psGroup = (BSPixelShaderState*)g_BSGraphics_SetPixelShader_pBSPixelShaderState;
     uint64_t nullRes = 0;
 
@@ -180,7 +180,7 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
         vsBufPair->unk08 = (uint64_t)mapOut[0];
     }
 
-    Struct_1415525b0_psBufPair* psBufPair = (Struct_1415525b0_psBufPair*)&psGroup->unk30;
+    Struct_1415525b0_psBufPair* psBufPair = (Struct_1415525b0_psBufPair*)&psGroup->perGeometryBuffer;
     if (psBufPair->unk00) {
         void* ctx = BSGraphics_pContext;
         ((void(__fastcall*)(void*, uint64_t, uint32_t, uint32_t, uint32_t, void**))(*(const ID3D11DeviceContext_vtbl**)ctx)->Map)(  // class: GUESS (confidence: medium) (read, not recorded)

@@ -123,14 +123,14 @@ char IOManager::UpdateQueue() {
     char ret = 1;  // src: GUESS (medium)
     g_IOManager_UpdateQueue_flag = 1;
     unsigned budget = iPostProcessMillisecondsLoadingQueuedPriority_BackgroundLoad;  // src: GUESS (medium)
-    if (this->unkE8 == 6) budget = iPostProcessMilliseconds_BackgroundLoad;
+    if (this->loadQueuedPriority == 6) budget = iPostProcessMilliseconds_BackgroundLoad;
     long long sliceStart = BSPrecisionTimer_GetTimer();  // src: GUESS (medium)
     long long sliceLen = (float)budget * BSPrecisionTimer_fFrequencyMS;  // src: GUESS (medium)
-    char (*preHook)() = (char (*)())this->unk100;  // src: GUESS (medium)
+    char (*preHook)() = (char (*)())this->updateQueueCallback;  // src: GUESS (medium)
     if (preHook) ret = preHook();
     Hnd taskHnd;  // src: GUESS (medium)
     taskHnd.p = 0;
-    sub_140fc7530(this->unkE0, &taskHnd.p);
+    sub_140fc7530(this->postProcessQueue, &taskHnd.p);
     if (taskHnd.p) {
         for (;;) {
             Task* task = taskHnd.p;  // src: GUESS (medium)
@@ -140,7 +140,7 @@ char IOManager::UpdateQueue() {
             } else {
                 ((IOTask*)task)->PostProcess();
             }
-            void (*postHook)() = (void (*)())this->unkF8;  // src: GUESS (medium)
+            void (*postHook)() = (void (*)())this->taskProcessedCallback;  // src: GUESS (medium)
             if (postHook) postHook();
             if (BSPrecisionTimer_GetTimer() - sliceStart > sliceLen) {
                 Task* owned = taskHnd.p;  // src: GUESS (medium)
@@ -150,21 +150,21 @@ char IOManager::UpdateQueue() {
                 }
                 break;
             }
-            SynchronizedPriorityQueue* listeners = this->unkE0;  // src: GUESS (medium)
+            SynchronizedPriorityQueue* listeners = this->postProcessQueue;  // src: GUESS (medium)
             unsigned idx = 0;  // src: GUESS (medium)
-            if (listeners->unk10) {
+            if (listeners->queueCount) {
                 for (;;) {
-                    SynchronizedQueue* listener = (SynchronizedQueue*)((char**)listeners->unk08)[idx];  // src: GUESS (medium)
+                    SynchronizedQueue* listener = (SynchronizedQueue*)((char**)listeners->queues)[idx];  // src: GUESS (medium)
                     char woke;  // src: GUESS (medium)
                     {
-                        LockGuard lg((char*)&listener->unk34);
+                        LockGuard lg((char*)&listener->queueLock);
                         woke = sub_14019d160(sub_14019cdb0(listener), &taskHnd.p);
                     }
                     if (woke) {
                         listeners->ReleaseInterface();
                         break;
                     }
-                    if (++idx >= listeners->unk10) break;
+                    if (++idx >= listeners->queueCount) break;
                 }
             }
             if (!taskHnd.p) break;
@@ -190,7 +190,7 @@ void IOManager::RequeuePrioritiesToNewPriority(int priority /* src: GUESS (low) 
         unsigned int n;  // src: GUESS (medium) list length from unkD0
 
         if (IOManager_Shutdown((char*)this)) {
-            void (*preHook)(void) = (void (*)(void))this->unk118;  // src: GUESS (low) hook stored at +0x118
+            void (*preHook)(void) = (void (*)(void))this->pauseCallback;  // src: GUESS (low) hook stored at +0x118
             if (preHook)
                 preHook();
         }
@@ -213,9 +213,9 @@ void IOManager::RequeuePrioritiesToNewPriority(int priority /* src: GUESS (low) 
             }
         } while ((it.b & 2) == 0);
 
-        n = this->unkC0.size;
+        n = this->entryDatabases.size;
         if (n) {
-            begin = (long long**)(*(void**)&this->unkC0);
+            begin = (long long**)(*(void**)&this->entryDatabases);
             end = begin + n;
         } else {
             end = 0;
@@ -231,7 +231,7 @@ void IOManager::RequeuePrioritiesToNewPriority(int priority /* src: GUESS (low) 
             } while (i != count);
         }
         if (sub_140fc3840(this)) {
-            void (*postHook)(void) = (void (*)(void))this->unk120;  // src: GUESS (low) hook stored at +0x120
+            void (*postHook)(void) = (void (*)(void))this->resumeCallback;  // src: GUESS (low) hook stored at +0x120
             if (postHook)
                 postHook();
         }
@@ -246,8 +246,8 @@ void IOManager::RequeuePrioritiesToNewPriority(int priority /* src: GUESS (low) 
 // sub_140fc70d0 -- if sub_140fc3840(this) holds and a callback is installed at +0x120, tail-call it.
 void IOManager::Resume() {
     SKD_FN(140fc70d0);
-    if (sub_140fc3840(this) && this->unk120) {
-        ((void (*)())this->unk120)();
+    if (sub_140fc3840(this) && this->resumeCallback) {
+        ((void (*)())this->resumeCallback)();
     }
 }
 
@@ -258,12 +258,12 @@ long long IOManager::AppendPointer(long long value /* src: GUESS (medium) */) {
     SKD_FN(140fc7110);
     AllocFn f;
     f.vt = vtbl_1417e16e8;
-    f.arr = &this->unkC0;
+    f.arr = &this->entryDatabases;
     // slot index returned by the allocator; 0xFFFFFFFF signals failure
-    unsigned slot = BSTArrayBase_AddUninitialized(&this->unkC0.size, (IAllocatorFunctor*)&f, this->unkC0.capacity, 8u);  // src: GUESS (medium)
+    unsigned slot = BSTArrayBase_AddUninitialized(&this->entryDatabases.size, (IAllocatorFunctor*)&f, this->entryDatabases.capacity, 8u);  // src: GUESS (medium)
     long long result = slot;  // src: GUESS (medium)
     if (slot != 0xFFFFFFFFu) {
-        long long* data = (long long*)(*(void**)&this->unkC0);  // src: GUESS (medium)
+        long long* data = (long long*)(*(void**)&this->entryDatabases);  // src: GUESS (medium)
         data[slot] = value;
         result = (long long)data;
     }

@@ -202,25 +202,25 @@ IOManager* IOManager::Construct() {
     unsigned int handle;  // src: GUESS (low)
     this->BSTaskManager::Construct(0x10, 1, 0x18);
     (*(void**)this) = IOManager_vftable;
-    Struct_140fc6710_m* m = (Struct_140fc6710_m*)&this->unkC0;  // src: GUESS (medium)
+    Struct_140fc6710_m* m = (Struct_140fc6710_m*)&this->entryDatabases;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor((char*)m);
     BSTArrayBase_ctor((char*)&m->unk10);
-    this->unkE8 = 6;
+    this->loadQueuedPriority = 6;
     handler = 0;
-    this->unkF0 = nullptr;
-    this->unkF8 = nullptr;
-    this->unk100 = nullptr;
-    this->unk108 = nullptr;
-    this->unk118 = nullptr;
-    this->unk120 = nullptr;
+    this->pendingCountCallback = nullptr;
+    this->taskProcessedCallback = nullptr;
+    this->updateQueueCallback = nullptr;
+    this->loadProgressCallback = nullptr;
+    this->pauseCallback = nullptr;
+    this->resumeCallback = nullptr;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     block = (SynchronizedPriorityQueue*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
     if (block)
         handler = block->Construct(6, 0x11, 8);
-    this->unkE0 = handler;
+    this->postProcessQueue = handler;
     handle = sub_140fc3930((char*)this, 0);
-    this->unkD8 = handle;
+    this->taskThreadID = handle;
     SetGlobal_cdba0(handle);
     BSResource_IEntryDB_SetRequestQueuedCB((char*)BSTaskManager_WakeWorkerThread_Global);
     return this;
@@ -233,15 +233,15 @@ long long IOManager::Destruct() {
     try {
         // Vtable is reset first so the rest of the teardown runs as the base type.
         (*(void**)this) = IOManager_vftable;
-        SynchronizedPriorityQueue* unkE0Obj = this->unkE0;  // src: GUESS (medium) object held at +0xE0 with a virtual dtor
+        SynchronizedPriorityQueue* unkE0Obj = this->postProcessQueue;  // src: GUESS (medium) object held at +0xE0 with a virtual dtor
         if (unkE0Obj)
             ((PolymorphicObject*)unkE0Obj)->DeletingDtor(1);
-        if (*(void**)&this->unkC0) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->unkC0);
-            this->unkC0.size = 0;
+        if (*(void**)&this->entryDatabases) {
+            BSTArrayHeapAllocator_Deallocate((void**)&this->entryDatabases);
+            this->entryDatabases.size = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&this->unkC0.size);
-        BSTArrayHeapAllocator_dtor(&this->unkC0);
+        BSTArrayBase_dtor_e0ca0(&this->entryDatabases.size);
+        BSTArrayHeapAllocator_dtor(&this->entryDatabases);
         return this->BSTaskManager::Destruct();
     } catch (...) {
         throw;
@@ -252,7 +252,7 @@ long long IOManager::Destruct() {
 // sub_140fc6b30: conditional byte clear, vtbl[0x38] dispatch, then loop calling sub_140fc2c50 with a locked counter bump into a2+0x10.
 char IOManager::AddTask(char* request /* src: GUESS (low) */) {
     SKD_FN(140fc6b30);
-    int ioPriority = this->unkE8;  // src: GUESS (medium) (copy of unkE8)
+    int ioPriority = this->loadQueuedPriority;  // src: GUESS (medium) (copy of unkE8)
     // Priority 6 is a sentinel; otherwise clear the request flag when the level is at or below it.
     if (ioPriority != 6 && (int)(unsigned char)(*(unsigned int*)((Struct_140fc6b30_request*)request)->unk10 >> 16) <= ioPriority)
         ((Struct_140fc6b30_request*)request)->unk12 = 0;
@@ -276,7 +276,7 @@ char IOManager::AddTask(char* request /* src: GUESS (low) */) {
 // engine shutdown flag (static getter sub_141598ef0 +0x11d) fires; finally state = 6, progress 100, flush the MemoryManager again.
 void IOManager::LoadQueuedPriority(int state /* src: GUESS (medium) */) {
     SKD_FN(140fc6be0);
-    if (this->unkE8 == 7) return;
+    if (this->loadQueuedPriority == 7) return;
     MMGuard();
     MemoryManager_CleanCompactingStore(&MemoryManager_Instance_cbuffer, 0);
     MMGuard();
@@ -284,21 +284,21 @@ void IOManager::LoadQueuedPriority(int state /* src: GUESS (medium) */) {
     BSTaskThread_sDoUpdateSleep = 0;
     int busy = ((int (*)(void*))(*(const BSTaskManager_vtbl**)this)->vf10)(this);  // src: GUESS (low)
     if (busy == 0) {
-        busy = ((int (*)(void*))(*(const SynchronizedPriorityQueue_vtbl**)this->unkE0)->GetInterfaceCount)(this->unkE0);
+        busy = ((int (*)(void*))(*(const SynchronizedPriorityQueue_vtbl**)this->postProcessQueue)->GetInterfaceCount)(this->postProcessQueue);
         if (busy == 0) {
-            IFn pendingFn = *(IFn*)&this->unkF0;  // src: GUESS (medium)
+            IFn pendingFn = *(IFn*)&this->pendingCountCallback;  // src: GUESS (medium)
             if (!pendingFn || pendingFn() == 0) {
-                this->unkE8 = 6;
+                this->loadQueuedPriority = 6;
                 BSTaskThread_sDoUpdateSleep = 1;
                 return;
             }
         }
     }
-    if (*(VFn*)&this->unk110) (*(VFn*)&this->unk110)();
-    this->unkE8 = state;
+    if (*(VFn*)&this->loadQueuedStartCallback) (*(VFn*)&this->loadQueuedStartCallback)();
+    this->loadQueuedPriority = state;
     IOManager_RequeuePrioritiesToNewPriority(this, state, 0);
-    int workA = ((int (*)(void*))(*(const SynchronizedPriorityQueue_vtbl**)this->unkE0)->GetInterfaceCount)(this->unkE0);  // src: GUESS (low)
-    int workB = *(IFn*)&this->unkF0 ? (*(IFn*)&this->unkF0)() : 0;  // src: GUESS (low)
+    int workA = ((int (*)(void*))(*(const SynchronizedPriorityQueue_vtbl**)this->postProcessQueue)->GetInterfaceCount)(this->postProcessQueue);  // src: GUESS (low)
+    int workB = *(IFn*)&this->pendingCountCallback ? (*(IFn*)&this->pendingCountCallback)() : 0;  // src: GUESS (low)
     int workC = IOManager_GetCumulativeBucketCount(this, state * 4 + 3);  // src: GUESS (low)
     unsigned totalWork = workB + workC + workA;  // src: GUESS (medium)
     unsigned remaining = totalWork;  // src: GUESS (medium)
@@ -307,21 +307,21 @@ void IOManager::LoadQueuedPriority(int state /* src: GUESS (medium) */) {
         // engine shutdown flag lives in the singleton's byte at +0x11d
         if (((char*)BSWin32SystemUtility_func())[0x11d] != 0) break;
         int one = 1;  // src: GUESS (high)
-        BSTEventSource_enum_BSTaskManagerWaitAction_Notify(&this->unk40[0], &one);
-        if (*(PFn*)&this->unk108) (*(PFn*)&this->unk108)(((float)(unsigned long long)(totalWork - remaining) / (float)(unsigned long long)totalWork) * 100.0f);
+        BSTEventSource_enum_BSTaskManagerWaitAction_Notify(&this->waitActionSource[0], &one);
+        if (*(PFn*)&this->loadProgressCallback) (*(PFn*)&this->loadProgressCallback)(((float)(unsigned long long)(totalWork - remaining) / (float)(unsigned long long)totalWork) * 100.0f);
         unsigned pendingNow = ((unsigned int (*)(void*))(*(const BSTaskManager_vtbl**)this)->vf10)(this);  // src: GUESS (low)
-        unsigned doneNow = ((unsigned int (*)(void*))(*(const SynchronizedPriorityQueue_vtbl**)this->unkE0)->GetInterfaceCount)(this->unkE0);  // src: GUESS (low)
+        unsigned doneNow = ((unsigned int (*)(void*))(*(const SynchronizedPriorityQueue_vtbl**)this->postProcessQueue)->GetInterfaceCount)(this->postProcessQueue);  // src: GUESS (low)
         unsigned long sleepMs = 0x32;  // src: GUESS (medium)
         if (pendingNow <= doneNow) sleepMs = 1;
         Sleep(sleepMs);
         pumped = this->UpdateQueue();
-        int nextA = ((int (*)(void*))(*(const SynchronizedPriorityQueue_vtbl**)this->unkE0)->GetInterfaceCount)(this->unkE0);  // src: GUESS (low)
-        int nextB = *(IFn*)&this->unkF0 ? (*(IFn*)&this->unkF0)() : 0;  // src: GUESS (low)
+        int nextA = ((int (*)(void*))(*(const SynchronizedPriorityQueue_vtbl**)this->postProcessQueue)->GetInterfaceCount)(this->postProcessQueue);  // src: GUESS (low)
+        int nextB = *(IFn*)&this->pendingCountCallback ? (*(IFn*)&this->pendingCountCallback)() : 0;  // src: GUESS (low)
         int nextC = IOManager_GetCumulativeBucketCount(this, state * 4 + 3);  // src: GUESS (low)
         remaining = nextB + nextC + nextA;
     }
-    this->unkE8 = 6;
-    if (*(PFn*)&this->unk108) (*(PFn*)&this->unk108)(100.0f);
+    this->loadQueuedPriority = 6;
+    if (*(PFn*)&this->loadProgressCallback) (*(PFn*)&this->loadProgressCallback)(100.0f);
     BSTaskThread_sDoUpdateSleep = 1;
     MMGuard();
     MemoryManager_CleanCompactingStore(&MemoryManager_Instance_cbuffer, 0);
@@ -334,14 +334,14 @@ void IOManager::LoadQueuedPriority(int state /* src: GUESS (medium) */) {
 long long IOManager::Shutdown() {
     SKD_FN(140fc7040);
     this->ProcessTasks();
-    return Container_ResetElements((long long)this->unkE0);
+    return Container_ResetElements((long long)this->postProcessQueue);
 }
 
 // sub_140fc7090  name: IOManager::Pause  // src: FO4_PDB (?Pause@IOManager@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 12.5, gap 3.5)
 // sub_140fc7090 -- if (sub_140fc34a0(this) && this->+0x118 is set) tail-call the callback at this->+0x118.
 void IOManager::Pause() {
     SKD_FN(140fc7090);
-    if (IOManager_Shutdown(this) && *(Fn*)&this->unk118) (*(Fn*)&this->unk118)();
+    if (IOManager_Shutdown(this) && *(Fn*)&this->pauseCallback) (*(Fn*)&this->pauseCallback)();
 }
 
 // sub_140fc71a0  name: IOManager::DoOnPreRunTask  // src: LE_MAP (?DoOnPreRunTask@IOManager@@EAEXPAVBSTaskThread@@@Z, matched by vtable slot 0x15 of IOManager)
@@ -352,10 +352,10 @@ long long IOManager::DoOnPreRunTask(BSTaskManagerThread* userData /* src: GUESS 
         void* callbackArgs[2];  // src: GUESS (medium)
         callbackArgs[0] = IOManager_DoOnPreRunTask_2_Pauser_vftable;
         callbackArgs[1] = userData;
-        unsigned count = this->unkC0.size;  // src: GUESS (medium)
+        unsigned count = this->entryDatabases.size;  // src: GUESS (medium)
         long long result = count;  // src: GUESS (medium)
         if (count) {
-            long long** entries = (long long**)(*(void**)&this->unkC0);  // src: GUESS (medium)
+            long long** entries = (long long**)(*(void**)&this->entryDatabases);  // src: GUESS (medium)
             long long** entriesEnd = entries + count;  // src: GUESS (medium)
             if (entries != entriesEnd) {
                 BSResource_IEntryDB_bPrimaryLoadingThreadActive = 1;  // pause flag raised before dispatching to the entries
@@ -400,15 +400,15 @@ long long IOManager::InitFlagWrapper() {
 IOManager* IOManager::DeletingDtor(char freeMemory /* src: GUESS (medium) (bit 0 gates the delete call) */) {
     SKD_FN(140fc73e0);
     (*(void**)this) = IOManager_vftable;
-    SynchronizedPriorityQueue* child = this->unkE0;  // src: GUESS (low)
+    SynchronizedPriorityQueue* child = this->postProcessQueue;  // src: GUESS (low)
     if (child)
         ((PolymorphicObject*)child)->DeletingDtor(1);
-    if (*(void**)&this->unkC0) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unkC0);
-        this->unkC0.size = 0;
+    if (*(void**)&this->entryDatabases) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->entryDatabases);
+        this->entryDatabases.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&this->unkC0.size);
-    BSTArrayHeapAllocator_dtor(&this->unkC0);
+    BSTArrayBase_dtor_e0ca0(&this->entryDatabases.size);
+    BSTArrayHeapAllocator_dtor(&this->entryDatabases);
     this->BSTaskManager::Destruct();
     if (freeMemory & 1)
         operator_delete_sized(this, 0x128);

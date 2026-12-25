@@ -453,9 +453,9 @@ MovementAgentPathFollowerFlight* MovementAgentPathFollowerFlight::Construct() {
     this->__vftable_IMovementQueryFlight_ = MovementAgentPathFollowerFlight_vftable_IMovementQueryFlight;
     // 8-byte zero stores below span the 32-bit field plus its neighbour, so they stay as written
     *(u64*)&this->unk38 = 0;  // src: GUESS (confidence: medium) (read off the code: member MovementAgentPathFollowerFlight members unk38, unk50, unk58, written thro)
-    this->unk40 = 0;
+    this->pathingRequest = 0;
     this->path = 0;
-    *(u64*)&this->unk50 = 0;
+    *(u64*)&this->totalPathDistance = 0;
     *(u64*)&this->curPathNodeIndex = 0;
     MovementAgentPathFollowerFlight_ctor_741d0(&this->curve);
     this->myID = 0;
@@ -651,11 +651,11 @@ void MovementAgentPathFollowerFlight::SaveGame(PathingStreamSaveGame* visitor /*
   ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, 0.0f);
   ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, 0.0f);
   ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, 0.0f);
-  ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, this->unk50);
-  ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, this->unk54);
-  ((void (*)(void*, void*))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWritePathingRequest)(visitor, &this->unk40);
+  ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, this->totalPathDistance);
+  ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, this->previousCurvesDistance);
+  ((void (*)(void*, void*))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWritePathingRequest)(visitor, &this->pathingRequest);
   ((void (*)(void*, void*))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWritePathingSolution)(visitor, &this->path);
-  ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, this->unk3C);
+  ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, this->distanceAlongCurve);
   ((void (*)(void*, unsigned))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_4)(visitor, this->curPathNodeIndex);
   ((void (*)(void*, unsigned))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_4)(visitor, this->lastPathNodeIndex);
   WriteBezierCurve(visitor, (char*)this + 0x60);
@@ -697,7 +697,7 @@ void** MovementAgentPathFollowerFlight::DeletingDtor(char flags /* src: GUESS (m
         BSPathingSolution_dtor((char*)refCount);  // PathingTaskData::Clear
         operator_delete_sized((void*)refCount, 0xb0);  // free 0xb0-byte block
     }
-    Struct_1412296e0_ctrl* ctrl = (Struct_1412296e0_ctrl*)self_->unk40;  // src: GUESS (medium) (control block with refcount at +8)
+    Struct_1412296e0_ctrl* ctrl = (Struct_1412296e0_ctrl*)self_->pathingRequest;  // src: GUESS (medium) (control block with refcount at +8)
     if (ctrl && _InterlockedExchangeAdd((volatile long*)&ctrl->unk08, -1) == 1)
         ((PolymorphicObject*)ctrl)->DeletingDtor(1);
     ((Struct_1412296e0_a0*)obj)->unk30 = IMovementQueryFlight_vftable;
@@ -739,7 +739,7 @@ void** MovementAgentPathFollowerFlight::Destruct_141227d80() {
         ((void (*)(MovementControllerAI* self))BSPathingSolution_dtor)((MovementControllerAI*)refCounted48);
         ((void (*)(void* block, unsigned long long size))operator_delete_sized)((void*)refCounted48, 0xb0);
     }
-    Struct_141227d80_refCounted40* refCounted40 = (Struct_141227d80_refCounted40*)*(char**)&self_->unk40;  // src: GUESS (low)
+    Struct_141227d80_refCounted40* refCounted40 = (Struct_141227d80_refCounted40*)*(char**)&self_->pathingRequest;  // src: GUESS (low)
     if (refCounted40 && _InterlockedExchangeAdd((volatile long*)&refCounted40->unk08, -1) == 1)
         ((PolymorphicObject*)refCounted40)->DeletingDtor(1);
     self_->__vftable_IMovementQueryFlight_ = IMovementQueryFlight_vftable;
@@ -798,14 +798,14 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(float* scale /* src: GUESS (
         step.z = 0.0f;
         ((IMovementState*)stepper)->DoGetLocation((clib::NiPoint3*)&step);
         float delta = dt * *scale;  // src: GUESS (medium)
-        float accum = delta + this->unk3C;  // src: GUESS (medium)
-        this->unk3C = accum;
+        float accum = delta + this->distanceAlongCurve;  // src: GUESS (medium)
+        this->distanceAlongCurve = accum;
         float threshold = ((float (*)(const void* self))sub_141574900)(&this->curve);  // src: GUESS (medium)
         if (accum >= threshold || !this->curPathNodeIndex) {
             if (this->curPathNodeIndex) {
                 int count = this->curve.size;  // src: GUESS (medium)
                 if (count) {
-                    float* cur = (float*)this->unk40;  // src: GUESS (low)
+                    float* cur = (float*)this->pathingRequest;  // src: GUESS (low)
                     float* keys = (float*)this->curve.data;  // src: GUESS (low)
                     long long keyIdx = 3LL * (unsigned)(count - 1);  // src: GUESS (low)
                     if (cur[0x16] == keys[keyIdx] && cur[0x17] == keys[keyIdx + 1] && cur[0x18] == keys[keyIdx + 2]) {
@@ -813,11 +813,11 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(float* scale /* src: GUESS (
                     }
                 }
             }
-            this->unk3C = accum - delta;
+            this->distanceAlongCurve = accum - delta;
             this->NextCurve((const float*)&step, (const float*)&dir);
-            this->unk3C = delta + this->unk3C;
+            this->distanceAlongCurve = delta + this->distanceAlongCurve;
         }
-        float accumNow = this->unk3C;  // src: GUESS (medium)
+        float accumNow = this->distanceAlongCurve;  // src: GUESS (medium)
         ((void (*)(const void* self, float t, void* out))KeyframeTrack_GetDeltaAtTime)(&this->curve, accumNow, &dir);
         float lenSq = (dir.y * dir.y + dir.x * dir.x) + dir.z * dir.z;  // src: GUESS (high)
         float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (high)

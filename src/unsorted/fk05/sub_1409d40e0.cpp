@@ -70,29 +70,29 @@ __forceinline Variant::~Variant() {
 extern "C" bool sub_1409d40e0(StoryEventArguments* self, Arr* a2) {
     TagScope tag(0x14);
 
-    BSTArray_T_SetSize(a2, self->unk30);
-    SkyrimScript_ConvertHandleToVariant(&self->unk08, self->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&self->unk28, a2->data);
+    BSTArray_T_SetSize(a2, self->argumentCount);
+    SkyrimScript_ConvertHandleToVariant(&self->firstArgMemberId, self->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&self->unk28, a2->data);
 
-    if (self->unk30 > 1) {
-        SkyrimScript_ConvertHandleToVariant(&self->unk0C, self->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&self->unk28, a2->data + 2);
+    if (self->argumentCount > 1) {
+        SkyrimScript_ConvertHandleToVariant(&self->secondArgMemberId, self->unk20, (BSScript__Internal__VirtualMachine*)*(char**)&self->unk28, a2->data + 2);
     }
-    if (self->unk30 > 2) {
+    if (self->argumentCount > 2) {
         unsigned long long* dst = a2->data;
         void* ctx = *(void**)&self->unk28;
-        Opaque_1409d40e0_s* s = (Opaque_1409d40e0_s*)BGSStoryEvent_QLocation(self->unk20, (char*)(uintptr_t)self->unk10);
+        Opaque_1409d40e0_s* s = (Opaque_1409d40e0_s*)BGSStoryEvent_QLocation(self->unk20, (char*)(uintptr_t)self->thirdArgMemberId);
         Variant tmp((long long)s, ctx);
         BSScript_Variable_Assign(dst + 4, tmp.d);
     }
-    if (self->unk30 > 3) {
+    if (self->argumentCount > 3) {
         unsigned long long* dst = a2->data;
-        unsigned int v = BGSStoryEvent_QValue(self->unk20, (char*)(uintptr_t)self->unk14);
+        unsigned int v = BGSStoryEvent_QValue(self->unk20, (char*)(uintptr_t)self->fourthArgMemberId);
         Variant tmp(v);
         BSScript_Variable_Assign(dst + 6, tmp.d);
     }
-    if (self->unk30 > 4) {
+    if (self->argumentCount > 4) {
         SkyrimScript_ReturnNone(&self->unk18, self->unk20, *(void**)&self->unk28, a2->data + 8);
     }
-    if (self->unk30 > 5) {
+    if (self->argumentCount > 5) {
         SkyrimScript_ReturnNone(((Struct_1409d40e0_self*)self)->unk19, self->unk20, *(void**)&self->unk28, a2->data + 10);
     }
     return true;

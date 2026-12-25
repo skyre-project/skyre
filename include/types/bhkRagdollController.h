@@ -46,19 +46,19 @@ struct bhkRagdollController : public hkaRaycastInterface {
     unsigned char _pad_48[0x2];
     uint8_t unk4A;                            // 4A  std::uint8_t
     unsigned char _pad_4B[0x5];
-    Struct_14106df60* unk50;                  // 50  (retail code: Struct_14106df60)
-    uint64_t unk58;                           // 58  std::uint64_t
+    Struct_14106df60* ragdollInstance;        // 50  (retail code: Struct_14106df60)  // src: GUESS (confidence: high) (Init stores the result of createRagdollInstanceFromSkeleton here)
+    uint64_t rigidBodyController;             // 58  std::uint64_t  // src: GUESS (confidence: high) (holds the new hkaRagdollRigidBodyController; gains written through it)
     uint64_t unk60;                           // 60  std::uint64_t
-    uint64_t unk68;                           // 68  std::uint64_t
+    uint64_t rootNode;                        // 68  std::uint64_t  // src: GUESS (confidence: medium) (parent of the collision node found in Init; its world position is tracked)
     uint32_t unk70;                           // 70  std::uint32_t
     unsigned char _pad_74[0x4];
-    uint64_t unk78;                           // 78  std::uint64_t
+    uint64_t animationPose;                   // 78  std::uint64_t  // src: GUESS (confidence: medium) (pose built on the share data skeleton, mapped onto the ragdoll skeleton)
     void* unk80;                              // 80
-    uint64_t unk88;                           // 88  std::uint64_t
-    uint32_t unk90;                           // 90  std::uint32_t
-    uint32_t unk94;                           // 94  std::uint32_t
+    uint64_t boneTransforms;                  // 88  std::uint64_t  // src: GUESS (confidence: medium) (array of 0x30-byte transforms sized to the animation skeleton bone count)
+    uint32_t boneTransformCount;              // 90  std::uint32_t  // src: GUESS (confidence: medium) (size of that array, set to the skeleton bone count)
+    uint32_t boneTransformCapacity;           // 94  std::uint32_t  // src: GUESS (confidence: medium) (capacity and flags word of the transform array, masked before growing)
     uint64_t unk98;                           // 98  std::uint64_t
-    uint8_t unkA0[16];                        // A0  std::uint8_t [0x10]
+    uint8_t boneNodes[16];                    // A0  std::uint8_t [0x10]  // src: GUESS (confidence: high) (array filled from the queue that CollectBoneNodes produces)
     uint8_t unkB0[72];                        // B0  std::uint8_t [0x48]
     uint32_t unkF8;                           // F8  std::uint32_t
     unsigned char _pad_FC[0x4];
@@ -106,15 +106,15 @@ struct bhkRagdollController : public hkaRaycastInterface {
     uint8_t unk2B0;                           // 2B0  std::uint8_t
     uint8_t unk2B1;                           // 2B1  std::uint8_t
     unsigned char _pad_2B2[0xE];
-    uint16_t unk2C0;                          // 2C0  std::uint16_t
-    uint16_t unk2C2;                          // 2C2  std::uint16_t
-    uint16_t unk2C4;                          // 2C4  std::uint16_t
-    uint16_t unk2C6;                          // 2C6  std::uint16_t
-    uint16_t unk2C8;                          // 2C8  std::uint16_t
-    uint16_t unk2CA;                          // 2CA  std::uint16_t
+    uint16_t leftUpperArmBoneIndex;           // 2C0  std::uint16_t  // src: GUESS (confidence: high) (skeleton bone index found by the name Bip01 L UpperArm)
+    uint16_t leftForearmBoneIndex;            // 2C2  std::uint16_t  // src: GUESS (confidence: high) (skeleton bone index found by the name Bip01 L ForeArm)
+    uint16_t leftHandBoneIndex;               // 2C4  std::uint16_t  // src: GUESS (confidence: high) (skeleton bone index found by the name Bip01 L Hand)
+    uint16_t rightUpperArmBoneIndex;          // 2C6  std::uint16_t  // src: GUESS (confidence: high) (skeleton bone index found by the name Bip01 R UpperArm)
+    uint16_t rightForearmBoneIndex;           // 2C8  std::uint16_t  // src: GUESS (confidence: high) (skeleton bone index found by the name Bip01 R ForeArm)
+    uint16_t rightHandBoneIndex;              // 2CA  std::uint16_t  // src: GUESS (confidence: high) (skeleton bone index found by the name Bip01 R Hand)
     uint32_t unk2CC;                          // 2CC  std::uint32_t
-    uint64_t unk2D0;                          // 2D0  std::uint64_t
-    uint32_t unk2D8;                          // 2D8  std::uint32_t
+    uint64_t footIkLegs;                      // 2D0  std::uint64_t  // src: GUESS (confidence: medium) (0xD0-byte entries built by InitFootIK, each with bone node indices)
+    uint32_t footIkLegCount;                  // 2D8  std::uint32_t  // src: GUESS (confidence: medium) (entry count of the InitFootIK array, loop bound over its records)
     uint32_t unk2DC;                          // 2DC  std::uint32_t
     uint16_t unk2E0;                          // 2E0  std::uint16_t
     uint16_t unk2E2;                          // 2E2  std::uint16_t
@@ -128,20 +128,20 @@ struct bhkRagdollController : public hkaRaycastInterface {
     unsigned char _pad_30C[0x4];
     uint64_t unk310;                          // 310  std::uint64_t
     uint64_t unk318;                          // 318  std::uint64_t
-    uint64_t unk320;                          // 320  std::uint64_t
-    uint32_t unk328;                          // 328  std::uint32_t
+    uint64_t lastRootPositionX;               // 320  std::uint64_t  // src: GUESS (confidence: medium) (copied from the root node world X, later compared by distance)
+    uint32_t lastRootPositionZ;               // 328  std::uint32_t  // src: GUESS (confidence: medium) (copied from the root node world Z, later compared by distance)
     uint32_t unk32C;                          // 32C  std::uint32_t
     uint32_t unk330;                          // 330  std::uint32_t
     uint32_t unk334;                          // 334  std::uint32_t
-    uint64_t unk338;                          // 338  std::uint64_t
+    uint64_t poseBlendWeight;                 // 338  std::uint64_t  // src: GUESS (confidence: medium) (float, reset to 1.0; weights ragdoll pose against mapped animation pose)
     uint32_t unk340;                          // 340  std::uint32_t
     unsigned char _pad_344[0xC];
-    uint64_t unk350;                          // 350  std::uint64_t
-    uint64_t unk358;                          // 358  std::uint64_t
-    uint64_t unk360;                          // 360  std::uint64_t
+    uint64_t shareDataName;                   // 350  std::uint64_t  // src: GUESS (confidence: medium) (string set from Init's name argument or node name; key of the share data map)
+    uint64_t shareData;                       // 358  std::uint64_t  // src: GUESS (confidence: medium) (ref-counted object cached by name in a map; holds the skeleton and mappers)
+    uint64_t feedbackStartTime;               // 360  std::uint64_t  // src: GUESS (confidence: medium) (set to the timer when feedback starts; elapsed time is measured from it)
     uint64_t unk368;                          // 368  std::uint64_t
     uint64_t unk370;                          // 370  std::uint64_t
-    uint32_t unk378;                          // 378  std::uint32_t
+    uint32_t isRagdollEnabled;                // 378  std::uint32_t  // src: GUESS (confidence: medium) (stores the enable flag after constraints are added or removed)
     uint32_t unk37C;                          // 37C  std::uint32_t
     bool unk380;                              // 380
     unsigned char _pad_381[0x3];
@@ -152,7 +152,7 @@ struct bhkRagdollController : public hkaRaycastInterface {
     uint32_t unk38C;                          // 38C  std::uint32_t
     unsigned char _pad_390[0x3];
     uint8_t unk393[1];                        // 393  std::uint8_t [0x1]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint16_t unk394;                          // 394  std::uint16_t
+    uint16_t isFullyDynamic;                  // 394  std::uint16_t  // src: GUESS (confidence: medium) (SetFullyDynamic stores its argument; when set, poses are not read from nodes)
     uint8_t unk396;                           // 396  std::uint8_t
     unsigned char _pad_397[0x1];
 
@@ -192,18 +192,18 @@ static_assert(offsetof(bhkRagdollController, unk30) == 0x30, "bhkRagdollControll
 static_assert(offsetof(bhkRagdollController, unk38) == 0x38, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk40) == 0x40, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk4A) == 0x4A, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk50) == 0x50, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk58) == 0x58, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, ragdollInstance) == 0x50, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, rigidBodyController) == 0x58, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk60) == 0x60, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk68) == 0x68, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, rootNode) == 0x68, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk70) == 0x70, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk78) == 0x78, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, animationPose) == 0x78, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk80) == 0x80, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk88) == 0x88, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk90) == 0x90, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk94) == 0x94, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, boneTransforms) == 0x88, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, boneTransformCount) == 0x90, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, boneTransformCapacity) == 0x94, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk98) == 0x98, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unkA0) == 0xA0, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, boneNodes) == 0xA0, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unkB0) == 0xB0, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unkF8) == 0xF8, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk100) == 0x100, "bhkRagdollController layout");
@@ -240,15 +240,15 @@ static_assert(offsetof(bhkRagdollController, unk280) == 0x280, "bhkRagdollContro
 static_assert(offsetof(bhkRagdollController, unk288) == 0x288, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk2B0) == 0x2B0, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk2B1) == 0x2B1, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk2C0) == 0x2C0, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk2C2) == 0x2C2, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk2C4) == 0x2C4, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk2C6) == 0x2C6, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk2C8) == 0x2C8, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk2CA) == 0x2CA, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, leftUpperArmBoneIndex) == 0x2C0, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, leftForearmBoneIndex) == 0x2C2, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, leftHandBoneIndex) == 0x2C4, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, rightUpperArmBoneIndex) == 0x2C6, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, rightForearmBoneIndex) == 0x2C8, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, rightHandBoneIndex) == 0x2CA, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk2CC) == 0x2CC, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk2D0) == 0x2D0, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk2D8) == 0x2D8, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, footIkLegs) == 0x2D0, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, footIkLegCount) == 0x2D8, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk2DC) == 0x2DC, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk2E0) == 0x2E0, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk2E2) == 0x2E2, "bhkRagdollController layout");
@@ -259,24 +259,24 @@ static_assert(offsetof(bhkRagdollController, unk300) == 0x300, "bhkRagdollContro
 static_assert(offsetof(bhkRagdollController, unk308) == 0x308, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk310) == 0x310, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk318) == 0x318, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk320) == 0x320, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk328) == 0x328, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, lastRootPositionX) == 0x320, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, lastRootPositionZ) == 0x328, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk32C) == 0x32C, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk330) == 0x330, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk334) == 0x334, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk338) == 0x338, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, poseBlendWeight) == 0x338, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk340) == 0x340, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk350) == 0x350, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk358) == 0x358, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk360) == 0x360, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, shareDataName) == 0x350, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, shareData) == 0x358, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, feedbackStartTime) == 0x360, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk368) == 0x368, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk370) == 0x370, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk378) == 0x378, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, isRagdollEnabled) == 0x378, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk37C) == 0x37C, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk384) == 0x384, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk385) == 0x385, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk386) == 0x386, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk38C) == 0x38C, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk393) == 0x393, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk394) == 0x394, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, isFullyDynamic) == 0x394, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk396) == 0x396, "bhkRagdollController layout");

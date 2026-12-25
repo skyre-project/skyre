@@ -36,7 +36,7 @@ extern "C" __int64 sub_140a6e0b0(const char* relPath /* src: GUESS (medium) */) 
     PathBuf pb;
     BSGameDataSystemUtility* base = sub_1415999d0();  // src: GUESS (low)
     // base + 0x454 holds the game root; "data/" is prefixed to the relative path
-    BSString_Format_c9390(pb.s, "%s%s", (char*)&base->unk454, "data/");
+    BSString_Format_c9390(pb.s, "%s%s", (char*)&base->gamePath, "data/");
     BSString_Append_bacf0(pb.s, relPath);
     char* statPath = str_Empty_19;  // src: GUESS (medium)
     char* accessPath = str_Empty_19;  // src: GUESS (medium)

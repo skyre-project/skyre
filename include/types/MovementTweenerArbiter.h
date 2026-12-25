@@ -67,12 +67,12 @@ struct MovementTweenerArbiter {
     IMovementState* movementState;            // 10  (run time: IMovementState)  // src: FO4_PDB +0x10 (old: unk10)
     void* __vftable_IMovementSetTweener_;     // 18
     void* __vftable_IMovementQueryTweener_;   // 20
-    uint8_t unk28[36];                        // 28  std::uint8_t [0x24]
+    uint8_t accumulatedTweenTransform[36];    // 28  std::uint8_t [0x24]  // src: GUESS (confidence: medium) (reset to identity, then multiplied by each step's tween offset in Update)
     int32_t unk4C;                            // 4C  std::int32_t
     unsigned char _pad_50[0x4];
     uint32_t unk54;                           // 54  std::uint32_t
     unsigned char _pad_58[0x4];
-    uint8_t unk5C[36];                        // 5C  std::uint8_t [0x24]
+    uint8_t accumulatedInputTransform[36];    // 5C  std::uint8_t [0x24]  // src: GUESS (confidence: medium) (reset to identity, then multiplied by each step's requested movement)
     uint64_t unk80;                           // 80  std::uint64_t
     float unk88;                              // 88
     float unk8C;                              // 8C
@@ -82,10 +82,10 @@ struct MovementTweenerArbiter {
     uint32_t unkB8;                           // B8  std::uint32_t
     uint32_t unkBC;                           // BC  std::uint32_t
     uint32_t unkC0;                           // C0  std::uint32_t
-    float unkC4;                              // C4
-    float unkC8;                              // C8
-    float unkCC;                              // CC
-    float unkD0;                              // D0
+    float tweenVelocityX;                     // C4  // src: GUESS (confidence: medium) (from its uses)
+    float tweenVelocityY;                     // C8  // src: GUESS (confidence: medium) (from its uses)
+    float tweenVelocityZ;                     // CC  // src: GUESS (confidence: medium) (from its uses)
+    float tweenYawRate;                       // D0  // src: GUESS (confidence: medium) (from its uses)
     uint8_t unkD4[136];                       // D4  std::uint8_t [0x88]
     uint32_t myID;                            // 15C  std::uint32_t  // src: FO4_PDB +0x15C (old: unk15C)
     clib::BSTArray<void> agentsA;             // 160  BSTArray<void>  // src: FO4_PDB +0x160 (old: unk160)
@@ -115,10 +115,10 @@ static_assert(offsetof(MovementTweenerArbiter, _refCount) == 0x08, "MovementTwee
 static_assert(offsetof(MovementTweenerArbiter, movementState) == 0x10, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, __vftable_IMovementSetTweener_) == 0x18, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, __vftable_IMovementQueryTweener_) == 0x20, "MovementTweenerArbiter layout");
-static_assert(offsetof(MovementTweenerArbiter, unk28) == 0x28, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, accumulatedTweenTransform) == 0x28, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, unk4C) == 0x4C, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, unk54) == 0x54, "MovementTweenerArbiter layout");
-static_assert(offsetof(MovementTweenerArbiter, unk5C) == 0x5C, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, accumulatedInputTransform) == 0x5C, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, unk80) == 0x80, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, unk88) == 0x88, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, unk8C) == 0x8C, "MovementTweenerArbiter layout");
@@ -128,10 +128,10 @@ static_assert(offsetof(MovementTweenerArbiter, unkB4) == 0xB4, "MovementTweenerA
 static_assert(offsetof(MovementTweenerArbiter, unkB8) == 0xB8, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, unkBC) == 0xBC, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, unkC0) == 0xC0, "MovementTweenerArbiter layout");
-static_assert(offsetof(MovementTweenerArbiter, unkC4) == 0xC4, "MovementTweenerArbiter layout");
-static_assert(offsetof(MovementTweenerArbiter, unkC8) == 0xC8, "MovementTweenerArbiter layout");
-static_assert(offsetof(MovementTweenerArbiter, unkCC) == 0xCC, "MovementTweenerArbiter layout");
-static_assert(offsetof(MovementTweenerArbiter, unkD0) == 0xD0, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, tweenVelocityX) == 0xC4, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, tweenVelocityY) == 0xC8, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, tweenVelocityZ) == 0xCC, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, tweenYawRate) == 0xD0, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, unkD4) == 0xD4, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, myID) == 0x15C, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, agentsA) == 0x160, "MovementTweenerArbiter layout");

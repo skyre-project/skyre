@@ -243,8 +243,8 @@ __forceinline bhkRigidBody* MakeBody(BodyInfo* info) {
     *(void**)body = vtbl_141827120;  // bhkEntity
     CountOneMore(g_TESObjectREFR_BuildAcousticSpaceRigidBody_count);
     *(void**)body = vtbl_141828198;
-    BSTArrayHeapAllocator_ctor((char*)&body->unk28);
-    BSTArrayBase_ctor((char*)&body->unk28.size);
+    BSTArrayHeapAllocator_ctor((char*)&body->constraints);
+    BSTArrayBase_ctor((char*)&body->constraints.size);
     body->bhkRigidBody::Init((char*)info);
     CountOneMore(bhkRigidBody_iCount);
     return body;

@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderISSAORawAOCS, psConstantNames) == 0x150
 static_assert(offsetof(BSImagespaceShaderISSAORawAOCS, samplerNames) == 0x168, "BSImagespaceShaderISSAORawAOCS layout");
 static_assert(offsetof(BSImagespaceShaderISSAORawAOCS, uavNames) == 0x180, "BSImagespaceShaderISSAORawAOCS layout");
 static_assert(offsetof(BSImagespaceShaderISSAORawAOCS, computeShader) == 0x198, "BSImagespaceShaderISSAORawAOCS layout");
-static_assert(offsetof(BSImagespaceShaderISSAORawAOCS, unk1A0) == 0x1A0, "BSImagespaceShaderISSAORawAOCS layout");
+static_assert(offsetof(BSImagespaceShaderISSAORawAOCS, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISSAORawAOCS layout");
 static_assert(offsetof(BSImagespaceShaderISSAORawAOCS, isComputeShader) == 0x1A1, "BSImagespaceShaderISSAORawAOCS layout");

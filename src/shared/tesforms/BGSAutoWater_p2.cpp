@@ -179,25 +179,25 @@ void BGSAutoWater::GeneratePlaceableWater(TESObjectCELL* cell /* src: GUESS (hig
 
     DWORD tid = GetCurrentThreadId();
     _mm_lfence();
-    if (*(volatile DWORD*)&placeable->unk90.owningThread == tid) {
-        _InterlockedIncrement((volatile long*)&placeable->unk90.lockCount);
+    if (*(volatile DWORD*)&placeable->referenceLock.owningThread == tid) {
+        _InterlockedIncrement((volatile long*)&placeable->referenceLock.lockCount);
     } else {
-        if (_InterlockedCompareExchange((volatile long*)&placeable->unk90.lockCount, 1, 0) != 0)
+        if (_InterlockedCompareExchange((volatile long*)&placeable->referenceLock.lockCount, 1, 0) != 0)
             goto after_lock;
-        placeable->unk90.owningThread = tid;
+        placeable->referenceLock.owningThread = tid;
         _mm_sfence();
     }
 
     ((void (*)(char*, char*, bool))(*(const TESObjectREFR_vtbl**)placeable)->Set3D)((char*)placeable, (char*)tmpNode, true);
 
     _mm_lfence();
-    if (*(volatile DWORD*)&placeable->unk90.owningThread == GetCurrentThreadId()) {
-        if (*(volatile long*)&placeable->unk90.lockCount == 1) {
-            placeable->unk90.owningThread = 0;
+    if (*(volatile DWORD*)&placeable->referenceLock.owningThread == GetCurrentThreadId()) {
+        if (*(volatile long*)&placeable->referenceLock.lockCount == 1) {
+            placeable->referenceLock.owningThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&placeable->unk90.lockCount, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&placeable->referenceLock.lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&placeable->unk90.lockCount);
+            _InterlockedDecrement((volatile long*)&placeable->referenceLock.lockCount);
         }
     }
 

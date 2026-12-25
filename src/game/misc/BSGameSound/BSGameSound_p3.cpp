@@ -84,7 +84,7 @@ struct TempEntry {
 unsigned char BSGameSound::AddToSoundTable() {
     SKD_FN(140cd35f0);
     unsigned int loopFlags = 0;  // src: GUESS (low)
-    unsigned int id = this->unk54;  // src: GUESS (medium) (matched against entry+8)
+    unsigned int id = this->sourceID;  // src: GUESS (medium) (matched against entry+8)
     unsigned long long keyHi = *(unsigned int*)&this->resourceID.unk08;  // src: GUESS (low)
     u64 keyLo = this->resourceID.dir;  // src: GUESS (low) (resourceID low dword)
     unsigned char found = 0;

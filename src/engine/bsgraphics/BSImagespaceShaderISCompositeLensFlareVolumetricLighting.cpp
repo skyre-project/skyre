@@ -60,7 +60,7 @@ struct Impl : Base {
         PUSH_STR(psConstantNames, "VolumetricLightingColor");
         PUSH_STR(((char*)&base->samplerNames), "VLSource");
         PUSH_STR(((char*)&base->samplerNames), "LFSource");
-        *(unsigned short*)&base->unk1A0 = 1;  // writes unk1A0 and isComputeShader together
+        *(unsigned short*)&base->skipsGeometrySetup = 1;  // writes unk1A0 and isComputeShader together
         BSImagespaceShader_LoadShaders(this);
     }
 };

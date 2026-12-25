@@ -702,28 +702,28 @@ BGSProcedureSandboxExecState* BGSProcedureSandboxExecState::Construct() {
 
     *(uint64_t*)&self->procedureDuration = 0;
     // 0xFF7FFFFF is -FLT_MAX, used as a "no value yet" sentinel for float fields
-    *(volatile uint32_t*)&self->unk74 = 0xFF7FFFFFu;
-    *(volatile uint32_t*)&self->unk78 = 0xFF7FFFFFu;
+    *(volatile uint32_t*)&self->locationWaitEndTime = 0xFF7FFFFFu;
+    *(volatile uint32_t*)&self->nextScanTime = 0xFF7FFFFFu;
     *(volatile uint32_t*)&this->currentTargetObjectHandle = 0;
-    *(volatile uint32_t*)&this->unk88 = 0;
+    *(volatile uint32_t*)&this->previousTargetObjectHandle = 0;
     this->location = nullptr;
     this->flags = 0;
     this->procedure = 0xFFFFFFFFu;
     this->procedureExecState = nullptr;
     *(uint32_t*)&self->lastTimeChanged = 0;
-    *(uint32_t*)&self->unk78 = 0xFF7FFFFFu;
-    *(uint32_t*)&self->unk74 = 0xFF7FFFFFu;
+    *(uint32_t*)&self->nextScanTime = 0xFF7FFFFFu;
+    *(uint32_t*)&self->locationWaitEndTime = 0xFF7FFFFFu;
     this->mightHaveNextLocation = 1;
     this->currentTargetObjectHandle = BSUntypedPointerHandle_16_10_hNull;
-    this->unk88 = BSUntypedPointerHandle_16_10_hNull;
+    this->previousTargetObjectHandle = BSUntypedPointerHandle_16_10_hNull;
     this->currentTargetMarker = 0xFF;
-    this->unk6C = BSUntypedPointerHandle_16_10_hNull;
+    this->centerRefHandle = BSUntypedPointerHandle_16_10_hNull;
     this->state = 1;
     *(uint64_t*)&self->activityStartDay = 0;
     *(uint64_t*)&self->activityDuration = 0;
     this->minWanderDist = 0;
     this->activity = 0xFFFFFFFFu;
-    *(uint32_t*)&self->unkA4 = 0x80808080u;
+    *(uint32_t*)&self->procedureWeights = 0x80808080u;
     *(uint32_t*)&self->unkA8 = 0x00808080u;
     *(uint32_t*)&self->shouldPickNewProcedure = 1;
     this->reservationWasStolen = 0;
@@ -878,7 +878,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(unsigned long long** a2) {
     if (!AIProcess_GetSandboxLocation(actor->currentProcess))
         AIProcess_SetSandboxLocation((char*)actor->currentProcess, (char*)this->location);
     v113 = this->UpdateIsActorAtLocation(actor, v11);
-    h = this->unk6C;
+    h = this->centerRefHandle;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h, (char**)&pathRef);
     h2 = this->currentTargetObjectHandle;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h2, (char**)&spotRef);
@@ -1056,7 +1056,7 @@ L59:
                 this->PickProcedure(a2, actor, 0);
                 gotoL113 = true;
             } else {
-                unsigned hh = this->unk6C;
+                unsigned hh = this->centerRefHandle;
                 TESObjectREFR* v51 = 0;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hh, (char**)&v51);
                 if (v51) {
@@ -1078,7 +1078,7 @@ L59:
                     Actor_SetPathfindingGoal_a56b0(actor, (char**)reqSlot);
                     process->StopCurrentIdle(actor, 0);
                     this->state = 1;
-                    *(unsigned int*)&this->unk78 = 0xFF7FFFFFu;
+                    *(unsigned int*)&this->nextScanTime = 0xFF7FFFFFu;
                     v49c = 0;
                     core1_tlsAllocTag = oldTag;
                 }
@@ -1268,7 +1268,7 @@ void BGSProcedureSandboxExecState::ProcessLow(char*** targetHolder /* src: GUESS
     this->ReleaseReservations();
 
     if (this->MoveToNextLocation()) {
-        unsigned int handle = this->unk6C;
+        unsigned int handle = this->centerRefHandle;
         HandleRef handleRef;  // src: GUESS (low)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &handleRef.p);  // src: GUESS (low)
         TESObjectCELL* actorCell = actor->parentCell;  // src: GUESS (low) [retyped actorCell -> TESObjectCELL: GUESS (confidence: medium), read off the code]
@@ -1359,7 +1359,7 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(uint64_t** srcPair /* s
     self->lastTimeChanged = Calendar_GetHour((const Struct_140645ef0*)(*(void**)&Calendar_pInstance));
     self->procedureDuration = AiFormulas_ComputeRandomSandboxSubProcessDuration(self->energy, self->procedure);
 
-    char* subObj = (char*)self->unk60;  // src: GUESS (medium) (sub-object owned by self)
+    char* subObj = (char*)self->packageTarget;  // src: GUESS (medium) (sub-object owned by self)
     PackageTarget_SetTargType((unsigned char*)subObj, (unsigned int)nullptr);
     int stateCopy = self->currentTargetObjectHandle;  // src: GUESS (medium) (copy of state word passed by address)
     PackageTarget_SetTargReferenceHandle(subObj, (char*)&stateCopy);
@@ -1397,7 +1397,7 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(uint64_t** srcPair /* s
         char* obj = fac ? ((char* (*)(unsigned long long))(*(const AutoRegisterCreator_vtbl**)fac)->Create)(fac) : nullptr;  // src: GUESS (medium) (new state object)
         self->procedureExecState = (IProcedureTreeExecState*)obj;
         RefGuard ref;
-        BSPointerHandleManagerInterface_GetSmartPointer(&self->unk6C, &ref.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(&self->centerRefHandle, &ref.p);
         TESObjectREFR* p = (TESObjectREFR*)(ref.p);  // src: GUESS (medium) (resolved reference, may be null)
         float f = *(float*)&self->minWanderDist;  // src: GUESS (low) (float parameter for the handler)
         bool b = (*(bool*)&self->unkAF[0]);  // src: GUESS (low) (flag passed to the handler)
@@ -1442,7 +1442,7 @@ bool BGSProcedureSandboxExecState::UpdateIsActorAtLocation(Actor* actor /* src: 
     }
 
     RefGuard_14047fb20 g_target;
-    BSPointerHandleManagerInterface_GetSmartPointer(&self->unk6C, &g_target.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&self->centerRefHandle, &g_target.p);
     TESObjectREFR* target = (TESObjectREFR*)(g_target.p);
 
     bool mount_ok = false;
@@ -1532,7 +1532,7 @@ bool BGSProcedureSandboxExecState::UpdateIsActorAtLocation(Actor* actor /* src: 
             if (p70 && ((ExtraDataList*)p70)->GetLinkedRef(0)) {
                 float* fptr = (float*)ExtraDataList_GetPatrolRefData(p70);
                 if (fptr) {
-                    this->unk74 = *fptr + AITimer_fTimer;
+                    this->locationWaitEndTime = *fptr + AITimer_fTimer;
                     unsigned int mode = this->procedure;
                     if (mode <= 6) {
                         this->procedureDuration = AiFormulas_ComputeRandomSandboxSubProcessDuration(this->energy, mode);
@@ -1622,8 +1622,8 @@ __forceinline bool IsActivityWanted(BGSProcedureSandboxExecState* sandbox) {
         return false;
     const unsigned int activity = sandbox->activity;
     if (activity == 0)
-        return sandbox->unkAE != 0;  // src: GUESS (medium): there is something to eat at
-    return activity <= 3 && sandbox->unkAD != 0;
+        return sandbox->hasBedTarget != 0;  // src: GUESS (medium): there is something to eat at
+    return activity <= 3 && sandbox->hasChairTarget != 0;
 }
 
 struct Weights {
@@ -1763,13 +1763,13 @@ int BGSProcedureSandboxExecState::SelectNextProcedure(Actor* actor) {
     if (IsActivityWanted(this))
         weights.SetForActivity(this->activity);
     else
-        weights.SetFromPackage(&this->unkA4);
+        weights.SetFromPackage(&this->procedureWeights);
 
     const Targets targets = {this};
     const unsigned int count = this->potentialTargets.size;
     for (unsigned int i = 0; i < count; ++i) targets[i].score = targets[i].weight;
     Area area(this->location);
-    const ReferencePointer center(&this->unk6C);
+    const ReferencePointer center(&this->centerRefHandle);
     if (center.p) area.MoveTo(center.p);
     area.SetWorldspace(actor);
     const Chooser chooser = {actor, this, area, ReferencePointer(&this->currentTargetObjectHandle)};
@@ -1790,12 +1790,12 @@ void BGSProcedureSandboxExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS
     buf->SaveDataEndian(&this->procedureDuration, 4);
     buf->SaveDataEndian(&this->lastTimeChanged, 4);
     buf->SaveDataEndian(&this->started, 1);
-    AITimeStamp_SaveGame(&this->unk74, buf);
+    AITimeStamp_SaveGame(&this->locationWaitEndTime, buf);
     buf->SaveDataEndian(&this->procedureDuration, 4);
-    AITimeStamp_SaveGame(&this->unk78, buf);
+    AITimeStamp_SaveGame(&this->nextScanTime, buf);
     buf->SaveDataEndian(&this->shouldPickNewProcedure, 1);
-    buf->SaveDataEndian(&this->unkAD, 1);
-    buf->SaveDataEndian(&this->unkAE, 1);
+    buf->SaveDataEndian(&this->hasChairTarget, 1);
+    buf->SaveDataEndian(&this->hasBedTarget, 1);
     buf->SaveDataEndian(&this->unkAF[0], 1);
     buf->SaveDataEndian(&this->unk7C[0], 4);
     buf->SaveDataEndian(&this->currentTargetMarker, 1);
@@ -1804,13 +1804,13 @@ void BGSProcedureSandboxExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS
     buf->SaveDataEndian(&this->activityDuration, 4);
     buf->SaveDataEndian(&this->energy, 4);
     buf->SaveDataEndian(&this->activity, 4);
-    buf->SaveDataEndian(&this->unkA4, 7);
+    buf->SaveDataEndian(&this->procedureWeights, 7);
 
-    unsigned field6C = this->unk6C;  // src: GUESS (low)
+    unsigned field6C = this->centerRefHandle;  // src: GUESS (low)
     BGSSaveGameBuffer_WriteRefHandle(buf, &field6C, 0);
     unsigned field80 = this->currentTargetObjectHandle;  // src: GUESS (low)
     BGSSaveGameBuffer_WriteRefHandle(buf, &field80, 0);
-    unsigned field88 = this->unk88;  // src: GUESS (low)
+    unsigned field88 = this->previousTargetObjectHandle;  // src: GUESS (low)
     BGSSaveGameBuffer_WriteRefHandle(buf, &field88, 0);
 
     char* entries = (char*)&this->potentialTargets;  // src: GUESS (medium)
@@ -1881,12 +1881,12 @@ void BGSProcedureSandboxExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS
     buf->LoadDataEndian(&this->procedureDuration, 4);
     buf->LoadDataEndian(&this->lastTimeChanged, 4);
     buf->LoadDataEndian(&this->started, 1);
-    AITimeStamp_LoadGame(&this->unk74, buf);
+    AITimeStamp_LoadGame(&this->locationWaitEndTime, buf);
     buf->LoadDataEndian(&this->procedureDuration, 4);
-    AITimeStamp_LoadGame(&this->unk78, buf);
+    AITimeStamp_LoadGame(&this->nextScanTime, buf);
     buf->LoadDataEndian(&this->shouldPickNewProcedure, 1);
-    buf->LoadDataEndian(&this->unkAD, 1);
-    buf->LoadDataEndian(&this->unkAE, 1);
+    buf->LoadDataEndian(&this->hasChairTarget, 1);
+    buf->LoadDataEndian(&this->hasBedTarget, 1);
     buf->LoadDataEndian(&this->unkAF[0], 1);
     buf->LoadDataEndian(&this->unk7C[0], 4);
     buf->LoadDataEndian(&this->currentTargetMarker, 1);
@@ -1895,10 +1895,10 @@ void BGSProcedureSandboxExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS
     buf->LoadDataEndian(&this->activityDuration, 4);
     buf->LoadDataEndian(&this->energy, 4);
     buf->LoadDataEndian(&this->activity, 4);
-    buf->LoadDataEndian(&this->unkA4, 7);
-    buf->LoadFormID_14017a940(&this->unk6C);
+    buf->LoadDataEndian(&this->procedureWeights, 7);
+    buf->LoadFormID_14017a940(&this->centerRefHandle);
     buf->LoadFormID_14017a940(&this->currentTargetObjectHandle);
-    buf->LoadFormID_14017a940(&this->unk88);
+    buf->LoadFormID_14017a940(&this->previousTargetObjectHandle);
 
     unsigned entryCount = buf->ReadVarCount();  // src: GUESS (medium)
     bool resized = true;
@@ -2045,7 +2045,7 @@ void BGSProcedureSandboxExecState::InitLoadGame(char* ctx /* src: GUESS (low) */
     }
 
     ref = (TESObjectREFR*)g1.p;
-    char* syncTarget = (char*)this->unk60;  // src: GUESS (medium) (object synced with extra data)
+    char* syncTarget = (char*)this->packageTarget;  // src: GUESS (medium) (object synced with extra data)
     PackageTarget_SetTargType((unsigned char*)syncTarget, (unsigned int)nullptr);
     unsigned int hVal = this->currentTargetObjectHandle;
     PackageTarget_SetTargReferenceHandle(syncTarget, (char*)&hVal);
@@ -2062,7 +2062,7 @@ void BGSProcedureSandboxExecState::InitLoadGame(char* ctx /* src: GUESS (low) */
         this->currentTargetMarker = 0xFF;
         this->shouldPickNewProcedure = 1;
         if (changed) {
-            this->unk78 = (*(float*)&kFloat_NegMax);
+            this->nextScanTime = (*(float*)&kFloat_NegMax);
         }
     }
 
@@ -2088,7 +2088,7 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor* userData /* src: GUESS (low)
         BSTArrayHeapAllocator_Deallocate(&self->potentialTargets);
         this->potentialTargets.size = 0;
     }
-    *(uint16_t*)&self->unkAD = 0;
+    *(uint16_t*)&self->hasChairTarget = 0;
 
     IAIWorldLocation* obj28 = this->location;
     TESObjectCELL* primaryObj = (TESObjectCELL*)obj28->GetParentCell();  // src: GUESS (low)
@@ -2110,7 +2110,7 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor* userData /* src: GUESS (low)
     }
 
     RefGuard_1404823e0 ref_main;
-    BSPointerHandleManagerInterface_GetSmartPointer(&self->unk6C, &ref_main.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&self->centerRefHandle, &ref_main.p);
     TESObjectREFR* refObj = (TESObjectREFR*)(ref_main.p);  // src: GUESS (medium)
     if (refObj) {
         pos = refObj->data.location;
@@ -2158,7 +2158,7 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor* userData /* src: GUESS (low)
         }
 
         unsigned rnd = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFF);
-        this->unk78 = (((rangeMax - rangeMin) * (float)(uint64_t)rnd) * kFloat_2p328306em10 + rangeMin) + lodBase;
+        this->nextScanTime = (((rangeMax - rangeMin) * (float)(uint64_t)rnd) * kFloat_2p328306em10 + rangeMin) + lodBase;
 
         uint32_t flags = this->flags;
         if ((flags >> 3) & 1) {

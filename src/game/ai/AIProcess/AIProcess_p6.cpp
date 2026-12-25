@@ -1066,7 +1066,7 @@ void AIProcess::SetLipAnim(s64* refSlot /* src: GUESS (medium) */) {
             owner = this->high;
         }
         // Owner is flagged dirty after the slot changes.
-        *(unsigned int*)&owner->unk3C0 = 0;
+        *(unsigned int*)&owner->lipAnimTime = 0;
     }
 }
 
@@ -1080,7 +1080,7 @@ void AIProcess::ClearLipAnim(Actor* other) {
             TESRace* raceData = other->race;  // src: GUESS (medium)
             if (((raceData->data.flags >> 1) & 1) == 0) {
                 unsigned effectCount = raceData->phonemeTargets.size;  // src: GUESS (low)
-                *(float*)&high->unk3C0 = appTimer_2 + *(float*)&high->unk3C0;
+                *(float*)&high->lipAnimTime = appTimer_2 + *(float*)&high->lipAnimTime;
                 if (effectCount != 0) {
                     unsigned long long off = (unsigned long long)effectCount << 3;
                     do {
@@ -1208,7 +1208,7 @@ void AIProcess::FinishLoadGame(BGSLoadFormBuffer* a2) {
                 {
                     Struct_1406fc370_charTarget* charTarget = (Struct_1406fc370_charTarget*)((targetForm->formType == FormType::kActorCharacter) ? ((char*)targetForm) : nullptr);  // src: GUESS (medium)
                     if (!charTarget || ((charTarget->unk204 >> 1) & 1) == 0) {
-                        unsigned int hval = actor->unk1F0;
+                        unsigned int hval = actor->cartHandle;
                         unsigned int idx = hval & 0xFFFFF;
                         unsigned int tag = hval & 0x3F00000;
                         Struct_1406fc370_entry* entry = (Struct_1406fc370_entry*)&BSPointerHandleManager_5_HandleEntries[idx * 4];
@@ -1240,27 +1240,27 @@ void AIProcess::FinishLoadGame(BGSLoadFormBuffer* a2) {
             if (refNode && sub_1407217e0(self_, &g37.p)) {
                 BSAnimationGraphManager* sequencer = (BSAnimationGraphManager*)(g37.p);  // src: GUESS (low)
                 MiddleHighProcessData* middleHighData = self_->middleHigh;  // src: GUESS (medium)
-                Obj** slotObj = (Obj**)middleHighData->unk1B8.data;  // src: GUESS (low)
+                Obj** slotObj = (Obj**)middleHighData->animationSets.data;  // src: GUESS (low)
                 char* cbCtx = (char*)&middleHighData->lock;  // src: GUESS (low)
                 void* sceneObj = ((void* (*)())GetEmptyUserEvent)();  // src: GUESS (low)
                 *slotObj = BGSAnimationSystemUtils_RequestAnimationSet_da500(sceneObj, sequencer, 0, 0, (void*)&sub_14072bae0, self_, cbCtx, false);
 
                 TESBoundObject* nameA = (TESBoundObject*)AIProcess_GetEquippedLeftHand((char*)this);  // src: GUESS (low)
-                self_->middleHigh->unk304 = BGSEquipType_GetEquipTypeID((char*)nameA);
+                self_->middleHigh->loadedLeftHandEquipType = BGSEquipType_GetEquipTypeID((char*)nameA);
 
                 TESBoundObject* nameB = (TESBoundObject*)AIProcess_GetEquippedRightHand((char*)this);  // src: GUESS (low)
-                self_->middleHigh->unk306 = BGSEquipType_GetEquipTypeID((char*)nameB);
+                self_->middleHigh->loadedRightHandEquipType = BGSEquipType_GetEquipTypeID((char*)nameB);
 
                 MiddleHighProcessData* mhData = self_->middleHigh;  // src: GUESS (medium)
-                IAnimationSetCallbackFunctor* slotPair = (IAnimationSetCallbackFunctor*)(*(long long*)&mhData->unk1F0);  // src: GUESS (low)
-                unsigned short mhShort306 = mhData->unk306;  // src: GUESS (low)
+                IAnimationSetCallbackFunctor* slotPair = (IAnimationSetCallbackFunctor*)(*(long long*)&mhData->weaponAnimationCallback);  // src: GUESS (low)
+                unsigned short mhShort306 = mhData->loadedRightHandEquipType;  // src: GUESS (low)
                 unsigned int actorFlagsE0 = refNode->actorState2.weaponState & 0xE0;  // src: GUESS (low)
                 if (slotPair) {
                     int sel42 = 1;  // src: GUESS (low)
-                    RequestWeaponAnimationChange_1f500(refNode, actorFlagsE0 >= 0x60, mhData->unk304, mhShort306, &sel42, slotPair, mhData);
+                    RequestWeaponAnimationChange_1f500(refNode, actorFlagsE0 >= 0x60, mhData->loadedLeftHandEquipType, mhShort306, &sel42, slotPair, mhData);
                 } else {
                     unsigned int sel35 = 1;  // src: GUESS (low)
-                    RequestWeaponAnimationChange_1f720(refNode, actorFlagsE0 >= 0x60, mhData->unk304, mhShort306, &sel35, (long long)&sub_14072bae0, (long long)this, mhData);
+                    RequestWeaponAnimationChange_1f720(refNode, actorFlagsE0 >= 0x60, mhData->loadedLeftHandEquipType, mhShort306, &sel35, (long long)&sub_14072bae0, (long long)this, mhData);
                 }
             }
             {
@@ -1702,7 +1702,7 @@ HighProcessData* AIProcess::ResetEquippedHandIndices() {
     SKD_FN(1406ffef0);
     HighProcessData* highData = this->high;  // src: GUESS (medium) (this->high, cast kept to preserve byte offsets)
     if (!highData) return nullptr;
-    *(unsigned short*)&highData->unk3F8 = 0xffff;
+    *(unsigned short*)&highData->replacedItemTypes = 0xffff;
     highData = this->high;
     (((Struct_1406ffef0_highData_2*)highData)->unk3FA) = 0xffff;
     return highData;

@@ -97,9 +97,9 @@ void QueuedModel::Destruct_140152060() {
 long long QueuedModel::GenerateKey_140192f10() {
     SKD_FN(140192f10);
     unsigned long long serial16 = (unsigned short)(_InterlockedExchangeAdd(&IOTask_iStaticCounter, 1) + 1);  // src: GUESS (medium)
-    unsigned long long byte2 = (unsigned char)(this->unk10 >> 16);  // src: GUESS (medium)
+    unsigned long long byte2 = (unsigned char)(this->taskKey >> 16);  // src: GUESS (medium)
     unsigned long long serial32 = (unsigned)(_InterlockedExchangeAdd(&IOTask_iStaticOffset, 1) + 1);  // src: GUESS (medium)
-    *(uint64_t*)&this->unk10 = serial16 + ((byte2 + ((serial32 + 0x100000000ULL) << 8)) << 16);
+    *(uint64_t*)&this->taskKey = serial16 + ((byte2 + ((serial32 + 0x100000000ULL) << 8)) << 16);
     return byte2;
 }
 
@@ -156,7 +156,7 @@ long long QueuedModel::RequestBaseModel(void* apTESModel__p, void* arArgs__p) {
 // sub_14019a8a0: thunk; calls sub_14019aa30(this+0x58), sub_140ecd3f0(this+0x38), then tail-returns sub_140fc79a0(this).
 long long QueuedModel::Destruct_14019a8a0() {
     SKD_FN(14019a8a0);
-    sub_14019aa30(&this->unk58);
+    sub_14019aa30(&this->entryCapacity);
     BSResource_IEntryDB_PostFlushNotify_dtor(&((QueuedModel*)this)->__vftable_BSResource__IEntryDB__PostFlushNotify_);
     return ((long long (*)(QueuedFile* p))QueuedFile_dtor_c79a0)((QueuedFile*)this);
 }

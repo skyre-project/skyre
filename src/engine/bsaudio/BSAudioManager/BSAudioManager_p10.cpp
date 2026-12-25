@@ -181,8 +181,8 @@ char* BSAudioManager::GetFromCache(unsigned long long fileAndFolder, int sourceI
             found = sound;
             break;
         }
-        if (sourceID && sound->unk54 == sourceID) sameSource.Add(sound);
-        if (alternateID && sound->unk54 == alternateID) sameAlternate.Add(sound);
+        if (sourceID && sound->sourceID == sourceID) sameSource.Add(sound);
+        if (alternateID && sound->sourceID == alternateID) sameAlternate.Add(sound);
     }
     if (!found) found = sameSource.size ? sameSource.AnyOne() : sameAlternate.AnyOne();
     return found ? (char*)NewSoundLike(found, soundType) : nullptr;

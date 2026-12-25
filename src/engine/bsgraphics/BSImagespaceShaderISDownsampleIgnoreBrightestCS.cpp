@@ -33,7 +33,7 @@ BSImagespaceShaderISDownsampleIgnoreBrightestCS* BSImagespaceShaderISDownsampleI
     imagespace::Add(imagespace::PixelConstantNames(this), kPixelConstants);
     imagespace::Add(imagespace::SamplerNames(this), kSamplers);
     imagespace::Add(imagespace::WritableTextureNames(this), "g_OutputBuffer");
-    this->unk1A0 = true;
+    this->skipsGeometrySetup = true;
     this->isComputeShader = true;
     this->BSImagespaceShader::LoadShaders();
     return this;

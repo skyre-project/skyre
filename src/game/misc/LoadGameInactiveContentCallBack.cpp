@@ -246,7 +246,7 @@ void** LoadGameInactiveContentCallBack::Destruct() {
 void LoadGameInactiveContentCallBack::Run(uint8_t a2) {
     SKD_FN(14062c7e0);
     if (a2 == 1) {
-        if (pSaveLoadManager->unk2F0) {
+        if (pSaveLoadManager->mustResetBeforeContentChange) {
             // Reset the three cached string/array globals before rebuilding them from this.
             g_LoadGameDifferentLoadOrderCallBack_Run_int = 0;
             char* arrA = (char*)g_ProcessPendingStateTransition_BSTArrayHeapAllocator_2.data;  // src: GUESS (low)

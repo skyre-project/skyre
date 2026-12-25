@@ -23,7 +23,7 @@ extern "C" HUDData* UIMessageQueue_CreateAndAddHUDMessage(const void*);  // 1409
 extern "C" unsigned int BSTArray_AppendPointer_2e490(void*, void*);  // 14062e490
 
 extern "C" void sub_140931430(HelpMessageManager* self /* src: GUESS (high) */, u64* key /* src: GUESS (medium) */) {
-    unsigned int count = self->unk10.size;  // src: GUESS (medium)
+    unsigned int count = self->messages.size;  // src: GUESS (medium)
     unsigned int index = 0;  // src: GUESS (medium)
     unsigned int found = 0xFFFFFFFFu;  // src: GUESS (medium)
     while (index < count) {
@@ -31,23 +31,23 @@ extern "C" void sub_140931430(HelpMessageManager* self /* src: GUESS (high) */, 
             break;
         found = index;
         u64 idx64 = index++;  // src: GUESS (low)
-        if (*(unsigned long long*)(0x20 * idx64 + (char*)self->unk10.data) != *key)
+        if (*(unsigned long long*)(0x20 * idx64 + (char*)self->messages.data) != *key)
             found = 0xFFFFFFFFu;
     }
     if (found < count) {
-        Struct_140931430_entry* entry = (Struct_140931430_entry*)((char*)self->unk10.data + 0x20ULL * found);  // src: GUESS (medium)
-        if (found == self->unk40) {
+        Struct_140931430_entry* entry = (Struct_140931430_entry*)((char*)self->messages.data + 0x20ULL * found);  // src: GUESS (medium)
+        if (found == self->currentMessageIndex) {
             entry->unk18 = 0;
-            if (self->unk40 < self->unk10.size) {
+            if (self->currentMessageIndex < self->messages.size) {
                 Opaque_140931430_obj* obj = (Opaque_140931430_obj*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
                 UIMessageQueue_CreateAndAddHUDMessage(obj);
-                Struct_140931430_entry* nextEntry = (Struct_140931430_entry*)((char*)self->unk10.data + 0x20ULL * self->unk40);  // src: GUESS (medium)
+                Struct_140931430_entry* nextEntry = (Struct_140931430_entry*)((char*)self->messages.data + 0x20ULL * self->currentMessageIndex);  // src: GUESS (medium)
                 if (!nextEntry->unk18)
-                    BSTArray_AppendPointer_2e490(&self->unk28, nextEntry);
-                self->unk40 = 0xFFFFFFFFu;
+                    BSTArray_AppendPointer_2e490(&self->completedEvents, nextEntry);
+                self->currentMessageIndex = 0xFFFFFFFFu;
             }
         } else {
-            BSTArray_AppendPointer_2e490(&self->unk28, entry);
+            BSTArray_AppendPointer_2e490(&self->completedEvents, entry);
         }
     }
 }

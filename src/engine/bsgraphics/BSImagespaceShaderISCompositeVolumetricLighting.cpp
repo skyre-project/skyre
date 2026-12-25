@@ -25,7 +25,7 @@ BSImagespaceShaderISCompositeVolumetricLighting* BSImagespaceShaderISCompositeVo
     imagespace::Add(imagespace::PixelConstantNames(this), "VolumetricLightingColor");
     imagespace::Add(imagespace::SamplerNames(this), "VLSource");
     imagespace::Add(imagespace::SamplerNames(this), "LFSource");
-    this->unk1A0 = true;
+    this->skipsGeometrySetup = true;
     this->isComputeShader = false;
     this->BSImagespaceShader::LoadShaders();
     return this;

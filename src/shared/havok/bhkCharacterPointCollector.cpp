@@ -323,7 +323,7 @@ long long bhkCharacterPointCollector::ProcessContactEvents() {
                     if (world) {
                         bhkEntityListener* handler = (bhkEntityListener*)(((((holder->collidable.broadPhaseHandle.collisionFilterInfo) & 0x7F) - 0xE) & 0xFFFFFFFDu) != 0  // src: GUESS (low)
                                                                               ? 0
-                                                                              : (char*)world->unkC5C0);  // src: GUESS (low)
+                                                                              : (char*)world->trapEntityListener);  // src: GUESS (low)
                         if (handler) {
                             int kind = *(int*)entry;  // src: GUESS (medium)
                             if (kind == 0) {

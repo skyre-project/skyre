@@ -748,7 +748,7 @@ long long AIProcess::GetSandboxLocation() {
     SKD_FN(1406f2210);
     HighProcessData* high = this->high;
     if (high)
-        return *(long long*)&high->unk028;
+        return *(long long*)&high->sandboxLocation;
     return 0;
 }
 
@@ -908,8 +908,8 @@ HighProcessData* AIProcess::SetHighSlotIfUnset(int a2, int16_t a3) {
     HighProcessData* p = this->high;
     if (p) {
         if (a2 == 0) {
-            if ((int16_t)*(short*)&p->unk3F8 == -1)
-                *(short*)&p->unk3F8 = a3;
+            if ((int16_t)*(short*)&p->replacedItemTypes == -1)
+                *(short*)&p->replacedItemTypes = a3;
         } else if (a2 == 1) {
             if ((int16_t)(((Struct_1406ffeb0_p_2*)p)->unk3FA) == -1)
                 (((Struct_1406ffeb0_p_2*)p)->unk3FA) = a3;
@@ -1013,7 +1013,7 @@ void AIProcess::RefreshLockedState(Actor* arg /* src: GUESS (low) */) {
         Opaque_140701cf0_guard* guard = 0;  // lock token filled by BSAutoLock (src: GUESS (medium))
         BSAutoLock_BSSpinLock_ctor(&guard, &lockOwner->lock);
         MiddleHighProcessData* owner = this->middleHigh;  // src: GUESS (medium)
-        Struct_140701cf0_record* record = (Struct_140701cf0_record*)owner->unk1B8.data;  // src: GUESS (low)
+        Struct_140701cf0_record* record = (Struct_140701cf0_record*)owner->animationSets.data;  // src: GUESS (low)
         if (record->unk38) {
             TESBoundObject* target = (TESBoundObject*)AIProcess_GetEquippedLeftHand(this);  // src: GUESS (low)
             BGSEquipType_GetEquipTypeID(target);
@@ -1053,7 +1053,7 @@ void* AIProcess::GetHighProcessMovementData() {
 bhkRefObject* AIProcess::GetHighProcessRefPtr() {
     SKD_FN(140702650);
     HighProcessData* high = this->high;  // src: GUESS (high) (AIProcess::high at +0x10)
-    return (bhkRefObject*)((high ? NiPtr((NiRefObj*)high->unk1E8) : NiPtr()).p);
+    return (bhkRefObject*)((high ? NiPtr((NiRefObj*)high->phantom) : NiPtr()).p);
 }
 
 // sub_140703010  name: AIProcess::QPathingDesiredOrientation  // src: FO4_PDB (AIProcess::QPathingDesiredOrientation, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.0; callees same 0, other 0)
@@ -1081,9 +1081,9 @@ void AIProcess::ClearCurrentIdleAnimationData() {
     SKD_FN(140703bf0);
     if (this->high != nullptr) {
         this->middleHigh->idleChangeClearTime = 0;
-        this->middleHigh->unk32F = 0;
+        this->middleHigh->isIdleClearTimerRunning = 0;
         SpinG33 lk((char*)&this->middleHigh->lock.owningThread);
-        ReturnObjectArrayToPool(*(char**)&this->middleHigh->unk1B8.data + 0x68, true);
+        ReturnObjectArrayToPool(*(char**)&this->middleHigh->animationSets.data + 0x68, true);
     }
 }
 

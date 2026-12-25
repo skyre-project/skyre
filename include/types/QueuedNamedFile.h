@@ -50,7 +50,7 @@ struct QueuedNamedFile : public QueuedFile {
 
 static_assert(sizeof(QueuedNamedFile) == 0x40, "QueuedNamedFile layout");
 static_assert(offsetof(QueuedNamedFile, refCount) == 0x08, "QueuedNamedFile layout");
-static_assert(offsetof(QueuedNamedFile, unk0C) == 0x0C, "QueuedNamedFile layout");
+static_assert(offsetof(QueuedNamedFile, taskState) == 0x0C, "QueuedNamedFile layout");
 static_assert(offsetof(QueuedNamedFile, unk10) == 0x10, "QueuedNamedFile layout");
 static_assert(offsetof(QueuedNamedFile, context) == 0x18, "QueuedNamedFile layout");
 static_assert(offsetof(QueuedNamedFile, parent) == 0x20, "QueuedNamedFile layout");

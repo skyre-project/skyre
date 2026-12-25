@@ -127,13 +127,13 @@ unsigned TESFileHandle::LoadHeader(TESFile* original) {
     TESFile* const file = (TESFile*)this;
     const TagScope tag(0x64);
     TESFile_ClearMasterLists(file);
-    const bool isInMemory = bLoadEsmInMemory_Archive && file->unk029;
-    const bool isOpen = isInMemory ? file->unk018 != 0 : file->file != nullptr;
+    const bool isInMemory = bLoadEsmInMemory_Archive && file->isInMemory;
+    const bool isOpen = isInMemory ? file->memoryBuffer != 0 : file->file != nullptr;
     if (isOpen)
         TESFile_TESRewind(file, true);
     else if (!TESFile_OpenTES_ca490(file, file->path, file->fileName, 0, false))
         return kCannotOpen;
-    file->filesize = bLoadEsmInMemory_Archive && file->unk029 ? file->unk20 : file->file->GetSize();
+    file->filesize = bLoadEsmInMemory_Archive && file->isInMemory ? file->memoryBufferSize : file->file->GetSize();
     if (file->currentform.form != g_TESFile_index) return kNoHeader;
 
     file->interiorCellOffsetData = original ? original->interiorCellOffsetData : NewCellList();
@@ -161,7 +161,7 @@ unsigned TESFileHandle::LoadHeader(TESFile* original) {
     const unsigned int kHeader = 1, kGroup = 2;  // src: COMMONLIB (FormType)
     while (HasRecord(file) && TESForm_GetFormTypeFromFormString(file->currentform.form) == kHeader) file->SeekNextForm(true, false);
     const unsigned char first = HasRecord(file) ? (unsigned char)TESForm_GetFormTypeFromFormString(file->currentform.form) : 0;
-    file->unk2E8 = first == 0 || first == kGroup;
+    file->hasGroupedRecords = first == 0 || first == kGroup;
     TESFile_TESRewind(file, true);
     return kNoError;
 }

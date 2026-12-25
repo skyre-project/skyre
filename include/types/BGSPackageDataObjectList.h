@@ -58,7 +58,7 @@ struct BGSPackageDataObjectList : public BGSNamedPackageData {
     // flat union member was: const BGSPackageDataObjectList_vtbl* vtbl;    // classhdr: vtable access
 
     int64_t unk08;                            // 08  std::int64_t
-    clib::BSFixedString unk10;                // 10  BSFixedString
+    clib::BSFixedString dataName;             // 10  BSFixedString  // src: GUESS (confidence: medium) (string read from the BNAM chunk, its low two bits hold flags)
     BGSPackageDataObjectList* iterInterface;  // 18  (run time: BGSPackageDataObjectList)  // src: FO4_PDB +0x18 (old: unk18)
     ObjectListItem* objectListItem;           // 20  (run time: ObjectListItem)  // src: GUESS (confidence: medium) +0x20 (old: unk20)
     unsigned char _pad_28[0x8];
@@ -94,7 +94,7 @@ struct BGSPackageDataObjectList : public BGSNamedPackageData {
 
 static_assert(sizeof(BGSPackageDataObjectList) == 0x40, "BGSPackageDataObjectList layout");
 static_assert(offsetof(BGSPackageDataObjectList, unk08) == 0x08, "BGSPackageDataObjectList layout");
-static_assert(offsetof(BGSPackageDataObjectList, unk10) == 0x10, "BGSPackageDataObjectList layout");
+static_assert(offsetof(BGSPackageDataObjectList, dataName) == 0x10, "BGSPackageDataObjectList layout");
 static_assert(offsetof(BGSPackageDataObjectList, iterInterface) == 0x18, "BGSPackageDataObjectList layout");
 static_assert(offsetof(BGSPackageDataObjectList, objectListItem) == 0x20, "BGSPackageDataObjectList layout");
 static_assert(offsetof(BGSPackageDataObjectList, unk30) == 0x30, "BGSPackageDataObjectList layout");

@@ -45,10 +45,10 @@ struct PlayerCamera : public TESCamera {
     uint16_t pad03A;                          // 3A  std::uint16_t
     uint32_t cameraTarget;                    // 3C  ActorHandle
     clib::BV_PlayerCamera_tempReturnStates tempReturnStates; // 40  BSTSmallArray<TESCameraState*, CameraStates::kTotal> (view: our accesses)
-    uint32_t unkB0;                           // B0  std::uint32_t
+    uint32_t tempReturnStateCount;            // B0  std::uint32_t  // src: GUESS (confidence: high) (used as the element count of tempReturnStates in PopState and others)
     unsigned char _pad_B4[0x4];
     TESCameraState* cameraStates[13];         // B8  BSTSmartPointer<TESCameraState> [CameraStates::kTotal]
-    void* unk120;                             // 120  Unk120*
+    void* cameraCaster;                       // 120  Unk120*  // src: GUESS (confidence: medium) (object made by InitCameraCaster and used by ApplyCameraCaster)
     bhkRigidBody* rigidBody;                  // 128  NiPointer<bhkRigidBody>
     uint32_t objectFadeHandle;                // 130  RefHandle
     clib::BSSpinLock lock;                    // 134  mutable BSSpinLock
@@ -58,13 +58,13 @@ struct PlayerCamera : public TESCamera {
     float idleTimer;                          // 150
     float yaw;                                // 154
     uint32_t originalPitchToZero;             // 158  std::uint32_t  // src: FO4_PDB +0x158 (old: unk158)
-    uint32_t unk15C;                          // 15C  std::uint32_t
+    uint32_t originalPitch;                   // 15C  std::uint32_t  // src: GUESS (confidence: medium) (float pitch stored from the actor's X angle and blended back, saved)
     bool allowAutoVanityMode;                 // 160
     bool bowZoomedIn;                         // 161
     bool isWeapSheathed;                      // 162
     bool isProcessed;                         // 163
     uint8_t zeroOutPitch;                     // 164  std::uint8_t  // src: FO4_PDB (confidence: medium) PlayerCamera::bZeroOutPitch (old: unk164)
-    uint8_t unk165;                           // 165  std::uint8_t
+    uint8_t isStatePopPending;                // 165  std::uint8_t  // src: GUESS (confidence: medium) (when set, RefreshCameraState pops a state, applies it and clears it)
     uint16_t pad166;                          // 166  std::uint16_t
 
     // ---- class methods (classhdr.py) ----
@@ -141,9 +141,9 @@ static_assert(offsetof(PlayerCamera, pad039) == 0x39, "PlayerCamera layout");
 static_assert(offsetof(PlayerCamera, pad03A) == 0x3A, "PlayerCamera layout");
 static_assert(offsetof(PlayerCamera, cameraTarget) == 0x3C, "PlayerCamera layout");
 static_assert(offsetof(PlayerCamera, tempReturnStates) == 0x40, "PlayerCamera layout");
-static_assert(offsetof(PlayerCamera, unkB0) == 0xB0, "PlayerCamera layout");
+static_assert(offsetof(PlayerCamera, tempReturnStateCount) == 0xB0, "PlayerCamera layout");
 static_assert(offsetof(PlayerCamera, cameraStates) == 0xB8, "PlayerCamera layout");
-static_assert(offsetof(PlayerCamera, unk120) == 0x120, "PlayerCamera layout");
+static_assert(offsetof(PlayerCamera, cameraCaster) == 0x120, "PlayerCamera layout");
 static_assert(offsetof(PlayerCamera, rigidBody) == 0x128, "PlayerCamera layout");
 static_assert(offsetof(PlayerCamera, objectFadeHandle) == 0x130, "PlayerCamera layout");
 static_assert(offsetof(PlayerCamera, lock) == 0x134, "PlayerCamera layout");
@@ -153,11 +153,11 @@ static_assert(offsetof(PlayerCamera, pos) == 0x144, "PlayerCamera layout");
 static_assert(offsetof(PlayerCamera, idleTimer) == 0x150, "PlayerCamera layout");
 static_assert(offsetof(PlayerCamera, yaw) == 0x154, "PlayerCamera layout");
 static_assert(offsetof(PlayerCamera, originalPitchToZero) == 0x158, "PlayerCamera layout");
-static_assert(offsetof(PlayerCamera, unk15C) == 0x15C, "PlayerCamera layout");
+static_assert(offsetof(PlayerCamera, originalPitch) == 0x15C, "PlayerCamera layout");
 static_assert(offsetof(PlayerCamera, allowAutoVanityMode) == 0x160, "PlayerCamera layout");
 static_assert(offsetof(PlayerCamera, bowZoomedIn) == 0x161, "PlayerCamera layout");
 static_assert(offsetof(PlayerCamera, isWeapSheathed) == 0x162, "PlayerCamera layout");
 static_assert(offsetof(PlayerCamera, isProcessed) == 0x163, "PlayerCamera layout");
 static_assert(offsetof(PlayerCamera, zeroOutPitch) == 0x164, "PlayerCamera layout");
-static_assert(offsetof(PlayerCamera, unk165) == 0x165, "PlayerCamera layout");
+static_assert(offsetof(PlayerCamera, isStatePopPending) == 0x165, "PlayerCamera layout");
 static_assert(offsetof(PlayerCamera, pad166) == 0x166, "PlayerCamera layout");

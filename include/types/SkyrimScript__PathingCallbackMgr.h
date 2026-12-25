@@ -32,15 +32,15 @@ struct SkyrimScript__PathingCallbackMgr : public BSTSingletonSDM, public BSTEven
     // flat union member was: const SkyrimScript__PathingCallbackMgr_vtbl* vtbl; // classhdr: vtable access
 
     unsigned char _pad_8[0x4];
-    uint32_t unk0C;                           // 0C  std::uint32_t
+    uint32_t callbacksLock;                   // 0C  std::uint32_t  // src: GUESS (confidence: high) (spin lock held while the callback table is added to, saved or cleared)
     unsigned char _pad_10[0x10];
-    uint8_t unk20[4];                         // 20  std::uint8_t [0x4]
-    uint32_t unk24;                           // 24  std::uint32_t
-    uint32_t unk28;                           // 28  std::uint32_t
+    uint8_t callbacks[4];                     // 20  std::uint8_t [0x4]  // src: GUESS (confidence: high) (start of the hash table that AddLatent inserts into and Save visits)
+    uint32_t callbackCapacity;                // 24  std::uint32_t  // src: GUESS (confidence: high) (hash mask is this minus one, also the bound when clearing the table)
+    uint32_t freeCallbackCount;               // 28  std::uint32_t  // src: GUESS (confidence: high) (raised on erase, Save writes capacity minus this as the entry count)
     uint32_t unk2C;                           // 2C  std::uint32_t
-    void* unk30;                              // 30
+    void* callbackSentinel;                   // 30  // src: GUESS (confidence: high) (end marker that stops the walk along a hash chain)
     unsigned char _pad_38[0x8];
-    void* unk40;                              // 40
+    void* callbackEntries;                    // 40  // src: GUESS (confidence: high) (entry array of the callback hash table, indexed by hashed key)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD SkyrimScript__PathingCallbackMgr* ScriptEventSink(); // sub_1409c1c40
@@ -52,10 +52,10 @@ struct SkyrimScript__PathingCallbackMgr : public BSTSingletonSDM, public BSTEven
 };
 
 static_assert(sizeof(SkyrimScript__PathingCallbackMgr) == 0x48, "SkyrimScript__PathingCallbackMgr layout");
-static_assert(offsetof(SkyrimScript__PathingCallbackMgr, unk0C) == 0x0C, "SkyrimScript__PathingCallbackMgr layout");
-static_assert(offsetof(SkyrimScript__PathingCallbackMgr, unk20) == 0x20, "SkyrimScript__PathingCallbackMgr layout");
-static_assert(offsetof(SkyrimScript__PathingCallbackMgr, unk24) == 0x24, "SkyrimScript__PathingCallbackMgr layout");
-static_assert(offsetof(SkyrimScript__PathingCallbackMgr, unk28) == 0x28, "SkyrimScript__PathingCallbackMgr layout");
+static_assert(offsetof(SkyrimScript__PathingCallbackMgr, callbacksLock) == 0x0C, "SkyrimScript__PathingCallbackMgr layout");
+static_assert(offsetof(SkyrimScript__PathingCallbackMgr, callbacks) == 0x20, "SkyrimScript__PathingCallbackMgr layout");
+static_assert(offsetof(SkyrimScript__PathingCallbackMgr, callbackCapacity) == 0x24, "SkyrimScript__PathingCallbackMgr layout");
+static_assert(offsetof(SkyrimScript__PathingCallbackMgr, freeCallbackCount) == 0x28, "SkyrimScript__PathingCallbackMgr layout");
 static_assert(offsetof(SkyrimScript__PathingCallbackMgr, unk2C) == 0x2C, "SkyrimScript__PathingCallbackMgr layout");
-static_assert(offsetof(SkyrimScript__PathingCallbackMgr, unk30) == 0x30, "SkyrimScript__PathingCallbackMgr layout");
-static_assert(offsetof(SkyrimScript__PathingCallbackMgr, unk40) == 0x40, "SkyrimScript__PathingCallbackMgr layout");
+static_assert(offsetof(SkyrimScript__PathingCallbackMgr, callbackSentinel) == 0x30, "SkyrimScript__PathingCallbackMgr layout");
+static_assert(offsetof(SkyrimScript__PathingCallbackMgr, callbackEntries) == 0x40, "SkyrimScript__PathingCallbackMgr layout");

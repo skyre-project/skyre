@@ -1386,7 +1386,7 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
     *(uint8_t*)&this->playerFlags.greetingPlayer &= 0xdd;
     *(uint8_t*)&this->playerFlags.aiControlledFromPos &= 0xf1;
     *(uint8_t*)&this->playerFlags.aiControlledFromPos |= 0x01;
-    *(uint32_t*)&this->unk8E4 = 0x40a00000;
+    *(uint32_t*)&this->openCloseActivateTimer = 0x40a00000;
 
     PlayerCharacter_Show1stPerson((char*)this, 1);
 
@@ -1724,13 +1724,13 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
     *(uint8_t*)&this->playerFlags.attemptedYieldInCurrentCombat &= 0xbf;
     this->resistArrestCrime = nullptr;
 
-    void* v39 = &this->unkBB0.data;
-    if ((int32_t)this->unkBB0.capacity >= 0) {
-        v39 = this->unkBB0.data;
+    void* v39 = &this->bowDrawTimers.data;
+    if ((int32_t)this->bowDrawTimers.capacity >= 0) {
+        v39 = this->bowDrawTimers.data;
     }
     if (v39) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&this->unkBB0);
-        this->unkBB0.size = 0;
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&this->bowDrawTimers);
+        this->bowDrawTimers.size = 0;
     }
 
     Struct_1407508a0_container* container = (Struct_1407508a0_container*)&this->tintMasks;  // src: GUESS (low)
@@ -1804,7 +1804,7 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
     }
 
     *(uint8_t*)&this->playerFlags.dragonRideTargetLocked &= 0xfb;
-    this->unk9CC = BSUntypedPointerHandle_16_10_hNull;
+    this->lockedTargetHandle = BSUntypedPointerHandle_16_10_hNull;
     this->unk9D0 = 0;
 
     return (void)(sub_140763f20(buf));
@@ -2469,12 +2469,12 @@ void** PlayerCharacter::Destruct_140740690() {
     DWORD tid = GetCurrentThreadId();
     _mm_lfence();
     bool locked = false;
-    if (this->unk90.owningThread == tid) {
-        _InterlockedIncrement((volatile long*)&this->unk90.lockCount);
+    if (this->referenceLock.owningThread == tid) {
+        _InterlockedIncrement((volatile long*)&this->referenceLock.lockCount);
         locked = true;
     } else {
-        if (_InterlockedCompareExchange((volatile long*)&this->unk90.lockCount, 1, 0) == 0) {
-            this->unk90.owningThread = tid;
+        if (_InterlockedCompareExchange((volatile long*)&this->referenceLock.lockCount, 1, 0) == 0) {
+            this->referenceLock.owningThread = tid;
             _mm_sfence();
             locked = true;
         }
@@ -2482,13 +2482,13 @@ void** PlayerCharacter::Destruct_140740690() {
     if (locked) {
         ((void (*)(char*, void*, unsigned int))(*(PlayerCharacter_vtbl**)this)->Set3D)((char*)this, nullptr, true);
         _mm_lfence();
-        if (this->unk90.owningThread == GetCurrentThreadId()) {
-            if (this->unk90.lockCount == 1) {
-                this->unk90.owningThread = 0;
+        if (this->referenceLock.owningThread == GetCurrentThreadId()) {
+            if (this->referenceLock.lockCount == 1) {
+                this->referenceLock.owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&this->unk90.lockCount, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&this->referenceLock.lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&this->unk90.lockCount);
+                _InterlockedDecrement((volatile long*)&this->referenceLock.lockCount);
             }
         }
     }
@@ -2497,7 +2497,7 @@ void** PlayerCharacter::Destruct_140740690() {
         this->unusedSound.soundID = BSSoundHandle_NullHandle;
         *(unsigned char*)&this->unusedSound.assumeSuccess = g_PlayerCharacter_flag_3;
         this->unusedSound.state = g_PlayerCharacter_int;
-        this->unk9A0 = 0;
+        this->cachedSoundID = 0;
     }
     if (BSSoundHandle_IsValid((int*)&this->magicFailureSound)) {
         BSSoundHandle_Stop((int*)&this->magicFailureSound);
@@ -2689,15 +2689,15 @@ void** PlayerCharacter::Destruct_140740690() {
         g_TargetLockList_count = 0;
     }
 
-    void* data = &this->unkBB0.data;
-    if ((*(int*)&this->unkBB0.capacity) >= 0) {
-        data = this->unkBB0.data;
+    void* data = &this->bowDrawTimers.data;
+    if ((*(int*)&this->bowDrawTimers.capacity) >= 0) {
+        data = this->bowDrawTimers.data;
     }
     if (data) {
-        ((void (*)(int* rec))BSTSmallArrayHeapAllocatorCore_Deallocate)((int*)&this->unkBB0);
-        this->unkBB0.size = 0;
+        ((void (*)(int* rec))BSTSmallArrayHeapAllocatorCore_Deallocate)((int*)&this->bowDrawTimers);
+        this->bowDrawTimers.size = 0;
     } else {
-        BSTArrayBase_dtor_e0ca0(&this->unkBB0.size);
+        BSTArrayBase_dtor_e0ca0(&this->bowDrawTimers.size);
     }
 
     ClearBSTArray((char*)&this->unkB60);
@@ -2716,7 +2716,7 @@ void** PlayerCharacter::Destruct_140740690() {
     }
 
     sub_14076a620((int*)&this->grabSpring, 1);
-    BSTArrayBase_dtor_e0ca0(&this->unk8D0);
+    BSTArrayBase_dtor_e0ca0(&this->grabSpringCount);
 
     ReleaseRefObj((char*)this->unk738);
 
@@ -2930,7 +2930,7 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* a2) {
             this->byCharGenFlag &= ~7u;
     }
 
-    PlayerCharacter_LoadTimerRecords(&this->unkBB0, a2);
+    PlayerCharacter_LoadTimerRecords(&this->bowDrawTimers, a2);
 
     uint32_t playingTime = 0;  // src: GUESS (confidence: medium)
     a2->LoadDataEndian(&playingTime, 4);
@@ -2967,7 +2967,7 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* a2) {
     *(uint8_t*)&this->playerFlags.escaping ^= (*(uint8_t*)&this->playerFlags.escaping ^ (bTmp << 4)) & 0x10;
 
     a2->LoadDataEndian(&this->vampireFeedDetection, 4);
-    a2->LoadDataEndian(&this->unk8E4, 4);
+    a2->LoadDataEndian(&this->openCloseActivateTimer, 4);
 
     for (int k = 0; k < 7; ++k) {
         a2->LoadDataEndian((char*)&this->crimeCounts[0] + k * 4, 4);

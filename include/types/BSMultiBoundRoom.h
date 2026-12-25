@@ -175,7 +175,7 @@ static_assert(offsetof(BSMultiBoundRoom, flags) == 0xF4, "BSMultiBoundRoom layou
 static_assert(offsetof(BSMultiBoundRoom, userData) == 0xF8, "BSMultiBoundRoom layout");
 static_assert(offsetof(BSMultiBoundRoom, fadeAmount) == 0x100, "BSMultiBoundRoom layout");
 static_assert(offsetof(BSMultiBoundRoom, lastUpdatedFrameCounter) == 0x104, "BSMultiBoundRoom layout");
-static_assert(offsetof(BSMultiBoundRoom, unk108) == 0x108, "BSMultiBoundRoom layout");
+static_assert(offsetof(BSMultiBoundRoom, lodMode) == 0x108, "BSMultiBoundRoom layout");
 static_assert(offsetof(BSMultiBoundRoom, flags02) == 0x109, "BSMultiBoundRoom layout");
 static_assert(offsetof(BSMultiBoundRoom, unk10A) == 0x10A, "BSMultiBoundRoom layout");
 static_assert(offsetof(BSMultiBoundRoom, pad10C) == 0x10C, "BSMultiBoundRoom layout");

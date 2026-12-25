@@ -520,7 +520,7 @@ BGSAcousticSpaceListener* BGSAcousticSpaceListener::DeletingDtor(char deleteFlag
     SKD_FN(1403f6970);
     (*(void**)this) = BGSAcousticSpaceListener_vftable;
     sub_1403f68b0((uint64_t*)((char*)SCATTER_BODY(&this->unk20)));
-    sub_1403f67b0(&this->unk10);
+    sub_1403f67b0(&this->trackedObjects);
     (*(void**)this) = hkpEntityListener_vftable;
     // bit 0 of the flag argument selects "free the object" (size 0x50)
     if (deleteFlags & 1)

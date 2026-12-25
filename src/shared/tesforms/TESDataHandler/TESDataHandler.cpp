@@ -548,7 +548,7 @@ char TESDataHandler::BuildFileList(const char* pdirectory /* name src: FO4_PDB *
     dataPath.str = nullptr;
     dataPath.len = 0;
     BSGameDataSystemUtility* base = (BSGameDataSystemUtility*)sub_1415999d0();
-    BSString_Format_c9390(dataPath.buf, "%sdata/", (char*)&base->unk454);
+    BSString_Format_c9390(dataPath.buf, "%sdata/", (char*)&base->gamePath);
     const char* dataDir = dataPath.str ? dataPath.str : str_Empty_19;
     this->FindAndInsertFiles(dataDir);
 

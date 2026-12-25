@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderISMinifyContrast, psConstantNames) == 0
 static_assert(offsetof(BSImagespaceShaderISMinifyContrast, samplerNames) == 0x168, "BSImagespaceShaderISMinifyContrast layout");
 static_assert(offsetof(BSImagespaceShaderISMinifyContrast, uavNames) == 0x180, "BSImagespaceShaderISMinifyContrast layout");
 static_assert(offsetof(BSImagespaceShaderISMinifyContrast, computeShader) == 0x198, "BSImagespaceShaderISMinifyContrast layout");
-static_assert(offsetof(BSImagespaceShaderISMinifyContrast, unk1A0) == 0x1A0, "BSImagespaceShaderISMinifyContrast layout");
+static_assert(offsetof(BSImagespaceShaderISMinifyContrast, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISMinifyContrast layout");
 static_assert(offsetof(BSImagespaceShaderISMinifyContrast, isComputeShader) == 0x1A1, "BSImagespaceShaderISMinifyContrast layout");

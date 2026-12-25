@@ -55,7 +55,7 @@ long long* BSPrecomputedNavmeshInfoSearch::Construct() {
     listHead->unk28 = 0;
     listHead->unk30 = 0;
     *(long long*)&this->nodeMapCapacity = 0;
-    this->unk54 = 0;
+    this->nodeMapGood = 0;
     *(void**)&this->nodeMapSentinel = g_BSNavmeshInfoSearch_ctor_data;
     *(void**)&this->nodeMapEntries = 0;
     ((Struct_1411c8a20_this*)((long long*)this))->unk70 = 0xbf800000;

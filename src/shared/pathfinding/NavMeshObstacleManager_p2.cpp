@@ -190,7 +190,7 @@ struct Counted {
 };
 
 __forceinline void Find(NavMeshObstacleManager* manager, TESForm* reference, Counted<ReferenceObstacles>* found) {
-    const auto* const entry = scatter::FindNumber<ReferenceObstacles*>(manager->unk10, reference->formID);
+    const auto* const entry = scatter::FindNumber<ReferenceObstacles*>(manager->referenceObstacles, reference->formID);
     if (entry) found->Set(entry->value);
 }
 
@@ -206,7 +206,7 @@ void Collect(NavMeshObstacleManager* manager, TESForm* form, Counted<ReferenceOb
     }
     unsigned key = form->formID;
     Opaque_1404cea00_outSlot* place;
-    BSScatterTable_Insert_d24a0(SCATTER_BODY(&manager->unk10), &key, &made->object, &place);
+    BSScatterTable_Insert_d24a0(SCATTER_BODY(&manager->referenceObstacles), &key, &made->object, &place);
 }
 
 // Small things don't matter: only what is high, or half as high and also long but not wide, or the other way round, stops anybody.
@@ -253,7 +253,7 @@ void NavMeshObstacleManager::ReallyAddObstaclesForReference(TESForm* reference /
         Counted<Obstacle> obstacle(found.object->obstacles[i]);
         bhkRefObject* body = obstacle.object->collisionObject;
         Opaque_1404cea00_outSlot2* place;
-        BSTScrapHashMap_Insert_d2680(SCATTER_BODY(&this->unkB8), &body, &obstacle.object, &place);
+        BSTScrapHashMap_Insert_d2680(SCATTER_BODY(&this->collisionObstacles), &body, &obstacle.object, &place);
         sub_1404cf130((char*)this, (void**)obstacle.object->collisionObject);
         if (hkpEntity* const entity = (hkpEntity*)obstacle.object->collisionObject->referencedObject) {
             Opaque_1404cea00_out* activeMark;

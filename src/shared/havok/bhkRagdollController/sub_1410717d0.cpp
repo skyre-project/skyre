@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1410717d0_node12) == 0xF8, "Struct_1410717d0_node12 
 
 extern "C" bool sub_1410717d0(bhkRagdollController* self /* src: GUESS (high) */) {
     bool found = false;  // src: GUESS (medium)
-    long long recordCount = *(int*)&self->unk2D8;  // src: GUESS (medium)
+    long long recordCount = *(int*)&self->footIkLegCount;  // src: GUESS (medium)
     if ((int)recordCount > 0) {
         s64 recordIdx = 0;  // src: GUESS (medium)
         s64 recordOffset = 0;  // src: GUESS (medium)
@@ -22,14 +22,14 @@ extern "C" bool sub_1410717d0(bhkRagdollController* self /* src: GUESS (high) */
             if (found)
                 break;
             unsigned nodeCount = (*(unsigned*)&self->unkB0);  // src: GUESS (medium)
-            short* record = *(short**)((char*)self->unk2D0 + recordOffset);  // src: GUESS (medium)
+            short* record = *(short**)((char*)self->footIkLegs + recordOffset);  // src: GUESS (medium)
             // Node indices are bounds-checked against nodeCount; out of range yields null.
             unsigned nodeIdx14 = (unsigned)(int)record[0xE];  // src: GUESS (medium)
-            Struct_1410717d0_node12* node14 = (Struct_1410717d0_node12*)(nodeCount <= nodeIdx14 ? 0 : *(char**)(*(char**)&self->unkA0 + 8ULL * nodeIdx14));  // src: GUESS (medium)
+            Struct_1410717d0_node12* node14 = (Struct_1410717d0_node12*)(nodeCount <= nodeIdx14 ? 0 : *(char**)(*(char**)&self->boneNodes + 8ULL * nodeIdx14));  // src: GUESS (medium)
             unsigned nodeIdx13 = (unsigned)(int)record[0xD];  // src: GUESS (medium)
-            Struct_1410717d0_node12* node13 = (Struct_1410717d0_node12*)(nodeCount <= nodeIdx13 ? 0 : *(char**)(*(char**)&self->unkA0 + 8ULL * nodeIdx13));  // src: GUESS (medium)
+            Struct_1410717d0_node12* node13 = (Struct_1410717d0_node12*)(nodeCount <= nodeIdx13 ? 0 : *(char**)(*(char**)&self->boneNodes + 8ULL * nodeIdx13));  // src: GUESS (medium)
             unsigned nodeIdx12 = (unsigned)(int)record[0xC];  // src: GUESS (medium)
-            Struct_1410717d0_node12* node12 = (Struct_1410717d0_node12*)(nodeCount <= nodeIdx12 ? 0 : *(char**)(*(char**)&self->unkA0 + 8ULL * nodeIdx12));  // src: GUESS (medium)
+            Struct_1410717d0_node12* node12 = (Struct_1410717d0_node12*)(nodeCount <= nodeIdx12 ? 0 : *(char**)(*(char**)&self->boneNodes + 8ULL * nodeIdx12));  // src: GUESS (medium)
             found = (node14 && ((unsigned char)(node14->unkF4 >> 1) & 1) == 0) || (node13 && ((unsigned char)(node13->unkF4 >> 1) & 1) == 0) || (node12 && ((unsigned char)(node12->unkF4 >> 1) & 1) == 0);
             ++recordIdx;
             recordOffset += 0xd0;

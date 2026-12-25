@@ -69,9 +69,9 @@ SynchronizedPriorityQueue* SynchronizedPriorityQueue::Construct(unsigned int cou
     (*(void**)this) = vtbl_1417eef28;
     TagScope outer(4);  // src: GUESS (low)
     this->unk14 = 0;
-    this->unk10 = count;
-    *(u64*)&this->unk08 = (u64)MMAlloc(arrBytes8(count));
-    if (this->unk10 != 0) {
+    this->queueCount = count;
+    *(u64*)&this->queues = (u64)MMAlloc(arrBytes8(count));
+    if (this->queueCount != 0) {
         u64 i = 0;  // src: GUESS (medium)
         do {
             Opaque_14019a090_mem* q = 0;  // src: GUESS (medium)
@@ -79,7 +79,7 @@ SynchronizedPriorityQueue* SynchronizedPriorityQueue::Construct(unsigned int cou
             if (mem) {
                 q = mem;
                 *(void**)q = vtbl_1417eef50;
-                *(u64*)&((SynchronizedQueue*)q)->unk34 = 0;
+                *(u64*)&((SynchronizedQueue*)q)->queueLock = 0;
                 TagScope inner(4);  // src: GUESS (low)
                 ((SynchronizedQueue*)q)->unk30 = 0;
                 QNode* nd = new QNode();  // src: GUESS (medium)
@@ -90,11 +90,11 @@ SynchronizedPriorityQueue* SynchronizedPriorityQueue::Construct(unsigned int cou
                 SynchronizedPriorityQueue* p = 0;  // src: GUESS (low)
                 Big* b = new Big();  // src: GUESS (low)
                 if (b) p = SynchronizedPriorityQueue_Init(b, n);
-                *(void**)&((SynchronizedQueue*)q)->unk28 = p;
+                *(void**)&((SynchronizedQueue*)q)->threadLocalSlots = p;
             }
-            ((void**)(u64)this->unk08)[i] = q;
+            ((void**)(u64)this->queues)[i] = q;
             i = (u32)i + 1;
-        } while ((u32)i < this->unk10);
+        } while ((u32)i < this->queueCount);
     }
     return this;
 }
@@ -105,13 +105,13 @@ void SynchronizedPriorityQueue::Destruct() {
     SKD_FN(14019b070);
     (*(void**)this) = SynchronizedPriorityQueue_NiPointer_IOTask_vftable;
     unsigned int index = 0;  // src: GUESS (high) loop counter over stored elements
-    while (index < *(volatile unsigned int*)&this->unk10) {
-        char** element = ((char***)this->unk08)[(size_t)index];  // src: GUESS (medium) queued IOTask pointer
+    while (index < *(volatile unsigned int*)&this->queueCount) {
+        char** element = ((char***)this->queues)[(size_t)index];  // src: GUESS (medium) queued IOTask pointer
         if (element)
             ((PolymorphicObject*)element)->DeletingDtor(1);  // slot 0: deleting dtor
         index = index + 1;
     }
-    Struct_14019a6e0* elements = (Struct_14019a6e0*)this->unk08;  // src: GUESS (medium) element storage array, freed below
+    Struct_14019a6e0* elements = (Struct_14019a6e0*)this->queues;  // src: GUESS (medium) element storage array, freed below
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     MemoryManager_Instance_cbuffer.Deallocate(elements, false);  // MemoryManager::Deallocate
@@ -123,12 +123,12 @@ SynchronizedPriorityQueue* SynchronizedPriorityQueue::DeletingDtor(char flags /*
     SKD_FN(14019bbb0);
     (*(void**)this) = SynchronizedPriorityQueue_NiPointer_IOTask_vftable;
     // release each queued IOTask reference
-    for (unsigned i = 0; i < this->unk10; i++) {  // src: GUESS (low)
-        char* task = *ARRAY_ELEMENT(char*, this->unk08, i);  // src: GUESS (medium)
+    for (unsigned i = 0; i < this->queueCount; i++) {  // src: GUESS (low)
+        char* task = *ARRAY_ELEMENT(char*, this->queues, i);  // src: GUESS (medium)
         if (task)
             ((PolymorphicObject*)task)->DeletingDtor(1);
     }
-    Struct_14019a6e0* entries = (Struct_14019a6e0*)this->unk08;  // src: GUESS (medium)
+    Struct_14019a6e0* entries = (Struct_14019a6e0*)this->queues;  // src: GUESS (medium)
     // lazily initialise the allocator once before freeing the entry buffer
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -144,7 +144,7 @@ SynchronizedPriorityQueue* SynchronizedPriorityQueue::DeletingDtor(char flags /*
 SynchronizedPriorityQueue* SynchronizedPriorityQueue::Init(unsigned count /* src: GUESS (high) */) {
     SKD_FN(14019a6e0);
     TagScope_14019a6e0 tag;  // src: GUESS (medium) — tag scope guard for allocation
-    this->unk10 = 0;
+    this->queueCount = 0;
     *(unsigned*)this = count;
     u64 allocSize = (unsigned long long)count * 0x10ull;  // src: GUESS (high)
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -162,7 +162,7 @@ SynchronizedPriorityQueue* SynchronizedPriorityQueue::Init(unsigned count /* src
     } else {
         entries = 0;
     }
-    this->unk08 = entries;
+    this->queues = entries;
     ((Struct_14019a6e0_table*)this)->unk04 = TlsAlloc();
     return this;  // src: GUESS (low)
 }

@@ -2082,7 +2082,7 @@ void** BSTEventSink::Construct_1409c1cd0() {
     try {
         *((void**)this) = SkyrimScript_PathingCallbackMgr_vftable;
         if (BSPathEventManager_pInstance)
-            sub_1409c3070(&BSPathEventManager_pInstance->unk10, this);
+            sub_1409c3070(&BSPathEventManager_pInstance->eventSource, this);
         sub_1409c2720((char*)this + 0x20, (void*)EmptyFunction_c2bf0, true);
     } catch (...) {
         throw;

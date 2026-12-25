@@ -56,8 +56,8 @@ struct MistMenu : public IMenu, public SimpleAnimationGraphManagerHolder {
     uint8_t unk0D;                            // 55  std::uint8_t
     uint16_t pad0E;                           // 56  std::uint16_t
     clib::NiColor ambientColors[6];           // 58  NiColor [Colors::kTotal]
-    float unkA0;                              // A0
-    float unkA4;                              // A4
+    float fadeOutTimer;                       // A0  // src: GUESS (confidence: high) (counts seconds up to the fade out time, then the menu is hidden)
+    float logoFadeTimer;                      // A4  // src: GUESS (confidence: high) (counts seconds over the logo fade duration)
     uint64_t unk0A8;                          // A8  std::uint64_t
     NiNode* mistModel;                        // B0  NiPointer<NiNode>
     clib::ModelDBHandle mistModelHandle;      // B8  ModelDBHandle
@@ -71,15 +71,15 @@ struct MistMenu : public IMenu, public SimpleAnimationGraphManagerHolder {
     ImageSpaceBaseData* originalImageSpace;   // F8
     float cameraFOV;                          // 100
     float angleZ;                             // 104
-    float unk108;                             // 108
-    float unk10C;                             // 10C
+    float minRotateAngle;                     // 108  // src: GUESS (confidence: high) (lower limit in degrees when RotateModel turns the model)
+    float maxRotateAngle;                     // 10C  // src: GUESS (confidence: high) (upper limit in degrees when RotateModel turns the model)
     clib::NiMatrix3 cameraRotate;             // 110  NiMatrix3
     bool showMist;                            // 134
     bool showLoadScreen;                      // 135
-    uint8_t unk136;                           // 136  std::uint8_t
+    uint8_t isLogoFadingIn;                   // 136  std::uint8_t  // src: GUESS (confidence: high) (selects whether the logo fade runs from 0 to 1 or from 1 to 0)
     uint8_t unk137;                           // 137  std::uint8_t
-    uint8_t unk138;                           // 138  std::uint8_t
-    uint8_t unk139;                           // 139  std::uint8_t
+    uint8_t useCameraPath;                    // 138  std::uint8_t  // src: GUESS (confidence: medium) (the camera is moved along its path only while this is set)
+    uint8_t isCameraPathRestartPending;       // 139  std::uint8_t  // src: GUESS (confidence: high) (when set, the camera path timer restarts from the current time)
     bool leftButtonHeldDown;                  // 13A
     bool rightButtonHeldDown;                 // 13B
     uint32_t pad13C;                          // 13C  std::uint32_t
@@ -124,8 +124,8 @@ static_assert(offsetof(MistMenu, registered) == 0x54, "MistMenu layout");
 static_assert(offsetof(MistMenu, unk0D) == 0x55, "MistMenu layout");
 static_assert(offsetof(MistMenu, pad0E) == 0x56, "MistMenu layout");
 static_assert(offsetof(MistMenu, ambientColors) == 0x58, "MistMenu layout");
-static_assert(offsetof(MistMenu, unkA0) == 0xA0, "MistMenu layout");
-static_assert(offsetof(MistMenu, unkA4) == 0xA4, "MistMenu layout");
+static_assert(offsetof(MistMenu, fadeOutTimer) == 0xA0, "MistMenu layout");
+static_assert(offsetof(MistMenu, logoFadeTimer) == 0xA4, "MistMenu layout");
 static_assert(offsetof(MistMenu, unk0A8) == 0xA8, "MistMenu layout");
 static_assert(offsetof(MistMenu, mistModel) == 0xB0, "MistMenu layout");
 static_assert(offsetof(MistMenu, mistModelHandle) == 0xB8, "MistMenu layout");
@@ -139,15 +139,15 @@ static_assert(offsetof(MistMenu, loadScreenModel) == 0xF0, "MistMenu layout");
 static_assert(offsetof(MistMenu, originalImageSpace) == 0xF8, "MistMenu layout");
 static_assert(offsetof(MistMenu, cameraFOV) == 0x100, "MistMenu layout");
 static_assert(offsetof(MistMenu, angleZ) == 0x104, "MistMenu layout");
-static_assert(offsetof(MistMenu, unk108) == 0x108, "MistMenu layout");
-static_assert(offsetof(MistMenu, unk10C) == 0x10C, "MistMenu layout");
+static_assert(offsetof(MistMenu, minRotateAngle) == 0x108, "MistMenu layout");
+static_assert(offsetof(MistMenu, maxRotateAngle) == 0x10C, "MistMenu layout");
 static_assert(offsetof(MistMenu, cameraRotate) == 0x110, "MistMenu layout");
 static_assert(offsetof(MistMenu, showMist) == 0x134, "MistMenu layout");
 static_assert(offsetof(MistMenu, showLoadScreen) == 0x135, "MistMenu layout");
-static_assert(offsetof(MistMenu, unk136) == 0x136, "MistMenu layout");
+static_assert(offsetof(MistMenu, isLogoFadingIn) == 0x136, "MistMenu layout");
 static_assert(offsetof(MistMenu, unk137) == 0x137, "MistMenu layout");
-static_assert(offsetof(MistMenu, unk138) == 0x138, "MistMenu layout");
-static_assert(offsetof(MistMenu, unk139) == 0x139, "MistMenu layout");
+static_assert(offsetof(MistMenu, useCameraPath) == 0x138, "MistMenu layout");
+static_assert(offsetof(MistMenu, isCameraPathRestartPending) == 0x139, "MistMenu layout");
 static_assert(offsetof(MistMenu, leftButtonHeldDown) == 0x13A, "MistMenu layout");
 static_assert(offsetof(MistMenu, rightButtonHeldDown) == 0x13B, "MistMenu layout");
 static_assert(offsetof(MistMenu, pad13C) == 0x13C, "MistMenu layout");

@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderWorldMap, psConstantNames) == 0x150, "B
 static_assert(offsetof(BSImagespaceShaderWorldMap, samplerNames) == 0x168, "BSImagespaceShaderWorldMap layout");
 static_assert(offsetof(BSImagespaceShaderWorldMap, uavNames) == 0x180, "BSImagespaceShaderWorldMap layout");
 static_assert(offsetof(BSImagespaceShaderWorldMap, computeShader) == 0x198, "BSImagespaceShaderWorldMap layout");
-static_assert(offsetof(BSImagespaceShaderWorldMap, unk1A0) == 0x1A0, "BSImagespaceShaderWorldMap layout");
+static_assert(offsetof(BSImagespaceShaderWorldMap, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderWorldMap layout");
 static_assert(offsetof(BSImagespaceShaderWorldMap, isComputeShader) == 0x1A1, "BSImagespaceShaderWorldMap layout");

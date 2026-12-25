@@ -304,8 +304,8 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
     unsigned char stepped = 0;  // src: GUESS (medium) (set once a step ran)
     g_bhkWorld_float_2 = 0;
     g_bhkWorld_Update_int = 0;
-    char* lk = (char*)&this->unkC5A0;  // src: GUESS (medium) (world lock)
-    if (this->unkC6F4) {
+    char* lk = (char*)&this->stepListenerLock;  // src: GUESS (medium) (world lock)
+    if (this->pendingAddEntityCount) {
         this->AddBatchedEntitiesPartial(0, 0);
         bhkWorld_AddBatchedConstraints((char*)this);
         this->AddBatchedActions();
@@ -326,7 +326,7 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
         }
         float dt = g_UpdateSimulationTimeStep_float;
         {
-            Struct_14104ac30_arr* arr = (Struct_14104ac30_arr*)&this->unkC548;
+            Struct_14104ac30_arr* arr = (Struct_14104ac30_arr*)&this->updatingActions;
             unsigned n = arr->unk10;
             char** it = n ? (char**)arr->unk00 : 0;
             for (;;) {
@@ -392,8 +392,8 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
         unsigned char done = sub_140b5b230((char*)wrapper);
         if (done) {
             BSReadWriteLock_LockForRead(lk);
-            for (unsigned i = 0; i < this->unkC530.size; ++i) {
-                char* o = ((char**)this->unkC530.data)[i];
+            for (unsigned i = 0; i < this->stepListeners.size; ++i) {
+                char* o = ((char**)this->stepListeners.data)[i];
                 vslot<void (*)(char*, float, float)>(o, SlotOf(bhkIWorldStepListener, PhysicsAsyncStepImpl))(o, 1.0f, 0.0f);  // class: GUESS (confidence: medium) (read, not recorded)
             }
             if (lk)
@@ -409,8 +409,8 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
                 float alpha = (a > 0.0f) ? a : 0.0f;
                 alpha = (alpha < 1.0f) ? alpha : 1.0f;
                 BSReadWriteLock_LockForRead(lk);
-                for (unsigned i = 0; i < this->unkC530.size; ++i) {
-                    char* o = ((char**)this->unkC530.data)[i];
+                for (unsigned i = 0; i < this->stepListeners.size; ++i) {
+                    char* o = ((char**)this->stepListeners.data)[i];
                     vslot<void (*)(char*, float, float)>(o, SlotOf(bhkIWorldStepListener, PhysicsAsyncStepImpl))(o, alpha, g_bhkWorld_float);  // class: GUESS (confidence: medium) (read, not recorded)
                 }
                 if (lk)
@@ -476,8 +476,8 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
             }
         }
         BSReadWriteLock_LockForRead(lk);
-        for (unsigned k = 0; k < this->unkC530.size; ++k) {
-            char* o = ((char**)this->unkC530.data)[k];
+        for (unsigned k = 0; k < this->stepListeners.size; ++k) {
+            char* o = ((char**)this->stepListeners.data)[k];
             vslot<void (*)(char*)>(o, SlotOf(bhkIWorldStepListener, FinishPhysicsStepImpl))(o);  // class: GUESS (confidence: medium) (read, not recorded)
         }
         if (lk)
@@ -485,8 +485,8 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
         if (!(flags & 1)) {
             float d = g_UpdateSimulationTimeStep_float;
             if (this->referencedObject) {
-                for (int s = 0; s < (int)this->unkC568; ++s) {
-                    char* o = ((char**)this->unkC560)[s];
+                for (int s = 0; s < (int)this->ownedListenerCount; ++s) {
+                    char* o = ((char**)this->ownedListeners)[s];
                     float ad = d < 0 ? -d : d;
                     if (o && ad > 0.000099999997f)
                         vslot<void (*)(char*, float)>(o, SlotOf(BGSAcousticSpaceListener, Update))(o, d);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -501,11 +501,11 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
         }
     }
     BSReadWriteLock_LockForWrite(lk);
-    if (this->unkC530.data)
-        this->unkC530.size = 0;
+    if (this->stepListeners.data)
+        this->stepListeners.size = 0;
     if (lk)
         BSReadWriteLock_UnlockForWrite(lk);
-    if (this->unkC6F0)
+    if (this->pendingRemoveEntityCount)
         this->RemoveBatchedEntitiesPartial();
     gbInUpdate = 0;
     core1_tlsAllocTag = savedTlsTag;

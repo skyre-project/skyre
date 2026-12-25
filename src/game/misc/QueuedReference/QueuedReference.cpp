@@ -585,7 +585,7 @@ void QueuedReference::AttachDistant3D(BSFadeNode* target /* src: GUESS (high) */
 long long QueuedReference::GetDebugString(char* dst /* src: GUESS (medium) */, unsigned int cap /* src: GUESS (medium) */) {
     SKD_FN(140193680);
     unsigned char result = 0;  // src: GUESS (high)
-    if ((int32_t)this->unk0C != 6) {
+    if ((int32_t)this->taskState != 6) {
         unsigned handle = this->refHandle;  // src: GUESS (medium)
         Struct_140193680_smartPtr* smartPtr = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &smartPtr);
@@ -661,9 +661,9 @@ void QueuedReference::DoRequestHandles_1401938b0() {
         this->QueueModels();
         unsigned idx = this->baseModelIndex;  // src: GUESS (medium) (index into the entry table)
         if (idx != 0xFFFFFFFFu) {
-            char* base = (char*)&this->unk60;  // src: GUESS (medium) (table base, inline or heap)
-            if (this->unk58 >= 0) {
-                base = (char*)this->unk60;
+            char* base = (char*)&this->entryData;  // src: GUESS (medium) (table base, inline or heap)
+            if (this->entryCapacity >= 0) {
+                base = (char*)this->entryData;
             }
             Struct_1401938b0_slot* slot = (Struct_1401938b0_slot*)&((Struct_QueuedReference_unk60_el*)base)[(unsigned long long)idx];  // src: GUESS (medium) (16-byte entry slot)
             Struct_1401938b0_entry* entry = slot->unk00;  // src: GUESS (medium) (entry record pointer)
@@ -728,7 +728,7 @@ void QueuedReference::QueueModels(Opaque_1401939e0_unusedArg2* unusedArg2 /* src
 
                 long long childPass = (long long)model3D->GetModelComponent();  // src: GUESS (medium)
                 if (childPass != 0)
-                    BGSDestructibleObjectForm_QueueFiles(childPass, model3D, ((unsigned long long)this->unk10 >> 0x10) & 0xff, (long long)this);
+                    BGSDestructibleObjectForm_QueueFiles(childPass, model3D, ((unsigned long long)this->taskKey >> 0x10) & 0xff, (long long)this);
             }
         }
     }
@@ -751,7 +751,7 @@ void QueuedReference::DoOnCanceled(Opaque_140193b90_ctx2* ctx2 /* src: GUESS (lo
     SKD_FN(140193b90);
     // Cancel the pending attach task, if any.
     if (this->attachDistant3DTask != nullptr)
-        *(unsigned*)&this->attachDistant3DTask->unk0C = 6;
+        *(unsigned*)&this->attachDistant3DTask->taskState = 6;
 
     unsigned refHandle[2];  // src: GUESS (medium)
     refHandle[0] = this->refHandle;
@@ -775,14 +775,14 @@ void QueuedReference::DoOnCanceled(Opaque_140193b90_ctx2* ctx2 /* src: GUESS (lo
             }
 
             // Re-entrant per-thread lock on the ref (owner thread at +0x90, count at +0x94).
-            unsigned long* ownerThread = (unsigned long*)&lockOwner->unk90;  // src: GUESS (medium)
+            unsigned long* ownerThread = (unsigned long*)&lockOwner->referenceLock;  // src: GUESS (medium)
             unsigned long curThread = GetCurrentThreadId();  // src: GUESS (medium)
             loaded = resolved;
             bool acquired = true;  // src: GUESS (medium)
             if (*ownerThread == curThread) {
-                _InterlockedExchangeAdd((long*)&lockOwner->unk90.lockCount, 1);
+                _InterlockedExchangeAdd((long*)&lockOwner->referenceLock.lockCount, 1);
             } else {
-                long oldLock = _InterlockedCompareExchange((long*)&lockOwner->unk90.lockCount, 1, 0);  // src: GUESS (medium)
+                long oldLock = _InterlockedCompareExchange((long*)&lockOwner->referenceLock.lockCount, 1, 0);  // src: GUESS (medium)
                 acquired = (oldLock == 0);
                 if (acquired) *ownerThread = curThread;
             }
@@ -792,11 +792,11 @@ void QueuedReference::DoOnCanceled(Opaque_140193b90_ctx2* ctx2 /* src: GUESS (lo
                 curThread = GetCurrentThreadId();
                 if (*ownerThread == curThread) {
                     loaded = resolved;
-                    if ((int)lockOwner->unk90.lockCount == 1) {
+                    if ((int)lockOwner->referenceLock.lockCount == 1) {
                         *ownerThread = 0;
-                        _InterlockedCompareExchange((long*)&lockOwner->unk90.lockCount, 0, 1);
+                        _InterlockedCompareExchange((long*)&lockOwner->referenceLock.lockCount, 0, 1);
                     } else {
-                        _InterlockedExchangeAdd((long*)&lockOwner->unk90.lockCount, -1);
+                        _InterlockedExchangeAdd((long*)&lockOwner->referenceLock.lockCount, -1);
                     }
                 }
             }
@@ -836,7 +836,7 @@ void QueuedReference::DoOnCanceled(Opaque_140193b90_ctx2* ctx2 /* src: GUESS (lo
 // Releases the resolved ref.
 void QueuedReference::DoOnCollectionFinished(Opaque_140194180_arg2* arg2 /* src: GUESS (low) -- not read */, Opaque_140194180_arg3* arg3 /* src: GUESS (low) -- forwarded to resolver */, QueuedCharacter* charCtx /* src: GUESS (low) -- forwarded to resolver as void* */) {
     SKD_FN(140194180);
-    if ((int32_t)this->unk0C == 6)
+    if ((int32_t)this->taskState == 6)
         return;
 
     unsigned handle[2];  // src: GUESS (medium) -- queued-ref handle passed to the resolver
@@ -848,8 +848,8 @@ void QueuedReference::DoOnCollectionFinished(Opaque_140194180_arg2* arg2 /* src:
         bool handled = false;  // src: GUESS (medium) -- set when the hand-off path ran
         unsigned idx = this->baseModelIndex;  // src: GUESS (medium) -- active slot index
         if (idx != 0xffffffff) {
-            long long data = (-1 < this->unk58)
-                                 ? (long long)this->unk60
+            long long data = (-1 < this->entryCapacity)
+                                 ? (long long)this->entryData
                                  : ((long long)this + 0x60);  // src: GUESS (low) -- slot table base
             Struct_1401938b0_entry* slot = (Struct_1401938b0_entry*)((Struct_140194180_data_el*)data)[(unsigned long long)idx].unk00;  // src: GUESS (medium) -- active slot entry
             if (slot != 0 &&
@@ -1116,9 +1116,9 @@ long long QueuedReference::DoTaskFinishedWork(QueuedReference* self) {
         index = self->baseModelIndex;
         if (index == 0xFFFFFFFFu)
             goto L13;
-        base = (unsigned long long)&self->unk60;
-        if (self->unk58 >= 0)
-            base = self->unk60;
+        base = (unsigned long long)&self->entryData;
+        if (self->entryCapacity >= 0)
+            base = self->entryData;
         if (!((Struct_QueuedReference_unk60_el*)base)[(long long)index].unk00 || ref == TESObjectREFR_pPlayerRefr || !TES_IsCellLoaded((TES*)g_tes, (TESObjectCELL*)*(long long*)&((TESObjectREFR*)ref)->parentCell, 0) || !((bool (*)(TES* p1, TESObjectREFR* p2))TES_CanAttach3D)((TES*)g_tes, (TESObjectREFR*)ref) || ((NiNode * (*)(void* ref)) TESObjectREFR_Get3D2)((char*)ref)) {
         L13:
             QueuedReference_CreateAnimationGraph(self, &ref);

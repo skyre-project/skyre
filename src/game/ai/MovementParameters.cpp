@@ -44,11 +44,11 @@ long long MovementParameters::Read(PathingStreamLoadGame* visitor /* src: GUESS 
     // visitor dispatch: vtable slot 1 (+8) is called once per field, last call's result is returned
     typedef void (*VisitFn)(PathingStreamLoadGame*, void*);
     typedef long long (*VisitRetFn)(PathingStreamLoadGame*, void*);
-    ((VisitFn)(*(const PathingStreamLoadGame_vtbl**)(visitor))->DoRead_1)(visitor, &this->unk10);
-    ((VisitFn)(*(const PathingStreamLoadGame_vtbl**)(visitor))->DoRead_1)(visitor, &this->unk14);
-    ((VisitFn)(*(const PathingStreamLoadGame_vtbl**)(visitor))->DoRead_1)(visitor, &this->unk18);
-    ((VisitFn)(*(const PathingStreamLoadGame_vtbl**)(visitor))->DoRead_1)(visitor, &this->unk1C);
-    return ((VisitRetFn)(*(const PathingStreamLoadGame_vtbl**)(visitor))->DoRead_1)(visitor, &this->unk20);
+    ((VisitFn)(*(const PathingStreamLoadGame_vtbl**)(visitor))->DoRead_1)(visitor, &this->maxSpeed);
+    ((VisitFn)(*(const PathingStreamLoadGame_vtbl**)(visitor))->DoRead_1)(visitor, &this->acceleration);
+    ((VisitFn)(*(const PathingStreamLoadGame_vtbl**)(visitor))->DoRead_1)(visitor, &this->deceleration);
+    ((VisitFn)(*(const PathingStreamLoadGame_vtbl**)(visitor))->DoRead_1)(visitor, &this->maxRotationSpeed);
+    return ((VisitRetFn)(*(const PathingStreamLoadGame_vtbl**)(visitor))->DoRead_1)(visitor, &this->angleAcceleration);
 }
 
 // sub_140472be0  name: MovementParameters::Write  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of IMovementParameters; the LE vtable of the class has the same number of slots and this function there)
@@ -58,39 +58,39 @@ long long MovementParameters::Write(PathingStreamSaveGame* arStream /* name src:
     MovementParameters* self = this;
     typedef long long (*VF)(void*, float);
     self = self;
-    arStream->DoWrite_1(self->unk10);
-    arStream->DoWrite_1(self->unk14);
-    arStream->DoWrite_1(self->unk18);
-    arStream->DoWrite_1(self->unk1C);
-    return ((long long (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)arStream)->DoWrite_1)(arStream, self->unk20);
+    arStream->DoWrite_1(self->maxSpeed);
+    arStream->DoWrite_1(self->acceleration);
+    arStream->DoWrite_1(self->deceleration);
+    arStream->DoWrite_1(self->maxRotationSpeed);
+    return ((long long (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)arStream)->DoWrite_1)(arStream, self->angleAcceleration);
 }
 
 // sub_1404728d0  name: MovementParameters::GetAcceleration  // src: COMMONLIB (vtable slot 0x2)
 float MovementParameters::GetAcceleration() {
     SKD_FN(1404728d0);
-    return this->unk14;
+    return this->acceleration;
 }
 
 // sub_1404728e0  name: MovementParameters::GetAngleAcceleration  // src: COMMONLIB (vtable slot 0x4)
 float MovementParameters::GetAngleAcceleration() {
     SKD_FN(1404728e0);
-    return this->unk20;
+    return this->angleAcceleration;
 }
 
 // sub_140472970  name: MovementParameters::GetDeceleration  // src: COMMONLIB (vtable slot 0x3)
 float MovementParameters::GetDeceleration() {
     SKD_FN(140472970);
-    return this->unk18;
+    return this->deceleration;
 }
 
 // sub_140472980  name: MovementParameters::GetMaxRotationSpeed  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of IMovementParameters; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 float MovementParameters::GetMaxRotationSpeed_140472980() {
     SKD_FN(140472980);
-    return this->unk1C;
+    return this->maxRotationSpeed;
 }
 
 // sub_140472990  name: MovementParameters::GetMaxSpeed  // src: COMMONLIB (vtable slot 0x1)
 float MovementParameters::GetMaxSpeed() {
     SKD_FN(140472990);
-    return this->unk10;
+    return this->maxSpeed;
 }

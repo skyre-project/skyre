@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderISCompositeLensFlare, psConstantNames) 
 static_assert(offsetof(BSImagespaceShaderISCompositeLensFlare, samplerNames) == 0x168, "BSImagespaceShaderISCompositeLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderISCompositeLensFlare, uavNames) == 0x180, "BSImagespaceShaderISCompositeLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderISCompositeLensFlare, computeShader) == 0x198, "BSImagespaceShaderISCompositeLensFlare layout");
-static_assert(offsetof(BSImagespaceShaderISCompositeLensFlare, unk1A0) == 0x1A0, "BSImagespaceShaderISCompositeLensFlare layout");
+static_assert(offsetof(BSImagespaceShaderISCompositeLensFlare, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISCompositeLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderISCompositeLensFlare, isComputeShader) == 0x1A1, "BSImagespaceShaderISCompositeLensFlare layout");

@@ -192,19 +192,19 @@ __forceinline Entry* FindEntry(const clib::BSTScatterTable& table, const void* k
 }
 
 __forceinline unsigned int QuestsStarted(const BGSStoryManagerQuestFinder* finder, const BGSStoryManagerQuestNode* node) {
-    const clib::BSTScatterTable& table = *(const clib::BSTScatterTable*)&finder->unk68[-8];
+    const clib::BSTScatterTable& table = *(const clib::BSTScatterTable*)&finder->startedCounts[-8];
     const StartedEntry* entry = FindEntry<StartedEntry>(table, node);
     return entry ? entry->started : 0;
 }
 
 __forceinline bool IsRejected(const BGSStoryManagerQuestFinder* finder, const void* child) {
-    const clib::BSTScatterTable& table = *(const clib::BSTScatterTable*)&finder->unk98[-8];
+    const clib::BSTScatterTable& table = *(const clib::BSTScatterTable*)&finder->rejectedNodes[-8];
     return FindEntry<FormEntry>(table, child) != nullptr;
 }
 
 __forceinline void Reject(BGSStoryManagerQuestFinder* finder, const void* child) {
     char inserted[0x10];
-    BGSStoryManagerQuestNode_GetQuestHoursUntilReset((char*)finder->unk98, &child, &child, inserted);
+    BGSStoryManagerQuestNode_GetQuestHoursUntilReset((char*)finder->rejectedNodes, &child, &child, inserted);
 }
 
 __forceinline bool Contains(const clib::BSTArray<TESQuest*>& quests, const TESQuest* quest) {
@@ -242,7 +242,7 @@ __forceinline VisitControl OnStarted(BGSStoryManagerQuestFinder* finder, BGSStor
     const BGSStoryManagerQuestNode* key = node;
     unsigned int value = started;
     char inserted[0x10];
-    BSTHashMap_Insert_37540(finder->unk68, &key, &value, inserted);
+    BSTHashMap_Insert_37540(finder->startedCounts, &key, &value, inserted);
     return started < node->numQuestsToStart ? kContinue : kStarted;
 }
 
@@ -415,8 +415,8 @@ extern "C" void EmptyFunction_353c0();  // 1405353c0
 void* BGSStoryManagerQuestFinder::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140535290);
     BGSStoryManagerQuestFinder* self = this;  // src: GUESS (high) raw byte view of this, offsets used directly
-    sub_140535020(self->unk98);  // ElementArray::Clear on member at 0x98 (not in header)
-    sub_140534f60(self->unk68);  // ElementArray::Clear on member at 0x68 (not in header)
+    sub_140535020(self->rejectedNodes);  // ElementArray::Clear on member at 0x98 (not in header)
+    sub_140534f60(self->startedCounts);  // ElementArray::Clear on member at 0x68 (not in header)
     *(void**)self = BGSStoryManagerTreeVisitor_vftable;  // reset vtable to base class
     if (this->cursorAncestry.data) {  // cursorAncestry buffer pointer in use
         BSTArrayHeapAllocator_Deallocate((void**)&(*(clib::BSTArray<BGSStoryManagerTreeForm*>*)(&self->cursorAncestry.data)));  // BSTArrayBase::FreeBuffer
@@ -640,10 +640,10 @@ void BGSStoryManagerQuestFinder::Reset() {
         BSTArrayHeapAllocator_Deallocate((void**)&this->cursorAncestry);
         this->cursorAncestry.size = 0;
     }
-    Struct_140537440_entry* entry = (Struct_140537440_entry*)this->unk88;  // src: GUESS (medium)
+    Struct_140537440_entry* entry = (Struct_140537440_entry*)this->startedCountEntries;  // src: GUESS (medium)
     int remaining;  // src: GUESS (medium)
     if (entry) {
-        remaining = this->unk6C;
+        remaining = this->startedCountsCapacity;
         if (remaining) {
             do {
                 --remaining;
@@ -653,18 +653,18 @@ void BGSStoryManagerQuestFinder::Reset() {
                 }
                 ++entry;
             } while (remaining);
-            remaining = this->unk6C;
+            remaining = this->startedCountsCapacity;
         }
     } else {
-        this->unk6C = 0;
+        this->startedCountsCapacity = 0;
         remaining = 0;
     }
     this->unk70 = remaining;
     this->unk74 = remaining;
-    Struct_140537440_entry2* entry2 = (Struct_140537440_entry2*)this->unkB8;  // src: GUESS (medium)
+    Struct_140537440_entry2* entry2 = (Struct_140537440_entry2*)this->rejectedNodeEntries;  // src: GUESS (medium)
     int remaining2;  // src: GUESS (medium)
     if (entry2) {
-        remaining2 = this->unk9C;
+        remaining2 = this->rejectedNodesCapacity;
         if (remaining2) {
             do {
                 --remaining2;
@@ -674,10 +674,10 @@ void BGSStoryManagerQuestFinder::Reset() {
                 }
                 ++entry2;
             } while (remaining2);
-            remaining2 = this->unk9C;
+            remaining2 = this->rejectedNodesCapacity;
         }
     } else {
-        this->unk9C = 0;
+        this->rejectedNodesCapacity = 0;
         remaining2 = 0;
     }
     this->unkA0 = remaining2;

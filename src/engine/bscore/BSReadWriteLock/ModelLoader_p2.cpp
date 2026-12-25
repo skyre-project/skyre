@@ -46,7 +46,7 @@ int ModelLoader::DisplayDebugLoadingText() {
         int pendingBg = (*(int (**)(void*))(*(char**)queue + 0x18))(queue) + owner->unk68;  // src: GUESS (low)
         IOManager* taskMgr = pIOManager;  // src: GUESS (low)
         int taskCount = ((int (*)(void*))(*(IOManager_vtbl**)(taskMgr))->vf10)(taskMgr);  // src: GUESS (low)
-        SynchronizedPriorityQueue* postQueue = pIOManager->unkE0;  // src: GUESS (low)
+        SynchronizedPriorityQueue* postQueue = pIOManager->postProcessQueue;  // src: GUESS (low)
         result = ((int (*)(void*))(*(const SynchronizedPriorityQueue_vtbl**)postQueue)->GetInterfaceCount)(postQueue);  // class: GUESS (confidence: medium) (read, not recorded)
         if (taskCount || pendingBg || countDiff || result) {
             // sprintf_s: builds the loading status line

@@ -55,10 +55,10 @@ extern "C" char sub_14123d670(BSPathSmootherPOVSearch* self /* src: GUESS (mediu
     BSWin32TaskletManager* threadMgr = BSTaskletManager_QInstance();  // src: GUESS (low)
     unsigned threadId = GetCurrentThreadId();  // src: GUESS (high)
     char lockState = threadMgr->IsTaskletThread(threadId);  // src: GUESS (low)
-    self->unk1A0 = lockState;
+    self->isOnTaskletThread = lockState;
     Struct_14123d670_node* node = 0;  // src: GUESS (medium)
     unsigned slotIndex = 0;  // src: GUESS (medium)
-    char** slotPtr = (char**)&self->unk78;  // src: GUESS (medium)
+    char** slotPtr = (char**)&self->openNodeBuckets;  // src: GUESS (medium)
     Struct_14123d670_cur* cur;  // src: GUESS (medium)
     for (;;) {
         cur = (Struct_14123d670_cur*)*slotPtr;
@@ -88,7 +88,7 @@ L9:
     char done;  // src: GUESS (medium)
     do {
         done = TimedEventQueue_Update(self, cur);
-        if (self->unk1A0) {
+        if (self->isOnTaskletThread) {
             // yield every 50 retries while the lock flag is set
             if (++spin == 0x32) {
                 spin = 0;

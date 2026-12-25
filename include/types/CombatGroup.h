@@ -101,13 +101,13 @@ struct CombatGroup {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    char* unk08;                             // 08
+    char* targets;                           // 08  // src: GUESS (confidence: high) (array of 0xA8 byte target records searched by actor handle)
     unsigned char _pad_10[0x8];
-    uint32_t unk18;                          // 18
+    uint32_t targetCount;                    // 18  // src: GUESS (confidence: high) (loop bound over the 0xA8 byte target records)
     unsigned char _pad_1C[0x4];
-    char* unk20;                             // 20
+    char* members;                           // 20  // src: GUESS (confidence: high) (array of 12 byte member records searched by IsMember)
     unsigned char unk28[0x8];                // 28
-    uint32_t unk30;                          // 30
+    uint32_t memberCount;                    // 30  // src: GUESS (confidence: high) (loop bound over the member records in IsMember and FinishLoadGame)
     unsigned char _pad_34[0x4];
     CombatGroupDetectionListener* detectionListener; // 38  // src: FO4_PDB (confidence: medium) (CombatGroup::spDetectionListener)
     unsigned char unk40[0x8];                // 40
@@ -124,7 +124,7 @@ struct CombatGroup {
     float unkD4;                             // D4
     int32_t searchCount;                     // D8  // src: FO4_PDB (confidence: medium) (CombatGroup::uiSearchCount)
     unsigned char _pad_DC[0x4];
-    void* unkE0;                             // E0
+    void* losGridMap;                        // E0  // src: GUESS (confidence: medium) (ref counted BSPathingLOSGridMap released by ClearSearch)
     unsigned char unkE8[0x4];                // E8
     int32_t unkEC;                           // EC
     unsigned char unkF0[0x4];                // F0
@@ -138,13 +138,13 @@ struct CombatGroup {
     void* unk110;                            // 110
     int32_t unk118;                          // 118
     unsigned char _pad_11C[0x4];
-    char* unk120;                            // 120
+    char* searchLocations;                   // 120  // src: GUESS (confidence: medium) (array read by FindSearchLocation and InvestigatedSearchLocation)
     unsigned char _pad_128[0x8];
-    uint32_t unk130;                         // 130
+    uint32_t searchLocationCount;            // 130  // src: GUESS (confidence: medium) (loop bound over the search location array)
     unsigned char _pad_134[0x4];
-    void* unk138;                            // 138
+    void* searchDoors;                       // 138  // src: GUESS (confidence: medium) (array of 12 byte entries scanned by FindSearchDoor)
     unsigned char _pad_140[0x8];
-    uint32_t unk148;                         // 148
+    uint32_t searchDoorCount;                // 148  // src: GUESS (confidence: medium) (loop bound over the entries FindSearchDoor scans)
     unsigned char _pad_14C[0x4];
     int32_t unk150;                          // 150
     int32_t unk154;                          // 154

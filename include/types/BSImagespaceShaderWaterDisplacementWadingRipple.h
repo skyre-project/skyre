@@ -87,5 +87,5 @@ static_assert(offsetof(BSImagespaceShaderWaterDisplacementWadingRipple, psConsta
 static_assert(offsetof(BSImagespaceShaderWaterDisplacementWadingRipple, samplerNames) == 0x168, "BSImagespaceShaderWaterDisplacementWadingRipple layout");
 static_assert(offsetof(BSImagespaceShaderWaterDisplacementWadingRipple, uavNames) == 0x180, "BSImagespaceShaderWaterDisplacementWadingRipple layout");
 static_assert(offsetof(BSImagespaceShaderWaterDisplacementWadingRipple, computeShader) == 0x198, "BSImagespaceShaderWaterDisplacementWadingRipple layout");
-static_assert(offsetof(BSImagespaceShaderWaterDisplacementWadingRipple, unk1A0) == 0x1A0, "BSImagespaceShaderWaterDisplacementWadingRipple layout");
+static_assert(offsetof(BSImagespaceShaderWaterDisplacementWadingRipple, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderWaterDisplacementWadingRipple layout");
 static_assert(offsetof(BSImagespaceShaderWaterDisplacementWadingRipple, isComputeShader) == 0x1A1, "BSImagespaceShaderWaterDisplacementWadingRipple layout");

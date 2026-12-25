@@ -157,7 +157,7 @@ static_assert(offsetof(NiTriShape, flags) == 0xF4, "NiTriShape layout");
 static_assert(offsetof(NiTriShape, userData) == 0xF8, "NiTriShape layout");
 static_assert(offsetof(NiTriShape, fadeAmount) == 0x100, "NiTriShape layout");
 static_assert(offsetof(NiTriShape, lastUpdatedFrameCounter) == 0x104, "NiTriShape layout");
-static_assert(offsetof(NiTriShape, unk108) == 0x108, "NiTriShape layout");
+static_assert(offsetof(NiTriShape, lodMode) == 0x108, "NiTriShape layout");
 static_assert(offsetof(NiTriShape, flags02) == 0x109, "NiTriShape layout");
 static_assert(offsetof(NiTriShape, unk10A) == 0x10A, "NiTriShape layout");
 static_assert(offsetof(NiTriShape, pad10C) == 0x10C, "NiTriShape layout");

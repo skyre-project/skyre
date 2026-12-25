@@ -168,7 +168,7 @@ static_assert(offsetof(NiCamera, flags) == 0xF4, "NiCamera layout");
 static_assert(offsetof(NiCamera, userData) == 0xF8, "NiCamera layout");
 static_assert(offsetof(NiCamera, fadeAmount) == 0x100, "NiCamera layout");
 static_assert(offsetof(NiCamera, lastUpdatedFrameCounter) == 0x104, "NiCamera layout");
-static_assert(offsetof(NiCamera, unk108) == 0x108, "NiCamera layout");
+static_assert(offsetof(NiCamera, lodMode) == 0x108, "NiCamera layout");
 static_assert(offsetof(NiCamera, flags02) == 0x109, "NiCamera layout");
 static_assert(offsetof(NiCamera, unk10A) == 0x10A, "NiCamera layout");
 static_assert(offsetof(NiCamera, pad10C) == 0x10C, "NiCamera layout");

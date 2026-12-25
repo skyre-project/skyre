@@ -161,7 +161,7 @@ static_assert(offsetof(BSMeshLODTriShape, flags) == 0xF4, "BSMeshLODTriShape lay
 static_assert(offsetof(BSMeshLODTriShape, userData) == 0xF8, "BSMeshLODTriShape layout");
 static_assert(offsetof(BSMeshLODTriShape, fadeAmount) == 0x100, "BSMeshLODTriShape layout");
 static_assert(offsetof(BSMeshLODTriShape, lastUpdatedFrameCounter) == 0x104, "BSMeshLODTriShape layout");
-static_assert(offsetof(BSMeshLODTriShape, unk108) == 0x108, "BSMeshLODTriShape layout");
+static_assert(offsetof(BSMeshLODTriShape, lodMode) == 0x108, "BSMeshLODTriShape layout");
 static_assert(offsetof(BSMeshLODTriShape, flags02) == 0x109, "BSMeshLODTriShape layout");
 static_assert(offsetof(BSMeshLODTriShape, unk10A) == 0x10A, "BSMeshLODTriShape layout");
 static_assert(offsetof(BSMeshLODTriShape, pad10C) == 0x10C, "BSMeshLODTriShape layout");

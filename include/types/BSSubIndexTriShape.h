@@ -165,7 +165,7 @@ static_assert(offsetof(BSSubIndexTriShape, flags) == 0xF4, "BSSubIndexTriShape l
 static_assert(offsetof(BSSubIndexTriShape, userData) == 0xF8, "BSSubIndexTriShape layout");
 static_assert(offsetof(BSSubIndexTriShape, fadeAmount) == 0x100, "BSSubIndexTriShape layout");
 static_assert(offsetof(BSSubIndexTriShape, lastUpdatedFrameCounter) == 0x104, "BSSubIndexTriShape layout");
-static_assert(offsetof(BSSubIndexTriShape, unk108) == 0x108, "BSSubIndexTriShape layout");
+static_assert(offsetof(BSSubIndexTriShape, lodMode) == 0x108, "BSSubIndexTriShape layout");
 static_assert(offsetof(BSSubIndexTriShape, flags02) == 0x109, "BSSubIndexTriShape layout");
 static_assert(offsetof(BSSubIndexTriShape, unk10A) == 0x10A, "BSSubIndexTriShape layout");
 static_assert(offsetof(BSSubIndexTriShape, pad10C) == 0x10C, "BSSubIndexTriShape layout");

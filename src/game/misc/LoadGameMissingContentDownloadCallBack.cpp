@@ -170,7 +170,7 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
     DummyEH eh;
     if (mode == 1) {
         BGSSaveLoadManager* mgr = pSaveLoadManager;  // src: GUESS (medium) global manager
-        if (mgr->unk2F0 != 0) {
+        if (mgr->mustResetBeforeContentChange != 0) {
             g_LoadGameDifferentLoadOrderCallBack_Run_int = 1;
             char* entriesA = (char*)g_ProcessPendingStateTransition_BSTArrayHeapAllocator_2;  // src: GUESS (medium) 16-byte entry array
             if (entriesA) {
@@ -237,9 +237,9 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
                 }
             }
             BGSSaveLoadManager* reloadedMgr = pSaveLoadManager;  // src: GUESS (medium) global manager
-            char* cursor = (char*)reloadedMgr->unk2D8.data;  // src: GUESS (medium) array cursor
+            char* cursor = (char*)reloadedMgr->pendingPluginNames.data;  // src: GUESS (medium) array cursor
             if (cursor) {
-                uint32_t entryCount = reloadedMgr->unk2D8.size;  // src: GUESS (medium) element count
+                uint32_t entryCount = reloadedMgr->pendingPluginNames.size;  // src: GUESS (medium) element count
                 if (entryCount) {
                     uint64_t c = entryCount;
                     do {
@@ -248,10 +248,10 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
                         --c;
                     } while (c);
                 }
-                BSTArrayHeapAllocator_Deallocate((void**)&reloadedMgr->unk2D8);
-                reloadedMgr->unk2D8.size = 0;
+                BSTArrayHeapAllocator_Deallocate((void**)&reloadedMgr->pendingPluginNames);
+                reloadedMgr->pendingPluginNames.size = 0;
             }
-            BSTArray_BSFixedString_assign(&arr, (BSTArr*)&reloadedMgr->unk2D8);
+            BSTArray_BSFixedString_assign(&arr, (BSTArr*)&reloadedMgr->pendingPluginNames);
             sub_140608820(g_pInstalledContent, (char*)&arr);
             char* cursor2 = (char*)arr.data;  // src: GUESS (medium) array cursor
             if (cursor2) {

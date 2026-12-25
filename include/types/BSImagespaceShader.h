@@ -71,7 +71,7 @@ struct BSImagespaceShader : public BSShader, public ImageSpaceEffect {
     clib::BSTArray<clib::BSFixedString> samplerNames; // 168  BSTArray<BSFixedString>
     clib::BSTArray<clib::BSFixedString> uavNames; // 180  BSTArray<BSFixedString>
     BSComputeShader* computeShader;           // 198
-    bool unk1A0;                              // 1A0
+    bool skipsGeometrySetup;                  // 1A0  // src: GUESS (confidence: medium) (SetupGeometry returns at once when set; most image space shaders set it)
     bool isComputeShader;                     // 1A1
     unsigned char _pad_1A2[0x6];
 
@@ -131,5 +131,5 @@ static_assert(offsetof(BSImagespaceShader, psConstantNames) == 0x150, "BSImagesp
 static_assert(offsetof(BSImagespaceShader, samplerNames) == 0x168, "BSImagespaceShader layout");
 static_assert(offsetof(BSImagespaceShader, uavNames) == 0x180, "BSImagespaceShader layout");
 static_assert(offsetof(BSImagespaceShader, computeShader) == 0x198, "BSImagespaceShader layout");
-static_assert(offsetof(BSImagespaceShader, unk1A0) == 0x1A0, "BSImagespaceShader layout");
+static_assert(offsetof(BSImagespaceShader, skipsGeometrySetup) == 0x1A0, "BSImagespaceShader layout");
 static_assert(offsetof(BSImagespaceShader, isComputeShader) == 0x1A1, "BSImagespaceShader layout");

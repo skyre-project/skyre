@@ -29,24 +29,24 @@ struct AStarSearch {
     // flat union member was: const AStarSearch_vtbl* vtbl;                 // classhdr: vtable access
 
     uint64_t nodeHeap;                        // 08  std::uint64_t  // src: FO4_PDB +0x8 (old: unk08)
-    uint64_t unk10;                           // 10  std::uint64_t
-    uint64_t unk18;                           // 18  std::uint64_t
-    uint64_t unk20;                           // 20  std::uint64_t
-    uint64_t unk28;                           // 28  std::uint64_t
-    uint64_t unk30;                           // 30  std::uint64_t
-    uint32_t unk38;                           // 38  std::uint32_t
+    uint64_t nodePageTailLink;                // 10  std::uint64_t  // src: GUESS (confidence: medium) (node pool: where the next page pointer is written, starts at the head pointer)
+    uint64_t currentNodePage;                 // 18  std::uint64_t  // src: GUESS (confidence: medium) (node pool: last page linked, its end is tested before handing out a slot)
+    uint64_t freeNodePages;                   // 20  std::uint64_t  // src: GUESS (confidence: medium) (node pool: recycled pages taken before allocating a new one)
+    uint64_t nextNodeSlot;                    // 28  std::uint64_t  // src: GUESS (confidence: medium) (node pool: address handed out next, then advanced by one node)
+    uint64_t oldestNodeSlot;                  // 30  std::uint64_t  // src: GUESS (confidence: medium) (node pool: set to the first page, advanced node by node while the pool is released)
+    uint32_t allocatedNodeCount;              // 38  std::uint32_t  // src: GUESS (confidence: high) (node pool count: raised on each node allocation, counted down when the pool resets)
     unsigned char _pad_3C[0x4];
     void* unk40;                              // 40
     unsigned char unk48[0x4];                 // 48
     uint32_t nodeMapCapacity;                 // 4C  std::uint32_t  // src: FO4_PDB +0x4C (old: unk4C)
     int32_t nodeMapFree;                      // 50  std::int32_t  // src: FO4_PDB +0x50 (old: unk50)
-    uint32_t unk54;                           // 54  std::uint32_t
+    uint32_t nodeMapGood;                     // 54  std::uint32_t  // src: GUESS (confidence: medium) (set to the free count when the node map is reset, next to capacity and free)
     uint64_t nodeMapSentinel;                 // 58  std::uint64_t  // src: FO4_PDB +0x58 (old: unk58)
     unsigned char _pad_60[0x8];
     uint64_t nodeMapEntries;                  // 68  std::uint64_t  // src: FO4_PDB +0x68 (old: unk68)
     uint32_t searchQueueMaxFitness;           // 70  std::uint32_t  // src: FO4_PDB +0x70 (old: unk70)
     unsigned char _pad_74[0x4];
-    uint8_t unk78[152];                       // 78  std::uint8_t [0x98]  // src: SHAPE (embedded object: its address taken at 14 sites in 13 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t openNodeBuckets[152];             // 78  std::uint8_t [0x98]  // src: SHAPE (embedded object: its address taken at 14 sites in 13 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (list heads scanned for the first non-empty one to pop the next node)
     void* unk110;                             // 110
     uint64_t bestNodeSoFar;                   // 118  std::uint64_t  // src: FO4_PDB +0x118 (old: unk118)
     uint64_t lastSearchedNode;                // 120  std::uint64_t  // src: FO4_PDB +0x120 (old: unk120)
@@ -58,7 +58,7 @@ struct AStarSearch {
     unsigned char _pad_144[0x4];
     uint8_t isRunningInTasklet;               // 148  std::uint8_t  // src: FO4_PDB +0x148 (old: unk148)
     unsigned char _pad_149[0x7];
-    uint32_t unk150;                          // 150  std::uint32_t
+    uint32_t connectedNodesCount;             // 150  std::uint32_t  // src: GUESS (confidence: medium) (size of the connected nodes small array where it holds 3 inline, constructed and cleared)
     unsigned char _pad_154[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -81,20 +81,20 @@ struct AStarSearch {
 
 static_assert(sizeof(AStarSearch) == 0x158, "AStarSearch layout");
 static_assert(offsetof(AStarSearch, nodeHeap) == 0x08, "AStarSearch layout");
-static_assert(offsetof(AStarSearch, unk10) == 0x10, "AStarSearch layout");
-static_assert(offsetof(AStarSearch, unk18) == 0x18, "AStarSearch layout");
-static_assert(offsetof(AStarSearch, unk20) == 0x20, "AStarSearch layout");
-static_assert(offsetof(AStarSearch, unk28) == 0x28, "AStarSearch layout");
-static_assert(offsetof(AStarSearch, unk30) == 0x30, "AStarSearch layout");
-static_assert(offsetof(AStarSearch, unk38) == 0x38, "AStarSearch layout");
+static_assert(offsetof(AStarSearch, nodePageTailLink) == 0x10, "AStarSearch layout");
+static_assert(offsetof(AStarSearch, currentNodePage) == 0x18, "AStarSearch layout");
+static_assert(offsetof(AStarSearch, freeNodePages) == 0x20, "AStarSearch layout");
+static_assert(offsetof(AStarSearch, nextNodeSlot) == 0x28, "AStarSearch layout");
+static_assert(offsetof(AStarSearch, oldestNodeSlot) == 0x30, "AStarSearch layout");
+static_assert(offsetof(AStarSearch, allocatedNodeCount) == 0x38, "AStarSearch layout");
 static_assert(offsetof(AStarSearch, unk40) == 0x40, "AStarSearch layout");
 static_assert(offsetof(AStarSearch, nodeMapCapacity) == 0x4C, "AStarSearch layout");
 static_assert(offsetof(AStarSearch, nodeMapFree) == 0x50, "AStarSearch layout");
-static_assert(offsetof(AStarSearch, unk54) == 0x54, "AStarSearch layout");
+static_assert(offsetof(AStarSearch, nodeMapGood) == 0x54, "AStarSearch layout");
 static_assert(offsetof(AStarSearch, nodeMapSentinel) == 0x58, "AStarSearch layout");
 static_assert(offsetof(AStarSearch, nodeMapEntries) == 0x68, "AStarSearch layout");
 static_assert(offsetof(AStarSearch, searchQueueMaxFitness) == 0x70, "AStarSearch layout");
-static_assert(offsetof(AStarSearch, unk78) == 0x78, "AStarSearch layout");
+static_assert(offsetof(AStarSearch, openNodeBuckets) == 0x78, "AStarSearch layout");
 static_assert(offsetof(AStarSearch, unk110) == 0x110, "AStarSearch layout");
 static_assert(offsetof(AStarSearch, bestNodeSoFar) == 0x118, "AStarSearch layout");
 static_assert(offsetof(AStarSearch, lastSearchedNode) == 0x120, "AStarSearch layout");
@@ -103,4 +103,4 @@ static_assert(offsetof(AStarSearch, connectedNodesCapacity) == 0x130, "AStarSear
 static_assert(offsetof(AStarSearch, connectedNodesData) == 0x138, "AStarSearch layout");
 static_assert(offsetof(AStarSearch, connectedNodesSize) == 0x140, "AStarSearch layout");
 static_assert(offsetof(AStarSearch, isRunningInTasklet) == 0x148, "AStarSearch layout");
-static_assert(offsetof(AStarSearch, unk150) == 0x150, "AStarSearch layout");
+static_assert(offsetof(AStarSearch, connectedNodesCount) == 0x150, "AStarSearch layout");

@@ -1121,7 +1121,7 @@ __forceinline void UpdateEmotion(Actor* actor) {
         actor->unk180 -= appTimer_2;
         return;
     }
-    const int full = static_cast<int>(actor->unk17C);
+    const int full = static_cast<int>(actor->speakingEmotionValue);
     emotion = full;
     int low = full - static_cast<int>(fGameplayiSpeakingEmotionMinDeltaChange * 0.01f * static_cast<float>(full));
     int high = full - static_cast<int>(fGameplayiSpeakingEmotionMaxDeltaChange * -0.01f * static_cast<float>(full));
@@ -2892,7 +2892,7 @@ void Actor::RemoveCrimeGoldValue_14067ea00(TESFaction* faction, void* unused__p,
 char Actor::GetAnimationMoveDelta(float* outVec /* src: GUESS (medium) */) {
     SKD_FN(14067f1d0);
     // Early out: no 3D, not fully loaded, or blocked -> return the default vector
-    if (!this->Get3D2() || (this->unk27C & 7) != 7 || PlayerCharacter_IsSleepingorResting(g_pPlayer)) {
+    if (!this->Get3D2() || (this->visibilityFlags & 7) != 7 || PlayerCharacter_IsSleepingorResting(g_pPlayer)) {
         outVec[0] = NiPoint3_ZERO;
         outVec[1] = g_HighProcessData_ctor_float;
         outVec[2] = g_HighProcessData_ctor_float_2;

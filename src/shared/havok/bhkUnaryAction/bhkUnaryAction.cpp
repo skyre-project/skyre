@@ -253,7 +253,7 @@ unsigned int bhkUnaryAction::MoveToWorld_141090df0(bhkWorld* world /* src: GUESS
                 if (owner) {
                     Struct_141090df0_rigidBody* rigidBody = (Struct_141090df0_rigidBody*)owner->unk18;  // src: GUESS (low)
                     if (rigidBody) {
-                        if (!(*(unsigned int (**)(void*))(rigidBody->unk00)->unk138)(rigidBody) && !world->unkC6E0) {
+                        if (!(*(unsigned int (**)(void*))(rigidBody->unk00)->unk138)(rigidBody) && !world->addBatchDepth) {
                             (*(void (**)(void*, void*))(rigidBody->unk00)->unk148)(rigidBody, world);
                             if ((rigidBody->unk20 & 0x30) == 0) {
                                 char logCtx[0x18];  // src: GUESS (low)

@@ -374,7 +374,7 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
                             }
                             NavSearchNodePage* v37 = (NavSearchNodePage*)v34->unk58;
                             if (v37) {
-                                v37->unk50 = (int64_t)v34->unk50;
+                                v37->prevLink = (int64_t)v34->unk50;
                             }
                             v34->unk50 = 0;
                             v34->unk58 = 0;

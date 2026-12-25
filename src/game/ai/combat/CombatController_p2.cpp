@@ -1384,7 +1384,7 @@ void CombatController::Update() {
                 uint32_t count = this->aimControllers.size;  // src: GUESS (medium)
                 for (uint32_t i = 0; i < count; ++i) {  // src: GUESS (medium)
                     CombatAimController* elem = (CombatAimController*)((char**)this->aimControllers.data)[i];  // src: GUESS (low)
-                    if ((AITimer_fTimer - elem->unk40) > elem->combatAimTrackTargetUpdateTime) {
+                    if ((AITimer_fTimer - elem->lastUpdateTime) > elem->combatAimTrackTargetUpdateTime) {
                         uint32_t flags = elem->ownerID;  // src: GUESS (low)
                         if ((~(uint8_t)(flags >> 1)) & 1) {
                             elem->Update();

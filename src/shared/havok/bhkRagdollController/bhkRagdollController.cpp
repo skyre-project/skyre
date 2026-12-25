@@ -537,19 +537,19 @@ bhkRagdollController* bhkRagdollController::Construct_14106c040(NiNode* source /
     __m128 x440 = kVec4_1;
     _mm_storeu_ps(&((Struct_14106c040_this*)this)->unk40, x440);
 
-    this->unk50 = nullptr;
-    this->unk58 = 0;
+    this->ragdollInstance = nullptr;
+    this->rigidBodyController = 0;
     this->unk60 = 0;
-    this->unk68 = 0;
+    this->rootNode = 0;
     this->unk70 = 0;
-    this->unk78 = 0;
+    this->animationPose = 0;
     this->unk80 = nullptr;
-    this->unk88 = 0;
-    this->unk90 = 0;
-    this->unk94 = 0x80000000;
+    this->boneTransforms = 0;
+    this->boneTransformCount = 0;
+    this->boneTransformCapacity = 0x80000000;
     this->unk98 = 0;
 
-    Struct_14106c040_subObj* subObj = (Struct_14106c040_subObj*)&this->unkA0[0];
+    Struct_14106c040_subObj* subObj = (Struct_14106c040_subObj*)&this->boneNodes[0];
     BSTArrayHeapAllocator_ctor((char*)subObj);
     BSTArrayBase_ctor((char*)&subObj->unk10);
 
@@ -566,8 +566,8 @@ bhkRagdollController* bhkRagdollController::Construct_14106c040(NiNode* source /
     this->unk230 = 0;
     this->unk23C = 0;
     this->unk2CC = 0;
-    this->unk2D0 = 0;
-    this->unk2D8 = 0;
+    this->footIkLegs = 0;
+    this->footIkLegCount = 0;
     this->unk2DC = 0x80000000;
     *(uint64_t*)&this->unk2E0 = 0;
     this->unk2E8 = 0;
@@ -577,23 +577,23 @@ bhkRagdollController* bhkRagdollController::Construct_14106c040(NiNode* source /
     this->unk308 = 0xFFFFFFFF;
     this->unk310 = 0;
     this->unk318 = 0;
-    this->unk320 = 0;
-    this->unk328 = 0;
+    this->lastRootPositionX = 0;
+    this->lastRootPositionZ = 0;
     this->unk32C = 0x41A00000;
     this->unk330 = 0x461C4000;
     this->unk334 = 0xFFFFFFFF;
-    this->unk338 = 0x3F800000;
+    this->poseBlendWeight = 0x3F800000;
     this->unk340 = 0;
-    this->unk350 = 0;
-    this->unk358 = 0;
-    this->unk360 = 0;
+    this->shareDataName = 0;
+    this->shareData = 0;
+    this->feedbackStartTime = 0;
     this->unk368 = 0;
     this->unk370 = 0;
-    this->unk378 = 0;
+    this->isRagdollEnabled = 0;
     *(uint64_t*)&this->unk37C = 0x10100;
     *(uint64_t*)&this->unk384 = 0x100;
     *(uint64_t*)&this->unk38C = 0;
-    this->unk394 = 0x100;
+    this->isFullyDynamic = 0x100;
     this->unk396 = 0;
 
     DWORD tid = GetCurrentThreadId();

@@ -87,14 +87,14 @@ BGSStoryManager* BGSStoryManager::BGSStoryEventManager_140533f40() {
         finder->event = 0;
         finder->foundQuestA = 0;
         *(unsigned char*)&finder->unk58 = 0;
-        *(unsigned long long*)&finder->unk6C = 0;  // src: GUESS (confidence: medium) (read off the code: member BGSStoryManagerQuestFinder)
+        *(unsigned long long*)&finder->startedCountsCapacity = 0;  // src: GUESS (confidence: medium) (read off the code: member BGSStoryManagerQuestFinder)
         finder->unk74 = 0;
         finder->unk78 = g_BGSStoryEventManager_ctor_33f40_data_2;
-        finder->unk88 = 0;
-        *(unsigned long long*)&finder->unk9C = 0;
+        finder->startedCountEntries = 0;
+        *(unsigned long long*)&finder->rejectedNodesCapacity = 0;
         finder->unkA4 = 0;
         finder->unkA8 = g_BGSStoryEventManager_ctor_33f40_data;
-        finder->unkB8 = 0;
+        finder->rejectedNodeEntries = 0;
     } else {
         finder = 0;
     }

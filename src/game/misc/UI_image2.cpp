@@ -116,10 +116,10 @@ void UI_image2::Render() {
 
         // accumulate offsets along the parent chain
         for (UIDisplayNode* node = this->button3; node; node = node->parent) {
-            x0 += node->unk0C;
-            x1 += node->unk0C;
-            y0 += node->unk10;
-            y1 += node->unk10;
+            x0 += node->offsetX;
+            x1 += node->offsetX;
+            y0 += node->offsetY;
+            y1 += node->offsetY;
         }
 
         Struct_141609e40_target* target = (Struct_141609e40_target*)this->unkB0;  // src: GUESS (low) render target object

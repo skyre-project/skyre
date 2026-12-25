@@ -22,34 +22,34 @@ extern "C" long long sub_140c5f0f0(VariableIntArrayImplementation* self) {
         ((hkError*)mgr)->message(1, 0x3599e1edu, assertBuf, "Data\\Dict\\hkDataObjectDict.cpp", 0x517);
         hkOstream_dtor_aeed0(v11);
     }
-    int unk20 = self->unk20;
-    long long result = (unsigned)(self->unk34 & 0x3fffffff);
+    int unk20 = self->intCount;
+    long long result = (unsigned)(self->int64CapacityAndFlags & 0x3fffffff);
     if ((int)result < unk20) {
         int doubledSize = 2 * (int)result;
         int v5 = unk20;
         if (unk20 < doubledSize) v5 = doubledSize;
-        hkArrayUtil_reserve((void***)self->unk38, (ArrData*)&self->unk28, v5, 8);
+        hkArrayUtil_reserve((void***)self->allocator, (ArrData*)&self->int64Values, v5, 8);
     }
-    self->unk30 = unk20;
+    self->int64Count = unk20;
     unsigned long long copyIndex = 0;
-    if ((int)self->unk20 > 0) {
+    if ((int)self->intCount > 0) {
         long long offset = 0, v8 = 0;
         do {
             v8 += 4;
             copyIndex = (unsigned)((int)copyIndex + 1);
             offset += 8;
-            result = (long long)self->unk28;
-            *(long long*)(offset + result - 8) = *(int*)((char*)self->unk18 + v8 - 4);
-        } while ((int)copyIndex < (int)self->unk20);
+            result = (long long)self->int64Values;
+            *(long long*)(offset + result - 8) = *(int*)((char*)self->intValues + v8 - 4);
+        } while ((int)copyIndex < (int)self->intCount);
     }
-    int unk24 = self->unk24;
-    char* unk38 = (char*)self->unk38;
-    self->unk20 = 0;
+    int unk24 = self->intCapacityAndFlags;
+    char* unk38 = (char*)self->allocator;
+    self->intCount = 0;
     if (unk24 >= 0)
         result = (*(long long (**)(void*, void*, unsigned, unsigned long long))(*(char**)unk38 + 0x20))(
-            unk38, (void*)self->unk18, 4 * unk24, copyIndex);
-    *(void**)&self->unk18 = 0;
-    self->unk24 = 0x80000000u;
+            unk38, (void*)self->intValues, 4 * unk24, copyIndex);
+    *(void**)&self->intValues = 0;
+    self->intCapacityAndFlags = 0x80000000u;
     self->arrayType = 1;
     return result;
 }

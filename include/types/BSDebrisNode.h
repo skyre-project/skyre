@@ -151,7 +151,7 @@ static_assert(offsetof(BSDebrisNode, flags) == 0xF4, "BSDebrisNode layout");
 static_assert(offsetof(BSDebrisNode, userData) == 0xF8, "BSDebrisNode layout");
 static_assert(offsetof(BSDebrisNode, fadeAmount) == 0x100, "BSDebrisNode layout");
 static_assert(offsetof(BSDebrisNode, lastUpdatedFrameCounter) == 0x104, "BSDebrisNode layout");
-static_assert(offsetof(BSDebrisNode, unk108) == 0x108, "BSDebrisNode layout");
+static_assert(offsetof(BSDebrisNode, lodMode) == 0x108, "BSDebrisNode layout");
 static_assert(offsetof(BSDebrisNode, flags02) == 0x109, "BSDebrisNode layout");
 static_assert(offsetof(BSDebrisNode, unk10A) == 0x10A, "BSDebrisNode layout");
 static_assert(offsetof(BSDebrisNode, pad10C) == 0x10C, "BSDebrisNode layout");

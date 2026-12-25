@@ -301,7 +301,7 @@ static_assert(offsetof(BarrierProjectile, data) == 0x40, "BarrierProjectile layo
 static_assert(offsetof(BarrierProjectile, parentCell) == 0x60, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, loadedData) == 0x68, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, extraList) == 0x70, "BarrierProjectile layout");
-static_assert(offsetof(BarrierProjectile, unk90) == 0x90, "BarrierProjectile layout");
+static_assert(offsetof(BarrierProjectile, referenceLock) == 0x90, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, refScale) == 0x98, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, modelState) == 0x9A, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, preDestroyed) == 0x9B, "BarrierProjectile layout");
@@ -309,8 +309,8 @@ static_assert(offsetof(BarrierProjectile, pad9C) == 0x9C, "BarrierProjectile lay
 static_assert(offsetof(BarrierProjectile, impacts) == 0xA0, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, followOffset) == 0xB0, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, unk0E4) == 0xE4, "BarrierProjectile layout");
-static_assert(offsetof(BarrierProjectile, unk0E8) == 0xE8, "BarrierProjectile layout");
-static_assert(offsetof(BarrierProjectile, unk0F0) == 0xF0, "BarrierProjectile layout");
+static_assert(offsetof(BarrierProjectile, phantom) == 0xE8, "BarrierProjectile layout");
+static_assert(offsetof(BarrierProjectile, phantomLock) == 0xF0, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, velocity) == 0xF8, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, linearVelocity) == 0x104, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, light) == 0x110, "BarrierProjectile layout");
@@ -320,7 +320,7 @@ static_assert(offsetof(BarrierProjectile, shooter) == 0x128, "BarrierProjectile 
 static_assert(offsetof(BarrierProjectile, desiredTarget) == 0x12C, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, sndHandle) == 0x130, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, sndCountdown) == 0x13C, "BarrierProjectile layout");
-static_assert(offsetof(BarrierProjectile, unk148) == 0x148, "BarrierProjectile layout");
+static_assert(offsetof(BarrierProjectile, aimTargetHandle) == 0x148, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, inventoryEntryData) == 0x150, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, explosion) == 0x158, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, spell) == 0x160, "BarrierProjectile layout");
@@ -338,7 +338,7 @@ static_assert(offsetof(BarrierProjectile, weaponDamage) == 0x1A0, "BarrierProjec
 static_assert(offsetof(BarrierProjectile, alpha) == 0x1A4, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, explosionTimer) == 0x1A8, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, minesBlinkSlow) == 0x1AC, "BarrierProjectile layout");
-static_assert(offsetof(BarrierProjectile, unk1B0) == 0x1B0, "BarrierProjectile layout");
+static_assert(offsetof(BarrierProjectile, spreadAngles) == 0x1B0, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, weaponSource) == 0x1B8, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, ammoSource) == 0x1C0, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, distanceMoved) == 0x1C8, "BarrierProjectile layout");

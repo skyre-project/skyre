@@ -138,10 +138,10 @@ unsigned long long TagField::Update() {
         minY = this->bottom - *(float*)kFloat_30;
         maxY = this->bottom - *(float*)kFloat_25;
         while (node) {
-            minX = minX + node->unk0C;
-            maxX = maxX + node->unk0C;
-            minY = minY + node->unk10;
-            maxY = maxY + node->unk10;
+            minX = minX + node->offsetX;
+            maxX = maxX + node->offsetX;
+            minY = minY + node->offsetY;
+            maxY = maxY + node->offsetY;
             node = node->parent;
         }
         sceneRoot = (void*)this->unk20;

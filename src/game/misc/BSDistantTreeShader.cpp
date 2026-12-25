@@ -206,8 +206,8 @@ long long BSDistantTreeShader::SetupGeometry(Struct_141559470* treeData /* src: 
         unsigned rowPitch, depthPitch;
     } mapped;  // src: GUESS (high) D3D11_MAPPED_SUBRESOURCE layout
     BSShaderProgramData* globals = (BSShaderProgramData*)BSGraphics_pDefaultContext;  // src: GUESS (low) global state block
-    Struct_141558fd0_psBufSlot* cache = (Struct_141558fd0_psBufSlot*)&globals->unk38;  // src: GUESS (medium) cache slot inside globals
-    Opaque_141522870_res1* cachedBuf = (Opaque_141522870_res1*)globals->unk38;  // src: GUESS (medium) cached buffer pointer
+    Struct_141558fd0_psBufSlot* cache = (Struct_141558fd0_psBufSlot*)&globals->perGeometryBuffer;  // src: GUESS (medium) cache slot inside globals
+    Opaque_141522870_res1* cachedBuf = (Opaque_141522870_res1*)globals->perGeometryBuffer;  // src: GUESS (medium) cached buffer pointer
     NiTransform_ToCameraRelativeMatrix(matA, &geom->unk7C);
     if (cachedBuf) {
         void* ctx = BSGraphics_pContext;  // src: GUESS (low) interface object for Map call

@@ -61,7 +61,7 @@ BSLODMultiIndexTriShape* BSLODMultiIndexTriShape::CreateClone(void* cloning) {
     if (clone) {
         clone->Construct();
         *(void**)clone = BSLODMultiIndexTriShape_vftable;
-        clone->unk108 = 3;
+        clone->lodMode = 3;
         clone->type = 6;
     } else {
         clone = 0;
@@ -73,7 +73,7 @@ BSLODMultiIndexTriShape* BSLODMultiIndexTriShape::CreateClone(void* cloning) {
         *(unsigned*)((char*)&clone->unk1E0 + 4 * k) = *(unsigned*)((char*)&this->unk1E0 + 4 * k);
         *(unsigned*)((char*)&clone->unk1E8 + 4 * k) = *(unsigned*)((char*)&this->unk1E8 + 4 * k);
     }
-    clone->unk108 = this->unk108;
+    clone->lodMode = this->lodMode;
     return clone;
 }
 
@@ -89,7 +89,7 @@ BSLODMultiIndexTriShape* BSLODMultiIndexTriShape::Construct_14158a600(unsigned* 
     unsigned* slot = (unsigned*)(*(char**)(tls + idx * 8) + off);  // src: GUESS (medium)
     unsigned old = *slot;  // src: GUESS (medium)
     *slot = 0x26;
-    this->unk108 = 3;
+    this->lodMode = 3;
     this->unk1D8 = initA[0x58];
     this->unk1DC = initB[0];
     this->unk1E0 = initA[0x59];
@@ -106,7 +106,7 @@ BSLODMultiIndexTriShape* BSLODMultiIndexTriShape::Construct_14158a6c0() {
     SKD_FN(14158a6c0);
     // base constructor first, then this class's fields and vtable
     this->BSMultiIndexTriShape::Construct();
-    this->unk108 = 3;
+    this->lodMode = 3;
     (*(void**)this) = BSLODMultiIndexTriShape_vftable;
     this->type = 6;
     return this;
@@ -119,9 +119,9 @@ void* BSLODMultiIndexTriShape::OnVisible(NiCullingProcess* cullingProcess /* src
     // Tag the TLS slot for the duration of the probes; restored by TagScope_14158a7f0's destructor.
     TagScope_14158a7f0 tagScope(&core1_tlsAllocTag, 0x43);  // src: GUESS (medium)
     BSFadeNode* shaderData = this->shaderProperty->fadeNode;  // src: GUESS (medium)
-    unsigned baseFlags = (unsigned char)(char)shaderData->unk152 & 0xF;  // src: GUESS (low)
+    unsigned baseFlags = (unsigned char)(char)shaderData->meshLODLevels & 0xF;  // src: GUESS (low)
     unsigned flagsOr80 = baseFlags | 0x80;  // src: GUESS (low)
-    bool modeBit = ((unsigned char)(char)shaderData->unk153 & 0x70) != 0x20;  // src: GUESS (low)
+    bool modeBit = ((unsigned char)(char)shaderData->fadeStateFlags & 0x70) != 0x20;  // src: GUESS (low)
     Opaque_140fe3940_planeResult* drawResult = 0;  // src: GUESS (low)
     if (sub_14158a710(this, baseFlags, flagsOr80, 0, modeBit)) {
         if (sub_14158a710(this, baseFlags, flagsOr80, 1, modeBit))

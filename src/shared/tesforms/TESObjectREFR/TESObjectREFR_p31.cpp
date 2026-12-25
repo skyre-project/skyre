@@ -522,9 +522,9 @@ void TESObjectREFR::AttachSound(bool attach) {
                     float rx = ach ? 0.0f : this->data.angle.x;  // src: GUESS (low) (rotation x, zeroed for actors)
                     float ry = ach ? 0.0f : this->data.angle.y;  // src: GUESS (low) (rotation y, zeroed for actors)
                     NiMatrix3_FromEulerAnglesXYZ(&mat, rx, ry, this->data.angle.z);
-                    float ox = ofs->unk0C;  // src: GUESS (medium) (offset x from primitive box)
-                    float oy = ofs->unk10;  // src: GUESS (medium) (offset y from primitive box)
-                    float oz = ofs->unk14;  // src: GUESS (medium) (offset z from primitive box)
+                    float ox = ofs->halfExtentX;  // src: GUESS (medium) (offset x from primitive box)
+                    float oy = ofs->halfExtentY;  // src: GUESS (medium) (offset y from primitive box)
+                    float oz = ofs->halfExtentZ;  // src: GUESS (medium) (offset z from primitive box)
                     float nx = -ox;  // src: GUESS (low) (negated offset x)
                     float ny = -oy;  // src: GUESS (low) (negated offset y)
                     float nz = -oz;  // src: GUESS (low) (negated offset z)

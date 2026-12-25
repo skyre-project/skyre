@@ -13,14 +13,14 @@ struct BSPathingAvoidNode {
     SKD_METHOD void Read(char** arStream /* name src: FO4_PDB */); // sub_1411fe7f0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    float unk00;                             // 00
-    float unk04;                             // 04
-    float unk08;                             // 08
-    float unk0C;                             // 0C
-    float unk10;                             // 10
-    float unk14;                             // 14
-    float unk18;                             // 18
-    float unk1C;                             // 1C
-    uint32_t unk20;                          // 20
+    float startX;                            // 00  // src: GUESS (confidence: high) (x of the sphere centre or segment start in GetCostForPoint)
+    float startY;                            // 04  // src: GUESS (confidence: high) (y of the sphere centre or segment start in GetCostForPoint)
+    float startZ;                            // 08  // src: GUESS (confidence: high) (z of the sphere centre or segment start in GetCostForPoint)
+    float endX;                              // 0C  // src: GUESS (confidence: high) (x of the segment end, segment vector is this minus the start)
+    float endY;                              // 10  // src: GUESS (confidence: high) (y of the segment end in GetCostForPoint)
+    float endZ;                              // 14  // src: GUESS (confidence: high) (z of the segment end in GetCostForPoint)
+    float radius;                            // 18  // src: GUESS (confidence: high) (squared and compared with the squared distance to the point)
+    float maxCost;                           // 1C  // src: GUESS (confidence: medium) (scaled by closeness to give the cost, full value at distance zero)
+    uint32_t shapeType;                      // 20  // src: GUESS (confidence: high) (selects sphere 0 or segment 1 distance, saved with the node)
 };
-static_assert(offsetof(BSPathingAvoidNode, unk20) == 0x20, "BSPathingAvoidNode layout");
+static_assert(offsetof(BSPathingAvoidNode, shapeType) == 0x20, "BSPathingAvoidNode layout");

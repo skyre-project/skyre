@@ -298,10 +298,10 @@ MovementTweenerArbiter* MovementTweenerArbiter::Construct() {
     *(uint64_t*)((Struct_141230990_subobj90_2*)subobj90)->unk24 = 0;
     subobj90->unk2C = 0;
 
-    this->unkC4 = NiPoint3_ZERO;
-    this->unkC8 = g_HighProcessData_ctor_float;
-    this->unkCC = g_HighProcessData_ctor_float_2;
-    this->unkD0 = 0;
+    this->tweenVelocityX = NiPoint3_ZERO;
+    this->tweenVelocityY = g_HighProcessData_ctor_float;
+    this->tweenVelocityZ = g_HighProcessData_ctor_float_2;
+    this->tweenYawRate = 0;
 
     NiTransform_MakeIdentity((char*)subobj90);
     ZeroInit_0x78((char*)&this->unkD4[0]);
@@ -361,8 +361,8 @@ long long MovementTweenerArbiter::RefreshTweenerState() {
 // sub_141230dd0: calls sub_140ef5b60 on this+0x28 and this+0x5C, then sub_1411d66f0(this->[0x10], this+0x90), then tail-calls sub_141232870(this, this+0x90).
 long long MovementTweenerArbiter::Reset() {
     SKD_FN(141230dd0);
-    NiTransform_MakeIdentity((char*)&this->unk28[0]);
-    NiTransform_MakeIdentity((char*)&this->unk5C[0]);
+    NiTransform_MakeIdentity((char*)&this->accumulatedTweenTransform[0]);
+    NiTransform_MakeIdentity((char*)&this->accumulatedInputTransform[0]);
     IMovementState_GetTransform((MovementTweenerArbiter*)this->movementState, (char*)&this->unk90[0]);
     return MovementTweenerArbiter_SetInitialAgentXForms(this, (Struct_141232870*)&this->unk90[0]);
 }
@@ -571,14 +571,14 @@ long long MovementTweenerArbiter::SaveGame(PathingStreamSaveGame* sink /* src: G
         VF8(sink, rec->unk30);
     }
     MovementCorrection_Write(&this->unkD4[0], sink);  // AIData::Save
-    sub_141232b80(sink, &this->unk28[0]);  // ApplyCoefficientsToObject
-    sub_141232b80(sink, &this->unk5C[0]);  // ApplyCoefficientsToObject
+    sub_141232b80(sink, &this->accumulatedTweenTransform[0]);  // ApplyCoefficientsToObject
+    sub_141232b80(sink, &this->accumulatedInputTransform[0]);  // ApplyCoefficientsToObject
     sub_141232b80(sink, &this->unk90[0]);  // ApplyCoefficientsToObject
-    VF8(sink, this->unkC4);
-    VF8(sink, this->unkC8);
-    VF8(sink, this->unkCC);
+    VF8(sink, this->tweenVelocityX);
+    VF8(sink, this->tweenVelocityY);
+    VF8(sink, this->tweenVelocityZ);
     // Final value is returned from the sink's vtable slot 0x08 call.
-    return ((long long (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(sink))->DoWrite_1)(sink, this->unkD0);
+    return ((long long (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(sink))->DoWrite_1)(sink, this->tweenYawRate);
 }
 
 // sub_141232e90  name: MovementTweenerArbiter::~MovementTweenerArbiter  // src: GUESS (confidence: high) (resets vtables, releases held controller and tweeners, optional free of 0x188-byte object)

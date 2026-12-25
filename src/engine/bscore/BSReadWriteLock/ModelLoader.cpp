@@ -767,13 +767,13 @@ long long ModelLoader::Construct_1401952c0() {
     manager->unkB8 = 0;
 
     if (pIOManager != 0) {
-        pIOManager->unkF8 = (void*)&EmptyFunction_99400;
-        pIOManager->unk100 = (void*)BSRenderGraph_ProcessPendingTasks;
-        pIOManager->unk108 = (void*)sub_140199550;
-        *(void**)&pIOManager->unk110 = (void*)sub_140199580;
-        pIOManager->unkF0 = (void*)sub_1401995b0;
-        pIOManager->unk118 = (void*)sub_140199640;
-        pIOManager->unk120 = (void*)sub_140199690;
+        pIOManager->taskProcessedCallback = (void*)&EmptyFunction_99400;
+        pIOManager->updateQueueCallback = (void*)BSRenderGraph_ProcessPendingTasks;
+        pIOManager->loadProgressCallback = (void*)sub_140199550;
+        *(void**)&pIOManager->loadQueuedStartCallback = (void*)sub_140199580;
+        pIOManager->pendingCountCallback = (void*)sub_1401995b0;
+        pIOManager->pauseCallback = (void*)sub_140199640;
+        pIOManager->resumeCallback = (void*)sub_140199690;
     }
 
     *tlsTagPtr = savedTag;
@@ -1253,7 +1253,7 @@ bool ModelLoader::UpdateReferencesToQueue() {
     long long* heldObj = 0;  // src: GUESS (medium) -- smart-pointer value currently held
     long long startTime;  // src: GUESS (medium) -- timestamp taken before the slice
     float budget;  // src: GUESS (high) -- time budget compared against elapsed ticks
-    if (pIOManager->unkE8 == 6) {
+    if (pIOManager->loadQueuedPriority == 6) {
         startTime = BSPrecisionTimer_GetTimer();
         budget = BSPrecisionTimer_fFrequencyMS * 5.0f;
     } else {
@@ -1752,14 +1752,14 @@ IOManager* ModelLoader::ResetThreadState() {
     ((void (*)(void* lockState /* src: GUESS (low) */))BSThread_Close)(self->unkB0);
     IOManager* global = pIOManager;  // src: GUESS (medium)
     if (global) {
-        global->unkF8 = nullptr;
-        pIOManager->unk100 = nullptr;
-        pIOManager->unk108 = nullptr;
+        global->taskProcessedCallback = nullptr;
+        pIOManager->updateQueueCallback = nullptr;
+        pIOManager->loadProgressCallback = nullptr;
         ((Struct_140196be0_DAT_14331f570*)pIOManager)->unk110 = nullptr;
-        pIOManager->unkF0 = nullptr;
-        pIOManager->unk118 = nullptr;
+        pIOManager->pendingCountCallback = nullptr;
+        pIOManager->pauseCallback = nullptr;
         global = pIOManager;
-        pIOManager->unk120 = nullptr;
+        pIOManager->resumeCallback = nullptr;
     }
     return global;  // src: GUESS (low)
 }

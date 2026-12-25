@@ -460,7 +460,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyReturnToCom
                 float dy1 = centroidY - searchCtx[5];
                 float dz1 = centroidZ - searchCtx[6];
                 if (maxDist >= c_fltmax || (dx1 * dx1 + dy1 * dy1 + dz1 * dz1) <= (maxDist * maxDist)) {
-                    CombatNavmeshSearchFilter* closedSet = (CombatNavmeshSearchFilter*)*(char**)&this->unk1D8;  // src: GUESS (medium)
+                    CombatNavmeshSearchFilter* closedSet = (CombatNavmeshSearchFilter*)*(char**)&this->blockedEdges;  // src: GUESS (medium)
                     if (closedSet) {
                         uint32_t foundIdx = 0xFFFFFFFF;  // src: GUESS (medium)
                         uint32_t setCount = closedSet->count;  // src: GUESS (medium)
@@ -572,7 +572,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyReturnToCom
                                         *prev = (uint64_t)node->unk58;
                                     NavSearchNodePage* next = (NavSearchNodePage*)node->unk58;  // src: GUESS (low)
                                     if (next)
-                                        next->unk50 = (uint64_t)node->unk50;
+                                        next->prevLink = (uint64_t)node->unk50;
                                     node->unk50 = 0;
                                     node->unk58 = 0;
                                     node->unk00 = totalCost;
@@ -707,7 +707,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicySearchWande
                 float dy1 = cy - goalData[5];  // src: GUESS (low)
                 float dz1 = cz - goalData[6];  // src: GUESS (low)
                 if (goalRadius >= c_fltmax || (dx1 * dx1 + dy1 * dy1 + dz1 * dz1) <= (goalRadius * goalRadius)) {
-                    CombatNavmeshSearchFilter* v22 = (CombatNavmeshSearchFilter*)*(char**)&this->unk1D8;
+                    CombatNavmeshSearchFilter* v22 = (CombatNavmeshSearchFilter*)*(char**)&this->blockedEdges;
                     if (v22) {
                         uint32_t v23 = 0xFFFFFFFF;
                         uint32_t v24 = v22->count;
@@ -819,7 +819,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicySearchWande
                                         *prev = (uint64_t)node->unk58;
                                     NavSearchNodePage* next = (NavSearchNodePage*)node->unk58;
                                     if (next)
-                                        next->unk50 = (uint64_t)node->unk50;
+                                        next->prevLink = (uint64_t)node->unk50;
                                     node->unk50 = 0;
                                     node->unk58 = 0;
                                     node->unk00 = totalCost;
@@ -954,7 +954,7 @@ char CombatNavmeshSearchT::ProcessNextSearch(NavmeshPathResult* arg2 /* src: GUE
     Struct_1404e8bd0_dequeued* dequeued = 0;  // src: GUESS (medium)
     self->isRunningInTasklet_158 = tagged;
     unsigned slot = 0;  // src: GUESS (low)
-    long long* slotPtr = (long long*)&self->unk78;  // src: GUESS (low)
+    long long* slotPtr = (long long*)&self->openNodeBuckets;  // src: GUESS (low)
     while (!*slotPtr) {
         ++slot;
         ++slotPtr;
@@ -1057,7 +1057,7 @@ float* CombatNavmeshSearchT::UpdateOrAddNode(long long key, CombatNavSearchSourc
         float srcC = src->posZ;  // src: GUESS (low) (float field of src)
         node = (Struct_1404e9880_node*)((NavSearchNodePage * (*)(void* pool)) PagePool_Allocate)(&self->nodeHeap);
         status = 0;
-        ((float*)&((NavSearchNodePage*)node)->unk00)[1] = 0.0f;
+        ((float*)&((NavSearchNodePage*)node)->costs)[1] = 0.0f;
         node->unk08 = srcKey;
         node->unk10 = srcFlags;
         ((NavSearchNodePage*)node)->posX = srcA;
@@ -1075,7 +1075,7 @@ float* CombatNavmeshSearchT::UpdateOrAddNode(long long key, CombatNavSearchSourc
         ((bool (*)(void* map, void* key, void* val, void* out))BSTScatterTable_InsertOrAssign_e8cf0)(((Struct_1404e9880_self*)self)->unk48, keyArr, &nodeRef, 0);
     }
     if (status == 0) {
-        ((float*)&((NavSearchNodePage*)node)->unk00)[1] = extra;
+        ((float*)&((NavSearchNodePage*)node)->costs)[1] = extra;
         CombatNavmeshSearchT_InsertNodeIntoBucket(&self->searchQueueMaxFitness, node);
     } else if (status != 1) {
         return 0;

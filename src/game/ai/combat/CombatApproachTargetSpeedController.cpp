@@ -141,7 +141,7 @@ CombatApproachTargetSpeedController* CombatApproachTargetSpeedController::Deleti
 // sub_1408edf60: updates actor movement speed and state flags from target distance and direction
 void CombatApproachTargetSpeedController::Update(int* moveData /* src: GUESS (low) */) {
     SKD_FN(1408edf60);
-    if (AITimer_fTimer - this->unk24 <= this->unk28)
+    if (AITimer_fTimer - this->updateTimerStart <= this->updateTimerDelay)
         return;
 
     unsigned int h = moveData[4];  // src: GUESS (medium)
@@ -158,11 +158,11 @@ void CombatApproachTargetSpeedController::Update(int* moveData /* src: GUESS (lo
         IMovementControllerRegisterInterface* unkObj = (IMovementControllerRegisterInterface*)unkWrapper->unk00;  // src: GUESS (low)
         char* subObj = (char*)unkObj->GetInterface_3(IMovementQueryPathFollowing_TypeString);  // src: GUESS (low)
         if (subObj && moveData[5] != 1) {
-            ((void (*)(char*, char*))(*(const IMovementQueryPathFollowing_vtbl**)subObj)->GetDistanceToCurrentGoal)(subObj, (char*)&this->unk1C);
+            ((void (*)(char*, char*))(*(const IMovementQueryPathFollowing_vtbl**)subObj)->GetDistanceToCurrentGoal)(subObj, (char*)&this->distanceToGoal);
         }
 
         float distSq = CombatUtilities_CalculateDistanceSquared_6a730(actor, target);  // src: GUESS (medium)
-        float minDist = this->unk1C;  // src: GUESS (medium)
+        float minDist = this->distanceToGoal;  // src: GUESS (medium)
         float minDistSq = minDist * minDist;  // src: GUESS (medium)
         float effDistSq = minDistSq > distSq ? minDistSq : distSq;  // src: GUESS (medium)
 
@@ -170,9 +170,9 @@ void CombatApproachTargetSpeedController::Update(int* moveData /* src: GUESS (lo
         bool isSlowing = false;  // src: GUESS (medium)
         float speed = 0.0f;  // src: GUESS (medium)
 
-        float maxDist = this->unk18;  // src: GUESS (medium)
+        float maxDist = this->fullSpeedDistance;  // src: GUESS (medium)
         if (effDistSq > maxDist * maxDist || CombatUtilities_IsStaggeredOrRecoiling(target)) {
-            speed = CombatPath_CalculateSpeed_d9b80(actor, this->unk20);
+            speed = CombatPath_CalculateSpeed_d9b80(actor, this->maxSpeedType);
             isRunning = true;
         } else {
             Vec3 vel = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
@@ -208,10 +208,10 @@ void CombatApproachTargetSpeedController::Update(int* moveData /* src: GUESS (lo
                 projVel = 0.0f;
 
             float baseSpeed = CombatPath_CalculateSpeed_d9b80(actor, moveData[7]);  // src: GUESS (medium)
-            float maxSpeed = CombatPath_CalculateSpeed_d9b80(actor, this->unk20);  // src: GUESS (medium)
+            float maxSpeed = CombatPath_CalculateSpeed_d9b80(actor, this->maxSpeedType);  // src: GUESS (medium)
             speed = baseSpeed + projVel;
 
-            float threshold = fCombatApproachTargetSlowdownDistance + this->unk14;  // src: GUESS (medium)
+            float threshold = fCombatApproachTargetSlowdownDistance + this->slowdownRange;  // src: GUESS (medium)
             float thresholdSq = threshold * threshold;  // src: GUESS (medium)
             if (distSq < thresholdSq) {
                 float angle = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(CombatUtilities_CalculateVelocityAngle((float*)actor, targetPos)), kMask_AllA));  // src: GUESS (medium)
@@ -223,7 +223,7 @@ void CombatApproachTargetSpeedController::Update(int* moveData /* src: GUESS (lo
                 if (speed >= maxSpeed)
                     speed = maxSpeed;
 
-                float innerDist = this->unk14;  // src: GUESS (medium)
+                float innerDist = this->slowdownRange;  // src: GUESS (medium)
                 speed = InterpolateTwoSegmentClamped(
                     distSq,
                     0.0f,
@@ -244,7 +244,7 @@ void CombatApproachTargetSpeedController::Update(int* moveData /* src: GUESS (lo
         CombatPath_SetNormalizedSpeed(moveData, normSpeed);
 
         bool flag = false;  // src: GUESS (medium)
-        if (isRunning && this->unk20 == 4 && bCombatPathSprinting_Combat != 0) {
+        if (isRunning && this->maxSpeedType == 4 && bCombatPathSprinting_Combat != 0) {
             float d = CombatUtilities_CalculateAttackRange((char*)actor, (char*)target);  // src: GUESS (medium)
             float offset = CombatNavmeshSearchT_IsTargetBehindDirection((float*)target, (float*)&actor->data.location) ? fCombatApproachTargetSprintStopMovingRange : fCombatApproachTargetSprintStopRange;  // src: GUESS (medium)
             float total = d + offset;  // src: GUESS (medium)
@@ -255,23 +255,23 @@ void CombatApproachTargetSpeedController::Update(int* moveData /* src: GUESS (lo
         MovementControllerNPC* unkObj2 = (MovementControllerNPC*)unkWrapper2->unk00;  // src: GUESS (low)
         unkObj2->SetSprinting(flag);
 
-        unsigned char curBit = *(unsigned char*)&this->unk2C & 1;  // src: GUESS (medium)
+        unsigned char curBit = *(unsigned char*)&this->isSlowingDown & 1;  // src: GUESS (medium)
         if ((unsigned char)isSlowing != curBit) {
             float mult;  // src: GUESS (medium)
             if (isSlowing) {
-                this->unk2C |= 1u;
+                this->isSlowingDown |= 1u;
                 mult = fCombatApproachTargetSlowdownDecelerationMult;
             } else {
-                this->unk2C &= ~1u;
+                this->isSlowingDown &= ~1u;
                 mult = fCombatPathingDecelerationMult;
             }
             CombatPath_SetAccelerationDecelerationMult(moveData, kFloat_Neg1, mult);
         }
     }
 
-    float nextDelay = (*(unsigned char*)&this->unk2C & 1) ? fCombatApproachTargetSlowdownUpdateTime : fCombatApproachTargetUpdateTime;  // src: GUESS (medium)
-    this->unk24 = AITimer_fTimer;
-    this->unk28 = nextDelay;
+    float nextDelay = (*(unsigned char*)&this->isSlowingDown & 1) ? fCombatApproachTargetSlowdownUpdateTime : fCombatApproachTargetUpdateTime;  // src: GUESS (medium)
+    this->updateTimerStart = AITimer_fTimer;
+    this->updateTimerDelay = nextDelay;
 }
 
 // sub_1408ee3f0  name: CombatApproachTargetSpeedController::SaveGame  // src: LE_MAP (?SaveGame@CombatApproachTargetSpeedController@@UBEXPAVBGSSaveGameBuffer@@@Z, matched by vtable slot 0x3 of CombatApproachTargetSpeedController)
@@ -289,12 +289,12 @@ void CombatApproachTargetSpeedController::SaveGame(BGSSaveGameBuffer* stream /* 
         g.p = (char*)object;
         stream->WriteTag3((unsigned long long)object);
     }
-    stream->SaveDataEndian(&this->unk14, 4u);
-    stream->SaveDataEndian(&this->unk18, 4u);
-    stream->SaveDataEndian(&this->unk1C, 4u);
-    stream->SaveDataEndian(&this->unk2C, 4u);
-    stream->SaveDataEndian(&this->unk20, 4u);
-    AITimer_SaveGame(&this->unk24, stream);
+    stream->SaveDataEndian(&this->slowdownRange, 4u);
+    stream->SaveDataEndian(&this->fullSpeedDistance, 4u);
+    stream->SaveDataEndian(&this->distanceToGoal, 4u);
+    stream->SaveDataEndian(&this->isSlowingDown, 4u);
+    stream->SaveDataEndian(&this->maxSpeedType, 4u);
+    AITimer_SaveGame(&this->updateTimerStart, stream);
 }
 
 // sub_1408ee510  name: CombatApproachTargetSpeedController::LoadGame  // src: LE_MAP (?LoadGame@CombatApproachTargetSpeedController@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of CombatApproachTargetSpeedController)
@@ -318,12 +318,12 @@ void CombatApproachTargetSpeedController::LoadGame(BGSLoadGameBuffer* stream /* 
         value = BSUntypedPointerHandle_16_10_hNull;
     }
     this->refHandle = value;
-    stream->LoadDataEndian(&this->unk14, 4u);
-    stream->LoadDataEndian(&this->unk18, 4u);
-    stream->LoadDataEndian(&this->unk1C, 4u);
-    stream->LoadDataEndian(&this->unk2C, 4u);
-    stream->LoadDataEndian(&this->unk20, 4u);
-    AITimer_LoadGame(&this->unk24, stream);
+    stream->LoadDataEndian(&this->slowdownRange, 4u);
+    stream->LoadDataEndian(&this->fullSpeedDistance, 4u);
+    stream->LoadDataEndian(&this->distanceToGoal, 4u);
+    stream->LoadDataEndian(&this->isSlowingDown, 4u);
+    stream->LoadDataEndian(&this->maxSpeedType, 4u);
+    AITimer_LoadGame(&this->updateTimerStart, stream);
 }
 
 // sub_1408f07b0  name: CombatApproachTargetSpeedController::GetObjectType  // src: LE_MAP (?GetObjectType@CombatApproachTargetSpeedController@@UBEIXZ, matched by vtable slot 0x2 of CombatApproachTargetSpeedController)

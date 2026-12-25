@@ -1405,12 +1405,12 @@ uint32_t NiObject::sub_14105c060(__int64 userData /* src: GUESS (low) */) {
             if (rigidBody) {
                 TagScope_14105c060 scope(0x33);
                 // clear each referenced object via vfunc +0x150
-                for (uint32_t i = 0; i < rigidBody->unk28.size; ++i) {
-                    RefObj* obj = ((RefObj**)rigidBody->unk28.data)[i];  // src: GUESS (medium)
+                for (uint32_t i = 0; i < rigidBody->constraints.size; ++i) {
+                    RefObj* obj = ((RefObj**)rigidBody->constraints.data)[i];  // src: GUESS (medium)
                     (*(void (**)(RefObj*))((Struct_14105c060_vtbl*)obj->vtbl)->unk150)(obj);
                 }
                 // unk28 array: release each entry, then free the storage
-                Struct_14105c060_arrayData* arrayData = (Struct_14105c060_arrayData*)&rigidBody->unk28;  // src: GUESS (medium)
+                Struct_14105c060_arrayData* arrayData = (Struct_14105c060_arrayData*)&rigidBody->constraints;  // src: GUESS (medium)
                 RefObj** arr = (RefObj**)*(void**)arrayData;
                 if (arr) {
                     uint32_t count = arrayData->unk10;  // src: GUESS (medium)

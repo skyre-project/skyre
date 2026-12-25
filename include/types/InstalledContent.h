@@ -33,11 +33,11 @@ struct InstalledContent : public BSTSingletonSDM, public BSTEventSink {
 
     unsigned char _pad_8[0x8];
     uint64_t unk10;                           // 10  std::uint64_t
-    uint8_t unk18;                            // 18  std::uint8_t
+    uint8_t isInitialized;                    // 18  std::uint8_t  // src: GUESS (confidence: high) (set at the end of Init, cleared by Reset, gates ProcessEvent)
     unsigned char _pad_19[0x7];
-    Struct_14060b5e0* unk20;                  // 20  (retail code: Struct_14060b5e0)
-    clib::BSTArray<void> unk28;               // 28  BSTArray<void>
-    clib::BSTArray<void> unk40;               // 40  BSTArray<void>
+    Struct_14060b5e0* dataFolderContent;      // 20  (retail code: Struct_14060b5e0)  // src: GUESS (confidence: medium) (owned object that scans the data folder for archives and plugins)
+    clib::BSTArray<void> pluginEntries;       // 28  BSTArray<void>  // src: GUESS (confidence: medium) (records added for plugin files not on the registered name list)
+    clib::BSTArray<void> registeredPluginEntries; // 40  BSTArray<void>  // src: GUESS (confidence: medium) (records added for plugin files found on the registered name list)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD InstalledContent* ScriptEventSource();   // sub_140607ce0
@@ -62,7 +62,7 @@ struct InstalledContent : public BSTSingletonSDM, public BSTEventSink {
 
 static_assert(sizeof(InstalledContent) == 0x58, "InstalledContent layout");
 static_assert(offsetof(InstalledContent, unk10) == 0x10, "InstalledContent layout");
-static_assert(offsetof(InstalledContent, unk18) == 0x18, "InstalledContent layout");
-static_assert(offsetof(InstalledContent, unk20) == 0x20, "InstalledContent layout");
-static_assert(offsetof(InstalledContent, unk28) == 0x28, "InstalledContent layout");
-static_assert(offsetof(InstalledContent, unk40) == 0x40, "InstalledContent layout");
+static_assert(offsetof(InstalledContent, isInitialized) == 0x18, "InstalledContent layout");
+static_assert(offsetof(InstalledContent, dataFolderContent) == 0x20, "InstalledContent layout");
+static_assert(offsetof(InstalledContent, pluginEntries) == 0x28, "InstalledContent layout");
+static_assert(offsetof(InstalledContent, registeredPluginEntries) == 0x40, "InstalledContent layout");

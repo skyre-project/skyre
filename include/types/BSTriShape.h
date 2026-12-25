@@ -157,7 +157,7 @@ static_assert(offsetof(BSTriShape, flags) == 0xF4, "BSTriShape layout");
 static_assert(offsetof(BSTriShape, userData) == 0xF8, "BSTriShape layout");
 static_assert(offsetof(BSTriShape, fadeAmount) == 0x100, "BSTriShape layout");
 static_assert(offsetof(BSTriShape, lastUpdatedFrameCounter) == 0x104, "BSTriShape layout");
-static_assert(offsetof(BSTriShape, unk108) == 0x108, "BSTriShape layout");
+static_assert(offsetof(BSTriShape, lodMode) == 0x108, "BSTriShape layout");
 static_assert(offsetof(BSTriShape, flags02) == 0x109, "BSTriShape layout");
 static_assert(offsetof(BSTriShape, unk10A) == 0x10A, "BSTriShape layout");
 static_assert(offsetof(BSTriShape, pad10C) == 0x10C, "BSTriShape layout");

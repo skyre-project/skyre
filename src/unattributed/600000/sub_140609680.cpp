@@ -12,9 +12,9 @@ extern "C" long long sub_140609680(InstalledContent* self /* src: GUESS (high) *
     long long status;  // src: GUESS (low)
     InstalledContent_Reset(self);  // resets self (InstalledContent::Reset)
     BSPlatform_InitContentCatalog_Thunk(g_Main_Init_ptr);
-    InstalledContent_ScanDataFolder(self->unk20);
-    status = sub_140a68250(g_Main_Init_ptr, &self->unk28, &self->unk40);  // src: GUESS (low)
+    InstalledContent_ScanDataFolder(self->dataFolderContent);
+    status = sub_140a68250(g_Main_Init_ptr, &self->pluginEntries, &self->registeredPluginEntries);  // src: GUESS (low)
     // flag at +0x18 is set last, after the init calls have run
-    self->unk18 = 1;
+    self->isInitialized = 1;
     return status;  // src: GUESS (low)
 }

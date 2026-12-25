@@ -690,7 +690,7 @@ void UI3DSceneManager::DrawUIElements(int a2, NiCamera* a3, bool a4) {
 
     bool wantSecond = a4;  // src: GUESS (low)
     bool isMode4 = ((int)this->currentlightScheme == 4 && wantSecond);  // src: GUESS (medium)
-    this->unk10->unk178[0] = isMode4;
+    this->unk10->useShadowMask[0] = isMode4;
 
     float savedD34 = BSShaderManager_fLightLODStartFadeSquared;  // src: GUESS (medium)
     float savedD38 = BSShaderManager_fLightLODEndSquared;  // src: GUESS (medium)

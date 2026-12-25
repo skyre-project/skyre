@@ -54,7 +54,7 @@ struct MovementPathManagerAgentAvoidBox : public MovementPathManagerAgent {
     unsigned char _pad_24[0x4];
     MovementControllerNPC* registerInterface;     // 28  (run time: MovementControllerNPC)  // src: FO4_PDB (confidence: medium) MovementPathManagerAgentAvoidBox::pRegisterInterface (old: movementControllerNPC)
     int32_t state;                            // 30  std::int32_t  // src: FO4_PDB +0x30 (old: unk30)
-    float unk34;                              // 34
+    float normalizedDeceleration;             // 34  // src: GUESS (confidence: medium) (turned into a speed rate that is used to compute stopping time and distance)
     float unk38;                              // 38
     float unk3C;                              // 3C
     float unk40;                              // 40
@@ -66,13 +66,13 @@ struct MovementPathManagerAgentAvoidBox : public MovementPathManagerAgent {
     unsigned char _pad_74[0x4];
     uint32_t unk78;                           // 78  std::uint32_t
     unsigned char _pad_7C[0x4];
-    void* unk80;                              // 80
-    uint32_t unk88;                           // 88  std::uint32_t
+    void* queryResultDoor;                    // 80  // src: GUESS (confidence: medium) (taken from the avoid box query result, checked for closed and sent to activate the door)
+    uint32_t queryResultState;                // 88  std::uint32_t  // src: GUESS (confidence: medium) (1 means a result waits, set to -1 while Update copies it, then 0)
     unsigned char _pad_8C[0x4];
     clib::BSReadWriteLock lock;               // 90  BSReadWriteLock  // src: GUESS (confidence: high) +0x90 (old: unk90)
     void* lastDoor;                           // 98  // src: FO4_PDB +0x98 (old: unk98)
     PathingLockData* pathingLockData;         // A0  (run time: PathingLockData)  // src: GUESS (confidence: medium) +0xA0 (old: unkA0)
-    uint8_t unkA8;                            // A8  std::uint8_t
+    uint8_t canActivateDoors;                 // A8  std::uint8_t  // src: GUESS (confidence: medium) (a closed blocking door is only activated when this saved flag is set)
     unsigned char _pad_A9[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -97,7 +97,7 @@ static_assert(offsetof(MovementPathManagerAgentAvoidBox, __vftable_IMovementPath
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk20) == 0x20, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, registerInterface) == 0x28, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, state) == 0x30, "MovementPathManagerAgentAvoidBox layout");
-static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk34) == 0x34, "MovementPathManagerAgentAvoidBox layout");
+static_assert(offsetof(MovementPathManagerAgentAvoidBox, normalizedDeceleration) == 0x34, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk38) == 0x38, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk3C) == 0x3C, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk40) == 0x40, "MovementPathManagerAgentAvoidBox layout");
@@ -106,9 +106,9 @@ static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk68) == 0x68, "Moveme
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk6C) == 0x6C, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk70) == 0x70, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk78) == 0x78, "MovementPathManagerAgentAvoidBox layout");
-static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk80) == 0x80, "MovementPathManagerAgentAvoidBox layout");
-static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk88) == 0x88, "MovementPathManagerAgentAvoidBox layout");
+static_assert(offsetof(MovementPathManagerAgentAvoidBox, queryResultDoor) == 0x80, "MovementPathManagerAgentAvoidBox layout");
+static_assert(offsetof(MovementPathManagerAgentAvoidBox, queryResultState) == 0x88, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, lock) == 0x90, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, lastDoor) == 0x98, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, pathingLockData) == 0xA0, "MovementPathManagerAgentAvoidBox layout");
-static_assert(offsetof(MovementPathManagerAgentAvoidBox, unkA8) == 0xA8, "MovementPathManagerAgentAvoidBox layout");
+static_assert(offsetof(MovementPathManagerAgentAvoidBox, canActivateDoors) == 0xA8, "MovementPathManagerAgentAvoidBox layout");

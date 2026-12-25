@@ -85,5 +85,5 @@ static_assert(offsetof(BSImagespaceShaderISBasicCopy, psConstantNames) == 0x150,
 static_assert(offsetof(BSImagespaceShaderISBasicCopy, samplerNames) == 0x168, "BSImagespaceShaderISBasicCopy layout");
 static_assert(offsetof(BSImagespaceShaderISBasicCopy, uavNames) == 0x180, "BSImagespaceShaderISBasicCopy layout");
 static_assert(offsetof(BSImagespaceShaderISBasicCopy, computeShader) == 0x198, "BSImagespaceShaderISBasicCopy layout");
-static_assert(offsetof(BSImagespaceShaderISBasicCopy, unk1A0) == 0x1A0, "BSImagespaceShaderISBasicCopy layout");
+static_assert(offsetof(BSImagespaceShaderISBasicCopy, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISBasicCopy layout");
 static_assert(offsetof(BSImagespaceShaderISBasicCopy, isComputeShader) == 0x1A1, "BSImagespaceShaderISBasicCopy layout");

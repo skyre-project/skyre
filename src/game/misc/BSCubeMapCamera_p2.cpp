@@ -124,7 +124,7 @@ void BSCubeMapCamera::ClickCubeMap(int faceMask /* src: GUESS (medium) */, bool 
                 BSShaderAccumulator* accum = this->accumulator;  // src: GUESS (low)
                 accum->StartAccumulating(this);
                 *(char*)&this->accumulator->unkB8 = 1;
-                this->accumulator->unk178[0] = 0;
+                this->accumulator->useShadowMask[0] = 0;
                 *(uint64_t*)&this->accumulator->activeShadowSceneNode = g_pMainShadowSceneNode;
 
                 BSShaderAccumulator* accum2 = this->accumulator;  // src: GUESS (low)

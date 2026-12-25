@@ -16,15 +16,15 @@ struct CombatThreadContext {
     void* unk10;                              // 10
     void* unk18;                              // 18
     CombatThreadContext* parentContext;       // 20  // src: GUESS (confidence: medium) +0x20 (old: unk20)
-    uint32_t unk28;                           // 28  std::uint32_t
-    uint32_t unk2C;                           // 2C  std::uint32_t
+    uint32_t actorHandle;                     // 28  std::uint32_t  // src: GUESS (confidence: medium) (handle resolved to the acting combatant when actor pointers are not used)
+    uint32_t targetHandle;                    // 2C  std::uint32_t  // src: GUESS (confidence: medium) (handle resolved to the target, the one attacked or fled from)
     unsigned char _pad_30[0x8];
     void* unk38;                              // 38
     unsigned char _pad_40[0x88];
-    uint32_t unkC8;                           // C8  std::uint32_t
+    uint32_t useActorPointers;                // C8  std::uint32_t  // src: GUESS (confidence: medium) (if set readers take the two actor pointers, otherwise they resolve the two handles)
     unsigned char _pad_CC[0x4];
-    void* unkD0;                              // D0
-    void* unkD8;                              // D8
+    void* actor;                              // D0  // src: GUESS (confidence: medium) (direct pointer to the acting combatant, read instead of its handle)
+    void* target;                             // D8  // src: GUESS (confidence: medium) (direct pointer to the target, read instead of the target handle)
     unsigned char _pad_E0[0x78];
     CombatThreadContext* nextContext;         // 158  // src: GUESS (confidence: medium) +0x158 (old: unk158)
 };
@@ -35,10 +35,10 @@ static_assert(offsetof(CombatThreadContext, unk08) == 0x08, "CombatThreadContext
 static_assert(offsetof(CombatThreadContext, unk10) == 0x10, "CombatThreadContext layout");
 static_assert(offsetof(CombatThreadContext, unk18) == 0x18, "CombatThreadContext layout");
 static_assert(offsetof(CombatThreadContext, parentContext) == 0x20, "CombatThreadContext layout");
-static_assert(offsetof(CombatThreadContext, unk28) == 0x28, "CombatThreadContext layout");
-static_assert(offsetof(CombatThreadContext, unk2C) == 0x2C, "CombatThreadContext layout");
+static_assert(offsetof(CombatThreadContext, actorHandle) == 0x28, "CombatThreadContext layout");
+static_assert(offsetof(CombatThreadContext, targetHandle) == 0x2C, "CombatThreadContext layout");
 static_assert(offsetof(CombatThreadContext, unk38) == 0x38, "CombatThreadContext layout");
-static_assert(offsetof(CombatThreadContext, unkC8) == 0xC8, "CombatThreadContext layout");
-static_assert(offsetof(CombatThreadContext, unkD0) == 0xD0, "CombatThreadContext layout");
-static_assert(offsetof(CombatThreadContext, unkD8) == 0xD8, "CombatThreadContext layout");
+static_assert(offsetof(CombatThreadContext, useActorPointers) == 0xC8, "CombatThreadContext layout");
+static_assert(offsetof(CombatThreadContext, actor) == 0xD0, "CombatThreadContext layout");
+static_assert(offsetof(CombatThreadContext, target) == 0xD8, "CombatThreadContext layout");
 static_assert(offsetof(CombatThreadContext, nextContext) == 0x158, "CombatThreadContext layout");

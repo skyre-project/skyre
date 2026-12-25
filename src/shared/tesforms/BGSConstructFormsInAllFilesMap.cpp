@@ -582,23 +582,23 @@ void BGSConstructFormsInAllFilesMap::InitConstructedForm(bool keepLockFlag /* sr
                 processList->RemoveReference(handle, levelIdx);
                 threadId = GetCurrentThreadId();
                 _mm_lfence();
-                if (lockedObj->unk90.owningThread == threadId) {
-                    _InterlockedIncrement((volatile long*)&lockedObj->unk90.lockCount);
+                if (lockedObj->referenceLock.owningThread == threadId) {
+                    _InterlockedIncrement((volatile long*)&lockedObj->referenceLock.lockCount);
                 } else {
-                    if (_InterlockedCompareExchange((volatile long*)&lockedObj->unk90.lockCount, 1, 0))
+                    if (_InterlockedCompareExchange((volatile long*)&lockedObj->referenceLock.lockCount, 1, 0))
                         goto label19;
-                    lockedObj->unk90.owningThread = threadId;
+                    lockedObj->referenceLock.owningThread = threadId;
                     _mm_sfence();
                 }
                 ((void (*)(char*, int, int))(*(Actor_vtbl**)lockedObj)->Set3D)((char*)lockedObj, 0, 0);
                 _mm_lfence();
-                if (lockedObj->unk90.owningThread == GetCurrentThreadId()) {
-                    if ((long)lockedObj->unk90.lockCount == 1) {
-                        lockedObj->unk90.owningThread = 0;
+                if (lockedObj->referenceLock.owningThread == GetCurrentThreadId()) {
+                    if ((long)lockedObj->referenceLock.lockCount == 1) {
+                        lockedObj->referenceLock.owningThread = 0;
                         _mm_mfence();
-                        _InterlockedCompareExchange((volatile long*)&lockedObj->unk90.lockCount, 0, 1);
+                        _InterlockedCompareExchange((volatile long*)&lockedObj->referenceLock.lockCount, 0, 1);
                     } else {
-                        _InterlockedDecrement((volatile long*)&lockedObj->unk90.lockCount);
+                        _InterlockedDecrement((volatile long*)&lockedObj->referenceLock.lockCount);
                     }
                 }
             label19:

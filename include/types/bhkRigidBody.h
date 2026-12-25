@@ -139,7 +139,7 @@ struct bhkRigidBody : public bhkEntity {
 
     // flat union member was: const bhkRigidBody_vtbl* vtbl;                // classhdr: vtable access
 
-    clib::BSTArray<void*> unk28;              // 28  BSTArray<void*>
+    clib::BSTArray<void*> constraints;        // 28  BSTArray<void*>  // src: GUESS (confidence: medium) (AddLinkedObject appends constraint objects; saved as link ids)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkRigidBody* Construct_1402f7c40(void* info /* src: GUESS (low) */); // sub_1402f7c40
@@ -177,4 +177,4 @@ static_assert(offsetof(bhkRigidBody, unk0C) == 0x0C, "bhkRigidBody layout");
 static_assert(offsetof(bhkRigidBody, referencedObject) == 0x10, "bhkRigidBody layout");
 static_assert(offsetof(bhkRigidBody, serializable) == 0x18, "bhkRigidBody layout");
 static_assert(offsetof(bhkRigidBody, world) == 0x20, "bhkRigidBody layout");
-static_assert(offsetof(bhkRigidBody, unk28) == 0x28, "bhkRigidBody layout");
+static_assert(offsetof(bhkRigidBody, constraints) == 0x28, "bhkRigidBody layout");

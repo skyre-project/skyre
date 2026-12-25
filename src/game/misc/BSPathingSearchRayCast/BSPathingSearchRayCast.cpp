@@ -165,18 +165,18 @@ BSPathingSearchRayCast* BSPathingSearchRayCast::Construct() {
     (*(void**)this) = BSPathingSearchRayCast_vftable;
     {
         SubInit g1((char*)&this->startLocation[0]);   // src: GUESS (low)
-        SubInit g2((char*)&this->unk38);  // src: GUESS (low)
+        SubInit g2((char*)&this->endLocation);  // src: GUESS (low)
     }
     this->request = 0;
     *(unsigned long long*)&this->boundsMinX = 0;  // 8-byte store covers unk74 and padding; src: GUESS (confidence: medium) (read off the code: member BSPathingSearchRayCast)
     *(unsigned long long*)&this->boundsMinZ = 0;
     *(unsigned long long*)&this->boundsMaxY = 0;
-    this->unk90 = 0;
-    this->unk98 = 0;
-    this->unkA0 = 0;
-    this->unkA8 = 0;
-    this->unkB0 = 0;
-    this->unkB8 = 0;
+    this->aabbCacheBuffer = 0;
+    this->aabbCacheSize = 0;
+    this->physicsWorld = 0;
+    this->pickData = 0;
+    this->hitCollector = 0;
+    this->rayCastCount = 0;
     this->maxStep = 0x43800000u;  // float 256.0f default
     this->maxJump = 0x42000000u;  // float 32.0f default
     return this;
@@ -189,7 +189,7 @@ long long BSPathingSearchRayCast::Destruct() {
   Struct_14123fdd0_p* p = (Struct_14123fdd0_p*)this->request;
   if (p && _InterlockedExchangeAdd((volatile long*)&p->unk08, -1) == 1)
     ((PolymorphicObject*)p)->DeletingDtor(1);
-  BSPathingLocation_dtor_b6ab0(&this->unk38);
+  BSPathingLocation_dtor_b6ab0(&this->endLocation);
   return BSPathingLocation_dtor_b6ab0(&this->startLocation[0]);
 }
 
@@ -270,7 +270,7 @@ unsigned BSPathingSearchRayCast::BuildPath(Struct_14123fe30* castRequest /* src:
     CastRequest& request = *(CastRequest*)castRequest;
     CastResult& result = *(CastResult*)castResult;
     Place& start = *(Place*)&this->startLocation;
-    Place& end = *(Place*)&this->unk38;
+    Place& end = *(Place*)&this->endLocation;
     this->type = request.mode;
     char* const old = (char*)this->request;
     if (request.pathingRequest != old) {
@@ -282,7 +282,7 @@ unsigned BSPathingSearchRayCast::BuildPath(Struct_14123fe30* castRequest /* src:
     const float kLeastRadius = 32.0f;
     const float actorRadius = ((BSPathingRequest*)this->request)->actorAttributes.radius;
     this->actorRadius = actorRadius > kLeastRadius ? actorRadius : kLeastRadius;
-    this->unkB8 = 0;
+    this->rayCastCount = 0;
 
     if (request.mode == kBetweenTwo) {
         BSPathingLocation_assign(&end, &request.end);
@@ -316,7 +316,7 @@ unsigned BSPathingSearchRayCast::BuildPath(Struct_14123fe30* castRequest /* src:
     BSPathingLocation_assign(&end, &request.end);
     ::sub_141240f30(this, &request.candidates);
     if (!this->Init()) return CastResult::kBlocked;
-    this->unkB8 = 0;
+    this->rayCastCount = 0;
     const auto isFree = [&](const float* from, const float* to) { return this->RayCastRecurse(from, to); };
     const auto finish = [&] {
         BSPathingSearchRayCast_ReleaseBuffers(this);
@@ -342,7 +342,7 @@ unsigned BSPathingSearchRayCast::BuildPath(Struct_14123fe30* castRequest /* src:
             return finish();
         }
         result.code = CastResult::kGoOn;
-        if ((int)this->unkB8 >= kStepsPerCall) return finish();
+        if ((int)this->rayCastCount >= kStepsPerCall) return finish();
     }
     {
         const Candidate& found = request.candidates[0];
@@ -504,7 +504,7 @@ BSPathingSearchRayCast* BSPathingSearchRayCast::DeletingDtor(char freeMemory /* 
     Struct_141241310_refHolder* refHolder = (Struct_141241310_refHolder*)this->request;  // src: GUESS (medium) ref-counted object at +0x68
     if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->unk08, -1) == 1)
         ((PolymorphicObject*)refHolder)->DeletingDtor(1);
-    BSPathingLocation_dtor_b6ab0(&this->unk38);
+    BSPathingLocation_dtor_b6ab0(&this->endLocation);
     BSPathingLocation_dtor_b6ab0(&this->startLocation[0]);
     if (freeMemory & 1)
         operator_delete_sized(this, 0xc8);

@@ -25,24 +25,24 @@ AStarSearch* AStarSearch::Construct_1404eb9c0() {
         // vtable pointer, then the this-referencing list head at +0x8/+0x10
         *(void**)this = AStarSearch_BSFastNavmeshTriLocation_void_Ptr_3_vftable;
         this->nodeHeap = 0;
-        *(char**)&this->unk10 = (char*)&this->nodeHeap;
-        this->unk18 = 0;
-        this->unk20 = 0;
-        this->unk28 = 0;
-        this->unk30 = 0;
-        this->unk38 = 0;
+        *(char**)&this->nodePageTailLink = (char*)&this->nodeHeap;
+        this->currentNodePage = 0;
+        this->freeNodePages = 0;
+        this->nextNodeSlot = 0;
+        this->oldestNodeSlot = 0;
+        this->allocatedNodeCount = 0;
         *(unsigned long long*)&this->nodeMapCapacity = 0;
-        this->unk54 = 0;
+        this->nodeMapGood = 0;
         *(void**)&this->nodeMapSentinel = g_NavMeshSearchFitSphere_ctor_data;
         this->nodeMapEntries = 0;
         this->searchQueueMaxFitness = 0xBF800000u;
         // zero the 0xA0-byte search state block at +0x78
-        crt_memset(&this->unk78, 0, 0xA0u);  // src: GUESS (low)
+        crt_memset(&this->openNodeBuckets, 0, 0xA0u);  // src: GUESS (low)
         this->bestNodeSoFar = 0;
         this->lastSearchedNode = 0;
         this->startAStarNode = 0;
         this->connectedNodesCapacity = 0x80000000u;
-        BSTArrayBase_ctor(&this->unk150);  // src: GUESS (low)
+        BSTArrayBase_ctor(&this->connectedNodesCount);  // src: GUESS (low)
         ((Struct_1404eb9c0_this*)this)->unk158 = 0;
     } catch (...) {
         throw;

@@ -301,21 +301,21 @@ void BSGrassShader::SetupGeometry(BSRenderPass* renderState__p /* src: GUESS (lo
 
     D3D11MappedSubresource mapped;
 
-    Opaque_141522870_res1* res1 = (Opaque_141522870_res1*)cb1->unk38;
+    Opaque_141522870_res1* res1 = (Opaque_141522870_res1*)cb1->perGeometryBuffer;
     if (res1) {
         void* ctx = BSGraphics_pContext;
         ((void(__fastcall*)(void*, void*, unsigned int, unsigned int, unsigned int, D3D11MappedSubresource*))(*(const ID3D11DeviceContext_vtbl**)ctx)->Map)(  // class: GUESS (confidence: medium) (read, not recorded)
             ctx, res1, 0, 4, 0, &mapped);
-        cb1->unk40 = mapped.pData;
+        cb1->perGeometryData = mapped.pData;
     }
 
     BSPixelShaderState* cb2 = (BSPixelShaderState*)g_BSGraphics_SetPixelShader_pBSPixelShaderState;
-    Opaque_141522870_res2* res2 = (Opaque_141522870_res2*)cb2->unk30;
+    Opaque_141522870_res2* res2 = (Opaque_141522870_res2*)cb2->perGeometryBuffer;
     if (res2) {
         void* ctx = BSGraphics_pContext;
         ((void(__fastcall*)(void*, void*, unsigned int, unsigned int, unsigned int, D3D11MappedSubresource*))(*(const ID3D11DeviceContext_vtbl**)ctx)->Map)(  // class: GUESS (confidence: medium) (read, not recorded)
             ctx, res2, 0, 4, 0, &mapped);
-        cb2->unk38 = mapped.pData;
+        cb2->perGeometryData = mapped.pData;
     }
 
     float mat1[16];
@@ -436,7 +436,7 @@ void BSGrassShader::SetupGeometry(BSRenderPass* renderState__p /* src: GUESS (lo
     }
     g_BSGrassShader_SetupGeometry_float_13 = fShadowClampValue_Display;
 
-    Opaque_141522870_dst1* dst1 = (Opaque_141522870_dst1*)cb1->unk40;
+    Opaque_141522870_dst1* dst1 = (Opaque_141522870_dst1*)cb1->perGeometryData;
     if (dst1) {
         memcpy(dst1, g_BSGrassShader_SetupGeometry_data, 0x160);
     } else {
@@ -444,7 +444,7 @@ void BSGrassShader::SetupGeometry(BSRenderPass* renderState__p /* src: GUESS (lo
         _invalid_parameter_noinfo();
     }
 
-    Opaque_141522870_dst2* dst2 = (Opaque_141522870_dst2*)cb2->unk38;
+    Opaque_141522870_dst2* dst2 = (Opaque_141522870_dst2*)cb2->perGeometryData;
     if (dst2) {
         memcpy(dst2, g_BSGrassShader_SetupGeometry_data, 0x160);
     } else {
@@ -452,24 +452,24 @@ void BSGrassShader::SetupGeometry(BSRenderPass* renderState__p /* src: GUESS (lo
         _invalid_parameter_noinfo();
     }
 
-    Opaque_141522870_res1* unmap1 = (Opaque_141522870_res1*)cb1->unk38;
+    Opaque_141522870_res1* unmap1 = (Opaque_141522870_res1*)cb1->perGeometryBuffer;
     if (unmap1) {
         void* ctx = BSGraphics_pContext;
         ((void(__fastcall*)(void*, void*, unsigned int))(*(const ID3D11DeviceContext_vtbl**)ctx)->Unmap)(ctx, unmap1, 0);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     {
         void* ctx = BSGraphics_pContext;
-        ((void(__fastcall*)(void*, unsigned int, unsigned int, void*))(*(const ID3D11DeviceContext_vtbl**)ctx)->VSSetConstantBuffers)(ctx, 2, 1, &cb1->unk38);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((void(__fastcall*)(void*, unsigned int, unsigned int, void*))(*(const ID3D11DeviceContext_vtbl**)ctx)->VSSetConstantBuffers)(ctx, 2, 1, &cb1->perGeometryBuffer);  // class: GUESS (confidence: medium) (read, not recorded)
     }
 
-    Opaque_141522870_res2* unmap2 = (Opaque_141522870_res2*)cb2->unk30;
+    Opaque_141522870_res2* unmap2 = (Opaque_141522870_res2*)cb2->perGeometryBuffer;
     if (unmap2) {
         void* ctx = BSGraphics_pContext;
         ((void(__fastcall*)(void*, void*, unsigned int))(*(const ID3D11DeviceContext_vtbl**)ctx)->Unmap)(ctx, unmap2, 0);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     {
         void* ctx = BSGraphics_pContext;
-        ((void(__fastcall*)(void*, unsigned int, unsigned int, void*))(*(const ID3D11DeviceContext_vtbl**)ctx)->PSSetConstantBuffers)(ctx, 2, 1, &cb2->unk30);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((void(__fastcall*)(void*, unsigned int, unsigned int, void*))(*(const ID3D11DeviceContext_vtbl**)ctx)->PSSetConstantBuffers)(ctx, 2, 1, &cb2->perGeometryBuffer);  // class: GUESS (confidence: medium) (read, not recorded)
     }
 
     unsigned int count = stateData->instanceGroups.size;

@@ -336,7 +336,7 @@ bool NiNode::sub_1401ee0e0(char* map__p /* src: GUESS (medium) */, unsigned* cur
     if (!(char*)node->AsGeometry()) return false;
     unsigned key = *cursor;  // src: GUESS (medium) -- key read from cursor
     void** mapVtbl = *(void***)map;  // src: GUESS (high) -- map interface vtable
-    Struct_1401ee0e0_bucket* bucket = (Struct_1401ee0e0_bucket*)((unsigned long long**)map->unk10)[((unsigned int (*)(void*, unsigned int))((BSMapBase_vtbl*)mapVtbl)->KeyToHashIndex)(map, key)];  // src: GUESS (medium) -- bucket head; class: RECORDED (receiver seen in the original game)
+    Struct_1401ee0e0_bucket* bucket = (Struct_1401ee0e0_bucket*)((unsigned long long**)map->buckets)[((unsigned int (*)(void*, unsigned int))((BSMapBase_vtbl*)mapVtbl)->KeyToHashIndex)(map, key)];  // src: GUESS (medium) -- bucket head; class: RECORDED (receiver seen in the original game)
     if (!bucket) goto L13;
     while (!((bool (*)(void*, unsigned int, unsigned int))(*(BSMapBase_vtbl**)map)->IsKeysEqual)(map, key, bucket->unk08)) {  // class: GUESS (confidence: medium) (read, not recorded)
         bucket = bucket->unk00;
@@ -373,11 +373,11 @@ bool NiNode::sub_1401ee0e0(char* map__p /* src: GUESS (medium) */, unsigned* cur
     {
         unsigned removeKey = *cursor;  // src: GUESS (medium) -- key of entry to erase
         unsigned long long bucketOffset = 8ull * ((unsigned int (*)(void*, unsigned int))(*(BSMapBase_vtbl**)map)->KeyToHashIndex)(map, removeKey);  // src: GUESS (medium) -- byte offset of bucket; class: RECORDED (receiver seen in the original game)
-        Struct_1401ee0e0_bucketHead* bucketHead = (Struct_1401ee0e0_bucketHead*)*(unsigned long long**)(bucketOffset + (char*)map->unk10);  // src: GUESS (medium) -- bucket chain head
+        Struct_1401ee0e0_bucketHead* bucketHead = (Struct_1401ee0e0_bucketHead*)*(unsigned long long**)(bucketOffset + (char*)map->buckets);  // src: GUESS (medium) -- bucket chain head
         if (bucketHead) {
             unsigned long long* erased;  // src: GUESS (medium) -- entry being removed
             if (((bool (*)(void*, unsigned int, unsigned int))(*(BSMapBase_vtbl**)map)->IsKeysEqual)(map, removeKey, bucketHead->unk08)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                *(unsigned long long*)(bucketOffset + (char*)map->unk10) = bucketHead->unk00;
+                *(unsigned long long*)(bucketOffset + (char*)map->buckets) = bucketHead->unk00;
                 ((void (*)(void*, void*))(*(BSMapBase_vtbl**)map)->ClearValue)(map, bucketHead);  // class: RECORDED (receiver seen in the original game)
                 erased = (unsigned long long*)bucketHead;
             } else {

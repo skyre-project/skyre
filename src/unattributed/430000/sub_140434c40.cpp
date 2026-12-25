@@ -16,6 +16,6 @@ extern "C" void BSTaskPool_QueueDeferredJob(void* self, BSResource__IEntryDB__Po
 
 extern "C" void sub_140434c40(BSQueuedResourceCollection* self /* src: GUESS (medium) */) {
     // bits 16..23 of the dword at +0x10 are passed as the bias
-    unsigned long long packed = self->unk10;  // src: GUESS (medium)
+    unsigned long long packed = self->taskKey;  // src: GUESS (medium)
     BSTaskPool_QueueDeferredJob(g_BSResource_EntryDB_BSFaceGenDB_pInstance, (BSResource__IEntryDB__PostFlushNotify*)((Struct_140434c40_self*)self)->unk38, (unsigned char)(packed >> 16));
 }

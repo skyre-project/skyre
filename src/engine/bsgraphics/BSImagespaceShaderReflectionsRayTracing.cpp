@@ -34,7 +34,7 @@ BSImagespaceShaderReflectionsRayTracing* BSImagespaceShaderReflectionsRayTracing
     imagespace::Add(imagespace::PixelConstantNames(this), "SSRParams");
     imagespace::Add(imagespace::PixelConstantNames(this), "DefaultNormal");
     imagespace::Add(imagespace::SamplerNames(this), kSamplers);
-    this->unk1A0 = true;
+    this->skipsGeometrySetup = true;
     this->isComputeShader = false;
     this->BSImagespaceShader::LoadShaders();
     return this;

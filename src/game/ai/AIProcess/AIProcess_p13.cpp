@@ -1179,7 +1179,7 @@ void ChangeWeapon(AIProcess* process, InventoryEntryData* entry, bool isLeftHand
     process->middleHigh->unk317 = false;
     process->middleHigh->pickPackIdle = false;
     sub_14064e660(g_pGarbageCollector, (char**)&process->middleHigh->bodyPartPreload);  // both take something out of a queue; src: GUESS (low)
-    sub_14064e780(g_pGarbageCollector, (char**)&process->middleHigh->unk278);
+    sub_14064e780(g_pGarbageCollector, (char**)&process->middleHigh->projectileClones);
     if (weapon) {
         PrepareSound(*(BGSSoundDescriptorForm* const*)&weapon->attackSound, 0x11);
         PrepareSound(*(BGSSoundDescriptorForm* const*)&weapon->attackSound2D, 0x12);
@@ -1188,20 +1188,20 @@ void ChangeWeapon(AIProcess* process, InventoryEntryData* entry, bool isLeftHand
     } else {
         ForgetLoadedModel(process->middleHigh);
     }
-    if (void* const buffer = process->middleHigh->unk278) {
-        process->middleHigh->unk278 = nullptr;
+    if (void* const buffer = process->middleHigh->projectileClones) {
+        process->middleHigh->projectileClones = nullptr;
         ReleaseRefCountedBuffer((char*)buffer);
     }
 }
 
 __forceinline void SetModel(AIProcess* process, Obj_140720740* model, bool isPlayer) {
     if (!model) {
-        process->middleHigh->unk148 = nullptr;
+        process->middleHigh->weaponNode = nullptr;
         process->middleHigh->weaponBone = nullptr;
         if (isPlayer) p1stPersonWeaponBone = 0;
     } else if (process->middleHigh) {
-        *(unsigned long long*)&process->middleHigh->unk148 = BSUtilities_GetObjectByName(model, (char*)&FixedStrings_GetSingleton()->weapon, true);
-        sub_1402237f0(*(long long**)&process->middleHigh->unk148);  // the scabbard goes
+        *(unsigned long long*)&process->middleHigh->weaponNode = BSUtilities_GetObjectByName(model, (char*)&FixedStrings_GetSingleton()->weapon, true);
+        sub_1402237f0(*(long long**)&process->middleHigh->weaponNode);  // the scabbard goes
     }
 }
 
@@ -2584,7 +2584,7 @@ char AIProcess::ProcessUseItemAt_High(Actor* a2) {
         // fallthrough
     }
     case 1: {
-        if ((*(short*)&this->high->unk448) >= 1 && Actor_GetAttackState((char*)a2) == 0xFFFFFFFF) {
+        if ((*(short*)&this->high->procedureUseCount) >= 1 && Actor_GetAttackState((char*)a2) == 0xFFFFFFFF) {
             this->AddToProcedureIndexRunning(a2, 2);
             Actor_IsPathingComplete(a2);
             return 1;
@@ -2634,7 +2634,7 @@ char AIProcess::ProcessUseItemAt_High(Actor* a2) {
         }
         a2->StopMoving(kFloat_1_copy10, nullptr, nullptr);
         if (this->ProcessActivate_High(a2, true)) {
-            ++(*(short*)&this->high->unk448);
+            ++(*(short*)&this->high->procedureUseCount);
         }
         if (TESPackage_GetOncePerDay((char*)pkg) && pkg->unk58 == 0) {
             char* h = (char*)this->high;
@@ -2643,13 +2643,13 @@ char AIProcess::ProcessUseItemAt_High(Actor* a2) {
             }
             this->AddToProcedureIndexRunning(a2, 2);
         }
-        if ((*(short*)&this->high->unk448) >= 1 && Actor_GetAttackState((char*)a2) == 0xFFFFFFFF) {
+        if ((*(short*)&this->high->procedureUseCount) >= 1 && Actor_GetAttackState((char*)a2) == 0xFFFFFFFF) {
             this->AddToProcedureIndexRunning(a2, 2);
             MiddleHighUtil_ClearShootingAction((char*)this->middleHigh, a2);
             Actor_IsPathingComplete(a2);
             return 1;
         }
-        *(float*)&this->high->unk2A8 -= appTimer_2;
+        *(float*)&this->high->actionDelayTimer -= appTimer_2;
         if (TESPackage_GetOncePerDay((char*)pkg) && pkg->unk58 == 0) {
             this->AddToProcedureIndexRunning(a2, 2);
             MiddleHighUtil_ClearShootingAction((char*)this->middleHigh, a2);
@@ -2667,7 +2667,7 @@ char AIProcess::ProcessUseItemAt_High(Actor* a2) {
         if (v68) {
             AIProcess_SetItemBeingUsed((char*)this, v68);
         }
-        if (this->itemBeingUsed != nullptr && (*(short*)&this->high->unk448) >= 1 && Actor_GetAttackState((char*)a2) == 0xFFFFFFFF) {
+        if (this->itemBeingUsed != nullptr && (*(short*)&this->high->procedureUseCount) >= 1 && Actor_GetAttackState((char*)a2) == 0xFFFFFFFF) {
             ActorEquipManager_EquipObject_dc310(ActorEquipManager_pInstance, a2, (TESBoundObject*)this->itemBeingUsed, 0, 1, 0, 1, 0, 1, 0);
             this->AddToProcedureIndexRunning(a2, 2);
             MiddleHighUtil_ClearShootingAction((char*)this->middleHigh, a2);
@@ -3063,11 +3063,11 @@ void AIProcess::ProcessClearMountPosition_High(Actor* actor /* src: GUESS (high)
                 float v_10 = actor->GetNormalizedSpeedFromMoveMode(0, 0);
                 mem2->_refCount = 0;
                 *(void**)mem2 = vtbl_1418cc528;
-                mem2->unk10 = v_10;
-                mem2->unk14 = v_14;
-                mem2->unk18 = v_18;
-                mem2->unk1C = v_1c;
-                mem2->unk20 = v_20;
+                mem2->maxSpeed = v_10;
+                mem2->acceleration = v_14;
+                mem2->deceleration = v_18;
+                mem2->maxRotationSpeed = v_1c;
+                mem2->angleAcceleration = v_20;
                 obj2 = mem2;
             } else {
                 obj2 = nullptr;
@@ -3820,7 +3820,7 @@ void AIProcess::ProcessSleep_High(Actor* actor) {
 
     if ((a2->actorState1.lifeState & 0x3C000) == 0x1C000) {
         BSFaceGenAnimationData* fg = a2->GetFaceGenAnimationData();
-        if (fg && fg->unk21A == 0) {
+        if (fg && fg->isDead == 0) {
             fg->ToggleCompositeEffect(1, 0);
         }
     }
@@ -4161,7 +4161,7 @@ void AIProcess::ClearKnockState(Actor* a2) {
 
     MiddleHighProcessData* midHighData = this->middleHigh;  // src: GUESS (low) (AIProcess sub-object)
     if (midHighData->rightHand) {
-        Struct_140723ff0_g* v16 = (Struct_140723ff0_g*)midHighData->unk148;
+        Struct_140723ff0_g* v16 = (Struct_140723ff0_g*)midHighData->weaponNode;
         if (v16 && (char)midHighData->unk317 != 0 && v16->unk122 > 0) {
             Struct_140723ff0_v17* v17 = (Struct_140723ff0_v17*)v16->unk118;
             if (v17->unk00) {
@@ -4545,7 +4545,7 @@ void AIProcess::SaveCharController(BGSSaveGameBuffer* a2) {
 
     SaveDataEndian(a2, &charCtrl->outVelocity, 0x10, 4, 0);
     SaveDataEndian(a2, &charCtrl->initialVelocity, 0x10, 4, 0);
-    SaveDataEndian(a2, &charCtrl->unk180, 0xC, 4, 0);
+    SaveDataEndian(a2, &charCtrl->linearVelocity, 0xC, 4, 0);
 
     NiPoint3_1407287b0 pt2;
     __m128 v17_2;
@@ -4747,24 +4747,24 @@ void AIProcess::UpdateMiddleHigh_14072bb00(Actor* actor) {
             DWORD tid = GetCurrentThreadId();
             _mm_lfence();
             bool locked = false;
-            if ((DWORD)actor->unk90.owningThread == tid) {
-                _InterlockedIncrement((volatile long*)&actor->unk90.lockCount);
+            if ((DWORD)actor->referenceLock.owningThread == tid) {
+                _InterlockedIncrement((volatile long*)&actor->referenceLock.lockCount);
                 locked = true;
-            } else if (_InterlockedCompareExchange((volatile long*)&actor->unk90.lockCount, 1, 0) == 0) {
-                actor->unk90.owningThread = tid;
+            } else if (_InterlockedCompareExchange((volatile long*)&actor->referenceLock.lockCount, 1, 0) == 0) {
+                actor->referenceLock.owningThread = tid;
                 _mm_sfence();
                 locked = true;
             }
             if (locked) {
                 ((void (*)(char*, void*, void*))(*(Actor_vtbl**)actor)->Set3D)((char*)actor, nullptr, nullptr);
                 _mm_lfence();
-                if ((DWORD)actor->unk90.owningThread == GetCurrentThreadId()) {
-                    if ((DWORD)actor->unk90.lockCount == 1) {
-                        actor->unk90.owningThread = 0;
+                if ((DWORD)actor->referenceLock.owningThread == GetCurrentThreadId()) {
+                    if ((DWORD)actor->referenceLock.lockCount == 1) {
+                        actor->referenceLock.owningThread = 0;
                         _mm_mfence();
-                        _InterlockedCompareExchange((volatile long*)&actor->unk90.lockCount, 0, 1);
+                        _InterlockedCompareExchange((volatile long*)&actor->referenceLock.lockCount, 0, 1);
                     } else {
-                        _InterlockedDecrement((volatile long*)&actor->unk90.lockCount);
+                        _InterlockedDecrement((volatile long*)&actor->referenceLock.lockCount);
                     }
                 }
             }

@@ -181,7 +181,7 @@ static_assert(offsetof(NiSwitchNode, flags) == 0xF4, "NiSwitchNode layout");
 static_assert(offsetof(NiSwitchNode, userData) == 0xF8, "NiSwitchNode layout");
 static_assert(offsetof(NiSwitchNode, fadeAmount) == 0x100, "NiSwitchNode layout");
 static_assert(offsetof(NiSwitchNode, lastUpdatedFrameCounter) == 0x104, "NiSwitchNode layout");
-static_assert(offsetof(NiSwitchNode, unk108) == 0x108, "NiSwitchNode layout");
+static_assert(offsetof(NiSwitchNode, lodMode) == 0x108, "NiSwitchNode layout");
 static_assert(offsetof(NiSwitchNode, flags02) == 0x109, "NiSwitchNode layout");
 static_assert(offsetof(NiSwitchNode, unk10A) == 0x10A, "NiSwitchNode layout");
 static_assert(offsetof(NiSwitchNode, pad10C) == 0x10C, "NiSwitchNode layout");

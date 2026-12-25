@@ -1717,17 +1717,17 @@ char BSNavmesh::RemoveObstacle(unsigned int index /* src: GUESS (medium) */, voi
     BSNavmeshObstacleUndoData* entry = (BSNavmeshObstacleUndoData*)entries[index];  // src: GUESS (medium)
     if (index == this->obstacles.size - 1) {
         HelperObj helper;  // src: GUESS (medium)
-        if ((entry->unk10) == 1) {
+        if ((entry->applyState) == 1) {
             NavMeshBuilder_CommitPendingBlock(helper.buf, (char*)this, (char*)entry, ctx);
         }
         sub_14124cc60(helper.buf, this, (char*)entry);
         BSNavmesh_RemoveObstacleUndoData(this, index);
     } else {
         unsigned int tier = 0;  // src: GUESS (low) max of 3-bit fields
-        if (entry->unk30.size > 0) {
-            uint16_t* idxList = (uint16_t*)entry->unk30.data;  // src: GUESS (medium)
+        if (entry->touchedTriangles.size > 0) {
+            uint16_t* idxList = (uint16_t*)entry->touchedTriangles.data;  // src: GUESS (medium)
             char* table = (char*)this->triangles.data;  // src: GUESS (medium)
-            uintptr_t count = entry->unk30.size;  // src: GUESS (medium)
+            uintptr_t count = entry->touchedTriangles.size;  // src: GUESS (medium)
             do {
                 unsigned int prevTier = tier;  // src: GUESS (low)
                 uint16_t idx = *idxList;  // src: GUESS (medium)
@@ -1739,10 +1739,10 @@ char BSNavmesh::RemoveObstacle(unsigned int index /* src: GUESS (medium) */, voi
                 --count;
             } while (count);
         }
-        if (entry->unk48.size > 0) {
-            uint16_t* idxListB = (uint16_t*)entry->unk48.data;  // src: GUESS (medium)
+        if (entry->savedTriangleLinks.size > 0) {
+            uint16_t* idxListB = (uint16_t*)entry->savedTriangleLinks.data;  // src: GUESS (medium)
             char* table = (char*)this->triangles.data;  // src: GUESS (medium)
-            uintptr_t countB = entry->unk48.size;  // src: GUESS (medium)
+            uintptr_t countB = entry->savedTriangleLinks.size;  // src: GUESS (medium)
             do {
                 unsigned int prevTierB = tier;  // src: GUESS (low)
                 uint16_t idx = *idxListB;  // src: GUESS (medium)
@@ -1756,7 +1756,7 @@ char BSNavmesh::RemoveObstacle(unsigned int index /* src: GUESS (medium) */, voi
         }
         if (!tier) {
             HelperObj helper;  // src: GUESS (medium)
-            if ((entry->unk10) == 1) {
+            if ((entry->applyState) == 1) {
                 NavMeshBuilder_CommitPendingBlock(helper.buf, (char*)this, (char*)entry, ctx);
             }
         } else {

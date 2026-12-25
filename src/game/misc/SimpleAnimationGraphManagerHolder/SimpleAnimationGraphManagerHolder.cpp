@@ -71,11 +71,11 @@ void SimpleAnimationGraphManagerHolder::Destruct() {
     SimpleAnimationGraphManagerLoadingTask* managerLoadingTask = (SimpleAnimationGraphManagerLoadingTask*)this->loadingTask;
     if (managerLoadingTask) {
         SimpleAnimationGraphManagerLoadingTask* loadingTask = managerLoadingTask;
-        if ((int)managerLoadingTask->unk2C8 != 3) {
+        if ((int)managerLoadingTask->loadState != 3) {
             managerLoadingTask->CancelLoadingTask();
             loadingTask = (SimpleAnimationGraphManagerLoadingTask*)this->loadingTask;
         }
-        int unk2C8 = loadingTask->unk2C8;
+        int unk2C8 = loadingTask->loadState;
         managerLoadingTask = loadingTask;
         if (unk2C8 != 4) {
             unsigned index = 0;
@@ -90,7 +90,7 @@ void SimpleAnimationGraphManagerHolder::Destruct() {
                     }
                     Sleep(v6);
                     managerLoadingTask = (SimpleAnimationGraphManagerLoadingTask*)this->loadingTask;
-                } while ((int)managerLoadingTask->unk2C8 != 3);
+                } while ((int)managerLoadingTask->loadState != 3);
             }
         }
     }
@@ -184,11 +184,11 @@ SimpleAnimationGraphManagerHolder* SimpleAnimationGraphManagerHolder::DeletingDt
         SimpleAnimationGraphManagerLoadingTask* task = this->loadingTask;  // src: GUESS (low)
         if (task) {
             SimpleAnimationGraphManagerLoadingTask* runningTask = task;  // src: GUESS (medium)
-            if (runningTask->unk2C8 != 3) {
+            if (runningTask->loadState != 3) {
                 runningTask->CancelLoadingTask();
                 runningTask = this->loadingTask;
             }
-            int state = runningTask->unk2C8;  // src: GUESS (medium)
+            int state = runningTask->loadState;  // src: GUESS (medium)
             task = runningTask;
             if (state != 4) {
                 unsigned spinCount = 0;  // src: GUESS (medium)
@@ -203,7 +203,7 @@ SimpleAnimationGraphManagerHolder* SimpleAnimationGraphManagerHolder::DeletingDt
                         }
                         Sleep(sleepMs);
                         task = this->loadingTask;
-                    } while (task->unk2C8 != 3);
+                    } while (task->loadState != 3);
                 }
             }
         }

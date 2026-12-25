@@ -62,20 +62,20 @@ struct NavMeshSearchFlee : public AStarSearch {
 
 static_assert(sizeof(NavMeshSearchFlee) == 0x1A8, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, nodeHeap) == 0x08, "NavMeshSearchFlee layout");
-static_assert(offsetof(NavMeshSearchFlee, unk10) == 0x10, "NavMeshSearchFlee layout");
-static_assert(offsetof(NavMeshSearchFlee, unk18) == 0x18, "NavMeshSearchFlee layout");
-static_assert(offsetof(NavMeshSearchFlee, unk20) == 0x20, "NavMeshSearchFlee layout");
-static_assert(offsetof(NavMeshSearchFlee, unk28) == 0x28, "NavMeshSearchFlee layout");
-static_assert(offsetof(NavMeshSearchFlee, unk30) == 0x30, "NavMeshSearchFlee layout");
-static_assert(offsetof(NavMeshSearchFlee, unk38) == 0x38, "NavMeshSearchFlee layout");
+static_assert(offsetof(NavMeshSearchFlee, nodePageTailLink) == 0x10, "NavMeshSearchFlee layout");
+static_assert(offsetof(NavMeshSearchFlee, currentNodePage) == 0x18, "NavMeshSearchFlee layout");
+static_assert(offsetof(NavMeshSearchFlee, freeNodePages) == 0x20, "NavMeshSearchFlee layout");
+static_assert(offsetof(NavMeshSearchFlee, nextNodeSlot) == 0x28, "NavMeshSearchFlee layout");
+static_assert(offsetof(NavMeshSearchFlee, oldestNodeSlot) == 0x30, "NavMeshSearchFlee layout");
+static_assert(offsetof(NavMeshSearchFlee, allocatedNodeCount) == 0x38, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, unk40) == 0x40, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, nodeMapCapacity) == 0x4C, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, nodeMapFree) == 0x50, "NavMeshSearchFlee layout");
-static_assert(offsetof(NavMeshSearchFlee, unk54) == 0x54, "NavMeshSearchFlee layout");
+static_assert(offsetof(NavMeshSearchFlee, nodeMapGood) == 0x54, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, nodeMapSentinel) == 0x58, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, nodeMapEntries) == 0x68, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, searchQueueMaxFitness) == 0x70, "NavMeshSearchFlee layout");
-static_assert(offsetof(NavMeshSearchFlee, unk78) == 0x78, "NavMeshSearchFlee layout");
+static_assert(offsetof(NavMeshSearchFlee, openNodeBuckets) == 0x78, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, unk110) == 0x110, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, bestNodeSoFar) == 0x118, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, lastSearchedNode) == 0x120, "NavMeshSearchFlee layout");
@@ -84,7 +84,7 @@ static_assert(offsetof(NavMeshSearchFlee, connectedNodesCapacity) == 0x130, "Nav
 static_assert(offsetof(NavMeshSearchFlee, connectedNodesData) == 0x138, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, connectedNodesSize) == 0x140, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, isRunningInTasklet) == 0x148, "NavMeshSearchFlee layout");
-static_assert(offsetof(NavMeshSearchFlee, unk150) == 0x150, "NavMeshSearchFlee layout");
+static_assert(offsetof(NavMeshSearchFlee, connectedNodesCount) == 0x150, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, unk158) == 0x158, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, currentRequest) == 0x160, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, unk178) == 0x178, "NavMeshSearchFlee layout");

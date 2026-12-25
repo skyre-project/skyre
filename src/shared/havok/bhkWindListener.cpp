@@ -53,10 +53,10 @@ extern "C" char DAT_141823fe8[];
 // bhkWindListener ctor (in-place, from the listener singleton factory sub_1402cc880).
 bhkWindListener* bhkWindListener::Construct() {
     SKD_FN(14105d830);
-    this->unk10 = nullptr;
+    this->trackedObjects = nullptr;
     *(void**)this = vtbl_141a7e478;
     this->unk08 = 1;
-    this->unk0C = 1;
+    this->isEnabled = 1;
     return this;
 }
 
@@ -67,9 +67,9 @@ bhkWindListener* bhkWindListener::Construct() {
 // +0x150 sub-object (vfunc +0xb8), bracketed by the owner lock hooks sub_14104fce0/sub_14104fd00.
 void bhkWindListener::Update(float dt /* src: GUESS (medium) */) {
     SKD_FN(14105d860);
-    if (!this->unk0C || *(float*)g_Havok_SetTimestepParams_float == 0.0f)
+    if (!this->isEnabled || *(float*)g_Havok_SetTimestepParams_float == 0.0f)
         return;
-    char** ringHead = (char**)this->unk10;  // src: GUESS (medium) list head at +0x10
+    char** ringHead = (char**)this->trackedObjects;  // src: GUESS (medium) list head at +0x10
     Struct_14105d860_node* node = (Struct_14105d860_node*)(ringHead ? (char**)*ringHead : 0);  // src: GUESS (medium) current list node
     if ((char**)node == ringHead)
         return;
@@ -107,7 +107,7 @@ void bhkWindListener::Update(float dt /* src: GUESS (medium) */) {
                 bhkWorld_UnlockForWrite(owner->unk430);
         }
         node = (Struct_14105d860_node*)*(char**)node;
-    } while ((char**)node != (char**)this->unk10);
+    } while ((char**)node != (char**)this->trackedObjects);
 }
 
 // sub_14105db60  name: bhkWindListener::~bhkWindListener  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkWindListener, by order between named slots)

@@ -94,10 +94,10 @@ struct NiAdditionalGeometryData : public NiObject {
     uint8_t dataStreamCount;                  // 16  std::uint8_t  // src: FO4_PDB +0x16 (old: unk16)
     uint8_t isBSPackedAGD;                    // 17  std::uint8_t  // src: FO4_PDB +0x17 (old: unk17)
     void* dataStreamEntries;                  // 18  // src: FO4_PDB +0x18 (old: unk18)
-    uint32_t unk20;                           // 20  std::uint32_t
+    uint32_t dataBlockSize;                   // 20  std::uint32_t  // src: GUESS (confidence: high) (byte count passed to SetDataBlock, allocation and compare length)
     unsigned char _pad_24[0x4];
-    void* unk28;                              // 28
-    uint8_t unk30;                            // 30  std::uint8_t
+    void* dataBlock;                          // 28  // src: GUESS (confidence: high) (buffer set by SetDataBlock, freed on destruction when owned)
+    uint8_t ownsDataBlock;                    // 30  std::uint8_t  // src: GUESS (confidence: high) (the buffer is freed only when this is set)
     uint8_t unk31;                            // 31  std::uint8_t
     uint8_t unk32;                            // 32  std::uint8_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_33[0x5];
@@ -120,8 +120,8 @@ static_assert(offsetof(NiAdditionalGeometryData, vertexCount) == 0x14, "NiAdditi
 static_assert(offsetof(NiAdditionalGeometryData, dataStreamCount) == 0x16, "NiAdditionalGeometryData layout");
 static_assert(offsetof(NiAdditionalGeometryData, isBSPackedAGD) == 0x17, "NiAdditionalGeometryData layout");
 static_assert(offsetof(NiAdditionalGeometryData, dataStreamEntries) == 0x18, "NiAdditionalGeometryData layout");
-static_assert(offsetof(NiAdditionalGeometryData, unk20) == 0x20, "NiAdditionalGeometryData layout");
-static_assert(offsetof(NiAdditionalGeometryData, unk28) == 0x28, "NiAdditionalGeometryData layout");
-static_assert(offsetof(NiAdditionalGeometryData, unk30) == 0x30, "NiAdditionalGeometryData layout");
+static_assert(offsetof(NiAdditionalGeometryData, dataBlockSize) == 0x20, "NiAdditionalGeometryData layout");
+static_assert(offsetof(NiAdditionalGeometryData, dataBlock) == 0x28, "NiAdditionalGeometryData layout");
+static_assert(offsetof(NiAdditionalGeometryData, ownsDataBlock) == 0x30, "NiAdditionalGeometryData layout");
 static_assert(offsetof(NiAdditionalGeometryData, unk31) == 0x31, "NiAdditionalGeometryData layout");
 static_assert(offsetof(NiAdditionalGeometryData, unk32) == 0x32, "NiAdditionalGeometryData layout");

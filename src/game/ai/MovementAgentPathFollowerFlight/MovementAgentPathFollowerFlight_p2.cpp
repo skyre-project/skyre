@@ -249,11 +249,11 @@ void MovementAgentPathFollowerFlight::LoadGame(PathingStreamLoadGame* stream /* 
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &skip);
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &skip);
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &skip);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, (char*)&this->unk50);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, (char*)&this->unk54);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoReadPathingRequest)(stream, (char*)&this->unk40);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, (char*)&this->totalPathDistance);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, (char*)&this->previousCurvesDistance);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoReadPathingRequest)(stream, (char*)&this->pathingRequest);
     ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoReadPathingSolution)(stream, (char*)&this->path);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, (char*)&this->unk3C);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, (char*)&this->distanceAlongCurve);
     ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_4)(stream, (char*)&this->curPathNodeIndex);
     ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_4)(stream, (char*)&this->lastPathNodeIndex);
     ReadBezierCurve(stream, &this->curve);

@@ -46,5 +46,5 @@ struct bhkWindListener : public bhkEntityListener {
 
 static_assert(sizeof(bhkWindListener) == 0x18, "bhkWindListener layout");
 static_assert(offsetof(bhkWindListener, unk08) == 0x08, "bhkWindListener layout");
-static_assert(offsetof(bhkWindListener, unk0C) == 0x0C, "bhkWindListener layout");
-static_assert(offsetof(bhkWindListener, unk10) == 0x10, "bhkWindListener layout");
+static_assert(offsetof(bhkWindListener, isEnabled) == 0x0C, "bhkWindListener layout");
+static_assert(offsetof(bhkWindListener, trackedObjects) == 0x10, "bhkWindListener layout");

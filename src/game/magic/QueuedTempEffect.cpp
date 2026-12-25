@@ -27,7 +27,7 @@ struct QueuedTempEffect_140194b90 {
 // sub_140194c20 -- if (self->+0xc == 6) return false; (*(self->+0x18))->vtbl[+0x128](); return true.
 bool QueuedTempEffect::Update() {
     SKD_FN(140194c20);
-    if ((int)this->unk0C == 6) {
+    if ((int)this->taskState == 6) {
         return false;
     }
     BSTempEffectGeometryDecal* obj = this->empEffectGeometryDecal;  // src: GUESS (medium) object held at +0x18; its class has no header
@@ -41,8 +41,8 @@ bool QueuedTempEffect::Update() {
 unsigned int QueuedTempEffect::GetDebugName(char* buf /* src: GUESS (medium) */, unsigned int size /* src: GUESS (medium) */) {
     SKD_FN(140194c70);
     // label is written only when the state is not 6
-    bool isNotState6 = (int)this->unk0C != 6;  // src: GUESS (medium)
-    if ((int)this->unk0C != 6)
+    bool isNotState6 = (int)this->taskState != 6;  // src: GUESS (medium)
+    if ((int)this->taskState != 6)
         strcpy_s(buf, size, "Queued temp effect");
     return (unsigned int)(bool)(isNotState6);
 }

@@ -159,7 +159,7 @@ static_assert(offsetof(BSSceneGraph, flags) == 0xF4, "BSSceneGraph layout");
 static_assert(offsetof(BSSceneGraph, userData) == 0xF8, "BSSceneGraph layout");
 static_assert(offsetof(BSSceneGraph, fadeAmount) == 0x100, "BSSceneGraph layout");
 static_assert(offsetof(BSSceneGraph, lastUpdatedFrameCounter) == 0x104, "BSSceneGraph layout");
-static_assert(offsetof(BSSceneGraph, unk108) == 0x108, "BSSceneGraph layout");
+static_assert(offsetof(BSSceneGraph, lodMode) == 0x108, "BSSceneGraph layout");
 static_assert(offsetof(BSSceneGraph, flags02) == 0x109, "BSSceneGraph layout");
 static_assert(offsetof(BSSceneGraph, unk10A) == 0x10A, "BSSceneGraph layout");
 static_assert(offsetof(BSSceneGraph, pad10C) == 0x10C, "BSSceneGraph layout");

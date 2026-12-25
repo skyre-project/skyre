@@ -184,7 +184,7 @@ static_assert(offsetof(NiGeometry, flags) == 0xF4, "NiGeometry layout");
 static_assert(offsetof(NiGeometry, userData) == 0xF8, "NiGeometry layout");
 static_assert(offsetof(NiGeometry, fadeAmount) == 0x100, "NiGeometry layout");
 static_assert(offsetof(NiGeometry, lastUpdatedFrameCounter) == 0x104, "NiGeometry layout");
-static_assert(offsetof(NiGeometry, unk108) == 0x108, "NiGeometry layout");
+static_assert(offsetof(NiGeometry, lodMode) == 0x108, "NiGeometry layout");
 static_assert(offsetof(NiGeometry, flags02) == 0x109, "NiGeometry layout");
 static_assert(offsetof(NiGeometry, unk10A) == 0x10A, "NiGeometry layout");
 static_assert(offsetof(NiGeometry, pad10C) == 0x10C, "NiGeometry layout");

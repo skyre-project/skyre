@@ -28,41 +28,41 @@ void BSTempEffectSimpleDecal::CleanUpMemory() {
         u64 block100 = *(u64*)&this->planes.unk68;  // src: GUESS (low)
         if (block100)
             heap->Deallocate(block100);
-        u64 block110 = this->unk110;  // src: GUESS (low)
+        u64 block110 = this->buildNormals;  // src: GUESS (low)
         if (block110)
             heap->Deallocate(block110);
-        u64 block120 = this->unk120;  // src: GUESS (low)
+        u64 block120 = this->buildUVs;  // src: GUESS (low)
         if (block120)
             heap->Deallocate(block120);
-        u64 block130 = this->unk130;  // src: GUESS (low)
+        u64 block130 = this->buildColors;  // src: GUESS (low)
         if (block130)
             heap->Deallocate(block130);
-        u64 block140 = this->unk140;  // src: GUESS (low)
+        u64 block140 = this->buildTriangleIndices;  // src: GUESS (low)
         if (block140)
             heap->Deallocate(block140);
-        Opaque_1404b0dc0_holder150* holder150 = (Opaque_1404b0dc0_holder150*)*(char**)&this->unk150;  // src: GUESS (low)
+        Opaque_1404b0dc0_holder150* holder150 = (Opaque_1404b0dc0_holder150*)*(char**)&this->vertexRemap;  // src: GUESS (low)
         if (holder150)
             crt_NiFree((char*)holder150);
         *(u64*)&this->planes.unk68 = 0;
-        this->unk110 = 0;
-        this->unk120 = 0;
-        this->unk130 = 0;
-        this->unk140 = 0;
-        this->unk150 = 0;
+        this->buildNormals = 0;
+        this->buildUVs = 0;
+        this->buildColors = 0;
+        this->buildTriangleIndices = 0;
+        this->vertexRemap = 0;
     }
     // Release each element of the array at 0x158, clearing each slot after release.
     unsigned int i = 0;  // src: GUESS (high)
-    while (i < this->unk158.size) {
-        char* entries = (char*)this->unk158.data;  // src: GUESS (medium)
+    while (i < this->weldVertices.size) {
+        char* entries = (char*)this->weldVertices.data;  // src: GUESS (medium)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         u64 offset = 8ULL * i;  // src: GUESS (medium)
         MemoryManager_Instance_cbuffer.Deallocate(*(void**)(entries + offset), true);
         ++i;
-        *(u64*)((char*)this->unk158.data + offset) = 0;
+        *(u64*)((char*)this->weldVertices.data + offset) = 0;
     }
-    if (this->unk158.data) {
-        BSTArrayHeapAllocator_Deallocate(&this->unk158);
-        this->unk158.size = 0;
+    if (this->weldVertices.data) {
+        BSTArrayHeapAllocator_Deallocate(&this->weldVertices);
+        this->weldVertices.size = 0;
     }
 }

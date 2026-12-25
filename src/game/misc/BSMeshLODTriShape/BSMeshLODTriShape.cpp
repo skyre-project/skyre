@@ -112,7 +112,7 @@ NiObject* BSMeshLODTriShape::CreateClone(void* cloningProcess /* src: GUESS (med
     clone->unk160 = this->unk160;
     clone->unk164 = this->unk164;
     clone->unk168 = this->unk168;
-    clone->unk108 = this->unk108;
+    clone->unk108 = this->lodMode;
     return (NiObject*)(clone);
 }
 
@@ -146,7 +146,7 @@ void BSMeshLODTriShape::SaveBinary(NiStream* ctx /* src: GUESS (medium) */) {
 BSMeshLODTriShape* BSMeshLODTriShape::Construct() {
     SKD_FN(14156fc90);
     this->Construct_140ef2250();
-    this->unk108 = 3;  // byte flag, set after base ctor
+    this->lodMode = 3;  // byte flag, set after base ctor
     (*(void**)this) = BSMeshLODTriShape_vftable;  // BSMeshLODTriShape vtable
     this->type = 5;
     return this;
@@ -159,9 +159,9 @@ char BSMeshLODTriShape::OnVisible(NiCullingProcess* cullProcess /* src: GUESS (l
     TagScope_14156fee0 tag;
     BSShaderProperty* shaderProp = this->shaderProperty;  // src: GUESS (medium) shader property of this
     BSFadeNode* state = shaderProp->fadeNode;  // src: GUESS (low) raw record bytes
-    unsigned char flagGroup = (char)state->unk153 & 0x70;  // src: GUESS (low)
+    unsigned char flagGroup = (char)state->fadeStateFlags & 0x70;  // src: GUESS (low)
     bool needSecondPass = flagGroup != 0x20;  // src: GUESS (low)
-    unsigned int indexBits = (char)state->unk152 & 0xF;  // src: GUESS (low)
+    unsigned int indexBits = (char)state->meshLODLevels & 0xF;  // src: GUESS (low)
     unsigned int indexBitsFlagged = indexBits | 0x80;  // src: GUESS (low)
     bool firstResult;  // src: GUESS (low)
     char result = 0;  // src: GUESS (low)
@@ -224,7 +224,7 @@ BSMeshLODTriShape* BSMeshLODTriShape::CreateObject_14156fbd0() {
 // Otherwise 0.
 unsigned BSMeshLODTriShape::GetStartIndex() {
     SKD_FN(14156fcd0);
-    unsigned flags = this->unk108;  // src: GUESS (medium)
+    unsigned flags = this->lodMode;  // src: GUESS (medium)
     unsigned total = 0;
     if (flags & 0x80) {
         unsigned n = flags & ~0x80u;  // src: GUESS (medium)

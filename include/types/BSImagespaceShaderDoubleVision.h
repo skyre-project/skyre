@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderDoubleVision, psConstantNames) == 0x150
 static_assert(offsetof(BSImagespaceShaderDoubleVision, samplerNames) == 0x168, "BSImagespaceShaderDoubleVision layout");
 static_assert(offsetof(BSImagespaceShaderDoubleVision, uavNames) == 0x180, "BSImagespaceShaderDoubleVision layout");
 static_assert(offsetof(BSImagespaceShaderDoubleVision, computeShader) == 0x198, "BSImagespaceShaderDoubleVision layout");
-static_assert(offsetof(BSImagespaceShaderDoubleVision, unk1A0) == 0x1A0, "BSImagespaceShaderDoubleVision layout");
+static_assert(offsetof(BSImagespaceShaderDoubleVision, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderDoubleVision layout");
 static_assert(offsetof(BSImagespaceShaderDoubleVision, isComputeShader) == 0x1A1, "BSImagespaceShaderDoubleVision layout");

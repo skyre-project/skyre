@@ -24,10 +24,10 @@ void BackgroundProcessThread::QueueObjectToBucket(clib::BSTArray<void>* obj /* s
     if (obj != 0) _InterlockedIncrement(refCount);
     long long* mgr = (long long*)this->unk70;  // src: GUESS (medium)
     // bucket table lookup keyed by bits 16..23 of the object's header word
-    SynchronizedQueue* bucket = (SynchronizedQueue*)((char**)*(long long*)&((SynchronizedPriorityQueue*)mgr)->unk08)[((unsigned long long)(obj->size >> 0x10 & 0xffU))];  // src: GUESS (low)
+    SynchronizedQueue* bucket = (SynchronizedQueue*)((char**)*(long long*)&((SynchronizedPriorityQueue*)mgr)->queues)[((unsigned long long)(obj->size >> 0x10 & 0xffU))];  // src: GUESS (low)
     Opaque_1401951d0_objSlot* objSlot = (Opaque_1401951d0_objSlot*)obj;  // src: GUESS (low)
     unsigned* recursiveLock;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor(&recursiveLock, &bucket->unk34);
+    BSAutoLock_BSSpinLock_ctor(&recursiveLock, &bucket->queueLock);
     void* queue = sub_14019cdb0(bucket);  // src: GUESS (low)
     sub_14019d530(queue, &objSlot);
     // release the per-thread recursive lock if this thread owns it

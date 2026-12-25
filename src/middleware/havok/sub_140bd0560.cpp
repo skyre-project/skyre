@@ -50,8 +50,8 @@ extern "C" unsigned char sub_140bd0560(BShkbAnimationGraph* self_, char* nameOut
                         unsigned stateId = ((unsigned*)lazyVariableValueSet->data)[(long long)unk08];
                         if ((int)stateId >= 0) {
                             BShkbHkxDB__ProjectDBData* reloadedProjectDBData = self_->projectDBData;
-                            if (stateId < reloadedProjectDBData->unkE8.size) {
-                                BSFixedString_assign_b11e0((char**)nameOut, (char**)(&((unsigned long long*)reloadedProjectDBData->unkE8.data)[(unsigned long long)stateId]));
+                            if (stateId < reloadedProjectDBData->stateNames.size) {
+                                BSFixedString_assign_b11e0((char**)nameOut, (char**)(&((unsigned long long*)reloadedProjectDBData->stateNames.data)[(unsigned long long)stateId]));
                                 result = 1;
                             }
                         }

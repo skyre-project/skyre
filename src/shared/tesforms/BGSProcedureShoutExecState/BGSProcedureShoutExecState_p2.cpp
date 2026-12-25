@@ -63,7 +63,7 @@ void** BGSProcedureShoutExecState::Destruct() {
     // Base vtables are installed first so any virtual calls below dispatch on the base layout.
     (*(void**)this) = BGSProcedureShoutExecState_vftable;
     (*(void**)((char*)(this) + 0x8)) = BGSProcedureShoutExecState_vftable_BSTEventSink;
-    char* heldA = (char*)this->unk18;  // src: GUESS (medium) (held object released first)
+    char* heldA = (char*)this->shoutLocation;  // src: GUESS (medium) (held object released first)
     if (heldA) {
         unsigned long long keyA = (*(unsigned long long (**)(char*))(*(char**)heldA + 0x98))(heldA);  // src: GUESS (medium) (key from held object vcall)
         Opaque_140484930_mgrA* mgrA = (Opaque_140484930_mgrA*)sub_140449860();  // src: GUESS (low) (manager that owns the held object)
@@ -71,8 +71,8 @@ void** BGSProcedureShoutExecState::Destruct() {
         if (handleA)
             (*(void (**)(unsigned long long, char*))(*(char**)handleA + 0x10))(handleA, heldA);
     }
-    this->unk18 = 0;
-    char* heldB = (char*)this->unk20;  // src: GUESS (medium) (second held object)
+    this->shoutLocation = 0;
+    char* heldB = (char*)this->travelState;  // src: GUESS (medium) (second held object)
     if (heldB) {
         unsigned long long keyB = (*(unsigned long long (**)(char*))(*(char**)heldB + 0x28))(heldB);  // src: GUESS (medium) (key from held object vcall)
         Opaque_140484930_mgrB* mgrB = (Opaque_140484930_mgrB*)sub_14045adc0();  // src: GUESS (low) (manager that owns the second held object)
@@ -80,7 +80,7 @@ void** BGSProcedureShoutExecState::Destruct() {
         if (handleB)
             (*(void (**)(unsigned long long, char*))(*(char**)handleB + 0x10))(handleB, heldB);
     }
-    this->unk20 = 0;
+    this->travelState = 0;
     Struct_140484930_scriptHolder* scriptHolder = (Struct_140484930_scriptHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high) (ScriptEventSourceHolder::GetSingleton per known names)
     // Unregister the BSTEventSink sub-object from the holder's listener list (offset 0xE18).
     ::sub_140485830(&scriptHolder->unkE18, &(*(void**)((char*)(this) + 0x8)));
@@ -94,36 +94,36 @@ void** BGSProcedureShoutExecState::Destruct() {
 // actor shouts had no data here, so loading it read the wrong bytes).
 void BGSProcedureShoutExecState::SaveGame(BGSSaveGameBuffer* buf, CustomActorPackageData* a3 /* src: GUESS (low) */) {
     SKD_FN(140484c30);
-    bool has18 = this->unk18 != nullptr;  // src: GUESS (high)
+    bool has18 = this->shoutLocation != nullptr;  // src: GUESS (high)
     buf->SaveDataEndian(&has18, 1);
     if (has18) {
-        char* obj = (char*)this->unk18;
+        char* obj = (char*)this->shoutLocation;
         const char** name = (*(const char** (**)(char*))(*(char**)obj + 0x98))(obj);  // src: GUESS (high) type name
         buf->SaveString(*name);
-        obj = (char*)this->unk18;
+        obj = (char*)this->shoutLocation;
         (*(void (**)(char*, char*))(*(char**)obj + 0xa0))(obj, (char*)buf);
     }
 
-    bool has20 = this->unk20 != nullptr;  // src: GUESS (high)
+    bool has20 = this->travelState != nullptr;  // src: GUESS (high)
     buf->SaveDataEndian(&has20, 1);
     if (has20) {
-        char* obj = (char*)this->unk20;
+        char* obj = (char*)this->travelState;
         (*(void (**)(char*, char*, void*))(*(char**)obj + 0x30))(obj, (char*)buf, a3);
     }
 
     buf->WriteTag3((unsigned long long)this->unk28);
-    buf->SaveDataEndian(&this->unk30, 4);
+    buf->SaveDataEndian(&this->shoutObjectType, 4);
     {
-        unsigned h = this->unk34;
+        unsigned h = this->targetHandle;
         RefGuard ref;
         BSPointerHandleManagerInterface_GetSmartPointer(&h, &ref.p);
         buf->WriteTag3((unsigned long long)ref.p);
     }
     buf->SaveDataEndian(((Struct_140484c30_this*)this)->unk3C, 4);
-    buf->SaveDataEndian(&this->unk10, 4);
-    buf->SaveDataEndian(&this->unk14, 4);
+    buf->SaveDataEndian(&this->shoutPosition, 4);
+    buf->SaveDataEndian(&this->shoutState, 4);
     {
-        unsigned h = this->unk40;
+        unsigned h = this->shouterHandle;
         RefGuard ref;
         sub_14018ff80(&h, &ref.p);
         buf->WriteTag3((unsigned long long)ref.p);

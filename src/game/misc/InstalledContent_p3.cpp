@@ -186,18 +186,18 @@ __int64 InstalledContent::FindEntry(char* key /* src: GUESS (medium) */) {
     ArgRel g;  // src: GUESS (low) -- owns key for the duration of the search
     g.p = key;
     unsigned i = 0;  // src: GUESS (medium) -- index into first table
-    if ((this->unk28.size)) {
+    if ((this->pluginEntries.size)) {
         do {
-            char* e = *ARRAY_ELEMENT(char*, (*(void**)&this->unk28), i);  // src: GUESS (medium) -- entry at index i
+            char* e = *ARRAY_ELEMENT(char*, (*(void**)&this->pluginEntries), i);  // src: GUESS (medium) -- entry at index i
             if (Match(e, key)) return (__int64)e;
-        } while (++i < (unsigned)(*(int32_t*)&this->unk28.size));
+        } while (++i < (unsigned)(*(int32_t*)&this->pluginEntries.size));
     }
     unsigned j = 0;  // src: GUESS (medium) -- index into second table
-    if ((this->unk40.size)) {
+    if ((this->registeredPluginEntries.size)) {
         for (;;) {
-            char* e = *ARRAY_ELEMENT(char*, (*(void**)&this->unk40), j);  // src: GUESS (medium) -- entry at index j
+            char* e = *ARRAY_ELEMENT(char*, (*(void**)&this->registeredPluginEntries), j);  // src: GUESS (medium) -- entry at index j
             if (Match(e, key)) return (__int64)e;
-            if (++j >= (unsigned)(*(int32_t*)&this->unk40.size)) break;
+            if (++j >= (unsigned)(*(int32_t*)&this->registeredPluginEntries.size)) break;
         }
     }
     return 0;
@@ -225,7 +225,7 @@ void InstalledContent::AddRecord(const char* name /* src: GUESS (medium) */, con
         record = 0;
     }
     allocArgs[0] = vtbl_1417e16e8;
-    allocArgs[1] = &this->unk40;
-    ((char**)this->unk40.data)[BSTArrayBase_AddUninitialized(&this->unk40.size, allocArgs, this->unk40.capacity, 8)] = (char*)record;
+    allocArgs[1] = &this->registeredPluginEntries;
+    ((char**)this->registeredPluginEntries.data)[BSTArrayBase_AddUninitialized(&this->registeredPluginEntries.size, allocArgs, this->registeredPluginEntries.capacity, 8)] = (char*)record;
     BSPlatform_ContentId_dtor(src);
 }

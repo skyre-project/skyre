@@ -28,7 +28,7 @@ extern "C" int sub_1409c4eb0(SkyrimScript__Profiler* self /* src: GUESS (high) *
     unsigned hv = hash;  // src: GUESS (medium) -- home-bucket hash copy
     u64* entries;  // src: GUESS (medium) -- entry array at +0x20
     for (;;) {
-        entries = *(u64**)&self->unk10.free;
+        entries = *(u64**)&self->stackLogs.free;
         if (entries) break;
     grow:
         BSScatterTable_Resize_c5b40(self);
@@ -44,7 +44,7 @@ extern "C" int sub_1409c4eb0(SkyrimScript__Profiler* self /* src: GUESS (high) *
                     return 1;
                 }
                 e = (u64*)e[2];
-            } while (e != (u64*)self->unk10.pad00);
+            } while (e != (u64*)self->stackLogs.pad00);
             unsigned freeCount = self->lock.owningThread;  // src: GUESS (medium) -- free slot count
             u64* freeSlot = 0;  // src: GUESS (medium) -- free slot found by cursor scan
             if (!freeCount) goto grow;
@@ -73,13 +73,13 @@ extern "C" int sub_1409c4eb0(SkyrimScript__Profiler* self /* src: GUESS (high) *
                 freeSlot[1] = home[1];
                 freeSlot[2] = home[2];
                 prev[2] = (u64)freeSlot;
-                u64 sentinel = self->unk10.pad00;  // src: GUESS (medium) -- end-of-chain pointer
+                u64 sentinel = self->stackLogs.pad00;  // src: GUESS (medium) -- end-of-chain pointer
                 BSFixedString_ctor_b1040(home, key);
                 home[1] = *val;
                 home[2] = sentinel;
             }
         } else {
-            u64 sentinel = self->unk10.pad00;  // src: GUESS (medium) -- end-of-chain pointer
+            u64 sentinel = self->stackLogs.pad00;  // src: GUESS (medium) -- end-of-chain pointer
             BSFixedString_ctor_b1040(home, key);
             home[1] = *val;
             home[2] = sentinel;

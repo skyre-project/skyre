@@ -101,13 +101,13 @@ static_assert(offsetof(HorseCameraState, pitchZoomOffset) == 0x88, "HorseCameraS
 static_assert(offsetof(HorseCameraState, unk8C) == 0x8C, "HorseCameraState layout");
 static_assert(offsetof(HorseCameraState, collisionPos) == 0x90, "HorseCameraState layout");
 static_assert(offsetof(HorseCameraState, collisionPosValid) == 0x9C, "HorseCameraState layout");
-static_assert(offsetof(HorseCameraState, unkA0) == 0xA0, "HorseCameraState layout");
+static_assert(offsetof(HorseCameraState, animatedBoneNode) == 0xA0, "HorseCameraState layout");
 static_assert(offsetof(HorseCameraState, animatedBoneName) == 0xA8, "HorseCameraState layout");
 static_assert(offsetof(HorseCameraState, animationRotation) == 0xB0, "HorseCameraState layout");
 static_assert(offsetof(HorseCameraState, unkC0) == 0xC0, "HorseCameraState layout");
-static_assert(offsetof(HorseCameraState, unkC8) == 0xC8, "HorseCameraState layout");
+static_assert(offsetof(HorseCameraState, animationTranslationZ) == 0xC8, "HorseCameraState layout");
 static_assert(offsetof(HorseCameraState, animationBlend) == 0xCC, "HorseCameraState layout");
-static_assert(offsetof(HorseCameraState, unkD0) == 0xD0, "HorseCameraState layout");
+static_assert(offsetof(HorseCameraState, animationBlendRate) == 0xD0, "HorseCameraState layout");
 static_assert(offsetof(HorseCameraState, freeRotation) == 0xD4, "HorseCameraState layout");
 static_assert(offsetof(HorseCameraState, freeRotationEnabled) == 0xDC, "HorseCameraState layout");
 static_assert(offsetof(HorseCameraState, stateNotActive) == 0xDD, "HorseCameraState layout");

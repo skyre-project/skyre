@@ -174,11 +174,11 @@ extern "C" unsigned sub_141067540(bhkCharacterController* a1, bhkCharacterContro
     core1_tlsAllocTag = 0x36;
     alignas(16) char tmp0[16];
     for (unsigned i = 0; i < 2; ++i)
-        setRef(ARRAY_ELEMENT(char*, (&a1->shapes[0]), i), ((char**)(&a2->unk90[0]))[(int64_t)(int)i]);
+        setRef(ARRAY_ELEMENT(char*, (&a1->shapes[0]), i), ((char**)(&a2->collisionShapes[0]))[(int64_t)(int)i]);
     int slot = 0;
     if ((int64_t)a2->niShape == 0) slot = *(int*)&a2->unk58;
-    if (a1->unk278 != slot && slot < 2 && ((int64_t*)(&a1->shapes[0]))[(int64_t)slot] != 0) {
-        a1->unk278 = slot;
+    if (a1->currentShapeIndex != slot && slot < 2 && ((int64_t*)(&a1->shapes[0]))[(int64_t)slot] != 0) {
+        a1->currentShapeIndex = slot;
         (*(Vf10*)(*(char**)a1 + 0x10))((char*)a1, tmp0, 0);
         char* r = bhkCharacterController_GetCurrentShape((char*)a1);
         sub_141067bd0((char*)a1, r, tmp0);
@@ -217,7 +217,7 @@ extern "C" unsigned sub_141067540(bhkCharacterController* a1, bhkCharacterContro
         float hz = g_Explosion_TestExplosionUnderWater_float_3;
         BSBound* ext = (BSBound*)BSBound_Find(shapeSrc);
         if (ext) {
-            float s = *(float*)&a2->unk54;
+            float s = *(float*)&a2->scale;
             hz = (s * ext->extents.z) * DAT_1419f68f0;
             hx = (s * ext->extents.x) * DAT_1419f68f0;
             hy = v13 * kFloat_0p7071068;

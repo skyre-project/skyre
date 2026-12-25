@@ -743,20 +743,20 @@ BGSSaveLoadManager* BGSSaveLoadManager::Construct() {
     *(uint64_t*)&this->currentCharacterID = 0;
     this->displayCharacterID = 0xFFFFFFFF;  // none
     this->displayCharacterModded = 0;
-    this->unk0E0 = 0;
+    this->saveListCharacterID = 0;
     this->unk0E4 = 0;
     ConstructArray(&this->loadedEntries);
     ConstructArray(&this->saveGameList);
-    this->unk118 = 0;
+    this->isSaveListBuilt = 0;
     this->saveCount = 0;
-    *(uint16_t*)&this->unk120 = 0;
-    this->unk130 = 1;
+    *(uint16_t*)&this->isMeasuringSaveSize = 0;
+    this->isSavingAllowed = 1;
     *(char**)&this->lastFileName = this->lastFileFullName;
     this->lastFileNameLength = 0;
     this->maxFileNameLength = sizeof(this->lastFileFullName);
     this->lastFileFullName[0] = '\0';
 
-    this->unk250 = -1;
+    this->lastFileDeviceID = -1;
     this->unk254 = 0;
     this->saveLoadFile = 0;
     this->unk260 = 1;
@@ -770,20 +770,20 @@ BGSSaveLoadManager* BGSSaveLoadManager::Construct() {
     this->unk2A0 = 0;
     this->unk2A8 = 0;
     this->thread = 0;
-    this->unk2B2 = 0;
-    this->unk2B8 = nullptr;
-    ConstructArray(&this->unk2C0);
-    ConstructArray(&this->unk2D8);
-    this->unk2F0 = 0;
+    this->isReplayingPendingLoad = 0;
+    this->pendingLoadEntry = nullptr;
+    ConstructArray(&this->contentNamesToApply);
+    ConstructArray(&this->pendingPluginNames);
+    this->mustResetBeforeContentChange = 0;
 
     char* const thread = (char*)&this->saveLoadThread;
     BSThread_ctor(thread);
     *(void**)thread = vtbl_14190ad08;
-    *(uint16_t*)&this->unk348 = 1;
+    *(uint16_t*)&this->isThreadRunning = 1;
     this->unk34C = 1;
     this->eventHandle = CreateEventA(nullptr, FALSE, FALSE, nullptr);
-    ConstructQueue(*(RequestQueue*)&this->unk358);
-    ConstructQueue(*(RequestQueue*)&this->unk3B8);
+    ConstructQueue(*(RequestQueue*)&this->workerRequestQueue);
+    ConstructQueue(*(RequestQueue*)&this->mainThreadRequestQueue);
     this->tickCount = GetTickCount();
 
     sub_14062f900((char*)&BSWin32SaveDataSystemUtility::GetSingleton()->sinks, &vtables[0]);
@@ -806,7 +806,7 @@ char BGSSaveLoadManager::Save_Impl(unsigned int saveKind /* src: GUESS (medium) 
     BSWin32SaveDataSystemUtility* saveUtil = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
     const bool isReady = BSSaveDataSystemUtility_GetCanSave((void***)saveUtil);
 
-    if (isReady && this->unk130) {
+    if (isReady && this->isSavingAllowed) {
         PlayerCharacter* player = g_pPlayer;  // src: GUESS (medium)
         if (!player || (((player->actorState1.lifeState & 0x1E00000) - 0x200000) & 0xFFDFFFFF) != 0 && (player->byCharGenFlag & 1) == 0) {
             if (((Struct_1406227f0_DAT_1431a5720*)VATS_pInstance)->unk20 == 0 && ((player->boolFlags >> 3) & 1) == 0) {
@@ -1039,7 +1039,7 @@ bool BGSSaveLoadManager::CanSaveGame() {
     // Each gate below must pass in order; any failure falls through to false.
     BSWin32SaveDataSystemUtility* utility = (BSWin32SaveDataSystemUtility*)((void* (*)(char*))BSWin32SaveDataSystemUtility_GetSingleton)((char*)this);  // src: GUESS (medium)
     bool result = false;  // src: GUESS (high)
-    if (BSSaveDataSystemUtility_GetCanSave((void***)utility) && this->unk130) {
+    if (BSSaveDataSystemUtility_GetCanSave((void***)utility) && this->isSavingAllowed) {
         PlayerCharacter* player = g_pPlayer;  // src: GUESS (medium)
         if (!player || ((((player->actorState1.lifeState) & 0x1E00000) - 0x200000) & 0xFFDFFFFF) != 0 && ((char)player->byCharGenFlag & 1) == 0) {
             if (!((Struct_VATS_pInstance*)(*(void**)&VATS_pInstance))->unk20 && ((player->boolFlags) & 8) == 0) {
@@ -1298,7 +1298,7 @@ char* BGSSaveLoadManager::GenerateCharacterID() {
 bool BGSSaveLoadManager::PopulateSaveList() {
     SKD_FN(140624b40);
     const char* saveFileName = 0;  // src: GUESS (medium)
-    if (this->unk118 == 0 || this->unk0E0) {
+    if (this->isSaveListBuilt == 0 || this->saveListCharacterID) {
         // Refresh the cached state before reading the save list.
         int refreshArgs[2];  // src: GUESS (medium)
         refreshArgs[0] = -1;
@@ -1317,7 +1317,7 @@ bool BGSSaveLoadManager::PopulateSaveList() {
     *tagSlot = 0x5b;
     // lastFileFullName is the buffer the callee (BSString::Assign) writes into.
     bool result = BSString_Assign_9ebc0(this->lastFileFullName, saveFileName, 0);  // src: GUESS (medium)
-    this->unk250 = -1;
+    this->lastFileDeviceID = -1;
     *tagSlot = savedTag;
     return result;
 }
@@ -1515,7 +1515,7 @@ char BGSSaveLoadManager::Quicksave() {
 bool BGSSaveLoadManager::IsLoadingAllowed() {
     SKD_FN(140623310);
     PlayerCharacter* actor = g_pPlayer;  // src: GUESS (medium) global holding the Actor being checked
-    uint32_t fieldValue = actor->unk1F0;  // src: GUESS (medium) dword at +0x1F0, low 20 bits form the index
+    uint32_t fieldValue = actor->cartHandle;  // src: GUESS (medium) dword at +0x1F0, low 20 bits form the index
     uint32_t flagIndex = fieldValue & 0xfffff;  // src: GUESS (medium) index into the flag table
     Struct_140623310_flagEntry* flagEntry = (Struct_140623310_flagEntry*)(BSPointerHandleManager_5_HandleEntries + (flagIndex << 4));  // src: GUESS (medium) 16-byte table entry
     if ((flagEntry->unk00 & 0x4000000) == 0 || ((flagEntry->unk00 ^ fieldValue) & 0x3f00000) != 0 || (flagEntry->unk08->unk08 >> 11) != flagIndex) {
@@ -1580,11 +1580,11 @@ long long BGSSaveLoadManager::GetDisplayPlayerName(int characterID /* src: GUESS
 char BGSSaveLoadManager::ResetFileNameList(void* target__p) {
     SKD_FN(140626d80);
     Opaque_140626d80_target* target /* src: GUESS (low) */ = (Opaque_140626d80_target*)target__p;
-    Struct_140626d80_holder* holder = (Struct_140626d80_holder*)&this->unk2C0;  // src: GUESS (medium) BSTArray<void*> at +0x2C0; data ptr is its first field
+    Struct_140626d80_holder* holder = (Struct_140626d80_holder*)&this->contentNamesToApply;  // src: GUESS (medium) BSTArray<void*> at +0x2C0; data ptr is its first field
     void** elements = (void**)holder->unk00;  // src: GUESS (medium)
     if (elements) {
         // count lives at +0x10 inside the array header (0x2D0)
-        unsigned int count = this->unk2C0.size;  // src: GUESS (medium)
+        unsigned int count = this->contentNamesToApply.size;  // src: GUESS (medium)
         if (count) {
             unsigned int remaining = count;  // src: GUESS (medium)
             do {
@@ -1604,7 +1604,7 @@ char BGSSaveLoadManager::ResetFileNameList(void* target__p) {
 char BGSSaveLoadManager::ClearStrings_140627370(void* target__p) {
     SKD_FN(140627370);
     StringArray* target = (StringArray*)target__p;
-    auto& strings = (StringArray&)this->unk2D8;
+    auto& strings = (StringArray&)this->pendingPluginNames;
     if (strings.items) {
         clib::BSFixedString* string = strings.items;
         for (uint32_t left = strings.size; left; --left)

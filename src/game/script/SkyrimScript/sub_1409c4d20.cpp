@@ -49,7 +49,7 @@ extern "C" char sub_1409c4d20(SkyrimScript__Profiler* self /* src: GUESS (medium
 
 top:
     // no bucket array yet: let the helper allocate/grow it, then retry
-    buckets = *(Node**)&self->unk10.free;
+    buckets = *(Node**)&self->stackLogs.free;
     if (!buckets) {
         BSTScatterTable_Resize_c58c0(self);
         goto top;
@@ -65,7 +65,7 @@ top:
                 return 1;
             }
             cur = cur->next;
-        } while (cur != (Node*)self->unk10.pad00);
+        } while (cur != (Node*)self->stackLogs.pad00);
         owner = self->lock.owningThread;
         freeNode = 0;
         if (!owner) {
@@ -102,14 +102,14 @@ top:
                 home = it;
             *freeNode = *bucket;
             home->next = freeNode;
-            head = (Node*)self->unk10.pad00;
+            head = (Node*)self->stackLogs.pad00;
             bucket->key = *key;
             bucket->val = *value;
             bucket->next = head;
         }
     } else {
         // empty home bucket: insert directly
-        head2 = (Node*)self->unk10.pad00;
+        head2 = (Node*)self->stackLogs.pad00;
         bucket->key = *key;
         bucket->val = *value;
         bucket->next = head2;

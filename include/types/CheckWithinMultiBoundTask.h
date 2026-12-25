@@ -54,7 +54,7 @@ struct CheckWithinMultiBoundTask : public IOTask {
 
 static_assert(sizeof(CheckWithinMultiBoundTask) == 0x38, "CheckWithinMultiBoundTask layout");
 static_assert(offsetof(CheckWithinMultiBoundTask, refCount) == 0x08, "CheckWithinMultiBoundTask layout");
-static_assert(offsetof(CheckWithinMultiBoundTask, unk0C) == 0x0C, "CheckWithinMultiBoundTask layout");
+static_assert(offsetof(CheckWithinMultiBoundTask, taskState) == 0x0C, "CheckWithinMultiBoundTask layout");
 static_assert(offsetof(CheckWithinMultiBoundTask, unk10) == 0x10, "CheckWithinMultiBoundTask layout");
 static_assert(offsetof(CheckWithinMultiBoundTask, unk18) == 0x18, "CheckWithinMultiBoundTask layout");
 static_assert(offsetof(CheckWithinMultiBoundTask, sp3D) == 0x20, "CheckWithinMultiBoundTask layout");

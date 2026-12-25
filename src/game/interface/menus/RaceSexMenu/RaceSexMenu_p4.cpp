@@ -78,7 +78,7 @@ void RaceSexMenu::StartClose() {
     *(void**)g_RaceSexMenu_vector_3 = g_RaceSexMenu_float_10;
     *(void**)g_RaceSexMenu_ptr = g_RaceSexMenu_float_15;
     *(float*)g_RaceSexMenu_float_9 = *(float*)fPlayerZoomTime_Interface;
-    this->unk1A0 = 1;
+    this->isClosing = 1;
     sub_14096ada0();
     BSFaceGenManager_ClearModelCache(BSFaceGenManager_pInstance);
 }

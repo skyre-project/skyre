@@ -99,8 +99,8 @@ struct MemoryTag {
 
 // Takes the model away, unless another thread is busy with the reference right now.
 __forceinline void RemoveModel(TESObjectREFR* reference) {
-    volatile long* const owner = (volatile long*)&reference->unk90.owningThread;
-    volatile long* const count = (volatile long*)&reference->unk90.lockCount;
+    volatile long* const owner = (volatile long*)&reference->referenceLock.owningThread;
+    volatile long* const count = (volatile long*)&reference->referenceLock.lockCount;
     const long thread = (long)GetCurrentThreadId();
     _mm_lfence();
     if (*owner == thread) {

@@ -455,13 +455,13 @@ void TESObjectCELL::sub_1402b9a00(float f /* src: GUESS (medium) */) {
             ++i;
         } else {
             LOADED_CELL_DATA* list = this->loadedData;  // src: GUESS (medium) (handle array holder)
-            unsigned* size = &list->unk50;  // src: GUESS (high) (element count of the array)
+            unsigned* size = &list->animatedRefCount;  // src: GUESS (high) (element count of the array)
             unsigned total = *size;  // src: GUESS (high) (element count before removal)
             unsigned tail = total - i - 1;  // src: GUESS (medium) (elements after the dead slot)
             unsigned n = 1;  // src: GUESS (medium) (number of elements moved on erase)
             if (tail < n)
                 n = tail;
-            BSTArrayBase_MoveItems(size, (char*)list->unk40, i, total - n, n, 4);
+            BSTArrayBase_MoveItems(size, (char*)list->animatedRefs, i, total - n, n, 4);
             --*size;
             --count;
         }

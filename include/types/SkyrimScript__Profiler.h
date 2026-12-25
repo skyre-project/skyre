@@ -35,10 +35,10 @@ struct SkyrimScript__Profiler : public BSScript__IProfilePolicy {
     // flat union member was: const SkyrimScript__Profiler_vtbl* vtbl;      // classhdr: vtable access
 
     clib::BSSpinLock lock;                    // 08  mutable BSSpinLock  // src: GUESS (confidence: high) +0x8 (old: unk08)
-    clib::BSTScatterTable unk10;              // 10  BSTHashMap<UnkKey, UnkValue>
-    clib::BSTScatterTable unk40;              // 40  BSTHashMap<UnkKey, UnkValue>
-    clib::BSTScatterTable unk70;              // 70  BSTHashMap<UnkKey, UnkValue>
-    uint64_t unkA0;                           // A0  std::uint64_t
+    clib::BSTScatterTable stackLogs;          // 10  BSTHashMap<UnkKey, UnkValue>  // src: GUESS (confidence: high) (map from stack id to log, entry closed when the stack frame is popped)
+    clib::BSTScatterTable scriptLogs;         // 40  BSTHashMap<UnkKey, UnkValue>  // src: GUESS (confidence: medium) (map looked up by the first name of the call to get the log to write)
+    clib::BSTScatterTable objectLogs;         // 70  BSTHashMap<UnkKey, UnkValue>  // src: GUESS (confidence: high) (map looked up by script object handle to get the log to write)
+    uint64_t timer;                           // A0  std::uint64_t  // src: GUESS (confidence: medium) (FrameTimer updated with the time passed when a log line is made)
     uint64_t unkA8;                           // A8  std::uint64_t
     uint64_t unkB0;                           // B0  std::uint64_t
     uint64_t unkB8;                           // B8  std::uint64_t
@@ -70,10 +70,10 @@ struct SkyrimScript__Profiler : public BSScript__IProfilePolicy {
 
 static_assert(sizeof(SkyrimScript__Profiler) == 0xE0, "SkyrimScript__Profiler layout");
 static_assert(offsetof(SkyrimScript__Profiler, lock) == 0x08, "SkyrimScript__Profiler layout");
-static_assert(offsetof(SkyrimScript__Profiler, unk10) == 0x10, "SkyrimScript__Profiler layout");
-static_assert(offsetof(SkyrimScript__Profiler, unk40) == 0x40, "SkyrimScript__Profiler layout");
-static_assert(offsetof(SkyrimScript__Profiler, unk70) == 0x70, "SkyrimScript__Profiler layout");
-static_assert(offsetof(SkyrimScript__Profiler, unkA0) == 0xA0, "SkyrimScript__Profiler layout");
+static_assert(offsetof(SkyrimScript__Profiler, stackLogs) == 0x10, "SkyrimScript__Profiler layout");
+static_assert(offsetof(SkyrimScript__Profiler, scriptLogs) == 0x40, "SkyrimScript__Profiler layout");
+static_assert(offsetof(SkyrimScript__Profiler, objectLogs) == 0x70, "SkyrimScript__Profiler layout");
+static_assert(offsetof(SkyrimScript__Profiler, timer) == 0xA0, "SkyrimScript__Profiler layout");
 static_assert(offsetof(SkyrimScript__Profiler, unkA8) == 0xA8, "SkyrimScript__Profiler layout");
 static_assert(offsetof(SkyrimScript__Profiler, unkB0) == 0xB0, "SkyrimScript__Profiler layout");
 static_assert(offsetof(SkyrimScript__Profiler, unkB8) == 0xB8, "SkyrimScript__Profiler layout");

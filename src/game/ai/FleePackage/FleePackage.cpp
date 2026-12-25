@@ -187,7 +187,7 @@ struct Flee : Mid {
     Pk pk;
     __forceinline Flee(void* target /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */) {
         FleePackage* self = (FleePackage*)this;  // src: GUESS (high) (package base pointer used by all field writes)
-        self->unkF8 = 0;
+        self->fleeDestination = 0;
         self->unk100 = 0;
         *(void**)&self->teleportDoorHandle = 0;
         ((TESPackage*)self)->SetPackType(0x16);
@@ -222,14 +222,14 @@ struct Flee : Mid {
             PackageTarget_SetTargReference(self->packTarg, target);
         }
         ((TESPackage*)self)->SetIsCreated(true);
-        *(float*)&self->unkF8 = NiPoint3_ZERO;
-        ((float*)&self->unkF8)[1] = g_HighProcessData_ctor_float;
+        *(float*)&self->fleeDestination = NiPoint3_ZERO;
+        ((float*)&self->fleeDestination)[1] = g_HighProcessData_ctor_float;
         *(float*)&self->unk100 = g_HighProcessData_ctor_float_2;
         *(unsigned*)&self->unk104[0] = 0xBF800000u;
         *(unsigned short*)&self->unk112[0] = 0;
         *(void**)&self->teleportDoorHandle = 0;
         self->unk114[0] = 0;
-        self->unk111 = 1;
+        self->isCombatMode = 1;
     }
 };
 }
@@ -447,11 +447,11 @@ char* FleePackage::CreateAvoidNodeArray() {
         radius = 512.0f;
     }
 
-    unsigned count = this->unkE0.size;
+    unsigned count = this->avoidedRefHandles.size;
     unsigned* cur = 0;  // src: GUESS (medium)
     unsigned* end = 0;  // src: GUESS (medium)
     if (count) {
-        cur = (unsigned*)this->unkE0.data;
+        cur = (unsigned*)this->avoidedRefHandles.data;
         end = cur + count;
     }
     while (cur != end) {
@@ -459,9 +459,9 @@ char* FleePackage::CreateAvoidNodeArray() {
         BSPointerHandleManagerInterface_GetSmartPointer(cur, (char**)&ref);
         if (!ref || ((ref->unk10 >> 0xB) & 1) ||
             ((TESObjectREFR*)ref)->IsDead(0)) {
-            char* base = (char*)this->unkE0.data;
+            char* base = (char*)this->avoidedRefHandles.data;
             long long handleIdx = ((long long)cur - (long long)base) >> 2;  // src: GUESS (medium)
-            unsigned* countPtr = &this->unkE0.size;  // src: GUESS (medium)
+            unsigned* countPtr = &this->avoidedRefHandles.size;  // src: GUESS (medium)
             unsigned c = *countPtr;
             unsigned remaining;  // src: GUESS (medium)
             if (c == 1) {
@@ -475,7 +475,7 @@ char* FleePackage::CreateAvoidNodeArray() {
                 remaining = --*countPtr;
             }
             if (remaining) {
-                char* b2 = (char*)this->unkE0.data;
+                char* b2 = (char*)this->avoidedRefHandles.data;
                 cur = &((unsigned*)b2)[(unsigned)handleIdx];
                 end = &((unsigned*)b2)[remaining];
             } else {
@@ -543,18 +543,18 @@ long long FleePackage::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */
     this->TESPackage::SaveGame((BGSSaveFormBuffer*)buf);
     // fixed-size fields written in order: two 1-byte flags, a 12-byte block, a 4-byte value, three 1-byte flags
     buf->SaveDataEndian(&this->evaluatePoint, 1);
-    buf->SaveDataEndian(&this->unk111, 1);
-    buf->SaveDataEndian(&this->unkF8, 12);
+    buf->SaveDataEndian(&this->isCombatMode, 1);
+    buf->SaveDataEndian(&this->fleeDestination, 12);
     buf->SaveDataEndian(&this->unk104[0], 4);
     buf->SaveDataEndian(&this->unk112[0], 1);
-    buf->SaveDataEndian(&this->unk113[0], 1);
+    buf->SaveDataEndian(&this->knowsFleeTarget[0], 1);
     buf->SaveDataEndian(&this->unk114[0], 1);
     unsigned unk108Value = this->teleportDoorHandle;  // src: GUESS (medium)
     BGSSaveGameBuffer_WriteRefHandle(buf, (int*)&unk108Value, 0);
     unsigned unk10CValue = this->refFleeToHandle;  // src: GUESS (medium)
     BGSSaveGameBuffer_WriteRefHandle(buf, (int*)&unk10CValue, 0);
-    char** entryPtrs = (char**)&this->unkE0;  // src: GUESS (medium) -- pointer array at 0xE0
-    unsigned count = (entryPtrs != 0) ? this->unkE0.size : 0;  // src: GUESS (medium)
+    char** entryPtrs = (char**)&this->avoidedRefHandles;  // src: GUESS (medium) -- pointer array at 0xE0
+    unsigned count = (entryPtrs != 0) ? this->avoidedRefHandles.size : 0;  // src: GUESS (medium)
     BGSSaveGameBuffer_SaveVariableSizedValue(buf, count);
     if (count) {
         long long byteOffset = 0;  // src: GUESS (medium)
@@ -680,11 +680,11 @@ FleePackage* FleePackage::DeletingDtor(unsigned int flags /* src: GUESS (medium)
 char FleePackage::UpdateAvoidedRefList(Actor* ctx /* src: GUESS (low) */) {
     SKD_FN(1407ba500);
     float threshold = fFleeIsSafeTimer;  // src: GUESS (medium)
-    unsigned count = this->unkE0.size;  // src: GUESS (medium)
+    unsigned count = this->avoidedRefHandles.size;  // src: GUESS (medium)
     int* handle;  // src: GUESS (medium)  // current entry in handle array
     int* handleEnd;  // src: GUESS (medium)  // one past last handle
     if (count) {
-        handle = (int*)this->unkE0.data;
+        handle = (int*)this->avoidedRefHandles.data;
         handleEnd = &handle[count];
     } else {
         handle = 0;
@@ -705,7 +705,7 @@ char FleePackage::UpdateAvoidedRefList(Actor* ctx /* src: GUESS (low) */) {
             count = flags >> 5;
             if (flags & 0x20) {
                 remove = true;
-            } else if (!((this->unk111))) {
+            } else if (!((this->isCombatMode))) {
                 remove = false;
             } else {
                 Actor* target = 0;  // src: GUESS (medium)
@@ -724,9 +724,9 @@ char FleePackage::UpdateAvoidedRefList(Actor* ctx /* src: GUESS (low) */) {
             }
         }
         if (remove) {
-            char* base = (char*)this->unkE0.data;
+            char* base = (char*)this->avoidedRefHandles.data;
             long long idx = ((long long)handle - (long long)base) >> 2;  // src: GUESS (medium)
-            unsigned* countPtr = &this->unkE0.size;  // src: GUESS (medium)
+            unsigned* countPtr = &this->avoidedRefHandles.size;  // src: GUESS (medium)
             count = *countPtr;
             unsigned newCount;  // src: GUESS (medium)
             if (count == 1) {
@@ -736,11 +736,11 @@ char FleePackage::UpdateAvoidedRefList(Actor* ctx /* src: GUESS (low) */) {
                     newCount = 0;
                 }
             } else {
-                BSTArrayBase_MoveItems(&this->unkE0.size, base, idx, (int)idx + 1, (int)count - (int)idx - 1, 4);
+                BSTArrayBase_MoveItems(&this->avoidedRefHandles.size, base, idx, (int)idx + 1, (int)count - (int)idx - 1, 4);
                 newCount = --*countPtr;
             }
             if (newCount) {
-                base = (char*)this->unkE0.data;
+                base = (char*)this->avoidedRefHandles.data;
                 handle = ARRAY_ELEMENT(int, base, (unsigned)idx);
                 handleEnd = ARRAY_ELEMENT(int, base, newCount);
             } else {
@@ -759,7 +759,7 @@ char FleePackage::UpdateAvoidedRefList(Actor* ctx /* src: GUESS (low) */) {
 bool FleePackage::ShouldShutDown() {
     SKD_FN(1407ba6b0);
     Holder ref_guard;  // src: GUESS (medium) RAII release of resolved handle
-    int mode = this->unkE0.size;  // src: GUESS (medium) compared against 0 and 1
+    int mode = this->avoidedRefHandles.size;  // src: GUESS (medium) compared against 0 and 1
     bool modeIsZero = (mode == 0);  // src: GUESS (medium)
     if (mode != 1)
         return modeIsZero;  // src: GUESS (low)
@@ -767,9 +767,9 @@ bool FleePackage::ShouldShutDown() {
     char* resolved = 0;  // src: GUESS (medium) object resolved from handle at +0xE0
     bool result;  // src: GUESS (medium)
     // resolve the +0xE0 handle (BSPointerHandle::GetAndInvalidate)
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned int*)(this->unkE0.data), &resolved);
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned int*)(this->avoidedRefHandles.data), &resolved);
     ref_guard.p = resolved;
-    if ((this->unk111)) {
+    if ((this->isCombatMode)) {
         if (resolved) {
             if (((TESForm*)resolved)->formType == 0x3E)
                 target = resolved;
@@ -801,9 +801,9 @@ unsigned* FleePackage::GetClosestAvoidedRef(unsigned* outHandle /* src: GUESS (m
     if (targetRef && this->evaluatePoint) {
         float bestDist = kFloat_Max;  // src: GUESS (low)
         char mgrMatch = 0;  // src: GUESS (low)
-        unsigned handleCount = this->unkE0.size;  // src: GUESS (medium)
-        unsigned* it = handleCount ? (unsigned int*)this->unkE0.data : 0;  // src: GUESS (medium)
-        unsigned* last = handleCount ? &((unsigned*)this->unkE0.data)[handleCount] : 0;  // src: GUESS (medium)
+        unsigned handleCount = this->avoidedRefHandles.size;  // src: GUESS (medium)
+        unsigned* it = handleCount ? (unsigned int*)this->avoidedRefHandles.data : 0;  // src: GUESS (medium)
+        unsigned* last = handleCount ? &((unsigned*)this->avoidedRefHandles.data)[handleCount] : 0;  // src: GUESS (medium)
         if (it != last) {
             do {
                 unsigned handle = *it;  // src: GUESS (medium)
@@ -819,9 +819,9 @@ unsigned* FleePackage::GetClosestAvoidedRef(unsigned* outHandle /* src: GUESS (m
                     }
                     if (*ownerHandle == this->refFleeToHandle)
                         this->refFleeToHandle = 0;
-                    char* arr = (char*)this->unkE0.data;  // src: GUESS (medium)
+                    char* arr = (char*)this->avoidedRefHandles.data;  // src: GUESS (medium)
                     long long index = ((long long)it - (long long)arr) >> 2;  // src: GUESS (medium)
-                    unsigned* countPtr = &this->unkE0.size;  // src: GUESS (medium)
+                    unsigned* countPtr = &this->avoidedRefHandles.size;  // src: GUESS (medium)
                     int n = *countPtr;  // src: GUESS (medium)
                     if (n == 1) {
                         if (arr) {
@@ -833,7 +833,7 @@ unsigned* FleePackage::GetClosestAvoidedRef(unsigned* outHandle /* src: GUESS (m
                         remaining = --*countPtr;
                     }
                     if (remaining) {
-                        arr = (char*)this->unkE0.data;
+                        arr = (char*)this->avoidedRefHandles.data;
                         it = &((unsigned*)arr)[(unsigned)index];
                         last = &((unsigned*)arr)[remaining];
                     } else {
@@ -851,11 +851,11 @@ unsigned* FleePackage::GetClosestAvoidedRef(unsigned* outHandle /* src: GUESS (m
                 if (obj) release_ref_1407ba7e0((char*)obj);
             } while (it != last);
             if (mgrMatch) {
-                if (this->unkE0.size) {
-                    unsigned firstHandle = *(unsigned int*)this->unkE0.data;  // src: GUESS (medium)
+                if (this->avoidedRefHandles.size) {
+                    unsigned firstHandle = *(unsigned int*)this->avoidedRefHandles.data;  // src: GUESS (medium)
                     PackageTarget_SetTargReferenceHandle((char*)this->packTarg, (char*)&firstHandle);
                     TESObjectREFR* firstObj = 0;  // src: GUESS (medium)
-                    BSPointerHandleManagerInterface_GetSmartPointer((unsigned int*)this->unkE0.data, (char**)&firstObj);
+                    BSPointerHandleManagerInterface_GetSmartPointer((unsigned int*)this->avoidedRefHandles.data, (char**)&firstObj);
                     PackageLocation_SetLocReference(this->packLoc, firstObj);
                     if (firstObj) release_ref_1407ba7e0((char*)firstObj);
                 } else {

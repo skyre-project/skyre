@@ -559,7 +559,7 @@ static __forceinline void DrawDynamicShape(BSDynamicTriShape* shape) {
 }
 static __forceinline void DrawLODMultiIndexShape(BSMultiIndexTriShape* shape, bool additional) {
     void* indexBuffer = shape->altIndexBuffer;
-    unsigned int triangleCount = BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(shape, shape->unk108, additional);
+    unsigned int triangleCount = BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(shape, shape->lodMode, additional);
     unsigned int firstIndex = BSLODMultiIndexTriShape_GetStartIndex(shape, additional);
     if (additional)
         BSGraphics_DrawIndexedTriList(&BSGraphics_gRenderer, shape->rendererData, firstIndex, triangleCount, indexBuffer);
@@ -1561,7 +1561,7 @@ void BSBatchRenderer::Draw(BSRenderPass* pass) {
         DrawDynamicShape(geometry->AsDynamicTriShape());
         break;
     case kMeshLODTriShape:
-        if (unsigned int triangleCount = BSMeshLODTriShape_GetNumPrimitivesAtLodMode(geometry, geometry->unk108))
+        if (unsigned int triangleCount = BSMeshLODTriShape_GetNumPrimitivesAtLodMode(geometry, geometry->lodMode))
             DrawTriangles(geometry, BSMeshLODTriShape_GetStartIndex(geometry), triangleCount);
         break;
     case kLODMultiIndexTriShape:

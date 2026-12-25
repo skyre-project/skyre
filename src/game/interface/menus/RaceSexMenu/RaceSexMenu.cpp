@@ -702,7 +702,7 @@ struct RaceMenuCategory {
 static_assert(sizeof(RaceMenuCategory) == 0x28, "RaceMenuCategory layout");
 
 __forceinline RaceMenuCategory* CurrentCategory(RaceSexMenu* menu) {
-    return *(RaceMenuCategory**)&menu->unk140[menu->sex] + (unsigned int)menu->unk188;
+    return *(RaceMenuCategory**)&menu->racesBySex[menu->sex] + (unsigned int)menu->raceIndex;
 }
 
 // The two numbers the menu movie passes, as GFxValues; src: GUESS (high)
@@ -747,7 +747,7 @@ struct RaceMenuCategory_140969ea0 {
 static_assert(sizeof(RaceMenuCategory_140969ea0) == 0x28, "RaceMenuCategory layout");
 
 __forceinline RaceMenuCategory_140969ea0* CurrentCategory_140969ea0(RaceSexMenu* menu) {
-    return *(RaceMenuCategory_140969ea0**)&menu->unk140[menu->sex] + (unsigned int)menu->unk188;
+    return *(RaceMenuCategory_140969ea0**)&menu->racesBySex[menu->sex] + (unsigned int)menu->raceIndex;
 }
 
 // The two numbers the menu movie passes, as GFxValues; src: GUESS (high)
@@ -1780,7 +1780,7 @@ __int64 RaceSexMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) */) {
 // sub_140968830: updates loading menu camera/state, dispatches ThumbstickEvent and HideLoadingIcon, and tails to sub_14116ee30
 void RaceSexMenu::AdvanceMovie(double interval /* src: GUESS (medium) */, unsigned int currentTime /* src: GUESS (medium) */) {
     SKD_FN(140968830);
-    if (this->unk1A4 || this->unk1A3) {
+    if (this->sexChangePending || this->unk1A3) {
         unsigned int i = 0;
         unsigned int n0 = g_RaceSexMenu_ReleaseGlobalTables_BSTArrayBase;
         for (; i < n0; ++i) {
@@ -1837,7 +1837,7 @@ void RaceSexMenu::AdvanceMovie(double interval /* src: GUESS (medium) */, unsign
             parentCell->TestObjectAgainstMultibounds(ref, 1, 0);
         }
 
-        float* src = this->unk1A4 ? g_RaceSexMenu_data_2 : g_RaceSexMenu_data_3;
+        float* src = this->sexChangePending ? g_RaceSexMenu_data_2 : g_RaceSexMenu_data_3;
         g_RaceSexMenu_float_10 = src[0];
         g_RaceSexMenu_AdvanceMovie_float = src[1];
         g_RaceSexMenu_AdvanceMovie_float_2 = src[2];
@@ -1853,7 +1853,7 @@ void RaceSexMenu::AdvanceMovie(double interval /* src: GUESS (medium) */, unsign
         }
 
         g_RaceSexMenu_vector_3 = &g_RaceSexMenu_float_10;
-        g_RaceSexMenu_ptr = this->unk1A4 ? g_RaceSexMenu_data_2 : g_RaceSexMenu_data_3;
+        g_RaceSexMenu_ptr = this->sexChangePending ? g_RaceSexMenu_data_2 : g_RaceSexMenu_data_3;
         (*(unsigned int*)&g_RaceSexMenu_float_9) = 0;
 
         ThumbstickEventLocal evt;
@@ -2033,7 +2033,7 @@ void RaceSexMenu::ChangeName(const char* name /* src: GUESS (high) */) {
         TagScope ts(tlsSlot);
         UpdateTaggedString(&uiObj->fullName, name);
     }
-    self->unk1A1 = 1;
+    self->hasCustomName = 1;
     TESForm* uiMgr = (TESForm*)Actor_GetActorBase((char*)g_pPlayer);  // src: GUESS (low)
     uiMgr->AddChange(0x20);
     Args fxArgs;  // src: GUESS (medium)
@@ -2103,10 +2103,10 @@ RaceSexMenu* RaceSexMenu::DeletingDtor(char flags /* src: GUESS (medium) */) {
         }
         BSTArrayBase_dtor_e0ca0(subobj);
         BSTArrayHeapAllocator_dtor(&self->unk170);
-        CRT_EHVectorDestructorIterator(&self->unk140[0], 0x18, 2, sub_140972740);
+        CRT_EHVectorDestructorIterator(&self->racesBySex[0], 0x18, 2, sub_140972740);
         this->camera.__vftable = RaceSexCamera_vftable;
         TESCamera_dtor_58cf0(&self->camera);
-        CRT_EHVectorDestructorIterator(&self->unk040[0], 0x18, 7, sub_140390cf0);
+        CRT_EHVectorDestructorIterator(&self->headPartsByType[0], 0x18, 7, sub_140390cf0);
         *(void**)(&static_cast<MenuEventHandler&>(*self)) = MenuEventHandler_vftable;
         self->Destruct();
         if ((flags & 1) != 0) {
@@ -2199,7 +2199,7 @@ void RaceSexMenu::ChangeSex(FxDelegateArgs* self /* src: GUESS (high) */) {
     PlayerBase()->CopyHeadPartsFrom((Struct_1403c5b80*)&parts);
     sub_14096ada0();
     RaceSexMenu_RefreshHeadParts();
-    menu->unk1A4 = 1;
+    menu->sexChangePending = 1;
 }
 
 // sub_140969860  name: RaceSexMenu::ChangeWeight  // src: EXE (FxDelegate callback "ChangeWeight" registered by sub_140968c50, vtable slot of that class)
@@ -2331,11 +2331,11 @@ void RaceSexMenu::ChangeTintingMask(FxDelegateArgs* self /* src: GUESS (medium) 
         Struct_14096a1e0_picker* picker = (Struct_14096a1e0_picker*)*(char**)&self->_args;  // src: GUESS (low)
         uint32_t pageIdx = owner->sex;  // src: COMMONLIB (RaceSexMenu +0x198)
         s64 yIdx = picker->unk28;  // src: GUESS (low)
-        uint32_t groupIdx = *(uint32_t*)&owner->unk188;  // src: GUESS (low)
+        uint32_t groupIdx = *(uint32_t*)&owner->raceIndex;  // src: GUESS (low)
         s64 xIdx = picker->unk10;  // src: GUESS (low)
 
         // Page array holds per-page group tables; each entry is 0x138 bytes
-        Struct_14096a1e0_group* pageArr = (Struct_14096a1e0_group*)owner->unk140[pageIdx].data;  // src: GUESS (low)
+        Struct_14096a1e0_group* pageArr = (Struct_14096a1e0_group*)owner->racesBySex[pageIdx].data;  // src: GUESS (low)
         Struct_14096a1e0_entry* entry = pageArr[groupIdx].unk08;  // src: GUESS (low)
         int key = entry[(uint32_t)yIdx].unk124;  // src: GUESS (low)
 
@@ -2353,10 +2353,10 @@ void RaceSexMenu::ChangeTintingMask(FxDelegateArgs* self /* src: GUESS (medium) 
             }
             RaceSexMenu_OnTintingDataChanged(owner);
             pageIdx = owner->sex;
-            groupIdx = *(uint32_t*)&owner->unk188;
+            groupIdx = *(uint32_t*)&owner->raceIndex;
         }
         // Mark the entry dirty so the menu redraws it
-        Struct_14096a1e0_group* pageArr2 = (Struct_14096a1e0_group*)owner->unk140[pageIdx].data;  // src: GUESS (low)
+        Struct_14096a1e0_group* pageArr2 = (Struct_14096a1e0_group*)owner->racesBySex[pageIdx].data;  // src: GUESS (low)
         pageArr2[groupIdx].unk21 = 1;
     }
 }
@@ -2372,7 +2372,7 @@ long long RaceSexMenu::ChangeHeadPreset_14096ae30(char flag /* src: GUESS (mediu
         if (optionList) {
             Struct_14096ae30_sliderArray* sliderArray = (Struct_14096ae30_sliderArray*)optionList->unkA8;  // src: GUESS (medium)
             if (sliderArray && index < sliderArray->unk10) {
-                unsigned int activeIdx = *(unsigned int*)&this->unk188;  // src: GUESS (low)
+                unsigned int activeIdx = *(unsigned int*)&this->raceIndex;  // src: GUESS (low)
                 char* entryBase = *(char**)(((char*)this) + 0x18ULL * this->sex + 0x140);  // src: GUESS (low)
                 char* sliderEntry = *(char**)(entryBase + 0x28ULL * activeIdx + 8);  // src: GUESS (low)
                 float value = (float)(long long)index;  // src: GUESS (medium)
@@ -2384,7 +2384,7 @@ long long RaceSexMenu::ChangeHeadPreset_14096ae30(char flag /* src: GUESS (mediu
             }
         }
         char* entry = *(char**)(((char*)this) + 0x18ULL * this->sex + 0x140);  // src: GUESS (low)
-        *(char*)(entry + 0x28ULL * *(unsigned int*)&this->unk188 + 0x21) = 0;
+        *(char*)(entry + 0x28ULL * *(unsigned int*)&this->raceIndex + 0x21) = 0;
         return (long long)entry;
     }
     this->SetUpOptionSliders(0, false);
@@ -2794,7 +2794,7 @@ void RaceSexMenu::ChangeMaskColor() {
         ((long long (*)(void* self /* src: GUESS (medium) */))RaceSexMenu_OnTintingDataChanged)(obj);
         unsigned long long index1 = obj->sex;  // src: GUESS (low)
         char* record = ((char**)((Struct_14096a390_obj_h*)obj)->unk140)[(index1 * 3)];  // src: GUESS (low)
-        unsigned long long index2 = (*(unsigned*)&obj->unk188);  // src: GUESS (low)
+        unsigned long long index2 = (*(unsigned*)&obj->raceIndex);  // src: GUESS (low)
         record[(index2 * 5) * 8 + 0x21] = 1;
     }
 }

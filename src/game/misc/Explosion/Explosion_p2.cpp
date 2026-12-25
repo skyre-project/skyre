@@ -539,7 +539,7 @@ struct Vec3 {
 // sub_1407e4b20: creates and attaches a bhkSimpleShapePhantom with a bhkSphereShape
 void Explosion::InitHavok() {
     SKD_FN(1407e4b20);
-    if ((void*)((*(uint64_t*)&this->unkC0)) == nullptr) {
+    if ((void*)((*(uint64_t*)&this->phantom)) == nullptr) {
         TESObjectCELL* cell = this->parentCell;  // src: GUESS (medium)
         if (cell && cell->GetbhkWorld()) {
             PhantomCinfo cinfo;
@@ -601,17 +601,17 @@ void Explosion::InitHavok() {
 
             bhkSimpleShapePhantom* phantom = new bhkSimpleShapePhantom(&cinfo);  // src: GUESS (medium)
 
-            bhkSimpleShapePhantom* oldPhantom = (bhkSimpleShapePhantom*)((*(uint64_t*)&this->unkC0));  // src: GUESS (medium)
+            bhkSimpleShapePhantom* oldPhantom = (bhkSimpleShapePhantom*)((*(uint64_t*)&this->phantom));  // src: GUESS (medium)
             if (oldPhantom != phantom) {
                 if (phantom)
                     _InterlockedIncrement(&phantom->refCount);
-                *(bhkSimpleShapePhantom**)&(*(uint64_t*)&this->unkC0) = phantom;
+                *(bhkSimpleShapePhantom**)&(*(uint64_t*)&this->phantom) = phantom;
                 if (oldPhantom && _InterlockedExchangeAdd(&oldPhantom->refCount, -1) == 1) {
                     ((void (*)(bhkSimpleShapePhantom*))(*(const NiRefObject_vtbl**)oldPhantom)->DeleteThis)(oldPhantom);  // class: RECORDED (memory, call not seen)
                 }
             }
 
-            bhkSimpleShapePhantom* curPhantom = (bhkSimpleShapePhantom*)((*(uint64_t*)&this->unkC0));  // src: GUESS (medium)
+            bhkSimpleShapePhantom* curPhantom = (bhkSimpleShapePhantom*)((*(uint64_t*)&this->phantom));  // src: GUESS (medium)
             Struct_1407e4b20_vtable* vtable = (Struct_1407e4b20_vtable*)curPhantom->vftable;  // src: GUESS (medium)
             bhkWorld* world = this->parentCell->GetbhkWorld();  // src: GUESS (medium)
             ((void (*)(bhkSimpleShapePhantom*, void*))((const bhkSerializable_vtbl*)vtable)->MoveToWorld)(curPhantom, world);
@@ -630,7 +630,7 @@ void Explosion::InitHavok() {
 // sub_1407e65b0: iterates cell objects and runs sub_1407e8080 on qualifying references
 void Explosion::ApplyForces() {
     SKD_FN(1407e65b0);
-    bhkSerializable* container = this->unkC0;  // src: GUESS (medium)
+    bhkSerializable* container = this->phantom;  // src: GUESS (medium)
     if (container) {
         bool filterMode = ((((Struct_1407e65b0_objectReference*)this->data.objectReference)->unkDC >> 5) & 1) != 0;  // src: GUESS (medium)
         int index = 0;  // src: GUESS (high)
@@ -639,7 +639,7 @@ void Explosion::ApplyForces() {
         if (listObj->unk1A8 > 0) {
             long long entryOffset = 0;  // src: GUESS (medium)
             do {
-                Struct_1407e65b0_listRef* listRef = (Struct_1407e65b0_listRef*)(*(char**)&this->unkC0->referencedObject);  // src: GUESS (medium)
+                Struct_1407e65b0_listRef* listRef = (Struct_1407e65b0_listRef*)(*(char**)&this->phantom->referencedObject);  // src: GUESS (medium)
                 ((hkpPhantom*)listRef)->ensureDeterministicOrder();
                 Struct_1407e65b0_entry* entry = (Struct_1407e65b0_entry*)*(char**)(entryOffset + listRef->unk1A0);  // src: GUESS (medium)
                 Struct_1407e65b0_refNode* refNode;  // src: GUESS (low)
@@ -724,7 +724,7 @@ void Explosion::ApplyForces() {
             next_iter:
                 ++index;
                 entryOffset += 8;
-                listObj = (Struct_1407e65b0_listObj*)(*(char**)&this->unkC0->referencedObject);
+                listObj = (Struct_1407e65b0_listObj*)(*(char**)&this->phantom->referencedObject);
                 ((hkpPhantom*)listObj)->ensureDeterministicOrder();
             } while (index < listObj->unk1A8);
         }
@@ -1021,7 +1021,7 @@ int* Explosion::GetAffectedLimbArray(TESObjectREFR* obj /* src: GUESS (medium) *
         CreateRefHandle(&tmp, obj);
         id = tmp;
     }
-    Struct_1407e8ad0_node* node = (Struct_1407e8ad0_node*)&this->unkC8;  // src: GUESS (medium) list cursor, list at +0xc8
+    Struct_1407e8ad0_node* node = (Struct_1407e8ad0_node*)&this->firstTarget;  // src: GUESS (medium) list cursor, list at +0xc8
     while (node != 0) {
         if (node->unk08 == 0 && node->unk00 == 0) break;  // end-of-list sentinel
         int* entry = (int*)node->unk00;  // src: GUESS (medium) current list entry

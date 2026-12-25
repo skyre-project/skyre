@@ -45,5 +45,5 @@ struct TESWindListener : public bhkWindListener {
 
 static_assert(sizeof(TESWindListener) == 0x18, "TESWindListener layout");
 static_assert(offsetof(TESWindListener, unk08) == 0x08, "TESWindListener layout");
-static_assert(offsetof(TESWindListener, unk0C) == 0x0C, "TESWindListener layout");
-static_assert(offsetof(TESWindListener, unk10) == 0x10, "TESWindListener layout");
+static_assert(offsetof(TESWindListener, isEnabled) == 0x0C, "TESWindListener layout");
+static_assert(offsetof(TESWindListener, trackedObjects) == 0x10, "TESWindListener layout");

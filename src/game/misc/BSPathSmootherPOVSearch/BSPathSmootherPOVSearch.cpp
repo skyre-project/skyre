@@ -735,11 +735,11 @@ struct SearchObj {
         r8->unk28 = nullptr;
         r8->unk30 = 0;
         *(uint64_t*)&p->nodeMapCapacity = 0;
-        p->unk54 = 0;
+        p->nodeMapGood = 0;
         *(void**)&p->nodeMapSentinel = g_BSPathSmootherPOVSearch_ctor_data;
         p->nodeMapEntries = 0;
         p->searchQueueMaxFitness = 0xBF800000u;
-        memset(p->unk78, 0, 0xA0);
+        memset(p->openNodeBuckets, 0, 0xA0);
         _ReadWriteBarrier();
         p->bestNodeSoFar = 0;
         p->lastSearchedNode = 0;
@@ -1414,40 +1414,40 @@ long long BSPathSmootherPOVSearch::Destruct() {
     // Store the class vtable first; the base dtor is tail-called at the end.
     *(void**)this = BSPathSmootherPOVSearch_vftable;
     if (*(void**)&this->unk2C8) {
-        BSScrapArrayAllocator_Deallocate((char*)&this->unk2C0);
+        BSScrapArrayAllocator_Deallocate((char*)&this->avoidNodeExitPovs);
         this->unk2D8 = 0;
     } else {
         ((void (*)(void*))BSTArrayBase_dtor_e0ca0)((char*)&this->unk2D8);
     }
     if (this->unk2A8.data) {
-        BSScrapArrayAllocator_Deallocate((char*)&this->unk2A0);
+        BSScrapArrayAllocator_Deallocate((char*)&this->goalEdgePovs);
         this->unk2A8.size = 0;
     } else {
         ((void (*)(void*))BSTArrayBase_dtor_e0ca0)((char*)&this->unk2A8.size);
     }
     if (this->unk288.data) {
-        BSScrapArrayAllocator_Deallocate((char*)&this->unk280);
+        BSScrapArrayAllocator_Deallocate((char*)&this->startEdgePovs);
         this->unk288.size = 0;
     } else {
         ((void (*)(void*))BSTArrayBase_dtor_e0ca0)((char*)&this->unk288.size);
     }
-    if (this->unk268.data) {
-        BSScrapArrayAllocator_Deallocate((char*)&this->unk260);
-        this->unk268.size = 0;
+    if (this->avoidNodePovArray.data) {
+        BSScrapArrayAllocator_Deallocate((char*)&this->avoidNodePovs);
+        this->avoidNodePovArray.size = 0;
     } else {
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)((char*)&this->unk268.size);
+        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)((char*)&this->avoidNodePovArray.size);
     }
-    if (this->unk248.data) {
-        BSScrapArrayAllocator_Deallocate((char*)&this->unk240);
-        this->unk248.size = 0;
+    if (this->secondSidePovArray.data) {
+        BSScrapArrayAllocator_Deallocate((char*)&this->secondSidePovs);
+        this->secondSidePovArray.size = 0;
     } else {
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)((char*)&this->unk248.size);
+        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)((char*)&this->secondSidePovArray.size);
     }
-    if (this->unk228.data) {
-        BSScrapArrayAllocator_Deallocate((char*)&this->unk220);
-        this->unk228.size = 0;
+    if (this->firstSidePovArray.data) {
+        BSScrapArrayAllocator_Deallocate((char*)&this->firstSidePovs);
+        this->firstSidePovArray.size = 0;
     } else {
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)((char*)&this->unk228.size);
+        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)((char*)&this->firstSidePovArray.size);
     }
     return this->Destruct_14123dab0();
 }
@@ -1457,12 +1457,12 @@ char BSPathSmootherPOVSearch::GetNodeConnections(char* state /* src: GUESS (low)
     SKD_FN(1412389c0);
     BSPathSmootherPOVSearch_CheckAndAddNodeConnection((char*)this, state, (int64_t)this->goalPov, ctx);
     Struct_1412389c0_record* record = (Struct_1412389c0_record*)((Struct_1412389c0_state*)state)->unk08;  // src: GUESS (medium)
-    char* slotBase = (char*)&this->unk240;  // src: GUESS (medium)
+    char* slotBase = (char*)&this->secondSidePovs;  // src: GUESS (medium)
     int kind = record->unk00;  // src: GUESS (medium)
     int count;  // src: GUESS (low)
     unsigned flags;  // src: GUESS (low)
     if (kind != 0) {
-        char* dst = (char*)&this->unk240;  // src: GUESS (low)
+        char* dst = (char*)&this->secondSidePovs;  // src: GUESS (low)
         if (kind == 1) {
             flags = 4;
             sub_14123bfb0(this, dst, record->unk34 + 1, state, ctx, 4);  // src: GUESS (low)
@@ -1470,9 +1470,9 @@ char BSPathSmootherPOVSearch::GetNodeConnections(char* state /* src: GUESS (low)
         } else {
             if (kind == 2) {
                 sub_14123bfb0(this, dst, 0, state, ctx, 4);  // src: GUESS (low)
-                sub_14123bfb0(this, (char*)&this->unk220, 0, state, ctx, 4);
+                sub_14123bfb0(this, (char*)&this->firstSidePovs, 0, state, ctx, 4);
                 count = 0;
-                slotBase = (char*)&this->unk280;
+                slotBase = (char*)&this->startEdgePovs;
                 flags = 0xFFFFFFFFu;
                 goto LABEL_9;
             }
@@ -1480,17 +1480,17 @@ char BSPathSmootherPOVSearch::GetNodeConnections(char* state /* src: GUESS (low)
             count = 0;
             flags = 0xFFFFFFFFu;
         }
-        slotBase = (char*)&this->unk220;
+        slotBase = (char*)&this->firstSidePovs;
         goto LABEL_9;
     }
     flags = 4;
-    sub_14123bfb0(this, (char*)&this->unk220, record->unk34 + 1, state, ctx, 4);
+    sub_14123bfb0(this, (char*)&this->firstSidePovs, record->unk34 + 1, state, ctx, 4);
     count = ((Struct_1412389c0_unk08*)(((Struct_1412389c0_state*)state)->unk08))->unk38;
 LABEL_9:
     sub_14123bfb0(this, slotBase, count, state, ctx, flags);
-    sub_14123bfb0(this, (char*)&this->unk260, 0, state, ctx, 0xFFFFFFFFu);
-    sub_14123bfb0(this, (char*)&this->unk2A0, 0, state, ctx, 0xFFFFFFFFu);
-    sub_14123bfb0(this, (char*)&this->unk2C0, 0, state, ctx, 0xFFFFFFFFu);
+    sub_14123bfb0(this, (char*)&this->avoidNodePovs, 0, state, ctx, 0xFFFFFFFFu);
+    sub_14123bfb0(this, (char*)&this->goalEdgePovs, 0, state, ctx, 0xFFFFFFFFu);
+    sub_14123bfb0(this, (char*)&this->avoidNodeExitPovs, 0, state, ctx, 0xFFFFFFFFu);
     return 1;
 }
 
@@ -1613,7 +1613,7 @@ void BSPathSmootherPOVSearch::AddPOVsFromTrianglePath() {
                     if (++j >= rightArr.size)
                         goto nextA;
                 }
-                ((Struct_141238fb0_link*)(((char**)this->unk228.data)[(u64)link]))->unk38 =
+                ((Struct_141238fb0_link*)(((char**)this->firstSidePovArray.data)[(u64)link]))->unk38 =
                     *(u32*)&((Struct_141238fb0_data_el_b*)rightArr.data)[(u64)j].unk30;
             }
         }
@@ -1629,7 +1629,7 @@ void BSPathSmootherPOVSearch::AddPOVsFromTrianglePath() {
                     if (++j >= leftArr.size)
                         goto nextB;
                 }
-                ((Struct_141238fb0_link_b*)(((char**)this->unk248.data)[(u64)link]))->unk38 =
+                ((Struct_141238fb0_link_b*)(((char**)this->secondSidePovArray.data)[(u64)link]))->unk38 =
                     *(u32*)&((Struct_141238fb0_data_el*)leftArr.data)[(u64)j].unk30;
             }
         }
@@ -1708,7 +1708,7 @@ void BSPathSmootherPOVSearch::AddPOVsFromStaticAvoidNodes() {
                             *(u32*)&corner->unk0C = pt->unk08;
                             corner->unk10 =
                                 (this->pathingRequest->actorAttributes.radius + pt->unk0C) + 5.0f;
-                            Struct_14123a350_arr* arr = (Struct_14123a350_arr*)&self->unk260;
+                            Struct_14123a350_arr* arr = (Struct_14123a350_arr*)&self->avoidNodePovs;
                             Functor_14123a350 f;
                             f.vtbl = vtbl_1417efb40;
                             f.arr = arr;
@@ -1793,8 +1793,8 @@ bool BSPathSmootherPOVSearch::RemoveShortOrBlockedEdges() {
                 bool removed = false;  // src: GUESS (medium)
                 unsigned int j = 0;  // src: GUESS (medium)
                 // Test both endpoints against each type-5 bound sphere
-                while (j < this->unk268.size) {
-                    BoundObj* b = (*(BoundObj***)&this->unk268.data)[j];  // src: GUESS (medium)
+                while (j < this->avoidNodePovArray.size) {
+                    BoundObj* b = (*(BoundObj***)&this->avoidNodePovArray.data)[j];  // src: GUESS (medium)
                     if (b->type == 5) {
                         float bx = b->x;  // src: GUESS (medium)
                         float by = b->y;  // src: GUESS (medium)
@@ -1909,7 +1909,7 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(char* a2__p, char* objec
                 pointInfo.f0 = *(uint64_t*)&this->unk1B0;
                 pointInfo.f8 = this->unk1B8;
                 pointInfo.f10 = 0xFFFFFFFF;
-                float* p1C0 = (float*)&this->unk1C0;
+                float* p1C0 = (float*)&this->startPointX;
                 pointInfo.x = p1C0[0];
                 pointInfo.y = p1C0[1];
                 pointInfo.z = p1C0[2];
@@ -1920,7 +1920,7 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(char* a2__p, char* objec
 
             if (edgeSide != 2) {
                 bool passedArcAgainstNavMesh = PathSmootherActorWidthCast_CheckArcAgainstNavMesh(&ctxInfo, &pointInfo, unk08 + 1, &segInfo, &v62);
-                void* observer = this->unk2F0;  // src: GUESS (low) (told about every arc tested)
+                void* observer = this->observer;  // src: GUESS (low) (told about every arc tested)
                 if (observer)
                     ((void (*)(void*, int*, SegInfo*, unsigned int))(*(BSPathSmootherObserver_vtbl**)observer)->VisitArc)(observer, unk08 + 1, &segInfo, passedArcAgainstNavMesh);  // class: GUESS (confidence: low) (read, not recorded)
 
@@ -1969,7 +1969,7 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(char* a2__p, char* objec
                 bool v34 = (v32 && *(int32_t*)cursor == 1);
 
                 bool v35 = PathSmootherActorWidthCast_TripleCheckSegmentAgainstNavMesh(&ctxInfo, &v62, v68, &v70, v51, v50, v33, v34, &costB);
-                void* v36 = this->unk2F0;
+                void* v36 = this->observer;
                 if (v36)
                     ((void (*)(void*, float*, float*, unsigned int))(*(BSPathSmootherObserver_vtbl**)v36)->VisitSegment)(v36, &v62.x, v68, v35);  // class: GUESS (confidence: low) (read, not recorded)
 
@@ -1977,7 +1977,7 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(char* a2__p, char* objec
                     void* chk = *(void**)&this->groundPathRayValidator;
                     if (((bool (*)(void*, char*, PointInfo*))(*(const ISmoothingRayValidator_vtbl**)chk)->ValidateCastResult)(chk, object, &v70)) {
                         bool v37 = (edgeSide == 2) || PathSmootherActorWidthCast_DoubleCheckArcAgainstNavMesh(&ctxInfo, &pointInfo, unk08 + 1, &segInfo);
-                        void* v38 = this->unk2F0;
+                        void* v38 = this->observer;
                         if (v38)
                             ((void (*)(void*, int*, SegInfo*, unsigned int))(*(BSPathSmootherObserver_vtbl**)v38)->VisitArc)(v38, unk08 + 1, &segInfo, v37);  // class: GUESS (confidence: low) (read, not recorded)
 
@@ -2078,14 +2078,14 @@ bool BSPathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes(char* a2, char* a3, 
     seg[5] = a5[2];
     if (dy * dy + dx * dx < 0.1f)
         return true;
-    if (this->unk268.size == 0)
+    if (this->avoidNodePovArray.size == 0)
         return true;
 
     unsigned idx = 0;
     do {
         if (!ok)
             break;
-        Struct_14123c050_n* n = (Struct_14123c050_n*)((char**)(*(char**)&this->unk268.data))[(unsigned long long)idx];
+        Struct_14123c050_n* n = (Struct_14123c050_n*)((char**)(*(char**)&this->avoidNodePovArray.data))[(unsigned long long)idx];
         if (n && (char*)n != a2 && (char*)n != a3) {
             bool take = false;
             if (BSNavmeshMath_DoCircleAndSegmentIntersect(&n->unk04, n->unk10, a4, a5)) {
@@ -2320,7 +2320,7 @@ bool BSPathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes(char* a2, char* a3, 
             }
         }
         idx = idx + 1;
-    } while (idx < this->unk268.size);
+    } while (idx < this->avoidNodePovArray.size);
     return ok;
 }
 
@@ -2425,10 +2425,10 @@ bool BSPathSmootherPOVSearch::Update() {
     if (this->connectedNodesCapacity >= 0)
         head = *(char**)head;
     if (head)
-        this->unk198 = 0;
+        this->connectedNodeCount = 0;
     this->GetNodeConnections((void*)this->lastSearchedNode, (void*)&this->connectedNodesCapacity);
     unsigned index = 0;  // src: GUESS (medium)
-    if (this->unk198) {
+    if (this->connectedNodeCount) {
         while (1) {
             char* bucketBase = (char*)&this->connectedNodesData;  // src: GUESS (medium)
             if (this->connectedNodesCapacity >= 0)
@@ -2482,13 +2482,13 @@ bool BSPathSmootherPOVSearch::Update() {
             *bucketSlot = node;
             if (endTime < ((Struct_14123e800_bestNodeSoFar*)(*(void**)&this->bestNodeSoFar))->unk04)
                 *(void**)&this->bestNodeSoFar = node;
-            if (++index >= this->unk198)
+            if (++index >= this->connectedNodeCount)
                 goto LABEL_32;
         }
         *(void**)&this->lastSearchedNode = 0;
     }
 LABEL_32: {
-    char** bucketIter = (char**)this->unk78;  // src: GUESS (medium)
+    char** bucketIter = (char**)this->openNodeBuckets;  // src: GUESS (medium)
     Struct_14123e800_popped* popped = 0;  // src: GUESS (medium)
     unsigned bucketCount = 0;  // src: GUESS (medium)
     while (!*bucketIter) {
@@ -2599,13 +2599,13 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
             *(u32*)&v8->unk08 = e->unk04;
             *(u32*)&v8->unk0C = e->unk08;
             v8->unk10 = (((PathingRequest*)this->pathingRequest)->actorAttributes.radius + e->unk18) + 5.0f;
-            PushPtr_141239d30((char*)&this->unk260, (char*)v8);
-            void* lst = this->unk2F0;
+            PushPtr_141239d30((char*)&this->avoidNodePovs, (char*)v8);
+            void* lst = this->observer;
             if (lst)
                 ((void (*)(void*, void*))(*(const BSPathSmootherObserver_vtbl**)lst)->VisitNode)(lst, &v8->unk04);  // class: GUESS (confidence: medium) (read, not recorded)
 
             float unk04 = v8->unk04;
-            float deltaX = this->unk1C0 - unk04;
+            float deltaX = this->startPointX - unk04;
             float unk08 = v8->unk08;
             float deltaY = this->unk1C4 - unk08;
             float unk0C = v8->unk0C;
@@ -2615,7 +2615,7 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
             if (distanceSquared < unk10 * unk10) {
                 bool go = true;
                 if (!(distanceSquared > 0.010000001f)) {
-                    deltaX = this->unk1E0 - unk04;
+                    deltaX = this->goalPointX - unk04;
                     deltaY = this->unk1E4 - unk08;
                     deltaZ = this->unk1E8 - unk0C;
                     distanceSquared = deltaY * deltaY + deltaX * deltaX;
@@ -2635,11 +2635,11 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
                     cornerNode->unk0C = cornerZ;
                     cornerNode->unk10 = 0;
                     cornerNode->unk40 = v8;
-                    PushPtr_141239d30((char*)&this->unk2C0, (char*)cornerNode);
+                    PushPtr_141239d30((char*)&this->avoidNodeExitPovs, (char*)cornerNode);
                 }
             }
 
-            float v27 = this->unk1E0 - v8->unk04;
+            float v27 = this->goalPointX - v8->unk04;
             float v28 = this->unk1E4 - v8->unk08;
             float v29 = this->unk1E8 - v8->unk0C;
             float v30 = v28 * v28 + v27 * v27;
@@ -2648,7 +2648,7 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
                 v8->unk00 = 4;
                 bool go = true;
                 if (!(v30 > 0.010000001f)) {
-                    v27 = this->unk1C0 - v8->unk04;
+                    v27 = this->startPointX - v8->unk04;
                     v28 = this->unk1C4 - v8->unk08;
                     v29 = this->unk1C8 - v8->unk0C;
                     v30 = v28 * v28 + v27 * v27;
@@ -2668,7 +2668,7 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
                     v38->unk0C = v39;
                     v38->unk10 = 0;
                     v38->unk40 = v8;
-                    PushPtr_141239d30((char*)&this->unk2C0, (char*)v38);
+                    PushPtr_141239d30((char*)&this->avoidNodeExitPovs, (char*)v38);
                 }
             }
         }

@@ -66,12 +66,12 @@ struct Entry {
 
 extern "C" void sub_1409c2120(SkyrimScript__PathingCallbackMgr* self) {
     TagScope tag(0x14);  // src: GUESS (low) allocation tag scoped to this routine
-    SpinLockGuard guard(reinterpret_cast<volatile unsigned long*>((char*)&self->unk0C));  // src: GUESS (medium) lock at +0xC
+    SpinLockGuard guard(reinterpret_cast<volatile unsigned long*>((char*)&self->callbacksLock));  // src: GUESS (medium) lock at +0xC
 
-    Entry* entries = reinterpret_cast<Entry*>(self->unk40);  // src: GUESS (medium) scatter table at +0x40
+    Entry* entries = reinterpret_cast<Entry*>(self->callbackEntries);  // src: GUESS (medium) scatter table at +0x40
     uint32_t cap;  // src: GUESS (medium) entry count at +0x24
     if (entries) {
-        cap = self->unk24;
+        cap = self->callbackCapacity;
         if (cap) {
             do {
                 --cap;
@@ -87,12 +87,12 @@ extern "C" void sub_1409c2120(SkyrimScript__PathingCallbackMgr* self) {
                 }
                 ++entries;
             } while (cap);
-            cap = self->unk24;
+            cap = self->callbackCapacity;
         }
     } else {
-        self->unk24 = 0;
+        self->callbackCapacity = 0;
         cap = 0;
     }
-    self->unk28 = cap;
+    self->freeCallbackCount = cap;
     self->unk2C = cap;
 }

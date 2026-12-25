@@ -332,7 +332,7 @@ void bhkQuadOrientationController::UpdateSupportQueryLocationsImpl(bhkCharRigidB
     owner->GetTransformImpl(xform);
 
     __declspec(align(16)) float corner[4] = {0.0f, cornerY, halfX, 0.0f};  // src: GUESS (medium)
-    float zOffset = owner->unk30C;  // src: GUESS (medium)
+    float zOffset = owner->supportHeightOffset;  // src: GUESS (medium)
     Struct_1410c9ca0_out* out = (Struct_1410c9ca0_out*)((Struct_1410c9ca0_this*)this)->unk10;  // src: GUESS (medium)
     for (int i = 0; i < 2; ++i) {  // src: GUESS (medium)
         hkVector4_setTransformedPos_a71c0((__m128*)out, xform, (const __m128*)corner);
@@ -418,7 +418,7 @@ __int64 bhkQuadOrientationController::AdjustCastBasedOnSupportImpl(bhkCharacterC
         }
         charCtrl->GetTransformImpl(xform);
         hkVector4_setTransformedPos_a71c0((__m128*)((Struct_1410c9fb0_this_el*)this)[(unsigned __int64)(++idx)].unk00, xform, &basisVec);
-        *rowPtr = *rowPtr + charCtrl->unk30C;
+        *rowPtr = *rowPtr + charCtrl->supportHeightOffset;
         diff[idx - 1] = _mm_sub_ps(_mm_loadu_ps((float*)point), _mm_loadu_ps(rowPtr - 2));
         rowPtr += 4;
     } while (idx < 2);
@@ -485,7 +485,7 @@ void bhkQuadOrientationController::ApplyRotationForBumpedCharacterImpl(char* axi
 unsigned int bhkQuadOrientationController::IsContactPointTooHighImpl(bhkCharRigidBodyController* self /* src: GUESS (medium) */, float threshold /* src: GUESS (medium) */, float value /* src: GUESS (medium) */, int index /* src: GUESS (high) */, unsigned char* outFlag /* src: GUESS (medium) */) {
     SKD_FN(1410ca420);
     // +0x30C is not a member of the inferred layout, so it stays a raw float read.
-    float d = (value - ((Struct_1410ca420_this_el*)((Struct_1410ca420_this_h*)this)->unk18)[(long long)index].unk00) + self->unk30C;  // src: GUESS (medium)
+    float d = (value - ((Struct_1410ca420_this_el*)((Struct_1410ca420_this_h*)this)->unk18)[(long long)index].unk00) + self->supportHeightOffset;  // src: GUESS (medium)
     if (d > 0.0f) {
         if (d > threshold)
             return 1;

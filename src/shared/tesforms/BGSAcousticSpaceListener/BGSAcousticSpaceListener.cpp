@@ -12,10 +12,10 @@ extern "C" char DAT_14209e020[];
 BGSAcousticSpaceListener* BGSAcousticSpaceListener::Construct() {
     SKD_FN(1403f5d00);
     // Header offsets don't match the field widths written here, so access stays offset-based.
-    this->unk10 = nullptr;
+    this->trackedObjects = nullptr;
     (*(void**)this) = vtbl_141863d98;
     this->unk08 = 0;
-    this->unk0C = 1;
+    this->isEnabled = 1;
     this->unk20.sentinel = g_BGSAcousticSpaceListener_data;
     *(unsigned long long*)&this->unk20.capacity = 0;
     this->unk20.good = 0;

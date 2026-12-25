@@ -394,7 +394,7 @@ void FirstPersonState::Update() {
 
     NiAVObject* v13 = this->firstPersonCameraObj;
     if (v13) {
-        if (!handleValid(((Actor*)g_pPlayer)->unk1F0) && this->sittingRotation == 0.0f) {
+        if (!handleValid(((Actor*)g_pPlayer)->cartHandle) && this->sittingRotation == 0.0f) {
             float v75, v76;
             float v80;
             NiMatrix3_ToEulerAnglesZXY((float*)&v13->world, &v76, &v80, &v75);
@@ -436,7 +436,7 @@ void FirstPersonState::Update() {
         if (lock) BSReadWriteLock_UnlockForRead(lock);
         v28 = r;
     }
-    bool v32 = handleValid(((Actor*)g_pPlayer)->unk1F0);
+    bool v32 = handleValid(((Actor*)g_pPlayer)->cartHandle);
     float v33 = sqrtf((((Struct_1408f47a0_this*)this)->unk3C * ((Struct_1408f47a0_this*)this)->unk3C + ((Struct_1408f47a0_this*)this)->unk40 * ((Struct_1408f47a0_this*)this)->unk40) +
                       ((Struct_1408f47a0_this*)this)->unk44 * ((Struct_1408f47a0_this*)this)->unk44);
     float v34;
@@ -488,7 +488,7 @@ void FirstPersonState::Update() {
     ((Struct_1408f47a0_this*)this)->unk40 = v42;
     ((Struct_1408f47a0_this*)this)->unk44 = v41;
 
-    if (!handleValid(((Actor*)g_pPlayer)->unk1F0))
+    if (!handleValid(((Actor*)g_pPlayer)->cartHandle))
         PlayerCamera_ApplyCameraCaster(((char*)this->camera), camPos, false);
 
     __declspec(align(16)) char buf79[0xB0];
@@ -553,7 +553,7 @@ void FirstPersonState::GetRotation(void* outRotation /* src: GUESS (medium) */) 
     SKD_FN(1408f51b0);
     NiAVObject* cameraObj = this->firstPersonCameraObj;  // src: GUESS (medium)
     if (cameraObj) {
-        unsigned int playerFlags = ((PlayerCharacter*)g_pPlayer)->unk1F0;  // src: GUESS (low)
+        unsigned int playerFlags = ((PlayerCharacter*)g_pPlayer)->cartHandle;  // src: GUESS (low)
         unsigned int tableIndex = playerFlags & 0xfffff;  // src: GUESS (low)
         Struct_1408f51b0_tableEntry* tableEntry = ARRAY_ELEMENT(Struct_1408f51b0_tableEntry, BSPointerHandleManager_5_HandleEntries, tableIndex);  // src: GUESS (low)
         if (((unsigned int)tableEntry->unk00 & 0x4000000) != 0 && ((playerFlags ^ (unsigned int)tableEntry->unk00) & 0x3f00000) == 0 && (tableEntry->unk08->unk08 >> 11) == tableIndex && this->unk8B != 0) {

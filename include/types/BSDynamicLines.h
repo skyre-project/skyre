@@ -162,7 +162,7 @@ static_assert(offsetof(BSDynamicLines, flags) == 0xF4, "BSDynamicLines layout");
 static_assert(offsetof(BSDynamicLines, userData) == 0xF8, "BSDynamicLines layout");
 static_assert(offsetof(BSDynamicLines, fadeAmount) == 0x100, "BSDynamicLines layout");
 static_assert(offsetof(BSDynamicLines, lastUpdatedFrameCounter) == 0x104, "BSDynamicLines layout");
-static_assert(offsetof(BSDynamicLines, unk108) == 0x108, "BSDynamicLines layout");
+static_assert(offsetof(BSDynamicLines, lodMode) == 0x108, "BSDynamicLines layout");
 static_assert(offsetof(BSDynamicLines, flags02) == 0x109, "BSDynamicLines layout");
 static_assert(offsetof(BSDynamicLines, unk10A) == 0x10A, "BSDynamicLines layout");
 static_assert(offsetof(BSDynamicLines, pad10C) == 0x10C, "BSDynamicLines layout");

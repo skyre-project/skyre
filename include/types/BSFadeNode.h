@@ -143,14 +143,14 @@ struct BSFadeNode : public NiNode {
     uint32_t boundRadius;                     // 134  std::uint32_t  // src: FO4_PDB (confidence: medium) BSFadeNode::fBoundRadius (old: unk134)
     uint32_t unk138;                          // 138  std::uint32_t
     uint32_t frameCounter;                    // 13C  std::uint32_t  // src: FO4_PDB (confidence: high) BSFadeNode::iFrameCounter (old: unk13C)
-    float unk140;                             // 140
+    float blendedTargetFade;                  // 140  // src: GUESS (confidence: medium) (steps toward a requested fade value and is copied to currentFade)
     float currentShaderLODLevel;              // 144  // src: FO4_PDB (confidence: high) BSFadeNode::fCurrentShaderLODLevel (old: unk144)
     uint32_t previousShaderLODLevel;          // 148  std::uint32_t  // src: FO4_PDB (confidence: medium) BSFadeNode::fPreviousShaderLODLevel (old: unk148)
-    float unk14C;                             // 14C
+    float meshLODFadeAmount;                  // 14C  // src: GUESS (confidence: medium) (0 to 1 progress stepped by the mesh LOD fade time in DetermineMeshLODLevel)
     uint16_t unk150;                          // 150  std::uint16_t
-    uint8_t unk152;                           // 152  std::uint8_t
-    uint8_t unk153;                           // 153  std::uint8_t
-    uint8_t unk154;                           // 154  std::uint8_t
+    uint8_t meshLODLevels;                    // 152  std::uint8_t  // src: GUESS (confidence: medium) (current mesh LOD level in the low nibble, the other level in the high nibble)
+    uint8_t fadeStateFlags;                   // 153  std::uint8_t  // src: GUESS (confidence: medium) (from its uses)
+    uint8_t canStippleFade;                   // 154  std::uint8_t  // src: GUESS (confidence: medium) (set in Init, cleared for actors; stipple fade is used only when nonzero)
     uint8_t unk155;                           // 155  std::uint8_t
     uint16_t unk156;                          // 156  std::uint16_t
 
@@ -205,7 +205,7 @@ static_assert(offsetof(BSFadeNode, flags) == 0xF4, "BSFadeNode layout");
 static_assert(offsetof(BSFadeNode, userData) == 0xF8, "BSFadeNode layout");
 static_assert(offsetof(BSFadeNode, fadeAmount) == 0x100, "BSFadeNode layout");
 static_assert(offsetof(BSFadeNode, lastUpdatedFrameCounter) == 0x104, "BSFadeNode layout");
-static_assert(offsetof(BSFadeNode, unk108) == 0x108, "BSFadeNode layout");
+static_assert(offsetof(BSFadeNode, lodMode) == 0x108, "BSFadeNode layout");
 static_assert(offsetof(BSFadeNode, flags02) == 0x109, "BSFadeNode layout");
 static_assert(offsetof(BSFadeNode, unk10A) == 0x10A, "BSFadeNode layout");
 static_assert(offsetof(BSFadeNode, pad10C) == 0x10C, "BSFadeNode layout");
@@ -216,13 +216,13 @@ static_assert(offsetof(BSFadeNode, currentFade) == 0x130, "BSFadeNode layout");
 static_assert(offsetof(BSFadeNode, boundRadius) == 0x134, "BSFadeNode layout");
 static_assert(offsetof(BSFadeNode, unk138) == 0x138, "BSFadeNode layout");
 static_assert(offsetof(BSFadeNode, frameCounter) == 0x13C, "BSFadeNode layout");
-static_assert(offsetof(BSFadeNode, unk140) == 0x140, "BSFadeNode layout");
+static_assert(offsetof(BSFadeNode, blendedTargetFade) == 0x140, "BSFadeNode layout");
 static_assert(offsetof(BSFadeNode, currentShaderLODLevel) == 0x144, "BSFadeNode layout");
 static_assert(offsetof(BSFadeNode, previousShaderLODLevel) == 0x148, "BSFadeNode layout");
-static_assert(offsetof(BSFadeNode, unk14C) == 0x14C, "BSFadeNode layout");
+static_assert(offsetof(BSFadeNode, meshLODFadeAmount) == 0x14C, "BSFadeNode layout");
 static_assert(offsetof(BSFadeNode, unk150) == 0x150, "BSFadeNode layout");
-static_assert(offsetof(BSFadeNode, unk152) == 0x152, "BSFadeNode layout");
-static_assert(offsetof(BSFadeNode, unk153) == 0x153, "BSFadeNode layout");
-static_assert(offsetof(BSFadeNode, unk154) == 0x154, "BSFadeNode layout");
+static_assert(offsetof(BSFadeNode, meshLODLevels) == 0x152, "BSFadeNode layout");
+static_assert(offsetof(BSFadeNode, fadeStateFlags) == 0x153, "BSFadeNode layout");
+static_assert(offsetof(BSFadeNode, canStippleFade) == 0x154, "BSFadeNode layout");
 static_assert(offsetof(BSFadeNode, unk155) == 0x155, "BSFadeNode layout");
 static_assert(offsetof(BSFadeNode, unk156) == 0x156, "BSFadeNode layout");

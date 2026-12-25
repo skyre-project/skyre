@@ -623,7 +623,7 @@ void** DebugText::Destruct() {
     this->DeleteAllDebugText();
 
     // this+8 is the head of a singly linked list of entries
-    Struct_1411782c0_next* node = (Struct_1411782c0_next*)*(uint64_t**)&this->unk08;  // src: GUESS (medium)
+    Struct_1411782c0_next* node = (Struct_1411782c0_next*)*(uint64_t**)&this->nodeTextHead;  // src: GUESS (medium)
     while (node) {
         uint64_t* entry = (uint64_t*)&node->unk10;  // src: GUESS (low)
         node = (Struct_1411782c0_next*)node->unk00;
@@ -641,7 +641,7 @@ void** DebugText::Destruct() {
             }
         }
 
-        Struct_1411782c0_next* head = (Struct_1411782c0_next*)*(uint64_t**)&this->unk08;  // src: GUESS (medium)
+        Struct_1411782c0_next* head = (Struct_1411782c0_next*)*(uint64_t**)&this->nodeTextHead;  // src: GUESS (medium)
         Struct_1411782c0_next* cur = head;  // src: GUESS (low)
         if (head) {
             Struct_1411782c0_next* found;  // src: GUESS (low)
@@ -658,23 +658,23 @@ void** DebugText::Destruct() {
                 Struct_1411782c0_removed* removed;  // src: GUESS (low)
                 if (found == head) {
                     Struct_1411782c0_next_2* next = (Struct_1411782c0_next_2*)head->unk00;  // src: GUESS (low)
-                    this->unk08 = (uint64_t)next;
+                    this->nodeTextHead = (uint64_t)next;
                     if (next)
                         next->unk08 = 0;
                     else
-                        this->unk10 = 0;
+                        this->nodeTextTail = 0;
                     child = head->unk10;
                     head->unk10 = 0;
                     removed = (Struct_1411782c0_removed*)head;
                 } else {
-                    removed = (Struct_1411782c0_removed*)this->unk10;
+                    removed = (Struct_1411782c0_removed*)this->nodeTextTail;
                     if ((uint64_t*)found == (uint64_t*)removed) {
                         uint64_t* succ = (uint64_t*)removed->unk08;  // src: GUESS (low)
-                        *(uint64_t**)&this->unk10 = succ;
+                        *(uint64_t**)&this->nodeTextTail = succ;
                         if (succ)
                             *succ = 0;
                         else
-                            this->unk08 = 0;
+                            this->nodeTextHead = 0;
                         child = removed->unk10;
                         removed->unk10 = 0;
                     } else {
@@ -704,15 +704,15 @@ void** DebugText::Destruct() {
         }
     }
 
-    if (this->unk20) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk20);
+    if (this->textEntries) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->textEntries);
         this->unk30 = 0;
     }
     reinterpret_cast<void (*)(void*)>(BSTArrayBase_dtor_e0ca0)(&this->unk30);
-    reinterpret_cast<void (*)(void*)>(BSTArrayHeapAllocator_dtor)(&this->unk20);
+    reinterpret_cast<void (*)(void*)>(BSTArrayHeapAllocator_dtor)(&this->textEntries);
 
     // free whatever entries remain in the list
-    Struct_1411782c0_next* rest = (Struct_1411782c0_next*)*(uint64_t**)&this->unk08;  // src: GUESS (medium)
+    Struct_1411782c0_next* rest = (Struct_1411782c0_next*)*(uint64_t**)&this->nodeTextHead;  // src: GUESS (medium)
     while (rest) {
         Struct_1411782c0_next* dead = rest;  // src: GUESS (low)
         rest = (Struct_1411782c0_next*)rest->unk00;
@@ -721,8 +721,8 @@ void** DebugText::Destruct() {
     }
 
     this->unk18 = 0;
-    this->unk08 = 0;
-    this->unk10 = 0;
+    this->nodeTextHead = 0;
+    this->nodeTextTail = 0;
     return vtbl_141a9bd88;
 }
 
@@ -774,23 +774,23 @@ __int64 DebugText::Print(char* text /* src: GUESS (medium) */, float posX /* src
     SKD_FN(1411791a0);
     TagScope tag(6);
     bool found = false;  // src: GUESS (high)
-    SpinLockGuard guard((volatile unsigned long*)&this->unk38);
+    SpinLockGuard guard((volatile unsigned long*)&this->textLock);
 
     unsigned int idx = 0;  // src: GUESS (high)
     unsigned int count = this->unk30;  // src: GUESS (medium)
     while (idx < count) {
-        EntrySlot** slots = (EntrySlot**)this->unk20;  // src: GUESS (medium)
+        EntrySlot** slots = (EntrySlot**)this->textEntries;  // src: GUESS (medium)
         ItemNode* node = slots[idx]->node;
         if (posX == node->f0 && posY == node->f4 && node->f8 == matchKey) {
             void* obj = node->obj40;  // src: GUESS (medium)
             (*(void (**)(void*, char*, unsigned long long))(*(char**)obj + 0x18))(obj, text, ~0ULL);
-            ((DebugText*)((EntrySlot**)this->unk20)[idx]->node->obj40)->SetPositionAligned(posX, posY, matchKey);
-            BSString_Set_0d710((BSStr*)((EntrySlot**)this->unk20)[idx]->node->str18, text, 0);
-            ((EntrySlot**)this->unk20)[idx]->state = 1;
-            ((EntrySlot**)this->unk20)[idx]->a6 = val6;
-            ((EntrySlot**)this->unk20)[idx]->a7 = val7;
-            ((EntrySlot**)this->unk20)[idx]->a8 = val8;
-            DebugText_SetColor(((EntrySlot**)this->unk20)[idx]->node, extra);
+            ((DebugText*)((EntrySlot**)this->textEntries)[idx]->node->obj40)->SetPositionAligned(posX, posY, matchKey);
+            BSString_Set_0d710((BSStr*)((EntrySlot**)this->textEntries)[idx]->node->str18, text, 0);
+            ((EntrySlot**)this->textEntries)[idx]->state = 1;
+            ((EntrySlot**)this->textEntries)[idx]->a6 = val6;
+            ((EntrySlot**)this->textEntries)[idx]->a7 = val7;
+            ((EntrySlot**)this->textEntries)[idx]->a8 = val8;
+            DebugText_SetColor(((EntrySlot**)this->textEntries)[idx]->node, extra);
             found = true;
         }
         ++idx;
@@ -828,7 +828,7 @@ __int64 DebugText::Print(char* text /* src: GUESS (medium) */, float posX /* src
         slot->a7 = val7;
         slot->a8 = val8;
 
-        Struct_1411791a0_arr* arr = (Struct_1411791a0_arr*)&this->unk20;  // src: GUESS (medium)
+        Struct_1411791a0_arr* arr = (Struct_1411791a0_arr*)&this->textEntries;  // src: GUESS (medium)
         IAllocatorFunctor fn;  // src: GUESS (medium)
         fn.vtbl = vtbl_1417e16e8;
         fn.data = arr;
@@ -845,11 +845,11 @@ void DebugText::DeleteAllDebugText() {
     SKD_FN(1411795a0);
     unsigned index = 0;  // src: GUESS (high)
     for (; index < this->unk30; index = index + 1) {
-        Struct_1411795a0_holder* holder = (Struct_1411795a0_holder*)*(char**)((char*)this->unk20 + 8 * (size_t)index);  // src: GUESS (high)
+        Struct_1411795a0_holder* holder = (Struct_1411795a0_holder*)*(char**)((char*)this->textEntries + 8 * (size_t)index);  // src: GUESS (high)
         GRefCountNTSImpl_Release(holder->unk00->unk40);
         // retail: v4 = **(arr + 8*i) -- the array holds 0x20-byte holders whose first qword is the 0x48-byte entry.
         // Ours tore the holder itself down as the entry (BSString free through garbage: crash after `prid`, 11-08)
-        Struct_1411795a0_entry* entry = (Struct_1411795a0_entry*)**(char***)((char*)this->unk20 + 8 * (size_t)index);  // src: GUESS (high)
+        Struct_1411795a0_entry* entry = (Struct_1411795a0_entry*)**(char***)((char*)this->textEntries + 8 * (size_t)index);  // src: GUESS (high)
         if (entry) {
             BSString_Set_0d710((BSStr*)&entry->unk18, nullptr, 0);
             FreeBlockAndNull((void**)&entry->unk18);
@@ -858,10 +858,10 @@ void DebugText::DeleteAllDebugText() {
                 ((NiRefObject*)refCtrl)->DeleteThis();
             ((void (*)(...))operator_delete_sized)((char*)entry, 0x48u);
         }
-        ((void (*)(...))operator_delete_sized)(*(void**)((char*)this->unk20 + 8 * (size_t)index), 0x20u);  // src: GUESS (low)
+        ((void (*)(...))operator_delete_sized)(*(void**)((char*)this->textEntries + 8 * (size_t)index), 0x20u);  // src: GUESS (low)
     }
-    if (this->unk20) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unk20);  // src: GUESS (low)
+    if (this->textEntries) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->textEntries);  // src: GUESS (low)
         this->unk30 = 0;
     }
 }
@@ -1057,7 +1057,7 @@ int DebugText::Render() {
     int result = 0;  // src: GUESS (high) (returned value)
     if (debugText) {
         Struct_1411798b0_lockOwner* guard;  // src: GUESS (medium) (BSAutoLock object over the lock at +0x38)
-        ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guard, &debugText->unk38);
+        ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guard, &debugText->textLock);
         void* textManager = 0;  // src: GUESS (medium) (filled by sub_141170350, passed to BeginDisplay)
         ((long long (*)(void* a, void* out))BSScaleformManager_GetTextManager)((*(BSScaleformManager**)&BSScaleformManager_pInstance), &textManager);
         char displayParams[0x30];  // src: GUESS (low) (begin/end display parameter block)
@@ -1075,7 +1075,7 @@ int DebugText::Render() {
         GFxDrawTextManager_BeginDisplay(textManager, (GViewport*)displayParams);
         unsigned int i;  // src: GUESS (medium) (loop index over the list at +0x20)
         for (i = 0; i < debugText->unk30; ++i) {
-            Struct_1411798b0_elem* elem = (Struct_1411798b0_elem*)((void**)debugText->unk20 + i);  // src: GUESS (medium) (list entry)
+            Struct_1411798b0_elem* elem = (Struct_1411798b0_elem*)((void**)debugText->textEntries + i);  // src: GUESS (medium) (list entry)
             Struct_1411798b0_element* element = (Struct_1411798b0_element*)*(void**)elem->unk00;  // src: GUESS (low) (object stored in list entry)
             void* elementChild = element->unk40;  // src: GUESS (low) (child object at +0x40)
             (*(void (**)(void*))(*(char**)elementChild + 0x110))(elementChild);

@@ -60,20 +60,20 @@ struct BSNavmeshSearch : public AStarSearch {
 
 static_assert(sizeof(BSNavmeshSearch) == 0x1B0, "BSNavmeshSearch layout");
 static_assert(offsetof(BSNavmeshSearch, nodeHeap) == 0x08, "BSNavmeshSearch layout");
-static_assert(offsetof(BSNavmeshSearch, unk10) == 0x10, "BSNavmeshSearch layout");
-static_assert(offsetof(BSNavmeshSearch, unk18) == 0x18, "BSNavmeshSearch layout");
-static_assert(offsetof(BSNavmeshSearch, unk20) == 0x20, "BSNavmeshSearch layout");
-static_assert(offsetof(BSNavmeshSearch, unk28) == 0x28, "BSNavmeshSearch layout");
-static_assert(offsetof(BSNavmeshSearch, unk30) == 0x30, "BSNavmeshSearch layout");
-static_assert(offsetof(BSNavmeshSearch, unk38) == 0x38, "BSNavmeshSearch layout");
+static_assert(offsetof(BSNavmeshSearch, nodePageTailLink) == 0x10, "BSNavmeshSearch layout");
+static_assert(offsetof(BSNavmeshSearch, currentNodePage) == 0x18, "BSNavmeshSearch layout");
+static_assert(offsetof(BSNavmeshSearch, freeNodePages) == 0x20, "BSNavmeshSearch layout");
+static_assert(offsetof(BSNavmeshSearch, nextNodeSlot) == 0x28, "BSNavmeshSearch layout");
+static_assert(offsetof(BSNavmeshSearch, oldestNodeSlot) == 0x30, "BSNavmeshSearch layout");
+static_assert(offsetof(BSNavmeshSearch, allocatedNodeCount) == 0x38, "BSNavmeshSearch layout");
 static_assert(offsetof(BSNavmeshSearch, unk40) == 0x40, "BSNavmeshSearch layout");
 static_assert(offsetof(BSNavmeshSearch, nodeMapCapacity) == 0x4C, "BSNavmeshSearch layout");
 static_assert(offsetof(BSNavmeshSearch, nodeMapFree) == 0x50, "BSNavmeshSearch layout");
-static_assert(offsetof(BSNavmeshSearch, unk54) == 0x54, "BSNavmeshSearch layout");
+static_assert(offsetof(BSNavmeshSearch, nodeMapGood) == 0x54, "BSNavmeshSearch layout");
 static_assert(offsetof(BSNavmeshSearch, nodeMapSentinel) == 0x58, "BSNavmeshSearch layout");
 static_assert(offsetof(BSNavmeshSearch, nodeMapEntries) == 0x68, "BSNavmeshSearch layout");
 static_assert(offsetof(BSNavmeshSearch, searchQueueMaxFitness) == 0x70, "BSNavmeshSearch layout");
-static_assert(offsetof(BSNavmeshSearch, unk78) == 0x78, "BSNavmeshSearch layout");
+static_assert(offsetof(BSNavmeshSearch, openNodeBuckets) == 0x78, "BSNavmeshSearch layout");
 static_assert(offsetof(BSNavmeshSearch, unk110) == 0x110, "BSNavmeshSearch layout");
 static_assert(offsetof(BSNavmeshSearch, bestNodeSoFar) == 0x118, "BSNavmeshSearch layout");
 static_assert(offsetof(BSNavmeshSearch, lastSearchedNode) == 0x120, "BSNavmeshSearch layout");
@@ -82,7 +82,7 @@ static_assert(offsetof(BSNavmeshSearch, connectedNodesCapacity) == 0x130, "BSNav
 static_assert(offsetof(BSNavmeshSearch, connectedNodesData) == 0x138, "BSNavmeshSearch layout");
 static_assert(offsetof(BSNavmeshSearch, connectedNodesSize) == 0x140, "BSNavmeshSearch layout");
 static_assert(offsetof(BSNavmeshSearch, isRunningInTasklet) == 0x148, "BSNavmeshSearch layout");
-static_assert(offsetof(BSNavmeshSearch, unk150) == 0x150, "BSNavmeshSearch layout");
+static_assert(offsetof(BSNavmeshSearch, connectedNodesCount) == 0x150, "BSNavmeshSearch layout");
 static_assert(offsetof(BSNavmeshSearch, unk158) == 0x158, "BSNavmeshSearch layout");
 static_assert(offsetof(BSNavmeshSearch, unk160) == 0x160, "BSNavmeshSearch layout");
 static_assert(offsetof(BSNavmeshSearch, unk168) == 0x168, "BSNavmeshSearch layout");

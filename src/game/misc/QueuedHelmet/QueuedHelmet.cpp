@@ -94,22 +94,22 @@ QueuedHelmet* QueuedHelmet::Construct(volatile signed __int32** sharedRef /* src
     // base ctor (BSQueuedResourceCollectionBase), then this class's vtable pointers are set in order
     ((void* (*)(char*, unsigned int, unsigned long long))BSQueuedResourceCollectionBase_ctor_c8380)((char*)this, initArg, allocCount);
     *(void**)this = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_42_vftable;
-    this->unk38 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_42_vftable_BSResource_IEntryDB_PostFlushNotif;
-    this->unk58 = 0x80000000;
+    this->postFlushNotifyVtable = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_42_vftable_BSResource_IEntryDB_PostFlushNotif;
+    this->resourceArrayCapacity = 0x80000000;
     BSTArrayBase_ctor((char*)&this->unk2F0.size);
     *(void**)this = QueuedHelmet_vftable;
-    this->unk38 = QueuedHelmet_vftable_BSResource_IEntryDB_PostFlushNotify;
+    this->postFlushNotifyVtable = QueuedHelmet_vftable_BSResource_IEntryDB_PostFlushNotify;
     // take a reference on the shared object (refcount increment)
     *(volatile signed __int32**)&this->bipedAnim = *sharedRef;
     if (*sharedRef)
         _InterlockedIncrement((long volatile*)*sharedRef);
     // two sub-collections of 42 entries, 8 bytes each
     EHVectorConstructorIterator(&this->unk310[0], 8, 0x2A, sub_14019a080, ReleaseRefObject_9ae90);
-    EHVectorConstructorIterator(&this->unk460[0], 8, 0x2A, sub_14017b050, ReleaseRefCountedPtr_473f0);
-    this->unk5B0 = 0;
+    EHVectorConstructorIterator(&this->clonedPartNodes[0], 8, 0x2A, sub_14017b050, ReleaseRefCountedPtr_473f0);
+    this->actorHandle = 0;
     // copy a value from the shared object's +0x2770 field when it is present
     if (*sharedRef)
-        this->unk5B0 = this->bipedAnim->actorRef;
+        this->actorHandle = this->bipedAnim->actorRef;
     return this;
 }
 
@@ -118,9 +118,9 @@ QueuedHelmet* QueuedHelmet::Construct(volatile signed __int32** sharedRef /* src
 void* QueuedHelmet::Destruct() {
     SKD_FN(140192770);
     (*(void**)this) = QueuedHelmet_vftable;
-    this->unk38 = QueuedHelmet_vftable_BSResource_IEntryDB_PostFlushNotify;
+    this->postFlushNotifyVtable = QueuedHelmet_vftable_BSResource_IEntryDB_PostFlushNotify;
     // destroy both element arrays (0x22 entries of 8 bytes each)
-    CRT_EHVectorDestructorIterator(&this->unk460[0], 8, 0x22, ReleaseRefCountedPtr_473f0);
+    CRT_EHVectorDestructorIterator(&this->clonedPartNodes[0], 8, 0x22, ReleaseRefCountedPtr_473f0);
     CRT_EHVectorDestructorIterator(&this->unk310[0], 8, 0x22, ReleaseRefObject_9ae90);
     BipedAnim* refObj = this->bipedAnim;  // src: GUESS (medium)
     // drop the last reference; free when the count goes 1 -> 0
@@ -128,8 +128,8 @@ void* QueuedHelmet::Destruct() {
         refObj->Destruct();
         operator_delete_sized(refObj, 0x2778);
     }
-    sub_14019aa30(&this->unk58);
-    BSResource_IEntryDB_PostFlushNotify_dtor(&this->unk38);
+    sub_14019aa30(&this->resourceArrayCapacity);
+    BSResource_IEntryDB_PostFlushNotify_dtor(&this->postFlushNotifyVtable);
     return QueuedFile_dtor_c79a0((QueuedFile*)this);
 }
 
@@ -183,7 +183,7 @@ void QueuedHelmet::DoRequestHandles() {
                 unsigned idx = BSTArrayBase_AddUninitialized((long long)this + 0x300, &functor, *pcap & 0x7fffffff, 0x10);  // src: GUESS (medium) new element index
                 functor.vft = vtbl_1417e1408;
 
-                long long data = ((int)*pcap < 0) ? ((long long)this + 0x60) : this->unk60;  // src: GUESS (medium) array data pointer (inline vs heap)
+                long long data = ((int)*pcap < 0) ? ((long long)this + 0x60) : this->resourceArrayData;  // src: GUESS (medium) array data pointer (inline vs heap)
                 long long* dst = (long long*)((unsigned long long)idx * 0x10 + data);  // src: GUESS (medium) destination element
                 *dst = obj;
                 obj = 0;
@@ -233,8 +233,8 @@ void QueuedHelmet::DoOnCollectionFinished() {
             unsigned long long nextCount = activeCount;
             if (hasSlot != 0) {
                 Opaque_140192b90_held* held = 0;
-                long long slotArray = (-1 < self_->unk58)
-                                          ? self_->unk60
+                long long slotArray = (-1 < self_->resourceArrayCapacity)
+                                          ? self_->resourceArrayData
                                           : ((long long)this + 0x60);
                 nextCount = (unsigned)((int)activeCount + 1);
                 long long* slotNode = *(long long**)(*(long long*)(slotArray + activeCount * 0x10) + 0x28);
@@ -305,7 +305,7 @@ void QueuedHelmet::DoOnCollectionFinished() {
 // sub_140192e10 -- local = *(u32*)(self+0x5b0); sub_140196d50(DAT_14219e5e8, &local).
 void QueuedHelmet::DoOnCanceled() {
     SKD_FN(140192e10);
-    unsigned int value = this->unk5B0;  // src: GUESS (low)
+    unsigned int value = this->actorHandle;  // src: GUESS (low)
     QueuedModelMap_RemoveEntry(ModelLoader_pInstance, &value);
 }
 
@@ -314,9 +314,9 @@ QueuedHelmet* QueuedHelmet::DeletingDtor(char freeFlag /* src: GUESS (medium) */
     SKD_FN(14019c130);
     // primary vtable at offset 0, secondary vtable at +0x38
     (*(void**)this) = QueuedHelmet_vftable;
-    this->unk38 = QueuedHelmet_vftable_BSResource_IEntryDB_PostFlushNotify;
+    this->postFlushNotifyVtable = QueuedHelmet_vftable_BSResource_IEntryDB_PostFlushNotify;
     // destroy the two embedded arrays of 0x2A elements
-    CRT_EHVectorDestructorIterator(&this->unk460[0], 8, 0x2A, ReleaseRefCountedPtr_473f0);
+    CRT_EHVectorDestructorIterator(&this->clonedPartNodes[0], 8, 0x2A, ReleaseRefCountedPtr_473f0);
     CRT_EHVectorDestructorIterator(&this->unk310[0], 8, 0x2A, ReleaseRefObject_9ae90);
     // release the refcounted pointer at +0x308; free it when the count drops to zero
     volatile long* refCounted /* src: GUESS (medium) */ = (volatile long*)this->bipedAnim;
@@ -324,8 +324,8 @@ QueuedHelmet* QueuedHelmet::DeletingDtor(char freeFlag /* src: GUESS (medium) */
         ((BipedAnim*)refCounted)->Destruct();
         operator_delete_sized((void*)refCounted, 0x2778);
     }
-    sub_14019aa30(&this->unk58);
-    BSResource_IEntryDB_PostFlushNotify_dtor(&this->unk38);
+    sub_14019aa30(&this->resourceArrayCapacity);
+    BSResource_IEntryDB_PostFlushNotify_dtor(&this->postFlushNotifyVtable);
     QueuedFile_dtor_c79a0((QueuedFile*)this);
     // delete-flag bit set: sized free of the whole object
     if (freeFlag & 1)
@@ -346,6 +346,6 @@ void QueuedHelmet::PostProcess() {
             BipedAnim_AttachHelmet(this->bipedAnim, (void*)*table, entry, i);
         ++table;
     }
-    int value = this->unk5B0;  // src: GUESS (low)
+    int value = this->actorHandle;  // src: GUESS (low)
     ((void (*)(void* param_1, void* param_2))QueuedModelMap_RemoveEntry)((void*)(*(long long*)&ModelLoader_pInstance), &value);
 }

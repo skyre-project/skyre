@@ -2148,10 +2148,10 @@ void* TESObjectCELL::DecQueuedRefCount() {
     SKD_FN(1402c9760);
     LOADED_CELL_DATA* tmpl = this->loadedData;  // src: GUESS (medium) lighting template block at +0x130
     if (tmpl) {
-        _InterlockedDecrement((volatile long*)&tmpl->unk170);
+        _InterlockedDecrement((volatile long*)&tmpl->queuedRefCount);
         tmpl = this->loadedData;  // reload: the decrement may race with a change
-        if (tmpl->unk170 < 0)
-            tmpl->unk170 = 0;
+        if (tmpl->queuedRefCount < 0)
+            tmpl->queuedRefCount = 0;
     }
     return tmpl;  // src: GUESS (low)
 }
@@ -2164,11 +2164,11 @@ void* TESObjectCELL::DecCriticalQueuedRefCount() {
     // +0x130 is lightingTemplate; the block's own layout is not in the headers, so it stays a byte pointer
     LOADED_CELL_DATA* block = this->loadedData;  // src: GUESS (medium)
     if (block) {
-        _InterlockedDecrement((volatile long*)&block->unk16C);
+        _InterlockedDecrement((volatile long*)&block->criticalQueuedRefCount);
         // reloaded after the atomic op, as in the original
         block = this->loadedData;
-        if (block->unk16C < 0)
-            block->unk16C = 0;
+        if (block->criticalQueuedRefCount < 0)
+            block->criticalQueuedRefCount = 0;
     }
     return block;  // src: GUESS (low)
 }

@@ -146,7 +146,7 @@ struct NiAVObject : public NiObjectNET {
     TESObjectREFR* userData;                  // F8
     float fadeAmount;                         // 100
     uint32_t lastUpdatedFrameCounter;         // 104  std::uint32_t
-    uint8_t unk108;                           // 108  std::uint8_t
+    uint8_t lodMode;                          // 108  std::uint8_t  // src: GUESS (confidence: high) (set from the render pass LOD mode and used to pick triangle ranges)
     uint8_t flags02;                          // 109  std::uint8_t
     uint16_t unk10A;                          // 10A  std::uint16_t
     uint32_t pad10C;                          // 10C  std::uint32_t
@@ -225,7 +225,7 @@ static_assert(offsetof(NiAVObject, flags) == 0xF4, "NiAVObject layout");
 static_assert(offsetof(NiAVObject, userData) == 0xF8, "NiAVObject layout");
 static_assert(offsetof(NiAVObject, fadeAmount) == 0x100, "NiAVObject layout");
 static_assert(offsetof(NiAVObject, lastUpdatedFrameCounter) == 0x104, "NiAVObject layout");
-static_assert(offsetof(NiAVObject, unk108) == 0x108, "NiAVObject layout");
+static_assert(offsetof(NiAVObject, lodMode) == 0x108, "NiAVObject layout");
 static_assert(offsetof(NiAVObject, flags02) == 0x109, "NiAVObject layout");
 static_assert(offsetof(NiAVObject, unk10A) == 0x10A, "NiAVObject layout");
 static_assert(offsetof(NiAVObject, pad10C) == 0x10C, "NiAVObject layout");

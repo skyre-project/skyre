@@ -20,11 +20,11 @@ struct ActorTrackedEntryRecord {
     unsigned char _pad_0[0x8];
     void* refr;                               // 08  // src: GUESS (confidence: medium) +0x8 (old: unk08)
     unsigned char _pad_10[0x8];
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t targetCount;                     // 18  std::uint32_t  // src: GUESS (confidence: high) (bound of the loops over the combat target array, lowered in RemoveTarget)
     unsigned char _pad_1C[0x4];
-    void* unk20;                              // 20
+    void* members;                            // 20  // src: GUESS (confidence: high) (array of 12 byte entries whose first word is a combat member's handle)
     unsigned char _pad_28[0x8];
-    uint32_t unk30;                           // 30  std::uint32_t
+    uint32_t memberCount;                     // 30  std::uint32_t  // src: GUESS (confidence: high) (bound of the loops over the member handle array)
     unsigned char _pad_34[0x24];
     float unk58;                              // 58  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     float unk5C;                              // 5C  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
@@ -41,13 +41,13 @@ struct ActorTrackedEntryRecord {
     unsigned char _pad_CC[0x4];
     float unkD0;                              // D0
     unsigned char _pad_D4[0x4];
-    uint32_t unkD8;                           // D8  std::uint32_t
+    uint32_t searchState;                     // D8  std::uint32_t  // src: GUESS (confidence: medium) (set to 1 by StartSearch, raised as search advances, 0 means not searching)
     unsigned char _pad_DC[0x4];
     uint8_t unkE0[8];                         // E0  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     float unkE8;                              // E8
-    float unkEC;                              // EC
-    float unkF0;                              // F0
-    float unkF4;                              // F4
+    float searchUpdateDelay;                  // EC  // src: GUESS (confidence: medium) (set from fCombatSearchUpdateTime next to a timer start, -1 at search start)
+    float areaUpdateStartTime;                // F0  // src: GUESS (confidence: medium) (AI timer value, the search locations update once the delay has passed)
+    float areaUpdateDelay;                    // F4  // src: GUESS (confidence: medium) (delay for the search area update, set from its setting, -1 forces it)
     float unkF8;                              // F8  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     uint8_t unkFC[4];                         // FC  std::uint8_t [0x4]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     uint8_t unk100[16];                       // 100  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
@@ -65,9 +65,9 @@ struct ActorTrackedEntryRecord {
 
 static_assert(sizeof(ActorTrackedEntryRecord) == 0x160, "ActorTrackedEntryRecord layout");
 static_assert(offsetof(ActorTrackedEntryRecord, refr) == 0x08, "ActorTrackedEntryRecord layout");
-static_assert(offsetof(ActorTrackedEntryRecord, unk18) == 0x18, "ActorTrackedEntryRecord layout");
-static_assert(offsetof(ActorTrackedEntryRecord, unk20) == 0x20, "ActorTrackedEntryRecord layout");
-static_assert(offsetof(ActorTrackedEntryRecord, unk30) == 0x30, "ActorTrackedEntryRecord layout");
+static_assert(offsetof(ActorTrackedEntryRecord, targetCount) == 0x18, "ActorTrackedEntryRecord layout");
+static_assert(offsetof(ActorTrackedEntryRecord, members) == 0x20, "ActorTrackedEntryRecord layout");
+static_assert(offsetof(ActorTrackedEntryRecord, memberCount) == 0x30, "ActorTrackedEntryRecord layout");
 static_assert(offsetof(ActorTrackedEntryRecord, unk58) == 0x58, "ActorTrackedEntryRecord layout");
 static_assert(offsetof(ActorTrackedEntryRecord, unk5C) == 0x5C, "ActorTrackedEntryRecord layout");
 static_assert(offsetof(ActorTrackedEntryRecord, unk60) == 0x60, "ActorTrackedEntryRecord layout");
@@ -80,12 +80,12 @@ static_assert(offsetof(ActorTrackedEntryRecord, unkC0) == 0xC0, "ActorTrackedEnt
 static_assert(offsetof(ActorTrackedEntryRecord, unkC4) == 0xC4, "ActorTrackedEntryRecord layout");
 static_assert(offsetof(ActorTrackedEntryRecord, unkC8) == 0xC8, "ActorTrackedEntryRecord layout");
 static_assert(offsetof(ActorTrackedEntryRecord, unkD0) == 0xD0, "ActorTrackedEntryRecord layout");
-static_assert(offsetof(ActorTrackedEntryRecord, unkD8) == 0xD8, "ActorTrackedEntryRecord layout");
+static_assert(offsetof(ActorTrackedEntryRecord, searchState) == 0xD8, "ActorTrackedEntryRecord layout");
 static_assert(offsetof(ActorTrackedEntryRecord, unkE0) == 0xE0, "ActorTrackedEntryRecord layout");
 static_assert(offsetof(ActorTrackedEntryRecord, unkE8) == 0xE8, "ActorTrackedEntryRecord layout");
-static_assert(offsetof(ActorTrackedEntryRecord, unkEC) == 0xEC, "ActorTrackedEntryRecord layout");
-static_assert(offsetof(ActorTrackedEntryRecord, unkF0) == 0xF0, "ActorTrackedEntryRecord layout");
-static_assert(offsetof(ActorTrackedEntryRecord, unkF4) == 0xF4, "ActorTrackedEntryRecord layout");
+static_assert(offsetof(ActorTrackedEntryRecord, searchUpdateDelay) == 0xEC, "ActorTrackedEntryRecord layout");
+static_assert(offsetof(ActorTrackedEntryRecord, areaUpdateStartTime) == 0xF0, "ActorTrackedEntryRecord layout");
+static_assert(offsetof(ActorTrackedEntryRecord, areaUpdateDelay) == 0xF4, "ActorTrackedEntryRecord layout");
 static_assert(offsetof(ActorTrackedEntryRecord, unkF8) == 0xF8, "ActorTrackedEntryRecord layout");
 static_assert(offsetof(ActorTrackedEntryRecord, unkFC) == 0xFC, "ActorTrackedEntryRecord layout");
 static_assert(offsetof(ActorTrackedEntryRecord, unk100) == 0x100, "ActorTrackedEntryRecord layout");

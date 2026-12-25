@@ -63,8 +63,8 @@ struct BShkbHkxDB__QueuedHandles : public BSQueuedResourceCollection {
 
 static_assert(sizeof(BShkbHkxDB__QueuedHandles) == 0x98, "BShkbHkxDB__QueuedHandles layout");
 static_assert(offsetof(BShkbHkxDB__QueuedHandles, refCount) == 0x08, "BShkbHkxDB__QueuedHandles layout");
-static_assert(offsetof(BShkbHkxDB__QueuedHandles, unk0C) == 0x0C, "BShkbHkxDB__QueuedHandles layout");
-static_assert(offsetof(BShkbHkxDB__QueuedHandles, unk10) == 0x10, "BShkbHkxDB__QueuedHandles layout");
+static_assert(offsetof(BShkbHkxDB__QueuedHandles, taskState) == 0x0C, "BShkbHkxDB__QueuedHandles layout");
+static_assert(offsetof(BShkbHkxDB__QueuedHandles, taskKey) == 0x10, "BShkbHkxDB__QueuedHandles layout");
 static_assert(offsetof(BShkbHkxDB__QueuedHandles, context) == 0x18, "BShkbHkxDB__QueuedHandles layout");
 static_assert(offsetof(BShkbHkxDB__QueuedHandles, parent) == 0x20, "BShkbHkxDB__QueuedHandles layout");
 static_assert(offsetof(BShkbHkxDB__QueuedHandles, children) == 0x28, "BShkbHkxDB__QueuedHandles layout");
@@ -74,8 +74,8 @@ static_assert(offsetof(BShkbHkxDB__QueuedHandles, state) == 0x40, "BShkbHkxDB__Q
 static_assert(offsetof(BShkbHkxDB__QueuedHandles, next) == 0x48, "BShkbHkxDB__QueuedHandles layout");
 static_assert(offsetof(BShkbHkxDB__QueuedHandles, busyCount) == 0x50, "BShkbHkxDB__QueuedHandles layout");
 static_assert(offsetof(BShkbHkxDB__QueuedHandles, unk54) == 0x54, "BShkbHkxDB__QueuedHandles layout");
-static_assert(offsetof(BShkbHkxDB__QueuedHandles, unk58) == 0x58, "BShkbHkxDB__QueuedHandles layout");
-static_assert(offsetof(BShkbHkxDB__QueuedHandles, unk60) == 0x60, "BShkbHkxDB__QueuedHandles layout");
+static_assert(offsetof(BShkbHkxDB__QueuedHandles, entryCapacity) == 0x58, "BShkbHkxDB__QueuedHandles layout");
+static_assert(offsetof(BShkbHkxDB__QueuedHandles, entryData) == 0x60, "BShkbHkxDB__QueuedHandles layout");
 static_assert(offsetof(BShkbHkxDB__QueuedHandles, unk70) == 0x70, "BShkbHkxDB__QueuedHandles layout");
 static_assert(offsetof(BShkbHkxDB__QueuedHandles, artObject) == 0x78, "BShkbHkxDB__QueuedHandles layout");
 static_assert(offsetof(BShkbHkxDB__QueuedHandles, unk80) == 0x80, "BShkbHkxDB__QueuedHandles layout");

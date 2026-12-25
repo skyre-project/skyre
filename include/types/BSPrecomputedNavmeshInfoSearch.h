@@ -36,20 +36,20 @@ struct BSPrecomputedNavmeshInfoSearch : public BSNavmeshInfoSearch {
 
 static_assert(sizeof(BSPrecomputedNavmeshInfoSearch) == 0x238, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, nodeHeap) == 0x08, "BSPrecomputedNavmeshInfoSearch layout");
-static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk10) == 0x10, "BSPrecomputedNavmeshInfoSearch layout");
-static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk18) == 0x18, "BSPrecomputedNavmeshInfoSearch layout");
-static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk20) == 0x20, "BSPrecomputedNavmeshInfoSearch layout");
-static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk28) == 0x28, "BSPrecomputedNavmeshInfoSearch layout");
-static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk30) == 0x30, "BSPrecomputedNavmeshInfoSearch layout");
-static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk38) == 0x38, "BSPrecomputedNavmeshInfoSearch layout");
+static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, nodePageTailLink) == 0x10, "BSPrecomputedNavmeshInfoSearch layout");
+static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, currentNodePage) == 0x18, "BSPrecomputedNavmeshInfoSearch layout");
+static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, freeNodePages) == 0x20, "BSPrecomputedNavmeshInfoSearch layout");
+static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, nextNodeSlot) == 0x28, "BSPrecomputedNavmeshInfoSearch layout");
+static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, oldestNodeSlot) == 0x30, "BSPrecomputedNavmeshInfoSearch layout");
+static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, allocatedNodeCount) == 0x38, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk40) == 0x40, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, nodeMapCapacity) == 0x4C, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, nodeMapFree) == 0x50, "BSPrecomputedNavmeshInfoSearch layout");
-static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk54) == 0x54, "BSPrecomputedNavmeshInfoSearch layout");
+static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, nodeMapGood) == 0x54, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, nodeMapSentinel) == 0x58, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, nodeMapEntries) == 0x68, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, searchQueueMaxFitness) == 0x70, "BSPrecomputedNavmeshInfoSearch layout");
-static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk78) == 0x78, "BSPrecomputedNavmeshInfoSearch layout");
+static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, openNodeBuckets) == 0x78, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk110) == 0x110, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, bestNodeSoFar) == 0x118, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, lastSearchedNode) == 0x120, "BSPrecomputedNavmeshInfoSearch layout");
@@ -58,7 +58,7 @@ static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, connectedNodesCapacity) =
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, connectedNodesData) == 0x138, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, connectedNodesSize) == 0x140, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, isRunningInTasklet) == 0x148, "BSPrecomputedNavmeshInfoSearch layout");
-static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk150) == 0x150, "BSPrecomputedNavmeshInfoSearch layout");
+static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, connectedNodesCount) == 0x150, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk1E8) == 0x1E8, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk1F0) == 0x1F0, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk1F8) == 0x1F8, "BSPrecomputedNavmeshInfoSearch layout");

@@ -61,7 +61,7 @@ struct ListNode {
 void* Explosion::FindOrAddTargetEntry(TESObjectREFR* ref /* src: GUESS (high) */, bool setFlag1 /* src: GUESS (medium) */, bool setFlag2 /* src: GUESS (medium) */) {
     SKD_FN(1407e5d00);
     TagScope tag(0x60);  // src: GUESS (low) RAII guard over the TLS alloc tag
-    ListNode* head = (ListNode*)&this->unkC8;  // src: GUESS (medium) list head at owner+0xC8
+    ListNode* head = (ListNode*)&this->firstTarget;  // src: GUESS (medium) list head at owner+0xC8
     ListNode* cur = head;  // src: GUESS (medium) list walk cursor
 
     unsigned key;  // src: GUESS (medium) ref handle key used to match entries

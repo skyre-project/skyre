@@ -2,5 +2,5 @@
 #include "types/BasicArrayImplementation.h"
 
 extern "C" unsigned int sub_140c60f20(BasicArrayImplementation* self) {
-    return self->unk18;
+    return self->elementCount;
 }

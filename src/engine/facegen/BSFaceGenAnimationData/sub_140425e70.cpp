@@ -15,37 +15,37 @@ static_assert(sizeof(Struct_140425e70_self) == 0x216, "Struct_140425e70_self lay
 extern "C" int DAT_1420a03d0;
 
 extern "C" char sub_140425e70(BSFaceGenAnimationData* self, float stepScale /* src: GUESS (low) */, long long unused /* src: GUESS (low) */, int* outHeading /* src: GUESS (medium) */, int* outPitch /* src: GUESS (medium) */) {
-    if (!self->unk21A && ((Struct_140425e70_self*)self)->unk215 && self->unk1D0) {
-        float headingCur = *(float*)&self->unk1AC;  // src: GUESS (medium)
-        float maxStep = stepScale * (*(float*)&self->unk1E4) * 0.5f;  // src: GUESS (medium)
+    if (!self->isDead && ((Struct_140425e70_self*)self)->unk215 && self->unk1D0) {
+        float headingCur = *(float*)&self->headBaseHeading;  // src: GUESS (medium)
+        float maxStep = stepScale * (*(float*)&self->headBaseBlendSpeed) * 0.5f;  // src: GUESS (medium)
         float headingDelta = (*(float*)&self->unk1E8) - headingCur;  // src: GUESS (medium)
-        float pitchCur = *(float*)&self->unk1B0;  // src: GUESS (medium)
+        float pitchCur = *(float*)&self->headBasePitch;  // src: GUESS (medium)
         float negMaxStep = -maxStep;  // src: GUESS (medium)
-        float pitchDelta = (*(float*)&self->unk1EC) - pitchCur;  // src: GUESS (medium)
+        float pitchDelta = (*(float*)&self->headBasePitchTarget) - pitchCur;  // src: GUESS (medium)
         float headingStep = (headingDelta > maxStep) ? maxStep : ((negMaxStep > headingDelta) ? negMaxStep : headingDelta);  // src: GUESS (medium)
         float pitchStep = (pitchDelta > maxStep) ? maxStep : ((negMaxStep > pitchDelta) ? negMaxStep : pitchDelta);  // src: GUESS (medium)
         float headingNew = headingCur + headingStep;  // src: GUESS (medium)
-        *(float*)&self->unk1AC = headingNew;
-        *(float*)&self->unk1B0 = pitchCur + pitchStep;
+        *(float*)&self->headBaseHeading = headingNew;
+        *(float*)&self->headBasePitch = pitchCur + pitchStep;
         float rangeDeg = (float)iActorTorsoMaxRotation;  // src: GUESS (low)
         float minRad = rangeDeg * -0.017453292f;  // src: GUESS (low) // degrees -> radians
         float maxRad = rangeDeg * 0.017453292f;  // src: GUESS (low) // degrees -> radians
         if (headingNew > maxRad)
-            *(float*)&self->unk1AC = maxRad;
+            *(float*)&self->headBaseHeading = maxRad;
         else if (headingNew < minRad)
-            *(float*)&self->unk1AC = minRad;
-        float pitchNow = *(float*)&self->unk1B0;  // src: GUESS (medium)
+            *(float*)&self->headBaseHeading = minRad;
+        float pitchNow = *(float*)&self->headBasePitch;  // src: GUESS (medium)
         // +/-0.3927 rad (22.5 deg) pitch limit, written as raw float bits
         if (pitchNow > 0.39269909f) {
-            self->unk1B0 = 0x3ec90fdb;
-            *outHeading = self->unk1AC;
-            *outPitch = self->unk1B0;
+            self->headBasePitch = 0x3ec90fdb;
+            *outHeading = self->headBaseHeading;
+            *outPitch = self->headBasePitch;
             return 1;
         }
         if (pitchNow < -0.39269909f)
-            self->unk1B0 = (int)0xbec90fdb;
-        *outHeading = self->unk1AC;
-        *outPitch = self->unk1B0;
+            self->headBasePitch = (int)0xbec90fdb;
+        *outHeading = self->headBaseHeading;
+        *outPitch = self->headBasePitch;
         return 1;
     }
     *outHeading = 0;

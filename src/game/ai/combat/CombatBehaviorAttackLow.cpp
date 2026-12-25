@@ -69,11 +69,11 @@ void CombatBehaviorAttackLow::Update() {
     CombatThreadContext* combat_ctx = (CombatThreadContext*)((Struct_1408b2d00_unk158*)(((Struct_1408b2d00_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;  // src: GUESS (medium)
     unsigned attacker_handle;  // src: GUESS (medium)
     Actor* attacker;  // src: GUESS (medium)
-    if (combat_ctx->unkC8) {
-        attacker = (Actor*)combat_ctx->unkD0;
+    if (combat_ctx->useActorPointers) {
+        attacker = (Actor*)combat_ctx->actor;
         attacker_handle = 0;
     } else {
-        attacker_handle = combat_ctx->unk28;
+        attacker_handle = combat_ctx->actorHandle;
         attacker = 0;
     }
     Actor* attacker_ref = 0;  // src: GUESS (medium)
@@ -84,11 +84,11 @@ void CombatBehaviorAttackLow::Update() {
     combat_ctx = (CombatThreadContext*)((Struct_1408b2d00_unk158*)(((Struct_1408b2d00_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;
     unsigned target_handle;  // src: GUESS (medium)
     Actor* target;  // src: GUESS (medium)
-    if (combat_ctx->unkC8) {
-        target = (Actor*)combat_ctx->unkD8;
+    if (combat_ctx->useActorPointers) {
+        target = (Actor*)combat_ctx->target;
         target_handle = 0;
     } else {
-        target_handle = combat_ctx->unk2C;
+        target_handle = combat_ctx->targetHandle;
         target = 0;
     }
     Actor* target_ref = 0;  // src: GUESS (medium)

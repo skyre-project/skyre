@@ -122,7 +122,7 @@ extern "C" long long  // Draws one pass: selects its shader if the last pass use
         if (material) shader->SetupMaterial(material);
         g_BSBatchRenderer_GeometryGroup_Render_ptr = material;
     }
-    geometry->unk108 = pass->LODMode;
+    geometry->lodMode = pass->LODMode;
 
     const unsigned kCustomRender = 8;  // src: GUESS (low)
     if (geometry->skinInstance) {

@@ -185,7 +185,7 @@ static_assert(offsetof(BSMultiStreamInstanceTriShape, flags) == 0xF4, "BSMultiSt
 static_assert(offsetof(BSMultiStreamInstanceTriShape, userData) == 0xF8, "BSMultiStreamInstanceTriShape layout");
 static_assert(offsetof(BSMultiStreamInstanceTriShape, fadeAmount) == 0x100, "BSMultiStreamInstanceTriShape layout");
 static_assert(offsetof(BSMultiStreamInstanceTriShape, lastUpdatedFrameCounter) == 0x104, "BSMultiStreamInstanceTriShape layout");
-static_assert(offsetof(BSMultiStreamInstanceTriShape, unk108) == 0x108, "BSMultiStreamInstanceTriShape layout");
+static_assert(offsetof(BSMultiStreamInstanceTriShape, lodMode) == 0x108, "BSMultiStreamInstanceTriShape layout");
 static_assert(offsetof(BSMultiStreamInstanceTriShape, flags02) == 0x109, "BSMultiStreamInstanceTriShape layout");
 static_assert(offsetof(BSMultiStreamInstanceTriShape, unk10A) == 0x10A, "BSMultiStreamInstanceTriShape layout");
 static_assert(offsetof(BSMultiStreamInstanceTriShape, pad10C) == 0x10C, "BSMultiStreamInstanceTriShape layout");

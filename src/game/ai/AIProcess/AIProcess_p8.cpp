@@ -649,10 +649,10 @@ void AIProcess::ClearPendingIdleAnimationData() {
     if (this->middleHigh == nullptr) return;  // no owner, nothing to clear
     SpinG guard;  // src: GUESS (high)
     BSAutoLock_BSSpinLock_ctor(&guard.l, (char*)&this->middleHigh->lock.owningThread);
-    Opaque_1406f1190_pendingItem* pendingItem = (Opaque_1406f1190_pendingItem*)(((Struct_1406f1190_x1b8*)(*(char**)&this->middleHigh->unk1B8.data))->unk60);  // src: GUESS (medium)
+    Opaque_1406f1190_pendingItem* pendingItem = (Opaque_1406f1190_pendingItem*)(((Struct_1406f1190_x1b8*)(*(char**)&this->middleHigh->animationSets.data))->unk60);  // src: GUESS (medium)
     if (pendingItem) {
         AnimationFileManagerSingleton_CancelRequest(g_pAnimationFileManagerSingleton, pendingItem);
-        ((Struct_1406f1190_x1b8*)(*(char**)&this->middleHigh->unk1B8.data))->unk60 = 0;
+        ((Struct_1406f1190_x1b8*)(*(char**)&this->middleHigh->animationSets.data))->unk60 = 0;
     }
     HighProcessData* highData = this->high;  // src: GUESS (medium)
     if (highData) {
@@ -770,7 +770,7 @@ void AIProcess::ForceWeaponDrawnSheathed(char flag, void* ref__p, Actor* actor, 
     NiNode* component;  // src: GUESS (medium)
     long long refTarget;  // src: GUESS (low)
     if (ref->unk00 == nullptr) {
-        component = (NiNode*)(*(char**)&this->middleHigh->unk148);
+        component = (NiNode*)(*(char**)&this->middleHigh->weaponNode);
         refTarget = 0;
     } else {
         component = (NiNode*)((char* (*)())FixedStrings_GetSingleton)();

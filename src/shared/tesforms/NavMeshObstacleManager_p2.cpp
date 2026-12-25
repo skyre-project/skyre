@@ -25,7 +25,7 @@ void NavMeshObstacleManager::AddObstacleForReference(TESObjectREFR* payload /* s
     SKD_FN(1404c96a0);
     TagScope tag(0x4f);
     Guard g(UpdateLock);
-    AddUnique_TESObjectREFR_ptr64_BSTArrayHeapAllocator((char*)&this->unk40, &((void*)payload));
+    AddUnique_TESObjectREFR_ptr64_BSTArrayHeapAllocator((char*)&this->queuedNewReferences, &((void*)payload));
 }
 
 namespace {
@@ -81,8 +81,8 @@ __forceinline void Erase(ObstacleTable* table, unsigned handle) {
 // locals: src: GUESS (confidence: high) (named from their use)
 void NavMeshObstacleManager::UnregisterKeyedEntries() {
     SKD_FN(1404cda60);
-    ObstacleTable* const waiting = (ObstacleTable*)this->unk138;  // not on the navmeshes yet; src: GUESS (medium)
-    ObstacleTable* const placed = (ObstacleTable*)this->unk168;
+    ObstacleTable* const waiting = (ObstacleTable*)this->openDoorObstacles;  // not on the navmeshes yet; src: GUESS (medium)
+    ObstacleTable* const placed = (ObstacleTable*)this->closedDoorObstacles;
     const unsigned* const handles = (const unsigned*)this->unk118;
     for (unsigned i = 0, count = this->unk128; i < count; ++i) {
         const unsigned handle = handles[i];

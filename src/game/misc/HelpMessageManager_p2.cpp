@@ -126,41 +126,41 @@ __forceinline unsigned FindPtr(char* const* dataSlot /* src: GUESS (medium) */,
 // current once its timer passes +0x14.
 void HelpMessageManager::UpdateTimedEntries() {
     SKD_FN(140931500);
-    if (this->unk10.size == 0)
+    if (this->messages.size == 0)
         return;
     unsigned i = 0;  // entry index; src: GUESS (medium)
     for (;;) {
-        char* data = (char*)this->unk10.data;  // src: GUESS (medium)
+        char* data = (char*)this->messages.data;  // src: GUESS (medium)
         uint64_t off = (uint64_t)i << 5;  // byte offset of entry i; src: GUESS (high)
         float t = *(float*)appTimer_2 + ((Struct_140931500_data*)((char*)data + off))->unk1C;  // src: GUESS (medium)
         ((Struct_140931500_data*)((char*)data + off))->unk1C = t;
 
-        unsigned size2 = this->unk28.size;  // src: GUESS (medium)
+        unsigned size2 = this->completedEvents.size;  // src: GUESS (medium)
         unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium)
         if (size2)
-            found = FindPtr((char* const*)&this->unk28, size2, *(uint64_t*)(data + off));
+            found = FindPtr((char* const*)&this->completedEvents, size2, *(uint64_t*)(data + off));
 
         if (found != 0xFFFFFFFFu) {
             // erase entry i
-            Struct_140931500_d* d = (Struct_140931500_d*)*(char**)&this->unk10.data;  // src: GUESS (medium)
-            if (this->unk10.size == 1) {
+            Struct_140931500_d* d = (Struct_140931500_d*)*(char**)&this->messages.data;  // src: GUESS (medium)
+            if (this->messages.size == 1) {
                 if (d) {
                     BSFixedString_Release((char**)&d->unk08);
                     BSFixedString_Release((char**)d);
-                    this->unk10.size = 0;
+                    this->messages.size = 0;
                 }
             } else {
                 BSStringPool__Entry* e = (BSStringPool__Entry*)((char*)d + off);  // src: GUESS (medium)
                 BSFixedString_Release((char**)&e->_crc);
                 BSFixedString_Release((char**)e);
-                BSTArrayBase_MoveItems(&this->unk10.size, (char*)this->unk10.data, i, (int)i + 1,
-                                       this->unk10.size - (int)i - 1, 0x20);
-                *(int*)&this->unk10.size -= 1;
+                BSTArrayBase_MoveItems(&this->messages.size, (char*)this->messages.data, i, (int)i + 1,
+                                       this->messages.size - (int)i - 1, 0x20);
+                *(int*)&this->messages.size -= 1;
             }
-            unsigned cur = this->unk40;  // current entry index; src: GUESS (medium)
+            unsigned cur = this->currentMessageIndex;  // current entry index; src: GUESS (medium)
             if (i < cur)
-                this->unk40 = cur - 1;
-            if (this->unk10.size == 0) {
+                this->currentMessageIndex = cur - 1;
+            if (this->messages.size == 0) {
                 // list is empty: remove this object from the global registry
                 BSTEventSource* g = (BSTEventSource*)*(char**)g_Main_ctor_ptr;  // global registry; src: GUESS (medium)
                 SpinLockGuard guard((volatile unsigned long*)&g->lock);
@@ -200,30 +200,30 @@ void HelpMessageManager::UpdateTimedEntries() {
             }
             --i;
         } else {
-            unsigned cur = this->unk40;  // src: GUESS (medium)
+            unsigned cur = this->currentMessageIndex;  // src: GUESS (medium)
             if (i == cur) {
-                if (t >= ((Struct_140931500_data*)((char*)data + off))->unk10 && cur < this->unk10.size) {
+                if (t >= ((Struct_140931500_data*)((char*)data + off))->unk10 && cur < this->messages.size) {
                     UIMessageQueue_CreateAndAddHUDMessage((const char**)InputEvent_QUserEvent_7eed0());
-                    Struct_140931500_rec* rec = (Struct_140931500_rec*)&((Struct_HelpMessageManager_unk10_data_el*)this->unk10.data)[(uint64_t)this->unk40];  // src: GUESS (medium)
+                    Struct_140931500_rec* rec = (Struct_140931500_rec*)&((Struct_HelpMessageManager_unk10_data_el*)this->messages.data)[(uint64_t)this->currentMessageIndex];  // src: GUESS (medium)
                     if (rec->unk18 == 0)
-                        BSTArray_AppendPointer_2e490((char*)&this->unk28, rec);
-                    this->unk40 = 0xFFFFFFFFu;
+                        BSTArray_AppendPointer_2e490((char*)&this->completedEvents, rec);
+                    this->currentMessageIndex = 0xFFFFFFFFu;
                 }
-            } else if (t >= ((Struct_140931500_data*)((char*)data + off))->unk14 && i < this->unk10.size) {
-                char* base = (char*)this->unk10.data;  // src: GUESS (medium)
+            } else if (t >= ((Struct_140931500_data*)((char*)data + off))->unk14 && i < this->messages.size) {
+                char* base = (char*)this->messages.data;  // src: GUESS (medium)
                 UIMessageQueue_CreateAndAddHUDMessage((const char**)(base + off + 8));
                 ((Struct_140931500_base*)((char*)base + off))->unk18 -= 1;
                 ((Struct_140931500_base*)((char*)base + off))->unk1C = 0;
-                unsigned c2 = this->unk40;  // src: GUESS (medium)
-                if (c2 < this->unk10.size) {
-                    Struct_140931500_rec* rec = (Struct_140931500_rec*)&((Struct_HelpMessageManager_unk10_data_el*)this->unk10.data)[(uint64_t)c2];  // src: GUESS (medium)
+                unsigned c2 = this->currentMessageIndex;  // src: GUESS (medium)
+                if (c2 < this->messages.size) {
+                    Struct_140931500_rec* rec = (Struct_140931500_rec*)&((Struct_HelpMessageManager_unk10_data_el*)this->messages.data)[(uint64_t)c2];  // src: GUESS (medium)
                     if (rec->unk18 == 0)
-                        BSTArray_AppendPointer_2e490((char*)&this->unk28, rec);
+                        BSTArray_AppendPointer_2e490((char*)&this->completedEvents, rec);
                 }
-                this->unk40 = i;
+                this->currentMessageIndex = i;
             }
         }
-        if (++i >= this->unk10.size)
+        if (++i >= this->messages.size)
             return;
     }
 }

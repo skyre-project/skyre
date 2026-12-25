@@ -38,7 +38,7 @@ extern "C" char sub_1411c8e70(BSNavmeshInfoSearch* self /* src: GUESS (high) */,
     Struct_1411c8e70_popped* popped = 0;  // src: GUESS (medium)
     self->unk1F0 = owner;
     unsigned slot = 0;  // src: GUESS (medium)
-    char** slotPtr = (char**)&self->unk78;  // src: GUESS (medium)
+    char** slotPtr = (char**)&self->openNodeBuckets;  // src: GUESS (medium)
     while (!*slotPtr) {
         ++slot;
         ++slotPtr;

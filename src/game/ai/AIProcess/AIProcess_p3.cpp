@@ -98,18 +98,18 @@ void AIProcess::ClearFurniture(Actor* refr /* src: GUESS (low) */) {
     unsigned long* recursiveLock = (unsigned long*)&highData->lock;  // src: GUESS (medium)
     BSRecursiveLock_Lock(recursiveLock, 0);
 
-    Struct_14071fec0_pathState* pathState = (Struct_14071fec0_pathState*)*(long long*)&this->middleHigh->unk1B8.data;  // src: GUESS (low)
+    Struct_14071fec0_pathState* pathState = (Struct_14071fec0_pathState*)*(long long*)&this->middleHigh->animationSets.data;  // src: GUESS (low)
     if (pathState->unk98 == 0) {
         if (pathState->unk80 != 0)
             AnimationFileManagerSingleton_CancelRequest((void*)g_pAnimationFileManagerSingleton, (void*)pathState->unk80);
     } else {
         ReturnObjectArrayToPool((unsigned long long)&pathState->unk88[0], 1);
     }
-    ((Struct_14071fec0_x1b8*)(*(long long*)&this->middleHigh->unk1B8.data))->unk80 = 0;
+    ((Struct_14071fec0_x1b8*)(*(long long*)&this->middleHigh->animationSets.data))->unk80 = 0;
 
-    Struct_14071fec0_pathPackage* pathPackage = (Struct_14071fec0_pathPackage*)*(long long**)&this->middleHigh->unk230;  // src: GUESS (medium)
+    Struct_14071fec0_pathPackage* pathPackage = (Struct_14071fec0_pathPackage*)*(long long**)&this->middleHigh->instantInteractionCallback;  // src: GUESS (medium)
     if (pathPackage != 0) {
-        *(long long**)&this->middleHigh->unk230 = 0;
+        *(long long**)&this->middleHigh->instantInteractionCallback = 0;
         int refCountAfter = _InterlockedExchangeAdd((long*)&pathPackage->unk08, -1);  // src: GUESS (high)
         if (refCountAfter == 1)
             ((PolymorphicObject*)&pathPackage->unk00)->DeletingDtor(1);

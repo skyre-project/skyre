@@ -496,7 +496,7 @@ bool BSTempEffectParticle::CheckAttachParticleObject() {
             this->cloneTask->added = 1;
             BackgroundProcessThread_QueueObjectToBucket(((Struct_1404af5c0_DAT_14219e5e8*)ModelLoader_pInstance)->unkB0, this->cloneTask);
         }
-    } else if (task->unk0C == 5) {
+    } else if (task->taskState == 5) {
         NiAVObject* old = this->particleObject;  // src: GUESS (medium)
         Struct_1404af5c0_newRef* newRef = (Struct_1404af5c0_newRef*)*(char**)&task->clone;  // src: GUESS (medium)
         if ((char*)old != (char*)newRef) {

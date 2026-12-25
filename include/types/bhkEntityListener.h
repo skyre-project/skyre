@@ -45,9 +45,9 @@ struct bhkEntityListener : public hkpEntityListener {
     // flat union member was: const bhkEntityListener_vtbl* vtbl;           // classhdr: vtable access
 
     uint32_t unk08;                           // 08  std::uint32_t
-    uint8_t unk0C;                            // 0C  std::uint8_t
+    uint8_t isEnabled;                        // 0C  std::uint8_t  // src: GUESS (confidence: medium) (constructors set it and the wind listener Update returns when clear)
     unsigned char _pad_D[0x3];
-    HavokListenerListNode* unk10;             // 10  (retail code: HavokListenerListNode)
+    HavokListenerListNode* trackedObjects;    // 10  (retail code: HavokListenerListNode)  // src: GUESS (confidence: medium) (circular list of ref-counted objects added and removed per entity)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkEntityListener* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_1403f69d0
@@ -56,5 +56,5 @@ struct bhkEntityListener : public hkpEntityListener {
 
 static_assert(sizeof(bhkEntityListener) == 0x18, "bhkEntityListener layout");
 static_assert(offsetof(bhkEntityListener, unk08) == 0x08, "bhkEntityListener layout");
-static_assert(offsetof(bhkEntityListener, unk0C) == 0x0C, "bhkEntityListener layout");
-static_assert(offsetof(bhkEntityListener, unk10) == 0x10, "bhkEntityListener layout");
+static_assert(offsetof(bhkEntityListener, isEnabled) == 0x0C, "bhkEntityListener layout");
+static_assert(offsetof(bhkEntityListener, trackedObjects) == 0x10, "bhkEntityListener layout");

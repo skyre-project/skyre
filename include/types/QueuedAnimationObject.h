@@ -63,8 +63,8 @@ struct QueuedAnimationObject : public QueuedModel {
 
 static_assert(sizeof(QueuedAnimationObject) == 0x98, "QueuedAnimationObject layout");
 static_assert(offsetof(QueuedAnimationObject, refCount) == 0x08, "QueuedAnimationObject layout");
-static_assert(offsetof(QueuedAnimationObject, unk0C) == 0x0C, "QueuedAnimationObject layout");
-static_assert(offsetof(QueuedAnimationObject, unk10) == 0x10, "QueuedAnimationObject layout");
+static_assert(offsetof(QueuedAnimationObject, taskState) == 0x0C, "QueuedAnimationObject layout");
+static_assert(offsetof(QueuedAnimationObject, taskKey) == 0x10, "QueuedAnimationObject layout");
 static_assert(offsetof(QueuedAnimationObject, context) == 0x18, "QueuedAnimationObject layout");
 static_assert(offsetof(QueuedAnimationObject, parent) == 0x20, "QueuedAnimationObject layout");
 static_assert(offsetof(QueuedAnimationObject, children) == 0x28, "QueuedAnimationObject layout");
@@ -74,8 +74,8 @@ static_assert(offsetof(QueuedAnimationObject, state) == 0x40, "QueuedAnimationOb
 static_assert(offsetof(QueuedAnimationObject, next) == 0x48, "QueuedAnimationObject layout");
 static_assert(offsetof(QueuedAnimationObject, busyCount) == 0x50, "QueuedAnimationObject layout");
 static_assert(offsetof(QueuedAnimationObject, unk54) == 0x54, "QueuedAnimationObject layout");
-static_assert(offsetof(QueuedAnimationObject, unk58) == 0x58, "QueuedAnimationObject layout");
-static_assert(offsetof(QueuedAnimationObject, unk60) == 0x60, "QueuedAnimationObject layout");
+static_assert(offsetof(QueuedAnimationObject, entryCapacity) == 0x58, "QueuedAnimationObject layout");
+static_assert(offsetof(QueuedAnimationObject, entryData) == 0x60, "QueuedAnimationObject layout");
 static_assert(offsetof(QueuedAnimationObject, unk70) == 0x70, "QueuedAnimationObject layout");
 static_assert(offsetof(QueuedAnimationObject, artObject) == 0x78, "QueuedAnimationObject layout");
 static_assert(offsetof(QueuedAnimationObject, unk80) == 0x80, "QueuedAnimationObject layout");

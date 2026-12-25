@@ -51,7 +51,7 @@ struct QueuedPromoteReferencesTask : public IOTask {
 
 static_assert(sizeof(QueuedPromoteReferencesTask) == 0x50, "QueuedPromoteReferencesTask layout");
 static_assert(offsetof(QueuedPromoteReferencesTask, refCount) == 0x08, "QueuedPromoteReferencesTask layout");
-static_assert(offsetof(QueuedPromoteReferencesTask, unk0C) == 0x0C, "QueuedPromoteReferencesTask layout");
+static_assert(offsetof(QueuedPromoteReferencesTask, taskState) == 0x0C, "QueuedPromoteReferencesTask layout");
 static_assert(offsetof(QueuedPromoteReferencesTask, unk10) == 0x10, "QueuedPromoteReferencesTask layout");
 static_assert(offsetof(QueuedPromoteReferencesTask, refDataArray) == 0x18, "QueuedPromoteReferencesTask layout");
 static_assert(offsetof(QueuedPromoteReferencesTask, promotedRefsArray) == 0x30, "QueuedPromoteReferencesTask layout");

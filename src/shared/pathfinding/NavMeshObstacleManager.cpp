@@ -130,19 +130,19 @@ struct BaseInit {
         NavMeshObstacleManager_pInstance = s ? (s - 8) : nullptr;
         *(void**)self = vtbl_1418dbc28;
         ((NavMeshObstacleManager*)self)->updateAllObstacles = 0;
-        *(uint64_t*)&((NavMeshObstacleManager*)self)->unk10.capacity = 0;
-        ((NavMeshObstacleManager*)self)->unk10.good = 0;
-        ((NavMeshObstacleManager*)self)->unk10.sentinel = g_ObstacleManager_ctor_data_3;
-        ((NavMeshObstacleManager*)self)->unk10.entries = nullptr;
+        *(uint64_t*)&((NavMeshObstacleManager*)self)->referenceObstacles.capacity = 0;
+        ((NavMeshObstacleManager*)self)->referenceObstacles.good = 0;
+        ((NavMeshObstacleManager*)self)->referenceObstacles.sentinel = g_ObstacleManager_ctor_data_3;
+        ((NavMeshObstacleManager*)self)->referenceObstacles.entries = nullptr;
     }
 };
 
 struct Mid1 {
     __forceinline Mid1(char* self) {
-        *(uint64_t*)&((NavMeshObstacleManager*)self)->unkB8.capacity = 0;
-        ((NavMeshObstacleManager*)self)->unkB8.good = 0;
-        ((NavMeshObstacleManager*)self)->unkB8.sentinel = g_ObstacleManager_ctor_data_2;
-        ((NavMeshObstacleManager*)self)->unkB8.entries = nullptr;
+        *(uint64_t*)&((NavMeshObstacleManager*)self)->collisionObstacles.capacity = 0;
+        ((NavMeshObstacleManager*)self)->collisionObstacles.good = 0;
+        ((NavMeshObstacleManager*)self)->collisionObstacles.sentinel = g_ObstacleManager_ctor_data_2;
+        ((NavMeshObstacleManager*)self)->collisionObstacles.entries = nullptr;
     }
 };
 
@@ -152,15 +152,15 @@ struct Mid2 {
         ((NavMeshObstacleManager*)self)->unk144 = 0;
         ((NavMeshObstacleManager*)self)->unk148 = g_ObstacleManager_ctor_data_3;
         ((NavMeshObstacleManager*)self)->unk158 = 0;
-        *(uint64_t*)&((NavMeshObstacleManager*)self)->unk16C = 0;
+        *(uint64_t*)&((NavMeshObstacleManager*)self)->closedDoorTableCapacity = 0;
         ((NavMeshObstacleManager*)self)->unk174 = 0;
-        ((NavMeshObstacleManager*)self)->unk178 = g_ObstacleManager_ctor_data_3;
-        ((NavMeshObstacleManager*)self)->unk188 = 0;
-        ((NavMeshObstacleManager*)self)->unk1A0 = 0;
-        *(uint64_t*)&((NavMeshObstacleManager*)self)->unk1B4 = 0;
+        ((NavMeshObstacleManager*)self)->closedDoorTableSentinel = g_ObstacleManager_ctor_data_3;
+        ((NavMeshObstacleManager*)self)->closedDoorTableEntries = 0;
+        ((NavMeshObstacleManager*)self)->taskletGroup = 0;
+        *(uint64_t*)&((NavMeshObstacleManager*)self)->nextBatchCapacity = 0;
         ((NavMeshObstacleManager*)self)->unk1BC = 0;
-        ((NavMeshObstacleManager*)self)->unk1C0 = g_ObstacleManager_ctor_data;
-        ((NavMeshObstacleManager*)self)->unk1D0 = 0;
+        ((NavMeshObstacleManager*)self)->nextBatchSentinel = g_ObstacleManager_ctor_data;
+        ((NavMeshObstacleManager*)self)->nextBatchEntries = 0;
     }
 };
 
@@ -195,11 +195,11 @@ struct ObstacleMgr {
         _ReadWriteBarrier();
         f240 = 0;
         f244 = 0x3f000000;
-        BSTaskletManager_CreateTaskGroup((char*)BSTaskletManager_QInstance(), (void**)&((NavMeshObstacleManager*)self)->unk1A0);
-        BSTaskletManager_OpenTaskGroup((char*)BSTaskletManager_QInstance(), (char*)&((NavMeshObstacleManager*)self)->unk1A0);
+        BSTaskletManager_CreateTaskGroup((char*)BSTaskletManager_QInstance(), (void**)&((NavMeshObstacleManager*)self)->taskletGroup);
+        BSTaskletManager_OpenTaskGroup((char*)BSTaskletManager_QInstance(), (char*)&((NavMeshObstacleManager*)self)->taskletGroup);
         TagScope tag(0x38);
-        *(Listener1**)&((NavMeshObstacleManager*)self)->unk190 = new Listener1();
-        *(Listener2**)&((NavMeshObstacleManager*)self)->unk198 = new Listener2();
+        *(Listener1**)&((NavMeshObstacleManager*)self)->deactivationListener = new Listener1();
+        *(Listener2**)&((NavMeshObstacleManager*)self)->removalListener = new Listener2();
     }
 };
 
@@ -319,14 +319,14 @@ NavMeshObstacleManager* NavMeshObstacleManager::ObstacleManager() {
     Mid3 m3((char*)self);
     new (&((ObstacleMgr*)self)->p10) ArrPair();
     new (&((ObstacleMgr*)self)->p11) ArrPair();
-    this->unk240 = 0;
+    this->updateState = 0;
     this->timeToNextSwap = 0x3f000000;
-    BSTaskletManager_CreateTaskGroup((char*)BSTaskletManager_QInstance(), (void**)(&self->unk1A0));
-    BSTaskletManager_OpenTaskGroup((char*)BSTaskletManager_QInstance(), (char*)&self->unk1A0);
+    BSTaskletManager_CreateTaskGroup((char*)BSTaskletManager_QInstance(), (void**)(&self->taskletGroup));
+    BSTaskletManager_OpenTaskGroup((char*)BSTaskletManager_QInstance(), (char*)&self->taskletGroup);
     {
         TagScope tag(0x38);
-        *(Listener1**)&this->unk190 = new Listener1();
-        *(Listener2**)&this->unk198 = new Listener2();
+        *(Listener1**)&this->deactivationListener = new Listener1();
+        *(Listener2**)&this->removalListener = new Listener2();
     }
     return self;
 }
@@ -348,7 +348,7 @@ BSEventNotifyControl NavMeshObstacleManager::ProcessEvent(char* evt__p /* src: G
             }
             unsigned listIdx = 0;  // src: GUESS (high)
             if (list->unk10 > 0) {
-                unsigned* countPtr = &this->unk210.size;  // src: GUESS (medium)
+                unsigned* countPtr = &this->pendingEdgeUpdates.size;  // src: GUESS (medium)
                 do {
                     uint64_t key;  // src: GUESS (medium)
                     {
@@ -360,7 +360,7 @@ BSEventNotifyControl NavMeshObstacleManager::ProcessEvent(char* evt__p /* src: G
                     unsigned cnt = *countPtr;  // src: GUESS (medium)
                     if (cnt) {
                         do {
-                            u64* entry = (u64*)&((Struct_1404d0ad0_a0_el*)(*(void**)&this->unk210))[j];  // src: GUESS (medium)
+                            u64* entry = (u64*)&((Struct_1404d0ad0_a0_el*)(*(void**)&this->pendingEdgeUpdates))[j];  // src: GUESS (medium)
                             if (*entry == key) {
                                 Elem24 tmp;
                                 if (BSNavmesh_GetMatchingEdge_e0010((char*)entry, (char*)&tmp)) {
@@ -382,7 +382,7 @@ BSEventNotifyControl NavMeshObstacleManager::ProcessEvent(char* evt__p /* src: G
                                 if (eax < ecx)
                                     ecx = eax;
                                 r9d -= ecx;
-                                BSTArrayBase_MoveItems(countPtr, (char*)(*(void**)&this->unk210), j, r9d, ecx, 0x18);
+                                BSTArrayBase_MoveItems(countPtr, (char*)(*(void**)&this->pendingEdgeUpdates), j, r9d, ecx, 0x18);
                                 *countPtr += 0xFFFFFFFF;
                                 cnt = *countPtr;
                                 j += 0xFFFFFFFF;
@@ -399,13 +399,13 @@ BSEventNotifyControl NavMeshObstacleManager::ProcessEvent(char* evt__p /* src: G
                 do {
                     Elem24* src = &((Elem24*)arr.data)[k];  // src: GUESS (medium)
                     unsigned idx = 0xFFFFFFFF;
-                    unsigned mgrCount = this->unk210.size;  // src: GUESS (medium)
+                    unsigned mgrCount = this->pendingEdgeUpdates.size;  // src: GUESS (medium)
                     unsigned i = 0;
                     if (mgrCount) {
                         do {
                             if (idx != 0xFFFFFFFF)
                                 break;
-                            Elem24* cur = (Elem24*)&((Struct_1404d0ad0_a0_el*)(*(void**)&this->unk210))[i];
+                            Elem24* cur = (Elem24*)&((Struct_1404d0ad0_a0_el*)(*(void**)&this->pendingEdgeUpdates))[i];
                             bool eq = (cur->a == src->a && cur->b == src->b && cur->c == src->c);
                             idx = i;
                             if (!eq)
@@ -414,7 +414,7 @@ BSEventNotifyControl NavMeshObstacleManager::ProcessEvent(char* evt__p /* src: G
                         } while (i < mgrCount);
                     }
                     if (idx == 0xFFFFFFFF) {
-                        BSTArray_AppendRecord24((char*)&this->unk210, (char*)src);
+                        BSTArray_AppendRecord24((char*)&this->pendingEdgeUpdates, (char*)src);
                         n = arr.size;
                     }
                     ++k;

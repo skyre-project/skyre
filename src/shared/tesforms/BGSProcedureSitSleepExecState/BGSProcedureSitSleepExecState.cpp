@@ -546,7 +546,7 @@ void BGSProcedureSitSleepExecState::ProcessHigh(char*** pkgCtx /* src: GUESS (lo
         AIProcess_SetCurrentActionComplete(process, true);
         if (this->sleep) {
             BSFaceGenAnimationData* faceData = actor->GetFaceGenAnimationData();  // src: GUESS (medium)
-            if (faceData && !faceData->unk21A) {
+            if (faceData && !faceData->isDead) {
                 faceData->ToggleCompositeEffect(1, 0);
             }
         }

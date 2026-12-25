@@ -44,7 +44,7 @@ struct BSGameDataSystemUtility {
     uint64_t unk440;                          // 440  std::uint64_t
     uint64_t unk448;                          // 448  std::uint64_t
     uint32_t unk450;                          // 450  std::uint32_t
-    uint8_t unk454;                           // 454  std::uint8_t
+    uint8_t gamePath;                         // 454  std::uint8_t  // src: GUESS (confidence: high) (path string that data folder paths are built from as %sdata/)
     unsigned char _pad_455[0x103];
     uint8_t unk558;                           // 558  std::uint8_t
     unsigned char _pad_559[0x107];
@@ -52,10 +52,10 @@ struct BSGameDataSystemUtility {
     uint8_t unk678;                           // 678  std::uint8_t
     unsigned char _pad_679[0x7];
     clib::BSTArray<void> unk680;              // 680  BSTArray<void>
-    clib::BSTArray<void> unk698;              // 698  BSTArray<void>
-    uint64_t unk6B0;                          // 6B0  std::uint64_t
-    clib::BSTArray<void> unk6B8;              // 6B8  BSTArray<void>
-    uint64_t unk6D0;                          // 6D0  std::uint64_t
+    clib::BSTArray<void> addedSearchPaths;    // 698  BSTArray<void>  // src: GUESS (confidence: high) (unique paths, each also added to the file finder)
+    uint64_t searchPathAddedCallback;         // 6B0  std::uint64_t  // src: GUESS (confidence: high) (function called with each newly added search path)
+    clib::BSTArray<void> installedDlcIds;     // 6B8  BSTArray<void>  // src: GUESS (confidence: high) (unique ids of installed Steam DLC added by BSWin32SystemUtility)
+    uint64_t dlcAddedCallback;                // 6D0  std::uint64_t  // src: GUESS (confidence: high) (function called with each newly added DLC id)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_141599a60
@@ -78,12 +78,12 @@ static_assert(offsetof(BSGameDataSystemUtility, unk438) == 0x438, "BSGameDataSys
 static_assert(offsetof(BSGameDataSystemUtility, unk440) == 0x440, "BSGameDataSystemUtility layout");
 static_assert(offsetof(BSGameDataSystemUtility, unk448) == 0x448, "BSGameDataSystemUtility layout");
 static_assert(offsetof(BSGameDataSystemUtility, unk450) == 0x450, "BSGameDataSystemUtility layout");
-static_assert(offsetof(BSGameDataSystemUtility, unk454) == 0x454, "BSGameDataSystemUtility layout");
+static_assert(offsetof(BSGameDataSystemUtility, gamePath) == 0x454, "BSGameDataSystemUtility layout");
 static_assert(offsetof(BSGameDataSystemUtility, unk558) == 0x558, "BSGameDataSystemUtility layout");
 static_assert(offsetof(BSGameDataSystemUtility, unk660) == 0x660, "BSGameDataSystemUtility layout");
 static_assert(offsetof(BSGameDataSystemUtility, unk678) == 0x678, "BSGameDataSystemUtility layout");
 static_assert(offsetof(BSGameDataSystemUtility, unk680) == 0x680, "BSGameDataSystemUtility layout");
-static_assert(offsetof(BSGameDataSystemUtility, unk698) == 0x698, "BSGameDataSystemUtility layout");
-static_assert(offsetof(BSGameDataSystemUtility, unk6B0) == 0x6B0, "BSGameDataSystemUtility layout");
-static_assert(offsetof(BSGameDataSystemUtility, unk6B8) == 0x6B8, "BSGameDataSystemUtility layout");
-static_assert(offsetof(BSGameDataSystemUtility, unk6D0) == 0x6D0, "BSGameDataSystemUtility layout");
+static_assert(offsetof(BSGameDataSystemUtility, addedSearchPaths) == 0x698, "BSGameDataSystemUtility layout");
+static_assert(offsetof(BSGameDataSystemUtility, searchPathAddedCallback) == 0x6B0, "BSGameDataSystemUtility layout");
+static_assert(offsetof(BSGameDataSystemUtility, installedDlcIds) == 0x6B8, "BSGameDataSystemUtility layout");
+static_assert(offsetof(BSGameDataSystemUtility, dlcAddedCallback) == 0x6D0, "BSGameDataSystemUtility layout");

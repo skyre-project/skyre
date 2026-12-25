@@ -60,7 +60,7 @@ struct Impl : Base {
         PUSH_STR(paramNames, "Color");
         PUSH_STR(((char*)&obj->samplerNames), "DepthSampler");
         PUSH_STR(((char*)&obj->samplerNames), "uintStencilSampler");
-        *(unsigned short*)&obj->unk1A0 = 1;
+        *(unsigned short*)&obj->skipsGeometrySetup = 1;
         BSImagespaceShader_LoadShaders(this);
     }
 };

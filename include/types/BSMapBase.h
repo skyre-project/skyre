@@ -36,9 +36,9 @@ struct BSMapBase {
 
     // flat union member was: const BSMapBase_vtbl* vtbl;                   // classhdr: vtable access
 
-    uint32_t unk08;                           // 08  std::uint32_t
+    uint32_t bucketCount;                     // 08  std::uint32_t  // src: GUESS (confidence: high) (loop bound over the bucket array in the destructors)
     unsigned char _pad_C[0x4];
-    void* unk10;                              // 10
+    void* buckets;                            // 10  // src: GUESS (confidence: high) (array of chain heads indexed by bucket, freed by the dtor)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct_1401edc50();               // sub_1401edc50
@@ -64,5 +64,5 @@ struct BSMapBase {
 };
 
 static_assert(sizeof(BSMapBase) == 0x18, "BSMapBase layout");
-static_assert(offsetof(BSMapBase, unk08) == 0x08, "BSMapBase layout");
-static_assert(offsetof(BSMapBase, unk10) == 0x10, "BSMapBase layout");
+static_assert(offsetof(BSMapBase, bucketCount) == 0x08, "BSMapBase layout");
+static_assert(offsetof(BSMapBase, buckets) == 0x10, "BSMapBase layout");

@@ -127,16 +127,16 @@ struct bhkWorld : public bhkSerializable {
 
     // flat union member was: const bhkWorld_vtbl* vtbl;                    // classhdr: vtable access
 
-    uint8_t unk0020[800];                     // 20  std::uint8_t [0x320]
-    uint8_t unk0340[25600];                   // 340  std::uint8_t [0x6400]
-    uint8_t unk6740[24000];                   // 6740  std::uint8_t [0x5DC0]
-    clib::BSTArray<void*> unkC500;            // C500  BSTArray<void*>
-    clib::BSTArray<void*> unkC518;            // C518  BSTArray<void*>
-    clib::BSTArray<void*> unkC530;            // C530  BSTArray<void*>
-    clib::BSTArray<void*> unkC548;            // C548  BSTArray<void*>
-    void* unkC560;                            // C560
-    uint32_t unkC568;                         // C568  std::uint32_t
-    float unkC56C;                            // C56C
+    uint8_t pendingActions[800];              // 20  std::uint8_t [0x320]  // src: GUESS (confidence: high) (queue of 100 action pointers, sized by the pending action count)
+    uint8_t pendingConstraintsAndRemovals[25600]; // 340  std::uint8_t [0x6400]  // src: GUESS (confidence: medium) (200 queued constraints at the start, then 3000 entity removals from 0x980)
+    uint8_t pendingAddEntities[24000];        // 6740  std::uint8_t [0x5DC0]  // src: GUESS (confidence: high) (3000 entity pointers queued by Add while batching)
+    clib::BSTArray<void*> pendingAddPhantoms; // C500  BSTArray<void*>  // src: GUESS (confidence: high) (phantoms queued while batching, then added with addPhantomBatch)
+    clib::BSTArray<void*> pendingRemovePhantoms; // C518  BSTArray<void*>  // src: GUESS (confidence: high) (phantoms queued by RemovePhantom, removed in a batch by ReleasePendingObjects)
+    clib::BSTArray<void*> stepListeners;      // C530  BSTArray<void*>  // src: GUESS (confidence: high) (filled by AddPhysicsStepListener, called during and after each physics step)
+    clib::BSTArray<void*> updatingActions;    // C548  BSTArray<void*>  // src: GUESS (confidence: medium) (filled by AddAction; Update runs each and drops those no longer in a world)
+    void* ownedListeners;                     // C560  // src: GUESS (confidence: medium) (registered with the Havok world, updated each step, deleted by the destructor)
+    uint32_t ownedListenerCount;              // C568  std::uint32_t  // src: GUESS (confidence: medium) (element count of the listener array walked by Update and the destructor)
+    float ownedListenerCapacityAndFlags;      // C56C  // src: GUESS (confidence: high) (capacity of the listener array, low 30 bits, compared with its count before growing)
     void* constraintProjector;                // C570  bhkConstraintProjector*
     void* unkC578;                            // C578
     uint32_t unkC580;                         // C580  std::uint32_t
@@ -144,20 +144,20 @@ struct bhkWorld : public bhkSerializable {
     uint64_t unkC588;                         // C588  std::uint64_t
     uint64_t unkC590;                         // C590  std::uint64_t
     clib::BSReadWriteLock worldLock;          // C598  mutable BSReadWriteLock
-    clib::BSReadWriteLock unkC5A0;            // C5A0  mutable BSReadWriteLock
+    clib::BSReadWriteLock stepListenerLock;   // C5A0  mutable BSReadWriteLock  // src: GUESS (confidence: high) (taken around every access to the step listener array)
     uint64_t unkC5A8;                         // C5A8  std::uint64_t
     unsigned char unkC5B0[0x10];                       // C5B0  hkVector4
-    uint64_t unkC5C0;                         // C5C0  std::uint64_t
+    uint64_t trapEntityListener;              // C5C0  std::uint64_t  // src: GUESS (confidence: medium) (last listener added; TESTrapListener::GetListener steps back 0x10 from it to the object)
     BGSAcousticSpaceListener* acousticSpaceListener; // C5C8
     void* suspendInactiveAgentsUtil;          // C5D0  hkpSuspendInactiveAgentsUtil*
     unsigned char _pad_C5D8[0x8];
     unsigned char worldCinfo[0x100];                    // C5E0  bhkWorldCinfo
-    uint32_t unkC6E0;                         // C6E0  std::uint32_t
-    uint32_t unkC6E4;                         // C6E4  std::uint32_t
-    uint32_t unkC6E8;                         // C6E8  std::uint32_t
-    uint32_t unkC6EC;                         // C6EC  std::uint32_t
-    uint32_t unkC6F0;                         // C6F0  std::uint32_t
-    uint32_t unkC6F4;                         // C6F4  std::uint32_t
+    uint32_t addBatchDepth;                   // C6E0  std::uint32_t  // src: GUESS (confidence: medium) (while nonzero adds are queued; StopBatchingAdds decrements it and flushes at zero)
+    uint32_t removeBatchDepth;                // C6E4  std::uint32_t  // src: GUESS (confidence: medium) (while nonzero removals are queued; EndDeferredOperation decrements and flushes at zero)
+    uint32_t pendingActionCount;              // C6E8  std::uint32_t  // src: GUESS (confidence: high) (counts actions queued by AddAction and RemoveEntity, capped at 100)
+    uint32_t pendingConstraintCount;          // C6EC  std::uint32_t  // src: GUESS (confidence: high) (counts constraints queued at 0x340, capped at 200)
+    uint32_t pendingRemoveEntityCount;        // C6F0  std::uint32_t  // src: GUESS (confidence: high) (counts entities queued by Remove for the batched removal; capped at 3000)
+    uint32_t pendingAddEntityCount;           // C6F4  std::uint32_t  // src: GUESS (confidence: high) (counts entities queued by Add, drained by AddBatchedEntitiesPartial)
     float tau;                                // C6F8
     float damping;                            // C6FC
     uint8_t unkC700;                          // C700  std::uint8_t
@@ -230,16 +230,16 @@ static_assert(offsetof(bhkWorld, _refCount) == 0x08, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, unk0C) == 0x0C, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, referencedObject) == 0x10, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, serializable) == 0x18, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, unk0020) == 0x20, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, unk0340) == 0x340, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, unk6740) == 0x6740, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, unkC500) == 0xC500, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, unkC518) == 0xC518, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, unkC530) == 0xC530, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, unkC548) == 0xC548, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, unkC560) == 0xC560, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, unkC568) == 0xC568, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, unkC56C) == 0xC56C, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, pendingActions) == 0x20, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, pendingConstraintsAndRemovals) == 0x340, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, pendingAddEntities) == 0x6740, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, pendingAddPhantoms) == 0xC500, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, pendingRemovePhantoms) == 0xC518, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, stepListeners) == 0xC530, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, updatingActions) == 0xC548, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, ownedListeners) == 0xC560, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, ownedListenerCount) == 0xC568, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, ownedListenerCapacityAndFlags) == 0xC56C, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, constraintProjector) == 0xC570, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, unkC578) == 0xC578, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, unkC580) == 0xC580, "bhkWorld layout");
@@ -247,19 +247,19 @@ static_assert(offsetof(bhkWorld, unkC584) == 0xC584, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, unkC588) == 0xC588, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, unkC590) == 0xC590, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, worldLock) == 0xC598, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, unkC5A0) == 0xC5A0, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, stepListenerLock) == 0xC5A0, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, unkC5A8) == 0xC5A8, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, unkC5B0) == 0xC5B0, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, unkC5C0) == 0xC5C0, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, trapEntityListener) == 0xC5C0, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, acousticSpaceListener) == 0xC5C8, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, suspendInactiveAgentsUtil) == 0xC5D0, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, worldCinfo) == 0xC5E0, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, unkC6E0) == 0xC6E0, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, unkC6E4) == 0xC6E4, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, unkC6E8) == 0xC6E8, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, unkC6EC) == 0xC6EC, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, unkC6F0) == 0xC6F0, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, unkC6F4) == 0xC6F4, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, addBatchDepth) == 0xC6E0, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, removeBatchDepth) == 0xC6E4, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, pendingActionCount) == 0xC6E8, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, pendingConstraintCount) == 0xC6EC, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, pendingRemoveEntityCount) == 0xC6F0, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, pendingAddEntityCount) == 0xC6F4, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, tau) == 0xC6F8, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, damping) == 0xC6FC, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, unkC700) == 0xC700, "bhkWorld layout");

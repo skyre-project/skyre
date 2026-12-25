@@ -23,7 +23,7 @@ extern "C" long long sub_14086ecf0(BSScrapMap*, CombatTreeNodeObject* node /* sr
 extern "C" long long sub_14086ecf0(BSScrapMap* self /* src: GUESS (medium) */, CombatTreeNodeObject* node /* src: GUESS (medium) */) {
     unsigned bucketKey = node->unk154;  // src: GUESS (medium)
     size_t bucketOffset = (size_t)(*(unsigned (**)(char*, unsigned))(*(char**)self + 8))((char*)self, bucketKey) * 8;  // src: GUESS (medium)
-    Struct_14086ecf0_bucketHead* bucketHead = (Struct_14086ecf0_bucketHead*)*(char**)((size_t)self->unk10 + bucketOffset);  // src: GUESS (medium)
+    Struct_14086ecf0_bucketHead* bucketHead = (Struct_14086ecf0_bucketHead*)*(char**)((size_t)self->buckets + bucketOffset);  // src: GUESS (medium)
     char* newNode;  // src: GUESS (medium)
     long long visitResult;  // src: GUESS (medium)
     if (bucketHead) {
@@ -40,8 +40,8 @@ extern "C" long long sub_14086ecf0(BSScrapMap* self /* src: GUESS (medium) */, C
         // No matching entry: allocate a new node and push it onto the bucket.
         newNode = (char*)((void* (*)(char*))(*(const BSScrapMap_vtbl**)((char*)self))->NewItem)((char*)self);  // class: GUESS (confidence: medium) (read, not recorded)
         visitResult = (*(long long (**)(char*, char*, unsigned, char*))(*(char**)self + 0x18))((char*)self, newNode, bucketKey, (char*)node);
-        *(char**)newNode = *(char**)((size_t)self->unk10 + bucketOffset);
-        *(char**)((size_t)self->unk10 + bucketOffset) = newNode;
+        *(char**)newNode = *(char**)((size_t)self->buckets + bucketOffset);
+        *(char**)((size_t)self->buckets + bucketOffset) = newNode;
         ++*(int*)&self->unk18;
     }
     // Recurse into each child; the list is inline at +0x170 or indirect when the flag at +0x168 is non-negative.

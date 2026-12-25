@@ -62,16 +62,16 @@ struct DragonCameraState : public ThirdPersonState {
     // flat union member was: const DragonCameraState_vtbl* vtbl;           // classhdr: vtable access
 
     uint32_t dragonHandle;                    // E8  ObjectRefHandle
-    float unkEC;                              // EC
-    uint8_t unkF0;                            // F0  std::uint8_t
+    float prevDragonYaw;                      // EC  // src: GUESS (confidence: high) (stored each update and compared with the dragon yaw on the next one)
+    uint8_t isFreeYawClamped;                 // F0  std::uint8_t  // src: GUESS (confidence: high) (set when the free look yaw hits its limit, cleared otherwise and in End)
     unsigned char _pad_F1[0x3];
-    uint32_t unkF4;                           // F4  std::uint32_t
+    uint32_t blendProgress;                   // F4  std::uint32_t  // src: GUESS (confidence: high) (0 to 1 factor advanced by time over the dolly time)
     bool lockedOnTarget;                      // F8
     uint8_t padF9[3];                         // F9  std::uint8_t [3]
-    float unkFC;                              // FC
-    float unk100;                             // 100
+    float blendStartYaw;                      // FC  // src: GUESS (confidence: high) (yaw interpolated from, copied from the target yaw when the lock changes)
+    float blendStartPitch;                    // 100  // src: GUESS (confidence: high) (pitch interpolated from toward the target pitch)
     float unk104;                             // 104
-    float unk108;                             // 108
+    float targetPitch;                        // 108  // src: GUESS (confidence: high) (computed pitch the camera rotation blends toward)
     uint32_t targetLockHandle;                // 10C  ObjectRefHandle
 
     // ---- class methods (classhdr.py) ----
@@ -109,13 +109,13 @@ static_assert(offsetof(DragonCameraState, pitchZoomOffset) == 0x88, "DragonCamer
 static_assert(offsetof(DragonCameraState, unk8C) == 0x8C, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, collisionPos) == 0x90, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, collisionPosValid) == 0x9C, "DragonCameraState layout");
-static_assert(offsetof(DragonCameraState, unkA0) == 0xA0, "DragonCameraState layout");
+static_assert(offsetof(DragonCameraState, animatedBoneNode) == 0xA0, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, animatedBoneName) == 0xA8, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, animationRotation) == 0xB0, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, unkC0) == 0xC0, "DragonCameraState layout");
-static_assert(offsetof(DragonCameraState, unkC8) == 0xC8, "DragonCameraState layout");
+static_assert(offsetof(DragonCameraState, animationTranslationZ) == 0xC8, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, animationBlend) == 0xCC, "DragonCameraState layout");
-static_assert(offsetof(DragonCameraState, unkD0) == 0xD0, "DragonCameraState layout");
+static_assert(offsetof(DragonCameraState, animationBlendRate) == 0xD0, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, freeRotation) == 0xD4, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, freeRotationEnabled) == 0xDC, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, stateNotActive) == 0xDD, "DragonCameraState layout");
@@ -126,13 +126,13 @@ static_assert(offsetof(DragonCameraState, applyOffsets) == 0xE1, "DragonCameraSt
 static_assert(offsetof(DragonCameraState, unkE2) == 0xE2, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, unkE4) == 0xE4, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, dragonHandle) == 0xE8, "DragonCameraState layout");
-static_assert(offsetof(DragonCameraState, unkEC) == 0xEC, "DragonCameraState layout");
-static_assert(offsetof(DragonCameraState, unkF0) == 0xF0, "DragonCameraState layout");
-static_assert(offsetof(DragonCameraState, unkF4) == 0xF4, "DragonCameraState layout");
+static_assert(offsetof(DragonCameraState, prevDragonYaw) == 0xEC, "DragonCameraState layout");
+static_assert(offsetof(DragonCameraState, isFreeYawClamped) == 0xF0, "DragonCameraState layout");
+static_assert(offsetof(DragonCameraState, blendProgress) == 0xF4, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, lockedOnTarget) == 0xF8, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, padF9) == 0xF9, "DragonCameraState layout");
-static_assert(offsetof(DragonCameraState, unkFC) == 0xFC, "DragonCameraState layout");
-static_assert(offsetof(DragonCameraState, unk100) == 0x100, "DragonCameraState layout");
+static_assert(offsetof(DragonCameraState, blendStartYaw) == 0xFC, "DragonCameraState layout");
+static_assert(offsetof(DragonCameraState, blendStartPitch) == 0x100, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, unk104) == 0x104, "DragonCameraState layout");
-static_assert(offsetof(DragonCameraState, unk108) == 0x108, "DragonCameraState layout");
+static_assert(offsetof(DragonCameraState, targetPitch) == 0x108, "DragonCameraState layout");
 static_assert(offsetof(DragonCameraState, targetLockHandle) == 0x10C, "DragonCameraState layout");

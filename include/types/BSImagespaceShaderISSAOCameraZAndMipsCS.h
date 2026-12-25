@@ -86,5 +86,5 @@ static_assert(offsetof(BSImagespaceShaderISSAOCameraZAndMipsCS, psConstantNames)
 static_assert(offsetof(BSImagespaceShaderISSAOCameraZAndMipsCS, samplerNames) == 0x168, "BSImagespaceShaderISSAOCameraZAndMipsCS layout");
 static_assert(offsetof(BSImagespaceShaderISSAOCameraZAndMipsCS, uavNames) == 0x180, "BSImagespaceShaderISSAOCameraZAndMipsCS layout");
 static_assert(offsetof(BSImagespaceShaderISSAOCameraZAndMipsCS, computeShader) == 0x198, "BSImagespaceShaderISSAOCameraZAndMipsCS layout");
-static_assert(offsetof(BSImagespaceShaderISSAOCameraZAndMipsCS, unk1A0) == 0x1A0, "BSImagespaceShaderISSAOCameraZAndMipsCS layout");
+static_assert(offsetof(BSImagespaceShaderISSAOCameraZAndMipsCS, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderISSAOCameraZAndMipsCS layout");
 static_assert(offsetof(BSImagespaceShaderISSAOCameraZAndMipsCS, isComputeShader) == 0x1A1, "BSImagespaceShaderISSAOCameraZAndMipsCS layout");

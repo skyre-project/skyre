@@ -198,7 +198,7 @@ Struct_1407f1040* Projectile::GetImpactData(Actor* p2 /* src: GUESS (medium) */)
 // sub_1407fe510: forwards to bhkRefObject::ApplyHavokProperty on this->unk0E8, then Actor::PostHavokStateEvent and NiAVObject::SetMotionType on target.
 bool Projectile::HandleNew3D(BSFadeNode* target /* src: GUESS (low) */) {
     SKD_FN(1407fe510);
-    sub_141047f70(this->unk0E8, target, 0);
+    sub_141047f70(this->phantom, target, 0);
     bhkWorld_EnableCollision(target, 0, 1, 0);
     return bhkWorld::SetMotion(target, 4, 1, 0, 1);
 }

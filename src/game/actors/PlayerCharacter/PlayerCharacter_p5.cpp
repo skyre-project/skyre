@@ -2360,7 +2360,7 @@ long long PlayerCharacter::AllocateStateSlot() {
         TESObjectWEAP* state = this->GetCurrentWeapon(0);  // src: GUESS (medium)
         if (state) {
             if ((char)state->weaponData.animationType == 7) {
-                unsigned* bstHeader = (unsigned*)&this->unkBB0;  // src: GUESS (medium)
+                unsigned* bstHeader = (unsigned*)&this->bowDrawTimers;  // src: GUESS (medium)
                 void* allocFunctor[4];  // src: GUESS (low)
                 allocFunctor[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
                 allocFunctor[1] = bstHeader;
@@ -2393,12 +2393,12 @@ void* PlayerCharacter::SetZeroTaggedSlotValues(float fillValue /* src: GUESS (me
     Struct_140751460_cursor* cursor = (Struct_140751460_cursor*)this->GetCurrentWeapon(0);  // src: GUESS (low)
     if (cursor) {
         if (cursor->unk19D == 7) {
-            unsigned long long slotCount = this->unkBB0.size;  // src: GUESS (medium)
+            unsigned long long slotCount = this->bowDrawTimers.size;  // src: GUESS (medium)
             if ((unsigned int)slotCount) {
-                Struct_140751460_slots* slots = (Struct_140751460_slots*)&this->unkBB0.data;  // src: GUESS (medium)
-                cursor = (Struct_140751460_cursor*)&this->unkBB0.data;
+                Struct_140751460_slots* slots = (Struct_140751460_slots*)&this->bowDrawTimers.data;  // src: GUESS (medium)
+                cursor = (Struct_140751460_cursor*)&this->bowDrawTimers.data;
                 // array may be stored indirectly; flag at this+0xbb0 selects the pointer form
-                if ((*(int*)&this->unkBB0.capacity) >= 0) {
+                if ((*(int*)&this->bowDrawTimers.capacity) >= 0) {
                     cursor = (Struct_140751460_cursor*)slots->unk00;
                     slots = slots->unk00;
                 }
@@ -2421,12 +2421,12 @@ void PlayerCharacter::RecordBowUseTimestamp() {
     if (!weapon || weapon->weaponData.animationType != 7)
         return;
 
-    unsigned int entryCount = this->unkBB0.size;  // src: GUESS (medium)
+    unsigned int entryCount = this->bowDrawTimers.size;  // src: GUESS (medium)
     if (!entryCount)
         return;
 
-    int storageFlags = (this->unkBB0.capacity);  // src: GUESS (low)
-    Struct_1407514f0_entries* entries = (Struct_1407514f0_entries*)&this->unkBB0.data;  // src: GUESS (medium)
+    int storageFlags = (this->bowDrawTimers.capacity);  // src: GUESS (low)
+    Struct_1407514f0_entries* entries = (Struct_1407514f0_entries*)&this->bowDrawTimers.data;  // src: GUESS (medium)
     // Non-negative flags mean the array lives behind a pointer.
     if (storageFlags >= 0)
         entries = entries->unk00;
@@ -2839,7 +2839,7 @@ bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS
         }
     }
 
-    if ((unsigned int)this->unk8D0 == 0) {
+    if ((unsigned int)this->grabSpringCount == 0) {
         unsigned handle;
         if (((Struct_140752630_ref*)ref)->unk28 & 0x3ff) {
             unsigned tmp;
@@ -5103,9 +5103,9 @@ void PlayerCharacter::UpdateTimers(float seconds) {
     unsigned char& flags1 = *(unsigned char*)&this->playerFlags.greetingPlayer;
     const unsigned char kUnk20 = 1 << 5;
     if (flags1 & kUnk20 && !Main_bInMenuMode && !g_Main_Swap_flag) {
-        this->unk8E4 -= seconds;
-        if (this->unk8E4 < 0.0f) {
-            this->unk8E4 = 0.0f;
+        this->openCloseActivateTimer -= seconds;
+        if (this->openCloseActivateTimer < 0.0f) {
+            this->openCloseActivateTimer = 0.0f;
             flags1 &= ~kUnk20;
         }
     }
@@ -5387,7 +5387,7 @@ char PlayerCharacter::UpdatePlayerCombat(float delta /* src: GUESS (medium) */) 
         *(int*)&this->combatTimer = 0;
     u64 pairOut = 0;  // src: GUESS (low)
     sub_140779090(pCombatManager, &pairOut);
-    this->unkAD0 = (int)pairOut;
+    this->attackingCombatantCount = (int)pairOut;
     char ret;  // src: GUESS (low)
     if (*((int*)&pairOut + 1) != 0 || ((active = (Struct_140818d90*)*(char**)&this->combatGroup) != 0 && (int)active->unk18 != 0)) {
         char flags = *(char*)&this->playerFlags.attemptedYieldInCurrentCombat;  // src: GUESS (low)

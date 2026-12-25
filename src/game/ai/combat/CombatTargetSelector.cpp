@@ -247,11 +247,11 @@ __forceinline float ScoreOfDetection(const DetectionState* state, bool isCurrent
     const float now = AITimer_fTimer;
     if (!state || now - state->detectionRunTimeStamp > g_CombatTargetSelectorStandard_FindBestTarget_float) return 0.0f;
     float score = 0.0f;
-    if (state->unk15)
+    if (state->has360LOS)
         score = g_CombatTargetSelectorStandard_FindBestTarget_float_2;
     else if (isCurrent && now - state->last360LOSTimeStamp < g_CombatTargetSelectorStandard_FindBestTarget_float_8)
         score = g_CombatTargetSelectorStandard_FindBestTarget_float_3;
-    return score + (state->unk14 ? g_CombatTargetSelectorStandard_FindBestTarget_float_4 : 0.0f);
+    return score + (state->hasLOS ? g_CombatTargetSelectorStandard_FindBestTarget_float_4 : 0.0f);
 }
 
 // How good a target somebody is: the one until now, somebody near and somebody whom nobody else attacks is better, somebody out of reach, dead or on the

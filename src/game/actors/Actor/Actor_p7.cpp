@@ -3335,7 +3335,7 @@ int Actor::CanRun() {
             float attr1FValue = static_cast<ActorValueOwner&>(*player).GetActorValue(0x1f);  // src: GUESS (medium) (read of attribute 0x1f)
             if (attr20Copy < attr1FValue) return 0;
         }
-        if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr) && ((PlayerCharacter*)g_pPlayer)->unk8D0 != 0 && fZKeyHeavyWeight < ((PlayerCharacter*)g_pPlayer)->grabObjectWeight) return 0;
+        if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr) && ((PlayerCharacter*)g_pPlayer)->grabSpringCount != 0 && fZKeyHeavyWeight < ((PlayerCharacter*)g_pPlayer)->grabObjectWeight) return 0;
     }
     return 1;
 }
@@ -4186,7 +4186,7 @@ void Actor::WarpFollowers(float* pos, float ang /* src: GUESS (medium) */, float
             PlayerCharacter* player = (PlayerCharacter*)(*(char**)&g_pPlayer);  // src: GUESS (medium)
             if (*(unsigned char*)&player->playerFlags.escaping & 1) continue;
             if (!playerGate && ((char*)actor) != (char*)player) {
-                if (actor->Get3D2() != nullptr && (actor->unk27C & 7) == 7) continue;
+                if (actor->Get3D2() != nullptr && (actor->visibilityFlags & 7) == 7) continue;
             }
             AIProcess* h2 = actor->currentProcess;  // src: GUESS (medium)
             if (!h2) continue;
@@ -6374,11 +6374,11 @@ MovementParameters* Actor::MakeMovementParametersWalk(void** paramsSlot /* src: 
         }
         movementParams->_refCount = 0;
         *(void**)movementParams = MovementParameters_vftable;
-        movementParams->unk10 = 1.0f;
-        movementParams->unk14 = invScaleA;
-        movementParams->unk18 = invScaleC;
-        movementParams->unk1C = 1.0f;
-        movementParams->unk20 = invScaleB;
+        movementParams->maxSpeed = 1.0f;
+        movementParams->acceleration = invScaleA;
+        movementParams->deceleration = invScaleC;
+        movementParams->maxRotationSpeed = 1.0f;
+        movementParams->angleAcceleration = invScaleB;
     }
     Struct_1406a65b0_oldParams* oldParams = (Struct_1406a65b0_oldParams*)*paramsSlot;  // src: GUESS (medium)
     if ((void*)movementParams == (void*)oldParams)
@@ -6585,7 +6585,7 @@ int Actor::OnActorCollision(char* msg /* src: GUESS (medium) */) {
     RefPtr_1406a8620 target;
     ((bool (*)(unsigned* handle, char** out))sub_14018ff80)(&handle, &target.p);
 
-    if (target.p && handle != actor->unk1F0) {
+    if (target.p && handle != actor->cartHandle) {
         if ((*(const Actor_vtbl**)(actor))->ShouldRespondToActorCollision(actor, (MovementMessageActorCollision*)msg, &target.p)) {
             float diff[3];  // src: GUESS (medium)
             diff[0] = ((Struct_1406a8620_p*)target.p)->unk54 - actor->data.location.x;
@@ -8653,7 +8653,7 @@ unsigned* Actor::GetInteractionHandle(unsigned* out /* src: GUESS (medium) */, O
     }
     *out = baseFormId;
     if (baseFormId == 0) {
-        unsigned ownId /* src: GUESS (high) */ = this->unk1F0;
+        unsigned ownId /* src: GUESS (high) */ = this->cartHandle;
         unsigned index /* src: GUESS (high) */ = ownId & 0xFFFFF;
         Struct_1406d39c0_entry* entry /* src: GUESS (medium) */ = &((Struct_1406d39c0_entry*)BSPointerHandleManager_5_HandleEntries)[(unsigned long long)index];
         // own id is usable only if its form table entry is flagged and points back at this index

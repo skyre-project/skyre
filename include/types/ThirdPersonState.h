@@ -83,13 +83,13 @@ struct ThirdPersonState : public TESCameraState {
     float unk8C;                              // 8C
     clib::NiPoint3 collisionPos;              // 90  NiPoint3
     float collisionPosValid;                  // 9C
-    void* unkA0;                              // A0
+    void* animatedBoneNode;                     // A0  // src: GUESS (confidence: high) (ref-counted node set by SetAnimatedBone beside animatedBoneName)
     clib::BSFixedString animatedBoneName;     // A8  BSFixedString
     clib::NiQuaternion animationRotation;     // B0  NiQuaternion
     uint64_t unkC0;                           // C0  std::uint64_t
-    float unkC8;                              // C8
+    float animationTranslationZ;              // C8  // src: GUESS (confidence: medium) (third component of the cached bone translation that starts at C0)
     float animationBlend;                     // CC  // src: FO4_PDB (confidence: high) ThirdPersonState::fAnimationBlend (old: unkCC)
-    uint32_t unkD0;                           // D0  std::uint32_t
+    uint32_t animationBlendRate;              // D0  std::uint32_t  // src: GUESS (confidence: medium) (signed rate that moves animationBlend between 0 and 1)
     clib::NiPoint2 freeRotation;              // D4  NiPoint2
     bool freeRotationEnabled;                 // DC
     bool stateNotActive;                      // DD
@@ -144,13 +144,13 @@ static_assert(offsetof(ThirdPersonState, pitchZoomOffset) == 0x88, "ThirdPersonS
 static_assert(offsetof(ThirdPersonState, unk8C) == 0x8C, "ThirdPersonState layout");
 static_assert(offsetof(ThirdPersonState, collisionPos) == 0x90, "ThirdPersonState layout");
 static_assert(offsetof(ThirdPersonState, collisionPosValid) == 0x9C, "ThirdPersonState layout");
-static_assert(offsetof(ThirdPersonState, unkA0) == 0xA0, "ThirdPersonState layout");
+static_assert(offsetof(ThirdPersonState, animatedBoneNode) == 0xA0, "ThirdPersonState layout");
 static_assert(offsetof(ThirdPersonState, animatedBoneName) == 0xA8, "ThirdPersonState layout");
 static_assert(offsetof(ThirdPersonState, animationRotation) == 0xB0, "ThirdPersonState layout");
 static_assert(offsetof(ThirdPersonState, unkC0) == 0xC0, "ThirdPersonState layout");
-static_assert(offsetof(ThirdPersonState, unkC8) == 0xC8, "ThirdPersonState layout");
+static_assert(offsetof(ThirdPersonState, animationTranslationZ) == 0xC8, "ThirdPersonState layout");
 static_assert(offsetof(ThirdPersonState, animationBlend) == 0xCC, "ThirdPersonState layout");
-static_assert(offsetof(ThirdPersonState, unkD0) == 0xD0, "ThirdPersonState layout");
+static_assert(offsetof(ThirdPersonState, animationBlendRate) == 0xD0, "ThirdPersonState layout");
 static_assert(offsetof(ThirdPersonState, freeRotation) == 0xD4, "ThirdPersonState layout");
 static_assert(offsetof(ThirdPersonState, freeRotationEnabled) == 0xDC, "ThirdPersonState layout");
 static_assert(offsetof(ThirdPersonState, stateNotActive) == 0xDD, "ThirdPersonState layout");

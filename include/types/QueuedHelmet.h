@@ -66,19 +66,19 @@ struct QueuedHelmet {
     int64_t parent;                           // 20  std::int64_t  // src: COMMONLIB +0x20 (old: unk20)
     uint64_t children;                        // 28  std::uint64_t  // src: COMMONLIB +0x28 (old: unk28)
     unsigned char _pad_30[0x8];
-    void* unk38;                              // 38
+    void* postFlushNotifyVtable;              // 38  // src: GUESS (confidence: high) (receives the PostFlushNotify base vtable in constructor and destructor)
     unsigned char _pad_40[0x10];
     int32_t unk50;                            // 50  std::int32_t
     unsigned char _pad_54[0x4];
-    int32_t unk58;                            // 58  std::int32_t
+    int32_t resourceArrayCapacity;            // 58  std::int32_t  // src: GUESS (confidence: medium) (capacity of the small array of loaded models; high bit marks inline storage)
     unsigned char _pad_5C[0x4];
-    int64_t unk60;                            // 60  std::int64_t
+    int64_t resourceArrayData;                // 60  std::int64_t  // src: GUESS (confidence: medium) (heap pointer or inline start of the loaded model entries)
     unsigned char _pad_68[0x288];
     clib::BSTArray<void> unk2F0;              // 2F0  BSTArray<void>
     BipedAnim* bipedAnim;                     // 308  (retail code: BipedAnim)  // src: EXE +0x308 (old: unk308)
     uint8_t unk310[336];                      // 310  std::uint8_t [0x150]
-    uint8_t unk460[336];                      // 460  std::uint8_t [0x150]
-    uint32_t unk5B0;                          // 5B0  std::uint32_t
+    uint8_t clonedPartNodes[336];             // 460  std::uint8_t [0x150]  // src: GUESS (confidence: medium) (per-slot cloned helmet nodes that PostProcess attaches to the biped)
+    uint32_t actorHandle;                     // 5B0  std::uint32_t  // src: GUESS (confidence: high) (copied from the biped's actor handle and resolved to the reference)
     unsigned char _pad_5B4[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -98,12 +98,12 @@ static_assert(offsetof(QueuedHelmet, unk0C) == 0x0C, "QueuedHelmet layout");
 static_assert(offsetof(QueuedHelmet, unk10) == 0x10, "QueuedHelmet layout");
 static_assert(offsetof(QueuedHelmet, parent) == 0x20, "QueuedHelmet layout");
 static_assert(offsetof(QueuedHelmet, children) == 0x28, "QueuedHelmet layout");
-static_assert(offsetof(QueuedHelmet, unk38) == 0x38, "QueuedHelmet layout");
+static_assert(offsetof(QueuedHelmet, postFlushNotifyVtable) == 0x38, "QueuedHelmet layout");
 static_assert(offsetof(QueuedHelmet, unk50) == 0x50, "QueuedHelmet layout");
-static_assert(offsetof(QueuedHelmet, unk58) == 0x58, "QueuedHelmet layout");
-static_assert(offsetof(QueuedHelmet, unk60) == 0x60, "QueuedHelmet layout");
+static_assert(offsetof(QueuedHelmet, resourceArrayCapacity) == 0x58, "QueuedHelmet layout");
+static_assert(offsetof(QueuedHelmet, resourceArrayData) == 0x60, "QueuedHelmet layout");
 static_assert(offsetof(QueuedHelmet, unk2F0) == 0x2F0, "QueuedHelmet layout");
 static_assert(offsetof(QueuedHelmet, bipedAnim) == 0x308, "QueuedHelmet layout");
 static_assert(offsetof(QueuedHelmet, unk310) == 0x310, "QueuedHelmet layout");
-static_assert(offsetof(QueuedHelmet, unk460) == 0x460, "QueuedHelmet layout");
-static_assert(offsetof(QueuedHelmet, unk5B0) == 0x5B0, "QueuedHelmet layout");
+static_assert(offsetof(QueuedHelmet, clonedPartNodes) == 0x460, "QueuedHelmet layout");
+static_assert(offsetof(QueuedHelmet, actorHandle) == 0x5B0, "QueuedHelmet layout");

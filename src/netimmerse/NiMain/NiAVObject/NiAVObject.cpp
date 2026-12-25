@@ -1602,7 +1602,7 @@ NiAVObject* NiAVObject::Construct_140ee10b0() {
   *(unsigned*)&this->worldBound.radius = *(unsigned*)&g_NiMainSDM_Init_float_3;
   this->userData = nullptr;
   *(unsigned long long*)&this->fadeAmount = 0x3f800000;
-  this->unk108 = 0;
+  this->lodMode = 0;
   this->flags02 &= 0xbf;
   this->flags = 0;
   // init the three embedded NiTransform blocks (local, world, previousWorld)

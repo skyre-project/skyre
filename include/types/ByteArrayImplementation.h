@@ -105,8 +105,8 @@ struct ByteArrayImplementation : public BasicArrayImplementation {
 };
 
 static_assert(sizeof(ByteArrayImplementation) == 0x28, "ByteArrayImplementation layout");
-static_assert(offsetof(ByteArrayImplementation, unk08) == 0x08, "ByteArrayImplementation layout");
-static_assert(offsetof(ByteArrayImplementation, unk10) == 0x10, "ByteArrayImplementation layout");
-static_assert(offsetof(ByteArrayImplementation, unk18) == 0x18, "ByteArrayImplementation layout");
-static_assert(offsetof(ByteArrayImplementation, unk1C) == 0x1C, "ByteArrayImplementation layout");
-static_assert(offsetof(ByteArrayImplementation, unk20) == 0x20, "ByteArrayImplementation layout");
+static_assert(offsetof(ByteArrayImplementation, memSizeAndFlags) == 0x08, "ByteArrayImplementation layout");
+static_assert(offsetof(ByteArrayImplementation, elements) == 0x10, "ByteArrayImplementation layout");
+static_assert(offsetof(ByteArrayImplementation, elementCount) == 0x18, "ByteArrayImplementation layout");
+static_assert(offsetof(ByteArrayImplementation, capacityAndFlags) == 0x1C, "ByteArrayImplementation layout");
+static_assert(offsetof(ByteArrayImplementation, allocator) == 0x20, "ByteArrayImplementation layout");

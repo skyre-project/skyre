@@ -41,10 +41,10 @@ struct HighProcessData {
     float healthRegenDelay;                   // 1C
     float staminaRegenDelay;                  // 20
     float magickaRegenDelay;                  // 24
-    float unk028;                             // 28
+    float sandboxLocation;                    // 28  // src: GUESS (confidence: medium) (8-byte pointer returned by GetSandboxLocation)
     uint32_t unk02C;                          // 2C  std::uint32_t
     clib::BSTArray<uint32_t> lastSpokenToArray; // 30  BSTArray<ActorHandle>
-    uint64_t unk048;                          // 48  std::uint64_t
+    uint64_t lastSpokenToLock;                // 48  std::uint64_t  // src: GUESS (confidence: high) (spin lock held around every change of lastSpokenToArray)
     clib::BGSAnimationSequencer animSequencer; // 50  BGSAnimationSequencer
     clib::NiPoint3 pathingCurrentMovementSpeed; // 88  NiPoint3
     clib::NiPoint3 pathingCurrentRotationSpeed; // 94  NiPoint3
@@ -76,7 +76,7 @@ struct HighProcessData {
     void* unk188;                             // 188
     void* unk190;                             // 190  BSTSmartPointer<Data190>
     void* unk198;                             // 198  BSTSmartPointer<Data190>
-    float unk1A0;                             // 1A0
+    float cachedPathingLocation;              // 1A0  // src: GUESS (confidence: high) (BSPathingLocation filled and returned by GetCachedPathingLocation)
     float unk1A4;                             // 1A4
     float unk1A8;                             // 1A8
     uint32_t unk1AC;                          // 1AC  std::uint32_t
@@ -88,7 +88,7 @@ struct HighProcessData {
     uint64_t cachedPathingLocationLock;       // 1D8  std::uint64_t  // src: FO4_PDB +0x1D8 (old: unk1D8)
     float prevTailPitchChange;                // 1E0  // src: FO4_PDB +0x1E0 (old: unk1E0)
     float cachedActorHeight;                  // 1E4
-    NiRefObject* unk1E8;                      // 1E8  NiPointer<NiRefObject>
+    NiRefObject* phantom;                     // 1E8  NiPointer<NiRefObject>  // src: GUESS (confidence: high) (shape phantom made by SetupPhantom only when empty, released in destructor)
     uint32_t iniDetectDoorsForPathingTime;    // 1F0  std::uint32_t  // src: EXE +0x1F0 (old: unk1F0)
     clib::AITimeStamp bumpTimer;              // 1F4  AITimeStamp
     clib::AITimeStamp bumpReactionSmallWaitTimer; // 1F8  AITimeStamp  // src: EXE +0x1F8 (old: unk1F8)
@@ -116,7 +116,7 @@ struct HighProcessData {
     float clearTalkToListTimer;               // 29C
     float maxAlpha;                           // 2A0
     float evaluatePackageTimer;               // 2A4  // src: EXE +0x2A4 (old: unk2A4)
-    uint64_t unk2A8;                          // 2A8  std::uint64_t
+    uint64_t actionDelayTimer;                // 2A8  std::uint64_t  // src: GUESS (confidence: medium) (float counted down in use-item and use-weapon; the next attack waits until it is 0)
     float checkToTalkTimer;                   // 2B0
     uint32_t randomEventID;                   // 2B4  std::uint32_t  // src: FO4_PDB +0x2B4 (old: unk2B4)
     uint64_t unk2B8;                          // 2B8  std::uint64_t
@@ -141,14 +141,14 @@ struct HighProcessData {
     float awarePlayerTimer;                   // 340
     uint32_t unk344;                          // 344  std::uint32_t
     TESIdleForm* currentProcessIdle;          // 348
-    uint32_t unk350;                          // 350  RefHandle
+    uint32_t currentIdleRefHandle;            // 350  RefHandle  // src: GUESS (confidence: medium) (reference handle saved with currentProcessIdle and passed to SetupSpecialIdle)
     uint32_t idleTargetHandle;                // 354  std::uint32_t  // src: FO4_PDB +0x354 (old: unk354)
     uint64_t commandPackage;                  // 358  std::uint64_t  // src: FO4_PDB +0x358 (old: unk358)
     DialogueItem* greetTopic;                 // 360  BSTSmartPointer<DialogueItem>
-    uint32_t unk368;                          // 368  std::uint32_t
+    uint32_t expressionOverride;              // 368  std::uint32_t  // src: GUESS (confidence: medium) (when non-zero ProcessEmotions maps it to a face expression before the scene's)
     uint32_t refHandle;                       // 36C  RefHandle  // src: GUESS (confidence: high) +0x36C (old: unk36C)
     clib::ModelDBHandle faceGenGeomHandle;    // 370  ModelDBHandle
-    uint64_t unk378;                          // 378  std::uint64_t
+    uint64_t packageTimeLimit;                // 378  std::uint64_t  // src: GUESS (confidence: medium) (from its uses)
     NiBillboardNode* healthBarNode;           // 380  NiPointer<NiBillboardNode>
     float actorHealthPercentage;              // 388  // src: FO4_PDB +0x388 (old: unk388)
     uint32_t healthBarEmittanceValue;         // 38C  std::uint32_t  // src: FO4_PDB +0x38C (old: unk38C)
@@ -162,7 +162,7 @@ struct HighProcessData {
     float pCapVoiceFailsafeTimer;             // 3B0
     uint32_t pad3B4;                          // 3B4  std::uint32_t
     Struct_1406f5f90* lipSynchAnimHandle;     // 3B8  (retail code: Struct_1406f5f90)  // src: FO4_PDB +0x3B8 (old: unk3B8)
-    uint64_t unk3C0;                          // 3C0  std::uint64_t
+    uint64_t lipAnimTime;                     // 3C0  std::uint64_t  // src: GUESS (confidence: high) (zeroed by SetLipAnim, advanced by frame time, times 30 gives the lip frame)
     MuzzleFlashEntry* muzzleFlash;            // 3C8  MuzzleFlash*  (retail code: MuzzleFlashEntry)
     uint32_t detectionCounter;                // 3D0  std::uint32_t  // src: FNV_XBOX_PDB
     uint32_t pad3D4;                          // 3D4  std::uint32_t
@@ -170,15 +170,15 @@ struct HighProcessData {
     void* detectionListener;                  // 3E0  NiPointer<StandardDetectionListener>
     uint64_t updateDetectionTimer;            // 3E8  std::uint64_t  // src: FO4_PDB +0x3E8 (old: unk3E8)
     PathingRequestFlee* request;              // 3F0  (retail code: PathingRequestFlee)  // src: FO4_PDB +0x3F0 (old: unk3F0)
-    uint64_t unk3F8;                          // 3F8  std::uint64_t
-    clib::BSTSmallArray<8> unk400;            // 400  BSTSmallArray<std::uint64_t>
+    uint64_t replacedItemTypes;               // 3F8  std::uint64_t  // src: GUESS (confidence: high) (16-bit hand item types set by StoreReplacedItemType, read by GetReplacedItemType)
+    clib::BSTSmallArray<8> queuedAnimationActions; // 400  BSTSmallArray<std::uint64_t>  // src: GUESS (confidence: high) (action ids appended here are run and cleared by RunQueuedAnimationActionAndAdjustments)
     clib::NiPoint3 animationDelta;            // 418  NiPoint3
     clib::NiPoint3 animationAngleMod;         // 424  NiPoint3
     IAnimationSetCallbackFunctor* animationSetCallbackFunctor; // 430  BSTSmartPointer<IAnimationSetCallbackFunctor>  // src: GUESS (confidence: medium) +0x430 (old: unk430)
     float absorbTimer;                        // 438
     float tryTalkIdleTimer;                   // 43C  // src: FO4_PDB +0x43C (old: unk43C)
     Crime* crimeToReactTo;                    // 440
-    uint64_t unk448;                          // 448  std::uint64_t
+    uint64_t procedureUseCount;               // 448  std::uint64_t  // src: GUESS (confidence: medium) (counts uses or shots in the current procedure; compared with volley size, then zeroed)
     bool processGreetSayTo;                   // 450  // src: FO4_PDB +0x450 (old: unk450)
     uint8_t checkDeadTalk;                    // 451  std::uint8_t  // src: FO4_PDB +0x451 (old: unk451)
     uint8_t skippedUpdate;                    // 452  std::uint8_t  // src: FO4_PDB +0x452 (old: unk452)
@@ -241,10 +241,10 @@ static_assert(offsetof(HighProcessData, voiceRecoveryTime) == 0x18, "HighProcess
 static_assert(offsetof(HighProcessData, healthRegenDelay) == 0x1C, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, staminaRegenDelay) == 0x20, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, magickaRegenDelay) == 0x24, "HighProcessData layout");
-static_assert(offsetof(HighProcessData, unk028) == 0x28, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, sandboxLocation) == 0x28, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, unk02C) == 0x2C, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, lastSpokenToArray) == 0x30, "HighProcessData layout");
-static_assert(offsetof(HighProcessData, unk048) == 0x48, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, lastSpokenToLock) == 0x48, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, animSequencer) == 0x50, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, pathingCurrentMovementSpeed) == 0x88, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, pathingCurrentRotationSpeed) == 0x94, "HighProcessData layout");
@@ -276,7 +276,7 @@ static_assert(offsetof(HighProcessData, unk180) == 0x180, "HighProcessData layou
 static_assert(offsetof(HighProcessData, unk188) == 0x188, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, unk190) == 0x190, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, unk198) == 0x198, "HighProcessData layout");
-static_assert(offsetof(HighProcessData, unk1A0) == 0x1A0, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, cachedPathingLocation) == 0x1A0, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, unk1A4) == 0x1A4, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, unk1A8) == 0x1A8, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, unk1AC) == 0x1AC, "HighProcessData layout");
@@ -288,7 +288,7 @@ static_assert(offsetof(HighProcessData, unk1D0) == 0x1D0, "HighProcessData layou
 static_assert(offsetof(HighProcessData, cachedPathingLocationLock) == 0x1D8, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, prevTailPitchChange) == 0x1E0, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, cachedActorHeight) == 0x1E4, "HighProcessData layout");
-static_assert(offsetof(HighProcessData, unk1E8) == 0x1E8, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, phantom) == 0x1E8, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, iniDetectDoorsForPathingTime) == 0x1F0, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, bumpTimer) == 0x1F4, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, bumpReactionSmallWaitTimer) == 0x1F8, "HighProcessData layout");
@@ -316,7 +316,7 @@ static_assert(offsetof(HighProcessData, idleChatterTimer) == 0x298, "HighProcess
 static_assert(offsetof(HighProcessData, clearTalkToListTimer) == 0x29C, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, maxAlpha) == 0x2A0, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, evaluatePackageTimer) == 0x2A4, "HighProcessData layout");
-static_assert(offsetof(HighProcessData, unk2A8) == 0x2A8, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, actionDelayTimer) == 0x2A8, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, checkToTalkTimer) == 0x2B0, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, randomEventID) == 0x2B4, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, unk2B8) == 0x2B8, "HighProcessData layout");
@@ -341,14 +341,14 @@ static_assert(offsetof(HighProcessData, unk338) == 0x338, "HighProcessData layou
 static_assert(offsetof(HighProcessData, awarePlayerTimer) == 0x340, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, unk344) == 0x344, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, currentProcessIdle) == 0x348, "HighProcessData layout");
-static_assert(offsetof(HighProcessData, unk350) == 0x350, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, currentIdleRefHandle) == 0x350, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, idleTargetHandle) == 0x354, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, commandPackage) == 0x358, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, greetTopic) == 0x360, "HighProcessData layout");
-static_assert(offsetof(HighProcessData, unk368) == 0x368, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, expressionOverride) == 0x368, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, refHandle) == 0x36C, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, faceGenGeomHandle) == 0x370, "HighProcessData layout");
-static_assert(offsetof(HighProcessData, unk378) == 0x378, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, packageTimeLimit) == 0x378, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, healthBarNode) == 0x380, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, actorHealthPercentage) == 0x388, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, healthBarEmittanceValue) == 0x38C, "HighProcessData layout");
@@ -362,7 +362,7 @@ static_assert(offsetof(HighProcessData, sceneHeadTrackTimer) == 0x3AC, "HighProc
 static_assert(offsetof(HighProcessData, pCapVoiceFailsafeTimer) == 0x3B0, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, pad3B4) == 0x3B4, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, lipSynchAnimHandle) == 0x3B8, "HighProcessData layout");
-static_assert(offsetof(HighProcessData, unk3C0) == 0x3C0, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, lipAnimTime) == 0x3C0, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, muzzleFlash) == 0x3C8, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, detectionCounter) == 0x3D0, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, pad3D4) == 0x3D4, "HighProcessData layout");
@@ -370,15 +370,15 @@ static_assert(offsetof(HighProcessData, actorsGeneratedDetectionEvent) == 0x3D8,
 static_assert(offsetof(HighProcessData, detectionListener) == 0x3E0, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, updateDetectionTimer) == 0x3E8, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, request) == 0x3F0, "HighProcessData layout");
-static_assert(offsetof(HighProcessData, unk3F8) == 0x3F8, "HighProcessData layout");
-static_assert(offsetof(HighProcessData, unk400) == 0x400, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, replacedItemTypes) == 0x3F8, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, queuedAnimationActions) == 0x400, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, animationDelta) == 0x418, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, animationAngleMod) == 0x424, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, animationSetCallbackFunctor) == 0x430, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, absorbTimer) == 0x438, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, tryTalkIdleTimer) == 0x43C, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, crimeToReactTo) == 0x440, "HighProcessData layout");
-static_assert(offsetof(HighProcessData, unk448) == 0x448, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, procedureUseCount) == 0x448, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, processGreetSayTo) == 0x450, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, checkDeadTalk) == 0x451, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, skippedUpdate) == 0x452, "HighProcessData layout");

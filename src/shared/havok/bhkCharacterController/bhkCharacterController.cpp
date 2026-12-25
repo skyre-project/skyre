@@ -1573,8 +1573,8 @@ void bhkCharacterController::Init(const char* desc__p /* src: GUESS (high) */) {
 
     // Plain field copies from descriptor to object.
     this->wantState = ((Struct_141067390_a1*)desc)->unk30;
-    *(unsigned int*)&this->acrobatics = desc->unk28;
-    *(unsigned int*)&this->gravity = desc->unk2C;
+    *(unsigned int*)&this->acrobatics = desc->acrobatics;
+    *(unsigned int*)&this->gravity = desc->gravity;
     this->priority = ((Struct_141067390_a1*)desc)->unk5C;
     this->unk321 = ((Struct_141067390_a1*)desc)->unkA3;
 
@@ -1752,7 +1752,7 @@ bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
         }
     }
 
-    float v30 = this->unk30C;
+    float v30 = this->supportHeightOffset;
     if (v17 == -1) {
         float newZ = v69.m128_f32[2] + v30;
         __m128 shuf = _mm_shuffle_ps(v69, v69, 0xD2);
@@ -2045,9 +2045,9 @@ void* bhkCharacterController::SetSize(float a2) {
 void bhkCharacterController::SetShapeType(int index /* src: GUESS (medium) */) {
     SKD_FN(1410647b0);
     char buf[24];  // src: GUESS (low) scratch position buffer filled by GetPositionImpl
-    if (this->unk278 != index && index < 2) {
+    if (this->currentShapeIndex != index && index < 2) {
         if (this->shapes[index]) {
-            this->unk278 = index;
+            this->currentShapeIndex = index;
             this->GetPositionImpl(buf, false);
             Opaque_1410647b0_entry* entry = (Opaque_1410647b0_entry*)bhkCharacterController_GetCurrentShape((char*)this);  // src: GUESS (medium) returned slot entry
             sub_141067bd0((char*)this, (long long*)entry, buf);

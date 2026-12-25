@@ -887,7 +887,7 @@ unsigned BGSDynamicPersistenceManager::Pause() {
                     int state = 0;  // src: GUESS (medium)
                     bool keep = !(unsigned char)IOManager_TryCancelTask((long long*)pIOManager, (long long*)obj, 0);  // src: GUESS (medium)
                     if (!keep) {
-                        state = obj->unk0C;
+                        state = obj->taskState;
                         keep = (state == 5);
                     }
                     if (keep) {
@@ -906,7 +906,7 @@ unsigned BGSDynamicPersistenceManager::Pause() {
                         }
                     } else {
                         // Reset the state so the entry can be re-queued.
-                        _InterlockedCompareExchange((volatile long*)&obj->unk0C, 0, state);
+                        _InterlockedCompareExchange((volatile long*)&obj->taskState, 0, state);
                         _mm_mfence();
                         char* lock = (char*)&((BGSDynamicPersistenceManager*)owner)->taskArrayLock.owningThread;  // src: GUESS (medium)
                         BSRecursiveLock_Lock((unsigned*)&((BGSDynamicPersistenceManager*)owner)->taskArrayLock.owningThread, 0);

@@ -53,14 +53,14 @@ extern "C" unsigned int sub_14037efd0(SCRIPT_PARAMETER* self /* src: GUESS (high
         ConsoleLog_PrintLine(g_pConsoleLog, "Ind lighting is now %s", toggled ? "downscaled" : "full resolution");
     } else if (!strcmp(str1, "final")) {
         int mode = 0;  // src: GUESS (medium) (render mode value written to the renderer)
-        if ((ImageSpaceManager_pInstance->unk64) == 0)
+        if ((ImageSpaceManager_pInstance->debugDisplayTarget) == 0)
             mode = (int)g_ConfigureIL_Execute_flag + 0x44;
-        ImageSpaceManager_pInstance->unk64 = mode;
+        ImageSpaceManager_pInstance->debugDisplayTarget = mode;
     } else if (!strcmp(str1, "rawind")) {
         int mode = 0;  // src: GUESS (medium) (render mode value written to the renderer)
-        if ((ImageSpaceManager_pInstance->unk64) == 0)
+        if ((ImageSpaceManager_pInstance->debugDisplayTarget) == 0)
             mode = (int)g_ConfigureIL_Execute_flag + 0x46;
-        ImageSpaceManager_pInstance->unk64 = mode;
+        ImageSpaceManager_pInstance->debugDisplayTarget = mode;
     } else {
         size_t i = 0;  // src: GUESS (medium) (index into the name compared against the literal)
         while (str1[i] == str_normal[i]) {

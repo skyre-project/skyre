@@ -428,7 +428,7 @@ Actor* CombatGroup::FindRandomMember(TESObjectREFR* skipRef /* src: GUESS (low) 
     f.data = 0;
     f.cap = 0;
     f.cnt = 0;
-    unsigned entryCount = owner->unk30;  // src: GUESS (medium)
+    unsigned entryCount = owner->memberCount;  // src: GUESS (medium)
     unsigned i;  // src: GUESS (high)
     char* handleOut;  // src: GUESS (medium)
     char* pinned;  // src: GUESS (medium)
@@ -443,8 +443,8 @@ Actor* CombatGroup::FindRandomMember(TESObjectREFR* skipRef /* src: GUESS (low) 
     scanAlloc[1] = &f;
     BSTArrayBase_InitialReserve(&f.cnt, scanAlloc, entryCount, 8);
     scanAlloc[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-    for (i = 0; i < owner->unk30; ++i) {
-        handleId = ARRAY_ELEMENT(Struct_14081bc10_unk20_el, owner->unk20, i)->unk00;
+    for (i = 0; i < owner->memberCount; ++i) {
+        handleId = ARRAY_ELEMENT(Struct_14081bc10_unk20_el, owner->members, i)->unk00;
         handleOut = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleId, &handleOut);
         char* ref = handleOut;  // src: GUESS (medium)

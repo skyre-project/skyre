@@ -261,7 +261,7 @@ void TESObjectCELL::AddActivatingRef(unsigned* key /* src: GUESS (medium) */) {
     LOADED_CELL_DATA* owner = (this->loadedData);  // src: GUESS (medium) -- id list lives inside this object
     if (!owner) return;
     IdNode* prev = 0;  // src: GUESS (medium) -- last node visited before the match/end
-    IdNode* n = (IdNode*)&owner->unkF0;  // src: GUESS (medium) -- current list node
+    IdNode* n = (IdNode*)&owner->activatingRefs;  // src: GUESS (medium) -- current list node
     if (n) {
         IdNode* nx;  // src: GUESS (medium) -- next node in the walk
         do {

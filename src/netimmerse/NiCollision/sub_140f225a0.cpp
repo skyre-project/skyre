@@ -16,8 +16,8 @@ extern "C" char NiCollision_SweepTestObjects(float t, void* b, void* c, void* d,
 extern "C" long long sub_140f225a0(float fTime /* src: GUESS (high) */, Struct_140f248b0* ownerA /* src: GUESS (low) */, NiSweptCollisionEntry* ownerB /* src: GUESS (low) */, char flag /* src: GUESS (low) */, NiCollisionContactRecord* ctx /* src: GUESS (low) */, char* outHit /* src: GUESS (high) */) {
     NiCollisionData* nodeA = (NiCollisionData*)ownerA->unk40;  // src: GUESS (medium)
     Struct_140f225a0* nodeB = ownerB->boundVolume;  // src: GUESS (medium)
-    if (!NiCollision_SweepTestObjects(fTime, ownerA, ownerB, &ctx->unk20, &ctx->unk24, flag,
-                                      &ctx->unk30, &ctx->unk3C))
+    if (!NiCollision_SweepTestObjects(fTime, ownerA, ownerB, &ctx->collisionTime, &ctx->contactPoint, flag,
+                                      &ctx->normalA, &ctx->normalB))
         return 0;
     *outHit = 1;
     return nodeA->FindCollisionProcessing(ctx, nodeA->propagationMode, nodeB->unk30);

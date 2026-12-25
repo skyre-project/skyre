@@ -527,14 +527,14 @@ long long BGSWaterCollisionManager::Update(float deltaTime /* src: GUESS (low) *
         do {
             if (((char (*)(void*))(*(const BGSWaterCollisionManager__BGSWaterUpdateI_vtbl**)node)->IsEnabled)(node))
                 ret = ((long long (*)(void*))(*(const BGSWaterCollisionManager__BGSWaterUpdateI_vtbl**)node)->ResetPendingWaterUpdates)(node);
-            node = (BGSWaterCollisionManager__BGSWaterUpdateI*)*(char**)&node->unk28;
+            node = (BGSWaterCollisionManager__BGSWaterUpdateI*)*(char**)&node->next;
         } while (node);
         BGSWaterCollisionManager__BGSWaterUpdateI* node2 = (BGSWaterCollisionManager__BGSWaterUpdateI*)BGSWaterCollisionManager_BGSWaterUpdateI_pHead;  // src: GUESS (low) second walk over the same list [retyped node2 -> BGSWaterCollisionManager__BGSWaterUpdateI: GUESS (confidence: medium), read off the code]
         if (node2) {
             do {
                 if (((char (*)(void*))(*(const BGSWaterCollisionManager__BGSWaterUpdateI_vtbl**)node2)->IsEnabled)(node2))
                     ret = ((long long (*)(void*, float))(*(const BGSWaterCollisionManager__BGSWaterUpdateI_vtbl**)node2)->Update)(node2, deltaTime);
-                node2 = (BGSWaterCollisionManager__BGSWaterUpdateI*)node2->unk28;
+                node2 = (BGSWaterCollisionManager__BGSWaterUpdateI*)node2->next;
             } while (node2);
         }
     }

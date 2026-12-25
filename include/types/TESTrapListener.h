@@ -68,8 +68,8 @@ static_assert(sizeof(TESTrapListener) == 0x40, "TESTrapListener layout");
 static_assert(offsetof(TESTrapListener, zones) == 0x08, "TESTrapListener layout");
 // inherit.py: base bhkTrapListener at 0x10 (was offsetof(TESTrapListener, __vftable_bhkTrapListener_); `inherit.py verify` checks it)
 static_assert(offsetof(TESTrapListener, unk08) == 0x18, "TESTrapListener layout");
-static_assert(offsetof(TESTrapListener, unk0C) == 0x1C, "TESTrapListener layout");
-static_assert(offsetof(TESTrapListener, unk10) == 0x20, "TESTrapListener layout");
+static_assert(offsetof(TESTrapListener, isEnabled) == 0x1C, "TESTrapListener layout");
+static_assert(offsetof(TESTrapListener, trackedObjects) == 0x20, "TESTrapListener layout");
 static_assert(offsetof(TESTrapListener, __vftable_hkpPhantomListener_) == 0x28, "TESTrapListener layout");
 static_assert(offsetof(TESTrapListener, unk30) == 0x30, "TESTrapListener layout");
 static_assert(offsetof(TESTrapListener, unk38) == 0x38, "TESTrapListener layout");

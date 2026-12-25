@@ -53,12 +53,12 @@ struct BarterMenu : public IMenu {
     uint8_t pad79;                            // 79  std::uint8_t
     uint16_t pad7A;                           // 7A  std::uint16_t
     uint32_t pad7C;                           // 7C  std::uint32_t
-    clib::BV_BarterMenu_unk80 unk80;          // 80  BSTArray<void*> (view: our accesses)
+    clib::BV_BarterMenu_unk80 pendingRefreshItems; // 80  BSTArray<void*> (view: our accesses)  // src: GUESS (confidence: medium) (item list filled by update messages, consumed by the item list refresh)
     int32_t playerGold;                       // 90  std::int32_t
     int32_t merchantGold;                     // 94  std::int32_t
-    uint32_t unk98;                           // 98  std::uint32_t
+    uint32_t playerLevel;                     // 98  std::uint32_t  // src: GUESS (confidence: medium) (stores the player level sent to UpdatePlayerInfo)
     uint32_t unk9C;                           // 9C  std::uint32_t
-    uint32_t unkA0;                           // A0  std::uint32_t
+    uint32_t sortMode;                        // A0  std::uint32_t  // src: GUESS (confidence: high) (toggled by the name, weight and value sort events)
     bool pcControlsReady;                     // A4
     uint8_t padA5;                            // A5  std::uint8_t
     uint16_t padA6;                           // A6  std::uint16_t
@@ -100,12 +100,12 @@ static_assert(offsetof(BarterMenu, unk78) == 0x78, "BarterMenu layout");
 static_assert(offsetof(BarterMenu, pad79) == 0x79, "BarterMenu layout");
 static_assert(offsetof(BarterMenu, pad7A) == 0x7A, "BarterMenu layout");
 static_assert(offsetof(BarterMenu, pad7C) == 0x7C, "BarterMenu layout");
-static_assert(offsetof(BarterMenu, unk80) == 0x80, "BarterMenu layout");
+static_assert(offsetof(BarterMenu, pendingRefreshItems) == 0x80, "BarterMenu layout");
 static_assert(offsetof(BarterMenu, playerGold) == 0x90, "BarterMenu layout");
 static_assert(offsetof(BarterMenu, merchantGold) == 0x94, "BarterMenu layout");
-static_assert(offsetof(BarterMenu, unk98) == 0x98, "BarterMenu layout");
+static_assert(offsetof(BarterMenu, playerLevel) == 0x98, "BarterMenu layout");
 static_assert(offsetof(BarterMenu, unk9C) == 0x9C, "BarterMenu layout");
-static_assert(offsetof(BarterMenu, unkA0) == 0xA0, "BarterMenu layout");
+static_assert(offsetof(BarterMenu, sortMode) == 0xA0, "BarterMenu layout");
 static_assert(offsetof(BarterMenu, pcControlsReady) == 0xA4, "BarterMenu layout");
 static_assert(offsetof(BarterMenu, padA5) == 0xA5, "BarterMenu layout");
 static_assert(offsetof(BarterMenu, padA6) == 0xA6, "BarterMenu layout");

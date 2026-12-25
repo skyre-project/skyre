@@ -95,8 +95,8 @@ extern "C" void sub_1412315b0(MovementTweenerArbiter* self, Stream* a2) {
     }
 
     MovementCorrection_Read(&self->unkD4, (PathingStreamLoadGame*)a2);
-    NiTransform_LoadBinary_32a30(a2, &self->unk28);
-    NiTransform_LoadBinary_32a30(a2, &self->unk5C);
+    NiTransform_LoadBinary_32a30(a2, &self->accumulatedTweenTransform);
+    NiTransform_LoadBinary_32a30(a2, &self->accumulatedInputTransform);
 
     if (!NiPoint3_IsOk((NiPoint3*)&self->unk80)) {
         *(float*)&self->unk80 = 0.0f;
@@ -112,8 +112,8 @@ extern "C" void sub_1412315b0(MovementTweenerArbiter* self, Stream* a2) {
     }
 
     NiTransform_LoadBinary_32a30(a2, &self->unk90);
-    a2->vtbl->ReadFloat(a2, &self->unkC4);
-    a2->vtbl->ReadFloat(a2, &self->unkC8);
-    a2->vtbl->ReadFloat(a2, &self->unkCC);
-    a2->vtbl->ReadFloat(a2, &self->unkD0);
+    a2->vtbl->ReadFloat(a2, &self->tweenVelocityX);
+    a2->vtbl->ReadFloat(a2, &self->tweenVelocityY);
+    a2->vtbl->ReadFloat(a2, &self->tweenVelocityZ);
+    a2->vtbl->ReadFloat(a2, &self->tweenYawRate);
 }
