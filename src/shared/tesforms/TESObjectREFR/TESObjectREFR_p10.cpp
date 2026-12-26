@@ -630,7 +630,7 @@ long long TESObjectREFR::AddReferenceItem(void* itemChanges__p, int count /* src
         }
         ret += childOffset;
         if (ret) {
-            InventoryChanges* inventory = (InventoryChanges*)this->MakeInventoryChanges();  // src: GUESS (low)
+            InventoryChanges* inventory = this->MakeInventoryChanges();  // src: GUESS (low)
             InventoryChanges_AddItem_2b990(inventory, (unsigned*)itemChanges, count, flags, silent);
             ret = itemChanges->formFlags >> 10;
             if (itemChanges->formFlags & 0x400) {
@@ -663,7 +663,7 @@ void TESObjectREFR::AddBoundObjectItem(TESBoundObject* item /* src: GUESS (low) 
             typeOffset = 0x88;
         }
         if ((unsigned long long)baseForm + (unsigned long long)typeOffset) {
-            InventoryChanges* inventoryChanges = (InventoryChanges*)this->MakeInventoryChanges();  // src: GUESS (medium)
+            InventoryChanges* inventoryChanges = this->MakeInventoryChanges();  // src: GUESS (medium)
             inventoryChanges->AddItem(item, (void**)arg3, arg4, arg5);
         }
     }

@@ -596,7 +596,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* a2) {
     // everything below ends at END, which releases `target` (the smart pointer at rsp+0x78)
     TESObjectREFR* target = 0;
     TESObjectWEAP* weap;  // rbp-0x78
-    void** inv;  // rbp-0x80
+    InventoryChanges* inv;  // rbp-0x80
     char* equipped;  // rsi at 0x5fa
     int kind;
     unsigned char flag340;

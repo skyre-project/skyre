@@ -3198,7 +3198,7 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
     char* weapon = nullptr;  // src: GUESS (medium) (equipped weapon, was v126 at [rbp+0x110])
     char* pkgForm = nullptr;  // src: GUESS (medium) (form from package object, was v106)
     PackageLocation* pkgTargetSrc = (PackageLocation*)(*(char**)&pkg->packLoc);  // src: GUESS (medium) (package target source)
-    InventoryChanges* inv = (InventoryChanges*)actor->MakeInventoryChanges();  // src: GUESS (medium) (actor inventory changes, was v108)
+    InventoryChanges* inv = actor->MakeInventoryChanges();  // src: GUESS (medium) (actor inventory changes, was v108)
     char* pkgObj = (char*)pkg->packTarg;  // src: GUESS (medium) (package object kind source, was v120)
     Struct_140710480_pkgData* pkgData = (Struct_140710480_pkgData*)TESPackage_GetUseWeaponPackageData(pkg);  // src: GUESS (medium) (package data block, was v102)
     char* tgtRef = nullptr;  // src: GUESS (medium) (package target ref, was v16 / [rsp+0x60])

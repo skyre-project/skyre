@@ -2081,7 +2081,7 @@ int TESObjectREFR::HavokActivateCallback(NiNode* node /* src: GUESS (medium) */)
 // sub_1402e69d0: look up object via sub_14022b2e0; if non-null, run init/finish chain on it and return it.
 InventoryChanges* TESObjectREFR::Create_1402e69d0(TESContainer* containerKey /* src: GUESS (low) */, TESQuest* extraData /* src: GUESS (low) */, int flags /* src: GUESS (low) */) {
     SKD_FN(1402e69d0);
-    InventoryChanges* inventory = (InventoryChanges*)this->MakeInventoryChanges();  // src: GUESS (medium) (MakeInventoryChanges returns the changes object)
+    InventoryChanges* inventory = this->MakeInventoryChanges();  // src: GUESS (medium) (MakeInventoryChanges returns the changes object)
     if (inventory) {
         // Populate the container from its arguments before running the init chain.
         inventory->AddContainerItems(containerKey, extraData, flags);

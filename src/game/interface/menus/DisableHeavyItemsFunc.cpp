@@ -79,7 +79,7 @@ void DisableHeavyItemsFunc::FindEncumbrance(unsigned* handle /* src: GUESS (medi
         if ((char)ref->formType == 0x3e)
             actor = ref;
         if (actor && !((TESObjectREFR*)actor)->IsDead(0)) {
-            InventoryChanges* inv = (InventoryChanges*)actor->MakeInventoryChanges();  // src: GUESS (medium)
+            InventoryChanges* inv = actor->MakeInventoryChanges();  // src: GUESS (medium)
             float weight;  // src: GUESS (medium)
             if (inv)
                 weight = inv->GetInventoryWeight();

@@ -732,7 +732,7 @@ struct Provider_140912a80;
 }
 extern "C" unsigned int TESContainer_GetBlockStolenItems(char* a);  // 1401e0a00
 extern "C" void** TESObjectREFR_GetInventoryChanges(void* a);  // 14022b2c0
-extern "C" void** TESObjectREFR_MakeInventoryChanges(long long param_1);  // 14022b2e0
+extern "C" InventoryChanges* TESObjectREFR_MakeInventoryChanges(long long param_1);  // 14022b2e0
 extern "C" TESContainer* TESObjectREFR_GetCalcLevel_e8660(char* a1);  // 1402e8660
 extern "C" void sub_1409030c0(__int64* a1, __int64 a2, unsigned int a3, unsigned int a4);
 extern "C" void ItemList_QuickSort(long long* a1, long long a2, unsigned int lo, unsigned int hi);  // 140903200
@@ -741,7 +741,7 @@ extern "C" long long ItemList_SetEntryEnabled(char* a1, char* a2);  // 14090f870
 extern "C" void DisableHeavyItemsFunc_FindEncumbrance(char* a1, unsigned* a2);  // 14090fa80
 extern "C" void sub_140913150(void* self);
 extern "C" void ContainerMenu_UpdateDroppedItems(void* self);  // 1409132f0
-extern "C" void sub_140913eb0(void* a1, void** a2, void* a3);
+extern "C" void sub_140913eb0(void* a1, void* a2, void* a3);
 extern "C" long long ItemList_SetStealingFlags(char* a1, char* a2);  // 1409143f0
 extern "C" void ItemList_Update_ByFilter(void* a1, void* a2);  // 1409146d0
 extern "C" long long sub_1409149e0(char* self);
@@ -1779,7 +1779,7 @@ void ContainerMenu::RefreshItemList() {
         Opaque_140912a80_pPlayer* pPlayer = (Opaque_140912a80_pPlayer*)TESObjectREFR_GetInventoryChanges(g_pPlayer);  // src: GUESS (medium)
         sub_140913eb0(a1->unk48, (void**)pPlayer, &ctx);
         ctx.isContainer = 1;
-        void** pCont = TESObjectREFR_MakeInventoryChanges((long long)refForm);  // src: GUESS (medium)
+        InventoryChanges* pCont = TESObjectREFR_MakeInventoryChanges((long long)refForm);  // src: GUESS (medium)
         sub_140913eb0(a1->unk48, pCont, &ctx);
     }
 
@@ -1979,7 +1979,7 @@ long long ContainerMenu::AttemptPickpocket() {
     unsigned long long handle = ((unsigned long long (*)(char* a))TESObjectREFR_GetInventoryChanges)((char*)g_pPlayer);  // src: GUESS (low)
     ((long long (*)(char* a, void* b, void* c))sub_140913eb0)((char*)menu->unk48, (void*)handle, &rec);
     rec.v12 = 1;
-    void** inventoryChanges = (void**)((void* (*)(TESObjectREFR* param_1))TESObjectREFR_MakeInventoryChanges)((TESObjectREFR*)form);  // src: GUESS (medium)
+    InventoryChanges* inventoryChanges = TESObjectREFR_MakeInventoryChanges((long long)form);  // src: GUESS (medium)
     long long result = ((long long (*)(char* a, void* b, void* c))sub_140913eb0)((char*)menu->unk48, inventoryChanges, &rec);  // src: GUESS (low)
     if (form) {
         unsigned refCount = _InterlockedExchangeAdd((volatile long*)((Struct_140913020_form*)form)->unk28, -1) - 1;  // src: GUESS (medium)

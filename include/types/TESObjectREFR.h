@@ -441,7 +441,7 @@ struct TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEvent
     SKD_METHOD bool QVisibleDistantNonTree();           // sub_14019d8a0
     SKD_METHOD unsigned char UpdateActivationCollision(char* tagHolder /* src: GUESS (low) */); // sub_1401d9d90
     SKD_METHOD void PlayAnimation_Impl(NiTimeController* ctrl /* src: GUESS (medium) */, char* seqPrimary /* src: GUESS (low) */, char* seqSecondary /* src: GUESS (low) */, bool forceRebind /* src: GUESS (low) */); // sub_1401da760
-    SKD_METHOD void** MakeInventoryChanges();           // sub_14022b2e0
+    SKD_METHOD InventoryChanges* MakeInventoryChanges(); // sub_14022b2e0
     SKD_METHOD int GetStealValue(void** a2, int a3, bool a4); // sub_14022b5e0
     SKD_METHOD char* sub_1402754e0();                   // sub_1402754e0
     SKD_METHOD bool IsSameBaseObject(long long* ref2__p /* src: GUESS (medium) */, char flag /* src: GUESS (low) */); // sub_1402dd3e0

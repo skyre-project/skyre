@@ -432,24 +432,6 @@ static_assert(sizeof(Struct_1401da760_seqPrimary) == 0x70, "Struct_1401da760_seq
 }
 
 namespace {
-// Struct_14022b2e0_linkedActor: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14022b2e0_linkedActor {
-    unsigned char _pad_0[0x1A];
-    char unk1A;                         // 1A
-};
-static_assert(sizeof(Struct_14022b2e0_linkedActor) == 0x1B, "Struct_14022b2e0_linkedActor layout");
-}
-
-namespace {
-// Struct_14022b2e0_linkedRef: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14022b2e0_linkedRef {
-    unsigned char _pad_0[0x200];
-    unsigned int unk200;                // 200
-};
-static_assert(sizeof(Struct_14022b2e0_linkedRef) == 0x204, "Struct_14022b2e0_linkedRef layout");
-}
-
-namespace {
 // Struct_1402dfd50_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402dfd50_ret {
     unsigned char _pad_0[0x1A];
@@ -883,16 +865,6 @@ struct Struct_1402e0870_owner {
     char* unk30;                        // 30
 };
 static_assert(sizeof(Struct_1402e0870_owner) == 0x38, "Struct_1402e0870_owner layout");
-}
-
-namespace { struct Struct_14022b2e0_poolSub; }
-namespace {
-// Struct_1402e6870_listContainer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402e6870_listContainer {
-    unsigned char _pad_0[0x8];
-    Struct_14022b2e0_poolSub* unk08;                        // 08
-};
-static_assert(sizeof(Struct_1402e6870_listContainer) == 0x10, "Struct_1402e6870_listContainer layout");
 }
 
 namespace {
@@ -1366,15 +1338,6 @@ static_assert(sizeof(Struct_1405d54b0_listHead) == 0x10, "Struct_1405d54b0_listH
 }
 
 namespace {
-// Struct_14022b2e0_poolSub: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14022b2e0_poolSub {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-};
-static_assert(sizeof(Struct_14022b2e0_poolSub) == 0x10, "Struct_14022b2e0_poolSub layout");
-}
-
-namespace {
 // Struct_1402dd3e0_base2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402dd3e0_base2 {
     unsigned char _pad_0[0x40];
@@ -1521,19 +1484,6 @@ struct Struct_1402ea8c0_v34 {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1402ea8c0_v34) == 0x18, "Struct_1402ea8c0_v34 layout");
-}
-
-namespace {
-// Struct_14022b2e0_navNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14022b2e0_navNode {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned short unk18;               // 18
-    unsigned char _pad_1A[0x6];
-};
-static_assert(sizeof(Struct_14022b2e0_navNode) == 0x20, "Struct_14022b2e0_navNode layout");
 }
 
 namespace {
@@ -2009,8 +1959,6 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* holder);  // 140ce0f30
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void CollectBodiesHitByRay(void* obj, float* pos, float* v, void* arr);  // 141053470
-namespace {
-}
 extern "C" bool ExtraDataList_IsIgnoredBySandbox(void* p);  // 140171b40
 extern "C" void* DAT_1431df240;
 extern "C" void* DAT_1431df250;
@@ -3203,52 +3151,49 @@ void TESObjectREFR::PlayAnimation_Impl(NiTimeController* ctrl /* src: GUESS (med
 }
 
 // sub_14022b2e0  name: TESObjectREFR::MakeInventoryChanges  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_14022b2e0 -- lazily create+register a per-actor navmesh/pathing record on
-//   a container at this+0x70, under the TLS alloc-tag scope (0x62, nested). Only
-//   if absent (sub_140164c20 miss) and a global gate (sub_1402e8660). Allocates
-//   a 0x20 node (sub_14010b9f0) + a 0x10 sub-record from the pool (sub_140cde250),
-//   inits float fields to -1.0f, links the actor ref, then registers via
-//   sub_140161520. -2 EH frame (nested TagScopes). Returns the record or null.
-void** TESObjectREFR::MakeInventoryChanges() {
+// sub_14022b2e0 -- the inventory changes of this reference; creates them, with an empty entry list,
+//   and adds them to the extra data if there are none yet. Null when there is no reference or
+//   GetCalcLevel is 0. Memory is counted under tag 0x62.
+InventoryChanges* TESObjectREFR::MakeInventoryChanges() {
     SKD_FN(14022b2e0);
-    void** record = 0;                                  // src: GUESS (medium) return value
+    InventoryChanges* record = 0;                       // src: GUESS (medium) return value
     BaseExtraList* containerAddr;                            // src: GUESS (medium) this+0x70 (extraList)
     if (this != 0 && (containerAddr = (BaseExtraList*)&this->extraList) != 0 &&
         this->GetCalcLevel() != 0 &&
-        (record = (void**)ExtraDataList_GetSeedIndex(containerAddr)) == 0) {
+        (record = (InventoryChanges*)ExtraDataList_GetSeedIndex(containerAddr)) == 0) {
         TagScope_14022b2e0 outer(0x62);
-        Struct_14022b2e0_navNode* navNode = (Struct_14022b2e0_navNode*)MemoryManager_Allocate_0b9f0(0x20);   // src: GUESS (medium) 0x20-byte node
-        InventoryChanges* navRecord = 0;                // src: GUESS (medium) node to register [retyped navRecord -> InventoryChanges: GUESS (confidence: medium), read off the code]
-        if (navNode != 0) {
+        InventoryChanges* changes = (InventoryChanges*)MemoryManager_Allocate_0b9f0(0x20);
+        InventoryChanges* newChanges = 0;                // src: GUESS (medium)
+        if (changes != 0) {
             {
                 TagScope_14022b2e0 inner(0x62);
-                navNode->unk08 = this;
+                changes->owner = this;
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_OneTimeInit(&(*(long long*)&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-                Struct_14022b2e0_poolSub* poolSub = (Struct_14022b2e0_poolSub*)MemoryManager_Allocate_size_align_aligned(&(*(long long*)&MemoryManager_Instance_cbuffer), 0x10, 0, 0); // src: GUESS (medium) pool sub-record
-                Struct_14022b2e0_poolSub* pathRec = 0;                     // src: GUESS (low)
-                if (poolSub != 0) {
-                    poolSub->unk00 = 0;
-                    poolSub->unk08 = 0;
-                    pathRec = poolSub;
+                clib::BSSimpleList<InventoryEntryData*>* head = (clib::BSSimpleList<InventoryEntryData*>*)MemoryManager_Allocate_size_align_aligned(&(*(long long*)&MemoryManager_Instance_cbuffer), 0x10, 0, 0);
+                clib::BSSimpleList<InventoryEntryData*>* list = 0;
+                if (head != 0) {
+                    head->item = 0;
+                    head->next = 0;
+                    list = head;
                 }
-                navNode->unk00 = pathRec;
-                navNode->unk14 = navNode->unk10;
-                navNode->unk10 = 0xbf800000;
-                void** linkedActor = (void**)navNode->unk08; // src: GUESS (medium) actor ref
-                void** linkedRef = 0;                   // src: GUESS (low)
-                if (linkedActor != 0) {
-                    if (((Struct_14022b2e0_linkedActor*)linkedActor)->unk1A == '>')
-                        linkedRef = linkedActor;
-                    if (linkedRef != 0)
-                        ((Struct_14022b2e0_linkedRef*)linkedRef)->unk200 = 0xbf800000;
+                changes->entryList = list;
+                changes->armorWeight = changes->totalWeight;  // the original copies the value from before it is set
+                changes->totalWeight = -1.0f;
+                TESObjectREFR* owner = changes->owner;
+                Actor* actor = 0;
+                if (owner != 0) {
+                    if (owner->formType == 0x3e)
+                        actor = (Actor*)owner;
+                    if (actor != 0)
+                        actor->equippedWeight = -1.0f;
                 }
-                navNode->unk18 = 0;
+                *(unsigned short*)&changes->changed = 0;  // changed and isInitializingLeveledItems together
             }
-            navRecord = (InventoryChanges*)navNode;
+            newChanges = changes;
         }
-        ExtraDataList_SetOrCreateTyped((long long)containerAddr, navRecord);
-        record = (void**)navRecord;
+        ExtraDataList_SetOrCreateTyped((long long)containerAddr, newChanges);
+        record = newChanges;
     }
     return record;  // src: GUESS (low)
 }
@@ -3922,7 +3867,7 @@ long long TESObjectREFR::SaveGame(char* buf /* src: GUESS (high) */) {
     if (flags & 0x8000020) {
         handle = (InventoryChanges*)((void** (*)(char* a))TESObjectREFR_GetInventoryChanges)((char*)this);
         if (!handle)
-            handle = (InventoryChanges*)this->MakeInventoryChanges();
+            handle = this->MakeInventoryChanges();
         retval = (long long)handle->SaveGame(buf);  // src: GUESS (low)
         flags = *(unsigned*)((Struct_1402e0b10_buf*)buf)->unk1B;
     }
@@ -3973,7 +3918,7 @@ long long TESObjectREFR::InitLoadGame(char* buf /* src: GUESS (medium) */) {
     flags40 = ((Struct_1402e1020_buf*)buf)->unk40;
   }
   if ((flags40 & 0x8000020) != 0) {
-    InventoryChanges* t = (InventoryChanges*)this->MakeInventoryChanges();  // src: GUESS (low)
+    InventoryChanges* t = this->MakeInventoryChanges();  // src: GUESS (low)
     if (t) InventoryChanges_VisitEntryList((void**)t, buf);
   }
   TESBoundObject* baseObj = this->data.objectReference;  // src: GUESS (medium)
@@ -4496,15 +4441,15 @@ void TESObjectREFR::RemoveQuestAlias(BGSBaseAlias* alias /* src: GUESS (medium) 
     if (refObj) {
         InventoryChanges* listHolder = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)refObj); // src: GUESS (low)
         if (listHolder) {
-            Struct_1402e6870_listContainer* listContainer = (Struct_1402e6870_listContainer*)listHolder->GetObjectInList((TESBoundObject*)(*(long long*)&this->data.objectReference), 1, 0); // src: GUESS (low)
+            InventoryEntryData* listContainer = (InventoryEntryData*)listHolder->GetObjectInList((TESBoundObject*)(*(long long*)&this->data.objectReference), 1, 0); // src: GUESS (low)
             if (listContainer) {
-                Struct_14022b2e0_poolSub* node = listContainer->unk08; // src: GUESS (low)
+                clib::BSSimpleList<ExtraDataList*>* node = listContainer->extraLists; // src: GUESS (low)
                 while (node) {
-                    char* nextNode = (char*)node->unk08; // src: GUESS (low)
-                    if (!nextNode && !node->unk00)
+                    char* nextNode = (char*)node->next; // src: GUESS (low)
+                    if (!nextNode && !node->item)
                         break;
-                    Opaque_1402e6870_item* item = (Opaque_1402e6870_item*)node->unk00; // src: GUESS (medium)
-                    node = (Struct_14022b2e0_poolSub*)nextNode;
+                    Opaque_1402e6870_item* item = (Opaque_1402e6870_item*)node->item; // src: GUESS (medium)
+                    node = (clib::BSSimpleList<ExtraDataList*>*)nextNode;
                     unsigned cmpVal;  // src: GUESS (medium)
                     if ((this->_refCount & 0x3FF) != 0) {
                         CreateRefHandle(&targetHandle, this);
@@ -4697,7 +4642,7 @@ char TESObjectREFR::AddWornItem(TESBoundObject* item /* src: GUESS (high) */, in
         offset = 0x88;
     }
     if ((long long)baseObj + offset) {
-        InventoryChanges* holder = (InventoryChanges*)this->MakeInventoryChanges();  // src: GUESS (medium) (MakeInventoryChanges)
+        InventoryChanges* holder = this->MakeInventoryChanges();  // src: GUESS (medium) (MakeInventoryChanges)
         // InventoryChanges::RemoveItem (known name, comment only)
         InventoryChanges_AddWorn((void**)holder, (long long)item, count, this, arg4, false, false, false);
         return 1;
@@ -4778,7 +4723,7 @@ L16:
 void TESObjectREFR::AddAliasContainerToInventory(TESContainer* arg2 /* src: GUESS (low) */, TESQuest* arg3 /* src: GUESS (low) */, int arg4 /* src: GUESS (low) */) {
     SKD_FN(1402e8760);
     Actor* self /* src: GUESS (medium) */ = (Actor*)this;
-    InventoryChanges* changes = (InventoryChanges*)self->MakeInventoryChanges();  // src: GUESS (medium) MakeInventoryChanges result
+    InventoryChanges* changes = self->MakeInventoryChanges();  // src: GUESS (medium) MakeInventoryChanges result
     if (changes)
         changes->AddContainerItems(arg2, arg3, arg4);
 }
@@ -4863,7 +4808,7 @@ void TESObjectREFR::AddObjectToContainer(TESBoundObject* object /* src: GUESS (h
     }
     link += childOff;
     if (link) {
-      InventoryChanges* invChanges = (InventoryChanges*)this->MakeInventoryChanges();  // src: GUESS (medium)
+      InventoryChanges* invChanges = this->MakeInventoryChanges();  // src: GUESS (medium)
       return (void)(InventoryChanges_AddItem_2c310(invChanges, object, extraList, count, (long long)fromRefr));
     }
   }

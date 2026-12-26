@@ -5348,7 +5348,7 @@ char PlayerCharacter::AddPerkImpl(BGSPerk* perk /* src: GUESS (medium) */, bool 
 
     TaskQueueInterface_QueueApplyPerk(TaskQueueInterface_pInstance, this, perk, false, rankLimit);
     g_pPlayer->OnArmorActorValueChanged();
-    void** inventoryChanges = (g_pPlayer)->MakeInventoryChanges();  // src: GUESS (medium)
+    InventoryChanges* inventoryChanges = (g_pPlayer)->MakeInventoryChanges();  // src: GUESS (medium)
     if (inventoryChanges)
         sub_14023e450((char*)inventoryChanges);
     return 1;

@@ -2168,7 +2168,7 @@ void TESNPC::UnClone3D(TESObjectREFR* ref) {
 //    of them (sub_1402e83b0 filter, sub_1406dc310 on the first through the equip manager).
 void TESNPC::InitDefaultWorn(Actor* ref /* src: GUESS (high) */, Opaque_1403c4440_a3* a3, char equipBest /* src: GUESS (high) */, int a5, char noTlsFlag /* src: GUESS (high) */) {
     SKD_FN(1403c4440);
-    InventoryChanges* invChanges = (InventoryChanges*)ref->MakeInventoryChanges();  // src: GUESS (high) (callee name MakeInventoryChanges)
+    InventoryChanges* invChanges = ref->MakeInventoryChanges();  // src: GUESS (high) (callee name MakeInventoryChanges)
     Actor* refActor = 0;  // src: GUESS (medium)
     if (ref && (u8)ref->formType == 0x3e)
         refActor = ref;

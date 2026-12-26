@@ -1281,7 +1281,7 @@ void TESObjectREFR::InitItemImpl() {
         if (lb) {
             unsigned char t = lb->formType;
             if (t == 0x1c || t == 0x2b) {
-                InventoryChanges* p = (InventoryChanges*)link->MakeInventoryChanges();
+                InventoryChanges* p = link->MakeInventoryChanges();
                 InventoryChanges_AddItem_2b990(p, (char*)this, 1, true, false);
                 if ((this->formFlags >> 10) & 1) {
                     unsigned id;

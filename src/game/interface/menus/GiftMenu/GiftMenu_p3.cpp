@@ -70,7 +70,7 @@ __forceinline void AddItems(GiftMenu* menu) {
     if (changed.size == 0) {
         ItemList_ClearItems(menu->itemList);
         sub_14018ff80(&GiftMenu_hSourceRef, &giver.object);
-        InventoryChanges* changes = (InventoryChanges*)giver.object->MakeInventoryChanges();  // src: GUESS (high)
+        InventoryChanges* changes = giver.object->MakeInventoryChanges();  // src: GUESS (high)
         GiftValidFunc_call(menu->itemList, changes, &filter);
         return;
     }
