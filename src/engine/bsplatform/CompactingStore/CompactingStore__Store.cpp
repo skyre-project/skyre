@@ -427,7 +427,8 @@ CompactingStore__Store* CompactingStore__Store::Store(size_t initialSize /* src:
     this->allocated = 0;
     this->numAllocatedBlocks = 0;
     this->free = 0;
-    (*(uint64_t*)&this->numFreeBlocks) = 0;
+    this->numFreeBlocks = 0;
+    this->compacted = 0;
     this->batchDeallocateTlsSlot = TlsAlloc();
 
     // Sizes rounded up to 64K granularity; defaults are 128K total, 64K commit
@@ -461,7 +462,7 @@ CompactingStore__Store* CompactingStore__Store::Store(size_t initialSize /* src:
     block->unk08 = (size_t)block;
     *(size_t**)&this->currentFree = (size_t*)block;
     *(size_t**)&this->lastBlock = (size_t*)block;
-    *(unsigned int*)(uint64_t*)&self->numFreeBlocks = 1;
+    self->numFreeBlocks = 1;
     this->free = commitBytes;
     memset(&self->smallFreeA[0], 0, 0x210);
     return self;
@@ -497,7 +498,7 @@ CompactingStore__Store* CompactingStore__Store::Destruct_140ce7410(char flags /*
 // sub_140ce5450  name: CompactingStore::Store::FlushBatchDeallocates  // src: FO4_PDB (CompactingStore::Store::FlushBatchDeallocates, grow rv6 G1)
 void CompactingStore__Store::FlushBatchDeallocates() {
     SKD_FN(140ce5450);
-    CompactingStore__Store* self = (CompactingStore__Store*)this;
+    CompactingStore__Store* self = this;
     Struct_140ce61d0* pool = (Struct_140ce61d0*)TlsGetValue(self->batchDeallocateTlsSlot);  // src: GUESS (medium) per-thread pool record
     if (pool != 0) {
         CompactingStore_Store_ProcessBatchDeallocate(self, pool);
@@ -554,7 +555,7 @@ void CompactingStore__Store::FlushBatchDeallocates() {
 // sub_140ce5660  name: CompactingStore::Store::DeallocatePinned  // src: FO4_PDB (CompactingStore::Store::DeallocatePinned, grow rv6 G1)
 void CompactingStore__Store::DeallocatePinned(void* ctx /* src: GUESS (low) */, unsigned char flags /* src: GUESS (low) */, void** slot /* src: GUESS (medium) */) {
     SKD_FN(140ce5660);
-    CompactingStore__Store* self = (CompactingStore__Store*)this;
+    CompactingStore__Store* self = this;
     if (slot != nullptr) {
         volatile long* spinLock = (volatile long*)((Struct_140ce5660_this*)self)->unk08;  // src: GUESS (high)
         while (_InterlockedCompareExchange(spinLock, 1L, 0L) != 0L) {
@@ -575,12 +576,12 @@ void CompactingStore__Store::DeallocatePinned(void* ctx /* src: GUESS (low) */, 
 // sub_140ce5fd0  name: CompactingStore::Store::DeallocateBlock  // src: FO4_PDB (CompactingStore::Store::DeallocateBlock, grow rv6 G3)
 void CompactingStore__Store::DeallocateBlock(long long, long long, clib::BSTArray<void>* blk) {
     SKD_FN(140ce5fd0);
-    CompactingStore__Store* self = (CompactingStore__Store*)this;
+    CompactingStore__Store* self = this;
     if (blk) {
         long long* userPtr = (long long*)blk->data;  // src: GUESS (medium) block payload pointer stored in the owner record
         unsigned long long blockSize = *(unsigned*)(userPtr - 2) & 0xfffffffcull;  // src: GUESS (medium) size with flag bits masked off
         userPtr[-2] = blockSize;
-        (*(int64_t*)&self->free) += (long long)blockSize;
+        self->free += (long long)blockSize;
         long long* blkHdr = userPtr - 2;  // src: GUESS (medium) block header, 16 bytes before payload
         unsigned sizeClass = (unsigned)((blockSize + 7) >> 3) - 1;  // src: GUESS (medium) 8-byte granule index
         long long listOff = (long long)sizeClass * 8 + 0x38;  // src: GUESS (medium) offset of the free-list head for self class
@@ -596,16 +597,16 @@ void CompactingStore__Store::DeallocateBlock(long long, long long, clib::BSTArra
             *(long long**)(*(long long*)((char*)self + listOff) + 8) = blkHdr;
         }
         *(long long**)((char*)self + listOff) = blkHdr;
-        (*(int32_t*)&self->numFreeBlocks) += 1;
-        (*(int64_t*)&self->allocated) -= (long long)blockSize;
-        (*(int32_t*)&self->numAllocatedBlocks) -= 1;
+        self->numFreeBlocks += 1;
+        self->allocated -= (long long)blockSize;
+        self->numAllocatedBlocks -= 1;
         CompactingStore_Store_MergeFrom(self, blkHdr);  // known name: MemoryHeap::CoalesceFreeBlock
         CompactingStore_Store_TryDecommit(self);  // known name: CompactingStore::TrimTrailingFreeBlock
         blk->capacity = -1;
         // push owner record onto pending list
         blk->data = (*(void**)&self->freeStoreBlockList);
         (*(void**)&self->freeStoreBlockList) = blk;
-        (*(int32_t*)&self->compacted) = 0;
+        self->compacted = 0;
     }
 }
 
@@ -613,7 +614,7 @@ void CompactingStore__Store::DeallocateBlock(long long, long long, clib::BSTArra
 // Thread-local block append with spin-lock fallback (sub_140ce5280).
 __int64* CompactingStore__Store::Deallocate(const char* context /* src: GUESS (low) passed through to sub_140ce5fd0 */, unsigned char mode /* src: GUESS (low) */, volatile long** blockSlot /* src: GUESS (medium) */) {
     SKD_FN(140ce5280);
-    CompactingStore__Store* self /* src: GUESS (medium) */ = (CompactingStore__Store*)this;
+    CompactingStore__Store* self /* src: GUESS (medium) */ = this;
     __int64* result = (__int64*)TlsGetValue(self->batchDeallocateTlsSlot);  // src: GUESS (medium) TLS state lookup result
     Struct_140ce5280_tls* tls = (Struct_140ce5280_tls*)result;  // src: GUESS (medium) thread-local state
     volatile Struct_140ce5280_block* block = (Struct_140ce5280_block*)*blockSlot;  // src: GUESS (medium) block being appended
