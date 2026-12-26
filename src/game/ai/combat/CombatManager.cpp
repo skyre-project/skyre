@@ -11,7 +11,7 @@
 #include "types/AIProcess.h"
 #include "types/TESObjectREFR.h"
 #include "types/Actor.h"
-#include "types/ActorTrackedEntryRecord.h"
+#include "types/CombatGroup.h"
 #include "types/PlayerCharacter.h"
 #include "types/Struct_140851a00.h"
 #include "types/BSMusicManager.h"
@@ -68,7 +68,7 @@ static_assert(sizeof(Struct_140851200_base) == 0x68, "Struct_140851200_base layo
 extern "C" char DAT_141953fe0[];
 extern "C" unsigned int* BSReadWriteLock_ctor(void* p);  // 140ce3230
 extern "C" void* CombatManager_InitializeData(void* p);  // 1408512d0
-struct ActorTrackedEntryRecord;
+struct CombatGroup;
 namespace {
 // Struct_140851910_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140851910_self {
@@ -82,7 +82,7 @@ struct Struct_140851910_self {
 static_assert(sizeof(Struct_140851910_self) == 0x30, "Struct_140851910_self layout");
 }
 extern "C" bool sub_1408197f0(void* item /* src: GUESS (medium) */);
-extern "C" void CombatGroup_Update(ActorTrackedEntryRecord* item /* src: GUESS (medium) */);  // 140818570
+extern "C" void CombatGroup_Update(CombatGroup* item /* src: GUESS (medium) */);  // 140818570
 extern "C" float VATS_GetPlayerUpdateMult(void* self /* src: GUESS (medium) */);  // 1408082d0
 extern "C" char PlayerCharacter_UpdatePlayerCombat(PlayerCharacter* target /* src: GUESS (low) */, float val /* src: GUESS (low) */);  // 140776910
 extern "C" void CombatThreatMap_UpdateThreats(void* tracker /* src: GUESS (low) */);  // 140864270
@@ -256,7 +256,7 @@ struct TagScope_1408521a0 {
   ~TagScope_1408521a0() { core1_tlsAllocTag = old; }
 };
 }
-extern "C" void CombatGroup_RemoveTarget_18bd0(ActorTrackedEntryRecord*, TESObjectREFR*);  // 140818bd0
+extern "C" void CombatGroup_RemoveTarget_18bd0(CombatGroup*, TESObjectREFR*);  // 140818bd0
 namespace {
 // Struct_140852560_items_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140852560_items_el {
@@ -935,7 +935,7 @@ void CombatManager::Update(bool skipCallbacks /* src: GUESS (low) */) {
         for (unsigned int i = 0; i < self->unk12; ++i)  // src: GUESS (medium)
         {
             char** arr = (char**)self->unk08;  // src: GUESS (medium)
-            ActorTrackedEntryRecord* item = (ActorTrackedEntryRecord*)arr[i];  // src: GUESS (medium)
+            CombatGroup* item = (CombatGroup*)arr[i];  // src: GUESS (medium)
             if (item && !sub_1408197f0(item))
                 CombatGroup_Update(item);
         }
@@ -1168,7 +1168,7 @@ void CombatManager::StopCombatWithActor(TESObjectREFR* apActor /* name src: FO4_
   unsigned index = 0;  // src: GUESS (high)
   if (index < self->freeIdx) {
     do {
-      ActorTrackedEntryRecord* elem = (ActorTrackedEntryRecord*)(((void**)self->data)[(unsigned long long)index]);  // src: GUESS (medium)
+      CombatGroup* elem = (CombatGroup*)(((void**)self->data)[(unsigned long long)index]);  // src: GUESS (medium)
       if (elem) CombatGroup_RemoveTarget_18bd0(elem, apActor);  // skip empty slots
       index++;
     } while (index < self->freeIdx);

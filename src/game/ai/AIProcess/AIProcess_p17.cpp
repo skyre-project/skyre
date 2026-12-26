@@ -43,7 +43,7 @@
 #include "types/TESAmmo.h"
 #include "types/CombatController.h"
 #include "types/DetectionState.h"
-#include "types/CombatDetectionTracker.h"
+#include "types/CombatGroup.h"
 #include "types/BGSIdleCollection.h"
 #include "types/PackageLocation.h"
 #include "types/TESObjectCELL.h"
@@ -1105,7 +1105,7 @@ extern "C" bool Actor_HasFactionThatCaresAboutCrime(Actor* self, TESForm* x);  /
 extern "C" void sub_1406a0320(Actor* self, bool flag);
 extern "C" void Crime_AddtoActorKnowList(char* self, unsigned* v);  // 1407b7210
 extern "C" void Crime_RemoveActorKnowList(int* self, int* key);  // 1407b72f0
-extern "C" void CombatGroup_AddSearchLocation(CombatDetectionTracker* self, Entry* e, float dur, float start);  // 14081ec40
+extern "C" void CombatGroup_AddSearchLocation(CombatGroup* self, Entry* e, float dur, float start);  // 14081ec40
 extern "C" float DAT_141b5bea4;
 extern "C" int DAT_14209f1d0;
 namespace {
@@ -2803,7 +2803,7 @@ __forceinline bool DefendsVictim(Actor* witness, Actor* criminal, Actor* victim,
 __forceinline void DefendVictim(AIProcess* self, Actor* witness, Actor* criminal, TESObjectREFR* victim) {
     StartFight(witness, criminal);
     if (CombatController* controller = witness->combatController) {
-        CombatDetectionTracker* tracker = (CombatDetectionTracker*)controller->combatGroup;
+        CombatGroup* tracker = (CombatGroup*)controller->combatGroup;
         unsigned int place[24];
         CombatGroup_AddSearchLocation(tracker, (Entry*)TESObjectREFR_GetWorldLocation(criminal, place), kFloat_40, *(const float*)kFloat_NegMax);
     }

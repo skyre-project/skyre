@@ -1,10 +1,10 @@
 // name: CombatInventory::BuildSortedItemList  // src: GUESS (confidence: medium) (filters items by score and usability, then binary-searches sorted insert into a scrap array of score)
 // sub_14082ac10: filter and sorted-insert elements into a BSScrapArray
-#include "types/CombatCandidateContext.h"
+#include "types/CombatInventory.h"
 #include "types/CombatInventoryItem.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-struct CombatCandidateContext;
+struct CombatInventory;
 struct CombatInventoryItem;
 
 namespace {
@@ -57,8 +57,8 @@ struct Struct_14082ac10_list {
 static_assert(sizeof(Struct_14082ac10_list) == 0x18, "Struct_14082ac10_list layout");
 }
 
-extern "C" bool CombatInventory_IsItemEquipped(CombatCandidateContext* combatGroup /* src: GUESS (low) */, CombatInventoryItem* handle /* src: GUESS (low) */);  // 140824770
-extern "C" bool CombatInventory_CheckMinimumRange(CombatCandidateContext* ctx /* src: GUESS (low) */, CombatInventoryItem* item /* src: GUESS (medium) */);  // 140829cc0
+extern "C" bool CombatInventory_IsItemEquipped(CombatInventory* combatGroup /* src: GUESS (low) */, CombatInventoryItem* handle /* src: GUESS (low) */);  // 140824770
+extern "C" bool CombatInventory_CheckMinimumRange(CombatInventory* ctx /* src: GUESS (low) */, CombatInventoryItem* item /* src: GUESS (medium) */);  // 140829cc0
 extern "C" int CompareFloatsAscending(const void* lhs /* src: GUESS (medium) */, const void* rhs /* src: GUESS (medium) */);  // 14082a1a0
 extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
@@ -106,11 +106,11 @@ extern "C" void sub_14082ac10(Struct_14082ac10_list* list /* src: GUESS (medium)
     do {
         void** srcData = (void**)list->unk00;
         CombatInventoryItem* item = (CombatInventoryItem*)(srcData[idx]);
-        CombatCandidateContext* ctx = (CombatCandidateContext*)ctxPtr->unk00;
+        CombatInventory* ctx = (CombatInventory*)ctxPtr->unk00;
         if (item->itemScore > 0.0f && CombatInventory_CheckMinimumRange(ctx, item)) {
             float score = item->itemScore;
             float bonus;
-            if (ctx->equippedItems.size == 0 || CombatInventory_IsItemEquipped(ctx, item))
+            if (ctx->equippedItemArray.size == 0 || CombatInventory_IsItemEquipped(ctx, item))
                 bonus = fCombatInventoryEquippedScoreBonus;
             else
                 bonus = 0.0f;

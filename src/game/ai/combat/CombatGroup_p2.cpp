@@ -10,7 +10,6 @@
 #include "polymorphic_object.h"
 #include "types/CombatGroupDetectionListener.h"
 #include "types/TESObjectREFR.h"
-#include "types/ActorTrackedEntryRecord.h"
 #include "global_names.h"  // global names
 #include "types/Struct_140818d90.h"
 #include <stddef.h>
@@ -25,7 +24,6 @@
 #include <float.h>
 #include "ref_handle.h"
 #include "types/CombatController.h"
-#include "types/CombatDetectionTracker.h"
 #include "types/DetectionState.h"
 #include "types/Struct_14081b810.h"
 #include <windows.h>
@@ -105,8 +103,8 @@ struct Struct_14081a870_unk08_el {
 }
 
 namespace {
-// Struct_ActorTrackedEntryRecord_refr_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_ActorTrackedEntryRecord_refr_el {
+// Struct_CombatGroup_targetArray_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
+struct Struct_CombatGroup_targetArray_el {
     unsigned char unk00[0xA6];          // 00
     unsigned char unkA6;                // A6
     unsigned char _pad_A7[0x1];         // A7
@@ -422,9 +420,9 @@ extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" char CombatGroup_UpdateCounts(char* a1);  // 140821830
 extern "C" void CombatGroup_UpdateAttackerCounts(char* a1);  // 140821930
-extern "C" void CombatGroup_UpdateTargets(ActorTrackedEntryRecord* a1);  // 140821a60
+extern "C" void CombatGroup_UpdateTargets(CombatGroup* a1);  // 140821a60
 extern "C" char CombatGroup_UpdateMembers(char* a1);  // 140821ce0
-extern "C" void CombatGroup_UpdateSearch(ActorTrackedEntryRecord* a1);  // 14081d020
+extern "C" void CombatGroup_UpdateSearch(CombatGroup* a1);  // 14081d020
 extern "C" void CombatGroup_UpdateCombatStrength(char* a1);  // 14081f4d0
 extern "C" float DAT_1420a37f0;
 extern "C" float DAT_1420a3868;
@@ -2236,7 +2234,7 @@ struct RefGuard_140821930 {
     }
 };
 }
-struct ActorTrackedEntryRecord;
+struct CombatGroup;
 struct CombatController;
 struct HighProcessData;
 namespace {
@@ -2248,9 +2246,9 @@ struct Struct_140821a60_entry {
 static_assert(sizeof(Struct_140821a60_entry) == 0x90, "Struct_140821a60_entry layout");
 }
 extern "C" void sub_1405651c0(HighProcessData* a1, void* a2, void* a3, int a4);
-extern "C" Actor* CombatGroup_FindClosestMemberToLocation(ActorTrackedEntryRecord* a1, void* a2, Actor* a3, float a4);  // 14081bac0
-extern "C" void CombatGroup_RemoveTarget_21480(ActorTrackedEntryRecord* a1, unsigned int a2);  // 140821480
-extern "C" bool CombatGroup_CheckRemoveCombatTarget(ActorTrackedEntryRecord* a1, void* a2);  // 140821560
+extern "C" Actor* CombatGroup_FindClosestMemberToLocation(CombatGroup* a1, void* a2, Actor* a3, float a4);  // 14081bac0
+extern "C" void CombatGroup_RemoveTarget_21480(CombatGroup* a1, unsigned int a2);  // 140821480
+extern "C" bool CombatGroup_CheckRemoveCombatTarget(CombatGroup* a1, void* a2);  // 140821560
 extern "C" const float DAT_1418de6c0;
 namespace {
 
@@ -2348,12 +2346,12 @@ void CombatGroup::Destruct_140818310() {
             offset += 0xa8;
         } while (--remaining);
     }
-    unsigned tableBCount = self->memberArraySize;  // src: GUESS (medium) (count at +0x30)
+    unsigned tableBCount = self->memberArray.size;  // src: GUESS (medium) (count at +0x30)
     if (tableBCount) {
         uintptr_t offset = 0;  // src: GUESS (medium) (0xC stride walk)
         unsigned long long remaining = tableBCount;  // src: GUESS (medium) (loop counter)
         do {
-            unsigned handleB = *(unsigned*)(offset + (char*)self->memberArray);  // src: GUESS (medium) (handle from table B)
+            unsigned handleB = *(unsigned*)(offset + (char*)self->memberArray.data);  // src: GUESS (medium) (handle from table B)
             char* outB = 0;  // src: GUESS (medium) (out param of handle get)
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleB, &outB);
             char* objB = outB;  // src: GUESS (medium) (resolved object B)
@@ -2384,13 +2382,13 @@ void CombatGroup::Destruct_140818310() {
     NiRefObject* refD = self->detectionListener;  // src: GUESS (low) (refcounted owner at +0x38)
     if (refD && _InterlockedExchangeAdd((volatile long*)&refD->_refCount, -1) == 1)
         refD->DeleteThis();
-    if (self->memberArray) {
-        BSTArrayHeapAllocator_Deallocate(&self->memberArray);
-        self->memberArraySize = 0;
+    if (self->memberArray.data) {
+        BSTArrayHeapAllocator_Deallocate(&self->memberArray.data);
+        self->memberArray.size = 0;
     } else {
-        BSTArrayBase_dtor_e0ca0(&self->memberArraySize);
+        BSTArrayBase_dtor_e0ca0(&self->memberArray.size);
     }
-    BSTArrayHeapAllocator_dtor(&self->memberArray);
+    BSTArrayHeapAllocator_dtor(&self->memberArray.data);
     if (self->targetArray.data) {
         BSTArrayHeapAllocator_Deallocate(&self->targetArray);
         self->targetArray.size = 0;
@@ -2404,32 +2402,32 @@ void CombatGroup::Destruct_140818310() {
 // sub_140818570: periodic update of tracked entries and state flags under lock at +0x160
 void CombatGroup::Update() {
     SKD_FN(140818570);
-    ActorTrackedEntryRecord* self /* src: GUESS (high) */ = (ActorTrackedEntryRecord*)this;
+    CombatGroup* self /* src: GUESS (high) */ = this;
     LockGuard guard((char*)((Struct_140818570_self*)self)->unk160);  // src: GUESS (medium) lock held for the whole update
 
     CombatGroup_UpdateCounts((char*)self);
 
     float now = AITimer_fTimer;  // src: GUESS (medium) current game time
-    if (now - self->groupUpdateStartTime > self->unkB4) {
+    if (now - self->updateTimer.startTime > self->updateTimer.targetTime) {
         CombatGroup_UpdateAttackerCounts((char*)self);
         CombatGroup_UpdateTargets(self);
         CombatGroup_UpdateMembers((char*)self);
-        self->groupUpdateStartTime = AITimer_fTimer;
-        self->unkB4 = 1.0f;
+        self->updateTimer.startTime = AITimer_fTimer;
+        self->updateTimer.targetTime = 1.0f;
         now = AITimer_fTimer;
     }
 
-    float dt = now - self->stealthPointUpdateStartTime;  // src: GUESS (medium) time since last entry pass
-    if (dt > self->stealthPointUpdateDelay) {
-        if (self->stealthPointUpdateDelay == 0.0f)
+    float dt = now - self->stealthPointUpdateTimer.startTime;  // src: GUESS (medium) time since last entry pass
+    if (dt > self->stealthPointUpdateTimer.targetTime) {
+        if (self->stealthPointUpdateTimer.targetTime == 0.0f)
             dt = 0.1f;
 
-        uint32_t entryTotal = self->targetCount;  // src: GUESS (medium) number of entries
+        uint32_t entryTotal = self->targetArray.size;  // src: GUESS (medium) number of entries
         if (entryTotal != 0) {
             uint32_t negFltMaxBits = 0xFF7FFFFF;  // src: GUESS (high) bit pattern of -FLT_MAX
             float negFltMax = *(float*)&negFltMaxBits;  // src: GUESS (high) sentinel for "unset"
             for (uint32_t i = 0; i < entryTotal; ++i) {
-                Entry* entry = (Entry*)((Struct_140818570_refr_el*)self->refr)[(size_t)i].unk00;  // src: GUESS (medium) entry array element
+                Entry* entry = (Entry*)((Struct_140818570_refr_el*)self->targetArray.data)[(size_t)i].unk00;  // src: GUESS (medium) entry array element
                 int32_t entryCount = entry->count;  // src: GUESS (medium) signed count of the entry
                 float entryVal;  // src: GUESS (medium) current value of the entry
                 if (entryCount >= 0 && (entryVal = entry->val08, entryVal > 0.0f)) {
@@ -2467,27 +2465,27 @@ void CombatGroup::Update() {
                 now = AITimer_fTimer;
             }
         }
-        self->stealthPointUpdateStartTime = now;
-        self->stealthPointUpdateDelay = 0.1f;
+        self->stealthPointUpdateTimer.startTime = now;
+        self->stealthPointUpdateTimer.targetTime = 0.1f;
     }
 
     CombatGroup_UpdateSearch(self);
 
-    if (self->flags == 0xFF) {
-        if (self->threatRatioTimerDelay == 0.0f) {
-            if (self->searchState <= 0) {
+    if (self->combatMusicState == 0xFF) {
+        if (self->combatMusicUpdateTimer.targetTime == 0.0f) {
+            if (self->searchCount <= 0) {
                 float c0 = fCombatMusicGroupThreatRatioTimer;  // src: GUESS (low) reset delay
-                self->threatRatioTimerStart = AITimer_fTimer;
-                self->threatRatioTimerDelay = c0;
+                self->combatMusicUpdateTimer.startTime = AITimer_fTimer;
+                self->combatMusicUpdateTimer.targetTime = c0;
             }
-        } else if (AITimer_fTimer - self->threatRatioTimerStart > self->threatRatioTimerDelay) {
-            self->flags = 0;
+        } else if (AITimer_fTimer - self->combatMusicUpdateTimer.startTime > self->combatMusicUpdateTimer.targetTime) {
+            self->combatMusicState = 0;
             CombatGroup_UpdateCombatStrength((char*)self);
-            float d0 = self->totalTargetStrength;  // src: GUESS (low) divisor
+            float d0 = self->targetCombatStrength;  // src: GUESS (low) divisor
             if (d0 > 0.0f) {
-                float ratio = self->totalMemberStrength / d0;  // src: GUESS (low) ratio of two fields
+                float ratio = self->memberCombatStrength / d0;  // src: GUESS (low) ratio of two fields
                 if (ratio > fCombatMusicGroupThreatRatioMin && ratio < fCombatMusicGroupThreatRatioMax) {
-                    self->flags = 1;
+                    self->combatMusicState = 1;
                 }
             }
         }
@@ -2616,15 +2614,15 @@ bool CombatGroup::IsMember(unsigned* keyPtr /* src: GUESS (high) */) {
     Opaque_1408193a0_match* match = 0;  // src: GUESS (high) matching record or null
     unsigned index = 0;  // src: GUESS (high) loop counter
     unsigned searchKey = *keyPtr;  // src: GUESS (high) dereferenced search key
-    if (self->memberArraySize) {
-        char* records = (char*)self->memberArray;  // src: GUESS (medium) record array base
+    if (self->memberArray.size) {
+        char* records = (char*)self->memberArray.data;  // src: GUESS (medium) record array base
         do {
             if (*(unsigned*)(records + 0xC * index) == searchKey) {
                 match = (Opaque_1408193a0_match*)(records + 0xC * index);
                 break;
             }
             index++;
-        } while (index < self->memberArraySize);
+        } while (index < self->memberArray.size);
     }
     bool found = match != 0;  // src: GUESS (high) result flag
     return found;  // src: GUESS (low)
@@ -2871,7 +2869,7 @@ bool CombatGroup::SplitGroup(Struct_140818d90* srcGroup /* src: GUESS (medium) *
 // locals: src: GUESS (confidence: high) (named from their use)
 int CombatGroup::UpdateDetection(Actor* member /* src: GUESS (high) */, Actor* target /* src: GUESS (high) */, DetectionState* detected /* src: GUESS (high) */) {
     SKD_FN(140819ef0);
-    CombatDetectionTracker* combatGroup /* src: GUESS (high) */ = (CombatDetectionTracker*)this;
+    CombatGroup* combatGroup /* src: GUESS (high) */ = this;
     Group* const group = (Group*)combatGroup;
     unsigned targetHandle, memberHandle;
     Enemy* const enemy = Find(group, *((Actor*)target)->GetActorHandle(&targetHandle));
@@ -3149,7 +3147,7 @@ TESObjectREFR* CombatGroup::FindClosestTargetToLocation(void* scoreTarget__p, vo
 // sub_14081bac0: scan 12-byte handle records, score candidates, return the best ref (refcount-released as it goes).
 Actor* CombatGroup::FindClosestMemberToLocation(void* origin__p, Actor* exclude /* src: GUESS (medium) */, float maxDist /* src: GUESS (medium) */) {
     SKD_FN(14081bac0);
-    ActorTrackedEntryRecord* records /* src: GUESS (medium) */ = (ActorTrackedEntryRecord*)this;
+    CombatGroup* records /* src: GUESS (medium) */ = this;
     Opaque_14081bac0_origin* origin /* src: GUESS (low) */ = (Opaque_14081bac0_origin*)origin__p;
     unsigned floatMaxBits = 0x7F7FFFFF;  // FLT_MAX as a sentinel (src: GUESS (low))
     float floatMax = *(float*)&floatMaxBits;  // src: GUESS (high)
@@ -3157,12 +3155,12 @@ Actor* CombatGroup::FindClosestMemberToLocation(void* origin__p, Actor* exclude 
     if (maxDist != floatMax)
         bestScore = maxDist * maxDist;
     Actor* best = 0;  // src: GUESS (medium)
-    unsigned count = records->members.size;  // src: GUESS (low)
+    unsigned count = records->memberArray.size;  // src: GUESS (low)
     if (count) {
         size_t offset = 0;  // src: GUESS (medium)
         unsigned remaining = count;  // src: GUESS (medium)
         do {
-            unsigned handle = *(unsigned*)((char*)records->members.data + offset);  // src: GUESS (medium)
+            unsigned handle = *(unsigned*)((char*)records->memberArray.data + offset);  // src: GUESS (medium)
             Actor* ref = 0;  // src: GUESS (medium)
             ((bool (*)(void* handle /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handle, &ref);
             Actor* candidate = ref;  // src: GUESS (medium)
@@ -3199,8 +3197,8 @@ float CombatGroup::ComputeMemberHealthPercentage() {
     CombatGroup* list /* src: GUESS (medium) */ = this;
     float acc = 0.0f;  // src: GUESS (medium) (running sum of ratios)
     unsigned cnt = 0;  // src: GUESS (medium) (number of resolved records)
-    for (unsigned i = 0; i < list->memberArraySize; ++i) {  // src: GUESS (high) (loop index over count at +0x30)
-        unsigned h = *(unsigned*)((char*)list->memberArray + 12 * i);  // src: GUESS (medium) (handle from 12-byte record)
+    for (unsigned i = 0; i < list->memberArray.size; ++i) {  // src: GUESS (high) (loop index over count at +0x30)
+        unsigned h = *(unsigned*)((char*)list->memberArray.data + 12 * i);  // src: GUESS (medium) (handle from 12-byte record)
         Struct_14081cbc0_obj* obj = 0;  // src: GUESS (medium) (object resolved from handle)
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h, &obj);
         RefGuard_14081cbc0 g;  // src: GUESS (medium) (releases obj on scope exit)
@@ -3256,23 +3254,23 @@ void* CombatGroup::IsInCombatWithGuard() {
 // sub_14081d020: updates scene / actor pathing and event dispatch state
 void CombatGroup::UpdateSearch() {
     SKD_FN(14081d020);
-    ActorTrackedEntryRecord* a1 = (ActorTrackedEntryRecord*)this;
+    CombatGroup* a1 = this;
     EHGuard eh;
-    unsigned int v3 = a1->unk150;
+    unsigned int v3 = a1->initializedMemberCount;
     if (v3 != 0) {
-        unsigned int v4 = a1->targetCount;
+        unsigned int v4 = a1->targetArray.size;
         bool flag = false;
         if (v4 == 0 || a1->fleeingMemberCount >= v3) {
             flag = true;
         }
-        if (a1->searchState > 0) {
+        if (a1->searchCount > 0) {
             bool call_e910 = true;
             if (!flag) {
                 unsigned int v5 = 0;
                 if (v4 != 0) {
-                    char* v6 = (char*)a1->refr;
+                    char* v6 = (char*)a1->targetArray.data;
                     while (true) {
-                        uint8_t b = *(uint8_t*)&((Struct_ActorTrackedEntryRecord_refr_el*)v6)[(uint64_t)v5].unkA6;
+                        uint8_t b = *(uint8_t*)&((Struct_CombatGroup_targetArray_el*)v6)[(uint64_t)v5].unkA6;
                         if (((b >> 1) & 1) == 0) {
                             break;
                         }
@@ -3288,13 +3286,13 @@ void CombatGroup::UpdateSearch() {
             if (call_e910) {
                 CombatGroup_ClearSearch((char*)a1);
             }
-            if (a1->searchState <= 0) {
+            if (a1->searchCount <= 0) {
                 unsigned int v7 = 0;
-                if (a1->members.size > 0) {
+                if (a1->memberArray.size > 0) {
                     uint64_t tlsIdx = _tls_index;
                     uint64_t* tlsArr = (uint64_t*)__readgsqword(0x58);
                     do {
-                        unsigned int h1 = ((Struct_14081d020_unk20_el*)a1->members.data)[(uint64_t)v7].unk00;
+                        unsigned int h1 = ((Struct_14081d020_unk20_el*)a1->memberArray.data)[(uint64_t)v7].unk00;
                         char* ref1 = nullptr;
                         ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&h1, &ref1);
                         Struct_14081d020_v10* v10 = (Struct_14081d020_v10*)ref1;
@@ -3336,13 +3334,13 @@ void CombatGroup::UpdateSearch() {
                         }
                         ReleaseRef20(ref1);
                         ++v7;
-                    } while (v7 < a1->members.size);
+                    } while (v7 < a1->memberArray.size);
                 }
             }
         } else if (!flag && v4 != 0) {
             unsigned int c1 = 0;
             unsigned int c2 = 0;
-            Struct_14081d020_p* p = (Struct_14081d020_p*)((Struct_14081d020_refr*)a1->refr)->unkA4;
+            Struct_14081d020_p* p = (Struct_14081d020_p*)((Struct_14081d020_refr*)a1->targetArray.data)->unkA4;
             uint64_t rem = v4;
             do {
                 if ((p->unk02 >> 1) & 1) {
@@ -3360,36 +3358,36 @@ void CombatGroup::UpdateSearch() {
         }
     }
 
-    if (a1->searchState <= 0) {
+    if (a1->searchCount <= 0) {
         return;
     }
 
     char* v65 = nullptr;
-    unsigned int* h_fc = (unsigned int*)&a1->pathingActorHandle;
+    unsigned int* h_fc = (unsigned int*)((uint8_t*)&a1->searchingMemberHandle);
     ((bool (*)(unsigned* handle, char** out))sub_14018ff80)(h_fc, &v65);
     if (!v65 || Actor_DidPathingFail(v65) || !Actor_IsWaitingOnPath(v65)) {
         *h_fc = 0;
     }
 
     float now = AITimer_fTimer;
-    if ((now - a1->searchUpdateStartTime) > a1->searchUpdateDelay) {
-        void** pE0 = (void**)&a1->searchGridMap;
+    if ((now - a1->searchUpdateTimer.startTime) > a1->searchUpdateTimer.targetTime) {
+        void** pE0 = (void**)((uint8_t*)&a1->pathingLOSGridMap);
         BSPathingLOSGridMap* v26 = (BSPathingLOSGridMap*)*pE0;
         if (v26 && v26->percentSeen > kFloat_0p99) {
             sub_141200530(v26);
-            ++a1->searchState;
-            a1->areaUpdateDelay = -1.0f;
+            ++a1->searchCount;
+            a1->searchAreaUpdateTimer.targetTime = -1.0f;
             now = AITimer_fTimer;
         }
         bool v27 = false;
         float* p100 = (float*)&a1->searchCenter;
-        if ((now - a1->areaUpdateStartTime) > a1->areaUpdateDelay) {
+        if ((now - a1->searchAreaUpdateTimer.startTime) > a1->searchAreaUpdateTimer.targetTime) {
             CombatGroup_UpdateSearchLocations((char*)a1);
             PosData savedPos;
             savedPos.x = p100[0];
             savedPos.y = p100[1];
             savedPos.z = p100[2];
-            savedPos.unk10 = (uint64_t)a1->searchSpace;
+            savedPos.unk10 = (uint64_t)a1->searchCenterSpace;
             float old118 = a1->searchRadius;
             CombatGroup_ComputeSearchArea((char*)a1);
             float new118 = a1->searchRadius;
@@ -3400,8 +3398,8 @@ void CombatGroup::UpdateSearch() {
                 v27 = true;
             }
             float f30 = fCombatSearchAreaUpdateTime;
-            a1->areaUpdateStartTime = AITimer_fTimer;
-            a1->areaUpdateDelay = f30;
+            a1->searchAreaUpdateTimer.startTime = AITimer_fTimer;
+            a1->searchAreaUpdateTimer.targetTime = f30;
         }
 
         if (BGSWorldLocation_IsLocationLoaded((long long)p100)) {
@@ -3447,7 +3445,7 @@ void CombatGroup::UpdateSearch() {
         }
 
         if ((*pE0)) {
-            unsigned int count = a1->members.size;
+            unsigned int count = a1->memberArray.size;
             ScrapArray_14081d020 arr1 = {nullptr, nullptr, 0, 0, 0, 0};
             ((char* (*)(char* a))BSTArrayBase_ctor)((char*)&arr1.size);
             arr1.size = 0;
@@ -3469,10 +3467,10 @@ void CombatGroup::UpdateSearch() {
                 float two_pi = kFloat_6p283185;
                 float neg_two_pi = kFloat_Neg6p283185;
                 do {
-                    unsigned int h = *(unsigned int*)((char*)a1->members.data + offset);
+                    unsigned int h = *(unsigned int*)((char*)a1->memberArray.data + offset);
                     TESObjectREFR* ref = nullptr;
                     ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&h, (char**)&ref);
-                    if (ref && (char*)ref->GetSpace() == (char*)a1->searchSpace) {
+                    if (ref && (char*)ref->GetSpace() == (char*)a1->searchCenterSpace) {
                         PathObj tmpObj;
                         ((void* (*)(Self* self, T* out, char* key))Pathing_MakePathingLocation_d71a0)((Self*)Pathing_pInstance, (T*)&tmpObj, (char*)ref);
                         if (tmpObj.unk20 || tmpObj.unk28) {
@@ -3530,8 +3528,8 @@ void CombatGroup::UpdateSearch() {
         }
 
         float f18 = fCombatSearchUpdateTime;
-        a1->searchUpdateStartTime = AITimer_fTimer;
-        a1->searchUpdateDelay = f18;
+        a1->searchUpdateTimer.startTime = AITimer_fTimer;
+        a1->searchUpdateTimer.targetTime = f18;
 
         Actor* v49 = (Actor*)CombatGroup_FindRandomMember((char*)a1, (*(char**)&g_pPlayer));
         if (v49) {
@@ -3543,17 +3541,17 @@ void CombatGroup::UpdateSearch() {
                 unsigned int* pId = ((Actor*)v50)->GetActorHandle(&tmpId);
                 unsigned int idx = 0;
                 Struct_14081d020_cur* found = nullptr;
-                if (a1->targetCount > 0) {
-                    char* base = (char*)a1->refr;
+                if (a1->targetArray.size > 0) {
+                    char* base = (char*)a1->targetArray.data;
                     unsigned int target = *pId;
                     do {
-                        Struct_14081d020_cur* cur = (Struct_14081d020_cur*)&((Struct_ActorTrackedEntryRecord_refr_el*)base)[(uint64_t)idx];
+                        Struct_14081d020_cur* cur = (Struct_14081d020_cur*)&((Struct_CombatGroup_targetArray_el*)base)[(uint64_t)idx];
                         if (cur->unk00 == target) {
                             found = cur;
                             break;
                         }
                         ++idx;
-                    } while (idx < a1->targetCount);
+                    } while (idx < a1->targetArray.size);
                 }
                 int code = (found && found->unk8C != kFloat_NegMax) ? 0x38 : 0x37;
                 ((unsigned long long (*)(unsigned long long param_1, long long* param_2, unsigned long long param_3, int param_4, int param_5, char param_6, long long* param_7))CombatDialogueManager_StartDialogue_17110)((*(unsigned long long*)&pCombatDialogueManager), (long long*)v49, (unsigned long long)v50, 5, code, 0, nullptr);
@@ -3930,13 +3928,13 @@ void CombatGroup::ClearSearch() {
     }
     // restore default state values
     self->searchStartedTimeStamp = kFloat_NegMax;
-    self->searchUpdateTimerTargetTime = 0;
-    self->searchAreaUpdateTimerTargetTime = 0;
+    self->searchUpdateTimer.targetTime = 0.0f;
+    self->searchAreaUpdateTimer.targetTime = 0.0f;
     self->searchCount = 0;
-    self->searchRadius = 0;
-    self->searchCenter = NiPoint3_ZERO;
-    self->searchCenterPointY = g_HighProcessData_ctor_float;
-    self->searchCenterPointZ = g_HighProcessData_ctor_float_2;
+    self->searchRadius = 0.0f;
+    self->searchCenter.x = NiPoint3_ZERO;
+    self->searchCenter.y = g_HighProcessData_ctor_float;
+    self->searchCenter.z = g_HighProcessData_ctor_float_2;
     self->searchCenterSpace = 0;
     // free holder buffers only when they are populated
     if (self->searchLocations.data) {
@@ -4103,13 +4101,13 @@ void CombatGroup::UpdateCombatStrength() {
         return;
 
     *(uint64_t*)&this->memberCombatStrength = 0;
-    unsigned int count1 = this->memberArraySize;
+    unsigned int count1 = this->memberArray.size;
     int validCount1 = 0;
     if (count1) {
         size_t offset1 = 0;
         size_t remaining1 = count1;  // src: GUESS (medium) entries left in first array
         do {
-            Struct_14081f4d0_entry* entry = (Struct_14081f4d0_entry*)(this->memberArray + offset1);
+            Struct_14081f4d0_entry* entry = (Struct_14081f4d0_entry*)((char*)this->memberArray.data + offset1);
             {
                 ActorRefGuard guard;
                 char* out = nullptr;
@@ -4153,7 +4151,7 @@ void CombatGroup::UpdateCombatStrength() {
         }
     }
 
-    *(uint64_t*)&this->unkD0 = 0;
+    *(uint64_t*)&this->targetCombatStrength = 0;
     unsigned int count2 = this->targetArray.size;
     int validCount2 = 0;
     if (count2) {
@@ -4185,7 +4183,7 @@ void CombatGroup::UpdateCombatStrength() {
                         }
                     }
                     if (doCheck && val >= 0.0f) {
-                        this->unkD0 = val + this->unkD0;
+                        this->targetCombatStrength = val + this->targetCombatStrength;
                         ++validCount2;
                     }
                 }
@@ -4195,7 +4193,7 @@ void CombatGroup::UpdateCombatStrength() {
         } while (remaining2);
 
         if (validCount2) {
-            this->targetCombatStrength = this->unkD0 / (float)(unsigned int)validCount2;
+            this->averageTargetCombatStrength = this->targetCombatStrength / (float)(unsigned int)validCount2;
         }
     }
 
@@ -4874,8 +4872,8 @@ void CombatGroup::FinishLoadGame_140821260(Actor* ctx /* src: GUESS (low) */) {
     SKD_FN(140821260);
     CombatGroup* self /* src: GUESS (medium) */ = this;
     unsigned i = 0;  // src: GUESS (high)
-    for (; i < self->memberArraySize; ++i) {
-        unsigned handle = *(unsigned*)((char*)self->memberArray + 0xC * i);  // src: GUESS (medium)
+    for (; i < self->memberArray.size; ++i) {
+        unsigned handle = *(unsigned*)((char*)self->memberArray.data + 0xC * i);  // src: GUESS (medium)
         char* resolved = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &resolved);
         RefHold g;
@@ -4912,13 +4910,13 @@ int CombatGroup::UpdateCounts() {
     CombatGroup* self /* src: GUESS (medium) */ = this;
     *(long long*)&self->initializedMemberCount = 0;
     self->nonFleeingMemberCount = 0;
-    unsigned count = self->memberArraySize;  // src: GUESS (medium) record count
+    unsigned count = self->memberArray.size;  // src: GUESS (medium) record count
     unsigned ret = count;  // src: GUESS (low) return status accumulator
     if (count) {
         unsigned remaining = count;  // src: GUESS (medium) loop counter
         unsigned long long off = 0;
         do {
-            unsigned handle = *(unsigned*)(off + self->memberArray);  // src: GUESS (medium) record handle
+            unsigned handle = *(unsigned*)(off + (char*)self->memberArray.data);  // src: GUESS (medium) record handle
             Struct_140821830_obj* obj = 0;  // src: GUESS (medium) resolved object
             unsigned char result = ((bool (*)(void* handle /* src: GUESS (high) */, void* out /* src: GUESS (high) */))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handle, &obj);  // src: GUESS (medium) lookup status
             ret = (ret & 0xFFFFFF00u) | result;
@@ -4989,15 +4987,15 @@ void CombatGroup::UpdateAttackerCounts() {
 // sub_140821a60: processes queued entries and transfers inventory/handles when a single entry matches
 void CombatGroup::UpdateTargets() {
     SKD_FN(140821a60);
-    ActorTrackedEntryRecord* self_ /* src: GUESS (medium) */ = (ActorTrackedEntryRecord*)this;
-    unsigned count = self_->targetCount;  // src: GUESS (medium) entry count
+    CombatGroup* self_ /* src: GUESS (medium) */ = this;
+    unsigned count = self_->targetArray.size;  // src: GUESS (medium) entry count
     unsigned index = 0;  // src: GUESS (medium) loop index
     if (count != 0) {
         float maxDist = kFloat_1000000;  // src: GUESS (low) search radius
         float negMax = (*(const float*)&kFloat_NegMax);  // src: GUESS (low) sentinel compared against entry+0x8C
         do {
             // each queued entry is 0xA8 bytes; the array base lives at container+8
-            Struct_140821a60_entry* entry = (Struct_140821a60_entry*)&((Struct_140821a60_refr_el*)self_->refr)[index];  // src: GUESS (medium) current queued entry
+            Struct_140821a60_entry* entry = (Struct_140821a60_entry*)&((Struct_140821a60_refr_el*)self_->targetArray.data)[index];  // src: GUESS (medium) current queued entry
             if (CombatGroup_CheckRemoveCombatTarget(self_, entry)) {
                 if (count == 1) {
                     RefGuard18 guard18((unsigned*)entry);  // src: GUESS (low) holds a ref for the entry's handle

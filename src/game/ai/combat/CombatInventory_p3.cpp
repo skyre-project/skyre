@@ -5,7 +5,6 @@
 #include "types/CombatInventoryItem.h"
 #include "types/TESBoundObject.h"
 #include "types/Struct_140823ef0.h"
-#include "types/CombatAgentState.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -14,8 +13,8 @@
 #include "types/TESForm.h"
 #include "types/MagicItem.h"
 namespace {
-// Struct_CombatAgentState_unk178_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_CombatAgentState_unk178_el {
+// Struct_CombatInventory_equippedItemArray_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_CombatInventory_equippedItemArray_el {
     unsigned char unk00[0x10];  // 00
 };
 }
@@ -60,7 +59,7 @@ static_assert(sizeof(Struct_140824260_item) == 0x28, "Struct_140824260_item layo
 extern "C" void* BGSEquipType_GetEquipSlotForForm(void* p);
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);
 extern "C" TESBoundObject* AIProcess_GetEquippedItem(char* self, void* key);
-extern "C" void CombatInventory_UpdateInventory(CombatAgentState* self);
+extern "C" void CombatInventory_UpdateInventory(CombatInventory* self);
 extern "C" void CombatInventory_DetermineEquipment(void* self);
 extern "C" int sub_14082a100(void* a, void* b);
 extern "C" void QuickSortPointerArray_2a320(void* arr, void* cmp, unsigned int lo, unsigned int hi);
@@ -115,17 +114,17 @@ extern "C" bool CombatInventory_AddItem_269a0(void* a, void* b, BGSEquipSlot* c)
 // Reconstruct sub_140824260: periodic update, sort, and entry validation pass
 void CombatInventory::PeriodicUpdate() {
     SKD_FN(140824260);
-    CombatAgentState* self /* src: GUESS (medium) */ = (CombatAgentState*)this;
+    CombatInventory* self /* src: GUESS (medium) */ = this;
     // Dirty flag: reset the pending state before the update pass
     if (self->unk1C4) {
         CombatInventory_UpdateInventory(self);
         self->unk1C4 = 0;
-        *(uint32_t*)&self->attackRangeMax = 0xBF800000u;
+        self->updateTimer.targetTime = -1.0f;
     }
 
     // Timer check: run the update once the interval has elapsed
-    if (AITimer_fTimer - self->attackRangeMin > self->attackRangeMax) {
-        unsigned int* sizePtr = &self->unk18;  // src: GUESS (medium)
+    if (AITimer_fTimer - self->updateTimer.startTime > self->updateTimer.targetTime) {
+        unsigned int* sizePtr = (uint32_t*)&self->inventoryArray[16];  // src: GUESS (medium)
         u64 groupsLeft = 7;  // src: GUESS (medium)
         do {
             unsigned int idx = 0;  // src: GUESS (high)
@@ -135,7 +134,7 @@ void CombatInventory::PeriodicUpdate() {
                 char** data = *(char***)(sizePtr - 4);  // src: GUESS (low)
                 CombatInventoryItem* elem = (CombatInventoryItem*)data[idx];  // src: GUESS (low)
                 elem->itemScore =
-                    elem->CalculateScore(self->unk00);
+                    elem->CalculateScore(self->combatController);
                 ++idx;
             }
             Opaque_140824260_cmp* cmp = (Opaque_140824260_cmp*)&sub_14082a100;  // src: GUESS (medium)
@@ -148,7 +147,7 @@ void CombatInventory::PeriodicUpdate() {
         } while (groupsLeft);
 
         {
-            Struct_140823ef0* owner = (Struct_140823ef0*)self->unk00;  // src: GUESS (medium)
+            Struct_140823ef0* owner = (Struct_140823ef0*)self->combatController;  // src: GUESS (medium)
             Struct_140824260_resolved* resolved;  // src: GUESS (medium)
             unsigned int handle;  // src: GUESS (medium)
             if (owner->unkC8 != 0) {
@@ -177,8 +176,8 @@ void CombatInventory::PeriodicUpdate() {
             }
 
             // Walk the entry list and drop entries whose key no longer matches
-            for (unsigned int j = 0; j < self->unk188; ++j) {  // src: GUESS (medium)
-                Struct_140824260_slot* slot = (Struct_140824260_slot*)&((Struct_CombatAgentState_unk178_el*)self->unk178)[j];  // src: GUESS (medium)
+            for (unsigned int j = 0; j < self->equippedItemArray.size; ++j) {  // src: GUESS (medium)
+                Struct_140824260_slot* slot = (Struct_140824260_slot*)&((Struct_CombatInventory_equippedItemArray_el*)self->equippedItemArray.data)[j];  // src: GUESS (medium)
                 if (BGSEquipType_GetEquipSlotForForm(slot->unk00->unk10)) {
                     Struct_140824260_item* item = (Struct_140824260_item*)slot->unk00;  // src: GUESS (medium)
                     Opaque_140824260_expected* keyObj = (Opaque_140824260_expected*)item->unk10;  // src: GUESS (low)
@@ -188,17 +187,17 @@ void CombatInventory::PeriodicUpdate() {
                     }
                     if (AIProcess_GetEquippedItem(resolved->unkF8, item->unk20) != expected) {
                         char* dead = (char*)slot->unk00;  // src: GUESS (medium)
-                        ((CombatInventoryItem*)dead)->Unequip(self->unk00);  // class: GUESS (confidence: medium) (read, not recorded)
+                        ((CombatInventoryItem*)dead)->Unequip(self->combatController);  // class: GUESS (confidence: medium) (read, not recorded)
                         // Erase the stale entry; j-- rechecks the slot that shifts into place
-                        BSTArray_NiPointer_EraseRange(&self->unk178, j--, 1);
+                        BSTArray_NiPointer_EraseRange(&self->equippedItemArray.data, j--, 1);
                     }
                 }
             }
         }
 
         CombatInventory_DetermineEquipment(self);
-        self->attackRangeMin = AITimer_fTimer;
-        *(uint32_t*)&self->attackRangeMax = 0x3F800000u;
+        self->updateTimer.startTime = AITimer_fTimer;
+        self->updateTimer.targetTime = 1.0f;
     }
 }
 
@@ -206,7 +205,7 @@ void CombatInventory::PeriodicUpdate() {
 // sub_140827e20: TLS-guarded static init of a global, then gated call chain returning char.
 char CombatInventory::CombatUtil_CanTargetWithClearLOS(MagicItem* other /* src: GUESS (low) */) {
     SKD_FN(140827e20);
-    CombatAgentState* self /* src: GUESS (low) */ = (CombatAgentState*)this;
+    CombatInventory* self /* src: GUESS (low) */ = this;
     try {
         // Per-thread guard check; the first-time init runs the setup chain once.
         if (Papyrus_ObjectReference_Say_guard > *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2A08)) {

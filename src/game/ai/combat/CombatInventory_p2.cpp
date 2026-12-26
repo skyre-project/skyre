@@ -3,7 +3,6 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with CombatInventory.cpp.
 #include "types/CombatInventory.h"
 #include "types/NiRefObject.h"
-#include "types/CombatCandidateContext.h"
 #include "types/Actor.h"
 #include "types/CombatInventoryItem.h"
 #include <intrin.h>
@@ -18,7 +17,6 @@
 #include "types/CombatController.h"
 #include "types/_nested.h"
 #include "types/TESObjectWEAP.h"
-#include "types/CombatAgentState.h"
 #include "types/MemoryManager.h"
 #include "types/MagicItem.h"
 #include "types/TESAmmo.h"
@@ -68,7 +66,7 @@ struct RelGuard {
     }
 };
 }
-struct CombatCandidateContext;
+struct CombatInventory;
 struct CombatInventoryItem;
 namespace {
 // Struct_1408248d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -83,8 +81,8 @@ struct Struct_1408248d0_self {
 };
 static_assert(sizeof(Struct_1408248d0_self) == 0x1B8, "Struct_1408248d0_self layout");
 }
-extern "C" bool CombatInventory_CheckMinimumRange(CombatCandidateContext*, CombatInventoryItem*);  // 140829cc0
-extern "C" bool CombatInventory_IsItemEquipped(CombatCandidateContext*, CombatInventoryItem*);  // 140824770
+extern "C" bool CombatInventory_CheckMinimumRange(CombatInventory*, CombatInventoryItem*);  // 140829cc0
+extern "C" bool CombatInventory_IsItemEquipped(CombatInventory*, CombatInventoryItem*);  // 140824770
 extern "C" char DAT_1420a3388[];
 extern "C" char DAT_1420a3370[];
 extern "C" char DAT_1420a33a0[];
@@ -241,8 +239,8 @@ extern "C" void* CombatInventory_CreateMagicInventoryItem(char* a1, int kind, ch
 extern "C" bool CombatInventory_AddItem_269a0(char* a1, void* item, void* slot);
 extern "C" void CombatMagicItemSkillChecker_ctor(void* functor, char* actor, char* spell);
 extern "C" bool CombatMagicItemSkillChecker_CheckValid(void* functor);
-extern "C" bool CombatInventory_AddArmor(CombatAgentState* a1, char* form);
-extern "C" bool CombatInventory_AddMeleeWeapon(CombatAgentState* a1, char* form);
+extern "C" bool CombatInventory_AddArmor(CombatInventory* a1, char* form);
+extern "C" bool CombatInventory_AddMeleeWeapon(CombatInventory* a1, char* form);
 extern "C" float CombatInventoryItemTorch_CalculateScore_2e420(char* controller, char* form);
 namespace {
 // Struct_140826ba0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -319,7 +317,6 @@ __forceinline bool Pairs(Struct_140826ba0_Pairs_weapon* weapon, char* ammoArg) {
            (unsigned)(((ammo->data_110.flags >> 2) & 1) ^ 1) == (unsigned)(anim == 9);
 }
 }
-struct CombatAgentState;
 struct TESAmmo;
 namespace {
 // Struct_140827420_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -425,7 +422,7 @@ struct HandlePair {
 // sub_140824480: scans the entry array of object *a1 for a match against (a2 bit, a3) and returns bool.
 bool CombatInventory::CanEquip(int bitIndex /* src: GUESS (medium) */, CombatInventoryItem* filter /* src: GUESS (medium) */) {
     SKD_FN(140824480);
-    CombatCandidateContext* holder /* src: GUESS (medium) */ = (CombatCandidateContext*)this;
+    CombatInventory* holder /* src: GUESS (medium) */ = this;
     Struct_140824480_obj* obj = (Struct_140824480_obj*)(*(void**)holder);
     unsigned index = 0;  // src: GUESS (medium) loop index over entries
     unsigned handleBits;  // src: GUESS (low) handle bits for BSPointerHandle::get
@@ -449,9 +446,9 @@ bool CombatInventory::CanEquip(int bitIndex /* src: GUESS (medium) */, CombatInv
     bool found = sub_1406cbd70(list);  // src: GUESS (medium) result of container check
     if (found) {
         unsigned bitMask = filter ? filter->itemSlot.unk08 : (1u << bitIndex);  // src: GUESS (medium) flag mask to test
-        if (holder->equippedItems.size) {
+        if (holder->equippedItemArray.size) {
             do {
-                char* entries = (char*)holder->equippedItems.data;  // src: GUESS (medium) entry array base
+                char* entries = (char*)holder->equippedItemArray.data;  // src: GUESS (medium) entry array base
                 CombatInventoryItem* entry = (CombatInventoryItem*)((Struct_140824480_entries_el*)entries)[index].unk00;  // src: GUESS (medium) current entry
                 if (entry == (void*)filter)
                     break;
@@ -466,7 +463,7 @@ bool CombatInventory::CanEquip(int bitIndex /* src: GUESS (medium) */, CombatInv
                     }
                 }
                 ++index;
-            } while (index < (unsigned int)(int)holder->equippedItems.size);
+            } while (index < (unsigned int)(int)holder->equippedItemArray.size);
         }
     }
     return found;  // src: GUESS (low)
@@ -476,7 +473,7 @@ bool CombatInventory::CanEquip(int bitIndex /* src: GUESS (medium) */, CombatInv
 // sub_1408248d0: gated float weight computation via vfunc 0x40/0x28 of a2; returns -1.0f on early-out.
 float CombatInventory::CalculateCurrentEquipmentScore(CombatInventoryItem* target /* src: GUESS (medium) */) {
     SKD_FN(1408248d0);
-    CombatCandidateContext* self /* src: GUESS (medium) */ = (CombatCandidateContext*)this;  // src: GUESS (confidence: medium) (read off the code: target -> CombatInventoryItem)
+    CombatInventory* self /* src: GUESS (medium) */ = this;  // src: GUESS (confidence: medium) (read off the code: target -> CombatInventoryItem)
     float weight = -1.0f;  // src: GUESS (medium)
     float bonus = 0.0f;  // src: GUESS (medium)
     bool gated;  // src: GUESS (medium)
@@ -484,16 +481,16 @@ float CombatInventory::CalculateCurrentEquipmentScore(CombatInventoryItem* targe
     if (target->itemScore > 0.0f && CombatInventory_CheckMinimumRange(self, target)) {
         weight = target->itemScore;
         // gate passes when self has no handle-group flag, or the target is in the combat group (CombatGroup::ContainsHandle)
-        gated = (int)self->equippedItems.size == 0 || CombatInventory_IsItemEquipped(self, target);
+        gated = (int)self->equippedItemArray.size == 0 || CombatInventory_IsItemEquipped(self, target);
         float baseValue = target->GetEquipRange();  // src: GUESS (low)
-        float total = baseValue + self->attackerTargetExtents;  // src: GUESS (low)
+        float total = baseValue + self->actorExtents;  // src: GUESS (low)
         float offset = gated ? *(float*)fCombatInventoryMaxRangeEquippedBonus : 0.0f;  // src: GUESS (low)
         float limit = self->effectiveDistanceMin;  // src: GUESS (low)
         if (limit <= offset + total) {
             float rangeVal = target->GetMinRange();  // src: GUESS (low)
             if (rangeVal > 0.0f) {
                 float adj = gated ? 0.0f : *(float*)fCombatInventoryMinRangeUnequippedBonus;  // src: GUESS (low)
-                if ((adj + self->attackerTargetExtents) + rangeVal > self->effectiveDistanceMax)
+                if ((adj + self->actorExtents) + rangeVal > self->effectiveDistanceMax)
                     weight = weight * *(float*)fCombatInventoryMinRangeScoreMult;
             }
         } else {
@@ -723,68 +720,68 @@ bool CombatInventory::AddItem_140826ba0(char* form /* src: GUESS (high) */) {
         if (cast != 0 && cast != 5)
             return added;
         BGSEquipSlot* slot = (BGSEquipSlot*)BGSEquipType_GetEquipSlotForForm(form);
-        if (!CombatInventory_CheckSlot((char*)((CombatAgentState*)this), slot))
+        if (!CombatInventory_CheckSlot((char*)this, slot))
             return added;
-        ActorRef who((char*)((CombatAgentState*)this)->unk00);
+        ActorRef who((char*)this->combatController);
         void* functor[9];
         CombatMagicItemSkillChecker_ctor(functor, who.actor, form);
         if (CombatMagicItemSkillChecker_CheckValid(functor))
-            added = CombatInventory_AddItem_269a0((char*)((CombatAgentState*)this), CombatInventory_CreateMagicInventoryItem((char*)((CombatAgentState*)this), 4, form, (MagicItem*)form), slot);
+            added = CombatInventory_AddItem_269a0((char*)this, CombatInventory_CreateMagicInventoryItem((char*)this, 4, form, (MagicItem*)form), slot);
         functor[0] = vtbl_1417e32a0;
         return added;
     }
     case 0x17: {
         BGSEquipSlot* slot = (BGSEquipSlot*)BGSEquipType_GetEquipSlotForForm(form);
-        if (!CombatInventory_CheckSlot((char*)((CombatAgentState*)this), slot))
+        if (!CombatInventory_CheckSlot((char*)this, slot))
             return added;
-        return CombatInventory_AddItem_269a0((char*)((CombatAgentState*)this), CombatInventory_CreateMagicInventoryItem((char*)((CombatAgentState*)this), 8, form, (MagicItem*)form), slot);
+        return CombatInventory_AddItem_269a0((char*)this, CombatInventory_CreateMagicInventoryItem((char*)this, 8, form, (MagicItem*)form), slot);
     }
     case 0x1a:
-        return CombatInventory_AddArmor(((CombatAgentState*)this), form);
+        return CombatInventory_AddArmor(this, form);
     case 0x1f: {
         BGSEquipSlot* slot = (BGSEquipSlot*)BGSEquipType_GetEquipSlotForForm(form);
-        if (!CombatInventory_CheckSlot((char*)((CombatAgentState*)this), slot))
+        if (!CombatInventory_CheckSlot((char*)this, slot))
             return added;
-        ActorRef who((char*)((CombatAgentState*)this)->unk00);
-        float rating = CombatInventoryItemTorch_CalculateScore_2e420((char*)((CombatAgentState*)this)->unk00, form);
+        ActorRef who((char*)this->combatController);
+        float rating = CombatInventoryItemTorch_CalculateScore_2e420((char*)this->combatController, form);
         float actorRating = CombatUtilities_CalculateItemMaxRange(who.actor, form, nullptr);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         CombatInventoryItemTorch* mem = (CombatInventoryItemTorch*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
         CombatInventoryItemTorch* item = mem ? mem->Construct((TESObjectLIGH*)form, rating, actorRating) : 0;
-        return CombatInventory_AddItem_269a0((char*)((CombatAgentState*)this), item, slot);
+        return CombatInventory_AddItem_269a0((char*)this, item, slot);
     }
     case 0x29:
         switch ((signed char)((TESObjectWEAP*)form)->weaponData.animationType) {
         case 7:
         case 9:
-            Append((char*)&((CombatAgentState*)this)->unkB0, form);
-            for (unsigned i = 0; i < ((CombatAgentState*)this)->unkD8; ++i) {
-                TESAmmo* ammo = (TESAmmo*)(((char**)((CombatAgentState*)this)->unkC8)[i]);
+            Append((char*)&this->primaryItemArray, form);
+            for (unsigned i = 0; i < this->secondaryItemArray.size; ++i) {
+                TESAmmo* ammo = (TESAmmo*)(((char**)this->secondaryItemArray.data)[i]);
                 if (((TESObjectWEAP*)form)->formType == 0x29 && Pairs((Struct_140826ba0_Pairs_weapon*)form, (char*)ammo))
-                    CombatInventory_AddRangedWeapon((char*)((CombatAgentState*)this), form, ammo);
+                    CombatInventory_AddRangedWeapon((char*)this, form, ammo);
             }
             return true;
         case 8: {
-            ActorRef who((char*)((CombatAgentState*)this)->unk00);
+            ActorRef who((char*)this->combatController);
             if (sub_14068ac70(who.actor, form, true) && ((TESObjectWEAP*)form)->formEnchanting) {
                 void* slot = BGSEquipType_GetEquipSlotForForm(form);
                 if (((((Struct_140826ba0_unk1F8*)(((Struct_140826ba0_actor*)who.actor)->unk1F8))->unk108 >> 0x1e) & 1) && slot == BGSEquipSlot_GetRightHandSlot())
                     slot = BGSEquipSlot_GetEitherHandSlot();
-                if (CombatInventory_CheckSlot((char*)((CombatAgentState*)this), slot))
-                    added = CombatInventory_AddItem_269a0((char*)((CombatAgentState*)this), CombatInventory_CreateMagicInventoryItem((char*)((CombatAgentState*)this), 6, form, (MagicItem*)((*(void**)&((TESObjectWEAP*)form)->formEnchanting))), slot);
+                if (CombatInventory_CheckSlot((char*)this, slot))
+                    added = CombatInventory_AddItem_269a0((char*)this, CombatInventory_CreateMagicInventoryItem((char*)this, 6, form, (MagicItem*)((*(void**)&((TESObjectWEAP*)form)->formEnchanting))), slot);
             }
             return added;
         }
         default:
-            return CombatInventory_AddMeleeWeapon(((CombatAgentState*)this), form);
+            return CombatInventory_AddMeleeWeapon(this, form);
         }
     case 0x2a:
-        Append((char*)&((CombatAgentState*)this)->unkC8, form);
-        for (unsigned i = 0; i < ((CombatAgentState*)this)->unkC0; ++i) {
-            TESForm* weapon = (TESForm*)(((char**)((CombatAgentState*)this)->unkB0)[i]);
+        Append((char*)&this->secondaryItemArray, form);
+        for (unsigned i = 0; i < this->primaryItemArray.size; ++i) {
+            TESForm* weapon = (TESForm*)(((char**)this->primaryItemArray.data)[i]);
             if (weapon->formType == 0x29 && Pairs((Struct_140826ba0_Pairs_weapon*)weapon, form))
-                CombatInventory_AddRangedWeapon((char*)((CombatAgentState*)this), (char*)weapon, (TESAmmo*)form);
+                CombatInventory_AddRangedWeapon((char*)this, (char*)weapon, (TESAmmo*)form);
         }
         return true;
     case 0x2e: {
@@ -797,18 +794,18 @@ bool CombatInventory::AddItem_140826ba0(char* form /* src: GUESS (high) */) {
             }
         }
         BGSEquipSlot* slot = (BGSEquipSlot*)(g_CombatInventory_AddItem_26ba0_flag ? g_CombatInventory_AddItem_26ba0_ptr : 0);
-        if (!CombatInventory_CheckSlot((char*)((CombatAgentState*)this), slot))
+        if (!CombatInventory_CheckSlot((char*)this, slot))
             return added;
-        return CombatInventory_AddItem_269a0((char*)((CombatAgentState*)this), CombatInventory_CreateMagicInventoryItem((char*)((CombatAgentState*)this), 7, form, (MagicItem*)form), slot);
+        return CombatInventory_AddItem_269a0((char*)this, CombatInventory_CreateMagicInventoryItem((char*)this, 7, form, (MagicItem*)form), slot);
     }
     case 0x77: {
         MagicItem* spell = (MagicItem*)((Struct_140826ba0_form_el*)((Struct_140826ba0_form_h*)form)->unk68)[TESShout_GetHighestVariation(form)].unk00;
         if (!spell)
             return added;
         void* slot = BGSEquipType_GetEquipSlotForForm(form);
-        if (!CombatInventory_CheckSlot((char*)((CombatAgentState*)this), slot))
+        if (!CombatInventory_CheckSlot((char*)this, slot))
             return added;
-        return CombatInventory_AddItem_269a0((char*)((CombatAgentState*)this), CombatInventory_CreateMagicInventoryItem((char*)((CombatAgentState*)this), 5, form, spell), slot);
+        return CombatInventory_AddItem_269a0((char*)this, CombatInventory_CreateMagicInventoryItem((char*)this, 5, form, spell), slot);
     }
     default:
         return added;
@@ -819,21 +816,21 @@ bool CombatInventory::AddItem_140826ba0(char* form /* src: GUESS (high) */) {
 // sub_140827420: insert a2 into the a1+0xB0 array via sub_140ce0a20, then call sub_1408277f0 on each matching entry of a1+0xC8; returns 1.
 char CombatInventory::AddFormAndLinkMatches(TESObjectWEAP* form /* src: GUESS (medium) */) {
     SKD_FN(140827420);
-    CombatAgentState* self /* src: GUESS (medium) */ = (CombatAgentState*)this;
+    CombatInventory* self /* src: GUESS (medium) */ = this;
     void* allocArgs[4];  // src: GUESS (low) allocator arguments block
     allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    allocArgs[1] = &self->unkB0;
-    unsigned index = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&self->unkC0, allocArgs, self->unkB8, 8);  // src: GUESS (medium) index of new slot
+    allocArgs[1] = &self->primaryItemArray;
+    unsigned index = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&self->primaryItemArray.size, allocArgs, self->primaryItemArray.capacity, 8);  // src: GUESS (medium) index of new slot
     if (index != 0xFFFFFFFFu)
-        ((void**)(self->unkB0))[index] = form;
-    for (unsigned i = 0; i < self->unkD8; i++) {  // src: GUESS (low) loop counter
-        TESAmmo* entry = (TESAmmo*)*(char**)((char*)self->unkC8 + 8 * i);  // src: GUESS (medium) list element
+        ((void**)(self->primaryItemArray.data))[index] = form;
+    for (unsigned i = 0; i < self->secondaryItemArray.size; i++) {  // src: GUESS (low) loop counter
+        TESAmmo* entry = (TESAmmo*)*(char**)((char*)self->secondaryItemArray.data + 8 * i);  // src: GUESS (medium) list element
         if (((char*)form)[0x1A] == 0x29) {
             unsigned char formType = ((char*)form)[0x19D];  // src: GUESS (low) type byte
             // formType is 7 or 9; entry must be kind 0x2A, and bit 4 of entry flags must match formType == 9
             if ((((int)formType - 7) & 0xFD) == 0 && (char)entry->formType == 0x2A &&
                 ((((unsigned)(unsigned char)(char)entry->data_110.flags) & 4) == 0) == (formType == 9))
-                ((bool (*)(CombatAgentState* a, void* b, TESAmmo* c))CombatInventory_AddRangedWeapon)(self, form, entry);
+                ((bool (*)(CombatInventory* a, void* b, TESAmmo* c))CombatInventory_AddRangedWeapon)(self, form, entry);
         }
     }
     return 1;
@@ -843,21 +840,21 @@ char CombatInventory::AddFormAndLinkMatches(TESObjectWEAP* form /* src: GUESS (m
 // sub_140827510: registers a2 in the a1+0xC8 array, then dispatches matching entries of a1+0xB0 to sub_1408277f0; returns 1.
 char CombatInventory::RegisterEntryAndDispatchMatches(TESAmmo* newEntry /* src: GUESS (medium) */) {
     SKD_FN(140827510);
-    CombatAgentState* self /* src: GUESS (medium) */ = (CombatAgentState*)this;
-    AllocFunctor f((void*)&self->unkC8);  // src: GUESS (medium)
-    unsigned slot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&self->unkD8, &f,  // src: GUESS (medium)
-                                                                                                                                   self->unkD0, 8);
+    CombatInventory* self /* src: GUESS (medium) */ = this;
+    AllocFunctor f((void*)&self->secondaryItemArray);  // src: GUESS (medium)
+    unsigned slot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&self->secondaryItemArray.size, &f,  // src: GUESS (medium)
+                                                                                                                                   self->secondaryItemArray.capacity, 8);
     if (slot != 0xFFFFFFFFu)
-        ((char**)self->unkC8)[(unsigned long long)slot] = (char*)newEntry;
-    for (unsigned i = 0; i < self->unkC0; i++) {  // src: GUESS (medium)
-        TESObjectWEAP* entry = (TESObjectWEAP*)((char**)self->unkB0)[(unsigned long long)i];  // src: GUESS (medium)
+        ((char**)self->secondaryItemArray.data)[(unsigned long long)slot] = (char*)newEntry;
+    for (unsigned i = 0; i < self->primaryItemArray.size; i++) {  // src: GUESS (medium)
+        TESObjectWEAP* entry = (TESObjectWEAP*)((char**)self->primaryItemArray.data)[(unsigned long long)i];  // src: GUESS (medium)
         if (entry->formType == 0x29) {
             unsigned char kind = entry->weaponData.animationType;  // src: GUESS (low)
             // kind 7..8 and 9 pair with the 0x118 flag bit 2 check on newEntry
             if ((unsigned char)((kind - 7) & 0xFD) == 0 &&
                 newEntry->formType == 0x2A &&
                 (((newEntry->data_110.flags) & 4) == 0) == (kind == 9))
-                ((bool (*)(CombatAgentState* a1, void* v7, TESAmmo* a2))CombatInventory_AddRangedWeapon)(self, entry, newEntry);
+                ((bool (*)(CombatInventory* a1, void* v7, TESAmmo* a2))CombatInventory_AddRangedWeapon)(self, entry, newEntry);
         }
     }
     return 1;
@@ -867,10 +864,10 @@ char CombatInventory::RegisterEntryAndDispatchMatches(TESAmmo* newEntry /* src: 
 // Updates field +0x190 based on owner flags, actor value 0x36, and first item's vfunc +0x48.
 void CombatInventory::UpdateTargetStateFromOwnerHandle() {
     SKD_FN(140829b20);
-    CombatAgentState* self /* src: GUESS (medium) */ = (CombatAgentState*)this;
-    CombatAgentState* s = self;  // src: GUESS (medium) (alias of self for byte offsets)
-    s->unk190 = 0;
-    Struct_140823ef0* owner = (Struct_140823ef0*)s->unk00;  // src: GUESS (medium) (first field of self is owner ref)
+    CombatInventory* self /* src: GUESS (medium) */ = this;
+    CombatInventory* s = self;  // src: GUESS (medium) (alias of self for byte offsets)
+    s->itemRestrictions = 0;
+    Struct_140823ef0* owner = (Struct_140823ef0*)s->combatController;  // src: GUESS (medium) (first field of self is owner ref)
     Struct_140829b20_ownerRef* ownerRef;  // src: GUESS (low) (owner or handle-resolved object)
     unsigned ownerHandle;  // src: GUESS (low) (handle taken from owner +0x28)
     if (owner->unkC8 != 0) {
@@ -894,7 +891,7 @@ void CombatInventory::UpdateTargetStateFromOwnerHandle() {
     guard.p2 = (char*)ownerRef;
 
     if ((ownerRef->unkC8 & 0x1E00000u) == 0xE00000u) {
-        s->unk190 = 0xFFFFFFFFu;
+        s->itemRestrictions = 0xFFFFFFFFu;
     } else {
         ActorValueOwner* actorValueOwner = (ActorValueOwner*)&ownerRef->unkB8;  // src: GUESS (low) (object holding actor values) [retyped actorValueOwner -> ActorValueOwner: GUESS (confidence: medium), read off the code]
         float actorValue = actorValueOwner->GetActorValue(0x36u);  // src: GUESS (low) (actor value 0x36)
@@ -903,8 +900,8 @@ void CombatInventory::UpdateTargetStateFromOwnerHandle() {
             SmartPtr tmp1{nullptr};
             SmartPtr tmp2{nullptr};
             unsigned flags = 0;  // src: GUESS (low) (branch marker)
-            if (s->unk18 > 0) {
-                firstItem = *(RefObj**)s->unk08;
+            if ((*(uint32_t*)&s->inventoryArray[16]) > 0) {
+                firstItem = *(RefObj**)(*(void**)&s->inventoryArray);
                 if (firstItem)
                     _InterlockedIncrement(&firstItem->refCount);
                 tmp2.p = firstItem;
@@ -926,7 +923,7 @@ void CombatInventory::UpdateTargetStateFromOwnerHandle() {
                 tmp2.p = nullptr;
             }
             if (firstItem && ((unsigned int (*)(void*))(*(const CombatInventoryItem_vtbl**)firstItem)->GetType)(firstItem) == 1) {  // class: GUESS (confidence: medium) (read, not recorded)
-                s->unk190 = 0x1F4u;
+                s->itemRestrictions = 0x1F4u;
             }
         }
     }

@@ -64,7 +64,6 @@
 #include "types/ActorValueOwner.h"
 #include "types/BGSSaveLoadGame.h"
 #include "types/PlayerCharacter.h"
-#include "types/SaveLoadManagerState.h"
 #include "types/MagicItem.h"
 #include "types/MagicCaster.h"
 #include "types/_nested.h"
@@ -1992,14 +1991,14 @@ void Actor::CarryWeightModifiedCallback(void* unused__p, float rangeMin /* src: 
 
 // sub_1406c6860  name: Actor::GetActiveProcessor  // src: GUESS (confidence: low) (calls a helper on actor, then picks a global by flag bit at +0x340 or delegates to another actor hel)
 // sub_1406c6860: calls sub_140692580(a1), then tail-calls sub_1406ae230(a1) unless DAT_143223e18->[+0x340] bit 1 is set, in which case returns DAT_143223e18.
-SaveLoadManagerState* Actor::GetActiveProcessor() {
+BGSSaveLoadGame* Actor::GetActiveProcessor() {
     SKD_FN(1406c6860);
     this->ResetAIProcessFlags();
     BGSSaveLoadGame* cachedGlobal = pSaveLoadGame;  // src: GUESS (medium) (holds the value of DAT_143223e18)
     // Bit 1 of the global's +0x340 flags selects the global itself; otherwise tail-call Actor::ForceUpdateCachedMovementType.
     if (!((pSaveLoadGame->globalFlags >> 1) & 1))
-        return (SaveLoadManagerState*)(((void* (*)(void*))Actor_ForceUpdateCachedMovementType)(this));
-    return (SaveLoadManagerState*)cachedGlobal;  // src: GUESS (low)
+        return (BGSSaveLoadGame*)(((void* (*)(void*))Actor_ForceUpdateCachedMovementType)(this));
+    return (BGSSaveLoadGame*)cachedGlobal;  // src: GUESS (low)
 }
 
 // sub_1406c6c40  name: Actor::UpdateConcentrationCast  // src: GUESS (confidence: low) (timer-expiry check, then fetches caster from slot 2, tests spell type 2, calls InterruptCast)

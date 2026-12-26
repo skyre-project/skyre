@@ -269,10 +269,10 @@ void* BGSSaveLoadChangesMap::Construct_140613000() {
     SKD_FN(140613000);
     BGSSaveLoadChangesMap* obj /* src: GUESS (medium) */ = this;
     BGSSaveLoadChangesMap* self = obj;  // src: GUESS (medium)
-    (*(unsigned long long*)&self->unk0C) = 0;
-    self->unk14 = 0;
-    self->terminator = BSTScatterTableKernel_QTerminatorAddr_deadbeef_9;
-    self->table = 0;
+    (*(unsigned long long*)&self->changes.capacity) = 0;
+    self->changes.good = 0;
+    self->changes.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_9;
+    self->changes.entries = 0;
     MemberInit init((unsigned int*)&self->rwLock);  // src: GUESS (medium)
     return self;
 }

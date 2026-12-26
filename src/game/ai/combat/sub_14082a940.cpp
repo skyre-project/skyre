@@ -1,11 +1,11 @@
 // name: CombatController::ScoreAndSortCandidates  // src: GUESS (confidence: medium) (scores candidates via virtuals, binary-inserts sorted SortEntry records into scrap array)
 // sub_14082a940: scores and binary-insert-sorts candidate entries into a scrap array
-#include "types/CombatCandidateContext.h"
+#include "types/CombatInventory.h"
 #include "types/CombatInventoryItem.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-struct CombatCandidateContext;
+struct CombatInventory;
 struct CombatInventoryItem;
 
 namespace {
@@ -16,8 +16,8 @@ struct Struct_14082a940_ctxPtr {
 static_assert(sizeof(Struct_14082a940_ctxPtr) == 0x8, "Struct_14082a940_ctxPtr layout");
 }
 
-extern "C" bool CombatInventory_IsItemEquipped(CombatCandidateContext* a1, CombatInventoryItem* a2);  // 140824770
-extern "C" bool CombatInventory_CheckMinimumRange(CombatCandidateContext* a1, CombatInventoryItem* a2);  // 140829cc0
+extern "C" bool CombatInventory_IsItemEquipped(CombatInventory* a1, CombatInventoryItem* a2);  // 140824770
+extern "C" bool CombatInventory_CheckMinimumRange(CombatInventory* a1, CombatInventoryItem* a2);  // 140829cc0
 extern "C" int CompareFloatsAscending(const void* a1, const void* a2);  // 14082a1a0
 extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
@@ -98,20 +98,20 @@ extern "C" void sub_14082a940(SourceArray* source /* src: GUESS (medium) */,
     do {
         void** items = source->data;  // src: GUESS (high)
         CombatInventoryItem* item = (CombatInventoryItem*)(items[i]);  // src: GUESS (medium)
-        CombatCandidateContext* ctx = (CombatCandidateContext*)ctxPtr->unk00;  // src: GUESS (medium)
+        CombatInventory* ctx = (CombatInventory*)ctxPtr->unk00;  // src: GUESS (medium)
 
         if (item->itemScore <= 0.0f || !CombatInventory_CheckMinimumRange(ctx, (CombatInventoryItem*)items[i]))
             continue;
 
         float score = item->itemScore;  // src: GUESS (medium)
         bool flag;  // src: GUESS (low)
-        if (ctx->equippedItems.size == 0 || CombatInventory_IsItemEquipped(ctx, item))
+        if (ctx->equippedItemArray.size == 0 || CombatInventory_IsItemEquipped(ctx, item))
             flag = true;
         else
             flag = false;
 
         float itemValue = item->GetEquipRange();  // src: GUESS (low)
-        float sum = itemValue + ctx->attackerTargetExtents;  // src: GUESS (low)
+        float sum = itemValue + ctx->actorExtents;  // src: GUESS (low)
         float extra = flag ? fCombatInventoryMaxRangeEquippedBonus : 0.0f;  // src: GUESS (low)
         float limit = ctx->effectiveDistanceMin;  // src: GUESS (low)
 
@@ -120,7 +120,7 @@ extern "C" void sub_14082a940(SourceArray* source /* src: GUESS (medium) */,
         } else {
             float altValue = item->GetMinRange();  // src: GUESS (low)
             if (altValue > 0.0f) {
-                float bias = (flag ? 0.0f : fCombatInventoryMinRangeUnequippedBonus) + ctx->attackerTargetExtents;  // src: GUESS (low)
+                float bias = (flag ? 0.0f : fCombatInventoryMinRangeUnequippedBonus) + ctx->actorExtents;  // src: GUESS (low)
                 if (altValue + bias > ctx->effectiveDistanceMax)
                     score *= fCombatInventoryMinRangeScoreMult;
             }

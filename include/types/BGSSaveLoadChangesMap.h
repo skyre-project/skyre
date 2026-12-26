@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct BGSSaveLoadChangesMap {
     SKD_METHOD void* Construct_140613000();             // sub_140613000
@@ -19,12 +20,7 @@ struct BGSSaveLoadChangesMap {
     SKD_METHOD unsigned char RemoveChangeFlags(unsigned key /* src: GUESS (high) */, int mask /* src: GUESS (medium) */); // sub_140613900
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];                // 0C
-    uint32_t unk14;                          // 14
-    void* terminator;                        // 18  // src: FO4_PDB (confidence: high) BGSSaveLoadChangesMap::pTerminator (set to the scatter table terminator in the constructor in both games)
-    unsigned char _pad_20[0x8];
-    uint64_t table;                          // 28  // src: FO4_PDB (confidence: high) BGSSaveLoadChangesMap::pTable (table pointer cleared in the constructor just before the lock is built)
+    clib::BSTScatterTable changes;           // 00  BSTScatterTable  // src: FO4_PDB (confidence: high) (the hash table BGSSaveLoadChangesMap derives from; sentinel and entries are pTerminator and pTable there)
     uint32_t rwLock;                         // 30  // src: FO4_PDB (confidence: high) BGSSaveLoadChangesMap::RWLock (built by the read-write lock constructor last in both constructors)
 };
 static_assert(offsetof(BGSSaveLoadChangesMap, rwLock) == 0x30, "BGSSaveLoadChangesMap layout");

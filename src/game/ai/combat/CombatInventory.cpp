@@ -8,7 +8,6 @@
 #include "types/InventoryChanges.h"
 #include "types/Struct_1408272b0.h"
 #include "types/Struct_140823ef0.h"
-#include "types/CombatAgentState.h"
 #include "types/MemoryManager.h"
 #include "types/BGSEquipSlot.h"
 #include "types/CombatInventoryItemOneHandedBlock.h"
@@ -18,7 +17,6 @@
 #include <new>
 #include "skd_ints.h"
 #include "types/CombatInventoryItem.h"
-#include "types/CombatCandidateContext.h"
 #include "global_names.h"  // global names
 #include "types/TESAmmo.h"
 #include "types/Struct_140824a00.h"
@@ -361,7 +359,7 @@ extern "C" char* BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 extern "C" bool TESRace_QCanUseMeleeWeapons(void* a1);  // 1403e8300
 extern "C" long long Actor_VisitSpells(char* a1, char* a2);  // 1406d7560
 extern "C" bool CombatInventory_AddItem_269a0(char* self, volatile int* a2, BGSEquipSlot* a3);  // 1408269a0
-extern "C" bool CombatInventory_AddItem_26ba0(CombatAgentState* self, void* a2);  // 140826ba0
+extern "C" bool CombatInventory_AddItem_26ba0(CombatInventory* self, void* a2);  // 140826ba0
 extern "C" __int64 CombatInventory_StoreItemData(char* a1, Struct_1408272b0* a2);  // 140827300
 extern "C" void CombatInventory_DetermineEquipment(char* self);  // 1408283a0
 extern "C" CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock_ctor(void* self, void* a2, float a3, float a4);  // 14082e0e0
@@ -498,8 +496,8 @@ struct Struct_140824770_unk178_el {
 };
 static_assert(sizeof(Struct_140824770_unk178_el) == 0x10, "Struct_140824770_unk178_el layout");
 }
-extern "C" bool CombatInventory_CheckMinimumRange(CombatCandidateContext*, CombatInventoryItem*);  // 140829cc0
-extern "C" bool CombatInventory_IsItemEquipped(CombatCandidateContext* group /* src: GUESS (low) */, CombatInventoryItem* handle /* src: GUESS (low) */);  // 140824770
+extern "C" bool CombatInventory_CheckMinimumRange(CombatInventory*, CombatInventoryItem*);  // 140829cc0
+extern "C" bool CombatInventory_IsItemEquipped(CombatInventory* group /* src: GUESS (low) */, CombatInventoryItem* handle /* src: GUESS (low) */);  // 140824770
 extern "C" float DAT_1417e2820;
 extern "C" float DAT_1420a34c0;
 struct TESAmmo;
@@ -1027,7 +1025,7 @@ struct Pair {
     unsigned pad;
 };
 }
-struct CombatAgentState;
+struct CombatInventory;
 struct Actor;
 namespace {
 }
@@ -1627,8 +1625,8 @@ void CombatInventory::Clear() {
 // sub_140823ef0: refreshes actor magic caster/target spell lists and active effects
 void CombatInventory::Init() {
     SKD_FN(140823ef0);
-    CombatAgentState* self /* src: GUESS (medium) */ = (CombatAgentState*)this;
-    Struct_140823ef0* owner = (Struct_140823ef0*)self->unk00;  // src: GUESS (low)
+    CombatInventory* self /* src: GUESS (medium) */ = this;
+    Struct_140823ef0* owner = (Struct_140823ef0*)self->combatController;  // src: GUESS (low)
     Struct_140823ef0_actor* actor;
     unsigned int handle;
     if (owner->unkC8 != 0) {
@@ -1650,13 +1648,13 @@ void CombatInventory::Init() {
     }
     char* actorLocal = (char*)actor;
 
-    *(uintptr_t*)&self->conditionGroup = *(uintptr_t*)&actor->unk1F8 + 0x410;
-    ((void (*)(char* a1))CombatEquipment_Clear)((char*)&self->unk118);
-    ((void (*)(char* a1))CombatEquipment_Clear)((char*)&self->unk148);
+    *(uintptr_t*)&self->equipSlotArray = *(uintptr_t*)&actor->unk1F8 + 0x410;
+    ((void (*)(char* a1))CombatEquipment_Clear)((char*)(uint64_t*)&self->desiredEquipment.itemArray.data);
+    ((void (*)(char* a1))CombatEquipment_Clear)((char*)(uint64_t*)&self->currentEquipment.itemArray.data);
 
-    RefObj** primArr = (RefObj**)self->unk178;  // src: GUESS (low)
+    RefObj** primArr = (RefObj**)self->equippedItemArray.data;  // src: GUESS (low)
     if (primArr) {
-        uint32_t count = self->unk188;
+        uint32_t count = self->equippedItemArray.size;
         if (count) {
             size_t remaining = count;  // src: GUESS (low)
             do {
@@ -1668,11 +1666,11 @@ void CombatInventory::Init() {
                 --remaining;
             } while (remaining);
         }
-        ((void (*)(void** holder))BSTArrayHeapAllocator_Deallocate)(&self->unk178);
-        self->unk188 = 0;
+        ((void (*)(void** holder))BSTArrayHeapAllocator_Deallocate)(&self->equippedItemArray.data);
+        self->equippedItemArray.size = 0;
     }
 
-    Struct_140823ef0_slotPtr* slotPtr = (Struct_140823ef0_slotPtr*)&self->unk08;  // src: GUESS (low)
+    Struct_140823ef0_slotPtr* slotPtr = (Struct_140823ef0_slotPtr*)(void**)&self->inventoryArray;  // src: GUESS (low)
     u64 slotCount = 7;  // src: GUESS (low)
     do {
         RefObj** arr = *(RefObj***)slotPtr;
@@ -1798,9 +1796,9 @@ void CombatInventory::Equip(int a2, CombatInventoryItem* a3) {
 // Linear search over a 16-byte-stride pointer array at obj+0x178 (count at +0x188); returns whether key is found.
 bool CombatInventory::IsItemEquipped(CombatInventoryItem* key_arg /* src: GUESS (medium) */) {
     SKD_FN(140824770);
-    CombatCandidateContext* self /* src: GUESS (high) */ = (CombatCandidateContext*)this;
+    CombatInventory* self /* src: GUESS (high) */ = this;
     CombatInventoryItem* key = key_arg;  // src: GUESS (medium) search key, compared against entry qword [retyped key -> CombatInventoryItem: GUESS (confidence: low), read off the code]
-    unsigned int count = self->equippedItems.size;  // src: GUESS (high) element count at +0x188
+    unsigned int count = self->equippedItemArray.size;  // src: GUESS (high) element count at +0x188
     unsigned int i = 0;  // src: GUESS (high) loop index
     unsigned int found = 0xFFFFFFFF;  // src: GUESS (high) matched index, sentinel -1
     if (count) {
@@ -1809,7 +1807,7 @@ bool CombatInventory::IsItemEquipped(CombatInventoryItem* key_arg /* src: GUESS 
             found = i;
             unsigned int j = i;  // src: GUESS (medium) copy of current index
             i++;
-            if (((Struct_140824770_unk178_el*)self->equippedItems.data)[(size_t)j].unk00 != (unsigned long long)key)
+            if (((Struct_140824770_unk178_el*)self->equippedItemArray.data)[(size_t)j].unk00 != (unsigned long long)key)
                 found = 0xFFFFFFFF;
         } while (i < count);
     }
@@ -1820,13 +1818,13 @@ bool CombatInventory::IsItemEquipped(CombatInventoryItem* key_arg /* src: GUESS 
 // sub_140824850: float getter; returns (a2->f18 + {0|1.0}) when gates pass, else -1.0f.
 float CombatInventory::CalculateDesiredEquipmentScore(CombatInventoryItem* combatItem /* src: GUESS (medium) */) {
     SKD_FN(140824850);
-    CombatCandidateContext* controller /* src: GUESS (low) */ = (CombatCandidateContext*)this;
+    CombatInventory* controller /* src: GUESS (low) */ = this;
     float score = kFloat_Neg1;  // src: GUESS (medium)  sentinel (-1.0) when gates fail
     float bonus = 0.0f;  // src: GUESS (medium)
     if (0.0f < combatItem->itemScore && CombatInventory_CheckMinimumRange(controller, combatItem)) {
         score = combatItem->itemScore;
         // gate at +0x188: skip the extra check when it is zero
-        if (!controller->equippedItems.size || CombatInventory_IsItemEquipped(controller, combatItem))
+        if (!controller->equippedItemArray.size || CombatInventory_IsItemEquipped(controller, combatItem))
             bonus = fCombatInventoryEquippedScoreBonus;
         score = score + bonus;
     }
@@ -1891,7 +1889,7 @@ float CombatInventory::CalculateMaximumDPS() {
 // sub_140824b10: if sub_140824bb0() is null return 0.0, else tail-call its vtable slot +0x30.
 double CombatInventory::CalculateCurrentMaximumRange(s64 context /* src: GUESS (low) */) {
     SKD_FN(140824b10);
-    CombatAgentState* owner /* src: GUESS (low) */ = (CombatAgentState*)this;
+    CombatInventory* owner /* src: GUESS (low) */ = this;
     CombatInventoryItem* obj = CombatInventory_FindCurrentMaximumRangeItem(owner, context);  // src: GUESS (medium) (returned object, null-checked)
     if (!obj)
         return 0.0;
@@ -1902,7 +1900,7 @@ double CombatInventory::CalculateCurrentMaximumRange(s64 context /* src: GUESS (
 // sub_140824b40: query object via sub_140824bb0; store vfunc+0x30 / vfunc+0x38 float results (or 0) to out-params.
 void CombatInventory::CalculateCurrentMaximumRanges(void* aeCategory__p, float* arfMaximumRange /* name src: FO4_PDB */, float* arfMaximumOptimalRange /* name src: FO4_PDB */) {
     SKD_FN(140824b40);
-    CombatAgentState* owner /* src: GUESS (low) */ = (CombatAgentState*)this;
+    CombatInventory* owner /* src: GUESS (low) */ = this;
     Opaque_140824b40_query* aeCategory /* name src: FO4_PDB */ = (Opaque_140824b40_query*)aeCategory__p;
     CombatInventoryItem* queried = ((CombatInventoryItem * (*)(void* a1, void* a2)) CombatInventory_FindCurrentMaximumRangeItem)(owner, aeCategory);  // src: GUESS (medium)
     CombatInventoryItem* target = queried;  // src: GUESS (medium)
@@ -1977,7 +1975,7 @@ void CombatInventory::ForceEquipmentUpdate() {
         self->equippedItemArray.size = 0;
     }
     // 0xBF800000 is the IEEE-754 bit pattern for -1.0f.
-    self->updateTimerTargetTime = 0xBF800000u;
+    self->updateTimer.targetTime = -1.0f;
 }
 
 // sub_140825300  name: CombatInventory::CreateSlot  // src: LE_MAP (?CreateSlot@CombatInventory@@QBE_NPBVBGSEquipSlot@@AAVCombatInventoryItemSlot@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -2088,7 +2086,7 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
     }
 
     char* arrB0 = (char*)((Struct_140825510_a1_2*)this)->unkB0;
-    unsigned int nB0 = arrB0 ? this->primaryItemArraySize : 0;
+    unsigned int nB0 = arrB0 ? this->primaryItemArray.size : 0;
     a2->SaveVariableSizedValue(nB0, 0, 0);
     if (nB0) {
         uintptr_t off = 0;
@@ -2102,7 +2100,7 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
     }
 
     char* arrC8 = (char*)((Struct_140825510_a1_2*)this)->unkC8;
-    unsigned int nC8 = arrC8 ? this->secondaryItemArraySize : 0;
+    unsigned int nC8 = arrC8 ? this->secondaryItemArray.size : 0;
     a2->SaveVariableSizedValue(nC8, 0, 0);
     if (nC8) {
         uintptr_t off = 0;
@@ -2330,8 +2328,8 @@ void CombatInventory::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
 // sub_140825f10: synchronizes actor magic/inventory lists against current actor state
 void CombatInventory::UpdateInventory() {
     SKD_FN(140825f10);
-    CombatAgentState* a1 = (CombatAgentState*)this;
-    CombatAgentState* self = a1;
+    CombatInventory* a1 = this;
+    CombatInventory* self = a1;
     Struct_140825f10_actorCopy* arg1 = 0;
     char arg2 = 0;
     char arg3 = 0;
@@ -2347,7 +2345,7 @@ void CombatInventory::UpdateInventory() {
     static_assert(offsetof(SetObject, table) == 8, "table");
     ScatterSet& set = setObj.table;
 
-    uint32_t* pCount = &self->unk18;
+    uint32_t* pCount = (uint32_t*)&self->inventoryArray[16];
     size_t loopCnt = 7;
     do {
         for (uint32_t i = 0; i < *pCount; ++i) {
@@ -2360,23 +2358,23 @@ void CombatInventory::UpdateInventory() {
         --loopCnt;
     } while (loopCnt);
 
-    CombatAgentState* j = self;
-    uint32_t n1 = j->unkC0;
+    CombatInventory* j = self;
+    uint32_t n1 = j->primaryItemArray.size;
     for (uint32_t i = 0; i < n1; ++i) {
-        void* pElem = (void*)((unsigned long long)j->unkB0 + 8ULL * i);
+        void* pElem = (void*)((unsigned long long)j->primaryItemArray.data + 8ULL * i);
         BSTScatterTable_Insert_2a7e0(&set, pElem, pElem, &arg2);
     }
 
-    uint32_t n2 = j->unkD8;
+    uint32_t n2 = j->secondaryItemArray.size;
     for (uint32_t i = 0; i < n2; ++i) {
-        void* pElem = (void*)((unsigned long long)j->unkC8 + 8ULL * i);
+        void* pElem = (void*)((unsigned long long)j->secondaryItemArray.data + 8ULL * i);
         BSTScatterTable_Insert_2a7e0(&set, pElem, pElem, &arg3);
     }
 
-    Struct_140825f10_spellList* spellList = (Struct_140825f10_spellList*)j->unk110;  // src: GUESS (low)
+    Struct_140825f10_spellList* spellList = (Struct_140825f10_spellList*)j->itemDataMap.entries;  // src: GUESS (low)
     uint32_t spellCount;  // src: GUESS (low)
     if (spellList) {
-        spellCount = j->unkF4;
+        spellCount = j->itemDataMap.capacity;
         if (spellCount) {
             do {
                 --spellCount;
@@ -2386,16 +2384,16 @@ void CombatInventory::UpdateInventory() {
                 }
                 ++spellList;
             } while (spellCount);
-            spellCount = j->unkF4;
+            spellCount = j->itemDataMap.capacity;
         }
     } else {
-        j->unkF4 = 0;
+        j->itemDataMap.capacity = 0;
         spellCount = 0;
     }
-    j->unkF8 = spellCount;
-    j->unkFC = spellCount;
+    j->itemDataMap.free = spellCount;
+    j->itemDataMap.good = spellCount;
 
-    Struct_140823ef0* baseForm = (Struct_140823ef0*)j->unk00;  // src: GUESS (medium)
+    Struct_140823ef0* baseForm = (Struct_140823ef0*)j->combatController;  // src: GUESS (medium)
     char* actor;
     uint32_t handle;
     if (baseForm->unkC8) {
@@ -2469,7 +2467,7 @@ void CombatInventory::UpdateInventory() {
             }
         not_found_1:
             Struct_1408272b0* entry = (Struct_1408272b0*)itemEntry;
-            if (((unsigned char (*)(CombatAgentState* a1, uint64_t a2))CombatInventory_AddItem_26ba0)(j, (uint64_t)entry->object)) {
+            if (((unsigned char (*)(CombatInventory* a1, uint64_t a2))CombatInventory_AddItem_26ba0)(j, (uint64_t)entry->object)) {
                 int count = InventoryEntryData_GetCountDelta((char*)entry);
                 Struct_140825f10_form* form = (Struct_140825f10_form*)entry->object;
                 if (entry->unk08) {
@@ -2540,7 +2538,7 @@ void CombatInventory::UpdateInventory() {
                 }
             }
         not_found_2:
-            ((unsigned char (*)(CombatAgentState* a1, uint64_t a2))CombatInventory_AddItem_26ba0)(self, gatherer.data[spellIdx]);
+            ((unsigned char (*)(CombatInventory* a1, uint64_t a2))CombatInventory_AddItem_26ba0)(self, gatherer.data[spellIdx]);
         next_spell_2:
             ++spellIdx;
         } while (spellIdx < gatherer.size);
@@ -2593,7 +2591,7 @@ void CombatInventory::UpdateInventory() {
             }
         }
     not_found_3:
-        ((unsigned char (*)(CombatAgentState* a1, uint64_t a2))CombatInventory_AddItem_26ba0)(self, spell);
+        ((unsigned char (*)(CombatInventory* a1, uint64_t a2))CombatInventory_AddItem_26ba0)(self, spell);
         ++raceSpellIdx;
     }
 
@@ -2602,7 +2600,7 @@ void CombatInventory::UpdateInventory() {
 
     uint32_t cap = set.capacity;
     if (cap != set.freeCount) {
-        uint64_t* arrPtr = (uint64_t*)&self->unk08;
+        uint64_t* arrPtr = (uint64_t*)(void**)&self->inventoryArray;
         ScatterEntry* entries3 = set.entries;
         ScatterEntry* sentinel3 = set.sentinel;
         u64 remLists = 7;
@@ -2663,12 +2661,12 @@ void CombatInventory::UpdateInventory() {
             --remLists;
         } while (remLists);
 
-        CombatAgentState* owner = self;  // src: GUESS (medium)
-        uint64_t* cur1 = owner->unkC0 ? (uint64_t*)owner->unkB0 : nullptr;
+        CombatInventory* owner = self;  // src: GUESS (medium)
+        uint64_t* cur1 = owner->primaryItemArray.size ? (uint64_t*)owner->primaryItemArray.data : nullptr;
         uint32_t st = flags;
         while (true) {
-            uint32_t cnt = owner->unkC0;
-            uint64_t* end = cnt ? (uint64_t*)((unsigned long long)owner->unkB0 + 8ULL * cnt) : nullptr;
+            uint32_t cnt = owner->primaryItemArray.size;
+            uint64_t* end = cnt ? (uint64_t*)((unsigned long long)owner->primaryItemArray.data + 8ULL * cnt) : nullptr;
             if (cur1 == end)
                 break;
             uint32_t h = 0;
@@ -2682,9 +2680,9 @@ void CombatInventory::UpdateInventory() {
                             goto keep_cur1;
                     }
                     st |= 1;
-                    uint64_t base = (unsigned long long)owner->unkB0;
+                    uint64_t base = (unsigned long long)owner->primaryItemArray.data;
                     int idx = ((uintptr_t)cur1 - base) >> 3;
-                    uint32_t* pCnt = &owner->unkC0;
+                    uint32_t* pCnt = &owner->primaryItemArray.size;
                     int curCnt = *pCnt;
                     if (curCnt == 1) {
                         if (base) {
@@ -2695,7 +2693,7 @@ void CombatInventory::UpdateInventory() {
                         BSTArrayBase_MoveItems(pCnt, (char*)base, idx, idx + 1, curCnt - idx - 1, 8);
                         curCnt = --(*pCnt);
                     }
-                    cur1 = curCnt ? (uint64_t*)((unsigned long long)owner->unkB0 + 8ULL * (uint32_t)idx) : nullptr;
+                    cur1 = curCnt ? (uint64_t*)((unsigned long long)owner->primaryItemArray.data + 8ULL * (uint32_t)idx) : nullptr;
                     goto update_st1;
                 }
             }
@@ -2711,10 +2709,10 @@ void CombatInventory::UpdateInventory() {
                 st = tmp;
         }
 
-        uint64_t* cur2 = owner->unkD8 ? (uint64_t*)owner->unkC8 : nullptr;
+        uint64_t* cur2 = owner->secondaryItemArray.size ? (uint64_t*)owner->secondaryItemArray.data : nullptr;
         while (true) {
-            uint32_t cnt = owner->unkD8;
-            uint64_t* end = cnt ? (uint64_t*)((unsigned long long)owner->unkC8 + 8ULL * cnt) : nullptr;
+            uint32_t cnt = owner->secondaryItemArray.size;
+            uint64_t* end = cnt ? (uint64_t*)((unsigned long long)owner->secondaryItemArray.data + 8ULL * cnt) : nullptr;
             if (cur2 == end)
                 break;
             uint32_t h = 0;
@@ -2728,9 +2726,9 @@ void CombatInventory::UpdateInventory() {
                             goto keep_cur2;
                     }
                     st |= 4;
-                    uint64_t base = (unsigned long long)owner->unkC8;
+                    uint64_t base = (unsigned long long)owner->secondaryItemArray.data;
                     int idx = ((uintptr_t)cur2 - base) >> 3;
-                    uint32_t* pCnt = &owner->unkD8;
+                    uint32_t* pCnt = &owner->secondaryItemArray.size;
                     int curCnt = *pCnt;
                     if (curCnt == 1) {
                         if (base) {
@@ -2741,7 +2739,7 @@ void CombatInventory::UpdateInventory() {
                         BSTArrayBase_MoveItems(pCnt, (char*)base, idx, idx + 1, curCnt - idx - 1, 8);
                         curCnt = --(*pCnt);
                     }
-                    cur2 = curCnt ? (uint64_t*)((unsigned long long)owner->unkC8 + 8ULL * (uint32_t)idx) : nullptr;
+                    cur2 = curCnt ? (uint64_t*)((unsigned long long)owner->secondaryItemArray.data + 8ULL * (uint32_t)idx) : nullptr;
                     goto update_st2;
                 }
             }
@@ -2840,7 +2838,7 @@ bool CombatInventory::AddItem(volatile int* obj /* src: GUESS (medium) */, BGSEq
 // sub_1408272b0: if sub_140826ba0(a1, *a2) succeeds, call sub_140827300(a1, a2) and return 1; else return 0.
 char CombatInventory::AddItem_1408272b0(Struct_1408272b0* slot /* src: GUESS (low) */) {
     SKD_FN(1408272b0);
-    CombatAgentState* self /* src: GUESS (low) */ = (CombatAgentState*)this;
+    CombatInventory* self /* src: GUESS (low) */ = this;
     if (!CombatInventory_AddItem_26ba0(self, slot->object))
         return 0;
     ((long long (*)(void* a, void* b))CombatInventory_StoreItemData)(self, slot);
@@ -2883,10 +2881,10 @@ __int64 CombatInventory::StoreItemData(Struct_1408272b0* ctx /* src: GUESS (low)
 // sub_140827600: resolves target object/handle pair, validates it, runs dispatch chain; returns success flag.
 bool CombatInventory::AddMeleeWeapon(TESObjectWEAP* target /* src: GUESS (low) */) {
     SKD_FN(140827600);
-    CombatAgentState* ctx /* src: GUESS (low) */ = (CombatAgentState*)this;
+    CombatInventory* ctx /* src: GUESS (low) */ = this;
     RefRel refGuard = {0};  // src: GUESS (medium) holds resolved ref, released on exit
     bool result = false;  // src: GUESS (medium)
-    Struct_140823ef0* owner = (Struct_140823ef0*)ctx->unk00;  // src: GUESS (medium)
+    Struct_140823ef0* owner = (Struct_140823ef0*)ctx->combatController;  // src: GUESS (medium)
     volatile int* handle = 0;  // src: GUESS (medium)
     Actor* targetRef;  // src: GUESS (medium)
     int handleId;  // src: GUESS (low)
@@ -2915,12 +2913,12 @@ bool CombatInventory::AddMeleeWeapon(TESObjectWEAP* target /* src: GUESS (low) *
         else
             targetObj = (BGSEquipSlot*)((char* (*)(char*))BGSEquipType_GetEquipSlotForForm)((char*)target);
         if ((targetRef->race->data.flags & 0x40000000) != 0 &&
-            (((Struct_140827600_unk38*)(((Struct_140827600_unk00*)ctx->unk00)->unk38))->unk9C & 4) != 0 &&
+            (((Struct_140827600_unk38*)(((Struct_140827600_unk00*)ctx->combatController)->unk38))->unk9C & 4) != 0 &&
             targetObj == BGSEquipSlot_GetRightHandSlot()) {
             targetObj = (BGSEquipSlot*)((char* (*)())BGSEquipSlot_GetEitherHandSlot)();
         }
         if (CombatInventory_CheckSlot(ctx, targetObj)) {
-            float f = CombatInventoryItemMelee_CalculateScore_2d3c0((CombatController*)ctx->unk00, target);  // src: GUESS (medium) score from ctx vs target
+            float f = CombatInventoryItemMelee_CalculateScore_2d3c0((CombatController*)ctx->combatController, target);  // src: GUESS (medium) score from ctx vs target
             if (f > 0.0f) {
                 float f2 = CombatUtilities_CalculateItemMaxRange(targetRef, target, 0);  // src: GUESS (medium) secondary score
                 if (MemoryManager_Instance_uiinitFence != 2)
@@ -2939,9 +2937,9 @@ bool CombatInventory::AddMeleeWeapon(TESObjectWEAP* target /* src: GUESS (low) *
 // Resolves a handle on a1's object, validates via callees, and conditionally runs a threshold-gated pipeline; returns bool.
 bool CombatInventory::AddRangedWeapon(TESObjectWEAP* target /* src: GUESS (low) */, TESAmmo* ctx /* src: GUESS (low) */) {
     SKD_FN(1408277f0);
-    CombatAgentState* handleSlot /* src: GUESS (medium) */ = (CombatAgentState*)this;
+    CombatInventory* handleSlot /* src: GUESS (medium) */ = this;
     bool result = false;  // src: GUESS (medium)
-    Struct_140823ef0* obj = (Struct_140823ef0*)handleSlot->unk00;  // src: GUESS (medium)
+    Struct_140823ef0* obj = (Struct_140823ef0*)handleSlot->combatController;  // src: GUESS (medium)
     volatile CombatInventoryItemRanged* signal = 0;  // src: GUESS (medium)
     char* refObj;  // src: GUESS (medium)
     int handleId;  // src: GUESS (medium)
@@ -2980,7 +2978,7 @@ bool CombatInventory::AddRangedWeapon(TESObjectWEAP* target /* src: GUESS (low) 
         if (CombatInventory_CheckSlot(handleSlot, pipelineCtx)) {
             float outX, outY;  // src: GUESS (low)
             sub_14086aca0((TESObjectREFR*)refObj, target, &outX, &outY, ctx);
-            float score = CombatInventoryItemRanged_CalculateScore_2d8b0((CombatController*)handleSlot->unk00, target, ctx, outY);  // src: GUESS (medium)
+            float score = CombatInventoryItemRanged_CalculateScore_2d8b0((CombatController*)handleSlot->combatController, target, ctx, outY);  // src: GUESS (medium)
             if (score > 0.0f) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -2998,9 +2996,9 @@ bool CombatInventory::AddRangedWeapon(TESObjectWEAP* target /* src: GUESS (low) 
 // sub_1408279c0: resolve handle chain, apply via callees, release refcounted temp; returns bool flag.
 __int64 CombatInventory::AddArmor(TESObjectARMO* target /* src: GUESS (medium) */) {
     SKD_FN(1408279c0);
-    CombatAgentState* self /* src: GUESS (medium) */ = (CombatAgentState*)this;
+    CombatInventory* self /* src: GUESS (medium) */ = this;
     unsigned char result = 0;  // src: GUESS (medium) (returned flag)
-    Struct_140823ef0* owner = (Struct_140823ef0*)self->unk00;  // src: GUESS (medium) (first deref of self)
+    Struct_140823ef0* owner = (Struct_140823ef0*)self->combatController;  // src: GUESS (medium) (first deref of self)
     volatile CombatInventoryItemShield* handleObj = 0;  // src: GUESS (low) (result of sub_14082dc20)
     char* refObj;  // src: GUESS (medium) (ref resolved from owner)
     unsigned handleId;  // src: GUESS (medium) (id used for handle lookup)
@@ -3029,7 +3027,7 @@ __int64 CombatInventory::AddArmor(TESObjectARMO* target /* src: GUESS (medium) *
     if (((bool (*)(char*, unsigned))&BGSBipedObjectForm_FillsBipedSlot_AtOffset_0x1b0)((char*)target, ((Struct_1408279c0_x1F8*)(((Struct_1408279c0_holder*)holder[1])->unk1F8))->unk138)) {
         targetCtx = (BGSEquipSlot*)((char* (*)(char*)) & BGSEquipType_GetEquipSlotForForm)((char*)target);
         if (CombatInventory_CheckSlot(self, targetCtx)) {
-            float shieldValue = CombatInventoryItemShield_CalculateScore_2ddd0((CombatController*)self->unk00, target);  // src: GUESS (low) (first arg to sub_14082dc20)
+            float shieldValue = CombatInventoryItemShield_CalculateScore_2ddd0((CombatController*)self->combatController, target);  // src: GUESS (low) (first arg to sub_14082dc20)
             float searchScore = CombatUtilities_CalculateItemMaxRange((Actor*)refObj, target, 0);  // src: GUESS (low) (search score for target)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -3139,7 +3137,7 @@ unsigned char CombatInventory::AddSpell(MagicItem* target /* src: GUESS (medium)
 // sub_140827f10: resolve entry at a2+0x68 (stride 0x18); if present and gated by sub_140825220, dispatch via sub_140828180/sub_1408269a0.
 char CombatInventory::AddShout(TESShout* owner /* src: GUESS (low) */) {
     SKD_FN(140827f10);
-    CombatAgentState* self /* src: GUESS (medium) */ = (CombatAgentState*)this;
+    CombatInventory* self /* src: GUESS (medium) */ = this;
     // entry table lives at owner+0x68, indexed by sub_140387e20 with stride 0x18
     MagicItem* entry = (MagicItem*)*(void**)((char*)owner + 0x18 * (long long)TESShout_GetHighestVariation(owner) + 0x68);  // src: GUESS (medium)
     if (!entry)
@@ -3195,7 +3193,7 @@ bool CombatInventory::AddStaff(TESObjectWEAP* target /* src: GUESS (medium) */) 
 // sub_140828100  name: CombatInventory::AddScroll  // src: LE_MAP (?AddScroll@CombatInventory@@IAE_NPAVScrollItem@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 char CombatInventory::AddScroll(MagicItem* input /* src: GUESS (low) */) {
     SKD_FN(140828100);
-    CombatAgentState* ctx /* src: GUESS (low) */ = (CombatAgentState*)this;
+    CombatInventory* ctx /* src: GUESS (low) */ = this;
     BGSEquipSlot* resolved = (BGSEquipSlot*)(((void* (*)(void*))BGSEquipType_GetEquipSlotForForm)(input));  // src: GUESS (medium)
     if (!CombatInventory_CheckSlot(ctx, resolved))
         return 0;
@@ -3313,8 +3311,8 @@ void CombatInventory::DetermineEquipment() {
     float totalScore = pairScore + dualBonus;
     bool overBudget = totalScore > *((float*)object + 0x6C);  // src: GUESS (low) (compares to threshold at +0x6C)
 
-    char* slot1 = (char*)&((CombatAgentState*)object)->unk118;
-    volatile long** cursor = (volatile long**)((CombatAgentState*)object)->unk118;
+    char* slot1 = (char*)(uint64_t*)&((CombatInventory*)object)->desiredEquipment.itemArray.data;
+    volatile long** cursor = (volatile long**)((CombatInventory*)object)->desiredEquipment.itemArray.data;
     if (cursor) {
         unsigned int primaryCount = *((unsigned int*)object + 0x4A);
         if (primaryCount) {
@@ -3336,8 +3334,8 @@ void CombatInventory::DetermineEquipment() {
     *((float*)object + 0x4F) = fCombatMaximumRange;
     *((unsigned int*)object + 0x50) = 0;
 
-    char* slot2 = (char*)&((CombatAgentState*)object)->unk148;
-    volatile long** srcCursor = (volatile long**)((CombatAgentState*)object)->unk148;
+    char* slot2 = (char*)(uint64_t*)&((CombatInventory*)object)->currentEquipment.itemArray.data;
+    volatile long** srcCursor = (volatile long**)((CombatInventory*)object)->currentEquipment.itemArray.data;
     if (srcCursor) {
         unsigned int secondaryCount = *((unsigned int*)object + 0x56);
         if (secondaryCount) {
@@ -3390,7 +3388,7 @@ void CombatInventory::DetermineEquipment() {
     char buffer[224];
     EHVectorConstructorIterator(buffer, 0x20, 7, (void(__cdecl*)(void*))sub_14082b370, (void(__cdecl*)(void*))sub_14082b850);
 
-    CombatAgentState* combatAgentState = (CombatAgentState*)object;
+    CombatInventory* combatAgentState = (CombatInventory*)object;
     for (int k = 0; k < 7; ++k) {
         CombatInventory_BuildSortedItemList(object + 1 + k * 3, (char*)&((Struct_1408283a0_buffer_el*)buffer)[k], &combatAgentState);
     }
@@ -3405,7 +3403,7 @@ void CombatInventory::DetermineEquipment() {
                 while (true) {
                     unsigned int idx = --(*pCount);
                     Struct_1408283a0_item* item = (Struct_1408283a0_item*)((Struct_1408283a0_unk08_el*)bucket->unk08)[idx].unk08;
-                    if ((item->unk28 & (unsigned int)((CombatAgentState*)object)->unk130) == 0) {
+                    if ((item->unk28 & ((CombatInventory*)object)->desiredEquipment.slotMask) == 0) {
                         unsigned int hashTmp;
                         if (FindInScatter(tbl1, item->unk10, &hashTmp) != 0) {
                             float v38 = ((CombatInventoryItem*)item)->GetMaxRange();
@@ -3450,7 +3448,7 @@ void CombatInventory::DetermineEquipment() {
 
     for (unsigned int i = 0; i < arr1.size; ++i) {
         Struct_1408283a0_item* item = (Struct_1408283a0_item*)arr1.data[i];
-        if ((item->unk28 & (unsigned int)((CombatAgentState*)object)->unk130) == 0) {
+        if ((item->unk28 & ((CombatInventory*)object)->desiredEquipment.slotMask) == 0) {
             unsigned int hashTmp;
             if (FindInScatter(tbl1, item->unk10, &hashTmp) != 0 &&
                 ((CombatInventoryItem*)item)->CheckShouldEquip((char*)(*object))) {
@@ -3476,7 +3474,7 @@ void CombatInventory::DetermineEquipment() {
 
     for (unsigned int i = 0; i < arr2.size; ++i) {
         Struct_1408283a0_item* item = (Struct_1408283a0_item*)arr2.data[i];
-        if ((item->unk28 & (unsigned int)((CombatAgentState*)object)->unk130) == 0) {
+        if ((item->unk28 & ((CombatInventory*)object)->desiredEquipment.slotMask) == 0) {
             unsigned int hashTmp;
             if (FindInScatter(tbl1, item->unk10, &hashTmp) != 0) {
                 CostInfo ci = {0xFFFFFFFF, 0.0f};
@@ -3513,7 +3511,7 @@ void CombatInventory::DetermineEquipment() {
     if (arr2.data)
         arr2.size = 0;
 
-    CombatAgentState* v134 = (CombatAgentState*)object;
+    CombatInventory* v134 = (CombatInventory*)object;
     for (int k = 0; k < 7; ++k) {
         CombatController_ScoreAndSortCandidates(object + 1 + k * 3, (char*)&((Struct_1408283a0_buffer_el*)buffer)[k], &v134);
     }
@@ -3528,7 +3526,7 @@ void CombatInventory::DetermineEquipment() {
                 while (true) {
                     unsigned int idx = --(*pCount);
                     Struct_1408283a0_item* item = (Struct_1408283a0_item*)((Struct_1408283a0_unk08_el*)bucket->unk08)[idx].unk08;
-                    if ((item->unk28 & (unsigned int)((CombatAgentState*)object)->unk160) == 0) {
+                    if ((item->unk28 & ((CombatInventory*)object)->currentEquipment.slotMask) == 0) {
                         unsigned int hashTmp;
                         if (FindInScatter(tbl2, item->unk10, &hashTmp) != 0) {
                             float v82 = ((CombatInventoryItem*)item)->GetMaxRange();
@@ -3573,7 +3571,7 @@ void CombatInventory::DetermineEquipment() {
 
     for (unsigned int i = 0; i < arr1.size; ++i) {
         Struct_1408283a0_item* item = (Struct_1408283a0_item*)arr1.data[i];
-        if ((item->unk28 & (unsigned int)((CombatAgentState*)object)->unk160) == 0) {
+        if ((item->unk28 & ((CombatInventory*)object)->currentEquipment.slotMask) == 0) {
             unsigned int hashTmp;
             if (FindInScatter(tbl2, item->unk10, &hashTmp) != 0 &&
                 ((CombatInventoryItem*)item)->CheckShouldEquip((char*)(*object))) {
@@ -3599,7 +3597,7 @@ void CombatInventory::DetermineEquipment() {
 
     for (unsigned int i = 0; i < arr2.size; ++i) {
         Struct_1408283a0_item* item = (Struct_1408283a0_item*)arr2.data[i];
-        if ((item->unk28 & (unsigned int)((CombatAgentState*)object)->unk160) == 0) {
+        if ((item->unk28 & ((CombatInventory*)object)->currentEquipment.slotMask) == 0) {
             unsigned int hashTmp;
             if (FindInScatter(tbl2, item->unk10, &hashTmp) != 0) {
                 CostInfo ci = {0xFFFFFFFF, 0.0f};
@@ -3752,18 +3750,18 @@ void CombatInventory::VerifyEquippedItems() {
 // sub_140829cc0: bool test -- bitmask reject via vcall+0x48, then range check on this+0x1a8/0x1ac/0x1c0 with vcalls +0x38/+0x30.
 bool CombatInventory::CheckMinimumRange(CombatInventoryItem* item /* src: GUESS (medium) */) {
     SKD_FN(140829cc0);
-    CombatCandidateContext* owner /* src: GUESS (low) */ = (CombatCandidateContext*)this;
-    CombatCandidateContext* self = owner;  // src: GUESS (medium) -- object the byte offsets index into
-    if (self->excludedItemTypes) {
+    CombatInventory* owner /* src: GUESS (low) */ = this;
+    CombatInventory* self = owner;  // src: GUESS (medium) -- object the byte offsets index into
+    if (self->itemRestrictions) {
         int typeBit = ((int (*)(void*))(*(CombatInventoryItem_vtbl**)(item))->GetType)(item);  // src: GUESS (medium) -- bit index from item type
-        if ((1 << typeBit) & self->excludedItemTypes) return false;
+        if ((1 << typeBit) & self->itemRestrictions) return false;
     }
-    float minRange = self->attackerTargetExtents;  // src: GUESS (medium)
+    float minRange = self->actorExtents;  // src: GUESS (medium)
     float optimalEnd = item->GetOptimalRange() + minRange;  // src: GUESS (medium)
     if (optimalEnd <= minRange) return true;
     if (optimalEnd > self->minimumRange) return true;
-    float rangeEnd = self->maximumRange;  // src: GUESS (low)
-    float maxEnd = item->GetMaxRange() + self->attackerTargetExtents;  // src: GUESS (low)
+    float rangeEnd = self->actorCollisionExtents;  // src: GUESS (low)
+    float maxEnd = item->GetMaxRange() + self->actorExtents;  // src: GUESS (low)
     rangeEnd = rangeEnd < maxEnd ? rangeEnd : maxEnd;
     return rangeEnd >= self->minimumRange;
 }
