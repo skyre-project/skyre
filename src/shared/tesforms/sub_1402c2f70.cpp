@@ -35,9 +35,9 @@ struct TagScope {
 }
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" int sub_1402cf380(void* table, void* keyPtr);
+extern "C" int sub_1402cf380(void* table, void* keyPtr) throw(...);
 
-extern "C" void sub_1402c2f70(Struct_1402c2f70_self* self, uint64_t item /* src: GUESS (medium) */) {
+extern "C" void sub_1402c2f70(Struct_1402c2f70_self* self, uint64_t item /* src: GUESS (medium) */) throw(...) {
     TagScope tag(0x67);  // src: GUESS (low) RAII TLS tag guard
     if (!item)
         return;

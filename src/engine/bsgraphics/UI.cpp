@@ -38,7 +38,7 @@ struct Struct_141169b40_cursor {
 }
 extern "C" void UI_Dialog_Draw(void* self);  // 14160ab00
 extern "C" bool BSTCRC32Map_Find(void*, void*, void*);  // 14116cda0
-extern "C" void RefCountImpl_Release(void*);  // 140cf3250
+extern "C" void RefCountImpl_Release(void*) throw(...);  // 140cf3250
 // 140cf3250
 namespace {
 struct Holder {

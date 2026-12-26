@@ -26,7 +26,7 @@ struct ListNode {
 };
 }  // namespace
 
-extern "C" void sub_1403e0760(void* head /* src: GUESS (medium) */, Opaque_1403e0760_callback* callback /* src: GUESS (medium) */, Opaque_1403e0760_context* context /* src: GUESS (medium) */) {
+extern "C" void sub_1403e0760(void* head /* src: GUESS (medium) */, Opaque_1403e0760_callback* callback /* src: GUESS (medium) */, Opaque_1403e0760_context* context /* src: GUESS (medium) */) throw(...) {
     ListNode* self = (ListNode*)head;  // src: GUESS (medium)
     ListNode* cur = self->next;  // src: GUESS (medium)
     if (cur) {

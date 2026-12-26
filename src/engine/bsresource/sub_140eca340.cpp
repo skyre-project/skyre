@@ -1,7 +1,7 @@
 // name: BSResource_ReplaceOwnedEntry  // src: GUESS (confidence: low) (replaces *self with n, deletes old node, which frees two ScrapHeap buffers)
 // sub_140eca340 -- owned-pointer assign: replace *self with `n`; destroy the old 0x58-byte node (two buffers) and free it.
 struct ScrapHeap;
-extern "C" void ScrapHeap_Deallocate(ScrapHeap*, void*);  // 140cdfc60
+extern "C" void ScrapHeap_Deallocate(ScrapHeap*, void*) throw(...);  // 140cdfc60
 extern "C" void operator_delete_sized(void*, unsigned long long) noexcept;  // 1415a743c
 namespace {
 struct Node {

@@ -26,7 +26,7 @@ struct Node {
 };
 }
 
-extern "C" void sub_1401d12f0(void* list /* src: GUESS (medium) */, ClearCallback fn /* src: GUESS (medium) */, Opaque_1401d12f0_arg* arg /* src: GUESS (medium) */) {
+extern "C" void sub_1401d12f0(void* list /* src: GUESS (medium) */, ClearCallback fn /* src: GUESS (medium) */, Opaque_1401d12f0_arg* arg /* src: GUESS (medium) */) throw(...) {
     Node* self = (Node*)list;  // src: GUESS (medium)
     Node* next = self->next;  // src: GUESS (high)
     if (next) {

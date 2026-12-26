@@ -1,6 +1,6 @@
 // name: bnet::Mods::SearchParamsWithFunction::~SearchParamsWithFunction_141336e30  // src: GUESS (confidence: medium) (Dtor thunk: destroys member at +0x360, clears flag at +0x359, tail-calls base dtor bnet::SearchParams::Clear)
 // Dtor thunk: destroys member at +0x360, clears flag at +0x359, tail-calls base dtor sub_141281fb0.
-extern "C" void bnet_Buffer_Close_6ded0(void* p);  // 14126ded0
+extern "C" void bnet_Buffer_Close_6ded0(void* p) throw(...);  // 14126ded0
 extern "C" void bnet_SearchParams_Clear(void* p);  // 141281fb0
 
 namespace {

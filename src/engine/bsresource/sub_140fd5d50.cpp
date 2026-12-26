@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_140fd5d50_slot) == 0x8, "Struct_140fd5d50_slot layou
 }
 
 // sub_140fd5d50 -- under alloc tag 0x44, null out a ref-counted pointer slot and release the old object.
-extern "C" void sub_140fd5d50(Struct_140fd5d50_slot* slot /* src: GUESS (medium) */) {
+extern "C" void sub_140fd5d50(Struct_140fd5d50_slot* slot /* src: GUESS (medium) */) throw(...) {
     TagScope tag(0x44);
     NiSourceTexture* obj = (NiSourceTexture*)slot->unk00;  // src: GUESS (medium) [retyped obj -> NiSourceTexture: GUESS (confidence: medium), read off the code]
     if (obj != 0) {

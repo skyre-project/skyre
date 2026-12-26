@@ -32,7 +32,7 @@ void ListNode::sub_140241f70_impl(ListNode* self, NodeCallback cb, void* ctx) {
     sub_140241f70(self, cb, (Opaque_140241f70_ctx*)ctx);
 }
 
-extern "C" void sub_140241f70(void* owner /* src: GUESS (medium) */, NodeCallback onNode /* src: GUESS (medium) */, Opaque_140241f70_ctx* ctx /* src: GUESS (medium) */) {
+extern "C" void sub_140241f70(void* owner /* src: GUESS (medium) */, NodeCallback onNode /* src: GUESS (medium) */, Opaque_140241f70_ctx* ctx /* src: GUESS (medium) */) throw(...) {
     ListNode* head = static_cast<ListNode*>(owner);  // src: GUESS (medium)
     ListNode* next = head->next;
     if (next) {

@@ -24,8 +24,8 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" bool BSTArray_T_SetSize(void* a, unsigned int n);  // 1409d5630
 extern "C" unsigned long long* sub_1409ea3b0(void* a1, void* a2, void* a3);
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
-extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
-extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
+extern "C" void BSScript_Variable_Cleanup(void* v) throw(...);  // 141491a00
+extern "C" void BSScript_Variable_Assign(void* dst, void* src) throw(...);  // 141491b00
 
 namespace {
 struct TagScope {
@@ -48,7 +48,7 @@ struct ScopedVariant : Variant {
 };
 }
 
-extern "C" bool sub_1409ef130(_A0x025735f6__SinglePackageArgument* self /* src: GUESS (medium) */, Arr* outArr /* src: GUESS (medium) */) {
+extern "C" bool sub_1409ef130(_A0x025735f6__SinglePackageArgument* self /* src: GUESS (medium) */, Arr* outArr /* src: GUESS (medium) */) throw(...) {
     unsigned* tls = &core1_tlsAllocTag;  // src: GUESS (medium)
     TagScope scope(0x14);  // src: GUESS (medium)
     BSTArray_T_SetSize(outArr, 1u);

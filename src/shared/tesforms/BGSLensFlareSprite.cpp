@@ -38,7 +38,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 struct TESFile;
 namespace {
 }
-extern "C" void FreeScrapHeapBlock(void* slot);
+extern "C" void FreeScrapHeapBlock(void* slot) throw(...);
 extern "C" unsigned long long* sub_140ec1910(void* slot);
 extern "C" void TESTexture_LoadTextureChunk(TESTexture* a, TESFile* b);
 extern "C" void BGSLensFlareSpriteData_LoadFrom(void* a, void* b);

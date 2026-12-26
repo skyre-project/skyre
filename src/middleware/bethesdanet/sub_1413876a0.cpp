@@ -12,9 +12,9 @@ struct Struct_1413876a0_self {
 static_assert(sizeof(Struct_1413876a0_self) == 0x1E8, "Struct_1413876a0_self layout");
 }
 extern "C" void bnet_SharedMutex_lock(void* srwLock);  // 1413821f0: AcquireSRWLockExclusive thunk (jmp [iat])
-extern "C" void bnet_SharedMutex_unlock(void* srwLock);  // 141382250: ReleaseSRWLockExclusive thunk (jmp [iat])
+extern "C" void bnet_SharedMutex_unlock(void* srwLock) throw(...);  // 141382250: ReleaseSRWLockExclusive thunk (jmp [iat])
 extern "C" void bnet_AsyncOperationProxy_Cancel(void*);  // 1412ed610
-extern "C" void bnet_TaskList_CancelAll(void*);  // 141382c70
+extern "C" void bnet_TaskList_CancelAll(void*) throw(...);  // 141382c70
 
 namespace {
 struct LockGuard {
@@ -28,7 +28,7 @@ struct LockGuard {
 };
 }
 
-extern "C" void sub_1413876a0(Struct_1413876a0_self* self) {
+extern "C" void sub_1413876a0(Struct_1413876a0_self* self) throw(...) {
     bnet_AsyncOperationProxy_Cancel(&self->unk1E0);
     bnet_AsyncOperationProxy_Cancel(&self->unk1B8);
     LockGuard g((char*)&self->unkE0);

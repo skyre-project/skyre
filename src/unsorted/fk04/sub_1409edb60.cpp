@@ -21,8 +21,8 @@ struct Variant;
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" bool BSTArray_T_SetSize(void* a, unsigned int n);  // 1409d5630
-extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
-extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
+extern "C" void BSScript_Variable_Cleanup(void* v) throw(...);  // 141491a00
+extern "C" void BSScript_Variable_Assign(void* dst, void* src) throw(...);  // 141491b00
 
 namespace {
 struct TagScope {
@@ -51,7 +51,7 @@ struct Variant {
 };
 }
 
-extern "C" bool sub_1409edb60(SingleSimpleArgument* self, Arr* a2) {
+extern "C" bool sub_1409edb60(SingleSimpleArgument* self, Arr* a2) throw(...) {
     TagScope scope(0x14);
     BSTArray_T_SetSize(a2, 1u);
     {

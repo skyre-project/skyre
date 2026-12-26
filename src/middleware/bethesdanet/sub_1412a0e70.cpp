@@ -10,8 +10,8 @@ using RecordVector = bnet::Vector<Record>;
 extern "C" __declspec(noreturn) void std_vector_Xlen_a3540();  // std::_Xlength_error
 extern "C" Record* std_allocator_0x60_allocate(RecordVector* self, size_t count);  // 1412a3560: allocates
 extern "C" void std_allocator_deallocate_a3640(RecordVector* self, Record* block, size_t count);  // 1412a3640: deallocates
-extern "C" void std_allocator_construct_a0ff0(RecordVector* self, Record* where, const void* argument);  // 1412a0ff0: constructs one element
-extern "C" void std_Uninitialized_copy_0x60_a3400(RecordVector* self, Record* first, Record* last, Record* target);  // 1412a3400: moves elements
+extern "C" void std_allocator_construct_a0ff0(RecordVector* self, Record* where, const void* argument) throw(...);  // 1412a0ff0: constructs one element
+extern "C" void std_Uninitialized_copy_0x60_a3400(RecordVector* self, Record* first, Record* last, Record* target) throw(...);  // 1412a3400: moves elements
 extern "C" void std_Uninitialized_copy_a3480(RecordVector* self, Record* first, Record* last, Record* target);  // 1412a3480: moves or copies them
 extern "C" void std_Destroy_range_0x58_a3280(RecordVector* self, Record* first, Record* last);  // 1412a3280: destroys elements
 extern "C" void std_vector_Change_array_a3110(RecordVector* self, Record* block, size_t size, size_t capacity);  // 1412a3110: changes to the new block

@@ -14,7 +14,7 @@ struct Struct_140ecc800_self {
 };
 static_assert(sizeof(Struct_140ecc800_self) == 0x30, "Struct_140ecc800_self layout");
 }
-extern "C" long long BSBufferedStream_Read(void*, long long, long long, long long, long long);  // 140ecc610
+extern "C" long long BSBufferedStream_Read(void*, long long, long long, long long, long long) throw(...);  // 140ecc610
 namespace {
 struct SpinGuard {
     volatile long* p;
@@ -30,7 +30,7 @@ struct SpinGuard {
     }
 };
 }
-extern "C" long long sub_140ecc800(Struct_140ecc800_self* self, long long arg1 /* src: GUESS (low) */, long long arg2 /* src: GUESS (low) */, s64 arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */) {
+extern "C" long long sub_140ecc800(Struct_140ecc800_self* self, long long arg1 /* src: GUESS (low) */, long long arg2 /* src: GUESS (low) */, s64 arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */) throw(...) {
     // Lock dword at +4 guards the forwarded call on the sub-object at +0x28.
     SpinGuard g((volatile long*)&self->unk04);
     return BSBufferedStream_Read(&self->unk28, arg1, arg2, arg3, arg4);

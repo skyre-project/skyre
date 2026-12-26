@@ -6,7 +6,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" long long sub_14108b900(void* a1, void* a2);
+extern "C" long long sub_14108b900(void* a1, void* a2) throw(...);
 
 namespace {
 struct TagScope {
@@ -40,7 +40,7 @@ struct QueryCtx {
 }  // namespace
 
 // Query context lives on the stack; sub_14108b900 writes the result back into it.
-extern "C" unsigned char sub_14108b330(void* ownerRef /* src: GUESS (low) */, char* queryObj /* src: GUESS (low) */, int flagIndex /* src: GUESS (low) */) {
+extern "C" unsigned char sub_14108b330(void* ownerRef /* src: GUESS (low) */, char* queryObj /* src: GUESS (low) */, int flagIndex /* src: GUESS (low) */) throw(...) {
     TagScope scope(0x35);
     QueryCtx ctx(ownerRef, queryObj, flagIndex);
     sub_14108b900(queryObj, &ctx);

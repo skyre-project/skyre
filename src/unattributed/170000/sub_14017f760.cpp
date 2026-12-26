@@ -24,7 +24,7 @@ struct LN {
 };
 }
 
-extern "C" void sub_14017f760(LN* self, ClearCb cb, Opaque_14017f760_arg* arg) {
+extern "C" void sub_14017f760(LN* self, ClearCb cb, Opaque_14017f760_arg* arg) throw(...) {
     LN* n = self->next;  // src: GUESS (medium)
     if (n) {
         do {

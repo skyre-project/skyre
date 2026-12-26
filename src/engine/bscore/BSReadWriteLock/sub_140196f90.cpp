@@ -12,7 +12,7 @@ struct Struct_140196f90_self {
 };
 static_assert(sizeof(Struct_140196f90_self) == 0xA0, "Struct_140196f90_self layout");
 }
-extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
+extern "C" void BSReadWriteLock_LockForRead(void* lock) throw(...);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 
 extern "C" unsigned int sub_140196f90(Struct_140196f90_self* self /* src: GUESS (medium) */) {

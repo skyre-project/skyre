@@ -44,7 +44,7 @@ struct Struct_14048b260_owner {
 };
 static_assert(sizeof(Struct_14048b260_owner) == 0x1828, "Struct_14048b260_owner layout");
 }
-extern "C" void BGSProcedureTreeExecStateFactory_DestroySafe(void* p);  // 14045ab50
+extern "C" void BGSProcedureTreeExecStateFactory_DestroySafe(void* p) throw(...);  // 14045ab50
 extern "C" char DAT_1418c6bb8[];
 extern "C" char DAT_1418c6910[];
 namespace {

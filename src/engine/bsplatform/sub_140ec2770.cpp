@@ -6,7 +6,7 @@
 struct Opaque_140ec2770_src;
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int) throw(...);  // 140ce0a20
 extern "C" void* BSFixedString_ctor_b0f90(void*, const char*);  // 140eb0f90
 namespace {
 struct Fn {
@@ -15,7 +15,7 @@ struct Fn {
     ~Fn() { vt = vtbl_1417e1408; }
 };
 }
-extern "C" unsigned sub_140ec2770(clib::BSScrapArray<void>* self, Opaque_140ec2770_src* src /* src: GUESS (medium) */) {
+extern "C" unsigned sub_140ec2770(clib::BSScrapArray<void>* self, Opaque_140ec2770_src* src /* src: GUESS (medium) */) throw(...) {
     unsigned slot;  // src: GUESS (medium)
     {
         Fn scrap;  // src: GUESS (low)

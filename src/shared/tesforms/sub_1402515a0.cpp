@@ -29,7 +29,7 @@ __forceinline ListNode::~ListNode() {
 }
 }
 
-extern "C" void sub_1402515a0(ListNode* list /* src: GUESS (high) */, DrainCallback callback /* src: GUESS (medium) */, Opaque_1402515a0_callbackArg* callbackArg /* src: GUESS (medium) */) {
+extern "C" void sub_1402515a0(ListNode* list /* src: GUESS (high) */, DrainCallback callback /* src: GUESS (medium) */, Opaque_1402515a0_callbackArg* callbackArg /* src: GUESS (medium) */) throw(...) {
     ListNode* cur = list->next;  // src: GUESS (medium)
     if (cur) {
         do {

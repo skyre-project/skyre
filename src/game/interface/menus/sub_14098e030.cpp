@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_14098e030_msg) == 0x18, "Struct_14098e030_msg layout
 // DAT_1421a05c0: global queue pointer (null-checked); DAT_1421a05c8: factory base used for the lookup
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
-extern "C" IUIMessageData* BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(void* a);  // 14062e6a0
+extern "C" IUIMessageData* BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(void* a) throw(...);  // 14062e6a0
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
@@ -34,7 +34,7 @@ struct TagScope {
 }  // namespace
 
 // AddMessage(queue, target, type, msg): the message is built from (char*)DAT_1421a05c8 and posted to the queue
-extern "C" void sub_14098e030(void* msgTarget /* src: GUESS (low) */, unsigned int msgType /* src: GUESS (low) */, BGSMessage* payload /* src: GUESS (medium) */) {
+extern "C" void sub_14098e030(void* msgTarget /* src: GUESS (low) */, unsigned int msgType /* src: GUESS (low) */, BGSMessage* payload /* src: GUESS (medium) */) throw(...) {
     TagScope tag(0x46);
     if (g_pUIMessageQueue != 0) {
         Struct_14098e030_msg* msg = (Struct_14098e030_msg*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->tesFormUIData);  // src: GUESS (medium)

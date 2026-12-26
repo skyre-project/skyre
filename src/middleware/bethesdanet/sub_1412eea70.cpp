@@ -42,7 +42,7 @@ struct Struct_1412eea70_src {
 };
 static_assert(sizeof(Struct_1412eea70_src) == 0x230, "Struct_1412eea70_src layout");
 }
-extern "C" void FixedString_Append_8baf0(void*, void*, unsigned long long);  // 14128baf0
+extern "C" void FixedString_Append_8baf0(void*, void*, unsigned long long) throw(...);  // 14128baf0
 
 extern "C" void* sub_1412eea70(Struct_1412eea70_self* self, Struct_1412eea70_src* src) noexcept {
     self->unk00 = src->unk00;

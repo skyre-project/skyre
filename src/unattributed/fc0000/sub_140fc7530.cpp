@@ -8,8 +8,8 @@ struct SynchronizedQueue;
 struct Opaque_140fc7530_arg;
 // sub_140fc7530 -- for each child (array at +8, count +0x10): under its lock (+0x34) ask the child's handler; on the first accept, call vfn 0x10 and return true.
 extern "C" void* sub_14019cdb0(SynchronizedQueue*);
-extern "C" bool sub_14019d160(void*, void*);
-extern "C" bool sub_140fc7530(SynchronizedPriorityQueue* self, Opaque_140fc7530_arg* arg) {
+extern "C" bool sub_14019d160(void*, void*) throw(...);
+extern "C" bool sub_140fc7530(SynchronizedPriorityQueue* self, Opaque_140fc7530_arg* arg) throw(...) {
     unsigned index = 0;  // src: GUESS (medium) loop index over child array
     if (self->queueCount > index) {
         do {

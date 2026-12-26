@@ -12,7 +12,7 @@ struct Struct_1407e3800_self {
 static_assert(sizeof(Struct_1407e3800_self) == 0x20, "Struct_1407e3800_self layout");
 }
 
-extern "C" void sub_1407e39d0(void* array /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */);
+extern "C" void sub_1407e39d0(void* array /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */) throw(...);
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 namespace {
@@ -27,7 +27,7 @@ struct TagScope {
 };
 }  // namespace
 
-extern "C" void sub_1407e3800(Struct_1407e3800_self* self /* src: GUESS (high) */) {
+extern "C" void sub_1407e3800(Struct_1407e3800_self* self /* src: GUESS (high) */) throw(...) {
     // Size field lives at +0x18; no type header is available for it yet.
     TagScope scope(0x60);  // src: GUESS (medium)
     while (self->unk18 != 0) {

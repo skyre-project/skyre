@@ -19,8 +19,8 @@ struct Struct_Guard_owner {
 };
 }
 extern "C" void bhkWorld_LockForWrite(void*);  // 14104fce0
-extern "C" void bhkWorld_UnlockForWrite(void*);  // 14104fd00
-extern "C" void hkpWorldObject_removeProperty(hkpWorldObject*, void*, int);  // 140b5d770
+extern "C" void bhkWorld_UnlockForWrite(void*) throw(...);  // 14104fd00
+extern "C" void hkpWorldObject_removeProperty(hkpWorldObject*, void*, int) throw(...);  // 140b5d770
 namespace {
 struct Guard {
     char* owner;
@@ -33,7 +33,7 @@ struct Guard {
     }
 };
 }
-extern "C" void sub_141047ee0(hkpWorldObject* self, int arg) {
+extern "C" void sub_141047ee0(hkpWorldObject* self, int arg) throw(...) {
     if (self) {
         Guard g((char*)self->world);
         void* tmp;

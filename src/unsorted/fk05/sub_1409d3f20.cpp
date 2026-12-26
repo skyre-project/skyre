@@ -21,8 +21,8 @@ extern "C" unsigned long long* sub_1409d1ed0(void* a1, long long a2, BSScript__I
 extern "C" void SkyrimScript_ReturnNone(void* a1, void* a2, void* a3, void* a4);  // 1409d5420
 extern "C" void SkyrimScript_ConvertHandleToVariant(void* a1, void* a2, BSScript__Internal__VirtualMachine* a3, void* a4);  // 1409d54a0
 extern "C" bool BSTArray_T_SetSize(void* a, unsigned int n);  // 1409d5630
-extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
-extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
+extern "C" void BSScript_Variable_Cleanup(void* v) throw(...);  // 141491a00
+extern "C" void BSScript_Variable_Assign(void* dst, void* src) throw(...);  // 141491b00
 
 namespace {
 
@@ -75,7 +75,7 @@ struct Frame {
 
 }  // namespace
 
-extern "C" bool sub_1409d3f20(Frame* a1, Arr* a2) {
+extern "C" bool sub_1409d3f20(Frame* a1, Arr* a2) throw(...) {
     TagScope tag(0x14);
     BSTArray_T_SetSize(a2, a1->count);
     SkyrimScript_ConvertHandleToVariant(&a1->f08, a1->f20, (BSScript__Internal__VirtualMachine*)a1->f28, a2->data);

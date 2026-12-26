@@ -5,7 +5,7 @@
 #include <new>
 
 extern "C" unsigned long long* std_vector_unsigned_short_vector_Copy(void* a1, const void* a2);  // 14146f2d0
-extern "C" void* FixedVector_assign_6f5d0(void* a1, const void* a2);  // 14146f5d0
+extern "C" void* FixedVector_assign_6f5d0(void* a1, const void* a2) throw(...);  // 14146f5d0
 extern "C" void dtor_14146f2d0(void*);
 extern "C" void dtor_14146f5d0(void*);
 
@@ -45,7 +45,7 @@ struct PairObj {
 
 }  // namespace
 
-extern "C" void* sub_14146ef90(void* a1, const void* a2) {
+extern "C" void* sub_14146ef90(void* a1, const void* a2) throw(...) {
     __assume(a1 != nullptr);
     return ::new (a1) PairObj(*static_cast<const PairObj*>(a2));
 }

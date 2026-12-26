@@ -332,7 +332,7 @@ namespace {
 struct Opaque_1401966e0_arg;
 extern "C" unsigned long long sub_1401998c0(void* param_1, void* param_2);
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
-extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
+extern "C" void BSReadWriteLock_UnlockForRead(void* p) throw(...);  // 140ce3510
 extern "C" long long BSPrecisionTimer_GetTimer(void);  // 140ce43d0
 extern "C" float DAT_1420ccad4;
 typedef long long* ull;

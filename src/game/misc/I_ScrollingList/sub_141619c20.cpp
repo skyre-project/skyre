@@ -17,7 +17,7 @@ struct Struct_141619c20_out {
 static_assert(sizeof(Struct_141619c20_out) == 0x10, "Struct_141619c20_out layout");
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" void* UI_element_ctor_e7a50(UI_element*, UI_element*, unsigned int, const void*);  // 1415e7a50
+extern "C" void* UI_element_ctor_e7a50(UI_element*, UI_element*, unsigned int, const void*) throw(...);  // 1415e7a50
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char vtbl_141b5a398[];
 extern "C" MemoryManager DAT_14369a810;
@@ -47,7 +47,7 @@ struct BoxSizer {
 };
 }
 
-extern "C" void* sub_141619c20(Struct_141619c20_out* out, UI_ScrollingList* parent /* src: GUESS (low) */) {
+extern "C" void* sub_141619c20(Struct_141619c20_out* out, UI_ScrollingList* parent /* src: GUESS (low) */) throw(...) {
     BoxSizer* sizer = new BoxSizer((void*)parent);  // src: GUESS (medium)
     out->unk00 = sizer;
     // default size 55.0f stored in both fields
