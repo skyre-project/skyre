@@ -40,7 +40,7 @@ HDR_EXT = (".h", ".hpp", ".inc")
 INCLUDE_RE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*["<]([^">]+)[">]', re.M)
 ALT_RE = re.compile(r"/alternatename:(sub_[0-9a-f]+)=(\S+)", re.I)
 CALL_RE = re.compile(rb'"/alternatename:(\w+(?:@@\d+)?)=(sub_14[0-9a-f]{7}(?:@@\d+)?)"')      # src/names/function_names.cpp
-ANON_RE = re.compile(r"\?A0x[0-9a-f]{8}")
+ANON_RE = re.compile(r"(?<=\?A0x)[0-9a-f]{8}|(?<=<lambda_)[0-9a-f]{32}")   # the compiler makes these from the path or the text of the source
 
 
 # ------------------------------------------------------------------------------------------------ the toolset
@@ -209,7 +209,7 @@ def normalizer(alias):
 
     def norm(n):
         if n in alias:
-            return ANON_RE.sub("?A0x*", alias[n])
+            return ANON_RE.sub("*", alias[n])
         if "?" in n and byhead:
             # a method's decorated name embedded in another symbol: $unwind$<dec>, $pdata$<dec>, $ip2state$<dec>,
             # EH funclets ?dtor$0@?0?<dec>@4HA, static locals ... -> the same symbol with sub_<va> in its place
@@ -223,7 +223,7 @@ def normalizer(alias):
                         n = n[:p] + alias[dec] + n[p + len(dec):]
                         break
                 p = n.find("?", p + 1)
-        return ANON_RE.sub("?A0x*", n)
+        return ANON_RE.sub("*", n)
     return norm
 
 
