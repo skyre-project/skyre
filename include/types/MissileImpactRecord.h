@@ -11,7 +11,7 @@
 
 
 struct MissileImpactRecord {
-    clib::NiPoint3 impact;                    // 00  NiPoint3  // src: GUESS (confidence: medium) (x: +0x0; y: +0x4; z: +0x8) (old: unk00, unk04, unk08)
+    clib::NiPoint3 impact;                    // 00  NiPoint3  // src: GUESS (confidence: medium) +0x0 (old: unk00, unk04, unk08)
     unsigned char _pad_C[0xC];
     uint8_t hitRefHandle[8];                  // 18  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (resolved to the ref that was hit; checked for being an actor)
     void* hitHavokObject;                     // 20  // src: GUESS (confidence: medium) (its world is locked and its collidable gives the 3D node that was hit)

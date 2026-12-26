@@ -14,7 +14,7 @@ struct CombatNavmeshSearchLocation {
     uint64_t cellId;                          // 00  std::uint64_t  // src: GUESS (confidence: medium) +0x0 (old: unk00)
     uint16_t triangleIndex;                   // 08  std::uint16_t  // src: GUESS (confidence: medium) +0x8 (old: unk08)
     unsigned char _pad_A[0x6];
-    clib::NiPoint3 pos;                       // 10  NiPoint3  // src: GUESS (confidence: medium) (x: +0x10; y: +0x14; z: +0x18) (old: unk10, unk14, unk18)
+    clib::NiPoint3 pos;                       // 10  NiPoint3  // src: GUESS (confidence: medium) +0x10 (old: unk10, unk14, unk18)
     unsigned char _pad_1C[0x4];
     clib::NiPoint3 direction;                 // 20  NiPoint3  // src: GUESS (confidence: medium) (negated and scaled to offset the end point of the path curve)
     float tangentLength;                      // 2C  // src: GUESS (confidence: medium) (a third of it offsets the end point along the direction; float max means none)

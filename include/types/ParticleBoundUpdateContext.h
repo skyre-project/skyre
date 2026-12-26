@@ -13,7 +13,7 @@
 struct ParticleBoundUpdateContext {
     unsigned char _pad_0[0x12];
     uint16_t activeCount;                     // 12  std::uint16_t  // src: GUESS (confidence: medium) +0x12 (old: unk12)
-    clib::NiPoint3 boundCenter;               // 14  NiPoint3  // src: GUESS (confidence: medium) (x: +0x14; y: +0x18; z: +0x1C) (old: unk14, unk18, unk1C)
+    clib::NiPoint3 boundCenter;               // 14  NiPoint3  // src: GUESS (confidence: medium) +0x14 (old: unk14, unk18, unk1C)
     float boundRadius;                        // 20  // src: GUESS (confidence: medium) +0x20 (old: unk20)
     unsigned char _pad_24[0x1C];
     void* unk40;                              // 40

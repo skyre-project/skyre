@@ -20,7 +20,7 @@ struct HavokCachedTransform {
     unsigned char _pad_24[0x9C];
     void* unkC0;                              // C0  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_C8[0x8];
-    clib::NiPoint3 pos;                       // D0  NiPoint3  // src: GUESS (confidence: medium) (x: +0xD0; y: +0xD4; z: +0xD8) (old: unkD0, unkD4, unkD8)
+    clib::NiPoint3 pos;                       // D0  NiPoint3  // src: GUESS (confidence: medium) +0xD0 (old: unkD0, unkD4, unkD8)
     unsigned char _pad_DC[0x14];
     float scaleX;                             // F0  // src: GUESS (confidence: medium) +0xF0 (old: unkF0)
     float scaleY;                             // F4  // src: GUESS (confidence: medium) +0xF4 (old: unkF4)

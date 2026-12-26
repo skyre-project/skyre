@@ -12,7 +12,7 @@
 
 struct NiPosDataKey {
     float time;                               // 00  // src: GUESS (confidence: high) (the current time is compared with the first and last key at this offset)
-    clib::NiPoint3 value;                     // 04  NiPoint3  // src: GUESS (confidence: medium) (x: +0x4; y: +0x8; z: +0xC) (old: unk04, unk08, unk0C)
+    clib::NiPoint3 value;                     // 04  NiPoint3  // src: GUESS (confidence: medium) +0x4 (old: unk04, unk08, unk0C)
 };
 
 static_assert(sizeof(NiPosDataKey) == 0x10, "NiPosDataKey layout");

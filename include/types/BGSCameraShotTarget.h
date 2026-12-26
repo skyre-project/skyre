@@ -16,7 +16,7 @@ struct BGSCameraShotTarget {
     unsigned char _pad_60[0x8];
     int32_t targetHandle;                     // 68  std::int32_t  // src: GUESS (confidence: medium) +0x68 (old: unk68)
     unsigned char _pad_6C[0x34];
-    clib::NiPoint3 target;                    // A0  NiPoint3  // src: GUESS (confidence: medium) (x: +0xA0; y: +0xA4; z: +0xA8) (old: unkA0, unkA4, unkA8)
+    clib::NiPoint3 target;                    // A0  NiPoint3  // src: GUESS (confidence: medium) +0xA0 (old: unkA0, unkA4, unkA8)
     unsigned char _pad_AC[0x4];
 };
 

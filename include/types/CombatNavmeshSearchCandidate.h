@@ -16,7 +16,7 @@ struct CombatNavmeshSearchCandidate {
     BSNavmesh* target;                        // 08  (run time: BSNavmesh)  // src: GUESS (confidence: medium) +0x8 (old: unk08)
     uint16_t navTriangleIndex;                // 10  std::uint16_t  // src: GUESS (confidence: medium) +0x10 (old: unk10)
     unsigned char _pad_12[0x6];
-    clib::NiPoint3 pos;                       // 18  NiPoint3  // src: GUESS (confidence: medium) (x: +0x18; y: +0x1C; z: +0x20) (old: unk18, unk1C, unk20)
+    clib::NiPoint3 pos;                       // 18  NiPoint3  // src: GUESS (confidence: medium) +0x18 (old: unk18, unk1C, unk20)
     unsigned char _pad_24[0x4];
 };
 

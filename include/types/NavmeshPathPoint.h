@@ -16,7 +16,7 @@ struct NavmeshPathPoint {
     unsigned char _pad_A[0x6];
     uint32_t edgeIndex;                       // 10  std::uint32_t  // src: GUESS (confidence: medium) (the triangle edge last crossed, fed to the next crossing test)
     unsigned char _pad_14[0x4];
-    clib::NiPoint3 pos;                       // 18  NiPoint3  // src: GUESS (confidence: medium) (x: +0x18; y: +0x1C; z: +0x20) (old: unk18, unk1C, unk20)
+    clib::NiPoint3 pos;                       // 18  NiPoint3  // src: GUESS (confidence: medium) +0x18 (old: unk18, unk1C, unk20)
     unsigned char _pad_24[0x4];
 };
 

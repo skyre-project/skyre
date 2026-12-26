@@ -15,7 +15,7 @@ struct NavSearchNodePage {
     uint64_t navMesh;                         // 08  std::uint64_t  // src: GUESS (confidence: high) (BuildNodePath stores the query location's navMesh here)
     uint16_t triangle;                        // 10  std::uint16_t  // src: GUESS (confidence: high) (BuildNodePath stores the query location's triangle index here)
     unsigned char _pad_12[0x6];
-    clib::NiPoint3 pos;                       // 18  NiPoint3  // src: GUESS (confidence: medium) (x: +0x18; y: +0x1C; z: +0x20) (old: unk18, unk1C, unk20)
+    clib::NiPoint3 pos;                       // 18  NiPoint3  // src: GUESS (confidence: medium) +0x18 (old: unk18, unk1C, unk20)
     unsigned char _pad_24[0x1C];
     uint64_t nodeKey;                         // 40  std::uint64_t  // src: GUESS (confidence: medium) (BuildNodePath stores the hash key the node is inserted under)
     int64_t unk48;                            // 48  std::int64_t

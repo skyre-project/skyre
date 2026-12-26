@@ -54,7 +54,7 @@ struct CombatAreaRadius : public CombatArea {
     int8_t isEnabled;                         // 2C  std::int8_t  // src: GUESS (confidence: medium) (starts at 1, cleared when the reference is lost or the combatant flees)
     uint8_t isActive;                         // 2D  std::uint8_t  // src: GUESS (confidence: medium) (set from being at high process and not fleeing; saved as the active byte)
     unsigned char _pad_2E[0x2];
-    clib::NiPoint3 location;                  // 30  NiPoint3  // src: GUESS (confidence: medium) (x: +0x30; y: +0x34; z: +0x38) (old: unk30, unk34, unk38)
+    clib::NiPoint3 location;                  // 30  NiPoint3  // src: GUESS (confidence: medium) +0x30 (old: unk30, unk34, unk38)
     unsigned char _pad_3C[0x4];
     uint64_t locationSpace;                   // 40  std::uint64_t  // src: GUESS (confidence: medium) +0x40 (old: unk40)
     float combatAreaStandardRadius;           // 48  // src: EXE +0x48 (old: unk48)

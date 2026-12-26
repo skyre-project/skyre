@@ -12,7 +12,7 @@
 
 struct PathingQueryObject {
     unsigned char _pad_0[0x10];
-    clib::NiPoint3 pos;                       // 10  NiPoint3  // src: GUESS (confidence: medium) (x: +0x10; y: +0x14; z: +0x18) (old: unk10, unk14, unk18)
+    clib::NiPoint3 pos;                       // 10  NiPoint3  // src: GUESS (confidence: medium) +0x10 (old: unk10, unk14, unk18)
     unsigned char _pad_1C[0x3C];
     uint32_t flags;                           // 58  std::uint32_t  // src: GUESS (confidence: medium) +0x58 (old: unk58)
     uint32_t goalPointY;                      // 5C  std::uint32_t  // src: GUESS (confidence: medium) (second word of the own point returned when useGoalPoint is set)

@@ -12,7 +12,7 @@
 
 struct DetectionSoundEvent {
     int32_t soundId;                          // 00  std::int32_t  // src: GUESS (confidence: medium) +0x0 (old: unk00)
-    clib::NiPoint3 pos;                       // 04  NiPoint3  // src: GUESS (confidence: medium) (x: +0x4; y: +0x8; z: +0xC) (old: unk04, unk08, unk0C)
+    clib::NiPoint3 pos;                       // 04  NiPoint3  // src: GUESS (confidence: medium) +0x4 (old: unk04, unk08, unk0C)
     unsigned char _pad_10[0x4];
     uint32_t flags;                           // 14  std::uint32_t  // src: GUESS (confidence: medium) +0x14 (old: unk14)
 };

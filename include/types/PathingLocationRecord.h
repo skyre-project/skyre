@@ -13,7 +13,7 @@ struct BSPathingCell;
 struct Struct_1411b70d0;
 
 struct PathingLocationRecord {
-    clib::NiPoint3 pos;                       // 00  NiPoint3  // src: GUESS (confidence: medium) (x: +0x0; y: +0x4; z: +0x8) (old: unk00, unk04, unk08)
+    clib::NiPoint3 pos;                       // 00  NiPoint3  // src: GUESS (confidence: medium) +0x0 (old: unk00, unk04, unk08)
     unsigned char _pad_C[0x4];
     void* navMeshInfo;                        // 10  // src: GUESS (confidence: high) (chosen navmesh info; BSNavmeshInfo_GetNavMesh is called on it)
     Struct_1411b70d0* candidateNavMeshInfos;  // 18  (retail code: Struct_1411b70d0)  // src: GUESS (confidence: high) (array of navmesh infos; resolving picks one into the single slot and clears this)
