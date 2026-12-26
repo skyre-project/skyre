@@ -1,6 +1,6 @@
 // name: BSScript::NativeFunction1<TESQuest,void,bool>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction1@VTESQuest@@X_N@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction1@VTESQuest@@X_N@BSScript)
 // Reconstruct sub_140a61c20: Papyrus native call dispatcher and empty-variable return initializer
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/NativeFunction1.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -62,7 +62,7 @@ struct Variant {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140a61c20(NativeFunction1* a1, unsigned* a2, Opaque_140a61c20_a3* a3, unsigned a4, unsigned long long* a5, PendingScriptNode* a6) {
+extern "C" unsigned int sub_140a61c20(NativeFunction1* a1, unsigned* a2, Opaque_140a61c20_a3* a3, unsigned a4, unsigned long long* a5, BSScript__StackFrame* a6) {
     unsigned idx = BSScript_Stack_GetPageForFrame(a6->parent, a6);
     bool flag;
     if (a6->size > 0) {

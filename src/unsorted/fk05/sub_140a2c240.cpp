@@ -1,6 +1,6 @@
 // name: BSScript::NativeFunction1<BSScript::StaticFunctionTag,void,Actor *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_140a2c240: BSScript native function wrapper (1 optional arg, type 0x3E, void return)
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/BSScript__Object.h"
 #include "types/SkyrimScript__HandlePolicy.h"
 #include "types/NativeFunction1.h"
@@ -56,7 +56,7 @@ struct TempVar {
 };
 }  // namespace
 
-extern "C" bool sub_140a2c240(NativeFunction1* a1, void* a2, Opaque_140a2c240_a3* a3, unsigned int a4, unsigned long long* a5, PendingScriptNode* a6) {
+extern "C" bool sub_140a2c240(NativeFunction1* a1, void* a2, Opaque_140a2c240_a3* a3, unsigned int a4, unsigned long long* a5, BSScript__StackFrame* a6) {
     (void)a2;
     unsigned int idx = BSScript_Stack_GetPageForFrame(a6->parent, a6);
     void* arg0 = 0;

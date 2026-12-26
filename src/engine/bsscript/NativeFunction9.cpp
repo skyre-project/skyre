@@ -1,6 +1,6 @@
 // NativeFunction9: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction9.h
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "stored_function.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
 #include "types/NativeFunction9.h"
@@ -88,7 +88,7 @@ inline unsigned VType(unsigned typeId /* src: GUESS (medium) */) {
 }
 // Reads argument i as a bool: true only if it is a Bool-typed variable with nonzero payload.
 inline bool ArgBool(char* argsArg /* src: GUESS (medium) */, unsigned i /* src: GUESS (medium) */, unsigned n /* src: GUESS (medium) */) {
-    PendingScriptNode* args = (PendingScriptNode*)argsArg;
+    BSScript__StackFrame* args = (BSScript__StackFrame*)argsArg;
     if (args->size <= i) return false;
     Struct_140a0d2b0_ArgBool_argVar* argVar = (Struct_140a0d2b0_ArgBool_argVar*)BSScript_Stack_GetStackFrameVariable(*(char**)args, args, i, n);  // src: GUESS (low)
     return VType(*(unsigned*)argVar) == 5 && argVar->unk08 != 0;  // src: GUESS (low)
@@ -140,7 +140,7 @@ __forceinline unsigned GetRawType(const Variable* v) {
 }
 
 __forceinline float UnpackFloat(void* frameArg, unsigned idx, unsigned offset) {
-    PendingScriptNode* frame = (PendingScriptNode*)frameArg;
+    BSScript__StackFrame* frame = (BSScript__StackFrame*)frameArg;
     if (frame->size <= idx)
         return 0.0f;
     Variable* v = (Variable*)((long long (*)(char* self, void* a, void* b, unsigned idx))BSScript_Stack_GetStackFrameVariable)(*(char**)frame, frame, (void*)(uintptr_t)idx, offset);
@@ -226,7 +226,7 @@ NativeFunction9* NativeFunction9::DeletingDtor_StaticFunctionTag(unsigned char d
 // sub_140a2e4d0  name: BSScript::NativeFunction9<BSScript::StaticFunctionTag,void,bool,bool,bool,bool,bool,bool,bool,bool,unsigned int>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction9@UStaticFunctionTag@BSScript@@X_N_N_N_N_N_N_N_NI@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction9@UStaticFunctionTag@BSScript@@X_N_N_N_N_N_N_N_NI@BSScript)
 // sub_140a2e4d0: native-function thunk; reads eight bools and an int arg and calls the function pointer at this+0x50, returns the cached none-variant.
 char NativeFunction9::MarshallAndDispatch(void* unk2 /* src: GUESS (low) */, void* callee /* src: GUESS (low) */, unsigned a4 /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, char* args__p /* src: GUESS (medium) */) {
-    PendingScriptNode* args = (PendingScriptNode*)args__p;
+    BSScript__StackFrame* args = (BSScript__StackFrame*)args__p;
     SKD_FN(140a2e4d0);
     unsigned argCount = BSScript_Stack_GetPageForFrame((char*)args->parent, args);  // src: GUESS (low)
     bool flag0 = ArgBool((char*)args, 0, argCount);  // src: GUESS (low)
@@ -265,7 +265,7 @@ NativeFunction9* NativeFunction9::DeletingDtor_TESObjectREFR(unsigned char flags
 // sub_140a5cea0  name: BSScript::NativeFunction9<TESObjectREFR,void,float,float,float,float,float,float,float,float,float>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction9@VTESObjectREFR@@XMMMMMMMMM@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction9@VTESObjectREFR@@XMMMMMMMMM@BSScript)
 // sub_140a5cea0: Papyrus native function invoker (void return, 9 float parameters)
 unsigned int NativeFunction9::MarshallAndDispatch(unsigned* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, void* arStackFrame__p /* name src: FO4_PDB */) {
-    PendingScriptNode* arStackFrame = (PendingScriptNode*)arStackFrame__p;
+    BSScript__StackFrame* arStackFrame = (BSScript__StackFrame*)arStackFrame__p;
     SKD_FN(140a5cea0);
     unsigned offset = BSScript_Stack_GetPageForFrame((char*)arStackFrame->parent, arStackFrame);  // src: GUESS (medium)
 

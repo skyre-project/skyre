@@ -1,7 +1,7 @@
 // NativeFunction5: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction5.h
 #include "types/BSScript__Stack.h"
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/BSScript__Object.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
 #include "types/NativeFunction5.h"
@@ -206,7 +206,7 @@ NativeFunction5* NativeFunction5::DeletingDtor_BGSKeyword_BGSLocationTESObjectRE
 // sub_140a166e0  name: BSScript::NativeFunction5<BGSKeyword,void,BGSLocation *,TESObjectREFR *,TESObjectREFR *,unsigned int,unsigned int>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
 // sub_140a166e0: Papyrus native function binder dispatch wrapper (6-arg, 2 optional int args)
 unsigned int NativeFunction5::MarshallAndDispatch_140a166e0(int* objectHandle /* src: GUESS (low) */, long long baseValue /* src: GUESS (low) */, unsigned int stackID /* src: GUESS (low) */, unsigned long long* resultValue /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
-    PendingScriptNode* frame = (PendingScriptNode*)frame__p;
+    BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a166e0);
     unsigned int typeTag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);  // src: GUESS (low)
     long long objectPtr = BSScript_TypeTraits_BGSLocation_GetFromStackFrame((char*)frame, 0, typeTag);  // src: GUESS (low)
@@ -260,7 +260,7 @@ unsigned int NativeFunction5::MarshallAndDispatch_140a166e0(int* objectHandle /*
 // sub_140a16960  name: BSScript::NativeFunction5<BGSKeyword,bool,BGSLocation *,TESObjectREFR *,TESObjectREFR *,unsigned int,unsigned int>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // Papyrus native function binder thunk (3 object/handle args, 2 int args, bool return)
 bool NativeFunction5::CallNativeFunction_Bool_3Obj_2Int(int* objHandle /* src: GUESS (low) */, void* vmCtx /* src: GUESS (medium) */, unsigned int funcId /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* args__p /* src: GUESS (medium) */) {
-    PendingScriptNode* args = (PendingScriptNode*)args__p;
+    BSScript__StackFrame* args = (BSScript__StackFrame*)args__p;
     SKD_FN(140a16960);
     unsigned int typeTag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)args->parent, (unsigned long long)args);  // src: GUESS (medium)
     long long arg0 = ((long long (*)(char*, unsigned, unsigned, void*))BSScript_TypeTraits_BGSLocation_GetFromStackFrame)((char*)args, 0, typeTag, vmCtx);  // src: GUESS (low)

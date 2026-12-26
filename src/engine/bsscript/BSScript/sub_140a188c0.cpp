@@ -1,6 +1,6 @@
 // name: BSScript::TypeTraits<BGSKeyword *>::GetFromStackFrame  // src: LE_MAP (matched by hand, confidence: high: body, callers, RTTI of the calling NativeFunction classes; BSScript::TypeTraits<BGSKeyword *>::GetFromStackFrame: gets the object of the form type 0x4 behind one argument of the stack frame; the native functions with this type use it)
 // sub_140a188c0: bounds-checked lookup via sub_14149e860, tag test, then two vtable-dispatched checks on DAT_1433d3750.
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
 #include "types/SkyrimScript__HandlePolicy.h"
 #include "types/BGSKeyword.h"
@@ -13,7 +13,7 @@ extern "C" unsigned int* sub_141490780(void* p);
 extern "C" long long BSScript_Stack_GetStackFrameVariable(BSScript__Stack* self, void* a, void* b, unsigned int idx);  // 14149e860
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
 
-extern "C" BGSKeyword* sub_140a188c0(PendingScriptNode* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned slot /* src: GUESS (low) */) {
+extern "C" BGSKeyword* sub_140a188c0(BSScript__StackFrame* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned slot /* src: GUESS (low) */) {
     // bounds check against the count stored at +0x38
     if (index >= self->size)
         return nullptr;

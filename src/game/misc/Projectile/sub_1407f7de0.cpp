@@ -8,7 +8,7 @@
 #include "ref_handle.h"
 #include "types/GarbageCollector.h"
 #include "types/Projectile.h"
-#include "types/ProjectileManagerState.h"
+#include "types/Projectile__Manager.h"
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
 
@@ -173,7 +173,7 @@ __forceinline void RemoveFinished(Manager* manager) {
 
 }  // namespace
 
-extern "C" void sub_1407f7de0(ProjectileManagerState* state /* src: GUESS (high) */, float* seconds /* src: GUESS (high) */) {
+extern "C" void sub_1407f7de0(Projectile__Manager* state /* src: GUESS (high) */, float* seconds /* src: GUESS (high) */) {
     if (g_HealthDamageFunctor_QueueDamageEntry_data) g_Projectile_Manager_Update_f7de0_BSTArrayBase = 0;
     const unsigned kProjectileTag = 0x6D;
     const MemoryTag tag(kProjectileTag);

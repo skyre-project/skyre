@@ -1,6 +1,6 @@
 // NativeFunction2: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction2.h
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
 #include "types/NativeFunction2.h"
 
@@ -66,7 +66,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_Actor_TESFactionInt(char deleteFl
 // sub_140a11980  name: BSScript::NativeFunction2<Actor,void,TESFaction *,int>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
 // sub_140a11980: dispatches via obj->fn(+0x50) with resolved idx/variant data; returns success flag.
 long long NativeFunction2::Invoke(unsigned* argList /* src: GUESS (low) */, long long context /* src: GUESS (low) */, unsigned slotIndex /* src: GUESS (low) */, long long result /* src: GUESS (low) */, char* self__p /* src: GUESS (medium) */) {
-    PendingScriptNode* self = (PendingScriptNode*)self__p;
+    BSScript__StackFrame* self = (BSScript__StackFrame*)self__p;
     SKD_FN(140a11980);
     unsigned varIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)self->parent, (unsigned long long)self);  // src: GUESS (medium)
     long long payload = BSScript_Stack_GetFrameVariableObjectHandle((char*)self, 0u, varIdx, context);  // src: GUESS (medium)

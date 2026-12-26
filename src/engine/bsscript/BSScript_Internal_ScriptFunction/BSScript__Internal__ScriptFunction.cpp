@@ -65,7 +65,7 @@ namespace {
 struct Opaque_1414e5600_def;
 
 // Opaque_1414e5250_buffer: an object the code only passes on; src: SHAPE (class not known)
-struct BSScriptBytecodeCursor;
+struct BSScript__ByteCode__PackedInstructionStream;
 struct BSStringPool__Entry;
 struct Opaque_1414e5250_buffer;
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
@@ -76,7 +76,7 @@ extern "C" void BSScript_IFunction_dtor_aa390(void* p);  // 1414aa390
 extern "C" void BSScript_ParameterArray_Init(void* p);  // 1414dcfd0
 extern "C" void BSScript_Internal_VDescTable_RemoveTable(s64* slot);  // 1414dd0d0
 extern "C" void sub_1414a3130(void* p);
-extern "C" void BSScript_ByteCode_PackedInstructionStream_dtor(BSScriptBytecodeCursor* a1);  // 1414a3150
+extern "C" void BSScript_ByteCode_PackedInstructionStream_dtor(BSScript__ByteCode__PackedInstructionStream* a1);  // 1414a3150
 extern "C" void BSScript_ByteCode_PackedInstructionStream_Adopt(void* dst, void* src);  // 1414a3170
 extern "C" void sub_1414dd140(void* dst, void* src);
 extern "C" char vtbl_141b2e990[];
@@ -107,7 +107,7 @@ struct M1 {
 struct M2 {  // code stream {u32 bits; u16; u8; u8; u64* buf}: 8-aligned, retail +0x48
     unsigned long long d[2];
     __forceinline M2() { sub_1414a3130(this); }
-    __forceinline ~M2() { BSScript_ByteCode_PackedInstructionStream_dtor((BSScriptBytecodeCursor*)this); }
+    __forceinline ~M2() { BSScript_ByteCode_PackedInstructionStream_dtor((BSScript__ByteCode__PackedInstructionStream*)this); }
 };
 struct Fn : FnBase {
     FS name;
@@ -326,7 +326,7 @@ BSScript__Internal__ScriptFunction* BSScript__Internal__ScriptFunction::Destruct
     MemoryManager_Instance_cbuffer.Deallocate(lineNumbers, false);
     BSFixedString_Release(&this->sourceFileName);
     BSFixedString_Release(&this->docString);
-    BSScript_ByteCode_PackedInstructionStream_dtor((BSScriptBytecodeCursor*)&this->instructions);
+    BSScript_ByteCode_PackedInstructionStream_dtor((BSScript__ByteCode__PackedInstructionStream*)&this->instructions);
     BSScript_Internal_VDescTable_RemoveTable((s64*)&this->descTable);
     BSFixedString_Release(&this->stateName);
     BSFixedString_Release(&this->objName);

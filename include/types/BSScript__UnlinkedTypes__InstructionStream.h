@@ -7,13 +7,13 @@
 #include "skd.h"
 #include "types/_nested.h"
 
-struct BSScriptBytecodeCursor;  // classhdr: method type
+struct BSScript__ByteCode__PackedInstructionStream;  // classhdr: method type
 struct BSScript__UnlinkedTypes__InstructionStream__InstructionFunctor;  // classhdr: method type
 struct BSScript__ErrorLogger;  // classhdr: method type
 struct BSScript__UnlinkedTypes__InstructionStream {
     SKD_METHOD void Destruct_1414d7400();               // sub_1414d7400
     SKD_METHOD unsigned char Clear();                   // sub_1414d7570
-    SKD_METHOD unsigned* BuildLinkedStreamAndClearSelf(BSScriptBytecodeCursor* out /* src: GUESS (medium) */); // sub_1414d7d00
+    SKD_METHOD unsigned* BuildLinkedStreamAndClearSelf(BSScript__ByteCode__PackedInstructionStream* out /* src: GUESS (medium) */); // sub_1414d7d00
     SKD_METHOD void ForEachInstruction(BSScript__UnlinkedTypes__InstructionStream__InstructionFunctor* visitor /* src: GUESS (medium) */); // sub_1414d85d0
     SKD_METHOD void AddToStringTable(void* outputSet__p); // sub_1414d86c0
     SKD_METHOD unsigned char WriteToStorage(void* source__p, void* target__p); // sub_1414d8700

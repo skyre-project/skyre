@@ -1,7 +1,7 @@
 // GarbageCollector: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GarbageCollector.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with GarbageCollector.cpp.
-#include "types/GarbageCollectionState.h"
+#include "types/GarbageCollection.h"
 #include "types/GarbageCollector.h"
 #include <intrin.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
@@ -40,13 +40,13 @@ void GarbageCollector::QueueRelease(void** p2 /* src: GUESS (medium) */) {
     TagScope tagScope(0x59);  // src: GUESS (medium)
     BSRecursiveLock_Lock(this->garbageCollection, 0);
     if (tlsBlock->unk678 != 0) {
-        GarbageCollectionState* gc = (GarbageCollectionState*)this->garbageCollection;  // src: GUESS (medium)
-        void** arr = &gc->unk08;  // src: GUESS (medium)
+        GarbageCollection* gc = this->garbageCollection;  // src: GUESS (medium)
+        void** arr = &gc->queuedObjects.data;  // src: GUESS (medium)
         struct {
             void* vt;  // src: GUESS (low)
             void* a;  // src: GUESS (low)
         } fn = {vtbl_1417e16e8, arr};  // src: GUESS (low)
-        unsigned idx = BSTArrayBase_AddUninitialized(&gc->deferredReleaseCount, &fn, gc->unk10, 8);  // src: GUESS (low)
+        unsigned idx = BSTArrayBase_AddUninitialized(&gc->queuedObjects.size, &fn, gc->queuedObjects.capacity, 8);  // src: GUESS (low)
         if (idx != 0xFFFFFFFFu) {
             ((char**)*arr)[idx] = (char*)*p2;
             if ((*p2)) _InterlockedIncrement((long*)&((Struct_14064e070_p2*)(*p2))->unk08[0]);

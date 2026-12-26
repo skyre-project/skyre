@@ -2,7 +2,7 @@
 // sub_1409fdfd0: bounds-checked lookup into a table of 0x... entries; for entries of kind 1 that
 // carry a non-null sub-object, consult the global service at DAT_1433d3750 and return its result.
 #include "types/BSScript__IObjectHandlePolicy.h"
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/TESObjectREFR.h"
 #include "types/SkyrimScript__HandlePolicy.h"
 #include "global_names.h"  // global names
@@ -11,7 +11,7 @@ extern "C" unsigned int* BSScript_Stack_GetStackFrameVariable(void* tbl, void* s
 extern "C" unsigned int* sub_141490780(void* entry);
 extern "C" unsigned long long BSScript_Object_GetHandle(void* obj);  // 14148e250
 
-extern "C" TESObjectREFR* sub_1409fdfd0(PendingScriptNode* self, unsigned int idx /* src: GUESS (medium) */, unsigned int tag /* src: GUESS (medium) */) {
+extern "C" TESObjectREFR* sub_1409fdfd0(BSScript__StackFrame* self, unsigned int idx /* src: GUESS (medium) */, unsigned int tag /* src: GUESS (medium) */) {
     // Out-of-range index yields no result.
     if (self->size <= idx)
         return nullptr;

@@ -1,6 +1,6 @@
 // name: BSScript::NativeFunction0<BSScript::StaticFunctionTag,unsigned int>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction0@UStaticFunctionTag@BSScript@@I@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction0@UStaticFunctionTag@BSScript@@I@BSScript)
 // sub_140a64a10: calls a virtual getter on a1, builds a 2-qword Variant {3, result} and passes it to sub_141491b00, then destroys it.
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/NativeFunction0.h"
 
 // Opaque_140a64a10_arg: an object the code only passes on; src: SHAPE (class not known)
@@ -17,7 +17,7 @@ struct Guard /* src: GUESS (medium) */ {
 };
 }
 
-extern "C" char sub_140a64a10(NativeFunction0* self /* src: GUESS (medium) */, unsigned long long arSelf /* name src: FO4_PDB */, Opaque_140a64a10_arg* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, PendingScriptNode* arStackFrame /* name src: FO4_PDB */) {
+extern "C" char sub_140a64a10(NativeFunction0* self /* src: GUESS (medium) */, unsigned long long arSelf /* name src: FO4_PDB */, Opaque_140a64a10_arg* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, BSScript__StackFrame* arStackFrame /* name src: FO4_PDB */) {
     Guard g;  // src: GUESS (medium)
     BSScript_Stack_GetPageForFrame(arStackFrame->parent, arStackFrame);
     // function pointer stored at +0x50 of self (not a vtable slot), called with (arg, flags, 0)

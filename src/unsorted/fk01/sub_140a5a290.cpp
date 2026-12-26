@@ -1,6 +1,6 @@
 // name: BSScript::NativeFunction2<TESObjectREFR,void,bool,bool>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction2@VTESObjectREFR@@X_N_N@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction2@VTESObjectREFR@@X_N_N@BSScript)
 // sub_140a5a290: unpacks two bool script arguments and invokes a native callback
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/NativeFunction2.h"
 #include <stdint.h>
 
@@ -61,7 +61,7 @@ __forceinline bool UnpackBool(const unsigned* v) {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140a5a290(NativeFunction2* a1, unsigned* a2, Opaque_140a5a290_a3* a3, unsigned a4, unsigned long long* a5, PendingScriptNode* a6) {
+extern "C" unsigned int sub_140a5a290(NativeFunction2* a1, unsigned* a2, Opaque_140a5a290_a3* a3, unsigned a4, unsigned long long* a5, BSScript__StackFrame* a6) {
     unsigned off = BSScript_Stack_GetPageForFrame(a6->parent, a6);
     unsigned count = a6->size;
     bool arg0;

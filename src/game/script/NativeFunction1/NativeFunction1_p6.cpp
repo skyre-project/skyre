@@ -1,7 +1,7 @@
 // NativeFunction1: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction1.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NativeFunction1.cpp.
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/TESGlobal.h"
 #include "types/TESForm.h"
 #include "types/TESFaction.h"
@@ -149,7 +149,7 @@ char NativeFunction1::MarshallAndDispatch_Actor_TESFaction_ToInt(void* ctx /* sr
 // sub_140a10ba0  name: BSScript::NativeFunction1<Actor,bool,TESForm *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
 // sub_140a10ba0: dispatch through this->vfn[0x50] over a looked-up record, store result into a5 via Variant.
 char NativeFunction1::MarshallAndDispatch_Actor_TESForm_ToBool(unsigned* lookup /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, unsigned long long* key__p /* src: GUESS (low) */) {
-    PendingScriptNode* key = (PendingScriptNode*)key__p;
+    BSScript__StackFrame* key = (BSScript__StackFrame*)key__p;
     SKD_FN(140a10ba0);
     unsigned long long result[4];  // src: GUESS (medium) Variant payload, copied to out
     unsigned keyId = BSScript_Stack_GetPageForFrame((char*)key->parent, (unsigned long long)(key));  // src: GUESS (low)
@@ -168,7 +168,7 @@ char NativeFunction1::MarshallAndDispatch_Actor_TESForm_ToBool(unsigned* lookup 
 // sub_140a15870  name: BSScript::NativeFunction1<BGSBaseAlias,void,float>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction1@VBGSBaseAlias@@XM@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction1@VBGSBaseAlias@@XM@BSScript)
 // sub_140a15870: cloned from sub_140a1ecf0 (same instruction shape; address references re-pointed by shapeclone.py)
 unsigned int NativeFunction1::MarshallAndDispatch_BGSBaseAlias(int* lookup /* src: GUESS (low) */, long long arg /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, long long outVariant /* src: GUESS (low) */, unsigned long long* frame__p /* src: GUESS (low) */) {
-    PendingScriptNode* frame = (PendingScriptNode*)frame__p;
+    BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a15870);
     Guard g;
     unsigned tableIndex = BSScript_Stack_GetPageForFrame((char*)frame->parent, (unsigned long long)(frame));  // src: GUESS (low)
@@ -211,7 +211,7 @@ unsigned int NativeFunction1::MarshallAndDispatch_BGSBaseAlias(int* lookup /* sr
 
 // sub_140a1ecf0  name: BSScript::NativeFunction1<BGSSoundCategory,void,float>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction1@VBGSSoundCategory@@XM@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction1@VBGSSoundCategory@@XM@BSScript)
 unsigned int NativeFunction1::MarshallAndDispatch_BGSSoundCategory(int* arSelf /* name src: FO4_PDB */, long long arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, long long arRetVal /* name src: FO4_PDB */, unsigned long long* arStackFrame__p /* name src: FO4_PDB */) {
-    PendingScriptNode* arStackFrame = (PendingScriptNode*)arStackFrame__p;
+    BSScript__StackFrame* arStackFrame = (BSScript__StackFrame*)arStackFrame__p;
     SKD_FN(140a1ecf0);
     Guard_140a1ecf0 g;  // src: GUESS (low)
     unsigned idx = BSScript_Stack_GetPageForFrame((char*)arStackFrame->parent, (unsigned long long)(arStackFrame));  // src: GUESS (medium)
@@ -254,7 +254,7 @@ unsigned int NativeFunction1::MarshallAndDispatch_BGSSoundCategory(int* arSelf /
 // sub_140a30350  name: BSScript::NativeFunction1<BGSListForm,int,TESForm *>::MarshallAndDispatch  // src: FO4_PDB (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
 // sub_140a30350: resolves via a1+0x50 callback, builds a 3-tagged Variant result into a5 (returns true if found)
 char NativeFunction1::ResolveVariantResult(int* key /* src: GUESS (low) */, long long ctx /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */, void* out /* src: GUESS (medium) */, unsigned long long* tableRef__p /* src: GUESS (low) */) {
-    PendingScriptNode* tableRef = (PendingScriptNode*)tableRef__p;
+    BSScript__StackFrame* tableRef = (BSScript__StackFrame*)tableRef__p;
     SKD_FN(140a30350);
     char result /* src: GUESS (high) */ = 0;
     unsigned int formId /* src: GUESS (medium) */ = BSScript_Stack_GetPageForFrame((char*)tableRef->parent, (unsigned long long)(tableRef));
@@ -323,7 +323,7 @@ unsigned int NativeFunction1::ResolveAndDispatch(void* arSelf /* name src: FO4_P
 // sub_140a3ad20  name: BSScript::NativeFunction1<TESImageSpaceModifier,void,float>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction1@VTESImageSpaceModifier@@XM@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction1@VTESImageSpaceModifier@@XM@BSScript)
 // sub_140a3ad20: cloned from sub_140a1ecf0 (same instruction shape; address references re-pointed by shapeclone.py)
 unsigned int NativeFunction1::MarshallAndDispatch_TESImageSpaceModifier(int* arSelf /* name src: FO4_PDB */, long long arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, long long arRetVal /* name src: FO4_PDB */, unsigned long long* arStackFrame__p /* name src: FO4_PDB */) {
-    PendingScriptNode* arStackFrame = (PendingScriptNode*)arStackFrame__p;
+    BSScript__StackFrame* arStackFrame = (BSScript__StackFrame*)arStackFrame__p;
     SKD_FN(140a3ad20);
     Guard_140a3ad20 guard;  // src: GUESS (medium)
     unsigned slotIndex = BSScript_Stack_GetPageForFrame((char*)arStackFrame->parent, (unsigned long long)(arStackFrame));  // src: GUESS (medium)
@@ -367,7 +367,7 @@ unsigned int NativeFunction1::MarshallAndDispatch_TESImageSpaceModifier(int* arS
 // sub_140a40460  name: BSScript::NativeFunction1<TESObjectCELL,void,float>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction1@VTESObjectCELL@@XM@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction1@VTESObjectCELL@@XM@BSScript)
 // sub_140a40460: cloned from sub_140a1ecf0 (same instruction shape; address references re-pointed by shapeclone.py)
 unsigned int NativeFunction1::MarshallAndDispatch_TESObjectCELL_Float(int* arSelf /* name src: FO4_PDB */, long long arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, long long arRetVal /* name src: FO4_PDB */, unsigned long long* arStackFrame__p /* name src: FO4_PDB */) {
-    PendingScriptNode* arStackFrame = (PendingScriptNode*)arStackFrame__p;
+    BSScript__StackFrame* arStackFrame = (BSScript__StackFrame*)arStackFrame__p;
     SKD_FN(140a40460);
     Guard_140a40460 g;
     unsigned slot = BSScript_Stack_GetPageForFrame((char*)arStackFrame->parent, (unsigned long long)(arStackFrame));  // src: GUESS (low)

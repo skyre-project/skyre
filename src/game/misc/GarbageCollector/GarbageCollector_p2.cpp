@@ -8,7 +8,7 @@
 #include "types/BipedAnim.h"
 #include "polymorphic_object.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
-#include "types/GarbageCollectionState.h"
+#include "types/GarbageCollection.h"
 #include "types/GarbageCollector.h"
 #include "mem_tag_high_counted_ref_rwlock.h"
 #include "types/BSFadeNode.h"
@@ -260,7 +260,7 @@ void GarbageCollector::Add(long long* obj /* src: GUESS (medium) */) {
             ((PolymorphicObject*)obj)->DeletingDtor(1);
         } else {
             BSRecursiveLock_Lock((unsigned*)this->garbageCollection, 0);
-            GarbageCollectionState* owner = (GarbageCollectionState*)this->garbageCollection;  // src: GUESS (medium) (owner of the BSTArray at +0x20)
+            GarbageCollection* owner = this->garbageCollection;  // src: GUESS (medium) (owner of the BSTArray at +0x20)
             Functor functor((char*)&owner->queuedForms);  // src: GUESS (low) (functor over the array slot)
             unsigned index;  // src: GUESS (medium) (array insert index)
             try {
@@ -290,7 +290,7 @@ void GarbageCollector::Add(BSFadeNode* object /* src: GUESS (medium) */) {
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (medium)
     BSRecursiveLock_Lock((unsigned*)this->garbageCollection, 0);
     if (tlsBlock->unk678 != 0) {
-        GarbageCollectionState* owner = (GarbageCollectionState*)this->garbageCollection;  // src: GUESS (medium)
+        GarbageCollection* owner = this->garbageCollection;  // src: GUESS (medium)
         Functor f((char*)&owner->queuedNodes);
         unsigned idx;  // src: GUESS (medium)
         try {
@@ -349,7 +349,7 @@ void GarbageCollector::QueueDeferredRelease(long long* pendingItem /* src: GUESS
         }
     }
     *pendingItem = 0;
-    GarbageCollectionState* ownerLock = (GarbageCollectionState*)this->garbageCollection;  // src: GUESS (medium) -- recursive spin lock owner
+    GarbageCollection* ownerLock = this->garbageCollection;  // src: GUESS (medium) -- recursive spin lock owner
     _mm_lfence();
     if (ownerLock->lockWord == GetCurrentThreadId()) {
         if (ownerLock->lockCount == 1) {
@@ -395,7 +395,7 @@ unsigned GarbageCollector::DeferredRelease(volatile long** lockRef /* src: GUESS
         }
     }
     // Lock word: owner thread id plus recursion count; release only if this thread owns it.
-    GarbageCollectionState* lockWord = (GarbageCollectionState*)this->garbageCollection;  // src: GUESS (low)
+    GarbageCollection* lockWord = this->garbageCollection;  // src: GUESS (low)
     _mm_lfence();
     if (lockWord->lockWord == GetCurrentThreadId()) {
         if ((unsigned int)lockWord->lockCount == 1) {
@@ -451,10 +451,10 @@ void GarbageCollector::RegisterHandle(long long* item /* src: GUESS (medium) */)
 // sub_14064eab0: release refcounted array at this->+0x10->+0x80 (count +0x90), then unlock owned lock at +0x10.
 void GarbageCollector::FlushGarbage() {
     SKD_FN(14064eab0);
-    GarbageCollectionState* garbageCollection = (GarbageCollectionState*)this->garbageCollection;  // src: GUESS (medium)
+    GarbageCollection* garbageCollection = this->garbageCollection;  // src: GUESS (medium)
     if (garbageCollection->queuedUniqueObjects.size) {
         BSRecursiveLock_Lock((unsigned*)garbageCollection, 0);
-        GarbageCollectionState* gcRef = (GarbageCollectionState*)this->garbageCollection;  // src: GUESS (medium)
+        GarbageCollection* gcRef = this->garbageCollection;  // src: GUESS (medium)
         volatile long** entries = (volatile long**)gcRef->queuedUniqueObjects.data;  // src: GUESS (medium)
         if (entries) {
             unsigned count = gcRef->queuedUniqueObjects.size;  // src: GUESS (medium)
@@ -471,7 +471,7 @@ void GarbageCollector::FlushGarbage() {
             }
             gcRef->queuedUniqueObjects.size = 0;
         }
-        GarbageCollectionState* gcLock = (GarbageCollectionState*)this->garbageCollection;  // src: GUESS (medium)
+        GarbageCollection* gcLock = this->garbageCollection;  // src: GUESS (medium)
         _mm_lfence();
         // Owner thread id at +0, recursion count at +4.
         if (gcLock->lockWord == GetCurrentThreadId()) {
@@ -698,12 +698,12 @@ void* GarbageCollector::Construct() {
 // sub_14064f140: scans a handle array under a gated state, releases refs; returns bool flag.
 char GarbageCollector::HasInvalidHandles() {
     SKD_FN(14064f140);
-    GarbageCollectionState* state = (GarbageCollectionState*)this->garbageCollection;  // GarbageCollection state block // src: GUESS (medium)
-    if (state->deferredReleaseCount || state->queuedForms.size || state->queuedNodes.size || state->unk78 ||
-        state->queuedNavMeshCount || state->unkA8 || state->unkC0)
+    GarbageCollection* state = this->garbageCollection;  // GarbageCollection state block // src: GUESS (medium)
+    if (state->queuedObjects.size || state->queuedForms.size || state->queuedNodes.size || state->queuedBipedAnims.size ||
+        state->queuedNavMeshes.size || state->queuedFiles.size || state->unkB0.size)
         return 1;
     char bad = 0;  // set when a handle is invalid; ends the scan (src: GUESS (low))
-    unsigned handleCount = state->handleCount;  // src: GUESS (medium)
+    unsigned handleCount = state->queuedRefHandles.size;  // src: GUESS (medium)
     if (handleCount) {
         for (unsigned i = 0; i < handleCount; ++i) {  // src: GUESS (high)
             if (bad)

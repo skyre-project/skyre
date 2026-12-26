@@ -11,7 +11,6 @@
 #include <windows.h>
 #include <math.h>
 #include "global_names.h"  // global names
-#include "types/ProjectileManagerState.h"
 #include "types/MemoryManager.h"
 #include "types/ImageSpaceManager.h"
 #include "types/Struct_1414eb110.h"
@@ -77,14 +76,14 @@ long long Projectile__Manager::Update(float value /* src: GUESS (low) */) {
 
 // sub_1407f7600  name: Projectile::Manager::Manager  // src: FO4_PDB (??0Manager@Projectile@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.9, gap 9.6)
 // Initializes projectile-update subsystem objects at a1, creates the ProjectileUpdate object, and swaps it into the global.
-ProjectileManagerState* Projectile__Manager::Manager() {
+Projectile__Manager* Projectile__Manager::Manager() {
     SKD_FN(1407f7600);
-    ProjectileManagerState* self /* src: GUESS (medium) */ = (ProjectileManagerState*)this;
+    Projectile__Manager* self /* src: GUESS (medium) */ = this;
     unsigned char strInitialized = 0;  // src: GUESS (medium) set once the name string is built
     Opaque_1407f7600_createdObj* createdObj;  // src: GUESS (low) result of the first allocation, otherwise unused
     void** taskGroup = 0;  // src: GUESS (medium) result of CreateTaskGroup, swapped into the global
     char* nameStr = 0;  // src: GUESS (medium) BSFixedString built for the task group
-    Struct_1407f7600_sub8* sub8 = (Struct_1407f7600_sub8*)&self->unlimitedProjectiles;  // src: GUESS (low) embedded subobject at +0x08
+    Struct_1407f7600_sub8* sub8 = (Struct_1407f7600_sub8*)&self->unlimited;  // src: GUESS (low) embedded subobject at +0x08
     Projectile_Manager_pInstance = self;
     try {
         ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(sub8);
@@ -92,12 +91,12 @@ ProjectileManagerState* Projectile__Manager::Manager() {
     try {
         ((char* (*)(void* a))BSTArrayBase_ctor)(&sub8->unk10);
     } catch (...) { throw; }
-    char* sub20 = (char*)&self->limitedProjectiles;  // src: GUESS (low) embedded subobject at +0x20
+    char* sub20 = (char*)&self->limited;  // src: GUESS (low) embedded subobject at +0x20
     try {
         ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(sub20);
     } catch (...) { throw; }
     try {
-        ((char* (*)(void* a))BSTArrayBase_ctor)(&self->limitedProjectiles.size);
+        ((char* (*)(void* a))BSTArrayBase_ctor)(&self->limited.size);
     } catch (...) { throw; }
     try {
         ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(((Struct_1407f7600_self*)self)->unk38);
@@ -105,7 +104,7 @@ ProjectileManagerState* Projectile__Manager::Manager() {
     try {
         ((char* (*)(void* a))BSTArrayBase_ctor)(((Struct_1407f7600_self*)self)->unk48);
     } catch (...) { throw; }
-    self->projectileListLock = 0;
+    self->projectileLock = 0;
     try {
         ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(((Struct_1407f7600_self*)self)->unk58);
     } catch (...) { throw; }
@@ -125,7 +124,7 @@ ProjectileManagerState* Projectile__Manager::Manager() {
         void* owner;
     } functor = {(void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, sub20};  // src: GUESS (medium) allocator functor for the array resize
     try {
-        BSTArrayBase_SetAllocSize(&self->limitedProjectiles.size, &functor, self->limitedProjectiles.capacity, iProjectileMaxRefCount, 4);
+        BSTArrayBase_SetAllocSize(&self->limited.size, &functor, self->limited.capacity, iProjectileMaxRefCount, 4);
     } catch (...) { throw; }
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         try {
@@ -156,7 +155,7 @@ ProjectileManagerState* Projectile__Manager::Manager() {
 // Releases the refcounted entries of a global list, zeroes its count, then calls sub_1407f7de0 with a {float,0,...} record.
 long long Projectile__Manager::ClearActiveProjectileList() {
     SKD_FN(1407f7ce0);
-    ProjectileManagerState* target /* src: GUESS (low) */ = (ProjectileManagerState*)this;
+    Projectile__Manager* target /* src: GUESS (low) */ = this;
     if (bProjectileOnReflection_Display[0]) {
         ImageSpaceManager* globals = ImageSpaceManager_pInstance;  // src: GUESS (low)
         Struct_1407f7ce0* list = (Struct_1407f7ce0*)globals->BSImagespaceShaderReflectionsRayTracing;  // src: GUESS (medium)
@@ -184,5 +183,5 @@ long long Projectile__Manager::ClearActiveProjectileList() {
     record[1] = 0;
     // record[0] holds the float value read from the global; the rest stays zero
     *(float*)record = *(float*)appTimer_2;
-    return ((long long (*)(ProjectileManagerState*, void*))Projectile_Manager_Update_f7de0)(target, record);  // sub_1407f7de0 = Projectile::UpdateHandleLists
+    return ((long long (*)(Projectile__Manager*, void*))Projectile_Manager_Update_f7de0)(target, record);  // sub_1407f7de0 = Projectile::UpdateHandleLists
 }

@@ -1,7 +1,7 @@
 // NativeFunction1: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction1.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NativeFunction1.cpp.
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/TESForm.h"
 #include "types/NativeFunction1.h"
 #include <windows.h>
@@ -68,7 +68,7 @@ char NativeFunction1::MarshallAndDispatch_140a58610(unsigned* handle /* src: GUE
 // sub_140a58bc0  name: BSScript::NativeFunction1<TESObjectREFR,void,TESObjectREFR *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_140a58bc0: resolves an optional handle pair, invokes a vtable callback at self+0x50, merges two Variant results into outVariant.
 long long NativeFunction1::MarshallAndDispatch_TESObjectREFR_TESObjectREFR(int* handle /* src: GUESS (medium) */, long long target /* src: GUESS (low) */, unsigned eventId /* src: GUESS (low) */, unsigned long long* outVariant /* src: GUESS (medium) */, unsigned long long* handlePair__p /* src: GUESS (medium) */) {
-    PendingScriptNode* handlePair = (PendingScriptNode*)handlePair__p;
+    BSScript__StackFrame* handlePair = (BSScript__StackFrame*)handlePair__p;
     SKD_FN(140a58bc0);
     Guard guard;  // src: GUESS (medium) (RAII cleanup of local Variant)
     unsigned handleIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)handlePair->parent, (unsigned long long)(handlePair));  // src: GUESS (medium)
@@ -98,7 +98,7 @@ long long NativeFunction1::MarshallAndDispatch_TESObjectREFR_TESObjectREFR(int* 
 // sub_140a58f50  name: BSScript::NativeFunction1<TESObjectREFR,void,TESForm *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_140a58f50: vfunc dispatch on a1+0x50 with flag result, then Variant temp copy-out and release
 unsigned int NativeFunction1::CallWithResult(unsigned* owner /* src: GUESS (low) */, unsigned long long ctx /* src: GUESS (low) */, unsigned int kind /* src: GUESS (low) */, unsigned long long* outResult /* src: GUESS (medium) */, unsigned long long* slot__p /* src: GUESS (low) */) {
-    PendingScriptNode* slot = (PendingScriptNode*)slot__p;
+    BSScript__StackFrame* slot = (BSScript__StackFrame*)slot__p;
     SKD_FN(140a58f50);
     unsigned int id = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)slot->parent, (unsigned long long)(slot));  // src: GUESS (medium)
     long long extra = ((long long (*)(void* self, int z, unsigned int id, unsigned long long a3))BSScript_TypeTraits_TESForm_GetFromStackFrame)(slot, 0, id, ctx);  // src: GUESS (low)

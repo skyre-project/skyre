@@ -1,6 +1,6 @@
 // name: BSScript::NativeFunction2<Actor,void,unsigned int,unsigned int>::MarshallAndDispatch  // src: GUESS (confidence: high) (by vtable slot: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_140a11140: Papyrus native callback binder thunk (2 optional uint args, void return)
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/NativeFunction2.h"
 #include <stdint.h>
 #include "skd_ints.h"
@@ -59,7 +59,7 @@ struct Variant {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140a11140(NativeFunction2* a1, unsigned int* a2, s64 a3, unsigned int a4, unsigned long long* a5, PendingScriptNode* a6) {
+extern "C" unsigned int sub_140a11140(NativeFunction2* a1, unsigned int* a2, s64 a3, unsigned int a4, unsigned long long* a5, BSScript__StackFrame* a6) {
     unsigned int offset = BSScript_Stack_GetPageForFrame(a6->parent, a6);
     unsigned int count = a6->size;
 

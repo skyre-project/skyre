@@ -21,7 +21,7 @@
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
 #include "types/BSScript__IVMObjectBindInterface.h"
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/Struct_14149c7d0.h"
 #include "types/SkyrimScript__HandlePolicy.h"
 #include "types/Struct_141492010.h"
@@ -1794,7 +1794,6 @@ namespace {
 struct MemoryManager;
 struct IAllocatorFunctor_1414b7160;
 struct Rec_1414b7160;
-struct BSScript__Stack;
 struct Store;
 }
 extern "C" char vtbl_1417e1408[];
@@ -3600,7 +3599,7 @@ void BSScript__Internal__VirtualMachine::ReceiveLatentReturn(int stackId /* src:
         if ((unsigned char)((long long (*)(char* a1, int* a2, volatile long** a3))BSTHashMap_GetAt_c9f60)((char*)&this->waitingLatentReturns, &stackId, &s2.p)) {
             BSTScatterTable_Remove_ccc00((char*)&this->waitingLatentReturns, &stackId);
             Struct_14149c7d0* stack = (Struct_14149c7d0*)s1.p;  // src: GUESS (medium)
-            PendingScriptNode* waitFrame = stack->unk60;  // src: GUESS (medium)
+            BSScript__StackFrame* waitFrame = stack->unk60;  // src: GUESS (medium)
             Struct_1414b4840_waitedOn* waitedOn = (Struct_1414b4840_waitedOn*)*(char**)&waitFrame->previousFrame;  // src: GUESS (low)
             if (waitedOn) {
                 unsigned* ownerSlot = &((Struct_1414b4840_waitFrame*)waitFrame)->unk28;  // src: GUESS (low)

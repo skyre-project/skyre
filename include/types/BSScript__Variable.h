@@ -34,5 +34,7 @@ struct BSScript__Variable {
     uint32_t unk00;                          // 00
     unsigned char _pad_4[0x4];
     float value;                             // 08  // src: FO4_PDB (confidence: medium) (BSScript::Variable::uiValue)
+    unsigned char _pad_C[0x4];
 };
 static_assert(offsetof(BSScript__Variable, value) == 0x8, "BSScript__Variable layout");
+static_assert(sizeof(BSScript__Variable) == 0x10, "BSScript__Variable layout");

@@ -1,7 +1,7 @@
 // name: BSScript::NativeFunction1<TESObjectREFR,TESObjectREFR *,int>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140a588c0: Papyrus native function call dispatcher (1 optional int arg, returns Variable)
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/NativeFunction1.h"
 #include <stdint.h>
 struct BSScript__Stack;
@@ -35,7 +35,7 @@ struct ScopedVar {
 };
 }
 
-extern "C" char sub_140a588c0(NativeFunction1* nativeFunction, unsigned* object /* src: GUESS (low) */, Opaque_140a588c0_a3* vm /* src: GUESS (medium) */, unsigned int stackId /* src: GUESS (medium) */, unsigned long long* a5, PendingScriptNode* pendingScriptNode) {
+extern "C" char sub_140a588c0(NativeFunction1* nativeFunction, unsigned* object /* src: GUESS (low) */, Opaque_140a588c0_a3* vm /* src: GUESS (medium) */, unsigned int stackId /* src: GUESS (medium) */, unsigned long long* a5, BSScript__StackFrame* pendingScriptNode) {
     unsigned int page = BSScript_Stack_GetPageForFrame(pendingScriptNode->parent, pendingScriptNode);
     unsigned int intArgument;
     if (pendingScriptNode->size > 0) {

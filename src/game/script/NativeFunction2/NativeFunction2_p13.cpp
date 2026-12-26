@@ -1,6 +1,6 @@
 // NativeFunction2: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction2.h
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/Character.h"
 #include "types/BGSRefAlias.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
@@ -107,7 +107,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_ActiveEffect_ActorTESObjectREFR(c
 // sub_1409fe750  name: BSScript::NativeFunction2<ActiveEffect,void,Actor *,TESObjectREFR *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_1409fe750: Papyrus native function binder / dispatcher thunk with Variant result copy
 unsigned int NativeFunction2::MarshallAndDispatch_1409fe750(int* callTarget /* src: GUESS (low) */, __int64 resultSlot /* src: GUESS (low) */, unsigned int argIdx /* src: GUESS (low) */, unsigned long long* outVariant /* src: GUESS (medium) */, unsigned long long* stackFrame__p /* src: GUESS (medium) */) {
-    PendingScriptNode* stackFrame = (PendingScriptNode*)stackFrame__p;
+    BSScript__StackFrame* stackFrame = (BSScript__StackFrame*)stackFrame__p;
     SKD_FN(1409fe750);
     unsigned int varIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)stackFrame->parent, (unsigned long long)stackFrame);  // src: GUESS (medium)
     unsigned int tag = varIdx;  // src: GUESS (medium)
@@ -197,7 +197,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_Actor_TESIdleFormTESObjectREFR_To
 // sub_140a10ee0  name: BSScript::NativeFunction2<Actor,void,SpellItem &,TESObjectREFR *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_140a10ee0: resolves a callee via a1+0x50 with two lookups, copies a scratch Variant to a5, releases it.
 unsigned int NativeFunction2::MarshallAndDispatch_Actor_SpellItemTESObjectREFR(int* keyPtr /* src: GUESS (low) */, void* arg /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, void* outVariant /* src: GUESS (medium) */, unsigned long long* handle__p /* src: GUESS (medium) */) {
-    PendingScriptNode* handle = (PendingScriptNode*)handle__p;
+    BSScript__StackFrame* handle = (BSScript__StackFrame*)handle__p;
     SKD_FN(140a10ee0);
     unsigned int tag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)handle->parent, (unsigned long long)(handle));  // src: GUESS (medium)
     Opaque_140a10ee0_ptrA* ptrA = (Opaque_140a10ee0_ptrA*)BSScript_NF_util_GetArgument_SpellItem(handle, 0, tag, arg);  // src: GUESS (low)
@@ -223,7 +223,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_Actor_SpellItemTESObjectREFR(i
 // sub_140a120e0  name: BSScript::NativeFunction2<Actor,bool,TESIdleForm *,TESObjectREFR *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_140a120e0: resolve tag/index pair via callees, call vfunc at this+0x50 when lookup succeeds, store result variant and finalize.
 char NativeFunction2::MarshallAndDispatch_Actor_TESIdleFormTESObjectREFR_ToBool(int* handle /* src: GUESS (low) */, long long ctx /* src: GUESS (low) */, unsigned arg /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* lookup__p /* src: GUESS (medium) */) {
-    PendingScriptNode* lookup = (PendingScriptNode*)lookup__p;
+    BSScript__StackFrame* lookup = (BSScript__StackFrame*)lookup__p;
     SKD_FN(140a120e0);
     unsigned tag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)lookup->parent, (unsigned long long)(lookup));  // src: GUESS (medium)
     unsigned long long addr0 = BSScript_TypeTraits_TESIdleForm_GetFromStackFrame((unsigned long long*)lookup, 0, tag);  // src: GUESS (medium)
@@ -256,7 +256,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_BGSBaseAlias_ActorTESObjectREFR(c
 // sub_140a15a00  name: BSScript::NativeFunction2<BGSBaseAlias,void,Actor *,TESObjectREFR *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // Lazy-init dispatch: resolves a value via vtable calls, invokes the stored callback at a1+0x50, then releases a TLS-guarded static.
 unsigned int NativeFunction2::MarshallAndDispatch_BGSBaseAlias_ActorTESObjectREFR(int* refHandle /* src: GUESS (low) */, void* stackArg /* src: GUESS (low) */, unsigned int slot /* src: GUESS (low) */, void* outDst /* src: GUESS (low) */, unsigned long long* frame__p /* src: GUESS (low) */) {
-    PendingScriptNode* frame = (PendingScriptNode*)frame__p;
+    BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a15a00);
     typedef void (*fn_t)(void*, unsigned int, void*, unsigned long long, unsigned long long);
     unsigned char ok;  // src: GUESS (low)
@@ -333,7 +333,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_TESForm_ActorTESObjectREFR(char f
 // sub_140a399d0  name: BSScript::NativeFunction2<TESForm,void,Actor *,TESObjectREFR *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
 // sub_140a399d0: resolves a cached TLS-guarded object pointer, invokes a vtable slot on a1 (+0x50) when a helper returns non-null, then copies/releases a Variant temp.
 unsigned int NativeFunction2::SendScriptEvent(int* argList /* src: GUESS (low) */, unsigned long long target /* src: GUESS (low) */, unsigned slot /* src: GUESS (low) */, unsigned long long outResult /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
-    PendingScriptNode* frame = (PendingScriptNode*)frame__p;
+    BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a399d0);
     unsigned handleId = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);  // src: GUESS (medium)
     unsigned long long resultValue = 0;  // src: GUESS (medium)

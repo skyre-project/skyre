@@ -1,5 +1,5 @@
 // name: BSScript::TypeTraits<SpellItem *>::GetFromStackFrame  // src: LE_MAP (matched by hand, confidence: high: body, callers, RTTI of the calling NativeFunction classes; BSScript::TypeTraits<SpellItem *>::GetFromStackFrame: gets the object of the form type 0x16 behind one argument of the stack frame; the native functions with this type use it)
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
 #include "types/SkyrimScript__HandlePolicy.h"
 #include "types/SpellItem.h"
@@ -11,7 +11,7 @@ extern "C" long long BSScript_Stack_GetStackFrameVariable(BSScript__Stack* self,
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
 
 // sub_140a0dce0: bounds-checked lookup via sub_14149e860, then vtable-dispatched query on DAT_1433d3750.
-extern "C" SpellItem* sub_140a0dce0(PendingScriptNode* self /* src: GUESS (high) */, unsigned index /* src: GUESS (medium) */, unsigned stackIndex /* src: GUESS (low) */) {
+extern "C" SpellItem* sub_140a0dce0(BSScript__StackFrame* self /* src: GUESS (high) */, unsigned index /* src: GUESS (medium) */, unsigned stackIndex /* src: GUESS (low) */) {
     if (index >= self->size)
         return nullptr;
     SpellItem* result = 0;  // src: GUESS (medium)

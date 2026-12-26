@@ -1,6 +1,6 @@
 // name: BSScript::NativeFunction2<TESQuest,void,unsigned int,bool>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction2@VTESQuest@@XI_N@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction2@VTESQuest@@XI_N@BSScript)
 // sub_140a62090: Papyrus native function binder invocation wrapper (int, bool args)
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/NativeFunction2.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -65,7 +65,7 @@ __forceinline unsigned int GetType(const unsigned int* p) {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140a62090(NativeFunction2* a1, unsigned* a2, Opaque_140a62090_a3* a3, unsigned int a4, unsigned long long* a5, PendingScriptNode* a6) {
+extern "C" unsigned int sub_140a62090(NativeFunction2* a1, unsigned* a2, Opaque_140a62090_a3* a3, unsigned int a4, unsigned long long* a5, BSScript__StackFrame* a6) {
     unsigned int base = BSScript_Stack_GetPageForFrame(a6->parent, a6);
     unsigned int count = a6->size;
     unsigned int arg0;

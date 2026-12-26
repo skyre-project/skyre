@@ -1,7 +1,7 @@
 // NativeFunction2: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction2.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NativeFunction2.cpp.
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/BSScript__Object.h"
 #include "types/SkyrimScript__HandlePolicy.h"
 #include "types/NativeFunction2.h"
@@ -161,7 +161,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESLevSpell(int* parsed /* src
 // sub_140a59fe0  name: BSScript::NativeFunction2<TESObjectREFR,void,Actor *,unsigned int>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_140a59fe0: resolve a dispatch target via this->vtbl[+0x50], invoke it, and copy a temp Variant result into a5.
 long long NativeFunction2::CallNativeFunction(unsigned* handle /* src: GUESS (low) */, long long param /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned long long* outVariant /* src: GUESS (medium) */, char* stackFrame__p /* src: GUESS (medium) */) {
-    PendingScriptNode* stackFrame = (PendingScriptNode*)stackFrame__p;
+    BSScript__StackFrame* stackFrame = (BSScript__StackFrame*)stackFrame__p;
     SKD_FN(140a59fe0);
     // slot index is taken from the frame's stack table
     unsigned slot = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)stackFrame->parent, (unsigned long long)(stackFrame));  // src: GUESS (medium)

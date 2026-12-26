@@ -1,6 +1,6 @@
 // name: BSScript::TypeTraits<BGSLocation *>::GetFromStackFrame  // src: LE_MAP (matched by hand, confidence: high: body, callers, RTTI of the calling NativeFunction classes; BSScript::TypeTraits<BGSLocation *>::GetFromStackFrame: gets the object of the form type 0x68 behind one argument of the stack frame; the native functions with this type use it)
 // sub_140a165c0: bounds-checked lookup via sub_14149e860, type-filter on result, then two vtable checks and a final vtable dispatch
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/BSScript__Object.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
 #include "types/SkyrimScript__HandlePolicy.h"
@@ -11,7 +11,7 @@ extern "C" long long BSScript_Stack_GetStackFrameVariable(BSScript__Stack* self,
 extern "C" unsigned int* sub_141490780(void* p);
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
 
-extern "C" long long sub_140a165c0(PendingScriptNode* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (high) */, unsigned extraArg /* src: GUESS (low) */) {
+extern "C" long long sub_140a165c0(BSScript__StackFrame* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (high) */, unsigned extraArg /* src: GUESS (low) */) {
     // index is bounds-checked against the count stored at +0x38
     if (index >= self->size)
         return 0;

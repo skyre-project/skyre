@@ -2,7 +2,7 @@
 // Layout: types/BSScript__Internal__VirtualMachine.h
 #include "types/BSScript__Internal__IFuncCallQuery.h"
 #include "ref_release.h"
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/BSScript__IStackCallbackFunctor.h"
 #include "types/BSScript__IProfilePolicy.h"
 #include "types/BSScript__ObjectTypeInfo.h"
@@ -1813,10 +1813,10 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
         bool bProceed = false;
         bool bLocked = false;
         {
-            PendingScriptNode* frame = (PendingScriptNode*)stack->unk60;
+            BSScript__StackFrame* frame = (BSScript__StackFrame*)stack->unk60;
             Variant_1414ba380 frameVar;
             if (frame)
-                BSScript_Variable_Assign((unsigned long long*)&frameVar, (unsigned long long*)(&frame->self));
+                BSScript_Variable_Assign((unsigned long long*)&frameVar, (unsigned long long*)((void**)&frame->self.unk00));
             char* frameObj = *(char**)sub_141490780((unsigned*)&frameVar);
             char* curObj = objPtr.ptr;
             if (curObj == frameObj) {

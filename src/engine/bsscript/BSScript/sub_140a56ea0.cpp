@@ -1,6 +1,6 @@
 // name: BSScript::TypeTraits<TESNPC *>::GetFromStackFrame  // src: LE_MAP (matched by hand, confidence: high: body, callers, RTTI of the calling NativeFunction classes; BSScript::TypeTraits<TESNPC *>::GetFromStackFrame: gets the object of the form type 0x2b behind one argument of the stack frame; the native functions with this type use it)
 // sub_140a56ea0: bounds-checked record lookup, tag filter, then vfunc dispatch on DAT_1433d3750.
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/SkyrimScript__HandlePolicy.h"
 #include "types/TESNPC.h"
 #include "types/BSScript__Object.h"
@@ -10,7 +10,7 @@ extern "C" unsigned int* sub_141490780(void* p);
 extern "C" long long BSScript_Stack_GetStackFrameVariable(BSScript__Stack* self, void* a, void* b, unsigned int idx);  // 14149e860
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
 
-extern "C" TESNPC* sub_140a56ea0(PendingScriptNode* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned filter /* src: GUESS (low) */) {
+extern "C" TESNPC* sub_140a56ea0(BSScript__StackFrame* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned filter /* src: GUESS (low) */) {
     // bounds check against the count stored at +0x38
     if (index >= self->size)
         return nullptr;

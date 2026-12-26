@@ -8,7 +8,7 @@
 #include <stdint.h>
 #include "types/_nested.h"
 
-struct PendingScriptNode;
+struct BSScript__StackFrame;
 struct Struct_14149e420;
 
 struct Struct_14149c7d0 {
@@ -24,7 +24,7 @@ struct Struct_14149c7d0 {
     unsigned char _pad_54[0x4];
     uint32_t unk58;                           // 58  std::uint32_t
     unsigned char _pad_5C[0x4];
-    PendingScriptNode* unk60;                 // 60  (retail code: PendingScriptNode)
+    BSScript__StackFrame* unk60;                 // 60  (retail code: BSScript__StackFrame)
     uint32_t unk68;                           // 68  std::uint32_t
     uint32_t unk6C;                           // 6C  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     uint8_t unk70[16];                        // 70  std::uint8_t [0x10]

@@ -1,7 +1,7 @@
 // NativeFunction4: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction4.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NativeFunction4.cpp.
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/NativeFunction4.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -77,7 +77,7 @@ struct VarGuard {
 // sub_140a2d790  name: BSScript::NativeFunction4<BSScript::StaticFunctionTag,void,bool,bool,float,float>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction4@UStaticFunctionTag@BSScript@@X_N_NMM@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction4@UStaticFunctionTag@BSScript@@X_N_NMM@BSScript)
 // sub_140a2d790: native-function thunk; reads (bool, bool, float, float) args and calls the function pointer at this+0x50, returns the cached none-variant.
 char NativeFunction4::MarshallAndDispatch_StaticFunctionTag(void* unusedArg2 /* src: GUESS (low) */, void* context /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, char* frame__p /* src: GUESS (high) */) {
-    PendingScriptNode* frame = (PendingScriptNode*)frame__p;
+    BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a2d790);
     unsigned argCount = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);  // src: GUESS (medium)
     bool arg0 = ArgBool((char*)frame, 0, argCount);  // src: GUESS (medium)
@@ -100,7 +100,7 @@ char NativeFunction4::MarshallAndDispatch_StaticFunctionTag(void* unusedArg2 /* 
 // sub_140a2da50  name: BSScript::NativeFunction4<BSScript::StaticFunctionTag,bool,TESObjectREFR *,BSFixedString const &,TESObjectREFR *,BSFixedString const &>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_140a2da50: dispatch two lookups through vtable slot +0x50, store bool result into a Variant out-param.
 char NativeFunction4::CallBoolFunctionWithArgs(void* ctx /* src: GUESS (low) */, void* target /* src: GUESS (medium) */, unsigned slot /* src: GUESS (medium) */, unsigned long long* outResult /* src: GUESS (medium) */, unsigned long long* container__p /* src: GUESS (medium) */) {
-    PendingScriptNode* container = (PendingScriptNode*)container__p;
+    BSScript__StackFrame* container = (BSScript__StackFrame*)container__p;
     SKD_FN(140a2da50);
     VarGuard guard;  // src: GUESS (medium)
     unsigned tableKind = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)container->parent, (unsigned long long)(container));  // src: GUESS (medium)

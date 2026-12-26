@@ -2,7 +2,6 @@
 // Layout: types/BSScript__StackFrame.h
 #include "types/BSScript__StackFrame.h"
 #include "types/Struct_14149c7d0.h"
-#include "types/PendingScriptNode.h"
 #include "types/ScriptStackFrameData.h"
 #include <intrin.h>
 #include "polymorphic_object.h"
@@ -440,7 +439,7 @@ __forceinline unsigned findBlock_1414a1bf0(char* ownerArg /* src: GUESS (medium)
 // {block*, offset}) contains a1, then for each of the a3 slots walk the block table to the slot's address
 // (a1 + 0x3c + 16*i relative to the block start) and initialise that slot from the static empty value
 // DAT_143259160 (sub_141491b00). The static's thread-safe init (guard DAT_143259170) is the usual magic-static.
-PendingScriptNode* BSScript__StackFrame::StackFrame(Struct_14149c7d0* owner /* src: GUESS (medium) */, int count /* src: GUESS (medium) */) {
+BSScript__StackFrame* BSScript__StackFrame::StackFrame(Struct_14149c7d0* owner /* src: GUESS (medium) */, int count /* src: GUESS (medium) */) {
     SKD_FN(14149c7d0);
     ScriptStackFrameData* cursor /* src: GUESS (medium) */ = (ScriptStackFrameData*)this;
     cursor->vtable = owner;
@@ -483,14 +482,14 @@ PendingScriptNode* BSScript__StackFrame::StackFrame(Struct_14149c7d0* owner /* s
             ++i;
         } while (i < (unsigned int)cursor->variableCount);
     }
-    return (PendingScriptNode*)cursor;
+    return (BSScript__StackFrame*)cursor;
 }
 
 // sub_14149ca70  name: BSScript::StackFrame::InitFrame  // src: LE_MAP (?InitFrame@StackFrame@BSScript@@AAE_NABV?$BSTSmartPointer@VIFunction@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@ABV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@ABVVariable@2@ABV?$BSScrapArray@VVariabl..., LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // Refcounted slot update + range scan + per-entry rebind; returns whether the final vtable callback fired.
 bool BSScript__StackFrame::InitFrame(Struct_14149ca70* apFunc /* name src: FO4_PDB */, volatile long** apObjType /* name src: FO4_PDB */, unsigned long long* akSelf /* name src: FO4_PDB */, void* akArguments__p) {
     SKD_FN(14149ca70);
-    PendingScriptNode* self /* src: GUESS (medium) */ = (PendingScriptNode*)this;
+    BSScript__StackFrame* self /* src: GUESS (medium) */ = (BSScript__StackFrame*)this;
     Struct_14149ca70_srcList* akArguments /* name src: FO4_PDB */ = (Struct_14149ca70_srcList*)akArguments__p;
     unsigned long long newRef = apFunc->ptr;  // src: GUESS (medium)
     unsigned long long oldRef = (unsigned long long)self->owningFunction;  // src: GUESS (medium)
@@ -512,7 +511,7 @@ bool BSScript__StackFrame::InitFrame(Struct_14149ca70* apFunc /* name src: FO4_P
             operator_delete_sized((void*)oldCounter, 0x38);  // retail frees (p, size); this was sub_1415a743c() with no arguments
         }
     }
-    BSScript_Variable_Assign((unsigned long long*)&self->self, akSelf);
+    BSScript_Variable_Assign((unsigned long long*)(void**)&self->self.unk00, akSelf);
 
     Struct_14149d500* owner = (Struct_14149d500*)self->parent;  // src: GUESS (medium)
     unsigned int idx = 0;  // src: GUESS (medium)
@@ -599,7 +598,7 @@ void BSScript__StackFrame::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadInt
 
     BSScript_Variable_PreSave((int*)((uintptr_t)node + 0x28), akSaveLoadInterface);
 
-    Struct_14149cc60_tbl* table = (Struct_14149cc60_tbl*)node->rkParent;  // src: GUESS (low)
+    Struct_14149cc60_tbl* table = (Struct_14149cc60_tbl*)node->parent;  // src: GUESS (low)
     uint32_t idx = 0;  // src: GUESS (low)
     bool found = false;  // src: GUESS (low)
     uint32_t count = table->unk50;  // src: GUESS (low)
@@ -621,7 +620,7 @@ void BSScript__StackFrame::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadInt
     }
 
     for (uint32_t i = 0; i < node->size; ++i) {
-        Struct_14149cc60_tbl* tbl = (Struct_14149cc60_tbl*)node->rkParent;  // src: GUESS (low)
+        Struct_14149cc60_tbl* tbl = (Struct_14149cc60_tbl*)node->parent;  // src: GUESS (low)
         uint32_t chunkIdx = idx;  // src: GUESS (low)
         uint32_t chunkCount = tbl->unk50;  // src: GUESS (low)
         if (idx >= chunkCount)
@@ -813,7 +812,7 @@ bool BSScript__StackFrame::SaveFrame(BSMemStorage* stream /* src: GUESS (medium)
 
     bool success = ok && !BSStream_WriteUInt32((char*)stream, frameSlot) && BSScript_Variable_WriteVariable((unsigned int*)((uintptr_t)frame + 0x28), stream, (char*)ctx);  // src: GUESS (medium)
 
-    Struct_14149cf60_v37* frameTable = (Struct_14149cf60_v37*)frame->rkParent;  // src: GUESS (low)
+    Struct_14149cf60_v37* frameTable = (Struct_14149cf60_v37*)frame->parent;  // src: GUESS (low)
     unsigned int v30 = 0;
     bool v31 = false;
     unsigned int v32 = frameTable->unk50;
@@ -836,7 +835,7 @@ bool BSScript__StackFrame::SaveFrame(BSMemStorage* stream /* src: GUESS (medium)
     unsigned int v36 = 0;
     if (frame->size) {
         while (success) {
-            Struct_14149cf60_v37* v37 = (Struct_14149cf60_v37*)frame->rkParent;
+            Struct_14149cf60_v37* v37 = (Struct_14149cf60_v37*)frame->parent;
             unsigned int v38 = v30;
             unsigned int v39 = v37->unk50;
             bool need_search = true;
@@ -1198,7 +1197,7 @@ after_type:
     }
 
     bool varsMatch = true;
-    Struct_14149d500* stack = (Struct_14149d500*)frame->rkParent;
+    Struct_14149d500* stack = (Struct_14149d500*)frame->parent;
     unsigned int pageHint = 0;
     bool foundPage = false;
     unsigned int pageCount = stack->unk50;
@@ -1231,7 +1230,7 @@ after_type:
                 Variant v;
                 v.a = varType;
                 v.b = 0;
-                Struct_14149d500_st* st = (Struct_14149d500_st*)frame->rkParent;
+                Struct_14149d500_st* st = (Struct_14149d500_st*)frame->parent;
                 unsigned int ph = pageHint;
                 unsigned int off = 0;
                 ((__int64 (*)(char* a1, unsigned __int64 a2, int a3, unsigned int* a4, unsigned int* a5))BSScript_Stack_CalculateVariablePosition)((char*)st, (unsigned long long)frame, i, &ph, &off);
@@ -1258,7 +1257,7 @@ after_type:
         while (frameOk) {
             frameOk = BSScript_Variable_ReadVariable(&readVar, reader, loader, logger, &typesValid) ? 1 : 0;
             if (frameOk && varsMatch) {
-                Struct_14149d500_st* st = (Struct_14149d500_st*)frame->rkParent;
+                Struct_14149d500_st* st = (Struct_14149d500_st*)frame->parent;
                 unsigned int ph = pageHint;
                 unsigned int off = 0;
                 ((__int64 (*)(char* a1, unsigned __int64 a2, int a3, unsigned int* a4, unsigned int* a5))BSScript_Stack_CalculateVariablePosition)((char*)st, (unsigned long long)frame, idx, &ph, &off);
@@ -1351,7 +1350,7 @@ check_read_ok:
 // table, from the static empty value DAT_143259160 (sub_141491b00). Same slot walk as sub_14149c7d0.
 void BSScript__StackFrame::Clear() {
     SKD_FN(1414a1bf0);
-    PendingScriptNode* rec /* src: GUESS (medium) (frame header record) */ = (PendingScriptNode*)this;
+    BSScript__StackFrame* rec /* src: GUESS (medium) (frame header record) */ = (BSScript__StackFrame*)this;
     TagScope_1414a1bf0 tag;  // src: GUESS (medium) (alloc tag scope guard)
     BSScript__Internal__AutoPropGetFunction* fn = (BSScript__Internal__AutoPropGetFunction*)rec->owningFunction;  // src: GUESS (medium) (refcounted function object) [retyped fn -> BSScript__Internal__AutoPropGetFunction: GUESS (confidence: medium), read off the code]
     if (fn) {
@@ -1367,7 +1366,7 @@ void BSScript__StackFrame::Clear() {
             operator_delete_sized(name, 0x38);
         }
     }
-    BSScript_Variable_Assign(&rec->self, BSScript_GetNoneVariable());
+    BSScript_Variable_Assign((void**)&rec->self.unk00, BSScript_GetNoneVariable());
     unsigned cached = findBlock_1414a1bf0((char*)rec->parent, (unsigned long long)rec);  // src: GUESS (medium) (block index hint)
     unsigned i = 0;  // src: GUESS (high) (slot loop index)
     if (rec->size) {

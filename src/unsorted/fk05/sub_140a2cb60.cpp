@@ -1,6 +1,6 @@
 // name: BSScript::NativeFunction2<BSScript::StaticFunctionTag,void,BSFixedString const &,int>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_140a2cb60: Papyrus NativeFunction2<T, void, BSFixedString, int> stub invoker
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/NativeFunction2.h"
 #include <intrin.h>
 #include "skd_ints.h"
@@ -46,7 +46,7 @@ __forceinline void Variant::Destroy(Variant* v) {
 }
 }
 
-extern "C" bool sub_140a2cb60(NativeFunction2* nativeFunction, s64 unusedArg /* src: GUESS (low) */, long long vm /* src: GUESS (medium) */, unsigned int stackId /* src: GUESS (medium) */, unsigned long long* object /* src: GUESS (low) */, PendingScriptNode* pendingScriptNode) {
+extern "C" bool sub_140a2cb60(NativeFunction2* nativeFunction, s64 unusedArg /* src: GUESS (low) */, long long vm /* src: GUESS (medium) */, unsigned int stackId /* src: GUESS (medium) */, unsigned long long* object /* src: GUESS (low) */, BSScript__StackFrame* pendingScriptNode) {
     (void)unusedArg;
     unsigned int page = BSScript_Stack_GetPageForFrame(pendingScriptNode->parent, pendingScriptNode);
     void* arg0;
