@@ -4,13 +4,13 @@
 // header (0x28-byte records kept in the array at +0x318), revert the forms changed by the previous game
 // (sub_140615690), load the global data tables and finally the data of every change form (vfunc +0x78).
 // Alloc tag 0x5B for the whole function. Returns 1 when the game was loaded.
-#include "types/Struct_140615690.h"
+#include "types/BGSSaveLoadChangesMap.h"
 #include "types/TESFaction.h"
 #include "types/TESForm.h"
 #include "types/NiFile.h"
 #include "types/NiBinaryStream.h"
 #include "types/BSSaveDataSystemUtilityFile.h"
-#include "types/SaveGameLoadContext.h"
+#include "types/BGSSaveLoadGame.h"
 #include "types/MemoryManager.h"
 #include "types/BSWin32SaveDataSystemUtility.h"
 #include <string.h>
@@ -245,7 +245,7 @@ __forceinline void Seek(char* file, unsigned pos, unsigned how) {
 __forceinline const char* TypeName(unsigned t) { return *(const char**)(formEnumString + 0x18ULL * t + 8); }
 }  // namespace
 
-extern "C" unsigned char sub_140618970(SaveGameLoadContext* a1, BSSaveDataSystemUtilityFile* a2, bool a3, unsigned a4, Opaque_140618970_a5* a5, bool a6) {
+extern "C" unsigned char sub_140618970(BGSSaveLoadGame* a1, BSSaveDataSystemUtilityFile* a2, bool a3, unsigned a4, Opaque_140618970_a5* a5, bool a6) {
     TagScope tag(0x5b);
     Log log1;
     char* logs = (char*)&a1->history;
@@ -259,7 +259,7 @@ extern "C" unsigned char sub_140618970(SaveGameLoadContext* a1, BSSaveDataSystem
     }
     BGSSaveLoadManager_GetVersionInfo(pSaveLoadManager, path, 0x104);
     sub_14061f980(logs, "***Loading game: %s (%s)", name, path);
-    char* state = &a1->currentMinorVersion;
+    char* state = (char*)&a1->currentMinorVersion;
     NiBinaryStream_Read(a2, state, 1);
     a1->hasPluginMismatch = 0;
     StrArray missing;
@@ -317,13 +317,13 @@ extern "C" unsigned char sub_140618970(SaveGameLoadContext* a1, BSSaveDataSystem
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         void* p = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
         if (p) p = BGSSaveLoadChangesMap_ctor(p);
-        a1->changesMap = p;
+        a1->changesMap = (BGSSaveLoadChangesMap*)p;
     }
     BGSSaveLoadGlobalData_RevertGlobalData_1ce50(0);
     *((char*)&g_pTESDataHandler->dontRemoveIDs) = 1;
     BGSSaveLoadGlobalData_LoadGlobalData_1c1a0(a2, hdr[6]);
     Seek((char*)a2, hdr[4], kInt32_0);
-    Struct_140615690* newMap = (Struct_140615690*)a1->changesMap;
+    BGSSaveLoadChangesMap* newMap = a1->changesMap;
     a1->changesMap = a1->oldChangesMap;
     a1->oldChangesMap = 0;
     Struct_140618970_recs* recs = (Struct_140618970_recs*)&a1->loadFormData;  // BSTArray<record*>: data +0, capacity +8, size +0x10

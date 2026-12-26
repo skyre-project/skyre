@@ -160,9 +160,9 @@ extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420de278[];
 struct ScrapArr;
 struct ScrapArray;
-struct SaveLoadManagerState;
+struct BGSSaveLoadGame;
 extern "C" TESObjectCELL* TESWorldSpace_GetSkyCell(char* self);  // 140311640
-extern "C" char BGSSaveLoadGame_ClearChanges(SaveLoadManagerState* self, int key);  // 140617030
+extern "C" char BGSSaveLoadGame_ClearChanges(BGSSaveLoadGame* self, int key);  // 140617030
 extern "C" void BGSSaveLoadGame_ClearFormID(void* a1, unsigned a2);  // 140617f20
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0

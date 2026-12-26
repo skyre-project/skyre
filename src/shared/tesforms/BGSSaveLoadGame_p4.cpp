@@ -1,6 +1,6 @@
-// SaveLoadManagerState: the methods of the class, one per function of the original (docs/code-layout.md).
-// Layout: types/SaveLoadManagerState.h
-#include "types/SaveLoadManagerState.h"
+// BGSSaveLoadGame: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/BGSSaveLoadGame.h
+#include "types/BGSSaveLoadGame.h"
 #include "types/TESNPC.h"
 #include "types/NiBinaryStream.h"
 #include "types/BSSaveDataSystemUtilityFile.h"
@@ -10,7 +10,7 @@
 #include <stdint.h>
 #include "types/PlayerCharacter.h"
 #include <intrin.h>
-#include "types/Struct_140615690.h"
+#include "types/BGSSaveLoadChangesMap.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
@@ -117,13 +117,13 @@ extern "C" TESDataHandler* DAT_14219ded8;
 struct Opaque_140615690_ctx;
 extern "C" void BGSSaveLoadReferencesMap_Clear(void* p);  // 140631870
 extern "C" void BGSSaveLoadGlobalData_RevertGlobalData_1ce50(bool b);  // 14061ce50
-extern "C" void BGSSaveLoadGame_RevertCurrentChanges(void* p, Struct_140615690* a, Opaque_140615690_ctx* b);
+extern "C" void BGSSaveLoadGame_RevertCurrentChanges(void* p, BGSSaveLoadChangesMap* a, Opaque_140615690_ctx* b);
 extern "C" void BGSSaveLoadGame_PerformQueuedInitPackageLocations(void* p);  // 14061a590
 extern "C" void** BGSSaveLoadChangesMap_GetChangeBuffer(void* obj, long long* out, unsigned int id);  // 1406134a0
 
-// sub_140616990  name: SaveLoadManagerState::LoadGameFormData  // src: GUESS (confidence: low) (reads screenshot-sized block, then loads form via vtable +0x78 and restores flags)
+// sub_140616990  name: BGSSaveLoadGame::LoadGameFormData  // src: GUESS (confidence: low) (reads screenshot-sized block, then loads form via vtable +0x78 and restores flags)
 // Reconstruct sub_140616990: loads player/location form data from savegame stream
-void SaveLoadManagerState::LoadGameFormData(BSSaveDataSystemUtilityFile* stream /* src: GUESS (medium) */, char* form /* src: GUESS (medium) */) {
+void BGSSaveLoadGame::LoadGameFormData(BSSaveDataSystemUtilityFile* stream /* src: GUESS (medium) */, char* form /* src: GUESS (medium) */) {
     SKD_FN(140616990);
     SaveHeader hdr;  // src: GUESS (medium) save header scratch
     BGSSaveLoadHeader_LoadHeaderData(stream, (char*)&hdr);
@@ -136,8 +136,8 @@ void SaveLoadManagerState::LoadGameFormData(BSSaveDataSystemUtilityFile* stream 
 
     stream->seek_6((unsigned int)(hdr.height * width * channels), kInt32_1);
 
-    unsigned char savedByte = *(unsigned char*)&this->loadingFileVersion;  // src: GUESS (medium) saved flag, restored at end
-    NiBinaryStream_Read(stream, (long long)&this->loadingFileVersion, 1);
+    unsigned char savedByte = *(unsigned char*)(uint16_t*)&this->currentMinorVersion;  // src: GUESS (medium) saved flag, restored at end
+    NiBinaryStream_Read(stream, (long long)(uint16_t*)&this->currentMinorVersion, 1);
 
     uint64_t buf[6];  // src: GUESS (low) read buffer
     buf[0] = 0;
@@ -187,16 +187,16 @@ void SaveLoadManagerState::LoadGameFormData(BSSaveDataSystemUtilityFile* stream 
     ((Actor*)form)->CreateMovementController();
     (*(void (**)(char*, unsigned int))(*(char**)form + 0x50))(form, loadBuf.flags);
 
-    BGSSaveLoadQueuedSubBufferMap_LoadAllQueuedSubBuffers(&this->queuedSubBuffers);
-    *(unsigned char*)&this->loadingFileVersion = savedByte;
+    BGSSaveLoadQueuedSubBufferMap_LoadAllQueuedSubBuffers(&this->queuedSubBuffersMap);
+    *(unsigned char*)(uint16_t*)&this->currentMinorVersion = savedByte;
 }
 
 // sub_140616ce0  name: BGSSaveLoadGame::AddChange  // src: LE_MAP (?AddChange@BGSSaveLoadGame@@QAE_NPAVTESForm@@VBGSChangeFlags@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 6.4)
-char SaveLoadManagerState::TryQueueChange(int* form /* src: GUESS (low) */, unsigned flags /* src: GUESS (medium) */, char force /* src: GUESS (medium) */) {
+char BGSSaveLoadGame::AddChange(int* form /* src: GUESS (low) */, unsigned flags /* src: GUESS (medium) */, char force /* src: GUESS (medium) */) {
     SKD_FN(140616ce0);
     Struct_140616ce0_tls* tls = (Struct_140616ce0_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) per-thread state block
     // Bail out while the thread or the object is in a restricted state, unless forced.
-    if (((tls->unk670 & 1) || (*(char*)&this->queuedCount & 1)) && !force)
+    if (((tls->unk670 & 1) || (this->globalFlags & 1)) && !force)
         return 0;
     int formFlags = form[4];  // src: GUESS (medium)
     if (formFlags & 0x4000)
@@ -209,14 +209,14 @@ char SaveLoadManagerState::TryQueueChange(int* form /* src: GUESS (low) */, unsi
         if (!owner || !TESObjectREFR_GetRefPersists((char*)owner))
             return 0;
     }
-    BGSSaveLoadChangesMap_AddChangeFlags((char*)this->changeQueue, form[5], flags);
+    BGSSaveLoadChangesMap_AddChangeFlags((char*)this->changesMap, form[5], flags);
     return 1;
 }
 
 // sub_140618150  name: BGSSaveLoadGame::IsFormUnloaded  // src: FO4_PDB (order: between 140618130 and 1406181c0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 37, here 36)
 // sub_140618150: returns (*sub_1406134a0(self->+0x330, &tmp, id) != 0) as bool
-bool SaveLoadManagerState::ContainsFormID(unsigned int id /* src: GUESS (medium) */) {
+bool BGSSaveLoadGame::IsFormUnloaded(unsigned int id /* src: GUESS (medium) */) {
     SKD_FN(140618150);
     s64 tmp;  // src: GUESS (low) out-parameter of sub_1406134a0, value unused
-    return *BGSSaveLoadChangesMap_GetChangeBuffer(this->changeQueue, &tmp, id) != 0;
+    return *BGSSaveLoadChangesMap_GetChangeBuffer(this->changesMap, &tmp, id) != 0;
 }

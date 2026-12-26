@@ -2402,7 +2402,7 @@ void CombatGroup::Destruct_140818310() {
 // sub_140818570: periodic update of tracked entries and state flags under lock at +0x160
 void CombatGroup::Update() {
     SKD_FN(140818570);
-    CombatGroup* self /* src: GUESS (high) */ = (CombatGroup*)this;
+    CombatGroup* self /* src: GUESS (high) */ = this;
     LockGuard guard((char*)((Struct_140818570_self*)self)->unk160);  // src: GUESS (medium) lock held for the whole update
 
     CombatGroup_UpdateCounts((char*)self);
@@ -2869,7 +2869,7 @@ bool CombatGroup::SplitGroup(Struct_140818d90* srcGroup /* src: GUESS (medium) *
 // locals: src: GUESS (confidence: high) (named from their use)
 int CombatGroup::UpdateDetection(Actor* member /* src: GUESS (high) */, Actor* target /* src: GUESS (high) */, DetectionState* detected /* src: GUESS (high) */) {
     SKD_FN(140819ef0);
-    CombatGroup* combatGroup /* src: GUESS (high) */ = (CombatGroup*)this;
+    CombatGroup* combatGroup /* src: GUESS (high) */ = this;
     Group* const group = (Group*)combatGroup;
     unsigned targetHandle, memberHandle;
     Enemy* const enemy = Find(group, *((Actor*)target)->GetActorHandle(&targetHandle));
@@ -3147,7 +3147,7 @@ TESObjectREFR* CombatGroup::FindClosestTargetToLocation(void* scoreTarget__p, vo
 // sub_14081bac0: scan 12-byte handle records, score candidates, return the best ref (refcount-released as it goes).
 Actor* CombatGroup::FindClosestMemberToLocation(void* origin__p, Actor* exclude /* src: GUESS (medium) */, float maxDist /* src: GUESS (medium) */) {
     SKD_FN(14081bac0);
-    CombatGroup* records /* src: GUESS (medium) */ = (CombatGroup*)this;
+    CombatGroup* records /* src: GUESS (medium) */ = this;
     Opaque_14081bac0_origin* origin /* src: GUESS (low) */ = (Opaque_14081bac0_origin*)origin__p;
     unsigned floatMaxBits = 0x7F7FFFFF;  // FLT_MAX as a sentinel (src: GUESS (low))
     float floatMax = *(float*)&floatMaxBits;  // src: GUESS (high)
@@ -3254,7 +3254,7 @@ void* CombatGroup::IsInCombatWithGuard() {
 // sub_14081d020: updates scene / actor pathing and event dispatch state
 void CombatGroup::UpdateSearch() {
     SKD_FN(14081d020);
-    CombatGroup* a1 = (CombatGroup*)this;
+    CombatGroup* a1 = this;
     EHGuard eh;
     unsigned int v3 = a1->initializedMemberCount;
     if (v3 != 0) {
@@ -4987,7 +4987,7 @@ void CombatGroup::UpdateAttackerCounts() {
 // sub_140821a60: processes queued entries and transfers inventory/handles when a single entry matches
 void CombatGroup::UpdateTargets() {
     SKD_FN(140821a60);
-    CombatGroup* self_ /* src: GUESS (medium) */ = (CombatGroup*)this;
+    CombatGroup* self_ /* src: GUESS (medium) */ = this;
     unsigned count = self_->targetArray.size;  // src: GUESS (medium) entry count
     unsigned index = 0;  // src: GUESS (medium) loop index
     if (count != 0) {

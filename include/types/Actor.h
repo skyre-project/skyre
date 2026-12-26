@@ -176,7 +176,7 @@ struct MovementMessageSetStaticPath;  // classhdr: method type
 struct MovementMessageMovementTypeChange;  // classhdr: method type
 struct BGSMovementType;  // classhdr: method type
 struct Struct_1404048e0;  // classhdr: method type
-struct SaveLoadManagerState;  // classhdr: method type
+struct BGSSaveLoadGame;  // classhdr: method type
 struct ShadowSceneNode;  // classhdr: method type
 struct PlayerCharacter;  // classhdr: method type
 struct bhkNiCollisionObject;  // classhdr: method type
@@ -1419,7 +1419,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD float GetDamagedActorValueRegenDelay(int actionId /* src: GUESS (medium) */); // sub_1406c6380
     SKD_METHOD __int64 CheckActorValueDamaged(unsigned int value /* src: GUESS (low) */);         // sub_1406c6520
     SKD_METHOD void CarryWeightModifiedCallback(void* unused__p, float rangeMin /* src: GUESS (low) */, float rangeDelta /* src: GUESS (low) */); // sub_1406c67c0
-    SKD_METHOD SaveLoadManagerState* GetActiveProcessor(); // sub_1406c6860
+    SKD_METHOD BGSSaveLoadGame* GetActiveProcessor(); // sub_1406c6860
     SKD_METHOD void UpdateConcentrationCast(unsigned unusedArg /* src: GUESS (low) */, float timeLeft /* src: GUESS (low) */, float delta /* src: GUESS (low) */); // sub_1406c6c40
     static SKD_METHOD long long SendDragonSoulsGainedEvent_1406c6fc0(); // sub_1406c6fc0
     SKD_METHOD void SetValueAndNotify(int kind /* src: GUESS (low) */, clib::BSTArray<void>* slotTable /* src: GUESS (low) */, void* eventArg__p); // sub_1406c6fe0

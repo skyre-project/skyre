@@ -41454,9 +41454,9 @@ va,size,section,source,provenance,match
 0x140616740,108,.text,src/shared/tesforms/BGSSaveLoadGame_p2.cpp,written,
 0x1406167c0,324,.text,src/shared/tesforms/BGSSaveLoadGame.cpp,written,45
 0x140616910,116,.text,src/shared/tesforms/BGSSaveLoadGame.cpp,written,50
-0x140616990,667,.text,src/shared/tesforms/SaveLoadManagerState.cpp,written,63
+0x140616990,667,.text,src/shared/tesforms/BGSSaveLoadGame_p4.cpp,written,63
 0x140616c40,154,.text,src/shared/tesforms/BGSSaveLoadGame_p2.cpp,written,59
-0x140616ce0,207,.text,src/shared/tesforms/SaveLoadManagerState.cpp,written,54
+0x140616ce0,207,.text,src/shared/tesforms/BGSSaveLoadGame_p4.cpp,written,54
 0x140616dc0,15,.text,src/generated/short_functions/short_functions_17.cpp,generated,byte
 0x140616de0,23,.text,src/shared/tesforms/BGSSaveLoadGame_p2.cpp,written,byte
 0x140616e00,34,.text,src/shared/tesforms/BGSSaveLoadGame_p2.cpp,written,
@@ -41473,7 +41473,7 @@ va,size,section,source,provenance,match
 0x140618000,160,.text,src/shared/tesforms/BGSSaveLoadGame_p2.cpp,written,65
 0x1406180b0,111,.text,src/shared/tesforms/BGSSaveLoadGame.cpp,written,59
 0x140618130,12,.text,src/shared/tesforms/BGSSaveLoadGame_p2.cpp,written,byte
-0x140618150,36,.text,src/shared/tesforms/SaveLoadManagerState.cpp,written,byte
+0x140618150,36,.text,src/shared/tesforms/BGSSaveLoadGame_p4.cpp,written,byte
 0x140618180,12,.text,src/generated/forwarders/forwarders_11.cpp,generated,byte
 0x1406181a0,3,.text,src/generated/empty/empty_01.cpp,generated,
 0x1406181b0,3,.text,src/generated/empty/empty_01.cpp,generated,

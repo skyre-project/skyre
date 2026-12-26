@@ -777,7 +777,7 @@ __forceinline bool test_bit1(unsigned char v) {
 // sub_140818bd0  name: CombatGroup::RemoveTarget  // src: LE_MAP (?RemoveTarget@CombatGroup@@QAEXPAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 void CombatGroup::RemoveTarget(TESObjectREFR* obj /* src: GUESS (medium) */) {
     SKD_FN(140818bd0);
-    CombatGroup* self = (CombatGroup*)this;
+    CombatGroup* self = this;
     unsigned id;  // src: GUESS (high) -- id being searched for
     // Null or unref-counted objects use the invalid id; others are resolved through sub_14017e4b0.
     if (obj != 0 && (obj->_refCount & 0x3ff) == 0) {
@@ -831,7 +831,7 @@ int CombatGroup::GetTargetDetectionLevel(Actor* obj /* src: GUESS (low) */) {
 // sub_14081afe0  name: CombatGroup::NotifyMemberKilled  // src: LE_MAP (?NotifyMemberKilled@CombatGroup@@QAEXPAVActor@@0@Z, matched within its source file (tools: small pool), confidence: medium: score 11.2, gap 8.9)
 void CombatGroup::NotifyMemberKilled(TESObjectREFR* ref /* src: GUESS (medium) passed to GetPositionAndLocation */) {
     SKD_FN(14081afe0);
-    CombatGroup* self = (CombatGroup*)this;
+    CombatGroup* self = this;
     if (self->memberArray.size > 1u) {
         unsigned char buf[40];  // src: GUESS (medium) scratch buffer passed to sub_1402f0b70
         unsigned* path = ref->GetWorldLocation(buf);  // src: GUESS (medium) output of sub_1402f0b70
@@ -915,7 +915,7 @@ int CombatGroup::ChangeGuardCombatToAlarm() {
 // sub_14081db80  name: CombatGroup::StartSearch  // src: FO4_PDB (order: between 14081d000 and 14081e780; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1139, here 1249)
 void CombatGroup::StartSearch() {
     SKD_FN(14081db80);
-    CombatGroup* self = (CombatGroup*)this;
+    CombatGroup* self = this;
     using namespace start_search;
     const unsigned int numTargets = self->targetArray.size;
     CombatGroup_UpdateSearchLocations((char*)self);
@@ -939,7 +939,7 @@ void CombatGroup::StartSearch() {
 // sub_140820f50  name: CombatGroup::CalculateDetectionLevel  // src: FO4_PDB (?CalculateDetectionLevel@CombatGroup@@AEBAXPEAVCombatTarget@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 int CombatGroup::CalculateDetectionLevel(unsigned* ctx /* src: GUESS (low) */) {
     SKD_FN(140820f50);
-    CombatGroup* self = (CombatGroup*)this;
+    CombatGroup* self = this;
     int* ctxInts = (int*)ctx;  // src: GUESS (low)
     unsigned result = 0;  // src: GUESS (medium)
     Actor* target = 0;  // src: GUESS (medium) [retyped target -> Actor: GUESS (confidence: medium), read off the code]
@@ -987,7 +987,7 @@ int CombatGroup::CalculateDetectionLevel(unsigned* ctx /* src: GUESS (low) */) {
 // sub_140821480  name: CombatGroup::RemoveTarget  // src: FO4_PDB (?RemoveTarget@CombatGroup@@AEAAXI@Z, matched within its source file (tools: small pool), confidence: medium: score 13.3, gap 9.3)
 void CombatGroup::RemoveTarget(unsigned index /* src: GUESS (medium) */) {
     SKD_FN(140821480);
-    CombatGroup* self = (CombatGroup*)this;
+    CombatGroup* self = this;
     PayloadRef payloadGuard;  // src: GUESS (medium) guard that releases the removed entry's payload
     payloadGuard.p = 0;
     TESObjectREFR* handleOut = 0;  // src: GUESS (medium) out-param filled by GetSmartPointer

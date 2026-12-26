@@ -10,18 +10,17 @@
 #include "skd.h"
 
 struct BGSLoadFormData;
+struct BGSSaveLoadChangesMap;
 
 struct TESForm;  // classhdr: method type
 struct NiBinaryStream;  // classhdr: method type
 struct Struct_140619cd0;  // classhdr: method type
 struct Opaque_140619cd0_saveCtx;  // classhdr: method type
-struct Struct_140615690;  // classhdr: method type
 struct TESObjectCELL;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct BGSLoadFormBuffer;  // classhdr: method type
 struct TESObjectREFR;  // classhdr: method type
 struct BSSaveDataSystemUtilityFile;  // classhdr: method type
-struct SaveLoadManagerState;  // classhdr: method type
 struct BGSSaveLoadGame {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
@@ -35,17 +34,21 @@ struct BGSSaveLoadGame {
     clib::BGSSaveLoadFormIDMap formIDMap;     // 298  BGSSaveLoadFormIDMap
     clib::BGSSaveLoadHistory history;         // 300  BGSSaveLoadHistory
     clib::BSTArray<BGSLoadFormData*> loadFormData; // 318  BSTArray<BGSLoadFormData*>
-    void* changesMap;                         // 330  BGSSaveLoadChangesMap*
-    void* oldChangesMap;                      // 338  BGSSaveLoadChangesMap*
+    BGSSaveLoadChangesMap* changesMap;        // 330  BGSSaveLoadChangesMap*
+    BGSSaveLoadChangesMap* oldChangesMap;     // 338  BGSSaveLoadChangesMap*
     uint32_t globalFlags;                     // 340  REX::TEnumSet<GlobalFlags, std::uint32_t>
     uint8_t currentMinorVersion;              // 344  std::uint8_t
-    unsigned char _pad_345[0x3];
+    uint8_t hasPluginMismatch;                // 345  // src: GUESS (confidence: medium) (set when the active plugins do not compare equal to the saved ones)
+    unsigned char _pad_346[0x2];
 
     // ---- class methods (classhdr.py) ----
+    SKD_METHOD void LoadGameFormData(BSSaveDataSystemUtilityFile* stream /* src: GUESS (medium) */, char* form /* src: GUESS (medium) */); // sub_140616990
+    SKD_METHOD char AddChange(int* form /* src: GUESS (low) */, unsigned flags /* src: GUESS (medium) */, char force /* src: GUESS (medium) */); // sub_140616ce0
+    SKD_METHOD bool IsFormUnloaded(unsigned int id /* src: GUESS (medium) */); // sub_140618150
     SKD_METHOD unsigned char RemoveChange(TESForm* form /* src: GUESS (high) */, int extra /* src: GUESS (low) */);  // sub_140616e80
     SKD_METHOD unsigned CheckInitialData(NiBinaryStream* readCtx /* src: GUESS (low) */, Struct_140619cd0* rec__p, Opaque_140619cd0_saveCtx* saveCtx /* src: GUESS (low) */);        // sub_140619cd0
     static SKD_METHOD void Create();                    // sub_140615500
-    SKD_METHOD void RevertCurrentChanges(Struct_140615690* newMap /* src: GUESS (medium) */, void* ctx__p); // sub_140615690
+    SKD_METHOD void RevertCurrentChanges(BGSSaveLoadChangesMap* newMap /* src: GUESS (medium) */, void* ctx__p); // sub_140615690
     SKD_METHOD void InitForms(bool flag /* src: GUESS (medium) */);               // sub_140615af0
     SKD_METHOD unsigned int LoadCell(TESObjectCELL* cell /* src: GUESS (medium) */, BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */);           // sub_1406167c0
     SKD_METHOD bool HasReferenceChangedCells(unsigned id); // sub_140616910
@@ -60,7 +63,7 @@ struct BGSSaveLoadGame {
     SKD_METHOD void RemoveChanges(TESObjectREFR* form /* src: GUESS (medium) */); // sub_140616ee0
     SKD_METHOD void RevertAllChanges();                 // sub_140617070
     SKD_METHOD long long LoadPluginList(BSSaveDataSystemUtilityFile* stream /* src: GUESS (low) */); // sub_140614f40
-    SKD_METHOD SaveLoadManagerState* Construct_140615280(); // sub_140615280
+    SKD_METHOD BGSSaveLoadGame* Construct_140615280(); // sub_140615280
     SKD_METHOD void Destruct_140615400();               // sub_140615400
     SKD_METHOD bool ShouldUnloadForm(clib::BSTArray<void>* obj /* src: GUESS (low) */); // sub_140616740
     SKD_METHOD bool ShouldAddChanges(TESForm* apForm /* name src: FO4_PDB */, bool abForceAdd /* name src: FO4_PDB */); // sub_140616c40
@@ -95,3 +98,4 @@ static_assert(offsetof(BGSSaveLoadGame, changesMap) == 0x330, "BGSSaveLoadGame l
 static_assert(offsetof(BGSSaveLoadGame, oldChangesMap) == 0x338, "BGSSaveLoadGame layout");
 static_assert(offsetof(BGSSaveLoadGame, globalFlags) == 0x340, "BGSSaveLoadGame layout");
 static_assert(offsetof(BGSSaveLoadGame, currentMinorVersion) == 0x344, "BGSSaveLoadGame layout");
+static_assert(offsetof(BGSSaveLoadGame, hasPluginMismatch) == 0x345, "BGSSaveLoadGame layout");

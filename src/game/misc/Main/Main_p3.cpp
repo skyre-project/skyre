@@ -44,7 +44,7 @@
 #include "types/BSWin32SystemUtility.h"
 #include "types/TESQuest.h"
 #include "types/PlayerCamera.h"
-#include "types/SaveLoadManagerState.h"
+#include "types/BGSSaveLoadGame.h"
 #include "types/Struct_14067d590.h"
 #include "types/IOManager.h"
 #include "types/SkyrimVM.h"
@@ -52,7 +52,6 @@
 #include "types/Sky.h"
 #include "types/NiNode.h"
 #include "types/TESObjectREFR.h"
-#include "types/BGSSaveLoadGame.h"
 #include "types/BGSLocation.h"
 #include "types/MenuTopicManager.h"
 #include "types/BGSSaveLoadManager.h"
@@ -2506,9 +2505,9 @@ void Main::PerformGameReset() {
     TESAudio_StopPlayerHeartbeatSound();
     sub_140757410();
 
-    SaveLoadManagerState* sky = (SaveLoadManagerState*)pSaveLoadGame;
-    bool wasNotSet = (*(unsigned char*)&sky->queuedCount & 1) == 0;
-    sky->queuedCount |= 1u;
+    BGSSaveLoadGame* sky = (BGSSaveLoadGame*)pSaveLoadGame;
+    bool wasNotSet = (*(unsigned char*)&sky->globalFlags & 1) == 0;
+    sky->globalFlags |= 1u;
 
     BSAudioManager_KillAll((char*)BSAudioManager_GetSingleton_ca610(), 0, 0x3e8);
     BSPathManager_CancelCurrentPathsAndPause((unsigned __int64*)sub_1404d45c0());

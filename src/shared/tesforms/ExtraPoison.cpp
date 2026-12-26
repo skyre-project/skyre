@@ -1,7 +1,7 @@
 // ExtraPoison: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraPoison.h
 #include "types/AlchemyItem.h"
-#include "types/SaveLoadManagerState.h"
+#include "types/BGSSaveLoadGame.h"
 #include "types/ExtraPoison.h"
 #include "global_names.h"  // global names
 struct AlchemyItem;
@@ -32,9 +32,9 @@ void** ExtraPoison::Destruct() {
     AlchemyItem* owned = (AlchemyItem*)((void**)this)[2];  // src: GUESS (medium) -- pointer at +0x10
     if (owned) {
         if (TESForm_IsCreated((char*)owned)) {
-            SaveLoadManagerState* manager = (SaveLoadManagerState*)pSaveLoadGame;  // src: GUESS (low)
+            BGSSaveLoadGame* manager = (BGSSaveLoadGame*)pSaveLoadGame;  // src: GUESS (low)
             // flag bit 2 at +0x340 suppresses the release
-            if (!manager || (((unsigned)manager->queuedCount) & 2) == 0)
+            if (!manager || (((unsigned)manager->globalFlags) & 2) == 0)
                 BGSCreatedObjectManager_DecrementRef((void*)BGSCreatedObjectManager_pInstance, (AlchemyItem*)((void**)this)[2]);
         }
         ((void**)this)[2] = 0;

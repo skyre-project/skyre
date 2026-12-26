@@ -32,7 +32,7 @@
 #include "types/SeenData.h"
 #include "types/BSMultiBoundNode.h"
 #include "types/Struct_1401d3420.h"
-#include "types/SaveLoadManagerState.h"
+#include "types/BGSSaveLoadGame.h"
 #include "types/ExtraDataListEntry.h"
 #include "types/Struct_1402bc240.h"
 #include "types/TESBoundObject.h"
@@ -71,7 +71,6 @@
 #include "types/BGSTerrainManager.h"
 #include <string.h>
 #include "types/IOManager.h"
-#include "types/BGSSaveLoadGame.h"
 #include "skd_ints.h"
 #include "types/_nested.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
@@ -3273,8 +3272,8 @@ void TESObjectCELL::Clear3D() {
 // sub_1402be610: conditional list call, then vtable dispatch (0x40000000 / 0x70000000 / 0x10000000 / 0x20000000) based on a2 and object state
 long long TESObjectCELL::SetDetachTime(int enable /* src: GUESS (low) */, char force /* src: GUESS (low) */) {
     SKD_FN(1402be610);
-    SaveLoadManagerState* g = (SaveLoadManagerState*)(pSaveLoadGame);  // src: GUESS (low)
-    if ((g->queuedCount & 2) == 0 || !enable || force)
+    BGSSaveLoadGame* g = (BGSSaveLoadGame*)(pSaveLoadGame);  // src: GUESS (low)
+    if ((g->globalFlags & 2) == 0 || !enable || force)
         ExtraDataList_SetDetachTime((BaseExtraList*)&this->extraList, enable);
     if (!enable)
         return ((long long (*)(void*, unsigned))(*(const TESObjectCELL_vtbl**)(this))->RemoveChange)(this, 0x70000000);

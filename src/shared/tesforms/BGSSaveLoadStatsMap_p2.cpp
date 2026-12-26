@@ -15,7 +15,6 @@
 #include "types/TESObjectREFR.h"
 #include <stdint.h>
 #include <intrin.h>
-#include "types/SaveLoadManagerState.h"
 #include "types/Actor.h"
 #include "types/_enums.h"
 #include <stddef.h>
@@ -244,13 +243,12 @@ struct BGSSaveLoadManager;
 struct Container;
 struct BGSSaveGameBuffer;
 struct BGSSaveLoadGame;
-struct GlobalGameStateSingleton;
 extern "C" void ExtraDataList_SetPersistentCell(char* self, TESObjectCELL* x);  // 140161ed0
 extern "C" TESRace* TESDataHandler_GetFormOfTypeAtIndex(Container* container, uint8_t slotIndex, uint32_t entryIndex);  // 1401ba840
 extern "C" unsigned TESForm_SetPersistentFlag(TESForm* form, bool set);  // 1401e6450
 extern "C" unsigned long long TESWorldSpace_GetPersistentCell(char* a);  // 140310820
 extern "C" void BGSSaveLoadGame_InitForms(BGSSaveLoadGame* self, bool flag);  // 140615af0
-extern "C" unsigned char sub_1406160b0(GlobalGameStateSingleton* formRef, TESObjectREFR* target);
+extern "C" unsigned char sub_1406160b0(BGSSaveLoadGame* formRef, TESObjectREFR* target);
 extern "C" void BGSSaveLoadInitialData_SaveInitialData(void* buf, void* form, unsigned int a3);  // 140620bf0
 extern "C" unsigned int BGSSaveLoadManager_GetMinorVersion(void* self);  // 140623460
 extern "C" void BGSSaveLoadStatsMap_AddForm(void* a1, unsigned int formId, TESForm* form, unsigned int formType, unsigned int a5, unsigned int a6, unsigned int a7, unsigned int a8, unsigned int a9, unsigned char a10, bool a11);  // 140633630
@@ -652,7 +650,7 @@ void BGSSaveLoadStatsMap::AddUnloadedForm(TESForm* form, unsigned int* a3) {
         ExtraDataList_SetPersistentCell((char*)&refr->extraList, cell);
     }
 
-    sub_1406160b0((GlobalGameStateSingleton*)pSaveLoadGame, (TESObjectREFR*)form);
+    sub_1406160b0((BGSSaveLoadGame*)pSaveLoadGame, (TESObjectREFR*)form);
     BGSSaveLoadGame_InitForms(pSaveLoadGame, false);
 
     SaveFormBuffer buf;
@@ -1293,16 +1291,16 @@ void BGSSaveLoadStatsMap::OutputStats() {
 
     WriteStreamStr(this->file, Buffer, &outFlag1);
 
-    SaveLoadManagerState* histObj = (SaveLoadManagerState*)pSaveLoadGame;
+    BGSSaveLoadGame* histObj = (BGSSaveLoadGame*)pSaveLoadGame;
     historyMgr = histObj;
-    unsigned int histCount = histObj->saveLoadHistoryCount;
+    unsigned int histCount = histObj->history.notes.size;
     int indent = 0;
     if (histCount) {
         if (this->file)
             WriteStream(this->file, "\r\n\r\nSave Game History:\r\n\r\n", 0x1A, &outFlag1);
 
         for (unsigned int i = 0; i < histCount; ++i) {
-            const char* entryStr = ((const char**)(histObj->saveLoadHistory))[i];
+            const char* entryStr = ((const char**)(histObj->history.notes.data))[i];
             int kind = 0;
             if (!_strnicmp(entryStr, "***", 3u)) {
                 kind = 1;

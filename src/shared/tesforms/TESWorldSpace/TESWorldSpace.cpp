@@ -837,9 +837,8 @@ struct TESWorldSpace;
 extern "C" bool TESObjectCELL_IsFormTypeCellChild(unsigned char type);  // 1402c4c40
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 struct ScrapArr;
-struct SaveLoadManagerState;
 extern "C" TESObjectCELL* TESWorldSpace_GetSkyCell(char* self);  // 140311640
-extern "C" char BGSSaveLoadGame_ClearChanges(SaveLoadManagerState* self, int key);  // 140617030
+extern "C" char BGSSaveLoadGame_ClearChanges(BGSSaveLoadGame* self, int key);  // 140617030
 extern "C" void BGSSaveLoadGame_ClearFormID(void* a1, unsigned a2);  // 140617f20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" bool BSScrapArrayAllocator_Allocate(ScrapArr* a, int count, int elemSize);  // 140ce1010
@@ -2562,7 +2561,7 @@ void TESWorldSpace::LoadAllSkyCellIDs(BGSLoadGameBuffer* self) {
             char* ws = base[i].ws;  // src: GUESS (medium) (worldspace pointer)
             if (ws && ((unsigned char)ws[0xA2] & 0x40) == 0) {
                 BGSSaveLoadGame_ClearFormID((*(void**)&pSaveLoadGame), base[i].val);
-                BGSSaveLoadGame_ClearChanges((SaveLoadManagerState*)(*(void**)&pSaveLoadGame), arr.data[i].val);
+                BGSSaveLoadGame_ClearChanges((BGSSaveLoadGame*)(*(void**)&pSaveLoadGame), arr.data[i].val);
                 TESObjectCELL* obj = TESWorldSpace_GetSkyCell(arr.data[i].ws);  // src: GUESS (medium) (sky cell of worldspace)
                 obj->SetFormID((unsigned int)arr.data[i].val, true);
             }

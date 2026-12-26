@@ -361,7 +361,7 @@ void CombatGroup::RemoveMember(Actor* ref /* src: GUESS (medium) reference being
 // <= -FLT_MAX) and the collected neighbours are expired (duration = -1).
 void CombatGroup::AddSearchLocation(void* pos__p, float dur /* src: GUESS (medium) */, float start /* src: GUESS (medium) */) {
     SKD_FN(14081ec40);
-    CombatGroup* self = (CombatGroup*)this;
+    CombatGroup* self = this;
     Entry* pos /* src: GUESS (medium) */ = (Entry*)pos__p;
     Lock lock((char*)((Struct_14081ec40_self*)self)->unk160);  // src: GUESS (medium)  guard for the entry array
     float scale[3];  // src: GUESS (high)  per-axis distance weights {1,1,0.25}
@@ -419,7 +419,7 @@ Struct_14081f450* CombatGroup::GetCombatSearchDoor(TESObjectREFR* ref /* src: GU
 // sub_14081bc10  name: CombatGroup::FindRandomMember  // src: FO4_PDB (order: between 14081a870 and 14081d000; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 323, here 535)
 Actor* CombatGroup::FindRandomMember(TESObjectREFR* skipRef /* src: GUESS (low) */) {
     SKD_FN(14081bc10);
-    CombatGroup* owner /* src: GUESS (low) */ = (CombatGroup*)this;
+    CombatGroup* owner /* src: GUESS (low) */ = this;
     Guard guard;
     Frame f;
     f.head = 0;
