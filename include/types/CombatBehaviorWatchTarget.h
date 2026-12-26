@@ -4,6 +4,7 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
+#include "types/_nested.h"
 #include "skd.h"
 
 struct BGSSaveGameBuffer;  // classhdr: method type
@@ -15,6 +16,6 @@ struct CombatBehaviorWatchTarget {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* aimController;                     // 00  // src: FO4_PDB (confidence: high) CombatBehaviorWatchTarget::spAimController (new tracking aim controller stored in the constructor)
-    uint64_t unk08;                          // 08
+    clib::AITimer timer;                      // 8  // src: FO4_PDB (confidence: high) CombatBehaviorWatchTarget::Timer (saved and loaded with the timer functions)
 };
-static_assert(offsetof(CombatBehaviorWatchTarget, unk08) == 0x8, "CombatBehaviorWatchTarget layout");
+static_assert(offsetof(CombatBehaviorWatchTarget, timer) == 0x8, "CombatBehaviorWatchTarget layout");

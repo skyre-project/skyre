@@ -336,7 +336,8 @@ TES* TES::Construct(void* apPathname /* name src: FO4_PDB */, NiNode* apRoot /* 
     self->interiorCell = 0;
     self->interiorBuffer = 0;
     self->exteriorBuffer = 0;
-    self->unk0D8 = 0;
+    self->tempInteriorBufferSize = 0;
+    self->tempExteriorBufferSize = 0;
     *(u64*)&self->saveGridX = 0;
     self->pfnTACCallbackFunc = 0;
     self->TACCallbackData = 0;
@@ -344,7 +345,8 @@ TES* TES::Construct(void* apPathname /* name src: FO4_PDB */, NiNode* apRoot /* 
     self->sky = 0;
     self->activeImageSpaceModifiers.item = 0;
     self->activeImageSpaceModifiers.next = 0;
-    self->unk118 = 0;
+    self->totalToLoad = 0;
+    self->loaded = 0;
     self->cellCaptureStartTime = 0;
     self->unk128 = 0;
     *(u64*)&self->landBorderMode = 0;
@@ -439,7 +441,8 @@ TES* TES::Construct(void* apPathname /* name src: FO4_PDB */, NiNode* apRoot /* 
     *(u64*)&self->exteriorBuffer = (u64)MMAlloc(arrBytes8((u64)(i64)(int)g_TES_index));
     for (unsigned i = 0; i < g_TES_index; ++i) (self->exteriorBuffer)[i] = 0;
     for (unsigned i = 0; i < g_TES_int; ++i) (self->interiorBuffer)[i] = 0;
-    self->unk0D8 = 0;
+    self->tempInteriorBufferSize = 0;
+    self->tempExteriorBufferSize = 0;
     *(int*)&self->currentGridX = 0x7fffffff;
     *(int*)&self->currentGridY = 0x7fffffff;
     *(int*)&self->currentQueuedX = 0x7fffffff;

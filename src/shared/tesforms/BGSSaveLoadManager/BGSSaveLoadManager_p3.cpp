@@ -1535,12 +1535,12 @@ void BGSSaveLoadManager::CopySaveGames() {
                             BSString_Format_c9390(infoBuf.buf, str_SSDSSS, s3, sLevelAbbrev, hdr.v53, s2, s4, s1);
                             BSStringT_char_1024_FixedLengthMemoryManagementPolicy_Set(&v15->unk320, infoBuf.data ? infoBuf.data : str_Empty_19, 0);
 
-                            v15->unk968 = *(uint32_t*)&this->saveDataIconEncodedImageSize;
-                            v15->unk96C = ((Struct_140624ff0_this*)this)->unk29C;
+                            v15->unk968 = this->saveDataIconEncodedImageSize;
+                            v15->unk96C = this->saveDataIconEncodedImageWidth;
                             v15->unk970 = this->saveDataIconEncodedImageHeight;
                             v15->unk978 = this->saveDataIconEncodedImageBuffer;
-                            v15->unkA90 = *(uint32_t*)&this->saveDataBackgroundImageSize;
-                            v15->unkA94 = ((Struct_140624ff0_this*)this)->unk284;
+                            v15->unkA90 = this->saveDataBackgroundImageSize;
+                            v15->unkA94 = this->saveDataBackgroundImageWidth;
                             v15->unkA98 = this->saveDataBackgroundImageHeight;
                             v15->unkAA0 = this->saveDataBackgroundImageBuffer;
 

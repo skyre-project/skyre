@@ -11,17 +11,6 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatProjectileAimController.h"
 namespace {
-// Struct_1408bb120_outRef_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408bb120_outRef_2 {
-    unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-};
-static_assert(sizeof(Struct_1408bb120_outRef_2) == 0x10, "Struct_1408bb120_outRef_2 layout");
-}
-namespace {
-}
-namespace {
 struct Struct_1408bb120_subsystem;
 struct Struct_1408bb120_tlsData;
 }
@@ -58,28 +47,10 @@ extern "C" volatile int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" float DAT_14324430c;
 struct BGSSaveGameBuffer;
-namespace {
-// Struct_1408bb280_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408bb280_self {
-    void* unk00;                        // 00
-    float unk08;                        // 08
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408bb280_self) == 0x10, "Struct_1408bb280_self layout");
-}
 struct VObj;
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);
 extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);
 struct BGSLoadGameBuffer;
-namespace {
-// Struct_1408bb2c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408bb2c0_self {
-    void* unk00;                        // 00
-    float unk08;                        // 08
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408bb2c0_self) == 0x10, "Struct_1408bb2c0_self layout");
-}
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);
 extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
 
@@ -107,34 +78,33 @@ char* CombatBehaviorWatchTarget::Construct_1408bb120(float offsetX /* src: GUESS
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
             oldObj->DeleteThis();
     }
-    outRef->unk08 = 0;
-    ((Struct_1408bb120_outRef_2*)outRef)->unk08 = AITimer_fTimer;
-    ((Struct_1408bb120_outRef_2*)outRef)->unk0C = offsetX;
+    outRef->timer.startTime = 0;
+    outRef->timer.targetTime = 0;
+    outRef->timer.startTime = AITimer_fTimer;
+    outRef->timer.targetTime = offsetX;
     return (char*)outRef;  // src: GUESS (low)
 }
 
 // sub_1408bb280  name: CombatBehaviorWatchTarget::SaveGame  // src: FO4_PDB (order: between 1408bb0c0 and 1408bb690; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 43, here 49)
 void CombatBehaviorWatchTarget::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408bb280);
-    Struct_1408bb280_self* self /* src: GUESS (medium) */ = (Struct_1408bb280_self*)this;
     // Save the object pointer at +0 first, then the float at +8.
-    CombatObject_Save(stream, self->unk00);
-    return AITimer_SaveGame(&self->unk08, stream);
+    CombatObject_Save(stream, this->aimController);
+    return AITimer_SaveGame(&this->timer, stream);
 }
 
 // sub_1408bb2c0  name: CombatBehaviorWatchTarget::LoadGame  // src: FO4_PDB (order: between 1408bb0c0 and 1408bb690; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 79, here 92)
 void CombatBehaviorWatchTarget::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408bb2c0);
-    Struct_1408bb2c0_self* self /* src: GUESS (medium) */ = (Struct_1408bb2c0_self*)this;
     CombatProjectileAimController* newObj = sub_140855090(stream);  // src: GUESS (medium) (result of ReadTaggedObject is the new refcounted object)
-    NiRefObject* oldObj = (NiRefObject*)self->unk00;  // src: GUESS (medium) (previous pointer at +0, released below)
-    if (self->unk00 != (void*)newObj) {
+    NiRefObject* oldObj = (NiRefObject*)this->aimController;  // src: GUESS (medium) (previous pointer at +0, released below)
+    if (this->aimController != (void*)newObj) {
         if (newObj)
             _InterlockedIncrement((volatile long*)(&newObj->_refCount));  // addref new object (refcount at +8)
-        self->unk00 = newObj;
+        this->aimController = newObj;
         // release old object; destroy via vtable slot 1 when refcount hits zero
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
             oldObj->DeleteThis();
     }
-    AITimer_LoadGame(&self->unk08, stream);
+    AITimer_LoadGame(&this->timer, stream);
 }

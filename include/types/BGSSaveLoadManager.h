@@ -90,18 +90,22 @@ struct BGSSaveLoadManager : public BSTEventSinkT<BSSaveDataEvent>, public BSTEve
     uint8_t unk254;                           // 254  std::uint8_t
     unsigned char _pad_255[0x3];
     uint64_t saveLoadFile;                    // 258  std::uint64_t  // src: FO4_PDB (confidence: medium) BGSSaveLoadManager::pSaveLoadFile (old: unk258)
-    uint16_t unk260;                          // 260  std::uint16_t
+    uint8_t returnedFromSysUtil;              // 260  // src: FO4_PDB (confidence: medium) BGSSaveLoadManager::bReturnedFromSysUtil (set in the constructor, two flags before the image blocks in both games)
+    uint8_t sysUtilLoadDataComplete;          // 261  // src: FO4_PDB (confidence: medium) BGSSaveLoadManager::bSysUtilLoadDataComplete (cleared in the constructor, two flags before the image blocks in both games)
     uint16_t unk262;                          // 262  std::uint16_t
     uint32_t unk264;                          // 264  std::uint32_t
-    uint64_t saveDataCreateImageSize;         // 268  std::uint64_t  // src: FO4_PDB (confidence: high) BGSSaveLoadManager::SaveDataCreateImage.iSize (first of three image blocks cleared in the same order in both constructors)
+    uint32_t saveDataCreateImageSize;         // 268  // src: FO4_PDB (confidence: high) BGSSaveLoadManager::SaveDataCreateImage.iSize (first value of the first image block, cleared in the constructor)
+    uint32_t saveDataCreateImageWidth;        // 26C  // src: FO4_PDB (confidence: high) BGSSaveLoadManager::SaveDataCreateImage.iWidth (second value of the first image block)
     uint32_t saveDataCreateImageHeight;       // 270  std::uint32_t  // src: FO4_PDB (confidence: high) BGSSaveLoadManager::SaveDataCreateImage.iHeight (32 bit middle member of the first image block cleared in the constructor)
     uint32_t unk274;                          // 274  std::uint32_t
     uint64_t saveDataCreateImageBuffer;       // 278  std::uint64_t  // src: FO4_PDB (confidence: high) BGSSaveLoadManager::SaveDataCreateImage.pBuffer (buffer pointer closing the first image block cleared in the constructor)
-    uint64_t saveDataBackgroundImageSize;     // 280  std::uint64_t  // src: FO4_PDB (confidence: high) BGSSaveLoadManager::SaveDataBackgroundImage.iSize (second image block, copied into each file entry in CopySaveGames)
+    uint32_t saveDataBackgroundImageSize;     // 280  // src: FO4_PDB (confidence: high) BGSSaveLoadManager::SaveDataBackgroundImage.iSize (first value of the second image block, cleared in the constructor)
+    uint32_t saveDataBackgroundImageWidth;    // 284  // src: FO4_PDB (confidence: high) BGSSaveLoadManager::SaveDataBackgroundImage.iWidth (second value of the second image block)
     uint32_t saveDataBackgroundImageHeight;   // 288  std::uint32_t  // src: FO4_PDB (confidence: high) BGSSaveLoadManager::SaveDataBackgroundImage.iHeight (third value of the second image block, copied in CopySaveGames)
     uint32_t unk28C;                          // 28C  std::uint32_t
     uint64_t saveDataBackgroundImageBuffer;   // 290  std::uint64_t  // src: FO4_PDB (confidence: high) BGSSaveLoadManager::SaveDataBackgroundImage.pBuffer (buffer of the second image block, copied in CopySaveGames)
-    uint64_t saveDataIconEncodedImageSize;    // 298  std::uint64_t  // src: FO4_PDB (confidence: high) BGSSaveLoadManager::SaveDataIconEncodedImage.iSize (third image block, copied into each file entry first in CopySaveGames)
+    uint32_t saveDataIconEncodedImageSize;    // 298  // src: FO4_PDB (confidence: high) BGSSaveLoadManager::SaveDataIconEncodedImage.iSize (first value of the third image block, cleared in the constructor)
+    uint32_t saveDataIconEncodedImageWidth;   // 29C  // src: FO4_PDB (confidence: high) BGSSaveLoadManager::SaveDataIconEncodedImage.iWidth (second value of the third image block)
     uint32_t saveDataIconEncodedImageHeight;  // 2A0  std::uint32_t  // src: FO4_PDB (confidence: high) BGSSaveLoadManager::SaveDataIconEncodedImage.iHeight (third value of the third image block, copied in CopySaveGames)
     uint32_t unk2A4;                          // 2A4  std::uint32_t
     uint64_t saveDataIconEncodedImageBuffer;  // 2A8  std::uint64_t  // src: FO4_PDB (confidence: high) BGSSaveLoadManager::SaveDataIconEncodedImage.pBuffer (buffer of the third image block, copied in CopySaveGames)
@@ -255,7 +259,7 @@ static_assert(offsetof(BGSSaveLoadManager, unk24C) == 0x24C, "BGSSaveLoadManager
 static_assert(offsetof(BGSSaveLoadManager, mostRecentSaveGameDeviceID) == 0x250, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, unk254) == 0x254, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, saveLoadFile) == 0x258, "BGSSaveLoadManager layout");
-static_assert(offsetof(BGSSaveLoadManager, unk260) == 0x260, "BGSSaveLoadManager layout");
+static_assert(offsetof(BGSSaveLoadManager, returnedFromSysUtil) == 0x260, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, unk262) == 0x262, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, unk264) == 0x264, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, saveDataCreateImageSize) == 0x268, "BGSSaveLoadManager layout");
