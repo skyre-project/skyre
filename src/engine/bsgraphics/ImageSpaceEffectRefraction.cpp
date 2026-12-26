@@ -92,12 +92,12 @@ ImageSpaceEffectRefraction* ImageSpaceEffectRefraction::Construct() {
     this->ImageSpaceEffect::Construct();
     // Vtable of the derived class, set after the base constructor has run.
     (*(void**)this) = ImageSpaceEffectRefraction_vftable;
-    this->refractionNormalBufferTexture = 0;
-    *(unsigned long long*)&this->refractionNormalBufferFilterMode = 0;
-    this->unkA4 = 0;
-    this->refractionNormalBufferAcquiredTarget = 0;
+    this->refractionNormalBuffer.texture = 0;
+    *(unsigned long long*)&this->refractionNormalBuffer.depthBuffer = 0;
+    this->refractionNormalBuffer.clampMode = 0;
+    this->refractionNormalBuffer.isAcquired = 0;
     // -1 as an "unset" sentinel.
-    this->refractionNormalBufferRenderTarget = 0xFFFFFFFFu;
+    this->refractionNormalBuffer.renderTarget = 0xFFFFFFFFu;
     return this;
 }
 
@@ -122,9 +122,9 @@ void ImageSpaceEffectRefraction::Destruct() {
             slotPtr3->unk00 = 0;
         }
         // +0x90 is a RefHandle: release it if it is bound, then release its ref-counted slot.
-        if (sub_1415550a0((char*)&this->refractionNormalBufferTexture))
-            sub_1415550d0((char*)&this->refractionNormalBufferTexture);
-        ReleaseRefCountedSlot_54ed0((volatile long**)&this->refractionNormalBufferTexture);
+        if (sub_1415550a0((char*)&this->refractionNormalBuffer))
+            sub_1415550d0((char*)&this->refractionNormalBuffer);
+        ReleaseRefCountedSlot_54ed0((volatile long**)&this->refractionNormalBuffer.texture);
     } catch (...) {
         throw;
     }
@@ -210,7 +210,7 @@ long long ImageSpaceEffectRefraction::Setup(char* a2__p /* src: GUESS (medium) *
         if (!ownerBase)
             ownerSub = 0;
         this->SetEffect(0, (__int64)ownerSub, target, 0);
-        long long result = sub_141554f40(&this->refractionNormalBufferTexture, 0xd);  // src: GUESS (medium)
+        long long result = sub_141554f40(&this->refractionNormalBuffer, 0xd);  // src: GUESS (medium)
         ImageSpaceEffectRefraction_bActive = 0;
         return result;
     } catch (...) { throw; }
@@ -229,7 +229,7 @@ void ImageSpaceEffectRefraction::Render(BSTriShape* apGeometry /* name src: FO4_
         effect = (ImageSpaceEffect*)0x90;
     effect->SetEffectTexture(0, (char*)*(void**)this->effectTextures.data, 0);
     effect->SetEffectTexture(1, (char*)((Struct_141565920_data*)this->effectTextures.data)->unk08, 1);
-    effect->SetEffectTexture(2, (char*)&this->refractionNormalBufferTexture, 0);
+    effect->SetEffectTexture(2, (char*)&this->refractionNormalBuffer, 0);
     effect->Render(apGeometry, effectParam);
     effect->SetEffectTexture(0, 0, 0);
     effect->SetEffectTexture(1, 0, 0);
@@ -272,9 +272,9 @@ ImageSpaceEffectRefraction* ImageSpaceEffectRefraction::DeletingDtor(char freeFl
         }
         paramSlot->unk00 = 0;
     }
-    if (sub_1415550a0((char*)&this->refractionNormalBufferTexture))  // src: GUESS (low)
-        sub_1415550d0((char*)&this->refractionNormalBufferTexture);  // src: GUESS (low)
-    ReleaseRefCountedSlot_54ed0((volatile long**)&this->refractionNormalBufferTexture);  // src: GUESS (low)
+    if (sub_1415550a0((char*)&this->refractionNormalBuffer))  // src: GUESS (low)
+        sub_1415550d0((char*)&this->refractionNormalBuffer);  // src: GUESS (low)
+    ReleaseRefCountedSlot_54ed0((volatile long**)&this->refractionNormalBuffer.texture);  // src: GUESS (low)
     this->ImageSpaceEffect::Destruct();  // src: GUESS (low)
     if (freeFlags & 1)
         reinterpret_cast<void (*)(char*, unsigned)>(operator_delete_sized)((char*)this, 0xb0);

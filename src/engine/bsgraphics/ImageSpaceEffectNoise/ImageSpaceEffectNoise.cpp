@@ -100,26 +100,26 @@ ImageSpaceEffectNoise* ImageSpaceEffectNoise::Construct() {
     SKD_FN(1415851f0);
     this->ImageSpaceEffect::Construct();
     (*(const ImageSpaceEffectNoise_vtbl**)this) = (const ImageSpaceEffectNoise_vtbl*)vtbl_141b4ed08;
-    this->noiseMapTexture = 0;
-    this->noiseMapRenderTarget = 0xFFFFFFFFu;
-    *(u64*)&this->noiseMapFilterMode = 0;  // src: GUESS (confidence: medium) (read off the code: member u64)
-    this->unkA4 = 0;
-    this->noiseMapAcquiredTarget = 0;
-    this->texBufferTexture = 0;
-    this->texBufferRenderTarget = 0xFFFFFFFFu;
-    *(u64*)&this->texBufferFilterMode = 0;
-    this->unkC4 = 0;
-    this->texBufferAcquiredTarget = 0;
-    this->permutedTex2DTexture = 0;
-    this->permutedTex2DRenderTarget = 0xFFFFFFFFu;
-    *(u64*)&this->permutedTex2DFilterMode = 0;
-    this->unkE4 = 0;
-    this->permutedTex2DAcquiredTarget = 0;
-    this->permutedGradientTexTexture = 0;
-    this->permutedGradientTexRenderTarget = 0xFFFFFFFFu;
-    *(u64*)&this->permutedGradientTexFilterMode = 0;
-    this->unk104 = 0;
-    this->permutedGradientTexAcquiredTarget = 0;
+    this->noiseMap.texture = 0;
+    this->noiseMap.renderTarget = 0xFFFFFFFFu;
+    *(u64*)&this->noiseMap.depthBuffer = 0;  // src: GUESS (confidence: medium) (read off the code: member u64)
+    this->noiseMap.clampMode = 0;
+    this->noiseMap.isAcquired = 0;
+    this->texBuffer.texture = 0;
+    this->texBuffer.renderTarget = 0xFFFFFFFFu;
+    *(u64*)&this->texBuffer.depthBuffer = 0;
+    this->texBuffer.clampMode = 0;
+    this->texBuffer.isAcquired = 0;
+    this->permutedTex2D.texture = 0;
+    this->permutedTex2D.renderTarget = 0xFFFFFFFFu;
+    *(u64*)&this->permutedTex2D.depthBuffer = 0;
+    this->permutedTex2D.clampMode = 0;
+    this->permutedTex2D.isAcquired = 0;
+    this->permutedGradientTex.texture = 0;
+    this->permutedGradientTex.renderTarget = 0xFFFFFFFFu;
+    *(u64*)&this->permutedGradientTex.depthBuffer = 0;
+    this->permutedGradientTex.clampMode = 0;
+    this->permutedGradientTex.isAcquired = 0;
     g_ImageSpaceEffectNoise_ctor_data = this;
     this->isLoaded = 0;
     char* lo = (char*)&this->permutationTable;  // src: GUESS (medium)
@@ -182,10 +182,10 @@ void ImageSpaceEffectNoise::Destruct() {
         ((void**)this->effectParams.data)[1] = 0;
     }
     // release the handles at +0xF0, +0xD0, +0xB0, +0x90
-    ReleaseRefCountedSlot_54ed0((volatile long**)&this->permutedGradientTexTexture);
-    ReleaseRefCountedSlot_54ed0((volatile long**)&this->permutedTex2DTexture);
-    ReleaseRefCountedSlot_54ed0((volatile long**)&this->texBufferTexture);
-    ReleaseRefCountedSlot_54ed0((volatile long**)&this->noiseMapTexture);
+    ReleaseRefCountedSlot_54ed0((volatile long**)&this->permutedGradientTex.texture);
+    ReleaseRefCountedSlot_54ed0((volatile long**)&this->permutedTex2D.texture);
+    ReleaseRefCountedSlot_54ed0((volatile long**)&this->texBuffer.texture);
+    ReleaseRefCountedSlot_54ed0((volatile long**)&this->noiseMap.texture);
     // tail-call base teardown
     this->ImageSpaceEffect::Destruct();
 }
@@ -312,7 +312,7 @@ void ImageSpaceEffectNoise::Render(BSTriShape* apGeometry /* name src: FO4_PDB *
     firstParams->SetPixelConstant(4, (*(float*)&ImageSpaceEffectNoise_fTexScale), g_ImageSpaceEffectNoise_Render_float_4, (*(float*)&g_ImageSpaceEffectNoise_float), 0.0f);
     firstParams->SetPixelConstant(5, (*(float*)&ImageSpaceEffectNoise_fAmplitude), g_ImageSpaceEffectNoise_Render_float_5, (*(float*)&g_ImageSpaceEffectNoise_float_2), 0.0f);
 
-    firstEffect->SetEffectTexture(0, (char*)&this->texBufferTexture, 0);
+    firstEffect->SetEffectTexture(0, (char*)&this->texBuffer, 0);
     firstEffect->SetEffectTexture(1, (char*)*(void**)&((Struct_141585740_data*)this->effectTextures.data)->unk08, 1);
 
     sub_141555130(*(char**)this->effectTextures.data, 3);
@@ -330,7 +330,7 @@ void ImageSpaceEffectNoise::Render(BSTriShape* apGeometry /* name src: FO4_PDB *
     secondParams->SetPixelConstant(3, ImageSpaceEffectNoise_fNoiseScale, 0.0f, 0.0f, 0.0f);
 
     secondEffect->SetEffectTexture(0, (char*)*(void**)this->effectTextures.data, 0);
-    secondEffect->SetEffectTexture(1, (char*)&this->texBufferTexture, 0);
+    secondEffect->SetEffectTexture(1, (char*)&this->texBuffer, 0);
 
     sub_141555130(*(char**)this->effectTextures.data, 3);
     sub_141555130(((Struct_141585740_data*)this->effectTextures.data)->unk08, 3);
@@ -378,10 +378,10 @@ long long ImageSpaceEffectNoise::DeletingDtor(char freeFlag /* src: GUESS (mediu
         ((Struct_141585740_data_2*)this->effectParams.data)->unk08 = 0;
     }
     // release the four embedded NiTArray-style members at +0x90..+0xF0 (ReleaseRefCountedSlot)
-    ReleaseRefCountedSlot_54ed0((volatile long**)&this->permutedGradientTexTexture);  // src: GUESS (low)
-    ReleaseRefCountedSlot_54ed0((volatile long**)&this->permutedTex2DTexture);  // src: GUESS (low)
-    ReleaseRefCountedSlot_54ed0((volatile long**)&this->texBufferTexture);  // src: GUESS (low)
-    ReleaseRefCountedSlot_54ed0((volatile long**)&this->noiseMapTexture);  // src: GUESS (low)
+    ReleaseRefCountedSlot_54ed0((volatile long**)&this->permutedGradientTex.texture);  // src: GUESS (low)
+    ReleaseRefCountedSlot_54ed0((volatile long**)&this->permutedTex2D.texture);  // src: GUESS (low)
+    ReleaseRefCountedSlot_54ed0((volatile long**)&this->texBuffer.texture);  // src: GUESS (low)
+    ReleaseRefCountedSlot_54ed0((volatile long**)&this->noiseMap.texture);  // src: GUESS (low)
     this->ImageSpaceEffect::Destruct();  // ImageSpaceEffect::Destruct
     if (freeFlag & 1)
         operator_delete_sized(this, 0x338);  // 0x338 = sizeof(ImageSpaceEffectNoise)
