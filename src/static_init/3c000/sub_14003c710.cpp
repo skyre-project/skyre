@@ -1,4 +1,11 @@
 // name: Setting_fCombatInventoryShoutMaxRecoveryTime_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a3350 is the setting "fCombatInventoryShoutMaxRecoveryTime")
-// 0x14003c710: registry static-initializer thunk (template: register_setting_object.h)
-#include "register_setting_object.h"
-REGISTER_SETTING_OBJECT(sub_14003c710, g_desc_1420a3350, Setting_fCombatInventoryShoutMaxRecoveryTime_AtExit)
+#include "types/SettingInit.h"
+extern "C" char g_desc_1420a3350[];
+extern "C" void Setting_fCombatInventoryShoutMaxRecoveryTime_AtExit();
+extern "C" int atexit(void (*)());
+
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_14003c710() throw(...) {
+    AddSetting<GameSettings>(g_desc_1420a3350);
+    atexit(Setting_fCombatInventoryShoutMaxRecoveryTime_AtExit);
+}

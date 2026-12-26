@@ -1,4 +1,11 @@
 // name: Setting_fMagicSprayOptimalDistance_Init  // src: EXE (the SettingT<GameSettingCollection> at 142076b98 is the setting "fMagicSprayOptimalDistance")
-// 0x140008d20: global-registrar static-init thunk (see register_setting.h)
-#include "register_setting.h"
-REGISTER_SETTING(sub_140008d20, DAT_142076b98, Setting_fMagicSprayOptimalDistance_AtExit)
+#include "types/SettingInit.h"
+extern "C" char DAT_142076b98[];
+extern "C" void Setting_fMagicSprayOptimalDistance_AtExit();
+extern "C" int atexit(void (*)());
+
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_140008d20() throw(...) {
+    AddSetting<GameSettings>(DAT_142076b98);
+    atexit(Setting_fMagicSprayOptimalDistance_AtExit);
+}

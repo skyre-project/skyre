@@ -1,22 +1,7 @@
 // name: Setting_sSteal_AtExit  // src: EXE (the SettingT<GameSettingCollection> at 1420ad260 is the setting "sSteal")
-#include "types/Setting.h"
-#include "types/GameSettingCollection.h"
-#include <windows.h>
-#include <stddef.h>
+#include "types/SettingInit.h"
+extern "C" char DAT_1420ad260[];
 
-struct Setting;
-
-extern "C" void* GameSettingCollection_GetSingleton(void);  // 1401499e0
-extern "C" char vtbl_1417e0360[];
-extern "C" void* DAT_1420ad260;
-
-extern "C" void sub_141787df0(void) {
-    try {
-        DAT_1420ad260 = vtbl_1417e0360;
-        GameSettingCollection* v0 = (GameSettingCollection*)GameSettingCollection_GetSingleton();
-        v0->Remove((void*)&DAT_1420ad260);
-        ((Setting*)&DAT_1420ad260)->Destroy();
-    } catch (...) {
-        throw;
-    }
+extern "C" void sub_141787df0() {
+    DestroySetting<GameSettings>(DAT_1420ad260);
 }

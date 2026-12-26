@@ -1,4 +1,10 @@
 // name: Setting_sMagicCastCastWhileShouting_Init  // src: EXE (the SettingT<GameSettingCollection> at 142076d60 is the setting "sMagicCastCastWhileShouting")
-// 0x140008fd0: global-registrar static-init thunk (see register_setting.h)
-#include "register_setting.h"
-REGISTER_SETTING(sub_140008fd0, DAT_142076d60, Setting_sMagicCastCastWhileShouting_AtExit)
+#include "types/SettingInit.h"
+extern "C" char DAT_142076d60[];
+extern "C" void Setting_sMagicCastCastWhileShouting_AtExit();
+extern "C" int atexit(void (*)());
+
+extern "C" void sub_140008fd0() throw(...) {
+    AddSetting<GameSettings>(DAT_142076d60);
+    atexit(Setting_sMagicCastCastWhileShouting_AtExit);
+}

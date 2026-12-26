@@ -1,27 +1,7 @@
 // name: Setting_fMagicCasterSkillCostMult_AtExit  // src: EXE (the SettingT<GameSettingCollection> at 1420aacf8 is the setting "fMagicCasterSkillCostMult")
-// Init GameSettingCollection setting global, dispatch via getter vfunc +0x10, then destroy it.
-#include "types/Setting.h"
-#include "types/GameSettingCollection.h"
-#include <windows.h>
-#include "global_names.h"  // global names
+#include "types/SettingInit.h"
+extern "C" char DAT_1420aacf8[];
 
-struct Setting;
-
-extern "C" void* GameSettingCollection_GetSingleton(void);  // 1401499e0
-extern "C" char DAT_1417e0360[];
-extern "C" void* DAT_1420aacf8;
-
-namespace {
-struct SettingGuard {
-  void* p;
-  ~SettingGuard() { ((Setting*)p)->Destroy(); }
-};
-}
-
-extern "C" void sub_141777720(void) {
-  SettingGuard g;
-  g.p = &DAT_1420aacf8;
-  DAT_1420aacf8 = (void*)SettingT_GameSettingCollection_vftable;
-  GameSettingCollection* obj = (GameSettingCollection*)GameSettingCollection_GetSingleton();
-  obj->Remove(&DAT_1420aacf8);
+extern "C" void sub_141777720() {
+    DestroySetting<GameSettings>(DAT_1420aacf8);
 }

@@ -1,25 +1,11 @@
 // name: Setting_fMagicExplosionPowerMax_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420aae90 is the setting "fMagicExplosionPowerMax")
-// Static-initializer thunk (VA 0x140066580, 116 bytes): under the allocation-tag
-// scope (module-TLS +0x768 := 0x66) ask the registry singleton sub_1401499e0()
-// to register the static descriptor at 0x1420aae90 via its vfunc[1], restore the tag,
-// then atexit() the destructor stub at 0x141778120.
-struct Registry { virtual void v0(); virtual void Register(const void* obj); };
-extern "C" Registry* GameSettingCollection_GetSingleton();  // 1401499e0
-extern "C" int crt_atexit(void (*)());  // 1415a7930: atexit
+#include "types/SettingInit.h"
+extern "C" char DAT_1420aae90[];
 extern "C" void dtor_141778120();
-extern "C" const char DAT_1420aae90[];
-extern "C" __declspec(thread) unsigned int tls_tag_768;
+extern "C" int crt_atexit(void (*)());
 
-struct TagScope {
-  unsigned int saved;
-  TagScope() : saved(tls_tag_768) { tls_tag_768 = 0x66; }
-  ~TagScope() { tls_tag_768 = saved; }
-};
-
-extern "C" void sub_140066580() {
-  {
-    TagScope g;
-    GameSettingCollection_GetSingleton()->Register(DAT_1420aae90);
-  }
-  crt_atexit(dtor_141778120);
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_140066580() throw(...) {
+    AddSetting<GameSettings>(DAT_1420aae90);
+    crt_atexit(dtor_141778120);
 }

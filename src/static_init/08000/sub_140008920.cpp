@@ -1,4 +1,11 @@
 // name: Setting_fMagicBallOptimalDistance_Init  // src: EXE (the SettingT<GameSettingCollection> at 142076b38 is the setting "fMagicBallOptimalDistance")
-// 0x140008920: global-registrar static-init thunk (see register_setting.h)
-#include "register_setting.h"
-REGISTER_SETTING(sub_140008920, DAT_142076b38, Setting_fMagicBallOptimalDistance_AtExit)
+#include "types/SettingInit.h"
+extern "C" char DAT_142076b38[];
+extern "C" void Setting_fMagicBallOptimalDistance_AtExit();
+extern "C" int atexit(void (*)());
+
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_140008920() throw(...) {
+    AddSetting<GameSettings>(DAT_142076b38);
+    atexit(Setting_fMagicBallOptimalDistance_AtExit);
+}

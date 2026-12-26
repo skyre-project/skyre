@@ -1,4 +1,11 @@
 // name: Setting_fCombatFlyingAttackTargetDistanceThreshold_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a29f0 is the setting "fCombatFlyingAttackTargetDistanceThreshold")
-// 0x14003b210: global-registrar static-init thunk (see register_setting.h)
-#include "register_setting.h"
-REGISTER_SETTING(sub_14003b210, DAT_1420a29f0, Setting_fCombatFlyingAttackTargetDistanceThreshold_AtExit)
+#include "types/SettingInit.h"
+extern "C" char DAT_1420a29f0[];
+extern "C" void Setting_fCombatFlyingAttackTargetDistanceThreshold_AtExit();
+extern "C" int atexit(void (*)());
+
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_14003b210() throw(...) {
+    AddSetting<GameSettings>(DAT_1420a29f0);
+    atexit(Setting_fCombatFlyingAttackTargetDistanceThreshold_AtExit);
+}

@@ -1,21 +1,7 @@
 // name: Setting_iWortcraftMaxEffectsExpert_AtExit  // src: EXE (the SettingT<GameSettingCollection> at 142076c40 is the setting "iWortcraftMaxEffectsExpert")
-#include "types/Setting.h"
-#include "types/GameSettingCollection.h"
-#include <windows.h>
-#include "global_names.h"  // global names
+#include "types/SettingInit.h"
+extern "C" char DAT_142076c40[];
 
-struct Setting;
-extern "C" void* GameSettingCollection_GetSingleton(void);  // 1401499e0
-extern "C" char DAT_1417e0360[];
-extern "C" void* DAT_142076c40;
-
-extern "C" void sub_14173ce20(void) {
-  try {
-    DAT_142076c40 = (void*)SettingT_GameSettingCollection_vftable;
-    GameSettingCollection* v0 = (GameSettingCollection*)GameSettingCollection_GetSingleton();
-    v0->Remove((void*)&DAT_142076c40);
-    ((Setting*)&DAT_142076c40)->Destroy();
-  } catch (...) {
-    throw;
-  }
+extern "C" void sub_14173ce20() {
+    DestroySetting<GameSettings>(DAT_142076c40);
 }

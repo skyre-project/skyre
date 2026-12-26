@@ -1,4 +1,10 @@
 // name: Setting_iWortcraftMaxEffectsNovice_Init  // src: EXE (the SettingT<GameSettingCollection> at 142076bf8 is the setting "iWortcraftMaxEffectsNovice")
-// 0x140008f60: global-registrar static-init thunk (see register_setting.h)
-#include "register_setting.h"
-REGISTER_SETTING(sub_140008f60, DAT_142076bf8, Setting_iWortcraftMaxEffectsNovice_AtExit)
+#include "types/SettingInit.h"
+extern "C" char DAT_142076bf8[];
+extern "C" void Setting_iWortcraftMaxEffectsNovice_AtExit();
+extern "C" int atexit(void (*)());
+
+extern "C" void sub_140008f60() throw(...) {
+    AddSetting<GameSettings>(DAT_142076bf8);
+    atexit(Setting_iWortcraftMaxEffectsNovice_AtExit);
+}

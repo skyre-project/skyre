@@ -1,4 +1,10 @@
 // name: Setting_sMagicProjectileTypeBolt_Init  // src: EXE (the SettingT<GameSettingCollection> at 142076af0 is the setting "sMagicProjectileTypeBolt")
-// 0x140009740: global-registrar static-init thunk (see register_setting.h)
-#include "register_setting.h"
-REGISTER_SETTING(sub_140009740, DAT_142076af0, Setting_sMagicProjectileTypeBolt_AtExit)
+#include "types/SettingInit.h"
+extern "C" char DAT_142076af0[];
+extern "C" void Setting_sMagicProjectileTypeBolt_AtExit();
+extern "C" int atexit(void (*)());
+
+extern "C" void sub_140009740() throw(...) {
+    AddSetting<GameSettings>(DAT_142076af0);
+    atexit(Setting_sMagicProjectileTypeBolt_AtExit);
+}

@@ -1,4 +1,11 @@
 // name: Setting_fCombatHideFailedTargetDistance_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a35d8 is the setting "fCombatHideFailedTargetDistance")
-// 0x14003b610: global-registrar static-init thunk (see register_setting.h)
-#include "register_setting.h"
-REGISTER_SETTING(sub_14003b610, DAT_1420a35d8, Setting_fCombatHideFailedTargetDistance_AtExit)
+#include "types/SettingInit.h"
+extern "C" char DAT_1420a35d8[];
+extern "C" void Setting_fCombatHideFailedTargetDistance_AtExit();
+extern "C" int atexit(void (*)());
+
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_14003b610() throw(...) {
+    AddSetting<GameSettings>(DAT_1420a35d8);
+    atexit(Setting_fCombatHideFailedTargetDistance_AtExit);
+}

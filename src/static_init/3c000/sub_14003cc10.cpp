@@ -1,4 +1,11 @@
 // name: Setting_fCombatMagicCloakDistanceMax_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a2e58 is the setting "fCombatMagicCloakDistanceMax")
-// 0x14003cc10: registry static-initializer thunk (template: register_setting_object.h)
-#include "register_setting_object.h"
-REGISTER_SETTING_OBJECT(sub_14003cc10, g_desc_1420a2e58, Setting_fCombatMagicCloakDistanceMax_AtExit)
+#include "types/SettingInit.h"
+extern "C" char g_desc_1420a2e58[];
+extern "C" void Setting_fCombatMagicCloakDistanceMax_AtExit();
+extern "C" int atexit(void (*)());
+
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_14003cc10() throw(...) {
+    AddSetting<GameSettings>(g_desc_1420a2e58);
+    atexit(Setting_fCombatMagicCloakDistanceMax_AtExit);
+}

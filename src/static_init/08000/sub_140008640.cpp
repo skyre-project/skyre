@@ -1,4 +1,11 @@
 // name: Setting_fDefaultIngredientSkillUseModifier_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420766f8 is the setting "fDefaultIngredientSkillUseModifier")
-// 0x140008640: global-registrar static-init thunk (see register_setting.h)
-#include "register_setting.h"
-REGISTER_SETTING(sub_140008640, DAT_1420766f8, Setting_fDefaultIngredientSkillUseModifier_AtExit)
+#include "types/SettingInit.h"
+extern "C" char DAT_1420766f8[];
+extern "C" void Setting_fDefaultIngredientSkillUseModifier_AtExit();
+extern "C" int atexit(void (*)());
+
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_140008640() throw(...) {
+    AddSetting<GameSettings>(DAT_1420766f8);
+    atexit(Setting_fDefaultIngredientSkillUseModifier_AtExit);
+}

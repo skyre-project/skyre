@@ -1,4 +1,10 @@
 // name: Setting_sMagicDeliveryTargetActor_Init  // src: EXE (the SettingT<GameSettingCollection> at 142076aa8 is the setting "sMagicDeliveryTargetActor")
-// 0x140009510: global-registrar static-init thunk (see register_setting.h)
-#include "register_setting.h"
-REGISTER_SETTING(sub_140009510, DAT_142076aa8, Setting_sMagicDeliveryTargetActor_AtExit)
+#include "types/SettingInit.h"
+extern "C" char DAT_142076aa8[];
+extern "C" void Setting_sMagicDeliveryTargetActor_AtExit();
+extern "C" int atexit(void (*)());
+
+extern "C" void sub_140009510() throw(...) {
+    AddSetting<GameSettings>(DAT_142076aa8);
+    atexit(Setting_sMagicDeliveryTargetActor_AtExit);
+}

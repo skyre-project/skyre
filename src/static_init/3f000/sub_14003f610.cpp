@@ -1,4 +1,11 @@
 // name: Setting_fCombatRangedAttackHoldTimeAbsoluteMin_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a1b98 is the setting "fCombatRangedAttackHoldTimeAbsoluteMin")
-// 0x14003f610: global-registrar static-init thunk (see register_setting.h)
-#include "register_setting.h"
-REGISTER_SETTING(sub_14003f610, DAT_1420a1b98, Setting_fCombatRangedAttackHoldTimeAbsoluteMin_AtExit)
+#include "types/SettingInit.h"
+extern "C" char DAT_1420a1b98[];
+extern "C" void Setting_fCombatRangedAttackHoldTimeAbsoluteMin_AtExit();
+extern "C" int atexit(void (*)());
+
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_14003f610() throw(...) {
+    AddSetting<GameSettings>(DAT_1420a1b98);
+    atexit(Setting_fCombatRangedAttackHoldTimeAbsoluteMin_AtExit);
+}

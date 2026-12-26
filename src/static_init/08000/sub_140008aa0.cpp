@@ -1,4 +1,11 @@
 // name: Setting_fMagicCasterTargetUpdateInterval_Init  // src: EXE (the SettingT<GameSettingCollection> at 142076ca0 is the setting "fMagicCasterTargetUpdateInterval")
-// 0x140008aa0: global-registrar static-init thunk (see register_setting.h)
-#include "register_setting.h"
-REGISTER_SETTING(sub_140008aa0, DAT_142076ca0, Setting_fMagicCasterTargetUpdateInterval_AtExit)
+#include "types/SettingInit.h"
+extern "C" char DAT_142076ca0[];
+extern "C" void Setting_fMagicCasterTargetUpdateInterval_AtExit();
+extern "C" int atexit(void (*)());
+
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_140008aa0() throw(...) {
+    AddSetting<GameSettings>(DAT_142076ca0);
+    atexit(Setting_fMagicCasterTargetUpdateInterval_AtExit);
+}
