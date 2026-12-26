@@ -303,7 +303,7 @@ inline void load_entry(LocalStr& s /* src: GUESS (medium) */, char* entry /* src
 }
 extern "C" TESWeather* TESWeatherList_GetRandomWeather(void* p);  // 14030a3c0
 extern "C" void BSReadWriteLock_LockForWrite(void*);  // 140ce32d0
-extern "C" void BSReadWriteLock_UnlockForWrite(void*);  // 140ce3520
+extern "C" void BSReadWriteLock_UnlockForWrite(void*) throw(...);  // 140ce3520
 extern "C" float Sky_GetBeginSunriseColors(Sky*);  // 140419ab0
 extern "C" float Sky_GetEndSunsetColors(Sky*);  // 140419bb0
 extern "C" void sub_140419fa0(void*);

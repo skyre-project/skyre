@@ -14,7 +14,7 @@ extern "C" void crt_NiFree(const char* str);  // 140eaca30
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, const char* src);
 struct NiExtraData;
 extern "C" char vtbl_141a483a0[];
-extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData*);
+extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData*) throw(...);
 // 140ef9a70
 namespace {
 struct NiStringsExtraDataObj {

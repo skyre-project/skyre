@@ -132,7 +132,7 @@ extern "C" volatile int DAT_14369ac98;
 extern "C" char DAT_141b2efb0[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiNode_Ctor(NiNode* self, unsigned short n);  // 140ee1940
-extern "C" unsigned char BSFadeNode_Init(BSFadeNode* self);  // 1414e5eb0
+extern "C" unsigned char BSFadeNode_Init(BSFadeNode* self) throw(...);  // 1414e5eb0
 extern "C" void BSShaderProperty_SetFadeNodeRecurse(BSFadeNode* p1, BSFadeNode* p2);  // 1414e7f80
 extern "C" char vtbl_141b2efb0[];
 namespace {

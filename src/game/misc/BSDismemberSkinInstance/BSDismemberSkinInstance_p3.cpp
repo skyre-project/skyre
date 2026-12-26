@@ -5,7 +5,7 @@
 #include "mem_alloc_tag_scope.h"
 #include <windows.h>
 struct NiObject;
-extern "C" NiObject* NiObject_ctor(NiObject*);
+extern "C" NiObject* NiObject_ctor(NiObject*) throw(...);
 extern "C" char vtbl_141a495e0[];
 extern "C" char vtbl_141a49718[];
 namespace {

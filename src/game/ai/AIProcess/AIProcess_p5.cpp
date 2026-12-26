@@ -687,7 +687,7 @@ struct ReqPtr {
 };
 
 }
-extern "C" void* HitData_ctor_ef7d0(void*);  // 1407ef7d0
+extern "C" void* HitData_ctor_ef7d0(void*) throw(...);  // 1407ef7d0
 extern "C" void HitData_ClearData(void*);  // 1407efa20
 namespace {
 struct Obj90 {

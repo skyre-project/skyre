@@ -55,7 +55,7 @@ struct BGSEquipSlotObj : BaseForm {
 };
 
 }
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
 extern "C" __declspec(thread) unsigned g_tls_tag_768;
 namespace {
 struct TagScope_14038f490 {

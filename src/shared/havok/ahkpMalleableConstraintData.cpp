@@ -22,7 +22,7 @@ struct TagScope {
     }
 };
 }
-extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);
+extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj) throw(...);
 extern "C" void* hkpMalleableConstraintData_dtor_79ae0(void* self);
 extern "C" void crt_global_delete(__int64 aw1);
 extern "C" unsigned int DAT_14325a844;

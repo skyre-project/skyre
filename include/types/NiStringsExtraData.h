@@ -104,7 +104,7 @@ struct NiStringsExtraData : public NiExtraData {
     SKD_METHOD void CopyMembers(NiStringsExtraData* dst /* src: GUESS (medium) */, NiCloningProcess* cloning /* src: GUESS (low) */); // sub_140eee690
     SKD_METHOD int SetArray(unsigned int count /* src: GUESS (medium) */, char* sourceStrings /* src: GUESS (medium) */);   // sub_140eeeb80
     SKD_METHOD bool SetValue(unsigned int index /* src: GUESS (high) */, const char* val /* src: GUESS (high) */); // sub_140eeec80
-    static SKD_METHOD void* CreateObject_140eee9c0();   // sub_140eee9c0
+    static __declspec(noinline) void* CreateObject_140eee9c0();   // sub_140eee9c0
     static SKD_METHOD void* InitRTTI();                 // sub_1400e5070
     static SKD_METHOD NiStringsExtraData* Create();     // sub_140eeed70
 };

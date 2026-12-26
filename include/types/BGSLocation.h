@@ -143,7 +143,7 @@ struct BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm {
     SKD_METHOD char FinishLoadingLocation(clib::BSTArray<void>* dst /* src: GUESS (medium) */); // sub_14029bd10
     SKD_METHOD void Reset();                            // sub_14029c850
     SKD_METHOD void* Destruct();                        // sub_140298250
-    SKD_METHOD bool LoadPersistentRefChunk(clib::BSTArray<void>* aOutArray /* name src: FO4_PDB */); // sub_140299ca0
+    __declspec(noinline) bool LoadPersistentRefChunk(clib::BSTArray<void>* aOutArray /* name src: FO4_PDB */); // sub_140299ca0
     SKD_METHOD unsigned int LoadLocation();                   // sub_14029a0d0
     SKD_METHOD void UnloadLocation();                   // sub_14029a270
     SKD_METHOD void FinishLoadingLocation();            // sub_14029a380

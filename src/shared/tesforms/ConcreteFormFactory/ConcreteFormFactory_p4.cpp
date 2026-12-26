@@ -134,7 +134,7 @@ struct BGSHazard : Base0, Base30, Base40, Base68, Base70 {
 };
 }
 extern "C" char vtbl_141852290[];
-extern "C" void TESBoundAnimObject_ctor(void*);  // 1402790a0
+extern "C" void TESBoundAnimObject_ctor(void*) throw(...);  // 1402790a0
 // TESBoundObject::TESBoundObject
 namespace {
 struct Soun {

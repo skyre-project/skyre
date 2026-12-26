@@ -388,7 +388,7 @@ struct Struct_1411d9f40_dst {
 static_assert(sizeof(Struct_1411d9f40_dst) == 0xB0, "Struct_1411d9f40_dst layout");
 }
 extern "C" void BSTSmallArray_PathFollowerRecord_Assign(void* dst, void* src);
-extern "C" long long MovementAgentPathFollowerStandard_CopyRecArray(void* dst, void* src);
+extern "C" long long MovementAgentPathFollowerStandard_CopyRecArray(void* dst, void* src) throw(...);
 // 1411da3c0
 namespace {
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768

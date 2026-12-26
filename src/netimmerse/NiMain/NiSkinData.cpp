@@ -212,7 +212,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 struct MemoryManager;
 struct NiObject;
 extern "C" char vtbl_141a4c3f0[];
-extern "C" NiObject* NiObject_ctor(NiObject*);
+extern "C" NiObject* NiObject_ctor(NiObject*) throw(...);
 extern "C" float DAT_1420ced98[4];
 extern "C" float DAT_1420ceda8[4];
 extern "C" unsigned DAT_1420cedb8;

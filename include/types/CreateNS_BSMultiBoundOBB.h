@@ -8,5 +8,5 @@
 
 // a namespace in the original
 struct CreateNS_BSMultiBoundOBB {
-    static SKD_METHOD void* Create();                   // sub_140fd0ba0
+    static __declspec(noinline) void* Create();                   // sub_140fd0ba0
 };

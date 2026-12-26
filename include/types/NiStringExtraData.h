@@ -101,7 +101,7 @@ struct NiStringExtraData : public NiExtraData {
     SKD_METHOD char** CopyMembers_140ef70a0(NiExtraData* pDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140ef70a0
     static SKD_METHOD void* InitRTTI();                 // sub_1400e51e0
     static SKD_METHOD NiStringExtraData* Create();      // sub_140ef7310
-    static SKD_METHOD void* Create_140ef71e0();         // sub_140ef71e0
+    static __declspec(noinline) void* Create_140ef71e0();         // sub_140ef71e0
 };
 
 static_assert(sizeof(NiStringExtraData) == 0x20, "NiStringExtraData layout");

@@ -43,7 +43,7 @@ struct Arr {
     unsigned size;
 };
 }
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder) throw(...);  // 140ce0ed0
 namespace {
 
 struct TagScope_140284ce0 {

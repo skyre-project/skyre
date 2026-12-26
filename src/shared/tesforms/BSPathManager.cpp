@@ -163,7 +163,7 @@ struct Elem {
 }
 // Opaque_140659a50_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140659a50_arg;
-extern "C" void PathManagerImpl_Update(void* self, void* pool);
+extern "C" void PathManagerImpl_Update(void* self, void* pool) throw(...);
 // 1411f59b0
 namespace {
 struct TagScope_1411f3950 {

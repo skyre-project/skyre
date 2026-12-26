@@ -65,7 +65,7 @@ struct CompactingStore__Store : public IMemoryStoreBase {
     SKD_METHOD void DeallocatePinned(void* ctx /* src: GUESS (low) */, unsigned char flags /* src: GUESS (low) */, void** slot /* src: GUESS (medium) */); // sub_140ce5660
     SKD_METHOD void DeallocateBlock(long long, long long, clib::BSTArray<void>* blk); // sub_140ce5fd0
     SKD_METHOD __int64* Deallocate(const char* context /* src: GUESS (low) passed through to sub_140ce5fd0 */, unsigned char mode /* src: GUESS (low) */, volatile long** blockSlot /* src: GUESS (medium) */); // sub_140ce5280
-    SKD_METHOD void RequestFullCompact();               // sub_140ce57b0
+    __declspec(noinline) void RequestFullCompact();               // sub_140ce57b0
     SKD_METHOD void RequestCompactForSize(size_t size /* src: GUESS (low) */); // sub_140ce5840
     SKD_METHOD unsigned long long RequestStepMerge();                  // sub_140ce58b0
     SKD_METHOD unsigned long long QSizePinned(char* userPtr /* src: GUESS (medium) */); // sub_140ce5940

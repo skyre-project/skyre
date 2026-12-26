@@ -149,7 +149,7 @@ struct BGSTextureSet : public TESBoundObject, public BSTextureSet {
     SKD_METHOD void QueueTextureSet(unsigned id /* src: GUESS (medium) */, QueuedFile* extra /* src: GUESS (medium) */); // sub_14032dad0
     static SKD_METHOD char CreateNullTextureSet();      // sub_14032dc60
     SKD_METHOD const char* GetTexturePath_14032d880(int index /* src: GUESS (high) */); // sub_14032d880
-    SKD_METHOD void SetTexturePath_14032da00(int index, const char* str); // sub_14032da00
+    __declspec(noinline) void SetTexturePath_14032da00(int index, const char* str); // sub_14032da00
 };
 
 static_assert(sizeof(BGSTextureSet) == 0x130, "BGSTextureSet layout");

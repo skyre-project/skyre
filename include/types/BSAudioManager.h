@@ -86,8 +86,8 @@ struct BSAudioManager {
     SKD_METHOD void OrientListener(int* msgA /* src: GUESS (medium) */, int* msgB /* src: GUESS (medium) */);  // sub_140cccea0
     SKD_METHOD unsigned int SetMaxCacheSize(unsigned int requestedSize /* src: GUESS (medium) */); // sub_140cccf70
     SKD_METHOD void SetCacheEnabled(bool enable /* src: GUESS (high) */); // sub_140cccfc0
-    SKD_METHOD void Precache(void* sourceObject /* src: GUESS (low) */, unsigned mask /* src: GUESS (low) */);                   // sub_140ccd2c0
-    SKD_METHOD void PrecacheSoundById(unsigned a2, unsigned mask); // sub_140ccd360
+    __declspec(noinline) void Precache(void* sourceObject /* src: GUESS (low) */, unsigned mask /* src: GUESS (low) */);                   // sub_140ccd2c0
+    __declspec(noinline) void PrecacheSoundById(unsigned a2, unsigned mask); // sub_140ccd360
     SKD_METHOD char IsInCache(unsigned long long key /* src: GUESS (high) */);       // sub_140ccd550
     SKD_METHOD BSAudioManager* Construct();             // sub_140ccd660
     SKD_METHOD unsigned int ProcessMessages();          // sub_140ccdab0

@@ -122,10 +122,10 @@ struct TESObjectLAND : public TESForm, public TESChildCell {
     SKD_METHOD void SetTexturePercent(unsigned char quadrant /* src: GUESS (medium) */, unsigned short texelIdx /* src: GUESS (medium) */, unsigned short layerSlot /* src: GUESS (medium) */, float alpha /* src: GUESS (medium) */); // sub_1402aaf70
     SKD_METHOD float GetLandScale();                    // sub_1402ad340
     SKD_METHOD void SetQuadrantFloat(float v);          // sub_1402ad3a0
-    SKD_METHOD bool LoadVertices(bool forceInit /* src: GUESS (low) */, char initParam /* src: GUESS (low) */); // sub_1402ad4b0
-    SKD_METHOD char UnLoadVertices();                   // sub_1402ae5d0
+    __declspec(noinline) bool LoadVertices(bool forceInit /* src: GUESS (low) */, char initParam /* src: GUESS (low) */); // sub_1402ad4b0
+    __declspec(noinline) char UnLoadVertices();                   // sub_1402ae5d0
     SKD_METHOD void Attach3D(char doSetup /* src: GUESS (low) */);          // sub_1402ae650
-    SKD_METHOD unsigned int ReleaseQueuedAndLoadedData(); // sub_1402aec40
+    __declspec(noinline) unsigned int ReleaseQueuedAndLoadedData(); // sub_1402aec40
     SKD_METHOD unsigned int GetVertexLocation(char flagBits /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */, int* overrideA /* src: GUESS (medium) */, unsigned int* overrideB /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */);   // sub_1402af630
     SKD_METHOD unsigned GetGrassParameters(int quadX /* src: GUESS (high) */, int quadY /* src: GUESS (high) */, char* records /* src: GUESS (high) */, unsigned maxRecords /* src: GUESS (high) */);         // sub_1402afb20
     SKD_METHOD bool GetLandHeight(void* pos /* src: GUESS (medium) world position */, float* out /* src: GUESS (medium) receives height */); // sub_1402b04b0
@@ -164,7 +164,7 @@ struct TESObjectLAND : public TESForm, public TESChildCell {
     SKD_METHOD bool VertexInRect(int* rect /* src: GUESS (medium) */, float* point /* src: GUESS (medium) */); // sub_1402b24d0
     static SKD_METHOD LandTextureLayerData* GetPooledLoadedData(); // sub_1402b4820
     SKD_METHOD unsigned long long GetCoordData(float* outTile /* src: GUESS (medium) */, float* worldPos /* src: GUESS (high) */, unsigned int flags /* src: GUESS (low) */);              // sub_1402aeef0
-    SKD_METHOD bool LoadVerticesIntoArrays();           // sub_1402ad5c0
+    __declspec(noinline) bool LoadVerticesIntoArrays();           // sub_1402ad5c0
     SKD_METHOD bool GetLandNormal(Struct_1402aeef0* cellRec /* src: GUESS (low) */, float* normalOut /* src: GUESS (medium) */, float* tangentOut /* src: GUESS (medium) */);    // sub_1402b1b70
     SKD_METHOD char* GetWorldOffsetForBlock(char* out /* src: GUESS (medium) */); // sub_1402b2960
     SKD_METHOD void GetNormal(int x /* src: GUESS (high) */, int y /* src: GUESS (high) */, float* out /* src: GUESS (medium) */);       // sub_1402b3950

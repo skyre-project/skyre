@@ -57,7 +57,7 @@ extern "C" char DAT_14332ff50[];
 extern "C" char str_141a6a368[];
 struct BSNiNode_140fd3730;
 extern "C" char vtbl_141a6a828[];
-extern "C" BSNiNode_140fd3730* BSNiNode_ctor_05040(BSNiNode_140fd3730*);  // 141005040
+extern "C" BSNiNode_140fd3730* BSNiNode_ctor_05040(BSNiNode_140fd3730*) throw(...);  // 141005040
 // 1415a743c
 namespace {
 struct Obj {

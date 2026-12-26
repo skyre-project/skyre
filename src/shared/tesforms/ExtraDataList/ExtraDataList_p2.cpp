@@ -168,7 +168,7 @@ struct Struct_14016fec0_e {
 };
 static_assert(sizeof(Struct_14016fec0_e) == 0x18, "Struct_14016fec0_e layout");
 }
-extern "C" void BGSLoadGameSubBuffer_LoadAnimation(void* dst, TESForm* src);  // 140638130
+extern "C" void BGSLoadGameSubBuffer_LoadAnimation(void* dst, TESForm* src) throw(...);  // 140638130
 extern "C" int DAT_14219e55c;
 #pragma comment(linker, "/alternatename:??0X_14024b0d0@@QEAA@XZ=sub_14024b0d0")
 #pragma comment(linker, "/include:sub_14024b0d0")

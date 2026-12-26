@@ -114,7 +114,7 @@ struct Pathing {
     SKD_METHOD bool GetNavMeshZForLocation(void* key /* src: GUESS (medium) */, TESObjectCELL* lookupA /* src: GUESS (low) */, TESWorldSpace* lookupB /* src: GUESS (low) */, void* out /* src: GUESS (medium) */); // sub_1404da580
     SKD_METHOD bool FindConnectedNavmeshes(Struct_1404dcf90* ctx /* src: GUESS (low) */, long long value /* src: GUESS (low) */); // sub_1404daaa0
     SKD_METHOD char GetPathingCell(TESObjectCELL* cell /* src: GUESS (medium) */, long long outParam /* src: GUESS (low) */);     // sub_1404daf00
-    SKD_METHOD bool GetPathingCell(int* arCellInfo /* name src: FO4_PDB */, long long* aspRetCell /* name src: FO4_PDB */);          // sub_1404db240
+    __declspec(noinline) bool GetPathingCell(int* arCellInfo /* name src: FO4_PDB */, long long* aspRetCell /* name src: FO4_PDB */);          // sub_1404db240
     SKD_METHOD PathingSpace* MakePathingSpace(unsigned key /* src: GUESS (medium) lookup key */, volatile long** outEntry /* src: GUESS (medium) refcounted out-pointer */); // sub_1404db5d0
     SKD_METHOD PathingDoor* MakePathingDoor(unsigned int arg /* src: GUESS (low) */); // sub_1404db760
     SKD_METHOD void* MakePathingLocation(void* out /* src: GUESS (medium) */, void* pos /* src: GUESS (low) */, TESObjectCELL* dir /* src: GUESS (low) */, TESWorldSpace* flags /* src: GUESS (low) */);          // sub_1404d75a0
@@ -133,7 +133,7 @@ struct Pathing {
     SKD_METHOD long long FindConnectedNavmeshesForLocation_1404da860(void* location__p, float radius /* src: GUESS (high) */, long long a4); // sub_1404da860
     SKD_METHOD bool FindConnectedNavmeshes_1404daa70(Struct_1404dd070* target /* src: GUESS (low) */, long long key /* src: GUESS (low) */); // sub_1404daa70
     SKD_METHOD char CheckNavmeshesConnected(Struct_1404dab30* lhs /* src: GUESS (medium) */, void* rhs /* src: GUESS (medium) */); // sub_1404dac70
-    SKD_METHOD bool GetPathingCell_1404dafd0(float* pos, void* unk3__p, long long* outParam); // sub_1404dafd0
+    __declspec(noinline) bool GetPathingCell_1404dafd0(float* pos, void* unk3__p, long long* outParam); // sub_1404dafd0
     SKD_METHOD bool GetPathingCell_1404db170(float* pos /* src: GUESS (medium) */, long long* outParam /* src: GUESS (low) */); // sub_1404db170
     SKD_METHOD PathingDoor* MakePathingDoor_1404db6f0(void* request__p); // sub_1404db6f0
     SKD_METHOD char GetPathingDoorFromCollision_1404db7e0(NiAVObject* object /* src: GUESS (high) */, long long* retDoor /* src: GUESS (high) */); // sub_1404db7e0

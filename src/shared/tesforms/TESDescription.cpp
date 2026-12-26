@@ -33,7 +33,7 @@ struct TagScope {
     ~TagScope() { core1_tlsAllocTag = old; }
 };
 }
-extern "C" bool BGSLocalizedStringDL_LoadChunk(void* self, TESFile* other);  // 14020d6c0
+extern "C" bool BGSLocalizedStringDL_LoadChunk(void* self, TESFile* other) throw(...);  // 14020d6c0
 namespace {
 struct TagScope_1401e12f0 {
     unsigned old;

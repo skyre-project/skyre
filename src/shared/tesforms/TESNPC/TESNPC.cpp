@@ -670,8 +670,8 @@ struct EffectHolderScope {
 };
 }
 extern "C" void BSReadWriteLock_LockForRead(void*);  // 140ce3250
-extern "C" void BSReadWriteLock_UnlockForRead(void*);  // 140ce3510
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
+extern "C" void BSReadWriteLock_UnlockForRead(void*) throw(...);  // 140ce3510
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key) throw(...);  // 140ce25f0
 extern "C" char DAT_1431e0530[];
 extern "C" char* DAT_14209c9b0;
 extern "C" unsigned DAT_14209c994;

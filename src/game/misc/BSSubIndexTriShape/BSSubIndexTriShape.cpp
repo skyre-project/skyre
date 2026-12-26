@@ -160,7 +160,7 @@ struct BSSubIndexTriShape_140ff5d10 {
 typedef int (*StreamFn)(void*, void*, unsigned int, void*, unsigned int);
 extern "C" char DAT_141a70f88[];
 extern "C" void BSTriShape_ctor_f2200(char* self, void* a2, void* a3, short a4, int a5);  // 140ef2200
-extern "C" void* BSGeometry_OnVisible(char* a1, NiCullingProcess* a2, int32_t a3);  // 140efc980
+extern "C" void* BSGeometry_OnVisible(char* a1, NiCullingProcess* a2, int32_t a3) throw(...);  // 140efc980
 namespace {
 struct TagScope_140ff6990 {
     unsigned old;

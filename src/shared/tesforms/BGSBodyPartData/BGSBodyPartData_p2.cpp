@@ -86,8 +86,8 @@ extern "C" unsigned int NiTMapBase_DFALL_unsigned_char_bool_hash_function(char* 
 extern "C" unsigned int NiTMapBase_DFALL_NiAVObject_bool_hash_function(char* a, char* b);  // 14038c6f0
 extern "C" void* NiTMap_unsigned_char_bool_NewItem();  // 14038c700
 extern "C" void* NiTMap_NiAVObject_bool_NewItem(void);  // 14038c740
-extern "C" void* NiTPointerMap_RemoveAll_8c780(void* p);  // 14038c780
-extern "C" long long NiTMapBase_RemoveAll_8c830(char* a1);  // 14038c830
+extern "C" void* NiTPointerMap_RemoveAll_8c780(void* p) throw(...);  // 14038c780
+extern "C" long long NiTMapBase_RemoveAll_8c830(char* a1) throw(...);  // 14038c830
 extern "C" void NiTMapBase_DFALL_unsigned_char_bool_SetValue(char* a, char* b, char* c, char* d);  // 14038c8e0
 extern "C" void NiTMapBase_DFALL_NiAVObject_bool_SetValue(char* a, char* b, char* c, char* d);  // 14038c8f0
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790

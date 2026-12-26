@@ -327,7 +327,7 @@ struct Opaque_14027b410_defaultList;
 struct Opaque_14027b410_srcB;
 extern "C" char DAT_1417e52b0[], DAT_1417e5640[], DAT_1417e5678[], DAT_1417e56b0[], DAT_1417e56e8[], DAT_1417e5718[];
 extern "C" char DAT_1417e5740[], DAT_1417e5780[], DAT_1417e57a8[], DAT_1417e57d0[], DAT_1417e57f8[];
-extern "C" void SpellItem_InitializeData(void* scroll /* src: GUESS (high) */);  // 1401551d0
+extern "C" void SpellItem_InitializeData(void* scroll /* src: GUESS (high) */) throw(...);  // 1401551d0
 struct ScrollItemT : B_140154fe0, B_1401ecce0, B_1401d26d0, B_1401db6b0, B_1401f3700, B_1401f3480 {
     static void* operator new(size_t n) { return MMAlloc(n); }
     static void operator delete(void*) {}
@@ -360,7 +360,7 @@ extern "C" long long* TESForm_ctor(TESForm* self);  // 1401e3020
 extern "C" char* TESRegionDataList_ctor(char* a, char* b);  // 140250e60
 extern "C" char DAT_1418090c8[];
 extern "C" void* BGSModelMaterialSwap_ctor(TESModelTextureSwap* self);  // 1401ecce0
-extern "C" TESBoundObject* TESBoundObject_ctor(TESBoundObject* self);  // 140276920
+extern "C" TESBoundObject* TESBoundObject_ctor(TESBoundObject* self) throw(...);  // 140276920
 extern "C" char DAT_14180a8d8[];
 extern "C" char DAT_14180ab78[];
 namespace {

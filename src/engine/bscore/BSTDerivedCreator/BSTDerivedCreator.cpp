@@ -1756,7 +1756,7 @@ extern "C" char DAT_1419849a8[];
 extern "C" char DAT_1419849b8[];
 extern "C" char DAT_1419849c8[];
 extern "C" char DAT_141a08158[];
-extern "C" void BSAudio_ctor(void*);  // 140cd4bb0
+extern "C" void BSAudio_ctor(void*) throw(...);  // 140cd4bb0
 extern "C" void* vtbl_141a20738[];
 namespace {
 struct NullAudio {

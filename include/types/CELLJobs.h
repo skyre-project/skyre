@@ -8,6 +8,6 @@
 
 // a namespace in the original
 struct CELLJobs {
-    static SKD_METHOD unsigned char Init();             // sub_1402b78d0
+    static __declspec(noinline) unsigned char Init();             // sub_1402b78d0
     static SKD_METHOD char* BuildParticleUpdateJobList(void* self__p); // sub_1402cd820
 };

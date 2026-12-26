@@ -105,7 +105,7 @@ struct NiSkinPartition : public NiObject {
     SKD_METHOD void SetPartitions(void* newPartitions /* src: GUESS (medium) */, int newCount /* src: GUESS (medium) */); // sub_140f08380
     SKD_METHOD __int64 RenderPartitions(__int64 context /* src: GUESS (low) */);  // sub_140f08460
     SKD_METHOD bool GetLevelActive(unsigned a, unsigned b); // sub_140f085b0
-    static SKD_METHOD void* CreateObject();             // sub_140f073d0
+    static __declspec(noinline) void* CreateObject();             // sub_140f073d0
     static SKD_METHOD void* InitRTTI();                 // sub_1400e5470
     static SKD_METHOD NiSkinPartition* Create();        // sub_140f08f10
 };

@@ -94,7 +94,7 @@ struct ExtraDataList {
     SKD_METHOD void AddActivateRefChild(long long* param_2); // sub_140168b30
     SKD_METHOD void SetExtraFlag(unsigned flags /* src: GUESS (medium) */, char set /* src: GUESS (medium) */);  // sub_1401726c0
     SKD_METHOD void SetEnchantmentData(unsigned long long data /* src: GUESS (medium) */, unsigned short flags /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */); // sub_140173170
-    SKD_METHOD void* Add(BSExtraData* arg);             // sub_14017e0e0
+    __declspec(noinline) void* Add(BSExtraData* arg);             // sub_14017e0e0
     SKD_METHOD void RemoveActivateRecord(TESObjectREFR* lookupKey /* src: GUESS (low) */, long long reserved /* src: GUESS (low) */, long long freeCtx /* src: GUESS (low) */); // sub_140168590
     SKD_METHOD void SetWaterLightRef(long long item /* src: GUESS (low) */, char add /* src: GUESS (high) */); // sub_14016d000
     SKD_METHOD void SetExtraSayTopicInfoOnceADayExtra(long long value /* src: GUESS (medium) */); // sub_14016dbb0
@@ -109,7 +109,7 @@ struct ExtraDataList {
     SKD_METHOD void SetWeaponAttackSound(void* sound__p); // sub_1401612a0
     SKD_METHOD void CheckRemoveRunOnceDayPackage(char flag /* src: GUESS (medium) */); // sub_1401652a0
     SKD_METHOD void GetAttachRef(void* outRef__p);         // sub_140165bb0
-    SKD_METHOD bool RestoreSavedAnimation(TESObjectREFR* out /* src: GUESS (low) */); // sub_14016fec0
+    __declspec(noinline) bool RestoreSavedAnimation(TESObjectREFR* out /* src: GUESS (low) */); // sub_14016fec0
     SKD_METHOD void SetCount(unsigned short v /* src: GUESS (medium) */); // sub_140160760
     SKD_METHOD BaseExtraList* Construct();              // sub_140157420
     SKD_METHOD bool IsWorn(char checkBoth /* src: GUESS (medium) */, char wantBit7 /* src: GUESS (medium) */); // sub_140164630
@@ -143,7 +143,7 @@ struct ExtraDataList {
     SKD_METHOD char HasExtra(unsigned query /* src: GUESS (low) */);     // sub_1402410c0
     SKD_METHOD void LockedReset(unsigned char flag /* src: GUESS (medium) */); // sub_140242020
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_1401749e0
-    SKD_METHOD void RemoveExtraLocked(ExtraPersistentCell* extra /* src: GUESS (low) */, bool flag /* src: GUESS (low) */); // sub_14017fa30
+    __declspec(noinline) void RemoveExtraLocked(ExtraPersistentCell* extra /* src: GUESS (low) */, bool flag /* src: GUESS (low) */); // sub_14017fa30
     SKD_METHOD void* GetOrAddExtra(TESObjectREFR* src /* src: GUESS (low) */); // sub_14015f490
     SKD_METHOD BSExtraData* GetOrCreateStartingPosition(TESObjectREFR* refr /* src: GUESS (low) */); // sub_14015f5a0
     SKD_METHOD void SetExtraPointer(TESObjectCELL* value /* src: GUESS (medium) */); // sub_14015fed0
@@ -155,13 +155,13 @@ struct ExtraDataList {
     SKD_METHOD bool HasFollower(unsigned* key /* src: GUESS (medium) */); // sub_140162c40
     SKD_METHOD void ClearMatchingTextData(uint64_t expectedNameText /* src: GUESS (low) */, uint64_t expectedOwnerQuest /* src: GUESS (low) */);        // sub_140163110
     SKD_METHOD unsigned int AddFriendHit();             // sub_140163cf0
-    SKD_METHOD void RemoveExtraIfPresent();             // sub_140172ad0
+    __declspec(noinline) void RemoveExtraIfPresent();             // sub_140172ad0
     SKD_METHOD unsigned char IsProtectedFromAlias();    // sub_140172ef0
     SKD_METHOD void AddPromotedRefOwner(TESForm* item /* src: GUESS (medium) */);    // sub_140172fa0
     SKD_METHOD void SetRank(int value /* src: GUESS (high) */);            // sub_14015ffd0
     SKD_METHOD void SetLevCreaModifier(int value /* src: GUESS (medium) */); // sub_1401693e0
     SKD_METHOD ExtraLock* SetLockPtr(REFR_LOCK* target /* src: GUESS (medium) (stored in ExtraLock::lock) */);           // sub_14015f920
-    SKD_METHOD void* SetTeleportPtr(void* obj /* src: GUESS (high) */);  // sub_14015fa30
+    __declspec(noinline) void* SetTeleportPtr(void* obj /* src: GUESS (high) */);  // sub_14015fa30
     SKD_METHOD void SetCachedScale(float scaleX /* src: GUESS (medium) */, float scaleY /* src: GUESS (medium) */); // sub_140160b20
     SKD_METHOD void SetSoundHandle(Opaque_140160da0_handle__p* handle__p); // sub_140160da0
     SKD_METHOD void SetCreatureAwakeSound(Opaque_140160ee0_handle__p* handle__p); // sub_140160ee0
@@ -174,7 +174,7 @@ struct ExtraDataList {
     SKD_METHOD void SetRagDollDataFromCopy(Struct_14024b340* src /* src: GUESS (medium) */); // sub_140162140
     SKD_METHOD void AddFollower(const int* key /* src: GUESS (high) */, float value /* src: GUESS (high) */);   // sub_1401628a0
     SKD_METHOD void AddLargeRefOwnerCell(TESObjectCELL* cell /* src: GUESS (high) */, int value /* src: GUESS (high) */); // sub_1401631a0
-    SKD_METHOD void SetTerminalState(char state);       // sub_1401634a0
+    __declspec(noinline) void SetTerminalState(char state);       // sub_1401634a0
     SKD_METHOD void RemoveKeyedEntry(Opaque_140165140_key* key /* src: GUESS (medium) */); // sub_140165140
     SKD_METHOD void AddEnableStateChild(const unsigned* handle /* src: GUESS (medium) */); // sub_140165940
     SKD_METHOD void AddAttachRefChild(const unsigned* handle /* src: GUESS (high) */); // sub_140165e50
@@ -194,14 +194,14 @@ struct ExtraDataList {
     SKD_METHOD void SetSpawnContainer(int* newId /* src: GUESS (medium) */); // sub_140169f70
     SKD_METHOD void SetPatrolRefData(long long val /* src: GUESS (medium) */); // sub_14016d880
     SKD_METHOD void SetModelSwap(long long a /* src: GUESS (low) */, long long b /* src: GUESS (low) */);         // sub_14016fab0
-    SKD_METHOD void SetObjectHealth(float v /* src: GUESS (medium) new health value */); // sub_140170df0
+    __declspec(noinline) void SetObjectHealth(float v /* src: GUESS (medium) new health value */); // sub_140170df0
     SKD_METHOD void AddGuard(Actor* a /* src: GUESS (low) */, int b /* src: GUESS (low) */, bool c /* src: GUESS (low) */);                // sub_1401717c0
     SKD_METHOD void SetExtraAmmo(long long ptr /* src: GUESS (low) */, int cnt /* src: GUESS (medium) */); // sub_140171690
     SKD_METHOD void SetMusicType(long long val /* src: GUESS (medium) new E7 payload */);  // sub_14016f570
     SKD_METHOD void SetAcousticSpace(long long val /* src: GUESS (medium) */); // sub_14016f6c0
     SKD_METHOD void SetSkyRegion(long long value /* src: GUESS (medium) */);  // sub_14016f810
     SKD_METHOD void SetImageSpace(long long value /* src: GUESS (medium) */);           // sub_14016f960
-    SKD_METHOD void SetSavedAnimation(long long* arBuffer /* name src: FO4_PDB */); // sub_14016fd60
+    __declspec(noinline) void SetSavedAnimation(long long* arBuffer /* name src: FO4_PDB */); // sub_14016fd60
     SKD_METHOD void SetIgnoredBySandbox(bool on /* src: GUESS (high) */); // sub_140171a30
     SKD_METHOD void SetHorse(int* ahRef /* name src: FO4_PDB */);           // sub_140172010
     SKD_METHOD void RemoveNonPersistentCellData();      // sub_1401576f0
@@ -213,7 +213,7 @@ struct ExtraDataList {
     SKD_METHOD unsigned char GetPackageExtraDoneOnce(); // sub_1401623e0
     SKD_METHOD void SetPackageExtraActionComplete(unsigned char bits /* src: GUESS (medium) */); // sub_140162410
     SKD_METHOD void* UpdateDistantData(TESObjectLAND* arg /* src: GUESS (medium) */, void* arg2__p); // sub_140162550
-    SKD_METHOD void RemoveExtraByTypeLocked();          // sub_140162d10
+    __declspec(noinline) void RemoveExtraByTypeLocked();          // sub_140162d10
     SKD_METHOD unsigned char GetExtraValueU8();         // sub_140163470
     SKD_METHOD unsigned char GetRank();                 // sub_1401635e0
     SKD_METHOD bool GetHotkey();                        // sub_140163940
@@ -244,7 +244,7 @@ struct ExtraDataList {
     SKD_METHOD void SetPortalLinkedRefData(long long portalRefData /* src: GUESS (medium) */); // sub_14016be60
     SKD_METHOD void RemoveExtraDataIfPresent();         // sub_14016df10
     SKD_METHOD void RemoveExtraIfPresent_14016eca0();   // sub_14016eca0
-    SKD_METHOD void SetSavedHavokData(long long* arBuffer /* name src: FO4_PDB */); // sub_14016ff90
+    __declspec(noinline) void SetSavedHavokData(long long* arBuffer /* name src: FO4_PDB */); // sub_14016ff90
     SKD_METHOD void SetAlphaCutoff(bool flag0 /* src: GUESS (low) */, bool flag1 /* src: GUESS (low) */);          // sub_140172580
     SKD_METHOD void ClearGrassHandleArray();            // sub_140173630
     SKD_METHOD void RemoveFollower(int* key /* src: GUESS (medium) */);           // sub_140162d80
@@ -422,7 +422,7 @@ struct ExtraDataList {
     SKD_METHOD long long SetTerminalState_140163610(char flag /* src: GUESS (medium) */); // sub_140163610
     SKD_METHOD unsigned int* GetOriginalReference(unsigned int* out /* src: GUESS (medium) */); // sub_1401642a0
     SKD_METHOD long long SetEnableStateInverse(bool setBit /* src: GUESS (high) */); // sub_1401657c0
-    SKD_METHOD void RemoveExtraIfPresent_1401662a0();   // sub_1401662a0
+    __declspec(noinline) void RemoveExtraIfPresent_1401662a0();   // sub_1401662a0
     SKD_METHOD long long GetSoundHandle();              // sub_14016e0f0
     SKD_METHOD void RefreshExtraDataOfType();           // sub_14016fd20
     SKD_METHOD void* GetSavedAnimation();               // sub_14016fe90

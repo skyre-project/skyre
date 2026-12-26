@@ -36,7 +36,7 @@ struct ConcreteFormFactory : public IFormFactory {
     char* _name;                              // 08
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD TESForm* CreateImpl_ScrollItem();        // sub_140154580
+    __declspec(noinline) TESForm* CreateImpl_ScrollItem();        // sub_140154580
     SKD_METHOD ConcreteFormFactory* DeletingDtor_ScrollItem(unsigned char flags /* src: GUESS (medium) */); // sub_140154710
     SKD_METHOD void** Destruct_ScrollItem();            // sub_140154bb0
     SKD_METHOD ConcreteFormFactory* DeletingDtor_SpellItem(unsigned char flags /* src: GUESS (medium) */); // sub_140154ef0
@@ -154,7 +154,7 @@ struct ConcreteFormFactory : public IFormFactory {
     SKD_METHOD TESForm* CreateImpl_TESWorldSpace();     // sub_14030abf0
     SKD_METHOD ConcreteFormFactory* DeletingDtor_TESWorldSpace(char flags /* src: GUESS (medium) */); // sub_14030ac70
     SKD_METHOD void** Destruct_TESWorldSpace();         // sub_1403145b0
-    SKD_METHOD TESForm* CreateImpl_BGSAcousticSpace();  // sub_140315790
+    __declspec(noinline) TESForm* CreateImpl_BGSAcousticSpace();  // sub_140315790
     SKD_METHOD ConcreteFormFactory* DeletingDtor_BGSAcousticSpace(unsigned char flags); // sub_140315840
     SKD_METHOD TESForm* CreateImpl_BGSCameraPath();     // sub_140315d90
     SKD_METHOD ConcreteFormFactory* DeletingDtor_BGSCameraPath(char flags /* src: GUESS (high) */); // sub_140315e50
@@ -256,7 +256,7 @@ struct ConcreteFormFactory : public IFormFactory {
     SKD_METHOD ConcreteFormFactory* DeletingDtor_BGSStoryManagerQuestNode(char flag); // sub_140537eb0
     SKD_METHOD void** Destruct_BGSStoryManagerQuestNode(); // sub_1405397b0
     SKD_METHOD TESForm* CreateImpl_SpellItem();         // sub_140154d60
-    SKD_METHOD TESForm* CreateImpl_BGSLocationRefType(); // sub_14029e460
+    __declspec(noinline) TESForm* CreateImpl_BGSLocationRefType(); // sub_14029e460
     SKD_METHOD TESForm* CreateImpl_TESLandTexture();    // sub_1402b65c0
     SKD_METHOD TESForm* CreateImpl_BGSScene();          // sub_1403a5ad0
     SKD_METHOD TESForm* CreateImpl_TESIdleForm();       // sub_1403b6750
@@ -272,7 +272,7 @@ struct ConcreteFormFactory : public IFormFactory {
     SKD_METHOD TESForm* CreateImpl_BGSReverbParameters(); // sub_1403289d0
     SKD_METHOD TESForm* CreateImpl_TESGlobal();         // sub_140340780
     SKD_METHOD TESForm* CreateImpl_BGSHazard();         // sub_140261b00
-    SKD_METHOD TESForm* CreateImpl_TESSound();          // sub_140388430
+    __declspec(noinline) TESForm* CreateImpl_TESSound();          // sub_140388430
     SKD_METHOD TESForm* Create_AACT();                  // sub_140388e10
     SKD_METHOD TESForm* Create_1403890e0();             // sub_1403890e0
     SKD_METHOD TESForm* CreateBGSEquipSlot();           // sub_14038f190

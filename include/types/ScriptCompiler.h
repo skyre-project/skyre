@@ -37,7 +37,7 @@ struct ScriptCompiler {
     SKD_METHOD int CountBlockLines(void* apCompileData__p, int* apStartingLine /* name src: FO4_PDB */); // sub_14034b7f0
     static SKD_METHOD bool GetFunction(void* tok__p);   // sub_14034be50
     static SKD_METHOD bool CheckParentheses(const char* str, int offset); // sub_14034c3e0
-    SKD_METHOD TESForm* GetFormByEditorID();            // sub_1401e5a30
+    __declspec(noinline) TESForm* GetFormByEditorID();            // sub_1401e5a30
     static SKD_METHOD bool MessageBoxCompile(unsigned short /*numParams*/, void* params__p, void* line__p, void* buf__p, bool isMessageBox, bool hasText); // sub_140349870
 };
 

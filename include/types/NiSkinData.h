@@ -104,7 +104,7 @@ struct NiSkinData : public NiObject {
     SKD_METHOD void** Destruct_140f0e240();             // sub_140f0e240
     SKD_METHOD void FreeBoneVertData();                 // sub_140f0e720
     static SKD_METHOD void* InitRTTI();                 // sub_1400e5540
-    static SKD_METHOD void* Create();                   // sub_140f0dea0
+    static __declspec(noinline) void* Create();                   // sub_140f0dea0
     static SKD_METHOD NiSkinData* Create_140f0eab0();   // sub_140f0eab0
     SKD_METHOD void SortAndMergeBoneData();             // sub_140f0e540
 };

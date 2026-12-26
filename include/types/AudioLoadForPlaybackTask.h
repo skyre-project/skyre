@@ -45,7 +45,7 @@ struct AudioLoadForPlaybackTask : public _A0x207ffa87__AudioLoadTask {
     BSGameSound* sound;                       // 38  (run time: BSGameSound)  // src: GUESS (confidence: high) (the BSGameSound that Run opens synchronously)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD __int64 Execute();                       // sub_140cd0e00
+    __declspec(noinline) __int64 Execute();                       // sub_140cd0e00
     SKD_METHOD unsigned long long Cancel();             // sub_140cd0e70
     SKD_METHOD AudioLoadForPlaybackTask* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_140cd2a20
 };

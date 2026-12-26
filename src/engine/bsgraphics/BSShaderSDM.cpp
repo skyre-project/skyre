@@ -13,7 +13,7 @@ extern "C" void BSEffectShaderPropertyColorController_InitSDM();
 extern "C" void* BSMaterialManager_ctor(void* storage);
 extern "C" void BSShaderMaterial_CreateDefault();
 extern "C" void BSEffectShaderMaterial_InitDefaultMaterial();
-extern "C" void BSLightingShaderMaterial_CreateDefault();
+extern "C" void BSLightingShaderMaterial_CreateDefault() throw(...);
 extern "C" void* DAT_1432309d8;
 extern "C" char DAT_143698a00;
 extern "C" char DAT_143698a10[];

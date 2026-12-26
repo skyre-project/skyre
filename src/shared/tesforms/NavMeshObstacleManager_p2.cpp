@@ -12,7 +12,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_1431ecc80[];
-extern "C" void AddUnique_TESObjectREFR_ptr64_BSTArrayHeapAllocator(void*, void*);  // 1404d15e0
+extern "C" void AddUnique_TESObjectREFR_ptr64_BSTArrayHeapAllocator(void*, void*) throw(...);  // 1404d15e0
 // Opaque_1404cda60_arr: an object the code only passes on; src: SHAPE (class not known)
 // Opaque_1404cda60_rcA: an object the code only passes on; src: SHAPE (class not known)
 // Opaque_1404cda60_rcC: an object the code only passes on; src: SHAPE (class not known)

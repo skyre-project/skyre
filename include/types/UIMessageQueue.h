@@ -26,7 +26,7 @@ struct UIMessageQueue {
     clib::UIMessage messagePool[64];          // 380  UIMessage [kPoolSize]
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void AddMessage(void* src /* src: GUESS (low) */, int type /* src: GUESS (low) */, IUIMessageData* data /* src: GUESS (low) */); // sub_1401b47f0
+    __declspec(noinline) void AddMessage(void* src /* src: GUESS (low) */, int type /* src: GUESS (low) */, IUIMessageData* data /* src: GUESS (low) */); // sub_1401b47f0
     SKD_METHOD long long ProcessCommands();             // sub_14116e030
     SKD_METHOD HUDData* CreateUIMessageData(void** key /* src: GUESS (medium) */); // sub_14116e1b0
     static SKD_METHOD HUDData* CreateAndQueueMessage(); // sub_1409354b0

@@ -63,12 +63,12 @@ struct MovementControllerNPC {
     virtual void ShouldPerformSmallDeltaUpdate();       // slot 009  signature unknown
     virtual SKD_METHOD long long SetSprinting(unsigned char flag /* src: GUESS (low) */); // slot 00A  sub_1407963c0
     virtual SKD_METHOD void* GetSprinting();            // slot 00B  sub_140796410
-    virtual SKD_METHOD void SetAIDriven();              // slot 00C  sub_140796940
-    virtual SKD_METHOD void SetControlsDriven();        // slot 00D  sub_1407969f0
+    virtual __declspec(noinline) void SetAIDriven();              // slot 00C  sub_140796940
+    virtual __declspec(noinline) void SetControlsDriven();        // slot 00D  sub_1407969f0
     virtual SKD_METHOD bool GetAIDriven();              // slot 00E  sub_140796aa0
     virtual bool GetControlsDriven();                   // slot 00F
     virtual SKD_METHOD void SetNodeFollowing();         // slot 010  sub_140796ad0
-    virtual SKD_METHOD void SetFlying(char driven /* src: GUESS (medium) */); // slot 011  sub_140796b50
+    virtual __declspec(noinline) void SetFlying(char driven /* src: GUESS (medium) */); // slot 011  sub_140796b50
     virtual SKD_METHOD void SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium) */); // slot 012  sub_140796be0
     virtual SKD_METHOD void LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (low) */); // slot 013  sub_1407972f0
     virtual SKD_METHOD unsigned int MessageDelivered(MovementMessageMovementTypeChange* owner /* src: GUESS (medium) */); // slot 014  sub_140798fa0

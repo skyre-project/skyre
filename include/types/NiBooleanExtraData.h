@@ -101,7 +101,7 @@ struct NiBooleanExtraData : public NiExtraData {
     SKD_METHOD void* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_140f100f0
     SKD_METHOD long long CopyMembers_140f0fe40(NiExtraData* pDest /* name src: FO4_PDB */, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140f0fe40
     static SKD_METHOD void* InitRTTI();                 // sub_1400e55f0
-    static SKD_METHOD void* Create();                   // sub_140f0ff80
+    static __declspec(noinline) void* Create();                   // sub_140f0ff80
     static SKD_METHOD NiBooleanExtraData* CreateInstance(); // sub_140f10040
 };
 

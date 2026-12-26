@@ -100,7 +100,7 @@ struct BSBound : public NiExtraData {
     SKD_METHOD BSBound* Construct();                    // sub_141068bf0
     SKD_METHOD unsigned long long CopyMembers(int* pDest /* name src: FO4_PDB */, ptrdiff_t arCloneData /* name src: FO4_PDB */); // sub_140ff1770
     static SKD_METHOD BSBound* Create();                // sub_140ff1900
-    static SKD_METHOD void* Create_140ff1a70();         // sub_140ff1a70
+    static __declspec(noinline) void* Create_140ff1a70();         // sub_140ff1a70
 };
 
 static_assert(sizeof(BSBound) == 0x30, "BSBound layout");

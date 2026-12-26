@@ -176,8 +176,8 @@ extern "C" char DAT_141ac7bd0[];
 extern "C" char DAT_143350950[];
 extern "C" char DAT_143351050[];
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
-extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
-extern "C" void MovementAgentPathFollowerFlight_ProcessUpdate(char* self, __int64 a2, __int64 a3);  // 141228eb0
+extern "C" void BSReadWriteLock_UnlockForWrite(char* lock) throw(...);  // 140ce3520
+extern "C" void MovementAgentPathFollowerFlight_ProcessUpdate(char* self, __int64 a2, __int64 a3) throw(...);  // 141228eb0
 namespace {
 struct LockGuard {
     char* p;

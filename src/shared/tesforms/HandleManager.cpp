@@ -14,7 +14,7 @@ struct Struct_140227d10_entry {
 static_assert(sizeof(Struct_140227d10_entry) == 0x10, "Struct_140227d10_entry layout");
 }
 extern "C" void BSReadWriteLock_LockForRead(void* lock);
-extern "C" void BSReadWriteLock_UnlockForRead(void* p);
+extern "C" void BSReadWriteLock_UnlockForRead(void* p) throw(...);
 extern "C" char DAT_1421a4278[];
 extern "C" char DAT_1421a4280[];
 namespace {

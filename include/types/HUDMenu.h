@@ -76,7 +76,7 @@ struct HUDMenu : public IMenu, public BSTEventSinkT<UserEventEnabledEvent>, publ
     static SKD_METHOD void ShowArrowCount(const char* text /* src: GUESS (medium) */, int intValue /* src: GUESS (low) */, unsigned char byteValue /* src: GUESS (low) */); // sub_140935800
     static SKD_METHOD void ShowPlayerItemMessage(TESBoundObject* self, unsigned count /* src: GUESS (medium) */, bool added /* src: GUESS (medium) */, bool notify /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */); // sub_140935d60
     static SKD_METHOD long long ReinitializeHUD();      // sub_1409361f0
-    static SKD_METHOD void SetFavorMode(unsigned char flag); // sub_1409358f0
+    static __declspec(noinline) void SetFavorMode(unsigned char flag); // sub_1409358f0
     SKD_METHOD void RegisterHUDComponents();            // sub_140934e20
 };
 

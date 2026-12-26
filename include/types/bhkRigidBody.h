@@ -158,7 +158,7 @@ struct bhkRigidBody : public bhkEntity {
     SKD_METHOD long long SetHavokAssertState(bool enabled /* src: GUESS (medium) */); // sub_14105a830
     SKD_METHOD bhkRigidBody* Construct_14105c530();     // sub_14105c530
     SKD_METHOD void SetLinearVelocity(void* arg /* src: GUESS (low) */); // sub_141058d70
-    SKD_METHOD void SetAngularVelocity(void* arg /* src: GUESS (low) */); // sub_141058e40
+    __declspec(noinline) void SetAngularVelocity(void* arg /* src: GUESS (low) */); // sub_141058e40
     SKD_METHOD void Activate(long long arg2 /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */); // sub_141059050
     SKD_METHOD void AddLinkedObject(bhkConstraint* obj); // sub_141059220
     SKD_METHOD void ForEachChildEntity(bhkWorld* world /* src: GUESS (low) */); // sub_141059330

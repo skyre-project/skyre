@@ -26,7 +26,7 @@ struct Struct_1405bf000_refA {
 };
 static_assert(sizeof(Struct_1405bf000_refA) == 0x8, "Struct_1405bf000_refA layout");
 }
-extern "C" void BSTEventSource_Event_SendEvent_bedc0(void*, void*);
+extern "C" void BSTEventSource_Event_SendEvent_bedc0(void*, void*) throw(...);
 // 1405bedc0
 namespace {
 struct SP28 {

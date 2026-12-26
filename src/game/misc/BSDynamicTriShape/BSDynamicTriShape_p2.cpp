@@ -20,7 +20,7 @@ extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 extern "C" void* DAT_14331d7c0;
 struct BSTriShape;
-extern "C" BSTriShape* BSTriShape_ctor_f2250(void*);
+extern "C" BSTriShape* BSTriShape_ctor_f2250(void*) throw(...);
 extern "C" char vtbl_141a4a408[];
 namespace {
 struct Obj {

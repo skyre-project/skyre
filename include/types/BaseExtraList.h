@@ -82,7 +82,7 @@ struct BaseExtraList {
     SKD_METHOD unsigned long long GetKeyedRecordValue_14016f930(); // sub_14016f930
     SKD_METHOD void SetExtraRoomRefData(ExtraRoomRefDataBlock* roomData /* src: GUESS (medium) */); // sub_14016bfa0
     SKD_METHOD void RemoveAll(bool destroy /* src: GUESS (high) (selects delete vs drop of chain) */); // sub_140156a90
-    SKD_METHOD void Remove(BSExtraData* entry /* src: GUESS (high) */, bool destroy /* src: GUESS (high) */); // sub_140156ea0
+    __declspec(noinline) void Remove(BSExtraData* entry /* src: GUESS (high) */, bool destroy /* src: GUESS (high) */); // sub_140156ea0
     SKD_METHOD void RemoveExtra(int type /* src: GUESS (medium) */);  // sub_140157020
     SKD_METHOD unsigned long long GetKeyedRecordValue_1401732b0(); // sub_1401732b0
     SKD_METHOD unsigned int GetCharge();                // sub_1401732e0
@@ -93,7 +93,7 @@ struct BaseExtraList {
     SKD_METHOD void GetDroppedItemRef(void* out__p);    // sub_1401665f0
     SKD_METHOD void GetFirstValidDroppedItem(void* out__p); // sub_1401667d0
     SKD_METHOD void SetSeenData(SeenData* seenValue /* src: GUESS (low) */); // sub_14016e5c0
-    SKD_METHOD BSExtraData* GetExtraByType(unsigned long long typeId /* src: GUESS (medium) */); // sub_14017e840
+    __declspec(noinline) BSExtraData* GetExtraByType(unsigned long long typeId /* src: GUESS (medium) */); // sub_14017e840
     SKD_METHOD void RemoveExtraByType(unsigned long long type /* src: GUESS (medium) */); // sub_14017f8b0
     SKD_METHOD void NotifyLinkedRefsOnDestroy(TESObjectREFR* ctx /* src: GUESS (low) */, long long notifyRefs /* src: GUESS (medium) */, long long param4 /* src: GUESS (low) */); // sub_140167990
     SKD_METHOD void AddChildPair(unsigned* refHandle /* src: GUESS (medium) */, long long childKey /* src: GUESS (medium) */); // sub_140167cf0

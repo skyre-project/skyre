@@ -85,7 +85,7 @@ struct BSFile : public NiFile {
     SKD_METHOD void* DeletingDtor(unsigned flags);       // sub_140ebeb10
     SKD_METHOD NiFile* Destruct_140ebeb50();            // sub_140ebeb50
     SKD_METHOD BSFile* Construct_140ebf980();           // sub_140ebf980
-    SKD_METHOD bool ChangeBufferSize(unsigned n /* src: GUESS (medium) (requested buffer size) */); // sub_140ebec00
+    __declspec(noinline) bool ChangeBufferSize(unsigned n /* src: GUESS (medium) (requested buffer size) */); // sub_140ebec00
     SKD_METHOD void AllocateBuffer(unsigned allocSize /* src: GUESS (high) */); // sub_140ebea60
     SKD_METHOD void FreeBuffer();                       // sub_140ebeae0
     SKD_METHOD void CheckIsGood();                      // sub_140ebf9f0

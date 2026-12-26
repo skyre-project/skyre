@@ -179,7 +179,7 @@ struct Struct_14032da00_self {
 };
 static_assert(sizeof(Struct_14032da00_self) == 0x88, "Struct_14032da00_self layout");
 }
-extern "C" void* sub_1401f3420(TESTexture* a1, const char* a2);
+extern "C" void* sub_1401f3420(TESTexture* a1, const char* a2) throw(...);
 namespace {
 struct TagScope_14032da00 {
     unsigned old;

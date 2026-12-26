@@ -163,7 +163,7 @@ struct TESObjectDOOR : public TESBoundAnimObject, public TESFullName, public TES
     SKD_METHOD char CanActorOpenDoor(Actor* arg2 /* src: GUESS (low) */, void* arg3__p);  // sub_140284660
     SKD_METHOD void RemoveLinkedRef(TESForm* form /* src: GUESS (high) */); // sub_140284c20
     SKD_METHOD void AddRandomTeleport(char* form /* src: GUESS (medium) */); // sub_140284b20
-    SKD_METHOD void ClearRandomTeleportList();          // sub_140284ce0
+    __declspec(noinline) void ClearRandomTeleportList();          // sub_140284ce0
     SKD_METHOD void Destruct();                         // sub_1402828f0
     static SKD_METHOD long long DoorTeleportPlayerArrivalCallback(void* ctx__p); // sub_140284040
     static SKD_METHOD char CanActorIgnoreLock(Struct_140267bf0* context /* src: GUESS (low) */, Actor* actor /* src: GUESS (medium) */, void* ref__p, unsigned char checkMode /* src: GUESS (low) */, unsigned char checkSubMode /* src: GUESS (low) */); // sub_140284370

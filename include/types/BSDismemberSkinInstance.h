@@ -119,8 +119,8 @@ struct BSDismemberSkinInstance : public NiSkinInstance {
     SKD_METHOD long long CopyPartitionState(BSDismemberSkinInstance* dst /* src: GUESS (medium) */, NiCloningProcess* copyContext /* src: GUESS (low) */); // sub_140ef5eb0
     SKD_METHOD void SetPartitionBuffer(unsigned char* buffer /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_140ef6760
     SKD_METHOD void UpdateDismemberPartion(unsigned short key /* src: GUESS (high) */, unsigned char value /* src: GUESS (high) */); // sub_14021fe10
-    static SKD_METHOD void* Create_140ef63a0();         // sub_140ef63a0
-    static SKD_METHOD void* Create_140ef6b50();         // sub_140ef6b50
+    static __declspec(noinline) void* Create_140ef63a0();         // sub_140ef63a0
+    static __declspec(noinline) void* Create_140ef6b50();         // sub_140ef6b50
     SKD_METHOD long long RemapBoneTable(NiSkinInstance* dst /* src: GUESS (medium) */, clib::BSTScatterTable* map /* src: GUESS (low) */); // sub_140ef6a10
 };
 

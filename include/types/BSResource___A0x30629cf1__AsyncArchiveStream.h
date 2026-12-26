@@ -27,7 +27,7 @@ struct BSResource___A0x30629cf1__AsyncArchiveStream {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSResource___A0x30629cf1__AsyncArchiveStream* Destruct_140eca6c0(unsigned flags /* src: GUESS (high) */); // sub_140eca6c0
-    SKD_METHOD void* Clone(void* out /* src: GUESS (high) smart-pointer slot */); // sub_140ecb830
+    __declspec(noinline) void* Clone(void* out /* src: GUESS (high) smart-pointer slot */); // sub_140ecb830
     SKD_METHOD unsigned ReadAsync(unsigned long long buf /* src: GUESS (medium) destination buffer */, size_t size /* src: GUESS (medium) bytes to read */, size_t offset /* src: GUESS (medium) read offset before rebasing */); // sub_140ecba30
     SKD_METHOD int Release();                           // sub_140ecbad0
 };

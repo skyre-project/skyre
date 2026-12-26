@@ -38,7 +38,7 @@ struct BSResource {
     static SKD_METHOD void KillSDM();                   // sub_140ece330
     static SKD_METHOD void RegisterLocation(BSResource__LooseFileLocation* self /* src: GUESS (medium) */, unsigned priority /* src: GUESS (medium) */); // sub_140ece470
     static SKD_METHOD void** GetLocationRoot(void*** outTable /* src: GUESS (medium) */, char useAltTable /* src: GUESS (low) */); // sub_140ece4c0
-    static SKD_METHOD long long RegisterGlobalPath(long long path /* src: GUESS (low) */); // sub_140ece650
+    static __declspec(noinline) long long RegisterGlobalPath(long long path /* src: GUESS (low) */); // sub_140ece650
     static SKD_METHOD __int64 RegisterDBForExtension(int key /* src: GUESS (low) */, Struct_140546d20* payload /* src: GUESS (low) */); // sub_140ece7f0
     static SKD_METHOD unsigned int GetStream(Struct_140ec9c20* key /* src: GUESS (low) */, volatile long** owner /* src: GUESS (low) */); // sub_140ece9b0
     static SKD_METHOD unsigned GetOrCreateBaseStream(const char* path /* src: GUESS (high) */, void** out /* src: GUESS (medium) */, unsigned char noArchive /* src: GUESS (medium) */, void* ctx__p); // sub_140ecec80

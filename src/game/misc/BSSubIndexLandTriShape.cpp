@@ -21,7 +21,7 @@ struct MemoryManager;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char vtbl_141b50a30[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" void BSSubIndexLandTriShape_CopyTo(char* a1, char* a2, void* a3);
+extern "C" void BSSubIndexLandTriShape_CopyTo(char* a1, char* a2, void* a3) throw(...);
 extern "C" BSSubIndexTriShape* BSSubIndexTriShape_ctor_f69f0(BSSubIndexTriShape* self);
 // 140ff69f0
 namespace {

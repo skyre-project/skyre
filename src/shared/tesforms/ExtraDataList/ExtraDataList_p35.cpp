@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140163610_state) == 0x12, "Struct_140163610_state la
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);
-extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);
+extern "C" void BSReadWriteLock_UnlockForWrite(void* lock) throw(...);
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_1401657c0_holder) == 0x18, "Struct_1401657c0_holder 
 // Lock guard at a1+0x18: acquire in scope, release on exit; conditionally invokes sub_14017f8b0 when sub_14017e840 returns non-null.
 struct BSExtraData;
 extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* param_1, unsigned long long param_2);
-extern "C" void BaseExtraList_RemoveExtraByType(void* param_1, unsigned long long param_2);
+extern "C" void BaseExtraList_RemoveExtraByType(void* param_1, unsigned long long param_2) throw(...);
 // 140ce3520
 namespace {
 struct LockGuard_1401662a0 {

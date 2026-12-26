@@ -367,7 +367,7 @@ struct TagScope_141058180 {
 extern "C" char DAT_1419ba670[];
 extern "C" char DAT_1419ba810[];
 extern "C" void bhkWorld_LockForWrite(void*);  // 14104fce0
-extern "C" void bhkWorld_UnlockForWrite(void*);  // 14104fd00
+extern "C" void bhkWorld_UnlockForWrite(void*) throw(...);  // 14104fd00
 extern "C" void hkpEntity_Activate(void*);  // 140b4aff0
 namespace {
 struct TagScope_141058d70 {

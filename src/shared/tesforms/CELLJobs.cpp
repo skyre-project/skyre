@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "types/BSParticleSystemManager.h"
 #include "skd_ints.h"
-extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);
+extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra) throw(...);
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1431df150[];
 extern "C" char DAT_1431df160[];

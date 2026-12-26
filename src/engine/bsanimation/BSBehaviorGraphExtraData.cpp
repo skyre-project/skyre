@@ -25,7 +25,7 @@ struct NiExtraData;
 extern "C" char DAT_14331d820[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* NiExtraData_SetName(NiExtraData* obj, void*);
-extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData*);
+extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData*) throw(...);
 // 1415a743c
 namespace {
 struct Obj {

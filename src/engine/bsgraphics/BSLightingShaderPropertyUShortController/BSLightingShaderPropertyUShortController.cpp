@@ -23,7 +23,7 @@ struct Struct_14157b3f0_node {
 static_assert(sizeof(Struct_14157b3f0_node) == 0x10, "Struct_14157b3f0_node layout");
 }
 extern "C" void NiFloatInterpController_LoadBinary(NiFloatInterpController*, NiStream*);  // 140f97ee0
-extern "C" void NiFloatInterpController_LinkObject(NiFloatInterpController* self, NiStream* stream);  // 140f97ef0
+extern "C" void NiFloatInterpController_LinkObject(NiFloatInterpController* self, NiStream* stream) throw(...);  // 140f97ef0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 // module TLS +0x768
 namespace {

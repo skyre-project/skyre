@@ -267,7 +267,7 @@ extern "C" char DAT_141a8d948[];
 extern "C" void sub_1410ec5f0(void* p);
 extern "C" void* hkpMoppUtility_buildCode(void* a1, char* a2, void* a3);  // 1410ec6c0
 extern "C" void hkpMoppBvTreeShape_ctor_41320(void* self, void* a, void* b);  // 140b41320
-extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj) throw(...);  // 140aa2770
 namespace {
 struct TagScope_1410b2d60 {
     char* base;  // src: GUESS (low)

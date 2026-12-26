@@ -677,7 +677,7 @@ struct BSTDerivedCreator : public IBSTCreator {
     SKD_METHOD BSTDerivedCreator* DeletingDtor_KinectUserEventData(char flags /* src: GUESS (medium) */); // sub_14098d7b0
     SKD_METHOD BShkNonTransformController* CreateImpl_BShkVisibilityController(); // sub_140bde340
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BShkVisibilityController(char flags /* src: GUESS (medium) */); // sub_140bde3d0
-    SKD_METHOD BSAudio* CreateImpl_BSNullImplAudio();   // sub_140cd6310
+    __declspec(noinline) BSAudio* CreateImpl_BSNullImplAudio();   // sub_140cd6310
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BSNullImplAudio(unsigned flags /* src: GUESS (high) */); // sub_140cd63b0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_BSXAudio2Audio(char flags /* src: GUESS (medium) */); // sub_140cd8580
     SKD_METHOD BSAudio* CreateImpl_BSXAudio2Audio();    // sub_140cd86e0

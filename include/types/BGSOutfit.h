@@ -86,7 +86,7 @@ static_assert(sizeof(BGSOutfit_vtbl) == 0x1D8, "BGSOutfit vtable");
 struct BGSOutfit : public TESForm {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BGSOutfit();                        // slot 000
-    virtual SKD_METHOD void ClearData() override;       // slot 005  sub_140264820
+    virtual __declspec(noinline) void ClearData() override;       // slot 005  sub_140264820
     virtual SKD_METHOD bool Load(TESFile* mod) override; // slot 006  sub_1402648a0
     virtual void InitItemImpl() override;               // slot 013  retail: sub_140264b90
 

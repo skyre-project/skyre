@@ -144,7 +144,7 @@ struct Sky {
     SKD_METHOD TESClimate* SetCurrentClimate(TESForm* climateArg /* src: GUESS (low) */, bool forceUpdate /* src: GUESS (medium) */); // sub_140414f00
     SKD_METHOD void HandleClimateChange();              // sub_140414fe0
     SKD_METHOD TESWeather* DetermineDefaultWeather(char abNew /* name src: FO4_PDB */); // sub_140415610
-    SKD_METHOD void UpdateHDRValues();                  // sub_140415660
+    __declspec(noinline) void UpdateHDRValues();                  // sub_140415660
     SKD_METHOD void BlendWeatherImageSpaces(unsigned idx1 /* src: GUESS (medium) (first image space slot) */, unsigned idx2 /* src: GUESS (medium) (second image space slot) */, bool blendTime /* src: GUESS (medium) (blend between two slots) */, float timePct /* src: GUESS (medium) (time blend fraction) */); // sub_1404158d0
     SKD_METHOD void BlendWeatherPose(unsigned poseIdxA /* src: GUESS (low) */, unsigned poseIdxB /* src: GUESS (low) */, char blendFlag /* src: GUESS (medium) */, float weight /* src: GUESS (medium) */); // sub_140415b80
     SKD_METHOD void UpdateColorsFromTemplate();         // sub_140415d50
@@ -175,7 +175,7 @@ struct Sky {
     SKD_METHOD BGSLightingTemplate* GetCurrentRoomLightingTemplate(); // sub_140419b30
     SKD_METHOD float GetCachedWindSpeed();              // sub_140419bb0
     SKD_METHOD BGSLightingTemplate* GetPreviousRoomLightingTemplate(); // sub_140419c80
-    SKD_METHOD float GetSunriseEnd();                   // sub_140419d00
+    __declspec(noinline) float GetSunriseEnd();                   // sub_140419d00
     SKD_METHOD float GetSunsetBegin();                  // sub_140419d50
     SKD_METHOD void UpdateSound();                      // sub_140414180
     SKD_METHOD void SetWeather(TESWeather* x, bool a3, bool a4); // sub_140415440

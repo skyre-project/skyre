@@ -130,7 +130,7 @@ struct MovementAgentPathFollowerStandard {
     SKD_METHOD unsigned int Init(BSPathingStreamSimpleBufferRead* arg /* src: GUESS (low) */);              // sub_1411ccf00
     SKD_METHOD void* RegisterWithController(MovementControllerNPC* controller /* src: GUESS (medium) */); // sub_1411ccfa0
     SKD_METHOD __int64 DetachController();              // sub_1411ccff0
-    SKD_METHOD void PathManagerUpdate(void* unusedArg /* src: GUESS (low) */, uint32_t* outStatus /* src: GUESS (high) */);      // sub_1411cdfd0
+    __declspec(noinline) void PathManagerUpdate(void* unusedArg /* src: GUESS (low) */, uint32_t* outStatus /* src: GUESS (high) */);      // sub_1411cdfd0
     SKD_METHOD void AddRestrictionsForRepath(void** ctx /* src: GUESS (low) */); // sub_1411ce120
     SKD_METHOD unsigned int QLastGoalReached();         // sub_1411ce3d0
     SKD_METHOD unsigned int QLastPathInterrupted();     // sub_1411ce470

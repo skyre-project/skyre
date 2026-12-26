@@ -37,7 +37,7 @@ struct BSSphereConstructor : public BSShapeConstructor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSSphereConstructor* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_141574090
-    SKD_METHOD char CreateTriangleData(Opaque_1415908f0_src__p* arVertexArray /* name src: FO4_PDB */, Opaque_1415908f0_unused* arColorArray /* name src: FO4_PDB */, Opaque_1415908f0_scrap__p* arIndicesArray /* name src: FO4_PDB */);     // sub_1415908f0
+    __declspec(noinline) char CreateTriangleData(Opaque_1415908f0_src__p* arVertexArray /* name src: FO4_PDB */, Opaque_1415908f0_unused* arColorArray /* name src: FO4_PDB */, Opaque_1415908f0_scrap__p* arIndicesArray /* name src: FO4_PDB */);     // sub_1415908f0
     SKD_METHOD bool GetTriangleLoopBuffers(Opaque_1415909c0_outVerts__p* outVerts__p, void* a3, Opaque_1415909c0_outEdgeFlags__p* outEdgeFlags__p); // sub_1415909c0
 };
 

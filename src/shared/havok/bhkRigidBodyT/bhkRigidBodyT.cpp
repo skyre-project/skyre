@@ -103,7 +103,7 @@ struct RefObj;
 extern "C" char DAT_141a82ef8[];
 extern "C" int DAT_1433377f0;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" void bhkRigidBody_Kill(void* self);  // 14105a760
+extern "C" void bhkRigidBody_Kill(void* self) throw(...);  // 14105a760
 extern "C" void* sub_141056cf0(bhkRigidBody* self);
 namespace {
 struct CounterGuard {
