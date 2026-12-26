@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """check.py -- SkyRE's pull-request check: does a change leave every function's compiled code identical?
 
-  python tools/check.py --base main                  # your working tree against the git ref `main`
+  python tools/check.py --base develop                  # your working tree against the git ref `develop`
   python tools/check.py --base-dir ../skyre-main     # against another checkout (no git needed)
-  python tools/check.py --base main --match          # and: which functions are byte-identical to the original?
-  python tools/check.py --base main --match --shard 2/8 --out part2.json.gz     # one of eight parts, for eight machines
-  python tools/check.py --base main --match --combine part*.json.gz             # and the result of all parts together
+  python tools/check.py --base develop --match          # and: which functions are byte-identical to the original?
+  python tools/check.py --base develop --match --shard 2/8 --out part2.json.gz     # one of eight parts, for eight machines
+  python tools/check.py --base develop --match --combine part*.json.gz             # and the result of all parts together
   options: --jobs N (parallel compiles), --keep (keep the scratch folder), --list (only print the units it would build)
 
 What it does
@@ -521,7 +521,7 @@ def verdict(fn_diff, other, nfn, nunits, original, code):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     g = ap.add_mutually_exclusive_group(required=True)
-    g.add_argument("--base", help="git ref to compare against (e.g. main)")
+    g.add_argument("--base", help="git ref to compare against (e.g. develop)")
     g.add_argument("--base-dir", help="another checkout to compare against")
     ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 4) // 2))
     ap.add_argument("--keep", action="store_true")

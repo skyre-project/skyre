@@ -31,8 +31,8 @@ we already have is kept. It is not a place to improve the game. Bugs of the orig
 
 1. **One kind of change per pull request**: a match, a readability change or a fix.
 2. **Run the check** and include its last lines in the pull request:
-   - readability change that keeps the compiled code identical: `python tools/check.py --base main`, exit code 0;
-   - everything else: `python tools/check.py --base main --match`, exit code 0 (no function stops matching).
+   - readability change that keeps the compiled code identical: `python tools/check.py --base develop`, exit code 0;
+   - everything else: `python tools/check.py --base develop --match`, exit code 0 (no function stops matching).
    A readability change that changes compiled code must list each changed function and why it still does the same
    thing.
 3. **Keep generated files in step**: after naming or renaming, run `python tools/names.py` (`--check` must exit 0);

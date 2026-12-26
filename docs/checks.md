@@ -1,9 +1,9 @@
 # Checks
 
-## Identical to `main` (every pull request)
+## Identical to `develop` (every pull request)
 
-`python tools/check.py --base main` compiles every unit your change touches, and every unit that includes a header
-you changed, twice: with your change and with `main`. It then compares each function, found by its original
+`python tools/check.py --base develop` compiles every unit your change touches, and every unit that includes a header
+you changed, twice: with your change and with `develop`. It then compares each function, found by its original
 address, between the two builds:
 
 - the code bytes;
@@ -26,7 +26,7 @@ address, and every function defined in the tree has its row.
 
 ## Identical to the original (matching)
 
-`python tools/check.py --base main --match` also compares each function it compiles with the original. The repository
+`python tools/check.py --base develop --match` also compares each function it compiles with the original. The repository
 holds, for every function, a hash of the original's code with everything the linker decides taken out: addresses of
 other functions and of data (`units/match_hashes.csv`; `tools/codehash.py` lists the rules). The same is done to our
 compiled function; equal hashes mean the function compiles to the original instructions. No bytes of the game are

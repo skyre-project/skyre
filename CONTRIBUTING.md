@@ -46,7 +46,7 @@ Check the issue with the original first: if the original does the same, it is no
 the same; empty when the build does not contain it). Pick one that is not `byte` yet, change its source until it
 compiles to the original code, and open a pull request.
 
-- `python tools/check.py --base main --match` compiles the functions your change touches and compares each with
+- `python tools/check.py --base develop --match` compiles the functions your change touches and compares each with
   the original, by a hash of its code with addresses masked: it says which now match. It needs no game files. Very
   short functions have no hash ([docs/checks.md](docs/checks.md#identical-to-the-original-matching)).
 - To see *how* a function differs from the original, use skyre-exe's scorer on your own copy of the game
@@ -64,7 +64,7 @@ regressions, and it needs evidence. There are two ways to show it:
 **The compiled code stays identical.** This is the usual case, and the check proves it without the game:
 
 1. It finds the units your change touches, and every unit that includes a header you changed.
-2. It compiles each of them twice in one scratch folder, with your change and with `main`, with Visual C++ 2017
+2. It compiles each of them twice in one scratch folder, with your change and with `develop`, with Visual C++ 2017
    (toolset 14.16) and the project's flags.
 3. It compares function by function, by original address (`sub_<address>`, or the address in a method's
    `SKD_FN`). Every function has to come out identical: the same code bytes, the same relocations, the same unwind
@@ -75,7 +75,7 @@ regressions, and it needs evidence. There are two ways to show it:
 **The compiled code changes, but not away from the original.** Sometimes the readable version compiles a little
 differently: a loop written as a loop, a real type instead of a cast. That is allowed when:
 
-- `python tools/check.py --base main --match` passes: no function that matched the original stops matching;
+- `python tools/check.py --base develop --match` passes: no function that matched the original stops matching;
 - the pull request lists the functions whose code changed and says why each one still does the same thing
   (`--explain` shows what changed);
 - a maintainer agrees. For a function on a path the game runs often, they may ask for a test in the game.
@@ -117,10 +117,10 @@ select the individual component "MSVC v141 - VS 2017 C++ x64/x86 build tools (v1
 2022, which installs 14.16.27023. The check finds it through vswhere (or set `SKYRE_VCVARS` to the `vcvars64.bat`
 to use). `--match` also needs the disassembler capstone: `pip install capstone`. Then:
 
-    python tools/check.py --base main            # your working tree against main
-    python tools/check.py --base main --list     # only show which units it would build
-    python tools/check.py --base main --explain  # and what differs inside each changed function
-    python tools/check.py --base main --match    # which of the changed functions match the original
+    python tools/check.py --base develop            # your working tree against develop
+    python tools/check.py --base develop --list     # only show which units it would build
+    python tools/check.py --base develop --explain  # and what differs inside each changed function
+    python tools/check.py --base develop --match    # which of the changed functions match the original
 
 Exit code 0 = identical (with `--match`: no function that matched the original before stops matching),
 1 = differences, 2 = a unit does not compile. A typical change builds in seconds; a change to a widely used header
