@@ -689,7 +689,7 @@ InventoryChanges* InventoryChanges::Ctor(TESObjectREFR* owner /* src: GUESS (med
 // sub_14022b850: tears down a two-list owner: frees nodes, clears links, calls vtbl+0x58 on a1[1], frees a1[0].
 void InventoryChanges::Dtor() {
     SKD_FN(14022b850);
-    clib::BSSimpleList<InventoryEntryData*>* node = (clib::BSSimpleList<InventoryEntryData*>*)this->entryList;  // src: GUESS (medium) first list head
+    clib::BSSimpleList<InventoryEntryData*>* node = this->entryList;  // src: GUESS (medium) first list head
     while (node) {
         InventoryEntryData* entry = (InventoryEntryData*)(node->item);  // src: GUESS (medium) list item payload
         if (!entry) break;
@@ -698,7 +698,7 @@ void InventoryChanges::Dtor() {
         InventoryEntryData_dtor(entry);
         operator_delete_sized(entry, 0x18);
     }
-    clib::BSSimpleList<InventoryEntryData*>* head = (clib::BSSimpleList<InventoryEntryData*>*)this->entryList;  // src: GUESS (medium) same list, second pass
+    clib::BSSimpleList<InventoryEntryData*>* head = this->entryList;  // src: GUESS (medium) same list, second pass
     for (Struct_14022b850_next* next = (Struct_14022b850_next*)head->next; next; *(void**)& head->next = next) {  // src: GUESS (low) walks chain via link at +8
         void** nextSlot = (void**)&next->unk08;  // src: GUESS (low) link field of node
         next = (Struct_14022b850_next*)*nextSlot;
@@ -713,7 +713,7 @@ void InventoryChanges::Dtor() {
     TESObjectREFR* owner = this->owner;
     if (owner)
         owner->RemoveChange(0x8000020u);
-    clib::BSSimpleList<InventoryEntryData*>* head2 = (clib::BSSimpleList<InventoryEntryData*>*)this->entryList;  // src: GUESS (medium) second list, freed last
+    clib::BSSimpleList<InventoryEntryData*>* head2 = this->entryList;  // src: GUESS (medium) second list, freed last
     if (head2) {
         for (Struct_14022b850_next2* next2 = (Struct_14022b850_next2*)head2->next; next2; *(void**)& head2->next = next2) {  // src: GUESS (low) walks chain via link at +8
             void** nextSlot2 = (void**)&next2->unk08;  // src: GUESS (low) link field of node
@@ -803,7 +803,7 @@ long long InventoryChanges::GetObjectInList(TESBoundObject* key /* src: GUESS (m
 // (c0000005 in sub_140957cc0+0x15 when the Magic menu collected the inventory).
 void InventoryChanges::VisitInventory(InventoryChanges__IItemChangeVisitor* visitor /* src: GUESS (medium) */) {
     SKD_FN(1402372c0);
-    clib::BSSimpleList<InventoryEntryData*>* node = (clib::BSSimpleList<InventoryEntryData*>*)this->entryList;  // src: GUESS (medium) list head node
+    clib::BSSimpleList<InventoryEntryData*>* node = this->entryList;  // src: GUESS (medium) list head node
     do {
         if (!node)
             break;

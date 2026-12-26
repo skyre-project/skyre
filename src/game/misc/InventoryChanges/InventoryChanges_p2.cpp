@@ -2078,7 +2078,7 @@ float InventoryChanges::ComputeItemConditionScale(float value /* src: GUESS (low
 // (sub_1401648f0) and call sub_1406b2570(ctx, first).
 void InventoryChanges::WearOutfit(BGSOutfit* keyOwner /* src: GUESS (medium) */, Actor* ctx /* src: GUESS (medium) */) {
     SKD_FN(140233fd0);
-    clib::BSSimpleList<InventoryEntryData*>* outerNode = (clib::BSSimpleList<InventoryEntryData*>*)this->entryList;  // src: GUESS (medium)
+    clib::BSSimpleList<InventoryEntryData*>* outerNode = this->entryList;  // src: GUESS (medium)
     while (true) {
         if (outerNode == nullptr) {
             return;
@@ -2384,7 +2384,7 @@ long long* InventoryChanges::GetWornItem(int selector /* src: GUESS (medium) */,
         bool anyHit = false;  // src: GUESS (low)
         while (prev != 0 && prev->item != nullptr) {
             hit = ((char (*)(long long))ExtraDataList_HasLeveledItem)((long long)prev->item);
-            prev = (clib::BSSimpleList<ExtraDataList*>*)prev->next;
+            prev = prev->next;
             if (hit != '\0') {
                 anyHit = true;
                 break;
@@ -2427,7 +2427,7 @@ long long* InventoryChanges::GetWornItem(int selector /* src: GUESS (medium) */,
                             found = true;  // src: GUESS (low)
                     }
                 }
-                chain = (clib::BSSimpleList<ExtraDataList*>*)chain->next;
+                chain = chain->next;
                 prev = (clib::BSSimpleList<ExtraDataList*>*)entry;
             } while (chain != 0);
 
