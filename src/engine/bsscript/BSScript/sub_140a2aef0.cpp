@@ -1,6 +1,6 @@
 // name: BSScript::TypeTraits<TESWordOfPower *>::GetFromStackFrame  // src: LE_MAP (matched by hand, confidence: high: body, callers, RTTI of the calling NativeFunction classes; BSScript::TypeTraits<TESWordOfPower *>::GetFromStackFrame: gets the object of the form type 0x76 behind one argument of the stack frame; the native functions with this type use it)
 // sub_140a2aef0: bounds-checked record lookup; type-1 records gated by two vfunc checks on DAT_1433d3750.
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/SkyrimScript__HandlePolicy.h"
 #include "types/BSScript__Object.h"
 #include "skd_ints.h"
@@ -10,7 +10,7 @@ extern "C" unsigned int* sub_141490780(void* p);
 extern "C" long long BSScript_Stack_GetStackFrameVariable(BSScript__Stack* self, void* a, void* b, unsigned int idx);  // 14149e860
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
 
-extern "C" long long sub_140a2aef0(PendingScriptNode* list /* src: GUESS (medium) (count at +0x38, records fetched from it) */,
+extern "C" long long sub_140a2aef0(BSScript__StackFrame* list /* src: GUESS (medium) (count at +0x38, records fetched from it) */,
                                    unsigned index /* src: GUESS (high) (bounds-checked against count) */,
                                    unsigned frameIdx /* src: GUESS (medium) (passed as last arg to sub_14149e860) */) {
     s64 result = 0;  // src: GUESS (high) (returned as the failure value)

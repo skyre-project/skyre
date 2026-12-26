@@ -1,6 +1,6 @@
 // name: BSScript::NativeFunction1<TESEffectShader,void,TESObjectREFR *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
 // sub_140a344c0: 2-arg native function callback thunk with void return (sets out Variable to static empty)
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/NativeFunction1.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -47,7 +47,7 @@ struct Variant {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140a344c0(NativeFunction1* a1, int* a2, Opaque_140a344c0_a3* a3, unsigned int a4, unsigned long long* a5, PendingScriptNode* a6) {
+extern "C" unsigned int sub_140a344c0(NativeFunction1* a1, int* a2, Opaque_140a344c0_a3* a3, unsigned int a4, unsigned long long* a5, BSScript__StackFrame* a6) {
     unsigned int tag = BSScript_Stack_GetPageForFrame(a6->parent, a6);
     unsigned long long arg0 = sub_1409fdfd0((unsigned long long*)a6, 0, tag);
     void (*fn)(void*, unsigned int, __int64, unsigned long long) =

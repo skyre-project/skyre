@@ -1,6 +1,6 @@
 // NativeFunction4: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction4.h
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/BSScript__Object.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
 #include "types/NativeFunction4.h"
@@ -516,7 +516,7 @@ NativeFunction4* NativeFunction4::DeletingDtor_TESObjectREFR_TESFormUIntBoolTESO
 // when it resolves, invokes the handler at a1+0x50 with (a3, a4, resolved, sub_140a0dee0 result, int,
 // bool, bool), wraps the result in a Variant (sub_140a535d0), moves it to a5 and destroys it.
 char NativeFunction4::MarshallAndDispatch_TESObjectREFR(void* a2 /* src: GUESS (medium) */, void* a3 /* src: GUESS (medium) */, unsigned a4 /* src: GUESS (medium) */, unsigned long long* result /* src: GUESS (medium) */, char* args__p /* src: GUESS (high) */) {
-    PendingScriptNode* args = (PendingScriptNode*)args__p;
+    BSScript__StackFrame* args = (BSScript__StackFrame*)args__p;
     SKD_FN(140a5b840);
     unsigned long long variant_buf[3];  // src: GUESS (medium) scratch Variant_140a5b840
     unsigned frame_index = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)args->parent, (unsigned long long)args);  // src: GUESS (low) index passed to the arg reader
@@ -601,7 +601,7 @@ bool NativeFunction4::MarshallAndDispatch_140a5ba40(unsigned* arSelf /* name src
 // sub_140a5bcd0  name: BSScript::NativeFunction4<TESObjectREFR,bool,TESForm *,unsigned int,bool,TESObjectREFR *>::MarshallAndDispatch  // src: FO4_PDB (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
 // sub_140a5bcd0: selects 7 params from a6's child nodes, calls a1->fn(0x50), copies a 3-qword Variant result into a5.
 char NativeFunction4::DispatchNativeCall(int* primary /* src: GUESS (low) */, long long vmCtx /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, long long outResult /* src: GUESS (medium) */, unsigned long long* args__p /* src: GUESS (medium) */) {
-    PendingScriptNode* args = (PendingScriptNode*)args__p;
+    BSScript__StackFrame* args = (BSScript__StackFrame*)args__p;
     SKD_FN(140a5bcd0);
     // table lookup keyed by args' first node
     unsigned tableIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)args->parent, (unsigned long long)(args));  // src: GUESS (medium)

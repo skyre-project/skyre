@@ -1,6 +1,6 @@
 // name: BSScript::NativeFunction2<TESWeather,void,bool,bool>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction2@VTESWeather@@X_N_N@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction2@VTESWeather@@X_N_N@BSScript)
 // sub_140a64e50: unpacks two bool script arguments, invokes the native callback at a1+0x50, and assigns an empty Variable to a5.
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/NativeFunction2.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -78,7 +78,7 @@ __forceinline unsigned int GetRawType(const unsigned int* var) {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140a64e50(NativeFunction2* a1, int* a2, Opaque_140a64e50_a3* a3, unsigned int a4, unsigned long long* a5, PendingScriptNode* a6) {
+extern "C" unsigned int sub_140a64e50(NativeFunction2* a1, int* a2, Opaque_140a64e50_a3* a3, unsigned int a4, unsigned long long* a5, BSScript__StackFrame* a6) {
     unsigned int base = BSScript_Stack_GetPageForFrame(a6->parent, a6);
     unsigned int count = a6->size;
     bool arg0;

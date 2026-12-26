@@ -1,7 +1,7 @@
 // name: BSScript::TypeTraits<BGSPerk *>::GetFromStackFrame  // src: LE_MAP (matched by hand, confidence: high: body, callers, RTTI of the calling NativeFunction classes; BSScript::TypeTraits<BGSPerk *>::GetFromStackFrame: gets the object of the form type 0x5c behind one argument of the stack frame; the native functions with this type use it)
 // sub_140a0dbe0: bounds-checked lookup, type-tag test, then virtual dispatch via global object DAT_1433d3750.
 #include "types/SkyrimScript__HandlePolicy.h"
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/BSScript__Object.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
 #include "types/BGSPerk.h"
@@ -11,7 +11,7 @@ extern "C" unsigned int* sub_141490780(void* p);
 extern "C" long long BSScript_Stack_GetStackFrameVariable(BSScript__Stack* self, void* a, void* b, unsigned int idx);  // 14149e860
 extern "C" char* DAT_1433d3750;
 
-extern "C" BGSPerk* sub_140a0dbe0(PendingScriptNode* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned idx /* src: GUESS (medium) */) {
+extern "C" BGSPerk* sub_140a0dbe0(BSScript__StackFrame* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned idx /* src: GUESS (medium) */) {
     BGSPerk* result = 0;  // src: GUESS (medium)
     if (index >= self->size)
         return nullptr;

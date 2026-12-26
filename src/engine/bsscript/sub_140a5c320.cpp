@@ -1,7 +1,7 @@
 // name: BSScript::NativeFunction5<TESObjectREFR,bool,TESObjectREFR *,float,float,float,bool>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
 // Papyrus native-call thunk: unpacks up to 5 script arguments (3 floats + 1 bool after the object) and invokes the
 // handler at a1+0x50; returns the bool result as a Variant of type 5.
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/NativeLatentFunction5.h"
 #include "types/NativeFunction5.h"
@@ -48,7 +48,7 @@ inline unsigned norm(unsigned t) {
 typedef bool (*Handler)(void* a3, unsigned a4, long long obj, long long v15, float f0, float f1, float f2, bool b);
 }
 
-extern "C" char sub_140a5c320(NativeLatentFunction5* nativeFunc /* src: GUESS (medium) */, Opaque_140a5c320_object* object /* src: GUESS (low) */, BSScript__Internal__VirtualMachine* context /* src: GUESS (low) */, unsigned callFlags /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, PendingScriptNode* frame /* src: GUESS (medium) */) {
+extern "C" char sub_140a5c320(NativeLatentFunction5* nativeFunc /* src: GUESS (medium) */, Opaque_140a5c320_object* object /* src: GUESS (low) */, BSScript__Internal__VirtualMachine* context /* src: GUESS (low) */, unsigned callFlags /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, BSScript__StackFrame* frame /* src: GUESS (medium) */) {
     unsigned frameId = BSScript_Stack_GetPageForFrame(frame->parent, frame);  // src: GUESS (low)
     unsigned argCount = frame->size;  // src: GUESS (medium)
     long long objArg = 0;  // src: GUESS (low)

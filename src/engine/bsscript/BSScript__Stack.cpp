@@ -9,7 +9,7 @@
 #include "types/BSScript__SimpleAllocMemoryPagePolicy.h"
 #include <stdint.h>
 #include "types/Struct_14149e420.h"
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/Struct_14149c7d0.h"
 #include <string.h>
 #include "types/Struct_14149e660.h"
@@ -129,7 +129,7 @@ struct Struct_14149e420_nodeData {
 };
 static_assert(sizeof(Struct_14149e420_nodeData) == 0x30, "Struct_14149e420_nodeData layout");
 }
-extern "C" void BSScript_StackFrame_Clear(PendingScriptNode* node);  // 1414a1bf0
+extern "C" void BSScript_StackFrame_Clear(BSScript__StackFrame* node);  // 1414a1bf0
 extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* a1, const void* node);  // 14149e7f0
 extern "C" void BSTSmallArray_PopBack(void* a1);  // 1414a2000
 // 1414a2000
@@ -140,7 +140,7 @@ struct TagScope_14149e420 {
     ~TagScope_14149e420() { core1_tlsAllocTag = saved; }
 };
 }
-struct PendingScriptNode;
+struct BSScript__StackFrame;
 namespace {
 // Struct_14149e660_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14149e660_request {
@@ -151,7 +151,7 @@ struct Struct_14149e660_request {
 static_assert(sizeof(Struct_14149e660_request) == 0x20, "Struct_14149e660_request layout");
 }
 extern "C" unsigned int BSScript_Stack_PushBlankFrame(void* stream, unsigned int size, unsigned char flags);  // 1414a0620
-extern "C" bool BSScript_StackFrame_InitFrame(PendingScriptNode* ctx /* src: GUESS (low) */, void* streamSlot /* src: GUESS (low) */, void* listenerRef /* src: GUESS (low) */, void* outSlot /* src: GUESS (low) */, void* request /* src: GUESS (low) */);  // 14149ca70
+extern "C" bool BSScript_StackFrame_InitFrame(BSScript__StackFrame* ctx /* src: GUESS (low) */, void* streamSlot /* src: GUESS (low) */, void* listenerRef /* src: GUESS (low) */, void* outSlot /* src: GUESS (low) */, void* request /* src: GUESS (low) */);  // 14149ca70
 struct BSScript__IVMSaveLoadInterface;
 struct BSScript__IVirtualMachine;
 namespace {
@@ -679,7 +679,7 @@ char BSScript__Stack::PopFrame() {
     char result = 0;
     if (self->unk58) {
         if (self->unk50) {
-            PendingScriptNode* headNode = self->unk60;  // src: GUESS (high)
+            BSScript__StackFrame* headNode = self->unk60;  // src: GUESS (high)
             if (headNode) {
                 if (self->unk10) {
                     volatile long* rcHeld = 0;  // src: GUESS (medium)
@@ -701,7 +701,7 @@ char BSScript__Stack::PopFrame() {
                     if (rcHeld && _InterlockedExchangeAdd(rcHeld + 2, -1) == 1)
                         ((PolymorphicObject*)rcHeldCopy)->DeletingDtor(1);
                 }
-                PendingScriptNode* popped = self->unk60;  // src: GUESS (high)
+                BSScript__StackFrame* popped = self->unk60;  // src: GUESS (high)
                 self->unk60 = popped->previousFrame;
                 unsigned bytes = 0x10 * (popped->size + 4);  // src: GUESS (medium)
                 BSScript_StackFrame_Clear(popped);
@@ -793,7 +793,7 @@ unsigned int BSScript__Stack::PushFrame(Struct_14149ca70* apFunc /* name src: FO
                     stateAt08);
                 ctx = (unsigned long long)self->unk60;
             }
-            if (!BSScript_StackFrame_InitFrame((PendingScriptNode*)ctx, apFunc, apObjType, akSelf, akArguments)) {
+            if (!BSScript_StackFrame_InitFrame((BSScript__StackFrame*)ctx, apFunc, apObjType, akSelf, akArguments)) {
                 ((char (*)(void* stream /* src: GUESS (low) */))BSScript_Stack_PopFrame)(self);
                 return 1;
             }
@@ -1214,7 +1214,7 @@ after_header:
             if (readErr == 0) {
                 int createErr = BSScript_Stack_PushBlankFrame(stack, frameSize, true);
                 ok = (createErr == 0);
-                PendingScriptNode* frameData = stack->unk60;  // src: GUESS (medium) frame object created above
+                BSScript__StackFrame* frameData = stack->unk60;  // src: GUESS (medium) frame object created above
                 if (createErr == 0 && frameData != nullptr) {
                     bool bframeValid /* name src: FO4_PDB */ = true;  // name was: frameOk (GUESS medium) per-frame load result
                     {

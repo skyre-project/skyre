@@ -1,6 +1,6 @@
 // name: BSScript::NativeFunction9<BGSMessage,bool,float,float,float,float,float,float,float,float,float>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction9@VBGSMessage@@_NMMMMMMMMM@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction9@VBGSMessage@@_NMMMMMMMMM@BSScript +1 more)
 // sub_140a1ab30: BSScript native function binder thunk (9 float args, returns bool)
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/NativeFunction9.h"
 #include <stdint.h>
 #include "skd_ints.h"
@@ -48,7 +48,7 @@ __forceinline float UnpackFloat(const VariableRaw* v) {
 }
 }  // namespace
 
-extern "C" bool sub_140a1ab30(NativeFunction9* a1, int* a2, s64 a3, unsigned int a4, unsigned long long* a5, PendingScriptNode* a6) {
+extern "C" bool sub_140a1ab30(NativeFunction9* a1, int* a2, s64 a3, unsigned int a4, unsigned long long* a5, BSScript__StackFrame* a6) {
     unsigned int base = BSScript_Stack_GetPageForFrame(a6->parent, a6);
     unsigned int count = a6->size;
 

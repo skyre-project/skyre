@@ -1,6 +1,6 @@
 // name: BSScript::NativeFunction5<TESObjectREFR,bool,BSFixedString const &,BSFixedString const &,TESObjectREFR *,BSFixedString const &,BSFixedString const &>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_140a5c150: gathers five child values from a6 and calls the callback at a1+0x50, storing its bool result into a Variant.
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/NativeFunction5.h"
 struct BSScript__Stack;
 
@@ -16,7 +16,7 @@ extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 
-extern "C" char sub_140a5c150(NativeFunction5* self /* src: GUESS (medium) */, int* handleSlot /* src: GUESS (low) */, Opaque_140a5c150_callbackCtx* callbackCtx /* src: GUESS (medium) */, unsigned callbackArg /* src: GUESS (low) */, void* outResult /* src: GUESS (medium) */, PendingScriptNode* frame /* src: GUESS (medium) */) {
+extern "C" char sub_140a5c150(NativeFunction5* self /* src: GUESS (medium) */, int* handleSlot /* src: GUESS (low) */, Opaque_140a5c150_callbackCtx* callbackCtx /* src: GUESS (medium) */, unsigned callbackArg /* src: GUESS (low) */, void* outResult /* src: GUESS (medium) */, BSScript__StackFrame* frame /* src: GUESS (medium) */) {
     typedef unsigned char(__fastcall * Fn)(void*, unsigned, void*, void*, void*, long long, void*, void*);
     unsigned frameKey = BSScript_Stack_GetPageForFrame(frame->parent, frame);  // src: GUESS (low)
     void* arg1Value;  // src: GUESS (low)

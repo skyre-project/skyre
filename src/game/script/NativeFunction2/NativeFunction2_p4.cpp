@@ -1,7 +1,7 @@
 // NativeFunction2: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction2.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NativeFunction2.cpp.
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/TESForm.h"
 #include "types/NativeFunction2.h"
 #include <stdint.h>
@@ -47,7 +47,7 @@ struct ScopedVariant {
 // sub_140a39c00  name: BSScript::NativeFunction2<TESForm,void,TESObjectREFR *,BSFixedString const &>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // Papyrus native function dispatch thunk (1-arg + optional string arg)
 unsigned int NativeFunction2::MarshallAndDispatch_140a39c00(unsigned* handle /* src: GUESS (low) */, void* target /* src: GUESS (low) */, unsigned int slot /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
-    PendingScriptNode* frame = (PendingScriptNode*)frame__p;
+    BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a39c00);
     unsigned int tag = BSScript_Stack_GetPageForFrame(frame->parent, frame);  // src: GUESS (medium)
     unsigned long long arg0 = sub_1409fdfd0((unsigned long long*)frame, 0, tag);  // src: GUESS (medium)

@@ -1,6 +1,6 @@
 // name: BSScript::Stack::GetFrameVariableObjectHandle  // src: GUESS (confidence: medium) (bounds-checks an indexed count, fetches a variable via GetStackFrameVariable, unwraps object-typed t)
 // sub_140a0dde0: bounds-checked indexed lookup with two-step vtable dispatch on global object
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/TESFaction.h"
 #include "types/SkyrimScript__HandlePolicy.h"
 #include "types/BSScript__Object.h"
@@ -10,7 +10,7 @@ extern "C" void* DAT_1433d3750;
 extern "C" unsigned int* sub_141490780(void* p);
 extern "C" long long BSScript_Stack_GetStackFrameVariable(BSScript__Stack* self, void* a, void* b, unsigned int idx);  // 14149e860
 
-extern "C" TESFaction* sub_140a0dde0(PendingScriptNode* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned slot /* src: GUESS (low) */) {
+extern "C" TESFaction* sub_140a0dde0(BSScript__StackFrame* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned slot /* src: GUESS (low) */) {
     // bounds check against the count stored at +0x38
     if (index >= self->size)
         return nullptr;

@@ -1,6 +1,6 @@
 // name: BSScript::NativeFunction1<BSScript::StaticFunctionTag,TESWeather*,unsigned int>::MarshallAndDispatch  // src: FO4_PDB (order: BSScript::NativeFunction1<BSScript::StaticFunctionTag,TESWeather * __ptr64,unsigned int>::MarshallAndDispatch; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 206, here 238)
 // sub_140a64bd0: Papyrus native callback wrapper (extracts 1 int arg, invokes fn at +0x50, packs result)
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/NativeFunction1.h"
 #include <stdint.h>
 struct BSScript__Stack;
@@ -32,7 +32,7 @@ struct ScopedVar {
 };
 }
 
-extern "C" bool sub_140a64bd0(NativeFunction1* a1, Opaque_140a64bd0_a2* a2, Opaque_140a64bd0_a3* a3, unsigned int a4, unsigned long long* a5, PendingScriptNode* a6) {
+extern "C" bool sub_140a64bd0(NativeFunction1* a1, Opaque_140a64bd0_a2* a2, Opaque_140a64bd0_a3* a3, unsigned int a4, unsigned long long* a5, BSScript__StackFrame* a6) {
     unsigned int base = BSScript_Stack_GetPageForFrame(a6->parent, a6);
     unsigned int arg0 = 0;
     if (a6->size > 0) {

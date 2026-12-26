@@ -1,6 +1,6 @@
 // NativeFunction1: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction1.h
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
 #include "types/NativeFunction1.h"
 #include <stdint.h>
@@ -134,7 +134,7 @@ NativeFunction1* NativeFunction1::DeletingDtor_TESObjectREFR_BGSKeyword_ToTESObj
 // sub_140a589c0  name: BSScript::NativeFunction1<TESObjectREFR,TESObjectREFR *,BGSKeyword *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
 // sub_140a589c0: resolve a callee via a6/a2, invoke vfunc at a1+0x50, copy result into a5 via Variant.
 char NativeFunction1::MarshallAndDispatch_TESObjectREFR_BGSKeyword_ToTESObjectREFR(int* calleeKey /* src: GUESS (low) */, void* vmContext /* src: GUESS (low) */, unsigned argId /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* key__p /* src: GUESS (medium) */) {
-    PendingScriptNode* key = (PendingScriptNode*)key__p;
+    BSScript__StackFrame* key = (BSScript__StackFrame*)key__p;
     SKD_FN(140a589c0);
     unsigned hash = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)key->parent, (unsigned long long)key);  // src: GUESS (low)
     long long extra = BSScript_TypeTraits_BGSKeyword_GetFromStackFrame(key, 0, hash);  // src: GUESS (low)

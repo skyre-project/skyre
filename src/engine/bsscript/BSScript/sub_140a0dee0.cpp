@@ -1,6 +1,6 @@
 // name: BSScript::TypeTraits<TESForm *>::GetFromStackFrame  // src: LE_MAP (matched by hand, confidence: high: body, callers, RTTI of the calling NativeFunction classes; BSScript::TypeTraits<TESForm *>::GetFromStackFrame: gets the form of any type behind one argument of the stack frame; the native functions with a form as parameter use it)
 // Bounds-checked lookup of a tagged entry; validates it via vtable calls on DAT_1433d3750 and returns the final dispatch result (0 on failure).
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
 #include "types/SkyrimScript__HandlePolicy.h"
 #include "types/TESForm.h"
@@ -13,7 +13,7 @@ extern "C" unsigned int* sub_141490780(void* p);
 extern "C" long long BSScript_Stack_GetStackFrameVariable(BSScript__Stack* self, void* a, void* b, unsigned int idx);  // 14149e860
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
 
-extern "C" TESForm* sub_140a0dee0(PendingScriptNode* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned key /* src: GUESS (low) */) {
+extern "C" TESForm* sub_140a0dee0(BSScript__StackFrame* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned key /* src: GUESS (low) */) {
     if (index >= self->size) return nullptr;
     TESForm* result = 0;  // src: GUESS (medium)
     unsigned* entry = (unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)self->parent, self, (void*)(size_t)index, key);  // src: GUESS (medium)

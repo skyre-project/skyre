@@ -1,6 +1,6 @@
 // NativeFunction1: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction1.h
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
 #include "types/NativeFunction1.h"
 #include <stdint.h>
@@ -51,7 +51,7 @@ NativeFunction1* NativeFunction1::DeletingDtor_Actor_UInt_ToTESObjectARMO(char f
 // sub_140a0f460  name: BSScript::NativeFunction1<Actor,SpellItem *,unsigned int>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // Extracts an integer argument, invokes the callback at +0x50, constructs a Variant via sub_140a09810, and assigns it.
 bool NativeFunction1::InvokeWithIntArg(unsigned* ctx /* src: GUESS (low) */, void* ctxObj /* src: GUESS (low) */, unsigned int slot /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, void* stackFrame__p /* src: GUESS (medium) */) {
-    PendingScriptNode* stackFrame = (PendingScriptNode*)stackFrame__p;
+    BSScript__StackFrame* stackFrame = (BSScript__StackFrame*)stackFrame__p;
     SKD_FN(140a0f460);
     unsigned int argIndex = BSScript_Stack_GetPageForFrame(stackFrame->parent, stackFrame);  // src: GUESS (medium)
     int paramValue = 0;  // src: GUESS (medium)

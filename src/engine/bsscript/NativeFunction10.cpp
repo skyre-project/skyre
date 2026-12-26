@@ -1,6 +1,6 @@
 // NativeFunction10: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction10.h
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
 #include "types/NativeFunction10.h"
 #include <stdint.h>
@@ -60,7 +60,7 @@ NativeFunction10* NativeFunction10::DeletingDtor(char flags) {
 // sub_140a2b420  name: BSScript::NativeFunction10<BSScript::StaticFunctionTag,bool,TESObjectREFR *,BSFixedString const &,TESObjectREFR *,BSFixedString const &,float,float,float,float,float,float>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_140a2b420: Papyrus native function binder thunk (2 forms, 2 strings, 6 floats -> bool)
 bool NativeFunction10::MarshallAndDispatch(unsigned int, void* vm /* src: GUESS (medium) */, unsigned int stackID /* src: GUESS (medium) */, unsigned long long* retVal /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
-    PendingScriptNode* frame = (PendingScriptNode*)frame__p;
+    BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a2b420);
     unsigned int frameOffset = BSScript_Stack_GetPageForFrame(frame->parent, frame);  // src: GUESS (medium)
     unsigned long long arg0 = sub_1409fdfd0((unsigned long long*)frame, 0, frameOffset);  // src: GUESS (medium)

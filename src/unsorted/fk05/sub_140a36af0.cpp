@@ -1,6 +1,6 @@
 // name: BSScript::NativeFunction1<TESFaction,void,unsigned int>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction1@VTESFaction@@XI@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction1@VTESFaction@@XI@BSScript)
 // sub_140a36af0: Papyrus native latent/callback thunk with optional non-negative int arg
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/NativeFunction1.h"
 #include <stdint.h>
 struct BSScript__Stack;
@@ -54,7 +54,7 @@ __forceinline unsigned int GetUnmangledType(const int* v) {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140a36af0(NativeFunction1* a1, unsigned* a2, Opaque_140a36af0_a3* a3, unsigned int a4, unsigned long long* a5, PendingScriptNode* a6) {
+extern "C" unsigned int sub_140a36af0(NativeFunction1* a1, unsigned* a2, Opaque_140a36af0_a3* a3, unsigned int a4, unsigned long long* a5, BSScript__StackFrame* a6) {
     unsigned int pageHint = BSScript_Stack_GetPageForFrame(a6->parent, a6);
     unsigned int arg0 = 0;
     if (a6->size > 0) {

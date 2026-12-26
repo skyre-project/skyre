@@ -1,6 +1,6 @@
 // name: BSScript::NativeFunction1<TESObjectCELL,void,bool>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction1@VTESObjectCELL@@X_N@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction1@VTESObjectCELL@@X_N@BSScript)
 // sub_140a40a10: BSScript native function binder thunk with optional bool arg and default Variant return
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/NativeFunction1.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -58,7 +58,7 @@ struct LocalVariant {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140a40a10(NativeFunction1* a1, int* a2, Opaque_140a40a10_a3* a3, unsigned int a4, unsigned long long* a5, PendingScriptNode* a6) {
+extern "C" unsigned int sub_140a40a10(NativeFunction1* a1, int* a2, Opaque_140a40a10_a3* a3, unsigned int a4, unsigned long long* a5, BSScript__StackFrame* a6) {
     unsigned int idx = BSScript_Stack_GetPageForFrame(a6->parent, a6);
     bool flag;
     if (a6->size > 0) {

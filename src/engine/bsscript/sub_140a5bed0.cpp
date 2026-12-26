@@ -1,6 +1,6 @@
 // name: BSScript::NativeFunction5<TESObjectREFR,void,TESObjectREFR *,BSFixedString const &,float,float,float>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_140a5bed0: Papyrus native function binder (object, string, float, float, float) -> void
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/NativeFunction5.h"
 #include <stdint.h>
 struct BSScript__Stack;
@@ -60,7 +60,7 @@ extern "C" unsigned int sub_140a5bed0(
     Opaque_140a5bed0_ctx* ctx,  // src: GUESS (low) (first arg to callback)
     unsigned int id,  // src: GUESS (low) (second arg to callback)
     unsigned long long* result,  // src: GUESS (medium) (copy destination)
-    PendingScriptNode* frame  // src: GUESS (medium) (stack frame; arg count at +0x38)
+    BSScript__StackFrame* frame  // src: GUESS (medium) (stack frame; arg count at +0x38)
 ) {
     unsigned int argBase = BSScript_Stack_GetPageForFrame(frame->parent, frame);  // src: GUESS (medium) (base index of args)
     unsigned int argCount = frame->size;  // src: GUESS (medium) (number of args)

@@ -1,6 +1,6 @@
 // NativeFunction3: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction3.h
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
 #include "types/NativeFunction3.h"
 #include <stdint.h>
@@ -389,7 +389,7 @@ long long NativeFunction3::DeletingDtor_TESObjectREFR_FloatFloatFloat_ToBool(cha
 // sub_140a5b460  name: BSScript::NativeFunction3<TESObjectREFR,bool,float,float,float>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction3@VTESObjectREFR@@_NMMM@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction3@VTESObjectREFR@@_NMMM@BSScript +1 more)
 // Variant-driven float gather -> indirect predicate call -> store result variant to dst; returns found flag.
 char NativeFunction3::MarshallAndDispatch(unsigned* target /* src: GUESS (low) */, void* arg /* src: GUESS (low) */, unsigned mode /* src: GUESS (low) */, unsigned long long* dst /* src: GUESS (medium) */, char* frame__p /* src: GUESS (low) */) {
-    PendingScriptNode* frame = (PendingScriptNode*)frame__p;
+    BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a5b460);
     unsigned slot = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)(frame));  // slot: GUESS (low) (src: GUESS (low))
     float f0 = 0.0f, f1 = 0.0f, f2 = 0.0f;  // f0/f1/f2: GUESS (low) (predicate float args, src: GUESS (low))

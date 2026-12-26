@@ -1,5 +1,5 @@
 // name: BSScript::TypeTraits<TESIdleForm *>::GetFromStackFrame  // src: LE_MAP (matched by hand, confidence: high: body, callers, RTTI of the calling NativeFunction classes; BSScript::TypeTraits<TESIdleForm *>::GetFromStackFrame: gets the object of the form type 0x4e behind one argument of the stack frame; the native functions with this type use it)
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/BSScript__IObjectHandlePolicy.h"
 #include "types/SkyrimScript__HandlePolicy.h"
 #include "types/TESIdleForm.h"
@@ -12,7 +12,7 @@ extern "C" unsigned int* sub_141490780(void* p);
 extern "C" long long BSScript_Stack_GetStackFrameVariable(BSScript__Stack* self, void* a, void* b, unsigned int idx);  // 14149e860
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
 
-extern "C" TESIdleForm* sub_140a0dfd0(PendingScriptNode* self /* src: GUESS (high) */, unsigned index /* src: GUESS (medium) */, unsigned frameIdx /* src: GUESS (low) */) {
+extern "C" TESIdleForm* sub_140a0dfd0(BSScript__StackFrame* self /* src: GUESS (high) */, unsigned index /* src: GUESS (medium) */, unsigned frameIdx /* src: GUESS (low) */) {
     if (index >= self->size) return nullptr;
     unsigned* varData = (unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)self->parent, self, (void*)(unsigned long long)index, frameIdx);  // src: GUESS (medium)
     unsigned varType = *varData;  // src: GUESS (medium)

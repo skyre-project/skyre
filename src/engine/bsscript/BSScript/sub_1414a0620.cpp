@@ -3,12 +3,12 @@
 // frame has to be in one piece, the variables may be on several pages. When there is no memory everything is as before.
 // locals: src: GUESS (confidence: high) (named from their use)
 #include "types/MemoryManager.h"
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/ScriptStackFrameData.h"
 #include "types/Struct_14149c7d0.h"
 #include "global_names.h"  // global names
 struct BSScript__Stack;
-struct PendingScriptNode;
+struct BSScript__StackFrame;
 struct ScriptStackFrameData;
 
 extern "C" char DAT_14192fba8[];
@@ -61,7 +61,7 @@ struct Stack {
     void* profilePolicy;                // 10
     Pages pages;                        // 18
     unsigned frameCount;                // 58
-    PendingScriptNode* topFrame;        // 60
+    BSScript__StackFrame* topFrame;        // 60
 };
 static_assert(offsetof(Stack, frameCount) == 0x58 && offsetof(Stack, topFrame) == 0x60, "BSScript::Stack layout");
 
@@ -168,7 +168,7 @@ extern "C" unsigned sub_1414a0620(Struct_14149c7d0* scriptStack /* src: GUESS (h
         Restore(stack, oldPageCount, oldAvailable);
         return status;
     }
-    PendingScriptNode* const frame = (PendingScriptNode*)BSScript_StackFrame_ctor((char*)memory, (char*)stack, variableCount);
+    BSScript__StackFrame* const frame = (BSScript__StackFrame*)BSScript_StackFrame_ctor((char*)memory, (char*)stack, variableCount);
     frame->previousFrame = stack->topFrame;
     stack->topFrame = frame;
     ++stack->frameCount;

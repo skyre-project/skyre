@@ -1,6 +1,6 @@
 // NativeFunction2: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction2.h
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/TESForm.h"
 #include "types/BGSRefAlias.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
@@ -104,7 +104,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_ActiveEffect_TESObjectREFRString_
 // sub_1409fe980  name: BSScript::NativeFunction2<ActiveEffect,void,TESObjectREFR *,BSFixedString const &>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // Dispatches through a1->fn@0x50 with a TLS-gated one-time init and a Variant temp; returns success flag.
 unsigned int NativeFunction2::MarshallAndDispatch_ActiveEffect_TESObjectREFRString(int* key /* src: GUESS (low) */, void* target /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, void* outVar /* src: GUESS (low) */, unsigned long long* frame__p /* src: GUESS (low) */) {
-    PendingScriptNode* frame = (PendingScriptNode*)frame__p;
+    BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(1409fe980);
     typedef void (*Fn)(void*, unsigned, long long, unsigned long long, void*);
     unsigned tag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)(frame));  // src: GUESS (low)
@@ -145,7 +145,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_ActiveEffect_TESObjectREFRStri
 // sub_1409feb00  name: BSScript::NativeFunction2<ActiveEffect,bool,TESObjectREFR *,BSFixedString const &>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_1409feb00: dispatches a callback via obj+0x50 with a guarded Variant result; returns 1 if the lookup succeeded.
 char NativeFunction2::MarshallAndDispatch_ActiveEffect_TESObjectREFRString_ToBool(int* lookupKey /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, unsigned long long* outResult /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
-    PendingScriptNode* frame = (PendingScriptNode*)frame__p;
+    BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(1409feb00);
     unsigned int slot = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)(frame));  // src: GUESS (low)
     unsigned long long frameValue = ((unsigned long long (*)(void*, unsigned int, unsigned int, void*))sub_1409fdfd0)(frame, 0, slot, ctx);  // src: GUESS (low)
@@ -193,7 +193,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_BGSBaseAlias_TESObjectREFRString_
 // sub_140a15c30  name: BSScript::NativeFunction2<BGSBaseAlias,void,TESObjectREFR *,BSFixedString const &>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
 // sub_140a15c30: dispatches a1->fn(a3,a4,...) with TLS-guarded lazy init; returns success flag.
 unsigned int NativeFunction2::MarshallAndDispatch_BGSBaseAlias_TESObjectREFRString(int* target /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */, unsigned argIdx /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, unsigned long long* in__p /* src: GUESS (medium) */) {
-    PendingScriptNode* in = (PendingScriptNode*)in__p;
+    BSScript__StackFrame* in = (BSScript__StackFrame*)in__p;
     SKD_FN(140a15c30);
     unsigned tagVal = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)in->parent, (unsigned long long)in);  // src: GUESS (low)
     unsigned long long key = sub_1409fdfd0((unsigned long long*)in, 0, tagVal);  // src: GUESS (low)
@@ -241,12 +241,12 @@ struct Opaque_140a15db0_found;
 // sub_140a15db0  name: BSScript::NativeFunction2<BGSBaseAlias,bool,TESObjectREFR *,BSFixedString const &>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
 // sub_140a15db0: resolve a callee chain, invoke fn ptr at a1+0x50, store {5,bool} result via sub_141491b00.
 char NativeFunction2::MarshallAndDispatch_BGSBaseAlias_TESObjectREFRString_ToBool(int* lhs /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, void* outValue /* src: GUESS (medium) */, unsigned long long* chain__p /* src: GUESS (medium) */) {
-    PendingScriptNode* chain = (PendingScriptNode*)chain__p;
+    BSScript__StackFrame* chain = (BSScript__StackFrame*)chain__p;
     SKD_FN(140a15db0);
     unsigned int slot = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)chain->parent, (unsigned long long)(chain));  // src: GUESS (medium)
     unsigned long long invokeArg = sub_1409fdfd0((unsigned long long*)chain, 0, slot);  // src: GUESS (medium)
     Opaque_140a15db0_value* valueRaw;  // src: GUESS (low)
-    const PendingScriptNode* frame = chain;  // src: SHAPE
+    const BSScript__StackFrame* frame = chain;  // src: SHAPE
     if ((const unsigned int)frame->size <= 1u) {
         valueRaw = (Opaque_140a15db0_value*)InputEvent_QUserEvent_7eed0();
     } else {
@@ -301,7 +301,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_TESForm_TESObjectREFRString_ToBoo
 // sub_140a39d80  name: BSScript::NativeFunction2<TESForm,bool,TESObjectREFR *,BSFixedString const &>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
 // sub_140a39d80: dispatch via a1+0x50 callback, store {5, result!=0} into a5 via sub_141491b00 / sub_141491a00.
 char NativeFunction2::MarshallAndDispatch_140a39d80(int* key /* src: GUESS (low) */, unsigned long long target /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, unsigned long long outResult /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
-    PendingScriptNode* frame = (PendingScriptNode*)frame__p;
+    BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a39d80);
     unsigned int slot = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)(frame));  // src: GUESS (medium)
     unsigned long long value = ((unsigned long long (*)(unsigned long long*, unsigned int, unsigned int, unsigned long long))sub_1409fdfd0)((unsigned long long*)frame, 0, slot, target);  // src: GUESS (medium)
@@ -341,7 +341,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_TESObjectREFR_TESObjectREFRString
 // sub_140a5a700  name: BSScript::NativeFunction2<TESObjectREFR,bool,TESObjectREFR *,BSFixedString const &>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_140a5a700: dispatches a[0x38]-indexed variant lookup, invokes a1->0x50 callback, stores result into a5 via Variant copy.
 char NativeFunction2::MarshallAndDispatch_TESObjectREFR_TESObjectREFRString_ToBool(int* srcHandle /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
-    PendingScriptNode* frame = (PendingScriptNode*)frame__p;
+    BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a5a700);
     unsigned varIndex = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);  // src: GUESS (medium)
     unsigned argCount = frame->size;  // src: GUESS (medium)

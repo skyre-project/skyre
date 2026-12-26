@@ -1,6 +1,6 @@
 // NativeFunction2: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction2.h
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "stored_function.h"
 #include "types/Character.h"
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
@@ -71,7 +71,7 @@ NativeFunction2* NativeFunction2::DeletingDtor_Actor_SpellItemUInt(char flags /*
 // sub_140a11820  name: BSScript::NativeFunction2<Actor,void,SpellItem *,unsigned int>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_140a11820: conditional dispatch via vfunc +0x50 with computed int arg, then copies a Variant result into a5.
 long long NativeFunction2::MarshallAndDispatch_Actor_SpellItemUInt(int* lookup /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, void* outResult /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
-    PendingScriptNode* frame = (PendingScriptNode*)frame__p;
+    BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a11820);
     unsigned slotIdx;  // src: GUESS (medium)
     long long ctxArg;  // src: GUESS (low)

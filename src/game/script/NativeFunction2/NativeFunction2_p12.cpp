@@ -1,7 +1,7 @@
 // NativeFunction2: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction2.h
 // Part 3: methods whose helper headers / declarations cannot share a translation unit with NativeFunction2.cpp.
-#include "types/PendingScriptNode.h"
+#include "types/BSScript__StackFrame.h"
 #include "types/NativeFunction2.h"
 #include <windows.h>
 #include <stdint.h>
@@ -54,7 +54,7 @@ struct VariantRelease {
 // sub_140a37160  name: BSScript::NativeFunction2<TESFaction,void,bool,bool>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction2@VTESFaction@@X_N_N@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction2@VTESFaction@@X_N_N@BSScript)
 // Computes two type-tag flags from a6's list, dispatches via a1's vtable slot +0x50 if a sub-object resolves, then copies a Variant result into a5.
 unsigned int NativeFunction2::MarshallAndDispatch_TESFaction(int* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, void* arRetVal /* name src: FO4_PDB */, unsigned long long* arStackFrame__p /* name src: FO4_PDB */) {
-    PendingScriptNode* arStackFrame = (PendingScriptNode*)arStackFrame__p;
+    BSScript__StackFrame* arStackFrame = (BSScript__StackFrame*)arStackFrame__p;
     SKD_FN(140a37160);
     unsigned firstIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)arStackFrame->parent, (unsigned long long)(arStackFrame));  // src: GUESS (medium)
     unsigned secondIdx = firstIdx;  // src: GUESS (medium)
@@ -109,7 +109,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESFaction(int* arSelf /* name
 // sub_140a37300  name: BSScript::NativeFunction2<TESFaction,bool,bool,bool>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction2@VTESFaction@@_N_N_N@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction2@VTESFaction@@_N_N_N@BSScript +1 more)
 // Probes two variant tags on a lookup result, calls a[0x50] predicate, and forwards a {5, bool} variant via sub_141491b00/sub_141491a00.
 char NativeFunction2::MarshallAndDispatch_140a37300(int* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned int auiStackID /* name src: FO4_PDB */, void* arRetVal /* name src: FO4_PDB */, long long* arStackFrame__p /* name src: FO4_PDB */) {
-    PendingScriptNode* arStackFrame = (PendingScriptNode*)arStackFrame__p;
+    BSScript__StackFrame* arStackFrame = (BSScript__StackFrame*)arStackFrame__p;
     SKD_FN(140a37300);
     unsigned int varIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)arStackFrame->parent, (unsigned long long)arStackFrame);  // src: GUESS (medium)
     unsigned int count = arStackFrame->size;  // src: GUESS (medium)
@@ -153,7 +153,7 @@ char NativeFunction2::MarshallAndDispatch_140a37300(int* arSelf /* name src: FO4
 
 // sub_140a66510  name: BSScript::NativeFunction2<BSScript::StaticFunctionTag,int,int,int>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction2@UStaticFunctionTag@BSScript@@HHH@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction2@UStaticFunctionTag@BSScript@@HHH@BSScript)
 char NativeFunction2::CallDispatchWithIntArgs(void* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, void* arRetVal /* name src: FO4_PDB */, unsigned long long* arStackFrame__p /* name src: FO4_PDB */) {
-    PendingScriptNode* arStackFrame = (PendingScriptNode*)arStackFrame__p;
+    BSScript__StackFrame* arStackFrame = (BSScript__StackFrame*)arStackFrame__p;
     SKD_FN(140a66510);
     VarGuard g;
     unsigned baseIndex;  // src: GUESS (medium) (index returned by first lookup)
