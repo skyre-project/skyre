@@ -97,6 +97,7 @@ struct TESFile {
     SKD_METHOD bool ReadUInt16(unsigned short* value /* src: GUESS (medium) */); // sub_14017a260
     SKD_METHOD bool ReadUInt32(unsigned int* value /* src: GUESS (medium) */); // sub_14017a2a0
     SKD_METHOD bool OpenTES(unsigned int mode /* src: GUESS (medium) */, unsigned char forceWrite /* src: GUESS (medium) */); // sub_1401ca460
+    SKD_METHOD unsigned LoadTESInfo(TESFile* original /* src: GUESS (high) */); // sub_1401caf90
     SKD_METHOD char CheckHigherVersionWarning();        // sub_1401cb8e0
     SKD_METHOD char MastersChecked(Struct_1401cbaf0* loaded /* src: GUESS (medium) */);             // sub_1401cba10
     SKD_METHOD bool ResolveChildGraph();                // sub_1401cc550

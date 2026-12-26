@@ -1,6 +1,6 @@
 // name: BSA::FindFileEntryByPath  // src: GUESS (confidence: medium) (looks up folder hash then file hash in archive, returns the file record pointer)
 // sub_140eb59e0: find archive file entry by folder/file hash and path
-#include "types/BSArchiveFile.h"
+#include "types/Archive.h"
 #include "types/NiRefObject.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -36,9 +36,9 @@ struct ArchivePtr {
 
 extern "C" char* sub_140eb59e0(int archiveIndex /* src: GUESS (medium) */, Opaque_140eb59e0_folderKey* folderKey /* src: GUESS (medium) */, unsigned long long* fileKey /* src: GUESS (medium) */, const char* path /* src: GUESS (medium) */) {
     char* result = nullptr;  // src: GUESS (high)
-    BSArchiveFile* arch = (BSArchiveFile*)g_ArchiveManager_OpenMasterArchives_b4740_pBSArchiveFile[archiveIndex];  // src: GUESS (medium) [retyped arch -> BSArchiveFile: GUESS (confidence: medium), read off the code]
+    Archive* arch = (Archive*)g_ArchiveManager_OpenMasterArchives_b4740_pBSArchiveFile[archiveIndex];  // src: GUESS (medium) [retyped arch -> Archive: GUESS (confidence: medium), read off the code]
     if (!arch)
-        arch = (BSArchiveFile*)g_ArchiveManager_OpenMasterArchives_b4740_pBSArchiveFile[archiveIndex + 9];  // fallback slot, second bank of archives
+        arch = (Archive*)g_ArchiveManager_OpenMasterArchives_b4740_pBSArchiveFile[archiveIndex + 9];  // fallback slot, second bank of archives
 
     ArchivePtr guard((char*)arch);  // src: GUESS (medium) keeps the archive alive for this scope
     if (arch) {

@@ -1,9 +1,8 @@
-// TESFileHandle: the methods of the class, one per function of the original (docs/code-layout.md).
-// Layout: types/TESFileHandle.h
+// TESFile: the methods of the class, one per function of the original (docs/code-layout.md).
+// Layout: types/TESFile.h
 #include "types/BSFile.h"
-#include "types/TESFileHandle.h"
-#include "types/Struct_1401c9d00.h"
 #include "types/TESFile.h"
+#include "types/Struct_1401c9d00.h"
 #include <string.h>
 #include <malloc.h>
 #include "plugin_reader_alloc_externs.h"
@@ -118,13 +117,13 @@ __forceinline bool HasRecord(TESFile* file) {
 // Opens a plugin and reads what its first record says about it: version, author, which other plugins it needs. A copy of the file that another thread reads
 // (`original` is given then) shares the list of the interior cells.
 // locals: src: GUESS (confidence: high) (named from their use)
-unsigned TESFileHandle::LoadHeader(TESFile* original) {
+unsigned TESFile::LoadTESInfo(TESFile* original) {
     SKD_FN(1401caf90);
     using namespace plugin_header;
     enum { kNoError = 0,
            kCannotOpen = 2,
            kNoHeader = 11 };
-    TESFile* const file = (TESFile*)this;
+    TESFile* const file = this;
     const TagScope tag(0x64);
     TESFile_ClearMasterLists(file);
     const bool isInMemory = bLoadEsmInMemory_Archive && file->isInMemory;

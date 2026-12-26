@@ -18,7 +18,6 @@
 #include <errno.h>
 #include <new>
 #include <string.h>
-#include "types/TESFileHandle.h"
 #include <stddef.h>
 #include "types/BGSLightingTemplate.h"
 
@@ -409,7 +408,7 @@ __forceinline bool ReadWholeFile(TESFile* self) {
 }
 
 }
-extern "C" bool sub_1401ca490(TESFileHandle* handle, const char* folder, const char* name, unsigned mode, bool isForWriting);
+extern "C" bool sub_1401ca490(TESFile* handle, const char* folder, const char* name, unsigned mode, bool isForWriting);
 namespace {
 // Struct_1401cbfe0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401cbfe0_owner {
@@ -1198,7 +1197,7 @@ bool TESFile::OpenTES_1401ca490(const char* folder /* src: GUESS (high) */, cons
     if (!folder || !name) return false;
     const unsigned kFileTag = 8;
     const MemoryTag tag(kFileTag);
-    TESFile* const self = (TESFile*)((TESFileHandle*)this);
+    TESFile* const self = this;
     const unsigned kRead = 0, kWrite = 1;
     if (isForWriting) mode = kWrite;
     if (folder != self->path) strcpy_s(self->path, folder);
@@ -1229,7 +1228,7 @@ bool TESFile::OpenTES_1401ca490(const char* folder /* src: GUESS (high) */, cons
         FreeData(self);
         self->isInMemory = false;
     }
-    return sub_1401ca490(((TESFileHandle*)this), folder, name, mode, false);
+    return sub_1401ca490(this, folder, name, mode, false);
 }
 
 // sub_1401cbfe0  name: TESFile::AddMasters  // src: FO4_PDB (order: between 1401cac40 and 1401ccd50; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 257, here 239)

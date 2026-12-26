@@ -744,7 +744,7 @@ bool ArchiveManager::ResolveArchiveFilePath(char* outPath /* src: GUESS (high) *
         unsigned long long cachedIdx = lastArcRaw->lastDirectoryIndex;
         unsigned long long count = lastArcRaw->directories;
         if (cachedIdx < count) {
-            unsigned long long cachedKey = *(unsigned long long*)((uintptr_t)lastArcRaw->directories_1B8 + 0x18 * cachedIdx);
+            unsigned long long cachedKey = *(unsigned long long*)((uintptr_t)lastArcRaw->directoryEntries + 0x18 * cachedIdx);
             if (pathHash == cachedKey) {
                 sectionIdx = cachedIdx;
                 goto found_in_last;
@@ -754,7 +754,7 @@ bool ArchiveManager::ResolveArchiveFilePath(char* outPath /* src: GUESS (high) *
         if ((unsigned int)count != 0) {
             unsigned int lo = 0;
             unsigned int hi = count;
-            uintptr_t table = (uintptr_t)lastArcRaw->directories_1B8;
+            uintptr_t table = (uintptr_t)lastArcRaw->directoryEntries;
             unsigned int span;
             do {
                 span = hi - lo;
@@ -790,7 +790,7 @@ bool ArchiveManager::ResolveArchiveFilePath(char* outPath /* src: GUESS (high) *
                 unsigned long long cachedIdx = cur->lastDirectoryIndex;
                 unsigned long long count = cur->directories;
                 if (cachedIdx < count) {
-                    unsigned long long cachedKey = *(unsigned long long*)((uintptr_t)cur->directories_1B8 + 0x18 * cachedIdx);
+                    unsigned long long cachedKey = *(unsigned long long*)((uintptr_t)cur->directoryEntries + 0x18 * cachedIdx);
                     if (pathHash == cachedKey) {
                         sectionIdx = cachedIdx;
                         goto found_in_loop;
@@ -800,7 +800,7 @@ bool ArchiveManager::ResolveArchiveFilePath(char* outPath /* src: GUESS (high) *
                 if ((unsigned int)count != 0) {
                     unsigned int lo = 0;
                     unsigned int hi = count;
-                    uintptr_t table = (uintptr_t)cur->directories_1B8;
+                    uintptr_t table = (uintptr_t)cur->directoryEntries;
                     for (;;) {
                         unsigned int span = hi - lo;
                         unsigned int mid = lo + (span >> 1);
@@ -840,7 +840,7 @@ bool ArchiveManager::ResolveArchiveFilePath(char* outPath /* src: GUESS (high) *
 found_in_last:
     _InterlockedIncrement((volatile long*)&lastArcRaw->_refCount);
     foundArc.p = (char*)lastArcRaw;
-    folderEntry = (Struct_140eb6770_folderEntry*)((uintptr_t)lastArcRaw->directories_1B8 + 0x18 * sectionIdx);
+    folderEntry = (Struct_140eb6770_folderEntry*)((uintptr_t)lastArcRaw->directoryEntries + 0x18 * sectionIdx);
 
 after_search:
     if (!foundArc.p || !folderEntry) {

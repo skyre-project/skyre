@@ -10,7 +10,7 @@
 struct BGSHeadPart;  // classhdr: method type
 struct Actor;
 // a namespace in the original
-struct FaceGenHeadMeshRecord;  // classhdr: method type
+struct BSFaceGenModelMeshData;  // classhdr: method type
 struct Struct_14043b4d0;  // classhdr: method type
 struct Struct_14043c530;  // classhdr: method type
 struct BSFaceGenNiNode;  // classhdr: method type
@@ -21,7 +21,7 @@ struct BSFaceGenUtils {
     static SKD_METHOD void AddHeadPartOnActor(Actor* self_14043d490, BGSHeadPart* key /* src: GUESS (medium) */); // sub_14043d490
     static SKD_METHOD int GetFaceGenPhonemeFromText(const char *name /* src: GUESS (medium) */); // sub_14043aea0
     static SKD_METHOD bool LoadFaceGenGeometry(void* objSlot__p, void* source__p); // sub_14043b120
-    static SKD_METHOD void LoadFaceGenMorphData(FaceGenHeadMeshRecord* self, const char* name /* src: GUESS (high) */, char flag /* src: GUESS (medium) */); // sub_14043b210
+    static SKD_METHOD void LoadFaceGenMorphData(BSFaceGenModelMeshData* self, const char* name /* src: GUESS (high) */, char flag /* src: GUESS (medium) */); // sub_14043b210
     static SKD_METHOD long long InitFaceGenCoord(Struct_14043b4d0* record /* src: GUESS (medium) */); // sub_14043b460
     static SKD_METHOD void* ResetFaceGenCoord(Struct_14043b4d0* self /* src: GUESS (medium) */); // sub_14043b4d0
     static SKD_METHOD void LoadRawTextureBuffer(void* dst__p, void* resLoc /* src: GUESS (medium) */, int count /* src: GUESS (low) */, int stride /* src: GUESS (low) */, int extra /* src: GUESS (low) */); // sub_14043c410

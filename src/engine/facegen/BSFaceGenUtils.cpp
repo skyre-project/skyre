@@ -63,7 +63,7 @@
 #include "global_names.h"  // global names
 #include <string.h>
 #include "types/BSTriShape.h"
-#include "types/FaceGenHeadMeshRecord.h"
+#include "types/BSFaceGenModelMeshData.h"
 #include "types/Struct_14043b4d0.h"
 #include "polymorphic_object.h"
 #include "types/Struct_14043c530.h"
@@ -891,15 +891,15 @@ bool BSFaceGenUtils::LoadFaceGenGeometry(void* objSlot__p, void* source__p) {
 // sub_14043b210  name: BSFaceGenUtils::LoadFaceGenMorphData  // src: LE_MAP (?LoadFaceGenMorphData@BSFaceGenUtils@@YAXPAVBSFaceGenModelMeshData@@PBD_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14043b210 -- if name non-empty, pack {u16 field of owner, flag, 0} into a stack record and call sub_140427dc0(name, self+0x18, &rec).
 // static
-void BSFaceGenUtils::LoadFaceGenMorphData(FaceGenHeadMeshRecord* self, const char* name /* src: GUESS (high) */, char flag /* src: GUESS (medium) */) {
+void BSFaceGenUtils::LoadFaceGenMorphData(BSFaceGenModelMeshData* self, const char* name /* src: GUESS (high) */, char flag /* src: GUESS (medium) */) {
     SKD_FN(14043b210);
     if (name && *name) {
         Rec r;  // src: GUESS (medium) stack record passed by address
         // owner pointer at self+0x10, u16 id at +0x15a
-        r.ownerId = ((BSTriShape*)self->baseMesh)->vertexCount;
+        r.ownerId = ((BSTriShape*)self->model)->vertexCount;
         r.pad = 0;
         r.flag = flag;
-        BSFaceGenDB_TRI_Demand(name, &self->triHandle, &r);
+        BSFaceGenDB_TRI_Demand(name, &self->tri, &r);
     }
 }
 

@@ -1,6 +1,6 @@
 // name: BSFaceGenModel::LoadHeadPartModel  // src: GUESS (confidence: low) (takes TESModel path, swaps refcounted handle into modelMeshData+0x20, then applies weight via sub_14)
 // Conditionally binds a shared-ref object into a[1]; returns the bool result of sub_1404384a0.
-#include "types/FaceGenHeadMeshRecord.h"
+#include "types/BSFaceGenModelMeshData.h"
 #include "types/NiRefObject.h"
 #include "types/TESModel.h"
 #include "types/BSFaceGenModel.h"
@@ -59,12 +59,12 @@ extern "C" char sub_1404354b0(BSFaceGenModel* faceGenModel /* src: GUESS (medium
     char* modelPath = (char*)model->GetModel();  // src: GUESS (medium)
     if (!sub_140427f00(modelPath, &holder, &v17)) {
         char* newHandle = (char*)holder->unk58;  // src: GUESS (medium)
-        FaceGenHeadMeshRecord* meshData = (FaceGenHeadMeshRecord*)faceGenModel->modelMeshData;  // src: GUESS (medium)
-        NiRefObject* oldHandle = (NiRefObject*)meshData->dynamicMorphData;  // src: GUESS (medium)
+        BSFaceGenModelMeshData* meshData = faceGenModel->modelMeshData;  // src: GUESS (medium)
+        NiRefObject* oldHandle = (NiRefObject*)meshData->charGenMorphs;  // src: GUESS (medium)
         if ((char*)oldHandle != newHandle) {
             if (newHandle)
                 _InterlockedIncrement((volatile long*)&((NiRefObject*)newHandle)->_refCount);
-            meshData->dynamicMorphData = newHandle;
+            meshData->charGenMorphs = newHandle;
             if (oldHandle && _InterlockedExchangeAdd((volatile long*)&oldHandle->_refCount, -1) == 1)
                 oldHandle->DeleteThis();
         }

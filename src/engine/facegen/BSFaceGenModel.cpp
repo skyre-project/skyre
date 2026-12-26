@@ -5,7 +5,7 @@
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include "types/Struct_1403c36c0.h"
-#include "types/FaceGenHeadMeshRecord.h"
+#include "types/BSFaceGenModelMeshData.h"
 #include "types/BSFaceGenModel.h"
 #include "empty_unwind_guard.h"
 #include <intrin.h>
@@ -231,13 +231,13 @@ bool BSFaceGenModel::TryResolveTintedRef(long long** out /* src: GUESS (medium) 
             ((NiRefObject*)prev)->DeleteThis();
     }
     if (lk.got) {
-        FaceGenHeadMeshRecord* meshData = (FaceGenHeadMeshRecord*)this->modelMeshData;  // src: GUESS (medium) mesh data from this->+0x10
+        BSFaceGenModelMeshData* meshData = this->modelMeshData;  // src: GUESS (medium) mesh data from this->+0x10
         if (meshData) {
             long long* resolved;  // src: GUESS (low) re-resolved reference
-            Struct_1403c36c0* node = meshData->triHandle;  // src: GUESS (low) type-checked node
+            Struct_1403c36c0* node = meshData->tri;  // src: GUESS (low) type-checked node
             Struct_1404351a0_chain* chain;  // src: GUESS (low) next link in chain
             if (node == 0 || (((node->unk0C & 0x70000000) + 0xd0000000) & 0xefffffff) != 0 ||
-                (_ReadWriteBarrier(), chain = ((Struct_1404351a0_unk18*)meshData->triHandle)->unk28) == 0)
+                (_ReadWriteBarrier(), chain = ((Struct_1404351a0_unk18*)meshData->tri)->unk28) == 0)
                 resolved = 0;
             else
                 resolved = (long long*)chain->unk58;
@@ -263,9 +263,9 @@ char BSFaceGenModel::CreateNewMesh(char** smartRef /* src: GUESS (medium) */) {
         *smartRef = 0;
         RelObj((char*)prevRef);
     }
-    FaceGenHeadMeshRecord* meshData = (FaceGenHeadMeshRecord*)this->modelMeshData;  // src: GUESS (low)
+    BSFaceGenModelMeshData* meshData = this->modelMeshData;  // src: GUESS (low)
     if (!meshData) return 0;
-    NiObject* srcObj = (NiObject*)meshData->baseMesh;  // src: GUESS (medium)
+    NiObject* srcObj = (NiObject*)meshData->model;  // src: GUESS (medium)
     if (!srcObj) return 0;
     NiObject* clone = srcObj->Clone();  // src: GUESS (medium)
     char* oldRef = *smartRef;  // src: GUESS (medium)
@@ -302,12 +302,12 @@ unsigned char BSFaceGenModel::ApplyMorphToExistingMesh(void* ctx /* src: GUESS (
     int lookupResult = sub_140427f00(entryOwner, &h.p, &key);  // src: GUESS (medium)
     if (lookupResult == 0) {
         char* entryObj = ((Struct_140435600_p*)h.p)->unk58;  // src: GUESS (medium)
-        FaceGenHeadMeshRecord* meshData = (FaceGenHeadMeshRecord*)this->modelMeshData;  // src: GUESS (medium)
-        char* oldRef = (char*)meshData->dynamicMorphData;  // src: GUESS (medium)
+        BSFaceGenModelMeshData* meshData = this->modelMeshData;  // src: GUESS (medium)
+        char* oldRef = (char*)meshData->charGenMorphs;  // src: GUESS (medium)
         if (oldRef != entryObj) {
             // Swap the owner's ref to the entry's object, keeping counts balanced.
             if (entryObj) AddRef8(entryObj);
-            meshData->dynamicMorphData = entryObj;
+            meshData->charGenMorphs = entryObj;
             if (oldRef) Rel8(oldRef);
         }
         r = BSFaceGenMorphDataHead_ApplyDynamicMorph(((Struct_140435600_p*)h.p)->unk58, ctx, *pp, scale, flag);

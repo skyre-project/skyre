@@ -3511,7 +3511,7 @@ uint8_t BSResource::GetRandomFileInDirectory(char* path /* src: GUESS (medium) *
         uint64_t lastIdx = cachedRaw->lastDirectoryIndex;  // src: GUESS (low)
         uint64_t count = cachedRaw->directories;  // src: GUESS (low)
         if (lastIdx < count) {
-            ArchiveDirEntry* entries = (ArchiveDirEntry*)cachedRaw->directories_1B8;
+            ArchiveDirEntry* entries = (ArchiveDirEntry*)cachedRaw->directoryEntries;
             size_t k = entries[lastIdx].key;
             if (!(dirKey < k) && !(dirKey > k)) {
                 dirIndex = lastIdx;
@@ -3521,7 +3521,7 @@ uint8_t BSResource::GetRandomFileInDirectory(char* path /* src: GUESS (medium) *
         cachedRaw->lastFileIndex = 0xFFFFFFFFFFFFFFFFull;
         if ((uint32_t)count != 0) {
             uint32_t low = 0;  // src: GUESS (low)
-            ArchiveDirEntry* entries = (ArchiveDirEntry*)cachedRaw->directories_1B8;
+            ArchiveDirEntry* entries = (ArchiveDirEntry*)cachedRaw->directoryEntries;
             uint32_t span;  // src: GUESS (low)
             do {
                 span = (uint32_t)count - low;
@@ -3537,7 +3537,7 @@ uint8_t BSResource::GetRandomFileInDirectory(char* path /* src: GUESS (medium) *
                 found_in_cached:
                     AddRefArchive((char*)cachedRaw);
                     foundArchive.p = (char*)cachedRaw;
-                    foundEntry = (ArchiveDirEntry*)cachedRaw->directories_1B8 + dirIndex;
+                    foundEntry = (ArchiveDirEntry*)cachedRaw->directoryEntries + dirIndex;
                     goto check_found;
                 }
             } while (span >= 2);
@@ -3564,7 +3564,7 @@ uint8_t BSResource::GetRandomFileInDirectory(char* path /* src: GUESS (medium) *
                 uint64_t lastIdx = cur->lastDirectoryIndex;  // src: GUESS (low)
                 uint64_t count = cur->directories;  // src: GUESS (low)
                 if (lastIdx < count) {
-                    ArchiveDirEntry* entries = (ArchiveDirEntry*)cur->directories_1B8;
+                    ArchiveDirEntry* entries = (ArchiveDirEntry*)cur->directoryEntries;
                     uint64_t k = entries[lastIdx].key;
                     if (!(dirKey < k) && !(dirKey > k)) {
                         dirIndex = lastIdx;
@@ -3574,7 +3574,7 @@ uint8_t BSResource::GetRandomFileInDirectory(char* path /* src: GUESS (medium) *
                 cur->lastFileIndex = 0xFFFFFFFFFFFFFFFFull;
                 if ((uint32_t)count != 0) {
                     uint32_t low = 0;  // src: GUESS (low)
-                    ArchiveDirEntry* entries = (ArchiveDirEntry*)cur->directories_1B8;
+                    ArchiveDirEntry* entries = (ArchiveDirEntry*)cur->directoryEntries;
                     uint32_t span;  // src: GUESS (low)
                     do {
                         span = (uint32_t)count - low;
