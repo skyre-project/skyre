@@ -296,7 +296,7 @@ extern "C" int sub_1409c02d0(PropertyBindContext* binding /* src: GUESS (low) */
                     }
                     if (SkyrimScript_ConvertPropertyFunctor_ConvertSimpleValueToVar(binding, value, objType, propName, false, &var.v)) {
                         char dummy;
-                        BSTScatterTable_Insert_bf8f0(((Struct_1409c02d0_bound*)binding->unk20)->unk08, propName, &var.v, &dummy);
+                        BSTScatterTable_Insert_bf8f0(((Struct_1409c02d0_bound*)binding->propertyValues)->unk08, propName, &var.v, &dummy);
                     }
                 } else {
                     ScrapElemArray elemArr;
@@ -320,7 +320,7 @@ extern "C" int sub_1409c02d0(PropertyBindContext* binding /* src: GUESS (low) */
                         ScopedVariant arrVar(info.type);
                         BSScript_Variable_FromArray((char*)&arrVar.v, (void**)&arrObj.p);
                         char dummy2;
-                        BSTScatterTable_Insert_bf8f0(((Struct_1409c02d0_bound*)binding->unk20)->unk08, propName, &arrVar.v, &dummy2);
+                        BSTScatterTable_Insert_bf8f0(((Struct_1409c02d0_bound*)binding->propertyValues)->unk08, propName, &arrVar.v, &dummy2);
                     } else {
                         FixedStr errObjName;
                         errObjName.data = nullptr;

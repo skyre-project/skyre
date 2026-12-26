@@ -14,7 +14,7 @@ struct BGSArrestEvent {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint32_t arrestingGuardHandle;           // 00  // src: FO4_PDB (confidence: medium) (BGSArrestEvent::hArrestingGuard)
-    uint32_t unk04;                          // 04
+    uint32_t arrestedActorHandle;            // 04  // src: GUESS (confidence: medium) (handle of the other actor in the arrest, whose location the event takes)
     unsigned char _pad_8[0x8];
     uint32_t unk10;                          // 10
 };

@@ -13,10 +13,10 @@ struct PathSmootherActorWidthCast {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x4];
-    uint8_t unk04;                           // 04
-    uint8_t unk05;                           // 05
-    uint8_t unk06;                           // 06
+    uint8_t isLargeActor;                    // 04  // src: GUESS (confidence: high) (set for a large radius; triangles barring large creatures are then refused)
+    uint8_t canSwim;                         // 05  // src: GUESS (confidence: high) (water triangles may be entered only when set)
+    uint8_t canWalk;                         // 06  // src: GUESS (confidence: high) (triangles without water may be entered only when set)
     unsigned char _pad_7[0x9];
-    float unk10;                             // 10
+    float radius;                            // 10  // src: GUESS (confidence: medium) (half width of the sweep, subtracted and added on each side)
 };
-static_assert(offsetof(PathSmootherActorWidthCast, unk10) == 0x10, "PathSmootherActorWidthCast layout");
+static_assert(offsetof(PathSmootherActorWidthCast, radius) == 0x10, "PathSmootherActorWidthCast layout");

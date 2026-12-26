@@ -224,13 +224,13 @@ void FloatingQuestMarker::Update() {
         float dx = pos[0x498] - cam->data.location.x;  // src: GUESS (medium) offset to camera
         float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));  // src: GUESS (medium) distance to camera
 
-        float screenY = (this->unk7C - this->unk74) * (kFloat_1_copy10 - outXY[1]) + this->unk74;  // src: GUESS (medium) screen Y
-        float screenX = (this->unk78 - this->unk70) * outXY[0] + this->unk70;  // src: GUESS (medium) screen X
+        float screenY = (this->screenBottom - this->unk74) * (kFloat_1_copy10 - outXY[1]) + this->unk74;  // src: GUESS (medium) screen Y
+        float screenX = (this->screenRight - this->unk70) * outXY[0] + this->unk70;  // src: GUESS (medium) screen X
 
-        if (screenX >= this->unk28 &&
-            screenX <= this->unk30 &&
-            screenY >= this->unk4C &&
-            screenY <= this->unk54 &&
+        if (screenX >= this->markerMinX &&
+            screenX <= this->markerMaxX &&
+            screenY >= this->markerMinY &&
+            screenY <= this->markerMaxY &&
             outZ >= 0.0f) {
             GFxValue* arr = (GFxValue*)(*(void**)&this->markerClips);  // src: GUESS (medium) GFxValue array of markers
             if ((arr[visibleIndex].type & 0x8F) == 8) {
@@ -247,8 +247,8 @@ void FloatingQuestMarker::Update() {
                     alpha = ((dist - fFloatQuestMarkerMaxDistance) / (maxDist - fFloatQuestMarkerMaxDistance)) * kFloat_100;
                 }
                 dinfo.alpha = alpha;
-                dinfo.x = screenX - this->unk80;
-                dinfo.y = screenY - this->unk84;
+                dinfo.x = screenX - this->clipOriginX;
+                dinfo.y = screenY - this->clipOriginY;
                 dinfo.flags |= 0x27u;
                 dinfo.rotation = 0.0;
 

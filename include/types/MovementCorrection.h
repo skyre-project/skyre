@@ -20,7 +20,7 @@ struct MovementCorrection {
     SKD_METHOD char SetTargetLocation(unsigned* vec /* src: GUESS (medium) */); // sub_141218e70
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint32_t unk00;                          // 00
+    uint32_t correctionType;                 // 00  // src: GUESS (confidence: medium) (SetTargetLocation accepts the vector only when this tag is 1 or 2)
     unsigned char _pad_4[0x8];
     unsigned char unk0C[0x70];               // 0C
     float unk7C;                             // 7C

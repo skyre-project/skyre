@@ -110,22 +110,22 @@ void* BGSStoryEventArgs::Construct_1409d2800(StoryEventPayload* eventData /* src
     BGSStoryEventArgs* record /* src: GUESS (medium) */ = this;
     BGSStoryEventArgs* self = record;  // src: GUESS (low)
     // vtable pointer is written first, before any lookups
-    self->unk00 = SkyrimScript_EmptyStoryEventArgConverter_SkyrimScript_vftable;
+    self->vtbl = SkyrimScript_EmptyStoryEventArgConverter_SkyrimScript_vftable;
     unsigned formId = eventData->eventId;  // src: GUESS (medium)
     // 16-bit signed key built from two signed bytes
     int key0 = (int)(signed char)keyA[0] + ((int)(signed char)keyA[1] << 8);  // src: GUESS (medium)
-    self->unk08 = BGSStoryEventManager_FindEntryIndex((BGSStoryEventManager*)BGSStoryEventManager_func(), formId, key0);
+    self->ref1MemberIndex = BGSStoryEventManager_FindEntryIndex((BGSStoryEventManager*)BGSStoryEventManager_func(), formId, key0);
     unsigned formId1 = eventData->eventId;  // src: GUESS (medium)
     int key1 = (int)(signed char)keyB[0] + ((int)(signed char)keyB[1] << 8);  // src: GUESS (medium)
-    self->unk0C = BGSStoryEventManager_FindEntryIndex((BGSStoryEventManager*)BGSStoryEventManager_func(), formId1, key1);
+    self->ref2MemberIndex = BGSStoryEventManager_FindEntryIndex((BGSStoryEventManager*)BGSStoryEventManager_func(), formId1, key1);
     unsigned formId2 = eventData->eventId;  // src: GUESS (medium)
     int key2 = (int)(signed char)keyC[0] + ((int)(signed char)keyC[1] << 8);  // src: GUESS (medium)
-    self->unk10 = BGSStoryEventManager_FindEntryIndex((BGSStoryEventManager*)BGSStoryEventManager_func(), formId2, key2);
+    self->locationMemberIndex = BGSStoryEventManager_FindEntryIndex((BGSStoryEventManager*)BGSStoryEventManager_func(), formId2, key2);
     unsigned formId3 = eventData->eventId;  // src: GUESS (medium)
     int key3 = (int)(signed char)keyD[0] + ((int)(signed char)keyD[1] << 8);  // src: GUESS (medium)
-    self->unk14 = BGSStoryEventManager_FindEntryIndex((BGSStoryEventManager*)BGSStoryEventManager_func(), formId3, key3);
+    self->valueMemberIndex = BGSStoryEventManager_FindEntryIndex((BGSStoryEventManager*)BGSStoryEventManager_func(), formId3, key3);
     self->unk20 = eventData;
-    self->unk28 = target;
+    self->virtualMachine = target;
     self->unk30 = 4;
     return record;  // src: GUESS (low)
 }

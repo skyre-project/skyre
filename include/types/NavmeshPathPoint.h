@@ -14,7 +14,7 @@ struct NavmeshPathPoint {
     void* triangle;                           // 00  // src: GUESS (confidence: medium) +0x0 (old: unk00)
     uint16_t triangleIndex;                   // 08  std::uint16_t  // src: GUESS (confidence: high) (indexes the triangles of the point's navmesh)
     unsigned char _pad_A[0x6];
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t edgeIndex;                       // 10  std::uint32_t  // src: GUESS (confidence: medium) (the triangle edge last crossed, fed to the next crossing test)
     unsigned char _pad_14[0x4];
     float posX;                               // 18  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     float posY;                               // 1C  // src: GUESS (confidence: medium) +0x1C (old: unk1C)
@@ -25,7 +25,7 @@ struct NavmeshPathPoint {
 static_assert(sizeof(NavmeshPathPoint) == 0x28, "NavmeshPathPoint layout");
 static_assert(offsetof(NavmeshPathPoint, triangle) == 0x00, "NavmeshPathPoint layout");
 static_assert(offsetof(NavmeshPathPoint, triangleIndex) == 0x08, "NavmeshPathPoint layout");
-static_assert(offsetof(NavmeshPathPoint, unk10) == 0x10, "NavmeshPathPoint layout");
+static_assert(offsetof(NavmeshPathPoint, edgeIndex) == 0x10, "NavmeshPathPoint layout");
 static_assert(offsetof(NavmeshPathPoint, posX) == 0x18, "NavmeshPathPoint layout");
 static_assert(offsetof(NavmeshPathPoint, posY) == 0x1C, "NavmeshPathPoint layout");
 static_assert(offsetof(NavmeshPathPoint, posZ) == 0x20, "NavmeshPathPoint layout");

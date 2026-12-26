@@ -55,14 +55,14 @@ struct basic_filebuf {
     // flat union member was: const basic_filebuf_vtbl* vtbl;               // classhdr: vtable access
 
     unsigned char _pad_8[0x10];
-    void* unk18;                              // 18
-    void* unk20;                              // 20
+    void* getFirstPointer;                    // 18  // src: GUESS (confidence: medium) (receives the CRT buffer base, first of the get and put base slots)
+    void* putFirstPointer;                    // 20  // src: GUESS (confidence: medium) (receives the CRT buffer base, second of the get and put base slots)
     unsigned char _pad_28[0x10];
     void* getNextPointer;                     // 38  // src: GUESS (confidence: medium) (from CRT buffer pointer query; pbackfail decrements the pointer it points at)
-    void* unk40;                              // 40
+    void* putNextPointer;                     // 40  // src: GUESS (confidence: medium) (receives the CRT current pointer, put twin of getNextPointer)
     unsigned char _pad_48[0x8];
     void* getCountPointer;                    // 50  // src: GUESS (confidence: medium) (from CRT buffer pointer query; pbackfail increments the count it points at)
-    void* unk58;                              // 58
+    void* putCountPointer;                    // 58  // src: GUESS (confidence: medium) (receives the CRT buffer count, put twin of getCountPointer)
     unsigned char _pad_60[0x8];
     void* codecvtFacet;                       // 68  // src: GUESS (confidence: high) (set by imbue, cleared when no conversion; used to unshift and convert output)
     uint8_t pushbackChar;                     // 70  std::uint8_t  // src: GUESS (confidence: high) (one-char slot pbackfail writes and makes the get area)
@@ -88,12 +88,12 @@ struct basic_filebuf {
 };
 
 static_assert(sizeof(basic_filebuf) == 0x98, "basic_filebuf layout");
-static_assert(offsetof(basic_filebuf, unk18) == 0x18, "basic_filebuf layout");
-static_assert(offsetof(basic_filebuf, unk20) == 0x20, "basic_filebuf layout");
+static_assert(offsetof(basic_filebuf, getFirstPointer) == 0x18, "basic_filebuf layout");
+static_assert(offsetof(basic_filebuf, putFirstPointer) == 0x20, "basic_filebuf layout");
 static_assert(offsetof(basic_filebuf, getNextPointer) == 0x38, "basic_filebuf layout");
-static_assert(offsetof(basic_filebuf, unk40) == 0x40, "basic_filebuf layout");
+static_assert(offsetof(basic_filebuf, putNextPointer) == 0x40, "basic_filebuf layout");
 static_assert(offsetof(basic_filebuf, getCountPointer) == 0x50, "basic_filebuf layout");
-static_assert(offsetof(basic_filebuf, unk58) == 0x58, "basic_filebuf layout");
+static_assert(offsetof(basic_filebuf, putCountPointer) == 0x58, "basic_filebuf layout");
 static_assert(offsetof(basic_filebuf, codecvtFacet) == 0x68, "basic_filebuf layout");
 static_assert(offsetof(basic_filebuf, pushbackChar) == 0x70, "basic_filebuf layout");
 static_assert(offsetof(basic_filebuf, needsUnshift) == 0x71, "basic_filebuf layout");

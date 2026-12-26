@@ -581,7 +581,7 @@ void CompactingStore__Store::DeallocateBlock(long long, long long, clib::BSTArra
         long long* userPtr = (long long*)blk->data;  // src: GUESS (medium) block payload pointer stored in the owner record
         unsigned long long blockSize = *(unsigned*)(userPtr - 2) & 0xfffffffcull;  // src: GUESS (medium) size with flag bits masked off
         userPtr[-2] = blockSize;
-        self->unk288 += (long long)blockSize;
+        self->freeBytes += (long long)blockSize;
         long long* blkHdr = userPtr - 2;  // src: GUESS (medium) block header, 16 bytes before payload
         unsigned sizeClass = (unsigned)((blockSize + 7) >> 3) - 1;  // src: GUESS (medium) 8-byte granule index
         long long listOff = (long long)sizeClass * 8 + 0x38;  // src: GUESS (medium) offset of the free-list head for self class
@@ -597,9 +597,9 @@ void CompactingStore__Store::DeallocateBlock(long long, long long, clib::BSTArra
             *(long long**)(*(long long*)((char*)self + listOff) + 8) = blkHdr;
         }
         *(long long**)((char*)self + listOff) = blkHdr;
-        self->unk290 += 1;
+        self->freeBlockCount += 1;
         self->totalBytes -= (long long)blockSize;
-        self->unk280 -= 1;
+        self->usedBlockCount -= 1;
         CompactingStore_Store_MergeFrom(self, blkHdr);  // known name: MemoryHeap::CoalesceFreeBlock
         CompactingStore_Store_TryDecommit(self);  // known name: CompactingStore::TrimTrailingFreeBlock
         blk->capacity = -1;

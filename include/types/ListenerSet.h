@@ -16,7 +16,7 @@
 struct ListenerSet {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
-    void* unk00;                              // 00
+    void* listeners;                          // 00  // src: GUESS (confidence: medium) (data of the pointer array that RemoveRange shifts down)
     unsigned char _pad_8[0x8];
     uint32_t count;                           // 10  std::uint32_t  // src: GUESS (confidence: medium) +0x10 (old: unk10)
     unsigned char _pad_14[0x3C];
@@ -28,6 +28,6 @@ struct ListenerSet {
 };
 
 static_assert(sizeof(ListenerSet) == 0x58, "ListenerSet layout");
-static_assert(offsetof(ListenerSet, unk00) == 0x00, "ListenerSet layout");
+static_assert(offsetof(ListenerSet, listeners) == 0x00, "ListenerSet layout");
 static_assert(offsetof(ListenerSet, count) == 0x10, "ListenerSet layout");
 static_assert(offsetof(ListenerSet, unk50) == 0x50, "ListenerSet layout");

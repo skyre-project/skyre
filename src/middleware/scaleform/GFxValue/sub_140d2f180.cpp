@@ -50,6 +50,6 @@ extern "C" void sub_140d2f180(GASExecutionContext* self /* src: GUESS (medium) *
     Struct_140d2f180_v6* nameNode = (Struct_140d2f180_v6*)*namePtr;
     unk10->unk08 = nameNode;
     ++nameNode->unk10;
-    if (self->unk10)
-        sub_140d2b830(self->unk10, DAT_141a293f8, nameNode->unk00);
+    if (self->actionData)
+        sub_140d2b830(self->actionData, DAT_141a293f8, nameNode->unk00);
 }

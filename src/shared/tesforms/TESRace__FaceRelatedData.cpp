@@ -306,18 +306,18 @@ void TESRace__FaceRelatedData::InitItem(TESRace* form, int isFemale) {
     }
 
     // Single-reference slots at +0xB8 and +0xA0.
-    formId = self->unkB8;
+    formId = self->defaultHairColor;
     if (formId && form) {
-        *(void**)&self->unkB8 = ResolveForm(&formId, (char*)form, desc_1420e6a98);
+        *(void**)&self->defaultHairColor = ResolveForm(&formId, (char*)form, desc_1420e6a98);
     }
 
-    formId = self->unkA0;
+    formId = self->defaultFaceTextureSet;
     if (formId && form) {
-        *(void**)&self->unkA0 = ResolveForm(&formId, (char*)form, desc_1420e04b8);
+        *(void**)&self->defaultFaceTextureSet = ResolveForm(&formId, (char*)form, desc_1420e04b8);
     }
 
     // Texture sets: resolve each entry and drop unresolved ones.
-    Array* texSets = (Array*)self->unk98;
+    Array* texSets = (Array*)self->faceTextureSets;
     if (texSets && (int)texSets->size > 0) {
         for (int i = 0; i < (int)texSets->size; ++i) {
             unsigned int localId = 0;
@@ -327,16 +327,16 @@ void TESRace__FaceRelatedData::InitItem(TESRace* form, int isFemale) {
                 TESForm* resolved = ResolveForm(&localId, (char*)form, desc_1420e04b8);  // src: GUESS (medium) (resolved texture set)
                 *slot = resolved;
                 if (!resolved) {
-                    RemoveAt((Array*)self->unk98, i, i + 1, 8);
+                    RemoveAt((Array*)self->faceTextureSets, i, i + 1, 8);
                     --i;
                 }
             }
-            texSets = (Array*)self->unk98;
+            texSets = (Array*)self->faceTextureSets;
         }
     }
 
     // Tint layers: resolve the default color and each color entry, keeping the parallel arrays in sync.
-    Array* tintAssets = (Array*)self->unk90;
+    Array* tintAssets = (Array*)self->tintAssets;
     if (tintAssets && tintAssets->size > 0) {
         unsigned int outerIdx = 0;
         do {
@@ -370,13 +370,13 @@ void TESRace__FaceRelatedData::InitItem(TESRace* form, int isFemale) {
                     ++nextJ;
                 } while (j < (int)asset->colors.size);
             }
-            tintAssets = (Array*)self->unk90;
+            tintAssets = (Array*)self->tintAssets;
             ++outerIdx;
         } while (outerIdx < tintAssets->size);
     }
 
     // Preset NPCs: resolve each and drop failures; the rest get their +0x30 sub-block initialised.
-    Array* presetNPCs = (Array*)self->unkA8;
+    Array* presetNPCs = (Array*)self->presetNPCs;
     if (presetNPCs && presetNPCs->size > 0) {
         unsigned int i = 0;
         do {
@@ -390,20 +390,20 @@ void TESRace__FaceRelatedData::InitItem(TESRace* form, int isFemale) {
                 *(void**)(base + offset) = npc;
                 ok = (npc != nullptr);
             }
-            Array* curArr = (Array*)self->unkA8;
+            Array* curArr = (Array*)self->presetNPCs;
             if (!ok) {
                 RemoveAt(curArr, i, i + 1, 8);
                 --i;
             } else {
                 TESActorBaseData_SetFlagBit(*(char**)(curArr->data + offset) + 0x30, 4, 1, 1);
             }
-            presetNPCs = (Array*)self->unkA8;
+            presetNPCs = (Array*)self->presetNPCs;
             ++i;
         } while (i < presetNPCs->size);
     }
 
     // Hair colors: resolve each entry and drop unresolved ones.
-    Array* hairColors = (Array*)self->unkB0;
+    Array* hairColors = (Array*)self->hairColors;
     if (hairColors && hairColors->size > 0) {
         for (unsigned int i = 0; i < hairColors->size; ++i) {
             unsigned int colId = 0;
@@ -413,16 +413,16 @@ void TESRace__FaceRelatedData::InitItem(TESRace* form, int isFemale) {
                 TESForm* col = ResolveForm(&colId, (char*)form, desc_1420e6a98);  // src: GUESS (medium) (resolved hair color)
                 *slot = col;
                 if (!col) {
-                    RemoveAt((Array*)self->unkB0, i, i + 1, 8);
+                    RemoveAt((Array*)self->hairColors, i, i + 1, 8);
                     --i;
                 }
             }
-            hairColors = (Array*)self->unkB0;
+            hairColors = (Array*)self->hairColors;
         }
     }
 
     // Count set preset bits for each of the four groups, writing one count per group to +0x80.
-    unsigned int* outCounts = (unsigned int*)&self->unk80;
+    unsigned int* outCounts = (unsigned int*)&self->presetBitCounts;
     size_t wordBase = 0;
     for (unsigned int group = 0; group < 4; ++group) {
         unsigned int count = 0;

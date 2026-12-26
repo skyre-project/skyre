@@ -27,7 +27,7 @@ extern "C" char DAT_14333c580[];
 
 extern "C" void sub_141179c60(DebugText* self /* src: GUESS (high) */, int id /* src: GUESS (low) */) {
     unsigned short index = 0;  // src: GUESS (medium)
-    while (index < self->unk28) {
+    while (index < self->textEntryCount) {
         unsigned slot = index++;  // src: GUESS (medium)
         Struct_141179c60_entry* entry = (Struct_141179c60_entry*)*(char**)((char*)self->textEntries + 8 * slot);  // src: GUESS (medium)
         if (entry) {

@@ -31,7 +31,7 @@ struct EhGuard {
 extern "C" __int64 sub_1411f0490(_A0x39d57269__FindPreferredConnectedNavmeshInfosWithinRadiusVisitor* self /* src: GUESS (medium) */, __int64 unused /* src: GUESS (low) unused second argument */, float* pos /* src: GUESS (medium) */, char add /* src: GUESS (low) */) {
     EhGuard g;  // src: GUESS (low) scope guard for unwinding
     if (add) {
-        Struct_1411f0490_list* list = (Struct_1411f0490_list*)self->unk08;  // src: GUESS (medium) holds the BSTArray owner
+        Struct_1411f0490_list* list = (Struct_1411f0490_list*)self->foundInfos;  // src: GUESS (medium) holds the BSTArray owner
         unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium) index of duplicate, or -1
         unsigned count = list->unk18;  // src: GUESS (medium) element count
         unsigned i = 0;  // src: GUESS (high) loop index
@@ -46,12 +46,12 @@ extern "C" __int64 sub_1411f0490(_A0x39d57269__FindPreferredConnectedNavmeshInfo
             if (foundIdx != 0xFFFFFFFF) goto ret0;
         }
         {
-            float* center = (float*)self->unk10;  // src: GUESS (medium) center point
+            float* center = (float*)self->center;  // src: GUESS (medium) center point
             float dx = pos[1] - center[0];  // src: GUESS (medium) offset x
             float dy = pos[2] - center[1];  // src: GUESS (medium) offset y
             float dz = pos[3] - center[2];  // src: GUESS (medium) offset z
             float distSq = (float)((float)(dx * dx) + (float)(dy * dy)) + (float)(dz * dz);  // src: GUESS (medium) squared distance
-            if (distSq <= self->unk18) {  // within radius
+            if (distSq <= self->radiusSquared) {  // within radius
                 void* allocArgs[4];  // src: GUESS (medium) allocator functor storage
                 allocArgs[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 allocArgs[1] = list;

@@ -11,17 +11,17 @@
 
 
 struct UnlinkedPropertyData {
-    uint32_t unk00;                           // 00  std::uint32_t
+    uint32_t permissions;                     // 00  std::uint32_t  // src: GUESS (confidence: high) (swapped with the field the Property constructor sets to 3, its permissions)
     unsigned char _pad_4[0xC];
-    void* unk10;                              // 10
-    void* unk18;                              // 18
+    void* getFunction;                        // 10  // src: GUESS (confidence: high) (swapped with the other property's getFunction)
+    void* setFunction;                        // 18  // src: GUESS (confidence: high) (swapped with the other property's setFunction)
     unsigned char _pad_20[0x10];
-    uint32_t unk30;                           // 30  std::uint32_t
+    uint32_t userFlags;                       // 30  std::uint32_t  // src: GUESS (confidence: medium) (cleared with the property and swapped as its user flags word)
     unsigned char _pad_34[0x4];
 };
 
 static_assert(sizeof(UnlinkedPropertyData) == 0x38, "UnlinkedPropertyData layout");
-static_assert(offsetof(UnlinkedPropertyData, unk00) == 0x00, "UnlinkedPropertyData layout");
-static_assert(offsetof(UnlinkedPropertyData, unk10) == 0x10, "UnlinkedPropertyData layout");
-static_assert(offsetof(UnlinkedPropertyData, unk18) == 0x18, "UnlinkedPropertyData layout");
-static_assert(offsetof(UnlinkedPropertyData, unk30) == 0x30, "UnlinkedPropertyData layout");
+static_assert(offsetof(UnlinkedPropertyData, permissions) == 0x00, "UnlinkedPropertyData layout");
+static_assert(offsetof(UnlinkedPropertyData, getFunction) == 0x10, "UnlinkedPropertyData layout");
+static_assert(offsetof(UnlinkedPropertyData, setFunction) == 0x18, "UnlinkedPropertyData layout");
+static_assert(offsetof(UnlinkedPropertyData, userFlags) == 0x30, "UnlinkedPropertyData layout");

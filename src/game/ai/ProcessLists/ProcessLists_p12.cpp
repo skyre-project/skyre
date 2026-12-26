@@ -79,7 +79,7 @@ unsigned* ProcessLists::GetOwnerIfStealingIsCrime(unsigned* out /* src: GUESS (h
             continue;
         if ((a->actorState1.lifeState & 0x1e00000) == 0x600000)  // unconscious
             continue;
-        float weight = TESWeightForm_GetFormWeight((char*)crime->unk18);  // src: GUESS (medium) the stolen form
+        float weight = TESWeightForm_GetFormWeight((char*)crime->stolenForm);  // src: GUESS (medium) the stolen form
         if (weight > 0.0f)
             weight *= ((Struct_14077fe30_DAT_1420a0560*)Setting_fObjectWeightPickupDetectionMult)->unk08;
         unsigned handle1 = crime->criminalHandle;  // src: GUESS (medium)

@@ -14,7 +14,7 @@ struct BGSRefAliasInstanceData {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* quest;                             // 00  // src: FO4_PDB (confidence: medium) (BGSRefAliasInstanceData::pQuest)
-    void* unk08;                             // 08
+    void* alias;                             // 08  // src: GUESS (confidence: high) (receives TESQuest_GetAlias for the loaded alias id)
     void* unk10;                             // 10
 };
 static_assert(offsetof(BGSRefAliasInstanceData, unk10) == 0x10, "BGSRefAliasInstanceData layout");

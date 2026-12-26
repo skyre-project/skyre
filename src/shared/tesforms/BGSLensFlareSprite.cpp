@@ -92,7 +92,7 @@ BGSLensFlareSprite* BGSLensFlareSprite::Construct() {
 // sub_1402633c0 -- sub_140eb11e0(p+0x38, p+0x50); tail-call sub_14152e5b0((BSLensFlareSpriteRenderData*)p).
 void BGSLensFlareSprite::RefreshRenderData() {
     SKD_FN(1402633c0);
-    BSFixedString_assign_b11e0(&this->textureName, &this->unk50);
+    BSFixedString_assign_b11e0(&this->textureName, &this->texturePath);
     this->UpdateSpriteTexture();
 }
 

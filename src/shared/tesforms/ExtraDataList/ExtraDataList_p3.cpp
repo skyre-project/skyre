@@ -191,7 +191,7 @@ bool ExtraDataList::GetTransCellCount() {
     bool hasFlag = false;  // src: GUESS (high)
     ExtraPresenceBits* bitfield = self->presence;  // src: GUESS (medium) PresenceBitfield
     if (bitfield)
-        hasFlag = (bitfield->unk12 & 0x20) != 0;
+        hasFlag = (bitfield->presenceBits144To151 & 0x20) != 0;
     return hasFlag;  // src: GUESS (low)
 }
 

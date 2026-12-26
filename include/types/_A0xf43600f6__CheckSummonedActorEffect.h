@@ -28,13 +28,13 @@ struct _A0xf43600f6__CheckSummonedActorEffect : public MagicTarget__ForEachActiv
 
     // flat union member was: const _A0xf43600f6__CheckSummonedActorEffect_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
-    void* unk10;                              // 10
-    uint8_t unk18;                            // 18  std::uint8_t
+    void* matchingEffect;                     // 08  // src: GUESS (confidence: medium) (set to the visited effect that refers to the searched actor)
+    void* searchedActor;                      // 10  // src: GUESS (confidence: medium) (compared with the actor resolved from each visited effect)
+    uint8_t shouldDispel;                     // 18  std::uint8_t  // src: GUESS (confidence: high) (when set, the matching effect is dispelled)
     unsigned char _pad_19[0x7];
 };
 
 static_assert(sizeof(_A0xf43600f6__CheckSummonedActorEffect) == 0x20, "_A0xf43600f6__CheckSummonedActorEffect layout");
-static_assert(offsetof(_A0xf43600f6__CheckSummonedActorEffect, unk08) == 0x08, "_A0xf43600f6__CheckSummonedActorEffect layout");
-static_assert(offsetof(_A0xf43600f6__CheckSummonedActorEffect, unk10) == 0x10, "_A0xf43600f6__CheckSummonedActorEffect layout");
-static_assert(offsetof(_A0xf43600f6__CheckSummonedActorEffect, unk18) == 0x18, "_A0xf43600f6__CheckSummonedActorEffect layout");
+static_assert(offsetof(_A0xf43600f6__CheckSummonedActorEffect, matchingEffect) == 0x08, "_A0xf43600f6__CheckSummonedActorEffect layout");
+static_assert(offsetof(_A0xf43600f6__CheckSummonedActorEffect, searchedActor) == 0x10, "_A0xf43600f6__CheckSummonedActorEffect layout");
+static_assert(offsetof(_A0xf43600f6__CheckSummonedActorEffect, shouldDispel) == 0x18, "_A0xf43600f6__CheckSummonedActorEffect layout");

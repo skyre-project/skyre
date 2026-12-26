@@ -121,21 +121,21 @@ void BGSBtrDB__OutputModelInfoFunctor::sub_140511e10(void* ctxSlot__p) {
     BGSBtrDB__OutputModelInfoFunctor* table /* src: GUESS (medium) */ = this;
     Struct_140511e10_ctxSlot* ctxSlot /* src: GUESS (medium) */ = (Struct_140511e10_ctxSlot*)ctxSlot__p;
     // spin-acquire the table's lock word (low 31 bits hold the reader count)
-    long lockWord = table->unk1C;  // src: GUESS (medium)
+    long lockWord = table->lock;  // src: GUESS (medium)
     long expectedWord;  // src: GUESS (medium)
     do {
         expectedWord = lockWord & 0x7FFFFFFF;
-        lockWord = _InterlockedCompareExchange((volatile long*)&table->unk1C, expectedWord + 1, expectedWord);
+        lockWord = _InterlockedCompareExchange((volatile long*)&table->lock, expectedWord + 1, expectedWord);
     } while (lockWord != expectedWord);
 
     unsigned int entryIdx = 0;  // src: GUESS (medium)
-    if (table->unk08 > 0) {
+    if (table->entryCount > 0) {
         do {
-            Struct_140511e10_entryPtr* entryPtr = (Struct_140511e10_entryPtr*)((char**)table->unk00)[entryIdx];  // src: GUESS (medium)
+            Struct_140511e10_entryPtr* entryPtr = (Struct_140511e10_entryPtr*)((char**)table->entries)[entryIdx];  // src: GUESS (medium)
             if (entryPtr && (char*)entryPtr != g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry) {
                 unsigned int entryState = (entryPtr->unk0C & 0x70000000u) + 0xD0000000u;  // src: GUESS (low)
                 if ((entryState & 0xEFFFFFFFu) == 0) {
-                    EntryPtr entryGuard(((char**)table->unk00)[entryIdx]);  // src: GUESS (low)
+                    EntryPtr entryGuard(((char**)table->entries)[entryIdx]);  // src: GUESS (low)
                     Struct_140511e10_ctx* ctx = ctxSlot->unk00;  // src: GUESS (medium)
                     Struct_140511e10_owner* owner = ((Struct_140511e10_p*)entryGuard.p)->unk28;  // src: GUESS (low)
                     NodePtr nodeRef((char*)owner->unk18);  // src: GUESS (low)
@@ -151,9 +151,9 @@ void BGSBtrDB__OutputModelInfoFunctor::sub_140511e10(void* ctxSlot__p) {
                 }
             }
             ++entryIdx;
-        } while (entryIdx < table->unk08);
+        } while (entryIdx < table->entryCount);
     }
 
-    _InterlockedDecrement((volatile long*)&table->unk1C);
+    _InterlockedDecrement((volatile long*)&table->lock);
     _mm_mfence();
 }

@@ -96,13 +96,13 @@ int BSScript__UnlinkedTypes___A0xe61fef15__UnpackInstructionsFunctor::EnterScope
     SKD_FN(1414dbda0);
     BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor* self /* src: GUESS (medium) */ = (BSScript__UnlinkedTypes___A0xe61fef15__npackInstructionsFunctor*)this;
     (void)unused;
-    ScrapHeap* heap = (ScrapHeap*)*(char**)&self->unk20;  // src: GUESS (medium)
+    ScrapHeap* heap = (ScrapHeap*)*(char**)&self->scrapHeap;  // src: GUESS (medium)
     if (heap) {
         if (self->instructionBuilder) {
             // release the previous node before allocating a new one
             BSScript_UnlinkedTypes_InstructionBuilder_dtor(self->instructionBuilder);
-            ((ScrapHeap*)*(char**)&self->unk20)->Deallocate((u64)self->instructionBuilder);
-            heap = (ScrapHeap*)*(char**)&self->unk20;
+            ((ScrapHeap*)*(char**)&self->scrapHeap)->Deallocate((u64)self->instructionBuilder);
+            heap = (ScrapHeap*)*(char**)&self->scrapHeap;
         }
         Struct_1414dbda0_node* node = (Struct_1414dbda0_node*)heap->Allocate(0x40, 8);  // src: GUESS (medium)
         self->instructionBuilder = node;
@@ -122,7 +122,7 @@ int BSScript__UnlinkedTypes___A0xe61fef15__UnpackInstructionsFunctor::EnterScope
     ++self->instructionCount;
     self->currentOpcode = kind;
     self->argumentIndex = 0;
-    self->unk3C = extra;
+    self->argumentCount = extra;
     return 1;
 }
 
@@ -135,11 +135,11 @@ long long BSScript__UnlinkedTypes___A0xe61fef15__UnpackInstructionsFunctor::sub_
     int value;  // src: GUESS (medium)
     if (node) {
         unsigned kindOffset = self->currentOpcode - 0x14;  // src: GUESS (low)
-        if (kindOffset <= 2 && self->argumentIndex == self->unk3C - 1) {
+        if (kindOffset <= 2 && self->argumentIndex == self->argumentCount - 1) {
             unsigned key = 0;  // src: GUESS (medium)
             BSScript_Variable_GetInt(in, &key);
             unsigned formKey = key;  // src: GUESS (medium)
-            Struct_1414dbe90_map* map = (Struct_1414dbe90_map*)*(char**)&self->unk10;  // src: GUESS (medium)
+            Struct_1414dbe90_map* map = (Struct_1414dbe90_map*)*(char**)&self->jumpTargetMap;  // src: GUESS (medium)
             unsigned hash;  // src: GUESS (medium)
             BSCRC32_CRC_4Bytes(&hash, key);
             Opaque_1414dbe90_buckets* buckets = (Opaque_1414dbe90_buckets*)map->unk28;  // src: GUESS (medium)
@@ -154,7 +154,7 @@ long long BSScript__UnlinkedTypes___A0xe61fef15__UnpackInstructionsFunctor::sub_
                     entry = (Struct_1414dbe90_entry*)entry->unk08;
                 }
             }
-            value = self->unk18;
+            value = self->defaultJumpTarget;
         LABEL_11:
             int status;  // src: GUESS (low)
             char buf[28];  // src: GUESS (low)

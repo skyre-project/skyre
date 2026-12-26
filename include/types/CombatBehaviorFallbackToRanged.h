@@ -16,7 +16,7 @@ struct CombatBehaviorFallbackToRanged {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    float unk08;                             // 08
+    float lastUpdateTime;                    // 08  // src: GUESS (confidence: high) (AI timer value; Update waits for the interval to pass after it)
     float unk0C;                             // 0C
 };
 static_assert(offsetof(CombatBehaviorFallbackToRanged, unk0C) == 0xC, "CombatBehaviorFallbackToRanged layout");

@@ -14,6 +14,6 @@ struct BSScript__Internal__VDescTable {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* entries;                           // 00  // src: FO4_PDB (confidence: medium) (BSScript::Internal::VDescTable::pEntries)
     uint16_t paramCount;                     // 08  // src: FO4_PDB (confidence: medium) (BSScript::Internal::VDescTable::usParamCount)
-    uint16_t unk0A;                          // 0A
+    uint16_t totalEntryCount;                // 0A  // src: GUESS (confidence: high) (sum of both counts; that many entries are allocated)
 };
-static_assert(offsetof(BSScript__Internal__VDescTable, unk0A) == 0xA, "BSScript__Internal__VDescTable layout");
+static_assert(offsetof(BSScript__Internal__VDescTable, totalEntryCount) == 0xA, "BSScript__Internal__VDescTable layout");

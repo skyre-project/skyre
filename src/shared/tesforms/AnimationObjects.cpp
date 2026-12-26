@@ -613,21 +613,21 @@ void AnimationObjects::CheckEvent(unsigned int* wantId /* src: GUESS (medium) */
 void AnimationObjects::SaveGame(BGSSaveGameBuffer* sink /* src: GUESS (medium) */) {
     SKD_FN(1407d8c40);
     AnimationObjects* owner /* src: GUESS (low) */ = this;
-    unsigned count = owner->unk18;  // src: GUESS (medium)
+    unsigned count = owner->objectCount;  // src: GUESS (medium)
     sink->SaveDataEndian(&count, 4);
     for (unsigned i = 0; i < count; ++i) {  // src: GUESS (high)
         unsigned long long byteOffset = (unsigned long long)i * 0x28;  // src: GUESS (high)
-        int entryKey = *(int*)((char*)owner->unk08 + byteOffset);  // src: GUESS (medium)
+        int entryKey = *(int*)((char*)owner->objects + byteOffset);  // src: GUESS (medium)
         char* entryRef = 0;  // src: GUESS (medium)
         ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(&entryKey, &entryRef);
         {
             RefGuard g(entryRef);  // src: GUESS (medium)
             sink->WriteTag3((unsigned long long)entryRef);
         }
-        BGSSaveGameBuffer_SaveFormID_39a80(sink, *(unsigned*)(*(char**)((char*)owner->unk08 + byteOffset + 8) + 0x14), 0ull);
-        char flagByte = *(char*)((char*)owner->unk08 + byteOffset + 0x20);  // src: GUESS (medium)
+        BGSSaveGameBuffer_SaveFormID_39a80(sink, *(unsigned*)(*(char**)((char*)owner->objects + byteOffset + 8) + 0x14), 0ull);
+        char flagByte = *(char*)((char*)owner->objects + byteOffset + 0x20);  // src: GUESS (medium)
         char outFlag = flagByte;  // src: GUESS (medium)
-        char* entryExtra = *(char**)((char*)owner->unk08 + byteOffset + 0x10);  // src: GUESS (low)
+        char* entryExtra = *(char**)((char*)owner->objects + byteOffset + 0x10);  // src: GUESS (low)
         if (entryExtra) {
             char flag = flagByte;  // src: GUESS (low)
             if (!(entryExtra[0xf4] & 1))

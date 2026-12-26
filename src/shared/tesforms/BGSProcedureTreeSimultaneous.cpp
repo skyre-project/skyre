@@ -265,7 +265,7 @@ char BGSProcedureTreeSimultaneous::Process(long long** arContext /* name src: FO
         UpdateChildren(this, context, entries);
 
     const unsigned count = entries->size;
-    int remaining = (unk28 & kNeedsAll) ? (int)count : ((int)count > 0 ? 1 : 0);
+    int remaining = (completionFlags & kNeedsAll) ? (int)count : ((int)count > 0 ? 1 : 0);
     char goesOn = true;
     Entry* entry = entries->data;
     for (unsigned i = 0; i < count && goesOn && remaining > 0; ++i, ++entry) {

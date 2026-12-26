@@ -167,8 +167,8 @@ void BSXAudio2DataSrc::GetLoopRange(unsigned* outLoopStart /* src: GUESS (medium
         }
     }
     if (formatTag == 0x166) {
-        *outLoopStart = *(unsigned int*)&this->unk48;
-        *outLoopEnd = ((Struct_140cdc0f0_this*)this)->unk4C + *(unsigned int*)&this->unk48;
+        *outLoopStart = *(unsigned int*)&this->xmaLoopStart;
+        *outLoopEnd = ((Struct_140cdc0f0_this*)this)->unk4C + *(unsigned int*)&this->xmaLoopStart;
     }
 }
 
@@ -204,7 +204,7 @@ uint32_t BSXAudio2DataSrc::GetPlayBegin() {
     case 0x161:
         return 0;
     case 0x166:
-        return this->unk40;
+        return this->xmaPlayBegin;
     default:
         return 0;
     }

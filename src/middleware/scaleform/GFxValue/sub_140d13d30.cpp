@@ -334,7 +334,7 @@ extern "C" char sub_140d13d30(GASObject* a1, GASEnvironment* a2, GASString* a3, 
             if ((char)a4->T != 10) {
                 Tmp t;
                 void* r = GASValue_ToFunction((char*)a4, &t, (char*)a2);
-                GASFunctionRefBase_Assign((char*)&a1->unk20, r);
+                GASFunctionRefBase_Assign((char*)&a1->objectInterfaceVtable, r);
                 dropTmp(&t);
             }
             v31 = unk_1420cce68;

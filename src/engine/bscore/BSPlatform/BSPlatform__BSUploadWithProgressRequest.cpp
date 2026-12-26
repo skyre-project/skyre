@@ -34,7 +34,7 @@ BSPlatform__BSUploadWithProgressRequest* BSPlatform__BSUploadWithProgressRequest
 // sub_1412b3ac0: calls sub_1412ed610(this+8), sets this->byte[0x98]=1, returns the call result.
 void BSPlatform__BSUploadWithProgressRequest::sub_1412b3ac0() {
     SKD_FN(1412b3ac0);
-    bnet_AsyncOperationProxy_Cancel(&this->unk08[0]);
+    bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);
     this->unk98 = 1;
 }
 

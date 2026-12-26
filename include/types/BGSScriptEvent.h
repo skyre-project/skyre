@@ -16,8 +16,8 @@ struct BGSScriptEvent {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     int64_t keyword;                         // 00  // src: FO4_PDB (confidence: medium) (BGSScriptEvent::pKeyword)
     int64_t location;                        // 08  // src: FO4_PDB (confidence: medium) (BGSScriptEvent::pLocation)
-    int64_t unk10;                           // 10
-    int32_t unk18;                           // 18
-    int32_t unk1C;                           // 1C
+    int64_t refHandles;                      // 10  // src: GUESS (confidence: medium) (receives the handles of the two references, one in each half)
+    int32_t value1;                          // 18  // src: GUESS (confidence: medium) (the constructor stores its first integer value argument here)
+    int32_t value2;                          // 1C  // src: GUESS (confidence: medium) (the constructor stores its second integer value argument here)
 };
-static_assert(offsetof(BGSScriptEvent, unk1C) == 0x1C, "BGSScriptEvent layout");
+static_assert(offsetof(BGSScriptEvent, value2) == 0x1C, "BGSScriptEvent layout");

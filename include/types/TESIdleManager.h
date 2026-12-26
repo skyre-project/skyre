@@ -38,10 +38,10 @@ struct TESIdleManager {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x30];               // 08
-    void* unk38;                             // 38
-    uint32_t unk40;                          // 40
+    unsigned char animRootMap[0x30];         // 08  // src: GUESS (confidence: medium) (hash map searched by name in GetIdleAnimRoot)
+    void* loadedIdles;                       // 38  // src: GUESS (confidence: high) (array AddLoadedIdle stores each idle form into)
+    uint32_t loadedIdleCapacity;             // 40  // src: GUESS (confidence: high) (capacity passed when a slot is added to the loaded idle array)
     unsigned char _pad_44[0x4];
-    int32_t unk48;                           // 48
+    int32_t loadedIdleCount;                 // 48  // src: GUESS (confidence: high) (size of the array AddLoadedIdle appends to; bounds the loading loop)
 };
-static_assert(offsetof(TESIdleManager, unk48) == 0x48, "TESIdleManager layout");
+static_assert(offsetof(TESIdleManager, loadedIdleCount) == 0x48, "TESIdleManager layout");

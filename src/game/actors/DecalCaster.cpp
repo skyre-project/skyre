@@ -341,14 +341,14 @@ void DecalCaster::Init(float radius /* src: GUESS (high) */, int layer /* src: G
         ++bhkSimpleShapePhantom_iCount;
         ph->unk28 = 0;
     }
-    NiRefObject* old = (NiRefObject*)self->unk220;  // src: GUESS (high) -- previous phantom at this+0x220
+    NiRefObject* old = (NiRefObject*)self->phantom;  // src: GUESS (high) -- previous phantom at this+0x220
     if (((char*)old) != (char*)ph) {
         if (ph) _InterlockedIncrement((volatile long*)&ph->_refCount);
-        self->unk220 = ph;
+        self->phantom = ph;
         if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
             old->DeleteThis();
     }
-    Struct_14105e320_hk* hk = ((Struct_14105e320_unk220*)self->unk220)->unk10;  // src: GUESS (medium) -- Havok object of the phantom
+    Struct_14105e320_hk* hk = ((Struct_14105e320_unk220*)self->phantom)->unk10;  // src: GUESS (medium) -- Havok object of the phantom
     if (hk) hkStringPtr_ctor_a77f0(&hk->unkB0, (unsigned long long)"DecalCaster", 0);
     core1_tlsAllocTag = savedTag;
     bhkCollisionFilter_SetLayerCollisionMask(bhkCollisionFilter_pInstance, 0x2b, 0xFFFFD478BFE3F637ull);

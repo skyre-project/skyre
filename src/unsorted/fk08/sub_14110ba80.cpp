@@ -306,7 +306,7 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
         int32_t remaining = (int32_t)unk3A - 1;
         HavokNarrowPhaseJob* havokNarrowPhaseJob = (HavokNarrowPhaseJob*)*unk40;
         int32_t unk68 = 0x3c0;
-        int32_t elementBytes = 0x50 * havokNarrowPhaseJob->unk12;
+        int32_t elementBytes = 0x50 * havokNarrowPhaseJob->entrySizeBlocks;
         if (unk3A <= 1)
             unk68 = oldJob->unk68;
         uint64_t elementsEnd = (uint64_t)havokNarrowPhaseJob + (int64_t)unk68;
@@ -325,7 +325,7 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
         do {
             int64_t unk10 = (int8_t)havokNarrowPhaseJob->unk10;
             Struct_14110ba80_v26* unk150 = (Struct_14110ba80_v26*)threadContext->unk150;
-            uint64_t unk18 = (unsigned long long)havokNarrowPhaseJob->unk18;
+            uint64_t unk18 = (unsigned long long)havokNarrowPhaseJob->bodyA;
             uint64_t unk20 = (unsigned long long)havokNarrowPhaseJob->unk20;
             bool is_f = (oldJob->unk00 == 0xF);
             Struct_14110ba80_v91_ptr* v91_ptr = (Struct_14110ba80_v91_ptr*)((unk10 << 6) + f.f_m80 + 0x2750);
@@ -338,10 +338,10 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
                 hkAgentNnMachine_ProcessAgent_postMidphase(havokNarrowPhaseJob, &f.v83, &cache, &f.v107_0);
             } else {
                 ((void(__fastcall*)(void*, void*, void*, void*))hkAgentNnMachine_ProcessAgent)(
-                    havokNarrowPhaseJob, &f.v83, &f.v107_0, havokNarrowPhaseJob->unk08);
+                    havokNarrowPhaseJob, &f.v83, &f.v107_0, havokNarrowPhaseJob->contactHandler);
             }
             if (f.v107_0 != f.v108) {
-                void* obj = havokNarrowPhaseJob->unk08;
+                void* obj = havokNarrowPhaseJob->contactHandler;
                 (*(void(__fastcall**)(void*, uint64_t, uint64_t, void*, void*))(*(uint64_t*)obj + 0x30))(
                     obj, unk18, unk20, &f.v83, &f.v107_0);
             }
@@ -480,12 +480,12 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
                     hkAgentNnMachine_ProcessAgent_postMidphase(havokNarrowPhaseJob, &f.v83, &cache, &f.v107_0);
                 } else {
                     ((void(__fastcall*)(void*, void*, void*, void*))hkAgentNnMachine_ProcessAgent)(
-                        havokNarrowPhaseJob, &f.v83, &f.v107_0, havokNarrowPhaseJob->unk08);
+                        havokNarrowPhaseJob, &f.v83, &f.v107_0, havokNarrowPhaseJob->contactHandler);
                 }
                 if (f.v107_0 != f.v108) {
-                    void* obj = havokNarrowPhaseJob->unk08;
+                    void* obj = havokNarrowPhaseJob->contactHandler;
                     (*(void(__fastcall**)(void*, uint64_t, uint64_t, void*, void*))(*(uint64_t*)obj + 0x30))(
-                        obj, (uint64_t)havokNarrowPhaseJob->unk18, (uint64_t)havokNarrowPhaseJob->unk20, &f.v83, &f.v107_0);
+                        obj, (uint64_t)havokNarrowPhaseJob->bodyA, (uint64_t)havokNarrowPhaseJob->unk20, &f.v83, &f.v107_0);
                 }
                 if (*(float*)&f.v109_u != max_val) {
                     Struct_14110ba80_mgr* mgr = (Struct_14110ba80_mgr*)sectorHeader->unk150;

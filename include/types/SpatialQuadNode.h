@@ -26,7 +26,7 @@ struct SpatialQuadNode {
     SpatialQuadNode* children;                // 30  // src: GUESS (confidence: medium) +0x30 (old: unk30)
     uint64_t unk38;                           // 38  std::uint64_t
     uint32_t childCount;                      // 40  std::uint32_t  // src: GUESS (confidence: medium) +0x40 (old: unk40)
-    uint32_t unk44;                           // 44  std::uint32_t
+    uint32_t nodeIndex;                       // 44  std::uint32_t  // src: GUESS (confidence: high) (taken from the manager nodeCount, which is then incremented)
     uint16_t depth;                           // 48  std::uint16_t  // src: GUESS (confidence: medium) +0x48 (old: unk48)
     uint16_t flags;                           // 4A  std::uint16_t  // src: GUESS (confidence: medium) +0x4A (old: unk4A)
     unsigned char _pad_4C[0x4];
@@ -45,6 +45,6 @@ static_assert(offsetof(SpatialQuadNode, unk28) == 0x28, "SpatialQuadNode layout"
 static_assert(offsetof(SpatialQuadNode, children) == 0x30, "SpatialQuadNode layout");
 static_assert(offsetof(SpatialQuadNode, unk38) == 0x38, "SpatialQuadNode layout");
 static_assert(offsetof(SpatialQuadNode, childCount) == 0x40, "SpatialQuadNode layout");
-static_assert(offsetof(SpatialQuadNode, unk44) == 0x44, "SpatialQuadNode layout");
+static_assert(offsetof(SpatialQuadNode, nodeIndex) == 0x44, "SpatialQuadNode layout");
 static_assert(offsetof(SpatialQuadNode, depth) == 0x48, "SpatialQuadNode layout");
 static_assert(offsetof(SpatialQuadNode, flags) == 0x4A, "SpatialQuadNode layout");

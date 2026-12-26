@@ -17,8 +17,8 @@ struct BSResourceLoaderContext {
     uint32_t unk428;                          // 428  std::uint32_t
     unsigned char _pad_42C[0x4];
     void* buffer;                             // 430  // src: GUESS (confidence: medium) +0x430 (old: unk430)
-    uint8_t unk438[16384];                    // 438  std::uint8_t [0x4000]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unk4438[8192];                    // 4438  std::uint8_t [0x2000]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t nodePool[16384];                  // 438  std::uint8_t [0x4000]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (base of the 0x4000-byte pool; released nodes are range-checked against it)
+    uint8_t freeNodes[8192];                  // 4438  std::uint8_t [0x2000]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (released pool nodes are pushed into these slots and popped again on acquire)
     uint32_t pendingJobCount;                 // 6438  std::uint32_t  // src: GUESS (confidence: medium) +0x6438 (old: unk6438)
     unsigned char _pad_643C[0x4];
 };
@@ -27,6 +27,6 @@ static_assert(sizeof(BSResourceLoaderContext) == 0x6440, "BSResourceLoaderContex
 static_assert(offsetof(BSResourceLoaderContext, entryCount) == 0x120, "BSResourceLoaderContext layout");
 static_assert(offsetof(BSResourceLoaderContext, unk428) == 0x428, "BSResourceLoaderContext layout");
 static_assert(offsetof(BSResourceLoaderContext, buffer) == 0x430, "BSResourceLoaderContext layout");
-static_assert(offsetof(BSResourceLoaderContext, unk438) == 0x438, "BSResourceLoaderContext layout");
-static_assert(offsetof(BSResourceLoaderContext, unk4438) == 0x4438, "BSResourceLoaderContext layout");
+static_assert(offsetof(BSResourceLoaderContext, nodePool) == 0x438, "BSResourceLoaderContext layout");
+static_assert(offsetof(BSResourceLoaderContext, freeNodes) == 0x4438, "BSResourceLoaderContext layout");
 static_assert(offsetof(BSResourceLoaderContext, pendingJobCount) == 0x6438, "BSResourceLoaderContext layout");

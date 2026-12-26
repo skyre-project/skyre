@@ -12,7 +12,7 @@ struct BGSReconstructFormsInAllFilesMap {
     SKD_METHOD int InitReconstructedForm();             // sub_140612f20
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
+    void* form;                              // 00  // src: GUESS (confidence: medium) (the form being initialized, asked whether it is a reference)
     unsigned char _pad_8[0x2];
     char unk0A;                              // 0A
     unsigned char _pad_B[0x9];

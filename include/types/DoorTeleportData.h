@@ -25,10 +25,10 @@ struct DoorTeleportData {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint32_t unk00;                          // 00
-    float unk04;                             // 04
+    float positionX;                         // 04  // src: GUESS (confidence: high) (first component of the vector GetTeleportPosition returns)
     float unk08;                             // 08
     float unk0C;                             // 0C
-    float unk10;                             // 10
+    float rotationX;                         // 10  // src: GUESS (confidence: high) (first component of the vector GetTeleportRotation returns)
     float unk14;                             // 14
     float unk18;                             // 18
     uint8_t unk1C;                           // 1C

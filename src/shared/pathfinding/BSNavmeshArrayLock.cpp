@@ -68,8 +68,8 @@ int* BSNavmeshArrayLock::Construct_1411ead60(void* src__p) {
         do {
             Struct_1411ead60_obj* obj = (Struct_1411ead60_obj*)*(char**)(off + src->unk08);  // src.data[i]  // src: GUESS (medium)
             if (obj != 0) {
-                char* slots = (char*)&self->unk08;  // inline storage  // src: GUESS (medium)
-                if (-1 < *(int*)self) slots = self->unk08;  // heap storage when capacity sign bit clear
+                char* slots = (char*)&self->navmeshes;  // inline storage  // src: GUESS (medium)
+                if (-1 < *(int*)self) slots = self->navmeshes;  // heap storage when capacity sign bit clear
                 long long* np = (long long*)obj->unk28;  // refcounted pointer of source object  // src: GUESS (medium)
                 if (np != 0) IncRef(np);
                 long long* old = *(long long**)(off + slots);  // existing slot value  // src: GUESS (medium)

@@ -19,7 +19,7 @@ extern "C" char DAT_141b58fa0[];  // "UIMenuFocus"
 extern "C" unsigned long long sub_1415f1da0(UIButtonControl* self /* src: GUESS (medium) */) {
     unsigned long long callbackCount;  // src: GUESS (medium)
     if (self->isEnabled && self->isPressed) {
-        int menuState = self->unk90;  // src: GUESS (medium)
+        int menuState = self->soundType;  // src: GUESS (medium)
         if (menuState) {
             const char* soundName;  // src: GUESS (medium)
             if (menuState - 1 != 0) {

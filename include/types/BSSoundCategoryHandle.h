@@ -12,6 +12,6 @@ struct BSSoundCategoryHandle {
     SKD_METHOD void SetFrequency(float frequency);      // sub_140cd4b00
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
+    void* category;                          // 00  // src: GUESS (confidence: high) (the sound category that is paused, unpaused and faded)
 };
-static_assert(offsetof(BSSoundCategoryHandle, unk00) == 0x0, "BSSoundCategoryHandle layout");
+static_assert(offsetof(BSSoundCategoryHandle, category) == 0x0, "BSSoundCategoryHandle layout");

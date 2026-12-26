@@ -13,6 +13,6 @@ struct BGSHelloEvent {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* location;                          // 00  // src: FO4_PDB (confidence: medium) (BGSHelloEvent::pLocation)
-    int64_t unk08;                           // 08
+    int64_t actorHandles;                    // 08  // src: GUESS (confidence: medium) (the constructor stores two reference handles here, the greeting actor's first)
 };
-static_assert(offsetof(BGSHelloEvent, unk08) == 0x8, "BGSHelloEvent layout");
+static_assert(offsetof(BGSHelloEvent, actorHandles) == 0x8, "BGSHelloEvent layout");

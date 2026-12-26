@@ -75,12 +75,12 @@ extern "C" void sub_140e3d7a0(StyledTextBuffer* buf /* src: GUESS (medium) */, B
     }
     if (n) {
         Opaque_140e3d7a0_dst* dst = (Opaque_140e3d7a0_dst*)GFxTextParagraph_TextBuffer_CreatePosition(buf, ctx, insertPos, n);
-        GRangeDataArray_GPtr_GArrayLH_GRangeData_2_GArrayDefaultPolicy_ExpandRange((IntervalRangeArray*)&buf->unk20, insertPos, n);
-        ++buf->unk44;
+        GRangeDataArray_GPtr_GArrayLH_GRangeData_2_GArrayDefaultPolicy_ExpandRange((IntervalRangeArray*)&buf->formatRanges, insertPos, n);
+        ++buf->modificationCount;
         if (dst) {
             memcpy(dst, s, 2 * n);
             GFxTextParagraph_SetTermNullFormat(buf);
-            ++buf->unk44;
+            ++buf->modificationCount;
         }
     }
     Iter it;
@@ -142,7 +142,7 @@ extern "C" void sub_140e3d7a0(StyledTextBuffer* buf /* src: GUESS (medium) */, B
                 if (r)
                     ++*r;
                 arg.ref = r;
-                sub_140e45670(&buf->unk20, &arg);
+                sub_140e45670(&buf->formatRanges, &arg);
                 if (arg.ref)
                     ReleaseRef(arg.ref);
                 if (r)
@@ -172,7 +172,7 @@ extern "C" void sub_140e3d7a0(StyledTextBuffer* buf /* src: GUESS (medium) */, B
         }
     }
     GFxTextParagraph_SetTermNullFormat(buf);
-    ++buf->unk44;
+    ++buf->modificationCount;
     if (it.ref)
         ReleaseRef(it.ref);
 }

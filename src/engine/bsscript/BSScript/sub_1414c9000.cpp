@@ -116,7 +116,7 @@ extern "C" void sub_1414c9000(ScriptObjectTreeNode* self /* src: GUESS (medium) 
         Struct_1414c9000_cur* cur = (Struct_1414c9000_cur*)node;  // src: GUESS (medium)
         unsigned i = 0;  // src: GUESS (medium)
         if (!sub_1414ca640(((Struct_1414c9000_self*)self)->unk18, nodeSlot)) {
-            Struct_1414c9000_head* head = (Struct_1414c9000_head*)self->unk10;  // src: GUESS (medium)
+            Struct_1414c9000_head* head = (Struct_1414c9000_head*)self->typeNames;  // src: GUESS (medium)
             // pair1415 is ONE 0x10 pair: the functor {vtbl, arr} here, then {BSFixedString, value @+8} which
             // sub_1414991b0 fills through r9
             BSTArrayAllocatorFunctorImage pair1415 = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, (char*)head};  // src: GUESS (low)
@@ -126,22 +126,22 @@ extern "C" void sub_1414c9000(ScriptObjectTreeNode* self /* src: GUESS (medium) 
             functor = BSTArrayBase_IAllocatorFunctor_vftable;
             if (idx != 0xFFFFFFFFu)
                 BSFixedString_ctor_b1040((void**)(head->unk08 + 8 * (size_t)idx), nodeSlot);
-            if (!self->unk28) {
-                Struct_1414c9000_newNode* slot = (Struct_1414c9000_newNode*)self->unk30;  // src: GUESS (medium)
+            if (!self->root) {
+                Struct_1414c9000_newNode* slot = (Struct_1414c9000_newNode*)self->freeNodes;  // src: GUESS (medium)
                 if (slot) {
-                    self->unk30 = slot->unk30;
+                    self->freeNodes = slot->unk30;
                 } else {
                     slot = (Struct_1414c9000_newNode*)AllocateFromScrapHeap((char*)((Struct_1414c9000_self*)self)->unk18, (char*)0x80);
-                    self->unk24 += 6;
+                    self->nodeCapacity += 6;
                 }
                 slot->unk68 = 0;
-                self->unk28 = slot;
+                self->root = slot;
                 slot->unk30 = 0;
             }
             Opaque_1414c9000_pending* pending = (Opaque_1414c9000_pending*)InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)
             BSFixedString_ctor_b1040(&functor, (void* const*)pending);
             pairValue = 0;
-            Struct_1414c9000_tail* tail = (Struct_1414c9000_tail*)self->unk28;  // src: GUESS (medium)
+            Struct_1414c9000_tail* tail = (Struct_1414c9000_tail*)self->root;  // src: GUESS (medium)
             int found = 0;  // src: GUESS (medium)
             char flag = 0;  // src: GUESS (medium)
             // splitlocal_fix: retail stack record rsp+0x58..0x64 {flagPtr +0x0, addend +0x8} as ONE object (were separate locals)
@@ -156,20 +156,20 @@ extern "C" void sub_1414c9000(ScriptObjectTreeNode* self /* src: GUESS (medium) 
             addend = 1;
             BTreeInsertRecursive(((Struct_1414c9000_self*)self)->unk18, tail, &found, &pair1415, nodeSlot, nodeSlot, &flagPtr, 0);  // src: GUESS (low)
             if (found) {
-                Struct_1414c9000_newNode* newNode = (Struct_1414c9000_newNode*)self->unk30;  // src: GUESS (medium)
+                Struct_1414c9000_newNode* newNode = (Struct_1414c9000_newNode*)self->freeNodes;  // src: GUESS (medium)
                 if (newNode) {
-                    self->unk30 = newNode->unk30;
+                    self->freeNodes = newNode->unk30;
                 } else {
                     newNode = (Struct_1414c9000_newNode*)AllocateFromScrapHeap((char*)((Struct_1414c9000_self*)self)->unk18, (char*)0x80);
-                    self->unk24 += 6;
+                    self->nodeCapacity += 6;
                 }
                 newNode->unk68 = 1;
                 newNode->unk30 = tail;
                 BSFixedString_ctor_b1040((void**)newNode, (void* const*)&functor);
                 newNode->unk38 = pairValue;
-                self->unk28 = newNode;
+                self->root = newNode;
             }
-            self->unk20 += addend;
+            self->entryCount += addend;
             BSFixedString_Release(&functor);
             node = (Struct_1414c9000_node*)entry->unk00;
             cur = (Struct_1414c9000_cur*)node;

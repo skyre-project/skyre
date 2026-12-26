@@ -236,9 +236,9 @@ extern "C" GASFunctionRef* sub_140db5370(GASFunctionRef* a1, Struct_140db5370_a2
 
     GASCFunctionObject* v22 = (GASCFunctionObject*)((long long*)a2)[0xAA];
     unsigned char mode2 = 0;
-    Struct_140d17a90* vt2 = (Struct_140d17a90*)v22->unk20;
+    Struct_140d17a90* vt2 = (Struct_140d17a90*)v22->objectInterfaceVtable;
     unsigned char* var = GASValue_ctor_0baa0((unsigned char*)&v29, a1);
-    (((IfaceFn)vt2->unk50))(&v22->unk20, &v27, (long long*)a2 + 6, var, &mode2);
+    (((IfaceFn)vt2->unk50))(&v22->objectInterfaceVtable, &v27, (long long*)a2 + 6, var, &mode2);
     GASValue_dtor((char*)&v29);
     release((long long)v15);
     return a1;

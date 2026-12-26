@@ -22,7 +22,7 @@ struct BSPlatformRecord {
     unsigned char _pad_58[0x8];
     uint32_t flags;                           // 60  std::uint32_t  // src: GUESS (confidence: medium) +0x60 (old: unk60)
     unsigned char _pad_64[0xC];
-    int64_t unk70;                            // 70  std::int64_t
+    int64_t selectionKey;                     // 70  std::int64_t  // src: GUESS (confidence: medium) (among records of one name, the one with the largest value here is chosen)
     uint8_t unk78;                            // 78  std::uint8_t
     unsigned char _pad_79[0x7];
 };
@@ -33,5 +33,5 @@ static_assert(offsetof(BSPlatformRecord, name) == 0x30, "BSPlatformRecord layout
 static_assert(offsetof(BSPlatformRecord, unk40) == 0x40, "BSPlatformRecord layout");
 static_assert(offsetof(BSPlatformRecord, value) == 0x50, "BSPlatformRecord layout");
 static_assert(offsetof(BSPlatformRecord, flags) == 0x60, "BSPlatformRecord layout");
-static_assert(offsetof(BSPlatformRecord, unk70) == 0x70, "BSPlatformRecord layout");
+static_assert(offsetof(BSPlatformRecord, selectionKey) == 0x70, "BSPlatformRecord layout");
 static_assert(offsetof(BSPlatformRecord, unk78) == 0x78, "BSPlatformRecord layout");

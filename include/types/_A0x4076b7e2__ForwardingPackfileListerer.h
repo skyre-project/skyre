@@ -30,12 +30,12 @@ struct _A0x4076b7e2__ForwardingPackfileListerer : public hkTagfileWriter__AddDat
 
     // flat union member was: const _A0x4076b7e2__ForwardingPackfileListerer_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk10;                              // 10
-    void* unk18;                              // 18
+    void* forwardingCallback;                 // 10  // src: GUESS (confidence: medium) (may replace each data object before it is passed on)
+    void* dataWorld;                          // 18  // src: GUESS (confidence: high) (data world that wraps the replacement object)
 };
 
 static_assert(sizeof(_A0x4076b7e2__ForwardingPackfileListerer) == 0x20, "_A0x4076b7e2__ForwardingPackfileListerer layout");
 static_assert(offsetof(_A0x4076b7e2__ForwardingPackfileListerer, memSizeAndFlags) == 0x08, "_A0x4076b7e2__ForwardingPackfileListerer layout");
 static_assert(offsetof(_A0x4076b7e2__ForwardingPackfileListerer, referenceCount) == 0x0A, "_A0x4076b7e2__ForwardingPackfileListerer layout");
-static_assert(offsetof(_A0x4076b7e2__ForwardingPackfileListerer, unk10) == 0x10, "_A0x4076b7e2__ForwardingPackfileListerer layout");
-static_assert(offsetof(_A0x4076b7e2__ForwardingPackfileListerer, unk18) == 0x18, "_A0x4076b7e2__ForwardingPackfileListerer layout");
+static_assert(offsetof(_A0x4076b7e2__ForwardingPackfileListerer, forwardingCallback) == 0x10, "_A0x4076b7e2__ForwardingPackfileListerer layout");
+static_assert(offsetof(_A0x4076b7e2__ForwardingPackfileListerer, dataWorld) == 0x18, "_A0x4076b7e2__ForwardingPackfileListerer layout");

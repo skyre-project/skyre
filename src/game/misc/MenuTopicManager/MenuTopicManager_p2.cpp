@@ -388,7 +388,7 @@ L97:
         DialogueSpeakerRecord* v36 = this->lastSelectedDialogue;
         if (v36) {
             if (!v9) {
-                TESTopic* v38 = (TESTopic*)v36->unk38;
+                TESTopic* v38 = (TESTopic*)v36->topic;
                 speakerRef->SetSayToTopic(v38);
                 DialogueItem* r = v38->CreateDialogueItem((Actor*)speakerRef, (Actor*)g_pPlayer, 0, 0, 0);
                 speakerRef->SetSayToTopicInfo(r);

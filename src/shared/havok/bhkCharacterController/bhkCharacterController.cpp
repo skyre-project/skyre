@@ -1576,7 +1576,7 @@ void bhkCharacterController::Init(const char* desc__p /* src: GUESS (high) */) {
     *(unsigned int*)&this->acrobatics = desc->acrobatics;
     *(unsigned int*)&this->gravity = desc->gravity;
     this->priority = ((Struct_141067390_a1*)desc)->unk5C;
-    this->unk321 = ((Struct_141067390_a1*)desc)->unkA3;
+    this->hasBumper = ((Struct_141067390_a1*)desc)->unkA3;
 
     bhkCharacterController_SetShapes((char*)this, (const char*)desc);
 
@@ -1814,7 +1814,7 @@ bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
             __m128 seg[2];
             seg[0] = v72;
             seg[1] = v72;
-            float v38 = this->unk310;
+            float v38 = this->supportRunDistance;
             seg[1].m128_f32[0] = v72.m128_f32[0] - (v27.m128_f32[0] * v38);
             seg[1].m128_f32[1] = v72.m128_f32[1] - (_mm_cvtss_f32(_mm_shuffle_ps(v27, v27, 0x55)) * v38);
 
@@ -1839,7 +1839,7 @@ bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
     rayOut.shapeKeys[0] = 0xFFFFFFFF;
 
     __m128 v73 = v18;
-    float v40 = v14 + this->unk310;
+    float v40 = v14 + this->supportRunDistance;
     float dirX = v27.m128_f32[0];
     v89 = dirX;
     v73.m128_f32[0] = v18.m128_f32[0] - (dirX * v40);

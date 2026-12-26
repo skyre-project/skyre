@@ -69,7 +69,7 @@ struct bhkCharProxyControllerCinfo : public bhkCharacterControllerCinfo {
 
 static_assert(sizeof(bhkCharProxyControllerCinfo) == 0x138, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, unk10) == 0x10, "bhkCharProxyControllerCinfo layout");
-static_assert(offsetof(bhkCharProxyControllerCinfo, unk18) == 0x18, "bhkCharProxyControllerCinfo layout");
+static_assert(offsetof(bhkCharProxyControllerCinfo, collisionFilterInfo) == 0x18, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, unk20) == 0x20, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, acrobatics) == 0x28, "bhkCharProxyControllerCinfo layout");
 static_assert(offsetof(bhkCharProxyControllerCinfo, gravity) == 0x2C, "bhkCharProxyControllerCinfo layout");

@@ -453,7 +453,7 @@ extern "C" char sub_14124c220(Struct_14124b080* self_ /* src: GUESS (medium) */,
                                 }
                                 next->unk10 = 0;
                             }
-                            ++table->unk10;
+                            ++table->freeCount;
                         }
                     }
                 }

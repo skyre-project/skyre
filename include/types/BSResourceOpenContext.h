@@ -16,7 +16,7 @@ struct BSResourceOpenContext {
     unsigned char _pad_8[0x1];
     uint8_t unk09;                            // 09  std::uint8_t
     unsigned char _pad_A[0x1];
-    uint8_t unk0B;                            // 0B  std::uint8_t
+    uint8_t usesModelProcessor;               // 0B  std::uint8_t  // src: GUESS (confidence: medium) (BSModelDB Create calls the model processor's PostCreate only when this is set)
     unsigned char _pad_C[0x4];
     void* blockData;                          // 10  // src: GUESS (confidence: medium) +0x10 (old: unk10)
 };
@@ -24,5 +24,5 @@ struct BSResourceOpenContext {
 static_assert(sizeof(BSResourceOpenContext) == 0x18, "BSResourceOpenContext layout");
 static_assert(offsetof(BSResourceOpenContext, unk04) == 0x04, "BSResourceOpenContext layout");
 static_assert(offsetof(BSResourceOpenContext, unk09) == 0x09, "BSResourceOpenContext layout");
-static_assert(offsetof(BSResourceOpenContext, unk0B) == 0x0B, "BSResourceOpenContext layout");
+static_assert(offsetof(BSResourceOpenContext, usesModelProcessor) == 0x0B, "BSResourceOpenContext layout");
 static_assert(offsetof(BSResourceOpenContext, blockData) == 0x10, "BSResourceOpenContext layout");

@@ -41,13 +41,13 @@ struct CombatManager {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    char* unk08;                             // 08
+    char* combatGroups;                      // 08  // src: GUESS (confidence: high) (array whose entries are destroyed as CombatGroup objects)
     uint32_t unk10;                          // 10
-    uint16_t unk14;                          // 14
+    uint16_t combatGroupCount;               // 14  // src: GUESS (confidence: medium) (lowered per removed group; the array is freed when it reaches zero)
     unsigned char _pad_16[0x2];
     unsigned char localActorLock[0x8];       // 18  // src: FO4_PDB (confidence: medium) (CombatManager::LocalActorLock)
     char* localActorTargetingMap;            // 20  // src: FO4_PDB (confidence: medium) (CombatManager::pLocalActorTargetingMap)
-    char* unk28;                             // 28
+    char* threatMap;                         // 28  // src: GUESS (confidence: high) (loaded with CombatThreatMap_LoadGame)
     unsigned char _pad_30[0x18];
     float combatMusicStartedTimeStamp;       // 48  // src: FO4_PDB (confidence: medium) (CombatManager::fCombatMusicStartedTimeStamp)
     float combatMusicStopTimer;              // 4C  // src: FO4_PDB (confidence: medium) (CombatManager::CombatMusicStopTimer)

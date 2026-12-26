@@ -113,18 +113,18 @@ void MuzzleFlash::Update(float dt /* src: GUESS (high) */, TESObjectREFR* obj /*
         char state = self->flags;  // src: GUESS (medium)
         if (!state)
             goto LABEL_27;
-        if (!self->unk01) {
+        if (!self->hasAddedParticles) {
             NiNode* ownerObj = (NiNode*)((NiObject*)self->attachNode)->AsNode();  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
             TESObjectREFR_AddMasterParticleAddonNodes(ownerObj);
             state = self->flags;
-            self->unk01 = 1;
+            self->hasAddedParticles = 1;
         }
         if (!state) {
         LABEL_27:
-            if (self->unk01) {
+            if (self->hasAddedParticles) {
                 TESObjectREFR* ownerObj2 = (TESObjectREFR*)(((NiObject*)self->attachNode)->AsNode());  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                 TESObjectREFR_RemoveMasterParticleAddonNodes((NiNode*)ownerObj2);
-                self->unk01 = 0;
+                self->hasAddedParticles = 0;
             }
         }
         if (self->unk02 && self->pointLight) {
@@ -172,7 +172,7 @@ void MuzzleFlash::Position3D(TESObjectREFR* obj) {
     if (obj == 0) return;
     if (obj->parentCell == nullptr) return;
     if (obj->Get3D2() == 0) return;
-    if (self->unk18 == 0) return;
+    if (self->projectileNode == 0) return;
     XF res;  // src: GUESS (medium) computed local transform to store on self's node
     Struct_1407f5dd0_newParent* newParent;  // src: GUESS (medium) new parent AV object
     if (((char*)obj) == g_pPlayer && ((PlayerCharacter*)g_pPlayer)->Is3rdPersonVisible() == 0) {  // class: GUESS (confidence: medium) (read, not recorded)
@@ -200,14 +200,14 @@ void MuzzleFlash::Position3D(TESObjectREFR* obj) {
             inv.t[0] = -((inv.m[1] * ty + inv.m[0] * tx + inv.m[2] * tz) * inv.s);
             cp = inv;
         }
-        res = *(XF*)NiTransform_times(&cp, &inv, ((Struct_1407f5dd0_unk18*)self->unk18)->unk7C);
+        res = *(XF*)NiTransform_times(&cp, &inv, ((Struct_1407f5dd0_unk18*)self->projectileNode)->unk7C);
     } else {
-        res = *(XF*)((Struct_1407f5dd0_unk18*)self->unk18)->unk7C;
+        res = *(XF*)((Struct_1407f5dd0_unk18*)self->projectileNode)->unk7C;
         NiNode* objNode = TESObjectCELL_Get3D(obj->parentCell);  // src: GUESS (medium) node of obj's 3D
         if (objNode == 0 || objNode->children.size < 5) goto store;
         newParent = (Struct_1407f5dd0_newParent*)((void**)objNode->children.data)[4];
     }
-    if (newParent != 0 && (char*)newParent != ((char*)self->attachNode->unk30)) {
+    if (newParent != 0 && (char*)newParent != ((char*)self->attachNode->parent)) {
         if (TaskQueueInterface_ShouldUseTaskQueue() == 0) {
             ((void (*)(void*, void*, char))(*(const NiNode_vtbl**)newParent)->AttachChild)(newParent, self->attachNode, 1);  // class: GUESS (confidence: medium) (read, not recorded)
         } else {
@@ -216,10 +216,10 @@ void MuzzleFlash::Position3D(TESObjectREFR* obj) {
     }
 store: {
     LightAttachParentNode* target = self->attachNode;  // src: GUESS (medium) node receiving the transform
-    target->unk6C = res.t[0];
-    target->unk70 = res.t[1];
-    target->unk74 = res.t[2];
-    float* localRot = (float*)&target->unk48;  // src: GUESS (medium) local rotation block
+    target->localTranslateX = res.t[0];
+    target->localTranslateY = res.t[1];
+    target->localTranslateZ = res.t[2];
+    float* localRot = (float*)&target->localRotation;  // src: GUESS (medium) local rotation block
     localRot[0] = res.m[0];
     localRot[1] = res.m[1];
     localRot[2] = res.m[2];
@@ -229,7 +229,7 @@ store: {
     localRot[6] = res.m[6];
     localRot[7] = res.m[7];
     localRot[8] = res.m[8];
-    self->attachNode->unk78 = fabsf(res.s);
+    self->attachNode->localScale = fabsf(res.s);
 }
     if (TaskQueueInterface_ShouldUseTaskQueue() == 0) {
         s64 zeroArg = 0;  // src: GUESS (low) zeroed out-param for the update call

@@ -99,17 +99,17 @@ void* NiControllerSequence__IDTag::SaveBinary(NiStream* kStream /* name src: FO4
 void NiControllerSequence__IDTag::HandleDeprecatedExtraData(NiStringPalette* stringTable /* src: GUESS (medium) */) {
     SKD_FN(140f57100);
     NiControllerSequence__IDTag* record /* src: GUESS (medium) */ = this;
-    unsigned int slot0 = record->unk00;  // src: GUESS (medium)
-    unsigned int slot1 = record->unk08;  // src: GUESS (medium)
-    unsigned int slot2 = record->unk10;  // src: GUESS (medium)
-    unsigned int slot3 = record->unk18;  // src: GUESS (medium)
-    unsigned int slot4 = record->unk20;  // src: GUESS (medium)
+    unsigned int slot0 = record->objectName;  // src: GUESS (medium)
+    unsigned int slot1 = record->propertyType;  // src: GUESS (medium)
+    unsigned int slot2 = record->controllerType;  // src: GUESS (medium)
+    unsigned int slot3 = record->controllerID;  // src: GUESS (medium)
+    unsigned int slot4 = record->interpolatorID;  // src: GUESS (medium)
     __int64 zeroTemp = 0;  // src: GUESS (medium)
     __m128d zero = _mm_load_sd((double*)&zeroTemp);  // src: GUESS (medium)
     __m128d zeroPair = _mm_unpacklo_pd(zero, zero);  // src: GUESS (medium)
     *(__m128d*)record = zeroPair;
     *((__m128d*)record + 1) = zeroPair;
-    _mm_storel_pd((double*)&record->unk20, zeroPair);
+    _mm_storel_pd((double*)&record->interpolatorID, zeroPair);
     char* strTemp;  // src: GUESS (medium)
     // Each slot holds a string-table offset; 0xFFFFFFFF means empty.
     if (slot0 != 0xFFFFFFFFu) {
@@ -119,22 +119,22 @@ void NiControllerSequence__IDTag::HandleDeprecatedExtraData(NiStringPalette* str
     }
     if (slot1 != 0xFFFFFFFFu) {
         char** resolved = (char**)BSFixedString_ctor_b0f90(&strTemp, (const char*)stringTable->pcBuffer + slot1);  // src: GUESS (medium)
-        BSFixedString_MoveAssign(&record->unk08, resolved);
+        BSFixedString_MoveAssign(&record->propertyType, resolved);
         ((void (*)(void* str))BSFixedString_Release)(&strTemp);
     }
     if (slot2 != 0xFFFFFFFFu) {
         char** resolved = (char**)BSFixedString_ctor_b0f90(&strTemp, (const char*)stringTable->pcBuffer + slot2);  // src: GUESS (medium)
-        BSFixedString_MoveAssign(&record->unk10, resolved);
+        BSFixedString_MoveAssign(&record->controllerType, resolved);
         ((void (*)(void* str))BSFixedString_Release)(&strTemp);
     }
     if (slot3 != 0xFFFFFFFFu) {
         char** resolved = (char**)BSFixedString_ctor_b0f90(&strTemp, (const char*)stringTable->pcBuffer + slot3);  // src: GUESS (medium)
-        BSFixedString_MoveAssign(&record->unk18, resolved);
+        BSFixedString_MoveAssign(&record->controllerID, resolved);
         ((void (*)(void* str))BSFixedString_Release)(&strTemp);
     }
     if (slot4 != 0xFFFFFFFFu) {
         char** resolved = (char**)BSFixedString_ctor_b0f90(&strTemp, (const char*)stringTable->pcBuffer + slot4);  // src: GUESS (medium)
-        BSFixedString_MoveAssign(&record->unk20, resolved);
+        BSFixedString_MoveAssign(&record->interpolatorID, resolved);
         ((void (*)(void* str))BSFixedString_Release)(&strTemp);
     }
     ((void (*)(void* str))BSFixedString_Release)(&zeroTemp);

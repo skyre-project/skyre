@@ -28,12 +28,12 @@ struct _A0xfa78e63f__SynchronizedClipNameVisitor : public BSAnimGraphVisit__BShk
 
     // flat union member was: const _A0xfa78e63f__SynchronizedClipNameVisitor_vtbl* vtbl; // classhdr: vtable access
 
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t traversalFlags;                  // 10  std::uint32_t  // src: GUESS (confidence: medium) (bit 0 selects walking the active node array directly)
     unsigned char _pad_14[0x4];
-    void* unk18;                              // 18
+    void* clipNames;                          // 18  // src: GUESS (confidence: high) (set that receives the name of each matching clip)
 };
 
 static_assert(sizeof(_A0xfa78e63f__SynchronizedClipNameVisitor) == 0x20, "_A0xfa78e63f__SynchronizedClipNameVisitor layout");
 static_assert(offsetof(_A0xfa78e63f__SynchronizedClipNameVisitor, character) == 0x08, "_A0xfa78e63f__SynchronizedClipNameVisitor layout");
-static_assert(offsetof(_A0xfa78e63f__SynchronizedClipNameVisitor, unk10) == 0x10, "_A0xfa78e63f__SynchronizedClipNameVisitor layout");
-static_assert(offsetof(_A0xfa78e63f__SynchronizedClipNameVisitor, unk18) == 0x18, "_A0xfa78e63f__SynchronizedClipNameVisitor layout");
+static_assert(offsetof(_A0xfa78e63f__SynchronizedClipNameVisitor, traversalFlags) == 0x10, "_A0xfa78e63f__SynchronizedClipNameVisitor layout");
+static_assert(offsetof(_A0xfa78e63f__SynchronizedClipNameVisitor, clipNames) == 0x18, "_A0xfa78e63f__SynchronizedClipNameVisitor layout");

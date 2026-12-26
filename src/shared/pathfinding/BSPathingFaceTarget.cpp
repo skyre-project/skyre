@@ -12,11 +12,11 @@ namespace {
 long long BSPathingFaceTarget::Write(PathingStreamSaveGame* obj /* src: GUESS (medium) */) {
     SKD_FN(1412441c0);
     BSPathingFaceTarget* values /* src: GUESS (low) */ = this;
-    ((void (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_4)(obj, values->unk00);
-    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_1)(obj, values->unk10);
-    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_1)(obj, values->unk04);
-    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_1)(obj, values->unk08);
-    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_1)(obj, values->unk0C);
+    ((void (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_4)(obj, values->targetType);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_1)(obj, values->targetAngle);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_1)(obj, values->targetPositionX);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_1)(obj, values->targetPositionY);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_1)(obj, values->targetPositionZ);
     return ((long long (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_1)(obj, values->unk14);
 }
 

@@ -1201,11 +1201,11 @@ unsigned int ShaderReferenceEffect::Update_1405de900(float dt /* src: GUESS (med
                     TESEffectShader_AnimateEffectShader(this->effectData, (char*)this->effectShaderData, dt, this->alphaTimer, t12c, arg6);
 
                     EffectShaderRuntimeData* p110 = (EffectShaderRuntimeData*)this->effectShaderData;
-                    p110->unk38 *= scale;
+                    p110->fillAlpha *= scale;
                     p110 = (EffectShaderRuntimeData*)this->effectShaderData;
-                    p110->unk48 *= scale;
+                    p110->edgeAlpha *= scale;
                     p110 = (EffectShaderRuntimeData*)this->effectShaderData;
-                    if (p110->unk54 > 0.0f || p110->unk50 > 0.0f || !timeDone) {
+                    if (p110->edgeFadeAlpha > 0.0f || p110->unk50 > 0.0f || !timeDone) {
                         finished = false;
                     }
                 }

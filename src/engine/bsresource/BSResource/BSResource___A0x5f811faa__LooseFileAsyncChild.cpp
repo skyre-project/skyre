@@ -159,7 +159,7 @@ int BSResource___A0x5f811faa__LooseFileAsyncChild::Read(void* buffer /* src: GUE
 // flags dword at +0x18 (the two extra values are passed on the stack).
 long long BSResource___A0x5f811faa__LooseFileAsyncChild::Read_140ed5340(char* block /* src: GUESS (medium) */, size_t len /* src: GUESS (medium) */, size_t pos /* src: GUESS (medium) */) {
     SKD_FN(140ed5340);
-    return LooseFileStream_ReadCacheBlock(&this->functor, block, len, pos, ((Struct_140ed5340_unk60*)this->parentStream)->unk20, this->unk18);
+    return LooseFileStream_ReadCacheBlock(&this->functor, block, len, pos, ((Struct_140ed5340_unk60*)this->parentStream)->unk20, this->alignment);
 }
 
 // sub_140ed5370  name: BSResource::`anonymous namespace'::LooseFileAsyncChild::DoStartWrite  // src: FO4_PDB (order: between 140ed5030 and 140ed62b0; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 98, here 93)

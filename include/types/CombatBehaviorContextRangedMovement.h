@@ -10,6 +10,6 @@ struct CombatBehaviorContextRangedMovement {
     SKD_METHOD void* Enter();                           // sub_1408c3d90
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
+    void* aimController;                     // 00  // src: GUESS (confidence: high) (Enter stores a new CombatTrackTargetAimController here)
 };
-static_assert(offsetof(CombatBehaviorContextRangedMovement, unk00) == 0x0, "CombatBehaviorContextRangedMovement layout");
+static_assert(offsetof(CombatBehaviorContextRangedMovement, aimController) == 0x0, "CombatBehaviorContextRangedMovement layout");

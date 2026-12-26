@@ -60,9 +60,9 @@ struct MovementPathManagerAgentAvoidBox : public MovementPathManagerAgent {
     float unk40;                              // 40
     unsigned char _pad_44[0x1C];
     uint8_t unk60[8];                         // 60  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    float unk68;                              // 68
+    float boxHalfWidth;                       // 68  // src: GUESS (confidence: medium) (set to 0.8 of half the movement width of the actor)
     float unk6C;                              // 6C
-    float unk70;                              // 70
+    float targetHeading;                      // 70  // src: GUESS (confidence: medium) (set from the actor's z angle, then from the direction of the path ahead)
     unsigned char _pad_74[0x4];
     uint32_t unk78;                           // 78  std::uint32_t
     unsigned char _pad_7C[0x4];
@@ -102,9 +102,9 @@ static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk38) == 0x38, "Moveme
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk3C) == 0x3C, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk40) == 0x40, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk60) == 0x60, "MovementPathManagerAgentAvoidBox layout");
-static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk68) == 0x68, "MovementPathManagerAgentAvoidBox layout");
+static_assert(offsetof(MovementPathManagerAgentAvoidBox, boxHalfWidth) == 0x68, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk6C) == 0x6C, "MovementPathManagerAgentAvoidBox layout");
-static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk70) == 0x70, "MovementPathManagerAgentAvoidBox layout");
+static_assert(offsetof(MovementPathManagerAgentAvoidBox, targetHeading) == 0x70, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk78) == 0x78, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, queryResultDoor) == 0x80, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, queryResultState) == 0x88, "MovementPathManagerAgentAvoidBox layout");

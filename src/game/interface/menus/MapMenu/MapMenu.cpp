@@ -1685,9 +1685,9 @@ void* MapMenu::RefreshPlatform_14099cd70() {
     bool flagClear = (unsigned char)sub_140cf9840(g_Main_ctor_ptr) == 0;  // src: GUESS (low)
     MenuCursorState* target = (MenuCursorState*)g_UIManager_ctor_pMenuCursorState;  // src: GUESS (low)
     if (flagClear)
-        target->unk1C = 1.0f;
+        target->cursorSpeedScale = 1.0f;
     else
-        target->unk1C = fGamepadCursorSensitivity_MapMenu;
+        target->cursorSpeedScale = fGamepadCursorSensitivity_MapMenu;
     return target;  // src: GUESS (low)
 }
 

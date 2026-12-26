@@ -424,7 +424,7 @@ uint32_t TESObjectCELL::GetCurrentWeather() {
     CellLandData* land = (CellLandData*)(*(TESObjectLAND**)&this->cellData);  // src: GUESS (medium) cast of cellLand, read at +0x58/+0x18
     if (!land)
         return 0;
-    if (land->unk58 & 0x20) {
+    if (land->lightingInheritFlags & 0x20) {
         BGSLightingTemplate* overrideObj = this->lightingTemplate;  // src: GUESS (low) pointer stored in the uint64 at +0x138
         if (overrideObj)
             return BGSLightingTemplate_GetDirectionalZ(overrideObj);

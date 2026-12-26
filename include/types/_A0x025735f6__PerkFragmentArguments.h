@@ -30,10 +30,10 @@ struct _A0x025735f6__PerkFragmentArguments : public BSScript__IFunctionArguments
 
     void* targetRef;                          // 08  // src: GUESS (confidence: medium) (first script argument, built by the caller from the target reference)
     void* perkOwner;                          // 10  // src: GUESS (confidence: medium) (second script argument, built from the perk owner and used when it is an actor)
-    void* unk18;                              // 18
+    void* virtualMachine;                     // 18  // src: GUESS (confidence: high) (constructed from the VM pointer; passed to FindBoundObject and GetPropertyValue)
 };
 
 static_assert(sizeof(_A0x025735f6__PerkFragmentArguments) == 0x20, "_A0x025735f6__PerkFragmentArguments layout");
 static_assert(offsetof(_A0x025735f6__PerkFragmentArguments, targetRef) == 0x08, "_A0x025735f6__PerkFragmentArguments layout");
 static_assert(offsetof(_A0x025735f6__PerkFragmentArguments, perkOwner) == 0x10, "_A0x025735f6__PerkFragmentArguments layout");
-static_assert(offsetof(_A0x025735f6__PerkFragmentArguments, unk18) == 0x18, "_A0x025735f6__PerkFragmentArguments layout");
+static_assert(offsetof(_A0x025735f6__PerkFragmentArguments, virtualMachine) == 0x18, "_A0x025735f6__PerkFragmentArguments layout");

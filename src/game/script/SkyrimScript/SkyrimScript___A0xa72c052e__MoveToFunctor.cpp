@@ -71,7 +71,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__MoveToFunctor::DelayedMoveTo(uns
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->sourceHandle[0], &src.p);
     RefRelease dst;  // src: GUESS (medium)
     dst.p = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->unk14[0], &dst.p);
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->targetHandle[0], &dst.p);
     TESObjectREFR* source = (TESObjectREFR*)(src.p);  // src: GUESS (medium)
     TESObjectREFR* target = (TESObjectREFR*)(dst.p);  // src: GUESS (medium)
     if (!source) {
@@ -120,7 +120,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__MoveToFunctor::DelayedMoveTo(uns
         }
         TESObjectCELL* r8 = (TESObjectCELL*)(*(void**)&target->parentCell);  // src: GUESS (low)
         TESWorldSpace* r9 = target->GetWorldSpace();  // src: GUESS (low)
-        source->MoveTo_Impl((unsigned int*)&this->unk14[0], r8, r9, pos, rot);
+        source->MoveTo_Impl((unsigned int*)&this->targetHandle[0], r8, r9, pos, rot);
     }
     Opaque_140a41d60_globalState* globalState = (Opaque_140a41d60_globalState*)BSScript_GetNoneVariable();  // src: GUESS (low)
     *result = 0;
@@ -138,7 +138,7 @@ char SkyrimScript___A0xa72c052e__MoveToFunctor::sub_140a41fe0(void* stream /* sr
     SkyrimScript___A0xa72c052e__MoveToFunctor* settingsData = this;  // src: GUESS (medium)
     SaveStorageWrapper* streamBase = (SaveStorageWrapper*)stream;  // src: GUESS (medium)
     bool flag;  // src: GUESS (low)
-    if (!((SkyrimScript__DelayFunctor*)this)->Save(stream) || !sub_1409d1ad0(stream, &settingsData->sourceHandle[0]) || !sub_1409d1ad0(stream, &settingsData->unk14[0]) || BinaryWriter_WriteFloat(stream, this->xOffset) || BinaryWriter_WriteFloat(stream, this->yOffset) || BinaryWriter_WriteFloat(stream, this->zOffset) || BinaryWriter_WriteFloat(stream, this->angleOffsetX) || BinaryWriter_WriteFloat(stream, this->angleOffsetY) || BinaryWriter_WriteFloat(stream, this->angleOffsetZ))
+    if (!((SkyrimScript__DelayFunctor*)this)->Save(stream) || !sub_1409d1ad0(stream, &settingsData->sourceHandle[0]) || !sub_1409d1ad0(stream, &settingsData->targetHandle[0]) || BinaryWriter_WriteFloat(stream, this->xOffset) || BinaryWriter_WriteFloat(stream, this->yOffset) || BinaryWriter_WriteFloat(stream, this->zOffset) || BinaryWriter_WriteFloat(stream, this->angleOffsetX) || BinaryWriter_WriteFloat(stream, this->angleOffsetY) || BinaryWriter_WriteFloat(stream, this->angleOffsetZ))
         return 0;
     flag = this->matchRotation != 0;
     if (streamBase->useStreamBuffer && streamBase->streamBuffer) {
@@ -175,7 +175,7 @@ __int64 SkyrimScript___A0xa72c052e__MoveToFunctor::Load(char* stream /* src: GUE
     BSScript__IVirtualMachine* cur;  // src: GUESS (medium) previously held refcounted pointer
     BSScript__IVirtualMachine* nw;  // src: GUESS (medium) new pointer from DAT_1421a36e0
 
-    if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)stream) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->sourceHandle[0]) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->unk14[0]) || ((BSStorage*)stream)->Read(4, (void*)&f18))
+    if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)stream) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->sourceHandle[0]) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->targetHandle[0]) || ((BSStorage*)stream)->Read(4, (void*)&f18))
         goto fail;
     this->xOffset = f18;
     // stream flag at +0xC means big-endian data: swap the raw bits

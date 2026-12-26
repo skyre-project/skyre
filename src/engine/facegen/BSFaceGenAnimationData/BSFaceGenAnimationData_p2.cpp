@@ -806,8 +806,8 @@ void BSFaceGenAnimationData::UpdateHeadTracking(void* out__p, float deltaTime /*
         return;
 
     float curYaw = *(float*)&this->nk1B4;  // src: GUESS (medium)
-    float diffYaw = (*(float*)&this->unk1F0) - curYaw;  // src: GUESS (medium)
-    float curPitch = *(float*)&this->unk1B8;  // src: GUESS (medium)
+    float diffYaw = (*(float*)&this->headHeadingTarget) - curYaw;  // src: GUESS (medium)
+    float curPitch = *(float*)&this->headPitch;  // src: GUESS (medium)
     float diffPitch = (*(float*)&this->headPitchTarget) - curPitch;  // src: GUESS (medium)
 
     if (diffYaw > kFloat_3p141593)
@@ -821,7 +821,7 @@ void BSFaceGenAnimationData::UpdateHeadTracking(void* out__p, float deltaTime /*
         diffPitch += kFloat_6p283185;
 
     float stepYaw = deltaTime * (*(float*)&this->headHeadingSpeed);  // src: GUESS (medium)
-    float stepPitch = deltaTime * (*(float*)&this->unk1E0);  // src: GUESS (medium)
+    float stepPitch = deltaTime * (*(float*)&this->headPitchSpeed);  // src: GUESS (medium)
 
     if (diffYaw <= stepYaw)
         stepYaw = clamp_max(-stepYaw, diffYaw);
@@ -830,7 +830,7 @@ void BSFaceGenAnimationData::UpdateHeadTracking(void* out__p, float deltaTime /*
 
     float newYaw = curYaw + stepYaw;  // src: GUESS (medium)
     *(float*)&this->nk1B4 = newYaw;
-    *(float*)&this->unk1B8 = curPitch + stepPitch;
+    *(float*)&this->headPitch = curPitch + stepPitch;
 
     float degToRad = kFloat_0p01745329;  // src: GUESS (medium)
     float limYaw = clamp_min(clamp_max(fTrackXY * degToRad, 0.0f), kFloat_1p570796);  // src: GUESS (medium)
@@ -850,19 +850,19 @@ void BSFaceGenAnimationData::UpdateHeadTracking(void* out__p, float deltaTime /*
     float basePitch = *(float*)&this->headBasePitch;  // src: GUESS (medium)
     float maxPitch = limPitchMax * kFloat_0p5_copy3 + basePitch;  // src: GUESS (medium)
     float minPitch = limPitchMin * kFloat_0p5_copy3 + basePitch;  // src: GUESS (medium)
-    float checkPitch = *(float*)&this->unk1B8;  // src: GUESS (medium)
+    float checkPitch = *(float*)&this->headPitch;  // src: GUESS (medium)
 
     if (checkPitch > maxPitch) {
-        *(float*)&this->unk1B8 = maxPitch;
+        *(float*)&this->headPitch = maxPitch;
     } else if (checkPitch < minPitch) {
-        *(float*)&this->unk1B8 = minPitch;
+        *(float*)&this->headPitch = minPitch;
     }
 
     M3 matA;  // src: GUESS (medium)
     NiMatrix3_FromEulerAnglesXYZ(&matA, kFloat_1p552464, kFloat_0p1352797, kFloat_1p569421);
 
     M3 matB;  // src: GUESS (medium)
-    NiMatrix3_FromEulerAnglesZXY(&matB, (*(float*)&this->nk1B4), 0.0f, (*(float*)&this->unk1B8));
+    NiMatrix3_FromEulerAnglesZXY(&matB, (*(float*)&this->nk1B4), 0.0f, (*(float*)&this->headPitch));
 
     M3 matC;  // src: GUESS (medium)
     matC.m[0] = (matA.m[0] * matB.m[0] + matA.m[3] * matB.m[1]) + matA.m[6] * matB.m[2];
@@ -1013,7 +1013,7 @@ unsigned BSFaceGenAnimationData::Update_140424ae0(float seconds, unsigned char i
     }
     if (seconds > 0.0f) {
         // What is set from outside is taken over only while there is something set, and once more when `isExternalOverrideEnabled` has just been set.
-        const bool takesAll = this->isExternalOverrideEnabled && !this->unk21C;
+        const bool takesAll = this->isExternalOverrideEnabled && !this->wasExternalOverrideEnabled;
 
         const bool hasExpression = Methods(this->expressionKeyFrame)->TransitionUpdate(seconds, this->transitionTargetKeyFrame);
         const bool isExpressionSet = takesAll || Methods(this->expressionKeyFrame2)->NotZero();
@@ -1035,7 +1035,7 @@ unsigned BSFaceGenAnimationData::Update_140424ae0(float seconds, unsigned char i
         if (const LipAnimation* const speech = SpeechOf(this))
             if (this->phoneme1.timer > speech->EndTime()) ReleaseSpeech(this);
     }
-    this->unk21C = this->isExternalOverrideEnabled;
+    this->wasExternalOverrideEnabled = this->isExternalOverrideEnabled;
     Unlock((unsigned*)&this->lock);
     return this->hasChanged;
 }

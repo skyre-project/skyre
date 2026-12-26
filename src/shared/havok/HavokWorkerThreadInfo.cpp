@@ -17,6 +17,6 @@ char* HavokWorkerThreadInfo::Construct_1410e4c60() {
     self->unk10 = 0;
     self->unk18 = 0;
     self->unk1C = 0x80000000u;  // default flag word
-    self->unk20 = str_HavokWorkerThread;  // name string
+    self->name = str_HavokWorkerThread;  // name string
     return (char*)self;  // src: GUESS (low)
 }

@@ -48,7 +48,7 @@ extern "C" bool sub_1409edaa0(SingleSimpleArgument* self, Arr* a) {
     TagScope tag(0x14);
     BSTArray_T_SetSize(a, 1u);
     {
-        float f = self->unk08;
+        float f = self->argument;
         Variant v;
         BitCast bc;
         bc.q = 0;

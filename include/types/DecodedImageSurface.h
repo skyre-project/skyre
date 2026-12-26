@@ -12,16 +12,16 @@
 
 struct DecodedImageSurface {
     unsigned char _pad_0[0x8];
-    int32_t unk08;                            // 08  std::int32_t
+    int32_t refCount;                         // 08  std::int32_t  // src: GUESS (confidence: high) (incremented when ReadPng returns the surface, then released)
     unsigned char _pad_C[0x8];
-    uint32_t unk14;                           // 14  std::uint32_t
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t width;                           // 14  std::uint32_t  // src: GUESS (confidence: medium) (passed on as width beside the height of the decoded image)
+    uint32_t height;                          // 18  std::uint32_t  // src: GUESS (confidence: medium) (passed on as height beside the width of the decoded image)
     unsigned char _pad_1C[0x4];
-    int64_t unk20;                            // 20  std::int64_t
+    int64_t pixels;                           // 20  std::int64_t  // src: GUESS (confidence: high) (ReadPng points each decoder row at this buffer plus row times stride)
 };
 
 static_assert(sizeof(DecodedImageSurface) == 0x28, "DecodedImageSurface layout");
-static_assert(offsetof(DecodedImageSurface, unk08) == 0x08, "DecodedImageSurface layout");
-static_assert(offsetof(DecodedImageSurface, unk14) == 0x14, "DecodedImageSurface layout");
-static_assert(offsetof(DecodedImageSurface, unk18) == 0x18, "DecodedImageSurface layout");
-static_assert(offsetof(DecodedImageSurface, unk20) == 0x20, "DecodedImageSurface layout");
+static_assert(offsetof(DecodedImageSurface, refCount) == 0x08, "DecodedImageSurface layout");
+static_assert(offsetof(DecodedImageSurface, width) == 0x14, "DecodedImageSurface layout");
+static_assert(offsetof(DecodedImageSurface, height) == 0x18, "DecodedImageSurface layout");
+static_assert(offsetof(DecodedImageSurface, pixels) == 0x20, "DecodedImageSurface layout");

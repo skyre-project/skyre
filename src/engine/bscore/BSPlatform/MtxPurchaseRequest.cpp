@@ -139,7 +139,7 @@ void* MtxPurchaseRequest::Construct_1413a0860(void* a2__p, uint64_t* a3, void* a
     BaseReq base(((char*)a1));
     *(void**)a1 = vtbl_141afa730;
 
-    char* json = (char*)a1->unk21FB8;
+    char* json = (char*)a1->jsonWriter;
     SubJson sub(json);
 
     (((Struct_1413a0860_a1_3*)a1)->unk23028) = a4->unk00;

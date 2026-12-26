@@ -383,7 +383,7 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
         break;
     }
     case 7: {  // retail jump table 0x1409437d0: entry 7 -> +0x3a3 (6 = Scaleform event -> default)
-        if (this->unk81)
+        if (this->isClosing)
             break;
         Struct_140942b80_v18* v18 = (Struct_140942b80_v18*)*(char**)&msg->data;
         if (!v18)

@@ -72,7 +72,7 @@ extern "C" bool sub_1407b5200(LookHandler* self /* src: GUESS (medium) */, Struc
         bool result = false;  // src: GUESS (medium)
         if (c8) {
             int cachedKind = self->activeSixaxisID;  // src: GUESS (low)
-            if (cachedKind != -1 && self->sixaxisSampleCount >= self->unk10 &&
+            if (cachedKind != -1 && self->sixaxisSampleCount >= self->minSixaxisSampleCount &&
                 sub_1407b4490(self, cachedKind != 2)) {
                 return entry->unk28 == (uint32_t)self->activeSixaxisID;
             }

@@ -12,12 +12,12 @@ struct BSPrecomputedNavmeshInfoPathMap {
     SKD_METHOD long long GetPrecomputedPath(long long key1 /* src: GUESS (medium) */, long long key2 /* src: GUESS (medium) */); // sub_1411f0b00
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
-    uint32_t unk08;                          // 08
+    void* pathMatrix;                        // 00  // src: GUESS (confidence: high) (array of one entry per info pair, indexed by row times stride plus column)
+    uint32_t pathMatrixCapacity;             // 08  // src: GUESS (confidence: high) (passed as the current capacity when the path matrix is grown)
     unsigned char _pad_C[0x4];
-    uint32_t unk10;                          // 10
+    uint32_t pathMatrixSize;                 // 10  // src: GUESS (confidence: high) (element count of the path matrix, grown by the square of the info count)
     unsigned char _pad_14[0xC];
-    unsigned char unk20[0x4];                // 20
+    unsigned char infoMap[0x4];              // 20  // src: GUESS (confidence: medium) (hash map that every navmesh info is inserted into with its index)
     int32_t infoMapCapacity;                 // 24  // src: GUESS (confidence: high) (slot count of the info hash table: used as lookup mask and loop bound over entries)
     uint32_t infoMapFreeCount;               // 28  // src: GUESS (confidence: high) (reset to capacity when emptied; capacity minus it is the row stride of the path matrix)
     uint32_t infoMapLastFree;                // 2C  // src: GUESS (confidence: medium) (reset to capacity with the free count, as a hash table's free-slot search start)

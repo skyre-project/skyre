@@ -333,15 +333,15 @@ HUDData* UIMessageQueue::CreateUIMessageData(void** key /* src: GUESS (medium) *
     void** cursor;  // src: GUESS (medium) (walks objArray)
     Struct_14116e1b0_bucket* bucket;  // src: GUESS (medium) (current bucket in the table)
     BSCRC32_CRC_8Bytes(&hash, *key);
-    char* bucketTable = (char*)this->unk348.entries;  // src: GUESS (medium)
+    char* bucketTable = (char*)this->messageDataPools.entries;  // src: GUESS (medium)
     if (bucketTable) {
-        bucket = &((Struct_14116e1b0_bucket*)bucketTable)[(unsigned long long)(((int)this->unk348.capacity - 1U) & hash)];
+        bucket = &((Struct_14116e1b0_bucket*)bucketTable)[(unsigned long long)(((int)this->messageDataPools.capacity - 1U) & hash)];
         if (bucket->unk10 != 0) {
             void* keyValue = *key;  // src: GUESS (medium)
             do {
                 if (bucket->unk00 == keyValue) goto found;
                 bucket = (Struct_14116e1b0_bucket*)bucket->unk10;
-            } while (bucket != this->unk348.sentinel);
+            } while (bucket != this->messageDataPools.sentinel);
         }
     }
     return nullptr;

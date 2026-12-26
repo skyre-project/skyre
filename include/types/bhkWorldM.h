@@ -134,8 +134,8 @@ static_assert(offsetof(bhkWorldM, ownedListeners) == 0xC560, "bhkWorldM layout")
 static_assert(offsetof(bhkWorldM, ownedListenerCount) == 0xC568, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, ownedListenerCapacityAndFlags) == 0xC56C, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, constraintProjector) == 0xC570, "bhkWorldM layout");
-static_assert(offsetof(bhkWorldM, unkC578) == 0xC578, "bhkWorldM layout");
-static_assert(offsetof(bhkWorldM, unkC580) == 0xC580, "bhkWorldM layout");
+static_assert(offsetof(bhkWorldM, constraintsToProject) == 0xC578, "bhkWorldM layout");
+static_assert(offsetof(bhkWorldM, constraintsToProjectCount) == 0xC580, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, unkC584) == 0xC584, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, unkC588) == 0xC588, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, unkC590) == 0xC590, "bhkWorldM layout");

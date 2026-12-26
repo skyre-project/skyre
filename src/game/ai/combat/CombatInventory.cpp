@@ -1594,7 +1594,7 @@ void CombatInventory::Clear() {
             ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&base->equippedItems);
             base->equippedItemCount = 0;
         }
-        Struct_140823df0_arraySlot* arraySlot = (Struct_140823df0_arraySlot*)&base->unk08;  // src: GUESS (medium)
+        Struct_140823df0_arraySlot* arraySlot = (Struct_140823df0_arraySlot*)&base->itemsByCategory;  // src: GUESS (medium)
         int arrayIdx = 7;  // src: GUESS (high)
         do {
             char* entryArray = *(char**)arraySlot;  // src: GUESS (medium)
@@ -2088,7 +2088,7 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
     }
 
     char* arrB0 = (char*)((Struct_140825510_a1_2*)this)->unkB0;
-    unsigned int nB0 = arrB0 ? this->unkC0 : 0;
+    unsigned int nB0 = arrB0 ? this->rangedWeaponCount : 0;
     a2->SaveVariableSizedValue(nB0, 0, 0);
     if (nB0) {
         uintptr_t off = 0;
@@ -2102,7 +2102,7 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
     }
 
     char* arrC8 = (char*)((Struct_140825510_a1_2*)this)->unkC8;
-    unsigned int nC8 = arrC8 ? this->unkD8 : 0;
+    unsigned int nC8 = arrC8 ? this->ammoCount : 0;
     a2->SaveVariableSizedValue(nC8, 0, 0);
     if (nC8) {
         uintptr_t off = 0;
@@ -2115,15 +2115,15 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
         } while (rem);
     }
 
-    a2->SaveVariableSizedValue(this->unkF4 - this->unkF8, 0, 0);
+    a2->SaveVariableSizedValue(this->itemCountMapCapacity - this->unkF8, 0, 0);
 
-    HashEntry* table = (HashEntry*)this->unk110;
+    HashEntry* table = (HashEntry*)this->itemCountMapEntries;
     HashEntry* cur = 0;
     HashEntry* end = 0;
     if (table) {
         cur = table;
         bool found = false;
-        end = table + this->unkF4;
+        end = table + this->itemCountMapCapacity;
         do {
             if (cur >= end)
                 break;
@@ -2137,8 +2137,8 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
     unsigned int valTmp;
     unsigned long long keyTmp = (uintptr_t)a2;
     while (true) {
-        HashEntry* t = (HashEntry*)this->unk110;
-        HashEntry* e = t ? (t + this->unkF4) : 0;
+        HashEntry* t = (HashEntry*)this->itemCountMapEntries;
+        HashEntry* e = t ? (t + this->itemCountMapCapacity) : 0;
         if (cur == e)
             break;
         if (cur) {
@@ -2876,7 +2876,7 @@ __int64 CombatInventory::StoreItemData(Struct_1408272b0* ctx /* src: GUESS (low)
     int adjustedOut = adjusted;  // src: GUESS (low)
     __int64 baseOut = (__int64)base;  // src: GUESS (low)
     char outFlag;  // src: GUESS (low)
-    return ((__int64 (*)(char* self, __int64* pv, int* pi, char* pb))BSTScatterTable_Insert_2a650)((char*)&self->unkF0, &baseOut, &adjustedOut, &outFlag);
+    return ((__int64 (*)(char* self, __int64* pv, int* pi, char* pb))BSTScatterTable_Insert_2a650)((char*)&self->itemCountMap, &baseOut, &adjustedOut, &outFlag);
 }
 
 // sub_140827600  name: CombatInventory::AddMeleeWeapon  // src: FO4_PDB (order: between 140825900 and 1408277f0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 399, here 479)
@@ -3754,16 +3754,16 @@ bool CombatInventory::CheckMinimumRange(CombatInventoryItem* item /* src: GUESS 
     SKD_FN(140829cc0);
     CombatCandidateContext* owner /* src: GUESS (low) */ = (CombatCandidateContext*)this;
     CombatCandidateContext* self = owner;  // src: GUESS (medium) -- object the byte offsets index into
-    if (self->unk190) {
+    if (self->excludedItemTypes) {
         int typeBit = ((int (*)(void*))(*(CombatInventoryItem_vtbl**)(item))->GetType)(item);  // src: GUESS (medium) -- bit index from item type
-        if ((1 << typeBit) & self->unk190) return false;
+        if ((1 << typeBit) & self->excludedItemTypes) return false;
     }
     float minRange = self->attackerTargetExtents;  // src: GUESS (medium)
     float optimalEnd = item->GetOptimalRange() + minRange;  // src: GUESS (medium)
     if (optimalEnd <= minRange) return true;
-    if (optimalEnd > self->unk1C0) return true;
-    float rangeEnd = self->unk1AC;  // src: GUESS (low)
+    if (optimalEnd > self->minimumRange) return true;
+    float rangeEnd = self->maximumRange;  // src: GUESS (low)
     float maxEnd = item->GetMaxRange() + self->attackerTargetExtents;  // src: GUESS (low)
     rangeEnd = rangeEnd < maxEnd ? rangeEnd : maxEnd;
-    return rangeEnd >= self->unk1C0;
+    return rangeEnd >= self->minimumRange;
 }

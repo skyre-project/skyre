@@ -13,9 +13,9 @@
 struct JpegDecodeState {
     void* vtable;                             // 00  // src: GUESS (confidence: medium) +0x0 (old: unk00)
     unsigned char _pad_8[0x3480];
-    uint8_t unk3488[256];                     // 3488  std::uint8_t [0x100]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unk3588[4120];                    // 3588  std::uint8_t [0x1018]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unk45A0[56];                      // 45A0  std::uint8_t [0x38]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t dequantTables[256];               // 3488  std::uint8_t [0x100]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (64-entry table picked by the component's tq and given to DequantizeBlock64)
+    uint8_t fastAcTables[4120];               // 3588  std::uint8_t [0x1018]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (marker parser fills a 512-entry fast AC lookup per Huffman table here)
+    uint8_t components[56];                   // 45A0  std::uint8_t [0x38]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (walked as the array of JpegComp records, one per image component)
     void* unk45D8;                            // 45D8
     void* unk45E0;                            // 45E0
     unsigned char _pad_45E8[0x50];
@@ -34,14 +34,14 @@ struct JpegDecodeState {
     unsigned char _pad_4734[0x28];
     int32_t imageHeight;                      // 475C  std::int32_t  // src: GUESS (confidence: medium) +0x475C (old: unk475C)
     unsigned char _pad_4760[0x8];
-    void* unk4768;                            // 4768
+    void* idctBlockFunc;                      // 4768  // src: GUESS (confidence: medium) (function called on each dequantized block to write output pixels)
 };
 
 static_assert(sizeof(JpegDecodeState) == 0x4770, "JpegDecodeState layout");
 static_assert(offsetof(JpegDecodeState, vtable) == 0x00, "JpegDecodeState layout");
-static_assert(offsetof(JpegDecodeState, unk3488) == 0x3488, "JpegDecodeState layout");
-static_assert(offsetof(JpegDecodeState, unk3588) == 0x3588, "JpegDecodeState layout");
-static_assert(offsetof(JpegDecodeState, unk45A0) == 0x45A0, "JpegDecodeState layout");
+static_assert(offsetof(JpegDecodeState, dequantTables) == 0x3488, "JpegDecodeState layout");
+static_assert(offsetof(JpegDecodeState, fastAcTables) == 0x3588, "JpegDecodeState layout");
+static_assert(offsetof(JpegDecodeState, components) == 0x45A0, "JpegDecodeState layout");
 static_assert(offsetof(JpegDecodeState, unk45D8) == 0x45D8, "JpegDecodeState layout");
 static_assert(offsetof(JpegDecodeState, unk45E0) == 0x45E0, "JpegDecodeState layout");
 static_assert(offsetof(JpegDecodeState, unk4638) == 0x4638, "JpegDecodeState layout");
@@ -53,4 +53,4 @@ static_assert(offsetof(JpegDecodeState, unk4700) == 0x4700, "JpegDecodeState lay
 static_assert(offsetof(JpegDecodeState, headerParsed) == 0x4728, "JpegDecodeState layout");
 static_assert(offsetof(JpegDecodeState, imageWidth) == 0x4730, "JpegDecodeState layout");
 static_assert(offsetof(JpegDecodeState, imageHeight) == 0x475C, "JpegDecodeState layout");
-static_assert(offsetof(JpegDecodeState, unk4768) == 0x4768, "JpegDecodeState layout");
+static_assert(offsetof(JpegDecodeState, idctBlockFunc) == 0x4768, "JpegDecodeState layout");

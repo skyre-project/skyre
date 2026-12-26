@@ -61,11 +61,11 @@ BSEventNotifyControl BountyToMiscStatHandler::ProcessEvent(void* counters__p) {
         foundCount = 0;
         unsigned key = entry->unk14;  // src: GUESS (medium)
         BSCRC32_CRC_4Bytes(&keyHash, key);
-        char* bucketTable = (char*)self->unk30;  // src: GUESS (low)
+        char* bucketTable = (char*)self->statNameMapEntries;  // src: GUESS (low)
         if (bucketTable) {
-            Struct_14066d870_bucket* bucket = (Struct_14066d870_bucket*)(bucketTable + 0x18ull * (keyHash & (unsigned)(self->unk14 - 1)));  // src: GUESS (low)
+            Struct_14066d870_bucket* bucket = (Struct_14066d870_bucket*)(bucketTable + 0x18ull * (keyHash & (unsigned)(self->statNameMapCapacity - 1)));  // src: GUESS (low)
             for (bool atEnd = bucket->unk10 == nullptr; !atEnd;
-                 atEnd = ((char*)bucket == (char*)self->unk20)) {
+                 atEnd = ((char*)bucket == (char*)self->statNameMapSentinel)) {
                 if (bucket->unk00 == key) {
                     BSFixedString_assign_b11e0(lock, &bucket->unk08);
                     break;

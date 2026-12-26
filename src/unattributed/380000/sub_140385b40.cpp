@@ -63,10 +63,10 @@ struct StackObj {
 
 extern "C" bool sub_140385b40(ScriptExecutionContext* ctx /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, TESObjectREFR* defaultRef /* src: GUESS (low) */, Node* node /* src: GUESS (low) */, void* ownerPtr /* src: GUESS (low) */, bool skipCleanup /* src: GUESS (low) */, char byteA /* src: GUESS (low) */, char byteB /* src: GUESS (low) */, float floatVal /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: defaultRef -> TESObjectREFR)
     ctx->unk5D = 0;
-    if (!script || ((script->formFlags >> 3) & 1) == 0 || ctx->unk20 != nullptr)
+    if (!script || ((script->formFlags >> 3) & 1) == 0 || ctx->script != nullptr)
         return false;
 
-    ctx->unk20 = script;
+    ctx->script = script;
     StackObj guard;
     Node* allocNode = nullptr;  // src: GUESS (medium) node allocated when caller gave none
     ctx->unk30 = nullptr;
@@ -74,26 +74,26 @@ extern "C" bool sub_140385b40(ScriptExecutionContext* ctx /* src: GUESS (low) */
     ctx->unk00 = ownerPtr;
 
     if (defaultRef)
-        ctx->unk08 = defaultRef->data.objectReference;
+        ctx->baseObject = defaultRef->data.objectReference;
     else
-        ctx->unk08 = nullptr;
+        ctx->baseObject = nullptr;
 
     if (node) {
-        ctx->unk10 = node;
+        ctx->locals = node;
     } else {
         allocNode = (Node*)script->CloneLocals();
-        ctx->unk10 = allocNode;
+        ctx->locals = allocNode;
         node = allocNode;
     }
 
     if (script->header.isMagicEffectScript != 0) {
         if (!node->p20) {
-            (((Node*)ctx->unk10))->p20 = (char*)MemoryManager_Allocate_0b9f0(8);
-            node = (Node*)ctx->unk10;
+            (((Node*)ctx->locals))->p20 = (char*)MemoryManager_Allocate_0b9f0(8);
+            node = (Node*)ctx->locals;
         }
         node->p20[0] = byteA;
-        (((Node*)ctx->unk10))->p20[1] = byteB;
-        ((Struct_140385b40_p20*)((((Node*)ctx->unk10))->p20))->unk04 = floatVal;
+        (((Node*)ctx->locals))->p20[1] = byteB;
+        ((Struct_140385b40_p20*)((((Node*)ctx->locals))->p20))->unk04 = floatVal;
     }
 
     TESObjectREFR* refObj = nullptr;  // src: GUESS (medium) reference chosen for the current opcode
@@ -116,7 +116,7 @@ extern "C" bool sub_140385b40(ScriptExecutionContext* ctx /* src: GUESS (low) */
                 unsigned int refIdx = *(int16_t*)(data + offset);  // src: GUESS (medium) reference index operand
                 offset += 2;
                 if (!isSkipping) {
-                    ScriptVariableEntry* entry = script->GetVariable(refIdx, (ScriptLocals*)ctx->unk10);  // src: GUESS (low) variable entry
+                    ScriptVariableEntry* entry = script->GetVariable(refIdx, (ScriptLocals*)ctx->locals);  // src: GUESS (low) variable entry
                     if (entry) {
                         hasFlag = entry->index > 0;
                         TESForm* form = (TESForm*)entry->data;  // src: GUESS (low) referenced form
@@ -171,13 +171,13 @@ extern "C" bool sub_140385b40(ScriptExecutionContext* ctx /* src: GUESS (low) */
     }
 
     if (!skipCleanup && !aborted)
-        ScriptLocals_ClearActionFlags(ctx->unk10);
+        ScriptLocals_ClearActionFlags(ctx->locals);
 
     if (allocNode) {
         ScriptLocals_dtor(allocNode);
         operator_delete_sized(allocNode, 0x28);
     }
 
-    ctx->unk20 = nullptr;
+    ctx->script = nullptr;
     return ctx->unk5D != 0;
 }

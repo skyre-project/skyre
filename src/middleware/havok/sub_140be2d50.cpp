@@ -35,7 +35,7 @@ extern "C" _A0x3d37f7d5__BSResourceAssetLoader* sub_140be2d50(_A0x3d37f7d5__BSRe
     self->unk50 = 0;
     self->unk58 = 0;
     MemoryManager_AutoScrapBuffer_ctor(&self->unk60, 0x1000, 8);
-    self->unk68 = 0;
+    self->lastLoadedAsset = 0;
     *(long long*)&self->unk70 = 0;
     ((Struct_140be2d50_self*)self)->unk78 = 0;
     *(short*)&self->unk80 = 0;

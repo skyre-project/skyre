@@ -15,7 +15,7 @@ struct FormIdNumericIndex {
     int32_t formIDToIndexCapacity;            // 0C  std::int32_t  // src: GUESS (confidence: high) (bucket count used as the hash mask for the form ID table)
     unsigned char _pad_10[0x4];
     int32_t unk14;                            // 14  std::int32_t
-    void* unk18;                              // 18
+    void* formIDToIndexSentinel;              // 18  // src: GUESS (confidence: high) (chain end marker while probing the form ID to index table)
     unsigned char _pad_20[0x8];
     void* formIDToIndexEntries;               // 28  // src: GUESS (confidence: high) (bucket array AddFormID probes by hashed form ID to get the stored index)
     unsigned char _pad_30[0xC];
@@ -31,7 +31,7 @@ struct FormIdNumericIndex {
 static_assert(sizeof(FormIdNumericIndex) == 0x68, "FormIdNumericIndex layout");
 static_assert(offsetof(FormIdNumericIndex, formIDToIndexCapacity) == 0x0C, "FormIdNumericIndex layout");
 static_assert(offsetof(FormIdNumericIndex, unk14) == 0x14, "FormIdNumericIndex layout");
-static_assert(offsetof(FormIdNumericIndex, unk18) == 0x18, "FormIdNumericIndex layout");
+static_assert(offsetof(FormIdNumericIndex, formIDToIndexSentinel) == 0x18, "FormIdNumericIndex layout");
 static_assert(offsetof(FormIdNumericIndex, formIDToIndexEntries) == 0x28, "FormIdNumericIndex layout");
 static_assert(offsetof(FormIdNumericIndex, indexToFormIDCapacity) == 0x3C, "FormIdNumericIndex layout");
 static_assert(offsetof(FormIdNumericIndex, unk44) == 0x44, "FormIdNumericIndex layout");

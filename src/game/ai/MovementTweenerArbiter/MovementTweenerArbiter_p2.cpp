@@ -82,10 +82,10 @@ long long MovementTweenerArbiter::SetInitialAgentXForms(Struct_141232870* record
     _mm_storeu_si128((__m128i*)&this->unk90[16], _mm_loadu_si128((const __m128i*)&src->unk10));  // src: GUESS (confidence: low) (read off the code: member none)
     this->unkB0 = src->unk20;
     this->unkB4 = src->unk24;
-    this->unkB8 = src->unk28;
+    this->initialTranslationY = src->unk28;
     this->unkBC = src->unk2C;
     unsigned int tail = src->unk30;  // src: GUESS (medium) trailing field of the record
-    this->unkC0 = tail;
+    this->initialScale = tail;
     long long ret = tail;  // src: GUESS (medium) return accumulator
     unsigned int i = 0;  // src: GUESS (high) loop index
     for (; i < this->agentsA.size; ++i) {

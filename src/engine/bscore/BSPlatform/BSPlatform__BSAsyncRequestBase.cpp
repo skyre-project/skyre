@@ -59,7 +59,7 @@ BSPlatform__BSAsyncRequestBase* BSPlatform__BSAsyncRequestBase::BSAsyncFileReque
     *(void**)self = BSPlatform_BSAsyncRequestBase_vftable;  // set vtable
     {
         // base sub-object copy at +8
-        BaseInit b((char*)&self->unk08[0], (char*)&src->unk08);
+        BaseInit b((char*)&self->operationProxy[0], (char*)&src->unk08);
     }
     self->creationTimeMs = src->unk30;
     BSFixedString_ctor_b1090((long long*)&self->unk38, (long long*)&src->unk38);

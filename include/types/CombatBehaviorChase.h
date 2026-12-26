@@ -15,7 +15,7 @@ struct CombatBehaviorChase {
     SKD_METHOD __int64 LoadGame(BGSLoadGameBuffer* source /* src: GUESS (low) */); // sub_1408983c0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
+    void* path;                              // 00  // src: GUESS (confidence: high) (receiver of CombatPath_Start, CombatPath_Update and CombatPath_Stop)
     void* targetLocationSearch;              // 08  // src: FO4_PDB (confidence: medium) (CombatBehaviorChase::spTargetLocationSearch)
     void* targetLocationSearchResult;        // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorChase::spTargetLocationSearchResult)
     void* aimController;                     // 18  // src: GUESS (confidence: high) (assigned a new CombatTrackTargetAimController on Enter)

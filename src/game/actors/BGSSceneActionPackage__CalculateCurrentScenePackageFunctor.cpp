@@ -53,7 +53,7 @@ int BGSSceneActionPackage__CalculateCurrentScenePackageFunctor::sub_1403ac860(TE
             actorLast->RememberPackageStartLocation();  // UpdatePackageNavigation
         return 0;
     } else {
-        ++holder->unk00;
+        ++holder->rejectedPackageCount;
         return 1;
     }
 }

@@ -103,16 +103,16 @@ extern "C" bool sub_1409ef3d0(_A0x025735f6__TrapHitArguments* self /* src: GUESS
     TagScope tagScope(0x14);  // src: GUESS (medium)
     BSTArray_T_SetSize(out, 10);
 
-    out->data[0] = Variant(((Struct_1409ef3d0_unk08*)self->unk08)->unk08, self->unk10);
-    out->data[1] = Variant(((Struct_1409ef3d0_unk08*)self->unk08)->unk20);
-    out->data[2] = Variant(((Struct_1409ef3d0_unk08*)self->unk08)->unk24);
-    out->data[3] = Variant(((Struct_1409ef3d0_unk08*)self->unk08)->unk28);
-    out->data[4] = Variant(((Struct_1409ef3d0_unk08*)self->unk08)->unk30);
-    out->data[5] = Variant(((Struct_1409ef3d0_unk08*)self->unk08)->unk34);
-    out->data[6] = Variant(((Struct_1409ef3d0_unk08*)self->unk08)->unk38);
-    out->data[7] = Variant(((Struct_1409ef3d0_unk08*)self->unk08)->unk40);
-    out->data[8] = Variant(((Struct_1409ef3d0_unk08*)self->unk08)->unk48 != 0);
-    out->data[9] = Variant(((Struct_1409ef3d0_unk08*)self->unk08)->unk44);
+    out->data[0] = Variant(((Struct_1409ef3d0_unk08*)self->trapHitEvent)->unk08, self->unk10);
+    out->data[1] = Variant(((Struct_1409ef3d0_unk08*)self->trapHitEvent)->unk20);
+    out->data[2] = Variant(((Struct_1409ef3d0_unk08*)self->trapHitEvent)->unk24);
+    out->data[3] = Variant(((Struct_1409ef3d0_unk08*)self->trapHitEvent)->unk28);
+    out->data[4] = Variant(((Struct_1409ef3d0_unk08*)self->trapHitEvent)->unk30);
+    out->data[5] = Variant(((Struct_1409ef3d0_unk08*)self->trapHitEvent)->unk34);
+    out->data[6] = Variant(((Struct_1409ef3d0_unk08*)self->trapHitEvent)->unk38);
+    out->data[7] = Variant(((Struct_1409ef3d0_unk08*)self->trapHitEvent)->unk40);
+    out->data[8] = Variant(((Struct_1409ef3d0_unk08*)self->trapHitEvent)->unk48 != 0);
+    out->data[9] = Variant(((Struct_1409ef3d0_unk08*)self->trapHitEvent)->unk44);
 
     return true;
 }

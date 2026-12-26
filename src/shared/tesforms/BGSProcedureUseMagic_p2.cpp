@@ -258,7 +258,7 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
         goto early_exit;
     {
         ProcedureMagicCastSlot* data = (ProcedureMagicCastSlot*)ctx->execState;
-        if (data->unk14 != 4 && data->unk10 != 0)
+        if (data->castState != 4 && data->aimStatus != 0)
             AIProcess_SetPickNewIdle(proc, false);
         AIProcess_SetHigh_DetectAlert((char*)proc, 1);
         sub_140700dc0((char*)proc, 1);
@@ -277,14 +277,14 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
             BGSProcessContext_SetNodeFailed((char*)ctx);
             goto early_exit;
         }
-        if (!((short)data->unk50 > 0) &&
-            !(data->unk14 == 4 && !(0.0f >= data->castTimer))) {
+        if (!((short)data->remainingCastCount > 0) &&
+            !(data->castState == 4 && !(0.0f >= data->castTimer))) {
             BGSProcessContext_SetNodeSucceeded(ctx);
             goto early_exit;
         }
 
         // ---- resolve the spell (data+0x38 form, data+0x40 kind) ----
-        if (!data->unk38 && !data->unk40) {
+        if (!data->spell && !data->spellObjectType) {
             char* src = *(char**)(BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 1, (char*)key) + 0x10);
             char* spell = nullptr;
             switch (PackageTarget_GetTargType(src)) {
@@ -299,8 +299,8 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                     break;
                 goto found;
             case 2:
-                data->unk38 = nullptr;
-                data->unk40 = PackageTarget_GetTargObjectType(src);
+                data->spell = nullptr;
+                data->spellObjectType = PackageTarget_GetTargObjectType(src);
                 break;
             case 3: {
                 TESObjectREFR* f = (TESObjectREFR*)TESObjectREFR_GetLinkedRef(*(char**)ctx->params, nullptr);
@@ -324,19 +324,19 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
             goto resolved;
         found:
             if (spell) {
-                data->unk38 = spell;
-                data->unk40 = TESPackage_GetObjectTypeFromForm(spell);
+                data->spell = spell;
+                data->spellObjectType = TESPackage_GetObjectTypeFromForm(spell);
             }
         resolved:;
         }
-        if (!data->unk38 && !data->unk40) {
+        if (!data->spell && !data->spellObjectType) {
             BGSProcessContext_SetNodeFailed((char*)ctx);
             goto early_exit;
         }
 
         // ---- resolve the target handle (data+0x48) ----
         char* tref = nullptr;  // v93
-        BSPointerHandleManagerInterface_GetSmartPointer(&data->unk48, &tref);
+        BSPointerHandleManagerInterface_GetSmartPointer(&data->targetHandle, &tref);
         if (!tref) {
             char* sel[2];
             sel[0] = (char*)actor;
@@ -344,24 +344,24 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
             char* r = BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 2, (char*)key);
             char* picker = r ? r - 8 : nullptr;
             unsigned t0, t1, t2;
-            data->unk44 = *actor->GetHandle(&t0);
+            data->casterHandle = *actor->GetHandle(&t0);
             unsigned h = *((unsigned* (*)(char*, unsigned*, char**))vt(picker)[0x20 / 8])(picker, &t1, sel);
-            data->unk48 = h;
+            data->targetHandle = h;
             while (h == BSUntypedPointerHandle_16_10_hNull) {
                 if (!((VBool)vt(picker)[0x40 / 8])(picker))
                     break;
                 ((void (*)(char*))vt(picker)[0x48 / 8])(picker);
                 h = *((unsigned* (*)(char*, unsigned*, char**))vt(picker)[0x20 / 8])(picker, &t2, sel);
-                data->unk48 = h;
+                data->targetHandle = h;
             }
-            BSPointerHandleManagerInterface_GetSmartPointer(&data->unk48, &tref);
+            BSPointerHandleManagerInterface_GetSmartPointer(&data->targetHandle, &tref);
             if (!tref) {
                 BGSProcessContext_SetNodeFailed((char*)ctx);
                 goto common_exit;
             }
         }
         {
-            unsigned th = data->unk48;
+            unsigned th = data->targetHandle;
             proc->SetTarget(actor, &th);
         }
         if (((VBoolP)vt((char*)cond)[0x18 / 8])((char*)cond, (char*)actor) && ((VBoolP)vt((char*)cond)[0x18 / 8])((char*)cond, tref) && tref) {
@@ -369,7 +369,7 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
             target = tref;
         }
         if (((VBoolP)vt((char*)cond)[0x28 / 8])((char*)cond, (char*)actor)) {
-            data->unk10 = 3;
+            data->aimStatus = 3;
         } else {
             BGSProcedureTravelExecState* aimer = (BGSProcedureTravelExecState*)data->travelState;
             if (!aimer) {
@@ -383,7 +383,7 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
             }
             if (aimer)
                 BGSProcedureTravelExecState_Process((char*)aimer, (char*)ctx, 0);
-            data->unk10 = 0;
+            data->aimStatus = 0;
         }
 
         {
@@ -399,23 +399,23 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
             BGSEquipSlot* slotB = (BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot();  // v106
             char* slotC = BGSEquipSlot_GetEitherHandSlot();  // v102
             bool fallbackOk = true;  // v100
-            char* spell = (char*)data->unk38;
+            char* spell = (char*)data->spell;
             if (!spell) {
-                int kind = data->unk40;
+                int kind = data->spellObjectType;
                 fallbackOk = (unsigned)(kind - 0x15) <= 3;
                 spell = nullptr;
                 if (fallbackOk) {
                     int cnt = 0;
                     spell = InventoryChanges_GetObjectbyPackObjType(inv, kind, &cnt);
                     if (spell && IsActive(spell)) {
-                        data->unk38 = spell;
+                        data->spell = spell;
                     } else {
                         unsigned err = 0;
                         Actor_FindASpellToUse(actor, kind, dual, &err);
                         spell = sub_14071fe20((char*)proc);
-                        data->unk38 = spell;
+                        data->spell = spell;
                         if (!spell || err)
-                            data->unk18 = err;
+                            data->findSpellError = err;
                     }
                 }
             }
@@ -432,7 +432,7 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                     dual = false;
                     caster = (MagicCaster*)Actor_GetMagicCaster_91230((char*)actor, (char*)slotA);
                 } else {
-                    item = (SpellItem*)data->unk38;
+                    item = (SpellItem*)data->spell;
                     char* objRef = (char*)&static_cast<BGSEquipType&>(*item);
                     if (dual) {
                         if (stype != 0 ||
@@ -456,14 +456,14 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                         caster = (MagicCaster*)Actor_GetMagicCaster_91230((char*)actor, (char*)slot);
                     }
                 }
-                data->unk4C = ((int (*)(char*))vt((char*)caster)[0xA8 / 8])((char*)caster);
+                data->castingSource = ((int (*)(char*))vt((char*)caster)[0xA8 / 8])((char*)caster);
                 ((void (*)(char*, bool))vt((char*)caster)[0xB8 / 8])((char*)caster, dual);
 
                 bool equipped;
                 char* cur;
                 if (dual) {
                     char* inB = (char*)proc->GetEquippedItem(slotB);
-                    cur = (char*)data->unk38;
+                    cur = (char*)data->spell;
                     bool bMatch = inB == cur;
                     equipped = (char*)proc->GetEquippedItem(slotA) == cur;
                     if (inB == cur || equipped) {
@@ -478,7 +478,7 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                         slot = slotHand;
                     }
                 } else {
-                    cur = (char*)data->unk38;
+                    cur = (char*)data->spell;
                     equipped = (char*)proc->GetEquippedItem(slot) == cur;
                 }
 
@@ -498,7 +498,7 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                     } else {
                         ActorEquipManager_EquipSpell(ActorEquipManager_pInstance, actor, item, slot);
                     }
-                    data->unk14 = 1;
+                    data->castState = 1;
                     goto no_spell;
                 }
 
@@ -507,18 +507,18 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                     goto common_exit;
                 }
                 if (!cur) {
-                    data->unk14 = 0;
+                    data->castState = 0;
                     goto common_exit;
                 }
 
                 // ---- line-of-fire checks ----
                 bool checkFriends = ((*(unsigned char*)(BGSProcedureBase_ParameterArray_GetParam(params, 3, (char*)key) + 8) >> 1) & 1) != 0;
-                Opaque_14048f1d0_los* los = (Opaque_14048f1d0_los*)data->unk28;
+                Opaque_14048f1d0_los* los = (Opaque_14048f1d0_los*)data->lineOfSightCheck;
                 if (los && !((VBoolP)vt((char*)los)[0x28 / 8])((char*)los, tref))
-                    data->unk10 = 1;
+                    data->aimStatus = 1;
                 if (target && target != ((char*)actor) &&
                     !proc->AimAtTarget(actor, (TESObjectREFR*)tref, 0, ((Struct_14048f1d0_DAT_1420a0668*)Setting_fAIUseMagicToleranceDegrees)->unk08 * kFloat_0p01745329))
-                    data->unk10 = 2;
+                    data->aimStatus = 2;
                 if (checkFriends) {
                     float range = actor->GetDistanceSqFromReference((TESObjectREFR*)tref, false, false);
                     Struct_14048f1d0* hm = (Struct_14048f1d0*)pLoadedReferenceCollection;
@@ -560,7 +560,7 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                                     }
                                 }
                                 if (!(fabsf(ang) >= ((Struct_14048f1d0_DAT_1420a0668*)Setting_fAIAimBlockedToleranceDegrees)->unk08 * kFloat_0p01745329)) {
-                                    data->unk10 = 2;
+                                    data->aimStatus = 2;
                                     RefRelease((char*)ref);
                                     break;
                                 }
@@ -571,31 +571,31 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                 }
 
                 // ---- cast state machine ----
-                switch (data->unk14) {
+                switch (data->castState) {
                 case 1:
                     if ((actor->actorState2.weaponState & 0xE0) < 0x60) {
                         ((void (*)(char*, bool))vt((char*)actor)[0x530 / 8])((char*)actor, true);
                         break;
                     }
-                    data->unk14 = 2;
+                    data->castState = 2;
                     break;
                 case 2: {
-                    if (data->unk10 != 3)
+                    if (data->aimStatus != 3)
                         break;
-                    data->unk18 = 0;
+                    data->findSpellError = 0;
                     Actor* tgt = nullptr;
-                    BSPointerHandleManagerInterface_GetSmartPointer(&data->unk48, (char**)&tgt);
+                    BSPointerHandleManagerInterface_GetSmartPointer(&data->targetHandle, (char**)&tgt);
                     bool ok = false;
                     if (tgt) {
                         if (dual)
                             ok = Actor_DualCastSpell(actor, (char*)tgt);
                         else {
                             ((void (*)(char*))vt((char*)caster)[0x98 / 8])((char*)caster);
-                            ok = caster->CastSpell((MagicItem*)data->unk38, tgt, 0);
+                            ok = caster->CastSpell((MagicItem*)data->spell, tgt, 0);
                         }
                     }
                     if (ok) {
-                        char* sp = (char*)data->unk38;
+                        char* sp = (char*)data->spell;
                         data->castTimer = ((float (*)(char*))vt(sp)[0x320 / 8])(sp);
                         Struct_14048f1d0_p4* p4 = (Struct_14048f1d0_p4*)BGSProcedureBase_ParameterArray_GetParam(params, 4, (char*)key);
                         Struct_14048f1d0_p4* p5 = (Struct_14048f1d0_p4*)BGSProcedureBase_ParameterArray_GetParam(params, 5, (char*)key);
@@ -603,9 +603,9 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                         float b = p4->unk10;
                         float r = BSRandom_Float(FMin(a, b), FMax(a, b));
                         data->castTimer = FMax(r, kFloat_0p5_copy3) + data->castTimer;
-                        data->unk14 = 3;
+                        data->castState = 3;
                     } else {
-                        data->unk18 = 0;
+                        data->findSpellError = 0;
                     }
                     if (tgt)
                         RefRelease((char*)tgt);
@@ -616,13 +616,13 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                     if (cs == 6 || (unsigned)(cs - 1) <= 3) {
                         data->castTimer = data->castTimer - ((Struct_14048f1d0_unk00*)ctx->params)->unk30;
                         ((void (*)(char*))vt((char*)caster)[0x98 / 8])((char*)caster);
-                        if (data->unk10 != 3 || !(0.0f >= data->castTimer))
+                        if (data->aimStatus != 3 || !(0.0f >= data->castTimer))
                             break;
-                        char* sp = (char*)data->unk38;
+                        char* sp = (char*)data->spell;
                         if (((int (*)(char*))vt(sp)[0x2A8 / 8])(sp) == 2) {
-                            --data->unk50;
+                            --data->remainingCastCount;
                             caster->InterruptCast(false);
-                            data->unk14 = 5;
+                            data->castState = 5;
                         } else if (cs == 3) {
                             if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
                                 crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
@@ -641,7 +641,7 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                             ad.f58 = 0;
                             ad.vftable = vtbl_1418058f8;
                             if (TESActionData_Process((char*)&ad))
-                                data->unk14 = 6;
+                                data->castState = 6;
                             ad.vftable = vtbl_1418058c0;
                             BSFixedString_Release(&ad.str30);
                             BSFixedString_Release(&ad.str28);
@@ -649,7 +649,7 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                         }
                     } else if (cs == 0 || (unsigned)(cs - 7) <= 2) {
                         MagicCaster_InterruptCast((char*)caster, false);
-                        data->unk14 = 1;
+                        data->castState = 1;
                     }
                     break;
                 }
@@ -659,11 +659,11 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                     if (t > 0.0f)
                         break;
                     if (!caster->currentSpell)
-                        data->unk14 = 2;
+                        data->castState = 2;
                     break;
                 }
                 case 5: {
-                    data->unk14 = 4;
+                    data->castState = 4;
                     Struct_14048f1d0_p4* p6 = (Struct_14048f1d0_p4*)BGSProcedureBase_ParameterArray_GetParam(params, 6, (char*)key);
                     Struct_14048f1d0_p4* p7 = (Struct_14048f1d0_p4*)BGSProcedureBase_ParameterArray_GetParam(params, 7, (char*)key);
                     float a = p6->unk10;
@@ -677,7 +677,7 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                     if (((unsigned)(cs - 3) & 0xFFFFFFFC) == 0 && cs != 5)
                         break;
                     MagicCaster_InterruptCast((char*)caster, false);
-                    data->unk14 = 1;
+                    data->castState = 1;
                     break;
                 }
                 default:
@@ -688,7 +688,7 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
 
         no_spell:
             if (fallbackOk)
-                data->unk14 = 1;
+                data->castState = 1;
             else
                 BGSProcessContext_SetNodeFailed((char*)ctx);
         }

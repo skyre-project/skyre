@@ -29,10 +29,10 @@ struct _A0x9d0d3146__IsTeleportDoorOnPath : public IMovementQueryPathFollowing__
     // flat union member was: const _A0x9d0d3146__IsTeleportDoorOnPath_vtbl* vtbl; // classhdr: vtable access
 
     void* unk08;                              // 08
-    int8_t unk10;                             // 10  std::int8_t
+    int8_t isDoorOnPath;                      // 10  std::int8_t  // src: GUESS (confidence: high) (result set when a teleport node on the path matches the searched door)
     unsigned char _pad_11[0x7];
 };
 
 static_assert(sizeof(_A0x9d0d3146__IsTeleportDoorOnPath) == 0x18, "_A0x9d0d3146__IsTeleportDoorOnPath layout");
 static_assert(offsetof(_A0x9d0d3146__IsTeleportDoorOnPath, unk08) == 0x08, "_A0x9d0d3146__IsTeleportDoorOnPath layout");
-static_assert(offsetof(_A0x9d0d3146__IsTeleportDoorOnPath, unk10) == 0x10, "_A0x9d0d3146__IsTeleportDoorOnPath layout");
+static_assert(offsetof(_A0x9d0d3146__IsTeleportDoorOnPath, isDoorOnPath) == 0x10, "_A0x9d0d3146__IsTeleportDoorOnPath layout");

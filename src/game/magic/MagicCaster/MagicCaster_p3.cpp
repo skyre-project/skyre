@@ -865,7 +865,7 @@ MagicProjectileSource* MagicCaster::FireProjectileFromSource() {
             if (!caster->IsInActiveCombat() && target && (char*)caster != ((char*)TESObjectREFR_pPlayerRefr)) {
                 Vec3 tmpPos = pos;  // src: GUESS (medium)
                 Vec3 tmpOut;  // src: GUESS (medium)
-                float* res = CombatUtilities_GetAngleToProjectedTarget(&tmpOut.x, &tmpPos.x, target, projBase->unk88, 0.0f, 2);  // src: GUESS (medium)
+                float* res = CombatUtilities_GetAngleToProjectedTarget(&tmpOut.x, &tmpPos.x, target, projBase->projectileSpeed, 0.0f, 2);  // src: GUESS (medium)
                 angles.x = res[0];
                 angles.y = res[1];
                 angles.z = res[2];
@@ -879,7 +879,7 @@ MagicProjectileSource* MagicCaster::FireProjectileFromSource() {
             if (target) {
                 Vec3 tmpPos = pos;  // src: GUESS (medium)
                 Vec3 tmpOut;  // src: GUESS (medium)
-                float* res = CombatUtilities_GetAngleToProjectedTarget(&tmpOut.x, &tmpPos.x, target, projBase->unk88, 0.0f, 2);  // src: GUESS (medium)
+                float* res = CombatUtilities_GetAngleToProjectedTarget(&tmpOut.x, &tmpPos.x, target, projBase->projectileSpeed, 0.0f, 2);  // src: GUESS (medium)
                 angles.x = res[0];
                 angles.y = res[1];
                 angles.z = res[2];
@@ -900,7 +900,7 @@ MagicProjectileSource* MagicCaster::FireProjectileFromSource() {
             if (target) {
                 Vec3 tmpPos = pos;  // src: GUESS (medium)
                 Vec3 tmpOut;  // src: GUESS (medium)
-                float* res = CombatUtilities_GetAngleToProjectedTarget(&tmpOut.x, &tmpPos.x, target, projBase->unk88, 0.0f, 2);  // src: GUESS (medium)
+                float* res = CombatUtilities_GetAngleToProjectedTarget(&tmpOut.x, &tmpPos.x, target, projBase->projectileSpeed, 0.0f, 2);  // src: GUESS (medium)
                 angles.x = res[0];
                 angles.y = res[1];
                 angles.z = res[2];
@@ -916,7 +916,7 @@ MagicProjectileSource* MagicCaster::FireProjectileFromSource() {
         targetPos.y = g_HighProcessData_ctor_float;
         targetPos.z = g_HighProcessData_ctor_float_2;
         if (CombatController_GetAimLocation_629f0((char*)cellOrController, this, (unsigned int*)&targetPos)) {
-            if (((projBase->unk80 >> 10) & 1) == 0) {
+            if (((projBase->projectileFlags >> 10) & 1) == 0) {
                 Vec3 diff;  // src: GUESS (medium)
                 diff.x = targetPos.x - pos.x;
                 diff.y = targetPos.y - pos.y;

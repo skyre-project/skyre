@@ -127,7 +127,7 @@ unsigned* CombatTargetSelectorStandard::GetTarget(uint32_t* out /* src: GUESS (m
     TESObjectREFR* refObj = nullptr;  // src: GUESS (medium)
     sub_14018ff80(&this->target, (char**)&refObj);
     refHold.refObj = (char*)refObj;
-    if (!CombatGroup_CheckTargetValid(*(void**)this->combatController, refObj) || (AITimer_fTimer - this->selectTimerStart) > this->unk2C) {
+    if (!CombatGroup_CheckTargetValid(*(void**)this->combatController, refObj) || (AITimer_fTimer - this->selectTimerStart) > this->selectInterval) {
         uint32_t newValue;  // src: GUESS (medium)
         CombatTargetSelectorStandard_FindBestTarget((char*)this, &newValue);
         float interval;  // src: GUESS (low)
@@ -138,7 +138,7 @@ unsigned* CombatTargetSelectorStandard::GetTarget(uint32_t* out /* src: GUESS (m
             interval = fCombatSelectTargetSwitchUpdateTime;
         }
         float now = AITimer_fTimer;  // src: GUESS (medium)
-        this->unk2C = interval;
+        this->selectInterval = interval;
         this->selectTimerStart = now;
     }
     *out = this->target;

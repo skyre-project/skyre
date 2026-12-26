@@ -77,8 +77,8 @@ struct HighProcessData {
     void* unk190;                             // 190  BSTSmartPointer<Data190>
     void* unk198;                             // 198  BSTSmartPointer<Data190>
     float cachedPathingLocation;              // 1A0  // src: GUESS (confidence: high) (BSPathingLocation filled and returned by GetCachedPathingLocation)
-    float unk1A4;                             // 1A4
-    float unk1A8;                             // 1A8
+    float cachedPathingLocationY;             // 1A4  // src: GUESS (confidence: medium) (compared with the reference's y position before reusing the cache)
+    float cachedPathingLocationZ;             // 1A8  // src: GUESS (confidence: medium) (compared with the reference's z position before reusing the cache)
     uint32_t unk1AC;                          // 1AC  std::uint32_t
     uint64_t unk1B0;                          // 1B0  std::uint64_t
     uint64_t unk1B8;                          // 1B8  std::uint64_t
@@ -277,8 +277,8 @@ static_assert(offsetof(HighProcessData, unk188) == 0x188, "HighProcessData layou
 static_assert(offsetof(HighProcessData, unk190) == 0x190, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, unk198) == 0x198, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, cachedPathingLocation) == 0x1A0, "HighProcessData layout");
-static_assert(offsetof(HighProcessData, unk1A4) == 0x1A4, "HighProcessData layout");
-static_assert(offsetof(HighProcessData, unk1A8) == 0x1A8, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, cachedPathingLocationY) == 0x1A4, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, cachedPathingLocationZ) == 0x1A8, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, unk1AC) == 0x1AC, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, unk1B0) == 0x1B0, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, unk1B8) == 0x1B8, "HighProcessData layout");

@@ -14,7 +14,7 @@ struct BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__market
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest(); // slot 000 (no vtable struct)
 
-    uint8_t unk08[16];                        // 08  std::uint8_t [0x10]
+    uint8_t operationProxy[16];               // 08  std::uint8_t [0x10]  // src: GUESS (confidence: high) (receiver of bnet_AsyncOperationProxy_Cancel)
     unsigned char _pad_18[0x30];
     uint8_t completionCallback[56];           // 48  std::uint8_t [0x38]  // src: GUESS (confidence: medium) (function object that cancel moves out and destroys around the async cancel)
     void* unk80;                              // 80
@@ -24,7 +24,7 @@ struct BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__market
 };
 
 static_assert(sizeof(BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest) == 0x98, "BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest layout");
-static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest, unk08) == 0x08, "BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest layout");
+static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest, operationProxy) == 0x08, "BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest, completionCallback) == 0x48, "BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest, unk80) == 0x80, "BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest layout");
 static_assert(offsetof(BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest, unk88) == 0x88, "BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest layout");

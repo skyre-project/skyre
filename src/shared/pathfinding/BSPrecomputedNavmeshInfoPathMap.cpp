@@ -232,9 +232,9 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(void* sectors__p) {
     SKD_FN(1411f06c0);
     BSPrecomputedNavmeshInfoPathMap* matrix /* src: GUESS (low) */ = this;
     Struct_1411f06c0_sectors* sectors /* src: GUESS (low) */ = (Struct_1411f06c0_sectors*)sectors__p;
-    unsigned* sizePtr = &matrix->unk10;  // src: GUESS (medium)
+    unsigned* sizePtr = &matrix->pathMatrixSize;  // src: GUESS (medium)
     unsigned curSize;  // src: GUESS (medium)
-    if (matrix->unk00) {
+    if (matrix->pathMatrix) {
         *sizePtr = 0;
         curSize = 0;
     } else {
@@ -247,10 +247,10 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(void* sectors__p) {
     void* allocFunctor[2];  // src: GUESS (medium)
     allocFunctor[0] = vtbl_1417e16e8;
     allocFunctor[1] = matrix;
-    if (BSTArrayBase_SetAllocSize(sizePtr, (void***)allocFunctor, matrix->unk08, curSize + total, 8)) {
+    if (BSTArrayBase_SetAllocSize(sizePtr, (void***)allocFunctor, matrix->pathMatrixCapacity, curSize + total, 8)) {
         uint64_t old = *sizePtr;  // src: GUESS (low)
         if (total) {
-            __stosq(&((unsigned long long*)matrix->unk00)[old], 0, total);
+            __stosq(&((unsigned long long*)matrix->pathMatrix)[old], 0, total);
             old = *sizePtr;
         }
         *sizePtr = (unsigned)old + total;
@@ -284,7 +284,7 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(void* sectors__p) {
     unsigned nodeCount = sectors->unk18;  // src: GUESS (medium)
     if (nodeCount) {
         do {
-            BSTHashMap_Insert_f1c00(&matrix->unk20, &((unsigned long long*)sectors->unk08)[(uint64_t)(idx++)], &outCount, &scratch);
+            BSTHashMap_Insert_f1c00(&matrix->infoMap, &((unsigned long long*)sectors->unk08)[(uint64_t)(idx++)], &outCount, &scratch);
             outCount = idx;
             nodeCount = sectors->unk18;
         } while (idx < nodeCount);
@@ -317,7 +317,7 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(void* sectors__p) {
                                     ((char**)*(void**)cell)[elemIdx] = (char*)itemI;
                                 }
                                 unsigned stride = matrix->infoMapCapacity - matrix->infoMapFreeCount;  // src: GUESS (medium)
-                                ((CellArray**)matrix->unk00)[i * stride + j] = cell;
+                                ((CellArray**)matrix->pathMatrix)[i * stride + j] = cell;
                             } else {
                                 PathContext ctx;  // src: GUESS (medium)
                                 PathResult res;  // src: GUESS (medium)
@@ -334,7 +334,7 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(void* sectors__p) {
                                     CellArray* cell = new CellArray();  // src: GUESS (medium)
                                     BSTArray_unsigned_long_long_Assign(&res, cell);
                                     unsigned stride = matrix->infoMapCapacity - matrix->infoMapFreeCount;  // src: GUESS (medium)
-                                    ((CellArray**)matrix->unk00)[i * stride + j] = cell;
+                                    ((CellArray**)matrix->pathMatrix)[i * stride + j] = cell;
                                 }
                             }
                         }

@@ -605,7 +605,7 @@ float MovementAgentPathFollowerStandard::ComputeDistanceToCurrentGoal(float scal
     float result = ((BSPathingSolution*)followerState)->ComputeDistanceBetweenParameters(scale, lastIndex);  // src: GUESS (medium)
     MovementPathRecord* curState = this->path;  // src: GUESS (medium)
     // only measure when the state flags are clear and the cursor sits on the last entry
-    if (!curState->unkA8 && !curState->unkA9 && curState->lastLoadedVirtualNodeIndex == curState->unk80 - 1) {
+    if (!curState->unkA8 && !curState->unkA9 && curState->lastLoadedVirtualNodeIndex == curState->virtualNodeCount - 1) {
         int entryCount = curState->pathNodeCount;  // src: GUESS (medium)
         float* refPoint = (float*)this->request;  // src: GUESS (medium)
         float* lastEntry;  // src: GUESS (medium)
@@ -705,7 +705,7 @@ double MovementAgentPathFollowerStandard::GetPathEndThreshold() {
                 Struct_141204080* node = (Struct_141204080*)ARRAY_ELEMENT(Struct_1411d1bb0_unk90_el, pathData->pathNodes, (unsigned)(count - 1));  // src: GUESS (low) 0x48-byte entries
                 if (node == 0 ||
                     (!pathData->unkA8 &&
-                     pathData->lastLoadedVirtualNodeIndex == pathData->unk80 - 1 &&
+                     pathData->lastLoadedVirtualNodeIndex == pathData->virtualNodeCount - 1 &&
                      !BSPathingNode_IsTeleportDoorNode(node))) {
                     return ((double (*)(void* a, float b))IMovementState_DenormalizeSpeed)((void*)this->movementState,
                                                                                            ((PathingRequest*)this->request)->goal.normalizeSpeedAtGoal);
@@ -754,7 +754,7 @@ void MovementAgentPathFollowerStandard::UpdateGoalValue(Opaque_1411d1c80_queryCt
                     Struct_141204080* lastEntry = (Struct_141204080*)&((Struct_1411d1c80_rec*)table->pathNodes)[count - 1];  // src: GUESS (medium)
                     if (!lastEntry ||
                         (!table->unkA8 &&
-                         table->lastLoadedVirtualNodeIndex == table->unk80 - 1 &&
+                         table->lastLoadedVirtualNodeIndex == table->virtualNodeCount - 1 &&
                          !BSPathingNode_IsTeleportDoorNode(lastEntry))) {
                         PathingRequest* cfg = this->request;  // src: GUESS (medium)
                         fallback = ((float (*)(IMovementInterface* self, float v))IMovementState_DenormalizeSpeed)((IMovementInterface*)(this->movementState), cfg->goal.normalizeSpeedAtGoal);

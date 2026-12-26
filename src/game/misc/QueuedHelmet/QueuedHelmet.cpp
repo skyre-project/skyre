@@ -217,7 +217,7 @@ void QueuedHelmet::DoOnCollectionFinished() {
     SKD_FN(140192b90);
     QueuedHelmet* const self_ = this;
     TagScope ts(0x68);
-    if (self_->unk0C == 6)
+    if (self_->taskState == 6)
         return;
 
     s64 nodeRef = 0;  // out-param filled by sub_14017ebe0

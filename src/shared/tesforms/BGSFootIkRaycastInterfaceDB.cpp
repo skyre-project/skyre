@@ -230,9 +230,9 @@ char* BGSFootIkRaycastInterfaceDB::RequestImpl(uint64_t apCharacterC /* name src
     unsigned hash = 0;
     BSCRC32_CRC_8Bytes(&hash, key);
 
-    TableEntry* entries = (TableEntry*)this->unk38;
+    TableEntry* entries = (TableEntry*)this->tableEntries;
     if (entries) {
-        uint32_t mask = this->unk1C - 1;
+        uint32_t mask = this->tableCapacity - 1;
         TableEntry* cur = &entries[hash & mask];
         if (cur->next != nullptr) {
             do {
@@ -288,7 +288,7 @@ char* BGSFootIkRaycastInterfaceDB::RequestImpl(uint64_t apCharacterC /* name src
                     break;
                 }
                 cur = cur->next;
-            } while (cur != (TableEntry*)this->unk28);
+            } while (cur != (TableEntry*)this->tableSentinel);
         }
     }
     return result;

@@ -38,7 +38,7 @@ extern "C" __int64 sub_1405d4290(_A0x9a252de4__DispelEffectFunctor* ctx /* src: 
     if (canDispel) {
     LABEL_9:
         // ActiveEffect::Dispel; the force flag is read from ctx+8.
-        ActiveEffect_Dispel(effect, ctx->unk08);
+        ActiveEffect_Dispel(effect, ctx->isForced);
     }
     return 1;
 }

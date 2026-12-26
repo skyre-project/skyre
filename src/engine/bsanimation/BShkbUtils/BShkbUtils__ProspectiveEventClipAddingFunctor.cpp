@@ -158,7 +158,7 @@ extern "C" char DAT_141a08db8[];
 unsigned int BShkbUtils__ProspectiveEventClipAddingFunctor::VisitNodeTargets(char* cursor /* src: GUESS (low) */, char* query /* src: GUESS (low) */, char* node /* src: GUESS (low) */, char* leafSink /* src: GUESS (low) */) {
     SKD_FN(140be3ac0);
     unsigned char anyHit = 0;  // src: GUESS (medium) accumulated "found a hit" result
-    if (this->hasReachedTargetDepth || this->unk18 >= ((Struct_140be3ac0_unk10*)this->unk10)->unk18)
+    if (this->hasReachedTargetDepth || this->currentDepth >= ((Struct_140be3ac0_unk10*)this->targetPath)->unk18)
         return (unsigned int)(unsigned char)(anyHit);
     Scrap candidates;  // src: GUESS (medium) BSScrapArray of pending candidates
     candidates.alloc = 0;
@@ -171,15 +171,15 @@ unsigned int BShkbUtils__ProspectiveEventClipAddingFunctor::VisitNodeTargets(cha
     BSTArrayBase_InitialReserve(&candidates.size, &f, 5, 0x18);
     f.vtbl = vtbl_1417e1408;
     unsigned maxDepth = ((Struct_140be3ac0_node*)node)->unk08 ? (unsigned)((Struct_140be3ac0_node*)node)->unk0A : 0xffffffffu;  // src: GUESS (low)
-    if (hkbStateMachine_CollectActiveTransitionTargets(cursor, query, maxDepth, ((unsigned*)((Struct_140be3ac0_unk10*)this->unk10)->unk08)[this->unk18], &candidates)) {
+    if (hkbStateMachine_CollectActiveTransitionTargets(cursor, query, maxDepth, ((unsigned*)((Struct_140be3ac0_unk10*)this->targetPath)->unk08)[this->currentDepth], &candidates)) {
         ((Struct_140be3ac0_node*)node)->unk04 = 0x3f800000;
-        unsigned newDepth = ++this->unk18;  // src: GUESS (low) depth after descending
+        unsigned newDepth = ++this->currentDepth;  // src: GUESS (low) depth after descending
         unsigned count = candidates.size;  // src: GUESS (medium) candidate count
         if (count) {
             unsigned long long i = 0;  // src: GUESS (medium) outer loop index
             do {
                 Struct_140be3ac0_entry* entry = (Struct_140be3ac0_entry*)&((Struct_140be3ac0_data_el*)candidates.data)[i];  // src: GUESS (medium) current 0x18-byte candidate
-                if (this->unk18 == ((Struct_140be3ac0_unk10*)this->unk10)->unk18) {
+                if (this->currentDepth == ((Struct_140be3ac0_unk10*)this->targetPath)->unk18) {
                     this->hasReachedTargetDepth = 1;
                     hkbStateMachine* stateMachine = (hkbStateMachine*)(entry->unk00);  // src: GUESS (medium)
                     if (stateMachine) {
@@ -219,9 +219,9 @@ unsigned int BShkbUtils__ProspectiveEventClipAddingFunctor::VisitNodeTargets(cha
                 }
                 i = (unsigned)(i + 1);
             } while ((unsigned)i < count);
-            newDepth = this->unk18;
+            newDepth = this->currentDepth;
         }
-        this->unk18 = newDepth - 1;
+        this->currentDepth = newDepth - 1;
     }
     if (candidates.data) {
         BSScrapArrayAllocator_Deallocate(&candidates);

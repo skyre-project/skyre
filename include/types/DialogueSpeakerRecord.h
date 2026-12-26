@@ -16,8 +16,8 @@ struct DialogueSpeakerRecord {
     unsigned char _pad_0[0x18];
     void* unk18;                              // 18  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_20[0x10];
-    Struct_1405efe90* unk30;                  // 30  (retail code: Struct_1405efe90)
-    void* unk38;                              // 38
+    Struct_1405efe90* topicInfo;              // 30  (retail code: Struct_1405efe90)  // src: GUESS (confidence: medium) (assigned to the manager's rootTopicInfo and its flags are tested)
+    void* topic;                              // 38  // src: GUESS (confidence: high) (passed to SetSayToTopic and used to create the dialogue item)
     DialogueSoundQueueNode* topicRecord;      // 40  // src: GUESS (confidence: medium) +0x40 (old: unk40)
     unsigned char _pad_48[0x8];
     void* unk50;                              // 50
@@ -25,7 +25,7 @@ struct DialogueSpeakerRecord {
 
 static_assert(sizeof(DialogueSpeakerRecord) == 0x58, "DialogueSpeakerRecord layout");
 static_assert(offsetof(DialogueSpeakerRecord, unk18) == 0x18, "DialogueSpeakerRecord layout");
-static_assert(offsetof(DialogueSpeakerRecord, unk30) == 0x30, "DialogueSpeakerRecord layout");
-static_assert(offsetof(DialogueSpeakerRecord, unk38) == 0x38, "DialogueSpeakerRecord layout");
+static_assert(offsetof(DialogueSpeakerRecord, topicInfo) == 0x30, "DialogueSpeakerRecord layout");
+static_assert(offsetof(DialogueSpeakerRecord, topic) == 0x38, "DialogueSpeakerRecord layout");
 static_assert(offsetof(DialogueSpeakerRecord, topicRecord) == 0x40, "DialogueSpeakerRecord layout");
 static_assert(offsetof(DialogueSpeakerRecord, unk50) == 0x50, "DialogueSpeakerRecord layout");

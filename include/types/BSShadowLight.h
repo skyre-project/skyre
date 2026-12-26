@@ -101,7 +101,7 @@ static_assert(offsetof(BSShadowLight, unk0C) == 0x0C, "BSShadowLight layout");
 static_assert(offsetof(BSShadowLight, luminance) == 0x10, "BSShadowLight layout");
 static_assert(offsetof(BSShadowLight, lodDimmer) == 0x14, "BSShadowLight layout");
 static_assert(offsetof(BSShadowLight, geomList) == 0x18, "BSShadowLight layout");
-static_assert(offsetof(BSShadowLight, unk038) == 0x38, "BSShadowLight layout");
+static_assert(offsetof(BSShadowLight, lensFlareFrames) == 0x38, "BSShadowLight layout");
 static_assert(offsetof(BSShadowLight, lensFlareIndex) == 0x40, "BSShadowLight layout");
 static_assert(offsetof(BSShadowLight, pointLight) == 0x44, "BSShadowLight layout");
 static_assert(offsetof(BSShadowLight, ambientLight) == 0x45, "BSShadowLight layout");

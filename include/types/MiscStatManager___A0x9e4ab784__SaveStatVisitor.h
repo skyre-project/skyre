@@ -14,11 +14,11 @@ struct MiscStatManager___A0x9e4ab784__SaveStatVisitor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~MiscStatManager___A0x9e4ab784__SaveStatVisitor(); // slot 000 (no vtable struct)
 
-    void* unk08;                              // 08
+    void* saveBuffer;                         // 08  // src: GUESS (confidence: high) (every stat is written into this save game buffer)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned WriteStringFlagAndValue(const char** strPtr /* src: GUESS (medium) */, long long reserved /* src: GUESS (low) */, char byteValue /* src: GUESS (medium) */, unsigned dwordValue /* src: GUESS (medium) */); // sub_1406655d0
 };
 
 static_assert(sizeof(MiscStatManager___A0x9e4ab784__SaveStatVisitor) == 0x10, "MiscStatManager___A0x9e4ab784__SaveStatVisitor layout");
-static_assert(offsetof(MiscStatManager___A0x9e4ab784__SaveStatVisitor, unk08) == 0x08, "MiscStatManager___A0x9e4ab784__SaveStatVisitor layout");
+static_assert(offsetof(MiscStatManager___A0x9e4ab784__SaveStatVisitor, saveBuffer) == 0x08, "MiscStatManager___A0x9e4ab784__SaveStatVisitor layout");

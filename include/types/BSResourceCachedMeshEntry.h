@@ -12,11 +12,11 @@
 
 struct BSResourceCachedMeshEntry {
     int64_t unk00;                            // 00  std::int64_t
-    int32_t unk08;                            // 08  std::int32_t
-    int32_t unk0C;                            // 0C  std::int32_t
+    int32_t dirCRC;                           // 08  std::int32_t  // src: GUESS (confidence: medium) (compared with the third word of the resource ID built from the mesh path)
+    int32_t stateAndRefCount;                 // 0C  std::int32_t  // src: GUESS (confidence: medium) (state bits tested under mask 0x70000000, low part incremented when the entry is returned)
 };
 
 static_assert(sizeof(BSResourceCachedMeshEntry) == 0x10, "BSResourceCachedMeshEntry layout");
 static_assert(offsetof(BSResourceCachedMeshEntry, unk00) == 0x00, "BSResourceCachedMeshEntry layout");
-static_assert(offsetof(BSResourceCachedMeshEntry, unk08) == 0x08, "BSResourceCachedMeshEntry layout");
-static_assert(offsetof(BSResourceCachedMeshEntry, unk0C) == 0x0C, "BSResourceCachedMeshEntry layout");
+static_assert(offsetof(BSResourceCachedMeshEntry, dirCRC) == 0x08, "BSResourceCachedMeshEntry layout");
+static_assert(offsetof(BSResourceCachedMeshEntry, stateAndRefCount) == 0x0C, "BSResourceCachedMeshEntry layout");

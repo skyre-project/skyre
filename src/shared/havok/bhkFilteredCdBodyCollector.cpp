@@ -72,7 +72,7 @@ void bhkFilteredCdBodyCollector::addCdBodyPair(char* ctx /* src: GUESS (low) */,
 
     bool found = false;  // src: GUESS (high)
     int i = 0;  // src: GUESS (high)
-    if (this->unk18 > 0) {
+    if (this->hitCount > 0) {
         size_t offset = 0;  // src: GUESS (high)
         // scan the entry array for the root node; stop as soon as it is found
         do {
@@ -82,12 +82,12 @@ void bhkFilteredCdBodyCollector::addCdBodyPair(char* ctx /* src: GUESS (low) */,
             // climb to the top of the rootNode parent chain
             for (Struct_14109f090_p* p = (Struct_14109f090_p*)((Struct_14109f090_rootNode*)rootNode)->unk18; p != nullptr; p = (Struct_14109f090_p*)p->unk18)  // src: GUESS (medium)
                 root = (char*)p;
-            char* base = (char*)this->unk10;  // src: GUESS (medium)
+            char* base = (char*)this->hits;  // src: GUESS (medium)
             if (root == ((Struct_14109f090_base*)((char*)base + offset))->unk10)
                 found = true;
             ++i;
             offset += 0x20;
-        } while (i < this->unk18);
+        } while (i < this->hitCount);
 
         if (found)
             return;

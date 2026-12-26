@@ -63,13 +63,13 @@ void* CombatBehaviorContextRangedMovement::Enter() {
         float floatMax = *(float*)&floatMaxBits;  // src: GUESS (medium)
         obj = obj->Construct((CombatController*)owner->unk20, 2, floatMax, true);
     }
-    old = (NiRefObject*)slot->unk00;
-    if (slot->unk00 != obj) {
+    old = (NiRefObject*)slot->aimController;
+    if (slot->aimController != obj) {
         if (obj)
             _InterlockedIncrement((volatile long*)&obj->_refCount);
-        slot->unk00 = obj;
+        slot->aimController = obj;
         if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
             old->DeleteThis();
     }
-    return (*(void* (**)(void*))(*(char**)slot->unk00 + 0x40))(slot->unk00);
+    return (*(void* (**)(void*))(*(char**)slot->aimController + 0x40))(slot->aimController);
 }

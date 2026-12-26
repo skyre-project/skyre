@@ -546,7 +546,7 @@ static __forceinline void DrawStripParticles(BSGeometry* particles) {
 // The vertices are copied to the graphics card once a frame.
 static __forceinline void DrawDynamicShape(BSDynamicTriShape* shape) {
     DynamicBuffer* buffer = (DynamicBuffer*)shape->rendererData;
-    unsigned int* offset = &shape->unk178;
+    unsigned int* offset = &shape->dynamicDataOffset;
     if (shape->frameCount != g_BSGraphics_Renderer_End_count) {
         shape->frameCount = g_BSGraphics_Renderer_End_count;
         void* target = sub_14100c6d0(&BSGraphics_gRenderer, shape, buffer, offset, 0);

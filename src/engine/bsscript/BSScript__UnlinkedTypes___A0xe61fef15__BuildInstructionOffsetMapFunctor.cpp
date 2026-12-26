@@ -12,8 +12,8 @@ extern "C" void BSScrapArray_Free(void* p);  // 1414dc490
 long long BSScript__UnlinkedTypes___A0xe61fef15__BuildInstructionOffsetMapFunctor::sub_1414dbcf0(long long unused /* src: GUESS (high) */, int value /* src: GUESS (low) */) {
     SKD_FN(1414dbcf0);
     char out;  // src: GUESS (low)
-    int* counter = (int*)&this->unk08;  // src: GUESS (medium)
-    BSTScatterTable_Insert_dc150((char*)SCATTER_BODY(&this->unk10), &value, counter, &out);
+    int* counter = (int*)&this->instructionIndex;  // src: GUESS (medium)
+    BSTScatterTable_Insert_dc150((char*)SCATTER_BODY(&this->instructionIndexMap), &value, counter, &out);
     // Counter at this+8 is bumped after the helper call, so it records the append.
     ++*counter;
     return 1;

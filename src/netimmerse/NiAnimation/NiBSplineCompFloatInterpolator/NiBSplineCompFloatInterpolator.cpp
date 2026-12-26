@@ -173,7 +173,7 @@ unsigned int NiBSplineCompFloatInterpolator::Update(float time /* src: GUESS (hi
     int handle = this->floatCPHandle;  // src: GUESS (medium)
     if (handle != 0xFFFF) {
         float normalizedTime = (time - this->startTime) / (this->endTime - this->startTime);  // src: GUESS (medium)
-        NiBSplineData_GetCompactedValueDegree3(this->splineData, normalizedTime, &this->floatValue, 1, (void*)this->unk28, handle,
+        NiBSplineData_GetCompactedValueDegree3(this->splineData, normalizedTime, &this->floatValue, 1, (void*)this->basisData, handle,
                                                this->compactOffset, this->compactRange);
     }
     *outValue = *(int*)&this->floatValue;

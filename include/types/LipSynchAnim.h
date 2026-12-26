@@ -23,6 +23,6 @@ struct LipSynchAnim {
     uint64_t unk30;                          // 30
     uint64_t unk38;                          // 38
     unsigned char _pad_40[0x80];
-    uint32_t unkC0;                          // C0
+    uint32_t nextQueueIndex;                 // C0  // src: GUESS (confidence: medium) (advanced modulo 8 to pick which of the eight slots to drain)
 };
-static_assert(offsetof(LipSynchAnim, unkC0) == 0xC0, "LipSynchAnim layout");
+static_assert(offsetof(LipSynchAnim, nextQueueIndex) == 0xC0, "LipSynchAnim layout");

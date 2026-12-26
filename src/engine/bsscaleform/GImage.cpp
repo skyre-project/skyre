@@ -92,7 +92,7 @@ DecodedImageSurface* GImage::ReadPng(long long* stream /* src: GUESS (high) */, 
         png_destroy_read_struct(&ctx, &ctx.h2, 0);
         return nullptr;
     }
-    long long pixels = surface->unk20;  // src: GUESS (medium) pixel buffer base
+    long long pixels = surface->pixels;  // src: GUESS (medium) pixel buffer base
     long long rowTable = (*(long long (**)(long long*, unsigned long long, int))(*qword_143275AE0 + 0x50))(qword_143275AE0, 8ull * ctx.count, 0);  // src: GUESS (high) row-pointer table
     if (rowTable) {
         // fill one pointer per row, each row starting rowStride bytes after the last
@@ -105,7 +105,7 @@ DecodedImageSurface* GImage::ReadPng(long long* stream /* src: GUESS (high) */, 
         (*(void (**)(long long*, long long))(*qword_143275AE0 + 0x60))(qword_143275AE0, rowTable);
         if (ok) {
             result = surface;
-            ++surface->unk08;
+            ++surface->refCount;
         }
     } else {
         png_destroy_read_struct(&ctx, &ctx.h2, 0);

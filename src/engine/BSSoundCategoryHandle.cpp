@@ -24,12 +24,12 @@ void BSSoundCategoryHandle::Pause(unsigned short value /* src: GUESS (low) */) {
     SKD_FN(140cd48f0);
     BSSoundCategoryHandle* slot /* src: GUESS (medium) */ = this;
     unsigned short copy = value;  // src: GUESS (low)
-    BSISoundCategory* obj = (BSISoundCategory*)slot->unk00;  // src: GUESS (medium) [retyped obj -> BSISoundCategory: GUESS (confidence: medium), read off the code]
+    BSISoundCategory* obj = (BSISoundCategory*)slot->category;  // src: GUESS (medium) [retyped obj -> BSISoundCategory: GUESS (confidence: medium), read off the code]
     if (obj) {
         // vfunc+0x48 is not in BSAudio_vtbl for this object type, so it stays a raw call
         obj->SetCategoryPaused(true);
         BSAudioManager* manager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (high)
-        BSAudioManager_CategoryFade(manager, slot->unk00, copy, 5);
+        BSAudioManager_CategoryFade(manager, slot->category, copy, 5);
     }
 }
 

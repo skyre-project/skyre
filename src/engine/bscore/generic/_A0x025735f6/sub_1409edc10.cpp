@@ -57,11 +57,11 @@ extern "C" bool sub_1409edc10(_A0x025735f6__ActiveMagicEffectEventArguments* sel
     TagScope tag(0x14);
     BSTArray_T_SetSize(out, 2u);
 
-    Struct_1409edc10_pForms* pForms = (Struct_1409edc10_pForms*)self->unk08;  // src: GUESS (medium)
+    Struct_1409edc10_pForms* pForms = (Struct_1409edc10_pForms*)self->effectEvent;  // src: GUESS (medium)
     char* f1 = (char*)pForms->unk08;  // src: GUESS (medium)
     char* c1 = (f1 && (unsigned char)f1[0x1A] == 0x3E) ? f1 : nullptr;  // src: GUESS (medium)
     if (c1) {
-        Variant v(c1, (char*)self->unk10);  // src: GUESS (medium)
+        Variant v(c1, (char*)self->virtualMachine);  // src: GUESS (medium)
         BSScript_Variable_Assign(out->data, v.d);
     } else {
         unsigned long long* dst = out->data;  // src: GUESS (medium)
@@ -69,11 +69,11 @@ extern "C" bool sub_1409edc10(_A0x025735f6__ActiveMagicEffectEventArguments* sel
         BSScript_Variable_Assign(dst, def);
     }
 
-    Struct_1409edc10_pForms* pForms2 = (Struct_1409edc10_pForms*)self->unk08;  // src: GUESS (medium)
+    Struct_1409edc10_pForms* pForms2 = (Struct_1409edc10_pForms*)self->effectEvent;  // src: GUESS (medium)
     char* f0 = (char*)pForms2->unk00;  // src: GUESS (medium)
     char* c0 = (f0 && (unsigned char)f0[0x1A] == 0x3E) ? f0 : nullptr;  // src: GUESS (medium)
     if (c0) {
-        Variant v(c0, (char*)self->unk10);  // src: GUESS (medium)
+        Variant v(c0, (char*)self->virtualMachine);  // src: GUESS (medium)
         BSScript_Variable_Assign(out->data + 2, v.d);
     } else {
         unsigned long long* dst = out->data;  // src: GUESS (medium)

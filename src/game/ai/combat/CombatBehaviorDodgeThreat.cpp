@@ -308,10 +308,10 @@ void CombatBehaviorDodgeThreat::Update() {
     } else {
         float now = AITimer_fTimer;  // src: GUESS (medium)
         Struct_14087e6b0_node* node;  // src: GUESS (medium)
-        if (now - detectState->waitTimer > detectState->unk24 ||
+        if (now - detectState->waitTimer > detectState->waitDuration ||
             (node = (Struct_14087e6b0_node*)detectState->threat) == nullptr) {
             CombatBehaviorThread_Ascend(state_tls6a0);
-        } else if (now - detectState->checkThreatTimer > detectState->unk2C) {
+        } else if (now - detectState->checkThreatTimer > detectState->checkThreatInterval) {
             if (node->unk10 == 0) {
                 CombatBehaviorThread_Ascend(state_tls6a0);
                 now = AITimer_fTimer;
@@ -326,7 +326,7 @@ void CombatBehaviorDodgeThreat::Update() {
                 }
             }
             detectState->checkThreatTimer = now;
-            *(unsigned int*)&detectState->unk2C = 0x3DCCCCCDu;
+            *(unsigned int*)&detectState->checkThreatInterval = 0x3DCCCCCDu;
         }
     }
 }
@@ -362,7 +362,7 @@ void CombatBehaviorDodgeThreat::LoadGame(BGSLoadGameBuffer* src /* src: GUESS (m
     Opaque_14087eab0_cached* cached = (Opaque_14087eab0_cached*)CombatThreatMap_GetThreat(((Struct_14087eab0_DAT_143254a78*)pCombatManager)->unk28, count);  // src: GUESS (low)
     setRc((char*)&self->threat, cached);
     PathingStreamLoadGame_ctor((PathingStreamLoadGame*)&frame, src);
-    (*(void (**)(void*, char*))((char*)frame.vt[0] + 0x68))(&frame, (char*)&self->unk08);
+    (*(void (**)(void*, char*))((char*)frame.vt[0] + 0x68))(&frame, (char*)&self->pathingRequest);
 }
 
 // sub_14087e8b0  name: CombatBehaviorDodgeThreat::Exit  // src: LE_MAP (?Exit@CombatBehaviorDodgeThreat@@QAEXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.3, 3.6 above the next one)

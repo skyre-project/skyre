@@ -142,7 +142,7 @@ __forceinline void SetMemberBuiltin(char* obj, char* ctx, const char* name, size
     Obj* strObj = s;
     s->refCount++;
     typedef void (*SetFn)(char*, char*, Obj**, GASValue*, char*);
-    (*(SetFn*)(*(char**)&((GASObject*)obj)->unk20 + 0x18))((char*)&((GASObject*)obj)->unk20, ctx, &strObj, val, flagsSlot);
+    (*(SetFn*)(*(char**)&((GASObject*)obj)->objectInterfaceVtable + 0x18))((char*)&((GASObject*)obj)->objectInterfaceVtable, ctx, &strObj, val, flagsSlot);
     if (--strObj->refCount == 0)
         GASStringNode_ReleaseNode(strObj);
 }
@@ -154,7 +154,7 @@ __forceinline void SetMemberCStr(char* obj, char* ctx, const char* name, GASValu
     Obj* strObj = s;
     s->refCount++;
     typedef void (*SetFn)(char*, char*, Obj**, GASValue*, char*);
-    (*(SetFn*)(*(char**)&((GASObject*)obj)->unk20 + 0x18))((char*)&((GASObject*)obj)->unk20, ctx, &strObj, val, flagsSlot);
+    (*(SetFn*)(*(char**)&((GASObject*)obj)->objectInterfaceVtable + 0x18))((char*)&((GASObject*)obj)->objectInterfaceVtable, ctx, &strObj, val, flagsSlot);
     if (--strObj->refCount == 0)
         GASStringNode_ReleaseNode(strObj);
 }
@@ -204,8 +204,8 @@ extern "C" void sub_140dd0340(Struct_140dd0340_a1* a1) {
     flagsSlot = 0;
     val1.u.num = heightVal;
     typedef void (*SetFnRaw)(char*, char*, char*, GASValue*, char*);
-    (*(SetFnRaw*)((Struct_140dd0340_unk20*)obj->unk20)->unk18)(
-        (char*)&obj->unk20,
+    (*(SetFnRaw*)((Struct_140dd0340_unk20*)obj->objectInterfaceVtable)->unk18)(
+        (char*)&obj->objectInterfaceVtable,
         (char*)ctx2,
         (char*)&ctx2->unkF0->unk408,
         &val1,

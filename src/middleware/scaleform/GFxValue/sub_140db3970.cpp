@@ -232,10 +232,10 @@ extern "C" GASFunctionRef* sub_140db3970(GASFunctionRef* functionRef, Struct_140
 
     GASCFunctionObject* g = (GASCFunctionObject*)object->unk550;
     ((unsigned char*)&propertyFlags)[0] = 0;
-    Struct_140d17a90* vt2 = (Struct_140d17a90*)g->unk20;
+    Struct_140d17a90* vt2 = (Struct_140d17a90*)g->objectInterfaceVtable;
     unsigned char tmp[0x20];
     unsigned char* r = GASValue_ctor_0baa0(tmp, functionRef);
-    (((void (*)(char*, CtxVal*, char*, unsigned char*, unsigned int*))vt2->unk50))((char*)&g->unk20, &stringContext, (char*)&object->unk28, r, &propertyFlags);
+    (((void (*)(char*, CtxVal*, char*, unsigned char*, unsigned int*))vt2->unk50))((char*)&g->objectInterfaceVtable, &stringContext, (char*)&object->unk28, r, &propertyFlags);
     GASValue_dtor((char*)tmp);
     ReleaseMasked((char*)pthis);
     return functionRef;

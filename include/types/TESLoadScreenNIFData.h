@@ -19,7 +19,7 @@ struct TESLoadScreenNIFData {
     uint16_t flags;                           // 12  std::uint16_t  // src: GUESS (confidence: medium) +0x12 (old: unk12)
     uint16_t subobjectCount;                  // 14  std::uint16_t  // src: GUESS (confidence: medium) +0x14 (old: unk14)
     unsigned char _pad_16[0x2];
-    uint8_t unk18[16];                        // 18  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t translationOffset[16];            // 18  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (vector passed to the loading screen model as its translation offset)
     void* nifLink;                            // 28  // src: GUESS (confidence: medium) +0x28 (old: unk28)
 };
 
@@ -31,5 +31,5 @@ static_assert(offsetof(TESLoadScreenNIFData, offsetY) == 0x0E, "TESLoadScreenNIF
 static_assert(offsetof(TESLoadScreenNIFData, scaleX) == 0x10, "TESLoadScreenNIFData layout");
 static_assert(offsetof(TESLoadScreenNIFData, flags) == 0x12, "TESLoadScreenNIFData layout");
 static_assert(offsetof(TESLoadScreenNIFData, subobjectCount) == 0x14, "TESLoadScreenNIFData layout");
-static_assert(offsetof(TESLoadScreenNIFData, unk18) == 0x18, "TESLoadScreenNIFData layout");
+static_assert(offsetof(TESLoadScreenNIFData, translationOffset) == 0x18, "TESLoadScreenNIFData layout");
 static_assert(offsetof(TESLoadScreenNIFData, nifLink) == 0x28, "TESLoadScreenNIFData layout");

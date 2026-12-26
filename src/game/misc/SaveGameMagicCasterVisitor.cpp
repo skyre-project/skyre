@@ -13,16 +13,16 @@ char SaveGameMagicCasterVisitor::operator()(long long aeCastingSource /* name sr
     SKD_FN(1406bbc70);
     unsigned idx = aeCastingSource;  // src: GUESS (medium)
     if (this->trackMode) {
-        if (Actor_GetMagicCasterAt(this->unk08, aeCastingSource)) {
+        if (Actor_GetMagicCasterAt(this->actor, aeCastingSource)) {
             // set this bit in the +0x10 mask byte
-            unsigned char setBits = this->unk10;  // src: GUESS (medium)
+            unsigned char setBits = this->casterMask;  // src: GUESS (medium)
             setBits |= (unsigned char)(1u << idx);
-            this->unk10 = setBits;
+            this->casterMask = setBits;
             return 1;
         }
-    } else if (((unsigned char)(1u << idx) & (unsigned char)this->unk10) != 0) {
+    } else if (((unsigned char)(1u << idx) & (unsigned char)this->casterMask) != 0) {
         // bit is set: save the caster resolved for this index
-        MagicCaster* caster = Actor_GetMagicCasterAt(this->unk08, idx);  // src: GUESS (medium)
+        MagicCaster* caster = Actor_GetMagicCasterAt(this->actor, idx);  // src: GUESS (medium)
         caster->SaveGame((BGSSaveGameBuffer*)this->buffer);
     }
     return 1;

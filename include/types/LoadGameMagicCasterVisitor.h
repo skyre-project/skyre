@@ -29,8 +29,8 @@ struct LoadGameMagicCasterVisitor : public SaveLoadMagicCasterVisitor {
 
     // flat union member was: const LoadGameMagicCasterVisitor_vtbl* vtbl;  // classhdr: vtable access
 
-    TESObjectREFR* unk08;                     // 08  (run time: TESObjectREFR)
-    uint8_t unk10;                            // 10  std::uint8_t
+    TESObjectREFR* casterRef;                 // 08  (run time: TESObjectREFR)  // src: GUESS (confidence: medium) (the reference whose magic caster for each source is loaded)
+    uint8_t castingSourceMask;                // 10  std::uint8_t  // src: GUESS (confidence: high) (bit per casting source, tested before loading that caster)
     unsigned char _pad_11[0x7];
     void* buffer;                             // 18  // src: FO4_PDB +0x18 (old: unk18)
 
@@ -40,6 +40,6 @@ struct LoadGameMagicCasterVisitor : public SaveLoadMagicCasterVisitor {
 };
 
 static_assert(sizeof(LoadGameMagicCasterVisitor) == 0x20, "LoadGameMagicCasterVisitor layout");
-static_assert(offsetof(LoadGameMagicCasterVisitor, unk08) == 0x08, "LoadGameMagicCasterVisitor layout");
-static_assert(offsetof(LoadGameMagicCasterVisitor, unk10) == 0x10, "LoadGameMagicCasterVisitor layout");
+static_assert(offsetof(LoadGameMagicCasterVisitor, casterRef) == 0x08, "LoadGameMagicCasterVisitor layout");
+static_assert(offsetof(LoadGameMagicCasterVisitor, castingSourceMask) == 0x10, "LoadGameMagicCasterVisitor layout");
 static_assert(offsetof(LoadGameMagicCasterVisitor, buffer) == 0x18, "LoadGameMagicCasterVisitor layout");

@@ -28,10 +28,10 @@ struct _A0x025735f6__TrapHitArguments : public BSScript__IFunctionArguments {
 
     // flat union member was: const _A0x025735f6__TrapHitArguments_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* trapHitEvent;                       // 08  // src: GUESS (confidence: high) (the sender passes the trap hit event, whose members become the arguments)
     void* unk10;                              // 10
 };
 
 static_assert(sizeof(_A0x025735f6__TrapHitArguments) == 0x18, "_A0x025735f6__TrapHitArguments layout");
-static_assert(offsetof(_A0x025735f6__TrapHitArguments, unk08) == 0x08, "_A0x025735f6__TrapHitArguments layout");
+static_assert(offsetof(_A0x025735f6__TrapHitArguments, trapHitEvent) == 0x08, "_A0x025735f6__TrapHitArguments layout");
 static_assert(offsetof(_A0x025735f6__TrapHitArguments, unk10) == 0x10, "_A0x025735f6__TrapHitArguments layout");

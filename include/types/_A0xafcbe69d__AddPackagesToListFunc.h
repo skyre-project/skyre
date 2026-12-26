@@ -26,8 +26,8 @@ struct _A0xafcbe69d__AddPackagesToListFunc : public PackageList__IPackageVisitor
 
     // flat union member was: const _A0xafcbe69d__AddPackagesToListFunc_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* packages;                           // 08  // src: GUESS (confidence: high) (scrap array to which each visited package is added once)
 };
 
 static_assert(sizeof(_A0xafcbe69d__AddPackagesToListFunc) == 0x10, "_A0xafcbe69d__AddPackagesToListFunc layout");
-static_assert(offsetof(_A0xafcbe69d__AddPackagesToListFunc, unk08) == 0x08, "_A0xafcbe69d__AddPackagesToListFunc layout");
+static_assert(offsetof(_A0xafcbe69d__AddPackagesToListFunc, packages) == 0x08, "_A0xafcbe69d__AddPackagesToListFunc layout");

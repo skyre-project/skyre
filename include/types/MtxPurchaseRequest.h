@@ -11,6 +11,6 @@ struct MtxPurchaseRequest {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x21FB8];
-    unsigned char unk21FB8[0x8];             // 21FB8
+    unsigned char jsonWriter[0x8];           // 21FB8  // src: GUESS (confidence: medium) (JSON object built here for the body of the purchase request)
 };
-static_assert(offsetof(MtxPurchaseRequest, unk21FB8) == 0x21FB8, "MtxPurchaseRequest layout");
+static_assert(offsetof(MtxPurchaseRequest, jsonWriter) == 0x21FB8, "MtxPurchaseRequest layout");

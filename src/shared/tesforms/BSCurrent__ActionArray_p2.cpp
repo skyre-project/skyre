@@ -128,7 +128,7 @@ unsigned long long* BSCurrent__ActionArray::ActionArray_140fcc2f0(void* src__p, 
     table->capacity = extraSlots;
     unsigned long long allocSize = (unsigned)(extraSlots * 16);  // src: GUESS (medium)
     table->effectiveSize = slotCount;
-    table->unk10 = 0;
+    table->actionCount = 0;
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Opaque_140fcc2f0_mem* mem = (Opaque_140fcc2f0_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0x10, true);  // src: GUESS (medium)
     *(unsigned long long*)table = (unsigned long long)mem;
@@ -140,7 +140,7 @@ unsigned long long* BSCurrent__ActionArray::ActionArray_140fcc2f0(void* src__p, 
         unsigned long long chainEnd = (unsigned long long)(unsigned int)table->effectiveSize * 0x10 + cur;  // src: GUESS (medium)
         do {
             liveCount++;
-            table->unk10 = liveCount;
+            table->actionCount = liveCount;
             union {
                 float f;
                 int i;

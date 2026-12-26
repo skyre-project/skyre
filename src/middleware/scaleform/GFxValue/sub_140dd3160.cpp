@@ -154,9 +154,9 @@ extern "C" GASFunctionRef* sub_140dd3160(GASFunctionRef* a1, Struct_140dd3160_a2
     if (v6) {
         GASCFunctionObject_ctor_16080(v6, (void**)&ctx, (void*)GASObjectProto_GlobalCtor);
         ((void**)v6)[0] = vtbl_141a387c0;
-        v6->unk20 = vtbl_141a38850;
-        GASAsBroadcaster_InitializeInstance_b95c0((long long*)&ctx, (long long*)&v6->unk20);
-        GASNameFunction_AddConstMembers(&v6->unk20, (long long*)&ctx, (long long*)DAT_141a382e0, 7);
+        v6->objectInterfaceVtable = vtbl_141a38850;
+        GASAsBroadcaster_InitializeInstance_b95c0((long long*)&ctx, (long long*)&v6->objectInterfaceVtable);
+        GASNameFunction_AddConstMembers(&v6->objectInterfaceVtable, (long long*)&ctx, (long long*)DAT_141a382e0, 7);
 
         const char* str = DAT_141a38350[0].name;
         if (str) {
@@ -171,8 +171,8 @@ extern "C" GASFunctionRef* sub_140dd3160(GASFunctionRef* a1, Struct_140dd3160_a2
                 v29 = (unsigned long long*)snode;
                 ++snode->unk10;
 
-                (*(void(__fastcall**)(void**, Ctx*, unsigned long long**, ValOrPair*, int*))((char*)v6->unk20 + 0x50))(
-                    &v6->unk20, &ctx, &v29, &vp, &v28);
+                (*(void(__fastcall**)(void**, Ctx*, unsigned long long**, ValOrPair*, int*))((char*)v6->objectInterfaceVtable + 0x50))(
+                    &v6->objectInterfaceVtable, &ctx, &v29, &vp, &v28);
 
                 Obj* o = (Obj*)v29;
                 if (--((Struct_140dd3160_o*)o)->unk10 == 0)

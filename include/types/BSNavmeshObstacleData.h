@@ -33,8 +33,8 @@ struct BSNavmeshObstacleData : public NiRefObject {
     uint64_t positionX;                       // 20  std::uint64_t  // src: GUESS (confidence: high) (X translation of the rigid body's world transform)
     uint32_t positionZ;                       // 28  std::uint32_t  // src: GUESS (confidence: high) (Z translation of the rigid body's world transform)
     unsigned char _pad_2C[0x4];
-    uint8_t unk30[16];                        // 30  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unk40[36];                        // 40  std::uint8_t [0x24]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t lastRotation[16];                 // 30  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (body rotation quaternion copied on update, later compared with the body's current one)
+    uint8_t boxRotation[36];                  // 40  std::uint8_t [0x24]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (3x3 frame built from the body's axes and up, used to place the box corners in the world)
     uint32_t unk64;                           // 64  std::uint32_t
     uint32_t unk68;                           // 68  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     uint32_t unk6C;                           // 6C  std::uint32_t
@@ -66,8 +66,8 @@ static_assert(offsetof(BSNavmeshObstacleData, obstacleArray) == 0x10, "BSNavmesh
 static_assert(offsetof(BSNavmeshObstacleData, rigidBody) == 0x18, "BSNavmeshObstacleData layout");
 static_assert(offsetof(BSNavmeshObstacleData, positionX) == 0x20, "BSNavmeshObstacleData layout");
 static_assert(offsetof(BSNavmeshObstacleData, positionZ) == 0x28, "BSNavmeshObstacleData layout");
-static_assert(offsetof(BSNavmeshObstacleData, unk30) == 0x30, "BSNavmeshObstacleData layout");
-static_assert(offsetof(BSNavmeshObstacleData, unk40) == 0x40, "BSNavmeshObstacleData layout");
+static_assert(offsetof(BSNavmeshObstacleData, lastRotation) == 0x30, "BSNavmeshObstacleData layout");
+static_assert(offsetof(BSNavmeshObstacleData, boxRotation) == 0x40, "BSNavmeshObstacleData layout");
 static_assert(offsetof(BSNavmeshObstacleData, unk64) == 0x64, "BSNavmeshObstacleData layout");
 static_assert(offsetof(BSNavmeshObstacleData, unk68) == 0x68, "BSNavmeshObstacleData layout");
 static_assert(offsetof(BSNavmeshObstacleData, unk6C) == 0x6C, "BSNavmeshObstacleData layout");

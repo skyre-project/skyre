@@ -28,12 +28,12 @@ struct BSIFootIkRaycastInterfaceDB {
 
     uint8_t unk08[16];                        // 08  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     unsigned char _pad_18[0x4];
-    uint32_t unk1C;                           // 1C  std::uint32_t
+    uint32_t tableCapacity;                   // 1C  std::uint32_t  // src: GUESS (confidence: high) (hash is masked with this value minus 1 to pick a table entry)
     uint32_t unk20;                           // 20  std::uint32_t
     uint32_t unk24;                           // 24  std::uint32_t
-    uint64_t unk28;                           // 28  std::uint64_t
+    uint64_t tableSentinel;                   // 28  std::uint64_t  // src: GUESS (confidence: medium) (the walk of a hash chain ends when it reaches this entry)
     unsigned char _pad_30[0x8];
-    uint64_t unk38;                           // 38  std::uint64_t
+    uint64_t tableEntries;                    // 38  std::uint64_t  // src: GUESS (confidence: high) (entry array of the hash table searched for the character)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSIFootIkRaycastInterfaceDB* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_14054c2b0
@@ -41,8 +41,8 @@ struct BSIFootIkRaycastInterfaceDB {
 
 static_assert(sizeof(BSIFootIkRaycastInterfaceDB) == 0x40, "BSIFootIkRaycastInterfaceDB layout");
 static_assert(offsetof(BSIFootIkRaycastInterfaceDB, unk08) == 0x08, "BSIFootIkRaycastInterfaceDB layout");
-static_assert(offsetof(BSIFootIkRaycastInterfaceDB, unk1C) == 0x1C, "BSIFootIkRaycastInterfaceDB layout");
+static_assert(offsetof(BSIFootIkRaycastInterfaceDB, tableCapacity) == 0x1C, "BSIFootIkRaycastInterfaceDB layout");
 static_assert(offsetof(BSIFootIkRaycastInterfaceDB, unk20) == 0x20, "BSIFootIkRaycastInterfaceDB layout");
 static_assert(offsetof(BSIFootIkRaycastInterfaceDB, unk24) == 0x24, "BSIFootIkRaycastInterfaceDB layout");
-static_assert(offsetof(BSIFootIkRaycastInterfaceDB, unk28) == 0x28, "BSIFootIkRaycastInterfaceDB layout");
-static_assert(offsetof(BSIFootIkRaycastInterfaceDB, unk38) == 0x38, "BSIFootIkRaycastInterfaceDB layout");
+static_assert(offsetof(BSIFootIkRaycastInterfaceDB, tableSentinel) == 0x28, "BSIFootIkRaycastInterfaceDB layout");
+static_assert(offsetof(BSIFootIkRaycastInterfaceDB, tableEntries) == 0x38, "BSIFootIkRaycastInterfaceDB layout");

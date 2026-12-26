@@ -248,7 +248,7 @@ __forceinline const char* TypeName(unsigned t) { return *(const char**)(formEnum
 extern "C" unsigned char sub_140618970(SaveGameLoadContext* a1, BSSaveDataSystemUtilityFile* a2, bool a3, unsigned a4, Opaque_140618970_a5* a5, bool a6) {
     TagScope tag(0x5b);
     Log log1;
-    char* logs = (char*)&a1->unk300;
+    char* logs = (char*)&a1->history;
     sub_14061fef0(logs, log1.b);
     char name[0x110];  // retail rsp+0x200
     char path[0x150];  // retail rsp+0x310
@@ -259,9 +259,9 @@ extern "C" unsigned char sub_140618970(SaveGameLoadContext* a1, BSSaveDataSystem
     }
     BGSSaveLoadManager_GetVersionInfo(pSaveLoadManager, path, 0x104);
     sub_14061f980(logs, "***Loading game: %s (%s)", name, path);
-    char* state = &a1->unk344;
+    char* state = &a1->currentMinorVersion;
     NiBinaryStream_Read(a2, state, 1);
-    a1->unk345 = 0;
+    a1->hasPluginMismatch = 0;
     StrArray missing;
     {
         bool ok = BGSSaveLoadGame_LoadPluginList_197d0((char*)a1, (char*)a2, a5, a6, &missing);
@@ -274,7 +274,7 @@ extern "C" unsigned char sub_140618970(SaveGameLoadContext* a1, BSSaveDataSystem
                 fail = false;
             } else {
                 unsigned char r = TESDataHandler_CompareActivePluginsToSaved(g_Main_Init_ptr, &missing);
-                a1->unk345 = (r == 0);
+                a1->hasPluginMismatch = (r == 0);
                 fail = r == 0;
             }
         }
@@ -286,8 +286,8 @@ extern "C" unsigned char sub_140618970(SaveGameLoadContext* a1, BSSaveDataSystem
     }
     BGSSaveLoadManager_StartLoadGame(pSaveLoadManager, a4);
     IOManager_Pause(pIOManager);
-    BGSSaveLoadReferencesMap_Clear((char*)&a1->unkC8);
-    a1->unk340 |= 2;
+    BGSSaveLoadReferencesMap_Clear((char*)&a1->references);
+    a1->globalFlags |= 2;
     unsigned hdr[0x64 / 4];  // file location table: offsets [0] [3] [4] [10], counts [6] [7] [8] [9]
     memset(hdr, 0, 0x64);
     {
@@ -303,36 +303,36 @@ extern "C" unsigned char sub_140618970(SaveGameLoadContext* a1, BSSaveDataSystem
     if (here == 0xffffffff) here = a2->trueFilePos;
     Seek((char*)a2, hdr[0], kInt32_0);
     Tables tables;
-    BGSSaveLoadFormIDMap_Swap(tables.b, (char*)&a1->unk298);
-    BGSSaveLoadGame_LoadPluginList_14f40((char*)&a1->unk298, a2);
-    BGSSaveLoadGame_LoadPluginList_14f40((char*)&a1->unk30, a2);
+    BGSSaveLoadFormIDMap_Swap(tables.b, (char*)&a1->formIDMap);
+    BGSSaveLoadGame_LoadPluginList_14f40((char*)&a1->formIDMap, a2);
+    BGSSaveLoadGame_LoadPluginList_14f40((char*)&a1->worldspaceFormIDMap, a2);
     Log log2;
     sub_14061fef0(logs, log2.b);
     BGSSaveLoadHistory_Load(logs, (char*)a2);
     BGSSaveLoadHistory_AddHistory(logs, log2.b);
     FreeArrayElements(log2.b, true);
     Seek((char*)a2, here, kInt32_0);
-    a1->unk338 = a1->unk330;
+    a1->oldChangesMap = a1->changesMap;
     {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         void* p = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
         if (p) p = BGSSaveLoadChangesMap_ctor(p);
-        a1->unk330 = p;
+        a1->changesMap = p;
     }
     BGSSaveLoadGlobalData_RevertGlobalData_1ce50(0);
     *((char*)&g_pTESDataHandler->dontRemoveIDs) = 1;
     BGSSaveLoadGlobalData_LoadGlobalData_1c1a0(a2, hdr[6]);
     Seek((char*)a2, hdr[4], kInt32_0);
-    Struct_140615690* newMap = (Struct_140615690*)a1->unk330;
-    a1->unk330 = a1->unk338;
-    a1->unk338 = 0;
-    Struct_140618970_recs* recs = (Struct_140618970_recs*)&a1->unk318;  // BSTArray<record*>: data +0, capacity +8, size +0x10
+    Struct_140615690* newMap = (Struct_140615690*)a1->changesMap;
+    a1->changesMap = a1->oldChangesMap;
+    a1->oldChangesMap = 0;
+    Struct_140618970_recs* recs = (Struct_140618970_recs*)&a1->loadFormData;  // BSTArray<record*>: data +0, capacity +8, size +0x10
     if (recs->unk00) recs->unk10 = 0;
     {
         Functor f(((char*)recs));
         BSTArrayBase_SetAllocSize(&recs->unk10, &f, recs->unk08, hdr[9], 8);
     }
-    a1->unk340 |= 1;
+    a1->globalFlags |= 1;
     FormBuf buf;
     for (unsigned i = 0; i < hdr[9]; ++i) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -352,7 +352,7 @@ extern "C" unsigned char sub_140618970(SaveGameLoadContext* a1, BSSaveDataSystem
                 unsigned long long q;
             } cur;  // retail: the home slot rbp+0x360
             unsigned prev;
-            BGSSaveLoadChangesMap_GetChangeFlags((char*)a1->unk330, &cur.d, id);
+            BGSSaveLoadChangesMap_GetChangeFlags((char*)a1->changesMap, &cur.d, id);
             BGSSaveLoadChangesMap_GetChangeFlags((char*)newMap, &prev, id);
             if (prev) {
                 cur.d |= prev;
@@ -375,7 +375,7 @@ extern "C" unsigned char sub_140618970(SaveGameLoadContext* a1, BSSaveDataSystem
                     unsigned iunrevertibleChanges /* name src: FO4_PDB */;
                     sub_140612e20(&iunrevertibleChanges, cur.d, flags, type, true);
                     if (iunrevertibleChanges && !BGSSaveLoadGame_HandleUnrevertibleChanges((long long)a1, (char**)&pform, iunrevertibleChanges, false)) {
-                        BGSConstructFormsInAllFilesMap_AddForm((char*)&a1->unk188, (char*)pform, 0);
+                        BGSConstructFormsInAllFilesMap_AddForm((char*)&a1->reconstructFormsMap, (char*)pform, 0);
                         rec->unk20 |= 8;
                     }
                 } else if (TESDataHandler_IsFormIDCreated(g_pTESDataHandler, id)) {
@@ -394,7 +394,7 @@ extern "C" unsigned char sub_140618970(SaveGameLoadContext* a1, BSSaveDataSystem
                     skip = true;
                 }
             }
-            if (drop) BGSSaveLoadChangesMap_RemoveChanges((char*)a1->unk330, id);
+            if (drop) BGSSaveLoadChangesMap_RemoveChanges((char*)a1->changesMap, id);
         }
         if (skip) rec->unk20 |= 1;
         Functor f(((char*)recs));
@@ -409,11 +409,11 @@ extern "C" unsigned char sub_140618970(SaveGameLoadContext* a1, BSSaveDataSystem
     BGSSaveLoadGlobalData_LoadGlobalData_1c1a0(a2, hdr[7]);
     *((char*)&g_pTESDataHandler->dontRemoveIDs) = 0;
     BGSSaveLoadGame_PerformQueuedInitPackageLocations((char*)a1);
-    for (unsigned k = 0; k < a1->unk328; ++k) {
-        Struct_140618970_rec* rec = (Struct_140618970_rec*)((char**)a1->unk318)[k];
+    for (unsigned k = 0; k < a1->loadFormDataCount; ++k) {
+        Struct_140618970_rec* rec = (Struct_140618970_rec*)((char**)a1->loadFormData)[k];
         bool freeIt = false;
         if (*(unsigned char*)&rec->unk20 & 1) {
-            BGSSaveLoadChangesMap_RemoveChanges((char*)a1->unk330, *(unsigned*)rec);
+            BGSSaveLoadChangesMap_RemoveChanges((char*)a1->changesMap, *(unsigned*)rec);
             BGSLoadFormData_LoadHeader((char*)rec, a2);
             freeIt = true;
         } else {
@@ -430,7 +430,7 @@ extern "C" unsigned char sub_140618970(SaveGameLoadContext* a1, BSSaveDataSystem
                     SaveGameWarning(
                         "Form '%s' (%08X) was saved with form type %s, but currently has form type %s.  Its loading will be skipped.",
                         edid, id, savedName, nowName);
-                    BGSSaveLoadChangesMap_RemoveChanges((char*)a1->unk330, *(unsigned*)rec);
+                    BGSSaveLoadChangesMap_RemoveChanges((char*)a1->changesMap, *(unsigned*)rec);
                     freeIt = true;
                 } else {
                     memcpy(buf.b + 0x28, rec, 0x28);
@@ -454,13 +454,13 @@ extern "C" unsigned char sub_140618970(SaveGameLoadContext* a1, BSSaveDataSystem
                 } val;  // retail rsp+0x48 / rsp+0x50
                 val.flags = rec->unk18;
                 val.data = data;
-                sub_1406137b0((char*)a1->unk330, id, &val);
+                sub_1406137b0((char*)a1->changesMap, id, &val);
             }
         }
         if (freeIt) {
             BGSLoadFormData_SkipData(rec, a2, 0);
             operator_delete_sized(rec, 0x28);
-            ((char**)a1->unk318)[k] = 0;
+            ((char**)a1->loadFormData)[k] = 0;
         }
     }
     if (((Struct_140618970_b*)buf.b)->unk08) {
@@ -478,8 +478,8 @@ extern "C" unsigned char sub_140618970(SaveGameLoadContext* a1, BSSaveDataSystem
     BGSSaveLoadGlobalData_FinishLoadGlobalData(0x64, 0x73);
     BGSSaveLoadGlobalData_LoadGlobalData_1c1a0(a2, hdr[8]);
     BGSSaveLoadGlobalData_FinishLoadGlobalData(0x3e8, 0x3ee);
-    a1->unk344 = 0xff;
+    a1->currentMinorVersion = 0xff;
     sub_14061f980(logs, "---Finished loading game: %s", name);
-    a1->unk340 &= 0xfffffffc;
+    a1->globalFlags &= 0xfffffffc;
     return 1;
 }

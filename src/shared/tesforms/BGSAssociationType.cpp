@@ -127,7 +127,7 @@ bool BGSAssociationType::Load(TESFile* mod) {
                     char buf[0x104];  // src: GUESS (medium) name string read buffer
                     mod->ReadData(buf, 0x104);
                     FsTmp t(buf);  // src: GUESS (medium) temporary fixed string wrapper
-                    BSFixedString_MoveAssign((char*)&this->unk38[0], (char*)&t.h);
+                    BSFixedString_MoveAssign((char*)&this->femaleChildLabel[0], (char*)&t.h);
                     break;
                 }
                 }
@@ -144,12 +144,12 @@ bool BGSAssociationType::Load(TESFile* mod) {
                     } else {
                         mod->ReadData(buf, 0x104);
                         FsTmp t(buf);  // src: GUESS (medium) temporary fixed string wrapper
-                        BSFixedString_MoveAssign((char*)&this->unk28[0], (char*)&t.h);
+                        BSFixedString_MoveAssign((char*)&this->femaleParentLabel[0], (char*)&t.h);
                     }
                 } else {
                     mod->ReadData(buf, 0x104);
                     FsTmp t(buf);  // src: GUESS (medium) temporary fixed string wrapper
-                    BSFixedString_MoveAssign((char*)&this->unk30[0], (char*)&t.h);
+                    BSFixedString_MoveAssign((char*)&this->maleChildLabel[0], (char*)&t.h);
                 }
             }
         next:

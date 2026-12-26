@@ -232,14 +232,14 @@ int LoadingMenu::ProcessMessage_14094b680(UIMessage* request /* src: GUESS (medi
             ControlMap_pInstance->PopInputContext(0);
         }
         Struct_14094b680_payload* payload = (Struct_14094b680_payload*)*(char**)&request->data;  // src: GUESS (medium) (attached payload pointer)
-        if (payload && *(long long*)request == ((long long)g_pInterfaceStrings->loadingMenu.data) && !this->unk51 && (this->root.type & 0x8fu) - 6 <= 2u) {
+        if (payload && *(long long*)request == ((long long)g_pInterfaceStrings->loadingMenu.data) && !this->isFadedIn && (this->root.type & 0x8fu) - 6 <= 2u) {
             if (UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->mistMenu)) {
                 *(long long*)&this->currentLocation = payload->unk10;
                 *((char*)&this->isInterior) = payload->unk18;
                 this->PopulateLoadScreens();
                 GFxValue_ObjectInterface_Invoke((void**)this->root.objectInterface, (char*)this->root.value, 0, str_FadeInMenu, 0, 0,
                                                 (this->root.type & 0x8f) == 8);
-                this->unk51 = true;
+                this->isFadedIn = true;
             }
         }
         return 0;

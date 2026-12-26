@@ -73,8 +73,8 @@ int bhkAvoidBox::Init(unsigned int* info /* src: GUESS (low) */) {
     _mm_storeu_ps((float*)&this->unk60, _mm_load_ps((const float*)kVec4_Zero_copy2));
     this->checkDistance = 0;
     this->disabled = 0;
-    _mm_storeu_ps((float*)&this->unk30, _mm_loadu_ps(&((Struct_14108eaa0_info*)info)->unk30));
-    _mm_storeu_ps((float*)&this->unk40, _mm_loadu_ps(&((Struct_14108eaa0_info*)info)->unk40));
+    _mm_storeu_ps((float*)&this->aabbMin, _mm_loadu_ps(&((Struct_14108eaa0_info*)info)->unk30));
+    _mm_storeu_ps((float*)&this->aabbMax, _mm_loadu_ps(&((Struct_14108eaa0_info*)info)->unk40));
     char* allocator = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium) per-thread allocator
     Struct_14108eaa0_newObj* newObj = (Struct_14108eaa0_newObj*)(*(void* (**)(void*, unsigned int))(*(char**)allocator + 8))(allocator, 0x1F0);  // src: GUESS (medium) newly allocated object
     newObj->unk08 = 0x1F0;

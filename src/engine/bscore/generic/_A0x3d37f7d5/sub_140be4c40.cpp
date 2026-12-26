@@ -54,7 +54,7 @@ extern "C" unsigned sub_140be4c40(_A0x3d37f7d5__MapEventFindFunctor* self /* src
         BSFixedString_assign_b11e0(&keyStr, globalStr);
     }
     unsigned result = 0xFFFFFFFF;  // src: GUESS (medium)
-    Struct_140be4c40_table* table = (Struct_140be4c40_table*)self->unk08;  // src: GUESS (medium)
+    Struct_140be4c40_table* table = (Struct_140be4c40_table*)self->eventMap;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&keyHash, (unsigned long long)keyStr);
     char* buckets = (char*)table->unk28;  // src: GUESS (medium)
     if (buckets) {

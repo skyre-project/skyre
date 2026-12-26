@@ -212,12 +212,12 @@ void BGSConstructFormsInFileMap::AddForm(TESForm* form /* src: GUESS (high) */, 
         unsigned int hash = 0;  // src: GUESS (medium)
         BSCRC32_CRC_4Bytes(&hash, key);
 
-        char* table = (char*)this->unk28;  // src: GUESS (medium)
+        char* table = (char*)this->formTypeMapEntries;  // src: GUESS (medium)
         Struct_1401f8d60* bucket = nullptr;  // src: GUESS (medium)
         if (table) {
-            Struct_1401fa0b0_entry* entry = (Struct_1401fa0b0_entry*)(table + 0x18ULL * (hash & (this->unk0C - 1)));  // src: GUESS (low)
+            Struct_1401fa0b0_entry* entry = (Struct_1401fa0b0_entry*)(table + 0x18ULL * (hash & (this->formTypeMapCapacity - 1)));  // src: GUESS (low)
             if (entry->unk10 != nullptr) {
-                char* sentinel = (char*)this->unk18;  // src: GUESS (low)
+                char* sentinel = (char*)this->formTypeMapSentinel;  // src: GUESS (low)
                 while (entry->unk00 != key) {
                     entry = (Struct_1401fa0b0_entry*)entry->unk10;
                     if ((char*)entry == sentinel) {
@@ -242,12 +242,12 @@ void BGSConstructFormsInFileMap::AddForm(TESForm* form /* src: GUESS (high) */, 
             bucket = nullptr;
         }
         unsigned long long val = (unsigned long long)bucket;  // src: GUESS (low)
-        BSTScatterTable_Insert_fcf80((char*)&this->unk08, &key, &val);
+        BSTScatterTable_Insert_fcf80((char*)&this->formTypeMap, &key, &val);
     }
 
     found_bucket:
         BGSConstructFormsMap_AddForm((char*)bucket, form, 0, depth);
-        ++this->unk40;
+        ++this->formCount;
     }
 }
 

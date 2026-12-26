@@ -32,10 +32,10 @@ struct MovementSelectIdleUtils__SelectClosestIdleToPath : public ISelectIdleFilt
 
     // flat union member was: const MovementSelectIdleUtils__SelectClosestIdleToPath_vtbl* vtbl; // classhdr: vtable access
 
-    IMovementState* unk08;                    // 08  (run time: IMovementState)
-    IMovementQueryPathFollowing* unk10;       // 10  (run time: IMovementQueryPathFollowing)
-    IMovementSelectIdle* unk18;               // 18  (run time: IMovementSelectIdle)
-    float unk20;                              // 20
+    IMovementState* movementState;            // 08  (run time: IMovementState)  // src: GUESS (confidence: high) (movement state whose transform is read)
+    IMovementQueryPathFollowing* pathFollowing; // 10  (run time: IMovementQueryPathFollowing)  // src: GUESS (confidence: high) (path following interface asked for distances along the path)
+    IMovementSelectIdle* selectIdle;          // 18  (run time: IMovementSelectIdle)  // src: GUESS (confidence: high) (idle selection interface used on each candidate idle)
+    float deceleration;                       // 20  // src: GUESS (confidence: high) (built from the follower's GetDeceleration and used to compute slow down speed)
     float unk24;                              // 24
     float unk28;                              // 28
     unsigned char _pad_2C[0x4];
@@ -46,9 +46,9 @@ struct MovementSelectIdleUtils__SelectClosestIdleToPath : public ISelectIdleFilt
 };
 
 static_assert(sizeof(MovementSelectIdleUtils__SelectClosestIdleToPath) == 0x30, "MovementSelectIdleUtils__SelectClosestIdleToPath layout");
-static_assert(offsetof(MovementSelectIdleUtils__SelectClosestIdleToPath, unk08) == 0x08, "MovementSelectIdleUtils__SelectClosestIdleToPath layout");
-static_assert(offsetof(MovementSelectIdleUtils__SelectClosestIdleToPath, unk10) == 0x10, "MovementSelectIdleUtils__SelectClosestIdleToPath layout");
-static_assert(offsetof(MovementSelectIdleUtils__SelectClosestIdleToPath, unk18) == 0x18, "MovementSelectIdleUtils__SelectClosestIdleToPath layout");
-static_assert(offsetof(MovementSelectIdleUtils__SelectClosestIdleToPath, unk20) == 0x20, "MovementSelectIdleUtils__SelectClosestIdleToPath layout");
+static_assert(offsetof(MovementSelectIdleUtils__SelectClosestIdleToPath, movementState) == 0x08, "MovementSelectIdleUtils__SelectClosestIdleToPath layout");
+static_assert(offsetof(MovementSelectIdleUtils__SelectClosestIdleToPath, pathFollowing) == 0x10, "MovementSelectIdleUtils__SelectClosestIdleToPath layout");
+static_assert(offsetof(MovementSelectIdleUtils__SelectClosestIdleToPath, selectIdle) == 0x18, "MovementSelectIdleUtils__SelectClosestIdleToPath layout");
+static_assert(offsetof(MovementSelectIdleUtils__SelectClosestIdleToPath, deceleration) == 0x20, "MovementSelectIdleUtils__SelectClosestIdleToPath layout");
 static_assert(offsetof(MovementSelectIdleUtils__SelectClosestIdleToPath, unk24) == 0x24, "MovementSelectIdleUtils__SelectClosestIdleToPath layout");
 static_assert(offsetof(MovementSelectIdleUtils__SelectClosestIdleToPath, unk28) == 0x28, "MovementSelectIdleUtils__SelectClosestIdleToPath layout");

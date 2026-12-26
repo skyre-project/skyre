@@ -425,7 +425,7 @@ void TESIdleManager::AddLoadedIdle(TESIdleForm* form /* src: GUESS (medium) */) 
     void** table = &((Struct_1403b8480_owner_2*)owner)->unk38;  // src: GUESS (medium)
     Functor f((char*)&((Struct_1403b8480_owner_2*)owner)->unk38);
     unsigned bucketIdx = BSTArrayBase_AddUninitialized(&((Struct_1403b8480_owner_2*)owner)->unk48, &f,  // src: GUESS (low)
-                                                       owner->unk40, 8);  // src: GUESS (medium)
+                                                       owner->loadedIdleCapacity, 8);  // src: GUESS (medium)
     if (bucketIdx != 0xFFFFFFFFu)
         ((void**)*table)[bucketIdx] = form;
     unsigned refHandle = *(unsigned*)&form->parentIdle;  // src: GUESS (low)
@@ -499,56 +499,56 @@ void TESIdleManager::AddIdleForAction(void* apIdle__p, void* apAction__p, NiForm
 long long TESIdleManager::InitLoadedIdles() {
     SKD_FN(1403b8620);
     TESIdleManager* container /* src: GUESS (medium) */ = this;
-    void** cursor = container->unk48 ? (void**)container->unk38 : nullptr;  // src: GUESS (medium)
+    void** cursor = container->loadedIdleCount ? (void**)container->loadedIdles : nullptr;  // src: GUESS (medium)
     unsigned count;  // src: GUESS (medium)
     long long endPtr = 0;  // src: GUESS (medium)
     for (;;) {
-        count = container->unk48;
-        endPtr = count ? (long long)container->unk38 + 8ULL * count : 0;
+        count = container->loadedIdleCount;
+        endPtr = count ? (long long)container->loadedIdles + 8ULL * count : 0;
         if ((long long)cursor == endPtr)
             break;
         Struct_1403b8620_obj* obj = (Struct_1403b8620_obj*)*cursor;  // src: GUESS (medium)
         if (!obj || ((obj->unk10 >> 3) & 1)) {
             // null or flagged entry: remove it by shifting the tail down
-            char* base = (char*)container->unk38;  // src: GUESS (medium)
+            char* base = (char*)container->loadedIdles;  // src: GUESS (medium)
             int index = ((char*)cursor - base) >> 3;  // src: GUESS (medium)
             int moveCount = 1;  // src: GUESS (medium)
             int tailCount = (int)count - index - 1;  // src: GUESS (medium)
             if ((unsigned)tailCount < (unsigned)moveCount)
                 moveCount = tailCount;
-            BSTArrayBase_MoveItems(&container->unk48, base, index, (int)count - moveCount, moveCount, 8);
-            if (--container->unk48 == 0)
+            BSTArrayBase_MoveItems(&container->loadedIdleCount, base, index, (int)count - moveCount, moveCount, 8);
+            if (--container->loadedIdleCount == 0)
                 cursor = nullptr;
             else
-                cursor = ARRAY_ELEMENT(void*, container->unk38, (unsigned)index);
+                cursor = ARRAY_ELEMENT(void*, container->loadedIdles, (unsigned)index);
         } else {
             ((TESForm*)obj)->InitItemImpl();
             ++cursor;
         }
     }
-    count = container->unk48;
-    void** cursor2 = count ? (void**)container->unk38 : nullptr;  // src: GUESS (medium)
+    count = container->loadedIdleCount;
+    void** cursor2 = count ? (void**)container->loadedIdles : nullptr;  // src: GUESS (medium)
     for (;;) {
-        endPtr = count ? (long long)container->unk38 + 8ULL * count : 0;
+        endPtr = count ? (long long)container->loadedIdles + 8ULL * count : 0;
         if ((long long)cursor2 == endPtr)
             break;
         if (*cursor2 && TESIdleForm_InitParents(*cursor2)) {
             // entry matches the predicate: remove it by shifting the tail down
-            char* base = (char*)container->unk38;  // src: GUESS (medium)
+            char* base = (char*)container->loadedIdles;  // src: GUESS (medium)
             int index2 = ((char*)cursor2 - base) >> 3;  // src: GUESS (medium)
             int moveCount2 = 1;  // src: GUESS (medium)
-            int tailCount2 = container->unk48 - index2 - 1;  // src: GUESS (medium)
+            int tailCount2 = container->loadedIdleCount - index2 - 1;  // src: GUESS (medium)
             if ((unsigned)tailCount2 < 1u)
                 moveCount2 = tailCount2;
-            BSTArrayBase_MoveItems(&container->unk48, base, index2, container->unk48 - moveCount2, moveCount2, 8);
-            count = container->unk48 - 1;
-            container->unk48 = count;
+            BSTArrayBase_MoveItems(&container->loadedIdleCount, base, index2, container->loadedIdleCount - moveCount2, moveCount2, 8);
+            count = container->loadedIdleCount - 1;
+            container->loadedIdleCount = count;
             if (count)
-                cursor2 = ARRAY_ELEMENT(void*, container->unk38, (unsigned)index2);
+                cursor2 = ARRAY_ELEMENT(void*, container->loadedIdles, (unsigned)index2);
             else
                 cursor2 = nullptr;
         } else {
-            count = container->unk48;
+            count = container->loadedIdleCount;
             ++cursor2;
         }
     }
@@ -628,7 +628,7 @@ NiFormArray* TESIdleManager::GetIdleAnimRoot_1403b8e80(TESObjectREFR* obj /* src
     BSFixedString_ctor_b1040(&key.p, &displayName.p);
     NiFormArray* result = 0;  // src: GUESS (medium) -- mapped value returned to the caller
     if (key.p && *key.p) {
-        BSTHashMap_Find_bb040(&self->unk08, &key.p, &result);
+        BSTHashMap_Find_bb040(&self->animRootMap, &key.p, &result);
     }
     return result;
 }

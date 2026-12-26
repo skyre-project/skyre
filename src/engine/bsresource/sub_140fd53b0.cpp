@@ -138,7 +138,7 @@ extern "C" unsigned sub_140fd53b0(BSResourceLoaderContext* pool /* src: GUESS (m
                         }
                     }
                     if (prev) {
-                        volatile long long* slot = &((volatile long long*)(&pool->unk4438))[nw];
+                        volatile long long* slot = &((volatile long long*)(&pool->freeNodes))[nw];
                         long long seen = *slot;
                         long long expect;
                         for (;;) {

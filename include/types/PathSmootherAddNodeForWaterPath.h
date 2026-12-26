@@ -13,13 +13,13 @@ struct PathSmootherAddNodeForWaterPath {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x18];
-    int32_t unk18;                           // 18
+    int32_t nodeCount;                       // 18  // src: GUESS (confidence: medium) (size of the scrap array the object is built on; nothing done when zero)
     unsigned char _pad_1C[0x4];
-    void* unk20;                             // 20
-    void* unk28;                             // 28
+    void* startLocation;                     // 20  // src: GUESS (confidence: medium) (inserted at index 0 of the location array before generating)
+    void* endLocation;                       // 28  // src: GUESS (confidence: medium) (appended to the end of the location array before generating)
     void* unitDelta;                         // 30  // src: FO4_PDB (confidence: medium) (PathSmootherAddNodeForWaterPath::rUnitDelta)
     float unk38;                             // 38
-    float unk3C;                             // 3C
+    float maxDistanceFromNavmesh;            // 3C  // src: GUESS (confidence: medium) (constructor scales fMaxDistanceFromNavmeshMult into it)
     void* pointOnPlane;                      // 40  // src: FO4_PDB (confidence: medium) (PathSmootherAddNodeForWaterPath::rPointOnPlane)
     void* planeNormal;                       // 48  // src: FO4_PDB (confidence: medium) (PathSmootherAddNodeForWaterPath::rPlaneNormal)
     void* outNodes;                          // 50  // src: FO4_PDB (confidence: medium) (PathSmootherAddNodeForWaterPath::rOutNodes)

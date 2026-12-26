@@ -33,7 +33,7 @@ unsigned char BaseExtraList::IsWornFlagSet() {
     {
         Lk guard((char*)&((ExtraDataList*)this)->_lock);  // src: GUESS (medium)
         ExtraPresenceBits* presenceBits = this->presence;  // src: GUESS (medium)
-        if (presenceBits) result = (presenceBits->unk07 >> 5) & 1;
+        if (presenceBits) result = (presenceBits->presenceBits56To63 >> 5) & 1;
     }
     return result;
 }

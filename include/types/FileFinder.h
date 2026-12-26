@@ -26,8 +26,8 @@ struct FileFinder {
     static SKD_METHOD void DeleteFileNameList(void* list__p); // sub_140eb3930
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
+    void* searchPrefixes;                    // 00  // src: GUESS (confidence: high) (array of strings put in front of the path while looking for the file)
     unsigned char _pad_8[0x8];
-    uint32_t unk10;                          // 10
+    uint32_t searchPrefixCount;              // 10  // src: GUESS (confidence: high) (number of prefixes tried in LookForFile)
 };
-static_assert(offsetof(FileFinder, unk10) == 0x10, "FileFinder layout");
+static_assert(offsetof(FileFinder, searchPrefixCount) == 0x10, "FileFinder layout");

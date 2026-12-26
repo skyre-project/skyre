@@ -127,7 +127,7 @@ static_assert(offsetof(BSParabolicCullingProcess, updateAccumulateFlag) == 0x11D
 static_assert(offsetof(BSParabolicCullingProcess, ignorePreprocess) == 0x11E, "BSParabolicCullingProcess layout");
 static_assert(offsetof(BSParabolicCullingProcess, doCustomCullPlanes) == 0x11F, "BSParabolicCullingProcess layout");
 static_assert(offsetof(BSParabolicCullingProcess, enablePlaneOptimization) == 0x120, "BSParabolicCullingProcess layout");
-static_assert(offsetof(BSParabolicCullingProcess, unk121) == 0x121, "BSParabolicCullingProcess layout");
+static_assert(offsetof(BSParabolicCullingProcess, isShadowPass) == 0x121, "BSParabolicCullingProcess layout");
 static_assert(offsetof(BSParabolicCullingProcess, pad122) == 0x122, "BSParabolicCullingProcess layout");
 static_assert(offsetof(BSParabolicCullingProcess, pad124) == 0x124, "BSParabolicCullingProcess layout");
 static_assert(offsetof(BSParabolicCullingProcess, objectArray) == 0x128, "BSParabolicCullingProcess layout");

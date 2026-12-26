@@ -25,7 +25,7 @@ struct Struct_1406c3d70_fn {
 };
 extern "C" __int64 sub_1406c3d70(_A0xafcbe69d__AddPackagesToListFunc* self /* src: GUESS (medium) owner holding scrap array at +8 */, TESPackage* item /* src: GUESS (medium) item pointer to add */) {
     if (item) {
-        ArrHdr* scrapArray = (ArrHdr*)self->unk08;  // src: GUESS (medium) BSScrapArray at owner+8
+        ArrHdr* scrapArray = (ArrHdr*)self->packages;  // src: GUESS (medium) BSScrapArray at owner+8
         unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (high) 0xFFFFFFFF means not found
         unsigned count = scrapArray->count;  // src: GUESS (medium) element count
         if (count) {

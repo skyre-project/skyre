@@ -48,11 +48,11 @@ void NiIntersector::Find(float* pointA /* src: GUESS (low) */, float* pointB /* 
         return;
     }
     if (pointB[0] != pointA[0] || pointB[1] != pointA[1] || pointB[2] != pointA[2]) {
-        float slope = (fa - Eval((char*)this, pointA, pointB, -this->derivativeStep)) * this->unk10;  // src: GUESS (medium) finite-difference slope
+        float slope = (fa - Eval((char*)this, pointA, pointB, -this->derivativeStep)) * this->inverseDerivativeStep;  // src: GUESS (medium) finite-difference slope
         if (slope < 0.0f) {
             float fb = Eval((char*)this, pointA, pointB, this->maxTime);  // src: GUESS (medium) evaluator at upper bound
             if (fb <= 0.0f ||
-                (fb - Eval((char*)this, pointA, pointB, this->maxTime - this->derivativeStep)) * this->unk10 >= 0.0f) {
+                (fb - Eval((char*)this, pointA, pointB, this->maxTime - this->derivativeStep)) * this->inverseDerivativeStep >= 0.0f) {
                 int iter = 1;  // src: GUESS (medium) Newton iteration counter
                 if (this->maxIterations < 1)
                     goto LABEL_16;
@@ -67,7 +67,7 @@ void NiIntersector::Find(float* pointA /* src: GUESS (low) */, float* pointB /* 
                         Apply((char*)this, pointA, pointB);
                         return;
                     }
-                    slope = (fa - Eval((char*)this, pointA, pointB, t - this->derivativeStep)) * this->unk10;
+                    slope = (fa - Eval((char*)this, pointA, pointB, t - this->derivativeStep)) * this->inverseDerivativeStep;
                     if (slope >= 0.0f)
                         goto FALLBACK;
                     if (++iter > this->maxIterations)
@@ -113,7 +113,7 @@ NiIntersector* NiIntersector::Construct_140f43660(float value0 /* src: GUESS (lo
     p->intersectionType = 0;
     *(uint32_t*)&p->contactTime = 0x7F7FFFFFu;
     p->maxTime = value0;
-    p->unk10 = inv;
+    p->inverseDerivativeStep = inv;
     p->derivativeStep = value1;
     p->tolerance = value2;
     return this;

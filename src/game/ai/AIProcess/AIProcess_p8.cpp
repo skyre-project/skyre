@@ -791,7 +791,7 @@ void AIProcess::ForceWeaponDrawnSheathed(char flag, void* ref__p, Actor* actor, 
                             (owner->leftHand != nullptr && (*(long long*)*(void**)&owner->leftHand) != 0 &&
                              ((TESForm*)(*(long long*)owner->leftHand))->formType == 0x29))) ||
             0x5f < (actor->actorState2.weaponState & 0xe0)) {
-            *(char*)&owner->unk316 = flag;
+            *(char*)&owner->forceWeaponDrawn = flag;
         }
         if (refTarget != 0) {
             Struct_140721c50_comp* comp = (Struct_140721c50_comp*)((char* (*)())FixedStrings_GetSingleton)();  // src: GUESS (medium)

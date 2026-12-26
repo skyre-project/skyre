@@ -24,7 +24,7 @@ struct BGSTopicSubtypeUnion {
     SKD_METHOD bool sub_1403ae800(void* a2__p);         // sub_1403ae800
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    int32_t unk00;                           // 00
+    int32_t dataType;                        // 00  // src: GUESS (confidence: medium) (tag: 0 means a topic pointer at +8, otherwise a dialogue subtype number)
     unsigned char _pad_4[0x4];
     uint32_t specificTopicID;                // 08  // src: FO4_PDB (confidence: medium) (BGSTopicSubtypeUnion::uiSpecificTopicID)
 };

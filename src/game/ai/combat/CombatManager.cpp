@@ -955,24 +955,24 @@ void CombatManager::UpdateMainThread(char skipExtra /* src: GUESS (low) */) {
   if (count) {
     unsigned i = 0;  // src: GUESS (medium)
     do {
-      Opaque_140851a00_entry* entry = (Opaque_140851a00_entry*)*ARRAY_ELEMENT(void*, self->unk08, i);  // src: GUESS (medium)
+      Opaque_140851a00_entry* entry = (Opaque_140851a00_entry*)*ARRAY_ELEMENT(void*, self->combatGroups, i);  // src: GUESS (medium)
       if (entry && ((bool (*)(void* e))sub_1408197f0)(entry)) {
         CombatGroup_dtor_18310(entry);
         operator_delete_sized(entry);
         if (i < ((Struct_140851a00_self_2*)self)->unk12) {
-          if (*ARRAY_ELEMENT(void*, self->unk08, i))
-            --self->unk14;
+          if (*ARRAY_ELEMENT(void*, self->combatGroups, i))
+            --self->combatGroupCount;
         } else {
           ((Struct_140851a00_self_2*)self)->unk12 = i + 1;
         }
-        *ARRAY_ELEMENT(void*, self->unk08, i) = 0;
+        *ARRAY_ELEMENT(void*, self->combatGroups, i) = 0;
       }
       ++i;
     } while (i < count);
-    if (!self->unk14) {
+    if (!self->combatGroupCount) {
       if (((Struct_140851a00_self_2*)self)->unk12) {
-        Opaque_140851910_arr* oldArray = (Opaque_140851910_arr*)self->unk08;  // src: GUESS (medium)
-        self->unk08 = 0;
+        Opaque_140851910_arr* oldArray = (Opaque_140851910_arr*)self->combatGroups;  // src: GUESS (medium)
+        self->combatGroups = 0;
         self->unk10 = 0;
         crt_NiFree((const char*)oldArray);
       }
@@ -1201,7 +1201,7 @@ bool CombatManager::GetWanttoHelpGroup(Actor* a2, Actor* a3) {
             return false;
     }
 
-    unsigned count2 = subObj->unk30;
+    unsigned count2 = subObj->memberCount;
     for (unsigned i = 0; i < count2; ++i) {
         unsigned handle = ((Struct_140852560_owner_el*)subObj->owner)[(uintptr_t)i].unk00;
         char* out = nullptr;
@@ -1591,7 +1591,7 @@ void CombatManager::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */) {
         } while (--remaining);
     }
 
-    CombatThreatMap_LoadGame(self->unk28, buf);
+    CombatThreatMap_LoadGame(self->threatMap, buf);
     unsigned skip = buf->ReadVarCount();
     unsigned curOff = buf->bufferPosition;
     if (curOff < curOff + skip) {

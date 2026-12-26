@@ -12,6 +12,6 @@ struct MasterFilePathingStreamGetSize {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    int32_t unk08;                           // 08
+    int32_t streamSize;                      // 08  // src: GUESS (confidence: high) (each write adds the string length and four bytes to it)
 };
-static_assert(offsetof(MasterFilePathingStreamGetSize, unk08) == 0x8, "MasterFilePathingStreamGetSize layout");
+static_assert(offsetof(MasterFilePathingStreamGetSize, streamSize) == 0x8, "MasterFilePathingStreamGetSize layout");

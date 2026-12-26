@@ -227,8 +227,8 @@ BGSMaterialType* Projectile::GetMaterialAtImpact(ProjectileImpactData* unused /*
         BGSMaterialType* triggered = BGSMaterialType::GetMaterialType(landMaterial);  // src: GUESS (medium)
         if (triggered) return triggered;
     }
-    if (record->unk00) {
-        bhkShape* recordData = (bhkShape*)((Struct_1407ff170_unk00*)record->unk00)->unk10;  // src: GUESS (medium)
+    if (record->shape) {
+        bhkShape* recordData = (bhkShape*)((Struct_1407ff170_unk00*)record->shape)->unk10;  // src: GUESS (medium)
         if (recordData) {
             if (overrideIndex == -1) {
                 return BGSMaterialType::GetMaterialType(recordData->materialID);

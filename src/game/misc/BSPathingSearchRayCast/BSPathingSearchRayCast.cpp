@@ -485,9 +485,9 @@ __int64 BSPathingSearchRayCast::ComputeBounds(Opaque_141240f30_elems__p* elems__
         } while (elemIdx < elems->size);
     }
     float baseX = bounds[0xE];  // src: GUESS (low)
-    float mergedMinY = mn(minY, ((BSPathingSearchRayCast*)bounds)->unk3C);  // src: GUESS (low)
+    float mergedMinY = mn(minY, ((BSPathingSearchRayCast*)bounds)->endLocationY);  // src: GUESS (low)
     float mergedMinZ = mn(minZ, ((BSPathingSearchRayCast*)bounds)->unk40);  // src: GUESS (low)
-    float mergedMaxY = mx(maxY, ((BSPathingSearchRayCast*)bounds)->unk3C);  // src: GUESS (low)
+    float mergedMaxY = mx(maxY, ((BSPathingSearchRayCast*)bounds)->endLocationY);  // src: GUESS (low)
     bounds[0x22] = mx(maxZ, ((BSPathingSearchRayCast*)bounds)->unk40);
     bounds[0x1E] = mergedMinY;
     bounds[0x1F] = mergedMinZ;

@@ -30,10 +30,10 @@ struct _A0x75def1f1__LogWriteThread : public BSThread, public BSTSingletonImplic
 
     // flat union member was: const _A0x75def1f1__LogWriteThread_vtbl* vtbl; // classhdr: vtable access
 
-    uint8_t unk50;                            // 50  std::uint8_t
+    uint8_t isRunning;                        // 50  std::uint8_t  // src: GUESS (confidence: medium) (the thread keeps looping while it is set)
     uint8_t unk51;                            // 51  std::uint8_t
     unsigned char _pad_52[0x2];
-    uint32_t unk54;                           // 54  std::uint32_t
+    uint32_t logBuffersLock;                  // 54  std::uint32_t  // src: GUESS (confidence: high) (lock held while the log buffers are flushed)
     uint32_t unk58;                           // 58  std::uint32_t
     unsigned char _pad_5C[0x4];
     void* logBuffers;                         // 60  // src: GUESS (confidence: high) (array of ScriptLogRingBuffer pointers ThreadProc flushes to file)
@@ -52,9 +52,9 @@ static_assert(offsetof(_A0x75def1f1__LogWriteThread, initialized) == 0x48, "_A0x
 static_assert(offsetof(_A0x75def1f1__LogWriteThread, pad49) == 0x49, "_A0x75def1f1__LogWriteThread layout");
 static_assert(offsetof(_A0x75def1f1__LogWriteThread, pad4A) == 0x4A, "_A0x75def1f1__LogWriteThread layout");
 static_assert(offsetof(_A0x75def1f1__LogWriteThread, pad4C) == 0x4C, "_A0x75def1f1__LogWriteThread layout");
-static_assert(offsetof(_A0x75def1f1__LogWriteThread, unk50) == 0x50, "_A0x75def1f1__LogWriteThread layout");
+static_assert(offsetof(_A0x75def1f1__LogWriteThread, isRunning) == 0x50, "_A0x75def1f1__LogWriteThread layout");
 static_assert(offsetof(_A0x75def1f1__LogWriteThread, unk51) == 0x51, "_A0x75def1f1__LogWriteThread layout");
-static_assert(offsetof(_A0x75def1f1__LogWriteThread, unk54) == 0x54, "_A0x75def1f1__LogWriteThread layout");
+static_assert(offsetof(_A0x75def1f1__LogWriteThread, logBuffersLock) == 0x54, "_A0x75def1f1__LogWriteThread layout");
 static_assert(offsetof(_A0x75def1f1__LogWriteThread, unk58) == 0x58, "_A0x75def1f1__LogWriteThread layout");
 static_assert(offsetof(_A0x75def1f1__LogWriteThread, logBuffers) == 0x60, "_A0x75def1f1__LogWriteThread layout");
 static_assert(offsetof(_A0x75def1f1__LogWriteThread, logBufferCount) == 0x70, "_A0x75def1f1__LogWriteThread layout");

@@ -14,7 +14,7 @@ struct BSScript__UnlinkedTypes___A0xe61fef15__CollectStringsFunctor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSScript__UnlinkedTypes___A0xe61fef15__CollectStringsFunctor(); // slot 000 (no vtable struct)
 
-    void* unk08;                              // 08
+    void* stringTable;                        // 08  // src: GUESS (confidence: high) (every string argument of an instruction is added to this table)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int sub_1414dbfd0(unsigned* mode /* src: GUESS (medium) */); // sub_1414dbfd0
@@ -22,4 +22,4 @@ struct BSScript__UnlinkedTypes___A0xe61fef15__CollectStringsFunctor {
 };
 
 static_assert(sizeof(BSScript__UnlinkedTypes___A0xe61fef15__CollectStringsFunctor) == 0x10, "BSScript__UnlinkedTypes___A0xe61fef15__CollectStringsFunctor layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__CollectStringsFunctor, unk08) == 0x08, "BSScript__UnlinkedTypes___A0xe61fef15__CollectStringsFunctor layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__CollectStringsFunctor, stringTable) == 0x08, "BSScript__UnlinkedTypes___A0xe61fef15__CollectStringsFunctor layout");

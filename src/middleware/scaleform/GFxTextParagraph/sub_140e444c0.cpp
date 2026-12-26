@@ -14,19 +14,19 @@ extern "C" void* crt_memmove(void* dst, const void* src, unsigned long long n); 
 extern "C" void sub_140e444c0(StyledTextBuffer* self /* src: GUESS (high) */, unsigned long long start /* src: GUESS (high) */, unsigned long long len /* src: GUESS (high) */) {
     unsigned long long count = len;  // src: GUESS (medium) erase count, reused as offset
     if (len == 0xFFFFFFFFFFFFFFFFULL || (count = len - start, len != start)) {
-        unsigned long long size = self->unk08;  // src: GUESS (medium) element count
+        unsigned long long size = self->length;  // src: GUESS (medium) element count
         if (start < size) {
             if (count + start < size) {
                 short* elems = (short*)self->unk00;  // src: GUESS (medium) 16-bit element buffer
                 crt_memmove(elems + start, elems + (count + start), 2 * (size - count - start));
-                self->unk08 -= count;
+                self->length -= count;
             } else {
-                self->unk08 = start;
+                self->length = start;
             }
         }
         // style map (IntervalMap at +0x20) is updated for the same range
-        IntervalMap_EraseRange((long long*)self->unk20, start, count);
+        IntervalMap_EraseRange((long long*)self->formatRanges, start, count);
         GFxTextParagraph_SetTermNullFormat(self);
-        ++self->unk44;  // change counter
+        ++self->modificationCount;  // change counter
     }
 }

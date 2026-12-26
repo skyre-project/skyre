@@ -308,7 +308,7 @@ static_assert(offsetof(ArrowProjectile, data) == 0x40, "ArrowProjectile layout")
 static_assert(offsetof(ArrowProjectile, parentCell) == 0x60, "ArrowProjectile layout");
 static_assert(offsetof(ArrowProjectile, loadedData) == 0x68, "ArrowProjectile layout");
 static_assert(offsetof(ArrowProjectile, extraList) == 0x70, "ArrowProjectile layout");
-static_assert(offsetof(ArrowProjectile, unk90) == 0x90, "ArrowProjectile layout");
+static_assert(offsetof(ArrowProjectile, set3DLock) == 0x90, "ArrowProjectile layout");
 static_assert(offsetof(ArrowProjectile, refScale) == 0x98, "ArrowProjectile layout");
 static_assert(offsetof(ArrowProjectile, modelState) == 0x9A, "ArrowProjectile layout");
 static_assert(offsetof(ArrowProjectile, preDestroyed) == 0x9B, "ArrowProjectile layout");

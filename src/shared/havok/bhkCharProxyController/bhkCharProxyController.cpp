@@ -562,7 +562,7 @@ long long bhkCharProxyController::contactPointAddedCallback(hkpCharacterProxy* p
         unsigned int tag = this->contactFilterGroup;  // src: GUESS (low): stored tag, 0 = any
         if (!tag || (result = (eventCode >> 16), (unsigned int)result == tag)) {
             ++this->charContactCount;  // matched-event counter
-            if (this->unk31D) {
+            if (this->stopsOnContact) {
                 char* obj = (char*)((Struct_1410980a0_this*)this)->unk10;  // src: GUESS (medium): embedded listener interface
                 char* vt = *(char**)obj;  // src: GUESS (medium): vtable of embedded interface
                 float v7[4];  // src: GUESS (medium): scaled direction vector passed to slot +0x38
@@ -601,7 +601,7 @@ void bhkCharProxyController::CreateCachingShapePhantom(char* ctorInfo /* src: GU
     sub_141067390((char*)((Struct_1410980a0_this*)this)->unk10, ctorInfo);
 
     Struct_1410983e0_bodyRef* bodyRef = 0;
-    int idx = this->unk278;
+    int idx = this->shapeIndex;
     if (idx < 2) {
         bodyRef = (Struct_1410983e0_bodyRef*)((char**)this->shapes)[(long long)idx];
         if (bodyRef)

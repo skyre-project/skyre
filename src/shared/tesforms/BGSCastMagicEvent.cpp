@@ -83,7 +83,7 @@ void* BGSCastMagicEvent::Construct_140530eb0(TESObjectREFR* refA /* src: GUESS (
         formId = formIdTmp;
     }
     ((Struct_140530eb0_self_2*)self)->unk04 = formId;
-    self->unk10 = ptrAt16;
+    self->spellForm = ptrAt16;
     self->location = ptrAt8;
     return self;
 }

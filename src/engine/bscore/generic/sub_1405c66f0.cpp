@@ -9,7 +9,7 @@ extern "C" float ActiveEffect_GetMagnitude(ActiveEffect* self);  // 1405bb0a0
 extern "C" char DAT_1420ab468[];
 
 extern "C" __int64 sub_1405c66f0(_A0x3c34b62b__DispelAppropriateEffectsVisitor* ctx /* src: GUESS (low) */, ActiveEffect* activeEffect /* src: GUESS (medium) */) {
-    if (!activeEffect || ((char*)activeEffect) == (char*)ctx->unk08)
+    if (!activeEffect || ((char*)activeEffect) == (char*)ctx->dispelEffect)
         return 1;
     MagicItem* spell = activeEffect->spell;  // src: GUESS (high) -- MagicItem held at +0x40
     // Only act when the spell's type check (vtbl 0x298) passes.
@@ -17,9 +17,9 @@ extern "C" __int64 sub_1405c66f0(_A0x3c34b62b__DispelAppropriateEffectsVisitor* 
         ((unsigned (*)(char*))(*(const MagicItem_vtbl**)(spell))->GetSpellType)((char*)spell) == 0xD) {
         float threshold = *(float*)fMagicDispelMagnitudeMult;  // src: GUESS (medium)
         // sub_140151780 = MagicItem::CalculateTotalGoldValue
-        float goldValue = spell->CalculateTotalGoldValue(ctx->unk10);  // src: GUESS (medium)
+        float goldValue = spell->CalculateTotalGoldValue(ctx->caster);  // src: GUESS (medium)
         // sub_1405bb0a0 = ActiveEffect::GetMagnitude
-        float magnitude = ActiveEffect_GetMagnitude((ActiveEffect*)ctx->unk08);  // src: GUESS (medium)
+        float magnitude = ActiveEffect_GetMagnitude((ActiveEffect*)ctx->dispelEffect);  // src: GUESS (medium)
         if (goldValue <= magnitude * threshold)
             // sub_1405bb3b0 = ActiveEffect::Dispel
             activeEffect->Dispel(0);

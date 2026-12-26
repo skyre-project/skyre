@@ -212,8 +212,8 @@ void CombatPathT_Generic_Flank_Flank_Ref::SaveGame_140894ac0(BGSSaveGameBuffer* 
     CombatPathingGoalPolicyFindTargetLocation_SaveGame((char*)&this->unk40, (char*)stream);  // retail lea rcx,[rsi+0x40] (was a1 + 8: lost QWORD scale)
     CombatObject_Save(stream, (VObj*)*(char**)&this->unk70);
     CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)&this->searchPolicy, stream);
-    CombatObject_Save(stream, (VObj*)*(char**)&this->unk88);
-    CombatObject_Save(stream, (VObj*)*(char**)&this->unk90);
+    CombatObject_Save(stream, (VObj*)*(char**)&this->searchPolicyTargetSearch);
+    CombatObject_Save(stream, (VObj*)*(char**)&this->searchPolicyFlankingData);
     CombatPathT_Save((float*)&this->destination, stream);
 }
 // sub_140894bb0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank>,CombatPathDestinationRef>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@@@VCombatPathDestinationRef@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@@@VCombatPathDestinationRef@@)
@@ -316,9 +316,9 @@ long long CombatPathT_Generic_Flank_Flank_Ref::CreateCombatPathingRequest_140894
         request->unk128 = this->unk50;
         request->unk12C = this->unk54;
         request->unk130 = this->unk58;
-        request->unk138 = (void*)this->unk60;
+        request->unk138 = (void*)this->targetLocationSearch;
         // Each copied refcounted pointer gets its own reference for the new request.
-        ref60 = (Struct_140894dc0_ref60*)*(char**)&this->unk60;
+        ref60 = (Struct_140894dc0_ref60*)*(char**)&this->targetLocationSearch;
         if (ref60)
             _InterlockedIncrement((volatile long*)&ref60->unk08);
         request->unk138 = ref60;

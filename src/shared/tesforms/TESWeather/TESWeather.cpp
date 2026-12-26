@@ -476,14 +476,14 @@ bool TESWeather::Load(TESFile* mod) {
                         }
                         if (*(char*)&mod->isBigEndian)
                             SwapDwords((char*)&this->unk698, 0x44);
-                        if (!this->unk728)
-                            this->unk728 = this->unk6D8;
-                        if (!this->unk72C)
-                            this->unk72C = this->unk6DC;
-                        if (!this->unk730)
-                            this->unk730 = this->unk6E0;
-                        if (!this->unk734)
-                            this->unk734 = this->unk6E4;
+                        if (!this->effectSunriseColor)
+                            this->effectSunriseColor = this->unk6D8;
+                        if (!this->effectDayColor)
+                            this->effectDayColor = this->unk6DC;
+                        if (!this->effectSunsetColor)
+                            this->effectSunsetColor = this->unk6E0;
+                        if (!this->effectNightColor)
+                            this->effectNightColor = this->unk6E4;
                         break;
                     }
                     case 0x314D414E:  // NAM1

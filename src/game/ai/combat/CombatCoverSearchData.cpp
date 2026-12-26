@@ -191,21 +191,21 @@ void CombatCoverSearchData::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (mediu
     SKD_FN(140813d70);
     CombatCoverSearchData* self /* src: GUESS (high) */ = this;
     // first dword of the object, written as a header value before the fields
-    unsigned headerValue = self->unk00;  // src: GUESS (low)
+    unsigned headerValue = self->actor;  // src: GUESS (low)
     buf->WriteObjectHandle(&headerValue, 0);
     buf->SaveDataEndian(&self->unk04, 4u);
-    buf->SaveDataEndian(&self->unk08, 4u);
-    buf->SaveDataEndian(&self->unk0C, 4u);
-    buf->SaveDataEndian(&self->unk10, 1u);
-    buf->SaveDataEndian(&self->unk11, 1u);
-    buf->SaveDataEndian(&self->unk14, 4u);
-    buf->SaveDataEndian(&self->unk18, 4u);
-    buf->SaveDataEndian(&self->unk1C, 0xCu);
-    buf->SaveDataEndian(&self->unk28, 0xCu);
+    buf->SaveDataEndian(&self->actorRadius, 4u);
+    buf->SaveDataEndian(&self->actorHeight, 4u);
+    buf->SaveDataEndian(&self->standCoverHeight, 1u);
+    buf->SaveDataEndian(&self->crouchCoverHeight, 1u);
+    buf->SaveDataEndian(&self->minDistance, 4u);
+    buf->SaveDataEndian(&self->maxDistance, 4u);
+    buf->SaveDataEndian(&self->actorLocation, 0xCu);
+    buf->SaveDataEndian(&self->threatLocation, 0xCu);
 
     // element array: data pointer at +0x38, count at +0x48
-    char* elements = (char*)&self->unk38;  // src: GUESS (medium)
-    unsigned count = elements ? self->unk48 : 0;  // src: GUESS (medium)
+    char* elements = (char*)&self->secondaryThreats;  // src: GUESS (medium)
+    unsigned count = elements ? self->secondaryThreatCount : 0;  // src: GUESS (medium)
     buf->SaveVariableSizedValue(count, 0, 0);
     if (count) {
         uintptr_t offset = 0;
@@ -216,7 +216,7 @@ void CombatCoverSearchData::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (mediu
             --rem;
         } while (rem);
     }
-    CombatObject_Save(buf, self->unk50);
+    CombatObject_Save(buf, self->aimController);
 }
 
 // sub_140813f00  name: CombatCoverSearchData::LoadGame  // src: LE_MAP (?LoadGame@CombatCoverSearchData@@QAEXPAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

@@ -15,6 +15,6 @@ struct BGSRelationshipChangeRankEvent {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     int64_t unk00;                           // 00
     int32_t old;                             // 08  // src: FO4_PDB (confidence: medium) (BGSRelationshipChangeRankEvent::iOld)
-    int32_t unk0C;                           // 0C
+    int32_t newRank;                         // 0C  // src: GUESS (confidence: high) (set from aiNew, registered as NewRelationship in CreateMembers)
 };
-static_assert(offsetof(BGSRelationshipChangeRankEvent, unk0C) == 0xC, "BGSRelationshipChangeRankEvent layout");
+static_assert(offsetof(BGSRelationshipChangeRankEvent, newRank) == 0xC, "BGSRelationshipChangeRankEvent layout");

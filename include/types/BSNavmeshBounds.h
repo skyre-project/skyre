@@ -26,6 +26,6 @@ struct BSNavmeshBounds {
     void* triangles;                         // 18  // src: FO4_PDB (confidence: medium) (BSNavmeshBounds::pTriangles)
     void* vertices;                          // 20  // src: FO4_PDB (confidence: medium) (BSNavmeshBounds::pVertices)
     uint16_t numTriangles;                   // 28  // src: FO4_PDB (confidence: medium) (BSNavmeshBounds::uiNumTriangles)
-    uint16_t unk2A;                          // 2A
+    uint16_t numVertices;                    // 2A  // src: GUESS (confidence: high) (number of 12-byte records in the vertices array)
 };
-static_assert(offsetof(BSNavmeshBounds, unk2A) == 0x2A, "BSNavmeshBounds layout");
+static_assert(offsetof(BSNavmeshBounds, numVertices) == 0x2A, "BSNavmeshBounds layout");

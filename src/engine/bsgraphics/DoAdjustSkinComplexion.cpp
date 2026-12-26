@@ -95,7 +95,7 @@ unsigned DoAdjustSkinComplexion::sub_14021edf0(BSTriShape* refr /* src: GUESS (l
         if (flags & 0x200000) {
             Struct_14021edf0_matBase* matBase = (Struct_14021edf0_matBase*)prop->material;  // src: GUESS (medium) material object
             TESNPC_CalculateBodyTintColor(outTransform, &matBase->unkA0, 0, 0, false);
-            BGSTextureSet* entryObj = (BGSTextureSet*)((Struct_14021edf0_unk08_el*)handle->unk08)[((int*)handle)[0]].unk18;  // src: GUESS (low) handle entry object
+            BGSTextureSet* entryObj = (BGSTextureSet*)((Struct_14021edf0_unk08_el*)handle->textureSetEntries)[((int*)handle)[0]].unk18;  // src: GUESS (low) handle entry object
             if (entryObj) {
                 relslot((unsigned char**)&matBase->unk48);
                 void** vt = (void**)matBase->unk00;  // src: GUESS (low) material vtable
@@ -108,7 +108,7 @@ unsigned DoAdjustSkinComplexion::sub_14021edf0(BSTriShape* refr /* src: GUESS (l
             prop->SetMaterial(prop->material, true);
             Loc l;  // src: GUESS (low) stack-local material copy
             BSLightingShaderMaterialBase_CopyMembers(&l, prop->material);
-            BGSTextureSet* entryObj2 = (BGSTextureSet*)((Struct_14021edf0_unk08_el*)handle->unk08)[((int*)handle)[0]].unk18;  // src: GUESS (low) handle entry object
+            BGSTextureSet* entryObj2 = (BGSTextureSet*)((Struct_14021edf0_unk08_el*)handle->textureSetEntries)[((int*)handle)[0]].unk18;  // src: GUESS (low) handle entry object
             if (entryObj2) {
                 relslot((unsigned char**)(l.d + 0x48));
                 BSTextureSet* tex2 = (BSTextureSet*)BGSTextureSet_GetAsShaderTextureSet(entryObj2);  // src: GUESS (low) texture from entry

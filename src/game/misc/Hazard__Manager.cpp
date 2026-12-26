@@ -136,9 +136,9 @@ void Hazard__Manager::Add(TESObjectREFR* key /* src: GUESS (medium) -- object wh
         id = tmp;
     }
     LockRef lock;  // src: GUESS (medium) -- recursive lock on self+4, released in dtor
-    BSAutoLock_BSSpinLock_ctor(&lock.p, &self->unk04);
+    BSAutoLock_BSSpinLock_ctor(&lock.p, &self->hazardLock);
     if (id != BSUntypedPointerHandle_16_10_hNull) {
-        Struct_1407ed000_hdr* hdr = (Struct_1407ed000_hdr*)&self->unk10;  // src: GUESS (medium) -- array header at self+0x10
+        Struct_1407ed000_hdr* hdr = (Struct_1407ed000_hdr*)&self->hazardHandles;  // src: GUESS (medium) -- array header at self+0x10
         unsigned matchIdx = 0xFFFFFFFFu;  // src: GUESS (medium) -- index of a matching element, or -1
         unsigned count = hdr->unk10;  // src: GUESS (medium) -- element count
         unsigned scanIdx = 0;  // src: GUESS (medium) -- scan cursor over the array

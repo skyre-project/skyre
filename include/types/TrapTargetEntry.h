@@ -30,7 +30,7 @@ struct TrapTargetEntry : public TargetEntry {
 
     // flat union member was: const TrapTargetEntry_vtbl* vtbl;             // classhdr: vtable access
 
-    int64_t unk60;                            // 60  std::int64_t
+    int64_t lastHitEventTime;                 // 60  std::int64_t  // src: GUESS (confidence: high) (timer value stored on sending the hit event; delay fTrapHitEventDelayMS is measured from it)
     unsigned char _pad_68[0x8];
 
     // ---- class methods (classhdr.py) ----
@@ -45,4 +45,4 @@ static_assert(offsetof(TrapTargetEntry, targetHandle) == 0x20, "TrapTargetEntry 
 static_assert(offsetof(TrapTargetEntry, hitPosition) == 0x30, "TrapTargetEntry layout");
 static_assert(offsetof(TrapTargetEntry, hitVelocity) == 0x40, "TrapTargetEntry layout");
 static_assert(offsetof(TrapTargetEntry, materialAtHit) == 0x50, "TrapTargetEntry layout");
-static_assert(offsetof(TrapTargetEntry, unk60) == 0x60, "TrapTargetEntry layout");
+static_assert(offsetof(TrapTargetEntry, lastHitEventTime) == 0x60, "TrapTargetEntry layout");

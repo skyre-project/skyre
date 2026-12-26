@@ -236,7 +236,7 @@ void LocalMapMenu::ResetMarkers() {
 
     char** arr = *(char***)a1;
     if (arr) {
-        unsigned int count = a1->unk10;
+        unsigned int count = a1->markerCount;
         if (count) {
             u64 rem = count;
             char** cur = arr;
@@ -252,18 +252,18 @@ void LocalMapMenu::ResetMarkers() {
             } while (rem);
         }
         BSTArrayHeapAllocator_Deallocate((void**)a1);
-        a1->unk10 = 0;
+        a1->markerCount = 0;
     }
 
-    if ((a1->unk20 & 0x8F) == 7) {
-        GFxValue_ObjectInterface_RemoveElements(a1->unk18, (char*)a1->unk28, 0, -1);
+    if ((a1->markerDataType & 0x8F) == 7) {
+        GFxValue_ObjectInterface_RemoveElements(a1->markerDataInterface, (char*)a1->unk28, 0, -1);
     }
 
-    if (!a1->unk303FC)
+    if (!a1->isLocalMapShown)
         return;
-    if (!a1->unk303E8)
+    if (!a1->movieView)
         return;
-    if (((a1->unk303D8 & 0x8F) - 6) > 2)
+    if (((a1->mapClipType & 0x8F) - 6) > 2)
         return;
 
     ListNode* listHead = nullptr;
@@ -486,7 +486,7 @@ after_markers:
     void* heapFunc1[2];
     heapFunc1[0] = &vtbl_1417e16e8;
     heapFunc1[1] = a1;
-    unsigned int idx1 = BSTArrayBase_AddUninitialized(&a1->unk10, (IAllocatorFunctor*)heapFunc1, a1->unk08, 0x38);
+    unsigned int idx1 = BSTArrayBase_AddUninitialized(&a1->markerCount, (IAllocatorFunctor*)heapFunc1, a1->unk08, 0x38);
     heapFunc1[0] = &vtbl_1417e1408;
     if (idx1 != 0xFFFFFFFF) {
         char* elem = *(char**)a1 + 0x38ULL * idx1;
@@ -518,7 +518,7 @@ after_markers:
         void* heapFunc2[2];
         heapFunc2[0] = &vtbl_1417e16e8;
         heapFunc2[1] = a1;
-        unsigned int idx2 = BSTArrayBase_AddUninitialized(&a1->unk10, (IAllocatorFunctor*)heapFunc2, a1->unk08, 0x38);
+        unsigned int idx2 = BSTArrayBase_AddUninitialized(&a1->markerCount, (IAllocatorFunctor*)heapFunc2, a1->unk08, 0x38);
         heapFunc2[0] = &vtbl_1417e1408;
         if (idx2 != 0xFFFFFFFF) {
             char buf[272];
@@ -530,11 +530,11 @@ after_markers:
         }
     }
 
-    if ((a1->unk20 & 0x8F) == 7) {
-        unsigned int total = a1->unk10;
-        GFxValue_ObjectInterface_SetArraySize((long long)a1->unk18, a1->unk28, total * 3);
+    if ((a1->markerDataType & 0x8F) == 7) {
+        unsigned int total = a1->markerCount;
+        GFxValue_ObjectInterface_SetArraySize((long long)a1->markerDataInterface, a1->unk28, total * 3);
         unsigned int i = 0;
-        if (a1->unk10) {
+        if (a1->markerCount) {
             unsigned int slotIdx = 2;
             do {
                 Struct_140993880_elem* elem = (Struct_140993880_elem*)(*(char**)a1 + 0x38ULL * i);
@@ -545,7 +545,7 @@ after_markers:
                 vName.unk0 = nullptr;
                 vName.type = 4;
                 vName.str = nameStr;
-                GFxValue_ObjectInterface_SetElement((long long*)a1->unk18, a1->unk28, slotIdx - 2, (__int64)&vName);
+                GFxValue_ObjectInterface_SetElement((long long*)a1->markerDataInterface, a1->unk28, slotIdx - 2, (__int64)&vName);
                 if (vName.type & 0x40) {
                     GFxValue_ObjectInterface_ObjectRelease(vName.unk0, (char*)&vName, (int*)vName.raw);
                 }
@@ -555,7 +555,7 @@ after_markers:
                 vType.unk0 = nullptr;
                 vType.type = 3;
                 vType.num = mType;
-                GFxValue_ObjectInterface_SetElement((long long*)a1->unk18, a1->unk28, slotIdx - 1, (__int64)&vType);
+                GFxValue_ObjectInterface_SetElement((long long*)a1->markerDataInterface, a1->unk28, slotIdx - 1, (__int64)&vType);
                 if (vType.type & 0x40) {
                     GFxValue_ObjectInterface_ObjectRelease(vType.unk0, (char*)&vType, (int*)vType.raw);
                 }
@@ -565,40 +565,40 @@ after_markers:
                 vFlag.unk0 = nullptr;
                 vFlag.type = 2;
                 vFlag.b = flag;
-                GFxValue_ObjectInterface_SetElement((long long*)a1->unk18, a1->unk28, slotIdx, (__int64)&vFlag);
+                GFxValue_ObjectInterface_SetElement((long long*)a1->markerDataInterface, a1->unk28, slotIdx, (__int64)&vFlag);
                 if (vFlag.type & 0x40) {
                     GFxValue_ObjectInterface_ObjectRelease(vFlag.unk0, (char*)&vFlag, (int*)vFlag.raw);
                 }
 
                 ++i;
                 slotIdx += 3;
-            } while (i < a1->unk10);
+            } while (i < a1->markerCount);
         }
     }
 
     GFxVal vNumMarkers;
     vNumMarkers.unk0 = nullptr;
     vNumMarkers.type = 3;
-    vNumMarkers.num = a1->unk10;
+    vNumMarkers.num = a1->markerCount;
     GFxValue_ObjectInterface_Invoke(
-        (void**)a1->unk303D0,
-        a1->unk303E0,
+        (void**)a1->mapClipInterface,
+        a1->mapClipObject,
         0,
         "SetNumMarkers",
         (char*)&vNumMarkers,
         1,
-        (a1->unk303D8 & 0x8F) == 8);
+        (a1->mapClipType & 0x8F) == 8);
 
     GFxVal vPlayerLoc;
     vPlayerLoc.unk0 = nullptr;
     vPlayerLoc.type = 3;
     vPlayerLoc.num = kDouble_66;
     GFxValue_ObjectInterface_SetMember(
-        (void**)a1->unk303D0,
-        a1->unk303E0,
+        (void**)a1->mapClipInterface,
+        a1->mapClipObject,
         "PlayerLocationMarkerType",
         &vPlayerLoc,
-        (a1->unk303D8 & 0x8F) == 8);
+        (a1->mapClipType & 0x8F) == 8);
     if (vPlayerLoc.type & 0x40) {
         GFxValue_ObjectInterface_ObjectRelease(vPlayerLoc.unk0, (char*)&vPlayerLoc, (int*)vPlayerLoc.raw);
     }

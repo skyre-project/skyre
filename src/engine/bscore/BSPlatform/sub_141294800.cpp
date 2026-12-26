@@ -44,7 +44,7 @@ extern "C" void sub_141294800(BSPlatform__BSBNETFile__marketplaceDownload__marke
         }
     }
 
-    bnet_AsyncOperationProxy_Cancel(&self->unk08[0]);
+    bnet_AsyncOperationProxy_Cancel(&self->operationProxy[0]);
 
     void* after = holder->unk38;  // src: GUESS (medium) impl pointer after the call
     void* remaining = nullptr;  // src: GUESS (medium) impl left to destroy

@@ -242,7 +242,7 @@ char NavMeshObstacleManager::AddObstaclesFor3DRecursive(NiAVObject* self, Struct
 unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
     SKD_FN(1404cb130);
     BSRecursiveLock_Lock(g_NavMeshObstacleManager_lock, 0);
-    unsigned keyCount = this->unk98;  // src: GUESS (medium)
+    unsigned keyCount = this->activatedCollisionObjectCount;  // src: GUESS (medium)
     if (keyCount) {
         u64 off = 0;
         u64 rem = keyCount;
@@ -317,7 +317,7 @@ unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
         } while (rem);
     }
     if (this->activatedCollisionObjects)
-        this->unk98 = 0;
+        this->activatedCollisionObjectCount = 0;
     _mm_lfence();
     DWORD tid = GetCurrentThreadId();  // src: GUESS (high)
     if (g_NavMeshObstacleManager_lock[0] == tid) {

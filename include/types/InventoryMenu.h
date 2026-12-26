@@ -68,7 +68,7 @@ struct InventoryMenu {
     uint16_t pad7A;                           // 7A  std::uint16_t
     uint32_t sortMode;                        // 7C  std::uint32_t  // src: GUESS (confidence: high) (the sort buttons set it to 1 to 4; RefreshItemList picks its comparator by it)
     bool pcControlsReady;                     // 80
-    uint8_t unk81;                            // 81  std::uint8_t
+    uint8_t isClosing;                        // 81  std::uint8_t  // src: GUESS (confidence: medium) (set by CloseTweenMenu; user events are ignored afterwards)
     uint16_t pad82;                           // 82  std::uint16_t
     uint32_t pad84;                           // 84  std::uint32_t
 
@@ -117,6 +117,6 @@ static_assert(offsetof(InventoryMenu, pad79) == 0x79, "InventoryMenu layout");
 static_assert(offsetof(InventoryMenu, pad7A) == 0x7A, "InventoryMenu layout");
 static_assert(offsetof(InventoryMenu, sortMode) == 0x7C, "InventoryMenu layout");
 static_assert(offsetof(InventoryMenu, pcControlsReady) == 0x80, "InventoryMenu layout");
-static_assert(offsetof(InventoryMenu, unk81) == 0x81, "InventoryMenu layout");
+static_assert(offsetof(InventoryMenu, isClosing) == 0x81, "InventoryMenu layout");
 static_assert(offsetof(InventoryMenu, pad82) == 0x82, "InventoryMenu layout");
 static_assert(offsetof(InventoryMenu, pad84) == 0x84, "InventoryMenu layout");

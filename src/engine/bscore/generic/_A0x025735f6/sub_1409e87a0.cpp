@@ -55,7 +55,7 @@ extern "C" char sub_1409e87a0(_A0x025735f6__TrackedStatsEventFunctor* self /* sr
     BSScript_Variable_Cleanup(&pair);
 
     pair.a = 3;
-    pair.b = self->unk10;
+    pair.b = self->statValue;
     BSScript_Variable_Assign(&other->unk08->unk10, &pair.a);
     BSScript_Variable_Cleanup(&pair);
     return 1;

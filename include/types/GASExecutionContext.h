@@ -16,11 +16,11 @@ struct Struct_140d1e1b0;  // classhdr: method type
 struct GASExecutionContext {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
-    void* unk00;                              // 00
+    void* environment;                        // 00  // src: GUESS (confidence: high) (used as the GASEnvironment whose stack and target are read)
     void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* actionData;                         // 10  // src: GUESS (confidence: high) (byte array from which action codes and their operands are read)
     unsigned char _pad_18[0xC];
-    uint32_t unk24;                           // 24
+    uint32_t nextPC;                          // 24  // src: GUESS (confidence: medium) (read position advanced past actions that are skipped)
     int32_t unk28;                            // 28
     unsigned char _pad_2C[0xC];
     void* unk38;                              // 38
@@ -33,10 +33,10 @@ struct GASExecutionContext {
 };
 
 static_assert(sizeof(GASExecutionContext) == 0x68, "GASExecutionContext layout");
-static_assert(offsetof(GASExecutionContext, unk00) == 0x00, "GASExecutionContext layout");
+static_assert(offsetof(GASExecutionContext, environment) == 0x00, "GASExecutionContext layout");
 static_assert(offsetof(GASExecutionContext, unk08) == 0x08, "GASExecutionContext layout");
-static_assert(offsetof(GASExecutionContext, unk10) == 0x10, "GASExecutionContext layout");
-static_assert(offsetof(GASExecutionContext, unk24) == 0x24, "GASExecutionContext layout");
+static_assert(offsetof(GASExecutionContext, actionData) == 0x10, "GASExecutionContext layout");
+static_assert(offsetof(GASExecutionContext, nextPC) == 0x24, "GASExecutionContext layout");
 static_assert(offsetof(GASExecutionContext, unk28) == 0x28, "GASExecutionContext layout");
 static_assert(offsetof(GASExecutionContext, unk38) == 0x38, "GASExecutionContext layout");
 static_assert(offsetof(GASExecutionContext, unk60) == 0x60, "GASExecutionContext layout");

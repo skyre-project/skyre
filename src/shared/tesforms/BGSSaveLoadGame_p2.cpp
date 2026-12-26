@@ -747,14 +747,14 @@ SaveLoadManagerState* BGSSaveLoadGame::Construct_140615280() {
     BGSSaveLoadReferencesMap_Init(&self->referencesMap);
     *(unsigned long long*)((Struct_140615280_self*)self)->unk164 = 0;
     self->unk16C = 0;
-    self->unk170 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
+    self->remappedFormIDMapSentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
     self->unk180 = 0;
-    BGSReconstructFormsInAllFilesMap_ctor(&self->unk188);
+    BGSReconstructFormsInAllFilesMap_ctor(&self->reconstructFormsMap);
     BGSSaveLoadQueuedSubBufferMap_ctor(&self->queuedSubBuffers);
     BGSSaveLoadFormIDMap_ctor(&self->formIDMap);
     BGSSaveLoadHistory_ctor(&self->saveLoadHistory);
-    BSTArrayHeapAllocator_ctor(&self->unk318);
-    BSTArrayBase_ctor(&self->unk328);
+    BSTArrayHeapAllocator_ctor(&self->loadFormData);
+    BSTArrayBase_ctor(&self->loadFormDataCount);
     self->previousChangeMap = 0;
     self->loadingFileVersion = 0xff;
     self->queuedCount = 1;

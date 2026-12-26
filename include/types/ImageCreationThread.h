@@ -29,8 +29,8 @@ struct ImageCreationThread : public BSTaskThread {
 
     // flat union member was: const ImageCreationThread_vtbl* vtbl;         // classhdr: vtable access
 
-    uint8_t unk68[52];                        // 68  std::uint8_t [0x34]
-    uint8_t unk9C[12];                        // 9C  std::uint8_t [0xC]
+    uint8_t pendingTaskQueue[52];             // 68  std::uint8_t [0x34]  // src: GUESS (confidence: medium) (queue the thread pops tasks from before converting and uploading them)
+    uint8_t pendingTaskLock[12];              // 9C  std::uint8_t [0xC]  // src: GUESS (confidence: medium) (spin lock taken while the thread pops its next task)
     uint8_t createTaskQueue[52];              // A8  std::uint8_t [0x34]  // src: GUESS (confidence: medium) (synchronized queue of create tasks, popped by ProcessNextCreateTask)
     uint8_t unkDC[12];                        // DC  std::uint8_t [0xC]
 
@@ -52,7 +52,7 @@ static_assert(offsetof(ImageCreationThread, pad4C) == 0x4C, "ImageCreationThread
 static_assert(offsetof(ImageCreationThread, eventHandle) == 0x50, "ImageCreationThread layout");
 static_assert(offsetof(ImageCreationThread, semaphoreHandle) == 0x58, "ImageCreationThread layout");
 static_assert(offsetof(ImageCreationThread, isStopRequested) == 0x60, "ImageCreationThread layout");
-static_assert(offsetof(ImageCreationThread, unk68) == 0x68, "ImageCreationThread layout");
-static_assert(offsetof(ImageCreationThread, unk9C) == 0x9C, "ImageCreationThread layout");
+static_assert(offsetof(ImageCreationThread, pendingTaskQueue) == 0x68, "ImageCreationThread layout");
+static_assert(offsetof(ImageCreationThread, pendingTaskLock) == 0x9C, "ImageCreationThread layout");
 static_assert(offsetof(ImageCreationThread, createTaskQueue) == 0xA8, "ImageCreationThread layout");
 static_assert(offsetof(ImageCreationThread, unkDC) == 0xDC, "ImageCreationThread layout");

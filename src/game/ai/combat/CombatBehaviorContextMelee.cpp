@@ -1238,11 +1238,11 @@ void CombatBehaviorContextMelee::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
     stream->LoadDataEndian(&self->attackFilterMode, 4u);
     AITimeStamp_LoadGame(&self->unk08, stream);
     newRef = sub_140855090(stream);
-    oldRef = (NiRefObject*)self->unk38;
+    oldRef = (NiRefObject*)self->aimController;
     if ((volatile long*)oldRef != (volatile long*)newRef) {
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->_refCount);
-        self->unk38 = newRef;
+        self->aimController = newRef;
         // release the previous reference; destroy when the count drops to zero
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             oldRef->DeleteThis();
@@ -1354,7 +1354,7 @@ void CombatBehaviorContextMelee::GatherAttackData() {
     }
     {
         Functor f(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)&a1->attackRecords);
-        STEP(BSTArrayBase_SetAllocSize(&a1->attackRecordCount, &f, a1->unk20, sizeField, 0x30));
+        STEP(BSTArrayBase_SetAllocSize(&a1->attackRecordCount, &f, a1->attackRecordCapacity, sizeField, 0x30));
     }
     for (unsigned j = 0; j < sizeField; ++j) {
         unsigned long long* arr = (capField & 0x80000000) ? buf : (unsigned long long*)buf[0];  // src: GUESS (medium) (active storage)
@@ -1365,7 +1365,7 @@ void CombatBehaviorContextMelee::GatherAttackData() {
         unsigned idx;  // src: GUESS (medium) (record index)
         {
             Functor f(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)&a1->attackRecords);
-            idx = BSTArrayBase_AddUninitialized(&a1->attackRecordCount, &f, a1->unk20, 0x30);
+            idx = BSTArrayBase_AddUninitialized(&a1->attackRecordCount, &f, a1->attackRecordCapacity, 0x30);
         }
         Struct_1408b8e30_base* base = &((Struct_1408b8e30_base*)a1->attackRecords)[idx];  // src: GUESS (medium) (new 0x30-byte record)
         base->unk00 = elem;
@@ -1422,8 +1422,8 @@ void CombatBehaviorContextMelee::CalculateAnimationData() {
     }
 
     int new_count = sub_1406ca290((char*)ref);  // src: GUESS (low)
-    if (self->unk0C != new_count) {
-        self->unk0C = new_count;
+    if (self->equippedTypes != new_count) {
+        self->equippedTypes = new_count;
         __int64 new_ptr = sub_1406ca2f0((char*)ref, new_count);  // src: GUESS (low)
         if (new_ptr != (long long)self->refPointer) {
             *(long long*)&self->refPointer = new_ptr;

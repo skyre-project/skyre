@@ -12,9 +12,9 @@
 
 struct BSResourceStreamInfo {
     int64_t totalSize;                        // 00  std::int64_t  // src: GUESS (confidence: medium) +0x0 (old: unk00)
-    int32_t unk08;                            // 08  std::int32_t
+    int32_t streamSize;                       // 08  std::int32_t  // src: GUESS (confidence: medium) (filled with the total size of the stream, 0 without a stream)
     int32_t unk0C;                            // 0C  std::int32_t
-    int32_t unk10;                            // 10  std::int32_t
+    int32_t lockedSize;                       // 10  std::int32_t  // src: GUESS (confidence: medium) (receives the size of the buffer window locked for reading)
     int32_t unk14;                            // 14  std::int32_t
     uint32_t flags;                           // 18  std::uint32_t  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     unsigned char _pad_1C[0x4];
@@ -22,8 +22,8 @@ struct BSResourceStreamInfo {
 
 static_assert(sizeof(BSResourceStreamInfo) == 0x20, "BSResourceStreamInfo layout");
 static_assert(offsetof(BSResourceStreamInfo, totalSize) == 0x00, "BSResourceStreamInfo layout");
-static_assert(offsetof(BSResourceStreamInfo, unk08) == 0x08, "BSResourceStreamInfo layout");
+static_assert(offsetof(BSResourceStreamInfo, streamSize) == 0x08, "BSResourceStreamInfo layout");
 static_assert(offsetof(BSResourceStreamInfo, unk0C) == 0x0C, "BSResourceStreamInfo layout");
-static_assert(offsetof(BSResourceStreamInfo, unk10) == 0x10, "BSResourceStreamInfo layout");
+static_assert(offsetof(BSResourceStreamInfo, lockedSize) == 0x10, "BSResourceStreamInfo layout");
 static_assert(offsetof(BSResourceStreamInfo, unk14) == 0x14, "BSResourceStreamInfo layout");
 static_assert(offsetof(BSResourceStreamInfo, flags) == 0x18, "BSResourceStreamInfo layout");

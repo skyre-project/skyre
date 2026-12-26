@@ -63,12 +63,12 @@ extern "C" unsigned int sub_140982bc0(_A0xd9af04ff__StatsStarSelector* self /* s
     Struct_140982bc0_node* node = (Struct_140982bc0_node*)*candidate;  // src: GUESS (medium)
     int nodeKind = node->unk40;  // src: GUESS (medium) (0 or 2 are accepted)
     if ((nodeKind && nodeKind != 2) ||
-        ((long long)node == self->unk18 && !self->unk99) ||
+        ((long long)node == self->currentNode && !self->selectByDistanceOnly) ||
         node->unk44 != self->unk8C) {
         return 1;
     }
 
-    unsigned char useLocalSpace = self->unk99;  // src: GUESS (medium)
+    unsigned char useLocalSpace = self->selectByDistanceOnly;  // src: GUESS (medium)
     float* transform = (float*)node->unk50;  // src: GUESS (medium)
     float outX;  // src: GUESS (low)
     float outY;  // src: GUESS (low)
@@ -86,9 +86,9 @@ extern "C" unsigned int sub_140982bc0(_A0xd9af04ff__StatsStarSelector* self /* s
         outZ = (y * self->unk3C + x * self->unk38) + z * self->unk40;
     }
 
-    float dz = outZ - self->unk2C;  // src: GUESS (low)
-    float dx = outX - self->unk30;  // src: GUESS (low)
-    float dy = outY - self->unk34;  // src: GUESS (low)
+    float dz = outZ - self->originX;  // src: GUESS (low)
+    float dx = outX - self->originY;  // src: GUESS (low)
+    float dy = outY - self->originZ;  // src: GUESS (low)
     float lenSq = (dx * dx + dz * dz) + dy * dy;  // src: GUESS (medium)
     float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium)
     float nx;  // src: GUESS (low)
@@ -106,18 +106,18 @@ extern "C" unsigned int sub_140982bc0(_A0xd9af04ff__StatsStarSelector* self /* s
         nz = 0.0f;
     }
 
-    float dot = (ny * self->unk24 + nx * self->unk20) + nz * self->unk28;  // src: GUESS (medium)
+    float dot = (ny * self->directionY + nx * self->unk20) + nz * self->unk28;  // src: GUESS (medium)
     float clamped = _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_set_ss(dot), _mm_set_ss(-1.0f)), _mm_set_ss(1.0f)));
     float angleDeg = fabsf(acosf(clamped) * 57.295776f);  // src: GUESS (medium)
 
     bool connected = false;  // src: GUESS (medium)
-    if (self->unk18) {
+    if (self->currentNode) {
         unsigned int i1 = 0;  // src: GUESS (low)
         Struct_140982bc0_linkA* linkA = 0;  // src: GUESS (low)
         Struct_140982bc0_linkA* linkB = 0;  // src: GUESS (low)
         s64 linkTmp;
-        StatsMenu_GetNodeInfo((StatsMenu*)self->unk08, &linkTmp, &linkA, (long long**)&self->unk18);
-        StatsMenu_GetNodeInfo((StatsMenu*)self->unk08, &linkTmp, &linkB, candidate);
+        StatsMenu_GetNodeInfo((StatsMenu*)self->statsMenu, &linkTmp, &linkA, (long long**)&self->currentNode);
+        StatsMenu_GetNodeInfo((StatsMenu*)self->statsMenu, &linkTmp, &linkB, candidate);
         connected = false;
         if (linkA && linkB) {
             unsigned int i2 = 0;  // src: GUESS (low)
@@ -140,41 +140,41 @@ extern "C" unsigned int sub_140982bc0(_A0xd9af04ff__StatsStarSelector* self /* s
                 }
             }
         }
-        useLocalSpace = self->unk99;
+        useLocalSpace = self->selectByDistanceOnly;
     }
 
     int64_t* slot;  // src: GUESS (medium)
     if (useLocalSpace) {
-        slot = (int64_t*)&self->unk10;
-        if (dist >= self->unk94 && (*slot))
+        slot = (int64_t*)&self->bestNode;
+        if (dist >= self->bestDistance && (*slot))
             return 1;
     } else {
         if (angleDeg >= 45.0f)
             return 1;
-        slot = (int64_t*)&self->unk10;
+        slot = (int64_t*)&self->bestNode;
         if ((*slot)) {
             if (angleDeg < 25.0f) {
-                if (self->unk90 < 25.0f) {
-                    if (connected && (!self->unk98 || dist < self->unk94)) {
-                        self->unk98 = 1;
+                if (self->bestAngle < 25.0f) {
+                    if (connected && (!self->hasConnectedBest || dist < self->bestDistance)) {
+                        self->hasConnectedBest = 1;
                     } else {
-                        if (self->unk98 || !(dist < self->unk94))
+                        if (self->hasConnectedBest || !(dist < self->bestDistance))
                             return 1;
                     }
                 }
             } else {
-                float bestAngle = self->unk90;  // src: GUESS (medium)
+                float bestAngle = self->bestAngle;  // src: GUESS (medium)
                 if (bestAngle < 25.0f || angleDeg >= bestAngle)
                     return 1;
             }
         } else {
             if (connected)
-                self->unk98 = 1;
+                self->hasConnectedBest = 1;
         }
     }
 
     SmartPtr_Assign_82010(slot, candidate);
-    self->unk90 = angleDeg;
-    self->unk94 = dist;
+    self->bestAngle = angleDeg;
+    self->bestDistance = dist;
     return 1;
 }

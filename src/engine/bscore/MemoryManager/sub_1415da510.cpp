@@ -137,15 +137,15 @@ extern "C" int sub_1415da510(JpegDecodeState* jpeg /* src: GUESS (medium) */) {
     if (jpeg->imageWidth) {
         int32_t compIdx = 0;  // src: GUESS (medium)
         if (((stbi_ctx*)jpeg->vtable)->img_n > 0) {
-            JpegComp* comp = (JpegComp*)&jpeg->unk45A0;  // src: GUESS (medium)
+            JpegComp* comp = (JpegComp*)&jpeg->components;  // src: GUESS (medium)
             do {
                 int32_t blocksW = (comp->x + 7) >> 3;  // src: GUESS (medium)
                 int32_t blocksH = (comp->y + 7) >> 3;  // src: GUESS (medium)
                 for (int32_t blockRow = 0; blockRow < blocksH; ++blockRow) {  // src: GUESS (medium)
                     for (int32_t blockCol = 0; blockCol < blocksW; ++blockCol) {  // src: GUESS (medium)
                         int16_t* data = comp->coeff + 64 * (blockCol + blockRow * comp->coeff_w);
-                        DequantizeBlock64(data, (uint16_t*)&jpeg->unk3488 + 64 * (int64_t)comp->tq);
-                        (((void (*)(uint8_t*, int, int16_t*))jpeg->unk4768))(
+                        DequantizeBlock64(data, (uint16_t*)&jpeg->dequantTables + 64 * (int64_t)comp->tq);
+                        (((void (*)(uint8_t*, int, int16_t*))jpeg->idctBlockFunc))(
                             comp->data + comp->w2 * blockRow * 8 + blockCol * 8,
                             comp->w2,
                             data);

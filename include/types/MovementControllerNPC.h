@@ -79,13 +79,13 @@ struct MovementControllerNPC {
     uint32_t unk00C;                          // 0C  std::uint32_t
     int32_t arbiterCapacity;                  // 10  std::int32_t  // src: GUESS (confidence: medium) (capacity word of the small array GetMovementArbiter scans; negative means inline)
     unsigned char _pad_14[0x4];
-    uint64_t unk018;                          // 18  std::uint64_t
+    uint64_t movementArbiters;                // 18  std::uint64_t  // src: GUESS (confidence: medium) (storage of the small array that GetMovementArbiter searches)
     uint64_t unk020;                          // 20  std::uint64_t
     uint32_t unk28;                           // 28  std::uint32_t
     unsigned char _pad_2C[0x4];
     uint32_t unk30;                           // 30  std::uint32_t
     unsigned char _pad_34[0x4];
-    uint64_t unk038;                          // 38  std::uint64_t
+    uint64_t movementAgents;                  // 38  std::uint64_t  // src: GUESS (confidence: medium) (storage of the small array that GetMovementAgent searches)
     uint32_t unk40;                           // 40  std::uint32_t
     unsigned char _pad_44[0x4];
     int32_t unk48;                            // 48  std::int32_t
@@ -198,11 +198,11 @@ static_assert(sizeof(MovementControllerNPC) == 0x1D0, "MovementControllerNPC lay
 static_assert(offsetof(MovementControllerNPC, _refCount) == 0x08, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, unk00C) == 0x0C, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, arbiterCapacity) == 0x10, "MovementControllerNPC layout");
-static_assert(offsetof(MovementControllerNPC, unk018) == 0x18, "MovementControllerNPC layout");
+static_assert(offsetof(MovementControllerNPC, movementArbiters) == 0x18, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, unk020) == 0x20, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, unk28) == 0x28, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, unk30) == 0x30, "MovementControllerNPC layout");
-static_assert(offsetof(MovementControllerNPC, unk038) == 0x38, "MovementControllerNPC layout");
+static_assert(offsetof(MovementControllerNPC, movementAgents) == 0x38, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, unk40) == 0x40, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, unk48) == 0x48, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, unk050) == 0x50, "MovementControllerNPC layout");

@@ -28,7 +28,7 @@ int32_t StartSpellHelpers__SpellEffectGatherFunctor::Accept(ActiveEffect* candid
     ActiveEffect* candidate = candidate__p;  // src: GUESS (medium)
     ActiveEffect* candidateCopy = candidate;  // src: GUESS (low) -- passed by address to the callee
     // +0x8 is the collection the matching candidate is pushed into
-    if (candidate && (long long)candidate->spell == this->unk20 &&
+    if (candidate && (long long)candidate->spell == this->spell &&
         (((Struct_1405d4670_candidate*)candidate)->unk7E & 1) == 0)
         BSTArray_Add_d4ad0(&this->gatheredEffects, &candidateCopy);
     return 1;

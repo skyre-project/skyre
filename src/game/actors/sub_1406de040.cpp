@@ -77,13 +77,13 @@ extern "C" void* sub_1406de040(void* unused /* src: GUESS (high) */, Actor* acto
     if (!record)
         return record;  // src: GUESS (low)
     ExtraCannotWear_ctor(record, false);  // src: GUESS (low)
-    if (cache->unk20) {
+    if (cache->shouldQueue) {
         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (size_t)g_tls_index * 8);  // src: GUESS (medium)
         cache->unk18 = tlsBase->unk680;
         Actor_QueueUnequipObject(actor, form, cache);
     } else {
         char dispatchResult = actor->UnequipObject(form, (char*)cache);  // src: GUESS (medium)
-        cache->unk24 = dispatchResult;
+        cache->wasUnequipped = dispatchResult;
         if (dispatchResult) {
             AIProcess* process = actor->currentProcess;  // src: GUESS (medium)
             if (process)
@@ -91,7 +91,7 @@ extern "C" void* sub_1406de040(void* unused /* src: GUESS (high) */, Actor* acto
         }
         if ((char)form->formType == 0x29 && (((TESObjectWEAP*)form)->weaponData.flags2 & 0x2000) != 0) {
             BaseExtraList* extraFormPtr = 0;  // src: GUESS (low)
-            if (!cache->unk24)
+            if (!cache->wasUnequipped)
                 extraFormPtr = (BaseExtraList*)cache->extraList;
             char unusedBuf;  // src: GUESS (low)
             actor->RemoveItem((unsigned int*)&unusedBuf, form, 1, 0, (long long)extraFormPtr, 0, 0, 0);

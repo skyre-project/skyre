@@ -121,7 +121,7 @@ struct BSCullingProcess {
     bool ignorePreprocess;                    // 11E
     bool doCustomCullPlanes;                  // 11F
     bool enablePlaneOptimization;             // 120
-    uint8_t unk121;                           // 121  std::uint8_t
+    uint8_t isShadowPass;                     // 121  std::uint8_t  // src: GUESS (confidence: medium) (when set, high trees are skipped if high-tree shadows are disabled)
     uint16_t pad122;                          // 122  std::uint16_t
     uint32_t pad124;                          // 124  std::uint32_t
     clib::BSTArray<NiAVObject*> objectArray;  // 128  BSTArray<NiPointer<NiAVObject>>
@@ -171,7 +171,7 @@ static_assert(offsetof(BSCullingProcess, updateAccumulateFlag) == 0x11D, "BSCull
 static_assert(offsetof(BSCullingProcess, ignorePreprocess) == 0x11E, "BSCullingProcess layout");
 static_assert(offsetof(BSCullingProcess, doCustomCullPlanes) == 0x11F, "BSCullingProcess layout");
 static_assert(offsetof(BSCullingProcess, enablePlaneOptimization) == 0x120, "BSCullingProcess layout");
-static_assert(offsetof(BSCullingProcess, unk121) == 0x121, "BSCullingProcess layout");
+static_assert(offsetof(BSCullingProcess, isShadowPass) == 0x121, "BSCullingProcess layout");
 static_assert(offsetof(BSCullingProcess, pad122) == 0x122, "BSCullingProcess layout");
 static_assert(offsetof(BSCullingProcess, pad124) == 0x124, "BSCullingProcess layout");
 static_assert(offsetof(BSCullingProcess, objectArray) == 0x128, "BSCullingProcess layout");

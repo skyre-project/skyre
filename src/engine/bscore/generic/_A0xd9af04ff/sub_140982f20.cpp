@@ -84,24 +84,24 @@ extern "C" __int64 sub_140982f20(_A0xd9af04ff__StatsStarSelectorPC* self /* src:
     // Only kinds 0 and 2 are candidates for the hit test.
     if (!kind || kind == 2) {
         int key = target->unk44;  // src: GUESS (low)
-        if (key == self->unk10 || (!self->unk34 && (key == self->unk14 || key == self->unk18))) {
+        if (key == self->currentTreeActorValue || (!self->unk34 && (key == self->unk14 || key == self->unk18))) {
             // Project the target's world point to screen space (NiCamera::WorldPtToScreenPt).
-            NiCamera_WorldPtToScreenPt(*(void**)self->unk20,
+            NiCamera_WorldPtToScreenPt(*(void**)self->camera,
                                        (const NiPoint3*)&target->unk50->unkA0,
                                        &posX, &posY, kFloat_1em5);
-            if (csqrt((posY - self->unk2C) * (posY - self->unk2C) + (posX - self->unk28) * (posX - self->unk28)) < self->unk30) {
+            if (csqrt((posY - self->cursorPosY) * (posY - self->cursorPosY) + (posX - self->unk28) * (posX - self->unk28)) < self->closestDistance) {
                 Struct_140982f20_newRef* newRef = (Struct_140982f20_newRef*)refSlot->unk00;  // src: GUESS (medium)
-                Struct_140982f20_oldRef* oldRef = (Struct_140982f20_oldRef*)self->unk08;  // src: GUESS (medium)
+                Struct_140982f20_oldRef* oldRef = (Struct_140982f20_oldRef*)self->selectedStar;  // src: GUESS (medium)
                 // Swap the held ref: addref the new one, release the old one (refcount at +0x20).
                 if ((char*)refSlot->unk00 != (char*)oldRef) {
                     if (newRef)
                         _InterlockedIncrement((volatile long*)&newRef->unk20);
-                    self->unk08 = newRef;
+                    self->selectedStar = newRef;
                     if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk20, -1) == 1)
                         ((PolymorphicObject*)oldRef)->DeletingDtor(1);
                 }
                 // Store the new screen-space distance as the stored threshold value.
-                self->unk30 = csqrt((posY - self->unk2C) * (posY - self->unk2C) + (posX - self->unk28) * (posX - self->unk28));
+                self->closestDistance = csqrt((posY - self->cursorPosY) * (posY - self->cursorPosY) + (posX - self->unk28) * (posX - self->unk28));
             }
         }
     }

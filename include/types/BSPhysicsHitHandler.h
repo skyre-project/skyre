@@ -13,6 +13,6 @@ struct BSPhysicsHitHandler {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0xB0];
-    uint32_t unkB0;                          // B0
+    uint32_t hitRecordCount;                 // B0  // src: GUESS (confidence: medium) (loop bound over the 0x20-byte per-actor records searched in Hit)
 };
-static_assert(offsetof(BSPhysicsHitHandler, unkB0) == 0xB0, "BSPhysicsHitHandler layout");
+static_assert(offsetof(BSPhysicsHitHandler, hitRecordCount) == 0xB0, "BSPhysicsHitHandler layout");

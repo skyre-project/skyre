@@ -61,7 +61,7 @@ void* BSScript__Internal__VDescTable::VDescTable(unsigned short firstCount /* sr
         self->entries = 0;
         self->paramCount = firstCount;
         unsigned short sum = firstCount + secondCount;  // src: GUESS (high)
-        self->unk0A = sum;
+        self->totalEntryCount = sum;
         if (sum != 0) {
             unsigned long long count = sum;  // src: GUESS (medium) element count
             u64 hi;  // src: GUESS (low) high half of 16-byte multiply

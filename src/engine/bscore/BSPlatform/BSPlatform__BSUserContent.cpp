@@ -432,12 +432,12 @@ void BSPlatform__BSUserContent::Reset() {
     ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&this->unk38, "", 0);
     ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&this->unk48, "", 0);
     ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&this->unk58, "", 0);
-    BSPlatform_ContentId_Clear(&this->unkD0);
+    BSPlatform_ContentId_Clear(&this->contentId);
 
     this->unkF8 = 0;
     this->unkC8 = 0;
     *(uint64_t*)&this->unk101 = 0;
-    ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&this->unk78, "", 0);
+    ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&this->timeText, "", 0);
 
     this->unk140 = ~0ULL;
     this->unk148 = ~0ULL;
@@ -462,9 +462,9 @@ void BSPlatform__BSUserContent::Reset() {
 
     BSTArray_ReleaseRefEntries(&this->unk1B0, true);
 
-    if (this->unk1C8.data) {
-        BSTArrayHeapAllocator_Deallocate(&this->unk1C8);
-        this->unk1C8.size = 0;
+    if (this->categoryFlags.data) {
+        BSTArrayHeapAllocator_Deallocate(&this->categoryFlags);
+        this->categoryFlags.size = 0;
     }
 
     char* arr1 = (char*)this->unk1E0.data;
@@ -482,9 +482,9 @@ void BSPlatform__BSUserContent::Reset() {
         this->unk1E0.size = 0;
     }
 
-    char* arr2 = (char*)this->unk1F8.data;
+    char* arr2 = (char*)this->contentItems.data;
     if (arr2) {
-        uint32_t count = this->unk1F8.size;
+        uint32_t count = this->contentItems.size;
         if (count) {
             uint64_t n = count;
             do {
@@ -493,8 +493,8 @@ void BSPlatform__BSUserContent::Reset() {
                 --n;
             } while (n);
         }
-        BSTArrayHeapAllocator_Deallocate(&this->unk1F8);
-        this->unk1F8.size = 0;
+        BSTArrayHeapAllocator_Deallocate(&this->contentItems);
+        this->contentItems.size = 0;
     }
 
     if (this->unk210.data) {

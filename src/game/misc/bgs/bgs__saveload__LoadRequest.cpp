@@ -17,10 +17,10 @@ bgs__saveload__LoadRequest* bgs__saveload__LoadRequest::BGSObjectTaker(void** sr
     *(void**)this = bgs_saveload_LoadRequest_vftable;
     Opaque_14062b950_movedPtr* movedPtr = (Opaque_14062b950_movedPtr*)*srcPtr;  // src: GUESS (medium) pointer taken from *srcPtr
     *srcPtr = 0;  // ownership transferred out of the caller's slot
-    *(void**)&this->unk18 = movedPtr;
-    this->unk25 = flag25;
+    *(void**)&this->saveFile = movedPtr;
+    this->skipLoadOrderCheck = flag25;
     this->unk20 = value;
-    this->unk24 = flag24;
+    this->skipMissingContentCheck = flag24;
     return this;
 }
 

@@ -13,14 +13,14 @@ struct BGSStoryEventArgs {
     SKD_METHOD void* Construct_1409d2800(StoryEventPayload* eventData /* src: GUESS (medium) */, void** target /* src: GUESS (low) */, char* keyA /* src: GUESS (medium) */, char* keyB /* src: GUESS (medium) */, char* keyC /* src: GUESS (medium) */, char* keyD /* src: GUESS (medium) */); // sub_1409d2800
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
-    uint32_t unk08;                          // 08
-    uint32_t unk0C;                          // 0C
-    uint32_t unk10;                          // 10
-    uint32_t unk14;                          // 14
+    void* vtbl;                              // 00  // src: GUESS (confidence: high) (constructor stores the story event argument converter virtual table here)
+    uint32_t ref1MemberIndex;                // 08  // src: GUESS (confidence: medium) (index found for the first member key; the arrest caller passes R1)
+    uint32_t ref2MemberIndex;                // 0C  // src: GUESS (confidence: medium) (index found for the second member key; the arrest caller passes R2)
+    uint32_t locationMemberIndex;            // 10  // src: GUESS (confidence: medium) (index found for the third member key; the arrest caller passes L1)
+    uint32_t valueMemberIndex;               // 14  // src: GUESS (confidence: medium) (index found for the fourth member key; the arrest caller passes V1)
     unsigned char _pad_18[0x8];
     void* unk20;                             // 20
-    void* unk28;                             // 28
+    void* virtualMachine;                    // 28  // src: GUESS (confidence: medium) (second constructor argument, for which the arrest caller passes the VM)
     uint32_t unk30;                          // 30
 };
 static_assert(offsetof(BGSStoryEventArgs, unk30) == 0x30, "BGSStoryEventArgs layout");

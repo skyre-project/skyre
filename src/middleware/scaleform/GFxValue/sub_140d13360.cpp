@@ -123,7 +123,7 @@ extern "C" void sub_140d13360(GASPrototypeBase* a1, GASObject* a2, void** a3, vo
             Obj* strSlot = strNode;
             ++((Struct_140d13360_strNode*)strNode)->unk10;
 
-            void* target = &a2->unk20;
+            void* target = &a2->objectInterfaceVtable;
             typedef void (*SetMemberFn)(void*, void**, Obj**, unsigned char*, void*);
             (*(SetMemberFn*)(*(char**)target + 0x50))(target, a3, &strSlot, val, a5);
 

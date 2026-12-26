@@ -36,19 +36,19 @@ struct SaveLoadManagerState {
     uint32_t unk164;                          // 164  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_168[0x4];
     uint32_t unk16C;                          // 16C  std::uint32_t
-    void* unk170;                             // 170
+    void* remappedFormIDMapSentinel;          // 170  // src: GUESS (confidence: medium) (chain end marker of the old to new form id hash table)
     unsigned char _pad_178[0x8];
     uint64_t unk180;                          // 180  std::uint64_t
-    uint8_t unk188[128];                      // 188  std::uint8_t [0x80]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t reconstructFormsMap[128];         // 188  std::uint8_t [0x80]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (built by the BGSReconstructFormsInAllFilesMap constructor)
     uint8_t queuedSubBuffers[144];            // 208  std::uint8_t [0x90]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (built as a QueuedSubBufferMap and flushed by LoadAllQueuedSubBuffers)
     uint8_t formIDMap[104];                   // 298  std::uint8_t [0x68]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (built by BGSSaveLoadFormIDMap_ctor, then saved and loaded with the game)
     void* saveLoadHistory;                    // 300  // src: GUESS (confidence: high) (built by BGSSaveLoadHistory_ctor; save and load messages are formatted into it)
     unsigned char _pad_308[0x8];
-    uint32_t unk310;                          // 310  std::uint32_t
+    uint32_t saveLoadHistoryCount;            // 310  std::uint32_t  // src: GUESS (confidence: high) (number of history strings that OutputStats lists)
     unsigned char _pad_314[0x4];
-    void* unk318;                             // 318
+    void* loadFormData;                       // 318  // src: GUESS (confidence: medium) (array of copied load records that InitForms processes)
     unsigned char _pad_320[0x8];
-    uint32_t unk328;                          // 328  std::uint32_t
+    uint32_t loadFormDataCount;               // 328  std::uint32_t  // src: GUESS (confidence: medium) (element count of the load record array at 0x318)
     unsigned char _pad_32C[0x4];
     Struct_1406170c0* changeQueue;            // 330  (retail code: Struct_1406170c0)  // src: GUESS (confidence: medium) +0x330 (old: unk330)
     void* previousChangeMap;                  // 338  // src: GUESS (confidence: medium) (holds the old change map while load builds a new one; removals apply to it too)
@@ -74,15 +74,15 @@ static_assert(offsetof(SaveLoadManagerState, unkD0) == 0xD0, "SaveLoadManagerSta
 static_assert(offsetof(SaveLoadManagerState, unkF8) == 0xF8, "SaveLoadManagerState layout");
 static_assert(offsetof(SaveLoadManagerState, unk164) == 0x164, "SaveLoadManagerState layout");
 static_assert(offsetof(SaveLoadManagerState, unk16C) == 0x16C, "SaveLoadManagerState layout");
-static_assert(offsetof(SaveLoadManagerState, unk170) == 0x170, "SaveLoadManagerState layout");
+static_assert(offsetof(SaveLoadManagerState, remappedFormIDMapSentinel) == 0x170, "SaveLoadManagerState layout");
 static_assert(offsetof(SaveLoadManagerState, unk180) == 0x180, "SaveLoadManagerState layout");
-static_assert(offsetof(SaveLoadManagerState, unk188) == 0x188, "SaveLoadManagerState layout");
+static_assert(offsetof(SaveLoadManagerState, reconstructFormsMap) == 0x188, "SaveLoadManagerState layout");
 static_assert(offsetof(SaveLoadManagerState, queuedSubBuffers) == 0x208, "SaveLoadManagerState layout");
 static_assert(offsetof(SaveLoadManagerState, formIDMap) == 0x298, "SaveLoadManagerState layout");
 static_assert(offsetof(SaveLoadManagerState, saveLoadHistory) == 0x300, "SaveLoadManagerState layout");
-static_assert(offsetof(SaveLoadManagerState, unk310) == 0x310, "SaveLoadManagerState layout");
-static_assert(offsetof(SaveLoadManagerState, unk318) == 0x318, "SaveLoadManagerState layout");
-static_assert(offsetof(SaveLoadManagerState, unk328) == 0x328, "SaveLoadManagerState layout");
+static_assert(offsetof(SaveLoadManagerState, saveLoadHistoryCount) == 0x310, "SaveLoadManagerState layout");
+static_assert(offsetof(SaveLoadManagerState, loadFormData) == 0x318, "SaveLoadManagerState layout");
+static_assert(offsetof(SaveLoadManagerState, loadFormDataCount) == 0x328, "SaveLoadManagerState layout");
 static_assert(offsetof(SaveLoadManagerState, changeQueue) == 0x330, "SaveLoadManagerState layout");
 static_assert(offsetof(SaveLoadManagerState, previousChangeMap) == 0x338, "SaveLoadManagerState layout");
 static_assert(offsetof(SaveLoadManagerState, queuedCount) == 0x340, "SaveLoadManagerState layout");

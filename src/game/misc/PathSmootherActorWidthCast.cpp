@@ -85,7 +85,7 @@ bool PathSmootherActorWidthCast::DoubleCheckArcAgainstNavMesh(void* start__p, vo
     PathSmootherActorWidthCast* walkerRef;  // src: GUESS (medium) walker pointer passed to the span check
     unsigned char flags[3];  // src: GUESS (medium) walker flag bytes +4..+6
 
-    float radius = walker->unk10;  // src: GUESS (medium) walker radius
+    float radius = walker->radius;  // src: GUESS (medium) walker radius
     float originT = origin->unk0C;  // src: GUESS (medium) origin time
     ((Struct_14120aff0_d*)loc.d)->unk00 = start->unk00;
     ((Struct_14120aff0_d*)loc.d)->unk08 = start->unk08;
@@ -100,9 +100,9 @@ bool PathSmootherActorWidthCast::DoubleCheckArcAgainstNavMesh(void* start__p, vo
     walk.q = &loc;
     probe[0] = x;
     walk.p = endPt;
-    flags[0] = walker->unk04;
-    flags[1] = walker->unk05;
-    flags[2] = walker->unk06;
+    flags[0] = walker->isLargeActor;
+    flags[1] = walker->canSwim;
+    flags[2] = walker->canWalk;
     probe[1] = y;
     *(unsigned*)&probe[2] = z;
     probe[3] = reach1;
@@ -128,9 +128,9 @@ bool PathSmootherActorWidthCast::DoubleCheckArcAgainstNavMesh(void* start__p, vo
     walk.q = &loc;
     probe[0] = x;
     walk.p = endPt;
-    flags[0] = walker->unk04;
-    flags[1] = walker->unk05;
-    flags[2] = walker->unk06;
+    flags[0] = walker->isLargeActor;
+    flags[1] = walker->canSwim;
+    flags[2] = walker->canWalk;
     endPt[0] = reach2 * *(float*)dir + x;
     probe[1] = y;
     spanA.z = 0;

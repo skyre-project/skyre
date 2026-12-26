@@ -901,15 +901,15 @@ void BSGraphics__Renderer::ResizeWindow(unsigned int index /* src: GUESS (medium
 int BSGraphics__Renderer::SetWindowActiveState(char active /* src: GUESS (high) */) {
     SKD_FN(141008be0);
     BSGraphics__Renderer* self = this;
-    if (self->unk30) {
-        void* stateObj = self->unk70;  // src: GUESS (low)
+    if (self->wantsFullScreen) {
+        void* stateObj = self->swapChain;  // src: GUESS (low)
         if (stateObj) {
             if (active) {
-                return ShowWindow((HWND)self->unk58, 9);  // SW_RESTORE
+                return ShowWindow((HWND)self->windowHandle, 9);  // SW_RESTORE
             }
             // vtable slot 0x50 / 8 = 10: deactivate state object before minimizing
             ((void (*)(void*, int, int))(*(IDXGISwapChain_vtbl**)stateObj)->SetFullscreenState)(stateObj, 0, 0);
-            return ShowWindow((HWND)self->unk58, 6);  // SW_MINIMIZE
+            return ShowWindow((HWND)self->windowHandle, 6);  // SW_MINIMIZE
         }
     }
     return 0;
@@ -1300,7 +1300,7 @@ void BSGraphics__Renderer::ResetWindow(unsigned int index /* src: GUESS (medium)
     int fullscreenState = 0;  // src: GUESS (medium) out value of the 0x58 query
     ((void (*)(void*, int*, void*))(*(IDXGISwapChain_vtbl**)selfSwapChain)->GetFullscreenState)(selfSwapChain, &fullscreenState, nullptr);
     HWND foregroundWnd = GetForegroundWindow();  // src: GUESS (medium) compared against window handle
-    if (self->wantsFullScreen && !fullscreenState && foregroundWnd == (HWND)self->unk58) {
+    if (self->wantsFullScreen && !fullscreenState && foregroundWnd == (HWND)self->windowHandle) {
         void* sc = entry->unk70;  // src: GUESS (medium) swap chain object
         ((void (*)(void*, int, void*))(*(IDXGISwapChain_vtbl**)sc)->SetFullscreenState)(sc, 1, nullptr);
         needResize = true;
@@ -1391,7 +1391,7 @@ long long BSGraphics__Renderer::ClearDepthStencil(unsigned int slot /* src: GUES
     char* renderContext = BSGraphics_pContext;  // src: GUESS (medium)
     long long tableIndex = (long long)g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword * 0x13 + g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_int;  // src: GUESS (low)
     Opaque_14100a530_tableEntry* tableEntry = (Opaque_14100a530_tableEntry*)((void**)(((Struct_14100a530_self_2*)self)->unk2020))[tableIndex];  // src: GUESS (low)
-    bool flag = self->unk27E8;  // src: GUESS (low)
+    bool flag = self->stencilClearValue;  // src: GUESS (low)
     return ((long long (*)(void*, void*, unsigned int, float, bool))(*(ID3D11DeviceContext_vtbl**)renderContext)->ClearDepthStencilView)(renderContext, tableEntry, slot, kFloat_1_copy10, flag);
 }
 
@@ -1860,7 +1860,7 @@ void BSGraphics__Renderer::CopyTexturesOffline(void* dstObj__p, unsigned int src
     (*dstViewSlot)->vtbl->GetResource(*dstViewSlot, &dstRes.p);
 
     TexHelper dstHelper;
-    DirectX_CaptureTexture(owner->device, owner->unk50, dstRes.p, &dstHelper);
+    DirectX_CaptureTexture(owner->device, owner->deviceContext, dstRes.p, &dstHelper);
     Opaque_14100f980_dstCtx* dstCtx = (Opaque_14100f980_dstCtx*)DirectX_ScratchImage_GetImage(&dstHelper, 0, 0, 0);  // src: GUESS (medium)
 
     if (srcCount) {
@@ -1875,7 +1875,7 @@ void BSGraphics__Renderer::CopyTexturesOffline(void* dstObj__p, unsigned int src
             srcView->vtbl->GetResource(srcView, &srcRes.p);
 
             TexHelper srcHelper;
-            DirectX_CaptureTexture(owner->device, owner->unk50, srcRes.p, &srcHelper);
+            DirectX_CaptureTexture(owner->device, owner->deviceContext, srcRes.p, &srcHelper);
             Opaque_14100f980_srcCtx* srcCtx = (Opaque_14100f980_srcCtx*)DirectX_ScratchImage_GetImage(&srcHelper, 0, 0, 0);  // src: GUESS (medium)
 
             ComObject* srcView2 = *(ComObject**)(*srcViews + 0x10);  // src: GUESS (medium)

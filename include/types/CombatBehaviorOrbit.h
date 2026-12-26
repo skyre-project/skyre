@@ -17,8 +17,8 @@ struct CombatBehaviorOrbit {
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream); // sub_1408aa8e0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    int64_t unk00;                           // 00
-    float unk08;                             // 08
-    float unk0C;                             // 0C
+    int64_t path;                            // 00  // src: GUESS (confidence: medium) (holds the combat path created around the target and started)
+    float startTime;                         // 08  // src: GUESS (confidence: high) (set to the AI timer on entry and subtracted from it in Update)
+    float orbitTime;                         // 0C  // src: GUESS (confidence: high) (set from CombatAIFormulas_CalcOrbitTime and compared with elapsed time)
 };
-static_assert(offsetof(CombatBehaviorOrbit, unk0C) == 0xC, "CombatBehaviorOrbit layout");
+static_assert(offsetof(CombatBehaviorOrbit, orbitTime) == 0xC, "CombatBehaviorOrbit layout");

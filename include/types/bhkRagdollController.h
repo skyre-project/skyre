@@ -59,7 +59,7 @@ struct bhkRagdollController : public hkaRaycastInterface {
     uint32_t boneTransformCapacity;           // 94  std::uint32_t  // src: GUESS (confidence: medium) (capacity and flags word of the transform array, masked before growing)
     uint64_t unk98;                           // 98  std::uint64_t
     uint8_t boneNodes[16];                    // A0  std::uint8_t [0x10]  // src: GUESS (confidence: high) (array filled from the queue that CollectBoneNodes produces)
-    uint8_t unkB0[72];                        // B0  std::uint8_t [0x48]
+    uint8_t boneNodeCount[72];                // B0  std::uint8_t [0x48]  // src: GUESS (confidence: medium) (read as node count: bone indices are bounds-checked against it in the foot leg records)
     uint32_t unkF8;                           // F8  std::uint32_t
     unsigned char _pad_FC[0x4];
     uint8_t unk100[16];                       // 100  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
@@ -147,7 +147,7 @@ struct bhkRagdollController : public hkaRaycastInterface {
     unsigned char _pad_381[0x3];
     uint8_t unk384;                           // 384  std::uint8_t
     uint8_t unk385;                           // 385  std::uint8_t
-    uint8_t unk386;                           // 386  std::uint8_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
+    uint8_t hasArms;                          // 386  std::uint8_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (Init stores hasArms, cleared when an arm or hand bone is not found by name)
     unsigned char _pad_387[0x5];
     uint32_t unk38C;                          // 38C  std::uint32_t
     unsigned char _pad_390[0x3];
@@ -204,7 +204,7 @@ static_assert(offsetof(bhkRagdollController, boneTransformCount) == 0x90, "bhkRa
 static_assert(offsetof(bhkRagdollController, boneTransformCapacity) == 0x94, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk98) == 0x98, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, boneNodes) == 0xA0, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unkB0) == 0xB0, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, boneNodeCount) == 0xB0, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unkF8) == 0xF8, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk100) == 0x100, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk110) == 0x110, "bhkRagdollController layout");
@@ -275,7 +275,7 @@ static_assert(offsetof(bhkRagdollController, isRagdollEnabled) == 0x378, "bhkRag
 static_assert(offsetof(bhkRagdollController, unk37C) == 0x37C, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk384) == 0x384, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk385) == 0x385, "bhkRagdollController layout");
-static_assert(offsetof(bhkRagdollController, unk386) == 0x386, "bhkRagdollController layout");
+static_assert(offsetof(bhkRagdollController, hasArms) == 0x386, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk38C) == 0x38C, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, unk393) == 0x393, "bhkRagdollController layout");
 static_assert(offsetof(bhkRagdollController, isFullyDynamic) == 0x394, "bhkRagdollController layout");

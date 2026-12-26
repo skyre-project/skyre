@@ -32,7 +32,7 @@ u64* BSScript__Internal__ReadableStringTable::GetEntryArray() {
     SKD_FN(1414aaed0);
     BSScript__Internal__ReadableStringTable* owner /* src: GUESS (medium) */ = this;
     // Cached node lives at owner+8; return it if already built.
-    u64* node = (u64*)owner->unk08;  // src: GUESS (low)
+    u64* node = (u64*)owner->entryArray;  // src: GUESS (low)
     if (node)
         return node;  // src: GUESS (low)
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -53,13 +53,13 @@ u64* BSScript__Internal__ReadableStringTable::GetEntryArray() {
     } else {
         newNode = 0;
     }
-    char* oldNode = (char*)owner->unk08;  // src: GUESS (medium)
-    owner->unk08 = newNode;
+    char* oldNode = (char*)owner->entryArray;  // src: GUESS (medium)
+    owner->entryArray = newNode;
     if (oldNode) {
         // Tear down the previous node and free its allocation block.
         BSScrapArray_BSFixedString_dtor(oldNode);
         ScrapHeap_Deallocate((ScrapHeap*)*(char**)(oldNode - 8), oldNode - 8);
-        return (u64*)owner->unk08;
+        return (u64*)owner->entryArray;
     }
     return (u64*)newNode;
 }

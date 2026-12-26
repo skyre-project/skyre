@@ -32,7 +32,7 @@ extern "C" void GASObject_dtor(char* self);  // 140d116d0
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" GVClass_141a2e5a8* sub_140d85710(GVClass_141a2e5a8* self, char flags) {
     *(void**)self = DAT_141a2e488;
-    self->unk20 = DAT_141a2e4f8;
+    self->objectInterfaceVtable = DAT_141a2e4f8;
     Struct_140d85710_p* p = (Struct_140d85710_p*)((Struct_140d85710_self*)self)->unk70;
     p->unk00 = DAT_141a2e5a0;
     GASPrototypeBase_dtor((Rec*)p);

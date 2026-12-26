@@ -57,10 +57,10 @@ uint32_t CalculateDialogueActionPlayerFOVFunctor::sub_1403aa190(void* ctx__p) {
     SKD_FN(1403aa190);
     CalculateDialogueActionPlayerFOVFunctor* self = this;
     Struct_1403aa190_ctx* ctx /* src: GUESS (low) */ = (Struct_1403aa190_ctx*)ctx__p;
-    uint32_t count = self->unk10;  // src: GUESS (medium) action count
+    uint32_t count = self->actionCount;  // src: GUESS (medium) action count
     if (!count)
         return 1;
-    char** it = (char**)self->unk00;  // src: GUESS (medium) action array begin
+    char** it = (char**)self->actions;  // src: GUESS (medium) action array begin
     char** end = it + count;  // src: GUESS (medium) action array end
     if (it == end)
         return 1;

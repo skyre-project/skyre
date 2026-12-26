@@ -23,8 +23,8 @@ extern "C" BSPlatformNamedEntry* sub_140a76ee0(char* name /* src: GUESS (high) *
         entry = (BSPlatformNamedEntry*)data[index];
         // empty name falls back to the default string
         const char* entryName = str_Empty_19;  // src: GUESS (medium)
-        if (entry->unk10)
-            entryName = (const char*)entry->unk10;
+        if (entry->name)
+            entryName = (const char*)entry->name;
         long long offset = name - entryName;  // src: GUESS (medium)
         int c1, diff;  // src: GUESS (medium)
         // byte-wise string compare; stops at first mismatch or NUL

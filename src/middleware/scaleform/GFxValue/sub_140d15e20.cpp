@@ -57,7 +57,7 @@ extern "C" GASAsFunctionObject* sub_140d15e20(GASAsFunctionObject* self, GASEnvi
     GASObject_ctor_10f50(self, environment);
     index = 0;
     *(void**)self = DAT_141a289a0;
-    self->unk20 = DAT_141a28a28;
+    self->objectInterfaceVtable = DAT_141a28a28;
     self->pMovieRoot = 0;
     self->TargetHandle = 0;
     if (actionBuffer)

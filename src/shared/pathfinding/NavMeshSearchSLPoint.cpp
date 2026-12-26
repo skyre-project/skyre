@@ -224,7 +224,7 @@ bool NavMeshSearchSLPoint::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
             return false;
         float sx = nx * mn + this->tangentOriginX;  // src: GUESS (medium) segment start x
         float sz = nz * mn + this->tangentOriginZ;  // src: GUESS (medium) segment start z
-        float sy = ny * mn + this->unk1CC;  // src: GUESS (medium) segment start y
+        float sy = ny * mn + this->tangentOriginY;  // src: GUESS (medium) segment start y
         float dx = nx * mx - nx * mn;  // src: GUESS (low) segment vector
         float dy = ny * mx - ny * mn;  // src: GUESS (low) segment vector
         float dz = nz * mx - nz * mn;  // src: GUESS (low) segment vector
@@ -261,7 +261,7 @@ bool NavMeshSearchSLPoint::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
         }
     }
     this->goalPointX = out[0];
-    this->unk1B4 = out[1];
+    this->goalPointY = out[1];
     this->goalPointZ = out[2];
     return true;
 }

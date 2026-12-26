@@ -279,7 +279,7 @@ void BSModelDB__DBTraits::Create(long long* streamSrc /* src: GUESS (medium) */,
                 }
             }
 
-            if (ctx->unk0B != 0 && BSModelDB_BSModelProcessor_pInstance != nullptr) {
+            if (ctx->usesModelProcessor != 0 && BSModelDB_BSModelProcessor_pInstance != nullptr) {
                 ((void (*)(void*, char*, const char*, void**, long long))(*(const BSModelDB__BSModelProcessor_vtbl**)BSModelDB_BSModelProcessor_pInstance)->PostCreate)(BSModelDB_BSModelProcessor_pInstance, (char*)ctx, path, (void**)outNode, extra);
             }
 

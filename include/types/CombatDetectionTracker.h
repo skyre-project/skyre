@@ -17,9 +17,9 @@ struct CombatDetectionTracker {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
     unsigned char _pad_0[0x20];
-    void* unk20;                              // 20
+    void* members;                            // 20  // src: GUESS (confidence: medium) (array of actor handles whose detection of the target is compared, in a CombatGroup method)
     unsigned char _pad_28[0x8];
-    uint32_t unk30;                           // 30  std::uint32_t
+    uint32_t memberCount;                     // 30  std::uint32_t  // src: GUESS (confidence: medium) (loop bound over the member handle entries)
     unsigned char _pad_34[0xEC];
     void* targets;                            // 120  // src: GUESS (confidence: medium) +0x120 (old: unk120)
     unsigned char _pad_128[0x8];
@@ -30,7 +30,7 @@ struct CombatDetectionTracker {
 };
 
 static_assert(sizeof(CombatDetectionTracker) == 0x138, "CombatDetectionTracker layout");
-static_assert(offsetof(CombatDetectionTracker, unk20) == 0x20, "CombatDetectionTracker layout");
-static_assert(offsetof(CombatDetectionTracker, unk30) == 0x30, "CombatDetectionTracker layout");
+static_assert(offsetof(CombatDetectionTracker, members) == 0x20, "CombatDetectionTracker layout");
+static_assert(offsetof(CombatDetectionTracker, memberCount) == 0x30, "CombatDetectionTracker layout");
 static_assert(offsetof(CombatDetectionTracker, targets) == 0x120, "CombatDetectionTracker layout");
 static_assert(offsetof(CombatDetectionTracker, targetCount) == 0x130, "CombatDetectionTracker layout");

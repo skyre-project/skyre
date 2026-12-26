@@ -48,7 +48,7 @@ extern "C" char* sub_140c2bef0(_A0x4076b7e2__ForwardingPackfileListerer* self /*
     char* holder;  // src: GUESS (medium) pointer stored at self+0x10
 
     // No holder, or key already rejected: fall back to copying the raw key.
-    if (self->unk10 == nullptr || sub_140c5ae30(key))
+    if (self->forwardingCallback == nullptr || sub_140c5ae30(key))
         goto L8;
     hkDataObject_getClass(key, keyBuf);
     mgr = (Struct_140c2bef0_mgr*)(*(char* (**)(char*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x20))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
@@ -59,7 +59,7 @@ extern "C" char* sub_140c2bef0(_A0x4076b7e2__ForwardingPackfileListerer* self /*
     first = pair.a;
     if (pair.b)
         target = (char*)pair.b;
-    holder = (char*)self->unk10;
+    holder = (char*)self->forwardingCallback;
     second = (long long)target;
     (*(void (**)(char*, long long*, long long*))(*(char**)holder + 0x18))(holder, &first, &second);
     resultA = first;
@@ -70,7 +70,7 @@ extern "C" char* sub_140c2bef0(_A0x4076b7e2__ForwardingPackfileListerer* self /*
         goto L8;
     }
     if (first)
-        resultA = hkDataWorldNative_wrapObject((char*)self->unk18, first, second);
+        resultA = hkDataWorldNative_wrapObject((char*)self->dataWorld, first, second);
     ((Fn8F0)hkRefPtr_ctor)(out, resultA, resultB);
     hkDataClass_dtor(keyBuf);
     return out;

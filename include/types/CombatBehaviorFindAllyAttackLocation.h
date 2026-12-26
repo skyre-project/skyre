@@ -11,8 +11,8 @@ struct CombatBehaviorFindAllyAttackLocation {
     SKD_METHOD void Update();                           // sub_14088ead0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
-    float unk08;                             // 08
+    void* path;                              // 00  // src: GUESS (confidence: high) (receives the created combat path, which is then started)
+    float pathStartTime;                     // 08  // src: GUESS (confidence: medium) (set to the AI timer right after the path is started)
     uint32_t unk0C;                          // 0C
 };
 static_assert(offsetof(CombatBehaviorFindAllyAttackLocation, unk0C) == 0xC, "CombatBehaviorFindAllyAttackLocation layout");

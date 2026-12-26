@@ -53,7 +53,7 @@ static_assert(sizeof(CombatPathBuilderStandard) == 0x120, "CombatPathBuilderStan
 static_assert(offsetof(CombatPathBuilderStandard, request) == 0x08, "CombatPathBuilderStandard layout");
 static_assert(offsetof(CombatPathBuilderStandard, solution) == 0x10, "CombatPathBuilderStandard layout");
 static_assert(offsetof(CombatPathBuilderStandard, startLocation) == 0x18, "CombatPathBuilderStandard layout");
-static_assert(offsetof(CombatPathBuilderStandard, unk28) == 0x28, "CombatPathBuilderStandard layout");
+static_assert(offsetof(CombatPathBuilderStandard, connectedNavmesh) == 0x28, "CombatPathBuilderStandard layout");
 static_assert(offsetof(CombatPathBuilderStandard, state) == 0x48, "CombatPathBuilderStandard layout");
 static_assert(offsetof(CombatPathBuilderStandard, stage) == 0x4C, "CombatPathBuilderStandard layout");
 static_assert(offsetof(CombatPathBuilderStandard, goalLocation) == 0x50, "CombatPathBuilderStandard layout");

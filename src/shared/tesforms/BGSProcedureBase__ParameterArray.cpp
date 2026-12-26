@@ -136,9 +136,9 @@ void BGSProcedureBase__ParameterArray::SetIndexMode(Struct_14044bcd0* ctx /* src
     BGSProcedureBase__ParameterArray* self /* src: GUESS (high) */ = this;
     if (self->pointerMode) {
         self->pointerMode = 0;  // dirty flag cleared before re-evaluation
-        unsigned count = self->unk10;  // src: GUESS (medium)
+        unsigned count = self->paramCount;  // src: GUESS (medium)
         if (count) {
-            long long* entry = (long long*)self->unk00;  // src: GUESS (medium)
+            long long* entry = (long long*)self->params;  // src: GUESS (medium)
             long long* entryEnd = entry + count;  // src: GUESS (medium)
             if (entry != entryEnd) {
                 do {

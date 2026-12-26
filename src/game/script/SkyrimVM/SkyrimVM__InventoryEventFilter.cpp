@@ -66,10 +66,10 @@ struct RefPtr {
 unsigned int SkyrimVM__InventoryEventFilter::InventoryEventFilterMap(unsigned long long handle /* src: GUESS (medium) (passed by address as lookup key) */) {
     SKD_FN(1409e8690);
     bool res = true;  // src: GUESS (low) (result flag, true unless a handler ran and returned false)
-    SpinLockGuard lockGuard((unsigned*)&((SkyrimVM*)this->unk18)->InventoryEventFilterMapLock);  // src: GUESS (medium) (holds the map lock for the lookup)
+    SpinLockGuard lockGuard((unsigned*)&((SkyrimVM*)this->skyrimVM)->InventoryEventFilterMapLock);  // src: GUESS (medium) (holds the map lock for the lookup)
     RefPtr item;  // src: GUESS (medium) (refcounted entry returned by the map find)
-    if (SkyrimVM_InventoryFilter_PassesFilter(((Struct_1409e8690_unk18*)this->unk18)->unk8958, &handle, &item.ptr) && item.ptr) {
-        res = InventoryEventFilter_IsFormInFilterLists((char*)item.ptr, (TESForm*)this->unk08, (TESForm*)this->unk10) != 0;
+    if (SkyrimVM_InventoryFilter_PassesFilter(((Struct_1409e8690_unk18*)this->skyrimVM)->unk8958, &handle, &item.ptr) && item.ptr) {
+        res = InventoryEventFilter_IsFormInFilterLists((char*)item.ptr, (TESForm*)this->itemBaseForm, (TESForm*)this->unk10) != 0;
     }
     return (unsigned int)(unsigned char)(res);
 }

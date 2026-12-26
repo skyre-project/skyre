@@ -36,13 +36,13 @@ char SkyrimVM__SleepStartEventFunctor::BuildArguments(char* variantArr /* src: G
     {
         VGuard g;
         g.v.tag = 4;
-        g.v.val = *(uint32_t*)&this->unk08;
+        g.v.val = *(uint32_t*)&this->startTime;
         BSScript_Variable_Assign(((Struct_1409e7970_variantArr*)variantArr)->unk08, &g.v);
     }
     {
         VGuard g;
         g.v.tag = 4;
-        g.v.val = *(uint32_t*)&this->unk0C;
+        g.v.val = *(uint32_t*)&this->desiredStopTime;
         BSScript_Variable_Assign((char*)*(char**)&((Struct_1409e7970_variantArr*)variantArr)->unk08 + 0x10, &g.v);
     }
     return 1;

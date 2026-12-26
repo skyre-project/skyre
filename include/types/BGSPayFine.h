@@ -14,6 +14,6 @@ struct BGSPayFine {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     int64_t unk00;                           // 00
     int64_t crimeGroup;                      // 08  // src: FO4_PDB (confidence: medium) (BGSPayFine::pCrimeGroup)
-    int32_t unk10;                           // 10
+    int32_t crimeGold;                       // 10  // src: GUESS (confidence: high) (fourth story event member, registered as CrimeGold in CreateMembers)
 };
-static_assert(offsetof(BGSPayFine, unk10) == 0x10, "BGSPayFine layout");
+static_assert(offsetof(BGSPayFine, crimeGold) == 0x10, "BGSPayFine layout");

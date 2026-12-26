@@ -72,8 +72,8 @@ __forceinline void SetMetricProp(
     Obj* s = (Obj*)GASStringManager_CreateConstStringNode(*(char**)&((GASGlobalContext*)SharedCtx)->StringManager, name, nameLen, 0);
     *pStrObj = s;
     ++s->refCount;
-    (*(void(__fastcall**)(char*, char*, Obj**, NumberValue*, unsigned char*))(*(char**)&((GASObject*)obj)->unk20 + 0x50))(
-        (char*)&((GASObject*)obj)->unk20,
+    (*(void(__fastcall**)(char*, char*, Obj**, NumberValue*, unsigned char*))(*(char**)&((GASObject*)obj)->objectInterfaceVtable + 0x50))(
+        (char*)&((GASObject*)obj)->objectInterfaceVtable,
         (char*)&((GASEnvironment*)env)->StringContext_pContext,
         pStrObj,
         pVal,

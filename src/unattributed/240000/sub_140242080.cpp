@@ -11,6 +11,6 @@ extern "C" void sub_140242080(InventoryEventSource* self, int dstIdx /* src: GUE
     unsigned int moveCount = removeCount;  // src: GUESS (medium)
     if (remaining < removeCount)
         moveCount = remaining;
-    BSTArrayBase_MoveItems(&self->listenerCount, self->unk00, dstIdx, size - (int)moveCount, moveCount, 8);
+    BSTArrayBase_MoveItems(&self->listenerCount, self->listeners, dstIdx, size - (int)moveCount, moveCount, 8);
     self->listenerCount -= (int)removeCount;
 }

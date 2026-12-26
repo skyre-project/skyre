@@ -33,15 +33,15 @@ struct LoadedAreaBound : public NiRefObject {
 
     void* boundaryPhantoms;                   // 10  // src: GUESS (confidence: high) (six ref counted AABB phantoms, one per face of the loaded area)
     uint64_t unk18;                           // 18  std::uint64_t
-    uint64_t unk20;                           // 20  std::uint64_t
+    uint64_t minYPhantom;                     // 20  std::uint64_t  // src: GUESS (confidence: medium) (third face phantom, built below the area's minimum y)
     uint64_t unk28;                           // 28  std::uint64_t
     uint64_t unk30;                           // 30  std::uint64_t
-    uint64_t unk38;                           // 38  std::uint64_t
+    uint64_t maxYPhantom;                     // 38  std::uint64_t  // src: GUESS (confidence: medium) (sixth face phantom, built beyond the area's maximum y)
     void* currentCell;                        // 40  TESObjectCell*
-    uint64_t unk48;                           // 48  std::uint64_t
+    uint64_t contactBodies;                   // 48  std::uint64_t  // src: GUESS (confidence: medium) (hash map replaced with the bodies collected from the face phantoms)
     uint8_t unk50[4];                         // 50  std::uint8_t [0x4]  // src: SHAPE (embedded object: its address taken at 2 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     uint32_t contactBodyCapacity;             // 54  std::uint32_t  // src: GUESS (confidence: medium) (capacity of the hash table of bodies found in the face phantoms)
-    uint32_t unk58;                           // 58  std::uint32_t
+    uint32_t contactBodyFreeCount;            // 58  std::uint32_t  // src: GUESS (confidence: medium) (reset to the table capacity when the entries are cleared)
     uint32_t contactBodyLastFreeIndex;        // 5C  std::uint32_t  // src: GUESS (confidence: medium) (hash table free search cursor, reset to the capacity on clear)
     void* contactBodySentinel;                // 60  // src: GUESS (confidence: medium) (hash table terminator that ends a chain walk)
     uint64_t unk68;                           // 68  std::uint64_t
@@ -71,15 +71,15 @@ static_assert(offsetof(LoadedAreaBound, _refCount) == 0x08, "LoadedAreaBound lay
 static_assert(offsetof(LoadedAreaBound, unk0C) == 0x0C, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, boundaryPhantoms) == 0x10, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, unk18) == 0x18, "LoadedAreaBound layout");
-static_assert(offsetof(LoadedAreaBound, unk20) == 0x20, "LoadedAreaBound layout");
+static_assert(offsetof(LoadedAreaBound, minYPhantom) == 0x20, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, unk28) == 0x28, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, unk30) == 0x30, "LoadedAreaBound layout");
-static_assert(offsetof(LoadedAreaBound, unk38) == 0x38, "LoadedAreaBound layout");
+static_assert(offsetof(LoadedAreaBound, maxYPhantom) == 0x38, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, currentCell) == 0x40, "LoadedAreaBound layout");
-static_assert(offsetof(LoadedAreaBound, unk48) == 0x48, "LoadedAreaBound layout");
+static_assert(offsetof(LoadedAreaBound, contactBodies) == 0x48, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, unk50) == 0x50, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, contactBodyCapacity) == 0x54, "LoadedAreaBound layout");
-static_assert(offsetof(LoadedAreaBound, unk58) == 0x58, "LoadedAreaBound layout");
+static_assert(offsetof(LoadedAreaBound, contactBodyFreeCount) == 0x58, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, contactBodyLastFreeIndex) == 0x5C, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, contactBodySentinel) == 0x60, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, unk68) == 0x68, "LoadedAreaBound layout");

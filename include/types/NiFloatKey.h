@@ -17,6 +17,6 @@ struct NiFloatKey {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];                // 04
+    unsigned char keyValue[0x8];             // 04  // src: GUESS (confidence: medium) (4 bytes read from the stream after the key time)
 };
-static_assert(offsetof(NiFloatKey, unk04) == 0x4, "NiFloatKey layout");
+static_assert(offsetof(NiFloatKey, keyValue) == 0x4, "NiFloatKey layout");

@@ -105,7 +105,7 @@ static_assert(offsetof(BSGeometryListCullingProcess, updateAccumulateFlag) == 0x
 static_assert(offsetof(BSGeometryListCullingProcess, ignorePreprocess) == 0x11E, "BSGeometryListCullingProcess layout");
 static_assert(offsetof(BSGeometryListCullingProcess, doCustomCullPlanes) == 0x11F, "BSGeometryListCullingProcess layout");
 static_assert(offsetof(BSGeometryListCullingProcess, enablePlaneOptimization) == 0x120, "BSGeometryListCullingProcess layout");
-static_assert(offsetof(BSGeometryListCullingProcess, unk121) == 0x121, "BSGeometryListCullingProcess layout");
+static_assert(offsetof(BSGeometryListCullingProcess, isShadowPass) == 0x121, "BSGeometryListCullingProcess layout");
 static_assert(offsetof(BSGeometryListCullingProcess, pad122) == 0x122, "BSGeometryListCullingProcess layout");
 static_assert(offsetof(BSGeometryListCullingProcess, pad124) == 0x124, "BSGeometryListCullingProcess layout");
 static_assert(offsetof(BSGeometryListCullingProcess, objectArray) == 0x128, "BSGeometryListCullingProcess layout");

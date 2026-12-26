@@ -37,7 +37,7 @@ extern "C" void sub_140d16dc0(GASFnCall* self) {
             GASObject_ctor_10f50(v8, (char*)self->Env);
             v8->pFunction = 0;
             *(void**)v8 = DAT_141a28558;
-            v8->unk20 = DAT_141a285e0;
+            v8->objectInterfaceVtable = DAT_141a285e0;
         } else {
             v8 = 0;
         }

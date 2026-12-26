@@ -158,10 +158,10 @@ NiNode* CombatUtilities::CalculateProjectileLOS(TESObjectREFR* self, BGSProjecti
         __m128 endPos = _mm_loadu_ps((float*)&a3->rayVector);  // src: GUESS (low)
         __m128 inRangeMask = _mm_cmple_ps(_mm_and_ps(_mm_sub_ps(endPos, kVec4_Zero_copy2), kMask_AllA_copy2), kVec4_0p001);  // src: GUESS (low)
         if ((_mm_movemask_ps(inRangeMask) & 7) == 7) {
-            endPos = _mm_loadu_ps((float*)&a3->unk10);
+            endPos = _mm_loadu_ps((float*)&a3->rayEnd);
         } else {
             endPos = _mm_add_ps(endPos, _mm_loadu_ps((float*)a3));
-            _mm_storeu_ps((float*)&a3->unk10, endPos);
+            _mm_storeu_ps((float*)&a3->rayEnd, endPos);
         }
         castInput.pos = endPos;
         bhkSerializable* bhkObj = (bhkSerializable*)self->parentCell->GetbhkWorld();  // src: GUESS (medium)
@@ -172,7 +172,7 @@ NiNode* CombatUtilities::CalculateProjectileLOS(TESObjectREFR* self, BGSProjecti
         hkpWorld_LinearCast(hkWorld, rayCast, &castInput, closestCollector, closestCollector);
         if (*(void**)&((hkpClosestCdPointCollector*)closestCollector)->hitPoint.rootCollidableA) {
             hitObject = (NiNode*)(bhkUtilFunctions_GetNiAVObject(*(void**)&((hkpClosestCdPointCollector*)closestCollector)->hitPoint.rootCollidableB));  // src: GUESS (low)
-            a3->unk40 = *(unsigned*)&((hkpClosestCdPointCollector*)closestCollector)->hitPoint.contact.separatingNormal.w;
+            a3->hitDistance = *(unsigned*)&((hkpClosestCdPointCollector*)closestCollector)->hitPoint.contact.separatingNormal.w;
         }
     } else {
         self->GetDisplayFullName();

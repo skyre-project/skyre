@@ -200,7 +200,7 @@ extern "C" unsigned sub_141067540(bhkCharacterController* a1, bhkCharacterContro
         *(float*)(desc + 0x30) = 1.0f;
         *(float*)(desc + 0x44) = 1.0f;
         *(__m128*)&((Struct_141067540_desc*)desc)->unk60[0] = _mm_setzero_ps();
-        *(unsigned*)(desc + 0x00) = (a2->unk18 & 0xffffff80u) | 0x23;
+        *(unsigned*)(desc + 0x00) = (a2->collisionFilterInfo & 0xffffff80u) | 0x23;
         *(int64_t*)(desc + 0x08) = 0;
         BSFadeNode* shapeSrc = (BSFadeNode*)(char*)a2->unk10;
         float v13;
@@ -262,7 +262,7 @@ extern "C" unsigned sub_141067540(bhkCharacterController* a1, bhkCharacterContro
         Struct_141067540_rb* rb = (Struct_141067540_rb*)rs->referencedObject;
         if (rb) {
             (*(Vf38*)(*(char**)rb + 0x38))((char*)rb, hkTransformIdentity, 0.0f, v43);
-            if ((char)a1->unk321 != 0 && rb->unk18 == 9) {
+            if ((char)a1->hasBumper != 0 && rb->unk18 == 9) {
                 int64_t cnt = ((Struct_141067540_referencedObject*)rs->referencedObject)->unk38;
                 int64_t off = 0;
                 for (; cnt > 0; --cnt, off += 0x20) {

@@ -28,10 +28,10 @@ struct _A0x3c34b62b__DispelAppropriateEffectsVisitor : public MagicTarget__ForEa
 
     // flat union member was: const _A0x3c34b62b__DispelAppropriateEffectsVisitor_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* dispelEffect;                       // 08  // src: GUESS (confidence: high) (the dispel effect itself, skipped in the visit and source of magnitude)
+    void* caster;                             // 10  // src: GUESS (confidence: medium) (caster resolved from its handle, used to value each spell)
 };
 
 static_assert(sizeof(_A0x3c34b62b__DispelAppropriateEffectsVisitor) == 0x18, "_A0x3c34b62b__DispelAppropriateEffectsVisitor layout");
-static_assert(offsetof(_A0x3c34b62b__DispelAppropriateEffectsVisitor, unk08) == 0x08, "_A0x3c34b62b__DispelAppropriateEffectsVisitor layout");
-static_assert(offsetof(_A0x3c34b62b__DispelAppropriateEffectsVisitor, unk10) == 0x10, "_A0x3c34b62b__DispelAppropriateEffectsVisitor layout");
+static_assert(offsetof(_A0x3c34b62b__DispelAppropriateEffectsVisitor, dispelEffect) == 0x08, "_A0x3c34b62b__DispelAppropriateEffectsVisitor layout");
+static_assert(offsetof(_A0x3c34b62b__DispelAppropriateEffectsVisitor, caster) == 0x10, "_A0x3c34b62b__DispelAppropriateEffectsVisitor layout");

@@ -61,7 +61,7 @@ int JPEGDecoder::ReadHeader(unsigned int headerOnly /* src: GUESS (low) */) {
         reader = (JpegInputStream*)this->context;
         if (!reader->readCallback)
             break;
-        if (((int (*)(void*))reader->eofCallback)(reader->unk28)) {
+        if (((int (*)(void*))reader->eofCallback)(reader->userData)) {
             if (!reader->bufferPos)
                 goto L16;
             break;

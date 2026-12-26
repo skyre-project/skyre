@@ -14,7 +14,7 @@ struct BSPlatform__BSUploadWithProgressRequest {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSPlatform__BSUploadWithProgressRequest(); // slot 000 (no vtable struct)
 
-    uint8_t unk08[16];                        // 08  std::uint8_t [0x10]
+    uint8_t operationProxy[16];               // 08  std::uint8_t [0x10]  // src: GUESS (confidence: high) (receiver of bnet_AsyncOperationProxy_Cancel)
     unsigned char _pad_18[0x80];
     uint8_t unk98;                            // 98  std::uint8_t
     unsigned char _pad_99[0x7];
@@ -26,5 +26,5 @@ struct BSPlatform__BSUploadWithProgressRequest {
 };
 
 static_assert(sizeof(BSPlatform__BSUploadWithProgressRequest) == 0xA0, "BSPlatform__BSUploadWithProgressRequest layout");
-static_assert(offsetof(BSPlatform__BSUploadWithProgressRequest, unk08) == 0x08, "BSPlatform__BSUploadWithProgressRequest layout");
+static_assert(offsetof(BSPlatform__BSUploadWithProgressRequest, operationProxy) == 0x08, "BSPlatform__BSUploadWithProgressRequest layout");
 static_assert(offsetof(BSPlatform__BSUploadWithProgressRequest, unk98) == 0x98, "BSPlatform__BSUploadWithProgressRequest layout");

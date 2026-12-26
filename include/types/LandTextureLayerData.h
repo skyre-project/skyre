@@ -20,11 +20,11 @@ struct LandTextureLayerData {
     void* unk4860;                            // 4860  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_4868[0x18];
     void* unk4880;                            // 4880
-    float unk4888;                            // 4888
-    float unk488C;                            // 488C
-    uint8_t unk4890[32];                      // 4890  std::uint8_t [0x20]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    float minHeight;                          // 4888  // src: GUESS (confidence: high) (starts at float max and is lowered by each smaller height sample)
+    float maxHeight;                          // 488C  // src: GUESS (confidence: high) (starts at negative float max and is raised by each larger height sample)
+    uint8_t quadDefaultTextures[32];          // 4890  std::uint8_t [0x20]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (one land texture per quadrant, loaded by form ID and queried for grass)
     uint8_t quadLayerTextures[256];           // 48B0  std::uint8_t [0x100]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (GetMainTexture indexes it as six land textures per quadrant)
-    void* unk49B0;                            // 49B0
+    void* worldObject;                        // 49B0  // src: GUESS (confidence: medium) (havok world object removed from its world before release)
     int32_t cellX;                            // 49B8  // src: GUESS (confidence: high) +0x49B8 (old: unk49B8)
     int32_t cellY;                            // 49BC  // src: GUESS (confidence: high) +0x49BC (old: unk49BC)
     float baseHeight;                         // 49C0  // src: GUESS (confidence: high) +0x49C0 (old: unk49C0)
@@ -37,11 +37,11 @@ static_assert(offsetof(LandTextureLayerData, unk20) == 0x20, "LandTextureLayerDa
 static_assert(offsetof(LandTextureLayerData, unk1230) == 0x1230, "LandTextureLayerData layout");
 static_assert(offsetof(LandTextureLayerData, unk4860) == 0x4860, "LandTextureLayerData layout");
 static_assert(offsetof(LandTextureLayerData, unk4880) == 0x4880, "LandTextureLayerData layout");
-static_assert(offsetof(LandTextureLayerData, unk4888) == 0x4888, "LandTextureLayerData layout");
-static_assert(offsetof(LandTextureLayerData, unk488C) == 0x488C, "LandTextureLayerData layout");
-static_assert(offsetof(LandTextureLayerData, unk4890) == 0x4890, "LandTextureLayerData layout");
+static_assert(offsetof(LandTextureLayerData, minHeight) == 0x4888, "LandTextureLayerData layout");
+static_assert(offsetof(LandTextureLayerData, maxHeight) == 0x488C, "LandTextureLayerData layout");
+static_assert(offsetof(LandTextureLayerData, quadDefaultTextures) == 0x4890, "LandTextureLayerData layout");
 static_assert(offsetof(LandTextureLayerData, quadLayerTextures) == 0x48B0, "LandTextureLayerData layout");
-static_assert(offsetof(LandTextureLayerData, unk49B0) == 0x49B0, "LandTextureLayerData layout");
+static_assert(offsetof(LandTextureLayerData, worldObject) == 0x49B0, "LandTextureLayerData layout");
 static_assert(offsetof(LandTextureLayerData, cellX) == 0x49B8, "LandTextureLayerData layout");
 static_assert(offsetof(LandTextureLayerData, cellY) == 0x49BC, "LandTextureLayerData layout");
 static_assert(offsetof(LandTextureLayerData, baseHeight) == 0x49C0, "LandTextureLayerData layout");

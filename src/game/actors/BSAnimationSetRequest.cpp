@@ -21,10 +21,10 @@ unsigned* BSAnimationSetRequest::Construct_140be99d0(unsigned initValue /* src: 
     // reserve the array with the capacity stored in the source object
     BSTArray_CtorWithCapacity((unsigned*)self + 8, source->unk18);
     ((unsigned*)self)[0xe] = initValue;
-    self->unk40 = ownerPtr;
+    self->callback = ownerPtr;
     self->unk48 = 0;
     self->unk50 = 0;
-    self->unk58 = extraPtr;
+    self->spinLock = extraPtr;
     self->unk60 = 1;
     *((char*)self->unk61) = flagByte;
     return (unsigned*)self;

@@ -86,8 +86,8 @@ char* BGSRemoveFromPlayerEvent::Construct_140530680(TESObjectREFR* refA /* src: 
         idB = BSUntypedPointerHandle_16_10_hNull;
     }
     ((Struct_140530680_record_2*)record)->unk04 = idB;
-    record->unk10 = dataB;
-    record->unk18 = flags;
+    record->objectForm = dataB;
+    record->removeType = flags;
     return (char*)record;  // src: GUESS (low)
 }
 

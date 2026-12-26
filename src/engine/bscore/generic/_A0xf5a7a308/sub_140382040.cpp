@@ -157,7 +157,7 @@ extern "C" long long sub_140382040(_A0xf5a7a308__PrintPapyrusObjectsToConsole* v
         if (!printed)
             ConsoleLog_PrintLine(g_pConsoleLog, "\tNo variables");
 
-        visitor->unk10 = (*(char*)&visitor->unk10 != 0) || printed;
+        visitor->hasPrintedVariables = (*(char*)&visitor->hasPrintedVariables != 0) || printed;
 
         BSFixedString_Release(&varName);
 

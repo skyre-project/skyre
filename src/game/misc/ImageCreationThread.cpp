@@ -232,7 +232,7 @@ unsigned int ImageCreationThread::Run() {
     SKD_FN(14059f130);
     while (!this->isStopRequested) {
         sub_140fc27d0((char*)this);
-        Struct_14059f130_item* item = (Struct_14059f130_item*)PopItem((char*)this, (volatile unsigned long*)&this->unk9C[0]);  // src: GUESS (high) (popped work item)
+        Struct_14059f130_item* item = (Struct_14059f130_item*)PopItem((char*)this, (volatile unsigned long*)&this->pendingTaskLock[0]);  // src: GUESS (high) (popped work item)
         while (item && !this->isStopRequested) {
             {
                 SmartPtr tmp;
@@ -247,7 +247,7 @@ unsigned int ImageCreationThread::Run() {
                 item->unk40 = *res;
             }
             PushItem((char*)this, (char*)item);
-            item = (Struct_14059f130_item*)PopItem((char*)this, (volatile unsigned long*)&this->unk9C[0]);
+            item = (Struct_14059f130_item*)PopItem((char*)this, (volatile unsigned long*)&this->pendingTaskLock[0]);
         }
     }
     return 0;

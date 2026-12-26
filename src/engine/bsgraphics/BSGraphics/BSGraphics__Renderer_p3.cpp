@@ -255,29 +255,29 @@ long long BSGraphics__Renderer::Begin(unsigned int slot /* src: GUESS (medium) *
     if (presenter)
         ((void (*)(void*, int*, int))(*(IDXGISwapChain_vtbl**)presenter)->GetFullscreenState)(presenter, &focusBlocked, 0);
     RECT Rect;
-    GetClientRect((HWND)self->unk58, &Rect);
+    GetClientRect((HWND)self->windowHandle, &Rect);
     int width = Rect.right - Rect.left;  // src: GUESS (medium)
     int height = Rect.bottom - Rect.top;  // src: GUESS (medium)
     int displayInfo[26];  // src: GUESS (low)
     ((void (*)(void*, int*))(*(const IDXGISwapChain_vtbl**)self->swapChain)->GetDesc)(self->swapChain, displayInfo);  // class: GUESS (confidence: medium) (read, not recorded)
     HWND foregroundWnd = GetForegroundWindow();  // src: GUESS (high)
-    if (self->unk34) {
+    if (self->isResizeRequested) {
         // Full reset path: run the resize callback, then rebuild window state while keeping saved flags.
-        void (*onResize)(HWND) = (void (*)(HWND))self->unk08;  // src: GUESS (low)
+        void (*onResize)(HWND) = (void (*)(HWND))self->resizeCallback;  // src: GUESS (low)
         if (onResize)
             onResize(foregroundWnd);
         char prevFlag31 = self->unk31;  // src: GUESS (low)
         char prevFlag30 = self->wantsFullScreen;  // src: GUESS (low)
-        int prevVal3C = self->unk3C;  // src: GUESS (low)
-        int prevVal38 = self->unk38;  // src: GUESS (low)
-        self->unk34 = 0;
+        int prevVal3C = self->pendingHeight;  // src: GUESS (low)
+        int prevVal38 = self->pendingWidth;  // src: GUESS (low)
+        self->isResizeRequested = 0;
         BSGraphics_Renderer_WindowSizeChanged(self, 0);
-        self->unk6C = prevVal3C;
-        self->unk68 = prevVal38;
+        self->windowHeight = prevVal3C;
+        self->windowWidth = prevVal38;
         self->wantsFullScreen = prevFlag30;
         self->unk31 = prevFlag31;
         BSGraphics_Renderer_ResetWindow(self, 0);
-    } else if (!g_BSGraphics_Renderer_flag && ((self->wantsFullScreen && !focusBlocked && foregroundWnd == (HWND)self->unk58) || width != displayInfo[0] || height != displayInfo[1]) || (self->wantsFullScreen && !focusBlocked && foregroundWnd == (HWND)self->unk58)) {
+    } else if (!g_BSGraphics_Renderer_flag && ((self->wantsFullScreen && !focusBlocked && foregroundWnd == (HWND)self->windowHandle) || width != displayInfo[0] || height != displayInfo[1]) || (self->wantsFullScreen && !focusBlocked && foregroundWnd == (HWND)self->windowHandle)) {
         // Window is active or its size changed since the last refresh: reset the window.
         BSGraphics_Renderer_ResetWindow(self, 0);
     }
@@ -291,8 +291,8 @@ long long BSGraphics__Renderer::Begin(unsigned int slot /* src: GUESS (medium) *
     if (!cfgBase->unk70)
         cfgBase = (Struct_141009d30_cfgBase*)renderer;
     BSGraphics_pCurrentRenderWindow = &cfgBase->unk58;
-    *(long long*)&self->unkA68 = cfgBase->unk88;
-    *(long long*)&self->unkA70 = ((Struct_141009d30_DAT_143330198*)BSGraphics_pCurrentRenderWindow)->unk38;
+    *(long long*)&self->frameBufferRenderView = cfgBase->unk88;
+    *(long long*)&self->frameBufferResourceView = ((Struct_141009d30_DAT_143330198*)BSGraphics_pCurrentRenderWindow)->unk38;
     RECT hostRect;  // src: GUESS (medium)
     GetClientRect(*(HWND*)BSGraphics_pCurrentRenderWindow, &hostRect);
     int bottom = hostRect.bottom;  // src: GUESS (medium)

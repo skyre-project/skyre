@@ -32,7 +32,7 @@ long long BSMultiIndexTriShapeUtils__DoProcessMultiIndexProjection::sub_141534b8
         float m4[16];  // src: GUESS (medium)
         float tmp[16];  // src: GUESS (medium)
         if (g_BSMultiIndexTriShapeUtils_DoProcessMultiIndexProjection_call_flag) {
-            Struct_141534b80_cam* cam = (Struct_141534b80_cam*)this->unk40;  // src: GUESS (medium)
+            Struct_141534b80_cam* cam = (Struct_141534b80_cam*)this->relativeToObject;  // src: GUESS (medium)
             float* c = &cam->unk7C;  // src: GUESS (medium)
             float inv = 1.0f / cam->unkAC;  // src: GUESS (medium)
             float t0 = cam->unkA0;  // src: GUESS (low)
@@ -54,11 +54,11 @@ long long BSMultiIndexTriShapeUtils__DoProcessMultiIndexProjection::sub_141534b8
             B[11] = -(((c[2] * t0 + c[5] * t1) + c[8] * t2) * inv);
             B[12] = inv;
             float out0[13];  // src: GUESS (low)
-            float* r1 = NiTransform_times((float*)&this->unk0C, out0, B);
+            float* r1 = NiTransform_times((float*)&this->projectionTransform, out0, B);
             float* r2 = NiTransform_times(r1, tmp, (float*)&a2->world);
             BSShaderUtil_GenerateWorldSpaceProjectionFromWorldSpaceVector((const float*)this, r2, m4);
         } else {
-            float* r = NiTransform_times((float*)&this->unk0C, tmp, (float*)&a2->world);
+            float* r = NiTransform_times((float*)&this->projectionTransform, tmp, (float*)&a2->world);
             BSShaderUtil_GenerateWorldSpaceProjectionFromWorldSpaceVector((const float*)this, r, m4);
         }
         // store the 4x4 result into the projection matrix slot

@@ -13,13 +13,13 @@ struct BGSConstructCellBlocksMap {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];                // 08
-    uint32_t unk0C;                          // 0C
+    unsigned char cellBlockMap[0x4];         // 08  // src: GUESS (confidence: medium) (hash map from the cell's group block key to its per-block entry)
+    uint32_t cellBlockMapCapacity;           // 0C  // src: GUESS (confidence: medium) (masks the hashed block key to a bucket in AddCellForm)
     unsigned char _pad_10[0x8];
-    void* unk18;                             // 18
+    void* cellBlockMapSentinel;              // 18  // src: GUESS (confidence: medium) (ends the collision chain walk of the block map in AddCellForm)
     unsigned char _pad_20[0x8];
-    void* unk28;                             // 28
-    void* unk30;                             // 30
-    char unk38;                              // 38
+    void* cellBlockMapEntries;               // 28  // src: GUESS (confidence: medium) (bucket array of the block map searched in AddCellForm)
+    void* persistentFormsMap;                // 30  // src: GUESS (confidence: medium) (lazily made forms map that takes permanently persistent references)
+    char separatesPersistentForms;           // 38  // src: GUESS (confidence: medium) (when set, persistent references go to their own map instead of the cell block)
 };
-static_assert(offsetof(BGSConstructCellBlocksMap, unk38) == 0x38, "BGSConstructCellBlocksMap layout");
+static_assert(offsetof(BGSConstructCellBlocksMap, separatesPersistentForms) == 0x38, "BGSConstructCellBlocksMap layout");

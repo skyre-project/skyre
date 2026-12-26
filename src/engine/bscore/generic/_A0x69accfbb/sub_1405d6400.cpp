@@ -61,8 +61,8 @@ extern "C" int sub_1405d6400(_A0x69accfbb__CastWornEnchantmentsVisitor* list /* 
             } else {
             LABEL_13:
                 // Not yet registered: append it to the list.
-                if (Actor_CanCastWornEnchantments(list->unk08, args, count, item)) {
-                    MagicCaster_CastWornEnchantment((MagicCaster*)list->unk10, (MagicItem*)handler, (TESBoundObject*)args->unk00, 1);
+                if (Actor_CanCastWornEnchantments(list->actor, args, count, item)) {
+                    MagicCaster_CastWornEnchantment((MagicCaster*)list->magicCaster, (MagicItem*)handler, (TESBoundObject*)args->unk00, 1);
                     Opaque_1405d6400_item* itemCopy = (Opaque_1405d6400_item*)args->unk00;  // src: GUESS (medium)
                     ScrapFunctor scrapAlloc;  // src: GUESS (medium)
                     scrapAlloc.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;

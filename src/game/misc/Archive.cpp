@@ -341,8 +341,8 @@ bool Archive::FindDirectory(u64* key /* src: GUESS (medium) */, u64* outIndex /*
     BSArchiveFile* self = (BSArchiveFile*)this;
     if ((char)self->archiveFlags & 1) return false;
     // cached last hit at +0x1d0
-    unsigned long long cachedIndex = self->unk1D0;  // src: GUESS (high)
-    unsigned recordCount = self->unk1A0;  // src: GUESS (high)
+    unsigned long long cachedIndex = self->lastDirectoryIndex;  // src: GUESS (high)
+    unsigned recordCount = self->directoryCount;  // src: GUESS (high)
     bool found = false;
     if (cachedIndex < recordCount &&
         *key >= ((Struct_140eb8380_unk1B8_el*)self->directoryEntries)[cachedIndex].unk00 &&
@@ -367,7 +367,7 @@ bool Archive::FindDirectory(u64* key /* src: GUESS (medium) */, u64* outIndex /*
                     hi = mid;
                 } else if (keyValue <= recordKey) {
                     *outIndex = mid;
-                    self->unk1D0 = mid;
+                    self->lastDirectoryIndex = mid;
                     found = true;
                     if (path && ArchiveManager_bCheckRuntimeCollisions && (*(char*)&self->headerFlags & 1)) {
                         // verify the stored record name against the directory part of path

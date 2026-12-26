@@ -134,14 +134,14 @@ after_resize:
         GFxValue_ObjectInterface_GetMember((void**)a1->root.objectInterface, (VObj*)a1->root.value, "BottomRightRefY", (char*)&brY, (a1->root.type & 0x8F) == 8)) {
         double dTlX = tlX.NValue;
         float fTlX = dTlX;
-        a1->unk28 = fTlX;
+        a1->markerMinX = fTlX;
 
         float fTlY = tlY.NValue;
         *(float*)&a1->unk2C = fTlY;
 
         double dBrX = brX.NValue;
         float fBrX = dBrX;
-        a1->unk30 = fBrX;
+        a1->markerMaxX = fBrX;
         *(float*)&a1->unk34 = fTlY;
         *(float*)&a1->unk38 = fTlX;
 
@@ -151,9 +151,9 @@ after_resize:
         *(float*)&a1->unk40 = fBrX;
         *(float*)&a1->unk44 = fBrY;
         *(float*)&a1->unk48 = fTlX;
-        a1->unk4C = fTlY;
+        a1->markerMinY = fTlY;
         *(float*)&a1->unk50 = fTlX;
-        a1->unk54 = fBrY;
+        a1->markerMaxY = fBrY;
         *(float*)&a1->unk58 = fBrX;
         *(float*)&a1->unk5C = fTlY;
         *(float*)&a1->unk60 = fBrX;
@@ -167,21 +167,21 @@ after_resize:
         (*(void(__fastcall**)(void*, char*))(*(char**)view + 0xF8))(view, rectBuf);
         a1->unk70 = ((Struct_140939b00_rectBuf*)rectBuf)->unk00;
         a1->unk74 = ((Struct_140939b00_rectBuf*)rectBuf)->unk04;
-        a1->unk78 = ((Struct_140939b00_rectBuf*)rectBuf)->unk08;
-        a1->unk7C = ((Struct_140939b00_rectBuf*)rectBuf)->unk0C;
+        a1->screenRight = ((Struct_140939b00_rectBuf*)rectBuf)->unk08;
+        a1->screenBottom = ((Struct_140939b00_rectBuf*)rectBuf)->unk0C;
     } else {
-        *(unsigned int*)&a1->unk28 = 0x42C80000;
+        *(unsigned int*)&a1->markerMinX = 0x42C80000;
         *(unsigned int*)&*(float*)&a1->unk2C = 0x42C80000;
-        *(unsigned int*)&a1->unk30 = 0x44938000;
+        *(unsigned int*)&a1->markerMaxX = 0x44938000;
         *(unsigned int*)&*(float*)&a1->unk34 = 0x42C80000;
         *(unsigned int*)&*(float*)&a1->unk38 = 0x42C80000;
         *(unsigned int*)&*(float*)&a1->unk3C = 0x441B0000;
         *(unsigned int*)&*(float*)&a1->unk40 = 0x44938000;
         *(unsigned int*)&*(float*)&a1->unk44 = 0x441B0000;
         *(unsigned int*)&*(float*)&a1->unk48 = 0x42C80000;
-        *(unsigned int*)&a1->unk4C = 0x42C80000;
+        *(unsigned int*)&a1->markerMinY = 0x42C80000;
         *(unsigned int*)&*(float*)&a1->unk50 = 0x42C80000;
-        *(unsigned int*)&a1->unk54 = 0x441B0000;
+        *(unsigned int*)&a1->markerMaxY = 0x441B0000;
         *(unsigned int*)&*(float*)&a1->unk58 = 0x44938000;
         *(unsigned int*)&*(float*)&a1->unk5C = 0x42C80000;
         *(unsigned int*)&*(float*)&a1->unk60 = 0x44938000;
@@ -190,8 +190,8 @@ after_resize:
         *(unsigned int*)&*(float*)&a1->unk6C = 0x43B40000;
         *(unsigned int*)&a1->unk70 = 0;
         *(unsigned int*)&a1->unk74 = 0;
-        *(unsigned int*)&a1->unk78 = 0x44A00000;
-        *(unsigned int*)&a1->unk7C = 0x44340000;
+        *(unsigned int*)&a1->screenRight = 0x44A00000;
+        *(unsigned int*)&a1->screenBottom = 0x44340000;
     }
 
     DisplayInfo dinfo;
@@ -212,6 +212,6 @@ after_resize:
     }
 
     GFxValue_ObjectInterface_GetDisplayInfo((unsigned long long*)a1->root.objectInterface, (void*)a1->root.value, (char*)&dinfo);
-    a1->unk80 = dinfo.Vars[0];
-    a1->unk84 = dinfo.Vars[1];
+    a1->clipOriginX = dinfo.Vars[0];
+    a1->clipOriginY = dinfo.Vars[1];
 }

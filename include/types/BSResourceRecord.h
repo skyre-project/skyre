@@ -17,7 +17,7 @@ struct BSResourceRecord {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
     int64_t unk00;                            // 00  std::int64_t
-    void* unk08;                              // 08  // src: SHAPE (gap member: 2 accesses in 2 functions, width from our code; no class evidence)
+    void* name;                               // 08  // src: SHAPE (gap member: 2 accesses in 2 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (BSFixedString constructed from the name argument)
     int64_t unk10;                            // 10  std::int64_t
     void* owner;                              // 18  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     void* stream;                             // 20  // src: GUESS (confidence: medium) +0x20 (old: unk20)
@@ -35,7 +35,7 @@ struct BSResourceRecord {
 
 static_assert(sizeof(BSResourceRecord) == 0x50, "BSResourceRecord layout");
 static_assert(offsetof(BSResourceRecord, unk00) == 0x00, "BSResourceRecord layout");
-static_assert(offsetof(BSResourceRecord, unk08) == 0x08, "BSResourceRecord layout");
+static_assert(offsetof(BSResourceRecord, name) == 0x08, "BSResourceRecord layout");
 static_assert(offsetof(BSResourceRecord, unk10) == 0x10, "BSResourceRecord layout");
 static_assert(offsetof(BSResourceRecord, owner) == 0x18, "BSResourceRecord layout");
 static_assert(offsetof(BSResourceRecord, stream) == 0x20, "BSResourceRecord layout");

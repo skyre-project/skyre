@@ -43,7 +43,7 @@ extern "C" UIMessageQueueNode* sub_1409928f0(Struct_140992a70* list /* src: GUES
         // Hold refA across the call so it cannot be freed while the command runs.
         if (refA)
             _InterlockedIncrement((volatile long*)((Struct_1409928f0_refA*)refA)->unk28);
-        Script_CompileAndRun(cur->payload, cur->unk10, 1u, (TESForm*)refA);
+        Script_CompileAndRun(cur->payload, cur->compiler, 1u, (TESForm*)refA);
         if (refA && ((_InterlockedExchangeAdd((volatile long*)((Struct_1409928f0_refA*)refA)->unk28, -1) - 1) & 0x3FF) == 0)
             ((Script*)&refA->unk20)->InitializeDataComponent();  // src: GUESS (confidence: medium) (read off the code: vcall Script)
         Struct_1409928f0* refB = cur->next;  // src: GUESS (low)

@@ -51,7 +51,7 @@ struct MovementTweenerAgentAnimationDriven : public MovementTweenerAgent {
     // flat union member was: const MovementTweenerAgentAnimationDriven_vtbl* vtbl; // classhdr: vtable access
 
     int32_t isTweening;                       // 20  std::int32_t  // src: GUESS (confidence: medium) (set to 1 after freezing the target's locomotion, cleared on reset)
-    uint32_t unk24;                           // 24  std::uint32_t
+    uint32_t actorFormID;                     // 24  std::uint32_t  // src: GUESS (confidence: medium) (numeric ID of the movement state, looked up as the target Actor)
     MovementControllerNPC* movementControllerNPC; // 28  (run time: MovementControllerNPC)  // src: GUESS (confidence: medium) +0x28 (old: unk28)
     uint32_t refHandle;                       // 30  std::uint32_t  // src: GUESS (confidence: high) +0x30 (old: unk30)
     unsigned char _pad_34[0x4];
@@ -74,6 +74,6 @@ static_assert(offsetof(MovementTweenerAgentAnimationDriven, _refCount) == 0x08, 
 static_assert(offsetof(MovementTweenerAgentAnimationDriven, movementState) == 0x10, "MovementTweenerAgentAnimationDriven layout");
 static_assert(offsetof(MovementTweenerAgentAnimationDriven, __vftable_IMovementTweenerAgent_) == 0x18, "MovementTweenerAgentAnimationDriven layout");
 static_assert(offsetof(MovementTweenerAgentAnimationDriven, isTweening) == 0x20, "MovementTweenerAgentAnimationDriven layout");
-static_assert(offsetof(MovementTweenerAgentAnimationDriven, unk24) == 0x24, "MovementTweenerAgentAnimationDriven layout");
+static_assert(offsetof(MovementTweenerAgentAnimationDriven, actorFormID) == 0x24, "MovementTweenerAgentAnimationDriven layout");
 static_assert(offsetof(MovementTweenerAgentAnimationDriven, movementControllerNPC) == 0x28, "MovementTweenerAgentAnimationDriven layout");
 static_assert(offsetof(MovementTweenerAgentAnimationDriven, refHandle) == 0x30, "MovementTweenerAgentAnimationDriven layout");

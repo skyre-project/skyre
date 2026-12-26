@@ -18,7 +18,7 @@ struct MenuCursorState {
     float minCursorY;                         // 10  // src: GUESS (confidence: high) (lower clamp of cursorY and top end of the centre average)
     float maxCursorX;                         // 14  // src: GUESS (confidence: high) (upper clamp of cursorX, set to the cursor area's right edge)
     float maxCursorY;                         // 18  // src: GUESS (confidence: high) (upper clamp of cursorY, set to the cursor area's bottom edge)
-    float unk1C;                              // 1C
+    float cursorSpeedScale;                   // 1C  // src: GUESS (confidence: high) (1.0 or the gamepad map sensitivity; multiplies the mouse delta speed)
     unsigned char _pad_20[0x8];
     float widthSpeedScale;                    // 28  // src: GUESS (confidence: medium) (width of the cursor area divided by 1280, a factor of mouse delta speed)
     int32_t cursorVisible;                    // 2C  std::int32_t  // src: GUESS (confidence: medium) +0x2C (old: unk2C)
@@ -31,6 +31,6 @@ static_assert(offsetof(MenuCursorState, minCursorX) == 0x0C, "MenuCursorState la
 static_assert(offsetof(MenuCursorState, minCursorY) == 0x10, "MenuCursorState layout");
 static_assert(offsetof(MenuCursorState, maxCursorX) == 0x14, "MenuCursorState layout");
 static_assert(offsetof(MenuCursorState, maxCursorY) == 0x18, "MenuCursorState layout");
-static_assert(offsetof(MenuCursorState, unk1C) == 0x1C, "MenuCursorState layout");
+static_assert(offsetof(MenuCursorState, cursorSpeedScale) == 0x1C, "MenuCursorState layout");
 static_assert(offsetof(MenuCursorState, widthSpeedScale) == 0x28, "MenuCursorState layout");
 static_assert(offsetof(MenuCursorState, cursorVisible) == 0x2C, "MenuCursorState layout");

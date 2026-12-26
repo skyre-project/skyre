@@ -142,25 +142,25 @@ extern "C" void sub_140d57110(Struct_140d57110_a1* a1) {
     u.val.type = 3;
     flags = 0;
     u.val.num = (double)bounds.left / 20.0;
-    (*(SetMemberFn*)((Struct_140d57110_unk20*)v5->unk20)->unk50)((char*)&v5->unk20, psc, *psc + 0x428, &u, &flags);
+    (*(SetMemberFn*)((Struct_140d57110_unk20*)v5->objectInterfaceVtable)->unk50)((char*)&v5->objectInterfaceVtable, psc, *psc + 0x428, &u, &flags);
     GASValue_dtor((char*)&u);
 
     u.val.type = 3;
     flags = 0;
     u.val.num = (double)bounds.right / 20.0;
-    (*(SetMemberFn*)((Struct_140d57110_unk20*)v5->unk20)->unk50)((char*)&v5->unk20, psc, *psc + 0x430, &u, &flags);
+    (*(SetMemberFn*)((Struct_140d57110_unk20*)v5->objectInterfaceVtable)->unk50)((char*)&v5->objectInterfaceVtable, psc, *psc + 0x430, &u, &flags);
     GASValue_dtor((char*)&u);
 
     u.val.type = 3;
     flags = 0;
     u.val.num = (double)bounds.top / 20.0;
-    (*(SetMemberFn*)((Struct_140d57110_unk20*)v5->unk20)->unk50)((char*)&v5->unk20, psc, *psc + 0x438, &u, &flags);
+    (*(SetMemberFn*)((Struct_140d57110_unk20*)v5->objectInterfaceVtable)->unk50)((char*)&v5->objectInterfaceVtable, psc, *psc + 0x438, &u, &flags);
     GASValue_dtor((char*)&u);
 
     u.val.type = 3;
     flags = 0;
     u.val.num = (double)bounds.bottom / 20.0;
-    (*(SetMemberFn*)((Struct_140d57110_unk20*)v5->unk20)->unk50)((char*)&v5->unk20, psc, *psc + 0x440, &u, &flags);
+    (*(SetMemberFn*)((Struct_140d57110_unk20*)v5->objectInterfaceVtable)->unk50)((char*)&v5->objectInterfaceVtable, psc, *psc + 0x440, &u, &flags);
     GASValue_dtor((char*)&u);
 
     GASValue_SetAsObject((char*)a1->unk08, (char*)v5);

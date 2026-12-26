@@ -72,7 +72,7 @@ static_assert(offsetof(BSShadowParabolicLight, unk0C) == 0x0C, "BSShadowParaboli
 static_assert(offsetof(BSShadowParabolicLight, luminance) == 0x10, "BSShadowParabolicLight layout");
 static_assert(offsetof(BSShadowParabolicLight, lodDimmer) == 0x14, "BSShadowParabolicLight layout");
 static_assert(offsetof(BSShadowParabolicLight, geomList) == 0x18, "BSShadowParabolicLight layout");
-static_assert(offsetof(BSShadowParabolicLight, unk038) == 0x38, "BSShadowParabolicLight layout");
+static_assert(offsetof(BSShadowParabolicLight, lensFlareFrames) == 0x38, "BSShadowParabolicLight layout");
 static_assert(offsetof(BSShadowParabolicLight, lensFlareIndex) == 0x40, "BSShadowParabolicLight layout");
 static_assert(offsetof(BSShadowParabolicLight, pointLight) == 0x44, "BSShadowParabolicLight layout");
 static_assert(offsetof(BSShadowParabolicLight, ambientLight) == 0x45, "BSShadowParabolicLight layout");

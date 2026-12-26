@@ -32,12 +32,12 @@ struct _A0xb19e5bb3__ApparelUnequipper : public InventoryChanges__IItemChangeVis
 
     // flat union member was: const _A0xb19e5bb3__ApparelUnequipper_vtbl* vtbl; // classhdr: vtable access
 
-    uint32_t unk08;                           // 08  std::uint32_t
+    uint32_t firstBipedSlot;                  // 08  std::uint32_t  // src: GUESS (confidence: medium) (armor filling this biped slot, or the one at unk0C, is unequipped)
     uint32_t unk0C;                           // 0C  std::uint32_t
-    void* unk10;                              // 10
+    void* unequippedForms;                    // 10  // src: GUESS (confidence: medium) (each form is appended to this list just before the player unequips it)
 };
 
 static_assert(sizeof(_A0xb19e5bb3__ApparelUnequipper) == 0x18, "_A0xb19e5bb3__ApparelUnequipper layout");
-static_assert(offsetof(_A0xb19e5bb3__ApparelUnequipper, unk08) == 0x08, "_A0xb19e5bb3__ApparelUnequipper layout");
+static_assert(offsetof(_A0xb19e5bb3__ApparelUnequipper, firstBipedSlot) == 0x08, "_A0xb19e5bb3__ApparelUnequipper layout");
 static_assert(offsetof(_A0xb19e5bb3__ApparelUnequipper, unk0C) == 0x0C, "_A0xb19e5bb3__ApparelUnequipper layout");
-static_assert(offsetof(_A0xb19e5bb3__ApparelUnequipper, unk10) == 0x10, "_A0xb19e5bb3__ApparelUnequipper layout");
+static_assert(offsetof(_A0xb19e5bb3__ApparelUnequipper, unequippedForms) == 0x10, "_A0xb19e5bb3__ApparelUnequipper layout");

@@ -65,7 +65,7 @@ struct bhkCharRigidBodyControllerCinfo : public bhkCharacterControllerCinfo {
 
 static_assert(sizeof(bhkCharRigidBodyControllerCinfo) == 0x130, "bhkCharRigidBodyControllerCinfo layout");
 static_assert(offsetof(bhkCharRigidBodyControllerCinfo, unk10) == 0x10, "bhkCharRigidBodyControllerCinfo layout");
-static_assert(offsetof(bhkCharRigidBodyControllerCinfo, unk18) == 0x18, "bhkCharRigidBodyControllerCinfo layout");
+static_assert(offsetof(bhkCharRigidBodyControllerCinfo, collisionFilterInfo) == 0x18, "bhkCharRigidBodyControllerCinfo layout");
 static_assert(offsetof(bhkCharRigidBodyControllerCinfo, unk20) == 0x20, "bhkCharRigidBodyControllerCinfo layout");
 static_assert(offsetof(bhkCharRigidBodyControllerCinfo, acrobatics) == 0x28, "bhkCharRigidBodyControllerCinfo layout");
 static_assert(offsetof(bhkCharRigidBodyControllerCinfo, gravity) == 0x2C, "bhkCharRigidBodyControllerCinfo layout");

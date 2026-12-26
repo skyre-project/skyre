@@ -32,9 +32,9 @@ struct BSXAudio2DataSrc : public BSAudioDataSrc {
     uint32_t unk34;                           // 34  std::uint32_t
     uint32_t xmaTotalSamples;                 // 38  std::uint32_t  // src: GUESS (confidence: high) (returned as total samples and loop end for format tag 0x166)
     uint32_t unk3C;                           // 3C  std::uint32_t
-    uint32_t unk40;                           // 40  std::uint32_t
+    uint32_t xmaPlayBegin;                    // 40  std::uint32_t  // src: GUESS (confidence: high) (returned by GetPlayBegin for format tag 0x166)
     uint32_t unk44;                           // 44  std::uint32_t
-    uint64_t unk48;                           // 48  std::uint64_t
+    uint64_t xmaLoopStart;                    // 48  std::uint64_t  // src: GUESS (confidence: high) (returned as loop start for format tag 0x166)
     uint64_t unk50;                           // 50  std::uint64_t
     void* waveFormat;                         // 58  // src: GUESS (confidence: high) (points at the wave format; callers read the format tag through it)
     uint32_t dataOffset;                      // 60  std::uint32_t  // src: GUESS (confidence: high) (offset of the audio data from the start of the loaded wave block)
@@ -85,9 +85,9 @@ static_assert(offsetof(BSXAudio2DataSrc, unk32) == 0x32, "BSXAudio2DataSrc layou
 static_assert(offsetof(BSXAudio2DataSrc, unk34) == 0x34, "BSXAudio2DataSrc layout");
 static_assert(offsetof(BSXAudio2DataSrc, xmaTotalSamples) == 0x38, "BSXAudio2DataSrc layout");
 static_assert(offsetof(BSXAudio2DataSrc, unk3C) == 0x3C, "BSXAudio2DataSrc layout");
-static_assert(offsetof(BSXAudio2DataSrc, unk40) == 0x40, "BSXAudio2DataSrc layout");
+static_assert(offsetof(BSXAudio2DataSrc, xmaPlayBegin) == 0x40, "BSXAudio2DataSrc layout");
 static_assert(offsetof(BSXAudio2DataSrc, unk44) == 0x44, "BSXAudio2DataSrc layout");
-static_assert(offsetof(BSXAudio2DataSrc, unk48) == 0x48, "BSXAudio2DataSrc layout");
+static_assert(offsetof(BSXAudio2DataSrc, xmaLoopStart) == 0x48, "BSXAudio2DataSrc layout");
 static_assert(offsetof(BSXAudio2DataSrc, unk50) == 0x50, "BSXAudio2DataSrc layout");
 static_assert(offsetof(BSXAudio2DataSrc, waveFormat) == 0x58, "BSXAudio2DataSrc layout");
 static_assert(offsetof(BSXAudio2DataSrc, dataOffset) == 0x60, "BSXAudio2DataSrc layout");

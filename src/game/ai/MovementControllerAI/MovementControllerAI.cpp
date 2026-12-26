@@ -1545,7 +1545,7 @@ bool MovementControllerAI::GetMovementAgent(uint64_t* target /* src: GUESS (medi
     if (count) {
         for (;;) {
             if (matchIndex != 0xFFFFFFFF) break;
-            char* slotBase = (char*)&self->unk038;  // src: GUESS (medium)
+            char* slotBase = (char*)&self->movementAgents;  // src: GUESS (medium)
             if (*(int*)&self->unk30 >= 0)
                 slotBase = *(char**)slotBase;
             if (((bool (*)(void* obj, void* arg))sub_1412160b0)((void*)(((unsigned long long*)slotBase)[i] & 0xFFFFFFFFFFFFFFFEULL), target))
@@ -1556,7 +1556,7 @@ bool MovementControllerAI::GetMovementAgent(uint64_t* target /* src: GUESS (medi
     }
     bool found = (matchIndex != 0xFFFFFFFF);  // src: GUESS (high)
     if (found) {
-        char* arrayBase = (char*)&self->unk038;  // src: GUESS (medium)
+        char* arrayBase = (char*)&self->movementAgents;  // src: GUESS (medium)
         if (*(int*)&self->unk30 >= 0)
             arrayBase = *(char**)arrayBase;
         unsigned long long oldPtr = *out;  // src: GUESS (medium)

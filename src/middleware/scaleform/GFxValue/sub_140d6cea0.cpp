@@ -284,13 +284,13 @@ extern "C" GASFunctionRef* sub_140d6cea0(GASFunctionRef* functionRef, Struct_140
     }
     GASCFunctionObject* unk550 = (GASCFunctionObject*)object->unk550;
     unsigned char flag = 0;
-    Struct_140d17a90* unk20 = (Struct_140d17a90*)unk550->unk20;
+    Struct_140d17a90* unk20 = (Struct_140d17a90*)unk550->objectInterfaceVtable;
     union {
         Val tmp;
         char tmp_room[0x20];
     };  // stackobj: retail rsp0-0x58 next 0x40 room 0x40; sub_140d0baa0 touches 0x19 through it
     void* constructorValue = GASValue_ctor_0baa0(&tmp, functionRef);
-    (((MemberFn)unk20->unk50))(&unk550->unk20, &ctx, &object->unk20, constructorValue, &flag);
+    (((MemberFn)unk20->unk50))(&unk550->objectInterfaceVtable, &ctx, &object->unk20, constructorValue, &flag);
     GASValue_dtor(&tmp);
     if (pthis) {
         unsigned unk10 = pthis->unk10;

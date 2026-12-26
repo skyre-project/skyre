@@ -28,9 +28,9 @@ struct _A0x7816fe07__AddExtraMissingRefIDFunctor : public TESObjectREFRDef__ILin
 
     // flat union member was: const _A0x7816fe07__AddExtraMissingRefIDFunctor_vtbl* vtbl; // classhdr: vtable access
 
-    uint32_t unk08;                           // 08  std::uint32_t
+    uint32_t formID;                          // 08  std::uint32_t  // src: GUESS (confidence: high) (set from the form ID and appended to the missing linked ref IDs)
     unsigned char _pad_C[0x4];
 };
 
 static_assert(sizeof(_A0x7816fe07__AddExtraMissingRefIDFunctor) == 0x10, "_A0x7816fe07__AddExtraMissingRefIDFunctor layout");
-static_assert(offsetof(_A0x7816fe07__AddExtraMissingRefIDFunctor, unk08) == 0x08, "_A0x7816fe07__AddExtraMissingRefIDFunctor layout");
+static_assert(offsetof(_A0x7816fe07__AddExtraMissingRefIDFunctor, formID) == 0x08, "_A0x7816fe07__AddExtraMissingRefIDFunctor layout");

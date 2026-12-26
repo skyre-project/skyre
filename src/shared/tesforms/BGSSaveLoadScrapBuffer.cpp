@@ -26,7 +26,7 @@ unsigned long long* BGSSaveLoadScrapBuffer::AllocateBuffer(unsigned int allocSiz
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
-        owner->unk08 = heap;
+        owner->scrapHeap = heap;
         unsigned long long* block = heap->Allocate((unsigned long long)allocSize, 8);  // src: GUESS (low)
         owner->buffer = block;
         *tag = previousTag;

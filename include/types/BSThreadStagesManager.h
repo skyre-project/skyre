@@ -16,6 +16,6 @@ struct BSThreadStagesManager {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    void* unk08;                             // 08
+    void* threadEntries;                     // 08  // src: GUESS (confidence: medium) (indexed by thread; each entry holds the per-stage event handles)
 };
-static_assert(offsetof(BSThreadStagesManager, unk08) == 0x8, "BSThreadStagesManager layout");
+static_assert(offsetof(BSThreadStagesManager, threadEntries) == 0x8, "BSThreadStagesManager layout");

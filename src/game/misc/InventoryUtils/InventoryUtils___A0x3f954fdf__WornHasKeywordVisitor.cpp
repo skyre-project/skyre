@@ -41,13 +41,13 @@ unsigned int InventoryUtils___A0x3f954fdf__WornHasKeywordVisitor::ApplyToMatchin
             if (ExtraDataList_IsWorn((char*)node->unk00, 1, 0)) {
                 BGSKeywordForm* target = (BGSKeywordForm*)TESForm_GetDescription(args->unk00);  // src: GUESS (low) resolved from args[0]
                 if (target)
-                    self->unk10 = (char)target->HasKeyword((BGSKeyword*)self->unk08);
-                return (unsigned int)(bool)(self->unk10 == 0);
+                    self->hasKeyword = (char)target->HasKeyword((BGSKeyword*)self->unk08);
+                return (unsigned int)(bool)(self->hasKeyword == 0);
             }
             node = (Struct_140242480_node*)node->unk08;
             if (!node)
-                return (unsigned int)(bool)(self->unk10 == 0);
+                return (unsigned int)(bool)(self->hasKeyword == 0);
         }
     }
-    return (unsigned int)(bool)(self->unk10 == 0);
+    return (unsigned int)(bool)(self->hasKeyword == 0);
 }

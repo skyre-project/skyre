@@ -32,15 +32,15 @@ struct _A0x76ca921f__BountyToMiscStatHandler : public BSTEventSinkT<Bounty__Even
 
     unsigned char _pad_8[0x8];
     uint8_t unk10[4];                         // 10  std::uint8_t [0x4]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    int32_t unk14;                            // 14  std::int32_t
+    int32_t statNameMapCapacity;              // 14  std::int32_t  // src: GUESS (confidence: medium) (masks the key hash to pick a bucket in the table of stat names)
     unsigned char _pad_18[0x8];
-    void* unk20;                              // 20
+    void* statNameMapSentinel;                // 20  // src: GUESS (confidence: medium) (bucket chain walk ends on this pointer)
     unsigned char _pad_28[0x8];
-    void* unk30;                              // 30
+    void* statNameMapEntries;                 // 30  // src: GUESS (confidence: medium) (bucket array of the table that yields the stat name)
 };
 
 static_assert(sizeof(_A0x76ca921f__BountyToMiscStatHandler) == 0x38, "_A0x76ca921f__BountyToMiscStatHandler layout");
 static_assert(offsetof(_A0x76ca921f__BountyToMiscStatHandler, unk10) == 0x10, "_A0x76ca921f__BountyToMiscStatHandler layout");
-static_assert(offsetof(_A0x76ca921f__BountyToMiscStatHandler, unk14) == 0x14, "_A0x76ca921f__BountyToMiscStatHandler layout");
-static_assert(offsetof(_A0x76ca921f__BountyToMiscStatHandler, unk20) == 0x20, "_A0x76ca921f__BountyToMiscStatHandler layout");
-static_assert(offsetof(_A0x76ca921f__BountyToMiscStatHandler, unk30) == 0x30, "_A0x76ca921f__BountyToMiscStatHandler layout");
+static_assert(offsetof(_A0x76ca921f__BountyToMiscStatHandler, statNameMapCapacity) == 0x14, "_A0x76ca921f__BountyToMiscStatHandler layout");
+static_assert(offsetof(_A0x76ca921f__BountyToMiscStatHandler, statNameMapSentinel) == 0x20, "_A0x76ca921f__BountyToMiscStatHandler layout");
+static_assert(offsetof(_A0x76ca921f__BountyToMiscStatHandler, statNameMapEntries) == 0x30, "_A0x76ca921f__BountyToMiscStatHandler layout");

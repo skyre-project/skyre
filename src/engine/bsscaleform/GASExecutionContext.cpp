@@ -69,7 +69,7 @@ extern "C" unsigned int GFxSprite_GetLoadingFrame(GFxSprite* self);
 void GASExecutionContext::WaitForFrameOpCode(Struct_140d1e1b0* a2, int a3) {
     SKD_FN(140d2f210);
     uint32_t frame = 0;
-    Struct_140d2f210_env2* env = (Struct_140d2f210_env2*)this->unk00;
+    Struct_140d2f210_env2* env = (Struct_140d2f210_env2*)this->environment;
     GFxSprite* target;
     if ((env->unk186 & 2) == 0)
         target = GASObjectInterface_ToSprite_14810(&env->unkE8->unk98);
@@ -80,15 +80,15 @@ void GASExecutionContext::WaitForFrameOpCode(Struct_140d1e1b0* a2, int a3) {
     uint32_t skipCount;
     if (a3 == 0x8A) {
         ok = true;
-        Struct_140d2f210_p* p = (Struct_140d2f210_p*)((uint8_t*)this->unk10 + this->unk28);
+        Struct_140d2f210_p* p = (Struct_140d2f210_p*)((uint8_t*)this->actionData + this->unk28);
         frame = (uint32_t)p->unk03 | ((uint32_t)p->unk04 << 8);
         skipCount = p->unk05;
     } else {
-        GASEnvironment* e = (GASEnvironment*)this->unk00;  // src: GUESS (confidence: low) (read off the code: e -> GASEnvironment)
+        GASEnvironment* e = (GASEnvironment*)this->environment;  // src: GUESS (confidence: low) (read off the code: e -> GASEnvironment)
         ok = GASActionBuffer_ResolveFrameNumber(a2, e, (GASValue*)(*(void**)&e->Stack), nullptr, &frame);
-        uint8_t* code = (uint8_t*)this->unk10;
+        uint8_t* code = (uint8_t*)this->actionData;
         int64_t off = this->unk28;
-        Struct_140d2f210_env2* env2 = (Struct_140d2f210_env2*)this->unk00;
+        Struct_140d2f210_env2* env2 = (Struct_140d2f210_env2*)this->environment;
         skipCount = code[off + 3];
         GASValue_dtor(env2->unk10);
         *(char**)&env2->unk10 -= 0x20;
@@ -103,11 +103,11 @@ void GASExecutionContext::WaitForFrameOpCode(Struct_140d1e1b0* a2, int a3) {
             frame = totalFrames - 1;
         if (frame >= GFxSprite_GetLoadingFrame(target)) {
             uint32_t bufLen = ((Struct_140d2f210_unk10*)a2->unk10)->unk18;
-            uint32_t pos = this->unk24;
+            uint32_t pos = this->nextPC;
             uint32_t i = 0;
             if (skipCount) {
                 while (pos < bufLen) {
-                    uint8_t* buf = (uint8_t*)this->unk10;
+                    uint8_t* buf = (uint8_t*)this->actionData;
                     uint32_t cur = pos++;
                     if ((int8_t)buf[cur] < 0) {
                         uint32_t len = (uint32_t)buf[pos] | ((uint32_t)buf[pos + 1] << 8);
@@ -120,7 +120,7 @@ void GASExecutionContext::WaitForFrameOpCode(Struct_140d1e1b0* a2, int a3) {
             }
         done:
             if (pos < bufLen)
-                this->unk24 = pos;
+                this->nextPC = pos;
         }
     }
 }

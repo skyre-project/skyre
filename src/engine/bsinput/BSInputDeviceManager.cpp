@@ -161,8 +161,8 @@ __int64 BSInputDeviceManager::PollInputDevices(float deltaTime /* src: GUESS (me
     BSTEventSource_DispatchEvent(this, &savedState);
     sub_140cfba10(BSInputEventQueue_pInstance);
     // Read and clear the pending flag before the conditional follow-up.
-    unsigned char pendingFlag = ((unsigned char*)&this->unkF0)[0];  // src: GUESS (medium)
-    this->unkF0 = 0;
+    unsigned char pendingFlag = ((unsigned char*)&this->isRemoteGamepadEventPending)[0];  // src: GUESS (medium)
+    this->isRemoteGamepadEventPending = 0;
     if (pendingFlag) {
         *(unsigned char*)&savedState = 0;
         return BSTEventSource_SendEvent_fa8f0((char*)&this->remoteGamepadEventSource.sinks.size, &savedState);

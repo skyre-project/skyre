@@ -26,10 +26,10 @@ struct bgs__saveload__LoadRequest : public bgs__saveload__Request {
 
     // flat union member was: const bgs__saveload__LoadRequest_vtbl* vtbl;  // classhdr: vtable access
 
-    uint64_t unk18;                           // 18  std::uint64_t
+    uint64_t saveFile;                        // 18  std::uint64_t  // src: GUESS (confidence: medium) (constructor takes over the opened save BSFile from the caller)
     int32_t unk20;                            // 20  std::int32_t
-    uint8_t unk24;                            // 24  std::uint8_t
-    uint8_t unk25;                            // 25  std::uint8_t
+    uint8_t skipMissingContentCheck;          // 24  std::uint8_t  // src: GUESS (confidence: medium) (true when the missing content dialogue is off or was already answered)
+    uint8_t skipLoadOrderCheck;               // 25  std::uint8_t  // src: GUESS (confidence: medium) (set true only when the different load order dialogue reissues the load)
     unsigned char _pad_26[0x2];
 
     // ---- class methods (classhdr.py) ----
@@ -40,9 +40,9 @@ struct bgs__saveload__LoadRequest : public bgs__saveload__Request {
 static_assert(sizeof(bgs__saveload__LoadRequest) == 0x28, "bgs__saveload__LoadRequest layout");
 static_assert(offsetof(bgs__saveload__LoadRequest, _refCount) == 0x08, "bgs__saveload__LoadRequest layout");
 static_assert(offsetof(bgs__saveload__LoadRequest, requestFlags) == 0x0C, "bgs__saveload__LoadRequest layout");
-static_assert(offsetof(bgs__saveload__LoadRequest, unk10) == 0x10, "bgs__saveload__LoadRequest layout");
+static_assert(offsetof(bgs__saveload__LoadRequest, requestID) == 0x10, "bgs__saveload__LoadRequest layout");
 static_assert(offsetof(bgs__saveload__LoadRequest, pad14) == 0x14, "bgs__saveload__LoadRequest layout");
-static_assert(offsetof(bgs__saveload__LoadRequest, unk18) == 0x18, "bgs__saveload__LoadRequest layout");
+static_assert(offsetof(bgs__saveload__LoadRequest, saveFile) == 0x18, "bgs__saveload__LoadRequest layout");
 static_assert(offsetof(bgs__saveload__LoadRequest, unk20) == 0x20, "bgs__saveload__LoadRequest layout");
-static_assert(offsetof(bgs__saveload__LoadRequest, unk24) == 0x24, "bgs__saveload__LoadRequest layout");
-static_assert(offsetof(bgs__saveload__LoadRequest, unk25) == 0x25, "bgs__saveload__LoadRequest layout");
+static_assert(offsetof(bgs__saveload__LoadRequest, skipMissingContentCheck) == 0x24, "bgs__saveload__LoadRequest layout");
+static_assert(offsetof(bgs__saveload__LoadRequest, skipLoadOrderCheck) == 0x25, "bgs__saveload__LoadRequest layout");

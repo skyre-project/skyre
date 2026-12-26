@@ -22,11 +22,11 @@ struct BSSmallBlockAllocatorUtil__UserPoolBase {
 
     // flat union member was: const BSSmallBlockAllocatorUtil__UserPoolBase_vtbl* vtbl; // classhdr: vtable access
 
-    int64_t unk08;                            // 08  std::int64_t
+    int64_t headPage;                         // 08  std::int64_t  // src: GUESS (confidence: medium) (start of the embedded pool, whose first member is the head of the page list)
     int64_t unk10;                            // 10  std::int64_t
-    int64_t unk18;                            // 18  std::int64_t
+    int64_t freeBlockCount;                   // 18  std::int64_t  // src: GUESS (confidence: medium) (grows as pages are added; pages are fetched until it reaches the minimum)
     uint32_t unk20;                           // 20  std::uint32_t
-    uint32_t unk24;                           // 24  std::uint32_t
+    uint32_t blockSize;                       // 24  std::uint32_t  // src: GUESS (confidence: high) (requested item size rounded up to 8, read by the pool to carve blocks)
     uint64_t smallBlockAllocator;             // 28  std::uint64_t  // src: GUESS (confidence: medium) +0x28 (old: unk28)
     uint32_t initialReserve;                  // 30  std::uint32_t  // src: FO4_PDB +0x30 (old: unk30)
     unsigned char _pad_34[0x4];
@@ -37,10 +37,10 @@ struct BSSmallBlockAllocatorUtil__UserPoolBase {
 };
 
 static_assert(sizeof(BSSmallBlockAllocatorUtil__UserPoolBase) == 0x38, "BSSmallBlockAllocatorUtil__UserPoolBase layout");
-static_assert(offsetof(BSSmallBlockAllocatorUtil__UserPoolBase, unk08) == 0x08, "BSSmallBlockAllocatorUtil__UserPoolBase layout");
+static_assert(offsetof(BSSmallBlockAllocatorUtil__UserPoolBase, headPage) == 0x08, "BSSmallBlockAllocatorUtil__UserPoolBase layout");
 static_assert(offsetof(BSSmallBlockAllocatorUtil__UserPoolBase, unk10) == 0x10, "BSSmallBlockAllocatorUtil__UserPoolBase layout");
-static_assert(offsetof(BSSmallBlockAllocatorUtil__UserPoolBase, unk18) == 0x18, "BSSmallBlockAllocatorUtil__UserPoolBase layout");
+static_assert(offsetof(BSSmallBlockAllocatorUtil__UserPoolBase, freeBlockCount) == 0x18, "BSSmallBlockAllocatorUtil__UserPoolBase layout");
 static_assert(offsetof(BSSmallBlockAllocatorUtil__UserPoolBase, unk20) == 0x20, "BSSmallBlockAllocatorUtil__UserPoolBase layout");
-static_assert(offsetof(BSSmallBlockAllocatorUtil__UserPoolBase, unk24) == 0x24, "BSSmallBlockAllocatorUtil__UserPoolBase layout");
+static_assert(offsetof(BSSmallBlockAllocatorUtil__UserPoolBase, blockSize) == 0x24, "BSSmallBlockAllocatorUtil__UserPoolBase layout");
 static_assert(offsetof(BSSmallBlockAllocatorUtil__UserPoolBase, smallBlockAllocator) == 0x28, "BSSmallBlockAllocatorUtil__UserPoolBase layout");
 static_assert(offsetof(BSSmallBlockAllocatorUtil__UserPoolBase, initialReserve) == 0x30, "BSSmallBlockAllocatorUtil__UserPoolBase layout");

@@ -12,13 +12,13 @@
 
 struct PackageAcquireStateData {
     unsigned char _pad_0[0xC];
-    uint32_t unk0C;                           // 0C  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
+    uint32_t acquireRefHandle;                // 0C  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (handle of the reference that ProcessHigh acts on, set to null on reset)
     uint32_t state;                           // 10  std::uint32_t  // src: GUESS (confidence: medium) +0x10 (old: unk10)
     unsigned char _pad_14[0x4];
     uint64_t targetHandle;                    // 18  std::uint64_t  // src: GUESS (confidence: medium) +0x18 (old: unk18)
 };
 
 static_assert(sizeof(PackageAcquireStateData) == 0x20, "PackageAcquireStateData layout");
-static_assert(offsetof(PackageAcquireStateData, unk0C) == 0x0C, "PackageAcquireStateData layout");
+static_assert(offsetof(PackageAcquireStateData, acquireRefHandle) == 0x0C, "PackageAcquireStateData layout");
 static_assert(offsetof(PackageAcquireStateData, state) == 0x10, "PackageAcquireStateData layout");
 static_assert(offsetof(PackageAcquireStateData, targetHandle) == 0x18, "PackageAcquireStateData layout");

@@ -33,7 +33,7 @@ extern "C" void sub_1401475f0(GameSettingCollection* self, SettingT* setting) {
     if (setting) {
         const char* key = setting->name;
         if (key) {
-            Map* m = (Map*)&self->unk118;
+            Map* m = (Map*)&self->settingsMap;
             unsigned h = ((unsigned int (*)(Map *, const char *))(*(NiTMapBase_vtbl**)m)->KeyToHashIndex)(m, key);  // class: GUESS (confidence: medium) (read, not recorded)
             for (Node* n = m->buckets[h]; n; n = n->next) {
                 if (((bool (*)(Map *, const char *, const char *))(*(NiTMapBase_vtbl**)m)->IsKeysEqual)(m, key, n->key)) {  // class: GUESS (confidence: medium) (read, not recorded)

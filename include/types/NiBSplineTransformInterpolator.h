@@ -184,7 +184,7 @@ struct NiBSplineTransformInterpolator {
     uint32_t pad14;                           // 14  std::uint32_t
     float startTime;                          // 18  // src: FNV_XBOX_PDB
     float endTime;                            // 1C  // src: FNV_XBOX_PDB
-    void* unk20;                              // 20
+    void* splineData;                         // 20  // src: GUESS (confidence: high) (passed to NiBSplineData_GetValueDegree3 as the spline data)
     void* unk28;                              // 28
     float transformValueTranslateX;           // 30  // src: GAMEBRYO_SRC +0x30 (old: unk30)
     float transformValueTranslateY;           // 34  // src: GAMEBRYO_SRC +0x34 (old: unk34)
@@ -216,7 +216,7 @@ static_assert(offsetof(NiBSplineTransformInterpolator, lastTime) == 0x10, "NiBSp
 static_assert(offsetof(NiBSplineTransformInterpolator, pad14) == 0x14, "NiBSplineTransformInterpolator layout");
 static_assert(offsetof(NiBSplineTransformInterpolator, startTime) == 0x18, "NiBSplineTransformInterpolator layout");
 static_assert(offsetof(NiBSplineTransformInterpolator, endTime) == 0x1C, "NiBSplineTransformInterpolator layout");
-static_assert(offsetof(NiBSplineTransformInterpolator, unk20) == 0x20, "NiBSplineTransformInterpolator layout");
+static_assert(offsetof(NiBSplineTransformInterpolator, splineData) == 0x20, "NiBSplineTransformInterpolator layout");
 static_assert(offsetof(NiBSplineTransformInterpolator, unk28) == 0x28, "NiBSplineTransformInterpolator layout");
 static_assert(offsetof(NiBSplineTransformInterpolator, transformValueTranslateX) == 0x30, "NiBSplineTransformInterpolator layout");
 static_assert(offsetof(NiBSplineTransformInterpolator, transformValueTranslateY) == 0x34, "NiBSplineTransformInterpolator layout");

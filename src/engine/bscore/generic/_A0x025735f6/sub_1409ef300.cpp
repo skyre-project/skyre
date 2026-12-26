@@ -70,7 +70,7 @@ extern "C" bool sub_1409ef300(_A0x025735f6__SpellCastArguments* self /* src: GUE
     }
     BSTArray_T_SetSize(out, 1u);
     {
-        ScopedVariant var((long long)form, (long long)(uint64_t)self->unk10);  // src: GUESS (medium) variant built from form and ctx value
+        ScopedVariant var((long long)form, (long long)(uint64_t)self->virtualMachine);  // src: GUESS (medium) variant built from form and ctx value
         BSScript_Variable_Assign(out->data, var.data);
     }
     *tls = scope.old;

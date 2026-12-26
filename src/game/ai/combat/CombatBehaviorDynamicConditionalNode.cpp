@@ -205,7 +205,7 @@ void CombatBehaviorDynamicConditionalNode::Update() {
     }
 
     float now = AITimer_fTimer;  // src: GUESS (medium) (current game time)
-    if (now - node->timerStartTime > node->unk0C) {
+    if (now - node->timerStartTime > node->checkInterval) {
         Struct_140870ce0_tls* tls = (Struct_140870ce0_tls*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) (thread-local storage block)
         Struct_140870ce0_ctx* ctx = (Struct_140870ce0_ctx*)tls->unk6A0;  // src: GUESS (medium) (thread context from TLS +0x6a0)
         void* obj = ctx->unk138;  // src: GUESS (low) (sub-object of context)
@@ -215,9 +215,9 @@ void CombatBehaviorDynamicConditionalNode::Update() {
             Struct_140870ce0_ctx2* ctx2 = (Struct_140870ce0_ctx2*)tls->unk6A0;  // src: GUESS (medium) (re-read of thread context)
             ctx2->unk150 |= 1u;
         }
-        float interval = node->unk0C;  // src: GUESS (low) (saved interval value)
+        float interval = node->checkInterval;  // src: GUESS (low) (saved interval value)
         node->timerStartTime = AITimer_fTimer;
-        node->unk0C = interval;
+        node->checkInterval = interval;
     }
 }
 

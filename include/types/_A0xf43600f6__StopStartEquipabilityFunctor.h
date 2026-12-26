@@ -28,13 +28,13 @@ struct _A0xf43600f6__StopStartEquipabilityFunctor : public MagicItemTraversalFun
 
     // flat union member was: const _A0xf43600f6__StopStartEquipabilityFunctor_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk10;                              // 10
-    uint8_t unk18;                            // 18  std::uint8_t
+    void* actor;                              // 10  // src: GUESS (confidence: high) (actor whose magic caster casts or removes the equip ability)
+    uint8_t isStarting;                       // 18  std::uint8_t  // src: GUESS (confidence: high) (casts the equip ability when set and dispels it otherwise)
     unsigned char _pad_19[0x7];
 };
 
 static_assert(sizeof(_A0xf43600f6__StopStartEquipabilityFunctor) == 0x20, "_A0xf43600f6__StopStartEquipabilityFunctor layout");
 static_assert(offsetof(_A0xf43600f6__StopStartEquipabilityFunctor, index) == 0x08, "_A0xf43600f6__StopStartEquipabilityFunctor layout");
 static_assert(offsetof(_A0xf43600f6__StopStartEquipabilityFunctor, pad0C) == 0x0C, "_A0xf43600f6__StopStartEquipabilityFunctor layout");
-static_assert(offsetof(_A0xf43600f6__StopStartEquipabilityFunctor, unk10) == 0x10, "_A0xf43600f6__StopStartEquipabilityFunctor layout");
-static_assert(offsetof(_A0xf43600f6__StopStartEquipabilityFunctor, unk18) == 0x18, "_A0xf43600f6__StopStartEquipabilityFunctor layout");
+static_assert(offsetof(_A0xf43600f6__StopStartEquipabilityFunctor, actor) == 0x10, "_A0xf43600f6__StopStartEquipabilityFunctor layout");
+static_assert(offsetof(_A0xf43600f6__StopStartEquipabilityFunctor, isStarting) == 0x18, "_A0xf43600f6__StopStartEquipabilityFunctor layout");

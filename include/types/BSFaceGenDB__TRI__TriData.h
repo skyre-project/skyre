@@ -15,13 +15,13 @@ struct BSFaceGenDB__TRI__TriData {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     int32_t unk00;                           // 00
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];                // 08
+    unsigned char fileName[0x8];             // 08  // src: GUESS (confidence: high) (string built from the file name of the TRI file being read)
     unsigned char data[0x10];                // 10  // src: FO4_PDB (confidence: high) (BSFaceGenDB::TRI::TriData::Data)
     unsigned char unk20[0x8];                // 20
     unsigned char unk28[0x10];               // 28
     unsigned char unk38[0x8];                // 38
     unsigned char unk40[0x10];               // 40
     unsigned char unk50[0x8];                // 50
-    uint64_t unk58;                          // 58
+    uint64_t morphData;                      // 58  // src: GUESS (confidence: medium) (holds the new ref counted head or hair morph data built from the file data)
 };
-static_assert(offsetof(BSFaceGenDB__TRI__TriData, unk58) == 0x58, "BSFaceGenDB__TRI__TriData layout");
+static_assert(offsetof(BSFaceGenDB__TRI__TriData, morphData) == 0x58, "BSFaceGenDB__TRI__TriData layout");

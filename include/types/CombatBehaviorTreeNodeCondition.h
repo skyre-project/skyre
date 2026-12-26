@@ -40,7 +40,7 @@ struct CombatBehaviorTreeNodeCondition : public CombatBehaviorTreeNode {
 
     // flat union member was: const CombatBehaviorTreeNodeCondition_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk28;                              // 28  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
+    void* memberFunction;                     // 28  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (called on the attacker ActorState; result is compared with the expected value)
     uint32_t unk30;                           // 30  std::uint32_t
     unsigned char _pad_34[0x4];
 
@@ -55,5 +55,5 @@ static_assert(offsetof(CombatBehaviorTreeNodeCondition, parent) == 0x10, "Combat
 static_assert(offsetof(CombatBehaviorTreeNodeCondition, children) == 0x18, "CombatBehaviorTreeNodeCondition layout");
 static_assert(offsetof(CombatBehaviorTreeNodeCondition, childCount) == 0x20, "CombatBehaviorTreeNodeCondition layout");
 static_assert(offsetof(CombatBehaviorTreeNodeCondition, pad24) == 0x24, "CombatBehaviorTreeNodeCondition layout");
-static_assert(offsetof(CombatBehaviorTreeNodeCondition, unk28) == 0x28, "CombatBehaviorTreeNodeCondition layout");
+static_assert(offsetof(CombatBehaviorTreeNodeCondition, memberFunction) == 0x28, "CombatBehaviorTreeNodeCondition layout");
 static_assert(offsetof(CombatBehaviorTreeNodeCondition, unk30) == 0x30, "CombatBehaviorTreeNodeCondition layout");

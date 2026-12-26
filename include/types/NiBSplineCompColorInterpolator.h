@@ -152,7 +152,7 @@ static_assert(offsetof(NiBSplineCompColorInterpolator, pad14) == 0x14, "NiBSplin
 static_assert(offsetof(NiBSplineCompColorInterpolator, startTime) == 0x18, "NiBSplineCompColorInterpolator layout");
 static_assert(offsetof(NiBSplineCompColorInterpolator, endTime) == 0x1C, "NiBSplineCompColorInterpolator layout");
 static_assert(offsetof(NiBSplineCompColorInterpolator, splineData) == 0x20, "NiBSplineCompColorInterpolator layout");
-static_assert(offsetof(NiBSplineCompColorInterpolator, unk28) == 0x28, "NiBSplineCompColorInterpolator layout");
+static_assert(offsetof(NiBSplineCompColorInterpolator, basisData) == 0x28, "NiBSplineCompColorInterpolator layout");
 static_assert(offsetof(NiBSplineCompColorInterpolator, colorAValueR) == 0x30, "NiBSplineCompColorInterpolator layout");
 static_assert(offsetof(NiBSplineCompColorInterpolator, colorAValueG) == 0x34, "NiBSplineCompColorInterpolator layout");
 static_assert(offsetof(NiBSplineCompColorInterpolator, colorAValueB) == 0x38, "NiBSplineCompColorInterpolator layout");

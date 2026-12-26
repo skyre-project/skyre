@@ -372,9 +372,9 @@ void CombatBehaviorSearchLocation::Enter() {
     Struct_1408c78c0* res = CombatGroup_FindSearchLocation((char*)ctxObj, (char*)target, elem->unk08, kFloat_NegMax);  // src: GUESS (medium)
     if (res) {
         pathState->searchLocation = res->unk00;
-        pathState->unk14 = res->unk04;
-        pathState->unk18 = res->unk08;
-        pathState->unk20 = res->unk10;
+        pathState->searchLocationY = res->unk04;
+        pathState->searchLocationZ = res->unk08;
+        pathState->searchLocationSpace = res->unk10;
 
         {
             TempRec tmp;  // src: GUESS (low)
@@ -387,10 +387,10 @@ void CombatBehaviorSearchLocation::Enter() {
             float timeVal;  // src: GUESS (low)
             if (!((bool (*)(CombatPathState* a1, char* a2))CombatBehaviorSearchLocation_CheckSearchLocationSeen)(pathState, (char*)target)) {
                 PathParam pp;  // src: GUESS (medium)
-                long long extra = pathState->unk20;
+                long long extra = pathState->searchLocationSpace;
                 pp.x = pathState->searchPathingLocation;
-                pp.y = pathState->unk2C;
-                pp.z = pathState->unk30;
+                pp.y = pathState->searchPathingLocationY;
+                pp.z = pathState->searchPathingLocationZ;
                 pp.extra = extra;
 
                 float diff = res->unk1C - (AITimer_fTimer - res->unk18);  // src: GUESS (low)
@@ -433,9 +433,9 @@ void CombatBehaviorSearchLocation::SaveGame(BGSSaveGameBuffer* stream /* src: GU
     void* tmp[4];  // src: GUESS (medium) 4-qword scratch buffer
     TmpGuard guard = {tmp};  // src: GUESS (medium) releases tmp on scope exit
     // first field at offset 0 is a pointer to an object read from the stream
-    CombatObject_Save(stream, self->unk00);
-    BGSWorldLocation_SaveGame(&self->unk10, stream);
-    AITimer_SaveGame(&self->unk08, stream);
+    CombatObject_Save(stream, self->path);
+    BGSWorldLocation_SaveGame(&self->searchLocation, stream);
+    AITimer_SaveGame(&self->checkTimer, stream);
     PathingStreamSaveGame_ctor(tmp, stream);
     BSPathingLocation_Write(&self->searchPathingLocation, (BSPathingStreamWrite*)tmp);
 }

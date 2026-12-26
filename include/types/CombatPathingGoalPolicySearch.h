@@ -20,15 +20,15 @@ struct CombatPathingGoalPolicySearch {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint32_t searchVolumeOwnerHandle;        // 00  // src: GUESS (confidence: medium) (handle resolved in Setup to the object whose search volume is taken)
     unsigned char _pad_4[0x4];
-    void* unk08;                             // 08
+    void* losGridMap;                        // 08  // src: GUESS (confidence: medium) (counted reference destroyed as a line of sight grid map)
     void* unk10;                             // 10
     unsigned char _pad_18[0x8];
-    uint32_t unk20;                          // 20
+    uint32_t pointCount;                     // 20  // src: GUESS (confidence: medium) (number of 12 byte records saved and loaded from the array)
     unsigned char _pad_24[0x4];
     uint32_t searchLocation;                 // 28  // src: FO4_PDB (confidence: medium) (CombatPathingGoalPolicySearch::SearchLocation)
     uint32_t unk2C;                          // 2C
     uint32_t unk30;                          // 30
     unsigned char _pad_34[0x4];
-    void* unk38;                             // 38
+    void* losMap;                            // 38  // src: GUESS (confidence: medium) (counted reference destroyed with the BSPathingLOSMap destructor)
 };
-static_assert(offsetof(CombatPathingGoalPolicySearch, unk38) == 0x38, "CombatPathingGoalPolicySearch layout");
+static_assert(offsetof(CombatPathingGoalPolicySearch, losMap) == 0x38, "CombatPathingGoalPolicySearch layout");

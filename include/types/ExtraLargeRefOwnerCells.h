@@ -33,7 +33,7 @@ struct ExtraLargeRefOwnerCells : public BSExtraData {
     // flat union member was: const ExtraLargeRefOwnerCells_vtbl* vtbl;     // classhdr: vtable access
 
     clib::BSTArray<TESForm*> ownerCells;      // 10  BSTArray<TESForm*>
-    uint32_t unk28;                           // 28  std::uint32_t
+    uint32_t gridKey;                         // 28  std::uint32_t  // src: GUESS (confidence: high) (AddLargeRefOwnerCell stores the gridKey of the promoting task here)
     unsigned char _pad_2C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -46,4 +46,4 @@ struct ExtraLargeRefOwnerCells : public BSExtraData {
 static_assert(sizeof(ExtraLargeRefOwnerCells) == 0x30, "ExtraLargeRefOwnerCells layout");
 static_assert(offsetof(ExtraLargeRefOwnerCells, next) == 0x08, "ExtraLargeRefOwnerCells layout");
 static_assert(offsetof(ExtraLargeRefOwnerCells, ownerCells) == 0x10, "ExtraLargeRefOwnerCells layout");
-static_assert(offsetof(ExtraLargeRefOwnerCells, unk28) == 0x28, "ExtraLargeRefOwnerCells layout");
+static_assert(offsetof(ExtraLargeRefOwnerCells, gridKey) == 0x28, "ExtraLargeRefOwnerCells layout");

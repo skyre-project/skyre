@@ -739,7 +739,7 @@ BGSSaveLoadManager* BGSSaveLoadManager::Construct() {
     ((Struct_140621be0_a0*)vtables)->unk10 = vtbl_14190ad58;
 
     ConstructMap(*(clib::BSTScatterTable*)&this->_pad_70, g_BGSSaveLoadManager_ctor_data_2);
-    ConstructMap(*(clib::BSTScatterTable*)&this->unk0A0, g_BGSSaveLoadManager_ctor_data);
+    ConstructMap(*(clib::BSTScatterTable*)&this->locationNameMap, g_BGSSaveLoadManager_ctor_data);
     *(uint64_t*)&this->currentCharacterID = 0;
     this->displayCharacterID = 0xFFFFFFFF;  // none
     this->displayCharacterModded = 0;
