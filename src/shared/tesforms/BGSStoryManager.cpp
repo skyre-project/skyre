@@ -62,9 +62,9 @@ BGSStoryManager* BGSStoryManager::BGSStoryEventManager_140533f40() {
     self->unk00 = vtbl_1418e7558;
     this->root = 0;
     *(unsigned long long*)((Struct_140533f40_self_2*)self)->unk24 = 0;
-    this->eventBranchMapLastFree = 0;
-    *(void**)&this->eventBranchMapTerminator = g_BGSStoryEventManager_ctor_33f40_data_3;
-    this->eventBranchMapTable = 0;
+    this->eventBranchMap.good = 0;
+    *(void**)&this->eventBranchMap.sentinel = g_BGSStoryEventManager_ctor_33f40_data_3;
+    this->eventBranchMap.entries = 0;
     this->visitor = nullptr;
     this->nextQueryID = 1;
     this->log = nullptr;
@@ -87,14 +87,14 @@ BGSStoryManager* BGSStoryManager::BGSStoryEventManager_140533f40() {
         finder->event = 0;
         finder->foundQuestA = 0;
         *(unsigned char*)&finder->unk58 = 0;
-        *(unsigned long long*)&finder->numQuestsStartedSize = 0;  // src: GUESS (confidence: medium) (read off the code: member BGSStoryManagerQuestFinder)
-        finder->numQuestsStartedLastFree = 0;
-        finder->unk78 = g_BGSStoryEventManager_ctor_33f40_data_2;
-        finder->numQuestsStartedTable = 0;
-        *(unsigned long long*)&finder->knownFailuresSize = 0;
-        finder->knownFailuresLastFree = 0;
-        finder->unkA8 = g_BGSStoryEventManager_ctor_33f40_data;
-        finder->knownFailuresTable = 0;
+        *(unsigned long long*)&finder->numQuestsStarted.capacity = 0;  // src: GUESS (confidence: medium) (read off the code: member BGSStoryManagerQuestFinder)
+        finder->numQuestsStarted.good = 0;
+        finder->numQuestsStarted.sentinel = g_BGSStoryEventManager_ctor_33f40_data_2;
+        finder->numQuestsStarted.entries = 0;
+        *(unsigned long long*)&finder->knownFailures.capacity = 0;
+        finder->knownFailures.good = 0;
+        finder->knownFailures.sentinel = g_BGSStoryEventManager_ctor_33f40_data;
+        finder->knownFailures.entries = 0;
     } else {
         finder = 0;
     }
@@ -116,7 +116,7 @@ BGSStoryManager* BGSStoryManager::DeletingDtor(char flags /* src: GUESS (medium)
     void** obj48 = (void**)this->visitor;  // src: GUESS (medium)
     if (obj48)
         ((PolymorphicObject*)obj48)->DeletingDtor(1);
-    TESFormEntryArray_Clear(&this->eventBranchMap[0]);
+    TESFormEntryArray_Clear(&this->eventBranchMap.pad08);
     BGSStoryEventManager_pInstance = nullptr;
     // flags bit 0: free this with the 0x60 size (scalar deleting destructor)
     if (flags & 1)

@@ -157,10 +157,10 @@ struct Mid2 {
         ((NavMeshObstacleManager*)self)->closedDoorTableSentinel = g_ObstacleManager_ctor_data_3;
         ((NavMeshObstacleManager*)self)->closedDoorTableEntries = 0;
         ((NavMeshObstacleManager*)self)->obstacleTaskletJobber = 0;
-        *(uint64_t*)&((NavMeshObstacleManager*)self)->currentNavMeshTaskMapSize = 0;
-        ((NavMeshObstacleManager*)self)->unk1BC = 0;
-        ((NavMeshObstacleManager*)self)->currentNavMeshTaskMapTerminator = g_ObstacleManager_ctor_data;
-        ((NavMeshObstacleManager*)self)->currentNavMeshTaskMapTable = 0;
+        *(uint64_t*)&((NavMeshObstacleManager*)self)->currentNavMeshTaskMap.capacity = 0;
+        ((NavMeshObstacleManager*)self)->currentNavMeshTaskMap.good = 0;
+        ((NavMeshObstacleManager*)self)->currentNavMeshTaskMap.sentinel = g_ObstacleManager_ctor_data;
+        ((NavMeshObstacleManager*)self)->currentNavMeshTaskMap.entries = 0;
     }
 };
 

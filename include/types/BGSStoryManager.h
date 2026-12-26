@@ -31,14 +31,7 @@ struct BGSStoryManager : public BSTSingletonSDM {
 
     unsigned char unk08[0x8];                 // 08
     uint64_t root;                            // 10  std::uint64_t  // src: FO4_PDB +0x10 (old: unk10)
-    unsigned char _pad_18[0x8];
-    uint8_t eventBranchMap[4];                // 20  std::uint8_t [0x4]  // src: FO4_PDB (confidence: high) BGSStoryManager::EventBranchMap (event to node table that AddEventNode inserts into in both games)
-    uint32_t eventBranchMapSize;              // 24  std::uint32_t  // src: FO4_PDB (confidence: high) BGSStoryManager::EventBranchMap.uiSize (loop bound when clearing the table in ClearData in both games)
-    uint32_t eventBranchMapFree;              // 28  // src: FO4_PDB (confidence: high) BGSStoryManager::EventBranchMap.uiFree (reset to the size in ClearData in both games)
-    uint32_t eventBranchMapLastFree;          // 2C  std::uint32_t  // src: FO4_PDB (confidence: high) BGSStoryManager::EventBranchMap.uiLastFree (reset to the size right after the free count in ClearData)
-    uint64_t eventBranchMapTerminator;        // 30  std::uint64_t  // src: FO4_PDB (confidence: high) BGSStoryManager::EventBranchMap.pTerminator (same position in the run of table members that all agree)
-    unsigned char _pad_38[0x8];
-    uint64_t eventBranchMapTable;             // 40  std::uint64_t  // src: FO4_PDB (confidence: high) BGSStoryManager::EventBranchMap.pTable (entry array walked when clearing in ClearData in both games)
+    clib::BSTScatterTable eventBranchMap;     // 18  BSTScatterTable  // src: FO4_PDB (confidence: high) BGSStoryManager::EventBranchMap (event to node table that AddEventNode inserts into in both games)
     BGSStoryManagerQuestFinder* visitor;      // 48  (retail code: BGSStoryManagerQuestFinder)  // src: FO4_PDB +0x48 (old: unk48)
     uint32_t nextQueryID;                     // 50  std::uint32_t  // src: FO4_PDB +0x50 (old: unk50)
     unsigned char _pad_54[0x4];
@@ -58,11 +51,7 @@ struct BGSStoryManager : public BSTSingletonSDM {
 
 static_assert(sizeof(BGSStoryManager) == 0x60, "BGSStoryManager layout");
 static_assert(offsetof(BGSStoryManager, root) == 0x10, "BGSStoryManager layout");
-static_assert(offsetof(BGSStoryManager, eventBranchMap) == 0x20, "BGSStoryManager layout");
-static_assert(offsetof(BGSStoryManager, eventBranchMapSize) == 0x24, "BGSStoryManager layout");
-static_assert(offsetof(BGSStoryManager, eventBranchMapLastFree) == 0x2C, "BGSStoryManager layout");
-static_assert(offsetof(BGSStoryManager, eventBranchMapTerminator) == 0x30, "BGSStoryManager layout");
-static_assert(offsetof(BGSStoryManager, eventBranchMapTable) == 0x40, "BGSStoryManager layout");
+static_assert(offsetof(BGSStoryManager, eventBranchMap) == 0x18, "BGSStoryManager layout");
 static_assert(offsetof(BGSStoryManager, visitor) == 0x48, "BGSStoryManager layout");
 static_assert(offsetof(BGSStoryManager, nextQueryID) == 0x50, "BGSStoryManager layout");
 static_assert(offsetof(BGSStoryManager, log) == 0x58, "BGSStoryManager layout");

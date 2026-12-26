@@ -2115,15 +2115,15 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
         } while (rem);
     }
 
-    a2->SaveVariableSizedValue(this->itemDataMapSize - this->unkF8, 0, 0);
+    a2->SaveVariableSizedValue(this->itemDataMap.capacity - this->itemDataMap.free, 0, 0);
 
-    HashEntry* table = (HashEntry*)this->itemDataMapTable;
+    HashEntry* table = (HashEntry*)this->itemDataMap.entries;
     HashEntry* cur = 0;
     HashEntry* end = 0;
     if (table) {
         cur = table;
         bool found = false;
-        end = table + this->itemDataMapSize;
+        end = table + this->itemDataMap.capacity;
         do {
             if (cur >= end)
                 break;
@@ -2137,8 +2137,8 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
     unsigned int valTmp;
     unsigned long long keyTmp = (uintptr_t)a2;
     while (true) {
-        HashEntry* t = (HashEntry*)this->itemDataMapTable;
-        HashEntry* e = t ? (t + this->itemDataMapSize) : 0;
+        HashEntry* t = (HashEntry*)this->itemDataMap.entries;
+        HashEntry* e = t ? (t + this->itemDataMap.capacity) : 0;
         if (cur == e)
             break;
         if (cur) {
@@ -2876,7 +2876,7 @@ __int64 CombatInventory::StoreItemData(Struct_1408272b0* ctx /* src: GUESS (low)
     int adjustedOut = adjusted;  // src: GUESS (low)
     __int64 baseOut = (__int64)base;  // src: GUESS (low)
     char outFlag;  // src: GUESS (low)
-    return ((__int64 (*)(char* self, __int64* pv, int* pi, char* pb))BSTScatterTable_Insert_2a650)((char*)&self->itemDataMap, &baseOut, &adjustedOut, &outFlag);
+    return ((__int64 (*)(char* self, __int64* pv, int* pi, char* pb))BSTScatterTable_Insert_2a650)((char*)&self->itemDataMap.pad08, &baseOut, &adjustedOut, &outFlag);
 }
 
 // sub_140827600  name: CombatInventory::AddMeleeWeapon  // src: FO4_PDB (order: between 140825900 and 1408277f0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 399, here 479)

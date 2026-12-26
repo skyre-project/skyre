@@ -1638,19 +1638,19 @@ long long NavMeshObstacleManager::ProcessClosedDoors_1404cd090() {
 ObstacleTaskData* NavMeshObstacleManager::GetTaskForNavMesh(unsigned* keyPtr /* src: GUESS (medium) */) {
     SKD_FN(1404ce6f0);
     unsigned key = *keyPtr;  // src: GUESS (medium)
-    char* insertBase = (char*)&this->currentNavMeshTaskMap[0];  // src: GUESS (low) (passed to sub_1404d2180 as the map receiver)
+    char* insertBase = (char*)&this->currentNavMeshTaskMap.pad08;  // src: GUESS (low) (passed to sub_1404d2180 as the map receiver)
     void* hashOrNode;  // src: GUESS (low) (hash output, then reused as the new node)
     BSCRC32_CRC_4Bytes((unsigned*)&hashOrNode, key);
-    char* buckets = (char*)this->currentNavMeshTaskMapTable;  // src: GUESS (medium)
+    char* buckets = (char*)this->currentNavMeshTaskMap.entries;  // src: GUESS (medium)
     if (buckets) {
-        unsigned long long bucketIdx = (unsigned long long)(unsigned)(this->currentNavMeshTaskMapSize - 1) & (unsigned long long)(unsigned)hashOrNode;  // src: GUESS (medium)
+        unsigned long long bucketIdx = (unsigned long long)(unsigned)(this->currentNavMeshTaskMap.capacity - 1) & (unsigned long long)(unsigned)hashOrNode;  // src: GUESS (medium)
         HNode* node = &((HNode*)buckets)[bucketIdx];  // src: GUESS (medium)
         if (node->next) {
             do {
                 if (node->key == key)
                     return (ObstacleTaskData*)node->value;
                 node = node->next;
-            } while (node != (HNode*)this->currentNavMeshTaskMapTerminator);
+            } while (node != (HNode*)this->currentNavMeshTaskMap.sentinel);
         }
     }
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -1838,7 +1838,7 @@ void NavMeshObstacleManager::Update() {
         ::sub_1404cb660(this);
         unsigned int idA = ::sub_1404d4510((char*)this);  // src: GUESS (low)
         unsigned int idB = sub_1404d3f50((char*)this);  // src: GUESS (low)
-        if (this->currentNavMeshTaskMapSize == this->currentNavMeshTaskMapFree) {
+        if (this->currentNavMeshTaskMap.capacity == this->currentNavMeshTaskMap.free) {
             if (!idB || idB != idA)
                 return;
         } else {

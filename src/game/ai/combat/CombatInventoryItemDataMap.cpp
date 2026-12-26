@@ -62,15 +62,15 @@ unsigned CombatInventoryItemDataMap::GetCount_14082bca0(unsigned long long key /
     unsigned value = 0;  // src: GUESS (medium)
     unsigned crc;  // src: GUESS (medium) (filled by the CRC32 helper)
     BSCRC32_CRC_8Bytes(&crc, key);
-    Entry* buckets = (Entry*)base->mapTable;  // src: GUESS (medium)
+    Entry* buckets = (Entry*)base->map.entries;  // src: GUESS (medium)
     bool found = false;  // src: GUESS (high)
     if (buckets) {
         // Bucket index: CRC masked by (bucket count - 1), bucket count stored at +0xC.
-        Entry* node = &buckets[crc & (base->mapSize - 1)];  // src: GUESS (medium)
+        Entry* node = &buckets[crc & (base->map.capacity - 1)];  // src: GUESS (medium)
         if (node->next != nullptr) {
             while (node->key != key) {
                 node = node->next;
-                if (node == (Entry*)base->mapTerminator)
+                if (node == (Entry*)base->map.sentinel)
                     goto done;
             }
             value = node->val;

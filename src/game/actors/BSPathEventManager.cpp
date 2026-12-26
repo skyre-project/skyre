@@ -59,12 +59,12 @@ void BSPathEventManager::TriggerEvents(unsigned long long key /* src: GUESS (med
         return;
 
     BSCRC32_CRC_8Bytes(&hash, key);
-    ScatterEntry* table = (ScatterEntry*)this->pathingCallbacksTable;  // src: GUESS (medium)
+    ScatterEntry* table = (ScatterEntry*)this->pathingCallbacks.entries;  // src: GUESS (medium)
     if (!table)
         return;
 
-    ScatterEntry* sentinel = (ScatterEntry*)this->pathingCallbacksTerminator;  // src: GUESS (medium)
-    ScatterEntry* entry = &table[hash & (this->pathingCallbacksSize - 1)];  // src: GUESS (medium)
+    ScatterEntry* sentinel = (ScatterEntry*)this->pathingCallbacks.sentinel;  // src: GUESS (medium)
+    ScatterEntry* entry = &table[hash & (this->pathingCallbacks.capacity - 1)];  // src: GUESS (medium)
     for (bool done = (entry->next == nullptr); !done; done = (entry == sentinel)) {
         if (entry->key == key) {
             IdArray* arr = entry->value;  // src: GUESS (medium)
@@ -78,19 +78,19 @@ void BSPathEventManager::TriggerEvents(unsigned long long key /* src: GUESS (med
             }
 
             BSCRC32_CRC_8Bytes(&hash, key);
-            ScatterEntry* table2 = (ScatterEntry*)this->pathingCallbacksTable;  // src: GUESS (medium)
+            ScatterEntry* table2 = (ScatterEntry*)this->pathingCallbacks.entries;  // src: GUESS (medium)
             if (table2) {
-                ScatterEntry* cur = &table2[hash & (this->pathingCallbacksSize - 1)];  // src: GUESS (medium)
+                ScatterEntry* cur = &table2[hash & (this->pathingCallbacks.capacity - 1)];  // src: GUESS (medium)
                 if (cur->next) {
                     ScatterEntry* prev = nullptr;  // src: GUESS (medium)
                     while (cur->key != key) {
                         prev = cur;
                         cur = cur->next;
-                        if (cur == (ScatterEntry*)this->pathingCallbacksTerminator)
+                        if (cur == (ScatterEntry*)this->pathingCallbacks.sentinel)
                             return;
                     }
                     ScatterEntry* nextNode = cur->next;  // src: GUESS (medium)
-                    ScatterEntry* endNode = (ScatterEntry*)this->pathingCallbacksTerminator;  // src: GUESS (medium)
+                    ScatterEntry* endNode = (ScatterEntry*)this->pathingCallbacks.sentinel;  // src: GUESS (medium)
                     if (nextNode == endNode) {
                         if (prev)
                             prev->next = endNode;
@@ -108,7 +108,7 @@ void BSPathEventManager::TriggerEvents(unsigned long long key /* src: GUESS (med
                         }
                         nextNode->next = nullptr;
                     }
-                    ++this->pathingCallbacksFree;
+                    ++this->pathingCallbacks.free;
                 }
             }
             return;

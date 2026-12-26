@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 #include "skd_ints.h"
 
 struct Struct_1411f6c20;  // classhdr: method type
@@ -37,12 +38,7 @@ struct PathManagerImpl {
     uint32_t requestPauseCount;              // 48  // src: FO4_PDB (confidence: high) PathManagerImpl::uiRequestPauseCount (raised by RequestPause and lowered by Resume)
     unsigned char _pad_4C[0x1044];
     uint32_t requestDataMapLock;             // 1090  // src: FO4_PDB (confidence: high) PathManagerImpl::RequestDataMapLock (read and write lock around the request data table)
-    unsigned char _pad_1094[0xC];
-    unsigned char unk10A0[0x4];              // 10A0
-    int32_t requestToTaskletDataMapSize;     // 10A4  // src: FO4_PDB (confidence: high) PathManagerImpl::RequestToTaskletDataMap.uiSize (bucket count of the request table)
-    unsigned char _pad_10A8[0x8];
-    void* requestToTaskletDataMapTerminator; // 10B0  // src: FO4_PDB (confidence: high) PathManagerImpl::RequestToTaskletDataMap.pTerminator (end of chain marker of the request table)
-    unsigned char _pad_10B8[0x8];
-    void* requestToTaskletDataMapTable;      // 10C0  // src: FO4_PDB (confidence: high) PathManagerImpl::RequestToTaskletDataMap.pTable (bucket array of the request table)
+    unsigned char _pad_1094[0x4];
+    clib::BSTScatterTable requestToTaskletDataMap;    // 1098  BSTScatterTable  // src: FO4_PDB (confidence: high) PathManagerImpl::RequestToTaskletDataMap (bucket count of the request table)
 };
-static_assert(offsetof(PathManagerImpl, requestToTaskletDataMapTable) == 0x10C0, "PathManagerImpl layout");
+static_assert(offsetof(PathManagerImpl, requestToTaskletDataMap) == 0x1098, "PathManagerImpl layout");

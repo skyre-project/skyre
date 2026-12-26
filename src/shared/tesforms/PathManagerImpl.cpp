@@ -707,9 +707,9 @@ unsigned int PathManagerImpl::GetRayCastPathToNavmesh(u64* keyPtr /* src: GUESS 
         unsigned long long key = *keyPtr;  // src: GUESS (medium)
         int hashIdx;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hashIdx, key);
-        char* table = (char*)self->requestToTaskletDataMapTable;  // src: GUESS (medium)
+        char* table = (char*)self->requestToTaskletDataMap.entries;  // src: GUESS (medium)
         if (table) {
-            unsigned long long mask = (unsigned)(self->requestToTaskletDataMapSize - 1);  // src: GUESS (medium)
+            unsigned long long mask = (unsigned)(self->requestToTaskletDataMap.capacity - 1);  // src: GUESS (medium)
             mask &= (unsigned)hashIdx;
             Struct_1411f5f80_entry* entry = (Struct_1411f5f80_entry*)(table + 0x18 * mask);  // src: GUESS (medium)
             if (((char*)entry)[0x10] != 0) {
@@ -724,7 +724,7 @@ unsigned int PathManagerImpl::GetRayCastPathToNavmesh(u64* keyPtr /* src: GUESS 
                         break;
                     }
                     entry = (Struct_1411f5f80_entry*)entry->unk10;
-                    if ((char*)entry == (char*)self->requestToTaskletDataMapTerminator) break;
+                    if ((char*)entry == (char*)self->requestToTaskletDataMap.sentinel) break;
                 }
             }
         }
@@ -861,7 +861,7 @@ char PathManagerImpl::CancelCurrentPathsAndPause() {
         sub_1411f6910(self);
         char* lock1090 = (char*)&self->requestDataMapLock;  // src: GUESS (medium)
         BSReadWriteLock_LockForWrite(lock1090);
-        ClearDataMapFunctor_call(&self->unk10A0, &outBuf, 0);
+        ClearDataMapFunctor_call(&self->requestToTaskletDataMap.pad08, &outBuf, 0);
         if (lock1090)
             BSReadWriteLock_UnlockForWrite(lock1090);
         ++self->requestPauseCount;

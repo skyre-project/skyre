@@ -72,14 +72,7 @@ struct NavMeshObstacleManager : public BSTSingletonSDM, public BSTEventSink {
     bhkObstacleDeactivationListener* deactivationListener; // 190  (retail code: bhkObstacleDeactivationListener)  // src: GUESS (confidence: high) (holds the bhkObstacleDeactivationListener made in the constructor)
     bhkObstacleRemovalListener* removalListener; // 198  (retail code: bhkObstacleRemovalListener)  // src: GUESS (confidence: high) (holds the bhkObstacleRemovalListener made in the constructor)
     uint64_t obstacleTaskletJobber;           // 1A0  std::uint64_t  // src: FO4_PDB (confidence: medium) NavMeshObstacleManager::ObstacleTaskletJobber (PushTask attaches tasks to it where Fallout 4 uses its task jobber)
-    unsigned char _pad_1A8[0x8];
-    uint8_t currentNavMeshTaskMap[4];         // 1B0  std::uint8_t [0x4]  // src: FO4_PDB (confidence: medium) NavMeshObstacleManager::CurrentNavMeshTaskMap (navmesh to task table that GetTaskForNavMesh searches and fills)
-    uint32_t currentNavMeshTaskMapSize;       // 1B4  std::uint32_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::CurrentNavMeshTaskMap.uiSize (bucket count, compared with the free count in Update as in Fallout 4)
-    uint32_t currentNavMeshTaskMapFree;       // 1B8  std::uint32_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::CurrentNavMeshTaskMap.uiFree (free count, compared with the bucket count in Update as in Fallout 4)
-    uint32_t unk1BC;                          // 1BC  std::uint32_t
-    void* currentNavMeshTaskMapTerminator;    // 1C0  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::CurrentNavMeshTaskMap.pTerminator (end of chain marker of the navmesh task table)
-    unsigned char _pad_1C8[0x8];
-    uint64_t currentNavMeshTaskMapTable;      // 1D0  std::uint64_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::CurrentNavMeshTaskMap.pTable (bucket array of the navmesh task table)
+    clib::BSTScatterTable currentNavMeshTaskMap;    // 1A8  BSTScatterTable  // src: FO4_PDB (confidence: medium) NavMeshObstacleManager::CurrentNavMeshTaskMap (navmesh to task table that GetTaskForNavMesh searches and fills)
     clib::BSTArray<void> backgroundTasks;     // 1D8  BSTArray  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::BackgroundTasks (array freed by DeleteCurrentTasks after the processed tasks) // size: src: FO4_PDB (confidence: high) NavMeshObstacleManager::BackgroundTasks.iSize (size cleared by DeleteCurrentTasks with that array)
     clib::BSTArray<void> processedTasks;      // 1F0  BSTArray  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::ProcessedTasks (AddProcessedTask appends and SwapNavmeshes walks it) // size: src: FO4_PDB (confidence: high) NavMeshObstacleManager::ProcessedTasks.iSize (size of the processed tasks array)
     uint64_t processedTaskLock;               // 208  std::uint64_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::ProcessedTaskLock (old: unk208)
@@ -176,12 +169,7 @@ static_assert(offsetof(NavMeshObstacleManager, closedDoorTableEntries) == 0x188,
 static_assert(offsetof(NavMeshObstacleManager, deactivationListener) == 0x190, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, removalListener) == 0x198, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, obstacleTaskletJobber) == 0x1A0, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, currentNavMeshTaskMap) == 0x1B0, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, currentNavMeshTaskMapSize) == 0x1B4, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, currentNavMeshTaskMapFree) == 0x1B8, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, unk1BC) == 0x1BC, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, currentNavMeshTaskMapTerminator) == 0x1C0, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, currentNavMeshTaskMapTable) == 0x1D0, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, currentNavMeshTaskMap) == 0x1A8, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, backgroundTasks) == 0x1D8, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, backgroundTasks.capacity) == 0x1E0, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, backgroundTasks.size) == 0x1E8, "NavMeshObstacleManager layout");
