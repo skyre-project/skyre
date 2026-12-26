@@ -4,16 +4,6 @@
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-namespace {
-// Struct_140530780_result_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140530780_result_2 {
-    unsigned char _pad_0[0x4];
-    int unk04;  // 04
-};
-static_assert(sizeof(Struct_140530780_result_2) == 0x8, "Struct_140530780_result_2 layout");
-}
-namespace {
-}
 extern "C" unsigned int* CreateRefHandle(void* outHandle /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */);
 extern "C" int DAT_14219e55c;
 
@@ -23,6 +13,7 @@ long long BGSPickLockEvent::Construct_140530780(TESObjectREFR* primaryRef /* src
     SKD_FN(140530780);
     BGSPickLockEvent* result /* src: GUESS (medium) */ = this;
     result->actorHandle = 0;
+    result->lockObjectHandle = 0;
     int primaryHandle;  // src: GUESS (medium)
     if (!primaryRef || (primaryRef->_refCount & 0x3ff)) {
         unsigned handle;  // src: GUESS (medium)
@@ -31,13 +22,13 @@ long long BGSPickLockEvent::Construct_140530780(TESObjectREFR* primaryRef /* src
     } else {
         primaryHandle = BSUntypedPointerHandle_16_10_hNull;
     }
-    *(int*)result = primaryHandle;
+    result->actorHandle = primaryHandle;
     if (!secondaryRef || (secondaryRef->_refCount & 0x3ff)) {
         unsigned handle;  // src: GUESS (medium)
         CreateRefHandle(&handle, secondaryRef);
-        ((Struct_140530780_result_2*)result)->unk04 = handle;
+        result->lockObjectHandle = handle;
         return (long long)result;
     }
-    ((Struct_140530780_result_2*)result)->unk04 = BSUntypedPointerHandle_16_10_hNull;
+    result->lockObjectHandle = BSUntypedPointerHandle_16_10_hNull;
     return (long long)result;
 }

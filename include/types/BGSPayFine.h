@@ -12,7 +12,8 @@ struct BGSPayFine {
     static SKD_METHOD void* CreateMembers(void* outResult__p, void* eventData__p, void* eventName /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */); // sub_140531600
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    int64_t criminalHandle;                  // 00  // src: FO4_PDB (confidence: high) BGSPayFine::hCriminal (first handle written by the constructor in both games)
+    uint32_t criminalHandle;                 // 00  // src: FO4_PDB (confidence: high) BGSPayFine::hCriminal (first handle written by the constructor in both games)
+    uint32_t guardHandle;                    // 04  // src: FO4_PDB (confidence: high) BGSPayFine::hGuard (second handle written by the constructor)
     int64_t crimeGroup;                      // 08  // src: FO4_PDB (confidence: medium) (BGSPayFine::pCrimeGroup)
     int32_t crimeGoldPaid;                   // 10  // src: FO4_PDB (confidence: high) BGSPayFine::iCrimeGoldPaid (gold argument stored after the crime faction in the constructor)
 };

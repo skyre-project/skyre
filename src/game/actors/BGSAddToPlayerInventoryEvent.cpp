@@ -5,16 +5,6 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-namespace {
-// Struct_1405305f0_out_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405305f0_out_2 {
-    unsigned char _pad_0[0x4];
-    int unk04;  // 04
-};
-static_assert(sizeof(Struct_1405305f0_out_2) == 0x8, "Struct_1405305f0_out_2 layout");
-}
-namespace {
-}
 extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);
 extern "C" int DAT_14219e55c;
 // sub_140531ed0: five BSTArray lookups, each tagging the matched 0x18-byte entry via sub_140533d10; returns the last lookup result.
@@ -45,6 +35,7 @@ void* BGSAddToPlayerInventoryEvent::Construct_1405305f0(TESObjectREFR* refA /* s
     SKD_FN(1405305f0);
     BGSAddToPlayerInventoryEvent* out /* src: GUESS (medium) */ = this;
     out->ownerRefHandle = 0;
+    out->containerRefHandle = 0;
     out->location = valA;
     unsigned handle;  // src: GUESS (medium)
     int handleA;  // src: GUESS (medium)
@@ -56,7 +47,7 @@ void* BGSAddToPlayerInventoryEvent::Construct_1405305f0(TESObjectREFR* refA /* s
     } else {
         handleA = BSUntypedPointerHandle_16_10_hNull;
     }
-    *(int*)out = handleA;
+    out->ownerRefHandle = handleA;
     int handleB;  // src: GUESS (medium)
     if (!refB || (refB->_refCount & 0x3FF) != 0) {
         CreateRefHandle(&handle, refB);
@@ -64,7 +55,7 @@ void* BGSAddToPlayerInventoryEvent::Construct_1405305f0(TESObjectREFR* refA /* s
     } else {
         handleB = BSUntypedPointerHandle_16_10_hNull;
     }
-    ((Struct_1405305f0_out_2*)out)->unk04 = handleB;
+    out->containerRefHandle = handleB;
     out->itemBase = valB;
     out->aquiretype = flagsA;
     return out;

@@ -7,16 +7,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140530d70_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140530d70_a0 {
-    unsigned char _pad_0[0x4];
-    int unk04;  // 04
-};
-}
 struct TESObjectREFR;
-namespace {
-}
 extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);
 extern "C" int DAT_14219e55c;
 struct IAllocatorFunctor;
@@ -53,6 +44,7 @@ long long BGSCrimeGoldEvent::Construct_140530d70(TESObjectREFR* refA /* src: GUE
     int idA;  // src: GUESS (medium)
     int idB;  // src: GUESS (medium)
     record->victimHandle = 0;
+    record->criminalHandle = 0;
     // A null or not-yet-handled ref falls back to the global default.
     if (!refA || (refA->_refCount & 0x3FF) != 0) {
         CreateRefHandle(&handle, refA);
@@ -60,14 +52,14 @@ long long BGSCrimeGoldEvent::Construct_140530d70(TESObjectREFR* refA /* src: GUE
     } else {
         idA = BSUntypedPointerHandle_16_10_hNull;
     }
-    *(int*)record = idA;
+    record->victimHandle = idA;
     if (!refB || (refB->_refCount & 0x3FF) != 0) {
         CreateRefHandle(&handle, refB);
         idB = handle;
     } else {
         idB = BSUntypedPointerHandle_16_10_hNull;
     }
-    ((Struct_140530d70_a0*)record)->unk04 = idB;
+    record->criminalHandle = idB;
     record->goldAmount = valueA;
     record->crimeType = valueB;
     record->faction = (long long)extra;

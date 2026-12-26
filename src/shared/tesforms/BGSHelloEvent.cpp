@@ -5,16 +5,6 @@
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-namespace {
-// Struct_1405304f0_record_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405304f0_record_2 {
-    unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
-};
-static_assert(sizeof(Struct_1405304f0_record_2) == 0x10, "Struct_1405304f0_record_2 layout");
-}
-namespace {
-}
 extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);
 extern "C" unsigned int DAT_14219e55c;
 
@@ -26,6 +16,7 @@ char* BGSHelloEvent::Construct_1405304f0(BGSLocation* value /* src: GUESS (low) 
     unsigned int id;  // src: GUESS (medium)
     unsigned int tmp;  // src: GUESS (medium)
     record->actor1Handle = 0;
+    record->actor2Handle = 0;
     record->location = value;
     // Zero or refcount-flagged refs take the global default id instead of a lookup.
     if (!refA || (refA->_refCount & 0x3ff) != 0) {
@@ -35,14 +26,14 @@ char* BGSHelloEvent::Construct_1405304f0(BGSLocation* value /* src: GUESS (low) 
     } else {
         id = BSUntypedPointerHandle_16_10_hNull;
     }
-    *(unsigned int*)&record->actor1Handle = id;
+    record->actor1Handle = id;
     if (!refB || (refB->_refCount & 0x3ff) != 0) {
         // CreateRefHandle: resolves the ref into a handle id
         CreateRefHandle(&tmp, refB);
-        ((Struct_1405304f0_record_2*)record)->unk0C = tmp;
+        record->actor2Handle = tmp;
         return (char*)record;  // src: GUESS (low)
     } else {
-        ((Struct_1405304f0_record_2*)record)->unk0C = BSUntypedPointerHandle_16_10_hNull;
+        record->actor2Handle = BSUntypedPointerHandle_16_10_hNull;
         return (char*)record;  // src: GUESS (low)
     }
 }

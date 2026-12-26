@@ -12,7 +12,8 @@ struct BGSRemoveFromPlayerEvent {
     static SKD_METHOD long long CreateMembers();        // sub_1405322f0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    int64_t ownerRefHandle;                  // 00  // src: FO4_PDB (confidence: high) BGSRemoveFromPlayerEvent::hOwnerRef (zeroed first, then the two ref handles filled in the constructor)
+    uint32_t ownerRefHandle;                 // 00  // src: FO4_PDB (confidence: high) BGSRemoveFromPlayerEvent::hOwnerRef (zeroed first, then the two ref handles filled in the constructor)
+    uint32_t itemRefHandle;                  // 04  // src: FO4_PDB (confidence: high) BGSRemoveFromPlayerEvent::hItemRef (second handle written by the constructor)
     int64_t location;                        // 08  // src: FO4_PDB (confidence: medium) (BGSRemoveFromPlayerEvent::pLocation)
     int64_t itemBase;                        // 10  // src: FO4_PDB (confidence: high) BGSRemoveFromPlayerEvent::pItemBase (set from the base object argument in the constructor in both games)
     int32_t removetype;                      // 18  // src: FO4_PDB (confidence: high) BGSRemoveFromPlayerEvent::eRemovetype (set from the remove type argument in the constructor in both games)

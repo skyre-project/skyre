@@ -11,16 +11,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-namespace {
-// Struct_140530990_record_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140530990_record_2 {
-    unsigned char _pad_0[0x4];
-    int unk04;  // 04
-};
-static_assert(sizeof(Struct_140530990_record_2) == 0x8, "Struct_140530990_record_2 layout");
-}
-namespace {
-}
 extern "C" unsigned int* CreateRefHandle(void* outHandle /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */);
 extern "C" int DAT_14219e55c;
 // Opaque_14052fe10_recordArg: an object the code only passes on; src: SHAPE (class not known)
@@ -67,6 +57,7 @@ long long BGSRelationshipChangeRankEvent::Construct_140530990(TESObjectREFR* apA
     int idB;  // src: GUESS (medium)
     unsigned lookupResult;  // src: GUESS (medium)
     record->actor1Handle = 0;
+    record->actor2Handle = 0;
     // A ref with a non-zero low refcount field is resolved through the handle lookup; otherwise the shared default id is used.
     if (!apActor1 || (apActor1->_refCount & 0x3FF) != 0) {
         CreateRefHandle(&lookupResult, apActor1);
@@ -74,14 +65,14 @@ long long BGSRelationshipChangeRankEvent::Construct_140530990(TESObjectREFR* apA
     } else {
         idA = BSUntypedPointerHandle_16_10_hNull;
     }
-    *(int*)record = idA;
+    record->actor1Handle = idA;
     if (!apActor2 || (apActor2->_refCount & 0x3FF) != 0) {
         CreateRefHandle(&lookupResult, apActor2);
         idB = lookupResult;
     } else {
         idB = BSUntypedPointerHandle_16_10_hNull;
     }
-    ((Struct_140530990_record_2*)record)->unk04 = idB;
+    record->actor2Handle = idB;
     record->newRank = aiNew;
     record->old = aiOld;
     return (long long)record;

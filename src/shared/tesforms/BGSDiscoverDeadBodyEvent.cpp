@@ -5,16 +5,6 @@
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-namespace {
-// Struct_1405308e0_out_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405308e0_out_2 {
-    unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
-};
-static_assert(sizeof(Struct_1405308e0_out_2) == 0x8, "Struct_1405308e0_out_2 layout");
-}
-namespace {
-}
 extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);
 extern "C" unsigned int DAT_14219e55c;
 
@@ -24,6 +14,7 @@ void* BGSDiscoverDeadBodyEvent::Construct_1405308e0(TESObjectREFR* refA /* src: 
     SKD_FN(1405308e0);
     BGSDiscoverDeadBodyEvent* out /* src: GUESS (medium) */ = this;  // src: GUESS (confidence: low) (read off the code: tag -> BGSLocation)
     out->actorHandle = 0;
+    out->deadActorHandle = 0;
     unsigned handle;  // src: GUESS (medium)
     unsigned lo;  // src: GUESS (medium)
     // Null ref or flagged bits in _refCount: resolve a handle, otherwise use the default global.
@@ -33,7 +24,7 @@ void* BGSDiscoverDeadBodyEvent::Construct_1405308e0(TESObjectREFR* refA /* src: 
     } else {
         lo = BSUntypedPointerHandle_16_10_hNull;
     }
-    *(unsigned*)out = lo;
+    out->actorHandle = lo;
     unsigned hi;  // src: GUESS (medium)
     if (!refB || (refB->_refCount & 0x3ff) != 0) {
         CreateRefHandle(&handle, refB);
@@ -41,7 +32,7 @@ void* BGSDiscoverDeadBodyEvent::Construct_1405308e0(TESObjectREFR* refA /* src: 
     } else {
         hi = BSUntypedPointerHandle_16_10_hNull;
     }
-    ((Struct_1405308e0_out_2*)out)->unk04 = hi;
+    out->deadActorHandle = hi;
     out->location = (long long)tag;
     return out;  // src: GUESS (low)
 }

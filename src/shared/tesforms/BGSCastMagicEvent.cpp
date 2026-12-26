@@ -8,16 +8,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-namespace {
-// Struct_140530eb0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140530eb0_self_2 {
-    unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
-};
-static_assert(sizeof(Struct_140530eb0_self_2) == 0x8, "Struct_140530eb0_self_2 layout");
-}
-namespace {
-}
 extern "C" unsigned DAT_14219e55c;
 extern "C" unsigned int* CreateRefHandle(void*, TESObjectREFR*);
 struct BGSStoryEventManager;
@@ -68,6 +58,7 @@ void* BGSCastMagicEvent::Construct_140530eb0(TESObjectREFR* refA /* src: GUESS (
     unsigned formIdTmp;  // src: GUESS (medium)
     unsigned formId;  // src: GUESS (medium)
     self->castingActorHandle = 0;
+    self->spellTargetHandle = 0;
     // unmodified refs (low flag bits clear) use the default id; others go through CreateRefHandle
     if (refA != 0 && (refA->_refCount & 0x3ff) == 0)
         formId = BSUntypedPointerHandle_16_10_hNull;
@@ -75,14 +66,14 @@ void* BGSCastMagicEvent::Construct_140530eb0(TESObjectREFR* refA /* src: GUESS (
         CreateRefHandle(&formIdTmp, refA);
         formId = formIdTmp;
     }
-    *(unsigned*)self = formId;
+    self->castingActorHandle = formId;
     if (refB != 0 && (refB->_refCount & 0x3ff) == 0)
         formId = BSUntypedPointerHandle_16_10_hNull;
     else {
         CreateRefHandle(&formIdTmp, refB);
         formId = formIdTmp;
     }
-    ((Struct_140530eb0_self_2*)self)->unk04 = formId;
+    self->spellTargetHandle = formId;
     self->spell = ptrAt16;
     self->location = ptrAt8;
     return self;
