@@ -1699,7 +1699,7 @@ struct TagScope_1414b4ca0 {
     ~TagScope_1414b4ca0() { *slot = old; }
 };
 }
-extern "C" int64_t sub_1414cdb90(void* a1, void* a2);
+extern "C" int64_t sub_1414cdb90(void* a1, void* a2) throw(...);
 namespace {
 struct TagScope_1414b4d70 {
     unsigned old;  // src: GUESS (medium) (saved previous TLS tag)

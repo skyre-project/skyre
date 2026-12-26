@@ -528,7 +528,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     virtual bool IsChild() override;                    // slot 05E  retail: sub_1406be280
     virtual SKD_METHOD BSFaceGenAnimationData* GetFaceGenAnimationData() override; // slot 063  sub_14069bba0
     virtual SKD_METHOD unsigned int DetachHavok() override; // slot 065  sub_140676f60
-    virtual SKD_METHOD void InitHavok() override;       // slot 066  sub_140677000
+    virtual __declspec(noinline) void InitHavok() override;       // slot 066  sub_140677000
     virtual void InitRagdollShapes() override;          // slot 067  retail: sub_140671fe0
     virtual SKD_METHOD void UpdateRagdollShapes() override; // slot 068  sub_1406722b0
     virtual SKD_METHOD void RemoveRagdollShapes() override; // slot 069  sub_140672570
@@ -778,7 +778,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD void DispelWornItemEnchantments();       // sub_1405d5aa0
     SKD_METHOD __int64 sub_1405d5af0();                 // sub_1405d5af0
     SKD_METHOD TESObjectWEAP* GetEquippedWeapon(int* selector /* src: GUESS (medium) */); // sub_14066fc60
-    SKD_METHOD char InitCharacterPhysics();             // sub_14066ff80
+    __declspec(noinline) char InitCharacterPhysics();             // sub_14066ff80
     SKD_METHOD void sub_1406709c0();                    // sub_1406709c0
     SKD_METHOD void** Destruct_140670e20();             // sub_140670e20
     SKD_METHOD void Set3D(NiAVObject* object /* src: GUESS (high) */, bool queue3DTasks /* src: COMMONLIB (a_queue3DTasks in Set3D prototype) */);           // sub_1406715d0
@@ -1049,7 +1049,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD void ConfigureFlightActionCollision(bool refreshCache /* src: GUESS (medium) */); // sub_1406a4a10
     SKD_METHOD void StopHover();                        // sub_1406a4e30
     SKD_METHOD long long DestroyMovementController();   // sub_1406a5310
-    SKD_METHOD void BuildRequest(void* p2, Struct_1411b6f20* p3, float p4, Opaque_1406a6250_p5* p5);                       // sub_1406a6250
+    __declspec(noinline) void BuildRequest(void* p2, Struct_1411b6f20* p3, float p4, Opaque_1406a6250_p5* p5);                       // sub_1406a6250
     SKD_METHOD void BuildRequest(void* a2, void* a3, TESObjectCELL* cell /* src: GUESS (medium) */, TESForm* a5, float a6, Opaque_1406a6330_a7* a7);                  // sub_1406a6330
     SKD_METHOD MovementParameters* MakeMovementParametersWalk(void** paramsSlot /* src: GUESS (medium) */); // sub_1406a65b0
     SKD_METHOD void MakeMovementParametersRun(Opaque_1406a6750_outParams__p* outParams__p); // sub_1406a6750
@@ -1304,7 +1304,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD long long SetFlying(bool flag /* src: GUESS (low) */);       // sub_1406a4fe0
     SKD_METHOD int GetFlightLandingRequestType();       // sub_1406a5040
     SKD_METHOD void TurnOffHeadtracking();              // sub_1406a54e0
-    SKD_METHOD ActorMover* GetCurrentActorMover();      // sub_1406a5540
+    __declspec(noinline) ActorMover* GetCurrentActorMover();      // sub_1406a5540
     SKD_METHOD bool SetPathfindingGoal(void* holder__p);            // sub_1406a56b0
     SKD_METHOD unsigned char SetPathfindingFlee(void* rhs__p); // sub_1406a5b00
     SKD_METHOD unsigned char CheckMountRootRefs(void* refList__p); // sub_1406a5b30
@@ -1315,7 +1315,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD char RequestRotate(float fx /* src: GUESS (medium) */, float fy /* src: GUESS (medium) */, void* ctx__p);          // sub_1406a5e20
     SKD_METHOD char RotateActor(float heading /* src: GUESS (low) */, float turnSpeed /* src: GUESS (low) */);           // sub_1406a5ec0
     SKD_METHOD unsigned CalcRestrictions(float v /* src: GUESS (low) */);        // sub_1406a5f80
-    SKD_METHOD void ClearPath();                        // sub_1406a61f0
+    __declspec(noinline) void ClearPath();                        // sub_1406a61f0
     SKD_METHOD bool IsMounted();                        // sub_1406a6920
     SKD_METHOD bool IsPathingComplete();                // sub_1406a6940
     SKD_METHOD unsigned char IsMountRootPackageActive(); // sub_1406a6960
@@ -1432,8 +1432,8 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD TESObjectARMO* GetEquippedShieldObject(); // sub_1406ca230
     SKD_METHOD int GetPackedProcessState();             // sub_1406ca290
     SKD_METHOD __int64 LookupRaceKeyedData(int key /* src: GUESS (medium) */); // sub_1406ca2f0
-    SKD_METHOD void SetLastHitData(void* arg__p);                 // sub_1406cb840
-    SKD_METHOD void ClearLastHitData();                 // sub_1406cb8b0
+    __declspec(noinline) void SetLastHitData(void* arg__p);                 // sub_1406cb840
+    __declspec(noinline) void ClearLastHitData();                 // sub_1406cb8b0
     SKD_METHOD char CanUseFurniture();                  // sub_1406cba30
     SKD_METHOD void InitLightingPropertyPtr(BSFadeNode* node /* src: GUESS (medium) */);  // sub_140672750
     SKD_METHOD bool CanFly();                           // sub_140673bb0
@@ -1648,7 +1648,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD char GetAnimationMoveDelta(float* outVec /* src: GUESS (medium) */); // sub_14067f1d0
     SKD_METHOD unsigned* GetCurrentTarget(unsigned* outId /* src: GUESS (high) */); // sub_14067f470
     SKD_METHOD unsigned long long* InitiateUseWeaponPackage(char* editorId /* src: GUESS (low) */, TESObjectREFR* owner /* src: GUESS (low) */, TESObjectREFR* refObj /* src: GUESS (low) */, short timeWindow /* src: GUESS (low) */, TESObjectREFR* copySrc /* src: GUESS (low) */, char typeByte /* src: GUESS (low) */, char subType /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */); // sub_14067fd10
-    SKD_METHOD void InitiateMovementBlockedPackage();   // sub_140680db0
+    __declspec(noinline) void InitiateMovementBlockedPackage();   // sub_140680db0
     SKD_METHOD void InitiateKeepAnEyeOnPackage(Actor* arg2 /* src: GUESS (low) */, BGSPackageDataLocation* arg3 /* src: GUESS (low) */, BGSPackageDataLocation* arg4 /* src: GUESS (low) */); // sub_140681560
     SKD_METHOD TESPackage* InitiateEscortFollowerPackage(TESForm* targetForm /* src: GUESS (medium) */, BGSPackageDataLocation* extraData /* src: GUESS (low) */, TESPackage* sourcePackage /* src: GUESS (medium) */, float distA /* src: GUESS (low) */, float distB /* src: GUESS (low) */, unsigned char flagA /* src: GUESS (low) */, unsigned char flagB /* src: GUESS (low) */); // sub_1406816a0
     SKD_METHOD bool IsinSpectator();                    // sub_140681d20

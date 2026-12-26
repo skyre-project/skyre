@@ -36,7 +36,7 @@ struct hkConstraintCinfo {
 
 
     // ---- class methods ----
-    SKD_METHOD void SetData(hkpConstraintData* newChild /* src: GUESS (medium) */); // sub_141091250
+    __declspec(noinline) void SetData(hkpConstraintData* newChild /* src: GUESS (medium) */); // sub_141091250
 };
 
 static_assert(sizeof(hkConstraintCinfo) == 0x8, "hkConstraintCinfo layout");

@@ -112,7 +112,7 @@ struct TESObject : public TESForm {
     virtual SKD_METHOD void UnClone3D(TESObjectREFR* ref /* src: GUESS (high) */); // slot 041  sub_140275b60
     virtual SKD_METHOD bool IsMarker();                 // slot 042  sub_140275e10
     virtual bool IsOcclusionMarker();                   // slot 043
-    virtual SKD_METHOD char ReplaceModel();             // slot 044  sub_140275f10
+    virtual __declspec(noinline) char ReplaceModel();             // slot 044  sub_140275f10
     virtual uint32_t IncRef();                          // slot 045
     virtual uint32_t DecRef();                          // slot 046
     virtual SKD_METHOD char* LoadGraphics(TESObjectREFR* ref /* src: GUESS (high) */); // slot 047  sub_140276430

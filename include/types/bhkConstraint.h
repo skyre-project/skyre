@@ -141,8 +141,8 @@ struct bhkConstraint : public bhkSerializable {
     SKD_METHOD void CloneFrom(char* src /* src: GUESS (low) */); // sub_141092200
     SKD_METHOD unsigned int RemoveFromWorld();          // sub_141091ed0
     SKD_METHOD bool sub_141091af0(bool flag /* src: GUESS (medium) */); // sub_141091af0
-    SKD_METHOD void SetEntityA_141091970(hkReferencedObject* referencedObject); // sub_141091970
-    SKD_METHOD void SetEntityB_141091a10(hkReferencedObject* obj); // sub_141091a10
+    __declspec(noinline) void SetEntityA_141091970(hkReferencedObject* referencedObject); // sub_141091970
+    __declspec(noinline) void SetEntityB_141091a10(hkReferencedObject* obj); // sub_141091a10
     SKD_METHOD long long CopyMembers_141091ca0(bhkConstraint* ctx /* src: GUESS (low) */, NiCloningProcess* cache /* src: GUESS (low) */); // sub_141091ca0
 };
 

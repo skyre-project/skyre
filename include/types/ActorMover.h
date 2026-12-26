@@ -65,7 +65,7 @@ struct ActorMover {
     SKD_METHOD char IsPathValid();                      // sub_140791db0
     SKD_METHOD bool RequestRotateActor(float targetHeading /* src: GUESS (medium) */, float threshold /* src: GUESS (medium) */);   // sub_140790c30
     static SKD_METHOD void BuildRequest(Actor* self, char** req /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, TESObjectCELL* arg4 /* src: GUESS (low) */, void* arg5 /* src: GUESS (low) */, float tolerance /* src: GUESS (medium) */, void* trav__p__p); // sub_1407925d0
-    static SKD_METHOD void BuildRequest(Actor* self, char** req /* src: GUESS (medium) */, Struct_1411b6f20* dest /* src: GUESS (medium) */, float tolerance /* src: GUESS (medium) */, void* trav__p__p);           // sub_140792650
+    static __declspec(noinline) void BuildRequest(Actor* self, char** req /* src: GUESS (medium) */, Struct_1411b6f20* dest /* src: GUESS (medium) */, float tolerance /* src: GUESS (medium) */, void* trav__p__p);           // sub_140792650
     SKD_METHOD unsigned long long SetGoalAndAngle(void* a2 /* src: GUESS (low) */, int a3 /* src: GUESS (low) */, TESWorldSpace* a4 /* src: GUESS (low) */, float a5 /* src: GUESS (low) */, float tolerance /* src: GUESS (medium) passed as tolerance to sub_140792650 */, float a7 /* src: GUESS (low) */, void* trav__p); // sub_140790020
     SKD_METHOD unsigned char SetGoalAndAngle_140790180(TESObjectREFR* request /* src: GUESS (medium) */, float tolerance /* src: GUESS (medium) */, float valueAt54 /* src: GUESS (low) */, void* trav__p); // sub_140790180
     SKD_METHOD __int64 ComputeDistanceFromPathAndGoal(Struct_1411b6f20* arg2 /* src: GUESS (low) */, void* arg3__p); // sub_140792160

@@ -370,7 +370,7 @@ struct TESForm : public BaseFormComponent {
     SKD_METHOD void SetVATSTargetOverride(bool enable); // sub_1401e6590
     SKD_METHOD unsigned int BelongsInGroup_1401e6ab0(unsigned* recordHeader /* src: GUESS (high) */); // sub_1401e6ab0
     SKD_METHOD long long SetInGameFormFlags(unsigned short mask, bool set); // sub_1401e6b60
-    static SKD_METHOD TESForm* GetFormByNumericID(unsigned key /* src: GUESS (high) */); // sub_1401e5860
+    static __declspec(noinline) TESForm* GetFormByNumericID(unsigned key /* src: GUESS (high) */); // sub_1401e5860
     SKD_METHOD long long GetNumModelSlots();            // sub_1401aa120
     SKD_METHOD void* GetDescription();                  // sub_1401d8a50
     SKD_METHOD void SetHandlePendingFlag(bool enable /* src: GUESS (medium) */); // sub_1401e5ee0

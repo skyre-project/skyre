@@ -813,7 +813,7 @@ extern "C" void Actor_GetSex(char* a);  // 140675bc0
 extern "C" __int64 sub_1403e8b50(TESRace* a, int b, int c);
 // Opaque_1406cb840_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406cb840_arg;
-extern "C" void AIProcess_SetLastHitData(AIProcess* self, Opaque_1406cb840_arg* arg);  // 140727990
+extern "C" void AIProcess_SetLastHitData(AIProcess* self, Opaque_1406cb840_arg* arg) throw(...);  // 140727990
 namespace {
 struct TagScope_1406cb840 {
     unsigned old;
@@ -825,7 +825,7 @@ struct TagScope_1406cb840 {
     }
 };
 }
-extern "C" void AIProcess_ClearLastHitData(AIProcess*);  // 140727a40
+extern "C" void AIProcess_ClearLastHitData(AIProcess*) throw(...);  // 140727a40
 namespace {
 struct TagScope_1406cb8b0 {
     unsigned saved;

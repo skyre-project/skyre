@@ -266,7 +266,7 @@ struct BSScript__Internal__VirtualMachine : public BSScript__IVirtualMachine, pu
     SKD_METHOD void ReceiveLatentReturn(int stackId /* src: GUESS (high) */, unsigned long long* retValue /* src: GUESS (low) */); // sub_1414b4840
     SKD_METHOD long long sub_1414b4c30(void* arg2 /* src: GUESS (low) */); // sub_1414b4c30
     SKD_METHOD long long CallWithTlsTag(void* arg /* src: GUESS (medium) */); // sub_1414b4ca0
-    SKD_METHOD int64_t sub_1414b4d70(void* arg /* src: GUESS (low) */); // sub_1414b4d70
+    __declspec(noinline) int64_t sub_1414b4d70(void* arg /* src: GUESS (low) */); // sub_1414b4d70
     SKD_METHOD unsigned int DispatchEventToHandlers(char* key /* src: GUESS (low) */, char* target /* src: GUESS (medium) */); // sub_1414b4e00
     SKD_METHOD void BindHandleObjects(char** owner /* src: GUESS (medium) (*owner is the target and *owner+8 is the node list) */, void* arg /* src: GUESS (low) (forwarded to the vslot call and the callback) */, unsigned char conditional /* src: GUESS (medium) (per the comment above) */); // sub_1414b4fb0
     SKD_METHOD void RemoveAndReleaseKeyedEntries(void* key /* src: GUESS (low) */); // sub_1414b54d0

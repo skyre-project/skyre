@@ -127,7 +127,7 @@ struct BGSTextureSet : public TESBoundObject, public BSTextureSet {
     virtual SKD_METHOD void ClearData() override;       // slot 005  sub_14032d100
     virtual bool Load(TESFile* mod) override;           // slot 006  retail: sub_14032d1d0
     virtual SKD_METHOD NiAVObject* Clone3D(TESObjectREFR* ref /* src: GUESS (high) */, bool a3) override; // slot 040  sub_14032d4f0
-    virtual SKD_METHOD void UnClone3D(TESObjectREFR* ref) override; // slot 041  sub_14032d5d0
+    virtual __declspec(noinline) void UnClone3D(TESObjectREFR* ref) override; // slot 041  sub_14032d5d0
 
     // flat union member was: const BGSTextureSet_vtbl* vtbl;               // classhdr: vtable access
 
