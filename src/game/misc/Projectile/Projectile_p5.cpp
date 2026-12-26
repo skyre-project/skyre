@@ -6,7 +6,7 @@
 #include "polymorphic_object.h"
 #include "types/ShadowSceneNode.h"
 #include "types/Struct_1407f2c00.h"
-#include "types/ProjectileImpactNode.h"
+#include "types/_nested.h"
 #include "types/Projectile.h"
 #include "types/TESObjectCELL.h"
 #include "types/TESObjectREFR.h"
@@ -778,13 +778,13 @@ extern "C" long long BSFixedString_length(void* self);  // 140eb1380
 // then pop the next 16-byte link node into +0xa0/+0xa8 and free it, until both are empty; clear flag bit 22 of +0x1d4.
 void Projectile::ClearImpacts() {
     SKD_FN(1406d1e90);
-    ProjectileImpactNode* nextNode;  // src: GUESS (medium) link node after the head payload
-    while ((nextNode = (ProjectileImpactNode*)this->impacts.next) != 0 || this->impacts.item != nullptr) {
+    clib::BSSimpleList<void*>* nextNode;  // src: GUESS (medium) link node after the head payload
+    while ((nextNode = (clib::BSSimpleList<void*>*)this->impacts.next) != 0 || this->impacts.item != nullptr) {
         Struct_1407f2c00* payload = (Struct_1407f2c00*)*(long long*)&this->impacts.item;  // src: GUESS (medium) head payload
         if (payload != 0) {
             sub_1407f6c40(payload);
             operator_delete_sized(payload, 0x50);
-            nextNode = (ProjectileImpactNode*)this->impacts.next;
+            nextNode = (clib::BSSimpleList<void*>*)this->impacts.next;
         }
         if (nextNode == 0) {
             this->impacts.item = nullptr;

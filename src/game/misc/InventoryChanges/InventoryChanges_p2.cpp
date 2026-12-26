@@ -22,7 +22,7 @@
 #include "global_names.h"  // global names
 #include "types/BGSOutfit.h"
 #include "types/TESContainer.h"
-#include "types/InventoryChangesEntry.h"
+#include "types/ContainerObject.h"
 #include "types/AIProcess.h"
 #include "types/TESPackage.h"
 #include "types/BGSBipedObjectForm.h"
@@ -2211,7 +2211,7 @@ bool InventoryChanges::ContainerHasObjects(long long* targetItem /* src: GUESS (
     char** itemIter = (char**)extraArr->containerObjects;  // src: GUESS (medium)
 
     for (unsigned int i = 0; i < (unsigned int)filterId; ++i, ++itemIter) {
-        InventoryChangesEntry* entryPtr = (InventoryChangesEntry*)*itemIter;  // src: GUESS (medium)
+        ContainerObject* entryPtr = (ContainerObject*)*itemIter;  // src: GUESS (medium)
         long long* item = (long long*)entryPtr->object;  // src: GUESS (medium)
         if (!item)
             continue;

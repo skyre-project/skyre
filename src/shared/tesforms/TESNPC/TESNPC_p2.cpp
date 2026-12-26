@@ -27,7 +27,7 @@
 #include "types/BSShaderProperty.h"
 #include "types/NiObject.h"
 #include "types/BSTriShape.h"
-#include "types/NpcTintLayerArray.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include "types/TESObjectREFR.h"
 #include "types/BSAnimationGraphEvent.h"
@@ -1879,7 +1879,7 @@ void* TESNPC::BuildFaceTintEntries(clib::BSTArray<void>* outList /* src: GUESS (
         Struct_1403c8870_alloc* alloc;  // src: GUESS (medium)
         Struct_1403c8870_rec* rec;  // src: GUESS (medium)
         Struct_1403c8870_layer* layer;  // src: GUESS (low)
-        NpcTintLayerArray* layers;  // src: GUESS (medium)
+        clib::BSTArray<void*>* layers;  // src: GUESS (medium)
         Struct_1403c8870_layer* prevLayer;  // src: GUESS (low)
         Struct_1403c8870_entry_1403c8870* entry;  // src: GUESS (medium)
         unsigned layerIdx;  // src: GUESS (low)
@@ -1927,12 +1927,12 @@ void* TESNPC::BuildFaceTintEntries(clib::BSTArray<void>* outList /* src: GUESS (
                                 rec->unk00 = &src->unk08;
                                 rec->unk10 = (unsigned char)src->unk02;
                                 layer = 0;
-                                layers = (NpcTintLayerArray*)self->tintLayers;
+                                layers = (clib::BSTArray<void*>*)self->tintLayers;
                                 if (layers) {
                                     layerIdx = 0;
                                     while (1) {
                                         prevLayer = layer;
-                                        if (layerIdx >= layers->count)
+                                        if (layerIdx >= layers->size)
                                             break;
                                         layer = (Struct_1403c8870_layer*)((char**)layers->data)[layerIdx];
                                         if (layer->unk04 != src->unk00)
@@ -2553,10 +2553,10 @@ void TESNPC::SetCombatStyle_1403c9100(unsigned long long b) {
 // Leaf without unwind data (no row in layout.csv), written from the retail asm (2026-11-25); it was a trap stub.
 Struct_1403c86b0* TESNPC::FindTintLayerById(unsigned short id /* src: GUESS (medium) */) {
     SKD_FN(1403c86b0);
-    NpcTintLayerArray* arr = (NpcTintLayerArray*)this->tintLayers;  // src: GUESS (medium) pointer array
+    clib::BSTArray<void*>* arr = (clib::BSTArray<void*>*)this->tintLayers;  // src: GUESS (medium) pointer array
     Struct_1403c86b0_e* found = nullptr;
     if (arr) {
-        unsigned n = arr->count;
+        unsigned n = arr->size;
         for (unsigned i = 0; !found && i < n; ++i) {
             Struct_1403c86b0_e* e = (Struct_1403c86b0_e*)(((char**)arr->data))[i];
             if (e->unk04 == id)

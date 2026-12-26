@@ -23,9 +23,9 @@ static_assert(sizeof(Struct_14025a2f0_this) == 0x28, "Struct_14025a2f0_this layo
 }
 
 // Opaque_14025a2f0_target: an object the code only passes on; src: SHAPE (class not known)
-struct RegionDataListNode;
+struct TESRegionDataList;
 struct Opaque_14025a2f0_target;
-extern "C" TESRegionData* TESRegionDataList_Find(RegionDataListNode* head, int key);  // 140251400
+extern "C" TESRegionData* TESRegionDataList_Find(TESRegionDataList* head, int key);  // 140251400
 extern "C" void* RTDynamicCast_a97da(void* input, long vfdelta, void* srctype, void* dsttype, int isref);  // 1415a97da
 extern "C" long long TESWeatherList_GetWeatherOfType(void* self, unsigned int a2);  // 14030a500
 extern "C" char DAT_1420e2040[];
@@ -49,7 +49,7 @@ long long TESRegion::GetWeatherOfType(unsigned int auiFlagNum /* name src: FO4_P
     SKD_FN(14024f7c0);
     TESRegionDataList* dataList = this->dataList;
     if (dataList) {
-        TESRegionData* dataEntry = TESRegionDataList_Find((RegionDataListNode*)dataList, 3);  // src: GUESS (medium) first entry of the list
+        TESRegionData* dataEntry = TESRegionDataList_Find((TESRegionDataList*)dataList, 3);  // src: GUESS (medium) first entry of the list
         TESRegionDataWeather* regionData = (TESRegionDataWeather*)RTDynamicCast_a97da(dataEntry, 0, TESRegionData_TypeDescriptor, TESRegionDataWeather_TypeDescriptor, 0);  // src: GUESS (medium) RTTI cast to TESRegionData
         if (regionData)
             return TESWeatherList_GetWeatherOfType(&regionData->weatherTypes, auiFlagNum);
@@ -64,7 +64,7 @@ char TESRegion::UsesWeather(TESWeather* apWeather /* name src: FO4_PDB */) {
     TESRegionDataList* dataList = this->dataList;
     if (dataList) {
         // kind 3 selects the sub-object used for the lookup
-        TESRegionData* subObj = TESRegionDataList_Find((RegionDataListNode*)dataList, 3);  // src: GUESS (medium)
+        TESRegionData* subObj = TESRegionDataList_Find((TESRegionDataList*)dataList, 3);  // src: GUESS (medium)
         if (subObj)
             return TESWeatherList_UsesWeather(&((TESRegionDataWeather*)subObj)->weatherTypes, apWeather);
     }

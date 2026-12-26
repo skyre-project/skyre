@@ -7,7 +7,7 @@
 // usable when its flag byte +0x118 bit 2 matches the weapon type byte +0x19d (set: 7, clear: 9).
 #include "types/Struct_140230bf0.h"
 #include "types/ActorAmmoRecord.h"
-#include "types/InventoryChangesEntry.h"
+#include "types/ContainerObject.h"
 #include "types/TESContainer.h"
 #include "types/MemoryManager.h"
 #include "types/InventoryChanges.h"
@@ -115,7 +115,7 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
         char** slot /* src: GUESS (low) */ = (char**)container->containerObjects;
         if (remaining) {
             do {
-                InventoryChangesEntry* item /* src: GUESS (medium) */ = (InventoryChangesEntry*)*slot;
+                ContainerObject* item /* src: GUESS (medium) */ = (ContainerObject*)*slot;
                 if (item) {
                     TESBoundObject* ammo = (TESBoundObject*)AsAmmo(item->object);
                     if (ammo) {

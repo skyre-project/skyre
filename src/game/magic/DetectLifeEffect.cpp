@@ -9,7 +9,7 @@
 #include "types/BSHandleRefObject.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/Struct_1401488a0.h"
-#include "types/ActiveEffectHitListNode.h"
+#include "types/_nested.h"
 #include "types/EffectSetting.h"
 #include "types/MagicTarget.h"
 #include "types/ActiveEffect.h"

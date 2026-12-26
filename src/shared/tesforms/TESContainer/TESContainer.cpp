@@ -3,7 +3,7 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_1401dff00.h"
 #include "types/_nested.h"
-#include "types/InventoryChangesEntry.h"
+#include "types/ContainerObject.h"
 #include "types/Struct_1401e0610.h"
 #include "types/BaseFormComponent.h"
 #include "types/TESForm.h"
@@ -333,12 +333,12 @@ void* TESContainer::AddObject(unsigned int* record /* src: GUESS (medium) */) {
     SKD_FN(1401e0610);
     unsigned savedTlsTag = core1_tlsAllocTag;  // src: GUESS (medium)
     core1_tlsAllocTag = 0x65;
-    InventoryChangesEntry* result;  // src: GUESS (medium)
+    ContainerObject* result;  // src: GUESS (medium)
     if (record) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_OneTimeInit(&(*&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        InventoryChangesEntry* alloc = (InventoryChangesEntry*)MemoryManager_Allocate_size_align_aligned(&(*&MemoryManager_Instance_cbuffer), 0x18, 0, 0);  // src: GUESS (medium)
-        InventoryChangesEntry* newRec = alloc;  // src: GUESS (medium)
+        ContainerObject* alloc = (ContainerObject*)MemoryManager_Allocate_size_align_aligned(&(*&MemoryManager_Instance_cbuffer), 0x18, 0, 0);  // src: GUESS (medium)
+        ContainerObject* newRec = alloc;  // src: GUESS (medium)
         unsigned int copyIdx = 0;  // src: GUESS (low)
         if (alloc) {
             alloc->count = 1;

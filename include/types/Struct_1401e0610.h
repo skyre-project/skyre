@@ -8,10 +8,10 @@
 #include <stdint.h>
 #include "types/_nested.h"
 
-struct InventoryChangesEntry;
+struct ContainerObject;
 
 struct Struct_1401e0610 {
-    InventoryChangesEntry* unk00;             // 00
+    ContainerObject* unk00;             // 00
 };
 
 static_assert(sizeof(Struct_1401e0610) == 0x8, "Struct_1401e0610 layout");

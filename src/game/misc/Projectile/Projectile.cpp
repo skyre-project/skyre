@@ -27,7 +27,7 @@
 #include "types/BGSSaveFormBuffer.h"  // sigunify retype: slot parameter type
 #include "types/ProjectileImpactRecord.h"
 #include "types/Struct_1407ea750.h"
-#include "types/ProjectileImpactNode.h"
+#include "types/_nested.h"
 #include "types/ProjectileImpactData.h"
 #include "types/Struct_1401d36e0.h"
 #include "types/bhkRefObject.h"
@@ -2264,12 +2264,12 @@ unsigned int Projectile::ProcessImpacts() {
     SKD_FN(1407fa910);
     const unsigned kProcessedImpacts = 1 << 22;  // src: COMMONLIB (Projectile::Flags)
     if (this->flags & kProcessedImpacts) return false;
-    const ProjectileImpactNode* node = (const ProjectileImpactNode*)&this->impacts;
+    const clib::BSSimpleList<void*>* node = (const clib::BSSimpleList<void*>*)&this->impacts;
     if (!node->next && !node->item) return false;
     bool isAnyProcessed = false;
     while (node && (node->next || node->item)) {
         ProjectileImpact* const impact = *(ProjectileImpact* const*)&node->item;
-        node = (const ProjectileImpactNode*)node->next;
+        node = (const clib::BSSimpleList<void*>*)node->next;
         refhandle::ReferencePointer target;
         BSPointerHandleManagerInterface_GetSmartPointer(&impact->collidee, (Struct_14017be10*)&target.object);
         const bool doesSomething = this->weaponDamage > 0.0f || this->spell;
@@ -3286,9 +3286,9 @@ __forceinline void EndKillcamIfMissed(Projectile* projectile, const TESObjectREF
 
 // The newest one goes first; the list's first item is in the projectile itself.
 __forceinline void AddToImpacts(Projectile* projectile, ProjectileImpact* impact) {
-    ProjectileImpactNode* const first = (ProjectileImpactNode*)&projectile->impacts;
+    clib::BSSimpleList<void*>* const first = (clib::BSSimpleList<void*>*)&projectile->impacts;
     if (first->item) {
-        ProjectileImpactNode* node = (ProjectileImpactNode*)Allocate(sizeof(ProjectileImpactNode));
+        clib::BSSimpleList<void*>* node = (clib::BSSimpleList<void*>*)Allocate(sizeof(clib::BSSimpleList<void*>));
         if (node) {
             node->item = first->item;
             node->next = nullptr;

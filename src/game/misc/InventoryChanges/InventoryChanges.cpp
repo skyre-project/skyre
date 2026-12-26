@@ -8,7 +8,7 @@
 #include "types/InventoryChanges__IItemChangeVisitor.h"
 #include "types/TESForm.h"
 #include "types/BGSBipedObjectForm.h"
-#include "types/InventoryChangesEntry.h"
+#include "types/ContainerObject.h"
 #include "types/InventoryEntryData.h"
 #include "types/ScriptEventSourceHolder.h"
 #include "types/InventoryChanges.h"
@@ -375,10 +375,6 @@ struct Entry_14023b710 {
 struct EntryNode {
     Entry_14023b710* item;
     EntryNode* next;
-};
-struct ContainerObject {
-    int count;                          // +0x00
-    char* object;                       // +0x08
 };
 struct Changes {
     EntryNode* list;                    // +0x00
@@ -1003,7 +999,7 @@ float InventoryChanges::GetInventoryWeight() {
     if (n) {
         u64 left = n;
         do {
-            char* obj = (*objs)->object;
+            char* obj = (char*)(*objs)->object;
             EntryNode* node = (EntryNode*)self->entryList;
             bool searching = true;
             while (node && searching) {
@@ -1111,7 +1107,7 @@ long long* InventoryChanges::InitLeveledItems() {
     unsigned outer = 0;  // src: GUESS (high) loop counter over entries
     if (count) {
         do {
-            InventoryChangesEntry* entry = (InventoryChangesEntry*)*result;  // src: GUESS (medium) current entry
+            ContainerObject* entry = (ContainerObject*)*result;  // src: GUESS (medium) current entry
             Struct_14023c380_rec2* rec2 = (Struct_14023c380_rec2*)entry->object;  // src: GUESS (medium) entry's record
             if (rec2 && rec2->unk1A == 0x35) {
                 char found = 0;  // src: GUESS (medium) set when a chain element already has idx

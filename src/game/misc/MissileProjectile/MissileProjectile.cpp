@@ -29,7 +29,7 @@
 #include "polymorphic_object.h"
 #include "types/ShadowSceneNode.h"
 #include "types/Struct_1407f2c00.h"
-#include "types/ProjectileImpactNode.h"
+#include "types/_nested.h"
 #include "types/TESObjectCELL.h"
 #include "field_vcall_array_lock_bit_helpers.h"
 #include "types/BSLight.h"
