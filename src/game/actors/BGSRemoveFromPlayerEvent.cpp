@@ -10,16 +10,6 @@
 #include <new>
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-namespace {
-// Struct_140530680_record_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140530680_record_2 {
-    unsigned char _pad_0[0x4];
-    int unk04;  // 04
-};
-static_assert(sizeof(Struct_140530680_record_2) == 0x8, "Struct_140530680_record_2 layout");
-}
-namespace {
-}
 extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);
 extern "C" int DAT_14219e55c;
 namespace {
@@ -71,6 +61,7 @@ char* BGSRemoveFromPlayerEvent::Construct_140530680(TESObjectREFR* refA /* src: 
     int idA;  // src: GUESS (medium) first int of record
     int idB;  // src: GUESS (medium) second int of record
     record->ownerRefHandle = 0;
+    record->itemRefHandle = 0;
     record->location = dataA;
     if (!refA || (refA->_refCount & 0x3FF) != 0) {
         CreateRefHandle(&handle, refA);
@@ -78,14 +69,14 @@ char* BGSRemoveFromPlayerEvent::Construct_140530680(TESObjectREFR* refA /* src: 
     } else {
         idA = BSUntypedPointerHandle_16_10_hNull;
     }
-    *(int*)record = idA;
+    record->ownerRefHandle = idA;
     if (!refB || (refB->_refCount & 0x3FF) != 0) {
         CreateRefHandle(&handle, refB);
         idB = handle;
     } else {
         idB = BSUntypedPointerHandle_16_10_hNull;
     }
-    ((Struct_140530680_record_2*)record)->unk04 = idB;
+    record->itemRefHandle = idB;
     record->itemBase = dataB;
     record->removetype = flags;
     return (char*)record;  // src: GUESS (low)

@@ -15,7 +15,8 @@ struct BGSCastMagicEvent {
     static SKD_METHOD long long CreateMembers(long long a1 /* src: GUESS (low) */, void* a2__p, char* a3 /* src: GUESS (low) */, unsigned char a4 /* src: GUESS (low) */); // sub_140531190
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint64_t castingActorHandle;             // 00  // src: FO4_PDB (confidence: high) BGSCastMagicEvent::hCastingActor (first handle written by the constructor in both games)
+    uint32_t castingActorHandle;             // 00  // src: FO4_PDB (confidence: high) BGSCastMagicEvent::hCastingActor (first handle written by the constructor in both games)
+    uint32_t spellTargetHandle;              // 04  // src: FO4_PDB (confidence: high) BGSCastMagicEvent::hSpellTarget (second handle written by the constructor)
     void* location;                          // 08  // src: FO4_PDB (confidence: medium) (BGSCastMagicEvent::pLocation)
     void* spell;                             // 10  // src: FO4_PDB (confidence: high) BGSCastMagicEvent::pSpell (spell argument stored by the constructor beside the location)
 };

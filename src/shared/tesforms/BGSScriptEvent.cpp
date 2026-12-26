@@ -7,16 +7,6 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-namespace {
-// Struct_1405303c0_record_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405303c0_record_2 {
-    unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
-};
-static_assert(sizeof(Struct_1405303c0_record_2) == 0x18, "Struct_1405303c0_record_2 layout");
-}
-namespace {
-}
 extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);
 extern "C" unsigned DAT_14219e55c;
 namespace {
@@ -62,6 +52,7 @@ void* BGSScriptEvent::Construct_1405303c0(BGSKeyword* apKeyword /* name src: FO4
     unsigned handleB;  // src: GUESS (medium)
     unsigned tmpHandle;  // src: GUESS (medium)
     record->ref1Handle = 0;
+    record->ref2Handle = 0;
     record->keyword = (long long)apKeyword;
     record->location = (long long)apLocation;
     // Null or ref-counted refs get a freshly created handle; others share the default handle.
@@ -71,14 +62,14 @@ void* BGSScriptEvent::Construct_1405303c0(BGSKeyword* apKeyword /* name src: FO4
     } else {
         handleA = BSUntypedPointerHandle_16_10_hNull;
     }
-    *(unsigned int*)&record->ref1Handle = handleA;
+    record->ref1Handle = handleA;
     if (!apRef2 || (apRef2->_refCount & 0x3FF) != 0) {
         CreateRefHandle(&apRef2, apRef2);  // CreateRefHandle
         handleB = *(unsigned*)&apRef2;
     } else {
         handleB = BSUntypedPointerHandle_16_10_hNull;
     }
-    ((Struct_1405303c0_record_2*)record)->unk14 = handleB;
+    record->ref2Handle = handleB;
     record->value1 = auiValue1;
     record->value2 = auiValue2;
     return record;  // src: GUESS (low)
