@@ -1,0 +1,151 @@
+# The checks of a pull request. None of them needs any part of the game. docs/checks.md says what they mean.
+name: Checks
+
+on:
+  pull_request:
+  workflow_dispatch:                       # by hand, for any branch: compare it with another one
+    inputs:
+      base:
+        description: "Branch to compare with"
+        default: main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BASE_BRANCH: ${{ inputs.base }}
+
+jobs:
+  quick:
+    name: Files, names and units
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      parts: ${{ steps.size.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2                   # a pull request is checked out merged into its base; HEAD^1 is the base
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Find the base, and use its checks, not those of the pull request
+        shell: bash
+        run: |
+          if [ -n "$BASE_BRANCH" ]; then git fetch -q --depth=1 origin "refs/heads/$BASE_BRANCH"; base=$(git rev-parse FETCH_HEAD)
+          else base=$(git rev-parse HEAD^1); git checkout -q "$base" -- tools; fi
+          echo "BASE=$base" >> "$GITHUB_ENV"
+      - name: No game files, no binary files (tools/pr_files.py)
+        run: python tools/pr_files.py --base "$BASE"
+      - name: units/units.csv (tools/units.py --check)
+        if: always()
+        run: python tools/units.py --check
+      - name: Names (tools/names.py --check)
+        if: always()
+        run: python tools/names.py --check
+      - name: How much has to be compiled?
+        id: size
+        if: always()
+        run: |
+          units=$(python tools/check.py --base "$BASE" --list | sed -n 's/.*units to build: //p')
+          n=$(( (units + 1499) / 1500 )); if [ $n -gt 14 ]; then n=14; fi
+          echo "$units units to compile, on $n machine(s)"
+          echo "parts=[$(seq -s, 1 $n | sed 's/,$//')]" >> "$GITHUB_OUTPUT"
+
+  compile:
+    name: Compile and compare
+    needs: quick
+    if: ${{ !cancelled() && needs.quick.outputs.parts != '' && needs.quick.outputs.parts != '[]' }}
+    runs-on: windows-2022
+    timeout-minutes: 350
+    strategy:
+      matrix:
+        part: ${{ fromJSON(needs.quick.outputs.parts) }}
+    steps:
+      - name: Keep line endings as they are
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Find the base, and use its checks, not those of the pull request
+        shell: bash
+        run: |
+          if [ -n "$BASE_BRANCH" ]; then git fetch -q --depth=1 origin "refs/heads/$BASE_BRANCH"; base=$(git rev-parse FETCH_HEAD)
+          else base=$(git rev-parse HEAD^1); git checkout -q "$base" -- tools; fi
+          echo "BASE=$base" >> "$GITHUB_ENV"
+      - name: Install Visual C++ 2017 (toolset 14.16)
+        shell: pwsh
+        run: |
+          $installer = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer"
+          $vs = & "$installer\vswhere.exe" -latest -products * -property installationPath
+          $p = Start-Process "$installer\setup.exe" -Wait -PassThru -ArgumentList "modify --installPath `"$vs`" --add Microsoft.VisualStudio.Component.VC.v141.x86.x64 --quiet --norestart --nocache"
+          if ($p.ExitCode -notin 0, 3010) { throw "the Visual Studio installer ended with exit code $($p.ExitCode)" }
+          if (-not (Test-Path "$vs\VC\Tools\MSVC\14.16.*")) { throw "toolset 14.16 is not there after the installation" }
+      - name: Compile this part, before and after the change
+        shell: bash
+        run: |
+          pip install --quiet capstone==5.0.7
+          python -u tools/check.py --base "$BASE" --match --jobs 4 --shard ${{ matrix.part }}/${{ strategy.job-total }} --out part${{ matrix.part }}.json.gz
+      - uses: actions/upload-artifact@v7
+        with:
+          name: part${{ matrix.part }}
+          path: part${{ matrix.part }}.json.gz
+          retention-days: 3
+
+  result:
+    name: Compiled code
+    needs: [quick, compile]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Did every machine finish?
+        env:
+          PARTS: ${{ needs.quick.outputs.parts }}
+          COMPILED: ${{ needs.compile.result }}
+        run: |
+          if [ "$PARTS" = "[]" ]; then echo "The change compiles to nothing new: no unit to build." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          if [ "$COMPILED" != success ]; then echo "At least one part did not compile; see the failed job."; exit 1; fi
+          echo "GO=yes" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v7
+        if: env.GO == 'yes'
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        if: env.GO == 'yes'
+        with:
+          python-version: "3.12"
+      - name: Find the base, and use its checks
+        if: env.GO == 'yes'
+        run: |
+          if [ -n "$BASE_BRANCH" ]; then git fetch -q --depth=1 origin "refs/heads/$BASE_BRANCH"; base=$(git rev-parse FETCH_HEAD)
+          else base=$(git rev-parse HEAD^1); git checkout -q "$base" -- tools; fi
+          echo "BASE=$base" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v8
+        if: env.GO == 'yes'
+        with:
+          path: parts
+          merge-multiple: true
+      - name: What changed, and does everything that matched the original still match?
+        if: env.GO == 'yes'
+        shell: bash
+        run: |
+          pip install --quiet capstone==5.0.7
+          set +e
+          python tools/check.py --base "$BASE" --match --combine parts/*.json.gz 2>&1 | tee result.txt
+          code=${PIPESTATUS[0]}
+          { if grep -q "^OK: .* identical in" result.txt; then echo "**The compiled code is identical to the base.** Expected for a readability change."
+            else echo "**Some functions compile to different code than the base.** That is what a fix or a new match does. A readability change has to say in the pull request why each of them still does the same."; fi
+            echo "This check fails only when a function that was identical to the original game no longer is."
+            echo; echo '```'; head -c 60000 result.txt; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $code

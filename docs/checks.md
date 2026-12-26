@@ -48,6 +48,28 @@ The hash says only *whether* a function matches. skyre-exe's scorer, run on your
 close* a function is and where it differs (`tools/score.py --fn <address>`), and computes the numbers in the
 README and the `match` column of `units/units.csv`. Maintainers run it on every merge.
 
+## What GitHub runs by itself
+
+Every pull request is checked on GitHub's machines (`.github/workflows/checks.yml`), without any part of the game:
+
+- **Files, names and units:** `tools/pr_files.py` (no game files, binary data or long tables of numbers),
+  `tools/units.py --check` and `tools/names.py --check`.
+- **Compiled code:** `tools/check.py --match` with Visual C++ 2017. It lists every function that compiles to different
+  code than the base branch. That alone is no error: a fix or a new match has to change code, and a readability change
+  may, if the pull request says why the function still does the same. The check **fails** when a unit does not compile,
+  or when a function that was identical to the original no longer is.
+
+A change that rebuilds many units is split over several machines (`--shard`, then `--combine` puts the parts together).
+The checks run with the tools of the base branch, not those of the pull request.
+
+What GitHub cannot do, because it takes a copy of the game: build and start the game, and measure *how close* a
+function is that does not match yet.
+
+## Branches
+
+Pull requests go to `develop`. `main` moves on to a state of `develop` after a maintainer has built it with skyre-exe
+and tested it in the game.
+
 ## Behaviour (the game)
 
 A function that matches the original behaves like it, as long as what it calls does. For the rest, behaviour is

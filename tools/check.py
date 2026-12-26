@@ -4,6 +4,8 @@
   python tools/check.py --base main                  # your working tree against the git ref `main`
   python tools/check.py --base-dir ../skyre-main     # against another checkout (no git needed)
   python tools/check.py --base main --match          # and: which functions are byte-identical to the original?
+  python tools/check.py --base main --match --shard 2/8 --out part2.json.gz     # one of eight parts, for eight machines
+  python tools/check.py --base main --match --combine part*.json.gz             # and the result of all parts together
   options: --jobs N (parallel compiles), --keep (keep the scratch folder), --list (only print the units it would build)
 
 What it does
@@ -29,7 +31,7 @@ With --match: 0 = no function stopped being identical to the original, 1 = at le
 A change only to comments / whitespace still builds (cheap); `--list` shows the scope first.
 The toolset: `cl` 19.16 on PATH, or vcvars64.bat found through vswhere (or SKYRE_VCVARS=<path to vcvars64.bat>).
 """
-import argparse, collections, concurrent.futures as cf, csv, hashlib, json, os, re, shutil, struct, subprocess, sys, tempfile
+import argparse, collections, concurrent.futures as cf, csv, glob, gzip, hashlib, json, os, re, shutil, struct, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FLAGS = ["/c", "/nologo", "/FC", "/O2", "/GS-", "/Gy", "/Gw", "/MD", "/EHsc", "/std:c++14", "/bigobj"]
@@ -199,10 +201,37 @@ def obj_aliases(path):
     return {dec: sub for sub, dec in ALT_RE.findall(" ".join(text))}
 
 
-def parse_obj(path, galias=None):
+def normalizer(alias):
+    """-> a function that writes a symbol's name with sub_<va> in place of every method name in `alias`"""
+    byhead = collections.defaultdict(list)          # "?Name@Class" -> decorated names starting with it
+    for dec in alias:
+        byhead[dec.split("@@", 1)[0]].append(dec)
+
+    def norm(n):
+        if n in alias:
+            return ANON_RE.sub("?A0x*", alias[n])
+        if "?" in n and byhead:
+            # a method's decorated name embedded in another symbol: $unwind$<dec>, $pdata$<dec>, $ip2state$<dec>,
+            # EH funclets ?dtor$0@?0?<dec>@4HA, static locals ... -> the same symbol with sub_<va> in its place
+            p = n.find("?")
+            while p >= 0:
+                q = n.find("@@", p)
+                if q < 0:
+                    break
+                for dec in byhead.get(n[p:q], ()):
+                    if n.startswith(dec, p):
+                        n = n[:p] + alias[dec] + n[p + len(dec):]
+                        break
+                p = n.find("?", p + 1)
+        return ANON_RE.sub("?A0x*", n)
+    return norm
+
+
+def parse_obj(path, galias=None, part=None):
     """-> {key: digest} for one object. Keys: function sub_<va> (or other COMDAT symbol) -> its section + the
     sections associated with it (unwind, EH); ('other', section name, n) for everything else. galias: the
-    aliases of every object built on this side, so a CALL to a renamed method also reads sub_<va>."""
+    aliases of every object built on this side, so a CALL to a renamed method also reads sub_<va>.
+    part: a Part collects the object for a split run instead (nothing is returned)."""
     b = open(path, "rb").read()
     if b[:4] == b"\0\0\xff\xff":
         nsec, symptr, nsym = struct.unpack_from("<III", b, 44)
@@ -242,27 +271,7 @@ def parse_obj(path, galias=None):
     drectve = " ".join(b[s[2]:s[2] + s[1]].decode("latin1") for s in secs if s[0] == ".drectve")
     alias = dict(galias or {})
     alias.update({dec: sub for sub, dec in ALT_RE.findall(drectve)})
-    byhead = collections.defaultdict(list)          # "?Name@Class" -> decorated names starting with it
-    for dec in alias:
-        byhead[dec.split("@@", 1)[0]].append(dec)
-
-    def norm(n):
-        if n in alias:
-            return ANON_RE.sub("?A0x*", alias[n])
-        if "?" in n and byhead:
-            # a method's decorated name embedded in another symbol: $unwind$<dec>, $pdata$<dec>, $ip2state$<dec>,
-            # EH funclets ?dtor$0@?0?<dec>@4HA, static locals ... -> the same symbol with sub_<va> in its place
-            p = n.find("?")
-            while p >= 0:
-                q = n.find("@@", p)
-                if q < 0:
-                    break
-                for dec in byhead.get(n[p:q], ()):
-                    if n.startswith(dec, p):
-                        n = n[:p] + alias[dec] + n[p + len(dec):]
-                        break
-                p = n.find("?", p + 1)
-        return ANON_RE.sub("?A0x*", n)
+    norm = normalizer(alias)
 
     # COMDAT owner of each section: the first external/static non-section symbol defined in it; associative
     # sections (selection 5) belong to the section named in their aux record
@@ -317,6 +326,19 @@ def parse_obj(path, galias=None):
         data = b[raw:raw + size].hex() if raw else "bss %d" % size
         return "%s ch=%08x size=%d data=%s relocs=[%s]" % (name.split("$")[0], ch, size, data, "; ".join(rl))
 
+    def sec_raw(k):
+        """what sec_digest hashes, with the names as they are: another machine may know that a method is sub_<va>"""
+        name, size, raw, rel, nrel, ch = secs[k]
+        rl = []
+        for r in range(nrel):
+            va, si, rt = struct.unpack_from("<IIH", b, rel + 10 * r)
+            t = syms[si]
+            tn, own = (t[0] if t else "?"), 0
+            if t and t[2] > 0 and tn == secs[t[2] - 1][0]:
+                tn, own = owner.get(t[2], tn), 1
+            rl.append([va, own, tn, rt])
+        return [name.split("$")[0], ch, hashlib.sha256(b[raw:raw + size] if raw else struct.pack("<I", size)).hexdigest(), rl]
+
     out = {}
     groups = collections.defaultdict(list)
     for k in range(nsec):
@@ -328,7 +350,14 @@ def parse_obj(path, galias=None):
         while top in assoc and top not in seen:
             seen.add(top)
             top = assoc[top]
-        groups[owner.get(top, None) or ("other", secs[top - 1][0].split("$")[0])].append(sec_digest(k))
+        groups[owner.get(top, None) or ("other", secs[top - 1][0].split("$")[0])].append(k if part else sec_digest(k))
+    if part:
+        for key, ks in groups.items():
+            for g in ([k] for k in ks) if isinstance(key, tuple) else (ks,):
+                part.add(key if isinstance(key, str) else "other " + key[1], path, "|".join(sorted(map(sec_digest, g))), lambda: [sec_raw(k) for k in g],
+                         lambda: {syms[si][0] for k in g for _, si, _ in (struct.unpack_from("<IIH", b, secs[k][3] + 10 * r) for r in range(secs[k][4]))
+                                  if syms[si] and syms[si][0].startswith("?") and not syms[si][0].startswith("??_C@") and syms[si][0] not in alias})
+        return None
     for key, digs in groups.items():
         if isinstance(key, tuple):
             for n, d in enumerate(sorted(digs)):
@@ -339,6 +368,78 @@ def parse_obj(path, galias=None):
 
 
 EXPLAIN = []
+
+
+# ------------------------------------------------------------------------------------------------ split over several machines
+
+class Part:
+    """One side (head or base) of one part. Two parts can hold a method and its callers, or a function's old and new file, so a
+    part cannot decide alone what differs: it writes what differs *here*, with the names as they are, and combine() decides."""
+    def __init__(self):
+        self.items, self.where, self.want, self.raw, self.refs = collections.Counter(), {}, None, [], collections.defaultdict(set)
+
+    def add(self, key, path, digest, raw, refs):
+        d = (key, hashlib.sha256(digest.encode()).hexdigest())
+        if self.want is None:                       # first pass: count
+            self.items[d] += 1
+            self.where.setdefault(d, path)
+            for n in refs():
+                self.refs[n].add(d)
+        elif d in self.want:                        # second pass: the ones that differ
+            self.raw.append([key, self.want.pop(d), raw()])
+
+
+def write_part(out, shard, units, objs, aliases, code):
+    sides = {}
+    for side in objs:
+        sides[side] = Part()
+        for obj in objs[side]:
+            parse_obj(obj, aliases[side], sides[side])
+    res = {"shard": shard, "units": len(units), "functions": sorted({k for k, _ in sides["head"].items if not k.startswith("other ")}),
+           "alias": aliases, "code": code, "diff": {}}
+    same = sides["head"].items & sides["base"].items
+    for side, against in (("head", "base"), ("base", "head")):
+        p = sides[side]
+        p.want = dict(p.items - sides[against].items)
+        for obj in sorted({p.where[d] for d in p.want}):
+            parse_obj(obj, aliases[side], p)
+        res["diff"][side] = p.raw
+    # methods defined in none of this part's units, called by functions that look the same on both sides
+    res["refs"] = {n: sorted({k for k, _ in ds if (k, _) in same}) for n, ds in sides["head"].refs.items()}
+    with gzip.open(out, "wt", encoding="utf-8", compresslevel=3) as fh:
+        json.dump(res, fh)
+    print("part %d of %d: %d units, %d functions, %d to decide together" % (*shard, len(units), len(res["functions"]), len(res["diff"]["head"])))
+
+
+def combine(files):
+    """-> (functions, units, what differs, {side: {address: hash}}) of all parts"""
+    parts = []
+    for f in files:
+        with gzip.open(f, "rt", encoding="utf-8") as fh:
+            parts.append(json.load(fh))
+    n = parts[0]["shard"][1] if parts else 0
+    if not parts or sorted(p["shard"][0] for p in parts) != list(range(1, n + 1)) or any(p["shard"][1] != n for p in parts):
+        print("check: these are not all parts of one run: %s" % ", ".join("%d/%d" % tuple(p["shard"]) for p in parts))
+        sys.exit(3)
+    alias, count, code = {}, {}, {}
+    for side in ("head", "base"):
+        alias[side], code[side], count[side] = {}, {}, collections.Counter()
+        for p in parts:
+            alias[side].update(p["alias"][side])
+            for va, h in p["code"].get(side, {}).items():
+                code[side].setdefault(int(va), h)
+        norm = normalizer(alias[side])
+        for p in parts:
+            for key, times, secs in p["diff"][side]:
+                text = sorted(json.dumps([s[0], s[1], s[2], [[va, own, norm(tn), rt] for va, own, tn, rt in s[3]]]) for s in secs)
+                count[side][norm(key), "|".join(text)] += times
+    diff = {k for k, _ in (count["head"] - count["base"]) + (count["base"] - count["head"])}
+    # a method name that stands for another address than before: functions that call it are different, though they look the same
+    moved = {n for n in set(alias["head"]) | set(alias["base"]) if alias["head"].get(n) != alias["base"].get(n)}
+    for p in parts:
+        for n in moved & set(p["refs"]):
+            diff.update(p["refs"][n])
+    return len({f for p in parts for f in p["functions"]}), sum(p["units"] for p in parts), diff, code
 
 
 # ------------------------------------------------------------------------------------------------ against the original
@@ -402,6 +503,21 @@ class Original:
 
 # ------------------------------------------------------------------------------------------------ main
 
+def verdict(fn_diff, other, nfn, nunits, original, code):
+    """prints the result of --combine; -> exit code"""
+    lost = original.report(code["head"], code["base"]) if original else 0
+    if not fn_diff and not other:
+        print("OK: %d functions identical in %d units" % (nfn, nunits))
+        return 0
+    print("%s: %d function(s), %d other section(s)" % ("compiled code that differs from the base" if original else "DIFFERENT", len(fn_diff), len(other)))
+    for k in ([] if original else fn_diff[:200]) + other[:50]:
+        print("  " + k + (" data/section differs" if k in other else ""))
+    if original:
+        print("NOT OK: %d function(s) stopped being byte-identical to the original" % lost if lost else "OK: no function stopped being byte-identical to the original")
+        return 1 if lost else 0
+    return 1
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     g = ap.add_mutually_exclusive_group(required=True)
@@ -412,11 +528,20 @@ def main():
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--explain", action="store_true", help="print what differs in each changed function (bytes, relocations)")
     ap.add_argument("--match", action="store_true", help="compare the functions with the original too, by their hashes")
+    ap.add_argument("--shard", metavar="I/N", help="build only part I of N and write the result to --out")
+    ap.add_argument("--out", help="with --shard: the file for this part's result")
+    ap.add_argument("--combine", nargs="+", metavar="FILE", help="build nothing; the result of all parts together")
     a = ap.parse_args()
+    shard = [int(x) for x in a.shard.split("/")] if a.shard else None
+    if shard and not (1 <= shard[0] <= shard[1] and a.out and not a.explain and not a.combine):
+        ap.error("--shard I/N needs --out FILE, and goes neither with --explain nor with --combine")
     if a.explain:
         EXPLAIN.append(True)
     base = GitTree(a.base) if a.base else DirTree(a.base_dir)
     original = Original(base) if a.match else None
+    if a.combine:
+        nfn, nunits, diff, code = combine([f for p in a.combine for f in (glob.glob(p) or [p])])
+        return verdict(sorted(k for k in diff if not k.startswith("other ")), sorted(k for k in diff if k.startswith("other ")), nfn, nunits, original, code)
     changed = base.changed()
     units = units_to_build(changed)
     # units that exist only on the base side (deleted / moved away) are built too
@@ -429,16 +554,23 @@ def main():
     if not units:
         print("OK: nothing to build")
         return 0
-    step = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools", "units.py"), "--check"], capture_output=True, text=True)
-    if step.returncode:
+    if shard:
+        units = units[shard[0] - 1::shard[1]]
+        print("part %d of %d: %d units" % (*shard, len(units)), flush=True)
+    step = None if shard else subprocess.run([sys.executable, "-I", os.path.join(ROOT, "tools", "units.py"), "--check"], capture_output=True, text=True)
+    if step and step.returncode:
         print("units/units.csv does not match the sources; run `python tools/units.py`:\n  " + "\n  ".join(step.stdout.strip().split("\n")[-6:]))
     env = msvc_env()
     cl = shutil.which("cl", path=next((v for k, v in env.items() if k.upper() == "PATH"), None)) or "cl"
-    scratch = tempfile.mkdtemp(prefix="skyre_check_")
+    if shard:                                   # the same path on every machine: it ends up in the objects (__FILE__)
+        scratch = os.path.join(os.path.splitdrive(tempfile.gettempdir())[0] + os.sep, "skyre_part")
+        os.mkdir(scratch)
+    else:
+        scratch = tempfile.mkdtemp(prefix="skyre_check_")
     try:
         # one tree at one path: include/ + the units, head versions first, then base versions
         shutil.copytree(os.path.join(ROOT, "include"), os.path.join(scratch, "include"))
-        results, code = {}, {}
+        results, code, built, aliases = {}, {}, {}, {}
         for side, read in (("head", head_read), ("base", base.read)):
             for rel in changed:
                 dst = os.path.join(scratch, rel)
@@ -479,7 +611,8 @@ def main():
             galias = {n.decode(): sub.decode() for n, sub in CALL_RE.findall(read("src/names/function_names.cpp") or b"")}
             for obj in objs:
                 galias.update(obj_aliases(obj))
-            for obj in objs:
+            built[side], aliases[side] = objs, galias
+            for obj in objs if not shard else ():
                 for k, d in parse_obj(obj, galias).items():
                     fns.setdefault(k, []).append(d)
             if failed:
@@ -492,6 +625,9 @@ def main():
             results[side] = {k: sorted(v) for k, v in fns.items()}
             if original:
                 code[side] = original.functions(objs)
+        if shard:
+            write_part(a.out, shard, units, built, aliases, code)
+            return 0
         h, bse = results["head"], results["base"]
         diff = sorted(k for k in set(h) | set(bse) if h.get(k) != bse.get(k))
         fn_diff = [k for k in diff if isinstance(k, str)]
