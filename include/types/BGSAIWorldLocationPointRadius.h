@@ -72,9 +72,7 @@ struct BGSAIWorldLocationPointRadius : public BGSTypedItem {
 
     // flat union member was: const BGSAIWorldLocationPointRadius_vtbl* vtbl; // classhdr: vtable access
 
-    float pointX;                             // 08  // src: FO4_PDB +0x8 (old: unk08)
-    float pointY;                             // 0C  // src: FO4_PDB +0xC (old: unk0C)
-    float pointZ;                             // 10  // src: FO4_PDB +0x10 (old: unk10)
+    clib::NiPoint3 point;                     // 08  NiPoint3  // src: FO4_PDB +0x8 (old: unk08, unk0C, unk10)
     uint32_t unk14;                           // 14  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     TESObjectCELL* parentCell;                // 18  (run time: TESObjectCELL)  // src: FO4_PDB +0x18 (old: unk18)
     TESWorldSpace* worldSpace;                // 20  (run time: TESWorldSpace)  // src: FO4_PDB (confidence: high) BGSAIWorldLocationPointRadius::pWorldSpace (same run of point, cell, world space, radius and flags)
@@ -101,9 +99,7 @@ struct BGSAIWorldLocationPointRadius : public BGSTypedItem {
 };
 
 static_assert(sizeof(BGSAIWorldLocationPointRadius) == 0x38, "BGSAIWorldLocationPointRadius layout");
-static_assert(offsetof(BGSAIWorldLocationPointRadius, pointX) == 0x08, "BGSAIWorldLocationPointRadius layout");
-static_assert(offsetof(BGSAIWorldLocationPointRadius, pointY) == 0x0C, "BGSAIWorldLocationPointRadius layout");
-static_assert(offsetof(BGSAIWorldLocationPointRadius, pointZ) == 0x10, "BGSAIWorldLocationPointRadius layout");
+static_assert(offsetof(BGSAIWorldLocationPointRadius, point) == 0x08, "BGSAIWorldLocationPointRadius layout");
 static_assert(offsetof(BGSAIWorldLocationPointRadius, unk14) == 0x14, "BGSAIWorldLocationPointRadius layout");
 static_assert(offsetof(BGSAIWorldLocationPointRadius, parentCell) == 0x18, "BGSAIWorldLocationPointRadius layout");
 static_assert(offsetof(BGSAIWorldLocationPointRadius, worldSpace) == 0x20, "BGSAIWorldLocationPointRadius layout");

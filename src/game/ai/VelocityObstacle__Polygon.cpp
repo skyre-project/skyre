@@ -241,12 +241,12 @@ long long VelocityObstacle__Polygon::Write(void* sink__p) {
     VelocityObstacle__Polygon* self = data;
     s64 ret;  // src: GUESS (medium)
     unsigned int idx;  // src: GUESS (high)
-    vf8(sink, self->boundsMinX);
-    vf8(sink, self->boundsMinY);
-    vf8(sink, self->boundsMinZ);
-    vf8(sink, self->boundsMaxX);
-    vf8(sink, self->boundsMaxY);
-    vf8(sink, self->boundsMaxZ);
+    vf8(sink, self->boundsMin.x);
+    vf8(sink, self->boundsMin.y);
+    vf8(sink, self->boundsMin.z);
+    vf8(sink, self->boundsMax.x);
+    vf8(sink, self->boundsMax.y);
+    vf8(sink, self->boundsMax.z);
     ret = vf20(sink, self->verticesSize);
     for (idx = 0; idx < self->verticesSize; ++idx) {
         // Inline buffer when the flag at +0x18 is negative, otherwise a heap pointer at +0x20.
@@ -272,11 +272,11 @@ long long VelocityObstacle__Polygon::Read(char* archive /* src: GUESS (medium) *
     Struct_1412477d0_elem* elem;  // src: GUESS (medium)
 
     (*(void (**)(void*, void*))(*(char**)archive + 8))(archive, obj);
-    (*(void (**)(void*, void*))(*(char**)archive + 8))(archive, &obj->boundsMinY);
-    (*(void (**)(void*, void*))(*(char**)archive + 8))(archive, &obj->boundsMinZ);
-    (*(void (**)(void*, void*))(*(char**)archive + 8))(archive, &obj->boundsMaxX);
-    (*(void (**)(void*, void*))(*(char**)archive + 8))(archive, &obj->boundsMaxY);
-    (*(void (**)(void*, void*))(*(char**)archive + 8))(archive, &obj->boundsMaxZ);
+    (*(void (**)(void*, void*))(*(char**)archive + 8))(archive, &obj->boundsMin.y);
+    (*(void (**)(void*, void*))(*(char**)archive + 8))(archive, &obj->boundsMin.z);
+    (*(void (**)(void*, void*))(*(char**)archive + 8))(archive, &obj->boundsMax.x);
+    (*(void (**)(void*, void*))(*(char**)archive + 8))(archive, &obj->boundsMax.y);
+    (*(void (**)(void*, void*))(*(char**)archive + 8))(archive, &obj->boundsMax.z);
 
     index = 0;
     count = 0;

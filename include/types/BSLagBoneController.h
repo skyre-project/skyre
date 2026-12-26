@@ -106,9 +106,7 @@ struct BSLagBoneController : public NiTimeController {
     // flat union member was: const BSLagBoneController_vtbl* vtbl;         // classhdr: vtable access
 
     unsigned char _pad_48[0x10];
-    float localPositionX;                     // 58  // src: FO4_PDB +0x58 (old: unk58)
-    float localPositionY;                     // 5C  // src: FO4_PDB +0x5C (old: unk5C)
-    float localPositionZ;                     // 60  // src: FO4_PDB +0x60 (old: unk60)
+    clib::NiPoint3 localPosition;             // 58  NiPoint3  // src: FO4_PDB +0x58 (old: unk58, unk5C, unk60)
     float linVelocity;                        // 64  // src: FO4_PDB +0x64 (old: unk64)
     float rotVelocity;                        // 68  // src: FO4_PDB +0x68 (old: unk68)
     float maxDistance;                        // 6C  // src: FO4_PDB +0x6C (old: unk6C)
@@ -139,9 +137,7 @@ static_assert(offsetof(BSLagBoneController, scaledTime) == 0x30, "BSLagBoneContr
 static_assert(offsetof(BSLagBoneController, unk34) == 0x34, "BSLagBoneController layout");
 static_assert(offsetof(BSLagBoneController, target) == 0x38, "BSLagBoneController layout");
 static_assert(offsetof(BSLagBoneController, next) == 0x40, "BSLagBoneController layout");
-static_assert(offsetof(BSLagBoneController, localPositionX) == 0x58, "BSLagBoneController layout");
-static_assert(offsetof(BSLagBoneController, localPositionY) == 0x5C, "BSLagBoneController layout");
-static_assert(offsetof(BSLagBoneController, localPositionZ) == 0x60, "BSLagBoneController layout");
+static_assert(offsetof(BSLagBoneController, localPosition) == 0x58, "BSLagBoneController layout");
 static_assert(offsetof(BSLagBoneController, linVelocity) == 0x64, "BSLagBoneController layout");
 static_assert(offsetof(BSLagBoneController, rotVelocity) == 0x68, "BSLagBoneController layout");
 static_assert(offsetof(BSLagBoneController, maxDistance) == 0x6C, "BSLagBoneController layout");

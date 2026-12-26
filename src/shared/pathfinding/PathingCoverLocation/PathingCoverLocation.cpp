@@ -219,11 +219,11 @@ PathingCoverLocation* PathingCoverLocation::Construct_1404f4460(__int64 a2) {
     BSPathingLocation_ctor_b65c0(((Struct_1404f4460_self*)self)->unk08);
     *(void**)self = PathingCoverLocation_vftable;
     // 8-byte stores clear the float pairs at 0x38..0x4F
-    *(unsigned long long*)&self->leftVertexX = 0;
-    *(unsigned long long*)&self->leftVertexZ = 0;
-    *(unsigned long long*)&self->rightVertexY = 0;
-    *(unsigned long long*)&self->edgeDirectionX = 0;
-    this->edgeDirectionZ = 0;
+    *(unsigned long long*)&self->leftVertex.x = 0;
+    *(unsigned long long*)&self->leftVertex.z = 0;
+    *(unsigned long long*)&self->rightVertex.y = 0;
+    *(unsigned long long*)&self->edgeDirection.x = 0;
+    this->edgeDirection.z = 0;
     // Pathing_VisitObjectRecordPair: fills tempRef from the global record source
     sub_1404dae30(Pathing_pInstance, obj, &tempRef);
     // PathingCoverLocation::Init on the base at +8, reading the sub-record at obj+0x54
@@ -245,7 +245,7 @@ PathingCoverLocation* PathingCoverLocation::Construct_1404f4520(__int64 initArg 
     *(__int64*)((__int64)this + 0x40) = 0;
     *(__int64*)((__int64)this + 0x48) = 0;
     *(__int64*)((__int64)this + 0x50) = 0;
-    this->edgeDirectionZ = 0;
+    this->edgeDirection.z = 0;
     resolvedRef = 0;
     Pathing_GetPathingCell_daf00(Pathing_pInstance, navArg, &resolvedRef);
     BSPathingLocation_SetLocationAndCell((PathingCoverLocation*)((__int64)this + 8), (int*)initArg, &resolvedRef);
@@ -261,11 +261,11 @@ PathingCoverLocation* PathingCoverLocation::Construct_1404f45e0(float* a2 /* src
     SKD_FN(1404f45e0);
     BSPathingLocation_ctor_b65c0(((Struct_1404f4460_self*)this)->unk08);
     (*(const PathingCoverLocation_vtbl**)this) = (const PathingCoverLocation_vtbl*)PathingCoverLocation_vftable;
-    *(long long*)&this->leftVertexX = 0;
-    *(long long*)&this->leftVertexZ = 0;
-    *(long long*)&this->rightVertexY = 0;
-    *(long long*)&this->edgeDirectionX = 0;
-    this->edgeDirectionZ = 0;
+    *(long long*)&this->leftVertex.x = 0;
+    *(long long*)&this->leftVertex.z = 0;
+    *(long long*)&this->rightVertex.y = 0;
+    *(long long*)&this->edgeDirection.x = 0;
+    this->edgeDirection.z = 0;
     Hold h;
     h.p = 0;
     Pathing_GetPathingCell_dafd0(Pathing_pInstance, a2, a3, &h.p);
@@ -282,11 +282,11 @@ PathingCoverLocation* PathingCoverLocation::Construct_1404f46a0(int64_t baseArg1
     BSPathingLocation_ctor_b6900(&this->_pad_8, baseArg1, baseArg2, baseArg3);
     (*(void**)this) = vtbl_1418dce98;
     // Zero the 8-byte fields at 0x38..0x4F and the 4-byte field at 0x58.
-    *(long long*)&this->leftVertexX = 0;
-    *(long long*)&this->leftVertexZ = 0;
-    *(long long*)&this->rightVertexY = 0;
-    *(long long*)&this->edgeDirectionX = 0;
-    this->edgeDirectionZ = 0;
+    *(long long*)&this->leftVertex.x = 0;
+    *(long long*)&this->leftVertex.z = 0;
+    *(long long*)&this->rightVertex.y = 0;
+    *(long long*)&this->edgeDirection.x = 0;
+    this->edgeDirection.z = 0;
     return this;
 }
 
@@ -295,16 +295,16 @@ PathingCoverLocation* PathingCoverLocation::Construct_1404f46a0(int64_t baseArg1
 void PathingCoverLocation::Write(PathingStreamSaveGame* aStream /* name src: FO4_PDB */) {
     SKD_FN(1404f47f0);
     BSPathingLocation_Write(((Struct_1404f4460_self*)this)->unk08, aStream);
-    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_1)(aStream, this->leftVertexX);
-    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_1)(aStream, this->leftVertexY);
-    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_1)(aStream, this->leftVertexZ);
-    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_1)(aStream, this->rightVertexX);
-    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_1)(aStream, this->rightVertexY);
-    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_1)(aStream, this->rightVertexZ);
-    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_1)(aStream, this->edgeDirectionX);
-    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_1)(aStream, this->edgeDirectionY);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_1)(aStream, this->leftVertex.x);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_1)(aStream, this->leftVertex.y);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_1)(aStream, this->leftVertex.z);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_1)(aStream, this->rightVertex.x);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_1)(aStream, this->rightVertex.y);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_1)(aStream, this->rightVertex.z);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_1)(aStream, this->edgeDirection.x);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_1)(aStream, this->edgeDirection.y);
     // header types 0x58 as uint32_t, but this call site reads it as float; keep the float read
-    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_1)(aStream, this->edgeDirectionZ);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_1)(aStream, this->edgeDirection.z);
     ((void (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_8)(aStream, this->coverHeight);
     ((void (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_A)(aStream, this->standCover);
     ((void (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(aStream))->DoWrite_A)(aStream, this->higherThanCrouch);

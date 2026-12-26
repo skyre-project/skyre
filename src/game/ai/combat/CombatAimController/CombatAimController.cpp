@@ -120,9 +120,9 @@ CombatAimController* CombatAimController::Construct_140809ee0(CombatController* 
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         *(void**)this = CombatAimController_vftable;
         this->unk10 = nullptr;
-        this->targetLocationX = NiPoint3_ZERO;
-        this->targetLocationY = g_HighProcessData_ctor_float;
-        this->targetLocationZ = g_HighProcessData_ctor_float_2;
+        this->targetLocation.x = NiPoint3_ZERO;
+        this->targetLocation.y = g_HighProcessData_ctor_float;
+        this->targetLocation.z = g_HighProcessData_ctor_float_2;
         this->combatController = owner;
         this->targetHandle = 0;
         this->priority = initValue;
@@ -150,9 +150,9 @@ void* CombatAimController::Construct_140809f80(Opaque_140809f80_owner* owner /* 
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         *(void**)self = CombatAimController_vftable;
         self->unk10 = 0;
-        self->targetLocationX = NiPoint3_ZERO;
-        self->targetLocationY = g_HighProcessData_ctor_float;
-        self->targetLocationZ = g_HighProcessData_ctor_float_2;
+        self->targetLocation.x = NiPoint3_ZERO;
+        self->targetLocation.y = g_HighProcessData_ctor_float;
+        self->targetLocation.z = g_HighProcessData_ctor_float_2;
         *(void**)&self->combatController = owner;
         self->targetHandle = 0;
         self->priority = initValue;
@@ -163,9 +163,9 @@ void* CombatAimController::Construct_140809f80(Opaque_140809f80_owner* owner /* 
         if (parent)
             parent->AddAimController(self);  // src: GUESS (low) // Actor::RegisterAimController link
         // copy the three initial vector components (raw bits) from initVec
-        *(unsigned int*)&self->targetLocationX = initVec[0];
-        *(unsigned int*)&self->targetLocationY = initVec[1];
-        *(unsigned int*)&self->targetLocationZ = initVec[2];
+        *(unsigned int*)&self->targetLocation.x = initVec[0];
+        *(unsigned int*)&self->targetLocation.y = initVec[1];
+        *(unsigned int*)&self->targetLocation.z = initVec[2];
         self->updateTimerStartTime = AITimer_fTimer;
         *(unsigned int*)&self->combatAimTrackTargetUpdateTime = 0;
         *(unsigned int*)&self->ownerID |= 1u;
@@ -230,9 +230,9 @@ unsigned int CombatAimController::CheckAim(float threshold /* src: GUESS (medium
     }
 
     float angle1 = Actor_GetAimHeading((char*)target);  // src: GUESS (low)
-    float dz = this->targetLocationZ - target->data.location.z;  // src: GUESS (low)
-    float dy = this->targetLocationY - target->data.location.y;  // src: GUESS (low)
-    float dx = this->targetLocationX - target->data.location.x;  // src: GUESS (low)
+    float dz = this->targetLocation.z - target->data.location.z;  // src: GUESS (low)
+    float dy = this->targetLocation.y - target->data.location.y;  // src: GUESS (low)
+    float dx = this->targetLocation.x - target->data.location.x;  // src: GUESS (low)
     float diffVec[4];  // src: GUESS (low)
     diffVec[0] = dx;
     diffVec[1] = dy;
@@ -272,9 +272,9 @@ void* CombatAimController::Copy() {
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         *(void**)alloc = CombatAimController_vftable;
         alloc->unk10 = this->unk10;
-        alloc->targetLocationX = this->targetLocationX;
-        alloc->targetLocationY = this->targetLocationY;
-        alloc->targetLocationZ = this->targetLocationZ;
+        alloc->targetLocation.x = this->targetLocation.x;
+        alloc->targetLocation.y = this->targetLocation.y;
+        alloc->targetLocation.z = this->targetLocation.z;
         alloc->combatController = this->combatController;
         alloc->targetHandle = (int)this->targetHandle;
         alloc->priority = this->priority;
@@ -295,7 +295,7 @@ void* CombatAimController::Copy() {
 void CombatAimController::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(14080a970);
     CombatObject_SaveGame();
-    buf->SaveDataEndian(&this->targetLocationX, 12u);
+    buf->SaveDataEndian(&this->targetLocation.x, 12u);
     uint32_t handle = this->targetHandle;  // src: GUESS (medium)
     TESObjectREFR* smartPtr = 0;  // src: GUESS (medium)
     sub_14018ff80(&handle, (char**)&smartPtr);
@@ -320,7 +320,7 @@ void CombatAimController::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medi
     CombatObject_LoadGame();
     this->combatController = nullptr;
     // read 12 bytes of record header into the float triple at unk18
-    stream->LoadDataEndian(&this->targetLocationX, 12);
+    stream->LoadDataEndian(&this->targetLocation.x, 12);
     formId = 0;
     stream->ReadTag3((int*)&formId);
     Actor* ref = (Actor*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(formId), 0, TESForm_TypeDescriptor, Actor_TypeDescriptor, 0);  // src: GUESS (low)
@@ -358,7 +358,7 @@ CombatAimController* CombatAimController::DeletingDtor(char flags /* src: GUESS 
 void CombatAimController::SetAim(void* pos__p) {
     SKD_FN(14080a250);
     const Vec3* pos = (const Vec3*)pos__p;
-    *(Vec3*)&this->targetLocationX = *pos;  // src: GUESS (confidence: low) (read off the code: member CombatAimController)
+    *(Vec3*)&this->targetLocation.x = *pos;  // src: GUESS (confidence: low) (read off the code: member CombatAimController)
     this->updateTimerStartTime = AITimer_fTimer;
     *(uint32_t*)&this->combatAimTrackTargetUpdateTime = 0;
     *(uint32_t*)&this->ownerID |= 1u;

@@ -310,9 +310,9 @@ void* CombatMeleeAimController::Clone_14080b440() {
         // vtable is rewritten several times: the final value is set per sub-object
         *(void**)clone = CombatAimController_vftable;
         clone->unk10 = this->unk10;
-        clone->targetLocationX = this->targetLocationX;
-        clone->targetLocationY = this->targetLocationY;
-        clone->targetLocationZ = this->targetLocationZ;
+        clone->targetLocation.x = this->targetLocation.x;
+        clone->targetLocation.y = this->targetLocation.y;
+        clone->targetLocation.z = this->targetLocation.z;
         clone->combatController = this->combatController;
         clone->targetHandle = this->targetHandle;
         clone->priority = (unsigned)this->priority;

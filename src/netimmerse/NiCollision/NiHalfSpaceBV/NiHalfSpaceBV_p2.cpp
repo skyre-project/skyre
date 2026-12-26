@@ -36,9 +36,9 @@ void NiHalfSpaceBV::SetPlane(const float* kPlane /* name src: FO4_PDB */) {
         y = 0.0f;
         z = 0.0f;
     }
-    this->planeNormalZ = z;
-    this->planeNormalX = x;
-    this->planeNormalY = y;
+    this->planeNormal.z = z;
+    this->planeNormal.x = x;
+    this->planeNormal.y = y;
     this->planeConstant = w / len;
 }
 

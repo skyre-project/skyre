@@ -47,7 +47,7 @@ extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCl
 int BSAnimInteractionMarker::LoadBinary_140ff42b0(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140ff42b0);
     this->NiExtraData::LoadBinary(stream);
-    ReadNiPoint3(&this->markerOffsetX, stream);
+    ReadNiPoint3(&this->markerOffset.x, stream);
     NiBinaryStream* binStream = stream->iStr;  // src: GUESS (low) iStr at 0x298, used as a vtable object
     int bufSize = 2;  // src: GUESS (low) element size passed by pointer to the read call
     *(int*)&binStream->_absoluteCurrentPos += (((int (*)(char*, char*, int, int*, int))binStream->_readFn))((char*)binStream, (char*)&this->markerAngle, 2, &bufSize, 1);
@@ -68,7 +68,7 @@ int BSAnimInteractionMarker::LoadBinary_140ff42b0(NiStream* stream /* src: GUESS
 void BSAnimInteractionMarker::SaveBinary(NiStream* ctx /* src: GUESS (medium) */) {
     SKD_FN(140ff4390);
     this->NiExtraData::SaveBinary(ctx);
-    NiPoint3_SaveBinary(&this->markerOffsetX, ctx);
+    NiPoint3_SaveBinary(&this->markerOffset.x, ctx);
     NiBinaryStream* oStr = ctx->oStr;
     // Stream-side call-through at +0x18 has no vtbl struct here; keep the raw pointer call.
     int limit = 2;  // src: GUESS (low)
@@ -85,9 +85,9 @@ BSAnimInteractionMarker* BSAnimInteractionMarker::Construct_140ff44e0() {
         // base ctor runs first, then the derived vtable is installed
         this->Construct_140ef9a70();
         (*(void**)this) = BSAnimInteractionMarker_vftable;
-        this->markerOffsetX = NiPoint3_ZERO;
-        this->markerOffsetY = g_HighProcessData_ctor_float;
-        this->markerOffsetZ = g_HighProcessData_ctor_float_2;
+        this->markerOffset.x = NiPoint3_ZERO;
+        this->markerOffset.y = g_HighProcessData_ctor_float;
+        this->markerOffset.z = g_HighProcessData_ctor_float_2;
         this->markerAngle = 0;
         NiExtraData_SetName(this, g_strINT);
         return this;
@@ -121,9 +121,9 @@ BSAnimInteractionMarker* BSAnimInteractionMarker::Create() {
         if (alloc) {
             alloc->Construct_140ef9a70();
             *(void**)result = BSAnimInteractionMarker_vftable;
-            result->markerOffsetX = NiPoint3_ZERO;
-            result->markerOffsetY = g_HighProcessData_ctor_float;
-            result->markerOffsetZ = g_HighProcessData_ctor_float_2;
+            result->markerOffset.x = NiPoint3_ZERO;
+            result->markerOffset.y = g_HighProcessData_ctor_float;
+            result->markerOffset.z = g_HighProcessData_ctor_float_2;
             result->markerAngle = 0;
             NiExtraData_SetName(result, g_strINT);
         } else {
@@ -151,9 +151,9 @@ BSAnimInteractionMarker* BSAnimInteractionMarker::Create_140ff45a0() {
         if (marker) {
             marker->Construct_140ef9a70();
             *(void**)marker = BSAnimInteractionMarker_vftable;
-            marker->markerOffsetX = NiPoint3_ZERO;
-            marker->markerOffsetY = g_HighProcessData_ctor_float;
-            marker->markerOffsetZ = g_HighProcessData_ctor_float_2;
+            marker->markerOffset.x = NiPoint3_ZERO;
+            marker->markerOffset.y = g_HighProcessData_ctor_float;
+            marker->markerOffset.z = g_HighProcessData_ctor_float_2;
             marker->markerAngle = 0;
             NiExtraData_SetName(marker, g_strINT);
             result = marker;

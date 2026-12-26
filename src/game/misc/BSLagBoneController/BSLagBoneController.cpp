@@ -212,9 +212,9 @@ NiObject* BSLagBoneController::CreateClone(void* cloning__p /* src: GUESS (mediu
     clone->linVelocity = this->linVelocity;
     clone->rotVelocity = this->rotVelocity;
     clone->maxDistance = this->maxDistance;
-    clone->localPositionX = this->localPositionX;
-    clone->localPositionY = this->localPositionY;
-    clone->localPositionZ = this->localPositionZ;
+    clone->localPosition.x = this->localPosition.x;
+    clone->localPosition.y = this->localPosition.y;
+    clone->localPosition.z = this->localPosition.z;
     _mm_storeu_ps(&((Struct_141003e20_clone*)clone)->unk48, _mm_loadu_ps(&((Struct_141003e20_clone*)this)->unk48));
     *(uint32_t*)&this->lastTime = 0xFF7FFFFF;  // source gets -FLT_MAX in lastTime (+0x28)
     *tlsTag = savedTag;
@@ -272,9 +272,9 @@ BSLagBoneController* BSLagBoneController::Construct_1410042e0() {
     (*(void**)this) = BSLagBoneController_vftable;
     // +0x48 is an unnamed 16-byte tuning block in the header (_pad_48)
     _mm_storeu_ps((float*)this->_pad_48, _mm_loadu_ps((const float*)NiQuaternion_IDENTITY));
-    this->localPositionX = NiPoint3_ZERO;
-    this->localPositionY = g_HighProcessData_ctor_float;
-    this->localPositionZ = g_HighProcessData_ctor_float_2;
+    this->localPosition.x = NiPoint3_ZERO;
+    this->localPosition.y = g_HighProcessData_ctor_float;
+    this->localPosition.z = g_HighProcessData_ctor_float_2;
     *(unsigned int*)&this->linVelocity = 0x41200000u;
     *(unsigned int*)&this->rotVelocity = 0x3fc8f5c3u;
     *(unsigned int*)&this->maxDistance = 0xbf800000u;
@@ -328,9 +328,9 @@ void BSLagBoneController::Update(void* arUpdateData /* name src: FO4_PDB */) {
     Xf loc;  // target local rotation and scale, the controller's rest translation
     for (int i = 0; i < 9; ++i)
         loc.rot[i] = ((float*)(&node->unk48))[i];
-    loc.pos[0] = this->localPositionX;
-    loc.pos[1] = this->localPositionY;
-    loc.pos[2] = this->localPositionZ;
+    loc.pos[0] = this->localPosition.x;
+    loc.pos[1] = this->localPosition.y;
+    loc.pos[2] = this->localPosition.z;
     loc.scale = node->unk78;
 
     Xf wld;  // target world transform (+0x7C .. +0xAF)
@@ -500,9 +500,9 @@ void BSLagBoneController::CopyMembers_141003f30(BSLagBoneController* dst /* src:
     dst->linVelocity = this->linVelocity;
     dst->rotVelocity = this->rotVelocity;
     dst->maxDistance = this->maxDistance;
-    dst->localPositionX = this->localPositionX;
-    dst->localPositionY = this->localPositionY;
-    dst->localPositionZ = this->localPositionZ;
+    dst->localPosition.x = this->localPosition.x;
+    dst->localPosition.y = this->localPosition.y;
+    dst->localPosition.z = this->localPosition.z;
     // copies the 16-byte block at 0x48 (_pad_48) unchanged
     _mm_storeu_ps(&((Struct_141003f30_dst*)dst)->unk48, _mm_loadu_ps(&((Struct_141003f30_dst*)this)->unk48));
     // 0xFF7FFFFF is -FLT_MAX, written to the source's lastTime (0x28) as a bit pattern

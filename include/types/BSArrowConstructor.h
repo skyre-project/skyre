@@ -30,9 +30,7 @@ struct BSArrowConstructor : public BSShapeConstructor {
     // flat union member was: const BSArrowConstructor_vtbl* vtbl;          // classhdr: vtable access
 
     float size;                               // 08  // src: FO4_PDB +0x8 (old: unk08)
-    float vectorX;                            // 0C  // src: FO4_PDB +0xC (old: unk0C)
-    float vectorY;                            // 10  // src: FO4_PDB +0x10 (old: unk10)
-    float vectorZ;                            // 14  // src: FO4_PDB +0x14 (old: unk14)
+    clib::NiPoint3 vector;                    // 0C  NiPoint3  // src: FO4_PDB +0xC (old: unk0C, unk10, unk14)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSArrowConstructor* DeletingDtor(char deleteFlags /* src: GUESS (high) */);       // sub_141573e10
@@ -40,6 +38,4 @@ struct BSArrowConstructor : public BSShapeConstructor {
 
 static_assert(sizeof(BSArrowConstructor) == 0x18, "BSArrowConstructor layout");
 static_assert(offsetof(BSArrowConstructor, size) == 0x08, "BSArrowConstructor layout");
-static_assert(offsetof(BSArrowConstructor, vectorX) == 0x0C, "BSArrowConstructor layout");
-static_assert(offsetof(BSArrowConstructor, vectorY) == 0x10, "BSArrowConstructor layout");
-static_assert(offsetof(BSArrowConstructor, vectorZ) == 0x14, "BSArrowConstructor layout");
+static_assert(offsetof(BSArrowConstructor, vector) == 0x0C, "BSArrowConstructor layout");

@@ -119,18 +119,18 @@ NiPoint3Interpolator* NiPoint3Interpolator::CreateClone(void* cloneCtx__p /* src
     if (newInterp) {
         newInterp->Construct_140f6e9c0();  // this: GUESS (low)
         (*(void**)(newInterp)) = NiPoint3Interpolator_vftable;
-        newInterp->point3ValueX = NiInterpolator_INVALID_POINT3;
-        newInterp->point3ValueY = g_NiBlendPoint3Interpolator_Update3_float;
-        newInterp->point3ValueZ = g_NiBlendPoint3Interpolator_Update3_float_2;
+        newInterp->point3Value.x = NiInterpolator_INVALID_POINT3;
+        newInterp->point3Value.y = g_NiBlendPoint3Interpolator_Update3_float;
+        newInterp->point3Value.z = g_NiBlendPoint3Interpolator_Update3_float_2;
         newInterp->point3Data = 0;
         newInterp->lastIdx = 0;
     } else {
         newInterp = 0;
     }
     ((void (*)(char*, char*, char*))NiKeyBasedInterpolator_CopyMembers)((char*)this, (char*)newInterp, (char*)cloneCtx);
-    newInterp->point3ValueX = this->point3ValueX;
-    newInterp->point3ValueY = this->point3ValueY;
-    newInterp->point3ValueZ = this->point3ValueZ;
+    newInterp->point3Value.x = this->point3Value.x;
+    newInterp->point3Value.y = this->point3Value.y;
+    newInterp->point3Value.z = this->point3Value.z;
     NiPosData* oldPosData = newInterp->point3Data;  // this: GUESS (medium)
     NiPosData* newPosData = this->point3Data;  // this: GUESS (medium)
     if (((char*)oldPosData) != (char*)newPosData) {
@@ -149,7 +149,7 @@ NiPoint3Interpolator* NiPoint3Interpolator::CreateClone(void* cloneCtx__p /* src
 long long NiPoint3Interpolator::LoadBinary(BSStream* ctx /* src: GUESS (low) */) {
     SKD_FN(140f849c0);
     ((void (*)(char*))NiKeyBasedInterpolator_LoadBinary)((char*)this);
-    ReadNiPoint3((char*)&this->point3ValueX, ctx);
+    ReadNiPoint3((char*)&this->point3Value, ctx);
     NiObject* newData = (NiObject*)NiStream_ResolveLinkID(ctx);  // src: GUESS (medium)
     NiPosData* oldData = this->point3Data;  // src: GUESS (medium)
     if (((volatile long*)oldData) != (volatile long*)newData) {
@@ -185,7 +185,7 @@ char NiPoint3Interpolator::RegisterStreamables_140f84a40(NiStream* stream /* src
 void NiPoint3Interpolator::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f84a90);
     NiKeyBasedInterpolator_SaveBinary();
-    NiPoint3_SaveBinary((char*)&this->point3ValueX, stream);
+    NiPoint3_SaveBinary((char*)&this->point3Value, stream);
     // vtbl slot 0x60 (/* 00C */) is SaveLinkID; the call is a tail call, so its result is returned as-is
     return (void)(stream->SaveLinkID(this->point3Data));
 }
@@ -194,7 +194,7 @@ void NiPoint3Interpolator::SaveBinary(NiStream* stream /* src: GUESS (medium) */
 // Compares a1/a2 after sub_140f6e5f0 succeeds: matching floats at +0x18/+0x1C/+0x20, then +0x28 pointers match via virtual +0xE0.
 char NiPoint3Interpolator::IsEqual(NiPoint3Interpolator* other /* src: GUESS (medium) */) {
     SKD_FN(140f84ad0);
-    if (!((char (*)(void*, void*))NiKeyBasedInterpolator_IsEqual)(this, other) || other->point3ValueX != this->point3ValueX || other->point3ValueY != this->point3ValueY || other->point3ValueZ != this->point3ValueZ) {
+    if (!((char (*)(void*, void*))NiKeyBasedInterpolator_IsEqual)(this, other) || other->point3Value.x != this->point3Value.x || other->point3Value.y != this->point3Value.y || other->point3Value.z != this->point3Value.z) {
         return 0;
     }
     NiPosData* selfData = this->point3Data;  // src: GUESS (medium) (NiPosData held at +0x28)
@@ -214,9 +214,9 @@ NiPoint3Interpolator* NiPoint3Interpolator::Construct_140f84c30(NiPosData* posDa
     SKD_FN(140f84c30);
     this->Construct_140f6e9c0();
     (*(void**)this) = NiPoint3Interpolator_vftable;
-    this->point3ValueX = NiInterpolator_INVALID_POINT3;
-    this->point3ValueY = g_NiBlendPoint3Interpolator_Update3_float;
-    this->point3ValueZ = g_NiBlendPoint3Interpolator_Update3_float_2;
+    this->point3Value.x = NiInterpolator_INVALID_POINT3;
+    this->point3Value.y = g_NiBlendPoint3Interpolator_Update3_float;
+    this->point3Value.z = g_NiBlendPoint3Interpolator_Update3_float_2;
     this->point3Data = posData;
     if (posData)
         _InterlockedIncrement((volatile long*)&posData->_refCount);  // +8 is the object's refcount field
@@ -232,9 +232,9 @@ NiPoint3Interpolator* NiPoint3Interpolator::Construct_140f84ca0(unsigned int* po
     // vptr store at offset 0 (__vftable)
     (*(void**)this) = NiPoint3Interpolator_vftable;
     // copy the three float-sized words of the NiPoint3 argument into +0x18..+0x20
-    *(unsigned int*)&this->point3ValueX = point[0];
-    *(unsigned int*)&this->point3ValueY = point[1];
-    *(unsigned int*)&this->point3ValueZ = point[2];
+    *(unsigned int*)&this->point3Value.x = point[0];
+    *(unsigned int*)&this->point3Value.y = point[1];
+    *(unsigned int*)&this->point3Value.z = point[2];
     // clear the NiPosData pointer and the trailing int
     this->point3Data = nullptr;
     this->lastIdx = 0;
@@ -246,11 +246,11 @@ NiPoint3Interpolator* NiPoint3Interpolator::Construct_140f84ca0(unsigned int* po
 unsigned int NiPoint3Interpolator::Update3(float time /* src: GUESS (medium) */, BSShaderProperty* reserved /* src: GUESS (low) */, unsigned int* out /* src: GUESS (medium) */) {
     SKD_FN(140f84cf0);
     if (time == this->lastTime) {
-        out[0] = *(unsigned int*)&this->point3ValueX;
-        out[1] = *(unsigned int*)&this->point3ValueY;
-        out[2] = *(unsigned int*)&this->point3ValueZ;
-        if (NiInterpolator_INVALID_POINT3 == this->point3ValueX && g_NiBlendPoint3Interpolator_Update3_float == this->point3ValueY)
-            return (unsigned int)(bool)(g_NiBlendPoint3Interpolator_Update3_float_2 != this->point3ValueZ);
+        out[0] = *(unsigned int*)&this->point3Value.x;
+        out[1] = *(unsigned int*)&this->point3Value.y;
+        out[2] = *(unsigned int*)&this->point3Value.z;
+        if (NiInterpolator_INVALID_POINT3 == this->point3Value.x && g_NiBlendPoint3Interpolator_Update3_float == this->point3Value.y)
+            return (unsigned int)(bool)(g_NiBlendPoint3Interpolator_Update3_float_2 != this->point3Value.z);
     } else {
         NiPosData* posData = this->point3Data;  // run-time NiPosData, may be null (src: GUESS (low))
         if (posData) {
@@ -261,18 +261,18 @@ unsigned int NiPoint3Interpolator::Update3(float time /* src: GUESS (medium) */,
                                                            posData->type, keyCount,
                                                            &this->lastIdx,
                                                            posData->keySize);
-                *(unsigned int*)&this->point3ValueX = keyVals[0];
-                *(unsigned int*)&this->point3ValueY = keyVals[1];
-                *(unsigned int*)&this->point3ValueZ = keyVals[2];
+                *(unsigned int*)&this->point3Value.x = keyVals[0];
+                *(unsigned int*)&this->point3Value.y = keyVals[1];
+                *(unsigned int*)&this->point3Value.z = keyVals[2];
             }
         }
-        float cachedX = this->point3ValueX;  // src: GUESS (medium)
-        if (cachedX == NiInterpolator_INVALID_POINT3 && g_NiBlendPoint3Interpolator_Update3_float == this->point3ValueY && g_NiBlendPoint3Interpolator_Update3_float_2 == this->point3ValueZ) {
+        float cachedX = this->point3Value.x;  // src: GUESS (medium)
+        if (cachedX == NiInterpolator_INVALID_POINT3 && g_NiBlendPoint3Interpolator_Update3_float == this->point3Value.y && g_NiBlendPoint3Interpolator_Update3_float_2 == this->point3Value.z) {
             return 0;
         }
         out[0] = *(unsigned int*)&cachedX;
-        out[1] = *(unsigned int*)&this->point3ValueY;
-        out[2] = *(unsigned int*)&this->point3ValueZ;
+        out[1] = *(unsigned int*)&this->point3Value.y;
+        out[2] = *(unsigned int*)&this->point3Value.z;
         this->lastTime = time;
     }
     return 1;
@@ -329,10 +329,10 @@ unsigned long long NiPoint3Interpolator::SetPoseValue(unsigned int* kPoseValue /
             posData->DeleteThis();
     }
     // store the three raw 32-bit words into the float fields
-    *(unsigned int*)&this->point3ValueX = kPoseValue[0];
-    *(unsigned int*)&this->point3ValueY = kPoseValue[1];
+    *(unsigned int*)&this->point3Value.x = kPoseValue[0];
+    *(unsigned int*)&this->point3Value.y = kPoseValue[1];
     unsigned int z = kPoseValue[2];  // src: GUESS (medium)
-    *(unsigned int*)&this->point3ValueZ = z;
+    *(unsigned int*)&this->point3Value.z = z;
     return z;
 }
 
@@ -418,9 +418,9 @@ void NiPoint3Interpolator::Collapse() {
         return;
     }
 
-    float x = keys->valueX;
-    float y = keys->valueY;
-    float z = keys->valueZ;
+    float x = keys->value.x;
+    float y = keys->value.y;
+    float z = keys->value.z;
 
     if (numKeys != 1) {
         if (keyType != 1 && keyType != 5) {

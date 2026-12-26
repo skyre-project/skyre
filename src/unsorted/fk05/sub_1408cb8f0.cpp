@@ -84,9 +84,9 @@ extern "C" unsigned int sub_1408cb8f0(CombatNavmeshSearchT* self, CombatNavmeshS
                         float r = fCombatSearchIgnoreLocationRadius;
                         float rSq = r * r;
                         Vec3* pts = (Vec3*)((Struct_1408cb8f0_self*)self)->unk1F8;
-                        float px = a2->posX;
-                        float py = a2->posY;
-                        float pz = a2->posZ;
+                        float px = a2->pos.x;
+                        float py = a2->pos.y;
+                        float pz = a2->pos.z;
                         while (true) {
                             float dx = px - pts[idx].x;
                             float dy = py - pts[idx].y;

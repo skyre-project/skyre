@@ -58,9 +58,9 @@ static_assert(offsetof(CombatAreaHoldPosition, updateTimer) == 0x20, "CombatArea
 static_assert(offsetof(CombatAreaHoldPosition, priority) == 0x28, "CombatAreaHoldPosition layout");
 static_assert(offsetof(CombatAreaHoldPosition, isEnabled) == 0x2C, "CombatAreaHoldPosition layout");
 static_assert(offsetof(CombatAreaHoldPosition, isActive) == 0x2D, "CombatAreaHoldPosition layout");
-static_assert(offsetof(CombatAreaHoldPosition, locationX) == 0x30, "CombatAreaHoldPosition layout");
-static_assert(offsetof(CombatAreaHoldPosition, locationY) == 0x34, "CombatAreaHoldPosition layout");
-static_assert(offsetof(CombatAreaHoldPosition, locationZ) == 0x38, "CombatAreaHoldPosition layout");
+static_assert(offsetof(CombatAreaHoldPosition, location.x) == 0x30, "CombatAreaHoldPosition layout");
+static_assert(offsetof(CombatAreaHoldPosition, location.y) == 0x34, "CombatAreaHoldPosition layout");
+static_assert(offsetof(CombatAreaHoldPosition, location.z) == 0x38, "CombatAreaHoldPosition layout");
 static_assert(offsetof(CombatAreaHoldPosition, locationSpace) == 0x40, "CombatAreaHoldPosition layout");
 static_assert(offsetof(CombatAreaHoldPosition, combatAreaStandardRadius) == 0x48, "CombatAreaHoldPosition layout");
 static_assert(offsetof(CombatAreaHoldPosition, refHandle) == 0x50, "CombatAreaHoldPosition layout");

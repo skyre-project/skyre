@@ -73,14 +73,14 @@ BSMultiBoundSphere* BSMultiBoundSphere::CreateClone(NiCloningProcess* initArg /*
         if (mem) {
             mem->BSMultiBoundShape::Construct();
             *(void**)mem = BSMultiBoundSphere_vftable;
-            *(void**)&mem->centerX = 0;
-            *(unsigned int*)&mem->centerZ = 0;
+            *(void**)&mem->center.x = 0;
+            *(unsigned int*)&mem->center.z = 0;
         } else {
             result = 0;
         }
         BSMultiBoundShape_CopyMembers((char*)this, (char*)result, (char*)initArg);
         // vtbl slot 0x168 = SetCenter; pass the this's center (+0x18)
-        result->SetCenter(&this->centerX);
+        result->SetCenter(&this->center.x);
         result->radius = this->radius;
     } catch (...) {
         throw;
@@ -93,7 +93,7 @@ BSMultiBoundSphere* BSMultiBoundSphere::CreateClone(NiCloningProcess* initArg /*
 void BSMultiBoundSphere::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140fe5290);
     BSMultiBoundShape_LoadBinary();
-    ReadNiPoint3((char*)&this->centerX, stream);
+    ReadNiPoint3((char*)&this->center, stream);
     NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
     int count = 4;  // src: GUESS (medium)
     // _readFn sits at +0x10 of NiBinaryStream; called with the byte count in/out
@@ -114,7 +114,7 @@ bool BSMultiBoundSphere::RegisterStreamables_140fe5310(NiStream* arStream /* nam
 void BSMultiBoundSphere::SaveBinary(NiStream* arStream /* name src: FO4_PDB */) {
     SKD_FN(140fe5330);
     BSMultiBoundShape_SaveBinary();
-    NiPoint3_SaveBinary((char*)&this->centerX, arStream);
+    NiPoint3_SaveBinary((char*)&this->center, arStream);
     NiBinaryStream* outStream = arStream->oStr;  // src: GUESS (medium) (oStr field of the NiStream)
     int count = 4;  // src: GUESS (low) (in/out element count passed by pointer)
     // write hook is stored at the stream's _writeFn slot (+0x18)
@@ -130,7 +130,7 @@ bool BSMultiBoundSphere::IsEqual(NiObject* apObject /* name src: FO4_PDB */) {
     float* otherBound = (float*)apObject;
     bool withinBound = ((bool (*)(float*, float*))BSMultiBoundShape_IsEqual)((float*)this, otherBound);  // src: GUESS (low)
     if (withinBound) {
-        withinBound = otherBound[6] == this->centerX && otherBound[7] == this->centerY && otherBound[8] == this->centerZ;
+        withinBound = otherBound[6] == this->center.x && otherBound[7] == this->center.y && otherBound[8] == this->center.z;
         if (otherBound[9] != this->radius)
             return false;
     }
@@ -143,8 +143,8 @@ BSMultiBoundSphere* BSMultiBoundSphere::Construct() {
     SKD_FN(140fe5490);
     BSMultiBoundShape_ctor(reinterpret_cast<char*>(this));
     (*(void**)this) = BSMultiBoundSphere_vftable;
-    *(void**)&this->centerX = 0;  // 8-byte store covering unk18/unk1C
-    *(uint32_t*)&this->centerZ = 0;  // zeroes unk20 as a raw dword
+    *(void**)&this->center.x = 0;  // 8-byte store covering unk18/unk1C
+    *(uint32_t*)&this->center.z = 0;  // zeroes unk20 as a raw dword
     return this;
 }
 
@@ -161,9 +161,9 @@ int BSMultiBoundSphere::ContainsBound(BSMultiBound* otherBound__p /* src: GUESS 
             Corners8 corners = {};  // src: GUESS (low)
             box->GetVertices((float*)&corners);
             float r2 = this->radius * this->radius;  // src: GUESS (medium)
-            float cx = this->centerX;  // src: GUESS (medium)
-            float cy = this->centerY;  // src: GUESS (medium)
-            float cz = this->centerZ;  // src: GUESS (medium)
+            float cx = this->center.x;  // src: GUESS (medium)
+            float cy = this->center.y;  // src: GUESS (medium)
+            float cz = this->center.z;  // src: GUESS (medium)
             float* corner = (float*)&corners + 2;  // src: GUESS (low)
             for (int64_t i = 0; i < 8; ++i, corner += 3) {  // src: GUESS (low)
                 float dx = cx - corner[-2];  // src: GUESS (medium)
@@ -177,9 +177,9 @@ int BSMultiBoundSphere::ContainsBound(BSMultiBound* otherBound__p /* src: GUESS 
     } else if (boundType != 1) {
         if (boundType == 3) {
             float* shape = (float*)otherBound->data;  // src: GUESS (low)
-            float dx = this->centerX - shape[6];  // src: GUESS (medium)
-            float dy = this->centerY - shape[7];  // src: GUESS (medium)
-            float dz = this->centerZ - shape[8];  // src: GUESS (medium)
+            float dx = this->center.x - shape[6];  // src: GUESS (medium)
+            float dy = this->center.y - shape[7];  // src: GUESS (medium)
+            float dz = this->center.z - shape[8];  // src: GUESS (medium)
             float distSq = dy * dy + dx * dx + dz * dz;  // src: GUESS (medium)
             float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
             if ((dist + shape[9]) - this->radius <= 0.0f)
@@ -192,9 +192,9 @@ int BSMultiBoundSphere::ContainsBound(BSMultiBound* otherBound__p /* src: GUESS 
     Corners8 corners = {};  // src: GUESS (low)
     BSMultiBoundAABB_GetVertices(boxData, (float*)&corners);
     float r2 = this->radius * this->radius;  // src: GUESS (medium)
-    float cx = this->centerX;  // src: GUESS (medium)
-    float cy = this->centerY;  // src: GUESS (medium)
-    float cz = this->centerZ;  // src: GUESS (medium)
+    float cx = this->center.x;  // src: GUESS (medium)
+    float cy = this->center.y;  // src: GUESS (medium)
+    float cz = this->center.z;  // src: GUESS (medium)
     float* corner = (float*)&corners + 2;  // src: GUESS (low)
     for (int64_t i = 0; i < 8; ++i, corner += 3) {  // src: GUESS (low)
         float dx = cx - corner[-2];  // src: GUESS (medium)
@@ -210,10 +210,10 @@ int BSMultiBoundSphere::ContainsBound(BSMultiBound* otherBound__p /* src: GUESS 
 // Bitmask-gated 6-entry plane test: returns 1 if all enabled entries pass the threshold test.
 unsigned int BSMultiBoundSphere::WithinFrustum(char* aPlanes /* name src: FO4_PDB */) {
     SKD_FN(140fe5770);
-    float centerX = this->centerX;  // src: GUESS (medium) (sphere center, dotted with plane normal x)
+    float centerX = this->center.x;  // src: GUESS (medium) (sphere center, dotted with plane normal x)
     unsigned int planeIndex = 0;  // src: GUESS (high) (loop counter, bit index into mask)
-    float centerY = this->centerY;  // src: GUESS (medium) (sphere center y)
-    float centerZ = this->centerZ;  // src: GUESS (medium) (sphere center z)
+    float centerY = this->center.y;  // src: GUESS (medium) (sphere center y)
+    float centerZ = this->center.z;  // src: GUESS (medium) (sphere center z)
     float radius = this->radius;  // src: GUESS (medium) (threshold is -radius)
     long enabledMask = ((Struct_140fe5770_aPlanes*)aPlanes)->unk60;  // src: GUESS (medium) (per-plane enable bits)
     float* plane = (float*)&((Struct_140fe5770_aPlanes*)aPlanes)->unk08[0];  // src: GUESS (medium) (6 planes, 4 floats each)
@@ -227,11 +227,11 @@ unsigned int BSMultiBoundSphere::WithinFrustum(char* aPlanes /* name src: FO4_PD
 // sub_140fe5810  name: BSMultiBoundSphere::CompletelyWithinFrustum  // src: LE_MAP (?CompletelyWithinFrustum@BSMultiBoundSphere@@UBE_NABVNiFrustumPlanes@@@Z, LE matcher vttail_head candidate, its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
 unsigned int BSMultiBoundSphere::CompletelyWithinFrustum(char* aPlanes /* name src: FO4_PDB */) {
     SKD_FN(140fe5810);
-    float normalX = this->centerX;  // src: GUESS (low)
+    float normalX = this->center.x;  // src: GUESS (low)
     unsigned int planeIndex = 0;  // src: GUESS (medium)
-    float normalY = this->centerY;  // src: GUESS (low)
+    float normalY = this->center.y;  // src: GUESS (low)
     float radius = this->radius;  // src: GUESS (low)
-    float normalZ = this->centerZ;  // src: GUESS (low)
+    float normalZ = this->center.z;  // src: GUESS (low)
     int enabledMask = ((Struct_140fe5770_aPlanes*)aPlanes)->unk60;  // src: GUESS (medium)  // bit i enables plane record i
     float* planeRecord = (float*)&((Struct_140fe5770_aPlanes*)aPlanes)->unk08[0];  // src: GUESS (medium)  // 4 floats per plane: nx, ny, nz, d
     for (;; planeRecord += 4) {
@@ -258,7 +258,7 @@ unsigned int BSMultiBoundSphere::CopyMembers_140fe5250(BSMultiBoundAABB* pDest /
     SKD_FN(140fe5250);
     ((long long (*)(BSMultiBoundShape* a, BSMultiBoundShape* b, NiCloningProcess* c))BSMultiBoundShape_CopyMembers)(this, pDest, arCloneData);
     // dst's class is not known here, so the vfunc is dispatched through its raw vtable
-    pDest->SetCenter(&this->centerX);
+    pDest->SetCenter(&this->center.x);
     unsigned int unk24Bits = *(unsigned int*)&this->radius;  // src: GUESS (medium)
     *(unsigned int*)&pDest->center.z = unk24Bits;
     return unk24Bits;  // src: GUESS (low)
@@ -291,9 +291,9 @@ void BSMultiBoundSphere::GetNiBound_140fe58b0(clib::NiBound* bound__p) {
     SKD_FN(140fe58b0);
     NiBound* bound = (NiBound*)bound__p;
     float radius = this->radius;
-    bound->center.x = this->centerX;
-    bound->center.y = this->centerY;
-    bound->center.z = this->centerZ;
+    bound->center.x = this->center.x;
+    bound->center.y = this->center.y;
+    bound->center.z = this->center.z;
     bound->radius = radius;
 }
 

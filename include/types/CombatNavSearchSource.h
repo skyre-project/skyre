@@ -15,15 +15,11 @@ struct CombatNavSearchSource {
     BSNavmesh* owner;                         // 00  (run time: BSNavmesh)  // src: GUESS (confidence: medium) +0x0 (old: unk00)
     uint16_t navNodeIndex;                    // 08  std::uint16_t  // src: GUESS (confidence: medium) +0x8 (old: unk08)
     unsigned char _pad_A[0x6];
-    float posX;                               // 10  // src: GUESS (confidence: medium) +0x10 (old: unk10)
-    float posY;                               // 14  // src: GUESS (confidence: medium) +0x14 (old: unk14)
-    float posZ;                               // 18  // src: GUESS (confidence: medium) +0x18 (old: unk18)
+    clib::NiPoint3 pos;                       // 10  NiPoint3  // src: GUESS (confidence: medium) (x: +0x10; y: +0x14; z: +0x18) (old: unk10, unk14, unk18)
     unsigned char _pad_1C[0x4];
 };
 
 static_assert(sizeof(CombatNavSearchSource) == 0x20, "CombatNavSearchSource layout");
 static_assert(offsetof(CombatNavSearchSource, owner) == 0x00, "CombatNavSearchSource layout");
 static_assert(offsetof(CombatNavSearchSource, navNodeIndex) == 0x08, "CombatNavSearchSource layout");
-static_assert(offsetof(CombatNavSearchSource, posX) == 0x10, "CombatNavSearchSource layout");
-static_assert(offsetof(CombatNavSearchSource, posY) == 0x14, "CombatNavSearchSource layout");
-static_assert(offsetof(CombatNavSearchSource, posZ) == 0x18, "CombatNavSearchSource layout");
+static_assert(offsetof(CombatNavSearchSource, pos) == 0x10, "CombatNavSearchSource layout");

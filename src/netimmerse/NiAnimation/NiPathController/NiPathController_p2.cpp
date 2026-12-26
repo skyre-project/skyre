@@ -234,9 +234,9 @@ void NiPathController::ReplacePathData(void* arg2 /* src: GUESS (low) */, int ar
         stride = 0;
     }
     offset = (unsigned int)stride * (keyCount - 1);
-    if (*(float*)((char*)keys + offset + 4) == keys->valueX &&
-        *(float*)((char*)keys + offset + 8) == keys->valueY &&
-        *(float*)((char*)keys + offset + 0xC) == keys->valueZ) {
+    if (*(float*)((char*)keys + offset + 4) == keys->value.x &&
+        *(float*)((char*)keys + offset + 8) == keys->value.y &&
+        *(float*)((char*)keys + offset + 0xC) == keys->value.z) {
         this->pathFlags &= 0xFFFD;
     } else {
         this->pathFlags |= 2;

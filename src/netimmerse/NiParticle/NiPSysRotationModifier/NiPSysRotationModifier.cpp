@@ -151,9 +151,9 @@ NiObject* NiPSysRotationModifier::CreateClone(void* cloning__p /* src: GUESS (me
     clone->initialRotAngle = this->initialRotAngle;
     clone->initialRotAngleVar = this->initialRotAngleVar;
     clone->randomInitialAxis = this->randomInitialAxis;
-    clone->initialAxisX = this->initialAxisX;
-    clone->initialAxisY = this->initialAxisY;
-    clone->initialAxisZ = this->initialAxisZ;
+    clone->initialAxis.x = this->initialAxis.x;
+    clone->initialAxis.y = this->initialAxis.y;
+    clone->initialAxis.z = this->initialAxis.z;
     return clone;
 }
 
@@ -190,7 +190,7 @@ void NiPSysRotationModifier::LoadBinary(NiStream* stream /* src: GUESS (medium) 
     readSize = 1;
     *(int*)&binStream->_absoluteCurrentPos += (((StreamFn)binStream->_readFn))(binStream, &flag, 1, &readSize, 1);
     this->randomInitialAxis = flag != 0;
-    ReadNiPoint3((char*)&this->initialAxisX, stream);
+    ReadNiPoint3((char*)&this->initialAxis, stream);
 }
 
 // sub_140fb8900  name: NiPSysRotationModifier::SaveBinary  // src: FO4_PDB (NiPSysRotationModifier::SaveBinary, Diaphora partial match (Local affinity, ratio 0.701), agrees with candidate rank 1)
@@ -224,7 +224,7 @@ void NiPSysRotationModifier::SaveBinary(NiStream* kStream /* name src: FO4_PDB *
     NiBinaryStream* outF = kStream->oStr;  // src: GUESS (medium)
     *(char*)&size = this->randomInitialAxis;
     *(int*)&outF->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))outF->_writeFn))(outF, &size, 1, &one, 1);
-    return NiPoint3_SaveBinary((char*)&this->initialAxisX, kStream);
+    return NiPoint3_SaveBinary((char*)&this->initialAxis, kStream);
 }
 
 // sub_140fb8a70  name: NiPSysRotationModifier::IsEqual  // src: FO4_PDB (NiPSysRotationModifier::IsEqual, vttail_end sim 0.98)
@@ -233,7 +233,7 @@ bool NiPSysRotationModifier::IsEqual(NiObject* pkObject /* name src: FO4_PDB */)
     SKD_FN(140fb8a70);
     // unk30 is declared uint32_t but is compared as float, so it stays a cast.
     NiPSysRotationModifier* rhs = (NiPSysRotationModifier*)pkObject;  // src: GUESS (medium)
-    return this->NiPSysModifier::IsEqual(pkObject) && this->initialRotSpeed == rhs->initialRotSpeed && this->initialRotSpeedVar == rhs->initialRotSpeedVar && rhs->randomRotSpeedSign == this->randomRotSpeedSign && this->initialRotAngle == rhs->initialRotAngle && this->initialRotAngleVar == rhs->initialRotAngleVar && rhs->randomInitialAxis == this->randomInitialAxis && this->initialAxisX == rhs->initialAxisX && this->initialAxisY == rhs->initialAxisY && this->initialAxisZ == rhs->initialAxisZ;
+    return this->NiPSysModifier::IsEqual(pkObject) && this->initialRotSpeed == rhs->initialRotSpeed && this->initialRotSpeedVar == rhs->initialRotSpeedVar && rhs->randomRotSpeedSign == this->randomRotSpeedSign && this->initialRotAngle == rhs->initialRotAngle && this->initialRotAngleVar == rhs->initialRotAngleVar && rhs->randomInitialAxis == this->randomInitialAxis && this->initialAxis.x == rhs->initialAxis.x && this->initialAxis.y == rhs->initialAxis.y && this->initialAxis.z == rhs->initialAxis.z;
 }
 
 // sub_140fb8bb0  name: NiPSysRotationModifier::NiPSysRotationModifier  // src: FO4_PDB (NiPSysRotationModifier::NiPSysRotationModifier, obj order: same position between paired neighbours, sim 0.76)
@@ -251,9 +251,9 @@ NiPSysRotationModifier* NiPSysRotationModifier::Construct_140fb8bb0(const char* 
         self->initialRotAngle = unk38Init;
         self->initialRotAngleVar = unk3CInit;
         // 0x40..0x48 are written as raw dwords (header types them as float)
-        *(unsigned int*)&self->initialAxisX = unk40Init[0];
-        *(unsigned int*)&self->initialAxisY = unk40Init[1];
-        *(unsigned int*)&self->initialAxisZ = unk40Init[2];
+        *(unsigned int*)&self->initialAxis.x = unk40Init[0];
+        *(unsigned int*)&self->initialAxis.y = unk40Init[1];
+        *(unsigned int*)&self->initialAxis.z = unk40Init[2];
         self->randomInitialAxis = unk4CInit;
         self->randomRotSpeedSign = unk4DInit;
         return self;
@@ -309,9 +309,9 @@ void NiPSysRotationModifier::Initialize(void** buffers /* src: GUESS (low) */, u
             *(float*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->unk04 = scaledCos;
         } else {
             // fixed direction: copy the three stored dwords
-            *(int*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->unk00 = *(int*)&this->initialAxisX;
-            *(int*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->unk04 = *(int*)&this->initialAxisY;
-            *(int*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->unk08 = *(int*)&this->initialAxisZ;
+            *(int*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->unk00 = *(int*)&this->initialAxis.x;
+            *(int*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->unk04 = *(int*)&this->initialAxis.y;
+            *(int*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->unk08 = *(int*)&this->initialAxis.z;
         }
     }
     if (((Struct_140fb8d60_buffers*)buffers)->unk50) {
@@ -359,9 +359,9 @@ NiPSysRotationModifier* NiPSysRotationModifier::Construct_140fb8f90() {
     (*(void**)this) = NiPSysRotationModifier_vftable;
     *(long long*)&this->initialRotSpeed = 0;
     *(long long*)&this->initialRotAngle = 0;
-    this->initialAxisX = g_BSCubeMapCamera_SetFace_float;
-    this->initialAxisY = g_BSCubeMapCamera_SetFace_float_2;
-    this->initialAxisZ = g_BSCubeMapCamera_SetFace_float_3;
+    this->initialAxis.x = g_BSCubeMapCamera_SetFace_float;
+    this->initialAxis.y = g_BSCubeMapCamera_SetFace_float_2;
+    this->initialAxis.z = g_BSCubeMapCamera_SetFace_float_3;
     *(unsigned short*)&this->randomInitialAxis = 1;
     return this;
 }
@@ -387,10 +387,10 @@ unsigned long long NiPSysRotationModifier::CopyMembers_140fb8710(NiPSysRotationM
     pkDest->initialRotAngle = this->initialRotAngle;
     pkDest->initialRotAngleVar = this->initialRotAngleVar;
     pkDest->randomInitialAxis = this->randomInitialAxis;
-    pkDest->initialAxisX = this->initialAxisX;
-    pkDest->initialAxisY = this->initialAxisY;
-    unsigned int r /* this: GUESS (medium) */ = *(unsigned int*)&this->initialAxisZ;
-    *(unsigned int*)&pkDest->initialAxisZ = r;
+    pkDest->initialAxis.x = this->initialAxis.x;
+    pkDest->initialAxis.y = this->initialAxis.y;
+    unsigned int r /* this: GUESS (medium) */ = *(unsigned int*)&this->initialAxis.z;
+    *(unsigned int*)&pkDest->initialAxis.z = r;
     return r;
 }
 

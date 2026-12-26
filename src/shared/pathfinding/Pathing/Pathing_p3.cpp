@@ -867,9 +867,9 @@ void Pathing::FindClosePoint(PathingQueryObject** queryPoint /* src: GUESS (low)
 
     unsigned long long sincosBits = _mm_cvtsi128_si64(_mm_castps_si128(sincosf_a8050((float)angleRand * 1.4629181e-09f)));  // src: GUESS (low)
     PathingQueryObject* base = *queryPoint;  // src: GUESS (medium)
-    rangeHi = base->posX;
-    float baseY = base->posY;  // src: GUESS (medium)
-    outPoint[2] = base->posZ;
+    rangeHi = base->pos.x;
+    float baseY = base->pos.y;  // src: GUESS (medium)
+    outPoint[2] = base->pos.z;
     float sinv, cosv;  // src: GUESS (medium)
     unsigned int lo = sincosBits;  // src: GUESS (medium)
     unsigned int hi = sincosBits >> 32;  // src: GUESS (medium)
@@ -878,7 +878,7 @@ void Pathing::FindClosePoint(PathingQueryObject** queryPoint /* src: GUESS (low)
     outPoint[0] = cosv * radius + rangeHi;
     outPoint[1] = sinv * radius + baseY;
 
-    Struct_1404d7d70_slot* slot = (Struct_1404d7d70_slot*)BSPathingLocation_GetCell((char*)&((PathingQueryObject*)(*queryPoint))->posX);  // src: GUESS (low)
+    Struct_1404d7d70_slot* slot = (Struct_1404d7d70_slot*)BSPathingLocation_GetCell((char*)&((PathingQueryObject*)(*queryPoint))->pos.x);  // src: GUESS (low)
     TESObjectCELL* lookupObj = PathingCell_GetCell(slot->unk00);  // src: GUESS (low)
     if (lookupObj != nullptr) {
         float refined[2];  // src: GUESS (low)
@@ -894,10 +894,10 @@ unsigned char Pathing::FindClosePointViaNavMesh(PathingQueryObject** managerHand
     core1_tlsAllocTag = 0x4b;
     unsigned char result;  // src: GUESS (medium) (return value)
     PathingQueryObject* mgr = *managerHandle;  // src: GUESS (medium) (manager object, offsets not in header)
-    if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)&mgr->posX)) {
+    if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)&mgr->pos)) {
         Struct_1404d7ec0_ref* ref = 0;  // src: GUESS (medium) (ref-counted object of located nav ref)
         unsigned short triIdx = 0xFFFF;  // src: GUESS (medium) (triangle index from location query)
-        if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)&mgr->posX, &ref, &triIdx)) {
+        if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)&mgr->pos, &ref, &triIdx)) {
             NavRef start;  // src: GUESS (medium) (search start for sub_1404e7920)
             start.z0 = 0;
             start.z1 = 0;

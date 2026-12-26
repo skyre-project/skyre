@@ -90,7 +90,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__SetPositionFunctor::MoveTo_Delay
         *(unsigned*)&ticket = BSUntypedPointerHandle_16_10_hNull;
         TESObjectCELL* parentCell = target->parentCell;
         TESWorldSpace* worldSpace = target->GetWorldSpace();  // src: GUESS (low)
-        target->MoveTo_Impl((unsigned int*)&ticket, parentCell, worldSpace, &this->positionX, (float*)&target->data.angle);
+        target->MoveTo_Impl((unsigned int*)&ticket, parentCell, worldSpace, &this->position.x, (float*)&target->data.angle);
     } else {
         BSScript__IVirtualMachine* logger = (BSScript__IVirtualMachine*)this->virtualMachine;  // src: GUESS (low) -- logs the failure message
         logger->PostErrorToLogger_2("Cannot move a None object", this->stackID, 2);
@@ -115,11 +115,11 @@ bool SkyrimScript___A0xa72c052e__SetPositionFunctor::sub_140a43060(void* target 
     if (!sub_1409d1ad0(target, &this->targetHandle[0]))
         return false;
     // sub_140a29800 = BinaryWriter::WriteFloat (comment only)
-    if (BinaryWriter_WriteFloat(target, this->positionX))
+    if (BinaryWriter_WriteFloat(target, this->position.x))
         return false;
-    if (BinaryWriter_WriteFloat(target, this->positionY))
+    if (BinaryWriter_WriteFloat(target, this->position.y))
         return false;
-    if (BinaryWriter_WriteFloat(target, this->positionZ))
+    if (BinaryWriter_WriteFloat(target, this->position.z))
         return false;
     return true;
 }
@@ -135,20 +135,20 @@ unsigned int SkyrimScript___A0xa72c052e__SetPositionFunctor::Load(char* stream /
     if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)stream) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->targetHandle[0]) || ((BSStorage*)stream)->Read(4, (void*)&x)) {
         goto fail;
     }
-    this->positionX = x;
+    this->position.x = x;
     // stream flag at +0xc selects big-endian input; swap each float's bits when set
     if (*(stream + 0xc) != 0)
-        *(unsigned int*)&this->positionX = _byteswap_ulong((*(unsigned*)&this->positionX));
+        *(unsigned int*)&this->position.x = _byteswap_ulong((*(unsigned*)&this->position.x));
     if (((BSStorage*)stream)->Read(4, (void*)&y))
         goto fail;
-    this->positionY = y;
+    this->position.y = y;
     if (*(stream + 0xc) != 0)
-        *(unsigned int*)&this->positionY = _byteswap_ulong((*(unsigned*)&this->positionY));
+        *(unsigned int*)&this->position.y = _byteswap_ulong((*(unsigned*)&this->position.y));
     if (((BSStorage*)stream)->Read(4, (void*)&z))
         goto fail;
-    this->positionZ = z;
+    this->position.z = z;
     if (*(stream + 0xc) != 0)
-        *(unsigned int*)&this->positionZ = _byteswap_ulong((*(unsigned*)&this->positionZ));
+        *(unsigned int*)&this->position.z = _byteswap_ulong((*(unsigned*)&this->position.z));
     succeeded = 1;
     goto done;
 fail:

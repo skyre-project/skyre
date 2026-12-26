@@ -30,7 +30,7 @@ void NiHalfSpaceBV::LoadBinary_140f39d50(NiStream* kStream /* name src: FO4_PDB 
     // sub_140f25b30 is a nullsub; kept for its call slot.
     NiBoundingVolume_LoadBinary();
     // Sub-object at +0x08 (sub_140ef7640 = NiStream_ReadUInt32Field per known names).
-    NiPlane_LoadBinary((char*)&this->planeNormalX, kStream);
+    NiPlane_LoadBinary((char*)&this->planeNormal, kStream);
     // Sub-object at +0x18 (sub_140edbfb0 = ReadNiPoint3 per known names); result is tail-returned.
     return ReadNiPoint3((char*)&this->centerX, kStream);
 }
@@ -42,7 +42,7 @@ void NiHalfSpaceBV::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     // base class routine (NiBoundingVolume::SaveBinary) runs first
     this->NiBoundingVolume::SaveBinary(kStream);
     // +0x8 sub-object (unk08 block), processed by NiBSPNode::SaveBinaryFields
-    NiPlane_SaveBinary((char*)&this->planeNormalX, kStream);
+    NiPlane_SaveBinary((char*)&this->planeNormal, kStream);
     // +0x18 sub-object (unk18 block), tail call to NiStream::ReadPoint3
     return NiPoint3_SaveBinary((char*)&this->centerX, kStream);
 }
@@ -58,9 +58,9 @@ void NiHalfSpaceBV::UpdateWorldData(float* kModelABV /* name src: FO4_PDB */, fl
     float zScaled = outZ * kWorld[11];  // src: GUESS (low)
     float xyTerm = (float)(outY * kWorld[10]) + (float)(outX * kWorld[9]);  // src: GUESS (low)
     float extra = kWorld[12] * kModelABV[5];  // src: GUESS (low)
-    this->planeNormalZ = outZ;
-    this->planeNormalX = outX;
-    this->planeNormalY = outY;
+    this->planeNormal.z = outZ;
+    this->planeNormal.x = outX;
+    this->planeNormal.y = outY;
     this->planeConstant = (float)(xyTerm + zScaled) + extra;
 }
 
@@ -74,11 +74,11 @@ NiHalfSpaceBV* NiHalfSpaceBV::Clone_140f39f50() {
     NiHalfSpaceBV* obj = mem;  // src: GUESS (medium) (new object, same address as mem)
     if (mem) {
         *(void**)obj = NiHalfSpaceBV_vftable;
-        NiPlane_ctor_f7430(&obj->planeNormalX);  // src: GUESS (low)
+        NiPlane_ctor_f7430(&obj->planeNormal.x);  // src: GUESS (low)
         *(unsigned long long*)&obj->centerX = 0;
         obj->centerZ = 0;
         // copy the plane (this+0x08..0x17) into the new object
-        obj->SetPlane(&this->planeNormalX);  // src: GUESS (low)
+        obj->SetPlane(&this->planeNormal.x);  // src: GUESS (low)
         obj->centerX = this->centerX;
         obj->centerY = this->centerY;
         obj->centerZ = this->centerZ;
@@ -93,11 +93,11 @@ bool NiHalfSpaceBV::operator==(NiHalfSpaceBV* kABV /* name src: FO4_PDB */) {
     SKD_FN(140f3a000);
     if (((int (*)(void*))(*(const NiHalfSpaceBV_vtbl**)(kABV))->Type)(kABV) != 5)
         return false;
-    if (this->planeNormalX != kABV->planeNormalX)
+    if (this->planeNormal.x != kABV->planeNormal.x)
         return false;
-    if (this->planeNormalY != kABV->planeNormalY)
+    if (this->planeNormal.y != kABV->planeNormal.y)
         return false;
-    if (this->planeNormalZ != kABV->planeNormalZ)
+    if (this->planeNormal.z != kABV->planeNormal.z)
         return false;
     if (this->planeConstant != kABV->planeConstant)
         return false;
@@ -142,9 +142,9 @@ long long NiHalfSpaceBV::Create_140f3bce0() {
 bool NiHalfSpaceBV::HalfSpaceTriTestIntersect(float a1 /* src: GUESS (low) */, NiHalfSpaceBV* plane /* src: GUESS (medium) */, float* origin /* src: GUESS (medium) */, float* p0 /* src: GUESS (low) */, float* p1 /* src: GUESS (low) */, float* p2 /* src: GUESS (low) */, float* p3 /* src: GUESS (low) */) {
     SKD_FN(140f3a470);
     // plane->unk08..unk14 hold the plane normal and offset (same offsets as the old a2[2..5])
-    float normalY = plane->planeNormalY;  // src: GUESS (low)
-    float normalX = plane->planeNormalX;  // src: GUESS (low)
-    float normalZ = plane->planeNormalZ;  // src: GUESS (low)
+    float normalY = plane->planeNormal.y;  // src: GUESS (low)
+    float normalX = plane->planeNormal.x;  // src: GUESS (low)
+    float normalZ = plane->planeNormal.z;  // src: GUESS (low)
     float planeD = plane->planeConstant;  // src: GUESS (low)
     float distA = ((normalY * p0[1] + normalX * p0[0]) + normalZ * p0[2]) - planeD;  // src: GUESS (low)
     bool inside = true;  // src: GUESS (low)

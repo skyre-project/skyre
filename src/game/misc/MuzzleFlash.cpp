@@ -216,9 +216,9 @@ void MuzzleFlash::Position3D(TESObjectREFR* obj) {
     }
 store: {
     LightAttachParentNode* target = self->attachNode;  // src: GUESS (medium) node receiving the transform
-    target->localTranslateX = res.t[0];
-    target->localTranslateY = res.t[1];
-    target->localTranslateZ = res.t[2];
+    target->localTranslate.x = res.t[0];
+    target->localTranslate.y = res.t[1];
+    target->localTranslate.z = res.t[2];
     float* localRot = (float*)&target->localRotation;  // src: GUESS (medium) local rotation block
     localRot[0] = res.m[0];
     localRot[1] = res.m[1];

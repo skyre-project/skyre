@@ -303,8 +303,8 @@ char PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(Pat
     float probe[16];  // src: GUESS (medium) [0..3] probed pos, [4..7] default dir, [8..15] offset to probed pos
     float tolerance = self->speedScale;  // src: GUESS (medium) follower tolerance
     float* targetPos = (float*)self->targetPosition;  // src: GUESS (medium) target position
-    float dxTarget = targetPos[0] - self->positionX;  // src: GUESS (medium) offset to target x
-    float dyTarget = targetPos[1] - self->positionY;  // src: GUESS (medium) offset to target y
+    float dxTarget = targetPos[0] - self->position.x;  // src: GUESS (medium) offset to target x
+    float dyTarget = targetPos[1] - self->position.y;  // src: GUESS (medium) offset to target y
     float pathState = tolerance;  // src: GUESS (low) passed by address to the path probe
     probe[0] = targetPos[0];
     probe[1] = targetPos[1];
@@ -314,9 +314,9 @@ char PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(Pat
     probe[4] = *(float*)NiPoint3_ZERO;
     probe[5] = *(float*)g_HighProcessData_ctor_float;
     probe[6] = *(float*)g_HighProcessData_ctor_float_2;
-    probe[8] = probe[0] - self->positionX;
-    probe[9] = probe[1] - self->positionY;
-    probe[10] = probe[2] - self->positionZ;
+    probe[8] = probe[0] - self->position.x;
+    probe[9] = probe[1] - self->position.y;
+    probe[10] = probe[2] - self->position.z;
     char found = PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_46250(self->pathingSolution, &probe[8], pathState, &probe[0], &probe[4]);  // src: GUESS (medium) direction found flag
     if (!found) {
         if (dist2 > 0.010000001f) {
@@ -330,8 +330,8 @@ char PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(Pat
         *(float*)&dir->unk08 = *(float*)g_HighProcessData_ctor_float_2;
         return found;  // src: GUESS (low)
     }
-    float offX = -(self->positionX - probe[0]);  // src: GUESS (medium) offset to probed point x
-    float offY = -(self->positionY - probe[1]);  // src: GUESS (medium) offset to probed point y
+    float offX = -(self->position.x - probe[0]);  // src: GUESS (medium) offset to probed point x
+    float offY = -(self->position.y - probe[1]);  // src: GUESS (medium) offset to probed point y
     float probeDist = sqrtf((float)(offY * offY) + (float)(offX * offX));  // src: GUESS (medium) distance to probed point
     if (!(probeDist > 0.1f)) {
         ((float*)dir)[0] = probe[4];

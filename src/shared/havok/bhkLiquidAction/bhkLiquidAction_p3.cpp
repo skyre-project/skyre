@@ -45,18 +45,18 @@ bhkLiquidAction* bhkLiquidAction::Construct() {
     ++bhkUnaryAction_iCount;
     (*(void**)this) = bhkLiquidAction_vftable;
     // 8-byte zero stores over fields declared as 4-byte or float; kept as pointer-width writes
-    *(void**)&this->stickPointX = 0;
-    *(void**)&this->stickPointZ = 0;
-    *(void**)&this->stickNormalY = 0;
+    *(void**)&this->stickPoint.x = 0;
+    *(void**)&this->stickPoint.z = 0;
+    *(void**)&this->stickNormal.y = 0;
     this->targetObject = 0;
     *(void**)&this->neighborDistance = 0;
     *(void**)&this->initialStickForce = 0;
-    this->stickPointX = NiPoint3_ZERO;
-    this->stickPointY = g_HighProcessData_ctor_float;
-    this->stickPointZ = g_HighProcessData_ctor_float_2;
-    this->stickNormalX = NiPoint3_ZERO;
-    this->stickNormalY = g_HighProcessData_ctor_float;
-    this->stickNormalZ = g_HighProcessData_ctor_float_2;
+    this->stickPoint.x = NiPoint3_ZERO;
+    this->stickPoint.y = g_HighProcessData_ctor_float;
+    this->stickPoint.z = g_HighProcessData_ctor_float_2;
+    this->stickNormal.x = NiPoint3_ZERO;
+    this->stickNormal.y = g_HighProcessData_ctor_float;
+    this->stickNormal.z = g_HighProcessData_ctor_float_2;
     this->firstUpdate = 1;
     ++g_bhkLiquidAction_count;
     return this;

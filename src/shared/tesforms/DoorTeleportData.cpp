@@ -270,15 +270,15 @@ char DoorTeleportData::InitItem(TESObjectREFR* formName /* src: GUESS (low) */) 
     TESForm* baseForm = (TESForm*)ref->data.objectReference;  // src: GUESS (medium)
     if (!baseForm || baseForm->formType != 0x1d)
         return 0;
-    if (!_finite(state->positionX) || !_finite(state->positionY) || !_finite(state->positionZ) || _isnan(state->positionX) || _isnan(state->positionY) || _isnan(state->positionZ)) {
-        state->positionX = NiPoint3_ZERO;
-        state->positionY = g_HighProcessData_ctor_float;
-        state->positionZ = g_HighProcessData_ctor_float_2;
+    if (!_finite(state->position.x) || !_finite(state->position.y) || !_finite(state->position.z) || _isnan(state->position.x) || _isnan(state->position.y) || _isnan(state->position.z)) {
+        state->position.x = NiPoint3_ZERO;
+        state->position.y = g_HighProcessData_ctor_float;
+        state->position.z = g_HighProcessData_ctor_float_2;
     }
-    if (!_finite(state->rotationX) || !_finite(state->rotationY) || !_finite(state->rotationZ) || _isnan(state->rotationX) || _isnan(state->rotationY) || _isnan(state->rotationZ)) {
-        state->rotationX = NiPoint3_ZERO;
-        state->rotationY = g_HighProcessData_ctor_float;
-        state->rotationZ = g_HighProcessData_ctor_float_2;
+    if (!_finite(state->rotation.x) || !_finite(state->rotation.y) || !_finite(state->rotation.z) || _isnan(state->rotation.x) || _isnan(state->rotation.y) || _isnan(state->rotation.z)) {
+        state->rotation.x = NiPoint3_ZERO;
+        state->rotation.y = g_HighProcessData_ctor_float;
+        state->rotation.z = g_HighProcessData_ctor_float_2;
     }
     unsigned outValue = 0;  // src: GUESS (low)
     unsigned* outPtr = ref->GetHandle(&outValue);  // src: GUESS (low)

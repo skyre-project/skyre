@@ -43,9 +43,7 @@ struct PathingRequestFlyAction : public PathingRequestFly {
 
     uint32_t actionType;                      // 128  std::uint32_t  // src: FO4_PDB +0x128 (old: unk128)
     uint32_t targetHandle;                    // 12C  std::uint32_t  // src: FO4_PDB +0x12C (old: unk12C)
-    float targetLocationX;                    // 130  // src: FO4_PDB +0x130 (old: unk130)
-    float targetLocationY;                    // 134  // src: FO4_PDB +0x134 (old: unk134)
-    float targetLocationZ;                    // 138  // src: FO4_PDB +0x138 (old: unk138)
+    clib::NiPoint3 targetLocation;            // 130  NiPoint3  // src: FO4_PDB +0x130 (old: unk130, unk134, unk138)
     unsigned char _pad_13C[0x4];
     void* formEntry;                          // 140  // src: FO4_PDB +0x140 (old: unk140)
     void* formAction;                         // 148  // src: FO4_PDB +0x148 (old: unk148)
@@ -83,9 +81,7 @@ static_assert(offsetof(PathingRequestFlyAction, heightOffsetMax) == 0x11C, "Path
 static_assert(offsetof(PathingRequestFlyAction, useHeightOffset) == 0x120, "PathingRequestFlyAction layout");
 static_assert(offsetof(PathingRequestFlyAction, actionType) == 0x128, "PathingRequestFlyAction layout");
 static_assert(offsetof(PathingRequestFlyAction, targetHandle) == 0x12C, "PathingRequestFlyAction layout");
-static_assert(offsetof(PathingRequestFlyAction, targetLocationX) == 0x130, "PathingRequestFlyAction layout");
-static_assert(offsetof(PathingRequestFlyAction, targetLocationY) == 0x134, "PathingRequestFlyAction layout");
-static_assert(offsetof(PathingRequestFlyAction, targetLocationZ) == 0x138, "PathingRequestFlyAction layout");
+static_assert(offsetof(PathingRequestFlyAction, targetLocation) == 0x130, "PathingRequestFlyAction layout");
 static_assert(offsetof(PathingRequestFlyAction, formEntry) == 0x140, "PathingRequestFlyAction layout");
 static_assert(offsetof(PathingRequestFlyAction, formAction) == 0x148, "PathingRequestFlyAction layout");
 static_assert(offsetof(PathingRequestFlyAction, formActionFailed) == 0x150, "PathingRequestFlyAction layout");

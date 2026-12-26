@@ -132,9 +132,9 @@ NiObject* NiPSysVortexFieldModifier::CreateClone(void* kCloning /* name src: FO4
     Struct_140fbbf00_clone* clone = (Struct_140fbbf00_clone*)new NiPSysVortexFieldModifier_140fbbf00();  // src: GUESS (medium)
     this->NiPSysFieldModifier::CopyFields((char*)clone, cloning);
     // copy the three trailing float fields (unk50..unk58) from the source
-    clone->unk50 = *(uint32_t*)&this->directionX;
-    clone->unk54 = *(uint32_t*)&this->directionY;
-    clone->unk58 = *(uint32_t*)&this->directionZ;
+    clone->unk50 = *(uint32_t*)&this->direction.x;
+    clone->unk54 = *(uint32_t*)&this->direction.y;
+    clone->unk58 = *(uint32_t*)&this->direction.z;
     return (NiObject*)(clone);
 }
 
@@ -145,7 +145,7 @@ void NiPSysVortexFieldModifier::LoadBinary(NiStream* kStream /* name src: FO4_PD
     this->NiPSysFieldModifier::LoadBinary(kStream);
     // tail call passes the address of the field at 0x50, not its value
     // callee is ReadNiPoint3 (sub_140edbfb0), reading a 3-float vector into the field
-    return ReadNiPoint3((char*)&this->directionX, kStream);
+    return ReadNiPoint3((char*)&this->direction, kStream);
 }
 
 // sub_140fbc0b0  name: NiPSysVortexFieldModifier::SaveBinary  // src: FO4_PDB (NiPSysVortexFieldModifier::SaveBinary, Diaphora partial match (Local affinity, ratio 0.736), agrees with candidate rank 1)
@@ -154,7 +154,7 @@ void NiPSysVortexFieldModifier::LoadBinary_140fbc0b0(NiStream* kStream /* name s
     SKD_FN(140fbc0b0);
     // Base-class part first, then the vortex sub-block at +0x50.
     this->NiPSysFieldModifier::SaveBinary(kStream);
-    NiPoint3_SaveBinary((char*)&this->directionX, kStream);
+    NiPoint3_SaveBinary((char*)&this->direction, kStream);
 }
 
 // sub_140fbc0f0  name: NiPSysVortexFieldModifier::IsEqual  // src: FO4_PDB (NiPSysVortexFieldModifier::IsEqual, vttail_end sim 0.96)
@@ -162,7 +162,7 @@ bool NiPSysVortexFieldModifier::IsEqual(NiObject* pkObject /* name src: FO4_PDB 
     SKD_FN(140fbc0f0);
     float* other = (float*)pkObject;
     // Base check first, then compare the three floats at 0x50/0x54/0x58.
-    return this->NiPSysFieldModifier::IsEqual((NiObject*)other) && this->directionX == other[0x14] && this->directionY == other[0x15] && this->directionZ == other[0x16];
+    return this->NiPSysFieldModifier::IsEqual((NiObject*)other) && this->direction.x == other[0x14] && this->direction.y == other[0x15] && this->direction.z == other[0x16];
 }
 
 // sub_140fbc230  name: NiPSysVortexFieldModifier::NiPSysVortexFieldModifier  // src: GUESS (confidence: high) (ctor sets vtable, calls base ctor)
@@ -172,9 +172,9 @@ NiPSysVortexFieldModifier* NiPSysVortexFieldModifier::Construct_140fbc230(const 
     // base ctor runs first, then the derived vtable overwrites it
     NiPSysFieldModifier_ctor_c1110(this, name, owner, scale, radius, flag, weight);
     (*(void**)this) = NiPSysVortexFieldModifier_vftable;
-    *(int*)&this->directionX = vortexParams[0];
-    *(int*)&this->directionY = vortexParams[1];
-    *(int*)&this->directionZ = vortexParams[2];
+    *(int*)&this->direction.x = vortexParams[0];
+    *(int*)&this->direction.y = vortexParams[1];
+    *(int*)&this->direction.z = vortexParams[2];
     return this;
 }
 
@@ -235,9 +235,9 @@ NiPSysVortexFieldModifier* NiPSysVortexFieldModifier::Construct_140fbc780() {
     // base ctor runs first, then this class's vtable and defaults overwrite it
     this->Construct_140fc12a0();
     (*(void**)this) = NiPSysVortexFieldModifier_vftable;
-    this->directionX = NiPoint3_ZERO;
-    this->directionY = g_HighProcessData_ctor_float;
-    this->directionZ = g_HighProcessData_ctor_float_2;
+    this->direction.x = NiPoint3_ZERO;
+    this->direction.y = g_HighProcessData_ctor_float;
+    this->direction.z = g_HighProcessData_ctor_float_2;
     return this;
 }
 
@@ -267,9 +267,9 @@ char* NiPSysVortexFieldModifier::CreateObject() {
     if (obj) {
         obj->Construct_140fc12a0();
         (*(const NiPSysVortexFieldModifier_vtbl**)(obj)) = (const NiPSysVortexFieldModifier_vtbl*)NiPSysVortexFieldModifier_vftable;  // vtable for this class
-        obj->directionX = NiPoint3_ZERO;
-        obj->directionY = g_HighProcessData_ctor_float;
-        obj->directionZ = g_HighProcessData_ctor_float_2;
+        obj->direction.x = NiPoint3_ZERO;
+        obj->direction.y = g_HighProcessData_ctor_float;
+        obj->direction.z = g_HighProcessData_ctor_float_2;
     } else {
         result = nullptr;
     }

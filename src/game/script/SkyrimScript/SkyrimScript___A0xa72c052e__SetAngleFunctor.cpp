@@ -95,7 +95,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__SetAngleFunctor::RotateTo(unsign
         *(unsigned*)&queuedHandle = BSUntypedPointerHandle_16_10_hNull;
         TESObjectCELL* parentCell = target->parentCell;
         TESWorldSpace* worldSpace = target->GetWorldSpace();  // src: GUESS (medium)
-        target->MoveTo_Impl((unsigned int*)&queuedHandle, parentCell, worldSpace, (float*)&target->data.location, &this->angleX);
+        target->MoveTo_Impl((unsigned int*)&queuedHandle, parentCell, worldSpace, (float*)&target->data.location, &this->angle.x);
     } else {
         // Script error path: report the None target through the this's log object.
         BSScript__IVirtualMachine* logObject = (BSScript__IVirtualMachine*)this->virtualMachine;  // src: GUESS (low)
@@ -117,11 +117,11 @@ bool SkyrimScript___A0xa72c052e__SetAngleFunctor::EvaluateRangeCheck(void* other
         return false;
     if (!sub_1409d1ad0(other, &this->targetHandle[0]))
         return false;
-    if (BinaryWriter_WriteFloat(other, this->angleX) != 0)
+    if (BinaryWriter_WriteFloat(other, this->angle.x) != 0)
         return false;
-    if (BinaryWriter_WriteFloat(other, this->angleY) != 0)
+    if (BinaryWriter_WriteFloat(other, this->angle.y) != 0)
         return false;
-    if (BinaryWriter_WriteFloat(other, this->angleZ) != 0)
+    if (BinaryWriter_WriteFloat(other, this->angle.z) != 0)
         return false;
     return true;
 }
@@ -138,19 +138,19 @@ unsigned int SkyrimScript___A0xa72c052e__SetAngleFunctor::Load(char* stream /* s
         goto fail;
     if ((*(ReadFn*)(*(char**)stream + 0x20))(stream, 4, &locX))
         goto fail;
-    this->angleX = locX;
+    this->angle.x = locX;
     if (((Struct_140a43380_stream*)stream)->unk0C)
-        *(unsigned int*)&this->angleX = _byteswap_ulong((*(unsigned*)&this->angleX));
+        *(unsigned int*)&this->angle.x = _byteswap_ulong((*(unsigned*)&this->angle.x));
     if ((*(ReadFn*)(*(char**)stream + 0x20))(stream, 4, &locY))
         goto fail;
-    this->angleY = locY;
+    this->angle.y = locY;
     if (((Struct_140a43380_stream*)stream)->unk0C)
-        *(unsigned int*)&this->angleY = _byteswap_ulong((*(unsigned*)&this->angleY));
+        *(unsigned int*)&this->angle.y = _byteswap_ulong((*(unsigned*)&this->angle.y));
     if ((*(ReadFn*)(*(char**)stream + 0x20))(stream, 4, &locZ))
         goto fail;
-    this->angleZ = locZ;
+    this->angle.z = locZ;
     if (((Struct_140a43380_stream*)stream)->unk0C)
-        *(unsigned int*)&this->angleZ = _byteswap_ulong((*(unsigned*)&this->angleZ));
+        *(unsigned int*)&this->angle.z = _byteswap_ulong((*(unsigned*)&this->angle.z));
     ok = true;
     goto done;
 fail:

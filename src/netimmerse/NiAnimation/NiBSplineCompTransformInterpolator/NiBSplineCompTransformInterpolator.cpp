@@ -237,13 +237,13 @@ unsigned int NiBSplineCompTransformInterpolator::Update(float keyTime /* src: GU
     SKD_FN(140f79dc0);
     (void)unusedArg;
     if (keyTime == this->lastTime) {
-        ((Struct_140f79dc0_out*)out)->unk00 = *(uint32_t*)&this->transformValueTranslateX;
-        ((Struct_140f79dc0_out*)out)->unk04 = *(uint32_t*)&this->transformValueTranslateY;
-        ((Struct_140f79dc0_out*)out)->unk08 = *(uint32_t*)&this->transformValueTranslateZ;
+        ((Struct_140f79dc0_out*)out)->unk00 = *(uint32_t*)&this->transformValueTranslate.x;
+        ((Struct_140f79dc0_out*)out)->unk04 = *(uint32_t*)&this->transformValueTranslate.y;
+        ((Struct_140f79dc0_out*)out)->unk08 = *(uint32_t*)&this->transformValueTranslate.z;
         _mm_storeu_ps((float*)(out + 0x0c), _mm_loadu_ps(&this->transformValueRotateW));
         ((Struct_140f79dc0_out*)out)->unk1C = *(uint32_t*)&this->transformValueScale;
         float inv = kFloat_NegMax;  // src: GUESS (medium)
-        if (inv != this->transformValueScale || inv != this->transformValueRotateX || inv != this->transformValueTranslateX) {
+        if (inv != this->transformValueScale || inv != this->transformValueRotateX || inv != this->transformValueTranslate.x) {
             return (unsigned int)(bool)(true);
         }
         return (unsigned int)(bool)(false);
@@ -265,10 +265,10 @@ unsigned int NiBSplineCompTransformInterpolator::Update(float keyTime /* src: GU
             this->compScalarPositionRange);
         float x = buf[0];  // src: GUESS (low)
         float y = buf[1];  // src: GUESS (low)
-        this->transformValueTranslateX = x;
+        this->transformValueTranslate.x = x;
         float z = buf[2];  // src: GUESS (low)
-        this->transformValueTranslateZ = z;
-        this->transformValueTranslateY = y;
+        this->transformValueTranslate.z = z;
+        this->transformValueTranslate.y = y;
     }
 
     int idx1 = this->rotCPHandle;  // src: GUESS (medium)
@@ -318,14 +318,14 @@ unsigned int NiBSplineCompTransformInterpolator::Update(float keyTime /* src: GU
         this->transformValueScale = buf[0];
     }
 
-    ((Struct_140f79dc0_out*)out)->unk00 = *(uint32_t*)&this->transformValueTranslateX;
-    ((Struct_140f79dc0_out*)out)->unk04 = *(uint32_t*)&this->transformValueTranslateY;
-    ((Struct_140f79dc0_out*)out)->unk08 = *(uint32_t*)&this->transformValueTranslateZ;
+    ((Struct_140f79dc0_out*)out)->unk00 = *(uint32_t*)&this->transformValueTranslate.x;
+    ((Struct_140f79dc0_out*)out)->unk04 = *(uint32_t*)&this->transformValueTranslate.y;
+    ((Struct_140f79dc0_out*)out)->unk08 = *(uint32_t*)&this->transformValueTranslate.z;
     _mm_storeu_ps((float*)(out + 0x0c), _mm_loadu_ps(&this->transformValueRotateW));
     ((Struct_140f79dc0_out*)out)->unk1C = *(uint32_t*)&this->transformValueScale;
 
     float inv = kFloat_NegMax;  // src: GUESS (medium)
-    if (inv == this->transformValueScale && inv == this->transformValueRotateX && inv == this->transformValueTranslateX) {
+    if (inv == this->transformValueScale && inv == this->transformValueRotateX && inv == this->transformValueTranslate.x) {
         return (unsigned int)(bool)(false);
     }
 

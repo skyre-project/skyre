@@ -28,9 +28,9 @@ struct Node {
         estimate = 0.0f;
         cellId = location.cellId;
         triangleIndex = location.triangleIndex;
-        position[0] = location.posX;
-        position[1] = location.posY;
-        position[2] = location.posZ;
+        position[0] = location.pos.x;
+        position[1] = location.pos.y;
+        position[2] = location.pos.z;
         unk48 = 0;
         previousLink = nullptr;
         next = nullptr;

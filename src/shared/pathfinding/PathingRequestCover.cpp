@@ -24,9 +24,9 @@ PathingRequestCover* PathingRequestCover::Construct() {
     *(void**)this = vtbl_1418df1a0;
     *(long long*)&this->threatX = 0;
     this->threatZ = 0;
-    *(long long*)&this->distanceProjectionVectorX = 0;
-    *(long long*)&this->distanceProjectionVectorZ = 0;
-    *(long long*)&this->actorLocationY = 0;
+    *(long long*)&this->distanceProjectionVector.x = 0;
+    *(long long*)&this->distanceProjectionVector.z = 0;
+    *(long long*)&this->actorLocation.y = 0;
     // flags at +0xd0: clear bit 1, set bit 0
     this->actorAttributes.data &= 0xfffffffd;
     this->actorAttributes.data |= 1;
@@ -39,12 +39,12 @@ PathingRequestCover* PathingRequestCover::Construct() {
     this->maxResults = 0x32;
     *(unsigned int*)&this->canCrouch = 1;
     // two float triplets (+0x124..+0x12c and +0x130..+0x138) seeded from the same constants
-    this->distanceProjectionVectorX = NiPoint3_ZERO;
-    this->distanceProjectionVectorY = g_HighProcessData_ctor_float;
-    this->distanceProjectionVectorZ = g_HighProcessData_ctor_float_2;
-    this->actorLocationX = NiPoint3_ZERO;
-    this->actorLocationY = g_HighProcessData_ctor_float;
-    this->actorLocationZ = g_HighProcessData_ctor_float_2;
+    this->distanceProjectionVector.x = NiPoint3_ZERO;
+    this->distanceProjectionVector.y = g_HighProcessData_ctor_float;
+    this->distanceProjectionVector.z = g_HighProcessData_ctor_float_2;
+    this->actorLocation.x = NiPoint3_ZERO;
+    this->actorLocation.y = g_HighProcessData_ctor_float;
+    this->actorLocation.z = g_HighProcessData_ctor_float_2;
     return this;
 }
 
@@ -80,10 +80,10 @@ void PathingRequestCover::CopyTo(BSPathingRequest* apDest /* name src: FO4_PDB *
     dst->sortFarthestFirst = this->sortFarthestFirst;
     dst->sortDistanceFromTarget = this->sortDistanceFromTarget;
     dst->hideCover = this->hideCover;
-    dst->distanceProjectionVectorX = this->distanceProjectionVectorX;
-    dst->distanceProjectionVectorY = this->distanceProjectionVectorY;
-    unsigned int value = *(uint32_t*)&this->distanceProjectionVectorZ;  // src: GUESS (low) last field, also the return value
-    *(uint32_t*)&dst->distanceProjectionVectorZ = value;
+    dst->distanceProjectionVector.x = this->distanceProjectionVector.x;
+    dst->distanceProjectionVector.y = this->distanceProjectionVector.y;
+    unsigned int value = *(uint32_t*)&this->distanceProjectionVector.z;  // src: GUESS (low) last field, also the return value
+    *(uint32_t*)&dst->distanceProjectionVector.z = value;
     return;  // src: GUESS (low)
 }
 

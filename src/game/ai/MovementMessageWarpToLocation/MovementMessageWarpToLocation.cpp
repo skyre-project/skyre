@@ -58,9 +58,9 @@ MovementMessageWarpToLocation* MovementMessageWarpToLocation::Construct_141217b9
         (*(void**)this) = MovementMessageWarpToLocation_vftable;
         // base ctor runs on the embedded subobject at +0x10
         BSPathingLocation_ctor_b65c0(&this->location[0]);
-        this->eulerAnglesX = NiPoint3_ZERO;
-        this->eulerAnglesY = g_HighProcessData_ctor_float;
-        this->eulerAnglesZ = g_HighProcessData_ctor_float_2;
+        this->eulerAngles.x = NiPoint3_ZERO;
+        this->eulerAngles.y = g_HighProcessData_ctor_float;
+        this->eulerAngles.z = g_HighProcessData_ctor_float_2;
     } catch (...) {
         throw;
     }
@@ -99,9 +99,9 @@ long long MovementMessageWarpToLocation::Write(PathingStreamSaveGame* arStream /
     SKD_FN(141217d10);
     // base class serializer runs first, at the +0x10 subobject
     BSPathingLocation_Write(&this->location[0], arStream);
-    ((void (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_1)(arStream, this->eulerAnglesX);
-    ((void (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_1)(arStream, this->eulerAnglesY);
-    return ((long long (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_1)(arStream, this->eulerAnglesZ);
+    ((void (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_1)(arStream, this->eulerAngles.x);
+    ((void (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_1)(arStream, this->eulerAngles.y);
+    return ((long long (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_1)(arStream, this->eulerAngles.z);
 }
 
 // sub_141217d70  name: MovementMessageWarpToLocation::Read  // src: FO4_PDB (MovementMessageWarpToLocation::Read, Diaphora partial match (Same low complexity and names, ratio 0.911), agrees with candidate rank 1)
@@ -110,9 +110,9 @@ long long MovementMessageWarpToLocation::Read(void** arStream /* name src: FO4_P
     SKD_FN(141217d70);
     // base-class part (RefHandleSaveData::Load) serialized first
     BSPathingLocation_Read(&this->location[0], (BSPathingStreamRead*)arStream);
-    ((BSPathingStreamRead*)arStream)->DoRead_1((void*)&this->eulerAnglesX);
-    ((BSPathingStreamRead*)arStream)->DoRead_1((void*)&this->eulerAnglesY);
-    return ((long long (*)(void*, void*))(*(const BSPathingStreamRead_vtbl**)arStream)->DoRead_1)(arStream, &this->eulerAnglesZ);
+    ((BSPathingStreamRead*)arStream)->DoRead_1((void*)&this->eulerAngles);
+    ((BSPathingStreamRead*)arStream)->DoRead_1((void*)&this->eulerAngles.y);
+    return ((long long (*)(void*, void*))(*(const BSPathingStreamRead_vtbl**)arStream)->DoRead_1)(arStream, &this->eulerAngles.z);
 }
 
 // sub_141217df0  name: MovementMessageWarpToLocation::~MovementMessageWarpToLocation  // src: GUESS (confidence: medium) (vtable store, base dtor, delete flag, 0x50 size)

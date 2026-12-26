@@ -224,9 +224,9 @@ bool BSPSysInheritVelocityModifier::IsEqual(float* apObject /* name src: FO4_PDB
     bool baseEqual = this->NiPSysModifier::IsEqual((NiObject*)apObject);  // src: GUESS (medium)
     if (!baseEqual)
         return 0;
-    bool posEqual = apObject[0xE] == this->previousPositionX && apObject[0xF] == this->previousPositionY && apObject[0x10] == this->previousPositionZ;  // src: GUESS (medium)
+    bool posEqual = apObject[0xE] == this->previousPosition.x && apObject[0xF] == this->previousPosition.y && apObject[0x10] == this->previousPosition.z;  // src: GUESS (medium)
     bool prefixEqual = baseEqual && posEqual;  // src: GUESS (low)
-    if (apObject[0x11] != this->currentVelocityX || apObject[0x12] != this->currentVelocityY || apObject[0x13] != this->currentVelocityZ)
+    if (apObject[0x11] != this->currentVelocity.x || apObject[0x12] != this->currentVelocity.y || apObject[0x13] != this->currentVelocity.z)
         prefixEqual = 0;
     bool midEqual = prefixEqual && apObject[0x14] == this->previousUpdateTime;  // src: GUESS (low)
     if (apObject[0x15] != this->chanceToInherit)
@@ -245,12 +245,12 @@ BSPSysInheritVelocityModifier* BSPSysInheritVelocityModifier::Construct() {
     this->Construct_140fa12f0((char**)baseArg, 0x3e8);  // src: GUESS (low)
     (*(void**)this) = BSPSysInheritVelocityModifier_vftable;
     this->emitter = nullptr;
-    this->previousPositionX = NiPoint3_ZERO;
-    this->previousPositionY = g_HighProcessData_ctor_float;
-    this->previousPositionZ = g_HighProcessData_ctor_float_2;
-    this->currentVelocityX = NiPoint3_ZERO;
-    this->currentVelocityY = g_HighProcessData_ctor_float;
-    this->currentVelocityZ = g_HighProcessData_ctor_float_2;
+    this->previousPosition.x = NiPoint3_ZERO;
+    this->previousPosition.y = g_HighProcessData_ctor_float;
+    this->previousPosition.z = g_HighProcessData_ctor_float_2;
+    this->currentVelocity.x = NiPoint3_ZERO;
+    this->currentVelocity.y = g_HighProcessData_ctor_float;
+    this->currentVelocity.z = g_HighProcessData_ctor_float_2;
     *(unsigned int*)&this->previousUpdateTime = 0x7f7fffffu;  // float max bit pattern
     *(unsigned int*)&this->chanceToInherit = 0x3f800000u;  // 1.0f bit pattern
     *(unsigned long long*)&this->velocityMultiplier = 0x3f800000ULL;  // two 1.0f floats
@@ -270,19 +270,19 @@ bool BSPSysInheritVelocityModifier::Update(float time /* src: GUESS (high) */, N
         if (!(prev == time || prev != prev || time != time)) {
             // Velocity only when a valid previous time exists (not the FLT_MAX sentinel).
             if (!(prev == kFloat_Max || prev != prev)) {
-                float dx = node->world.translate.x - this->previousPositionX;  // src: GUESS (medium)
-                float dy = node->world.translate.y - this->previousPositionY;  // src: GUESS (medium)
+                float dx = node->world.translate.x - this->previousPosition.x;  // src: GUESS (medium)
+                float dy = node->world.translate.y - this->previousPosition.y;  // src: GUESS (medium)
                 // 1 / elapsed time, applied to each position delta below.
                 float inv = kFloat_1_copy10 / (time - prev);  // src: GUESS (medium)
-                float dz = node->world.translate.z - this->previousPositionZ;  // src: GUESS (medium)
-                this->currentVelocityX = dx * inv;
-                this->currentVelocityY = dy * inv;
-                this->currentVelocityZ = dz * inv;
+                float dz = node->world.translate.z - this->previousPosition.z;  // src: GUESS (medium)
+                this->currentVelocity.x = dx * inv;
+                this->currentVelocity.y = dy * inv;
+                this->currentVelocity.z = dz * inv;
             }
             // Copy the raw position bits (not float values) into the cached position.
-            this->previousPositionX = node->world.translate.x;
-            this->previousPositionY = node->world.translate.y;
-            this->previousPositionZ = node->world.translate.z;
+            this->previousPosition.x = node->world.translate.x;
+            this->previousPosition.y = node->world.translate.y;
+            this->previousPosition.z = node->world.translate.z;
             this->previousUpdateTime = time;
         }
     }
@@ -306,9 +306,9 @@ void BSPSysInheritVelocityModifier::Initialize(NiPSysData* psys /* src: GUESS (m
         lo = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(lo), _mm_set_ss(0.0f)));
         lo = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(lo), _mm_set_ss(kFloat_Max)));
         float s = BSRandom_Float(lo, hi);  // src: GUESS (medium)
-        float y = this->currentVelocityY * s + velocity[1];  // src: GUESS (low)
-        float z = this->currentVelocityZ * s + velocity[2];  // src: GUESS (low)
-        velocity[0] = s * this->currentVelocityX + velocity[0];
+        float y = this->currentVelocity.y * s + velocity[1];  // src: GUESS (low)
+        float z = this->currentVelocity.z * s + velocity[2];  // src: GUESS (low)
+        velocity[0] = s * this->currentVelocity.x + velocity[0];
         velocity[1] = y;
         velocity[2] = z;
     }

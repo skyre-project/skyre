@@ -65,15 +65,15 @@ extern "C" bool sub_1404df710(clib::BSScrapArray<void>* scrapArray /* src: GUESS
         // copy the embedded sub-object first, then install the element vtable
         BSPathingLocation_ctor_b6600(((Struct_1404df710_elem*)elem)->unk08, &src->unk08);
         *(void**)elem = PathingCoverLocation_vftable;
-        *(unsigned int*)&elem->leftVertexX = src->unk38;
-        *(unsigned int*)&elem->leftVertexY = src->unk3C;
-        *(unsigned int*)&elem->leftVertexZ = src->unk40;
-        *(unsigned int*)&elem->rightVertexX = src->unk44;
-        *(unsigned int*)&elem->rightVertexY = src->unk48;
-        *(unsigned int*)&elem->rightVertexZ = src->unk4C;
-        *(unsigned int*)&elem->edgeDirectionX = src->unk50;
-        *(unsigned int*)&elem->edgeDirectionY = src->unk54;
-        *(unsigned int*)&elem->edgeDirectionZ = src->unk58;
+        *(unsigned int*)&elem->leftVertex.x = src->unk38;
+        *(unsigned int*)&elem->leftVertex.y = src->unk3C;
+        *(unsigned int*)&elem->leftVertex.z = src->unk40;
+        *(unsigned int*)&elem->rightVertex.x = src->unk44;
+        *(unsigned int*)&elem->rightVertex.y = src->unk48;
+        *(unsigned int*)&elem->rightVertex.z = src->unk4C;
+        *(unsigned int*)&elem->edgeDirection.x = src->unk50;
+        *(unsigned int*)&elem->edgeDirection.y = src->unk54;
+        *(unsigned int*)&elem->edgeDirection.z = src->unk58;
         elem->coverHeight = src->unk5C;
         elem->standCover = src->unk5D;
         elem->higherThanCrouch = src->unk5E;

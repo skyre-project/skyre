@@ -75,9 +75,9 @@ unsigned int BSOrientedBoxConstructor::CreateTriangleData(Struct_141590170* vtxB
         }
     }
 
-    float y1 = this->rightVertexY;  // src: GUESS (medium)
-    float dy = this->rightVertexX - this->leftVertexX;  // src: GUESS (medium)
-    float dx = this->leftVertexY - y1;  // src: GUESS (medium)
+    float y1 = this->rightVertex.y;  // src: GUESS (medium)
+    float dy = this->rightVertex.x - this->leftVertex.x;  // src: GUESS (medium)
+    float dx = this->leftVertex.y - y1;  // src: GUESS (medium)
     float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx)));  // src: GUESS (medium)
     float nx, ny;  // src: GUESS (medium)
     if (len > 0.000001f) {
@@ -95,44 +95,44 @@ unsigned int BSOrientedBoxConstructor::CreateTriangleData(Struct_141590170* vtxB
     float h = this->depth;  // src: GUESS (medium)
 
     Vec3* v = (Vec3*)vtxBuf->unk08;  // src: GUESS (medium)
-    v[0].x = this->rightVertexX - ox;
+    v[0].x = this->rightVertex.x - ox;
     v[0].y = y1 - oy;
-    v[0].z = h + this->rightVertexZ;
+    v[0].z = h + this->rightVertex.z;
 
     v = (Vec3*)vtxBuf->unk08;
-    v[1].x = ox + this->rightVertexX;
-    v[1].y = oy + this->rightVertexY;
-    v[1].z = h + this->rightVertexZ;
+    v[1].x = ox + this->rightVertex.x;
+    v[1].y = oy + this->rightVertex.y;
+    v[1].z = h + this->rightVertex.z;
 
     v = (Vec3*)vtxBuf->unk08;
-    v[2].x = this->rightVertexX - ox;
-    v[2].y = this->rightVertexY - oy;
-    v[2].z = this->rightVertexZ;
+    v[2].x = this->rightVertex.x - ox;
+    v[2].y = this->rightVertex.y - oy;
+    v[2].z = this->rightVertex.z;
 
     v = (Vec3*)vtxBuf->unk08;
-    v[3].x = ox + this->rightVertexX;
-    v[3].y = oy + this->rightVertexY;
-    v[3].z = this->rightVertexZ;
+    v[3].x = ox + this->rightVertex.x;
+    v[3].y = oy + this->rightVertex.y;
+    v[3].z = this->rightVertex.z;
 
     v = (Vec3*)vtxBuf->unk08;
-    v[4].x = this->leftVertexX - ox;
-    v[4].y = this->leftVertexY - oy;
-    v[4].z = h + this->leftVertexZ;
+    v[4].x = this->leftVertex.x - ox;
+    v[4].y = this->leftVertex.y - oy;
+    v[4].z = h + this->leftVertex.z;
 
     v = (Vec3*)vtxBuf->unk08;
-    v[5].x = ox + this->leftVertexX;
-    v[5].y = oy + this->leftVertexY;
-    v[5].z = h + this->leftVertexZ;
+    v[5].x = ox + this->leftVertex.x;
+    v[5].y = oy + this->leftVertex.y;
+    v[5].z = h + this->leftVertex.z;
 
     v = (Vec3*)vtxBuf->unk08;
-    v[6].x = this->leftVertexX - ox;
-    v[6].y = this->leftVertexY - oy;
-    v[6].z = this->leftVertexZ;
+    v[6].x = this->leftVertex.x - ox;
+    v[6].y = this->leftVertex.y - oy;
+    v[6].z = this->leftVertex.z;
 
     v = (Vec3*)vtxBuf->unk08;
-    v[7].x = ox + this->leftVertexX;
-    v[7].y = oy + this->leftVertexY;
-    v[7].z = this->leftVertexZ;
+    v[7].x = ox + this->leftVertex.x;
+    v[7].y = oy + this->leftVertex.y;
+    v[7].z = this->leftVertex.z;
 
     // idxPtr is volatile: each index store is emitted as written, in order
     uint16_t* volatile* idxPtr = (uint16_t* volatile*)&idxArr->data;  // src: GUESS (medium)
@@ -184,8 +184,8 @@ unsigned int BSOrientedBoxConstructor::CreateWireData_141590530(void* a2__p, voi
     Opaque_141590530_a3* a3 = (Opaque_141590530_a3*)a3__p;
     ScrapArr_141590530* a4 = (ScrapArr_141590530*)a4__p;
     (void)a3;
-    float dx = this->leftVertexY - this->rightVertexY;
-    float dy = this->rightVertexX - this->leftVertexX;
+    float dx = this->leftVertex.y - this->rightVertex.y;
+    float dy = this->rightVertex.x - this->leftVertex.x;
     float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy)));
 
     float nx;
@@ -223,47 +223,47 @@ unsigned int BSOrientedBoxConstructor::CreateWireData_141590530(void* a2__p, voi
         }
     }
 
-    a2->data[0].x = ox + this->leftVertexX;
-    a2->data[0].y = oy + this->leftVertexY;
-    a2->data[0].z = oz + this->leftVertexZ;
+    a2->data[0].x = ox + this->leftVertex.x;
+    a2->data[0].y = oy + this->leftVertex.y;
+    a2->data[0].z = oz + this->leftVertex.z;
     _ReadWriteBarrier();
 
-    a2->data[1].x = ox + this->rightVertexX;
-    a2->data[1].y = oy + this->rightVertexY;
-    a2->data[1].z = oz + this->rightVertexZ;
+    a2->data[1].x = ox + this->rightVertex.x;
+    a2->data[1].y = oy + this->rightVertex.y;
+    a2->data[1].z = oz + this->rightVertex.z;
     _ReadWriteBarrier();
 
-    a2->data[2].x = this->rightVertexX - ox;
-    a2->data[2].y = this->rightVertexY - oy;
-    a2->data[2].z = oz + this->rightVertexZ;
+    a2->data[2].x = this->rightVertex.x - ox;
+    a2->data[2].y = this->rightVertex.y - oy;
+    a2->data[2].z = oz + this->rightVertex.z;
     _ReadWriteBarrier();
 
-    a2->data[3].x = this->leftVertexX - ox;
-    a2->data[3].y = this->leftVertexY - oy;
-    a2->data[3].z = oz + this->leftVertexZ;
+    a2->data[3].x = this->leftVertex.x - ox;
+    a2->data[3].y = this->leftVertex.y - oy;
+    a2->data[3].z = oz + this->leftVertex.z;
     _ReadWriteBarrier();
 
     a2->data[4] = a2->data[0];
     _ReadWriteBarrier();
 
-    a2->data[5].x = ox + this->leftVertexX;
-    a2->data[5].y = oy + this->leftVertexY;
-    a2->data[5].z = this->leftVertexZ;
+    a2->data[5].x = ox + this->leftVertex.x;
+    a2->data[5].y = oy + this->leftVertex.y;
+    a2->data[5].z = this->leftVertex.z;
     _ReadWriteBarrier();
 
-    a2->data[6].x = this->leftVertexX - ox;
-    a2->data[6].y = this->leftVertexY - oy;
-    a2->data[6].z = this->leftVertexZ;
+    a2->data[6].x = this->leftVertex.x - ox;
+    a2->data[6].y = this->leftVertex.y - oy;
+    a2->data[6].z = this->leftVertex.z;
     _ReadWriteBarrier();
 
-    a2->data[7].x = this->rightVertexX - ox;
-    a2->data[7].y = this->rightVertexY - oy;
-    a2->data[7].z = this->rightVertexZ;
+    a2->data[7].x = this->rightVertex.x - ox;
+    a2->data[7].y = this->rightVertex.y - oy;
+    a2->data[7].z = this->rightVertex.z;
     _ReadWriteBarrier();
 
-    a2->data[8].x = ox + this->rightVertexX;
-    a2->data[8].y = oy + this->rightVertexY;
-    a2->data[8].z = this->rightVertexZ;
+    a2->data[8].x = ox + this->rightVertex.x;
+    a2->data[8].y = oy + this->rightVertex.y;
+    a2->data[8].z = this->rightVertex.z;
     _ReadWriteBarrier();
 
     a2->data[9] = a2->data[5];

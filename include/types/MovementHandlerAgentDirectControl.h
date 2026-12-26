@@ -48,21 +48,15 @@ struct MovementHandlerAgentDirectControl : public MovementHandlerAgent {
     float stateMovementDirectionEulerY;       // 24  // src: FO4_PDB (confidence: high) MovementHandlerAgentDirectControl::State.MovementDirectionEuler.y (second part of the direction set by SetMovementDirection)
     float unk28;                              // 28
     float stateMovementSpeedMult;             // 2C  // src: FO4_PDB (confidence: high) MovementHandlerAgentDirectControl::State.fMovementSpeedMult (normalized speed stored in Init and returned by GetMovementSpeed)
-    float stateMovementRotationSpeedMultX;    // 30  // src: FO4_PDB (confidence: high) MovementHandlerAgentDirectControl::State.MovementRotationSpeedMult.x (set by SetRotationSpeed in both games)
-    float stateMovementRotationSpeedMultY;    // 34  // src: FO4_PDB (confidence: high) MovementHandlerAgentDirectControl::State.MovementRotationSpeedMult.y (set by SetRotationSpeed in both games)
-    float stateMovementRotationSpeedMultZ;    // 38  // src: FO4_PDB (confidence: high) MovementHandlerAgentDirectControl::State.MovementRotationSpeedMult.z (set by SetRotationSpeed in both games)
+    clib::NiPoint3 stateMovementRotationSpeedMult; // 30  NiPoint3  // src: FO4_PDB (confidence: high) MovementHandlerAgentDirectControl::State.MovementRotationSpeedMult (set by SetRotationSpeed in both games)
     int32_t stateMovementDirectionEulerTimeLeft; // 3C  std::int32_t  // src: FO4_PDB (confidence: high) MovementHandlerAgentDirectControl::State.fMovementDirectionEulerTimeLeft (zeroed by SetMovementDirection in both games)
     unsigned char _pad_40[0x4];
     uint32_t stateMovementRotationSpeedMultTimeLeft; // 44  std::uint32_t  // src: FO4_PDB (confidence: high) MovementHandlerAgentDirectControl::State.fMovementRotationSpeedMultTimeLeft (zeroed by SetRotationSpeed in both games)
     void* registerInterface;                  // 48  // src: FO4_PDB +0x48 (old: unk48)
     uint8_t lock[8];                          // 50  std::uint8_t [0x8]  // src: FO4_PDB +0x50 (old: unk50)
-    float targetMovementDirectionEulerX;      // 58  // src: FO4_PDB +0x58 (old: unk58)
-    float targetMovementDirectionEulerY;      // 5C  // src: FO4_PDB +0x5C (old: unk5C)
-    float targetMovementDirectionEulerZ;      // 60  // src: FO4_PDB +0x60 (old: unk60)
+    clib::NiPoint3 targetMovementDirectionEuler; // 58  NiPoint3  // src: FO4_PDB +0x58 (old: unk58, unk5C, unk60)
     uint32_t targetMovementSpeedMult;         // 64  std::uint32_t  // src: FO4_PDB +0x64 (old: unk64)
-    float targetMovementRotationSpeedMultX;   // 68  // src: FO4_PDB +0x68 (old: unk68)
-    float targetMovementRotationSpeedMultY;   // 6C  // src: FO4_PDB +0x6C (old: unk6C)
-    float targetMovementRotationSpeedMultZ;   // 70  // src: FO4_PDB +0x70 (old: unk70)
+    clib::NiPoint3 targetMovementRotationSpeedMult; // 68  NiPoint3  // src: FO4_PDB +0x68 (old: unk68, unk6C, unk70)
     unsigned char _pad_74[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -89,17 +83,11 @@ static_assert(offsetof(MovementHandlerAgentDirectControl, stateMovementDirection
 static_assert(offsetof(MovementHandlerAgentDirectControl, stateMovementDirectionEulerY) == 0x24, "MovementHandlerAgentDirectControl layout");
 static_assert(offsetof(MovementHandlerAgentDirectControl, unk28) == 0x28, "MovementHandlerAgentDirectControl layout");
 static_assert(offsetof(MovementHandlerAgentDirectControl, stateMovementSpeedMult) == 0x2C, "MovementHandlerAgentDirectControl layout");
-static_assert(offsetof(MovementHandlerAgentDirectControl, stateMovementRotationSpeedMultX) == 0x30, "MovementHandlerAgentDirectControl layout");
-static_assert(offsetof(MovementHandlerAgentDirectControl, stateMovementRotationSpeedMultY) == 0x34, "MovementHandlerAgentDirectControl layout");
-static_assert(offsetof(MovementHandlerAgentDirectControl, stateMovementRotationSpeedMultZ) == 0x38, "MovementHandlerAgentDirectControl layout");
+static_assert(offsetof(MovementHandlerAgentDirectControl, stateMovementRotationSpeedMult) == 0x30, "MovementHandlerAgentDirectControl layout");
 static_assert(offsetof(MovementHandlerAgentDirectControl, stateMovementDirectionEulerTimeLeft) == 0x3C, "MovementHandlerAgentDirectControl layout");
 static_assert(offsetof(MovementHandlerAgentDirectControl, stateMovementRotationSpeedMultTimeLeft) == 0x44, "MovementHandlerAgentDirectControl layout");
 static_assert(offsetof(MovementHandlerAgentDirectControl, registerInterface) == 0x48, "MovementHandlerAgentDirectControl layout");
 static_assert(offsetof(MovementHandlerAgentDirectControl, lock) == 0x50, "MovementHandlerAgentDirectControl layout");
-static_assert(offsetof(MovementHandlerAgentDirectControl, targetMovementDirectionEulerX) == 0x58, "MovementHandlerAgentDirectControl layout");
-static_assert(offsetof(MovementHandlerAgentDirectControl, targetMovementDirectionEulerY) == 0x5C, "MovementHandlerAgentDirectControl layout");
-static_assert(offsetof(MovementHandlerAgentDirectControl, targetMovementDirectionEulerZ) == 0x60, "MovementHandlerAgentDirectControl layout");
+static_assert(offsetof(MovementHandlerAgentDirectControl, targetMovementDirectionEuler) == 0x58, "MovementHandlerAgentDirectControl layout");
 static_assert(offsetof(MovementHandlerAgentDirectControl, targetMovementSpeedMult) == 0x64, "MovementHandlerAgentDirectControl layout");
-static_assert(offsetof(MovementHandlerAgentDirectControl, targetMovementRotationSpeedMultX) == 0x68, "MovementHandlerAgentDirectControl layout");
-static_assert(offsetof(MovementHandlerAgentDirectControl, targetMovementRotationSpeedMultY) == 0x6C, "MovementHandlerAgentDirectControl layout");
-static_assert(offsetof(MovementHandlerAgentDirectControl, targetMovementRotationSpeedMultZ) == 0x70, "MovementHandlerAgentDirectControl layout");
+static_assert(offsetof(MovementHandlerAgentDirectControl, targetMovementRotationSpeedMult) == 0x68, "MovementHandlerAgentDirectControl layout");

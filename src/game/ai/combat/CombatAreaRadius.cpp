@@ -107,14 +107,14 @@ unsigned int CombatAreaRadius::CheckStraightLine(const float* from /* src: GUESS
         float hitT;  // src: GUESS (low)
 
         diff.x = to[0] - from[0];
-        p.f2 = this->locationY;
+        p.f2 = this->location.y;
         p.f4 = this->combatAreaStandardRadius;
         diff.y = to[1] - from[1];
         p.f0 = g_InitCollisionPairDispatchTable_index;
         *(uint64_t*)&buf.data[4] = 0;
         diff.z = to[2] - from[2];
-        p.f1 = this->locationX;
-        p.f3 = this->locationZ;
+        p.f1 = this->location.x;
+        p.f3 = this->location.z;
         buf.data[0] = 0.0f;
         buf.data[1] = 0.0f;
         buf.data[2] = 0.0f;
@@ -179,9 +179,9 @@ long long CombatAreaRadius::SetupPathingRequest(Struct_14080ea70* a2) {
     retval = ((unsigned char (*)(void*, void*, float))(*(const CombatAreaRadius_vtbl**)this)->CheckLocation_6)(this, &((CombatPathingRequest*)a2)->start.location.location.x, actorRadius);  // src: GUESS (confidence: medium) (read off the code: member CombatPathingRequest)
     if ((unsigned char)retval) {
         adjustedRadius = actorRadius + this->combatAreaStandardRadius;
-        a2->unkA0 = *(unsigned int*)&this->locationX;
-        a2->unkA4 = this->locationY;
-        a2->unkA8 = this->locationZ;
+        a2->unkA0 = *(unsigned int*)&this->location.x;
+        a2->unkA4 = this->location.y;
+        a2->unkA8 = this->location.z;
         a2->unkAC = adjustedRadius;
     }
     if (resolvedRef) {
@@ -204,7 +204,7 @@ void CombatAreaRadius::Save(BGSSaveGameBuffer* stream /* src: GUESS (medium) */)
     BGSSaveGameBuffer_SaveDataEndian(stream, &this->isEnabled, 1u, 1u, flags);
     BGSSaveGameBuffer_SaveDataEndian(stream, &this->isActive, 1u, 1u, flags);
     AITimer_SaveGame((float*)&this->updateTimer, stream);
-    BGSWorldLocation_SaveGame((char*)&this->locationX, stream);
+    BGSWorldLocation_SaveGame((char*)&this->location, stream);
     BGSSaveGameBuffer_SaveDataEndian(stream, &this->combatAreaStandardRadius, 4u, 4u, flags);
 }
 
@@ -221,7 +221,7 @@ void CombatAreaRadius::Load(BGSLoadGameBuffer* stream /* src: GUESS (medium) */)
     stream->LoadDataEndian(&this->isEnabled, 1u);
     stream->LoadDataEndian(&this->isActive, 1u);
     AITimer_LoadGame((float*)&this->updateTimer, stream);
-    BGSWorldLocation_LoadGame(&this->locationX, stream);
+    BGSWorldLocation_LoadGame(&this->location.x, stream);
     stream->LoadDataEndian(&this->combatAreaStandardRadius, 4u);
 }
 

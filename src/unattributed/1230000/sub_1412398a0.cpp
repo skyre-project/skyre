@@ -128,7 +128,7 @@ extern "C" void sub_1412398a0(BSPathSmootherPOVSearch* self /* src: GUESS (mediu
 
     float radius = ((PathingRequest*)self->request)->actorAttributes.radius + 5.0f;  // src: GUESS (medium)
 
-    float* startPt = &self->startTriLocationLocationX;  // src: GUESS (medium)
+    float* startPt = &self->startTriLocationLocation.x;  // src: GUESS (medium)
     float startX = startPt[0];  // src: GUESS (medium)
     float startY = startPt[1];  // src: GUESS (medium)
 
@@ -152,7 +152,7 @@ extern "C" void sub_1412398a0(BSPathSmootherPOVSearch* self /* src: GUESS (mediu
     float curY = curPt[1];
     float inY = startY - curY;  // src: GUESS (medium)
 
-    float* endPt = &self->goalTriLocationLocationX;  // src: GUESS (medium)
+    float* endPt = &self->goalTriLocationLocation.x;  // src: GUESS (medium)
     float endX = endPt[0];  // src: GUESS (medium)
     float endY = endPt[1];  // src: GUESS (medium)
 

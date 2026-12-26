@@ -61,7 +61,7 @@ extern "C" char sub_140f248b0(
         return 0;
 
     __int64 boundB = shapeB->unk38;  // src: GUESS (low)
-    __int64 velA = (__int64)&shapeA->worldVelocityX;  // src: GUESS (low)
+    __int64 velA = (__int64)&shapeA->worldVelocity.x;  // src: GUESS (low)
     __int64 velB = (__int64)((Struct_140f248b0_shapeB*)shapeB)->unk24;  // src: GUESS (low)
 
     if (shapeA->modelABV) {

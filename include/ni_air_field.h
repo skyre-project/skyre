@@ -10,9 +10,9 @@ namespace ni_particles {
 static __forceinline ni_math::Point3 PlainWind(NiPSysAirFieldModifier& modifier, const clib::NiTransform& fieldToSystem, float time)
 {
     using namespace ni_math;
-    (Point3&)modifier.lastFieldPositionX = fieldToSystem.translate;
+    (Point3&)modifier.lastFieldPosition = fieldToSystem.translate;
     modifier.lastUpdateTime = time;
-    const Point3& ownDirection = (const Point3&)modifier.unitDirectionX;
+    const Point3& ownDirection = (const Point3&)modifier.unitDirection;
     const Point3 direction = modifier.inheritRotation ? Rotate(fieldToSystem.rotate, ownDirection) : ownDirection;
     return direction * modifier.magnitude;
 }

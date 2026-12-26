@@ -69,12 +69,12 @@ extern "C" void sub_14105a8a0(bhkRefObject* self, HavokCachedTransform* dest /* 
         if (refObjCopy) {
             Struct_14105a8a0_target* target = (Struct_14105a8a0_target*)sub_140b4d460(refObjCopy);  // src: GUESS (low) (child object, fields read by offset)
             if (target) {
-                dest->posX = bhkRigidBody_GetInverseMass((hkpMotion*)target);
+                dest->pos.x = bhkRigidBody_GetInverseMass((hkpMotion*)target);
                 _mm_storeu_ps(&((Struct_14105a8a0_dest_2*)dest)->unkC0, _mm_loadu_ps((float*)&target->unkA0));
                 unsigned t1 = (int)target->unkC4 << 16;
-                dest->posY = *(float*)&t1;
+                dest->pos.y = *(float*)&t1;
                 unsigned t2 = (int)target->unkC6 << 16;
-                dest->posZ = *(float*)&t2;
+                dest->pos.z = *(float*)&t2;
                 (*(void (**)(void*, void*))(*(char**)target + 0x28))(target, ((Struct_14105a8a0_dest_2*)dest)->unk90);
                 _mm_storeu_ps(&((Struct_14105a8a0_dest_2*)dest)->unkC0, _mm_loadu_ps((float*)&target->unkA0));
             }

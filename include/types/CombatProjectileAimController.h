@@ -62,24 +62,16 @@ struct CombatProjectileAimController : public CombatAimController {
     float anticipatedFireLocationX;           // 68  // src: FO4_PDB (confidence: high) CombatProjectileAimController::AnticipatedFireLocation.x (release point computed from the anticipated shooter location)
     float unk6C;                              // 6C
     float unk70;                              // 70
-    float anticipatedTargetLocationX;         // 74  // src: GUESS (confidence: high) (Set to where the aimed part of the moving target will be; passed as the target position) (old: anticipatedFireLocationX)
-    float anticipatedTargetLocationY;         // 78  // src: GUESS (confidence: high) (Y of the anticipated target point stored by CalculateAimLocation) (old: anticipatedFireLocationY)
-    float anticipatedTargetLocationZ;         // 7C  // src: GUESS (confidence: high) (Z of the anticipated target point stored by CalculateAimLocation) (old: anticipatedFireLocationZ)
-    float targetPartOffsetX;                  // 80  // src: GUESS (confidence: medium) (aimed body part location minus the target's own location)
-    float targetPartOffsetY;                  // 84  // src: GUESS (confidence: medium) (y of the aimed part's offset from the target's location)
-    float targetPartOffsetZ;                  // 88  // src: GUESS (confidence: medium) (z of the aimed part's offset from the target's location)
-    float targetLocationOffsetX;              // 8C  // src: FO4_PDB +0x8C
-    float targetLocationOffsetY;              // 90  // src: FO4_PDB +0x90
-    float targetLocationOffsetZ;              // 94  // src: FO4_PDB +0x94
+    clib::NiPoint3 anticipatedTargetLocation; // 74  NiPoint3  // src: GUESS (confidence: high) (x: Set to where the aimed part of the moving target will be; passed as the target position; y: Y of the anticipated target point stored by CalculateAimLocation; z: Z of the anticipated target point stored by CalculateAimLocation) (old: anticipatedFireLocationX, anticipatedFireLocationY, anticipatedFireLocationZ)
+    clib::NiPoint3 targetPartOffset;          // 80  NiPoint3  // src: GUESS (confidence: medium) (x: aimed body part location minus the target's own location; y: y of the aimed part's offset from the target's location; z: z of the aimed part's offset from the target's location)
+    clib::NiPoint3 targetLocationOffset;      // 8C  NiPoint3  // src: FO4_PDB +0x8C
     float releaseTime;                        // 98  // src: GUESS (confidence: high) (Added to flight time and used to anticipate the shooter; shouts store a release time here) (old: aimOffsetX)
     float rangeMaxRange;                      // 9C  // src: FO4_PDB (confidence: high) CombatProjectileAimController::Range.fMaxRange (set from the maximum range and saved just before the blocked time stamp)
     uint32_t aimVariance;                     // A0  std::uint32_t  // src: FO4_PDB (confidence: high) CombatProjectileAimController::fAimVariance (4 bytes saved right after the offset vectors in SaveGame and LoadGame)
     unsigned char _pad_A4[0x4];
     void* fireNode;                           // A8  // src: FO4_PDB +0xA8
     float blockedTimeStamp;                   // B0  // src: FO4_PDB (confidence: medium) CombatProjectileAimController::fBlockedTimeStamp
-    float releaseOffsetX;                     // B4  // src: GUESS (confidence: high) (x of the offset CalculateReleaseOffset computes, caches and returns)
-    float releaseOffsetY;                     // B8  // src: GUESS (confidence: high) (y of the offset CalculateReleaseOffset computes, caches and returns)
-    float releaseOffsetZ;                     // BC  // src: GUESS (confidence: high) (z of the offset CalculateReleaseOffset computes, caches and returns)
+    clib::NiPoint3 releaseOffset;             // B4  NiPoint3  // src: GUESS (confidence: high) (x: x of the offset CalculateReleaseOffset computes, caches and returns; y: y of the offset CalculateReleaseOffset computes, caches and returns; z: z of the offset CalculateReleaseOffset computes, caches and returns)
     float releaseOffsetTime;                  // C0  // src: GUESS (confidence: high) (AI timer value when the offset was cached; recomputed when it differs)
     unsigned char _pad_C4[0x4];
     clib::BSFixedString fireNodeName;         // C8  BSFixedString  // src: FO4_PDB +0xC8
@@ -107,9 +99,9 @@ static_assert(sizeof(CombatProjectileAimController) == 0xD0, "CombatProjectileAi
 static_assert(offsetof(CombatProjectileAimController, _refCount) == 0x08, "CombatProjectileAimController layout");
 static_assert(offsetof(CombatProjectileAimController, unk0C) == 0x0C, "CombatProjectileAimController layout");
 static_assert(offsetof(CombatProjectileAimController, unk10) == 0x10, "CombatProjectileAimController layout");
-static_assert(offsetof(CombatProjectileAimController, targetLocationX) == 0x18, "CombatProjectileAimController layout");
-static_assert(offsetof(CombatProjectileAimController, targetLocationY) == 0x1C, "CombatProjectileAimController layout");
-static_assert(offsetof(CombatProjectileAimController, targetLocationZ) == 0x20, "CombatProjectileAimController layout");
+static_assert(offsetof(CombatProjectileAimController, targetLocation.x) == 0x18, "CombatProjectileAimController layout");
+static_assert(offsetof(CombatProjectileAimController, targetLocation.y) == 0x1C, "CombatProjectileAimController layout");
+static_assert(offsetof(CombatProjectileAimController, targetLocation.z) == 0x20, "CombatProjectileAimController layout");
 static_assert(offsetof(CombatProjectileAimController, combatController) == 0x28, "CombatProjectileAimController layout");
 static_assert(offsetof(CombatProjectileAimController, targetHandle) == 0x30, "CombatProjectileAimController layout");
 static_assert(offsetof(CombatProjectileAimController, priority) == 0x34, "CombatProjectileAimController layout");
@@ -127,22 +119,14 @@ static_assert(offsetof(CombatProjectileAimController, unk64) == 0x64, "CombatPro
 static_assert(offsetof(CombatProjectileAimController, anticipatedFireLocationX) == 0x68, "CombatProjectileAimController layout");
 static_assert(offsetof(CombatProjectileAimController, unk6C) == 0x6C, "CombatProjectileAimController layout");
 static_assert(offsetof(CombatProjectileAimController, unk70) == 0x70, "CombatProjectileAimController layout");
-static_assert(offsetof(CombatProjectileAimController, anticipatedTargetLocationX) == 0x74, "CombatProjectileAimController layout");
-static_assert(offsetof(CombatProjectileAimController, anticipatedTargetLocationY) == 0x78, "CombatProjectileAimController layout");
-static_assert(offsetof(CombatProjectileAimController, anticipatedTargetLocationZ) == 0x7C, "CombatProjectileAimController layout");
-static_assert(offsetof(CombatProjectileAimController, targetPartOffsetX) == 0x80, "CombatProjectileAimController layout");
-static_assert(offsetof(CombatProjectileAimController, targetPartOffsetY) == 0x84, "CombatProjectileAimController layout");
-static_assert(offsetof(CombatProjectileAimController, targetPartOffsetZ) == 0x88, "CombatProjectileAimController layout");
-static_assert(offsetof(CombatProjectileAimController, targetLocationOffsetX) == 0x8C, "CombatProjectileAimController layout");
-static_assert(offsetof(CombatProjectileAimController, targetLocationOffsetY) == 0x90, "CombatProjectileAimController layout");
-static_assert(offsetof(CombatProjectileAimController, targetLocationOffsetZ) == 0x94, "CombatProjectileAimController layout");
+static_assert(offsetof(CombatProjectileAimController, anticipatedTargetLocation) == 0x74, "CombatProjectileAimController layout");
+static_assert(offsetof(CombatProjectileAimController, targetPartOffset) == 0x80, "CombatProjectileAimController layout");
+static_assert(offsetof(CombatProjectileAimController, targetLocationOffset) == 0x8C, "CombatProjectileAimController layout");
 static_assert(offsetof(CombatProjectileAimController, releaseTime) == 0x98, "CombatProjectileAimController layout");
 static_assert(offsetof(CombatProjectileAimController, rangeMaxRange) == 0x9C, "CombatProjectileAimController layout");
 static_assert(offsetof(CombatProjectileAimController, aimVariance) == 0xA0, "CombatProjectileAimController layout");
 static_assert(offsetof(CombatProjectileAimController, fireNode) == 0xA8, "CombatProjectileAimController layout");
 static_assert(offsetof(CombatProjectileAimController, blockedTimeStamp) == 0xB0, "CombatProjectileAimController layout");
-static_assert(offsetof(CombatProjectileAimController, releaseOffsetX) == 0xB4, "CombatProjectileAimController layout");
-static_assert(offsetof(CombatProjectileAimController, releaseOffsetY) == 0xB8, "CombatProjectileAimController layout");
-static_assert(offsetof(CombatProjectileAimController, releaseOffsetZ) == 0xBC, "CombatProjectileAimController layout");
+static_assert(offsetof(CombatProjectileAimController, releaseOffset) == 0xB4, "CombatProjectileAimController layout");
 static_assert(offsetof(CombatProjectileAimController, releaseOffsetTime) == 0xC0, "CombatProjectileAimController layout");
 static_assert(offsetof(CombatProjectileAimController, fireNodeName) == 0xC8, "CombatProjectileAimController layout");

@@ -40,7 +40,7 @@ long long NiPSysGravityFieldModifier::CopyMembers(NiPSysGravityFieldModifier* pk
     SKD_FN(140fb04c0);
     // base-class serializer runs first, then the member at +0x50 is streamed
     NiPSysFieldModifier_CopyMembers(this, pkDest, (NiCloningProcess*)kCloning);
-    return NiPSysGravityFieldModifier_SetDirection(pkDest, reinterpret_cast<long long>(&this->directionX));
+    return NiPSysGravityFieldModifier_SetDirection(pkDest, reinterpret_cast<long long>(&this->direction.x));
 }
 
 // sub_140fb0f80  name: NiPSysGravityFieldModifier::SetDirection  // src: FO4_PDB (NiPSysGravityFieldModifier::SetDirection, name bridge: our GUESS name, sim 0.97, call graph consistent)
@@ -48,14 +48,14 @@ long long NiPSysGravityFieldModifier::CopyMembers(NiPSysGravityFieldModifier* pk
 void NiPSysGravityFieldModifier::SetDirection(unsigned int* kDirection /* name src: FO4_PDB */) {
     SKD_FN(140fb0f80);
     // Raw bit copies of the source vec3 into two float triples (unk50 and unk5C).
-    *(unsigned int*)&this->directionX = kDirection[0];
-    *(unsigned int*)&this->directionY = kDirection[1];
-    *(unsigned int*)&this->directionZ = kDirection[2];
-    *(unsigned int*)&this->unitDirectionX = kDirection[0];
-    *(unsigned int*)&this->unitDirectionY = kDirection[1];
-    *(unsigned int*)&this->unitDirectionZ = kDirection[2];
-    NiPoint3_Unitize((NiPoint3*)&this->unitDirectionX);
-    float* dir = &this->unitDirectionX;  // src: GUESS (medium) normalized direction triple
+    *(unsigned int*)&this->direction.x = kDirection[0];
+    *(unsigned int*)&this->direction.y = kDirection[1];
+    *(unsigned int*)&this->direction.z = kDirection[2];
+    *(unsigned int*)&this->unitDirection.x = kDirection[0];
+    *(unsigned int*)&this->unitDirection.y = kDirection[1];
+    *(unsigned int*)&this->unitDirection.z = kDirection[2];
+    NiPoint3_Unitize((NiPoint3*)&this->unitDirection);
+    float* dir = &this->unitDirection.x;  // src: GUESS (medium) normalized direction triple
     if (NiPoint3_ZERO == dir[0] && g_HighProcessData_ctor_float == dir[1] && g_HighProcessData_ctor_float_2 == dir[2]) {
         // Flip the sign bit of each component.
         __m128 m = _mm_load_ss(&kMask_AllS_copy3);

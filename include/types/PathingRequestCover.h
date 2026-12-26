@@ -54,12 +54,8 @@ struct PathingRequestCover : public PathingRequest {
     uint8_t sortDistanceFromTarget;           // 120  std::uint8_t  // src: FNV_XBOX_PDB +0x120 (old: unk120)
     uint8_t hideCover;                        // 121  std::uint8_t  // src: FNV_XBOX_PDB +0x121 (old: unk121)
     unsigned char _pad_122[0x2];
-    float distanceProjectionVectorX;          // 124  // src: FNV_XBOX_PDB +0x124 (old: unk124)
-    float distanceProjectionVectorY;          // 128  // src: FNV_XBOX_PDB +0x128 (old: unk128)
-    float distanceProjectionVectorZ;          // 12C  // src: FNV_XBOX_PDB +0x12C (old: unk12C)
-    float actorLocationX;                     // 130  // src: FNV_XBOX_PDB +0x130 (old: unk130)
-    float actorLocationY;                     // 134  // src: FNV_XBOX_PDB +0x134 (old: unk134)
-    float actorLocationZ;                     // 138  // src: FNV_XBOX_PDB +0x138 (old: unk138)
+    clib::NiPoint3 distanceProjectionVector;  // 124  NiPoint3  // src: FNV_XBOX_PDB +0x124 (old: unk124, unk128, unk12C)
+    clib::NiPoint3 actorLocation;             // 130  NiPoint3  // src: FNV_XBOX_PDB +0x130 (old: unk130, unk134, unk138)
     unsigned char _pad_13C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -91,9 +87,5 @@ static_assert(offsetof(PathingRequestCover, findBehindTarget) == 0x11E, "Pathing
 static_assert(offsetof(PathingRequestCover, sortFarthestFirst) == 0x11F, "PathingRequestCover layout");
 static_assert(offsetof(PathingRequestCover, sortDistanceFromTarget) == 0x120, "PathingRequestCover layout");
 static_assert(offsetof(PathingRequestCover, hideCover) == 0x121, "PathingRequestCover layout");
-static_assert(offsetof(PathingRequestCover, distanceProjectionVectorX) == 0x124, "PathingRequestCover layout");
-static_assert(offsetof(PathingRequestCover, distanceProjectionVectorY) == 0x128, "PathingRequestCover layout");
-static_assert(offsetof(PathingRequestCover, distanceProjectionVectorZ) == 0x12C, "PathingRequestCover layout");
-static_assert(offsetof(PathingRequestCover, actorLocationX) == 0x130, "PathingRequestCover layout");
-static_assert(offsetof(PathingRequestCover, actorLocationY) == 0x134, "PathingRequestCover layout");
-static_assert(offsetof(PathingRequestCover, actorLocationZ) == 0x138, "PathingRequestCover layout");
+static_assert(offsetof(PathingRequestCover, distanceProjectionVector) == 0x124, "PathingRequestCover layout");
+static_assert(offsetof(PathingRequestCover, actorLocation) == 0x130, "PathingRequestCover layout");

@@ -5968,25 +5968,25 @@ void Actor::CalculateDetectionFormula(Actor* target /* src: GUESS (high) */, int
             if (soundEvt->soundId >= iSoundLevelVeryLoud)
                 maxSoundDist *= fDetectEventDistanceVeryLoudMult;
 
-            float dz = soundEvt->posZ - this->data.location.z;
-            float dy = soundEvt->posY - this->data.location.y;
-            float dx = soundEvt->posX - this->data.location.x;
+            float dz = soundEvt->pos.z - this->data.location.z;
+            float dy = soundEvt->pos.y - this->data.location.y;
+            float dx = soundEvt->pos.x - this->data.location.x;
             float sDistSq = dx * dx + dy * dy + dz * dz;
 
             if (sDistSq < maxSoundDist * maxSoundDist) {
                 bool losClear = true;
                 float hitPos[3] = {0.0f, 0.0f, 0.0f};
-                if (this->CalculateLOS(&soundEvt->posX, hitPos, twoPi)) {
-                    float hdz = hitPos[2] - soundEvt->posZ;
-                    float hdy = hitPos[1] - soundEvt->posY;
-                    float hdx = hitPos[0] - soundEvt->posX;
+                if (this->CalculateLOS(&soundEvt->pos.x, hitPos, twoPi)) {
+                    float hdz = hitPos[2] - soundEvt->pos.z;
+                    float hdy = hitPos[1] - soundEvt->pos.y;
+                    float hdx = hitPos[0] - soundEvt->pos.x;
                     losClear = !((hdx * hdx + hdy * hdy + hdz * hdz) >= kFloat_25);
                 }
 
                 int inCone = 0;
                 if (losClear) {
                     float coneLim = fDetectionViewCone;
-                    if (Actor_CalculateViewDelta(this, &soundEvt->posX) < coneLim * half)
+                    if (Actor_CalculateViewDelta(this, &soundEvt->pos.x) < coneLim * half)
                         inCone = 1;
                 }
 
@@ -5998,9 +5998,9 @@ void Actor::CalculateDetectionFormula(Actor* target /* src: GUESS (high) */, int
 
                 if (sub_14041d230(this, target, sneakSkill, losClear, sDist, 0, factor, isState1C000, bEa000, vfunc718, soundEvt->soundId, inCone, isInterior) > 0) {
                     resultVal = 0;
-                    outX = soundEvt->posX;
-                    outY = soundEvt->posY;
-                    outZ = soundEvt->posZ;
+                    outX = soundEvt->pos.x;
+                    outY = soundEvt->pos.y;
+                    outZ = soundEvt->pos.z;
                     goto done;
                 }
             }

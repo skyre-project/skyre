@@ -15,9 +15,9 @@ void NiBSPNode::CopyMembers(NiBSPNode* dst /* src: GUESS (high) */, NiCloningPro
     SKD_FN(140f10240);
     this->NiNode::CopyMembers(dst, ctx);
     // Fields at 0x128-0x134 are copied as raw 32-bit words, not as floats, so the copy stays integer moves.
-    dst->modelPlaneNormalX = this->modelPlaneNormalX;
-    dst->modelPlaneNormalY = this->modelPlaneNormalY;
-    dst->modelPlaneNormalZ = this->modelPlaneNormalZ;
+    dst->modelPlaneNormal.x = this->modelPlaneNormal.x;
+    dst->modelPlaneNormal.y = this->modelPlaneNormal.y;
+    dst->modelPlaneNormal.z = this->modelPlaneNormal.z;
     dst->modelPlaneConstant = this->modelPlaneConstant;
 }
 

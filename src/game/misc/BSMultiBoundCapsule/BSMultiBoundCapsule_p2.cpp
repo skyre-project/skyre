@@ -11,12 +11,12 @@ extern "C" long long BSMultiBoundShape_CopyMembers(BSMultiBoundShape* a, BSMulti
 unsigned int BSMultiBoundCapsule::CopyMembers(BSMultiBoundCapsule* pDest /* name src: FO4_PDB */, NiCloningProcess* r8) {
     SKD_FN(141002480);
     BSMultiBoundShape_CopyMembers(this, pDest, r8);
-    pDest->pointAX = this->pointAX;
-    pDest->pointAY = this->pointAY;
-    pDest->pointAZ = this->pointAZ;
-    pDest->pointBX = this->pointBX;
-    pDest->pointBY = this->pointBY;
-    pDest->pointBZ = this->pointBZ;
+    pDest->pointA.x = this->pointA.x;
+    pDest->pointA.y = this->pointA.y;
+    pDest->pointA.z = this->pointA.z;
+    pDest->pointB.x = this->pointB.x;
+    pDest->pointB.y = this->pointB.y;
+    pDest->pointB.z = this->pointB.z;
     unsigned int ret /* this: GUESS (low) */ = *(uint32_t*)&this->radius;
     *(uint32_t*)&pDest->radius = ret;
     return ret;  // this: GUESS (low)

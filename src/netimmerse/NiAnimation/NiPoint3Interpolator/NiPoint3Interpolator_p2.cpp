@@ -43,9 +43,9 @@ unsigned int NiPoint3Interpolator::CopyMembers(NiPoint3Interpolator* pkDest /* n
     SKD_FN(140f84940);
     NiKeyBasedInterpolator_CopyMembers(this, pkDest, kCloning);
     // float fields are copied as raw 32-bit words
-    pkDest->point3ValueX = this->point3ValueX;
-    pkDest->point3ValueY = this->point3ValueY;
-    pkDest->point3ValueZ = this->point3ValueZ;
+    pkDest->point3Value.x = this->point3Value.x;
+    pkDest->point3Value.y = this->point3Value.y;
+    pkDest->point3Value.z = this->point3Value.z;
     NiPosData* oldData = pkDest->point3Data;  // this: GUESS (medium)
     NiPosData* newData = this->point3Data;  // this: GUESS (medium)
     if (oldData != newData) {
@@ -76,9 +76,9 @@ NiPoint3Interpolator* NiPoint3Interpolator::CreateObject() {
     if (interp) {
         interp->Construct_140f6e9c0();
         (*(void**)interp) = NiPoint3Interpolator_vftable;
-        interp->point3ValueX = NiInterpolator_INVALID_POINT3;
-        interp->point3ValueY = g_NiBlendPoint3Interpolator_Update3_float;
-        interp->point3ValueZ = g_NiBlendPoint3Interpolator_Update3_float_2;
+        interp->point3Value.x = NiInterpolator_INVALID_POINT3;
+        interp->point3Value.y = g_NiBlendPoint3Interpolator_Update3_float;
+        interp->point3Value.z = g_NiBlendPoint3Interpolator_Update3_float_2;
         interp->point3Data = nullptr;
         interp->lastIdx = 0;
         return interp;
@@ -99,9 +99,9 @@ NiPoint3Interpolator* NiPoint3Interpolator::CreateObject_140f851c0() {
     if (interp) {
         interp->Construct_140f6e9c0();
         (*(void**)interp) = NiPoint3Interpolator_vftable;
-        interp->point3ValueX = NiInterpolator_INVALID_POINT3;
-        interp->point3ValueY = g_NiBlendPoint3Interpolator_Update3_float;
-        interp->point3ValueZ = g_NiBlendPoint3Interpolator_Update3_float_2;
+        interp->point3Value.x = NiInterpolator_INVALID_POINT3;
+        interp->point3Value.y = g_NiBlendPoint3Interpolator_Update3_float;
+        interp->point3Value.z = g_NiBlendPoint3Interpolator_Update3_float_2;
         interp->point3Data = nullptr;
         interp->lastIdx = 0;
         return interp;

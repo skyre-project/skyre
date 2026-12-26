@@ -680,9 +680,9 @@ CombatTargetLocationSearch* CombatTargetLocationSearch::Construct(Actor* targetO
     BSTArrayHeapAllocator_ctor((char*)&self->goalLocationArray);  // src: GUESS (low)
     BSTArrayBase_ctor((char*)&self->goalLocationArray.size);  // src: GUESS (low)
     *(void**)&self->actorHandle = 0;
-    this->targetLocationX = NiPoint3_ZERO;
-    this->targetLocationY = g_HighProcessData_ctor_float;
-    this->targetLocationZ = g_HighProcessData_ctor_float_2;
+    this->targetLocation.x = NiPoint3_ZERO;
+    this->targetLocation.y = g_HighProcessData_ctor_float;
+    this->targetLocation.z = g_HighProcessData_ctor_float_2;
     this->distance = searchRadius;
     this->state = 0;
     this->goalLocationIndex = 0xFFFFFFFFu;
@@ -731,7 +731,7 @@ void CombatTargetLocationSearch::Save(BGSSaveGameBuffer* stream /* src: GUESS (m
     WriteHandleRef((char*)stream, this->actorHandle);
     WriteHandleRef((char*)stream, this->targetHandle);
     BGSSaveGameBuffer_SaveFormID_39a80(stream, this->targetID, 0);
-    BGSSaveGameBuffer_SaveDataEndian(stream, &this->targetLocationX, 0xc, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(stream, &this->targetLocation.x, 0xc, 4, 0);
     BGSSaveGameBuffer_SaveDataEndian(stream, &this->distance, 4, 4, 0);
     BGSSaveGameBuffer_SaveDataEndian(stream, &this->actorSize, 4, 4, 0);
     BGSSaveGameBuffer_SaveDataEndian(stream, &this->state, 4, 4, 0);
@@ -806,7 +806,7 @@ void CombatTargetLocationSearch::LoadGame_14085a3c0(BGSLoadGameBuffer* stream /*
     this->actorHandle = ReadActorHandle((char*)stream);
     this->targetHandle = ReadActorHandle((char*)stream);
     stream->ReadTag3((int*)&this->targetID);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &this->targetLocationX, 0xc, 4);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &this->targetLocation.x, 0xc, 4);
     BGSLoadGameBuffer_LoadDataEndian(stream, &this->distance, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(stream, &this->actorSize, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(stream, &this->state, 4, 4);
@@ -992,9 +992,9 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
 
     Opaque_140859230_posPtr* posPtr = (Opaque_140859230_posPtr*)&((BSPathingRequest*)actor->request)->goal.location;  // src: GUESS (medium)
     float* pos = (float*)posPtr;  // src: GUESS (medium)
-    this->targetLocationX = pos[0];
-    this->targetLocationY = pos[1];
-    this->targetLocationZ = pos[2];
+    this->targetLocation.x = pos[0];
+    this->targetLocation.y = pos[1];
+    this->targetLocation.z = pos[2];
 
     RefGuard ref;
     ((bool (*)(unsigned* handle, char** out))sub_14018ff80)(&this->targetHandle, &ref.ptr);
@@ -1145,9 +1145,9 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
             float v113 = v38 * fCombatTargetLocationMinDistanceMult;
 
             float* actorXf = (float*)actor->request;  // src: GUESS (medium)
-            float v115 = (this->targetLocationZ + actorXf[6]) - refPtr->data.location.z;
-            float v116 = (this->targetLocationY + actorXf[5]) - refPtr->data.location.y;
-            float v117 = (this->targetLocationX + actorXf[4]) - refPtr->data.location.x;
+            float v115 = (this->targetLocation.z + actorXf[6]) - refPtr->data.location.z;
+            float v116 = (this->targetLocation.y + actorXf[5]) - refPtr->data.location.y;
+            float v117 = (this->targetLocation.x + actorXf[4]) - refPtr->data.location.x;
 
             float best_dist = kFloat_Max;
             unsigned int best_idx = 0xFFFFFFFF;
@@ -1209,7 +1209,7 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                                 char* water_sys = (char*)&((Pathing*)Pathing_pInstance)->__vftable_BSPathingCellManager_;
                                 float water_h = ((BSPathingCellManager*)water_sys)->GetWaterHeight((void*)&rg.col);  // class: GUESS (confidence: medium) (read, not recorded)
                                 float char_h = ((BSPathingRequest*)actor->request)->actorAttributes.height * half;
-                                float max_z = (fCombatTargetLocationSwimmingOffset - char_h) + this->targetLocationZ;
+                                float max_z = (fCombatTargetLocationSwimmingOffset - char_h) + this->targetLocation.z;
                                 v60 = (BSNavmesh*)hit.obj;
                                 if (max_z < water_h)
                                     hit.z = max_z;
@@ -1322,9 +1322,9 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                     CombatPathBuilder* unk160 = (CombatPathBuilder*)*(char**)&actor->builder;
                     if (CombatNavmeshSearch_HasReachableNavmeshPath(unk160, (long long)(&unk160->startLocation[0]), brg.col.data) && ((bool (*)(CombatTargetLocationSearch* a1, unsigned int a2))CombatTargetLocationSearch_ReserveGoalLocation)(this, best_idx)) {
                         float delta[3];
-                        delta[0] = actorXf[4] - this->targetLocationX;
-                        delta[1] = actorXf[5] - this->targetLocationY;
-                        delta[2] = actorXf[6] - this->targetLocationZ;
+                        delta[0] = actorXf[4] - this->targetLocation.x;
+                        delta[1] = actorXf[5] - this->targetLocation.y;
+                        delta[2] = actorXf[6] - this->targetLocation.z;
                         float scale = fCombatTargetLocationRepositionAngleMult;
                         char* elem_base = (char*)this->goalLocationArray.data;
                         float ang = NiPoint3_GetUnclampedZAngleFromVector(delta);
@@ -1358,9 +1358,9 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                             delta[1] = ny;
                             delta[0] = nx;
                             float r = this->distance;
-                            float px = r * nx + this->targetLocationX;
-                            float py = r * ny + this->targetLocationY;
-                            float pz = r * nz + this->targetLocationZ;
+                            float px = r * nx + this->targetLocation.x;
+                            float py = r * ny + this->targetLocation.y;
+                            float pz = r * nz + this->targetLocation.z;
                             Struct_140859230_dst* dst = (Struct_140859230_dst*)((char*)this->goalLocationArray.data + off);
                             dst->unk14 = px;
                             dst->unk18 = py;
@@ -1397,9 +1397,9 @@ bool CombatTargetLocationSearch::ReserveGoalLocation(unsigned int nodeIndex /* s
         if (sp.p) {
             this->goalLocationIndex = nodeIndex;
             char* base = (char*)this->goalLocationArray.data;  // src: GUESS (medium) same array as nodeArray, reloaded
-            float z = ((Struct_140859e80_base*)((char*)base + byteOffset))->unk1C - this->targetLocationZ;  // src: GUESS (low)
-            float y = ((Struct_140859e80_base*)((char*)base + byteOffset))->unk18 - this->targetLocationY;  // src: GUESS (low)
-            float x = ((Struct_140859e80_base*)((char*)base + byteOffset))->unk14 - this->targetLocationX;  // src: GUESS (low)
+            float z = ((Struct_140859e80_base*)((char*)base + byteOffset))->unk1C - this->targetLocation.z;  // src: GUESS (low)
+            float y = ((Struct_140859e80_base*)((char*)base + byteOffset))->unk18 - this->targetLocation.y;  // src: GUESS (low)
+            float x = ((Struct_140859e80_base*)((char*)base + byteOffset))->unk14 - this->targetLocation.x;  // src: GUESS (low)
             ((Struct_140859e80_p*)sp.p)->unk28 = x;
             ((Struct_140859e80_p*)sp.p)->unk2C = y;
             ((Struct_140859e80_p*)sp.p)->unk30 = z;
@@ -1408,10 +1408,10 @@ bool CombatTargetLocationSearch::ReserveGoalLocation(unsigned int nodeIndex /* s
             LockGuard_140859e80 lg((volatile unsigned long*)&this->resultLock);  // src: GUESS (medium) RAII guard over this+0x70 lock
             CombatProjectileAimController* target = (CombatProjectileAimController*)*(char**)&this->targetLocationSearchResult;  // src: GUESS (medium) holder object that receives the node
             if (target) {
-                RefObj* old = *(RefObj**)&target->targetLocationX;  // src: GUESS (medium) previous holder
+                RefObj* old = *(RefObj**)&target->targetLocation.x;  // src: GUESS (medium) previous holder
                 if (old != sp.p) {
                     _InterlockedIncrement(&sp.p->refCount);
-                    *(RefObj**)&target->targetLocationX = sp.p;
+                    *(RefObj**)&target->targetLocation.x = sp.p;
                     if (old) {
                         if (_InterlockedExchangeAdd(&old->refCount, -1) == 1) {
                             ((NiRefObject*)old)->DeleteThis();

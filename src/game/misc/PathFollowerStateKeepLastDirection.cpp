@@ -59,9 +59,9 @@ PathFollowerStateKeepLastDirection* PathFollowerStateKeepLastDirection::Construc
     SKD_FN(141246af0);
     IPathFollowerState_ctor((void**)this);  // src: GUESS (low)
     *(void**)this = PathFollowerStateKeepLastDirection_vftable;
-    this->lastDirectionEulerX = NiPoint3_ZERO;
-    this->lastDirectionEulerY = g_HighProcessData_ctor_float;
-    this->lastDirectionEulerZ = g_HighProcessData_ctor_float_2;
+    this->lastDirectionEuler.x = NiPoint3_ZERO;
+    this->lastDirectionEuler.y = g_HighProcessData_ctor_float;
+    this->lastDirectionEuler.z = g_HighProcessData_ctor_float_2;
     *(unsigned int*)&this->lastSpeed = 0;
     this->checkEndReachedFunctor = 0;
     return this;  // src: GUESS (low)
@@ -70,7 +70,7 @@ PathFollowerStateKeepLastDirection* PathFollowerStateKeepLastDirection::Construc
 // sub_141246ba0  name: PathFollowerStateKeepLastDirection::Update  // src: FO4_PDB (PathFollowerStateKeepLastDirection::Update, grow rv6 G2)
 long long PathFollowerStateKeepLastDirection::Update(Struct_141246ba0* owner /* src: GUESS (medium) */, char* outState /* src: GUESS (medium) */) {
     SKD_FN(141246ba0);
-    __m128i stateCopy = _mm_loadu_si128((__m128i*)&this->lastDirectionEulerX);  // src: GUESS (low)
+    __m128i stateCopy = _mm_loadu_si128((__m128i*)&this->lastDirectionEuler.x);  // src: GUESS (low)
     *(int*)outState = 0x3F800000;
     _mm_storeu_si128((__m128i*)&((Struct_141246ba0_outState*)outState)->unk04[0], stateCopy);
     BSPathingRequest* ownerRef = (BSPathingRequest*)owner->unk18;  // src: GUESS (low)
@@ -101,11 +101,11 @@ long long PathFollowerStateKeepLastDirection::Update(Struct_141246ba0* owner /* 
 long long PathFollowerStateKeepLastDirection::SaveGame(PathingStreamSaveGame* arStream /* name src: FO4_PDB */, void* arFunctorMapper /* name src: FO4_PDB */) {
     SKD_FN(141246c80);
     char* targetVtbl = *(char**)arStream;  // src: GUESS (medium)  // target's vtable pointer, reloaded before each vcall
-    (*(void (**)(void*, float))(targetVtbl + 0x8))(arStream, this->lastDirectionEulerX);
+    (*(void (**)(void*, float))(targetVtbl + 0x8))(arStream, this->lastDirectionEuler.x);
     targetVtbl = *(char**)arStream;
-    (*(void (**)(void*, float))(targetVtbl + 0x8))(arStream, this->lastDirectionEulerY);
+    (*(void (**)(void*, float))(targetVtbl + 0x8))(arStream, this->lastDirectionEuler.y);
     targetVtbl = *(char**)arStream;
-    (*(void (**)(void*, float))(targetVtbl + 0x8))(arStream, this->lastDirectionEulerZ);
+    (*(void (**)(void*, float))(targetVtbl + 0x8))(arStream, this->lastDirectionEuler.z);
     targetVtbl = *(char**)arStream;
     (*(void (**)(void*, float))(targetVtbl + 0x8))(arStream, this->lastSpeed);
     char* getterVtbl = *(char**)arFunctorMapper;  // src: GUESS (medium)  // getter's vtable pointer
@@ -119,9 +119,9 @@ long long PathFollowerStateKeepLastDirection::SaveGame(PathingStreamSaveGame* ar
 void* PathFollowerStateKeepLastDirection::LoadGame(PathingStreamLoadGame* stream /* src: GUESS (high) */, void* ctx /* src: GUESS (low) */) {
     SKD_FN(141246d00);
     // stream vtbl slot 0x08: read a 32-bit value into each field at +0x08..+0x14
-    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->lastDirectionEulerX);
-    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->lastDirectionEulerY);
-    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->lastDirectionEulerZ);
+    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->lastDirectionEuler.x);
+    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->lastDirectionEuler.y);
+    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->lastDirectionEuler.z);
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->lastSpeed);
     uint32_t index = 0xFFFFFFFFu;  // src: GUESS (medium) -- sentinel "no index" default, then read from stream
     stream->DoRead_4(&index);

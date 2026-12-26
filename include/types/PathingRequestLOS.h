@@ -45,9 +45,7 @@ struct PathingRequestLOS : public PathingRequest {
     void* losGridMap;                         // 100  // src: FNV_XBOX_PDB +0x100 (old: unk100)
     clib::BSTArray<void> ignoreLocations;     // 108  BSTArray<void>  // src: FNV_XBOX_PDB +0x108 (old: unk108)
     float ignoreLocationRadius;               // 120  // src: FNV_XBOX_PDB +0x120 (old: unk120)
-    float searchCenterX;                      // 124  // src: FNV_XBOX_PDB +0x124 (old: unk124)
-    float searchCenterY;                      // 128  // src: FNV_XBOX_PDB +0x128 (old: unk128)
-    float searchCenterZ;                      // 12C  // src: FNV_XBOX_PDB +0x12C (old: unk12C)
+    clib::NiPoint3 searchCenter;              // 124  NiPoint3  // src: FNV_XBOX_PDB +0x124 (old: unk124, unk128, unk12C)
     float searchCenterRadius;                 // 130  // src: FNV_XBOX_PDB +0x130 (old: unk130)
     unsigned char _pad_134[0x4];
 
@@ -75,7 +73,5 @@ static_assert(offsetof(PathingRequestLOS, defaultParameters) == 0xF8, "PathingRe
 static_assert(offsetof(PathingRequestLOS, losGridMap) == 0x100, "PathingRequestLOS layout");
 static_assert(offsetof(PathingRequestLOS, ignoreLocations) == 0x108, "PathingRequestLOS layout");
 static_assert(offsetof(PathingRequestLOS, ignoreLocationRadius) == 0x120, "PathingRequestLOS layout");
-static_assert(offsetof(PathingRequestLOS, searchCenterX) == 0x124, "PathingRequestLOS layout");
-static_assert(offsetof(PathingRequestLOS, searchCenterY) == 0x128, "PathingRequestLOS layout");
-static_assert(offsetof(PathingRequestLOS, searchCenterZ) == 0x12C, "PathingRequestLOS layout");
+static_assert(offsetof(PathingRequestLOS, searchCenter) == 0x124, "PathingRequestLOS layout");
 static_assert(offsetof(PathingRequestLOS, searchCenterRadius) == 0x130, "PathingRequestLOS layout");

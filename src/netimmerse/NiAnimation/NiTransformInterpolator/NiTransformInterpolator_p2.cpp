@@ -40,16 +40,16 @@ struct Obj {
     Obj() {
         NiKeyBasedInterpolator_ctor((NiKeyBasedInterpolator*)this);
         *(void**)d = vtbl_141a53ea0;
-        ((NiTransformInterpolator*)d)->transformValueTranslateX = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
-        ((NiTransformInterpolator*)d)->transformValueTranslateY = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
-        ((NiTransformInterpolator*)d)->transformValueTranslateZ = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
+        ((NiTransformInterpolator*)d)->transformValueTranslate.x = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
+        ((NiTransformInterpolator*)d)->transformValueTranslate.y = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
+        ((NiTransformInterpolator*)d)->transformValueTranslate.z = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
         _mm_storeu_ps((float*)&((NiTransformInterpolator*)d)->transformValueRotateW, _mm_loadu_ps(g_NiQuaternion));
         ((NiTransformInterpolator*)d)->data = nullptr;
         *(unsigned*)&((NiTransformInterpolator*)d)->lastTransIdx = 0;
         ((NiTransformInterpolator*)d)->lastScaleIdx = 0;
         ((NiTransformInterpolator*)d)->pose = 0;
         _ReadWriteBarrier();  // publish defaults before sentinel writes
-        *(unsigned*)&((NiTransformInterpolator*)d)->transformValueTranslateX = 0xff7fffffu;  // -FLT_MAX sentinel
+        *(unsigned*)&((NiTransformInterpolator*)d)->transformValueTranslate.x = 0xff7fffffu;  // -FLT_MAX sentinel
         *(unsigned*)&((NiTransformInterpolator*)d)->transformValueRotateX = 0xff7fffffu;
         *(unsigned*)&((NiTransformInterpolator*)d)->transformValueScale = 0xff7fffffu;
     }

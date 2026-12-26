@@ -114,9 +114,7 @@ struct BSMultiBoundSphere : public BSMultiBoundShape {
 
     // flat union member was: const BSMultiBoundSphere_vtbl* vtbl;          // classhdr: vtable access
 
-    float centerX;                            // 18  // src: FNV_XBOX_PDB +0x18 (old: unk18)
-    float centerY;                            // 1C  // src: FNV_XBOX_PDB +0x1C (old: unk1C)
-    float centerZ;                            // 20  // src: FNV_XBOX_PDB +0x20 (old: unk20)
+    clib::NiPoint3 center;                    // 18  NiPoint3  // src: FNV_XBOX_PDB +0x18 (old: unk18, unk1C, unk20)
     float radius;                             // 24  // src: FNV_XBOX_PDB +0x24 (old: unk24)
 
     // ---- class methods (classhdr.py) ----
@@ -139,7 +137,5 @@ static_assert(offsetof(BSMultiBoundSphere, _refCount) == 0x08, "BSMultiBoundSphe
 static_assert(offsetof(BSMultiBoundSphere, unk0C) == 0x0C, "BSMultiBoundSphere layout");
 static_assert(offsetof(BSMultiBoundSphere, cullResult) == 0x10, "BSMultiBoundSphere layout");
 static_assert(offsetof(BSMultiBoundSphere, pad14) == 0x14, "BSMultiBoundSphere layout");
-static_assert(offsetof(BSMultiBoundSphere, centerX) == 0x18, "BSMultiBoundSphere layout");
-static_assert(offsetof(BSMultiBoundSphere, centerY) == 0x1C, "BSMultiBoundSphere layout");
-static_assert(offsetof(BSMultiBoundSphere, centerZ) == 0x20, "BSMultiBoundSphere layout");
+static_assert(offsetof(BSMultiBoundSphere, center) == 0x18, "BSMultiBoundSphere layout");
 static_assert(offsetof(BSMultiBoundSphere, radius) == 0x24, "BSMultiBoundSphere layout");

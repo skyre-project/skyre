@@ -12,16 +12,12 @@
 
 struct DetectionSoundEvent {
     int32_t soundId;                          // 00  std::int32_t  // src: GUESS (confidence: medium) +0x0 (old: unk00)
-    float posX;                               // 04  // src: GUESS (confidence: medium) +0x4 (old: unk04)
-    float posY;                               // 08  // src: GUESS (confidence: medium) +0x8 (old: unk08)
-    float posZ;                               // 0C  // src: GUESS (confidence: medium) +0xC (old: unk0C)
+    clib::NiPoint3 pos;                       // 04  NiPoint3  // src: GUESS (confidence: medium) (x: +0x4; y: +0x8; z: +0xC) (old: unk04, unk08, unk0C)
     unsigned char _pad_10[0x4];
     uint32_t flags;                           // 14  std::uint32_t  // src: GUESS (confidence: medium) +0x14 (old: unk14)
 };
 
 static_assert(sizeof(DetectionSoundEvent) == 0x18, "DetectionSoundEvent layout");
 static_assert(offsetof(DetectionSoundEvent, soundId) == 0x00, "DetectionSoundEvent layout");
-static_assert(offsetof(DetectionSoundEvent, posX) == 0x04, "DetectionSoundEvent layout");
-static_assert(offsetof(DetectionSoundEvent, posY) == 0x08, "DetectionSoundEvent layout");
-static_assert(offsetof(DetectionSoundEvent, posZ) == 0x0C, "DetectionSoundEvent layout");
+static_assert(offsetof(DetectionSoundEvent, pos) == 0x04, "DetectionSoundEvent layout");
 static_assert(offsetof(DetectionSoundEvent, flags) == 0x14, "DetectionSoundEvent layout");

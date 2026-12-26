@@ -234,7 +234,7 @@ __forceinline NiPoint3 Back(const NiPoint3& from, const NiPoint3& direction, flo
 __forceinline NiPoint3 ActionPosition(const PathingRequestFlyAction* request, TESObjectREFR* target) {
     constexpr unsigned int kHead = 4;
     if (!target)
-        return {request->targetLocationX, request->targetLocationY, request->targetLocationZ};
+        return {request->targetLocation.x, request->targetLocation.y, request->targetLocation.z};
     if (target->formType == kActorCharacter) {
         if (NiAVObject* head = (NiAVObject*)((Actor*)target)->GetNodeFromBodyPart(kHead))
             return head->world.translate;
@@ -310,12 +310,12 @@ __forceinline void SetGoal(PathingRequestFlyAction* request, const NiPoint3& pos
 // The goal of the flight is the entry point; the actor has to look at the target there.
 __forceinline void SetEntryAsGoal(PathingRequestFlyAction* request, const Approach& approach, const NiPoint3& position) {
     constexpr unsigned char kUnk2 = 1 << 2, kUnk3 = 1 << 3;  // clientData  // src: GUESS (confidence: low) (the goal has an angle)
-    request->targetLocationX = position.x;
-    request->targetLocationY = position.y;
-    request->targetLocationZ = position.z;
+    request->targetLocation.x = position.x;
+    request->targetLocation.y = position.y;
+    request->targetLocation.z = position.z;
     SetGoal(request, approach.entryPoint);
-    const NiPoint3 toTarget = {request->targetLocationX - approach.entryPoint.x, request->targetLocationY - approach.entryPoint.y,
-                               request->targetLocationZ - approach.entryPoint.z};
+    const NiPoint3 toTarget = {request->targetLocation.x - approach.entryPoint.x, request->targetLocation.y - approach.entryPoint.y,
+                               request->targetLocation.z - approach.entryPoint.z};
     const float heading = MovementUtils_ComputeHeadingFromVector(&toTarget);
     request->goal.location.clientData &= ~kUnk3;
     request->goal.location.clientData |= kUnk2;

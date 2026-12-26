@@ -106,9 +106,7 @@ struct NiPSysCollider : public NiObject {
     uint8_t dieOnCollide;                     // 15  std::uint8_t  // src: GAMEBRYO_SRC +0x15 (old: unk15)
     unsigned char _pad_16[0x2];
     NiPSysSpawnModifier* spawnModifier;       // 18  (run time: NiPSysSpawnModifier)  // src: GAMEBRYO_SRC +0x18 (old: unk18)
-    float collisionPointX;                    // 20  // src: FNV_XBOX_PDB +0x20 (old: unk20)
-    float collisionPointY;                    // 24  // src: FNV_XBOX_PDB +0x24 (old: unk24)
-    float collisionPointZ;                    // 28  // src: FNV_XBOX_PDB +0x28 (old: unk28)
+    clib::NiPoint3 collisionPoint;            // 20  NiPoint3  // src: FNV_XBOX_PDB +0x20 (old: unk20, unk24, unk28)
     float collisionTime;                      // 2C  // src: FNV_XBOX_PDB +0x2C (old: unk2C)
     NiPSysColliderManager* manager;           // 30  (run time: NiPSysColliderManager)  // src: GAMEBRYO_SRC +0x30 (old: unk30)
     NiPSysPlanarCollider* next;               // 38  (run time: NiPSysPlanarCollider)  // src: GAMEBRYO_SRC +0x38 (old: unk38)
@@ -131,9 +129,7 @@ static_assert(offsetof(NiPSysCollider, bounce) == 0x10, "NiPSysCollider layout")
 static_assert(offsetof(NiPSysCollider, spawnOnCollide) == 0x14, "NiPSysCollider layout");
 static_assert(offsetof(NiPSysCollider, dieOnCollide) == 0x15, "NiPSysCollider layout");
 static_assert(offsetof(NiPSysCollider, spawnModifier) == 0x18, "NiPSysCollider layout");
-static_assert(offsetof(NiPSysCollider, collisionPointX) == 0x20, "NiPSysCollider layout");
-static_assert(offsetof(NiPSysCollider, collisionPointY) == 0x24, "NiPSysCollider layout");
-static_assert(offsetof(NiPSysCollider, collisionPointZ) == 0x28, "NiPSysCollider layout");
+static_assert(offsetof(NiPSysCollider, collisionPoint) == 0x20, "NiPSysCollider layout");
 static_assert(offsetof(NiPSysCollider, collisionTime) == 0x2C, "NiPSysCollider layout");
 static_assert(offsetof(NiPSysCollider, manager) == 0x30, "NiPSysCollider layout");
 static_assert(offsetof(NiPSysCollider, next) == 0x38, "NiPSysCollider layout");

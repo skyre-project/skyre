@@ -52,12 +52,8 @@ struct NiCapsuleBV : public NiBoundingVolume {
     uint32_t axisY;                           // 18  std::uint32_t  // src: GAMEBRYO_SRC +0x18 (old: unk18)
     uint32_t axisZ;                           // 1C  std::uint32_t  // src: GAMEBRYO_SRC +0x1C (old: unk1C)
     float extent;                             // 20  // src: GAMEBRYO_SRC +0x20 (old: unk20)
-    float capsuleOriginX;                     // 24  // src: GAMEBRYO_SRC +0x24 (old: unk24)
-    float capsuleOriginY;                     // 28  // src: GAMEBRYO_SRC +0x28 (old: unk28)
-    float capsuleOriginZ;                     // 2C  // src: GAMEBRYO_SRC +0x2C (old: unk2C)
-    float capsuleDirectionX;                  // 30  // src: GAMEBRYO_SRC +0x30 (old: unk30)
-    float capsuleDirectionY;                  // 34  // src: GAMEBRYO_SRC +0x34 (old: unk34)
-    float capsuleDirectionZ;                  // 38  // src: GAMEBRYO_SRC +0x38 (old: unk38)
+    clib::NiPoint3 capsuleOrigin;             // 24  NiPoint3  // src: GAMEBRYO_SRC +0x24 (old: unk24, unk28, unk2C)
+    clib::NiPoint3 capsuleDirection;          // 30  NiPoint3  // src: GAMEBRYO_SRC +0x30 (old: unk30, unk34, unk38)
     float capsuleRadius;                      // 3C  // src: GAMEBRYO_SRC +0x3C (old: unk3C)
 
     // ---- class methods (classhdr.py) ----
@@ -86,10 +82,6 @@ static_assert(offsetof(NiCapsuleBV, axisX) == 0x14, "NiCapsuleBV layout");
 static_assert(offsetof(NiCapsuleBV, axisY) == 0x18, "NiCapsuleBV layout");
 static_assert(offsetof(NiCapsuleBV, axisZ) == 0x1C, "NiCapsuleBV layout");
 static_assert(offsetof(NiCapsuleBV, extent) == 0x20, "NiCapsuleBV layout");
-static_assert(offsetof(NiCapsuleBV, capsuleOriginX) == 0x24, "NiCapsuleBV layout");
-static_assert(offsetof(NiCapsuleBV, capsuleOriginY) == 0x28, "NiCapsuleBV layout");
-static_assert(offsetof(NiCapsuleBV, capsuleOriginZ) == 0x2C, "NiCapsuleBV layout");
-static_assert(offsetof(NiCapsuleBV, capsuleDirectionX) == 0x30, "NiCapsuleBV layout");
-static_assert(offsetof(NiCapsuleBV, capsuleDirectionY) == 0x34, "NiCapsuleBV layout");
-static_assert(offsetof(NiCapsuleBV, capsuleDirectionZ) == 0x38, "NiCapsuleBV layout");
+static_assert(offsetof(NiCapsuleBV, capsuleOrigin) == 0x24, "NiCapsuleBV layout");
+static_assert(offsetof(NiCapsuleBV, capsuleDirection) == 0x30, "NiCapsuleBV layout");
 static_assert(offsetof(NiCapsuleBV, capsuleRadius) == 0x3C, "NiCapsuleBV layout");

@@ -744,9 +744,9 @@ void MissileProjectile::ProcessStick() {
                 inv.t[2] = 0.0f;
                 NiTransform_Invert_f5510(&((Struct_1407f43a0_unk38*)impact->hitBone)->unk7C, (float*)&inv);
 
-                float tz = dist * this->velocity.z + impact->impactZ;  // src: GUESS (medium)
-                float ty = dist * this->velocity.y + impact->impactY;  // src: GUESS (medium)
-                float tx = dist * this->velocity.x + impact->impactX;  // src: GUESS (medium)
+                float tz = dist * this->velocity.z + impact->impact.z;  // src: GUESS (medium)
+                float ty = dist * this->velocity.y + impact->impact.y;  // src: GUESS (medium)
+                float tx = dist * this->velocity.x + impact->impact.x;  // src: GUESS (medium)
                 Xf world;  // src: GUESS (medium)
                 world.t[0] = tx;
                 world.t[1] = ty;
@@ -817,9 +817,9 @@ void MissileProjectile::ProcessStick() {
         if (collision) MissileProjectile_AddCollisionObjectToWorld((TESObjectREFR*)this, (bhkRigidBodyT*)collision);
         if (!noMove) {
             float pos[3];  // src: GUESS (medium)
-            float tz = dist * this->velocity.z + impact->impactZ;  // src: GUESS (medium)
-            float ty = dist * this->velocity.y + impact->impactY;  // src: GUESS (medium)
-            pos[0] = dist * this->velocity.x + impact->impactX;
+            float tz = dist * this->velocity.z + impact->impact.z;  // src: GUESS (medium)
+            float ty = dist * this->velocity.y + impact->impact.y;  // src: GUESS (medium)
+            pos[0] = dist * this->velocity.x + impact->impact.x;
             pos[1] = ty;
             pos[2] = tz;
             TESObjectREFR_SetLocationOnReference((char*)this, pos);

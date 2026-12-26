@@ -103,12 +103,8 @@ struct BSPSysInheritVelocityModifier : public NiPSysModifier {
     // flat union member was: const BSPSysInheritVelocityModifier_vtbl* vtbl; // classhdr: vtable access
 
     NiNode* emitter;                          // 30  (run time: NiNode)  // src: FO4_PDB +0x30 (old: unk30)
-    float previousPositionX;                  // 38  // src: FO4_PDB +0x38 (old: unk38)
-    float previousPositionY;                  // 3C  // src: FO4_PDB +0x3C (old: unk3C)
-    float previousPositionZ;                  // 40  // src: FO4_PDB +0x40 (old: unk40)
-    float currentVelocityX;                   // 44  // src: FO4_PDB +0x44 (old: unk44)
-    float currentVelocityY;                   // 48  // src: FO4_PDB +0x48 (old: unk48)
-    float currentVelocityZ;                   // 4C  // src: FO4_PDB +0x4C (old: unk4C)
+    clib::NiPoint3 previousPosition;          // 38  NiPoint3  // src: FO4_PDB +0x38 (old: unk38, unk3C, unk40)
+    clib::NiPoint3 currentVelocity;           // 44  NiPoint3  // src: FO4_PDB +0x44 (old: unk44, unk48, unk4C)
     float previousUpdateTime;                 // 50  // src: FO4_PDB +0x50 (old: unk50)
     float chanceToInherit;                    // 54  // src: FO4_PDB +0x54 (old: unk54)
     float velocityMultiplier;                 // 58  // src: FO4_PDB +0x58 (old: unk58)
@@ -135,12 +131,8 @@ static_assert(offsetof(BSPSysInheritVelocityModifier, target) == 0x20, "BSPSysIn
 static_assert(offsetof(BSPSysInheritVelocityModifier, active) == 0x28, "BSPSysInheritVelocityModifier layout");
 static_assert(offsetof(BSPSysInheritVelocityModifier, pad29) == 0x29, "BSPSysInheritVelocityModifier layout");
 static_assert(offsetof(BSPSysInheritVelocityModifier, emitter) == 0x30, "BSPSysInheritVelocityModifier layout");
-static_assert(offsetof(BSPSysInheritVelocityModifier, previousPositionX) == 0x38, "BSPSysInheritVelocityModifier layout");
-static_assert(offsetof(BSPSysInheritVelocityModifier, previousPositionY) == 0x3C, "BSPSysInheritVelocityModifier layout");
-static_assert(offsetof(BSPSysInheritVelocityModifier, previousPositionZ) == 0x40, "BSPSysInheritVelocityModifier layout");
-static_assert(offsetof(BSPSysInheritVelocityModifier, currentVelocityX) == 0x44, "BSPSysInheritVelocityModifier layout");
-static_assert(offsetof(BSPSysInheritVelocityModifier, currentVelocityY) == 0x48, "BSPSysInheritVelocityModifier layout");
-static_assert(offsetof(BSPSysInheritVelocityModifier, currentVelocityZ) == 0x4C, "BSPSysInheritVelocityModifier layout");
+static_assert(offsetof(BSPSysInheritVelocityModifier, previousPosition) == 0x38, "BSPSysInheritVelocityModifier layout");
+static_assert(offsetof(BSPSysInheritVelocityModifier, currentVelocity) == 0x44, "BSPSysInheritVelocityModifier layout");
 static_assert(offsetof(BSPSysInheritVelocityModifier, previousUpdateTime) == 0x50, "BSPSysInheritVelocityModifier layout");
 static_assert(offsetof(BSPSysInheritVelocityModifier, chanceToInherit) == 0x54, "BSPSysInheritVelocityModifier layout");
 static_assert(offsetof(BSPSysInheritVelocityModifier, velocityMultiplier) == 0x58, "BSPSysInheritVelocityModifier layout");

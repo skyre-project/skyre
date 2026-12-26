@@ -94,15 +94,15 @@ PathingRequestLOS* PathingRequestLOS::Construct(PathingRequestLOS* src /* src: G
     BSTArrayBase_ctor((char*)&this->ignoreLocations.size);
     this->ignoreLocationRadius = src->ignoreLocationRadius;
     // 8-byte zero store covers unk124 and the float block; kept as raw store
-    *(unsigned long long*)&this->searchCenterX = 0;
-    *(unsigned int*)&this->searchCenterZ = 0;
+    *(unsigned long long*)&this->searchCenter.x = 0;
+    *(unsigned int*)&this->searchCenter.z = 0;
     BSTArray_CopyTo_f8520(&src->ignoreLocations, &this->ignoreLocations);
     float copy130 = src->searchCenterRadius;  // src: GUESS (low)
-    float copy128 = src->searchCenterY;  // src: GUESS (low)
-    float copy12C = src->searchCenterZ;  // src: GUESS (low)
-    this->searchCenterX = src->searchCenterX;
-    this->searchCenterY = copy128;
-    this->searchCenterZ = copy12C;
+    float copy128 = src->searchCenter.y;  // src: GUESS (low)
+    float copy12C = src->searchCenter.z;  // src: GUESS (low)
+    this->searchCenter.x = src->searchCenter.x;
+    this->searchCenter.y = copy128;
+    this->searchCenter.z = copy12C;
     this->searchCenterRadius = copy130;
     return this;
 }
@@ -123,13 +123,13 @@ long long PathingRequestLOS::CopyTo(PathingRequestLOS* apDest /* name src: FO4_P
     }
     BSTArray_CopyTo_f8520(&apDest->ignoreLocations, &this->ignoreLocations);
     apDest->ignoreLocationRadius = this->ignoreLocationRadius;
-    float val128 = this->searchCenterY;  // src: GUESS (low)
-    float val12C = this->searchCenterZ;  // src: GUESS (low)
+    float val128 = this->searchCenter.y;  // src: GUESS (low)
+    float val12C = this->searchCenter.z;  // src: GUESS (low)
     float val130 = this->searchCenterRadius;  // src: GUESS (low)
-    uint32_t r = *(uint32_t*)&this->searchCenterX;  // src: GUESS (low)
-    apDest->searchCenterY = val128;
-    apDest->searchCenterZ = val12C;
-    *(uint32_t*)&apDest->searchCenterX = r;
+    uint32_t r = *(uint32_t*)&this->searchCenter.x;  // src: GUESS (low)
+    apDest->searchCenter.y = val128;
+    apDest->searchCenter.z = val12C;
+    *(uint32_t*)&apDest->searchCenter.x = r;
     apDest->searchCenterRadius = val130;
     return r;
 }
@@ -166,9 +166,9 @@ void PathingRequestLOS::Save(BSPathingStreamWrite* stream /* src: FO4_PDB */ /* 
     }
     // 0x120/0x124 are read as floats here although the header lists them as uint32_t
     stream->DoWrite_1(this->ignoreLocationRadius);
-    stream->DoWrite_1(this->searchCenterX);
-    stream->DoWrite_1(this->searchCenterY);
-    stream->DoWrite_1(this->searchCenterZ);
+    stream->DoWrite_1(this->searchCenter.x);
+    stream->DoWrite_1(this->searchCenter.y);
+    stream->DoWrite_1(this->searchCenter.z);
     stream->DoWrite_1(this->searchCenterRadius);
 }
 
@@ -191,9 +191,9 @@ __int64 PathingRequestLOS::Load(BSPathingStreamRead* ser /* src: FO4_PDB */ /* s
         } while (i < count);
     }
     ser->DoRead_1(&this->ignoreLocationRadius);
-    ser->DoRead_1(&this->searchCenterX);
-    ser->DoRead_1(&this->searchCenterY);
-    ser->DoRead_1(&this->searchCenterZ);
+    ser->DoRead_1(&this->searchCenter.x);
+    ser->DoRead_1(&this->searchCenter.y);
+    ser->DoRead_1(&this->searchCenter.z);
     return ((long long (*)(void*, void*))(*(const BSPathingStreamRead_vtbl**)ser)->DoRead_1)(ser, &this->searchCenterRadius);
 }
 

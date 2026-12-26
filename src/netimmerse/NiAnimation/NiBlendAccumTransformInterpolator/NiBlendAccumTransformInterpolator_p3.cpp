@@ -85,7 +85,7 @@ void NiBlendAccumTransformInterpolator::CalculateSingleValue(float time /* src: 
                 entry->loopDelta = *res;
             }
 
-            NiQuatTransform* accum = (NiQuatTransform*)&this->accumulatedTransformValueTranslateX;  // src: GUESS (medium)
+            NiQuatTransform* accum = (NiQuatTransform*)&this->accumulatedTransformValueTranslate.x;  // src: GUESS (medium)
             if (!accum->isInvalid(inv)) {
                 NiQuatTransform* res2 = (NiQuatTransform*)NiQuatTransform_HierApply(accum, &tmpResult, &entry->loopDelta);  // src: GUESS (medium)
                 *accum = *res2;

@@ -126,9 +126,9 @@ PathingRequestFlyAction* PathingRequestFlyAction::Construct_1404f58b0() {
     *(long long*)&this->actionType = 0x174;
     // vtable pointer for PathingRequestFlyAction
     *(void**)this = PathingRequestFlyAction_vftable;
-    this->targetLocationX = NiPoint3_ZERO;
-    this->targetLocationY = g_HighProcessData_ctor_float;
-    this->targetLocationZ = g_HighProcessData_ctor_float_2;
+    this->targetLocation.x = NiPoint3_ZERO;
+    this->targetLocation.y = g_HighProcessData_ctor_float;
+    this->targetLocation.z = g_HighProcessData_ctor_float_2;
     // zero the tail: unk140, unk148, unk150 (8 bytes each)
     this->formEntry = nullptr;
     this->formAction = nullptr;
@@ -147,9 +147,9 @@ PathingRequestFlyAction* PathingRequestFlyAction::Construct_1404f5940(PathingReq
     *(void**)this = PathingRequestFlyAction_vftable;  // vtable of PathingRequestFlyAction
     this->actionType = src->actionType;
     this->targetHandle = src->targetHandle;
-    this->targetLocationX = src->targetLocationX;
-    this->targetLocationY = src->targetLocationY;
-    this->targetLocationZ = src->targetLocationZ;
+    this->targetLocation.x = src->targetLocation.x;
+    this->targetLocation.y = src->targetLocation.y;
+    this->targetLocation.z = src->targetLocation.z;
     this->formEntry = src->formEntry;
     this->formAction = src->formAction;
     this->formActionFailed = src->formActionFailed;
@@ -217,9 +217,9 @@ void PathingRequestFlyAction::Write_1404f5b40(void* object__p) {
         object->vtbl->writeFormID(object, savedOut->unk14);
     }
 
-    object->vtbl->writeFloat(object, this->targetLocationX);
-    object->vtbl->writeFloat(object, this->targetLocationY);
-    object->vtbl->writeFloat(object, this->targetLocationZ);
+    object->vtbl->writeFloat(object, this->targetLocation.x);
+    object->vtbl->writeFloat(object, this->targetLocation.y);
+    object->vtbl->writeFloat(object, this->targetLocation.z);
 
     Opaque_1404f5b40_v6* formEntry = (Opaque_1404f5b40_v6*)*(char**)&this->formEntry;
     object->vtbl->writeBool(object, formEntry != nullptr);
@@ -259,9 +259,9 @@ long long PathingRequestFlyAction::Read_1404f5ce0(void* stream__p) {
     if (hasTarget)
         this->targetHandle = ReadReferenceHandle(stream);
 
-    stream->vtbl->ReadFloat(stream, &this->targetLocationX);
-    stream->vtbl->ReadFloat(stream, &this->targetLocationY);
-    stream->vtbl->ReadFloat(stream, &this->targetLocationZ);
+    stream->vtbl->ReadFloat(stream, &this->targetLocation.x);
+    stream->vtbl->ReadFloat(stream, &this->targetLocation.y);
+    stream->vtbl->ReadFloat(stream, &this->targetLocation.z);
 
     bool hasIdle = false;
     ReadIdleForm(stream, &hasIdle, &this->formEntry);

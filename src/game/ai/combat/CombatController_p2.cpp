@@ -2423,9 +2423,9 @@ bool CombatController::GetAimLocation(uint32_t* out) {
     SKD_FN(1405629c0);
     const CombatAimController* p = this->previousAimController;
     if (p) {
-        out[0] = *(const uint32_t*)&p->targetLocationX;
-        out[1] = *(const uint32_t*)&p->targetLocationY;
-        out[2] = *(const uint32_t*)&p->targetLocationZ;
+        out[0] = *(const uint32_t*)&p->targetLocation.x;
+        out[1] = *(const uint32_t*)&p->targetLocation.y;
+        out[2] = *(const uint32_t*)&p->targetLocation.z;
         return true;
     }
     return false;

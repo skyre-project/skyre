@@ -95,21 +95,21 @@ void BSPathingSpline::SetKeys(float* p0 /* src: GUESS (medium) */, float* p1 /* 
 float* BSPathingSpline::Construct_1411dc620() {
     SKD_FN(1411dc620);
     BSPathingSpline* vec /* src: GUESS (medium) */ = this;
-    vec->c3X = *(float*)NiPoint3_ZERO;
-    vec->c3Y = *(float*)g_HighProcessData_ctor_float;
-    vec->c3Z = *(float*)g_HighProcessData_ctor_float_2;
-    vec->c2X = *(float*)NiPoint3_ZERO;
-    vec->c2Y = *(float*)g_HighProcessData_ctor_float;
-    vec->c2Z = *(float*)g_HighProcessData_ctor_float_2;
-    vec->c1X = *(float*)NiPoint3_ZERO;
-    vec->c1Y = *(float*)g_HighProcessData_ctor_float;
-    vec->c1Z = *(float*)g_HighProcessData_ctor_float_2;
-    vec->c0X = *(float*)NiPoint3_ZERO;
-    vec->c0Y = *(float*)g_HighProcessData_ctor_float;
-    vec->c0Z = *(float*)g_HighProcessData_ctor_float_2;
-    vec->splineDeltaX = *(float*)NiPoint3_ZERO;
-    vec->splineDeltaY = *(float*)g_HighProcessData_ctor_float;
-    vec->splineDeltaZ = *(float*)g_HighProcessData_ctor_float_2;
+    vec->c3.x = *(float*)NiPoint3_ZERO;
+    vec->c3.y = *(float*)g_HighProcessData_ctor_float;
+    vec->c3.z = *(float*)g_HighProcessData_ctor_float_2;
+    vec->c2.x = *(float*)NiPoint3_ZERO;
+    vec->c2.y = *(float*)g_HighProcessData_ctor_float;
+    vec->c2.z = *(float*)g_HighProcessData_ctor_float_2;
+    vec->c1.x = *(float*)NiPoint3_ZERO;
+    vec->c1.y = *(float*)g_HighProcessData_ctor_float;
+    vec->c1.z = *(float*)g_HighProcessData_ctor_float_2;
+    vec->c0.x = *(float*)NiPoint3_ZERO;
+    vec->c0.y = *(float*)g_HighProcessData_ctor_float;
+    vec->c0.z = *(float*)g_HighProcessData_ctor_float_2;
+    vec->splineDelta.x = *(float*)NiPoint3_ZERO;
+    vec->splineDelta.y = *(float*)g_HighProcessData_ctor_float;
+    vec->splineDelta.z = *(float*)g_HighProcessData_ctor_float_2;
     *(unsigned*)((float*)vec + 15) = 0x7f7fffffu;  // FLT_MAX bit pattern
     return (float*)vec;  // src: GUESS (low)
 }

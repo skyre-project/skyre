@@ -227,9 +227,9 @@ bool NiPSysCollider::IsEqual(NiObject* other__p /* src: GUESS (high) */) {
 long long NiPSysCollider::Update(void* ctx /* src: GUESS (low) */, NiPSysData* particleData /* src: GUESS (low) */, unsigned short index /* src: GUESS (medium) */, int* records /* src: GUESS (medium) */, int extra /* src: GUESS (low) */, void* callArg /* src: GUESS (low) */) {
     SKD_FN(140fc1f30);
     long long callResult;  // src: GUESS (medium)
-    records[3 * index] = *(int32_t*)&this->collisionPointX;
-    records[3 * index + 1] = *(int32_t*)&this->collisionPointY;
-    callResult = *(uint32_t*)&this->collisionPointZ;
+    records[3 * index] = *(int32_t*)&this->collisionPoint.x;
+    records[3 * index + 1] = *(int32_t*)&this->collisionPoint.y;
+    callResult = *(uint32_t*)&this->collisionPoint.z;
     records[3 * index + 2] = callResult;
     if (this->spawnOnCollide) {
         NiPSysSpawnModifier* modifier = this->spawnModifier;  // src: GUESS (medium)
@@ -325,9 +325,9 @@ NiPSysCollider* NiPSysCollider::Construct_140fc2130(float unk10Value /* src: GUE
     this->spawnModifier = spawnModifier;
     this->spawnOnCollide = unk14Value;
     this->dieOnCollide = unk15Value;
-    this->collisionPointX = NiPoint3_ZERO;
-    this->collisionPointY = g_HighProcessData_ctor_float;
-    this->collisionPointZ = g_HighProcessData_ctor_float_2;
+    this->collisionPoint.x = NiPoint3_ZERO;
+    this->collisionPoint.y = g_HighProcessData_ctor_float;
+    this->collisionPoint.z = g_HighProcessData_ctor_float_2;
     *(int*)&this->collisionTime = 0;
     this->manager = nullptr;
     this->next = nullptr;
@@ -345,9 +345,9 @@ NiPSysCollider* NiPSysCollider::Construct_140fc21d0() {
     this->spawnModifier = nullptr;
     // unk14 and unk15 are cleared together as one 2-byte store
     *(uint16_t*)&this->spawnOnCollide = 0;
-    this->collisionPointX = NiPoint3_ZERO;
-    this->collisionPointY = g_HighProcessData_ctor_float;
-    this->collisionPointZ = g_HighProcessData_ctor_float_2;
+    this->collisionPoint.x = NiPoint3_ZERO;
+    this->collisionPoint.y = g_HighProcessData_ctor_float;
+    this->collisionPoint.z = g_HighProcessData_ctor_float_2;
     *(uint32_t*)&this->collisionTime = 0;
     this->manager = nullptr;
     this->next = nullptr;

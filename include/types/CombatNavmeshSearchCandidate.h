@@ -16,15 +16,11 @@ struct CombatNavmeshSearchCandidate {
     BSNavmesh* target;                        // 08  (run time: BSNavmesh)  // src: GUESS (confidence: medium) +0x8 (old: unk08)
     uint16_t navTriangleIndex;                // 10  std::uint16_t  // src: GUESS (confidence: medium) +0x10 (old: unk10)
     unsigned char _pad_12[0x6];
-    float posX;                               // 18  // src: GUESS (confidence: medium) +0x18 (old: unk18)
-    float posY;                               // 1C  // src: GUESS (confidence: medium) +0x1C (old: unk1C)
-    float posZ;                               // 20  // src: GUESS (confidence: medium) +0x20 (old: unk20)
+    clib::NiPoint3 pos;                       // 18  NiPoint3  // src: GUESS (confidence: medium) (x: +0x18; y: +0x1C; z: +0x20) (old: unk18, unk1C, unk20)
     unsigned char _pad_24[0x4];
 };
 
 static_assert(sizeof(CombatNavmeshSearchCandidate) == 0x28, "CombatNavmeshSearchCandidate layout");
 static_assert(offsetof(CombatNavmeshSearchCandidate, target) == 0x08, "CombatNavmeshSearchCandidate layout");
 static_assert(offsetof(CombatNavmeshSearchCandidate, navTriangleIndex) == 0x10, "CombatNavmeshSearchCandidate layout");
-static_assert(offsetof(CombatNavmeshSearchCandidate, posX) == 0x18, "CombatNavmeshSearchCandidate layout");
-static_assert(offsetof(CombatNavmeshSearchCandidate, posY) == 0x1C, "CombatNavmeshSearchCandidate layout");
-static_assert(offsetof(CombatNavmeshSearchCandidate, posZ) == 0x20, "CombatNavmeshSearchCandidate layout");
+static_assert(offsetof(CombatNavmeshSearchCandidate, pos) == 0x18, "CombatNavmeshSearchCandidate layout");

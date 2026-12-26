@@ -298,9 +298,9 @@ MovementTweenerArbiter* MovementTweenerArbiter::Construct() {
     *(uint64_t*)((Struct_141230990_subobj90_2*)subobj90)->unk24 = 0;
     subobj90->unk2C = 0;
 
-    this->stateLastFrameSpeedVectorX = NiPoint3_ZERO;
-    this->stateLastFrameSpeedVectorY = g_HighProcessData_ctor_float;
-    this->stateLastFrameSpeedVectorZ = g_HighProcessData_ctor_float_2;
+    this->stateLastFrameSpeedVector.x = NiPoint3_ZERO;
+    this->stateLastFrameSpeedVector.y = g_HighProcessData_ctor_float;
+    this->stateLastFrameSpeedVector.z = g_HighProcessData_ctor_float_2;
     this->stateLastFrameRotationSpeed = 0;
 
     NiTransform_MakeIdentity((char*)subobj90);
@@ -574,9 +574,9 @@ long long MovementTweenerArbiter::SaveGame(PathingStreamSaveGame* sink /* src: G
     sub_141232b80(sink, &this->accumulatedTweenTransform[0]);  // ApplyCoefficientsToObject
     sub_141232b80(sink, &this->accumulatedInputTransform[0]);  // ApplyCoefficientsToObject
     sub_141232b80(sink, &this->unk90[0]);  // ApplyCoefficientsToObject
-    VF8(sink, this->stateLastFrameSpeedVectorX);
-    VF8(sink, this->stateLastFrameSpeedVectorY);
-    VF8(sink, this->stateLastFrameSpeedVectorZ);
+    VF8(sink, this->stateLastFrameSpeedVector.x);
+    VF8(sink, this->stateLastFrameSpeedVector.y);
+    VF8(sink, this->stateLastFrameSpeedVector.z);
     // Final value is returned from the sink's vtable slot 0x08 call.
     return ((long long (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(sink))->DoWrite_1)(sink, this->stateLastFrameRotationSpeed);
 }

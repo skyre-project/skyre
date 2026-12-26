@@ -101,12 +101,8 @@ struct NiPSysGravityFieldModifier : public NiPSysFieldModifier {
 
     // flat union member was: const NiPSysGravityFieldModifier_vtbl* vtbl;  // classhdr: vtable access
 
-    float directionX;                         // 50  // src: GAMEBRYO_SRC +0x50 (old: unk50)
-    float directionY;                         // 54  // src: GAMEBRYO_SRC +0x54 (old: unk54)
-    float directionZ;                         // 58  // src: GAMEBRYO_SRC +0x58 (old: unk58)
-    float unitDirectionX;                     // 5C  // src: GAMEBRYO_SRC +0x5C (old: unk5C)
-    float unitDirectionY;                     // 60  // src: GAMEBRYO_SRC +0x60 (old: unk60)
-    float unitDirectionZ;                     // 64  // src: GAMEBRYO_SRC +0x64 (old: unk64)
+    clib::NiPoint3 direction;                 // 50  NiPoint3  // src: GAMEBRYO_SRC +0x50 (old: unk50, unk54, unk58)
+    clib::NiPoint3 unitDirection;             // 5C  NiPoint3  // src: GAMEBRYO_SRC +0x5C (old: unk5C, unk60, unk64)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char* CreateClone(__int64 kCloning /* name src: FO4_PDB */); // sub_140fb03f0
@@ -137,9 +133,5 @@ static_assert(offsetof(NiPSysGravityFieldModifier, attenuation) == 0x3C, "NiPSys
 static_assert(offsetof(NiPSysGravityFieldModifier, useMaxDistance) == 0x40, "NiPSysGravityFieldModifier layout");
 static_assert(offsetof(NiPSysGravityFieldModifier, maxDistance) == 0x44, "NiPSysGravityFieldModifier layout");
 static_assert(offsetof(NiPSysGravityFieldModifier, maxDistanceSqr) == 0x48, "NiPSysGravityFieldModifier layout");
-static_assert(offsetof(NiPSysGravityFieldModifier, directionX) == 0x50, "NiPSysGravityFieldModifier layout");
-static_assert(offsetof(NiPSysGravityFieldModifier, directionY) == 0x54, "NiPSysGravityFieldModifier layout");
-static_assert(offsetof(NiPSysGravityFieldModifier, directionZ) == 0x58, "NiPSysGravityFieldModifier layout");
-static_assert(offsetof(NiPSysGravityFieldModifier, unitDirectionX) == 0x5C, "NiPSysGravityFieldModifier layout");
-static_assert(offsetof(NiPSysGravityFieldModifier, unitDirectionY) == 0x60, "NiPSysGravityFieldModifier layout");
-static_assert(offsetof(NiPSysGravityFieldModifier, unitDirectionZ) == 0x64, "NiPSysGravityFieldModifier layout");
+static_assert(offsetof(NiPSysGravityFieldModifier, direction) == 0x50, "NiPSysGravityFieldModifier layout");
+static_assert(offsetof(NiPSysGravityFieldModifier, unitDirection) == 0x5C, "NiPSysGravityFieldModifier layout");

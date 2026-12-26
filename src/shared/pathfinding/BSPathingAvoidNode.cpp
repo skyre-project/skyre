@@ -31,19 +31,19 @@ float BSPathingAvoidNode::GetCostForPoint(float* point /* src: GUESS (medium) */
             goto L5;
         if (shapeType == 1) {
             // segment case: start at self, end at self+0xC
-            float segX = self->endX - self->point1X;  // src: GUESS (medium)
-            float segY = self->endY - self->point1Y;  // src: GUESS (medium)
-            float segZ = self->endZ - self->point1Z;  // src: GUESS (medium)
-            float toX = point[0] - self->point1X;  // src: GUESS (medium)
-            float toY = point[1] - self->point1Y;  // src: GUESS (medium)
-            float toZ = point[2] - self->point1Z;  // src: GUESS (medium)
+            float segX = self->end.x - self->point1.x;  // src: GUESS (medium)
+            float segY = self->end.y - self->point1.y;  // src: GUESS (medium)
+            float segZ = self->end.z - self->point1.z;  // src: GUESS (medium)
+            float toX = point[0] - self->point1.x;  // src: GUESS (medium)
+            float toY = point[1] - self->point1.y;  // src: GUESS (medium)
+            float toZ = point[2] - self->point1.z;  // src: GUESS (medium)
             float segLenSq = ((segY * segY) + (segX * segX)) + (segZ * segZ);  // src: GUESS (high)
             float projDot = ((toY * segY) + (toX * segX)) + (toZ * segZ);  // src: GUESS (high)
             if (projDot >= 0.0f) {
                 if (projDot <= segLenSq)
                     minDist2 = (((toY * toY) + (toX * toX)) + (toZ * toZ)) - ((projDot * projDot) / segLenSq);
                 else
-                    minDist2 = (((point[0] - self->endX) * (point[0] - self->endX)) + ((point[1] - self->endY) * (point[1] - self->endY))) + ((point[2] - self->endZ) * (point[2] - self->endZ));
+                    minDist2 = (((point[0] - self->end.x) * (point[0] - self->end.x)) + ((point[1] - self->end.y) * (point[1] - self->end.y))) + ((point[2] - self->end.z) * (point[2] - self->end.z));
             } else {
                 minDist2 = ((toY * toY) + (toX * toX)) + (toZ * toZ);
             }
@@ -55,7 +55,7 @@ float BSPathingAvoidNode::GetCostForPoint(float* point /* src: GUESS (medium) */
     }
 L5:
     // point case: squared distance from self to point
-    minDist2 = (((self->point1Y - point[1]) * (self->point1Y - point[1])) + ((self->point1X - point[0]) * (self->point1X - point[0]))) + ((self->point1Z - point[2]) * (self->point1Z - point[2]));
+    minDist2 = (((self->point1.y - point[1]) * (self->point1.y - point[1])) + ((self->point1.x - point[0]) * (self->point1.x - point[0]))) + ((self->point1.z - point[2]) * (self->point1.z - point[2]));
 L6:
     if (minDist2 < radiusSq)
         result = (1.0f - (minDist2 / radiusSq)) * self->cost;  // src: GUESS (medium)
@@ -70,12 +70,12 @@ long long BSPathingAvoidNode::Write(PathingStreamSaveGame* arStream /* name src:
     typedef void (*VF)(void*, float);
     typedef long long (*VU)(void*, unsigned int);
     // no class header is available, so object access stays as raw vtable calls
-    ((VF)(*(const PathingStreamSaveGame_vtbl**)arStream)->DoWrite_1)(arStream, values->point1X);  // class: GUESS (confidence: medium) (read, not recorded)
-    ((VF)(*(const PathingStreamSaveGame_vtbl**)arStream)->DoWrite_1)(arStream, values->point1Y);  // class: GUESS (confidence: medium) (read, not recorded)
-    ((VF)(*(const PathingStreamSaveGame_vtbl**)arStream)->DoWrite_1)(arStream, values->point1Z);  // class: GUESS (confidence: medium) (read, not recorded)
-    ((VF)(*(const PathingStreamSaveGame_vtbl**)arStream)->DoWrite_1)(arStream, values->endX);  // class: GUESS (confidence: medium) (read, not recorded)
-    ((VF)(*(const PathingStreamSaveGame_vtbl**)arStream)->DoWrite_1)(arStream, values->endY);  // class: GUESS (confidence: medium) (read, not recorded)
-    ((VF)(*(const PathingStreamSaveGame_vtbl**)arStream)->DoWrite_1)(arStream, values->endZ);  // class: GUESS (confidence: medium) (read, not recorded)
+    ((VF)(*(const PathingStreamSaveGame_vtbl**)arStream)->DoWrite_1)(arStream, values->point1.x);  // class: GUESS (confidence: medium) (read, not recorded)
+    ((VF)(*(const PathingStreamSaveGame_vtbl**)arStream)->DoWrite_1)(arStream, values->point1.y);  // class: GUESS (confidence: medium) (read, not recorded)
+    ((VF)(*(const PathingStreamSaveGame_vtbl**)arStream)->DoWrite_1)(arStream, values->point1.z);  // class: GUESS (confidence: medium) (read, not recorded)
+    ((VF)(*(const PathingStreamSaveGame_vtbl**)arStream)->DoWrite_1)(arStream, values->end.x);  // class: GUESS (confidence: medium) (read, not recorded)
+    ((VF)(*(const PathingStreamSaveGame_vtbl**)arStream)->DoWrite_1)(arStream, values->end.y);  // class: GUESS (confidence: medium) (read, not recorded)
+    ((VF)(*(const PathingStreamSaveGame_vtbl**)arStream)->DoWrite_1)(arStream, values->end.z);  // class: GUESS (confidence: medium) (read, not recorded)
     ((VF)(*(const PathingStreamSaveGame_vtbl**)arStream)->DoWrite_1)(arStream, values->radius);  // class: GUESS (confidence: medium) (read, not recorded)
     ((VF)(*(const PathingStreamSaveGame_vtbl**)arStream)->DoWrite_1)(arStream, values->cost);  // class: GUESS (confidence: medium) (read, not recorded)
     return ((VU)(*(const PathingStreamSaveGame_vtbl**)arStream)->DoWrite_4)(arStream, values->type);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -92,11 +92,11 @@ void BSPathingAvoidNode::Read(char** arStream /* name src: FO4_PDB */) {
     typedef void (*ReadFn)(char**, void*);
     // Each read goes through the stream's vtable; the offsets below are the field slots.
     (*(ReadFn*)(*arStream + 0x8))(arStream, elem);
-    (*(ReadFn*)(*arStream + 0x8))(arStream, &elem->point1Y);
-    (*(ReadFn*)(*arStream + 0x8))(arStream, &elem->point1Z);
-    (*(ReadFn*)(*arStream + 0x8))(arStream, &elem->endX);
-    (*(ReadFn*)(*arStream + 0x8))(arStream, &elem->endY);
-    (*(ReadFn*)(*arStream + 0x8))(arStream, &elem->endZ);
+    (*(ReadFn*)(*arStream + 0x8))(arStream, &elem->point1.y);
+    (*(ReadFn*)(*arStream + 0x8))(arStream, &elem->point1.z);
+    (*(ReadFn*)(*arStream + 0x8))(arStream, &elem->end.x);
+    (*(ReadFn*)(*arStream + 0x8))(arStream, &elem->end.y);
+    (*(ReadFn*)(*arStream + 0x8))(arStream, &elem->end.z);
     (*(ReadFn*)(*arStream + 0x8))(arStream, &elem->radius);
     (*(ReadFn*)(*arStream + 0x8))(arStream, &elem->cost);
     unsigned value;  // src: GUESS (medium)

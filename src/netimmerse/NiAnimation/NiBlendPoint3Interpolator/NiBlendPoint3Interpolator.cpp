@@ -128,9 +128,9 @@ void* NiBlendPoint3Interpolator::CreateClone(char* cloningProcess /* src: GUESS 
     NiBlendPoint3Interpolator_140f73a00* clone = new NiBlendPoint3Interpolator_140f73a00();  // src: GUESS (high)
     NiBlendInterpolator_CopyMembers((char*)this, (char*)clone, cloningProcess);
     // copy the four trailing fields (+0x48..+0x54, i.e. x, y, z, valid) that the base clone does not handle
-    clone->x = this->point3ValueX;  // src: GUESS (confidence: medium) (read off the code: member none)
-    clone->y = this->point3ValueY;
-    clone->z = this->point3ValueZ;
+    clone->x = this->point3Value.x;  // src: GUESS (confidence: medium) (read off the code: member none)
+    clone->y = this->point3Value.y;
+    clone->z = this->point3Value.z;
     clone->valid = this->validValue;
     return clone;
 }
@@ -140,9 +140,9 @@ void* NiBlendPoint3Interpolator::CreateClone(char* cloningProcess /* src: GUESS 
 void NiBlendPoint3Interpolator::LoadBinary(BSStream* ctx /* src: GUESS (low) */) {
     SKD_FN(140f73b50);
     this->NiBlendInterpolator::LoadBinary(ctx);
-    ReadNiPoint3((char*)&this->point3ValueX, ctx);
+    ReadNiPoint3((char*)&this->point3Value, ctx);
     // Flag is set when the stored point differs from the global reference values.
-    if (NiInterpolator_INVALID_POINT3 != this->point3ValueX || g_NiBlendPoint3Interpolator_Update3_float != this->point3ValueY || g_NiBlendPoint3Interpolator_Update3_float_2 != this->point3ValueZ) {
+    if (NiInterpolator_INVALID_POINT3 != this->point3Value.x || g_NiBlendPoint3Interpolator_Update3_float != this->point3Value.y || g_NiBlendPoint3Interpolator_Update3_float_2 != this->point3Value.z) {
         this->validValue = 1;
     }
 }
@@ -153,7 +153,7 @@ void NiBlendPoint3Interpolator::SaveBinary(NiStream* kStream /* name src: FO4_PD
     SKD_FN(140f73be0);
     // Base class serializes first; the point3 member at 0x48 follows.
     ((NiBlendInterpolator*)this)->SaveBinary((char*)kStream);  // class: GUESS (confidence: medium) (read, not recorded)
-    NiPoint3_SaveBinary((char*)&this->point3ValueX, kStream);
+    NiPoint3_SaveBinary((char*)&this->point3Value, kStream);
 }
 
 // sub_140f73c20  name: NiBlendPoint3Interpolator::IsEqual  // src: FO4_PDB (NiBlendPoint3Interpolator::IsEqual, Diaphora partial match (Same KOKA hash and MD-Index, ratio 0.878), agrees with candidate rank 1)
@@ -162,11 +162,11 @@ bool NiBlendPoint3Interpolator::IsEqual(NiBlendPoint3Interpolator* pkObject /* n
     SKD_FN(140f73c20);
     if (!((NiBlendInterpolator*)this)->NiBlendInterpolator::IsEqual(pkObject))
         return false;
-    if (pkObject->point3ValueX != this->point3ValueX)
+    if (pkObject->point3Value.x != this->point3Value.x)
         return false;
-    if (pkObject->point3ValueY != this->point3ValueY)
+    if (pkObject->point3Value.y != this->point3Value.y)
         return false;
-    if (pkObject->point3ValueZ != this->point3ValueZ)
+    if (pkObject->point3Value.z != this->point3Value.z)
         return false;
     return true;
 }
@@ -177,9 +177,9 @@ NiBlendPoint3Interpolator* NiBlendPoint3Interpolator::Construct_140f73d60(char b
     SKD_FN(140f73d60);
     ((NiBlendInterpolator*)this)->Construct_140f5cba0(bManagerControlled, fWeightThreshold, ucArraySize);  // src: GUESS (low)
     (*(void**)this) = NiBlendPoint3Interpolator_vftable;
-    this->point3ValueX = NiInterpolator_INVALID_POINT3;
-    this->point3ValueY = g_NiBlendPoint3Interpolator_Update3_float;
-    this->point3ValueZ = g_NiBlendPoint3Interpolator_Update3_float_2;
+    this->point3Value.x = NiInterpolator_INVALID_POINT3;
+    this->point3Value.y = g_NiBlendPoint3Interpolator_Update3_float;
+    this->point3Value.z = g_NiBlendPoint3Interpolator_Update3_float_2;
     this->validValue = 0;
     return this;  // src: GUESS (low)
 }
@@ -201,18 +201,18 @@ bool NiBlendPoint3Interpolator::Update3(float time /* src: GUESS (medium) */, BS
             NiPoint3Interpolator* interp = (NiPoint3Interpolator*)(this->singleInterpolator);
             EvalFn fn = ((EvalFn)(*(const NiPoint3Interpolator_vtbl**)interp)->Update3);  // class: GUESS (confidence: medium) (read, not recorded)
             // Success writes the evaluated point to +0x48 and copies it to out.
-            if (fn(interp, t, evalArg, (Point3*)&this->point3ValueX)) {
-                out->x = this->point3ValueX;
-                out->y = this->point3ValueY;
-                out->z = this->point3ValueZ;
+            if (fn(interp, t, evalArg, (Point3*)&this->point3Value)) {
+                out->x = this->point3Value.x;
+                out->y = this->point3Value.y;
+                out->z = this->point3Value.z;
                 result = true;
             } else {
-                this->point3ValueX = NiInterpolator_INVALID_POINT3;
-                this->point3ValueY = g_NiBlendPoint3Interpolator_Update3_float;
-                this->point3ValueZ = g_NiBlendPoint3Interpolator_Update3_float_2;
-                out->x = this->point3ValueX;
-                out->y = this->point3ValueY;
-                out->z = this->point3ValueZ;
+                this->point3Value.x = NiInterpolator_INVALID_POINT3;
+                this->point3Value.y = g_NiBlendPoint3Interpolator_Update3_float;
+                this->point3Value.z = g_NiBlendPoint3Interpolator_Update3_float_2;
+                out->x = this->point3Value.x;
+                out->y = this->point3Value.y;
+                out->z = this->point3Value.z;
                 result = false;
             }
         } else {
@@ -224,9 +224,9 @@ bool NiBlendPoint3Interpolator::Update3(float time /* src: GUESS (medium) */, BS
         uint8_t i = 0;  // src: GUESS (high) (loop index over blend items)
         this->validValue = 0;
         float totalWeight = normWeight;  // src: GUESS (medium) (running sum of valid weights)
-        this->point3ValueX = NiPoint3_ZERO;
-        this->point3ValueY = g_HighProcessData_ctor_float;
-        this->point3ValueZ = g_HighProcessData_ctor_float_2;
+        this->point3Value.x = NiPoint3_ZERO;
+        this->point3Value.y = g_HighProcessData_ctor_float;
+        this->point3Value.z = g_HighProcessData_ctor_float_2;
 
         for (; i < this->arraySize; ++i) {
             BlendItem* items = (BlendItem*)this->interpArray;
@@ -241,9 +241,9 @@ bool NiBlendPoint3Interpolator::Update3(float time /* src: GUESS (medium) */, BS
                 }
                 if (EvalItem(interp, t, evalArg, &tmp)) {
                     float w = ((BlendItem*)this->interpArray)[i].weight;  // src: GUESS (medium) (item weight)
-                    this->point3ValueX = (w * tmp.x) + this->point3ValueX;
-                    this->point3ValueY = (w * tmp.y) + this->point3ValueY;
-                    this->point3ValueZ = (w * tmp.z) + this->point3ValueZ;
+                    this->point3Value.x = (w * tmp.x) + this->point3Value.x;
+                    this->point3Value.y = (w * tmp.y) + this->point3Value.y;
+                    this->point3Value.z = (w * tmp.z) + this->point3Value.z;
                     this->validValue = 1;
                 } else {
                     // Failed items drop their weight from the normalisation sum.
@@ -253,24 +253,24 @@ bool NiBlendPoint3Interpolator::Update3(float time /* src: GUESS (medium) */, BS
         }
 
         if (this->validValue == 0) {
-            this->point3ValueX = NiInterpolator_INVALID_POINT3;
-            this->point3ValueY = g_NiBlendPoint3Interpolator_Update3_float;
-            this->point3ValueZ = g_NiBlendPoint3Interpolator_Update3_float_2;
-            out->x = this->point3ValueX;
-            out->y = this->point3ValueY;
-            out->z = this->point3ValueZ;
+            this->point3Value.x = NiInterpolator_INVALID_POINT3;
+            this->point3Value.y = g_NiBlendPoint3Interpolator_Update3_float;
+            this->point3Value.z = g_NiBlendPoint3Interpolator_Update3_float_2;
+            out->x = this->point3Value.x;
+            out->y = this->point3Value.y;
+            out->z = this->point3Value.z;
             result = false;
         } else {
             float invWeight = normWeight / totalWeight;  // src: GUESS (medium) (normalisation factor)
-            float x = invWeight * this->point3ValueX;  // src: GUESS (medium) (normalised blend x)
-            float y = invWeight * this->point3ValueY;  // src: GUESS (medium) (normalised blend y)
-            float z = invWeight * this->point3ValueZ;  // src: GUESS (medium) (normalised blend z)
-            this->point3ValueX = x;
-            this->point3ValueY = y;
-            this->point3ValueZ = z;
+            float x = invWeight * this->point3Value.x;  // src: GUESS (medium) (normalised blend x)
+            float y = invWeight * this->point3Value.y;  // src: GUESS (medium) (normalised blend y)
+            float z = invWeight * this->point3Value.z;  // src: GUESS (medium) (normalised blend z)
+            this->point3Value.x = x;
+            this->point3Value.y = y;
+            this->point3Value.z = z;
             out->x = x;
-            out->y = this->point3ValueY;
-            out->z = this->point3ValueZ;
+            out->y = this->point3Value.y;
+            out->z = this->point3Value.z;
             result = true;
         }
     }
@@ -285,9 +285,9 @@ NiBlendPoint3Interpolator* NiBlendPoint3Interpolator::Construct_140f74090() {
     NiBlendPoint3Interpolator* obj = this;  // src: GUESS (high) (same object, typed view)
     ((NiBlendInterpolator*)this)->Construct_140f5ccf0();
     (*(void**)obj) = NiBlendPoint3Interpolator_vftable;
-    obj->point3ValueX = NiInterpolator_INVALID_POINT3;
-    obj->point3ValueY = g_NiBlendPoint3Interpolator_Update3_float;
-    obj->point3ValueZ = g_NiBlendPoint3Interpolator_Update3_float_2;
+    obj->point3Value.x = NiInterpolator_INVALID_POINT3;
+    obj->point3Value.y = g_NiBlendPoint3Interpolator_Update3_float;
+    obj->point3Value.z = g_NiBlendPoint3Interpolator_Update3_float_2;
     obj->validValue = 0;
     return this;
 }
@@ -315,9 +315,9 @@ NiBlendPoint3Interpolator* NiBlendPoint3Interpolator::CreateObject() {
     if (interp) {
         interp->Construct_140f5ccf0();  // src: GUESS (low)
         (*(void**)interp) = NiBlendPoint3Interpolator_vftable;
-        interp->point3ValueX = NiInterpolator_INVALID_POINT3;
-        interp->point3ValueY = g_NiBlendPoint3Interpolator_Update3_float;
-        interp->point3ValueZ = g_NiBlendPoint3Interpolator_Update3_float_2;
+        interp->point3Value.x = NiInterpolator_INVALID_POINT3;
+        interp->point3Value.y = g_NiBlendPoint3Interpolator_Update3_float;
+        interp->point3Value.z = g_NiBlendPoint3Interpolator_Update3_float_2;
         interp->validValue = 0;
         return interp;
     }

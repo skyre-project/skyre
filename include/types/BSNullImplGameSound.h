@@ -73,9 +73,7 @@ struct BSNullImplGameSound : public BSGameSound {
 
     // flat union member was: const BSNullImplGameSound_vtbl* vtbl;         // classhdr: vtable access
 
-    float positionX;                          // C8  // src: FO4_PDB +0xC8 (old: unkC8)
-    float positionY;                          // CC  // src: FO4_PDB +0xCC (old: unkCC)
-    float positionZ;                          // D0  // src: FO4_PDB +0xD0 (old: unkD0)
+    clib::NiPoint3 position;                  // C8  NiPoint3  // src: FO4_PDB +0xC8 (old: unkC8, unkCC, unkD0)
     unsigned char _pad_D4[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -118,6 +116,4 @@ static_assert(offsetof(BSNullImplGameSound, outputModel) == 0xB8, "BSNullImplGam
 static_assert(offsetof(BSNullImplGameSound, frequency) == 0xC0, "BSNullImplGameSound layout");
 static_assert(offsetof(BSNullImplGameSound, freqVariance) == 0xC1, "BSNullImplGameSound layout");
 static_assert(offsetof(BSNullImplGameSound, padC2) == 0xC2, "BSNullImplGameSound layout");
-static_assert(offsetof(BSNullImplGameSound, positionX) == 0xC8, "BSNullImplGameSound layout");
-static_assert(offsetof(BSNullImplGameSound, positionY) == 0xCC, "BSNullImplGameSound layout");
-static_assert(offsetof(BSNullImplGameSound, positionZ) == 0xD0, "BSNullImplGameSound layout");
+static_assert(offsetof(BSNullImplGameSound, position) == 0xC8, "BSNullImplGameSound layout");

@@ -233,9 +233,9 @@ unsigned int NavMeshSearchMultipleGoals::BuildNodePath_1404f0bd0(void* startRef_
     float x = (verts[v1] + verts[v0] + verts[v2]) * third;
     float y = (verts[v1 + 1] + verts[v0 + 1] + verts[v2 + 1]) * third;
     float z = (verts[v1 + 2] + verts[v0 + 2] + verts[v2 + 2]) * third;
-    self->startPositionX = x;
-    self->startPositionY = y;
-    self->startPositionZ = z;
+    self->startPosition.x = x;
+    self->startPosition.y = y;
+    self->startPosition.z = z;
 
     void* meshObj = startLoc->unk00;
     unsigned int highId = (*(unsigned int (**)(void*))(*(long long*)meshObj + 8))(meshObj);
@@ -306,9 +306,9 @@ unsigned int NavMeshSearchMultipleGoals::BuildNodePath_1404f0bd0(void* startRef_
                         float gx = (gVerts[gv0] + gVerts[gv1] + gVerts[gv2]) * third;
                         float gy = (gVerts[gv1 + 1] + gVerts[gv0 + 1] + gVerts[gv2 + 1]) * third;
                         float gz = (gVerts[gv1 + 2] + gVerts[gv0 + 2] + gVerts[gv2 + 2]) * third;
-                        self->firstGoalPositionX = gx;
-                        self->firstGoalPositionY = gy;
-                        self->firstGoalPositionZ = gz;
+                        self->firstGoalPosition.x = gx;
+                        self->firstGoalPosition.y = gy;
+                        self->firstGoalPosition.z = gz;
                         foundGoal = true;
                     }
                 } else {

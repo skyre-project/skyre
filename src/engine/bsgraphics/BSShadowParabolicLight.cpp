@@ -617,9 +617,9 @@ unsigned int BSShadowParabolicLight::UpdateCamerasI(NiCamera* viewCamera) {
         char frustumTest[0x38];  // src: GUESS (low)
         BSMultiBoundShape_ctor(frustumTest);
         *(void***)frustumTest = vtbl_1418003e0;
-        *(int*)&((BSMultiBoundSphere*)frustumTest)->centerX = (*(int*)&lightCull->world.translate.x);  // src: GUESS (confidence: medium) (read off the code: member BSMultiBoundSphere)
-        *(int*)&((BSMultiBoundSphere*)frustumTest)->centerY = (*(int*)&lightCull->world.translate.y);
-        *(int*)&((BSMultiBoundSphere*)frustumTest)->centerZ = (*(int*)&lightCull->world.translate.z);
+        *(int*)&((BSMultiBoundSphere*)frustumTest)->center.x = (*(int*)&lightCull->world.translate.x);  // src: GUESS (confidence: medium) (read off the code: member BSMultiBoundSphere)
+        *(int*)&((BSMultiBoundSphere*)frustumTest)->center.y = (*(int*)&lightCull->world.translate.y);
+        *(int*)&((BSMultiBoundSphere*)frustumTest)->center.z = (*(int*)&lightCull->world.translate.z);
         *(int*)&((BSMultiBoundSphere*)frustumTest)->radius = portalIndex;
 
         // NiCullingProcess object (its first plane array lives at +0x3c)

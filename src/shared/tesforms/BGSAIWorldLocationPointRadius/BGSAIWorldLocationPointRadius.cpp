@@ -93,9 +93,9 @@ char* BGSAIWorldLocationPointRadius::Clone() {
     TESObjectCELL* cell = this->parentCell;  // src: GUESS (medium) cell reference from the location
     BSTDerivedCreator* factory = (BSTDerivedCreator*)g_pAutoRegisterCreator_2;  // src: GUESS (medium) record factory singleton
     Struct_140448c10_record* record = (Struct_140448c10_record*)factory->CreateImpl();  // src: GUESS (medium) newly allocated record
-    record->unk08 = *(unsigned int*)&this->pointX;
-    record->unk0C = *(unsigned int*)&this->pointY;
-    record->unk10 = *(unsigned int*)&this->pointZ;
+    record->unk08 = *(unsigned int*)&this->point.x;
+    record->unk0C = *(unsigned int*)&this->point.y;
+    record->unk10 = *(unsigned int*)&this->point.z;
     record->unk18 = cell;
     record->unk20 = worldSpaceOrData;
     record->unk28 = radius;
@@ -122,9 +122,9 @@ float BGSAIWorldLocationPointRadius::GetRefDistanceSqFrom(float* apThatRef /* na
     SKD_FN(140448d10);
     // vf3 is the virtual check; the call stays as the same vtable read at +0x18.
     if (((unsigned char (*)(float*))(*(const BGSAIWorldLocationPointRadius_vtbl**)this)->vf3)((float*)this)) {
-        float d0 = this->pointY - apThatRef[0x16];  // src: GUESS (low)
-        float d1 = this->pointZ - apThatRef[0x17];  // src: GUESS (low)
-        float d2 = this->pointX - apThatRef[0x15];  // src: GUESS (low)
+        float d0 = this->point.y - apThatRef[0x16];  // src: GUESS (low)
+        float d1 = this->point.z - apThatRef[0x17];  // src: GUESS (low)
+        float d2 = this->point.x - apThatRef[0x15];  // src: GUESS (low)
         float r = d0 * d0;  // src: GUESS (medium)
         r = r + d2 * d2;
         r = r + d1 * d1;
@@ -139,11 +139,11 @@ bool BGSAIWorldLocationPointRadius::IsRefAt(float* apThatRef /* name src: FO4_PD
     SKD_FN(140448d90);
     // Slot 3 of the vtable is called first; a false result rejects the point outright.
     if (!((unsigned char (*)(BGSAIWorldLocationPointRadius*))(*(const BGSAIWorldLocationPointRadius_vtbl**)this)->vf3)(this)) return false;
-    float d = apThatRef[0x17] - this->pointZ;  // src: GUESS (high) (vertical offset from unk10)
+    float d = apThatRef[0x17] - this->point.z;  // src: GUESS (high) (vertical offset from unk10)
     if (fabs(d) > this->radius) return false;
     float r2 = this->radius * this->radius;  // src: GUESS (high) (squared radius)
-    float dy = apThatRef[0x16] - this->pointY;  // src: GUESS (high) (y delta)
-    float dx = apThatRef[0x15] - this->pointX;  // src: GUESS (high) (x delta)
+    float dy = apThatRef[0x16] - this->point.y;  // src: GUESS (high) (y delta)
+    float dx = apThatRef[0x15] - this->point.x;  // src: GUESS (high) (x delta)
     float s = dy * dy;  // src: GUESS (high) (squared distance accumulator)
     s = s + dx * dx;
     return r2 >= s;
@@ -153,7 +153,7 @@ bool BGSAIWorldLocationPointRadius::IsRefAt(float* apThatRef /* name src: FO4_PD
 // sub_140449070: serializes fields of *(a1) into stream a2 via sub_140639f00/sub_140639b00 calls
 void BGSAIWorldLocationPointRadius::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(140449070);
-    apSaveGameBuffer->SaveDataEndian(&this->pointX, 0xC);
+    apSaveGameBuffer->SaveDataEndian(&this->point.x, 0xC);
     apSaveGameBuffer->WriteTag3((unsigned long long)this->parentCell);
     apSaveGameBuffer->WriteTag3((unsigned long long)this->worldSpace);
     apSaveGameBuffer->SaveDataEndian(&this->radius, 4);
@@ -167,7 +167,7 @@ void BGSAIWorldLocationPointRadius::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer
 void BGSAIWorldLocationPointRadius::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(140449140);
     // first block: three floats (unk08..unk10) read straight into the object
-    apLoadGameBuffer->LoadDataEndian(&this->pointX, 0xC);
+    apLoadGameBuffer->LoadDataEndian(&this->point.x, 0xC);
     unsigned formKey = 0;  // src: GUESS (medium)
     apLoadGameBuffer->ReadTag3((int*)&formKey);
     // form key -> cell form, then checked down-cast to TESObjectCELL (RTTI)

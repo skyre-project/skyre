@@ -876,15 +876,15 @@ unsigned char BSPathingLocation::ResolveNavMeshInfo(FindTriangleForLocationFilte
             }
         }
         // fall back to the generic locator, preserving the position
-        float x = loc->posX;  // src: GUESS (medium)
-        float y = loc->posY;  // src: GUESS (medium)
-        float z = loc->posZ;  // src: GUESS (medium)
+        float x = loc->pos.x;  // src: GUESS (medium)
+        float y = loc->pos.y;  // src: GUESS (medium)
+        float z = loc->pos.z;  // src: GUESS (medium)
         unsigned char ok = BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b75a0((char*)loc, (void*)((*(long long*)&BSPathing_pInstance) + 8));  // src: GUESS (medium)
         result = ok;
         *id = 0xFFFF;
-        loc->posX = x;
-        loc->posY = y;
-        loc->posZ = z;
+        loc->pos.x = x;
+        loc->pos.y = y;
+        loc->pos.z = z;
         if (ok)
             *flags = ok | (*flags & 0xFE);
         return result;
@@ -1219,10 +1219,10 @@ char BSPathingLocation::IsValidLocation(float radius /* src: GUESS (medium) */) 
     if (!link->navMesh) return 0;
     if (self->triangleIndex == 0xFFFF) return 0;
     if (radius <= 0.0f) return 1;
-    float posX = self->posX;  // src: GUESS (medium)
-    float posY = self->posY;  // src: GUESS (medium)
-    float posZ = self->posZ;  // src: GUESS (medium)
-    float minX = self->posX - radius;  // src: GUESS (medium)
+    float posX = self->pos.x;  // src: GUESS (medium)
+    float posY = self->pos.y;  // src: GUESS (medium)
+    float posZ = self->pos.z;  // src: GUESS (medium)
+    float minX = self->pos.x - radius;  // src: GUESS (medium)
     float probeW[4];  // src: GUESS (medium)
     float probeE[4];  // src: GUESS (medium)
     float probeS[4];  // src: GUESS (medium)

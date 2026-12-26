@@ -92,9 +92,7 @@ struct BSNonUniformScaleExtraData : public NiExtraData {
 
     // flat union member was: const BSNonUniformScaleExtraData_vtbl* vtbl;  // classhdr: vtable access
 
-    float scaleX;                             // 18  // src: FO4_PDB +0x18 (old: unk18)
-    float scaleY;                             // 1C  // src: FO4_PDB +0x1C (old: unk1C)
-    float scaleZ;                             // 20  // src: FO4_PDB +0x20 (old: unk20)
+    clib::NiPoint3 scale;                     // 18  NiPoint3  // src: FO4_PDB +0x18 (old: unk18, unk1C, unk20)
     unsigned char _pad_24[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -109,6 +107,4 @@ static_assert(sizeof(BSNonUniformScaleExtraData) == 0x28, "BSNonUniformScaleExtr
 static_assert(offsetof(BSNonUniformScaleExtraData, _refCount) == 0x08, "BSNonUniformScaleExtraData layout");
 static_assert(offsetof(BSNonUniformScaleExtraData, unk0C) == 0x0C, "BSNonUniformScaleExtraData layout");
 static_assert(offsetof(BSNonUniformScaleExtraData, name) == 0x10, "BSNonUniformScaleExtraData layout");
-static_assert(offsetof(BSNonUniformScaleExtraData, scaleX) == 0x18, "BSNonUniformScaleExtraData layout");
-static_assert(offsetof(BSNonUniformScaleExtraData, scaleY) == 0x1C, "BSNonUniformScaleExtraData layout");
-static_assert(offsetof(BSNonUniformScaleExtraData, scaleZ) == 0x20, "BSNonUniformScaleExtraData layout");
+static_assert(offsetof(BSNonUniformScaleExtraData, scale) == 0x18, "BSNonUniformScaleExtraData layout");

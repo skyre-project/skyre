@@ -289,9 +289,9 @@ void BGSCameraShot::SetCameraLocation(NiNode* apLocation /* name src: FO4_PDB */
             d->targetHandle = s->unk20;
         }
         BGSCameraShotTarget* d2 = this->locationNode;
-        d2->targetX = apLocation->world.translate.x;
-        d2->targetY = apLocation->world.translate.y;
-        d2->targetZ = apLocation->world.translate.z;
+        d2->target.x = apLocation->world.translate.x;
+        d2->target.y = apLocation->world.translate.y;
+        d2->target.z = apLocation->world.translate.z;
     }
 }
 

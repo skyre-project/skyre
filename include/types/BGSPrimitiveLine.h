@@ -39,6 +39,6 @@ struct BGSPrimitiveLine : public BGSPrimitiveBox {
 
 static_assert(sizeof(BGSPrimitiveLine) == 0x18, "BGSPrimitiveLine layout");
 static_assert(offsetof(BGSPrimitiveLine, primitiveType) == 0x08, "BGSPrimitiveLine layout");
-static_assert(offsetof(BGSPrimitiveLine, halfExtentX) == 0x0C, "BGSPrimitiveLine layout");
-static_assert(offsetof(BGSPrimitiveLine, halfExtentY) == 0x10, "BGSPrimitiveLine layout");
-static_assert(offsetof(BGSPrimitiveLine, halfExtentZ) == 0x14, "BGSPrimitiveLine layout");
+static_assert(offsetof(BGSPrimitiveLine, halfExtent.x) == 0x0C, "BGSPrimitiveLine layout");
+static_assert(offsetof(BGSPrimitiveLine, halfExtent.y) == 0x10, "BGSPrimitiveLine layout");
+static_assert(offsetof(BGSPrimitiveLine, halfExtent.z) == 0x14, "BGSPrimitiveLine layout");

@@ -27,9 +27,9 @@ struct TagScope {
 unsigned int NiBSplinePoint3Interpolator::CopyMembers(NiBSplinePoint3Interpolator* dst /* src: GUESS (medium) */, void* kCloning /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140f7ab50);
     NiBSplineInterpolator_CopyMembers(this, dst, kCloning);
-    dst->point3ValueX = this->point3ValueX;
-    dst->point3ValueY = this->point3ValueY;
-    dst->point3ValueZ = this->point3ValueZ;
+    dst->point3Value.x = this->point3Value.x;
+    dst->point3Value.y = this->point3Value.y;
+    dst->point3Value.z = this->point3Value.z;
     uint32_t lastCopied = this->point3CPHandle;  // this: GUESS (low) value stored to dst and returned to the caller
     dst->point3CPHandle = lastCopied;
     return lastCopied;  // this: GUESS (low)
@@ -49,8 +49,8 @@ NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::Create() {
             interp->Construct_140f97aa0(0, 0);  // src: GUESS (low)
             (*(void**)interp) = NiBSplinePoint3Interpolator_vftable;
             // 8-byte zero store covers unk30 and unk34
-            *(unsigned long long*)&interp->point3ValueX = 0;
-            interp->point3ValueZ = 0;
+            *(unsigned long long*)&interp->point3Value.x = 0;
+            interp->point3Value.z = 0;
             interp->point3CPHandle = 0xffff;
         }
         return interp;  // src: GUESS (low)

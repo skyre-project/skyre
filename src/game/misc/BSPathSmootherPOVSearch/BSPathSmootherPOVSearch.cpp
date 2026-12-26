@@ -1909,7 +1909,7 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(char* a2__p, char* objec
                 pointInfo.f0 = *(uint64_t*)&this->startTriLocationNavMesh;
                 pointInfo.f8 = this->startTriLocationTriangle;
                 pointInfo.f10 = 0xFFFFFFFF;
-                float* p1C0 = (float*)&this->startTriLocationLocationX;
+                float* p1C0 = (float*)&this->startTriLocationLocation.x;
                 pointInfo.x = p1C0[0];
                 pointInfo.y = p1C0[1];
                 pointInfo.z = p1C0[2];
@@ -2605,19 +2605,19 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
                 ((void (*)(void*, void*))(*(const BSPathSmootherObserver_vtbl**)lst)->VisitNode)(lst, &v8->unk04);  // class: GUESS (confidence: medium) (read, not recorded)
 
             float unk04 = v8->unk04;
-            float deltaX = this->startTriLocationLocationX - unk04;
+            float deltaX = this->startTriLocationLocation.x - unk04;
             float unk08 = v8->unk08;
-            float deltaY = this->startTriLocationLocationY - unk08;
+            float deltaY = this->startTriLocationLocation.y - unk08;
             float unk0C = v8->unk0C;
-            float deltaZ = this->startTriLocationLocationZ - unk0C;
+            float deltaZ = this->startTriLocationLocation.z - unk0C;
             float distanceSquared = deltaY * deltaY + deltaX * deltaX;
             float unk10 = v8->unk10;
             if (distanceSquared < unk10 * unk10) {
                 bool go = true;
                 if (!(distanceSquared > 0.010000001f)) {
-                    deltaX = this->goalTriLocationLocationX - unk04;
-                    deltaY = this->goalTriLocationLocationY - unk08;
-                    deltaZ = this->goalTriLocationLocationZ - unk0C;
+                    deltaX = this->goalTriLocationLocation.x - unk04;
+                    deltaY = this->goalTriLocationLocation.y - unk08;
+                    deltaZ = this->goalTriLocationLocation.z - unk0C;
                     distanceSquared = deltaY * deltaY + deltaX * deltaX;
                     go = distanceSquared > 0.010000001f;
                 }
@@ -2639,18 +2639,18 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
                 }
             }
 
-            float v27 = this->goalTriLocationLocationX - v8->unk04;
-            float v28 = this->goalTriLocationLocationY - v8->unk08;
-            float v29 = this->goalTriLocationLocationZ - v8->unk0C;
+            float v27 = this->goalTriLocationLocation.x - v8->unk04;
+            float v28 = this->goalTriLocationLocation.y - v8->unk08;
+            float v29 = this->goalTriLocationLocation.z - v8->unk0C;
             float v30 = v28 * v28 + v27 * v27;
             float v31 = v8->unk10;
             if (v30 < v31 * v31) {
                 v8->unk00 = 4;
                 bool go = true;
                 if (!(v30 > 0.010000001f)) {
-                    v27 = this->startTriLocationLocationX - v8->unk04;
-                    v28 = this->startTriLocationLocationY - v8->unk08;
-                    v29 = this->startTriLocationLocationZ - v8->unk0C;
+                    v27 = this->startTriLocationLocation.x - v8->unk04;
+                    v28 = this->startTriLocationLocation.y - v8->unk08;
+                    v29 = this->startTriLocationLocation.z - v8->unk0C;
                     v30 = v28 * v28 + v27 * v27;
                     go = v30 > 0.010000001f;
                 }

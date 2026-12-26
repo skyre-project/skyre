@@ -12,13 +12,9 @@
 
 struct NiPosDataKey {
     float time;                               // 00  // src: GUESS (confidence: high) (the current time is compared with the first and last key at this offset)
-    float valueX;                             // 04  // src: GUESS (confidence: medium) +0x4 (old: unk04)
-    float valueY;                             // 08  // src: GUESS (confidence: medium) +0x8 (old: unk08)
-    float valueZ;                             // 0C  // src: GUESS (confidence: medium) +0xC (old: unk0C)
+    clib::NiPoint3 value;                     // 04  NiPoint3  // src: GUESS (confidence: medium) (x: +0x4; y: +0x8; z: +0xC) (old: unk04, unk08, unk0C)
 };
 
 static_assert(sizeof(NiPosDataKey) == 0x10, "NiPosDataKey layout");
 static_assert(offsetof(NiPosDataKey, time) == 0x00, "NiPosDataKey layout");
-static_assert(offsetof(NiPosDataKey, valueX) == 0x04, "NiPosDataKey layout");
-static_assert(offsetof(NiPosDataKey, valueY) == 0x08, "NiPosDataKey layout");
-static_assert(offsetof(NiPosDataKey, valueZ) == 0x0C, "NiPosDataKey layout");
+static_assert(offsetof(NiPosDataKey, value) == 0x04, "NiPosDataKey layout");

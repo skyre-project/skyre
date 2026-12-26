@@ -58,8 +58,8 @@ static_assert(offsetof(CombatAreaStandard, updateTimer) == 0x20, "CombatAreaStan
 static_assert(offsetof(CombatAreaStandard, priority) == 0x28, "CombatAreaStandard layout");
 static_assert(offsetof(CombatAreaStandard, isEnabled) == 0x2C, "CombatAreaStandard layout");
 static_assert(offsetof(CombatAreaStandard, isActive) == 0x2D, "CombatAreaStandard layout");
-static_assert(offsetof(CombatAreaStandard, locationX) == 0x30, "CombatAreaStandard layout");
-static_assert(offsetof(CombatAreaStandard, locationY) == 0x34, "CombatAreaStandard layout");
-static_assert(offsetof(CombatAreaStandard, locationZ) == 0x38, "CombatAreaStandard layout");
+static_assert(offsetof(CombatAreaStandard, location.x) == 0x30, "CombatAreaStandard layout");
+static_assert(offsetof(CombatAreaStandard, location.y) == 0x34, "CombatAreaStandard layout");
+static_assert(offsetof(CombatAreaStandard, location.z) == 0x38, "CombatAreaStandard layout");
 static_assert(offsetof(CombatAreaStandard, locationSpace) == 0x40, "CombatAreaStandard layout");
 static_assert(offsetof(CombatAreaStandard, combatAreaStandardRadius) == 0x48, "CombatAreaStandard layout");

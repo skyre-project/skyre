@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
@@ -17,9 +18,7 @@ struct Projectile__ImpactData {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0xC];
-    float normalX;                           // 0C  // src: FO4_PDB (confidence: high) ImpactData::kNormal.x (negated as the direction passed to the closest bone search in both games)
-    float normalY;                           // 10  // src: FO4_PDB (confidence: high) ImpactData::kNormal.y (negated as the direction passed to the closest bone search in both games)
-    float normalZ;                           // 14  // src: FO4_PDB (confidence: high) ImpactData::kNormal.z (negated as the direction passed to the closest bone search in both games)
+    clib::NiPoint3 normal;                    // 0C  NiPoint3  // src: FO4_PDB (confidence: high) ImpactData::kNormal (negated as the direction passed to the closest bone search in both games)
     uint32_t collideeHandle;                 // 18  // src: FO4_PDB (confidence: high) ImpactData::hCollidee (handle resolved to the hit reference in FindClosestBone and SaveGame)
     unsigned char _pad_1C[0x4];
     char* colObj;                            // 20  // src: FO4_PDB (confidence: high) ImpactData::spColObj (tested with the hit reference before its world object index is saved)

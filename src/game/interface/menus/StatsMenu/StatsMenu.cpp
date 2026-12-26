@@ -1760,10 +1760,10 @@ StatsMenu* StatsMenu::Construct() {
     this->unk238 = 0;
     _ReadWriteBarrier();
 
-    *(uint64_t*)&this->cameraStartPosX = 0;
-    *(uint32_t*)&this->cameraStartPosZ = 0;
-    *(uint64_t*)&this->cameraEndPosX = 0;
-    *(uint64_t*)&this->cameraEndPosZ = 0;
+    *(uint64_t*)&this->cameraStartPos.x = 0;
+    *(uint32_t*)&this->cameraStartPos.z = 0;
+    *(uint64_t*)&this->cameraEndPos.x = 0;
+    *(uint64_t*)&this->cameraEndPos.z = 0;
     *(uint64_t*)&this->cameraAnimDuration = 0;
     this->cameraPosition = nullptr;
     this->cameraIntro = nullptr;
@@ -2851,13 +2851,13 @@ void StatsMenu::StartCameraAnimating(Opaque_140980280_a2* a2, unsigned int* blen
     NiQuaternion_FromRotation(&this->cameraStartRotation, (const float*)&this->camera->world);
     NiCamera* camera = this->camera;
     float* endRotation = &this->cameraEndRotation;
-    this->cameraStartPosX = camera->world.translate.x;
-    this->cameraStartPosY = camera->world.translate.y;
-    this->cameraStartPosZ = camera->world.translate.z;
+    this->cameraStartPos.x = camera->world.translate.x;
+    this->cameraStartPos.y = camera->world.translate.y;
+    this->cameraStartPos.z = camera->world.translate.z;
     NiQuaternion_FromRotation(&this->cameraEndRotation, (const float*)a2);
-    *(unsigned int*)&this->cameraEndPosX = blendColor[0];
-    *(unsigned int*)&this->cameraEndPosY = blendColor[1];
-    *(unsigned int*)&this->cameraEndPosZ = blendColor[2];
+    *(unsigned int*)&this->cameraEndPos.x = blendColor[0];
+    *(unsigned int*)&this->cameraEndPos.y = blendColor[1];
+    *(unsigned int*)&this->cameraEndPos.z = blendColor[2];
 
     float s = ((startRotation[0] * startRotation[0] + startRotation[1] * startRotation[1]) + startRotation[2] * startRotation[2]) + startRotation[3] * startRotation[3];
     __m128 inv = _mm_div_ss(_mm_set_ss(1.0f), _mm_sqrt_ss(_mm_set_ss(s)));

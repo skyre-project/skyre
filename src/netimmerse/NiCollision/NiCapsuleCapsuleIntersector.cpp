@@ -66,18 +66,18 @@ float NiCapsuleCapsuleIntersector::Pseudodistance(float* dirA /* src: GUESS (low
     float segA[6];  // src: GUESS (low)
     float segB[6];  // src: GUESS (low)
     // capsule fields 0x24..0x38 hold the two 3-vector endpoints
-    segA[0] = capsuleA->capsuleOriginX;
-    segA[1] = capsuleA->capsuleOriginY;
-    segA[2] = capsuleA->capsuleOriginZ;
-    segA[3] = capsuleA->capsuleDirectionX;
-    segA[4] = capsuleA->capsuleDirectionY;
-    segA[5] = capsuleA->capsuleDirectionZ;
-    segB[0] = capsuleB->capsuleOriginX;
-    segB[1] = capsuleB->capsuleOriginY;
-    segB[2] = capsuleB->capsuleOriginZ;
-    segB[3] = capsuleB->capsuleDirectionX;
-    segB[4] = capsuleB->capsuleDirectionY;
-    segB[5] = capsuleB->capsuleDirectionZ;
+    segA[0] = capsuleA->capsuleOrigin.x;
+    segA[1] = capsuleA->capsuleOrigin.y;
+    segA[2] = capsuleA->capsuleOrigin.z;
+    segA[3] = capsuleA->capsuleDirection.x;
+    segA[4] = capsuleA->capsuleDirection.y;
+    segA[5] = capsuleA->capsuleDirection.z;
+    segB[0] = capsuleB->capsuleOrigin.x;
+    segB[1] = capsuleB->capsuleOrigin.y;
+    segB[2] = capsuleB->capsuleOrigin.z;
+    segB[3] = capsuleB->capsuleDirection.x;
+    segB[4] = capsuleB->capsuleDirection.y;
+    segB[5] = capsuleB->capsuleDirection.z;
     segA[0] = scale * dirA[0] + segA[0];
     segA[1] = scale * dirA[1] + segA[1];
     segA[2] = scale * dirA[2] + segA[2];

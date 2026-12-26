@@ -107,12 +107,8 @@ struct NiCollisionData : public NiCollisionObject {
 
     // flat union member was: const NiCollisionData_vtbl* vtbl;             // classhdr: vtable access
 
-    float localVelocityX;                     // 18  // src: GAMEBRYO_SRC +0x18 (old: unk18)
-    float localVelocityY;                     // 1C  // src: GAMEBRYO_SRC +0x1C (old: unk1C)
-    float localVelocityZ;                     // 20  // src: GAMEBRYO_SRC +0x20 (old: unk20)
-    float worldVelocityX;                     // 24  // src: GAMEBRYO_SRC +0x24 (old: unk24)
-    float worldVelocityY;                     // 28  // src: GAMEBRYO_SRC +0x28 (old: unk28)
-    float worldVelocityZ;                     // 2C  // src: GAMEBRYO_SRC +0x2C (old: unk2C)
+    clib::NiPoint3 localVelocity;             // 18  NiPoint3  // src: GAMEBRYO_SRC +0x18 (old: unk18, unk1C, unk20)
+    clib::NiPoint3 worldVelocity;             // 24  NiPoint3  // src: GAMEBRYO_SRC +0x24 (old: unk24, unk28, unk2C)
     int32_t propagationMode;                  // 30  std::int32_t  // src: GAMEBRYO_SRC +0x30 (old: unk30)
     int32_t collisionMode;                    // 34  std::int32_t  // src: GAMEBRYO_SRC +0x34 (old: unk34)
     void* modelABV;                           // 38  // src: GAMEBRYO_SRC +0x38 (old: unk38)
@@ -155,12 +151,8 @@ static_assert(sizeof(NiCollisionData) == 0x78, "NiCollisionData layout");
 static_assert(offsetof(NiCollisionData, _refCount) == 0x08, "NiCollisionData layout");
 static_assert(offsetof(NiCollisionData, unk0C) == 0x0C, "NiCollisionData layout");
 static_assert(offsetof(NiCollisionData, sceneObject) == 0x10, "NiCollisionData layout");
-static_assert(offsetof(NiCollisionData, localVelocityX) == 0x18, "NiCollisionData layout");
-static_assert(offsetof(NiCollisionData, localVelocityY) == 0x1C, "NiCollisionData layout");
-static_assert(offsetof(NiCollisionData, localVelocityZ) == 0x20, "NiCollisionData layout");
-static_assert(offsetof(NiCollisionData, worldVelocityX) == 0x24, "NiCollisionData layout");
-static_assert(offsetof(NiCollisionData, worldVelocityY) == 0x28, "NiCollisionData layout");
-static_assert(offsetof(NiCollisionData, worldVelocityZ) == 0x2C, "NiCollisionData layout");
+static_assert(offsetof(NiCollisionData, localVelocity) == 0x18, "NiCollisionData layout");
+static_assert(offsetof(NiCollisionData, worldVelocity) == 0x24, "NiCollisionData layout");
 static_assert(offsetof(NiCollisionData, propagationMode) == 0x30, "NiCollisionData layout");
 static_assert(offsetof(NiCollisionData, collisionMode) == 0x34, "NiCollisionData layout");
 static_assert(offsetof(NiCollisionData, modelABV) == 0x38, "NiCollisionData layout");

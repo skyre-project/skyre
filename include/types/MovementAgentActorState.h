@@ -58,9 +58,7 @@ struct MovementAgentActorState : public MovementPlannerAgent, public IMovementSe
     // flat union member was: const MovementAgentActorState_vtbl* vtbl;     // classhdr: vtable access
 
     int32_t unk30;                            // 30  std::int32_t
-    float currentFaceTargetPointX;            // 34  // src: FO4_PDB (confidence: high) MovementAgentActorState::CurrentFaceTarget.Point.x (set to the infinity point in both constructors)
-    float currentFaceTargetPointY;            // 38  // src: FO4_PDB (confidence: high) MovementAgentActorState::CurrentFaceTarget.Point.y (set to the infinity point in both constructors)
-    float currentFaceTargetPointZ;            // 3C  // src: FO4_PDB (confidence: high) MovementAgentActorState::CurrentFaceTarget.Point.z (set to the infinity point in both constructors)
+    clib::NiPoint3 currentFaceTargetPoint;    // 34  NiPoint3  // src: FO4_PDB (confidence: high) MovementAgentActorState::CurrentFaceTarget.Point (set to the infinity point in both constructors)
     int32_t unk40;                            // 40  std::int32_t
     int32_t currentFaceTargetAngleToleranceCCW; // 44  std::int32_t  // src: FO4_PDB (confidence: medium) MovementAgentActorState::CurrentFaceTarget.fAngleToleranceCCW (set to the largest float after the angle in both constructors)
     int32_t myID;                             // 48  std::int32_t  // src: FO4_PDB +0x48 (old: unk48)
@@ -98,9 +96,7 @@ static_assert(offsetof(MovementAgentActorState, __vftable_IMovementPlannerAgent_
 // inherit.py: base IMovementSetState at 0x20 (was offsetof(MovementAgentActorState, __vftable_IMovementSetState_); `inherit.py verify` checks it)
 // inherit.py: base IMovementQueryState at 0x28 (was offsetof(MovementAgentActorState, __vftable_IMovementQueryState_); `inherit.py verify` checks it)
 static_assert(offsetof(MovementAgentActorState, unk30) == 0x30, "MovementAgentActorState layout");
-static_assert(offsetof(MovementAgentActorState, currentFaceTargetPointX) == 0x34, "MovementAgentActorState layout");
-static_assert(offsetof(MovementAgentActorState, currentFaceTargetPointY) == 0x38, "MovementAgentActorState layout");
-static_assert(offsetof(MovementAgentActorState, currentFaceTargetPointZ) == 0x3C, "MovementAgentActorState layout");
+static_assert(offsetof(MovementAgentActorState, currentFaceTargetPoint) == 0x34, "MovementAgentActorState layout");
 static_assert(offsetof(MovementAgentActorState, unk40) == 0x40, "MovementAgentActorState layout");
 static_assert(offsetof(MovementAgentActorState, currentFaceTargetAngleToleranceCCW) == 0x44, "MovementAgentActorState layout");
 static_assert(offsetof(MovementAgentActorState, myID) == 0x48, "MovementAgentActorState layout");

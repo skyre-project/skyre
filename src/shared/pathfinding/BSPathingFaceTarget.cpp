@@ -14,9 +14,9 @@ long long BSPathingFaceTarget::Write(PathingStreamSaveGame* obj /* src: GUESS (m
     BSPathingFaceTarget* values /* src: GUESS (low) */ = this;
     ((void (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_4)(obj, values->targetType);
     ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_1)(obj, values->targetAngle);
-    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_1)(obj, values->targetPositionX);
-    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_1)(obj, values->targetPositionY);
-    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_1)(obj, values->targetPositionZ);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_1)(obj, values->targetPosition.x);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_1)(obj, values->targetPosition.y);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_1)(obj, values->targetPosition.z);
     return ((long long (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(obj))->DoWrite_1)(obj, values->unk14);
 }
 

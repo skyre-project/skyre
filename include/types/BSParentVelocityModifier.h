@@ -105,12 +105,8 @@ struct BSParentVelocityModifier : public NiPSysModifier {
     uint32_t lastTimeDelta;                   // 30  std::uint32_t  // src: FNV_XBOX_PDB +0x30 (old: unk30)
     unsigned char _pad_34[0x4];
     float damping;                            // 38  // src: FNV_XBOX_PDB +0x38 (old: unk38)
-    float pntLastX;                           // 3C  // src: FNV_XBOX_PDB +0x3C (old: unk3C)
-    float pntLastY;                           // 40  // src: FNV_XBOX_PDB +0x40 (old: unk40)
-    float pntLastZ;                           // 44  // src: FNV_XBOX_PDB +0x44 (old: unk44)
-    float velLastX;                           // 48  // src: FNV_XBOX_PDB +0x48 (old: unk48)
-    float velLastY;                           // 4C  // src: FNV_XBOX_PDB +0x4C (old: unk4C)
-    float velLastZ;                           // 50  // src: FNV_XBOX_PDB +0x50 (old: unk50)
+    clib::NiPoint3 pntLast;                   // 3C  NiPoint3  // src: FNV_XBOX_PDB +0x3C (old: unk3C, unk40, unk44)
+    clib::NiPoint3 velLast;                   // 48  NiPoint3  // src: FNV_XBOX_PDB +0x48 (old: unk48, unk4C, unk50)
     unsigned char _pad_54[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -133,9 +129,5 @@ static_assert(offsetof(BSParentVelocityModifier, active) == 0x28, "BSParentVeloc
 static_assert(offsetof(BSParentVelocityModifier, pad29) == 0x29, "BSParentVelocityModifier layout");
 static_assert(offsetof(BSParentVelocityModifier, lastTimeDelta) == 0x30, "BSParentVelocityModifier layout");
 static_assert(offsetof(BSParentVelocityModifier, damping) == 0x38, "BSParentVelocityModifier layout");
-static_assert(offsetof(BSParentVelocityModifier, pntLastX) == 0x3C, "BSParentVelocityModifier layout");
-static_assert(offsetof(BSParentVelocityModifier, pntLastY) == 0x40, "BSParentVelocityModifier layout");
-static_assert(offsetof(BSParentVelocityModifier, pntLastZ) == 0x44, "BSParentVelocityModifier layout");
-static_assert(offsetof(BSParentVelocityModifier, velLastX) == 0x48, "BSParentVelocityModifier layout");
-static_assert(offsetof(BSParentVelocityModifier, velLastY) == 0x4C, "BSParentVelocityModifier layout");
-static_assert(offsetof(BSParentVelocityModifier, velLastZ) == 0x50, "BSParentVelocityModifier layout");
+static_assert(offsetof(BSParentVelocityModifier, pntLast) == 0x3C, "BSParentVelocityModifier layout");
+static_assert(offsetof(BSParentVelocityModifier, velLast) == 0x48, "BSParentVelocityModifier layout");

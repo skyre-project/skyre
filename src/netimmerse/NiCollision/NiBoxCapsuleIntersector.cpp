@@ -102,12 +102,12 @@ float NiBoxCapsuleIntersector::Pseudodistance(const float* boxVel /* src: GUESS 
 
     const NiCapsuleBV* capsuleBV = this->capsule;  // src: GUESS (medium)
     LocalSeg seg;  // src: GUESS (medium)
-    seg.p[0] = capsuleBV->capsuleOriginX;
-    seg.p[1] = capsuleBV->capsuleOriginY;
-    seg.p[2] = capsuleBV->capsuleOriginZ;
-    seg.d[0] = capsuleBV->capsuleDirectionX;
-    seg.d[1] = capsuleBV->capsuleDirectionY;
-    seg.d[2] = capsuleBV->capsuleDirectionZ;
+    seg.p[0] = capsuleBV->capsuleOrigin.x;
+    seg.p[1] = capsuleBV->capsuleOrigin.y;
+    seg.p[2] = capsuleBV->capsuleOrigin.z;
+    seg.d[0] = capsuleBV->capsuleDirection.x;
+    seg.d[1] = capsuleBV->capsuleDirection.y;
+    seg.d[2] = capsuleBV->capsuleDirection.z;
 
     seg.p[0] += dt * segVel[0];
     seg.p[1] += dt * segVel[1];

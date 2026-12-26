@@ -484,12 +484,12 @@ long long bhkRigidBody::CreateCinfo(bool* wasNull /* src: GUESS (high) */) {
                 if (refObjAgain) {
                     Struct_141057090_collision* collision = (Struct_141057090_collision*)sub_140b4d460(refObjAgain);  // src: GUESS (low)
                     if (collision) {
-                        state->posX = bhkRigidBody_GetInverseMass((char*)collision);
+                        state->pos.x = bhkRigidBody_GetInverseMass((char*)collision);
                         *(__m128*)((Struct_141057090_state*)state)->unkC0 = *(__m128*)&collision->unkA0;
                         int32_t packedA = (int32_t)((int16_t)collision->unkC4) << 16;  // src: GUESS (low)
-                        *(int32_t*)&state->posY = packedA;
+                        *(int32_t*)&state->pos.y = packedA;
                         int32_t packedB = (int32_t)((int16_t)collision->unkC6) << 16;  // src: GUESS (low)
-                        *(int32_t*)&state->posZ = packedB;
+                        *(int32_t*)&state->pos.z = packedB;
                         ((hkpMotion*)collision)->getInertiaLocal(((Struct_141057090_state*)state)->unk90);
                         *(__m128*)((Struct_141057090_state*)state)->unkC0 = *(__m128*)&collision->unkA0;
                     }

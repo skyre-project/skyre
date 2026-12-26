@@ -193,12 +193,12 @@ void* BSCompressedNavmeshBounds::FromBSNavmeshBounds(void* src__p) {
     BSCompressedNavmeshBounds* dst /* src: GUESS (medium) */ = this;
     Struct_1411ecc00_src* src /* src: GUESS (medium) */ = (Struct_1411ecc00_src*)src__p;
     unsigned short vertIdx = 0;  // src: GUESS (low)
-    *(unsigned int*)&dst->boundingBoxMinX = src->unk00;  // src: GUESS (confidence: low) (read off the code: member BSCompressedNavmeshBounds)
-    *(unsigned int*)&dst->boundingBoxMinY = src->unk04;
-    *(unsigned int*)&dst->boundingBoxMinZ = src->unk08;
-    *(unsigned int*)&dst->maxX = src->unk0C;
-    *(unsigned int*)&dst->maxY = src->unk10;
-    *(unsigned int*)&dst->maxZ = src->unk14;
+    *(unsigned int*)&dst->boundingBoxMin.x = src->unk00;  // src: GUESS (confidence: low) (read off the code: member BSCompressedNavmeshBounds)
+    *(unsigned int*)&dst->boundingBoxMin.y = src->unk04;
+    *(unsigned int*)&dst->boundingBoxMin.z = src->unk08;
+    *(unsigned int*)&dst->max.x = src->unk0C;
+    *(unsigned int*)&dst->max.y = src->unk10;
+    *(unsigned int*)&dst->max.z = src->unk14;
     unsigned char indexCount = src->unk28;  // src: GUESS (medium)
     void* retVal = (void*)(unsigned long long)indexCount;  // src: GUESS (low)
     dst->numTriangles = indexCount;
@@ -230,9 +230,9 @@ void* BSCompressedNavmeshBounds::FromBSNavmeshBounds(void* src__p) {
         float scaleZ = 250.0f;  // src: GUESS (low)
         dst->vertices = retVal;
         float scaleX = 250.0f;  // src: GUESS (low)
-        float extentX = dst->maxX - dst->boundingBoxMinX;  // src: GUESS (low)
-        float extentY = dst->maxY - dst->boundingBoxMinY;  // src: GUESS (low)
-        float extentZ = dst->maxZ - dst->boundingBoxMinZ;  // src: GUESS (low)
+        float extentX = dst->max.x - dst->boundingBoxMin.x;  // src: GUESS (low)
+        float extentY = dst->max.y - dst->boundingBoxMin.y;  // src: GUESS (low)
+        float extentZ = dst->max.z - dst->boundingBoxMin.z;  // src: GUESS (low)
         if (extentX >= 1.0f)
             scaleX = 250.0f / extentX;
         float scaleY = 250.0f;  // src: GUESS (low)
@@ -245,9 +245,9 @@ void* BSCompressedNavmeshBounds::FromBSNavmeshBounds(void* src__p) {
                 char* srcVerts = src->unk20;  // src: GUESS (medium)
                 unsigned long long vi = vertIdx++;  // src: GUESS (low)
                 Struct_1411ecc00_out* out = (Struct_1411ecc00_out*)((Struct_1411ecc00_unk20_el*)dst->vertices)[vi].unk00;  // src: GUESS (medium)
-                out->unk00 = (unsigned char)(int)((((Struct_1411ecc00_srcVerts_el*)srcVerts)[vi].unk00 - dst->boundingBoxMinX) * scaleX);
-                out->unk01 = (unsigned char)(int)((((Struct_1411ecc00_srcVerts_el*)srcVerts)[vi].unk04 - dst->boundingBoxMinY) * scaleY);
-                out->unk02 = (unsigned char)(int)((((Struct_1411ecc00_srcVerts_el*)srcVerts)[vi].unk08 - dst->boundingBoxMinZ) * scaleZ);
+                out->unk00 = (unsigned char)(int)((((Struct_1411ecc00_srcVerts_el*)srcVerts)[vi].unk00 - dst->boundingBoxMin.x) * scaleX);
+                out->unk01 = (unsigned char)(int)((((Struct_1411ecc00_srcVerts_el*)srcVerts)[vi].unk04 - dst->boundingBoxMin.y) * scaleY);
+                out->unk02 = (unsigned char)(int)((((Struct_1411ecc00_srcVerts_el*)srcVerts)[vi].unk08 - dst->boundingBoxMin.z) * scaleZ);
                 retVal = (void*)(unsigned long long)dst->numVertices;
             } while (vertIdx < (unsigned short)(unsigned long long)retVal);
         }

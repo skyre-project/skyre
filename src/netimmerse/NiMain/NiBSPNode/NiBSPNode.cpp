@@ -89,9 +89,9 @@ NiObject* NiBSPNode::CreateClone(void* cloningProcess /* src: GUESS (medium) */)
     TagScope tag(0x3D);
     CloneObj148* clone = new CloneObj148();
     self->NiNode::CopyMembers((NiNode*)clone, (NiCloningProcess*)cloningProcess);
-    clone->f128 = *(unsigned int*)&self->modelPlaneNormalX;
-    clone->f12c = *(unsigned int*)&self->modelPlaneNormalY;
-    clone->f130 = *(unsigned int*)&self->modelPlaneNormalZ;
+    clone->f128 = *(unsigned int*)&self->modelPlaneNormal.x;
+    clone->f12c = *(unsigned int*)&self->modelPlaneNormal.y;
+    clone->f130 = *(unsigned int*)&self->modelPlaneNormal.z;
     clone->f134 = *(unsigned int*)&self->modelPlaneConstant;
     return (NiObject*)(clone);
 }
@@ -101,14 +101,14 @@ NiObject* NiBSPNode::CreateClone(void* cloningProcess /* src: GUESS (medium) */)
 void NiBSPNode::LoadBinary(NiStream* stream /* name src: FO4_PDB */) {
     SKD_FN(140f102a0);
     this->NiNode::LoadBinary(stream);
-    return (void)(NiPlane_LoadBinary(&this->modelPlaneNormalX, stream));
+    return (void)(NiPlane_LoadBinary(&this->modelPlaneNormal.x, stream));
 }
 
 // sub_140f10300  name: NiBSPNode::SaveBinary  // src: FO4_PDB (NiBSPNode::SaveBinary, Diaphora partial match (Mnemonics and names, ratio 0.753), agrees with candidate rank 1)
 void NiBSPNode::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f10300);
     this->NiNode::SaveBinary(stream);
-    NiPlane_SaveBinary(&this->modelPlaneNormalX, stream);
+    NiPlane_SaveBinary(&this->modelPlaneNormal.x, stream);
 }
 
 // sub_140f10340  name: NiBSPNode::IsEqual  // src: FO4_PDB (NiBSPNode::IsEqual, vttail_end sim 0.97)
@@ -118,11 +118,11 @@ bool NiBSPNode::IsEqual(NiObject* pObject /* name src: FO4_PDB */) {
     NiBSPNode* other = (NiBSPNode*)pObject;
     if (!this->NiNode::IsEqual(other))
         return false;
-    if (other->modelPlaneNormalX != this->modelPlaneNormalX)
+    if (other->modelPlaneNormal.x != this->modelPlaneNormal.x)
         return false;
-    if (other->modelPlaneNormalY != this->modelPlaneNormalY)
+    if (other->modelPlaneNormal.y != this->modelPlaneNormal.y)
         return false;
-    if (other->modelPlaneNormalZ != this->modelPlaneNormalZ)
+    if (other->modelPlaneNormal.z != this->modelPlaneNormal.z)
         return false;
     if (other->modelPlaneConstant != this->modelPlaneConstant)
         return false;
@@ -134,14 +134,14 @@ bool NiBSPNode::IsEqual(NiObject* pObject /* name src: FO4_PDB */) {
 void* NiBSPNode::OnVisible(NiCullingProcess* kCuller /* name src: FO4_PDB */) {
     SKD_FN(140f10460);
     float* planeData = (float*)kCuller->camera;  // src: GUESS (low)
-    float dist0 = (float)((float)((float)(this->worldPlaneNormalY * planeData[0x29]) + (float)(this->worldPlaneNormalX * planeData[0x28]))  // src: GUESS (low)
-                          + (float)(this->worldPlaneNormalZ * planeData[0x2A])) -
+    float dist0 = (float)((float)((float)(this->worldPlaneNormal.y * planeData[0x29]) + (float)(this->worldPlaneNormal.x * planeData[0x28]))  // src: GUESS (low)
+                          + (float)(this->worldPlaneNormal.z * planeData[0x2A])) -
                   this->worldPlaneConstant;  // src: GUESS (low)
     int side;  // src: GUESS (medium)
     if (dist0 >= 0.0f) {
         if (dist0 <= 0.0f) {
-            float dist1 = (float)((float)((float)(this->worldPlaneNormalY * planeData[0x22]) + (float)(this->worldPlaneNormalX * planeData[0x1F]))  // src: GUESS (low)
-                                  + (float)(this->worldPlaneNormalZ * planeData[0x25])) -
+            float dist1 = (float)((float)((float)(this->worldPlaneNormal.y * planeData[0x22]) + (float)(this->worldPlaneNormal.x * planeData[0x1F]))  // src: GUESS (low)
+                                  + (float)(this->worldPlaneNormal.z * planeData[0x25])) -
                           this->worldPlaneConstant;  // src: GUESS (low)
             if (dist1 >= 0.0f)
                 side = dist1 > 0.0f;
@@ -181,18 +181,18 @@ void NiBSPNode::UpdateWorldData(NiUpdateData* data /* src: GUESS (medium) */) {
     this->NiAVObject::UpdateWorldData(data);
     // Float view of the object: the plane and transform fields are read as raw floats at byte offsets.
     NiBSPNode* f = this;  // src: GUESS (medium)
-    float nx = f->modelPlaneNormalX;  // src: GUESS (medium) model-space plane normal x
-    float ny = f->modelPlaneNormalY;  // src: GUESS (medium) model-space plane normal y
-    float nz = f->modelPlaneNormalZ;  // src: GUESS (medium) model-space plane normal z
+    float nx = f->modelPlaneNormal.x;  // src: GUESS (medium) model-space plane normal x
+    float ny = f->modelPlaneNormal.y;  // src: GUESS (medium) model-space plane normal y
+    float nz = f->modelPlaneNormal.z;  // src: GUESS (medium) model-space plane normal z
     // Rotate the normal by the world rotation rows (+0x7c..+0x9c), with scale folded in at +0xac.
     float wx = (ny * f->world.rotate.entry[0][1] + nx * f->world.rotate.entry[0][0]) + nz * f->world.rotate.entry[0][2];  // src: GUESS (medium) world normal x
     float wy = (nx * f->world.rotate.entry[1][0] + ny * f->world.rotate.entry[1][1]) + nz * f->world.rotate.entry[1][2];  // src: GUESS (medium) world normal y
     float wz = (nx * f->world.rotate.entry[2][0] + ny * f->world.rotate.entry[2][1]) + nz * f->world.rotate.entry[2][2];  // src: GUESS (medium) world normal z
     // World plane constant: dot(normal, translation) plus constant scaled by +0xac.
     float c = ((wy * f->world.translate.y + wx * f->world.translate.x) + wz * f->world.translate.z) + f->modelPlaneConstant * f->world.scale;  // src: GUESS (medium) world plane constant
-    f->worldPlaneNormalZ = wz;
-    f->worldPlaneNormalX = wx;
-    f->worldPlaneNormalY = wy;
+    f->worldPlaneNormal.z = wz;
+    f->worldPlaneNormal.x = wx;
+    f->worldPlaneNormal.y = wy;
     f->worldPlaneConstant = c;
 }
 
@@ -202,8 +202,8 @@ NiBSPNode* NiBSPNode::Construct() {
     try {
         NiNode_Ctor((Node*)this, 0);
         (*(void**)this) = NiBSPNode_vftable;
-        NiPlane_ctor_f7430(&this->modelPlaneNormalX);
-        NiPlane_ctor_f7430(&this->worldPlaneNormalX);
+        NiPlane_ctor_f7430(&this->modelPlaneNormal.x);
+        NiPlane_ctor_f7430(&this->worldPlaneNormal.x);
         NiTArray_NiPointer_NiTNewInterface_SetSize((char*)&this->children, 2);
         // +0x126 is not a named header member; clear it as a raw word.
         this->children.growthSize = 0;

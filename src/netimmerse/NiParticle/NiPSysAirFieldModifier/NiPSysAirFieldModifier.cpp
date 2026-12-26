@@ -100,7 +100,7 @@ NiPSysAirFieldModifier* NiPSysAirFieldModifier::CreateClone(__int64 kCloning /* 
     NiPSysAirFieldModifier* mem = (NiPSysAirFieldModifier*)(CloneObj::operator new(sizeof(CloneObj)));  // src: GUESS (medium)
     NiPSysAirFieldModifier* clone = mem ? mem->Construct_140fa5750() : nullptr;  // src: GUESS (medium)
     this->CopyFields((char*)clone, (void*)kCloning);  // src: GUESS (low)
-    clone->SetDirection(&this->directionX);  // src: GUESS (low)
+    clone->SetDirection(&this->direction.x);  // src: GUESS (low)
     return clone;  // src: GUESS (low)
 }
 
@@ -111,8 +111,8 @@ void NiPSysAirFieldModifier::LoadBinary(NiStream* stream /* src: GUESS (high) */
     char flag;  // src: GUESS (medium)
     int size;  // src: GUESS (low)
     this->NiPSysFieldModifier::LoadBinary(stream);
-    ReadNiPoint3((char*)&this->directionX, stream);
-    this->SetDirection(&this->directionX);
+    ReadNiPoint3((char*)&this->direction, stream);
+    this->SetDirection(&this->direction.x);
     // each read goes through the stream's binary-stream vtable (slot 0x10) and adds its byte count to the stream counter at +8
     NiBinaryStream* streamA = stream->iStr;  // src: GUESS (medium)
     size = 4;
@@ -151,7 +151,7 @@ void NiPSysAirFieldModifier::SaveBinary(NiStream* stream /* src: GUESS (high) */
     int size;  // src: GUESS (low)
     char byteVal;  // src: GUESS (low)
     this->NiPSysFieldModifier::SaveBinary(stream);
-    NiPoint3_SaveBinary((char*)&this->directionX, stream);
+    NiPoint3_SaveBinary((char*)&this->direction, stream);
 
     NiBinaryStream* out0 = stream->oStr;  // src: GUESS (low)
     size = 4;
@@ -195,11 +195,11 @@ bool NiPSysAirFieldModifier::IsEqual(NiObject* other /* src: GUESS (high) */) {
     if (!this->NiPSysFieldModifier::IsEqual(other))
         return false;
     NiPSysAirFieldModifier* rhs = (NiPSysAirFieldModifier*)other;  // src: GUESS (medium)
-    if (this->directionX != rhs->directionX)
+    if (this->direction.x != rhs->direction.x)
         return false;
-    if (this->directionY != rhs->directionY)
+    if (this->direction.y != rhs->direction.y)
         return false;
-    if (this->directionZ != rhs->directionZ)
+    if (this->direction.z != rhs->direction.z)
         return false;
     return true;
 }
@@ -210,11 +210,11 @@ NiPSysAirFieldModifier* NiPSysAirFieldModifier::Construct_140fa4ef0(const char* 
     // base NiPSysFieldModifier ctor (sub_140fc1110)
     NiPSysFieldModifier_ctor_c1110(this, name, node, minRange, maxRange, flagA, weight);  // src: GUESS (low)
     (*(void**)this) = NiPSysAirFieldModifier_vftable;
-    *(long long*)&this->lastFieldPositionX = 0;
-    *(uint32_t*)&this->lastFieldPositionZ = 0;
-    *(long long*)&this->directionX = 0;
-    *(long long*)&this->directionZ = 0;
-    *(long long*)&this->unitDirectionY = 0;
+    *(long long*)&this->lastFieldPosition.x = 0;
+    *(uint32_t*)&this->lastFieldPosition.z = 0;
+    *(long long*)&this->direction.x = 0;
+    *(long long*)&this->direction.z = 0;
+    *(long long*)&this->unitDirection.y = 0;
     this->inheritRotation = mode;
     this->componentOnly = flagB;
     this->enableSpread = flagC;
@@ -224,9 +224,9 @@ NiPSysAirFieldModifier* NiPSysAirFieldModifier::Construct_140fa4ef0(const char* 
     this->airFriction = _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_set_ss(strength), _mm_setzero_ps()), _mm_set_ss(kFloat_1_copy10)));
     this->spread = _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_set_ss(drag), _mm_setzero_ps()), _mm_set_ss(kFloat_1_copy10)));
     this->inheritVelocity = _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_set_ss(falloff), _mm_setzero_ps()), _mm_set_ss(kFloat_1_copy10)));
-    *(int*)&this->lastFieldPositionX = NiPSysAirFieldModifier_m_ckUninitializePosition;
-    *(int*)&this->lastFieldPositionY = g_NiPSysAirFieldModifier_float;
-    *(uint32_t*)&this->lastFieldPositionZ = g_NiPSysAirFieldModifier_float_2;
+    *(int*)&this->lastFieldPosition.x = NiPSysAirFieldModifier_m_ckUninitializePosition;
+    *(int*)&this->lastFieldPosition.y = g_NiPSysAirFieldModifier_float;
+    *(uint32_t*)&this->lastFieldPosition.z = g_NiPSysAirFieldModifier_float_2;
     *(uint32_t*)&this->lastUpdateTime = 0x7F7FFFFF;
     return this;  // src: GUESS (low)
 }
@@ -287,34 +287,34 @@ NiPSysAirFieldModifier* NiPSysAirFieldModifier::Construct_140fa5750() {
     this->Construct_140fc12a0();
     float signBits = kMask_AllS_copy3;  // src: GUESS (low) (sign-mask source constant)
     (*(void**)this) = NiPSysAirFieldModifier_vftable;
-    *(unsigned long long*)&this->lastFieldPositionX = 0;  // src: GUESS (confidence: medium) (read off the code: member NiPSysAirFieldModifier)
-    *(uint32_t*)&this->lastFieldPositionZ = 0;
-    *(unsigned long long*)&this->directionX = 0;
-    *(unsigned long long*)&this->directionZ = 0;
-    *(unsigned long long*)&this->unitDirectionY = 0;
+    *(unsigned long long*)&this->lastFieldPosition.x = 0;  // src: GUESS (confidence: medium) (read off the code: member NiPSysAirFieldModifier)
+    *(uint32_t*)&this->lastFieldPosition.z = 0;
+    *(unsigned long long*)&this->direction.x = 0;
+    *(unsigned long long*)&this->direction.z = 0;
+    *(unsigned long long*)&this->unitDirection.y = 0;
     *(uint16_t*)&this->inheritRotation = 0;
     this->enableSpread = 0;
     __m128 signMask = _mm_set_ss(signBits);  // src: GUESS (medium) (xor mask for negsign)
     float negX = negsign(g_BSCubeMapCamera_SetFace_float, signMask);  // src: GUESS (medium) (negated vector component)
     float negY = negsign(g_BSCubeMapCamera_SetFace_float_2, signMask);  // src: GUESS (medium) (negated vector component)
     float negZ = negsign(g_BSCubeMapCamera_SetFace_float_3, signMask);  // src: GUESS (medium) (negated vector component)
-    this->directionX = negX;
-    this->directionY = negY;
-    this->directionZ = negZ;
-    this->unitDirectionX = negX;
-    this->unitDirectionY = negY;
-    this->unitDirectionZ = negZ;
-    NiPoint3_Unitize(&this->unitDirectionX);
-    if (NiPoint3_ZERO == this->unitDirectionX && g_HighProcessData_ctor_float == this->unitDirectionY && g_HighProcessData_ctor_float_2 == this->unitDirectionZ) {
-        this->unitDirectionX = g_BSCubeMapCamera_SetFace_float;
-        this->unitDirectionY = g_BSCubeMapCamera_SetFace_float_2;
-        this->unitDirectionZ = g_BSCubeMapCamera_SetFace_float_3;
+    this->direction.x = negX;
+    this->direction.y = negY;
+    this->direction.z = negZ;
+    this->unitDirection.x = negX;
+    this->unitDirection.y = negY;
+    this->unitDirection.z = negZ;
+    NiPoint3_Unitize(&this->unitDirection.x);
+    if (NiPoint3_ZERO == this->unitDirection.x && g_HighProcessData_ctor_float == this->unitDirection.y && g_HighProcessData_ctor_float_2 == this->unitDirection.z) {
+        this->unitDirection.x = g_BSCubeMapCamera_SetFace_float;
+        this->unitDirection.y = g_BSCubeMapCamera_SetFace_float_2;
+        this->unitDirection.z = g_BSCubeMapCamera_SetFace_float_3;
     }
     *(uint64_t*)&this->airFriction = 0;
     *(uint32_t*)&this->spread = 0;
-    this->lastFieldPositionX = (*(float*)&NiPSysAirFieldModifier_m_ckUninitializePosition);
-    this->lastFieldPositionY = (*(float*)&g_NiPSysAirFieldModifier_float);
-    this->lastFieldPositionZ = (*(float*)&g_NiPSysAirFieldModifier_float_2);  // float bits stored into the uint32 slot unk58
+    this->lastFieldPosition.x = (*(float*)&NiPSysAirFieldModifier_m_ckUninitializePosition);
+    this->lastFieldPosition.y = (*(float*)&g_NiPSysAirFieldModifier_float);
+    this->lastFieldPosition.z = (*(float*)&g_NiPSysAirFieldModifier_float_2);  // float bits stored into the uint32 slot unk58
     *(uint32_t*)&this->lastUpdateTime = 0x7F7FFFFF;
     return this;
 }

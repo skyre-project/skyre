@@ -32,12 +32,8 @@ struct BSPathingSearchRayCast {
     unsigned char _pad_44[0x24];
     void* request;                            // 68  // src: FO4_PDB +0x68 (old: unk68)
     int32_t type;                             // 70  std::int32_t  // src: FO4_PDB +0x70 (old: unk70)
-    float boundsMinX;                         // 74  // src: FO4_PDB +0x74 (old: unk74)
-    float boundsMinY;                         // 78  // src: FO4_PDB +0x78 (old: unk78)
-    float boundsMinZ;                         // 7C  // src: FO4_PDB +0x7C (old: unk7C)
-    float boundsMaxX;                         // 80  // src: FO4_PDB +0x80 (old: unk80)
-    float boundsMaxY;                         // 84  // src: FO4_PDB +0x84 (old: unk84)
-    float boundsMaxZ;                         // 88  // src: FO4_PDB +0x88 (old: unk88)
+    clib::NiPoint3 boundsMin;                 // 74  NiPoint3  // src: FO4_PDB +0x74 (old: unk74, unk78, unk7C)
+    clib::NiPoint3 boundsMax;                 // 80  NiPoint3  // src: FO4_PDB +0x80 (old: unk80, unk84, unk88)
     float actorRadius;                        // 8C  // src: FO4_PDB +0x8C (old: unk8C)
     uint64_t aabbCacheBuffer;                 // 90  std::uint64_t  // src: GUESS (confidence: high) (temporary block sized by getAabbCacheSize, freed by ReleaseBuffers)
     uint32_t aabbCacheSize;                   // 98  std::uint32_t  // src: GUESS (confidence: high) (set from getAabbCacheSize, sizes the block on free)
@@ -75,12 +71,8 @@ static_assert(offsetof(BSPathingSearchRayCast, goalLocationLocationY) == 0x3C, "
 static_assert(offsetof(BSPathingSearchRayCast, goalLocationLocationZ) == 0x40, "BSPathingSearchRayCast layout");
 static_assert(offsetof(BSPathingSearchRayCast, request) == 0x68, "BSPathingSearchRayCast layout");
 static_assert(offsetof(BSPathingSearchRayCast, type) == 0x70, "BSPathingSearchRayCast layout");
-static_assert(offsetof(BSPathingSearchRayCast, boundsMinX) == 0x74, "BSPathingSearchRayCast layout");
-static_assert(offsetof(BSPathingSearchRayCast, boundsMinY) == 0x78, "BSPathingSearchRayCast layout");
-static_assert(offsetof(BSPathingSearchRayCast, boundsMinZ) == 0x7C, "BSPathingSearchRayCast layout");
-static_assert(offsetof(BSPathingSearchRayCast, boundsMaxX) == 0x80, "BSPathingSearchRayCast layout");
-static_assert(offsetof(BSPathingSearchRayCast, boundsMaxY) == 0x84, "BSPathingSearchRayCast layout");
-static_assert(offsetof(BSPathingSearchRayCast, boundsMaxZ) == 0x88, "BSPathingSearchRayCast layout");
+static_assert(offsetof(BSPathingSearchRayCast, boundsMin) == 0x74, "BSPathingSearchRayCast layout");
+static_assert(offsetof(BSPathingSearchRayCast, boundsMax) == 0x80, "BSPathingSearchRayCast layout");
 static_assert(offsetof(BSPathingSearchRayCast, actorRadius) == 0x8C, "BSPathingSearchRayCast layout");
 static_assert(offsetof(BSPathingSearchRayCast, aabbCacheBuffer) == 0x90, "BSPathingSearchRayCast layout");
 static_assert(offsetof(BSPathingSearchRayCast, aabbCacheSize) == 0x98, "BSPathingSearchRayCast layout");

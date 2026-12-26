@@ -32,12 +32,8 @@ struct BSOrientedBoxConstructor : public BSShapeConstructor {
 
     // flat union member was: const BSOrientedBoxConstructor_vtbl* vtbl;    // classhdr: vtable access
 
-    float leftVertexX;                        // 08  // src: FO4_PDB +0x8 (old: unk08)
-    float leftVertexY;                        // 0C  // src: FO4_PDB +0xC (old: unk0C)
-    float leftVertexZ;                        // 10  // src: FO4_PDB +0x10 (old: unk10)
-    float rightVertexX;                       // 14  // src: FO4_PDB +0x14 (old: unk14)
-    float rightVertexY;                       // 18  // src: FO4_PDB +0x18 (old: unk18)
-    float rightVertexZ;                       // 1C  // src: FO4_PDB +0x1C (old: unk1C)
+    clib::NiPoint3 leftVertex;                // 08  NiPoint3  // src: FO4_PDB +0x8 (old: unk08, unk0C, unk10)
+    clib::NiPoint3 rightVertex;               // 14  NiPoint3  // src: FO4_PDB +0x14 (old: unk14, unk18, unk1C)
     float halfWidth;                          // 20  // src: GUESS (confidence: medium) (scales the side normal that is added and subtracted at each vertex)
     float depth;                              // 24  // src: FO4_PDB +0x24 (old: unk24)
 
@@ -48,11 +44,7 @@ struct BSOrientedBoxConstructor : public BSShapeConstructor {
 };
 
 static_assert(sizeof(BSOrientedBoxConstructor) == 0x28, "BSOrientedBoxConstructor layout");
-static_assert(offsetof(BSOrientedBoxConstructor, leftVertexX) == 0x08, "BSOrientedBoxConstructor layout");
-static_assert(offsetof(BSOrientedBoxConstructor, leftVertexY) == 0x0C, "BSOrientedBoxConstructor layout");
-static_assert(offsetof(BSOrientedBoxConstructor, leftVertexZ) == 0x10, "BSOrientedBoxConstructor layout");
-static_assert(offsetof(BSOrientedBoxConstructor, rightVertexX) == 0x14, "BSOrientedBoxConstructor layout");
-static_assert(offsetof(BSOrientedBoxConstructor, rightVertexY) == 0x18, "BSOrientedBoxConstructor layout");
-static_assert(offsetof(BSOrientedBoxConstructor, rightVertexZ) == 0x1C, "BSOrientedBoxConstructor layout");
+static_assert(offsetof(BSOrientedBoxConstructor, leftVertex) == 0x08, "BSOrientedBoxConstructor layout");
+static_assert(offsetof(BSOrientedBoxConstructor, rightVertex) == 0x14, "BSOrientedBoxConstructor layout");
 static_assert(offsetof(BSOrientedBoxConstructor, halfWidth) == 0x20, "BSOrientedBoxConstructor layout");
 static_assert(offsetof(BSOrientedBoxConstructor, depth) == 0x24, "BSOrientedBoxConstructor layout");

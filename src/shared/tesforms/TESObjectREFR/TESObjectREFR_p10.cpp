@@ -1003,11 +1003,11 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
     }
 
     if (!general) {
-        float halfX = primBox->halfExtentX;  // src: GUESS (medium)
+        float halfX = primBox->halfExtent.x;  // src: GUESS (medium)
         if (fabsf(halfX) > kFloat_1p192093em7) {
-            float halfY = primBox->halfExtentY;  // src: GUESS (medium)
+            float halfY = primBox->halfExtent.y;  // src: GUESS (medium)
             if (fabsf(halfY) > kFloat_1p192093em7) {
-                float halfZ = primBox->halfExtentZ;  // src: GUESS (medium)
+                float halfZ = primBox->halfExtent.z;  // src: GUESS (medium)
                 if (fabsf(halfZ) > kFloat_1p192093em7) {
                     alignas(16) char aabbCinfo[0x60];  // src: GUESS (medium)
                     ((Struct_1402ec7b0_aabbCinfo*)aabbCinfo)->unk18 = 0;
@@ -1042,9 +1042,9 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
             TagScope_1402ec7b0 t35(0x35);
             int shapeType = primBox->primitiveType;  // src: GUESS (medium)
             if (shapeType == 1) {
-                float boxX = primBox->halfExtentX;  // src: GUESS (medium)
+                float boxX = primBox->halfExtent.x;  // src: GUESS (medium)
                 float boxY, boxZ;  // src: GUESS (medium)
-                if (boxX > 0.0f && (boxY = primBox->halfExtentY) > 0.0f && (boxZ = primBox->halfExtentZ) > 0.0f) {
+                if (boxX > 0.0f && (boxY = primBox->halfExtent.y) > 0.0f && (boxZ = primBox->halfExtent.z) > 0.0f) {
                     float boxExt[4];  // src: GUESS (medium)
                     boxExt[0] = boxX * kFloat_0p0142875;
                     boxExt[1] = boxY * kFloat_0p0142875;
@@ -1053,10 +1053,10 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger() {
                     bhkBoxShape* boxMem = (bhkBoxShape*)MemoryManager_Allocate_0b9f0(0x28);  // src: GUESS (medium)
                     shape = (Struct_1402ec7b0_shape*)(boxMem ? (char*)boxMem->Construct_1402f7b70(boxExt) : nullptr);
                 }
-            } else if (shapeType == 2 && 0.0f < primBox->halfExtentX) {
+            } else if (shapeType == 2 && 0.0f < primBox->halfExtent.x) {
                 shape = (Struct_1402ec7b0_shape*)MemoryManager_Allocate_0b9f0(0x28);
                 if (shape) {
-                    float radius = primBox->halfExtentX;  // src: GUESS (medium)
+                    float radius = primBox->halfExtent.x;  // src: GUESS (medium)
                     float sphereRad[2];  // src: GUESS (medium)
                     *(unsigned*)&sphereRad[0] = 0;
                     sphereRad[1] = radius * kFloat_0p0142875;
@@ -1205,9 +1205,9 @@ bhkShape* MakeShape(const BGSPrimitiveBox* primitive) {
     const float kPlaneThickness = 0.000142874997f;
     MemoryTag tag(0x35);
     switch (primitive->primitiveType) {
-    case kBox: return MakeBoxShape(primitive->halfExtentX * kHavokScale, primitive->halfExtentY * kHavokScale, primitive->halfExtentZ * kHavokScale);
-    case kSphere: return MakeSphereShape(primitive->halfExtentX);
-    case kPlane: return MakeBoxShape(OrOne(primitive->halfExtentX) * kHavokScale, kPlaneThickness, OrOne(primitive->halfExtentZ) * kHavokScale);
+    case kBox: return MakeBoxShape(primitive->halfExtent.x * kHavokScale, primitive->halfExtent.y * kHavokScale, primitive->halfExtent.z * kHavokScale);
+    case kSphere: return MakeSphereShape(primitive->halfExtent.x);
+    case kPlane: return MakeBoxShape(OrOne(primitive->halfExtent.x) * kHavokScale, kPlaneThickness, OrOne(primitive->halfExtent.z) * kHavokScale);
     default: return nullptr;
     }
 }
@@ -1336,9 +1336,9 @@ void TESObjectREFR::BuildAcousticSpaceRigidBody() {
     NiAVObject_Update(this->Get3D2(), &zeroData);
 
     float halfExtents[4];  // src: GUESS (high)
-    halfExtents[0] = primitive->halfExtentX * kFloat_0p0142875;
-    halfExtents[1] = primitive->halfExtentY * kFloat_0p0142875;
-    halfExtents[2] = primitive->halfExtentZ * kFloat_0p0142875;
+    halfExtents[0] = primitive->halfExtent.x * kFloat_0p0142875;
+    halfExtents[1] = primitive->halfExtent.y * kFloat_0p0142875;
+    halfExtents[2] = primitive->halfExtent.z * kFloat_0p0142875;
     *(unsigned*)&halfExtents[3] = 0;
 
     Opaque_1402ed6a0_boxShape* boxShape;  // src: GUESS (medium)

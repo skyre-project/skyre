@@ -89,9 +89,9 @@ MovementPlannerAgentDirectControl* MovementPlannerAgentDirectControl::Construct_
     this->targetVectorEulerAnglesX = NiPoint3_ZERO;
     this->targetVectorEulerAnglesY = g_HighProcessData_ctor_float;
     *(float*)&this->targetDirectionZ = g_HighProcessData_ctor_float_2;
-    this->targetAngleX = NiPoint3_ZERO;
-    this->targetAngleY = g_HighProcessData_ctor_float;
-    this->targetAngleZ = g_HighProcessData_ctor_float_2;
+    this->targetAngle.x = NiPoint3_ZERO;
+    this->targetAngle.y = g_HighProcessData_ctor_float;
+    this->targetAngle.z = g_HighProcessData_ctor_float_2;
     return this;
 }
 

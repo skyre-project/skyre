@@ -140,9 +140,7 @@ struct NiPoint3Interpolator : public NiKeyBasedInterpolator {
 
     // flat union member was: const NiPoint3Interpolator_vtbl* vtbl;        // classhdr: vtable access
 
-    float point3ValueX;                       // 18  // src: GAMEBRYO_SRC +0x18 (old: unk18)
-    float point3ValueY;                       // 1C  // src: GAMEBRYO_SRC +0x1C (old: unk1C)
-    float point3ValueZ;                       // 20  // src: GAMEBRYO_SRC +0x20 (old: unk20)
+    clib::NiPoint3 point3Value;               // 18  NiPoint3  // src: GAMEBRYO_SRC +0x18 (old: unk18, unk1C, unk20)
     unsigned char _pad_24[0x4];
     NiPosData* point3Data;                    // 28  (run time: NiPosData)  // src: GAMEBRYO_SRC +0x28 (old: unk28)
     int32_t lastIdx;                          // 30  std::int32_t  // src: GAMEBRYO_SRC +0x30 (old: unk30)
@@ -172,8 +170,6 @@ static_assert(offsetof(NiPoint3Interpolator, _refCount) == 0x08, "NiPoint3Interp
 static_assert(offsetof(NiPoint3Interpolator, unk0C) == 0x0C, "NiPoint3Interpolator layout");
 static_assert(offsetof(NiPoint3Interpolator, lastTime) == 0x10, "NiPoint3Interpolator layout");
 static_assert(offsetof(NiPoint3Interpolator, pad14) == 0x14, "NiPoint3Interpolator layout");
-static_assert(offsetof(NiPoint3Interpolator, point3ValueX) == 0x18, "NiPoint3Interpolator layout");
-static_assert(offsetof(NiPoint3Interpolator, point3ValueY) == 0x1C, "NiPoint3Interpolator layout");
-static_assert(offsetof(NiPoint3Interpolator, point3ValueZ) == 0x20, "NiPoint3Interpolator layout");
+static_assert(offsetof(NiPoint3Interpolator, point3Value) == 0x18, "NiPoint3Interpolator layout");
 static_assert(offsetof(NiPoint3Interpolator, point3Data) == 0x28, "NiPoint3Interpolator layout");
 static_assert(offsetof(NiPoint3Interpolator, lastIdx) == 0x30, "NiPoint3Interpolator layout");

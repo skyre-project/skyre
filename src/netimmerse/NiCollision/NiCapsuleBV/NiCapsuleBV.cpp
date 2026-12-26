@@ -122,12 +122,12 @@ NiCapsuleBV* NiCapsuleBV::Construct(float halfHeight /* src: GUESS (low) */, flo
     this->center = 0;
     *(unsigned long long*)&this->centerZ = 0;
     *(unsigned long long*)&this->axisY = 0;
-    this->capsuleOriginX = NiPoint3_ZERO;
-    this->capsuleOriginY = g_HighProcessData_ctor_float;
-    this->capsuleOriginZ = g_HighProcessData_ctor_float_2;
-    this->capsuleDirectionX = NiPoint3_ZERO;
-    this->capsuleDirectionY = g_HighProcessData_ctor_float;
-    this->capsuleDirectionZ = g_HighProcessData_ctor_float_2;
+    this->capsuleOrigin.x = NiPoint3_ZERO;
+    this->capsuleOrigin.y = g_HighProcessData_ctor_float;
+    this->capsuleOrigin.z = g_HighProcessData_ctor_float_2;
+    this->capsuleDirection.x = NiPoint3_ZERO;
+    this->capsuleDirection.y = g_HighProcessData_ctor_float;
+    this->capsuleDirection.z = g_HighProcessData_ctor_float_2;
     *(unsigned int*)&this->capsuleRadius = 0;  // overwritten below; kept for identical codegen
     *(uint32_t*)&this->center = minPt[0];
     ((Struct_140f387a0_this*)this)->unk0C = minPt[1];
@@ -156,12 +156,12 @@ NiCapsuleBV* NiCapsuleBV::CreateCopy() {
         obj->center = 0;
         *(unsigned long long*)&obj->centerZ = 0;
         *(unsigned long long*)&obj->axisY = 0;
-        obj->capsuleOriginX = NiPoint3_ZERO;
-        obj->capsuleOriginY = g_HighProcessData_ctor_float;
-        obj->capsuleOriginZ = g_HighProcessData_ctor_float_2;
-        obj->capsuleDirectionX = NiPoint3_ZERO;
-        obj->capsuleDirectionY = g_HighProcessData_ctor_float;
-        obj->capsuleDirectionZ = g_HighProcessData_ctor_float_2;
+        obj->capsuleOrigin.x = NiPoint3_ZERO;
+        obj->capsuleOrigin.y = g_HighProcessData_ctor_float;
+        obj->capsuleOrigin.z = g_HighProcessData_ctor_float_2;
+        obj->capsuleDirection.x = NiPoint3_ZERO;
+        obj->capsuleDirection.y = g_HighProcessData_ctor_float;
+        obj->capsuleDirection.z = g_HighProcessData_ctor_float_2;
         *(int*)&obj->capsuleRadius = 0;
         _ReadWriteBarrier();
         *(uint32_t*)&obj->center = *(uint32_t*)&this->center;
@@ -183,7 +183,7 @@ NiCapsuleBV* NiCapsuleBV::CreateCopy() {
 bool NiCapsuleBV::operator==(char* other /* src: GUESS (medium) */) {
     SKD_FN(140f38b40);
     unsigned vcallResult = (*(unsigned (**)(void*))(*(char**)other + 0x18))(other);  // src: GUESS (medium)
-    return vcallResult == 2 && NiCapsule_equals(other + 0x24, &this->capsuleOriginX);  // src: GUESS (low)
+    return vcallResult == 2 && NiCapsule_equals(other + 0x24, &this->capsuleOrigin.x);  // src: GUESS (low)
 }
 
 // sub_140f38b90  name: NiCapsuleBV::operator!=  // src: FO4_PDB (NiCapsuleBV::operator!=, vtable sim 1.00)
@@ -278,7 +278,7 @@ bool NiCapsuleBV::CapsuleSphereTestIntersect(float scale /* src: GUESS (medium) 
     float thr;  // src: GUESS (medium)
     // Zero-length direction: use the point-to-segment callee directly.
     if (dx == NiPoint3_ZERO && dy == g_HighProcessData_ctor_float && dz == g_HighProcessData_ctor_float_2) {
-        thr = NiSqrDistance_Compute_46b40(&sphere->capacity, &capsule->capsuleOriginX, &to);
+        thr = NiSqrDistance_Compute_46b40(&sphere->capacity, &capsule->capsuleOrigin.x, &to);
     } else {
         float seg[6];  // src: GUESS (medium)
         alignas(8) char scratch[4];  // sub_140f46c30 reads/writes a float through r9
@@ -288,7 +288,7 @@ bool NiCapsuleBV::CapsuleSphereTestIntersect(float scale /* src: GUESS (medium) 
         seg[4] = dy * scale;
         seg[5] = dz * scale;
         seg[1] = *(float*)&sphere->pad0C;
-        thr = NiSqrDistance_Compute_46c30(seg, &capsule->capsuleOriginX, &to, scratch);
+        thr = NiSqrDistance_Compute_46c30(seg, &capsule->capsuleOrigin.x, &to, scratch);
     }
     float rsum = capsule->capsuleRadius + ((Struct_140f38bb0_sphere*)sphere)->unk14;  // src: GUESS (medium)
     return (rsum * rsum) >= thr;
@@ -305,20 +305,20 @@ bool NiCapsuleBV::CapsuleCapsuleTestIntersect(float scale /* src: GUESS (low) */
     float limit;  // src: GUESS (low)
     if (dx == NiPoint3_ZERO && dy == g_HighProcessData_ctor_float && dz == g_HighProcessData_ctor_float_2) {
         float t0, t1;  // src: GUESS (high) (where the closest points lie on the two axes; retail keeps them in the home of posB and a local, both unused here)
-        limit = NiSqrDistance_Compute_46c30(&capA->capsuleOriginX, &capB->capsuleOriginX, &t0, &t1);
+        limit = NiSqrDistance_Compute_46c30(&capA->capsuleOrigin.x, &capB->capsuleOrigin.x, &t0, &t1);
     } else {
         Blk b;
         // unk24..unk38 of capB are copied into the helper block
-        b.v15 = _mm_loadu_ps(&capB->capsuleOriginX);
-        int auxB = *(int*)&capB->capsuleDirectionZ;  // src: GUESS (low)
-        b.v16 = *(int*)&capB->capsuleDirectionY;
+        b.v15 = _mm_loadu_ps(&capB->capsuleOrigin.x);
+        int auxB = *(int*)&capB->capsuleDirection.z;  // src: GUESS (low)
+        b.v16 = *(int*)&capB->capsuleDirection.y;
         b.v17 = auxB;
         b.v18 = dx * scale;
         b.v19 = dy * scale;
         b.v20 = dz * scale;
         s64 outB = 0;  // src: GUESS (low)
         s64 outA = 0;  // src: GUESS (low)
-        limit = NiSqrDistance_Compute_484d0(&capA->capsuleOriginX, &b, &posB, &outA, &outB);
+        limit = NiSqrDistance_Compute_484d0(&capA->capsuleOrigin.x, &b, &posB, &outA, &outB);
     }
     float radiusSum = capA->capsuleRadius + capB->capsuleRadius;  // src: GUESS (high)
     return (radiusSum * radiusSum) >= limit;

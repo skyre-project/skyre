@@ -50,6 +50,6 @@ void* BGSPrimitiveBox::MakeOcclusionBox(const float* pos /* src: GUESS (medium) 
     TagScope tag(0x1f);
     M3 rotMat;  // src: GUESS (high) -- rotation matrix built from pos
     NiMatrix3_FromEulerAnglesXYZ(&rotMat, pos[0], pos[1], pos[2]);
-    // ext points at this's halfExtentX field (offset 0x0C)
-    return new Obj1E8((int*)&this->halfExtentX, (char*)&rotMat);
+    // ext points at this's halfExtent.x field (offset 0x0C)
+    return new Obj1E8((int*)&this->halfExtent.x, (char*)&rotMat);
 }

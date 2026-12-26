@@ -184,8 +184,8 @@ char VelocityObstacle__ObstaclePolygon::IsPointInside(float* point /* src: GUESS
     float mirrored[3];  // src: GUESS (medium)
     unsigned char result[40];  // src: GUESS (low)
     // mirrored = 2*B - A, reflecting the point at self+0 through the point at self+0xC.
-    mirrored[0] = (self->polygonDataBoundsMaxX + self->polygonDataBoundsMaxX) - self->unk00;
-    mirrored[1] = (self->polygonDataBoundsMaxY + self->polygonDataBoundsMaxY) - self->unk04;
-    mirrored[2] = (self->polygonDataBoundsMaxZ + self->polygonDataBoundsMaxZ) - self->unk08;
+    mirrored[0] = (self->polygonDataBoundsMax.x + self->polygonDataBoundsMax.x) - self->unk00;
+    mirrored[1] = (self->polygonDataBoundsMax.y + self->polygonDataBoundsMax.y) - self->unk04;
+    mirrored[2] = (self->polygonDataBoundsMax.z + self->polygonDataBoundsMax.z) - self->unk08;
     return ((char (*)(void* self, float* point /* src: GUESS (medium) */, float* mirrored /* src: GUESS (medium) */, bool flag, void* out))VelocityObstacle_Polygon_CheckRay_47310)(self, point, mirrored, true, result) & 1;
 }

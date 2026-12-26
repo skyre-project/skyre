@@ -104,9 +104,9 @@ CombatAreaHoldPosition* CombatAreaHoldPosition::Construct_14080f590(char* owner 
     this->priority = 1;
     *(unsigned short*)&self->isEnabled = 0x101;
     *(void**)self = CombatAreaRadius_vftable;
-    *(unsigned int*)&self->locationX = ((unsigned*)srcBlock)[0];
-    *(unsigned int*)&self->locationY = ((unsigned*)srcBlock)[1];
-    *(unsigned int*)&self->locationZ = ((unsigned*)srcBlock)[2];
+    *(unsigned int*)&self->location.x = ((unsigned*)srcBlock)[0];
+    *(unsigned int*)&self->location.y = ((unsigned*)srcBlock)[1];
+    *(unsigned int*)&self->location.z = ((unsigned*)srcBlock)[2];
     this->locationSpace = srcBlock->unk10;
     this->combatAreaStandardRadius = radius;
     *(void**)self = CombatAreaReference_vftable;
@@ -137,9 +137,9 @@ __int64 CombatAreaHoldPosition::Update_14080f730() {
                     if ((unsigned)this->refHandle != this->combatController->attackerHandle) {
                         unsigned out[8];  // src: GUESS (low) -- scratch record buffer for the lookup
                         Struct_14080f590_srcBlock* rec = (Struct_14080f590_srcBlock*)((TESObjectREFR*)handle)->GetWorldLocation(out);  // src: GUESS (low)
-                        *(unsigned int*)&this->locationX = ((unsigned*)rec)[0];
-                        *(unsigned int*)&this->locationY = ((unsigned*)rec)[1];
-                        *(unsigned int*)&this->locationZ = ((unsigned*)rec)[2];
+                        *(unsigned int*)&this->location.x = ((unsigned*)rec)[0];
+                        *(unsigned int*)&this->location.y = ((unsigned*)rec)[1];
+                        *(unsigned int*)&this->location.z = ((unsigned*)rec)[2];
                         this->locationSpace = rec->unk10;
                     }
                 } else {

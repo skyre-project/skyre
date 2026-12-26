@@ -46,9 +46,7 @@ struct NiHalfSpaceBV : public NiBoundingVolume {
 
     // flat union member was: const NiHalfSpaceBV_vtbl* vtbl;               // classhdr: vtable access
 
-    float planeNormalX;                       // 08  // src: GAMEBRYO_SRC +0x8 (old: unk08)
-    float planeNormalY;                       // 0C  // src: GAMEBRYO_SRC +0xC (old: unk0C)
-    float planeNormalZ;                       // 10  // src: GAMEBRYO_SRC +0x10 (old: unk10)
+    clib::NiPoint3 planeNormal;               // 08  NiPoint3  // src: GAMEBRYO_SRC +0x8 (old: unk08, unk0C, unk10)
     float planeConstant;                      // 14  // src: GAMEBRYO_SRC +0x14 (old: unk14)
     int32_t centerX;                          // 18  std::int32_t  // src: GAMEBRYO_SRC +0x18 (old: unk18)
     int32_t centerY;                          // 1C  std::int32_t  // src: GAMEBRYO_SRC +0x1C (old: unk1C)
@@ -71,9 +69,7 @@ struct NiHalfSpaceBV : public NiBoundingVolume {
 };
 
 static_assert(sizeof(NiHalfSpaceBV) == 0x28, "NiHalfSpaceBV layout");
-static_assert(offsetof(NiHalfSpaceBV, planeNormalX) == 0x08, "NiHalfSpaceBV layout");
-static_assert(offsetof(NiHalfSpaceBV, planeNormalY) == 0x0C, "NiHalfSpaceBV layout");
-static_assert(offsetof(NiHalfSpaceBV, planeNormalZ) == 0x10, "NiHalfSpaceBV layout");
+static_assert(offsetof(NiHalfSpaceBV, planeNormal) == 0x08, "NiHalfSpaceBV layout");
 static_assert(offsetof(NiHalfSpaceBV, planeConstant) == 0x14, "NiHalfSpaceBV layout");
 static_assert(offsetof(NiHalfSpaceBV, centerX) == 0x18, "NiHalfSpaceBV layout");
 static_assert(offsetof(NiHalfSpaceBV, centerY) == 0x1C, "NiHalfSpaceBV layout");

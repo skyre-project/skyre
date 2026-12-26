@@ -95,12 +95,12 @@ MovementPlannerAgentKeepOffset* MovementPlannerAgentKeepOffset::Construct_1407a8
     this->movementController = nullptr;
     BSReadWriteLock_ctor(&this->dataLock);
     this->targetHandle = BSUntypedPointerHandle_16_10_hNull;
-    this->offsetX = NiPoint3_ZERO;
-    this->offsetY = g_HighProcessData_ctor_float;
-    this->offsetZ = g_HighProcessData_ctor_float_2;
-    this->offsetAngleX = NiPoint3_ZERO;
-    this->offsetAngleY = g_HighProcessData_ctor_float;
-    this->offsetAngleZ = g_HighProcessData_ctor_float_2;
+    this->offset.x = NiPoint3_ZERO;
+    this->offset.y = g_HighProcessData_ctor_float;
+    this->offset.z = g_HighProcessData_ctor_float_2;
+    this->offsetAngle.x = NiPoint3_ZERO;
+    this->offsetAngle.y = g_HighProcessData_ctor_float;
+    this->offsetAngle.z = g_HighProcessData_ctor_float_2;
     // zero-fills catchUpRadius and followRadius with one 8-byte store
     *(unsigned long long*)(&this->catchUpRadius) = 0;
     return this;
@@ -144,12 +144,12 @@ long long MovementPlannerAgentKeepOffset::SaveGame(PathingStreamSaveGame* target
     else
         count = 0;
     ((void (*)(void*, unsigned))(*(PathingStreamSaveGame_vtbl**)(target))->DoWriteNumericID)(target, count);
-    target->DoWrite_1(this->offsetX);
-    target->DoWrite_1(this->offsetY);
-    target->DoWrite_1(this->offsetZ);
-    target->DoWrite_1(this->offsetAngleX);
-    target->DoWrite_1(this->offsetAngleY);
-    target->DoWrite_1(this->offsetAngleZ);
+    target->DoWrite_1(this->offset.x);
+    target->DoWrite_1(this->offset.y);
+    target->DoWrite_1(this->offset.z);
+    target->DoWrite_1(this->offsetAngle.x);
+    target->DoWrite_1(this->offsetAngle.y);
+    target->DoWrite_1(this->offsetAngle.z);
     target->DoWrite_1(this->catchUpRadius);
     long long result = ((long long (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(target))->DoWrite_1)(target, this->followRadius);
     if (refObj) {
@@ -175,12 +175,12 @@ long long MovementPlannerAgentKeepOffset::LoadGame(PathingStreamLoadGame* reader
         if (actor)
             this->targetHandle = *Actor_GetActorHandle((char*)form, (unsigned*)&scratch);
     }
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->offsetX);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->offsetY);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->offsetZ);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->offsetAngleX);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->offsetAngleY);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->offsetAngleZ);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->offset);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->offset.y);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->offset.z);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->offsetAngle);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->offsetAngle.y);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->offsetAngle.z);
     ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->catchUpRadius);
     return ((long long (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoRead_1)(reader, (char*)&this->followRadius);
 }

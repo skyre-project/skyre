@@ -296,9 +296,9 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
 
         PathingQueryObject* v14 = *navRef;
         float pt[3];
-        pt[0] = v14->posX;
-        pt[1] = v14->posY;
-        pt[2] = v14->posZ;
+        pt[0] = v14->pos.x;
+        pt[1] = v14->pos.y;
+        pt[2] = v14->pos.z;
 
         float* v15 = (float*)&self->unk1A4[0];
         v15[0] = NiPoint3_ZERO;

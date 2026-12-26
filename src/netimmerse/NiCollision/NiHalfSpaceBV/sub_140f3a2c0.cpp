@@ -5,22 +5,22 @@
 #include "types/NiPoint3.h"
 
 extern "C" bool sub_140f3a2c0(float time, const NiHalfSpaceBV* plane, const NiPoint3* planeVelocity, const NiCapsuleBV* capsule, const NiPoint3* capsuleVelocity) {
-    const float normalY = plane->planeNormalY;
+    const float normalY = plane->planeNormal.y;
 
     // Distances of the capsule's two end points from the plane; negative is the empty side.
-    const float originDistance = normalY * capsule->capsuleOriginY + plane->planeNormalX * capsule->capsuleOriginX +
-                                 plane->planeNormalZ * capsule->capsuleOriginZ - plane->planeConstant;  // src: GUESS (medium)
+    const float originDistance = normalY * capsule->capsuleOrigin.y + plane->planeNormal.x * capsule->capsuleOrigin.x +
+                                 plane->planeNormal.z * capsule->capsuleOrigin.z - plane->planeConstant;  // src: GUESS (medium)
     if (originDistance >= -capsule->capsuleRadius)
         return true;
-    const float endDistance = normalY * capsule->capsuleDirectionY + plane->planeNormalX * capsule->capsuleDirectionX +
-                              plane->planeNormalZ * capsule->capsuleDirectionZ + originDistance;  // src: GUESS (medium)
+    const float endDistance = normalY * capsule->capsuleDirection.y + plane->planeNormal.x * capsule->capsuleDirection.x +
+                              plane->planeNormal.z * capsule->capsuleDirection.z + originDistance;  // src: GUESS (medium)
     if (endDistance >= -capsule->capsuleRadius)
         return true;
 
     // Not touching now: see how far the capsule gets towards the plane.
     const float closingSpeed = (capsuleVelocity->y - planeVelocity->y) * normalY +
-                               (capsuleVelocity->x - planeVelocity->x) * plane->planeNormalX +
-                               (capsuleVelocity->z - planeVelocity->z) * plane->planeNormalZ;  // src: GUESS (medium)
+                               (capsuleVelocity->x - planeVelocity->x) * plane->planeNormal.x +
+                               (capsuleVelocity->z - planeVelocity->z) * plane->planeNormal.z;  // src: GUESS (medium)
     if (closingSpeed <= 0.0f)
         return false;
     const float reach = closingSpeed * time + capsule->capsuleRadius;  // src: GUESS (medium)

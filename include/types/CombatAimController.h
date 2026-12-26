@@ -50,9 +50,7 @@ struct CombatAimController : public CombatAimControllerBase {
     // flat union member was: const CombatAimController_vtbl* vtbl;         // classhdr: vtable access
 
     void* unk10;                              // 10
-    float targetLocationX;                    // 18  // src: GUESS (confidence: medium) +0x18 (old: unk18)
-    float targetLocationY;                    // 1C  // src: GUESS (confidence: medium) +0x1C (old: unk1C)
-    float targetLocationZ;                    // 20  // src: GUESS (confidence: medium) +0x20 (old: unk20)
+    clib::NiPoint3 targetLocation;            // 18  NiPoint3  // src: GUESS (confidence: medium) (x: +0x18; y: +0x1C; z: +0x20) (old: unk18, unk1C, unk20)
     unsigned char _pad_24[0x4];
     CombatController* combatController;       // 28  (retail code: CombatController)  // src: FO4_PDB (confidence: high) CombatAimController::pCombatController
     uint32_t targetHandle;                    // 30  std::uint32_t  // src: FO4_PDB +0x30 (old: unk30)
@@ -81,9 +79,7 @@ static_assert(sizeof(CombatAimController) == 0x48, "CombatAimController layout")
 static_assert(offsetof(CombatAimController, _refCount) == 0x08, "CombatAimController layout");
 static_assert(offsetof(CombatAimController, unk0C) == 0x0C, "CombatAimController layout");
 static_assert(offsetof(CombatAimController, unk10) == 0x10, "CombatAimController layout");
-static_assert(offsetof(CombatAimController, targetLocationX) == 0x18, "CombatAimController layout");
-static_assert(offsetof(CombatAimController, targetLocationY) == 0x1C, "CombatAimController layout");
-static_assert(offsetof(CombatAimController, targetLocationZ) == 0x20, "CombatAimController layout");
+static_assert(offsetof(CombatAimController, targetLocation) == 0x18, "CombatAimController layout");
 static_assert(offsetof(CombatAimController, combatController) == 0x28, "CombatAimController layout");
 static_assert(offsetof(CombatAimController, targetHandle) == 0x30, "CombatAimController layout");
 static_assert(offsetof(CombatAimController, priority) == 0x34, "CombatAimController layout");

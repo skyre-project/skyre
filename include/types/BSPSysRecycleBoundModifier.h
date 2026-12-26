@@ -102,12 +102,8 @@ struct BSPSysRecycleBoundModifier : public NiPSysModifier {
 
     // flat union member was: const BSPSysRecycleBoundModifier_vtbl* vtbl;  // classhdr: vtable access
 
-    float boundOffsetX;                       // 30  // src: FO4_PDB +0x30 (old: unk30)
-    float boundOffsetY;                       // 34  // src: FO4_PDB +0x34 (old: unk34)
-    float boundOffsetZ;                       // 38  // src: FO4_PDB +0x38 (old: unk38)
-    float boundExtentsX;                      // 3C  // src: FO4_PDB +0x3C (old: unk3C)
-    float boundExtentsY;                      // 40  // src: FO4_PDB +0x40 (old: unk40)
-    float boundExtentsZ;                      // 44  // src: FO4_PDB +0x44 (old: unk44)
+    clib::NiPoint3 boundOffset;               // 30  NiPoint3  // src: FO4_PDB +0x30 (old: unk30, unk34, unk38)
+    clib::NiPoint3 boundExtents;              // 3C  NiPoint3  // src: FO4_PDB +0x3C (old: unk3C, unk40, unk44)
     NiAVObject* bound;                        // 48  (FO4_PDB: NiAVObject)  // src: FO4_PDB +0x48 (old: unk48)
 
     // ---- class methods (classhdr.py) ----
@@ -132,10 +128,6 @@ static_assert(offsetof(BSPSysRecycleBoundModifier, pad1C) == 0x1C, "BSPSysRecycl
 static_assert(offsetof(BSPSysRecycleBoundModifier, target) == 0x20, "BSPSysRecycleBoundModifier layout");
 static_assert(offsetof(BSPSysRecycleBoundModifier, active) == 0x28, "BSPSysRecycleBoundModifier layout");
 static_assert(offsetof(BSPSysRecycleBoundModifier, pad29) == 0x29, "BSPSysRecycleBoundModifier layout");
-static_assert(offsetof(BSPSysRecycleBoundModifier, boundOffsetX) == 0x30, "BSPSysRecycleBoundModifier layout");
-static_assert(offsetof(BSPSysRecycleBoundModifier, boundOffsetY) == 0x34, "BSPSysRecycleBoundModifier layout");
-static_assert(offsetof(BSPSysRecycleBoundModifier, boundOffsetZ) == 0x38, "BSPSysRecycleBoundModifier layout");
-static_assert(offsetof(BSPSysRecycleBoundModifier, boundExtentsX) == 0x3C, "BSPSysRecycleBoundModifier layout");
-static_assert(offsetof(BSPSysRecycleBoundModifier, boundExtentsY) == 0x40, "BSPSysRecycleBoundModifier layout");
-static_assert(offsetof(BSPSysRecycleBoundModifier, boundExtentsZ) == 0x44, "BSPSysRecycleBoundModifier layout");
+static_assert(offsetof(BSPSysRecycleBoundModifier, boundOffset) == 0x30, "BSPSysRecycleBoundModifier layout");
+static_assert(offsetof(BSPSysRecycleBoundModifier, boundExtents) == 0x3C, "BSPSysRecycleBoundModifier layout");
 static_assert(offsetof(BSPSysRecycleBoundModifier, bound) == 0x48, "BSPSysRecycleBoundModifier layout");

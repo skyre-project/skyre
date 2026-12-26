@@ -35,15 +35,15 @@ bool BSParentVelocityModifier::Update(float time /* src: COMMONLIB */, NiPSysDat
     float zeroX = *(float*)NiPoint3_ZERO;  // src: GUESS (low)
     float zeroY = *(float*)g_HighProcessData_ctor_float;  // src: GUESS (low)
     float zeroZ = *(float*)g_HighProcessData_ctor_float_2;  // src: GUESS (low)
-    if (zeroX == this->pntLastX && zeroY == this->pntLastY && zeroZ == this->pntLastZ) {
+    if (zeroX == this->pntLast.x && zeroY == this->pntLast.y && zeroZ == this->pntLast.z) {
         // first run: seed the last-position and last-parent-pos cache
-        this->velLastX = zeroX;
-        this->velLastY = *(float*)g_HighProcessData_ctor_float;
-        this->velLastZ = *(float*)g_HighProcessData_ctor_float_2;
+        this->velLast.x = zeroX;
+        this->velLast.y = *(float*)g_HighProcessData_ctor_float;
+        this->velLast.z = *(float*)g_HighProcessData_ctor_float_2;
         F((char*)this, 0x34) = time;
-        *(int*)&this->pntLastX = *(int*)&parent->world.translate.x;
-        this->pntLastY = parent->world.translate.y;
-        this->pntLastZ = parent->world.translate.z;
+        *(int*)&this->pntLast.x = *(int*)&parent->world.translate.x;
+        this->pntLast.y = parent->world.translate.y;
+        this->pntLast.z = parent->world.translate.z;
         count = data->active;
         zeroZ = *(float*)g_HighProcessData_ctor_float_2;
         zeroY = *(float*)g_HighProcessData_ctor_float;
@@ -58,12 +58,12 @@ bool BSParentVelocityModifier::Update(float time /* src: COMMONLIB */, NiPSysDat
     if (dt != 0.0f) {
         float damping = F((char*)this, 0x38);  // src: GUESS (low)
         float invDt = *(float*)kFloat_1_copy10 / dt;  // 1.0f / dt (src: GUESS (low))
-        float velX = ((parentX - this->pntLastX) * damping) * invDt;  // src: GUESS (low)
-        float velY = ((parentY - this->pntLastY) * damping) * invDt;  // src: GUESS (low)
-        float velZ = ((parentZ - this->pntLastZ) * damping) * invDt;  // src: GUESS (low)
-        float deltaX = velX - this->velLastX;  // src: GUESS (low)
-        float deltaY = velY - this->velLastY;  // src: GUESS (low)
-        float deltaZ = velZ - this->velLastZ;  // src: GUESS (low)
+        float velX = ((parentX - this->pntLast.x) * damping) * invDt;  // src: GUESS (low)
+        float velY = ((parentY - this->pntLast.y) * damping) * invDt;  // src: GUESS (low)
+        float velZ = ((parentZ - this->pntLast.z) * damping) * invDt;  // src: GUESS (low)
+        float deltaX = velX - this->velLast.x;  // src: GUESS (low)
+        float deltaY = velY - this->velLast.y;  // src: GUESS (low)
+        float deltaZ = velZ - this->velLast.z;  // src: GUESS (low)
         if (deltaX != zeroX || deltaY != zeroY || deltaZ != zeroZ) {
             float* particle = (float*)data->particleInfo;  // particle array, stride 0x20 (src: GUESS (low))
             if (remaining != 0) {
@@ -79,14 +79,14 @@ bool BSParentVelocityModifier::Update(float time /* src: COMMONLIB */, NiPSysDat
                 } while (remaining != 0);
             }
         }
-        this->velLastX = velX;
-        this->velLastY = velY;
-        this->velLastZ = velZ;
+        this->velLast.x = velX;
+        this->velLast.y = velY;
+        this->velLast.z = velZ;
     }
     F((char*)this, 0x30) = dt;
     F((char*)this, 0x34) = time;
-    this->pntLastX = parentX;
-    this->pntLastY = parentY;
-    this->pntLastZ = parentZ;
+    this->pntLast.x = parentX;
+    this->pntLast.y = parentY;
+    this->pntLast.z = parentZ;
     return true;
 }

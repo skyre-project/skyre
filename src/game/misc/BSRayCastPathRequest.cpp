@@ -27,10 +27,10 @@ void BSRayCastPathRequest::Destruct() {
     try {
         if (*(void**)&self->type) {
             BSTArrayHeapAllocator_Deallocate((void**)&self->type);
-            *(unsigned int*)&self->boundsMaxX = 0;
-            BSTArrayBase_dtor_e0ca0(&self->boundsMaxX);
+            *(unsigned int*)&self->boundsMax.x = 0;
+            BSTArrayBase_dtor_e0ca0(&self->boundsMax.x);
         } else {
-            BSTArrayBase_dtor_e0ca0(&self->boundsMaxX);
+            BSTArrayBase_dtor_e0ca0(&self->boundsMax.x);
         }
         BSTArrayHeapAllocator_dtor(&self->type);
         BSPathingLocation_dtor_b6ab0(&self->goalLocationLocationZ);

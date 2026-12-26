@@ -607,9 +607,9 @@ NiPathInterpolator* NiPathInterpolator::Create() {
             inst->pathData = nullptr;
             inst->pctData = nullptr;
             _mm_storeu_ps((float*)&inst->rotation[0], _mm_loadu_ps((float*)g_NiQuaternion_2));
-            inst->positionX = NiInterpolator_INVALID_POINT3;
-            inst->positionY = g_NiBlendPoint3Interpolator_Update3_float;
-            inst->positionZ = g_NiBlendPoint3Interpolator_Update3_float_2;
+            inst->position.x = NiInterpolator_INVALID_POINT3;
+            inst->position.y = g_NiBlendPoint3Interpolator_Update3_float;
+            inst->position.z = g_NiBlendPoint3Interpolator_Update3_float_2;
             *(unsigned long long*)&inst->lastPathIdx = 0;  // src: GUESS (confidence: medium) (read off the code: member NiPathInterpolator)
             *(unsigned long long*)&inst->maxBankAngle = 0;
             inst->bankDir = 1;

@@ -128,12 +128,12 @@ NiObject* BSPSysRecycleBoundModifier::CreateClone(void* cloning__p /* src: GUESS
     BSPSysRecycleBoundModifier* dst = (BSPSysRecycleBoundModifier*)(new Obj50());  // src: GUESS (medium) (new clone object)
     this->CopyMembers(dst, cloning);
     // copy the subclass float block as raw dwords (no float conversion)
-    dst->boundOffsetX = this->boundOffsetX;
-    dst->boundOffsetY = this->boundOffsetY;
-    dst->boundOffsetZ = this->boundOffsetZ;
-    dst->boundExtentsX = this->boundExtentsX;
-    dst->boundExtentsY = this->boundExtentsY;
-    dst->boundExtentsZ = this->boundExtentsZ;
+    dst->boundOffset.x = this->boundOffset.x;
+    dst->boundOffset.y = this->boundOffset.y;
+    dst->boundOffset.z = this->boundOffset.z;
+    dst->boundExtents.x = this->boundExtents.x;
+    dst->boundExtents.y = this->boundExtents.y;
+    dst->boundExtents.z = this->boundExtents.z;
     return dst;
 }
 
@@ -142,8 +142,8 @@ NiObject* BSPSysRecycleBoundModifier::CreateClone(void* cloning__p /* src: GUESS
 void BSPSysRecycleBoundModifier::LoadBinary(NiStream* ctx) {
     SKD_FN(140fbeff0);
     this->NiPSysModifier::LoadBinary(ctx);
-    ReadNiPoint3((char*)&this->boundOffsetX, ctx);
-    ReadNiPoint3((char*)&this->boundExtentsX, ctx);
+    ReadNiPoint3((char*)&this->boundOffset, ctx);
+    ReadNiPoint3((char*)&this->boundExtents, ctx);
     return NiStream_ReadLinkID((char*)ctx);
 }
 
@@ -185,8 +185,8 @@ unsigned int BSPSysRecycleBoundModifier::RegisterStreamables_140fbf0a0(NiStream*
 void BSPSysRecycleBoundModifier::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fbf0f0);
     this->NiPSysModifier::SaveBinary(stream);
-    NiPoint3_SaveBinary((char*)&this->boundOffsetX, stream);
-    NiPoint3_SaveBinary((char*)&this->boundExtentsX, stream);
+    NiPoint3_SaveBinary((char*)&this->boundOffset, stream);
+    NiPoint3_SaveBinary((char*)&this->boundExtents, stream);
     return (void)(stream->SaveLinkID(this->bound));
 }
 
@@ -199,9 +199,9 @@ bool BSPSysRecycleBoundModifier::IsEqual(NiObject* other__p /* src: GUESS (mediu
     bool baseEqual = this->NiPSysModifier::IsEqual((NiObject*)other);  // src: GUESS (medium)
     if (!baseEqual)
         return 0;
-    bool posEqual = this->boundOffsetX == other[0xC] && this->boundOffsetY == other[0xD] && this->boundOffsetZ == other[0xE];  // src: GUESS (low)
+    bool posEqual = this->boundOffset.x == other[0xC] && this->boundOffset.y == other[0xD] && this->boundOffset.z == other[0xE];  // src: GUESS (low)
     bool equal = baseEqual && posEqual;  // src: GUESS (low)
-    if (this->boundExtentsX != other[0xF] || this->boundExtentsY != other[0x10] || this->boundExtentsZ != other[0x11])
+    if (this->boundExtents.x != other[0xF] || this->boundExtents.y != other[0x10] || this->boundExtents.z != other[0x11])
         return 0;
     return equal;  // src: GUESS (low)
 }
@@ -212,12 +212,12 @@ BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier::Construct() {
     SKD_FN(140fbf270);
     this->Construct_140fa12f0((char**)BSPSysRecycleBoundModifier_ModifierTagS, 0x1964);
     (*(void**)this) = BSPSysRecycleBoundModifier_vftable;
-    this->boundOffsetX = NiPoint3_ZERO;
-    this->boundOffsetY = g_HighProcessData_ctor_float;
-    this->boundOffsetZ = g_HighProcessData_ctor_float_2;
-    this->boundExtentsX = NiPoint3_ZERO;
-    this->boundExtentsY = g_HighProcessData_ctor_float;
-    this->boundExtentsZ = g_HighProcessData_ctor_float_2;
+    this->boundOffset.x = NiPoint3_ZERO;
+    this->boundOffset.y = g_HighProcessData_ctor_float;
+    this->boundOffset.z = g_HighProcessData_ctor_float_2;
+    this->boundExtents.x = NiPoint3_ZERO;
+    this->boundExtents.y = g_HighProcessData_ctor_float;
+    this->boundExtents.z = g_HighProcessData_ctor_float_2;
     this->bound = nullptr;  // zeroes the qword at +0x48
     return this;
 }
@@ -249,9 +249,9 @@ char BSPSysRecycleBoundModifier::Update(void* unused /* src: GUESS (high) */, Ni
     float r20 = node->world.rotate.entry[2][0], r21 = node->world.rotate.entry[2][1], r22 = node->world.rotate.entry[2][2];  // src: GUESS (medium) rotation row 2
     float scale = node->world.scale;  // src: GUESS (medium) node scale
 
-    float px = this->boundOffsetX;  // src: GUESS (medium) box centre
-    float py = this->boundOffsetY;  // src: GUESS (medium) box centre
-    float pz = this->boundOffsetZ;  // src: GUESS (medium) box centre
+    float px = this->boundOffset.x;  // src: GUESS (medium) box centre
+    float py = this->boundOffset.y;  // src: GUESS (medium) box centre
+    float pz = this->boundOffset.z;  // src: GUESS (medium) box centre
     float inv = 1.0f / scale;  // src: GUESS (high) reciprocal scale
 
     float tx = ((px * r00 + py * r01) + r02 * pz) + node->world.translate.x;  // src: GUESS (medium) translated centre
@@ -272,11 +272,11 @@ char BSPSysRecycleBoundModifier::Update(void* unused /* src: GUESS (high) */, Ni
         float ly = (((r01 * x + r11 * y) + r21 * z) * inv) + w1;  // src: GUESS (medium) local-space y
         float lz = (((r02 * x + r12 * y) + r22 * z) * inv) + w2;  // src: GUESS (medium) local-space z
 
-        float e0 = this->boundExtentsX;  // src: GUESS (medium) wrap extent x
+        float e0 = this->boundExtents.x;  // src: GUESS (medium) wrap extent x
         float t0 = crt_fmodf(crt_fmodf(lx, e0) + e0, e0);  // src: GUESS (medium) wrapped x
-        float e1 = this->boundExtentsY;  // src: GUESS (medium) wrap extent y
+        float e1 = this->boundExtents.y;  // src: GUESS (medium) wrap extent y
         float t1 = crt_fmodf(crt_fmodf(ly, e1) + e1, e1);  // src: GUESS (medium) wrapped y
-        float e2 = this->boundExtentsZ;  // src: GUESS (medium) wrap extent z
+        float e2 = this->boundExtents.z;  // src: GUESS (medium) wrap extent z
         float t2 = crt_fmodf(crt_fmodf(lz, e2) + e2, e2);  // src: GUESS (medium) wrapped z
 
         float ox = (((r01 * t1 + t0 * r00) + r02 * t2) * scale) + tx;  // src: GUESS (medium) world-space x
@@ -335,13 +335,13 @@ BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier::DeletingDtor(char flags 
 unsigned int BSPSysRecycleBoundModifier::CopyMembers_140fbefa0(BSPSysRecycleBoundModifier* apDest /* name src: FO4_PDB */, NiCloningProcess* arCloning /* name src: FO4_PDB */) {
     SKD_FN(140fbefa0);
     this->CopyMembers(apDest, arCloning);
-    apDest->boundOffsetX = this->boundOffsetX;
-    apDest->boundOffsetY = this->boundOffsetY;
-    apDest->boundOffsetZ = this->boundOffsetZ;
-    apDest->boundExtentsX = this->boundExtentsX;
-    apDest->boundExtentsY = this->boundExtentsY;
-    unsigned int value /* this: GUESS (high) */ = *(unsigned int*)&this->boundExtentsZ;
-    *(unsigned int*)&apDest->boundExtentsZ = value;
+    apDest->boundOffset.x = this->boundOffset.x;
+    apDest->boundOffset.y = this->boundOffset.y;
+    apDest->boundOffset.z = this->boundOffset.z;
+    apDest->boundExtents.x = this->boundExtents.x;
+    apDest->boundExtents.y = this->boundExtents.y;
+    unsigned int value /* this: GUESS (high) */ = *(unsigned int*)&this->boundExtents.z;
+    *(unsigned int*)&apDest->boundExtents.z = value;
     return value;  // this: GUESS (low)
 }
 

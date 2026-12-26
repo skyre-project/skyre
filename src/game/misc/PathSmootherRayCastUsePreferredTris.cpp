@@ -90,9 +90,9 @@ unsigned int PathSmootherRayCastUsePreferredTris::CheckSegmentAgainstNavMesh(cha
     if (hit) {
         Opaque_14120aac0_dstSlot* dstSlot = (Opaque_14120aac0_dstSlot*)&((clib::BSNavmeshTriangle*)(((BSNavmesh*)dst->triangle)->triangles.data))[dst->triangleIndex];  // src: GUESS (low)
         if (dstSlot) {
-            float dx = dst->posX - probe.x;
-            float dy = dst->posY - probe.y;
-            float dz = dst->posZ - probe.z;
+            float dx = dst->pos.x - probe.x;
+            float dy = dst->pos.y - probe.y;
+            float dz = dst->pos.z - probe.z;
             float s = (dy * dy + dx * dx) + dz * dz;
             float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s)));  // src: GUESS (medium)
             float offsetDist;  // src: GUESS (low)

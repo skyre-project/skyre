@@ -40,15 +40,11 @@ struct NavMeshSearchFlee : public AStarSearch {
     uint64_t startNodeLocation;               // 178  std::uint64_t  // src: FO4_PDB (confidence: medium) NavMeshSearchFlee::StartNode.Location (sits just before the avoid center, where Fallout 4 has the start node location)
     uint32_t startNodeLocationZ;              // 180  std::uint32_t  // src: FO4_PDB (confidence: medium) NavMeshSearchFlee::StartNode.Location.z (third float of the start node location in the same run)
     unsigned char _pad_184[0x4];
-    float avoidNodeCenterX;                   // 188  // src: FO4_PDB (confidence: high) NavMeshSearchFlee::AvoidNodeCenter.x (flee distance and direction are measured from it in the same functions)
-    float avoidNodeCenterY;                   // 18C  // src: FO4_PDB (confidence: high) NavMeshSearchFlee::AvoidNodeCenter.y (y of the avoid center used by SetNodeData)
-    float avoidNodeCenterZ;                   // 190  // src: FO4_PDB (confidence: high) NavMeshSearchFlee::AvoidNodeCenter.z (z of the avoid center used by SetNodeData)
+    clib::NiPoint3 avoidNodeCenter;           // 188  NiPoint3  // src: FO4_PDB (confidence: high) NavMeshSearchFlee::AvoidNodeCenter (x: flee distance and direction are measured from it in the same functions; y: y of the avoid center used by SetNodeData; z: z of the avoid center used by SetNodeData)
     float distanceUpperBound;                 // 194  // src: FO4_PDB (confidence: high) NavMeshSearchFlee::fDistanceUpperBound (old: unk194)
     uint8_t favorGoingTowardsGoal;            // 198  std::uint8_t  // src: FO4_PDB (confidence: medium) NavMeshSearchFlee::bFavorGoingTowardsGoal (old: unk198)
     unsigned char _pad_199[0x3];
-    float goalLocationX;                      // 19C  // src: FO4_PDB (confidence: high) NavMeshSearchFlee::GoalLocation.x (goal point IsGoalNode uses when favoring the goal, as in Fallout 4)
-    float goalLocationY;                      // 1A0  // src: FO4_PDB (confidence: high) NavMeshSearchFlee::GoalLocation.y (y of the goal point used by IsGoalNode)
-    float goalLocationZ;                      // 1A4  // src: FO4_PDB (confidence: high) NavMeshSearchFlee::GoalLocation.z (z of the goal point used by IsGoalNode)
+    clib::NiPoint3 goalLocation;              // 19C  NiPoint3  // src: FO4_PDB (confidence: high) NavMeshSearchFlee::GoalLocation (x: goal point IsGoalNode uses when favoring the goal, as in Fallout 4; y: y of the goal point used by IsGoalNode; z: z of the goal point used by IsGoalNode)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NavMeshSearchFlee* Construct();           // sub_1404ecdf0
@@ -89,11 +85,7 @@ static_assert(offsetof(NavMeshSearchFlee, unk158) == 0x158, "NavMeshSearchFlee l
 static_assert(offsetof(NavMeshSearchFlee, currentRequest) == 0x160, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, startNodeLocation) == 0x178, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, startNodeLocationZ) == 0x180, "NavMeshSearchFlee layout");
-static_assert(offsetof(NavMeshSearchFlee, avoidNodeCenterX) == 0x188, "NavMeshSearchFlee layout");
-static_assert(offsetof(NavMeshSearchFlee, avoidNodeCenterY) == 0x18C, "NavMeshSearchFlee layout");
-static_assert(offsetof(NavMeshSearchFlee, avoidNodeCenterZ) == 0x190, "NavMeshSearchFlee layout");
+static_assert(offsetof(NavMeshSearchFlee, avoidNodeCenter) == 0x188, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, distanceUpperBound) == 0x194, "NavMeshSearchFlee layout");
 static_assert(offsetof(NavMeshSearchFlee, favorGoingTowardsGoal) == 0x198, "NavMeshSearchFlee layout");
-static_assert(offsetof(NavMeshSearchFlee, goalLocationX) == 0x19C, "NavMeshSearchFlee layout");
-static_assert(offsetof(NavMeshSearchFlee, goalLocationY) == 0x1A0, "NavMeshSearchFlee layout");
-static_assert(offsetof(NavMeshSearchFlee, goalLocationZ) == 0x1A4, "NavMeshSearchFlee layout");
+static_assert(offsetof(NavMeshSearchFlee, goalLocation) == 0x19C, "NavMeshSearchFlee layout");

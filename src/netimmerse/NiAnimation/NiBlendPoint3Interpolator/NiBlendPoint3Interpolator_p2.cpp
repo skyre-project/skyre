@@ -35,9 +35,9 @@ unsigned char NiBlendPoint3Interpolator::CopyMembers(NiBlendPoint3Interpolator* 
     // base copy routine (NiBlendInterpolator::CopyMembers) runs first
     this->NiBlendInterpolator::CopyMembers((char*)pkDest, (char*)kCloning);
     // 0x48..0x50 are float members in the header, but the code copies them as raw dwords
-    pkDest->point3ValueX = this->point3ValueX;
-    pkDest->point3ValueY = this->point3ValueY;
-    pkDest->point3ValueZ = this->point3ValueZ;
+    pkDest->point3Value.x = this->point3Value.x;
+    pkDest->point3Value.y = this->point3Value.y;
+    pkDest->point3Value.z = this->point3Value.z;
     unsigned char flag = this->validValue;  // this: GUESS (medium)
     pkDest->validValue = flag;
     return flag;  // this: GUESS (low)
@@ -58,19 +58,19 @@ char NiBlendPoint3Interpolator::StoreSingleValue(float time /* src: GUESS (mediu
     if (time == *(float*)&nb)
         return 0;
     NiPoint3Interpolator* child /* src: GUESS (medium) */ = (NiPoint3Interpolator*)(this->singleInterpolator);
-    if (((unsigned char (*)(void*, float, void*, void*))(*(const NiPoint3Interpolator_vtbl**)child)->Update3)(child, time, target, &this->point3ValueX)) {
-        out[0] = *(unsigned*)&this->point3ValueX;
-        out[1] = *(unsigned*)&this->point3ValueY;
-        out[2] = *(unsigned*)&this->point3ValueZ;
+    if (((unsigned char (*)(void*, float, void*, void*))(*(const NiPoint3Interpolator_vtbl**)child)->Update3)(child, time, target, &this->point3Value.x)) {
+        out[0] = *(unsigned*)&this->point3Value.x;
+        out[1] = *(unsigned*)&this->point3Value.y;
+        out[2] = *(unsigned*)&this->point3Value.z;
         return 1;
     }
-    this->point3ValueX = NiInterpolator_INVALID_POINT3;
-    unsigned v8 /* src: GUESS (low) */ = *(unsigned*)&this->point3ValueX;
-    this->point3ValueY = g_NiBlendPoint3Interpolator_Update3_float;
-    this->point3ValueZ = g_NiBlendPoint3Interpolator_Update3_float_2;
+    this->point3Value.x = NiInterpolator_INVALID_POINT3;
+    unsigned v8 /* src: GUESS (low) */ = *(unsigned*)&this->point3Value.x;
+    this->point3Value.y = g_NiBlendPoint3Interpolator_Update3_float;
+    this->point3Value.z = g_NiBlendPoint3Interpolator_Update3_float_2;
     out[0] = v8;
-    out[1] = *(unsigned*)&this->point3ValueY;
-    out[2] = *(unsigned*)&this->point3ValueZ;
+    out[1] = *(unsigned*)&this->point3Value.y;
+    out[2] = *(unsigned*)&this->point3Value.z;
     return 0;
 }
 
@@ -88,9 +88,9 @@ NiBlendPoint3Interpolator* NiBlendPoint3Interpolator::Create() {
     if (interp) {
         interp->Construct_140f5ccf0();  // src: GUESS (low)
         (*(void**)interp) = NiBlendPoint3Interpolator_vftable;
-        interp->point3ValueX = NiInterpolator_INVALID_POINT3;
-        interp->point3ValueY = g_NiBlendPoint3Interpolator_Update3_float;
-        interp->point3ValueZ = g_NiBlendPoint3Interpolator_Update3_float_2;
+        interp->point3Value.x = NiInterpolator_INVALID_POINT3;
+        interp->point3Value.y = g_NiBlendPoint3Interpolator_Update3_float;
+        interp->point3Value.z = g_NiBlendPoint3Interpolator_Update3_float_2;
         interp->validValue = 0;
         return interp;
     }

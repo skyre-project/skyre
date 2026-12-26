@@ -25,8 +25,8 @@ BSMultiBoundSphere* BSMultiBoundSphere::CreateObject() {
             sphere->BSMultiBoundShape::Construct();  // src: GUESS (low)
             // vtable pointer lives at offset 0
             *(void**)sphere = BSMultiBoundSphere_vftable;
-            *(u64*)&sphere->centerX = 0;  // unk18/unk1C zeroed as one qword
-            *(unsigned int*)&sphere->centerZ = 0;  // unk20
+            *(u64*)&sphere->center.x = 0;  // unk18/unk1C zeroed as one qword
+            *(unsigned int*)&sphere->center.z = 0;  // unk20
             return sphere;  // src: GUESS (low)
         }
         return sphere;  // src: GUESS (low)

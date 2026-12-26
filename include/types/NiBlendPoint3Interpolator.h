@@ -129,9 +129,7 @@ struct NiBlendPoint3Interpolator : public NiBlendInterpolator {
 
     // flat union member was: const NiBlendPoint3Interpolator_vtbl* vtbl;   // classhdr: vtable access
 
-    float point3ValueX;                       // 48  // src: GAMEBRYO_SRC +0x48 (old: unk48)
-    float point3ValueY;                       // 4C  // src: GAMEBRYO_SRC +0x4C (old: unk4C)
-    float point3ValueZ;                       // 50  // src: GAMEBRYO_SRC +0x50 (old: unk50)
+    clib::NiPoint3 point3Value;               // 48  NiPoint3  // src: GAMEBRYO_SRC +0x48 (old: unk48, unk4C, unk50)
     uint8_t validValue;                       // 54  std::uint8_t  // src: GAMEBRYO_SRC +0x54 (old: unk54)
     unsigned char _pad_55[0x3];
 
@@ -167,7 +165,5 @@ static_assert(offsetof(NiBlendPoint3Interpolator, singleTime) == 0x34, "NiBlendP
 static_assert(offsetof(NiBlendPoint3Interpolator, highSumOfWeights) == 0x38, "NiBlendPoint3Interpolator layout");
 static_assert(offsetof(NiBlendPoint3Interpolator, nextHighSumOfWeights) == 0x3C, "NiBlendPoint3Interpolator layout");
 static_assert(offsetof(NiBlendPoint3Interpolator, highEaseSpinner) == 0x40, "NiBlendPoint3Interpolator layout");
-static_assert(offsetof(NiBlendPoint3Interpolator, point3ValueX) == 0x48, "NiBlendPoint3Interpolator layout");
-static_assert(offsetof(NiBlendPoint3Interpolator, point3ValueY) == 0x4C, "NiBlendPoint3Interpolator layout");
-static_assert(offsetof(NiBlendPoint3Interpolator, point3ValueZ) == 0x50, "NiBlendPoint3Interpolator layout");
+static_assert(offsetof(NiBlendPoint3Interpolator, point3Value) == 0x48, "NiBlendPoint3Interpolator layout");
 static_assert(offsetof(NiBlendPoint3Interpolator, validValue) == 0x54, "NiBlendPoint3Interpolator layout");

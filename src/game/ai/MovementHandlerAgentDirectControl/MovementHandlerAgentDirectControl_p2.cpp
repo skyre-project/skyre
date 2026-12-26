@@ -16,9 +16,9 @@ void MovementHandlerAgentDirectControl::SetMovementDirection(unsigned int* point
         *(uint32_t*)&this->stateMovementDirectionEulerX = point[0];
         *(uint32_t*)&this->stateMovementDirectionEulerY = point[1];
         *(uint32_t*)&this->unk28 = point[2];
-        *(uint32_t*)&this->targetMovementDirectionEulerX = point[0];
-        *(uint32_t*)&this->targetMovementDirectionEulerY = point[1];
-        *(uint32_t*)&this->targetMovementDirectionEulerZ = point[2];
+        *(uint32_t*)&this->targetMovementDirectionEuler.x = point[0];
+        *(uint32_t*)&this->targetMovementDirectionEuler.y = point[1];
+        *(uint32_t*)&this->targetMovementDirectionEuler.z = point[2];
         this->stateMovementDirectionEulerTimeLeft = 0;
         if (lock)
             BSReadWriteLock_UnlockForWrite(lock);
@@ -35,12 +35,12 @@ void MovementHandlerAgentDirectControl::SetRotationSpeed(uint32_t* vec /* src: G
         clib::BSReadWriteLock* lock = (clib::BSReadWriteLock*)&this->lock[0];  // src: GUESS (high) lock at +0x50 (no typed member)
         BSReadWriteLock_LockForWrite(lock);
         MovementHandlerAgentDirectControl* words = this;  // src: GUESS (medium) raw dword view for vec3 copies
-        *(uint32_t*)&words->stateMovementRotationSpeedMultX = vec[0];
-        *(uint32_t*)&words->stateMovementRotationSpeedMultY = vec[1];
-        *(uint32_t*)&words->stateMovementRotationSpeedMultZ = vec[2];
-        *(uint32_t*)&words->targetMovementRotationSpeedMultX = vec[0];
-        *(uint32_t*)&words->targetMovementRotationSpeedMultY = vec[1];
-        *(uint32_t*)&words->targetMovementRotationSpeedMultZ = vec[2];
+        *(uint32_t*)&words->stateMovementRotationSpeedMult.x = vec[0];
+        *(uint32_t*)&words->stateMovementRotationSpeedMult.y = vec[1];
+        *(uint32_t*)&words->stateMovementRotationSpeedMult.z = vec[2];
+        *(uint32_t*)&words->targetMovementRotationSpeedMult.x = vec[0];
+        *(uint32_t*)&words->targetMovementRotationSpeedMult.y = vec[1];
+        *(uint32_t*)&words->targetMovementRotationSpeedMult.z = vec[2];
         this->stateMovementRotationSpeedMultTimeLeft = 0;
         if (lock)
             BSReadWriteLock_UnlockForWrite(lock);

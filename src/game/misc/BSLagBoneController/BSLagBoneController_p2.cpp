@@ -43,9 +43,9 @@ void BSLagBoneController::UpdateTargetTransform() {
         float px = target->unk6C;  // src: GUESS (low)
         float py = target->unk70;  // src: GUESS (low)
         float pz = target->unk74;  // src: GUESS (low)
-        this->localPositionX = px;
-        this->localPositionY = py;
-        this->localPositionZ = pz;
+        this->localPosition.x = px;
+        this->localPosition.y = py;
+        this->localPosition.z = pz;
         // quaternion stored inline at this+0x48 (not a header member)
         float* quat = &((Struct_141004a70_this*)this)->unk48;  // src: GUESS (medium)
         NiQuaternion_FromRotation(quat, &((Struct_141004a70_target_2*)target)->unk48);

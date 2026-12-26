@@ -109,22 +109,22 @@ unsigned int BSRotAccumTransfInterpolator::Update1(float value /* src: GUESS (lo
 
     if (this->pose) {
         this->lastTime = value;
-        transformOut->unk00 = *(uint32_t*)&this->transformValueTranslateX;
-        transformOut->unk04 = *(int32_t*)&this->transformValueTranslateY;
-        transformOut->unk08 = *(int32_t*)&this->transformValueTranslateZ;
+        transformOut->unk00 = *(uint32_t*)&this->transformValueTranslate.x;
+        transformOut->unk04 = *(int32_t*)&this->transformValueTranslate.y;
+        transformOut->unk08 = *(int32_t*)&this->transformValueTranslate.z;
         _mm_storeu_ps((float*)&transformOut->unk0C, _mm_loadu_ps(&this->transformValueRotateW));
         transformOut->unk1C = *(uint32_t*)&this->transformValueScale;
         return 1;
     }
 
     if (value == this->lastTime) {
-        transformOut->unk00 = *(uint32_t*)&this->transformValueTranslateX;
-        transformOut->unk04 = *(int32_t*)&this->transformValueTranslateY;
-        transformOut->unk08 = *(int32_t*)&this->transformValueTranslateZ;
+        transformOut->unk00 = *(uint32_t*)&this->transformValueTranslate.x;
+        transformOut->unk04 = *(int32_t*)&this->transformValueTranslate.y;
+        transformOut->unk08 = *(int32_t*)&this->transformValueTranslate.z;
         _mm_storeu_ps((float*)&transformOut->unk0C, _mm_loadu_ps(&this->transformValueRotateW));
         transformOut->unk1C = *(uint32_t*)&this->transformValueScale;
         float inv = kFloat_NegMax;
-        if (inv != this->transformValueScale || inv != this->transformValueRotateX || inv != this->transformValueTranslateX)
+        if (inv != this->transformValueScale || inv != this->transformValueRotateX || inv != this->transformValueTranslate.x)
             return 1;
         return 0;
     }
@@ -150,9 +150,9 @@ unsigned int BSRotAccumTransfInterpolator::Update1(float value /* src: GUESS (lo
     if (numPosKeys) {
         lastTransIdx = this->lastTransIdx;
         float* v14 = NiPosKey_GenInterp((float*)&rotation, value, posKeys, posType, numPosKeys, &lastTransIdx, posSize);
-        this->transformValueTranslateX = v14[0];
-        this->transformValueTranslateY = v14[1];
-        this->transformValueTranslateZ = v14[2];
+        this->transformValueTranslate.x = v14[0];
+        this->transformValueTranslate.y = v14[1];
+        this->transformValueTranslate.z = v14[2];
         this->lastTransIdx = lastTransIdx;
         transformData = this->data;
     }
@@ -218,13 +218,13 @@ unsigned int BSRotAccumTransfInterpolator::Update1(float value /* src: GUESS (lo
         }
     }
 
-    transformOut->unk00 = *(uint32_t*)&this->transformValueTranslateX;
-    transformOut->unk04 = *(int32_t*)&this->transformValueTranslateY;
-    transformOut->unk08 = *(int32_t*)&this->transformValueTranslateZ;
+    transformOut->unk00 = *(uint32_t*)&this->transformValueTranslate.x;
+    transformOut->unk04 = *(int32_t*)&this->transformValueTranslate.y;
+    transformOut->unk08 = *(int32_t*)&this->transformValueTranslate.z;
     _mm_storeu_ps((float*)&transformOut->unk0C, _mm_loadu_ps(&this->transformValueRotateW));
     transformOut->unk1C = *(uint32_t*)&this->transformValueScale;
     float inv = kFloat_NegMax;
-    if (inv == this->transformValueScale && inv == this->transformValueRotateX && inv == this->transformValueTranslateX)
+    if (inv == this->transformValueScale && inv == this->transformValueRotateX && inv == this->transformValueTranslate.x)
         return 0;
 
     this->lastTime = value;

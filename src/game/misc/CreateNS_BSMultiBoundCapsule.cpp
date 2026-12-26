@@ -27,9 +27,9 @@ BSMultiBoundCapsule* CreateNS_BSMultiBoundCapsule::Create() {
             // BSMultiBoundCapsule vtable (DAT_141a72d88)
             (*(void**)capsule) = BSMultiBoundCapsule_vftable;
             // zero the three 8-byte fields that follow the base ctor
-            *(unsigned long long*)&capsule->pointAX = 0;
-            *(unsigned long long*)&capsule->pointAZ = 0;
-            *(unsigned long long*)&capsule->pointBY = 0;
+            *(unsigned long long*)&capsule->pointA.x = 0;
+            *(unsigned long long*)&capsule->pointA.z = 0;
+            *(unsigned long long*)&capsule->pointB.y = 0;
             return capsule;  // src: GUESS (low)
         }
         return mem;  // src: GUESS (low)

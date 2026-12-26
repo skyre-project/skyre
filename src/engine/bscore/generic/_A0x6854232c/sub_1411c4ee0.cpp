@@ -37,9 +37,9 @@ extern "C" int sub_1411c4ee0(_A0x6854232c__FindClosestOpenEdgeFunctor* self, BSN
             *(unsigned long long*)&self->unk18 = recordId;
             *(unsigned short*)&self->unk20 = tri;
             self->closestEdgeIndex = c;
-            self->closestPointX = mid.x;
-            self->closestPointZ = mid.z;
-            self->closestPointY = mid.y;
+            self->closestPoint.x = mid.x;
+            self->closestPoint.z = mid.z;
+            self->closestPoint.y = mid.y;
         }
     }
     return 1;

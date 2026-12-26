@@ -22,7 +22,7 @@ extern "C" bool sub_140fb0720(NiPSysGravityFieldModifier* self /* src: GUESS (hi
     }
 
     const clib::NiTransform fieldToSystem = FieldToSystem(*self);
-    const Point3 direction = Rotate(fieldToSystem.rotate, (const Point3&)self->unitDirectionX);
+    const Point3 direction = Rotate(fieldToSystem.rotate, (const Point3&)self->unitDirection);
     const float exponent = self->attenuation * 0.5f;  // of the squared distance  // src: GUESS (high)
     for (unsigned short i = 0; i < data->active; ++i) {
         ParticleInfo& particle = ((ParticleInfo*)data->particleInfo)[i];

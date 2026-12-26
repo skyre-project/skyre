@@ -383,7 +383,7 @@ void NiBlendAccumTransformInterpolator::LoadBinary(NiStream* ctx__p /* src: GUES
         NiQuatTransform_LoadBinary(entry + 0x24, ctx);
         NiMatrix3_LoadBinary((float*)(entry + 0x44), ctx);
     }
-    NiQuatTransform_LoadBinary((char*)&this->accumulatedTransformValueTranslateX, ctx);
+    NiQuatTransform_LoadBinary((char*)&this->accumulatedTransformValueTranslate, ctx);
 }
 
 // sub_140f6ae40  name: NiBlendAccumTransformInterpolator::SaveBinary  // src: FO4_PDB (NiBlendAccumTransformInterpolator::SaveBinary, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.770), agrees with candidate rank 1)
@@ -400,7 +400,7 @@ long long NiBlendAccumTransformInterpolator::Init(NiStream* owner /* src: GUESS 
         NiQuatTransform_SaveBinary((char*)&rec->unk24, owner);
         NiMatrix3_SaveBinary(&rec->unk44, owner);
     }
-    return NiQuatTransform_SaveBinary((char*)&this->accumulatedTransformValueTranslateX, owner);
+    return NiQuatTransform_SaveBinary((char*)&this->accumulatedTransformValueTranslate, owner);
 }
 
 // sub_140f6aed0  name: NiBlendAccumTransformInterpolator::IsEqual  // src: LE_MAP (?IsEqual@NiBlendAccumTransformInterpolator@@UAE_NPAVNiObject@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
@@ -412,8 +412,8 @@ bool NiBlendAccumTransformInterpolator::IsEqual(NiObject* other /* src: GUESS (m
     // Compared as raw floats: the 0x48..0x64 block mixes float and non-float fields, so no member access.
     NiBlendAccumTransformInterpolator* selfFloats = this;  // src: GUESS (medium)
     float* otherFloats = (float*)other;  // src: GUESS (medium)
-    return otherFloats[0x12] == selfFloats->accumulatedTransformValueTranslateX  // src: GUESS (low)
-           && otherFloats[0x13] == selfFloats->accumulatedTransformValueTranslateY && otherFloats[0x14] == selfFloats->accumulatedTransformValueTranslateZ && otherFloats[0x15] == selfFloats->accumulatedTransformValueRotateW && otherFloats[0x16] == selfFloats->accumulatedTransformValueRotateX && otherFloats[0x17] == selfFloats->accumulatedTransformValueRotateY && otherFloats[0x18] == selfFloats->accumulatedTransformValueRotateZ && otherFloats[0x19] == selfFloats->accumulatedTransformValueScale;
+    return otherFloats[0x12] == selfFloats->accumulatedTransformValueTranslate.x  // src: GUESS (low)
+           && otherFloats[0x13] == selfFloats->accumulatedTransformValueTranslate.y && otherFloats[0x14] == selfFloats->accumulatedTransformValueTranslate.z && otherFloats[0x15] == selfFloats->accumulatedTransformValueRotateW && otherFloats[0x16] == selfFloats->accumulatedTransformValueRotateX && otherFloats[0x17] == selfFloats->accumulatedTransformValueRotateY && otherFloats[0x18] == selfFloats->accumulatedTransformValueRotateZ && otherFloats[0x19] == selfFloats->accumulatedTransformValueScale;
 }
 
 // sub_140f6b010  name: NiBlendAccumTransformInterpolator::~NiBlendAccumTransformInterpolator  // src: FO4_PDB (NiBlendAccumTransformInterpolator::~NiBlendAccumTransformInterpolator, grow rv6 G3)
@@ -467,7 +467,7 @@ char NiBlendAccumTransformInterpolator::Update(float time /* src: GUESS (medium)
 // sub_140f6b170  name: NiBlendAccumTransformInterpolator::GetValue  // src: FNV_XBOX_PDB (vtable slot 0x3d of NiBlendAccumTransformInterpolator, by order between named slots)
 char NiBlendAccumTransformInterpolator::GetValue(void* kValue /* name src: FO4_PDB */) {
     SKD_FN(140f6b170);
-    Struct_140f6b170_v3* v3 = (Struct_140f6b170_v3*)&this->accumulatedTransformValueTranslateX;
+    Struct_140f6b170_v3* v3 = (Struct_140f6b170_v3*)&this->accumulatedTransformValueTranslate.x;
     unsigned negbits = 0xFF7FFFFFu;
     float neg = *(float*)&negbits;
     if (v3->unk1C == neg && v3->unk10 == neg && v3->unk00 == neg)
@@ -512,16 +512,16 @@ unsigned int NiBlendAccumTransformInterpolator::AddInterpInfo_140f6b230(void* ta
             char buf[40];  // src: GUESS (medium) scratch for sub_140f5fe60 result
             if (this->accumulatedTransformValueScale == negMax &&
                 this->accumulatedTransformValueRotateX == negMax &&
-                this->accumulatedTransformValueTranslateX == negMax) {
+                this->accumulatedTransformValueTranslate.x == negMax) {
             } else {
                 Struct_140f6b230_oldRec* oldRec = (Struct_140f6b230_oldRec*)((Struct_140f6b230_accumArray_el*)this->accumArray)[oldSlot].unk04;  // src: GUESS (medium) record of previous slot
                 if (oldRec->unk1C != negMax ||
                     oldRec->unk10 != negMax ||
                     oldRec->unk00 != negMax) {
-                    Struct_140f6b230_srcRec* srcRec = (Struct_140f6b230_srcRec*)NiQuatTransform_HierApply(&this->accumulatedTransformValueTranslateX, buf, oldRec);  // src: GUESS (medium) merged record
-                    *(unsigned int*)&this->accumulatedTransformValueTranslateX = srcRec->unk00;
-                    *(uint32_t*)&this->accumulatedTransformValueTranslateY = srcRec->unk04;
-                    *(uint32_t*)&this->accumulatedTransformValueTranslateZ = srcRec->unk08;
+                    Struct_140f6b230_srcRec* srcRec = (Struct_140f6b230_srcRec*)NiQuatTransform_HierApply(&this->accumulatedTransformValueTranslate.x, buf, oldRec);  // src: GUESS (medium) merged record
+                    *(unsigned int*)&this->accumulatedTransformValueTranslate.x = srcRec->unk00;
+                    *(uint32_t*)&this->accumulatedTransformValueTranslate.y = srcRec->unk04;
+                    *(uint32_t*)&this->accumulatedTransformValueTranslate.z = srcRec->unk08;
                     _mm_storeu_ps(&this->accumulatedTransformValueRotateW, _mm_loadu_ps((float const*)&srcRec->unk0C));
                     *(unsigned int*)&this->accumulatedTransformValueScale = srcRec->unk1C;
                 }
@@ -540,13 +540,13 @@ char* NiBlendAccumTransformInterpolator::RemoveInterpInfo(unsigned char slot /* 
     float sentinel = kFloat_NegMax;  // src: GUESS (low) compared against cached values
     if (this->interpCount == 1) {
         unsigned char blendIdx = this->singleIdx;  // src: GUESS (medium)
-        if (slot == blendIdx && (this->accumulatedTransformValueScale != sentinel || this->accumulatedTransformValueRotateX != sentinel || this->accumulatedTransformValueTranslateX != sentinel)) {
+        if (slot == blendIdx && (this->accumulatedTransformValueScale != sentinel || this->accumulatedTransformValueRotateX != sentinel || this->accumulatedTransformValueTranslate.x != sentinel)) {
             float* cacheEntry = (float*)((Struct_140f6b170_accumArray_el*)this->accumArray)[(unsigned long long)blendIdx].unk04;  // src: GUESS (medium)
             if (cacheEntry[7] != sentinel || cacheEntry[4] != sentinel || cacheEntry[0] != sentinel) {
-                Struct_140f6b3e0_sampled* sampled = (Struct_140f6b3e0_sampled*)NiQuatTransform_HierApply(&this->accumulatedTransformValueTranslateX, buf, cacheEntry);  // src: GUESS (low)
-                *(unsigned int*)&this->accumulatedTransformValueTranslateX = sampled->unk00;
-                *(uint32_t*)&this->accumulatedTransformValueTranslateY = sampled->unk04;
-                *(uint32_t*)&this->accumulatedTransformValueTranslateZ = sampled->unk08;
+                Struct_140f6b3e0_sampled* sampled = (Struct_140f6b3e0_sampled*)NiQuatTransform_HierApply(&this->accumulatedTransformValueTranslate.x, buf, cacheEntry);  // src: GUESS (low)
+                *(unsigned int*)&this->accumulatedTransformValueTranslate.x = sampled->unk00;
+                *(uint32_t*)&this->accumulatedTransformValueTranslate.y = sampled->unk04;
+                *(uint32_t*)&this->accumulatedTransformValueTranslate.z = sampled->unk08;
                 _mm_storeu_ps(&this->accumulatedTransformValueRotateW, _mm_loadu_ps(&sampled->unk0C));
                 *(unsigned int*)&this->accumulatedTransformValueScale = sampled->unk1C;
             }
@@ -581,7 +581,7 @@ NiBlendAccumTransformInterpolator* NiBlendAccumTransformInterpolator::Construct(
     SKD_FN(140f6cb30);
     this->Construct_140f5ccf0();
     *(char**)((char*)this + 0x00) = NiBlendAccumTransformInterpolator_vftable;
-    this->accumulatedTransformValueTranslateX = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
+    this->accumulatedTransformValueTranslate.x = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
     *(float*)((char*)this + 0x4c) = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
     *(float*)((char*)this + 0x50) = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
     _mm_storeu_si128((__m128i*)((char*)this + 0x54),
@@ -644,9 +644,9 @@ char NiBlendAccumTransformInterpolator::StoreSingleValue(float time /* src: GUES
                     rec = (Rec*)NiQuatTransform_HierApply(&recEnd, &scratch, &recMid);
                     copyRec((char*)&entry->unk24, (const char*)rec);
                 }
-                if (fl((char*)&this->accumulatedTransformValueScale) != negMax || fl((char*)&this->accumulatedTransformValueRotateX) != negMax || fl((char*)&this->accumulatedTransformValueTranslateX) != negMax) {
-                    copied = (Struct_140f6b530_copied*)NiQuatTransform_HierApply(&this->accumulatedTransformValueTranslateX, &scratch, &entry->unk24);
-                    copyRec((char*)&this->accumulatedTransformValueTranslateX, (const char*)copied);
+                if (fl((char*)&this->accumulatedTransformValueScale) != negMax || fl((char*)&this->accumulatedTransformValueRotateX) != negMax || fl((char*)&this->accumulatedTransformValueTranslate) != negMax) {
+                    copied = (Struct_140f6b530_copied*)NiQuatTransform_HierApply(&this->accumulatedTransformValueTranslate.x, &scratch, &entry->unk24);
+                    copyRec((char*)&this->accumulatedTransformValueTranslate, (const char*)copied);
                 }
             }
             (*(void (**)(void*, float, void*, void*))(*(char**)interp + 0x128))(interp, time, interpTarget, &entry->unk04);
@@ -657,24 +657,24 @@ char NiBlendAccumTransformInterpolator::StoreSingleValue(float time /* src: GUES
         if (fl((char*)&this->accumulatedTransformValueScale) != negMax) {
         LABEL_28:
             slot = (unsigned char)((char*)this)[0x1b];
-            outRec = (Struct_140f6b530_copied*)NiQuatTransform_HierApply(&this->accumulatedTransformValueTranslateX, &scratch, (char*)this->accumArray + 0x68 * slot + 4);
+            outRec = (Struct_140f6b530_copied*)NiQuatTransform_HierApply(&this->accumulatedTransformValueTranslate.x, &scratch, (char*)this->accumArray + 0x68 * slot + 4);
             copyRec((char*)result, (const char*)outRec);
             return 1;
         }
-        if (fl((char*)&this->accumulatedTransformValueRotateX) == negMax && fl((char*)&this->accumulatedTransformValueTranslateX) == negMax) {
+        if (fl((char*)&this->accumulatedTransformValueRotateX) == negMax && fl((char*)&this->accumulatedTransformValueTranslate) == negMax) {
         LABEL_19:
             slot = (unsigned char)((char*)this)[0x1b];
             initRec(&recBegin);
             NiQuatTransform_HierInvert((char*)this->accumArray + 0x68 * slot + 4, &recBegin);
-            if (fl((char*)&this->accumulatedTransformValueScale) == negMax && fl((char*)&this->accumulatedTransformValueRotateX) == negMax && fl((char*)&this->accumulatedTransformValueTranslateX) == negMax) {
-                copyRec((char*)&this->accumulatedTransformValueTranslateX, (const char*)&recBegin);
+            if (fl((char*)&this->accumulatedTransformValueScale) == negMax && fl((char*)&this->accumulatedTransformValueRotateX) == negMax && fl((char*)&this->accumulatedTransformValueTranslate) == negMax) {
+                copyRec((char*)&this->accumulatedTransformValueTranslate, (const char*)&recBegin);
             } else {
-                outRec = (Struct_140f6b530_copied*)NiQuatTransform_HierApply(&this->accumulatedTransformValueTranslateX, &scratch, &recBegin);
-                copyRec((char*)&this->accumulatedTransformValueTranslateX, (const char*)outRec);
+                outRec = (Struct_140f6b530_copied*)NiQuatTransform_HierApply(&this->accumulatedTransformValueTranslate.x, &scratch, &recBegin);
+                copyRec((char*)&this->accumulatedTransformValueTranslate, (const char*)outRec);
             }
             ((char*)this)[0x70] = 0;
         }
-        if (fl((char*)&this->accumulatedTransformValueScale) != negMax || fl((char*)&this->accumulatedTransformValueRotateX) != negMax || fl((char*)&this->accumulatedTransformValueTranslateX) != negMax)
+        if (fl((char*)&this->accumulatedTransformValueScale) != negMax || fl((char*)&this->accumulatedTransformValueRotateX) != negMax || fl((char*)&this->accumulatedTransformValueTranslate) != negMax)
             goto LABEL_28;
     }
     return 0;

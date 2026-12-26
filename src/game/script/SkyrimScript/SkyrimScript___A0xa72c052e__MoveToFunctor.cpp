@@ -91,9 +91,9 @@ unsigned long long* SkyrimScript___A0xa72c052e__MoveToFunctor::DelayedMoveTo(uns
             pos[0] = this->xOffset;
             pos[1] = this->yOffset;
             pos[2] = this->zOffset;
-            rot[0] = this->angleOffsetX;
-            rot[1] = this->angleOffsetY;
-            rot[2] = this->angleOffsetZ;
+            rot[0] = this->angleOffset.x;
+            rot[1] = this->angleOffset.y;
+            rot[2] = this->angleOffset.z;
         } else {
             float px = target->data.location.x;  // src: GUESS (low)
             float py = target->data.location.y;  // src: GUESS (low)
@@ -109,9 +109,9 @@ unsigned long long* SkyrimScript___A0xa72c052e__MoveToFunctor::DelayedMoveTo(uns
             pos[0] = px + this->xOffset;
             pos[1] = py + this->yOffset;
             pos[2] = pz + this->zOffset;
-            rot[0] = rx + this->angleOffsetX;
-            rot[1] = ry + this->angleOffsetY;
-            rot[2] = rz + this->angleOffsetZ;
+            rot[0] = rx + this->angleOffset.x;
+            rot[1] = ry + this->angleOffset.y;
+            rot[2] = rz + this->angleOffset.z;
         }
         TESObjectREFR* isActor = (TESObjectREFR*)((source->formType == 0x3e) ? ((char*)source) : 0);  // src: GUESS (medium)
         if (isActor) {
@@ -138,7 +138,7 @@ char SkyrimScript___A0xa72c052e__MoveToFunctor::sub_140a41fe0(void* stream /* sr
     SkyrimScript___A0xa72c052e__MoveToFunctor* settingsData = this;  // src: GUESS (medium)
     SaveStorageWrapper* streamBase = (SaveStorageWrapper*)stream;  // src: GUESS (medium)
     bool flag;  // src: GUESS (low)
-    if (!((SkyrimScript__DelayFunctor*)this)->Save(stream) || !sub_1409d1ad0(stream, &settingsData->sourceHandle[0]) || !sub_1409d1ad0(stream, &settingsData->targetHandle[0]) || BinaryWriter_WriteFloat(stream, this->xOffset) || BinaryWriter_WriteFloat(stream, this->yOffset) || BinaryWriter_WriteFloat(stream, this->zOffset) || BinaryWriter_WriteFloat(stream, this->angleOffsetX) || BinaryWriter_WriteFloat(stream, this->angleOffsetY) || BinaryWriter_WriteFloat(stream, this->angleOffsetZ))
+    if (!((SkyrimScript__DelayFunctor*)this)->Save(stream) || !sub_1409d1ad0(stream, &settingsData->sourceHandle[0]) || !sub_1409d1ad0(stream, &settingsData->targetHandle[0]) || BinaryWriter_WriteFloat(stream, this->xOffset) || BinaryWriter_WriteFloat(stream, this->yOffset) || BinaryWriter_WriteFloat(stream, this->zOffset) || BinaryWriter_WriteFloat(stream, this->angleOffset.x) || BinaryWriter_WriteFloat(stream, this->angleOffset.y) || BinaryWriter_WriteFloat(stream, this->angleOffset.z))
         return 0;
     flag = this->matchRotation != 0;
     if (streamBase->useStreamBuffer && streamBase->streamBuffer) {
@@ -193,19 +193,19 @@ __int64 SkyrimScript___A0xa72c052e__MoveToFunctor::Load(char* stream /* src: GUE
         *(unsigned int*)&this->zOffset = _byteswap_ulong((*(unsigned*)&this->zOffset));
     if (((BSStorage*)stream)->Read(4, (void*)&f24))
         goto fail;
-    this->angleOffsetX = f24;
+    this->angleOffset.x = f24;
     if (stream[0xC])
-        *(unsigned int*)&this->angleOffsetX = _byteswap_ulong((*(unsigned*)&this->angleOffsetX));
+        *(unsigned int*)&this->angleOffset.x = _byteswap_ulong((*(unsigned*)&this->angleOffset.x));
     if (((BSStorage*)stream)->Read(4, (void*)&f28))
         goto fail;
-    this->angleOffsetY = f28;
+    this->angleOffset.y = f28;
     if (stream[0xC])
-        *(unsigned int*)&this->angleOffsetY = _byteswap_ulong((*(unsigned*)&this->angleOffsetY));
+        *(unsigned int*)&this->angleOffset.y = _byteswap_ulong((*(unsigned*)&this->angleOffset.y));
     if (((BSStorage*)stream)->Read(4, (void*)&f2c))
         goto fail;
-    this->angleOffsetZ = f2c;
+    this->angleOffset.z = f2c;
     if (stream[0xC])
-        *(unsigned int*)&this->angleOffsetZ = _byteswap_ulong((*(unsigned*)&this->angleOffsetZ));
+        *(unsigned int*)&this->angleOffset.z = _byteswap_ulong((*(unsigned*)&this->angleOffset.z));
     if (((BSStorage*)stream)->Read(1, (void*)&first))
         goto fail;
     value = first;
