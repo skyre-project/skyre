@@ -123,7 +123,7 @@ void CombatBehaviorCastImmediateSpell::Update() {
         node = (CombatBehaviorTreeNode*)(*(long long*)target.p + target.off);
     else
         node = 0;
-    float timer = timerState->holdTimerTargetTime;  // src: GUESS (medium)
+    float timer = timerState->holdTimer.targetTime;  // src: GUESS (medium)
     if (timer == 0.0f) {
         int nodeType = *(int*)((char*)(*(void**)node) + 0x30);  // src: GUESS (medium)
         if (nodeType == 3) {
@@ -131,14 +131,14 @@ void CombatBehaviorCastImmediateSpell::Update() {
             float progress = ((float (*)(void*, long long))(*(CombatBehaviorTreeNode_vtbl**)node->parent)->GetType)(  // src: GUESS (low)
                 node->parent,
                 *(long long*)(((Struct_1408b5230_unk6A0*)threadData->unk6A0)->unk158 + 0x20));
-            timerState->holdTimerStartTime = *(float*)&AITimer_fTimer;
-            timerState->holdTimerTargetTime = progress;
+            timerState->holdTimer.startTime = *(float*)&AITimer_fTimer;
+            timerState->holdTimer.targetTime = progress;
         } else if (nodeType == 0) {
             // node type 0: abort the cast and ascend the thread
             CombatBehaviorContextMagic_StopCast(node);
             CombatBehaviorThread_Ascend(threadData->unk6A0);
         }
-    } else if ((*(float*)&AITimer_fTimer - timerState->holdTimerStartTime) > timer) {
+    } else if ((*(float*)&AITimer_fTimer - timerState->holdTimer.startTime) > timer) {
         if (*(int*)((char*)(*(void**)node) + 0x30)) {
             if (CombatBehaviorContextMagic_CheckDetection((CombatBehaviorTreeNodeObjectBase*)node) && CombatBehaviorContextMagic_CheckAim(node, fCombatMagicProjectileFiringArc)) {
                 MagicCaster_StartCast((MagicCaster*)(*(void**)node));
@@ -148,10 +148,10 @@ void CombatBehaviorCastImmediateSpell::Update() {
                 CombatProjectileAimController* owned = (CombatProjectileAimController*)node->children;  // src: GUESS (low)
                 if (owned)
                     CombatProjectileAimController_UpdateAimPoint(owned);
-                *(unsigned int*)&timerState->holdTimerTargetTime = 0;
+                *(unsigned int*)&timerState->holdTimer.targetTime = 0;
             } else {
-                timerState->holdTimerStartTime = *(float*)&AITimer_fTimer;
-                *(unsigned int*)&timerState->holdTimerTargetTime = 0x3E800000u;
+                timerState->holdTimer.startTime = *(float*)&AITimer_fTimer;
+                *(unsigned int*)&timerState->holdTimer.targetTime = 0x3E800000u;
             }
         } else {
             sub_1408728f0((char*)timerState);

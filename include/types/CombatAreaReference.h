@@ -48,8 +48,7 @@ struct CombatAreaReference : public CombatAreaRadius {
     // flat union member was: const CombatAreaReference_vtbl* vtbl;         // classhdr: vtable access
 
     int32_t refHandle;                        // 50  std::int32_t  // src: FO4_PDB +0x50 (old: unk50)
-    float updateRefTimerStartTime;            // 54  // src: FO4_PDB (confidence: high) CombatAreaReference::UpdateRefTimer.fStartTime (timer saved and loaded last; set to the AI time on each refresh)
-    float updateRefTimerTargetTime;           // 58  // src: FO4_PDB (confidence: high) CombatAreaReference::UpdateRefTimer.fTargetTime (time that must pass before the next refresh, set together with the start)
+    clib::AITimer updateRefTimer;             // 54  AITimer  // src: FO4_PDB (confidence: high) CombatAreaReference::UpdateRefTimer (timer saved and loaded last; set to the AI time on each refresh)
     unsigned char _pad_5C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -76,5 +75,4 @@ static_assert(offsetof(CombatAreaReference, location.z) == 0x38, "CombatAreaRefe
 static_assert(offsetof(CombatAreaReference, locationSpace) == 0x40, "CombatAreaReference layout");
 static_assert(offsetof(CombatAreaReference, combatAreaStandardRadius) == 0x48, "CombatAreaReference layout");
 static_assert(offsetof(CombatAreaReference, refHandle) == 0x50, "CombatAreaReference layout");
-static_assert(offsetof(CombatAreaReference, updateRefTimerStartTime) == 0x54, "CombatAreaReference layout");
-static_assert(offsetof(CombatAreaReference, updateRefTimerTargetTime) == 0x58, "CombatAreaReference layout");
+static_assert(offsetof(CombatAreaReference, updateRefTimer) == 0x54, "CombatAreaReference layout");

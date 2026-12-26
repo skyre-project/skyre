@@ -74,8 +74,8 @@ static_assert(offsetof(CombatMeleeAimController, targetHandle) == 0x30, "CombatM
 static_assert(offsetof(CombatMeleeAimController, priority) == 0x34, "CombatMeleeAimController layout");
 static_assert(offsetof(CombatMeleeAimController, currentPriority) == 0x38, "CombatMeleeAimController layout");
 static_assert(offsetof(CombatMeleeAimController, ownerID) == 0x3C, "CombatMeleeAimController layout");
-static_assert(offsetof(CombatMeleeAimController, updateTimerStartTime) == 0x40, "CombatMeleeAimController layout");
-static_assert(offsetof(CombatMeleeAimController, combatAimTrackTargetUpdateTime) == 0x44, "CombatMeleeAimController layout");
+static_assert(offsetof(CombatMeleeAimController, updateTimer.startTime) == 0x40, "CombatMeleeAimController layout");
+static_assert(offsetof(CombatMeleeAimController, updateTimer.targetTime) == 0x44, "CombatMeleeAimController layout");
 static_assert(offsetof(CombatMeleeAimController, maxDistance) == 0x48, "CombatMeleeAimController layout");
 static_assert(offsetof(CombatMeleeAimController, trackLastSeen) == 0x4C, "CombatMeleeAimController layout");
 static_assert(offsetof(CombatMeleeAimController, minDistance) == 0x50, "CombatMeleeAimController layout");

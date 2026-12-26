@@ -155,15 +155,15 @@ void CombatTrackTargetAimController::UpdateTargetPosition() {
                 this->targetLocation.x = pos.x;
                 this->targetLocation.y = pos.y;
                 this->targetLocation.z = pos.z;
-                this->updateTimerStartTime = AITimer_fTimer;
-                *(unsigned int*)&this->combatAimTrackTargetUpdateTime = 0;
+                this->updateTimer.startTime = AITimer_fTimer;
+                *(unsigned int*)&this->updateTimer.targetTime = 0;
                 *(unsigned*)&this->ownerID |= 1u;
             } else if (this->GetTargetRelationship()) {
                 this->targetLocation.x = target2->data.location.x;
                 this->targetLocation.y = target2->data.location.y;
                 this->targetLocation.z = target2->data.location.z;
-                this->updateTimerStartTime = AITimer_fTimer;
-                *(unsigned int*)&this->combatAimTrackTargetUpdateTime = 0;
+                this->updateTimer.startTime = AITimer_fTimer;
+                *(unsigned int*)&this->updateTimer.targetTime = 0;
                 *(unsigned*)&this->ownerID |= 1u;
             }
         }
@@ -171,8 +171,8 @@ void CombatTrackTargetAimController::UpdateTargetPosition() {
 
     // every path ends here (retail +0x1c1 falls into +0x1c5): the interval is restarted on success too
     float t1 = fCombatAimTrackTargetUpdateTime;  // src: GUESS (low)
-    this->updateTimerStartTime = AITimer_fTimer;
-    this->combatAimTrackTargetUpdateTime = t1;
+    this->updateTimer.startTime = AITimer_fTimer;
+    this->updateTimer.targetTime = t1;
 }
 
 // sub_14080ae40  name: CombatTrackTargetAimController::Clone  // src: LE_MAP (?Clone@CombatTrackTargetAimController@@UBEPAV1@XZ, matched by vtable slot 0x9 of CombatTrackTargetAimController)
@@ -196,7 +196,7 @@ void* CombatTrackTargetAimController::Clone_14080ae40() {
         clone->priority = this->priority;
         clone->currentPriority = this->currentPriority;
         clone->ownerID = this->ownerID;
-        *(double*)&clone->updateTimerStartTime = *(double*)&this->updateTimerStartTime;
+        *(double*)&clone->updateTimer.startTime = *(double*)&this->updateTimer.startTime;
         *(void**)clone = CombatTrackTargetAimController_vftable;
         clone->maxDistance = this->maxDistance;
         clone->trackLastSeen = this->trackLastSeen;

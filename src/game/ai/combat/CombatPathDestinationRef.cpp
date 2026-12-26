@@ -174,7 +174,7 @@ unsigned CombatPathDestinationRef::Update(CombatPath* request /* src: GUESS (low
         BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)self, (char**)&outObj);
         RefRel_1408dbeb0 outRef = {(char*)outObj};  // releases outObj's refcount on scope exit (src: GUESS (low))
         if (outObj) {
-            if ((AITimer_fTimer - self->retryTimer.timer) > self->waitTimer.aiTimer && CombatPathDestinationRef_UpdateRef((char*)self, (char*)request))
+            if ((AITimer_fTimer - self->retryTimer.targetTime) > self->waitTimer.startTime && CombatPathDestinationRef_UpdateRef((char*)self, (char*)request))
                 result = 2;
         } else {
             result = 1;
@@ -223,7 +223,7 @@ void CombatPathDestinationRef::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS 
     stream->LoadFormID_14017a940((unsigned*)self);
     BGSWorldLocation_LoadGame(&self->destination, stream);
     stream->LoadDataEndian(&self->destinationRadius, 4);  // reads 4 bytes from stream into self+0x20
-    AITimer_LoadGame(&self->updateRefTimerStartTime, stream);
+    AITimer_LoadGame(&self->updateRefTimer.startTime, stream);
 }
 
 // sub_1408dc040  name: CombatPathDestinationRef::UpdateRef  // src: LE_MAP (?UpdateRef@CombatPathDestinationRef@@IAE_NPAVCombatPath@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 5.6)
@@ -289,8 +289,8 @@ uint8_t CombatPathDestinationRef::UpdateRef(CombatPathT* srcRec /* src: GUESS (l
         }
 
         float res = CombatAIFormulas_CalcPathRefLocationUpdateTime(obj1, (Actor*)obj2);
-        state->updateRefTimerStartTime = AITimer_fTimer;
-        state->updateRefTimerTargetTime = res;
+        state->updateRefTimer.startTime = AITimer_fTimer;
+        state->updateRefTimer.targetTime = res;
     }
 
     return updated;

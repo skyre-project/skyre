@@ -308,10 +308,10 @@ void CombatBehaviorDodgeThreat::Update() {
     } else {
         float now = AITimer_fTimer;  // src: GUESS (medium)
         Struct_14087e6b0_node* node;  // src: GUESS (medium)
-        if (now - detectState->waitTimer > detectState->waitTimerTargetTime ||
+        if (now - detectState->waitTimer.startTime > detectState->waitTimer.targetTime ||
             (node = (Struct_14087e6b0_node*)detectState->threat) == nullptr) {
             CombatBehaviorThread_Ascend(state_tls6a0);
-        } else if (now - detectState->checkThreatTimer > detectState->checkThreatTimerTargetTime) {
+        } else if (now - detectState->checkThreatTimer.startTime > detectState->checkThreatTimer.targetTime) {
             if (node->unk10 == 0) {
                 CombatBehaviorThread_Ascend(state_tls6a0);
                 now = AITimer_fTimer;
@@ -325,8 +325,8 @@ void CombatBehaviorDodgeThreat::Update() {
                     now = AITimer_fTimer;
                 }
             }
-            detectState->checkThreatTimer = now;
-            *(unsigned int*)&detectState->checkThreatTimerTargetTime = 0x3DCCCCCDu;
+            detectState->checkThreatTimer.startTime = now;
+            *(unsigned int*)&detectState->checkThreatTimer.targetTime = 0x3DCCCCCDu;
         }
     }
 }
@@ -355,8 +355,8 @@ void CombatBehaviorDodgeThreat::LoadGame(BGSLoadGameBuffer* src /* src: GUESS (m
     Frame frame;  // src: GUESS (low) scoped temp whose dtor releases it
     setRc((char*)self, sub_140855090(src));
     setRc((char*)&self->aimController, sub_140855090(src));
-    AITimer_LoadGame(&self->waitTimer, src);
-    AITimer_LoadGame(&self->checkThreatTimer, src);
+    AITimer_LoadGame(&self->waitTimer.startTime, src);
+    AITimer_LoadGame(&self->checkThreatTimer.startTime, src);
     int count = 0;  // src: GUESS (medium) out-param of sub_140637ab0
     src->ReadTag3(&count);
     Opaque_14087eab0_cached* cached = (Opaque_14087eab0_cached*)CombatThreatMap_GetThreat(((Struct_14087eab0_DAT_143254a78*)pCombatManager)->unk28, count);  // src: GUESS (low)

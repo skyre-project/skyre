@@ -109,8 +109,7 @@ struct CombatGroup {
     CombatGroupDetectionListener* detectionListener; // 38  // src: FO4_PDB (confidence: medium) (CombatGroup::spDetectionListener)
     unsigned char unk40[0x8];                // 40
     unsigned char unk48[0x8];                // 48
-    float combatStrengthTimerStartTime;      // 50  // src: FO4_PDB (confidence: high) CombatGroup::CombatStrengthTimer.fStartTime (stamped with the AI time at the end of UpdateCombatStrength)
-    float combatStrengthTimerTargetTime;     // 54  // src: FO4_PDB (confidence: high) CombatGroup::CombatStrengthTimer.fTargetTime (set from fCombatGroupCombatStrengthUpdateTime as in FO4)
+    clib::AITimer combatStrengthTimer;        // 50  AITimer  // src: FO4_PDB (confidence: high) CombatGroup::CombatStrengthTimer (stamped with the AI time at the end of UpdateCombatStrength)
     unsigned char unk58[0x58];               // 58
     unsigned char unkB0[0x8];                // B0
     unsigned char unkB8[0x8];                // B8

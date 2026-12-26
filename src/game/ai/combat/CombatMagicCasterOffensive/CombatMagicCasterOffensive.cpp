@@ -130,7 +130,7 @@ extern "C" bool BSScatterTable_Insert_0d6f0(Map* m, int* pkey, u64* pval);  // 1
 // Returns true if (global float - this->+0x28) > this->+0x2c, then defers to sub_1408339f0.
 bool CombatMagicCasterOffensive::CheckStartCast(CombatController* apCombatController /* name src: FO4_PDB */) {
     SKD_FN(140833ca0);
-    return (AITimer_fTimer - this->stopCastTimer.aiTimer) > this->stopCastTimer.timer && CombatMagicCaster_CheckStartCast_339f0(this, apCombatController);
+    return (AITimer_fTimer - this->stopCastTimer.startTime) > this->stopCastTimer.targetTime && CombatMagicCaster_CheckStartCast_339f0(this, apCombatController);
 }
 
 // sub_140833f20  name: CombatMagicCasterOffensive::NotifyStartCast  // src: COMMONLIB (vtable slot 0xb: void NotifyStartCast(CombatController* a_combatController) override)
@@ -162,8 +162,8 @@ void CombatMagicCasterOffensive::NotifyStartCast(CombatController* apCombatContr
             refPtr = outRef;
         }
         float castDuration = CombatAIFormulas_CalcCastOffensiveConcentrationMagicCastTime(refPtr, this->magicItem);  // src: GUESS (low)  result of CalculateSpellCastDuration
-        this->startCastTimer.aiTimer = AITimer_fTimer;
-        this->startCastTimer.timer = castDuration;
+        this->startCastTimer.startTime = AITimer_fTimer;
+        this->startCastTimer.targetTime = castDuration;
         if (refCounted) {
             // release the refcounted handle; only the last reference runs the destructor
             if ((_InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) - 1) & 0x3ff)
@@ -178,7 +178,7 @@ void CombatMagicCasterOffensive::NotifyStartCast(CombatController* apCombatContr
 void CombatMagicCasterOffensive::NotifyStopCast(CombatController* apCombatController /* name src: FO4_PDB */) {
     SKD_FN(140834000);
     CombatController* combatController = apCombatController;
-    if (this->startCastTimer.timer != 0.0f) {
+    if (this->startCastTimer.targetTime != 0.0f) {
         Handle handle;  // src: GUESS (medium)
         if (combatController->cacheCount) {
             handle.ptrValue = (long long)combatController->cachedAttacker;
@@ -199,10 +199,10 @@ void CombatMagicCasterOffensive::NotifyStopCast(CombatController* apCombatContro
         }
         if (target) {
             float timerValue = CombatAIFormulas_CalcCastOffensiveConcentrationMagicWaitTime(target, this->magicItem);  // src: GUESS (low)
-            this->stopCastTimer.aiTimer = AITimer_fTimer;
-            this->stopCastTimer.timer = timerValue;
+            this->stopCastTimer.startTime = AITimer_fTimer;
+            this->stopCastTimer.targetTime = timerValue;
         }
-        *(unsigned*)&this->startCastTimer.timer = 0;
+        *(unsigned*)&this->startCastTimer.targetTime = 0;
         RefHold heldHold;  // src: GUESS (low)
         heldHold.held = (char*)heldRef;
     }
@@ -259,8 +259,8 @@ CombatMagicCasterOffensive* CombatMagicCasterOffensive::Construct(volatile long*
     long long cachedResult = (long long)((CombatInventoryItemMagic*)apMagicItem)->GetMagic();  // src: GUESS (low)
     *(long long*)&this->magicItem = cachedResult;
     *(void**)this = CombatMagicCasterOffensive_vftable;
-    *(long long*)&this->startCastTimer.aiTimer = 0;
-    *(long long*)&this->stopCastTimer.aiTimer = 0;
+    *(long long*)&this->startCastTimer.startTime = 0;
+    *(long long*)&this->stopCastTimer.startTime = 0;
     return this;  // src: GUESS (low)
 }
 

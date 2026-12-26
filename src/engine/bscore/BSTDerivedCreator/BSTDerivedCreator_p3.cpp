@@ -3568,8 +3568,8 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestWeightedMultiGoal_C
         _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
         *(void**)mem = CombatPath_vftable_2;
         mem->actor = 0;
-        *(void**)&mem->retryTimer.aiTimer = 0;
-        *(void**)&mem->waitTimer.aiTimer = 0;
+        *(void**)&mem->retryTimer.startTime = 0;
+        *(void**)&mem->waitTimer.startTime = 0;
         mem->pathController = 0;
         // embedded sub-objects at +0x38 and +0x58; sub_1408eeff0 is VCombatObject::VCombatObject
         VCombatObject_ctor(obj->unk38);  // src: GUESS (low)
@@ -3798,8 +3798,8 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatPathRequestLanding() {
     _InterlockedIncrement(&(*(long*)&NiRefObject_ms_uiObjects));
     *(char**)combatPath = CombatPath_vftable_2;
     combatPath->actor = 0;
-    *(unsigned long long*)&combatPath->retryTimer.aiTimer = 0;
-    *(unsigned long long*)&combatPath->waitTimer.aiTimer = 0;
+    *(unsigned long long*)&combatPath->retryTimer.startTime = 0;
+    *(unsigned long long*)&combatPath->waitTimer.startTime = 0;
     combatPath->pathController = 0;
     CombatPathRequestLanding_ctor_db060((char*)((Struct_1408e9ea0_combatPath*)combatPath)->unk38);
     result->unk50 = NiPoint3_ZERO;

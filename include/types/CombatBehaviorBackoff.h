@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
@@ -16,7 +17,6 @@ struct CombatBehaviorBackoff {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* path;                              // 00  // src: FO4_PDB (confidence: high) CombatBehaviorBackoff::spPath (path saved and loaded after the timer, as in FO4)
-    float checkPathTimerStartTime;           // 08  // src: FO4_PDB (confidence: high) CombatBehaviorBackoff::CheckPathTimer.fStartTime (the only timer, saved and loaded before the path)
-    float unk0C;                             // 0C
+    clib::AITimer checkPathTimer;             // 08  AITimer  // src: FO4_PDB (confidence: high) CombatBehaviorBackoff::CheckPathTimer (the only timer, saved and loaded before the path)
 };
-static_assert(offsetof(CombatBehaviorBackoff, unk0C) == 0xC, "CombatBehaviorBackoff layout");
+static_assert(offsetof(CombatBehaviorBackoff, checkPathTimer) == 0x08, "CombatBehaviorBackoff layout");
