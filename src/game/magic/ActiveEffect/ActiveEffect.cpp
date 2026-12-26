@@ -8,7 +8,7 @@
 #include "types/BSHandleRefObject.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/Struct_1401488a0.h"
-#include "types/ActiveEffectHitListNode.h"
+#include "types/_nested.h"
 #include "types/EffectSetting.h"
 #include "types/MagicTarget.h"
 #include "types/ActiveEffect.h"
@@ -129,7 +129,7 @@ static __forceinline bool test_bit1(unsigned v) {
     return ((unsigned char)(v >> 1) & 1) != 0;
 }
 }
-extern "C" void sub_140419db0(ActiveEffectHitListNode* self, void (*cb)(void*, void*), void* arg);
+extern "C" void sub_140419db0(clib::BSSimpleList<void*>* self, void (*cb)(void*, void*), void* arg);
 extern "C" void sub_1405bea30(void*, int);
 extern "C" void operator_delete_sized(void*, u64) noexcept;  // 1415a743c
 extern "C" char vtbl_1418f5d20[];
@@ -143,7 +143,7 @@ struct Node {
 struct Effect_1405bac30 {
     void* a;
     void* b;
-    __forceinline ~Effect_1405bac30() { sub_140419db0((ActiveEffectHitListNode*)this, 0, 0); }
+    __forceinline ~Effect_1405bac30() { sub_140419db0((clib::BSSimpleList<void*>*)this, 0, 0); }
     static __forceinline void operator delete(void* p) { operator_delete_sized(p, 0x10); }
 };
 
@@ -711,7 +711,7 @@ void ActiveEffect::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, (unsigned long long)this->source, 0);
     hitCount = 0;
     hitCountPos = buf->StartVariableSizedValue();
-    for (ActiveEffectHitListNode* hitNode = (ActiveEffectHitListNode*)this->hitEffects; hitNode; hitNode = hitNode->next) {  // src: GUESS (medium) BSSimpleList walk
+    for (clib::BSSimpleList<ReferenceEffect*>* hitNode = (clib::BSSimpleList<ReferenceEffect*>*)this->hitEffects; hitNode; hitNode = hitNode->next) {  // src: GUESS (medium) BSSimpleList walk
         ReferenceEffect* hitEffect = (ReferenceEffect*)hitNode->item;  // src: GUESS (medium)
         if (hitEffect) {
             hitFlag = ((char (*)(char*))(*(const ReferenceEffect_vtbl**)hitEffect)->GetType)((char*)hitEffect);
@@ -734,7 +734,7 @@ unsigned long long ActiveEffect::FinishLoadGame(BGSLoadGameBuffer* buf /* src: C
     u64 result = effectBase->data.flags >> 12;  // src: GUESS (low)
     if (effectBase->data.flags & 0x1000)
         this->StartSound();
-    for (ActiveEffectHitListNode* node = (ActiveEffectHitListNode*)this->hitEffects; node; node = node->next) {  // src: GUESS (medium)
+    for (clib::BSSimpleList<ReferenceEffect*>* node = (clib::BSSimpleList<ReferenceEffect*>*)this->hitEffects; node; node = node->next) {  // src: GUESS (medium)
         BSTempEffect* entry = (BSTempEffect*)(node->item);  // src: GUESS (medium)
         if (entry) {
             entry->FinishLoadGame(buf);
@@ -899,19 +899,19 @@ __int64 ActiveEffect::InRange() {
             } else {
                 unsigned* tlsSlot = (unsigned*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
                 TagScope_1405bd6b0 tag(tlsSlot, 0x5f);  // src: GUESS (medium) (scope restores old TLS value)
-                ActiveEffectHitListNode* hitList = (ActiveEffectHitListNode*)effect->hitEffects;  // src: GUESS (medium)
+                clib::BSSimpleList<ReferenceEffect*>* hitList = (clib::BSSimpleList<ReferenceEffect*>*)effect->hitEffects;  // src: GUESS (medium)
                 if (hitList) {
                     // Drain the existing list: unlink each node and release its payload.
                     Struct_1405bd6b0_nextNode* nextNode;  // src: GUESS (low)
                     unsigned long long* nextLink;  // src: GUESS (low)
-                    ActiveEffectHitListNode* hitRef;  // src: GUESS (low)
+                    clib::BSSimpleList<ReferenceEffect*>* hitRef;  // src: GUESS (low)
                     for (nextNode = (Struct_1405bd6b0_nextNode*)hitList->next; nextNode; *(unsigned long long*)& hitList->next = (unsigned long long)nextNode) {
                         nextLink = &nextNode->unk08;
                         nextNode = (Struct_1405bd6b0_nextNode*)*nextLink;
                         *nextLink = 0;
                         hitRef = hitList->next;
                         if (hitRef) {
-                            sub_140419db0(hitRef, nullptr, nullptr);
+                            sub_140419db0((clib::BSSimpleList<void*>*)hitRef, nullptr, nullptr);
                             ((void (*)(char*, unsigned))operator_delete_sized)((char*)hitRef, 0x10);
                         }
                     }
@@ -920,7 +920,7 @@ __int64 ActiveEffect::InRange() {
                     // Lazily create the list head on first use.
                     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-                    ActiveEffectHitListNode* newList = (ActiveEffectHitListNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
+                    clib::BSSimpleList<ReferenceEffect*>* newList = (clib::BSSimpleList<ReferenceEffect*>*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
                     if (newList) {
                         newList->item = 0;
                         newList->next = 0;

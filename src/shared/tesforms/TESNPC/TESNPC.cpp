@@ -18,7 +18,7 @@
 #include "types/TESObject.h"
 #include "types/TESActorBase.h"
 #include "types/Struct_1403be3c0.h"
-#include "types/NpcTintLayerArray.h"
+#include "types/_nested.h"
 #include "types/TESNPCRelationshipArray.h"
 #include "types/NPCItemListNode.h"
 #include "types/Struct_1403c8700.h"
@@ -1170,9 +1170,9 @@ void TESNPC::ClearData() {
         this->relationships = 0;
     }
     sub_1403c14a0(this);  // ApplyCachedFaceGenEntry
-    NpcTintLayerArray* layers = (NpcTintLayerArray*)this->tintLayers;  // src: GUESS (medium) tint layer array, entries of size 0xc
+    clib::BSTArray<void*>* layers = (clib::BSTArray<void*>*)this->tintLayers;  // src: GUESS (medium) tint layer array, entries of size 0xc
     if (layers) {
-        unsigned int count = layers->count;  // src: GUESS (medium) element count
+        unsigned int count = layers->size;  // src: GUESS (medium) element count
         if (count) {
             void** begin = (void**)layers->data;  // src: GUESS (medium) first element
             void** end = begin + count;  // src: GUESS (medium) one past last element
@@ -1185,16 +1185,16 @@ void TESNPC::ClearData() {
         }
         if (layers->data) {
             BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)layers);  // BSTArrayBase::FreeBuffer
-            layers->count = 0;
+            layers->size = 0;
         }
     }
-    NpcTintLayerArray* tintHolder = (NpcTintLayerArray*)this->tintLayers;  // src: GUESS (medium) same array, freed as a whole
+    clib::BSTArray<void*>* tintHolder = (clib::BSTArray<void*>*)this->tintLayers;  // src: GUESS (medium) same array, freed as a whole
     if (tintHolder) {
         if (tintHolder->data) {
             BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)tintHolder);  // BSTArrayBase::FreeBuffer
-            tintHolder->count = 0;
+            tintHolder->size = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&tintHolder->count);
+        BSTArrayBase_dtor_e0ca0(&tintHolder->size);
         BSTArrayHeapAllocator_dtor(tintHolder);
         operator_delete_sized(tintHolder, 0x18);
     }
@@ -2033,9 +2033,9 @@ void TESNPC::InitItemImpl() {
         this->numHeadParts = (unsigned char)headPartCountOut;
     }
 
-    NpcTintLayerArray* list = (NpcTintLayerArray*)this->tintLayers;
+    clib::BSTArray<void*>* list = (clib::BSTArray<void*>*)this->tintLayers;
     if (list) {
-        for (unsigned i = 0; i < list->count; list = (NpcTintLayerArray*)this->tintLayers) {
+        for (unsigned i = 0; i < list->size; list = (clib::BSTArray<void*>*)this->tintLayers) {
             Struct_1403c1570_layer* layer = (Struct_1403c1570_layer*)((char**)list->data)[i];  // src: GUESS (medium) (tint layer)
             Struct_1403c8700* swatchSet = (Struct_1403c8700*)this->race->GetTintingTemplateEntryByID(layer->unk04);  // src: GUESS (medium)
             if (swatchSet) {

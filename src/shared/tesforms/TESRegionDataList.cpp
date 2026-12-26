@@ -6,7 +6,7 @@
 #include "types/TESRegionData.h"
 #include <windows.h>
 #include <stdint.h>
-#include "types/RegionDataListNode.h"
+#include "types/TESRegionDataList.h"
 #include "global_names.h"  // global names
 #include "polymorphic_object.h"
 namespace {
@@ -29,9 +29,9 @@ struct Struct_140250f40_node {
 static_assert(sizeof(Struct_140250f40_node) == 0x10, "Struct_140250f40_node layout");
 }
 struct MemoryManager;
-struct RegionDataListNode;
+struct TESRegionDataList;
 struct TESRegionData;
-extern "C" TESRegionData* TESRegionDataList_Find(RegionDataListNode* a, int id);
+extern "C" TESRegionData* TESRegionDataList_Find(TESRegionDataList* a, int id);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" MemoryManager DAT_14369a810;
 extern "C" volatile int DAT_14369ac98;
@@ -74,7 +74,7 @@ char TESRegionDataList::Add(Struct_140250f40* apData /* name src: FO4_PDB */) {
     Struct_140250f40* list /* src: GUESS (medium) */ = (Struct_140250f40*)this;
     if (!apData) return 0;
     unsigned int formId = (*(unsigned int (**)(void*))((Struct_140250f40_unk00*)apData->unk00)->unk18)(apData);  // src: GUESS (medium) virtual id getter
-    if (TESRegionDataList_Find((RegionDataListNode*)list, formId)) return 0;  // already present, dedup
+    if (TESRegionDataList_Find((TESRegionDataList*)list, formId)) return 0;  // already present, dedup
     if (list->unk00) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // lazy init of memory manager
         void** node = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) list node alloc
@@ -96,22 +96,22 @@ char TESRegionDataList::Add(Struct_140250f40* apData /* name src: FO4_PDB */) {
 // sub_140251260: drain loop over list at a1+8 (node free + vtable[0] release when flag at +0x10 set)
 int TESRegionDataList::Clear() {
     SKD_FN(140251260);
-    RegionDataListNode* list /* src: GUESS (low) */ = (RegionDataListNode*)this;
+    TESRegionDataList* list /* src: GUESS (low) */ = this;
     int result;  // src: GUESS (medium) (return value of sub_140251570 loop condition)
     while ((result = tList_CountNonNullItems(list)) != 0) {
-        TESRegionData* prevHead = list->data;  // src: GUESS (medium) (old first pointer, saved before unlink)
-        RegionDataListNode* node = list->next;  // src: GUESS (medium) (node taken from list+8)
+        TESRegionData* prevHead = list->item;  // src: GUESS (medium) (old first pointer, saved before unlink)
+        clib::BSSimpleList<TESRegionData*>* node = list->next;  // src: GUESS (medium) (node taken from list+8)
         if (node) {
             // unlink node from the list, then free it
             list->next = node->next;
-            list->data = node->data;
+            list->item = node->item;
             node->next = 0;
             DrainList(node, 0, 0);
             operator_delete_sized(node, 0x10);
         } else {
-            list->data = 0;
+            list->item = 0;
         }
-        if (list->ownsData) {
+        if (list->bOwnsDataMemory) {
             // flag set: release the saved head through its vtable slot 0
             if (prevHead)
                 ((void (*)(void*, int))(*(TESRegionData_vtbl**)prevHead)->__vecDelDtor)(prevHead, 1);
@@ -124,11 +124,10 @@ int TESRegionDataList::Clear() {
 // Linked-list find: first node whose object's vslot[+0x18](obj) == key; returns obj or 0.
 TESRegionData* TESRegionDataList::Find(int key /* src: GUESS (medium) */) {
     SKD_FN(140251400);
-    RegionDataListNode* head /* src: GUESS (medium) */ = (RegionDataListNode*)this;
-    RegionDataListNode* node = head;  // src: GUESS (medium)
+    clib::BSSimpleList<TESRegionData*>* node = (clib::BSSimpleList<TESRegionData*>*)this;  // src: GUESS (medium)
     if (!node) return nullptr;
     for (;;) {
-        TESRegionData* obj = node->data;  // src: GUESS (medium)
+        TESRegionData* obj = node->item;  // src: GUESS (medium)
         if (obj) {
             if (obj->GetType() == key) return obj;
         }
@@ -143,8 +142,8 @@ char TESRegionDataList::Validate() {
     SKD_FN(140251470);
     TESRegionDataList* iter /* src: GUESS (low) */ = this;
     if (iter) {
-        while (iter->regionData) {
-            char keepGoing = (*(char (**)(void*))(*(char**)iter->regionData + 0x38))(iter->regionData);  // src: GUESS (medium)
+        while (iter->item) {
+            char keepGoing = (*(char (**)(void*))(*(char**)iter->item + 0x38))(iter->item);  // src: GUESS (medium)
             if (!keepGoing)
                 return keepGoing;  // src: GUESS (low)
         }
@@ -183,7 +182,7 @@ char TESRegionDataList::RemoveItem(TESRegionData* apData /* name src: FO4_PDB */
         find_by_id:
             // Fall back to resolving the item's id and removing by key
             int form_id = ((int (*)(void*))(*(const TESRegionData_vtbl**)apData)->GetType)(apData);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
-            target = TESRegionDataList_Find((RegionDataListNode*)list, form_id);
+            target = TESRegionDataList_Find((TESRegionDataList*)list, form_id);
         }
 
         if (!target) return 0;

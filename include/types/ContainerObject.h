@@ -14,10 +14,9 @@ struct ContainerObject {
     SKD_METHOD char Copy(void* apCopy__p);              // sub_1401dff00
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint32_t unk00;                          // 00
+    int32_t count;                           // 00  // src: FO4_PDB (confidence: high) (ContainerObject::i_count; negative for some leveled items)
     unsigned char _pad_4[0x4];
-    uint32_t object;                         // 08  // src: GUESS (confidence: high) (form ID that InitItem replaces with the bound object's pointer)
-    unsigned char _pad_C[0x4];
+    void* object;                            // 08  // src: FO4_PDB (confidence: high) (ContainerObject::pObj; InitItem replaces the form ID with the form)
     void* itemExtra;                         // 10  // src: FO4_PDB (confidence: high) (ContainerObject::pItemExtra)
 };
 static_assert(offsetof(ContainerObject, itemExtra) == 0x10, "ContainerObject layout");

@@ -70,7 +70,7 @@ struct TagScope {
 TESBoundObject* ContainerObject::InitItem(TESForm* targetForm /* src: GUESS (medium) */) {
     SKD_FN(1401dfdb0);
     ContainerObject* cacheOwner /* src: GUESS (low) */ = this;
-    unsigned formID = cacheOwner->object;  // src: GUESS (medium) formID read before the cache slot is overwritten
+    unsigned formID = *(unsigned*)&cacheOwner->object;  // src: GUESS (medium) formID read before the cache slot is overwritten
     TESFile* modFile = TESForm_GetFile(targetForm, -1);  // src: GUESS (medium)
     TESForm_AddCompileIndex((TESForm*)&formID, modFile);
     TESForm* resolvedForm = TESForm_GetFormByNumericID(formID);  // src: GUESS (medium)

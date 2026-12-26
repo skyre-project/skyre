@@ -5,7 +5,7 @@
 #include "types/ReferenceEffectController.h"
 #include "types/ModelReferenceEffect.h"
 #include "types/ReferenceEffect.h"
-#include "types/ActiveEffectHitListNode.h"
+#include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/ShaderReferenceEffect.h"
@@ -116,7 +116,7 @@ void ActiveEffect::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (high) */) {
             }
             if (eff) {
                 eff->LoadGame(buf);
-                ActiveEffectHitListNode* head = (ActiveEffectHitListNode*)this->hitEffects;  // src: GUESS (medium)
+                clib::BSSimpleList<ReferenceEffect*>* head = (clib::BSSimpleList<ReferenceEffect*>*)this->hitEffects;  // src: GUESS (medium)
                 if (!head) {
                     void** node = (void**)MMAlloc(0x10);  // src: GUESS (medium)
                     if (node) {

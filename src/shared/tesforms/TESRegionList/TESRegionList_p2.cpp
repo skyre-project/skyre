@@ -65,7 +65,7 @@ struct Struct_1402555a0_listNode {
 };
 static_assert(sizeof(Struct_1402555a0_listNode) == 0x18, "Struct_1402555a0_listNode layout");
 }
-struct RegionDataListNode;
+struct TESRegionDataList;
 struct TESRegionData;
 namespace {
 }
@@ -85,7 +85,7 @@ struct Struct_1402556f0_node {
 };
 static_assert(sizeof(Struct_1402556f0_node) == 0x10, "Struct_1402556f0_node layout");
 }
-extern "C" TESRegionData* TESRegionDataList_Find(RegionDataListNode* a, int b);
+extern "C" TESRegionData* TESRegionDataList_Find(TESRegionDataList* a, int b);
 namespace {
 }
 namespace {
@@ -359,7 +359,7 @@ char TESRegionList::HasData(int key /* src: GUESS (low) */, char checkFlag /* sr
         node = 0;
     if (node) {
         while (node->unk00) {
-            TESRegionData* match = TESRegionDataList_Find((RegionDataListNode*)node->unk00->unk20, key);  // src: GUESS (low)
+            TESRegionData* match = TESRegionDataList_Find((TESRegionDataList*)node->unk00->unk20, key);  // src: GUESS (low)
             if (match && (!checkFlag || match->IsLoaded()))
                 return 1;
             node = node->unk08;

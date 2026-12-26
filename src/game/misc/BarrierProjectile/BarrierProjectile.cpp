@@ -8,7 +8,7 @@
 #include "types/hkpBoxShape.h"
 #include "types/bhkSimpleShapePhantom.h"
 #include "types/hkpBvShape.h"
-#include "types/ProjectileImpactNode.h"
+#include "types/_nested.h"
 #include "types/bhkSPCollisionObject.h"
 #include "types/MemoryManager.h"
 #include "types/Projectile.h"
@@ -698,14 +698,14 @@ unsigned int BarrierProjectile::ProcessImpacts() {
     SKD_FN(1407df5c0);
     unsigned char processed = Projectile_ProcessImpacts(this);  // src: GUESS (low) (result of Projectile::ProcessImpacts)
     for (;;) {
-        ProjectileImpactNode* node = (ProjectileImpactNode*)this->impacts.next;  // src: GUESS (medium) (head of impacts list)
+        clib::BSSimpleList<void*>* node = (clib::BSSimpleList<void*>*)this->impacts.next;  // src: GUESS (medium) (head of impacts list)
         if (!node && !this->impacts.item)
             break;
         Struct_1407f2c00* item = (Struct_1407f2c00*)this->impacts.item;  // src: GUESS (medium) (payload of list head)
         if (item) {
             sub_1407f6c40((char*)item);
             operator_delete_sized(item, 0x50);
-            node = (ProjectileImpactNode*)this->impacts.next;
+            node = (clib::BSSimpleList<void*>*)this->impacts.next;
         }
         if (node) {
             *(char**)&this->impacts.next = (char*)node->next;

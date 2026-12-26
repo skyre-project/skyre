@@ -48,7 +48,7 @@
 #include "types/BGSEquipSlot.h"
 #include "field_vcall_dyn_cast.h"
 #include "types/TESClass.h"
-#include "types/NpcTintLayerArray.h"
+#include "types/_nested.h"
 #include "types/Struct_1403c8700.h"
 #include "types/TESModel.h"
 #include "types/BSFaceGenManager.h"
@@ -2018,13 +2018,13 @@ void TESNPC::AutoCalcSkillsAttributes() {
 // sub_1403c8700  name: TESNPC::GetTintLayerValue  // src: GUESS (confidence: medium) (searches tintLayers, then race lookup)
 unsigned int TESNPC::GetTintLayerValue(unsigned short tintKey /* src: GUESS (low) */) {
     SKD_FN(1403c8700);
-    NpcTintLayerArray* tintLayers = (NpcTintLayerArray*)this->tintLayers;
+    clib::BSTArray<void*>* tintLayers = (clib::BSTArray<void*>*)this->tintLayers;
     unsigned int result = 0xFFFFFFFF;  // src: GUESS (medium) (returned when no layer matches)
     char found = 0;  // src: GUESS (low)
     if (tintLayers) {
         // Scan the NPC's own tint layers first; the first matching key returns.
         unsigned int index = 0;  // src: GUESS (low)
-        while (index < tintLayers->count) {
+        while (index < tintLayers->size) {
             Struct_1403c8700_layer* layer = (Struct_1403c8700_layer*)((char**)tintLayers->data)[(unsigned long long)index];  // src: GUESS (low)
             if (layer->unk04 == tintKey) {
                 result = layer->unk00;
@@ -2052,12 +2052,12 @@ unsigned int TESNPC::GetTintLayerValue(unsigned short tintKey /* src: GUESS (low
 // sub_1403c87b0: scan array at a1+0x260 for matching id (scaled byte value), else lookup a1+0x158 and forward to sub_1403cc660.
 float TESNPC::GetFaceMorphValue(unsigned short id /* src: GUESS (medium) */) {
     SKD_FN(1403c87b0);
-    NpcTintLayerArray* layers = (NpcTintLayerArray*)this->tintLayers;  // src: GUESS (medium)
+    clib::BSTArray<void*>* layers = (clib::BSTArray<void*>*)this->tintLayers;  // src: GUESS (medium)
     bool found = false;  // src: GUESS (high)
     float result = 0.0f;  // src: GUESS (medium)
     if (layers) {
         unsigned int index = 0;  // src: GUESS (high)
-        while (index < layers->count) {
+        while (index < layers->size) {
             Struct_1403c87b0_entry* entry = (Struct_1403c87b0_entry*)((char**)layers->data)[index];  // src: GUESS (medium)
             if (entry->unk04 == id) {
                 result = (float)(entry->unk08) * kFloat_0p01_copy3;
@@ -2085,9 +2085,9 @@ void TESNPC::ClearTintLayers() {
     try {
         if (!((unsigned char)(this->actorData.actorBaseFlags >> 2) & 1) && bUseFaceGenPreprocessedHeads_General) {
             // first pass: free each element, then the holder's block
-            NpcTintLayerArray* tintArr = (NpcTintLayerArray*)this->tintLayers;  // src: GUESS (medium)
+            clib::BSTArray<void*>* tintArr = (clib::BSTArray<void*>*)this->tintLayers;  // src: GUESS (medium)
             if (tintArr) {
-                unsigned count = tintArr->count;  // src: GUESS (medium) (count field at +0x10)
+                unsigned count = tintArr->size;  // src: GUESS (medium) (count field at +0x10)
                 if (count) {
                     void** it = (void**)tintArr->data;  // src: GUESS (medium) (data pointer at +0x0)
                     void** end = it + count;  // src: GUESS (medium)
@@ -2100,18 +2100,18 @@ void TESNPC::ClearTintLayers() {
                 }
                 if (tintArr->data) {
                     BSTArrayHeapAllocator_Deallocate((void**)tintArr);
-                    tintArr->count = 0;
+                    tintArr->size = 0;
                 }
             }
             // second pass: release the holder and free the container block
-            NpcTintLayerArray* tintArrFinal = (NpcTintLayerArray*)this->tintLayers;  // src: GUESS (medium)
+            clib::BSTArray<void*>* tintArrFinal = (clib::BSTArray<void*>*)this->tintLayers;  // src: GUESS (medium)
             if (tintArrFinal) {
                 if (tintArrFinal->data) {
                     BSTArrayHeapAllocator_Deallocate((void**)tintArrFinal);
-                    tintArrFinal->count = 0;
-                    BSTArrayBase_dtor_e0ca0(&tintArrFinal->count);
+                    tintArrFinal->size = 0;
+                    BSTArrayBase_dtor_e0ca0(&tintArrFinal->size);
                 } else {
-                    BSTArrayBase_dtor_e0ca0(&tintArrFinal->count);
+                    BSTArrayBase_dtor_e0ca0(&tintArrFinal->size);
                 }
                 BSTArrayHeapAllocator_dtor(tintArrFinal);
                 operator_delete_sized(tintArrFinal, 0x18);

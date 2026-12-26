@@ -39,7 +39,7 @@
 #include "types/BSFadeNode.h"
 #include "types/TESObjectMISC.h"
 #include "types/Struct_1406de5c0.h"
-#include "types/InventoryChangesEntry.h"
+#include "types/ContainerObject.h"
 #include "types/_nested.h"
 #include "field_vcall_ref_extra_handle.h"
 #include "types/Character.h"
@@ -2953,7 +2953,7 @@ unsigned int InventoryChanges::GetCount(unsigned char includeAll /* src: GUESS (
         unsigned long long remaining = cont->numContainerObjects;
         if ((unsigned)remaining) {
             do {
-                InventoryChangesEntry* ent = (InventoryChangesEntry*)*ents;
+                ContainerObject* ent = (ContainerObject*)*ents;
                 Opaque_1402383b0_lev* lev = (Opaque_1402383b0_lev*)RTDynamicCast_a97da(ent->object, 0, desc_1420dba80, desc_1420e0118, 0);
                 char* c2 = this->owner ? (char*)((TESObjectREFR*)*(char**)&this->owner)->GetCalcLevel() : nullptr;
                 int cnt = ((unsigned int (*)(const void* self, const void* key))TESContainer_GetObjectCount)(c2, ent->object);
@@ -4002,7 +4002,7 @@ unsigned int InventoryChanges::CalculateTotalWeight(char flag2 /* src: GUESS (lo
     unsigned int entryCount;  // src: GUESS (medium)
     char** entryArray;  // src: GUESS (medium)
     unsigned int remaining;  // src: GUESS (medium)
-    InventoryChangesEntry* entry;  // src: GUESS (medium)
+    ContainerObject* entry;  // src: GUESS (medium)
     TESObjectWEAP* baseForm;  // src: GUESS (medium)
     Node_14023ba70* cursor;  // src: GUESS (medium)
     char searching;  // src: GUESS (low)
@@ -4032,7 +4032,7 @@ unsigned int InventoryChanges::CalculateTotalWeight(char flag2 /* src: GUESS (lo
     if (entryCount) {
         remaining = entryCount;
         do {
-            entry = (InventoryChangesEntry*)*entryArray;
+            entry = (ContainerObject*)*entryArray;
             baseForm = (TESObjectWEAP*)entry->object;
             cursor = *(Node_14023ba70**)this;
             searching = 1;
