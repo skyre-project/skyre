@@ -371,8 +371,8 @@ void CombatGroup::AddSearchLocation(void* pos__p, float dur /* src: GUESS (mediu
     scale[1] = 1.0f;
     scale[2] = 0.25f;
     ScrapU32 hits;  // src: GUESS (medium)  indices of live neighbours
-    for (u32 i = 0; i < (u32)self->targetCount; ++i) {  // src: GUESS (medium)
-        Entry* other = (Entry*)self->targets + i;  // src: GUESS (medium)  nearby live record
+    for (u32 i = 0; i < (u32)self->targets.size; ++i) {  // src: GUESS (medium)
+        Entry* other = (Entry*)self->targets.data + i;  // src: GUESS (medium)  nearby live record
         if (0.0f < other->duration) {
             float r = fCombatSearchLocationRadius;  // src: GUESS (medium)  neighbour radius
             if (BGSWorldLocation_GetModifiedDistanceSquared(other, pos, (const NiPoint3*)scale) < r * r) {
@@ -428,7 +428,7 @@ Actor* CombatGroup::FindRandomMember(TESObjectREFR* skipRef /* src: GUESS (low) 
     f.data = 0;
     f.cap = 0;
     f.cnt = 0;
-    unsigned entryCount = owner->memberCount;  // src: GUESS (medium)
+    unsigned entryCount = owner->members.size;  // src: GUESS (medium)
     unsigned i;  // src: GUESS (high)
     char* handleOut;  // src: GUESS (medium)
     char* pinned;  // src: GUESS (medium)
@@ -443,8 +443,8 @@ Actor* CombatGroup::FindRandomMember(TESObjectREFR* skipRef /* src: GUESS (low) 
     scanAlloc[1] = &f;
     BSTArrayBase_InitialReserve(&f.cnt, scanAlloc, entryCount, 8);
     scanAlloc[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-    for (i = 0; i < owner->memberCount; ++i) {
-        handleId = ARRAY_ELEMENT(Struct_14081bc10_unk20_el, owner->members, i)->unk00;
+    for (i = 0; i < owner->members.size; ++i) {
+        handleId = ARRAY_ELEMENT(Struct_14081bc10_unk20_el, owner->members.data, i)->unk00;
         handleOut = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleId, &handleOut);
         char* ref = handleOut;  // src: GUESS (medium)

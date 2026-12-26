@@ -17968,12 +17968,12 @@ CombatPath* Actor::Create_1408ed2d0(CombatPathDesc* goal__p /* src: GUESS (mediu
     CombatPathDesc* goal = (CombatPathDesc*)goal__p;
     SKD_FN(1408ed2d0);
     unsigned int flags = 0;  // src: GUESS (medium) bit 1 = dest cleanup, bit 0 = req cleanup
-    if ((int)goal->goalCount == 1) {
+    if ((int)goal->goals.size == 1) {
         // single-goal path: resolve the goal's smart pointer and build directly
         RefGuard_1408ed2d0 g;
         char* out = nullptr;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned int*)goal->goals, &out);
-        float f = ((Struct_1408ed2d0_unk08*)goal->goals)->unk04;  // src: GUESS (medium)
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned int*)goal->goals.data, &out);
+        float f = ((Struct_1408ed2d0_unk08*)goal->goals.data)->unk04;  // src: GUESS (medium)
         g.p = out;
         long long res = CombatPathUtilities_CreatePath_ecc80(this, (long long)out, f, arg);  // src: GUESS (medium)
         return (CombatPath*)((void*)res);

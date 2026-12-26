@@ -116,12 +116,12 @@ unsigned long BGSImpactManager__ImpactDebugDataManager::TrackImpact(char* objA /
         if (!item2) item2 = fallback;
         if (!item3) item3 = fallback;
         // ring buffer: 32-byte records, index at +0x20 wraps at capacity +0x10
-        *(char**)((char*)self->debugData + ((unsigned long long)self->trackerIndex << 5)) = item0;
-        *(char**)((char*)self->debugData + ((unsigned long long)self->trackerIndex << 5) + 8) = item1;
-        *(char**)((char*)self->debugData + ((unsigned long long)self->trackerIndex << 5) + 0x10) = item2;
-        *(char**)((char*)self->debugData + ((unsigned long long)(self->trackerIndex)++ << 5) + 0x18) = item3;
+        *(char**)((char*)self->debugData.data + ((unsigned long long)self->trackerIndex << 5)) = item0;
+        *(char**)((char*)self->debugData.data + ((unsigned long long)self->trackerIndex << 5) + 8) = item1;
+        *(char**)((char*)self->debugData.data + ((unsigned long long)self->trackerIndex << 5) + 0x10) = item2;
+        *(char**)((char*)self->debugData.data + ((unsigned long long)(self->trackerIndex)++ << 5) + 0x18) = item3;
         unsigned idx = self->trackerIndex;  // src: GUESS (medium)
-        bool carry = idx < self->debugDataSize;  // src: GUESS (medium)
+        bool carry = idx < self->debugData.size;  // src: GUESS (medium)
         self->dataChanged = 1;
         if (!carry) idx = 0;  // wrap index back to start of ring
         self->trackerIndex = idx;

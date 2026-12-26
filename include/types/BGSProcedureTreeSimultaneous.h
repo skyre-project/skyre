@@ -57,10 +57,7 @@ struct BGSProcedureTreeSimultaneous : public BGSTypedItem {
     // flat union member was: const BGSProcedureTreeSimultaneous_vtbl* vtbl; // classhdr: vtable access
 
     uint8_t unk08[8];                         // 08  std::uint8_t [0x8]
-    void* childItems;                         // 10  // src: GUESS (confidence: high) (array of tree items indexed by child number to test and run them)
-    unsigned char _pad_18[0x8];
-    uint32_t childItemCount;                  // 20  std::uint32_t  // src: GUESS (confidence: high) (bound of the loop over the child items and of child index checks)
-    unsigned char _pad_24[0x4];
+    clib::BSTArray<void> childItems;          // 10  BSTArray  // src: GUESS (confidence: high) (array of tree items indexed by child number to test and run them) // size: src: GUESS (confidence: high) (bound of the loop over the child items and of child index checks)
     uint32_t completionFlags;                 // 28  std::uint32_t  // src: GUESS (confidence: medium) (bit 2 makes the node wait for all children instead of one)
     unsigned char _pad_2C[0x4];
     void* flagOverrides;                      // 30  // src: FO4_PDB +0x30 (old: unk30)
@@ -79,6 +76,6 @@ struct BGSProcedureTreeSimultaneous : public BGSTypedItem {
 static_assert(sizeof(BGSProcedureTreeSimultaneous) == 0x40, "BGSProcedureTreeSimultaneous layout");
 static_assert(offsetof(BGSProcedureTreeSimultaneous, unk08) == 0x08, "BGSProcedureTreeSimultaneous layout");
 static_assert(offsetof(BGSProcedureTreeSimultaneous, childItems) == 0x10, "BGSProcedureTreeSimultaneous layout");
-static_assert(offsetof(BGSProcedureTreeSimultaneous, childItemCount) == 0x20, "BGSProcedureTreeSimultaneous layout");
+static_assert(offsetof(BGSProcedureTreeSimultaneous, childItems.size) == 0x20, "BGSProcedureTreeSimultaneous layout");
 static_assert(offsetof(BGSProcedureTreeSimultaneous, completionFlags) == 0x28, "BGSProcedureTreeSimultaneous layout");
 static_assert(offsetof(BGSProcedureTreeSimultaneous, flagOverrides) == 0x30, "BGSProcedureTreeSimultaneous layout");

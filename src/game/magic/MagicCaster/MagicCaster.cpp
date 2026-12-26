@@ -1404,24 +1404,24 @@ void MagicCaster::FinishCast() {
             unsigned long long idx1 = 0;  // src: GUESS (medium) loop index
             do {
                 if (matchIdx != 0xffffffff) break;
-                if (sub_1407f71c0(matchOut, (long long)mgr->unlimitedProjectiles + idx1 * 4, queryDesc) != 0)
+                if (sub_1407f71c0(matchOut, (long long)mgr->unlimitedProjectiles.data + idx1 * 4, queryDesc) != 0)
                     matchIdx = idx1;
                 unsigned next1 = (unsigned)idx1 + 1;  // src: GUESS (low) loop step
                 idx1 = next1;
             } while ((unsigned)idx1 < count);
         }
-        if (matchIdx < mgr->unlimitedProjectileCount) {
-            mgr = (ProjectileManagerState*)mgr->unlimitedProjectiles;
+        if (matchIdx < mgr->unlimitedProjectiles.size) {
+            mgr = (ProjectileManagerState*)mgr->unlimitedProjectiles.data;
             chosenId[0] = ((unsigned*)mgr)[(unsigned long long)matchIdx];
         } else {
             unsigned long long idx2 = 0;  // src: GUESS (medium) loop index
             matchIdx = 0xffffffff;
             u64 selIdx = 0xffffffff;  // src: GUESS (low) last matching index
-            count = mgr->limitedProjectileCount;
+            count = mgr->limitedProjectiles.size;
             if (count != 0) {
                 do {
                     if (matchIdx != 0xffffffff) break;
-                    char ok1 = sub_1407f71c0(matchOut, (long long)mgr->limitedProjectiles + idx2 * 4, queryDesc);  // src: GUESS (low) match flag
+                    char ok1 = sub_1407f71c0(matchOut, (long long)mgr->limitedProjectiles.data + idx2 * 4, queryDesc);  // src: GUESS (low) match flag
                     matchIdx = selIdx;
                     if (ok1 != 0) {
                         selIdx = idx2;
@@ -1431,8 +1431,8 @@ void MagicCaster::FinishCast() {
                     idx2 = next2;
                 } while ((unsigned)idx2 < count);
             }
-            if (matchIdx < mgr->limitedProjectileCount) {
-                mgr = (ProjectileManagerState*)mgr->limitedProjectiles;
+            if (matchIdx < mgr->limitedProjectiles.size) {
+                mgr = (ProjectileManagerState*)mgr->limitedProjectiles.data;
                 chosenId[0] = ((unsigned*)mgr)[(unsigned long long)matchIdx];
             }
         }

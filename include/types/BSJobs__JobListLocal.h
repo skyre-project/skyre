@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct BSJobs__JobListLocal {
     SKD_METHOD void InsertSyncPoint(int mode);          // sub_140ebbc60
@@ -15,11 +16,7 @@ struct BSJobs__JobListLocal {
     SKD_METHOD void Wait();                             // sub_140ebc070
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* jobsBuffer;                        // 00  // src: FO4_PDB (confidence: high) JobListLocal::JobA.pBuffer (entry buffer written when a sync point adds a job, same steps in both games)
-    uint32_t jobsAllocSize;                  // 08  // src: FO4_PDB (confidence: high) JobListLocal::JobA.iAllocSize (capacity passed when a job entry is added in InsertSyncPoint in both games)
-    unsigned char _pad_C[0x4];
-    uint32_t jobsSize;                       // 10  // src: FO4_PDB (confidence: high) JobListLocal::JobA.iSize (job count compared with the last signalled job in InsertSyncPoint)
-    unsigned char _pad_14[0x4];
+    clib::BSTArray<void> jobs;                // 00  BSTArray  // src: FO4_PDB (confidence: high) JobListLocal::JobA (entry buffer written when a sync point adds a job, same steps in both games) // size: src: FO4_PDB (confidence: high) JobListLocal::JobA.iSize (job count compared with the last signalled job in InsertSyncPoint); capacity: src: FO4_PDB (confidence: high) JobListLocal::JobA.iAllocSize (capacity passed when a job entry is added in InsertSyncPoint in both games)
     void* signalJobCountsBuffer;             // 18  // src: FO4_PDB (confidence: high) JobListLocal::SignalJobCountA.pBuffer (receives the job count since the last signal; second array built in the constructor)
     uint32_t signalJobCountsAllocSize;       // 20  // src: FO4_PDB (confidence: high) JobListLocal::SignalJobCountA.iAllocSize (capacity passed when the per signal job count is added)
     unsigned char _pad_24[0x4];

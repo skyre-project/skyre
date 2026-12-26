@@ -580,10 +580,10 @@ void BGSDecalManager::AddDecalEmitter(void* entry__p) {
         allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocator.p = &base->decalEmitters;
         // Reserve a slot in the array at +0x30; capacity is stored at +0x38.
-        unsigned slot /* src: GUESS (medium) */ = BSTArrayBase_AddUninitialized(&base->decalEmittersSize, &allocator,  // reserved index
-                                                                                base->decalEmittersAllocSize, 8);  // src: GUESS (medium)
+        unsigned slot /* src: GUESS (medium) */ = BSTArrayBase_AddUninitialized(&base->decalEmitters.size, &allocator,  // reserved index
+                                                                                base->decalEmitters.capacity, 8);  // src: GUESS (medium)
         if (slot != 0xFFFFFFFFu) {
-            void** items = (void**)base->decalEmitters;  // src: GUESS (medium)
+            void** items = (void**)base->decalEmitters.data;  // src: GUESS (medium)
             items[slot] = entry;
         }
     } catch (...) {
@@ -773,8 +773,8 @@ void BGSDecalManager::FlushPendingSimpleDecals() {
         Sleep(0);
     _mm_mfence();
     BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
-    for (unsigned int idx = 0; idx < self->pendingSimpleDecalCount; idx = idx + 1) {  // src: GUESS (medium)
-        char* entries = self->pendingSimpleDecals;  // src: GUESS (medium)
+    for (unsigned int idx = 0; idx < self->pendingSimpleDecals.size; idx = idx + 1) {  // src: GUESS (medium)
+        char* entries = (char*)self->pendingSimpleDecals.data;  // src: GUESS (medium)
         BSTempEffectSimpleDecal* entry = (BSTempEffectSimpleDecal*)*(char**)(entries + 8 * idx);  // src: GUESS (medium)
         if (entry) {
             entry->Initialize();  // src: GUESS (confidence: low) (read off the code: vcall BSTempEffectSimpleDecal)
@@ -787,7 +787,7 @@ void BGSDecalManager::FlushPendingSimpleDecals() {
     Struct_1401ffdf0_slot* slot = (Struct_1401ffdf0_slot*)&self->pendingSimpleDecals;  // src: GUESS (medium) // address of the entry array pointer
     void** entryArray = (void**)slot->unk00;  // src: GUESS (medium)
     if (entryArray) {
-        unsigned int count = self->pendingSimpleDecalCount;  // src: GUESS (medium)
+        unsigned int count = self->pendingSimpleDecals.size;  // src: GUESS (medium)
         if (count) {
             void** cursor = entryArray;  // src: GUESS (medium)
             unsigned int remaining = count;  // src: GUESS (medium)
@@ -970,7 +970,7 @@ void* BGSDecalManager::UpdateDecalEmitters() {
 void BGSDecalManager::UpdateDecalNodeA() {
     SKD_FN(1402009f0);
     BGSDecalManager* self = this;
-    unsigned int entryCount = self->decalNodesSize;  // src: GUESS (medium)
+    unsigned int entryCount = self->decalNodes.size;  // src: GUESS (medium)
     if (!entryCount)
         return;
 
@@ -987,12 +987,12 @@ void BGSDecalManager::UpdateDecalNodeA() {
             idx = sweepCursor;
         sweepCursor = idx;
 
-        RefObj_1402009f0* entry = ((RefObj_1402009f0**)(self->decalNodes))[idx];  // src: GUESS (medium)
+        RefObj_1402009f0* entry = ((RefObj_1402009f0**)(self->decalNodes.data))[idx];  // src: GUESS (medium)
         if (entry->unk30 != 0) {
             ++sweepCursor;
         } else {
             // Entry is dead: release it and shift the tail down over it.
-            unsigned int curCount = self->decalNodesSize;  // src: GUESS (low)
+            unsigned int curCount = self->decalNodes.size;  // src: GUESS (low)
             unsigned int remaining = curCount - idx - 1;  // src: GUESS (medium)
             unsigned int moveCount = 1;  // src: GUESS (medium)
             if (remaining < 1)
@@ -1000,9 +1000,9 @@ void BGSDecalManager::UpdateDecalNodeA() {
             {
                 SmartPtr guard(entry);
             }
-            unsigned int newCount = self->decalNodesSize;  // src: GUESS (medium)
-            ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->decalNodesSize, self->decalNodes, sweepCursor, newCount - moveCount, moveCount, 8);
-            --self->decalNodesSize;
+            unsigned int newCount = self->decalNodes.size;  // src: GUESS (medium)
+            ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->decalNodes.size, self->decalNodes.data, sweepCursor, newCount - moveCount, moveCount, 8);
+            --self->decalNodes.size;
             entryCount = lastIdx;
             if (lastIdx >= maxSweep)
                 lastIdx = maxSweep;

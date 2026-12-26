@@ -17,10 +17,7 @@ struct SaveGameLoadContext {
     uint8_t reconstructFormsMap[272];         // 188  std::uint8_t [0x110]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (forms with unrevertible changes are added as BGSConstructFormsInAllFilesMap)
     uint8_t formIDMap[104];                   // 298  std::uint8_t [0x68]  // src: SHAPE (embedded object: its address taken at 2 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (swapped and loaded as the save's form ID map; BGSSaveLoadGame layout agrees)
     uint8_t history[24];                      // 300  std::uint8_t [0x18]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (passed to the BGSSaveLoadHistory load, add and log calls)
-    void* loadFormData;                       // 318  // src: GUESS (confidence: high) (LoadGame appends each loaded BGSLoadFormData record to this array)
-    unsigned char _pad_320[0x8];
-    uint32_t loadFormDataCount;               // 328  std::uint32_t  // src: GUESS (confidence: high) (loop bound when walking the loaded form data array)
-    unsigned char _pad_32C[0x4];
+    clib::BSTArray<void> loadFormData;        // 318  BSTArray  // src: GUESS (confidence: high) (LoadGame appends each loaded BGSLoadFormData record to this array) // size: src: GUESS (confidence: high) (loop bound when walking the loaded form data array)
     void* changesMap;                         // 330  // src: GUESS (confidence: high) (LoadGame builds a BGSSaveLoadChangesMap here; BGSSaveLoadGame layout agrees)
     void* oldChangesMap;                      // 338  // src: GUESS (confidence: high) (holds the previous changes map while LoadGame creates a new one)
     uint32_t globalFlags;                     // 340  std::uint32_t  // src: GUESS (confidence: high) (bits set during LoadGame; same offset in the BGSSaveLoadGame layout)
@@ -36,7 +33,7 @@ static_assert(offsetof(SaveGameLoadContext, reconstructFormsMap) == 0x188, "Save
 static_assert(offsetof(SaveGameLoadContext, formIDMap) == 0x298, "SaveGameLoadContext layout");
 static_assert(offsetof(SaveGameLoadContext, history) == 0x300, "SaveGameLoadContext layout");
 static_assert(offsetof(SaveGameLoadContext, loadFormData) == 0x318, "SaveGameLoadContext layout");
-static_assert(offsetof(SaveGameLoadContext, loadFormDataCount) == 0x328, "SaveGameLoadContext layout");
+static_assert(offsetof(SaveGameLoadContext, loadFormData.size) == 0x328, "SaveGameLoadContext layout");
 static_assert(offsetof(SaveGameLoadContext, changesMap) == 0x330, "SaveGameLoadContext layout");
 static_assert(offsetof(SaveGameLoadContext, oldChangesMap) == 0x338, "SaveGameLoadContext layout");
 static_assert(offsetof(SaveGameLoadContext, globalFlags) == 0x340, "SaveGameLoadContext layout");

@@ -127,17 +127,17 @@ void BGSDecalGroup::RemoveAllDecals() {
     SKD_FN(1402015f0);
     BGSDecalGroup* proj /* src: GUESS (medium) */ = this;
     // Only dispatch when the global is set and there are handles to process.
-    if (BGSDecalManager_pInstance != 0 && proj->decalGroupsSize != 0) {
+    if (BGSDecalManager_pInstance != 0 && proj->decalGroups.size != 0) {
         unsigned int index = 0;  // src: GUESS (high)
         do {
-            BGSDecalManager_RemoveDecal(BGSDecalManager_pInstance, ((unsigned int*)proj->decalGroups)[index], proj->permanentGroup);
+            BGSDecalManager_RemoveDecal(BGSDecalManager_pInstance, ((unsigned int*)proj->decalGroups.data)[index], proj->permanentGroup);
             index++;
-        } while (index < proj->decalGroupsSize);
+        } while (index < proj->decalGroups.size);
     }
     // Release the handle array and reset its count.
-    if (proj->decalGroups != 0) {
+    if (proj->decalGroups.data != 0) {
         BSTArrayHeapAllocator_Deallocate(&proj->decalGroups);
-        proj->decalGroupsSize = 0;
+        proj->decalGroups.size = 0;
     }
 }
 
@@ -148,8 +148,8 @@ void BGSDecalGroup::SaveDecalGroup(BGSSaveGameBuffer* saveBuf /* src: GUESS (med
     unsigned writeOffset = saveBuf->StartVariableSizedValue();  // src: GUESS (low) result is passed on as the final argument
     unsigned matchCount = 0;  // src: GUESS (high)
     if ((*(long long*)&BGSDecalManager_pInstance)) {
-        for (unsigned idx = 0; idx < formList->decalGroupsSize; ++idx) {  // src: GUESS (medium)
-            unsigned formId = *(unsigned*)((char*)formList->decalGroups + 4 * idx);  // src: GUESS (medium)
+        for (unsigned idx = 0; idx < formList->decalGroups.size; ++idx) {  // src: GUESS (medium)
+            unsigned formId = *(unsigned*)((char*)formList->decalGroups.data + 4 * idx);  // src: GUESS (medium)
             Struct_140201670_ref* ref = 0;  // out-parameter of sub_1404a9b30; src: GUESS (medium)
             Struct_140201670_ref* heldRef;  // src: GUESS (low)
             if (sub_1404a9b30(&ref, formId, formList->permanentGroup)) {

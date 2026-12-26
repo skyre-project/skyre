@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
@@ -18,11 +19,7 @@ struct CombatEquipment {
     SKD_METHOD CombatInventoryItem* GetItem(unsigned mask /* src: GUESS (high) */); // sub_140823510
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    char* itemArray;                         // 00  // src: FO4_PDB (confidence: high) CombatEquipment::ItemArray (array of counted inventory items, saved first)
-    uint32_t unk08;                          // 08
-    unsigned char _pad_C[0x4];
-    uint32_t itemArraySize;                  // 10  // src: FO4_PDB (confidence: high) CombatEquipment::ItemArray.iSize (element count of the item array)
-    unsigned char _pad_14[0x4];
+    clib::BSTArray<void> itemArray;           // 00  BSTArray  // src: FO4_PDB (confidence: high) CombatEquipment::ItemArray (array of counted inventory items, saved first) // size: src: FO4_PDB (confidence: high) CombatEquipment::ItemArray.iSize (element count of the item array)
     uint32_t slotMask;                       // 18  // src: GUESS (confidence: high) (union of the items' slot flags, tested before adding or searching)
     float equipmentScore;                    // 1C  // src: FO4_PDB (confidence: high) CombatEquipment::fEquipmentScore (sum of item scores, first of the four floats saved)
     float equipmentMaxRange;                 // 20  // src: FO4_PDB (confidence: high) CombatEquipment::fEquipmentMaxRange (second float saved; smallest maximum range of the items)

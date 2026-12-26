@@ -25,10 +25,7 @@ struct BGSSynchronizedAnimationManager {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    void* currentSynchAnimA;                 // 08  // src: FO4_PDB (confidence: medium) (BGSSynchronizedAnimationManager::CurrentSynchAnimA)
-    unsigned char _pad_10[0x8];
-    uint32_t currentSynchAnimsSize;          // 18  // src: FO4_PDB (confidence: high) BGSSynchronizedAnimationManager::CurrentSynchAnimA.iSize (element count of the current synchronized animation array that starts our block)
-    unsigned char _pad_1C[0x4];
+    clib::BSTArray<void> currentSynchAnimA;    // 08  BSTArray  // src: FO4_PDB (confidence: medium) (BGSSynchronizedAnimationManager::CurrentSynchAnimA) // size: src: FO4_PDB (confidence: high) BGSSynchronizedAnimationManager::CurrentSynchAnimA.iSize (element count of the current synchronized animation array that starts our block)
     uint32_t synchAnimALock;                 // 20  // src: FO4_PDB (confidence: medium) (BGSSynchronizedAnimationManager::SynchAnimALock)
 };
 static_assert(offsetof(BGSSynchronizedAnimationManager, synchAnimALock) == 0x20, "BGSSynchronizedAnimationManager layout");

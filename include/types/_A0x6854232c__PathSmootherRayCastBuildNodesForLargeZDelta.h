@@ -30,14 +30,11 @@ struct _A0x6854232c__PathSmootherRayCastBuildNodesForLargeZDelta : public IPathS
 
     uint8_t unk08[8];                         // 08  std::uint8_t [0x8]
     uint8_t nodes[8];                         // 10  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 4 sites in 3 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (scrap array that GenerateLocationsAndTangents is given to add nodes to)
-    uint64_t nodeData;                        // 18  std::uint64_t  // src: GUESS (confidence: medium) (data pointer of the nodes scrap array, deallocated if set)
-    unsigned char _pad_20[0x8];
-    uint32_t nodeCount;                       // 28  std::uint32_t  // src: GUESS (confidence: medium) (size of the nodes scrap array, zeroed when it is deallocated)
-    unsigned char _pad_2C[0x4];
+    clib::BSTArray<void> nodeData;            // 18  BSTArray  // src: GUESS (confidence: medium) (data pointer of the nodes scrap array, deallocated if set) // size: src: GUESS (confidence: medium) (size of the nodes scrap array, zeroed when it is deallocated)
 };
 
 static_assert(sizeof(_A0x6854232c__PathSmootherRayCastBuildNodesForLargeZDelta) == 0x30, "_A0x6854232c__PathSmootherRayCastBuildNodesForLargeZDelta layout");
 static_assert(offsetof(_A0x6854232c__PathSmootherRayCastBuildNodesForLargeZDelta, unk08) == 0x08, "_A0x6854232c__PathSmootherRayCastBuildNodesForLargeZDelta layout");
 static_assert(offsetof(_A0x6854232c__PathSmootherRayCastBuildNodesForLargeZDelta, nodes) == 0x10, "_A0x6854232c__PathSmootherRayCastBuildNodesForLargeZDelta layout");
 static_assert(offsetof(_A0x6854232c__PathSmootherRayCastBuildNodesForLargeZDelta, nodeData) == 0x18, "_A0x6854232c__PathSmootherRayCastBuildNodesForLargeZDelta layout");
-static_assert(offsetof(_A0x6854232c__PathSmootherRayCastBuildNodesForLargeZDelta, nodeCount) == 0x28, "_A0x6854232c__PathSmootherRayCastBuildNodesForLargeZDelta layout");
+static_assert(offsetof(_A0x6854232c__PathSmootherRayCastBuildNodesForLargeZDelta, nodeData.size) == 0x28, "_A0x6854232c__PathSmootherRayCastBuildNodesForLargeZDelta layout");

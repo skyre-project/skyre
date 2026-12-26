@@ -105,7 +105,7 @@ extern "C" void sub_14082a940(SourceArray* source /* src: GUESS (medium) */,
 
         float score = item->itemScore;  // src: GUESS (medium)
         bool flag;  // src: GUESS (low)
-        if (ctx->equippedItemCount == 0 || CombatInventory_IsItemEquipped(ctx, item))
+        if (ctx->equippedItems.size == 0 || CombatInventory_IsItemEquipped(ctx, item))
             flag = true;
         else
             flag = false;

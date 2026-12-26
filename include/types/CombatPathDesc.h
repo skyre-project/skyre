@@ -12,12 +12,9 @@
 
 struct CombatPathDesc {
     unsigned char _pad_0[0x8];
-    void* goals;                              // 08  // src: GUESS (confidence: medium) (array of handle and float pairs that CreatePath builds a path to)
-    unsigned char _pad_10[0x8];
-    uint32_t goalCount;                       // 18  std::uint32_t  // src: GUESS (confidence: high) (Copied pair by pair up to this count; a value of 1 builds a single-goal path) (old: flags)
-    unsigned char _pad_1C[0x4];
+    clib::BSTArray<void> goals;               // 08  BSTArray  // src: GUESS (confidence: medium) (array of handle and float pairs that CreatePath builds a path to) // size: src: GUESS (confidence: high) (Copied pair by pair up to this count; a value of 1 builds a single-goal path) (old: flags)
 };
 
 static_assert(sizeof(CombatPathDesc) == 0x20, "CombatPathDesc layout");
 static_assert(offsetof(CombatPathDesc, goals) == 0x08, "CombatPathDesc layout");
-static_assert(offsetof(CombatPathDesc, goalCount) == 0x18, "CombatPathDesc layout");
+static_assert(offsetof(CombatPathDesc, goals.size) == 0x18, "CombatPathDesc layout");

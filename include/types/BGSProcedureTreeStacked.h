@@ -54,10 +54,7 @@ struct BGSProcedureTreeStacked : public BGSTypedItem {
     // flat union member was: const BGSProcedureTreeStacked_vtbl* vtbl;     // classhdr: vtable access
 
     unsigned char _pad_8[0x8];
-    uint64_t children;                        // 10  std::uint64_t  // src: GUESS (confidence: high) (indexed to get the child item that is processed)
-    unsigned char _pad_18[0x8];
-    uint32_t childCount;                      // 20  std::uint32_t  // src: GUESS (confidence: high) (number of children the processing goes through)
-    unsigned char _pad_24[0x4];
+    clib::BSTArray<void> children;            // 10  BSTArray  // src: GUESS (confidence: high) (indexed to get the child item that is processed) // size: src: GUESS (confidence: high) (number of children the processing goes through)
     uint8_t isRepeating;                      // 28  std::uint8_t  // src: GUESS (confidence: medium) (bit 0 set restarts at the first child instead of reporting success)
     unsigned char _pad_29[0x7];
 
@@ -68,5 +65,5 @@ struct BGSProcedureTreeStacked : public BGSTypedItem {
 
 static_assert(sizeof(BGSProcedureTreeStacked) == 0x30, "BGSProcedureTreeStacked layout");
 static_assert(offsetof(BGSProcedureTreeStacked, children) == 0x10, "BGSProcedureTreeStacked layout");
-static_assert(offsetof(BGSProcedureTreeStacked, childCount) == 0x20, "BGSProcedureTreeStacked layout");
+static_assert(offsetof(BGSProcedureTreeStacked, children.size) == 0x20, "BGSProcedureTreeStacked layout");
 static_assert(offsetof(BGSProcedureTreeStacked, isRepeating) == 0x28, "BGSProcedureTreeStacked layout");

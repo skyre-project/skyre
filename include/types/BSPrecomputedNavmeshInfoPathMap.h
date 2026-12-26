@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct BSPrecomputedNavmeshInfoPathMap {
     SKD_METHOD void PrecomputePaths(void* sectors__p);  // sub_1411f06c0
@@ -12,11 +13,8 @@ struct BSPrecomputedNavmeshInfoPathMap {
     SKD_METHOD long long GetPrecomputedPath(long long key1 /* src: GUESS (medium) */, long long key2 /* src: GUESS (medium) */); // sub_1411f0b00
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* allPathsBuffer;                    // 00  // src: FO4_PDB (confidence: high) BSPrecomputedNavmeshInfoPathMap::AllPaths.pBuffer (array grown by the info count squared in PrecomputePaths in both games)
-    uint32_t allPathsAllocSize;              // 08  // src: FO4_PDB (confidence: high) BSPrecomputedNavmeshInfoPathMap::AllPaths.iAllocSize (passed as current capacity when the path array is grown in both games)
-    unsigned char _pad_C[0x4];
-    uint32_t allPathsSize;                   // 10  // src: FO4_PDB (confidence: high) BSPrecomputedNavmeshInfoPathMap::AllPaths.iSize (element count reset and then grown by the square of the info count)
-    unsigned char _pad_14[0xC];
+    clib::BSTArray<void> allPaths;            // 00  BSTArray  // src: FO4_PDB (confidence: high) BSPrecomputedNavmeshInfoPathMap::AllPaths (array grown by the info count squared in PrecomputePaths in both games) // size: src: FO4_PDB (confidence: high) BSPrecomputedNavmeshInfoPathMap::AllPaths.iSize (element count reset and then grown by the square of the info count); capacity: src: FO4_PDB (confidence: high) BSPrecomputedNavmeshInfoPathMap::AllPaths.iAllocSize (passed as current capacity when the path array is grown in both games)
+    unsigned char _pad_18[0x8];
     unsigned char infoToIndexMap[0x4];       // 20  // src: FO4_PDB (confidence: medium) BSPrecomputedNavmeshInfoPathMap::InfoToIndexMap (table each navmesh info is inserted into with its index)
     int32_t infoToIndexMapSize;              // 24  // src: FO4_PDB (confidence: high) BSPrecomputedNavmeshInfoPathMap::InfoToIndexMap.uiSize (slot count looped over when the table is cleared in both games)
     uint32_t infoToIndexMapFree;             // 28  // src: FO4_PDB (confidence: high) BSPrecomputedNavmeshInfoPathMap::InfoToIndexMap.uiFree (set to the slot count first after clearing, in both games)

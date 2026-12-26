@@ -834,7 +834,7 @@ int CombatGroup::GetTargetDetectionLevel(Actor* obj /* src: GUESS (low) */) {
 void CombatGroup::NotifyMemberKilled(TESObjectREFR* ref /* src: GUESS (medium) passed to GetPositionAndLocation */) {
     SKD_FN(14081afe0);
     ActorTrackedEntryRecord* self = (ActorTrackedEntryRecord*)this;
-    if (self->memberCount > 1u) {
+    if (self->members.size > 1u) {
         unsigned char buf[40];  // src: GUESS (medium) scratch buffer passed to sub_1402f0b70
         unsigned* path = ref->GetWorldLocation(buf);  // src: GUESS (medium) output of sub_1402f0b70
         Actor* result = (Actor*)CombatGroup_FindClosestMemberToLocation(self, path, (long long)ref, 1000000.0f);  // src: GUESS (medium) non-null result gates the call [retyped result -> Actor: GUESS (confidence: low), read off the code]
@@ -952,8 +952,8 @@ int CombatGroup::CalculateDetectionLevel(unsigned* ctx /* src: GUESS (low) */) {
     ctxInts[0x28] = BSUntypedPointerHandle_16_10_hNull;
     sub_14018ff80(ctx, (char**)&target);
     if (target) {
-        for (unsigned idx = 0; idx < self->memberCount; idx = idx + 1) {
-            int* entry = (int*)ARRAY_ELEMENT(Struct_140820f50_unk20_el, self->members, idx);  // src: GUESS (medium)
+        for (unsigned idx = 0; idx < self->members.size; idx = idx + 1) {
+            int* entry = (int*)ARRAY_ELEMENT(Struct_140820f50_unk20_el, self->members.data, idx);  // src: GUESS (medium)
             candidate = 0;
             sub_14018ff80((unsigned*)entry, (char**)&candidate);
             Actor* candidateRef = (Actor*)candidate;  // src: GUESS (medium)
@@ -1538,12 +1538,12 @@ bool CombatGroup::CheckRemoveCombatTarget(void* target__p) {
                 unsigned pos1[6];  // src: GUESS (low) (sub_1402f0b70 writes a qword at +0x10)
                 unsigned* pos1Ptr = TESObjectREFR_GetWorldLocation((TESObjectREFR*)targetRef, pos1);  // src: GUESS (low)
                 float radiusSq = radius * radius;  // src: GUESS (low)
-                unsigned count = ((ActorTrackedEntryRecord*)this)->memberCount;  // src: GUESS (medium) (entry count of ((ActorTrackedEntryRecord*)this)'s list)
+                unsigned count = ((ActorTrackedEntryRecord*)this)->members.size;  // src: GUESS (medium) (entry count of ((ActorTrackedEntryRecord*)this)'s list)
                 unsigned idx = 0;  // src: GUESS (medium) (loop index into the list)
                 if (count != 0) {
                     uintptr_t offset = 0;  // src: GUESS (medium) (byte offset of the current 12-byte entry)
                     for (;;) {
-                        unsigned handle = *(unsigned*)(offset + (uintptr_t)((ActorTrackedEntryRecord*)this)->members);  // src: GUESS (medium)
+                        unsigned handle = *(unsigned*)(offset + (uintptr_t)((ActorTrackedEntryRecord*)this)->members.data);  // src: GUESS (medium)
                         RefGuard_140821560 g2;  // src: GUESS (medium) (holds the resolved other reference)
                         ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handle, &g2.p);
                         Actor* otherRef = (Actor*)g2.p;  // src: GUESS (medium) [retyped otherRef -> Actor: GUESS (confidence: medium), read off the code]

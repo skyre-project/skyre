@@ -2463,7 +2463,7 @@ void TESObjectCELL::UpdateLightingAndProximity(float a2) {
     }
 
     LOADED_CELL_DATA* cellData = this->loadedData;  // src: GUESS (confidence: medium)
-    unsigned handleCount = cellData->flickeringLightRefCount;  // src: GUESS (medium) (count of handles at +0x68)
+    unsigned handleCount = cellData->flickeringLightRefs.size;  // src: GUESS (medium) (count of handles at +0x68)
     if (handleCount) {
         float* playerPos = g_pPlayer;  // src: GUESS (medium) (reference position floats)
         float radiusSq = fFlickeringLightDistance_General * fFlickeringLightDistance_General;  // src: GUESS (medium) (squared radius)
@@ -2471,7 +2471,7 @@ void TESObjectCELL::UpdateLightingAndProximity(float a2) {
         if (handleCount) {
             do {
                 LOADED_CELL_DATA* sub = this->loadedData;
-                unsigned* handles = (unsigned int*)sub->flickeringLightRefs;  // src: GUESS (medium) (handle array)
+                unsigned* handles = (unsigned int*)sub->flickeringLightRefs.data;  // src: GUESS (medium) (handle array)
                 RefGuard ref;
                 BSPointerHandleManagerInterface_GetSmartPointer(&handles[i], &ref.p);
                 Struct_1402b9750_p* p = (Struct_1402b9750_p*)ref.p;
@@ -2488,14 +2488,14 @@ void TESObjectCELL::UpdateLightingAndProximity(float a2) {
                     ++i;
                 } else {
                     LOADED_CELL_DATA* s2 = this->loadedData;
-                    unsigned* pCount = &s2->flickeringLightRefCount;  // src: GUESS (medium) (handle count pointer)
+                    unsigned* pCount = &s2->flickeringLightRefs.size;  // src: GUESS (medium) (handle count pointer)
                     unsigned curCount = *pCount;  // src: GUESS (medium) (current handle count)
                     unsigned rem = curCount - i - 1;  // src: GUESS (low) (remaining after index)
                     unsigned moveCnt = 1;  // src: GUESS (low) (elements to shift)
                     if (rem < 1) {
                         moveCnt = rem;
                     }
-                    BSTArrayBase_MoveItems(pCount, (char*)s2->flickeringLightRefs, i, curCount - moveCnt, moveCnt, 4);
+                    BSTArrayBase_MoveItems(pCount, (char*)s2->flickeringLightRefs.data, i, curCount - moveCnt, moveCnt, 4);
                     --*pCount;
                     --handleCount;
                 }
@@ -2523,11 +2523,11 @@ void TESObjectCELL::RunReferenceMovement(char* arr /* src: GUESS (high) */) {
     if (!ex0)
         return;
     float lim = appTimer_2;  // src: GUESS (low) resolver radius
-    u32* it = ex0->movingRefsSize ? (u32*)ex0->movingRefs : 0;  // src: GUESS (medium) iterator
+    u32* it = ex0->movingRefs.size ? (u32*)ex0->movingRefs.data : 0;  // src: GUESS (medium) iterator
     for (;;) {
         LOADED_CELL_DATA* ex = this->loadedData;  // src: GUESS (medium) handle array owner
-        u32 n = ex->movingRefsSize;  // src: GUESS (medium) handle count
-        u32* end = n ? (u32*)(&((unsigned int*)ex->movingRefs)[(u64)n]) : 0;  // src: GUESS (medium) end iterator
+        u32 n = ex->movingRefs.size;  // src: GUESS (medium) handle count
+        u32* end = n ? (u32*)(&((unsigned int*)ex->movingRefs.data)[(u64)n]) : 0;  // src: GUESS (medium) end iterator
         if (it == end)
             break;
         unsigned handle = *it;  // src: GUESS (medium) handle value
@@ -3580,7 +3580,7 @@ TESForm* TESObjectCELL::GetWaterType() {
 int TESObjectCELL::CheckSkyCellActorsProcessLevel() {
     SKD_FN(1402bf490);
     LOADED_CELL_DATA* lightingData = this->loadedData;  // src: GUESS (medium) lighting template payload
-    unsigned count = lightingData->skyActorsSize;  // src: GUESS (medium) number of handles
+    unsigned count = lightingData->skyActors.size;  // src: GUESS (medium) number of handles
     char result = 0;  // src: GUESS (high) always returned as 0
     if (count) {
         unsigned offset = 0;  // src: GUESS (high) byte offset into handle array
@@ -3666,9 +3666,9 @@ void TESObjectCELL::VisitLightingRefs(void* visitor /* src: GUESS (medium) */) {
     SKD_FN(1402bfd50);
     LOADED_CELL_DATA* lighting = this->loadedData;  // src: GUESS (medium)
     if (!lighting) return;
-    unsigned handleCount = lighting->decalRefsSize;  // src: GUESS (medium)
+    unsigned handleCount = lighting->decalRefs.size;  // src: GUESS (medium)
     if (!handleCount) return;
-    unsigned* handle = (unsigned int*)lighting->decalRefs;  // src: GUESS (medium)
+    unsigned* handle = (unsigned int*)lighting->decalRefs.data;  // src: GUESS (medium)
     unsigned* handleEnd = handle + handleCount;  // src: GUESS (medium)
     for (; handle != handleEnd; ++handle) {
         char* ref = 0;  // src: GUESS (medium)
@@ -5474,14 +5474,14 @@ void TESObjectCELL::RemoveMovingRef(int* key /* src: GUESS (high) */) {
     LOADED_CELL_DATA* lighting = this->loadedData;  // src: GUESS (medium) (lighting template sub-object, fields read by offset)
     if (lighting) {
         // element count at +0x128, int array pointer at +0x118
-        unsigned count = lighting->movingRefsSize;  // src: GUESS (medium)
+        unsigned count = lighting->movingRefs.size;  // src: GUESS (medium)
         unsigned foundIndex = 0xffffffffu;  // src: GUESS (high) (0xffffffff is the not-found sentinel)
         unsigned idx = 0;  // src: GUESS (high)
         if (count != 0) {
             do {
                 if (foundIndex != 0xffffffffu) goto doit;
                 unsigned candidate = idx;  // src: GUESS (medium)
-                if (((int*)lighting->movingRefs)[(unsigned long long)idx] != *key) candidate = 0xffffffffu;
+                if (((int*)lighting->movingRefs.data)[(unsigned long long)idx] != *key) candidate = 0xffffffffu;
                 ++idx;
                 foundIndex = candidate;
             } while (idx < count);
@@ -5491,8 +5491,8 @@ void TESObjectCELL::RemoveMovingRef(int* key /* src: GUESS (high) */) {
             unsigned tailCount = count - foundIndex - 1;  // src: GUESS (medium)
             unsigned removeCount = 1;  // src: GUESS (medium)
             if (tailCount < removeCount) removeCount = tailCount;
-            int* countField = (int*)&lighting->movingRefsSize;  // src: GUESS (medium)
-            BSTArrayBase_MoveItems(countField, (char*)lighting->movingRefs, foundIndex, count - removeCount, removeCount, 4);
+            int* countField = (int*)&lighting->movingRefs.size;  // src: GUESS (medium)
+            BSTArrayBase_MoveItems(countField, (char*)lighting->movingRefs.data, foundIndex, count - removeCount, removeCount, 4);
             *countField += -1;
         }
     }

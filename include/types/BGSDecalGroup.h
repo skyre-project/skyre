@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSLoadFormBuffer;  // classhdr: method type
@@ -17,8 +18,6 @@ struct BGSDecalGroup {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint8_t permanentGroup;                  // 00  // src: FO4_PDB (confidence: high) BGSDecalGroup::bPermanentGroup (passed to the decal removal for each id in RemoveAllDecals)
     unsigned char _pad_1[0x7];
-    void* decalGroups;                       // 08  // src: FO4_PDB (confidence: high) BGSDecalGroup::kDecalGroupA (id array walked and freed in RemoveAllDecals)
-    unsigned char _pad_10[0x8];
-    uint32_t decalGroupsSize;                // 18  // src: FO4_PDB (confidence: high) BGSDecalGroup::kDecalGroupA.iSize (loop bound over the ids, cleared when the array is freed)
+    clib::BSTArray<void> decalGroups;         // 08  BSTArray  // src: FO4_PDB (confidence: high) BGSDecalGroup::kDecalGroupA (id array walked and freed in RemoveAllDecals) // size: src: FO4_PDB (confidence: high) BGSDecalGroup::kDecalGroupA.iSize (loop bound over the ids, cleared when the array is freed)
 };
-static_assert(offsetof(BGSDecalGroup, decalGroupsSize) == 0x18, "BGSDecalGroup layout");
+static_assert(offsetof(BGSDecalGroup, decalGroups.size) == 0x18, "BGSDecalGroup layout");

@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct TESObjectANIO;  // classhdr: method type
 struct BSAnimationGraphEvent;  // classhdr: method type
@@ -24,10 +25,7 @@ struct AnimationObjects {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    void* animObject;                        // 08  // src: FO4_PDB (confidence: high) AnimationObjects::AnimObject (array of animation object entries walked in SaveGame)
-    unsigned char _pad_10[0x8];
-    uint32_t animObjectSize;                 // 18  // src: FO4_PDB (confidence: high) AnimationObjects::AnimObject.iSize (entry count saved after it and used as loop bound in SaveGame)
-    unsigned char _pad_1C[0x4];
+    clib::BSTArray<void> animObject;          // 08  BSTArray  // src: FO4_PDB (confidence: high) AnimationObjects::AnimObject (array of animation object entries walked in SaveGame) // size: src: FO4_PDB (confidence: high) AnimationObjects::AnimObject.iSize (entry count saved after it and used as loop bound in SaveGame)
     unsigned char unk20[0x8];                // 20
 };
 static_assert(offsetof(AnimationObjects, unk20) == 0x20, "AnimationObjects layout");

@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct CombatController;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
@@ -26,11 +27,7 @@ struct CombatCoverSearchData {
     unsigned char maxDistance[0x4];          // 18  // src: GUESS (confidence: medium) (the search copies it to its maxDistance field)
     unsigned char actorLocation[0xC];        // 1C  // src: FO4_PDB (confidence: high) CombatCoverSearchData::ActorLocation (copied from the actor position)
     unsigned char threatLocation[0x10];      // 28  // src: FO4_PDB (confidence: high) CombatCoverSearchData::ThreatLocation (copied from the target position)
-    void* secondaryThreatArray;              // 38  // src: FO4_PDB (confidence: high) CombatCoverSearchData::SecondaryThreatArray (array of last seen target locations saved after the positions)
-    uint32_t unk40;                          // 40
-    unsigned char _pad_44[0x4];
-    uint32_t secondaryThreatArraySize;       // 48  // src: FO4_PDB (confidence: high) CombatCoverSearchData::SecondaryThreatArray.iSize (element count of that array)
-    unsigned char _pad_4C[0x4];
+    clib::BSTArray<void> secondaryThreatArray;    // 38  BSTArray  // src: FO4_PDB (confidence: high) CombatCoverSearchData::SecondaryThreatArray (array of last seen target locations saved after the positions) // size: src: FO4_PDB (confidence: high) CombatCoverSearchData::SecondaryThreatArray.iSize (element count of that array)
     void* aimController;                     // 50  // src: FO4_PDB (confidence: high) CombatCoverSearchData::spAimController (aim controller copied from the previous one and saved last)
 };
 static_assert(offsetof(CombatCoverSearchData, aimController) == 0x50, "CombatCoverSearchData layout");

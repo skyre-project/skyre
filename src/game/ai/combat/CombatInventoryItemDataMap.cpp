@@ -37,14 +37,14 @@ struct Entry {
 bool CombatInventoryItemDataMap::GetCount(TESObjectWEAP* target /* src: GUESS (medium) */) {
     SKD_FN(1408247e0);
     CombatInventoryItemDataMap* self /* src: GUESS (medium) */ = this;
-    unsigned count = self->itemCount;  // src: GUESS (high) loop bound at +0x188
+    unsigned count = self->items.size;  // src: GUESS (high) loop bound at +0x188
     unsigned i = 0;  // src: GUESS (high) loop index
     unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium) sentinel for "not found"
     if (count) {
         do {
             if (found != 0xFFFFFFFFu) break;
             found = i;
-            Slot* slot = (Slot*)self->items;  // src: GUESS (medium) entry array at +0x178
+            Slot* slot = (Slot*)self->items.data;  // src: GUESS (medium) entry array at +0x178
             if (((Struct_1408247e0_obj*)slot[i].obj)->unk10 != (void*)target)
                 found = 0xFFFFFFFFu;
             i++;

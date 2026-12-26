@@ -245,13 +245,13 @@ __int64 BGSPackageDataNameMap::Copy(void* src__p) {
     BGSPackageDataNameMap* dst /* src: GUESS (medium) */ = this;
     BGSPackageDataNameMap* src /* src: GUESS (medium) */ = (BGSPackageDataNameMap*)src__p;
     Struct_14044cc70_dstArray* dstArray = (Struct_14044cc70_dstArray*)&dst->nameMap;  // src: GUESS (medium) BSTArray header inside dst
-    char* dstEntry = (char*)dst->nameMap;  // src: GUESS (medium)
+    char* dstEntry = (char*)dst->nameMap.data;  // src: GUESS (medium)
     Struct_14044cc70_srcEntry* srcEntry = 0;  // src: GUESS (medium)
     char* srcEnd;  // src: GUESS (medium)
     __int64 result;  // src: GUESS (low)
 
     if (dstEntry) {
-        unsigned oldCount = dst->nameMapSize;  // src: GUESS (medium)
+        unsigned oldCount = dst->nameMap.size;  // src: GUESS (medium)
         if (oldCount) {
             u64 remaining = oldCount;  // src: GUESS (medium)
             do {
@@ -263,9 +263,9 @@ __int64 BGSPackageDataNameMap::Copy(void* src__p) {
         dstArray->unk10 = 0;
     }
 
-    unsigned srcCount = src->nameMapSize;  // src: GUESS (medium)
+    unsigned srcCount = src->nameMap.size;  // src: GUESS (medium)
     if (srcCount) {
-        srcEntry = (Struct_14044cc70_srcEntry*)src->nameMap;
+        srcEntry = (Struct_14044cc70_srcEntry*)src->nameMap.data;
         srcEnd = (char*)((Struct_14044cc70_srcEntry_el*)srcEntry)[(unsigned long long)srcCount].unk00;
     } else {
         srcEnd = 0;

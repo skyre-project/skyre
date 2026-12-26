@@ -264,9 +264,9 @@ void GarbageCollector::Add(long long* obj /* src: GUESS (medium) */) {
             Functor functor((char*)&owner->queuedForms);  // src: GUESS (low) (functor over the array slot)
             unsigned index;  // src: GUESS (medium) (array insert index)
             try {
-                index = BSTArrayBase_AddUninitialized(&owner->queuedFormCount, &functor, owner->unk28, 8);
+                index = BSTArrayBase_AddUninitialized(&owner->queuedForms.size, &functor, owner->queuedForms.capacity, 8);
             } catch (...) { throw; }
-            if (index != 0xFFFFFFFFu) ((long long**)owner->queuedForms)[index] = obj;
+            if (index != 0xFFFFFFFFu) ((long long**)owner->queuedForms.data)[index] = obj;
             unsigned long* recLock = (unsigned long*)this->garbageCollection;  // src: GUESS (medium) (recursive lock: tid, count)
             unsigned long threadId = GetCurrentThreadId();  // src: GUESS (high) (GetCurrentThreadId result)
             if (recLock[0] == threadId) {
@@ -294,10 +294,10 @@ void GarbageCollector::Add(BSFadeNode* object /* src: GUESS (medium) */) {
         Functor f((char*)&owner->queuedNodes);
         unsigned idx;  // src: GUESS (medium)
         try {
-            idx = BSTArrayBase_AddUninitialized(&owner->queuedNodeCount, &f, owner->unk58, 8);
+            idx = BSTArrayBase_AddUninitialized(&owner->queuedNodes.size, &f, owner->queuedNodes.capacity, 8);
         } catch (...) { throw; }
         if (idx != 0xFFFFFFFFu) {
-            ((long long*)owner->queuedNodes)[idx] = (long long)object;
+            ((long long*)owner->queuedNodes.data)[idx] = (long long)object;
             if (object != nullptr) _InterlockedIncrement((volatile long*)&object->_refCount);
         }
     }
@@ -452,12 +452,12 @@ void GarbageCollector::RegisterHandle(long long* item /* src: GUESS (medium) */)
 void GarbageCollector::FlushGarbage() {
     SKD_FN(14064eab0);
     GarbageCollectionState* garbageCollection = (GarbageCollectionState*)this->garbageCollection;  // src: GUESS (medium)
-    if (garbageCollection->queuedUniqueObjectCount) {
+    if (garbageCollection->queuedUniqueObjects.size) {
         BSRecursiveLock_Lock((unsigned*)garbageCollection, 0);
         GarbageCollectionState* gcRef = (GarbageCollectionState*)this->garbageCollection;  // src: GUESS (medium)
-        volatile long** entries = (volatile long**)gcRef->queuedUniqueObjects;  // src: GUESS (medium)
+        volatile long** entries = (volatile long**)gcRef->queuedUniqueObjects.data;  // src: GUESS (medium)
         if (entries) {
-            unsigned count = gcRef->queuedUniqueObjectCount;  // src: GUESS (medium)
+            unsigned count = gcRef->queuedUniqueObjects.size;  // src: GUESS (medium)
             if (count) {
                 u64 remaining = count;  // src: GUESS (medium)
                 do {
@@ -469,7 +469,7 @@ void GarbageCollector::FlushGarbage() {
                     --remaining;
                 } while (remaining);
             }
-            gcRef->queuedUniqueObjectCount = 0;
+            gcRef->queuedUniqueObjects.size = 0;
         }
         GarbageCollectionState* gcLock = (GarbageCollectionState*)this->garbageCollection;  // src: GUESS (medium)
         _mm_lfence();
@@ -699,7 +699,7 @@ void* GarbageCollector::Construct() {
 char GarbageCollector::HasInvalidHandles() {
     SKD_FN(14064f140);
     GarbageCollectionState* state = (GarbageCollectionState*)this->garbageCollection;  // GarbageCollection state block // src: GUESS (medium)
-    if (state->deferredReleaseCount || state->queuedFormCount || state->queuedNodeCount || state->unk78 ||
+    if (state->deferredReleaseCount || state->queuedForms.size || state->queuedNodes.size || state->unk78 ||
         state->queuedNavMeshCount || state->unkA8 || state->unkC0)
         return 1;
     char bad = 0;  // set when a handle is invalid; ends the scan (src: GUESS (low))

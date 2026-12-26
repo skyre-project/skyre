@@ -101,10 +101,7 @@ struct CombatGroup {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    char* targetArray;                       // 08  // src: FO4_PDB (confidence: high) CombatGroup::TargetArray (records walked where FO4 walks the target array)
-    unsigned char _pad_10[0x8];
-    uint32_t targetArraySize;                // 18  // src: FO4_PDB (confidence: high) CombatGroup::TargetArray.iSize (loop bound over the targets in matched functions)
-    unsigned char _pad_1C[0x4];
+    clib::BSTArray<void> targetArray;         // 08  BSTArray  // src: FO4_PDB (confidence: high) CombatGroup::TargetArray (records walked where FO4 walks the target array) // size: src: FO4_PDB (confidence: high) CombatGroup::TargetArray.iSize (loop bound over the targets in matched functions)
     char* memberArray;                       // 20  // src: FO4_PDB (confidence: high) CombatGroup::MemberArray (records walked where FO4 walks the member array)
     unsigned char unk28[0x8];                // 28
     uint32_t memberArraySize;                // 30  // src: FO4_PDB (confidence: high) CombatGroup::MemberArray.iSize (loop bound over the members in matched functions)
@@ -138,14 +135,8 @@ struct CombatGroup {
     void* searchCenterSpace;                 // 110  // src: FO4_PDB (confidence: high) CombatGroup::SearchCenter.pSpace (cleared right after the search centre point)
     int32_t searchRadius;                    // 118  // src: FO4_PDB (confidence: high) CombatGroup::fSearchRadius (cleared with the search state and saved after the search centre)
     unsigned char _pad_11C[0x4];
-    char* searchLocations;                   // 120  // src: FO4_PDB (confidence: high) CombatGroup::SearchLocations (array read by FindSearchLocation and InvestigatedSearchLocation)
-    unsigned char _pad_128[0x8];
-    uint32_t searchLocationsSize;            // 130  // src: FO4_PDB (confidence: high) CombatGroup::SearchLocations.iSize (loop bound over the search locations)
-    unsigned char _pad_134[0x4];
-    void* searchTeleportDoors;               // 138  // src: FO4_PDB (confidence: high) CombatGroup::SearchTeleportDoors (12 byte door records scanned by FindSearchDoor)
-    unsigned char _pad_140[0x8];
-    uint32_t searchTeleportDoorsSize;        // 148  // src: FO4_PDB (confidence: high) CombatGroup::SearchTeleportDoors.iSize (loop bound over those door records)
-    unsigned char _pad_14C[0x4];
+    clib::BSTArray<void> searchLocations;     // 120  BSTArray  // src: FO4_PDB (confidence: high) CombatGroup::SearchLocations (array read by FindSearchLocation and InvestigatedSearchLocation) // size: src: FO4_PDB (confidence: high) CombatGroup::SearchLocations.iSize (loop bound over the search locations)
+    clib::BSTArray<void> searchTeleportDoors;    // 138  BSTArray  // src: FO4_PDB (confidence: high) CombatGroup::SearchTeleportDoors (12 byte door records scanned by FindSearchDoor) // size: src: FO4_PDB (confidence: high) CombatGroup::SearchTeleportDoors.iSize (loop bound over those door records)
     int32_t initializedMemberCount;          // 150  // src: FO4_PDB (confidence: high) CombatGroup::uiInitializedMemberCount (zeroed and counted per member in UpdateCounts as in FO4)
     int32_t fleeingMemberCount;              // 154  // src: FO4_PDB (confidence: high) CombatGroup::uiFleeingMemberCount (counts members that are fleeing and should flee)
     int32_t nonFleeingMemberCount;           // 158  // src: FO4_PDB (confidence: high) CombatGroup::uiNonFleeingMemberCount (counts the other members in UpdateCounts)

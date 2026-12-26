@@ -15,15 +15,15 @@ extern "C" void sub_140ffa920(_A0x75def1f1__LogWriteThread* self) {
     while (((char*)self)[0x51])
         Sleep(0x14);
     // Holder release at +0x60 appears twice in the original; kept as-is.
-    if (self->logBuffers) {
+    if (self->logBuffers.data) {
         BSTArrayHeapAllocator_Deallocate(&self->logBuffers);
-        self->logBufferCount = 0;
+        self->logBuffers.size = 0;
     }
-    if (self->logBuffers) {
+    if (self->logBuffers.data) {
         BSTArrayHeapAllocator_Deallocate(&self->logBuffers);
-        self->logBufferCount = 0;
+        self->logBuffers.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->logBufferCount);
+    BSTArrayBase_dtor_e0ca0(&self->logBuffers.size);
     BSTArrayHeapAllocator_dtor(&self->logBuffers);
     self->Destruct_140ce3fe0();
 }

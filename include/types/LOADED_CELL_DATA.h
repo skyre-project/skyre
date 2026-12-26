@@ -21,14 +21,9 @@ struct LOADED_CELL_DATA {
     int32_t largeAnimatedRefs;                // 30  std::int32_t  // src: GUESS (confidence: medium) (list of animated refs with bound radius over 3000, filled by AddAnimatedRef)
     unsigned char _pad_34[0x4];
     void* nextLargeAnimatedRef;               // 38  // src: GUESS (confidence: medium) (link of the list that keeps older large animated reference handles)
-    void* animatedRefs;                       // 40  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::AnimatedRefA (array that AddAnimatedRef fills and RunAnimations walks in both games)
-    unsigned char _pad_48[0x8];
-    uint32_t animatedRefsSize;                // 50  std::uint32_t  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::AnimatedRefA.iSize (loop bound of that array in RunAnimations in both games)
-    unsigned char _pad_54[0x4];
-    void* flickeringLightRefs;                // 58  // src: GUESS (confidence: medium) (handles of flickering lights, checked against the flicker light distance)
-    unsigned char _pad_60[0x8];
-    uint32_t flickeringLightRefCount;         // 68  std::uint32_t  // src: GUESS (confidence: high) (count of the flickeringLightRefs handles)
-    unsigned char _pad_6C[0xC];
+    clib::BSTArray<void> animatedRefs;        // 40  BSTArray  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::AnimatedRefA (array that AddAnimatedRef fills and RunAnimations walks in both games) // size: src: FO4_PDB (confidence: high) LOADED_CELL_DATA::AnimatedRefA.iSize (loop bound of that array in RunAnimations in both games)
+    clib::BSTArray<void> flickeringLightRefs;    // 58  BSTArray  // src: GUESS (confidence: medium) (handles of flickering lights, checked against the flicker light distance) // size: src: GUESS (confidence: high) (count of the flickeringLightRefs handles)
+    unsigned char _pad_70[0x8];
     uint32_t unk78;                           // 78  std::uint32_t
     unsigned char _pad_7C[0x4];
     void* unk80;                              // 80
@@ -46,18 +41,9 @@ struct LOADED_CELL_DATA {
     unsigned char _pad_F4[0x4];
     void* activatingRefsNext;                 // F8  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::ActivatingRefs.m_pkNext (next link of the list, released node by node in FreeLoadedData)
     unsigned char _pad_100[0x18];
-    void* movingRefs;                         // 118  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::MovingRefs (handle array of AddMovingRef and RunReferenceMovement in both games)
-    unsigned char _pad_120[0x8];
-    uint32_t movingRefsSize;                  // 128  std::uint32_t  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::MovingRefs.iSize (element count used in RemoveMovingRef in both games)
-    unsigned char _pad_12C[0x4];
-    void* decalRefs;                          // 130  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::DecalRefsA (handle array changed by RemoveDecalRef in both games)
-    unsigned char _pad_138[0x8];
-    uint32_t decalRefsSize;                   // 140  std::uint32_t  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::DecalRefsA.iSize (element count used in RemoveDecalRef in both games)
-    unsigned char _pad_144[0x4];
-    void* skyActors;                          // 148  src: SHAPE (gap member)  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::SkyActorsA (array of AddSkyActorRef and CheckSkyCellActorsProcessLevel in both games)
-    unsigned char _pad_150[0x8];
-    uint32_t skyActorsSize;                   // 158  std::uint32_t  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::SkyActorsA.iSize (loop bound in CheckSkyCellActorsProcessLevel in both games)
-    unsigned char _pad_15C[0x4];
+    clib::BSTArray<void> movingRefs;          // 118  BSTArray  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::MovingRefs (handle array of AddMovingRef and RunReferenceMovement in both games) // size: src: FO4_PDB (confidence: high) LOADED_CELL_DATA::MovingRefs.iSize (element count used in RemoveMovingRef in both games)
+    clib::BSTArray<void> decalRefs;           // 130  BSTArray  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::DecalRefsA (handle array changed by RemoveDecalRef in both games) // size: src: FO4_PDB (confidence: high) LOADED_CELL_DATA::DecalRefsA.iSize (element count used in RemoveDecalRef in both games)
+    clib::BSTArray<void> skyActors;           // 148  BSTArray  src: SHAPE (gap member)  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::SkyActorsA (array of AddSkyActorRef and CheckSkyCellActorsProcessLevel in both games) // size: src: FO4_PDB (confidence: high) LOADED_CELL_DATA::SkyActorsA.iSize (loop bound in CheckSkyCellActorsProcessLevel in both games)
     void* encounterZone;                      // 160  // src: FO4_PDB (confidence: medium) LOADED_CELL_DATA::pEncounterZone (read as the encounter zone of the cell, placed just before the queued counts)
     unsigned char _pad_168[0x4];
     int32_t criticalQueuedRefCount;           // 16C  std::int32_t  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::iCriticalQueuedRefCount (lowered and kept at zero in DecCriticalQueuedRefCount in both games)
@@ -78,9 +64,9 @@ static_assert(offsetof(LOADED_CELL_DATA, waterFlowMapNode) == 0x28, "LOADED_CELL
 static_assert(offsetof(LOADED_CELL_DATA, largeAnimatedRefs) == 0x30, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, nextLargeAnimatedRef) == 0x38, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, animatedRefs) == 0x40, "LOADED_CELL_DATA layout");
-static_assert(offsetof(LOADED_CELL_DATA, animatedRefsSize) == 0x50, "LOADED_CELL_DATA layout");
+static_assert(offsetof(LOADED_CELL_DATA, animatedRefs.size) == 0x50, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, flickeringLightRefs) == 0x58, "LOADED_CELL_DATA layout");
-static_assert(offsetof(LOADED_CELL_DATA, flickeringLightRefCount) == 0x68, "LOADED_CELL_DATA layout");
+static_assert(offsetof(LOADED_CELL_DATA, flickeringLightRefs.size) == 0x68, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, unk78) == 0x78, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, unk80) == 0x80, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, unk98) == 0x98, "LOADED_CELL_DATA layout");
@@ -91,11 +77,11 @@ static_assert(offsetof(LOADED_CELL_DATA, multiboundRefMapTable) == 0xC0, "LOADED
 static_assert(offsetof(LOADED_CELL_DATA, activatingRefs) == 0xF0, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, activatingRefsNext) == 0xF8, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, movingRefs) == 0x118, "LOADED_CELL_DATA layout");
-static_assert(offsetof(LOADED_CELL_DATA, movingRefsSize) == 0x128, "LOADED_CELL_DATA layout");
+static_assert(offsetof(LOADED_CELL_DATA, movingRefs.size) == 0x128, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, decalRefs) == 0x130, "LOADED_CELL_DATA layout");
-static_assert(offsetof(LOADED_CELL_DATA, decalRefsSize) == 0x140, "LOADED_CELL_DATA layout");
+static_assert(offsetof(LOADED_CELL_DATA, decalRefs.size) == 0x140, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, skyActors) == 0x148, "LOADED_CELL_DATA layout");
-static_assert(offsetof(LOADED_CELL_DATA, skyActorsSize) == 0x158, "LOADED_CELL_DATA layout");
+static_assert(offsetof(LOADED_CELL_DATA, skyActors.size) == 0x158, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, encounterZone) == 0x160, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, criticalQueuedRefCount) == 0x16C, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, queuedRefCount) == 0x170, "LOADED_CELL_DATA layout");

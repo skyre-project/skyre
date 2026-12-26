@@ -1063,9 +1063,9 @@ buckets_done:
     }
 
     if (!success) {
-        unsigned int count = outResult->nodeCount;  // src: GUESS (medium)
+        unsigned int count = outResult->nodes.size;  // src: GUESS (medium)
         if (count) {
-            long long arrBase = outResult->nodes;  // src: GUESS (medium)
+            long long arrBase = (long long)outResult->nodes.data;  // src: GUESS (medium)
             long long lastOff = 0x20LL * (unsigned int)(count - 1);  // src: GUESS (medium)
             float limit = ((Struct_1404ecf40_unk160*)self->currentRequest)->unk100 * 0.5f;  // src: GUESS (medium)
             if (!(limit < 256.0f)) {

@@ -245,7 +245,7 @@ char* BGSFootIkRaycastInterfaceDB::RequestImpl(uint64_t apCharacterC /* name src
                         bool found = false;
                         uint32_t chosen = 0;
                         uint32_t idx = 0;
-                        uint32_t count = this->cachedRaycastsSize;
+                        uint32_t count = this->cachedRaycasts.size;
                         void** arrPtr = (void**)&this->cachedRaycasts;
                         if (count) {
                             while (!found) {
@@ -256,7 +256,7 @@ char* BGSFootIkRaycastInterfaceDB::RequestImpl(uint64_t apCharacterC /* name src
                                     tmp = chosen;
                                 chosen = tmp;
                                 ++idx;
-                                if (idx >= this->cachedRaycastsSize) {
+                                if (idx >= this->cachedRaycasts.size) {
                                     if (found)
                                         break;
                                     goto grow;
@@ -283,7 +283,7 @@ char* BGSFootIkRaycastInterfaceDB::RequestImpl(uint64_t apCharacterC /* name src
                         BSScatterTable_Insert_4bf10(tablePtr, &apCharacterC, &pairVal, &dummy);
                         result = (char*)*arrPtr + off;
                     } else {
-                        result = (char*)((Struct_14054ac90_cachedRaycastData_el*)this->cachedRaycasts)[(int64_t)(int32_t)valHi].unk00;
+                        result = (char*)((Struct_14054ac90_cachedRaycastData_el*)this->cachedRaycasts.items)[(int64_t)(int32_t)valHi].unk00;
                     }
                     break;
                 }
@@ -438,24 +438,24 @@ unsigned char BGSFootIkRaycastInterfaceDB::GetCastResults(Actor* arRefr /* name 
     SKD_FN(14054abe0);
     unsigned char hit = 0;  // src: GUESS (medium) (set when a matching entry is found)
     unsigned index = 0;  // src: GUESS (medium) (loop index over entries)
-    if (this->cachedRaycastsSize == 0)
+    if (this->cachedRaycasts.size == 0)
         return 0;
     do {
         if (hit)
             break;
         size_t entryOffset = (size_t)index * 0x38;  // src: GUESS (medium) (entry stride is 0x38)
-        char* entry = (char*)this->cachedRaycasts;  // src: GUESS (medium) (base of the entry array)
+        char* entry = (char*)this->cachedRaycasts.items;  // src: GUESS (medium) (base of the entry array)
         // skip entries whose flag byte at +0x2E is set
         if (!entry[entryOffset + 0x2E]) {
-            unsigned key = ((Struct_14054abe0_cachedRaycastData*)((char*)this->cachedRaycasts + entryOffset))->unk08;  // src: GUESS (medium) (hashed key stored at entry +8)
+            unsigned key = ((Struct_14054abe0_cachedRaycastData*)((char*)this->cachedRaycasts.items + entryOffset))->unk08;  // src: GUESS (medium) (hashed key stored at entry +8)
             unsigned tmp;  // src: GUESS (low) (scratch out-param for GetHandle)
             if (key == *arRefr->GetHandle(&tmp)) {
                 hit = 1;
-                *arbHit = ((Struct_14054abe0_cachedRaycastData*)((char*)this->cachedRaycasts + entryOffset))->unk30;
+                *arbHit = ((Struct_14054abe0_cachedRaycastData*)((char*)this->cachedRaycasts.items + entryOffset))->unk30;
             }
         }
         ++index;
-    } while (index < this->cachedRaycastsSize);
+    } while (index < this->cachedRaycasts.size);
     return hit;  // src: GUESS (low)
 }
 
@@ -464,8 +464,8 @@ unsigned char BGSFootIkRaycastInterfaceDB::GetCastResults(Actor* arRefr /* name 
 void BGSFootIkRaycastInterfaceDB::ClearRecordFlags() {
     SKD_FN(14054aba0);
     // Walk every 0x38-byte record in the array at +0x40.
-    for (unsigned i = 0; i < this->cachedRaycastsSize; i++) {  // src: GUESS (high)
-        Struct_14054aba0_record* record = (Struct_14054aba0_record*)((Struct_14054aba0_cachedRaycastData_el*)this->cachedRaycasts)[i].unk00;  // src: GUESS (medium)
+    for (unsigned i = 0; i < this->cachedRaycasts.size; i++) {  // src: GUESS (high)
+        Struct_14054aba0_record* record = (Struct_14054aba0_record*)((Struct_14054aba0_cachedRaycastData_el*)this->cachedRaycasts.items)[i].unk00;  // src: GUESS (medium)
         // Byte +0x2e gates whether the flag at +0x30 is cleared.
         if (!record->unk2E) record->unk30 = 0;
     }

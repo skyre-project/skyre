@@ -22,10 +22,8 @@ struct ActorTrackedEntryRecord {
     unsigned char _pad_10[0x8];
     uint32_t targetCount;                     // 18  std::uint32_t  // src: GUESS (confidence: high) (bound of the loops over the combat target array, lowered in RemoveTarget)
     unsigned char _pad_1C[0x4];
-    void* members;                            // 20  // src: GUESS (confidence: high) (array of 12 byte entries whose first word is a combat member's handle)
-    unsigned char _pad_28[0x8];
-    uint32_t memberCount;                     // 30  std::uint32_t  // src: GUESS (confidence: high) (bound of the loops over the member handle array)
-    unsigned char _pad_34[0x24];
+    clib::BSTArray<void> members;             // 20  BSTArray  // src: GUESS (confidence: high) (array of 12 byte entries whose first word is a combat member's handle) // size: src: GUESS (confidence: high) (bound of the loops over the member handle array)
+    unsigned char _pad_38[0x20];
     float unk58;                              // 58  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     float unk5C;                              // 5C  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     float unk60;                              // 60  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
@@ -67,7 +65,7 @@ static_assert(sizeof(ActorTrackedEntryRecord) == 0x160, "ActorTrackedEntryRecord
 static_assert(offsetof(ActorTrackedEntryRecord, refr) == 0x08, "ActorTrackedEntryRecord layout");
 static_assert(offsetof(ActorTrackedEntryRecord, targetCount) == 0x18, "ActorTrackedEntryRecord layout");
 static_assert(offsetof(ActorTrackedEntryRecord, members) == 0x20, "ActorTrackedEntryRecord layout");
-static_assert(offsetof(ActorTrackedEntryRecord, memberCount) == 0x30, "ActorTrackedEntryRecord layout");
+static_assert(offsetof(ActorTrackedEntryRecord, members.size) == 0x30, "ActorTrackedEntryRecord layout");
 static_assert(offsetof(ActorTrackedEntryRecord, unk58) == 0x58, "ActorTrackedEntryRecord layout");
 static_assert(offsetof(ActorTrackedEntryRecord, unk5C) == 0x5C, "ActorTrackedEntryRecord layout");
 static_assert(offsetof(ActorTrackedEntryRecord, unk60) == 0x60, "ActorTrackedEntryRecord layout");
