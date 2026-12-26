@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct Actor;  // classhdr: method type
 struct NiTPrimitiveArray;  // classhdr: method type
@@ -50,10 +51,8 @@ struct CombatManager {
     char* threatMap;                         // 28  // src: GUESS (confidence: high) (loaded with CombatThreatMap_LoadGame)
     unsigned char _pad_30[0x18];
     float combatMusicStartedTimeStamp;       // 48  // src: FO4_PDB (confidence: medium) (CombatManager::fCombatMusicStartedTimeStamp)
-    float combatMusicStopTimer;              // 4C  // src: FO4_PDB (confidence: medium) (CombatManager::CombatMusicStopTimer)
-    float combatMusicStopTimerTargetTime;    // 50  // src: FO4_PDB (confidence: high) CombatManager::CombatMusicStopTimer.fTargetTime (set to the music stop time and compared with elapsed time in both games)
-    float combatMusicUpdateTimer;            // 54  // src: FO4_PDB (confidence: medium) (CombatManager::CombatMusicUpdateTimer)
-    float combatMusicUpdateTimerTargetTime;  // 58  // src: FO4_PDB (confidence: high) CombatManager::CombatMusicUpdateTimer.fTargetTime (set to the music update time and compared with elapsed time in both games)
+    clib::AITimer combatMusicStopTimer;       // 4C  AITimer  // src: FO4_PDB (confidence: high) CombatManager::CombatMusicStopTimer (set to the music stop time and compared with elapsed time in both games)
+    clib::AITimer combatMusicUpdateTimer;     // 54  AITimer  // src: FO4_PDB (confidence: high) CombatManager::CombatMusicUpdateTimer (set to the music update time and compared with elapsed time in both games)
     int32_t combatantCount;                  // 5C  // src: FO4_PDB (confidence: medium) (CombatManager::uiCombatantCount)
     int32_t nextGroupID;                     // 60  // src: FO4_PDB (confidence: medium) (CombatManager::uiNextGroupID)
 };

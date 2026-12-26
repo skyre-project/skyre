@@ -458,7 +458,7 @@ void CombatBehaviorCircle::Update() {
 void CombatBehaviorCircle::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140885410);
     CombatBehaviorCircle* self /* src: GUESS (high) */ = this;
-    AITimer_SaveGame(&self->checkPathTimerStartTime, stream);
+    AITimer_SaveGame(&self->checkPathTimer.startTime, stream);
     CombatObject_Save(stream, self->path);
 }
 
@@ -466,7 +466,7 @@ void CombatBehaviorCircle::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (med
 __int64 CombatBehaviorCircle::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140885450);
     CombatBehaviorCircle* self /* src: GUESS (medium) */ = this;
-    AITimer_LoadGame(&self->checkPathTimerStartTime, stream);
+    AITimer_LoadGame(&self->checkPathTimer.startTime, stream);
     __int64 newPtr = (__int64)sub_140855090(stream);  // src: GUESS (medium)
     volatile long* oldPtr = (volatile long*)self->path;  // src: GUESS (medium)
     if ((long long)self->path != newPtr) {

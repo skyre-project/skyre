@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
@@ -16,7 +17,6 @@ struct CombatBehaviorFallbackToRanged {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    float checkPathTimerStartTime;           // 08  // src: FO4_PDB (confidence: high) CombatBehaviorFallbackToRanged::CheckPathTimer.fStartTime (throttle timer of the path check in Update)
-    float checkPathTimerTargetTime;          // 0C  // src: FO4_PDB (confidence: high) CombatBehaviorFallbackToRanged::CheckPathTimer.fTargetTime (set to 0.1 after each path check)
+    clib::AITimer checkPathTimer;             // 08  AITimer  // src: FO4_PDB (confidence: high) CombatBehaviorFallbackToRanged::CheckPathTimer (throttle timer of the path check in Update)
 };
-static_assert(offsetof(CombatBehaviorFallbackToRanged, checkPathTimerTargetTime) == 0xC, "CombatBehaviorFallbackToRanged layout");
+static_assert(offsetof(CombatBehaviorFallbackToRanged, checkPathTimer) == 0x08, "CombatBehaviorFallbackToRanged layout");

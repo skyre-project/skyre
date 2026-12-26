@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct CombatBehaviorMaintainOptimalRange {
@@ -14,7 +15,6 @@ struct CombatBehaviorMaintainOptimalRange {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* path;                              // 00  // src: FO4_PDB (confidence: high) CombatBehaviorMaintainOptimalRange::spPath (path loaded after the timer and updated in Update)
-    float checkPathTimerStartTime;           // 08  // src: FO4_PDB (confidence: high) CombatBehaviorMaintainOptimalRange::CheckPathTimer.fStartTime (the timer loaded first; restarted in Update)
-    float checkPathTimerTargetTime;          // 0C  // src: FO4_PDB (confidence: high) CombatBehaviorMaintainOptimalRange::CheckPathTimer.fTargetTime (set to 0.1 when the path check timer restarts)
+    clib::AITimer checkPathTimer;             // 08  AITimer  // src: FO4_PDB (confidence: high) CombatBehaviorMaintainOptimalRange::CheckPathTimer (the timer loaded first; restarted in Update)
 };
-static_assert(offsetof(CombatBehaviorMaintainOptimalRange, checkPathTimerTargetTime) == 0xC, "CombatBehaviorMaintainOptimalRange layout");
+static_assert(offsetof(CombatBehaviorMaintainOptimalRange, checkPathTimer) == 0x08, "CombatBehaviorMaintainOptimalRange layout");

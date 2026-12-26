@@ -115,7 +115,7 @@ CombatTargetSelectorStandard* CombatTargetSelectorStandard::Construct(void* apCo
     this->flags = 1;
     CombatController_AddTargetSelector(this->combatController, this);  // register with owner
     *((void**)this) = vtbl_141955950;
-    *(void**)&this->updateTimerStartTime = 0;
+    *(void**)&this->updateTimer.startTime = 0;
     return this;
 }
 
@@ -127,7 +127,7 @@ unsigned* CombatTargetSelectorStandard::GetTarget(uint32_t* out /* src: GUESS (m
     TESObjectREFR* refObj = nullptr;  // src: GUESS (medium)
     sub_14018ff80(&this->target, (char**)&refObj);
     refHold.refObj = (char*)refObj;
-    if (!CombatGroup_CheckTargetValid(*(void**)this->combatController, refObj) || (AITimer_fTimer - this->updateTimerStartTime) > this->updateTimerTargetTime) {
+    if (!CombatGroup_CheckTargetValid(*(void**)this->combatController, refObj) || (AITimer_fTimer - this->updateTimer.startTime) > this->updateTimer.targetTime) {
         uint32_t newValue;  // src: GUESS (medium)
         CombatTargetSelectorStandard_FindBestTarget((char*)this, &newValue);
         float interval;  // src: GUESS (low)
@@ -138,8 +138,8 @@ unsigned* CombatTargetSelectorStandard::GetTarget(uint32_t* out /* src: GUESS (m
             interval = fCombatSelectTargetSwitchUpdateTime;
         }
         float now = AITimer_fTimer;  // src: GUESS (medium)
-        this->updateTimerTargetTime = interval;
-        this->updateTimerStartTime = now;
+        this->updateTimer.targetTime = interval;
+        this->updateTimer.startTime = now;
     }
     *out = this->target;
     return out;
@@ -162,7 +162,7 @@ void CombatTargetSelectorStandard::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer 
     }
     apSaveGameBuffer->SaveDataEndian(&this->priority, 4);
     apSaveGameBuffer->SaveDataEndian(&this->flags, 4);
-    return AITimer_SaveGame(&this->updateTimerStartTime, apSaveGameBuffer);
+    return AITimer_SaveGame(&this->updateTimer.startTime, apSaveGameBuffer);
 }
 
 // sub_140862200  name: CombatTargetSelectorStandard::LoadGame  // src: LE_MAP (?LoadGame@CombatTargetSelectorStandard@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of CombatTargetSelectorStandard)
@@ -187,7 +187,7 @@ void CombatTargetSelectorStandard::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer 
     this->target = value;
     apLoadGameBuffer->LoadDataEndian(&this->priority, 4);
     apLoadGameBuffer->LoadDataEndian(&this->flags, 4);
-    AITimer_LoadGame(&this->updateTimerStartTime, apLoadGameBuffer);
+    AITimer_LoadGame(&this->updateTimer.startTime, apLoadGameBuffer);
 }
 
 // sub_140862bd0  name: CombatTargetSelectorStandard::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)

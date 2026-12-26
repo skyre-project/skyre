@@ -4099,7 +4099,7 @@ Struct_14081f450* CombatGroup::UnreserveSearchDoor(TESObjectREFR* ref /* src: GU
 void CombatGroup::UpdateCombatStrength() {
     SKD_FN(14081f4d0);
     // early out unless the cached timestamp has aged past the stored interval
-    if (AITimer_fTimer - this->combatStrengthTimerStartTime <= this->combatStrengthTimerTargetTime)
+    if (AITimer_fTimer - this->combatStrengthTimer.startTime <= this->combatStrengthTimer.targetTime)
         return;
 
     *(uint64_t*)&this->memberCombatStrength = 0;
@@ -4200,8 +4200,8 @@ void CombatGroup::UpdateCombatStrength() {
     }
 
     float nextInterval = fCombatGroupCombatStrengthUpdateTime;
-    this->combatStrengthTimerStartTime = AITimer_fTimer;
-    this->combatStrengthTimerTargetTime = nextInterval;
+    this->combatStrengthTimer.startTime = AITimer_fTimer;
+    this->combatStrengthTimer.targetTime = nextInterval;
 }
 
 // sub_14081f790  name: CombatGroup::GetCombatGroupIsAggressor  // src: FO4_PDB (?GetCombatGroupIsAggressor@CombatGroup@@QEBA_NXZ, matched within its source file (tools: small pool), confidence: medium: score 16.1, gap 10.8)

@@ -213,7 +213,7 @@ struct Obj {
         d->priority = s->priority;
         d->currentPriority = s->currentPriority;
         d->ownerID = s->ownerID;
-        *(F2*)&((CombatProjectileAimController*)d)->updateTimerStartTime = *(const F2*)&((CombatProjectileAimController*)s)->updateTimerStartTime;
+        *(F2*)&((CombatProjectileAimController*)d)->updateTimer.startTime = *(const F2*)&((CombatProjectileAimController*)s)->updateTimer.startTime;
         *(void**)d = CombatProjectileAimController_vftable;
         *(void**)&d->projectile = *(void* const*)&s->projectile;
         *(int*)&d->projectileSpeed = *(const int*)&s->projectileSpeed;
@@ -541,8 +541,8 @@ int CombatProjectileAimController::UpdateAimTarget() {
         flags = this->ownerID;
     }
     float value44 = ((flags & 0x40) != 0) ? 0.0f : fCombatAimProjectileUpdateTime;  // src: GUESS (low) float stored at +0x44
-    this->updateTimerStartTime = AITimer_fTimer;
-    this->combatAimTrackTargetUpdateTime = value44;
+    this->updateTimer.startTime = AITimer_fTimer;
+    this->updateTimer.targetTime = value44;
     return result;
 }
 
@@ -583,7 +583,7 @@ resolve_first:
     }
 
     if (targetRef && ((unsigned)this->ownerID & 0x200) == 0) {
-        if (this->updateTimerStartTime < AITimer_fTimer) {
+        if (this->updateTimer.startTime < AITimer_fTimer) {
             this->Update();
         }
 
@@ -953,8 +953,8 @@ void CombatProjectileAimController::CalculateAimLocation(TESObjectREFR* target) 
     this->targetLocation.x = at.x;
     this->targetLocation.y = at.y;
     this->targetLocation.z = height;
-    this->updateTimerStartTime = AITimer_fTimer;  // now
-    this->combatAimTrackTargetUpdateTime = 0.0f;
+    this->updateTimer.startTime = AITimer_fTimer;  // now
+    this->updateTimer.targetTime = 0.0f;
     this->ownerID |= kHasAimLocation;
     aim.targetLocation = at;
     aim.aimOffset = {NiPoint3_ZERO, g_HighProcessData_ctor_float, g_HighProcessData_ctor_float_2};  // NiPoint3::ZERO
@@ -1139,7 +1139,7 @@ have_p2:
     }
 
     if (p1 && p2) {
-        if (this->updateTimerStartTime < AITimer_fTimer) {
+        if (this->updateTimer.startTime < AITimer_fTimer) {
             this->Update();
         }
 
@@ -1267,7 +1267,7 @@ void CombatProjectileAimController::UpdateAimPoint() {
     this->targetLocation.y = y;
     this->targetLocation.z = z;
 
-    this->updateTimerStartTime = AITimer_fTimer;
-    *(uint32_t*)&this->combatAimTrackTargetUpdateTime = 0;
+    this->updateTimer.startTime = AITimer_fTimer;
+    *(uint32_t*)&this->updateTimer.targetTime = 0;
     *(uint32_t*)&this->ownerID |= 1u;
 }

@@ -8150,7 +8150,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatAimController() {
     *(unsigned long long*)&controller->targetLocation.x = 0;
     *(int*)&controller->targetLocation.z = 0;
     controller->targetHandle = 0;
-    *(unsigned long long*)&controller->updateTimerStartTime = 0;
+    *(unsigned long long*)&controller->updateTimer.startTime = 0;
     return controller;  // src: GUESS (low)
 }
 
@@ -8213,7 +8213,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMeleeAimController() {
     *(void**)&controller->targetLocation.x = 0;
     *(int*)&controller->targetLocation.z = 0;
     controller->targetHandle = 0;
-    *(void**)&controller->updateTimerStartTime = 0;
+    *(void**)&controller->updateTimer.startTime = 0;
     // final vtable (overrides the first write)
     *(void**)controller = CombatMeleeAimController_vftable;
     return controller;  // src: GUESS (low)
@@ -8255,7 +8255,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatDisableAimController() {
     *(u64*)&controller->targetLocation.x = 0;  // src: GUESS (confidence: medium) (read off the code: member u64)
     *(int*)&controller->targetLocation.z = 0;
     controller->targetHandle = 0;
-    *(u64*)&controller->updateTimerStartTime = 0;
+    *(u64*)&controller->updateTimer.startTime = 0;
     *(void**)controller = CombatDisableAimController_vftable;
     return controller;  // src: GUESS (low)
 }
@@ -8325,7 +8325,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatAreaReference() {
     *(void**)&combatArea->locationSpace = 0;
     *(void**)combatArea = CombatAreaReference_vftable;
     *(void**)&combatArea->refHandle = 0;
-    *(int*)&combatArea->updateRefTimerTargetTime = 0;
+    *(int*)&combatArea->updateRefTimer.targetTime = 0;
     return combatArea;  // src: GUESS (low)
 }
 
@@ -8395,7 +8395,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatAreaHoldPosition() {
     holdPos->location.z = g_HighProcessData_ctor_float_2;
     *(void**)&holdPos->locationSpace = 0;
     *(void**)&holdPos->refHandle = 0;
-    *(unsigned int*)&holdPos->updateRefTimerTargetTime = 0;
+    *(unsigned int*)&holdPos->updateRefTimer.targetTime = 0;
     *(void**)holdPos = CombatAreaHoldPosition_vftable;
     return holdPos;  // src: GUESS (low)
 }
@@ -9140,7 +9140,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatTargetSelectorStandard() {
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     selector->target = 0;
     *(void**)selector = CombatTargetSelectorStandard_vftable;
-    *(void**)&selector->updateTimerStartTime = 0;
+    *(void**)&selector->updateTimer.startTime = 0;
     return selector;  // src: GUESS (low)
 }
 

@@ -56,8 +56,7 @@ struct CombatState {
     float combatStrengthUpdateTime;           // A8  src: EXE (the setting it is loaded from)
     float unkAC;                              // AC  src: SHAPE (gap member)
     float combatThreatRatioUpdateTime;        // B0  src: EXE (the setting it is loaded from)
-    float threatUpdateTimerStartTime;         // B4  src: SHAPE (gap member)  // src: FO4_PDB (confidence: high) CombatState::ThreatUpdateTimer.fStartTime (start time of the timer that uses the threat update interval in Update)
-    float combatThreatUpdateTimeMax;          // B8  src: EXE (the setting it is loaded from)
+    clib::AITimer threatUpdateTimer;          // B4  AITimer  // src: FO4_PDB (confidence: high) CombatState::ThreatUpdateTimer (start time of the timer that uses the threat update interval in Update)
     unsigned char _pad_BC[0x4];
 
     SKD_METHOD char BoostConfidence();                  // sub_140856a80
@@ -118,5 +117,4 @@ static_assert(offsetof(CombatState, unkA4) == 0xA4, "CombatState layout");
 static_assert(offsetof(CombatState, combatStrengthUpdateTime) == 0xA8, "CombatState layout");
 static_assert(offsetof(CombatState, unkAC) == 0xAC, "CombatState layout");
 static_assert(offsetof(CombatState, combatThreatRatioUpdateTime) == 0xB0, "CombatState layout");
-static_assert(offsetof(CombatState, threatUpdateTimerStartTime) == 0xB4, "CombatState layout");
-static_assert(offsetof(CombatState, combatThreatUpdateTimeMax) == 0xB8, "CombatState layout");
+static_assert(offsetof(CombatState, threatUpdateTimer) == 0xB4, "CombatState layout");

@@ -2193,8 +2193,8 @@ struct INTERIOR_DATA {
 static_assert(sizeof(INTERIOR_DATA) == 0x60, "INTERIOR_DATA layout");
 
 struct AITimer {
-    float aiTimer;  // 00
-    float timer;  // 04
+    float startTime;  // 00  // src: FO4_PDB (confidence: high) AITimer::fStartTime
+    float targetTime;  // 04  // src: FO4_PDB (confidence: high) AITimer::fTargetTime
 };
 static_assert(sizeof(AITimer) == 0x8, "AITimer layout");
 

@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
@@ -17,7 +18,6 @@ struct CombatBehaviorGroundAttack {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* path;                              // 00  // src: FO4_PDB (confidence: medium) (CombatBehaviorGroundAttack::spPath)
     void* disableActionController;           // 08  // src: FO4_PDB (confidence: high) CombatBehaviorGroundAttack::spDisableActionController (controller created on Enter and released in Update)
-    float waitTimerStartTime;                // 10  // src: FO4_PDB (confidence: high) CombatBehaviorGroundAttack::WaitTimer.fStartTime (set with the result of CalcGroundAttackTime as in FO4)
-    float waitTimerTargetTime;               // 14  // src: FO4_PDB (confidence: high) CombatBehaviorGroundAttack::WaitTimer.fTargetTime (holds the CalcGroundAttackTime result and is tested for expiry)
+    clib::AITimer waitTimer;                  // 10  AITimer  // src: FO4_PDB (confidence: high) CombatBehaviorGroundAttack::WaitTimer (set with the result of CalcGroundAttackTime as in FO4)
 };
-static_assert(offsetof(CombatBehaviorGroundAttack, waitTimerTargetTime) == 0x14, "CombatBehaviorGroundAttack layout");
+static_assert(offsetof(CombatBehaviorGroundAttack, waitTimer) == 0x10, "CombatBehaviorGroundAttack layout");

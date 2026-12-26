@@ -107,8 +107,8 @@ static_assert(offsetof(CombatProjectileAimController, targetHandle) == 0x30, "Co
 static_assert(offsetof(CombatProjectileAimController, priority) == 0x34, "CombatProjectileAimController layout");
 static_assert(offsetof(CombatProjectileAimController, currentPriority) == 0x38, "CombatProjectileAimController layout");
 static_assert(offsetof(CombatProjectileAimController, ownerID) == 0x3C, "CombatProjectileAimController layout");
-static_assert(offsetof(CombatProjectileAimController, updateTimerStartTime) == 0x40, "CombatProjectileAimController layout");
-static_assert(offsetof(CombatProjectileAimController, combatAimTrackTargetUpdateTime) == 0x44, "CombatProjectileAimController layout");
+static_assert(offsetof(CombatProjectileAimController, updateTimer.startTime) == 0x40, "CombatProjectileAimController layout");
+static_assert(offsetof(CombatProjectileAimController, updateTimer.targetTime) == 0x44, "CombatProjectileAimController layout");
 static_assert(offsetof(CombatProjectileAimController, projectile) == 0x48, "CombatProjectileAimController layout");
 static_assert(offsetof(CombatProjectileAimController, projectileSpeed) == 0x50, "CombatProjectileAimController layout");
 static_assert(offsetof(CombatProjectileAimController, projectileRadius) == 0x54, "CombatProjectileAimController layout");

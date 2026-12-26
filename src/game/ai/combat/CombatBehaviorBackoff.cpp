@@ -415,7 +415,7 @@ void CombatBehaviorBackoff::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (me
     SKD_FN(140885a50);
     CombatBehaviorBackoff* self /* src: GUESS (medium) */ = this;
     // Save the vector at offset 8 first, then the object pointer in the first field.
-    AITimer_SaveGame(&self->checkPathTimerStartTime, stream);
+    AITimer_SaveGame(&self->checkPathTimer.startTime, stream);
     CombatObject_Save(stream, self->path);
 }
 
@@ -424,7 +424,7 @@ void CombatBehaviorBackoff::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (me
 void CombatBehaviorBackoff::LoadGame(BGSLoadGameBuffer* stream) {
     SKD_FN(140885a90);
     CombatBehaviorBackoff* self = this;
-    AITimer_LoadGame(&self->checkPathTimerStartTime, stream);
+    AITimer_LoadGame(&self->checkPathTimer.startTime, stream);
     CombatProjectileAimController* newPtr = sub_140855090(stream);  // src: GUESS (medium) (value returned by sub_140855090)
     NiRefObject* oldPtr = (NiRefObject*)self->path;  // src: GUESS (medium) (previous pointer held at [self])
     if (((char*)oldPtr) != (char*)newPtr) {

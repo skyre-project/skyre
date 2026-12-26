@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct CombatPath;  // classhdr: method type
 struct Actor;  // classhdr: method type
@@ -26,7 +27,6 @@ struct CombatPathDestinationRef {
     unsigned char _pad_14[0x4];
     void* locationSpace;                     // 18  // src: GUESS (confidence: high) (cell or worldspace pointer of the stored world location)
     float destinationRadius;                 // 20  // src: GUESS (confidence: high) (set from the constructor's radius argument)
-    float updateRefTimerStartTime;           // 24  // src: FO4_PDB (confidence: high) CombatPathDestinationRef::UpdateRefTimer.fStartTime (set to the current timer value in UpdateRef)
-    float updateRefTimerTargetTime;          // 28  // src: FO4_PDB (confidence: high) CombatPathDestinationRef::UpdateRefTimer.fTargetTime (set from CalcPathRefLocationUpdateTime in UpdateRef)
+    clib::AITimer updateRefTimer;             // 24  AITimer  // src: FO4_PDB (confidence: high) CombatPathDestinationRef::UpdateRefTimer (set to the current timer value in UpdateRef)
 };
-static_assert(offsetof(CombatPathDestinationRef, updateRefTimerTargetTime) == 0x28, "CombatPathDestinationRef layout");
+static_assert(offsetof(CombatPathDestinationRef, updateRefTimer) == 0x24, "CombatPathDestinationRef layout");
