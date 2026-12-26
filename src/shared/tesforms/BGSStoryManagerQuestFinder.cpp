@@ -192,19 +192,19 @@ __forceinline Entry* FindEntry(const clib::BSTScatterTable& table, const void* k
 }
 
 __forceinline unsigned int QuestsStarted(const BGSStoryManagerQuestFinder* finder, const BGSStoryManagerQuestNode* node) {
-    const clib::BSTScatterTable& table = *(const clib::BSTScatterTable*)&finder->numQuestsStarted[-8];
+    const clib::BSTScatterTable& table = finder->numQuestsStarted;
     const StartedEntry* entry = FindEntry<StartedEntry>(table, node);
     return entry ? entry->started : 0;
 }
 
 __forceinline bool IsRejected(const BGSStoryManagerQuestFinder* finder, const void* child) {
-    const clib::BSTScatterTable& table = *(const clib::BSTScatterTable*)&finder->knownFailures[-8];
+    const clib::BSTScatterTable& table = finder->knownFailures;
     return FindEntry<FormEntry>(table, child) != nullptr;
 }
 
 __forceinline void Reject(BGSStoryManagerQuestFinder* finder, const void* child) {
     char inserted[0x10];
-    BGSStoryManagerQuestNode_GetQuestHoursUntilReset((char*)finder->knownFailures, &child, &child, inserted);
+    BGSStoryManagerQuestNode_GetQuestHoursUntilReset((char*)&finder->knownFailures.pad08, &child, &child, inserted);
 }
 
 __forceinline bool Contains(const clib::BSTArray<TESQuest*>& quests, const TESQuest* quest) {
@@ -242,7 +242,7 @@ __forceinline VisitControl OnStarted(BGSStoryManagerQuestFinder* finder, BGSStor
     const BGSStoryManagerQuestNode* key = node;
     unsigned int value = started;
     char inserted[0x10];
-    BSTHashMap_Insert_37540(finder->numQuestsStarted, &key, &value, inserted);
+    BSTHashMap_Insert_37540(&finder->numQuestsStarted.pad08, &key, &value, inserted);
     return started < node->numQuestsToStart ? kContinue : kStarted;
 }
 
@@ -415,8 +415,8 @@ extern "C" void EmptyFunction_353c0();  // 1405353c0
 void* BGSStoryManagerQuestFinder::DeletingDtor(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140535290);
     BGSStoryManagerQuestFinder* self = this;  // src: GUESS (high) raw byte view of this, offsets used directly
-    sub_140535020(self->knownFailures);  // ElementArray::Clear on member at 0x98 (not in header)
-    sub_140534f60(self->numQuestsStarted);  // ElementArray::Clear on member at 0x68 (not in header)
+    sub_140535020(&self->knownFailures.pad08);  // ElementArray::Clear on member at 0x98 (not in header)
+    sub_140534f60(&self->numQuestsStarted.pad08);  // ElementArray::Clear on member at 0x68 (not in header)
     *(void**)self = BGSStoryManagerTreeVisitor_vftable;  // reset vtable to base class
     if (this->cursorAncestry.data) {  // cursorAncestry buffer pointer in use
         BSTArrayHeapAllocator_Deallocate((void**)&(*(clib::BSTArray<BGSStoryManagerTreeForm*>*)(&self->cursorAncestry.data)));  // BSTArrayBase::FreeBuffer
@@ -640,10 +640,10 @@ void BGSStoryManagerQuestFinder::Reset() {
         BSTArrayHeapAllocator_Deallocate((void**)&this->cursorAncestry);
         this->cursorAncestry.size = 0;
     }
-    Struct_140537440_entry* entry = (Struct_140537440_entry*)this->numQuestsStartedTable;  // src: GUESS (medium)
+    Struct_140537440_entry* entry = (Struct_140537440_entry*)this->numQuestsStarted.entries;  // src: GUESS (medium)
     int remaining;  // src: GUESS (medium)
     if (entry) {
-        remaining = this->numQuestsStartedSize;
+        remaining = this->numQuestsStarted.capacity;
         if (remaining) {
             do {
                 --remaining;
@@ -653,18 +653,18 @@ void BGSStoryManagerQuestFinder::Reset() {
                 }
                 ++entry;
             } while (remaining);
-            remaining = this->numQuestsStartedSize;
+            remaining = this->numQuestsStarted.capacity;
         }
     } else {
-        this->numQuestsStartedSize = 0;
+        this->numQuestsStarted.capacity = 0;
         remaining = 0;
     }
-    this->numQuestsStartedFree = remaining;
-    this->numQuestsStartedLastFree = remaining;
-    Struct_140537440_entry2* entry2 = (Struct_140537440_entry2*)this->knownFailuresTable;  // src: GUESS (medium)
+    this->numQuestsStarted.free = remaining;
+    this->numQuestsStarted.good = remaining;
+    Struct_140537440_entry2* entry2 = (Struct_140537440_entry2*)this->knownFailures.entries;  // src: GUESS (medium)
     int remaining2;  // src: GUESS (medium)
     if (entry2) {
-        remaining2 = this->knownFailuresSize;
+        remaining2 = this->knownFailures.capacity;
         if (remaining2) {
             do {
                 --remaining2;
@@ -674,13 +674,13 @@ void BGSStoryManagerQuestFinder::Reset() {
                 }
                 ++entry2;
             } while (remaining2);
-            remaining2 = this->knownFailuresSize;
+            remaining2 = this->knownFailures.capacity;
         }
     } else {
-        this->knownFailuresSize = 0;
+        this->knownFailures.capacity = 0;
         remaining2 = 0;
     }
-    this->knownFailuresFree = remaining2;
-    this->knownFailuresLastFree = remaining2;
+    this->knownFailures.free = remaining2;
+    this->knownFailures.good = remaining2;
     this->queryID = 0;
 }

@@ -381,15 +381,15 @@ char BSPathingLOSMap::GetUnseenNavMeshAndTriangle(void* outRef__p, unsigned shor
           unsigned key = (*(unsigned (**)(void*))(*(char**)obj + 8))(obj);  // src: GUESS (medium)
           unsigned hash;  // src: GUESS (medium)
           BSCRC32_CRC_4Bytes(&hash, key);
-          char* tbl = (char*)self->navMeshToOffsetMapTable;  // src: GUESS (medium)
+          char* tbl = (char*)self->navMeshToOffsetMap.entries;  // src: GUESS (medium)
           if (!tbl) break;
-          unsigned long long bucket = (unsigned long long)hash & (unsigned)(self->navMeshToOffsetMapSize - 1);  // src: GUESS (medium)
+          unsigned long long bucket = (unsigned long long)hash & (unsigned)(self->navMeshToOffsetMap.capacity - 1);  // src: GUESS (medium)
           Struct_141202f50_e* e = (Struct_141202f50_e*)(tbl + bucket * 0x10);  // src: GUESS (medium)
           if (!e->unk08) break;
           // Walk the collision chain (next pointer at +8) until the key matches or the chain ends.
           while (e->unk00 != key) {
             e = (Struct_141202f50_e*)e->unk08;
-            if ((char*)e == (char*)self->navMeshToOffsetMapTerminator) goto next;
+            if ((char*)e == (char*)self->navMeshToOffsetMap.sentinel) goto next;
           }
           if (e->unk04 <= i) {
             k++;

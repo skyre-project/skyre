@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct BSPathingLOSMap {
     SKD_METHOD char* Construct_141202bd0(unsigned int* src /* src: GUESS (low) */, float value /* src: GUESS (medium) */); // sub_141202bd0
@@ -16,12 +17,7 @@ struct BSPathingLOSMap {
     SKD_METHOD void ClearUnseenTriangles();             // sub_141203110
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0xC];
-    int32_t navMeshToOffsetMapSize;          // 0C  // src: FO4_PDB (confidence: high) BSPathingLOSMap::NavMeshToOffsetMap.uiSize (navmesh hash is masked with this minus one in both games)
-    unsigned char _pad_10[0x8];
-    void* navMeshToOffsetMapTerminator;      // 18  // src: FO4_PDB (confidence: high) BSPathingLOSMap::NavMeshToOffsetMap.pTerminator (ends the collision chain walk in GetUnseenNavMeshAndTriangle)
-    unsigned char _pad_20[0x8];
-    void* navMeshToOffsetMapTable;           // 28  // src: FO4_PDB (confidence: high) BSPathingLOSMap::NavMeshToOffsetMap.pTable (bucket array tested before the lookup in both games)
+    clib::BSTScatterTable navMeshToOffsetMap;    // 00  BSTScatterTable  // src: FO4_PDB (confidence: high) BSPathingLOSMap::NavMeshToOffsetMap (navmesh hash is masked with this minus one in both games)
     char* triangleScores;                    // 30  // src: FO4_PDB (confidence: high) BSPathingLOSMap::pTriangleScores (byte per triangle, zero or less is unseen, in both games)
     void* navMeshesBuffer;                   // 38  // src: FO4_PDB (confidence: high) BSPathingLOSMap::NavMeshes.pBuffer (array of navmeshes filled in Setup and indexed in the lookups)
     unsigned char _pad_40[0x8];

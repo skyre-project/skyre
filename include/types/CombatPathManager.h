@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 #include "skd_ints.h"
 
 struct CombatPathT;  // classhdr: method type
@@ -24,11 +25,7 @@ struct CombatPathManager {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x4];
     uint32_t lock;                           // 04  // src: FO4_PDB (confidence: high) CombatPathManager::Lock (read write lock taken around the lookup in GetPathData and UpdatePath)
-    unsigned char _pad_8[0x10];
-    unsigned char pathMap[0xC];              // 18  // src: FO4_PDB (confidence: high) CombatPathManager::PathMap (map searched by path in GetPathData in both games)
-    uint32_t pathMapLastFree;                // 24  // src: FO4_PDB (confidence: high) CombatPathManager::PathMap.uiLastFree (cleared after the map size in the constructor)
-    void* pathMapTerminator;                 // 28  // src: FO4_PDB (confidence: high) CombatPathManager::PathMap.pTerminator (set to the fixed end marker of the map in the constructor)
-    unsigned char _pad_30[0x8];
-    int64_t pathMapTable;                    // 38  // src: FO4_PDB (confidence: high) CombatPathManager::PathMap.pTable (cleared entry table pointer of the map in the constructor)
+    unsigned char _pad_8[0x8];
+    clib::BSTScatterTable pathMap;            // 10  BSTScatterTable  // src: FO4_PDB (confidence: high) CombatPathManager::PathMap (map searched by path in GetPathData in both games)
 };
-static_assert(offsetof(CombatPathManager, pathMapTable) == 0x38, "CombatPathManager layout");
+static_assert(offsetof(CombatPathManager, pathMap) == 0x10, "CombatPathManager layout");

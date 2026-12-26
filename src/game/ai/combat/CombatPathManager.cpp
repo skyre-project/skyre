@@ -280,9 +280,9 @@ char* CombatPathManager::Construct_1408dc950() {
         CombatPathManager_pInstance = self;
         BSReadWriteLock_ctor(&self->lock);  // src: GUESS (low)
         *(long long*)((Struct_1408dc950_self_2*)self)->unk1C = 0;
-        self->pathMapLastFree = 0;
-        self->pathMapTerminator = BSTScatterTableKernel_QTerminatorAddr_deadbeef_15;
-        self->pathMapTable = 0;
+        self->pathMap.good = 0;
+        self->pathMap.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_15;
+        self->pathMap.entries = 0;
     } catch (...) {
         throw;
     }
@@ -294,7 +294,7 @@ char* CombatPathManager::Construct_1408dc950() {
 long long CombatPathManager::Destruct_1408dc9a0() {
     SKD_FN(1408dc9a0);
     CombatPathManager* self /* src: GUESS (low) */ = this;
-    long long calleeResult = CombatPathManager_QueuedPathData_dtor(&self->pathMap);  // src: GUESS (medium)
+    long long calleeResult = CombatPathManager_QueuedPathData_dtor(&self->pathMap.pad08);  // src: GUESS (medium)
     (*(long long*)&CombatPathManager_pInstance) = 0;
     return calleeResult;  // src: GUESS (low)
 }
@@ -396,7 +396,7 @@ bool CombatPathManager::GetPath_1408dcdd0(CombatPath* key /* src: GUESS (low) */
     SmartTuple tup;  // src: GUESS (medium)
     {
         LockGuard lg((unsigned*)&self->lock);  // src: GUESS (medium)
-        unsigned char ok = sub_1408dda00(&self->pathMap, &key, &tup);  // src: GUESS (medium)
+        unsigned char ok = sub_1408dda00(&self->pathMap.pad08, &key, &tup);  // src: GUESS (medium)
         lg.~LockGuard();  // early unlock; the guard must not unlock again at scope end
         lg.lock = nullptr;
         if (ok) {
@@ -450,7 +450,7 @@ __int64 CombatPathManager::UpdatePath(CombatPath* key /* src: GUESS (low) */) {
     int& popStatus = popped.v;  // src: GUESS (medium) nonzero means no element
     // The popped element pointer is read directly at popped.q ([rbp-0x28]) in retail.
     char* lockA = (char*)&self->lock;  // src: GUESS (medium) lock at +4
-    clib::BSTScatterTableBody* pairObj = (clib::BSTScatterTableBody*)&self->pathMap;  // src: GUESS (medium) pair object at +0x18 [retyped pairObj -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]
+    clib::BSTScatterTableBody* pairObj = (clib::BSTScatterTableBody*)&self->pathMap.pad08;  // src: GUESS (medium) pair object at +0x18 [retyped pairObj -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]
     char ok;  // src: GUESS (medium) acquire result
     PairGuard guard = {0, 0, 0};  // src: GUESS (low)
 
@@ -509,7 +509,7 @@ unsigned char CombatPathManager::GetPathData(s64 inValue /* src: GUESS (low) */,
     try {
         s64 argCopy = inValue;  // src: GUESS (low) passed by address to callee
         BSReadWriteLock_LockForRead(rwLock);  // BSReadWriteLock::LockForRead
-        result = sub_1408dda00(&self->pathMap, &argCopy, ctx);
+        result = sub_1408dda00(&self->pathMap.pad08, &argCopy, ctx);
     } catch (...) {
         throw;
     }

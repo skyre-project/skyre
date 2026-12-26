@@ -93,13 +93,7 @@ struct BSBoneMap : public NiExtraData {
 
     // flat union member was: const BSBoneMap_vtbl* vtbl;                   // classhdr: vtable access
 
-    unsigned char _pad_18[0xC];
-    uint32_t boneNamesSize;                   // 24  std::uint32_t  // src: FO4_PDB (confidence: high) BSBoneMap::mBoneNames.uiSize (bone table size bounding the walk in IsEqual in both games)
-    uint32_t freeCount;                       // 28  std::uint32_t  // src: GUESS (confidence: high) (incremented when a key is removed, set to capacity on clear)
-    uint32_t lastFreeIndex;                   // 2C  std::uint32_t  // src: GUESS (confidence: medium) (scatter table free search cursor, reset to the capacity on clear)
-    void* boneNamesTerminator;                // 30  // src: FO4_PDB (confidence: high) BSBoneMap::mBoneNames.pTerminator (set to the scatter table terminator when the map is made)
-    unsigned char _pad_38[0x8];
-    Struct_140ff3a80* boneNamesTable;         // 40  (retail code: Struct_140ff3a80)  // src: FO4_PDB (confidence: high) BSBoneMap::mBoneNames.pTable (bone table entry array walked in IsEqual in both games)
+    clib::BSTScatterTable boneNames;          // 18  BSTScatterTable  // src: FO4_PDB (confidence: high) BSBoneMap::mBoneNames (bone table size bounding the walk in IsEqual in both games); free: src: GUESS (confidence: high) (incremented when a key is removed, set to capacity on clear); good: src: GUESS (confidence: medium) (scatter table free search cursor, reset to the capacity on clear)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSBoneMap* Create(void* arg /* src: GUESS (low) */); // sub_140ff36e0
@@ -120,8 +114,4 @@ static_assert(sizeof(BSBoneMap) == 0x48, "BSBoneMap layout");
 static_assert(offsetof(BSBoneMap, _refCount) == 0x08, "BSBoneMap layout");
 static_assert(offsetof(BSBoneMap, unk0C) == 0x0C, "BSBoneMap layout");
 static_assert(offsetof(BSBoneMap, name) == 0x10, "BSBoneMap layout");
-static_assert(offsetof(BSBoneMap, boneNamesSize) == 0x24, "BSBoneMap layout");
-static_assert(offsetof(BSBoneMap, freeCount) == 0x28, "BSBoneMap layout");
-static_assert(offsetof(BSBoneMap, lastFreeIndex) == 0x2C, "BSBoneMap layout");
-static_assert(offsetof(BSBoneMap, boneNamesTerminator) == 0x30, "BSBoneMap layout");
-static_assert(offsetof(BSBoneMap, boneNamesTable) == 0x40, "BSBoneMap layout");
+static_assert(offsetof(BSBoneMap, boneNames) == 0x18, "BSBoneMap layout");

@@ -31,12 +31,7 @@ struct CombatInventory {
     uint32_t secondaryItemArraySize;          // D8  // src: FO4_PDB (confidence: high) CombatInventory::SecondaryItemArray.iSize (saved as the second count after the seven category arrays)
     unsigned char _pad_DC[0x4];
     char* unkE0;                              // E0
-    unsigned char _pad_E8[0x8];
-    unsigned char itemDataMap[0x4];           // F0  // src: FO4_PDB (confidence: medium) CombatInventory::ItemDataMap (StoreItemData puts the item and its count into this map)
-    uint32_t itemDataMapSize;                 // F4  // src: FO4_PDB (confidence: high) CombatInventory::ItemDataMap.Map.uiSize (bounds the walk over the form to count table in SaveGame)
-    uint32_t unkF8;                           // F8
-    unsigned char _pad_FC[0x14];
-    void* itemDataMapTable;                   // 110  // src: FO4_PDB (confidence: high) CombatInventory::ItemDataMap.Map.pTable (entry array of the form to count table saved in SaveGame)
+    clib::BSTScatterTable itemDataMap;        // E8  BSTScatterTable  // src: FO4_PDB (confidence: medium) CombatInventory::ItemDataMap (StoreItemData puts the item and its count into this map)
     unsigned char desiredEquipment[0x30];     // 118  // src: FO4_PDB (confidence: medium) (CombatInventory::DesiredEquipment)
     unsigned char currentEquipment[0x30];     // 148  // src: FO4_PDB (confidence: medium) (CombatInventory::CurrentEquipment)
     clib::BSTArray<void> equippedItemArray;    // 178  BSTArray  // src: FO4_PDB (confidence: high) CombatInventory::EquippedItemArray (cleared by Clear and ForceEquipmentUpdate right after the current equipment) // size: src: FO4_PDB (confidence: high) CombatInventory::EquippedItemArray.iSize (empty test before the item equipped check, as in Fallout 4)

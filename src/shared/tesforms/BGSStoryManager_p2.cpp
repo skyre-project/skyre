@@ -273,7 +273,7 @@ long long BGSStoryManager::AddEventNode(long long registeredEvent /* src: GUESS 
     BGSStoryManagerEventNode* nodeHandle = eventNode;  // src: GUESS (medium)
     char flag;  // src: GUESS (low)
     eventNode->event = (BGSRegisteredStoryEvent*)registeredEvent;  // store event at node+0x60
-    BSTScatterTable_Insert_34db0((char*)&this->eventBranchMap[0], &eventArg, (long long*)&nodeHandle, &flag);  // src: GUESS (low)
+    BSTScatterTable_Insert_34db0((char*)&this->eventBranchMap.pad08, &eventArg, (long long*)&nodeHandle, &flag);  // src: GUESS (low)
     unsigned int formFlags = eventNode->formFlags;
     return BGSStoryManagerBranchNode_AddChild((void*)this->root, eventNode, -1, (formFlags >> 3) & 1);
 }
@@ -332,7 +332,7 @@ __forceinline void* NodeForEvent(BGSStoryManager* manager, const unsigned int* e
     char* const data = EventData(event);
     unsigned int hash = 0;
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)data);
-    const auto place = scatter::Find<Entry>((const clib::BSTScatterTableBody*)manager->eventBranchMap, hash,
+    const auto place = scatter::Find<Entry>((const clib::BSTScatterTableBody*)&manager->eventBranchMap.pad08, hash,
                                             [data](const Entry& entry) { return entry.key == data; });
     return place.entry ? place.entry->value : nullptr;
 }
@@ -490,10 +490,10 @@ long long BGSStoryManager::RemoveEventNode(unsigned long long key) {
 void BGSStoryManager::ClearData() {
     SKD_FN(140534d30);
     BGSStoryManager* self /* src: GUESS (high) */ = this;
-    Struct_140534d30_entry* entry = (Struct_140534d30_entry*)self->eventBranchMapTable;  // src: GUESS (medium)
+    Struct_140534d30_entry* entry = (Struct_140534d30_entry*)self->eventBranchMap.entries;  // src: GUESS (medium)
     unsigned remaining;  // src: GUESS (medium)
     if (entry) {
-        remaining = self->eventBranchMapSize;
+        remaining = self->eventBranchMap.capacity;
         if (remaining) {
             do {
                 --remaining;
@@ -503,13 +503,13 @@ void BGSStoryManager::ClearData() {
                 }
                 ++entry;
             } while (remaining);
-            remaining = self->eventBranchMapSize;
+            remaining = self->eventBranchMap.capacity;
         }
     } else {
-        self->eventBranchMapSize = 0;
+        self->eventBranchMap.capacity = 0;
         remaining = 0;
     }
-    self->eventBranchMapFree = remaining;
-    self->eventBranchMapLastFree = remaining;
+    self->eventBranchMap.free = remaining;
+    self->eventBranchMap.good = remaining;
     self->root = 0;
 }
