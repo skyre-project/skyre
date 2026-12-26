@@ -159,7 +159,7 @@ ImageSpaceEffectGetHit* ImageSpaceEffectGetHit::Construct() {
         this->ImageSpaceEffect::Construct();
         // store the class vtable pointer at offset 0
         (*(void**)this) = ImageSpaceEffectGetHit_vftable;
-        EHVectorConstructorIterator(&this->buffers[0], 0x20, 3, sub_14043df10, ReleaseRefCountedSlot_54ed0);
+        EHVectorConstructorIterator(this->buffers, 0x20, 3, sub_14043df10, ReleaseRefCountedSlot_54ed0);
         // +0x40 is the effectTextures array member
         NiTArray_SetSize(&this->effectTextures, 5u);
     } catch (...) {
@@ -310,7 +310,7 @@ void ImageSpaceEffectGetHit::BorrowTextures(ImageSpaceEffectParam* param) {
     }
     data->data = slot;
 
-    slot = (Struct_141554f40*)&this->unkB8[0];
+    slot = (Struct_141554f40*)&this->buffers[1];
     sub_141554f40(slot, 0x13);
     if (this->effectTextures.freeIdx > 3) {
         char* linked = ((Struct_141582fc0_data*)this->effectTextures.data)->unk18;  // src: GUESS (low)
@@ -325,7 +325,7 @@ void ImageSpaceEffectGetHit::BorrowTextures(ImageSpaceEffectParam* param) {
     }
     ((Struct_141582fc0_data*)this->effectTextures.data)->unk18 = (char*)slot;
 
-    slot = (Struct_141554f40*)&this->unkD8[0];
+    slot = (Struct_141554f40*)&this->buffers[2];
     sub_141554f40(slot, 0x14);
     if (this->effectTextures.freeIdx > 4) {
         char* linked = ((Struct_141582fc0_data*)this->effectTextures.data)->unk20;  // src: GUESS (low)

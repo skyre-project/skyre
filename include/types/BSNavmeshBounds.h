@@ -4,6 +4,7 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
+#include "types/_nested.h"
 #include "skd.h"
 
 struct BSNavmeshBounds {
@@ -17,12 +18,8 @@ struct BSNavmeshBounds {
     SKD_METHOD bool IsPointInBounds(void* point__p);    // sub_1411ec320
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint32_t boundingBoxMinX;                // 00  // src: FO4_PDB (confidence: high) BSNavmeshBounds::BoundingBoxMin.x (first of six values copied in order by CopyTo before the triangle and vertex arrays)
-    uint32_t boundingBoxMinY;                // 04  // src: FO4_PDB (confidence: high) BSNavmeshBounds::BoundingBoxMin.y (second of six values copied in order by CopyTo)
-    uint32_t boundingBoxMinZ;                // 08  // src: FO4_PDB (confidence: high) BSNavmeshBounds::BoundingBoxMin.z (third of six values copied in order by CopyTo)
-    uint32_t boundingBoxMaxX;                // 0C  // src: FO4_PDB (confidence: high) BSNavmeshBounds::BoundingBoxMax.x (fourth of six values copied in order by CopyTo)
-    uint32_t boundingBoxMaxY;                // 10  // src: FO4_PDB (confidence: high) BSNavmeshBounds::BoundingBoxMax.y (fifth of six values copied in order by CopyTo)
-    uint32_t boundingBoxMaxZ;                // 14  // src: FO4_PDB (confidence: high) BSNavmeshBounds::BoundingBoxMax.z (sixth of six values copied in order by CopyTo)
+    clib::NiPoint3 boundingBoxMin;            // 0  // src: FO4_PDB (confidence: high) BSNavmeshBounds::BoundingBoxMin (first of two points copied in order by Copy)
+    clib::NiPoint3 boundingBoxMax;            // C  // src: FO4_PDB (confidence: high) BSNavmeshBounds::BoundingBoxMax (second of two points copied in order by Copy)
     void* triangles;                         // 18  // src: FO4_PDB (confidence: medium) (BSNavmeshBounds::pTriangles)
     void* vertices;                          // 20  // src: FO4_PDB (confidence: medium) (BSNavmeshBounds::pVertices)
     uint16_t numTriangles;                   // 28  // src: FO4_PDB (confidence: medium) (BSNavmeshBounds::uiNumTriangles)
