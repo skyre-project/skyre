@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct TESObjectREFR;  // classhdr: method type
 struct BGSDecalNode;  // classhdr: method type
@@ -46,19 +47,10 @@ struct BGSDecalManager {
     unsigned char _pad_10[0x4];
     signed char unk14;                       // 14
     unsigned char _pad_15[0x3];
-    char* pendingSimpleDecals;               // 18  // src: GUESS (confidence: medium) (array of BSTempEffectSimpleDecal processed and released by the flush and update)
-    unsigned char _pad_20[0x8];
-    uint32_t pendingSimpleDecalCount;        // 28  // src: GUESS (confidence: medium) (loop bound over the simple decal array, decremented when one is removed)
-    unsigned char _pad_2C[0x4];
-    void* decalEmitters;                     // 30  // src: FO4_PDB (confidence: high) BGSDecalManager::DecalEmitterA (array that receives the emitter in AddDecalEmitter)
-    uint32_t decalEmittersAllocSize;         // 38  // src: FO4_PDB (confidence: high) BGSDecalManager::DecalEmitterA.iAllocSize (capacity passed when a slot is added in AddDecalEmitter)
-    unsigned char _pad_3C[0x4];
-    uint32_t decalEmittersSize;              // 40  // src: FO4_PDB (confidence: high) BGSDecalManager::DecalEmitterA.iSize (size part of the emitter array in AddDecalEmitter)
-    unsigned char _pad_44[0x4];
-    void* decalNodes;                        // 48  // src: FO4_PDB (confidence: high) BGSDecalManager::DecalNodeA (node array swept and compacted in UpdateDecalNodeA)
-    unsigned char _pad_50[0x8];
-    uint32_t decalNodesSize;                 // 58  // src: FO4_PDB (confidence: high) BGSDecalManager::DecalNodeA.iSize (size of the node array in UpdateDecalNodeA)
-    unsigned char _pad_5C[0x2C];
+    clib::BSTArray<void> pendingSimpleDecals;    // 18  BSTArray  // src: GUESS (confidence: medium) (array of BSTempEffectSimpleDecal processed and released by the flush and update) // size: src: GUESS (confidence: medium) (loop bound over the simple decal array, decremented when one is removed)
+    clib::BSTArray<void> decalEmitters;       // 30  BSTArray  // src: FO4_PDB (confidence: high) BGSDecalManager::DecalEmitterA (array that receives the emitter in AddDecalEmitter) // size: src: FO4_PDB (confidence: high) BGSDecalManager::DecalEmitterA.iSize (size part of the emitter array in AddDecalEmitter); capacity: src: FO4_PDB (confidence: high) BGSDecalManager::DecalEmitterA.iAllocSize (capacity passed when a slot is added in AddDecalEmitter)
+    clib::BSTArray<void> decalNodes;          // 48  BSTArray  // src: FO4_PDB (confidence: high) BGSDecalManager::DecalNodeA (node array swept and compacted in UpdateDecalNodeA) // size: src: FO4_PDB (confidence: high) BGSDecalManager::DecalNodeA.iSize (size of the node array in UpdateDecalNodeA)
+    unsigned char _pad_60[0x28];
     uint32_t decalNodeARemoveIter;           // 88  // src: FO4_PDB (confidence: high) BGSDecalManager::uiDecalNodeARemoveIter (sweep cursor kept between calls, at most 16 nodes each time)
 };
 static_assert(offsetof(BGSDecalManager, decalNodeARemoveIter) == 0x88, "BGSDecalManager layout");

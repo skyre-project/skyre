@@ -103,7 +103,7 @@ BGSProcedureTreeSequence* BGSProcedureTreeSequence::DeletingDtor(char a2) {
 // sub_14048b360: evaluates and advances package/procedure tree child node state
 void BGSProcedureTreeSequence::Process(uint64_t** arContext /* name src: FO4_PDB */) {
     SKD_FN(14048b360);
-    uint32_t count = this->childCount;  // src: GUESS (medium)
+    uint32_t count = this->children.size;  // src: GUESS (medium)
     Struct_14048b360_state* state = (Struct_14048b360_state*)arContext[1];  // src: GUESS (medium)
     BGSProcedureTreeProcedure* node = nullptr;  // src: GUESS (medium)
     u64 actor = **arContext;  // src: GUESS (medium)
@@ -112,7 +112,7 @@ void BGSProcedureTreeSequence::Process(uint64_t** arContext /* name src: FO4_PDB
 
     if ((u64)state->execState != 0 && ((Struct_14048b360_arContext*)(*arContext))->unk21 == 0) {
         uint32_t idx = ((unsigned int (*)(char*))(*(const BGSProcedureTreeOneChildExecState_vtbl**)state)->QNodeIndex)((char*)state);  // src: GUESS (low)
-        node = (BGSProcedureTreeProcedure*)((char**)this->children)[idx];
+        node = (BGSProcedureTreeProcedure*)((char**)this->children.data)[idx];
     } else {
         CondEvalParams params;  // src: GUESS (medium)
         ConditionCheckParams_ctor((char*)&params);
@@ -126,7 +126,7 @@ void BGSProcedureTreeSequence::Process(uint64_t** arContext /* name src: FO4_PDB
         uint32_t idx = ((unsigned int (*)(char*))(*(const BGSProcedureTreeOneChildExecState_vtbl**)state)->QNodeIndex)((char*)state);  // src: GUESS (low)
         if (count != 0) {
             while (true) {
-                BGSProcedureTreeProcedure* cur = (BGSProcedureTreeProcedure*)((char**)this->children)[idx];  // src: GUESS (low)
+                BGSProcedureTreeProcedure* cur = (BGSProcedureTreeProcedure*)((char**)this->children.data)[idx];  // src: GUESS (low)
                 if (cur->Validate(arContext)) {
                     if (TESCondition_IsTrue_a6e70(&cur->conditions[0], &params)) {
                         node = cur;

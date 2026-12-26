@@ -19,10 +19,7 @@ struct BGSProcedureBase__ParameterArray {
     SKD_METHOD long long GetParam(unsigned index /* src: GUESS (medium) */, Struct_14044bcd0* ctx /* src: GUESS (low) */); // sub_14045c380
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* parameters;                        // 00  // src: FO4_PDB (confidence: high) ParameterArray::ParametersA (entry array walked in SetIndexMode)
-    unsigned char _pad_8[0x8];
-    uint32_t parametersSize;                 // 10  // src: FO4_PDB (confidence: high) ParameterArray::ParametersA.iSize (loop bound over the entries in SetIndexMode)
-    unsigned char _pad_14[0x4];
+    clib::BSTArray<void> parameters;          // 00  BSTArray  // src: FO4_PDB (confidence: high) ParameterArray::ParametersA (entry array walked in SetIndexMode) // size: src: FO4_PDB (confidence: high) ParameterArray::ParametersA.iSize (loop bound over the entries in SetIndexMode)
     char pointerMode;                        // 18  // src: FO4_PDB (confidence: medium) (BGSProcedureBase::ParameterArray::bPointerMode)
 };
 static_assert(offsetof(BGSProcedureBase__ParameterArray, pointerMode) == 0x18, "BGSProcedureBase__ParameterArray layout");

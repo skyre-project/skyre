@@ -1849,7 +1849,7 @@ char* ProcessLists::UpdateTheCrimeList() {
                             unsigned char flagByte = sub_1407b7810((char*)entry);  // src: GUESS (low) // flags of entry
                             ((void (*)(volatile long*, long long, unsigned char, unsigned int))((const Actor_vtbl*)vtblPtr)->RemoveCrimeGoldValue)((volatile long*)handleObj, (long long)entryTarget, flagByte, negCount);  // class: GUESS (confidence: medium) (read, not recorded)
                             lastTarget = (Struct_140782900_entryTarget*)entry->crimeFaction;
-                            if (entry->actorHandleCount || entry->crimeType == 3)
+                            if (entry->actorHandles.size || entry->crimeType == 3)
                                 releasedSum += entry->crimeGold;
                         }
                     }

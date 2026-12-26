@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct BGSBaseAlias;  // classhdr: method type
 struct TESQuest;  // classhdr: method type
@@ -30,14 +31,8 @@ struct BGSQuestInstanceText {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    char* stringDatas;                       // 08  // src: FO4_PDB (confidence: high) BGSQuestInstanceText::StringDataA (first array saved by SaveGame)
-    unsigned char _pad_10[0x8];
-    uint32_t stringDatasSize;                // 18  // src: FO4_PDB (confidence: high) BGSQuestInstanceText::StringDataA.iSize (size of the first array saved by SaveGame)
-    unsigned char _pad_1C[0x4];
-    void* valueDatas;                        // 20  // src: FO4_PDB (confidence: high) BGSQuestInstanceText::ValueDataA (array searched by UpdateValueForGlobal)
-    unsigned char _pad_28[0x8];
-    uint32_t valueDatasSize;                 // 30  // src: FO4_PDB (confidence: high) BGSQuestInstanceText::ValueDataA.iSize (loop bound of UpdateValueForGlobal)
-    unsigned char _pad_34[0x4];
+    clib::BSTArray<void> stringDatas;         // 08  BSTArray  // src: FO4_PDB (confidence: high) BGSQuestInstanceText::StringDataA (first array saved by SaveGame) // size: src: FO4_PDB (confidence: high) BGSQuestInstanceText::StringDataA.iSize (size of the first array saved by SaveGame)
+    clib::BSTArray<void> valueDatas;          // 20  BSTArray  // src: FO4_PDB (confidence: high) BGSQuestInstanceText::ValueDataA (array searched by UpdateValueForGlobal) // size: src: FO4_PDB (confidence: high) BGSQuestInstanceText::ValueDataA.iSize (loop bound of UpdateValueForGlobal)
     uint16_t journalStage;                   // 38  // src: FO4_PDB (confidence: high) BGSQuestInstanceText::usJournalStage (passed to GetJournalTextForStageItem)
     unsigned char unk3A[0x8];                // 3A
 };

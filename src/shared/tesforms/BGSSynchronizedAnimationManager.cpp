@@ -451,10 +451,10 @@ unsigned char BGSSynchronizedAnimationManager::EvaluateAction(TESActionData* req
     }
     if (!((int (*)(char* self))BSFixedString_length)((char*)&request->targetAnimEvent)) return 1;
     bool v18 = false;
-    char** v19 = this->currentSynchAnimsSize ? (char**)this->currentSynchAnimA : 0;
+    char** v19 = this->currentSynchAnimA.size ? (char**)this->currentSynchAnimA.data : 0;
     for (;;) {
-        unsigned n = this->currentSynchAnimsSize;
-        char** end = n ? (char**)(&((unsigned long long*)this->currentSynchAnimA)[n]) : 0;
+        unsigned n = this->currentSynchAnimA.size;
+        char** end = n ? (char**)(&((unsigned long long*)this->currentSynchAnimA.data)[n]) : 0;
         if (v19 == end || v18) break;
         Opaque_14054fac0_v23* v23 = (Opaque_14054fac0_v23*)*v19;
         if (v23) {
@@ -481,11 +481,11 @@ __int64 BGSSynchronizedAnimationManager::PrintDebugText(char* sink /* src: GUESS
     LockGuard g((char*)&list->synchAnimALock);  // src: GUESS (medium) // lock at +0x20 is held for the whole walk
     __int64 result;  // src: GUESS (medium)
     int key;  // src: GUESS (medium)
-    if (list->currentSynchAnimsSize && (*keyPtr == (*(int*)&BSUntypedPointerHandle_16_10_hNull) || (key = *keyPtr, ((char (*)(void* s, void* key))BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene)(list, &key)))) {
-        char** it = list->currentSynchAnimsSize ? (char**)list->currentSynchAnimA : 0;  // src: GUESS (medium)
+    if (list->currentSynchAnimA.size && (*keyPtr == (*(int*)&BSUntypedPointerHandle_16_10_hNull) || (key = *keyPtr, ((char (*)(void* s, void* key))BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene)(list, &key)))) {
+        char** it = list->currentSynchAnimA.size ? (char**)list->currentSynchAnimA.data : 0;  // src: GUESS (medium)
         for (;;) {
-            unsigned count = list->currentSynchAnimsSize;  // src: GUESS (medium)
-            result = count ? (long long)list->currentSynchAnimA + 8 * (__int64)count : 0;
+            unsigned count = list->currentSynchAnimA.size;  // src: GUESS (medium)
+            result = count ? (long long)list->currentSynchAnimA.data + 8 * (__int64)count : 0;
             if ((__int64)it == result)
                 break;
             if (*keyPtr == (*(int*)&BSUntypedPointerHandle_16_10_hNull) || (key = *keyPtr, ((bool (*)(BGSSynchronizedAnimationInstance* self, void* key))BGSSynchronizedAnimationInstance_ContainsCharacterRefr)((BGSSynchronizedAnimationInstance*)*it, &key))) {
@@ -512,16 +512,16 @@ char BGSSynchronizedAnimationManager::IsReferenceInSynchronizedScene(int* ahRef 
         Lk guard((char*)&self->synchAnimALock);  // holds the lock at this+0x20 for the whole scan (src: GUESS (low))
         result = 0;
         void** item;  // src: GUESS (medium)
-        if (self->currentSynchAnimsSize == 0)
+        if (self->currentSynchAnimA.size == 0)
             item = 0;
         else
-            item = (void**)self->currentSynchAnimA;  // src: GUESS (low)
+            item = (void**)self->currentSynchAnimA.data;  // src: GUESS (low)
         for (;;) {
             void** endItem;  // src: GUESS (medium)
-            if (self->currentSynchAnimsSize == 0)
+            if (self->currentSynchAnimA.size == 0)
                 endItem = 0;
             else
-                endItem = (void**)(&((unsigned long long*)self->currentSynchAnimA)[(unsigned long long)self->currentSynchAnimsSize]);  // src: GUESS (low)
+                endItem = (void**)(&((unsigned long long*)self->currentSynchAnimA.data)[(unsigned long long)self->currentSynchAnimA.size]);  // src: GUESS (low)
             if (item == endItem || result != 0) break;
             keyCopy = *ahRef;
             result = ((bool (*)(BGSSynchronizedAnimationInstance*, void*))BGSSynchronizedAnimationInstance_ContainsCharacterRefr)((BGSSynchronizedAnimationInstance*)*item, &keyCopy);  // src: GUESS (low)
@@ -591,10 +591,10 @@ unsigned char BGSSynchronizedAnimationManager::GetScenesForReference(int* key /*
     unsigned char found = 0;  // src: GUESS (high) set to 1 when any entry matched
     char* refLock = (char*)&self->synchAnimALock;  // src: GUESS (medium) read lock of the ref array
     BSReadWriteLock_LockForRead(refLock);
-    char** cursor = self->currentSynchAnimsSize ? (char**)self->currentSynchAnimA : 0;  // src: GUESS (medium) iterator over ref array
+    char** cursor = self->currentSynchAnimA.size ? (char**)self->currentSynchAnimA.data : 0;  // src: GUESS (medium) iterator over ref array
     for (;;) {
-        unsigned n = self->currentSynchAnimsSize;  // src: GUESS (medium) current element count
-        char** endPtr = n ? (char**)self->currentSynchAnimA + n : 0;  // src: GUESS (medium) one past last element
+        unsigned n = self->currentSynchAnimA.size;  // src: GUESS (medium) current element count
+        char** endPtr = n ? (char**)self->currentSynchAnimA.data + n : 0;  // src: GUESS (medium) one past last element
         if (cursor == endPtr)
             break;
         Opaque_140550730_entry* entry = (Opaque_140550730_entry*)*cursor;  // src: GUESS (medium) current ref-counted entry
@@ -721,17 +721,17 @@ __int64 BGSSynchronizedAnimationManager::SaveGame(BGSSaveGameBuffer* saveBuffer 
     unsigned* lock = &self->synchAnimALock;  // src: GUESS (medium) lock at +0x20
     BSReadWriteLock_LockForRead(lock);
     LockGuard_140550b60 g{lock};  // src: GUESS (medium) RAII unlock on scope exit
-    unsigned count = self->currentSynchAnimsSize;  // src: GUESS (medium) element count at +0x18
+    unsigned count = self->currentSynchAnimA.size;  // src: GUESS (medium) element count at +0x18
     BGSSaveGameBuffer_SaveDataEndian(saveBuffer, &count, 4, 4, 0);
     __int64* cursor;  // src: GUESS (medium) iterator over the element array
-    if (self->currentSynchAnimsSize)
-        cursor = (long long*)self->currentSynchAnimA;
+    if (self->currentSynchAnimA.size)
+        cursor = (long long*)self->currentSynchAnimA.data;
     else
         cursor = nullptr;
     __int64 result;  // src: GUESS (medium) end iterator, also the return value
     for (;;) {
-        unsigned curCount = self->currentSynchAnimsSize;  // src: GUESS (low) re-read each iteration
-        result = curCount ? (long long)self->currentSynchAnimA + 8 * (__int64)curCount : 0;
+        unsigned curCount = self->currentSynchAnimA.size;  // src: GUESS (low) re-read each iteration
+        result = curCount ? (long long)self->currentSynchAnimA.data + 8 * (__int64)curCount : 0;
         if (cursor == (__int64*)result)
             break;
         Opaque_140550b60_elem* elem = (Opaque_140550b60_elem*)*cursor;  // src: GUESS (medium) array element object

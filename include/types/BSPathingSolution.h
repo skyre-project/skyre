@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct Struct_1411d8d80;  // classhdr: method type
 struct Struct_1404f9830;  // classhdr: method type
@@ -54,10 +55,7 @@ struct BSPathingSolution {
     unsigned char _pad_84[0x4];
     uint32_t firstLoadedVirtualNodeIndex;    // 88  // src: FO4_PDB (confidence: high) BSPathingSolution::iFirstLoadedVirtualNodeIndex (written right after the virtual nodes in Write in both games)
     uint32_t lastLoadedVirtualNodeIndex;     // 8C  // src: FO4_PDB (confidence: high) BSPathingSolution::iLastLoadedVirtualNodeIndex (written second after the virtual nodes in Write in both games)
-    void* currentPathingNodesBuffer;         // 90  // src: FO4_PDB (confidence: high) BSPathingSolution::CurrentPathingNodes.pBuffer (0x48-byte node array written after its count in Write in both games)
-    unsigned char _pad_98[0x8];
-    uint32_t currentPathingNodesSize;        // A0  // src: FO4_PDB (confidence: high) BSPathingSolution::CurrentPathingNodes.iSize (count written before the node array in Write in both games)
-    unsigned char _pad_A4[0x4];
+    clib::BSTArray<void> currentPathingNodes;    // 90  BSTArray  // src: FO4_PDB (confidence: high) BSPathingSolution::CurrentPathingNodes (0x48-byte node array written after its count in Write in both games) // size: src: FO4_PDB (confidence: high) BSPathingSolution::CurrentPathingNodes.iSize (count written before the node array in Write in both games)
     uint8_t incompletePath;                  // A8  // src: FO4_PDB (confidence: high) BSPathingSolution::bIncompletePath (first of two bytes written after the path nodes in Write in both games)
     uint8_t requestGoalUnused;               // A9  // src: FO4_PDB (confidence: high) BSPathingSolution::bRequestGoalUnused (second of two bytes written after the path nodes in Write in both games)
 };

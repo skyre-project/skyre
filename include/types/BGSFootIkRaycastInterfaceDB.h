@@ -35,10 +35,7 @@ struct BGSFootIkRaycastInterfaceDB : public BSIFootIkRaycastInterfaceDB {
 
     // flat union member was: const BGSFootIkRaycastInterfaceDB_vtbl* vtbl; // classhdr: vtable access
 
-    CachedRaycastData* cachedRaycasts;        // 40  (run time: CachedRaycastData)  // src: FO4_PDB (confidence: high) BGSFootIkRaycastInterfaceDB::CachedRaycastA (record array searched in GetCastResults and released in the destructor)
-    unsigned char _pad_48[0x8];
-    uint32_t cachedRaycastsSize;              // 50  std::uint32_t  // src: FO4_PDB (confidence: high) BGSFootIkRaycastInterfaceDB::CachedRaycastA.iSize (loop bound over the records in GetCastResults)
-    unsigned char _pad_54[0x4];
+    clib::BSTArray<CachedRaycastData> cachedRaycasts;    // 40  BSTArray  (run time: CachedRaycastData)  // src: FO4_PDB (confidence: high) BGSFootIkRaycastInterfaceDB::CachedRaycastA (record array searched in GetCastResults and released in the destructor) // size: src: FO4_PDB (confidence: high) BGSFootIkRaycastInterfaceDB::CachedRaycastA.iSize (loop bound over the records in GetCastResults)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char* RequestImpl(uint64_t apCharacterC /* name src: FO4_PDB */);          // sub_14054ac90
@@ -61,4 +58,4 @@ static_assert(offsetof(BGSFootIkRaycastInterfaceDB, unk24) == 0x24, "BGSFootIkRa
 static_assert(offsetof(BGSFootIkRaycastInterfaceDB, tableSentinel) == 0x28, "BGSFootIkRaycastInterfaceDB layout");
 static_assert(offsetof(BGSFootIkRaycastInterfaceDB, tableEntries) == 0x38, "BGSFootIkRaycastInterfaceDB layout");
 static_assert(offsetof(BGSFootIkRaycastInterfaceDB, cachedRaycasts) == 0x40, "BGSFootIkRaycastInterfaceDB layout");
-static_assert(offsetof(BGSFootIkRaycastInterfaceDB, cachedRaycastsSize) == 0x50, "BGSFootIkRaycastInterfaceDB layout");
+static_assert(offsetof(BGSFootIkRaycastInterfaceDB, cachedRaycasts.size) == 0x50, "BGSFootIkRaycastInterfaceDB layout");

@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct TESCustomPackageData;  // classhdr: method type
 struct TESFile;  // classhdr: method type
@@ -20,8 +21,6 @@ struct BGSPackageDataNameMap {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     int32_t unk00;                           // 00
     unsigned char _pad_4[0x4];
-    void* nameMap;                           // 08  // src: FO4_PDB (confidence: high) BGSPackageDataNameMap::NameMap (entry array filled in Load and duplicated in Copy)
-    unsigned char _pad_10[0x8];
-    uint32_t nameMapSize;                    // 18  // src: FO4_PDB (confidence: high) BGSPackageDataNameMap::NameMap.iSize (number of entries released and copied in Copy)
+    clib::BSTArray<void> nameMap;             // 08  BSTArray  // src: FO4_PDB (confidence: high) BGSPackageDataNameMap::NameMap (entry array filled in Load and duplicated in Copy) // size: src: FO4_PDB (confidence: high) BGSPackageDataNameMap::NameMap.iSize (number of entries released and copied in Copy)
 };
-static_assert(offsetof(BGSPackageDataNameMap, nameMapSize) == 0x18, "BGSPackageDataNameMap layout");
+static_assert(offsetof(BGSPackageDataNameMap, nameMap.size) == 0x18, "BGSPackageDataNameMap layout");

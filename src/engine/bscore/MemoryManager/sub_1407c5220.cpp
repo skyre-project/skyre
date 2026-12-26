@@ -132,9 +132,9 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
     long long startTime = BSPrecisionTimer_GetTimer();
     long long maxDuration = BSPrecisionTimer_fFrequencyMS * kFloat_4;
 
-    if (self->freeStateCount < 0x80u) {
+    if (self->freeStates.size < 0x80u) {
         ActorKnowledge* arr7 = (ActorKnowledge*)&self->freeStates;
-        unsigned int req = self->retiredStateCount + arr7->owner;
+        unsigned int req = self->retiredStates.size + arr7->owner;
         unsigned int cur = arr7->_refCount;
         bool ok = true;
         if (cur < req) {
@@ -144,9 +144,9 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
             ok = BSTArrayBase_SetAllocSize(&arr7->owner, (void***)&func, cur, req, 8) != 0;
         }
         if (ok) {
-            unsigned int count = self->retiredStateCount;
+            unsigned int count = self->retiredStates.size;
             if (count != 0) {
-                RefObj** begin = (RefObj**)self->retiredStates;
+                RefObj** begin = (RefObj**)self->retiredStates.data;
                 RefObj** end = begin + count;
                 if (begin != end) {
                     do {
@@ -172,9 +172,9 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
         }
     }
 
-    RefObj** arr4 = (RefObj**)self->retiredStates;
+    RefObj** arr4 = (RefObj**)self->retiredStates.data;
     if (arr4) {
-        unsigned int count = self->retiredStateCount;
+        unsigned int count = self->retiredStates.size;
         if (count) {
             u64 n = count;
             do {
@@ -183,7 +183,7 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
                 --n;
             } while (n);
         }
-        self->retiredStateCount = 0;
+        self->retiredStates.size = 0;
     }
 
     unsigned int qCount = self->count;
@@ -266,16 +266,16 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
 
             if (!done) {
                 PtrGuard workerGuard(nullptr);
-                if (self->freeStateCount > 0) {
-                    RefObj** pool = (RefObj**)self->freeStates;
-                    RefObj* w = pool[self->freeStateCount - 1];
+                if (self->freeStates.size > 0) {
+                    RefObj** pool = (RefObj**)self->freeStates.data;
+                    RefObj* w = pool[self->freeStates.size - 1];
                     if (w) {
                         _InterlockedIncrement(&w->refCount);
                         workerGuard.p = w;
                     }
                     DetectionState_Reset(workerGuard.p);
-                    ReleaseRef(((RefObj**)self->freeStates)[self->freeStateCount - 1]);
-                    --self->freeStateCount;
+                    ReleaseRef(((RefObj**)self->freeStates.data)[self->freeStates.size - 1]);
+                    --self->freeStates.size;
                 } else {
                     if (MemoryManager_Instance_uiinitFence != 2) {
                         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

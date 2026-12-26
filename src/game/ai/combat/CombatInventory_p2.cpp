@@ -449,9 +449,9 @@ bool CombatInventory::CanEquip(int bitIndex /* src: GUESS (medium) */, CombatInv
     bool found = sub_1406cbd70(list);  // src: GUESS (medium) result of container check
     if (found) {
         unsigned bitMask = filter ? filter->itemSlot.unk08 : (1u << bitIndex);  // src: GUESS (medium) flag mask to test
-        if (holder->equippedItemCount) {
+        if (holder->equippedItems.size) {
             do {
-                char* entries = (char*)holder->equippedItems;  // src: GUESS (medium) entry array base
+                char* entries = (char*)holder->equippedItems.data;  // src: GUESS (medium) entry array base
                 CombatInventoryItem* entry = (CombatInventoryItem*)((Struct_140824480_entries_el*)entries)[index].unk00;  // src: GUESS (medium) current entry
                 if (entry == (void*)filter)
                     break;
@@ -466,7 +466,7 @@ bool CombatInventory::CanEquip(int bitIndex /* src: GUESS (medium) */, CombatInv
                     }
                 }
                 ++index;
-            } while (index < (unsigned int)(int)holder->equippedItemCount);
+            } while (index < (unsigned int)(int)holder->equippedItems.size);
         }
     }
     return found;  // src: GUESS (low)
@@ -484,7 +484,7 @@ float CombatInventory::CalculateCurrentEquipmentScore(CombatInventoryItem* targe
     if (target->itemScore > 0.0f && CombatInventory_CheckMinimumRange(self, target)) {
         weight = target->itemScore;
         // gate passes when self has no handle-group flag, or the target is in the combat group (CombatGroup::ContainsHandle)
-        gated = (int)self->equippedItemCount == 0 || CombatInventory_IsItemEquipped(self, target);
+        gated = (int)self->equippedItems.size == 0 || CombatInventory_IsItemEquipped(self, target);
         float baseValue = target->GetEquipRange();  // src: GUESS (low)
         float total = baseValue + self->attackerTargetExtents;  // src: GUESS (low)
         float offset = gated ? *(float*)fCombatInventoryMaxRangeEquippedBonus : 0.0f;  // src: GUESS (low)

@@ -246,12 +246,12 @@ void* CombatPathingGoalPolicySearch::SaveGame(BGSSaveGameBuffer* buf /* src: GUE
     if (recordsField == 0)
         count = 0;
     else
-        count = src->ignoreLocationArraySize;
+        count = src->ignoreLocationArray.size;
     BGSSaveGameBuffer_SaveVariableSizedValue(buf, count);
     if (count) {
         size_t byteOff /* src: GUESS (high) */ = 0;
         do {
-            ((Emit5Fn)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, (char*)src->ignoreLocationArray + byteOff, 12u, 4, 0);
+            ((Emit5Fn)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, (char*)src->ignoreLocationArray.data + byteOff, 12u, 4, 0);
             byteOff += 12;
             --count;
         } while (count);
@@ -270,7 +270,7 @@ void* CombatPathingGoalPolicySearch::LoadGame(BGSLoadGameBuffer* apLoadGameBuffe
     if (count) {
         u64 offset = 0;  // src: GUESS (high) byte offset into record array
         do {
-            apLoadGameBuffer->LoadDataEndian((char*)obj->ignoreLocationArray + offset, 12);
+            apLoadGameBuffer->LoadDataEndian((char*)obj->ignoreLocationArray.data + offset, 12);
             offset += 12;
             --count;
         } while (count);

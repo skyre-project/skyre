@@ -475,10 +475,10 @@ unsigned BSPathingSolution::ComputeApproxLocationForDistance(float afCurrentPara
 float BSPathingSolution::ComputeDetailedPathLength() {
     SKD_FN(1411d8080);
     PathPolylineData* self = (PathPolylineData*)this;
-    unsigned vertexCount = self->detailedPointCount;  // src: GUESS (high) (count field at +0xa0 per header comment)
+    unsigned vertexCount = self->detailedPoints.size;  // src: GUESS (high) (count field at +0xa0 per header comment)
     float length = 0.0f;  // src: GUESS (medium) (accumulated polyline length)
     if (vertexCount > 1) {
-        Opaque_1411d8080_vertices* vertices = (Opaque_1411d8080_vertices*)self->detailedPoints;  // src: GUESS (high) (vertex array at +0x90)
+        Opaque_1411d8080_vertices* vertices = (Opaque_1411d8080_vertices*)self->detailedPoints.data;  // src: GUESS (high) (vertex array at +0x90)
         for (unsigned i = 1; i < vertexCount; ++i) {
             float dx = F_(float, vertices, i * 0x48) - F_(float, vertices, (i - 1) * 0x48);
             float dy = F_(float, vertices, i * 0x48 + 4) - F_(float, vertices, (i - 1) * 0x48 + 4);
@@ -536,7 +536,7 @@ bool BSPathingSolution::IsValid() {
     int count = self->virtualNodeCount;  // src: GUESS (medium)
     bool ok = count != 0;  // src: GUESS (low)
     if (count == 0) return false;
-    if ((self->unk88) != -1 && self->lastLoadedVirtualNodeIndex != -1) ok = (int)self->pathNodeCount != 0;
+    if ((self->unk88) != -1 && self->lastLoadedVirtualNodeIndex != -1) ok = (int)self->pathNodes.size != 0;
     unsigned long long idx = 0;  // src: GUESS (medium)
     if (count == 1) return ok;
     do {

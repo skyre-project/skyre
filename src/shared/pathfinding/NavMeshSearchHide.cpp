@@ -424,6 +424,6 @@ after_find:
     }
 
     self->unk1A0 = nullptr;
-    bool result = (int)outRes->nodeCount != 0;  // src: GUESS (low) result flag
+    bool result = (int)outRes->nodes.size != 0;  // src: GUESS (low) result flag
     return result;
 }

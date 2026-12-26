@@ -618,13 +618,13 @@ void BSPathingSolution::Write(PathingStreamSaveGame* vis /* src: GUESS (medium) 
   }
   ((void (*)(char*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(vis))->DoWrite_5)((char*)vis, self->firstLoadedVirtualNodeIndex);
   ((void (*)(char*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(vis))->DoWrite_5)((char*)vis, self->lastLoadedVirtualNodeIndex);
-  unsigned int entryCount = self->currentPathingNodesSize;  // src: GUESS (medium)
+  unsigned int entryCount = self->currentPathingNodes.size;  // src: GUESS (medium)
   ((void (*)(char*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(vis))->DoWrite_4)((char*)vis, entryCount);
   if (entryCount) {
     long long entryOff = 0;  // src: GUESS (medium)
     do {
       // per-entry save, 0x48-byte stride (AIObject::Save)
-      BSPathingNode_Write(entryOff + (char*)self->currentPathingNodesBuffer, vis);
+      BSPathingNode_Write(entryOff + (char*)self->currentPathingNodes.data, vis);
       entryOff += 0x48;
       --entryCount;
     } while (entryCount);

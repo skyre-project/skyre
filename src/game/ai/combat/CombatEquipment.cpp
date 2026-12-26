@@ -142,7 +142,7 @@ void CombatEquipment::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) 
     ptrdiff_t count = 0;  // src: GUESS (medium) element count at record+0x10
     __int64 elemOffset;  // src: GUESS (medium) byte offset into the pointer array
     if (record)
-        count = record->itemArraySize;
+        count = record->itemArray.size;
     else
         count = 0;
     stream->SaveVariableSizedValue(count, ctx, flags);
@@ -150,7 +150,7 @@ void CombatEquipment::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) 
         elemOffset = 0;
         // Each element is an 8-byte pointer; save every one in order.
         do {
-            CombatObject_Save(stream, *(VObj**)(elemOffset + record->itemArray));
+            CombatObject_Save(stream, *(VObj**)(elemOffset + (char*)record->itemArray.data));
             elemOffset += 8;
             --count;
         } while (count);
@@ -172,7 +172,7 @@ void CombatEquipment::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
     BSTArray_SetSize_2c870(self, count);
     unsigned i = 0;  // src: GUESS (medium) loop index over entries
     while (i < count) {
-        Struct_140823820_slot* slot = (Struct_140823820_slot*)(((void**)self->itemArray) + i);  // src: GUESS (medium) entry slot in the array
+        Struct_140823820_slot* slot = (Struct_140823820_slot*)(((void**)self->itemArray.data) + i);  // src: GUESS (medium) entry slot in the array
         CombatProjectileAimController* newRef = sub_140855090(apLoadGameBuffer);  // src: GUESS (medium) freshly read object pointer
         NiRefObject* oldRef = (NiRefObject*)slot->unk00;  // src: GUESS (medium) previously held object
         if (slot->unk00 != (void*)newRef) {

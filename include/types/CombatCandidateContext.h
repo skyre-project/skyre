@@ -12,10 +12,7 @@
 
 struct CombatCandidateContext {
     unsigned char _pad_0[0x178];
-    void* equippedItems;                      // 178  // src: GUESS (confidence: medium) (array of items with equip times, searched by IsItemEquipped and CanEquip)
-    unsigned char _pad_180[0x8];
-    uint32_t equippedItemCount;               // 188  std::uint32_t  // src: GUESS (confidence: high) (bounds the loops over equippedItems) (old: handle)
-    unsigned char _pad_18C[0x4];
+    clib::BSTArray<void> equippedItems;       // 178  BSTArray  // src: GUESS (confidence: medium) (array of items with equip times, searched by IsItemEquipped and CanEquip) // size: src: GUESS (confidence: high) (bounds the loops over equippedItems) (old: handle)
     int32_t excludedItemTypes;                // 190  std::int32_t  // src: GUESS (confidence: medium) (bit mask; an item whose type bit is set here is rejected)
     unsigned char _pad_194[0x14];
     float attackerTargetExtents;              // 1A8  // src: GUESS (confidence: medium) (set from the attacker and target extents function and added to item ranges) (old: score)
@@ -29,7 +26,7 @@ struct CombatCandidateContext {
 
 static_assert(sizeof(CombatCandidateContext) == 0x1C8, "CombatCandidateContext layout");
 static_assert(offsetof(CombatCandidateContext, equippedItems) == 0x178, "CombatCandidateContext layout");
-static_assert(offsetof(CombatCandidateContext, equippedItemCount) == 0x188, "CombatCandidateContext layout");
+static_assert(offsetof(CombatCandidateContext, equippedItems.size) == 0x188, "CombatCandidateContext layout");
 static_assert(offsetof(CombatCandidateContext, excludedItemTypes) == 0x190, "CombatCandidateContext layout");
 static_assert(offsetof(CombatCandidateContext, attackerTargetExtents) == 0x1A8, "CombatCandidateContext layout");
 static_assert(offsetof(CombatCandidateContext, maximumRange) == 0x1AC, "CombatCandidateContext layout");

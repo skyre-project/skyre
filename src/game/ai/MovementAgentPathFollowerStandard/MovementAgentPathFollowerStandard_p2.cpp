@@ -596,7 +596,7 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* a2, float* a3) {
         case 8:
             goto label69;
         case 0xa: {
-            sub_1411d1e20(agent, req, ((MovementPathRecord*)agent->path)->pathNodeCount - 1);
+            sub_1411d1e20(agent, req, ((MovementPathRecord*)agent->path)->pathNodes.size - 1);
             Struct_1411cd150_p* p = (Struct_1411cd150_p*)*pathPtrAddr;  // src: GUESS (medium) current path
             if (p->unkA8) {
                 PathFollower_SetTargetLocation((char*)&a1->unk88, req, (char*)&(*(unsigned int*)&a1->goalReachedFunctor), zero, (unsigned long long)&a1->parameterReachedFunctorParameter);
@@ -782,13 +782,13 @@ unsigned int MovementAgentPathFollowerStandard::GetNextAction(void** ctx /* src:
     MovementPathRecord* pathData = outer->path;  // src: GUESS (low)
     if (!pathData)
         return 0;
-    unsigned recordCount = pathData->pathNodeCount;  // src: GUESS (medium)
+    unsigned recordCount = pathData->pathNodes.size;  // src: GUESS (medium)
     if (!recordCount)
         return 0;
     unsigned recordIndex = outer->nextNodeWithAction;  // src: GUESS (medium)
     if (recordIndex >= recordCount)
         return 0;
-    Opaque_1411cf220_record* record = (Opaque_1411cf220_record*)((Struct_1411cf220_unk90_el*)pathData->pathNodes)[(unsigned long long)recordIndex].unk00;  // src: GUESS (medium)
+    Opaque_1411cf220_record* record = (Opaque_1411cf220_record*)((Struct_1411cf220_unk90_el*)pathData->pathNodes.data)[(unsigned long long)recordIndex].unk00;  // src: GUESS (medium)
     char ok = BSPathingNode_GetActionAtNode(record, ctx);  // src: GUESS (medium)
     if (ok) {
         // Publish the index only when the record was accepted.

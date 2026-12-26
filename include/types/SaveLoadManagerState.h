@@ -46,10 +46,7 @@ struct SaveLoadManagerState {
     unsigned char _pad_308[0x8];
     uint32_t saveLoadHistoryCount;            // 310  std::uint32_t  // src: GUESS (confidence: high) (number of history strings that OutputStats lists)
     unsigned char _pad_314[0x4];
-    void* loadFormData;                       // 318  // src: GUESS (confidence: medium) (array of copied load records that InitForms processes)
-    unsigned char _pad_320[0x8];
-    uint32_t loadFormDataCount;               // 328  std::uint32_t  // src: GUESS (confidence: medium) (element count of the load record array at 0x318)
-    unsigned char _pad_32C[0x4];
+    clib::BSTArray<void> loadFormData;        // 318  BSTArray  // src: GUESS (confidence: medium) (array of copied load records that InitForms processes) // size: src: GUESS (confidence: medium) (element count of the load record array at 0x318)
     Struct_1406170c0* changeQueue;            // 330  (retail code: Struct_1406170c0)  // src: GUESS (confidence: medium) +0x330 (old: unk330)
     void* previousChangeMap;                  // 338  // src: GUESS (confidence: medium) (holds the old change map while load builds a new one; removals apply to it too)
     uint32_t queuedCount;                     // 340  std::uint32_t  // src: GUESS (confidence: medium) +0x340 (old: unk340)
@@ -82,7 +79,7 @@ static_assert(offsetof(SaveLoadManagerState, formIDMap) == 0x298, "SaveLoadManag
 static_assert(offsetof(SaveLoadManagerState, saveLoadHistory) == 0x300, "SaveLoadManagerState layout");
 static_assert(offsetof(SaveLoadManagerState, saveLoadHistoryCount) == 0x310, "SaveLoadManagerState layout");
 static_assert(offsetof(SaveLoadManagerState, loadFormData) == 0x318, "SaveLoadManagerState layout");
-static_assert(offsetof(SaveLoadManagerState, loadFormDataCount) == 0x328, "SaveLoadManagerState layout");
+static_assert(offsetof(SaveLoadManagerState, loadFormData.size) == 0x328, "SaveLoadManagerState layout");
 static_assert(offsetof(SaveLoadManagerState, changeQueue) == 0x330, "SaveLoadManagerState layout");
 static_assert(offsetof(SaveLoadManagerState, previousChangeMap) == 0x338, "SaveLoadManagerState layout");
 static_assert(offsetof(SaveLoadManagerState, queuedCount) == 0x340, "SaveLoadManagerState layout");

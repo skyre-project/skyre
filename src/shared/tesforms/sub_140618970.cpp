@@ -409,8 +409,8 @@ extern "C" unsigned char sub_140618970(SaveGameLoadContext* a1, BSSaveDataSystem
     BGSSaveLoadGlobalData_LoadGlobalData_1c1a0(a2, hdr[7]);
     *((char*)&g_pTESDataHandler->dontRemoveIDs) = 0;
     BGSSaveLoadGame_PerformQueuedInitPackageLocations((char*)a1);
-    for (unsigned k = 0; k < a1->loadFormDataCount; ++k) {
-        Struct_140618970_rec* rec = (Struct_140618970_rec*)((char**)a1->loadFormData)[k];
+    for (unsigned k = 0; k < a1->loadFormData.size; ++k) {
+        Struct_140618970_rec* rec = (Struct_140618970_rec*)((char**)a1->loadFormData.data)[k];
         bool freeIt = false;
         if (*(unsigned char*)&rec->unk20 & 1) {
             BGSSaveLoadChangesMap_RemoveChanges((char*)a1->changesMap, *(unsigned*)rec);
@@ -460,7 +460,7 @@ extern "C" unsigned char sub_140618970(SaveGameLoadContext* a1, BSSaveDataSystem
         if (freeIt) {
             BGSLoadFormData_SkipData(rec, a2, 0);
             operator_delete_sized(rec, 0x28);
-            ((char**)a1->loadFormData)[k] = 0;
+            ((char**)a1->loadFormData.data)[k] = 0;
         }
     }
     if (((Struct_140618970_b*)buf.b)->unk08) {

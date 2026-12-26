@@ -97,7 +97,7 @@ ProjectileManagerState* Projectile__Manager::Manager() {
         ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(sub20);
     } catch (...) { throw; }
     try {
-        ((char* (*)(void* a))BSTArrayBase_ctor)(&self->limitedProjectileCount);
+        ((char* (*)(void* a))BSTArrayBase_ctor)(&self->limitedProjectiles.size);
     } catch (...) { throw; }
     try {
         ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(((Struct_1407f7600_self*)self)->unk38);
@@ -125,7 +125,7 @@ ProjectileManagerState* Projectile__Manager::Manager() {
         void* owner;
     } functor = {(void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, sub20};  // src: GUESS (medium) allocator functor for the array resize
     try {
-        BSTArrayBase_SetAllocSize(&self->limitedProjectileCount, &functor, self->limitedProjectileCapacity, iProjectileMaxRefCount, 4);
+        BSTArrayBase_SetAllocSize(&self->limitedProjectiles.size, &functor, self->limitedProjectiles.capacity, iProjectileMaxRefCount, 4);
     } catch (...) { throw; }
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         try {

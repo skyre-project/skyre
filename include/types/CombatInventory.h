@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct CombatInventoryItem;  // classhdr: method type
 struct TESObjectWEAP;  // classhdr: method type
@@ -38,10 +39,7 @@ struct CombatInventory {
     void* itemDataMapTable;                   // 110  // src: FO4_PDB (confidence: high) CombatInventory::ItemDataMap.Map.pTable (entry array of the form to count table saved in SaveGame)
     unsigned char desiredEquipment[0x30];     // 118  // src: FO4_PDB (confidence: medium) (CombatInventory::DesiredEquipment)
     unsigned char currentEquipment[0x30];     // 148  // src: FO4_PDB (confidence: medium) (CombatInventory::CurrentEquipment)
-    void* equippedItemArrayBuffer;            // 178  // src: FO4_PDB (confidence: high) CombatInventory::EquippedItemArray.pBuffer (cleared by Clear and ForceEquipmentUpdate right after the current equipment)
-    unsigned char _pad_180[0x8];
-    uint32_t equippedItemArraySize;           // 188  // src: FO4_PDB (confidence: high) CombatInventory::EquippedItemArray.iSize (empty test before the item equipped check, as in Fallout 4)
-    unsigned char _pad_18C[0x4];
+    clib::BSTArray<void> equippedItemArray;    // 178  BSTArray  // src: FO4_PDB (confidence: high) CombatInventory::EquippedItemArray (cleared by Clear and ForceEquipmentUpdate right after the current equipment) // size: src: FO4_PDB (confidence: high) CombatInventory::EquippedItemArray.iSize (empty test before the item equipped check, as in Fallout 4)
     unsigned char unk190[0x4];                // 190
     unsigned char updateTimer[0x4];           // 194  // src: FO4_PDB (confidence: medium) (CombatInventory::UpdateTimer)
     uint32_t updateTimerTargetTime;           // 198  // src: FO4_PDB (confidence: high) CombatInventory::UpdateTimer.fTargetTime (set to minus one in ForceEquipmentUpdate after the equipped array)

@@ -242,14 +242,14 @@ char NavMeshObstacleManager::AddObstaclesFor3DRecursive(NiAVObject* self, Struct
 unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
     SKD_FN(1404cb130);
     BSRecursiveLock_Lock(g_NavMeshObstacleManager_lock, 0);
-    unsigned keyCount = this->obstaclesToAddToUpdatesSize;  // src: GUESS (medium)
+    unsigned keyCount = this->obstaclesToAddToUpdates.size;  // src: GUESS (medium)
     if (keyCount) {
         u64 off = 0;
         u64 rem = keyCount;
         do {
             Struct_1404cb130_ref* ref = 0;  // src: GUESS (medium)
             char* held = 0;  // src: GUESS (medium)
-            char* keys = (char*)this->obstaclesToAddToUpdates;  // src: GUESS (medium)
+            char* keys = (char*)this->obstaclesToAddToUpdates.data;  // src: GUESS (medium)
             unsigned hash;  // src: GUESS (medium)
             BSCRC32_CRC_8Bytes(&hash, *(unsigned long long*)(keys + off));
             char* table = (char*)this->colObjToObstacleMap.entries;  // src: GUESS (medium)
@@ -275,7 +275,7 @@ unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
                         Struct_1404cb130_list* list = (Struct_1404cb130_list*)&this->obstaclesUpdates;  // src: GUESS (medium)
                         unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium)
                         unsigned cur = 0;  // src: GUESS (medium)
-                        unsigned count = (this->obstaclesUpdatesSize);  // src: GUESS (medium)
+                        unsigned count = (this->obstaclesUpdates.size);  // src: GUESS (medium)
                         bool doInsert = false;  // src: GUESS (medium)
                         if (count) {
                             while (idx == 0xFFFFFFFFu) {
@@ -316,8 +316,8 @@ unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
             --rem;
         } while (rem);
     }
-    if (this->obstaclesToAddToUpdates)
-        this->obstaclesToAddToUpdatesSize = 0;
+    if (this->obstaclesToAddToUpdates.data)
+        this->obstaclesToAddToUpdates.size = 0;
     _mm_lfence();
     DWORD tid = GetCurrentThreadId();  // src: GUESS (high)
     if (g_NavMeshObstacleManager_lock[0] == tid) {

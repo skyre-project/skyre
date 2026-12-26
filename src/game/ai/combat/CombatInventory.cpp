@@ -1577,9 +1577,9 @@ void CombatInventory::Clear() {
     try {
         CombatEquipment_Clear(&base->desiredEquipment);
         CombatEquipment_Clear(&base->currentEquipment);
-        char* refEntries = (char*)base->equippedItemArrayBuffer;  // src: GUESS (medium)
+        char* refEntries = (char*)base->equippedItemArray.data;  // src: GUESS (medium)
         if (refEntries) {
-            unsigned refCount = base->equippedItemArraySize;  // src: GUESS (medium)
+            unsigned refCount = base->equippedItemArray.size;  // src: GUESS (medium)
             if (refCount) {
                 unsigned refRemaining = refCount;  // src: GUESS (high)
                 do {
@@ -1591,8 +1591,8 @@ void CombatInventory::Clear() {
                     --refRemaining;
                 } while (refRemaining);
             }
-            ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&base->equippedItemArrayBuffer);
-            base->equippedItemArraySize = 0;
+            ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&base->equippedItemArray);
+            base->equippedItemArray.size = 0;
         }
         Struct_140823df0_arraySlot* arraySlot = (Struct_140823df0_arraySlot*)&base->inventoryArray;  // src: GUESS (medium)
         int arrayIdx = 7;  // src: GUESS (high)
@@ -1800,7 +1800,7 @@ bool CombatInventory::IsItemEquipped(CombatInventoryItem* key_arg /* src: GUESS 
     SKD_FN(140824770);
     CombatCandidateContext* self /* src: GUESS (high) */ = (CombatCandidateContext*)this;
     CombatInventoryItem* key = key_arg;  // src: GUESS (medium) search key, compared against entry qword [retyped key -> CombatInventoryItem: GUESS (confidence: low), read off the code]
-    unsigned int count = self->equippedItemCount;  // src: GUESS (high) element count at +0x188
+    unsigned int count = self->equippedItems.size;  // src: GUESS (high) element count at +0x188
     unsigned int i = 0;  // src: GUESS (high) loop index
     unsigned int found = 0xFFFFFFFF;  // src: GUESS (high) matched index, sentinel -1
     if (count) {
@@ -1809,7 +1809,7 @@ bool CombatInventory::IsItemEquipped(CombatInventoryItem* key_arg /* src: GUESS 
             found = i;
             unsigned int j = i;  // src: GUESS (medium) copy of current index
             i++;
-            if (((Struct_140824770_unk178_el*)self->equippedItems)[(size_t)j].unk00 != (unsigned long long)key)
+            if (((Struct_140824770_unk178_el*)self->equippedItems.data)[(size_t)j].unk00 != (unsigned long long)key)
                 found = 0xFFFFFFFF;
         } while (i < count);
     }
@@ -1826,7 +1826,7 @@ float CombatInventory::CalculateDesiredEquipmentScore(CombatInventoryItem* comba
     if (0.0f < combatItem->itemScore && CombatInventory_CheckMinimumRange(controller, combatItem)) {
         score = combatItem->itemScore;
         // gate at +0x188: skip the extra check when it is zero
-        if (!controller->equippedItemCount || CombatInventory_IsItemEquipped(controller, combatItem))
+        if (!controller->equippedItems.size || CombatInventory_IsItemEquipped(controller, combatItem))
             bonus = fCombatInventoryEquippedScoreBonus;
         score = score + bonus;
     }
@@ -1960,9 +1960,9 @@ void CombatInventory::ForceEquipmentUpdate() {
     SKD_FN(140825180);
     CombatInventory* self /* src: GUESS (medium) */ = this;
     CombatEquipment_Clear(&self->currentEquipment);
-    Ent* entries = (Ent*)self->equippedItemArrayBuffer;  // src: GUESS (medium)
+    Ent* entries = (Ent*)self->equippedItemArray.data;  // src: GUESS (medium)
     if (entries) {
-        unsigned int count = self->equippedItemArraySize;  // src: GUESS (medium)
+        unsigned int count = self->equippedItemArray.size;  // src: GUESS (medium)
         if (count) {
             size_t remaining = count;  // src: GUESS (high)
             do {
@@ -1974,7 +1974,7 @@ void CombatInventory::ForceEquipmentUpdate() {
                 --remaining;
             } while (remaining);
         }
-        self->equippedItemArraySize = 0;
+        self->equippedItemArray.size = 0;
     }
     // 0xBF800000 is the IEEE-754 bit pattern for -1.0f.
     self->updateTimerTargetTime = 0xBF800000u;
@@ -2073,7 +2073,7 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
     CombatEquipment_SaveGame((char*)((Struct_140825510_a1_2*)this)->unk148, a2, 0, 0);
 
     char* arr178 = (char*)((Struct_140825510_a1_2*)this)->unk178;
-    unsigned int n178 = arr178 ? this->equippedItemArraySize : 0;
+    unsigned int n178 = arr178 ? this->equippedItemArray.size : 0;
     a2->SaveVariableSizedValue(n178, 0, 0);
     if (n178) {
         uintptr_t off = 0;

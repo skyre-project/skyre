@@ -473,5 +473,5 @@ extern "C" bool sub_1404e7920(Struct_1404e7920_self* self /* src: GUESS (medium)
         }
         self->unk1B8 = 0;
     }
-    return outResult->nodeCount != 0;
+    return outResult->nodes.size != 0;
 }

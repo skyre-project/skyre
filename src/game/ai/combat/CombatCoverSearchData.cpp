@@ -205,7 +205,7 @@ void CombatCoverSearchData::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (mediu
 
     // element array: data pointer at +0x38, count at +0x48
     char* elements = (char*)&self->secondaryThreatArray;  // src: GUESS (medium)
-    unsigned count = elements ? self->secondaryThreatArraySize : 0;  // src: GUESS (medium)
+    unsigned count = elements ? self->secondaryThreatArray.size : 0;  // src: GUESS (medium)
     buf->SaveVariableSizedValue(count, 0, 0);
     if (count) {
         uintptr_t offset = 0;

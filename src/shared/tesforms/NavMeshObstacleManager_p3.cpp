@@ -563,7 +563,7 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
 
     HashMapW map;
     {
-        unsigned count = this->processedTasksSize;
+        unsigned count = this->processedTasks.size;
         unsigned cap;
         if (count) {
             cap = 1;
@@ -602,9 +602,9 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
 
     {
         void* ctx[3] = {&A, &Q, &map};
-        unsigned n = this->processedTasksSize;
+        unsigned n = this->processedTasks.size;
         if (n) {
-            char** it = (char**)this->processedTasks;
+            char** it = (char**)this->processedTasks.data;
             char** end = it + n;
             for (; it != end; ++it) {
                 if (sub_1404d3320(ctx, *it) != 1)

@@ -44,40 +44,15 @@ struct NavMeshObstacleManager : public BSTSingletonSDM, public BSTEventSink {
     uint8_t updateAllObstacles;               // 09  std::uint8_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::bUpdateAllObstacles (old: unk09)
     unsigned char _pad_A[0x6];
     clib::BSTScatterTable formIDMap;          // 10  BSTScatterTable  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::FormIDMap (form ID table searched by the same removed and new reference functions)
-    uint64_t queuedRefsToAdds;                // 40  std::uint64_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::QueuedRefsToAddA (AddObstacleForReference appends to it and ProcessNewReferences walks it)
-    unsigned char _pad_48[0x8];
-    uint32_t queuedRefsToAddsSize;            // 50  std::uint32_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::QueuedRefsToAddA.iSize (size of the queued additions array)
-    unsigned char _pad_54[0x4];
-    uint64_t queuedRefsToRemoves;             // 58  std::uint64_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::QueuedRefsToRemoveA (form IDs queued by RemoveObstacleForReference and processed later)
-    uint32_t queuedRefsToRemovesAllocSize;    // 60  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::QueuedRefsToRemoveA.iAllocSize (capacity of the queued removals array when appending)
-    unsigned char _pad_64[0x4];
-    uint32_t queuedRefsToRemovesSize;         // 68  std::uint32_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::QueuedRefsToRemoveA.iSize (size of the queued removals array)
-    unsigned char _pad_6C[0x4];
-    uint64_t obstaclesUpdates;                // 70  std::uint64_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::ObstaclesUpdateA (obstacles walked by ProcessMovingReferences in both games)
-    unsigned char _pad_78[0x8];
-    uint32_t obstaclesUpdatesSize;            // 80  std::uint32_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::ObstaclesUpdateA.iSize (size of the array of obstacles checked for movement)
-    unsigned char _pad_84[0x4];
-    uint64_t obstaclesToAddToUpdates;         // 88  std::uint64_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::ObstaclesToAddToUpdateA (AddObstacleToUpdateList appends, ProcessActivatedObstacles drains)
-    unsigned char _pad_90[0x8];
-    uint32_t obstaclesToAddToUpdatesSize;     // 98  std::uint32_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::ObstaclesToAddToUpdateA.iSize (size of the array of activated objects)
-    unsigned char _pad_9C[0x4];
-    uint64_t obstaclesToRemoveFromUpdates;    // A0  std::uint64_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::ObstaclesToRemoveFromUpdateA (array drained by ProcessDeactivatedObstacles in both games)
-    unsigned char _pad_A8[0x8];
-    uint32_t obstaclesToRemoveFromUpdatesSize; // B0  std::uint32_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::ObstaclesToRemoveFromUpdateA.iSize (size of the array of deactivated objects)
-    unsigned char _pad_B4[0x4];
+    clib::BSTArray<void> queuedRefsToAdds;    // 40  BSTArray  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::QueuedRefsToAddA (AddObstacleForReference appends to it and ProcessNewReferences walks it) // size: src: FO4_PDB (confidence: high) NavMeshObstacleManager::QueuedRefsToAddA.iSize (size of the queued additions array)
+    clib::BSTArray<void> queuedRefsToRemoves;    // 58  BSTArray  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::QueuedRefsToRemoveA (form IDs queued by RemoveObstacleForReference and processed later) // size: src: FO4_PDB (confidence: high) NavMeshObstacleManager::QueuedRefsToRemoveA.iSize (size of the queued removals array); capacity: src: FO4_PDB (confidence: high) NavMeshObstacleManager::QueuedRefsToRemoveA.iAllocSize (capacity of the queued removals array when appending)
+    clib::BSTArray<void> obstaclesUpdates;    // 70  BSTArray  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::ObstaclesUpdateA (obstacles walked by ProcessMovingReferences in both games) // size: src: FO4_PDB (confidence: high) NavMeshObstacleManager::ObstaclesUpdateA.iSize (size of the array of obstacles checked for movement)
+    clib::BSTArray<void> obstaclesToAddToUpdates;    // 88  BSTArray  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::ObstaclesToAddToUpdateA (AddObstacleToUpdateList appends, ProcessActivatedObstacles drains) // size: src: FO4_PDB (confidence: high) NavMeshObstacleManager::ObstaclesToAddToUpdateA.iSize (size of the array of activated objects)
+    clib::BSTArray<void> obstaclesToRemoveFromUpdates;    // A0  BSTArray  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::ObstaclesToRemoveFromUpdateA (array drained by ProcessDeactivatedObstacles in both games) // size: src: FO4_PDB (confidence: high) NavMeshObstacleManager::ObstaclesToRemoveFromUpdateA.iSize (size of the array of deactivated objects)
     clib::BSTScatterTable colObjToObstacleMap; // B8  BSTScatterTable  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::ColObjToObstacleMap (collision object to obstacle table used by the same functions)
-    uint64_t queuedClosedDoors;               // E8  std::uint64_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::QueuedClosedDoorA (OnDoorClose appends, ProcessClosedDoors consumes, IsDoorInLists searches)
-    unsigned char _pad_F0[0x8];
-    uint32_t queuedClosedDoorsSize;           // F8  std::uint32_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::QueuedClosedDoorA.iSize (size of the queued closed doors array in IsDoorInLists)
-    unsigned char _pad_FC[0x4];
-    uint64_t queuedOpenDoors;                 // 100  std::uint64_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::QueuedOpenDoorA (OnDoorClose removes the door from it in both games)
-    unsigned char _pad_108[0x8];
-    uint32_t queuedOpenedDoorCount;           // 110  std::uint32_t  // src: GUESS (confidence: medium) (count of the door ids ProcessPendingKeys walks and then zeroes)
-    unsigned char _pad_114[0x4];
-    uint64_t queuedRemovedDoors;              // 118  std::uint64_t  // src: GUESS (confidence: medium) (handles removed from the open and closed door tables, then the count is zeroed)
-    unsigned char _pad_120[0x8];
-    uint32_t queuedRemovedDoorCount;          // 128  std::uint32_t  // src: GUESS (confidence: medium) (loop bound over the handles removed from both door tables, then zeroed)
-    unsigned char _pad_12C[0x4];
+    clib::BSTArray<void> queuedClosedDoors;    // E8  BSTArray  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::QueuedClosedDoorA (OnDoorClose appends, ProcessClosedDoors consumes, IsDoorInLists searches) // size: src: FO4_PDB (confidence: high) NavMeshObstacleManager::QueuedClosedDoorA.iSize (size of the queued closed doors array in IsDoorInLists)
+    clib::BSTArray<void> queuedOpenDoors;     // 100  BSTArray  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::QueuedOpenDoorA (OnDoorClose removes the door from it in both games) // size: src: GUESS (confidence: medium) (count of the door ids ProcessPendingKeys walks and then zeroes)
+    clib::BSTArray<void> queuedRemovedDoors;    // 118  BSTArray  // src: GUESS (confidence: medium) (handles removed from the open and closed door tables, then the count is zeroed) // size: src: GUESS (confidence: medium) (loop bound over the handles removed from both door tables, then zeroed)
     uint8_t unk130[8];                        // 130  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     uint8_t openDoorObstacles[4];             // 138  std::uint8_t [0x4]  // src: GUESS (confidence: medium) (door table; ProcessClosedDoors moves a door from here to the closed table)
     uint32_t unk13C;                          // 13C  std::uint32_t
@@ -105,15 +80,8 @@ struct NavMeshObstacleManager : public BSTSingletonSDM, public BSTEventSink {
     void* currentNavMeshTaskMapTerminator;    // 1C0  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::CurrentNavMeshTaskMap.pTerminator (end of chain marker of the navmesh task table)
     unsigned char _pad_1C8[0x8];
     uint64_t currentNavMeshTaskMapTable;      // 1D0  std::uint64_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::CurrentNavMeshTaskMap.pTable (bucket array of the navmesh task table)
-    uint64_t backgroundTasks;                 // 1D8  std::uint64_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::BackgroundTasks (array freed by DeleteCurrentTasks after the processed tasks)
-    uint32_t unk1E0;                          // 1E0  std::uint32_t
-    unsigned char _pad_1E4[0x4];
-    uint32_t backgroundTasksSize;             // 1E8  std::uint32_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::BackgroundTasks.iSize (size cleared by DeleteCurrentTasks with that array)
-    unsigned char _pad_1EC[0x4];
-    uint64_t processedTasks;                  // 1F0  std::uint64_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::ProcessedTasks (AddProcessedTask appends and SwapNavmeshes walks it)
-    unsigned char _pad_1F8[0x8];
-    uint32_t processedTasksSize;              // 200  std::uint32_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::ProcessedTasks.iSize (size of the processed tasks array)
-    unsigned char _pad_204[0x4];
+    clib::BSTArray<void> backgroundTasks;     // 1D8  BSTArray  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::BackgroundTasks (array freed by DeleteCurrentTasks after the processed tasks) // size: src: FO4_PDB (confidence: high) NavMeshObstacleManager::BackgroundTasks.iSize (size cleared by DeleteCurrentTasks with that array)
+    clib::BSTArray<void> processedTasks;      // 1F0  BSTArray  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::ProcessedTasks (AddProcessedTask appends and SwapNavmeshes walks it) // size: src: FO4_PDB (confidence: high) NavMeshObstacleManager::ProcessedTasks.iSize (size of the processed tasks array)
     uint64_t processedTaskLock;               // 208  std::uint64_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::ProcessedTaskLock (old: unk208)
     clib::BSTArray<void> pendingEdgeUpdates;  // 210  BSTArray<void>  // src: GUESS (confidence: medium) (edges recorded by LinkOpenEdges, later handed to navmesh tasks)
     uint8_t pendingLinks[16];                 // 228  std::uint8_t [0x10]  // src: GUESS (confidence: medium) (array of pending links that LinkOpenEdges drops once they resolve)
@@ -175,22 +143,22 @@ static_assert(sizeof(NavMeshObstacleManager) == 0x248, "NavMeshObstacleManager l
 static_assert(offsetof(NavMeshObstacleManager, updateAllObstacles) == 0x09, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, formIDMap) == 0x10, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, queuedRefsToAdds) == 0x40, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, queuedRefsToAddsSize) == 0x50, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, queuedRefsToAdds.size) == 0x50, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, queuedRefsToRemoves) == 0x58, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, queuedRefsToRemovesSize) == 0x68, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, queuedRefsToRemoves.size) == 0x68, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, obstaclesUpdates) == 0x70, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, obstaclesUpdatesSize) == 0x80, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, obstaclesUpdates.size) == 0x80, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, obstaclesToAddToUpdates) == 0x88, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, obstaclesToAddToUpdatesSize) == 0x98, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, obstaclesToAddToUpdates.size) == 0x98, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, obstaclesToRemoveFromUpdates) == 0xA0, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, obstaclesToRemoveFromUpdatesSize) == 0xB0, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, obstaclesToRemoveFromUpdates.size) == 0xB0, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, colObjToObstacleMap) == 0xB8, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, queuedClosedDoors) == 0xE8, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, queuedClosedDoorsSize) == 0xF8, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, queuedClosedDoors.size) == 0xF8, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, queuedOpenDoors) == 0x100, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, queuedOpenedDoorCount) == 0x110, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, queuedOpenDoors.size) == 0x110, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, queuedRemovedDoors) == 0x118, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, queuedRemovedDoorCount) == 0x128, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, queuedRemovedDoors.size) == 0x128, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, unk130) == 0x130, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, openDoorObstacles) == 0x138, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, unk13C) == 0x13C, "NavMeshObstacleManager layout");
@@ -215,10 +183,10 @@ static_assert(offsetof(NavMeshObstacleManager, unk1BC) == 0x1BC, "NavMeshObstacl
 static_assert(offsetof(NavMeshObstacleManager, currentNavMeshTaskMapTerminator) == 0x1C0, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, currentNavMeshTaskMapTable) == 0x1D0, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, backgroundTasks) == 0x1D8, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, unk1E0) == 0x1E0, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, backgroundTasksSize) == 0x1E8, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, backgroundTasks.capacity) == 0x1E0, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, backgroundTasks.size) == 0x1E8, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, processedTasks) == 0x1F0, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, processedTasksSize) == 0x200, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, processedTasks.size) == 0x200, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, processedTaskLock) == 0x208, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, pendingEdgeUpdates) == 0x210, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, pendingLinks) == 0x228, "NavMeshObstacleManager layout");

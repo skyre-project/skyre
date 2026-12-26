@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 extern "C" void* sub_1411d2ef0(const _A0xaf90dab6__CheckEndReachedFunctorMapper* self, unsigned int index) {
-    if (index < (const unsigned int)self->functorCount)
-        return (((void* const*)self->functors))[index];
+    if (index < (const unsigned int)self->functors.size)
+        return (((void* const*)self->functors.data))[index];
     return 0;
 }

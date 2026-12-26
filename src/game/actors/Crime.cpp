@@ -572,20 +572,20 @@ unsigned char Crime::ShouldCrimeBeRemoved() {
     }
     char* lock = (char*)&record->actorHandleLock;  // src: GUESS (medium) (read lock inside the record)
     BSReadWriteLock_LockForRead(lock);
-    unsigned n = record->actorHandleCount;  // src: GUESS (medium) (handle list count)
+    unsigned n = record->actorHandles.size;  // src: GUESS (medium) (handle list count)
     if (n) {
         bool ok = true;  // src: GUESS (medium)
         unsigned i = 0;  // src: GUESS (medium)
         while (ok) {
             Struct_1407b7550_actor* actor = 0;  // src: GUESS (medium)
-            sub_14018ff80(&((unsigned int*)record->actorHandles)[i], &actor);
+            sub_14018ff80(&((unsigned int*)record->actorHandles.data)[i], &actor);
             if (!actor || !((TESObjectREFR*)actor)->IsDead(true))
                 ok = false;
             else if (char* proc = actor->unkF8)  // src: GUESS (medium) (actor's current process)
                 if (sub_140701340((AIProcess*)proc) == (char*)record)
                     ok = false;
             ReleaseRef((TESObjectREFR*)actor);
-            if (++i >= record->actorHandleCount)
+            if (++i >= record->actorHandles.size)
                 break;
         }
         if (ok)

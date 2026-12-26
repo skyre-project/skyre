@@ -141,7 +141,7 @@ void BGSProcedureTreeRandom::Process(uint64_t** arContext /* name src: FO4_PDB *
         if (stepList->permutationArrayIndex < stepList->permutationA.size) {
             while (true) {
                 uint32_t idx = ((unsigned int (*)(char*))(*(const BGSProcedureTreeRandomExecState_vtbl**)((char*)stepList))->vf9)((char*)stepList);
-                BGSProcedureTreeProcedure* candidate = (BGSProcedureTreeProcedure*)((char**)this->children)[idx];  // src: GUESS (medium) candidate step
+                BGSProcedureTreeProcedure* candidate = (BGSProcedureTreeProcedure*)((char**)this->children.data)[idx];  // src: GUESS (medium) candidate step
                 if (candidate->Validate((void*)arContext)) {
                     if (TESCondition_IsTrue_a6e70((char*)&candidate->conditions[0], (char*)&evalParams)) {
                         chosen = candidate;
@@ -162,7 +162,7 @@ void BGSProcedureTreeRandom::Process(uint64_t** arContext /* name src: FO4_PDB *
         }
     } else {
         uint32_t idx = ((unsigned int (*)(char*))(*(const BGSProcedureTreeRandomExecState_vtbl**)((char*)stepList))->vf9)((char*)stepList);
-        chosen = (BGSProcedureTreeProcedure*)((char**)this->children)[idx];
+        chosen = (BGSProcedureTreeProcedure*)((char**)this->children.data)[idx];
     }
 
     bool needComplete = false;  // src: GUESS (medium) set when the step must be finished
@@ -224,7 +224,7 @@ char* BGSProcedureTreeRandom::GetTreeEntry() {
     u64 found = BSTScatterTable_Lookup_5d070((char*)mgr, (u64*)keyPtr);  // src: GUESS (medium) lookup result
     if (found)
         entry = (Struct_14048c740_entry*)((IBSTCreator*)found)->CreateImpl();
-    BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize((char*)&entry->unk18, this->childCount);  // src: GUESS (low)
+    BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize((char*)&entry->unk18, this->children.size);  // src: GUESS (low)
     BGSProcedureTreeRandomExecState_CreateNewPermutation((char*)entry);  // src: GUESS (low)
     return (char*)entry;  // src: GUESS (low)
 }

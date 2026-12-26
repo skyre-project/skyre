@@ -17,14 +17,8 @@ struct PathingRequestHeap {
     unsigned char _pad_14[0x4];
     uint32_t capacity;                        // 18  std::uint32_t  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     uint32_t lockCount;                       // 1C  std::uint32_t  // src: GUESS (confidence: high) (spin lock count beside the owner thread id at 0x18, which is misnamed capacity)
-    void* retiredStates;                      // 20  // src: GUESS (confidence: medium) (old detection states of processed items, moved to the free pool next pass)
-    unsigned char _pad_28[0x8];
-    uint32_t retiredStateCount;               // 30  std::uint32_t  // src: GUESS (confidence: medium) (count of replaced detection states, emptied at the start of each pass)
-    unsigned char _pad_34[0x4];
-    void* freeStates;                         // 38  // src: GUESS (confidence: medium) (pool of detection state objects reused for new requests)
-    unsigned char _pad_40[0x8];
-    uint32_t freeStateCount;                  // 48  std::uint32_t  // src: GUESS (confidence: medium) (count of pooled detection states; one is popped per request before allocating)
-    unsigned char _pad_4C[0x4];
+    clib::BSTArray<void> retiredStates;       // 20  BSTArray  // src: GUESS (confidence: medium) (old detection states of processed items, moved to the free pool next pass) // size: src: GUESS (confidence: medium) (count of replaced detection states, emptied at the start of each pass)
+    clib::BSTArray<void> freeStates;          // 38  BSTArray  // src: GUESS (confidence: medium) (pool of detection state objects reused for new requests) // size: src: GUESS (confidence: medium) (count of pooled detection states; one is popped per request before allocating)
 };
 
 static_assert(sizeof(PathingRequestHeap) == 0x50, "PathingRequestHeap layout");
@@ -33,6 +27,6 @@ static_assert(offsetof(PathingRequestHeap, count) == 0x10, "PathingRequestHeap l
 static_assert(offsetof(PathingRequestHeap, capacity) == 0x18, "PathingRequestHeap layout");
 static_assert(offsetof(PathingRequestHeap, lockCount) == 0x1C, "PathingRequestHeap layout");
 static_assert(offsetof(PathingRequestHeap, retiredStates) == 0x20, "PathingRequestHeap layout");
-static_assert(offsetof(PathingRequestHeap, retiredStateCount) == 0x30, "PathingRequestHeap layout");
+static_assert(offsetof(PathingRequestHeap, retiredStates.size) == 0x30, "PathingRequestHeap layout");
 static_assert(offsetof(PathingRequestHeap, freeStates) == 0x38, "PathingRequestHeap layout");
-static_assert(offsetof(PathingRequestHeap, freeStateCount) == 0x48, "PathingRequestHeap layout");
+static_assert(offsetof(PathingRequestHeap, freeStates.size) == 0x48, "PathingRequestHeap layout");

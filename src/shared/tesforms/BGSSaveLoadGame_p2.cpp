@@ -754,7 +754,7 @@ SaveLoadManagerState* BGSSaveLoadGame::Construct_140615280() {
     BGSSaveLoadFormIDMap_ctor(&self->formIDMap);
     BGSSaveLoadHistory_ctor(&self->saveLoadHistory);
     BSTArrayHeapAllocator_ctor(&self->loadFormData);
-    BSTArrayBase_ctor(&self->loadFormDataCount);
+    BSTArrayBase_ctor(&self->loadFormData.size);
     self->previousChangeMap = 0;
     self->loadingFileVersion = 0xff;
     self->queuedCount = 1;
