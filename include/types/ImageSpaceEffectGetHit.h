@@ -47,9 +47,7 @@ struct ImageSpaceEffectGetHit : public ImageSpaceEffect {
     // flat union member was: const ImageSpaceEffectGetHit_vtbl* vtbl;      // classhdr: vtable access
 
     unsigned char _pad_90[0x8];
-    uint8_t buffers[32];                      // 98  std::uint8_t [0x20]  // src: FO4_PDB (confidence: high) ImageSpaceEffectGetHit::pBufferA (first texture borrowed in BorrowTextures in both games)
-    uint8_t unkB8[32];                        // B8  std::uint8_t [0x20]
-    uint8_t unkD8[32];                        // D8  std::uint8_t [0x20]
+    clib::ImageSpaceTexture buffers[3];       // 98  // src: FO4_PDB (confidence: high) ImageSpaceEffectGetHit::pBufferA (three textures built and released as one array)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ImageSpaceEffectGetHit* Construct();           // sub_141582a10
@@ -73,5 +71,3 @@ static_assert(offsetof(ImageSpaceEffectGetHit, pad89) == 0x89, "ImageSpaceEffect
 static_assert(offsetof(ImageSpaceEffectGetHit, pad8A) == 0x8A, "ImageSpaceEffectGetHit layout");
 static_assert(offsetof(ImageSpaceEffectGetHit, pad8C) == 0x8C, "ImageSpaceEffectGetHit layout");
 static_assert(offsetof(ImageSpaceEffectGetHit, buffers) == 0x98, "ImageSpaceEffectGetHit layout");
-static_assert(offsetof(ImageSpaceEffectGetHit, unkB8) == 0xB8, "ImageSpaceEffectGetHit layout");
-static_assert(offsetof(ImageSpaceEffectGetHit, unkD8) == 0xD8, "ImageSpaceEffectGetHit layout");

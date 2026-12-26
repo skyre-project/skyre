@@ -4,6 +4,7 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
+#include "types/_nested.h"
 #include "skd.h"
 
 struct CombatThreat;  // classhdr: method type
@@ -15,7 +16,7 @@ struct Actor;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct CombatThreatMap {
-    SKD_METHOD CombatThreat* Construct();               // sub_140864150
+    SKD_METHOD CombatThreatMap* Construct();               // sub_140864150
     SKD_METHOD void UpdateThreats();                    // sub_140864270
     SKD_METHOD void RemoveThreat(TESForm* form /* src: GUESS (high) */); // sub_140864490
     SKD_METHOD void AddThreat(Projectile* obj /* src: GUESS (medium) */); // sub_140864600
@@ -28,13 +29,7 @@ struct CombatThreatMap {
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* a2, void* a3__p, void* a4__p); // sub_140864dd0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0x8];
-    unsigned char threatMap[0x4];            // 08  // src: FO4_PDB (confidence: high) CombatThreatMap::ThreatMap (hash map locked and popped by form ID in RemoveThreat in both games)
-    uint32_t threatsCapacity;                // 0C  // src: GUESS (confidence: medium) (size of the threats hash table; key hash is masked with it minus one)
-    unsigned char _pad_10[0x8];
-    void* threatsSentinel;                   // 18  // src: GUESS (confidence: medium) (end-of-chain marker compared while walking the threats hash chains)
-    unsigned char _pad_20[0x8];
-    void* threatsEntries;                    // 28  // src: GUESS (confidence: medium) (entry array of the threats hash map at 0x08, walked on form ID lookup)
+    clib::BSTScatterTable threatMap;         // 00  BSTScatterTable  // src: FO4_PDB (confidence: high) CombatThreatMap::ThreatMap (hash map locked and popped by form ID in RemoveThreat; walked on form ID lookup)
     unsigned char lock[0x8];                 // 30  // src: FO4_PDB (confidence: medium) (CombatThreatMap::Lock)
     float lastThreatAddTime;                 // 38  // src: GUESS (confidence: medium) (set to the AI timer whenever AddThreat adds or refreshes a threat)
 };
