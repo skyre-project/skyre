@@ -137,16 +137,15 @@ TESRegionData* TESRegionDataList::Find(int key /* src: GUESS (medium) */) {
 }
 
 // sub_140251470  name: TESRegionDataList::Validate  // src: FO4_PDB (TESRegionDataList::Validate, exact hash of the masked bytes, unique on both sides)
-// sub_140251470: iterate *a1 while vfunc[+0x38](*a1) is nonzero; return 0 on first false, else 1.
+// sub_140251470: 0 as soon as the first entry's data is not valid, else 1. The original never moves on to the next
+//   entry: a list whose first entry is valid keeps it in this loop.
 char TESRegionDataList::Validate() {
     SKD_FN(140251470);
-    TESRegionDataList* iter /* src: GUESS (low) */ = this;
-    if (iter) {
-        while (iter->item) {
-            char keepGoing = (*(char (**)(void*))(*(char**)iter->item + 0x38))(iter->item);  // src: GUESS (medium)
-            if (!keepGoing)
-                return keepGoing;  // src: GUESS (low)
-        }
+    for (TESRegionDataList* list = this; list;) {
+        TESRegionData* data = list->item;
+        if (!data) break;
+        char isValid = (*(char (**)(void*))(*(char**)data + 0x38))(data);  // src: GUESS (medium)
+        if (!isValid) return isValid;
     }
     return 1;
 }
