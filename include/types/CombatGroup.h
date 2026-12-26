@@ -102,44 +102,44 @@ struct CombatGroup {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
     clib::BSTArray<void> targetArray;         // 08  BSTArray  // src: FO4_PDB (confidence: high) CombatGroup::TargetArray (records walked where FO4 walks the target array) // size: src: FO4_PDB (confidence: high) CombatGroup::TargetArray.iSize (loop bound over the targets in matched functions)
-    char* memberArray;                       // 20  // src: FO4_PDB (confidence: high) CombatGroup::MemberArray (records walked where FO4 walks the member array)
-    unsigned char unk28[0x8];                // 28
-    uint32_t memberArraySize;                // 30  // src: FO4_PDB (confidence: high) CombatGroup::MemberArray.iSize (loop bound over the members in matched functions)
-    unsigned char _pad_34[0x4];
+    clib::BSTArray<void> memberArray;        // 20  BSTArray  // src: FO4_PDB (confidence: high) CombatGroup::MemberArray (walked where Fallout 4 walks the member array, its size is the loop bound)
     CombatGroupDetectionListener* detectionListener; // 38  // src: FO4_PDB (confidence: medium) (CombatGroup::spDetectionListener)
-    unsigned char unk40[0x8];                // 40
-    unsigned char unk48[0x8];                // 48
+    clib::AITimer unk40;                // 40
+    clib::AITimer unk48;                // 48
     clib::AITimer combatStrengthTimer;        // 50  AITimer  // src: FO4_PDB (confidence: high) CombatGroup::CombatStrengthTimer (stamped with the AI time at the end of UpdateCombatStrength)
-    unsigned char unk58[0x58];               // 58
-    unsigned char unkB0[0x8];                // B0
-    unsigned char unkB8[0x8];                // B8
-    unsigned char unkC0[0x8];                // C0
+    clib::AITimer dialogueTimers[11];         // 58  // src: GUESS (confidence: medium) (SaveGame writes eleven timers in a loop; the start of a search sets the first two from the detection dialogue idle times) (old: unk58)
+    clib::AITimer updateTimer;               // B0  // src: FO4_PDB (confidence: medium) CombatGroup::UpdateTimer (Update stamps it after the pass over targets and members, one second apart)
+    clib::AITimer combatMusicUpdateTimer;    // B8  // src: FO4_PDB (confidence: high) CombatGroup::CombatMusicUpdateTimer (runs for fCombatMusicGroupThreatRatioTimer, then the combat music state is worked out)
+    clib::AITimer stealthPointUpdateTimer;   // C0  // src: FO4_PDB (confidence: high) CombatGroup::StealthPointUpdateTimer (Update drains and regenerates stealth points when it has run out)
     float memberCombatStrength;              // C8  // src: FO4_PDB (confidence: high) CombatGroup::fMemberCombatStrength (sum of member combat strength, returned by GetMemberCombatStrength)
     float unkCC;                             // CC
-    float unkD0;                             // D0
-    float targetCombatStrength;              // D4  // src: FO4_PDB (confidence: medium) CombatGroup::fTargetCombatStrength (combat strength of the targets worked out in UpdateCombatStrength)
-    int32_t searchCount;                     // D8  // src: FO4_PDB (confidence: medium) (CombatGroup::uiSearchCount)
+    float targetCombatStrength;              // D0  // src: FO4_PDB (confidence: high) CombatGroup::fTargetCombatStrength (sum over the targets in UpdateCombatStrength; the music compares the members' strength with it)
+    float averageTargetCombatStrength;       // D4  // src: GUESS (confidence: high) (targetCombatStrength divided by the number of targets counted) (old: targetCombatStrength)
+    uint32_t searchCount;                     // D8  // src: FO4_PDB (confidence: medium) (CombatGroup::uiSearchCount)
     unsigned char _pad_DC[0x4];
     void* pathingLOSGridMap;                 // E0  // src: FO4_PDB (confidence: high) CombatGroup::spPathingLOSGridMap (released first in ClearSearch as in FO4)
-    unsigned char searchUpdateTimerStartTime[0x4]; // E8  // src: FO4_PDB (confidence: high) CombatGroup::SearchUpdateTimer.fStartTime (first search timer saved after the searching member)
-    int32_t searchUpdateTimerTargetTime;     // EC  // src: FO4_PDB (confidence: high) CombatGroup::SearchUpdateTimer.fTargetTime (reset in ClearSearch where FO4 resets the first search timer)
-    unsigned char searchAreaUpdateTimerStartTime[0x4]; // F0  // src: FO4_PDB (confidence: high) CombatGroup::SearchAreaUpdateTimer.fStartTime (second search timer, saved before the search start stamp)
-    int32_t searchAreaUpdateTimerTargetTime; // F4  // src: FO4_PDB (confidence: high) CombatGroup::SearchAreaUpdateTimer.fTargetTime (reset in ClearSearch where FO4 resets the second search timer)
+    clib::AITimer searchUpdateTimer;         // E8  // src: FO4_PDB (confidence: high) CombatGroup::SearchUpdateTimer (first search timer saved after the searching member, reset in ClearSearch)
+    clib::AITimer searchAreaUpdateTimer;     // F0  // src: FO4_PDB (confidence: high) CombatGroup::SearchAreaUpdateTimer (second search timer, saved before the search start stamp, reset in ClearSearch)
     float searchStartedTimeStamp;            // F8  // src: FO4_PDB (confidence: medium) (CombatGroup::fSearchStartedTimeStamp)
     uint32_t searchingMemberHandle;          // FC  // src: FO4_PDB (confidence: high) CombatGroup::hSearchingMember (actor handle saved first in the search block)
-    float searchCenter;                      // 100  // src: FO4_PDB (confidence: medium) (CombatGroup::SearchCenter)
-    float searchCenterPointY;                // 104  // src: FO4_PDB (confidence: high) CombatGroup::SearchCenter.Point.y (reset from the zero point in ClearSearch)
-    float searchCenterPointZ;                // 108  // src: FO4_PDB (confidence: high) CombatGroup::SearchCenter.Point.z (reset from the zero point in ClearSearch)
+    clib::NiPoint3 searchCenter;             // 100  NiPoint3  // src: FO4_PDB (confidence: high) CombatGroup::SearchCenter.Point (reset from the zero point in ClearSearch)
     unsigned char _pad_10C[0x4];
     void* searchCenterSpace;                 // 110  // src: FO4_PDB (confidence: high) CombatGroup::SearchCenter.pSpace (cleared right after the search centre point)
-    int32_t searchRadius;                    // 118  // src: FO4_PDB (confidence: high) CombatGroup::fSearchRadius (cleared with the search state and saved after the search centre)
+    float searchRadius;                      // 118  // src: FO4_PDB (confidence: high) CombatGroup::fSearchRadius (cleared with the search state and saved after the search centre)
     unsigned char _pad_11C[0x4];
     clib::BSTArray<void> searchLocations;     // 120  BSTArray  // src: FO4_PDB (confidence: high) CombatGroup::SearchLocations (array read by FindSearchLocation and InvestigatedSearchLocation) // size: src: FO4_PDB (confidence: high) CombatGroup::SearchLocations.iSize (loop bound over the search locations)
     clib::BSTArray<void> searchTeleportDoors;    // 138  BSTArray  // src: FO4_PDB (confidence: high) CombatGroup::SearchTeleportDoors (12 byte door records scanned by FindSearchDoor) // size: src: FO4_PDB (confidence: high) CombatGroup::SearchTeleportDoors.iSize (loop bound over those door records)
-    int32_t initializedMemberCount;          // 150  // src: FO4_PDB (confidence: high) CombatGroup::uiInitializedMemberCount (zeroed and counted per member in UpdateCounts as in FO4)
-    int32_t fleeingMemberCount;              // 154  // src: FO4_PDB (confidence: high) CombatGroup::uiFleeingMemberCount (counts members that are fleeing and should flee)
-    int32_t nonFleeingMemberCount;           // 158  // src: FO4_PDB (confidence: high) CombatGroup::uiNonFleeingMemberCount (counts the other members in UpdateCounts)
-    unsigned char unk15C[0x4];               // 15C
+    uint32_t initializedMemberCount;          // 150  // src: FO4_PDB (confidence: high) CombatGroup::uiInitializedMemberCount (zeroed and counted per member in UpdateCounts as in FO4)
+    uint32_t fleeingMemberCount;              // 154  // src: FO4_PDB (confidence: high) CombatGroup::uiFleeingMemberCount (counts members that are fleeing and should flee)
+    uint32_t nonFleeingMemberCount;           // 158  // src: FO4_PDB (confidence: high) CombatGroup::uiNonFleeingMemberCount (counts the other members in UpdateCounts)
+    uint8_t combatMusicState;                // 15C  // src: FO4_PDB (confidence: high) CombatGroup::cCombatMusicState (0xFF until the music timer has run, then set from the threat ratio)
+    unsigned char _pad_15D[0x3];
     uint32_t lock;                           // 160  // src: FO4_PDB (confidence: medium) (CombatGroup::Lock)
 };
+static_assert(offsetof(CombatGroup, detectionListener) == 0x38, "CombatGroup layout");
+static_assert(offsetof(CombatGroup, updateTimer) == 0xB0, "CombatGroup layout");
+static_assert(offsetof(CombatGroup, targetCombatStrength) == 0xD0, "CombatGroup layout");
+static_assert(offsetof(CombatGroup, searchUpdateTimer) == 0xE8, "CombatGroup layout");
+static_assert(offsetof(CombatGroup, searchRadius) == 0x118, "CombatGroup layout");
+static_assert(offsetof(CombatGroup, combatMusicState) == 0x15C, "CombatGroup layout");
 static_assert(offsetof(CombatGroup, lock) == 0x160, "CombatGroup layout");

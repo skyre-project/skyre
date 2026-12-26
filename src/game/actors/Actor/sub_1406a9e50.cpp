@@ -32,7 +32,7 @@
 #include "types/HighProcessData.h"
 #include "types/CombatController.h"
 #include "types/BSFaceGenAnimationData.h"
-#include "types/ActorTrackedEntryRecord.h"
+#include "types/CombatGroup.h"
 #include "types/ActorState.h"
 #include "types/Actor.h"
 #include "types/TESPackage.h"
@@ -803,7 +803,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
     }
 
     {
-        ActorTrackedEntryRecord* crime = (ActorTrackedEntryRecord*)((PtrFn)((const Actor_vtbl*)(vt((char*)self)))->GetCombatGroup)((char*)self);  // class: RECORDED (receiver seen in the original game)
+        CombatGroup* crime = (CombatGroup*)((PtrFn)((const Actor_vtbl*)(vt((char*)self)))->GetCombatGroup)((char*)self);  // class: RECORDED (receiver seen in the original game)
         if (crime) CombatGroup_NotifyMemberKilled((char*)crime, (char*)self, killer);
     }
     ((VoidFn)((const Actor_vtbl*)(vt((char*)self)))->StopCombat)((char*)self);  // class: RECORDED (receiver seen in the original game)

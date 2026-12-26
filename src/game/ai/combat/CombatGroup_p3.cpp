@@ -12,11 +12,9 @@
 #include "global_names.h"  // global names
 #include "types/Struct_140818d90.h"
 #include "mem_tag_handle_ref_spin_guard.h"
-#include "types/CombatDetectionTracker.h"
 #include "types/Struct_14081f450.h"
 #include "types/Struct_140819190_unk20_el.h"
 #include "array_element.h"
-#include "types/ActorTrackedEntryRecord.h"
 #include <intrin.h>
 
 namespace {
@@ -363,7 +361,7 @@ void CombatGroup::RemoveMember(Actor* ref /* src: GUESS (medium) reference being
 // <= -FLT_MAX) and the collected neighbours are expired (duration = -1).
 void CombatGroup::AddSearchLocation(void* pos__p, float dur /* src: GUESS (medium) */, float start /* src: GUESS (medium) */) {
     SKD_FN(14081ec40);
-    CombatDetectionTracker* self = (CombatDetectionTracker*)this;
+    CombatGroup* self = (CombatGroup*)this;
     Entry* pos /* src: GUESS (medium) */ = (Entry*)pos__p;
     Lock lock((char*)((Struct_14081ec40_self*)self)->unk160);  // src: GUESS (medium)  guard for the entry array
     float scale[3];  // src: GUESS (high)  per-axis distance weights {1,1,0.25}
@@ -371,8 +369,8 @@ void CombatGroup::AddSearchLocation(void* pos__p, float dur /* src: GUESS (mediu
     scale[1] = 1.0f;
     scale[2] = 0.25f;
     ScrapU32 hits;  // src: GUESS (medium)  indices of live neighbours
-    for (u32 i = 0; i < (u32)self->targets.size; ++i) {  // src: GUESS (medium)
-        Entry* other = (Entry*)self->targets.data + i;  // src: GUESS (medium)  nearby live record
+    for (u32 i = 0; i < (u32)self->searchLocations.size; ++i) {  // src: GUESS (medium)
+        Entry* other = (Entry*)self->searchLocations.data + i;  // src: GUESS (medium)  nearby live record
         if (0.0f < other->duration) {
             float r = fCombatSearchLocationRadius;  // src: GUESS (medium)  neighbour radius
             if (BGSWorldLocation_GetModifiedDistanceSquared(other, pos, (const NiPoint3*)scale) < r * r) {
@@ -384,7 +382,7 @@ void CombatGroup::AddSearchLocation(void* pos__p, float dur /* src: GUESS (mediu
     if (!(start > kFloat_NegMax)) start = AITimer_fTimer;
     float ex = pos->x, ey = pos->y, ez = pos->z;  // src: GUESS (medium)  copy of the new point
     u64 eq = pos->q;  // src: GUESS (medium)
-    Entry** arr = &*(Entry**)&self->targets;  // src: GUESS (medium)  entry array header
+    Entry** arr = &*(Entry**)&self->searchLocations;  // src: GUESS (medium)  entry array header
     u32 idx;  // src: GUESS (medium)  index of the appended slot
     {
         Functor f(vtbl_1417e16e8, arr);  // src: GUESS (medium)
@@ -421,14 +419,14 @@ Struct_14081f450* CombatGroup::GetCombatSearchDoor(TESObjectREFR* ref /* src: GU
 // sub_14081bc10  name: CombatGroup::FindRandomMember  // src: FO4_PDB (order: between 14081a870 and 14081d000; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 323, here 535)
 Actor* CombatGroup::FindRandomMember(TESObjectREFR* skipRef /* src: GUESS (low) */) {
     SKD_FN(14081bc10);
-    ActorTrackedEntryRecord* owner /* src: GUESS (low) */ = (ActorTrackedEntryRecord*)this;
+    CombatGroup* owner /* src: GUESS (low) */ = (CombatGroup*)this;
     Guard guard;
     Frame f;
     f.head = 0;
     f.data = 0;
     f.cap = 0;
     f.cnt = 0;
-    unsigned entryCount = owner->members.size;  // src: GUESS (medium)
+    unsigned entryCount = owner->memberArray.size;  // src: GUESS (medium)
     unsigned i;  // src: GUESS (high)
     char* handleOut;  // src: GUESS (medium)
     char* pinned;  // src: GUESS (medium)
@@ -443,8 +441,8 @@ Actor* CombatGroup::FindRandomMember(TESObjectREFR* skipRef /* src: GUESS (low) 
     scanAlloc[1] = &f;
     BSTArrayBase_InitialReserve(&f.cnt, scanAlloc, entryCount, 8);
     scanAlloc[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-    for (i = 0; i < owner->members.size; ++i) {
-        handleId = ARRAY_ELEMENT(Struct_14081bc10_unk20_el, owner->members.data, i)->unk00;
+    for (i = 0; i < owner->memberArray.size; ++i) {
+        handleId = ARRAY_ELEMENT(Struct_14081bc10_unk20_el, owner->memberArray.data, i)->unk00;
         handleOut = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleId, &handleOut);
         char* ref = handleOut;  // src: GUESS (medium)
