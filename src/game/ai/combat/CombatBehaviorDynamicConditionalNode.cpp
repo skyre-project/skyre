@@ -252,7 +252,7 @@ long long CombatBehaviorDynamicConditionalNode::LoadGame(BGSLoadGameBuffer* ctx 
             obj = CombatBehaviorThread_ctor((void**)obj, subsystem->unk158, subsystem);
         self->childThread = obj;
         CombatBehaviorThread_SetCurrentNode((char*)obj, (char*)subsystem->unk138);
-        CombatBehaviorThread::Load(ctx, (CombatTreeNodeObject*)self->childThread);
+        CombatBehaviorThread::Load(ctx, (CombatBehaviorThread*)self->childThread);
     } catch (...) {
         throw;
     }

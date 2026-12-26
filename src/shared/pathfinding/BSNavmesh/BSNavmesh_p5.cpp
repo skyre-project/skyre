@@ -16,7 +16,7 @@
 #include <xmmintrin.h>
 #include "types/NiPoint3.h"
 #include "types/FindTriangleForLocationFilterCheckDeltaZ.h"
-#include "types/PathingLocationRecord.h"
+#include "types/BSPathingLocation.h"
 #include "field_vcall_array_lock_bit_helpers.h"
 #include "types/BSNavmeshObstacleUndoData.h"
 #include "types/Struct_1412014f0.h"
@@ -461,9 +461,9 @@ struct Struct_1411e3570_navMesh {
 };
 static_assert(sizeof(Struct_1411e3570_navMesh) == 0x40, "Struct_1411e3570_navMesh layout");
 }
-extern "C" unsigned short BSNavmesh_FindClosestValidTriangle(BSNavmesh* self, PathingLocationRecord* a, FindTriangleForLocationFilterCheckDeltaZ* b);  // 1411e2ed0
+extern "C" unsigned short BSNavmesh_FindClosestValidTriangle(BSNavmesh* self, BSPathingLocation* a, FindTriangleForLocationFilterCheckDeltaZ* b);  // 1411e2ed0
 struct FindTriangleForLocationFilterCheckDeltaZ;
-struct PathingLocationRecord;
+struct BSPathingLocation;
 namespace {
 // Struct_1411e45d0_nbrRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411e45d0_nbrRec {
@@ -1536,7 +1536,7 @@ char BSNavmesh::FindClosestOpenEdgeForLocation(float* pos /* src: GUESS (high) *
 
 // sub_1411e3880  name: BSNavmesh::IsPointInsideNavmesh  // src: LE_MAP (?IsPointInsideNavmesh@BSNavmesh@@QAE_NABVNiPoint3@@AAUFindTriangleForLocationFilter@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1411e3880: returns (u16)sub_1411e2ed0(a,b,c) != 0xFFFF
-bool BSNavmesh::IsPointInsideNavmesh(PathingLocationRecord* a, FindTriangleForLocationFilterCheckDeltaZ* b) {
+bool BSNavmesh::IsPointInsideNavmesh(BSPathingLocation* a, FindTriangleForLocationFilterCheckDeltaZ* b) {
     SKD_FN(1411e3880);
     return BSNavmesh_FindClosestValidTriangle(this, a, b) != 0xFFFF;
 }
@@ -1551,7 +1551,7 @@ float* BSNavmesh::MoveAwayFromEdge(float* out /* src: GUESS (medium) */, float* 
     out[0] = pos[0];
     out[1] = pos[1];
     out[2] = pos[2];
-    unsigned short tri = ((unsigned short (*)(void*, PathingLocationRecord*, FindTriangleForLocationFilterCheckDeltaZ*))BSNavmesh_FindClosestValidTriangle)(this, (PathingLocationRecord*)pos, (FindTriangleForLocationFilterCheckDeltaZ*)(BSPathing_pInstance + 8));  // src: GUESS (medium) containing triangle
+    unsigned short tri = ((unsigned short (*)(void*, BSPathingLocation*, FindTriangleForLocationFilterCheckDeltaZ*))BSNavmesh_FindClosestValidTriangle)(this, (BSPathingLocation*)pos, (FindTriangleForLocationFilterCheckDeltaZ*)(BSPathing_pInstance + 8));  // src: GUESS (medium) containing triangle
     if (tri == 0xffff) return out;
     unsigned short nbr[4];  // src: GUESS (medium) open-edge neighbour list
     unsigned short nbrCount = 0;  // src: GUESS (high) count of open-edge neighbours collected
@@ -1921,7 +1921,7 @@ long long BSNavmesh::Reset(char* arg2 /* src: GUESS (low) */) {
 // (sub_1411dd270), and for each live candidate (flag bit 5 of its record clear) computes a signed
 // distance with sub_1411e38d0; keeps the id with the smallest |distance| and stops early once
 // one is below 40.0. Returns 0xffff when nothing qualifies.
-unsigned short BSNavmesh::FindClosestValidTriangle(PathingLocationRecord* ctxA /* src: GUESS (low) */, FindTriangleForLocationFilterCheckDeltaZ* ctxB /* src: GUESS (low) */) {
+unsigned short BSNavmesh::FindClosestValidTriangle(BSPathingLocation* ctxA /* src: GUESS (low) */, FindTriangleForLocationFilterCheckDeltaZ* ctxB /* src: GUESS (low) */) {
     SKD_FN(1411e2ed0);
     unsigned floatMaxBits = 0x7F7FFFFF;  // src: GUESS (high) bit pattern of FLT_MAX as initial best
     float best = *(float*)&floatMaxBits;  // src: GUESS (medium) smallest |distance| seen so far

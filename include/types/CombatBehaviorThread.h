@@ -13,14 +13,14 @@ struct CombatBehaviorController;
 struct CombatBehaviorTreeNode;
 
 struct BGSLoadGameBuffer;  // classhdr: method type
-struct CombatTreeNodeObject;  // classhdr: method type
+struct CombatBehaviorThread;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct Struct_1408732f0;  // classhdr: method type
 struct CombatBehaviorThread {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
     clib::CombatBehaviorStack stack;          // 00  CombatBehaviorStack
-    unsigned char stackFrame[0x110];                    // 10  BSTSmallArray<BSTTuple<const CombatBehaviorTreeNode*, std::uint32_t>, 16>
+    clib::BSTSmallArray<0x100> stackFrames;   // 10  BSTSmallArray<BSTTuple<const CombatBehaviorTreeNode*, std::uint32_t>, 16>  // src: FO4_PDB (confidence: high) CombatBehaviorThread::StackFrameArray (same place and size, node and stack position pairs)
     uint32_t stackPos;                        // 120  std::uint32_t
     uint32_t pad124;                          // 124  std::uint32_t
     clib::CombatBehaviorStack__ObjectPtr currentContextPtr; // 128  CombatBehaviorStack::ObjectPtr
@@ -36,7 +36,7 @@ struct CombatBehaviorThread {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Suspend();                          // sub_1408731b0
-    static SKD_METHOD unsigned int Load(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */, CombatTreeNodeObject* apThread /* name src: FO4_PDB */); // sub_1408734d0
+    static SKD_METHOD unsigned int Load(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */, CombatBehaviorThread* apThread /* name src: FO4_PDB */); // sub_1408734d0
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */); // sub_140873750
     static SKD_METHOD void ValidateCombatTarget();      // sub_140875d90
     static SKD_METHOD void ProcessAscendCheck();        // sub_14088d270
@@ -61,7 +61,7 @@ struct CombatBehaviorThread {
 
 static_assert(sizeof(CombatBehaviorThread) == 0x198, "CombatBehaviorThread layout");
 static_assert(offsetof(CombatBehaviorThread, stack) == 0x00, "CombatBehaviorThread layout");
-static_assert(offsetof(CombatBehaviorThread, stackFrame) == 0x10, "CombatBehaviorThread layout");
+static_assert(offsetof(CombatBehaviorThread, stackFrames) == 0x10, "CombatBehaviorThread layout");
 static_assert(offsetof(CombatBehaviorThread, stackPos) == 0x120, "CombatBehaviorThread layout");
 static_assert(offsetof(CombatBehaviorThread, pad124) == 0x124, "CombatBehaviorThread layout");
 static_assert(offsetof(CombatBehaviorThread, currentContextPtr) == 0x128, "CombatBehaviorThread layout");

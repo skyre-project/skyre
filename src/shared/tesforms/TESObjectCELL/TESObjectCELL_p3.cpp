@@ -41,7 +41,7 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 #include "types/TESRegionDataManager.h"
-#include "types/EntryListNode.h"
+#include "types/TESRegionGrassObjectList.h"
 #include "types/TESRegionGrassObject.h"
 #include "types/TESRegionData.h"
 #include "types/MemoryManager.h"
@@ -628,7 +628,7 @@ struct PolyNode;
 extern "C" void ExtraDataList_SetRegionList(void* self, long long param_2);  // 14016f3f0
 extern "C" unsigned long long ExtraDataList_GetRegionList(void* self);  // 14016f540
 extern "C" TESRegionData* TESRegionDataList_Find(void* a1, int a2);  // 140251400
-extern "C" void* TESRegionGrassObjectList_Find(EntryListNode* a1, int a2, int a3);  // 140254c30
+extern "C" void* TESRegionGrassObjectList_Find(TESRegionGrassObjectList* a1, int a2, int a3);  // 140254c30
 extern "C" TESRegionList* TESRegionList_ctor(char* self, char flag);  // 1402550a0
 extern "C" char TESRegionObjectList_IsInListTOL(char* a1, TESRegionGrassObject* a2, unsigned char a3, unsigned char a4);  // 140258c00
 extern "C" unsigned int TESRegionPointList_GetDistanceInsideAtMax(char* a);  // 140259d40
@@ -1601,7 +1601,7 @@ float TESObjectCELL::GetScaleBasedOnLocation(float* a2, int a3, TESRegionGrassOb
                 }
                 Struct_1402c4690_p* p10 = (Struct_1402c4690_p*)((char* (*)(void*))(*(TESRegionGrassObject_vtbl**)regionGrassObject)->GetObjectA)(regionGrassObject);
                 int v27 = p10->unk14;
-                EntryListNode* entryListNode = (EntryListNode*)((*(void* (**)(void*))(*(char**)grassData + 0x48))(grassData));
+                TESRegionGrassObjectList* entryListNode = (TESRegionGrassObjectList*)((*(void* (**)(void*))(*(char**)grassData + 0x48))(grassData));
                 ok = TESRegionGrassObjectList_Find(entryListNode, v27, unk14) != 0;
             } else {
                 ok = true;

@@ -12,7 +12,7 @@
 #include "types/Struct_14063b4b0.h"
 #include "types/Struct_140ce4c40.h"
 #include "types/IMemoryStoreBase.h"
-#include "types/CompactingStore.h"
+#include "types/CompactingStore__Store.h"
 #include "types/Struct_1415e3f40.h"
 #include "types/Struct_1415e3d60.h"
 #include "global_names.h"  // global names
@@ -585,7 +585,7 @@ void MemoryManager::CleanCompactingStore(unsigned char mode /* src: GUESS (low) 
 // sub_140ce5450 = CompactingStore::FlushThreadPool, sub_140ce57b0 = CompactingStore::Trim (known names, comment only)
 void MemoryManager::CompactCompactingStore() {
     SKD_FN(140cdd740);
-    CompactingStore* child = (CompactingStore*)this->compactingStore;  // src: GUESS (medium)
+    CompactingStore__Store* child = (CompactingStore__Store*)this->compactingStore;  // src: GUESS (medium)
     if (child) {
         CompactingStore_Store_FlushBatchDeallocates(child);
         // the field is read again for the second call, as in the original
@@ -599,7 +599,7 @@ void* MemoryManager::StepCompactingStoreMerge() {
     SKD_FN(140cdd780);
     MemoryManager* self /* src: GUESS (medium) */ = this;
     Opaque_140cdd780_unset* unset;  // src: GUESS (low) (uninitialised return value, kept as-is)
-    CompactingStore* subobject = (CompactingStore*)(self->compactingStore);  // src: GUESS (medium) (pointer stored at +0x438)
+    CompactingStore__Store* subobject = (CompactingStore__Store*)(self->compactingStore);  // src: GUESS (medium) (pointer stored at +0x438)
     if (subobject) {
         CompactingStore_Store_FlushBatchDeallocates(subobject);
         // reload: the flush call may change the field at +0x438

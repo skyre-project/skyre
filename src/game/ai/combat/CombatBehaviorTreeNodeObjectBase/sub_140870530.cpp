@@ -1,6 +1,6 @@
 // name: CombatBehaviorTreeNodeObjectBase::PruneUnreferencedNodes  // src: GUESS (confidence: medium) (removes entries whose +0x138 ref is null via Teardown and sized delete; empty array calls Ascend, el)
 // sub_140870530: prune null-referenced entries from array, then initialize remaining entries or notify TLS state
-#include "types/CombatTreeNodeObject.h"
+#include "types/CombatBehaviorThread.h"
 #include <stdint.h>
 #include "skd_ints.h"
 
@@ -47,7 +47,7 @@ extern "C" void sub_140870530(ObjArray* arr /* src: GUESS (medium) */) {
         if (it == endPtr)
             break;
 
-        CombatTreeNodeObject* entry = (CombatTreeNodeObject*)*it;  // src: GUESS (medium) object at slot
+        CombatBehaviorThread* entry = (CombatBehaviorThread*)*it;  // src: GUESS (medium) object at slot
         if (entry->currentNode == nullptr) {
             // entry has no reference: release it and remove the slot
             CombatBehaviorThread_dtor(entry);

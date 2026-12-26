@@ -14,7 +14,7 @@
 #include "types/_nested.h"
 #include "types/SkyrimScript__Store.h"
 #include "types/MemoryManager.h"
-#include "types/UnlinkedPropertyData.h"
+#include "types/BSScript__UnlinkedTypes__Property.h"
 #include "types/CompiledScriptObjectTemplate.h"
 #include "types/ScrapHeap.h"
 #include "types/BSScript__CompiledScriptLoader.h"
@@ -427,7 +427,7 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
     {
         unsigned short i = 0;
         u64 d3;
-        UnlinkedPropertyData* propSlot;
+        BSScript__UnlinkedTypes__Property* propSlot;
         if (ok) {
             do {
                 if (i >= nProps) break;

@@ -74,7 +74,7 @@ extern "C" void* sub_140870a80(Struct_140870a80_self* self /* src: GUESS (medium
                 obj = CombatBehaviorThread_ctor(obj, (CombatBehaviorNode*)runtime->unk158, runtime);
             *(void**)(slots + offset) = obj;
             CombatBehaviorThread_SetCurrentNode(obj, runtime->unk138);
-            CombatBehaviorThread::Load(loadBuffer, (CombatTreeNodeObject*)*(char**)(slots + offset));
+            CombatBehaviorThread::Load(loadBuffer, (CombatBehaviorThread*)*(char**)(slots + offset));
             offset += 8;
             --remaining;
         } while (remaining);

@@ -6,7 +6,6 @@
 #include "types/TESRegionGrassObject.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_1402549f0.h"
-#include "types/EntryListNode.h"
 #include <stddef.h>
 #include "types/Struct_1402546b0.h"
 #include "types/Struct_1402545b0.h"
@@ -104,8 +103,8 @@ extern "C" int DAT_14369ac98;
 struct MemoryManager;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-struct EntryListNode;
-extern "C" void* TESRegionGrassObjectList_Find(EntryListNode* self, int a, int b);
+struct TESRegionGrassObjectList;
+extern "C" void* TESRegionGrassObjectList_Find(TESRegionGrassObjectList* self, int a, int b);
 extern "C" void sub_140254ff0(Struct_1402549f0* n, void*, unsigned long long);
 // 1415a743c
 namespace {
@@ -246,7 +245,7 @@ void TESRegionGrassObjectList::AddTailSimple(TESRegionGrassObject* payload /* sr
 // Lookup-and-remove node from intrusive list at a1+8/a1+0x10; decrements counter; returns success.
 char TESRegionGrassObjectList::RemoveTOL(char* handle /* src: GUESS (medium) */) {
     SKD_FN(140254890);
-    EntryListNode* list /* src: GUESS (medium) */ = (EntryListNode*)this;
+    TESRegionGrassObjectList* list /* src: GUESS (medium) */ = this;
     unsigned filter;  // src: GUESS (low)
     void* found;  // src: GUESS (medium)
     void** head;  // src: GUESS (medium)
@@ -265,7 +264,7 @@ char TESRegionGrassObjectList::RemoveTOL(char* handle /* src: GUESS (medium) */)
     if (!found)
         return 0;
     head = &list->item;
-    first = list->next;
+    first = (Struct_1402549f0*)list->next;
     if (first || (*head)) {
         cur = (Struct_1402549f0*)&list->item;
         prev = (Struct_1402549f0*)&list->item;
@@ -297,8 +296,8 @@ char TESRegionGrassObjectList::RemoveTOL(char* handle /* src: GUESS (medium) */)
         *head = 0;
     }
 L19:
-    --list->itemCount;
-    if (list->ownsItems)
+    --list->count;
+    if ((*(char*)&list->ownsTESRegionGrassObjectMemory))
         ((PolymorphicObject*)found)->DeletingDtor(1);
     return 1;
 }
@@ -336,7 +335,7 @@ void TESRegionGrassObjectList::Clear() {
 // Walks a {obj,next} list at a1+8; returns first node matching id a2 (+0x10 vfn) and sub-id a3 (+0x18 vfn), else 0.
 void* TESRegionGrassObjectList::Find(int typeId /* src: GUESS (medium) */, int subTypeId /* src: GUESS (medium) */) {
     SKD_FN(140254c30);
-    EntryListNode* list /* src: GUESS (medium) */ = (EntryListNode*)this;
+    TESRegionGrassObjectList* list /* src: GUESS (medium) */ = this;
     Struct_140254c30_node* node = (Struct_140254c30_node*)(list ? (void**)&list->item : (void**)0);  // src: GUESS (medium)
     if (!node)
         return 0;
@@ -449,7 +448,7 @@ Struct_1402545b0* TESRegionGrassObjectList::Construct_1402545b0(char a2) {
 // Looks up an entry via vcalls, unlinks/frees its node from the intrusive list at a1+8, decrements count, optionally calls the entry's release vfunc.
 char TESRegionGrassObjectList::RemoveFormEntry(unsigned key0 /* src: GUESS (low) */, unsigned key1 /* src: GUESS (low) */) {
     SKD_FN(1402549f0);
-    EntryListNode* self /* src: GUESS (medium) */ = (EntryListNode*)this;
+    TESRegionGrassObjectList* self /* src: GUESS (medium) */ = this;
     void* entry = TESRegionGrassObjectList_Find(self, key0, key1);  // src: GUESS (medium)
     if (!entry) return 0;
     if (!(*(void* (**)(void*))(*(char**)entry + 0x10))(entry)) return 0;
@@ -462,7 +461,7 @@ char TESRegionGrassObjectList::RemoveFormEntry(unsigned key0 /* src: GUESS (low)
     void* node = TESRegionGrassObjectList_Find(self, entryInfo->unk14, subKey);  // src: GUESS (medium)
     if (!node) return 0;
     Struct_1402549f0_cur* listHead = (Struct_1402549f0_cur*)((Struct_1402549f0_self*)self)->unk08;  // src: GUESS (medium)
-    Struct_1402549f0* listFirst = self->next;  // src: GUESS (medium)
+    Struct_1402549f0* listFirst = (Struct_1402549f0*)self->next;  // src: GUESS (medium)
     if (listFirst || listHead->unk00) {
         Struct_1402549f0* cur = (Struct_1402549f0*)listHead;  // src: GUESS (medium)
         Struct_1402549f0_cur* prev = listHead;  // src: GUESS (medium)
@@ -490,8 +489,8 @@ char TESRegionGrassObjectList::RemoveFormEntry(unsigned key0 /* src: GUESS (low)
     }
 L19:
     // Entry count is decremented after unlinking; the optional release is gated by the byte at +0x18.
-    --self->itemCount;
-    if (self->ownsItems)
+    --self->count;
+    if ((*(char*)&self->ownsTESRegionGrassObjectMemory))
         ((PolymorphicObject*)node)->DeletingDtor(1);
     return 1;
 }

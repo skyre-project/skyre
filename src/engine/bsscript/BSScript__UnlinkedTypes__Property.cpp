@@ -1,7 +1,6 @@
 // BSScript__UnlinkedTypes__Property: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__UnlinkedTypes__Property.h
 #include "types/BSScript__UnlinkedTypes__Property.h"
-#include "types/UnlinkedPropertyData.h"
 #include "types/Struct_1414db3c0.h"
 #include <windows.h>
 #include "pex7_common.h"
@@ -73,7 +72,7 @@ struct FSTmp {
 // sub_1414a8050  name: BSScript::UnlinkedTypes::Property::Property  // src: LE_MAP (??0Property@UnlinkedTypes@BSScript@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1414a8050 -- UnlinkedTypes::Property ctor (0x38 body): mode=3 (read|write), typeName="", getter/setter=null,
 // autoVarName="", docstring="", userFlags=0.
-UnlinkedPropertyData* BSScript__UnlinkedTypes__Property::Property() {
+BSScript__UnlinkedTypes__Property* BSScript__UnlinkedTypes__Property::Property() {
     SKD_FN(1414a8050);
     BSScript__UnlinkedTypes__Property* self = this;
     self->permissions = 3;
@@ -87,7 +86,7 @@ UnlinkedPropertyData* BSScript__UnlinkedTypes__Property::Property() {
     g.p = 0;
     BSFixedString_ctor_b1040(&self->docString, InputEvent_QUserEvent_7eed0());
     self->userFlags = 0;
-    return (UnlinkedPropertyData*)self;
+    return (BSScript__UnlinkedTypes__Property*)self;
 }
 
 // sub_1414a8510  name: BSScript::UnlinkedTypes::Property::~Property  // src: FO4_PDB (??1Property@UnlinkedTypes@BSScript@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 7.5)
@@ -124,7 +123,7 @@ void BSScript__UnlinkedTypes__Property::Clear() {
 // +0x28 docstring, +0x30 userFlags (BSFixedStrings swapped through a temporary).
 unsigned BSScript__UnlinkedTypes__Property::Swap(Struct_1414db3c0* rhs /* src: GUESS (medium) */) {
     SKD_FN(1414db4f0);
-    UnlinkedPropertyData* lhs /* src: GUESS (medium) */ = (UnlinkedPropertyData*)this;
+    BSScript__UnlinkedTypes__Property* lhs /* src: GUESS (medium) */ = this;
     // mode field at +0 is swapped first
     unsigned mode = rhs->unk00;  // src: GUESS (medium) mode field at +0
     rhs->unk00 = lhs->permissions;

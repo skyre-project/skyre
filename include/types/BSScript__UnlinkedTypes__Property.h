@@ -6,10 +6,10 @@
 #include <stdint.h>
 #include "skd.h"
 
-struct UnlinkedPropertyData;  // classhdr: method type
+struct BSScript__UnlinkedTypes__Property;  // classhdr: method type
 struct Struct_1414db3c0;  // classhdr: method type
 struct BSScript__UnlinkedTypes__Property {
-    SKD_METHOD UnlinkedPropertyData* Property();        // sub_1414a8050
+    SKD_METHOD BSScript__UnlinkedTypes__Property* Property();        // sub_1414a8050
     SKD_METHOD void Destruct_1414a8510();               // sub_1414a8510
     SKD_METHOD void Clear();                            // sub_1414db3c0
     SKD_METHOD unsigned Swap(Struct_1414db3c0* rhs /* src: GUESS (medium) */); // sub_1414db4f0

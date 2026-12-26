@@ -9,10 +9,10 @@
 #include <stdint.h>
 #include "types/_nested.h"
 
-struct CombatTreeNodeObject;
+struct CombatBehaviorThread;
 
 struct CombatBehaviorNode {
-    CombatTreeNodeObject* parentBehavior;     // 00  // src: GUESS (confidence: medium) +0x0 (old: unk00)
+    CombatBehaviorThread* parentBehavior;     // 00  // src: GUESS (confidence: medium) +0x0 (old: unk00)
     void* ownerObject;                        // 08  // src: GUESS (confidence: medium) +0x8 (old: unk08)
     uint32_t threadCapacity;                  // 10  std::uint32_t  // src: GUESS (confidence: high) (LoadGame reallocates the thread array when the loaded count exceeds it)
     unsigned char _pad_14[0x4];

@@ -6,7 +6,7 @@
 // (flags bit 31) or the context is not failing and flags bit 0 is set, the children are started from the last one
 // down (sub_140873160) and bit 31 is set; finally the context (thread local +0x6a0) gets flag 1 at +0x150.
 // Written 2026-11-12 from the retail binary (was a PHASE1 stub returning 0).
-#include "types/CombatTreeNodeObject.h"
+#include "types/CombatBehaviorThread.h"
 
 namespace {
 // Struct_140870380_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -63,12 +63,12 @@ extern "C" void sub_140870380(Struct_140870380_self* self /* src: GUESS (high) *
             end = 0;
         }
         if (cursor == end) break;
-        CombatTreeNodeObject* child = (CombatTreeNodeObject*)*cursor;  // src: GUESS (medium) (child node instance)
+        CombatBehaviorThread* child = (CombatBehaviorThread*)*cursor;  // src: GUESS (medium) (child node instance)
         if (child->currentNode) {
             ++cursor;
             continue;
         }
-        if ((int)child->status == 1) CombatBehaviorThread_SetStatus(ptr_tls6a0, true);
+        if ((int)(*(uint32_t*)&child->status) == 1) CombatBehaviorThread_SetStatus(ptr_tls6a0, true);
         CombatBehaviorThread_dtor(child);
         operator_delete_sized(child, 0x198);
         char* data = (char*)self->unk00;  // src: GUESS (medium) (child array data)

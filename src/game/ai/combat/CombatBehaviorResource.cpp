@@ -1,6 +1,6 @@
 // CombatBehaviorResource: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorResource.h
-#include "types/CombatBehaviorTreeNodeData.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/CombatBehaviorResource.h"
 #include <windows.h>
 #include <intrin.h>
@@ -209,7 +209,7 @@ struct StreamHelper {
     }
 };
 }
-struct CombatBehaviorTreeNodeData;
+struct CombatBehaviorThread;
 namespace {
 // Struct_140871c90_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140871c90_slot {
@@ -317,7 +317,7 @@ void CombatBehaviorResource::ClearOwner(char* expectedKey /* src: GUESS (medium)
     if (count == 0)
         return;
     char* entries = (char*)(*(void**)&this->threadArray);  // src: GUESS (medium)
-    CombatBehaviorTreeNodeData* topEntry = (CombatBehaviorTreeNodeData*)ARRAY_ELEMENT(Struct_CombatBehaviorResource_threadArray_el, entries, (unsigned)(count - 1))->unk08;  // src: GUESS (medium)
+    CombatBehaviorThread* topEntry = (CombatBehaviorThread*)ARRAY_ELEMENT(Struct_CombatBehaviorResource_threadArray_el, entries, (unsigned)(count - 1))->unk08;  // src: GUESS (medium)
     if (this->interruptedThreadStack.size) {
         *(char**)&this->owner = *ARRAY_ELEMENT(char*, (*(void**)&this->interruptedThreadStack), (unsigned)((int32_t)this->interruptedThreadStack.size - 1));
         CombatBehaviorThread_Unsuspend((char*)this->owner);  // retail passes it in rcx (Hex-Rays dropped the argument, 2026-11-11)
@@ -528,6 +528,6 @@ void CombatBehaviorResource::LoadGame(BGSLoadGameBuffer* stream) {
     if (this->threadArray.size != 0 && this->owner == nullptr) {
         unsigned lastIdx = this->threadArray.size - 1;  // src: GUESS (medium)
         char* arr = (char*)this->threadArray.data;
-        ((void (*)(CombatBehaviorTreeNodeData* obj))sub_140873130)((CombatBehaviorTreeNodeData*)*(void**)(arr + 0x10ull * lastIdx + 8));
+        ((void (*)(CombatBehaviorThread* obj))sub_140873130)((CombatBehaviorThread*)*(void**)(arr + 0x10ull * lastIdx + 8));
     }
 }

@@ -5,7 +5,7 @@
 #include "types/CombatBehaviorTreeNodeObjectBase.h"
 #include <intrin.h>
 #include "types/BGSLoadGameBuffer.h"
-#include "types/Struct_140872ae0.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/CombatBehaviorNode.h"
 #include "global_names.h"  // global names
 
@@ -178,7 +178,7 @@ void CombatBehaviorTreeNodeObjectBase::Load_1408b5450(BGSLoadGameBuffer* stream 
 // sub_140872ae0  name: CombatBehaviorThread::CombatBehaviorThread  // src: FO4_PDB (CombatBehaviorThread::CombatBehaviorThread, confidence: medium; stands at the same place in 1 paired function; 3 neighbours of the same source file paired; size 1.51; callees same 1, other 1)
 // sub_140872ae0 -- constructor: init a task/handle object bound to owner param_2 (ctx param_3),
 //   assign a sequence id (++owner[+0x70]), and register itself in owner's child array (+0x168).
-void** CombatBehaviorTreeNodeObjectBase::Construct_140872ae0(CombatBehaviorNode* owner /* src: GUESS (medium) */, Struct_140872ae0* ctx /* src: GUESS (medium) */) {
+void** CombatBehaviorTreeNodeObjectBase::Construct_140872ae0(CombatBehaviorNode* owner /* src: GUESS (medium) */, CombatBehaviorThread* ctx /* src: GUESS (medium) */) {
     SKD_FN(140872ae0);
     Struct_140872ae0_self* self /* src: GUESS (high) */ = (Struct_140872ae0_self*)this;
     *(void**)self = 0;
@@ -199,20 +199,20 @@ void** CombatBehaviorTreeNodeObjectBase::Construct_140872ae0(CombatBehaviorNode*
     int seqId = owner->nextThreadID;  // src: GUESS (medium) sequence id taken from owner+0x70
     owner->nextThreadID = seqId + 1;
     self->unk154 = seqId;
-    Struct_140872ae0* ctxObj = (Struct_140872ae0*)self->unk160;  // src: GUESS (low) object stored in ctx slot
+    CombatBehaviorThread* ctxObj = (CombatBehaviorThread*)self->unk160;  // src: GUESS (low) object stored in ctx slot
     if (ctxObj != 0) {
-        unsigned int* hdr = (unsigned int*)&ctxObj->unk168;  // src: GUESS (medium) child array header
+        unsigned int* hdr = (unsigned int*)(int32_t*)&ctxObj->children.capacity;  // src: GUESS (medium) child array header
         void* registerArgs[2];  // src: GUESS (low) functor + header pair passed to ReserveSlot
         registerArgs[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
         registerArgs[1] = hdr;
         // BSTArrayBase::ReserveSlot: reserve an index in the owner's child array
-        unsigned int slot = ((unsigned int (*)(void*, void*, unsigned int, unsigned int))BSTArrayBase_AddUninitialized)(&ctxObj->unk190, registerArgs, *hdr & 0x7fffffff, 8);  // src: GUESS (medium) registration slot index
+        unsigned int slot = ((unsigned int (*)(void*, void*, unsigned int, unsigned int))BSTArrayBase_AddUninitialized)(&ctxObj->children.size, registerArgs, *hdr & 0x7fffffff, 8);  // src: GUESS (medium) registration slot index
         if (slot != 0xffffffff) {
             long long data;  // src: GUESS (medium) child array base (inline or heap)
             if ((int)*hdr < 0)
-                data = (long long)&ctxObj->unk170;
+                data = (long long)&ctxObj->children.data;
             else
-                data = (long long)ctxObj->unk170;
+                data = (long long)ctxObj->children.data;
             ((void***)data)[(unsigned long long)slot] = (void**)self;
         }
         self->unk128 = ((Struct_140872ae0_unk160*)self->unk160)->unk128;

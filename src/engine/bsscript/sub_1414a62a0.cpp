@@ -8,7 +8,7 @@
 // the swap helper sub_1414db4f0; the stack body is torn down by sub_1414db3c0 + its string members.
 #include "types/MemoryManager.h"
 #include "types/SkyrimScript__Store.h"
-#include "types/UnlinkedPropertyData.h"
+#include "types/BSScript__UnlinkedTypes__Property.h"
 #include "types/ScrapHeap.h"
 #include "types/BSScript__CompiledScriptLoader.h"
 #include <intrin.h>
@@ -89,7 +89,7 @@ inline const char** StoreName(void* s) {
 
 extern "C" unsigned char sub_1414a62a0(BSScript__CompiledScriptLoader* self, void* arsName /* name src: FO4_PDB */, Struct_1414a62a0_arpProperty* arpProperty /* name src: FO4_PDB */) {
     PropBody prop;  // src: GUESS (medium) (Property body being gathered)
-    UnlinkedPropertyData* propCopy = 0;  // src: GUESS (medium) (heap copy of the property)
+    BSScript__UnlinkedTypes__Property* propCopy = 0;  // src: GUESS (medium) (heap copy of the property)
     unsigned char ok = 1;  // src: GUESS (low) (success flag)
     const char* msg;  // src: GUESS (medium) (error text for the log)
     unsigned char fl;  // src: GUESS (medium) (flags byte)
@@ -170,7 +170,7 @@ extern "C" unsigned char sub_1414a62a0(BSScript__CompiledScriptLoader* self, voi
         ScrapHeap* mm = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (high) (MemoryManager::GetThreadScrapHeap returns ScrapHeap*)
         void** blk = (void**)mm->Allocate(0x40, 8);  // src: GUESS (medium) (0x40 B block, back-pointer at -8)
         if (blk) *blk++ = mm;
-        if (blk) propCopy = (UnlinkedPropertyData*)BSScript_UnlinkedTypes_Property_ctor(blk);
+        if (blk) propCopy = (BSScript__UnlinkedTypes__Property*)BSScript_UnlinkedTypes_Property_ctor(blk);
     }
     arpProperty->unk00 = propCopy;
     BSScript_UnlinkedTypes_Property_Swap(propCopy, &prop);

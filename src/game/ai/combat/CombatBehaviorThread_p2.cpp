@@ -13,12 +13,9 @@
 #include "field_vcall_fixed_strings_ref.h"
 #include <string.h>
 #include "skd_ints.h"
-#include "types/Struct_140872ae0.h"
-#include "types/CombatTreeNodeObject.h"
 #include "types/MemoryManager.h"
 #include "field_vcall_dyn_cast.h"
 #include "types/Struct_14086d870.h"
-#include "types/CombatBehaviorTreeNodeData.h"
 #include "types/Actor.h"
 #include "global_names.h"  // global names
 namespace {
@@ -205,7 +202,7 @@ static_assert(sizeof(Struct_1408730d0_p) == 0x168, "Struct_1408730d0_p layout");
 struct CombatBehaviorThread;
 extern "C" void CombatBehaviorThread_SetAborted(CombatBehaviorThread*);  // 140873530
 extern "C" void CombatBehaviorController_QueueThread(void*, void*);  // 14086e1c0
-extern "C" void sub_140873220(CombatBehaviorTreeNodeData* self);
+extern "C" void sub_140873220(CombatBehaviorThread* self);
 // sub_140873530: set the state word at +0x148 to 2, then recurse over the
 // child array at +0x170 (inline when the count at +0x168 is negative, else via
 // the pointer at +0x170) for the count at +0x190.
@@ -420,12 +417,12 @@ void CombatBehaviorThread::Save(BGSSaveGameBuffer* self, Struct_1408732f0* job /
 // and finally return the object itself to the MemoryManager (sub_140cde6a0).
 void CombatBehaviorThread::Destruct_140872c20() {
     SKD_FN(140872c20);
-    CombatTreeNodeObject* self /* src: GUESS (medium) */ = (CombatTreeNodeObject*)this;
-    Struct_140872ae0* parent = self->unk160;  // src: GUESS (medium) parent node at +0x160
+    CombatBehaviorThread* self /* src: GUESS (medium) */ = this;
+    CombatBehaviorThread* parent = (CombatBehaviorThread*)self->parent;  // src: GUESS (medium) parent node at +0x160
     if (parent != 0) {
-        unsigned childCount = parent->unk190;  // src: GUESS (medium) child count
+        unsigned childCount = parent->children.size;  // src: GUESS (medium) child count
         if (childCount != 0) {
-            void** childSlots = &parent->unk170;  // src: GUESS (medium) child array (inline or heap)
+            void** childSlots = &parent->children.data;  // src: GUESS (medium) child array (inline or heap)
             unsigned slotIndex = 0xffffffff;  // src: GUESS (low) index of self in the child array
             u64 scanIndex = 0;  // src: GUESS (low) scan cursor
             u64 found;  // src: GUESS (low) index result of the scan
@@ -433,7 +430,7 @@ void CombatBehaviorThread::Destruct_140872c20() {
                 found = scanIndex;
                 if ((int)slotIndex != -1) break;
                 void** slots = childSlots;  // src: GUESS (low)
-                if (parent->unk168 >= 0) slots = (void**)*childSlots;
+                if ((*(int32_t*)&parent->children.capacity) >= 0) slots = (void**)*childSlots;
                 int curIndex = found;  // src: GUESS (low)
                 if ((void*)slots[found] != (void*)self) found = 0xffffffff;
                 unsigned nextIndex = curIndex + 1;  // src: GUESS (low) scan step
@@ -444,11 +441,11 @@ void CombatBehaviorThread::Destruct_140872c20() {
             if ((int)found != -1) {
                 if (childCount == 1) {
                     // self was the only child: clear the count
-                    if (parent->unk168 >= 0) childSlots = (void**)parent->unk170;
-                    if (childSlots != 0) parent->unk190 = 0;
+                    if ((*(int32_t*)&parent->children.capacity) >= 0) childSlots = (void**)parent->children.data;
+                    if (childSlots != 0) parent->children.size = 0;
                 } else {
-                    int* countField = (int*)&parent->unk190;  // src: GUESS (low) count field address
-                    if (parent->unk168 >= 0) childSlots = (void**)parent->unk170;
+                    int* countField = (int*)&parent->children.size;  // src: GUESS (low) count field address
+                    if ((*(int32_t*)&parent->children.capacity) >= 0) childSlots = (void**)parent->children.data;
                     BSTArrayBase_MoveItems(countField, childSlots, slotIndex, (int)slotIndex + 1, (childCount - (int)slotIndex) - 1, 8);
                     *countField = *countField + -1;
                 }
@@ -456,23 +453,23 @@ void CombatBehaviorThread::Destruct_140872c20() {
         }
     }
 
-    void** ownedA = &self->childrenStorage;  // src: GUESS (medium) owned BSTArray at +0x170
-    if (self->childrenCapacity >= 0) ownedA = (void**)self->childrenStorage;
+    void** ownedA = &self->children.data;  // src: GUESS (medium) owned BSTArray at +0x170
+    if ((*(int32_t*)&self->children.capacity) >= 0) ownedA = (void**)self->children.data;
     if (ownedA != 0) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&self->childrenCapacity);
-        self->childCount = 0;
+        BSTSmallArrayHeapAllocatorCore_Deallocate((int32_t*)&self->children.capacity);
+        self->children.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->childCount);
+    BSTArrayBase_dtor_e0ca0(&self->children.size);
 
-    void** ownedB = &self->unk18;  // src: GUESS (medium) owned BSTArray at +0x18
-    if (self->unk10 >= 0) ownedB = (void**)self->unk18;
+    void** ownedB = &self->stackFrames.data;  // src: GUESS (medium) owned BSTArray at +0x18
+    if ((*(int32_t*)&self->stackFrames.capacity) >= 0) ownedB = (void**)self->stackFrames.data;
     if (ownedB != 0) {
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&self->unk10);
-        self->unk118 = 0;
+        BSTSmallArrayHeapAllocatorCore_Deallocate((int32_t*)&self->stackFrames.capacity);
+        self->stackFrames.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unk118);
+    BSTArrayBase_dtor_e0ca0(&self->stackFrames.size);
 
-    Opaque_140872c20_object* object = (Opaque_140872c20_object*)self->unk00;  // src: GUESS (low) block pointer passed back to MemoryManager
+    Opaque_140872c20_object* object = (Opaque_140872c20_object*)self->stack.buffer;  // src: GUESS (low) block pointer passed back to MemoryManager
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(object, 0);
 }
@@ -519,22 +516,22 @@ void CombatBehaviorThread::Abort() {
 // sub_140873220  name: CombatBehaviorThread::Unsuspend  // src: FO4_PDB (CombatBehaviorThread::Unsuspend, Diaphora partial match (Local affinity, ratio 0.788), agrees with candidate rank 1)
 void CombatBehaviorThread::Unsuspend() {
     SKD_FN(140873220);
-    CombatBehaviorTreeNodeData* self /* src: GUESS (high) */ = (CombatBehaviorTreeNodeData*)this;
-    CombatBehaviorTreeNodeData* parent = self->nextNode;  // src: GUESS (medium)
-    if (!parent || ((parent->flags >> 1) & 1) == 0) {
+    CombatBehaviorThread* self /* src: GUESS (high) */ = this;
+    CombatBehaviorThread* parent = self->parent;  // src: GUESS (medium)
+    if (!parent || (((*(uint32_t*)&parent->flags) >> 1) & 1) == 0) {
         self->flags &= ~2u;  // clear the dirty bit before walking children
         unsigned i = 0;  // src: GUESS (medium)
-        if (self->childCount) {
+        if (self->children.size) {
             do {
-                char* childArray = (char*)&self->owner;  // src: GUESS (low)
-                if (self->childrenCapacity >= 0)
-                    childArray = (char*)self->owner;  // inline storage vs. heap-allocated array
-                sub_140873220((CombatBehaviorTreeNodeData*)(*(char**)(childArray + 8 * i)));
+                char* childArray = (char*)&self->children.data;  // src: GUESS (low)
+                if ((*(int32_t*)&self->children.capacity) >= 0)
+                    childArray = (char*)self->children.data;  // inline storage vs. heap-allocated array
+                sub_140873220((CombatBehaviorThread*)(*(char**)(childArray + 8 * i)));
                 i = i + 1;
-            } while (i < self->childCount);
+            } while (i < self->children.size);
         }
-        if ((*(unsigned char*)&self->flags & 1) == 0) {
-            CombatBehaviorController_QueueThread(self->behavior, self);  // notify the owner that this node was processed
+        if ((*(unsigned char*)(uint32_t*)&self->flags & 1) == 0) {
+            CombatBehaviorController_QueueThread(self->controller, self);  // notify the owner that this node was processed
             return;
         }
     }
