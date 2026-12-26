@@ -13,7 +13,7 @@ extern "C" void sub_140e336e0(void* p, unsigned int v, void* q);
 unsigned int Scaleform__Render__Text__LineBuffer__Line::Release() {
     SKD_FN(140e33640);
     Scaleform__Render__Text__LineBuffer__Line* self /* src: GUESS (low) */ = this;
-    unsigned int flags = self->unk00;  // src: GUESS (medium)
+    unsigned int flags = self->memSize;  // src: GUESS (medium)
     unsigned int result = flags >> 0x1E;
     if (flags & 0x40000000) {
         bool neg = (flags >> 0x1F) != 0;  // src: GUESS (medium) sign bit selects the variant
@@ -21,12 +21,12 @@ unsigned int Scaleform__Render__Text__LineBuffer__Line::Release() {
         unsigned int slotKey;  // src: GUESS (low)
         unsigned int slotIndex;  // src: GUESS (low)
         if (neg) {
-            slotKey = self->unk1C;
+            slotKey = self->data8GlyphsCount;
         } else {
             slotKey = self->unk04;
         }
         if (neg) {
-            slotIndex = self->unk1C;
+            slotIndex = self->data8GlyphsCount;
         } else {
             slotIndex = self->unk04;
         }
@@ -34,11 +34,11 @@ unsigned int Scaleform__Render__Text__LineBuffer__Line::Release() {
         void* table = (void*)((base + 8ULL * (unsigned long long)slotIndex) & ~7ULL);  // src: GUESS (low)
         // releases the descriptor slot (ReleaseDescriptorSlots)
         sub_140e336e0(slot, slotKey, table);
-        result = self->unk00 >> 0x1F;
-        if ((int)self->unk00 >= 0) {
+        result = self->memSize >> 0x1F;
+        if ((int)self->memSize >= 0) {
             self->unk04 = 0;
         } else {
-            self->unk1C = 0;
+            self->data8GlyphsCount = 0;
         }
     }
     return result;

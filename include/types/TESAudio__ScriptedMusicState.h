@@ -30,7 +30,7 @@ struct TESAudio__ScriptedMusicState {
     unsigned char _pad_14[0x4];
     uint64_t musicTypes;                      // 18  std::uint64_t  // src: GUESS (confidence: medium) (inline or heap storage of the array of BGSMusicType that Add fills)
     unsigned char _pad_20[0x8];
-    uint32_t musicTypeCount;                  // 28  std::uint32_t  // src: GUESS (confidence: high) (element count of the array that Add and Remove edit; saved before the entries)
+    uint32_t currentTypesSize;                // 28  std::uint32_t  // src: FO4_PDB (confidence: high) ScriptedMusicState::CurrentTypesA.iSize (element count saved first and searched in Remove)
     unsigned char _pad_2C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -44,4 +44,4 @@ struct TESAudio__ScriptedMusicState {
 static_assert(sizeof(TESAudio__ScriptedMusicState) == 0x30, "TESAudio__ScriptedMusicState layout");
 static_assert(offsetof(TESAudio__ScriptedMusicState, musicTypeCapacity) == 0x10, "TESAudio__ScriptedMusicState layout");
 static_assert(offsetof(TESAudio__ScriptedMusicState, musicTypes) == 0x18, "TESAudio__ScriptedMusicState layout");
-static_assert(offsetof(TESAudio__ScriptedMusicState, musicTypeCount) == 0x28, "TESAudio__ScriptedMusicState layout");
+static_assert(offsetof(TESAudio__ScriptedMusicState, currentTypesSize) == 0x28, "TESAudio__ScriptedMusicState layout");

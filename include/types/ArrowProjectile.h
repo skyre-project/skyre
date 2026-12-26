@@ -314,7 +314,7 @@ static_assert(offsetof(ArrowProjectile, modelState) == 0x9A, "ArrowProjectile la
 static_assert(offsetof(ArrowProjectile, preDestroyed) == 0x9B, "ArrowProjectile layout");
 static_assert(offsetof(ArrowProjectile, pad9C) == 0x9C, "ArrowProjectile layout");
 static_assert(offsetof(ArrowProjectile, impacts) == 0xA0, "ArrowProjectile layout");
-static_assert(offsetof(ArrowProjectile, stickTransform) == 0xB0, "ArrowProjectile layout");
+static_assert(offsetof(ArrowProjectile, followOffset) == 0xB0, "ArrowProjectile layout");
 static_assert(offsetof(ArrowProjectile, unk0E4) == 0xE4, "ArrowProjectile layout");
 static_assert(offsetof(ArrowProjectile, unk0E8) == 0xE8, "ArrowProjectile layout");
 static_assert(offsetof(ArrowProjectile, unk0F0) == 0xF0, "ArrowProjectile layout");

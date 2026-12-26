@@ -411,7 +411,7 @@ long long MovementAgentPathFollowerStandard::StartFollowingPath(Opaque_1411cfef0
         handle->SelectIdleResultIncRef();
     result = PathFollowerStatePlayIdle_Init_45800((char*)&this->playIdleState, (char*)input, (char*)&this->storedIdle, pathVec, outParam, (void***)&handle);
     this->state = 6;
-    this->pathFollowerState = (IPathFollowerState*)&this->playIdleState;
+    this->currentState = (IPathFollowerState*)&this->playIdleState;
     {
         IMovementPlayIdleResult* followerHandle = handle;  // src: GUESS (low)
         if (followerHandle) {
@@ -446,10 +446,10 @@ unsigned long long MovementAgentPathFollowerStandard::StartMovingTowardsHalfwayP
         if (entryRef && _InterlockedExchangeAdd((volatile long*)&entryRef->_refCount, -1) == 1)
             ((PolymorphicObject*)entryRef)->DeletingDtor(1);
     }
-    *(float*)&this->checkedParameter = blend;
-    unsigned long long result = sub_141245e50((char*)&this->followPathToParameterState, target, blend, 0.0f, this->nextActionParameter, (unsigned long long)(&this->checkParameterReachedFunctor));  // src: GUESS (high)
+    *(float*)&this->parameterReachedFunctorParameter = blend;
+    unsigned long long result = sub_141245e50((char*)&this->followPathToParameterState, target, blend, 0.0f, this->nextActionParameter, (unsigned long long)(&this->parameterReachedFunctor));  // src: GUESS (high)
     this->state = 4;
-    this->pathFollowerState = (IPathFollowerState*)&this->followPathToParameterState;
+    this->currentState = (IPathFollowerState*)&this->followPathToParameterState;
     return result;
 }
 
@@ -465,7 +465,7 @@ long long MovementAgentPathFollowerStandard::StartPlayStartIdleState(long long s
         ((IMovementPlayIdleResult*)subobj38)->SelectIdleResultIncRef();
     long long ret = PathFollowerStatePlayIdle_Init_457d0(&this->playIdleState, stateArg, &this->storedIdle, (void**)&subobjRef);  // src: GUESS (medium) (return of the setup call)
     this->state = 2;
-    this->pathFollowerState = reinterpret_cast<IPathFollowerState*>((char*)&this->playIdleState);
+    this->currentState = reinterpret_cast<IPathFollowerState*>((char*)&this->playIdleState);
     void** subobjCopy = (void**)subobjRef;  // src: GUESS (medium) (reloaded ref for the conditional release)
     if (subobjRef) {
         unsigned int released = ((IMovementPlayIdleResult*)subobjRef)->SelectIdleResultDecRef();  // src: GUESS (low) (nonzero means keep)
@@ -481,8 +481,8 @@ long long MovementAgentPathFollowerStandard::StartPlayStartIdleState(long long s
 unsigned long long MovementAgentPathFollowerStandard::StartPath(Opaque_1411d0530_a2* a2 /* src: GUESS (low) */) {
     SKD_FN(1411d0530);
     IPathFollowerState* subobj = (IPathFollowerState*)&this->unkA0;  // src: GUESS (low) (offset +0xA0 is not in the header, kept as raw pointer)
-    u64 callResult = PathFollower_SetTargetLocation((char*)subobj, (char*)a2, (char*)&this->unkE8, 0.0f, (unsigned long long)&this->checkStoppedMovingFunctor);  // src: GUESS (medium)
-    this->pathFollowerState = subobj;
+    u64 callResult = PathFollower_SetTargetLocation((char*)subobj, (char*)a2, (char*)&this->unkE8, 0.0f, (unsigned long long)&this->stoppedMovingFunctor);  // src: GUESS (medium)
+    this->currentState = subobj;
     this->state = 9;
     return callResult;  // src: GUESS (low)
 }
@@ -569,7 +569,7 @@ bool MovementAgentPathFollowerStandard::PickPathStartIdle() {
 // sub_1411d11e0: returns true if the object's state permits it (+0x160 == 0, +0x130 non-null and either flag +0xF0 clear or vfunc+0x28 result < 5.0f)
 bool MovementAgentPathFollowerStandard::IsReadyToPlayEndIdle() {
     SKD_FN(1411d11e0);
-    if (this->unk160 != 0)
+    if (this->cannedTurnState != 0)
         return false;
     Struct_1411d11e0_state* state = (Struct_1411d11e0_state*)this->storedIdle;  // src: GUESS (low) pointer at +0x130 is not in the header layout
     if (!state)

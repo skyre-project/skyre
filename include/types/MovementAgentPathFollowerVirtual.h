@@ -65,7 +65,7 @@ struct MovementAgentPathFollowerVirtual {
     unsigned char _pad_38[0x8];
     uint32_t state;                           // 40  std::uint32_t  // src: FO4_PDB +0x40 (old: unk40)
     unsigned char _pad_44[0x4];
-    PathingRequest* pathingRequest;           // 48  (run time: PathingRequest)  // src: GUESS (confidence: medium) +0x48 (old: unk48)
+    PathingRequest* request;                  // 48  (run time: PathingRequest)  // src: FO4_PDB (confidence: high) MovementAgentPathFollowerVirtual::spRequest (saved and loaded with the pathing request calls in matched SaveGame and LoadGame)
     MovementPathData* path;                   // 50  (retail code: MovementPathData)  // src: FO4_PDB +0x50 (old: unk50)
     MovementControllerNPC* registerInterface; // 58  (run time: MovementControllerNPC)  // src: FO4_PDB +0x58 (old: movementControllerNPC)
 
@@ -98,6 +98,6 @@ static_assert(offsetof(MovementAgentPathFollowerVirtual, __vftable_IMovementPath
 static_assert(offsetof(MovementAgentPathFollowerVirtual, __vftable_IMovementQueryPathFollowing_) == 0x28, "MovementAgentPathFollowerVirtual layout");
 static_assert(offsetof(MovementAgentPathFollowerVirtual, __vftable_IMovementSetPathFollowing_) == 0x30, "MovementAgentPathFollowerVirtual layout");
 static_assert(offsetof(MovementAgentPathFollowerVirtual, state) == 0x40, "MovementAgentPathFollowerVirtual layout");
-static_assert(offsetof(MovementAgentPathFollowerVirtual, pathingRequest) == 0x48, "MovementAgentPathFollowerVirtual layout");
+static_assert(offsetof(MovementAgentPathFollowerVirtual, request) == 0x48, "MovementAgentPathFollowerVirtual layout");
 static_assert(offsetof(MovementAgentPathFollowerVirtual, path) == 0x50, "MovementAgentPathFollowerVirtual layout");
 static_assert(offsetof(MovementAgentPathFollowerVirtual, registerInterface) == 0x58, "MovementAgentPathFollowerVirtual layout");

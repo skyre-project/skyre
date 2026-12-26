@@ -1013,7 +1013,7 @@ void AIProcess::RefreshLockedState(Actor* arg /* src: GUESS (low) */) {
         Opaque_140701cf0_guard* guard = 0;  // lock token filled by BSAutoLock (src: GUESS (medium))
         BSAutoLock_BSSpinLock_ctor(&guard, &lockOwner->lock);
         MiddleHighProcessData* owner = this->middleHigh;  // src: GUESS (medium)
-        Struct_140701cf0_record* record = (Struct_140701cf0_record*)owner->animationSets.data;  // src: GUESS (low)
+        Struct_140701cf0_record* record = (Struct_140701cf0_record*)owner->subGraphHandles.data;  // src: GUESS (low)
         if (record->unk38) {
             TESBoundObject* target = (TESBoundObject*)AIProcess_GetEquippedLeftHand(this);  // src: GUESS (low)
             BGSEquipType_GetEquipTypeID(target);
@@ -1083,7 +1083,7 @@ void AIProcess::ClearCurrentIdleAnimationData() {
         this->middleHigh->idleChangeClearTime = 0;
         this->middleHigh->isIdleClearTimerRunning = 0;
         SpinG33 lk((char*)&this->middleHigh->lock.owningThread);
-        ReturnObjectArrayToPool(*(char**)&this->middleHigh->animationSets.data + 0x68, true);
+        ReturnObjectArrayToPool(*(char**)&this->middleHigh->subGraphHandles.data + 0x68, true);
     }
 }
 

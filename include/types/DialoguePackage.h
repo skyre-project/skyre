@@ -115,7 +115,7 @@ struct DialoguePackage : public TESPackage {
     uint8_t actorHeadTrack;                   // F0  std::uint8_t  // src: FO4_PDB +0xF0 (old: unkF0)
     uint8_t createdPack;                      // F1  std::uint8_t  // src: FO4_PDB +0xF1 (old: unkF1)
     unsigned char _pad_F2[0x2];
-    uint32_t unkF4;                           // F4  std::uint32_t
+    uint32_t eventWaitTimer;                  // F4  std::uint32_t  // src: FO4_PDB (confidence: high) DialoguePackage::fEventWaitTimer
     unsigned char _pad_F8[0x4];
     uint8_t sceneGenerated;                   // FC  std::uint8_t  // src: FO4_PDB (confidence: medium) DialoguePackage::bSceneGenerated (old: unkFC)
     unsigned char _pad_FD[0x3];
@@ -161,5 +161,5 @@ static_assert(offsetof(DialoguePackage, actorHandle) == 0xE8, "DialoguePackage l
 static_assert(offsetof(DialoguePackage, targetActorHandle) == 0xEC, "DialoguePackage layout");
 static_assert(offsetof(DialoguePackage, actorHeadTrack) == 0xF0, "DialoguePackage layout");
 static_assert(offsetof(DialoguePackage, createdPack) == 0xF1, "DialoguePackage layout");
-static_assert(offsetof(DialoguePackage, unkF4) == 0xF4, "DialoguePackage layout");
+static_assert(offsetof(DialoguePackage, eventWaitTimer) == 0xF4, "DialoguePackage layout");
 static_assert(offsetof(DialoguePackage, sceneGenerated) == 0xFC, "DialoguePackage layout");

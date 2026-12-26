@@ -15,11 +15,11 @@ void** GameScript__ObjectBindPolicy__QueuedObject::QueuedObject(void* src__p) {
     dst->createdObject = src->createdObject;
     if (src->createdObject)
         BSScript_Object_IncRef((BSScript__Object*)src->createdObject);  // AddRef the object in slot 0
-    dst->unk08 = src->unk08;
-    if (src->unk08)
-        _InterlockedIncrement((volatile long*)src->unk08);  // refcount for slot 1
-    dst->unk10 = src->unk10;
-    if (src->unk10)
-        _InterlockedIncrement((volatile long*)src->unk10);  // refcount for slot 2
+    dst->boundInfo = src->boundInfo;
+    if (src->boundInfo)
+        _InterlockedIncrement((volatile long*)src->boundInfo);  // refcount for slot 1
+    dst->boundInfoParentScript = src->boundInfoParentScript;
+    if (src->boundInfoParentScript)
+        _InterlockedIncrement((volatile long*)src->boundInfoParentScript);  // refcount for slot 2
     return (void**)dst;  // src: GUESS (low)
 }

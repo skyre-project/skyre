@@ -294,7 +294,7 @@ static __forceinline void Unload(TESObjectCELL* cell) {
     if (HasLand(cell))
         cell->GetLand()->UnLoadVertices();
     cell->ClearReference3D();
-    FreeArray(&cell->autoWaterObjects);
+    FreeArray(&cell->autoWater);
     ReleaseWater(cell);
     FreeArray(&cell->waterfallObjects);
     cell->UnLoadAllTempData();
@@ -548,7 +548,7 @@ char TESDataHandler::BuildFileList(const char* pdirectory /* name src: FO4_PDB *
     dataPath.str = nullptr;
     dataPath.len = 0;
     BSGameDataSystemUtility* base = (BSGameDataSystemUtility*)sub_1415999d0();
-    BSString_Format_c9390(dataPath.buf, "%sdata/", (char*)&base->gamePath);
+    BSString_Format_c9390(dataPath.buf, "%sdata/", (char*)&base->modsStagingDirectory);
     const char* dataDir = dataPath.str ? dataPath.str : str_Empty_19;
     this->FindAndInsertFiles(dataDir);
 

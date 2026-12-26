@@ -21,7 +21,7 @@ struct SkyrimScript___A0xa72c052e__DisableFunctor {
     uint32_t referenceFormID;                 // 14  std::uint32_t  // src: GUESS (confidence: high) (read as a form ID from the save and looked up as the reference)
     uint8_t flags;                            // 18  std::uint8_t  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     unsigned char _pad_19[0x7];
-    void* virtualMachine;                     // 20  // src: GUESS (confidence: medium) +0x20 (old: unk20)
+    void* vm;                                 // 20  // src: FO4_PDB (confidence: medium) DisableFunctor::pVM (virtual machine pointer kept by the functor)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long* sub_140a42aa0(unsigned long long* outBuf /* src: GUESS (medium) */); // sub_140a42aa0
@@ -36,4 +36,4 @@ static_assert(offsetof(SkyrimScript___A0xa72c052e__DisableFunctor, stackID) == 0
 static_assert(offsetof(SkyrimScript___A0xa72c052e__DisableFunctor, startTime) == 0x10, "SkyrimScript___A0xa72c052e__DisableFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__DisableFunctor, referenceFormID) == 0x14, "SkyrimScript___A0xa72c052e__DisableFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__DisableFunctor, flags) == 0x18, "SkyrimScript___A0xa72c052e__DisableFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__DisableFunctor, virtualMachine) == 0x20, "SkyrimScript___A0xa72c052e__DisableFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__DisableFunctor, vm) == 0x20, "SkyrimScript___A0xa72c052e__DisableFunctor layout");

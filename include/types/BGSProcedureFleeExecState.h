@@ -48,11 +48,11 @@ struct BGSProcedureFleeExecState : public BGSTypedItem {
     void* location;                           // 08  // src: FO4_PDB +0x8 (old: unk08)
     void* travelExecState;                    // 10  // src: FO4_PDB +0x10 (old: unk10)
     void* request;                            // 18  // src: FO4_PDB +0x18 (old: unk18)
-    float fleePoint;                          // 20  // src: GUESS (confidence: medium) (first float of a 12 byte point, written by the flee point calculation and saved as one)
-    float unk24;                              // 24
-    float unk28;                              // 28
+    float fleePoint;                          // 20  // src: FO4_PDB (confidence: high) BGSProcedureFleeExecState::pFleePoint (point set to zero in the constructor and saved and loaded as twelve bytes)
+    float fleePointY;                         // 24  // src: FO4_PDB (confidence: high) BGSProcedureFleeExecState::pFleePoint.y (second part of the same point)
+    float fleePointZ;                         // 28  // src: FO4_PDB (confidence: high) BGSProcedureFleeExecState::pFleePoint.z (third part of the same point)
     uint32_t fleeDist;                        // 2C  std::uint32_t  // src: FO4_PDB (confidence: medium) BGSProcedureFleeExecState::fFleeDist (old: unk2C)
-    uint32_t goalRadius;                      // 30  std::uint32_t  // src: GUESS (confidence: high) (copied into the path request's goal radius, FLT_MAX when not positive)
+    uint32_t fleeDestinationRadius;           // 30  std::uint32_t  // src: FO4_PDB (confidence: high) BGSProcedureFleeExecState::fFleeDestinationRadius (starts at 256 and follows the flee distance in save and load)
     uint32_t idleElapsedTime;                 // 34  std::uint32_t  // src: GUESS (confidence: medium) (sums frame time while the actor plays the idle instead of running; succeeds at 5)
     uint64_t avoidRadius;                     // 38  std::uint64_t  // src: GUESS (confidence: medium) (used as the radius of the avoid spheres built around the avoided references)
     uint32_t maxDistRemaining;                // 40  std::uint32_t  // src: FO4_PDB (confidence: medium) BGSProcedureFleeExecState::fMaxDistRemaining (old: unk40)
@@ -93,10 +93,10 @@ static_assert(offsetof(BGSProcedureFleeExecState, location) == 0x08, "BGSProcedu
 static_assert(offsetof(BGSProcedureFleeExecState, travelExecState) == 0x10, "BGSProcedureFleeExecState layout");
 static_assert(offsetof(BGSProcedureFleeExecState, request) == 0x18, "BGSProcedureFleeExecState layout");
 static_assert(offsetof(BGSProcedureFleeExecState, fleePoint) == 0x20, "BGSProcedureFleeExecState layout");
-static_assert(offsetof(BGSProcedureFleeExecState, unk24) == 0x24, "BGSProcedureFleeExecState layout");
-static_assert(offsetof(BGSProcedureFleeExecState, unk28) == 0x28, "BGSProcedureFleeExecState layout");
+static_assert(offsetof(BGSProcedureFleeExecState, fleePointY) == 0x24, "BGSProcedureFleeExecState layout");
+static_assert(offsetof(BGSProcedureFleeExecState, fleePointZ) == 0x28, "BGSProcedureFleeExecState layout");
 static_assert(offsetof(BGSProcedureFleeExecState, fleeDist) == 0x2C, "BGSProcedureFleeExecState layout");
-static_assert(offsetof(BGSProcedureFleeExecState, goalRadius) == 0x30, "BGSProcedureFleeExecState layout");
+static_assert(offsetof(BGSProcedureFleeExecState, fleeDestinationRadius) == 0x30, "BGSProcedureFleeExecState layout");
 static_assert(offsetof(BGSProcedureFleeExecState, idleElapsedTime) == 0x34, "BGSProcedureFleeExecState layout");
 static_assert(offsetof(BGSProcedureFleeExecState, avoidRadius) == 0x38, "BGSProcedureFleeExecState layout");
 static_assert(offsetof(BGSProcedureFleeExecState, maxDistRemaining) == 0x40, "BGSProcedureFleeExecState layout");

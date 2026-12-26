@@ -38,19 +38,19 @@ struct BSNavmeshSearchMaxCostFilters : public BSNavmeshSearchFilters {
 
 static_assert(sizeof(BSNavmeshSearchMaxCostFilters) == 0x1C8, "BSNavmeshSearchMaxCostFilters layout");
 static_assert(offsetof(BSNavmeshSearchMaxCostFilters, allowedNavmeshInfos) == 0x08, "BSNavmeshSearchMaxCostFilters layout");
-static_assert(offsetof(BSNavmeshSearchMaxCostFilters, navmeshArrayLock) == 0x10, "BSNavmeshSearchMaxCostFilters layout");
+static_assert(offsetof(BSNavmeshSearchMaxCostFilters, highLevelSolutionFilterLockMeshes) == 0x10, "BSNavmeshSearchMaxCostFilters layout");
 static_assert(offsetof(BSNavmeshSearchMaxCostFilters, unk118) == 0x118, "BSNavmeshSearchMaxCostFilters layout");
-static_assert(offsetof(BSNavmeshSearchMaxCostFilters, searchAreaCenter) == 0x128, "BSNavmeshSearchMaxCostFilters layout");
-static_assert(offsetof(BSNavmeshSearchMaxCostFilters, searchAreaRadiusSquared) == 0x130, "BSNavmeshSearchMaxCostFilters layout");
-static_assert(offsetof(BSNavmeshSearchMaxCostFilters, lockData) == 0x138, "BSNavmeshSearchMaxCostFilters layout");
-static_assert(offsetof(BSNavmeshSearchMaxCostFilters, canOpenDoors) == 0x140, "BSNavmeshSearchMaxCostFilters layout");
-static_assert(offsetof(BSNavmeshSearchMaxCostFilters, badTriangleEdges) == 0x148, "BSNavmeshSearchMaxCostFilters layout");
+static_assert(offsetof(BSNavmeshSearchMaxCostFilters, distFromCenterFilterCenter) == 0x128, "BSNavmeshSearchMaxCostFilters layout");
+static_assert(offsetof(BSNavmeshSearchMaxCostFilters, distFromCenterFilterSqrRadius) == 0x130, "BSNavmeshSearchMaxCostFilters layout");
+static_assert(offsetof(BSNavmeshSearchMaxCostFilters, doorFilterActorLockData) == 0x138, "BSNavmeshSearchMaxCostFilters layout");
+static_assert(offsetof(BSNavmeshSearchMaxCostFilters, doorFilterCanOpenDoors) == 0x140, "BSNavmeshSearchMaxCostFilters layout");
+static_assert(offsetof(BSNavmeshSearchMaxCostFilters, badNodeFilterBadNodes) == 0x148, "BSNavmeshSearchMaxCostFilters layout");
 static_assert(offsetof(BSNavmeshSearchMaxCostFilters, badTriangleMultiplier) == 0x150, "BSNavmeshSearchMaxCostFilters layout");
 static_assert(offsetof(BSNavmeshSearchMaxCostFilters, triangleCostCapacity) == 0x158, "BSNavmeshSearchMaxCostFilters layout");
 static_assert(offsetof(BSNavmeshSearchMaxCostFilters, triangleCostStorage) == 0x160, "BSNavmeshSearchMaxCostFilters layout");
 static_assert(offsetof(BSNavmeshSearchMaxCostFilters, unk190) == 0x190, "BSNavmeshSearchMaxCostFilters layout");
-static_assert(offsetof(BSNavmeshSearchMaxCostFilters, requiredTriangleFlags) == 0x1A8, "BSNavmeshSearchMaxCostFilters layout");
-static_assert(offsetof(BSNavmeshSearchMaxCostFilters, excludedTriangleFlags) == 0x1AC, "BSNavmeshSearchMaxCostFilters layout");
-static_assert(offsetof(BSNavmeshSearchMaxCostFilters, avoidNodeArray) == 0x1B0, "BSNavmeshSearchMaxCostFilters layout");
+static_assert(offsetof(BSNavmeshSearchMaxCostFilters, triangleFlagsFilterMustHaveFlags) == 0x1A8, "BSNavmeshSearchMaxCostFilters layout");
+static_assert(offsetof(BSNavmeshSearchMaxCostFilters, triangleFlagsFilterCantHaveFlags) == 0x1AC, "BSNavmeshSearchMaxCostFilters layout");
+static_assert(offsetof(BSNavmeshSearchMaxCostFilters, avoidNodeFilterAvoidNodes) == 0x1B0, "BSNavmeshSearchMaxCostFilters layout");
 static_assert(offsetof(BSNavmeshSearchMaxCostFilters, maxEdgeLength) == 0x1B8, "BSNavmeshSearchMaxCostFilters layout");
 static_assert(offsetof(BSNavmeshSearchMaxCostFilters, maxCostFilter) == 0x1C0, "BSNavmeshSearchMaxCostFilters layout");

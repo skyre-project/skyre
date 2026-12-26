@@ -1071,7 +1071,7 @@ extern "C" char DAT_1417efb40[];
 void TESObjectCELL::QueueValidRefHandles(Opaque_1402b9b90_queue* queue /* src: GUESS (low) */) {
     SKD_FN(1402b9b90);
     LOADED_CELL_DATA* tmpl = this->loadedData;  // src: GUESS (medium)
-    unsigned count = tmpl->animatedRefCount;  // src: GUESS (low)
+    unsigned count = tmpl->animatedRefsSize;  // src: GUESS (low)
     unsigned i = 0;  // src: GUESS (medium)
     if (count) {
         do {
@@ -1098,7 +1098,7 @@ void TESObjectCELL::QueueValidRefHandles(Opaque_1402b9b90_queue* queue /* src: G
                 ++i;
             } else {
                 LOADED_CELL_DATA* tmpl2 = this->loadedData;  // src: GUESS (medium)
-                unsigned* sizePtr = &tmpl2->animatedRefCount;  // src: GUESS (medium)
+                unsigned* sizePtr = &tmpl2->animatedRefsSize;  // src: GUESS (medium)
                 unsigned curSize = *sizePtr;  // src: GUESS (low)
                 unsigned rem = curSize - i - 1;  // src: GUESS (low)
                 unsigned n = 1;  // src: GUESS (low)
@@ -1343,7 +1343,7 @@ void TESObjectCELL::UpdateManagedNodeTransforms() {
         lighting = (BGSLightingTemplate*)this->loadedData;
     }
     if (lighting) {
-        walk((char*)this, (char*)tmpl, &p, offsetof(LOADED_CELL_DATA, animatedRefs), offsetof(LOADED_CELL_DATA, animatedRefCount));
+        walk((char*)this, (char*)tmpl, &p, offsetof(LOADED_CELL_DATA, animatedRefs), offsetof(LOADED_CELL_DATA, animatedRefsSize));
         walk((char*)this, (char*)tmpl, &p, offsetof(LOADED_CELL_DATA, flickeringLightRefs), offsetof(LOADED_CELL_DATA, flickeringLightRefCount));
     }
 }
@@ -1355,13 +1355,13 @@ void TESObjectCELL::DispatchChunkedWork(void* ctx /* src: GUESS (low) */) {
     if (this->cellState == 7) {
         LOADED_CELL_DATA* tmpl = this->loadedData;  // src: GUESS (medium)
         if (tmpl) {
-            if (tmpl->animatedRefCount) {
+            if (tmpl->animatedRefsSize) {
                 unsigned base = 0;  // src: GUESS (medium)
                 unsigned step = uiTESAnimationBatchSize_Jobs;  // src: GUESS (medium)
                 do {
                     Ent ent;  // src: GUESS (medium)
                     ent.idx = base;
-                    unsigned count = tmpl->animatedRefCount;  // src: GUESS (medium)
+                    unsigned count = tmpl->animatedRefsSize;  // src: GUESS (medium)
                     unsigned end = base + step;  // src: GUESS (medium)
                     if (end < count)
                         count = end;
@@ -1381,7 +1381,7 @@ void TESObjectCELL::DispatchChunkedWork(void* ctx /* src: GUESS (low) */) {
                     step = uiTESAnimationBatchSize_Jobs;
                     base += step;
                     tmpl = this->loadedData;
-                } while (base < tmpl->animatedRefCount);
+                } while (base < tmpl->animatedRefsSize);
             }
         }
     }
@@ -1397,7 +1397,7 @@ void TESObjectCELL::RunAnimations() {
     if (!lighting)
         return;
     unsigned index = 0;  // src: GUESS (high)
-    for (; index < lighting->animatedRefCount; lighting = this->loadedData) {
+    for (; index < lighting->animatedRefsSize; lighting = this->loadedData) {
         char* handleArray = (char*)lighting->animatedRefs;  // src: GUESS (medium)
         TESObjectREFR* resolved = nullptr;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(ARRAY_ELEMENT(unsigned, handleArray, index), (char**)&resolved);
@@ -1750,7 +1750,7 @@ int TESObjectCELL::GetPendingWorkCount() {
         BackgroundProcessThread* owner = (BackgroundProcessThread*)mgr->unkB0;  // src: GUESS (low) object stored at +0xb0
         SynchronizedPriorityQueue* obj = owner->taskQueue;  // src: GUESS (low) sub-object whose vfunc is called [retyped obj -> SynchronizedPriorityQueue: GUESS (confidence: medium), read off the code]
         int objValue = ((int (*)(void*))(*(const SynchronizedPriorityQueue_vtbl**)obj)->GetInterfaceCount)(obj);  // src: GUESS (low) vfunc result
-        int baseValue = objValue + (int)owner->activeCount;  // src: GUESS (low) sum with owner field
+        int baseValue = objValue + (int)owner->runningCount;  // src: GUESS (low) sum with owner field
         Struct_140195980* state = (Struct_140195980*)ModelLoader_pInstance;  // src: GUESS (low) global re-read under the lock
         unsigned* lock = (unsigned*)&state->lockReferences[0];  // src: GUESS (medium) lock guarding the range read
         BSReadWriteLock_LockForRead(lock);
@@ -2235,7 +2235,7 @@ void TESObjectCELL::RemoveDecalRef(int* key /* src: GUESS (medium) */) {
     // BGSLightingTemplate has no shown layout; access its fields by offset
     LOADED_CELL_DATA* lighting = this->loadedData;  // src: GUESS (medium)
     if (lighting) {
-        unsigned count = lighting->unk140;  // src: GUESS (medium)
+        unsigned count = lighting->decalRefsSize;  // src: GUESS (medium)
         unsigned found = 0xffffffffu;  // src: GUESS (high)
         unsigned i = 0;  // src: GUESS (high)
         if (count != 0) {
@@ -2251,7 +2251,7 @@ void TESObjectCELL::RemoveDecalRef(int* key /* src: GUESS (medium) */) {
             unsigned avail = count - found - 1;  // src: GUESS (medium)
             unsigned c = 1;  // src: GUESS (low)
             if (avail < c) c = avail;
-            int* cnt = (int*)&lighting->unk140;  // src: GUESS (medium)
+            int* cnt = (int*)&lighting->decalRefsSize;  // src: GUESS (medium)
             ((void (*)(void*, void*, unsigned, unsigned, unsigned, unsigned))BSTArrayBase_MoveItems)(cnt, lighting->decalRefs, found, count - c, c, 4);
             *cnt += -1;
         }

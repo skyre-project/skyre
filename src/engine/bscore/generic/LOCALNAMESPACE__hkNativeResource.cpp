@@ -34,9 +34,9 @@ void LOCALNAMESPACE__hkNativeResource::callDestructors() {
     LOCALNAMESPACE__hkNativeResource* obj = self;  // src: GUESS (medium)
     // Release the buffer at +0x10 only if the slot at +0x20 is set, then clear both slots.
     if (obj->contents) {
-        hkNativePackfileUtils_unload(obj->unk10, obj->unk18);
+        hkNativePackfileUtils_unload(obj->dataData, obj->unk18);
         obj->contents = 0;
-        obj->unk28 = 0;
+        obj->contentsTypeName = 0;
     }
 }
 

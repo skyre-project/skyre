@@ -20,8 +20,8 @@ struct BGSPackageDataNameMap {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     int32_t unk00;                           // 00
     unsigned char _pad_4[0x4];
-    void* entries;                           // 08  // src: GUESS (confidence: high) (array of name entries filled by Load and duplicated by Copy)
+    void* nameMap;                           // 08  // src: FO4_PDB (confidence: high) BGSPackageDataNameMap::NameMap (entry array filled in Load and duplicated in Copy)
     unsigned char _pad_10[0x8];
-    uint32_t entryCount;                     // 18  // src: GUESS (confidence: high) (number of name entries released, copied and searched)
+    uint32_t nameMapSize;                    // 18  // src: FO4_PDB (confidence: high) BGSPackageDataNameMap::NameMap.iSize (number of entries released and copied in Copy)
 };
-static_assert(offsetof(BGSPackageDataNameMap, entryCount) == 0x18, "BGSPackageDataNameMap layout");
+static_assert(offsetof(BGSPackageDataNameMap, nameMapSize) == 0x18, "BGSPackageDataNameMap layout");

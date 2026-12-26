@@ -82,10 +82,10 @@ struct MovementTweenerArbiter {
     uint32_t initialTranslationY;             // B8  std::uint32_t  // src: GUESS (confidence: medium) (inside the NiTransform that SetInitialAgentXForms copies in)
     uint32_t unkBC;                           // BC  std::uint32_t
     uint32_t initialScale;                    // C0  std::uint32_t  // src: GUESS (confidence: medium) (last value of the NiTransform that SetInitialAgentXForms copies in)
-    float tweenVelocityX;                     // C4  // src: GUESS (confidence: medium) (x of the agents' summed offset divided by the time step in Update)
-    float tweenVelocityY;                     // C8  // src: GUESS (confidence: medium) (y of the agents' summed offset divided by the time step in Update)
-    float tweenVelocityZ;                     // CC  // src: GUESS (confidence: medium) (z of the agents' summed offset divided by the time step in Update)
-    float tweenYawRate;                       // D0  // src: GUESS (confidence: medium) (summed z rotation offset of the agents divided by the time step)
+    float stateLastFrameSpeedVectorX;         // C4  // src: FO4_PDB (confidence: medium) MovementTweenerArbiter::State.LastFrameSpeedVector.x (x of the speed from the last step, saved before the rotation speed)
+    float stateLastFrameSpeedVectorY;         // C8  // src: FO4_PDB (confidence: medium) MovementTweenerArbiter::State.LastFrameSpeedVector.y (y of the speed from the last step, saved before the rotation speed)
+    float stateLastFrameSpeedVectorZ;         // CC  // src: FO4_PDB (confidence: medium) MovementTweenerArbiter::State.LastFrameSpeedVector.z (z of the speed from the last step, saved before the rotation speed)
+    float stateLastFrameRotationSpeed;        // D0  // src: FO4_PDB (confidence: medium) MovementTweenerArbiter::State.fLastFrameRotationSpeed (rotation speed from the last step, following the speed vector)
     uint8_t unkD4[136];                       // D4  std::uint8_t [0x88]
     uint32_t myID;                            // 15C  std::uint32_t  // src: FO4_PDB +0x15C (old: unk15C)
     clib::BSTArray<void> agentsA;             // 160  BSTArray<void>  // src: FO4_PDB +0x160 (old: unk160)
@@ -128,10 +128,10 @@ static_assert(offsetof(MovementTweenerArbiter, unkB4) == 0xB4, "MovementTweenerA
 static_assert(offsetof(MovementTweenerArbiter, initialTranslationY) == 0xB8, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, unkBC) == 0xBC, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, initialScale) == 0xC0, "MovementTweenerArbiter layout");
-static_assert(offsetof(MovementTweenerArbiter, tweenVelocityX) == 0xC4, "MovementTweenerArbiter layout");
-static_assert(offsetof(MovementTweenerArbiter, tweenVelocityY) == 0xC8, "MovementTweenerArbiter layout");
-static_assert(offsetof(MovementTweenerArbiter, tweenVelocityZ) == 0xCC, "MovementTweenerArbiter layout");
-static_assert(offsetof(MovementTweenerArbiter, tweenYawRate) == 0xD0, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, stateLastFrameSpeedVectorX) == 0xC4, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, stateLastFrameSpeedVectorY) == 0xC8, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, stateLastFrameSpeedVectorZ) == 0xCC, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, stateLastFrameRotationSpeed) == 0xD0, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, unkD4) == 0xD4, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, myID) == 0x15C, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, agentsA) == 0x160, "MovementTweenerArbiter layout");

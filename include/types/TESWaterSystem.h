@@ -32,7 +32,7 @@ struct TESWaterSystem {
     uint32_t pad000;                          // 00  std::uint32_t
     unsigned char _pad_4[0x4];
     void* type;                               // 08  BSFixedString*
-    uint32_t unk010;                          // 10  std::uint32_t
+    uint32_t accumulationCount;               // 10  std::uint32_t  // src: FO4_PDB (confidence: high) TESWaterSystem::iAccumulationCount (cleared at the start and end of UpdateWaterSystem in both games)
     uint32_t pad014;                          // 14  std::uint32_t
     float flowMapOffsetX;                     // 18  // src: GUESS (confidence: medium) (int added to a cell's grid X, wrapped by grid size, to place it in the flow map)
     float flowMapOffsetY;                     // 1C  // src: GUESS (confidence: medium) (int added to a cell's grid Y, wrapped by grid size, to place it in the flow map)
@@ -110,7 +110,7 @@ struct TESWaterSystem {
 static_assert(sizeof(TESWaterSystem) == 0x130, "TESWaterSystem layout");
 static_assert(offsetof(TESWaterSystem, pad000) == 0x00, "TESWaterSystem layout");
 static_assert(offsetof(TESWaterSystem, type) == 0x08, "TESWaterSystem layout");
-static_assert(offsetof(TESWaterSystem, unk010) == 0x10, "TESWaterSystem layout");
+static_assert(offsetof(TESWaterSystem, accumulationCount) == 0x10, "TESWaterSystem layout");
 static_assert(offsetof(TESWaterSystem, pad014) == 0x14, "TESWaterSystem layout");
 static_assert(offsetof(TESWaterSystem, flowMapOffsetX) == 0x18, "TESWaterSystem layout");
 static_assert(offsetof(TESWaterSystem, flowMapOffsetY) == 0x1C, "TESWaterSystem layout");

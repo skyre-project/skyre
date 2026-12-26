@@ -393,8 +393,8 @@ void CombatBehaviorFlyingAttack::Enter() {
         RefObj* r2 = (RefObj*)new Helper18(g1.v);  // src: GUESS (low) secondary helper
         SetSmartPtr((RefObj**)&ctrl->disableActionController, r2);
 
-        ctrl->recheckTimerStart = AITimer_fTimer;
-        ctrl->unk28 = 0x3F000000;
+        ctrl->checkTargetTimerStartTime = AITimer_fTimer;
+        ctrl->checkTargetTimerTargetTime = 0x3F000000;
     }
 
     if (!ctrl->path) {

@@ -26,8 +26,8 @@ struct _A0x569cf5d7__PreloadModelsVisitor {
 
     // flat union member was: const _A0x569cf5d7__PreloadModelsVisitor_vtbl* vtbl; // classhdr: vtable access
 
-    void* queuedResources;                    // 08  // src: GUESS (confidence: medium) (resource collection that each visited model's preload request goes to)
+    void* queued;                             // 08  // src: FO4_PDB (confidence: medium) PreloadModelsVisitor::pQueued (only data member, the queued collection that receives requests)
 };
 
 static_assert(sizeof(_A0x569cf5d7__PreloadModelsVisitor) == 0x10, "_A0x569cf5d7__PreloadModelsVisitor layout");
-static_assert(offsetof(_A0x569cf5d7__PreloadModelsVisitor, queuedResources) == 0x08, "_A0x569cf5d7__PreloadModelsVisitor layout");
+static_assert(offsetof(_A0x569cf5d7__PreloadModelsVisitor, queued) == 0x08, "_A0x569cf5d7__PreloadModelsVisitor layout");

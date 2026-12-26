@@ -1576,7 +1576,7 @@ void AIProcess::UpdateAnimationTimers(Actor* actor /* src: GUESS (medium) */, fl
   }
   NiRefObject* sharedBlock = (NiRefObject*)mh->instantInteractionCallback;  // src: GUESS (medium) held ref-counted object (vtable at 0, refcount at +8, slot 0 deleting dtor)
   if (sharedBlock) {
-    Struct_140725ef0_held* held = (Struct_140725ef0_held*)mh->animationSets.data;  // src: GUESS (low) object behind the held ptr
+    Struct_140725ef0_held* held = (Struct_140725ef0_held*)mh->subGraphHandles.data;  // src: GUESS (low) object behind the held ptr
     if (!held->unk80 && held->unk98) {
       mh->instantInteractionCallback = 0;
       if (_InterlockedExchangeAdd((volatile long*)&sharedBlock->_refCount, -1) == 1) ((void (*)(void*, int))(*(const NiRefObject_vtbl**)sharedBlock)->__vecDelDtor)(sharedBlock, 1);

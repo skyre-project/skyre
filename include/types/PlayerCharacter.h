@@ -615,7 +615,7 @@ struct PlayerCharacter : public Character {
     uint32_t mostRecentAction;                // 8A0  PLAYER_ACTION
     uint32_t actorDoingPlayerCommand;         // 8A4  ActorHandle
     unsigned char grabSpring[0x28];                    // 8A8  BSTSmallArray<hkRefPtr<bhkMouseSpringAction>, 4>
-    int32_t grabSpringCount;                  // 8D0  std::int32_t  // src: GUESS (confidence: high) (size word of the grabSpring array; nonzero means springs are destroyed)
+    int32_t grabSpringsSize;                  // 8D0  std::int32_t  // src: FO4_PDB (confidence: high) PlayerCharacter::GrabSpringA.iSize (same test in CanRun and StartGrabObject)
     unsigned char _pad_8D4[0x4];
     uint32_t grabbedObject;                   // 8D8  ObjectRefHandle
     float grabObjectWeight;                   // 8DC
@@ -707,7 +707,7 @@ struct PlayerCharacter : public Character {
     uint64_t savedRace;                       // B90  std::uint64_t  // src: GUESS (confidence: medium) (written into the player's actor base race field when game data is loaded)
     int32_t savedSex;                         // B98  std::int32_t  // src: GUESS (confidence: medium) (value 1 sets flag 1 of the player's actor base on load)
     uint32_t padB9C;                          // B9C  std::uint32_t
-    uint64_t currentAlchemyEffect;            // BA0  std::uint64_t  // src: GUESS (confidence: high) (set to the effect while its strength is computed; a condition reads its keywords)
+    uint64_t currentAlchemyEffect;            // BA0  std::uint64_t  // src: FO4_PDB (confidence: high) PlayerCharacter::pCurrentAlchemyEffect (cleared just before the tempering item in both constructors)
     InventoryEntryData* temperingItem;        // BA8
     clib::BSTSmallArray<32> bowDrawTimers;    // BB0  BSTSmallArray<void*, 4>  // src: GUESS (confidence: medium) (per-shot records of draw time and tick stamp, filled only for bows)
     Struct_14075d0a0* preTransformationData;  // BE0  PreTransformationData*  (retail code: Struct_14075d0a0)
@@ -1154,7 +1154,7 @@ static_assert(offsetof(PlayerCharacter, playerActionObjects) == 0x7EC, "PlayerCh
 static_assert(offsetof(PlayerCharacter, mostRecentAction) == 0x8A0, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, actorDoingPlayerCommand) == 0x8A4, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, grabSpring) == 0x8A8, "PlayerCharacter layout");
-static_assert(offsetof(PlayerCharacter, grabSpringCount) == 0x8D0, "PlayerCharacter layout");
+static_assert(offsetof(PlayerCharacter, grabSpringsSize) == 0x8D0, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, grabbedObject) == 0x8D8, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, grabObjectWeight) == 0x8DC, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, grabDistance) == 0x8E0, "PlayerCharacter layout");

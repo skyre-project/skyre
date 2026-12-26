@@ -366,8 +366,8 @@ void FirstPersonState::Update() {
         if ((*(unsigned char*)&this->cameraPitchOverride) || ((((Actor*)g_pPlayer)->actorState1.lifeState >> 0x1C) - 1) <= 0xD ||
             ((Actor*)*(char**)&g_pPlayer)->IsBlocking() || Actor_IsCasting(((char*)g_pPlayer), 0)) {
             float v12;
-            if (this->usingPitchOffsetTarget) {
-                this->usingPitchOffsetTarget = 0;
+            if (this->isOffsettingPitch) {
+                this->isOffsettingPitch = 0;
                 v12 = FirstPersonState_GetInitialPitchOffsetMult(this);
                 this->currPitchOffsetMult = v12;
                 this->prevPitchOffsetMult = v12;
@@ -378,10 +378,10 @@ void FirstPersonState::Update() {
             if (rescale) this->CalculatePitchOffsetMult(one);
         } else {
             float v11;
-            if (this->usingPitchOffsetTarget) {
+            if (this->isOffsettingPitch) {
                 v11 = this->currPitchOffsetMult;
             } else {
-                this->usingPitchOffsetTarget = 1;
+                this->isOffsettingPitch = 1;
                 v11 = FirstPersonState_GetInitialPitchOffsetMult(this);
                 this->currPitchOffsetMult = v11;
                 this->prevPitchOffsetMult = v11;
@@ -680,7 +680,7 @@ void FirstPersonState::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src:
     WriteField((char*)apSaveGameBuffer, &this->currPitchOffsetMult, 4);
     WriteField((char*)apSaveGameBuffer, &this->prevPitchOffsetMult, 4);
     WriteField((char*)apSaveGameBuffer, &this->cameraPitchOverride, 1);
-    WriteField((char*)apSaveGameBuffer, &this->usingPitchOffsetTarget, 1);
+    WriteField((char*)apSaveGameBuffer, &this->isOffsettingPitch, 1);
 }
 
 // sub_1408f56a0  name: FirstPersonState::LoadGame  // src: COMMONLIB (vtable slot 0x7: void LoadGame(BGSLoadFormBuffer* a_buf) override)
@@ -693,7 +693,7 @@ void* FirstPersonState::LoadGame_1408f56a0(BGSLoadGameBuffer* apLoadGameBuffer /
         apLoadGameBuffer->LoadDataEndian(&this->currPitchOffsetMult, 4);
         apLoadGameBuffer->LoadDataEndian(&this->prevPitchOffsetMult, 4);
         apLoadGameBuffer->LoadDataEndian(&this->cameraPitchOverride, 1);
-        apLoadGameBuffer->LoadDataEndian(&this->usingPitchOffsetTarget, 1);
+        apLoadGameBuffer->LoadDataEndian(&this->isOffsettingPitch, 1);
     }
     return version;  // src: GUESS (low)
 }

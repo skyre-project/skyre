@@ -18,15 +18,15 @@ struct CombatEquipment {
     SKD_METHOD CombatInventoryItem* GetItem(unsigned mask /* src: GUESS (high) */); // sub_140823510
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    char* items;                             // 00  // src: GUESS (confidence: high) (data of the array of refcounted inventory items added, searched and saved)
+    char* itemArray;                         // 00  // src: FO4_PDB (confidence: high) CombatEquipment::ItemArray (array of counted inventory items, saved first)
     uint32_t unk08;                          // 08
     unsigned char _pad_C[0x4];
-    uint32_t itemCount;                      // 10  // src: GUESS (confidence: high) (saved as the element count ahead of the items array)
+    uint32_t itemArraySize;                  // 10  // src: FO4_PDB (confidence: high) CombatEquipment::ItemArray.iSize (element count of the item array)
     unsigned char _pad_14[0x4];
     uint32_t slotMask;                       // 18  // src: GUESS (confidence: high) (union of the items' slot flags, tested before adding or searching)
-    float totalItemScore;                    // 1C  // src: GUESS (confidence: high) (adds the score of each item counted and gates further ones by a fraction)
-    float maxRange;                          // 20  // src: GUESS (confidence: high) (smallest maximum range among counted items, starting at the combat limit)
-    float optimalRange;                      // 24  // src: GUESS (confidence: high) (smallest optimal range among counted items, starting at the combat limit)
-    uint32_t requiredRange;                  // 28  // src: GUESS (confidence: medium) (items with a shorter maximum range are left out of the score and ranges)
+    float equipmentScore;                    // 1C  // src: FO4_PDB (confidence: high) CombatEquipment::fEquipmentScore (sum of item scores, first of the four floats saved)
+    float equipmentMaxRange;                 // 20  // src: FO4_PDB (confidence: high) CombatEquipment::fEquipmentMaxRange (second float saved; smallest maximum range of the items)
+    float equipmentOptimalRange;             // 24  // src: FO4_PDB (confidence: high) CombatEquipment::fEquipmentOptimalRange (third float saved; smallest optimal range of the items)
+    uint32_t equipmentMinimumRange;          // 28  // src: FO4_PDB (confidence: high) CombatEquipment::fEquipmentMinimumRange (fourth and last float saved and loaded)
 };
-static_assert(offsetof(CombatEquipment, requiredRange) == 0x28, "CombatEquipment layout");
+static_assert(offsetof(CombatEquipment, equipmentMinimumRange) == 0x28, "CombatEquipment layout");

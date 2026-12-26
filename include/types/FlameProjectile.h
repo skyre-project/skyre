@@ -310,7 +310,7 @@ static_assert(offsetof(FlameProjectile, pad9C) == 0x9C, "FlameProjectile layout"
 static_assert(offsetof(FlameProjectile, impacts) == 0xA0, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, followOffset) == 0xB0, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, unk0E4) == 0xE4, "FlameProjectile layout");
-static_assert(offsetof(FlameProjectile, phantom) == 0xE8, "FlameProjectile layout");
+static_assert(offsetof(FlameProjectile, collisionObject) == 0xE8, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, phantomLock) == 0xF0, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, velocity) == 0xF8, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, linearVelocity) == 0x104, "FlameProjectile layout");

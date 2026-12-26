@@ -11,6 +11,6 @@ struct CombatBlackboardFlag {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    uint32_t bitMask;                        // 08  // src: GUESS (confidence: high) (set to one shifted by the flag's bit index)
+    uint32_t flag;                           // 08  // src: FO4_PDB (confidence: high) CombatBlackboardFlag::uiFlag (set to one shifted by the flag index in the constructor)
 };
-static_assert(offsetof(CombatBlackboardFlag, bitMask) == 0x8, "CombatBlackboardFlag layout");
+static_assert(offsetof(CombatBlackboardFlag, flag) == 0x8, "CombatBlackboardFlag layout");

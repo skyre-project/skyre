@@ -37,7 +37,7 @@ struct Json__BuiltStyledStreamWriter : public Json__StreamWriter {
 };
 
 static_assert(sizeof(Json__BuiltStyledStreamWriter) == 0xE0, "Json__BuiltStyledStreamWriter layout");
-static_assert(offsetof(Json__BuiltStyledStreamWriter, output) == 0x08, "Json__BuiltStyledStreamWriter layout");
+static_assert(offsetof(Json__BuiltStyledStreamWriter, sout) == 0x08, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, unk10) == 0x10, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, unk18) == 0x18, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, unk20) == 0x20, "Json__BuiltStyledStreamWriter layout");

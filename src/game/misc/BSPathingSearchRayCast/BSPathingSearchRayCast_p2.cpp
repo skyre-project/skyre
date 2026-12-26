@@ -239,7 +239,7 @@ char BSPathingSearchRayCast::Init() {
     Struct_141240310_holder* managerSlot = (Struct_141240310_holder*)BSPathingLocation_GetCell((char*)((Struct_141240310_unk68*)this->request)->unk10);  // src: GUESS (medium)
     BSPathingCell* manager = (BSPathingCell*)managerSlot->unk00;  // src: GUESS (low)
     Struct_141240560_queryObj* queryObj = (Struct_141240560_queryObj*)manager->GetBhkWorld();  // src: GUESS (low)
-    *(char**)&this->physicsWorld = (char*)queryObj;
+    *(char**)&this->havokWorld = (char*)queryObj;
     if (!queryObj)
         return 0;
 
@@ -374,6 +374,6 @@ bool BSPathingSearchRayCast::SetupRay(float* origin /* src: GUESS (medium) */, f
     __m128 dirVecZ = _mm_shuffle_ps(dirVecY, dirVecY, 0xC6);  // src: GUESS (low)
     dirVecZ.m128_f32[0] = dirZ * 0.0142875f;
     _mm_storeu_ps(&xformA2->unk10, _mm_shuffle_ps(dirVecZ, dirVecZ, 0xC9));
-    char* obj = (char*)this->physicsWorld;  // src: GUESS (medium)
+    char* obj = (char*)this->havokWorld;  // src: GUESS (medium)
     return (*(unsigned char (**)(void*, void*))(*(char**)obj + 0x198))(obj, (char*)this->pickData) == 0;
 }

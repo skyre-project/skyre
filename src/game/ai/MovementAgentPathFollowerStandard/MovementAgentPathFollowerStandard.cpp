@@ -1343,21 +1343,21 @@ MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard::Construct_
     PathFollowerStateTurnToAngle_ctor(&this->turnToAngleState);
     PathFollowerStateFollowPathToParameter_ctor(&this->followPathToParameterState);
     PathFollowerStateKeepLastDirection_ctor(&this->unkA0);
-    ICheckEndReachedFunctor_ctor(&this->checkParameterReachedFunctor);
-    this->checkParameterReachedFunctor = CheckParameterReachedFunctor_vftable;
-    this->checkedParameter = 0;
-    ICheckEndReachedFunctor_ctor(&this->checkGoalReachedFunctor);
-    this->checkGoalReachedFunctor = CheckGoalReachedFunctor_vftable;
+    ICheckEndReachedFunctor_ctor(&this->parameterReachedFunctor);
+    this->parameterReachedFunctor = CheckParameterReachedFunctor_vftable;
+    this->parameterReachedFunctorParameter = 0;
+    ICheckEndReachedFunctor_ctor(&this->goalReachedFunctor);
+    this->goalReachedFunctor = CheckGoalReachedFunctor_vftable;
     this->unkD8 = 0;
-    ICheckEndReachedFunctor_ctor(&this->checkStoppedMovingFunctor);
-    this->checkStoppedMovingFunctor = CheckStoppedMovingFunctor_vftable;
+    ICheckEndReachedFunctor_ctor(&this->stoppedMovingFunctor);
+    this->stoppedMovingFunctor = CheckStoppedMovingFunctor_vftable;
     // float defaults
     this->unkE8 = NiPoint3_ZERO;
-    this->unkEC = g_HighProcessData_ctor_float;
+    this->lastMovementEulerY = g_HighProcessData_ctor_float;
     this->unkF0 = g_HighProcessData_ctor_float_2;
     this->unkF4 = NiPoint3_INFINITY_POINT3;
     this->unkF8 = g_ConstructElem34Range_float;
-    this->unkFC = g_ConstructElem34Range_float_2;
+    this->lastPointOnPathZ = g_ConstructElem34Range_float_2;
     *(long long*)&this->lastParameter = 0x7F7FFFFF;
     this->registerInterface = nullptr;
     BSReadWriteLock_ctor((unsigned int*)&this->lock);
@@ -1368,10 +1368,10 @@ MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard::Construct_
     this->storedIdle = nullptr;
     this->pathDebugGeometry = nullptr;
     this->currentStateDebugGeometry = nullptr;
-    this->pathFollowerState = nullptr;
+    this->currentState = nullptr;
     *(long long*)&this->nextActionParameter = 0x7F7FFFFF;
     this->nextNodeWithAction = 0xFFFFFFFFu;
-    this->unk160 = 0;
+    this->cannedTurnState = 0;
     return this;
 }
 
@@ -1409,10 +1409,10 @@ unsigned int MovementAgentPathFollowerStandard::Init(BSPathingStreamSimpleBuffer
     obj = (IMovementState*)*(void**)&this->movementState;
     ((void (*)(void*, PF*))(*(IMovementState_vtbl**)obj)->DoGetEulerAngles)(obj, &valueA);
     float sum = valueA.f + valueB.f;  // src: GUESS (medium) sum of the two getter floats
-    *(long long*)&this->unkE8 = 0;  // clears unkE8 and unkEC together
+    *(long long*)&this->unkE8 = 0;  // clears unkE8 and lastMovementEulerY together
     this->unkF0 = sum;
     arg->DoRead_4(&outValue);
-    this->unk160 = outValue;
+    this->cannedTurnState = outValue;
     return outValue;  // src: GUESS (low)
 }
 
@@ -1934,7 +1934,7 @@ unsigned int MovementAgentPathFollowerStandard::GetCurrentPathDirection(Opaque_1
 unsigned int MovementAgentPathFollowerStandard::StopMoving(int checkOnly /* src: GUESS (medium) */) {
     SKD_FN(1411cf510);
     MovementAgentPathFollowerStandard* follower /* src: GUESS (medium) */ = this;
-    LockGuard_1411cf510 guard(((char*)&follower->checkStoppedMovingFunctor));
+    LockGuard_1411cf510 guard(((char*)&follower->stoppedMovingFunctor));
     unsigned int result = 0;
     MovementAgentPathFollowerStandard* agent = (MovementAgentPathFollowerStandard*)((char*)follower - 0x30);
     unsigned int state = *(unsigned int*)&follower->unkE8;
@@ -2008,9 +2008,9 @@ unsigned int MovementAgentPathFollowerStandard::StopMoving(int checkOnly /* src:
                     PathFollowerStateUpdateData_ctor(request, &follower->unkF0, &follower->unkF8, *(void**)&((Struct_1411cf510_follower_b*)follower)[-1].unk00, ((Struct_1411cf510_follower*)follower)->unkD8,
                                                      ((Struct_1411cf510_follower_2*)follower)->unkC4, ((Struct_1411cf510_follower*)follower)->unkD0, 0.0f);
                     float speed = MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(agent);  // src: GUESS (low)
-                    PathFollower_SetTargetLocation((char*)&agent->unkA0, request, (char*)&agent->unkE8, speed, (unsigned long long)&agent->checkStoppedMovingFunctor);
+                    PathFollower_SetTargetLocation((char*)&agent->unkA0, request, (char*)&agent->unkE8, speed, (unsigned long long)&agent->stoppedMovingFunctor);
                     agent->state = 0xa;
-                    *(char**)&agent->pathFollowerState = (char*)&agent->unkA0;
+                    *(char**)&agent->currentState = (char*)&agent->unkA0;
                     PathFollowerStateUpdateData_dtor(request);
                     MovementAgentPathFollowerStandard_FlushStoredIdle(agent);
                 }
@@ -2030,11 +2030,11 @@ void MovementAgentPathFollowerStandard::SaveGame(PathingStreamSaveGame* archive 
     ((void (*)(void*, void*))(*(PathingStreamSaveGame_vtbl**)(archive))->DoWritePathingRequest)(archive, &this->request);
     ((void (*)(void*, void*))(*(PathingStreamSaveGame_vtbl**)(archive))->DoWritePathingSolution)(archive, &this->path);
     archive->DoWrite_1(this->unkE8);
-    archive->DoWrite_1(this->unkEC);
+    archive->DoWrite_1(this->lastMovementEulerY);
     archive->DoWrite_1(this->unkF0);
     archive->DoWrite_1(this->unkF4);
     archive->DoWrite_1(this->unkF8);
-    archive->DoWrite_1(this->unkFC);
+    archive->DoWrite_1(this->lastPointOnPathZ);
     archive->DoWrite_1(this->lastParameter);
 
     RefPtr ref((char*)&this->__vftable_IMovementPlayIdleResult_);
@@ -2044,17 +2044,17 @@ void MovementAgentPathFollowerStandard::SaveGame(PathingStreamSaveGame* archive 
     archive->DoWrite_1(this->nextActionParameter);
     archive->DoWrite_1(this->nextActionSpeed);
     archive->DoWrite_4(this->nextNodeWithAction);
-    archive->DoWrite_4(this->unk160);
+    archive->DoWrite_4(this->cannedTurnState);
 
     // sub-objects at C0/D0/E0 are saved directly through their own vtable slot 2
-    void* subObjC0 = &this->checkParameterReachedFunctor;  // src: GUESS (low)
+    void* subObjC0 = &this->parameterReachedFunctor;  // src: GUESS (low)
     ((void (*)(void*, void*))(*(const ICheckEndReachedFunctor_vtbl**)subObjC0)->SaveGame)(subObjC0, archive);
-    void* subObjD0 = &this->checkGoalReachedFunctor;  // src: GUESS (low)
+    void* subObjD0 = &this->goalReachedFunctor;  // src: GUESS (low)
     ((void (*)(void*, void*))(*(const ICheckEndReachedFunctor_vtbl**)subObjD0)->SaveGame)(subObjD0, archive);
-    void* subObjE0 = &this->checkStoppedMovingFunctor;  // src: GUESS (low)
+    void* subObjE0 = &this->stoppedMovingFunctor;  // src: GUESS (low)
     ((void (*)(void*, void*))(*(const ICheckEndReachedFunctor_vtbl**)subObjE0)->SaveGame)(subObjE0, archive);
 
-    Mapper mapper((char*)&this->checkParameterReachedFunctor, (char*)&this->checkGoalReachedFunctor, (char*)&this->checkStoppedMovingFunctor);
+    Mapper mapper((char*)&this->parameterReachedFunctor, (char*)&this->goalReachedFunctor, (char*)&this->stoppedMovingFunctor);
 
     // remaining sub-objects at 48/80/60/A0 are saved with the mapper as extra argument
     void* subObj48 = &this->playIdleState;  // src: GUESS (low)
@@ -2452,9 +2452,9 @@ unsigned long long MovementAgentPathFollowerStandard::Initialize(void* payload__
     Opaque_1411d01c0_payload* payload /* src: GUESS (low) */ = (Opaque_1411d01c0_payload*)payload__p;
     float cachedSpeed = this->nextActionParameter;  // src: GUESS (medium)
     IPathFollowerState* subAt80 = (IPathFollowerState*)&this->followPathToParameterState;  // src: GUESS (medium)
-    *(float*)&this->checkedParameter = cachedSpeed;
-    u64 result = sub_141245e50((char*)subAt80, (char*)payload, cachedSpeed, this->nextActionSpeed, cachedSpeed, (unsigned long long)(&this->checkParameterReachedFunctor));  // src: GUESS (medium)
-    this->pathFollowerState = subAt80;
+    *(float*)&this->parameterReachedFunctorParameter = cachedSpeed;
+    u64 result = sub_141245e50((char*)subAt80, (char*)payload, cachedSpeed, this->nextActionSpeed, cachedSpeed, (unsigned long long)(&this->parameterReachedFunctor));  // src: GUESS (medium)
+    this->currentState = subAt80;
     this->state = 0xD;
     return result;
 }
@@ -2465,8 +2465,8 @@ unsigned long long MovementAgentPathFollowerStandard::EnterFollowPathState(char*
     float pathSpeed = this->nextActionParameter;  // src: GUESS (low)
     IPathFollowerState* subobj = (IPathFollowerState*)&this->followPathToParameterState;  // src: GUESS (low)  // embedded follower-state subobject
     *(float*)&this->unkD8 = pathSpeed;  // cache path speed for the follow state
-    unsigned long long result = sub_141245e50((char*)subobj, followTarget, *(float*)&floatArg3, *(float*)&floatArg4, pathSpeed, (unsigned long long)(&this->checkGoalReachedFunctor));  // src: GUESS (medium)
-    this->pathFollowerState = subobj;
+    unsigned long long result = sub_141245e50((char*)subobj, followTarget, *(float*)&floatArg3, *(float*)&floatArg4, pathSpeed, (unsigned long long)(&this->goalReachedFunctor));  // src: GUESS (medium)
+    this->currentState = subobj;
     this->state = 0xd;  // state id 13 = follow-path
     return result;
 }
@@ -2476,8 +2476,8 @@ unsigned long long MovementAgentPathFollowerStandard::EnterFollowPathState(char*
 unsigned long long MovementAgentPathFollowerStandard::BeginPathFollowing(char* target /* src: GUESS (low) */) {
     SKD_FN(1411d0320);
     IPathFollowerState* stateBlock = (IPathFollowerState*)&this->unkA0;  // src: GUESS (low)
-    unsigned long long followResult = PathFollower_SetTargetLocation((char*)stateBlock, target, (char*)&this->unkE8, 0.0f, (unsigned long long)&this->checkStoppedMovingFunctor);  // src: GUESS (medium)
-    this->pathFollowerState = stateBlock;  // stores the state block as the active path-follower state
+    unsigned long long followResult = PathFollower_SetTargetLocation((char*)stateBlock, target, (char*)&this->unkE8, 0.0f, (unsigned long long)&this->stoppedMovingFunctor);  // src: GUESS (medium)
+    this->currentState = stateBlock;  // stores the state block as the active path-follower state
     this->state = 8;
     return followResult;  // src: GUESS (low)
 }
@@ -2501,7 +2501,7 @@ unsigned int MovementAgentPathFollowerStandard::SetFollowTarget(PathFollowSteeri
     rec.e = dist;
     rec.f = speedScale * kFloat_0p01745329;
     unsigned int result = PathFollowerStateTurnToAngle_Init((char*)&this->turnToAngleState, (char*)&rec);  // src: GUESS (medium)
-    this->pathFollowerState = (IPathFollowerState*)&this->turnToAngleState;  // path follower state lives at +0x60
+    this->currentState = (IPathFollowerState*)&this->turnToAngleState;  // path follower state lives at +0x60
     this->state = 3;
     return result;
 }
@@ -2511,8 +2511,8 @@ unsigned int MovementAgentPathFollowerStandard::SetFollowTarget(PathFollowSteeri
 unsigned long long MovementAgentPathFollowerStandard::StartWaitForPathUpdateState(char* target /* src: GUESS (low) */) {
     SKD_FN(1411d0590);
     IPathFollowerState* followerState = (IPathFollowerState*)&this->unkA0;  // src: GUESS (medium) (object at +0xa0, stored to +0x148)
-    unsigned long long result = PathFollower_SetTargetLocation((char*)followerState, target, (char*)&this->unkE8, 0.0f, (unsigned long long)(&this->checkStoppedMovingFunctor));  // src: GUESS (medium) (callee return value)
-    this->pathFollowerState = followerState;
+    unsigned long long result = PathFollower_SetTargetLocation((char*)followerState, target, (char*)&this->unkE8, 0.0f, (unsigned long long)(&this->stoppedMovingFunctor));  // src: GUESS (medium) (callee return value)
+    this->currentState = followerState;
     this->state = 0xb;
     return result;
 }

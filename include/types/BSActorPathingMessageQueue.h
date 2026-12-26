@@ -12,7 +12,7 @@ struct BSActorPathingMessageQueue {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    unsigned char messages[0x20];            // 08  // src: GUESS (confidence: high) (Push appends to it and TryPop hands its items out and clears it)
-    unsigned char queueLock[0x8];            // 28  // src: GUESS (confidence: high) (recursive lock taken around Push and TryPop)
+    unsigned char messages[0x20];            // 08  // src: FO4_PDB (confidence: high) BSActorPathingMessageQueue::MessagesA (array that Push appends the message to in both games)
+    unsigned char messagesALock[0x8];        // 28  // src: FO4_PDB (confidence: high) BSActorPathingMessageQueue::MessagesALock (lock held around Push in both games)
 };
-static_assert(offsetof(BSActorPathingMessageQueue, queueLock) == 0x28, "BSActorPathingMessageQueue layout");
+static_assert(offsetof(BSActorPathingMessageQueue, messagesALock) == 0x28, "BSActorPathingMessageQueue layout");

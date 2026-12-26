@@ -14,12 +14,12 @@ struct BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor(); // slot 000 (no vtable struct)
 
-    void* unk08;                              // 08
-    void* unk10;                              // 10
-    uint32_t unk18;                           // 18  std::uint32_t
-    uint32_t unk1C;                           // 1C  std::uint32_t
-    uint32_t unk20;                           // 20  std::uint32_t
-    uint8_t unk24;                            // 24  std::uint8_t
+    void* stringTable;                        // 08  // src: FO4_PDB (confidence: high) WriteInstructionsFunctor::StringTable (passed as the string table when an argument is written; six fields in FO4 order)
+    void* output;                             // 10  // src: FO4_PDB (confidence: high) WriteInstructionsFunctor::rOutput (the storage that bytes and arguments are written to; same run of fields)
+    uint32_t opcode;                          // 18  std::uint32_t  // src: FO4_PDB (confidence: high) WriteInstructionsFunctor::eOpcode (set to the opcode written and compared against opcode values)
+    uint32_t curArgument;                     // 1C  std::uint32_t  // src: FO4_PDB (confidence: high) WriteInstructionsFunctor::uiCurArgument (reset with each opcode and incremented once per argument)
+    uint32_t numArguments;                    // 20  std::uint32_t  // src: FO4_PDB (confidence: high) WriteInstructionsFunctor::uiNumArguments (set with each opcode to the argument count and used to count extra arguments)
+    uint8_t valid;                            // 24  std::uint8_t  // src: FO4_PDB (confidence: high) WriteInstructionsFunctor::bValid (cleared when a write fails and gates all further writes)
     unsigned char _pad_25[0x3];
 
     // ---- class methods (classhdr.py) ----
@@ -29,9 +29,9 @@ struct BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor {
 };
 
 static_assert(sizeof(BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor) == 0x28, "BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor, unk08) == 0x08, "BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor, unk10) == 0x10, "BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor, unk18) == 0x18, "BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor, unk1C) == 0x1C, "BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor, unk20) == 0x20, "BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor, unk24) == 0x24, "BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor, stringTable) == 0x08, "BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor, output) == 0x10, "BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor, opcode) == 0x18, "BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor, curArgument) == 0x1C, "BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor, numArguments) == 0x20, "BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor, valid) == 0x24, "BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor layout");

@@ -186,7 +186,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // sub_140a43ca0: applies a scaled Havok impulse to all rigid bodies on a resolved object reference's 3D
 unsigned long long* SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor::sub_140a43ca0(unsigned long long* a2) {
     SKD_FN(140a43ca0);
-    RefGuard ref((unsigned*)&this->targetHandle[0]);
+    RefGuard ref((unsigned*)&this->refHandle[0]);
     BGSScene* obj = (BGSScene*)(ref.p);
     if (obj) {
         NiAVObject* root3d = ((TESObjectREFR*)obj)->Get3D2();
@@ -205,9 +205,9 @@ unsigned long long* SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor::sub_14
                         bhkRigidBody* body = (bhkRigidBody*)entry->unk18;
                         if (body) {
                             float f = TESHavokUtilities_ScaleGameplayImpulseForce(this->magnitude, body, false);
-                            float z = f * this->impulseDirectionZ;
-                            float y = f * this->impulseDirectionY;
-                            float x = f * this->impulseDirectionX;
+                            float z = f * this->impulseAxisZ;
+                            float y = f * this->impulseAxisY;
+                            float x = f * this->impulseAxisX;
                             // hkVector4: 16-byte aligned like retail's [rbp-0x40]; the motion's applyLinearImpulse
                             // (sub_140b4f610) loads it with movaps -> #GP on an 8-aligned slot (GallowsRock01)
                             __declspec(align(16)) float vec[4];
@@ -228,10 +228,10 @@ unsigned long long* SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor::sub_14
             }
             arr.size = count;
         } else {
-            SkyrimScript_LogFormError(obj, "has no 3D and so cannot have a havok impulse applied to it", (VObj*)this->virtualMachine, (this->stackID), 2);
+            SkyrimScript_LogFormError(obj, "has no 3D and so cannot have a havok impulse applied to it", (VObj*)this->vm, (this->stackID), 2);
         }
     } else {
-        BSScript__IVirtualMachine* logger = (BSScript__IVirtualMachine*)this->virtualMachine;
+        BSScript__IVirtualMachine* logger = (BSScript__IVirtualMachine*)this->vm;
         logger->PostErrorToLogger_2("Object Reference cannot be found, cannot apply a havok impulse to it", this->stackID, 2);  // src: GUESS (confidence: medium) (read off the code: vcall BSScript__IVirtualMachine)
     }
 
@@ -246,13 +246,13 @@ bool SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor::sub_140a43f50(void* t
     SKD_FN(140a43f50);
     if (!((SkyrimScript__DelayFunctor*)this)->Save(target))
         return false;
-    if (!sub_1409d1ad0(target, &this->targetHandle[0]))
+    if (!sub_1409d1ad0(target, &this->refHandle[0]))
         return false;
-    if (BinaryWriter_WriteFloat(target, this->impulseDirectionX) != 0)
+    if (BinaryWriter_WriteFloat(target, this->impulseAxisX) != 0)
         return false;
-    if (BinaryWriter_WriteFloat(target, this->impulseDirectionY) != 0)
+    if (BinaryWriter_WriteFloat(target, this->impulseAxisY) != 0)
         return false;
-    if (BinaryWriter_WriteFloat(target, this->impulseDirectionZ) != 0)
+    if (BinaryWriter_WriteFloat(target, this->impulseAxisZ) != 0)
         return false;
     if (BinaryWriter_WriteFloat(target, this->magnitude) != 0)
         return false;
@@ -271,23 +271,23 @@ unsigned int SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor::Load(char* st
     Struct_140a43fe0_oldPtr* oldPtr;  // src: GUESS (medium)
     BSScript__IVirtualMachine* newPtr;  // src: GUESS (medium)
 
-    if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)stream) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->targetHandle[0]))
+    if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)stream) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->refHandle[0]))
         goto L16;
     if (((BSStorage*)stream)->Read(4, (void*)&f14))
         goto L16;
-    this->impulseDirectionX = f14;
+    this->impulseAxisX = f14;
     if (((Struct_140a43fe0_stream*)stream)->unk0C)
-        *(unsigned int*)&this->impulseDirectionX = _byteswap_ulong((*(unsigned*)&this->impulseDirectionX));
+        *(unsigned int*)&this->impulseAxisX = _byteswap_ulong((*(unsigned*)&this->impulseAxisX));
     if (((BSStorage*)stream)->Read(4, (void*)&f18))
         goto L16;
-    this->impulseDirectionY = f18;
+    this->impulseAxisY = f18;
     if (((Struct_140a43fe0_stream*)stream)->unk0C)
-        *(unsigned int*)&this->impulseDirectionY = _byteswap_ulong((*(unsigned*)&this->impulseDirectionY));
+        *(unsigned int*)&this->impulseAxisY = _byteswap_ulong((*(unsigned*)&this->impulseAxisY));
     if (((BSStorage*)stream)->Read(4, (void*)&f1C))
         goto L16;
-    this->impulseDirectionZ = f1C;
+    this->impulseAxisZ = f1C;
     if (((Struct_140a43fe0_stream*)stream)->unk0C)
-        *(unsigned int*)&this->impulseDirectionZ = _byteswap_ulong((*(unsigned*)&this->impulseDirectionZ));
+        *(unsigned int*)&this->impulseAxisZ = _byteswap_ulong((*(unsigned*)&this->impulseAxisZ));
     if (((BSStorage*)stream)->Read(4, (void*)&f20))
         goto L16;
     this->magnitude = f20;
@@ -299,12 +299,12 @@ L16:
     ok = 0;
 L_tail:
     // Swap the refcounted pointer at +0x28 for the one held by the VM singleton.
-    oldPtr = (Struct_140a43fe0_oldPtr*)this->virtualMachine;
+    oldPtr = (Struct_140a43fe0_oldPtr*)this->vm;
     newPtr = GameVM_pInstance->impl;
     if ((char*)newPtr != (char*)oldPtr) {
         if (newPtr)
             _InterlockedIncrement((volatile long*)&*(int*)&newPtr->_refCount);
-        this->virtualMachine = newPtr;
+        this->vm = newPtr;
         if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->unk08, -1) == 1)
             ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
     }
@@ -314,7 +314,7 @@ L_tail:
 // sub_140a51190  name: SkyrimScript::`anonymous namespace'::ApplyHavokImpulseFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; 1 of 1 other functions with a known name in this slot have it; the LE vtable of the class too)
 SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor* SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor::Destruct_140a51190(char freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140a51190);
-    BSScript__IVirtualMachine* sharedObj = (BSScript__IVirtualMachine*)this->virtualMachine;  // src: GUESS (medium)
+    BSScript__IVirtualMachine* sharedObj = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium)
     if (sharedObj && _InterlockedExchangeAdd((volatile long*)&sharedObj->_refCount, -1) == 1)
         ((PolymorphicObject*)sharedObj)->DeletingDtor(1);
     SkyrimScript_DelayFunctor_dtor_b2650((void**)this);  // src: GUESS (low)

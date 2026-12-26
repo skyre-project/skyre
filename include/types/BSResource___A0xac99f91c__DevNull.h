@@ -19,8 +19,8 @@ struct BSResource___A0xac99f91c__DevNull {
     uint16_t pad0A;                           // 0A  std::uint16_t
     uint32_t pad0C;                           // 0C  std::uint32_t
     unsigned char _pad_10[0x8];
-    void* unk18;                              // 18
-    void* unk20;                              // 20
+    void* nullReader;                         // 18  // src: FO4_PDB (confidence: medium) DevNull::spNullReader (first of two refcounted streams, picked when the write index is zero)
+    void* nullWriter;                         // 20  // src: FO4_PDB (confidence: medium) DevNull::spNullWriter (second of two refcounted streams, picked by the write index)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSResource___A0xac99f91c__DevNull* Destruct_140ed0a20(unsigned flags /* src: GUESS (medium) */); // sub_140ed0a20
@@ -32,5 +32,5 @@ static_assert(offsetof(BSResource___A0xac99f91c__DevNull, mounted) == 0x08, "BSR
 static_assert(offsetof(BSResource___A0xac99f91c__DevNull, pad09) == 0x09, "BSResource___A0xac99f91c__DevNull layout");
 static_assert(offsetof(BSResource___A0xac99f91c__DevNull, pad0A) == 0x0A, "BSResource___A0xac99f91c__DevNull layout");
 static_assert(offsetof(BSResource___A0xac99f91c__DevNull, pad0C) == 0x0C, "BSResource___A0xac99f91c__DevNull layout");
-static_assert(offsetof(BSResource___A0xac99f91c__DevNull, unk18) == 0x18, "BSResource___A0xac99f91c__DevNull layout");
-static_assert(offsetof(BSResource___A0xac99f91c__DevNull, unk20) == 0x20, "BSResource___A0xac99f91c__DevNull layout");
+static_assert(offsetof(BSResource___A0xac99f91c__DevNull, nullReader) == 0x18, "BSResource___A0xac99f91c__DevNull layout");
+static_assert(offsetof(BSResource___A0xac99f91c__DevNull, nullWriter) == 0x20, "BSResource___A0xac99f91c__DevNull layout");

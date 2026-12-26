@@ -1489,7 +1489,7 @@ void PlayerCharacter::Update(float a2) {
 
     if (AIProcess_GetFadeState((long long)this->currentProcess) &&
         AIProcess_FadeUpdate((long long)this->currentProcess, this, 0.0f)) {
-        if (this->grabSpringCount) {
+        if (this->grabSpringsSize) {
             this->DestroyMouseSprings();
         }
         this->Update_14067a7e0(a2);
@@ -1536,7 +1536,7 @@ void PlayerCharacter::Update(float a2) {
         float posY = this->data.location.y;
         float posZ = this->data.location.z;
 
-        if ((int)this->grabType == 1 && this->grabSpringCount != 0) {
+        if ((int)this->grabType == 1 && this->grabSpringsSize != 0) {
             this->UpdateMouseSprings();
         }
         PlayerCharacter_HavokActivateDroppedReference(this);

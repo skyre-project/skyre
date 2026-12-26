@@ -31,16 +31,16 @@ struct BSSystemMonitor {
     unsigned char _pad_0[0x8];
     void* clientMemOpMessageEvent;           // 08  // src: FO4_PDB (confidence: medium) (BSSystemMonitor::ClientMemOpMessageEvent)
     void* messageAvailEvent;                 // 10  // src: FO4_PDB (confidence: medium) (BSSystemMonitor::MessageAvailEvent)
-    void* socketThread;                      // 18  // src: GUESS (confidence: high) (initialized as the thread named for the system monitor socket)
+    void* threadSocket;                      // 18  // src: FO4_PDB (confidence: high) BSSystemMonitor::ThreadSocket (initialized and given priority first in CreateThreads in both games)
     unsigned char _pad_20[0x40];
-    uint8_t isSocketThreadActive;            // 60  // src: GUESS (confidence: medium) (DoSocketThreadProc runs and keeps looping only while it is set)
+    uint8_t threadSocketThreadIsActive;      // 60  // src: FO4_PDB (confidence: high) BSSystemMonitor::ThreadSocket.bThreadIsActive (socket thread procedure runs and loops only while it is set)
     unsigned char _pad_61[0x7];
-    void* unk68;                             // 68
-    void* connection;                        // 70  // src: GUESS (confidence: high)
+    void* threadSocketMonitor;               // 68  // src: FO4_PDB (confidence: high) BSSystemMonitor::ThreadSocket.pMonitor (set to the monitor itself in the constructor, inside the socket thread)
+    void* socket;                            // 70  // src: FO4_PDB (confidence: high) BSSystemMonitor::Socket (every message is sent through it under the send lock)
     unsigned char _pad_78[0x10];
-    uint32_t sendLock;                       // 88  // src: GUESS (confidence: high)
+    uint32_t socketSendLock;                 // 88  // src: FO4_PDB (confidence: high) BSSystemMonitor::SocketSendLock (lock taken around each send in the three send functions)
     unsigned char _pad_8C[0x4];
-    unsigned char unk90[0x8];                // 90
+    unsigned char versionString[0x8];        // 90  // src: FO4_PDB (confidence: high) BSSystemMonitor::VersionString (string set by SetVersionString and initialized with a default text)
     void* threadMemOps;                      // 98  // src: FO4_PDB (confidence: medium) (BSSystemMonitor::ThreadMemOps)
     unsigned char _pad_A0[0x40];
     uint8_t unkE0;                           // E0
@@ -55,7 +55,7 @@ struct BSSystemMonitor {
     uint64_t unk120;                         // 120
     uint32_t unk128;                         // 128
     unsigned char _pad_12C[0x8FFE4];
-    bool isPaused;                           // 90110  // src: GUESS (confidence: medium)
+    bool sendMemOpMessages;                  // 90110  // src: FO4_PDB (confidence: high) BSSystemMonitor::bSendMemOpMessages (same message case: sets both events and the memory thread priority)
     bool unk90111;                           // 90111
 };
 static_assert(offsetof(BSSystemMonitor, unk90111) == 0x90111, "BSSystemMonitor layout");

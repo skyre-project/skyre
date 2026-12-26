@@ -589,10 +589,10 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                     id = (u64)DoorTeleportData_GetTeleportCell((int*)call_301090(door));
                 }
 
-                int mode = this->pathRestriction;
+                int mode = this->restrictions;
                 if (mode == 1) {
                     if (DoorTeleportData_GetTeleportWorldSpace((unsigned*)call_301090(door))) {
-                        if (DoorTeleportData_GetTeleportWorldSpace((unsigned*)call_301090(door)) != this->startWorldSpace) {
+                        if (DoorTeleportData_GetTeleportWorldSpace((unsigned*)call_301090(door)) != this->startNodeWorldSpace) {
                             continue;
                         }
                     }
@@ -633,13 +633,13 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                         vy = ctx->unk2C - dy;
                         vx = ctx->unk28 - dx;
                     } else {
-                        vz = this->startLocationZ - dz;
-                        vy = this->startLocationY - dy;
-                        vx = this->startLocation - dx;
+                        vz = this->startLocationLocationZ - dz;
+                        vy = this->startLocationLocationY - dy;
+                        vx = this->startLocationLocationX - dx;
                     }
 
                     float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((vx * vx + vy * vy) + vz * vz)));
-                    float maxCost = this->maxDistance;
+                    float maxCost = this->maxDist;
                     if (maxCost != 0.0f && (ctx->unk00 + dist) > maxCost) {
                         continue;
                     }
@@ -746,7 +746,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
 // sub_1404e51f0: validates a2 against a1 (type-3 path checks a2 via sub_14030e0c0 result; otherwise compares fields).
 char TeleportDoorSearch::IsGoalNode(Struct_1404e51f0* query /* src: GUESS (low) */) {
     SKD_FN(1404e51f0);
-    if (this->pathRestriction == 3) {
+    if (this->restrictions == 3) {
         Opaque_1404e51f0_form* form = (Opaque_1404e51f0_form*)query->unk10;  // src: GUESS (low)
         unsigned* counts;  // src: GUESS (low)
         if (form)
@@ -772,7 +772,7 @@ TeleportDoorSearch* TeleportDoorSearch::DeletingDtor(char flags /* src: GUESS (m
     }
     BSTArrayBase_dtor_e0ca0(&this->spaceDoors.size);
     BSTArrayHeapAllocator_dtor(&this->spaceDoors);
-    BSPathingLocation_dtor_b6ab0(&this->startLocation);  // src: GUESS (low)
+    BSPathingLocation_dtor_b6ab0(&this->startLocationLocationX);  // src: GUESS (low)
     this->Destruct_1404e5920();  // src: GUESS (low)
     // bit 0 set: free the object (size 0x1e0)
     if (flags & 1)

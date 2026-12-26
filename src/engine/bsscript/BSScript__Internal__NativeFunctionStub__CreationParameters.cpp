@@ -16,9 +16,9 @@ extern "C" void BSScript_Internal_VDescTable_RemoveTable(void*);
 long long BSScript__Internal__NativeFunctionStub__CreationParameters::Destruct_1414dc6b0() {
     SKD_FN(1414dc6b0);
     BSScript__Internal__NativeFunctionStub__CreationParameters* base /* src: GUESS (low) (byte-offset view of this, only the shape is known) */ = this;
-    BSFixedString_Release(&base->unk38);
+    BSFixedString_Release(&base->docString);
     BSScript_Internal_VDescTable_RemoveTable(&base->unk20);
     BSFixedString_Release(&base->unk10);
-    BSFixedString_Release(&base->unk08);
+    BSFixedString_Release(&base->objName);
     return ((long long (*)(void*))BSFixedString_Release)(base);
 }

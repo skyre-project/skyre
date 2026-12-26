@@ -25,12 +25,12 @@ extern "C" long long sub_140a91490(Json__BuiltStyledStreamWriter* self, long lon
     *(char*)&self->unkD8 &= 0xfe;
     Struct_140a91490_rdi* rdi = (Struct_140a91490_rdi*)&self->indentString;
     *(char*)&self->unkD8 |= 2;
-    *(long long*)&self->output = sout;
+    *(long long*)&self->sout = sout;
     std_string_assign_0d1b0((long long*)rdi, str_Empty_19, 0);
     Json_BuiltStyledStreamWriter_writeCommentBeforeValue(self, root);
     unsigned char v6 = (unsigned char)(char)self->unkD8;
     if ((v6 & 2) == 0 && self->indentationSize) {
-        void* v7 = std_write_78a60(self->output, 0xa);
+        void* v7 = std_write_78a60(self->sout, 0xa);
         unsigned long long r8 = rdi->unk10;
         char* p = (char*)rdi;
         if (rdi->unk18 >= 0x10)
@@ -44,7 +44,7 @@ extern "C" long long sub_140a91490(Json__BuiltStyledStreamWriter* self, long lon
     char* q = (char*)&self->unkB8;
     if (self->unkD0 >= 0x10)
         q = *(char**)q;
-    std_Insert_string(self->output, q, self->unkC8);
-    self->output = nullptr;
+    std_Insert_string(self->sout, q, self->unkC8);
+    self->sout = nullptr;
     return 0;
 }

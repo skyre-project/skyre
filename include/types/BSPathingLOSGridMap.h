@@ -38,7 +38,7 @@ struct BSPathingLOSGridMap {
     float radius;                             // 70  // src: FO4_PDB +0x70 (old: unk70)
     float sightRadius;                        // 74  // src: FO4_PDB +0x74 (old: unk74)
     clib::BSReadWriteLock lock;               // 78  BSReadWriteLock  // src: FO4_PDB (confidence: high) BSPathingLOSGridMap::Lock
-    uint32_t refCount;                        // 80  std::uint32_t  // src: GUESS (confidence: high) +0x80 (old: unk80)
+    uint32_t refCount;                        // 80  std::uint32_t  // src: FO4_PDB (confidence: high) BSPathingLOSGridMap::iRefCount (after radius, sight radius and lock, same order and offsets as Fallout 4)
     unsigned char _pad_84[0x4];
 
     // ---- class methods (classhdr.py) ----

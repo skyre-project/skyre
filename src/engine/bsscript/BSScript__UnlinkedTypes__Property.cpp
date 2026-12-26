@@ -78,15 +78,15 @@ UnlinkedPropertyData* BSScript__UnlinkedTypes__Property::Property() {
     BSScript__UnlinkedTypes__Property* self = this;
     self->permissions = 3;
     Guard g;
-    g.p = &self->unk08;
+    g.p = &self->type;
     BSFixedString_ctor_b1040(g.p, InputEvent_QUserEvent_7eed0());
-    self->unk10 = 0;
-    self->unk18 = 0;
-    g.p = &self->unk20;
+    self->getFunction = 0;
+    self->setFunction = 0;
+    g.p = &self->autoVar;
     BSFixedString_ctor_b1040(g.p, InputEvent_QUserEvent_7eed0());
     g.p = 0;
-    BSFixedString_ctor_b1040(&self->unk28, InputEvent_QUserEvent_7eed0());
-    self->unk30 = 0;
+    BSFixedString_ctor_b1040(&self->docString, InputEvent_QUserEvent_7eed0());
+    self->userFlags = 0;
     return (UnlinkedPropertyData*)self;
 }
 

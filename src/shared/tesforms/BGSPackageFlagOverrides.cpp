@@ -57,10 +57,10 @@ unsigned long long BGSPackageFlagOverrides::Load(TESFile* self) {
     }
     self->NextChunk();
     // Output layout: d0, d1, w0, w1, b (13 bytes)
-    out->flagsToSet = blk.d0;
-    out->flagsToClear = blk.d1;
-    out->secondaryFlagsToSet = blk.w0;
-    out->secondaryFlagsToClear = blk.w1;
+    out->packageFlagsOverrideToTrue = blk.d0;
+    out->packageFlagsOverrideToFalse = blk.d1;
+    out->interruptFlagsOverrideToTrue = blk.w0;
+    out->interruptFlagsOverrideToFalse = blk.w1;
     out->preferredSpeed = blk.b;
     return blk.b;
 }
@@ -84,10 +84,10 @@ __int64 BGSPackageFlagOverrides::Load_DEPRECATED(TESFile* file /* src: GUESS (hi
     }
     // SeekNextSubrecord
     file->NextChunk();
-    outRecord->flagsToSet = buf.a;
-    outRecord->flagsToClear = buf.b;
-    outRecord->secondaryFlagsToSet = buf.c;
-    outRecord->secondaryFlagsToClear = buf.d;
+    outRecord->packageFlagsOverrideToTrue = buf.a;
+    outRecord->packageFlagsOverrideToFalse = buf.b;
+    outRecord->interruptFlagsOverrideToTrue = buf.c;
+    outRecord->interruptFlagsOverrideToFalse = buf.d;
     outRecord->preferredSpeed = 2;
     return buf.d;
 }

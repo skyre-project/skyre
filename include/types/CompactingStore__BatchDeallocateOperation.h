@@ -13,16 +13,16 @@ struct CompactingStore__BatchDeallocateOperation {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    uint64_t unk08;                          // 08
-    void* unk10;                             // 10
-    uint64_t unk18;                          // 18
-    uint64_t unk20;                          // 20
-    uint64_t unk28;                          // 28
-    uint64_t unk30;                          // 30
-    uint32_t unk38;                          // 38
+    uint64_t handleArenaHead;                // 08  // src: FO4_PDB (confidence: high) BatchDeallocateOperation::HandleArena.pHead (list head cleared and pointed to by the next field in both constructors)
+    void* handleArenaTail;                   // 10  // src: FO4_PDB (confidence: high) BatchDeallocateOperation::HandleArena.ppTail (set to the address of the list head in both constructors)
+    uint64_t handleArenaCurr;                // 18  // src: FO4_PDB (confidence: high) BatchDeallocateOperation::HandleArena.pCurr (same run of constructor fields, same order after the list head and tail)
+    uint64_t handleArenaAvail;               // 20  // src: FO4_PDB (confidence: high) BatchDeallocateOperation::HandleArena.pAvail (same run of constructor fields, same order after the list head and tail)
+    uint64_t handleArenaCurrAddPos;          // 28  // src: FO4_PDB (confidence: high) BatchDeallocateOperation::HandleArena.pCurrAddPos (same run of constructor fields, same order after the list head and tail)
+    uint64_t handleArenaCurrHeadPos;         // 30  // src: FO4_PDB (confidence: high) BatchDeallocateOperation::HandleArena.pCurrHeadPos (same run of constructor fields, same order after the list head and tail)
+    uint32_t handleArenaSize;                // 38  // src: FO4_PDB (confidence: high) BatchDeallocateOperation::HandleArena.Size (32-bit count cleared at the end of the arena run, just before the store pointer)
     unsigned char _pad_3C[0x4];
     uint64_t store;                          // 40  // src: FO4_PDB (confidence: high) (CompactingStore::BatchDeallocateOperation::pStore)
-    uint64_t unk48;                          // 48
+    uint64_t track;                          // 48  // src: FO4_PDB (confidence: high) BatchDeallocateOperation::pTrack (cleared between the store pointer and the tracking flag in both constructors)
     uint8_t unk50;                           // 50
 };
 static_assert(offsetof(CompactingStore__BatchDeallocateOperation, unk50) == 0x50, "CompactingStore__BatchDeallocateOperation layout");

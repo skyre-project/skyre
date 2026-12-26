@@ -13,7 +13,7 @@ struct BSScript__Internal__SuspendedStack {
     SKD_METHOD long long Destruct_1414c7a60();          // sub_1414c7a60
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* stack;                             // 00  // src: GUESS (confidence: medium) (filled by the load interface from the saved stack id in ReadStack)
+    void* stack;                             // 00  // src: FO4_PDB (confidence: medium) SuspendedStack::pStack (first of the two members, paired with the function call query)
     void* funcCallQuery;                     // 08  // src: FO4_PDB (confidence: medium) (BSScript::Internal::SuspendedStack::pFuncCallQuery)
 };
 static_assert(offsetof(BSScript__Internal__SuspendedStack, funcCallQuery) == 0x8, "BSScript__Internal__SuspendedStack layout");

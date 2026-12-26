@@ -192,7 +192,7 @@ found:
         unsigned i = 0;
         while (true) {
             if (data[i].ptr == 0) {
-                float diff = query->angle - data[i].a0;
+                float diff = query->angleAngle - data[i].a0;
                 if (diff != 0.0f) {
                     if (diff < 0.0f) {
                         if (diff <= -3.1415927f)
@@ -202,7 +202,7 @@ found:
                     }
                 }
                 float adiff = fabsf(diff);
-                if (data[i].a1 - (adiff + adiff) > query->arcWidth) {
+                if (data[i].a1 - (adiff + adiff) > query->angleWidth) {
                     CombatTargetReservation_ReserveArc(entry, query, i);
                     res = true;
                     break;

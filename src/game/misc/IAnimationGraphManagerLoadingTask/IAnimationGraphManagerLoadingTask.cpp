@@ -181,7 +181,7 @@ char IAnimationGraphManagerLoadingTask::Execute() {
                 len = entry->unk08;
             }
             if ((unsigned int)len != 0)
-                sub_140555e40((clib::BSScrapArray<void>*)&strArr, (char*)ARRAY_ELEMENT(Struct_1405547e0_unk98_el, (&this->projectEntries[0]), i));
+                sub_140555e40((clib::BSScrapArray<void>*)&strArr, (char*)ARRAY_ELEMENT(Struct_1405547e0_unk98_el, (&this->projectFilenames[0]), i));
             ++i;
             ++entry;
         } while (i < 2);
@@ -250,7 +250,7 @@ char IAnimationGraphManagerLoadingTask::AttemptForceProcess() {
             nameLen = lenField;
         }
         if ((unsigned)nameLen)
-            sub_140555e40((clib::BSScrapArray<void>*)sa.tmp, (char*)&((Struct_140554990_unk98_el*)(&this->projectEntries[0]))[(unsigned long long)slot]);
+            sub_140555e40((clib::BSScrapArray<void>*)sa.tmp, (char*)&((Struct_140554990_unk98_el*)(&this->projectFilenames[0]))[(unsigned long long)slot]);
         ++slot;
         ++nameSlot;
     } while (slot < 2);
@@ -286,10 +286,10 @@ IAnimationGraphManagerLoadingTask* IAnimationGraphManagerLoadingTask::Construct_
     (*(void**)this) = IAnimationGraphManagerLoadingTask_vftable;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = IAnimationGraphManagerLoadingTask_vftable_BSResource_IEntryDB_PostFlushNotify;
     // element array lives at +0x98 (inside the padding); accessed as raw bytes
-    EHVectorConstructorIterator(&this->projectEntries[0], 0x118, 2, sub_14019a060, (void(__cdecl*)(void*))QueueData_dtor);
+    EHVectorConstructorIterator(&this->projectFilenames[0], 0x118, 2, sub_14019a060, (void(__cdecl*)(void*))QueueData_dtor);
     this->loadState = 0;
     // BSString::Assign on the array-owned string at +0x98
-    BSString_Assign_9ebc0((char*)&this->projectEntries[0], src, 0);
+    BSString_Assign_9ebc0((char*)&this->projectFilenames[0], src, 0);
     return this;
 }
 
@@ -305,10 +305,10 @@ IAnimationGraphManagerLoadingTask* IAnimationGraphManagerLoadingTask::Construct_
     BShkbHkxDB_QueuedHandles_ctor_c5560((char*)this, flags, 0);
     (*(void**)this) = IAnimationGraphManagerLoadingTask_vftable;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = IAnimationGraphManagerLoadingTask_vftable_BSResource_IEntryDB_PostFlushNotify;
-    item = (char*)&this->projectEntries[0];
+    item = (char*)&this->projectFilenames[0];
     count = 2;
     // item array starts at +0x98: 2 slots of 0x118 bytes each
-    EHVectorConstructorIterator(&this->projectEntries[0], 0x118, 2, sub_14019a060, (void(__cdecl*)(void*))QueueData_dtor);
+    EHVectorConstructorIterator(&this->projectFilenames[0], 0x118, 2, sub_14019a060, (void(__cdecl*)(void*))QueueData_dtor);
     offset = 0;
     this->loadState = 0;
     if (loadList->size < 2u)
@@ -380,7 +380,7 @@ IAnimationGraphManagerLoadingTask* IAnimationGraphManagerLoadingTask::DeletingDt
     (*(void**)this) = IAnimationGraphManagerLoadingTask_vftable;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = IAnimationGraphManagerLoadingTask_vftable_BSResource_IEntryDB_PostFlushNotify;
     // destroy the 2-element array embedded at +0x98 (0x118-byte elements)
-    CRT_EHVectorDestructorIterator(&this->projectEntries[0], 0x118, 2, (void (*)(void*))QueueData_dtor);
+    CRT_EHVectorDestructorIterator(&this->projectFilenames[0], 0x118, 2, (void (*)(void*))QueueData_dtor);
     ((BShkbHkxDB__QueuedHandles*)this)->QueuedHandles_140bc55e0();
     // deleting-dtor variant: free the 0x2d0-byte object when bit 0 is set
     if ((freeMemory & 1) != 0)

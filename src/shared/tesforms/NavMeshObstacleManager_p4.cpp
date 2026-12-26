@@ -242,25 +242,25 @@ char NavMeshObstacleManager::AddObstaclesFor3DRecursive(NiAVObject* self, Struct
 unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
     SKD_FN(1404cb130);
     BSRecursiveLock_Lock(g_NavMeshObstacleManager_lock, 0);
-    unsigned keyCount = this->activatedCollisionObjectCount;  // src: GUESS (medium)
+    unsigned keyCount = this->obstaclesToAddToUpdatesSize;  // src: GUESS (medium)
     if (keyCount) {
         u64 off = 0;
         u64 rem = keyCount;
         do {
             Struct_1404cb130_ref* ref = 0;  // src: GUESS (medium)
             char* held = 0;  // src: GUESS (medium)
-            char* keys = (char*)this->activatedCollisionObjects;  // src: GUESS (medium)
+            char* keys = (char*)this->obstaclesToAddToUpdates;  // src: GUESS (medium)
             unsigned hash;  // src: GUESS (medium)
             BSCRC32_CRC_8Bytes(&hash, *(unsigned long long*)(keys + off));
-            char* table = (char*)this->collisionObstacles.entries;  // src: GUESS (medium)
+            char* table = (char*)this->colObjToObstacleMap.entries;  // src: GUESS (medium)
             if (table) {
-                Struct_1404cb130_node* node = &((Struct_1404cb130_node*)table)[((unsigned long long)(this->collisionObstacles.capacity - 1) & hash)];  // src: GUESS (medium)
+                Struct_1404cb130_node* node = &((Struct_1404cb130_node*)table)[((unsigned long long)(this->colObjToObstacleMap.capacity - 1) & hash)];  // src: GUESS (medium)
                 if (node->unk10) {
                     unsigned long long key = *(unsigned long long*)(keys + off);  // src: GUESS (medium)
                     bool found = true;  // src: GUESS (medium)
                     while (node->unk00 != key) {
                         node = (Struct_1404cb130_node*)node->unk10;
-                        if ((char*)node == (char*)this->collisionObstacles.sentinel) {
+                        if ((char*)node == (char*)this->colObjToObstacleMap.sentinel) {
                             found = false;
                             break;
                         }
@@ -272,10 +272,10 @@ unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
                             _InterlockedIncrement((volatile long*)&val->unk08);
                             held = (char*)val;
                         }
-                        Struct_1404cb130_list* list = (Struct_1404cb130_list*)&this->movingObstacles;  // src: GUESS (medium)
+                        Struct_1404cb130_list* list = (Struct_1404cb130_list*)&this->obstaclesUpdates;  // src: GUESS (medium)
                         unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium)
                         unsigned cur = 0;  // src: GUESS (medium)
-                        unsigned count = (this->movingObstacleCount);  // src: GUESS (medium)
+                        unsigned count = (this->obstaclesUpdatesSize);  // src: GUESS (medium)
                         bool doInsert = false;  // src: GUESS (medium)
                         if (count) {
                             while (idx == 0xFFFFFFFFu) {
@@ -316,8 +316,8 @@ unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
             --rem;
         } while (rem);
     }
-    if (this->activatedCollisionObjects)
-        this->activatedCollisionObjectCount = 0;
+    if (this->obstaclesToAddToUpdates)
+        this->obstaclesToAddToUpdatesSize = 0;
     _mm_lfence();
     DWORD tid = GetCurrentThreadId();  // src: GUESS (high)
     if (g_NavMeshObstacleManager_lock[0] == tid) {

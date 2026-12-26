@@ -732,7 +732,7 @@ BGSImpactManager* BGSImpactManager::DeletingDtor(char freeFlag /* src: GUESS (me
     }
     BSTArrayBase_dtor_e0ca0(&this->unk28.size);
     BSTArrayHeapAllocator_dtor(&this->unk28);
-    DestroyCircularIntrusiveList(&this->unk20[0]);
+    DestroyCircularIntrusiveList(&this->collisionSoundHistory[0]);
     BGSImpactManager_pInstance = 0;
     (*(void**)&static_cast<BSTEventSinkT<BGSCollisionSoundEvent>&>(*this)) = BSTEventSink_BGSCollisionSoundEvent_vftable;
     (*(void**)&static_cast<BSTEventSinkT<BGSCombatImpactEvent>&>(*this)) = BSTEventSink_BGSCombatImpactEvent_vftable;
@@ -747,7 +747,7 @@ BGSImpactManager* BGSImpactManager::DeletingDtor(char freeFlag /* src: GUESS (me
 unsigned int BGSImpactManager::Unlock(char increment /* src: GUESS (medium) */) {
     SKD_FN(1406438b0);
     BSRecursiveLock_Lock(&this->unk18, 0);
-    int depth = *(int*)&this->unk20[4];  // src: GUESS (medium) recursion depth
+    int depth = *(int*)&this->collisionSoundHistory[4];  // src: GUESS (medium) recursion depth
     int newDepth;  // src: GUESS (medium)
     if (increment) {
         if (depth >= 2) goto L7;
@@ -756,7 +756,7 @@ unsigned int BGSImpactManager::Unlock(char increment /* src: GUESS (medium) */) 
         if (depth <= 0) goto L7;
         newDepth = depth - 1;
     }
-    *(int*)&this->unk20[4] = newDepth;
+    *(int*)&this->collisionSoundHistory[4] = newDepth;
 L7:
     _mm_lfence();
     unsigned int threadId = GetCurrentThreadId();  // src: GUESS (high) current thread id

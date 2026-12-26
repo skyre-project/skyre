@@ -211,13 +211,13 @@ NavMeshSearchHide* NavMeshSearchHide::Construct_1404ede20(void* owner /* src: GU
     this->Construct();  // src: GUESS (low)
     this->currentHideRequest = owner;
     *(void**)this = NavMeshSearchHide_vftable;  // vtable pointer
-    *(void**)&this->unk1C8 = 0;
-    this->unk1D0 = 0;
+    *(void**)&this->startNodeLocation = 0;
+    this->startNodeLocationZ = 0;
     *(void**)&this->badNodes = arg4;
     *(void**)&this->highLevelSolution = arg3;
     *(void**)&this->unk1E8 = 0;
     this->unk1F0 = 0;
-    *(void**)&this->searchOrigin = 0;
+    *(void**)&this->threatLocationX = 0;
     this->unk200 = 0;
     return this;  // src: GUESS (low)
 }
@@ -235,7 +235,7 @@ bool NavMeshSearchHide::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
 
     float pos[4];  // src: GUESS (medium) query point copy for plane test
     float z = node->posZ;  // src: GUESS (medium) z of query
-    float* ref_pt = &this->searchOrigin;  // src: GUESS (medium) reference point
+    float* ref_pt = &this->threatLocationX;  // src: GUESS (medium) reference point
     float x = node->posX;  // src: GUESS (medium) x of query
     float y = node->posY;  // src: GUESS (medium) y of query
     float dx = ref_pt[0] - x;  // src: GUESS (medium) x offset from reference point

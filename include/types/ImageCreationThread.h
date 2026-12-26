@@ -49,9 +49,9 @@ static_assert(offsetof(ImageCreationThread, initialized) == 0x48, "ImageCreation
 static_assert(offsetof(ImageCreationThread, pad49) == 0x49, "ImageCreationThread layout");
 static_assert(offsetof(ImageCreationThread, pad4A) == 0x4A, "ImageCreationThread layout");
 static_assert(offsetof(ImageCreationThread, pad4C) == 0x4C, "ImageCreationThread layout");
-static_assert(offsetof(ImageCreationThread, eventHandle) == 0x50, "ImageCreationThread layout");
+static_assert(offsetof(ImageCreationThread, taskEventEventHandle) == 0x50, "ImageCreationThread layout");
 static_assert(offsetof(ImageCreationThread, semaphoreHandle) == 0x58, "ImageCreationThread layout");
-static_assert(offsetof(ImageCreationThread, isStopRequested) == 0x60, "ImageCreationThread layout");
+static_assert(offsetof(ImageCreationThread, exit) == 0x60, "ImageCreationThread layout");
 static_assert(offsetof(ImageCreationThread, pendingTaskQueue) == 0x68, "ImageCreationThread layout");
 static_assert(offsetof(ImageCreationThread, pendingTaskLock) == 0x9C, "ImageCreationThread layout");
 static_assert(offsetof(ImageCreationThread, createTaskQueue) == 0xA8, "ImageCreationThread layout");

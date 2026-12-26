@@ -73,10 +73,10 @@ struct LockpickingMenu : public IMenu, public MenuEventHandler, public BSTEventS
     float unkE8;                              // E8
     clib::BSSoundHandle unkEC;                // EC  BSSoundHandle
     float unkF8;                              // F8
-    float pickBreakSeconds;                   // FC  // src: GUESS (confidence: high) (set from GetPickBreakSeconds; pick health drops by 100 / value per second) (old: sweetSpotAngle)
-    float pickTensionSound;                   // 100  // src: GUESS (confidence: high) (receives the handle for UILockpickingPickTensionLPM; played, stopped, released) (old: partialPickAngle)
+    float pickBreakSecs;                      // FC  // src: FO4_PDB (confidence: high) LockpickingMenu::fPickBreakSecs (pick health divisor in DamageLockpick, set from GetPickBreakSeconds in both games)
+    float pickTensionSoundHandle;             // 100  // src: FO4_PDB (confidence: high) LockpickingMenu::hPickTensionSound (tension sound stopped, played and released in the same functions)
     uint32_t unk104;                          // 104  std::uint32_t
-    bool unk108;                              // 108
+    bool pickTensionSoundHandleState;         // 108  // src: FO4_PDB (confidence: medium) LockpickingMenu::hPickTensionSound.eState (last word of the sound handle, initialised with it in the ctor)
     bool unk109;                              // 109
     bool unk10A;                              // 10A
     bool unk10B;                              // 10B
@@ -84,12 +84,12 @@ struct LockpickingMenu : public IMenu, public MenuEventHandler, public BSTEventS
     bool unk10D;                              // 10D
     uint8_t unk10E;                           // 10E  std::uint8_t
     uint8_t pad10F;                           // 10F  std::uint8_t
-    float sweetSpotWidth;                     // 110  // src: GUESS (confidence: high) (set from GetSweetSpotAngle; half of it is the full-turn tolerance)
-    float partialPickWidth;                   // 114  // src: GUESS (confidence: high) (set from GetPartialPickAngle; width of the zone where the lock turns partway)
-    uint32_t picksBrokenOnLock;               // 118  std::uint32_t  // src: GUESS (confidence: medium) (incremented when a pick breaks and passed to the sweet spot formula)
-    bool is3DInitialized;                     // 11C  // src: GUESS (confidence: high) (set at the end of Init3DElements, which returns early when it is set)
-    bool isAnimationPlaying;                  // 11D  // src: GUESS (confidence: high) (true while a pick or lock controller sequence is current)
-    bool isTurningLock;                       // 11E  // src: GUESS (confidence: high) (set while turn input rotates the lock; cleared with the turning sound stopped)
+    float sweetSpotLength;                    // 110  // src: FO4_PDB (confidence: high) LockpickingMenu::fSweetSpotLength (halved to bound the random centre in CreateSweetSpot)
+    float partialPickLength;                  // 114  // src: FO4_PDB (confidence: high) LockpickingMenu::fPartialPickLength (set from GetPartialPickAngle in CreateSweetSpot in both games)
+    uint32_t picksBroken;                     // 118  std::uint32_t  // src: FO4_PDB (confidence: high) LockpickingMenu::uiPicksBroken (incremented on pick break and passed to the sweet spot formula)
+    bool modelsInit;                          // 11C  // src: FO4_PDB (confidence: high) LockpickingMenu::bModelsInit (guards and ends Init3DElements in both games)
+    bool animating;                           // 11D  // src: FO4_PDB (confidence: high) LockpickingMenu::bAnimating (set in PlayAnimation and recomputed in UpdateAnimations in both games)
+    bool turningLock;                         // 11E  // src: FO4_PDB (confidence: high) LockpickingMenu::bTurningLock (cleared in ResetLock and set while turning in RotateLockInputHelper)
     bool menuCleanedUp;                       // 11F  // src: FO4_PDB (confidence: high) LockpickingMenu::bMenuCleanedUp
     bool tutorialMenuOpening;                 // 120  // src: FO4_PDB (confidence: medium) LockpickingMenu::bTutorialMenuOpening
     bool crimeDetected;                       // 121  // src: FO4_PDB (confidence: medium) LockpickingMenu::bCrimeDetected
@@ -170,10 +170,10 @@ static_assert(offsetof(LockpickingMenu, damagePickAngle) == 0xE4, "LockpickingMe
 static_assert(offsetof(LockpickingMenu, unkE8) == 0xE8, "LockpickingMenu layout");
 static_assert(offsetof(LockpickingMenu, unkEC) == 0xEC, "LockpickingMenu layout");
 static_assert(offsetof(LockpickingMenu, unkF8) == 0xF8, "LockpickingMenu layout");
-static_assert(offsetof(LockpickingMenu, pickBreakSeconds) == 0xFC, "LockpickingMenu layout");
-static_assert(offsetof(LockpickingMenu, pickTensionSound) == 0x100, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, pickBreakSecs) == 0xFC, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, pickTensionSoundHandle) == 0x100, "LockpickingMenu layout");
 static_assert(offsetof(LockpickingMenu, unk104) == 0x104, "LockpickingMenu layout");
-static_assert(offsetof(LockpickingMenu, unk108) == 0x108, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, pickTensionSoundHandleState) == 0x108, "LockpickingMenu layout");
 static_assert(offsetof(LockpickingMenu, unk109) == 0x109, "LockpickingMenu layout");
 static_assert(offsetof(LockpickingMenu, unk10A) == 0x10A, "LockpickingMenu layout");
 static_assert(offsetof(LockpickingMenu, unk10B) == 0x10B, "LockpickingMenu layout");
@@ -181,12 +181,12 @@ static_assert(offsetof(LockpickingMenu, sweetSpotCenter) == 0x10C, "LockpickingM
 static_assert(offsetof(LockpickingMenu, unk10D) == 0x10D, "LockpickingMenu layout");
 static_assert(offsetof(LockpickingMenu, unk10E) == 0x10E, "LockpickingMenu layout");
 static_assert(offsetof(LockpickingMenu, pad10F) == 0x10F, "LockpickingMenu layout");
-static_assert(offsetof(LockpickingMenu, sweetSpotWidth) == 0x110, "LockpickingMenu layout");
-static_assert(offsetof(LockpickingMenu, partialPickWidth) == 0x114, "LockpickingMenu layout");
-static_assert(offsetof(LockpickingMenu, picksBrokenOnLock) == 0x118, "LockpickingMenu layout");
-static_assert(offsetof(LockpickingMenu, is3DInitialized) == 0x11C, "LockpickingMenu layout");
-static_assert(offsetof(LockpickingMenu, isAnimationPlaying) == 0x11D, "LockpickingMenu layout");
-static_assert(offsetof(LockpickingMenu, isTurningLock) == 0x11E, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, sweetSpotLength) == 0x110, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, partialPickLength) == 0x114, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, picksBroken) == 0x118, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, modelsInit) == 0x11C, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, animating) == 0x11D, "LockpickingMenu layout");
+static_assert(offsetof(LockpickingMenu, turningLock) == 0x11E, "LockpickingMenu layout");
 static_assert(offsetof(LockpickingMenu, menuCleanedUp) == 0x11F, "LockpickingMenu layout");
 static_assert(offsetof(LockpickingMenu, tutorialMenuOpening) == 0x120, "LockpickingMenu layout");
 static_assert(offsetof(LockpickingMenu, crimeDetected) == 0x121, "LockpickingMenu layout");

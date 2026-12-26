@@ -14,7 +14,7 @@ struct BSIOStreamTraits {
     SKD_METHOD long long Destruct_140fe4d30();          // sub_140fe4d30
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* stream;                            // 00  // src: GUESS (confidence: high) (resource stream whose DoRead and write methods are called)
+    void* stream;                            // 00  // src: FO4_PDB (confidence: high) BSIOStreamTraits::spStream (size read through this stream in the end-of-stream test of both games)
     char valid;                              // 08  // src: FO4_PDB (confidence: high) (BSIOStreamTraits::bValid)
     unsigned char _pad_9[0x7];
     char unk10;                              // 10

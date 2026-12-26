@@ -23,7 +23,7 @@ struct TESResponse {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
     int64_t topic;                           // 08  // src: GUESS (confidence: high) (form ID resolved to a topic, with a topic warning on failure)
-    uint8_t responseNumber;                  // 10  // src: GUESS (confidence: high) (number formatted into the voice file name after the info form ID)
+    uint8_t responseID;                      // 10  // src: FO4_PDB (confidence: high) TESResponse::Data.ucResponseID (number put into the voice file name in GetAudioFilename)
     unsigned char _pad_11[0x7];
     int64_t sound;                           // 18  // src: GUESS (confidence: high) (form ID resolved to a sound descriptor)
     unsigned char _pad_20[0x10];

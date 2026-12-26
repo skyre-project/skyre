@@ -768,10 +768,10 @@ long long ModelLoader::Construct_1401952c0() {
 
     if (pIOManager != 0) {
         pIOManager->taskProcessedCallback = (void*)&EmptyFunction_99400;
-        pIOManager->updateQueueCallback = (void*)BSRenderGraph_ProcessPendingTasks;
-        pIOManager->loadProgressCallback = (void*)sub_140199550;
-        *(void**)&pIOManager->loadQueuedStartCallback = (void*)sub_140199580;
-        pIOManager->pendingCountCallback = (void*)sub_1401995b0;
+        pIOManager->updateSecondaryQueueCallback = (void*)BSRenderGraph_ProcessPendingTasks;
+        pIOManager->loadQueuedPriorityCallback = (void*)sub_140199550;
+        *(void**)&pIOManager->loadQueuedPriorityStartedCallback = (void*)sub_140199580;
+        pIOManager->getExternalCountCallback = (void*)sub_1401995b0;
         pIOManager->pauseCallback = (void*)sub_140199640;
         pIOManager->resumeCallback = (void*)sub_140199690;
     }
@@ -1253,7 +1253,7 @@ bool ModelLoader::UpdateReferencesToQueue() {
     long long* heldObj = 0;  // src: GUESS (medium) -- smart-pointer value currently held
     long long startTime;  // src: GUESS (medium) -- timestamp taken before the slice
     float budget;  // src: GUESS (high) -- time budget compared against elapsed ticks
-    if (pIOManager->loadQueuedPriority == 6) {
+    if (pIOManager->loadingQueuedPriority == 6) {
         startTime = BSPrecisionTimer_GetTimer();
         budget = BSPrecisionTimer_fFrequencyMS * 5.0f;
     } else {
@@ -1753,10 +1753,10 @@ IOManager* ModelLoader::ResetThreadState() {
     IOManager* global = pIOManager;  // src: GUESS (medium)
     if (global) {
         global->taskProcessedCallback = nullptr;
-        pIOManager->updateQueueCallback = nullptr;
-        pIOManager->loadProgressCallback = nullptr;
+        pIOManager->updateSecondaryQueueCallback = nullptr;
+        pIOManager->loadQueuedPriorityCallback = nullptr;
         ((Struct_140196be0_DAT_14331f570*)pIOManager)->unk110 = nullptr;
-        pIOManager->pendingCountCallback = nullptr;
+        pIOManager->getExternalCountCallback = nullptr;
         pIOManager->pauseCallback = nullptr;
         global = pIOManager;
         pIOManager->resumeCallback = nullptr;

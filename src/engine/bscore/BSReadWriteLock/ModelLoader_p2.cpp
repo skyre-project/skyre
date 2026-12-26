@@ -38,7 +38,7 @@ int ModelLoader::DisplayDebugLoadingText() {
     if (g_MessageBoxA_5f6e0_int != 1) {
         void* lock = &self->lockReferences;  // src: GUESS (medium) lock passed to LockForRead/UnlockForRead
         BSReadWriteLock_LockForRead(&self->lockReferences);  // BSReadWriteLock::LockForRead
-        int countDiff = self->queuedReferenceCapacity - self->unk18;  // src: GUESS (low)
+        int countDiff = self->queuedReferencesSize - self->unk18;  // src: GUESS (low)
         if (lock)
             BSReadWriteLock_UnlockForRead(lock);  // BSReadWriteLock::UnlockForRead
         Struct_140196ad0_owner* owner = (Struct_140196ad0_owner*)self->backgroundProcessThread;  // src: GUESS (low)

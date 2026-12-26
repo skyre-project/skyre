@@ -14,11 +14,11 @@ struct NiBlendInterpolator__InterpArrayItem {
     SKD_METHOD void** InterpArrayItem();                // sub_140f5d440
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* interpolator;                      // 00  // src: GUESS (confidence: high) (refcounted object linked on load and compared by IsEqual)
-    float weight;                            // 08  // src: GUESS (confidence: high) (second stored field; blend interpolators' view of this item calls it weight)
-    float normalizedWeight;                  // 0C  // src: GUESS (confidence: high) (blend interpolators scale each value by it at this offset)
-    uint8_t priority;                        // 10  // src: GUESS (confidence: high) (AddInterpInfo stores its priority argument here)
+    void* interpolator;                      // 00  // src: FO4_PDB (confidence: high) InterpArrayItem::m_spInterpolator (interpolator linked on load and compared by IsEqual)
+    float weight;                            // 08  // src: FO4_PDB (confidence: high) InterpArrayItem::m_fWeight (first float saved after the interpolator)
+    float normalizedWeight;                  // 0C  // src: FO4_PDB (confidence: high) InterpArrayItem::m_fNormalizedWeight (weight used to scale blended values)
+    uint8_t priority;                        // 10  // src: FO4_PDB (confidence: high) InterpArrayItem::m_cPriority (byte saved after the two weights)
     unsigned char _pad_11[0x3];
-    float easeSpinner;                       // 14  // src: GUESS (confidence: medium) (named so by the other views of this item in the blend interpolators)
+    float easeSpinner;                       // 14  // src: FO4_PDB (confidence: high) InterpArrayItem::m_fEaseSpinner (float saved after the priority in the same order)
 };
 static_assert(offsetof(NiBlendInterpolator__InterpArrayItem, easeSpinner) == 0x14, "NiBlendInterpolator__InterpArrayItem layout");

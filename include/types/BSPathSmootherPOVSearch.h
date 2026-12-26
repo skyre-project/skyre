@@ -41,46 +41,46 @@ struct BSPathSmootherPOVSearch : public AStarSearch {
     unsigned char _pad_19C[0x4];
     uint8_t isOnTaskletThread;                // 1A0  std::uint8_t  // src: GUESS (confidence: medium) (result of IsTaskletThread; the search then yields periodically)
     unsigned char _pad_1A1[0x7];
-    PathingRequest* pathingRequest;           // 1A8  (run time: PathingRequest)  // src: GUESS (confidence: medium) +0x1A8 (old: unk1A8)
-    void* startNavMesh;                       // 1B0  // src: GUESS (confidence: medium) (used as the navmesh of the start point to compute its triangle height)
-    uint16_t startTriangle;                   // 1B8  std::uint16_t  // src: GUESS (confidence: medium) (passed with the start navmesh and start point to ComputeTriangleZForLocation)
+    PathingRequest* request;                  // 1A8  (run time: PathingRequest)  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::rRequest (actor radius read through it in the same methods in both games)
+    void* startTriLocationNavMesh;            // 1B0  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::StartTriLocation.pNavMesh (start node navmesh in CheckAndAddNodeConnection in both games)
+    uint16_t startTriLocationTriangle;        // 1B8  std::uint16_t  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::StartTriLocation.usTriangle (paired with the start navmesh when the start node is built)
     unsigned char _pad_1BA[0x6];
-    float startPointX;                        // 1C0  // src: GUESS (confidence: high) (x of the point AddStartPOV uses for the start node)
-    float startPointY;                        // 1C4  // src: GUESS (confidence: high) (second coordinate of the start point, put into the start node by AddStartPOV)
-    float startPointZ;                        // 1C8  // src: GUESS (confidence: high) (third coordinate of the start point, put into the start node by AddStartPOV)
+    float startTriLocationLocationX;          // 1C0  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::StartTriLocation.Location.x (x of the start point compared against avoid nodes in both games)
+    float startTriLocationLocationY;          // 1C4  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::StartTriLocation.Location.y (y of the start point compared against avoid nodes in both games)
+    float startTriLocationLocationZ;          // 1C8  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::StartTriLocation.Location.z (z of the start point compared against avoid nodes in both games)
     unsigned char _pad_1CC[0x4];
     uint64_t unk1D0;                          // 1D0  std::uint64_t
     uint16_t unk1D8;                          // 1D8  std::uint16_t
     unsigned char _pad_1DA[0x6];
-    float goalPointX;                         // 1E0  // src: GUESS (confidence: high) (x of the point AddGoalPOV uses for the goal node)
-    float goalPointY;                         // 1E4  // src: GUESS (confidence: high) (subtracted as y next to goalPointX when measuring the distance to the goal)
-    float goalPointZ;                         // 1E8  // src: GUESS (confidence: high) (subtracted as z next to goalPointX when measuring the distance to the goal)
+    float goalTriLocationLocationX;           // 1E0  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::GoalTriLocation.Location.x (x of the goal point, tested after the start point against avoid nodes)
+    float goalTriLocationLocationY;           // 1E4  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::GoalTriLocation.Location.y (y of the goal point, second of the three goal coordinates)
+    float goalTriLocationLocationZ;           // 1E8  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::GoalTriLocation.Location.z (z of the goal point, third of the three goal coordinates)
     unsigned char _pad_1EC[0x4];
-    uint64_t pathSmootherRayCast;             // 1F0  std::uint64_t  // src: GUESS (confidence: medium) +0x1F0 (old: unk1F0)
-    GroundPathRayValidator* groundPathRayValidator; // 1F8  (run time: GroundPathRayValidator)  // src: GUESS (confidence: medium) +0x1F8 (old: unk1F8)
-    GroundPathPathingNodeGenerator* groundPathPathingNodeGenerator; // 200  (run time: GroundPathPathingNodeGenerator)  // src: GUESS (confidence: medium) +0x200 (old: unk200)
+    uint64_t preferredRayCast;                // 1F0  std::uint64_t  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::rPreferredRayCast (read with the actor radius for the ray cast; first of three pointers)
+    GroundPathRayValidator* rayValidator;           // 1F8  (run time: GroundPathRayValidator)  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::rRayValidator (ValidateZDelta called through it in CheckAndAddNodeConnection)
+    GroundPathPathingNodeGenerator* nodeGenerator;                  // 200  (run time: GroundPathPathingNodeGenerator)  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::rNodeGenerator (adds pathing nodes and segments in CreatePathingNodes in both games)
     void* triangles;                          // 208  // src: FO4_PDB +0x208 (old: unk208)
     Struct_141238fb0* edges;                  // 210  (retail code: Struct_141238fb0)  // src: FO4_PDB +0x210 (old: unk210)
     void* badNodes;                           // 218  // src: FO4_PDB +0x218 (old: unk218)
-    uint64_t firstSidePovs;                   // 220  std::uint64_t  // src: GUESS (confidence: medium) (corner points of one side of the triangle path, chosen by a side flag)
-    clib::BSTArray<void> firstSidePovArray;   // 228  BSTArray<void>  // src: GUESS (confidence: medium) (array part of the first side list; its size numbers new corner points)
-    uint64_t secondSidePovs;                  // 240  std::uint64_t  // src: GUESS (confidence: medium) (corner points of the other side of the triangle path)
-    clib::BSTArray<void> secondSidePovArray;  // 248  BSTArray<void>  // src: GUESS (confidence: medium) (array part of the second side list; its size numbers new corner points)
-    uint64_t avoidNodePovs;                   // 260  std::uint64_t  // src: GUESS (confidence: medium) (scrap array that the avoid node functions push new points into)
-    clib::BSTArray<void> avoidNodePovArray;   // 268  BSTArray<void>  // src: GUESS (confidence: medium) (entries tested as avoid spheres by the segment and edge checks)
-    uint64_t startEdgePovs;                   // 280  std::uint64_t  // src: GUESS (confidence: medium) (list filled for the start side in AddGoalPOVsForGoalsOnNavMeshEdge)
-    clib::BSTArray<void> unk288;              // 288  BSTArray<void>
-    uint64_t goalEdgePovs;                    // 2A0  std::uint64_t  // src: GUESS (confidence: medium) (list filled for the goal side in AddGoalPOVsForGoalsOnNavMeshEdge)
-    clib::BSTArray<void> unk2A8;              // 2A8  BSTArray<void>
-    uint64_t avoidNodeExitPovs;               // 2C0  std::uint64_t  // src: GUESS (confidence: medium) (points pushed out to an avoid circle when start or goal lies inside it)
-    uint64_t unk2C8;                          // 2C8  std::uint64_t
-    uint32_t unk2D0;                          // 2D0  std::uint32_t
+    uint64_t leftPOVs;                        // 220  std::uint64_t  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::LeftPOVs (same list order in GetNodeConnections in both games)
+    clib::BSTArray<void> leftPOVsBuffer;      // 228  BSTArray<void>  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::LeftPOVs.pBuffer (array part of the left list, 8 bytes into it)
+    uint64_t rightPOVs;                       // 240  std::uint64_t  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::RightPOVs (same list order in GetNodeConnections in both games)
+    clib::BSTArray<void> rightPOVsBuffer;     // 248  BSTArray<void>  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::RightPOVs.pBuffer (array part of the right list, 8 bytes into it)
+    uint64_t avoidNodePOVs;                   // 260  std::uint64_t  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::AvoidNodePOVs (checked right after the side lists; filled from avoid nodes)
+    clib::BSTArray<void> avoidNodePOVsBuffer; // 268  BSTArray<void>  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::AvoidNodePOVs.pBuffer (avoid spheres tested by the segment and bad node checks in both games)
+    uint64_t startEdgeHelperPOVs;             // 280  std::uint64_t  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::StartEdgeHelperPOVs (list checked only for the start node kind, as in Fallout 4)
+    clib::BSTArray<void> startEdgeHelperPOVsBuffer; // 288  BSTArray<void>  // src: FO4_PDB (confidence: medium) BSPathSmootherPOVSearch::StartEdgeHelperPOVs.pBuffer (array part of that list by position and size)
+    uint64_t goalEdgeHelperPOVs;              // 2A0  std::uint64_t  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::GoalEdgeHelperPOVs (checked after the avoid node list, same order as Fallout 4)
+    clib::BSTArray<void> goalEdgeHelperPOVsBuffer; // 2A8  BSTArray<void>  // src: FO4_PDB (confidence: medium) BSPathSmootherPOVSearch::GoalEdgeHelperPOVs.pBuffer (array part of that list by position and size)
+    uint64_t avoidNodeHelpers;                // 2C0  std::uint64_t  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::AvoidNodeHelpers (checked last in GetNodeConnections in both games)
+    uint64_t avoidNodeHelpersBuffer;          // 2C8  std::uint64_t  // src: FO4_PDB (confidence: medium) BSPathSmootherPOVSearch::AvoidNodeHelpers.pBuffer (array part of that list by position and size)
+    uint32_t avoidNodeHelpersAllocSize;       // 2D0  std::uint32_t  // src: FO4_PDB (confidence: medium) BSPathSmootherPOVSearch::AvoidNodeHelpers.uiAllocSize (capacity slot of that list by position and size)
     unsigned char _pad_2D4[0x4];
-    uint32_t unk2D8;                          // 2D8  std::uint32_t
+    uint32_t avoidNodeHelpersSize;            // 2D8  std::uint32_t  // src: FO4_PDB (confidence: medium) BSPathSmootherPOVSearch::AvoidNodeHelpers.iSize (count slot of that list by position and size)
     unsigned char _pad_2DC[0x4];
     void* startPov;                           // 2E0  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::pStartPov (old: unk2E0)
     void* goalPov;                            // 2E8  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::pGoalPov (old: unk2E8)
-    void* observer;                           // 2F0  // src: GUESS (confidence: high) (BSPathSmootherObserver told about visited nodes and arcs)
+    void* tracker;                            // 2F0  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::pTracker (optional object told about added points and arc tests in both games)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct(uint64_t callback /* src: GUESS (medium) */, uint64_t arg2 /* src: GUESS (medium) */, uint64_t arg3 /* src: GUESS (medium) */, uint64_t arg4 /* src: GUESS (medium) */, uint64_t arg5 /* src: GUESS (medium) */, uint64_t arg6 /* src: GUESS (medium) */, uint64_t arg7 /* src: GUESS (medium) */);           // sub_141237f50
@@ -132,37 +132,37 @@ static_assert(offsetof(BSPathSmootherPOVSearch, isRunningInTasklet) == 0x148, "B
 static_assert(offsetof(BSPathSmootherPOVSearch, connectedNodesCount) == 0x150, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, connectedNodeCount) == 0x198, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, isOnTaskletThread) == 0x1A0, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, pathingRequest) == 0x1A8, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, startNavMesh) == 0x1B0, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, startTriangle) == 0x1B8, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, startPointX) == 0x1C0, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, startPointY) == 0x1C4, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, startPointZ) == 0x1C8, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, request) == 0x1A8, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, startTriLocationNavMesh) == 0x1B0, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, startTriLocationTriangle) == 0x1B8, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, startTriLocationLocationX) == 0x1C0, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, startTriLocationLocationY) == 0x1C4, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, startTriLocationLocationZ) == 0x1C8, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk1D0) == 0x1D0, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk1D8) == 0x1D8, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, goalPointX) == 0x1E0, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, goalPointY) == 0x1E4, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, goalPointZ) == 0x1E8, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, pathSmootherRayCast) == 0x1F0, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, groundPathRayValidator) == 0x1F8, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, groundPathPathingNodeGenerator) == 0x200, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, goalTriLocationLocationX) == 0x1E0, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, goalTriLocationLocationY) == 0x1E4, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, goalTriLocationLocationZ) == 0x1E8, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, preferredRayCast) == 0x1F0, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, rayValidator) == 0x1F8, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, nodeGenerator) == 0x200, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, triangles) == 0x208, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, edges) == 0x210, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, badNodes) == 0x218, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, firstSidePovs) == 0x220, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, firstSidePovArray) == 0x228, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, secondSidePovs) == 0x240, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, secondSidePovArray) == 0x248, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, avoidNodePovs) == 0x260, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, avoidNodePovArray) == 0x268, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, startEdgePovs) == 0x280, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk288) == 0x288, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, goalEdgePovs) == 0x2A0, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk2A8) == 0x2A8, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, avoidNodeExitPovs) == 0x2C0, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk2C8) == 0x2C8, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk2D0) == 0x2D0, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk2D8) == 0x2D8, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, leftPOVs) == 0x220, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, leftPOVsBuffer) == 0x228, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, rightPOVs) == 0x240, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, rightPOVsBuffer) == 0x248, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, avoidNodePOVs) == 0x260, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, avoidNodePOVsBuffer) == 0x268, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, startEdgeHelperPOVs) == 0x280, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, startEdgeHelperPOVsBuffer) == 0x288, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, goalEdgeHelperPOVs) == 0x2A0, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, goalEdgeHelperPOVsBuffer) == 0x2A8, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, avoidNodeHelpers) == 0x2C0, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, avoidNodeHelpersBuffer) == 0x2C8, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, avoidNodeHelpersAllocSize) == 0x2D0, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, avoidNodeHelpersSize) == 0x2D8, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, startPov) == 0x2E0, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, goalPov) == 0x2E8, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, observer) == 0x2F0, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, tracker) == 0x2F0, "BSPathSmootherPOVSearch layout");

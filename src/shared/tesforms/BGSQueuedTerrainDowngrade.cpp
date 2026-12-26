@@ -42,12 +42,12 @@ extern "C" char DAT_1418e3018[];
 // BGSQueuedTerrainDowngrade ctor: init fields, then call sub_1405108c0 on member at +0x18 with fields from a2.
 BGSQueuedTerrainDowngrade* BGSQueuedTerrainDowngrade::Construct(BGSTerrainNode* source /* src: FO4_PDB */ /* src: GUESS (medium) */) {
     SKD_FN(14051abc0);
-    this->isCancelled = 0;
+    this->cancelled = 0;
     (*(void**)this) = BGSQueuedTerrainDowngrade_vftable;
     Struct_1405108c0* slot = (Struct_1405108c0*)&this->newChunk;  // src: GUESS (medium) -- member at +0x18 passed to sub_1405108c0
     slot->unk00 = 0;
-    this->unk10 = 1;
-    *(void**)&this->terrainNode = source;
+    this->contentType = 1;
+    *(void**)&this->node = source;
     try {
         BGSBtrDB_Request(slot, source,
                          (((Struct_140510210*)source)->unk40 >> 0x15) & 0x3FC,
@@ -65,7 +65,7 @@ long long BGSQueuedTerrainDowngrade::Attach() {
     SKD_FN(14051ac60);
     // Attach the chunk linked from this->unk18 before touching the owner.
     BGSTerrainChunk_Attach(((Struct_14051ac60_unk18*)this->newChunk)->data);
-    Struct_14051abc0* owner = this->terrainNode;  // src: GUESS (medium)
+    Struct_14051abc0* owner = this->node;  // src: GUESS (medium)
     QueuedTerrainDowngradeLink* newLink = this->newChunk;  // src: GUESS (medium)
     QueuedTerrainDowngradeLink* oldLink = owner->unk08;  // src: GUESS (medium)
     if (newLink != oldLink) {
@@ -73,7 +73,7 @@ long long BGSQueuedTerrainDowngrade::Attach() {
         this->newChunk = 0;
         owner->unk08 = newLink;
         BSResource_ReleaseEntryRef_14e00(oldLink);
-        owner = this->terrainNode;
+        owner = this->node;
     }
     // Flag update: clear bits 0x1A, then set bit 0x4.
     owner->unk40 &= 0xFFFFFFE5u;
@@ -82,7 +82,7 @@ long long BGSQueuedTerrainDowngrade::Attach() {
     long long lastResult;  // src: GUESS (low)
     // Process the four stride-0x50 records of the owner's record array.
     do {
-        char* records = ((char*)this->terrainNode->unk30);  // src: GUESS (medium)
+        char* records = ((char*)this->node->unk30);  // src: GUESS (medium)
         BGSTerrainNode* record = (BGSTerrainNode*)(records ? (char*)ARRAY_ELEMENT(Struct_14051abc0_unk30_el, records, recordIndex) : 0);  // src: GUESS (medium)
         lastResult = record->UnloadDataRecurse(1u);  // src: GUESS (low)
         recordIndex = recordIndex + 1;
@@ -100,7 +100,7 @@ void BGSQueuedTerrainDowngrade::Reset() {
         this->newChunk = 0;
         BSResource_ReleaseEntryRef_14e00(pending);
     }
-    this->isCancelled = 1;
+    this->cancelled = 1;
 }
 
 // sub_14051c340  name: BGSQueuedTerrainDowngrade::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BGSQueuedTerrainUpdate; the LE vtable of the class has the same number of slots and this function there; 5 of 5 other sourced functions in this slot have the name)

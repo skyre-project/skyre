@@ -84,15 +84,15 @@ uint32_t BSTaskManagerThread::ThreadProc() {
     }
     MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, "ScrapHeap TaskThread");
 
-    while (!*(bool*)&this->isStopRequested) {
+    while (!*(bool*)&this->exit) {
         SyncMapIter iter;  // src: GUESS (medium) sync-map iterator passed to the task-fetch call
-        WaitForSingleObject(this->eventHandle, 0xFFFFFFFF);
+        WaitForSingleObject(this->taskEventEventHandle, 0xFFFFFFFF);
         bool didWork = false;  // src: GUESS (medium) set once a task was executed this pass
         float f1 = fBSTaskTime_General;  // src: GUESS (low) time-budget scale factor
         long long t0 = BSPrecisionTimer_GetTimer();  // src: GUESS (medium) timestamp at start of budget window
         long long limit = BSPrecisionTimer_fFrequencyMS * f1;  // src: GUESS (medium) time budget in ticks
 
-        while ((iter.flags & 2) == 0 && !*(bool*)&this->isStopRequested) {
+        while ((iter.flags & 2) == 0 && !*(bool*)&this->exit) {
             if (WaitForSingleObject(this->semaphoreHandle, 0) == 0x102) {
                 void* mgr = this->askManager;  // src: GUESS (medium) manager owning the worker callbacks
                 ((BSTaskManager*)mgr)->DoOnPaused(this);
@@ -155,7 +155,7 @@ uint32_t BSTaskManagerThread::ThreadProc() {
 BSTaskManagerThread* BSTaskManagerThread::DeletingDtor(char freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140fc4750);
     (*(void**)(this)) = BSTaskThread_vftable;
-    CloseHandle(this->eventHandle);
+    CloseHandle(this->taskEventEventHandle);
     CloseHandle(this->semaphoreHandle);
     // base dtor: BSThread::~BSThread
     this->Destruct_140ce3fe0();

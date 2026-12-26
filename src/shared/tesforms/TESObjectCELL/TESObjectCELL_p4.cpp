@@ -593,7 +593,7 @@ void TESObjectCELL::FreeLoadedData() {
         unsigned ci = 0;
         unsigned cnt = tmpl2->multiboundRefMapSize;
         if (cnt) {
-            HNode** bk = (HNode**)tmpl2->multiboundRefMapBuckets;
+            HNode** bk = (HNode**)tmpl2->multiboundRefMapTable;
             HNode* nd;
             for (;;) {
                 nd = bk[ci];
@@ -618,7 +618,7 @@ void TESObjectCELL::FreeLoadedData() {
                         nd = 0;
                     } else {
                         for (;;) {
-                            nd = ((HNode**)o->multiboundRefMapBuckets)[idx];
+                            nd = ((HNode**)o->multiboundRefMapTable)[idx];
                             if (nd) break;
                             idx = (unsigned)(idx + 1);
                             if ((unsigned)idx >= c2) {
@@ -635,12 +635,12 @@ void TESObjectCELL::FreeLoadedData() {
         }
     after:
         tmpl = this->loadedData;
-        if (tmpl->unk08) {
+        if (tmpl->cell3D) {
             this->ClearPortalGraph();
             tmpl = this->loadedData;
-            NiNode* x = (NiNode*)((Struct_1402cc340_unk08*)tmpl->unk08)->unk30;
+            NiNode* x = (NiNode*)((Struct_1402cc340_unk08*)tmpl->cell3D)->unk30;
             if (x) {
-                x->DetachChild2((NiAVObject*)tmpl->unk08);  // retail rdx = the child (DetachChild)
+                x->DetachChild2((NiAVObject*)tmpl->cell3D);  // retail rdx = the child (DetachChild)
                 tmpl = this->loadedData;
             }
         }

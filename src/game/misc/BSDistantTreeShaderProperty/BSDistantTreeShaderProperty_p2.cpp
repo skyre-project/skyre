@@ -35,7 +35,7 @@ BSDistantTreeShaderProperty* BSDistantTreeShaderProperty::Construct_141558a80() 
         if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
             refObj->DeleteThis();
     }
-    this->depthPass = 0;
+    this->depthRenderPass = 0;
     return this;
 }
 

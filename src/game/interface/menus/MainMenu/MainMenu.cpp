@@ -1105,7 +1105,7 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
                 this->unk6D = 0;
             }
         }
-        if (((UISaveLoadManager*)UISaveLoadManager_pInstance)->isListLoading) UISaveLoadManager_UpdateSaveLoadListLoading(((char*)UISaveLoadManager_pInstance), &this->uiMovie, 0);
+        if (((UISaveLoadManager*)UISaveLoadManager_pInstance)->loadingSaves) UISaveLoadManager_UpdateSaveLoadListLoading(((char*)UISaveLoadManager_pInstance), &this->uiMovie, 0);
         if (!MainMenu_bMenuFadingOut && !(unsigned)sub_1406003c0()) {
             MainMenu_bMenuFadingOut = 1;
             if (pMainMenu_G) MainMenu_SendMenuProperties((IMenu*)(*(char**)&pMainMenu_G));

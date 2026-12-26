@@ -29,7 +29,7 @@ struct PathSmootherRayCastUsePreferredTris : public IPathSmootherRayCast {
 
     // flat union member was: const PathSmootherRayCastUsePreferredTris_vtbl* vtbl; // classhdr: vtable access
 
-    float preferredTriCostMult;               // 08  // src: GUESS (confidence: medium) (multiplies distance when the triangle has flag 0x40)
+    float paramsPreferredCostMultiplier;      // 08  // src: FO4_PDB (confidence: high) PathSmootherRayCastUsePreferredTris::Params.fPreferredCostMultiplier (cost multiplier passed on by the same segment test)
     uint8_t isLargeActor;                     // 0C  std::uint8_t  // src: GUESS (confidence: medium) (copied by the constructor from a record flag set by the large actor radius test)
     uint8_t canSwim;                          // 0D  std::uint8_t  // src: GUESS (confidence: medium) (copied from actor flag bit 5, which allows water triangles)
     uint8_t canWalk;                          // 0E  std::uint8_t  // src: GUESS (confidence: medium) (copied from actor flag bit 4, which allows non-water triangles)
@@ -41,7 +41,7 @@ struct PathSmootherRayCastUsePreferredTris : public IPathSmootherRayCast {
 };
 
 static_assert(sizeof(PathSmootherRayCastUsePreferredTris) == 0x10, "PathSmootherRayCastUsePreferredTris layout");
-static_assert(offsetof(PathSmootherRayCastUsePreferredTris, preferredTriCostMult) == 0x08, "PathSmootherRayCastUsePreferredTris layout");
+static_assert(offsetof(PathSmootherRayCastUsePreferredTris, paramsPreferredCostMultiplier) == 0x08, "PathSmootherRayCastUsePreferredTris layout");
 static_assert(offsetof(PathSmootherRayCastUsePreferredTris, isLargeActor) == 0x0C, "PathSmootherRayCastUsePreferredTris layout");
 static_assert(offsetof(PathSmootherRayCastUsePreferredTris, canSwim) == 0x0D, "PathSmootherRayCastUsePreferredTris layout");
 static_assert(offsetof(PathSmootherRayCastUsePreferredTris, canWalk) == 0x0E, "PathSmootherRayCastUsePreferredTris layout");

@@ -44,12 +44,12 @@ struct ImageSpaceEffectRefraction : public ImageSpaceEffect {
 
     // flat union member was: const ImageSpaceEffectRefraction_vtbl* vtbl;  // classhdr: vtable access
 
-    uint64_t refractionNormalsTexture;        // 90  std::uint64_t  // src: GUESS (confidence: medium) (borrows a render target and is bound as the third effect input)
-    uint32_t unk98;                           // 98  std::uint32_t
-    int32_t unk9C;                            // 9C  std::int32_t
+    uint64_t refractionNormalBufferTexture;   // 90  std::uint64_t  // src: FO4_PDB (confidence: high) ImageSpaceEffectRefraction::spRefractionNormalBuffer.pTexture (buffer bound as the third effect input in Render in both games)
+    uint32_t refractionNormalBufferRenderTarget; // 98  std::uint32_t  // src: FO4_PDB (confidence: high) ImageSpaceEffectRefraction::spRefractionNormalBuffer.iRenderTarget (set to minus one in the constructor, as the render target is)
+    int32_t refractionNormalBufferFilterMode; // 9C  std::int32_t  // src: FO4_PDB (confidence: high) ImageSpaceEffectRefraction::spRefractionNormalBuffer.iFilterMode (cleared with the next 4 bytes, as filter and clamp mode are)
     unsigned char _pad_A0[0x4];
     uint32_t unkA4;                           // A4  std::uint32_t
-    uint8_t unkA8;                            // A8  std::uint8_t
+    uint8_t refractionNormalBufferAcquiredTarget; // A8  std::uint8_t  // src: FO4_PDB (confidence: medium) ImageSpaceEffectRefraction::spRefractionNormalBuffer.AcquiredTarget (byte flag cleared last among the buffer fields in the constructor)
     unsigned char _pad_A9[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -74,8 +74,8 @@ static_assert(offsetof(ImageSpaceEffectRefraction, unk88) == 0x88, "ImageSpaceEf
 static_assert(offsetof(ImageSpaceEffectRefraction, pad89) == 0x89, "ImageSpaceEffectRefraction layout");
 static_assert(offsetof(ImageSpaceEffectRefraction, pad8A) == 0x8A, "ImageSpaceEffectRefraction layout");
 static_assert(offsetof(ImageSpaceEffectRefraction, pad8C) == 0x8C, "ImageSpaceEffectRefraction layout");
-static_assert(offsetof(ImageSpaceEffectRefraction, refractionNormalsTexture) == 0x90, "ImageSpaceEffectRefraction layout");
-static_assert(offsetof(ImageSpaceEffectRefraction, unk98) == 0x98, "ImageSpaceEffectRefraction layout");
-static_assert(offsetof(ImageSpaceEffectRefraction, unk9C) == 0x9C, "ImageSpaceEffectRefraction layout");
+static_assert(offsetof(ImageSpaceEffectRefraction, refractionNormalBufferTexture) == 0x90, "ImageSpaceEffectRefraction layout");
+static_assert(offsetof(ImageSpaceEffectRefraction, refractionNormalBufferRenderTarget) == 0x98, "ImageSpaceEffectRefraction layout");
+static_assert(offsetof(ImageSpaceEffectRefraction, refractionNormalBufferFilterMode) == 0x9C, "ImageSpaceEffectRefraction layout");
 static_assert(offsetof(ImageSpaceEffectRefraction, unkA4) == 0xA4, "ImageSpaceEffectRefraction layout");
-static_assert(offsetof(ImageSpaceEffectRefraction, unkA8) == 0xA8, "ImageSpaceEffectRefraction layout");
+static_assert(offsetof(ImageSpaceEffectRefraction, refractionNormalBufferAcquiredTarget) == 0xA8, "ImageSpaceEffectRefraction layout");

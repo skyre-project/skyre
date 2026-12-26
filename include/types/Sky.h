@@ -70,7 +70,7 @@ struct Sky {
     Moon* secunda;                            // 98
     Precipitation* precip;                    // A0
     clib::NiColor skyColor[17];               // A8  NiColor [17]
-    uint32_t unk174;                          // 174  std::uint32_t
+    uint32_t waterFogColorR;                  // 174  std::uint32_t  // src: FO4_PDB (confidence: high) Sky::WaterFogColor.r (saved with the next two, then fog height and power; copied to the fog water colour)
     uint64_t unk178;                          // 178  std::uint64_t
     clib::NiColor sunSpecularColor;           // 180  NiColor  // src: FNV_XBOX_PDB
     float windSpeed;                          // 18C
@@ -79,7 +79,7 @@ struct Sky {
     float fogFar;                             // 198
     uint32_t waterFogFar;                     // 19C  std::uint32_t  // src: GUESS (confidence: medium) (copied into the fog property endWaterDistance)
     uint32_t unk1A0;                          // 1A0  std::uint32_t
-    uint32_t unk1A4;                          // 1A4  std::uint32_t
+    uint32_t fogHeight;                       // 1A4  std::uint32_t  // src: FO4_PDB (confidence: high) Sky::fFogHeight (saved before fog power and copied to the fog property after the far colour)
     float fogPower;                           // 1A8
     float fogClamp;                           // 1AC
     float currentGameHour;                    // 1B0
@@ -97,7 +97,7 @@ struct Sky {
     ImageSpaceModifierInstanceForm* currentWeatherImageSpaceMod2; // 1E8
     ImageSpaceModifierInstanceForm* lastWeatherImageSpaceMod; // 1F0
     ImageSpaceModifierInstanceForm* lastWeatherImageSpaceMod2; // 1F8
-    uint64_t directionalAmbientColors;        // 200  std::uint64_t  // src: GUESS (confidence: high) (used as the colour array by the directional ambient blend and template getters)
+    uint64_t directionalAmbientColors;        // 200  std::uint64_t  // src: FO4_PDB (confidence: high) Sky::DirectionalAmbientColorsA (colour array passed to the directional ambient setter in both games)
     uint64_t unk208;                          // 208  std::uint64_t
     uint64_t unk210;                          // 210  std::uint64_t
     uint64_t unk218;                          // 218  std::uint64_t
@@ -212,7 +212,7 @@ static_assert(offsetof(Sky, masser) == 0x90, "Sky layout");
 static_assert(offsetof(Sky, secunda) == 0x98, "Sky layout");
 static_assert(offsetof(Sky, precip) == 0xA0, "Sky layout");
 static_assert(offsetof(Sky, skyColor) == 0xA8, "Sky layout");
-static_assert(offsetof(Sky, unk174) == 0x174, "Sky layout");
+static_assert(offsetof(Sky, waterFogColorR) == 0x174, "Sky layout");
 static_assert(offsetof(Sky, unk178) == 0x178, "Sky layout");
 static_assert(offsetof(Sky, sunSpecularColor) == 0x180, "Sky layout");
 static_assert(offsetof(Sky, windSpeed) == 0x18C, "Sky layout");
@@ -221,7 +221,7 @@ static_assert(offsetof(Sky, fogNear) == 0x194, "Sky layout");
 static_assert(offsetof(Sky, fogFar) == 0x198, "Sky layout");
 static_assert(offsetof(Sky, waterFogFar) == 0x19C, "Sky layout");
 static_assert(offsetof(Sky, unk1A0) == 0x1A0, "Sky layout");
-static_assert(offsetof(Sky, unk1A4) == 0x1A4, "Sky layout");
+static_assert(offsetof(Sky, fogHeight) == 0x1A4, "Sky layout");
 static_assert(offsetof(Sky, fogPower) == 0x1A8, "Sky layout");
 static_assert(offsetof(Sky, fogClamp) == 0x1AC, "Sky layout");
 static_assert(offsetof(Sky, currentGameHour) == 0x1B0, "Sky layout");

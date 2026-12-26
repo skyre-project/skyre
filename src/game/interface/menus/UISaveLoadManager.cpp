@@ -191,7 +191,7 @@ void UISaveLoadManager::ResetSaveList() {
     BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, 0x10008000u);
     this->lastBatchUpdateTime = 0;
     this->nextSaveIndex = 0;
-    *(uint8_t*)&this->isListLoading = 0;
+    *(uint8_t*)&this->loadingSaves = 0;
     // Flag bit 6 of the word at +0x38 marks the GFxValue at +0x30 as holding a managed object; release it.
     if ((unsigned char)(this->entryList.type >> 6) & 1) {
         GFxValue_ObjectInterface_ObjectRelease(this->entryList.objectInterface, &this->entryList, (int*)this->entryList.value);

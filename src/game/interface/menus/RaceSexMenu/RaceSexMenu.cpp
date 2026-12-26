@@ -1581,7 +1581,7 @@ __int64 RaceSexMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) */) {
             return res;
         void* evStr = msgData->unk18;
         void* cancelStr = g_pUserEvents->xButton.data;
-        if (evStr == cancelStr && ControlMap_pInstance->textInputCount <= 0) {
+        if (evStr == cancelStr && ControlMap_pInstance->byTextEntryCount <= 0) {
             if (g_RaceSexMenu_flag_2) {
                 BSStringHolder str(sRSMFinishedWarning);
                 StrArray arr;

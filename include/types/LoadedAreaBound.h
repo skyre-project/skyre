@@ -46,7 +46,7 @@ struct LoadedAreaBound : public NiRefObject {
     void* contactBodySentinel;                // 60  // src: GUESS (confidence: medium) (hash table terminator that ends a chain walk)
     uint64_t unk68;                           // 68  std::uint64_t
     uint64_t contactBodyEntries;              // 70  std::uint64_t  // src: GUESS (confidence: medium) (entry array of the hash table from rigid body to face mask)
-    clib::NiPoint3 boundsMax;                 // 78  NiPoint3  // src: GUESS (confidence: high) (upper corner of the computed world bounds, scaled from Havok units)
+    clib::NiPoint3 loadedBoundsMax;           // 78  NiPoint3  // src: FO4_PDB (confidence: medium) LoadedAreaBound::LoadedBounds.m_max (upper corner of the loaded area bounds computed in Update)
     clib::NiPoint3 boundsMin;                 // 84  NiPoint3  // src: GUESS (confidence: high) (lower corner of the computed world bounds, scaled from Havok units)
     float phantomInnerMargin;                 // 90  // src: GUESS (confidence: medium) (gap between the bounds and the near side of a face phantom)
     float phantomOuterMargin;                 // 94  // src: GUESS (confidence: medium) (how far the face phantoms reach outward and past the edges)
@@ -84,7 +84,7 @@ static_assert(offsetof(LoadedAreaBound, contactBodyLastFreeIndex) == 0x5C, "Load
 static_assert(offsetof(LoadedAreaBound, contactBodySentinel) == 0x60, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, unk68) == 0x68, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, contactBodyEntries) == 0x70, "LoadedAreaBound layout");
-static_assert(offsetof(LoadedAreaBound, boundsMax) == 0x78, "LoadedAreaBound layout");
+static_assert(offsetof(LoadedAreaBound, loadedBoundsMax) == 0x78, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, boundsMin) == 0x84, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, phantomInnerMargin) == 0x90, "LoadedAreaBound layout");
 static_assert(offsetof(LoadedAreaBound, phantomOuterMargin) == 0x94, "LoadedAreaBound layout");

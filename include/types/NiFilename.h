@@ -13,7 +13,7 @@ struct NiFilename {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x100];
-    unsigned char drive[0x3];                // 100  // src: GUESS (confidence: high) (drive buffer of size 3 given to _splitpath_s)
+    unsigned char drive[0x3];                // 100  // src: FO4_PDB (confidence: high) NiFilename::m_acDrive (drive buffer given to _splitpath_s with size 3 in both games)
     unsigned char unk103[0x100];             // 103
     unsigned char unk203[0x8];               // 203
 };

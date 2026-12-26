@@ -221,15 +221,15 @@ MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl::Construct_
         // derived vtables replace the base ones set by the base ctor
         (*(void**)this) = MovementHandlerAgentDirectControl_vftable;
         this->__vftable_IMovementHandlerAgent_ = MovementHandlerAgentDirectControl_vftable_IMovementHandlerAgent;
-        this->movementDirectionEulerX = NiPoint3_ZERO;
-        this->movementDirectionEulerY = g_HighProcessData_ctor_float;
+        this->stateMovementDirectionEulerX = NiPoint3_ZERO;
+        this->stateMovementDirectionEulerY = g_HighProcessData_ctor_float;
         this->unk28 = g_HighProcessData_ctor_float_2;
-        this->movementSpeed = 0;
-        this->movementRotationSpeedMultX = NiPoint3_ZERO;
-        this->movementRotationSpeedMultY = g_HighProcessData_ctor_float;
-        this->movementRotationSpeedMultZ = g_HighProcessData_ctor_float_2;
-        *(unsigned long long*)&this->directionRampTime = 0;  // 8-byte store spans directionRampTime and padding
-        this->rotationSpeedRampTime = 0;
+        this->stateMovementSpeedMult = 0;
+        this->stateMovementRotationSpeedMultX = NiPoint3_ZERO;
+        this->stateMovementRotationSpeedMultY = g_HighProcessData_ctor_float;
+        this->stateMovementRotationSpeedMultZ = g_HighProcessData_ctor_float_2;
+        *(unsigned long long*)&this->stateMovementDirectionEulerTimeLeft = 0;  // 8-byte store spans stateMovementDirectionEulerTimeLeft and padding
+        this->stateMovementRotationSpeedMultTimeLeft = 0;
         this->registerInterface = nullptr;  // 8-byte store, keeps the original width
         BSReadWriteLock_ctor((unsigned int*)&this->lock[0]);  // sub-object at +0x50
         this->targetMovementDirectionEulerX = NiPoint3_ZERO;
@@ -250,14 +250,14 @@ MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl::Construct_
 void MovementHandlerAgentDirectControl::RefreshCachedAgentState() {
     SKD_FN(1407a2a70);
     // this+0x10 is an object of unknown class; its vtable slots are called directly
-    this->movementState->DoGetMovementRotation((clib::NiPoint3*)&this->movementDirectionEulerX);
+    this->movementState->DoGetMovementRotation((clib::NiPoint3*)&this->stateMovementDirectionEulerX);
     this->movementState->DoGetMovementSpeed();
     float f = this->movementState->DoGetMovementSpeed();  // src: GUESS (low)
-    this->movementSpeed = IMovementState_NormalizeSpeed((void*)this->movementState, f);
-    this->movementRotationSpeedMultX = NiPoint3_ZERO;
-    this->movementRotationSpeedMultY = g_HighProcessData_ctor_float;
+    this->stateMovementSpeedMult = IMovementState_NormalizeSpeed((void*)this->movementState, f);
+    this->stateMovementRotationSpeedMultX = NiPoint3_ZERO;
+    this->stateMovementRotationSpeedMultY = g_HighProcessData_ctor_float;
     float g = this->movementState->DoGetRotationSpeed();  // src: GUESS (low)
-    this->movementRotationSpeedMultZ = IMovementState_NormalizeRotationSpeed((void*)this->movementState, g);  // retail: xmm1 = vfunc +0x30 result
+    this->stateMovementRotationSpeedMultZ = IMovementState_NormalizeRotationSpeed((void*)this->movementState, g);  // retail: xmm1 = vfunc +0x30 result
 }
 
 // sub_1407a2bc0  name: MovementHandlerAgentDirectControl::UpdateSmallDelta  // src: LE_MAP (?UpdateSmallDelta@MovementHandlerAgentDirectControl@@UAEXAAUMovementHandlerAgentUpdateDataSmallDelta@@@Z, matched by vtable slot 0x2 of MovementHandlerAgentDirectControl (+0x18))
@@ -454,7 +454,7 @@ float MovementHandlerAgentDirectControl::GetMovementSpeed() {
     try {
         void* lock = &this->lock[0];  // src: GUESS (medium) lock sits in the 0x50 padding
         ((void (*)(void* lock))BSReadWriteLock_LockForRead)(lock);
-        float value = this->movementSpeed;  // src: GUESS (medium) movementSpeed is uint32 in header; read as float here
+        float value = this->stateMovementSpeedMult;  // src: GUESS (medium) stateMovementSpeedMult is uint32 in header; read as float here
         if (lock)
             BSReadWriteLock_UnlockForRead(lock);
         return value;  // src: GUESS (low)

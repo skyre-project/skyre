@@ -70,7 +70,7 @@ struct BSLookAtModifier : public hkbModifier {
     int32_t eyeBonesSize;                     // 70  std::int32_t  // src: EXE +0x70 (old: unk70)
     uint32_t eyeBonesCapacityAndFlags;        // 74  std::uint32_t  // src: EXE +0x74 (old: unk74)
     float limitAngleDegrees;                  // 78  // src: EXE +0x78 (old: unk78)
-    uint32_t limitAngleThresholdDegrees;      // 7C  std::uint32_t  // src: GUESS (confidence: medium) (added to the limit angle before the target counts as outside)
+    uint32_t limitAngleThresholdDegrees;      // 7C  std::uint32_t  // src: FO4_PDB (confidence: high) BSLookAtModifier::m_limitAngleThresholdDegrees (same run of limit, continue flag and gain fields; added to the limit angle)
     uint8_t continueLookOutsideOfLimit;       // 80  std::uint8_t  // src: EXE +0x80 (old: unk80)
     unsigned char _pad_81[0x3];
     uint32_t onGain;                          // 84  std::uint32_t  // src: EXE +0x84 (old: unk84)

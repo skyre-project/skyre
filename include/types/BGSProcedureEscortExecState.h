@@ -45,9 +45,9 @@ struct BGSProcedureEscortExecState : public BGSTypedItem {
     IAIWorldLocation* destination;            // 08  (run time: IAIWorldLocation)  // src: FO4_PDB +0x8 (old: unk08)
     clib::BSTArray<void> escortedActorsA;     // 10  BSTArray<void>  // src: FO4_PDB +0x10 (old: unk10)
     void* pathRequest;                        // 28  // src: FO4_PDB +0x28 (old: unk28)
-    uint32_t unk30;                           // 30  std::uint32_t
+    uint32_t startStopDelay;                  // 30  std::uint32_t  // src: FO4_PDB (confidence: high) BGSProcedureEscortExecState::fStartStopDelay (restarted from the escort start stop delay setting and saved after the path request)
     uint16_t unk34;                           // 34  std::uint16_t
-    uint8_t unk36;                            // 36  std::uint8_t
+    uint8_t waitingForEscortedActors;         // 36  std::uint8_t  // src: FO4_PDB (confidence: high) BGSProcedureEscortExecState::bWaitingForEscortedActors (holds the result of the should wait for escort target test)
     unsigned char _pad_37[0x1];
     uint64_t unk38;                           // 38  std::uint64_t
 
@@ -66,7 +66,7 @@ static_assert(sizeof(BGSProcedureEscortExecState) == 0x40, "BGSProcedureEscortEx
 static_assert(offsetof(BGSProcedureEscortExecState, destination) == 0x08, "BGSProcedureEscortExecState layout");
 static_assert(offsetof(BGSProcedureEscortExecState, escortedActorsA) == 0x10, "BGSProcedureEscortExecState layout");
 static_assert(offsetof(BGSProcedureEscortExecState, pathRequest) == 0x28, "BGSProcedureEscortExecState layout");
-static_assert(offsetof(BGSProcedureEscortExecState, unk30) == 0x30, "BGSProcedureEscortExecState layout");
+static_assert(offsetof(BGSProcedureEscortExecState, startStopDelay) == 0x30, "BGSProcedureEscortExecState layout");
 static_assert(offsetof(BGSProcedureEscortExecState, unk34) == 0x34, "BGSProcedureEscortExecState layout");
-static_assert(offsetof(BGSProcedureEscortExecState, unk36) == 0x36, "BGSProcedureEscortExecState layout");
+static_assert(offsetof(BGSProcedureEscortExecState, waitingForEscortedActors) == 0x36, "BGSProcedureEscortExecState layout");
 static_assert(offsetof(BGSProcedureEscortExecState, unk38) == 0x38, "BGSProcedureEscortExecState layout");

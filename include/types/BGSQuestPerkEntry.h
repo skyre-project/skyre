@@ -48,8 +48,8 @@ struct BGSQuestPerkEntry : public BGSPerkEntry {
 
     // flat union member was: const BGSQuestPerkEntry_vtbl* vtbl;           // classhdr: vtable access
 
-    TESQuest* quest;                          // 10  (run time: TESQuest)  // src: GUESS (confidence: medium) +0x10 (old: unk10)
-    uint16_t stage;                           // 18  std::uint16_t  // src: GUESS (confidence: high) (passed to the quest's SetStage when the perk is applied)
+    TESQuest* quest;                          // 10  (run time: TESQuest)  // src: FO4_PDB (confidence: high) BGSQuestPerkEntry::Data.pQuest (quest started and staged in ApplyPerkEntry)
+    uint16_t questStage;                      // 18  std::uint16_t  // src: FO4_PDB (confidence: high) BGSQuestPerkEntry::Data.uiQuestStage (stage passed to SetStage in ApplyPerkEntry)
     unsigned char _pad_1A[0x6];
 
     // ---- class methods (classhdr.py) ----
@@ -61,4 +61,4 @@ struct BGSQuestPerkEntry : public BGSPerkEntry {
 static_assert(sizeof(BGSQuestPerkEntry) == 0x20, "BGSQuestPerkEntry layout");
 static_assert(offsetof(BGSQuestPerkEntry, header) == 0x08, "BGSQuestPerkEntry layout");
 static_assert(offsetof(BGSQuestPerkEntry, quest) == 0x10, "BGSQuestPerkEntry layout");
-static_assert(offsetof(BGSQuestPerkEntry, stage) == 0x18, "BGSQuestPerkEntry layout");
+static_assert(offsetof(BGSQuestPerkEntry, questStage) == 0x18, "BGSQuestPerkEntry layout");

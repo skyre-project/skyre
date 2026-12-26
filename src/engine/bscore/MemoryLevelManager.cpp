@@ -163,7 +163,7 @@ void MemoryLevelManager::CheckMemoryLevel() {
     // DAT_14369ac98 == 2 means the one-time init has already run
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    obj->unk11 = (unsigned)g_MemoryLevelManager_flag > 0;
+    obj->backgroundThreadOOM = (unsigned)g_MemoryLevelManager_flag > 0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     g_MemoryLevelManager_flag = 0;

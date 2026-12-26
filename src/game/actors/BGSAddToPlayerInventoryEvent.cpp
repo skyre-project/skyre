@@ -44,7 +44,7 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, u
 void* BGSAddToPlayerInventoryEvent::Construct_1405305f0(TESObjectREFR* refA /* src: GUESS (low) */, long long valA /* src: GUESS (low) */, TESObjectREFR* refB /* src: GUESS (low) */, long long valB /* src: GUESS (low) */, int flagsA /* src: GUESS (low) */) {
     SKD_FN(1405305f0);
     BGSAddToPlayerInventoryEvent* out /* src: GUESS (medium) */ = this;
-    out->unk00 = 0;
+    out->ownerRefHandle = 0;
     out->location = valA;
     unsigned handle;  // src: GUESS (medium)
     int handleA;  // src: GUESS (medium)
@@ -65,8 +65,8 @@ void* BGSAddToPlayerInventoryEvent::Construct_1405305f0(TESObjectREFR* refA /* s
         handleB = BSUntypedPointerHandle_16_10_hNull;
     }
     ((Struct_1405305f0_out_2*)out)->unk04 = handleB;
-    out->itemBaseForm = valB;
-    out->acquireType = flagsA;
+    out->itemBase = valB;
+    out->aquiretype = flagsA;
     return out;
 }
 

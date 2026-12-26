@@ -151,7 +151,7 @@ void DetectionManager::Clear() {
     SKD_FN(1407c5a60);
     DetectionManager* self = this;
     DetectionManager* container = self;  // src: GUESS (medium)
-    void** refArray1 = (void**)container->unk00;  // src: GUESS (medium)
+    void** refArray1 = (void**)container->detectionQueue;  // src: GUESS (medium)
     if (refArray1) {
         unsigned int refCount1 = container->unk10;  // src: GUESS (medium)
         if (refCount1) {
@@ -168,7 +168,7 @@ void DetectionManager::Clear() {
         BSTArrayHeapAllocator_Deallocate(container);
         container->unk10 = 0;
     }
-    void** refArray2 = (void**)container->unk20;  // src: GUESS (medium)
+    void** refArray2 = (void**)container->updatedDetectionStates;  // src: GUESS (medium)
     if (refArray2) {
         unsigned int refCount2 = container->unk30;  // src: GUESS (medium)
         if (refCount2) {
@@ -182,10 +182,10 @@ void DetectionManager::Clear() {
                 --remaining2;
             } while (remaining2);
         }
-        BSTArrayHeapAllocator_Deallocate(&container->unk20);
+        BSTArrayHeapAllocator_Deallocate(&container->updatedDetectionStates);
         container->unk30 = 0;
     }
-    void** refArray3 = (void**)container->unk38;  // src: GUESS (medium)
+    void** refArray3 = (void**)container->detectionStateCache;  // src: GUESS (medium)
     if (refArray3) {
         unsigned int refCount3 = container->unk48;  // src: GUESS (medium)
         if (refCount3) {
@@ -201,7 +201,7 @@ void DetectionManager::Clear() {
                 --remaining3;
             } while (remaining3);
         }
-        BSTArrayHeapAllocator_Deallocate(&container->unk38);
+        BSTArrayHeapAllocator_Deallocate(&container->detectionStateCache);
         container->unk48 = 0;
     }
 }

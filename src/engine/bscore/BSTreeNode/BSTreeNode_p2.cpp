@@ -47,7 +47,7 @@ unsigned int BSTreeNode::CopyMembers(char* pDest /* name src: FO4_PDB */, long l
     ((void (*)(char*, char*, long long))sub_1414e8810)((char*)this, pDest, arCloneData);
     BSTArray_BSTreeBone_Assign(&this->trunkBones, pDest + 0x188);
     BSTArray_BSTreeBone_Assign(&this->branchBones, pDest + 0x1a0);
-    ((Struct_1414e8c40_pDest*)pDest)->unk170 = this->unk170;
+    ((Struct_1414e8c40_pDest*)pDest)->unk170 = this->distanceBetweenLODTrees;
     ((Struct_1414e8c40_pDest*)pDest)->unk174 = this->branchAnimationRangeStart;
     unsigned int fieldValue = this->numBranchesToAnimate;  // src: GUESS (low)
     ((Struct_1414e8c40_pDest*)pDest)->unk178 = fieldValue;

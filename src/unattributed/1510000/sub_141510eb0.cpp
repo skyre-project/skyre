@@ -72,8 +72,8 @@ extern "C" unsigned sub_141510eb0(ShadowSceneNode* self, volatile int* fogProper
         *(unsigned long long*)&fogRef2->farColor.red = _mm_unpacklo_ps(halfVec, halfVec).m128_u64[0];
         fogRef2->farColor.blue = 0.5f;
         BSFogProperty* fogRef3 = self->fogProperty;  // src: GUESS (medium)
-        fogRef3->unk78 = _mm_unpacklo_ps(halfVec, halfVec).m128_u64[0];
-        fogRef3->unk80 = 0.5f;
+        fogRef3->waterColorR = _mm_unpacklo_ps(halfVec, halfVec).m128_u64[0];
+        fogRef3->waterColorB = 0.5f;
     }
     return tagScope.old;
 }

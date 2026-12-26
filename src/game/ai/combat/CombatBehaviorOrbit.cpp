@@ -265,8 +265,8 @@ void CombatBehaviorOrbit::Enter() {
     }
     CombatPath_Start((long long*)refSlot->path);
     float value = CombatAIFormulas_CalcOrbitTime(target);  // src: GUESS (low)
-    refSlot->startTime = AITimer_fTimer;
-    refSlot->orbitTime = value;
+    refSlot->orbitTimerStartTime = AITimer_fTimer;
+    refSlot->orbitTimerTargetTime = value;
 }
 
 // sub_1408aa760  name: CombatBehaviorOrbit::Update  // src: FO4_PDB (?Update@CombatBehaviorOrbit@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.7, gap 6.6)

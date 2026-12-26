@@ -251,7 +251,7 @@ BSPortalGraph* BSPortalGraph::Construct() {
   this->portalSharedNode = nullptr;
   new ((char*)&this->attachAlwaysRenderQueue) P2();
   new ((char*)&this->detachAlwaysRenderQueue) P3();
-  new ((char*)&this->nodes) P4();
+  new ((char*)&this->unboundNodes) P4();
   BSPortalSharedNode* sp = this->portalSharedNode;  // src: GUESS (low) (refcounted object held at +0x70)
   if (sp) {
     // clear the slot before releasing the old reference
@@ -350,7 +350,7 @@ void** BSPortalGraph::Destruct() {
         }
     }
     this->cellID = 0;
-    BSPortalGraph_ClearEntries(&this->nodes);
+    BSPortalGraph_ClearEntries(&this->unboundNodes);
     BSTSmartPointerArray_dtor_22980(&this->detachAlwaysRenderQueue);
     BSTSmartPointerArray_dtor_22980(&this->attachAlwaysRenderQueue);
     {
@@ -692,13 +692,13 @@ void BSPortalGraph::RemoveUnboundNode(NiNode* node /* src: GUESS (high) */) {
     SKD_FN(140fdacc0);
   int none = -1;  // src: GUESS (medium) (sentinel for "no match")
   int idx = none;  // src: GUESS (medium) (index of matching entry, -1 if absent)
-  unsigned n = this->nodes.size;  // src: GUESS (medium) (element count)
+  unsigned n = this->unboundNodes.size;  // src: GUESS (medium) (element count)
   unsigned i = 0;  // src: GUESS (medium) (scan cursor)
   if (n != 0) {
     do {
       if (idx != none) goto found;
       idx = i;
-      if (this->nodes.items[i] != node) idx = none;
+      if (this->unboundNodes.items[i] != node) idx = none;
       i++;
     } while (i < n);
     if (idx != none) {
@@ -708,10 +708,10 @@ void BSPortalGraph::RemoveUnboundNode(NiNode* node /* src: GUESS (high) */) {
       if (c < cnt) cnt = c;
       {
         Rel_140fdacc0 r;  // src: GUESS (medium) (scope guard releasing the removed entry)
-        r.p = ((char*)this->nodes.items[(unsigned)idx]);
+        r.p = ((char*)this->unboundNodes.items[(unsigned)idx]);
       }
-      BSTArrayBase_MoveItems(&this->nodes.size, this->nodes.data, idx, this->nodes.size - cnt, cnt, 8);
-      *(int*)&this->nodes.size += none;
+      BSTArrayBase_MoveItems(&this->unboundNodes.size, this->unboundNodes.data, idx, this->unboundNodes.size - cnt, cnt, 8);
+      *(int*)&this->unboundNodes.size += none;
     }
   }
 }
@@ -851,11 +851,11 @@ void BSPortalGraph::AddPortal(NiNode* obj /* src: GUESS (medium) */) {
     try {
         FnObj f;  // src: GUESS (low) allocator functor passed to ReserveSlot
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.self = &this->nodes;
-        unsigned idx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&this->nodes.size, &f, this->nodes.capacity, 8u);  // src: GUESS (medium) slot index returned by ReserveSlot
+        f.self = &this->unboundNodes;
+        unsigned idx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&this->unboundNodes.size, &f, this->unboundNodes.capacity, 8u);  // src: GUESS (medium) slot index returned by ReserveSlot
         if (idx != 0xFFFFFFFFu) {
             // unkA8 holds refcounted objects; store and AddRef the new one
-            void** data = (void**)this->nodes.data;
+            void** data = (void**)this->unboundNodes.data;
             data[idx] = obj;
             _InterlockedIncrement((volatile long*)&obj->_refCount);
         }

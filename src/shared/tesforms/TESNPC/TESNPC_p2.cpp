@@ -1317,7 +1317,7 @@ char TESNPC::Load_1403bc130(TESFile* mod) {
                 s.d2c = _byteswap_ulong(s.d2c);
             }
             sub_1403bb6e0((char*)&this->playerSkills, (const char*)&s);
-            this->gearedUpWeaponCount = (char)s.b30;
+            this->gearedUpWeapons = (char)s.b30;
             break;
         }
         case 0x4d414e46:  // FNAM (read and dropped)
@@ -1601,7 +1601,7 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
         TempBuf54 tmp;
         buf->LoadDataEndian(&tmp, 0x34);
         sub_1403bb6e0((char*)&this->playerSkills, (const char*)&tmp);
-        this->gearedUpWeaponCount = tmp.b30;
+        this->gearedUpWeapons = tmp.b30;
         flags = buf->changeFlags;
     }
     if ((flags >> 10) & 1) {
@@ -2444,7 +2444,7 @@ void TESNPC::SaveGame_1403c7640(BGSSaveGameBuffer* a2) {
         data.magicka = this->playerSkills.magicka;
         data.stamina = this->playerSkills.stamina;
         data.farAwayModelDistance = *reinterpret_cast<uint16_t*>((char*)((Struct_1403c7640_a1*)this)->unk1BA);
-        data.gearedUpWeapons = this->gearedUpWeaponCount;
+        data.gearedUpWeapons = this->gearedUpWeapons;
 
         for (int i = 0; i < 18; ++i) {
             data.values[i] = *reinterpret_cast<uint8_t*>((char*)&this->playerSkills + i);

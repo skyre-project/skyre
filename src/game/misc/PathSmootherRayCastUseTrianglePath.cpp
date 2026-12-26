@@ -145,7 +145,7 @@ PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath::Construc
     (*(void**)this) = vtbl_141ac3880;
     this->trianglePath = source;
     unsigned capacityNeeded = 2 * source->unk18;  // src: GUESS (medium) twice the source count
-    Struct_14120ac40_table* table = (Struct_14120ac40_table*)((char*)SCATTER_BODY(&this->triangleIndexMap));  // src: GUESS (medium) hash table member
+    Struct_14120ac40_table* table = (Struct_14120ac40_table*)((char*)SCATTER_BODY(&this->triangleToPathTriangleIndexMap));  // src: GUESS (medium) hash table member
     void* tableSlot = table;  // src: GUESS (medium) table pointer passed by address
     unsigned entryIdx = 0;  // src: GUESS (medium) loop index over source entries
     unsigned bucketCount;  // src: GUESS (medium) power-of-two bucket count
@@ -180,7 +180,7 @@ PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath::Construc
             } while (remaining);
         }
     }
-    *(unsigned long long*)&this->unk40 = *seed;
+    *(unsigned long long*)&this->paramsPreferredCostMultiplier = *seed;
     unsigned idx = 0;  // src: GUESS (medium) out-param index for the insert helper
     Struct_14120ac40_sourceObj* sourceObj = (Struct_14120ac40_sourceObj*)this->trianglePath;  // src: GUESS (medium) source array holder
     if (sourceObj->unk18) {
@@ -188,7 +188,7 @@ PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath::Construc
             Struct_14120ac40_srcEntry* srcEntry = (Struct_14120ac40_srcEntry*)(sourceObj->unk08)[entryIdx].unk00;  // src: GUESS (medium) current source element
             unsigned long long key = srcEntry->unk00->unk28 + ((unsigned long long)srcEntry->unk08 << 4);  // src: GUESS (low) hashed key
             if (key) {
-                BSTHashMap_Insert_0db80((char*)SCATTER_BODY(&this->triangleIndexMap), &key, &idx, &tableSlot);
+                BSTHashMap_Insert_0db80((char*)SCATTER_BODY(&this->triangleToPathTriangleIndexMap), &key, &idx, &tableSlot);
                 sourceObj = (Struct_14120ac40_sourceObj*)this->trianglePath;
             }
             idx = ++entryIdx;
@@ -208,7 +208,7 @@ unsigned int PathSmootherRayCastUseTrianglePath::CheckSegmentAgainstNavMesh(floa
     float queryZ = query[8];  // src: GUESS (medium) (z component, written to both frames)
     float queryX = query[6];  // src: GUESS (medium) (x component)
     float queryY = query[7];  // src: GUESS (medium) (y component)
-    f.p18[0] = &this->triangleIndexMap;
+    f.p18[0] = &this->triangleToPathTriangleIndexMap;
     f.p18[1] = this->trianglePath;
     t.v33 = this->isLarge;
     t.v34 = this->canSwim;
@@ -222,7 +222,7 @@ unsigned int PathSmootherRayCastUseTrianglePath::CheckSegmentAgainstNavMesh(floa
     f.p25[0] = &t.v33;
     f.v24 = queryZ;
     f.v28 = queryZ;
-    float pathWeight = this->unk40;  // src: GUESS (medium) (field at 0x40 is the weight used below)
+    float pathWeight = this->paramsPreferredCostMultiplier;  // src: GUESS (medium) (field at 0x40 is the weight used below)
     f.v19 = 0xFFFFFFFFu;
     f.p25[1] = f.p18;
     f.v22 = queryX;
@@ -261,7 +261,7 @@ unsigned int PathSmootherRayCastUseTrianglePath::CheckSegmentAgainstNavMesh(floa
 PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14120de10);
     *(char**)this = PathSmootherRayCastUseTrianglePath_vftable;
-    sub_14120dd20((char*)SCATTER_BODY(&this->triangleIndexMap));  // clears the array member at +0x18 (not in header yet); src: GUESS (low)
+    sub_14120dd20((char*)SCATTER_BODY(&this->triangleToPathTriangleIndexMap));  // clears the array member at +0x18 (not in header yet); src: GUESS (low)
     *(char**)this = IPathSmootherRayCast_vftable;
     if (flags & 1)
         operator_delete_sized(this, 0x48);

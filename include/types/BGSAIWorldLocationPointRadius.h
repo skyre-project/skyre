@@ -77,7 +77,7 @@ struct BGSAIWorldLocationPointRadius : public BGSTypedItem {
     float pointZ;                             // 10  // src: FO4_PDB +0x10 (old: unk10)
     uint32_t unk14;                           // 14  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     TESObjectCELL* parentCell;                // 18  (run time: TESObjectCELL)  // src: FO4_PDB +0x18 (old: unk18)
-    TESWorldSpace* worldSpace;                // 20  (run time: TESWorldSpace)  // src: GUESS (confidence: medium) +0x20 (old: unk20)
+    TESWorldSpace* worldSpace;                // 20  (run time: TESWorldSpace)  // src: FO4_PDB (confidence: high) BGSAIWorldLocationPointRadius::pWorldSpace (same run of point, cell, world space, radius and flags)
     float radius;                             // 28  // src: FO4_PDB +0x28 (old: unk28)
     uint8_t orientation[4];                   // 2C  std::uint8_t [0x4]  // src: FO4_PDB (confidence: medium) BGSAIWorldLocationPointRadius::fOrientation (old: unk2C)
     uint8_t shouldOrient[1];                  // 30  std::uint8_t [0x1]  // src: FO4_PDB +0x30 (old: unk30)

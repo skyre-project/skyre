@@ -98,7 +98,7 @@ extern "C" float sub_140864b70(CombatThreat* self /* src: GUESS (high) */, TESOb
     }
 
     float total = 0.0f;  // src: GUESS (medium) summed weight
-    if (*(uint32_t*)&self->unk0C == self->sourceFormID)
+    if (*(uint32_t*)&self->unk0C == self->threatID)
         return 0.0f;
 
     ReadLockGuard guard((unsigned*)&self->radius);
@@ -113,7 +113,7 @@ extern "C" float sub_140864b70(CombatThreat* self /* src: GUESS (high) */, TESOb
     EntryNode* cur = nullptr;  // src: GUESS (medium) table iterator
     EntryNode* end = nullptr;  // src: GUESS (medium) table end
     EntryNode* sentinel = nullptr;  // src: GUESS (medium) table sentinel
-    EntryNode* table = *(EntryNode**)&self->angleY;  // src: GUESS (medium) entry table
+    EntryNode* table = *(EntryNode**)&self->threatAngleY;  // src: GUESS (medium) entry table
     if (table) {
         end = table + *(uint32_t*)&self->unk0C;
         bool found = false;  // src: GUESS (low) skip-scan flag

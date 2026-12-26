@@ -40,7 +40,7 @@ struct QueuedNamedFile : public QueuedFile {
 
     // flat union member was: const QueuedNamedFile_vtbl* vtbl;             // classhdr: vtable access
 
-    clib::BSFixedString fileName;             // 38  BSFixedString  // src: GUESS (confidence: high) (string returned by GetDescription, with an unnamed fallback)
+    clib::BSFixedString fileName;             // 38  BSFixedString  // src: FO4_PDB (confidence: high) QueuedNamedFile::FileName (released in the destructor and returned by GetDescription)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void ** Destruct();                      // sub_140fc7f80

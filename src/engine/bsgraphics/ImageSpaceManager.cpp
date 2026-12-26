@@ -1447,11 +1447,11 @@ unsigned ImageSpaceManager::Initialize() {
             v12[1] = 2;
             v12[2] = 0x30002;
             BSTriShape* resource = BSTriShape_Create(2, v12, 4, (const NiPoint3*)v14, v13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  // src: GUESS (medium) (built resource)
-            volatile int* oldResource = (volatile int*)*(void**)&this->fullScreenShape;  // src: GUESS (medium) (previous refcounted value)
+            volatile int* oldResource = (volatile int*)*(void**)&this->screenTriShape;  // src: GUESS (medium) (previous refcounted value)
             if (oldResource != (volatile int*)resource) {
                 if (resource)
                     _InterlockedIncrement((volatile long*)&resource->_refCount);
-                this->fullScreenShape = resource;
+                this->screenTriShape = resource;
                 if (oldResource && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)oldResource)->_refCount, -1) == 1)
                     ((NiRefObject*)oldResource)->DeleteThis();
             }
@@ -1490,7 +1490,7 @@ unsigned ImageSpaceManager::Initialize() {
         }
         ((*(long long*)&this->rect)) = -1;
         (((Struct_1414ed620_self_2*)this)->unk18) = -1;
-        this->unk5C = 1;
+        this->mainTarget = 1;
         this->pingPongTarget = 2;
         *(int*)&this->debugDisplayTarget = -1;
         this->unk68 = 0;

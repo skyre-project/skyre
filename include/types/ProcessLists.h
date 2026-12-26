@@ -69,8 +69,8 @@ struct ProcessLists {
     clib::BSSpinLock magicEffectsLock;        // 120  mutable BSSpinLock
     clib::BSTArray<BSTempEffect*> interfaceEffects; // 128  BSTArray<NiPointer<BSTempEffect>>
     clib::BSSpinLock interfaceEffectsLock;    // 140  mutable BSSpinLock
-    uint64_t muzzleFlashList;                 // 148  std::uint64_t  // src: GUESS (confidence: high) (head of the list that the reference muzzle flash functions walk)
-    void* muzzleFlashListNext;                // 150  // src: GUESS (confidence: medium) (next node pointer of that list head, unlinked on removal)
+    uint64_t referenceMuzzleFlashList;        // 148  std::uint64_t  // src: FO4_PDB (confidence: high) ProcessLists::ReferenceMuzzleFlashList (list head walked by the reference muzzle flash spawn, update and remove)
+    void* referenceMuzzleFlashListNext;       // 150  // src: FO4_PDB (confidence: high) ProcessLists::ReferenceMuzzleFlashList.m_pkNext (next pointer of that list head, unlinked on removal)
     clib::BSTArray<uint32_t> tempShouldMoves; // 158  BSTArray<ObjectRefHandle>
     clib::BSSimpleList<uint32_t> aliveActorList; // 170  BSSimpleList<ActorHandle>
     clib::BSTArray<uint32_t> initPackageLocationsQueue; // 180  BSTArray<ActorHandle>
@@ -255,8 +255,8 @@ static_assert(offsetof(ProcessLists, magicEffects) == 0x108, "ProcessLists layou
 static_assert(offsetof(ProcessLists, magicEffectsLock) == 0x120, "ProcessLists layout");
 static_assert(offsetof(ProcessLists, interfaceEffects) == 0x128, "ProcessLists layout");
 static_assert(offsetof(ProcessLists, interfaceEffectsLock) == 0x140, "ProcessLists layout");
-static_assert(offsetof(ProcessLists, muzzleFlashList) == 0x148, "ProcessLists layout");
-static_assert(offsetof(ProcessLists, muzzleFlashListNext) == 0x150, "ProcessLists layout");
+static_assert(offsetof(ProcessLists, referenceMuzzleFlashList) == 0x148, "ProcessLists layout");
+static_assert(offsetof(ProcessLists, referenceMuzzleFlashListNext) == 0x150, "ProcessLists layout");
 static_assert(offsetof(ProcessLists, tempShouldMoves) == 0x158, "ProcessLists layout");
 static_assert(offsetof(ProcessLists, aliveActorList) == 0x170, "ProcessLists layout");
 static_assert(offsetof(ProcessLists, initPackageLocationsQueue) == 0x180, "ProcessLists layout");

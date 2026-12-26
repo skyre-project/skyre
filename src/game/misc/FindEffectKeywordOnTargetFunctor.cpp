@@ -18,7 +18,7 @@ __int64 FindEffectKeywordOnTargetFunctor::Visit(ActiveEffect* activeEffect /* sr
     if (matched) {
         // predicate hit: latch the current count and the effect's spell
         this->index = count;
-        this->magicItem = (int64_t)activeEffect->spell;
+        this->spell = (int64_t)activeEffect->spell;
         return 0;
     }
     this->indexCount = count + 1;

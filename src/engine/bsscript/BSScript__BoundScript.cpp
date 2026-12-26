@@ -537,7 +537,7 @@ void BSScript__BoundScript::MakeDiff(volatile long** outRef /* src: GUESS (mediu
 unsigned int BSScript__BoundScript::RemoveProperty(unsigned int index /* src: GUESS (medium) */) {
     SKD_FN(1414987c0);
     BSScript__BoundScript* self /* src: GUESS (medium) */ = this;
-    unsigned int packedCount = self->propertyCountAndFlags;  // src: GUESS (medium)
+    unsigned int packedCount = self->propertyCount;  // src: GUESS (medium)
     unsigned int slotCount = packedCount >> 3;  // src: GUESS (medium)
     unsigned int newCount = 0;  // src: GUESS (medium)
     if (index < slotCount) {
@@ -553,14 +553,14 @@ unsigned int BSScript__BoundScript::RemoveProperty(unsigned int index /* src: GU
                 ((void (*)(void*))BSScript_BoundScript_SimpleValue_DestructValue)(slotNext);
                 BSScript_BoundScript_SimpleValue_ctor(slotNext, lastNext);
             }
-            unsigned int lastIdx2 = (self->propertyCountAndFlags >> 3) - 1;  // src: GUESS (medium)
+            unsigned int lastIdx2 = (self->propertyCount >> 3) - 1;  // src: GUESS (medium)
             unsigned long long lastOffset = (unsigned long long)lastIdx2 << 5;  // src: GUESS (medium)
             ((void (*)(void*))BSScript_BoundScript_SimpleValue_DestructValue)((char*)((Struct_1414987c0_self_2*)self)->unk20 + lastOffset);
             BSFixedString_Release((char*)((Struct_1414987c0_self_2*)self)->unk18 + lastOffset);
-            packedCount = self->propertyCountAndFlags;
+            packedCount = self->propertyCount;
         }
         newCount = (packedCount & 7) | (8 * (packedCount >> 3) - 8);  // src: GUESS (medium)
-        self->propertyCountAndFlags = newCount;
+        self->propertyCount = newCount;
     }
     return newCount;  // src: GUESS (low)
 }
@@ -574,7 +574,7 @@ int BSScript__BoundScript::GetPropertyIndex(unsigned long long* key /* src: GUES
     int found = -1;  // src: GUESS (high)
     int hit;  // src: GUESS (medium)
     do {
-        if (index >= (records->propertyCountAndFlags) >> 3)
+        if (index >= (records->propertyCount) >> 3)
             break;
         hit = index;
         if (*(unsigned long long*)((char*)records + 0x20 * index + 0x18) != *key)
@@ -590,7 +590,7 @@ int BSScript__BoundScript::GetPropertyIndex(unsigned long long* key /* src: GUES
 void BSScript__BoundScript::ClearProperties(VariantBufferDescriptor* context /* src: GUESS (low) (opaque argument forwarded to each entry) */) {
     SKD_FN(1414988f0);
     BSScript__BoundScript* self /* src: GUESS (medium) (table object, count at +0x10) */ = this;
-    unsigned int count = self->propertyCountAndFlags >> 3;  // src: GUESS (medium) (count lives in the upper bits of the word at +0x10)
+    unsigned int count = self->propertyCount >> 3;  // src: GUESS (medium) (count lives in the upper bits of the word at +0x10)
     if (count) {
         char* entry = (char*)&self->properties;  // entries start at +0x18, 0x20 bytes each (src: GUESS (low))
         size_t remaining = count;  // src: GUESS (medium)
@@ -603,7 +603,7 @@ void BSScript__BoundScript::ClearProperties(VariantBufferDescriptor* context /* 
             --remaining;
         } while (remaining);
     }
-    self->propertyCountAndFlags &= 7u;  // clear count bits, keep low flags
+    self->propertyCount &= 7u;  // clear count bits, keep low flags
 }
 
 // sub_141498960  name: BSScript::BoundScript::GetProperties  // src: FO4_PDB (order: between 141497c50 and 141498f90; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 295, here 216)
@@ -638,7 +638,7 @@ char BSScript__BoundScript::GetProperties(clib::BSTScatterTable* table /* src: G
         table->free = count;
         table->good = count;
     }
-    unsigned int entryCount = entries->propertyCountAndFlags >> 3;  // src: GUESS (medium) count at entries+0x10, 8 per unit
+    unsigned int entryCount = entries->propertyCount >> 3;  // src: GUESS (medium) count at entries+0x10, 8 per unit
     char result = entryCount;  // src: GUESS (low) return value
     if (entryCount) {
         char* cursor = (char*)&entries->properties;  // src: GUESS (medium) first 0x20-byte entry
@@ -662,7 +662,7 @@ void* BSScript__BoundScript::BoundScript(void* const* initSrc /* src: GUESS (low
     container->refCount = 0;
     BSFixedString_ctor_b1040(&container->unk08, (void*)initSrc);  // src: GUESS (low)
     int packedHeader = (blockCount * 8) | (flagBits & 7);  // src: GUESS (medium) count/flag word
-    container->propertyCountAndFlags = packedHeader;
+    container->propertyCount = packedHeader;
     if (srcEntries) {
         if ((packedHeader & 0xFFFFFFF8) != 0) {
             do {
@@ -672,7 +672,7 @@ void* BSScript__BoundScript::BoundScript(void* const* initSrc /* src: GUESS (low
                 BSFixedString_ctor_b1040(dstEntry, srcEntry);
                 BSScript_BoundScript_SimpleValue_ctor(&dstEntry->unk08, (VariantBufferDescriptor*)&srcEntry->unk08);
                 ++entryIndex;
-            } while (entryIndex < ((unsigned int)container->propertyCountAndFlags >> 3));
+            } while (entryIndex < ((unsigned int)container->propertyCount >> 3));
         }
     } else {
         unsigned int defaultIndex = 0;  // src: GUESS (high) loop index for default fill
@@ -685,7 +685,7 @@ void* BSScript__BoundScript::BoundScript(void* const* initSrc /* src: GUESS (low
                 defaultEntry->unk30 = 0;
                 defaultEntry->unk28 = 0;
                 ++defaultIndex;
-            } while (defaultIndex < ((unsigned int)container->propertyCountAndFlags >> 3));
+            } while (defaultIndex < ((unsigned int)container->propertyCount >> 3));
         }
     }
     return container;  // src: GUESS (low)

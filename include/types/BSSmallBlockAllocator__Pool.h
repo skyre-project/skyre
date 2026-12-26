@@ -11,8 +11,8 @@ struct BSSmallBlockAllocator__Pool {
     SKD_METHOD void Destruct_140ceb0b0();               // sub_140ceb0b0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
-    void* unk08;                             // 08
+    void* pageList;                          // 00  // src: FO4_PDB (confidence: high) Pool::pPageList (head of the page list in AddPage; zeroed by the constructor as in FO4)
+    void* currAlloc;                         // 08  // src: FO4_PDB (confidence: medium) Pool::pCurrAlloc (second pool base field, zeroed by the constructor in the same order)
     void* unk10;                             // 10
     void* unk18;                             // 18
 };

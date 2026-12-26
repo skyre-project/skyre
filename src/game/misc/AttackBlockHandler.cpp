@@ -286,7 +286,7 @@ void AttackBlockHandler::ProcessButton(float* buttonEvent /* src: GUESS (medium)
         this->HandleDualAttackEvent((ButtonEvent*)buttonEvent);
         this->ProcessButtonEvent_1407b3c80((ButtonEvent*)buttonEvent);
         this->ProcessButtonEvent((ButtonEvent*)buttonEvent);
-        *(uint16_t*)&this->isLeftAttackHeld = 0;
+        *(uint16_t*)&this->leftAttackButtonHeld = 0;
         *(uint32_t*)&this->isLeftEngageButtonHeld = 0;
     } else {
         ButtonEventLocal tmp(buttonEvent);  // src: GUESS (low)
@@ -301,7 +301,7 @@ void AttackBlockHandler::ProcessButton(float* buttonEvent /* src: GUESS (medium)
         if (tmp.userEvent.data == ((const char*)g_pUserEvents->dualAttack.data)) {
             bool active = (tmp.value != 0.0f || tmp.heldDownSecs < 0.0f);  // src: GUESS (low)
             this->isRightAttackHeld = active;
-            this->isLeftAttackHeld = active;
+            this->leftAttackButtonHeld = active;
             this->HandleDualAttackEvent((ButtonEvent*)&tmp);
             if (tmp.value == 0.0f && tmp.heldDownSecs >= 0.0f) {
                 this->isAwaitingAttackRelease = 1;
@@ -318,7 +318,7 @@ void AttackBlockHandler::ProcessButton(float* buttonEvent /* src: GUESS (medium)
         }
         if (tmp.userEvent.data == ((const char*)g_pUserEvents->leftAttack.data)) {
             bool active = (tmp.value != 0.0f || tmp.heldDownSecs < 0.0f);  // src: GUESS (low)
-            this->isLeftAttackHeld = active;
+            this->leftAttackButtonHeld = active;
             this->ProcessButtonEvent_1407b3c80((ButtonEvent*)&tmp);
         }
         if (tmp.userEvent.data == ((const char*)g_pUserEvents->rightAttack.data)) {
@@ -711,7 +711,7 @@ void AttackBlockHandler::SetHeldStateActive(bool enable) {
     SKD_FN(1407b4e20);
     this->heldStateActive = enable;
     if (!enable) {
-        *(uint16_t*)&this->isLeftAttackHeld = 0;
+        *(uint16_t*)&this->leftAttackButtonHeld = 0;
         *(uint32_t*)&this->isLeftEngageButtonHeld = 0;
     }
 }

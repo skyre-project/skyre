@@ -59,13 +59,13 @@ void DestructibleObjectStage::Copy(void* apCopy__p) {
     if (!apCopy)
         return;
     // copy the plain header fields from src to dst
-    dst->unk01 = apCopy->unk01;
-    dst->unk04 = apCopy->unk04;
-    dst->unk00 = apCopy->unk00;
-    dst->unk02 = apCopy->unk02;
-    dst->unk08 = apCopy->unk08;
-    dst->unk10 = apCopy->unk10;
-    dst->unk18 = apCopy->unk18;
+    dst->healthPercentage = apCopy->healthPercentage;
+    dst->selfDamagePerSecond = apCopy->selfDamagePerSecond;
+    dst->modelDamageStage = apCopy->modelDamageStage;
+    dst->flags = apCopy->flags;
+    dst->explosion = apCopy->explosion;
+    dst->debris = apCopy->debris;
+    dst->debrisCount = apCopy->debrisCount;
 
     // release the destination's previously owned object before replacing it
     char* oldObj = (char*)dst->replacementModel;  // src: GUESS (medium)

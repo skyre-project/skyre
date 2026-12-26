@@ -27,7 +27,7 @@ bhkCharRigidBodyControllerCinfo* bhkCharRigidBodyControllerCinfo::Construct() {
     bool flag = true;  // passed to the base initialiser as both flags (src: GUESS (low))
     this->bhkCharacterControllerCinfo::Construct(flag, flag);  // src: GUESS (low)
     *(void**)(((char*)this) + 0x00) = bhkCharRigidBodyControllerCinfo_vftable;
-    this->characterRigidBodyCinfo = hkpCharacterRigidBodyCinfo_vftable;
+    this->rbInfo = hkpCharacterRigidBodyCinfo_vftable;
     this->unkC0 = 0;
     _mm_storeu_ps((float*)&this->unk100[0], _mm_load_ps((float*)kVec4_0_1_0_0));
     this->unkB8 = 0x1FFFF;
@@ -40,7 +40,7 @@ bhkCharRigidBodyControllerCinfo* bhkCharRigidBodyControllerCinfo::Construct() {
     this->unk11C = 0x41200000u;
     _mm_storeu_ps((float*)&this->unkD0[0], _mm_setzero_ps());
     this->unkC8 = 0;
-    this->characterRigidBodyCinfo = bhkCharacterRigidBodyCinfo_vftable;
+    this->rbInfo = bhkCharacterRigidBodyCinfo_vftable;
     _mm_storeu_ps((float*)&this->unkE0[0], _mm_load_ps((float*)kVec4_0_0_0_1_copy2));
     this->unk120 = 0x3DCCCCCDLL;
     this->unk128 = 0xA0FF0000u;
@@ -54,7 +54,7 @@ bhkCharRigidBodyControllerCinfo* bhkCharRigidBodyControllerCinfo::DeletingDtor(c
     try {
         // primary vtable pointer at offset 0
         (*(void**)(this)) = bhkCharRigidBodyControllerCinfo_vftable;
-        this->characterRigidBodyCinfo = hkBaseObject_vftable;
+        this->rbInfo = hkBaseObject_vftable;
         // base class destructor (~bhkCharacterControllerCinfo)
         this->Destruct();  // src: GUESS (low)
         if ((flags & 1) == 0)

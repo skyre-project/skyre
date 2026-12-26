@@ -25,7 +25,7 @@ struct BSScript__Stack {
     void* policy;                             // 08  IMemoryPagePolicy*
     void* profilePolicy;                      // 10  IProfilePolicy*
     unsigned char pages[0x38];                         // 18  BSTSmallArray<MemoryPageData, 3>
-    uint32_t unk50;                           // 50  std::uint32_t
+    uint32_t pagesSize;                       // 50  std::uint32_t  // src: FO4_PDB (confidence: high) Stack::kPages.iSize (page count read through the frame's parent stack in SaveFrame)
     unsigned char _pad_54[0x4];
     uint32_t frames;                          // 58  std::uint32_t
     uint32_t pad5C;                           // 5C  std::uint32_t
@@ -61,7 +61,7 @@ static_assert(offsetof(BSScript__Stack, pad04) == 0x04, "BSScript__Stack layout"
 static_assert(offsetof(BSScript__Stack, policy) == 0x08, "BSScript__Stack layout");
 static_assert(offsetof(BSScript__Stack, profilePolicy) == 0x10, "BSScript__Stack layout");
 static_assert(offsetof(BSScript__Stack, pages) == 0x18, "BSScript__Stack layout");
-static_assert(offsetof(BSScript__Stack, unk50) == 0x50, "BSScript__Stack layout");
+static_assert(offsetof(BSScript__Stack, pagesSize) == 0x50, "BSScript__Stack layout");
 static_assert(offsetof(BSScript__Stack, frames) == 0x58, "BSScript__Stack layout");
 static_assert(offsetof(BSScript__Stack, pad5C) == 0x5C, "BSScript__Stack layout");
 static_assert(offsetof(BSScript__Stack, top) == 0x60, "BSScript__Stack layout");

@@ -32,8 +32,8 @@ struct bhkCharacterPointCollector : public hkpAllCdPointCollector {
 
     // flat union member was: const bhkCharacterPointCollector_vtbl* vtbl;  // classhdr: vtable access
 
-    bhkCharacterPointCollector* unk220;       // 220  (run time: bhkCharacterPointCollector)
-    clib::BSTArray<void> trackedContacts;     // 228  BSTArray<void>  // src: GUESS (confidence: medium) (addCdPoint adds or refreshes entries; added and removed callbacks are sent from them)
+    bhkCharacterPointCollector* startCollector; // 220  (run time: bhkCharacterPointCollector)  // src: FO4_PDB (confidence: high) bhkCharacterPointCollector::pStartCollector (second collector given to the constructor and read when filtering edge hits)
+    clib::BSTArray<void> collisions;          // 228  BSTArray<void>  // src: FO4_PDB (confidence: high) bhkCharacterPointCollector::CollisionA (aligned array constructed at the same point of the constructor)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkCharacterPointCollector* Construct(bhkCharacterPointCollector* target /* src: GUESS (low) */);           // sub_1410dd3d0
@@ -46,5 +46,5 @@ struct bhkCharacterPointCollector : public hkpAllCdPointCollector {
 static_assert(sizeof(bhkCharacterPointCollector) == 0x240, "bhkCharacterPointCollector layout");
 static_assert(offsetof(bhkCharacterPointCollector, earlyOutDistance) == 0x08, "bhkCharacterPointCollector layout");
 static_assert(offsetof(bhkCharacterPointCollector, hits) == 0x10, "bhkCharacterPointCollector layout");
-static_assert(offsetof(bhkCharacterPointCollector, unk220) == 0x220, "bhkCharacterPointCollector layout");
-static_assert(offsetof(bhkCharacterPointCollector, trackedContacts) == 0x228, "bhkCharacterPointCollector layout");
+static_assert(offsetof(bhkCharacterPointCollector, startCollector) == 0x220, "bhkCharacterPointCollector layout");
+static_assert(offsetof(bhkCharacterPointCollector, collisions) == 0x228, "bhkCharacterPointCollector layout");

@@ -100,7 +100,7 @@ BSLimbIKModifierUtilityCastInfo* BSLimbIKModifierUtilityCastInfo::Construct() {
     BSLimbIKModifierCastInfo_ctor(this);  // src: GUESS (low)  // base-class init runs first
     *(void**)this = BSLimbIKModifierUtilityCastInfo_vftable;  // install this class's vtable
     this->group = 0;  // zero the padding/unnamed fields after the base
-    this->physicsWorld = 0;
+    this->world = 0;
     this->aabbCache = 0;
     this->aabbCacheSize = 0;
     return this;  // src: GUESS (low)

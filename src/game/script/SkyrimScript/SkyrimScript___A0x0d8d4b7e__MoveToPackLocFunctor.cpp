@@ -94,7 +94,7 @@ unsigned long long* SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor::GetReferen
     SKD_FN(140a01410);
     char* refPtr = 0;  // src: GUESS (medium)
     // Resolve the handle at +0x10 to a smart pointer; released by guard on exit.
-    sub_14018ff80(&this->refHandle, &refPtr);
+    sub_14018ff80(&this->actorToMoveHandle, &refPtr);
     RefRelease guard = {refPtr};  // src: GUESS (medium)
     if (refPtr || !*(unsigned long long*)0xF8) {
         Actor_InitPackageLocations_867d0(refPtr, 0);
@@ -118,7 +118,7 @@ char SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor::MatchEventForHandle(SaveS
     if (found) {
         unsigned key = 0;  // src: GUESS (medium) value read from record +0x14
         Struct_140a014e0_record* record = 0;  // src: GUESS (high) out-param of BSPointerHandle::get
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->refHandle, (char**)&record);
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->actorToMoveHandle, (char**)&record);
         RecRef recGuard(((char*)record));  // src: GUESS (high) RAII refcount release
         if (record)
             key = record->unk14;

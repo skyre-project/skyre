@@ -367,8 +367,8 @@ void BGSProcedureTravelExecState::RecycleChildren() {
 void BGSProcedureTravelExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */, CustomActorPackageData* other /* src: GUESS (medium) */) {
     SKD_FN(1404885d0);
     ((Fw5)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->newPackage, 1, 1, 0);
-    ((Fw5)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->weaponsUnequipped, 1, 1, 0);
-    ((Fw5)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->isAtDestination, 1, 1, 0);
+    ((Fw5)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->doneClothesChange, 1, 1, 0);
+    ((Fw5)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->atDestination, 1, 1, 0);
     bool hasUnk08 = this->destination != 0;  // src: GUESS (medium)
     ((Fw5)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &hasUnk08, 1, 1, 0);
     if (hasUnk08) {
@@ -487,7 +487,7 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
     uint32_t actorFlags = actor->actorState1.lifeState;  // src: GUESS (low)
     bool pathValid = false;  // src: GUESS (low)
 
-    if (this->isAtDestination &&
+    if (this->atDestination &&
         ctx->IsRefAt(actor)) {
         RefObj* cur = (RefObj*)this->request;
         if (cur) {
@@ -498,7 +498,7 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
         goto LABEL_20;
     }
 
-    this->isAtDestination = 0;
+    this->atDestination = 0;
     {
         SmartPtr v87;
         Actor_GetCurrentPathingRequest(actor, &v87.p);
@@ -508,7 +508,7 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
             flagB = Actor_DidPathingFail(actor);  // src: GUESS (low)
             flagC = Actor_IsPathValid(actor);  // src: GUESS (low)
             pathValid = isPathing && !flagB;
-            this->isAtDestination = pathValid;
+            this->atDestination = pathValid;
         }
     }
 
@@ -532,8 +532,8 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
             AIProcess_SetHigh_EvaluatePackageTimer((char*)aiProcess, 0.0f);
 
         Struct_140488980_pkgRef* pkgRef = (Struct_140488980_pkgRef*)(aiProcess->currentPackage.package ? ((char*)&aiProcess->currentPackage) : nullptr);  // src: GUESS (medium)
-        if (!this->weaponsUnequipped && pkgRef && (pkgRef->unk24 & 0x200000) != 0) {
-            this->weaponsUnequipped = 1;
+        if (!this->doneClothesChange && pkgRef && (pkgRef->unk24 & 0x200000) != 0) {
+            this->doneClothesChange = 1;
             InventoryEntryData* v20 = aiProcess->GetCurrentWeapon(false);
             if (v20) {
                 Struct_1406de5c0* g = (Struct_1406de5c0*)ActorEquipManager_pInstance;
@@ -554,7 +554,7 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
         return;
     }
 
-    if ((isPathing || flagB) && !this->isAtDestination) {
+    if ((isPathing || flagB) && !this->atDestination) {
         if (flagB) {
             Actor_InitiateMovementBlockedPackage((void**)actor);
             return;
@@ -641,7 +641,7 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
 
                 Actor_DidPathingFail(actor);
                 isPathing = Actor_IsPathingComplete(actor);
-                pathValid = (isPathing || ((char*)actor) == TESObjectREFR_pPlayerRefr) && this->isAtDestination;
+                pathValid = (isPathing || ((char*)actor) == TESObjectREFR_pPlayerRefr) && this->atDestination;
             }
         }
     }
@@ -679,7 +679,7 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
                     dz -= v57->z;
                     float thresh = v53 ? fAIMoveDistanceToRecalcTravelToActor : fAIMoveDistanceToRecalcTravelPath;
                     if (((dy * dy + dx * dx) + dz * dz) > (thresh * thresh) ||
-                        (!this->isAtDestination && isPathing)) {
+                        (!this->atDestination && isPathing)) {
                         if (!BGSProcedureBase_MountOrDismountHorse((char**)actorCtx, allowRepath)) {
                             TagScope tag(0x4E);
                             BGSAIOperationsMeter_LogPathing((char*)BGSAIOperationsMeter_pInstance);
@@ -702,7 +702,7 @@ void BGSProcedureTravelExecState::ProcessHigh(long long** actorCtx /* src: GUESS
                             v71->goal.location.clientData = (v71->goal.location.clientData & 0xFC) | ((b68 == 0) + 1);
 
                             PathingRequest* v72 = this->request;
-                            if (this->unk22)
+                            if (this->preferPreferredPath)
                                 v72->searchParameters.flags |= 8u;
                             else
                                 v72->searchParameters.flags &= ~8u;
@@ -760,7 +760,7 @@ void BGSProcedureTravelExecState::ProcessLow(char*** ctxRef /* src: GUESS (mediu
 
     IAIWorldLocation* obj = this->destination;
     char handled = obj->IsRefAt(actor);  // src: GUESS (low)
-    this->isAtDestination = handled;
+    this->atDestination = handled;
     if (handled) {
         BGSProcessContext_SetNodeSucceeded(ctxRef);
         return;
@@ -770,7 +770,7 @@ void BGSProcedureTravelExecState::ProcessLow(char*** ctxRef /* src: GUESS (mediu
     float threshold = ((float (*)(void*))(*(IAIWorldLocation_vtbl**)obj)->GetRadius)(obj);  // src: GUESS (low)
     bool isZero = (actor->IsPathing() == 0);
 
-    if (this->isAtDestination) {
+    if (this->atDestination) {
         obj = this->destination;
         if (((bool (*)(void*))(*(IAIWorldLocation_vtbl**)obj)->GetPathingShouldOrientAtEnd)(obj)) {
             obj = this->destination;

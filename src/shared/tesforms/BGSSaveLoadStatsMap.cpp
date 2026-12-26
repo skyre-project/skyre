@@ -150,8 +150,8 @@ BGSSaveLoadStatsMap* BGSSaveLoadStatsMap::Construct(int statsFlags /* src: GUESS
     this->buckets = bucketTable;
     crt_memset(bucketTable, 0, tableSize);  // zero the bucket table
     (*(void**)this) = BGSSaveLoadStatsMap_vftable;
-    this->miscStats = 0;
-    this->unk28 = 0;
+    this->miscSaveStats = 0;
+    this->miscSaveStatsNext = 0;
     this->file = 0;
     this->outputStats = statsFlags;
     return this;
@@ -205,7 +205,7 @@ void BGSSaveLoadStatsMap::Destruct() {
         } while (node);
     }
 L16: {
-    Struct_1406332f0_entryList* sentinel = (Struct_1406332f0_entryList*)&this->miscStats;  // src: GUESS (medium)
+    Struct_1406332f0_entryList* sentinel = (Struct_1406332f0_entryList*)&this->miscSaveStats;  // src: GUESS (medium)
     if (sentinel) {
         do {
             ((void (*)(void*, unsigned))operator_delete_sized)(sentinel->unk00, 0x10cu);
@@ -213,7 +213,7 @@ L16: {
         } while (sentinel);
     }
 }
-    BSSimpleList_MiscSaveStat_ptr64_dtor((char*)&this->miscStats);
+    BSSimpleList_MiscSaveStat_ptr64_dtor((char*)&this->miscSaveStats);
     *(char**)this = NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_Ptr_Ptr_vftable;
     NiTMapBase_RemoveAll_372b0(this);
     *(char**)this = NiTMapBase_SavedFormData_Ptr_vftable;

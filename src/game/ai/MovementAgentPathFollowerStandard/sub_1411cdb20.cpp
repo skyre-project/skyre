@@ -216,7 +216,7 @@ extern "C" void sub_1411cdb20(char* self /* at the third base class of the agent
         return;
     }
     agent->state = kBeginning;
-    agent->pathFollowerState = nullptr;
+    agent->currentState = nullptr;
     agent->pointOnRadiusParameter = ParameterAtGoalRadius(agent);
     agent->nextNodeWithAction = (int)(long long)agent->lastParameter;  // the next node with something to do
     MovementAgentPathFollowerStandard_SetNextActionParameter((char*)agent);

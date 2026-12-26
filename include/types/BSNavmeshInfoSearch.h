@@ -40,15 +40,15 @@ struct BSNavmeshInfoSearch : public AStarSearch {
     uint32_t unk1FC;                          // 1FC  std::uint32_t
     uint32_t unk200;                          // 200  std::uint32_t
     unsigned char _pad_204[0x4];
-    void* unk208;                             // 208
+    void* startMesh;                          // 208  // src: FO4_PDB (confidence: high) BSNavmeshInfoSearch::pStartMesh (cleared between the start point and the goal point, as in the Fallout 4 constructor)
     float unk210;                             // 210
     float unk214;                             // 214
     float unk218;                             // 218
     unsigned char _pad_21C[0x4];
     void* goalMesh;                           // 220  // src: FO4_PDB +0x220 (old: unk220)
-    PathingLockData* pathingLockData;         // 228  (retail code: PathingLockData)  // src: GUESS (confidence: medium) +0x228 (old: unk228)
+    PathingLockData* actorLockData;           // 228  (retail code: PathingLockData)  // src: FO4_PDB (confidence: high) BSNavmeshInfoSearch::pActorLockData (lock data pointer cleared after the goal mesh, before the door lock disposition)
     int32_t doorLockDisposition;              // 230  std::int32_t  // src: FO4_PDB +0x230 (old: unk230)
-    int8_t unk234;                            // 234  std::int8_t
+    int8_t sameSpace;                         // 234  std::int8_t  // src: FO4_PDB (confidence: high) BSNavmeshInfoSearch::bSameSpace (cleared as a word after the lock data in both constructors)
     int8_t unk235;                            // 235  std::int8_t
     unsigned char _pad_236[0x2];
 
@@ -90,12 +90,12 @@ static_assert(offsetof(BSNavmeshInfoSearch, isOnTaskletThread) == 0x1F0, "BSNavm
 static_assert(offsetof(BSNavmeshInfoSearch, unk1F8) == 0x1F8, "BSNavmeshInfoSearch layout");
 static_assert(offsetof(BSNavmeshInfoSearch, unk1FC) == 0x1FC, "BSNavmeshInfoSearch layout");
 static_assert(offsetof(BSNavmeshInfoSearch, unk200) == 0x200, "BSNavmeshInfoSearch layout");
-static_assert(offsetof(BSNavmeshInfoSearch, unk208) == 0x208, "BSNavmeshInfoSearch layout");
+static_assert(offsetof(BSNavmeshInfoSearch, startMesh) == 0x208, "BSNavmeshInfoSearch layout");
 static_assert(offsetof(BSNavmeshInfoSearch, unk210) == 0x210, "BSNavmeshInfoSearch layout");
 static_assert(offsetof(BSNavmeshInfoSearch, unk214) == 0x214, "BSNavmeshInfoSearch layout");
 static_assert(offsetof(BSNavmeshInfoSearch, unk218) == 0x218, "BSNavmeshInfoSearch layout");
 static_assert(offsetof(BSNavmeshInfoSearch, goalMesh) == 0x220, "BSNavmeshInfoSearch layout");
-static_assert(offsetof(BSNavmeshInfoSearch, pathingLockData) == 0x228, "BSNavmeshInfoSearch layout");
+static_assert(offsetof(BSNavmeshInfoSearch, actorLockData) == 0x228, "BSNavmeshInfoSearch layout");
 static_assert(offsetof(BSNavmeshInfoSearch, doorLockDisposition) == 0x230, "BSNavmeshInfoSearch layout");
-static_assert(offsetof(BSNavmeshInfoSearch, unk234) == 0x234, "BSNavmeshInfoSearch layout");
+static_assert(offsetof(BSNavmeshInfoSearch, sameSpace) == 0x234, "BSNavmeshInfoSearch layout");
 static_assert(offsetof(BSNavmeshInfoSearch, unk235) == 0x235, "BSNavmeshInfoSearch layout");

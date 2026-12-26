@@ -68,14 +68,14 @@ struct bhkMemorySystem {
 
     uint8_t threadMemorySource[216];          // 08  std::uint8_t [0xD8]  // src: FO4_PDB (confidence: high) bhkMemorySystem::ThreadMemorySource (old: unk08)
     uint8_t solverAllocator[8];               // E0  std::uint8_t [0x8]  // src: FO4_PDB (confidence: high) bhkMemorySystem::SolverAllocator (old: unkE0)
-    uint32_t baseAddress;                     // E8  std::uint32_t  // src: GUESS (confidence: high) +0xE8 (old: unkE8)
+    uint32_t solverAllocatorBufferStart;      // E8  std::uint32_t  // src: FO4_PDB (confidence: high) bhkMemorySystem::SolverAllocator.m_bufferStart (compared with the end and released in mainQuit)
     unsigned char _pad_EC[0x4];
-    uint32_t unkF0;                           // F0  std::uint32_t
+    uint32_t solverAllocatorBufferEnd;        // F0  std::uint32_t  // src: FO4_PDB (confidence: high) bhkMemorySystem::SolverAllocator.m_bufferEnd (compared with the start to test for a buffer in mainInit and mainQuit)
     unsigned char _pad_F4[0x454];
-    uint64_t threadMemory;                    // 548  std::uint64_t  // src: GUESS (confidence: high) +0x548 (old: unk548)
+    uint64_t mainThreadMemory;                // 548  std::uint64_t  // src: FO4_PDB (confidence: high) bhkMemorySystem::MainThreadMemory (its address is stored as the main router user data in mainInit)
     unsigned char _pad_550[0x1B0];
-    uint8_t mainRouter[112];                  // 700  std::uint8_t [0x70]  // src: GUESS (confidence: high) (memory router given to threadInit for the main thread and returned by mainInit)
-    void* unk770;                             // 770
+    uint8_t mainRouter[112];                  // 700  std::uint8_t [0x70]  // src: FO4_PDB (confidence: high) bhkMemorySystem::MainRouter (passed to threadInit and threadQuit and returned by mainInit)
+    void* mainRouterUserData;                 // 770  // src: FO4_PDB (confidence: high) bhkMemorySystem::MainRouter.m_userData (set to the main thread memory just before threadInit)
     int32_t frameInfoData;                    // 778  std::int32_t  // src: FO4_PDB (confidence: medium) bhkMemorySystem::FrameInfoData (old: unk778)
     unsigned char _pad_77C[0x4];
 
@@ -92,9 +92,9 @@ struct bhkMemorySystem {
 static_assert(sizeof(bhkMemorySystem) == 0x780, "bhkMemorySystem layout");
 static_assert(offsetof(bhkMemorySystem, threadMemorySource) == 0x08, "bhkMemorySystem layout");
 static_assert(offsetof(bhkMemorySystem, solverAllocator) == 0xE0, "bhkMemorySystem layout");
-static_assert(offsetof(bhkMemorySystem, baseAddress) == 0xE8, "bhkMemorySystem layout");
-static_assert(offsetof(bhkMemorySystem, unkF0) == 0xF0, "bhkMemorySystem layout");
-static_assert(offsetof(bhkMemorySystem, threadMemory) == 0x548, "bhkMemorySystem layout");
+static_assert(offsetof(bhkMemorySystem, solverAllocatorBufferStart) == 0xE8, "bhkMemorySystem layout");
+static_assert(offsetof(bhkMemorySystem, solverAllocatorBufferEnd) == 0xF0, "bhkMemorySystem layout");
+static_assert(offsetof(bhkMemorySystem, mainThreadMemory) == 0x548, "bhkMemorySystem layout");
 static_assert(offsetof(bhkMemorySystem, mainRouter) == 0x700, "bhkMemorySystem layout");
-static_assert(offsetof(bhkMemorySystem, unk770) == 0x770, "bhkMemorySystem layout");
+static_assert(offsetof(bhkMemorySystem, mainRouterUserData) == 0x770, "bhkMemorySystem layout");
 static_assert(offsetof(bhkMemorySystem, frameInfoData) == 0x778, "bhkMemorySystem layout");

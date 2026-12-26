@@ -96,7 +96,7 @@ __forceinline bool IsInterior(const TESObjectCELL* cell) {
 
 // Two arrays of handles in LOADED_CELL_DATA.
 __forceinline void* PathReferences(TESObjectCELL* cell) { return (char*)&cell->loadedData->movingRefs; }
-__forceinline void* LoadedActors(TESObjectCELL* cell) { return (char*)&cell->loadedData->skyCellActorRefs; }
+__forceinline void* LoadedActors(TESObjectCELL* cell) { return (char*)&cell->loadedData->skyActors; }
 
 __forceinline void AddToTable(TESObjectCELL* cell, TESObjectREFR* reference) {
     {

@@ -901,7 +901,7 @@ void BSGraphics__Renderer::ResizeWindow(unsigned int index /* src: GUESS (medium
 int BSGraphics__Renderer::SetWindowActiveState(char active /* src: GUESS (high) */) {
     SKD_FN(141008be0);
     BSGraphics__Renderer* self = this;
-    if (self->wantsFullScreen) {
+    if (self->appFullScreen) {
         void* stateObj = self->swapChain;  // src: GUESS (low)
         if (stateObj) {
             if (active) {
@@ -1860,7 +1860,7 @@ void BSGraphics__Renderer::CopyTexturesOffline(void* dstObj__p, unsigned int src
     (*dstViewSlot)->vtbl->GetResource(*dstViewSlot, &dstRes.p);
 
     TexHelper dstHelper;
-    DirectX_CaptureTexture(owner->device, owner->deviceContext, dstRes.p, &dstHelper);
+    DirectX_CaptureTexture(owner->device, owner->context, dstRes.p, &dstHelper);
     Opaque_14100f980_dstCtx* dstCtx = (Opaque_14100f980_dstCtx*)DirectX_ScratchImage_GetImage(&dstHelper, 0, 0, 0);  // src: GUESS (medium)
 
     if (srcCount) {
@@ -1875,7 +1875,7 @@ void BSGraphics__Renderer::CopyTexturesOffline(void* dstObj__p, unsigned int src
             srcView->vtbl->GetResource(srcView, &srcRes.p);
 
             TexHelper srcHelper;
-            DirectX_CaptureTexture(owner->device, owner->deviceContext, srcRes.p, &srcHelper);
+            DirectX_CaptureTexture(owner->device, owner->context, srcRes.p, &srcHelper);
             Opaque_14100f980_srcCtx* srcCtx = (Opaque_14100f980_srcCtx*)DirectX_ScratchImage_GetImage(&srcHelper, 0, 0, 0);  // src: GUESS (medium)
 
             ComObject* srcView2 = *(ComObject**)(*srcViews + 0x10);  // src: GUESS (medium)

@@ -39,9 +39,9 @@ struct BGSQueuedTerrainDowngrade : public BGSQueuedTerrainUpdate {
 
     // flat union member was: const BGSQueuedTerrainDowngrade_vtbl* vtbl;   // classhdr: vtable access
 
-    Struct_14051abc0* terrainNode;            // 08  (retail code: Struct_14051abc0)  // src: GUESS (confidence: medium) +0x8 (old: unk08)
-    int32_t unk10;                            // 10  std::int32_t
-    uint8_t isCancelled;                      // 14  std::uint8_t  // src: GUESS (confidence: medium) (cleared at creation, set at the end of Cancel)
+    Struct_14051abc0* node;                   // 08  (retail code: Struct_14051abc0)  // src: FO4_PDB (confidence: high) BGSQueuedTerrainDowngrade::pNode (node stored by the constructor and updated in Perform)
+    int32_t contentType;                      // 10  std::int32_t  // src: FO4_PDB (confidence: high) BGSQueuedTerrainDowngrade::eContentType (set to the content kind for land in the constructor)
+    uint8_t cancelled;                        // 14  std::uint8_t  // src: FO4_PDB (confidence: high) BGSQueuedTerrainDowngrade::bCancelled (cleared in the constructor and set by Cancel)
     unsigned char _pad_15[0x3];
     QueuedTerrainDowngradeLink* newChunk;     // 18  (retail code: QueuedTerrainDowngradeLink)  // src: FO4_PDB +0x18 (old: unk18)
 
@@ -54,7 +54,7 @@ struct BGSQueuedTerrainDowngrade : public BGSQueuedTerrainUpdate {
 };
 
 static_assert(sizeof(BGSQueuedTerrainDowngrade) == 0x20, "BGSQueuedTerrainDowngrade layout");
-static_assert(offsetof(BGSQueuedTerrainDowngrade, terrainNode) == 0x08, "BGSQueuedTerrainDowngrade layout");
-static_assert(offsetof(BGSQueuedTerrainDowngrade, unk10) == 0x10, "BGSQueuedTerrainDowngrade layout");
-static_assert(offsetof(BGSQueuedTerrainDowngrade, isCancelled) == 0x14, "BGSQueuedTerrainDowngrade layout");
+static_assert(offsetof(BGSQueuedTerrainDowngrade, node) == 0x08, "BGSQueuedTerrainDowngrade layout");
+static_assert(offsetof(BGSQueuedTerrainDowngrade, contentType) == 0x10, "BGSQueuedTerrainDowngrade layout");
+static_assert(offsetof(BGSQueuedTerrainDowngrade, cancelled) == 0x14, "BGSQueuedTerrainDowngrade layout");
 static_assert(offsetof(BGSQueuedTerrainDowngrade, newChunk) == 0x18, "BGSQueuedTerrainDowngrade layout");

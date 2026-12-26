@@ -150,7 +150,7 @@ long long FurnitureCameraState::Begin_1408f6630() {
     SKD_FN(1408f6630);
     Struct_1408f6630_cached* cached = 0;  // src: GUESS (medium) out-param of sub_1408fb240 (ref-counted object)
     if (((FnFB)PlayerCamera_GetCameraTarget)((char*)this->camera, (char**)&cached) && (cached->unkC8 & 0x3c000) == 0) {
-        this->actorHeading = ((Actor*)cached)->GetHeading(0);
+        this->origSittingHeading = ((Actor*)cached)->GetHeading(0);
     }
     Struct_1408f6630_cameraObj* cameraObj = (Struct_1408f6630_cameraObj*)this->camera;  // src: GUESS (medium) camera pointer from this+0x10
     this->prevAllowAutoVanity = cameraObj->unk160;
@@ -230,19 +230,19 @@ long long FurnitureCameraState::End_1408f6810() {
 // sub_1408f6890: conditionally fetches a ref-counted object via sub_1408fb240, calls its vfunc +0x520, then calls sub_140ef9110 and releases the ref.
 void FurnitureCameraState::GetRotation(void* a_rotation /* src: GUESS (high) */) {
     SKD_FN(1408f6890);
-    if (!this->isWorkbench) {
-        NiQuaternion_FromEulerAnglesXYZ((float*)a_rotation, this->cameraPitch, 0.0f,
-                                        this->cameraYaw + this->actorHeading);
+    if (!this->useCurrentHeading) {
+        NiQuaternion_FromEulerAnglesXYZ((float*)a_rotation, this->pitch, 0.0f,
+                                        this->yaw + this->origSittingHeading);
         return;
     }
     Hold holdRef;  // src: GUESS (medium)
     if (((unsigned char (*)(char*, char**))PlayerCamera_GetCameraTarget)((char*)this->camera, &holdRef.p)) {
         float camAngle = ((Actor*)holdRef.p)->GetHeading(0u);  // src: GUESS (low)
-        float zAngle = camAngle + this->cameraYaw;  // src: GUESS (low)
-        NiQuaternion_FromEulerAnglesXYZ((float*)a_rotation, this->cameraPitch, 0.0f, zAngle);
+        float zAngle = camAngle + this->yaw;  // src: GUESS (low)
+        NiQuaternion_FromEulerAnglesXYZ((float*)a_rotation, this->pitch, 0.0f, zAngle);
     } else {
-        float zAngle = 0.0f + this->cameraYaw;  // src: GUESS (low)
-        NiQuaternion_FromEulerAnglesXYZ((float*)a_rotation, this->cameraPitch, 0.0f, zAngle);
+        float zAngle = 0.0f + this->yaw;  // src: GUESS (low)
+        NiQuaternion_FromEulerAnglesXYZ((float*)a_rotation, this->pitch, 0.0f, zAngle);
     }
 }
 
@@ -283,16 +283,16 @@ void FurnitureCameraState::GetTranslation_1408f6a70(float* out /* src: GUESS (me
         __m128 sc = sincosf_a8050(ang);  // src: GUESS (low) (sin/cos pair)
         float s = _mm_cvtss_f32(sc);  // src: GUESS (low) (sin of heading)
         float c = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));  // src: GUESS (low) (cos of heading)
-        float up = this->translationOffset.z;  // src: GUESS (low) (vertical offset)
-        float dy = c * this->translationOffset.y - s * this->translationOffset.x;  // src: GUESS (low) (rotated offset y)
-        float dx = c * this->translationOffset.x + s * this->translationOffset.y;  // src: GUESS (low) (rotated offset x)
+        float up = this->focusTranslateX.z;  // src: GUESS (low) (vertical offset)
+        float dy = c * this->focusTranslateX.y - s * this->focusTranslateX.x;  // src: GUESS (low) (rotated offset y)
+        float dx = c * this->focusTranslateX.x + s * this->focusTranslateX.y;  // src: GUESS (low) (rotated offset x)
         float x = dx + out[0];  // src: GUESS (low) (target x)
         out[0] = x;
         float y = dy + out[1];  // src: GUESS (low) (target y)
         out[1] = y;
         float z = up + out[2];  // src: GUESS (low) (target z)
         out[2] = z;
-        float k = -this->cameraZoom;  // src: GUESS (low) (distance back along forward)
+        float k = -this->zoom;  // src: GUESS (low) (distance back along forward)
         out[0] = k * m[1] + x;
         out[1] = y + k * m[4];
         out[2] = z + k * m[7];
@@ -310,23 +310,23 @@ void FurnitureCameraState::GetTranslation_1408f6a70(float* out /* src: GUESS (me
 void FurnitureCameraState::SetFurniture(const TESFurniture* a2) {
     SKD_FN(1408f69b0);
     if (a2 && (const char)a2->workBenchData.benchType) {
-        this->cameraZoom = fWorkbenchCameraZoom_Camera;
-        this->cameraPitch = fWorkbenchCameraPitch_Camera;
-        this->cameraYaw = fWorkbenchCameraYaw_Camera;
+        this->zoom = fWorkbenchCameraZoom_Camera;
+        this->pitch = fWorkbenchCameraPitch_Camera;
+        this->yaw = fWorkbenchCameraYaw_Camera;
         float x = fWorkbenchCameraTranslateX_Camera;
         float y = fWorkbenchCameraTranslateY_Camera;
         float z = fWorkbenchCameraTranslateZ_Camera;
-        this->translationOffset.x = x;
-        this->translationOffset.y = y;
-        this->translationOffset.z = z;
-        this->isWorkbench = true;
+        this->focusTranslateX.x = x;
+        this->focusTranslateX.y = y;
+        this->focusTranslateX.z = z;
+        this->useCurrentHeading = true;
     } else {
-        this->cameraZoom = fFurnitureCameraZoom_Camera;
-        this->cameraPitch = fFurnitureCameraAngle_Camera;
-        this->cameraYaw = 0.0f;
-        this->translationOffset.x = NiPoint3_ZERO;
-        this->translationOffset.y = g_HighProcessData_ctor_float;
-        this->translationOffset.z = g_HighProcessData_ctor_float_2;
-        this->isWorkbench = false;
+        this->zoom = fFurnitureCameraZoom_Camera;
+        this->pitch = fFurnitureCameraAngle_Camera;
+        this->yaw = 0.0f;
+        this->focusTranslateX.x = NiPoint3_ZERO;
+        this->focusTranslateX.y = g_HighProcessData_ctor_float;
+        this->focusTranslateX.z = g_HighProcessData_ctor_float_2;
+        this->useCurrentHeading = false;
     }
 }

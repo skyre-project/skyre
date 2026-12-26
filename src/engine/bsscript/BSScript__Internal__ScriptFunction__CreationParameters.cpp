@@ -47,9 +47,9 @@ void BSScript__Internal__ScriptFunction__CreationParameters::Destruct_1414dc6f0(
     BSScript__Internal__ScriptFunction__CreationParameters* base /* src: GUESS (medium) byte view of self for fixed-offset member access */ = this;
     try {
         // release the ScrapArray at +0x60 only when the pointer at +0x68 is set
-        if (base->unk68) {
+        if (base->lineNumbersBuffer) {
             BSScrapArrayAllocator_Deallocate(((Struct_1414dc6f0_base_3*)base)->unk60);
-            base->unk78 = 0;
+            base->lineNumbersSize = 0;
         }
         BSFixedString_Release(((Struct_1414dc6f0_base_3*)base)->unk58);
         BSScript_ByteCode_PackedInstructionStream_dtor((BSScriptBytecodeCursor*)((Struct_1414dc6f0_base_3*)base)->unk48);

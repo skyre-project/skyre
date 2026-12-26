@@ -246,24 +246,24 @@ extern "C" void sub_140a93840(Json__BuiltStyledStreamWriter* a1, Struct_140a9384
                     Json_BuiltStyledStreamWriter_writeWithIndent(a1, (u64*)s);
                 }
                 StdStr* colon = (StdStr*)&a1->unk78;
-                std_Insert_string((std::ostream*)a1->output, colon->c_str(), colon->size);
+                std_Insert_string((std::ostream*)a1->sout, colon->c_str(), colon->size);
                 sub_140a93840(a1, (Struct_140a93840_a2*)child);
                 cur += 1;
                 if (cur == end) {
                     Json_BuiltStyledStreamWriter_writeValue_92680(a1, child);
                     break;
                 }
-                std_write_82b80((long long*)a1->output, ",");
+                std_write_82b80((long long*)a1->sout, ",");
                 Json_BuiltStyledStreamWriter_writeValue_92680(a1, child);
             }
             Json_BuiltStyledStreamWriter_unindent(a1);
             {
                 StdStr closeBrace("}", 1);
                 if (((char)a1->unkD8 & 2) == 0 && (u64)a1->indentationSize != 0) {
-                    long long* os = std_write_78a60((long long*)a1->output, 0x0A);
+                    long long* os = std_write_78a60((long long*)a1->sout, 0x0A);
                     std_Insert_string((std::ostream*)os, indentStr->c_str(), indentStr->size);
                 }
-                std_Insert_string((std::ostream*)a1->output, closeBrace.c_str(), closeBrace.size);
+                std_Insert_string((std::ostream*)a1->sout, closeBrace.c_str(), closeBrace.size);
                 *(char*)&a1->unkD8 &= ~2;
             }
         }

@@ -213,7 +213,7 @@ ImageSpaceEffectFullScreenBlur* ImageSpaceEffectFullScreenBlur::Construct() {
     SKD_FN(141583e00);
     this->ImageSpaceEffect::Construct();
     (*(void**)(this)) = ImageSpaceEffectFullScreenBlur_vftable;
-    EHVectorConstructorIterator(&this->unk90[0], 0x20, 3, sub_14043df10, ReleaseRefCountedSlot_54ed0);
+    EHVectorConstructorIterator(&this->buffers[0], 0x20, 3, sub_14043df10, ReleaseRefCountedSlot_54ed0);
     NiTArray_SetSize((PtrArr16*)&this->effectTextures, 4u);
     g_Main_RenderWorld_float = g_Explosion_TestExplosionUnderWater_float;
     g_ImageSpaceEffectFullScreenBlur_float = g_Explosion_TestExplosionUnderWater_float_2;
@@ -386,7 +386,7 @@ char ImageSpaceEffectFullScreenBlur::UpdateParams() {
 void* ImageSpaceEffectFullScreenBlur::BorrowTextures() {
     SKD_FN(1415849a0);
     ImageSpaceEffectFullScreenBlur* base = this;  // src: GUESS (low)
-    Struct_141554f40* linkSlotA = (Struct_141554f40*)&base->unk90[0];  // src: GUESS (medium)
+    Struct_141554f40* linkSlotA = (Struct_141554f40*)&base->buffers[0];  // src: GUESS (medium)
     sub_141554f40(linkSlotA, 0x16);
     ImageSpaceEffectTextureSlotBlock* linkNode;  // src: GUESS (low)
     if (this->effectTextures.freeIdx > 2) {
@@ -476,7 +476,7 @@ ImageSpaceEffectFullScreenBlur* ImageSpaceEffectFullScreenBlur::DeletingDtor(cha
             s3[i] = 0;
         }
     }
-    CRT_EHVectorDestructorIterator(&raw->unk90[0], 0x20, 3, ReleaseRefCountedSlot_54ed0);
+    CRT_EHVectorDestructorIterator(&raw->buffers[0], 0x20, 3, ReleaseRefCountedSlot_54ed0);
     raw->ImageSpaceEffect::Destruct();
     // bit 0 of the flag requests a sized free of the object
     if ((freeFlag & 1) != 0)

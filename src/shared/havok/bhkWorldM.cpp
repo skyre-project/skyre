@@ -39,10 +39,10 @@ bhkWorldM* bhkWorldM::Construct(char* base /* src: GUESS (medium) */, void* sett
     V16* settingsB /* src: GUESS (medium) */ = (V16*)settingsB__p;
     this->bhkWorld::Construct(base);
     (*(void**)this) = vtbl_141a831e8;
-    *(V16*)&this->unkC710 = *settingsA;
-    *(V16*)&this->unkC720 = *settingsB;
+    *(V16*)&this->worldTotalSize = *settingsA;
+    *(V16*)&this->borderSize = *settingsB;
     // third block is copied from the base object's +0x40 field
-    *(V16*)&this->unkC730 = *(V16*)((Struct_141082060_base*)base)->unk40;
+    *(V16*)&this->broadPhaseSize = *(V16*)((Struct_141082060_base*)base)->unk40;
     return this;
 }
 

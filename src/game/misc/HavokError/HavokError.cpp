@@ -154,7 +154,7 @@ HavokError* HavokError::Construct_1403fdfb0() {
     this->disabledReportCount = 0;
     this->disabledReportCapacity = 0x80000000;
     // suppressed-id set lives inline at offset 0x20 (no header layout yet)
-    Struct_1403fdfb0_suppressSet* suppressSet = (Struct_1403fdfb0_suppressSet*)&this->disabledIds;  // src: GUESS (medium)
+    Struct_1403fdfb0_suppressSet* suppressSet = (Struct_1403fdfb0_suppressSet*)&this->disabledAssertIds;  // src: GUESS (medium)
     suppressSet->unk00 = 0;
     suppressSet->unk08 = 0;
     suppressSet->unk0C = -1;
@@ -344,7 +344,7 @@ char* HavokError::hkGetFileBaseName(char* apPath /* name src: FO4_PDB */) {
 // sub_1403fefa0  name: HavokError::isEnabled  // src: FNV_XBOX_PDB (vtable slot 0x5 of HavokError, by order between named slots)
 bool* HavokError::isEnabled(bool* out /* src: GUESS (high) */, int n /* src: GUESS (medium) */) {
     SKD_FN(1403fefa0);
-    *out = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&this->disabledIds, n, 0u) == 0;
+    *out = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&this->disabledAssertIds, n, 0u) == 0;
     return out;
 }
 
@@ -409,7 +409,7 @@ long long HavokError::programFlowMessage(const char* apWhat /* name src: FO4_PDB
 unsigned long long HavokError::setEnabled(int key /* src: GUESS (medium) */, char erase /* src: GUESS (medium) */) {
     SKD_FN(1403ff2b0);
     // +0x20 is not covered by the HavokError header, so keep the raw byte pointer
-    Struct_140af1980* tbl = (Struct_140af1980*)&this->disabledIds;  // src: GUESS (medium)
+    Struct_140af1980* tbl = (Struct_140af1980*)&this->disabledAssertIds;  // src: GUESS (medium)
     hkbGenerator* k = (hkbGenerator*)key;  // src: GUESS (medium)
     if (erase)
         return hkMapBase_unsigned_long_long_unsigned_long_long_remove_ByKey((long long*)tbl, (unsigned long long)k);

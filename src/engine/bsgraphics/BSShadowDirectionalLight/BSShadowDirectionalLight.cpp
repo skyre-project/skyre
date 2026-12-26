@@ -501,11 +501,11 @@ __int64 BSShadowDirectionalLight::Destruct() {
 long long BSShadowDirectionalLight::TransformClipSpacePlanes(void* matrix1 /* src: GUESS (low) */, void* matrix2 /* src: GUESS (low) */) {
     SKD_FN(14157ea50);
     long long lastResult;  // src: GUESS (medium)
-    // cullingPlanesTransformed is a one-shot flag: planes are transformed once per light
-    if (!this->cullingPlanesTransformed) {
+    // clipSpacePlanesReady is a one-shot flag: planes are transformed once per light
+    if (!this->clipSpacePlanesReady) {
         for (uint32_t shadowMapIndex = 0; shadowMapIndex < this->shadowMapCount; ++shadowMapIndex)  // src: GUESS (high)
             lastResult = TransformCullingPlanes(matrix1, matrix2, (char*)((Struct_14157ea50_data*)this->shadowMapDataList.data)->unk5C + 0xF0ULL * shadowMapIndex);  // src: GUESS (low)
-        this->cullingPlanesTransformed = 1;
+        this->clipSpacePlanesReady = 1;
     }
     return lastResult;  // src: GUESS (low)
 }

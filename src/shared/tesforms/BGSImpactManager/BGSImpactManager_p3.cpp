@@ -67,7 +67,7 @@ struct ListNode {
 // Walks the intrusive list at self+0x20, unlinks nodes whose key is out of range, and releases each via mm.
 long long BGSImpactManager::CleanCollisionSoundHistory(int now /* src: GUESS (low) */) {
     SKD_FN(140642750);
-    Struct_140642750_head* head = (Struct_140642750_head*)*(long long***)&this->unk20;  // src: GUESS (medium) list sentinel
+    Struct_140642750_head* head = (Struct_140642750_head*)*(long long***)&this->collisionSoundHistory;  // src: GUESS (medium) list sentinel
     unsigned int flags = 0;  // src: GUESS (low) loop parity bits
     Struct_140642750_node* node;  // src: GUESS (medium) current list node
     if (head)
@@ -77,7 +77,7 @@ long long BGSImpactManager::CleanCollisionSoundHistory(int now /* src: GUESS (lo
     long long result;  // src: GUESS (low)
     while (1) {
         unsigned int nextFlags = flags | 1;  // src: GUESS (low)
-        if ((long long*)node == *(long long**)&this->unk20)
+        if ((long long*)node == *(long long**)&this->collisionSoundHistory)
             break;
         result = (unsigned int)(now - node->unk18);
         if ((unsigned int)result <= iCollisionSoundTimeDelta_Audio)

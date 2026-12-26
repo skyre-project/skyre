@@ -64,11 +64,11 @@ struct PathingDoor : public BSPathingDoor {
 
     uint32_t doorID;                          // 10  std::uint32_t  // src: FO4_PDB +0x10 (old: unk10)
     uint32_t doorHandle;                      // 14  std::uint32_t  // src: FO4_PDB +0x14 (old: unk14)
-    uint8_t thisSideLocation[42];             // 18  std::uint8_t [0x2A]  // src: GUESS (confidence: high) (pathing location filled by GetThisSideDoorLoc)
-    uint8_t thisSideLocationFlags;            // 42  std::uint8_t  // src: GUESS (confidence: medium) (bit 2 marks the near side location as needing to be resolved)
+    uint8_t thisSideDoorLoc[42];              // 18  std::uint8_t [0x2A]  // src: FO4_PDB (confidence: high) PathingDoor::ThisSideDoorLoc (location filled and returned by GetThisSideDoorLoc)
+    uint8_t thisSideDoorLocFlags;             // 42  std::uint8_t  // src: FO4_PDB (confidence: high) PathingDoor::ThisSideDoorLoc.uiFlags (bit 2 set by Read and tested by GetThisSideDoorLoc)
     unsigned char _pad_43[0x5];
-    uint8_t otherSideLocation[42];            // 48  std::uint8_t [0x2A]  // src: GUESS (confidence: high) (pathing location filled by GetOtherSideDoorLoc)
-    uint8_t otherSideLocationFlags;           // 72  std::uint8_t  // src: GUESS (confidence: medium) (bit 2 marks the far side location as needing to be resolved)
+    uint8_t otherSideDoorLoc[42];             // 48  std::uint8_t [0x2A]  // src: FO4_PDB (confidence: high) PathingDoor::OtherSideDoorLoc (location filled and returned by GetOtherSideDoorLoc)
+    uint8_t otherSideDoorLocFlags;            // 72  std::uint8_t  // src: FO4_PDB (confidence: high) PathingDoor::OtherSideDoorLoc.uiFlags (bit 2 set by Read and tested by GetOtherSideDoorLoc)
     unsigned char _pad_73[0x5];
 
     // ---- class methods (classhdr.py) ----
@@ -98,7 +98,7 @@ static_assert(sizeof(PathingDoor) == 0x78, "PathingDoor layout");
 static_assert(offsetof(PathingDoor, _refCount) == 0x08, "PathingDoor layout");
 static_assert(offsetof(PathingDoor, doorID) == 0x10, "PathingDoor layout");
 static_assert(offsetof(PathingDoor, doorHandle) == 0x14, "PathingDoor layout");
-static_assert(offsetof(PathingDoor, thisSideLocation) == 0x18, "PathingDoor layout");
-static_assert(offsetof(PathingDoor, thisSideLocationFlags) == 0x42, "PathingDoor layout");
-static_assert(offsetof(PathingDoor, otherSideLocation) == 0x48, "PathingDoor layout");
-static_assert(offsetof(PathingDoor, otherSideLocationFlags) == 0x72, "PathingDoor layout");
+static_assert(offsetof(PathingDoor, thisSideDoorLoc) == 0x18, "PathingDoor layout");
+static_assert(offsetof(PathingDoor, thisSideDoorLocFlags) == 0x42, "PathingDoor layout");
+static_assert(offsetof(PathingDoor, otherSideDoorLoc) == 0x48, "PathingDoor layout");
+static_assert(offsetof(PathingDoor, otherSideDoorLocFlags) == 0x72, "PathingDoor layout");

@@ -448,12 +448,12 @@ __forceinline void MakePhantom(Projectile* projectile, PhantomInfo& info) {
         static_cast<unsigned char*>(phantom)[0x28] = 0;
     }
     bhkRefObject* const made = static_cast<bhkRefObject*>(phantom);  // src: GUESS (confidence: high)
-    bhkRefObject* const old = projectile->phantom;  // src: GUESS (confidence: high)
+    bhkRefObject* const old = projectile->collisionObject;  // src: GUESS (confidence: high)
     if (old == made)
         return;
     if (made)
         _InterlockedIncrement((volatile long*)&made->_refCount);
-    projectile->phantom = made;
+    projectile->collisionObject = made;
     if (old)
         refs::Release(old);
 }
@@ -1208,7 +1208,7 @@ TESObjectREFR* Actor::PredictProjectileHit(TESObjectREFR* target /* src: GUESS (
             PhantomInfo info;  // src: GUESS (confidence: high)
             InitPhantomInfo(info, filterInfo, shape);
             MakePhantom(projectile, info);
-            static_cast<bhkWorldObject*>(projectile->phantom)->MoveToWorld(this->parentCell->GetbhkWorld());
+            static_cast<bhkWorldObject*>(projectile->collisionObject)->MoveToWorld(this->parentCell->GetbhkWorld());
             clib::NiPoint3* const position = &projectile->data.location;  // src: GUESS (confidence: high)
             projectile->SetHavokPosition((float*)position);
             *reinterpret_cast<TwoFloats*>(&projectile->spreadAngles) = TwoFloats{data.unk60, data.unk64};

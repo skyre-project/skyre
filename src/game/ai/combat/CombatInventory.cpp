@@ -1577,9 +1577,9 @@ void CombatInventory::Clear() {
     try {
         CombatEquipment_Clear(&base->desiredEquipment);
         CombatEquipment_Clear(&base->currentEquipment);
-        char* refEntries = (char*)base->equippedItems;  // src: GUESS (medium)
+        char* refEntries = (char*)base->equippedItemArrayBuffer;  // src: GUESS (medium)
         if (refEntries) {
-            unsigned refCount = base->equippedItemCount;  // src: GUESS (medium)
+            unsigned refCount = base->equippedItemArraySize;  // src: GUESS (medium)
             if (refCount) {
                 unsigned refRemaining = refCount;  // src: GUESS (high)
                 do {
@@ -1591,10 +1591,10 @@ void CombatInventory::Clear() {
                     --refRemaining;
                 } while (refRemaining);
             }
-            ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&base->equippedItems);
-            base->equippedItemCount = 0;
+            ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&base->equippedItemArrayBuffer);
+            base->equippedItemArraySize = 0;
         }
-        Struct_140823df0_arraySlot* arraySlot = (Struct_140823df0_arraySlot*)&base->itemsByCategory;  // src: GUESS (medium)
+        Struct_140823df0_arraySlot* arraySlot = (Struct_140823df0_arraySlot*)&base->inventoryArray;  // src: GUESS (medium)
         int arrayIdx = 7;  // src: GUESS (high)
         do {
             char* entryArray = *(char**)arraySlot;  // src: GUESS (medium)
@@ -1960,9 +1960,9 @@ void CombatInventory::ForceEquipmentUpdate() {
     SKD_FN(140825180);
     CombatInventory* self /* src: GUESS (medium) */ = this;
     CombatEquipment_Clear(&self->currentEquipment);
-    Ent* entries = (Ent*)self->equippedItems;  // src: GUESS (medium)
+    Ent* entries = (Ent*)self->equippedItemArrayBuffer;  // src: GUESS (medium)
     if (entries) {
-        unsigned int count = self->equippedItemCount;  // src: GUESS (medium)
+        unsigned int count = self->equippedItemArraySize;  // src: GUESS (medium)
         if (count) {
             size_t remaining = count;  // src: GUESS (high)
             do {
@@ -1974,10 +1974,10 @@ void CombatInventory::ForceEquipmentUpdate() {
                 --remaining;
             } while (remaining);
         }
-        self->equippedItemCount = 0;
+        self->equippedItemArraySize = 0;
     }
     // 0xBF800000 is the IEEE-754 bit pattern for -1.0f.
-    self->unk198 = 0xBF800000u;
+    self->updateTimerTargetTime = 0xBF800000u;
 }
 
 // sub_140825300  name: CombatInventory::CreateSlot  // src: LE_MAP (?CreateSlot@CombatInventory@@QBE_NPBVBGSEquipSlot@@AAVCombatInventoryItemSlot@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -2073,7 +2073,7 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
     CombatEquipment_SaveGame((char*)((Struct_140825510_a1_2*)this)->unk148, a2, 0, 0);
 
     char* arr178 = (char*)((Struct_140825510_a1_2*)this)->unk178;
-    unsigned int n178 = arr178 ? this->equippedItemCount : 0;
+    unsigned int n178 = arr178 ? this->equippedItemArraySize : 0;
     a2->SaveVariableSizedValue(n178, 0, 0);
     if (n178) {
         uintptr_t off = 0;
@@ -2088,7 +2088,7 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
     }
 
     char* arrB0 = (char*)((Struct_140825510_a1_2*)this)->unkB0;
-    unsigned int nB0 = arrB0 ? this->rangedWeaponCount : 0;
+    unsigned int nB0 = arrB0 ? this->primaryItemArraySize : 0;
     a2->SaveVariableSizedValue(nB0, 0, 0);
     if (nB0) {
         uintptr_t off = 0;
@@ -2102,7 +2102,7 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
     }
 
     char* arrC8 = (char*)((Struct_140825510_a1_2*)this)->unkC8;
-    unsigned int nC8 = arrC8 ? this->ammoCount : 0;
+    unsigned int nC8 = arrC8 ? this->secondaryItemArraySize : 0;
     a2->SaveVariableSizedValue(nC8, 0, 0);
     if (nC8) {
         uintptr_t off = 0;
@@ -2115,15 +2115,15 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
         } while (rem);
     }
 
-    a2->SaveVariableSizedValue(this->itemCountMapCapacity - this->unkF8, 0, 0);
+    a2->SaveVariableSizedValue(this->itemDataMapSize - this->unkF8, 0, 0);
 
-    HashEntry* table = (HashEntry*)this->itemCountMapEntries;
+    HashEntry* table = (HashEntry*)this->itemDataMapTable;
     HashEntry* cur = 0;
     HashEntry* end = 0;
     if (table) {
         cur = table;
         bool found = false;
-        end = table + this->itemCountMapCapacity;
+        end = table + this->itemDataMapSize;
         do {
             if (cur >= end)
                 break;
@@ -2137,8 +2137,8 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
     unsigned int valTmp;
     unsigned long long keyTmp = (uintptr_t)a2;
     while (true) {
-        HashEntry* t = (HashEntry*)this->itemCountMapEntries;
-        HashEntry* e = t ? (t + this->itemCountMapCapacity) : 0;
+        HashEntry* t = (HashEntry*)this->itemDataMapTable;
+        HashEntry* e = t ? (t + this->itemDataMapSize) : 0;
         if (cur == e)
             break;
         if (cur) {
@@ -2876,7 +2876,7 @@ __int64 CombatInventory::StoreItemData(Struct_1408272b0* ctx /* src: GUESS (low)
     int adjustedOut = adjusted;  // src: GUESS (low)
     __int64 baseOut = (__int64)base;  // src: GUESS (low)
     char outFlag;  // src: GUESS (low)
-    return ((__int64 (*)(char* self, __int64* pv, int* pi, char* pb))BSTScatterTable_Insert_2a650)((char*)&self->itemCountMap, &baseOut, &adjustedOut, &outFlag);
+    return ((__int64 (*)(char* self, __int64* pv, int* pi, char* pb))BSTScatterTable_Insert_2a650)((char*)&self->itemDataMap, &baseOut, &adjustedOut, &outFlag);
 }
 
 // sub_140827600  name: CombatInventory::AddMeleeWeapon  // src: FO4_PDB (order: between 140825900 and 1408277f0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 399, here 479)

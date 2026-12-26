@@ -73,13 +73,13 @@ bool BSFadeNode::UpdateFadeAmount(float targetFade /* src: GUESS (medium) */, Op
     if (!flag109) {
         uint32_t flags = this->flags;
         bool bit14 = ((flags >> 14) & 1) != 0;
-        if (bit14 && (targetFade != 1.0f || this->blendedTargetFade != 1.0f)) {
+        if (bit14 && (targetFade != 1.0f || this->previousMaxes != 1.0f)) {
             result = true;
             float step = sse_min(g_BSFadeNode_UpdateFadeAmount_float_2 / g_Main_Init_float, g_BSFadeNode_UpdateFadeAmount_float);
             if (targetFade > 1.5f) {
                 targetFade -= 2.0f;
             } else {
-                float cur = this->blendedTargetFade;
+                float cur = this->previousMaxes;
                 if (targetFade < cur) {
                     targetFade = sse_max(cur - step, targetFade);
                 } else {
@@ -87,7 +87,7 @@ bool BSFadeNode::UpdateFadeAmount(float targetFade /* src: GUESS (medium) */, Op
                 }
             }
             this->currentFade = targetFade;
-            this->blendedTargetFade = targetFade;
+            this->previousMaxes = targetFade;
             return result;
         }
 

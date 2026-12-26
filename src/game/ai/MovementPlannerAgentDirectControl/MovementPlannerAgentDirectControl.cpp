@@ -84,10 +84,10 @@ MovementPlannerAgentDirectControl* MovementPlannerAgentDirectControl::Construct_
     this->registerInterface = 0;
     // sub-object at +0x28 (_pad_28) is constructed in place
     BSReadWriteLock_ctor(&this->lock);
-    *(unsigned long long*)&this->targetDirectionX = 0;
+    *(unsigned long long*)&this->targetVectorEulerAnglesX = 0;
     this->targetDirectionZ = 0;
-    this->targetDirectionX = NiPoint3_ZERO;
-    this->targetDirectionY = g_HighProcessData_ctor_float;
+    this->targetVectorEulerAnglesX = NiPoint3_ZERO;
+    this->targetVectorEulerAnglesY = g_HighProcessData_ctor_float;
     *(float*)&this->targetDirectionZ = g_HighProcessData_ctor_float_2;
     this->targetAngleX = NiPoint3_ZERO;
     this->targetAngleY = g_HighProcessData_ctor_float;
@@ -168,10 +168,10 @@ void MovementPlannerAgentDirectControl::SetTargetDirection(unsigned int* src /* 
         // +0x28 is padding in the header; it holds the lock object
         unsigned int* lock = (unsigned int*)this + 0xA;  // src: GUESS (medium)
         BSReadWriteLock_LockForWrite(lock);
-        // copies the three dwords into targetDirectionX, targetDirectionY, targetDirectionZ
+        // copies the three dwords into targetVectorEulerAnglesX, targetVectorEulerAnglesY, targetDirectionZ
         MovementPlannerAgentDirectControl* fields = this;  // src: GUESS (medium)
-        *(unsigned int*)&fields->targetDirectionX = src[0];
-        *(unsigned int*)&fields->targetDirectionY = src[1];
+        *(unsigned int*)&fields->targetVectorEulerAnglesX = src[0];
+        *(unsigned int*)&fields->targetVectorEulerAnglesY = src[1];
         *(unsigned int*)&fields->targetDirectionZ = src[2];
         if (lock)
             BSReadWriteLock_UnlockForWrite(lock);

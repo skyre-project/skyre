@@ -59,7 +59,7 @@ long long NiMorphData__MorphTarget::Destruct_140f81930() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
     // release the refcounted object held at +0x18 (drop to zero -> destroy via vtable slot 1)
-    NiRefObject* refObj = (NiRefObject*)*(volatile long**)&morphEntry->unk18;  // src: GUESS (medium)
+    NiRefObject* refObj = (NiRefObject*)*(volatile long**)&morphEntry->legacyInterpolator;  // src: GUESS (medium)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         refObj->DeleteThis();
     return ((long long (*)(void*))BSFixedString_Release)(((Struct_140f81930_morphEntry_2*)morphEntry)->unk08);

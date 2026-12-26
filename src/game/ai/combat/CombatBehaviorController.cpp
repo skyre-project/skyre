@@ -505,8 +505,8 @@ extern "C" void CombatBehaviorResource_SaveGame(CombatBehaviorResource* obj, BGS
 void* CombatBehaviorController::Construct_14086d930(CombatController* owner /* src: GUESS (medium) */) {
     SKD_FN(14086d930);
     CombatBehaviorController* self = this;
-    self->unk00 = 0;
-    Struct_14086d930_firstArr* firstArr = (Struct_14086d930_firstArr*)&self->threads;  // src: GUESS (medium)
+    self->defaultThread = 0;
+    Struct_14086d930_firstArr* firstArr = (Struct_14086d930_firstArr*)&self->threadArray;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor(firstArr);
     BSTArrayBase_ctor(&firstArr->unk10);
     {
@@ -529,7 +529,7 @@ void* CombatBehaviorController::Construct_14086d930(CombatController* owner /* s
         allocFn.arr = secondArr;
         BSTArrayBase_InitialReserve(&secondArr->unk10, &allocFn, 0x20, 8);
     }
-    self->unk70 = 0;
+    self->nextThreadID = 0;
     return self;
 }
 

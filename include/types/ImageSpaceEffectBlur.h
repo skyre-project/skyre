@@ -49,9 +49,9 @@ struct ImageSpaceEffectBlur : public ImageSpaceEffect {
 
     // flat union member was: const ImageSpaceEffectBlur_vtbl* vtbl;        // classhdr: vtable access
 
-    int32_t blurRadius;                       // 90  std::int32_t  // src: GUESS (confidence: high) (picks the weight table up to 7 and blur shader; compared with fBlurRadius)
+    int32_t radius;                           // 90  std::int32_t  // src: FO4_PDB (confidence: high) ImageSpaceEffectBlur::iRadius (set to -1 by the constructor and used as the shader index in Setup)
     uint8_t brightPass;                       // 94  std::uint8_t  // src: FO4_PDB (confidence: medium) ImageSpaceEffectBlur::bBrightPass (old: unk94)
-    uint8_t unk95;                            // 95  std::uint8_t
+    uint8_t hdrPass;                          // 95  std::uint8_t  // src: FO4_PDB (confidence: high) ImageSpaceEffectBlur::bHDRPass (constructor sets it with the bright pass flag; same shader choice in Setup)
     unsigned char _pad_96[0x2];
 
     // ---- class methods (classhdr.py) ----
@@ -78,6 +78,6 @@ static_assert(offsetof(ImageSpaceEffectBlur, unk88) == 0x88, "ImageSpaceEffectBl
 static_assert(offsetof(ImageSpaceEffectBlur, pad89) == 0x89, "ImageSpaceEffectBlur layout");
 static_assert(offsetof(ImageSpaceEffectBlur, pad8A) == 0x8A, "ImageSpaceEffectBlur layout");
 static_assert(offsetof(ImageSpaceEffectBlur, pad8C) == 0x8C, "ImageSpaceEffectBlur layout");
-static_assert(offsetof(ImageSpaceEffectBlur, blurRadius) == 0x90, "ImageSpaceEffectBlur layout");
+static_assert(offsetof(ImageSpaceEffectBlur, radius) == 0x90, "ImageSpaceEffectBlur layout");
 static_assert(offsetof(ImageSpaceEffectBlur, brightPass) == 0x94, "ImageSpaceEffectBlur layout");
-static_assert(offsetof(ImageSpaceEffectBlur, unk95) == 0x95, "ImageSpaceEffectBlur layout");
+static_assert(offsetof(ImageSpaceEffectBlur, hdrPass) == 0x95, "ImageSpaceEffectBlur layout");

@@ -666,7 +666,7 @@ void TESObjectCELL::UpdateReferences() {
         f6 = fCellAppTime;
         if (this->loadedData) {
             TagScope_1402b79e0 ts(((char**)__readgsqword(0x58))[g_tls_index]);
-            unsigned count = this->loadedData->animatedRefCount;  // src: GUESS (medium)
+            unsigned count = this->loadedData->animatedRefsSize;  // src: GUESS (medium)
             unsigned index = 0;  // src: GUESS (medium)
             if (count) {
                 do {
@@ -683,7 +683,7 @@ void TESObjectCELL::UpdateReferences() {
                         ++index;
                     } else {
                         LOADED_CELL_DATA* tmpTemplate = this->loadedData;  // src: GUESS (medium)
-                        unsigned* countPtr = &tmpTemplate->animatedRefCount;  // src: GUESS (medium)
+                        unsigned* countPtr = &tmpTemplate->animatedRefsSize;  // src: GUESS (medium)
                         unsigned c = *countPtr - index - 1;
                         int moveCount = (c < 1) ? (int)c : 1;  // src: GUESS (low)
                         ((void (*)(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(countPtr, (char*)tmpTemplate->animatedRefs, index, *countPtr - moveCount, moveCount, 4);
@@ -775,7 +775,7 @@ TESObjectCELL* TESObjectCELL::Construct() {
     self->firstReference = nullptr;
     BSTArrayHeapAllocator_ctor(&self->objectList);  // src: GUESS (low)
     BSTArrayBase_ctor((void**)self + 0x1a);  // src: GUESS (low)
-    BSTArrayHeapAllocator_ctor(&self->autoWaterObjects);  // src: GUESS (low)
+    BSTArrayHeapAllocator_ctor(&self->autoWater);  // src: GUESS (low)
     BSTArrayBase_ctor((void**)self + 0x1d);  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor(&self->waterObjects);  // src: GUESS (low)
     BSTArrayBase_ctor((void**)self + 0x20);  // src: GUESS (low)
@@ -871,7 +871,7 @@ void* TESObjectCELL::ReleaseMembers() {
 
     releaseArray((char*)&this->waterfallObjects.data, (char*)&this->waterfallObjects.size);
     ReleaseRefArrayContents(&this->waterObjects);
-    releaseArray((char*)&this->autoWaterObjects.data, (char*)&this->autoWaterObjects.size);
+    releaseArray((char*)&this->autoWater.data, (char*)&this->autoWater.size);
     sub_1402d0fb0(&this->objectList);
 
     Struct_1402b7f10_refBlock* refBlock = (Struct_1402b7f10_refBlock*)(*(clib::BSTArray<TESObjectREFR*>*)&this->firstReference).data;  // src: GUESS (medium)

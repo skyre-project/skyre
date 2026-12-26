@@ -259,7 +259,7 @@ NavMeshSearchMaxCost* NavMeshSearchMaxCost::Construct_1404f0140(void* a2 /* src:
     this->badNodes = a4;
     this->highLevelSolution = a3;
     // reset the two trailing scalar fields
-    this->unk1C8 = 0;
+    this->maxDist = 0;
     this->hasGoalNode = 0;
     return this;
 }

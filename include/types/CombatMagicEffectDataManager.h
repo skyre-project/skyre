@@ -11,10 +11,10 @@ struct CombatMagicEffectDataManager {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x10];
-    unsigned char recordsByKey[0xC];         // 10  // src: GUESS (confidence: medium) (the constructor inserts each static record under keys built from it)
-    uint32_t unk1C;                          // 1C
-    char* unk20;                             // 20
+    unsigned char effectDataMap[0xC];        // 10  // src: FO4_PDB (confidence: medium) CombatMagicEffectDataManager::EffectDataMap (the map the constructor fills with the static effect records)
+    uint32_t effectDataMapLastFree;          // 1C  // src: FO4_PDB (confidence: high) CombatMagicEffectDataManager::EffectDataMap.uiLastFree (cleared after the map size in the constructor)
+    char* effectDataMapTerminator;           // 20  // src: FO4_PDB (confidence: high) CombatMagicEffectDataManager::EffectDataMap.pTerminator (set to the fixed end marker of the map in the constructor)
     unsigned char _pad_28[0x8];
-    uint64_t unk30;                          // 30
+    uint64_t effectDataMapTable;             // 30  // src: FO4_PDB (confidence: high) CombatMagicEffectDataManager::EffectDataMap.pTable (cleared entry table pointer of the map in the constructor)
 };
-static_assert(offsetof(CombatMagicEffectDataManager, unk30) == 0x30, "CombatMagicEffectDataManager layout");
+static_assert(offsetof(CombatMagicEffectDataManager, effectDataMapTable) == 0x30, "CombatMagicEffectDataManager layout");

@@ -111,7 +111,7 @@ struct Obj : Base {
     char tail[0x38];
     __forceinline Obj() {
         BShkbHkxDB__ProjectDBData* d = (BShkbHkxDB__ProjectDBData*)this;
-        d->identifier = 0; d->animationBindingSet = nullptr; d->characterPropertyIdMap = nullptr; d->projectData = nullptr; d->loadedState = 0; d->unconstrainedCharacterSetup = nullptr; d->constrainedCharacterSetup = nullptr;
+        d->identifier = 0; d->animationBindingSet = nullptr; d->characterPropertyIdMap = nullptr; d->phkbProjectData = nullptr; d->loadedState = 0; d->unconstrainedCharacterSetup = nullptr; d->constrainedCharacterSetup = nullptr;
     }
     static void* operator new(size_t, void* p) { return p; }
 };
@@ -153,7 +153,7 @@ __int64 BShkbHkxDB__ProjectDBData::Destruct_140bc4b50() {
     BShkbHkxDB__ProjectDBData* self /* src: GUESS (high) */ = this;
     // Reset the vtable to the base class before releasing members.
     *(void**)self = BShkbHkxDB_ProjectDBData_vftable;
-    hkbProjectData* refAt160 = self->projectData;  // src: GUESS (low)
+    hkbProjectData* refAt160 = self->phkbProjectData;  // src: GUESS (low)
     if (refAt160)
         hkReferencedObject_RemoveReference(refAt160);
     Opaque_140bc4b50_refAt178* refAt178 = (Opaque_140bc4b50_refAt178*)self->constrainedCharacterSetup;  // src: GUESS (low)
@@ -181,13 +181,13 @@ __int64 BShkbHkxDB__ProjectDBData::Destruct_140bc4b50() {
     }
     BSTArrayHeapAllocator_dtor(&self->animationUseCounts);
     BShkbHkxDB_ProjectDBData_ReleaseEntryArray(&self->unk108);
-    BSTArray_BSFixedString_dtor(&self->stateNames);
+    BSTArray_BSFixedString_dtor(&self->possibleStates);
     BSTArray_Destroy_83810(&self->eventNames);
     BShkbHkxDB_ProjectDBData_ClearEntryTable(&self->unkA8);
     BShkbHkxDB_ProjectDBData_ClearEntryTable(&self->variableIndexMap);
     ProjectDBData_FreeHeapBuffer(&self->annotatedSlotFlags);
     ReleaseRefCountedArray_c5e90(&self->animationSlots);
-    sub_14071bff0(&self->unk28);
+    sub_14071bff0(&self->handles);
     // Final vtable assignment: base class dtor tail-call follows.
     *(void**)self = BShkbHkxDB_DBData_vftable;
     return hkLoader_dtor_3c300(self);
@@ -200,7 +200,7 @@ bool BShkbHkxDB__ProjectDBData::BeginPopulateHandles(void* arpHandleA__p) {
     Struct_140bc4cd0_arpHandleA* arpHandleA /* name src: FO4_PDB */ = (Struct_140bc4cd0_arpHandleA*)arpHandleA__p;
   bool acquired = _InterlockedCompareExchange((volatile long*)&this->loadedState, 1, 0) == 0;  // src: GUESS (high)
   if (acquired) {
-    arpHandleA->unk00 = &this->unk28;
+    arpHandleA->unk00 = &this->handles;
     return acquired;  // src: GUESS (low)
   }
   unsigned spinCount = 0;  // src: GUESS (medium)

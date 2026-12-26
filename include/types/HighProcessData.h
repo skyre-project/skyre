@@ -76,15 +76,15 @@ struct HighProcessData {
     void* unk188;                             // 188
     void* unk190;                             // 190  BSTSmartPointer<Data190>
     void* unk198;                             // 198  BSTSmartPointer<Data190>
-    float cachedPathingLocation;              // 1A0  // src: GUESS (confidence: high) (BSPathingLocation filled and returned by GetCachedPathingLocation)
-    float cachedPathingLocationY;             // 1A4  // src: GUESS (confidence: medium) (compared with the reference's y position before reusing the cache)
-    float cachedPathingLocationZ;             // 1A8  // src: GUESS (confidence: medium) (compared with the reference's z position before reusing the cache)
+    float cachedPathingLocation;              // 1A0  // src: FO4_PDB (confidence: high) HighProcessData::CachedPathingLocation (the cached pathing location in the matching get and clear functions)
+    float cachedPathingLocationLocationY;     // 1A4  // src: FO4_PDB (confidence: high) HighProcessData::CachedPathingLocation.Location.y (compared with the actor's y before reusing the cached location)
+    float cachedPathingLocationLocationZ;     // 1A8  // src: FO4_PDB (confidence: high) HighProcessData::CachedPathingLocation.Location.z (compared with the actor's z, same 8 unit limit, before reusing the cache)
     uint32_t unk1AC;                          // 1AC  std::uint32_t
-    uint64_t unk1B0;                          // 1B0  std::uint64_t
+    uint64_t cachedPathingLocationNavMesh;    // 1B0  std::uint64_t  // src: FO4_PDB (confidence: high) HighProcessData::CachedPathingLocation.pNavMesh (null check, then its mesh is compared with the saved one, as in Fallout 4)
     uint64_t unk1B8;                          // 1B8  std::uint64_t
     uint64_t unk1C0;                          // 1C0  std::uint64_t
     uint64_t unk1C8;                          // 1C8  std::uint64_t
-    uint64_t unk1D0;                          // 1D0  std::uint64_t
+    uint64_t cachedPathingLocationNavmesh;    // 1D0  std::uint64_t  // src: FO4_PDB (confidence: high) HighProcessData::pCachedPathingLocationNavmesh (cleared after the cached location; compared with its navmesh's mesh)
     uint64_t cachedPathingLocationLock;       // 1D8  std::uint64_t  // src: FO4_PDB +0x1D8 (old: unk1D8)
     float prevTailPitchChange;                // 1E0  // src: FO4_PDB +0x1E0 (old: unk1E0)
     float cachedActorHeight;                  // 1E4
@@ -198,7 +198,7 @@ struct HighProcessData {
     bool getPlantedExplosive;                 // 460
     bool approachingAutoTeleportDoor;         // 461
     bool arrested;                            // 462
-    bool forceGreet;                          // 463  // src: GUESS (confidence: high) +0x463 (old: unk463)
+    bool forceGreeting;                       // 463  // src: FO4_PDB (confidence: high) HighProcessData::bForceGreeting (same order in Revert and load, just before queued activation)
     bool queuedActivation;                    // 464  // src: FO4_PDB +0x464 (old: unk464)
     bool isDoingSayTo;                        // 465  // src: FO4_PDB +0x465 (old: unk465)
     bool hiding;                              // 466  // src: FO4_PDB +0x466 (old: unk466)
@@ -277,14 +277,14 @@ static_assert(offsetof(HighProcessData, unk188) == 0x188, "HighProcessData layou
 static_assert(offsetof(HighProcessData, unk190) == 0x190, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, unk198) == 0x198, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, cachedPathingLocation) == 0x1A0, "HighProcessData layout");
-static_assert(offsetof(HighProcessData, cachedPathingLocationY) == 0x1A4, "HighProcessData layout");
-static_assert(offsetof(HighProcessData, cachedPathingLocationZ) == 0x1A8, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, cachedPathingLocationLocationY) == 0x1A4, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, cachedPathingLocationLocationZ) == 0x1A8, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, unk1AC) == 0x1AC, "HighProcessData layout");
-static_assert(offsetof(HighProcessData, unk1B0) == 0x1B0, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, cachedPathingLocationNavMesh) == 0x1B0, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, unk1B8) == 0x1B8, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, unk1C0) == 0x1C0, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, unk1C8) == 0x1C8, "HighProcessData layout");
-static_assert(offsetof(HighProcessData, unk1D0) == 0x1D0, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, cachedPathingLocationNavmesh) == 0x1D0, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, cachedPathingLocationLock) == 0x1D8, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, prevTailPitchChange) == 0x1E0, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, cachedActorHeight) == 0x1E4, "HighProcessData layout");
@@ -398,7 +398,7 @@ static_assert(offsetof(HighProcessData, isDualCasting) == 0x45F, "HighProcessDat
 static_assert(offsetof(HighProcessData, getPlantedExplosive) == 0x460, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, approachingAutoTeleportDoor) == 0x461, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, arrested) == 0x462, "HighProcessData layout");
-static_assert(offsetof(HighProcessData, forceGreet) == 0x463, "HighProcessData layout");
+static_assert(offsetof(HighProcessData, forceGreeting) == 0x463, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, queuedActivation) == 0x464, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, isDoingSayTo) == 0x465, "HighProcessData layout");
 static_assert(offsetof(HighProcessData, hiding) == 0x466, "HighProcessData layout");

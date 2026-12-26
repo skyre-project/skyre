@@ -450,7 +450,7 @@ inline void ReleaseJob(char* p /* src: GUESS (high) */) {
 inline void SendToWorker(char* a1 /* src: GUESS (medium) */, unsigned kind /* src: GUESS (medium) */) {
     Msg m1;
     m1.kind = kind;
-    m1.obj = (char*)((PathingTaskData*)a1)->pathingSolution;
+    m1.obj = (char*)((PathingTaskData*)a1)->solution;
     if (m1.obj)
         _InterlockedIncrement((volatile long*)m1.obj);
     BSActorPathingMessageQueue_Push((char*)((PathingTaskData*)a1)->messageQueue, &m1);
@@ -781,15 +781,15 @@ unsigned PathingTaskData::Process_1411f44d0() {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Opaque_1411f44d0_mem* mem /* src: GUESS (medium) */ = (Opaque_1411f44d0_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, 0);
         char* st /* src: GUESS (medium) */ = mem ? BSPathingSolution_ctor((char*)mem) : 0;
-        char* old /* src: GUESS (medium) */ = (char*)this->pathingSolution;
+        char* old /* src: GUESS (medium) */ = (char*)this->solution;
         if (st != old) {
             if (st)
                 _InterlockedIncrement((volatile long*)st);
-            this->pathingSolution = st;
+            this->solution = st;
             ReleaseObj(old);
         }
-        bool ok /* src: GUESS (medium) */ = BSPathing_BuildPath(BSPathing_pInstance, (char**)&this->pathingRequest, (long**)&this->pathingSolution);
-        if (!this->hasPendingRayCasts && !this->unk89) {
+        bool ok /* src: GUESS (medium) */ = BSPathing_BuildPath(BSPathing_pInstance, (char**)&this->request, (long**)&this->solution);
+        if (!this->waitingForRayCasts && !this->waitingForHavokPath) {
             if (ok) {
                 if (*((char*)&this->yielding))
                     *((char*)&this->yielding) = 0;
@@ -870,17 +870,17 @@ unsigned PathingTaskData::GetRayCastPath(Struct_141207fd0* key0 /* src: GUESS (m
     BSRecursiveLock_Lock((unsigned*)&this->rayCastLock, 0);
     unsigned i = 0;
     unsigned state;
-    if (this->rayCastResults.size != 0) {
+    if (this->rayCastPaths.size != 0) {
         for (;;) {
-            if (*(unsigned*)((char**)this->rayCastResults.data)[i] == 2) {
+            if (*(unsigned*)((char**)this->rayCastPaths.data)[i] == 2) {
                 Struct_1411f4b40_record* record = (Struct_1411f4b40_record*)((char**)this->rayCastRequests.data)[i];  // src: GUESS (medium)
                 if ((char)BSPathingLocation_IsCloseTo(&record->unk10, key0, 0.1f) != 0 && (char)BSPathingLocation_IsCloseTo(&record->unk40, key1, 0.1f) != 0)
                     break;
             }
-            if (++i >= this->rayCastResults.size)
+            if (++i >= this->rayCastPaths.size)
                 goto not_found;
         }
-        Struct_1411f4b40_cursor* cursor = (Struct_1411f4b40_cursor*)((char**)this->rayCastResults.data)[i];  // src: GUESS (medium)
+        Struct_1411f4b40_cursor* cursor = (Struct_1411f4b40_cursor*)((char**)this->rayCastPaths.data)[i];  // src: GUESS (medium)
         state = cursor->unk04;
         if (state == 0) {
             *(char*)&this->yielding = 1;
@@ -906,7 +906,7 @@ not_found:
     }
     {
         // Swap the owner refcount from the old owner to the new one.
-        Struct_1411f4b40_newOwner* newOwner = (Struct_1411f4b40_newOwner*)*(void***)&this->pathingRequest;  // src: GUESS (medium)
+        Struct_1411f4b40_newOwner* newOwner = (Struct_1411f4b40_newOwner*)*(void***)&this->request;  // src: GUESS (medium)
         Struct_1411f4b40_oldOwner* oldOwner = (Struct_1411f4b40_oldOwner*)entry->unk08;  // src: GUESS (medium)
         if ((void**)newOwner != (void**)oldOwner) {
             if (newOwner) _InterlockedIncrement((volatile long*)&newOwner->unk08);
@@ -946,13 +946,13 @@ not_found:
         // Append the new cursor state to its array.
         Functor f;
         f.vtbl = vtbl_1417e16e8;
-        f.arr = &this->rayCastResults;
-        unsigned slot = BSTArrayBase_AddUninitialized(&this->rayCastResults.size, &f, this->rayCastResults.capacity, 8);  // src: GUESS (medium)
+        f.arr = &this->rayCastPaths;
+        unsigned slot = BSTArrayBase_AddUninitialized(&this->rayCastPaths.size, &f, this->rayCastPaths.capacity, 8);  // src: GUESS (medium)
         if (slot != 0xFFFFFFFFu)
-            ((char**)this->rayCastResults.data)[slot] = (char*)cursorEntry;
+            ((char**)this->rayCastPaths.data)[slot] = (char*)cursorEntry;
     }
     Unlock((char*)&this->rayCastLock);
-    this->hasPendingRayCasts = 1;
+    this->waitingForRayCasts = 1;
     return 0;
 }
 
@@ -971,21 +971,21 @@ unsigned PathingTaskData::GetRayCastPathToNavmesh(void* outFirst /* src: GUESS (
     unsigned idx = 0;  // src: GUESS (medium)
     unsigned ret = 0;  // src: GUESS (medium)
     bool found = false;  // src: GUESS (high)
-    if (this->rayCastResults.size != 0) {
+    if (this->rayCastPaths.size != 0) {
         unsigned want = flag ^ 1;  // src: GUESS (medium)
         float tol = kFloat_0p1;  // src: GUESS (low)
         do {
-            char* rec = ((char**)this->rayCastResults.data)[idx];  // src: GUESS (medium)
+            char* rec = ((char**)this->rayCastPaths.data)[idx];  // src: GUESS (medium)
             if (*(unsigned*)rec == want &&
                 ((bool (*)(char* self, void* q, float t))BSPathingLocation_IsCloseTo)(((char**)this->rayCastRequests.data)[idx] + 0x40, srcRec, tol)) {
                 found = true;
                 break;
             }
-        } while (++idx < this->rayCastResults.size);
+        } while (++idx < this->rayCastPaths.size);
     }
 
     if (found) {
-        Struct_1411f4e90_rec* rec = (Struct_1411f4e90_rec*)((char**)this->rayCastResults.data)[idx];  // src: GUESS (medium)
+        Struct_1411f4e90_rec* rec = (Struct_1411f4e90_rec*)((char**)this->rayCastPaths.data)[idx];  // src: GUESS (medium)
         unsigned kind = rec->unk04;  // src: GUESS (medium)
         if (kind) {
             if (kind == 1)
@@ -1006,7 +1006,7 @@ unsigned PathingTaskData::GetRayCastPathToNavmesh(void* outFirst /* src: GUESS (
             memset(mem, 0, 0x88);
             entry = (Struct_1411f4e90_entry*)((int* (*)(Struct_1411f7420* p))PathingCacheEntry_ctor)(mem);
         }
-        Struct_1411f4e90_newOwner* newOwner = (Struct_1411f4e90_newOwner*)*(char**)&this->pathingRequest;  // src: GUESS (medium)
+        Struct_1411f4e90_newOwner* newOwner = (Struct_1411f4e90_newOwner*)*(char**)&this->request;  // src: GUESS (medium)
         Struct_1411f4e90_oldOwner* oldOwner = (Struct_1411f4e90_oldOwner*)entry->unk08;  // src: GUESS (medium)
         if ((char*)newOwner != (char*)oldOwner) {
             if (newOwner) _InterlockedIncrement((volatile long*)&newOwner->unk08);
@@ -1039,13 +1039,13 @@ unsigned PathingTaskData::GetRayCastPathToNavmesh(void* outFirst /* src: GUESS (
         if (idx1 != 0xFFFFFFFF)
             ((void**)this->rayCastRequests.data)[idx1] = entry;
 
-        IAllocatorFunctor alloc2 = {(void*)vtbl_1417e16e8, (char*)&this->rayCastResults};  // src: GUESS (medium)
-        unsigned idx2 = BSTArrayBase_AddUninitialized(&this->rayCastResults.size, &alloc2, this->rayCastResults.capacity, 8);  // src: GUESS (medium)
+        IAllocatorFunctor alloc2 = {(void*)vtbl_1417e16e8, (char*)&this->rayCastPaths};  // src: GUESS (medium)
+        unsigned idx2 = BSTArrayBase_AddUninitialized(&this->rayCastPaths.size, &alloc2, this->rayCastPaths.capacity, 8);  // src: GUESS (medium)
         if (idx2 != 0xFFFFFFFF)
-            ((unsigned**)this->rayCastResults.data)[idx2] = state;
+            ((unsigned**)this->rayCastPaths.data)[idx2] = state;
 
         releaseGate((char*)this);
-        this->hasPendingRayCasts = 1;
+        this->waitingForRayCasts = 1;
         ret = 0;
     }
     core1_tlsAllocTag = prevTag;
@@ -1057,8 +1057,8 @@ unsigned PathingTaskData::GetRayCastPathToNavmesh(void* outFirst /* src: GUESS (
 void** PathingTaskData::ProcessAndQueueTasklet() {
     SKD_FN(1411f4940);
     void** result = (void**)PathingTaskData_ComputeRayCasts((char*)this);  // src: GUESS (medium)
-    if (!this->hasPendingRayCasts && !this->unk89) {
-        this->hasPendingRayCasts = 0;
+    if (!this->waitingForRayCasts && !this->waitingForHavokPath) {
+        this->waitingForRayCasts = 0;
         TaskletGuard g((char*)this);
         Struct_1411f3580* mgr = (Struct_1411f3580*)*(void***)((Struct_140650a90 * (*)()) sub_1404d45c0)();  // src: GUESS (low)
         BSWin32TaskletManager* target = BSTaskletManager_QInstance();  // src: GUESS (low)

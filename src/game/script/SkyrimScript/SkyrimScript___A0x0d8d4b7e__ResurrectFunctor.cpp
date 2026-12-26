@@ -70,7 +70,7 @@ void* SkyrimScript___A0x0d8d4b7e__ResurrectFunctor::sub_1409ff500(unsigned long 
     RelGuard guard;  // src: GUESS (low)
     guard.p = 0;
     char* handleObj = 0;  // src: GUESS (medium) resolved from the handle at this+0x10
-    sub_14018ff80(&this->refHandle, &handleObj);
+    sub_14018ff80(&this->targetActorHandle, &handleObj);
     char* heldRef = handleObj;  // src: GUESS (medium) ref kept alive until guard releases it
     guard.p = heldRef;
     if (handleObj) {
@@ -97,7 +97,7 @@ unsigned int SkyrimScript___A0x0d8d4b7e__ResurrectFunctor::Evaluate(SaveStorageW
     unsigned value = 0;  // src: GUESS (medium)
     Struct_1409ff5e0_handleOut* handleOut = 0;  // src: GUESS (medium)
     // BSPointerHandle::get on owner+0x10 yields the refcounted target.
-    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&owner->refHandle, (char**)&handleOut);
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&owner->targetActorHandle, (char**)&handleOut);
     Struct_1409ff5e0_handleOut* ref = handleOut;  // src: GUESS (medium)
     if (handleOut)
         value = handleOut->unk14;
@@ -127,7 +127,7 @@ unsigned int SkyrimScript___A0x0d8d4b7e__ResurrectFunctor::LoadFormReference(BSM
             TESForm* form = TESForm_GetFormByNumericID(formId);  // src: GUESS (low)
             // Only forms of type byte 0x3e carry the data word we copy.
             if (form && form->formType == 0x3e)
-                this->refHandle = *Actor_GetActorHandle((char*)form, &dataWord);  // src: GUESS (low)
+                this->targetActorHandle = *Actor_GetActorHandle((char*)form, &dataWord);  // src: GUESS (low)
             else
                 ok = 0;
         }

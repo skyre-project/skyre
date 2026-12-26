@@ -48,27 +48,27 @@ struct BSImagespaceShaderLensFlare : public BSImagespaceShader {
 
     // flat union member was: const BSImagespaceShaderLensFlare_vtbl* vtbl; // classhdr: vtable access
 
-    uint8_t shaderParam[128];                 // 1A8  std::uint8_t [0x80]  // src: GUESS (confidence: high) (an ImageSpaceShaderParam is constructed here and given constant groups)
-    int64_t unk228;                           // 228  std::int64_t
-    int32_t unk230;                           // 230  std::int32_t
-    uint32_t unk234;                          // 234  std::uint32_t
+    uint8_t param[128];                       // 1A8  std::uint8_t [0x80]  // src: FO4_PDB (confidence: high) BSImagespaceShaderLensFlare::Param (shader parameter object built in the constructor and destroyed in both)
+    int64_t renderTargetTexture;              // 228  std::int64_t  // src: FO4_PDB (confidence: high) BSImagespaceShaderLensFlare::RenderTarget.pTexture (first of three texture slots, set up and released in the same order in both games)
+    int32_t renderTargetRenderTarget;         // 230  std::int32_t  // src: FO4_PDB (confidence: high) BSImagespaceShaderLensFlare::RenderTarget.iRenderTarget (starts at -1; the render target setter stores its number here)
+    uint32_t renderTargetDepthBuffer;         // 234  std::uint32_t  // src: FO4_PDB (confidence: medium) BSImagespaceShaderLensFlare::RenderTarget.iDepthBuffer (place in the texture slot where the depth buffer setter stores its number)
     unsigned char _pad_238[0x4];
-    int32_t unk23C;                           // 23C  std::int32_t
-    int8_t unk240;                            // 240  std::int8_t
+    int32_t renderTargetClampMode;            // 23C  std::int32_t  // src: FO4_PDB (confidence: medium) BSImagespaceShaderLensFlare::RenderTarget.iClampMode (place in the texture slot that the clamp mode setter writes)
+    int8_t renderTargetAcquiredTarget;        // 240  std::int8_t  // src: FO4_PDB (confidence: medium) BSImagespaceShaderLensFlare::RenderTarget.AcquiredTarget (flag byte cleared last in each texture slot by both constructors)
     unsigned char _pad_241[0x7];
-    int64_t unk248;                           // 248  std::int64_t
-    int32_t unk250;                           // 250  std::int32_t
-    uint32_t unk254;                          // 254  std::uint32_t
+    int64_t lensFlareSamplerTexture;          // 248  std::int64_t  // src: FO4_PDB (confidence: high) BSImagespaceShaderLensFlare::LensFlareSampler.pTexture (second of three texture slots, set up and released in the same order in both games)
+    int32_t lensFlareSamplerRenderTarget;     // 250  std::int32_t  // src: FO4_PDB (confidence: high) BSImagespaceShaderLensFlare::LensFlareSampler.iRenderTarget (starts at -1; the render target setter stores its number here)
+    uint32_t lensFlareSamplerDepthBuffer;     // 254  std::uint32_t  // src: FO4_PDB (confidence: medium) BSImagespaceShaderLensFlare::LensFlareSampler.iDepthBuffer (place in the texture slot where the depth buffer setter stores its number)
     unsigned char _pad_258[0x4];
-    int32_t unk25C;                           // 25C  std::int32_t
-    int8_t unk260;                            // 260  std::int8_t
+    int32_t lensFlareSamplerClampMode;        // 25C  std::int32_t  // src: FO4_PDB (confidence: medium) BSImagespaceShaderLensFlare::LensFlareSampler.iClampMode (place in the texture slot that the clamp mode setter writes)
+    int8_t lensFlareSamplerAcquiredTarget;    // 260  std::int8_t  // src: FO4_PDB (confidence: medium) BSImagespaceShaderLensFlare::LensFlareSampler.AcquiredTarget (flag byte cleared last in each texture slot by both constructors)
     unsigned char _pad_261[0x7];
-    int64_t unk268;                           // 268  std::int64_t
-    int32_t unk270;                           // 270  std::int32_t
-    uint32_t unk274;                          // 274  std::uint32_t
+    int64_t depthSamplerTexture;              // 268  std::int64_t  // src: FO4_PDB (confidence: high) BSImagespaceShaderLensFlare::DepthSampler.pTexture (third of three texture slots, set up and released in the same order in both games)
+    int32_t depthSamplerRenderTarget;         // 270  std::int32_t  // src: FO4_PDB (confidence: high) BSImagespaceShaderLensFlare::DepthSampler.iRenderTarget (starts at -1; the render target setter stores its number here)
+    uint32_t depthSamplerDepthBuffer;         // 274  std::uint32_t  // src: FO4_PDB (confidence: medium) BSImagespaceShaderLensFlare::DepthSampler.iDepthBuffer (place in the texture slot where the depth buffer setter stores its number)
     unsigned char _pad_278[0x4];
-    int32_t unk27C;                           // 27C  std::int32_t
-    int8_t unk280;                            // 280  std::int8_t
+    int32_t depthSamplerClampMode;            // 27C  std::int32_t  // src: FO4_PDB (confidence: medium) BSImagespaceShaderLensFlare::DepthSampler.iClampMode (place in the texture slot that the clamp mode setter writes)
+    int8_t depthSamplerAcquiredTarget;        // 280  std::int8_t  // src: FO4_PDB (confidence: medium) BSImagespaceShaderLensFlare::DepthSampler.AcquiredTarget (flag byte cleared last in each texture slot by both constructors)
     unsigned char _pad_281[0x7];
     int64_t unk288;                           // 288  std::int64_t
     int8_t unk290;                            // 290  std::int8_t
@@ -115,21 +115,21 @@ static_assert(offsetof(BSImagespaceShaderLensFlare, uavNames) == 0x180, "BSImage
 static_assert(offsetof(BSImagespaceShaderLensFlare, computeShader) == 0x198, "BSImagespaceShaderLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderLensFlare, skipsGeometrySetup) == 0x1A0, "BSImagespaceShaderLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderLensFlare, isComputeShader) == 0x1A1, "BSImagespaceShaderLensFlare layout");
-static_assert(offsetof(BSImagespaceShaderLensFlare, shaderParam) == 0x1A8, "BSImagespaceShaderLensFlare layout");
-static_assert(offsetof(BSImagespaceShaderLensFlare, unk228) == 0x228, "BSImagespaceShaderLensFlare layout");
-static_assert(offsetof(BSImagespaceShaderLensFlare, unk230) == 0x230, "BSImagespaceShaderLensFlare layout");
-static_assert(offsetof(BSImagespaceShaderLensFlare, unk234) == 0x234, "BSImagespaceShaderLensFlare layout");
-static_assert(offsetof(BSImagespaceShaderLensFlare, unk23C) == 0x23C, "BSImagespaceShaderLensFlare layout");
-static_assert(offsetof(BSImagespaceShaderLensFlare, unk240) == 0x240, "BSImagespaceShaderLensFlare layout");
-static_assert(offsetof(BSImagespaceShaderLensFlare, unk248) == 0x248, "BSImagespaceShaderLensFlare layout");
-static_assert(offsetof(BSImagespaceShaderLensFlare, unk250) == 0x250, "BSImagespaceShaderLensFlare layout");
-static_assert(offsetof(BSImagespaceShaderLensFlare, unk254) == 0x254, "BSImagespaceShaderLensFlare layout");
-static_assert(offsetof(BSImagespaceShaderLensFlare, unk25C) == 0x25C, "BSImagespaceShaderLensFlare layout");
-static_assert(offsetof(BSImagespaceShaderLensFlare, unk260) == 0x260, "BSImagespaceShaderLensFlare layout");
-static_assert(offsetof(BSImagespaceShaderLensFlare, unk268) == 0x268, "BSImagespaceShaderLensFlare layout");
-static_assert(offsetof(BSImagespaceShaderLensFlare, unk270) == 0x270, "BSImagespaceShaderLensFlare layout");
-static_assert(offsetof(BSImagespaceShaderLensFlare, unk274) == 0x274, "BSImagespaceShaderLensFlare layout");
-static_assert(offsetof(BSImagespaceShaderLensFlare, unk27C) == 0x27C, "BSImagespaceShaderLensFlare layout");
-static_assert(offsetof(BSImagespaceShaderLensFlare, unk280) == 0x280, "BSImagespaceShaderLensFlare layout");
+static_assert(offsetof(BSImagespaceShaderLensFlare, param) == 0x1A8, "BSImagespaceShaderLensFlare layout");
+static_assert(offsetof(BSImagespaceShaderLensFlare, renderTargetTexture) == 0x228, "BSImagespaceShaderLensFlare layout");
+static_assert(offsetof(BSImagespaceShaderLensFlare, renderTargetRenderTarget) == 0x230, "BSImagespaceShaderLensFlare layout");
+static_assert(offsetof(BSImagespaceShaderLensFlare, renderTargetDepthBuffer) == 0x234, "BSImagespaceShaderLensFlare layout");
+static_assert(offsetof(BSImagespaceShaderLensFlare, renderTargetClampMode) == 0x23C, "BSImagespaceShaderLensFlare layout");
+static_assert(offsetof(BSImagespaceShaderLensFlare, renderTargetAcquiredTarget) == 0x240, "BSImagespaceShaderLensFlare layout");
+static_assert(offsetof(BSImagespaceShaderLensFlare, lensFlareSamplerTexture) == 0x248, "BSImagespaceShaderLensFlare layout");
+static_assert(offsetof(BSImagespaceShaderLensFlare, lensFlareSamplerRenderTarget) == 0x250, "BSImagespaceShaderLensFlare layout");
+static_assert(offsetof(BSImagespaceShaderLensFlare, lensFlareSamplerDepthBuffer) == 0x254, "BSImagespaceShaderLensFlare layout");
+static_assert(offsetof(BSImagespaceShaderLensFlare, lensFlareSamplerClampMode) == 0x25C, "BSImagespaceShaderLensFlare layout");
+static_assert(offsetof(BSImagespaceShaderLensFlare, lensFlareSamplerAcquiredTarget) == 0x260, "BSImagespaceShaderLensFlare layout");
+static_assert(offsetof(BSImagespaceShaderLensFlare, depthSamplerTexture) == 0x268, "BSImagespaceShaderLensFlare layout");
+static_assert(offsetof(BSImagespaceShaderLensFlare, depthSamplerRenderTarget) == 0x270, "BSImagespaceShaderLensFlare layout");
+static_assert(offsetof(BSImagespaceShaderLensFlare, depthSamplerDepthBuffer) == 0x274, "BSImagespaceShaderLensFlare layout");
+static_assert(offsetof(BSImagespaceShaderLensFlare, depthSamplerClampMode) == 0x27C, "BSImagespaceShaderLensFlare layout");
+static_assert(offsetof(BSImagespaceShaderLensFlare, depthSamplerAcquiredTarget) == 0x280, "BSImagespaceShaderLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderLensFlare, unk288) == 0x288, "BSImagespaceShaderLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderLensFlare, unk290) == 0x290, "BSImagespaceShaderLensFlare layout");

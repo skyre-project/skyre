@@ -247,7 +247,7 @@ void BGSConstructFormsInFileMap::AddForm(TESForm* form /* src: GUESS (high) */, 
 
     found_bucket:
         BGSConstructFormsMap_AddForm((char*)bucket, form, 0, depth);
-        ++this->formCount;
+        ++this->count;
     }
 }
 

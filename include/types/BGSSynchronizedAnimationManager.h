@@ -27,7 +27,7 @@ struct BGSSynchronizedAnimationManager {
     unsigned char _pad_0[0x8];
     void* currentSynchAnimA;                 // 08  // src: FO4_PDB (confidence: medium) (BGSSynchronizedAnimationManager::CurrentSynchAnimA)
     unsigned char _pad_10[0x8];
-    uint32_t synchAnimCount;                 // 18  // src: GUESS (confidence: high) (element count when walking the current synchronized animation array)
+    uint32_t currentSynchAnimsSize;          // 18  // src: FO4_PDB (confidence: high) BGSSynchronizedAnimationManager::CurrentSynchAnimA.iSize (element count of the current synchronized animation array that starts our block)
     unsigned char _pad_1C[0x4];
     uint32_t synchAnimALock;                 // 20  // src: FO4_PDB (confidence: medium) (BGSSynchronizedAnimationManager::SynchAnimALock)
 };

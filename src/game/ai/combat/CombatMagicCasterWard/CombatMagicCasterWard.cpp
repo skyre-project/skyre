@@ -396,7 +396,7 @@ bool CombatMagicCasterWard::CheckForIncomingProjectile(char* owner__p /* src: GU
     SKD_FN(140834b30);
     bool anyTrue = false;  // src: GUESS (medium)
     char* container = (char*)owner->state;  // src: GUESS (low)
-    Struct_140834b30_handleArray* handleArray = (Struct_140834b30_handleArray*)&((CombatState*)container)->anticipatedThreats.data;  // src: GUESS (medium)
+    Struct_140834b30_handleArray* handleArray = (Struct_140834b30_handleArray*)&((CombatState*)container)->anticipatedThreatArray.data;  // src: GUESS (medium)
     if (handleArray) {
         unsigned index = 0;  // src: GUESS (high)
         if (handleArray->unk10) {

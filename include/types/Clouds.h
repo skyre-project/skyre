@@ -38,7 +38,7 @@ struct Clouds : public SkyObject {
     // flat union member was: const Clouds_vtbl* vtbl;                      // classhdr: vtable access
 
     BSGeometry* clouds[32];                   // 10  NiPointer<BSGeometry> [kTotalLayers]
-    uint64_t transTextureHandles[32];         // 110  std::uint64_t [kTotalLayers]  // src: GUESS (confidence: medium) (smart pointers filled by GetTextureFromHandle when loading each transTexture)
+    uint64_t transTextureHandle[32];          // 110  std::uint64_t [kTotalLayers]  // src: FO4_PDB (confidence: high) Clouds::hTransTexture (one handle per layer, loaded and turned into spTransTexture as in FO4)
     NiTexture* transTexture[32];              // 210  NiPointer<NiTexture> [kTotalLayers]
     clib::NiColor colors[32];                 // 310  NiColor [kTotalLayers]
     float alphas[32];                         // 490
@@ -61,7 +61,7 @@ struct Clouds : public SkyObject {
 static_assert(sizeof(Clouds) == 0x520, "Clouds layout");
 static_assert(offsetof(Clouds, root) == 0x08, "Clouds layout");
 static_assert(offsetof(Clouds, clouds) == 0x10, "Clouds layout");
-static_assert(offsetof(Clouds, transTextureHandles) == 0x110, "Clouds layout");
+static_assert(offsetof(Clouds, transTextureHandle) == 0x110, "Clouds layout");
 static_assert(offsetof(Clouds, transTexture) == 0x210, "Clouds layout");
 static_assert(offsetof(Clouds, colors) == 0x310, "Clouds layout");
 static_assert(offsetof(Clouds, alphas) == 0x490, "Clouds layout");

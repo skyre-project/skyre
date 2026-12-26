@@ -16,7 +16,7 @@ struct CombatBehaviorSearchInvestigateDoor {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* path;                              // 00  // src: FO4_PDB (confidence: high) (CombatBehaviorSearchInvestigateDoor::spPath)
     uint32_t searchDoorHandle;               // 08  // src: FO4_PDB (confidence: medium) (CombatBehaviorSearchInvestigateDoor::hSearchDoor)
-    float fadeOutStartTime;                  // 0C  // src: GUESS (confidence: high) (AI timer at the fade out, compared with waitDuration)
-    float waitDuration;                      // 10  // src: GUESS (confidence: high) (set to 3 seconds and compared with the time since the fade out)
+    float fadeTimerStartTime;                // 0C  // src: FO4_PDB (confidence: high) CombatBehaviorSearchInvestigateDoor::FadeTimer.fStartTime (set to the AI time right after FadeOut)
+    float fadeTimerTargetTime;               // 10  // src: FO4_PDB (confidence: high) CombatBehaviorSearchInvestigateDoor::FadeTimer.fTargetTime (set to 3 seconds after FadeOut as in FO4)
 };
-static_assert(offsetof(CombatBehaviorSearchInvestigateDoor, waitDuration) == 0x10, "CombatBehaviorSearchInvestigateDoor layout");
+static_assert(offsetof(CombatBehaviorSearchInvestigateDoor, fadeTimerTargetTime) == 0x10, "CombatBehaviorSearchInvestigateDoor layout");

@@ -16,21 +16,21 @@ struct CombatCoverSearchData {
     SKD_METHOD char* Construct_1408137c0();             // sub_1408137c0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint32_t actor;                          // 00  // src: GUESS (confidence: medium) (constructor stores the attacker handle, saved as an object handle)
-    unsigned char unk04[0x4];                // 04
-    unsigned char actorRadius[0x4];          // 08  // src: GUESS (confidence: high) (constructor stores the actor's GetBoundRadius)
+    uint32_t actorHandle;                    // 00  // src: FO4_PDB (confidence: high) CombatCoverSearchData::hActor (attacker handle set by the constructor and saved first)
+    unsigned char flags[0x4];                // 04  // src: FO4_PDB (confidence: medium) CombatCoverSearchData::Flags (second value saved, set from the cover type given to the constructor)
+    unsigned char actorRadius[0x4];          // 08  // src: FO4_PDB (confidence: high) CombatCoverSearchData::fActorRadius (set from GetBoundRadius and saved after the second value)
     unsigned char actorHeight[0x4];          // 0C  // src: GUESS (confidence: medium) (constructor stores the sneak or standing height of the actor)
-    unsigned char standCoverHeight[0x1];     // 10  // src: GUESS (confidence: medium) (standing height quantized to navmesh units)
-    unsigned char crouchCoverHeight[0x3];    // 11  // src: GUESS (confidence: medium) (current actor height quantized to navmesh units)
+    unsigned char actorStandCoverHeight[0x1]; // 10  // src: FO4_PDB (confidence: high) CombatCoverSearchData::ucActorStandCoverHeight (quantized standing height of the actor)
+    unsigned char actorCrouchCoverHeight[0x3]; // 11  // src: FO4_PDB (confidence: medium) CombatCoverSearchData::ucActorCrouchCoverHeight (quantized sneak height when the actor can sneak)
     unsigned char minDistance[0x4];          // 14  // src: GUESS (confidence: medium) (the search copies it to its minDistance field)
     unsigned char maxDistance[0x4];          // 18  // src: GUESS (confidence: medium) (the search copies it to its maxDistance field)
-    unsigned char actorLocation[0xC];        // 1C  // src: GUESS (confidence: high) (constructor copies the actor's location)
-    unsigned char threatLocation[0x10];      // 28  // src: GUESS (confidence: high) (constructor copies the target's location)
-    void* secondaryThreats;                  // 38  // src: GUESS (confidence: medium) (array the constructor fills with other targets' last seen locations)
+    unsigned char actorLocation[0xC];        // 1C  // src: FO4_PDB (confidence: high) CombatCoverSearchData::ActorLocation (copied from the actor position)
+    unsigned char threatLocation[0x10];      // 28  // src: FO4_PDB (confidence: high) CombatCoverSearchData::ThreatLocation (copied from the target position)
+    void* secondaryThreatArray;              // 38  // src: FO4_PDB (confidence: high) CombatCoverSearchData::SecondaryThreatArray (array of last seen target locations saved after the positions)
     uint32_t unk40;                          // 40
     unsigned char _pad_44[0x4];
-    uint32_t secondaryThreatCount;           // 48  // src: GUESS (confidence: medium) (element count of the location array, saved before its elements)
+    uint32_t secondaryThreatArraySize;       // 48  // src: FO4_PDB (confidence: high) CombatCoverSearchData::SecondaryThreatArray.iSize (element count of that array)
     unsigned char _pad_4C[0x4];
-    void* aimController;                     // 50  // src: GUESS (confidence: medium) (reference counted aim controller, cloned from the previous one)
+    void* aimController;                     // 50  // src: FO4_PDB (confidence: high) CombatCoverSearchData::spAimController (aim controller copied from the previous one and saved last)
 };
 static_assert(offsetof(CombatCoverSearchData, aimController) == 0x50, "CombatCoverSearchData layout");

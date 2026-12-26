@@ -14,12 +14,12 @@ struct BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo(); // slot 000 (no vtable struct)
 
-    uint32_t bitCount;                        // 08  std::uint32_t  // src: GUESS (confidence: high) (adds 6 opcode bits, 9 count bits and each argument's bit stream size)
+    uint32_t numInstructionBits;              // 08  std::uint32_t  // src: FO4_PDB (confidence: high) CountInstructionInfo::uiNumInstructionBits (running total of instruction bits; first of a run of fields in the same order)
     unsigned char _pad_C[0x4];
-    uint32_t fixedArgumentCount;              // 10  std::uint32_t  // src: GUESS (confidence: medium) (set per instruction; only arguments below it are sized, jump target excluded)
-    uint32_t argumentIndex;                   // 14  std::uint32_t  // src: GUESS (confidence: high) (reset per instruction, raised once per argument visit)
-    uint32_t unk18;                           // 18  std::uint32_t
-    uint32_t unk1C;                           // 1C  std::uint32_t
+    uint32_t numOutputArgs;                   // 10  std::uint32_t  // src: FO4_PDB (confidence: medium) CountInstructionInfo::uiNumOutputArgs (per-instruction count of arguments sized directly; same position)
+    uint32_t curArg;                          // 14  std::uint32_t  // src: FO4_PDB (confidence: high) CountInstructionInfo::uiCurArg (reset per instruction and raised per argument visit; same position in the run)
+    uint32_t localVarBitCount;                // 18  std::uint32_t  // src: FO4_PDB (confidence: high) CountInstructionInfo::uiLocalVarBitCount (filled from the stream local variable bit width; same position in the run)
+    uint32_t memberVarBitCount;               // 1C  std::uint32_t  // src: FO4_PDB (confidence: high) CountInstructionInfo::uiMemberVarBitCount (filled from the stream member variable bit width; same position in the run)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int sub_1414dbac0(int opcode /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */); // sub_1414dbac0
@@ -28,8 +28,8 @@ struct BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo {
 };
 
 static_assert(sizeof(BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo) == 0x20, "BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo, bitCount) == 0x08, "BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo, fixedArgumentCount) == 0x10, "BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo, argumentIndex) == 0x14, "BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo, unk18) == 0x18, "BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo, unk1C) == 0x1C, "BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo, numInstructionBits) == 0x08, "BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo, numOutputArgs) == 0x10, "BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo, curArg) == 0x14, "BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo, localVarBitCount) == 0x18, "BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo, memberVarBitCount) == 0x1C, "BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo layout");

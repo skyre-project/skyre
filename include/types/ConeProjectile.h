@@ -325,7 +325,7 @@ static_assert(offsetof(ConeProjectile, pad9C) == 0x9C, "ConeProjectile layout");
 static_assert(offsetof(ConeProjectile, impacts) == 0xA0, "ConeProjectile layout");
 static_assert(offsetof(ConeProjectile, followOffset) == 0xB0, "ConeProjectile layout");
 static_assert(offsetof(ConeProjectile, unk0E4) == 0xE4, "ConeProjectile layout");
-static_assert(offsetof(ConeProjectile, phantom) == 0xE8, "ConeProjectile layout");
+static_assert(offsetof(ConeProjectile, collisionObject) == 0xE8, "ConeProjectile layout");
 static_assert(offsetof(ConeProjectile, phantomLock) == 0xF0, "ConeProjectile layout");
 static_assert(offsetof(ConeProjectile, velocity) == 0xF8, "ConeProjectile layout");
 static_assert(offsetof(ConeProjectile, linearVelocity) == 0x104, "ConeProjectile layout");

@@ -436,7 +436,7 @@ int FileFinder::LookForFile(char* filePath /* src: GUESS (high) */, unsigned fla
         unsigned prefixCount = searchTable->searchPrefixCount;  // src: GUESS (medium)
         if (prefixCount != 0) {
             unsigned idx = 0;  // src: GUESS (medium)
-            char** prefixes = (char**)searchTable->searchPrefixes;  // src: GUESS (medium)
+            char** prefixes = (char**)searchTable->paths;  // src: GUESS (medium)
             char candidate[272];  // src: GUESS (medium) -- prefix + path buffer, MAX_PATH sized
             do {
                 char* prefix = ((char**)prefixes)[(unsigned long long)idx];  // src: GUESS (medium)

@@ -151,7 +151,7 @@ int NiBSplineBasisData::SaveBinary_140f76670(void* owner__p /* src: GUESS (low) 
     NiObject_LoadBinary();
     NiBinaryStream* target = owner->iStr;  // src: GUESS (low)
     int count = 4;  // src: GUESS (medium)
-    int result = (((int (*)(void*, char*, int, int*, int))target->_readFn))(target, (char*)(&this->unk10), 4, &count, 1);  // src: GUESS (medium)
+    int result = (((int (*)(void*, char*, int, int*, int))target->_readFn))(target, (char*)(&this->basisDegree3Quantity), 4, &count, 1);  // src: GUESS (medium)
     *(int*)&target->_absoluteCurrentPos += result;
     return result;
 }
@@ -164,7 +164,7 @@ void NiBSplineBasisData::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     NiObject_SaveBinary();
     NiBinaryStream* owner = ctx->oStr;  // src: GUESS (low)
     int elemSize = 4;  // src: GUESS (low)
-    int written = ((int (*)(void*, void*, int, int*, int))(owner->_writeFn))(owner, &this->unk10, 4, &elemSize, 1);  // src: GUESS (low)
+    int written = ((int (*)(void*, void*, int, int*, int))(owner->_writeFn))(owner, &this->basisDegree3Quantity, 4, &elemSize, 1);  // src: GUESS (low)
     *(int*)&owner->_absoluteCurrentPos += written;
     return;  // src: GUESS (low)
 }
@@ -176,7 +176,7 @@ bool NiBSplineBasisData::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
     NiBSplineBasisData* other = (NiBSplineBasisData*)pkObject;
     bool isEqual = this->NiObject::IsEqual(other);  // src: GUESS (medium)
     if (isEqual)
-        return other->unk10 == this->unk10;
+        return other->basisDegree3Quantity == this->basisDegree3Quantity;
     return isEqual;  // src: GUESS (low)
 }
 
@@ -202,11 +202,11 @@ NiBSplineBasisData* NiBSplineBasisData::Construct() {
     SKD_FN(140f769a0);
     NiObject_ctor(this);
     (*(void**)this) = NiBSplineBasisData_vftable;
-    this->unk10 = 0;
-    // unk24..unk2C are in the header now; the stores below use the named members
-    this->unk28 = 0;
-    this->unk24 = 0xBF800000u;
-    this->unk2C = 3;
+    this->basisDegree3Quantity = 0;
+    // basisDegree3LastTime..basisDegree3Max are in the header now; the stores below use the named members
+    this->basisDegree3Min = 0;
+    this->basisDegree3LastTime = 0xBF800000u;
+    this->basisDegree3Max = 3;
     return this;
 }
 

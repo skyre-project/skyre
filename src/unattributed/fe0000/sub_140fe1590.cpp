@@ -35,7 +35,7 @@ __forceinline NiAVObject* RandomObject(const ni::ObjectArray<NiAVObject>& object
 extern "C" void sub_140fe1590(BSPSysArrayEmitter* self /* src: GUESS (high) */, ni_math::Point3* position /* src: GUESS (high) */,
                               ni_math::Point3* direction /* src: GUESS (high) */) {
     using namespace ni_math;
-    const NiAVObject* const object = RandomObject((const ni::ObjectArray<NiAVObject>&)self->avObjects);
+    const NiAVObject* const object = RandomObject((const ni::ObjectArray<NiAVObject>&)self->objects);
     if (self->type == kEmitterType_None || !object) {
         *position = NiPoint3_ZERO;
         return;

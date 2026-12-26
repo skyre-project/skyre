@@ -207,7 +207,7 @@ bool MovementPlannerAgentNavmeshBounds::CheckVelocity(float* a2, float* a3, void
     (void)a4;
     bool res = true;
     float maxDist = a6;
-    if (a6 > 0.0f && this->boundPolygonCount != 0) {
+    if (a6 > 0.0f && this->currentObstaclesSize != 0) {
         uint32_t idx = 0;
         do {
             if (!res)
@@ -320,7 +320,7 @@ bool MovementPlannerAgentNavmeshBounds::CheckVelocity(float* a2, float* a3, void
                 }
             }
             ++idx;
-        } while (idx < this->boundPolygonCount);
+        } while (idx < this->currentObstaclesSize);
     }
     return res;
 }

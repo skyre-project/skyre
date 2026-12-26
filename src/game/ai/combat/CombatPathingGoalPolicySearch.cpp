@@ -239,19 +239,19 @@ L10:
 void* CombatPathingGoalPolicySearch::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(1408c9a50);
     CombatPathingGoalPolicySearch* src /* src: GUESS (medium) */ = this;
-    unsigned header /* src: GUESS (medium) */ = src->searchVolumeOwnerHandle;
+    unsigned header /* src: GUESS (medium) */ = src->actorHandle;
     buf->WriteObjectHandle(&header, 0);
     unsigned count /* src: GUESS (high) */;
-    char* recordsField /* src: GUESS (low) */ = (char*)&src->unk10;
+    char* recordsField /* src: GUESS (low) */ = (char*)&src->ignoreLocationArray;
     if (recordsField == 0)
         count = 0;
     else
-        count = src->pointCount;
+        count = src->ignoreLocationArraySize;
     BGSSaveGameBuffer_SaveVariableSizedValue(buf, count);
     if (count) {
         size_t byteOff /* src: GUESS (high) */ = 0;
         do {
-            ((Emit5Fn)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, (char*)src->unk10 + byteOff, 12u, 4, 0);
+            ((Emit5Fn)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, (char*)src->ignoreLocationArray + byteOff, 12u, 4, 0);
             byteOff += 12;
             --count;
         } while (count);
@@ -266,11 +266,11 @@ void* CombatPathingGoalPolicySearch::LoadGame(BGSLoadGameBuffer* apLoadGameBuffe
     CombatPathingGoalPolicySearch* obj /* src: GUESS (medium) */ = this;
     apLoadGameBuffer->LoadFormID_140442b40((unsigned int*)obj);
     unsigned count = apLoadGameBuffer->ReadVarCount();  // src: GUESS (high) record count prefix
-    BSTArray12_Resize(&obj->unk10, count);
+    BSTArray12_Resize(&obj->ignoreLocationArray, count);
     if (count) {
         u64 offset = 0;  // src: GUESS (high) byte offset into record array
         do {
-            apLoadGameBuffer->LoadDataEndian((char*)obj->unk10 + offset, 12);
+            apLoadGameBuffer->LoadDataEndian((char*)obj->ignoreLocationArray + offset, 12);
             offset += 12;
             --count;
         } while (count);
@@ -284,7 +284,7 @@ long long CombatPathingGoalPolicySearch::sub_1408c9bc0(void* arPolicy__p) {
     SKD_FN(1408c9bc0);
     CombatPathingGoalPolicySearch* dst /* src: GUESS (medium) */ = this;
     Struct_1408c9bc0_src* arPolicy /* name src: FO4_PDB */ = (Struct_1408c9bc0_src*)arPolicy__p;
-    dst->searchVolumeOwnerHandle = arPolicy->unk00;
+    dst->actorHandle = arPolicy->unk00;
     Struct_1408c9bc0_newRef* newRef = (Struct_1408c9bc0_newRef*)arPolicy->unk08;  // src: GUESS (medium)
     Struct_1408c9bc0_oldRef* oldRef = (Struct_1408c9bc0_oldRef*)dst->losGridMap;  // src: GUESS (medium)
     if ((char*)newRef != (char*)oldRef) {
@@ -295,7 +295,7 @@ long long CombatPathingGoalPolicySearch::sub_1408c9bc0(void* arPolicy__p) {
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk80, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
-    BSTArray_CopyTo_f8520(&arPolicy->unk10, &dst->unk10);
+    BSTArray_CopyTo_f8520(&arPolicy->unk10, &dst->ignoreLocationArray);
     dst->searchLocation = arPolicy->unk28;
     dst->unk2C = arPolicy->unk2C;
     dst->unk30 = arPolicy->unk30;

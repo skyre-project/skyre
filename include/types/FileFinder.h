@@ -26,7 +26,7 @@ struct FileFinder {
     static SKD_METHOD void DeleteFileNameList(void* list__p); // sub_140eb3930
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* searchPrefixes;                    // 00  // src: GUESS (confidence: high) (array of strings put in front of the path while looking for the file)
+    void* paths;                             // 00  // src: FO4_PDB (confidence: high) FileFinder::PathA (array of path prefixes tried in LookForFile in both games)
     unsigned char _pad_8[0x8];
     uint32_t searchPrefixCount;              // 10  // src: GUESS (confidence: high) (number of prefixes tried in LookForFile)
 };

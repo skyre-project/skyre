@@ -28,11 +28,11 @@ struct _A0xf5a7a308__PrintPapyrusObjectsToConsole : public BSScript__IForEachScr
 
     // flat union member was: const _A0xf5a7a308__PrintPapyrusObjectsToConsole_vtbl* vtbl; // classhdr: vtable access
 
-    void* virtualMachine;                     // 08  // src: GUESS (confidence: high) (script VM, called to read each variable of an object; reference released on destruction)
+    void* vm;                                 // 08  // src: FO4_PDB (confidence: medium) PrintPapyrusObjectsToConsole::pvm (reference-counted script machine before the printed flag, as in Fallout 4)
     bool hasPrintedVariables;                 // 10  // src: GUESS (confidence: high) (set once any object printed a variable)
     unsigned char _pad_11[0x7];
 };
 
 static_assert(sizeof(_A0xf5a7a308__PrintPapyrusObjectsToConsole) == 0x18, "_A0xf5a7a308__PrintPapyrusObjectsToConsole layout");
-static_assert(offsetof(_A0xf5a7a308__PrintPapyrusObjectsToConsole, virtualMachine) == 0x08, "_A0xf5a7a308__PrintPapyrusObjectsToConsole layout");
+static_assert(offsetof(_A0xf5a7a308__PrintPapyrusObjectsToConsole, vm) == 0x08, "_A0xf5a7a308__PrintPapyrusObjectsToConsole layout");
 static_assert(offsetof(_A0xf5a7a308__PrintPapyrusObjectsToConsole, hasPrintedVariables) == 0x10, "_A0xf5a7a308__PrintPapyrusObjectsToConsole layout");

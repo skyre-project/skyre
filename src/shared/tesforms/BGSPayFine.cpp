@@ -61,7 +61,7 @@ long long BGSPayFine::Construct_140530b80(TESObjectREFR* refA /* src: GUESS (med
     unsigned resolvedId;  // src: GUESS (medium)
     int formIdA;  // src: GUESS (medium)
     int formIdB;  // src: GUESS (medium)
-    record->unk00 = 0;
+    record->criminalHandle = 0;
     if (!refA || (refA->_refCount & 0x3FF) != 0) {
         CreateRefHandle(&resolvedId, refA);
         formIdA = resolvedId;
@@ -76,7 +76,7 @@ long long BGSPayFine::Construct_140530b80(TESObjectREFR* refA /* src: GUESS (med
         formIdB = BSUntypedPointerHandle_16_10_hNull;
     }
     *(int*)((long long)record + 4) = formIdB;
-    record->crimeGold = slot;
+    record->crimeGoldPaid = slot;
     record->crimeGroup = payload;
     return (long long)record;  // src: GUESS (low)
 }

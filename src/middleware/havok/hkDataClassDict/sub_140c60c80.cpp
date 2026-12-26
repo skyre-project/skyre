@@ -34,7 +34,7 @@ extern "C" int sub_140c60c80(hkDataClassDict* self /* src: GUESS (medium) */, vo
     int unk48, index, innerIndex;
     char* unk40;
     if (nameIn) {
-        unk10 = (Struct_140c60c80_v4*)((Struct_140c60c80_v3_unk10*)self->unk10)->unk10;
+        unk10 = (Struct_140c60c80_v4*)((Struct_140c60c80_v3_unk10*)self->world)->unk10;
         v5 = hkCachedHashMap_getWithDefault(&unk10->unk78, nameIn, 0);
         if (!v5) {
             v5 = ((void* (*)(void*))hkString_strDup_a5e80)(nameIn);
@@ -46,11 +46,11 @@ extern "C" int sub_140c60c80(hkDataClassDict* self /* src: GUESS (medium) */, vo
     if (!unk28)
         return -1;
     while (1) {
-        unk48 = unk28->unk48;
+        unk48 = unk28->memberInfoSize;
         index = 0;
         innerIndex = 0;
         if (unk48 > 0) {
-            unk40 = (char*)(void*)unk28->unk40;
+            unk40 = (char*)(void*)unk28->memberInfo;
             while (*(void**)unk40 != v5) {
                 ++index;
                 ++innerIndex;
@@ -61,7 +61,7 @@ extern "C" int sub_140c60c80(hkDataClassDict* self /* src: GUESS (medium) */, vo
             goto found;
         }
     next:
-        unk28 = (hkDataClassDict*)(void*)unk28->unk28;
+        unk28 = (hkDataClassDict*)(void*)unk28->parent;
         if (!unk28)
             return -1;
     }

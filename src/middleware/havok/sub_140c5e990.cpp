@@ -93,15 +93,15 @@ extern "C" int sub_140c5e990(StructArrayImplementation* self, Struct_140c5e990_a
 
     if (memberInfo->unk18 == 0)
         return -1;
-    if (self->unk18 == ((int)self->unk1C & 0x3fffffff))
-        hkArrayUtil_reserveMore((void***)self->unk30, (ArrData*)&self->unk10, 0x10);
+    if (self->memberDataSize == ((int)self->memberDataCapacityAndFlags & 0x3fffffff))
+        hkArrayUtil_reserveMore((void***)self->world, (ArrData*)&self->memberDataData, 0x10);
     index = 0;
-    newSlot = (char*)&((Struct_140c5e990_unk10_el*)self->unk10)[(long long)self->unk18];
+    newSlot = (char*)&((Struct_140c5e990_unk10_el*)self->memberDataData)[(long long)self->memberDataSize];
     if (newSlot)
         *(void**)newSlot = 0;
-    int old = self->unk18;
-    memberSlot = (Struct_140c5e990_v9*)&((Struct_140c5e990_unk10_el*)self->unk10)[(long long)old];
-    self->unk18 = old + 1;
+    int old = self->memberDataSize;
+    memberSlot = (Struct_140c5e990_v9*)&((Struct_140c5e990_unk10_el*)self->memberDataData)[(long long)old];
+    self->memberDataSize = old + 1;
     memberSlot->unk00 = memberInfo->unk00;
     unk10 = memberInfo->unk08->unk10;
     hkDataClassImpl* obj = (hkDataClassImpl*)self->unk20;
@@ -110,7 +110,7 @@ extern "C" int sub_140c5e990(StructArrayImplementation* self, Struct_140c5e990_a
         v12 = (char*)hkCachedHashMap_getWithDefault(dataWorld->unk10 + 8, unk10, nullptr);
     else
         v12 = 0;
-    v13 = (Struct_140c5e990_v13*)hkDataArrayDict_create(self->unk30, memberInfo->unk18, v12, memberInfo->unk1C, 0);
+    v13 = (Struct_140c5e990_v13*)hkDataArrayDict_create(self->world, memberInfo->unk18, v12, memberInfo->unk1C, 0);
     memberSlot->unk08 = v13;
     ++v13->unk0C;
     (*(void (**)(void*, int))(*(char**)memberSlot->unk08 + 0x20))(memberSlot->unk08, arraySize);
@@ -142,5 +142,5 @@ extern "C" int sub_140c5e990(StructArrayImplementation* self, Struct_140c5e990_a
             ++index;
         } while (index < arraySize);
     }
-    return self->unk18 - 1;
+    return self->memberDataSize - 1;
 }

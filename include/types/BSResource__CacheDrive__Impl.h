@@ -38,7 +38,7 @@ struct BSResource__CacheDrive__Impl {
     uint32_t refCount;                        // 50  std::uint32_t  // src: FO4_PDB +0x50 (old: unk50)
     unsigned char _pad_54[0x4];
     void* owner;                              // 58  // src: FO4_PDB +0x58 (old: unk58)
-    void* semaphoreHandle;                    // 60  // src: GUESS (confidence: high) +0x60 (old: unk60)
+    void* exitSema;                           // 60  // src: FO4_PDB (confidence: high) Impl::ExitSema (sits between owner and task in a run of members that all agree)
     void* task;                               // 68  // src: FO4_PDB +0x68 (old: unk68)
     uint32_t state;                           // 70  std::uint32_t  // src: FO4_PDB +0x70 (old: unk70)
     uint32_t initialTargetPriority;           // 74  std::uint32_t  // src: FO4_PDB +0x74 (old: unk74)
@@ -68,7 +68,7 @@ static_assert(offsetof(BSResource__CacheDrive__Impl, pad4A) == 0x4A, "BSResource
 static_assert(offsetof(BSResource__CacheDrive__Impl, pad4C) == 0x4C, "BSResource__CacheDrive__Impl layout");
 static_assert(offsetof(BSResource__CacheDrive__Impl, refCount) == 0x50, "BSResource__CacheDrive__Impl layout");
 static_assert(offsetof(BSResource__CacheDrive__Impl, owner) == 0x58, "BSResource__CacheDrive__Impl layout");
-static_assert(offsetof(BSResource__CacheDrive__Impl, semaphoreHandle) == 0x60, "BSResource__CacheDrive__Impl layout");
+static_assert(offsetof(BSResource__CacheDrive__Impl, exitSema) == 0x60, "BSResource__CacheDrive__Impl layout");
 static_assert(offsetof(BSResource__CacheDrive__Impl, task) == 0x68, "BSResource__CacheDrive__Impl layout");
 static_assert(offsetof(BSResource__CacheDrive__Impl, state) == 0x70, "BSResource__CacheDrive__Impl layout");
 static_assert(offsetof(BSResource__CacheDrive__Impl, initialTargetPriority) == 0x74, "BSResource__CacheDrive__Impl layout");

@@ -17,17 +17,17 @@ struct Projectile__ImpactData {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0xC];
-    float unk0C;                             // 0C
-    float unk10;                             // 10
-    float unk14;                             // 14
-    uint32_t targetHandle;                   // 18  // src: GUESS (confidence: medium) (handle resolved to the hit reference whose 3D holds the bone and world object)
+    float normalX;                           // 0C  // src: FO4_PDB (confidence: high) ImpactData::kNormal.x (negated as the direction passed to the closest bone search in both games)
+    float normalY;                           // 10  // src: FO4_PDB (confidence: high) ImpactData::kNormal.y (negated as the direction passed to the closest bone search in both games)
+    float normalZ;                           // 14  // src: FO4_PDB (confidence: high) ImpactData::kNormal.z (negated as the direction passed to the closest bone search in both games)
+    uint32_t collideeHandle;                 // 18  // src: FO4_PDB (confidence: high) ImpactData::hCollidee (handle resolved to the hit reference in FindClosestBone and SaveGame)
     unsigned char _pad_1C[0x4];
-    char* targetWorldObject;                 // 20  // src: GUESS (confidence: high) (Havok world object of the target, saved as its index in the target's 3D)
+    char* colObj;                            // 20  // src: FO4_PDB (confidence: high) ImpactData::spColObj (tested with the hit reference before its world object index is saved)
     uint64_t materialType;                   // 28  // src: FO4_PDB (confidence: medium) (Projectile::ImpactData::pMaterialType)
     unsigned char _pad_30[0x8];
     void* closestBone;                       // 38  // src: FO4_PDB (confidence: medium) (Projectile::ImpactData::spClosestBone)
     unsigned char _pad_40[0x4];
     int16_t targetWorldObjectCount;          // 44  // src: FO4_PDB (confidence: medium) (Projectile::ImpactData::sTargetWorldObjectCount)
-    int16_t targetWorldObjectIndex;          // 46  // src: GUESS (confidence: high) (set by GetHavokWorldObjectIndexInSceneGraph, used to find the object on load)
+    int16_t targetWorldObjectIndex;          // 46  // src: FO4_PDB (confidence: high) ImpactData::sTargetWorldObjectIndex (second 16-bit value saved after the world object count)
 };
 static_assert(offsetof(Projectile__ImpactData, targetWorldObjectIndex) == 0x46, "Projectile__ImpactData layout");

@@ -21,7 +21,7 @@ struct CombatBehaviorDynamicConditionalNode {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* childThread;                       // 00  // src: FO4_PDB (confidence: medium) (CombatBehaviorDynamicConditionalNode::pChildThread)
-    float timerStartTime;                    // 08  // src: GUESS (confidence: medium) (AI timer start, compared with the interval in Update)
-    float checkInterval;                     // 0C  // src: GUESS (confidence: high) (the condition is tested again once this much time has passed)
+    float updateTimerStartTime;              // 08  // src: FO4_PDB (confidence: high) CombatBehaviorDynamicConditionalNode::UpdateTimer.fStartTime (loaded as a timer and restarted in Update)
+    float updateTimerTargetTime;             // 0C  // src: FO4_PDB (confidence: high) CombatBehaviorDynamicConditionalNode::UpdateTimer.fTargetTime (interval kept when Update restarts the timer)
 };
-static_assert(offsetof(CombatBehaviorDynamicConditionalNode, checkInterval) == 0xC, "CombatBehaviorDynamicConditionalNode layout");
+static_assert(offsetof(CombatBehaviorDynamicConditionalNode, updateTimerTargetTime) == 0xC, "CombatBehaviorDynamicConditionalNode layout");

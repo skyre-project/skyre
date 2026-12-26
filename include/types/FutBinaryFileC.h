@@ -46,11 +46,11 @@ struct FutBinaryFileC {
 
     // flat union member was: const FutBinaryFileC_vtbl* vtbl;              // classhdr: vtable access
 
-    int8_t fileName;                          // 08  std::int8_t  // src: GUESS (confidence: high) (string assigned from the name passed to openForOverwrite and used in error messages)
+    int8_t fname;                             // 08  std::int8_t  // src: FO4_PDB (confidence: high) FutBinaryFileC::m_fname (string cleared in close and copied into error messages in both games)
     unsigned char _pad_9[0xF];
     int64_t unk18;                            // 18  std::int64_t
     int64_t fileNameCapacity;                 // 20  std::int64_t  // src: GUESS (confidence: medium) (capacity word of the string at +0x08: 15 at start, tested against 16 for heap storage)
-    void* fileId;                             // 28  // src: GUESS (confidence: high) (string set by changeFileId and written out as the header of a new file)
+    void* fileId;                             // 28  // src: FO4_PDB (confidence: high) FutBinaryFileC::fileId (second string, assigned in the constructor and written as the header in both games)
     unsigned char _pad_30[0x8];
     void* fileIdLength;                       // 38  // src: GUESS (confidence: high) (length word of the file ID string, passed to writeHeader as the byte count)
     int64_t fileIdCapacity;                   // 40  std::int64_t  // src: GUESS (confidence: high) (capacity word of the file ID string; 16 or more means heap storage)
@@ -66,7 +66,7 @@ struct FutBinaryFileC {
 };
 
 static_assert(sizeof(FutBinaryFileC) == 0x50, "FutBinaryFileC layout");
-static_assert(offsetof(FutBinaryFileC, fileName) == 0x08, "FutBinaryFileC layout");
+static_assert(offsetof(FutBinaryFileC, fname) == 0x08, "FutBinaryFileC layout");
 static_assert(offsetof(FutBinaryFileC, unk18) == 0x18, "FutBinaryFileC layout");
 static_assert(offsetof(FutBinaryFileC, fileNameCapacity) == 0x20, "FutBinaryFileC layout");
 static_assert(offsetof(FutBinaryFileC, fileId) == 0x28, "FutBinaryFileC layout");

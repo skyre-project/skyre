@@ -159,7 +159,7 @@ ImageSpaceEffectGetHit* ImageSpaceEffectGetHit::Construct() {
         this->ImageSpaceEffect::Construct();
         // store the class vtable pointer at offset 0
         (*(void**)this) = ImageSpaceEffectGetHit_vftable;
-        EHVectorConstructorIterator(&this->unk98[0], 0x20, 3, sub_14043df10, ReleaseRefCountedSlot_54ed0);
+        EHVectorConstructorIterator(&this->buffers[0], 0x20, 3, sub_14043df10, ReleaseRefCountedSlot_54ed0);
         // +0x40 is the effectTextures array member
         NiTArray_SetSize(&this->effectTextures, 5u);
     } catch (...) {
@@ -230,7 +230,7 @@ void ImageSpaceEffectGetHit::ReleaseMembers() {
         ((void**)base->effectParams.data)[3] = 0;
     }
     // Destroy the 0x20-byte element array at +0x98 (3 entries) before the base teardown.
-    CRT_EHVectorDestructorIterator(base->unk98, 0x20, 3, ReleaseRefCountedSlot_54ed0);
+    CRT_EHVectorDestructorIterator(base->buffers, 0x20, 3, ReleaseRefCountedSlot_54ed0);
     base->Destruct();
 }
 
@@ -292,7 +292,7 @@ void ImageSpaceEffectGetHit::Setup(ImageSpaceManager* mgr__p /* src: GUESS (medi
 // sub_141582fc0: update three linked-slot pointers in the record at [this+0x48] with 16-bit count tracking.
 void ImageSpaceEffectGetHit::BorrowTextures(ImageSpaceEffectParam* param) {
     SKD_FN(141582fc0);
-    Struct_141554f40* slot = (Struct_141554f40*)&this->unk98[0];  // src: GUESS (medium) [retyped slot -> Struct_141554f40: GUESS (confidence: low), read off the code]
+    Struct_141554f40* slot = (Struct_141554f40*)&this->buffers[0];  // src: GUESS (medium) [retyped slot -> Struct_141554f40: GUESS (confidence: low), read off the code]
     sub_141554f40(slot, 0x13);  // BSTextureRef::Reset on the slot before relinking
     ImageSpaceEffectTextureSlotBlock* data;  // src: GUESS (medium)
     if (this->effectTextures.freeIdx > 2) {

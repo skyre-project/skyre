@@ -142,7 +142,7 @@ StructArrayImplementation* StructArrayImplementation__Object::Destruct_140c5e0e0
 // sub_140c5f610: look up object in a1->table[ sub_140c5ec50(a1->owner, a2) ] and tail-dispatch vfunc +0xB8 with a1->+0x18
 long long StructArrayImplementation__Object::GetElement(void* handle /* name src: FO4_PDB */) {
     SKD_FN(140c5f610);
-    hkDataArrayImpl* /* src: FO4_PDB */ v3 = (hkDataArrayImpl*)*(char**)((char*)this->impl->unk10 + 0x10LL * (long long)(int)this->impl->StructArrayImplementation::_findOrAdd(handle) + 8);
+    hkDataArrayImpl* /* src: FO4_PDB */ v3 = (hkDataArrayImpl*)*(char**)((char*)this->impl->memberDataData + 0x10LL * (long long)(int)this->impl->StructArrayImplementation::_findOrAdd(handle) + 8);
     return (long long)v3->asArray((unsigned int)this->index);
 }
 
@@ -150,8 +150,8 @@ long long StructArrayImplementation__Object::GetElement(void* handle /* name src
 void* StructArrayImplementation__Object::SetValueForKey(Opaque_140c5f6c0_value* value /* src: GUESS (low) */, void* key /* src: GUESS (low) */) {
     SKD_FN(140c5f6c0);
     int idx = this->impl->_findOrAdd(key);  // src: GUESS (medium) lookup of key in impl
-    // impl->unk10 is an array of 16-byte entries; the object pointer sits at entry+8
-    char* arr = (char*)this->impl->unk10;  // src: GUESS (medium) entry array base
+    // impl->memberDataData is an array of 16-byte entries; the object pointer sits at entry+8
+    char* arr = (char*)this->impl->memberDataData;  // src: GUESS (medium) entry array base
     hkDataArrayImpl* /* src: FO4_PDB */ obj = (hkDataArrayImpl*)*(char**)(arr + (long long)idx * 16 + 8);  // src: GUESS (medium) entry object
     // slot 0x78 = vtbl index 0x0F; the entry's vtable has no typed signature in our headers, so keep the cast
     (*(void (**)(void*, void*, unsigned))(*(char**)obj + 0x78))(obj, value, this->index);
@@ -163,7 +163,7 @@ void* StructArrayImplementation__Object::SetValueForKey(Opaque_140c5f6c0_value* 
 long long StructArrayImplementation__Object::GetValueForKey(void* key /* src: GUESS (low) */) {
     SKD_FN(140c5f730);
     int idx = this->impl->_findOrAdd(key);  // src: GUESS (medium) entry index from FindKeyIndex
-    char* tbl = (char*)this->impl->unk10;  // src: GUESS (medium) entry table pointer
+    char* tbl = (char*)this->impl->memberDataData;  // src: GUESS (medium) entry table pointer
     char* obj = *(char**)(tbl + (long long)idx * 16 + 8);  // src: GUESS (medium) entry's object
     unsigned int arg = this->index;  // src: GUESS (medium) passed as u32 to the slot
     return (*(long long (**)(void*, unsigned int))(*(char**)obj + 0x98))(obj, arg);
@@ -173,8 +173,8 @@ long long StructArrayImplementation__Object::GetValueForKey(void* key /* src: GU
 // sub_140c5f7e0: resolve child object via sub_140c5ec50 and dispatch vtable+0x88 with a 32-bit field.
 long long StructArrayImplementation__Object::GetFieldValue(void* handle /* name src: FO4_PDB */) {
     SKD_FN(140c5f7e0);
-    // impl->unk10 holds the child table; each entry is 0x10 bytes with the child pointer at +8
-    hkDataArrayImpl* child = *(hkDataArrayImpl**)&((Struct_140c5f7e0_unk10*)&((unsigned long long(*)[2])this->impl->unk10)[(long long)(int)this->impl->StructArrayImplementation::_findOrAdd(handle)])->unk08;  // src: GUESS (medium)
+    // impl->memberDataData holds the child table; each entry is 0x10 bytes with the child pointer at +8
+    hkDataArrayImpl* child = *(hkDataArrayImpl**)&((Struct_140c5f7e0_unk10*)&((unsigned long long(*)[2])this->impl->memberDataData)[(long long)(int)this->impl->StructArrayImplementation::_findOrAdd(handle)])->unk08;  // src: GUESS (medium)
     return (long long)(int)child->asInt((unsigned int)this->index);
 }
 
@@ -183,8 +183,8 @@ long long StructArrayImplementation__Object::GetFieldValue(void* handle /* name 
 long long StructArrayImplementation__Object::LookupEntryAndDispatch(void* handle /* name src: FO4_PDB */) {
     SKD_FN(140c5f8d0);
     int idx = this->impl->_findOrAdd(handle);  // src: GUESS (medium)
-    // unk10 is the entry table base; each entry is 16 bytes with the object pointer at +8
-    Struct_140c5f8d0_obj* obj = (Struct_140c5f8d0_obj*)((Struct_140c5f8d0_unk10_el*)this->impl->unk10)[(long long)idx].unk08;  // src: GUESS (medium)
+    // memberDataData is the entry table base; each entry is 16 bytes with the object pointer at +8
+    Struct_140c5f8d0_obj* obj = (Struct_140c5f8d0_obj*)((Struct_140c5f8d0_unk10_el*)this->impl->memberDataData)[(long long)idx].unk08;  // src: GUESS (medium)
     typedef long long (*VFn)(void*, unsigned int);
     return (long long)((hkDataArrayImpl*)obj)->asObject(this->index);
 }
@@ -193,8 +193,8 @@ long long StructArrayImplementation__Object::LookupEntryAndDispatch(void* handle
 __int64 StructArrayImplementation__Object::GetEntryField(__int64 handle /* name src: FO4_PDB */) {
     SKD_FN(140c5f9e0);
     int slot = this->impl->_findOrAdd((void*)handle);  // src: GUESS (low)
-    // unk10 is an array with 16-byte stride; the entry pointer sits at +8 of each slot.
-    hkDataArrayImpl* /* src: FO4_PDB */ entry = (hkDataArrayImpl*)*(char**)&((Struct_StructArrayImplementation_unk10_el*)this->impl->unk10)[(__int64)slot].unk08;  // src: GUESS (medium)
+    // memberDataData is an array with 16-byte stride; the entry pointer sits at +8 of each slot.
+    hkDataArrayImpl* /* src: FO4_PDB */ entry = (hkDataArrayImpl*)*(char**)&((Struct_StructArrayImplementation_unk10_el*)this->impl->memberDataData)[(__int64)slot].unk08;  // src: GUESS (medium)
     return ((__int64 (*)(char*, unsigned int))(*(const hkDataArrayImpl_vtbl**)entry)->asReal)((char*)entry, this->index);
 }
 
@@ -203,7 +203,7 @@ __int64 StructArrayImplementation__Object::GetEntryField(__int64 handle /* name 
 __int64 StructArrayImplementation__Object::GetEntryValue(void* handle /* name src: FO4_PDB */) {
     SKD_FN(140c5fab0);
     int idx = this->impl->_findOrAdd(handle);  // src: GUESS (medium) (index returned by lookup)
-    char* table = (char*)this->impl->unk10;  // src: GUESS (medium) (array base at impl+0x10)
+    char* table = (char*)this->impl->memberDataData;  // src: GUESS (medium) (array base at impl+0x10)
     hkDataArrayImpl* entry = *(hkDataArrayImpl**)&((Struct_StructArrayImplementation_unk10_el*)table)[(__int64)idx].unk08;  // src: GUESS (medium) (16-byte entries, object ptr at +8)
     unsigned objIndex = this->index;  // src: GUESS (medium) (u32 index passed to vfunc)
     // Tail call: the entry's object handles the lookup with the stored index.
@@ -216,7 +216,7 @@ long long StructArrayImplementation__Object::GetRecordValue(long long key /* src
     SKD_FN(140c5fb60);
     int idx = this->impl->_findOrAdd((void*)key);  // src: GUESS (medium)
     StructArrayImplementation* impl = this->impl;  // src: GUESS (medium)
-    char* records = (char*)impl->unk10;  // src: GUESS (low)
+    char* records = (char*)impl->memberDataData;  // src: GUESS (low)
     Struct_140c5f8d0_obj* record = (Struct_140c5f8d0_obj*)*(void**)(records + (long long)idx * 2 * 8 + 8);  // src: GUESS (medium)
     unsigned int recordIndex = this->index;  // src: GUESS (medium)
     void** vt = (void**)record->unk00;  // src: GUESS (medium)
@@ -229,7 +229,7 @@ long long StructArrayImplementation__Object::GetRecordValue(long long key /* src
 long long StructArrayImplementation__Object::InvokeEntry(void* key /* src: GUESS (low) */, Opaque_140c5fc30_arg* arg /* src: GUESS (low) */) {
     SKD_FN(140c5fc30);
     StructArrayImplementation* table = this->impl;  // src: GUESS (low)
-    char* entries = (char*)table->unk10;  // base of the 0x10-byte entry array (src: GUESS (low))
+    char* entries = (char*)table->memberDataData;  // base of the 0x10-byte entry array (src: GUESS (low))
     int slot = this->impl->_findOrAdd(key);  // src: GUESS (low)
     char* elem = *(char**)(entries + (long long)slot * 0x10 + 8);  // src: GUESS (low)
     // vtbl slot 0x60 / 8 = 0x0C (vfC): the entry's virtual handler, called with this->index
@@ -245,15 +245,15 @@ long long StructArrayImplementation__Object::SetValueByKey(long long key /* src:
     unsigned int n = this->index;  // src: GUESS (medium)
     StructArrayImplementation* o = this->impl;  // src: GUESS (medium)
     long long i = idx;  // src: GUESS (medium)
-    // table entry at unk10 + 16*i + 8 holds the target pointer
-    Opaque_140c5fc80_p* p = (Opaque_140c5fc80_p*)*(void**)((char*)o->unk10 + 0x10 * i + 8);  // src: GUESS (low)
+    // table entry at memberDataData + 16*i + 8 holds the target pointer
+    Opaque_140c5fc80_p* p = (Opaque_140c5fc80_p*)*(void**)((char*)o->memberDataData + 0x10 * i + 8);  // src: GUESS (low)
     return hkDataArrayImpl_set(p, n, &v);
 }
 
 // sub_140c5fcd0  name: StructArrayImplementation::Object::assign  // src: LE_MAP (?assign@Object@StructArrayImplementation@@UAEXPBDC@Z, matched by vtable slot 0x1e of StructArrayImplementation::Object)
 __int64 StructArrayImplementation__Object::ProcessElement(void* key /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     SKD_FN(140c5fcd0);
-    hkDataArrayImpl* /* src: FO4_PDB */ element /* src: GUESS (medium) */ = (hkDataArrayImpl*)*(char**)((char*)this->impl->unk10 +
+    hkDataArrayImpl* /* src: FO4_PDB */ element /* src: GUESS (medium) */ = (hkDataArrayImpl*)*(char**)((char*)this->impl->memberDataData +
                                                                                                         0x10LL * (long long)(int)this->impl->StructArrayImplementation::_findOrAdd(key) + 8);
     return ((long long (*)(void*, unsigned int, int))(*(const hkDataArrayImpl_vtbl**)element)->setInt)(element, this->index, flag);
 }
@@ -264,8 +264,8 @@ long long StructArrayImplementation__Object::DispatchToChildByKey(void* key /* s
     SKD_FN(140c5fd20);
     int extraWide = extra;  // src: GUESS (low)
     int childIndex = this->impl->_findOrAdd(key);  // src: GUESS (medium)
-    // impl->unk10 is the child table base; each entry is 0x10 bytes with the object pointer at +8
-    char* child = ((Struct_140c5f8d0_unk10_el*)this->impl->unk10)[(long long)childIndex].unk08;  // src: GUESS (medium)
+    // impl->memberDataData is the child table base; each entry is 0x10 bytes with the object pointer at +8
+    char* child = ((Struct_140c5f8d0_unk10_el*)this->impl->memberDataData)[(long long)childIndex].unk08;  // src: GUESS (medium)
     // child class has no header; dispatch to its slot 0x12 (+0x90)
     return ((long long (*)(void*, unsigned int, int))(*(hkDataArrayImpl_vtbl**)child)->setInt)(child, this->index, extraWide);
 }
@@ -275,7 +275,7 @@ long long StructArrayImplementation__Object::DispatchToChildByKey(void* key /* s
 long long StructArrayImplementation__Object::CallElementMethod(void* key /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140c5fd70);
     int idx = this->impl->_findOrAdd(key);  // src: GUESS (medium)
-    char* table = (char*)this->impl->unk10;  // src: GUESS (medium)
+    char* table = (char*)this->impl->memberDataData;  // src: GUESS (medium)
     hkDataArrayImpl* /* src: FO4_PDB */ obj = (hkDataArrayImpl*)*(char**)(table + (long long)idx * 0x10 + 0x8);  // src: GUESS (medium)
     return ((long long (*)(void*, unsigned int, unsigned int))(*(const hkDataArrayImpl_vtbl**)obj)->setInt)(obj, this->index, flags);
 }
@@ -285,7 +285,7 @@ long long StructArrayImplementation__Object::CallElementMethod(void* key /* src:
 long long StructArrayImplementation__Object::SetEntryValue(void* key /* src: GUESS (medium) */, float value /* src: GUESS (medium) */) {
     SKD_FN(140c5fdc0);
     // entry is the table slot found for key; its vtable slot 0x70 takes the index and value
-    char* entry = *(char**)((char*)this->impl->unk10 + 0x10 * (long long)(int)this->impl->StructArrayImplementation::_findOrAdd(key) + 8);  // src: GUESS (medium)
+    char* entry = *(char**)((char*)this->impl->memberDataData + 0x10 * (long long)(int)this->impl->StructArrayImplementation::_findOrAdd(key) + 8);  // src: GUESS (medium)
     return (*(long long (**)(void*, unsigned int, float))(*(char**)entry + 0x70))(entry, this->index, value);
 }
 
@@ -295,7 +295,7 @@ __int64 StructArrayImplementation__Object::DispatchToEntry(void* query /* src: G
     SKD_FN(140c5fe10);
     int childIdx = this->impl->_findOrAdd(query);  // src: GUESS (low)
     StructArrayImplementation* impl = this->impl;  // src: GUESS (medium)
-    char* entries = (char*)impl->unk10;  // src: GUESS (low)  // table of 0x10-byte records
+    char* entries = (char*)impl->memberDataData;  // src: GUESS (low)  // table of 0x10-byte records
     char* entry = *(char**)(entries + (__int64)childIdx * 0x10 + 8);  // src: GUESS (low)  // object pointer at record +8
     unsigned int entryTag = this->index;  // src: GUESS (medium)
     return (*(__int64 (**)(void*, unsigned int, void*))(*(char**)entry + 0xC0))(entry, entryTag, dispatchArg);
@@ -308,7 +308,7 @@ long long StructArrayImplementation__Object::DispatchToElement(void* lookupKey /
     StructArrayImplementation* impl = this->impl;
     long long elemIndex = (long long)(int)impl->StructArrayImplementation::_findOrAdd(lookupKey);  // src: GUESS (medium)
     // impl is re-read after the call, as in the original
-    long long* elements = (long long*)this->impl->unk10;  // src: GUESS (medium)
+    long long* elements = (long long*)this->impl->memberDataData;  // src: GUESS (medium)
     StructArrayImplementation__Object* child = (StructArrayImplementation__Object*)elements[elemIndex * 2 + 1];  // src: GUESS (medium)
     unsigned int childIndex = this->index;  // src: GUESS (medium)
     return ((long long (*)(void*, unsigned int, void*))(*(StructArrayImplementation__Object_vtbl**)(child))->vf16)(child, childIndex, callArg);
@@ -319,8 +319,8 @@ long long StructArrayImplementation__Object::DispatchToElement(void* lookupKey /
 __int64 StructArrayImplementation__Object::InvokeEntry_140c5feb0(void* key /* src: GUESS (medium) */, Opaque_140c5feb0_arg* arg /* src: GUESS (medium) */) {
     SKD_FN(140c5feb0);
     int idx = this->impl->_findOrAdd(key);  // src: GUESS (medium)
-    // impl->unk10 holds the entry table; each entry is 16 bytes with the object pointer at +8
-    char* table = (char*)this->impl->unk10;  // src: GUESS (medium)
+    // impl->memberDataData holds the entry table; each entry is 16 bytes with the object pointer at +8
+    char* table = (char*)this->impl->memberDataData;  // src: GUESS (medium)
     char* obj = *(char**)(table + (long long)idx * 16 + 8);  // src: GUESS (medium)
     // slot +0x50 is vtable index 0x0A; the entry class's header is not shown, so the call stays raw
     return (*(__int64 (**)(void*, unsigned int, void*))(*(char**)obj + 0x50))(
@@ -332,7 +332,7 @@ __int64 StructArrayImplementation__Object::InvokeEntry_140c5feb0(void* key /* sr
 long long StructArrayImplementation__Object::ForwardToChild(void* key /* src: GUESS (low) */, Opaque_140c5ff50_extra* extra /* src: GUESS (low) */) {
     SKD_FN(140c5ff50);
     int idx = this->impl->_findOrAdd(key);  // src: GUESS (medium) child index from FindKeyIndex
-    char* arr = (char*)this->impl->unk10;  // table base at impl+0x10
+    char* arr = (char*)this->impl->memberDataData;  // table base at impl+0x10
     void* obj = *(void**)(arr + (long long)idx * 0x10 + 8);  // src: GUESS (medium) child object, 16-byte entries
     unsigned id = this->index;  // src: GUESS (medium) id passed to child vfunc
     return (*(long long (**)(void*, unsigned, void*))(*(char**)obj + 0xA0))(obj, id, extra);
@@ -346,10 +346,10 @@ int StructArrayImplementation__Object::ContainsKey(__int64 context /* src: GUESS
     // vf19 (+0xC8) derives the lookup key from the context.
     ((void (*)(void*, __int64*, __int64))(*(const StructArrayImplementation__Object_vtbl**)this)->intern)(this, &key, context);
     StructArrayImplementation* impl = this->impl;
-    long long count = impl->unk18;  // src: GUESS (medium)
+    long long count = impl->memberDataSize;  // src: GUESS (medium)
     if (count <= 0)
         return 0;
-    char* entry = (char*)impl->unk10;  // src: GUESS (medium)
+    char* entry = (char*)impl->memberDataData;  // src: GUESS (medium)
     s64 idx = 0;  // src: GUESS (low)
     while (key != *(__int64*)entry) {
         ++idx;
@@ -378,7 +378,7 @@ long long StructArrayImplementation__Object::assign_140c5ff00(void* a2__p, volat
     SKD_FN(140c5ff00);
     Opaque_140c5ff00_a2* a2 = (Opaque_140c5ff00_a2*)a2__p;
     int idx = this->impl->_findOrAdd(a2);
-    char* table = ((char*)this->impl->unk10);
+    char* table = ((char*)this->impl->memberDataData);
     void* obj = *(void**)(table + (int64_t)idx * 0x10 + 8);
     uint16_t arg3 = a3;
     uint32_t arg2 = this->index;
@@ -396,5 +396,5 @@ void StructArrayImplementation__Object::getClass() {
 uint64_t StructArrayImplementation__Object::getMemberName(int a2) {
     SKD_FN(140c60e20);
     StructArrayImplementation* p = this->impl;
-    return *(uint64_t*)((uintptr_t)p->unk10 + 0x10LL * a2);
+    return *(uint64_t*)((uintptr_t)p->memberDataData + 0x10LL * a2);
 }

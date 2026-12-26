@@ -29,20 +29,20 @@ struct PathManagerImpl {
     unsigned char _pad_8[0x20];
     uint32_t state;                          // 28  // src: FO4_PDB (confidence: medium) (PathManagerImpl::eState)
     unsigned char _pad_2C[0x4];
-    uint32_t runningTaskLock;                // 30  // src: GUESS (confidence: medium) (recursive lock taken before the running task counter is checked)
-    int32_t runningTaskLockCount;            // 34  // src: GUESS (confidence: medium) (recursion count of the lock that guards the running task counter)
-    uint32_t runningTaskCount;               // 38  // src: GUESS (confidence: medium) (pausing waits until this is zero)
+    uint32_t taskCountLock;                  // 30  // src: FO4_PDB (confidence: high) PathManagerImpl::TaskCountLock (lock taken before waiting for the running task count to reach zero)
+    int32_t taskCountLockLockCount;          // 34  // src: FO4_PDB (confidence: high) PathManagerImpl::TaskCountLock.uiLockCount (lock count of the task count lock)
+    uint32_t currentTaskCount;               // 38  // src: FO4_PDB (confidence: high) PathManagerImpl::iCurrentTaskCount (cancel and pause wait until it is zero)
     unsigned char _pad_3C[0x4];
-    unsigned char stateLock[0x8];            // 40  // src: GUESS (confidence: medium) (recursive lock held by Update, Pause, Resume and cancel)
-    uint32_t pauseCount;                     // 48  // src: GUESS (confidence: high) (raised by RequestPause and lowered by Resume, which resumes at zero)
+    unsigned char updateSpinLock[0x8];       // 40  // src: FO4_PDB (confidence: medium) PathManagerImpl::UpdateSpinLock (outer lock taken by cancel and pause, as Fallout 4 takes its update lock)
+    uint32_t requestPauseCount;              // 48  // src: FO4_PDB (confidence: high) PathManagerImpl::uiRequestPauseCount (raised by RequestPause and lowered by Resume)
     unsigned char _pad_4C[0x1044];
-    uint32_t dataMapLock;                    // 1090  // src: GUESS (confidence: medium) (read/write lock held around walks and clears of the path data table)
+    uint32_t requestDataMapLock;             // 1090  // src: FO4_PDB (confidence: high) PathManagerImpl::RequestDataMapLock (read and write lock around the request data table)
     unsigned char _pad_1094[0xC];
     unsigned char unk10A0[0x4];              // 10A0
-    int32_t dataMapCapacity;                 // 10A4  // src: GUESS (confidence: high) (hash is masked with this minus one to pick a table entry)
+    int32_t requestToTaskletDataMapSize;     // 10A4  // src: FO4_PDB (confidence: high) PathManagerImpl::RequestToTaskletDataMap.uiSize (bucket count of the request table)
     unsigned char _pad_10A8[0x8];
-    void* dataMapSentinel;                   // 10B0  // src: GUESS (confidence: high) (chain walk of the hash table ends at this value)
+    void* requestToTaskletDataMapTerminator; // 10B0  // src: FO4_PDB (confidence: high) PathManagerImpl::RequestToTaskletDataMap.pTerminator (end of chain marker of the request table)
     unsigned char _pad_10B8[0x8];
-    void* dataMapEntries;                    // 10C0  // src: GUESS (confidence: high) (base of the hash table entries searched by key)
+    void* requestToTaskletDataMapTable;      // 10C0  // src: FO4_PDB (confidence: high) PathManagerImpl::RequestToTaskletDataMap.pTable (bucket array of the request table)
 };
-static_assert(offsetof(PathManagerImpl, dataMapEntries) == 0x10C0, "PathManagerImpl layout");
+static_assert(offsetof(PathManagerImpl, requestToTaskletDataMapTable) == 0x10C0, "PathManagerImpl layout");

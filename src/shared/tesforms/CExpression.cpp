@@ -79,17 +79,17 @@ char* CExpression::InfixToPostfix(const void* input /* src: GUESS (medium) */, u
     unsigned tokenLen;  // src: GUESS (medium) length of the token text
     char* outPtr;  // src: GUESS (medium) write position in the output buffer
 
-    parser->operatorStackTop = -1;
-    char* inputBuf = &parser->infixBuffer;  // src: GUESS (medium)
-    parser->unk708 = -1;
-    parser->unk00 = 0;
-    parser->infixBuffer = 0x28;
+    parser->charStackTop = -1;
+    char* inputBuf = &parser->infix;  // src: GUESS (medium)
+    parser->operandStackTop = -1;
+    parser->expressionError = 0;
+    parser->infix = 0x28;
     memcpy(&parser->infixText, input, *inputLen);
     unsigned long long inputLenLL = *inputLen;  // src: GUESS (low)
-    outPtr = &parser->postfixBuffer;
+    outPtr = &parser->postfix;
     cursor = inputBuf;
     *(unsigned short*)(inputLenLL + inputBuf + 1) = 0x29;
-    parser->postfixBuffer = 0;
+    parser->postfix = 0;
     for (;;) {
         tokenKind = 0x10;
         tokenLen = CExpression_GetNextToken((char*)parser, &cursor, tokenText, &tokenKind, 0, 0);
@@ -104,40 +104,40 @@ char* CExpression::InfixToPostfix(const void* input /* src: GUESS (medium) */, u
         }
         if (tokenKind == 0) {
             // open paren: push
-            if (parser->operatorStackTop == 0x3f) goto E35;
-            long long sp = parser->operatorStackTop;  // src: GUESS (medium) operator stack pointer
-            parser->operatorStackTop = (int)sp + 1;
+            if (parser->charStackTop == 0x3f) goto E35;
+            long long sp = parser->charStackTop;  // src: GUESS (medium) operator stack pointer
+            parser->charStackTop = (int)sp + 1;
             *(int*)((char*)parser + sp * 4 + 0x408) = 0;
             goto L23;
         }
         if (tokenKind == 1) {
             // close paren: pop until matching open
-            if (parser->operatorStackTop == -1) goto E34;
-            long long sp = parser->operatorStackTop;  // src: GUESS (medium)
+            if (parser->charStackTop == -1) goto E34;
+            long long sp = parser->charStackTop;  // src: GUESS (medium)
             int opIdx = *(int*)((char*)parser + sp * 4 + 0x404);  // src: GUESS (medium)
-            parser->operatorStackTop = (int)sp - 1;
+            parser->charStackTop = (int)sp - 1;
             while (opIdx) {
                 char* dst = outPtr + 1;  // src: GUESS (low)
                 *outPtr = 0x20;
                 const char* text = scriptOperators + 8LL * opIdx + 5;  // src: GUESS (low)
                 unsigned long long textLen = strlen(text);  // src: GUESS (low)
                 memcpy(dst, text, textLen);
-                long long spPrev = parser->operatorStackTop;  // src: GUESS (low)
+                long long spPrev = parser->charStackTop;  // src: GUESS (low)
                 outPtr = dst + textLen;
                 opIdx = *(int*)((char*)parser + spPrev * 4 + 0x404);
-                parser->operatorStackTop = (int)spPrev - 1;
+                parser->charStackTop = (int)spPrev - 1;
             }
             goto L23;
         }
         if (tokenKind == 0xa && !prevWasOperand) tokenType = 0xf;
-        if (parser->operatorStackTop != -1) {
+        if (parser->charStackTop != -1) {
             // pop operators of higher or equal precedence to the output
             for (;;) {
-                long long sp2 = parser->operatorStackTop;  // src: GUESS (medium)
+                long long sp2 = parser->charStackTop;  // src: GUESS (medium)
                 long long topOp = *(int*)((char*)parser + sp2 * 4 + 0x404);  // src: GUESS (medium)
-                parser->operatorStackTop = (int)sp2 - 1;
+                parser->charStackTop = (int)sp2 - 1;
                 if ((signed char)scriptOperators[8 * topOp + 4] < (signed char)scriptOperators[8LL * tokenType + 4]) {
-                    parser->operatorStackTop = sp2;
+                    parser->charStackTop = sp2;
                     *(int*)((char*)parser + sp2 * 4 + 0x404) = topOp;
                     break;
                 }
@@ -147,13 +147,13 @@ char* CExpression::InfixToPostfix(const void* input /* src: GUESS (medium) */, u
                 unsigned long long textLen = strlen(text2);  // src: GUESS (low)
                 memcpy(dst2, text2, textLen);
                 outPtr = dst2 + textLen;
-                if (parser->operatorStackTop == -1) break;
+                if (parser->charStackTop == -1) break;
             }
         }
-        if (parser->operatorStackTop == 0x3f) goto E35;
+        if (parser->charStackTop == 0x3f) goto E35;
         {
-            long long sp = parser->operatorStackTop;  // src: GUESS (medium)
-            parser->operatorStackTop = (int)sp + 1;
+            long long sp = parser->charStackTop;  // src: GUESS (medium)
+            parser->charStackTop = (int)sp + 1;
             *(int*)((char*)parser + sp * 4 + 0x408) = tokenType;
         }
     L29:
@@ -165,19 +165,19 @@ char* CExpression::InfixToPostfix(const void* input /* src: GUESS (medium) */, u
     L23:
         if (!tokenLen) {
             *outPtr = 0;
-            if (parser->operatorStackTop == -1) {
+            if (parser->charStackTop == -1) {
                 *inputLen = outPtr - (char*)parser - 0x204;
-                return &parser->postfixBuffer;
+                return &parser->postfix;
             }
             goto E34;
         }
     }
 E34:
-    parser->unk00 = 5;
+    parser->expressionError = 5;
     DebugLog_Printf(str_S_2, *(char**)g_pszExpressionErrorSYNTAX);
     return 0;
 E35:
-    parser->unk00 = 2;
+    parser->expressionError = 2;
     DebugLog_Printf(str_S_2, *(char**)g_pszExpressionErrorSTACKOVERFLOW);
     return 0;
 }

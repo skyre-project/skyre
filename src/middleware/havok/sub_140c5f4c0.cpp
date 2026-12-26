@@ -44,10 +44,10 @@ extern "C" void sub_140c5f4c0(hkDataClassDict* self /* src: GUESS (medium) */, v
     if (*a4)
         hkReferencedObject_AddReference(*a4);
     hkReferencedObject_RemoveReference(g_InternedStringRefCounted);
-    Struct_140c5f4c0_arr* arr = (Struct_140c5f4c0_arr*)&self->unk40;
+    Struct_140c5f4c0_arr* arr = (Struct_140c5f4c0_arr*)&self->memberInfo;
     void* unk08 = *a4;
-    if (arr->unk08 == (self->unk4C & 0x3fffffff))
-        hkArrayUtil_reserveMore(((Struct_140c5f4c0_a1_unk10*)self->unk10)->unk18, arr, 0x28);
+    if (arr->unk08 == (self->memberInfoCapacityAndFlags & 0x3fffffff))
+        hkArrayUtil_reserveMore(((Struct_140c5f4c0_a1_unk10*)self->world)->unk18, arr, 0x28);
     Struct_140c5f4c0_v11* entry = &((Struct_140c5f4c0_v11*)(*(char**)arr))[arr->unk08];
     if (entry) {
         entry->unk00 = a2;

@@ -66,7 +66,7 @@ static_assert(offsetof(PathingRequestSafeStraightLine, minDistLoc) == 0x100, "Pa
 static_assert(offsetof(PathingRequestSafeStraightLine, minDistLocFlags) == 0x12A, "PathingRequestSafeStraightLine layout");
 static_assert(offsetof(PathingRequestSafeStraightLine, minDistance) == 0x130, "PathingRequestSafeStraightLine layout");
 static_assert(offsetof(PathingRequestSafeStraightLine, maxDistance) == 0x134, "PathingRequestSafeStraightLine layout");
-static_assert(offsetof(PathingRequestSafeStraightLine, unk138) == 0x138, "PathingRequestSafeStraightLine layout");
-static_assert(offsetof(PathingRequestSafeStraightLine, unk139) == 0x139, "PathingRequestSafeStraightLine layout");
-static_assert(offsetof(PathingRequestSafeStraightLine, unk13A) == 0x13A, "PathingRequestSafeStraightLine layout");
+static_assert(offsetof(PathingRequestSafeStraightLine, preferredTrisOnly) == 0x138, "PathingRequestSafeStraightLine layout");
+static_assert(offsetof(PathingRequestSafeStraightLine, stochastic) == 0x139, "PathingRequestSafeStraightLine layout");
+static_assert(offsetof(PathingRequestSafeStraightLine, succeeded) == 0x13A, "PathingRequestSafeStraightLine layout");
 static_assert(offsetof(PathingRequestSafeStraightLine, target) == 0x140, "PathingRequestSafeStraightLine layout");

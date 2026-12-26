@@ -132,7 +132,7 @@ struct BSTreeNode : public BSLeafAnimNode {
 
     // flat union member was: const BSTreeNode_vtbl* vtbl;                  // classhdr: vtable access
 
-    uint32_t unk170;                          // 170  std::uint32_t
+    uint32_t distanceBetweenLODTrees;         // 170  std::uint32_t  // src: FO4_PDB (confidence: high) BSTreeNode::fDistanceBetweenLODTrees (copied first in the same three value run in CopyMembers and CreateClone)
     uint32_t branchAnimationRangeStart;       // 174  std::uint32_t  // src: FO4_PDB +0x174 (old: unk174)
     uint32_t numBranchesToAnimate;            // 178  std::uint32_t  // src: FO4_PDB +0x178 (old: unk178)
     unsigned char _pad_17C[0x4];
@@ -187,9 +187,9 @@ static_assert(offsetof(BSTreeNode, fadeNodeMinNearDistance) == 0x128, "BSTreeNod
 static_assert(offsetof(BSTreeNode, farDistSqr) == 0x12C, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, currentFade) == 0x130, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, boundRadius) == 0x134, "BSTreeNode layout");
-static_assert(offsetof(BSTreeNode, lastUpdateTime) == 0x138, "BSTreeNode layout");
+static_assert(offsetof(BSTreeNode, timeSinceUpdate) == 0x138, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, frameCounter) == 0x13C, "BSTreeNode layout");
-static_assert(offsetof(BSTreeNode, blendedTargetFade) == 0x140, "BSTreeNode layout");
+static_assert(offsetof(BSTreeNode, previousMaxes) == 0x140, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, currentShaderLODLevel) == 0x144, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, previousShaderLODLevel) == 0x148, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, meshLODFadeAmount) == 0x14C, "BSTreeNode layout");
@@ -199,11 +199,11 @@ static_assert(offsetof(BSTreeNode, fadeStateFlags) == 0x153, "BSTreeNode layout"
 static_assert(offsetof(BSTreeNode, canStippleFade) == 0x154, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, unk155) == 0x155, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, unk156) == 0x156, "BSTreeNode layout");
-static_assert(offsetof(BSTreeNode, leafAmplitude) == 0x15C, "BSTreeNode layout");
+static_assert(offsetof(BSTreeNode, leafAmplitudeRefr) == 0x15C, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, leafFrequency) == 0x160, "BSTreeNode layout");
-static_assert(offsetof(BSTreeNode, windPhaseOffset) == 0x164, "BSTreeNode layout");
+static_assert(offsetof(BSTreeNode, runningTime) == 0x164, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, unk168) == 0x168, "BSTreeNode layout");
-static_assert(offsetof(BSTreeNode, unk170) == 0x170, "BSTreeNode layout");
+static_assert(offsetof(BSTreeNode, distanceBetweenLODTrees) == 0x170, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, branchAnimationRangeStart) == 0x174, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, numBranchesToAnimate) == 0x178, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, switchNode) == 0x180, "BSTreeNode layout");

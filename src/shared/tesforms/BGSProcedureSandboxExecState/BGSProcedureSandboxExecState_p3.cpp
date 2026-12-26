@@ -262,7 +262,7 @@ unsigned char BGSProcedureSandboxExecState::MoveToNextLocation() {
         g.p = 0;
         BSPointerHandleManagerInterface_GetSmartPointer(&this->centerRefHandle, &g.p);
         Struct_14047f670_refHolder* refHolder = (Struct_14047f670_refHolder*)g.p;  // src: GUESS (medium)
-        if (refHolder && !((this->locationWaitEndTime - AITimer_fTimer) > 0.0f)) {
+        if (refHolder && !((this->nextTimeToChangeLocations - AITimer_fTimer) > 0.0f)) {
             TESObjectREFR* target = ExtraDataList_GetLinkedRef((char*)&refHolder->unk70, 0);  // src: GUESS (medium)
             if (!target || ((char*)target) == (char*)refHolder) {
                 this->mightHaveNextLocation = 0;
@@ -381,12 +381,12 @@ bool BGSProcedureSandboxExecState::IsExecutionAllowed(Actor* target /* src: GUES
 bool BGSProcedureSandboxExecState::ShouldPickNewProcedure(char* actor /* src: GUESS (high) */) {
     SKD_FN(140480dd0);
     bool dropped = false;  // src: GUESS (medium)
-    if (this->hasBedTarget && (this->flags & 2) == 0) {
-        this->hasBedTarget = 0;
+    if (this->bed && (this->bitFlag & 2) == 0) {
+        this->bed = 0;
         dropped = true;
     }
-    if (this->hasChairTarget && (this->flags & 0x11) == 0) {
-        this->hasChairTarget = 0;
+    if (this->chair && (this->bitFlag & 0x11) == 0) {
+        this->chair = 0;
         dropped = true;
     }
     if (!this->reservationWasStolen) {
@@ -421,10 +421,10 @@ bool BGSProcedureSandboxExecState::ShouldPickNewProcedure(char* actor /* src: GU
         }
     }
     if (dropped || this->reservationWasStolen) {
-        this->previousTargetObjectHandle = BSUntypedPointerHandle_16_10_hNull;
+        this->prevTargetObjectHandle = BSUntypedPointerHandle_16_10_hNull;
         this->currentTargetObjectHandle = BSUntypedPointerHandle_16_10_hNull;
         this->currentTargetMarker = 0xFF;
-        *(unsigned int*)&this->nextScanTime = 0xFF7FFFFFu;
+        *(unsigned int*)&this->nextTimeToScanWorld = 0xFF7FFFFFu;
         return true;
     }
     unsigned state = this->procedure;  // src: GUESS (medium)
@@ -441,9 +441,9 @@ bool BGSProcedureSandboxExecState::ShouldPickNewProcedure(char* actor /* src: GU
             if ((unsigned)(mode - 1) > 2)
                 ok = false;
             else
-                flag = this->hasChairTarget;
+                flag = this->chair;
         } else {
-            flag = this->hasBedTarget;
+            flag = this->bed;
         }
         if (ok && flag) {
             int modeFlagValue = BGSProcedureSandboxExecState_ProceduresForActivities[mode];  // src: GUESS (medium)
@@ -519,7 +519,7 @@ char BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* self, 
                         NiAVObject* node3D = self_->Get3D2();  // src: GUESS (medium) (3D root used for marker lookup)
                         if (node3D) {
                             BSFurnitureMarkerNode* marker = BSFurnitureMarkerNode_FindBSFurnitureMarkerNode((char*)node3D);  // src: GUESS (medium) (furniture marker node)
-                            if (marker && marker->markerCount != 0) {
+                            if (marker && marker->markersSize != 0) {
                                 TESFurniture* baseObj = (TESFurniture*)(self_->data.objectReference);  // src: GUESS (medium)
                                 if (TESObjectACTI_GetCanInteract(baseObj, candidate) && self_->IsAnOwner((long long*)candidate, 1, 0)) {
                                     if (TESFurniture_CanSleepOn(baseObj)) {

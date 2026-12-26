@@ -67,7 +67,7 @@ void* BGSCastMagicEvent::Construct_140530eb0(TESObjectREFR* refA /* src: GUESS (
     BGSCastMagicEvent* self = this;
     unsigned formIdTmp;  // src: GUESS (medium)
     unsigned formId;  // src: GUESS (medium)
-    self->unk00 = 0;
+    self->castingActorHandle = 0;
     // unmodified refs (low flag bits clear) use the default id; others go through CreateRefHandle
     if (refA != 0 && (refA->_refCount & 0x3ff) == 0)
         formId = BSUntypedPointerHandle_16_10_hNull;
@@ -83,7 +83,7 @@ void* BGSCastMagicEvent::Construct_140530eb0(TESObjectREFR* refA /* src: GUESS (
         formId = formIdTmp;
     }
     ((Struct_140530eb0_self_2*)self)->unk04 = formId;
-    self->spellForm = ptrAt16;
+    self->spell = ptrAt16;
     self->location = ptrAt8;
     return self;
 }

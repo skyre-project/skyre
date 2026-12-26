@@ -19,17 +19,17 @@ struct CombatState {
     uint8_t unk05;                            // 05  src: SHAPE (gap member)
     uint8_t unk06;                            // 06  src: SHAPE (gap member)
     uint8_t unk07;                            // 07  src: SHAPE (gap member)
-    uint8_t unk08;                            // 08  src: SHAPE (gap member)
+    uint8_t targetLOS;                        // 08  src: SHAPE (gap member)  // src: FO4_PDB (confidence: high) CombatState::bTargetLOS (set from the line of sight flag of the detection state)
     uint8_t unk09;                            // 09  src: SHAPE (gap member)
     uint8_t unk0A;                            // 0A  src: SHAPE (gap member)
     unsigned char _pad_B[0x1];
     uint32_t unk0C;                           // 0C  src: SHAPE (gap member)
-    float unk10;                              // 10  src: SHAPE (gap member)
+    float targetLastSeenLocationX;            // 10  src: SHAPE (gap member)  // src: FO4_PDB (confidence: high) CombatState::TargetLastSeenLocation.x (12 byte location taken from the detection state and saved in SaveGame)
     float unk14;                              // 14  src: SHAPE (gap member)
-    float unk18;                              // 18  src: SHAPE (gap member)
+    float targetLastSeenLocationZ;            // 18  src: SHAPE (gap member)  // src: FO4_PDB (confidence: high) CombatState::TargetLastSeenLocation.z (third part of the last seen location)
     float unk1C;                              // 1C  src: SHAPE (gap member)
-    float unk20;                              // 20  src: SHAPE (gap member)
-    float lastAttackTime;                     // 24  src: SHAPE (gap member)  // src: GUESS (confidence: medium) (age of it is mapped to the last attack time bonus of the ranged attack score)
+    float targetLastDetectedTimeStamp;        // 20  src: SHAPE (gap member)  // src: FO4_PDB (confidence: high) CombatState::fTargetLastDetectedTimeStamp (second time stamp saved, filled from the group target detection data)
+    float lastAttackTimeStamp;                // 24  src: SHAPE (gap member)  // src: FO4_PDB (confidence: medium) CombatState::fLastAttackTimeStamp (time stamp whose age drives a last attack bonus)
     float unk28;                              // 28  src: SHAPE (gap member)
     float attackDialogueTimerStart;           // 2C  src: SHAPE (gap member)  // src: GUESS (confidence: high) (timer for how long ago an attack, bash or block line was said)
     unsigned char _pad_30[0x4];
@@ -39,24 +39,24 @@ struct CombatState {
     unsigned char _pad_40[0x4];
     float fleeDialogueTimerStart;             // 44  src: SHAPE (gap member)  // src: GUESS (confidence: high) (timer for how long ago the flee line was said)
     unsigned char _pad_48[0x4];
-    float unk4C;                              // 4C  src: SHAPE (gap member)
-    clib::BSTArray<void*> anticipatedThreats; // 50  src: GUESS (confidence: medium) (filled by CombatThreatMap::FindAnticipatedThreats)
+    float threatScore;                        // 4C  src: SHAPE (gap member)  // src: FO4_PDB (confidence: medium) CombatState::fThreatScore (result of the anticipated threat search in Update)
+    clib::BSTArray<void*> anticipatedThreatArray; // 50  // src: FO4_PDB (confidence: high) CombatState::AnticipatedThreatArray (array filled by FindAnticipatedThreats and saved as form ids)
     float unk68;                              // 68  src: SHAPE (gap member)
-    uint8_t unk6C;                            // 6C  src: SHAPE (gap member)
-    uint8_t currentConfidence;                // 6D  src: GUESS (confidence: medium) (BoostConfidence counts it up)
+    uint8_t startingConfidence;               // 6C  src: SHAPE (gap member)  // src: FO4_PDB (confidence: high) CombatState::cStartingConfidence (set together with the current confidence in DoInitialUpdate)
+    uint8_t currentConfidence;                // 6D  // src: FO4_PDB (confidence: high) CombatState::cCurrentConfidence (confidence value tested in CheckShouldFlee in both games)
     unsigned char _pad_6E[0x2];
     float threatRatio;                        // 70  src: FO4_PDB +0x70
     float confidenceModifier;                 // 74  src: FO4_PDB +0x74
     float continuousDamageTaken;              // 78  src: FO4_PDB +0x78
     unsigned char _pad_7C[0x4];
-    clib::BSTArray<void> unreachableLocations;// 80  src: GUESS (confidence: medium) (records of 0x20 bytes, read by IsLocationUnreachable)
-    CombatController* combatController;       // 98  src: GUESS (confidence: high) (the constructor stores its argument, the methods use it as the controller)
+    clib::BSTArray<void> unreachableLocations;// 80  // src: FO4_PDB (confidence: high) CombatState::UnreachableLocations (location and time stamp records read by IsLocationUnreachable)
+    CombatController* combatController;       // 98  // src: FO4_PDB (confidence: high) CombatState::pCombatController (constructor argument used by the methods as the combat controller)
     uint32_t unkA0;                           // A0  src: SHAPE (gap member)
     float unkA4;                              // A4  src: SHAPE (gap member)
     float combatStrengthUpdateTime;           // A8  src: EXE (the setting it is loaded from)
     float unkAC;                              // AC  src: SHAPE (gap member)
     float combatThreatRatioUpdateTime;        // B0  src: EXE (the setting it is loaded from)
-    float unkB4;                              // B4  src: SHAPE (gap member)
+    float threatUpdateTimerStartTime;         // B4  src: SHAPE (gap member)  // src: FO4_PDB (confidence: high) CombatState::ThreatUpdateTimer.fStartTime (start time of the timer that uses the threat update interval in Update)
     float combatThreatUpdateTimeMax;          // B8  src: EXE (the setting it is loaded from)
     unsigned char _pad_BC[0x4];
 
@@ -87,26 +87,26 @@ static_assert(offsetof(CombatState, unk04) == 0x04, "CombatState layout");
 static_assert(offsetof(CombatState, unk05) == 0x05, "CombatState layout");
 static_assert(offsetof(CombatState, unk06) == 0x06, "CombatState layout");
 static_assert(offsetof(CombatState, unk07) == 0x07, "CombatState layout");
-static_assert(offsetof(CombatState, unk08) == 0x08, "CombatState layout");
+static_assert(offsetof(CombatState, targetLOS) == 0x08, "CombatState layout");
 static_assert(offsetof(CombatState, unk09) == 0x09, "CombatState layout");
 static_assert(offsetof(CombatState, unk0A) == 0x0A, "CombatState layout");
 static_assert(offsetof(CombatState, unk0C) == 0x0C, "CombatState layout");
-static_assert(offsetof(CombatState, unk10) == 0x10, "CombatState layout");
+static_assert(offsetof(CombatState, targetLastSeenLocationX) == 0x10, "CombatState layout");
 static_assert(offsetof(CombatState, unk14) == 0x14, "CombatState layout");
-static_assert(offsetof(CombatState, unk18) == 0x18, "CombatState layout");
+static_assert(offsetof(CombatState, targetLastSeenLocationZ) == 0x18, "CombatState layout");
 static_assert(offsetof(CombatState, unk1C) == 0x1C, "CombatState layout");
-static_assert(offsetof(CombatState, unk20) == 0x20, "CombatState layout");
-static_assert(offsetof(CombatState, lastAttackTime) == 0x24, "CombatState layout");
+static_assert(offsetof(CombatState, targetLastDetectedTimeStamp) == 0x20, "CombatState layout");
+static_assert(offsetof(CombatState, lastAttackTimeStamp) == 0x24, "CombatState layout");
 static_assert(offsetof(CombatState, unk28) == 0x28, "CombatState layout");
 static_assert(offsetof(CombatState, attackDialogueTimerStart) == 0x2C, "CombatState layout");
 static_assert(offsetof(CombatState, tauntDialogueTimerStart) == 0x34, "CombatState layout");
 static_assert(offsetof(CombatState, unk38) == 0x38, "CombatState layout");
 static_assert(offsetof(CombatState, bleedoutDialogueTimerStart) == 0x3C, "CombatState layout");
 static_assert(offsetof(CombatState, fleeDialogueTimerStart) == 0x44, "CombatState layout");
-static_assert(offsetof(CombatState, unk4C) == 0x4C, "CombatState layout");
-static_assert(offsetof(CombatState, anticipatedThreats) == 0x50, "CombatState layout");
+static_assert(offsetof(CombatState, threatScore) == 0x4C, "CombatState layout");
+static_assert(offsetof(CombatState, anticipatedThreatArray) == 0x50, "CombatState layout");
 static_assert(offsetof(CombatState, unk68) == 0x68, "CombatState layout");
-static_assert(offsetof(CombatState, unk6C) == 0x6C, "CombatState layout");
+static_assert(offsetof(CombatState, startingConfidence) == 0x6C, "CombatState layout");
 static_assert(offsetof(CombatState, currentConfidence) == 0x6D, "CombatState layout");
 static_assert(offsetof(CombatState, threatRatio) == 0x70, "CombatState layout");
 static_assert(offsetof(CombatState, confidenceModifier) == 0x74, "CombatState layout");
@@ -118,5 +118,5 @@ static_assert(offsetof(CombatState, unkA4) == 0xA4, "CombatState layout");
 static_assert(offsetof(CombatState, combatStrengthUpdateTime) == 0xA8, "CombatState layout");
 static_assert(offsetof(CombatState, unkAC) == 0xAC, "CombatState layout");
 static_assert(offsetof(CombatState, combatThreatRatioUpdateTime) == 0xB0, "CombatState layout");
-static_assert(offsetof(CombatState, unkB4) == 0xB4, "CombatState layout");
+static_assert(offsetof(CombatState, threatUpdateTimerStartTime) == 0xB4, "CombatState layout");
 static_assert(offsetof(CombatState, combatThreatUpdateTimeMax) == 0xB8, "CombatState layout");

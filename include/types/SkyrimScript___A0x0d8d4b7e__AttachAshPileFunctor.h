@@ -18,9 +18,9 @@ struct SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor {
 
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t stackID;                         // 0C  VMStackID
-    uint32_t refHandle;                       // 10  std::uint32_t  // src: GUESS (confidence: high) +0x10 (old: unk10)
+    uint32_t targetActorHandle;               // 10  std::uint32_t  // src: FO4_PDB (confidence: medium) AttachAshPileFunctor::hTargetActor (same place and type; handle of the reference the ash pile is for)
     unsigned char _pad_14[0x4];
-    void* ashPileForm;                        // 18  // src: GUESS (confidence: high) (bound form to place; error text says None ash pile when unset)
+    void* ashObject;                          // 18  // src: FO4_PDB (confidence: medium) AttachAshPileFunctor::pAshObject (same place and type; form to place as the ash pile)
     void* vm;                                 // 20  // src: EXE +0x20 (old: unk20)
 
     // ---- class methods (classhdr.py) ----
@@ -32,6 +32,6 @@ struct SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor {
 static_assert(sizeof(SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor) == 0x28, "SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor layout");
 static_assert(offsetof(SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor, _refCount) == 0x08, "SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor layout");
 static_assert(offsetof(SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor, stackID) == 0x0C, "SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor layout");
-static_assert(offsetof(SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor, refHandle) == 0x10, "SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor layout");
-static_assert(offsetof(SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor, ashPileForm) == 0x18, "SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor layout");
+static_assert(offsetof(SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor, targetActorHandle) == 0x10, "SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor layout");
+static_assert(offsetof(SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor, ashObject) == 0x18, "SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor layout");
 static_assert(offsetof(SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor, vm) == 0x20, "SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor layout");

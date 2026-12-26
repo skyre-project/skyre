@@ -38,7 +38,7 @@ struct CachedRaycastData : public hkaRaycastInterface {
     unsigned char _pad_C[0x4];
     void* shapePhantom;                       // 10  // src: GUESS (confidence: medium) (object that castRay casts against through the shape phantom ray cast)
     hkpRigidBody* rigidBody;                  // 18  (run time: hkpRigidBody)  // src: GUESS (confidence: medium) +0x18 (old: unk18)
-    bhkWorldM* worldM;                        // 20  (run time: bhkWorldM)  // src: GUESS (confidence: medium) +0x20 (old: unk20)
+    bhkWorldM* world;                         // 20  (run time: bhkWorldM)  // src: FO4_PDB (confidence: high) CachedRaycastData::pWorld (cleared first, then set from GetWorldImpl in ExtractCastInfo)
     uint32_t group;                           // 28  std::uint32_t  // src: FO4_PDB +0x28 (old: unk28)
     int8_t useWorldRaycast;                   // 2C  std::int8_t  // src: FO4_PDB (confidence: medium) CachedRaycastData::bUseWorldRaycast (old: unk2C)
     uint8_t unk2D;                            // 2D  std::uint8_t
@@ -57,7 +57,7 @@ static_assert(sizeof(CachedRaycastData) == 0x38, "CachedRaycastData layout");
 static_assert(offsetof(CachedRaycastData, refrHandle) == 0x08, "CachedRaycastData layout");
 static_assert(offsetof(CachedRaycastData, shapePhantom) == 0x10, "CachedRaycastData layout");
 static_assert(offsetof(CachedRaycastData, rigidBody) == 0x18, "CachedRaycastData layout");
-static_assert(offsetof(CachedRaycastData, worldM) == 0x20, "CachedRaycastData layout");
+static_assert(offsetof(CachedRaycastData, world) == 0x20, "CachedRaycastData layout");
 static_assert(offsetof(CachedRaycastData, group) == 0x28, "CachedRaycastData layout");
 static_assert(offsetof(CachedRaycastData, useWorldRaycast) == 0x2C, "CachedRaycastData layout");
 static_assert(offsetof(CachedRaycastData, unk2D) == 0x2D, "CachedRaycastData layout");

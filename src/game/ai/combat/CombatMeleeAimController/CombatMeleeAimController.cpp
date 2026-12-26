@@ -210,7 +210,7 @@ void CombatMeleeAimController::UpdateAimRangeState() {
         val = fCombatAimMeleeUpdateTime;
     }
 
-    this->lastUpdateTime = AITimer_fTimer;
+    this->updateTimerStartTime = AITimer_fTimer;
     this->combatAimTrackTargetUpdateTime = val;
 }
 
@@ -318,9 +318,9 @@ void* CombatMeleeAimController::Clone_14080b440() {
         clone->priority = (unsigned)this->priority;
         clone->currentPriority = (unsigned)this->currentPriority;
         clone->ownerID = (unsigned)this->ownerID;
-        double unk40Value = *(double*)&this->lastUpdateTime;  // src: GUESS (low)
+        double unk40Value = *(double*)&this->updateTimerStartTime;  // src: GUESS (low)
         *(void**)clone = CombatTrackTargetAimController_vftable;
-        *(double*)&clone->lastUpdateTime = unk40Value;
+        *(double*)&clone->updateTimerStartTime = unk40Value;
         clone->maxDistance = this->maxDistance;
         clone->trackLastSeen = this->trackLastSeen;
         *(void**)clone = CombatMeleeAimController_vftable;

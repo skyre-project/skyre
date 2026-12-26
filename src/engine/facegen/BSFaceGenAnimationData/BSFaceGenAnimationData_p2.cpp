@@ -473,15 +473,15 @@ void BSFaceGenAnimationData::SetEnabled(char state /* src: GUESS (medium) */) {
 // fade factor <= 0; +0xc0/+0x100/+0x140 when == 0), release the lock, set +0x215. Both paths set +0x217.
 unsigned BSFaceGenAnimationData::ToggleCompositeEffect(char enable /* src: GUESS (medium) */, char targetZero /* src: GUESS (low) */) {
     SKD_FN(140424410);
-    unsigned char state = this->isDead;  // src: GUESS (medium)
+    unsigned char state = this->dead;  // src: GUESS (medium)
     unsigned result;  // src: GUESS (medium)
     if (enable != 0) {
         if (state != 0) return state;
         result = this->Reset(targetZero ? 0.0f : 1.0f, true, true, false, true);
-        this->isDead = enable;
+        this->dead = enable;
     } else {
         if (state == 0) return 0;
-        this->isDead = 0;
+        this->dead = 0;
         float fadeFactor = targetZero ? 0.0f : 1.0f;  // src: GUESS (medium)
         unsigned* lock = (unsigned*)&this->lock;  // src: GUESS (medium)
         BSRecursiveLock_Lock(lock, 0);
@@ -533,7 +533,7 @@ unsigned BSFaceGenAnimationData::ToggleCompositeEffect(char enable /* src: GUESS
         }
         ((Struct_140424410_this*)this)->unk215 = 1;
     }
-    this->hasChanged = 1;
+    this->changedLastUpdate = 1;
     return result;
 }
 
@@ -750,7 +750,7 @@ bool BSFaceGenAnimationData::UpdateEyeMovement(float dt /* src: GUESS (medium) *
     SKD_FN(1404256e0);
     Struct_1404256e0_lk* lk = (Struct_1404256e0_lk*)&this->lock;  // recursive lock at 0x220
     BSRecursiveLock_Lock((unsigned*)lk, 0);
-    unsigned char state = this->isDead;  // src: GUESS (low)
+    unsigned char state = this->dead;  // src: GUESS (low)
     bool result = (state == 0);  // src: GUESS (medium)
     if (!state) {
         result = true;
@@ -802,7 +802,7 @@ void BSFaceGenAnimationData::UpdateHeadTracking(void* out__p, float deltaTime /*
     SKD_FN(140425fe0);
     M3* out /* src: GUESS (medium) */ = (M3*)out__p;
     *out = NiMatrix3_IDENTITY;
-    if (this->isDead != 0)
+    if (this->dead != 0)
         return;
 
     float curYaw = *(float*)&this->nk1B4;  // src: GUESS (medium)
@@ -936,7 +936,7 @@ long long BSFaceGenAnimationData::SetFloatParameter(unsigned index /* src: GUESS
     blk.c = 0;
     for (int i = 0; i < 12; ++i) blk.v[i] = 0.0f;
     // Flags at 0x21A/0x21D/0x21E gate the write.
-    if (!this->exprOverride && !this->isDead && !this->unk21D) {
+    if (!this->exprOverride && !this->dead && !this->unk21D) {
         returnValue = index + 7;
         if (index <= 7) {
             blk.v[index + 7] = value;
@@ -1001,13 +1001,13 @@ unsigned BSFaceGenAnimationData::Update_140424ae0(float seconds, unsigned char i
     SKD_FN(140424ae0);
     using namespace face_animation;
     BSRecursiveLock_Lock((unsigned*)&this->lock, 0);
-    this->hasChanged = false;  // has anything changed?
+    this->changedLastUpdate = false;  // has anything changed?
     if (isBlinking) this->UpdateBlinking(seconds);
-    const bool isDead = this->isDead != 0;
+    const bool isDead = this->dead != 0;
     if (isDead && !AreEyesShut(this) && this->eyesBlinkingStage != kShut) {
         ResetFace(this);
         ShutEyes(this);
-        this->hasChanged = true;
+        this->changedLastUpdate = true;
         this->eyesBlinkingStage = kShut;
         this->eyesBlinkingTimer = 0.0f;
     }
@@ -1031,13 +1031,13 @@ unsigned BSFaceGenAnimationData::Update_140424ae0(float seconds, unsigned char i
         const bool isCustomSet = takesAll || Methods(this->customKeyFrame)->NotZero();
         if (isCustomSet) Methods(this->custom3)->Copy((BSFaceGenKeyframe*)&this->customKeyFrame);
 
-        this->hasChanged |= hasNewExpression || hasNewModifiers || hasNewPhonemes || isCustomSet;
+        this->changedLastUpdate |= hasNewExpression || hasNewModifiers || hasNewPhonemes || isCustomSet;
         if (const LipAnimation* const speech = SpeechOf(this))
             if (this->phoneme1.timer > speech->EndTime()) ReleaseSpeech(this);
     }
     this->wasExternalOverrideEnabled = this->isExternalOverrideEnabled;
     Unlock((unsigned*)&this->lock);
-    return this->hasChanged;
+    return this->changedLastUpdate;
 }
 
 // sub_1404231a0  name: BSFaceGenAnimationData::ReleaseLipHandleIfFinished  // src: FO4_PDB (?ReleaseLipHandleIfFinished@BSFaceGenAnimationData@@IEAAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.6, 4.3 above the next one)

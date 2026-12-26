@@ -211,7 +211,7 @@ void NiGeometryData::LoadBinary(NiStream* stream) {
 
     r = (StreamReader*)stream->iStr;
     compSize = 4;
-    r->pos += ((ReadFn)(((NiBinaryStream*)r)->_readFn))(r, &this->unk50, 4, &compSize, 1);
+    r->pos += ((ReadFn)(((NiBinaryStream*)r)->_readFn))(r, &this->materialCRC, 4, &compSize, 1);
 
     r = (StreamReader*)stream->iStr;
     compSize = 1;
@@ -327,7 +327,7 @@ void NiGeometryData::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
         normalCount *= 3;
     }
 
-    WriteStream((Streamer*)stream->oStr, &this->unk50, 4, 4);
+    WriteStream((Streamer*)stream->oStr, &this->materialCRC, 4, 4);
 
     bool hasNormals = this->normal != nullptr;  // src: GUESS (medium)
     WriteStream((Streamer*)stream->oStr, &hasNormals, 1, 1);
@@ -624,7 +624,7 @@ NiGeometryData* NiGeometryData::Construct_140efb7e0(unsigned short vertexCount /
     this->color = colorData;
     this->texture = texData;
     BSReadWriteLock_ctor(&this->lock);
-    this->unk50 = 0;
+    this->materialCRC = 0;
     this->additionalGeomData = 0;
     *(unsigned int*)&this->keepFlags = 0x10000;
     this->dataFlags = this->dataFlags & 0xFFE;
@@ -661,7 +661,7 @@ NiGeometryData* NiGeometryData::Construct_140efb920() {
         this->color = 0;
         this->texture = 0;
         BSReadWriteLock_ctor(&this->lock);
-        this->unk50 = 0;
+        this->materialCRC = 0;
         this->additionalGeomData = 0;
         // 32-bit store covers keepFlags..unk63, so keep the raw width.
         *(unsigned int*)&this->keepFlags = 0x10000;

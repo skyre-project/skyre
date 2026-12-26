@@ -38,27 +38,27 @@ void* Scaleform__MemoryHeap::MemoryHeap_140cf8e00() {
     Scaleform__MemoryHeap* obj /* src: GUESS (medium) */ = this;
     Scaleform__MemoryHeap* self = obj;  // src: GUESS (medium)
     self->unk00 = GUnopenedFile_vftable;
-    self->unk18 = 0;
-    self->unk28 = 0;
-    self->unk30 = 0;
-    self->unk20 = 1;
-    unsigned long long sentinelAddr = (unsigned long long)&self->unk88;  // src: GUESS (medium)
+    self->selfSize = 0;
+    self->ownerThreadId = 0;
+    self->autoRelease = 0;
+    self->refCount = 1;
+    unsigned long long sentinelAddr = (unsigned long long)&self->childHeapsPrev;  // src: GUESS (medium)
     // sentinel node is at self+0x80; its next/prev links live at +0x88/+0x90
     char* sentinel = sentinelAddr ? (char*)(sentinelAddr - 8) : (char*)0;  // src: GUESS (medium)
-    self->unk38 = 0;
-    self->unk60 = 0;
-    self->unk68 = 0;
-    self->unk70 = 0;
-    self->unk40 = 0x10;
-    self->unk48 = 0x2000;
-    self->unk50 = 0x2000;
-    self->unk58 = 0xFFFFFFFFFFFFFFFFull;
+    self->info = 0;
+    self->infoLimit = 0;
+    self->infoHeapId = 0;
+    self->infoArena = 0;
+    self->infoMinAlign = 0x10;
+    self->infoGranularity = 0x2000;
+    self->infoReserve = 0x2000;
+    self->infoThreshold = 0xFFFFFFFFFFFFFFFFull;
     // self-linked list sentinel at +0x88 / +0x90
-    self->unk88 = sentinel;
-    self->unk90 = sentinel;
-    GLock_ctor(&self->unk98, 0);
+    self->childHeapsPrev = sentinel;
+    self->childHeapsNext = sentinel;
+    GLock_ctor(&self->heapLock, 0);
     self->unkC0 = 0x101;
-    crt_memset(&self->unk38, 0, 0x50);
+    crt_memset(&self->info, 0, 0x50);
     return self;
 }
 
@@ -68,7 +68,7 @@ unsigned long long Scaleform__MemoryHeap::AssignToCurrentThread() {
     Scaleform__MemoryHeap* self = this;
     // Widen the 32-bit thread id to 64 bits before storing it at self+0x28.
     u64 threadId = (unsigned long long)GetCurrentThreadId();  // src: GUESS (high)
-    self->unk28 = threadId;
+    self->ownerThreadId = threadId;
     return threadId;  // src: GUESS (low)
 }
 

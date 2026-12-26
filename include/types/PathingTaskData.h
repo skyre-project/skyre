@@ -37,15 +37,15 @@ struct PathingTaskData : public BSWin32TaskletData {
 
     uint32_t _refCount;                       // 28  std::uint32_t  // src: COMMONLIB +0x28 (old: unk28)
     unsigned char _pad_2C[0x4];
-    void* pathingRequest;                     // 30  // src: GUESS (confidence: medium) (passed with the solution to BSPathing_BuildPath as the request; given to new cache entries)
-    void* pathingSolution;                    // 38  // src: GUESS (confidence: high) (receives a newly constructed BSPathingSolution and is filled by BSPathing_BuildPath)
+    void* request;                            // 30  // src: FO4_PDB (confidence: high) PathingTaskData::spRequest (request passed to the path build in Process)
+    void* solution;                           // 38  // src: FO4_PDB (confidence: high) PathingTaskData::spSolution (solution created and filled in Process)
     void* unk40;                              // 40
     uint64_t rayCastLock;                     // 48  std::uint64_t  // src: FO4_PDB (confidence: high) PathingTaskData::RayCastLock (old: unk48)
-    clib::BSTArray<void> rayCastRequests;     // 50  BSTArray<void>  // src: GUESS (confidence: medium) (entries with the queried locations, searched for a match and fed to the ray cast builder)
-    clib::BSTArray<void> rayCastResults;      // 68  BSTArray<void>  // src: GUESS (confidence: medium) (state and found path per query, added in step with the request array; state read back)
-    void* messageQueue;                       // 80  // src: GUESS (confidence: high) (the queue passed to BSActorPathingMessageQueue_Push to send the result)
-    uint8_t hasPendingRayCasts;               // 88  std::uint8_t  // src: GUESS (confidence: medium) (set when a ray cast is queued; ComputeRayCasts runs while set and clears it at the end)
-    uint8_t unk89;                            // 89  std::uint8_t
+    clib::BSTArray<void> rayCastRequests;     // 50  BSTArray<void>  // src: FO4_PDB (confidence: high) PathingTaskData::RayCastRequests (queried locations searched by the ray cast path getters)
+    clib::BSTArray<void> rayCastPaths;        // 68  BSTArray<void>  // src: FO4_PDB (confidence: high) PathingTaskData::RayCastPaths (result entries added in step with the requests)
+    void* messageQueue;                       // 80  // src: FO4_PDB (confidence: high) PathingTaskData::spMessageQueue (queue the result message is pushed to)
+    uint8_t waitingForRayCasts;               // 88  std::uint8_t  // src: FO4_PDB (confidence: high) PathingTaskData::bWaitingForRayCasts (set when a ray cast is queued by the path getters)
+    uint8_t waitingForHavokPath;              // 89  std::uint8_t  // src: FO4_PDB (confidence: medium) PathingTaskData::bWaitingForHavokPath (second waiting flag tested with the ray cast flag in Process)
     unsigned char _pad_8A[0x6];
 
     // ---- class methods (classhdr.py) ----
@@ -70,12 +70,12 @@ static_assert(offsetof(PathingTaskData, runOnStartup) == 0x18, "PathingTaskData 
 static_assert(offsetof(PathingTaskData, taskLock) == 0x1C, "PathingTaskData layout");
 static_assert(offsetof(PathingTaskData, link) == 0x20, "PathingTaskData layout");
 static_assert(offsetof(PathingTaskData, _refCount) == 0x28, "PathingTaskData layout");
-static_assert(offsetof(PathingTaskData, pathingRequest) == 0x30, "PathingTaskData layout");
-static_assert(offsetof(PathingTaskData, pathingSolution) == 0x38, "PathingTaskData layout");
+static_assert(offsetof(PathingTaskData, request) == 0x30, "PathingTaskData layout");
+static_assert(offsetof(PathingTaskData, solution) == 0x38, "PathingTaskData layout");
 static_assert(offsetof(PathingTaskData, unk40) == 0x40, "PathingTaskData layout");
 static_assert(offsetof(PathingTaskData, rayCastLock) == 0x48, "PathingTaskData layout");
 static_assert(offsetof(PathingTaskData, rayCastRequests) == 0x50, "PathingTaskData layout");
-static_assert(offsetof(PathingTaskData, rayCastResults) == 0x68, "PathingTaskData layout");
+static_assert(offsetof(PathingTaskData, rayCastPaths) == 0x68, "PathingTaskData layout");
 static_assert(offsetof(PathingTaskData, messageQueue) == 0x80, "PathingTaskData layout");
-static_assert(offsetof(PathingTaskData, hasPendingRayCasts) == 0x88, "PathingTaskData layout");
-static_assert(offsetof(PathingTaskData, unk89) == 0x89, "PathingTaskData layout");
+static_assert(offsetof(PathingTaskData, waitingForRayCasts) == 0x88, "PathingTaskData layout");
+static_assert(offsetof(PathingTaskData, waitingForHavokPath) == 0x89, "PathingTaskData layout");

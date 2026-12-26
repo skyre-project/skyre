@@ -21,17 +21,17 @@ long long BGSBtoDB__DBTraits__ArgsType::ArgsType(long long owner /* src: GUESS (
         record->node = owner;
         record->cellX = x;
         record->cellY = y;
-        record->objectsTexture = 0;
-        record->objectsNormalTexture = 0;
+        record->diffuse = 0;
+        record->normal = 0;
         TESForm* nameSource = *(TESForm**)(*(char**)owner + 0x8);  // src: GUESS (medium)
         // scratch buffer that holds each generated name before it is interned
         char nameBuf[0x110];  // src: GUESS (medium)
         long long firstKey = (long long)nameSource->GetFormEditorID();  // src: GUESS (low)
         BuildTerrainObjectsDDSPath(nameBuf, 0x104, (const char*)firstKey);
-        BSTextureDB_Request(nameBuf, &record->objectsTexture, true, 0, 3, 0, 0);
+        BSTextureDB_Request(nameBuf, &record->diffuse, true, 0, 3, 0, 0);
         long long secondKey = (long long)nameSource->GetFormEditorID();  // src: GUESS (low)
         BuildTerrainNormalMapPath(nameBuf, 0x104, (const char*)secondKey);
-        BSTextureDB_Request(nameBuf, &record->objectsNormalTexture, true, 0, 3, 0, 0);
+        BSTextureDB_Request(nameBuf, &record->normal, true, 0, 3, 0, 0);
     } catch (...) {
         throw;
     }
@@ -43,6 +43,6 @@ long long BGSBtoDB__DBTraits__ArgsType::ArgsType(long long owner /* src: GUESS (
 void* BGSBtoDB__DBTraits__ArgsType::WaitForTextures() {
     SKD_FN(140504870);
     BGSBtoDB__DBTraits__ArgsType* self = this;
-    BSResource_WaitForStreamReady(&self->objectsTexture, true);
-    return BSResource_WaitForStreamReady(&self->objectsNormalTexture, true);
+    BSResource_WaitForStreamReady(&self->diffuse, true);
+    return BSResource_WaitForStreamReady(&self->normal, true);
 }

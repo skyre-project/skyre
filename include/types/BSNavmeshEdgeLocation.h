@@ -12,12 +12,12 @@ struct BSNavmeshEdgeLocation {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* navMesh;                           // 00  // src: GUESS (confidence: high) (printed as the Nav ID of the location by Print)
-    uint16_t triangleIndex;                  // 08  // src: GUESS (confidence: high) (printed as Tri by Print)
+    uint16_t triangle;                       // 08  // src: FO4_PDB (confidence: high) BSNavmeshEdgeLocation::usTriangle (printed as the triangle in Print in both games)
     unsigned char _pad_A[0x6];
-    int32_t edgeIndex;                       // 10  // src: GUESS (confidence: high) (printed as Edge by Print)
+    int32_t edgeIndex;                       // 10  // src: FO4_PDB (confidence: high) BSNavmeshEdgeLocation::iEdgeIndex (printed as the edge in Print in both games)
     unsigned char _pad_14[0x4];
-    float locationX;                         // 18  // src: GUESS (confidence: high) (first value of the point Print writes after nav, triangle and edge)
-    float locationY;                         // 1C  // src: GUESS (confidence: high) (second value of the point Print writes after nav, triangle and edge)
-    float locationZ;                         // 20  // src: GUESS (confidence: high) (third value of the point Print writes after nav, triangle and edge)
+    float locationX;                         // 18  // src: FO4_PDB (confidence: high) BSNavmeshEdgeLocation::Location.x (first value of the printed point in Print in both games)
+    float locationY;                         // 1C  // src: FO4_PDB (confidence: high) BSNavmeshEdgeLocation::Location.y (second value of the printed point in Print in both games)
+    float locationZ;                         // 20  // src: FO4_PDB (confidence: high) BSNavmeshEdgeLocation::Location.z (third value of the printed point in Print in both games)
 };
 static_assert(offsetof(BSNavmeshEdgeLocation, locationZ) == 0x20, "BSNavmeshEdgeLocation layout");

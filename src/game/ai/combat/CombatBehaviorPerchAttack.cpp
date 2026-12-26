@@ -351,8 +351,8 @@ void CombatBehaviorPerchAttack::Update() {
 void CombatBehaviorPerchAttack::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408ac530);
     CombatBehaviorPerchAttack* self /* src: GUESS (medium) */ = this;
-    CombatObject_Save(stream, self->perchPath);
-    CombatObject_Save(stream, self->unk08);
+    CombatObject_Save(stream, self->path);
+    CombatObject_Save(stream, self->disableActionController);
     AITimer_SaveGame(&self->waitTimer, stream);
     return AITimer_SaveGame(&self->checkTargetTimer, stream);
 }
@@ -362,21 +362,21 @@ void CombatBehaviorPerchAttack::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS
     SKD_FN(1408ac580);
     CombatBehaviorPerchAttack* self /* src: GUESS (medium) */ = this;
     CombatProjectileAimController* newRef0 = sub_140855090(stream);  // src: GUESS (medium) new object for slot +0
-    NiRefObject* oldRef0 = (NiRefObject*)self->perchPath;  // src: GUESS (medium) previous object in slot +0
-    if (self->perchPath != (void*)newRef0) {
+    NiRefObject* oldRef0 = (NiRefObject*)self->path;  // src: GUESS (medium) previous object in slot +0
+    if (self->path != (void*)newRef0) {
         if (newRef0)
             _InterlockedIncrement((volatile long*)(&newRef0->_refCount));
-        self->perchPath = newRef0;
+        self->path = newRef0;
         // Release the old object's reference; destroy it when the count hits zero.
         if (oldRef0 && _InterlockedExchangeAdd((volatile long*)&oldRef0->_refCount, -1) == 1)
             oldRef0->DeleteThis();
     }
     CombatProjectileAimController* newRef1 = sub_140855090(stream);  // src: GUESS (medium) new object for slot +8
-    NiRefObject* oldRef1 = (NiRefObject*)self->unk08;  // src: GUESS (medium) previous object in slot +8
+    NiRefObject* oldRef1 = (NiRefObject*)self->disableActionController;  // src: GUESS (medium) previous object in slot +8
     if ((void*)oldRef1 != (void*)newRef1) {
         if (newRef1)
             _InterlockedIncrement((volatile long*)(&newRef1->_refCount));
-        self->unk08 = newRef1;
+        self->disableActionController = newRef1;
         // Release the old object's reference; destroy it when the count hits zero.
         if (oldRef1 && _InterlockedExchangeAdd((volatile long*)&oldRef1->_refCount, -1) == 1)
             oldRef1->DeleteThis();

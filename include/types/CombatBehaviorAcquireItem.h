@@ -16,14 +16,14 @@ struct CombatBehaviorAcquireItem {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* path;                              // 00  // src: GUESS (confidence: high) (CombatPath created to the item, started, updated and released)
-    uint32_t itemHandle;                     // 08  // src: GUESS (confidence: medium) (reference handle walked to, then activated to pick the weapon up)
+    uint32_t itemRefHandle;                  // 08  // src: FO4_PDB (confidence: high) CombatBehaviorAcquireItem::Item.hRef (item reference resolved in Enter to build the path, as in FO4)
     unsigned char _pad_C[0x4];
-    void* itemBaseObject;                    // 10  // src: GUESS (confidence: medium) (compared with the reference base object and used to count items to take)
-    float unk18;                             // 18
+    void* itemObject;                        // 10  // src: FO4_PDB (confidence: high) CombatBehaviorAcquireItem::Item.Object (base object of the item, after the handle, used when picking it up)
+    float itemRadius;                        // 18  // src: FO4_PDB (confidence: high) CombatBehaviorAcquireItem::Item.fRadius (added to the actor radius in Enter and set or tested around zero in Update)
     unsigned char _pad_1C[0x4];
-    float pickUpTimerStart;                  // 20  // src: GUESS (confidence: medium) (AI timer when the pick-up animation began, paired with 0x24)
-    float pickUpTimerLength;                 // 24  // src: GUESS (confidence: medium) (time of the PickUp animation event; when elapsed the item is activated)
-    float actionTimerStart;                  // 28  // src: GUESS (confidence: medium) (AI timer at start of the delay or pick-up animation being waited out)
-    float actionTimerLength;                 // 2C  // src: GUESS (confidence: medium) (duration of the pick-up delay, then of the pick-up animation)
+    float pickupTimerStartTime;              // 20  // src: FO4_PDB (confidence: high) CombatBehaviorAcquireItem::PickupTimer.fStartTime (timer started with the pick up animation; item is taken when it runs out)
+    float pickupTimerTargetTime;             // 24  // src: FO4_PDB (confidence: high) CombatBehaviorAcquireItem::PickupTimer.fTargetTime (duration of the same pick up timer)
+    float waitTimerStartTime;                // 28  // src: FO4_PDB (confidence: high) CombatBehaviorAcquireItem::WaitTimer.fStartTime (started with the pick up animation delay setting, as the FO4 wait timer)
+    float waitTimerTargetTime;               // 2C  // src: FO4_PDB (confidence: high) CombatBehaviorAcquireItem::WaitTimer.fTargetTime (duration of the same wait timer)
 };
-static_assert(offsetof(CombatBehaviorAcquireItem, actionTimerLength) == 0x2C, "CombatBehaviorAcquireItem layout");
+static_assert(offsetof(CombatBehaviorAcquireItem, waitTimerTargetTime) == 0x2C, "CombatBehaviorAcquireItem layout");

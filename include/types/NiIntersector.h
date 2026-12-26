@@ -30,14 +30,14 @@ struct NiIntersector {
 
     // flat union member was: const NiIntersector_vtbl* vtbl;               // classhdr: vtable access
 
-    float maxTime;                            // 08  // src: GUESS (confidence: high) (upper bound of the root search; an iterate past it ends with no contact)
-    float derivativeStep;                     // 0C  // src: GUESS (confidence: high) (offset used for the finite-difference slope of the evaluator)
-    float inverseDerivativeStep;              // 10  // src: GUESS (confidence: high) (set to 1 / derivativeStep and multiplied into the finite-difference slope)
-    float tolerance;                          // 14  // src: GUESS (confidence: high) (contact is accepted once the evaluated distance is at or below it)
-    int32_t maxIterations;                    // 18  std::int32_t  // src: GUESS (confidence: high) (bounds the Newton iteration counter)
+    float maxTime;                            // 08  // src: FO4_PDB (confidence: high) NiIntersector::m_fMaxTime (upper bound of the search in Find)
+    float derivativeTimeStep;                 // 0C  // src: FO4_PDB (confidence: high) NiIntersector::m_fDerivativeTimeStep (finite difference step used by Find)
+    float invDerivativeTimeStep;              // 10  // src: FO4_PDB (confidence: high) NiIntersector::m_fInvDerivativeTimeStep (set to one over the step by the constructor)
+    float pseudodistanceThreshold;            // 14  // src: FO4_PDB (confidence: high) NiIntersector::m_fPseudodistanceThreshold (Find accepts contact at or below it)
+    int32_t maxIterations;                    // 18  std::int32_t  // src: FO4_PDB (confidence: high) NiIntersector::m_iMaxIterations (bounds the iteration loop in Find)
     int32_t intersectionType;                 // 1C  std::int32_t  // src: FO4_PDB +0x1C (old: unk1C)
     float contactTime;                        // 20  // src: FO4_PDB +0x20 (old: unk20)
-    float unk24;                              // 24
+    float contactPointX;                      // 24  // src: FO4_PDB (confidence: high) NiIntersector::m_kContactPoint.x (first of six floats the constructor sets to FLT_MAX, as in Fallout 4)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Find(float* pointA /* src: GUESS (low) */, float* pointB /* src: GUESS (low) */);            // sub_140f43710
@@ -47,10 +47,10 @@ struct NiIntersector {
 
 static_assert(sizeof(NiIntersector) == 0x28, "NiIntersector layout");
 static_assert(offsetof(NiIntersector, maxTime) == 0x08, "NiIntersector layout");
-static_assert(offsetof(NiIntersector, derivativeStep) == 0x0C, "NiIntersector layout");
-static_assert(offsetof(NiIntersector, inverseDerivativeStep) == 0x10, "NiIntersector layout");
-static_assert(offsetof(NiIntersector, tolerance) == 0x14, "NiIntersector layout");
+static_assert(offsetof(NiIntersector, derivativeTimeStep) == 0x0C, "NiIntersector layout");
+static_assert(offsetof(NiIntersector, invDerivativeTimeStep) == 0x10, "NiIntersector layout");
+static_assert(offsetof(NiIntersector, pseudodistanceThreshold) == 0x14, "NiIntersector layout");
 static_assert(offsetof(NiIntersector, maxIterations) == 0x18, "NiIntersector layout");
 static_assert(offsetof(NiIntersector, intersectionType) == 0x1C, "NiIntersector layout");
 static_assert(offsetof(NiIntersector, contactTime) == 0x20, "NiIntersector layout");
-static_assert(offsetof(NiIntersector, unk24) == 0x24, "NiIntersector layout");
+static_assert(offsetof(NiIntersector, contactPointX) == 0x24, "NiIntersector layout");

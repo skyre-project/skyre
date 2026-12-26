@@ -2523,10 +2523,10 @@ void TESObjectCELL::RunReferenceMovement(char* arr /* src: GUESS (high) */) {
     if (!ex0)
         return;
     float lim = appTimer_2;  // src: GUESS (low) resolver radius
-    u32* it = ex0->movingRefCount ? (u32*)ex0->movingRefs : 0;  // src: GUESS (medium) iterator
+    u32* it = ex0->movingRefsSize ? (u32*)ex0->movingRefs : 0;  // src: GUESS (medium) iterator
     for (;;) {
         LOADED_CELL_DATA* ex = this->loadedData;  // src: GUESS (medium) handle array owner
-        u32 n = ex->movingRefCount;  // src: GUESS (medium) handle count
+        u32 n = ex->movingRefsSize;  // src: GUESS (medium) handle count
         u32* end = n ? (u32*)(&((unsigned int*)ex->movingRefs)[(u64)n]) : 0;  // src: GUESS (medium) end iterator
         if (it == end)
             break;
@@ -3580,13 +3580,13 @@ TESForm* TESObjectCELL::GetWaterType() {
 int TESObjectCELL::CheckSkyCellActorsProcessLevel() {
     SKD_FN(1402bf490);
     LOADED_CELL_DATA* lightingData = this->loadedData;  // src: GUESS (medium) lighting template payload
-    unsigned count = lightingData->skyCellActorRefCount;  // src: GUESS (medium) number of handles
+    unsigned count = lightingData->skyActorsSize;  // src: GUESS (medium) number of handles
     char result = 0;  // src: GUESS (high) always returned as 0
     if (count) {
         unsigned offset = 0;  // src: GUESS (high) byte offset into handle array
         unsigned remaining = count;  // src: GUESS (high) loop counter
         do {
-            char* handleArray = *(char**)&this->loadedData->skyCellActorRefs;  // src: GUESS (medium) array of handles
+            char* handleArray = *(char**)&this->loadedData->skyActors;  // src: GUESS (medium) array of handles
             char* resolved = 0;  // src: GUESS (medium) object returned by sub_14017ebe0
             BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)(handleArray + offset), &resolved);
             RefGuard_1402bf490 guard{resolved};  // src: GUESS (low) scope guard releasing resolved
@@ -3666,7 +3666,7 @@ void TESObjectCELL::VisitLightingRefs(void* visitor /* src: GUESS (medium) */) {
     SKD_FN(1402bfd50);
     LOADED_CELL_DATA* lighting = this->loadedData;  // src: GUESS (medium)
     if (!lighting) return;
-    unsigned handleCount = lighting->unk140;  // src: GUESS (medium)
+    unsigned handleCount = lighting->decalRefsSize;  // src: GUESS (medium)
     if (!handleCount) return;
     unsigned* handle = (unsigned int*)lighting->decalRefs;  // src: GUESS (medium)
     unsigned* handleEnd = handle + handleCount;  // src: GUESS (medium)
@@ -3863,20 +3863,20 @@ LABEL_8:
 // then call sub_140526760 on every object in the list (array at +0xd8, count at +0xe8).
 void TESObjectCELL::RemoveAutoWaterFromWaterCollisionManager() {
     SKD_FN(1402c03b0);
-    unsigned count = this->autoWaterObjects.size;  // src: GUESS (medium)
+    unsigned count = this->autoWater.size;  // src: GUESS (medium)
     if (count > 1) {
         // Warn about duplicate autowater objects, logging the owner's name and formID.
         unsigned formId = this->formID;  // src: GUESS (medium)
         void* name = (void*)this->GetFormEditorID();  // src: GUESS (low)
         DebugPrint_Stripped_1fe70(str_CellSXHasMoreThanOneAutowaterObjectInItsList, name, formId);
-        count = this->autoWaterObjects.size;
+        count = this->autoWater.size;
     }
     unsigned index = 0;  // src: GUESS (high)
     if (count != 0) {
         do {
-            UnlinkEmbeddedNodeFromGlobalList(((void**)this->autoWaterObjects.data)[index]);
+            UnlinkEmbeddedNodeFromGlobalList(((void**)this->autoWater.data)[index]);
             ++index;
-        } while (index < this->autoWaterObjects.size);
+        } while (index < this->autoWater.size);
     }
 }
 
@@ -3993,8 +3993,8 @@ void TESObjectCELL::UpdateSoundAttachments() {
 // objects handled by sub_1405266e0, the other two hold records whose +0x20 sub-object is handled by sub_140525010.
 void TESObjectCELL::SetWaterObjectsDisabled(unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(1402c1330);
-    for (unsigned i = 0; i < this->autoWaterObjects.size; ++i)
-        sub_1405266e0(((void**)this->autoWaterObjects.data)[i], flag);
+    for (unsigned i = 0; i < this->autoWater.size; ++i)
+        sub_1405266e0(((void**)this->autoWater.data)[i], flag);
     for (unsigned i = 0; i < this->waterObjects.size; ++i)
         BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(((char**)this->waterObjects.data)[i] + 0x20, flag);
     for (unsigned i = 0; i < ((*(clib::BSSpinLock*)&this->waterfallObjects.size)).owningThread; ++i)
@@ -4737,7 +4737,7 @@ bool TESObjectCELL::LoadAllTempData() {
         return true;
 
     IOManager* critSection = pIOManager;  // src: GUESS (high)
-    bool lockNeeded = GetCurrentThreadId() != critSection->taskThreadID;  // src: GUESS (high)
+    bool lockNeeded = GetCurrentThreadId() != critSection->ioManagerThreadID;  // src: GUESS (high)
     if (lockNeeded)
         IOManager_Pause(critSection);
 
@@ -5474,7 +5474,7 @@ void TESObjectCELL::RemoveMovingRef(int* key /* src: GUESS (high) */) {
     LOADED_CELL_DATA* lighting = this->loadedData;  // src: GUESS (medium) (lighting template sub-object, fields read by offset)
     if (lighting) {
         // element count at +0x128, int array pointer at +0x118
-        unsigned count = lighting->movingRefCount;  // src: GUESS (medium)
+        unsigned count = lighting->movingRefsSize;  // src: GUESS (medium)
         unsigned foundIndex = 0xffffffffu;  // src: GUESS (high) (0xffffffff is the not-found sentinel)
         unsigned idx = 0;  // src: GUESS (high)
         if (count != 0) {
@@ -5491,7 +5491,7 @@ void TESObjectCELL::RemoveMovingRef(int* key /* src: GUESS (high) */) {
             unsigned tailCount = count - foundIndex - 1;  // src: GUESS (medium)
             unsigned removeCount = 1;  // src: GUESS (medium)
             if (tailCount < removeCount) removeCount = tailCount;
-            int* countField = (int*)&lighting->movingRefCount;  // src: GUESS (medium)
+            int* countField = (int*)&lighting->movingRefsSize;  // src: GUESS (medium)
             BSTArrayBase_MoveItems(countField, (char*)lighting->movingRefs, foundIndex, count - removeCount, removeCount, 4);
             *countField += -1;
         }
@@ -5593,7 +5593,7 @@ void TESObjectCELL::AttachMultiBoundNodes() {
     unsigned cap = container->multiboundRefMapSize;  // src: GUESS (medium)
     Node_1402dac90* cur = nullptr;  // src: GUESS (medium)
     if (cap) {
-        Node_1402dac90** buckets = (Node_1402dac90**)container->multiboundRefMapBuckets;  // src: GUESS (medium)
+        Node_1402dac90** buckets = (Node_1402dac90**)container->multiboundRefMapTable;  // src: GUESS (medium)
         while (true) {
             cur = buckets[idx];
             if (cur)
@@ -5626,7 +5626,7 @@ void TESObjectCELL::AttachMultiBoundNodes() {
             if (bucket >= c) {
                 cur = nullptr;
             } else {
-                Node_1402dac90** b = (Node_1402dac90**)cont->multiboundRefMapBuckets;  // src: GUESS (medium)
+                Node_1402dac90** b = (Node_1402dac90**)cont->multiboundRefMapTable;  // src: GUESS (medium)
                 while (true) {
                     cur = b[bucket];
                     if (cur)

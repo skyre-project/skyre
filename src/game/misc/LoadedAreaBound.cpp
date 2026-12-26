@@ -338,9 +338,9 @@ LoadedAreaBound* LoadedAreaBound::Construct(float extra0 /* src: GUESS (low) */,
     self->contactBodyLastFreeIndex = 0;
     self->contactBodySentinel = g_LoadedAreaBound_ctor_data;
     self->contactBodyEntries = 0;
-    self->boundsMax.x = NiPoint3_ZERO;
-    self->boundsMax.y = g_HighProcessData_ctor_float;
-    self->boundsMax.z = g_HighProcessData_ctor_float_2;
+    self->loadedBoundsMax.x = NiPoint3_ZERO;
+    self->loadedBoundsMax.y = g_HighProcessData_ctor_float;
+    self->loadedBoundsMax.z = g_HighProcessData_ctor_float_2;
     self->boundsMin.x = NiPoint3_ZERO;
     self->boundsMin.y = g_HighProcessData_ctor_float;
     self->boundsMin.z = g_HighProcessData_ctor_float_2;

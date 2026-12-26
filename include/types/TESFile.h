@@ -61,9 +61,9 @@ struct TESFile {
     clib::FORM saveform;                      // 2B4  FORM
     uint32_t saveFormOffset;                  // 2CC  std::uint32_t
     uint64_t saveChunkOffset;                 // 2D0  std::uint64_t
-    Struct_1401cac40* currentGroup;           // 2D8  (retail code: Struct_1401cac40)  // src: GUESS (confidence: high) (header record of the innermost open group, pushed on start, popped by CloseGroup)
-    uint64_t parentGroups;                    // 2E0  std::uint64_t  // src: GUESS (confidence: high) (list of outer group records, the next one becomes current when a group closes)
-    uint8_t hasGroupedRecords;                // 2E8  std::uint8_t  // src: GUESS (confidence: medium) (set if a group or nothing follows the header record, then FindForm tries the fast search)
+    Struct_1401cac40* grouplist;              // 2D8  (retail code: Struct_1401cac40)  // src: FO4_PDB (confidence: high) TESFile::m_grouplist (innermost group record, tested in CloseTES and popped by CloseGroup)
+    uint64_t grouplistNext;                   // 2E0  std::uint64_t  // src: FO4_PDB (confidence: high) TESFile::m_grouplist.m_pkNext (next list node that becomes current when a group closes)
+    uint8_t hasGroups;                        // 2E8  std::uint8_t  // src: FO4_PDB (confidence: high) TESFile::bHasGroups (set in LoadTESInfo and tested in FindForm in both games)
     bool isBigEndian;                         // 2E9
     uint8_t unk2EA;                           // 2EA  std::uint8_t
     uint8_t pad2EB;                           // 2EB  std::uint8_t
@@ -272,9 +272,9 @@ static_assert(offsetof(TESFile, chunkoffset) == 0x2B0, "TESFile layout");
 static_assert(offsetof(TESFile, saveform) == 0x2B4, "TESFile layout");
 static_assert(offsetof(TESFile, saveFormOffset) == 0x2CC, "TESFile layout");
 static_assert(offsetof(TESFile, saveChunkOffset) == 0x2D0, "TESFile layout");
-static_assert(offsetof(TESFile, currentGroup) == 0x2D8, "TESFile layout");
-static_assert(offsetof(TESFile, parentGroups) == 0x2E0, "TESFile layout");
-static_assert(offsetof(TESFile, hasGroupedRecords) == 0x2E8, "TESFile layout");
+static_assert(offsetof(TESFile, grouplist) == 0x2D8, "TESFile layout");
+static_assert(offsetof(TESFile, grouplistNext) == 0x2E0, "TESFile layout");
+static_assert(offsetof(TESFile, hasGroups) == 0x2E8, "TESFile layout");
 static_assert(offsetof(TESFile, isBigEndian) == 0x2E9, "TESFile layout");
 static_assert(offsetof(TESFile, unk2EA) == 0x2EA, "TESFile layout");
 static_assert(offsetof(TESFile, pad2EB) == 0x2EB, "TESFile layout");

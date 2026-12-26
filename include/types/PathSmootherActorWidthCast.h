@@ -17,6 +17,6 @@ struct PathSmootherActorWidthCast {
     uint8_t canSwim;                         // 05  // src: GUESS (confidence: high) (water triangles may be entered only when set)
     uint8_t canWalk;                         // 06  // src: GUESS (confidence: high) (triangles without water may be entered only when set)
     unsigned char _pad_7[0x9];
-    float radius;                            // 10  // src: GUESS (confidence: medium) (half width of the sweep, subtracted and added on each side)
+    float radius;                            // 10  // src: FO4_PDB (confidence: high) PathSmootherActorWidthCast::fRadius (half width added and subtracted by DoubleCheckArcAgainstNavMesh)
 };
 static_assert(offsetof(PathSmootherActorWidthCast, radius) == 0x10, "PathSmootherActorWidthCast layout");

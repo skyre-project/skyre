@@ -107,13 +107,13 @@ DebugText* DebugText::Construct() {
     SKD_FN(1411780d0);
     *(void***)this = vtbl_141a9bdf8;
     this->unk18 = 0;
-    this->nodeTextHead = 0;
+    this->floatingTextList = 0;
     this->nodeTextTail = 0;
 
-    Struct_1411780d0_subObj* subObj = (Struct_1411780d0_subObj*)&this->textEntries;  // src: GUESS (medium)
+    Struct_1411780d0_subObj* subObj = (Struct_1411780d0_subObj*)&this->printData;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor((char*)subObj);
     BSTArrayBase_ctor((char*)&subObj->unk10);
-    this->textLock = 0;
+    this->printLock = 0;
 
     // Walk the two parallel per-entry tables (0x48-byte stride, 200 entries).
     Struct_1411780d0_entry* entry = (Struct_1411780d0_entry*)g_DebugText_ctor_data;  // src: GUESS (medium)
@@ -137,7 +137,7 @@ DebugText* DebugText::Construct() {
     } while (remaining);
 
     this->fontHeight = 0;
-    *(uint64_t*)&this->unk44 = 0;
+    *(uint64_t*)&this->height = 0;
     this->unk4C = 0;
     *(uint64_t*)&this->debugTextLeftRightOffset = 0;
     this->textCenterX = 0;
@@ -155,7 +155,7 @@ DebugText* DebugText::Construct() {
     int baseVal = DebugText_fFontHeight;  // src: GUESS (medium)
     this->fontHeight = baseVal;
     int scale1 = DebugText_bFullHelp ? 4 : 1;  // src: GUESS (low)
-    this->unk44 = iDebugTextTopBottomOffset_Display + baseVal * scale1;
+    this->height = iDebugTextTopBottomOffset_Display + baseVal * scale1;
     int scale2 = DebugText_bFullHelp ? 4 : 1;  // src: GUESS (low)
     this->unk48 = iDebugTextTopBottomOffset_Display + this->fontHeight * scale2;
     int scale3 = DebugText_bFullHelp ? 4 : 1;  // src: GUESS (low)
@@ -187,7 +187,7 @@ long long DebugText::UpdateLayout() {
     int value = DebugText_fFontHeight;  // src: GUESS (medium)
     this->fontHeight = value;
     int multiplier = (DebugText_bFullHelp) ? 4 : 1;  // src: GUESS (medium)
-    this->unk44 = iDebugTextTopBottomOffset_Display + value * multiplier;
+    this->height = iDebugTextTopBottomOffset_Display + value * multiplier;
     multiplier = (DebugText_bFullHelp) ? 4 : 1;
     this->unk48 = iDebugTextTopBottomOffset_Display + this->fontHeight * multiplier;
     multiplier = (DebugText_bFullHelp) ? 4 : 1;

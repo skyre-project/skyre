@@ -50,15 +50,15 @@ struct BSPathingSolution {
     unsigned char _pad_C[0x4];
     void* virtualNodes;                      // 10  // src: GUESS (confidence: medium) (0x38-byte virtual pathing nodes, stored inline here or behind this pointer)
     unsigned char _pad_18[0x68];
-    uint32_t virtualNodeCount;               // 80  // src: GUESS (confidence: high) (count written first and used as the loop bound over the virtual nodes)
+    uint32_t virtualPathingNodesSize;        // 80  // src: FO4_PDB (confidence: high) BSPathingSolution::VirtualPathingNodes.iSize (last loaded index is compared with this minus one in both games)
     unsigned char _pad_84[0x4];
-    uint32_t detailedPathStartIndex;         // 88  // src: GUESS (confidence: medium) (total length adds virtual nodes up to here, then the detailed path)
-    uint32_t detailedPathEndIndex;           // 8C  // src: GUESS (confidence: medium) (total length adds virtual nodes from here to the last after the detailed path)
-    void* detailedPathNodes;                 // 90  // src: GUESS (confidence: medium) (0x48-byte pathing nodes destroyed by ClearCurrentDetailedPath)
+    uint32_t firstLoadedVirtualNodeIndex;    // 88  // src: FO4_PDB (confidence: high) BSPathingSolution::iFirstLoadedVirtualNodeIndex (written right after the virtual nodes in Write in both games)
+    uint32_t lastLoadedVirtualNodeIndex;     // 8C  // src: FO4_PDB (confidence: high) BSPathingSolution::iLastLoadedVirtualNodeIndex (written second after the virtual nodes in Write in both games)
+    void* currentPathingNodesBuffer;         // 90  // src: FO4_PDB (confidence: high) BSPathingSolution::CurrentPathingNodes.pBuffer (0x48-byte node array written after its count in Write in both games)
     unsigned char _pad_98[0x8];
-    uint32_t detailedPathNodeCount;          // A0  // src: GUESS (confidence: high) (loop bound over the 0x48-byte node array, zeroed when the path is cleared)
+    uint32_t currentPathingNodesSize;        // A0  // src: FO4_PDB (confidence: high) BSPathingSolution::CurrentPathingNodes.iSize (count written before the node array in Write in both games)
     unsigned char _pad_A4[0x4];
-    uint8_t unkA8;                           // A8
-    uint8_t unkA9;                           // A9
+    uint8_t incompletePath;                  // A8  // src: FO4_PDB (confidence: high) BSPathingSolution::bIncompletePath (first of two bytes written after the path nodes in Write in both games)
+    uint8_t requestGoalUnused;               // A9  // src: FO4_PDB (confidence: high) BSPathingSolution::bRequestGoalUnused (second of two bytes written after the path nodes in Write in both games)
 };
-static_assert(offsetof(BSPathingSolution, unkA9) == 0xA9, "BSPathingSolution layout");
+static_assert(offsetof(BSPathingSolution, requestGoalUnused) == 0xA9, "BSPathingSolution layout");

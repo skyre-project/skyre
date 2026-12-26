@@ -125,7 +125,7 @@ struct BSParticleShaderProperty : public BSShaderProperty {
     // flat union member was: const BSParticleShaderProperty_vtbl* vtbl;    // classhdr: vtable access
 
     bool useWorldSpace;                       // 88
-    uint8_t particleGreyscaleColor;           // 89  std::uint8_t  // src: GUESS (confidence: high) +0x89 (old: unk89)
+    uint8_t grayscaleToColor;                 // 89  std::uint8_t  // src: FO4_PDB (confidence: high) BSParticleShaderProperty::bGrayscaleToColor (sits between world space and grayscale to alpha, in the same order)
     bool particleGreyscaleAlpha;              // 8A
     uint8_t unk8B;                            // 8B  std::uint8_t
     float particleLifetime;                   // 8C
@@ -208,7 +208,7 @@ static_assert(offsetof(BSParticleShaderProperty, lightData) == 0x70, "BSParticle
 static_assert(offsetof(BSParticleShaderProperty, material) == 0x78, "BSParticleShaderProperty layout");
 static_assert(offsetof(BSParticleShaderProperty, lastAccumulatedFrameCount) == 0x80, "BSParticleShaderProperty layout");
 static_assert(offsetof(BSParticleShaderProperty, useWorldSpace) == 0x88, "BSParticleShaderProperty layout");
-static_assert(offsetof(BSParticleShaderProperty, particleGreyscaleColor) == 0x89, "BSParticleShaderProperty layout");
+static_assert(offsetof(BSParticleShaderProperty, grayscaleToColor) == 0x89, "BSParticleShaderProperty layout");
 static_assert(offsetof(BSParticleShaderProperty, particleGreyscaleAlpha) == 0x8A, "BSParticleShaderProperty layout");
 static_assert(offsetof(BSParticleShaderProperty, unk8B) == 0x8B, "BSParticleShaderProperty layout");
 static_assert(offsetof(BSParticleShaderProperty, particleLifetime) == 0x8C, "BSParticleShaderProperty layout");

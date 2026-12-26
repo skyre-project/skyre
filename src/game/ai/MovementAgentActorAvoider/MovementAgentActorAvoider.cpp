@@ -426,13 +426,13 @@ MovementAgentActorAvoider* MovementAgentActorAvoider::Construct() {
         this->__vftable_IMovementQueryActorAvoidance_ = MovementAgentActorAvoider_vftable_IMovementQueryActorAvoidance;
         this->myID = 0;
         this->registerInterface = nullptr;
-        this->pathingRequest = nullptr;
+        this->request = nullptr;
         Struct_14121d9a0_subobject* subobject = (Struct_14121d9a0_subobject*)&this->avoidActorsA;  // src: GUESS (low) (sub-object at 0x48, built by two member ctors)
         BSTArrayHeapAllocator_ctor((char*)subobject);
         BSTArrayBase_ctor((char*)&subobject->unk10);
         // 0x60 and 0x64 fall in an untyped gap of the layout; raw stores kept
-        this->avoidancePriority = -1;
-        *(unsigned long long*)&this->unk64 = 0;
+        this->priorityPriority = -1;
+        *(unsigned long long*)&this->priorityTieBreaker = 0;
     } catch (...) {
         throw;
     }
@@ -509,11 +509,11 @@ long long MovementAgentActorAvoider::SetNewPath(long long* objRef /* src: GUESS 
     // `this` is the IMovementPathManagerAgent sub-object at +0x20 (retail: MovementAgentActorAvoider's vtable for IMovementPathManagerAgent, slot 0x2); the object is `outer`
     MovementAgentActorAvoider* outer = reinterpret_cast<MovementAgentActorAvoider*>(reinterpret_cast<char*>(this) - 0x20);
     long long newObj = *objRef;  // src: GUESS (medium)
-    long long oldObj = (long long)outer->pathingRequest;  // src: GUESS (medium)
+    long long oldObj = (long long)outer->request;  // src: GUESS (medium)
     if (*objRef != oldObj) {
         if (newObj)
             _InterlockedIncrement((volatile long*)&((Struct_14121ddc0_unk00*)newObj)->unk08[0]);
-        *(long long*)&outer->pathingRequest = newObj;
+        *(long long*)&outer->request = newObj;
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&((PathingRequest*)oldObj)->_refCount, -1) == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
     }
@@ -601,7 +601,7 @@ void MovementAgentActorAvoider::PathManagerUpdate(float* scale /* src: GUESS (lo
                         Struct_14121df60_entry* entry = &((Struct_14121df60_entry*)(((Struct_14121df60_this_b*)this)->unk28))[(uint64_t)entryIndex];  // src: GUESS (medium)
                         MovementAgentActorAvoider* avoidTarget = (MovementAgentActorAvoider*)BSPathingRequest_GetMovementActorAvoidanceParametersAddress(((Struct_14121df60_a0*)this)->unk20);  // src: GUESS (low)
                         // ShouldAvoidActor hit test
-                        if (MovementActorAvoidanceParameters_ShouldAvoidActor(avoidTarget, *(int*)&this->movementState, (char*)&this->pathingRequest, entry->unk2C, &entry->unk24)) {
+                        if (MovementActorAvoidanceParameters_ShouldAvoidActor(avoidTarget, *(int*)&this->movementState, (char*)&this->request, entry->unk2C, &entry->unk24)) {
                             if (entry->unk3C) {
                                 *outResult = 3;
                             } else if (((unsigned char (*)(void*))(*(const IMovementState_vtbl**)(((Struct_14121df60_this*)this)[-1].unk00))->DoGetCollisionFilter)(((Struct_14121df60_this*)this)[-1].unk00)) {
@@ -724,10 +724,10 @@ __int64 MovementAgentActorAvoider::ClearPath() {
     // `this` is the IMovementPathManagerAgent sub-object at +0x20 (retail: MovementAgentActorAvoider's vtable for IMovementPathManagerAgent, slot 0x6); the object is `outer`
     MovementAgentActorAvoider* outer = reinterpret_cast<MovementAgentActorAvoider*>(reinterpret_cast<char*>(this) - 0x20);
     s64 result;  // src: GUESS (low) (return value holding the last Release result) [retyped result -> s64: GUESS (confidence: low), read off the code]
-    PathingRequest* refCounted = outer->pathingRequest;  // src: GUESS (medium) (refcounted object released here)
+    PathingRequest* refCounted = outer->request;  // src: GUESS (medium) (refcounted object released here)
     if (refCounted) {
         // Drop the reference first so a re-entrant release cannot see a stale pointer.
-        outer->pathingRequest = nullptr;
+        outer->request = nullptr;
         result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1);
         if ((unsigned int)result == 1)
             result = ((__int64 (*)(void*, int))(*(BSPathingRequest_vtbl**)refCounted)->__vecDelDtor)(refCounted, 1);
@@ -841,7 +841,7 @@ bool MovementAgentActorAvoider::GetSphereObstacles(Opaque_14121e670_scrap__p* sc
 // Visitor walk over a1's 0x40-byte records via a2's vtable, then tail-dispatch on a2 (sub_14121e820).
 long long MovementAgentActorAvoider::SaveGame(PathingStreamSaveGame* visitor /* src: GUESS (medium) */) {
     SKD_FN(14121e820);
-    ((void (*)(void*, void*))(*(const PathingStreamSaveGame_vtbl**)(visitor))->DoWritePathingRequest)(visitor, &this->pathingRequest);
+    ((void (*)(void*, void*))(*(const PathingStreamSaveGame_vtbl**)(visitor))->DoWritePathingRequest)(visitor, &this->request);
     // record count is copied from unk58 and reported to the visitor
     uint32_t recordCount = this->avoidActorsA.size;  // src: GUESS (medium)
     ((void (*)(void*, unsigned))(*(const PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_4)(visitor, recordCount);
@@ -869,7 +869,7 @@ long long MovementAgentActorAvoider::SaveGame(PathingStreamSaveGame* visitor /* 
             byteOffset += 0x40;
         } while (--remaining);
     }
-    MovementAvoidancePriority_Write(&this->avoidancePriority, visitor);  // src: GUESS (low)
+    MovementAvoidancePriority_Write(&this->priorityPriority, visitor);  // src: GUESS (low)
     return ((long long (*)(void*, unsigned))(*(const PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_4)(visitor, this->state);
 }
 
@@ -878,9 +878,9 @@ long long MovementAgentActorAvoider::SaveGame(PathingStreamSaveGame* visitor /* 
 unsigned int MovementAgentActorAvoider::LoadGame(PathingStreamLoadGame* other /* src: GUESS (low) */) {
     SKD_FN(14121e9a0);
     unsigned int result;  // src: GUESS (medium) out-param filled by vtable slot 0x20
-    ((void (*)(void*, void*))(*(const PathingStreamLoadGame_vtbl**)(other))->DoReadPathingRequest)(other, &this->pathingRequest);
+    ((void (*)(void*, void*))(*(const PathingStreamLoadGame_vtbl**)(other))->DoReadPathingRequest)(other, &this->request);
     sub_14121fcb0(other, &this->avoidActorsA);
-    MovementAvoidancePriority_Read(&this->avoidancePriority, other);
+    MovementAvoidancePriority_Read(&this->priorityPriority, other);
     ((void (*)(void*, unsigned int*))(*(const PathingStreamLoadGame_vtbl**)(other))->DoRead_4)(other, &result);
     this->state = result;
     return result;
@@ -941,7 +941,7 @@ MovementAgentActorAvoider* MovementAgentActorAvoider::DeletingDtor(char flags /*
         BSTArrayBase_dtor_e0ca0(&this->avoidActorsA.size);
     }
     BSTArrayHeapAllocator_dtor(&this->avoidActorsA);
-    PathingRequest* pathingReq = this->pathingRequest;  // src: GUESS (medium) (PathingRequest, refcounted at +8)
+    PathingRequest* pathingReq = this->request;  // src: GUESS (medium) (PathingRequest, refcounted at +8)
     if (pathingReq && _InterlockedExchangeAdd((volatile long*)&pathingReq->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(const PathingRequest_vtbl**)pathingReq)->__vecDelDtor)(pathingReq, 1);
     this->__vftable_IMovementQueryActorAvoidance_ = IMovementQueryActorAvoidance_vftable;

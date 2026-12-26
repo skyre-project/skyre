@@ -11,6 +11,6 @@ struct RagdollSystemUtils__SetRagdollGraphSyncFunctor {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint8_t success;                         // 00  // src: FO4_PDB (confidence: medium) (RagdollSystemUtils::SetRagdollGraphSyncFunctor::bSuccess)
-    uint8_t enableSync;                      // 01  // src: GUESS (confidence: medium) (byte argument given to each graph by the ragdoll graph sync functor)
+    uint8_t graphSync;                       // 01  // src: FO4_PDB (confidence: high) SetRagdollGraphSyncFunctor::bGraphSync (byte passed to each graph before success is set)
 };
-static_assert(offsetof(RagdollSystemUtils__SetRagdollGraphSyncFunctor, enableSync) == 0x1, "RagdollSystemUtils__SetRagdollGraphSyncFunctor layout");
+static_assert(offsetof(RagdollSystemUtils__SetRagdollGraphSyncFunctor, graphSync) == 0x1, "RagdollSystemUtils__SetRagdollGraphSyncFunctor layout");

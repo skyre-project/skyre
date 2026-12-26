@@ -52,8 +52,8 @@ struct BSFaceGenMorphDataHead : public BSFaceGenMorphData {
 
     // flat union member was: const BSFaceGenMorphDataHead_vtbl* vtbl;      // classhdr: vtable access
 
-    Struct_140437ed0* triFileData;            // 10  (retail code: Struct_140437ed0)  // src: GUESS (confidence: high) (the FffTriFileDataS given to the constructor, source of every morph)
-    int64_t unk18;                            // 18  std::int64_t
+    Struct_140437ed0* tri;                    // 10  (retail code: Struct_140437ed0)  // src: FO4_PDB (confidence: high) BSFaceGenMorphDataHead::rTri (set to the tri file argument in the constructor in both games)
+    int64_t morphMapping;                     // 18  std::int64_t  // src: FO4_PDB (confidence: high) BSFaceGenMorphDataHead::MorphMapping (start of the morph map filled with all ones in the constructor)
     int64_t unk20;                            // 20  std::int64_t
     uint8_t unk28;                            // 28  std::uint8_t
     uint8_t unk29;                            // 29  std::uint8_t
@@ -67,7 +67,7 @@ struct BSFaceGenMorphDataHead : public BSFaceGenMorphData {
     unsigned char _pad_44[0x6];
     uint8_t unk4A;                            // 4A  std::uint8_t
     unsigned char _pad_4B[0x5];
-    clib::BSTArray<void> dynamicMorphIndices; // 50  BSTArray<void>  // src: GUESS (confidence: medium) (byte list of morphs with no fixed slot, searched by GetDynamicMorph)
+    clib::BSTArray<void> dynamicMorphs;       // 50  BSTArray<void>  // src: FO4_PDB (confidence: high) BSFaceGenMorphDataHead::DynamicMorphA (small byte array walked by GetDynamicMorph in both games)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSFaceGenMorphDataHead* Construct(char* morphSrc /* src: GUESS (medium) */);           // sub_140437ed0
@@ -82,8 +82,8 @@ struct BSFaceGenMorphDataHead : public BSFaceGenMorphData {
 static_assert(sizeof(BSFaceGenMorphDataHead) == 0x68, "BSFaceGenMorphDataHead layout");
 static_assert(offsetof(BSFaceGenMorphDataHead, _refCount) == 0x08, "BSFaceGenMorphDataHead layout");
 static_assert(offsetof(BSFaceGenMorphDataHead, unk0C) == 0x0C, "BSFaceGenMorphDataHead layout");
-static_assert(offsetof(BSFaceGenMorphDataHead, triFileData) == 0x10, "BSFaceGenMorphDataHead layout");
-static_assert(offsetof(BSFaceGenMorphDataHead, unk18) == 0x18, "BSFaceGenMorphDataHead layout");
+static_assert(offsetof(BSFaceGenMorphDataHead, tri) == 0x10, "BSFaceGenMorphDataHead layout");
+static_assert(offsetof(BSFaceGenMorphDataHead, morphMapping) == 0x18, "BSFaceGenMorphDataHead layout");
 static_assert(offsetof(BSFaceGenMorphDataHead, unk20) == 0x20, "BSFaceGenMorphDataHead layout");
 static_assert(offsetof(BSFaceGenMorphDataHead, unk28) == 0x28, "BSFaceGenMorphDataHead layout");
 static_assert(offsetof(BSFaceGenMorphDataHead, unk29) == 0x29, "BSFaceGenMorphDataHead layout");
@@ -92,4 +92,4 @@ static_assert(offsetof(BSFaceGenMorphDataHead, unk39) == 0x39, "BSFaceGenMorphDa
 static_assert(offsetof(BSFaceGenMorphDataHead, unk3A) == 0x3A, "BSFaceGenMorphDataHead layout");
 static_assert(offsetof(BSFaceGenMorphDataHead, unk42) == 0x42, "BSFaceGenMorphDataHead layout");
 static_assert(offsetof(BSFaceGenMorphDataHead, unk4A) == 0x4A, "BSFaceGenMorphDataHead layout");
-static_assert(offsetof(BSFaceGenMorphDataHead, dynamicMorphIndices) == 0x50, "BSFaceGenMorphDataHead layout");
+static_assert(offsetof(BSFaceGenMorphDataHead, dynamicMorphs) == 0x50, "BSFaceGenMorphDataHead layout");

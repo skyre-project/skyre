@@ -20,18 +20,18 @@ struct BSNavmeshInfo {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint32_t unk00;                          // 00
-    float unk04;                             // 04
-    float unk08;                             // 08
-    float unk0C;                             // 0C
-    void* doorPortals;                       // 10  // src: GUESS (confidence: medium) (refcounted PathingDoor objects read into this array)
-    void* linkedNavmeshIDs;                  // 18  // src: GUESS (confidence: medium) (array of numeric IDs, both lists concatenated, fixed up by the ID visitor)
-    uint16_t doorPortalCount;                // 20  // src: GUESS (confidence: medium) (element count of the PathingDoor array)
-    uint16_t linkedNavmeshCount;             // 22  // src: GUESS (confidence: medium) (total of the two ID lists read, the second starting at preferredStartIndex)
-    int32_t unk24;                           // 24
+    float approxLocationX;                   // 04  // src: FO4_PDB (confidence: high) BSNavmeshInfo::ApproxLocation.x (first of three floats read after the flags in Read in both games)
+    float approxLocationY;                   // 08  // src: FO4_PDB (confidence: high) BSNavmeshInfo::ApproxLocation.y (second of three floats read after the flags in Read in both games)
+    float approxLocationZ;                   // 0C  // src: FO4_PDB (confidence: high) BSNavmeshInfo::ApproxLocation.z (third of three floats read after the flags in Read in both games)
+    void* connectedDoors;                    // 10  // src: FO4_PDB (confidence: high) BSNavmeshInfo::pConnectedDoorsA (array of counted door pointers read and fixed up after the linked IDs)
+    void* adjacentMeshes;                    // 18  // src: FO4_PDB (confidence: high) BSNavmeshInfo::pAdjacentMeshesA (holds both ID lists, second copied at the preferred start index, in both games)
+    uint16_t connectedDoorCount;             // 20  // src: FO4_PDB (confidence: high) BSNavmeshInfo::usConnectedDoorCount (bounds the door loop in FixupNumericIDs and Read)
+    uint16_t adjacentMeshCount;              // 22  // src: FO4_PDB (confidence: high) BSNavmeshInfo::usAdjacentMeshCount (sum of the two list sizes read, bounds the ID loop)
+    int32_t preferredPercent;                // 24  // src: FO4_PDB (confidence: high) BSNavmeshInfo::fPreferredPercent (fourth value read in Read, right after the three location floats)
     char* navMesh;                           // 28  // src: FO4_PDB (confidence: medium) (BSNavmeshInfo::pNavMesh)
     void* bounds;                            // 30  // src: FO4_PDB (confidence: high) (BSNavmeshInfo::pBounds)
-    void* pathingCell;                       // 38  // src: GUESS (confidence: high) (read by the BSPathingCell factory and visited for numeric IDs)
+    void* cell;                              // 38  // src: FO4_PDB (confidence: high) BSNavmeshInfo::spCell (read by the pathing cell factory and visited for numeric IDs in both games)
     uint16_t preferredStartIndex;            // 40  // src: FO4_PDB (confidence: medium) (BSNavmeshInfo::usPreferredStartIndex)
-    uint8_t infoFlags;                       // 42  // src: GUESS (confidence: medium) (read first from the stream; SetBounds sets bit 0x20 for bounds)
+    uint8_t flags;                           // 42  // src: FO4_PDB (confidence: high) BSNavmeshInfo::uiFlags (read first in Read; SetBounds sets and clears bit 0x20 in both games)
 };
-static_assert(offsetof(BSNavmeshInfo, infoFlags) == 0x42, "BSNavmeshInfo layout");
+static_assert(offsetof(BSNavmeshInfo, flags) == 0x42, "BSNavmeshInfo layout");

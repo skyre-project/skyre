@@ -14,6 +14,6 @@ struct CombatBehaviorFaceAngle {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* aimController;                     // 00  // src: FO4_PDB (confidence: medium) (CombatBehaviorFaceAngle::spAimController)
-    float targetAngle;                       // 08  // src: GUESS (confidence: high) (heading whose sine and cosine give the facing direction)
+    float angle;                             // 08  // src: FO4_PDB (confidence: high) CombatBehaviorFaceAngle::fAngle (heading used with sine and cosine, offset by the actor heading)
 };
-static_assert(offsetof(CombatBehaviorFaceAngle, targetAngle) == 0x8, "CombatBehaviorFaceAngle layout");
+static_assert(offsetof(CombatBehaviorFaceAngle, angle) == 0x8, "CombatBehaviorFaceAngle layout");

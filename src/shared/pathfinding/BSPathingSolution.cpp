@@ -602,7 +602,7 @@ void BSPathingSolution::Destruct_1411d7300() {
 void BSPathingSolution::Write(PathingStreamSaveGame* vis /* src: GUESS (medium) */) {
     SKD_FN(1411d7720);
     BSPathingSolution* self /* src: GUESS (medium) */ = this;
-  unsigned int elemCount = self->virtualNodeCount;  // src: GUESS (medium)
+  unsigned int elemCount = self->virtualPathingNodesSize;  // src: GUESS (medium)
   ((void (*)(char*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(vis))->DoWrite_4)((char*)vis, elemCount);
   if (elemCount) {
     s64 byteOff = 0;  // src: GUESS (medium)
@@ -616,21 +616,21 @@ void BSPathingSolution::Write(PathingStreamSaveGame* vis /* src: GUESS (medium) 
       --elemCount;
     } while (elemCount);
   }
-  ((void (*)(char*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(vis))->DoWrite_5)((char*)vis, self->detailedPathStartIndex);
-  ((void (*)(char*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(vis))->DoWrite_5)((char*)vis, self->detailedPathEndIndex);
-  unsigned int entryCount = self->detailedPathNodeCount;  // src: GUESS (medium)
+  ((void (*)(char*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(vis))->DoWrite_5)((char*)vis, self->firstLoadedVirtualNodeIndex);
+  ((void (*)(char*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(vis))->DoWrite_5)((char*)vis, self->lastLoadedVirtualNodeIndex);
+  unsigned int entryCount = self->currentPathingNodesSize;  // src: GUESS (medium)
   ((void (*)(char*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(vis))->DoWrite_4)((char*)vis, entryCount);
   if (entryCount) {
     long long entryOff = 0;  // src: GUESS (medium)
     do {
       // per-entry save, 0x48-byte stride (AIObject::Save)
-      BSPathingNode_Write(entryOff + (char*)self->detailedPathNodes, vis);
+      BSPathingNode_Write(entryOff + (char*)self->currentPathingNodesBuffer, vis);
       entryOff += 0x48;
       --entryCount;
     } while (entryCount);
   }
-  ((void (*)(char*, unsigned char))(*(PathingStreamSaveGame_vtbl**)(vis))->DoWrite_A)((char*)vis, self->unkA8);
-  ((void (*)(char*, unsigned char))(*(PathingStreamSaveGame_vtbl**)(vis))->DoWrite_A)((char*)vis, self->unkA9);
+  ((void (*)(char*, unsigned char))(*(PathingStreamSaveGame_vtbl**)(vis))->DoWrite_A)((char*)vis, self->incompletePath);
+  ((void (*)(char*, unsigned char))(*(PathingStreamSaveGame_vtbl**)(vis))->DoWrite_A)((char*)vis, self->requestGoalUnused);
   ScrapArray scrap;  // src: GUESS (medium)
   scrap.hdr = 0;
   scrap.data = 0;

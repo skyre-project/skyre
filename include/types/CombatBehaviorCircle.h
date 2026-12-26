@@ -17,8 +17,8 @@ struct CombatBehaviorCircle {
     static SKD_METHOD CombatBehaviorTreeNodeObject* Create(); // sub_1408c58f0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* combatPath;                        // 00  // src: GUESS (confidence: high) (Update updates it, stops it and reads its path destination)
-    float lastUpdateTime;                    // 08  // src: GUESS (confidence: high) (AI timer value; Update waits until more than the interval has passed)
+    void* path;                              // 00  // src: FO4_PDB (confidence: high) CombatBehaviorCircle::spPath (path saved and loaded after the timer, as in FO4)
+    float checkPathTimerStartTime;           // 08  // src: FO4_PDB (confidence: high) CombatBehaviorCircle::CheckPathTimer.fStartTime (the only timer, saved and loaded before the path)
     float unk0C;                             // 0C
 };
 static_assert(offsetof(CombatBehaviorCircle, unk0C) == 0xC, "CombatBehaviorCircle layout");

@@ -20,11 +20,11 @@ struct MovementCorrection {
     SKD_METHOD char SetTargetLocation(unsigned* vec /* src: GUESS (medium) */); // sub_141218e70
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint32_t correctionType;                 // 00  // src: GUESS (confidence: medium) (SetTargetLocation accepts the vector only when this tag is 1 or 2)
+    uint32_t correctionType;                 // 00  // src: FO4_PDB (confidence: high) MovementCorrection::eCorrectionType (first value written by Write in both games)
     unsigned char _pad_4[0x8];
-    unsigned char unk0C[0x70];               // 0C
-    float unk7C;                             // 7C
-    float unk80;                             // 80
-    float unk84;                             // 84
+    unsigned char parameters[0x70];          // 0C  // src: FO4_PDB (confidence: medium) MovementCorrection::Parameters (the ten triplets written by Write from the same position)
+    float correctionStartTime;               // 7C  // src: FO4_PDB (confidence: medium) MovementCorrection::fCorrectionStartTime (first trailing float after the ten triplets, same position)
+    float correctionEndTime;                 // 80  // src: FO4_PDB (confidence: medium) MovementCorrection::fCorrectionEndTime (second trailing float after the ten triplets, same position)
+    float correctionStartRotateTime;         // 84  // src: FO4_PDB (confidence: medium) MovementCorrection::fCorrectionStartRotateTime (third trailing float after the ten triplets, same position)
 };
-static_assert(offsetof(MovementCorrection, unk84) == 0x84, "MovementCorrection layout");
+static_assert(offsetof(MovementCorrection, correctionStartRotateTime) == 0x84, "MovementCorrection layout");

@@ -70,7 +70,7 @@ char* BGSRemoveFromPlayerEvent::Construct_140530680(TESObjectREFR* refA /* src: 
     unsigned handle;  // src: GUESS (medium) out-param of CreateRefHandle
     int idA;  // src: GUESS (medium) first int of record
     int idB;  // src: GUESS (medium) second int of record
-    record->unk00 = 0;
+    record->ownerRefHandle = 0;
     record->location = dataA;
     if (!refA || (refA->_refCount & 0x3FF) != 0) {
         CreateRefHandle(&handle, refA);
@@ -86,8 +86,8 @@ char* BGSRemoveFromPlayerEvent::Construct_140530680(TESObjectREFR* refA /* src: 
         idB = BSUntypedPointerHandle_16_10_hNull;
     }
     ((Struct_140530680_record_2*)record)->unk04 = idB;
-    record->objectForm = dataB;
-    record->removeType = flags;
+    record->itemBase = dataB;
+    record->removetype = flags;
     return (char*)record;  // src: GUESS (low)
 }
 

@@ -15,10 +15,10 @@ extern "C" void ModManagerMenu_ReportObject(void* a1, unsigned int a2);
 ModManager__ReportMod_CategoryCallback* ModManager__ReportMod_CategoryCallback::Destruct_1405b7e70(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1405b7e70);
     try {
-        // unk18 bit 0x40: owned object at unk10 needs release
-        if ((this->unk18 & 0x40) != 0) {
-            GFxValue_ObjectInterface_ObjectRelease(this->unk10, &this->unk10, this->unk20);
-            this->unk10 = 0;
+        // reportModType bit 0x40: owned object at reportModObjectInterface needs release
+        if ((this->reportModType & 0x40) != 0) {
+            GFxValue_ObjectInterface_ObjectRelease(this->reportModObjectInterface, &this->reportModObjectInterface, this->unk20);
+            this->reportModObjectInterface = 0;
         }
         *(void**)this = IMessageBoxCallback_vftable;
         // bit 0 of the flags requests deleting the object (size 0x28)
@@ -35,8 +35,8 @@ ModManager__ReportMod_CategoryCallback* ModManager__ReportMod_CategoryCallback::
 void ModManager__ReportMod_CategoryCallback::Run_1405b78b0(int8_t category /* src: GUESS (medium) */) {
     SKD_FN(1405b78b0);
     if (category == 0x0B) {
-        ModManagerMenu_ReportObject(&this->unk10, 0x0B);
+        ModManagerMenu_ReportObject(&this->reportModObjectInterface, 0x0B);
     } else if ((uint8_t)category <= 0x0A) {
-        ModManagerMenu_ReportObject(&this->unk10, category + 1);
+        ModManagerMenu_ReportObject(&this->reportModObjectInterface, category + 1);
     }
 }

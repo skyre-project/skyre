@@ -407,9 +407,9 @@ extern "C" unsigned char sub_141513290(char* scene /* src: GUESS (high) */, BSLi
             if (object->visibleUnboundSpace) {
                 BSPortalGraph* reloadedPortalGraph = object->portalGraph;
                 if (reloadedPortalGraph) {
-                    uint32_t size = reloadedPortalGraph->nodes.size;
+                    uint32_t size = reloadedPortalGraph->unboundNodes.size;
                     for (uint32_t i = 0; i < size; ++i)
-                        BSLight_AddObject(reinterpret_cast<long long*>((char*)bsLight), reloadedPortalGraph->nodes.data ? ((long long**)reloadedPortalGraph->nodes.data)[i] : nullptr, parabolicCullingProcess, updateFlag);
+                        BSLight_AddObject(reinterpret_cast<long long*>((char*)bsLight), reloadedPortalGraph->unboundNodes.data ? ((long long**)reloadedPortalGraph->unboundNodes.data)[i] : nullptr, parabolicCullingProcess, updateFlag);
                 }
                 if (self_->children.freeIdx > 6u) {
                     char* unk30 = ((Struct_141513290_data*)self_->children.data)->unk30;

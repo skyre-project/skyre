@@ -16,12 +16,12 @@ extern "C" void sub_141224f90(IMovementPlannerSetArbitration* self /* src: GUESS
     // `this` is the IMovementPlannerSetArbitration subobject (secondary vtable, MovementPlannerArbiter + 0x18)
     MovementPlannerArbiter* arbiter = (MovementPlannerArbiter*)((char*)self - 0x18);  // src: GUESS (high)
     RefObject* next = *rhs;  // src: GUESS (medium)
-    RefObject* prev = (RefObject*)arbiter->movementArbitrationMaxWeightPoint;  // src: GUESS (medium)
+    RefObject* prev = (RefObject*)arbiter->angleArbitrationScheme;  // src: GUESS (medium)
     if (next != prev) {
         if (next) {
             _InterlockedIncrement(&next->refCount);
         }
-        *(RefObject**)&arbiter->movementArbitrationMaxWeightPoint = next;
+        *(RefObject**)&arbiter->angleArbitrationScheme = next;
         if (prev) {
             // Last reference dropped: release the object.
             if (_InterlockedExchangeAdd(&prev->refCount, -1) == 1) {

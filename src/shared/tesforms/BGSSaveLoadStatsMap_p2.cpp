@@ -1254,7 +1254,7 @@ void BGSSaveLoadStatsMap::OutputStats() {
     if (this->file)
         WriteStream(this->file, "\r\nMisc Stats:\r\n\r\n", 0x11, &outFlag1);
 
-    Struct_140634210_curItemNode* miscNode = (Struct_140634210_curItemNode*)&this->miscStats;
+    Struct_140634210_curItemNode* miscNode = (Struct_140634210_curItemNode*)&this->miscSaveStats;
     while (miscNode) {
         Struct_140634210_miscItem* miscItem = (Struct_140634210_miscItem*)miscNode->unk00;
         if (miscItem) {

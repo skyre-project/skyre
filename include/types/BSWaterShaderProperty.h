@@ -148,7 +148,7 @@ struct BSWaterShaderProperty : public BSShaderProperty {
     unsigned char _pad_BE[0x2];
     BSRenderPass* renderPass;                 // C0  // src: GUESS (confidence: medium) +0xC0 (old: unkC0)
     clib::BV_BSWaterShaderProperty_simpleRenderPassList simpleRenderPassList; // C8  RenderPassArray (view: our accesses)
-    clib::BSTArray<void*> unkD8;              // D8  BSTArray<void*>
+    clib::BSTArray<void*> lightDataLightList; // D8  BSTArray<void*>  // src: FO4_PDB (confidence: high) BSWaterShaderProperty::kLightData.lLightList (array built with the heap allocator inside the light data in both constructors)
     int32_t unkF0;                            // F0  std::int32_t
     uint32_t unkF4;                           // F4  std::uint32_t
     uint8_t unkF8;                            // F8  std::uint8_t
@@ -204,7 +204,7 @@ static_assert(offsetof(BSWaterShaderProperty, padBA) == 0xBA, "BSWaterShaderProp
 static_assert(offsetof(BSWaterShaderProperty, padBC) == 0xBC, "BSWaterShaderProperty layout");
 static_assert(offsetof(BSWaterShaderProperty, renderPass) == 0xC0, "BSWaterShaderProperty layout");
 static_assert(offsetof(BSWaterShaderProperty, simpleRenderPassList) == 0xC8, "BSWaterShaderProperty layout");
-static_assert(offsetof(BSWaterShaderProperty, unkD8) == 0xD8, "BSWaterShaderProperty layout");
+static_assert(offsetof(BSWaterShaderProperty, lightDataLightList) == 0xD8, "BSWaterShaderProperty layout");
 static_assert(offsetof(BSWaterShaderProperty, unkF0) == 0xF0, "BSWaterShaderProperty layout");
 static_assert(offsetof(BSWaterShaderProperty, unkF4) == 0xF4, "BSWaterShaderProperty layout");
 static_assert(offsetof(BSWaterShaderProperty, unkF8) == 0xF8, "BSWaterShaderProperty layout");

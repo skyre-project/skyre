@@ -128,7 +128,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 long long GroundPathPathingNodeGenerator::GenerateNodesForArc(char* a2, char* a3, Struct_141243470* a4, long long a5) {
     SKD_FN(1412419a0);
     clib::BSScrapArray<void>* ctx = (clib::BSScrapArray<void>*)this->outNodes;  // src: GUESS (medium) [retyped ctx -> clib::BSScrapArray<void>: GUESS (confidence: medium), read off the code]
-    float* limits = (float*)this->arcLimits;  // src: GUESS (medium)
+    float* limits = (float*)this->arcParameters;  // src: GUESS (medium)
     char vecBuf[16];  // src: GUESS (medium) {ctx, &((char*)this)-homeslot} / out vector {x, y, z}
     *(char**)(vecBuf) = (char*)ctx;
     ((Struct_1412419a0_vecBuf*)vecBuf)->unk08 = (char*)&((char*)this);

@@ -101,17 +101,17 @@ struct TESObjectREFRSync__REFRSyncController : public NiTimeController {
 
     // flat union member was: const TESObjectREFRSync__REFRSyncController_vtbl* vtbl; // classhdr: vtable access
 
-    int32_t refHandle;                        // 48  std::int32_t  // src: GUESS (confidence: high) (resolved to the reference whose position and angle are set each update)
-    int32_t sourceRefHandle;                  // 4C  std::int32_t  // src: GUESS (confidence: medium) (second handle from Add, the reference whose node is followed; held during update)
+    int32_t targetHandle;                     // 48  std::int32_t  // src: FO4_PDB (confidence: high) REFRSyncController::hTarget (first handle resolved in Update, the reference that gets synced)
+    int32_t sourceHandle;                     // 4C  std::int32_t  // src: FO4_PDB (confidence: high) REFRSyncController::hSource (second handle resolved in Update, the reference that is followed)
     void* sourceObject;                       // 50  // src: FO4_PDB +0x50 (old: unk50)
     void* source;                             // 58  // src: FO4_PDB +0x58 (old: unk58)
-    uint8_t offsetTransform[16];              // 60  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 3 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (multiplied with the source node or body transform to place the reference)
+    uint8_t extraTrans[16];                   // 60  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 3 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: FO4_PDB (confidence: high) REFRSyncController::ExtraTrans (transform the source transform is multiplied with in Update)
     uint8_t unk70[16];                        // 70  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     int32_t unk80;                            // 80  std::int32_t
-    int32_t offsetTranslationX;               // 84  std::int32_t  // src: GUESS (confidence: medium) (x of the translation of the NiTransform starting at offsetTransform)
-    int32_t offsetTranslationY;               // 88  std::int32_t  // src: GUESS (confidence: medium) (y of the translation of the NiTransform starting at offsetTransform)
-    int32_t offsetTranslationZ;               // 8C  std::int32_t  // src: GUESS (confidence: medium) (z of the translation of the NiTransform starting at offsetTransform)
-    int32_t offsetScale;                      // 90  std::int32_t  // src: GUESS (confidence: medium) (scale of the NiTransform starting at offsetTransform)
+    int32_t offsetTranslationX;               // 84  std::int32_t  // src: GUESS (confidence: medium) (x of the translation of the NiTransform starting at extraTrans)
+    int32_t offsetTranslationY;               // 88  std::int32_t  // src: GUESS (confidence: medium) (y of the translation of the NiTransform starting at extraTrans)
+    int32_t offsetTranslationZ;               // 8C  std::int32_t  // src: GUESS (confidence: medium) (z of the translation of the NiTransform starting at extraTrans)
+    int32_t offsetScale;                      // 90  std::int32_t  // src: GUESS (confidence: medium) (scale of the NiTransform starting at extraTrans)
     unsigned char _pad_94[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -140,11 +140,11 @@ static_assert(offsetof(TESObjectREFRSync__REFRSyncController, scaledTime) == 0x3
 static_assert(offsetof(TESObjectREFRSync__REFRSyncController, unk34) == 0x34, "TESObjectREFRSync__REFRSyncController layout");
 static_assert(offsetof(TESObjectREFRSync__REFRSyncController, target) == 0x38, "TESObjectREFRSync__REFRSyncController layout");
 static_assert(offsetof(TESObjectREFRSync__REFRSyncController, next) == 0x40, "TESObjectREFRSync__REFRSyncController layout");
-static_assert(offsetof(TESObjectREFRSync__REFRSyncController, refHandle) == 0x48, "TESObjectREFRSync__REFRSyncController layout");
-static_assert(offsetof(TESObjectREFRSync__REFRSyncController, sourceRefHandle) == 0x4C, "TESObjectREFRSync__REFRSyncController layout");
+static_assert(offsetof(TESObjectREFRSync__REFRSyncController, targetHandle) == 0x48, "TESObjectREFRSync__REFRSyncController layout");
+static_assert(offsetof(TESObjectREFRSync__REFRSyncController, sourceHandle) == 0x4C, "TESObjectREFRSync__REFRSyncController layout");
 static_assert(offsetof(TESObjectREFRSync__REFRSyncController, sourceObject) == 0x50, "TESObjectREFRSync__REFRSyncController layout");
 static_assert(offsetof(TESObjectREFRSync__REFRSyncController, source) == 0x58, "TESObjectREFRSync__REFRSyncController layout");
-static_assert(offsetof(TESObjectREFRSync__REFRSyncController, offsetTransform) == 0x60, "TESObjectREFRSync__REFRSyncController layout");
+static_assert(offsetof(TESObjectREFRSync__REFRSyncController, extraTrans) == 0x60, "TESObjectREFRSync__REFRSyncController layout");
 static_assert(offsetof(TESObjectREFRSync__REFRSyncController, unk70) == 0x70, "TESObjectREFRSync__REFRSyncController layout");
 static_assert(offsetof(TESObjectREFRSync__REFRSyncController, unk80) == 0x80, "TESObjectREFRSync__REFRSyncController layout");
 static_assert(offsetof(TESObjectREFRSync__REFRSyncController, offsetTranslationX) == 0x84, "TESObjectREFRSync__REFRSyncController layout");

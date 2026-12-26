@@ -6154,7 +6154,7 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
           v6 = (bhkSerializable*)v12;
         }
         ((BaseExtraList*)&this->extraList)->SetWaterData((BGSWaterCollisionManager__bhkAutoWater*)v12);
-        Struct_1402ebd20_v25* v25 = (Struct_1402ebd20_v25*)&this->parentCell->autoWaterObjects;
+        Struct_1402ebd20_v25* v25 = (Struct_1402ebd20_v25*)&this->parentCell->autoWater;
         unsigned v26 = PushSlot((char*)v25);
         if (v26 != 0xffffffffu)
           ((char**)v25->unk00)[v26] = (char*)v12;

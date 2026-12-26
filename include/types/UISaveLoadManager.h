@@ -46,7 +46,7 @@ struct UISaveLoadManager : public BSTSingletonSDM, public BSTEventSinkT<BSSaveDa
     uint64_t nextSaveIndex;                   // 50  std::uint64_t  // src: GUESS (confidence: medium) (UpdateSaveLoadListLoading lists saves from this index and increments it per entry)
     uint64_t lastBatchUpdateTime;             // 58  std::uint64_t  // src: FO4_PDB +0x58 (old: unk58)
     uint8_t batchSize;                        // 60  std::uint8_t
-    bool isListLoading;                       // 61  // src: GUESS (confidence: high) (menus run UpdateSaveLoadListLoading while set; it clears once all saves are listed)
+    bool loadingSaves;                        // 61  // src: FO4_PDB (confidence: high) UISaveLoadManager::bLoadingSaves (flag cleared by ResetSaveList that drives list loading)
     uint16_t pad62;                           // 62  std::uint16_t
     unsigned char _pad_64[0x4];
 
@@ -70,5 +70,5 @@ static_assert(offsetof(UISaveLoadManager, menuName) == 0x48, "UISaveLoadManager 
 static_assert(offsetof(UISaveLoadManager, nextSaveIndex) == 0x50, "UISaveLoadManager layout");
 static_assert(offsetof(UISaveLoadManager, lastBatchUpdateTime) == 0x58, "UISaveLoadManager layout");
 static_assert(offsetof(UISaveLoadManager, batchSize) == 0x60, "UISaveLoadManager layout");
-static_assert(offsetof(UISaveLoadManager, isListLoading) == 0x61, "UISaveLoadManager layout");
+static_assert(offsetof(UISaveLoadManager, loadingSaves) == 0x61, "UISaveLoadManager layout");
 static_assert(offsetof(UISaveLoadManager, pad62) == 0x62, "UISaveLoadManager layout");

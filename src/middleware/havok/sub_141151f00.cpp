@@ -24,7 +24,7 @@ struct ArrData {
 
 }  // namespace
 extern "C" long long sub_141151f00(hkgpMeshInternals__SimpleCollector* self /* src: GUESS (medium) */, Struct_141151f00_a2* a2) {
-    ArrData* unk08 = (ArrData*)&self->unk08;
+    ArrData* unk08 = (ArrData*)&self->trianglesSize;
     void* unk20 = a2->unk20;
     if (unk08->count == (int)(unk08->cap & 0x3fffffffu))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, unk08, 8);

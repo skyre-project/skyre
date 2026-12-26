@@ -23,7 +23,7 @@ struct BGSQuestObjective {
     uint32_t numTargets;                      // 18  std::uint32_t
     uint16_t index;                           // 1C  std::uint16_t
     bool initialized;                         // 1E
-    uint8_t unk1F;                            // 1F  std::uint8_t
+    uint8_t state;                            // 1F  std::uint8_t  // src: FO4_PDB (confidence: high) BGSQuestObjective::cState (same place and size in a run of members that all agree)
     uint32_t flags;                           // 20  REX::TEnumSet<QUEST_OBJECTIVE_FLAGS, std::uint32_t>
     uint32_t pad24;                           // 24  std::uint32_t
 
@@ -49,6 +49,6 @@ static_assert(offsetof(BGSQuestObjective, targets) == 0x10, "BGSQuestObjective l
 static_assert(offsetof(BGSQuestObjective, numTargets) == 0x18, "BGSQuestObjective layout");
 static_assert(offsetof(BGSQuestObjective, index) == 0x1C, "BGSQuestObjective layout");
 static_assert(offsetof(BGSQuestObjective, initialized) == 0x1E, "BGSQuestObjective layout");
-static_assert(offsetof(BGSQuestObjective, unk1F) == 0x1F, "BGSQuestObjective layout");
+static_assert(offsetof(BGSQuestObjective, state) == 0x1F, "BGSQuestObjective layout");
 static_assert(offsetof(BGSQuestObjective, flags) == 0x20, "BGSQuestObjective layout");
 static_assert(offsetof(BGSQuestObjective, pad24) == 0x24, "BGSQuestObjective layout");

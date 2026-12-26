@@ -164,7 +164,7 @@ struct TESRace : public TESForm, public TESFullName, public TESDescription, publ
     BGSEquipSlot* unarmedEquipSlot;           // 430
     TESRace* morphRace;                       // 438
     TESRace* armorParentRace;                 // 440
-    clib::TESRace__UnkData movementTypeOverrides; // 448  UnkData  // src: GUESS (confidence: medium) (filled by MTYP and SPED records, searched by movement type)
+    clib::TESRace__UnkData speedOverrides;        // 448  UnkData  // src: FO4_PDB (confidence: high) TESRace::SpeedOverrideA (array the SPED record adds movement speeds to while loading)
     clib::BSTArray<clib::BSFixedString> phonemeTargets; // 460  BSTArray<BSFixedString>
     BGSMovementType* baseMoveTypes[6];        // 478
     void* faceRelatedData[2];                 // 4A8  FaceRelatedData* [SEXES::kTotal]
@@ -263,7 +263,7 @@ static_assert(offsetof(TESRace, unk42C) == 0x42C, "TESRace layout");
 static_assert(offsetof(TESRace, unarmedEquipSlot) == 0x430, "TESRace layout");
 static_assert(offsetof(TESRace, morphRace) == 0x438, "TESRace layout");
 static_assert(offsetof(TESRace, armorParentRace) == 0x440, "TESRace layout");
-static_assert(offsetof(TESRace, movementTypeOverrides) == 0x448, "TESRace layout");
+static_assert(offsetof(TESRace, speedOverrides) == 0x448, "TESRace layout");
 static_assert(offsetof(TESRace, phonemeTargets) == 0x460, "TESRace layout");
 static_assert(offsetof(TESRace, baseMoveTypes) == 0x478, "TESRace layout");
 static_assert(offsetof(TESRace, faceRelatedData) == 0x4A8, "TESRace layout");

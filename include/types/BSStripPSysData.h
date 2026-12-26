@@ -158,7 +158,7 @@ static_assert(offsetof(BSStripPSysData, pad8C) == 0x8C, "BSStripPSysData layout"
 static_assert(offsetof(BSStripPSysData, particleInfo) == 0x90, "BSStripPSysData layout");
 static_assert(offsetof(BSStripPSysData, rotationSpeeds) == 0x98, "BSStripPSysData layout");
 static_assert(offsetof(BSStripPSysData, addedParticleCount) == 0xA0, "BSStripPSysData layout");
-static_assert(offsetof(BSStripPSysData, addedParticleBaseIndex) == 0xA2, "BSStripPSysData layout");
+static_assert(offsetof(BSStripPSysData, addedParticlesBase) == 0xA2, "BSStripPSysData layout");
 static_assert(offsetof(BSStripPSysData, padA4) == 0xA4, "BSStripPSysData layout");
 static_assert(offsetof(BSStripPSysData, stripData) == 0xA8, "BSStripPSysData layout");
 static_assert(offsetof(BSStripPSysData, startCapSize) == 0xB0, "BSStripPSysData layout");

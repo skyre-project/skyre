@@ -21,8 +21,8 @@ struct Opaque_140ceb0b0_self;
 void* BSSmallBlockAllocator__Pool::Pool() {
     SKD_FN(140ceab70);
     BSSmallBlockAllocator__Pool* self = this;
-    self->unk00 = 0;
-    self->unk08 = 0;
+    self->pageList = 0;
+    self->currAlloc = 0;
     self->unk10 = 0;
     self->unk18 = 0;
     InitializeCriticalSection((CRITICAL_SECTION*)((void**)self + 4));

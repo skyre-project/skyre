@@ -44,7 +44,7 @@ extern "C" bhkMemorySystem* sub_1410a14f0(bhkMemorySystem* a1) {
         InitB t((char*)&self->solverAllocator);
     }
     {
-        InitC t((char*)&self->threadMemory);
+        InitC t((char*)&self->mainThreadMemory);
     }
     {
         InitD t((char*)&self->mainRouter);

@@ -431,7 +431,7 @@ char FootIKUtils::ApplyFootIKErrorFeedback() {
             useAngleSync = false;
             stateByte = bit17Set ? 0 : 1;
         }
-        (*(char*)&charCtrl->updatesPitchAndRoll) = stateByte;
+        (*(char*)&charCtrl->calculatePitch) = stateByte;
 
         if (useAngleSync && !bit17Set) {
             M3 m67;  // src: GUESS (medium) rotation matrix scratch

@@ -33,7 +33,7 @@ void BSRayCastPathRequest::Destruct() {
             BSTArrayBase_dtor_e0ca0(&self->boundsMaxX);
         }
         BSTArrayHeapAllocator_dtor(&self->type);
-        BSPathingLocation_dtor_b6ab0(&self->unk40);
+        BSPathingLocation_dtor_b6ab0(&self->goalLocationLocationZ);
         BSPathingLocation_dtor_b6ab0(&self->startLocation[8]);
         Struct_1408e3420_owner* owner = (Struct_1408e3420_owner*)*(char**)&self->startLocation;  // held self at +8; class not known (src: GUESS (low))
         if (owner) {

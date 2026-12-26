@@ -119,27 +119,27 @@ BSImagespaceShaderLensFlare* BSImagespaceShaderLensFlare::Construct() {
         *(void**)&static_cast<NiBoneMatrixSetterI&>(*this) = vtbl_141b41640;
         this->__vftable_BSReloadShaderI_ = vtbl_141b41658;
         *(void**)&static_cast<ImageSpaceEffect&>(*this) = vtbl_141b41668;
-        ImageSpaceShaderParam_ctor((ImageSpaceShaderParam*)&this->shaderParam[0]);
+        ImageSpaceShaderParam_ctor((ImageSpaceShaderParam*)&this->param[0]);
         // Zero-initialise the per-slot member blocks (tables, counters, flags) at 0x228..0x290.
-        this->unk228 = 0;
-        this->unk230 = -1;
-        *(long long*)&this->unk234 = 0;
-        this->unk23C = 0;
-        this->unk240 = 0;
-        this->unk248 = 0;
-        this->unk250 = -1;
-        *(long long*)&this->unk254 = 0;
-        this->unk25C = 0;
-        this->unk260 = 0;
-        this->unk268 = 0;
-        this->unk270 = -1;
-        *(long long*)&this->unk274 = 0;
-        this->unk27C = 0;
-        this->unk280 = 0;
+        this->renderTargetTexture = 0;
+        this->renderTargetRenderTarget = -1;
+        *(long long*)&this->renderTargetDepthBuffer = 0;
+        this->renderTargetClampMode = 0;
+        this->renderTargetAcquiredTarget = 0;
+        this->lensFlareSamplerTexture = 0;
+        this->lensFlareSamplerRenderTarget = -1;
+        *(long long*)&this->lensFlareSamplerDepthBuffer = 0;
+        this->lensFlareSamplerClampMode = 0;
+        this->lensFlareSamplerAcquiredTarget = 0;
+        this->depthSamplerTexture = 0;
+        this->depthSamplerRenderTarget = -1;
+        *(long long*)&this->depthSamplerDepthBuffer = 0;
+        this->depthSamplerClampMode = 0;
+        this->depthSamplerAcquiredTarget = 0;
         this->unk288 = 0;
         this->unk290 = 1;
         this->name = "BSLensFlare";
-        ImageSpaceShaderParam_AllocateConstantGroups((ImageSpaceShaderParam*)&this->shaderParam[0], 2, 4);
+        ImageSpaceShaderParam_AllocateConstantGroups((ImageSpaceShaderParam*)&this->param[0], 2, 4);
         NiTArray_SetSize(&this->effectTextures, 3);
         // Constant-group and sampler name lists; reserve then push each name.
         RESERVE((char*)&this->vsConstantNames, 2);
@@ -152,10 +152,10 @@ BSImagespaceShaderLensFlare* BSImagespaceShaderLensFlare::Construct() {
         PUSH_NAME((char*)&this->psConstantNames, "GlobalIntensity");
         PUSH_NAME((char*)&this->samplerNames, "LensFlareSampler");
         PUSH_NAME((char*)&this->samplerNames, "VisSampler");
-        sub_141554f40(&this->unk228, 1);
-        sub_141555120(&this->unk248, 2);
-        sub_141555130(&this->unk248, 0);
-        sub_141554f40(&this->unk268, 0x28);
+        sub_141554f40(&this->renderTargetTexture, 1);
+        sub_141555120(&this->lensFlareSamplerTexture, 2);
+        sub_141555130(&this->lensFlareSamplerTexture, 0);
+        sub_141554f40(&this->depthSamplerTexture, 0x28);
         this->version = 1;
         this->BSImagespaceShader::LoadShaders();
     } catch (...) { throw; }
@@ -167,11 +167,11 @@ BSImagespaceShaderLensFlare* BSImagespaceShaderLensFlare::Construct() {
 BSImagespaceShaderLensFlare* BSImagespaceShaderLensFlare::DeletingDtor(char freeAfter /* src: GUESS (medium) */) {
     SKD_FN(1415307b0);
     // Sub-objects at +0x268/+0x248/+0x228 are released by ReleaseRefCountedSlot.
-    ReleaseRefCountedSlot_54ed0(&this->unk268);
-    ReleaseRefCountedSlot_54ed0(&this->unk248);
-    ReleaseRefCountedSlot_54ed0(&this->unk228);
+    ReleaseRefCountedSlot_54ed0(&this->depthSamplerTexture);
+    ReleaseRefCountedSlot_54ed0(&this->lensFlareSamplerTexture);
+    ReleaseRefCountedSlot_54ed0(&this->renderTargetTexture);
     // Member at +0x1A8 is torn down by ImageSpaceEffectParam's destructor.
-    ImageSpaceShaderParam_dtor_2aeb0((ImageSpaceShaderParam*)&this->shaderParam[0]);
+    ImageSpaceShaderParam_dtor_2aeb0((ImageSpaceShaderParam*)&this->param[0]);
     // Base-class teardown (BSImagespaceShader).
     this->Destruct_1415647f0();
     if ((freeAfter & 1) != 0)

@@ -14,16 +14,16 @@ struct NiFixedAllocator {
     SKD_METHOD void Reserve(size_t n);                  // sub_140eb0530
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint64_t blockSize;                      // 00  // src: GUESS (confidence: high) (divides a freed pointer's offset in the chunk to give the block index)
-    uint8_t blocksPerChunk;                  // 08  // src: GUESS (confidence: medium) (a chunk's free block count equal to this means the chunk is empty)
+    uint64_t stBlockSize;                    // 00  // src: FO4_PDB (confidence: high) NiFixedAllocator::m_stBlockSize (DoDeallocate divides the chunk offset by it)
+    uint8_t numBlocks;                       // 08  // src: FO4_PDB (confidence: high) NiFixedAllocator::m_ucNumBlocks (a chunk is empty when its free count equals it)
     unsigned char _pad_9[0x7];
-    void* chunks;                            // 10  // src: GUESS (confidence: medium) (base of the array of 16-byte chunk records)
-    uint64_t chunkCount;                     // 18  // src: GUESS (confidence: high) (used to find the last chunk record and decremented when one is released)
-    uint64_t unk20;                          // 20
-    void* allocChunk;                        // 28  // src: GUESS (confidence: medium) (reset to a valid chunk record after the chunk array is reordered)
-    void* deallocChunk;                      // 30  // src: GUESS (confidence: medium) (chunk record that receives the freed block and is tested for being fully free)
-    void* emptyChunk;                        // 38  // src: GUESS (confidence: medium) (keeps the fully free chunk; an older one is released when a second becomes free)
+    void* chunks;                            // 10  // src: FO4_PDB (confidence: high) NiFixedAllocator::m_pkChunks (base of the chunk array in DoDeallocate)
+    uint64_t stNumChunks;                    // 18  // src: FO4_PDB (confidence: high) NiFixedAllocator::m_stNumChunks (chunk count used to find the last chunk)
+    uint64_t stMaxNumChunks;                 // 20  // src: FO4_PDB (confidence: high) NiFixedAllocator::m_stMaxNumChunks (constructor clears it between the count and the chunk pointers, as in Fallout 4)
+    void* allocChunk;                        // 28  // src: FO4_PDB (confidence: high) NiFixedAllocator::m_pkAllocChunk (chunk pointer set by DoDeallocate in the same order)
+    void* deallocChunk;                      // 30  // src: FO4_PDB (confidence: high) NiFixedAllocator::m_pkDeallocChunk (chunk that receives the freed block)
+    void* emptyChunk;                        // 38  // src: FO4_PDB (confidence: high) NiFixedAllocator::m_pkEmptyChunk (holds the fully free chunk)
     unsigned char _pad_40[0x40];
-    unsigned char allocatorLock[0x8];        // 80  // src: GUESS (confidence: high) (InitializeCriticalSection is run on it)
+    unsigned char criticalSection[0x8];      // 80  // src: FO4_PDB (confidence: high) NiFixedAllocator::m_kCriticalSection (critical section the constructor initialises)
 };
-static_assert(offsetof(NiFixedAllocator, allocatorLock) == 0x80, "NiFixedAllocator layout");
+static_assert(offsetof(NiFixedAllocator, criticalSection) == 0x80, "NiFixedAllocator layout");

@@ -34,22 +34,22 @@ struct NavMeshSearchClosePoint : public AStarSearch {
     unsigned char _pad_159[0x7];
     void* currentRequest;                     // 160  // src: FO4_PDB +0x160 (old: unk160)
     unsigned char _pad_168[0x10];
-    uint64_t unk178;                          // 178  std::uint64_t
+    uint64_t startNodeLocation;               // 178  std::uint64_t  // src: FO4_PDB (confidence: medium) NavMeshSearchClosePoint::StartNode.Location (sits just before the minimum distance, where Fallout 4 has the start node location)
     uint32_t unk180;                          // 180  std::uint32_t
     unsigned char _pad_184[0x4];
-    float minDistance;                        // 188  // src: GUESS (confidence: medium) (a node is accepted only at this 2D distance or more from the request point)
+    float minDistance;                        // 188  // src: FO4_PDB (confidence: high) NavMeshSearchClosePoint::fMinDistance (IsGoalNode accepts a node only at this distance or more, as in Fallout 4)
     uint32_t unk18C;                          // 18C  std::uint32_t
     unsigned char _pad_190[0x4];
     uint32_t unk194;                          // 194  std::uint32_t
     unsigned char _pad_198[0x4];
     uint32_t unk19C;                          // 19C  std::uint32_t
     unsigned char _pad_1A0[0x4];
-    float targetPoint;                        // 1A4  // src: GUESS (confidence: medium) (triangle worth falls off with distance from this point within the search radius)
+    float avoidNodeCenterX;                   // 1A4  // src: FO4_PDB (confidence: medium) NavMeshSearchClosePoint::AvoidNodeCenter.x (first float of the third point after the minimum distance, as in Fallout 4)
     float unk1A8;                             // 1A8
     float unk1AC;                             // 1AC
     float searchRadius;                       // 1B0  // src: GUESS (confidence: high) (local radius in Worth; a triangle is worth this radius minus its distance to the target)
     unsigned char _pad_1B4[0x4];
-    void* pathSearchContext;                  // 1B8  // src: GUESS (confidence: medium) (passed to PathSearchContext_ValidateEdgeAndApplyCost for every edge)
+    void* filters;                            // 1B8  // src: FO4_PDB (confidence: high) NavMeshSearchClosePoint::pFilters (GetNodeConnections uses it to validate and cost each edge in both games)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NavMeshSearchClosePoint* Construct();           // sub_1404e77c0
@@ -86,14 +86,14 @@ static_assert(offsetof(NavMeshSearchClosePoint, isRunningInTasklet) == 0x148, "N
 static_assert(offsetof(NavMeshSearchClosePoint, connectedNodesCount) == 0x150, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk158) == 0x158, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, currentRequest) == 0x160, "NavMeshSearchClosePoint layout");
-static_assert(offsetof(NavMeshSearchClosePoint, unk178) == 0x178, "NavMeshSearchClosePoint layout");
+static_assert(offsetof(NavMeshSearchClosePoint, startNodeLocation) == 0x178, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk180) == 0x180, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, minDistance) == 0x188, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk18C) == 0x18C, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk194) == 0x194, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk19C) == 0x19C, "NavMeshSearchClosePoint layout");
-static_assert(offsetof(NavMeshSearchClosePoint, targetPoint) == 0x1A4, "NavMeshSearchClosePoint layout");
+static_assert(offsetof(NavMeshSearchClosePoint, avoidNodeCenterX) == 0x1A4, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk1A8) == 0x1A8, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk1AC) == 0x1AC, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, searchRadius) == 0x1B0, "NavMeshSearchClosePoint layout");
-static_assert(offsetof(NavMeshSearchClosePoint, pathSearchContext) == 0x1B8, "NavMeshSearchClosePoint layout");
+static_assert(offsetof(NavMeshSearchClosePoint, filters) == 0x1B8, "NavMeshSearchClosePoint layout");

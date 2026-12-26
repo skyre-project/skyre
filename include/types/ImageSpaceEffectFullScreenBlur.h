@@ -47,7 +47,7 @@ struct ImageSpaceEffectFullScreenBlur : public ImageSpaceEffect {
 
     // flat union member was: const ImageSpaceEffectFullScreenBlur_vtbl* vtbl; // classhdr: vtable access
 
-    uint8_t unk90[32];                        // 90  std::uint8_t [0x20]
+    uint8_t buffers[32];                      // 90  std::uint8_t [0x20]  // src: FO4_PDB (confidence: high) ImageSpaceEffectFullScreenBlur::pBufferA (first of three textures borrowed in BorrowTextures in both games)
     uint8_t unkB0[64];                        // B0  std::uint8_t [0x40]
 
     // ---- class methods (classhdr.py) ----
@@ -74,5 +74,5 @@ static_assert(offsetof(ImageSpaceEffectFullScreenBlur, unk88) == 0x88, "ImageSpa
 static_assert(offsetof(ImageSpaceEffectFullScreenBlur, pad89) == 0x89, "ImageSpaceEffectFullScreenBlur layout");
 static_assert(offsetof(ImageSpaceEffectFullScreenBlur, pad8A) == 0x8A, "ImageSpaceEffectFullScreenBlur layout");
 static_assert(offsetof(ImageSpaceEffectFullScreenBlur, pad8C) == 0x8C, "ImageSpaceEffectFullScreenBlur layout");
-static_assert(offsetof(ImageSpaceEffectFullScreenBlur, unk90) == 0x90, "ImageSpaceEffectFullScreenBlur layout");
+static_assert(offsetof(ImageSpaceEffectFullScreenBlur, buffers) == 0x90, "ImageSpaceEffectFullScreenBlur layout");
 static_assert(offsetof(ImageSpaceEffectFullScreenBlur, unkB0) == 0xB0, "ImageSpaceEffectFullScreenBlur layout");

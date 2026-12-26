@@ -305,7 +305,7 @@ unsigned long long BSResource__CacheDrive::RegisterTask(void* source__p, int mod
             BSThread_ctor((BSThread*)impl);
             *(void**)impl = BSResource_CacheDrive_Impl_vftable;
             impl->owner = owner;
-            impl->semaphoreHandle = CreateSemaphoreA(nullptr, 0, 1, nullptr);
+            impl->exitSema = CreateSemaphoreA(nullptr, 0, 1, nullptr);
             impl->task = source->unk00;
             if (source->unk00)
                 _InterlockedIncrement((volatile long*)&source->unk00->unk08);
@@ -367,7 +367,7 @@ void BSResource__CacheDrive::Exit() {
             Struct_140ed82a0_waiter* waiter = (Struct_140ed82a0_waiter*)pending->task;  // src: GUESS (low)
             if (waiter)
                 waiter->cancel = 1;  // signal waiter
-            WaitForSingleObject((HANDLE)pending->semaphoreHandle, 0xFFFFFFFF);  // src: GUESS (medium)
+            WaitForSingleObject((HANDLE)pending->exitSema, 0xFFFFFFFF);  // src: GUESS (medium)
             BSThread_Close(pending);
         }
     }

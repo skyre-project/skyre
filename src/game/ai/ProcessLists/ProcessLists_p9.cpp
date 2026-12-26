@@ -3330,7 +3330,7 @@ unsigned* ProcessLists::FindOwnerSellsObject(unsigned* outHandle /* src: GUESS (
 // sub_140784770: update linked list at +0x148 with float delta, removing finished nodes
 void ProcessLists::UpdateReferenceMuzzleFlashes(float delta /* src: GUESS (medium) */) {
     SKD_FN(140784770);
-    ListNode_140784770* head = (ListNode_140784770*)&this->muzzleFlashList;  // src: GUESS (medium)
+    ListNode_140784770* head = (ListNode_140784770*)&this->referenceMuzzleFlashList;  // src: GUESS (medium)
     if (!head->next && !head->item)
         return;
 
@@ -3370,7 +3370,7 @@ void ProcessLists::UpdateReferenceMuzzleFlashes(float delta /* src: GUESS (mediu
                         }
                         if (n == head) {
                             if (second) {
-                                this->muzzleFlashListNext = second->next;
+                                this->referenceMuzzleFlashListNext = second->next;
                                 head->item = second->item;
                                 second->next = nullptr;
                                 ClearLinkedList_8c200((void**)second, nullptr, nullptr);

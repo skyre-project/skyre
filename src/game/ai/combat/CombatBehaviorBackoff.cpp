@@ -415,8 +415,8 @@ void CombatBehaviorBackoff::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (me
     SKD_FN(140885a50);
     CombatBehaviorBackoff* self /* src: GUESS (medium) */ = this;
     // Save the vector at offset 8 first, then the object pointer in the first field.
-    AITimer_SaveGame(&self->lastCheckTime, stream);
-    CombatObject_Save(stream, self->combatPath);
+    AITimer_SaveGame(&self->checkPathTimerStartTime, stream);
+    CombatObject_Save(stream, self->path);
 }
 
 // sub_140885a90  name: CombatBehaviorBackoff::LoadGame  // src: FO4_PDB (order: between 140885810 and 140885e80; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 81, here 90)
@@ -424,13 +424,13 @@ void CombatBehaviorBackoff::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (me
 void CombatBehaviorBackoff::LoadGame(BGSLoadGameBuffer* stream) {
     SKD_FN(140885a90);
     CombatBehaviorBackoff* self = this;
-    AITimer_LoadGame(&self->lastCheckTime, stream);
+    AITimer_LoadGame(&self->checkPathTimerStartTime, stream);
     CombatProjectileAimController* newPtr = sub_140855090(stream);  // src: GUESS (medium) (value returned by sub_140855090)
-    NiRefObject* oldPtr = (NiRefObject*)self->combatPath;  // src: GUESS (medium) (previous pointer held at [self])
+    NiRefObject* oldPtr = (NiRefObject*)self->path;  // src: GUESS (medium) (previous pointer held at [self])
     if (((char*)oldPtr) != (char*)newPtr) {
         if (newPtr)
             _InterlockedIncrement((volatile long*)&newPtr->_refCount);  // addref new object (refcount at +8)
-        self->combatPath = newPtr;
+        self->path = newPtr;
         if (oldPtr) {
             if (_InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)  // release old; last ref frees it
                 oldPtr->DeleteThis();  // destroy via vtable slot 1 (+8) when refcount hits zero

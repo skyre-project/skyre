@@ -1581,7 +1581,7 @@ void bhkCharacterController::Init(const char* desc__p /* src: GUESS (high) */) {
     bhkCharacterController_SetShapes((char*)this, (const char*)desc);
 
     // Forward descriptor +0x20 to the object at self +0x270 via vtable slot 0x148/8.
-    void* arg = (void* const)desc->unk20;  // src: GUESS (medium)
+    void* arg = (void* const)desc->world;  // src: GUESS (medium)
     if (arg) {
         bhkWorldObject* obj = (bhkWorldObject*)this->unk270;  // src: GUESS (medium)
         if (obj) {
@@ -1752,7 +1752,7 @@ bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
         }
     }
 
-    float v30 = this->supportHeightOffset;
+    float v30 = this->stepHeight;
     if (v17 == -1) {
         float newZ = v69.m128_f32[2] + v30;
         __m128 shuf = _mm_shuffle_ps(v69, v69, 0xD2);
@@ -1814,7 +1814,7 @@ bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
             __m128 seg[2];
             seg[0] = v72;
             seg[1] = v72;
-            float v38 = this->supportRunDistance;
+            float v38 = this->castDepthC;
             seg[1].m128_f32[0] = v72.m128_f32[0] - (v27.m128_f32[0] * v38);
             seg[1].m128_f32[1] = v72.m128_f32[1] - (_mm_cvtss_f32(_mm_shuffle_ps(v27, v27, 0x55)) * v38);
 
@@ -1839,7 +1839,7 @@ bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
     rayOut.shapeKeys[0] = 0xFFFFFFFF;
 
     __m128 v73 = v18;
-    float v40 = v14 + this->supportRunDistance;
+    float v40 = v14 + this->castDepthC;
     float dirX = v27.m128_f32[0];
     v89 = dirX;
     v73.m128_f32[0] = v18.m128_f32[0] - (dirX * v40);
@@ -1965,7 +1965,7 @@ char* bhkCharacterController::Construct_141063880(bhkCharacterControllerCinfo* c
     vput((char*)&((bhkCharacterController*)self)->outVelocity, kVec4_Zero_copy2);
     vput((char*)((bhkCharacterController*)self)->initialVelocity, kVec4_Zero_copy2);
     vput((char*)((bhkCharacterController*)self)->velocityMod, kVec4_Zero_copy2);
-    _mm_storeu_ps(&((Struct_141063880_self*)self)->unkC0, _mm_loadu_ps((const float*)&cinfo->unk80));
+    _mm_storeu_ps(&((Struct_141063880_self*)self)->unkC0, _mm_loadu_ps((const float*)&cinfo->rotCenter));
     vput((char*)((bhkCharacterController*)self)->pushDelta, kVec4_Zero_copy2);
     vput((char*)((bhkCharacterController*)self)->fakeSupportStart, kVec4_0_0_1_0);
     vput((char*)((bhkCharacterController*)self)->up, kVec4_Zero_copy2);

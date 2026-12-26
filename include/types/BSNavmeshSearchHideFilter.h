@@ -37,19 +37,19 @@ struct BSNavmeshSearchHideFilter : public BSNavmeshSearchFilters {
 
 static_assert(sizeof(BSNavmeshSearchHideFilter) == 0x1C8, "BSNavmeshSearchHideFilter layout");
 static_assert(offsetof(BSNavmeshSearchHideFilter, allowedNavmeshInfos) == 0x08, "BSNavmeshSearchHideFilter layout");
-static_assert(offsetof(BSNavmeshSearchHideFilter, navmeshArrayLock) == 0x10, "BSNavmeshSearchHideFilter layout");
+static_assert(offsetof(BSNavmeshSearchHideFilter, highLevelSolutionFilterLockMeshes) == 0x10, "BSNavmeshSearchHideFilter layout");
 static_assert(offsetof(BSNavmeshSearchHideFilter, unk118) == 0x118, "BSNavmeshSearchHideFilter layout");
-static_assert(offsetof(BSNavmeshSearchHideFilter, searchAreaCenter) == 0x128, "BSNavmeshSearchHideFilter layout");
-static_assert(offsetof(BSNavmeshSearchHideFilter, searchAreaRadiusSquared) == 0x130, "BSNavmeshSearchHideFilter layout");
-static_assert(offsetof(BSNavmeshSearchHideFilter, lockData) == 0x138, "BSNavmeshSearchHideFilter layout");
-static_assert(offsetof(BSNavmeshSearchHideFilter, canOpenDoors) == 0x140, "BSNavmeshSearchHideFilter layout");
-static_assert(offsetof(BSNavmeshSearchHideFilter, badTriangleEdges) == 0x148, "BSNavmeshSearchHideFilter layout");
+static_assert(offsetof(BSNavmeshSearchHideFilter, distFromCenterFilterCenter) == 0x128, "BSNavmeshSearchHideFilter layout");
+static_assert(offsetof(BSNavmeshSearchHideFilter, distFromCenterFilterSqrRadius) == 0x130, "BSNavmeshSearchHideFilter layout");
+static_assert(offsetof(BSNavmeshSearchHideFilter, doorFilterActorLockData) == 0x138, "BSNavmeshSearchHideFilter layout");
+static_assert(offsetof(BSNavmeshSearchHideFilter, doorFilterCanOpenDoors) == 0x140, "BSNavmeshSearchHideFilter layout");
+static_assert(offsetof(BSNavmeshSearchHideFilter, badNodeFilterBadNodes) == 0x148, "BSNavmeshSearchHideFilter layout");
 static_assert(offsetof(BSNavmeshSearchHideFilter, badTriangleMultiplier) == 0x150, "BSNavmeshSearchHideFilter layout");
 static_assert(offsetof(BSNavmeshSearchHideFilter, triangleCostCapacity) == 0x158, "BSNavmeshSearchHideFilter layout");
 static_assert(offsetof(BSNavmeshSearchHideFilter, triangleCostStorage) == 0x160, "BSNavmeshSearchHideFilter layout");
 static_assert(offsetof(BSNavmeshSearchHideFilter, unk190) == 0x190, "BSNavmeshSearchHideFilter layout");
-static_assert(offsetof(BSNavmeshSearchHideFilter, requiredTriangleFlags) == 0x1A8, "BSNavmeshSearchHideFilter layout");
-static_assert(offsetof(BSNavmeshSearchHideFilter, excludedTriangleFlags) == 0x1AC, "BSNavmeshSearchHideFilter layout");
-static_assert(offsetof(BSNavmeshSearchHideFilter, avoidNodeArray) == 0x1B0, "BSNavmeshSearchHideFilter layout");
+static_assert(offsetof(BSNavmeshSearchHideFilter, triangleFlagsFilterMustHaveFlags) == 0x1A8, "BSNavmeshSearchHideFilter layout");
+static_assert(offsetof(BSNavmeshSearchHideFilter, triangleFlagsFilterCantHaveFlags) == 0x1AC, "BSNavmeshSearchHideFilter layout");
+static_assert(offsetof(BSNavmeshSearchHideFilter, avoidNodeFilterAvoidNodes) == 0x1B0, "BSNavmeshSearchHideFilter layout");
 static_assert(offsetof(BSNavmeshSearchHideFilter, maxEdgeLength) == 0x1B8, "BSNavmeshSearchHideFilter layout");
 static_assert(offsetof(BSNavmeshSearchHideFilter, hideFilter) == 0x1C0, "BSNavmeshSearchHideFilter layout");

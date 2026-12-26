@@ -249,7 +249,7 @@ __forceinline void* MovieEvent(MenuControls* controls, InputEvent* event) {
         const TagScope tag(0x46);
         return NewMouseEvent(kMouseMoved);
     }
-    if (event->eventType == kChar && ControlMap_pInstance->textInputCount) {
+    if (event->eventType == kChar && ControlMap_pInstance->byTextEntryCount) {
         const TagScope tag(0x46);
         return AppendFixedEntry(g_BSInputDeviceManager_ctor_ptr, ((const CharEvent*)event)->keyCode, 0);  // CharEvent::keycode
     }

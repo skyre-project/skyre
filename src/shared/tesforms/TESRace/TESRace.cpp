@@ -1396,9 +1396,9 @@ void TESRace::ClearData() {
         --count;
     } while (count);
 
-    if (this->movementTypeOverrides.unkHashes) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->movementTypeOverrides);
-        this->movementTypeOverrides.numUnkHashes2 = 0;
+    if (this->speedOverrides.unkHashes) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->speedOverrides);
+        this->speedOverrides.numUnkHashes2 = 0;
     }
 
     char* arr460 = ((char*)this->phonemeTargets.data);
@@ -1605,23 +1605,23 @@ void TESRace::InitItemImpl() {
         }
     }
 
-    unsigned int v34 = this->movementTypeOverrides.numUnkHashes2;
+    unsigned int v34 = this->speedOverrides.numUnkHashes2;
     for (unsigned int i = 0; i < v34; ++i) {
         size_t off = (size_t)i * 0x38;
-        formId = *(unsigned int*)((char*)this->movementTypeOverrides.unkHashes + off);
+        formId = *(unsigned int*)((char*)this->speedOverrides.unkHashes + off);
         void* ctx = TESForm_GetFile(this, -1);
         TESForm_AddCompileIndex(&formId, (long long)ctx);
         TESForm* f = TESForm_GetFormByNumericID(formId);
         if (f && f->formType == 0x7f) {
-            *(void**)((char*)this->movementTypeOverrides.unkHashes + off) = f;
+            *(void**)((char*)this->speedOverrides.unkHashes + off) = f;
         } else {
-            unsigned int curSize = this->movementTypeOverrides.numUnkHashes2;
+            unsigned int curSize = this->speedOverrides.numUnkHashes2;
             unsigned int rem = curSize - i - 1;
             unsigned int cnt = 1;
             if (rem < 1)
                 cnt = rem;
-            BSTArrayBase_MoveItems((char*)&this->movementTypeOverrides.numUnkHashes2, (char*)this->movementTypeOverrides.unkHashes, i, curSize - cnt, cnt, 0x38);
-            --this->movementTypeOverrides.numUnkHashes2;
+            BSTArrayBase_MoveItems((char*)&this->speedOverrides.numUnkHashes2, (char*)this->speedOverrides.unkHashes, i, curSize - cnt, cnt, 0x38);
+            --this->speedOverrides.numUnkHashes2;
             --i;
             --v34;
         }
@@ -1728,10 +1728,10 @@ bool TESRace::GetMovementTypeDataForMovementType(BGSMovementType* rec /* src: GU
         ((Struct_1403e6280_out*)out)->unk3C = *(unsigned int*)&rec->movementTypeData.rotationSpeed;
         unsigned index = 0;  // src: GUESS (medium)
         unsigned char found = 0;  // src: GUESS (medium)
-        if (this->movementTypeOverrides.numUnkHashes2) {
+        if (this->speedOverrides.numUnkHashes2) {
             while (!found) {
                 long long entryOffset = 0x38LL * index;  // src: GUESS (medium) 0x38-byte table entries
-                char* table = (char*)this->movementTypeOverrides.unkHashes;  // src: GUESS (medium)
+                char* table = (char*)this->speedOverrides.unkHashes;  // src: GUESS (medium)
                 // find the override entry whose first pointer matches rec
                 if (*(char**)(table + entryOffset) == (char*)rec) {
                     Struct_1403e6280_entry* entry = (Struct_1403e6280_entry*)(table + entryOffset);  // src: GUESS (medium)
@@ -1748,7 +1748,7 @@ bool TESRace::GetMovementTypeDataForMovementType(BGSMovementType* rec /* src: GU
                     found = 1;
                 }
                 ++index;
-                if (index >= this->movementTypeOverrides.numUnkHashes2)
+                if (index >= this->speedOverrides.numUnkHashes2)
                     break;
             }
         }
@@ -1777,11 +1777,11 @@ bool TESRace::AddDefaultHeadPart(BGSMovementType* key /* src: GUESS (medium) */,
     SKD_FN(1403e6390);
     bool hasKey = key != 0;  // src: GUESS (high) returned as the result
     if (!key) return hasKey;
-    unsigned count = this->movementTypeOverrides.numUnkHashes2;  // src: GUESS (medium) entry count
+    unsigned count = this->speedOverrides.numUnkHashes2;  // src: GUESS (medium) entry count
     bool found = false;  // src: GUESS (medium) set once key is matched in the table
     for (unsigned idx = 0; idx < count;) {  // src: GUESS (medium) table index
         if (found) return hasKey;
-        Struct_1403e6390_entry* entry = &((Struct_1403e6390_entry*)this->movementTypeOverrides.unkHashes)[(unsigned long long)idx];  // src: GUESS (medium) table entry
+        Struct_1403e6390_entry* entry = &((Struct_1403e6390_entry*)this->speedOverrides.unkHashes)[(unsigned long long)idx];  // src: GUESS (medium) table entry
         if ((char*)entry->unk00 == (char*)key) {
             copy40((char*)out, (char*)&entry->unk08);
             out->unk28 = entry->unk30;

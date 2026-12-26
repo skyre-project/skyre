@@ -95,7 +95,7 @@ extern "C" char DAT_141945330[];
 void CombatCoverSearchDebugData::Save(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(140815e50);
     CombatObject_SaveGame();
-    CombatObject_Save(buf, (VObj*)this->combatProjectileAimController);
+    CombatObject_Save(buf, (VObj*)this->coverSearch);
     Guard g((char*)buf, (char*)buf);  // src: GUESS (medium) stack helper that brackets the writes
     char* tablePtr = (char*)&this->resultArray;  // src: GUESS (medium) pointer to the entry-array pointer
     unsigned count;  // src: GUESS (medium) entry count from this->unk28
@@ -130,11 +130,11 @@ void CombatCoverSearchDebugData::Load(BGSLoadGameBuffer* reader /* src: GUESS (m
     SKD_FN(140815f70);
     CombatObject_LoadGame();
     CombatProjectileAimController* newRef = sub_140855090(reader);  // src: GUESS (medium)
-    CombatProjectileAimController* oldRef = this->combatProjectileAimController;  // src: GUESS (medium)
+    CombatProjectileAimController* oldRef = this->coverSearch;  // src: GUESS (medium)
     if ((volatile long*)oldRef != (volatile long*)newRef) {
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->_refCount);
-        this->combatProjectileAimController = newRef;
+        this->coverSearch = newRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             ((NiRefObject*)oldRef)->DeleteThis();
     }
@@ -177,7 +177,7 @@ CombatCoverSearchDebugData* CombatCoverSearchDebugData::DeletingDtor(char flags 
     }
     BSTArrayBase_dtor_e0ca0(&this->resultArray.size);
     BSTArrayHeapAllocator_dtor(&this->resultArray);
-    CombatProjectileAimController* refObj = this->combatProjectileAimController;  // src: GUESS (low) (refcounted object, refcount at +8)
+    CombatProjectileAimController* refObj = this->coverSearch;  // src: GUESS (low) (refcounted object, refcount at +8)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         ((NiRefObject*)refObj)->DeleteThis();  // last reference released
     NiRefObject_dtor_54f30(this);

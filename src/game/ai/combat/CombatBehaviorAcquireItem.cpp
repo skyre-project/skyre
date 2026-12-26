@@ -297,13 +297,13 @@ void CombatBehaviorAcquireItem::Enter() {
 
     ((void (*)(char*, void*))(*(Actor_vtbl**)actor)->DrawWeaponMagicHands)((char*)actor, nullptr);
 
-    unsigned targetHandle = pathState->itemHandle;  // src: GUESS (medium) (target handle from input block)
+    unsigned targetHandle = pathState->itemRefHandle;  // src: GUESS (medium) (target handle from input block)
     RefGuard targetRef;  // src: GUESS (medium) (ref-counted target)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&targetHandle, &targetRef.p);
 
     Actor* target = (Actor*)(targetRef.p);  // src: GUESS (medium) (resolved target)
     if (target) {
-        float extraOffset = pathState->unk18;  // src: GUESS (low) (input float added to radius)
+        float extraOffset = pathState->itemRadius;  // src: GUESS (low) (input float added to radius)
         float globalOffset = fCombatAcquireWeaponReachDistance;  // src: GUESS (low) (global float constant)
         float boundRadius = actor->GetBoundRadius();  // src: GUESS (high) (Actor::GetBoundRadius)
         long long newPathRef = CombatPathUtilities_CreatePath_ecc80(actor, target, boundRadius + extraOffset + globalOffset, 3);  // src: GUESS (medium) (result of path start)
@@ -365,7 +365,7 @@ void CombatBehaviorAcquireItem::Update() {
         return;
     }
 
-    if (thread->actionTimerLength == 0.0f) {
+    if (thread->waitTimerTargetTime == 0.0f) {
         Struct_140877320_mgr* mgr = (Struct_140877320_mgr*)*(char**)(*(char**)(get_tls_6a0() + 0x158) + 0x20);  // src: GUESS (medium)
         HandleRef ref;
         Struct_140877320_actor* actor;  // src: GUESS (medium)
@@ -391,14 +391,14 @@ void CombatBehaviorAcquireItem::Update() {
         if ((actor->unkCC & 0xE0u) < 0x60u) {
             float actionDelay = fCombatAcquirePickupAnimationDelay;  // src: GUESS (medium)
             float now = AITimer_fTimer;  // src: GUESS (medium)
-            thread->actionTimerStart = now;
-            thread->actionTimerLength = actionDelay;
+            thread->waitTimerStartTime = now;
+            thread->waitTimerTargetTime = actionDelay;
         }
         return;
     }
 
     float now = AITimer_fTimer;  // src: GUESS (medium)
-    if (thread->pickUpTimerLength != 0.0f && (now - thread->pickUpTimerStart) > thread->pickUpTimerLength) {
+    if (thread->pickupTimerTargetTime != 0.0f && (now - thread->pickupTimerStartTime) > thread->pickupTimerTargetTime) {
         Struct_140877320_tls* tls = (Struct_140877320_tls*)get_tls_base();  // src: GUESS (medium)
         Struct_140877320_mgr* mgr = (Struct_140877320_mgr*)*(char**)(((Struct_140877320_unk6A0*)tls->unk6A0)->unk158 + 0x20);  // src: GUESS (medium)
         HandleRef ref1;
@@ -426,14 +426,14 @@ void CombatBehaviorAcquireItem::Update() {
         }
         (void)keep;
 
-        unsigned weaponHandle = thread->itemHandle;  // src: GUESS (medium)
+        unsigned weaponHandle = thread->itemRefHandle;  // src: GUESS (medium)
         HandleRef weaponRef;  // src: GUESS (low)
         ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&weaponHandle, &weaponRef.p);  // src: GUESS (low)
         TESObjectREFR* weaponRefPtr = (TESObjectREFR*)weaponRef.p;  // src: GUESS (medium) [retyped weaponRefPtr -> TESObjectREFR: GUESS (confidence: medium), read off the code]
         if (!weaponRefPtr || (weaponRefPtr->formFlags & 0x820) != 0) {
             sub_1408728f0();
         } else {
-            TESBoundObject* baseForm = (TESBoundObject*)thread->itemBaseObject;  // src: GUESS (medium)
+            TESBoundObject* baseForm = (TESBoundObject*)thread->itemObject;  // src: GUESS (medium)
             int itemCount;  // src: GUESS (medium)
             long long baseFormArg;  // src: GUESS (medium)
             if ((void*)weaponRefPtr->data.objectReference == (void*)baseForm) {
@@ -442,22 +442,22 @@ void CombatBehaviorAcquireItem::Update() {
             } else {
                 int countDiff = (int)(intptr_t)PlayerCharacter_GetItemCount(weaponRefPtr, baseForm);  // src: GUESS (medium)
                 itemCount = countDiff < 0 ? -countDiff : countDiff;
-                baseFormArg = (long long)thread->itemBaseObject;
+                baseFormArg = (long long)thread->itemObject;
             }
             weaponRefPtr->ActivateRef(actor, 1, baseFormArg, itemCount, false);
             Struct_140877320_mgr2* mgr2 = (Struct_140877320_mgr2*)*(char**)(((Struct_140877320_unk6A0*)tls->unk6A0)->unk158 + 0x20);  // src: GUESS (medium)
             CombatInventory_ForceEquipmentUpdate(mgr2->unk10);
         }
-        *(unsigned int*)&thread->pickUpTimerLength = 0;
-        thread->unk18 = -1.0f;
+        *(unsigned int*)&thread->pickupTimerTargetTime = 0;
+        thread->itemRadius = -1.0f;
         return;
     }
 
-    if ((now - thread->actionTimerStart) > thread->actionTimerLength) {
-        if (thread->unk18 < 0.0f) {
+    if ((now - thread->waitTimerStartTime) > thread->waitTimerTargetTime) {
+        if (thread->itemRadius < 0.0f) {
             ((void (*)(char* a))CombatBehaviorThread_Ascend)(get_tls_6a0());
         } else {
-            unsigned h = thread->itemHandle;  // src: GUESS (medium)
+            unsigned h = thread->itemRefHandle;  // src: GUESS (medium)
             HandleRef ref_target;
             ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&h, &ref_target.p);
             TESObjectREFR* weaponRefPtr = (TESObjectREFR*)ref_target.p;  // src: GUESS (medium)
@@ -505,20 +505,20 @@ void CombatBehaviorAcquireItem::Update() {
                         }
                         float pickUpRaw = sub_14080e3d0((char*)&actionData, g_strPickUp);  // src: GUESS (medium)
                         float pickUpLength = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(pickUpRaw), _mm_set_ss(kFloat_0p01_copy3)));  // src: GUESS (medium)
-                        thread->pickUpTimerStart = AITimer_fTimer;
-                        thread->pickUpTimerLength = pickUpLength;
+                        thread->pickupTimerStartTime = AITimer_fTimer;
+                        thread->pickupTimerTargetTime = pickUpLength;
 
                         float actionRaw = CombatAnimation_GetLength((char*)&actionData);  // src: GUESS (medium)
                         float actionLength = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(actionRaw), _mm_set_ss(kFloat_0p01_copy3)));  // src: GUESS (medium)
-                        thread->actionTimerStart = AITimer_fTimer;
-                        thread->actionTimerLength = actionLength;
+                        thread->waitTimerStartTime = AITimer_fTimer;
+                        thread->waitTimerTargetTime = actionLength;
 
                         CombatAnimation_Execute((void***)&actionData);
                     } else {
-                        thread->pickUpTimerStart = AITimer_fTimer;
-                        thread->pickUpTimerLength = 0.01f;
-                        thread->actionTimerStart = AITimer_fTimer;
-                        thread->actionTimerLength = 0.01f;
+                        thread->pickupTimerStartTime = AITimer_fTimer;
+                        thread->pickupTimerTargetTime = 0.01f;
+                        thread->waitTimerStartTime = AITimer_fTimer;
+                        thread->waitTimerTargetTime = 0.01f;
                     }
                 }
             }

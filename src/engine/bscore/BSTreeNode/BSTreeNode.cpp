@@ -225,7 +225,7 @@ long long BSTreeNode::UpdateParticleOrientations(float* params /* src: GUESS (me
             float sel = (d > 0.0f) ? params[6] : params[7];
             float a25 = params[5];
             int ti = (int)(v12 * 81.487328f) & 0x1ff;
-            float v33 = (g_UpdateBranchAnimations_Impl_data[ti] + this->windPhaseOffset) * timeScale;
+            float v33 = (g_UpdateBranchAnimations_Impl_data[ti] + this->runningTime) * timeScale;
             float r1 = GetWindNoise(v33 * sel, 2);
             float r2 = GetWindNoise(v33 * params[8], 2);
             Vec4 outA, outB;
@@ -283,7 +283,7 @@ NiObject* BSTreeNode::CreateClone(void* arCloneData /* name src: FO4_PDB */) {
         BSTArray_BSTreeBone_Assign(&this->trunkBones, &newNode->trunkBones);  // src: GUESS (low)
         BSTArray_BSTreeBone_Assign(&this->branchBones, &newNode->branchBones);  // src: GUESS (low)
         // copy the three trailing fields into the new node
-        newNode->unk170 = this->unk170;
+        newNode->distanceBetweenLODTrees = this->distanceBetweenLODTrees;
         newNode->branchAnimationRangeStart = this->branchAnimationRangeStart;
         newNode->numBranchesToAnimate = this->numBranchesToAnimate;
         BSShaderProperty_SetFadeNodeRecurse(newNode, (unsigned long long)newNode);  // src: GUESS (low)

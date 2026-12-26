@@ -17,11 +17,11 @@ struct BSScript__UnlinkedTypes__Property {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint32_t permissions;                    // 00  // src: FO4_PDB (confidence: medium) (BSScript::UnlinkedTypes::Property::ePermissions)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];                // 08
-    void* unk10;                             // 10
-    void* unk18;                             // 18
-    unsigned char unk20[0x8];                // 20
-    unsigned char unk28[0x8];                // 28
-    uint32_t unk30;                          // 30
+    unsigned char type[0x8];                 // 08  // src: FO4_PDB (confidence: high) Property::sType (constructor of both games sets the members in the same order with fitting types)
+    void* getFunction;                       // 10  // src: FO4_PDB (confidence: high) Property::pGetFunction (constructor of both games sets the members in the same order with fitting types)
+    void* setFunction;                       // 18  // src: FO4_PDB (confidence: high) Property::pSetFunction (constructor of both games sets the members in the same order with fitting types)
+    unsigned char autoVar[0x8];              // 20  // src: FO4_PDB (confidence: high) Property::sAutoVar (constructor of both games sets the members in the same order with fitting types)
+    unsigned char docString[0x8];            // 28  // src: FO4_PDB (confidence: high) Property::sDocString (constructor of both games sets the members in the same order with fitting types)
+    uint32_t userFlags;                      // 30  // src: FO4_PDB (confidence: high) Property::uiUserFlags (constructor of both games sets the members in the same order with fitting types)
 };
-static_assert(offsetof(BSScript__UnlinkedTypes__Property, unk30) == 0x30, "BSScript__UnlinkedTypes__Property layout");
+static_assert(offsetof(BSScript__UnlinkedTypes__Property, userFlags) == 0x30, "BSScript__UnlinkedTypes__Property layout");

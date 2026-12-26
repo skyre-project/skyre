@@ -121,11 +121,11 @@ unsigned long long* SkyrimScript___A0xc56ccd02__CastFunctor::Execute(unsigned lo
     SKD_FN(140a329d0);
     if (this->spell) {
         RefGuard gSource;
-        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->sourceHandle[0], &gSource.p);
+        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->casterHandle[0], &gSource.p);
         RefGuard gTarget;
         BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->targetHandle[0], &gTarget.p);
         RefGuard gBlame;
-        sub_14018ff80(&this->refHandle, &gBlame.p);
+        sub_14018ff80(&this->blameActorHandle, &gBlame.p);
 
         int stackId = this->stackID;  // src: GUESS (medium) script stack id for log messages
         VObj* logger = (VObj*)this->vm;  // src: GUESS (medium) log sink object
@@ -203,9 +203,9 @@ unsigned int SkyrimScript___A0xc56ccd02__CastFunctor::IsValidFor(SaveStorageWrap
     TESForm* child = (TESForm*)this->spell;  // src: GUESS (medium)
     if (child)
         level = child->formID;
-    bool passedChecks = firstOk && sub_1409cf9b0(target, level) && sub_1409d1ad0(target, (int*)&this->sourceHandle[0]) && sub_1409d1ad0(target, (int*)&this->targetHandle[0]);  // src: GUESS (medium)
+    bool passedChecks = firstOk && sub_1409cf9b0(target, level) && sub_1409d1ad0(target, (int*)&this->casterHandle[0]) && sub_1409d1ad0(target, (int*)&this->targetHandle[0]);  // src: GUESS (medium)
     Struct_140a32c80_refPtr* refPtr = 0;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->refHandle, (char**)&refPtr);
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->blameActorHandle, (char**)&refPtr);
     hold.p = (char*)refPtr;
     unsigned refValue = 0;  // src: GUESS (low)
     if (refPtr)
@@ -236,7 +236,7 @@ unsigned int SkyrimScript___A0xc56ccd02__CastFunctor::Load(void** stream /* src:
             goto L14;
         this->spell = linkedForm;
     }
-    if (!SkyrimScript_LoadObjectReferenceHandle(stream, (unsigned*)&this->sourceHandle[0]) || !SkyrimScript_LoadObjectReferenceHandle(stream, (unsigned*)&this->targetHandle[0]))
+    if (!SkyrimScript_LoadObjectReferenceHandle(stream, (unsigned*)&this->casterHandle[0]) || !SkyrimScript_LoadObjectReferenceHandle(stream, (unsigned*)&this->targetHandle[0]))
         goto L14;
     formId = 0;
     if (SkyrimScript_ReadFormIDFromSave(stream, &formId)) {
@@ -246,7 +246,7 @@ unsigned int SkyrimScript___A0xc56ccd02__CastFunctor::Load(void** stream /* src:
         targetForm = TESForm_GetFormByNumericID(formId);
         if (targetForm) {
             if ((char)targetForm->formType == 0x3E) {
-                this->refHandle = *Actor_GetActorHandle((char*)targetForm, &outValue);
+                this->blameActorHandle = *Actor_GetActorHandle((char*)targetForm, &outValue);
                 goto L16;
             }
         }

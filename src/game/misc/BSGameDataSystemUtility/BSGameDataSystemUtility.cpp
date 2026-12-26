@@ -46,8 +46,8 @@ void* BSGameDataSystemUtility::Construct() {
     SKD_FN(14159a430);
     *((long long*)this) = (long long)vtbl_141b51b88;
     ((Struct_14159a430_this*)((long long*)this))->unk08 = 0;
-    this->unk0A = 0;
-    this->unk0C = 0;
+    this->newGameData = 0;
+    this->gameDataStatus = 0;
     this->unk430 = 0;
     ((Struct_14159a430_this*)((long long*)this))->unk438 = 0;
     this->unk440 = 0;
@@ -65,7 +65,7 @@ void* BSGameDataSystemUtility::Construct() {
     BSTArrayBase_ctor((long long*)this + 0xd9);  // src: GUESS (low)
     this->dlcAddedCallback = 0;
     ((Struct_14159a430_this*)((long long*)this))->unk10 = 0;
-    this->gamePath = 0;
+    this->modsStagingDirectory = 0;
     ((Struct_14159a430_this*)((long long*)this))->unk558 = 0;
     return this;  // src: GUESS (low)
 }

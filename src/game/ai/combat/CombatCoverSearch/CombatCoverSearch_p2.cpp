@@ -62,12 +62,12 @@ extern "C" unsigned DAT_1432543ac;
 // Checks whether all 3D points in the array at [self+0x38] are at least distance minDist from point point.
 bool CombatCoverSearch::AllPointsClear(const float* point /* src: GUESS (medium) */, float minDist /* src: GUESS (medium) */) {
     SKD_FN(140813c70);
-    unsigned int count = *(unsigned int*)&this->unk48;  // src: GUESS (medium)
+    unsigned int count = *(unsigned int*)&this->searchDataSecondaryThreatArray;  // src: GUESS (medium)
     unsigned int i = 0;  // src: GUESS (high)
     if (!count)
         return true;
 
-    const float* pts = *(const float**)&this->unk38;  // src: GUESS (medium)
+    const float* pts = *(const float**)&this->searchDataThreatLocation;  // src: GUESS (medium)
     float px = point[0];  // src: GUESS (medium)
     float py = point[1];  // src: GUESS (medium)
     float pz = point[2];  // src: GUESS (medium)
@@ -94,9 +94,9 @@ CombatCoverSearch* CombatCoverSearch::Construct(char* initData /* src: GUESS (lo
         this->_refCount = 0;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         (*(void**)this) = CombatCoverSearch_vftable;
-        // member sub-object lives at +0x10, which the header only shows as unk10
+        // member sub-object lives at +0x10, which the header only shows as searchDataActorHandle
         // sub_140816a00 is CopyConstructRecordWithArray (known from the callee list)
-        sub_140816a00(&this->unk10, initData);  // src: GUESS (low)
+        sub_140816a00(&this->searchDataActorHandle, initData);  // src: GUESS (low)
     } catch (...) {
         throw;
     }
@@ -202,7 +202,7 @@ void CombatCoverSearch::Destruct_140813af0() {
 // sub_1408141b0: release refcounted object at this+0x60
 void CombatCoverSearch::StartedSearch() {
     SKD_FN(1408141b0);
-    RefObject** slot = (RefObject**)&this->coverValidator;
+    RefObject** slot = (RefObject**)&this->searchDataAimController;
     RefObject* obj = *slot;
     if (obj) {
         *slot = nullptr;

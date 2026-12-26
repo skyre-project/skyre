@@ -70,13 +70,13 @@ char* bhkMemorySystem::mainInit(const int* info /* src: GUESS (medium) */, unsig
     this->frameInfoData = size;
     if (flags & 2) {
         int rounded = (size + 0xfffff) & 0xfff00000;  // src: GUESS (high)
-        if (rounded && (int)this->unkF0 == (int)this->baseAddress) {
+        if (rounded && (int)this->solverAllocatorBufferEnd == (int)this->solverAllocatorBufferStart) {
             Opaque_1410a1600_reserved* reserved = (Opaque_1410a1600_reserved*)VirtualAlloc(NULL, (SIZE_T)(long long)rounded, MEM_RESERVE, PAGE_READWRITE);  // src: GUESS (medium)
             VirtualAlloc(reserved, (SIZE_T)(long long)rounded, MEM_COMMIT, PAGE_READWRITE);
             hkSolverAllocator_setBuffer((char*)&this->solverAllocator[0], (char*)reserved, rounded);
         }
     }
-    this->unk770 = &this->threadMemory;
+    this->mainRouterUserData = &this->mainThreadMemory;
     typedef void (*InitFn)(void*, void*, const char*, unsigned);
     // vfunc slot 3 (+0x18) is the init entry; the header lists it as void*, so it is cast here
     ((InitFn)(*(const bhkMemorySystem_vtbl**)this)->threadInit)(this, &this->mainRouter[0], str_main, flags);
@@ -89,8 +89,8 @@ __int64 bhkMemorySystem::mainQuit(unsigned int flags /* src: GUESS (medium) */) 
     SKD_FN(1410a16e0);
     ((void (*)(void*, void*, unsigned int))(*(const bhkMemorySystem_vtbl**)this)->threadQuit)(this, &this->mainRouter[0], flags);
     // bit 1 of flags requests decommit when the two counters differ
-    if (((unsigned char)flags & 2) != 0 && this->unkF0 != this->baseAddress) {
-        VirtualFree(*(LPVOID*)&this->baseAddress, 0, 0x8000);
+    if (((unsigned char)flags & 2) != 0 && this->solverAllocatorBufferEnd != this->solverAllocatorBufferStart) {
+        VirtualFree(*(LPVOID*)&this->solverAllocatorBufferStart, 0, 0x8000);
         hkSolverAllocator_setBuffer((char*)&this->solverAllocator[0], 0, 0);
     }
     return 0;
@@ -147,9 +147,9 @@ bhkMemorySystem* bhkMemorySystem::DeletingDtor(char flags /* src: GUESS (low) */
     SKD_FN(1410a1950);
     *((void**)this) = bhkMemorySystem_vftable;
     hkMemoryAllocator_dtor_aa700((void**)&this->mainRouter[0]);  // src: GUESS (low)
-    *(void**)&this->threadMemory = hkThreadMemory_vftable;
-    hkThreadMemory_releaseCachedMemory((char*)&this->threadMemory);  // src: GUESS (low)
-    hkMemoryAllocator_dtor_aa700((void**)&this->threadMemory);  // src: GUESS (low)
+    *(void**)&this->mainThreadMemory = hkThreadMemory_vftable;
+    hkThreadMemory_releaseCachedMemory((char*)&this->mainThreadMemory);  // src: GUESS (low)
+    hkMemoryAllocator_dtor_aa700((void**)&this->mainThreadMemory);  // src: GUESS (low)
     hkThreadMemory_dtor_e08b0((char*)&this->solverAllocator[0]);  // src: GUESS (low)
     bhkThreadMemorySource_dtor_e1a10((char*)&this->threadMemorySource[0]);  // src: GUESS (low)
     hkMemorySystem_dtor_bfa80((void**)this);  // src: GUESS (low)
@@ -181,9 +181,9 @@ void bhkMemorySystem::Destruct_1410a1570() {
     // Offset 0 holds the vtable pointer for this class.
     *(void**)bytes = bhkMemorySystem_vftable;
     ((void (*)(void* obj /* src: GUESS (medium) */))hkMemoryAllocator_dtor_aa700)(&bytes->mainRouter[0]);
-    *(void**)&bytes->threadMemory = hkThreadMemory_vftable;
-    ((void (*)(void* member /* src: GUESS (medium) */))hkThreadMemory_releaseCachedMemory)(&bytes->threadMemory);
-    ((void (*)(void* obj /* src: GUESS (medium) */))hkMemoryAllocator_dtor_aa700)(&bytes->threadMemory);
+    *(void**)&bytes->mainThreadMemory = hkThreadMemory_vftable;
+    ((void (*)(void* member /* src: GUESS (medium) */))hkThreadMemory_releaseCachedMemory)(&bytes->mainThreadMemory);
+    ((void (*)(void* obj /* src: GUESS (medium) */))hkMemoryAllocator_dtor_aa700)(&bytes->mainThreadMemory);
     ((void (*)(void* member /* src: GUESS (medium) */))hkThreadMemory_dtor_e08b0)(&bytes->solverAllocator[0]);
     // Member at +0x8 is torn down by the thread memory source dtor (sub_1410e1a10).
     ((void (*)(void* member /* src: GUESS (medium) */))bhkThreadMemorySource_dtor_e1a10)(&bytes->threadMemorySource[0]);

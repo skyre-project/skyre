@@ -11,14 +11,14 @@ struct BGSImpactManager__ImpactDebugDataManager {
     SKD_METHOD void Disable();                          // sub_1406437f0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* records;                           // 00  // src: GUESS (confidence: high) (ring of 32-byte records TrackImpact writes four strings into)
+    void* debugData;                         // 00  // src: FO4_PDB (confidence: high) ImpactDebugDataManager::DebugData (record buffer given four strings per entry in TrackImpact)
     unsigned char _pad_8[0x8];
-    uint32_t recordCapacity;                 // 10  // src: GUESS (confidence: high) (the record index wraps to zero on reaching it)
+    uint32_t debugDataSize;                  // 10  // src: FO4_PDB (confidence: high) ImpactDebugDataManager::DebugData.iSize (bound at which the record index wraps in TrackImpact)
     unsigned char _pad_14[0x4];
     unsigned char debugDataLock[0x8];        // 18  // src: FO4_PDB (confidence: medium) (BGSImpactManager::ImpactDebugDataManager::DebugDataLock)
-    uint32_t nextRecordIndex;                // 20  // src: GUESS (confidence: high) (record written at this index, then advanced and wrapped to zero)
-    int32_t unk24;                           // 24
-    char isEnabled;                          // 28  // src: GUESS (confidence: high) (TrackImpact records only when set; Disable clears it and frees the records)
+    uint32_t trackerIndex;                   // 20  // src: FO4_PDB (confidence: high) ImpactDebugDataManager::uiTrackerIndex (write index advanced and wrapped in TrackImpact)
+    int32_t currentLogLevel;                 // 24  // src: FO4_PDB (confidence: high) ImpactDebugDataManager::eCurrentLogLevel (level raised or lowered under the lock in ChangeDebugLogLevel)
+    char debugEnabled;                       // 28  // src: FO4_PDB (confidence: high) ImpactDebugDataManager::bDebugEnabled (TrackImpact records only when set; same position in the run)
     char dataChanged;                        // 29  // src: FO4_PDB (confidence: medium) (BGSImpactManager::ImpactDebugDataManager::bDataChanged)
 };
 static_assert(offsetof(BGSImpactManager__ImpactDebugDataManager, dataChanged) == 0x29, "BGSImpactManager__ImpactDebugDataManager layout");

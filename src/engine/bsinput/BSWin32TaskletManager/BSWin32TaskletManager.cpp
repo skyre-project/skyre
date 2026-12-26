@@ -312,7 +312,7 @@ void BSWin32TaskletManager::ProcessTasklet(char* ownerFilter /* src: GUESS (medi
 
     EnterCriticalSection((LPCRITICAL_SECTION)(&this->queueLock[0]));
     unsigned int i = 0;  // src: GUESS (high)
-    char** head = (char**)&this->taskQueueHeads;  // src: GUESS (medium)
+    char** head = (char**)&this->queueHead;  // src: GUESS (medium)
     while (true) {
         task = (BSWin32TaskletData*)*head;
         if (task)

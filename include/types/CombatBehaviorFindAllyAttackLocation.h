@@ -12,7 +12,7 @@ struct CombatBehaviorFindAllyAttackLocation {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* path;                              // 00  // src: GUESS (confidence: high) (receives the created combat path, which is then started)
-    float pathStartTime;                     // 08  // src: GUESS (confidence: medium) (set to the AI timer right after the path is started)
-    uint32_t unk0C;                          // 0C
+    float checkLOSTimerStartTime;            // 08  // src: FO4_PDB (confidence: high) CombatBehaviorFindAllyAttackLocation::CheckLOSTimer.fStartTime (set to the AI time right after the path is started, as in FO4)
+    uint32_t checkLOSTimerTargetTime;        // 0C  // src: FO4_PDB (confidence: high) CombatBehaviorFindAllyAttackLocation::CheckLOSTimer.fTargetTime (duration set next to the start time in Enter)
 };
-static_assert(offsetof(CombatBehaviorFindAllyAttackLocation, unk0C) == 0xC, "CombatBehaviorFindAllyAttackLocation layout");
+static_assert(offsetof(CombatBehaviorFindAllyAttackLocation, checkLOSTimerTargetTime) == 0xC, "CombatBehaviorFindAllyAttackLocation layout");

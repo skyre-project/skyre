@@ -46,8 +46,8 @@ struct NiCapsuleBV : public NiBoundingVolume {
 
     // flat union member was: const NiCapsuleBV_vtbl* vtbl;                 // classhdr: vtable access
 
-    uint64_t originXY;                        // 08  std::uint64_t  // src: GUESS (confidence: medium) (X and Y of the first NiPoint3, loaded and saved just before the axis vector)
-    uint32_t originZ;                         // 10  std::uint32_t  // src: GUESS (confidence: medium) (Third float of the point at 08, set from the first constructor point)
+    uint64_t center;                          // 08  std::uint64_t  // src: FO4_PDB (confidence: high) NiCapsuleBV::m_kCenter (first point loaded and saved, just before the axis)
+    uint32_t centerZ;                         // 10  std::uint32_t  // src: FO4_PDB (confidence: high) NiCapsuleBV::m_kCenter.z (third float of the first loaded point)
     uint32_t axisX;                           // 14  std::uint32_t  // src: GAMEBRYO_SRC +0x14 (old: unk14)
     uint32_t axisY;                           // 18  std::uint32_t  // src: GAMEBRYO_SRC +0x18 (old: unk18)
     uint32_t axisZ;                           // 1C  std::uint32_t  // src: GAMEBRYO_SRC +0x1C (old: unk1C)
@@ -80,8 +80,8 @@ struct NiCapsuleBV : public NiBoundingVolume {
 };
 
 static_assert(sizeof(NiCapsuleBV) == 0x40, "NiCapsuleBV layout");
-static_assert(offsetof(NiCapsuleBV, originXY) == 0x08, "NiCapsuleBV layout");
-static_assert(offsetof(NiCapsuleBV, originZ) == 0x10, "NiCapsuleBV layout");
+static_assert(offsetof(NiCapsuleBV, center) == 0x08, "NiCapsuleBV layout");
+static_assert(offsetof(NiCapsuleBV, centerZ) == 0x10, "NiCapsuleBV layout");
 static_assert(offsetof(NiCapsuleBV, axisX) == 0x14, "NiCapsuleBV layout");
 static_assert(offsetof(NiCapsuleBV, axisY) == 0x18, "NiCapsuleBV layout");
 static_assert(offsetof(NiCapsuleBV, axisZ) == 0x1C, "NiCapsuleBV layout");

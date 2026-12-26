@@ -80,7 +80,7 @@ MovementAgentActorAvoider* MovementAgentActorAvoider::Destruct() {
     }
     BSTArrayBase_dtor_e0ca0(&this->avoidActorsA.size);
     BSTArrayHeapAllocator_dtor();
-    PathingRequest* pathingRequest = this->pathingRequest;  // src: GUESS (medium)
+    PathingRequest* pathingRequest = this->request;  // src: GUESS (medium)
     if (pathingRequest && _InterlockedExchangeAdd((volatile long*)&pathingRequest->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(const PathingRequest_vtbl**)pathingRequest)->__vecDelDtor)(pathingRequest, 1);
     this->__vftable_IMovementQueryActorAvoidance_ = IMovementQueryActorAvoidance_vftable;
@@ -237,10 +237,10 @@ void MovementAgentActorAvoider::UpdateAvoidActors(float seconds /* src: GUESS (m
     }
 
     float speed = 0.0f;
-    if (this->pathingRequest && this->pathingRequest->defaultParameters) {
+    if (this->request && this->request->defaultParameters) {
         typedef float (*GetSpeed)(void*);
-        void* const parameters = this->pathingRequest->defaultParameters;
+        void* const parameters = this->request->defaultParameters;
         speed = IMovementState_DenormalizeSpeed((void**)state, ((float (*)(void*))(*(const IMovementParameters_vtbl**)parameters)->GetMaxSpeed)(parameters));
     }
-    avoidance->Update(this->myID, state->DoGetMovementRadius(), speed, &this->avoidancePriority);
+    avoidance->Update(this->myID, state->DoGetMovementRadius(), speed, &this->priorityPriority);
 }

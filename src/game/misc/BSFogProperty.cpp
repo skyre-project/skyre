@@ -71,8 +71,8 @@ NiObject* BSFogProperty::CreateClone(NiCloningProcess* cloning /* src: GUESS (me
         *(int*)&fog->farColor.blue = g_TESObjectLIGH_GenDynamic_float;
         *(void**)fog = BSFogProperty_vftable;
         NiPlane_ctor_f7430(&fog->unk60);  // src: GUESS (low)
-        fog->unk78 = 0;
-        *(int*)&fog->unk80 = 0;
+        fog->waterColorR = 0;
+        *(int*)&fog->waterColorB = 0;
         fog->nearDistance = kFloat_163840 - (fog->depth * kFloat_135987p2);
         fog->farDistance = 163840.0f;
         fog->unk60 = 0;

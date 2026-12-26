@@ -86,7 +86,7 @@ __int64 FootIKUtils__FootIKUtilFunctor::sub_1407dda40(BShkbAnimationGraph* graph
             (long long)graph->characterInstance.unk40 != 0) {
             bool skipBlend = false;  // src: GUESS (low)
             if (BShkbAnimationGraph_GetGraphVariableBool(graph, &g_strbHumanoidFootIKDisable, &skipBlend)) {
-                this->unk24 = 1;
+                this->humanGraph = 1;
                 float speed = 0.0f;  // src: GUESS (medium)
                 char enable;  // src: GUESS (low)
                 if (!skipBlend) {
@@ -148,7 +148,7 @@ __int64 FootIKUtils__FootIKUtilFunctor::sub_1407dda40(BShkbAnimationGraph* graph
             }
         } else {
             this->translError = BShkbAnimationGraph_GetVariableImpl_d35a0(graph, &g_strMErrorOutTranslation, this);
-            this->hasAlignRotation = BShkbAnimationGraph_GetVariableValue_Thunk(graph, &g_strMAlignWithGroundRotation, &this->unk10);
+            this->rotError = BShkbAnimationGraph_GetVariableValue_Thunk(graph, &g_strMAlignWithGroundRotation, &this->unk10);
             this->hitSomething = 1;
         }
     }

@@ -29,7 +29,7 @@ struct BSPlatform__BSAsyncRequestBase {
     uint8_t operationProxy[16];               // 08  std::uint8_t [0x10]  // src: GUESS (confidence: high) (constructed by bnet_AsyncOperationProxy_ctor on copy)
     uint8_t unk18[24];                        // 18  std::uint8_t [0x18]
     int64_t creationTimeMs;                   // 30  std::int64_t  // src: GUESS (confidence: high) (constructor stores the current tick time converted to milliseconds)
-    clib::BSFixedString unk38;                // 38  BSFixedString
+    clib::BSFixedString name;                 // 38  BSFixedString  // src: FO4_PDB (confidence: high) BSAsyncRequestBase::sName (the only string released by the destructor in both games)
     int32_t unk40;                            // 40  std::int32_t
     unsigned char _pad_44[0x4];
     uint8_t unk48[56];                        // 48  std::uint8_t [0x38]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
@@ -48,7 +48,7 @@ static_assert(sizeof(BSPlatform__BSAsyncRequestBase) == 0x88, "BSPlatform__BSAsy
 static_assert(offsetof(BSPlatform__BSAsyncRequestBase, operationProxy) == 0x08, "BSPlatform__BSAsyncRequestBase layout");
 static_assert(offsetof(BSPlatform__BSAsyncRequestBase, unk18) == 0x18, "BSPlatform__BSAsyncRequestBase layout");
 static_assert(offsetof(BSPlatform__BSAsyncRequestBase, creationTimeMs) == 0x30, "BSPlatform__BSAsyncRequestBase layout");
-static_assert(offsetof(BSPlatform__BSAsyncRequestBase, unk38) == 0x38, "BSPlatform__BSAsyncRequestBase layout");
+static_assert(offsetof(BSPlatform__BSAsyncRequestBase, name) == 0x38, "BSPlatform__BSAsyncRequestBase layout");
 static_assert(offsetof(BSPlatform__BSAsyncRequestBase, unk40) == 0x40, "BSPlatform__BSAsyncRequestBase layout");
 static_assert(offsetof(BSPlatform__BSAsyncRequestBase, unk48) == 0x48, "BSPlatform__BSAsyncRequestBase layout");
 static_assert(offsetof(BSPlatform__BSAsyncRequestBase, unk80) == 0x80, "BSPlatform__BSAsyncRequestBase layout");

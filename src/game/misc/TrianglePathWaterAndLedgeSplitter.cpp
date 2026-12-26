@@ -189,13 +189,13 @@ void** TrianglePathWaterAndLedgeSplitter::Destruct() {
     }
     // free each array's storage if it was allocated, otherwise just reset its embedded container
     if (this->unk50) {
-        BSScrapArrayAllocator_Deallocate((ScrapArray*)&this->nodeGenerators);
+        BSScrapArrayAllocator_Deallocate((ScrapArray*)&this->scrapAllocatedGenerators);
         this->unk60 = 0;
     } else {
         BSTArrayBase_dtor_e0ca0(&this->unk60);
     }
     if (this->unk30) {
-        BSScrapArrayAllocator_Deallocate((ScrapArray*)&this->rayValidators);
+        BSScrapArrayAllocator_Deallocate((ScrapArray*)&this->scrapAllocatedValidators);
         this->unk40 = 0;
     } else {
         BSTArrayBase_dtor_e0ca0(&this->unk40);
@@ -230,14 +230,14 @@ bool TrianglePathWaterAndLedgeSplitter::GetRayValidatorAndNodeGeneratorForSegmen
         v.z = cy * dx - cz * dy;
 
         *outA = new ObjA1();
-        objB = new ObjB1((char*)this->pathingRequest, (char*)&this->unk14[0], (char*)reqPos, (unsigned long long)&v, (unsigned long long)a3);
+        objB = new ObjB1((char*)this->request, (char*)&this->arcParameters[0], (char*)reqPos, (unsigned long long)&v, (unsigned long long)a3);
     } else {
-        *outA = new ObjA2((char*)this->pathingRequest);
-        objB = new ObjB2((char*)this->pathingRequest, (char*)&this->unk14[0], (char*)a3);
+        *outA = new ObjA2((char*)this->request);
+        objB = new ObjB2((char*)this->request, (char*)&this->arcParameters[0], (char*)a3);
     }
     *outB = objB;
 
-    Struct_1411c0ef0_arr1* arr1 = (Struct_1411c0ef0_arr1*)&this->rayValidators;  // src: GUESS (medium)
+    Struct_1411c0ef0_arr1* arr1 = (Struct_1411c0ef0_arr1*)&this->scrapAllocatedValidators;  // src: GUESS (medium)
     {
         Functor f1(((char*)arr1));  // src: GUESS (low)
         unsigned i1 = BSTArrayBase_AddUninitialized((unsigned*)&arr1->unk18, (IAllocatorFunctor*)&f1, arr1->unk10, 8);  // src: GUESS (low)
@@ -245,7 +245,7 @@ bool TrianglePathWaterAndLedgeSplitter::GetRayValidatorAndNodeGeneratorForSegmen
             ((void**)(arr1->unk08))[i1] = *outA;
     }
 
-    Struct_1411c0ef0_arr2* arr2 = (Struct_1411c0ef0_arr2*)&this->nodeGenerators;  // src: GUESS (medium)
+    Struct_1411c0ef0_arr2* arr2 = (Struct_1411c0ef0_arr2*)&this->scrapAllocatedGenerators;  // src: GUESS (medium)
     {
         Functor f2(((char*)arr2));  // src: GUESS (low)
         unsigned i2 = BSTArrayBase_AddUninitialized((unsigned*)&arr2->unk18, (IAllocatorFunctor*)&f2, arr2->unk10, 8);  // src: GUESS (low)

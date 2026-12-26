@@ -50,16 +50,16 @@ void* VecArrayImplementation::DeletingDtor(char flags /* src: GUESS (medium) */)
     VecArrayImplementation* self = obj;  // src: GUESS (medium) object being destroyed
     *(void**)self = VecArrayImplementation_vftable;
     hkMemoryAllocator* buffer = (hkMemoryAllocator*)self->allocator;  // src: GUESS (medium) heap buffer pointer
-    int capacityFlags = self->capacityAndFlags;  // src: GUESS (medium) bit 31 = external/static buffer
-    self->componentCount = 0;
+    int capacityFlags = self->dataCapacityAndFlags;  // src: GUESS (medium) bit 31 = external/static buffer
+    self->dataSize = 0;
     if (capacityFlags >= 0) {
         // Only owned buffers (sign bit clear) are released.
         unsigned bufferBytes = ((unsigned)capacityFlags & 0x3fffffff) << 2;  // src: GUESS (medium) capacity * 4
-        buffer->bufFree(self->components, bufferBytes);
+        buffer->bufFree(self->dataData, bufferBytes);
     }
-    self->components = 0;
+    self->dataData = 0;
     // Reset capacity to the "external/static buffer" state so a second dtor pass won't free it.
-    self->capacityAndFlags = (int)0x80000000;
+    self->dataCapacityAndFlags = (int)0x80000000;
     *(void**)self = hkDataRefCounted_vftable;
     if ((flags & 1) == 0)
         return obj;  // src: GUESS (low)
@@ -79,9 +79,9 @@ void* VecArrayImplementation::DeletingDtor(char flags /* src: GUESS (medium) */)
 // sub_140c63930: ensure capacity for a2*stride elements (grow via sub_140aa36f0), zero-fill the tail, set count; returns old data pointer (0 if no fill).
 __int64 VecArrayImplementation::setSize_140c63930(int count /* src: GUESS (medium) */) {
     SKD_FN(140c63930);
-    ArrData* arr = (ArrData*)&this->components;  // src: GUESS (medium)
+    ArrData* arr = (ArrData*)&this->dataData;  // src: GUESS (medium)
     int newCount = count * this->stride;  // src: GUESS (medium)
-    int capacity = this->capacityAndFlags & 0x3FFFFFFFu;  // src: GUESS (medium)
+    int capacity = this->dataCapacityAndFlags & 0x3FFFFFFFu;  // src: GUESS (medium)
     if (capacity < newCount) {
         void*** alloc = (void***)this->allocator;  // src: GUESS (medium)
         int doubled = 2 * capacity;  // src: GUESS (low)
@@ -108,14 +108,14 @@ __int64 VecArrayImplementation::setSize_140c63930(int count /* src: GUESS (mediu
 // sub_140c604a0  name: VecArrayImplementation::clear  // src: COMMONLIB (vtable slot 0x2)
 void VecArrayImplementation::clear() {
     SKD_FN(140c604a0);
-    this->componentCount = 0;
+    this->dataSize = 0;
 }
 
 // sub_140c60f90  name: VecArrayImplementation::getSize  // src: LE_MAP (?getSize@VecArrayImplementation@@UBEHXZ, matched by vtable slot 0x5 of VecArrayImplementation)
 // Signed 32-bit divide of the dword at +0x18 by the dword at +0x28.
 int VecArrayImplementation::getSize() {
     SKD_FN(140c60f90);
-    return this->componentCount / this->stride;
+    return this->dataSize / this->stride;
 }
 
 // sub_140c61120  name: VecArrayImplementation::getType  // src: LE_MAP (?getType@VecArrayImplementation@@UBE?AW4Type@hkDataObject@@XZ, matched by vtable slot 0x1 of VecArrayImplementation)
@@ -140,7 +140,7 @@ int VecArrayImplementation::setVec_140c63a60(int row /* src: GUESS (medium) */, 
     for (int col = 0; col < stride; stride = this->stride) {  // src: GUESS (medium) column index
         int idx = stride * row + col;  // src: GUESS (medium) flat index into the table
         ++col;
-        (((int*)this->components))[idx] = *src++;
+        (((int*)this->dataData))[idx] = *src++;
     }
     return stride;  // src: GUESS (low)
 }

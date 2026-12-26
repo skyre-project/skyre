@@ -10,9 +10,9 @@ struct Scaleform__Render__Text__LineBuffer__Line {
     SKD_METHOD unsigned int Release();                  // sub_140e33640
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint32_t unk00;                          // 00
+    uint32_t memSize;                        // 00  // src: FO4_PDB (confidence: high) Line::MemSize (flag bits tested in Release in both games)
     uint32_t unk04;                          // 04
     unsigned char _pad_8[0x14];
-    uint8_t unk1C;                           // 1C
+    uint8_t data8GlyphsCount;                // 1C  // src: FO4_PDB (confidence: high) Line::Data8.GlyphsCount (glyph count of the short form, chosen when the top bit is set)
 };
-static_assert(offsetof(Scaleform__Render__Text__LineBuffer__Line, unk1C) == 0x1C, "Scaleform__Render__Text__LineBuffer__Line layout");
+static_assert(offsetof(Scaleform__Render__Text__LineBuffer__Line, data8GlyphsCount) == 0x1C, "Scaleform__Render__Text__LineBuffer__Line layout");

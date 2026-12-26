@@ -28,8 +28,8 @@ struct ModManager__ReportMod_CategoryCallback : public IMessageBoxCallback {
 
     // flat union member was: const ModManager__ReportMod_CategoryCallback_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk10;                              // 10
-    uint32_t unk18;                           // 18  std::uint32_t
+    void* reportModObjectInterface;           // 10  // src: FO4_PDB (confidence: high) ReportMod_CategoryCallback::reportMod.pObjectInterface (value interface released and cleared in the destructor of both games)
+    uint32_t reportModType;                   // 18  std::uint32_t  // src: FO4_PDB (confidence: high) ReportMod_CategoryCallback::reportMod.Type (type word tested for the managed bit 0x40 in the destructor of both games)
     unsigned char _pad_1C[0x4];
     void* unk20;                              // 20
 
@@ -41,6 +41,6 @@ struct ModManager__ReportMod_CategoryCallback : public IMessageBoxCallback {
 static_assert(sizeof(ModManager__ReportMod_CategoryCallback) == 0x28, "ModManager__ReportMod_CategoryCallback layout");
 static_assert(offsetof(ModManager__ReportMod_CategoryCallback, _refCount) == 0x08, "ModManager__ReportMod_CategoryCallback layout");
 static_assert(offsetof(ModManager__ReportMod_CategoryCallback, pad0C) == 0x0C, "ModManager__ReportMod_CategoryCallback layout");
-static_assert(offsetof(ModManager__ReportMod_CategoryCallback, unk10) == 0x10, "ModManager__ReportMod_CategoryCallback layout");
-static_assert(offsetof(ModManager__ReportMod_CategoryCallback, unk18) == 0x18, "ModManager__ReportMod_CategoryCallback layout");
+static_assert(offsetof(ModManager__ReportMod_CategoryCallback, reportModObjectInterface) == 0x10, "ModManager__ReportMod_CategoryCallback layout");
+static_assert(offsetof(ModManager__ReportMod_CategoryCallback, reportModType) == 0x18, "ModManager__ReportMod_CategoryCallback layout");
 static_assert(offsetof(ModManager__ReportMod_CategoryCallback, unk20) == 0x20, "ModManager__ReportMod_CategoryCallback layout");

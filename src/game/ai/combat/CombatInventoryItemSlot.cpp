@@ -28,7 +28,7 @@ void* CombatInventoryItemSlot::LoadGame(BGSLoadGameBuffer* keyString /* src: GUE
     slot->equipSlot = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSEquipSlot_TypeDescriptor, 0);
     typedef void* (*tail_t)(char*, void*, unsigned);
     // Tail call: copy 4 bytes into slot+8 (second 8-byte slot after the pointer)
-    return ((tail_t)&BGSLoadGameBuffer_LoadDataEndian)((char*)keyString, &slot->unk08, 4u);
+    return ((tail_t)&BGSLoadGameBuffer_LoadDataEndian)((char*)keyString, &slot->slot, 4u);
 }
 
 // sub_14082cb20  name: CombatInventoryItemSlot::SaveGame  // src: LE_MAP (?SaveGame@CombatInventoryItemSlot@@QBEXPAVBGSSaveGameBuffer@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.3, 4.6 above the next one)

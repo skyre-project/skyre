@@ -51,13 +51,13 @@ struct NiSphereTriIntersector : public NiIntersector {
 
 static_assert(sizeof(NiSphereTriIntersector) == 0x70, "NiSphereTriIntersector layout");
 static_assert(offsetof(NiSphereTriIntersector, maxTime) == 0x08, "NiSphereTriIntersector layout");
-static_assert(offsetof(NiSphereTriIntersector, derivativeStep) == 0x0C, "NiSphereTriIntersector layout");
-static_assert(offsetof(NiSphereTriIntersector, inverseDerivativeStep) == 0x10, "NiSphereTriIntersector layout");
-static_assert(offsetof(NiSphereTriIntersector, tolerance) == 0x14, "NiSphereTriIntersector layout");
+static_assert(offsetof(NiSphereTriIntersector, derivativeTimeStep) == 0x0C, "NiSphereTriIntersector layout");
+static_assert(offsetof(NiSphereTriIntersector, invDerivativeTimeStep) == 0x10, "NiSphereTriIntersector layout");
+static_assert(offsetof(NiSphereTriIntersector, pseudodistanceThreshold) == 0x14, "NiSphereTriIntersector layout");
 static_assert(offsetof(NiSphereTriIntersector, maxIterations) == 0x18, "NiSphereTriIntersector layout");
 static_assert(offsetof(NiSphereTriIntersector, intersectionType) == 0x1C, "NiSphereTriIntersector layout");
 static_assert(offsetof(NiSphereTriIntersector, contactTime) == 0x20, "NiSphereTriIntersector layout");
-static_assert(offsetof(NiSphereTriIntersector, unk24) == 0x24, "NiSphereTriIntersector layout");
+static_assert(offsetof(NiSphereTriIntersector, contactPointX) == 0x24, "NiSphereTriIntersector layout");
 static_assert(offsetof(NiSphereTriIntersector, unk28) == 0x28, "NiSphereTriIntersector layout");
 static_assert(offsetof(NiSphereTriIntersector, unk2C) == 0x2C, "NiSphereTriIntersector layout");
 static_assert(offsetof(NiSphereTriIntersector, unk30) == 0x30, "NiSphereTriIntersector layout");

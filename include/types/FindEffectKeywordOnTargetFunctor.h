@@ -32,7 +32,7 @@ struct FindEffectKeywordOnTargetFunctor : public MagicTarget__ForEachActiveEffec
 
     // flat union member was: const FindEffectKeywordOnTargetFunctor_vtbl* vtbl; // classhdr: vtable access
 
-    int64_t magicItem;                        // 28  std::int64_t  // src: GUESS (confidence: medium) +0x28 (old: unk28)
+    int64_t spell;                            // 28  std::int64_t  // src: FO4_PDB (confidence: high) FindEffectKeywordOnTargetFunctor::pSpell (set to the found effect's spell in the functor in both games)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 Visit(ActiveEffect* activeEffect /* src: GUESS (medium) */); // sub_1405d4440
@@ -46,4 +46,4 @@ static_assert(offsetof(FindEffectKeywordOnTargetFunctor, pad0C) == 0x14, "FindEf
 static_assert(offsetof(FindEffectKeywordOnTargetFunctor, indexCount) == 0x18, "FindEffectKeywordOnTargetFunctor layout");
 static_assert(offsetof(FindEffectKeywordOnTargetFunctor, pad14) == 0x1C, "FindEffectKeywordOnTargetFunctor layout");
 static_assert(offsetof(FindEffectKeywordOnTargetFunctor, keyword) == 0x20, "FindEffectKeywordOnTargetFunctor layout");
-static_assert(offsetof(FindEffectKeywordOnTargetFunctor, magicItem) == 0x28, "FindEffectKeywordOnTargetFunctor layout");
+static_assert(offsetof(FindEffectKeywordOnTargetFunctor, spell) == 0x28, "FindEffectKeywordOnTargetFunctor layout");

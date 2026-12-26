@@ -619,10 +619,10 @@ BGSProcedureFleeExecState* BGSProcedureFleeExecState::Construct() {
     this->travelExecState = nullptr;
     this->request = 0;
     this->fleePoint = NiPoint3_ZERO;
-    this->unk24 = g_HighProcessData_ctor_float;
-    this->unk28 = g_HighProcessData_ctor_float_2;
+    this->fleePointY = g_HighProcessData_ctor_float;
+    this->fleePointZ = g_HighProcessData_ctor_float_2;
     this->fleeDist = 0x44000000u;
-    this->goalRadius = 0x43800000u;
+    this->fleeDestinationRadius = 0x43800000u;
     this->idleElapsedTime = 0xBF800000u;
     this->avoidRadius = 0x43800000ULL;
     this->maxDistRemaining = 0;
@@ -736,7 +736,7 @@ void BGSProcedureFleeExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS
 
     BGSLoadGameBuffer_LoadDataEndian(stream, &this->fleePoint, 0xC, 4);
     BGSLoadGameBuffer_LoadDataEndian(stream, &this->fleeDist, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &this->goalRadius, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &this->fleeDestinationRadius, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(stream, &this->idleElapsedTime, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(stream, &this->avoidRadius, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(stream, ((Struct_14046acf0_this*)this)->unk3C, 4, 4);

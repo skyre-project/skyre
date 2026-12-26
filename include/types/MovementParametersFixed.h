@@ -44,11 +44,11 @@ struct MovementParametersFixed : public IMovementParameters {
     // flat union member was: const MovementParametersFixed_vtbl* vtbl;     // classhdr: vtable access
 
     float maxSpeed;                           // 10  // src: FO4_PDB +0x10 (old: unk10)
-    float acceleration;                       // 14  // src: GUESS (confidence: high) (GetAcceleration passes it to the acceleration normalizer)
-    float deceleration;                       // 18  // src: GUESS (confidence: high) (GetDeceleration passes it to the acceleration normalizer)
+    float acceleration;                       // 14  // src: FO4_PDB (confidence: high) MovementParametersFixed::fAcceleration (returned through GetAcceleration in both games)
+    float deceleration;                       // 18  // src: FO4_PDB (confidence: high) MovementParametersFixed::fDeceleration (returned through GetDeceleration in both games)
     float maxRotationSpeed;                   // 1C  // src: GUESS (confidence: high) (GetMaxRotationSpeed normalizes it as a rotation speed)
     float angleAcceleration;                  // 20  // src: FO4_PDB +0x20 (old: unk20)
-    uint8_t actorHandle[4];                   // 24  std::uint8_t [0x4]  // src: GUESS (confidence: high) (resolved to an Actor whose movement state scales each returned value)
+    uint8_t actorHandle[4];                   // 24  std::uint8_t [0x4]  // src: FO4_PDB (confidence: high) MovementParametersFixed::hActor (handle resolved to the actor in each getter in both games)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD float GetScaledSpeedForTarget();         // sub_14078f560

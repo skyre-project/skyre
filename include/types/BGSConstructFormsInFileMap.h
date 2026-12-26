@@ -23,6 +23,6 @@ struct BGSConstructFormsInFileMap {
     unsigned char _pad_20[0x8];
     void* formTypeMapEntries;                // 28  // src: GUESS (confidence: medium) (base of the 24-byte bucket entries searched by hashed form type)
     unsigned char _pad_30[0x10];
-    uint32_t formCount;                      // 40  // src: GUESS (confidence: medium) (incremented once after each form added by AddForm)
+    uint32_t count;                          // 40  // src: FO4_PDB (confidence: high) BGSConstructFormsInFileMap::iCount (incremented once for each form added in AddForm in both games)
 };
-static_assert(offsetof(BGSConstructFormsInFileMap, formCount) == 0x40, "BGSConstructFormsInFileMap layout");
+static_assert(offsetof(BGSConstructFormsInFileMap, count) == 0x40, "BGSConstructFormsInFileMap layout");

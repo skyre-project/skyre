@@ -70,7 +70,7 @@ struct MovementPlannerAgentNavmeshBounds : public MovementAgent {
     unsigned char _pad_68[0x240];
     uint32_t obstaclePolygonCount;            // 2A8  std::uint32_t  // src: GUESS (confidence: medium) (number of obstacle polygons destroyed and then taken over by Adopt)
     unsigned char _pad_2AC[0x54];
-    uint32_t boundPolygonCount;               // 300  std::uint32_t  // src: GUESS (confidence: medium) (element count saved first and looped over by CheckVelocity ray tests)
+    uint32_t currentObstaclesSize;            // 300  std::uint32_t  // src: FO4_PDB (confidence: high) MovementPlannerAgentNavmeshBounds::CurrentObstacles.iSize (obstacle count tested by CheckVelocity in both games)
     unsigned char _pad_304[0x4];
     void* path;                               // 308  // src: FO4_PDB +0x308 (old: unk308)
     int32_t normalizedPathSpeed;              // 310  std::int32_t  // src: FO4_PDB +0x310 (old: unk310)
@@ -111,6 +111,6 @@ static_assert(offsetof(MovementPlannerAgentNavmeshBounds, pendingObstacles) == 0
 static_assert(offsetof(MovementPlannerAgentNavmeshBounds, unk58) == 0x58, "MovementPlannerAgentNavmeshBounds layout");
 static_assert(offsetof(MovementPlannerAgentNavmeshBounds, boundPolygons) == 0x60, "MovementPlannerAgentNavmeshBounds layout");
 static_assert(offsetof(MovementPlannerAgentNavmeshBounds, obstaclePolygonCount) == 0x2A8, "MovementPlannerAgentNavmeshBounds layout");
-static_assert(offsetof(MovementPlannerAgentNavmeshBounds, boundPolygonCount) == 0x300, "MovementPlannerAgentNavmeshBounds layout");
+static_assert(offsetof(MovementPlannerAgentNavmeshBounds, currentObstaclesSize) == 0x300, "MovementPlannerAgentNavmeshBounds layout");
 static_assert(offsetof(MovementPlannerAgentNavmeshBounds, path) == 0x308, "MovementPlannerAgentNavmeshBounds layout");
 static_assert(offsetof(MovementPlannerAgentNavmeshBounds, normalizedPathSpeed) == 0x310, "MovementPlannerAgentNavmeshBounds layout");

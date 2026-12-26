@@ -18,8 +18,8 @@ struct CombatBehaviorFleeToCover {
     static SKD_METHOD CombatBehaviorTreeNodeObject* Create(); // sub_1408a5f60
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* combatPath;                        // 00  // src: GUESS (confidence: medium) (Update runs CombatPath_Update on it and reads the path state)
-    void* coverSearch;                       // 08  // src: GUESS (confidence: high) (Enter stores a new CombatCoverSearch here and builds the result from it)
+    void* path;                              // 00  // src: FO4_PDB (confidence: high) CombatBehaviorFleeToCover::spPath (path updated in Update and saved first, ahead of the cover objects)
+    void* coverSearch;                       // 08  // src: FO4_PDB (confidence: high) CombatBehaviorFleeToCover::spCoverSearch (cover search saved second, before the search result)
     void* coverSearchResult;                 // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorFleeToCover::spCoverSearchResult)
 };
 static_assert(offsetof(CombatBehaviorFleeToCover, coverSearchResult) == 0x10, "CombatBehaviorFleeToCover layout");

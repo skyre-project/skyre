@@ -23,7 +23,7 @@ int64_t Scaleform__GFx__LoadProcess::ReadRgbaTag(Struct_140d79230* data /* src: 
     SKD_FN(140df97a0);
     Scaleform__GFx__LoadProcess* self /* src: GUESS (medium) */ = this;
     // Fall back to the inline sub-object at +0x48 when the pointer at +0x3e8 is unset.
-    Struct_140d271d0* obj = (Struct_140d271d0*)self->unk3E8;  // src: GUESS (medium)
+    Struct_140d271d0* obj = (Struct_140d271d0*)self->altStream;  // src: GUESS (medium)
     if (kind > 0x16) {
         if (!obj)
             obj = (Struct_140d271d0*)((Struct_140df97a0_self_2*)self)->unk48;

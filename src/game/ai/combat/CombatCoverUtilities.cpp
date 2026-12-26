@@ -220,20 +220,20 @@ bool CombatCoverUtilities::CheckCoverLocation(Struct_140812370* self /* src: GUE
     Point3 pt1;  // src: GUESS (medium)
     Point3 pt2;  // src: GUESS (medium)
 
-    char hasPt2 = sub_1408159b0(self, (char*)&cfg->unk10, radius, &pt1.x, &pt2.x);  // src: GUESS (low)
+    char hasPt2 = sub_1408159b0(self, (char*)&cfg->searchDataActorHandle, radius, &pt1.x, &pt2.x);  // src: GUESS (low)
 
     bool reachable = ((bool (*)(Struct_140812370* self, char* probe, long long pos))CombatCoverEdge_CheckCover)(  // src: GUESS (low)
-        self, (char*)&pt1, (long long)&cfg->unk38[0]);  // src: GUESS (low)
+        self, (char*)&pt1, (long long)&cfg->searchDataThreatLocation[0]);  // src: GUESS (low)
 
-    if (!reachable || (self->unk03 != 0 && !((bool (*)(Struct_140812370* a1, float* a2, float* a3, float a4))sub_140815cc0)(self, &pt1.x, (float*)&cfg->unk38[0], *(float*)&cfg->unk1C))) {
+    if (!reachable || (self->unk03 != 0 && !((bool (*)(Struct_140812370* a1, float* a2, float* a3, float a4))sub_140815cc0)(self, &pt1.x, (float*)&cfg->searchDataThreatLocation[0], *(float*)&cfg->unk1C))) {
         status = 7;
     } else {
         float rMax = *(float*)&cfg->maxDistance;  // src: GUESS (medium)
-        float cz = *(float*)&((Struct_CombatCoverSearch_unk38*)cfg->unk38)->unk08;  // src: GUESS (medium)
+        float cz = *(float*)&((Struct_CombatCoverSearch_unk38*)cfg->searchDataThreatLocation)->unk08;  // src: GUESS (medium)
         float dz1 = pt1.z - cz;  // src: GUESS (medium)
-        float cy = *(float*)&((Struct_CombatCoverSearch_unk38*)cfg->unk38)->unk04;  // src: GUESS (medium)
+        float cy = *(float*)&((Struct_CombatCoverSearch_unk38*)cfg->searchDataThreatLocation)->unk04;  // src: GUESS (medium)
         float dy1 = pt1.y - cy;  // src: GUESS (medium)
-        float dx1 = pt1.x - *(float*)&cfg->unk38;  // src: GUESS (medium)
+        float dx1 = pt1.x - *(float*)&cfg->searchDataThreatLocation;  // src: GUESS (medium)
         float dist1Sq = (dx1 * dx1 + dy1 * dy1) + dz1 * dz1;  // src: GUESS (medium)
         float rMin = *(float*)&cfg->minDistance;  // src: GUESS (medium)
         float rMinSq = rMin * rMin;  // src: GUESS (medium)
@@ -244,7 +244,7 @@ bool CombatCoverUtilities::CheckCoverLocation(Struct_140812370* self /* src: GUE
             if (hasPt2) {
                 float dz2 = pt2.z - cz;  // src: GUESS (medium)
                 float dy2 = pt2.y - cy;  // src: GUESS (medium)
-                float dx2 = pt2.x - *(float*)&cfg->unk38;  // src: GUESS (medium)
+                float dx2 = pt2.x - *(float*)&cfg->searchDataThreatLocation;  // src: GUESS (medium)
                 float dist2Sq = (dx2 * dx2 + dy2 * dy2) + dz2 * dz2;  // src: GUESS (medium)
                 if (dist2Sq <= rMinSq || dist2Sq >= rMax) {
                     status = 9;
@@ -254,9 +254,9 @@ bool CombatCoverUtilities::CheckCoverLocation(Struct_140812370* self /* src: GUE
 
             float thresh = fCombatCoverSecondaryThreatMinDistance;  // src: GUESS (low)
             unsigned int idx = 0;  // src: GUESS (medium)
-            unsigned int count = cfg->secondaryThreatCount;  // src: GUESS (medium)
+            unsigned int count = cfg->searchDataSize;  // src: GUESS (medium)
             if (count > 0) {
-                float* arr = (float*)cfg->unk48;  // src: GUESS (medium)
+                float* arr = (float*)cfg->searchDataSecondaryThreatArray;  // src: GUESS (medium)
                 float threshSq = thresh * thresh;  // src: GUESS (medium)
                 do {
                     float* elem = arr + idx * 3;  // src: GUESS (medium)
@@ -268,23 +268,23 @@ bool CombatCoverUtilities::CheckCoverLocation(Struct_140812370* self /* src: GUE
                         return status == 16;
                     }
                     ++idx;
-                } while (idx < cfg->secondaryThreatCount);
+                } while (idx < cfg->searchDataSize);
             }
 
             Opaque_1408154e0_ref* ref = (Opaque_1408154e0_ref*)((Struct_1408154e0_unk08*)self->unk08)->unk38;  // src: GUESS (medium)
             PathObj path1(&pt1, (char**)ref);  // src: GUESS (medium)
-            if (!path1.check(*(float*)&cfg->agentRadius)) {
+            if (!path1.check(*(float*)&cfg->searchDataActorRadius)) {
                 status = 11;
             } else {
-                bool fail2 = (hasPt2 && !PathObj(&pt2, (char**)ref).check(*(float*)&cfg->agentRadius));  // src: GUESS (low)
+                bool fail2 = (hasPt2 && !PathObj(&pt2, (char**)ref).check(*(float*)&cfg->searchDataActorRadius));  // src: GUESS (low)
                 if (fail2) {
                     status = 12;
                 } else {
                     unsigned int i = 0;  // src: GUESS (medium)
-                    if (cfg->secondaryThreatCount > 0) {
+                    if (cfg->searchDataSize > 0) {
                         float maxDistSq = kFloat_4194304;  // src: GUESS (low)
                         while (true) {
-                            float* elem = (float*)ARRAY_ELEMENT(clib::NiPoint3, cfg->unk48, i);  // src: GUESS (medium)
+                            float* elem = (float*)ARRAY_ELEMENT(clib::NiPoint3, cfg->searchDataSecondaryThreatArray, i);  // src: GUESS (medium)
                             float dz = elem[2] - path1.z;  // src: GUESS (medium)
                             float dy = elem[1] - path1.y;  // src: GUESS (medium)
                             float dx = elem[0] - path1.x;  // src: GUESS (medium)
@@ -294,19 +294,19 @@ bool CombatCoverUtilities::CheckCoverLocation(Struct_140812370* self /* src: GUE
                                     break;
                                 }
                             }
-                            if (++i >= cfg->secondaryThreatCount) {
+                            if (++i >= cfg->searchDataSize) {
                                 break;
                             }
                         }
                     }
 
                     if (status != 13) {
-                        void* validator = cfg->coverValidator;  // src: GUESS (medium)
+                        void* validator = cfg->searchDataAimController;  // src: GUESS (medium)
                         if (validator && !(*(bool(__fastcall**)(void*, Point3*, char*))(*(char**)validator + 0x28))(
-                                             validator, &pt2, (char*)&cfg->unk38[0])) {
+                                             validator, &pt2, (char*)&cfg->searchDataThreatLocation[0])) {
                             status = 14;
                         } else {
-                            Struct_1408141f0* obj = CombatCoverMap_ReserveCover(((Struct_1408154e0_DAT_143254a78*)pCombatManager)->unk30, self, &cfg->unk10, radius);  // src: GUESS (medium)
+                            Struct_1408141f0* obj = CombatCoverMap_ReserveCover(((Struct_1408154e0_DAT_143254a78*)pCombatManager)->unk30, self, &cfg->searchDataActorHandle, radius);  // src: GUESS (medium)
                             if (!obj) {
                                 status = 15;
                             } else {

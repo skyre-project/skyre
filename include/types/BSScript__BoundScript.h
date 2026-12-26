@@ -26,7 +26,7 @@ struct BSScript__BoundScript {
     int32_t refCount;                        // 00  // src: FO4_PDB (confidence: medium) (BSIntrusiveRefCounted::uiRefCount)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x8];                // 08
-    uint32_t propertyCountAndFlags;          // 10  // src: GUESS (confidence: high) (Upper bits are the entry count used by the property loops, low 3 bits are flags)
+    uint32_t propertyCount;                  // 10  // src: FO4_PDB (confidence: high) BoundScript::uiPropertyCount (property count used by the property loops, right after the type name)
     unsigned char _pad_14[0x4];
     unsigned char properties[0x8];           // 18  // src: GUESS (confidence: high) (First of the 0x20 byte property entries searched by GetPropertyIndex and cleared)
 };

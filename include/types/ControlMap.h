@@ -32,7 +32,7 @@ struct ControlMap {
     bool unk122;                              // 122
     uint8_t pad123;                           // 123  std::uint8_t
     uint32_t storedControls;                  // 124  // src: GUESS (confidence: high) (Takes the same mask bits as 0x120 unless it is 0x80000000, its empty value) (old: gamePadMapType)
-    uint8_t textInputCount;                   // 128  std::uint8_t  // src: GUESS (confidence: high) (counted up and down by SetTextEntryMode; typed characters are forwarded while it is above 0)
+    uint8_t byTextEntryCount;                 // 128  std::uint8_t  // src: FO4_PDB (confidence: high) ControlMap::byTextEntryCount (SetTextEntryMode counts it up and down, never below zero, in both games)
     unsigned char _pad_129[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -73,4 +73,4 @@ static_assert(offsetof(ControlMap, unk121) == 0x121, "ControlMap layout");
 static_assert(offsetof(ControlMap, unk122) == 0x122, "ControlMap layout");
 static_assert(offsetof(ControlMap, pad123) == 0x123, "ControlMap layout");
 static_assert(offsetof(ControlMap, storedControls) == 0x124, "ControlMap layout");
-static_assert(offsetof(ControlMap, textInputCount) == 0x128, "ControlMap layout");
+static_assert(offsetof(ControlMap, byTextEntryCount) == 0x128, "ControlMap layout");

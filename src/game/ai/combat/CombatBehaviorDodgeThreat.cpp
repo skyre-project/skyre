@@ -308,10 +308,10 @@ void CombatBehaviorDodgeThreat::Update() {
     } else {
         float now = AITimer_fTimer;  // src: GUESS (medium)
         Struct_14087e6b0_node* node;  // src: GUESS (medium)
-        if (now - detectState->waitTimer > detectState->waitDuration ||
+        if (now - detectState->waitTimer > detectState->waitTimerTargetTime ||
             (node = (Struct_14087e6b0_node*)detectState->threat) == nullptr) {
             CombatBehaviorThread_Ascend(state_tls6a0);
-        } else if (now - detectState->checkThreatTimer > detectState->checkThreatInterval) {
+        } else if (now - detectState->checkThreatTimer > detectState->checkThreatTimerTargetTime) {
             if (node->unk10 == 0) {
                 CombatBehaviorThread_Ascend(state_tls6a0);
                 now = AITimer_fTimer;
@@ -326,7 +326,7 @@ void CombatBehaviorDodgeThreat::Update() {
                 }
             }
             detectState->checkThreatTimer = now;
-            *(unsigned int*)&detectState->checkThreatInterval = 0x3DCCCCCDu;
+            *(unsigned int*)&detectState->checkThreatTimerTargetTime = 0x3DCCCCCDu;
         }
     }
 }
@@ -354,7 +354,7 @@ void CombatBehaviorDodgeThreat::LoadGame(BGSLoadGameBuffer* src /* src: GUESS (m
     CombatBehaviorDodgeThreat* self /* src: GUESS (medium) */ = this;
     Frame frame;  // src: GUESS (low) scoped temp whose dtor releases it
     setRc((char*)self, sub_140855090(src));
-    setRc((char*)&self->unk10, sub_140855090(src));
+    setRc((char*)&self->aimController, sub_140855090(src));
     AITimer_LoadGame(&self->waitTimer, src);
     AITimer_LoadGame(&self->checkThreatTimer, src);
     int count = 0;  // src: GUESS (medium) out-param of sub_140637ab0

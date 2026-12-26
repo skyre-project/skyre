@@ -30,9 +30,9 @@ struct BSTaskThread : public BSThread {
 
     // flat union member was: const BSTaskThread_vtbl* vtbl;                // classhdr: vtable access
 
-    void* eventHandle;                        // 50  // src: GUESS (confidence: high) +0x50 (old: unk50)
+    void* taskEventEventHandle;               // 50  // src: FO4_PDB (confidence: high) BSTaskThread::TaskEvent.hEvent (created by the same auto reset event call and closed in the destructor)
     void* semaphoreHandle;                    // 58  // src: GUESS (confidence: high) +0x58 (old: unk58)
-    uint8_t isStopRequested;                  // 60  std::uint8_t  // src: GUESS (confidence: high) (set before the thread is woken; the thread loops run until it is set)
+    uint8_t exit;                             // 60  std::uint8_t  // src: FO4_PDB (confidence: high) BSTaskThread::bExit (cleared by the constructor and ends the thread loop when set)
     unsigned char _pad_61[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -52,6 +52,6 @@ static_assert(offsetof(BSTaskThread, initialized) == 0x48, "BSTaskThread layout"
 static_assert(offsetof(BSTaskThread, pad49) == 0x49, "BSTaskThread layout");
 static_assert(offsetof(BSTaskThread, pad4A) == 0x4A, "BSTaskThread layout");
 static_assert(offsetof(BSTaskThread, pad4C) == 0x4C, "BSTaskThread layout");
-static_assert(offsetof(BSTaskThread, eventHandle) == 0x50, "BSTaskThread layout");
+static_assert(offsetof(BSTaskThread, taskEventEventHandle) == 0x50, "BSTaskThread layout");
 static_assert(offsetof(BSTaskThread, semaphoreHandle) == 0x58, "BSTaskThread layout");
-static_assert(offsetof(BSTaskThread, isStopRequested) == 0x60, "BSTaskThread layout");
+static_assert(offsetof(BSTaskThread, exit) == 0x60, "BSTaskThread layout");

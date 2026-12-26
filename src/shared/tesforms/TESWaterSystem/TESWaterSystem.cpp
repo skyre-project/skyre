@@ -1915,7 +1915,7 @@ void TESWaterSystem::UpdateWaterSystem(NiCullingProcess* cullProc /* src: GUESS 
     SKD_FN(1405299b0);
     TagScope_1405299b0 tagScope(0x24);
 
-    *(uint64_t*)&this->unk010 = 0;
+    *(uint64_t*)&this->accumulationCount = 0;
     float* camPos = (float*)&cullProc->camera->world.translate;
 
     if ((uint8_t)this->skipNextUpdate != 0) {
@@ -2330,7 +2330,7 @@ void TESWaterSystem::UpdateWaterSystem(NiCullingProcess* cullProc /* src: GUESS 
             }
         }
 
-        this->unk010 = 0;
+        this->accumulationCount = 0;
         uint32_t v79 = 0;
         int v80 = this->waterReflections.size;
         if (v80 != 0) {

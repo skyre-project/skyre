@@ -13,6 +13,6 @@ struct BSFaceGenDB__BaseData {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint32_t refCount;                       // 00  // src: FO4_PDB (confidence: medium) (BSIntrusiveRefCounted::uiRefCount)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];                // 08
+    unsigned char name[0x8];                 // 08  // src: FO4_PDB (confidence: high) BaseData::Name (string built from the file name in the constructor in both games)
 };
-static_assert(offsetof(BSFaceGenDB__BaseData, unk08) == 0x8, "BSFaceGenDB__BaseData layout");
+static_assert(offsetof(BSFaceGenDB__BaseData, name) == 0x8, "BSFaceGenDB__BaseData layout");

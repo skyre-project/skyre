@@ -13,12 +13,12 @@ struct MovementManager {
     SKD_METHOD uint32_t* Construct_1407a0090();         // sub_1407a0090
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
-    void* unk08;                             // 08
-    void* unk10;                             // 10
-    void* unk18;                             // 18
-    void* unk20;                             // 20
-    void* unk28;                             // 28
+    void* vectorAdd;                         // 00  // src: FO4_PDB (confidence: high) MovementManager::spVectorAdd (same order of releases in the destructor and the same offset run)
+    void* floatAverage;                      // 08  // src: FO4_PDB (confidence: high) MovementManager::spFloatAverage (same order of releases in the destructor and the same offset run)
+    void* vectorMaxWeight;                   // 10  // src: FO4_PDB (confidence: high) MovementManager::spVectorMaxWeight (same order of releases in the destructor and the same offset run)
+    void* parametersMaxWeight;               // 18  // src: FO4_PDB (confidence: high) MovementManager::spParametersMaxWeight (same order of releases in the destructor and the same offset run)
+    void* movementBlockedMessage;            // 20  // src: FO4_PDB (confidence: high) MovementManager::spMovementBlockedMessage (same order of releases in the destructor and the same offset run)
+    void* nullPlayIdleResult;                // 28  // src: FO4_PDB (confidence: high) MovementManager::spNullPlayIdleResult (released through the idle result release call in both destructors)
     void* emptySolution;                     // 30  // src: FO4_PDB (confidence: high) (MovementManager::spEmptySolution)
 };
 static_assert(offsetof(MovementManager, emptySolution) == 0x30, "MovementManager layout");

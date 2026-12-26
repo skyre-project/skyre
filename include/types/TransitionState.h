@@ -38,27 +38,27 @@ struct TransitionState : public TESCameraState {
 
     // flat union member was: const TransitionState_vtbl* vtbl;             // classhdr: vtable access
 
-    float startRotation;                      // 20  // src: GUESS (confidence: high) (quaternion taken from the camera root in Begin, slerped from in Update)
+    float startRotation;                      // 20  // src: FO4_PDB (confidence: high) TransitionState::StartRotation (quaternion taken from the camera root in Begin and slerped from in Update)
     float unk24;                              // 24
     float unk28;                              // 28
     float unk2C;                              // 2C
-    float targetRotation;                     // 30  // src: GUESS (confidence: high) (quaternion slerped to from startRotation, copied out when done)
-    float targetRotationX;                    // 34  // src: GUESS (confidence: medium) (second component of the target quaternion in the dot with start)
+    float endRotation;                        // 30  // src: FO4_PDB (confidence: high) TransitionState::EndRotation (quaternion slerped towards in Update)
+    float endRotationX;                       // 34  // src: FO4_PDB (confidence: medium) TransitionState::EndRotation.m_fX (second component of the end quaternion)
     float unk38;                              // 38
     float unk3C;                              // 3C
-    float startPositionX;                     // 40  // src: GUESS (confidence: high) (camera position at Begin, interpolated towards the target position)
-    float startPositionY;                     // 44  // src: GUESS (confidence: high) (camera position at Begin, interpolated towards the target position)
-    float startPositionZ;                     // 48  // src: GUESS (confidence: high) (camera position at Begin, interpolated towards the target position)
-    float targetPositionX;                    // 4C  // src: GUESS (confidence: high) (camera moves from startPositionX toward this value)
-    float targetPositionY;                    // 50  // src: GUESS (confidence: high) (camera moves from startPositionY toward this value)
-    float targetPositionZ;                    // 54  // src: GUESS (confidence: high) (camera moves from startPositionZ toward this value)
+    float startTranslationX;                  // 40  // src: FO4_PDB (confidence: high) TransitionState::StartTranslation.x (camera position taken at Begin and interpolated from in Update)
+    float startTranslationY;                  // 44  // src: FO4_PDB (confidence: high) TransitionState::StartTranslation.y (camera position taken at Begin and interpolated from in Update)
+    float startTranslationZ;                  // 48  // src: FO4_PDB (confidence: high) TransitionState::StartTranslation.z (camera position taken at Begin and interpolated from in Update)
+    float endTranslationX;                    // 4C  // src: FO4_PDB (confidence: high) TransitionState::EndTranslation.x (position interpolated towards in Update)
+    float endTranslationY;                    // 50  // src: FO4_PDB (confidence: high) TransitionState::EndTranslation.y (position interpolated towards in Update)
+    float endTranslationZ;                    // 54  // src: FO4_PDB (confidence: high) TransitionState::EndTranslation.z (position interpolated towards in Update)
     uint32_t startTime;                       // 58  std::uint32_t  // src: GUESS (confidence: high) (app timer at Begin; Update subtracts it to get the elapsed time)
-    float duration;                           // 5C  // src: GUESS (confidence: high) (elapsed app time is divided by it to get the factor)
-    float currentPositionX;                   // 60  // src: GUESS (confidence: medium) (stores the interpolated camera X written this update)
-    float currentPositionY;                   // 64  // src: GUESS (confidence: medium) (stores the interpolated camera Y written this update)
-    float currentPositionZ;                   // 68  // src: GUESS (confidence: medium) (stores the interpolated camera Z written this update)
-    float transitionFactor;                   // 6C  // src: GUESS (confidence: high) (elapsed over duration clamped to 0..1, used for slerp and move)
-    void* targetState;                        // 70  // src: GUESS (confidence: medium) (refcounted state handed to the caller once the transition factor reaches 1)
+    float duration;                           // 5C  // src: FO4_PDB (confidence: high) TransitionState::fDuration (divisor of the elapsed time, zero means done at once)
+    float translationX;                       // 60  // src: FO4_PDB (confidence: high) TransitionState::Translation.x (stores start plus step written each update)
+    float translationY;                       // 64  // src: FO4_PDB (confidence: high) TransitionState::Translation.y (stores start plus step written each update)
+    float translationZ;                       // 68  // src: FO4_PDB (confidence: high) TransitionState::Translation.z (stores start plus step written each update)
+    float progress;                           // 6C  // src: FO4_PDB (confidence: high) TransitionState::fProgress (elapsed over duration, clamped, used for the slerp)
+    void* targetState;                        // 70  // src: FO4_PDB (confidence: high) TransitionState::spTargetState (reference-counted state after the rotations and translations, handed on at the end)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int UpdateTargetFromCameraRef();         // sub_140559570
@@ -78,20 +78,20 @@ static_assert(offsetof(TransitionState, startRotation) == 0x20, "TransitionState
 static_assert(offsetof(TransitionState, unk24) == 0x24, "TransitionState layout");
 static_assert(offsetof(TransitionState, unk28) == 0x28, "TransitionState layout");
 static_assert(offsetof(TransitionState, unk2C) == 0x2C, "TransitionState layout");
-static_assert(offsetof(TransitionState, targetRotation) == 0x30, "TransitionState layout");
-static_assert(offsetof(TransitionState, targetRotationX) == 0x34, "TransitionState layout");
+static_assert(offsetof(TransitionState, endRotation) == 0x30, "TransitionState layout");
+static_assert(offsetof(TransitionState, endRotationX) == 0x34, "TransitionState layout");
 static_assert(offsetof(TransitionState, unk38) == 0x38, "TransitionState layout");
 static_assert(offsetof(TransitionState, unk3C) == 0x3C, "TransitionState layout");
-static_assert(offsetof(TransitionState, startPositionX) == 0x40, "TransitionState layout");
-static_assert(offsetof(TransitionState, startPositionY) == 0x44, "TransitionState layout");
-static_assert(offsetof(TransitionState, startPositionZ) == 0x48, "TransitionState layout");
-static_assert(offsetof(TransitionState, targetPositionX) == 0x4C, "TransitionState layout");
-static_assert(offsetof(TransitionState, targetPositionY) == 0x50, "TransitionState layout");
-static_assert(offsetof(TransitionState, targetPositionZ) == 0x54, "TransitionState layout");
+static_assert(offsetof(TransitionState, startTranslationX) == 0x40, "TransitionState layout");
+static_assert(offsetof(TransitionState, startTranslationY) == 0x44, "TransitionState layout");
+static_assert(offsetof(TransitionState, startTranslationZ) == 0x48, "TransitionState layout");
+static_assert(offsetof(TransitionState, endTranslationX) == 0x4C, "TransitionState layout");
+static_assert(offsetof(TransitionState, endTranslationY) == 0x50, "TransitionState layout");
+static_assert(offsetof(TransitionState, endTranslationZ) == 0x54, "TransitionState layout");
 static_assert(offsetof(TransitionState, startTime) == 0x58, "TransitionState layout");
 static_assert(offsetof(TransitionState, duration) == 0x5C, "TransitionState layout");
-static_assert(offsetof(TransitionState, currentPositionX) == 0x60, "TransitionState layout");
-static_assert(offsetof(TransitionState, currentPositionY) == 0x64, "TransitionState layout");
-static_assert(offsetof(TransitionState, currentPositionZ) == 0x68, "TransitionState layout");
-static_assert(offsetof(TransitionState, transitionFactor) == 0x6C, "TransitionState layout");
+static_assert(offsetof(TransitionState, translationX) == 0x60, "TransitionState layout");
+static_assert(offsetof(TransitionState, translationY) == 0x64, "TransitionState layout");
+static_assert(offsetof(TransitionState, translationZ) == 0x68, "TransitionState layout");
+static_assert(offsetof(TransitionState, progress) == 0x6C, "TransitionState layout");
 static_assert(offsetof(TransitionState, targetState) == 0x70, "TransitionState layout");

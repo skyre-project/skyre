@@ -16,9 +16,9 @@ struct CombatBehaviorFallback {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* path;                              // 00  // src: FO4_PDB (confidence: medium) (CombatBehaviorFallback::spPath)
-    float lastUpdateTime;                    // 08  // src: GUESS (confidence: high) (AI timer value; checks wait until more than the interval has passed)
-    float updateInterval;                    // 0C  // src: GUESS (confidence: medium) (minimum time since lastUpdateTime before the update goes on)
-    float waitStartTime;                     // 10  // src: GUESS (confidence: high) (set to the AI timer with the fallback wait time; Update ascends once it elapses)
-    float waitDuration;                      // 14  // src: GUESS (confidence: high) (set from CalcFallbackWaitTime next to waitStartTime)
+    float checkPathTimerStartTime;           // 08  // src: FO4_PDB (confidence: high) CombatBehaviorFallback::CheckPathTimer.fStartTime (first timer loaded; restarted with 0.1 in Update)
+    float checkPathTimerTargetTime;          // 0C  // src: FO4_PDB (confidence: high) CombatBehaviorFallback::CheckPathTimer.fTargetTime (set to 0.1 after each path check)
+    float waitTimerStartTime;                // 10  // src: FO4_PDB (confidence: high) CombatBehaviorFallback::WaitTimer.fStartTime (second timer loaded; started with the fallback wait time)
+    float waitTimerTargetTime;               // 14  // src: FO4_PDB (confidence: high) CombatBehaviorFallback::WaitTimer.fTargetTime (set from the fallback wait time settings)
 };
-static_assert(offsetof(CombatBehaviorFallback, waitDuration) == 0x14, "CombatBehaviorFallback layout");
+static_assert(offsetof(CombatBehaviorFallback, waitTimerTargetTime) == 0x14, "CombatBehaviorFallback layout");

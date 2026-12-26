@@ -11,9 +11,9 @@ struct BSScript__UnlinkedTypes__FunctionDebugInfo {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];                // 08
-    unsigned char unk10[0x8];                // 10
-    unsigned char unk18[0x8];                // 18
+    unsigned char objectName[0x8];           // 08  // src: FO4_PDB (confidence: high) FunctionDebugInfo::sObjectName (three strings released in the same order by both destructors, same offsets)
+    unsigned char stateName[0x8];            // 10  // src: FO4_PDB (confidence: high) FunctionDebugInfo::sStateName (three strings released in the same order by both destructors, same offsets)
+    unsigned char functionName[0x8];         // 18  // src: FO4_PDB (confidence: high) FunctionDebugInfo::sFunctionName (three strings released in the same order by both destructors, same offsets)
     unsigned char instructionLineNumberA[0x8]; // 20  // src: FO4_PDB (confidence: medium) (BSScript::UnlinkedTypes::FunctionDebugInfo::InstructionLineNumberA)
     int64_t unk28;                           // 28
     unsigned char _pad_30[0x8];

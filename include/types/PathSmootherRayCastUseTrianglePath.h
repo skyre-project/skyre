@@ -30,9 +30,9 @@ struct PathSmootherRayCastUseTrianglePath : public IPathSmootherRayCast {
 
     // flat union member was: const PathSmootherRayCastUseTrianglePath_vtbl* vtbl; // classhdr: vtable access
 
-    void* trianglePath;                       // 08  // src: GUESS (confidence: high) (Constructor stores the BSFastNavmeshTriLocation array and hashes its entries)
-    clib::BSTScatterTable triangleIndexMap;   // 10  BSTScatterTable  // src: GUESS (confidence: medium) (Hash map from each path triangle key to its index, filled by the constructor)
-    float unk40;                              // 40
+    void* trianglePath;                       // 08  // src: FO4_PDB (confidence: high) PathSmootherRayCastUseTrianglePath::rTrianglePath (path triangle array stored and hashed by the constructor)
+    clib::BSTScatterTable triangleToPathTriangleIndexMap; // 10  BSTScatterTable  // src: FO4_PDB (confidence: high) PathSmootherRayCastUseTrianglePath::TriangleToPathTriangleIndexMap (triangle to index map filled by the constructor)
+    float paramsPreferredCostMultiplier;      // 40  // src: FO4_PDB (confidence: high) PathSmootherRayCastUseTrianglePath::Params.fPreferredCostMultiplier (start of the parameters copied by the constructor, used as the path weight)
     uint8_t isLarge;                          // 44  std::uint8_t  // src: GUESS (confidence: medium) (ray test bars it from triangles flagged 0x10, the no-large-creatures flag)
     uint8_t canSwim;                          // 45  std::uint8_t  // src: GUESS (confidence: medium) (ray test enters water triangles only when this is set)
     uint8_t canWalk;                          // 46  std::uint8_t  // src: GUESS (confidence: medium) (ray test enters non-water triangles only when this is set)
@@ -47,8 +47,8 @@ struct PathSmootherRayCastUseTrianglePath : public IPathSmootherRayCast {
 
 static_assert(sizeof(PathSmootherRayCastUseTrianglePath) == 0x48, "PathSmootherRayCastUseTrianglePath layout");
 static_assert(offsetof(PathSmootherRayCastUseTrianglePath, trianglePath) == 0x08, "PathSmootherRayCastUseTrianglePath layout");
-static_assert(offsetof(PathSmootherRayCastUseTrianglePath, triangleIndexMap) == 0x10, "PathSmootherRayCastUseTrianglePath layout");
-static_assert(offsetof(PathSmootherRayCastUseTrianglePath, unk40) == 0x40, "PathSmootherRayCastUseTrianglePath layout");
+static_assert(offsetof(PathSmootherRayCastUseTrianglePath, triangleToPathTriangleIndexMap) == 0x10, "PathSmootherRayCastUseTrianglePath layout");
+static_assert(offsetof(PathSmootherRayCastUseTrianglePath, paramsPreferredCostMultiplier) == 0x40, "PathSmootherRayCastUseTrianglePath layout");
 static_assert(offsetof(PathSmootherRayCastUseTrianglePath, isLarge) == 0x44, "PathSmootherRayCastUseTrianglePath layout");
 static_assert(offsetof(PathSmootherRayCastUseTrianglePath, canSwim) == 0x45, "PathSmootherRayCastUseTrianglePath layout");
 static_assert(offsetof(PathSmootherRayCastUseTrianglePath, canWalk) == 0x46, "PathSmootherRayCastUseTrianglePath layout");

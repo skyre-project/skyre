@@ -58,8 +58,8 @@ struct BGSMusicSingleTrack : public BGSMusicTrack {
     uint32_t pad5C;                           // 5C  std::uint32_t
     void* loopData;                           // 60  LoopData*
     clib::BSSoundHandle trackHandle;          // 68  BSSoundHandle
-    uint32_t finaleSoundHandle;               // 74  std::uint32_t  // src: GUESS (confidence: high) (DoFinish gets a sound handle for finaleID into it; DoUpdate fades it in at the cue)
-    clib::BV_BGSMusicSingleTrack_finaleHandle unk78;        // 78  BSSoundHandle (view: our accesses)
+    uint32_t finaleHandle;                    // 74  std::uint32_t  // src: FO4_PDB (confidence: high) BGSMusicSingleTrack::hFinaleHandle (handle filled for the finale file in DoFinish and faded in by DoUpdate)
+    clib::BV_BGSMusicSingleTrack_finaleHandle finaleHandleAssumeSuccess; // 78  BSSoundHandle (view: our accesses)  // src: FO4_PDB (confidence: high) BGSMusicSingleTrack::hFinaleHandle.bAssumeSuccess (cleared as part of the second sound handle in the constructor)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSMusicSingleTrack* Construct_140325f50();           // sub_140325f50
@@ -84,5 +84,5 @@ static_assert(offsetof(BGSMusicSingleTrack, lastKnownPlaybackPosition) == 0x58, 
 static_assert(offsetof(BGSMusicSingleTrack, pad5C) == 0x5C, "BGSMusicSingleTrack layout");
 static_assert(offsetof(BGSMusicSingleTrack, loopData) == 0x60, "BGSMusicSingleTrack layout");
 static_assert(offsetof(BGSMusicSingleTrack, trackHandle) == 0x68, "BGSMusicSingleTrack layout");
-static_assert(offsetof(BGSMusicSingleTrack, finaleSoundHandle) == 0x74, "BGSMusicSingleTrack layout");
-static_assert(offsetof(BGSMusicSingleTrack, unk78) == 0x78, "BGSMusicSingleTrack layout");
+static_assert(offsetof(BGSMusicSingleTrack, finaleHandle) == 0x74, "BGSMusicSingleTrack layout");
+static_assert(offsetof(BGSMusicSingleTrack, finaleHandleAssumeSuccess) == 0x78, "BGSMusicSingleTrack layout");

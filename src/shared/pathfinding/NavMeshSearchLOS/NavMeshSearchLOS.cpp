@@ -433,17 +433,17 @@ NavMeshSearchLOS* NavMeshSearchLOS::Construct() {
     this->unk158 = 0;
     *(void**)self = NavMeshSearchLOS_vftable;  // final vptr for the derived type
     this->currentRequest = 0;
-    *(void**)&this->unk178 = 0;
-    this->unk180 = 0;
+    *(void**)&this->startNodeLocation = 0;
+    this->startNodeLocationZ = 0;
     this->LOSMap = 0;
     this->hasGoalNode = 0;
-    *(void**)&this->unk1A8 = 0;
-    this->unk1B0 = 0;
-    this->unk1B8 = 0xFD;
-    this->firstNodeNearPoint = 0;
-    this->unk1C8 = 0;
+    *(void**)&this->goalNodeLocation = 0;
+    this->goalNodeLocationZ = 0;
+    this->minLOSScore = 0xFD;
+    this->firstIgnoredGoal = 0;
+    this->lastValidNode = 0;
     this->closestNode = 0;
-    *(unsigned int*)&self->closestNodeDistanceSq = 0x7F7FFFFFu;  // float FLT_MAX
+    *(unsigned int*)&self->closestNodeDistanceSquared = 0x7F7FFFFFu;  // float FLT_MAX
     return self;  // src: GUESS (low)
 }
 
@@ -509,25 +509,25 @@ unsigned int NavMeshSearchLOS::IsGoalNode(char* apNode /* name src: FO4_PDB */) 
             i = i + 1;
             if (i >= pointCount) return 1;
         }
-        if (!this->firstNodeNearPoint) this->firstNodeNearPoint = cand;
+        if (!this->firstIgnoredGoal) this->firstIgnoredGoal = cand;
         return 0;
     }
 L5:
     flagByte = 0x7f;
 L6:
     if (flagByte != 0x7f) {
-        this->unk1C8 = cand;
+        this->lastValidNode = cand;
         return 0;
     }
 L17:
-    if (!this->unk1C8 && (cand->navTriangleIndex != this->unk170 || cand->target != this->unk168)) {
+    if (!this->lastValidNode && (cand->navTriangleIndex != this->startNodeTriangle || cand->target != this->startNodeNavMesh)) {
         float* center = &((Struct_1404efae0_unk188*)this->LOSMap)->unk60;  // src: GUESS (medium)
         float dy = center[1] - cand->posY;  // src: GUESS (low)
         float dx = center[0] - cand->posX;  // src: GUESS (low)
         float dz = center[2] - cand->posZ;  // src: GUESS (low)
         float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
-        if (distSq < this->closestNodeDistanceSq) {
-            this->closestNodeDistanceSq = distSq;
+        if (distSq < this->closestNodeDistanceSquared) {
+            this->closestNodeDistanceSquared = distSq;
             this->closestNode = cand;
         }
     }

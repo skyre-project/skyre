@@ -1022,13 +1022,13 @@ void Projectile::SetHavokPosition(float* vec /* src: GUESS (medium) */) {
     scaled[2] = vec[2] * kFloat_0p0142875;
     scaled[1] = vec[1] * kFloat_0p0142875;
     scaled[3] = 0.0f;
-    this->phantom->SetPosition(scaled);
+    this->collisionObject->SetPosition(scaled);
 }
 
 // sub_1407fe350  name: Projectile::GetCollisionPosition  // src: GUESS (confidence: medium) (reads phantom at +0xE8, queries it into scratch, copies three floats to out)
 void Projectile::GetCollisionPosition(float* out /* src: GUESS (high) */) {
     SKD_FN(1407fe350);
-    bhkRefObject* phantom = this->phantom;  // src: GUESS (medium) bhkSimpleShapePhantom* at +0xE8
+    bhkRefObject* phantom = this->collisionObject;  // src: GUESS (medium) bhkSimpleShapePhantom* at +0xE8
     if (phantom) {
         char buf[0x30];  // src: GUESS (low) scratch output of the phantom query
         *(unsigned long long*)&((Struct_1407fe350_buf*)buf)->unk24 = 0;
@@ -1087,7 +1087,7 @@ unsigned Projectile::Move(float* offset /* src: GUESS (medium) */) {
     try {
         // BSSpinLock at +0xF0 guards the phantom update
         result = (unsigned)(uintptr_t)((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&guard, (volatile unsigned long*)&this->phantomLock);
-        bhkRefObject* phantom = this->phantom;  // src: GUESS (medium) bhkSimpleShapePhantom from phantom
+        bhkRefObject* phantom = this->collisionObject;  // src: GUESS (medium) bhkSimpleShapePhantom from phantom
         if (phantom) {
             Out pos;  // src: GUESS (medium) sampled position
             *(unsigned long long*)&pos.v[0] = 0;
@@ -1151,7 +1151,7 @@ void Projectile::Move(const float* from /* src: GUESS (high) */, const float* to
     castInput.to.z = to[2] * scale;
     castInput.to.w = 0;
     RecLockGuard lockGuard(&this->phantomLock);  // src: GUESS (medium) -- releases the recursive lock on exit
-    bhkRefObject* proxy = this->phantom;  // src: GUESS (medium) -- Havok proxy bound to the controller
+    bhkRefObject* proxy = this->collisionObject;  // src: GUESS (medium) -- Havok proxy bound to the controller
     if (!proxy) return;
     sub_141087510(proxy, &fromScaled, &castInput, &hits, 0);
     float dz = to[2] - from[2];  // src: GUESS (medium) -- segment delta
@@ -1178,17 +1178,17 @@ void Projectile::Move(const float* from /* src: GUESS (high) */, const float* to
     toScaled.y = to[1] * scale;
     toScaled.z = to[2] * scale;
     toScaled.w = 0;
-    this->phantom->SetPosition(&toScaled);
+    this->collisionObject->SetPosition(&toScaled);
     float proxyPos[3];  // src: GUESS (medium) -- proxy position read back from the Havok body
     proxyPos[0] = 0;
     proxyPos[1] = 0;
     proxyPos[2] = 0;
-    if (this->phantom) {
+    if (this->collisionObject) {
         ProxyInfo proxyInfo;  // src: GUESS (medium)
         proxyInfo.x = 0;
         proxyInfo.y = 0;
         proxyInfo.z = 0;
-        bhkRefObject_ExportTransformToWorld(this->phantom, (float*)&proxyInfo);
+        bhkRefObject_ExportTransformToWorld(this->collisionObject, (float*)&proxyInfo);
         proxyPos[0] = proxyInfo.x;
         proxyPos[1] = proxyInfo.y;
         proxyPos[2] = proxyInfo.z;
@@ -1433,7 +1433,7 @@ long long Projectile::Init3D() {
 // sub_1407fa440: returns true if self->+0xE8 is non-null and its vfunc[0x138] returns 0.
 bool Projectile::IsPhantomClear() {
     SKD_FN(1407fa440);
-    bhkRefObject* phantom = this->phantom;  // src: GUESS (medium) bhkSimpleShapePhantom* per header comment
+    bhkRefObject* phantom = this->collisionObject;  // src: GUESS (medium) bhkSimpleShapePhantom* per header comment
     if (!phantom)
         return false;
     Opaque_1407fa440_result* result = (Opaque_1407fa440_result*)((bhkSerializable*)phantom)->GetWorld1();  // src: GUESS (low) vfunc returns a pointer-sized value

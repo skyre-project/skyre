@@ -157,7 +157,7 @@ DialoguePackage* DialoguePackage::Construct(unsigned* speaker /* src: GUESS (med
     this->createdPack = flag;
     this->actorHeadTrack = 1;
     this->genericSecondLocHandle = 0;
-    *(unsigned long long*)&this->unkF4 = 0;
+    *(unsigned long long*)&this->eventWaitTimer = 0;
     this->sceneGenerated = 0;
 
     RefPtr tgt;  // src: GUESS (medium) target as Actor

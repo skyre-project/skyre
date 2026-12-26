@@ -60,7 +60,7 @@ extern "C" long long sub_14098fb90(UISaveLoadManager* self, Struct_14098f170* mo
                 result = (Struct_14098fb90_result*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);
             } while (index < result->unk10);
         }
-        *(unsigned char*)&self->isListLoading = 1;
+        *(unsigned char*)&self->loadingSaves = 1;
         return (long long)result;
     } else {
         Struct_14098fb90_v6* saveLoadData = (Struct_14098fb90_v6*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);

@@ -68,16 +68,16 @@ char* BSFaceGenDB__TRI__TriData::TriData(FutBinaryFileC* src /* src: GUESS (medi
     BSFaceGenDB__TRI__TriData* self /* src: GUESS (medium) */ = this;
     Struct_140428120_sharedRef* sharedRef = 0;  // src: GUESS (low)
     self->unk00 = 0;
-    char* strData = (char*)&src->fileName;  // src: GUESS (medium)
+    char* strData = (char*)&src->fname;  // src: GUESS (medium)
     if (*(unsigned long long*)&src->fileNameCapacity >= 0x10)
         strData = *(char**)strData;
     BSFixedString_ctor_b0f90(&self->fileName, strData);  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor(&self->data);  // src: GUESS (low)
-    BSTArrayBase_ctor(&self->unk20);  // src: GUESS (low)
-    BSTArrayHeapAllocator_ctor(&self->unk28);  // src: GUESS (low)
-    BSTArrayBase_ctor(&self->unk38);  // src: GUESS (low)
-    BSTArrayHeapAllocator_ctor(&self->unk40);  // src: GUESS (low)
-    BSTArrayBase_ctor(&self->unk50);  // src: GUESS (low)
+    BSTArrayBase_ctor(&self->diffMorphListBstArrayBase);  // src: GUESS (low)
+    BSTArrayHeapAllocator_ctor(&self->statMorphList);  // src: GUESS (low)
+    BSTArrayBase_ctor(&self->statMorphListBstArrayBase);  // src: GUESS (low)
+    BSTArrayHeapAllocator_ctor(&self->additionalVerts);  // src: GUESS (low)
+    BSTArrayBase_ctor(&self->additionalVertsBstArrayBase);  // src: GUESS (low)
     self->morphData = 0;
     unsigned int flags = 0;  // src: GUESS (medium)
     if (!settings->unk05)

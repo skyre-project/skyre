@@ -73,7 +73,7 @@ struct MovementHandlerArbiter : public MovementArbiter {
     uint32_t unk40;                           // 40  std::uint32_t
     int32_t myID;                             // 44  std::int32_t  // src: FO4_PDB +0x44 (old: unk44)
     clib::BSTArray<void> agentsA;             // 48  BSTArray<void>  // src: FO4_PDB +0x48 (old: unk48)
-    MovementControllerNPC* movementControllerNPC; // 60  (run time: MovementControllerNPC)  // src: GUESS (confidence: medium) +0x60 (old: unk60)
+    MovementControllerNPC* registerInterface;     // 60  (run time: MovementControllerNPC)  // src: FO4_PDB (confidence: high) MovementHandlerArbiter::pRegisterInterface (stored by RegisterWithController in both games)
     void* debugGeometry;                      // 68  // src: FO4_PDB +0x68 (old: unk68)
     void* inDataTracker;                      // 70  // src: FO4_PDB +0x70 (old: unk70)
     void* outDataTracker;                     // 78  // src: FO4_PDB +0x78 (old: unk78)
@@ -110,7 +110,7 @@ static_assert(offsetof(MovementHandlerArbiter, unk3C) == 0x3C, "MovementHandlerA
 static_assert(offsetof(MovementHandlerArbiter, unk40) == 0x40, "MovementHandlerArbiter layout");
 static_assert(offsetof(MovementHandlerArbiter, myID) == 0x44, "MovementHandlerArbiter layout");
 static_assert(offsetof(MovementHandlerArbiter, agentsA) == 0x48, "MovementHandlerArbiter layout");
-static_assert(offsetof(MovementHandlerArbiter, movementControllerNPC) == 0x60, "MovementHandlerArbiter layout");
+static_assert(offsetof(MovementHandlerArbiter, registerInterface) == 0x60, "MovementHandlerArbiter layout");
 static_assert(offsetof(MovementHandlerArbiter, debugGeometry) == 0x68, "MovementHandlerArbiter layout");
 static_assert(offsetof(MovementHandlerArbiter, inDataTracker) == 0x70, "MovementHandlerArbiter layout");
 static_assert(offsetof(MovementHandlerArbiter, outDataTracker) == 0x78, "MovementHandlerArbiter layout");

@@ -232,9 +232,9 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(void* sectors__p) {
     SKD_FN(1411f06c0);
     BSPrecomputedNavmeshInfoPathMap* matrix /* src: GUESS (low) */ = this;
     Struct_1411f06c0_sectors* sectors /* src: GUESS (low) */ = (Struct_1411f06c0_sectors*)sectors__p;
-    unsigned* sizePtr = &matrix->pathMatrixSize;  // src: GUESS (medium)
+    unsigned* sizePtr = &matrix->allPathsSize;  // src: GUESS (medium)
     unsigned curSize;  // src: GUESS (medium)
-    if (matrix->pathMatrix) {
+    if (matrix->allPathsBuffer) {
         *sizePtr = 0;
         curSize = 0;
     } else {
@@ -247,19 +247,19 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(void* sectors__p) {
     void* allocFunctor[2];  // src: GUESS (medium)
     allocFunctor[0] = vtbl_1417e16e8;
     allocFunctor[1] = matrix;
-    if (BSTArrayBase_SetAllocSize(sizePtr, (void***)allocFunctor, matrix->pathMatrixCapacity, curSize + total, 8)) {
+    if (BSTArrayBase_SetAllocSize(sizePtr, (void***)allocFunctor, matrix->allPathsAllocSize, curSize + total, 8)) {
         uint64_t old = *sizePtr;  // src: GUESS (low)
         if (total) {
-            __stosq(&((unsigned long long*)matrix->pathMatrix)[old], 0, total);
+            __stosq(&((unsigned long long*)matrix->allPathsBuffer)[old], 0, total);
             old = *sizePtr;
         }
         *sizePtr = (unsigned)old + total;
     }
 
-    Struct_1411f06c0_entries* entries = (Struct_1411f06c0_entries*)matrix->infoMapEntries;  // src: GUESS (medium)
+    Struct_1411f06c0_entries* entries = (Struct_1411f06c0_entries*)matrix->infoToIndexMapTable;  // src: GUESS (medium)
     unsigned cap;  // src: GUESS (medium)
     if (entries) {
-        cap = matrix->infoMapCapacity;
+        cap = matrix->infoToIndexMapSize;
         if (cap) {
             do {
                 --cap;
@@ -269,14 +269,14 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(void* sectors__p) {
                 }
                 ++entries;
             } while (cap);
-            cap = matrix->infoMapCapacity;
+            cap = matrix->infoToIndexMapSize;
         }
     } else {
-        matrix->infoMapCapacity = 0;
+        matrix->infoToIndexMapSize = 0;
         cap = 0;
     }
-    matrix->infoMapFreeCount = cap;
-    matrix->infoMapLastFree = cap;
+    matrix->infoToIndexMapFree = cap;
+    matrix->infoToIndexMapLastFree = cap;
 
     unsigned idx = 0;  // src: GUESS (medium)
     unsigned outCount = 0;  // src: GUESS (low)
@@ -284,7 +284,7 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(void* sectors__p) {
     unsigned nodeCount = sectors->unk18;  // src: GUESS (medium)
     if (nodeCount) {
         do {
-            BSTHashMap_Insert_f1c00(&matrix->infoMap, &((unsigned long long*)sectors->unk08)[(uint64_t)(idx++)], &outCount, &scratch);
+            BSTHashMap_Insert_f1c00(&matrix->infoToIndexMap, &((unsigned long long*)sectors->unk08)[(uint64_t)(idx++)], &outCount, &scratch);
             outCount = idx;
             nodeCount = sectors->unk18;
         } while (idx < nodeCount);
@@ -316,8 +316,8 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(void* sectors__p) {
                                 if (elemIdx != 0xFFFFFFFFu) {
                                     ((char**)*(void**)cell)[elemIdx] = (char*)itemI;
                                 }
-                                unsigned stride = matrix->infoMapCapacity - matrix->infoMapFreeCount;  // src: GUESS (medium)
-                                ((CellArray**)matrix->pathMatrix)[i * stride + j] = cell;
+                                unsigned stride = matrix->infoToIndexMapSize - matrix->infoToIndexMapFree;  // src: GUESS (medium)
+                                ((CellArray**)matrix->allPathsBuffer)[i * stride + j] = cell;
                             } else {
                                 PathContext ctx;  // src: GUESS (medium)
                                 PathResult res;  // src: GUESS (medium)
@@ -333,8 +333,8 @@ void BSPrecomputedNavmeshInfoPathMap::PrecomputePaths(void* sectors__p) {
                                         0)) {
                                     CellArray* cell = new CellArray();  // src: GUESS (medium)
                                     BSTArray_unsigned_long_long_Assign(&res, cell);
-                                    unsigned stride = matrix->infoMapCapacity - matrix->infoMapFreeCount;  // src: GUESS (medium)
-                                    ((CellArray**)matrix->pathMatrix)[i * stride + j] = cell;
+                                    unsigned stride = matrix->infoToIndexMapSize - matrix->infoToIndexMapFree;  // src: GUESS (medium)
+                                    ((CellArray**)matrix->allPathsBuffer)[i * stride + j] = cell;
                                 }
                             }
                         }
@@ -356,9 +356,9 @@ __int64 BSPrecomputedNavmeshInfoPathMap::ClearPrecomputedPaths() {
     BSPrecomputedNavmeshInfoPathMap* self /* src: GUESS (high) */ = this;
     typedef __int64 (*fn_t)(void*, void*);
     __int64 status = ClearPointerArray_DeleteElements(self, true);  // src: GUESS (low) // ClearPointerArray_DeleteElements(self, true)
-    Struct_1411f0a70_entry* entry = (Struct_1411f0a70_entry*)self->infoMapEntries;  // src: GUESS (medium)
+    Struct_1411f0a70_entry* entry = (Struct_1411f0a70_entry*)self->infoToIndexMapTable;  // src: GUESS (medium)
     if (entry) {
-        int remaining = self->infoMapCapacity;  // src: GUESS (medium)
+        int remaining = self->infoToIndexMapSize;  // src: GUESS (medium)
         if (remaining) {
             do {
                 --remaining;
@@ -370,12 +370,12 @@ __int64 BSPrecomputedNavmeshInfoPathMap::ClearPrecomputedPaths() {
                 ++entry;
             } while (remaining);
         }
-        remaining = self->infoMapCapacity;
-        self->infoMapFreeCount = remaining;
-        self->infoMapLastFree = remaining;
+        remaining = self->infoToIndexMapSize;
+        self->infoToIndexMapFree = remaining;
+        self->infoToIndexMapLastFree = remaining;
     } else {
-        *(long long*)&self->infoMapCapacity = 0;
-        self->infoMapLastFree = 0;
+        *(long long*)&self->infoToIndexMapSize = 0;
+        self->infoToIndexMapLastFree = 0;
     }
     return status;  // src: GUESS (low)
 }

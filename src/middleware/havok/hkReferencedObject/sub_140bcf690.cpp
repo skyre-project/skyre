@@ -52,7 +52,7 @@ extern "C" bool sub_140bcf690(BShkbAnimationGraph* self, unsigned long long* a2)
     hkbBehaviorGraph* a = self->behaviorGraph;
     if (a && a->isActive) {
         BShkbHkxDB__ProjectDBData* d = self->projectDBData;
-        if (d && d->projectData) {
+        if (d && d->phkbProjectData) {
             unsigned v19;
             BSCRC32_CRC_8Bytes(&v19, *a2);
             Struct_140bcf690_bucket* bucket = (Struct_140bcf690_bucket*)d->eventIdMapEntries;

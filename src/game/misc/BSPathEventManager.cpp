@@ -256,9 +256,9 @@ BSPathEventManager* BSPathEventManager::Construct() {
   members->unk50 = 0;
   self->unk00 = BSPathEventManager_vftable;
   *(unsigned long long*)((Struct_141211670_self_2*)self)->unk74 = 0;
-  this->unk7C = 0;
-  *(void**)&this->requestMapSentinel = g_BSPathEventManager_ctor_data;
-  this->requestMapEntries = 0;
+  this->pathingCallbacksLastFree = 0;
+  *(void**)&this->pathingCallbacksTerminator = g_BSPathEventManager_ctor_data;
+  this->pathingCallbacksTable = 0;
   this->nextUniqueID = 0;
   return (BSPathEventManager*)self;  // src: GUESS (low)
 }
@@ -280,10 +280,10 @@ BSPathEventManager* BSPathEventManager::DeletingDtor(uint32_t flags /* src: GUES
 void BSPathEventManager::Destruct_141211750() {
     SKD_FN(141211750);
     *(void***)this = ((void**)vtbl_141ac3c18);
-    Struct_141211750_entries* entries = (Struct_141211750_entries*)*(char**)&this->requestMapEntries;  // src: GUESS (medium)
+    Struct_141211750_entries* entries = (Struct_141211750_entries*)*(char**)&this->pathingCallbacksTable;  // src: GUESS (medium)
     uint32_t count;  // src: GUESS (medium)
     if (entries) {
-        count = this->requestMapCapacity;
+        count = this->pathingCallbacksSize;
         if (count) {
             // free each non-null per-entry object, then re-read the count
             void** slot = (void**)&entries->unk10;  // src: GUESS (medium)
@@ -296,15 +296,15 @@ void BSPathEventManager::Destruct_141211750() {
                 }
                 slot += 3;
             } while (count);
-            count = this->requestMapCapacity;
+            count = this->pathingCallbacksSize;
         }
     } else {
-        this->requestMapCapacity = 0;
+        this->pathingCallbacksSize = 0;
         count = 0;
     }
-    this->requestMapFreeCount = count;
-    this->unk7C = count;
-    ((void (*)(void* self /* src: GUESS (medium) */))sub_141211ec0)(&this->requestMap);
+    this->pathingCallbacksFree = count;
+    this->pathingCallbacksLastFree = count;
+    ((void (*)(void* self /* src: GUESS (medium) */))sub_141211ec0)(&this->pathingCallbacks);
     ((void (*)(BSTEventSource* self /* src: GUESS (medium) */))sub_141211e00)((BSTEventSource*)&this->eventSource);
     (*(void**)&BSPathEventManager_pInstance) = nullptr;
 }
@@ -322,9 +322,9 @@ unsigned BSPathEventManager::AddRequest(unsigned long long hashKey /* src: GUESS
     if (!hashKey)
         return 0xFFFFFFFFu;
     BSCRC32_CRC_8Bytes(&slot, hashKey);
-    Opaque_141211750_entries* bucketArray = (Opaque_141211750_entries*)*(void**)&this->requestMapEntries;  // src: GUESS (medium)
+    Opaque_141211750_entries* bucketArray = (Opaque_141211750_entries*)*(void**)&this->pathingCallbacksTable;  // src: GUESS (medium)
     if (bucketArray) {
-        Struct_141211840_bucket* bucket = &((Struct_141211840_bucket*)bucketArray)[(uint64_t)((*(unsigned*)&slot) & (this->requestMapCapacity - 1))];  // src: GUESS (medium)
+        Struct_141211840_bucket* bucket = &((Struct_141211840_bucket*)bucketArray)[(uint64_t)((*(unsigned*)&slot) & (this->pathingCallbacksSize - 1))];  // src: GUESS (medium)
         bool atEnd = bucket->unk10 == 0;  // src: GUESS (medium)
         while (!atEnd) {
             if (bucket->unk00 == hashKey) {
@@ -334,7 +334,7 @@ unsigned BSPathEventManager::AddRequest(unsigned long long hashKey /* src: GUESS
                 break;
             }
             bucket = (Struct_141211840_bucket*)bucket->unk10;
-            atEnd = (char*)bucket == (char*)this->requestMapSentinel;
+            atEnd = (char*)bucket == (char*)this->pathingCallbacksTerminator;
         }
     }
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -353,7 +353,7 @@ unsigned BSPathEventManager::AddRequest(unsigned long long hashKey /* src: GUESS
     }
     {
         Struct_141211840_newEntry* newEntry = (Struct_141211840_newEntry*)entry;  // src: GUESS (low)
-        BSScatterTable_Insert_11bc0((char*)&this->requestMap, &key, &newEntry, &slot);
+        BSScatterTable_Insert_11bc0((char*)&this->pathingCallbacks, &key, &newEntry, &slot);
     }
 LABEL_14:
     counterValue = this->nextUniqueID;

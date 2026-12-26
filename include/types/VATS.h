@@ -38,9 +38,9 @@ struct VATS {
     float cameraTime;                         // 3C
     float castingAfterKillDelay;              // 40
     uint32_t pad44;                           // 44  std::uint32_t
-    uint64_t firstProjectile;                 // 48  std::uint64_t  // src: GUESS (confidence: high) (stored by VATS::SetFirstProjectile)
-    uint64_t lastProjectile;                  // 50  std::uint64_t  // src: GUESS (confidence: high) (stored by VATS::SetLastProjectile)
-    uint64_t unk58;                           // 58  std::uint64_t
+    uint64_t firstProjectile;                 // 48  std::uint64_t  // src: FO4_PDB (confidence: high) VATS::spFirstProjectile (stored by SetFirstProjectile)
+    uint64_t lastProjectile;                  // 50  std::uint64_t  // src: FO4_PDB (confidence: high) VATS::spLastProjectile (stored by SetLastProjectile)
+    uint64_t meleeAttack;                     // 58  std::uint64_t  // src: FO4_PDB (confidence: medium) VATS::pMeleeAttack (nulled when set at the start of ClearCommandList)
     ImageSpaceModifierInstanceRB* imageSpaceModifier; // 60  // src: GUESS (confidence: high) (instance triggered or transitioned with the camera shot's image space modifier)
     ImageSpaceModifierInstanceRB* camTransitionBlur; // 68  // src: GUESS (confidence: high) (strength set from fVATSCamTransRBStrengthCap while moving between shots)
     BSLight* VATSLight;                       // 70  NiPointer<BSLight>
@@ -102,7 +102,7 @@ static_assert(offsetof(VATS, castingAfterKillDelay) == 0x40, "VATS layout");
 static_assert(offsetof(VATS, pad44) == 0x44, "VATS layout");
 static_assert(offsetof(VATS, firstProjectile) == 0x48, "VATS layout");
 static_assert(offsetof(VATS, lastProjectile) == 0x50, "VATS layout");
-static_assert(offsetof(VATS, unk58) == 0x58, "VATS layout");
+static_assert(offsetof(VATS, meleeAttack) == 0x58, "VATS layout");
 static_assert(offsetof(VATS, imageSpaceModifier) == 0x60, "VATS layout");
 static_assert(offsetof(VATS, camTransitionBlur) == 0x68, "VATS layout");
 static_assert(offsetof(VATS, VATSLight) == 0x70, "VATS layout");

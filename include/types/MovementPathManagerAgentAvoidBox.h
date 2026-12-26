@@ -54,25 +54,25 @@ struct MovementPathManagerAgentAvoidBox : public MovementPathManagerAgent {
     unsigned char _pad_24[0x4];
     MovementControllerNPC* registerInterface;     // 28  (run time: MovementControllerNPC)  // src: FO4_PDB (confidence: medium) MovementPathManagerAgentAvoidBox::pRegisterInterface (old: movementControllerNPC)
     int32_t state;                            // 30  std::int32_t  // src: FO4_PDB +0x30 (old: unk30)
-    float normalizedDeceleration;             // 34  // src: GUESS (confidence: medium) (turned into a speed rate that is used to compute stopping time and distance)
+    float normalizedDeceleration;             // 34  // src: FO4_PDB (confidence: high) MovementPathManagerAgentAvoidBox::fNormalizedDeceleration (second value in matched LoadGame, after the state)
     float unk38;                              // 38
-    float unk3C;                              // 3C
-    float unk40;                              // 40
+    float avoidBoxQueryLocationY;             // 3C  // src: FO4_PDB (confidence: medium) MovementPathManagerAgentAvoidBox::AvoidBoxQuery.Location.Location.y (second float of the location at the start of the query)
+    float avoidBoxQueryLocationZ;             // 40  // src: FO4_PDB (confidence: medium) MovementPathManagerAgentAvoidBox::AvoidBoxQuery.Location.Location.z (third float of the location at the start of the query)
     unsigned char _pad_44[0x1C];
     uint8_t unk60[8];                         // 60  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    float boxHalfWidth;                       // 68  // src: GUESS (confidence: medium) (set to 0.8 of half the movement width of the actor)
-    float unk6C;                              // 6C
-    float targetHeading;                      // 70  // src: GUESS (confidence: medium) (set from the actor's z angle, then from the direction of the path ahead)
+    float avoidBoxQueryRadius;                // 68  // src: FO4_PDB (confidence: high) MovementPathManagerAgentAvoidBox::AvoidBoxQuery.fRadius (Update sets it to 0.8 of half the movement width in both games)
+    float avoidBoxQueryHeightOffset;          // 6C  // src: FO4_PDB (confidence: high) MovementPathManagerAgentAvoidBox::AvoidBoxQuery.fHeightOffset (Update sets it to a quarter of the movement height in both games)
+    float avoidBoxQueryZAngle;                // 70  // src: FO4_PDB (confidence: high) MovementPathManagerAgentAvoidBox::AvoidBoxQuery.fZAngle (set from the actor angle or path direction in Update in both games)
     unsigned char _pad_74[0x4];
     uint32_t unk78;                           // 78  std::uint32_t
     unsigned char _pad_7C[0x4];
-    void* queryResultDoor;                    // 80  // src: GUESS (confidence: medium) (taken from the avoid box query result, checked for closed and sent to activate the door)
-    uint32_t queryResultState;                // 88  std::uint32_t  // src: GUESS (confidence: medium) (1 means a result waits, set to -1 while Update copies it, then 0)
+    void* avoidBoxResultDoor;                 // 80  // src: FO4_PDB (confidence: high) MovementPathManagerAgentAvoidBox::AvoidBoxResult.Value.spDoor (door pointer copied out of the query result in Update in both games)
+    uint32_t avoidBoxResultState;             // 88  std::uint32_t  // src: FO4_PDB (confidence: high) MovementPathManagerAgentAvoidBox::AvoidBoxResult.eState (swapped from 1 to -1 and back to 0 around the result copy in both)
     unsigned char _pad_8C[0x4];
-    clib::BSReadWriteLock lock;               // 90  BSReadWriteLock  // src: GUESS (confidence: high) +0x90 (old: unk90)
+    clib::BSReadWriteLock lock;               // 90  BSReadWriteLock  // src: FO4_PDB (confidence: high) MovementPathManagerAgentAvoidBox::Lock (read write lock built right after the query result in both constructors)
     void* lastDoor;                           // 98  // src: FO4_PDB +0x98 (old: unk98)
-    PathingLockData* pathingLockData;         // A0  (run time: PathingLockData)  // src: GUESS (confidence: medium) +0xA0 (old: unkA0)
-    uint8_t canActivateDoors;                 // A8  std::uint8_t  // src: GUESS (confidence: medium) (a closed blocking door is only activated when this saved flag is set)
+    PathingLockData* lockData;                // A0  (run time: PathingLockData)  // src: FO4_PDB (confidence: high) MovementPathManagerAgentAvoidBox::spLockData (lock data read and written with its type in LoadGame and SaveGame)
+    uint8_t canOpenDoors;                     // A8  std::uint8_t  // src: FO4_PDB (confidence: high) MovementPathManagerAgentAvoidBox::bCanOpenDoors (saved flag tested with a closed door before activating it in both)
     unsigned char _pad_A9[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -99,16 +99,16 @@ static_assert(offsetof(MovementPathManagerAgentAvoidBox, registerInterface) == 0
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, state) == 0x30, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, normalizedDeceleration) == 0x34, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk38) == 0x38, "MovementPathManagerAgentAvoidBox layout");
-static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk3C) == 0x3C, "MovementPathManagerAgentAvoidBox layout");
-static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk40) == 0x40, "MovementPathManagerAgentAvoidBox layout");
+static_assert(offsetof(MovementPathManagerAgentAvoidBox, avoidBoxQueryLocationY) == 0x3C, "MovementPathManagerAgentAvoidBox layout");
+static_assert(offsetof(MovementPathManagerAgentAvoidBox, avoidBoxQueryLocationZ) == 0x40, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk60) == 0x60, "MovementPathManagerAgentAvoidBox layout");
-static_assert(offsetof(MovementPathManagerAgentAvoidBox, boxHalfWidth) == 0x68, "MovementPathManagerAgentAvoidBox layout");
-static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk6C) == 0x6C, "MovementPathManagerAgentAvoidBox layout");
-static_assert(offsetof(MovementPathManagerAgentAvoidBox, targetHeading) == 0x70, "MovementPathManagerAgentAvoidBox layout");
+static_assert(offsetof(MovementPathManagerAgentAvoidBox, avoidBoxQueryRadius) == 0x68, "MovementPathManagerAgentAvoidBox layout");
+static_assert(offsetof(MovementPathManagerAgentAvoidBox, avoidBoxQueryHeightOffset) == 0x6C, "MovementPathManagerAgentAvoidBox layout");
+static_assert(offsetof(MovementPathManagerAgentAvoidBox, avoidBoxQueryZAngle) == 0x70, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, unk78) == 0x78, "MovementPathManagerAgentAvoidBox layout");
-static_assert(offsetof(MovementPathManagerAgentAvoidBox, queryResultDoor) == 0x80, "MovementPathManagerAgentAvoidBox layout");
-static_assert(offsetof(MovementPathManagerAgentAvoidBox, queryResultState) == 0x88, "MovementPathManagerAgentAvoidBox layout");
+static_assert(offsetof(MovementPathManagerAgentAvoidBox, avoidBoxResultDoor) == 0x80, "MovementPathManagerAgentAvoidBox layout");
+static_assert(offsetof(MovementPathManagerAgentAvoidBox, avoidBoxResultState) == 0x88, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, lock) == 0x90, "MovementPathManagerAgentAvoidBox layout");
 static_assert(offsetof(MovementPathManagerAgentAvoidBox, lastDoor) == 0x98, "MovementPathManagerAgentAvoidBox layout");
-static_assert(offsetof(MovementPathManagerAgentAvoidBox, pathingLockData) == 0xA0, "MovementPathManagerAgentAvoidBox layout");
-static_assert(offsetof(MovementPathManagerAgentAvoidBox, canActivateDoors) == 0xA8, "MovementPathManagerAgentAvoidBox layout");
+static_assert(offsetof(MovementPathManagerAgentAvoidBox, lockData) == 0xA0, "MovementPathManagerAgentAvoidBox layout");
+static_assert(offsetof(MovementPathManagerAgentAvoidBox, canOpenDoors) == 0xA8, "MovementPathManagerAgentAvoidBox layout");

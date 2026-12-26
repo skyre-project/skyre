@@ -10,10 +10,10 @@ namespace {
 void* hkgpConvexHull__BuildConfig::BuildConfig() {
     SKD_FN(1410f0e20);
     hkgpConvexHull__BuildConfig* a1 = this;
-    a1->unk00 = 0;
-    a1->unk04 = 0x3F7FFF58u;
-    a1->unk08 = 0x01000100u;
-    a1->unk0C = 0;
-    a1->unk0E = 0;
+    a1->allowLowerDimensions = 0;
+    a1->minCosAngle = 0x3F7FFF58u;
+    a1->setSourceIndices = 0x01000100u;
+    a1->internalInputs = 0;
+    a1->ensurePlaneEnclosing = 0;
     return a1;
 }

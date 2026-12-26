@@ -66,15 +66,15 @@ struct MovementPlannerArbiter : public MovementArbiter, public IMovementPlannerS
 
     // flat union member was: const MovementPlannerArbiter_vtbl* vtbl;      // classhdr: vtable access
 
-    float translationModifiedTime;            // 20  // src: GUESS (confidence: medium) (adds frame time while obstacles alter the movement, reset otherwise)
-    uint8_t unk24;                            // 24  std::uint8_t
+    float stateTimeSinceLastUnblockedTranslation; // 20  // src: FO4_PDB (confidence: high) MovementPlannerArbiter::State.fTimeSinceLastUnblockedTranslation (adds the frame time while obstacles modify the movement, else reset)
+    uint8_t stateArbitrateResults;            // 24  std::uint8_t  // src: FO4_PDB (confidence: high) MovementPlannerArbiter::State.bArbitrateResults (the byte read first in LoadGame in both games)
     unsigned char _pad_25[0x3];
     int32_t myID;                             // 28  std::int32_t  // src: FO4_PDB +0x28 (old: unk28)
     unsigned char _pad_2C[0x4];
     clib::BSTArray<void> agentsA;             // 30  BSTArray<void>  // src: FO4_PDB +0x30 (old: unk30)
-    MovementArbitrationVectorAdd* movementArbitrationVectorAdd; // 48  (run time: MovementArbitrationVectorAdd)  // src: GUESS (confidence: medium) +0x48 (old: unk48)
-    MovementArbitrationMaxWeightPoint* movementArbitrationMaxWeightPoint; // 50  (run time: MovementArbitrationMaxWeightPoint)  // src: GUESS (confidence: medium) +0x50 (old: unk50)
-    MovementArbitrationMaxWeightParameters* movementArbitrationMaxWeightParameters; // 58  (run time: MovementArbitrationMaxWeightParameters)  // src: GUESS (confidence: medium) +0x58 (old: unk58)
+    MovementArbitrationVectorAdd* translationArbitrationScheme; // 48  (run time: MovementArbitrationVectorAdd)  // src: FO4_PDB (confidence: high) MovementPlannerArbiter::spTranslationArbitrationScheme (same place in a run of equal offsets; vector scheme type)
+    MovementArbitrationMaxWeightPoint* angleArbitrationScheme;            // 50  (run time: MovementArbitrationMaxWeightPoint)  // src: FO4_PDB (confidence: high) MovementPlannerArbiter::spAngleArbitrationScheme (same place in a run of equal offsets; point scheme type)
+    MovementArbitrationMaxWeightParameters* parametersArbitrationScheme;            // 58  (run time: MovementArbitrationMaxWeightParameters)  // src: FO4_PDB (confidence: high) MovementPlannerArbiter::spParametersArbitrationScheme (same place in a run of equal offsets; parameters scheme type)
     MovementControllerNPC* registerInterface; // 60  (run time: MovementControllerNPC)  // src: FO4_PDB +0x60 (old: movementControllerNPC)
     uint64_t dataTracker;                     // 68  std::uint64_t  // src: FO4_PDB +0x68 (old: unk68)
 
@@ -100,12 +100,12 @@ static_assert(sizeof(MovementPlannerArbiter) == 0x70, "MovementPlannerArbiter la
 static_assert(offsetof(MovementPlannerArbiter, _refCount) == 0x08, "MovementPlannerArbiter layout");
 static_assert(offsetof(MovementPlannerArbiter, movementState) == 0x10, "MovementPlannerArbiter layout");
 // inherit.py: base IMovementPlannerSetArbitration at 0x18 (was offsetof(MovementPlannerArbiter, __vftable_IMovementPlannerSetArbitration_); `inherit.py verify` checks it)
-static_assert(offsetof(MovementPlannerArbiter, translationModifiedTime) == 0x20, "MovementPlannerArbiter layout");
-static_assert(offsetof(MovementPlannerArbiter, unk24) == 0x24, "MovementPlannerArbiter layout");
+static_assert(offsetof(MovementPlannerArbiter, stateTimeSinceLastUnblockedTranslation) == 0x20, "MovementPlannerArbiter layout");
+static_assert(offsetof(MovementPlannerArbiter, stateArbitrateResults) == 0x24, "MovementPlannerArbiter layout");
 static_assert(offsetof(MovementPlannerArbiter, myID) == 0x28, "MovementPlannerArbiter layout");
 static_assert(offsetof(MovementPlannerArbiter, agentsA) == 0x30, "MovementPlannerArbiter layout");
-static_assert(offsetof(MovementPlannerArbiter, movementArbitrationVectorAdd) == 0x48, "MovementPlannerArbiter layout");
-static_assert(offsetof(MovementPlannerArbiter, movementArbitrationMaxWeightPoint) == 0x50, "MovementPlannerArbiter layout");
-static_assert(offsetof(MovementPlannerArbiter, movementArbitrationMaxWeightParameters) == 0x58, "MovementPlannerArbiter layout");
+static_assert(offsetof(MovementPlannerArbiter, translationArbitrationScheme) == 0x48, "MovementPlannerArbiter layout");
+static_assert(offsetof(MovementPlannerArbiter, angleArbitrationScheme) == 0x50, "MovementPlannerArbiter layout");
+static_assert(offsetof(MovementPlannerArbiter, parametersArbitrationScheme) == 0x58, "MovementPlannerArbiter layout");
 static_assert(offsetof(MovementPlannerArbiter, registerInterface) == 0x60, "MovementPlannerArbiter layout");
 static_assert(offsetof(MovementPlannerArbiter, dataTracker) == 0x68, "MovementPlannerArbiter layout");

@@ -28,7 +28,7 @@ struct _A0xfba8dc38__FindAppropriateDisplaceEffect : public MagicTarget__ForEach
 
     // flat union member was: const _A0xfba8dc38__FindAppropriateDisplaceEffect_vtbl* vtbl; // classhdr: vtable access
 
-    void* displacementSpell;                  // 08  // src: GUESS (confidence: high) (set from the effect's displacementSpell; matched against active spells)
+    void* displacementSpell;                  // 08  // src: FO4_PDB (confidence: high) FindAppropriateDisplaceEffect::pDisplacementSpell (filled from the effect's displacement spell before visiting active effects)
     void* sourceSpell;                        // 10  // src: GUESS (confidence: high) (set from the effect's own spell; matched against addiction items)
     bool hasMatch;                            // 18  // src: GUESS (confidence: high) (Accept stores whether a matching effect was found)
     unsigned char _pad_19[0x7];

@@ -178,13 +178,13 @@ clamp:
     this->flags = outByte;
     {
         // swap the refcounted pointer at dest+0x20 with the VM's debug interface
-        Struct_140a429b0_oldPtr* oldPtr = (Struct_140a429b0_oldPtr*)this->virtualMachine;  // src: GUESS (low)
+        Struct_140a429b0_oldPtr* oldPtr = (Struct_140a429b0_oldPtr*)this->vm;  // src: GUESS (low)
         BSScript__IVirtualMachine* newPtr = GameVM_pInstance->impl;  // src: GUESS (low)
         if ((char*)newPtr != (char*)oldPtr) {
             if (newPtr) {
                 _InterlockedIncrement((volatile long*)&*(int*)&newPtr->_refCount);
             }
-            this->virtualMachine = newPtr;
+            this->vm = newPtr;
             if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->unk08, -1) == 1) {
                 ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
             }
@@ -197,7 +197,7 @@ clamp:
 // sub_140a50330  name: SkyrimScript::`anonymous namespace'::EnableFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; 1 of 1 other functions with a known name in this slot have it; the LE vtable of the class too)
 SkyrimScript___A0xa72c052e__EnableFunctor* SkyrimScript___A0xa72c052e__EnableFunctor::Destruct_140a50330(char flags /* src: GUESS (medium) */) {
     SKD_FN(140a50330);
-    BSScript__IVirtualMachine* refObj = (BSScript__IVirtualMachine*)this->virtualMachine;  // src: GUESS (medium) field at +0x20 holds a refcounted object
+    BSScript__IVirtualMachine* refObj = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium) field at +0x20 holds a refcounted object
     // Drop one reference; run the object's release slot when the count reaches zero.
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);

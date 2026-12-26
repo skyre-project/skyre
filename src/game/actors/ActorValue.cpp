@@ -40,7 +40,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 void ActorValue::FreeActorValues() {
     SKD_FN(140445370);
     ActorValue* self /* src: GUESS (medium) */ = this;
-    void** owned = (void**)&self->unk08;  // src: GUESS (medium) first of 0xA4 owned slots at this+8
+    void** owned = (void**)&self->hardcodedActorValues;  // src: GUESS (medium) first of 0xA4 owned slots at this+8
     s64 remaining = 0xA4;  // src: GUESS (high) loop count from the constant
     do {
         if (*owned) {
@@ -79,7 +79,7 @@ ActorValueInfo* ActorValue::RegisterActorValue(int slot /* src: GUESS (medium) *
     int n = 0xF;  // src: GUESS (medium)
     if (count < 0xF)
         n = count;
-    rec->unk070 = n;
+    rec->numDependentActorValues = n;
     if (count > 0) {
         int copied = 0;  // src: GUESS (medium)
         if (n > 0) {
@@ -90,7 +90,7 @@ ActorValueInfo* ActorValue::RegisterActorValue(int slot /* src: GUESS (medium) *
                 *dst = *src;
                 ++copied;
                 ++dst;
-            } while (copied < (int)rec->unk070);
+            } while (copied < (int)rec->numDependentActorValues);
         }
     }
     if (kind == 1) {

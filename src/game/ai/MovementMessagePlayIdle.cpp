@@ -115,7 +115,7 @@ MovementMessagePlayIdle* MovementMessagePlayIdle::Construct_14121a870(void* cons
     (*(void**)this) = MovementMessagePlayIdle_vftable;
     BSFixedString_ctor_b1040((void**)&this->animEventName, src);
     sub_1412188a0(&this->correction[0], src2);
-    this->playIdleResult = *target;
+    this->requester = *target;
     IMovementPlayIdleResult* obj = (IMovementPlayIdleResult*)*target;  // src: GUESS (high)
     // Ref-bump on the target object via its vfunc at slot 2 (+0x10); class of obj is not in the shown headers.
     if (obj)
@@ -129,7 +129,7 @@ void MovementMessagePlayIdle::Destruct() {
     SKD_FN(14121a900);
     try {
         *(char**)this = MovementMessagePlayIdle_vftable;
-        IMovementPlayIdleResult* ownedA0 = (IMovementPlayIdleResult*)this->playIdleResult;  // src: GUESS (low) object held at +0xA0
+        IMovementPlayIdleResult* ownedA0 = (IMovementPlayIdleResult*)this->requester;  // src: GUESS (low) object held at +0xA0
         if (ownedA0 && !((unsigned (*)(void*))(*(IMovementPlayIdleResult_vtbl**)ownedA0)->SelectIdleResultDecRef)(ownedA0))
             ((PolymorphicObject*)ownedA0)->DeletingDtor(1);
         EmptyDtor(&this->correction[0]);
@@ -161,7 +161,7 @@ long long MovementMessagePlayIdle::Write(PathingStreamSaveGame* target /* src: G
         (**(void (***)(void*, void*))target)(target, &s.v);
     }
     MovementCorrection_Write(&this->correction[0], target);
-    return ((long long (*)(void*, void*))(*(const PathingStreamSaveGame_vtbl**)(target))->DoWritePlayIdleResult)(target, &this->playIdleResult);
+    return ((long long (*)(void*, void*))(*(const PathingStreamSaveGame_vtbl**)(target))->DoWritePlayIdleResult)(target, &this->requester);
 }
 
 // sub_14121aa70  name: MovementMessagePlayIdle::Read  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of MovementMessage; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
@@ -179,7 +179,7 @@ __int64 MovementMessagePlayIdle::Read(PathingStreamLoadGame* a2 /* src: GUESS (l
         }
     }
     MovementCorrection_Read(&this->correction[0], a2);
-    return ((__int64 (*)(void*, void*))(*(const PathingStreamLoadGame_vtbl**)(a2))->DoReadPlayIdleResult)(a2, &this->playIdleResult);
+    return ((__int64 (*)(void*, void*))(*(const PathingStreamLoadGame_vtbl**)(a2))->DoReadPlayIdleResult)(a2, &this->requester);
 }
 
 // sub_14121ab30  name: MovementMessagePlayIdle::~MovementMessagePlayIdle  // src: GUESS (confidence: high) (scalar dtor, flag&1 frees)
@@ -188,7 +188,7 @@ void* MovementMessagePlayIdle::DeletingDtor(unsigned char flag /* src: GUESS (me
     SKD_FN(14121ab30);
     MovementMessagePlayIdle* obj = this;  // src: GUESS (low) (byte view of this for offset arithmetic)
     (*(void**)this) = MovementMessagePlayIdle_vftable;
-    IMovementPlayIdleResult* child = (IMovementPlayIdleResult*)this->playIdleResult;  // src: GUESS (medium) (object at +0xa0 that is released)
+    IMovementPlayIdleResult* child = (IMovementPlayIdleResult*)this->requester;  // src: GUESS (medium) (object at +0xa0 that is released)
     if (child && !((unsigned (*)(void*))(*(IMovementPlayIdleResult_vtbl**)child)->SelectIdleResultDecRef)(child))
         ((PolymorphicObject*)child)->DeletingDtor(1);
     EmptyDtor(&obj->correction[0]);

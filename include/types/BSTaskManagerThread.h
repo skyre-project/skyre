@@ -46,7 +46,7 @@ static_assert(offsetof(BSTaskManagerThread, initialized) == 0x48, "BSTaskManager
 static_assert(offsetof(BSTaskManagerThread, pad49) == 0x49, "BSTaskManagerThread layout");
 static_assert(offsetof(BSTaskManagerThread, pad4A) == 0x4A, "BSTaskManagerThread layout");
 static_assert(offsetof(BSTaskManagerThread, pad4C) == 0x4C, "BSTaskManagerThread layout");
-static_assert(offsetof(BSTaskManagerThread, eventHandle) == 0x50, "BSTaskManagerThread layout");
+static_assert(offsetof(BSTaskManagerThread, taskEventEventHandle) == 0x50, "BSTaskManagerThread layout");
 static_assert(offsetof(BSTaskManagerThread, semaphoreHandle) == 0x58, "BSTaskManagerThread layout");
-static_assert(offsetof(BSTaskManagerThread, isStopRequested) == 0x60, "BSTaskManagerThread layout");
+static_assert(offsetof(BSTaskManagerThread, exit) == 0x60, "BSTaskManagerThread layout");
 static_assert(offsetof(BSTaskManagerThread, askManager) == 0x68, "BSTaskManagerThread layout");

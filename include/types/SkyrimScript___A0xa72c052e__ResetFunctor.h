@@ -16,9 +16,9 @@ struct SkyrimScript___A0xa72c052e__ResetFunctor {
 
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t stackID;                         // 0C  VMStackID
-    uint8_t refHandle[4];                     // 10  std::uint8_t [0x4]  // src: GUESS (confidence: high) (resolves to the reference being reset)
-    uint8_t targetHandle[4];                  // 14  std::uint8_t [0x4]  // src: GUESS (confidence: high) (resolves to the target the reset reference is moved to)
-    void* virtualMachine;                     // 18  // src: GUESS (confidence: medium) +0x18 (old: unk18)
+    uint8_t objectToResetHandle[4];           // 10  std::uint8_t [0x4]  // src: FO4_PDB (confidence: medium) ResetFunctor::hkObjectToReset (same place and type; reference being reset)
+    uint8_t targetObjectHandle[4];            // 14  std::uint8_t [0x4]  // src: FO4_PDB (confidence: medium) ResetFunctor::hkTargetObject (same place and type; target the reset reference is moved to)
+    void* vm;                                 // 18  // src: FO4_PDB (confidence: medium) ResetFunctor::pVM (virtual machine pointer kept by the functor)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long* Reset(unsigned long long* result /* src: GUESS (low) */); // sub_140a44130
@@ -30,6 +30,6 @@ struct SkyrimScript___A0xa72c052e__ResetFunctor {
 static_assert(sizeof(SkyrimScript___A0xa72c052e__ResetFunctor) == 0x20, "SkyrimScript___A0xa72c052e__ResetFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__ResetFunctor, _refCount) == 0x08, "SkyrimScript___A0xa72c052e__ResetFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__ResetFunctor, stackID) == 0x0C, "SkyrimScript___A0xa72c052e__ResetFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__ResetFunctor, refHandle) == 0x10, "SkyrimScript___A0xa72c052e__ResetFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__ResetFunctor, targetHandle) == 0x14, "SkyrimScript___A0xa72c052e__ResetFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__ResetFunctor, virtualMachine) == 0x18, "SkyrimScript___A0xa72c052e__ResetFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__ResetFunctor, objectToResetHandle) == 0x10, "SkyrimScript___A0xa72c052e__ResetFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__ResetFunctor, targetObjectHandle) == 0x14, "SkyrimScript___A0xa72c052e__ResetFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__ResetFunctor, vm) == 0x18, "SkyrimScript___A0xa72c052e__ResetFunctor layout");

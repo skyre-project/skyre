@@ -133,10 +133,10 @@ struct BSFaceGenAnimationData : public NiExtraData {
     float eyesPitchOffset;                    // 210
     uint16_t unk214;                          // 214  std::uint16_t
     uint8_t unk216;                           // 216  std::uint8_t
-    bool hasChanged;                          // 217  // src: GUESS (confidence: high) (cleared at the start of Update, set on any change, returned by it)
+    bool changedLastUpdate;                   // 217  // src: FO4_PDB (confidence: high) BSFaceGenAnimationData::bChangedLastUpdate (cleared at the start of Update and set on any change in both games)
     uint8_t isUpdatePending;                  // 218  std::uint8_t  // src: GUESS (confidence: medium) (forces UpdateFaceGenAnimation to run and is cleared when the update is done)
-    uint8_t unk219;                           // 219  std::uint8_t
-    uint8_t isDead;                           // 21A  std::uint8_t  // src: GUESS (confidence: medium) (when set, eyes are shut and head tracking and script values are ignored)
+    uint8_t doNotUpdateNextTime;              // 219  std::uint8_t  // src: FO4_PDB (confidence: high) BSFaceGenAnimationData::bDoNotUpdateNextTime (third of four flags that match in order, from changed to dead)
+    uint8_t dead;                             // 21A  std::uint8_t  // src: FO4_PDB (confidence: high) BSFaceGenAnimationData::bDead (forces the eyes shut in Update and UpdateBlinking in both games)
     uint8_t isExternalOverrideEnabled;        // 21B  std::uint8_t  // src: GUESS (confidence: medium) (SetEnabled toggles it; Update then takes all externally set keyframes)
     uint8_t wasExternalOverrideEnabled;       // 21C  std::uint8_t  // src: GUESS (confidence: high) (Update stores isExternalOverrideEnabled here and compares it on the next call)
     uint8_t unk21D;                           // 21D  std::uint8_t
@@ -221,10 +221,10 @@ static_assert(offsetof(BSFaceGenAnimationData, eyesHeadingOffset) == 0x20C, "BSF
 static_assert(offsetof(BSFaceGenAnimationData, eyesPitchOffset) == 0x210, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, unk214) == 0x214, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, unk216) == 0x216, "BSFaceGenAnimationData layout");
-static_assert(offsetof(BSFaceGenAnimationData, hasChanged) == 0x217, "BSFaceGenAnimationData layout");
+static_assert(offsetof(BSFaceGenAnimationData, changedLastUpdate) == 0x217, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, isUpdatePending) == 0x218, "BSFaceGenAnimationData layout");
-static_assert(offsetof(BSFaceGenAnimationData, unk219) == 0x219, "BSFaceGenAnimationData layout");
-static_assert(offsetof(BSFaceGenAnimationData, isDead) == 0x21A, "BSFaceGenAnimationData layout");
+static_assert(offsetof(BSFaceGenAnimationData, doNotUpdateNextTime) == 0x219, "BSFaceGenAnimationData layout");
+static_assert(offsetof(BSFaceGenAnimationData, dead) == 0x21A, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, isExternalOverrideEnabled) == 0x21B, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, wasExternalOverrideEnabled) == 0x21C, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, unk21D) == 0x21D, "BSFaceGenAnimationData layout");

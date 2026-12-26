@@ -63,9 +63,9 @@ struct MovementPathManagerAgentStaticAvoider : public MovementPathManagerAgent, 
     unsigned char _pad_74[0x4];
     void* avoidNodes;                         // 78  // src: GUESS (confidence: high) (inline or heap array of 36 byte pathing avoid nodes)
     unsigned char _pad_80[0x20];
-    uint32_t avoidNodeCount;                  // A0  std::uint32_t  // src: GUESS (confidence: high) (number of avoid nodes written by SaveGame)
+    uint32_t avoidNodesSize;                  // A0  std::uint32_t  // src: FO4_PDB (confidence: high) MovementPathManagerAgentStaticAvoider::AvoidNodes.iSize (element count of the avoid node array written by SaveGame)
     unsigned char _pad_A4[0x4];
-    PathingRequest* pathingRequest;           // A8  (run time: PathingRequest)  // src: GUESS (confidence: medium) +0xA8 (old: unkA8)
+    PathingRequest* request;                  // A8  (run time: PathingRequest)  // src: FO4_PDB (confidence: high) MovementPathManagerAgentStaticAvoider::spRequest (read and written as the pathing request after the avoid nodes)
     float errorDistanceThreshold;             // B0  // src: FO4_PDB +0xB0 (old: unkB0)
     float errorTimeThreshold;                 // B4  // src: FO4_PDB +0xB4 (old: unkB4)
     uint32_t state;                           // B8  std::uint32_t  // src: FO4_PDB +0xB8 (old: unkB8)
@@ -101,8 +101,8 @@ static_assert(offsetof(MovementPathManagerAgentStaticAvoider, registerInterface)
 static_assert(offsetof(MovementPathManagerAgentStaticAvoider, unk40) == 0x40, "MovementPathManagerAgentStaticAvoider layout");
 static_assert(offsetof(MovementPathManagerAgentStaticAvoider, avoidNodeCapacity) == 0x70, "MovementPathManagerAgentStaticAvoider layout");
 static_assert(offsetof(MovementPathManagerAgentStaticAvoider, avoidNodes) == 0x78, "MovementPathManagerAgentStaticAvoider layout");
-static_assert(offsetof(MovementPathManagerAgentStaticAvoider, avoidNodeCount) == 0xA0, "MovementPathManagerAgentStaticAvoider layout");
-static_assert(offsetof(MovementPathManagerAgentStaticAvoider, pathingRequest) == 0xA8, "MovementPathManagerAgentStaticAvoider layout");
+static_assert(offsetof(MovementPathManagerAgentStaticAvoider, avoidNodesSize) == 0xA0, "MovementPathManagerAgentStaticAvoider layout");
+static_assert(offsetof(MovementPathManagerAgentStaticAvoider, request) == 0xA8, "MovementPathManagerAgentStaticAvoider layout");
 static_assert(offsetof(MovementPathManagerAgentStaticAvoider, errorDistanceThreshold) == 0xB0, "MovementPathManagerAgentStaticAvoider layout");
 static_assert(offsetof(MovementPathManagerAgentStaticAvoider, errorTimeThreshold) == 0xB4, "MovementPathManagerAgentStaticAvoider layout");
 static_assert(offsetof(MovementPathManagerAgentStaticAvoider, state) == 0xB8, "MovementPathManagerAgentStaticAvoider layout");

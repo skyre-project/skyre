@@ -35,6 +35,6 @@ void SpawnData::InheritAndScale(SpellItem* source /* src: GUESS (low) */, Effect
             self->duration = scaleFactor * self->duration;
             flags = (effect->data).flags;
         }
-        if (Bit_(flags, 21)) self->unk48 = scaleFactor * self->unk48;
+        if (Bit_(flags, 21)) self->magnitude = scaleFactor * self->magnitude;
     }
 }

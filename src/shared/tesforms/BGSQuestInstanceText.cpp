@@ -454,17 +454,17 @@ void BGSQuestInstanceText::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (me
     SKD_FN(140398f10);
     put((char*)saveBuf, this, 4);  // retail +0x16..+0x30: the first write (4 bytes at +0) sits inside the prologue; it was missing
     unsigned headerCount;  // src: GUESS (medium)
-    char* hdrSlot = (char*)&this->aliasValues;  // src: GUESS (medium)
+    char* hdrSlot = (char*)&this->stringDatas;  // src: GUESS (medium)
     if (hdrSlot == 0)
         headerCount = 0;
     else
-        headerCount = this->aliasValueCount;
+        headerCount = this->stringDatasSize;
     BGSSaveGameBuffer_SaveVariableSizedValue(saveBuf, headerCount);
     if (headerCount) {
         unsigned long long entryOff = 0;  // src: GUESS (medium)
         unsigned remaining = headerCount;  // src: GUESS (medium)
         do {
-            Struct_140398f10_entry* entry = (Struct_140398f10_entry*)(this->aliasValues + entryOff);  // src: GUESS (medium)
+            Struct_140398f10_entry* entry = (Struct_140398f10_entry*)(this->stringDatas + entryOff);  // src: GUESS (medium)
             put((char*)saveBuf, entry, 4);
             ((A80Fn)BGSSaveGameBuffer_SaveFormID_39a80)((char*)saveBuf, entry->unk04, 0);
             entryOff += 8;
@@ -475,7 +475,7 @@ void BGSQuestInstanceText::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (me
     if (secSlot == 0)
         trailCount = 0;
     else
-        trailCount = this->globalValueCount;
+        trailCount = this->valueDatasSize;
     BGSSaveGameBuffer_SaveVariableSizedValue(saveBuf, trailCount);
     if (trailCount) {
         unsigned long long entryOff = 0;  // src: GUESS (medium)
@@ -672,9 +672,9 @@ void BGSQuestInstanceText::AddGlobal(TESGlobal* form /* src: GUESS (medium) (rec
 unsigned char BGSQuestInstanceText::UpdateValueForGlobal(TESGlobal* obj) {
     SKD_FN(140399a90);
     BGSQuestInstanceText* self = this;  // src: GUESS (confidence: medium) (read off the code: obj -> TESGlobal)
-    unsigned count = self->globalValueCount;  // src: GUESS (high) count at +0x30
+    unsigned count = self->valueDatasSize;  // src: GUESS (high) count at +0x30
     if (!count) return 0;
-    Struct_140399a90_entry* entry = (Struct_140399a90_entry*)self->globalValues;  // src: GUESS (high) array base at +0x20
+    Struct_140399a90_entry* entry = (Struct_140399a90_entry*)self->valueDatas;  // src: GUESS (high) array base at +0x20
     char* entryEnd = (char*)&((Struct_140399a90_entry_el*)entry)[(unsigned long long)count];  // src: GUESS (high) 16-byte stride
     if ((char*)entry == entryEnd) return 0;
     do {

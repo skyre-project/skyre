@@ -369,8 +369,8 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
             }
         }
         CombatPath_Start((long long*)outHandle->path);
-        outHandle->pathStartTime = AITimer_fTimer;
-        outHandle->unk0C = 0x3F800000;
+        outHandle->checkLOSTimerStartTime = AITimer_fTimer;
+        outHandle->checkLOSTimerTargetTime = 0x3F800000;
     } else {
         Struct_14088e5b0_t* t = (Struct_14088e5b0_t*)tls_base->unk6A0;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus((char*)t, (char*)1);

@@ -14,6 +14,6 @@ struct ActorValue {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];                // 08
+    unsigned char hardcodedActorValues[0x8]; // 08  // src: FO4_PDB (confidence: medium) ActorValue::kHardcodedActorValuesA (holds the hardcoded actor values released in FreeActorValues in both games)
 };
-static_assert(offsetof(ActorValue, unk08) == 0x8, "ActorValue layout");
+static_assert(offsetof(ActorValue, hardcodedActorValues) == 0x8, "ActorValue layout");

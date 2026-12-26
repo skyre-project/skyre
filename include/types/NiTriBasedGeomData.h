@@ -132,7 +132,7 @@ static_assert(offsetof(NiTriBasedGeomData, color) == 0x38, "NiTriBasedGeomData l
 static_assert(offsetof(NiTriBasedGeomData, texture) == 0x40, "NiTriBasedGeomData layout");
 static_assert(offsetof(NiTriBasedGeomData, lock) == 0x48, "NiTriBasedGeomData layout");
 static_assert(offsetof(NiTriBasedGeomData, unk4C) == 0x4C, "NiTriBasedGeomData layout");
-static_assert(offsetof(NiTriBasedGeomData, unk50) == 0x50, "NiTriBasedGeomData layout");
+static_assert(offsetof(NiTriBasedGeomData, materialCRC) == 0x50, "NiTriBasedGeomData layout");
 static_assert(offsetof(NiTriBasedGeomData, unk54) == 0x54, "NiTriBasedGeomData layout");
 static_assert(offsetof(NiTriBasedGeomData, additionalGeomData) == 0x58, "NiTriBasedGeomData layout");
 static_assert(offsetof(NiTriBasedGeomData, keepFlags) == 0x60, "NiTriBasedGeomData layout");

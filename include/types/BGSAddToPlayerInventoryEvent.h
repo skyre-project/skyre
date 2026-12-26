@@ -12,9 +12,9 @@ struct BGSAddToPlayerInventoryEvent {
     static SKD_METHOD long long CreateMembers();        // sub_140531ed0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    int64_t unk00;                           // 00
+    int64_t ownerRefHandle;                  // 00  // src: FO4_PDB (confidence: high) BGSAddToPlayerInventoryEvent::hOwnerRef (first handle written by the constructor in both games)
     int64_t location;                        // 08  // src: FO4_PDB (confidence: medium) (BGSAddToPlayerInventoryEvent::pLocation)
-    int64_t itemBaseForm;                    // 10  // src: GUESS (confidence: medium) (the base object is passed for it when an item is picked up)
-    int32_t acquireType;                     // 18  // src: GUESS (confidence: medium) (receives the picked up constant when an item is taken)
+    int64_t itemBase;                        // 10  // src: FO4_PDB (confidence: high) BGSAddToPlayerInventoryEvent::pItemBase (receives the base object in the constructor)
+    int32_t aquiretype;                      // 18  // src: FO4_PDB (confidence: high) BGSAddToPlayerInventoryEvent::eAquiretype (receives the acquire type in the constructor)
 };
-static_assert(offsetof(BGSAddToPlayerInventoryEvent, acquireType) == 0x18, "BGSAddToPlayerInventoryEvent layout");
+static_assert(offsetof(BGSAddToPlayerInventoryEvent, aquiretype) == 0x18, "BGSAddToPlayerInventoryEvent layout");

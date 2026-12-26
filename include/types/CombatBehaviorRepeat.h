@@ -13,9 +13,9 @@ struct CombatBehaviorRepeat {
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_140871130
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint32_t repeatFlags;                    // 00  // src: GUESS (confidence: medium) (bits 0 and 1 decide, by thread status, whether to run the child again)
+    uint32_t flags;                          // 00  // src: FO4_PDB (confidence: high) CombatBehaviorRepeat::Flags (bits 1 and 2 decide whether to repeat, as in FO4 Update)
     float repeatTime;                        // 04  // src: FO4_PDB (confidence: medium) (CombatBehaviorRepeat::fRepeatTime)
-    float delayStartTime;                    // 08  // src: GUESS (confidence: high) (AI timer value taken when the delay starts)
-    float delayDuration;                     // 0C  // src: GUESS (confidence: medium) (copy of repeatTime that a running delay counts against, zero when idle)
+    float repeatTimerStartTime;              // 08  // src: FO4_PDB (confidence: high) CombatBehaviorRepeat::RepeatTimer.fStartTime (set to the AI time when the repeat delay begins)
+    float repeatTimerTargetTime;             // 0C  // src: FO4_PDB (confidence: high) CombatBehaviorRepeat::RepeatTimer.fTargetTime (duration of the repeat delay, cleared when it expires)
 };
-static_assert(offsetof(CombatBehaviorRepeat, delayDuration) == 0xC, "CombatBehaviorRepeat layout");
+static_assert(offsetof(CombatBehaviorRepeat, repeatTimerTargetTime) == 0xC, "CombatBehaviorRepeat layout");

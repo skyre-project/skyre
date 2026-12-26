@@ -38,8 +38,8 @@ struct CombatBehaviorController {
     SKD_METHOD void UpdateThread(Struct_140872dd0* obj /* src: GUESS (high) */); // sub_14086dd40
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    int64_t unk00;                           // 00
-    unsigned char threads[0x18];             // 08  // src: GUESS (confidence: high) (AddThread, RemoveThread and GetThread insert, erase and search this array of threads)
+    int64_t defaultThread;                   // 00  // src: FO4_PDB (confidence: high) CombatBehaviorController::pDefaultThread (thread built on demand and saved after the next thread ID)
+    unsigned char threadArray[0x18];         // 08  // src: FO4_PDB (confidence: high) CombatBehaviorController::ThreadArray (first array set up in the constructor with 32 reserved slots)
     void* combatController;                  // 20  // src: FO4_PDB (confidence: medium) (CombatBehaviorController::pCombatController)
     unsigned char _pad_28[0x8];
     unsigned char resources[0x4];            // 30  // src: GUESS (confidence: high) (AddResource inserts each resource here under its resourceID)
@@ -49,6 +49,6 @@ struct CombatBehaviorController {
     unsigned char _pad_48[0x8];
     int64_t unk50;                           // 50
     unsigned char queuedThreads[0x18];       // 58  // src: GUESS (confidence: high) (QueueThread moves a thread to the end of this array; Update drains it)
-    uint32_t unk70;                          // 70
+    uint32_t nextThreadID;                   // 70  // src: FO4_PDB (confidence: high) CombatBehaviorController::uiNextThreadID (zeroed last in the constructor and saved first)
 };
-static_assert(offsetof(CombatBehaviorController, unk70) == 0x70, "CombatBehaviorController layout");
+static_assert(offsetof(CombatBehaviorController, nextThreadID) == 0x70, "CombatBehaviorController layout");

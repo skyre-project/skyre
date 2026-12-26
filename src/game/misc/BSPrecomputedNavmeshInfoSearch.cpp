@@ -71,12 +71,12 @@ long long* BSPrecomputedNavmeshInfoSearch::Construct() {
     ((Struct_1411c8a20_this*)((long long*)this))->unk1F0 = 0;
     *(long long*)&this->unk1F8 = 0;
     ((Struct_1411c8a20_this*)((long long*)this))->unk200 = 0;
-    this->unk208 = nullptr;
+    this->startMesh = nullptr;
     *(long long*)&this->unk210 = 0;
     ((Struct_1411c8a20_this*)((long long*)this))->unk218 = 0;
     this->goalMesh = nullptr;
-    this->pathingLockData = nullptr;
-    *(short*)&this->unk234 = 0;
+    this->actorLockData = nullptr;
+    *(short*)&this->sameSpace = 0;
     *((long long*)this) = (long long)vtbl_141abcd78;
     return ((long long*)this);  // src: GUESS (low)
 }

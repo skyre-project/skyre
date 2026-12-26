@@ -42,7 +42,7 @@ void MovementAgentPathFollowerVirtual::Destruct() {
         BSPathingSolution_dtor((char*)ownedObj);
         operator_delete_sized((void*)ownedObj, 0xb0);  // retail frees (p, size); this was sub_1415a743c() with no arguments
     }
-    PathingRequest* refObj = this->pathingRequest;  // src: GUESS (low)
+    PathingRequest* refObj = this->request;  // src: GUESS (low)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(const PathingRequest_vtbl**)refObj)->__vecDelDtor)(refObj, 1);
     this->__vftable_IMovementSetPathFollowing_ = IMovementSetPathFollowing_vftable;

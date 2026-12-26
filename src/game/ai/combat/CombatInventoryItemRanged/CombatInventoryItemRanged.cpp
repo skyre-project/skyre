@@ -96,8 +96,8 @@ CombatInventoryItemRanged* CombatInventoryItemRanged::Construct(TESObjectWEAP* o
     this->Construct_14082cbf0(owner, initValue);
     (*(void**)this) = CombatInventoryItemRanged_vftable;
     this->secondaryItem = target;
-    this->minRange = field38;  // no header member at 0x38
-    this->maxRange = field3C;  // no header member at 0x3C
+    this->range = field38;  // no header member at 0x38
+    this->rangeMaxRange = field3C;  // no header member at 0x3C
     return this;
 }
 
@@ -129,8 +129,8 @@ CombatInventoryItemRanged* CombatInventoryItemRanged::Clone() {
         (*(void**)(ranged)) = CombatInventoryItemComposite_vftable;
         ranged->secondaryItem = src->secondaryItem;  // 30 is unk30 (void*), copied as raw 8 bytes
         (*(void**)(ranged)) = CombatInventoryItemRanged_vftable;
-        *(unsigned int*)&ranged->minRange = *(const unsigned int*)&src->minRange;
-        *(unsigned int*)&ranged->maxRange = *(const unsigned int*)&src->maxRange;
+        *(unsigned int*)&ranged->range = *(const unsigned int*)&src->range;
+        *(unsigned int*)&ranged->rangeMaxRange = *(const unsigned int*)&src->rangeMaxRange;
         return ranged;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -190,8 +190,8 @@ void CombatInventoryItemRanged::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* 
     // base class save first, then the ranged-specific fields
     this->CombatInventoryItem::SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->WriteTag3((unsigned long long)this->secondaryItem);
-    apSaveGameBuffer->SaveDataEndian(&this->minRange, 4u);
-    apSaveGameBuffer->SaveDataEndian(&this->maxRange, 4u);
+    apSaveGameBuffer->SaveDataEndian(&this->range, 4u);
+    apSaveGameBuffer->SaveDataEndian(&this->rangeMaxRange, 4u);
 }
 
 // sub_14082db90  name: CombatInventoryItemRanged::LoadGame  // src: LE_MAP (?LoadGame@CombatInventoryItemRanged@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of CombatInventoryItemRanged)
@@ -203,8 +203,8 @@ void CombatInventoryItemRanged::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* 
     key = 0;
     apLoadGameBuffer->ReadTag3((int*)&key);
     this->secondaryItem = TESForm_GetFormByNumericID(key);
-    apLoadGameBuffer->LoadDataEndian(&this->minRange, 4u);
-    apLoadGameBuffer->LoadDataEndian(&this->maxRange, 4u);
+    apLoadGameBuffer->LoadDataEndian(&this->range, 4u);
+    apLoadGameBuffer->LoadDataEndian(&this->rangeMaxRange, 4u);
 }
 
 // sub_14082f260  name: CombatInventoryItemRanged::~CombatInventoryItemRanged  // src: GUESS (confidence: medium) (vtbl slot 0 deleting dtor; flag bit 1 frees 0x40 bytes)
@@ -258,19 +258,19 @@ void* CombatInventoryItemRanged::QAmmo() {
 // sub_14082d6f0  name: CombatInventoryItemRanged::GetMinRange  // src: COMMONLIB (vtable slot 0x5)
 float CombatInventoryItemRanged::GetMinRange() {
     SKD_FN(14082d6f0);
-    return this->minRange;
+    return this->range;
 }
 
 // sub_14082d700  name: CombatInventoryItemRanged::GetMaxRange  // src: COMMONLIB (vtable slot 0x6)
 float CombatInventoryItemRanged::GetMaxRange() {
     SKD_FN(14082d700);
-    return this->maxRange;
+    return this->rangeMaxRange;
 }
 
 // sub_14082d730  name: CombatInventoryItemRanged::GetEquipRange  // src: COMMONLIB (vtable slot 0x8)
 float CombatInventoryItemRanged::GetEquipRange() {
     SKD_FN(14082d730);
-    return this->maxRange;
+    return this->rangeMaxRange;
 }
 
 // sub_14082fbd0  name: CombatInventoryItemRanged::GetObjectType  // src: LE_MAP (?GetObjectType@CombatInventoryItemRanged@@UBEIXZ, matched by vtable slot 0x2 of CombatInventoryItemRanged)

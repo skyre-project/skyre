@@ -12,6 +12,6 @@ struct DoAdjustSkinComplexion {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    char* textureSetEntries;                 // 08  // src: GUESS (confidence: medium) (array whose chosen entry gives the texture set applied to the skin)
+    char* bipObj;                            // 08  // src: FO4_PDB (confidence: high) DoAdjustSkinComplexion::pBipObj (array indexed by the first field to get the skin texture set in both games)
 };
-static_assert(offsetof(DoAdjustSkinComplexion, textureSetEntries) == 0x8, "DoAdjustSkinComplexion layout");
+static_assert(offsetof(DoAdjustSkinComplexion, bipObj) == 0x8, "DoAdjustSkinComplexion layout");

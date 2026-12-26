@@ -41,7 +41,7 @@ BSPlatform__BSAsyncRequestBase* BSPlatform__BSAsyncRequestBase::BSAsyncRequestBa
     ((void**)this)[0] = vtbl_141ad9258;
     bnet_AsyncOperationProxy_ctor_b3440(((void**)this) + 1, initArg);
     this->creationTimeMs = 0;
-    this->unk38.data = nullptr;
+    this->name.data = nullptr;
     ((BSPlatform__BSAsyncRequestBase*)((void**)this))->unk40 = 0;
     long long ticks = _Xtime_get_ticks();  // src: GUESS (medium)
     // 100ns ticks -> milliseconds
@@ -62,7 +62,7 @@ BSPlatform__BSAsyncRequestBase* BSPlatform__BSAsyncRequestBase::BSAsyncFileReque
         BaseInit b((char*)&self->operationProxy[0], (char*)&src->unk08);
     }
     self->creationTimeMs = src->unk30;
-    BSFixedString_ctor_b1090((long long*)&self->unk38, (long long*)&src->unk38);
+    BSFixedString_ctor_b1090((long long*)&self->name, (long long*)&src->unk38);
     self->unk40 = src->unk40;
     return dst;
 }
@@ -76,7 +76,7 @@ __int64 BSPlatform__BSAsyncRequestBase::Destruct_1412b2090() {
         // store the class vtable pointer first, then tear down members and base
         *((void**)self) = BSPlatform_BSAsyncRequestBase_vftable;
         // +0x38 member is a BSFixedString (sub_140eb1100 = BSFixedString::Release)
-        BSFixedString_Release(&((BSPlatform__BSAsyncRequestBase*)self)->unk38);
+        BSFixedString_Release(&((BSPlatform__BSAsyncRequestBase*)self)->name);
         return ((__int64 (*)(void*))std_shared_ptr_dtor_84e80)(((BSPlatform__BSAsyncRequestBase*)self)->unk18);
     } catch (...) {
         throw;
@@ -96,7 +96,7 @@ void BSPlatform__BSAsyncRequestBase::Destruct_1412b3560(long long unused /* src:
             slots[7] = 0;
         }
         *(void**)this = BSPlatform_BSAsyncRequestBase_vftable;
-        BSFixedString_Release(&this->unk38);
+        BSFixedString_Release(&this->name);
         std_shared_ptr_dtor_84e80(&this->unk18[0]);
     } catch (...) {
         throw;

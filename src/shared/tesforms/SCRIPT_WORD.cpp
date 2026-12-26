@@ -11,10 +11,10 @@ extern "C" void* crt_memset(void*, int, unsigned long long);
 void* SCRIPT_WORD::Construct_14034c570() {
     SKD_FN(14034c570);
     SCRIPT_WORD* self /* src: GUESS (high) */ = this;
-    self->unk200 = 0;
+    self->refObjectIndex = 0;
     self->unk208 = 0;
-    self->unk204 = 0;
-    self->unk210 = 0;
+    self->variableType = 0;
+    self->form = 0;
     crt_memset(self, 0, 0x200u);  // src: GUESS (low)
     return self;  // src: GUESS (low)
 }

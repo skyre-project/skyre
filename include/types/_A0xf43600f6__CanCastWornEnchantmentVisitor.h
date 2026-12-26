@@ -28,11 +28,11 @@ struct _A0xf43600f6__CanCastWornEnchantmentVisitor : public MagicTarget__ForEach
 
     // flat union member was: const _A0xf43600f6__CanCastWornEnchantmentVisitor_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* toEquip;                            // 08  // src: FO4_PDB (confidence: medium) CanCastWornEnchantmentVisitor::pToEquip (pointer followed by the result flag, as in Fallout 4)
     uint8_t unk10;                            // 10  std::uint8_t
     unsigned char _pad_11[0x7];
 };
 
 static_assert(sizeof(_A0xf43600f6__CanCastWornEnchantmentVisitor) == 0x18, "_A0xf43600f6__CanCastWornEnchantmentVisitor layout");
-static_assert(offsetof(_A0xf43600f6__CanCastWornEnchantmentVisitor, unk08) == 0x08, "_A0xf43600f6__CanCastWornEnchantmentVisitor layout");
+static_assert(offsetof(_A0xf43600f6__CanCastWornEnchantmentVisitor, toEquip) == 0x08, "_A0xf43600f6__CanCastWornEnchantmentVisitor layout");
 static_assert(offsetof(_A0xf43600f6__CanCastWornEnchantmentVisitor, unk10) == 0x10, "_A0xf43600f6__CanCastWornEnchantmentVisitor layout");

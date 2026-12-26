@@ -15,38 +15,38 @@ struct BSJobs__JobListLocal {
     SKD_METHOD void Wait();                             // sub_140ebc070
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
-    uint32_t jobCapacity;                    // 08  // src: GUESS (confidence: high) (capacity passed when a job entry is added, beside jobCount)
+    void* jobsBuffer;                        // 00  // src: FO4_PDB (confidence: high) JobListLocal::JobA.pBuffer (entry buffer written when a sync point adds a job, same steps in both games)
+    uint32_t jobsAllocSize;                  // 08  // src: FO4_PDB (confidence: high) JobListLocal::JobA.iAllocSize (capacity passed when a job entry is added in InsertSyncPoint in both games)
     unsigned char _pad_C[0x4];
-    uint32_t jobCount;                       // 10  // src: GUESS (confidence: high) (size of the job entry array; InsertSyncPoint counts entries since last signal)
+    uint32_t jobsSize;                       // 10  // src: FO4_PDB (confidence: high) JobListLocal::JobA.iSize (job count compared with the last signalled job in InsertSyncPoint)
     unsigned char _pad_14[0x4];
-    void* signalGroupJobCounts;              // 18  // src: GUESS (confidence: medium) (gets the number of jobs since the last signal; counted down when jobs run)
-    uint32_t signalGroupCapacity;            // 20  // src: GUESS (confidence: high) (capacity passed when a per signal job count is added)
+    void* signalJobCountsBuffer;             // 18  // src: FO4_PDB (confidence: high) JobListLocal::SignalJobCountA.pBuffer (receives the job count since the last signal; second array built in the constructor)
+    uint32_t signalJobCountsAllocSize;       // 20  // src: FO4_PDB (confidence: high) JobListLocal::SignalJobCountA.iAllocSize (capacity passed when the per signal job count is added)
     unsigned char _pad_24[0x4];
-    unsigned char signalGroupCount[0x8];     // 28  // src: GUESS (confidence: medium) (element count of the per-signal job count array)
-    unsigned char savedSignalGroupJobCounts[0x10]; // 30  // src: GUESS (confidence: medium) (receives a copy of the signal group counts; restored on Reset)
-    unsigned char savedSignalGroupCount[0x8]; // 40  // src: GUESS (confidence: medium) (size word of the saved copy of the signal group counts array)
-    unsigned int* syncPointFlags;            // 48  // src: GUESS (confidence: medium) (one dword pushed per synchronize entry, waited on while running)
-    uint32_t syncPointFlagCapacity;          // 50  // src: GUESS (confidence: high) (capacity passed when a sync point flag is added)
+    unsigned char signalJobCountsSize[0x8];  // 28  // src: FO4_PDB (confidence: high) JobListLocal::SignalJobCountA.iSize (size part of the second array, constructed and reserved in the same order)
+    unsigned char signalJobCountAStaticBuffer[0x10]; // 30  // src: FO4_PDB (confidence: high) JobListLocal::SignalJobCountAStatic.pBuffer (third array in both constructors, built without reserve)
+    unsigned char signalJobCountAStaticSize[0x8]; // 40  // src: FO4_PDB (confidence: high) JobListLocal::SignalJobCountAStatic.iSize (size part of the third array in the constructor)
+    unsigned int* stalledJobCountsBuffer;    // 48  // src: FO4_PDB (confidence: high) JobListLocal::StalledJobCountA.pBuffer (gets a zero dword per synchronize entry, fourth array in both constructors)
+    uint32_t stalledJobCountsAllocSize;      // 50  // src: FO4_PDB (confidence: high) JobListLocal::StalledJobCountA.iAllocSize (capacity passed when the zero dword is added for a synchronize entry)
     unsigned char _pad_54[0x4];
-    unsigned char syncPointFlagCount[0x8];   // 58  // src: GUESS (confidence: medium) (element count of the per-synchronize flag array)
+    unsigned char stalledJobCountsSize[0x8]; // 58  // src: FO4_PDB (confidence: high) JobListLocal::StalledJobCountA.iSize (size part of the fourth array, reserved with sync count plus one)
     unsigned char name[0x8];                 // 60  // src: GUESS (confidence: medium) (string constructed from the constructor's name argument)
     uint64_t threadSignOffEvent;             // 68  // src: FO4_PDB (confidence: medium) (BSJobs::JobListLocal::ThreadSignOffEvent)
     uint64_t unk70;                          // 70
     uint64_t unk78;                          // 78
     uint64_t unk80;                          // 80
     uint64_t unk88;                          // 88
-    uint64_t unk90;                          // 90
-    uint64_t unk98;                          // 98
-    uint64_t unkA0;                          // A0
-    uint64_t unkA8;                          // A8
-    void* completionEvent;                   // B0  // src: GUESS (confidence: medium) (constructor's event flag argument, set when the last job finishes)
-    uint32_t syncPointCount;                 // B8  // src: GUESS (confidence: medium) (incremented for each synchronize entry inserted)
+    uint64_t currentJob;                     // 90  // src: FO4_PDB (confidence: high) JobListLocal::CurrentJob (next in the same run of zeroed fields in both constructors)
+    uint64_t numThreadsSignedUp;             // 98  // src: FO4_PDB (confidence: high) JobListLocal::lNumThreadsSignedUp (next in the same run of zeroed fields in both constructors)
+    uint64_t version;                        // A0  // src: FO4_PDB (confidence: high) JobListLocal::lVersion (next in the same run of zeroed fields in both constructors)
+    uint64_t waitForGuard;                   // A8  // src: FO4_PDB (confidence: high) JobListLocal::lpWaitForGuard (cleared in the constructor at the same place in the run of 8 byte fields)
+    void* eventFlag;                         // B0  // src: FO4_PDB (confidence: high) JobListLocal::pEventFlag (gets the constructor's event flag argument in both games)
+    uint32_t numSyncs;                       // B8  // src: FO4_PDB (confidence: high) JobListLocal::NumSyncs (incremented per synchronize entry in InsertSyncPoint in both games)
     int32_t jobCountHint;                    // BC  // src: GUESS (confidence: medium) (constructor argument used to size the job array reserve)
     int32_t maxRunsPerPass;                  // C0  // src: GUESS (confidence: medium) (run budget RunJobsInternal takes when limited)
     uint32_t lastSignalJob;                  // C4  // src: FO4_PDB (confidence: medium) (BSJobs::JobListLocal::LastSignalJob)
     unsigned char _pad_C8[0x4];
-    uint32_t maxThreadCount;                 // CC  // src: GUESS (confidence: medium) (requested slots capped at 32; zero makes Kick run synchronously)
+    uint32_t usedThreads;                    // CC  // src: FO4_PDB (confidence: high) JobListLocal::UsedThreads (thread count capped at 32, stored beside flags and priority in both constructors)
     uint32_t flags;                          // D0  // src: FO4_PDB (confidence: medium) (BSJobs::JobListLocal::Flags)
     uint8_t overallPriority;                 // D4  // src: FO4_PDB (confidence: medium) (BSJobs::JobListLocal::OverallPriority)
 };

@@ -14,8 +14,8 @@ struct SpawnData {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* hazard;                            // 00  // src: FO4_PDB (confidence: high) (SpawnData::pHazard)
     unsigned char _pad_8[0x38];
-    float duration;                          // 40  // src: GUESS (confidence: high) (set from GetLongestDuration of the source item)
+    float duration;                          // 40  // src: FO4_PDB (confidence: high) SpawnData::fDuration (set from the longest duration in InheritAndScale in both games)
     float area;                              // 44  // src: GUESS (confidence: high) (set from GetLargestArea of the source item)
-    float unk48;                             // 48
+    float magnitude;                         // 48  // src: FO4_PDB (confidence: high) SpawnData::fMagnitude (scaled when effect flag 0x200000 is set in both games)
 };
-static_assert(offsetof(SpawnData, unk48) == 0x48, "SpawnData layout");
+static_assert(offsetof(SpawnData, magnitude) == 0x48, "SpawnData layout");

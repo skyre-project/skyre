@@ -81,7 +81,7 @@ BSNavmeshSearch* BSNavmeshSearch::Construct() {
         *(unsigned int*)&self->unk178 = 0;
         *(void**)&self->unk190 = 0;
         *(unsigned int*)&self->unk198 = 0;
-        this->navmeshSearchFilters = nullptr;
+        this->filters = nullptr;
         this->preferredTriangleMultiplier = fPreferredTriangleMultiplier_Pathfinding;
         return self;
     } catch (...) {
@@ -191,13 +191,13 @@ bool BSNavmeshSearch::BuildNodePath(char* start /* src: GUESS (high) */, char* g
         node = nullptr;
     }
     if (!search->startNode) search->startNode = node;
-    this->navmeshSearchFilters = (BSNavmeshSearchFilters*)filters;
+    this->filters = (BSNavmeshSearchFilters*)filters;
     const long long tasklets = BSTaskletManager_QInstance();
     typedef bool (*IsTaskletThread)(long long, unsigned long);
     search->isRunningInTasklet = ((bool (*)(long long, unsigned long))(*(const BSTaskletManager_vtbl**)tasklets)->IsTaskletThread)(tasklets, GetCurrentThreadId());
     search->Run(search->isRunningInTasklet, [&] { return CombatNavmeshSearchT_AdvanceSearch((char*)search); });
     if (search->End()) CombatNavmeshSearchT_FlattenHitList((char*)search, (long long)search->End(), triangles, (Struct_1404f01e0*)edges);  // the way back
-    this->navmeshSearchFilters = nullptr;
+    this->filters = nullptr;
     return search->lastSearchedNode != nullptr;
 }
 
@@ -264,7 +264,7 @@ bool BSNavmeshSearch::GetNodeConnections(char* expanded /* src: GUESS (high) */,
         crossing.to = MiddleOf(next.navMesh, crossing.nextTriangle);
         const float dx = crossing.to.x - crossing.from.x, dy = crossing.to.y - crossing.from.y;
         float cost = ni_math::Sqrt(dx * dx + dy * dy);
-        if (!this->navmeshSearchFilters->CanCrossEdge(&crossing, &cost)) continue;
+        if (!this->filters->CanCrossEdge(&crossing, &cost)) continue;
         cost += from->cost;
 
         TriangleNode* node;

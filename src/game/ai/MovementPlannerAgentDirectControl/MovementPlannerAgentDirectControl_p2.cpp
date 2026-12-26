@@ -36,8 +36,8 @@ void MovementPlannerAgentDirectControl::ClearTargetMovement() {
     this->targetAngleX = NiPoint3_ZERO;
     this->targetAngleY = g_HighProcessData_ctor_float;
     this->targetAngleZ = g_HighProcessData_ctor_float_2;
-    this->targetDirectionX = NiPoint3_ZERO;
-    this->targetDirectionY = g_HighProcessData_ctor_float;
+    this->targetVectorEulerAnglesX = NiPoint3_ZERO;
+    this->targetVectorEulerAnglesY = g_HighProcessData_ctor_float;
     // +0x38 is typed uint64 in the header but is written as a float here, so keep the cast
     *(float*)&this->targetDirectionZ = g_HighProcessData_ctor_float_2;
     ((Struct_1407a7c50_this*)this)->unk3C = 0;

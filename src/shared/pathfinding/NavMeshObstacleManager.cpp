@@ -130,19 +130,19 @@ struct BaseInit {
         NavMeshObstacleManager_pInstance = s ? (s - 8) : nullptr;
         *(void**)self = vtbl_1418dbc28;
         ((NavMeshObstacleManager*)self)->updateAllObstacles = 0;
-        *(uint64_t*)&((NavMeshObstacleManager*)self)->referenceObstacles.capacity = 0;
-        ((NavMeshObstacleManager*)self)->referenceObstacles.good = 0;
-        ((NavMeshObstacleManager*)self)->referenceObstacles.sentinel = g_ObstacleManager_ctor_data_3;
-        ((NavMeshObstacleManager*)self)->referenceObstacles.entries = nullptr;
+        *(uint64_t*)&((NavMeshObstacleManager*)self)->formIDMap.capacity = 0;
+        ((NavMeshObstacleManager*)self)->formIDMap.good = 0;
+        ((NavMeshObstacleManager*)self)->formIDMap.sentinel = g_ObstacleManager_ctor_data_3;
+        ((NavMeshObstacleManager*)self)->formIDMap.entries = nullptr;
     }
 };
 
 struct Mid1 {
     __forceinline Mid1(char* self) {
-        *(uint64_t*)&((NavMeshObstacleManager*)self)->collisionObstacles.capacity = 0;
-        ((NavMeshObstacleManager*)self)->collisionObstacles.good = 0;
-        ((NavMeshObstacleManager*)self)->collisionObstacles.sentinel = g_ObstacleManager_ctor_data_2;
-        ((NavMeshObstacleManager*)self)->collisionObstacles.entries = nullptr;
+        *(uint64_t*)&((NavMeshObstacleManager*)self)->colObjToObstacleMap.capacity = 0;
+        ((NavMeshObstacleManager*)self)->colObjToObstacleMap.good = 0;
+        ((NavMeshObstacleManager*)self)->colObjToObstacleMap.sentinel = g_ObstacleManager_ctor_data_2;
+        ((NavMeshObstacleManager*)self)->colObjToObstacleMap.entries = nullptr;
     }
 };
 
@@ -156,11 +156,11 @@ struct Mid2 {
         ((NavMeshObstacleManager*)self)->unk174 = 0;
         ((NavMeshObstacleManager*)self)->closedDoorTableSentinel = g_ObstacleManager_ctor_data_3;
         ((NavMeshObstacleManager*)self)->closedDoorTableEntries = 0;
-        ((NavMeshObstacleManager*)self)->taskletGroup = 0;
-        *(uint64_t*)&((NavMeshObstacleManager*)self)->nextBatchCapacity = 0;
+        ((NavMeshObstacleManager*)self)->obstacleTaskletJobber = 0;
+        *(uint64_t*)&((NavMeshObstacleManager*)self)->currentNavMeshTaskMapSize = 0;
         ((NavMeshObstacleManager*)self)->unk1BC = 0;
-        ((NavMeshObstacleManager*)self)->nextBatchSentinel = g_ObstacleManager_ctor_data;
-        ((NavMeshObstacleManager*)self)->nextBatchEntries = 0;
+        ((NavMeshObstacleManager*)self)->currentNavMeshTaskMapTerminator = g_ObstacleManager_ctor_data;
+        ((NavMeshObstacleManager*)self)->currentNavMeshTaskMapTable = 0;
     }
 };
 
@@ -195,8 +195,8 @@ struct ObstacleMgr {
         _ReadWriteBarrier();
         f240 = 0;
         f244 = 0x3f000000;
-        BSTaskletManager_CreateTaskGroup((char*)BSTaskletManager_QInstance(), (void**)&((NavMeshObstacleManager*)self)->taskletGroup);
-        BSTaskletManager_OpenTaskGroup((char*)BSTaskletManager_QInstance(), (char*)&((NavMeshObstacleManager*)self)->taskletGroup);
+        BSTaskletManager_CreateTaskGroup((char*)BSTaskletManager_QInstance(), (void**)&((NavMeshObstacleManager*)self)->obstacleTaskletJobber);
+        BSTaskletManager_OpenTaskGroup((char*)BSTaskletManager_QInstance(), (char*)&((NavMeshObstacleManager*)self)->obstacleTaskletJobber);
         TagScope tag(0x38);
         *(Listener1**)&((NavMeshObstacleManager*)self)->deactivationListener = new Listener1();
         *(Listener2**)&((NavMeshObstacleManager*)self)->removalListener = new Listener2();
@@ -319,10 +319,10 @@ NavMeshObstacleManager* NavMeshObstacleManager::ObstacleManager() {
     Mid3 m3((char*)self);
     new (&((ObstacleMgr*)self)->p10) ArrPair();
     new (&((ObstacleMgr*)self)->p11) ArrPair();
-    this->updateState = 0;
+    this->state = 0;
     this->timeToNextSwap = 0x3f000000;
-    BSTaskletManager_CreateTaskGroup((char*)BSTaskletManager_QInstance(), (void**)(&self->taskletGroup));
-    BSTaskletManager_OpenTaskGroup((char*)BSTaskletManager_QInstance(), (char*)&self->taskletGroup);
+    BSTaskletManager_CreateTaskGroup((char*)BSTaskletManager_QInstance(), (void**)(&self->obstacleTaskletJobber));
+    BSTaskletManager_OpenTaskGroup((char*)BSTaskletManager_QInstance(), (char*)&self->obstacleTaskletJobber);
     {
         TagScope tag(0x38);
         *(Listener1**)&this->deactivationListener = new Listener1();

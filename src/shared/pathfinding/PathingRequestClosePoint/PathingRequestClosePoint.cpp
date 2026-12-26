@@ -82,9 +82,9 @@ PathingRequestClosePoint* PathingRequestClosePoint::Construct_1404f2240() {
   EH(BSPathingLocation_ctor_b65c0((char*)&this->minDistLoc[0]));
   *(int32_t*)&this->minDistance = 0x43000000;
   *(int32_t*)&this->maxDistance = 0x45000000;
-  // 16-bit store over the 8-bit unk138 field; kept as written
-  *(unsigned short*)&this->unk138 = 0;
-  this->unk13A = 0;
+  // 16-bit store over the 8-bit preferredTrisOnly field; kept as written
+  *(unsigned short*)&this->preferredTrisOnly = 0;
+  this->succeeded = 0;
   // flag bits in regions not typed by the header
   this->minDistLocFlags |= 2;
   this->goal.location.flags |= 2;
@@ -106,9 +106,9 @@ long long PathingRequestClosePoint::CopyTo(long long dst /* src: GUESS (high) */
     BSPathingLocation_assign((Rec*)(dst + 0x100), (const Rec*)((long long)this + 0x100));
     ((Struct_1404f2360_dst*)dst)->unk130 = *(int32_t*)&this->minDistance;
     ((Struct_1404f2360_dst*)dst)->unk134 = *(int32_t*)&this->maxDistance;
-    ((Struct_1404f2360_dst*)dst)->unk138 = this->unk138;
-    ((Struct_1404f2360_dst*)dst)->unk139 = this->unk139;
-    long long lastByte = this->unk13A;  // src: GUESS (medium)
+    ((Struct_1404f2360_dst*)dst)->unk138 = this->preferredTrisOnly;
+    ((Struct_1404f2360_dst*)dst)->unk139 = this->stochastic;
+    long long lastByte = this->succeeded;  // src: GUESS (medium)
     ((Struct_1404f2360_dst*)dst)->unk13A = lastByte;
     return lastByte;  // src: GUESS (low)
 }
@@ -133,11 +133,11 @@ long long PathingRequestClosePoint::Write(PathingStreamSaveGame* stream /* src: 
     // float fields at 0x130/0x134 are read through the int32 members' storage
     ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->minDistance);
     ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->maxDistance);
-    ((void (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(stream))->DoWrite_A)(stream, this->unk138);
+    ((void (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(stream))->DoWrite_A)(stream, this->preferredTrisOnly);
     BSPathingLocation_Write(&this->minDistLoc[0], stream);
-    ((void (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(stream))->DoWrite_A)(stream, this->unk139);
+    ((void (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(stream))->DoWrite_A)(stream, this->stochastic);
     // returns the result of the final stream write
-    return ((long long (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(stream))->DoWrite_A)(stream, this->unk13A);
+    return ((long long (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(stream))->DoWrite_A)(stream, this->succeeded);
 }
 
 // sub_1404f24f0  name: PathingRequestClosePoint::Read  // src: LE_MAP (?Read@PathingRequestClosePoint@@UAEXAAVBSPathingStreamRead@@@Z, matched by vtable slot 0x4 of ?$BSPathfindingTemporary@VPathingRequestClosePoint@@ +1 more)
@@ -148,10 +148,10 @@ long long PathingRequestClosePoint::Read(PathingStreamLoadGame* arStream /* name
   PathingRequest_Read((char*)this, (char*)arStream);
   ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_1)(arStream, &this->minDistance);
   ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_1)(arStream, &this->maxDistance);
-  ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_A)(arStream, &this->unk138);
+  ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_A)(arStream, &this->preferredTrisOnly);
   BSPathingLocation_Read(&this->minDistLoc[0], arStream);
-  ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_A)(arStream, &this->unk139);
-  return ((long long (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_A)(arStream, &this->unk13A);
+  ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_A)(arStream, &this->stochastic);
+  return ((long long (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_A)(arStream, &this->succeeded);
 }
 
 // sub_1404f2580  name: PathingRequestClosePoint::~PathingRequestClosePoint  // src: GUESS (confidence: high) (tears down the +0x100 subobject, runs base cleanup, and frees 0x140 bytes when flag bit0 is set scal)

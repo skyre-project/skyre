@@ -34,7 +34,7 @@ struct MemoryManagerFile : public IMemoryManagerFile {
 
     // flat union member was: const MemoryManagerFile_vtbl* vtbl;           // classhdr: vtable access
 
-    uint32_t flags;                           // 08  std::uint32_t  // src: GUESS (confidence: medium) +0x8 (old: unk08)
+    uint32_t fileFlags;                       // 08  std::uint32_t  // src: FO4_PDB (confidence: high) MemoryManagerFile::File.uiFlags (Seek, Size and Write mask it and add the file error code in both games)
     unsigned char _pad_C[0xC];
 
     // ---- class methods (classhdr.py) ----
@@ -48,4 +48,4 @@ struct MemoryManagerFile : public IMemoryManagerFile {
 };
 
 static_assert(sizeof(MemoryManagerFile) == 0x18, "MemoryManagerFile layout");
-static_assert(offsetof(MemoryManagerFile, flags) == 0x08, "MemoryManagerFile layout");
+static_assert(offsetof(MemoryManagerFile, fileFlags) == 0x08, "MemoryManagerFile layout");

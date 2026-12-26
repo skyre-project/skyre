@@ -52,7 +52,7 @@ long long BGSCrimeGoldEvent::Construct_140530d70(TESObjectREFR* refA /* src: GUE
     unsigned handle;  // src: GUESS (medium)
     int idA;  // src: GUESS (medium)
     int idB;  // src: GUESS (medium)
-    record->unk00 = 0;
+    record->victimHandle = 0;
     // A null or not-yet-handled ref falls back to the global default.
     if (!refA || (refA->_refCount & 0x3FF) != 0) {
         CreateRefHandle(&handle, refA);
@@ -68,7 +68,7 @@ long long BGSCrimeGoldEvent::Construct_140530d70(TESObjectREFR* refA /* src: GUE
         idB = BSUntypedPointerHandle_16_10_hNull;
     }
     ((Struct_140530d70_a0*)record)->unk04 = idB;
-    record->goldValue = valueA;
+    record->goldAmount = valueA;
     record->crimeType = valueB;
     record->faction = (long long)extra;
     return (long long)record;  // src: GUESS (low)

@@ -980,7 +980,7 @@ unsigned int BSXAudio2GameSound::Update_140cda120() {
     BSXAudio2DataSrc* d = this->src;  // src: GUESS (high) (source data object)
     if (d && ((d->flags >> 25) & 1)) {
         if ((this->flags >> 1) & 1) {
-            if (*(unsigned short*)*(char**)&d->waveFormat == 0x161 && this->tickCount == 0) {
+            if (*(unsigned short*)*(char**)&d->riffDataFormatData == 0x161 && this->tickCount == 0) {
                 unsigned int offsetNow = this->dataOffset;  // src: GUESS (medium) (current data offset)
                 if (offsetNow < d->sourceBytes) {
                     unsigned short idx = this->packetIndex;  // src: GUESS (high) (packet index)

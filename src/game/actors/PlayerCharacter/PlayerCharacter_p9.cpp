@@ -2070,7 +2070,7 @@ void PlayerCharacter::UpdateCamera() {
     PlayerCamera* camera = PlayerCamera_pInstance;  // src: GUESS (medium)
     TESCameraState* curState = camera->cameraStates[2];  // src: GUESS (medium)
     if (camera->currentState != curState) {
-        unsigned int stateCount = camera->tempReturnStateCount;  // src: GUESS (low)
+        unsigned int stateCount = camera->tempReturnStatesSize;  // src: GUESS (low)
         unsigned int i = 0;  // src: GUESS (medium)
         unsigned int idx = 0xFFFFFFFF;  // src: GUESS (medium)
         if (stateCount == 0) {

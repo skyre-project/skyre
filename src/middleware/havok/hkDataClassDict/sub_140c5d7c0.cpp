@@ -9,19 +9,19 @@ struct Opaque_140c5d7c0_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void* sub_140c5d7c0(hkDataClassDict* self, hkDataWorldDict* dataWorldDict, Opaque_140c5d7c0_a3* a3, int a4) {
     hkDataClassDict* p = self;
     *(long long*)&p->memSize = 0xFFFF;
-    p->unk10 = dataWorldDict;
+    p->world = dataWorldDict;
     (*(void**)p) = DAT_141a17618;
     hkDataWorldDict_ObjectTracker_internClassNameHandle(dataWorldDict->tracker, &p->unk18, a3);
-    p->unk20 = a4;
-    p->unk28 = 0;
-    p->unk30 = 0;
-    p->unk38 = 0;
-    p->unk3C = 0x80000000u;
-    p->unk40 = 0;
-    p->unk48 = 0;
-    p->unk4C = 0x80000000u;
-    p->unk50 = 0;
-    p->unk58 = 0;
-    p->unk5C = 0x80000000u;
+    p->version = a4;
+    p->parent = 0;
+    p->enums = 0;
+    p->enumsSize = 0;
+    p->enumsCapacityAndFlags = 0x80000000u;
+    p->memberInfo = 0;
+    p->memberInfoSize = 0;
+    p->memberInfoCapacityAndFlags = 0x80000000u;
+    p->hiddenMemberInfo = 0;
+    p->hiddenMemberInfoSize = 0;
+    p->hiddenMemberInfoCapacityAndFlags = 0x80000000u;
     return self;
 }

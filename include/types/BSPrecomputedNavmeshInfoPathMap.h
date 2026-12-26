@@ -12,17 +12,17 @@ struct BSPrecomputedNavmeshInfoPathMap {
     SKD_METHOD long long GetPrecomputedPath(long long key1 /* src: GUESS (medium) */, long long key2 /* src: GUESS (medium) */); // sub_1411f0b00
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* pathMatrix;                        // 00  // src: GUESS (confidence: high) (array of one entry per info pair, indexed by row times stride plus column)
-    uint32_t pathMatrixCapacity;             // 08  // src: GUESS (confidence: high) (passed as the current capacity when the path matrix is grown)
+    void* allPathsBuffer;                    // 00  // src: FO4_PDB (confidence: high) BSPrecomputedNavmeshInfoPathMap::AllPaths.pBuffer (array grown by the info count squared in PrecomputePaths in both games)
+    uint32_t allPathsAllocSize;              // 08  // src: FO4_PDB (confidence: high) BSPrecomputedNavmeshInfoPathMap::AllPaths.iAllocSize (passed as current capacity when the path array is grown in both games)
     unsigned char _pad_C[0x4];
-    uint32_t pathMatrixSize;                 // 10  // src: GUESS (confidence: high) (element count of the path matrix, grown by the square of the info count)
+    uint32_t allPathsSize;                   // 10  // src: FO4_PDB (confidence: high) BSPrecomputedNavmeshInfoPathMap::AllPaths.iSize (element count reset and then grown by the square of the info count)
     unsigned char _pad_14[0xC];
-    unsigned char infoMap[0x4];              // 20  // src: GUESS (confidence: medium) (hash map that every navmesh info is inserted into with its index)
-    int32_t infoMapCapacity;                 // 24  // src: GUESS (confidence: high) (slot count of the info hash table: used as lookup mask and loop bound over entries)
-    uint32_t infoMapFreeCount;               // 28  // src: GUESS (confidence: high) (reset to capacity when emptied; capacity minus it is the row stride of the path matrix)
-    uint32_t infoMapLastFree;                // 2C  // src: GUESS (confidence: medium) (reset to capacity with the free count, as a hash table's free-slot search start)
+    unsigned char infoToIndexMap[0x4];       // 20  // src: FO4_PDB (confidence: medium) BSPrecomputedNavmeshInfoPathMap::InfoToIndexMap (table each navmesh info is inserted into with its index)
+    int32_t infoToIndexMapSize;              // 24  // src: FO4_PDB (confidence: high) BSPrecomputedNavmeshInfoPathMap::InfoToIndexMap.uiSize (slot count looped over when the table is cleared in both games)
+    uint32_t infoToIndexMapFree;             // 28  // src: FO4_PDB (confidence: high) BSPrecomputedNavmeshInfoPathMap::InfoToIndexMap.uiFree (set to the slot count first after clearing, in both games)
+    uint32_t infoToIndexMapLastFree;         // 2C  // src: FO4_PDB (confidence: high) BSPrecomputedNavmeshInfoPathMap::InfoToIndexMap.uiLastFree (set to the slot count second after clearing, in both games)
     int64_t unk30;                           // 30
     unsigned char _pad_38[0x8];
-    void* infoMapEntries;                    // 40  // src: GUESS (confidence: high) (hash table entry array, indexed by key hash masked with capacity minus one)
+    void* infoToIndexMapTable;               // 40  // src: FO4_PDB (confidence: high) BSPrecomputedNavmeshInfoPathMap::InfoToIndexMap.pTable (entry array tested before clearing the table in both games)
 };
-static_assert(offsetof(BSPrecomputedNavmeshInfoPathMap, infoMapEntries) == 0x40, "BSPrecomputedNavmeshInfoPathMap layout");
+static_assert(offsetof(BSPrecomputedNavmeshInfoPathMap, infoToIndexMapTable) == 0x40, "BSPrecomputedNavmeshInfoPathMap layout");

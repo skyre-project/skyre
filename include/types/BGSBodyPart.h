@@ -18,19 +18,19 @@ struct BGSBodyPart {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x28];
-    void* model;                             // 28  // src: GUESS (confidence: medium) (TESModel object given the model path from the NAM1 chunk)
+    void* explosionSpecialDebris;            // 28  // src: FO4_PDB (confidence: high) BGSBodyPart::ExplosionSpecialDebris (embedded model whose path is set, queued and child data loaded as in Load)
     unsigned char modelPath[0x58];           // 30  // src: GUESS (confidence: medium) (string whose length decides whether the model is queued for loading)
-    void* unk88;                             // 88
-    void* unk90;                             // 90
+    void* explosionGenericDebris;            // 88  // src: FO4_PDB (confidence: high) BGSBodyPart::Data.pExplosionGenericDebris (first debris form, resolved and queued in the same order)
+    void* explosion;                         // 90  // src: FO4_PDB (confidence: high) BGSBodyPart::Data.pExplosion (first explosion form, queued right after the first debris)
     unsigned char _pad_98[0x4];
-    float unk9C;                             // 9C
+    float explosionGenericDebrisScale;       // 9C  // src: FO4_PDB (confidence: medium) BGSBodyPart::Data.fExplosionGenericDebrisScale (float between the first explosion and the second debris group)
     unsigned char _pad_A0[0x8];
-    void* unkA8;                             // A8
-    void* unkB0;                             // B0
-    float unkB8;                             // B8
+    void* dismemberGenericDebris;            // A8  // src: FO4_PDB (confidence: high) BGSBodyPart::Data.pDismemberGenericDebris (second debris form, queued third in both games)
+    void* dismemberExplosion;                // B0  // src: FO4_PDB (confidence: high) BGSBodyPart::Data.pDismemberExplosion (second explosion form, queued fourth in both games)
+    float dismemberGenericDebrisScale;       // B8  // src: FO4_PDB (confidence: medium) BGSBodyPart::Data.fDismemberGenericDebrisScale (float following the second explosion form)
     unsigned char _pad_BC[0x1C];
-    void* unkD8;                             // D8
-    void* unkE0;                             // E0
+    void* dismemberImpactDataSet;            // D8  // src: FO4_PDB (confidence: medium) BGSBodyPart::Data.pDismemberImpactDataSet (first of two impact data sets, same order as the Fallout 4 members)
+    void* explosionImpactDataSet;            // E0  // src: FO4_PDB (confidence: medium) BGSBodyPart::Data.pExplosionImpactDataSet (second of two impact data sets, same order as the Fallout 4 members)
     unsigned char _pad_E8[0x4];
     float unkEC;                             // EC
 };

@@ -27,9 +27,9 @@ struct BSPlatform__BSUploadRequest {
     // flat union member was: const BSPlatform__BSUploadRequest_vtbl* vtbl; // classhdr: vtable access
 
     unsigned char _pad_8[0x80];
-    void* unk88;                              // 88
+    void* upSource;                           // 88  // src: FO4_PDB (confidence: high) BSUploadRequest::upSource (owned object deleted through its virtual destructor in both destructors)
     unsigned char _pad_90[0x8];
-    void* unk98;                              // 98
+    void* upChunkBuffer;                      // 98  // src: FO4_PDB (confidence: high) BSUploadRequest::upChunkBuffer (buffer returned to the memory manager in both destructors)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Destruct_1412b22e0();          // sub_1412b22e0
@@ -37,5 +37,5 @@ struct BSPlatform__BSUploadRequest {
 };
 
 static_assert(sizeof(BSPlatform__BSUploadRequest) == 0xA0, "BSPlatform__BSUploadRequest layout");
-static_assert(offsetof(BSPlatform__BSUploadRequest, unk88) == 0x88, "BSPlatform__BSUploadRequest layout");
-static_assert(offsetof(BSPlatform__BSUploadRequest, unk98) == 0x98, "BSPlatform__BSUploadRequest layout");
+static_assert(offsetof(BSPlatform__BSUploadRequest, upSource) == 0x88, "BSPlatform__BSUploadRequest layout");
+static_assert(offsetof(BSPlatform__BSUploadRequest, upChunkBuffer) == 0x98, "BSPlatform__BSUploadRequest layout");

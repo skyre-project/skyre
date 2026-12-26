@@ -905,7 +905,7 @@ __int64 Actor::OnSetStaticPath(MovementMessageSetStaticPath* src /* src: GUESS (
     SKD_FN(1406a9570);
     MovementControllerNPC* movementController = this->movementController;
     if (movementController)
-        sub_1407983c0((char*)movementController, (char*)(unsigned __int64)src->isStaticPath[0]);
+        sub_1407983c0((char*)movementController, (char*)(unsigned __int64)src->staticPath[0]);
     return 1;
 }
 

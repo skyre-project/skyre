@@ -338,7 +338,7 @@ extern "C" __declspec(dllimport) int strcat_s(char* dst, unsigned long long cap,
 void BSWaterShader::SetupGeometry(char* passArg) {
     Struct_14154ddd0_pass* pass = (Struct_14154ddd0_pass*)passArg;
     SKD_FN(14154ddd0);
-    unsigned flags = this->flags;  // rsp+0x38
+    unsigned flags = this->currentTechniqueID;  // rsp+0x38
     unsigned lights = (flags >> 0xb) & 0xf;  // rbp+0x1e0
     float* xf = (float*)(pass->unk10 + 0x7c);
     BSWaterShaderProperty* geom = (BSWaterShaderProperty*)(pass->unk08);  // r15

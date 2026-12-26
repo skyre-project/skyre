@@ -425,7 +425,7 @@ void TESIdleManager::AddLoadedIdle(TESIdleForm* form /* src: GUESS (medium) */) 
     void** table = &((Struct_1403b8480_owner_2*)owner)->unk38;  // src: GUESS (medium)
     Functor f((char*)&((Struct_1403b8480_owner_2*)owner)->unk38);
     unsigned bucketIdx = BSTArrayBase_AddUninitialized(&((Struct_1403b8480_owner_2*)owner)->unk48, &f,  // src: GUESS (low)
-                                                       owner->loadedIdleCapacity, 8);  // src: GUESS (medium)
+                                                       owner->loadedIdleArrayAllocSize, 8);  // src: GUESS (medium)
     if (bucketIdx != 0xFFFFFFFFu)
         ((void**)*table)[bucketIdx] = form;
     unsigned refHandle = *(unsigned*)&form->parentIdle;  // src: GUESS (low)
@@ -499,56 +499,56 @@ void TESIdleManager::AddIdleForAction(void* apIdle__p, void* apAction__p, NiForm
 long long TESIdleManager::InitLoadedIdles() {
     SKD_FN(1403b8620);
     TESIdleManager* container /* src: GUESS (medium) */ = this;
-    void** cursor = container->loadedIdleCount ? (void**)container->loadedIdles : nullptr;  // src: GUESS (medium)
+    void** cursor = container->loadedIdleArraySize ? (void**)container->loadedIdleArrayBuffer : nullptr;  // src: GUESS (medium)
     unsigned count;  // src: GUESS (medium)
     long long endPtr = 0;  // src: GUESS (medium)
     for (;;) {
-        count = container->loadedIdleCount;
-        endPtr = count ? (long long)container->loadedIdles + 8ULL * count : 0;
+        count = container->loadedIdleArraySize;
+        endPtr = count ? (long long)container->loadedIdleArrayBuffer + 8ULL * count : 0;
         if ((long long)cursor == endPtr)
             break;
         Struct_1403b8620_obj* obj = (Struct_1403b8620_obj*)*cursor;  // src: GUESS (medium)
         if (!obj || ((obj->unk10 >> 3) & 1)) {
             // null or flagged entry: remove it by shifting the tail down
-            char* base = (char*)container->loadedIdles;  // src: GUESS (medium)
+            char* base = (char*)container->loadedIdleArrayBuffer;  // src: GUESS (medium)
             int index = ((char*)cursor - base) >> 3;  // src: GUESS (medium)
             int moveCount = 1;  // src: GUESS (medium)
             int tailCount = (int)count - index - 1;  // src: GUESS (medium)
             if ((unsigned)tailCount < (unsigned)moveCount)
                 moveCount = tailCount;
-            BSTArrayBase_MoveItems(&container->loadedIdleCount, base, index, (int)count - moveCount, moveCount, 8);
-            if (--container->loadedIdleCount == 0)
+            BSTArrayBase_MoveItems(&container->loadedIdleArraySize, base, index, (int)count - moveCount, moveCount, 8);
+            if (--container->loadedIdleArraySize == 0)
                 cursor = nullptr;
             else
-                cursor = ARRAY_ELEMENT(void*, container->loadedIdles, (unsigned)index);
+                cursor = ARRAY_ELEMENT(void*, container->loadedIdleArrayBuffer, (unsigned)index);
         } else {
             ((TESForm*)obj)->InitItemImpl();
             ++cursor;
         }
     }
-    count = container->loadedIdleCount;
-    void** cursor2 = count ? (void**)container->loadedIdles : nullptr;  // src: GUESS (medium)
+    count = container->loadedIdleArraySize;
+    void** cursor2 = count ? (void**)container->loadedIdleArrayBuffer : nullptr;  // src: GUESS (medium)
     for (;;) {
-        endPtr = count ? (long long)container->loadedIdles + 8ULL * count : 0;
+        endPtr = count ? (long long)container->loadedIdleArrayBuffer + 8ULL * count : 0;
         if ((long long)cursor2 == endPtr)
             break;
         if (*cursor2 && TESIdleForm_InitParents(*cursor2)) {
             // entry matches the predicate: remove it by shifting the tail down
-            char* base = (char*)container->loadedIdles;  // src: GUESS (medium)
+            char* base = (char*)container->loadedIdleArrayBuffer;  // src: GUESS (medium)
             int index2 = ((char*)cursor2 - base) >> 3;  // src: GUESS (medium)
             int moveCount2 = 1;  // src: GUESS (medium)
-            int tailCount2 = container->loadedIdleCount - index2 - 1;  // src: GUESS (medium)
+            int tailCount2 = container->loadedIdleArraySize - index2 - 1;  // src: GUESS (medium)
             if ((unsigned)tailCount2 < 1u)
                 moveCount2 = tailCount2;
-            BSTArrayBase_MoveItems(&container->loadedIdleCount, base, index2, container->loadedIdleCount - moveCount2, moveCount2, 8);
-            count = container->loadedIdleCount - 1;
-            container->loadedIdleCount = count;
+            BSTArrayBase_MoveItems(&container->loadedIdleArraySize, base, index2, container->loadedIdleArraySize - moveCount2, moveCount2, 8);
+            count = container->loadedIdleArraySize - 1;
+            container->loadedIdleArraySize = count;
             if (count)
-                cursor2 = ARRAY_ELEMENT(void*, container->loadedIdles, (unsigned)index2);
+                cursor2 = ARRAY_ELEMENT(void*, container->loadedIdleArrayBuffer, (unsigned)index2);
             else
                 cursor2 = nullptr;
         } else {
-            count = container->loadedIdleCount;
+            count = container->loadedIdleArraySize;
             ++cursor2;
         }
     }

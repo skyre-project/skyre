@@ -31,6 +31,6 @@ struct BSGeometryConstructor {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x28];
-    uint32_t unk28;                          // 28
+    uint32_t linesConstructor;               // 28  // src: FO4_PDB (confidence: high) BSGeometryConstructor::LinesConstructor (lines builder that AddWireQuad and AddAxisArrows add lines to)
 };
-static_assert(offsetof(BSGeometryConstructor, unk28) == 0x28, "BSGeometryConstructor layout");
+static_assert(offsetof(BSGeometryConstructor, linesConstructor) == 0x28, "BSGeometryConstructor layout");

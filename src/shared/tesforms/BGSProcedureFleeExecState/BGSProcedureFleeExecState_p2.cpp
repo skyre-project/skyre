@@ -229,7 +229,7 @@ void BGSProcedureFleeExecState::SaveGame(BGSSaveGameBuffer* buf, CustomActorPack
 
     WriteBytes(buf, &this->fleePoint, 0xC);
     WriteBytes(buf, &this->fleeDist, 4);
-    WriteBytes(buf, &this->goalRadius, 4);
+    WriteBytes(buf, &this->fleeDestinationRadius, 4);
     WriteBytes(buf, &this->idleElapsedTime, 4);
     WriteBytes(buf, &this->avoidRadius, 4);
     WriteBytes(buf, ((Struct_14046a980_this*)this)->unk3C, 4);

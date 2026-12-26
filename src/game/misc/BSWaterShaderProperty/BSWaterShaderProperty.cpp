@@ -271,7 +271,7 @@ BSWaterShaderProperty* BSWaterShaderProperty::Construct_14152c530() {
     this->simpleRenderPassList.unk00 = 0;
     this->simpleRenderPassList.unk08 = 0;
     // embedded sub-object at +0xd8 (raw storage, no matching header type)
-    BSShaderLightData* sub = (BSShaderLightData*)&this->unkD8;  // src: GUESS (low)
+    BSShaderLightData* sub = (BSShaderLightData*)&this->lightDataLightList;  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor(sub);
     BSTArrayBase_ctor(&sub->flags);
     sub->unk18 = -1;
@@ -295,12 +295,12 @@ void** BSWaterShaderProperty::Destruct() {
         this->renderPass = 0;
     }
     this->BSShaderProperty::DoClearRenderPasses();
-    if (this->unkD8.data) {
-        BSTArrayHeapAllocator_Deallocate(&self->unkD8.data);
-        this->unkD8.size = 0;
+    if (this->lightDataLightList.data) {
+        BSTArrayHeapAllocator_Deallocate(&self->lightDataLightList.data);
+        this->lightDataLightList.size = 0;
     }
     ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(((Struct_14152c600_self*)self)->unkE8);
-    ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&self->unkD8.data);
+    ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&self->lightDataLightList.data);
     BSShaderProperty_RenderPassArray_Clear((s64*)&this->simpleRenderPassList);
     // ref-counted holder at +0xB0; drop one reference and release when it hits zero
     NiRefObject* refHolder = (NiRefObject*)this->unkB0;  // src: GUESS (medium)
@@ -532,9 +532,9 @@ BSWaterShaderProperty* BSWaterShaderProperty::DeletingDtor(char deleteFlags /* s
         this->renderPass = 0;
     }
     this->BSShaderProperty::DoClearRenderPasses();
-    if (this->unkD8.data) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->unkD8);
-        this->unkD8.size = 0;
+    if (this->lightDataLightList.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&this->lightDataLightList);
+        this->lightDataLightList.size = 0;
     }
     BSTArrayBase_dtor_e0ca0();
     BSTArrayHeapAllocator_dtor();

@@ -16,14 +16,14 @@ struct CombatInventoryResourceManager {
     SKD_METHOD unsigned AddEntry(int kind /* src: GUESS (low) */, float weight /* src: GUESS (low) */, float extra /* src: GUESS (low) */); // sub_14082a1c0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint64_t unk00;                          // 00
+    uint64_t actorValueArray;                // 00  // src: FO4_PDB (confidence: medium) CombatInventoryResourceManager::ActorValueArray (storage of the entry array at the start of the object)
     uint64_t unk08;                          // 08
     uint32_t unk10;                          // 10
     unsigned char _pad_14[0x4];
-    unsigned char entryCount[0x8];           // 18  // src: GUESS (confidence: medium) (size of the array that AddEntry grows and the value lookup walks)
+    unsigned char actorValueArraySize[0x8];  // 18  // src: FO4_PDB (confidence: high) CombatInventoryResourceManager::ActorValueArray.iSize (size part of the entry array built in the constructor)
     void* owner;                             // 20  // src: FO4_PDB (confidence: medium) (CombatInventoryResourceManager::pOwner)
     void* inventory;                         // 28  // src: FO4_PDB (confidence: medium) (CombatInventoryResourceManager::pInventory)
     float requiredMult;                      // 30  // src: FO4_PDB (confidence: medium) (CombatInventoryResourceManager::fRequiredMult)
-    float restoreRateMult;                   // 34  // src: GUESS (confidence: medium) (multiplies a record's restore rate in the refusal test beside requiredMult)
+    float regenTime;                         // 34  // src: FO4_PDB (confidence: high) CombatInventoryResourceManager::fRegenTime (last float argument of the constructor, after owner, inventory and required factor)
 };
-static_assert(offsetof(CombatInventoryResourceManager, restoreRateMult) == 0x34, "CombatInventoryResourceManager layout");
+static_assert(offsetof(CombatInventoryResourceManager, regenTime) == 0x34, "CombatInventoryResourceManager layout");

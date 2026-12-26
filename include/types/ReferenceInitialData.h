@@ -18,7 +18,7 @@ struct ReferenceInitialData {
     unsigned char _pad_E[0x2];
     int16_t unk10;                           // 10
     unsigned char _pad_12[0x2];
-    float positionX;                         // 14  // src: GUESS (confidence: high) (divided into 4096-unit grid cells to find the location cell's X)
-    float positionY;                         // 18  // src: GUESS (confidence: high) (divided into 4096-unit grid cells to find the location cell's Y)
+    float locationX;                         // 14  // src: FO4_PDB (confidence: high) ReferenceInitialData::Location.x (floored and shifted by 12 for the cell X lookup in both games)
+    float locationY;                         // 18  // src: FO4_PDB (confidence: high) ReferenceInitialData::Location.y (floored and shifted by 12 for the cell Y lookup in both games)
 };
-static_assert(offsetof(ReferenceInitialData, positionY) == 0x18, "ReferenceInitialData layout");
+static_assert(offsetof(ReferenceInitialData, locationY) == 0x18, "ReferenceInitialData layout");

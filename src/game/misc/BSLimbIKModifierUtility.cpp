@@ -126,7 +126,7 @@ bool* BSLimbIKModifierUtility::ConstructPickCacheImpl(bool* outSuccess /* src: G
         BSLimbIKModifierCastInfo_ctor((void**)allocated);
         *(void**)handle = BSLimbIKModifierUtilityCastInfo_vftable;
         handle->group = 0;
-        *(void**)&handle->physicsWorld = 0;
+        *(void**)&handle->world = 0;
         handle->aabbCache = 0;
         handle->aabbCacheSize = 0;
     } else {
@@ -146,7 +146,7 @@ bool* BSLimbIKModifierUtility::ConstructPickCacheImpl(bool* outSuccess /* src: G
                     handle->group = ((Struct_1405527d0_handleSlot*)(actor->GetCollisionFilter((unsigned*)&handleSlot)))->unk02;
                     if (cell) {
                         bhkSerializable* worldObj = cell->GetbhkWorld();  // src: GUESS (medium)
-                        *(char**)&handle->physicsWorld = (char*)worldObj;
+                        *(char**)&handle->world = (char*)worldObj;
                         if (worldObj) {
                             ahkpWorld* havokWorld = worldObj->GetWorld2();  // src: GUESS (medium)
                             ahkpWorld* havokWorldBytes = havokWorld;  // src: GUESS (low)
@@ -155,7 +155,7 @@ bool* BSLimbIKModifierUtility::ConstructPickCacheImpl(bool* outSuccess /* src: G
                                 if (userData)
                                     bhkWorld_LockForRead((char*)userData);
                             }
-                            bhkSerializable* serializableRaw = (bhkSerializable*)handle->physicsWorld;  // src: GUESS (medium)
+                            bhkSerializable* serializableRaw = (bhkSerializable*)handle->world;  // src: GUESS (medium)
                             hkpBroadPhase* broadPhase = *(hkpBroadPhase**)&((Struct_1405527d0_GetWorld1*)(serializableRaw->GetWorld1()))->unk88;  // src: GUESS (medium)
                             int aabbCacheSize = broadPhase->getAabbCacheSize();  // src: GUESS (medium)
                             handle->aabbCacheSize = aabbCacheSize;

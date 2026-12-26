@@ -61,10 +61,10 @@ struct MovementAgentActorAvoider : public MovementAgent {
     uint32_t myID;                            // 30  std::uint32_t  // src: FO4_PDB +0x30 (old: unk30)
     unsigned char _pad_34[0x4];
     MovementControllerNPC* registerInterface; // 38  (run time: MovementControllerNPC)  // src: FO4_PDB +0x38 (old: movementControllerNPC)
-    PathingRequest* pathingRequest;           // 40  (run time: PathingRequest)  // src: GUESS (confidence: medium) +0x40 (old: unk40)
+    PathingRequest* request;                  // 40  (run time: PathingRequest)  // src: FO4_PDB (confidence: high) MovementAgentActorAvoider::spRequest (ref counted request set in SetNewPath and dropped in ClearPath in both games)
     clib::BSTArray<void> avoidActorsA;        // 48  BSTArray<void>  // src: FO4_PDB +0x48 (old: unk48)
-    int32_t avoidancePriority;                // 60  std::int32_t  // src: GUESS (confidence: high) (saved and loaded by MovementAvoidancePriority Write/Read; starts at -1)
-    int32_t unk64;                            // 64  std::int32_t
+    int32_t priorityPriority;                 // 60  std::int32_t  // src: FO4_PDB (confidence: high) MovementAgentActorAvoider::Priority.iPriority (read and written as the avoidance priority; starts at -1 in both constructors)
+    int32_t priorityTieBreaker;               // 64  std::int32_t  // src: FO4_PDB (confidence: high) MovementAgentActorAvoider::Priority.iTieBreaker (zeroed beside the priority in both constructors)
     uint32_t state;                           // 68  std::uint32_t  // src: FO4_PDB +0x68 (old: unk68)
     unsigned char _pad_6C[0x4];
 
@@ -98,8 +98,8 @@ static_assert(offsetof(MovementAgentActorAvoider, __vftable_IMovementPathManager
 static_assert(offsetof(MovementAgentActorAvoider, __vftable_IMovementQueryActorAvoidance_) == 0x28, "MovementAgentActorAvoider layout");
 static_assert(offsetof(MovementAgentActorAvoider, myID) == 0x30, "MovementAgentActorAvoider layout");
 static_assert(offsetof(MovementAgentActorAvoider, registerInterface) == 0x38, "MovementAgentActorAvoider layout");
-static_assert(offsetof(MovementAgentActorAvoider, pathingRequest) == 0x40, "MovementAgentActorAvoider layout");
+static_assert(offsetof(MovementAgentActorAvoider, request) == 0x40, "MovementAgentActorAvoider layout");
 static_assert(offsetof(MovementAgentActorAvoider, avoidActorsA) == 0x48, "MovementAgentActorAvoider layout");
-static_assert(offsetof(MovementAgentActorAvoider, avoidancePriority) == 0x60, "MovementAgentActorAvoider layout");
-static_assert(offsetof(MovementAgentActorAvoider, unk64) == 0x64, "MovementAgentActorAvoider layout");
+static_assert(offsetof(MovementAgentActorAvoider, priorityPriority) == 0x60, "MovementAgentActorAvoider layout");
+static_assert(offsetof(MovementAgentActorAvoider, priorityTieBreaker) == 0x64, "MovementAgentActorAvoider layout");
 static_assert(offsetof(MovementAgentActorAvoider, state) == 0x68, "MovementAgentActorAvoider layout");

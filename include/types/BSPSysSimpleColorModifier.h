@@ -101,24 +101,24 @@ struct BSPSysSimpleColorModifier : public NiPSysModifier {
 
     // flat union member was: const BSPSysSimpleColorModifier_vtbl* vtbl;   // classhdr: vtable access
 
-    float color1R;                            // 30  // src: GUESS (confidence: high) (Update copies it to particle red before the first color ramp starts)
+    float color1R;                            // 30  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::kColor1.r (start of the first colour, compared, loaded and cloned as one NiColorA)
     float color1G;                            // 34  // src: GUESS (confidence: high) (Update reads it as the green of the first color, at 0x30) (old: color1R)
-    float color1B;                            // 38  // src: GUESS (confidence: high) (Update reads it as the blue of the first color, at 0x30) (old: color1G)
+    float color1B;                            // 38  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::kColor1.b (third part of the first colour)
     float color1A;                            // 3C  // src: GUESS (confidence: high) (Fourth float of the first color; Update takes it as the alpha the fade-in starts from) (old: color1B)
-    float color2R;                            // 40  // src: GUESS (confidence: high) (Start of the second color, loaded as one RGBA; Update reads it as the middle red) (old: color1A)
+    float color2R;                            // 40  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::kColor2.r (start of the second colour, loaded as one NiColorA)
     float color2G;                            // 44  // src: GUESS (confidence: high) (Update reads it as the green of the second color, at 0x40) (old: color2R)
-    float color2B;                            // 48  // src: GUESS (confidence: high) (Update reads it as the blue of the second color, at 0x40) (old: color2G)
+    float color2B;                            // 48  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::kColor2.b (third part of the second colour)
     float color2A;                            // 4C  // src: GUESS (confidence: high) (Fourth float of the second color; Update takes it as the alpha between the two fades) (old: color2B)
-    float color3R;                            // 50  // src: GUESS (confidence: high) (Start of the third color, loaded as one RGBA; Update reads it as the final red) (old: color2A)
+    float color3R;                            // 50  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::kColor3.r (start of the third colour, loaded as one NiColorA)
     float color3G;                            // 54  // src: GUESS (confidence: high) (Update reads it as the green of the third color, at 0x50) (old: color3R)
-    float color3B;                            // 58  // src: GUESS (confidence: high) (Update reads it as the blue of the third color, at 0x50) (old: color3G)
+    float color3B;                            // 58  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::kColor3.b (third part of the third colour)
     float color3A;                            // 5C  // src: GUESS (confidence: high) (Fourth float of the third color; Update takes it as the alpha the fade-out ends at) (old: color3B)
-    float fadeInPct;                          // 60  // src: GUESS (confidence: high) (Update fades alpha in while the age ratio is below it; loaded and saved as a single float) (old: color3A)
-    float fadeOutPct;                         // 64  // src: GUESS (confidence: high) (Update fades alpha out once the age ratio is above it) (old: fadeInPct)
-    float color1EndPct;                       // 68  // src: GUESS (confidence: high) (Update holds the first color below it and starts blending to the second there) (old: fadeOutPct)
-    float color2StartPct;                     // 6C  // src: GUESS (confidence: high) (Update ends the first-to-second color blend at this age ratio) (old: color1EndPct)
-    float color2EndPct;                       // 70  // src: GUESS (confidence: high) (Update starts blending from the second to the third color above this age ratio) (old: color2StartPct)
-    float color3StartPct;                     // 74  // src: GUESS (confidence: high) (Update holds the third color once the age ratio is above it) (old: color2EndPct)
+    float fadeInPct;                          // 60  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::fFadeInPct (first float in load, compare and clone in both games)
+    float fadeOutPct;                         // 64  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::fFadeOutPct (second float in load, compare and clone in both games)
+    float color1EndPct;                       // 68  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::fColor1EndPct (third float in load, compare and clone in both games)
+    float color2StartPct;                     // 6C  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::fColor2StartPct (fourth float in load, compare and clone in both games)
+    float color2EndPct;                       // 70  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::fColor2EndPct (fifth float in load, compare and clone in both games)
+    float color3StartPct;                     // 74  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::fColor3StartPct (sixth float in load, compare and clone in both games)
     uint8_t setupSystem;                      // 78  std::uint8_t  // src: FO4_PDB +0x78
     unsigned char _pad_79[0x7];
 

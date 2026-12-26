@@ -318,7 +318,7 @@ unsigned char BSPathSmootherPOVSearch::SmoothPath(char* start /* src: GUESS (hig
     const auto edgeCount = [&] { return this->edges->unk18; };
     SetCapacity(search->leftPovs, edgeCount());
     SetCapacity(search->rightPovs, edgeCount());
-    const Struct_1407a9f20* const avoided = (const Struct_1407a9f20*)((clib::BSPathingRestrictions*)&this->pathingRequest->restrictions)->avoidNodeArray;
+    const Struct_1407a9f20* const avoided = (const Struct_1407a9f20*)((clib::BSPathingRestrictions*)&this->request->restrictions)->avoidNodeArray;
     SetCapacity(search->avoidNodePovs, avoided ? 2 * avoided->unk10 : 0);
     SetCapacity(search->startEdgeHelperPovs, 2);
     SetCapacity(search->goalEdgeHelperPovs, 2);
@@ -334,7 +334,7 @@ unsigned char BSPathSmootherPOVSearch::SmoothPath(char* start /* src: GUESS (hig
     if (search->End()) sub_14123d430((char*)this, search->End(), &points, &segments);  // the way back to the start
     if (!isComplete) BSPathSmootherPOVSearch_AddIntersectingPOVsAsBadNodes((char*)this);
     if (points.size >= 2) {
-        const auto generator = [&] { return (NodeGenerator*)this->groundPathPathingNodeGenerator; };
+        const auto generator = [&] { return (NodeGenerator*)this->nodeGenerator; };
         PathSegment* const& all = segments.items;
         generator()->GenerateNode(all[0].begin, NiPoint3_ZERO);
         generator()->GenerateNodesForSegment(all[0].begin, all[0].end);
@@ -365,9 +365,9 @@ long long BSPathSmootherPOVSearch::CreatePathingNodes(void* pairs__p, void* skel
     BSPathSmootherPOVSearch* self /* src: GUESS (medium) */ = this;
     Struct_14123b4c0_pairs* pairs /* src: GUESS (low) */ = (Struct_14123b4c0_pairs*)pairs__p;
     Struct_14123b4c0_skeleton* skeleton /* src: GUESS (medium) */ = (Struct_14123b4c0_skeleton*)skeleton__p;
-    void* obj = self->groundPathPathingNodeGenerator;  // src: GUESS (medium)
+    void* obj = self->nodeGenerator;  // src: GUESS (medium)
     (*(void (**)(void*, void*, void*))(*(char**)obj + 0x8))(obj, &skeleton->unk08->unk10, ((char*)NiPoint3_ZERO));
-    obj = self->groundPathPathingNodeGenerator;
+    obj = self->nodeGenerator;
     (*(void (**)(void*, void*, void*))(*(char**)obj + 0x18))(obj, &skeleton->unk08->unk10, &skeleton->unk08->unk38);
     int boneCount = skeleton->unk18;  // src: GUESS (medium)
     unsigned int i = 0;  // src: GUESS (medium)
@@ -385,17 +385,17 @@ long long BSPathSmootherPOVSearch::CreatePathingNodes(void* pairs__p, void* skel
             buf[2] = *(unsigned int*)(bones + 0x60LL * next);
             buf[3] = *(unsigned int*)(bones + 0x60LL * next + 0x4);
             buf[4] = pairScale;
-            obj = self->groundPathPathingNodeGenerator;
+            obj = self->nodeGenerator;
             (*(void (**)(void*, unsigned int*, void*, void*, void*))(*(char**)obj + 0x10))(
                 obj, buf, pair->unk00, bones + offA + 0x38, bones + 0x60LL * next + 0x10);
-            obj = self->groundPathPathingNodeGenerator;
+            obj = self->nodeGenerator;
             (*(void (**)(void*, void*, void*))(*(char**)obj + 0x18))(
                 obj, bones + 0x60LL * next + 0x10, bones + 0x60LL * next + 0x38);
             boneCount = skeleton->unk18;
             i = next;
         } while (next < (unsigned int)(boneCount - 1));
     }
-    obj = self->groundPathPathingNodeGenerator;
+    obj = self->nodeGenerator;
     return (*(long long (**)(void*, void*, void*))(*(char**)obj + 0x8))(
         obj, 0x60LL * (unsigned int)(boneCount - 1) + (char*)((Struct_14123b4c0_unk08*)skeleton->unk08)->unk38, ((char*)NiPoint3_ZERO));
 }

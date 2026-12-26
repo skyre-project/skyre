@@ -11,9 +11,9 @@ struct BSScript__Internal__NativeFunctionStub__CreationParameters {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];                // 08
+    unsigned char objName[0x8];              // 08  // src: FO4_PDB (confidence: high) CreationParameters::sObjName (second string; destructors release the members in the same order)
     unsigned char unk10[0x10];               // 10
     unsigned char unk20[0x18];               // 20
-    unsigned char unk38[0x8];                // 38
+    unsigned char docString[0x8];            // 38  // src: FO4_PDB (confidence: high) CreationParameters::sDocString (string released first in matched destructors)
 };
-static_assert(offsetof(BSScript__Internal__NativeFunctionStub__CreationParameters, unk38) == 0x38, "BSScript__Internal__NativeFunctionStub__CreationParameters layout");
+static_assert(offsetof(BSScript__Internal__NativeFunctionStub__CreationParameters, docString) == 0x38, "BSScript__Internal__NativeFunctionStub__CreationParameters layout");

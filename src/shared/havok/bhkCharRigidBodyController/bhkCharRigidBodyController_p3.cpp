@@ -66,7 +66,7 @@ void bhkCharRigidBodyController::GetPositionImpl(void* outPos__p, bool applyCent
     hkpWorldObject* info2;  // src: GUESS (low)
     bool useInterp = false;  // src: GUESS (medium) (selects interpolated vs stored transform)
 
-    ahkpCharacterRigidBody* agent = this->characterRigidBody;  // src: GUESS (medium)
+    ahkpCharacterRigidBody* agent = this->charRigidBodyCharRigidObject;  // src: GUESS (medium)
     if (agent && hkpCharacterRigidBody_getRigidBody(agent)) {
         shift = *(const __m128*)kVec4_Zero_copy2;
         bhkWorld* world = this->GetWorldImpl();  // src: GUESS (low)
@@ -81,11 +81,11 @@ void bhkCharRigidBodyController::GetPositionImpl(void* outPos__p, bool applyCent
         info = 0;
         info2 = 0;
         if (bUseCharRBExtrapolation_HAVOK) {
-            rb = (char*)this->characterRigidBody;
+            rb = (char*)this->charRigidBodyCharRigidObject;
             if (rb)
                 info = (hkpWorldObject*)hkpCharacterRigidBody_getRigidBody(rb);
             if (info->world) {
-                rb = (char*)this->characterRigidBody;
+                rb = (char*)this->charRigidBodyCharRigidObject;
                 if (rb)
                     info2 = (hkpWorldObject*)hkpCharacterRigidBody_getRigidBody(rb);
                 if (!sub_140b5b240(info2->world))
@@ -93,13 +93,13 @@ void bhkCharRigidBodyController::GetPositionImpl(void* outPos__p, bool applyCent
             }
         }
         if (useInterp) {
-            rb = (char*)this->characterRigidBody;
+            rb = (char*)this->charRigidBodyCharRigidObject;
             if (rb)
                 body = (hkpEntity*)hkpCharacterRigidBody_getRigidBody(rb);
             float blend = hkpWorld_getCurrentPsiTime(body->world);  // src: GUESS (low) (interpolation factor)
             hkSweepTransformUtil_lerp2_AtOffset_0x60(&body->motion, blend, outPosArr);
         } else {
-            rb = (char*)this->characterRigidBody;
+            rb = (char*)this->charRigidBodyCharRigidObject;
             if (rb)
                 body = (hkpEntity*)hkpCharacterRigidBody_getRigidBody(rb);
             outPosArr[0] = *(__m128*)((Struct_14109ae50_body*)body)->unk170;

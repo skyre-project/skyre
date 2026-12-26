@@ -909,6 +909,6 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
             ++i;
         } while (i < this->shadowMapCount);
     }
-    this->cullingPlanesTransformed = 0;
+    this->clipSpacePlanesReady = 0;
     return true;
 }

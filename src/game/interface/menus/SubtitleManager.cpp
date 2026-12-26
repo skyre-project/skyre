@@ -400,9 +400,9 @@ unsigned int SubtitleManager::KillSubtitles() {
     }
     Struct_140984290_owner* lockHolder;  // src: GUESS (low)
     BSAutoLock_BSSpinLock_ctor(&lockHolder, &self->lock);
-    Struct_140984290_list* list = (Struct_140984290_list*)self->subtitles;  // src: GUESS (medium)
+    Struct_140984290_list* list = (Struct_140984290_list*)self->subtitlePriorityArray;  // src: GUESS (medium)
     if (list) {
-        unsigned count = self->subtitleCount;  // src: GUESS (medium)
+        unsigned count = self->subtitlePriorityArraySize;  // src: GUESS (medium)
         if (count) {
             void** entry = (void**)&list->unk08;  // src: GUESS (medium)
             ptrdiff_t remaining = count;  // src: GUESS (medium)
@@ -412,8 +412,8 @@ unsigned int SubtitleManager::KillSubtitles() {
                 --remaining;
             } while (remaining);
         }
-        BSTArrayHeapAllocator_Deallocate(&self->subtitles);
-        self->subtitleCount = 0;
+        BSTArrayHeapAllocator_Deallocate(&self->subtitlePriorityArray);
+        self->subtitlePriorityArraySize = 0;
     }
     Struct_140984290_owner* owner = lockHolder;  // src: GUESS (medium)
     if (owner) {

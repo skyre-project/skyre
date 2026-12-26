@@ -379,7 +379,7 @@ void MiddleHighProcessData::Destruct() {
     Release(this->weaponAnimationCallback);
     ReturnObjectArrayToPool((char*)&this->subGraphIdleManagerRootA, true);
     middle_high_end::Destruct(this->subGraphIdleManagerRootA);
-    BSTArray_Destroy_34e10((char*)&this->animationSets);
+    BSTArray_Destroy_34e10((char*)&this->subGraphHandles);
     Release(this->animationGraphManager);
     ReleaseNi(this->lightingProperty);
     FreeItems(this->commandedActors);
@@ -402,7 +402,7 @@ void MiddleHighProcessData::ResetEntryTable() {
     BSRecursiveLock_Lock(lock, 0);
 
     if (g_pAnimationFileManagerSingleton) {
-        unsigned cnt = this->animationSets.size;  // src: GUESS (medium)
+        unsigned cnt = this->subGraphHandles.size;  // src: GUESS (medium)
         Frame scrap;  // src: GUESS (medium)
         scrap.a0 = 0;
         scrap.data = 0;
@@ -412,19 +412,19 @@ void MiddleHighProcessData::ResetEntryTable() {
         Functor fn1 = { vtbl_1417efb40, &scrap };
         BSTArrayBase_InitialReserve(scrap.base, &fn1, cnt, 8);
         unsigned i = 0;  // src: GUESS (high)
-        if (this->animationSets.size) {
+        if (this->subGraphHandles.size) {
             do {
-                char* tab = (char*)this->animationSets.data;  // src: GUESS (medium)
+                char* tab = (char*)this->subGraphHandles.data;  // src: GUESS (medium)
                 unsigned long long off = (unsigned long long)i << 5;  // src: GUESS (medium)
                 if (*(long long*)(tab + off) && (!((Struct_1407338f0_tab*)((char*)tab + off))->unk18 || i == 3)) {
                     Functor fn2 = { vtbl_1417efb40, &scrap };
                     unsigned idx = BSTArrayBase_AddUninitialized(scrap.base, &fn2, scrap.size, 8);  // src: GUESS (medium)
                     if (idx != 0xFFFFFFFFu)
                         ((long long*)scrap.data)[idx] = *(long long*)(tab + off);
-                    *(long long*)(off + (char*)this->animationSets.data) = 0;
+                    *(long long*)(off + (char*)this->subGraphHandles.data) = 0;
                 }
                 ++i;
-            } while (i < this->animationSets.size);
+            } while (i < this->subGraphHandles.size);
         }
         sub_140be79c0(g_pAnimationFileManagerSingleton, (char*)&scrap);
         *(unsigned int*)&this->requestedLeftHandEquipType = 0xFFFFFFFFu;
@@ -436,11 +436,11 @@ void MiddleHighProcessData::ResetEntryTable() {
     }
 
     unsigned idx = 0;  // src: GUESS (medium)
-    if (this->animationSets.size) {
+    if (this->subGraphHandles.size) {
         do {
             unsigned long long off = (unsigned long long)idx << 5;  // src: GUESS (medium)
-            *(long long*)(off + (char*)this->animationSets.data) = 0;
-            Struct_1407338f0_ent* ent = (Struct_1407338f0_ent*)((char*)this->animationSets.data + off);  // src: GUESS (medium)
+            *(long long*)(off + (char*)this->subGraphHandles.data) = 0;
+            Struct_1407338f0_ent* ent = (Struct_1407338f0_ent*)((char*)this->subGraphHandles.data + off);  // src: GUESS (medium)
             char** list = (char**)ent->unk08;  // src: GUESS (medium)
             if (list) {
                 unsigned n = ent->unk18;  // src: GUESS (medium)
@@ -484,7 +484,7 @@ void MiddleHighProcessData::ResetEntryTable() {
                 ent->unk18 = 0;
             }
             ++idx;
-        } while (idx < this->animationSets.size);
+        } while (idx < this->subGraphHandles.size);
     }
 
     ReturnObjectArrayToPool((char*)&this->subGraphIdleManagerRootA, 1);
@@ -578,7 +578,7 @@ void MiddleHighProcessData::ReleaseEntryTable() {
 MiddleHighProcessData* MiddleHighProcessData::Construct_140732de0() {
     SKD_FN(140732de0);
     using namespace middle_high;
-    Construct(this->unk000);
+    Construct(this->inventoryEventSource);
     sub_1406e01a0((char*)&this->runOncePackage);
     Construct(this->deadDetectList);
     this->refListChairBed.item = nullptr;
@@ -592,7 +592,7 @@ MiddleHighProcessData* MiddleHighProcessData::Construct_140732de0() {
     this->activeEffects = NewEffectList();
     this->animationGraphManager = nullptr;
     this->animationVariableCache = nullptr;
-    ConstructSubGraphs(this->animationSets);
+    ConstructSubGraphs(this->subGraphHandles);
     Construct(this->subGraphIdleManagerRootA);
 
     Clear(this->lock, this->weaponAnimationCallback);
@@ -612,7 +612,7 @@ MiddleHighProcessData* MiddleHighProcessData::Construct_140732de0() {
     this->packageIdleNumber = 0xFFFFFFFF;
     this->reservationSlot = 0xFFFFFFFF;
     this->currentFurnitureMarkerID = 0xFFFFFFFF;
-    Clear(this->tickCount, this->useItem);
+    Clear(this->nextExtraArrow3DUpdate, this->useItem);
     this->loadedLeftHandEquipType = this->loadedRightHandEquipType = 0xFFFF;
     short* const unk308 = (short*)&this->animActionSuccess;
     unk308[0] = 2;
@@ -623,7 +623,7 @@ MiddleHighProcessData* MiddleHighProcessData::Construct_140732de0() {
     ((void (*)(ActorPackage* self))ActorPackage_NullOut)((ActorPackage*)&this->runOncePackage);
     Clear(this->damageRootNode[0], this->damageRootNode[5]);
     unk308[1] = unk308[2] = unk308[3] = -1;
-    for (unsigned int i = 0; i < this->animationSets.size; ++i) ((SubGraphs*)this->animationSets.data)[i].root = nullptr;
+    for (unsigned int i = 0; i < this->subGraphHandles.size; ++i) ((SubGraphs*)this->subGraphHandles.data)[i].root = nullptr;
     return this;
 }
 
@@ -635,22 +635,22 @@ MiddleHighProcessData* MiddleHighProcessData::Construct_140732de0() {
 // sub_140ce0f30(array).
 void MiddleHighProcessData::ClearThreeDynamicArrays() {
     SKD_FN(140735010);  // src: GUESS (confidence: medium) (read off the code: this -> MiddleHighProcessData)
-  if ((long long)this->unk000.pendingUnregisters.data != 0) {
-    EHCALL(BSTArrayHeapAllocator_Deallocate(&this->unk000.pendingUnregisters));
-    this->unk000.pendingUnregisters.size = 0;
+  if ((long long)this->inventoryEventSource.pendingUnregisters.data != 0) {
+    EHCALL(BSTArrayHeapAllocator_Deallocate(&this->inventoryEventSource.pendingUnregisters));
+    this->inventoryEventSource.pendingUnregisters.size = 0;
   }
-  EHCALL(BSTArrayBase_dtor_e0ca0(&this->unk000.pendingUnregisters.size));
-  EHCALL(BSTArrayHeapAllocator_dtor(&this->unk000.pendingUnregisters));
-  if ((long long)this->unk000.pendingRegisters.data != 0) {
-    EHCALL(BSTArrayHeapAllocator_Deallocate(&this->unk000.pendingRegisters));
-    this->unk000.pendingRegisters.size = 0;
+  EHCALL(BSTArrayBase_dtor_e0ca0(&this->inventoryEventSource.pendingUnregisters.size));
+  EHCALL(BSTArrayHeapAllocator_dtor(&this->inventoryEventSource.pendingUnregisters));
+  if ((long long)this->inventoryEventSource.pendingRegisters.data != 0) {
+    EHCALL(BSTArrayHeapAllocator_Deallocate(&this->inventoryEventSource.pendingRegisters));
+    this->inventoryEventSource.pendingRegisters.size = 0;
   }
-  EHCALL(BSTArrayBase_dtor_e0ca0(&this->unk000.pendingRegisters.size));
-  EHCALL(BSTArrayHeapAllocator_dtor(&this->unk000.pendingRegisters));
-  if ((long long)this->unk000.sinks.data != 0) {
+  EHCALL(BSTArrayBase_dtor_e0ca0(&this->inventoryEventSource.pendingRegisters.size));
+  EHCALL(BSTArrayHeapAllocator_dtor(&this->inventoryEventSource.pendingRegisters));
+  if ((long long)this->inventoryEventSource.sinks.data != 0) {
     EHCALL(BSTArrayHeapAllocator_Deallocate(this));
-    this->unk000.sinks.size = 0;
+    this->inventoryEventSource.sinks.size = 0;
   }
-  EHCALL(BSTArrayBase_dtor_e0ca0(&this->unk000.sinks.size));
+  EHCALL(BSTArrayBase_dtor_e0ca0(&this->inventoryEventSource.sinks.size));
   EHCALL(BSTArrayHeapAllocator_dtor(this));
 }

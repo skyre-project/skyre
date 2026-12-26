@@ -231,7 +231,7 @@ __forceinline void setFade(char* holder, char* xoff, float w) {
     h = (char*)((BSTriShape*)holder)->shaderProperty;
     if (!h)
         return;
-    float* q = (float*)&((BSEffectShaderProperty*)h)->unk88;
+    float* q = (float*)&((BSEffectShaderProperty*)h)->externalEmitColor;
     q[0] = *(float*)(xoff);
     q[1] = ((Struct_setFade_xoff*)xoff)->unk04;
     q[2] = ((Struct_setFade_xoff*)xoff)->unk08;

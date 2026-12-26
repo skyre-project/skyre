@@ -52,7 +52,7 @@ char bhkCharRigidBodyController::UpdateCharacterVelocity() {
         scale = 0.0f;
     else
         scale = *(float*)kFloat_1_copy10;
-    sub_140b4d550((char*)hkpCharacterRigidBody_getRigidBody(this->characterRigidBody), scale);
+    sub_140b4d550((char*)hkpCharacterRigidBody_getRigidBody(this->charRigidBodyCharRigidObject), scale);
     __m128 linVel;  // src: GUESS (medium)
     this->GetLinearVelocityImpl(&linVel);
     float dot;  // src: GUESS (low)
@@ -71,7 +71,7 @@ char bhkCharRigidBodyController::UpdateCharacterVelocity() {
 L_call:
     this->SetLinearVelocityImpl(&this->outVelocity);
 L_after: {
-    hkpEntity* ctrlHandle = (hkpEntity*)hkpCharacterRigidBody_getRigidBody(this->characterRigidBody);  // src: GUESS (low)
+    hkpEntity* ctrlHandle = (hkpEntity*)hkpCharacterRigidBody_getRigidBody(this->charRigidBodyCharRigidObject);  // src: GUESS (low)
     if (*sub_140b4b240(ctrlHandle, &dot))
         bhkCharacterController_Reset(this);
 }

@@ -28,6 +28,6 @@ struct BSScript__ByteCode__Argument {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     int32_t type;                            // 00  // src: FO4_PDB (confidence: medium) (BSScript::ByteCode::Argument::kType)
-    int32_t unk04;                           // 04
+    int32_t valBuffer;                       // 04  // src: FO4_PDB (confidence: high) Argument::cValBuffer (value written per type tag in WriteToStorage in both games)
 };
-static_assert(offsetof(BSScript__ByteCode__Argument, unk04) == 0x4, "BSScript__ByteCode__Argument layout");
+static_assert(offsetof(BSScript__ByteCode__Argument, valBuffer) == 0x4, "BSScript__ByteCode__Argument layout");

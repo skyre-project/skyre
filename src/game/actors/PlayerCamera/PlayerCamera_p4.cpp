@@ -193,7 +193,7 @@ void PlayerCamera::StopFurnitureMode(bool force /* src: GUESS (high) */) {
             return;
         }
         u32 idx = 0xffffffff;  // src: GUESS (medium) index of primary in small array
-        u32 n = this->tempReturnStateCount;  // src: GUESS (medium) small-array size
+        u32 n = this->tempReturnStatesSize;  // src: GUESS (medium) small-array size
         for (u32 i = 0; i < n; ++i) {  // src: GUESS (high) loop index
             if (idx != 0xffffffff) break;
             char** d = (this->tempReturnStates.unk00 < 0) ? (char**)&this->tempReturnStates.unk08 : (char**)this->tempReturnStates.unk08;  // src: GUESS (low) small-array data

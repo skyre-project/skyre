@@ -11,19 +11,19 @@ bool BShkbHkxDB__ProjectDBData::BeginInit(unsigned long long* arInitData /* name
     SKD_FN(140bc4d90);
     bool claimed = _InterlockedCompareExchange((volatile long*)&this->loadedState, 3, 2) == 2;  // src: GUESS (high) CAS 2->3 claims init
     if (claimed) {
-        arInitData[0] = (unsigned long long)(&this->unk28);
-        arInitData[7] = (unsigned long long)(&this->unk100);
+        arInitData[0] = (unsigned long long)(&this->handles);
+        arInitData[7] = (unsigned long long)(&this->syncAnimEvents);
         arInitData[1] = (unsigned long long)(&this->animationSlots);
         arInitData[8] = (unsigned long long)(&this->animationUseCounts);
         arInitData[2] = (unsigned long long)(&this->annotatedSlotFlags[0]);
         arInitData[9] = (unsigned long long)(&this->identifier);
-        arInitData[3] = (unsigned long long)(&this->unk70);
+        arInitData[3] = (unsigned long long)(&this->nameToVariableID);
         arInitData[10] = (unsigned long long)(&this->animationBindingSet);
-        arInitData[4] = (unsigned long long)(&this->boneNameMap);
+        arInitData[4] = (unsigned long long)(&this->nameToEventID);
         arInitData[11] = (unsigned long long)(&this->characterPropertyIdMap);
         arInitData[5] = (unsigned long long)(&this->eventNames);
         arInitData[12] = (unsigned long long)(&this->unconstrainedCharacterSetup);
-        arInitData[6] = (unsigned long long)(&this->stateNames);
+        arInitData[6] = (unsigned long long)(&this->possibleStates);
         arInitData[13] = (unsigned long long)(&this->constrainedCharacterSetup);
         return claimed;  // src: GUESS (low)
     }

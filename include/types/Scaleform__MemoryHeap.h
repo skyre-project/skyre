@@ -15,24 +15,24 @@ struct Scaleform__MemoryHeap {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* unk00;                             // 00
     unsigned char _pad_8[0x10];
-    uint64_t unk18;                          // 18
-    int32_t unk20;                           // 20
+    uint64_t selfSize;                       // 18  // src: FO4_PDB (confidence: high) MemoryHeap::SelfSize (cleared in the constructor; in a run with fields that all agree)
+    int32_t refCount;                        // 20  // src: FO4_PDB (confidence: high) MemoryHeap::RefCount (set to 1 by the constructor in both games)
     unsigned char _pad_24[0x4];
-    uint64_t unk28;                          // 28
-    uint64_t unk30;                          // 30
-    int32_t unk38;                           // 38
+    uint64_t ownerThreadId;                  // 28  // src: FO4_PDB (confidence: high) MemoryHeap::OwnerThreadId (gets the current thread ID in AssignToCurrentThread)
+    uint64_t autoRelease;                    // 30  // src: FO4_PDB (confidence: high) MemoryHeap::pAutoRelease (cleared in the constructor; in a run with fields that all agree)
+    int32_t info;                            // 38  // src: FO4_PDB (confidence: medium) MemoryHeap::Info (start of the info block that the constructor zeroes as a whole)
     unsigned char _pad_3C[0x4];
-    uint64_t unk40;                          // 40
-    uint64_t unk48;                          // 48
-    uint64_t unk50;                          // 50
-    uint64_t unk58;                          // 58
-    uint64_t unk60;                          // 60
-    uint64_t unk68;                          // 68
-    uint64_t unk70;                          // 70
+    uint64_t infoMinAlign;                   // 40  // src: FO4_PDB (confidence: high) MemoryHeap::Info.Desc.MinAlign (same order and size inside the zeroed info block)
+    uint64_t infoGranularity;                // 48  // src: FO4_PDB (confidence: high) MemoryHeap::Info.Desc.Granularity (same order and size inside the zeroed info block)
+    uint64_t infoReserve;                    // 50  // src: FO4_PDB (confidence: high) MemoryHeap::Info.Desc.Reserve (same order and size inside the zeroed info block)
+    uint64_t infoThreshold;                  // 58  // src: FO4_PDB (confidence: high) MemoryHeap::Info.Desc.Threshold (same order and size inside the zeroed info block)
+    uint64_t infoLimit;                      // 60  // src: FO4_PDB (confidence: high) MemoryHeap::Info.Desc.Limit (same order and size inside the zeroed info block)
+    uint64_t infoHeapId;                     // 68  // src: FO4_PDB (confidence: high) MemoryHeap::Info.Desc.HeapId (same order and size inside the zeroed info block)
+    uint64_t infoArena;                      // 70  // src: FO4_PDB (confidence: high) MemoryHeap::Info.Desc.Arena (same order and size inside the zeroed info block)
     unsigned char _pad_78[0x10];
-    void* unk88;                             // 88
-    void* unk90;                             // 90
-    unsigned char unk98[0x28];               // 98
+    void* childHeapsPrev;                    // 88  // src: FO4_PDB (confidence: high) MemoryHeap::ChildHeaps.Root.pPrev (first link of the self-linked child heap list in the constructor)
+    void* childHeapsNext;                    // 90  // src: FO4_PDB (confidence: high) MemoryHeap::ChildHeaps.Root.pNext (second link of the self-linked child heap list in the constructor)
+    unsigned char heapLock[0x28];            // 98  // src: FO4_PDB (confidence: high) MemoryHeap::HeapLock (lock constructed here and held in DumpMemoryLeaks)
     uint16_t unkC0;                          // C0
 };
 static_assert(offsetof(Scaleform__MemoryHeap, unkC0) == 0xC0, "Scaleform__MemoryHeap layout");

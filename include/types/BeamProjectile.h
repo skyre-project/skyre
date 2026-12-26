@@ -320,7 +320,7 @@ static_assert(offsetof(BeamProjectile, pad9C) == 0x9C, "BeamProjectile layout");
 static_assert(offsetof(BeamProjectile, impacts) == 0xA0, "BeamProjectile layout");
 static_assert(offsetof(BeamProjectile, followOffset) == 0xB0, "BeamProjectile layout");
 static_assert(offsetof(BeamProjectile, unk0E4) == 0xE4, "BeamProjectile layout");
-static_assert(offsetof(BeamProjectile, phantom) == 0xE8, "BeamProjectile layout");
+static_assert(offsetof(BeamProjectile, collisionObject) == 0xE8, "BeamProjectile layout");
 static_assert(offsetof(BeamProjectile, phantomLock) == 0xF0, "BeamProjectile layout");
 static_assert(offsetof(BeamProjectile, velocity) == 0xF8, "BeamProjectile layout");
 static_assert(offsetof(BeamProjectile, linearVelocity) == 0x104, "BeamProjectile layout");

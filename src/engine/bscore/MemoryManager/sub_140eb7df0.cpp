@@ -56,7 +56,7 @@ extern "C" NiFile* sub_140eb7df0(Archive* self /* src: GUESS (high) */) {
         }
         self->directories_1B8 = 0;
     }
-    DeleteCriticalSection((LPCRITICAL_SECTION)(&self->criticalSection));
+    DeleteCriticalSection((LPCRITICAL_SECTION)(&self->archiveCriticalSection));
     ((Struct_140eb7df0_self*)self)->unk180 = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     return BSFile_Close_beb50((BSFile*)self);

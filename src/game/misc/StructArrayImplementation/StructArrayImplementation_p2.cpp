@@ -50,10 +50,10 @@ long long StructArrayImplementation::_findOrAdd(void* key /* src: GUESS (medium)
     } else {
         intern = 0;
     }
-    if (this->unk18 <= 0)
+    if (this->memberDataSize <= 0)
         return StructArrayImplementation_addMemberByIndex(this, intern);
-    void** slot = (void**)this->unk10;  // src: GUESS (medium)
-    int count = this->unk18;  // src: GUESS (medium)
+    void** slot = (void**)this->memberDataData;  // src: GUESS (medium)
+    int count = this->memberDataSize;  // src: GUESS (medium)
     int i = 0;  // src: GUESS (high)
     while (*slot != intern) {
         ++index;

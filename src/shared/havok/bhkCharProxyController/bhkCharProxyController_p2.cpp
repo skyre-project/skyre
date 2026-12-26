@@ -507,7 +507,7 @@ void bhkCharProxyController::processConstraintsCallback(void* /*proxy*/, void* m
             if (!(this->flags & kSlidesOnSlopes))
                 contact.constraint->extraDownStaticFriction = kGroundDownFriction;
         } else if (bhkCharacterController_IsStep(controller, contact.point)) {
-            if (!this->unk5A8) {
+            if (!this->noStairFixup) {
                 if (!(this->flags & kKeepsStepFriction))
                     contact.constraint->dynamicFriction = 0.0f;
                 this->flags |= kOnStep;

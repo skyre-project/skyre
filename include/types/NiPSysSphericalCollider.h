@@ -106,18 +106,18 @@ struct NiPSysSphericalCollider : public NiPSysCollider {
     float positionX;                          // 54  // src: FNV_XBOX_PDB +0x54 (old: unk54)
     float positionY;                          // 58  // src: FNV_XBOX_PDB +0x58 (old: unk58)
     float positionZ;                          // 5C  // src: FNV_XBOX_PDB +0x5C (old: unk5C)
-    uint8_t cachedColliderWorld[32];          // 60  std::uint8_t [0x20]  // src: GUESS (confidence: high) (compared by UpdateCachedTransforms with the collider object's world transform)
+    uint8_t lastColliderTransform[32];        // 60  std::uint8_t [0x20]  // src: FO4_PDB (confidence: high) NiPSysSphericalCollider::m_kLastColliderTransform (transform compared with the collider object's world transform)
     uint32_t cachedColliderRotate22;          // 80  std::uint32_t  // src: GUESS (confidence: medium) (last rotation element of the cached collider transform of 13 floats)
-    uint32_t unk84;                           // 84  std::uint32_t
-    uint32_t cachedColliderTranslateY;        // 88  std::uint32_t  // src: GUESS (confidence: medium) (middle float of the cached collider translation, after the rotation)
-    uint32_t cachedColliderTranslateZ;        // 8C  std::uint32_t  // src: GUESS (confidence: medium) (last float of the cached collider translation, after the rotation)
-    uint32_t unk90;                           // 90  std::uint32_t
-    uint8_t cachedSystemWorld[32];            // 94  std::uint8_t [0x20]  // src: GUESS (confidence: high) (compared by UpdateCachedTransforms with the particle system's world transform)
+    uint32_t lastColliderTransformTranslateX; // 84  std::uint32_t  // src: FO4_PDB (confidence: high) NiPSysSphericalCollider::m_kLastColliderTransform.m_Translate.x (constructor sets it to minus FLT_MAX in both games)
+    uint32_t lastColliderTransformTranslateY; // 88  std::uint32_t  // src: FO4_PDB (confidence: high) NiPSysSphericalCollider::m_kLastColliderTransform.m_Translate.y (y of the cached collider translation)
+    uint32_t lastColliderTransformTranslateZ; // 8C  std::uint32_t  // src: FO4_PDB (confidence: high) NiPSysSphericalCollider::m_kLastColliderTransform.m_Translate.z (z of the cached collider translation)
+    uint32_t lastColliderTransformScale;      // 90  std::uint32_t  // src: FO4_PDB (confidence: medium) NiPSysSphericalCollider::m_kLastColliderTransform.m_fScale (follows the translation, where the transform keeps its scale)
+    uint8_t lastPSysTransform[32];            // 94  std::uint8_t [0x20]  // src: FO4_PDB (confidence: high) NiPSysSphericalCollider::m_kLastPSysTransform (transform compared with the particle system's world transform)
     uint32_t cachedSystemRotate22;            // B4  std::uint32_t  // src: GUESS (confidence: medium) (last rotation element of the cached system transform of 13 floats)
-    uint32_t unkB8;                           // B8  std::uint32_t
-    uint32_t unkBC;                           // BC  std::uint32_t
-    uint32_t unkC0;                           // C0  std::uint32_t
-    uint32_t unkC4;                           // C4  std::uint32_t
+    uint32_t lastPSysTransformTranslateX;     // B8  std::uint32_t  // src: FO4_PDB (confidence: high) NiPSysSphericalCollider::m_kLastPSysTransform.m_Translate.x (constructor sets it to minus FLT_MAX in both games)
+    uint32_t lastPSysTransformTranslateY;     // BC  std::uint32_t  // src: FO4_PDB (confidence: high) NiPSysSphericalCollider::m_kLastPSysTransform.m_Translate.y (y of the cached system translation)
+    uint32_t lastPSysTransformTranslateZ;     // C0  std::uint32_t  // src: FO4_PDB (confidence: high) NiPSysSphericalCollider::m_kLastPSysTransform.m_Translate.z (z of the cached system translation)
+    uint32_t lastPSysTransformScale;          // C4  std::uint32_t  // src: FO4_PDB (confidence: medium) NiPSysSphericalCollider::m_kLastPSysTransform.m_fScale (follows the translation, where the transform keeps its scale)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char* CreateClone(char* ctx /* src: GUESS (low) */); // sub_140fba140
@@ -155,15 +155,15 @@ static_assert(offsetof(NiPSysSphericalCollider, radiusSq) == 0x50, "NiPSysSpheri
 static_assert(offsetof(NiPSysSphericalCollider, positionX) == 0x54, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, positionY) == 0x58, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, positionZ) == 0x5C, "NiPSysSphericalCollider layout");
-static_assert(offsetof(NiPSysSphericalCollider, cachedColliderWorld) == 0x60, "NiPSysSphericalCollider layout");
+static_assert(offsetof(NiPSysSphericalCollider, lastColliderTransform) == 0x60, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, cachedColliderRotate22) == 0x80, "NiPSysSphericalCollider layout");
-static_assert(offsetof(NiPSysSphericalCollider, unk84) == 0x84, "NiPSysSphericalCollider layout");
-static_assert(offsetof(NiPSysSphericalCollider, cachedColliderTranslateY) == 0x88, "NiPSysSphericalCollider layout");
-static_assert(offsetof(NiPSysSphericalCollider, cachedColliderTranslateZ) == 0x8C, "NiPSysSphericalCollider layout");
-static_assert(offsetof(NiPSysSphericalCollider, unk90) == 0x90, "NiPSysSphericalCollider layout");
-static_assert(offsetof(NiPSysSphericalCollider, cachedSystemWorld) == 0x94, "NiPSysSphericalCollider layout");
+static_assert(offsetof(NiPSysSphericalCollider, lastColliderTransformTranslateX) == 0x84, "NiPSysSphericalCollider layout");
+static_assert(offsetof(NiPSysSphericalCollider, lastColliderTransformTranslateY) == 0x88, "NiPSysSphericalCollider layout");
+static_assert(offsetof(NiPSysSphericalCollider, lastColliderTransformTranslateZ) == 0x8C, "NiPSysSphericalCollider layout");
+static_assert(offsetof(NiPSysSphericalCollider, lastColliderTransformScale) == 0x90, "NiPSysSphericalCollider layout");
+static_assert(offsetof(NiPSysSphericalCollider, lastPSysTransform) == 0x94, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, cachedSystemRotate22) == 0xB4, "NiPSysSphericalCollider layout");
-static_assert(offsetof(NiPSysSphericalCollider, unkB8) == 0xB8, "NiPSysSphericalCollider layout");
-static_assert(offsetof(NiPSysSphericalCollider, unkBC) == 0xBC, "NiPSysSphericalCollider layout");
-static_assert(offsetof(NiPSysSphericalCollider, unkC0) == 0xC0, "NiPSysSphericalCollider layout");
-static_assert(offsetof(NiPSysSphericalCollider, unkC4) == 0xC4, "NiPSysSphericalCollider layout");
+static_assert(offsetof(NiPSysSphericalCollider, lastPSysTransformTranslateX) == 0xB8, "NiPSysSphericalCollider layout");
+static_assert(offsetof(NiPSysSphericalCollider, lastPSysTransformTranslateY) == 0xBC, "NiPSysSphericalCollider layout");
+static_assert(offsetof(NiPSysSphericalCollider, lastPSysTransformTranslateZ) == 0xC0, "NiPSysSphericalCollider layout");
+static_assert(offsetof(NiPSysSphericalCollider, lastPSysTransformScale) == 0xC4, "NiPSysSphericalCollider layout");

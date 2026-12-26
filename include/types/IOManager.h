@@ -58,19 +58,19 @@ struct IOManager : public BSTaskManager {
 
     // flat union member was: const IOManager_vtbl* vtbl;                   // classhdr: vtable access
 
-    clib::BSTArray<void> entryDatabases;      // C0  BSTArray<void>  // src: GUESS (confidence: high) (resource entry databases appended at setup; deferred jobs run on each)
-    uint32_t taskThreadID;                    // D8  std::uint32_t  // src: GUESS (confidence: high) (compared with GetCurrentThreadId; other threads pause the manager first)
+    clib::BSTArray<void> resourceDBA;         // C0  BSTArray<void>  // src: FO4_PDB (confidence: high) IOManager::ResourceDBA (array built in the constructor and walked when requeueing priorities)
+    uint32_t ioManagerThreadID;               // D8  std::uint32_t  // src: FO4_PDB (confidence: high) IOManager::iIOManagerThreadID (compared with the current thread id before pausing, in matched functions)
     unsigned char _pad_DC[0x4];
-    SynchronizedPriorityQueue* postProcessQueue; // E0  (retail code: SynchronizedPriorityQueue)  // src: GUESS (confidence: high) (finished tasks are queued here and UpdateQueue pops them to PostProcess)
-    int32_t loadQueuedPriority;               // E8  std::int32_t  // src: GUESS (confidence: medium) (set to the priority while LoadQueuedPriority runs, 6 otherwise)
+    SynchronizedPriorityQueue* postProcessQueue; // E0  (retail code: SynchronizedPriorityQueue)  // src: FO4_PDB (confidence: high) IOManager::PostProcessQueue (finished tasks popped in UpdateQueue and removed by CancelAllTasks)
+    int32_t loadingQueuedPriority;            // E8  std::int32_t  // src: FO4_PDB (confidence: high) IOManager::eLoadingQueuedPriority (holds the priority during LoadQueuedPriority; checked in AddTask)
     unsigned char _pad_EC[0x4];
-    void* pendingCountCallback;               // F0  // src: GUESS (confidence: high) (its return is added to the pending work count in LoadQueuedPriority)
+    void* getExternalCountCallback;           // F0  // src: FO4_PDB (confidence: high) IOManager::pGetExternalCountCallback (its return is added to the pending work count in LoadQueuedPriority)
     void* taskProcessedCallback;              // F8  // src: GUESS (confidence: high) (called after each task post-processed in UpdateQueue)
-    void* updateQueueCallback;                // 100  // src: GUESS (confidence: high) (called at the start of UpdateQueue, its result is returned)
-    void* loadProgressCallback;               // 108  // src: GUESS (confidence: high) (called with a percentage of finished work while LoadQueuedPriority loops)
-    uint64_t loadQueuedStartCallback;         // 110  std::uint64_t  // src: GUESS (confidence: medium) (function called at the start of LoadQueuedPriority)
-    void* pauseCallback;                      // 118  // src: GUESS (confidence: high) (installed by ModelLoader, called by Pause and before requeueing)
-    void* resumeCallback;                     // 120  // src: GUESS (confidence: high) (installed by ModelLoader, called by Resume and after requeueing)
+    void* updateSecondaryQueueCallback;       // 100  // src: FO4_PDB (confidence: high) IOManager::pUpdateSecondaryQueueCallback (called at the start of UpdateQueue and its result kept)
+    void* loadQueuedPriorityCallback;         // 108  // src: FO4_PDB (confidence: high) IOManager::pLoadQueuedPriorityCallback (called during and after the LoadQueuedPriority loop; same setup order)
+    uint64_t loadQueuedPriorityStartedCallback; // 110  std::uint64_t  // src: FO4_PDB (confidence: high) IOManager::pLoadQueuedPriorityStartedCallback (called once when LoadQueuedPriority finds work, before requeueing)
+    void* pauseCallback;                      // 118  // src: FO4_PDB (confidence: high) IOManager::pPauseCallback (called after the task thread is paused, in Pause and when requeueing)
+    void* resumeCallback;                     // 120  // src: FO4_PDB (confidence: high) IOManager::pResumeCallback (called after the task thread resumes, in Resume and when requeueing)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD IOManager* Construct();                  // sub_140fc6710
@@ -116,14 +116,14 @@ static_assert(offsetof(IOManager, pauseCount) == 0xA4, "IOManager layout");
 static_assert(offsetof(IOManager, workerThreadCount) == 0xA8, "IOManager layout");
 static_assert(offsetof(IOManager, unkB0) == 0xB0, "IOManager layout");
 static_assert(offsetof(IOManager, pendingTaskCount) == 0xB8, "IOManager layout");
-static_assert(offsetof(IOManager, entryDatabases) == 0xC0, "IOManager layout");
-static_assert(offsetof(IOManager, taskThreadID) == 0xD8, "IOManager layout");
+static_assert(offsetof(IOManager, resourceDBA) == 0xC0, "IOManager layout");
+static_assert(offsetof(IOManager, ioManagerThreadID) == 0xD8, "IOManager layout");
 static_assert(offsetof(IOManager, postProcessQueue) == 0xE0, "IOManager layout");
-static_assert(offsetof(IOManager, loadQueuedPriority) == 0xE8, "IOManager layout");
-static_assert(offsetof(IOManager, pendingCountCallback) == 0xF0, "IOManager layout");
+static_assert(offsetof(IOManager, loadingQueuedPriority) == 0xE8, "IOManager layout");
+static_assert(offsetof(IOManager, getExternalCountCallback) == 0xF0, "IOManager layout");
 static_assert(offsetof(IOManager, taskProcessedCallback) == 0xF8, "IOManager layout");
-static_assert(offsetof(IOManager, updateQueueCallback) == 0x100, "IOManager layout");
-static_assert(offsetof(IOManager, loadProgressCallback) == 0x108, "IOManager layout");
-static_assert(offsetof(IOManager, loadQueuedStartCallback) == 0x110, "IOManager layout");
+static_assert(offsetof(IOManager, updateSecondaryQueueCallback) == 0x100, "IOManager layout");
+static_assert(offsetof(IOManager, loadQueuedPriorityCallback) == 0x108, "IOManager layout");
+static_assert(offsetof(IOManager, loadQueuedPriorityStartedCallback) == 0x110, "IOManager layout");
 static_assert(offsetof(IOManager, pauseCallback) == 0x118, "IOManager layout");
 static_assert(offsetof(IOManager, resumeCallback) == 0x120, "IOManager layout");

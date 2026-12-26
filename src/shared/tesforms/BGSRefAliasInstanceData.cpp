@@ -94,7 +94,7 @@ void BGSRefAliasInstanceData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (
             }
         }
     done:
-        outPair->unk10 = found;
+        outPair->instancedPackages = found;
     }
 }
 

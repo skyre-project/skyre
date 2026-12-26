@@ -30,7 +30,7 @@ int32_t StartSpellHelpers__SpellEffectGatherFunctor::Accept(ActiveEffect* candid
     // +0x8 is the collection the matching candidate is pushed into
     if (candidate && (long long)candidate->spell == this->spell &&
         (((Struct_1405d4670_candidate*)candidate)->unk7E & 1) == 0)
-        BSTArray_Add_d4ad0(&this->gatheredEffects, &candidateCopy);
+        BSTArray_Add_d4ad0(&this->results, &candidateCopy);
     return 1;
 }
 
@@ -40,15 +40,15 @@ StartSpellHelpers__SpellEffectGatherFunctor* StartSpellHelpers__SpellEffectGathe
     SKD_FN(1405d49e0);
     try {
         Opaque_1405d49e0_tail* tail;  // src: GUESS (low)
-        if (*(void**)&this->gatheredEffects) {
-            BSTArrayHeapAllocator_Deallocate((void**)&this->gatheredEffects);
-            tail = (Opaque_1405d49e0_tail*)(&this->gatheredEffects.size);
-            this->gatheredEffects.size = 0;
+        if (*(void**)&this->results) {
+            BSTArrayHeapAllocator_Deallocate((void**)&this->results);
+            tail = (Opaque_1405d49e0_tail*)(&this->results.size);
+            this->results.size = 0;
         } else {
-            tail = (Opaque_1405d49e0_tail*)(&this->gatheredEffects.size);
+            tail = (Opaque_1405d49e0_tail*)(&this->results.size);
         }
         BSTArrayBase_dtor_e0ca0(tail);
-        BSTArrayHeapAllocator_dtor(&this->gatheredEffects);
+        BSTArrayHeapAllocator_dtor(&this->results);
         (*(void**)this) = MagicTarget_ForEachActiveEffectVisitor_vftable;
         // flag bit 0 requests a sized delete of the 0x28-byte object
         if ((flags & 1) != 0)

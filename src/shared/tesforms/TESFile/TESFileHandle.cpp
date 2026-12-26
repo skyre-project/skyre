@@ -161,7 +161,7 @@ unsigned TESFileHandle::LoadHeader(TESFile* original) {
     const unsigned int kHeader = 1, kGroup = 2;  // src: COMMONLIB (FormType)
     while (HasRecord(file) && TESForm_GetFormTypeFromFormString(file->currentform.form) == kHeader) file->SeekNextForm(true, false);
     const unsigned char first = HasRecord(file) ? (unsigned char)TESForm_GetFormTypeFromFormString(file->currentform.form) : 0;
-    file->hasGroupedRecords = first == 0 || first == kGroup;
+    file->hasGroups = first == 0 || first == kGroup;
     TESFile_TESRewind(file, true);
     return kNoError;
 }

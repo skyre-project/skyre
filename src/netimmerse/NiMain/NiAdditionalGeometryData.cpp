@@ -275,7 +275,7 @@ void NiAdditionalGeometryData::LoadBinary(NiStream* a2__p /* src: GUESS (low) */
         ret = rdl(stream, &scratch, 1, &readSize);
         *(int*)&stream->_absoluteCurrentPos += (int)ret;
         if ((unsigned char)scratch)
-            return (void)(NiAdditionalGeometryData_NiAGDDataBlock_LoadBinary((char*)&this->dataBlockSize, (char*)a2, this->dataStreamEntries,
+            return (void)(NiAdditionalGeometryData_NiAGDDataBlock_LoadBinary((char*)&this->dataBlockDataBlockSize, (char*)a2, this->dataStreamEntries,
                                                                              this->dataStreamCount, this->vertexCount));
     }
     return;  // src: GUESS (low)
@@ -317,11 +317,11 @@ void NiAdditionalGeometryData::SaveBinary(NiStream* stream /* src: GUESS (medium
     uint32_t one = 1;  // src: GUESS (medium) written as a constant version/flag word
     WriteStream(stream, &one, 4, 4);
 
-    bool hasExtra = this->dataBlock != nullptr;  // src: GUESS (medium) presence of nested data
+    bool hasExtra = this->dataBlockPucDataBlock != nullptr;  // src: GUESS (medium) presence of nested data
     WriteStream(stream, &hasExtra, 1, 1);
 
     if (hasExtra) {
-        NiAdditionalGeometryData_NiAGDDataBlock_SaveBinary(&this->dataBlockSize, stream, this->dataStreamEntries, this->dataStreamCount, this->vertexCount);
+        NiAdditionalGeometryData_NiAGDDataBlock_SaveBinary(&this->dataBlockDataBlockSize, stream, this->dataStreamEntries, this->dataStreamCount, this->vertexCount);
     }
 }
 
@@ -357,10 +357,10 @@ bool NiAdditionalGeometryData::IsEqual(NiObject* other__p /* src: GUESS (high) *
             idx++;
         } while (idx < n);
     }
-    unsigned int sz = this->dataBlockSize;  // src: GUESS (medium) (blob size)
-    if (sz != other->dataBlockSize)
+    unsigned int sz = this->dataBlockDataBlockSize;  // src: GUESS (medium) (blob size)
+    if (sz != other->dataBlockDataBlockSize)
         return 1;
-    if (crt_memcmp(this->dataBlock, other->dataBlock, sz) == 0)
+    if (crt_memcmp(this->dataBlockPucDataBlock, other->dataBlockPucDataBlock, sz) == 0)
         return 0;
     return 1;
 }
@@ -371,13 +371,13 @@ void** NiAdditionalGeometryData::Destruct() {
     SKD_FN(140f1c110);
     try {
         *(void***)this = (void**)NiAdditionalGeometryData_vftable;
-        char* owned = (char*)this->dataBlock;  // src: GUESS (medium)
-        if (owned && this->ownsDataBlock)
+        char* owned = (char*)this->dataBlockPucDataBlock;  // src: GUESS (medium)
+        if (owned && this->dataBlockOwnData)
             crt_NiFree(owned);
-        this->dataBlock = 0;
-        this->dataBlockSize = 0;
-        *(unsigned short*)&this->unk31 = 0;
-        this->ownsDataBlock = 0;
+        this->dataBlockPucDataBlock = 0;
+        this->dataBlockDataBlockSize = 0;
+        *(unsigned short*)&this->dataBlockBsHeap = 0;
+        this->dataBlockOwnData = 0;
         unsigned index = 0;  // src: GUESS (medium)
         unsigned char count = (unsigned char)(char)this->dataStreamCount;  // src: GUESS (medium)
         unsigned char prevCount;  // src: GUESS (medium)
@@ -418,13 +418,13 @@ void** NiAdditionalGeometryData::Destruct() {
 NiAdditionalGeometryData* NiAdditionalGeometryData::DeletingDtor(char flags /* src: GUESS (medium) */) {
     SKD_FN(140f1d5e0);
     *(void**)this = NiAdditionalGeometryData_vftable;
-    char* ownedBuf = (char*)this->dataBlock;  // src: GUESS (medium)
-    if (ownedBuf && this->ownsDataBlock)
+    char* ownedBuf = (char*)this->dataBlockPucDataBlock;  // src: GUESS (medium)
+    if (ownedBuf && this->dataBlockOwnData)
         crt_NiFree(ownedBuf);
-    this->dataBlock = 0;
-    this->dataBlockSize = 0;
-    *(unsigned short*)&this->unk31 = 0;
-    this->ownsDataBlock = 0;
+    this->dataBlockPucDataBlock = 0;
+    this->dataBlockDataBlockSize = 0;
+    *(unsigned short*)&this->dataBlockBsHeap = 0;
+    this->dataBlockOwnData = 0;
     unsigned int i = 0;  // src: GUESS (high)
     unsigned char count = this->dataStreamCount;  // src: GUESS (medium)
     if (count) {
@@ -472,9 +472,9 @@ NiAdditionalGeometryData* NiAdditionalGeometryData::CreateObject() {
     NiObject_ctor(geomData);  // src: GUESS (low)
     NiAdditionalGeometryData* geom = (NiAdditionalGeometryData*)geomData;  // src: GUESS (low)
     *(void**)geom = NiAdditionalGeometryData_vftable;
-    geom->dataBlockSize = 0;
-    geom->dataBlock = nullptr;
-    *(short*)&geom->ownsDataBlock = 0;
+    geom->dataBlockDataBlockSize = 0;
+    geom->dataBlockPucDataBlock = nullptr;
+    *(short*)&geom->dataBlockOwnData = 0;
     geom->unk32 = 0;
     *(void**)&geom->revID = nullptr;
     geom->dataStreamEntries = nullptr;
@@ -487,30 +487,30 @@ char NiAdditionalGeometryData::SetDataBlock(const void* data /* src: GUESS (medi
     SKD_FN(140f1c210);
     NiAdditionalGeometryData* self /* src: GUESS (medium) */ = this;
     unsigned long long size64 = size;  // src: GUESS (medium)
-    if (self->dataBlockSize != size) {
+    if (self->dataBlockDataBlockSize != size) {
         // release the old buffer if this slot owned it
-        char* oldBuf = (char*)self->dataBlock;  // src: GUESS (medium)
-        if (oldBuf && self->ownsDataBlock)
+        char* oldBuf = (char*)self->dataBlockPucDataBlock;  // src: GUESS (medium)
+        if (oldBuf && self->dataBlockOwnData)
             ((void (*)(const char* a))crt_NiFree)(oldBuf);
-        self->dataBlock = 0;
-        self->dataBlockSize = 0;
-        *(unsigned short*)&self->unk31 = 0;  // src: GUESS (confidence: low) (read off the code: member NiAdditionalGeometryData)
-        self->ownsDataBlock = 0;
+        self->dataBlockPucDataBlock = 0;
+        self->dataBlockDataBlockSize = 0;
+        *(unsigned short*)&self->dataBlockBsHeap = 0;  // src: GUESS (confidence: low) (read off the code: member NiAdditionalGeometryData)
+        self->dataBlockOwnData = 0;
     }
-    if (!self->dataBlock) {
+    if (!self->dataBlockPucDataBlock) {
         if (owned) {
             // allocate a private copy of the caller's data
-            self->unk31 = 0;
+            self->dataBlockBsHeap = 0;
             void* newBuf = (void*)crt_NiMalloc(size64);  // src: GUESS (medium)
             const void* newBufConst = newBuf;  // src: GUESS (medium)
             if (data)
                 crt_memcpy(newBuf, data, size64);
             data = newBufConst;
         }
-        self->dataBlockSize = size64;
-        *(const void**)&self->dataBlock = data;
+        self->dataBlockDataBlockSize = size64;
+        *(const void**)&self->dataBlockPucDataBlock = data;
     }
-    self->ownsDataBlock = owned;
+    self->dataBlockOwnData = owned;
     return 1;
 }
 
@@ -518,13 +518,13 @@ char NiAdditionalGeometryData::SetDataBlock(const void* data /* src: GUESS (medi
 char NiAdditionalGeometryData::RemoveDataBlock(char clearRecords /* src: GUESS (medium) */) {
     SKD_FN(140f1c2f0);
     NiAdditionalGeometryData* self /* src: GUESS (medium) */ = this;
-    Opaque_140f1c2f0_owned* owned = (Opaque_140f1c2f0_owned*)self->dataBlock;  // src: GUESS (medium)
-    if (owned && self->ownsDataBlock)
+    Opaque_140f1c2f0_owned* owned = (Opaque_140f1c2f0_owned*)self->dataBlockPucDataBlock;  // src: GUESS (medium)
+    if (owned && self->dataBlockOwnData)
         ((void (*)(const char* obj /* src: GUESS (low) */))crt_NiFree)((char*)owned);
-    self->dataBlock = 0;
-    self->dataBlockSize = 0;
-    (*(short*)&self->unk31) = 0;
-    self->ownsDataBlock = 0;
+    self->dataBlockPucDataBlock = 0;
+    self->dataBlockDataBlockSize = 0;
+    (*(short*)&self->dataBlockBsHeap) = 0;
+    self->dataBlockOwnData = 0;
     if (clearRecords) {
         unsigned char count = self->dataStreamCount;  // src: GUESS (medium)
         unsigned int i = 0;  // src: GUESS (medium)

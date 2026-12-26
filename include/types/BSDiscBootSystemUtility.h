@@ -26,7 +26,7 @@ struct BSDiscBootSystemUtility {
 
     // flat union member was: const BSDiscBootSystemUtility_vtbl* vtbl;     // classhdr: vtable access
 
-    uint8_t titleID;                          // 08  std::uint8_t  // src: GUESS (confidence: medium) (filled from the string that fills leadTitleID, but only while empty)
+    uint8_t titleID;                          // 08  std::uint8_t  // src: FO4_PDB (confidence: high) BSDiscBootSystemUtility::cTitleID (filled only while empty, just before the lead title id, in Initialize)
     unsigned char _pad_9[0x3F];
     uint8_t leadTitleID[68];                  // 48  std::uint8_t [0x44]  // src: FO4_PDB (confidence: medium) BSDiscBootSystemUtility::cLeadTitleID (old: unk48)
     uint32_t parentalLevel;                   // 8C  std::uint32_t  // src: FO4_PDB +0x8C (old: unk8C)

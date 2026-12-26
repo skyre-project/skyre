@@ -28,12 +28,12 @@ extern "C" void* sub_140c5e580(hkDataClassDict* self, char flags) {
     hkDataClassDict* p = self;
     (*(void**)p) = DAT_141a17618;
     hkDataClassDict_selfDestruct(self);
-    Struct_140c5e580_r* r = (Struct_140c5e580_r*)(void*)p->unk28;
+    Struct_140c5e580_r* r = (Struct_140c5e580_r*)(void*)p->parent;
     if (r) {
         if (--r->unk0C == 0)
             (*(void (**)(void*, int))(r->unk00))(r, 1);
     }
-    p->unk28 = 0;
+    p->parent = 0;
     char* q = (char*)*(void**)&p->unk18;
     if (q)
         hkReferencedObject_RemoveReference((RefObj*)q);

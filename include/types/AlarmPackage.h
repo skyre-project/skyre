@@ -110,8 +110,8 @@ struct AlarmPackage : public TESPackage {
 
     // flat union member was: const AlarmPackage_vtbl* vtbl;                // classhdr: vtable access
 
-    int64_t firstCrime;                       // E0  std::int64_t  // src: GUESS (confidence: medium) (item of the embedded crime list head, set by AddCrime and searched by IsCrimeInList)
-    AlarmEntryNode* nextCrimeNode;            // E8  (retail code: AlarmEntryNode)  // src: GUESS (confidence: medium) (link from the embedded crime list head to the further nodes)
+    int64_t crimes;                           // E0  std::int64_t  // src: FO4_PDB (confidence: high) AlarmPackage::Crimes (list head item in AddCrime, LoadGame and IsCrimeInList)
+    AlarmEntryNode* crimesNext;               // E8  (retail code: AlarmEntryNode)  // src: FO4_PDB (confidence: high) AlarmPackage::Crimes.m_pkNext (list head next link in AddCrime, LoadGame and Copy)
     uint8_t forceGreet;                       // F0  std::uint8_t  // src: FO4_PDB (confidence: medium) AlarmPackage::bForceGreet (old: unkF0)
     unsigned char _pad_F1[0x7];
 
@@ -150,6 +150,6 @@ static_assert(offsetof(AlarmPackage, onEnd) == 0x98, "AlarmPackage layout");
 static_assert(offsetof(AlarmPackage, onChange) == 0xB8, "AlarmPackage layout");
 static_assert(offsetof(AlarmPackage, procedureType) == 0xD8, "AlarmPackage layout");
 static_assert(offsetof(AlarmPackage, refCount) == 0xDC, "AlarmPackage layout");
-static_assert(offsetof(AlarmPackage, firstCrime) == 0xE0, "AlarmPackage layout");
-static_assert(offsetof(AlarmPackage, nextCrimeNode) == 0xE8, "AlarmPackage layout");
+static_assert(offsetof(AlarmPackage, crimes) == 0xE0, "AlarmPackage layout");
+static_assert(offsetof(AlarmPackage, crimesNext) == 0xE8, "AlarmPackage layout");
 static_assert(offsetof(AlarmPackage, forceGreet) == 0xF0, "AlarmPackage layout");

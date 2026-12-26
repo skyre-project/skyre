@@ -64,12 +64,12 @@ struct BSGraphics__Renderer {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x30];
-    char wantsFullScreen;                    // 30  // src: GUESS (confidence: medium) (same byte ResizeWindow sets; gates leaving full screen on deactivation)
+    char appFullScreen;                      // 30  // src: FO4_PDB (confidence: high) Renderer::Data.bAppFullScreen (set in ResizeWindow and gates leaving full screen in SetWindowActiveState)
     unsigned char _pad_31[0x1];
     char unk32;                              // 32
     unsigned char _pad_33[0x15];
-    void* device;                            // 48  // src: GUESS (confidence: high) (used as the ID3D11Device for CreateBuffer and texture creation)
-    void* deviceContext;                     // 50  // src: GUESS (confidence: high) (passed with the device to CaptureTexture as the D3D11 context)
+    void* device;                            // 48  // src: FO4_PDB (confidence: high) Renderer::Data.pDevice (passed as the device to CaptureTexture in both games)
+    void* context;                           // 50  // src: FO4_PDB (confidence: high) Renderer::Data.pContext (passed as the context to CaptureTexture in both games)
     uint64_t windowHandle;                   // 58  // src: GUESS (confidence: high) (HWND passed to ShowWindow and compared with the foreground window)
     unsigned char _pad_60[0x10];
     void* swapChain;                         // 70  // src: GUESS (confidence: high) (SetFullscreenState of the swap chain is called on it)

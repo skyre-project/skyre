@@ -81,12 +81,12 @@ struct VariableIntArrayImplementation : public hkDataArrayImpl {
 
     int32_t arrayType;                        // 10  std::int32_t  // src: FO4_PDB +0x10 (old: unk10)
     unsigned char _pad_14[0x4];
-    uint64_t intValues;                       // 18  std::uint64_t  // src: GUESS (confidence: high) (4-byte element array written by setInt and grown by setSize)
-    uint32_t intCount;                        // 20  std::uint32_t  // src: GUESS (confidence: high) (element count of the 4-byte array, updated by setSize and cleared)
-    int32_t intCapacityAndFlags;              // 24  std::int32_t  // src: GUESS (confidence: high) (low 30 bits capacity, high bit means the 4-byte array is not freed)
-    void* int64Values;                        // 28  // src: GUESS (confidence: high) (8-byte element array written by setInt64 and grown by setSize)
-    uint32_t int64Count;                      // 30  std::uint32_t  // src: GUESS (confidence: high) (element count of the 8-byte array, updated by setSize and cleared)
-    int32_t int64CapacityAndFlags;            // 34  std::int32_t  // src: GUESS (confidence: high) (low 30 bits capacity, high bit means the 8-byte array is not freed)
+    uint64_t int32ArrayData;                  // 18  std::uint64_t  // src: FO4_PDB (confidence: high) VariableIntArrayImplementation::m_int32Array.m_data (4-byte element array written by setInt, grown by setSize, freed in the destructor)
+    uint32_t int32ArraySize;                  // 20  std::uint32_t  // src: FO4_PDB (confidence: high) VariableIntArrayImplementation::m_int32Array.m_size (count of the 4-byte array updated by setSize and cleared)
+    int32_t int32ArrayCapacityAndFlags;       // 24  std::int32_t  // src: FO4_PDB (confidence: high) VariableIntArrayImplementation::m_int32Array.m_capacityAndFlags (capacity and flag word of the 4-byte array tested before growing and freeing)
+    void* int64ArrayData;                     // 28  // src: FO4_PDB (confidence: high) VariableIntArrayImplementation::m_int64Array.m_data (8-byte element array written by setInt64 and grown by setSize)
+    uint32_t int64ArraySize;                  // 30  std::uint32_t  // src: FO4_PDB (confidence: high) VariableIntArrayImplementation::m_int64Array.m_size (count of the 8-byte array updated by setSize and cleared)
+    int32_t int64ArrayCapacityAndFlags;       // 34  std::int32_t  // src: FO4_PDB (confidence: high) VariableIntArrayImplementation::m_int64Array.m_capacityAndFlags (capacity and flag word of the 8-byte array tested before growing and freeing)
     void* allocator;                          // 38  // src: GUESS (confidence: high) (Havok memory allocator used to grow and free both arrays)
     uint8_t assigned;                         // 40  std::uint8_t  // src: FO4_PDB +0x40 (old: unk40)
     unsigned char _pad_41[0x7];
@@ -107,11 +107,11 @@ struct VariableIntArrayImplementation : public hkDataArrayImpl {
 static_assert(sizeof(VariableIntArrayImplementation) == 0x48, "VariableIntArrayImplementation layout");
 static_assert(offsetof(VariableIntArrayImplementation, hkDataRefCounted::memSize) == 0x08, "VariableIntArrayImplementation layout");
 static_assert(offsetof(VariableIntArrayImplementation, arrayType) == 0x10, "VariableIntArrayImplementation layout");
-static_assert(offsetof(VariableIntArrayImplementation, intValues) == 0x18, "VariableIntArrayImplementation layout");
-static_assert(offsetof(VariableIntArrayImplementation, intCount) == 0x20, "VariableIntArrayImplementation layout");
-static_assert(offsetof(VariableIntArrayImplementation, intCapacityAndFlags) == 0x24, "VariableIntArrayImplementation layout");
-static_assert(offsetof(VariableIntArrayImplementation, int64Values) == 0x28, "VariableIntArrayImplementation layout");
-static_assert(offsetof(VariableIntArrayImplementation, int64Count) == 0x30, "VariableIntArrayImplementation layout");
-static_assert(offsetof(VariableIntArrayImplementation, int64CapacityAndFlags) == 0x34, "VariableIntArrayImplementation layout");
+static_assert(offsetof(VariableIntArrayImplementation, int32ArrayData) == 0x18, "VariableIntArrayImplementation layout");
+static_assert(offsetof(VariableIntArrayImplementation, int32ArraySize) == 0x20, "VariableIntArrayImplementation layout");
+static_assert(offsetof(VariableIntArrayImplementation, int32ArrayCapacityAndFlags) == 0x24, "VariableIntArrayImplementation layout");
+static_assert(offsetof(VariableIntArrayImplementation, int64ArrayData) == 0x28, "VariableIntArrayImplementation layout");
+static_assert(offsetof(VariableIntArrayImplementation, int64ArraySize) == 0x30, "VariableIntArrayImplementation layout");
+static_assert(offsetof(VariableIntArrayImplementation, int64ArrayCapacityAndFlags) == 0x34, "VariableIntArrayImplementation layout");
 static_assert(offsetof(VariableIntArrayImplementation, allocator) == 0x38, "VariableIntArrayImplementation layout");
 static_assert(offsetof(VariableIntArrayImplementation, assigned) == 0x40, "VariableIntArrayImplementation layout");

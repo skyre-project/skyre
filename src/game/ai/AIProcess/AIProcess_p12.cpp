@@ -2590,13 +2590,13 @@ void AIProcess::Revert(Struct_1406fc830* loadData /* src: GUESS (medium) */) {
                 TempRec tmp;
                 BSPathingLocation_assign((Rec*)&this->high->cachedPathingLocation, &tmp.r);
             }
-            this->high->unk1D0 = 0;
+            this->high->cachedPathingLocationNavmesh = 0;
         }
 
         *(uint64_t*)&this->high->sandboxLocation = 0;
         *(uint8_t*)&this->middleHigh->stopIdleFailed = 0;
         this->high->dialogueTopic = 0;
-        *(uint8_t*)&this->high->forceGreet = 0;
+        *(uint8_t*)&this->high->forceGreeting = 0;
         *(uint8_t*)&this->high->queuedActivation = 0;
         *(uint32_t*)&this->high->lightLevel = 0;
         this->high->pCapVoiceFailsafeTimer = kFloat_NegMax;
@@ -3113,10 +3113,10 @@ char AIProcess::GetCachedPathingLocation(TESObjectREFR* refr /* src: GUESS (high
   ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guardLock, &cache->cachedPathingLocationLock);
   cache = this->high;
   if (refr->data.location.x != cache->cachedPathingLocation
-    || refr->data.location.y != cache->cachedPathingLocationY
-    || fabsf(cache->cachedPathingLocationZ - refr->data.location.z) > 8.0f
-    || (char*)cache->unk1B0 == 0
-    || ((Struct_140703070_unk1B0*)cache->unk1B0)->unk28 != (void*)cache->unk1D0) {
+    || refr->data.location.y != cache->cachedPathingLocationLocationY
+    || fabsf(cache->cachedPathingLocationLocationZ - refr->data.location.z) > 8.0f
+    || (char*)cache->cachedPathingLocationNavMesh == 0
+    || ((Struct_140703070_unk1B0*)cache->cachedPathingLocationNavMesh)->unk28 != (void*)cache->cachedPathingLocationNavmesh) {
     Struct_1411b6ab0* src;  // src: GUESS (low) selected source Rec_140703070
     if (BSPathingLocation_HasNavMeshData(&cache->cachedPathingLocation)) {
       Rec_140703070* tmpRec = (Rec_140703070*)BSPathingLocation_ctor_b6950(recTmpA, &refr->data.location.x,  // src: GUESS (low)
@@ -3138,13 +3138,13 @@ char AIProcess::GetCachedPathingLocation(TESObjectREFR* refr /* src: GUESS (high
       BSPathingLocation_ResolveNavMeshInfo_b70d0(&this->high->cachedPathingLocation, scratchXform);
     }
     HighProcessData* cacheAgain = this->high;  // src: GUESS (medium) cached Rec_140703070 holder, reloaded
-    Struct_140703070_linked* linked = (Struct_140703070_linked*)cacheAgain->unk1B0;  // src: GUESS (low) linked object
+    Struct_140703070_linked* linked = (Struct_140703070_linked*)cacheAgain->cachedPathingLocationNavMesh;  // src: GUESS (low) linked object
     Opaque_140703070_cachedValue* cachedValue;  // src: GUESS (low) linked object's +0x28 field
     if (linked)
       cachedValue = (Opaque_140703070_cachedValue*)linked->unk28;
     else
       cachedValue = 0;
-    *(void**)&cacheAgain->unk1D0 = cachedValue;
+    *(void**)&cacheAgain->cachedPathingLocationNavmesh = cachedValue;
     cache = this->high;
   }
   ((void* (*)(void* self, const void* src))BSPathingLocation_assign)(outRec, &cache->cachedPathingLocation);
@@ -3178,7 +3178,7 @@ void AIProcess::ClearCachedPathingLocation() {
             // Rec::operator= copies the scratch data into the owner's record at +0x1a0
             ((void* (*)(void* self, const void* src))BSPathingLocation_assign)(&this->high->cachedPathingLocation, srcData);
         }
-        this->high->unk1D0 = 0;
+        this->high->cachedPathingLocationNavmesh = 0;
         Struct_140703260_lockRec* lockRec = recursiveLock;  // src: GUESS (low)
         if (lockRec) {
             _mm_lfence();

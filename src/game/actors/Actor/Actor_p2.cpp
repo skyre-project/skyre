@@ -2225,7 +2225,7 @@ char Actor::GetLinearVelocity(void* velocity__p /* src: GUESS (high) */) {
     unsigned int* record;  // src: GUESS (medium)
     if (process) {
         bhkCharacterController* resolved = AIProcess_GetCharController(process);  // src: GUESS (medium)
-        record = (unsigned int*)&resolved->linearVelocity;
+        record = (unsigned int*)&resolved->cachedLinearVelocityX;
         if (resolved)
             goto copy;
     }
@@ -2341,7 +2341,7 @@ void Actor::Update_14067a7e0(float dt) {
                 grp = 0;
             }
         }
-        r15->stopsOnTargetContact = 1;
+        r15->stickyCollisions = 1;
         if (grp != r15->stickyCollisionGroup) r15->numCollisions = 0;
         r15->stickyCollisionGroup = grp;
         if (rbx) {
@@ -2352,7 +2352,7 @@ void Actor::Update_14067a7e0(float dt) {
     }
     goto L2e2;
 L2d1:
-    r15->stopsOnTargetContact = 0;
+    r15->stickyCollisions = 0;
     *(unsigned long long*)&r15->numCollisions = 0;
 L2e2:
     rec = this->currentProcess;
@@ -2365,12 +2365,12 @@ L2e2:
     }
     if (!ref) goto L358;
     if (((unsigned char (*)(char*, int))vf(this, SlotOf(Actor, IsDead)))((char*)this, 0)) goto L358;
-    if (ref->isDead == 0) goto L358;
+    if (ref->dead == 0) goto L358;
     ref->ToggleCompositeEffect(0, 0);
     goto L358;
 L33b:
     if (!ref) goto L358;
-    if (ref->isDead != 0) goto L358;
+    if (ref->dead != 0) goto L358;
     ref->ToggleCompositeEffect(1, 0);
 L358:
     if (((unsigned char (*)(char*, int))vf(this, SlotOf(Actor, IsDead)))((char*)this, 0)) goto L4af;
@@ -2794,7 +2794,7 @@ L10da:
             if (((void* (*)(char*))vf(o, SlotOf(NiObject, AsNode)))(o)) Actor_ClearPath(this);  // class: GUESS (confidence: medium) (read, not recorded)
         }
         if (ref) {
-            if (ref->isDead == 0) {
+            if (ref->dead == 0) {
                 AIProcess* r1 = this->currentProcess;
                 bool skip = false;
                 if (r1) {
@@ -2804,7 +2804,7 @@ L10da:
                 if (!skip) ref->ToggleCompositeEffect(1, 0);
             }
         }
-        if (!flag || !ref || !ref->hasChanged) TESForm_SetHavokDeath(this, 1);
+        if (!flag || !ref || !ref->changedLastUpdate) TESForm_SetHavokDeath(this, 1);
     }
     goto L121d;
 L11c0:

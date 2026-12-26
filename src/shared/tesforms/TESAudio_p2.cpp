@@ -76,7 +76,7 @@ void TESAudio::SaveGame(BGSSaveGameBuffer* self, __int64 a2, __int64 a3, __int64
     self->WriteTag3(pNoActivationSound);
     TESAudio__ScriptedMusicState* globals = (TESAudio__ScriptedMusicState*)g_TESAudio_pTESAudio_ScriptedMusicState;  // src: GUESS (medium) global state object
     Struct_1405e9cd0_entries* entries = (Struct_1405e9cd0_entries*)&globals->musicTypeCapacity;  // src: GUESS (medium) array header inside the state object
-    uint32_t count = entries ? globals->musicTypeCount : 0;  // src: GUESS (medium) element count at +0x28
+    uint32_t count = entries ? globals->currentTypesSize : 0;  // src: GUESS (medium) element count at +0x28
     // WriteVarInt(buf, count): writes the element count before the entries
     self->SaveVariableSizedValue(count, 0, (void*)a4);
     if (count) {

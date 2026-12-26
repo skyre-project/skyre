@@ -309,7 +309,7 @@ static_assert(offsetof(BarrierProjectile, pad9C) == 0x9C, "BarrierProjectile lay
 static_assert(offsetof(BarrierProjectile, impacts) == 0xA0, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, followOffset) == 0xB0, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, unk0E4) == 0xE4, "BarrierProjectile layout");
-static_assert(offsetof(BarrierProjectile, phantom) == 0xE8, "BarrierProjectile layout");
+static_assert(offsetof(BarrierProjectile, collisionObject) == 0xE8, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, phantomLock) == 0xF0, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, velocity) == 0xF8, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, linearVelocity) == 0x104, "BarrierProjectile layout");

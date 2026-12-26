@@ -269,7 +269,7 @@ long long BSPathingLOSMap::Destruct_141202c70() {
     SKD_FN(141202c70);
     BSPathingLOSMap* self /* src: GUESS (high) */ = this;
   // Offsets +0x30, +0x38 and +8 are not covered by NavMeshSearchLOS.h, so self stays char*.
-  Opaque_141202c70_child* child = (Opaque_141202c70_child*)self->triangleSeenStates;  // src: GUESS (medium) child object at +0x30; no header member yet
+  Opaque_141202c70_child* child = (Opaque_141202c70_child*)self->triangleScores;  // src: GUESS (medium) child object at +0x30; no header member yet
   if (child)
     operator_delete_sized(child, 1);
   BSTArray_dtor_ebbf0(((Struct_141202c70_self_2*)self)->unk38);
@@ -371,33 +371,33 @@ char BSPathingLOSMap::GetUnseenNavMeshAndTriangle(void* outRef__p, unsigned shor
     BSPathingLOSMap* self = this;
     Struct_141202f50_outRef* outRef /* src: GUESS (medium) */ = (Struct_141202f50_outRef*)outRef__p;
   unsigned i;  // src: GUESS (medium)
-  if (self->navMeshCount) {
-    for (i = 0; i < self->triangleCount; i++) {
-      if (*(signed char*)((char*)self->triangleSeenStates + i) <= 0 && self->navMeshCount) {
+  if (self->navMeshesSize) {
+    for (i = 0; i < self->totalTriangleCount; i++) {
+      if (*(signed char*)((char*)self->triangleScores + i) <= 0 && self->navMeshesSize) {
         unsigned matchOffset = 0;  // src: GUESS (medium)
         unsigned k = 0;  // src: GUESS (medium)
         for (;;) {
-          void* obj = ((void**)self->navMeshes)[k];  // src: GUESS (medium)
+          void* obj = ((void**)self->navMeshesBuffer)[k];  // src: GUESS (medium)
           unsigned key = (*(unsigned (**)(void*))(*(char**)obj + 8))(obj);  // src: GUESS (medium)
           unsigned hash;  // src: GUESS (medium)
           BSCRC32_CRC_4Bytes(&hash, key);
-          char* tbl = (char*)self->navMeshOffsetEntries;  // src: GUESS (medium)
+          char* tbl = (char*)self->navMeshToOffsetMapTable;  // src: GUESS (medium)
           if (!tbl) break;
-          unsigned long long bucket = (unsigned long long)hash & (unsigned)(self->navMeshOffsetCapacity - 1);  // src: GUESS (medium)
+          unsigned long long bucket = (unsigned long long)hash & (unsigned)(self->navMeshToOffsetMapSize - 1);  // src: GUESS (medium)
           Struct_141202f50_e* e = (Struct_141202f50_e*)(tbl + bucket * 0x10);  // src: GUESS (medium)
           if (!e->unk08) break;
           // Walk the collision chain (next pointer at +8) until the key matches or the chain ends.
           while (e->unk00 != key) {
             e = (Struct_141202f50_e*)e->unk08;
-            if ((char*)e == (char*)self->navMeshOffsetSentinel) goto next;
+            if ((char*)e == (char*)self->navMeshToOffsetMapTerminator) goto next;
           }
           if (e->unk04 <= i) {
             k++;
             matchOffset = e->unk04;
-            if (k < (unsigned int)self->navMeshCount) continue;
+            if (k < (unsigned int)self->navMeshesSize) continue;
           }
           *outOffset = i - matchOffset;
-          Struct_141202f50_newRef* newRef = (Struct_141202f50_newRef*)((void**)self->navMeshes)[k - 1];  // src: GUESS (medium)
+          Struct_141202f50_newRef* newRef = (Struct_141202f50_newRef*)((void**)self->navMeshesBuffer)[k - 1];  // src: GUESS (medium)
           void* oldRef = outRef->ptr;  // src: GUESS (medium)
           if (newRef != oldRef) {
             // Take a ref on the new object before releasing the old one.

@@ -458,7 +458,7 @@ void BSScript__BoundScript__SimpleValue::AsFloat(float* out /* src: GUESS (mediu
     BSScript__BoundScript__SimpleValue* variant /* src: GUESS (medium) */ = this;
     // Tag 4 holds the float payload at +8; any other tag yields 0.
     if (*(unsigned short*)variant == 4)
-        *out = variant->unk08;
+        *out = variant->data;
     else
         *out = 0.0f;
 }
@@ -469,7 +469,7 @@ char** BSScript__BoundScript__SimpleValue::AsString(char** out /* src: GUESS (lo
     SKD_FN(1414976a0);
     BSScript__BoundScript__SimpleValue* variant /* src: GUESS (low) */ = this;
     if (variant->type == 2)
-        return (char**)BSFixedString_assign_b11e0(out, &variant->unk08);
+        return (char**)BSFixedString_assign_b11e0(out, &variant->data);
     Opaque_1414976a0_fallback* fallback = (Opaque_1414976a0_fallback*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low) fallback object when variant tag is not 2
     return (char**)BSFixedString_assign_b11e0(out, fallback);
 }

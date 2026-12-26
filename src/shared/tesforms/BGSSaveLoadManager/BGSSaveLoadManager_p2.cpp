@@ -375,8 +375,8 @@ void** BGSSaveLoadManager::Destruct() {
     *(char**)this = BGSSaveLoadManager_vftable;
     ((Struct_1406220c0_this*)this)->unk08 = BGSSaveLoadManager_vftable_BSTEventSink;
     ((Struct_1406220c0_this*)this)->unk10 = BGSSaveLoadManager_vftable_BSTEventSink_2;
-    this->isThreadRunning = 0;
-    SetEvent(this->eventHandle);
+    this->saveLoadTasksThreadIsRunnning = 0;
+    SetEvent(this->saveLoadTasksThreadHaveTask);
     BSThread_Close(&this->saveLoadThread);
     sub_140967680(&static_cast<BSTEventSinkT<RaceSexMenuEvent__NameChangedEvent>&>(*this));
     BSWin32SystemUtility* sysUtil = BSWin32SystemUtility_func();  // src: GUESS (medium)
@@ -390,8 +390,8 @@ void** BGSSaveLoadManager::Destruct() {
         operator_delete_sized(obj2b8, 0x78);
     }
     *(char**)&this->mainThreadRequestQueue = BSTMessageQueue_saveload_Request_BSTSmartPointerIntrusiveRefCount_vftable;
-    *(char**)&this->workerRequestQueue = BSTMessageQueue_saveload_Request_BSTSmartPointerIntrusiveRefCount_vftable;
-    CloseHandle(this->eventHandle);
+    *(char**)&this->saveLoadTasksThreadAsyncSaveLoadOperationQueue = BSTMessageQueue_saveload_Request_BSTSmartPointerIntrusiveRefCount_vftable;
+    CloseHandle(this->saveLoadTasksThreadHaveTask);
     BSThread_dtor_e3fe0((char*)&this->saveLoadThread);
     BSTArray_BSFixedString_dtor((char**)&this->pendingPluginNames);
     BSTArray_BSFixedString_dtor((char**)&this->contentNamesToApply);
@@ -602,7 +602,7 @@ void BGSSaveLoadManager::RefreshSaveFileStates(Opaque_140623590_context* a2__p /
                 unsigned oldTag = *tagSlot;  // src: GUESS (medium)
                 *tagSlot = 0x5B;
                 BSString_Assign_9ebc0(this->lastFileFullName, str, 0);
-                this->lastFileDeviceID = 0xFFFFFFFF;
+                this->mostRecentSaveGameDeviceID = 0xFFFFFFFF;
                 *tagSlot = oldTag;
             }
         }

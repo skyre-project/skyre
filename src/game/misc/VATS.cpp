@@ -942,8 +942,8 @@ unsigned long long VATS::ResetRuntimeData() {
 // sub_140808760: clear self+0x58; release each non-null element of the array at self+8 (count u32 at +0x18) via sub_1407ef9e0 + sized free, then reset the count.
 void VATS::ClearCommandList() {
     SKD_FN(140808760);
-    if ((void*)this->unk58 != 0) {
-        *(void**)&this->unk58 = 0;
+    if ((void*)this->meleeAttack != 0) {
+        *(void**)&this->meleeAttack = 0;
     }
     if (this->commandList.size != 0) {
         void** elements = (void**)this->commandList.data;  // src: GUESS (medium)

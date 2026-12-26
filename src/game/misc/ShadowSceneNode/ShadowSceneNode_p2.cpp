@@ -247,7 +247,7 @@ __forceinline void SetUpFog(BSFogProperty* fog) {
     *(float*)&fog->unk5C = kFarAway;
     fog->nearColor = {kGrey, kGrey, kGrey};
     fog->farColor = {kGrey, kGrey, kGrey};
-    *(clib::NiColor*)&fog->unk78 = {kGrey, kGrey, kGrey};
+    *(clib::NiColor*)&fog->waterColorR = {kGrey, kGrey, kGrey};
 }
 
 }  // namespace

@@ -20,19 +20,19 @@ long long BSPlatform__BSUploadRequest::Destruct_1412b22e0() {
     SKD_FN(1412b22e0);
     *(char**)this = BSPlatform_BSUploadRequest_vftable;
     // first owned object (+0x88) is cleared before release so it is not freed twice
-    char* owned = (char*)this->unk88;  // src: GUESS (medium) (object at +0x88 released via vtable slot 0)
+    char* owned = (char*)this->upSource;  // src: GUESS (medium) (object at +0x88 released via vtable slot 0)
     if (owned) {
-        this->unk88 = nullptr;
+        this->upSource = nullptr;
         ((PolymorphicObject*)owned)->DeletingDtor(1);
     }
     // second owned allocation (+0x98) is freed through the memory manager
-    Opaque_1412b22e0_allocation* allocation = (Opaque_1412b22e0_allocation*)this->unk98;  // src: GUESS (medium) (passed to MemoryManager::Deallocate)
+    Opaque_1412b22e0_allocation* allocation = (Opaque_1412b22e0_allocation*)this->upChunkBuffer;  // src: GUESS (medium) (passed to MemoryManager::Deallocate)
     if (allocation) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(allocation, false);
     }
-    owned = (char*)this->unk88;
+    owned = (char*)this->upSource;
     if (owned)
         ((PolymorphicObject*)owned)->DeletingDtor(1);
     return BSPlatform_BSAsyncRequestBase_dtor_b3560(this);
@@ -45,20 +45,20 @@ BSPlatform__BSUploadRequest* BSPlatform__BSUploadRequest::Destruct_1412b39b0(cha
     BSPlatform__BSUploadRequest* self /* src: GUESS (high) */ = this;
     // Reset vptr first so the base-class dtor sees the base vtable.
     *(void**)self = BSPlatform_BSUploadRequest_vftable;
-    void** ownedObj = (void**)this->unk88;  // src: GUESS (low)
+    void** ownedObj = (void**)this->upSource;  // src: GUESS (low)
     if (ownedObj) {
         // Detach the owned sub-object before releasing it.
-        this->unk88 = 0;
+        this->upSource = 0;
         ((PolymorphicObject*)ownedObj)->DeletingDtor(1);
     }
-    Opaque_1412b22e0_allocation* heapBlock = (Opaque_1412b22e0_allocation*)this->unk98;  // src: GUESS (medium)
+    Opaque_1412b22e0_allocation* heapBlock = (Opaque_1412b22e0_allocation*)this->upChunkBuffer;  // src: GUESS (medium)
     if (heapBlock) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(heapBlock, 0);
     }
     // Re-read the owned sub-object slot; it may have been cleared above.
-    void** ownedObjLate = (void**)this->unk88;  // src: GUESS (low)
+    void** ownedObjLate = (void**)this->upSource;  // src: GUESS (low)
     if (ownedObjLate)
         ((PolymorphicObject*)ownedObjLate)->DeletingDtor(1);
     BSPlatform_BSAsyncRequestBase_dtor_b3560(self);

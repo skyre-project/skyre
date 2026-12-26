@@ -13,8 +13,8 @@ __int64 BGSVisitProceduresGetSandboxExecState::Visit(IProcedure* gate /* src: FO
     BGSVisitProceduresGetSandboxExecState* arContext /* name src: FO4_PDB */ = (BGSVisitProceduresGetSandboxExecState*)arContext__p;
     __int64 ret = (*(__int64 (**)(void*))(*(char**)gate + 0xC0))(gate);  // src: GUESS (low)
     if ((unsigned char)ret) {
-        ret = arContext->unk08;
-        dst->unk08 = ret;
+        ret = arContext->result;
+        dst->result = ret;
     }
     return ret;  // src: GUESS (low)
 }
