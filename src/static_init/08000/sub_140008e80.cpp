@@ -1,4 +1,10 @@
 // name: Setting_iWortcraftMaxEffectsJourneyman_Init  // src: EXE (the SettingT<GameSettingCollection> at 142076c28 is the setting "iWortcraftMaxEffectsJourneyman")
-// 0x140008e80: global-registrar static-init thunk (see register_setting.h)
-#include "register_setting.h"
-REGISTER_SETTING(sub_140008e80, DAT_142076c28, Setting_iWortcraftMaxEffectsJourneyman_AtExit)
+#include "types/SettingInit.h"
+extern "C" char DAT_142076c28[];
+extern "C" void Setting_iWortcraftMaxEffectsJourneyman_AtExit();
+extern "C" int atexit(void (*)());
+
+extern "C" void sub_140008e80() throw(...) {
+    AddSetting<GameSettings>(DAT_142076c28);
+    atexit(Setting_iWortcraftMaxEffectsJourneyman_AtExit);
+}

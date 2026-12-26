@@ -1,4 +1,11 @@
 // name: Setting_fMagicBoltOptimalDistance_Init  // src: EXE (the SettingT<GameSettingCollection> at 142076b68 is the setting "fMagicBoltOptimalDistance")
-// 0x140008a20: global-registrar static-init thunk (see register_setting.h)
-#include "register_setting.h"
-REGISTER_SETTING(sub_140008a20, DAT_142076b68, Setting_fMagicBoltOptimalDistance_AtExit)
+#include "types/SettingInit.h"
+extern "C" char DAT_142076b68[];
+extern "C" void Setting_fMagicBoltOptimalDistance_AtExit();
+extern "C" int atexit(void (*)());
+
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_140008a20() throw(...) {
+    AddSetting<GameSettings>(DAT_142076b68);
+    atexit(Setting_fMagicBoltOptimalDistance_AtExit);
+}

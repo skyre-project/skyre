@@ -1,4 +1,11 @@
 // name: Setting_fCombatStealthPointRegenAttackedWaitTime_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a3860 is the setting "fCombatStealthPointRegenAttackedWaitTime")
-// 0x140041290: registry static-initializer thunk (template: register_setting_object.h)
-#include "register_setting_object.h"
-REGISTER_SETTING_OBJECT(sub_140041290, g_desc_1420a3860, Setting_fCombatStealthPointRegenAttackedWaitTime_AtExit)
+#include "types/SettingInit.h"
+extern "C" char g_desc_1420a3860[];
+extern "C" void Setting_fCombatStealthPointRegenAttackedWaitTime_AtExit();
+extern "C" int atexit(void (*)());
+
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_140041290() throw(...) {
+    AddSetting<GameSettings>(g_desc_1420a3860);
+    atexit(Setting_fCombatStealthPointRegenAttackedWaitTime_AtExit);
+}

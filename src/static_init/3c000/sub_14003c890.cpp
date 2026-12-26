@@ -1,4 +1,11 @@
 // name: Setting_fCombatLandingSearchDistance_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a2990 is the setting "fCombatLandingSearchDistance")
-// 0x14003c890: registry static-initializer thunk (template: register_setting_object.h)
-#include "register_setting_object.h"
-REGISTER_SETTING_OBJECT(sub_14003c890, g_desc_1420a2990, Setting_fCombatLandingSearchDistance_AtExit)
+#include "types/SettingInit.h"
+extern "C" char g_desc_1420a2990[];
+extern "C" void Setting_fCombatLandingSearchDistance_AtExit();
+extern "C" int atexit(void (*)());
+
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_14003c890() throw(...) {
+    AddSetting<GameSettings>(g_desc_1420a2990);
+    atexit(Setting_fCombatLandingSearchDistance_AtExit);
+}

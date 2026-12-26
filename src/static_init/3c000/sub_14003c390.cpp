@@ -1,4 +1,11 @@
 // name: Setting_fCombatInventoryMinRangeUnequippedBonus_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a3368 is the setting "fCombatInventoryMinRangeUnequippedBonus")
-// 0x14003c390: registry static-initializer thunk (template: register_setting_object.h)
-#include "register_setting_object.h"
-REGISTER_SETTING_OBJECT(sub_14003c390, g_desc_1420a3368, Setting_fCombatInventoryMinRangeUnequippedBonus_AtExit)
+#include "types/SettingInit.h"
+extern "C" char g_desc_1420a3368[];
+extern "C" void Setting_fCombatInventoryMinRangeUnequippedBonus_AtExit();
+extern "C" int atexit(void (*)());
+
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_14003c390() throw(...) {
+    AddSetting<GameSettings>(g_desc_1420a3368);
+    atexit(Setting_fCombatInventoryMinRangeUnequippedBonus_AtExit);
+}

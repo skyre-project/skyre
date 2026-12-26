@@ -1,4 +1,11 @@
 // name: Setting_fCombatRangedAttackChanceMin_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a1b08 is the setting "fCombatRangedAttackChanceMin")
-// 0x14003f590: global-registrar static-init thunk (see register_setting.h)
-#include "register_setting.h"
-REGISTER_SETTING(sub_14003f590, DAT_1420a1b08, Setting_fCombatRangedAttackChanceMin_AtExit)
+#include "types/SettingInit.h"
+extern "C" char DAT_1420a1b08[];
+extern "C" void Setting_fCombatRangedAttackChanceMin_AtExit();
+extern "C" int atexit(void (*)());
+
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_14003f590() throw(...) {
+    AddSetting<GameSettings>(DAT_1420a1b08);
+    atexit(Setting_fCombatRangedAttackChanceMin_AtExit);
+}

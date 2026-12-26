@@ -1,4 +1,11 @@
 // name: Setting_fCombatSearchCheckDestinationTime_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a3b48 is the setting "fCombatSearchCheckDestinationTime")
-// 0x140040010: global-registrar static-init thunk (see register_setting.h)
-#include "register_setting.h"
-REGISTER_SETTING(sub_140040010, DAT_1420a3b48, Setting_fCombatSearchCheckDestinationTime_AtExit)
+#include "types/SettingInit.h"
+extern "C" char DAT_1420a3b48[];
+extern "C" void Setting_fCombatSearchCheckDestinationTime_AtExit();
+extern "C" int atexit(void (*)());
+
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_140040010() throw(...) {
+    AddSetting<GameSettings>(DAT_1420a3b48);
+    atexit(Setting_fCombatSearchCheckDestinationTime_AtExit);
+}

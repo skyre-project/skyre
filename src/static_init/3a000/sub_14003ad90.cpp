@@ -1,4 +1,11 @@
 // name: Setting_fCombatFleeLastDoorRestrictTime_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a3638 is the setting "fCombatFleeLastDoorRestrictTime")
-// 0x14003ad90: global-registrar static-init thunk (see register_setting.h)
-#include "register_setting.h"
-REGISTER_SETTING(sub_14003ad90, DAT_1420a3638, Setting_fCombatFleeLastDoorRestrictTime_AtExit)
+#include "types/SettingInit.h"
+extern "C" char DAT_1420a3638[];
+extern "C" void Setting_fCombatFleeLastDoorRestrictTime_AtExit();
+extern "C" int atexit(void (*)());
+
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_14003ad90() throw(...) {
+    AddSetting<GameSettings>(DAT_1420a3638);
+    atexit(Setting_fCombatFleeLastDoorRestrictTime_AtExit);
+}

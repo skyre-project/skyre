@@ -1,5 +1,11 @@
 // name: Setting_fPickPocketAmountMult_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a1208 is the setting "fPickPocketAmountMult")
-// 0x14002dcc0: registry static-initializer thunk (template: register_setting_object_late.h)
-// TLS tag +0x768:=0x66 around sub_1401499e0()->v1(&desc_1420a1208); then atexit(dtor_141754270).
-#include "register_setting_object_late.h"
-REGISTER_SETTING_OBJECT(sub_14002dcc0, desc_1420a1208, dtor_141754270)
+#include "types/SettingInit.h"
+extern "C" char desc_1420a1208[];
+extern "C" void dtor_141754270();
+extern "C" int atexit(void (*)());
+
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_14002dcc0() throw(...) {
+    AddSetting<GameSettings>(desc_1420a1208);
+    atexit(dtor_141754270);
+}

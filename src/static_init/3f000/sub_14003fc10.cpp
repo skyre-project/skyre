@@ -1,4 +1,11 @@
 // name: Setting_fCombatRestoreMagickaPercentMin_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a2d80 is the setting "fCombatRestoreMagickaPercentMin")
-// 0x14003fc10: global-registrar static-init thunk (see register_setting.h)
-#include "register_setting.h"
-REGISTER_SETTING(sub_14003fc10, DAT_1420a2d80, Setting_fCombatRestoreMagickaPercentMin_AtExit)
+#include "types/SettingInit.h"
+extern "C" char DAT_1420a2d80[];
+extern "C" void Setting_fCombatRestoreMagickaPercentMin_AtExit();
+extern "C" int atexit(void (*)());
+
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_14003fc10() throw(...) {
+    AddSetting<GameSettings>(DAT_1420a2d80);
+    atexit(Setting_fCombatRestoreMagickaPercentMin_AtExit);
+}

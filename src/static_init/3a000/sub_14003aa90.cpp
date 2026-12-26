@@ -1,4 +1,11 @@
 // name: Setting_fCombatFleeCoverSearchRadius_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a3590 is the setting "fCombatFleeCoverSearchRadius")
-// 0x14003aa90: global-registrar static-init thunk (see register_setting.h)
-#include "register_setting.h"
-REGISTER_SETTING(sub_14003aa90, DAT_1420a3590, Setting_fCombatFleeCoverSearchRadius_AtExit)
+#include "types/SettingInit.h"
+extern "C" char DAT_1420a3590[];
+extern "C" void Setting_fCombatFleeCoverSearchRadius_AtExit();
+extern "C" int atexit(void (*)());
+
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_14003aa90() throw(...) {
+    AddSetting<GameSettings>(DAT_1420a3590);
+    atexit(Setting_fCombatFleeCoverSearchRadius_AtExit);
+}

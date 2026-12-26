@@ -1,4 +1,11 @@
 // name: Setting_fCombatRestoreHealthPercentMax_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a2d68 is the setting "fCombatRestoreHealthPercentMax")
-// 0x14003fa10: global-registrar static-init thunk (see register_setting.h)
-#include "register_setting.h"
-REGISTER_SETTING(sub_14003fa10, DAT_1420a2d68, Setting_fCombatRestoreHealthPercentMax_AtExit)
+#include "types/SettingInit.h"
+extern "C" char DAT_1420a2d68[];
+extern "C" void Setting_fCombatRestoreHealthPercentMax_AtExit();
+extern "C" int atexit(void (*)());
+
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_14003fa10() throw(...) {
+    AddSetting<GameSettings>(DAT_1420a2d68);
+    atexit(Setting_fCombatRestoreHealthPercentMax_AtExit);
+}

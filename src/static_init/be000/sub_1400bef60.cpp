@@ -1,25 +1,11 @@
 // name: Setting_fInventoryLightDiffuseColorB_Interface_Init  // src: EXE (the SettingT<INISettingCollection> at 1420bbb40 is the setting "fInventoryLightDiffuseColorB:Interface")
-// sub_1400bef60 -- static-initializer thunk (registry form): TagScope(TLS+0x768 = 0x66) around
-// sub_14019d780()->Register(&DAT_1420bbb40), then atexit(dtor_1417aa740).  VA 0x1400bef60, size 116.
-// Template family m46d-tls.
-#include <stdlib.h>
-
-struct Registry { virtual void v0(); virtual void Register(const void* tag); };
-extern "C" Registry* SettingT_INISettingCollection_InitCollection(void);  // 14019d780
-extern "C" void dtor_1417aa740(void);
+#include "types/SettingInit.h"
 extern "C" char DAT_1420bbb40[];
-extern "C" __declspec(thread) unsigned int tls_tag_768;
+extern "C" void dtor_1417aa740();
+extern "C" int atexit(void (*)());
 
-struct TagScope {
-  unsigned int saved;
-  TagScope() : saved(tls_tag_768) { tls_tag_768 = 0x66; }
-  ~TagScope() { tls_tag_768 = saved; }
-};
-
-extern "C" void sub_1400bef60(void) {
-  {
-    TagScope g;
-    SettingT_INISettingCollection_InitCollection()->Register(DAT_1420bbb40);
-  }
-  atexit((void (*)(void))dtor_1417aa740);
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_1400bef60() throw(...) {
+    AddSetting<IniSettings>(DAT_1420bbb40);
+    atexit(dtor_1417aa740);
 }

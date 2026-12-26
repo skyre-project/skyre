@@ -1,4 +1,11 @@
 // name: Setting_fCombatSearchCenterRadius_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a3c08 is the setting "fCombatSearchCenterRadius")
-// 0x14003fe10: global-registrar static-init thunk (see register_setting.h)
-#include "register_setting.h"
-REGISTER_SETTING(sub_14003fe10, DAT_1420a3c08, Setting_fCombatSearchCenterRadius_AtExit)
+#include "types/SettingInit.h"
+extern "C" char DAT_1420a3c08[];
+extern "C" void Setting_fCombatSearchCenterRadius_AtExit();
+extern "C" int atexit(void (*)());
+
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_14003fe10() throw(...) {
+    AddSetting<GameSettings>(DAT_1420a3c08);
+    atexit(Setting_fCombatSearchCenterRadius_AtExit);
+}

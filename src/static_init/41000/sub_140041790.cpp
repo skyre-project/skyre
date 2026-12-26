@@ -1,4 +1,11 @@
 // name: Setting_fCombatSurroundDistanceMax_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a1f28 is the setting "fCombatSurroundDistanceMax")
-// 0x140041790: registry static-initializer thunk (template: register_setting_object.h)
-#include "register_setting_object.h"
-REGISTER_SETTING_OBJECT(sub_140041790, g_desc_1420a1f28, Setting_fCombatSurroundDistanceMax_AtExit)
+#include "types/SettingInit.h"
+extern "C" char g_desc_1420a1f28[];
+extern "C" void Setting_fCombatSurroundDistanceMax_AtExit();
+extern "C" int atexit(void (*)());
+
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_140041790() throw(...) {
+    AddSetting<GameSettings>(g_desc_1420a1f28);
+    atexit(Setting_fCombatSurroundDistanceMax_AtExit);
+}

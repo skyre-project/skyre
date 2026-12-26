@@ -1,4 +1,10 @@
 // name: Setting_sMagicEffectItemFor_Init  // src: EXE (the SettingT<GameSettingCollection> at 142076488 is the setting "sMagicEffectItemFor")
-// 0x140007ee0: global-registrar static-init thunk (see register_setting.h)
-#include "register_setting.h"
-REGISTER_SETTING(sub_140007ee0, DAT_142076488, Setting_sMagicEffectItemFor_AtExit)
+#include "types/SettingInit.h"
+extern "C" char DAT_142076488[];
+extern "C" void Setting_sMagicEffectItemFor_AtExit();
+extern "C" int atexit(void (*)());
+
+extern "C" void sub_140007ee0() throw(...) {
+    AddSetting<GameSettings>(DAT_142076488);
+    atexit(Setting_sMagicEffectItemFor_AtExit);
+}

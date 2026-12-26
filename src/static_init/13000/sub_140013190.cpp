@@ -1,25 +1,11 @@
 // name: Setting_fTimeSpanNightEnd_Init  // src: EXE (the SettingT<GameSettingCollection> at 14207a750 is the setting "fTimeSpanNightEnd")
-// Static-initializer thunk (tls-idx form): TagScope(TLS+0x768 = 0x66) around
-// sub_1401499e0()->Register(&global), then atexit(dtor).
-// VA 0x140013190, 116 bytes.
-extern "C" unsigned int _tls_index;
-struct Registry { virtual void v0(); virtual void Register(const void* tag); };
-extern "C" Registry* GameSettingCollection_GetSingleton();  // 1401499e0
-extern "C" int crt_atexit(void (*)());  // 1415a7930: atexit
-extern "C" void Setting_fTimeSpanNightEnd_AtExit();  // 141743d90
-extern "C" const char DAT_14207a750[];
-extern "C" __declspec(thread) unsigned int tls_tag_768;
+#include "types/SettingInit.h"
+extern "C" char DAT_14207a750[];
+extern "C" void Setting_fTimeSpanNightEnd_AtExit();
+extern "C" int crt_atexit(void (*)());
 
-struct TagScope {
-  unsigned int saved;
-  TagScope() : saved(tls_tag_768) { tls_tag_768 = 0x66; }
-  ~TagScope() { tls_tag_768 = saved; }
-};
-
-extern "C" void sub_140013190() {
-  {
-    TagScope g;
-    GameSettingCollection_GetSingleton()->Register(DAT_14207a750);
-  }
-  crt_atexit(Setting_fTimeSpanNightEnd_AtExit);
+#pragma optimize("s", on)  // the original built this one for size
+extern "C" void sub_140013190() throw(...) {
+    AddSetting<GameSettings>(DAT_14207a750);
+    crt_atexit(Setting_fTimeSpanNightEnd_AtExit);
 }
