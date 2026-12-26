@@ -11,7 +11,7 @@
 
 
 struct EventListenerSet {
-    int64_t unk00;                            // 00  std::int64_t
+    int64_t listeners;                        // 00  std::int64_t  // src: GUESS (confidence: medium) (data of the 8-byte element array that RemoveRange shifts down)
     unsigned char _pad_8[0x8];
     int32_t count;                            // 10  std::int32_t  // src: GUESS (confidence: medium) +0x10 (old: unk10)
     unsigned char _pad_14[0x3C];
@@ -20,6 +20,6 @@ struct EventListenerSet {
 };
 
 static_assert(sizeof(EventListenerSet) == 0x58, "EventListenerSet layout");
-static_assert(offsetof(EventListenerSet, unk00) == 0x00, "EventListenerSet layout");
+static_assert(offsetof(EventListenerSet, listeners) == 0x00, "EventListenerSet layout");
 static_assert(offsetof(EventListenerSet, count) == 0x10, "EventListenerSet layout");
 static_assert(offsetof(EventListenerSet, unk50) == 0x50, "EventListenerSet layout");

@@ -26,13 +26,13 @@ void SpawnData::InheritAndScale(SpellItem* source /* src: GUESS (low) */, Effect
     SpawnData* self = this;
     if (self->hazard == 0 || source == 0) return;
     Struct_1407ecf20_typeDesc* typeDesc = (Struct_1407ecf20_typeDesc*)BGSHazard_GetData(self->hazard);  // src: GUESS (medium)
-    if (Bit_(typeDesc->unk14, 1)) self->unk40 = (float)(int)source->MagicItem::GetLongestDuration();
+    if (Bit_(typeDesc->unk14, 1)) self->duration = (float)(int)source->MagicItem::GetLongestDuration();
     typeDesc = (Struct_1407ecf20_typeDesc*)BGSHazard_GetData(self->hazard);
-    if (Bit_(typeDesc->unk14, 3)) self->unk44 = (float)(int)source->MagicItem::GetLargestArea();
+    if (Bit_(typeDesc->unk14, 3)) self->area = (float)(int)source->MagicItem::GetLargestArea();
     if (scaleEnabled != 0 && effect != 0) {
         unsigned flags = (effect->data).flags;  // src: GUESS (medium)
         if (Bit_(flags, 22)) {
-            self->unk40 = scaleFactor * self->unk40;
+            self->duration = scaleFactor * self->duration;
             flags = (effect->data).flags;
         }
         if (Bit_(flags, 21)) self->unk48 = scaleFactor * self->unk48;

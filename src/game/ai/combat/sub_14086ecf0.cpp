@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_14086ecf0_bucketHead) == 0x10, "Struct_14086ecf0_buc
 extern "C" long long sub_14086ecf0(BSScrapMap*, CombatTreeNodeObject* node /* src: GUESS (medium) */);
 
 extern "C" long long sub_14086ecf0(BSScrapMap* self /* src: GUESS (medium) */, CombatTreeNodeObject* node /* src: GUESS (medium) */) {
-    unsigned bucketKey = node->unk154;  // src: GUESS (medium)
+    unsigned bucketKey = node->threadID;  // src: GUESS (medium)
     size_t bucketOffset = (size_t)(*(unsigned (**)(char*, unsigned))(*(char**)self + 8))((char*)self, bucketKey) * 8;  // src: GUESS (medium)
     Struct_14086ecf0_bucketHead* bucketHead = (Struct_14086ecf0_bucketHead*)*(char**)((size_t)self->buckets + bucketOffset);  // src: GUESS (medium)
     char* newNode;  // src: GUESS (medium)

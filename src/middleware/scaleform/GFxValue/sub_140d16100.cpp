@@ -11,7 +11,7 @@ extern "C" void** sub_140d16100(GASCFunctionObject* self, void** stringContext, 
     GASObject_ctor_10ff0((Obj*)self, stringContext);
     self->pFunction = func;
     *(void**)self = DAT_141a28558;
-    self->unk20 = DAT_141a285e0;
-    GASObject_Set_proto(&self->unk20, (long long*)stringContext, protoObj);
+    self->objectInterfaceVtable = DAT_141a285e0;
+    GASObject_Set_proto(&self->objectInterfaceVtable, (long long*)stringContext, protoObj);
     return (void**)self;
 }

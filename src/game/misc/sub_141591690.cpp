@@ -14,7 +14,7 @@ struct Struct_141591690_cylinder {
     float height;                       // 10  src: GUESS (high)
     unsigned int slices;                // 14  src: GUESS (high)
 };
-static_assert(offsetof(Struct_141591690_cylinder, slices) == offsetof(BSCylinderConstructor, unk14) && sizeof(Struct_141591690_cylinder) == sizeof(BSCylinderConstructor), "BSCylinderConstructor layout");
+static_assert(offsetof(Struct_141591690_cylinder, slices) == offsetof(BSCylinderConstructor, sliceCount) && sizeof(Struct_141591690_cylinder) == sizeof(BSCylinderConstructor), "BSCylinderConstructor layout");
 
 }  // namespace
 

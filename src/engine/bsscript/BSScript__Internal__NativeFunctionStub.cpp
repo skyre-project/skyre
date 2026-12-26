@@ -111,11 +111,11 @@ void* BSScript__Internal__NativeFunctionStub::GetSourceFilename() {
 // sub_1414acf30  name: BSScript::Internal::NativeFunctionStub::GetVarNameForStackIndex  // src: LE_MAP (by vtable slot, confidence: high: slot 0x12 of BSScript::IFunction; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 unsigned int BSScript__Internal__NativeFunctionStub::GetSlot(unsigned int idx /* src: GUESS (medium) */, char** out /* src: GUESS (medium) */) {
     SKD_FN(1414acf30);
-    bool inBounds = idx < this->unk3A;  // src: GUESS (high)
+    bool inBounds = idx < this->varNameCount;  // src: GUESS (high)
     char** slot;  // src: GUESS (medium)
     if (inBounds) {
         _ReadWriteBarrier();  // re-read the count after the barrier
-        if (idx < this->unk3A)
+        if (idx < this->varNameCount)
             slot = (char**)((char*)this->varDescriptors + ((unsigned long long)idx << 4));
         else
             slot = (char**)sub_1414aa440();

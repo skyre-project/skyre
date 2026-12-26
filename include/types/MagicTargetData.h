@@ -13,8 +13,8 @@ struct Struct_1405d30d0;
 
 struct MagicTargetData {
     void* unk00;                              // 00
-    void* unk08;                              // 08
-    Struct_1405d30d0* unk10;                  // 10  (retail code: Struct_1405d30d0)
+    void* magicItem;                          // 08  // src: GUESS (confidence: high) (cast to MagicItem and asked IgnoresResistance and GetNoAbsorb)
+    Struct_1405d30d0* effect;                 // 10  (retail code: Struct_1405d30d0)  // src: GUESS (confidence: high) (passed to CheckAbsorb as the Effect being added)
     void* unk18;                              // 18
     void* unk20;                              // 20
     unsigned char _pad_28[0x8];
@@ -29,8 +29,8 @@ struct MagicTargetData {
 
 static_assert(sizeof(MagicTargetData) == 0x50, "MagicTargetData layout");
 static_assert(offsetof(MagicTargetData, unk00) == 0x00, "MagicTargetData layout");
-static_assert(offsetof(MagicTargetData, unk08) == 0x08, "MagicTargetData layout");
-static_assert(offsetof(MagicTargetData, unk10) == 0x10, "MagicTargetData layout");
+static_assert(offsetof(MagicTargetData, magicItem) == 0x08, "MagicTargetData layout");
+static_assert(offsetof(MagicTargetData, effect) == 0x10, "MagicTargetData layout");
 static_assert(offsetof(MagicTargetData, unk18) == 0x18, "MagicTargetData layout");
 static_assert(offsetof(MagicTargetData, unk20) == 0x20, "MagicTargetData layout");
 static_assert(offsetof(MagicTargetData, unk30) == 0x30, "MagicTargetData layout");

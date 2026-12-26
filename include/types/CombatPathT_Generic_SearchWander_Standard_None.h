@@ -42,13 +42,13 @@ struct CombatPathT_Generic_SearchWander_Standard_None : public CombatPathT {
 
     // flat union member was: const CombatPathT_Generic_SearchWander_Standard_None_vtbl* vtbl; // classhdr: vtable access
 
-    uint64_t unk48;                           // 48  std::uint64_t
+    uint64_t searchVolume;                    // 48  std::uint64_t  // src: GUESS (confidence: medium) (wander goal policy search volume, ref-counted and copied into the request)
     uint32_t goalPosition;                    // 50  std::uint32_t  // src: GUESS (confidence: medium) (12-byte point saved and copied into the request; wander policy reads a random goal there)
-    uint32_t unk54;                           // 54  std::uint32_t
-    uint32_t unk58;                           // 58  std::uint32_t
+    uint32_t goalPositionY;                   // 54  std::uint32_t  // src: GUESS (confidence: medium) (second float of the 12-byte position loaded from goalPosition)
+    uint32_t goalPositionZ;                   // 58  std::uint32_t  // src: GUESS (confidence: medium) (third float of the 12-byte position loaded from goalPosition)
     unsigned char _pad_5C[0x4];
-    uint64_t unk60;                           // 60  std::uint64_t
-    uint64_t unk68;                           // 68  std::uint64_t
+    uint64_t losMap;                          // 60  std::uint64_t  // src: GUESS (confidence: medium) (ref-counted line of sight map of the wander goal policy)
+    uint64_t navmeshSearch;                   // 68  std::uint64_t  // src: GUESS (confidence: medium) (wander goal policy member that its Setup sets to the navmesh search)
     uint8_t searchPolicy[24];                 // 70  std::uint8_t [0x18]  // src: SHAPE (embedded object: its address taken at 3 sites in 3 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (passed to CombatPathingSearchPolicyStandard SaveGame and LoadGame, copied into request)
 
     // ---- class methods (classhdr.py) ----
@@ -74,10 +74,10 @@ static_assert(offsetof(CombatPathT_Generic_SearchWander_Standard_None, pathContr
 static_assert(offsetof(CombatPathT_Generic_SearchWander_Standard_None, request) == 0x38, "CombatPathT_Generic_SearchWander_Standard_None layout");
 static_assert(offsetof(CombatPathT_Generic_SearchWander_Standard_None, unk40) == 0x40, "CombatPathT_Generic_SearchWander_Standard_None layout");
 static_assert(offsetof(CombatPathT_Generic_SearchWander_Standard_None, unk44) == 0x44, "CombatPathT_Generic_SearchWander_Standard_None layout");
-static_assert(offsetof(CombatPathT_Generic_SearchWander_Standard_None, unk48) == 0x48, "CombatPathT_Generic_SearchWander_Standard_None layout");
+static_assert(offsetof(CombatPathT_Generic_SearchWander_Standard_None, searchVolume) == 0x48, "CombatPathT_Generic_SearchWander_Standard_None layout");
 static_assert(offsetof(CombatPathT_Generic_SearchWander_Standard_None, goalPosition) == 0x50, "CombatPathT_Generic_SearchWander_Standard_None layout");
-static_assert(offsetof(CombatPathT_Generic_SearchWander_Standard_None, unk54) == 0x54, "CombatPathT_Generic_SearchWander_Standard_None layout");
-static_assert(offsetof(CombatPathT_Generic_SearchWander_Standard_None, unk58) == 0x58, "CombatPathT_Generic_SearchWander_Standard_None layout");
-static_assert(offsetof(CombatPathT_Generic_SearchWander_Standard_None, unk60) == 0x60, "CombatPathT_Generic_SearchWander_Standard_None layout");
-static_assert(offsetof(CombatPathT_Generic_SearchWander_Standard_None, unk68) == 0x68, "CombatPathT_Generic_SearchWander_Standard_None layout");
+static_assert(offsetof(CombatPathT_Generic_SearchWander_Standard_None, goalPositionY) == 0x54, "CombatPathT_Generic_SearchWander_Standard_None layout");
+static_assert(offsetof(CombatPathT_Generic_SearchWander_Standard_None, goalPositionZ) == 0x58, "CombatPathT_Generic_SearchWander_Standard_None layout");
+static_assert(offsetof(CombatPathT_Generic_SearchWander_Standard_None, losMap) == 0x60, "CombatPathT_Generic_SearchWander_Standard_None layout");
+static_assert(offsetof(CombatPathT_Generic_SearchWander_Standard_None, navmeshSearch) == 0x68, "CombatPathT_Generic_SearchWander_Standard_None layout");
 static_assert(offsetof(CombatPathT_Generic_SearchWander_Standard_None, searchPolicy) == 0x70, "CombatPathT_Generic_SearchWander_Standard_None layout");

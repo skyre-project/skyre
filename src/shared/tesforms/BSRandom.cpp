@@ -12,10 +12,10 @@ extern "C" __declspec(dllimport) long long _time64(long long* t);
 void BSRandom::Seed(unsigned seed) {
     SKD_FN(140ce4460);
     BSRandom* self = this;
-    volatile unsigned* mtState = (volatile unsigned*)&self->unk04;  // src: GUESS (medium)
+    volatile unsigned* mtState = (volatile unsigned*)&self->mtState;  // src: GUESS (medium)
     *mtState = seed;
     unsigned counter = 1;  // src: GUESS (medium)
-    int* mtOut = (int*)&self->unk08;  // src: GUESS (medium)
+    int* mtOut = (int*)&self->mtStateRest;  // src: GUESS (medium)
     do {
         unsigned mixed = (*mtState >> 30) + counter;  // src: GUESS (low)
         counter++;

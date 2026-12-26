@@ -29,10 +29,10 @@ struct _A0x025735f6__ScriptFoundCallback : public BSResource__ArchiveFoundStream
 
     // flat union member was: const _A0x025735f6__ScriptFoundCallback_vtbl* vtbl; // classhdr: vtable access
 
-    clib::BSSpinLock unk08;                   // 08  BSSpinLock
+    clib::BSSpinLock scriptNamesLock;         // 08  BSSpinLock  // src: GUESS (confidence: high) (spin lock held while a name is inserted into scriptNames)
     clib::BSTScatterTable scriptNames;        // 10  BSTScatterTable  // src: GUESS (confidence: high) (table that InsertScriptName fills with names stripped of .pex)
 };
 
 static_assert(sizeof(_A0x025735f6__ScriptFoundCallback) == 0x40, "_A0x025735f6__ScriptFoundCallback layout");
-static_assert(offsetof(_A0x025735f6__ScriptFoundCallback, unk08) == 0x08, "_A0x025735f6__ScriptFoundCallback layout");
+static_assert(offsetof(_A0x025735f6__ScriptFoundCallback, scriptNamesLock) == 0x08, "_A0x025735f6__ScriptFoundCallback layout");
 static_assert(offsetof(_A0x025735f6__ScriptFoundCallback, scriptNames) == 0x10, "_A0x025735f6__ScriptFoundCallback layout");

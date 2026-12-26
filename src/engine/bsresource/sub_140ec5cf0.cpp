@@ -185,7 +185,7 @@ __forceinline bool IsListed(const char* name) {
 extern "C" BSResourceRecord* sub_140ec5cf0(BSResourceRecord* record /* src: GUESS (high) */, const char* name /* src: GUESS (high) */,
                                            char* location /* src: GUESS (high) */, unsigned char registerFlag /* src: GUESS (low) */) {
     record->unk00 = 0;
-    BSFixedString_ctor_b0f90(&record->unk08, name);
+    BSFixedString_ctor_b0f90(&record->name, name);
     record->unk10 = 0;
     record->owner = nullptr;
     record->stream = nullptr;

@@ -88,8 +88,8 @@ BSPlatformRecord* Struct_140a6caa0::sub_140a70080(const char* name /* src: GUESS
                 if (nameIndex >= record->flags)
                     goto LABEL_8;
             }
-            if ((long long)record->unk70 >= bestKey) {
-                bestKey = record->unk70;
+            if ((long long)record->selectionKey >= bestKey) {
+                bestKey = record->selectionKey;
                 bestRecord = record;
             }
         }

@@ -6,6 +6,6 @@ struct Actor;
 struct TESNPC;
 extern "C" bool TESNPC_InitWornObject_c4080(TESNPC*, Actor*, void*, void*);  // 1403c4080
 extern "C" int sub_1403cdb70(_A0xf44e5ea0__InitWornVisitor* self /* src: GUESS (low) */, Struct_140227f70* ctx /* src: GUESS (low) */) {
-    TESNPC_InitWornObject_c4080((TESNPC*)self->unk08, (Actor*)self->unk10, (void**)self + 3, ctx);
+    TESNPC_InitWornObject_c4080((TESNPC*)self->npc, (Actor*)self->unk10, (void**)self + 3, ctx);
     return 1;
 }

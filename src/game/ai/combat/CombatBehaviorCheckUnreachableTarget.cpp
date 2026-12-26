@@ -345,8 +345,8 @@ found_val:
             }
         }
         float t1 = fCombatUnreachableTargetCheckTime;
-        this->unk08 = AITimer_fTimer;
-        this->unk0C = t1;
+        this->checkStartTime = AITimer_fTimer;
+        this->checkDuration = t1;
 
         if (obj20) {
             if (_InterlockedExchangeAdd(&obj20->refCount, -1) == 1) {
@@ -360,7 +360,7 @@ found_val:
             }
         }
     } else {
-        if ((AITimer_fTimer - this->unk08) > this->unk0C) {
+        if ((AITimer_fTimer - this->checkStartTime) > this->checkDuration) {
             Struct_1408bbb40_c* c1 = (Struct_1408bbb40_c*)tls->unk6A0;
             Struct_1408bbb40_sub20* sub20_c = (Struct_1408bbb40_sub20*)(c1->unk158)->unk20;
             char* p31;
@@ -424,11 +424,11 @@ found_val:
                 Struct_1408bbb40_subObj* subObj = (Struct_1408bbb40_subObj*)newCur->GetRequest();
                 subObj->unkBA |= 1u;
                 CombatPath_Queue(this->path);
-                *(unsigned int*)&this->unk0C = 0;
+                *(unsigned int*)&this->checkDuration = 0;
             } else {
                 float t1 = fCombatUnreachableTargetCheckTime;
-                this->unk08 = AITimer_fTimer;
-                this->unk0C = t1;
+                this->checkStartTime = AITimer_fTimer;
+                this->checkDuration = t1;
             }
 
             if (r13) {

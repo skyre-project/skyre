@@ -12,22 +12,22 @@
 
 struct GlobalGameStateSingleton {
     unsigned char _pad_0[0xC8];
-    uint8_t unkC8[48];                        // C8  std::uint8_t [0x30]  // src: SHAPE (embedded object: its address taken at 2 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unkF8[544];                       // F8  std::uint8_t [0x220]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    void* unk318;                             // 318
+    uint8_t referencesMap[48];                // C8  std::uint8_t [0x30]  // src: SHAPE (embedded object: its address taken at 2 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (embedded map passed to the save references map remove functions)
+    uint8_t cellReferenceIDsMap[544];         // F8  std::uint8_t [0x220]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (int array map keyed by cell form ID from which reference form IDs are removed)
+    void* loadedFormData;                     // 318  // src: GUESS (confidence: medium) (array that gets a copy of the load buffer header for each loaded form)
     unsigned char _pad_320[0x8];
     uint32_t unk328;                          // 328  std::uint32_t
     unsigned char _pad_32C[0x4];
-    void* unk330;                             // 330
+    void* changesMap;                         // 330  // src: GUESS (confidence: high) (passed to the save changes map functions that get and remove form changes)
     unsigned char _pad_338[0x8];
     uint32_t unk340;                          // 340  std::uint32_t
     unsigned char _pad_344[0x4];
 };
 
 static_assert(sizeof(GlobalGameStateSingleton) == 0x348, "GlobalGameStateSingleton layout");
-static_assert(offsetof(GlobalGameStateSingleton, unkC8) == 0xC8, "GlobalGameStateSingleton layout");
-static_assert(offsetof(GlobalGameStateSingleton, unkF8) == 0xF8, "GlobalGameStateSingleton layout");
-static_assert(offsetof(GlobalGameStateSingleton, unk318) == 0x318, "GlobalGameStateSingleton layout");
+static_assert(offsetof(GlobalGameStateSingleton, referencesMap) == 0xC8, "GlobalGameStateSingleton layout");
+static_assert(offsetof(GlobalGameStateSingleton, cellReferenceIDsMap) == 0xF8, "GlobalGameStateSingleton layout");
+static_assert(offsetof(GlobalGameStateSingleton, loadedFormData) == 0x318, "GlobalGameStateSingleton layout");
 static_assert(offsetof(GlobalGameStateSingleton, unk328) == 0x328, "GlobalGameStateSingleton layout");
-static_assert(offsetof(GlobalGameStateSingleton, unk330) == 0x330, "GlobalGameStateSingleton layout");
+static_assert(offsetof(GlobalGameStateSingleton, changesMap) == 0x330, "GlobalGameStateSingleton layout");
 static_assert(offsetof(GlobalGameStateSingleton, unk340) == 0x340, "GlobalGameStateSingleton layout");

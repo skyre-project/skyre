@@ -35,5 +35,5 @@ struct bgs__saveload__LoadEntryRequest : public bgs__saveload__Request {
 static_assert(sizeof(bgs__saveload__LoadEntryRequest) == 0x20, "bgs__saveload__LoadEntryRequest layout");
 static_assert(offsetof(bgs__saveload__LoadEntryRequest, _refCount) == 0x08, "bgs__saveload__LoadEntryRequest layout");
 static_assert(offsetof(bgs__saveload__LoadEntryRequest, requestFlags) == 0x0C, "bgs__saveload__LoadEntryRequest layout");
-static_assert(offsetof(bgs__saveload__LoadEntryRequest, unk10) == 0x10, "bgs__saveload__LoadEntryRequest layout");
+static_assert(offsetof(bgs__saveload__LoadEntryRequest, requestID) == 0x10, "bgs__saveload__LoadEntryRequest layout");
 static_assert(offsetof(bgs__saveload__LoadEntryRequest, pad14) == 0x14, "bgs__saveload__LoadEntryRequest layout");

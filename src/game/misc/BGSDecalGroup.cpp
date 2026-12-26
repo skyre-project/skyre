@@ -130,7 +130,7 @@ void BGSDecalGroup::RemoveAllDecals() {
     if (BGSDecalManager_pInstance != 0 && proj->decalIDCount != 0) {
         unsigned int index = 0;  // src: GUESS (high)
         do {
-            BGSDecalManager_RemoveDecal(BGSDecalManager_pInstance, ((unsigned int*)proj->decalIDs)[index], proj->unk00);
+            BGSDecalManager_RemoveDecal(BGSDecalManager_pInstance, ((unsigned int*)proj->decalIDs)[index], proj->usesGlobalLookup);
             index++;
         } while (index < proj->decalIDCount);
     }
@@ -152,7 +152,7 @@ void BGSDecalGroup::SaveDecalGroup(BGSSaveGameBuffer* saveBuf /* src: GUESS (med
             unsigned formId = *(unsigned*)((char*)formList->decalIDs + 4 * idx);  // src: GUESS (medium)
             Struct_140201670_ref* ref = 0;  // out-parameter of sub_1404a9b30; src: GUESS (medium)
             Struct_140201670_ref* heldRef;  // src: GUESS (low)
-            if (sub_1404a9b30(&ref, formId, formList->unk00)) {
+            if (sub_1404a9b30(&ref, formId, formList->usesGlobalLookup)) {
                 heldRef = ref;
                 if (!ref)
                     goto LABEL_11;

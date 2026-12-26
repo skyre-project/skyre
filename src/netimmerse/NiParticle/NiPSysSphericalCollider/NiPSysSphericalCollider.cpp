@@ -260,9 +260,9 @@ NiPSysSphericalCollider* NiPSysSphericalCollider::Construct(float p2 /* src: GUE
     this->positionX = *(float*)NiPoint3_ZERO;
     this->positionY = *(float*)g_HighProcessData_ctor_float;
     this->positionZ = *(float*)g_HighProcessData_ctor_float_2;
-    // 8-byte clear covers unk84 and unk88
+    // 8-byte clear covers unk84 and cachedColliderTranslateY
     *(long long*)&this->unk84 = 0;
-    this->unk8C = 0;
+    this->cachedColliderTranslateZ = 0;
     this->unkB8 = 0;
     // negative radius keeps the default already written above
     if (radius >= 0.0f)
@@ -271,19 +271,19 @@ NiPSysSphericalCollider* NiPSysSphericalCollider::Construct(float p2 /* src: GUE
     this->unkC0 = 0xFF7FFFFF;
     this->unkB8 = 0xFF7FFFFF;
     this->unk84 = 0xFF7FFFFF;
-    this->unk88 = this->unkBC;
-    this->unk8C = this->unkC0;
+    this->cachedColliderTranslateY = this->unkBC;
+    this->cachedColliderTranslateZ = this->unkC0;
     _mm_storeu_ps((float*)&this->cachedSystemWorld[0], _mm_loadu_ps((const float*)g_TESObjectBOOK_Activate_vector));
     _mm_storeu_ps((float*)&this->cachedSystemWorld[16], _mm_loadu_ps((const float*)g_TESObjectBOOK_Activate_vector_2));
     unsigned int defaultB4 /* src: GUESS (low) */ = *(unsigned int*)g_TESObjectBOOK_Activate_int;
-    this->unkB4 = defaultB4;
+    this->cachedSystemRotate22 = defaultB4;
     __m128 vec94 /* src: GUESS (low) */ = _mm_loadu_ps((const float*)&this->cachedSystemWorld[0]);
     this->unkC4 = 0xFF7FFFFF;
     __m128 vecA4 /* src: GUESS (low) */ = _mm_loadu_ps((const float*)&this->cachedSystemWorld[16]);
     this->unk90 = 0xFF7FFFFF;
     _mm_storeu_ps((float*)&this->cachedColliderWorld[0], vec94);
     _mm_storeu_ps((float*)&this->cachedColliderWorld[16], vecA4);
-    this->unk80 = defaultB4;
+    this->cachedColliderRotate22 = defaultB4;
     return this;
 }
 

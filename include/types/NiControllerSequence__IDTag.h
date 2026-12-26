@@ -17,14 +17,14 @@ struct NiControllerSequence__IDTag {
     SKD_METHOD char** IDTag();                          // sub_140f5b430
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint32_t unk00;                          // 00
+    uint32_t objectName;                     // 00  // src: GUESS (confidence: high) (name looked up in the object palette to find the animated object)
     unsigned char _pad_4[0x4];
-    uint32_t unk08;                          // 08
+    uint32_t propertyType;                   // 08  // src: GUESS (confidence: high) (type name matched against the shader, alpha or state property to animate)
     unsigned char _pad_C[0x4];
-    uint32_t unk10;                          // 10
+    uint32_t controllerType;                 // 10  // src: GUESS (confidence: high) (type name each controller on the target is tested against)
     unsigned char _pad_14[0x4];
-    uint32_t unk18;                          // 18
+    uint32_t controllerID;                   // 18  // src: GUESS (confidence: high) (compared with the controller's GetCtlrID string)
     unsigned char _pad_1C[0x4];
-    uint32_t unk20;                          // 20
+    uint32_t interpolatorID;                 // 20  // src: GUESS (confidence: high) (string passed to GetInterpolatorIndex to pick the controller's interpolator)
 };
-static_assert(offsetof(NiControllerSequence__IDTag, unk20) == 0x20, "NiControllerSequence__IDTag layout");
+static_assert(offsetof(NiControllerSequence__IDTag, interpolatorID) == 0x20, "NiControllerSequence__IDTag layout");

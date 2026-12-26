@@ -1818,7 +1818,7 @@ SpatialQuadNode* BGSTerrainNode::Construct(Struct_1405175a0* owner, SpatialQuadN
     Struct_1405175a0_own* own = (Struct_1405175a0_own*)self->terrainManager;  // src: GUESS (medium) owning tree object
     uint32_t id = own->nodeCount;
     own->nodeCount = id + 1;
-    self->unk44 = id;
+    self->nodeIndex = id;
     self->unk38 = (uint64_t)parent;
     self->depth = x;
     self->flags = y;
@@ -2098,7 +2098,7 @@ char BGSTerrainNode::ShouldSplitObjects(void* probe__p) {
         info = (TerrainLodQuadState*)self->manager;
     } else {
         info = (TerrainLodQuadState*)self->manager;
-        subObj = (TESWorldSpace*)info->unk08;
+        subObj = (TESWorldSpace*)info->worldSpace;
     }
     float scale = subObj->distantLODMult;  // src: GUESS (low)
     if (thresholdKey == info->minLODLevel)

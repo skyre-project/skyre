@@ -63,7 +63,7 @@ extern "C" char* sub_140e3dac0(char* self /* src: GUESS (low) */, long long arg2
         obj->unk00 = GRefCountImplCore_vftable;
         obj->unk08 = 1;
         obj->unk00 = Scaleform_vftable_with_Destruct_3bd50;
-        ++parent->unk08;
+        ++parent->refCount;
         obj->unk10 = parent;
         obj->unk18 = 0;
         obj->unk20 = 0;

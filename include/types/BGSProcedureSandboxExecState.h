@@ -78,11 +78,11 @@ struct BGSProcedureSandboxExecState : public BGSTypedItem {
     uint32_t minWanderDist;                   // 9C  std::uint32_t  // src: FO4_PDB +0x9C (old: unk9C)
     uint32_t activity;                        // A0  std::uint32_t  // src: FO4_PDB +0xA0 (old: unkA0)
     uint8_t procedureWeights;                 // A4  std::uint8_t  // src: GUESS (confidence: high) (per procedure bytes copied into the selection weights; bumped after a switch)
-    uint8_t unkA5;                            // A5  std::uint8_t
-    uint8_t unkA6;                            // A6  std::uint8_t
-    uint8_t unkA7;                            // A7  std::uint8_t
+    uint8_t eatWeight;                        // A5  std::uint8_t  // src: GUESS (confidence: medium) (second of seven package weights, indexed by procedure number; 1 is eat)
+    uint8_t stayWeight;                       // A6  std::uint8_t  // src: GUESS (confidence: medium) (third of seven package weights, indexed by procedure number; 2 is stay)
+    uint8_t furnitureWeight;                  // A7  std::uint8_t  // src: GUESS (confidence: medium) (fourth of seven package weights, indexed by procedure number; 3 is furniture)
     uint8_t unkA8;                            // A8  std::uint8_t
-    uint8_t unkA9;                            // A9  std::uint8_t
+    uint8_t idleMarkerWeight;                 // A9  std::uint8_t  // src: GUESS (confidence: medium) (sixth of seven package weights, indexed by procedure number; 5 is idle marker)
     uint8_t unkAA;                            // AA  std::uint8_t
     uint8_t started;                          // AB  std::uint8_t  // src: FO4_PDB (confidence: medium) BGSProcedureSandboxExecState::bStarted (old: unkAB)
     uint8_t shouldPickNewProcedure;           // AC  std::uint8_t  // src: FO4_PDB (confidence: medium) BGSProcedureSandboxExecState::bShouldPickNewProcedure (old: unkAC)
@@ -149,11 +149,11 @@ static_assert(offsetof(BGSProcedureSandboxExecState, energy) == 0x98, "BGSProced
 static_assert(offsetof(BGSProcedureSandboxExecState, minWanderDist) == 0x9C, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, activity) == 0xA0, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, procedureWeights) == 0xA4, "BGSProcedureSandboxExecState layout");
-static_assert(offsetof(BGSProcedureSandboxExecState, unkA5) == 0xA5, "BGSProcedureSandboxExecState layout");
-static_assert(offsetof(BGSProcedureSandboxExecState, unkA6) == 0xA6, "BGSProcedureSandboxExecState layout");
-static_assert(offsetof(BGSProcedureSandboxExecState, unkA7) == 0xA7, "BGSProcedureSandboxExecState layout");
+static_assert(offsetof(BGSProcedureSandboxExecState, eatWeight) == 0xA5, "BGSProcedureSandboxExecState layout");
+static_assert(offsetof(BGSProcedureSandboxExecState, stayWeight) == 0xA6, "BGSProcedureSandboxExecState layout");
+static_assert(offsetof(BGSProcedureSandboxExecState, furnitureWeight) == 0xA7, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, unkA8) == 0xA8, "BGSProcedureSandboxExecState layout");
-static_assert(offsetof(BGSProcedureSandboxExecState, unkA9) == 0xA9, "BGSProcedureSandboxExecState layout");
+static_assert(offsetof(BGSProcedureSandboxExecState, idleMarkerWeight) == 0xA9, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, unkAA) == 0xAA, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, started) == 0xAB, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, shouldPickNewProcedure) == 0xAC, "BGSProcedureSandboxExecState layout");

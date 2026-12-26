@@ -11,17 +11,17 @@
 
 
 struct AnimationGraphVariableKey {
-    int64_t unk00;                            // 00  std::int64_t
-    int64_t unk08;                            // 08  std::int64_t
-    int64_t unk10;                            // 10  std::int64_t
-    int64_t unk18;                            // 18  std::int64_t
+    int64_t variableName;                     // 00  std::int64_t  // src: GUESS (confidence: high) (used as the variable name to query the graph variable's type)
+    int64_t valueString;                      // 08  std::int64_t  // src: GUESS (confidence: high) (parsed with atoi or atof as the value, x for vector variables)
+    int64_t valueStringY;                     // 10  std::int64_t  // src: GUESS (confidence: high) (parsed with atof as the y of a vector variable)
+    int64_t valueStringZ;                     // 18  std::int64_t  // src: GUESS (confidence: high) (parsed with atof as the z of a vector variable)
     char valueType;                           // 20  // src: GUESS (confidence: medium) +0x20 (old: unk20)
     unsigned char _pad_21[0x7];
 };
 
 static_assert(sizeof(AnimationGraphVariableKey) == 0x28, "AnimationGraphVariableKey layout");
-static_assert(offsetof(AnimationGraphVariableKey, unk00) == 0x00, "AnimationGraphVariableKey layout");
-static_assert(offsetof(AnimationGraphVariableKey, unk08) == 0x08, "AnimationGraphVariableKey layout");
-static_assert(offsetof(AnimationGraphVariableKey, unk10) == 0x10, "AnimationGraphVariableKey layout");
-static_assert(offsetof(AnimationGraphVariableKey, unk18) == 0x18, "AnimationGraphVariableKey layout");
+static_assert(offsetof(AnimationGraphVariableKey, variableName) == 0x00, "AnimationGraphVariableKey layout");
+static_assert(offsetof(AnimationGraphVariableKey, valueString) == 0x08, "AnimationGraphVariableKey layout");
+static_assert(offsetof(AnimationGraphVariableKey, valueStringY) == 0x10, "AnimationGraphVariableKey layout");
+static_assert(offsetof(AnimationGraphVariableKey, valueStringZ) == 0x18, "AnimationGraphVariableKey layout");
 static_assert(offsetof(AnimationGraphVariableKey, valueType) == 0x20, "AnimationGraphVariableKey layout");

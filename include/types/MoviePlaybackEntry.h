@@ -19,7 +19,7 @@ struct MoviePlaybackEntry {
     void* binkHandle;                         // 00  // src: GUESS (confidence: high) (handle passed to BinkWait, BinkDoFrame, BinkPause and BinkClose)
     uint64_t videoTextures;                   // 08  std::uint64_t  // src: GUESS (confidence: medium) (texture tile block allocated in Play and filled with each decoded frame)
     uint32_t decodedFrameCount;               // 10  std::uint32_t  // src: GUESS (confidence: high) (incremented at each BinkNextFrame and compared with the movie's frame total)
-    uint32_t unk14;                           // 14  std::uint32_t
+    uint32_t copiedFrameCount;                // 14  std::uint32_t  // src: GUESS (confidence: medium) (incremented when the decoded frame was copied successfully)
     unsigned char _pad_18[0xC];
     int32_t handle;                           // 24  std::int32_t  // src: GUESS (confidence: medium) +0x24 (old: unk24)
     char isLoading;                           // 28  // src: GUESS (confidence: medium) (set while the movie is opened or loaded and cleared right after)
@@ -34,6 +34,6 @@ static_assert(sizeof(MoviePlaybackEntry) == 0x30, "MoviePlaybackEntry layout");
 static_assert(offsetof(MoviePlaybackEntry, binkHandle) == 0x00, "MoviePlaybackEntry layout");
 static_assert(offsetof(MoviePlaybackEntry, videoTextures) == 0x08, "MoviePlaybackEntry layout");
 static_assert(offsetof(MoviePlaybackEntry, decodedFrameCount) == 0x10, "MoviePlaybackEntry layout");
-static_assert(offsetof(MoviePlaybackEntry, unk14) == 0x14, "MoviePlaybackEntry layout");
+static_assert(offsetof(MoviePlaybackEntry, copiedFrameCount) == 0x14, "MoviePlaybackEntry layout");
 static_assert(offsetof(MoviePlaybackEntry, handle) == 0x24, "MoviePlaybackEntry layout");
 static_assert(offsetof(MoviePlaybackEntry, isLoading) == 0x28, "MoviePlaybackEntry layout");

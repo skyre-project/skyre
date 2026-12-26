@@ -14,11 +14,11 @@ struct BSPathingFaceTarget {
     SKD_METHOD bool HasFaceTarget();                    // sub_1412442c0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint32_t unk00;                          // 00
-    float unk04;                             // 04
-    float unk08;                             // 08
-    float unk0C;                             // 0C
-    float unk10;                             // 10
+    uint32_t targetType;                     // 00  // src: GUESS (confidence: high) (0 means no face target; ComputeTargetAngle branches on 1, 2 and 3)
+    float targetPositionX;                   // 04  // src: GUESS (confidence: high) (origin x is subtracted from it for the heading to the target)
+    float targetPositionY;                   // 08  // src: GUESS (confidence: high) (origin y is subtracted from it for the heading to the target)
+    float targetPositionZ;                   // 0C  // src: GUESS (confidence: high) (origin height is subtracted from it for the pitch to the target)
+    float targetAngle;                       // 10  // src: GUESS (confidence: high) (used directly as the z angle when the target type is 1)
     float unk14;                             // 14
 };
 static_assert(offsetof(BSPathingFaceTarget, unk14) == 0x14, "BSPathingFaceTarget layout");

@@ -108,10 +108,10 @@ struct TESObjectREFRSync__REFRSyncController : public NiTimeController {
     uint8_t offsetTransform[16];              // 60  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 3 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (multiplied with the source node or body transform to place the reference)
     uint8_t unk70[16];                        // 70  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     int32_t unk80;                            // 80  std::int32_t
-    int32_t unk84;                            // 84  std::int32_t
-    int32_t unk88;                            // 88  std::int32_t
-    int32_t unk8C;                            // 8C  std::int32_t
-    int32_t unk90;                            // 90  std::int32_t
+    int32_t offsetTranslationX;               // 84  std::int32_t  // src: GUESS (confidence: medium) (x of the translation of the NiTransform starting at offsetTransform)
+    int32_t offsetTranslationY;               // 88  std::int32_t  // src: GUESS (confidence: medium) (y of the translation of the NiTransform starting at offsetTransform)
+    int32_t offsetTranslationZ;               // 8C  std::int32_t  // src: GUESS (confidence: medium) (z of the translation of the NiTransform starting at offsetTransform)
+    int32_t offsetScale;                      // 90  std::int32_t  // src: GUESS (confidence: medium) (scale of the NiTransform starting at offsetTransform)
     unsigned char _pad_94[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -147,7 +147,7 @@ static_assert(offsetof(TESObjectREFRSync__REFRSyncController, source) == 0x58, "
 static_assert(offsetof(TESObjectREFRSync__REFRSyncController, offsetTransform) == 0x60, "TESObjectREFRSync__REFRSyncController layout");
 static_assert(offsetof(TESObjectREFRSync__REFRSyncController, unk70) == 0x70, "TESObjectREFRSync__REFRSyncController layout");
 static_assert(offsetof(TESObjectREFRSync__REFRSyncController, unk80) == 0x80, "TESObjectREFRSync__REFRSyncController layout");
-static_assert(offsetof(TESObjectREFRSync__REFRSyncController, unk84) == 0x84, "TESObjectREFRSync__REFRSyncController layout");
-static_assert(offsetof(TESObjectREFRSync__REFRSyncController, unk88) == 0x88, "TESObjectREFRSync__REFRSyncController layout");
-static_assert(offsetof(TESObjectREFRSync__REFRSyncController, unk8C) == 0x8C, "TESObjectREFRSync__REFRSyncController layout");
-static_assert(offsetof(TESObjectREFRSync__REFRSyncController, unk90) == 0x90, "TESObjectREFRSync__REFRSyncController layout");
+static_assert(offsetof(TESObjectREFRSync__REFRSyncController, offsetTranslationX) == 0x84, "TESObjectREFRSync__REFRSyncController layout");
+static_assert(offsetof(TESObjectREFRSync__REFRSyncController, offsetTranslationY) == 0x88, "TESObjectREFRSync__REFRSyncController layout");
+static_assert(offsetof(TESObjectREFRSync__REFRSyncController, offsetTranslationZ) == 0x8C, "TESObjectREFRSync__REFRSyncController layout");
+static_assert(offsetof(TESObjectREFRSync__REFRSyncController, offsetScale) == 0x90, "TESObjectREFRSync__REFRSyncController layout");

@@ -46,10 +46,10 @@ struct NavMeshObstacleManager : public BSTSingletonSDM, public BSTEventSink {
     clib::BSTScatterTable referenceObstacles; // 10  BSTScatterTable  // src: GUESS (confidence: high) (table by form ID of the obstacles collected for each reference)
     uint64_t queuedNewReferences;             // 40  std::uint64_t  // src: GUESS (confidence: high) (AddObstacleForReference appends; ProcessNewReferences walks it)
     unsigned char _pad_48[0x8];
-    uint32_t unk50;                           // 50  std::uint32_t
+    uint32_t queuedNewReferenceCount;         // 50  std::uint32_t  // src: GUESS (confidence: high) (bounds the loop over queuedNewReferences in ProcessNewReferences)
     unsigned char _pad_54[0x4];
     uint64_t queuedRemovedReferences;         // 58  std::uint64_t  // src: GUESS (confidence: high) (form IDs added by RemoveObstacleForReference, then processed and cleared)
-    uint32_t unk60;                           // 60
+    uint32_t queuedRemovedReferenceCapacity;  // 60  // src: GUESS (confidence: medium) (passed as array capacity when a removed reference is appended)
     unsigned char _pad_64[0x4];
     uint32_t queuedRemovedReferenceCount;     // 68  std::uint32_t  // src: GUESS (confidence: high) (count of the form IDs ProcessRemovedReferences walks)
     unsigned char _pad_6C[0x4];
@@ -59,24 +59,24 @@ struct NavMeshObstacleManager : public BSTSingletonSDM, public BSTEventSink {
     unsigned char _pad_84[0x4];
     uint64_t activatedCollisionObjects;       // 88  std::uint64_t  // src: GUESS (confidence: high) (AddObstacleToUpdateList appends; ProcessActivatedObstacles drains)
     unsigned char _pad_90[0x8];
-    uint32_t unk98;                           // 98  std::uint32_t
+    uint32_t activatedCollisionObjectCount;   // 98  std::uint32_t  // src: GUESS (confidence: high) (entry count ProcessActivatedObstacles walks for activatedCollisionObjects)
     unsigned char _pad_9C[0x4];
     uint64_t deactivatedCollisionObjects;     // A0  std::uint64_t  // src: GUESS (confidence: high) (deactivation listener appends; ProcessDeactivatedObstacles drains)
     unsigned char _pad_A8[0x8];
-    uint32_t unkB0;                           // B0  std::uint32_t
+    uint32_t deactivatedCollisionObjectCount; // B0  std::uint32_t  // src: GUESS (confidence: high) (entry count ProcessDeactivatedObstacles walks for deactivatedCollisionObjects)
     unsigned char _pad_B4[0x4];
     clib::BSTScatterTable collisionObstacles; // B8  BSTScatterTable  // src: GUESS (confidence: high) (table from collision object to obstacle, filled when obstacles are added)
     uint64_t queuedClosedDoors;               // E8  std::uint64_t  // src: GUESS (confidence: high) (OnDoorClose appends door references; ProcessClosedDoors consumes them)
     unsigned char _pad_F0[0x8];
-    uint32_t unkF8;                           // F8  std::uint32_t
+    uint32_t queuedClosedDoorCount;           // F8  std::uint32_t  // src: GUESS (confidence: high) (element count of the queuedClosedDoors array searched by IsDoorInLists)
     unsigned char _pad_FC[0x4];
-    uint64_t unk100;                          // 100  std::uint64_t
+    uint64_t queuedOpenedDoors;               // 100  std::uint64_t  // src: GUESS (confidence: medium) (ids drained to move doors from the closed to the open table; OnDoorClose removes)
     unsigned char _pad_108[0x8];
-    uint32_t unk110;                          // 110  std::uint32_t
+    uint32_t queuedOpenedDoorCount;           // 110  std::uint32_t  // src: GUESS (confidence: medium) (count of the door ids ProcessPendingKeys walks and then zeroes)
     unsigned char _pad_114[0x4];
-    uint64_t unk118;                          // 118  std::uint64_t
+    uint64_t queuedRemovedDoors;              // 118  std::uint64_t  // src: GUESS (confidence: medium) (handles removed from the open and closed door tables, then the count is zeroed)
     unsigned char _pad_120[0x8];
-    uint32_t unk128;                          // 128  std::uint32_t
+    uint32_t queuedRemovedDoorCount;          // 128  std::uint32_t  // src: GUESS (confidence: medium) (loop bound over the handles removed from both door tables, then zeroed)
     unsigned char _pad_12C[0x4];
     uint8_t unk130[8];                        // 130  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     uint8_t openDoorObstacles[4];             // 138  std::uint8_t [0x4]  // src: GUESS (confidence: medium) (door table; ProcessClosedDoors moves a door from here to the closed table)
@@ -89,7 +89,7 @@ struct NavMeshObstacleManager : public BSTSingletonSDM, public BSTEventSink {
     uint8_t unk160[8];                        // 160  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     uint8_t closedDoorObstacles[4];           // 168  std::uint8_t [0x4]  // src: GUESS (confidence: high) (ProcessClosedDoors inserts the obstacles of each closed door here)
     uint32_t closedDoorTableCapacity;         // 16C  std::uint32_t  // src: GUESS (confidence: high) (bucket count used to mask hashes into the closed-door obstacle table)
-    uint32_t unk170;                          // 170  std::uint32_t
+    uint32_t closedDoorObstacleFreeCount;     // 170  std::uint32_t  // src: GUESS (confidence: medium) (incremented each time an entry is erased from the closed door table)
     uint32_t unk174;                          // 174  std::uint32_t
     void* closedDoorTableSentinel;            // 178  // src: GUESS (confidence: high) (end-of-chain marker of the closed-door obstacle table)
     unsigned char _pad_180[0x8];
@@ -98,14 +98,14 @@ struct NavMeshObstacleManager : public BSTSingletonSDM, public BSTEventSink {
     bhkObstacleRemovalListener* removalListener; // 198  (retail code: bhkObstacleRemovalListener)  // src: GUESS (confidence: high) (holds the bhkObstacleRemovalListener made in the constructor)
     uint64_t taskletGroup;                    // 1A0  std::uint64_t  // src: GUESS (confidence: high) (tasklet group made in the constructor; PushTask attaches tasks to it)
     unsigned char _pad_1A8[0x8];
-    uint8_t unk1B0[4];                        // 1B0  std::uint8_t [0x4]
+    uint8_t nextBatchTable[4];                // 1B0  std::uint8_t [0x4]  // src: GUESS (confidence: medium) (GetTaskForNavMesh inserts into the next batch task map through this address)
     uint32_t nextBatchCapacity;               // 1B4  std::uint32_t  // src: GUESS (confidence: high) (bucket count of the task table PrintDebugText lists as the next batch)
-    uint32_t unk1B8;                          // 1B8  std::uint32_t
+    uint32_t nextBatchFreeCount;              // 1B8  std::uint32_t  // src: GUESS (confidence: medium) (equal to nextBatchCapacity when Update sees the next batch table as empty)
     uint32_t unk1BC;                          // 1BC  std::uint32_t
     void* nextBatchSentinel;                  // 1C0  // src: GUESS (confidence: high) (end-of-chain marker of the next-batch task table)
     unsigned char _pad_1C8[0x8];
     uint64_t nextBatchEntries;                // 1D0  std::uint64_t  // src: GUESS (confidence: high) (bucket array from navmesh to task; PrintDebugText calls it the next batch)
-    uint64_t unk1D8;                          // 1D8  std::uint64_t
+    uint64_t backgroundTasks;                 // 1D8  std::uint64_t  // src: GUESS (confidence: high) (array freed by DeleteCurrentTasks along with backgroundTaskCount)
     uint32_t unk1E0;                          // 1E0  std::uint32_t
     unsigned char _pad_1E4[0x4];
     uint32_t backgroundTaskCount;             // 1E8  std::uint32_t  // src: GUESS (confidence: high) (count of the tasks PrintDebugText lists as background tasks)
@@ -116,8 +116,8 @@ struct NavMeshObstacleManager : public BSTSingletonSDM, public BSTEventSink {
     unsigned char _pad_204[0x4];
     uint64_t processedTaskLock;               // 208  std::uint64_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::ProcessedTaskLock (old: unk208)
     clib::BSTArray<void> pendingEdgeUpdates;  // 210  BSTArray<void>  // src: GUESS (confidence: medium) (edges recorded by LinkOpenEdges, later handed to navmesh tasks)
-    uint8_t unk228[16];                       // 228  std::uint8_t [0x10]
-    uint8_t unk238[8];                        // 238  std::uint8_t [0x8]
+    uint8_t pendingLinks[16];                 // 228  std::uint8_t [0x10]  // src: GUESS (confidence: medium) (array of pending links that LinkOpenEdges drops once they resolve)
+    uint8_t pendingLinkCount[8];              // 238  std::uint8_t [0x8]  // src: GUESS (confidence: medium) (bounds the loop over pending links in LinkOpenEdges, lowered on removal)
     uint32_t updateState;                     // 240  std::uint32_t  // src: GUESS (confidence: medium) (0 collects changes, 1 waits for the path pause then applies; set in Update)
     uint32_t timeToNextSwap;                  // 244  std::uint32_t  // src: FO4_PDB (confidence: high) NavMeshObstacleManager::fTimeToNextSwap (old: unk244)
 
@@ -175,22 +175,22 @@ static_assert(sizeof(NavMeshObstacleManager) == 0x248, "NavMeshObstacleManager l
 static_assert(offsetof(NavMeshObstacleManager, updateAllObstacles) == 0x09, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, referenceObstacles) == 0x10, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, queuedNewReferences) == 0x40, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, unk50) == 0x50, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, queuedNewReferenceCount) == 0x50, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, queuedRemovedReferences) == 0x58, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, queuedRemovedReferenceCount) == 0x68, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, movingObstacles) == 0x70, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, movingObstacleCount) == 0x80, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, activatedCollisionObjects) == 0x88, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, unk98) == 0x98, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, activatedCollisionObjectCount) == 0x98, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, deactivatedCollisionObjects) == 0xA0, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, unkB0) == 0xB0, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, deactivatedCollisionObjectCount) == 0xB0, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, collisionObstacles) == 0xB8, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, queuedClosedDoors) == 0xE8, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, unkF8) == 0xF8, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, unk100) == 0x100, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, unk110) == 0x110, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, unk118) == 0x118, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, unk128) == 0x128, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, queuedClosedDoorCount) == 0xF8, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, queuedOpenedDoors) == 0x100, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, queuedOpenedDoorCount) == 0x110, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, queuedRemovedDoors) == 0x118, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, queuedRemovedDoorCount) == 0x128, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, unk130) == 0x130, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, openDoorObstacles) == 0x138, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, unk13C) == 0x13C, "NavMeshObstacleManager layout");
@@ -201,27 +201,27 @@ static_assert(offsetof(NavMeshObstacleManager, unk158) == 0x158, "NavMeshObstacl
 static_assert(offsetof(NavMeshObstacleManager, unk160) == 0x160, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, closedDoorObstacles) == 0x168, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, closedDoorTableCapacity) == 0x16C, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, unk170) == 0x170, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, closedDoorObstacleFreeCount) == 0x170, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, unk174) == 0x174, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, closedDoorTableSentinel) == 0x178, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, closedDoorTableEntries) == 0x188, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, deactivationListener) == 0x190, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, removalListener) == 0x198, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, taskletGroup) == 0x1A0, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, unk1B0) == 0x1B0, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, nextBatchTable) == 0x1B0, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, nextBatchCapacity) == 0x1B4, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, unk1B8) == 0x1B8, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, nextBatchFreeCount) == 0x1B8, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, unk1BC) == 0x1BC, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, nextBatchSentinel) == 0x1C0, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, nextBatchEntries) == 0x1D0, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, unk1D8) == 0x1D8, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, backgroundTasks) == 0x1D8, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, unk1E0) == 0x1E0, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, backgroundTaskCount) == 0x1E8, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, processedTasks) == 0x1F0, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, processedTaskCount) == 0x200, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, processedTaskLock) == 0x208, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, pendingEdgeUpdates) == 0x210, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, unk228) == 0x228, "NavMeshObstacleManager layout");
-static_assert(offsetof(NavMeshObstacleManager, unk238) == 0x238, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, pendingLinks) == 0x228, "NavMeshObstacleManager layout");
+static_assert(offsetof(NavMeshObstacleManager, pendingLinkCount) == 0x238, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, updateState) == 0x240, "NavMeshObstacleManager layout");
 static_assert(offsetof(NavMeshObstacleManager, timeToNextSwap) == 0x244, "NavMeshObstacleManager layout");

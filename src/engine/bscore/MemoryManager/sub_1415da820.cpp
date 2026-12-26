@@ -32,10 +32,10 @@ extern "C" int sub_1415da820(JpegDecodeState* reader /* src: GUESS (medium) */, 
             while (marker == 0xff) {
                 BSPackedByteStream* stream = (BSPackedByteStream*)reader->vtable;  // src: GUESS (low)
                 bool atEnd = false;  // src: GUESS (medium)
-                if ((long long)stream->unk10 == 0) {
+                if ((long long)stream->readCallback == 0) {
                     atEnd = true;
                 } else {
-                    int readRc = ((int (*)(void*))stream->unk20)(stream->unk28);  // src: GUESS (low)
+                    int readRc = ((int (*)(void*))stream->eofCallback)(stream->unk28);  // src: GUESS (low)
                     if (readRc != 0) {
                         if (stream->bitCount == 0) return 0;
                         atEnd = true;

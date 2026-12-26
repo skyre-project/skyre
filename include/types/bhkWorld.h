@@ -138,8 +138,8 @@ struct bhkWorld : public bhkSerializable {
     uint32_t ownedListenerCount;              // C568  std::uint32_t  // src: GUESS (confidence: medium) (element count of the listener array walked by Update and the destructor)
     float ownedListenerCapacityAndFlags;      // C56C  // src: GUESS (confidence: high) (capacity of the listener array, low 30 bits, compared with its count before growing)
     void* constraintProjector;                // C570  bhkConstraintProjector*
-    void* unkC578;                            // C578
-    uint32_t unkC580;                         // C580  std::uint32_t
+    void* constraintsToProject;               // C578  // src: GUESS (confidence: medium) (array given to the constraint projector in Update, then released)
+    uint32_t constraintsToProjectCount;       // C580  std::uint32_t  // src: GUESS (confidence: medium) (projection runs only when nonzero and is reset to zero afterwards)
     float unkC584;                            // C584
     uint64_t unkC588;                         // C588  std::uint64_t
     uint64_t unkC590;                         // C590  std::uint64_t
@@ -241,8 +241,8 @@ static_assert(offsetof(bhkWorld, ownedListeners) == 0xC560, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, ownedListenerCount) == 0xC568, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, ownedListenerCapacityAndFlags) == 0xC56C, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, constraintProjector) == 0xC570, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, unkC578) == 0xC578, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, unkC580) == 0xC580, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, constraintsToProject) == 0xC578, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, constraintsToProjectCount) == 0xC580, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, unkC584) == 0xC584, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, unkC588) == 0xC588, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, unkC590) == 0xC590, "bhkWorld layout");

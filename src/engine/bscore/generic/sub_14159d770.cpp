@@ -6,7 +6,7 @@
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
 
 extern "C" bool sub_14159d770(_A0x14f04957__in32FileType* self) {
-    if ((int)self->mode != 0 || self->unkBE4 != 0) {
+    if ((int)self->mode != 0 || self->isLoaded != 0) {
         self->bufferPos = 0;
         return true;
     }
@@ -15,7 +15,7 @@ extern "C" bool sub_14159d770(_A0x14f04957__in32FileType* self) {
     // slot 0x70 (index 0x0E) is an untyped entry in the vtbl header, so keep the raw call
     saveUtil->Unk_0E((char*)self);
     bool result = (int)self->fileSize != 0;  // src: GUESS (medium)
-    self->unkBE4 = 1;
+    self->isLoaded = 1;
     self->bufferPos = 0;
     return result;
 }

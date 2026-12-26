@@ -24,7 +24,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" GASObject* sub_140db5ee0(GASObject* a1, char flags) {
     a1->__vftable = DAT_141a33d30;
-    a1->unk20 = DAT_141a33d78;
+    a1->objectInterfaceVtable = DAT_141a33d78;
     void** v4 = (void**)a1 + 0xE;
     *v4 = DAT_141a33e20;
     GASPrototypeBase_dtor((Rec*)v4);

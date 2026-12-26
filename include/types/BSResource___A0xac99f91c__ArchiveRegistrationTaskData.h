@@ -23,10 +23,10 @@ struct BSResource___A0xac99f91c__ArchiveRegistrationTaskData {
     clib::BSNonReentrantSpinLock taskLock;    // 1C  BSNonReentrantSpinLock
     BSWin32TaskletData* link;                 // 20  // src: FO4_PDB +0x20 (old: win32TaskletData)
     unsigned char _pad_28[0x8];
-    void* unk30;                              // 30
-    uint64_t unk38;                           // 38  std::uint64_t
-    int64_t unk40;                            // 40  std::int64_t
-    int64_t unk48;                            // 48  std::int64_t
+    void* archiveList;                        // 30  // src: GUESS (confidence: high) (comma separated archive names split and registered by ParseArchiveList)
+    uint64_t completionCallback;              // 38  std::uint64_t  // src: GUESS (confidence: high) (optional function called once the list has been processed)
+    int64_t parentLocation;                   // 40  std::int64_t  // src: GUESS (confidence: medium) (passed to RegisterArchive as the parent of its temporary location)
+    int64_t fileListener;                     // 48  std::int64_t  // src: GUESS (confidence: medium) (passed to RegisterArchive, which calls it for each file in the archive)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSResource___A0xac99f91c__ArchiveRegistrationTaskData* Destruct_140ed09e0(unsigned flags /* src: GUESS (low) */); // sub_140ed09e0
@@ -40,7 +40,7 @@ static_assert(offsetof(BSResource___A0xac99f91c__ArchiveRegistrationTaskData, gr
 static_assert(offsetof(BSResource___A0xac99f91c__ArchiveRegistrationTaskData, runOnStartup) == 0x18, "BSResource___A0xac99f91c__ArchiveRegistrationTaskData layout");
 static_assert(offsetof(BSResource___A0xac99f91c__ArchiveRegistrationTaskData, taskLock) == 0x1C, "BSResource___A0xac99f91c__ArchiveRegistrationTaskData layout");
 static_assert(offsetof(BSResource___A0xac99f91c__ArchiveRegistrationTaskData, link) == 0x20, "BSResource___A0xac99f91c__ArchiveRegistrationTaskData layout");
-static_assert(offsetof(BSResource___A0xac99f91c__ArchiveRegistrationTaskData, unk30) == 0x30, "BSResource___A0xac99f91c__ArchiveRegistrationTaskData layout");
-static_assert(offsetof(BSResource___A0xac99f91c__ArchiveRegistrationTaskData, unk38) == 0x38, "BSResource___A0xac99f91c__ArchiveRegistrationTaskData layout");
-static_assert(offsetof(BSResource___A0xac99f91c__ArchiveRegistrationTaskData, unk40) == 0x40, "BSResource___A0xac99f91c__ArchiveRegistrationTaskData layout");
-static_assert(offsetof(BSResource___A0xac99f91c__ArchiveRegistrationTaskData, unk48) == 0x48, "BSResource___A0xac99f91c__ArchiveRegistrationTaskData layout");
+static_assert(offsetof(BSResource___A0xac99f91c__ArchiveRegistrationTaskData, archiveList) == 0x30, "BSResource___A0xac99f91c__ArchiveRegistrationTaskData layout");
+static_assert(offsetof(BSResource___A0xac99f91c__ArchiveRegistrationTaskData, completionCallback) == 0x38, "BSResource___A0xac99f91c__ArchiveRegistrationTaskData layout");
+static_assert(offsetof(BSResource___A0xac99f91c__ArchiveRegistrationTaskData, parentLocation) == 0x40, "BSResource___A0xac99f91c__ArchiveRegistrationTaskData layout");
+static_assert(offsetof(BSResource___A0xac99f91c__ArchiveRegistrationTaskData, fileListener) == 0x48, "BSResource___A0xac99f91c__ArchiveRegistrationTaskData layout");

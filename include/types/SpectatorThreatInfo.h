@@ -16,7 +16,7 @@ struct SpectatorThreatInfo {
     unsigned char _pad_0[0x4];
     unsigned char targetHandle[0x4];         // 04  // src: FO4_PDB (confidence: medium) (SpectatorThreatInfo::hTarget)
     unsigned char threatLevel[0x8];          // 08  // src: FO4_PDB (confidence: medium) (SpectatorThreatInfo::eThreatLevel)
-    uint64_t unk10;                          // 10
+    uint64_t startTickCount;                 // 10  // src: GUESS (confidence: medium) (loaded as GetTickCount minus the saved elapsed ticks)
     unsigned char radius[0x4];               // 18  // src: FO4_PDB (confidence: medium) (SpectatorThreatInfo::fRadius)
     unsigned char lastKnownPosSource[0xC];   // 1C  // src: FO4_PDB (confidence: medium) (SpectatorThreatInfo::LastKnownPosSource)
     unsigned char lastKnownPosTarget[0xC];   // 28  // src: FO4_PDB (confidence: medium) (SpectatorThreatInfo::LastKnownPosTarget)

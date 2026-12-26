@@ -595,8 +595,8 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* a1, uint64_t a2, volatile long**
         }
     }
 
-    a1->unk50->unk20 = ((Struct_14124b440_unk40*)a1->unk40)->unk20;
-    *(uint32_t*)&a1->unk50->unk28 = ((Struct_14124b440_unk40*)a1->unk40)->unk38;
+    a1->unk50->originalVertexCount = ((Struct_14124b440_unk40*)a1->unk40)->unk20;
+    *(uint32_t*)&a1->unk50->originalTriangleCount = ((Struct_14124b440_unk40*)a1->unk40)->unk38;
 
     {
         // Max of the 3-bit field at triangle +0xC bits 13..15 over both index lists
@@ -683,8 +683,8 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* a1, uint64_t a2, volatile long**
     result = NavMesh_CreateTrianglesFromOpenEdges(a1);
     if (!result) {
         TagScope innerTls(0x4C);
-        BSTArray_Resize_c0f60((void*)(a1->unk40 + 0x10), a1->unk50->unk20);
-        uint32_t want = *(uint32_t*)&a1->unk50->unk28;
+        BSTArray_Resize_c0f60((void*)(a1->unk40 + 0x10), a1->unk50->originalVertexCount);
+        uint32_t want = *(uint32_t*)&a1->unk50->originalTriangleCount;
         Struct_14124b440_nav* nav = (Struct_14124b440_nav*)a1->unk40;
         if (!want || want == nav->unk38 || want <= nav->unk30 ||
             (nav->unk30
@@ -763,8 +763,8 @@ extern "C" bool sub_14124b440(Struct_14124e3c0* a1, uint64_t a2, volatile long**
 
         sub_14124eef0(a1, a4);
 
-        ((Struct_14124e3c0_unk50*)a1->unk50)->unk24 = ((Struct_14124b440_unk40*)a1->unk40)->unk20 - a1->unk50->unk20;
-        a1->unk50->unk2C = ((Struct_14124b440_unk40*)a1->unk40)->unk38 - *(uint32_t*)&a1->unk50->unk28;
+        ((Struct_14124e3c0_unk50*)a1->unk50)->unk24 = ((Struct_14124b440_unk40*)a1->unk40)->unk20 - a1->unk50->originalVertexCount;
+        a1->unk50->addedTriangleCount = ((Struct_14124b440_unk40*)a1->unk40)->unk38 - *(uint32_t*)&a1->unk50->originalTriangleCount;
 
         // Stamp the 3-bit field (bits 13..15) of newly added triangles with a clamped counter
         Struct_14124b440_u5* u5 = (Struct_14124b440_u5*)(*(uint64_t*)&a1->unk50);

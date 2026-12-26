@@ -17,10 +17,10 @@ struct LOADED_CELL_DATA {
     Struct_1402bd4b0* portalGraph;            // 00  // src: GUESS (confidence: high) (BSPortalGraph pointer released by ClearPortalGraph)
     void* unk08;                              // 08
     unsigned char _pad_10[0x18];
-    void* unk28;                              // 28
+    void* waterFlowMapNode;                   // 28  // src: GUESS (confidence: medium) (node whose first child geometry is used to load the cell water flow map)
     int32_t largeAnimatedRefs;                // 30  std::int32_t  // src: GUESS (confidence: medium) (list of animated refs with bound radius over 3000, filled by AddAnimatedRef)
     unsigned char _pad_34[0x4];
-    void* unk38;                              // 38
+    void* nextLargeAnimatedRef;               // 38  // src: GUESS (confidence: medium) (link of the list that keeps older large animated reference handles)
     void* animatedRefs;                       // 40  // src: GUESS (confidence: high) (handle array filled by AddAnimatedRef and walked by RunAnimations)
     unsigned char _pad_48[0x8];
     uint32_t animatedRefCount;                // 50  std::uint32_t  // src: GUESS (confidence: high) (loop bound of the animated reference handle array)
@@ -56,7 +56,7 @@ struct LOADED_CELL_DATA {
     unsigned char _pad_144[0x4];
     void* skyCellActorRefs;                   // 148  src: SHAPE (gap member)  // src: GUESS (confidence: high) (handles added by AddSkyActorRef, walked by CheckSkyCellActorsProcessLevel)
     unsigned char _pad_150[0x8];
-    uint32_t unk158;                          // 158  std::uint32_t
+    uint32_t skyCellActorRefCount;            // 158  std::uint32_t  // src: GUESS (confidence: high) (loop bound over the sky cell actor handle array)
     unsigned char _pad_15C[0x4];
     void* encounterZone;                      // 160  // src: GUESS (confidence: high) (read as the cell's location source; falls back to the encounter zone extra data)
     unsigned char _pad_168[0x4];
@@ -74,9 +74,9 @@ struct LOADED_CELL_DATA {
 static_assert(sizeof(LOADED_CELL_DATA) == 0x180, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, portalGraph) == 0x00, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, unk08) == 0x08, "LOADED_CELL_DATA layout");
-static_assert(offsetof(LOADED_CELL_DATA, unk28) == 0x28, "LOADED_CELL_DATA layout");
+static_assert(offsetof(LOADED_CELL_DATA, waterFlowMapNode) == 0x28, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, largeAnimatedRefs) == 0x30, "LOADED_CELL_DATA layout");
-static_assert(offsetof(LOADED_CELL_DATA, unk38) == 0x38, "LOADED_CELL_DATA layout");
+static_assert(offsetof(LOADED_CELL_DATA, nextLargeAnimatedRef) == 0x38, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, animatedRefs) == 0x40, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, animatedRefCount) == 0x50, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, flickeringLightRefs) == 0x58, "LOADED_CELL_DATA layout");
@@ -95,7 +95,7 @@ static_assert(offsetof(LOADED_CELL_DATA, movingRefCount) == 0x128, "LOADED_CELL_
 static_assert(offsetof(LOADED_CELL_DATA, decalRefs) == 0x130, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, unk140) == 0x140, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, skyCellActorRefs) == 0x148, "LOADED_CELL_DATA layout");
-static_assert(offsetof(LOADED_CELL_DATA, unk158) == 0x158, "LOADED_CELL_DATA layout");
+static_assert(offsetof(LOADED_CELL_DATA, skyCellActorRefCount) == 0x158, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, encounterZone) == 0x160, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, criticalQueuedRefCount) == 0x16C, "LOADED_CELL_DATA layout");
 static_assert(offsetof(LOADED_CELL_DATA, queuedRefCount) == 0x170, "LOADED_CELL_DATA layout");

@@ -24,5 +24,5 @@ void* AllocatorFunctor::DeletingDtor(char flags /* src: GUESS (medium) */) {
 bool AllocatorFunctor::Reallocate(unsigned value /* src: GUESS (low) */, int first /* src: GUESS (low) */, int second /* src: GUESS (low) */, int third /* src: GUESS (low) */, int fourth /* src: GUESS (low) */) {
     SKD_FN(1410de0f0);
     // Receiver is the pointer stored at offset 8; kind 0x10 is a fixed constant.
-    return BSTAlignedHeapArrayAllocatorBase_Reallocate(this->unk08, 0x10, value, first, second, third, fourth);
+    return BSTAlignedHeapArrayAllocatorBase_Reallocate(this->allocator, 0x10, value, first, second, third, fourth);
 }

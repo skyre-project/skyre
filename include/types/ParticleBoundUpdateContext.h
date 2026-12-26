@@ -21,7 +21,7 @@ struct ParticleBoundUpdateContext {
     void* unk40;                              // 40
     void* unk48;                              // 48
     unsigned char _pad_50[0x2C];
-    uint16_t unk7C;                           // 7C  std::uint16_t
+    uint16_t particleCount;                   // 7C  std::uint16_t  // src: GUESS (confidence: high) (bound of the sampled walk over the node's particle entries)
     unsigned char _pad_7E[0x2A];
     void* particleArray;                      // A8  // src: GUESS (confidence: medium) +0xA8 (old: unkA8)
 };
@@ -34,5 +34,5 @@ static_assert(offsetof(ParticleBoundUpdateContext, boundCenterZ) == 0x1C, "Parti
 static_assert(offsetof(ParticleBoundUpdateContext, boundRadius) == 0x20, "ParticleBoundUpdateContext layout");
 static_assert(offsetof(ParticleBoundUpdateContext, unk40) == 0x40, "ParticleBoundUpdateContext layout");
 static_assert(offsetof(ParticleBoundUpdateContext, unk48) == 0x48, "ParticleBoundUpdateContext layout");
-static_assert(offsetof(ParticleBoundUpdateContext, unk7C) == 0x7C, "ParticleBoundUpdateContext layout");
+static_assert(offsetof(ParticleBoundUpdateContext, particleCount) == 0x7C, "ParticleBoundUpdateContext layout");
 static_assert(offsetof(ParticleBoundUpdateContext, particleArray) == 0xA8, "ParticleBoundUpdateContext layout");

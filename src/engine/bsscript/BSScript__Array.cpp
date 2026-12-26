@@ -240,7 +240,7 @@ void BSScript__Array::CastToString(char* a2, unsigned int a3, bool a4) {
 void BSScript__Array::PreSave(BSScript__IVMSaveLoadInterface* context /* src: GUESS (low) */) {
     SKD_FN(14149bf80);
     BSScript__Array* self /* src: GUESS (low) */ = this;
-    unsigned flags = self->unk08;  // src: GUESS (medium) (low-bit tag word at +8)
+    unsigned flags = self->elementType;  // src: GUESS (medium) (low-bit tag word at +8)
     int kind;  // src: GUESS (low) (classifies the tag word)
     if (flags >= 0x10) {
         kind = 1;
@@ -250,7 +250,7 @@ void BSScript__Array::PreSave(BSScript__IVMSaveLoadInterface* context /* src: GU
         kind = flags;
     }
     if (kind == 1 && flags >= 0x10) {
-        unsigned long long ptrBits = *(unsigned long long*)&self->unk08;  // src: GUESS (medium) (same word as flags, untagged)
+        unsigned long long ptrBits = *(unsigned long long*)&self->elementType;  // src: GUESS (medium) (same word as flags, untagged)
         if (!(ptrBits & 1)) {
             if (ptrBits) {
                 Struct_1414aafe0* owner = (Struct_1414aafe0*)((void* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)context)->GetWritableStringTable2)(context);  // src: GUESS (low) (result of vcall on context)

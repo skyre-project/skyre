@@ -86,6 +86,6 @@ void* NiFixedAllocator::Construct_140eb06b0() {
     base->deallocChunk = 0;
     base->emptyChunk = 0;
     // Critical section lives at +0x80, initialised in place
-    InitializeCriticalSection((LPCRITICAL_SECTION)&base->unk80);
+    InitializeCriticalSection((LPCRITICAL_SECTION)&base->allocatorLock);
     return self;  // src: GUESS (low)
 }

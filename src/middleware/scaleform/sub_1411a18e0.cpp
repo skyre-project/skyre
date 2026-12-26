@@ -19,10 +19,10 @@ extern "C" void png_default_read_data(char* self, void* buffer, unsigned long lo
 extern "C" void png_warning_a16f0(PngReadContext*, const char*);  // 1411a16f0
 extern "C" void sub_1411a18e0(PngReadContext* png, void* io_ptr, void* read_fn) {
     if (png == 0) return;
-    png->unk128 = io_ptr;
+    png->ioPtr = io_ptr;
     void* fn = (void*)png_default_read_data;
     if (read_fn != 0) fn = read_fn;
-    png->unk120 = fn;
+    png->ioDataFn = fn;
     if (((Struct_1411a18e0_png*)png)->unk118 != 0) {
         ((Struct_1411a18e0_png*)png)->unk118 = 0;
         png_warning_a16f0(png, str_141ab8e20);

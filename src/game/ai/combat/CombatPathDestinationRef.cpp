@@ -290,7 +290,7 @@ uint8_t CombatPathDestinationRef::UpdateRef(CombatPathT* srcRec /* src: GUESS (l
 
         float res = CombatAIFormulas_CalcPathRefLocationUpdateTime(obj1, (Actor*)obj2);
         state->updateStartTime = AITimer_fTimer;
-        state->unk28 = res;
+        state->updateDuration = res;
     }
 
     return updated;

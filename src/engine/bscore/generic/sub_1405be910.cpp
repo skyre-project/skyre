@@ -11,13 +11,13 @@ extern "C" unsigned int sub_1405be910(_A0xfba8dc38__FindAppropriateDisplaceEffec
     if (activeEffect) {
         if ((activeEffect->flags & 0x8000) == 0) {
             char* spell = (char*)activeEffect->spell;  // src: GUESS (medium)
-            if (spell == (char*)self->unk08 ||
+            if (spell == (char*)self->displacementSpell ||
                 ((unsigned int)((MagicItem*)spell)->GetSpellType() == 7 &&
-                 (char*)((AlchemyItem*)activeEffect->spell)->data_138.addictionItem == (char*)self->unk10)) {
+                 (char*)((AlchemyItem*)activeEffect->spell)->data_138.addictionItem == (char*)self->sourceSpell)) {
                 matched = true;
             }
         }
     }
-    self->unk18 = matched;
+    self->hasMatch = matched;
     return (unsigned int)(bool)(!matched);
 }

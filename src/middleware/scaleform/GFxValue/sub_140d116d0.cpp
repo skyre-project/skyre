@@ -20,7 +20,7 @@ extern "C" VObj* DAT_143275ae0;
 extern "C" void sub_140d116d0(GASObject* self) {
     void* h = self->pWatchpoints;
     self->__vftable = vtbl_141a27f20;
-    self->unk20 = vtbl_141a27f68;
+    self->objectInterfaceVtable = vtbl_141a27f68;
     if (h) {
         sub_140d115b0(h);
         ((void (*)(void*, void*))GMemory_pGlobalHeap->vt[0x60 / 8])(GMemory_pGlobalHeap, h);
@@ -50,6 +50,6 @@ extern "C" void sub_140d116d0(GASObject* self) {
     }
     self->ResolveHandler_LocalFrame = 0;
     sub_140d11640(&self->Members);
-    GASObjectInterface_dtor(&self->unk20);
+    GASObjectInterface_dtor(&self->objectInterfaceVtable);
     self->__vftable = vtbl_141a27c18;
 }

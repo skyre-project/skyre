@@ -68,8 +68,8 @@ long long BGSCrimeGoldEvent::Construct_140530d70(TESObjectREFR* refA /* src: GUE
         idB = BSUntypedPointerHandle_16_10_hNull;
     }
     ((Struct_140530d70_a0*)record)->unk04 = idB;
-    record->unk10 = valueA;
-    record->unk14 = valueB;
+    record->goldValue = valueA;
+    record->crimeType = valueB;
     record->faction = (long long)extra;
     return (long long)record;  // src: GUESS (low)
 }

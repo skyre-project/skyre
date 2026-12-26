@@ -18,7 +18,7 @@ extern "C" char sub_140425e70(BSFaceGenAnimationData* self, float stepScale /* s
     if (!self->isDead && ((Struct_140425e70_self*)self)->unk215 && self->headTrackingEnabled) {
         float headingCur = *(float*)&self->headBaseHeading;  // src: GUESS (medium)
         float maxStep = stepScale * (*(float*)&self->headBaseBlendSpeed) * 0.5f;  // src: GUESS (medium)
-        float headingDelta = (*(float*)&self->unk1E8) - headingCur;  // src: GUESS (medium)
+        float headingDelta = (*(float*)&self->headBaseHeadingTarget) - headingCur;  // src: GUESS (medium)
         float pitchCur = *(float*)&self->headBasePitch;  // src: GUESS (medium)
         float negMaxStep = -maxStep;  // src: GUESS (medium)
         float pitchDelta = (*(float*)&self->headBasePitchTarget) - pitchCur;  // src: GUESS (medium)

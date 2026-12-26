@@ -167,8 +167,8 @@ int64_t BSPlatform__BSMarketplaceImage::MediaImageDownload_1412eacb0(int a2, int
     const char* s2 = this->unk40.data;
     req.url2 = s2 ? s2 : defStr;
 
-    req.width = a2 ? a2 : this->unk10;
-    req.height = a3 ? a3 : this->unk14;
+    req.width = a2 ? a2 : this->defaultWidth;
+    req.height = a3 ? a3 : this->defaultHeight;
     req.field28 = 4;
     req.field30 = 1;
 

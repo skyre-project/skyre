@@ -42,7 +42,7 @@ struct BGSImpactManager : public BSTEventSinkT<BGSFootstepEvent>, public BSTEven
     // flat union member was: const BGSImpactManager_vtbl* vtbl;            // classhdr: vtable access
 
     uint32_t unk18;                           // 18  std::uint32_t
-    uint32_t unk1C;                           // 1C  std::uint32_t
+    uint32_t lockCount;                       // 1C  std::uint32_t  // src: GUESS (confidence: high) (recursion count of the spin lock whose owner thread is unk18)
     uint8_t unk20[8];                         // 20  std::uint8_t [0x8]
     clib::BSTArray<void> unk28;               // 28  BSTArray<void>
 
@@ -63,6 +63,6 @@ static_assert(sizeof(BGSImpactManager) == 0x40, "BGSImpactManager layout");
 // inherit.py: base BSTEventSink<BGSCombatImpactEvent> at 0x08 (was offsetof(BGSImpactManager, __vftable_BSTEventSink); `inherit.py verify` checks it)
 // inherit.py: base BSTEventSink<BGSCollisionSoundEvent> at 0x10 (was offsetof(BGSImpactManager, __vftable_BSTEventSink_10); `inherit.py verify` checks it)
 static_assert(offsetof(BGSImpactManager, unk18) == 0x18, "BGSImpactManager layout");
-static_assert(offsetof(BGSImpactManager, unk1C) == 0x1C, "BGSImpactManager layout");
+static_assert(offsetof(BGSImpactManager, lockCount) == 0x1C, "BGSImpactManager layout");
 static_assert(offsetof(BGSImpactManager, unk20) == 0x20, "BGSImpactManager layout");
 static_assert(offsetof(BGSImpactManager, unk28) == 0x28, "BGSImpactManager layout");

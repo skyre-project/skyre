@@ -13,6 +13,6 @@ void* BShkbHkxDB__NameContext::NameContext(void* apNameText /* name src: FO4_PDB
     SKD_FN(140bc4f00);
     BShkbHkxDB__NameContext* self = this;
     void* rootLookup = BSResource_PrepareName(self, 0x104, (const char*)apNameText, sHkxDBNameContextPrefix_Animation);  // src: GUESS (medium) lookup of the "meshes\" root
-    self->unk108 = rootLookup;
+    self->preparedName = rootLookup;
     return self;
 }

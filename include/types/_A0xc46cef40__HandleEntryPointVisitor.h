@@ -30,8 +30,8 @@ struct _A0xc46cef40__HandleEntryPointVisitor : public PerkEntryVisitor {
     unsigned char _pad_C[0x4];
     void* unk10;                              // 10
     void* unk18;                              // 18
-    void* unk20;                              // 20
-    uint8_t unk28;                            // 28  std::uint8_t
+    void* perkOwner;                          // 20  // src: GUESS (confidence: high) (HandleEntryPoint stores the actor whose perk entries are visited)
+    uint8_t conditionArgumentCount;           // 28  std::uint8_t  // src: GUESS (confidence: high) (the argument count of the entry point, passed to CheckConditionFilters)
     uint8_t unk29;                            // 29  std::uint8_t
     unsigned char _pad_2A[0x6];
 };
@@ -40,6 +40,6 @@ static_assert(sizeof(_A0xc46cef40__HandleEntryPointVisitor) == 0x30, "_A0xc46cef
 static_assert(offsetof(_A0xc46cef40__HandleEntryPointVisitor, unk08) == 0x08, "_A0xc46cef40__HandleEntryPointVisitor layout");
 static_assert(offsetof(_A0xc46cef40__HandleEntryPointVisitor, unk10) == 0x10, "_A0xc46cef40__HandleEntryPointVisitor layout");
 static_assert(offsetof(_A0xc46cef40__HandleEntryPointVisitor, unk18) == 0x18, "_A0xc46cef40__HandleEntryPointVisitor layout");
-static_assert(offsetof(_A0xc46cef40__HandleEntryPointVisitor, unk20) == 0x20, "_A0xc46cef40__HandleEntryPointVisitor layout");
-static_assert(offsetof(_A0xc46cef40__HandleEntryPointVisitor, unk28) == 0x28, "_A0xc46cef40__HandleEntryPointVisitor layout");
+static_assert(offsetof(_A0xc46cef40__HandleEntryPointVisitor, perkOwner) == 0x20, "_A0xc46cef40__HandleEntryPointVisitor layout");
+static_assert(offsetof(_A0xc46cef40__HandleEntryPointVisitor, conditionArgumentCount) == 0x28, "_A0xc46cef40__HandleEntryPointVisitor layout");
 static_assert(offsetof(_A0xc46cef40__HandleEntryPointVisitor, unk29) == 0x29, "_A0xc46cef40__HandleEntryPointVisitor layout");

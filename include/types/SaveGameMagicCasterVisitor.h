@@ -28,8 +28,8 @@ struct SaveGameMagicCasterVisitor : public SaveLoadMagicCasterVisitor {
 
     // flat union member was: const SaveGameMagicCasterVisitor_vtbl* vtbl;  // classhdr: vtable access
 
-    void* unk08;                              // 08
-    uint8_t unk10;                            // 10  std::uint8_t
+    void* actor;                              // 08  // src: GUESS (confidence: high) (the actor whose magic caster is fetched for each casting source)
+    uint8_t casterMask;                       // 10  std::uint8_t  // src: GUESS (confidence: high) (one bit per casting source that has a magic caster, set and tested on save)
     unsigned char _pad_11[0x7];
     void* buffer;                             // 18  // src: FO4_PDB +0x18 (old: unk18)
     uint8_t trackMode;                        // 20  std::uint8_t  // src: FO4_PDB +0x20 (old: unk20)
@@ -41,7 +41,7 @@ struct SaveGameMagicCasterVisitor : public SaveLoadMagicCasterVisitor {
 };
 
 static_assert(sizeof(SaveGameMagicCasterVisitor) == 0x28, "SaveGameMagicCasterVisitor layout");
-static_assert(offsetof(SaveGameMagicCasterVisitor, unk08) == 0x08, "SaveGameMagicCasterVisitor layout");
-static_assert(offsetof(SaveGameMagicCasterVisitor, unk10) == 0x10, "SaveGameMagicCasterVisitor layout");
+static_assert(offsetof(SaveGameMagicCasterVisitor, actor) == 0x08, "SaveGameMagicCasterVisitor layout");
+static_assert(offsetof(SaveGameMagicCasterVisitor, casterMask) == 0x10, "SaveGameMagicCasterVisitor layout");
 static_assert(offsetof(SaveGameMagicCasterVisitor, buffer) == 0x18, "SaveGameMagicCasterVisitor layout");
 static_assert(offsetof(SaveGameMagicCasterVisitor, trackMode) == 0x20, "SaveGameMagicCasterVisitor layout");

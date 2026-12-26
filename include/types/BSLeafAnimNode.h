@@ -175,7 +175,7 @@ static_assert(offsetof(BSLeafAnimNode, fadeNodeMinNearDistance) == 0x128, "BSLea
 static_assert(offsetof(BSLeafAnimNode, farDistSqr) == 0x12C, "BSLeafAnimNode layout");
 static_assert(offsetof(BSLeafAnimNode, currentFade) == 0x130, "BSLeafAnimNode layout");
 static_assert(offsetof(BSLeafAnimNode, boundRadius) == 0x134, "BSLeafAnimNode layout");
-static_assert(offsetof(BSLeafAnimNode, unk138) == 0x138, "BSLeafAnimNode layout");
+static_assert(offsetof(BSLeafAnimNode, lastUpdateTime) == 0x138, "BSLeafAnimNode layout");
 static_assert(offsetof(BSLeafAnimNode, frameCounter) == 0x13C, "BSLeafAnimNode layout");
 static_assert(offsetof(BSLeafAnimNode, blendedTargetFade) == 0x140, "BSLeafAnimNode layout");
 static_assert(offsetof(BSLeafAnimNode, currentShaderLODLevel) == 0x144, "BSLeafAnimNode layout");

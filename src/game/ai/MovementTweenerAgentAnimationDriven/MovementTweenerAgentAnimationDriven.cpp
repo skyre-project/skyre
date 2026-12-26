@@ -92,7 +92,7 @@ MovementTweenerAgentAnimationDriven* MovementTweenerAgentAnimationDriven::Constr
     this->Construct();
     (*(void**)this) = MovementTweenerAgentAnimationDriven_vftable;
     this->__vftable_IMovementTweenerAgent_ = MovementTweenerAgentAnimationDriven_vftable_IMovementTweenerAgent;
-    // isTweening and unk24 are zeroed together as one 8-byte store
+    // isTweening and actorFormID are zeroed together as one 8-byte store
     *(unsigned long long*)&this->isTweening = 0;
     this->movementControllerNPC = nullptr;
     this->refHandle = 0;
@@ -105,7 +105,7 @@ __int64 MovementTweenerAgentAnimationDriven::ResolveTargetForm() {
     try {
         IMovementState* obj = (IMovementState*)this->movementState;  // src: GUESS (medium)
         unsigned formId = obj->DoGetNumericID();  // src: GUESS (medium)
-        this->unk24 = formId;
+        this->actorFormID = formId;
         this->isTweening = 0;
         __int64 result = (__int64)TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
         Actor* target = (Actor*)result;  // src: GUESS (medium)

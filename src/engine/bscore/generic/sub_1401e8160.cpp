@@ -10,5 +10,5 @@ extern "C" long long sub_1401e8160(_A0x9542c6a2__ObjectFactoryVisitor* self /* s
     if (((unsigned int (*)(void*))(*(const IFormFactory_vtbl**)obj)->GetObjectType)(obj) == 0x6A)
         return 1;
     // Otherwise forward obj to the child held at holder+8
-    return (*(long long (**)(void*, void*))(*(char**)self->unk08 + 8))(self->unk08, obj);
+    return (*(long long (**)(void*, void*))(*(char**)self->innerVisitor + 8))(self->innerVisitor, obj);
 }

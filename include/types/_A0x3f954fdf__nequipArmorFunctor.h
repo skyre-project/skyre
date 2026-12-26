@@ -23,12 +23,12 @@ struct _A0x3f954fdf__nequipArmorFunctor {
     void* __vftable;                          // 00
     const _A0x3f954fdf__nequipArmorFunctor_vtbl* vtbl;
     };
-    uint32_t unk08;                           // 08  std::uint32_t
+    uint32_t bipedSlot;                       // 08  std::uint32_t  // src: GUESS (confidence: high) (UnequipArmorInSlot stores the slot index; armor must fill it)
     unsigned char _pad_C[0x4];
-    void* unk10;                              // 10
+    void* actor;                              // 10  // src: GUESS (confidence: high) (passed to UnequipObject as the one unequipping)
 };
 
 static_assert(sizeof(_A0x3f954fdf__nequipArmorFunctor) == 0x18, "_A0x3f954fdf__nequipArmorFunctor layout");
 static_assert(offsetof(_A0x3f954fdf__nequipArmorFunctor, __vftable) == 0x00, "_A0x3f954fdf__nequipArmorFunctor layout");
-static_assert(offsetof(_A0x3f954fdf__nequipArmorFunctor, unk08) == 0x08, "_A0x3f954fdf__nequipArmorFunctor layout");
-static_assert(offsetof(_A0x3f954fdf__nequipArmorFunctor, unk10) == 0x10, "_A0x3f954fdf__nequipArmorFunctor layout");
+static_assert(offsetof(_A0x3f954fdf__nequipArmorFunctor, bipedSlot) == 0x08, "_A0x3f954fdf__nequipArmorFunctor layout");
+static_assert(offsetof(_A0x3f954fdf__nequipArmorFunctor, actor) == 0x10, "_A0x3f954fdf__nequipArmorFunctor layout");

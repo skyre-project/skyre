@@ -396,7 +396,7 @@ bool NiPathInterpolator::Update(float time /* src: GUESS (medium) */, NiNode* un
         return false;
     }
 
-    float normTime = NiFloatKey_GenInterp(time, (char*)pctKeys, pctKeyType, pctNumKeys, (int*)&this->unk20, pctKeySize);  // src: GUESS (medium)
+    float normTime = NiFloatKey_GenInterp(time, (char*)pctKeys, pctKeyType, pctNumKeys, (int*)&this->lastPctIdx, pctKeySize);  // src: GUESS (medium)
     float frac = 0.0f;  // src: GUESS (medium)
     unsigned int idx0;  // src: GUESS (medium)
     unsigned int idx1;  // src: GUESS (medium)

@@ -82,7 +82,7 @@ long long BGSRelationshipChangeRankEvent::Construct_140530990(TESObjectREFR* apA
         idB = BSUntypedPointerHandle_16_10_hNull;
     }
     ((Struct_140530990_record_2*)record)->unk04 = idB;
-    record->unk0C = aiNew;
+    record->newRank = aiNew;
     record->old = aiOld;
     return (long long)record;
 }

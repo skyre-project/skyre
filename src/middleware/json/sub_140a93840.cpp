@@ -221,8 +221,8 @@ extern "C" void sub_140a93840(Json__BuiltStyledStreamWriter* a1, Struct_140a9384
             if ((u64)a1->unk68 >= 0x10) {
                 indentPtr = (const char*)a1->unk50;
             }
-            StdStr* indentStr = (StdStr*)&a1->unk28;
-            std_string_append_14530((u64*)indentStr, indentPtr, a1->unk60);
+            StdStr* indentStr = (StdStr*)&a1->indentString;
+            std_string_append_14530((u64*)indentStr, indentPtr, a1->indentationSize);
             StdStr* cur = it;
             for (;;) {
                 const char* p1 = (const char*)cur;
@@ -246,24 +246,24 @@ extern "C" void sub_140a93840(Json__BuiltStyledStreamWriter* a1, Struct_140a9384
                     Json_BuiltStyledStreamWriter_writeWithIndent(a1, (u64*)s);
                 }
                 StdStr* colon = (StdStr*)&a1->unk78;
-                std_Insert_string((std::ostream*)a1->unk08, colon->c_str(), colon->size);
+                std_Insert_string((std::ostream*)a1->output, colon->c_str(), colon->size);
                 sub_140a93840(a1, (Struct_140a93840_a2*)child);
                 cur += 1;
                 if (cur == end) {
                     Json_BuiltStyledStreamWriter_writeValue_92680(a1, child);
                     break;
                 }
-                std_write_82b80((long long*)a1->unk08, ",");
+                std_write_82b80((long long*)a1->output, ",");
                 Json_BuiltStyledStreamWriter_writeValue_92680(a1, child);
             }
             Json_BuiltStyledStreamWriter_unindent(a1);
             {
                 StdStr closeBrace("}", 1);
-                if (((char)a1->unkD8 & 2) == 0 && (u64)a1->unk60 != 0) {
-                    long long* os = std_write_78a60((long long*)a1->unk08, 0x0A);
+                if (((char)a1->unkD8 & 2) == 0 && (u64)a1->indentationSize != 0) {
+                    long long* os = std_write_78a60((long long*)a1->output, 0x0A);
                     std_Insert_string((std::ostream*)os, indentStr->c_str(), indentStr->size);
                 }
-                std_Insert_string((std::ostream*)a1->unk08, closeBrace.c_str(), closeBrace.size);
+                std_Insert_string((std::ostream*)a1->output, closeBrace.c_str(), closeBrace.size);
                 *(char*)&a1->unkD8 &= ~2;
             }
         }

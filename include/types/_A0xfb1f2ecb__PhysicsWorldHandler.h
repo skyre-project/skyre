@@ -31,10 +31,10 @@ struct _A0xfb1f2ecb__PhysicsWorldHandler : public BSPSysHavokUpdateModifier__ICo
     // flat union member was: const _A0xfb1f2ecb__PhysicsWorldHandler_vtbl* vtbl; // classhdr: vtable access
 
     void* physicsWorld;                       // 08  // src: GUESS (confidence: medium) (handler attached with the physics world and collision filter)
-    int32_t unk10;                            // 10  std::int32_t
+    int32_t collisionFilter;                  // 10  std::int32_t  // src: GUESS (confidence: high) (built from the collisionFilter value and passed when adding objects to the world)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(_A0xfb1f2ecb__PhysicsWorldHandler) == 0x18, "_A0xfb1f2ecb__PhysicsWorldHandler layout");
 static_assert(offsetof(_A0xfb1f2ecb__PhysicsWorldHandler, physicsWorld) == 0x08, "_A0xfb1f2ecb__PhysicsWorldHandler layout");
-static_assert(offsetof(_A0xfb1f2ecb__PhysicsWorldHandler, unk10) == 0x10, "_A0xfb1f2ecb__PhysicsWorldHandler layout");
+static_assert(offsetof(_A0xfb1f2ecb__PhysicsWorldHandler, collisionFilter) == 0x10, "_A0xfb1f2ecb__PhysicsWorldHandler layout");

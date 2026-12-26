@@ -508,7 +508,7 @@ void CombatThreatMap::RemoveThreat(TESForm* form /* src: GUESS (high) */) {
     unsigned h;  // src: GUESS (medium) hash of key
     BSCRC32_CRC_4Bytes(&h, key);
     Ref* rp = &r;  // src: GUESS (low) out-ref slot
-    if (BSTHashMap_Pop_65270(&self->threats, self->unk28, h, &key, &rp)) ((Struct_140864490_p*)r.p)->unk10 = 0;
+    if (BSTHashMap_Pop_65270(&self->threats, self->threatsEntries, h, &key, &rp)) ((Struct_140864490_p*)r.p)->unk10 = 0;
 }
 
 // sub_140864600  name: CombatThreatMap::AddThreat  // src: LE_MAP (?AddThreat@CombatThreatMap@@QAEXPAVProjectile@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -742,10 +742,10 @@ void CombatThreatMap::AddThreat_140864fc0(int* key /* src: GUESS (medium) */, fl
         unsigned key_hash = key[5];  // src: GUESS (medium)
         int bucket_hash;  // src: GUESS (medium)
         ((void (*)(int* out, unsigned key))BSCRC32_CRC_4Bytes)(&bucket_hash, key_hash);
-        char* buckets = (char*)this->unk28;  // src: GUESS (medium)
+        char* buckets = (char*)this->threatsEntries;  // src: GUESS (medium)
         if (buckets) {
-            Struct_140864fc0_node* node = &((Struct_140864fc0_node*)buckets)[((unsigned)bucket_hash & (this->unk0C - 1))];  // src: GUESS (medium)
-            for (bool at_sentinel = node->unk10 == 0; !at_sentinel; at_sentinel = (char*)node == (char*)this->unk18) {  // src: GUESS (low)
+            Struct_140864fc0_node* node = &((Struct_140864fc0_node*)buckets)[((unsigned)bucket_hash & (this->threatsCapacity - 1))];  // src: GUESS (medium)
+            for (bool at_sentinel = node->unk10 == 0; !at_sentinel; at_sentinel = (char*)node == (char*)this->threatsSentinel) {  // src: GUESS (low)
                 if (node->unk00 == key_hash) {
                     Struct_140864fc0_rec* rec = (Struct_140864fc0_rec*)node->unk08;  // src: GUESS (medium)
                     if (rec) {
@@ -773,7 +773,7 @@ void CombatThreatMap::AddThreat_140864fc0(int* key /* src: GUESS (medium) */, fl
             BSTHashMap_Insert_65990(&this->threats, &map_key, &held_ref, &weight);
         }
     found:
-        this->unk38 = (*(float*)&AITimer_fTimer);
+        this->lastThreatAddTime = (*(float*)&AITimer_fTimer);
         if (found_threat) {
             if (_InterlockedExchangeAdd((volatile long*)&found_threat->_refCount, -1) == 1) ((void (*)(void*))(*(const NiRefObject_vtbl**)held_ref)->DeleteThis)(held_ref);  // class: GUESS (confidence: high) (read, not recorded)
         }

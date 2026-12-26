@@ -39,8 +39,8 @@ struct BSXAudio2AudioListener : public BSAudioListener {
     uint64_t unk40;                           // 40  std::uint64_t
     uint64_t unk48;                           // 48  std::uint64_t
     uint64_t unk50;                           // 50  std::uint64_t
-    uint64_t unk58;                           // 58  std::uint64_t
-    uint64_t unk60;                           // 60  std::uint64_t
+    uint64_t x3dPositionXY;                   // 58  std::uint64_t  // src: GUESS (confidence: medium) (SetPosition stores new x and z here, the y-up order of the audio listener)
+    uint64_t x3dPositionZ;                    // 60  std::uint64_t  // src: GUESS (confidence: medium) (SetPosition stores the new y here, third component of the reordered position)
     uint64_t unk68;                           // 68  std::uint64_t
     uint64_t unk70;                           // 70  std::uint64_t
 
@@ -57,11 +57,11 @@ static_assert(offsetof(BSXAudio2AudioListener, unk20) == 0x20, "BSXAudio2AudioLi
 static_assert(offsetof(BSXAudio2AudioListener, unk28) == 0x28, "BSXAudio2AudioListener layout");
 static_assert(offsetof(BSXAudio2AudioListener, unk30) == 0x30, "BSXAudio2AudioListener layout");
 static_assert(offsetof(BSXAudio2AudioListener, lastPositionTick) == 0x38, "BSXAudio2AudioListener layout");
-static_assert(offsetof(BSXAudio2AudioListener, unk3C) == 0x3C, "BSXAudio2AudioListener layout");
+static_assert(offsetof(BSXAudio2AudioListener, speed) == 0x3C, "BSXAudio2AudioListener layout");
 static_assert(offsetof(BSXAudio2AudioListener, unk40) == 0x40, "BSXAudio2AudioListener layout");
 static_assert(offsetof(BSXAudio2AudioListener, unk48) == 0x48, "BSXAudio2AudioListener layout");
 static_assert(offsetof(BSXAudio2AudioListener, unk50) == 0x50, "BSXAudio2AudioListener layout");
-static_assert(offsetof(BSXAudio2AudioListener, unk58) == 0x58, "BSXAudio2AudioListener layout");
-static_assert(offsetof(BSXAudio2AudioListener, unk60) == 0x60, "BSXAudio2AudioListener layout");
+static_assert(offsetof(BSXAudio2AudioListener, x3dPositionXY) == 0x58, "BSXAudio2AudioListener layout");
+static_assert(offsetof(BSXAudio2AudioListener, x3dPositionZ) == 0x60, "BSXAudio2AudioListener layout");
 static_assert(offsetof(BSXAudio2AudioListener, unk68) == 0x68, "BSXAudio2AudioListener layout");
 static_assert(offsetof(BSXAudio2AudioListener, unk70) == 0x70, "BSXAudio2AudioListener layout");

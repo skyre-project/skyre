@@ -739,7 +739,7 @@ void FirstPersonState::InterpolateSmoothedValue() {
 
     if (sub_1407ae0e0((char*)PlayerControls_pInstance)) {
         float target = state->targetPitchOffset;  // src: GUESS (medium)
-        float velocity = state->unk7C;  // src: GUESS (medium)
+        float velocity = state->pitchOffsetVelocity;  // src: GUESS (medium)
         float current = state->currentPitchOffset;  // src: GUESS (medium)
         float delta = target - current;  // src: GUESS (medium)
         float newValue;  // src: GUESS (medium)
@@ -769,13 +769,13 @@ void FirstPersonState::InterpolateSmoothedValue() {
             state->currentPitchOffset = target;
             delta = velocity;
         }
-        state->unk7C = fabsf(delta);
+        state->pitchOffsetVelocity = fabsf(delta);
         return;
     }
 
     if (sub_140cf97b0(g_Main_ctor_ptr)) {
         state->currentPitchOffset = state->targetPitchOffset;
-        state->unk7C = 0.0f;
+        state->pitchOffsetVelocity = 0.0f;
         return;
     }
 
@@ -793,16 +793,16 @@ void FirstPersonState::InterpolateSmoothedValue() {
 
     float limit = f1stPitchOffsetMouseMaxLag_Camera;  // src: GUESS (low)
     if (current - target > limit) {
-        state->unk7C = 0.0f;
+        state->pitchOffsetVelocity = 0.0f;
         state->currentPitchOffset = target + limit;
         return;
     }
     if (target - current > limit) {
-        state->unk7C = 0.0f;
+        state->pitchOffsetVelocity = 0.0f;
         state->currentPitchOffset = target - limit;
         return;
     }
-    state->unk7C = 0.0f;
+    state->pitchOffsetVelocity = 0.0f;
 }
 
 // sub_1408fc570  name: FirstPersonState::~FirstPersonState  // src: COMMONLIB (vtable slot 0x0: ~FirstPersonState() override)

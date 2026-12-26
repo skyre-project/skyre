@@ -76,7 +76,7 @@ struct GrabActorEffect : public ValueModifierEffect {
 
     void* unk98;                              // 98
     uint32_t grabbedActor;                    // A0  ActorHandle
-    uint32_t unkA4;                           // A4  std::uint32_t
+    uint32_t grabState;                       // A4  std::uint32_t  // src: GUESS (confidence: high) (Update branches on it; value 0 tries to start the grab)
     bool skipSpringUpdate;                    // A8  // src: GUESS (confidence: medium) (when set, Update skips the player mouse spring update once, then clears it)
     bool grabbed;                             // A9
     uint16_t unkAA;                           // AA  std::uint16_t
@@ -112,7 +112,7 @@ static_assert(offsetof(GrabActorEffect, actorValue) == 0x90, "GrabActorEffect la
 static_assert(offsetof(GrabActorEffect, value) == 0x94, "GrabActorEffect layout");
 static_assert(offsetof(GrabActorEffect, unk98) == 0x98, "GrabActorEffect layout");
 static_assert(offsetof(GrabActorEffect, grabbedActor) == 0xA0, "GrabActorEffect layout");
-static_assert(offsetof(GrabActorEffect, unkA4) == 0xA4, "GrabActorEffect layout");
+static_assert(offsetof(GrabActorEffect, grabState) == 0xA4, "GrabActorEffect layout");
 static_assert(offsetof(GrabActorEffect, skipSpringUpdate) == 0xA8, "GrabActorEffect layout");
 static_assert(offsetof(GrabActorEffect, grabbed) == 0xA9, "GrabActorEffect layout");
 static_assert(offsetof(GrabActorEffect, unkAA) == 0xAA, "GrabActorEffect layout");

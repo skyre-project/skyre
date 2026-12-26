@@ -11,8 +11,8 @@ extern "C" char DAT_14191c4c8[];
 // sub_1406bb7b0: if bit (1<<a2) set in this->+0x10, dispatch vslot 0x2e0 on this->+8 then vslot 0xc8 with this->+0x18; returns 1
 char LoadGameMagicCasterVisitor::operator()(int aeCastingSource /* name src: FO4_PDB */) {
     SKD_FN(1406bb7b0);
-    if (((1u << aeCastingSource) & this->unk10) != 0) {
-        TESObjectREFR* obj = this->unk08;  // src: GUESS (medium)
+    if (((1u << aeCastingSource) & this->castingSourceMask) != 0) {
+        TESObjectREFR* obj = this->casterRef;  // src: GUESS (medium)
         // vslot 0x2e0 = GetMagicCaster(source): retail leaves edx = a2 untouched before the call, so a2 passes through.
         // Ours passed only obj and the callee (sub_1406d4b90) indexed its caster slots with garbage (load crash, 11-08)
         MagicCaster* magicCaster = (MagicCaster*)((void* (*)(void*, int))(*(const TESObjectREFR_vtbl**)obj)->GetMagicCaster)(obj, aeCastingSource);  // src: GUESS (high)

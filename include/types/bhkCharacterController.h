@@ -145,15 +145,15 @@ struct bhkCharacterController : public NiRefObject {
     uint32_t surfaceMaterial;                 // 304  MATERIAL_ID
     int32_t supportLayer;                     // 308  std::int32_t  // src: FO4_PDB +0x318 (old: unk308)
     float supportHeightOffset;                // 30C  // src: GUESS (confidence: medium) (added to Z of support and contact points by the step and orientation checks)
-    float unk310;                             // 310
+    float supportRunDistance;                 // 310  // src: GUESS (confidence: medium) (support height divided by the max slope tangent; lengthens the step probe)
     int32_t numCollisions;                    // 314  std::int32_t  // src: FO4_PDB (confidence: medium) bhkCharacterController::iNumCollisions (old: unk314)
     uint32_t stickyCollisionGroup;            // 318  std::uint32_t  // src: GUESS (confidence: medium) (combat target's collision group matched by CheckStickyCollisions)
     unsigned char _pad_31C[0x1];
     uint8_t stopsOnTargetContact;             // 31D  std::uint8_t  // src: GUESS (confidence: medium) (set while attacking; contact with the target's group then zeroes velocity)
     uint8_t fakeSupport;                      // 31E  std::uint8_t  // src: FO4_PDB (confidence: medium) bhkCharacterController::bFakeSupport (old: unk31E)
-    uint8_t unk31F;                           // 31F  std::uint8_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
+    uint8_t updatesPitchAndRoll;              // 31F  std::uint8_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (gates the pitch and roll calculation during the integration step)
     uint8_t useBumper;                        // 320  std::uint8_t  // src: FO4_PDB (confidence: medium) bhkCharacterController::bUseBumper (old: unk320)
-    uint8_t unk321;                           // 321  std::uint8_t
+    uint8_t hasBumper;                        // 321  std::uint8_t  // src: GUESS (confidence: medium) (child shapes are toggled for the bumper only when this is set)
     unsigned char _pad_322[0x6];
     uint64_t unk328;                          // 328  std::uint64_t
 
@@ -272,12 +272,12 @@ static_assert(offsetof(bhkCharacterController, maxSlope) == 0x300, "bhkCharacter
 static_assert(offsetof(bhkCharacterController, surfaceMaterial) == 0x304, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, supportLayer) == 0x308, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, supportHeightOffset) == 0x30C, "bhkCharacterController layout");
-static_assert(offsetof(bhkCharacterController, unk310) == 0x310, "bhkCharacterController layout");
+static_assert(offsetof(bhkCharacterController, supportRunDistance) == 0x310, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, numCollisions) == 0x314, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, stickyCollisionGroup) == 0x318, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, stopsOnTargetContact) == 0x31D, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, fakeSupport) == 0x31E, "bhkCharacterController layout");
-static_assert(offsetof(bhkCharacterController, unk31F) == 0x31F, "bhkCharacterController layout");
+static_assert(offsetof(bhkCharacterController, updatesPitchAndRoll) == 0x31F, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, useBumper) == 0x320, "bhkCharacterController layout");
-static_assert(offsetof(bhkCharacterController, unk321) == 0x321, "bhkCharacterController layout");
+static_assert(offsetof(bhkCharacterController, hasBumper) == 0x321, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, unk328) == 0x328, "bhkCharacterController layout");

@@ -44,8 +44,8 @@ char BSActorPathingMessageQueue::Push(void* entry__p) {
     SKD_FN(1411f2ab0);
     BSActorPathingMessageQueue* self = this;
     Opaque_1411f2ab0_entry* entry /* src: GUESS (medium) (passed through to PathingTaskData::AppendEntry) */ = (Opaque_1411f2ab0_entry*)entry__p;
-    Guard g((char*)&self->unk28);
-    PathingTaskData_AppendEntry(&self->unk08, entry);
+    Guard g((char*)&self->queueLock);
+    PathingTaskData_AppendEntry(&self->messages, entry);
     return 1;
 }
 

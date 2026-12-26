@@ -52,7 +52,7 @@ void* SkyrimScript___A0x91892e59__ProfileCallQueryTranslator::GetEmbeddedState()
 void SkyrimScript___A0x91892e59__ProfileCallQueryTranslator::GetValue(unsigned long long* dst /* src: GUESS (medium) */) {
     SKD_FN(1409c5820);
     sub_1409c5620(this);
-    BSScript_Variable_Assign(dst, &this->unk18[0]);
+    BSScript_Variable_Assign(dst, &this->selfVariable[0]);
 }
 
 // sub_1409c5860  name: SkyrimScript::`anonymous namespace'::ProfileCallQueryTranslator::GetStateName  // src: FO4_PDB (order: GameScript::`anonymous namespace'::ProfileCallQueryTranslator::GetStateName; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 24, here 24)

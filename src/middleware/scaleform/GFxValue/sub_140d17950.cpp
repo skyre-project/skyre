@@ -39,8 +39,8 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" long long* GASValue_ToFunction(char* src, long long* dst, void*);  // 140d0df40
 
 extern "C" char sub_140d17950(GASObject* self, GASStringContext* stringContext, GVClass_141a287b8* pprototype) {
-    char* objectInterface = (char*)&self->unk20;
-    (*(void (**)(void*))((Struct_140d17950_unk20*)self->unk20)->unk68)(&self->unk20);
+    char* objectInterface = (char*)&self->objectInterfaceVtable;
+    (*(void (**)(void*))((Struct_140d17950_unk20*)self->objectInterfaceVtable)->unk68)(&self->objectInterfaceVtable);
     char* unk20 = (char*)pprototype->unk20;
     char buffer[40];
     buffer[0] = 0;

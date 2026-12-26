@@ -122,7 +122,7 @@ int PathFollowerStateFollowPathToParameter::Update(PathFollowSteeringState* a2__
     float targetScore = 0.0f;  // src: GUESS (low)
     if (!PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection((char*)a2, X))
         return 1;
-    MovementParameters* pathNode = (MovementParameters*)((BSPathingRequest*)a2->unk18)->defaultParameters;  // src: GUESS (low) [retyped pathNode -> MovementParameters: GUESS (confidence: medium), read off the code]
+    MovementParameters* pathNode = (MovementParameters*)((BSPathingRequest*)a2->pathingRequest)->defaultParameters;  // src: GUESS (low) [retyped pathNode -> MovementParameters: GUESS (confidence: medium), read off the code]
     float nodeValue = pathNode->GetMaxSpeed();  // src: GUESS (low)
     float hi = X[1];  // src: GUESS (low)
     float lo = X[0];  // src: GUESS (low)
@@ -132,7 +132,7 @@ int PathFollowerStateFollowPathToParameter::Update(PathFollowSteeringState* a2__
     a3->unk08 = 0;
     a3->unk0C = atan2f_a996c(lo, hi);
     a3->unk10 = nodeValue;
-    Struct_141245e80_newRef* newRef = (Struct_141245e80_newRef*)*(char**)&((BSPathingRequest*)a2->unk18)->defaultParameters;  // src: GUESS (low)
+    Struct_141245e80_newRef* newRef = (Struct_141245e80_newRef*)*(char**)&((BSPathingRequest*)a2->pathingRequest)->defaultParameters;  // src: GUESS (low)
     if (newRef)
         _InterlockedIncrement((volatile long*)&newRef->unk08);
     a3->unk28 = 0x3F800000;
@@ -155,7 +155,7 @@ int PathFollowerStateFollowPathToParameter::Update(PathFollowSteeringState* a2__
     float curPos = a2->speedScale;  // src: GUESS (medium)
     float limit;  // src: GUESS (low)
     bool clampToEnd;  // src: GUESS (low)
-    if ((((BSPathingRequest*)a2->unk18)->goal.location.clientData & 3) == 1) {
+    if ((((BSPathingRequest*)a2->pathingRequest)->goal.location.clientData & 3) == 1) {
         limit = (float)(long long)(unsigned)(((Struct_141245e80_unk20*)a2->pathingSolution)->unkA0 - 1);
         clampToEnd = true;
     } else {
@@ -167,7 +167,7 @@ int PathFollowerStateFollowPathToParameter::Update(PathFollowSteeringState* a2__
     a3->unk48 = targetScore;
     a3->validGoalData = 1;
     a3->unk4C = *(uint32_t*)&this->unk0C;
-    a3->unk51 = (((BSPathingRequest*)a2->unk18)->goal.location.clientData & 3) == 1;
+    a3->unk51 = (((BSPathingRequest*)a2->pathingRequest)->goal.location.clientData & 3) == 1;
     return 0;
 }
 
@@ -302,9 +302,9 @@ char PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(Pat
     Struct_141246500_dir* dir /* src: GUESS (high) */ = (Struct_141246500_dir*)dir__p;
     float probe[16];  // src: GUESS (medium) [0..3] probed pos, [4..7] default dir, [8..15] offset to probed pos
     float tolerance = self->speedScale;  // src: GUESS (medium) follower tolerance
-    float* targetPos = (float*)self->unk38;  // src: GUESS (medium) target position
-    float dxTarget = targetPos[0] - self->unk00;  // src: GUESS (medium) offset to target x
-    float dyTarget = targetPos[1] - self->unk04;  // src: GUESS (medium) offset to target y
+    float* targetPos = (float*)self->targetPosition;  // src: GUESS (medium) target position
+    float dxTarget = targetPos[0] - self->positionX;  // src: GUESS (medium) offset to target x
+    float dyTarget = targetPos[1] - self->positionY;  // src: GUESS (medium) offset to target y
     float pathState = tolerance;  // src: GUESS (low) passed by address to the path probe
     probe[0] = targetPos[0];
     probe[1] = targetPos[1];
@@ -314,9 +314,9 @@ char PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(Pat
     probe[4] = *(float*)NiPoint3_ZERO;
     probe[5] = *(float*)g_HighProcessData_ctor_float;
     probe[6] = *(float*)g_HighProcessData_ctor_float_2;
-    probe[8] = probe[0] - self->unk00;
-    probe[9] = probe[1] - self->unk04;
-    probe[10] = probe[2] - self->unk08;
+    probe[8] = probe[0] - self->positionX;
+    probe[9] = probe[1] - self->positionY;
+    probe[10] = probe[2] - self->positionZ;
     char found = PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_46250(self->pathingSolution, &probe[8], pathState, &probe[0], &probe[4]);  // src: GUESS (medium) direction found flag
     if (!found) {
         if (dist2 > 0.010000001f) {
@@ -330,8 +330,8 @@ char PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(Pat
         *(float*)&dir->unk08 = *(float*)g_HighProcessData_ctor_float_2;
         return found;  // src: GUESS (low)
     }
-    float offX = -(self->unk00 - probe[0]);  // src: GUESS (medium) offset to probed point x
-    float offY = -(self->unk04 - probe[1]);  // src: GUESS (medium) offset to probed point y
+    float offX = -(self->positionX - probe[0]);  // src: GUESS (medium) offset to probed point x
+    float offY = -(self->positionY - probe[1]);  // src: GUESS (medium) offset to probed point y
     float probeDist = sqrtf((float)(offY * offY) + (float)(offX * offX));  // src: GUESS (medium) distance to probed point
     if (!(probeDist > 0.1f)) {
         ((float*)dir)[0] = probe[4];
@@ -340,7 +340,7 @@ char PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(Pat
         return found;  // src: GUESS (low)
     }
     float invDist = 1.0f / probeDist;  // src: GUESS (medium) reciprocal distance
-    IMovementState* provider = self->unk28;  // src: GUESS (medium) speed provider
+    IMovementState* provider = self->movementState;  // src: GUESS (medium) speed provider
     float speed = ((float (*)(void*))(*(const IMovementState_vtbl**)provider)->DoGetMovementRadius)(provider);  // src: GUESS (low) provider speed
     float t = probeDist / (float)(speed * *(float*)fDistFromPathForFollowingRadiusMult_Pathfinding);  // src: GUESS (low) normalised distance
     t = (t > 0.0f) ? t : 0.0f;

@@ -28,7 +28,7 @@ struct RevertSelectedSpellFunctor : public SaveLoadMagicCasterVisitor {
 
     // flat union member was: const RevertSelectedSpellFunctor_vtbl* vtbl;  // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* actor;                              // 08  // src: GUESS (confidence: high) (passed as the Actor to Actor_SetSelectedSpell)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char operator()(int aeCastingSource /* name src: FO4_PDB */);    // sub_1406bbc50
@@ -36,4 +36,4 @@ struct RevertSelectedSpellFunctor : public SaveLoadMagicCasterVisitor {
 };
 
 static_assert(sizeof(RevertSelectedSpellFunctor) == 0x10, "RevertSelectedSpellFunctor layout");
-static_assert(offsetof(RevertSelectedSpellFunctor, unk08) == 0x08, "RevertSelectedSpellFunctor layout");
+static_assert(offsetof(RevertSelectedSpellFunctor, actor) == 0x08, "RevertSelectedSpellFunctor layout");

@@ -471,7 +471,7 @@ long long GSysAllocMemoryMap::GSysAllocMemoryMap_FindAllocatorSizeClassIndex(siz
 unsigned long long GSysAllocMemoryMap::findSegment(unsigned long long key /* src: GUESS (medium) */) {
     SKD_FN(141185b80);
     RangeBitmapAllocState* self /* src: GUESS (medium) */ = (RangeBitmapAllocState*)this;
-    long long remaining = self->unk338;  // src: GUESS (medium) binary-search span
+    long long remaining = self->segmentCount;  // src: GUESS (medium) binary-search span
     unsigned long long low = 0;  // src: GUESS (medium) lower bound index
     if (remaining > 0) {
         do {
@@ -485,19 +485,19 @@ unsigned long long GSysAllocMemoryMap::findSegment(unsigned long long key /* src
         } while (remaining > 0);
         if (low) {
             unsigned long long recStart = ((Struct_141185b80_self_a*)self)->unk20[low].unk00;  // src: GUESS (medium) record base
-            if (key >= recStart && key < self->unk20 + recStart)
+            if (key >= recStart && key < self->segmentSize + recStart)
                 return low - 1;
         }
     }
-    if (low >= self->unk338)
-        return self->unk338;
+    if (low >= self->segmentCount)
+        return self->segmentCount;
     unsigned long long keyBase = ((Struct_141185b80_self_a*)self)->unk38[low].unk00;  // src: GUESS (medium) record key
     if (key < keyBase)
-        return self->unk338;
-    unsigned long long keyEnd = keyBase + self->unk20;  // src: GUESS (medium) record end
+        return self->segmentCount;
+    unsigned long long keyEnd = keyBase + self->segmentSize;  // src: GUESS (medium) record end
     u64 result = low;  // src: GUESS (medium) index result
     if (key >= keyEnd)
-        return self->unk338;
+        return self->segmentCount;
     return result;
 }
 
@@ -510,15 +510,15 @@ unsigned long long GSysAllocMemoryMap::MarkRangeAllocated(unsigned long long key
     Struct_141185c30_record* record = (Struct_141185c30_record*)((Struct_141185c30_self_el*)self)[recordIndex].unk00;  // src: GUESS (medium)
     {
         // Notify the owner object before the bitmap is updated.
-        char* owner = (char*)self->unk08;  // src: GUESS (medium)
+        char* owner = (char*)self->pageMapper;  // src: GUESS (medium)
         (*(void (**)(void*, unsigned long long, unsigned long long))(*(char**)owner + 0x20))(owner, key, length);
     }
-    long long shift = self->unk18;  // src: GUESS (medium)
+    long long shift = self->unitShift;  // src: GUESS (medium)
     unsigned long long base = record->unk38;  // src: GUESS (medium)
     unsigned long long startUnit = ((long long)(key - base)) >> shift;  // src: GUESS (medium)
     u64 lengthUnits = length >> shift;  // src: GUESS (medium)
     u64 startWord = startUnit >> 5;  // src: GUESS (medium)
-    unsigned long long n = self->unk10;  // src: GUESS (low)
+    unsigned long long n = self->pageSize;  // src: GUESS (low)
     unsigned int* bitmap = (unsigned int*)(record->unk40 + base - (-n & (((record->unk40 + 8ULL * n - 1) >> (shift + 3)) + n - 1)));  // src: GUESS (low) [retyped bitmap -> unsigned int*: GUESS (confidence: low), read off the code]
     u64 endUnit = startUnit + lengthUnits - 1;  // src: GUESS (medium)
     unsigned long long startBit = startUnit & 0x1F;  // src: GUESS (medium)
@@ -538,6 +538,6 @@ unsigned long long GSysAllocMemoryMap::MarkRangeAllocated(unsigned long long key
         bitmap[endWord] &= ByteTable_FEFFFFFF[endBit];
     }
     record->unk48 -= lengthUnits;
-    self->unk30 -= lengthUnits << (long long)self->unk18;
+    self->freeSize -= lengthUnits << (long long)self->unitShift;
     return recordIndex;  // src: GUESS (low)
 }

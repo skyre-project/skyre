@@ -56,7 +56,7 @@ retry:
     if (bucket->next) {
         // Occupied home bucket: walk the chain looking for an existing key match.
         do {
-            if (node->unk00 == *key) {
+            if (node->key == *key) {
                 BSTSmartPointer_assign_c6ab0(&node->unk08, val);
                 return 1;
             }
@@ -79,7 +79,7 @@ retry:
         } while (!candidate);
         self->free = count - 1;
         unsigned oldHash;  // src: GUESS (high) (out-param of SizeOf64 hash of occupant key)
-        BSCRC32_CRC_8Bytes(&oldHash, bucket->unk00);
+        BSCRC32_CRC_8Bytes(&oldHash, bucket->key);
         void** homeBucket = (void**)&((HashMapEntry*)buckets)[(oldHash & (unsigned)(self->capacity - 1))];  // src: GUESS (medium) (home bucket of occupant)
         if ((void**)bucket == homeBucket) {
             // Occupant belongs in this bucket: new node is chained right after it.

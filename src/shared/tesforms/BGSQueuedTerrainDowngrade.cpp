@@ -123,7 +123,7 @@ BGSQueuedTerrainDowngrade* BGSQueuedTerrainDowngrade::DeletingDtor(char flags /*
             }
             refCount = _InterlockedCompareExchange((volatile long*)&refObj->state, 0x40000000, 0x30000001);
         } while (refCount != 0x30000001);
-        sub_140514ca0(mgr->releasedEntryQueue, refObj, (long)mgr->unk228 + 1);
+        sub_140514ca0(mgr->releasedEntryQueue, refObj, (long)mgr->activeQueueIndex + 1);
     }
 LABEL_6:
     *(void**)this = BGSQueuedTerrainUpdate_vftable;

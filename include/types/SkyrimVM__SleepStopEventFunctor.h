@@ -28,7 +28,7 @@ struct SkyrimVM__SleepStopEventFunctor : public BSScript__IFunctionArguments {
 
     // flat union member was: const SkyrimVM__SleepStopEventFunctor_vtbl* vtbl; // classhdr: vtable access
 
-    uint8_t unk08;                            // 08  std::uint8_t
+    uint8_t isInterrupted;                    // 08  std::uint8_t  // src: GUESS (confidence: high) (constructed from the event interrupted flag, sent as the bool argument)
     unsigned char _pad_9[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -37,4 +37,4 @@ struct SkyrimVM__SleepStopEventFunctor : public BSScript__IFunctionArguments {
 };
 
 static_assert(sizeof(SkyrimVM__SleepStopEventFunctor) == 0x10, "SkyrimVM__SleepStopEventFunctor layout");
-static_assert(offsetof(SkyrimVM__SleepStopEventFunctor, unk08) == 0x08, "SkyrimVM__SleepStopEventFunctor layout");
+static_assert(offsetof(SkyrimVM__SleepStopEventFunctor, isInterrupted) == 0x08, "SkyrimVM__SleepStopEventFunctor layout");

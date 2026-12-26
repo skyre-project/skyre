@@ -91,7 +91,7 @@ void** BSScaleformMovieLoadTask::Destruct() {
 unsigned int BSScaleformMovieLoadTask::Run_14117f5b0() {
     SKD_FN(14117f5b0);
     // Forwards the task's stored load arguments (menu..unk34) to BSScaleformManager::LoadMovie.
-    return (unsigned int)(bool)(BSScaleformManager_pInstance->LoadMovie((IMenu*)this->menu, (void**)this->unk20, (const char*)this->unk28, *(int32_t*)&this->unk30, this->unk34));
+    return (unsigned int)(bool)(BSScaleformManager_pInstance->LoadMovie((IMenu*)this->menu, (void**)this->movieOut, (const char*)this->unk28, *(int32_t*)&this->unk30, this->unk34));
 }
 
 // sub_14117f600  name: BSScaleformMovieLoadTask::`scalar deleting destructor'  // src: LE_MAP (??_GBSScaleformMovieLoadTask@@UAEPAXI@Z, matched by vtable slot 0x0 of BSScaleformMovieLoadTask)

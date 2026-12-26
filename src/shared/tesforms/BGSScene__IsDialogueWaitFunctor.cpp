@@ -42,11 +42,11 @@ unsigned BGSScene__IsDialogueWaitFunctor::sub_1403a9e90(unsigned key /* src: GUE
                 if (*(form + 0x1A) == 0x3E)
                     match = form;
                 if (match) {
-                    if (state->unk08) {
-                        if (!state->unk10)
-                            state->unk10 = match;
+                    if (state->firstActor) {
+                        if (!state->secondActor)
+                            state->secondActor = match;
                     } else {
-                        state->unk08 = match;
+                        state->firstActor = match;
                     }
                 } else {
                     state->result = 0;

@@ -10,7 +10,7 @@ struct std__basic_ostream__sentry {
     SKD_METHOD char* sentry(void* stream__p);           // sub_1403836a0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
-    char unk08;                              // 08
+    void* stream;                            // 00  // src: GUESS (confidence: high) (receives the stream the sentry was built for)
+    char isGood;                             // 08  // src: GUESS (confidence: high) (caches the result of good on the stream)
 };
-static_assert(offsetof(std__basic_ostream__sentry, unk08) == 0x8, "std__basic_ostream__sentry layout");
+static_assert(offsetof(std__basic_ostream__sentry, isGood) == 0x8, "std__basic_ostream__sentry layout");

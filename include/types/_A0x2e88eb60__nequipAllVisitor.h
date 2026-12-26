@@ -23,9 +23,9 @@ struct _A0x2e88eb60__nequipAllVisitor {
     void* __vftable;                          // 00
     const _A0x2e88eb60__nequipAllVisitor_vtbl* vtbl;
     };
-    void* unk08;                              // 08
+    void* actor;                              // 08  // src: GUESS (confidence: high) (used as the Actor whose items are unequipped)
 };
 
 static_assert(sizeof(_A0x2e88eb60__nequipAllVisitor) == 0x10, "_A0x2e88eb60__nequipAllVisitor layout");
 static_assert(offsetof(_A0x2e88eb60__nequipAllVisitor, __vftable) == 0x00, "_A0x2e88eb60__nequipAllVisitor layout");
-static_assert(offsetof(_A0x2e88eb60__nequipAllVisitor, unk08) == 0x08, "_A0x2e88eb60__nequipAllVisitor layout");
+static_assert(offsetof(_A0x2e88eb60__nequipAllVisitor, actor) == 0x08, "_A0x2e88eb60__nequipAllVisitor layout");

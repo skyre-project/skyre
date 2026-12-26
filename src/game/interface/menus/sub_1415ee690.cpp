@@ -82,7 +82,7 @@ extern "C" void sub_1415ee690(Opaque_1415d2bb0_owner* unused /* src: GUESS (low)
     Struct_1415ee690_uiManager* uiManager = (Struct_1415ee690_uiManager*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr;  // src: GUESS (medium) (global UI manager)
     SideBar* subObject = (SideBar*)uiManager->unk38;  // src: GUESS (medium) (+0x38 sub-object)
     if (!subObject) return;
-    const char* widgetKey = (name->unk18 >= 0x10) ? (const char*)name->unk00 : (char*)name;  // src: GUESS (high) (SSO string data pointer)
+    const char* widgetKey = (name->nameCapacity >= 0x10) ? (const char*)name->unk00 : (char*)name;  // src: GUESS (high) (SSO string data pointer)
     SideBar_FindOrCreateNodeByName(subObject, widgetKey);
     Struct_1415ee690_widget* widget = (Struct_1415ee690_widget*)new Widget((void*)uiManager->unk18, (char*)name);  // src: GUESS (medium) (new scrolling list)
     if (*(void**)widget != (void*)vtbl_141b5b570) ((void (*)(void*))(*(void***)widget)[0x78 / 8])(widget);

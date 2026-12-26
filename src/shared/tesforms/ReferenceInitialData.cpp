@@ -47,13 +47,13 @@ unsigned char ReferenceInitialData::GetLocationCellAndWorld(void* arpCell__p, vo
     TESForm* lookupResult = TESForm_GetFormByNumericID(ref->locationID);  // lookup keyed by the first dword of ref (src: GUESS (low))
     unsigned char found = GetLocationCellOrWorld(lookupResult, arpCell, arpWorld);  // src: GUESS (low)
     if (arpWorld->unk00) {
-        float posX = ref->unk14;  // src: GUESS (medium)
+        float posX = ref->positionX;  // src: GUESS (medium)
         int truncX = posX;  // src: GUESS (low)
         float floorX = truncX;  // src: GUESS (low)
         if (posX - floorX < 0.0f)  // floor for negative coords
             floorX = floorX - 1.0f;
         int hi = (int)floorX >> 12;  // 4096-unit grid cell (src: GUESS (low))
-        float posY = ref->unk18;  // src: GUESS (medium)
+        float posY = ref->positionY;  // src: GUESS (medium)
         int truncY = posY;  // src: GUESS (low)
         float floorY = truncY;  // src: GUESS (low)
         if (posY - floorY < 0.0f)
@@ -83,6 +83,6 @@ unsigned char ReferenceInitialData::GetOriginalLocationCellAndWorld(void* arpCel
     TESForm* form = TESForm_GetFormByNumericID(self->originalLocationID);  // src: GUESS (medium) key lookup result
     unsigned char result = GetLocationCellOrWorld(form, arpCell, arpWorld);  // src: GUESS (medium) status returned by callee
     if (arpWorld->unk00)
-        arpCell->unk00 = TESForm_LookupFormByID((TESWorldSpace*)arpWorld->unk00, self->unk0C, self->unk10);
+        arpCell->unk00 = TESForm_LookupFormByID((TESWorldSpace*)arpWorld->unk00, self->originalCellX, self->unk10);
     return result;
 }

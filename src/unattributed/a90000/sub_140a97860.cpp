@@ -22,29 +22,29 @@ extern "C" int sub_140a97860(Struct_140a95710* self /* src: GUESS (high) */, int
     }
     unsigned copy = (unsigned)out - self->unk18;  // src: GUESS (medium) (bytes of output produced this call)
     if (copy < wsize) {
-        unsigned dist = wsize - st->unk34;  // src: GUESS (medium) (space left before wrap at wnext)
+        unsigned dist = wsize - st->windowWriteIndex;  // src: GUESS (medium) (space left before wrap at wnext)
         unsigned n = copy;  // src: GUESS (low) (first chunk length)
         if (dist <= copy) n = dist;
-        crt_memcpy(win + st->unk34, ((char*)self->unk10) - copy, n);
+        crt_memcpy(win + st->windowWriteIndex, ((char*)self->unk10) - copy, n);
         copy -= n;
         int have;  // src: GUESS (medium) (whave, number of valid bytes in window)
         if (copy == 0) {
-            st->unk34 += n;
-            int w = st->unk34;  // src: GUESS (low) (wnext after wrap)
-            if (st->unk34 == st->windowHave) w = 0;
-            st->unk34 = w;
+            st->windowWriteIndex += n;
+            int w = st->windowWriteIndex;  // src: GUESS (low) (wnext after wrap)
+            if (st->windowWriteIndex == st->windowHave) w = 0;
+            st->windowWriteIndex = w;
             if (st->windowHave <= st->windowNext) return 0;
             have = st->windowNext + n;
         } else {
             crt_memcpy(st->window, ((char*)self->unk10) - copy, copy);
             have = st->windowHave;
-            st->unk34 = copy;
+            st->windowWriteIndex = copy;
         }
         st->windowNext = have;
     } else {
         crt_memcpy(win, ((char*)self->unk10) - wsize, wsize);
         st->windowNext = st->windowHave;
-        st->unk34 = 0;
+        st->windowWriteIndex = 0;
     }
     return 0;
 }

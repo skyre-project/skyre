@@ -31,15 +31,15 @@ extern "C" int sub_1411c4ee0(_A0x6854232c__FindClosestOpenEdgeFunctor* self, BSN
         dz = dz * dz;
         float distSq /* src: GUESS (medium) */ = (dy + dx) + dz;
         // keep only the closer candidate
-        if (distSq < self->unk40) {
-            self->unk40 = distSq;
+        if (distSq < self->closestDistanceSq) {
+            self->closestDistanceSq = distSq;
             u64 recordId /* src: GUESS (low) */ = BSNavmesh_QNavmeshInfo((char*)target);
             *(unsigned long long*)&self->unk18 = recordId;
             *(unsigned short*)&self->unk20 = tri;
-            self->unk28 = c;
-            self->unk30 = mid.x;
-            self->unk38 = mid.z;
-            self->unk34 = mid.y;
+            self->closestEdgeIndex = c;
+            self->closestPointX = mid.x;
+            self->closestPointZ = mid.z;
+            self->closestPointY = mid.y;
         }
     }
     return 1;

@@ -573,7 +573,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
         BSScatterTable_Visit(ctx->unk18, arr);
     }
 
-    if (((this->unk1D8 - 1) & 0xFFFFFFFD) == 0 || this->unk1B8 != nullptr) {
+    if (((this->doorLockDisposition - 1) & 0xFFFFFFFD) == 0 || this->lockData != nullptr) {
         unsigned int idx = 0;
         if (this->spaceDoors.size > 0) {
             do {
@@ -592,7 +592,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                 int mode = this->pathRestriction;
                 if (mode == 1) {
                     if (DoorTeleportData_GetTeleportWorldSpace((unsigned*)call_301090(door))) {
-                        if (DoorTeleportData_GetTeleportWorldSpace((unsigned*)call_301090(door)) != this->unk158) {
+                        if (DoorTeleportData_GetTeleportWorldSpace((unsigned*)call_301090(door)) != this->startWorldSpace) {
                             continue;
                         }
                     }
@@ -607,11 +607,11 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                     DoorPtr doorPtr(&tempDoor);
 
                     float costPenalty = 0.0f;
-                    PathingLockData* filter = (PathingLockData*)this->unk1B8;
+                    PathingLockData* filter = (PathingLockData*)this->lockData;
                     if (filter && filter->CanTraverse_3((void*)&doorPtr)) {
                         costPenalty = 0.0f;
                     } else {
-                        int dMode = this->unk1D8;
+                        int dMode = this->doorLockDisposition;
                         if (dMode == 0) {
                             continue;
                         }
@@ -620,7 +620,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                         }
                     }
 
-                    if (TESObjectDOOR_TestFlagsBit3((char*)door->unk40) && this->unk1D8 != 3) {
+                    if (TESObjectDOOR_TestFlagsBit3((char*)door->unk40) && this->doorLockDisposition != 3) {
                         costPenalty = fMinimalUsePathingCost_Pathfinding;
                     }
 
@@ -633,13 +633,13 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                         vy = ctx->unk2C - dy;
                         vx = ctx->unk28 - dx;
                     } else {
-                        vz = this->unk170 - dz;
-                        vy = this->unk16C - dy;
+                        vz = this->startLocationZ - dz;
+                        vy = this->startLocationY - dy;
                         vx = this->startLocation - dx;
                     }
 
                     float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((vx * vx + vy * vy) + vz * vz)));
-                    float maxCost = this->unk1B4;
+                    float maxCost = this->maxDistance;
                     if (maxCost != 0.0f && (ctx->unk00 + dist) > maxCost) {
                         continue;
                     }

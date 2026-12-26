@@ -128,15 +128,15 @@ __forceinline Timer* TimerFor(CombatController* combat, int type, int subtype) {
     case kPowerAttack:
     case kBash:
     case kBlock:
-        return (Timer*)&((CombatState*)actorState)->unk2C;
+        return (Timer*)&((CombatState*)actorState)->attackDialogueTimerStart;
     case kFlee:
-        return (Timer*)&((CombatState*)actorState)->unk44;
+        return (Timer*)&((CombatState*)actorState)->fleeDialogueTimerStart;
     case kBleedout:
-        return (Timer*)&((CombatState*)actorState)->unk3C;
+        return (Timer*)&((CombatState*)actorState)->bleedoutDialogueTimerStart;
     case kAvoidThreat:
         return (Timer*)(group + 0x48);
     case kTaunt:
-        return (Timer*)&((CombatState*)actorState)->unk34;
+        return (Timer*)&((CombatState*)actorState)->tauntDialogueTimerStart;
     case kAllyKilled:
         return (Timer*)(group + 0x40);
     }

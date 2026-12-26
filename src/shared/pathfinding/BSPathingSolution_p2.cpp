@@ -475,10 +475,10 @@ unsigned BSPathingSolution::ComputeApproxLocationForDistance(float afCurrentPara
 float BSPathingSolution::ComputeDetailedPathLength() {
     SKD_FN(1411d8080);
     PathPolylineData* self = (PathPolylineData*)this;
-    unsigned vertexCount = self->unkA0;  // src: GUESS (high) (count field at +0xa0 per header comment)
+    unsigned vertexCount = self->detailedPointCount;  // src: GUESS (high) (count field at +0xa0 per header comment)
     float length = 0.0f;  // src: GUESS (medium) (accumulated polyline length)
     if (vertexCount > 1) {
-        Opaque_1411d8080_vertices* vertices = (Opaque_1411d8080_vertices*)self->unk90;  // src: GUESS (high) (vertex array at +0x90)
+        Opaque_1411d8080_vertices* vertices = (Opaque_1411d8080_vertices*)self->detailedPoints;  // src: GUESS (high) (vertex array at +0x90)
         for (unsigned i = 1; i < vertexCount; ++i) {
             float dx = F_(float, vertices, i * 0x48) - F_(float, vertices, (i - 1) * 0x48);
             float dy = F_(float, vertices, i * 0x48 + 4) - F_(float, vertices, (i - 1) * 0x48 + 4);
@@ -533,7 +533,7 @@ void BSPathingSolution::Read(PathingStreamLoadGame* a2) {
 bool BSPathingSolution::IsValid() {
     SKD_FN(1411d7a50);
     MovementPathRecord* self /* src: GUESS (medium) */ = (MovementPathRecord*)this;
-    int count = self->unk80;  // src: GUESS (medium)
+    int count = self->virtualNodeCount;  // src: GUESS (medium)
     bool ok = count != 0;  // src: GUESS (low)
     if (count == 0) return false;
     if ((self->unk88) != -1 && self->lastLoadedVirtualNodeIndex != -1) ok = (int)self->pathNodeCount != 0;
@@ -560,7 +560,7 @@ bool BSPathingSolution::IsValid() {
     next:
         unsigned newIdx = (unsigned)idx + 1;  // src: GUESS (medium)
         idx = newIdx;
-    } while ((unsigned)idx < (unsigned int)self->unk80 - 1u);
+    } while ((unsigned)idx < (unsigned int)self->virtualNodeCount - 1u);
     return ok;  // src: GUESS (low)
 }
 

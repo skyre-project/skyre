@@ -869,7 +869,7 @@ void* NiPathController::GetLoc(float fTime /* name src: FO4_PDB */, unsigned int
         keyTimes = 0;
         keyStride = 0;
     }
-    if (fTime > keyTimes->unk00) {
+    if (fTime > keyTimes->time) {
         unsigned int stride = keyStride;
         unsigned int lastIndex = keyCount - 1;  // src: GUESS (medium)
         if (fTime < *(float*)((char*)keyTimes + lastIndex * stride)) {

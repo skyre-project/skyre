@@ -229,7 +229,7 @@ void SpectatorThreatInfo::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (med
     // read the saved tick count, then store the elapsed time since then
     savedTick = 0;
     loadBuf->LoadDataEndian(&savedTick, 4u);
-    self->unk10 = (unsigned)(GetTickCount() - savedTick);
+    self->startTickCount = (unsigned)(GetTickCount() - savedTick);
     loadBuf->LoadDataEndian(&self->radius, 4u);
     loadBuf->LoadDataEndian(&self->lastKnownPosSource, 0xCu);
     loadBuf->LoadDataEndian(&self->lastKnownPosTarget, 0xCu);

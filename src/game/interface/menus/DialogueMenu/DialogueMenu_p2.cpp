@@ -479,8 +479,8 @@ void DialogueMenu::ShowTopicList(bool resetSelection /* src: GUESS (low) */) {
         int topicIdx = 0;  // src: GUESS (medium)
         do {
             DialogueResponseNode* entry = sub_1405ee800(MenuTopicManager_pInstance);  // src: GUESS (medium)
-            if (entry->unk4A == 0) {
-                uint16_t len16 = entry->unk08;
+            if (entry->isHidden == 0) {
+                uint16_t len16 = entry->textLength;
                 uint32_t len;  // src: GUESS (medium)
                 if (len16 == 0xFFFF) {
                     const char* s = (const char*)entry->parent;  // src: GUESS (medium)
@@ -521,7 +521,7 @@ void DialogueMenu::ShowTopicList(bool resetSelection /* src: GUESS (low) */) {
                 }
 
                 {
-                    bool flag = entry->unk49 != 0;  // src: GUESS (medium)
+                    bool flag = entry->isNewTopic != 0;  // src: GUESS (medium)
                     GFxVal v(flag);
                     GFxValueArray_PushBack((char*)&argsList.arr, (char*)&v);
                     v.ReleaseLeave();

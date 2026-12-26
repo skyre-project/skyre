@@ -32,12 +32,12 @@ struct _A0x3f954fdf__CountObjectsWithKeywordFunctor : public InventoryChanges__I
 
     // flat union member was: const _A0x3f954fdf__CountObjectsWithKeywordFunctor_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
-    int32_t unk10;                            // 10  std::int32_t
-    int32_t unk14;                            // 14  std::int32_t
+    void* keyword;                            // 08  // src: GUESS (confidence: high) (passed to HasKeyword for each visited item)
+    int32_t count;                            // 10  std::int32_t  // src: GUESS (confidence: high) (incremented for every inventory item that matches the keyword)
+    int32_t formType;                         // 14  std::int32_t  // src: GUESS (confidence: high) (when not zero, only items of this form type are counted)
 };
 
 static_assert(sizeof(_A0x3f954fdf__CountObjectsWithKeywordFunctor) == 0x18, "_A0x3f954fdf__CountObjectsWithKeywordFunctor layout");
-static_assert(offsetof(_A0x3f954fdf__CountObjectsWithKeywordFunctor, unk08) == 0x08, "_A0x3f954fdf__CountObjectsWithKeywordFunctor layout");
-static_assert(offsetof(_A0x3f954fdf__CountObjectsWithKeywordFunctor, unk10) == 0x10, "_A0x3f954fdf__CountObjectsWithKeywordFunctor layout");
-static_assert(offsetof(_A0x3f954fdf__CountObjectsWithKeywordFunctor, unk14) == 0x14, "_A0x3f954fdf__CountObjectsWithKeywordFunctor layout");
+static_assert(offsetof(_A0x3f954fdf__CountObjectsWithKeywordFunctor, keyword) == 0x08, "_A0x3f954fdf__CountObjectsWithKeywordFunctor layout");
+static_assert(offsetof(_A0x3f954fdf__CountObjectsWithKeywordFunctor, count) == 0x10, "_A0x3f954fdf__CountObjectsWithKeywordFunctor layout");
+static_assert(offsetof(_A0x3f954fdf__CountObjectsWithKeywordFunctor, formType) == 0x14, "_A0x3f954fdf__CountObjectsWithKeywordFunctor layout");

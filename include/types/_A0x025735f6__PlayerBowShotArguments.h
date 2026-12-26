@@ -28,10 +28,10 @@ struct _A0x025735f6__PlayerBowShotArguments : public BSScript__IFunctionArgument
 
     // flat union member was: const _A0x025735f6__PlayerBowShotArguments_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* shotData;                           // 08  // src: GUESS (confidence: high) (holds two form ids, a float and a flag pushed as the event arguments)
+    void* virtualMachine;                     // 10  // src: GUESS (confidence: medium) (passed with each form to the helpers that make the script variables)
 };
 
 static_assert(sizeof(_A0x025735f6__PlayerBowShotArguments) == 0x18, "_A0x025735f6__PlayerBowShotArguments layout");
-static_assert(offsetof(_A0x025735f6__PlayerBowShotArguments, unk08) == 0x08, "_A0x025735f6__PlayerBowShotArguments layout");
-static_assert(offsetof(_A0x025735f6__PlayerBowShotArguments, unk10) == 0x10, "_A0x025735f6__PlayerBowShotArguments layout");
+static_assert(offsetof(_A0x025735f6__PlayerBowShotArguments, shotData) == 0x08, "_A0x025735f6__PlayerBowShotArguments layout");
+static_assert(offsetof(_A0x025735f6__PlayerBowShotArguments, virtualMachine) == 0x10, "_A0x025735f6__PlayerBowShotArguments layout");

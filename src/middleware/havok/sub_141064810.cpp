@@ -141,7 +141,7 @@ struct ObjGuard {
 }
 
 extern "C" void sub_141064810(bhkCharRigidBodyController* self, unsigned char enable) {
-    if (!self->unk321 || ((char*)self)[0x320] == (char)enable) return;
+    if (!self->hasBumper || ((char*)self)[0x320] == (char)enable) return;
     ((char*)self)[0x320] = enable;
     bhkRefObject* node = (bhkRefObject*)bhkCharacterController_GetCurrentShape(self);
     if (!node) return;

@@ -61,7 +61,7 @@ struct DebugText : public IDebugText {
     uint32_t unk18;                           // 18  std::uint32_t
     unsigned char _pad_1C[0x4];
     uint64_t textEntries;                     // 20  std::uint64_t  // src: GUESS (confidence: high) (array of on-screen text entries walked by Print, Render and GetDebugText)
-    uint16_t unk28;                           // 28  std::uint16_t
+    uint16_t textEntryCount;                  // 28  std::uint16_t  // src: GUESS (confidence: high) (loop bound over the textEntries array)
     unsigned char _pad_2A[0x6];
     uint32_t unk30;                           // 30  std::uint32_t
     unsigned char _pad_34[0x4];
@@ -108,7 +108,7 @@ static_assert(offsetof(DebugText, nodeTextHead) == 0x08, "DebugText layout");
 static_assert(offsetof(DebugText, nodeTextTail) == 0x10, "DebugText layout");
 static_assert(offsetof(DebugText, unk18) == 0x18, "DebugText layout");
 static_assert(offsetof(DebugText, textEntries) == 0x20, "DebugText layout");
-static_assert(offsetof(DebugText, unk28) == 0x28, "DebugText layout");
+static_assert(offsetof(DebugText, textEntryCount) == 0x28, "DebugText layout");
 static_assert(offsetof(DebugText, unk30) == 0x30, "DebugText layout");
 static_assert(offsetof(DebugText, textLock) == 0x38, "DebugText layout");
 static_assert(offsetof(DebugText, fontHeight) == 0x40, "DebugText layout");

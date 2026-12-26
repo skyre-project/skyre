@@ -39,7 +39,7 @@ struct BGSPrimitivePlane : public BGSPrimitive {
 
     unsigned char _pad_8[0x4];
     float halfExtentX;                        // 0C  // src: GUESS (confidence: high) (IsInside requires the X coordinate to lie between minus and plus it)
-    float unk10;                              // 10
+    float halfExtentY;                        // 10  // src: GUESS (confidence: high) (IsInside requires the Y coordinate to lie between minus and plus it)
     float halfExtentZ;                        // 14  // src: GUESS (confidence: high) (IsInside requires the Z coordinate to lie between minus and plus it)
 
     // ---- class methods (classhdr.py) ----
@@ -52,5 +52,5 @@ struct BGSPrimitivePlane : public BGSPrimitive {
 
 static_assert(sizeof(BGSPrimitivePlane) == 0x18, "BGSPrimitivePlane layout");
 static_assert(offsetof(BGSPrimitivePlane, halfExtentX) == 0x0C, "BGSPrimitivePlane layout");
-static_assert(offsetof(BGSPrimitivePlane, unk10) == 0x10, "BGSPrimitivePlane layout");
+static_assert(offsetof(BGSPrimitivePlane, halfExtentY) == 0x10, "BGSPrimitivePlane layout");
 static_assert(offsetof(BGSPrimitivePlane, halfExtentZ) == 0x14, "BGSPrimitivePlane layout");

@@ -38,10 +38,10 @@ int ModelLoader::DisplayDebugLoadingText() {
     if (g_MessageBoxA_5f6e0_int != 1) {
         void* lock = &self->lockReferences;  // src: GUESS (medium) lock passed to LockForRead/UnlockForRead
         BSReadWriteLock_LockForRead(&self->lockReferences);  // BSReadWriteLock::LockForRead
-        int countDiff = self->unk14 - self->unk18;  // src: GUESS (low)
+        int countDiff = self->queuedReferenceCapacity - self->unk18;  // src: GUESS (low)
         if (lock)
             BSReadWriteLock_UnlockForRead(lock);  // BSReadWriteLock::UnlockForRead
-        Struct_140196ad0_owner* owner = (Struct_140196ad0_owner*)self->unkB0;  // src: GUESS (low)
+        Struct_140196ad0_owner* owner = (Struct_140196ad0_owner*)self->backgroundProcessThread;  // src: GUESS (low)
         void* queue = owner->unk70;  // src: GUESS (low)
         int pendingBg = (*(int (**)(void*))(*(char**)queue + 0x18))(queue) + owner->unk68;  // src: GUESS (low)
         IOManager* taskMgr = pIOManager;  // src: GUESS (low)

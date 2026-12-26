@@ -11,7 +11,7 @@ struct SavedFormData {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x18];
-    void* unk18;                             // 18
+    void* form;                              // 18  // src: GUESS (confidence: high) (GetFormName prints the name of this object, or UNLOADED when null)
     unsigned char _pad_20[0x1];
     uint8_t unloaded;                        // 21  // src: FO4_PDB (confidence: medium) (SavedFormData::bUnloaded)
 };

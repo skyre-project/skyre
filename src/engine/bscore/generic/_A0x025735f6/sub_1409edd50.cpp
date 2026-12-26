@@ -54,11 +54,11 @@ extern "C" bool sub_1409edd50(_A0x025735f6__ActorEquipArguments* self /* src: GU
     TagScope tag(0x14);  // scoped TLS alloc tag, restored on exit  // src: GUESS (low)
     BSTArray_T_SetSize(out, 2u);
     {
-        Variant v((long long)self->unk08, (long long)self->unk18);  // src: GUESS (low)
+        Variant v((long long)self->baseObject, (long long)self->unk18);  // src: GUESS (low)
         BSScript_Variable_Assign(out->data, v.d);
     }
     {
-        Variant v((void*)*(long long*)&self->unk10, (void*)*(long long*)&self->unk18);  // src: GUESS (low)
+        Variant v((void*)*(long long*)&self->objectRef, (void*)*(long long*)&self->unk18);  // src: GUESS (low)
         BSScript_Variable_Assign(out->data + 2, v.d);
     }
     return true;

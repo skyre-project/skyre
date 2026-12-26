@@ -46,8 +46,8 @@ struct BShkbHkxDB__ProjectDBData : public BShkbHkxDB__DBData {
     clib::BSTArray<void> unk28;               // 28  BSTArray<void>
     clib::BSTArray<void> animationSlots;      // 40  BSTArray<void>  // src: GUESS (confidence: medium) (one entry per animation slot, holds the bound owner and its use count)
     uint8_t annotatedSlotFlags[8];            // 58  std::uint8_t [0x8]  // src: GUESS (confidence: medium) (bit per slot, set after binding tracks were filled from annotations)
-    uint64_t unk60;                           // 60  std::uint64_t
-    uint32_t unk68;                           // 68  std::uint32_t
+    uint64_t annotatedSlotWords;              // 60  std::uint64_t  // src: GUESS (confidence: medium) (words of the per slot bit set tested and set by SetAnimationForSlot)
+    uint32_t annotatedSlotWordCount;          // 68  std::uint32_t  // src: GUESS (confidence: medium) (bounds the word index into the per slot bit set; inline storage when 1)
     unsigned char _pad_6C[0x4];
     uint8_t unk70[8];                         // 70  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     uint8_t variableIndexMap[4];              // 78  std::uint8_t [0x4]  // src: GUESS (confidence: medium) (map looked up by variable name to get its index, used when saving variables)
@@ -59,12 +59,12 @@ struct BShkbHkxDB__ProjectDBData : public BShkbHkxDB__DBData {
     uint64_t unk98;                           // 98  std::uint64_t
     uint8_t boneNameMap[8];                   // A0  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (name to index map used to resolve bone names of annotation tracks)
     uint8_t unkA8[4];                         // A8  std::uint8_t [0x4]
-    uint32_t unkAC;                           // AC  std::uint32_t
+    uint32_t eventIdMapCapacity;              // AC  std::uint32_t  // src: GUESS (confidence: medium) (minus one masks the hash when text key names are looked up as event ids)
     unsigned char _pad_B0[0x4];
     uint32_t unkB4;                           // B4  std::uint32_t
-    uint64_t unkB8;                           // B8  std::uint64_t
+    uint64_t eventIdMapSentinel;              // B8  std::uint64_t  // src: GUESS (confidence: medium) (chain end marker of the name to event id hash lookup)
     unsigned char _pad_C0[0x8];
-    uint64_t unkC8;                           // C8  std::uint64_t
+    uint64_t eventIdMapEntries;               // C8  std::uint64_t  // src: GUESS (confidence: medium) (entry storage of the name to event id hash lookup)
     clib::BSTArray<void> eventNames;          // D0  BSTArray<void>  // src: GUESS (confidence: high) (indexed by the id of a queued event to get the name of that event)
     clib::BSTArray<void> stateNames;          // E8  BSTArray<void>  // src: GUESS (confidence: medium) (indexed by the value of the iState variable to get a state name)
     uint8_t unk100[8];                        // 100  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
@@ -104,8 +104,8 @@ static_assert(offsetof(BShkbHkxDB__ProjectDBData, resource) == 0x20, "BShkbHkxDB
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk28) == 0x28, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, animationSlots) == 0x40, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, annotatedSlotFlags) == 0x58, "BShkbHkxDB__ProjectDBData layout");
-static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk60) == 0x60, "BShkbHkxDB__ProjectDBData layout");
-static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk68) == 0x68, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, annotatedSlotWords) == 0x60, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, annotatedSlotWordCount) == 0x68, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk70) == 0x70, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, variableIndexMap) == 0x78, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk7C) == 0x7C, "BShkbHkxDB__ProjectDBData layout");
@@ -114,10 +114,10 @@ static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk88) == 0x88, "BShkbHkxDB__P
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk98) == 0x98, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, boneNameMap) == 0xA0, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, unkA8) == 0xA8, "BShkbHkxDB__ProjectDBData layout");
-static_assert(offsetof(BShkbHkxDB__ProjectDBData, unkAC) == 0xAC, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, eventIdMapCapacity) == 0xAC, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, unkB4) == 0xB4, "BShkbHkxDB__ProjectDBData layout");
-static_assert(offsetof(BShkbHkxDB__ProjectDBData, unkB8) == 0xB8, "BShkbHkxDB__ProjectDBData layout");
-static_assert(offsetof(BShkbHkxDB__ProjectDBData, unkC8) == 0xC8, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, eventIdMapSentinel) == 0xB8, "BShkbHkxDB__ProjectDBData layout");
+static_assert(offsetof(BShkbHkxDB__ProjectDBData, eventIdMapEntries) == 0xC8, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, eventNames) == 0xD0, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, stateNames) == 0xE8, "BShkbHkxDB__ProjectDBData layout");
 static_assert(offsetof(BShkbHkxDB__ProjectDBData, unk100) == 0x100, "BShkbHkxDB__ProjectDBData layout");

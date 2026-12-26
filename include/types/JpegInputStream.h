@@ -15,10 +15,10 @@ struct JpegInputStream {
     void* readCallback;                       // 10  // src: GUESS (confidence: high) (called with user data, buffer and size to refill input; returns bytes read)
     unsigned char _pad_18[0x8];
     void* eofCallback;                        // 20  // src: GUESS (confidence: medium) (asked with user data whether input is exhausted before decoding continues)
-    void* unk28;                              // 28
+    void* userData;                           // 28  // src: GUESS (confidence: high) (passed as first argument to the read and end-of-file callbacks)
     int32_t bufferPos;                        // 30  std::int32_t  // src: GUESS (confidence: medium) +0x30 (old: unk30)
     uint32_t unk34;                           // 34  std::uint32_t
-    uint8_t unk38[128];                       // 38  std::uint8_t [0x80]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t inputBuffer[128];                 // 38  std::uint8_t [0x80]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (the read callback refills it and the read pointer is set to it)
     void* buffer;                             // B8  // src: GUESS (confidence: medium) +0xB8 (old: unkB8)
     void* source;                             // C0  // src: GUESS (confidence: medium) +0xC0 (old: unkC0)
 };
@@ -26,9 +26,9 @@ struct JpegInputStream {
 static_assert(sizeof(JpegInputStream) == 0xC8, "JpegInputStream layout");
 static_assert(offsetof(JpegInputStream, readCallback) == 0x10, "JpegInputStream layout");
 static_assert(offsetof(JpegInputStream, eofCallback) == 0x20, "JpegInputStream layout");
-static_assert(offsetof(JpegInputStream, unk28) == 0x28, "JpegInputStream layout");
+static_assert(offsetof(JpegInputStream, userData) == 0x28, "JpegInputStream layout");
 static_assert(offsetof(JpegInputStream, bufferPos) == 0x30, "JpegInputStream layout");
 static_assert(offsetof(JpegInputStream, unk34) == 0x34, "JpegInputStream layout");
-static_assert(offsetof(JpegInputStream, unk38) == 0x38, "JpegInputStream layout");
+static_assert(offsetof(JpegInputStream, inputBuffer) == 0x38, "JpegInputStream layout");
 static_assert(offsetof(JpegInputStream, buffer) == 0xB8, "JpegInputStream layout");
 static_assert(offsetof(JpegInputStream, source) == 0xC0, "JpegInputStream layout");

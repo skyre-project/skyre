@@ -370,13 +370,13 @@ long long LipSynchAnim::Compress(void* ctx__p, long long extra /* src: GUESS (lo
     LipSynchAnim* ring /* src: GUESS (medium) */ = this;
     Struct_1402447f0_jobCtx* ctx /* src: GUESS (low) */ = (Struct_1402447f0_jobCtx*)ctx__p;
     Struct_1402447f0_jobCtx* jobCtx = ctx;  // src: GUESS (medium)
-    _m_prefetchw(&ring->unkC0);
+    _m_prefetchw(&ring->nextQueueIndex);
     unsigned int slotIdx;  // src: GUESS (medium)
     long headerVal;  // src: GUESS (low)
     do {
-        slotIdx = ring->unkC0;
-        headerVal = ring->unkC0;
-    } while (headerVal != _InterlockedCompareExchange((long*)&ring->unkC0, (slotIdx + 1) & 7, headerVal));
+        slotIdx = ring->nextQueueIndex;
+        headerVal = ring->nextQueueIndex;
+    } while (headerVal != _InterlockedCompareExchange((long*)&ring->nextQueueIndex, (slotIdx + 1) & 7, headerVal));
 
     unsigned char hasJobs = 0;  // src: GUESS (medium)
     s64 takenHead = 0;  // src: GUESS (medium)

@@ -273,7 +273,7 @@ void BSSegmentedTriShape::Destruct() {
 void BSSegmentedTriShape::OnVisible(NiCullingProcess* process, int32_t alphaGroupIndex) {
     SKD_FN(140f1e320);
     TagScope_140f1e320 scope(0x43);
-    if (this->unk144 > 0) {
+    if (this->activeSegmentCount > 0) {
         NiAVObject_OnVisible();
     }
 }
@@ -284,7 +284,7 @@ BSSegmentedTriShape* BSSegmentedTriShape::Construct() {
     SKD_FN(140f1e380);
     this->Construct_140f183f0();
     (*(const BSSegmentedTriShape_vtbl**)this) = (const BSSegmentedTriShape_vtbl*)BSSegmentedTriShape_vftable;
-    // segmentCount/unk144 are two uint32s; zeroed with one 8-byte store
+    // segmentCount/activeSegmentCount are two uint32s; zeroed with one 8-byte store
     *(unsigned long long*)&this->segmentCount = 0;
     this->segments = 0;
     // unk148 is int8; the original writes 2 bytes
@@ -365,7 +365,7 @@ BSSegmentedTriShape* BSSegmentedTriShape::CreateObject_140f1de00() {
     if (obj) {
         obj->Construct_140f183f0();
         (*(void**)obj) = BSSegmentedTriShape_vftable;
-        // zero segments and segmentCount/unk144 with 8-byte stores
+        // zero segments and segmentCount/activeSegmentCount with 8-byte stores
         *(unsigned long long*)&obj->segmentCount = 0;
         obj->segments = nullptr;
         obj->unk148 = 0;

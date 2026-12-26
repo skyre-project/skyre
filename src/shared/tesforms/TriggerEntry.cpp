@@ -246,7 +246,7 @@ void TriggerEntry::Update(s64 /* time, unused */, char* isGone, char doesAllEven
     SKD_FN(1404066c0);
     using namespace trigger_update;
     *isGone = false;
-    unsigned int handle = this->unk20;
+    unsigned int handle = this->triggerHandle;
     ReferencePointer trigger;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&trigger.p);
     if (!trigger.p) {
@@ -256,7 +256,7 @@ void TriggerEntry::Update(s64 /* time, unused */, char* isGone, char doesAllEven
     const unsigned int kDeleted = 1 << 5, kDisabled = 1 << 11;  // src: COMMONLIB (form flags of a reference)
     if (trigger.p->formFlags & (kDeleted | kDisabled) || !trigger.p->Get3D2()) return;
 
-    hkpPhantom* const phantom = PhantomOf((const hkpCollidable*)this->unk18);
+    hkpPhantom* const phantom = PhantomOf((const hkpCollidable*)this->collidable);
     if (phantom && AddAllInside(this, phantom, trigger)) this->lastNewVisitorTime = BSPrecisionTimer_GetTimer();
     Visitors* const visitors = (Visitors*)&this->visitors;
     visitors->FindThoseWhoLeft();

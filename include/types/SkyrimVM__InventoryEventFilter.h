@@ -26,15 +26,15 @@ struct SkyrimVM__InventoryEventFilter : public SkyrimVM__ISendEventFilter {
 
     // flat union member was: const SkyrimVM__InventoryEventFilter_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* itemBaseForm;                       // 08  // src: GUESS (confidence: high) (set from the base object form of the container change)
     void* unk10;                              // 10
-    void* unk18;                              // 18
+    void* skyrimVM;                           // 18  // src: GUESS (confidence: high) (used for the inventory event filter map and its lock)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int InventoryEventFilterMap(unsigned long long handle /* src: GUESS (medium) (passed by address as lookup key) */); // sub_1409e8690
 };
 
 static_assert(sizeof(SkyrimVM__InventoryEventFilter) == 0x20, "SkyrimVM__InventoryEventFilter layout");
-static_assert(offsetof(SkyrimVM__InventoryEventFilter, unk08) == 0x08, "SkyrimVM__InventoryEventFilter layout");
+static_assert(offsetof(SkyrimVM__InventoryEventFilter, itemBaseForm) == 0x08, "SkyrimVM__InventoryEventFilter layout");
 static_assert(offsetof(SkyrimVM__InventoryEventFilter, unk10) == 0x10, "SkyrimVM__InventoryEventFilter layout");
-static_assert(offsetof(SkyrimVM__InventoryEventFilter, unk18) == 0x18, "SkyrimVM__InventoryEventFilter layout");
+static_assert(offsetof(SkyrimVM__InventoryEventFilter, skyrimVM) == 0x18, "SkyrimVM__InventoryEventFilter layout");

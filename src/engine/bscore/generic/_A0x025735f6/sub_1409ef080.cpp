@@ -40,7 +40,7 @@ extern "C" char sub_1409ef080(_A0x025735f6__SingleObjectRefrHandleArgument* self
     TagScope tagScope;  // src: GUESS (medium)
     VariantLocal variant;  // src: GUESS (medium)
     BSTArray_T_SetSize(arr, 1u);  // BSTArray<T>::SetSize(arr, 1)
-    BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(&variant, self->refr, self->unk10);  // build Variant from item fields (FindBoundObject per known names)
+    BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(&variant, self->refr, self->virtualMachine);  // build Variant from item fields (FindBoundObject per known names)
     BSScript_Variable_Assign(arr->unk08, &variant);  // Variant::operator= into arr+8 storage
     return 1;
 }

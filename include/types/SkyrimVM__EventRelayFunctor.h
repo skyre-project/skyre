@@ -31,8 +31,8 @@ struct SkyrimVM__EventRelayFunctor : public TESObjectREFRDef__IAliasFunctor {
     // flat union member was: const SkyrimVM__EventRelayFunctor_vtbl* vtbl; // classhdr: vtable access
 
     void* unk10;                              // 10
-    BSScript__IVirtualMachine* unk18;         // 18  (run time: BSScript::IVirtualMachine)
-    void* unk20;                              // 20
+    BSScript__IVirtualMachine* virtualMachine; // 18  (run time: BSScript::IVirtualMachine)  // src: GUESS (confidence: high) (virtual machine that the event is sent through)
+    void* eventFilter;                        // 20  // src: GUESS (confidence: high) (optional filter whose ObjectPasses decides whether the event is sent)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Invoke(BGSRefAlias* eventData /* src: GUESS (low) */); // sub_1409e33e0
@@ -42,5 +42,5 @@ struct SkyrimVM__EventRelayFunctor : public TESObjectREFRDef__IAliasFunctor {
 static_assert(sizeof(SkyrimVM__EventRelayFunctor) == 0x28, "SkyrimVM__EventRelayFunctor layout");
 static_assert(offsetof(SkyrimVM__EventRelayFunctor, unk08) == 0x08, "SkyrimVM__EventRelayFunctor layout");
 static_assert(offsetof(SkyrimVM__EventRelayFunctor, unk10) == 0x10, "SkyrimVM__EventRelayFunctor layout");
-static_assert(offsetof(SkyrimVM__EventRelayFunctor, unk18) == 0x18, "SkyrimVM__EventRelayFunctor layout");
-static_assert(offsetof(SkyrimVM__EventRelayFunctor, unk20) == 0x20, "SkyrimVM__EventRelayFunctor layout");
+static_assert(offsetof(SkyrimVM__EventRelayFunctor, virtualMachine) == 0x18, "SkyrimVM__EventRelayFunctor layout");
+static_assert(offsetof(SkyrimVM__EventRelayFunctor, eventFilter) == 0x20, "SkyrimVM__EventRelayFunctor layout");

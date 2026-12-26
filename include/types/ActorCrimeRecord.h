@@ -16,7 +16,7 @@ struct ActorCrimeRecord {
     uint32_t victimHandle;                    // 08  std::uint32_t  // src: GUESS (confidence: medium) (reference handle resolved as the victim in MurderAlarm and as the crime's target)
     uint32_t criminalHandle;                  // 0C  std::uint32_t  // src: GUESS (confidence: high) (reference handle that MurderAlarm resolves into its criminal variable)
     unsigned char _pad_10[0x8];
-    void* unk18;                              // 18
+    void* stolenForm;                         // 18  // src: GUESS (confidence: medium) (its form weight is used for the stealing detection weight)
     unsigned char _pad_20[0x2C];
     uint8_t isWitnessed;                      // 4C  std::uint8_t  // src: GUESS (confidence: medium) +0x4C
     unsigned char _pad_4D[0x13];
@@ -27,6 +27,6 @@ static_assert(sizeof(ActorCrimeRecord) == 0x68, "ActorCrimeRecord layout");
 static_assert(offsetof(ActorCrimeRecord, crimeType) == 0x04, "ActorCrimeRecord layout");
 static_assert(offsetof(ActorCrimeRecord, victimHandle) == 0x08, "ActorCrimeRecord layout");
 static_assert(offsetof(ActorCrimeRecord, criminalHandle) == 0x0C, "ActorCrimeRecord layout");
-static_assert(offsetof(ActorCrimeRecord, unk18) == 0x18, "ActorCrimeRecord layout");
+static_assert(offsetof(ActorCrimeRecord, stolenForm) == 0x18, "ActorCrimeRecord layout");
 static_assert(offsetof(ActorCrimeRecord, isWitnessed) == 0x4C, "ActorCrimeRecord layout");
 static_assert(offsetof(ActorCrimeRecord, crimeFaction) == 0x60, "ActorCrimeRecord layout");

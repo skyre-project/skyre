@@ -247,8 +247,8 @@ long long VelocityObstacle__Polygon::Write(void* sink__p) {
     vf8(sink, self->unk0C);
     vf8(sink, self->unk10);
     vf8(sink, self->unk14);
-    ret = vf20(sink, self->unk98);
-    for (idx = 0; idx < self->unk98; ++idx) {
+    ret = vf20(sink, self->vertexCount);
+    for (idx = 0; idx < self->vertexCount; ++idx) {
         // Inline buffer when the flag at +0x18 is negative, otherwise a heap pointer at +0x20.
         float* triples = (self->vertices < 0)  // src: GUESS (medium)
                              ? (float*)&self->vertexData

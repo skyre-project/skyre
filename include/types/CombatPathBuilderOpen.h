@@ -48,7 +48,7 @@ static_assert(sizeof(CombatPathBuilderOpen) == 0xD8, "CombatPathBuilderOpen layo
 static_assert(offsetof(CombatPathBuilderOpen, request) == 0x08, "CombatPathBuilderOpen layout");
 static_assert(offsetof(CombatPathBuilderOpen, solution) == 0x10, "CombatPathBuilderOpen layout");
 static_assert(offsetof(CombatPathBuilderOpen, startLocation) == 0x18, "CombatPathBuilderOpen layout");
-static_assert(offsetof(CombatPathBuilderOpen, unk28) == 0x28, "CombatPathBuilderOpen layout");
+static_assert(offsetof(CombatPathBuilderOpen, connectedNavmesh) == 0x28, "CombatPathBuilderOpen layout");
 static_assert(offsetof(CombatPathBuilderOpen, state) == 0x48, "CombatPathBuilderOpen layout");
 static_assert(offsetof(CombatPathBuilderOpen, stage) == 0x4C, "CombatPathBuilderOpen layout");
 static_assert(offsetof(CombatPathBuilderOpen, rayCastPath) == 0x50, "CombatPathBuilderOpen layout");

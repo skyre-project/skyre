@@ -17,8 +17,8 @@ struct PathingQueryObject {
     float posZ;                               // 18  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     unsigned char _pad_1C[0x3C];
     uint32_t flags;                           // 58  std::uint32_t  // src: GUESS (confidence: medium) +0x58 (old: unk58)
-    uint32_t unk5C;                           // 5C  std::uint32_t
-    uint32_t unk60;                           // 60  std::uint32_t
+    uint32_t goalPointY;                      // 5C  std::uint32_t  // src: GUESS (confidence: medium) (second word of the own point returned when useGoalPoint is set)
+    uint32_t goalPointZ;                      // 60  std::uint32_t  // src: GUESS (confidence: medium) (third word of the own point returned when useGoalPoint is set)
     unsigned char _pad_64[0x1E];
     uint8_t unk82;                            // 82  std::uint8_t
     uint8_t unk83;                            // 83  std::uint8_t
@@ -37,8 +37,8 @@ static_assert(offsetof(PathingQueryObject, posX) == 0x10, "PathingQueryObject la
 static_assert(offsetof(PathingQueryObject, posY) == 0x14, "PathingQueryObject layout");
 static_assert(offsetof(PathingQueryObject, posZ) == 0x18, "PathingQueryObject layout");
 static_assert(offsetof(PathingQueryObject, flags) == 0x58, "PathingQueryObject layout");
-static_assert(offsetof(PathingQueryObject, unk5C) == 0x5C, "PathingQueryObject layout");
-static_assert(offsetof(PathingQueryObject, unk60) == 0x60, "PathingQueryObject layout");
+static_assert(offsetof(PathingQueryObject, goalPointY) == 0x5C, "PathingQueryObject layout");
+static_assert(offsetof(PathingQueryObject, goalPointZ) == 0x60, "PathingQueryObject layout");
 static_assert(offsetof(PathingQueryObject, unk82) == 0x82, "PathingQueryObject layout");
 static_assert(offsetof(PathingQueryObject, unk83) == 0x83, "PathingQueryObject layout");
 static_assert(offsetof(PathingQueryObject, unkD0) == 0xD0, "PathingQueryObject layout");

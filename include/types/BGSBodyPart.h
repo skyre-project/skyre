@@ -18,8 +18,8 @@ struct BGSBodyPart {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x28];
-    void* unk28;                             // 28
-    unsigned char unk30[0x58];               // 30
+    void* model;                             // 28  // src: GUESS (confidence: medium) (TESModel object given the model path from the NAM1 chunk)
+    unsigned char modelPath[0x58];           // 30  // src: GUESS (confidence: medium) (string whose length decides whether the model is queued for loading)
     void* unk88;                             // 88
     void* unk90;                             // 90
     unsigned char _pad_98[0x4];

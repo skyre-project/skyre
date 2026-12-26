@@ -42,19 +42,19 @@ struct BSPathSmootherPOVSearch : public AStarSearch {
     uint8_t isOnTaskletThread;                // 1A0  std::uint8_t  // src: GUESS (confidence: medium) (result of IsTaskletThread; the search then yields periodically)
     unsigned char _pad_1A1[0x7];
     PathingRequest* pathingRequest;           // 1A8  (run time: PathingRequest)  // src: GUESS (confidence: medium) +0x1A8 (old: unk1A8)
-    void* unk1B0;                             // 1B0
-    uint16_t unk1B8;                          // 1B8  std::uint16_t
+    void* startNavMesh;                       // 1B0  // src: GUESS (confidence: medium) (used as the navmesh of the start point to compute its triangle height)
+    uint16_t startTriangle;                   // 1B8  std::uint16_t  // src: GUESS (confidence: medium) (passed with the start navmesh and start point to ComputeTriangleZForLocation)
     unsigned char _pad_1BA[0x6];
     float startPointX;                        // 1C0  // src: GUESS (confidence: high) (x of the point AddStartPOV uses for the start node)
-    float unk1C4;                             // 1C4
-    float unk1C8;                             // 1C8
+    float startPointY;                        // 1C4  // src: GUESS (confidence: high) (second coordinate of the start point, put into the start node by AddStartPOV)
+    float startPointZ;                        // 1C8  // src: GUESS (confidence: high) (third coordinate of the start point, put into the start node by AddStartPOV)
     unsigned char _pad_1CC[0x4];
     uint64_t unk1D0;                          // 1D0  std::uint64_t
     uint16_t unk1D8;                          // 1D8  std::uint16_t
     unsigned char _pad_1DA[0x6];
     float goalPointX;                         // 1E0  // src: GUESS (confidence: high) (x of the point AddGoalPOV uses for the goal node)
-    float unk1E4;                             // 1E4
-    float unk1E8;                             // 1E8
+    float goalPointY;                         // 1E4  // src: GUESS (confidence: high) (subtracted as y next to goalPointX when measuring the distance to the goal)
+    float goalPointZ;                         // 1E8  // src: GUESS (confidence: high) (subtracted as z next to goalPointX when measuring the distance to the goal)
     unsigned char _pad_1EC[0x4];
     uint64_t pathSmootherRayCast;             // 1F0  std::uint64_t  // src: GUESS (confidence: medium) +0x1F0 (old: unk1F0)
     GroundPathRayValidator* groundPathRayValidator; // 1F8  (run time: GroundPathRayValidator)  // src: GUESS (confidence: medium) +0x1F8 (old: unk1F8)
@@ -133,16 +133,16 @@ static_assert(offsetof(BSPathSmootherPOVSearch, connectedNodesCount) == 0x150, "
 static_assert(offsetof(BSPathSmootherPOVSearch, connectedNodeCount) == 0x198, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, isOnTaskletThread) == 0x1A0, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, pathingRequest) == 0x1A8, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk1B0) == 0x1B0, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk1B8) == 0x1B8, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, startNavMesh) == 0x1B0, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, startTriangle) == 0x1B8, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, startPointX) == 0x1C0, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk1C4) == 0x1C4, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk1C8) == 0x1C8, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, startPointY) == 0x1C4, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, startPointZ) == 0x1C8, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk1D0) == 0x1D0, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk1D8) == 0x1D8, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, goalPointX) == 0x1E0, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk1E4) == 0x1E4, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, unk1E8) == 0x1E8, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, goalPointY) == 0x1E4, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, goalPointZ) == 0x1E8, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, pathSmootherRayCast) == 0x1F0, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, groundPathRayValidator) == 0x1F8, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, groundPathPathingNodeGenerator) == 0x200, "BSPathSmootherPOVSearch layout");

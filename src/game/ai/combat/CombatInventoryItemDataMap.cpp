@@ -37,14 +37,14 @@ struct Entry {
 bool CombatInventoryItemDataMap::GetCount(TESObjectWEAP* target /* src: GUESS (medium) */) {
     SKD_FN(1408247e0);
     CombatInventoryItemDataMap* self /* src: GUESS (medium) */ = this;
-    unsigned count = self->unk188;  // src: GUESS (high) loop bound at +0x188
+    unsigned count = self->itemCount;  // src: GUESS (high) loop bound at +0x188
     unsigned i = 0;  // src: GUESS (high) loop index
     unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium) sentinel for "not found"
     if (count) {
         do {
             if (found != 0xFFFFFFFFu) break;
             found = i;
-            Slot* slot = (Slot*)self->unk178;  // src: GUESS (medium) entry array at +0x178
+            Slot* slot = (Slot*)self->items;  // src: GUESS (medium) entry array at +0x178
             if (((Struct_1408247e0_obj*)slot[i].obj)->unk10 != (void*)target)
                 found = 0xFFFFFFFFu;
             i++;
@@ -62,15 +62,15 @@ unsigned CombatInventoryItemDataMap::GetCount_14082bca0(unsigned long long key /
     unsigned value = 0;  // src: GUESS (medium)
     unsigned crc;  // src: GUESS (medium) (filled by the CRC32 helper)
     BSCRC32_CRC_8Bytes(&crc, key);
-    Entry* buckets = (Entry*)base->unk28;  // src: GUESS (medium)
+    Entry* buckets = (Entry*)base->countMapEntries;  // src: GUESS (medium)
     bool found = false;  // src: GUESS (high)
     if (buckets) {
         // Bucket index: CRC masked by (bucket count - 1), bucket count stored at +0xC.
-        Entry* node = &buckets[crc & (base->unk0C - 1)];  // src: GUESS (medium)
+        Entry* node = &buckets[crc & (base->countMapCapacity - 1)];  // src: GUESS (medium)
         if (node->next != nullptr) {
             while (node->key != key) {
                 node = node->next;
-                if (node == (Entry*)base->unk18)
+                if (node == (Entry*)base->countMapSentinel)
                     goto done;
             }
             value = node->val;

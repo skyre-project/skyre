@@ -189,7 +189,7 @@ uint64_t MagicMenuAddActiveEffectVisitor::Visit(ActiveEffect* effectRef /* src: 
     char* foundVal2;
 
     if (table) {
-        uint32_t mask = this->unk2C - 1;
+        uint32_t mask = this->cardsBySpellCapacity - 1;
         MapNode* node = &table[hash & mask];
         if (node->next) {
             while (node->key != key) {

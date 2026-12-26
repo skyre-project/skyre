@@ -17,6 +17,6 @@ extern "C" bool BSPathingNode_IsTeleportDoorNode(void* p);  // 141204080
 extern "C" long long sub_1412302c0(_A0x9d0d3146__IsTeleportDoorOnPath* self /* src: GUESS (medium) */, Struct_141204080* other /* src: GUESS (medium) */) {
     if (!BSPathingNode_IsTeleportDoorNode(other))
         return 1;
-    self->unk10 = (char)(((Struct_1412302c0_unk30*)other->actionAtNode)->unk10 == *(long long*)self->unk08);
+    self->isDoorOnPath = (char)(((Struct_1412302c0_unk30*)other->actionAtNode)->unk10 == *(long long*)self->unk08);
     return 0;
 }

@@ -22,12 +22,12 @@ struct TESResponse {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    int64_t unk08;                           // 08
-    uint8_t unk10;                           // 10
+    int64_t topic;                           // 08  // src: GUESS (confidence: high) (form ID resolved to a topic, with a topic warning on failure)
+    uint8_t responseNumber;                  // 10  // src: GUESS (confidence: high) (number formatted into the voice file name after the info form ID)
     unsigned char _pad_11[0x7];
-    int64_t unk18;                           // 18
+    int64_t sound;                           // 18  // src: GUESS (confidence: high) (form ID resolved to a sound descriptor)
     unsigned char _pad_20[0x10];
-    int64_t unk30;                           // 30
-    int64_t unk38;                           // 38
+    int64_t speakerIdle;                     // 30  // src: GUESS (confidence: high) (form ID resolved to the speaker idle form)
+    int64_t listenerIdle;                    // 38  // src: GUESS (confidence: high) (form ID resolved to the listener idle form)
 };
-static_assert(offsetof(TESResponse, unk38) == 0x38, "TESResponse layout");
+static_assert(offsetof(TESResponse, listenerIdle) == 0x38, "TESResponse layout");

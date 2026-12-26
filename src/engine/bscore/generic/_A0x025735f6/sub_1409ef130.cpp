@@ -52,7 +52,7 @@ extern "C" bool sub_1409ef130(_A0x025735f6__SinglePackageArgument* self /* src: 
     unsigned* tls = &core1_tlsAllocTag;  // src: GUESS (medium)
     TagScope scope(0x14);  // src: GUESS (medium)
     BSTArray_T_SetSize(outArr, 1u);
-    Opaque_1409ef130_first* first = (Opaque_1409ef130_first*)self->unk08;  // src: GUESS (low)
+    Opaque_1409ef130_first* first = (Opaque_1409ef130_first*)self->package;  // src: GUESS (low)
     if (first) {
         ScopedVariant var(first, (void*)self->unk10);  // src: GUESS (medium)
         BSScript_Variable_Assign(outArr->data, var.data);

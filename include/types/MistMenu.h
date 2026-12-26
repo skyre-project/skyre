@@ -77,7 +77,7 @@ struct MistMenu : public IMenu, public SimpleAnimationGraphManagerHolder {
     bool showMist;                            // 134
     bool showLoadScreen;                      // 135
     uint8_t isLogoFadingIn;                   // 136  std::uint8_t  // src: GUESS (confidence: high) (selects whether the logo fade runs from 0 to 1 or from 1 to 0)
-    uint8_t unk137;                           // 137  std::uint8_t
+    uint8_t isEffectStopped;                  // 137  std::uint8_t  // src: GUESS (confidence: medium) (set after StopEffect is sent; PostDisplay can then skip drawing)
     uint8_t useCameraPath;                    // 138  std::uint8_t  // src: GUESS (confidence: medium) (the camera is moved along its path only while this is set)
     uint8_t isCameraPathRestartPending;       // 139  std::uint8_t  // src: GUESS (confidence: high) (when set, the camera path timer restarts from the current time)
     bool leftButtonHeldDown;                  // 13A
@@ -145,7 +145,7 @@ static_assert(offsetof(MistMenu, cameraRotate) == 0x110, "MistMenu layout");
 static_assert(offsetof(MistMenu, showMist) == 0x134, "MistMenu layout");
 static_assert(offsetof(MistMenu, showLoadScreen) == 0x135, "MistMenu layout");
 static_assert(offsetof(MistMenu, isLogoFadingIn) == 0x136, "MistMenu layout");
-static_assert(offsetof(MistMenu, unk137) == 0x137, "MistMenu layout");
+static_assert(offsetof(MistMenu, isEffectStopped) == 0x137, "MistMenu layout");
 static_assert(offsetof(MistMenu, useCameraPath) == 0x138, "MistMenu layout");
 static_assert(offsetof(MistMenu, isCameraPathRestartPending) == 0x139, "MistMenu layout");
 static_assert(offsetof(MistMenu, leftButtonHeldDown) == 0x13A, "MistMenu layout");

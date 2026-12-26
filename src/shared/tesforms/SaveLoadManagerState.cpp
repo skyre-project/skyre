@@ -176,10 +176,10 @@ void SaveLoadManagerState::LoadGameFormData(BSSaveDataSystemUtilityFile* stream 
 
     BGSFaceGen_LoadTintData((char*)((Struct_140616990_DAT_143230778*)g_pPlayer)->unkB60, &loadBuf, form);
 
-    uint64_t val = g_pPlayer->unkB90;  // src: GUESS (low) value copied to form +0x158
+    uint64_t val = g_pPlayer->savedRace;  // src: GUESS (low) value copied to form +0x158
     *(uint64_t*)(Actor_GetActorBase(form) + 0x158) = val;
 
-    bool isOne = (g_pPlayer->unkB98 == 1);  // src: GUESS (low) flag from global block
+    bool isOne = (g_pPlayer->savedSex == 1);  // src: GUESS (low) flag from global block
     TESNPC* obj3 = (TESNPC*)Actor_GetActorBase(form);  // src: GUESS (low) object from form
     TESActorBaseData_SetFlagBit((char*)&static_cast<TESActorBaseData&>(*obj3), 1, isOne, 1);
 

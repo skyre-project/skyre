@@ -541,6 +541,6 @@ void bhkCharProxyController::processConstraintsCallback(void* /*proxy*/, void* m
         this->flags |= kTouchesAnimStatic;
     else
         this->flags &= ~kTouchesAnimStatic;
-    this->unk32C = this->supportCount == supportsWithWall;  // supported by nothing but steep slopes
+    this->hasOnlySteepSupport = this->supportCount == supportsWithWall;  // supported by nothing but steep slopes
     supportNormal = NormalizedUnlessZero(supportNormal);
 }

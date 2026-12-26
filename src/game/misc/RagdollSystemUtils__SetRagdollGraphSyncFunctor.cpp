@@ -20,7 +20,7 @@ int RagdollSystemUtils__SetRagdollGraphSyncFunctor::sub_1405561a0(void*** aspGra
     Struct_1405561a0_obj* obj = (Struct_1405561a0_obj*)*aspGraph;  // src: GUESS (medium) pointee of handle
     if (obj) {
         // vtable slot 12 (+0x60) takes one byte argument taken from self[1]
-        ((void (*)(void*, unsigned char))(((void**)obj->unk00)[12]))(obj, self->unk01);
+        ((void (*)(void*, unsigned char))(((void**)obj->unk00)[12]))(obj, self->enableSync);
         self->success = 1;
     }
     return 1;

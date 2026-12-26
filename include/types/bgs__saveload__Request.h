@@ -27,7 +27,7 @@ struct bgs__saveload__Request : public BSIntrusiveRefCounted {
     // flat union member was: const bgs__saveload__Request_vtbl* vtbl;      // classhdr: vtable access
 
     uint32_t requestFlags;                    // 0C  std::uint32_t  // src: GUESS (confidence: medium) (ctor stores its flags argument; bit 30 and the sign bit are tested)
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t requestID;                       // 10  std::uint32_t  // src: GUESS (confidence: medium) (constructor stores its id argument here)
     uint32_t pad14;                           // 14  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
@@ -39,5 +39,5 @@ struct bgs__saveload__Request : public BSIntrusiveRefCounted {
 static_assert(sizeof(bgs__saveload__Request) == 0x18, "bgs__saveload__Request layout");
 static_assert(offsetof(bgs__saveload__Request, _refCount) == 0x08, "bgs__saveload__Request layout");
 static_assert(offsetof(bgs__saveload__Request, requestFlags) == 0x0C, "bgs__saveload__Request layout");
-static_assert(offsetof(bgs__saveload__Request, unk10) == 0x10, "bgs__saveload__Request layout");
+static_assert(offsetof(bgs__saveload__Request, requestID) == 0x10, "bgs__saveload__Request layout");
 static_assert(offsetof(bgs__saveload__Request, pad14) == 0x14, "bgs__saveload__Request layout");

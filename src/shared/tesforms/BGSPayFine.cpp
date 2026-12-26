@@ -76,7 +76,7 @@ long long BGSPayFine::Construct_140530b80(TESObjectREFR* refA /* src: GUESS (med
         formIdB = BSUntypedPointerHandle_16_10_hNull;
     }
     *(int*)((long long)record + 4) = formIdB;
-    record->unk10 = slot;
+    record->crimeGold = slot;
     record->crimeGroup = payload;
     return (long long)record;  // src: GUESS (low)
 }

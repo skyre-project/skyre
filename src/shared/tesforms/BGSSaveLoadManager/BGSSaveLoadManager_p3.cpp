@@ -2442,25 +2442,25 @@ long long BGSSaveLoadManager::ResolveFileEntryName(BSSaveDataSystemUtility__Entr
     } else {
         // no form name: probe the hash cache for fileName
         BSCRC32_CRC_8Bytes(&scratchHash, (unsigned long long)fileName);  // src: GUESS (low)
-        hashTable = (char*)this->unk0C8;
-        if (hashTable && (idx = scratchHash & (unsigned)((int)this->unk0AC - 1),
+        hashTable = (char*)this->locationNameMapEntries;
+        if (hashTable && (idx = scratchHash & (unsigned)((int)this->locationNameMapCapacity - 1),
                           cacheNode = &((Struct_140629600_cacheNode*)hashTable)[idx], cacheNode->unk10)) {
             while (cacheNode->unk00 != (unsigned long long)fileName) {
                 cacheNode = cacheNode->unk10;
-                if ((char*)cacheNode == (char*)this->unk0B8)
+                if ((char*)cacheNode == (char*)this->locationNameMapSentinel)
                     goto LABEL_10;
             }
             // cache hit: take the cached file name and copy it into the request
             strBuf[0] = 0;
             BSCRC32_CRC_8Bytes(&scratchHash, (unsigned long long)fileName);  // src: GUESS (low)
-            hashTable2 = (char*)this->unk0C8;
+            hashTable2 = (char*)this->locationNameMapEntries;
             if (hashTable2) {
-                idx = scratchHash & (unsigned)((int)this->unk0AC - 1);
+                idx = scratchHash & (unsigned)((int)this->locationNameMapCapacity - 1);
                 cacheNode2 = &((Struct_140629600_cacheNode*)hashTable2)[idx];
                 if (cacheNode2->unk10) {
                     while (cacheNode2->unk00 != (unsigned long long)fileName) {
                         cacheNode2 = cacheNode2->unk10;
-                        if ((char*)cacheNode2 == (char*)this->unk0B8)
+                        if ((char*)cacheNode2 == (char*)this->locationNameMapSentinel)
                             goto LABEL_23;
                     }
                     BSFixedString_assign_b11e0((char**)strBuf, (char**)((unsigned long long*)cacheNode2 + 1));

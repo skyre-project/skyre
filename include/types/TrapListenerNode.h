@@ -19,10 +19,10 @@ struct TrapListenerNode {
     void* unk28;                              // 28
     int32_t unk30;                            // 30  std::int32_t
     unsigned char _pad_34[0x4];
-    void* unk38;                              // 38
-    void* unk40;                              // 40
+    void* entryList;                          // 38  // src: GUESS (confidence: medium) (list object whose DeleteItem releases each removed entry)
+    void* entryListHead;                      // 40  // src: GUESS (confidence: medium) (first entry, taken off in a loop until the list is empty)
     int64_t unk48;                            // 48  std::int64_t
-    int32_t unk50;                            // 50  std::int32_t
+    int32_t entryCount;                       // 50  std::int32_t  // src: GUESS (confidence: medium) (counted down as each entry is removed, the drain loop runs until 0)
     unsigned char _pad_54[0x4];
 };
 
@@ -31,7 +31,7 @@ static_assert(offsetof(TrapListenerNode, next) == 0x10, "TrapListenerNode layout
 static_assert(offsetof(TrapListenerNode, trapId) == 0x20, "TrapListenerNode layout");
 static_assert(offsetof(TrapListenerNode, unk28) == 0x28, "TrapListenerNode layout");
 static_assert(offsetof(TrapListenerNode, unk30) == 0x30, "TrapListenerNode layout");
-static_assert(offsetof(TrapListenerNode, unk38) == 0x38, "TrapListenerNode layout");
-static_assert(offsetof(TrapListenerNode, unk40) == 0x40, "TrapListenerNode layout");
+static_assert(offsetof(TrapListenerNode, entryList) == 0x38, "TrapListenerNode layout");
+static_assert(offsetof(TrapListenerNode, entryListHead) == 0x40, "TrapListenerNode layout");
 static_assert(offsetof(TrapListenerNode, unk48) == 0x48, "TrapListenerNode layout");
-static_assert(offsetof(TrapListenerNode, unk50) == 0x50, "TrapListenerNode layout");
+static_assert(offsetof(TrapListenerNode, entryCount) == 0x50, "TrapListenerNode layout");

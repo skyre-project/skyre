@@ -36,9 +36,9 @@ struct NiOBBLeaf : public NiOBBNode {
 
     // flat union member was: const NiOBBLeaf_vtbl* vtbl;                   // classhdr: vtable access
 
-    void* unkA0;                              // A0
-    void* unkA8;                              // A8
-    void* unkB0;                              // B0
+    void* vertex0;                            // A0  // src: GUESS (confidence: high) (first triangle corner passed to the ray and triangle test)
+    void* vertex1;                            // A8  // src: GUESS (confidence: high) (second triangle corner passed to the ray and triangle test)
+    void* vertex2;                            // B0  // src: GUESS (confidence: high) (third triangle corner passed to the ray and triangle test)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool TestCollision(NiOBBLeaf* other /* src: GUESS (medium) */, char* selfBounds /* src: GUESS (low) */, char* otherBounds /* src: GUESS (low) */, int flags /* src: GUESS (low) */, int depth /* src: GUESS (medium) */, int stampSelf /* src: GUESS (medium) */, int stampOther /* src: GUESS (medium) */);           // sub_140f41210
@@ -54,6 +54,6 @@ static_assert(offsetof(NiOBBLeaf, box) == 0x08, "NiOBBLeaf layout");
 static_assert(offsetof(NiOBBLeaf, left) == 0x88, "NiOBBLeaf layout");
 static_assert(offsetof(NiOBBLeaf, right) == 0x90, "NiOBBLeaf layout");
 static_assert(offsetof(NiOBBLeaf, changeStamp) == 0x98, "NiOBBLeaf layout");
-static_assert(offsetof(NiOBBLeaf, unkA0) == 0xA0, "NiOBBLeaf layout");
-static_assert(offsetof(NiOBBLeaf, unkA8) == 0xA8, "NiOBBLeaf layout");
-static_assert(offsetof(NiOBBLeaf, unkB0) == 0xB0, "NiOBBLeaf layout");
+static_assert(offsetof(NiOBBLeaf, vertex0) == 0xA0, "NiOBBLeaf layout");
+static_assert(offsetof(NiOBBLeaf, vertex1) == 0xA8, "NiOBBLeaf layout");
+static_assert(offsetof(NiOBBLeaf, vertex2) == 0xB0, "NiOBBLeaf layout");

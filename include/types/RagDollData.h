@@ -31,6 +31,6 @@ struct RagDollData {
     void* boneArray;                         // 08  // src: FO4_PDB (confidence: medium) (RagDollData::pBoneArray)
     float bip01Rot;                          // 10  // src: FO4_PDB (confidence: medium) (RagDollData::Bip01Rot)
     float bip01RotY;                         // 14  // src: GUESS (confidence: high) (second Euler angle written after bip01Rot and applied as the Y rotation delta)
-    float unk18;                             // 18
+    float bip01RotZ;                         // 18  // src: GUESS (confidence: high) (third Euler angle filled by ToEulerAnglesXYZ and applied as the rotation delta)
 };
-static_assert(offsetof(RagDollData, unk18) == 0x18, "RagDollData layout");
+static_assert(offsetof(RagDollData, bip01RotZ) == 0x18, "RagDollData layout");

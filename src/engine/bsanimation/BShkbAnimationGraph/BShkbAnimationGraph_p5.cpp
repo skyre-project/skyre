@@ -239,12 +239,12 @@ char BShkbAnimationGraph::SetAnimationForSlot(short slotIndex /* src: GUESS (med
     BShkbHkxDB__ProjectDBData* projectDB2 = this->projectDBData;  // src: GUESS (medium)
     unsigned long long wordIdx = slotU >> 5;  // src: GUESS (medium)
     char bitIdx = slotU & 0x1F;  // src: GUESS (medium)
-    unsigned flagCount = projectDB2->unk68;  // src: GUESS (medium)
+    unsigned flagCount = projectDB2->annotatedSlotWordCount;  // src: GUESS (medium)
     if ((unsigned)wordIdx < flagCount) {
         if (flagCount == 1)
-            flagWord = (*(int*)&projectDB2->unk60);
+            flagWord = (*(int*)&projectDB2->annotatedSlotWords);
         else
-            flagWord = ((int*)projectDB2->unk60)[wordIdx];
+            flagWord = ((int*)projectDB2->annotatedSlotWords)[wordIdx];
     }
     int bitMask = 1 << bitIdx;  // src: GUESS (medium)
     hkbCharacter* ownerSet = (hkbCharacter*)&this->characterInstance;  // src: GUESS (medium) [retyped ownerSet -> hkbCharacter: GUESS (confidence: medium), read off the code]
@@ -266,15 +266,15 @@ char BShkbAnimationGraph::SetAnimationForSlot(short slotIndex /* src: GUESS (med
         if (eventIndex >= 0) {
             ShkbGraphVariableStore* projectDB4 = (ShkbGraphVariableStore*)this->projectDBData;  // src: GUESS (medium)
             unsigned refIdx = eventIndex - (int)projectDB4->animationSlotCount;  // src: GUESS (medium)
-            if (refIdx < projectDB4->unk140) {
-                char* refTable = (char*)projectDB4->unk130;  // src: GUESS (medium)
+            if (refIdx < projectDB4->extraAnimationCount) {
+                char* refTable = (char*)projectDB4->extraAnimationUseCounts;  // src: GUESS (medium)
                 if (newOwnerBits) {
                     if (!*(refTable + refIdx)) {
-                        Functor functor((char*)&projectDB4->unkA0);
+                        Functor functor((char*)&projectDB4->eventIdMap);
                         sub_140bbc660(ownerSet, clipGen, &functor);
                         projectDB4 = (ShkbGraphVariableStore*)this->projectDBData;
                     }
-                    ++*(unsigned char*)((char*)projectDB4->unk130 + refIdx);
+                    ++*(unsigned char*)((char*)projectDB4->extraAnimationUseCounts + refIdx);
                 } else {
                     char* refByte = refTable + refIdx;  // src: GUESS (medium)
                     if (*refByte) {

@@ -451,7 +451,7 @@ PendingScriptNode* BSScript__StackFrame::StackFrame(Struct_14149c7d0* owner /* s
     cursor->unk28 = 0;
     *(unsigned int*)&cursor->unk28 = 0;
     cursor->unk30 = 0;
-    cursor->unk38 = count;
+    cursor->variableCount = count;
     cursor->unk3C = 1;
     unsigned cached = findBlock((char*)owner, (unsigned long long)cursor);  // src: GUESS (low) block index hint
     unsigned i = 0;  // src: GUESS (medium) slot index
@@ -481,7 +481,7 @@ PendingScriptNode* BSScript__StackFrame::StackFrame(Struct_14149c7d0* owner /* s
             BSScript_Variable_Assign((unsigned long long*)(tabBase((char*)blockOwner)[2 * idx] + (unsigned long long)off + 4),
                                      BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
             ++i;
-        } while (i < (unsigned int)cursor->unk38);
+        } while (i < (unsigned int)cursor->variableCount);
     }
     return (PendingScriptNode*)cursor;
 }

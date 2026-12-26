@@ -24,10 +24,10 @@ BSResource___A0xac99f91c__ArchiveRegistrationTaskData* BSResource___A0xac99f91c_
 long long BSResource___A0xac99f91c__ArchiveRegistrationTaskData::Complete() {
     SKD_FN(140ed2d00);
     long long pair[2];  // src: GUESS (medium) -- two 64-bit values copied from +0x40/+0x48
-    pair[0] = this->unk40;
-    pair[1] = this->unk48;
-    ParseArchiveList((const char*)this->unk30, pair);
-    long long (*cb)(long long) = *(long long (**)(long long))(&this->unk38);  // src: GUESS (medium) -- optional completion callback
+    pair[0] = this->parentLocation;
+    pair[1] = this->fileListener;
+    ParseArchiveList((const char*)this->archiveList, pair);
+    long long (*cb)(long long) = *(long long (**)(long long))(&this->completionCallback);  // src: GUESS (medium) -- optional completion callback
     if (cb) return cb(0);
     return 0;
 }

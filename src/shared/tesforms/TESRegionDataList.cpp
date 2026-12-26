@@ -111,7 +111,7 @@ int TESRegionDataList::Clear() {
         } else {
             list->data = 0;
         }
-        if (list->unk10) {
+        if (list->ownsData) {
             // flag set: release the saved head through its vtable slot 0
             if (prevHead)
                 ((void (*)(void*, int))(*(TESRegionData_vtbl**)prevHead)->__vecDelDtor)(prevHead, 1);

@@ -79,7 +79,7 @@ struct BSTaskManager {
     uint64_t unk18;                           // 18  std::uint64_t
     uint32_t pruneThreshold;                  // 20  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (removed node count at which the map prunes stale nodes)
     unsigned char _pad_24[0x4];
-    uint64_t unk28;                           // 28  std::uint64_t
+    uint64_t threadInterfaceTable;            // 28  std::uint64_t  // src: GUESS (confidence: medium) (table holding one interface per thread, found through a TLS slot)
     uint32_t mapEntryCount;                   // 30  std::uint32_t  // src: GUESS (confidence: high) (changed by the map's IncrementCount and DecrementCount)
     unsigned char _pad_34[0xC];
     uint8_t waitActionSource[16];             // 40  std::uint8_t [0x10]  // src: GUESS (confidence: high) (event source that sends the task manager wait action events)
@@ -92,8 +92,8 @@ struct BSTaskManager {
     uint8_t unk90;                            // 90  std::uint8_t
     unsigned char _pad_91[0x7];
     void* unk98;                              // 98
-    uint32_t unkA0;                           // A0  std::uint32_t
-    int32_t unkA4;                            // A4  std::int32_t
+    uint32_t pausedThreadCount;               // A0  std::uint32_t  // src: GUESS (confidence: medium) (resume waits until it equals thread count, then decrements per thread woken)
+    int32_t pauseCount;                       // A4  std::int32_t  // src: GUESS (confidence: medium) (counted down; on reaching zero the worker threads are woken again)
     uint32_t workerThreadCount;               // A8  std::uint32_t  // src: GUESS (confidence: high) (loop bound when closing and waking the worker threads)
     unsigned char _pad_AC[0x4];
     void* unkB0;                              // B0
@@ -123,7 +123,7 @@ static_assert(offsetof(BSTaskManager, unk10) == 0x10, "BSTaskManager layout");
 static_assert(offsetof(BSTaskManager, unk14) == 0x14, "BSTaskManager layout");
 static_assert(offsetof(BSTaskManager, unk18) == 0x18, "BSTaskManager layout");
 static_assert(offsetof(BSTaskManager, pruneThreshold) == 0x20, "BSTaskManager layout");
-static_assert(offsetof(BSTaskManager, unk28) == 0x28, "BSTaskManager layout");
+static_assert(offsetof(BSTaskManager, threadInterfaceTable) == 0x28, "BSTaskManager layout");
 static_assert(offsetof(BSTaskManager, mapEntryCount) == 0x30, "BSTaskManager layout");
 static_assert(offsetof(BSTaskManager, waitActionSource) == 0x40, "BSTaskManager layout");
 static_assert(offsetof(BSTaskManager, unk50) == 0x50, "BSTaskManager layout");
@@ -134,8 +134,8 @@ static_assert(offsetof(BSTaskManager, unk80) == 0x80, "BSTaskManager layout");
 static_assert(offsetof(BSTaskManager, unk88) == 0x88, "BSTaskManager layout");
 static_assert(offsetof(BSTaskManager, unk90) == 0x90, "BSTaskManager layout");
 static_assert(offsetof(BSTaskManager, unk98) == 0x98, "BSTaskManager layout");
-static_assert(offsetof(BSTaskManager, unkA0) == 0xA0, "BSTaskManager layout");
-static_assert(offsetof(BSTaskManager, unkA4) == 0xA4, "BSTaskManager layout");
+static_assert(offsetof(BSTaskManager, pausedThreadCount) == 0xA0, "BSTaskManager layout");
+static_assert(offsetof(BSTaskManager, pauseCount) == 0xA4, "BSTaskManager layout");
 static_assert(offsetof(BSTaskManager, workerThreadCount) == 0xA8, "BSTaskManager layout");
 static_assert(offsetof(BSTaskManager, unkB0) == 0xB0, "BSTaskManager layout");
 static_assert(offsetof(BSTaskManager, pendingTaskCount) == 0xB8, "BSTaskManager layout");

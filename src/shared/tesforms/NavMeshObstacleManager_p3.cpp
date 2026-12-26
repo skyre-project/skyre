@@ -617,18 +617,18 @@ bool NavMeshObstacleManager::LinkOpenEdges() {
     scrapCtorReserve(&C, 0x20, 0x18);
 
     // drop pending links (+0x228, 0x10-byte elements) that resolve now
-    for (unsigned k = 0; k < *(unsigned*)&this->unk238; ++k) {
-        if (sub_1404d3d50((char*)&((Struct_1404cbce0_a0_el*)(*(char**)&this->unk228))[(unsigned long long)k], &A, &C)) {
-            unsigned size = *(unsigned*)&this->unk238;
+    for (unsigned k = 0; k < *(unsigned*)&this->pendingLinkCount; ++k) {
+        if (sub_1404d3d50((char*)&((Struct_1404cbce0_a0_el*)(*(char**)&this->pendingLinks))[(unsigned long long)k], &A, &C)) {
+            unsigned size = *(unsigned*)&this->pendingLinkCount;
             unsigned cnt = removeCount(size, k);
-            BSTArrayBase_MoveItems(&this->unk238[0], *(char**)&this->unk228, k, size - cnt, cnt, 0x10);
-            --*(unsigned*)&this->unk238;
+            BSTArrayBase_MoveItems(&this->pendingLinkCount[0], *(char**)&this->pendingLinks, k, size - cnt, cnt, 0x10);
+            --*(unsigned*)&this->pendingLinkCount;
             --k;
         }
     }
 
     {
-        void* ctx[3] = {&A, &C, (char*)&this->unk228[0]};
+        void* ctx[3] = {&A, &C, (char*)&this->pendingLinks[0]};
         if (A.size) {
             char* it = A.data;
             char* end = (char*)&((Struct_1404cbce0_data_el_b*)A.data)[(unsigned long long)A.size];
@@ -897,7 +897,7 @@ bool NavMeshObstacleManager::UpdateObstacleData(BSNavmeshObstacleData* self) {
     *(float*)&self->positionX = M.t[0];
     *(float*)&self->positionZ = M.t[2];
     ((Struct_1404cf4a0_this*)self)->unk24 = M.t[1];
-    memcpy(&self->unk30, &body->unk1E0, 16);
+    memcpy(&self->lastRotation, &body->unk1E0, 16);
 
     // pick the rotation column with the largest |z| (sign-corrected)
     float vx, vy, vz, sgn;  // src: GUESS (low) (picked column and its sign)
@@ -950,7 +950,7 @@ bool NavMeshObstacleManager::UpdateObstacleData(BSNavmeshObstacleData* self) {
         }
     }
 
-    float* B = (float*)&self->unk40;  // src: GUESS (medium) (NiMatrix3: columns k = up x n, n, up)
+    float* B = (float*)&self->boxRotation;  // src: GUESS (medium) (NiMatrix3: columns k = up x n, n, up)
     B[0] = uy * nz - uz * ny;
     B[3] = uz * nx - ux * nz;
     B[6] = ux * ny - uy * nx;

@@ -57,13 +57,13 @@ extern "C" uint64_t sub_1411abf00(PngReadContext* ctx, const Struct_1411abf00_in
 
     ctx->zstreamAvailOut = ctx->zbufSize;
     ctx->zstreamNextOut = ctx->zbuf;
-    ctx->unk160 = input_len;
-    *(const void**)&ctx->unk158 = input;
+    ctx->zstreamAvailIn = input_len;
+    *(const void**)&ctx->zstreamNextIn = input;
 
     // deflate pass: emit a chunk each time the output buffer fills, until input is consumed
     do {
-        if (deflate(&ctx->unk158, 0)) {
-            const char* msg = ((const char*)ctx->unk178);
+        if (deflate(&ctx->zstreamNextIn, 0)) {
+            const char* msg = ((const char*)ctx->zstreamMsg);
             if (!msg)
                 msg = "zlib error";
             png_error(ctx, msg);
@@ -85,11 +85,11 @@ extern "C" uint64_t sub_1411abf00(PngReadContext* ctx, const Struct_1411abf00_in
             ctx->zstreamAvailOut = ctx->zbufSize;
             ctx->zstreamNextOut = ctx->zbuf;
         }
-    } while (ctx->unk160 != 0);
+    } while (ctx->zstreamAvailIn != 0);
 
     // finish pass: flush remaining output until the stream reports end (err == 1)
     for (;;) {
-        int err = deflate(&ctx->unk158, 4);
+        int err = deflate(&ctx->zstreamNextIn, 4);
         if (!err) {
             if (ctx->zstreamAvailOut == 0) {
                 if (out->count >= out->capacity) {
@@ -111,7 +111,7 @@ extern "C" uint64_t sub_1411abf00(PngReadContext* ctx, const Struct_1411abf00_in
         } else {
             if (err == 1)
                 break;
-            const char* msg = ((const char*)ctx->unk178);
+            const char* msg = ((const char*)ctx->zstreamMsg);
             if (msg)
                 png_error(ctx, msg);
             else

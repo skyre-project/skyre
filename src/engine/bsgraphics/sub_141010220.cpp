@@ -5,11 +5,11 @@ extern "C" __int64 sub_141010220(__int64 a1, BSPixelShaderState* holder /* src: 
     __int64 callResult;  // src: GUESS (low)
     (void)a1;
     if (holder) {
-        char* child = (char*)holder->unk08;  // src: GUESS (low)
+        char* child = (char*)holder->d3dShader;  // src: GUESS (low)
         if (child) {
             // Virtual slot 0x10 is the release-style call; the holder slot is cleared afterwards.
             callResult = (*(__int64 (**)(char*))(*(char**)child + 0x10))(child);
-            holder->unk08 = 0;
+            holder->d3dShader = 0;
         }
     }
     return callResult;  // src: GUESS (low)

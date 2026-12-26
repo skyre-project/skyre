@@ -40,11 +40,11 @@ extern "C" void sub_1411b1340(unsigned long long* root_head /* src: GUESS (mediu
     Struct_1411b1340_right* right;  // src: GUESS (medium)
 
     // Find the in-order successor: prefer the right subtree, else the left.
-    successor = (unsigned long long*)node->unk38;
-    successor_slot = (unsigned long long*)&node->unk38;
+    successor = (unsigned long long*)node->rightChild;
+    successor_slot = (unsigned long long*)&node->rightChild;
     if (!successor) {
-        successor = (unsigned long long*)node->unk30;
-        successor_slot = (unsigned long long*)&node->unk30;
+        successor = (unsigned long long*)node->leftChild;
+        successor_slot = (unsigned long long*)&node->leftChild;
     }
     if (successor) {
         for (;;) {
@@ -76,12 +76,12 @@ extern "C" void sub_1411b1340(unsigned long long* root_head /* src: GUESS (mediu
         if (successor) {
             // Transplant node's children and parent onto the successor.
             ((BSFreeBlockTreeNode*)successor)->blockKey = (unsigned long long)parent;
-            left = (Struct_1411b1340_left*)node->unk30;
+            left = (Struct_1411b1340_left*)node->leftChild;
             if (left) {
                 ((BSFreeBlockTreeNode*)successor)->leftChild = (unsigned long long)left;
                 left->unk28 = (unsigned long long)successor;
             }
-            right = (Struct_1411b1340_right*)node->unk38;
+            right = (Struct_1411b1340_right*)node->rightChild;
             if (right) {
                 ((BSFreeBlockTreeNode*)successor)->rightChild = (unsigned long long)right;
                 right->unk28 = (unsigned long long)successor;
@@ -89,7 +89,7 @@ extern "C" void sub_1411b1340(unsigned long long* root_head /* src: GUESS (mediu
         }
     }
     // Clear the removed node's links.
-    node->unk38 = 0;
-    node->unk30 = 0;
+    node->rightChild = 0;
+    node->leftChild = 0;
     node->AddrParent = 0;
 }

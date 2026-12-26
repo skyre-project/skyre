@@ -14,7 +14,7 @@ extern "C" long long IDetailsPage_UpdateActionButtons(DetailsPageState* a1);  //
 
 extern "C" long long sub_1415c7a80(DetailsPageState* self /* src: GUESS (medium) */) {
     long long result;  // src: GUESS (medium)
-    ((Struct_1415c7a80_unk188*)self->unk188)->unk70 = 0;
+    ((Struct_1415c7a80_unk188*)self->downloadBar)->unk70 = 0;
     result = IDetailsPage_UpdateActionButtons(self);
     self->unk20A = 1;
     return result;

@@ -208,10 +208,10 @@ extern "C" long long* sub_140dcdeb0(GASFunctionRef* a1, GASGlobalContext* a2) {
 
     GASCFunctionObject* target = (GASCFunctionObject*)a2->pGlobal;
     *(unsigned char*)&keySlot = 0;
-    Struct_140dcdeb0_vtbl* targetVtbl = (Struct_140dcdeb0_vtbl*)target->unk20;
+    Struct_140dcdeb0_vtbl* targetVtbl = (Struct_140dcdeb0_vtbl*)target->objectInterfaceVtable;
     unsigned char* vptr = GASValue_ctor_0baa0(val.bytes, a1);
     typedef void(__fastcall * VFunc50Target)(char*, CtxPair*, long long*, unsigned char*, int*);
-    (*(VFunc50Target*)targetVtbl->unk50)((char*)&target->unk20, &ctx, (long long*)a2 + 0x2E, vptr, &keySlot);
+    (*(VFunc50Target*)targetVtbl->unk50)((char*)&target->objectInterfaceVtable, &ctx, (long long*)a2 + 0x2E, vptr, &keySlot);
     GASValue_dtor((char*)&val);
 
     if (proto) {

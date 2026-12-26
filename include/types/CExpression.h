@@ -19,11 +19,11 @@ struct CExpression {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     int32_t unk00;                           // 00
-    char unk04;                              // 04
-    unsigned char unk05[0x1FF];              // 05
-    char unk204;                             // 204
+    char infixBuffer;                        // 04  // src: GUESS (confidence: medium) (gets an opening bracket, then the input; tokens are read from here)
+    unsigned char infixText[0x1FF];          // 05  // src: GUESS (confidence: medium) (the input expression is copied here, after the added bracket)
+    char postfixBuffer;                      // 204  // src: GUESS (confidence: high) (InfixToPostfix writes its output here and returns its address)
     unsigned char _pad_205[0x2FF];
-    int32_t unk504;                          // 504
+    int32_t operatorStackTop;                // 504  // src: GUESS (confidence: high) (starts at -1, moves up on push and down on pop of operators)
     unsigned char _pad_508[0x200];
     int32_t unk708;                          // 708
 };

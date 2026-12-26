@@ -19,7 +19,7 @@ struct ScriptStackFrameData {
     unsigned char _pad_24[0x4];
     uint64_t unk28;                           // 28  std::uint64_t
     uint64_t unk30;                           // 30  std::uint64_t
-    int32_t unk38;                            // 38  std::int32_t
+    int32_t variableCount;                    // 38  std::int32_t  // src: GUESS (confidence: high) (constructor argument; that many frame variable slots are initialised in a loop)
     uint8_t unk3C;                            // 3C  std::uint8_t
     unsigned char _pad_3D[0x3];
 };
@@ -32,5 +32,5 @@ static_assert(offsetof(ScriptStackFrameData, unk18) == 0x18, "ScriptStackFrameDa
 static_assert(offsetof(ScriptStackFrameData, unk20) == 0x20, "ScriptStackFrameData layout");
 static_assert(offsetof(ScriptStackFrameData, unk28) == 0x28, "ScriptStackFrameData layout");
 static_assert(offsetof(ScriptStackFrameData, unk30) == 0x30, "ScriptStackFrameData layout");
-static_assert(offsetof(ScriptStackFrameData, unk38) == 0x38, "ScriptStackFrameData layout");
+static_assert(offsetof(ScriptStackFrameData, variableCount) == 0x38, "ScriptStackFrameData layout");
 static_assert(offsetof(ScriptStackFrameData, unk3C) == 0x3C, "ScriptStackFrameData layout");

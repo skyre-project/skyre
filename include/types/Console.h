@@ -43,7 +43,7 @@ struct Console : public IMenu {
     int32_t pickRefCount;                     // 40  std::int32_t  // src: GUESS (confidence: high) (bound that the selected pick index is checked against)
     unsigned char _pad_44[0x4];
     uint32_t selectedPickIndex;               // 48  std::uint32_t  // src: GUESS (confidence: high) (stepped by pick next and previous, indexes the pick ref handles)
-    uint8_t unk4c;                            // 4C  std::uint8_t
+    uint8_t isMinimized;                      // 4C  std::uint8_t  // src: GUESS (confidence: high) (when set, showing the console calls Console.Minimize)
     bool showAchievementWarning;              // 4D
     bool ctrlKeyHeld;                         // 4E
     uint8_t pad4f;                            // 4F  std::uint8_t
@@ -82,7 +82,7 @@ static_assert(offsetof(Console, pickRefHandles) == 0x30, "Console layout");
 static_assert(offsetof(Console, unk38) == 0x38, "Console layout");
 static_assert(offsetof(Console, pickRefCount) == 0x40, "Console layout");
 static_assert(offsetof(Console, selectedPickIndex) == 0x48, "Console layout");
-static_assert(offsetof(Console, unk4c) == 0x4C, "Console layout");
+static_assert(offsetof(Console, isMinimized) == 0x4C, "Console layout");
 static_assert(offsetof(Console, showAchievementWarning) == 0x4D, "Console layout");
 static_assert(offsetof(Console, ctrlKeyHeld) == 0x4E, "Console layout");
 static_assert(offsetof(Console, pad4f) == 0x4F, "Console layout");

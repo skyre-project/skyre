@@ -35,11 +35,11 @@ extern "C" GVClass_141a2e370* sub_140d85800(char* a1, GASEnvironment* a2) {
     if (v) {
         GASObject_ctor_10f50(v, a2);
         *(char**)v = DAT_141a2e370;
-        v->unk20 = DAT_141a2e3e0;
+        v->objectInterfaceVtable = DAT_141a2e3e0;
         v->unk68 = 0;
         unsigned long long r = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&a2->StringContext_pContext), 0x1d);
-        (*(void (**)(char*, char*, unsigned long long))((Struct_140d85800_unk20*)v->unk20)->unk68)((char*)&v->unk20, (char*)&a2->StringContext_pContext, r);
-        GASAsBroadcaster_InitializeInstance_b95c0((char*)&a2->StringContext_pContext, (char*)&v->unk20);
+        (*(void (**)(char*, char*, unsigned long long))((Struct_140d85800_unk20*)v->objectInterfaceVtable)->unk68)((char*)&v->objectInterfaceVtable, (char*)&a2->StringContext_pContext, r);
+        GASAsBroadcaster_InitializeInstance_b95c0((char*)&a2->StringContext_pContext, (char*)&v->objectInterfaceVtable);
         return v;
     }
     return v;

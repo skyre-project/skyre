@@ -37,7 +37,7 @@ unsigned __int64 SavedFormData::GetFormName(char* buf /* src: GUESS (high) */, u
     SKD_FN(140633120);
     SavedFormData* self /* src: GUESS (medium) */ = this;
     size_t size = bufSize;  // src: GUESS (high)
-    void* target = self->unk18;  // src: GUESS (medium)
+    void* target = self->form;  // src: GUESS (medium)
     if (!target)
         return (unsigned int)strcpy_s(buf, size, "UNLOADED");
 
@@ -46,7 +46,7 @@ unsigned __int64 SavedFormData::GetFormName(char* buf /* src: GUESS (high) */, u
     if (resolved)
         name = ((const char* (*)(void*))TESObjectREFR_GetBaseFullName)(resolved);
     else
-        name = TESForm_GetFullName((TESForm*)self->unk18);
+        name = TESForm_GetFullName((TESForm*)self->form);
 
     strcpy_s(buf, size, name);
 
@@ -55,7 +55,7 @@ unsigned __int64 SavedFormData::GetFormName(char* buf /* src: GUESS (high) */, u
     while (buf[result]);
     if (!result) {
         // Empty result: retry with the fallback name from the target's vtable.
-        void* fallbackObj = self->unk18;  // src: GUESS (medium)
+        void* fallbackObj = self->form;  // src: GUESS (medium)
         const char* fallbackName = (*(const char* (**)(void*, ...))(*(char**)fallbackObj + 0x190))(fallbackObj);  // src: GUESS (medium)
         result = (unsigned int)strcpy_s(buf, size, fallbackName);
     }
@@ -64,7 +64,7 @@ unsigned __int64 SavedFormData::GetFormName(char* buf /* src: GUESS (high) */, u
     do ++len;
     while (buf[len]);
     if (!len) {
-        char* refBase = (char*)self->unk18;  // src: GUESS (medium)
+        char* refBase = (char*)self->form;  // src: GUESS (medium)
         if (((TESTopicInfo*)refBase)->formType == 0x4C) {
             Struct_140633120_parent* parent = (Struct_140633120_parent*)(*(char**)&((TESTopicInfo*)refBase)->parentTopic);  // src: GUESS (low)
             void* baseForm = parent->unk40;  // src: GUESS (low)

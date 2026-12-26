@@ -11,11 +11,11 @@
 
 
 struct CombatNavmeshSearchState {
-    void* unk00;                              // 00
+    void* pathingRequest;                     // 00  // src: GUESS (confidence: high) (set from the search's request, a BSPathingRequest, in InitFromActor)
     unsigned char _pad_8[0x1];
-    bool unk09;                               // 09
-    uint8_t unk0A;                            // 0A  std::uint8_t
-    uint8_t unk0B;                            // 0B  std::uint8_t
+    bool isLargeActor;                        // 09  // src: GUESS (confidence: high) (actor radius compared with fPathingLargeActorRadius; bars some triangles)
+    uint8_t canWalk;                          // 0A  std::uint8_t  // src: GUESS (confidence: medium) (actor flag bit 4; CanCrossEdge refuses non-water triangles no 0x200 without it)
+    uint8_t canSwim;                          // 0B  std::uint8_t  // src: GUESS (confidence: medium) (actor flag bit 5; CanCrossEdge refuses water 0x200 triangles without it)
     unsigned char _pad_C[0xC];
     void* navmeshPath;                        // 18  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     unsigned char _pad_20[0x30];
@@ -23,9 +23,9 @@ struct CombatNavmeshSearchState {
 };
 
 static_assert(sizeof(CombatNavmeshSearchState) == 0x58, "CombatNavmeshSearchState layout");
-static_assert(offsetof(CombatNavmeshSearchState, unk00) == 0x00, "CombatNavmeshSearchState layout");
-static_assert(offsetof(CombatNavmeshSearchState, unk09) == 0x09, "CombatNavmeshSearchState layout");
-static_assert(offsetof(CombatNavmeshSearchState, unk0A) == 0x0A, "CombatNavmeshSearchState layout");
-static_assert(offsetof(CombatNavmeshSearchState, unk0B) == 0x0B, "CombatNavmeshSearchState layout");
+static_assert(offsetof(CombatNavmeshSearchState, pathingRequest) == 0x00, "CombatNavmeshSearchState layout");
+static_assert(offsetof(CombatNavmeshSearchState, isLargeActor) == 0x09, "CombatNavmeshSearchState layout");
+static_assert(offsetof(CombatNavmeshSearchState, canWalk) == 0x0A, "CombatNavmeshSearchState layout");
+static_assert(offsetof(CombatNavmeshSearchState, canSwim) == 0x0B, "CombatNavmeshSearchState layout");
 static_assert(offsetof(CombatNavmeshSearchState, navmeshPath) == 0x18, "CombatNavmeshSearchState layout");
 static_assert(offsetof(CombatNavmeshSearchState, owner) == 0x50, "CombatNavmeshSearchState layout");

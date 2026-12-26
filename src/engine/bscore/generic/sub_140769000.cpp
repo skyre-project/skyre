@@ -92,9 +92,9 @@ struct EventData {
 
 extern "C" void sub_140769000(ActivateChoiceMenuCallbackFunctor* self /* src: GUESS (medium) */, char eventIndex /* src: GUESS (medium) */) {
     int idx = eventIndex;  // src: GUESS (medium)
-    if (idx == (int)self->unk14) {
+    if (idx == (int)self->activateChoiceIndex) {
         RefPtr sp;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer(&self->unk10, &sp.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(&self->targetHandle, &sp.p);
         char* p = sp.p;  // src: GUESS (low)
         if (p && (p + 0x70) != nullptr) {
             char* player = g_pPlayer;  // src: GUESS (medium)
@@ -105,7 +105,7 @@ extern "C" void sub_140769000(ActivateChoiceMenuCallbackFunctor* self /* src: GU
         uintptr_t slotOffset = (uintptr_t)(intptr_t)idx * 8;  // src: GUESS (low)
         if (*(char**)((char*)g_ActivateChoiceMenuCallbackFunctor_Run_data + slotOffset) != nullptr) {
             RefPtr sp;  // src: GUESS (medium)
-            BSPointerHandleManagerInterface_GetSmartPointer(&self->unk10, &sp.p);
+            BSPointerHandleManagerInterface_GetSmartPointer(&self->targetHandle, &sp.p);
             char* entry = *(char**)((char*)g_ActivateChoiceMenuCallbackFunctor_Run_data + slotOffset);  // src: GUESS (medium)
             uint16_t entryKey = (*(uint16_t (**)(void*))(*(uintptr_t*)entry + 0x28))(entry);  // src: GUESS (low)
             Struct_140769000_entryData* entryData = (Struct_140769000_entryData*)(*(char* (**)(void*))(*(uintptr_t*)entry + 0x38))(entry);  // src: GUESS (low)

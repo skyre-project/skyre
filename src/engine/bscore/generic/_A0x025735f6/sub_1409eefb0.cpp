@@ -55,7 +55,7 @@ extern "C" char sub_1409eefb0(_A0x025735f6__SingleActorArgument* self /* src: GU
         TESForm* validObj = (TESForm*)((obj->formType == 0x3e) ? ((char*)obj) : 0);  // src: GUESS (medium)
         if (validObj) {
             VGuard guard;  // src: GUESS (medium)
-            BSScript_Internal_VirtualMachine_GetPropertyValue_e88d0(guard.v, obj, self->unk10);
+            BSScript_Internal_VirtualMachine_GetPropertyValue_e88d0(guard.v, obj, self->virtualMachine);
             BSScript_Variable_Assign(out->unk08, guard.v);
         } else {
             unsigned long long* dst = (unsigned long long*)out->unk08;  // src: GUESS (medium)

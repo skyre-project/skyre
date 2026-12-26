@@ -361,7 +361,7 @@ __forceinline float Worth(const NavMeshSearchClosePoint* search, const ni_math::
     const unsigned kPreferred = 1 << 6;  // src: COMMONLIB (BSNavmeshTriangle::TriangleFlag)
     const bool likesRoads = ((Struct_1404e77c0_Worth_currentRequest*)search->currentRequest)->unk138 != 0;
     const float factor = likesRoads && (triangle->flags & kPreferred) ? *(const float*)fPreferredTriangleMultiplier_Pathfinding : 1.0f;
-    const float radius = search->unk1B0;
+    const float radius = search->searchRadius;
     const float worth = (radius - ni_math::Length(place - *(const ni_math::Point3*)&search->targetPoint)) * factor;
     return worth > radius ? radius : worth > 0.0f ? worth
                                                   : 0.0f;
@@ -539,7 +539,7 @@ unsigned int NavMeshSearchClosePoint::IsGoalNode(char* apNode /* name src: FO4_P
         float dy = navData->unk14 - ((Struct_1404e84b0_apNode*)apNode)->unk1C;
         float dx = navData->unk10 - ((Struct_1404e84b0_apNode*)apNode)->unk18;
         float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy)));
-        if (dist >= this->unk188) {
+        if (dist >= this->minDistance) {
             unsigned long long h = BSNavmesh_QNavmeshInfo(((Struct_1404e84b0_apNode*)apNode)->unk08);
             ScopedRec rec41((const float*)&((Struct_1404e84b0_apNode*)apNode)->unk18, h);
             float farg = ((Struct_1404e84b0_currentRequest*)this->currentRequest)->unkC0;

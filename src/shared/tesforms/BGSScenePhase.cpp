@@ -161,7 +161,7 @@ bool BGSScenePhase::Load(TESFile* file /* src: GUESS (medium) */) {
         unsigned tag = file->GetCurrentSubRecordType();  // src: GUESS (medium) - 4-char subrecord tag
         if (tag) {
             if (tag == 0x41445443) {
-                TESCondition* target = (TESCondition*)&owner->unk08;  // src: GUESS (low) - second sub-object of owner
+                TESCondition* target = (TESCondition*)&owner->completionConditions;  // src: GUESS (low) - second sub-object of owner
                 if (!seenNext)
                     target = (TESCondition*)owner;
                 target->Load(file);

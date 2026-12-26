@@ -107,10 +107,10 @@ extern "C" void sub_1404e8990(NavMeshSearchClosePoint* self, NavMeshSearchNode* 
         contactArray->unk18 = 0;
 
     unsigned newCount /* src: GUESS (medium) */ = (int)hitArray->nodeCount + 0x20;
-    if (hitArray->unk10 < newCount) {
+    if (hitArray->nodeCapacity < newCount) {
         contactFunctor[0] = vtbl_1417efb40;
         contactFunctor[1] = hitArray;
-        BSTArrayBase_SetAllocSize(&hitArray->nodeCount, &contactFunctor, hitArray->unk10, newCount, 0x20);
+        BSTArrayBase_SetAllocSize(&hitArray->nodeCount, &contactFunctor, hitArray->nodeCapacity, newCount, 0x20);
     }
     newCount = (int)contactArray->unk18 + 0x20;
     if (contactArray->unk10 < newCount) {
@@ -124,7 +124,7 @@ extern "C" void sub_1404e8990(NavMeshSearchClosePoint* self, NavMeshSearchNode* 
     while (next != 0) {
         hitFunctor[0] = vtbl_1417efb40;
         hitFunctor[1] = hitArray;
-        unsigned slot /* src: GUESS (medium) */ = BSTArrayBase_AddUninitialized(&hitArray->nodeCount, &hitFunctor, hitArray->unk10, 0x20);
+        unsigned slot /* src: GUESS (medium) */ = BSTArrayBase_AddUninitialized(&hitArray->nodeCount, &hitFunctor, hitArray->nodeCapacity, 0x20);
         hitFunctor[0] = vtbl_1417e1408;
         if (slot != 0xffffffff) {
             Struct_1404e8990_p* p = (Struct_1404e8990_p*)&((Struct_NavmeshPathResult_unk08_el*)hitArray->nodes)[(unsigned long long)slot];

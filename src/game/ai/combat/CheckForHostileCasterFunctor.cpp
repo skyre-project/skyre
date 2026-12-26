@@ -29,7 +29,7 @@ bool CheckForHostileCasterFunctor::sub_140838770(void* apMagicCaster__p) {
                     if (avEffect) {
                         if ((avEffect->data).projectileBase) {
                             float scaled = CombatUtilities_GetProjectileMaximumRange((avEffect->data).projectileBase, 0.0f);  // src: GUESS (low)
-                            if (scaled * scaled > gate->unk00)
+                            if (scaled * scaled > gate->distanceSquared)
                                 gate->hostileCaster = 1;
                         }
                     }

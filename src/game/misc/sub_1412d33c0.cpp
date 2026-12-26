@@ -54,7 +54,7 @@ extern "C" __int64* sub_1412d33c0(Callback* self /* src: GUESS (medium) */, Stru
     __int64* dst = &clone->unk08;  // src: GUESS (medium) (embedded callback slot)
     dst[0] = 0;
     dst[1] = 0;
-    Struct_1412d33c0_out* srcSlot = (Struct_1412d33c0_out*)&self->unk08;  // src: GUESS (medium) (source callback slot)
+    Struct_1412d33c0_out* srcSlot = (Struct_1412d33c0_out*)&self->storedCallback;  // src: GUESS (medium) (source callback slot)
     if (dst != (__int64*)srcSlot) {
         __int64 rcx = srcSlot->unk00;  // src: GUESS (low) (inline-storage object pointer)
         if (rcx && rcx == (__int64)((__int64*)srcSlot + 2)) {
@@ -80,7 +80,7 @@ extern "C" __int64* sub_1412d33c0(Callback* self /* src: GUESS (medium) */, Stru
             bnet_std_Functional_assign_d1d10(dst, srcSlot);
         }
     }
-    bnet_CallbackParams_CallbackParams_MoveText(&clone->unk78, &self->unk78);
+    bnet_CallbackParams_CallbackParams_MoveText(&clone->unk78, &self->params);
     clone->unkCD8 = self->unkCD8;
     clone->unk00 = vtbl_141ae1778;
     out->unk00 = (__int64)clone;

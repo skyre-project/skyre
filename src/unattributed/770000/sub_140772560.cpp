@@ -11,6 +11,6 @@ extern "C" void sub_140772560(LocationDiscoveryEventSource* self /* src: GUESS (
     unsigned int remaining = (unsigned int)count - (unsigned int)index - removeCount;  // src: GUESS (medium)
     if (remaining < removeCount)
         clampedCount = remaining;
-    BSTArrayBase_MoveItems(&self->listenerCount, (char*)self->unk00, index, count - (int)clampedCount, clampedCount, 8);
+    BSTArrayBase_MoveItems(&self->listenerCount, (char*)self->listeners, index, count - (int)clampedCount, clampedCount, 8);
     self->listenerCount -= (int)removeCount;
 }

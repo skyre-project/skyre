@@ -28,16 +28,16 @@ struct _A0x9d0d3146__SkipJumpNode : public IMovementQueryPathFollowing__INodeVis
 
     // flat union member was: const _A0x9d0d3146__SkipJumpNode_vtbl* vtbl;  // classhdr: vtable access
 
-    float unk08;                              // 08
+    float targetDistance;                     // 08  // src: GUESS (confidence: medium) (each node's distance is compared with it to decide where to stop)
     unsigned char _pad_C[0x4];
-    void* unk10;                              // 10
-    void* unk18;                              // 18
-    uint8_t unk20;                            // 20  std::uint8_t
+    void* outLocation;                        // 10  // src: GUESS (confidence: medium) (assigned the location of the first node past a jump)
+    void* outDirection;                       // 18  // src: GUESS (confidence: medium) (receives a node vector that the caller turns into a heading angle)
+    uint8_t lastNodeWasJump;                  // 20  std::uint8_t  // src: GUESS (confidence: high) (set from whether the node's action is a jump and read on the next node)
     unsigned char _pad_21[0x7];
 };
 
 static_assert(sizeof(_A0x9d0d3146__SkipJumpNode) == 0x28, "_A0x9d0d3146__SkipJumpNode layout");
-static_assert(offsetof(_A0x9d0d3146__SkipJumpNode, unk08) == 0x08, "_A0x9d0d3146__SkipJumpNode layout");
-static_assert(offsetof(_A0x9d0d3146__SkipJumpNode, unk10) == 0x10, "_A0x9d0d3146__SkipJumpNode layout");
-static_assert(offsetof(_A0x9d0d3146__SkipJumpNode, unk18) == 0x18, "_A0x9d0d3146__SkipJumpNode layout");
-static_assert(offsetof(_A0x9d0d3146__SkipJumpNode, unk20) == 0x20, "_A0x9d0d3146__SkipJumpNode layout");
+static_assert(offsetof(_A0x9d0d3146__SkipJumpNode, targetDistance) == 0x08, "_A0x9d0d3146__SkipJumpNode layout");
+static_assert(offsetof(_A0x9d0d3146__SkipJumpNode, outLocation) == 0x10, "_A0x9d0d3146__SkipJumpNode layout");
+static_assert(offsetof(_A0x9d0d3146__SkipJumpNode, outDirection) == 0x18, "_A0x9d0d3146__SkipJumpNode layout");
+static_assert(offsetof(_A0x9d0d3146__SkipJumpNode, lastNodeWasJump) == 0x20, "_A0x9d0d3146__SkipJumpNode layout");

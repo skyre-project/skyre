@@ -168,9 +168,9 @@ struct TESWorldSpace : public TESForm, public TESFullName, public TESModel {
     clib::TESTexture canopyShadowTexture;     // 230  TESTexture
     clib::TESTexture waterEnvMap;             // 240  TESTexture
     clib::BGSLargeRefData largeRefData;       // 250  BGSLargeRefData
-    uint64_t unk2E0;                          // 2E0  std::uint64_t
-    clib::BSTScatterTable unk2E8;             // 2E8  BSTHashMap<UnkKey, UnkValue>
-    clib::BSTScatterTable unk318;             // 318  BSTHashMap<UnkKey, UnkValue>
+    uint64_t largeRefLock;                    // 2E0  std::uint64_t  // src: GUESS (confidence: medium) (lock held while the promotion task updates the large ref map)
+    clib::BSTScatterTable pendingLargeRefPromotions; // 2E8  BSTHashMap<UnkKey, UnkValue>  // src: GUESS (confidence: medium) (the promotion task erases its own grid key here when it is done)
+    clib::BSTScatterTable largeRefOwnerCounts; // 318  BSTHashMap<UnkKey, UnkValue>  // src: GUESS (confidence: medium) (map keyed by large ref owner cells whose counter drops as refs are promoted)
     float northRotation;                      // 348
     uint32_t pad34C;                          // 34C  std::uint32_t
     void* maxHeightData;                      // 350  std::int8_t*
@@ -320,9 +320,9 @@ static_assert(offsetof(TESWorldSpace, location) == 0x228, "TESWorldSpace layout"
 static_assert(offsetof(TESWorldSpace, canopyShadowTexture) == 0x230, "TESWorldSpace layout");
 static_assert(offsetof(TESWorldSpace, waterEnvMap) == 0x240, "TESWorldSpace layout");
 static_assert(offsetof(TESWorldSpace, largeRefData) == 0x250, "TESWorldSpace layout");
-static_assert(offsetof(TESWorldSpace, unk2E0) == 0x2E0, "TESWorldSpace layout");
-static_assert(offsetof(TESWorldSpace, unk2E8) == 0x2E8, "TESWorldSpace layout");
-static_assert(offsetof(TESWorldSpace, unk318) == 0x318, "TESWorldSpace layout");
+static_assert(offsetof(TESWorldSpace, largeRefLock) == 0x2E0, "TESWorldSpace layout");
+static_assert(offsetof(TESWorldSpace, pendingLargeRefPromotions) == 0x2E8, "TESWorldSpace layout");
+static_assert(offsetof(TESWorldSpace, largeRefOwnerCounts) == 0x318, "TESWorldSpace layout");
 static_assert(offsetof(TESWorldSpace, northRotation) == 0x348, "TESWorldSpace layout");
 static_assert(offsetof(TESWorldSpace, pad34C) == 0x34C, "TESWorldSpace layout");
 static_assert(offsetof(TESWorldSpace, maxHeightData) == 0x350, "TESWorldSpace layout");

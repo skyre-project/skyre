@@ -11,21 +11,21 @@
 
 
 struct CombatNavmeshSearchParams {
-    void* unk00;                              // 00
-    char unk08;                               // 08
+    void* request;                            // 00  // src: GUESS (confidence: high) (InitFromActor caches the search's pathing request here; avoid spheres read from it)
+    char isReverseSearch;                     // 08  // src: GUESS (confidence: medium) (flips which segment end and direction may cross a blocking sphere)
     unsigned char _pad_9[0x23];
     uint32_t flags;                           // 2C  std::uint32_t  // src: GUESS (confidence: medium) +0x2C (old: unk2C)
     unsigned char _pad_30[0x8];
-    void* unk38;                              // 38
+    void* locationCountSentinel;              // 38  // src: GUESS (confidence: medium) (flank cost bucket walk stops when it reaches this pointer)
     unsigned char _pad_40[0x8];
-    void* unk48;                              // 48
-    void* unk50;                              // 50
+    void* locationCountEntries;               // 48  // src: GUESS (confidence: medium) (buckets looked up by hashed grid location and direction for a count)
+    void* search;                             // 50  // src: GUESS (confidence: medium) (slot where Setup finds the owning navmesh search; flank cost reads through it)
 };
 
 static_assert(sizeof(CombatNavmeshSearchParams) == 0x58, "CombatNavmeshSearchParams layout");
-static_assert(offsetof(CombatNavmeshSearchParams, unk00) == 0x00, "CombatNavmeshSearchParams layout");
-static_assert(offsetof(CombatNavmeshSearchParams, unk08) == 0x08, "CombatNavmeshSearchParams layout");
+static_assert(offsetof(CombatNavmeshSearchParams, request) == 0x00, "CombatNavmeshSearchParams layout");
+static_assert(offsetof(CombatNavmeshSearchParams, isReverseSearch) == 0x08, "CombatNavmeshSearchParams layout");
 static_assert(offsetof(CombatNavmeshSearchParams, flags) == 0x2C, "CombatNavmeshSearchParams layout");
-static_assert(offsetof(CombatNavmeshSearchParams, unk38) == 0x38, "CombatNavmeshSearchParams layout");
-static_assert(offsetof(CombatNavmeshSearchParams, unk48) == 0x48, "CombatNavmeshSearchParams layout");
-static_assert(offsetof(CombatNavmeshSearchParams, unk50) == 0x50, "CombatNavmeshSearchParams layout");
+static_assert(offsetof(CombatNavmeshSearchParams, locationCountSentinel) == 0x38, "CombatNavmeshSearchParams layout");
+static_assert(offsetof(CombatNavmeshSearchParams, locationCountEntries) == 0x48, "CombatNavmeshSearchParams layout");
+static_assert(offsetof(CombatNavmeshSearchParams, search) == 0x50, "CombatNavmeshSearchParams layout");

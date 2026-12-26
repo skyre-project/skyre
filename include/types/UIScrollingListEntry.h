@@ -13,9 +13,9 @@
 struct UIScrollingListEntry {
     void* unk00;                              // 00
     unsigned char _pad_8[0x10];
-    uint64_t unk18;                           // 18  std::uint64_t
+    uint64_t nameCapacity;                    // 18  std::uint64_t  // src: GUESS (confidence: medium) (16 or more means the leading name string is held on the heap)
     void* labelText;                          // 20  // src: GUESS (confidence: medium) +0x20 (old: unk20)
-    int64_t unk28;                            // 28  std::int64_t
+    int64_t itemsEnd;                         // 28  std::int64_t  // src: GUESS (confidence: medium) (end of the pointer range that starts at the label pointer, sets the item count)
     unsigned char _pad_30[0x20];
     int32_t unk50;                            // 50  std::int32_t
     unsigned char _pad_54[0x4];
@@ -23,7 +23,7 @@ struct UIScrollingListEntry {
 
 static_assert(sizeof(UIScrollingListEntry) == 0x58, "UIScrollingListEntry layout");
 static_assert(offsetof(UIScrollingListEntry, unk00) == 0x00, "UIScrollingListEntry layout");
-static_assert(offsetof(UIScrollingListEntry, unk18) == 0x18, "UIScrollingListEntry layout");
+static_assert(offsetof(UIScrollingListEntry, nameCapacity) == 0x18, "UIScrollingListEntry layout");
 static_assert(offsetof(UIScrollingListEntry, labelText) == 0x20, "UIScrollingListEntry layout");
-static_assert(offsetof(UIScrollingListEntry, unk28) == 0x28, "UIScrollingListEntry layout");
+static_assert(offsetof(UIScrollingListEntry, itemsEnd) == 0x28, "UIScrollingListEntry layout");
 static_assert(offsetof(UIScrollingListEntry, unk50) == 0x50, "UIScrollingListEntry layout");

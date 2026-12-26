@@ -30,12 +30,12 @@ struct CombatThreatMap {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
     unsigned char threats[0x4];              // 08  // src: GUESS (confidence: medium) (hash map keyed by form ID, popped in RemoveThreat and inserted into in AddThreat)
-    uint32_t unk0C;                          // 0C
+    uint32_t threatsCapacity;                // 0C  // src: GUESS (confidence: medium) (size of the threats hash table; key hash is masked with it minus one)
     unsigned char _pad_10[0x8];
-    void* unk18;                             // 18
+    void* threatsSentinel;                   // 18  // src: GUESS (confidence: medium) (end-of-chain marker compared while walking the threats hash chains)
     unsigned char _pad_20[0x8];
-    void* unk28;                             // 28
+    void* threatsEntries;                    // 28  // src: GUESS (confidence: medium) (entry array of the threats hash map at 0x08, walked on form ID lookup)
     unsigned char lock[0x8];                 // 30  // src: FO4_PDB (confidence: medium) (CombatThreatMap::Lock)
-    float unk38;                             // 38
+    float lastThreatAddTime;                 // 38  // src: GUESS (confidence: medium) (set to the AI timer whenever AddThreat adds or refreshes a threat)
 };
-static_assert(offsetof(CombatThreatMap, unk38) == 0x38, "CombatThreatMap layout");
+static_assert(offsetof(CombatThreatMap, lastThreatAddTime) == 0x38, "CombatThreatMap layout");

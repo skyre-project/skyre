@@ -224,11 +224,11 @@ void GrabActorEffect::Update(float delta /* src: GUESS (high) */) {
 
     Opaque_1405c7100_smartPtr* smartPtr = (Opaque_1405c7100_smartPtr*)grabRef.p;  // src: GUESS (medium)
     if (smartPtr) {
-        int grabState = this->unkA4;  // src: GUESS (medium)
+        int grabState = this->grabState;  // src: GUESS (medium)
         if (grabState == 0) {
             // state 0: try to start the grab; on failure release the player's grab and finish
             if (this->TryStartGrab()) {
-                this->unkA4 = 1;
+                this->grabState = 1;
             } else {
                 if (*(uint8_t*)&this->grabbed) {
                     g_pPlayer->DestroyMouseSprings();
@@ -241,7 +241,7 @@ void GrabActorEffect::Update(float delta /* src: GUESS (high) */) {
             if (grabState == 1) {
                 float currentValue = g_pPlayer->grabDistance;  // src: GUESS (medium)
                 if (currentValue - (fMagicGrabActorDrawSpeed * delta) < restValue) {
-                    this->unkA4 = 2;
+                    this->grabState = 2;
                 }
             }
             g_pPlayer->grabDistance = restValue;

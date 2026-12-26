@@ -561,7 +561,7 @@ void BSShadowDirectionalLight::Render(int* index /* src: GUESS (medium) */) {
     if (this->hasFocusShadows) {
         for (lightIndex = 0; lightIndex < (unsigned int)g_ProcessPendingHandleQueue_BSTArrayBase; ++lightIndex) {
             zeroValue = 0;
-            Struct_14157ebb0_record* record = (Struct_14157ebb0_record*)&((Struct_14157ebb0_unk160_el*)(&this->unk160[0]))[lightIndex];  // src: GUESS (medium)
+            Struct_14157ebb0_record* record = (Struct_14157ebb0_record*)&((Struct_14157ebb0_unk160_el*)(&this->focusShadowMapData[0]))[lightIndex];  // src: GUESS (medium)
             record->unk54 = 4;
             record->unkE8 = 1;
             record->unk58 = kInt32_4 + lightIndex;

@@ -92,10 +92,10 @@ unsigned long long* SkyrimScript___A0xa72c052e__RemoveItemFunctor::RemoveItemLat
     RefGuard g1((unsigned*)&this->containerHandle[0]);
     char* container = g1.p;  // src: GUESS (medium) container ref handle
     if (container) {
-        TESForm* item = TESForm_GetFormByNumericID(this->unk18);  // src: GUESS (medium)
+        TESForm* item = TESForm_GetFormByNumericID(this->itemFormID);  // src: GUESS (medium)
         if (item) {
             {
-                RefGuard g2((unsigned*)&this->unk14[0]);
+                RefGuard g2((unsigned*)&this->destContainerHandle[0]);
                 TESObjectREFR* ref = item->AsReference2();  // src: GUESS (medium)
                 Actor* destContainer = (Actor*)g2.p;  // src: GUESS (medium)
                 if (ref) {
@@ -166,7 +166,7 @@ char SkyrimScript___A0xa72c052e__RemoveItemFunctor::Save(BSMemStorage* stream /*
     SKD_FN(140a41b80);
     bool flag;  // src: GUESS (medium)
     // Each predicate must succeed in order before the bool is written.
-    if (((SkyrimScript__DelayFunctor*)this)->Save(stream) && sub_1409d1ad0(stream, (int*)&this->containerHandle[0]) && sub_1409d1ad0(stream, (int*)&this->unk14[0]) && sub_1409cf9b0(stream, this->unk18) && !BSStream_WriteUInt32((char*)stream, this->count)) {
+    if (((SkyrimScript__DelayFunctor*)this)->Save(stream) && sub_1409d1ad0(stream, (int*)&this->containerHandle[0]) && sub_1409d1ad0(stream, (int*)&this->destContainerHandle[0]) && sub_1409cf9b0(stream, this->itemFormID) && !BSStream_WriteUInt32((char*)stream, this->count)) {
         flag = (char)this->silent != 0;
         if (stream->useStreamBuffer && stream->streamBuffer) {
             if (!BSStorage_PrepareStreamBuffer((Stream*)stream, 1u)) {
@@ -189,7 +189,7 @@ unsigned int SkyrimScript___A0xa72c052e__RemoveItemFunctor::Load(BSMemStorage* s
     unsigned char flagByte;  // src: GUESS (low)
     unsigned char flagValue;  // src: GUESS (low)
     unsigned char readOk;  // src: GUESS (medium)
-    if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID(stream) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->containerHandle[0]) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->unk14[0]) || !SkyrimScript_ReadFormIDFromSave(stream, &this->unk18) || ((unsigned (*)(void*, unsigned, void*))(*(const BSMemStorage_vtbl**)stream)->Read)(stream, 4, &rawValue)) {
+    if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID(stream) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->containerHandle[0]) || !SkyrimScript_LoadObjectReferenceHandle(stream, &this->destContainerHandle[0]) || !SkyrimScript_ReadFormIDFromSave(stream, &this->itemFormID) || ((unsigned (*)(void*, unsigned, void*))(*(const BSMemStorage_vtbl**)stream)->Read)(stream, 4, &rawValue)) {
         goto LABEL_10;
     }
     this->count = rawValue;

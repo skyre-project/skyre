@@ -85,7 +85,7 @@ struct BSDirectAtModifier : public hkbModifier {
     uint64_t skeletonMemory;                  // A8  std::uint64_t  // src: EXE +0xA8 (old: unkA8)
     uint8_t hasTarget;                        // B0  std::uint8_t  // src: EXE +0xB0 (old: unkB0)
     unsigned char _pad_B1[0xF];
-    uint8_t unkC0[16];                        // C0  std::uint8_t [0x10]
+    uint8_t targetLocation[16];               // C0  std::uint8_t [0x10]  // src: GUESS (confidence: medium) (point written by GetTargetInfoImpl together with hasTarget)
     uint64_t boneChainIndicesData;            // D0  std::uint64_t  // src: EXE +0xD0 (old: unkD0)
     int32_t boneChainIndicesSize;             // D8  std::int32_t  // src: EXE +0xD8 (old: unkD8)
     unsigned char _pad_DC[0x4];
@@ -134,6 +134,6 @@ static_assert(offsetof(BSDirectAtModifier, currentPitchOffset) == 0x9C, "BSDirec
 static_assert(offsetof(BSDirectAtModifier, timeStep) == 0xA0, "BSDirectAtModifier layout");
 static_assert(offsetof(BSDirectAtModifier, skeletonMemory) == 0xA8, "BSDirectAtModifier layout");
 static_assert(offsetof(BSDirectAtModifier, hasTarget) == 0xB0, "BSDirectAtModifier layout");
-static_assert(offsetof(BSDirectAtModifier, unkC0) == 0xC0, "BSDirectAtModifier layout");
+static_assert(offsetof(BSDirectAtModifier, targetLocation) == 0xC0, "BSDirectAtModifier layout");
 static_assert(offsetof(BSDirectAtModifier, boneChainIndicesData) == 0xD0, "BSDirectAtModifier layout");
 static_assert(offsetof(BSDirectAtModifier, boneChainIndicesSize) == 0xD8, "BSDirectAtModifier layout");

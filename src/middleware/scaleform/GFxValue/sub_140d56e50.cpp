@@ -50,7 +50,7 @@ inline void setNum(char* v5, long long* holder, long long nameOff, float twips) 
     Num v;
     v.type = 3;
     v.d = (double)twips / 20.0;
-    (*(IfaceFn*)(*(char**)&((GASObject*)v5)->unk20 + 0x50))((char*)&((GASObject*)v5)->unk20, holder, (void*)(*holder + nameOff), &v, &mode);
+    (*(IfaceFn*)(*(char**)&((GASObject*)v5)->objectInterfaceVtable + 0x50))((char*)&((GASObject*)v5)->objectInterfaceVtable, holder, (void*)(*holder + nameOff), &v, &mode);
     GASValue_dtor((char*)&v);
 }
 }

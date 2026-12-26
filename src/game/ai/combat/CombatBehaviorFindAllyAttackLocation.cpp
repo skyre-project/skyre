@@ -356,20 +356,20 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
 
     if (scrap.arr.size != 0) {
         CombatPath* res = (CombatPath*)CombatPathUtilities_CreatePath_ece50(primaryRef, &scrap.arr, 3);  // src: GUESS (medium)
-        NiRefObject* old = (NiRefObject*)outHandle->unk00;  // src: GUESS (medium)
+        NiRefObject* old = (NiRefObject*)outHandle->path;  // src: GUESS (medium)
         if (old != res) {
             if (res) {
                 _InterlockedIncrement((volatile long*)&res->_refCount);
             }
-            outHandle->unk00 = res;
+            outHandle->path = res;
             if (old) {
                 if (_InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1) {
                     old->DeleteThis();
                 }
             }
         }
-        CombatPath_Start((long long*)outHandle->unk00);
-        outHandle->unk08 = AITimer_fTimer;
+        CombatPath_Start((long long*)outHandle->path);
+        outHandle->pathStartTime = AITimer_fTimer;
         outHandle->unk0C = 0x3F800000;
     } else {
         Struct_14088e5b0_t* t = (Struct_14088e5b0_t*)tls_base->unk6A0;  // src: GUESS (medium)

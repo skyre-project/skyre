@@ -28,10 +28,10 @@ extern "C" char sub_1409ede30(_A0x025735f6__ActorLocationChangeArguments* self /
     TagScope tag(0x14);  // src: GUESS (medium) RAII guard that restores the previous alloc tag on return
     BSTArray_T_SetSize(arr, 2u);
     Variant var;  // src: GUESS (medium)
-    sub_1409e8b80(var.d, *(long long*)&self->unk08, (BSScript__IVirtualMachine*)*(long long*)&self->unk18);
+    sub_1409e8b80(var.d, *(long long*)&self->oldLocation, (BSScript__IVirtualMachine*)*(long long*)&self->unk18);
     BSScript_Variable_Assign(arr->data, var.d);
     BSScript_Variable_Cleanup(&var);
-    sub_1409e8b80(var.d, *(long long*)&self->unk10, (BSScript__IVirtualMachine*)*(long long*)&self->unk18);
+    sub_1409e8b80(var.d, *(long long*)&self->newLocation, (BSScript__IVirtualMachine*)*(long long*)&self->unk18);
     BSScript_Variable_Assign(arr->data + 2, var.d);
     BSScript_Variable_Cleanup(&var);
     return 1;

@@ -171,13 +171,13 @@ char* BSResource__ArchiveInfo::ArchiveInfo(void* stream__p) {
     SKD_FN(140ec8f90);
     Struct_140ec8f90_stream* stream /* src: GUESS (low) */ = (Struct_140ec8f90_stream*)stream__p;
     sub_140ec47b0((char*)this);  // src: GUESS (low)
-    this->unk28 = 0;
+    this->folderRecords = 0;
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    this->unk30 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (low)
-    this->unk38 = 0;
-    this->unk40 = 0;
-    this->unk48 = 0;
-    this->unk50 = 0;
+    this->scrapHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (low)
+    this->directoryBuffer = 0;
+    this->fileCount = 0;
+    this->folderNames = 0;
+    this->fileNames = 0;
     unsigned char nameLen = 0;
     volatile long* spinLock = (volatile long*)&stream->unk04;  // src: GUESS (medium) -- lock guarding the stream reads
     long long* reader = &stream->unk28;  // src: GUESS (medium) -- stream reader handle
@@ -189,21 +189,21 @@ char* BSResource__ArchiveInfo::ArchiveInfo(void* stream__p) {
     }
     long long readOffset = got1;  // src: GUESS (medium) -- running read position in the file
 
-    unsigned recCount = this->unk10;  // src: GUESS (medium) -- number of file records
+    unsigned recCount = this->folderCount;  // src: GUESS (medium) -- number of file records
     u64 cnt64 = recCount;
     u64 recBytes = 0x18ull * cnt64;
-    Opaque_140ec8f90_recs* recs = (Opaque_140ec8f90_recs*)ScrapHeap_Allocate((char*)this->unk30, recBytes, 8);  // src: GUESS (low)
-    this->unk28 = recs;
+    Opaque_140ec8f90_recs* recs = (Opaque_140ec8f90_recs*)ScrapHeap_Allocate((char*)this->scrapHeap, recBytes, 8);  // src: GUESS (low)
+    this->folderRecords = recs;
     {
         SpinGuard g(spinLock);
         BSBufferedStream_Read(reader, recs, (void*)readOffset, recBytes, &got2);
     }
     readOffset += got2;
 
-    unsigned total = this->unk18 + this->unk1C;  // src: GUESS (low)
+    unsigned total = this->folderNamesLength + this->fileNamesLength;  // src: GUESS (low)
     unsigned i = 0;
     if (recCount >= 8 && g_CPU_DetectFeatures_int >= 2) {
-        char* rbase = (char*)this->unk28;  // src: GUESS (low)
+        char* rbase = (char*)this->folderRecords;  // src: GUESS (low)
         unsigned vecEnd = recCount & 0xFFFFFFF8u;
         __m128i sum0 = _mm_setzero_si128();
         __m128i sum1 = _mm_setzero_si128();
@@ -238,7 +238,7 @@ char* BSResource__ArchiveInfo::ArchiveInfo(void* stream__p) {
     unsigned rem1 = 0;
     if (i < recCount) {
         if (recCount - i >= 2) {
-            char* rbase = (char*)this->unk28;  // src: GUESS (low)
+            char* rbase = (char*)this->folderRecords;  // src: GUESS (low)
             u64 roff = 0x18ull * i;
             unsigned pairs = ((recCount - i - 2) >> 1) + 1;
             i += pairs * 2;
@@ -251,17 +251,17 @@ char* BSResource__ArchiveInfo::ArchiveInfo(void* stream__p) {
             } while (pcnt);
         }
         if (i < recCount) {
-            total += ((Struct_140ec8f90_unk00_unk00_2*)(((Struct_140ec8f90_unk28_a*)this->unk28)->unk00[i].unk00))->unk08 * 20u;
+            total += ((Struct_140ec8f90_unk00_unk00_2*)(((Struct_140ec8f90_unk28_a*)this->folderRecords)->unk00[i].unk00))->unk08 * 20u;
         }
         total += rem0 + rem1;
     }
 
-    char* blk = (char*)ScrapHeap_Allocate((char*)this->unk30, total, 8);  // src: GUESS (low)
-    this->unk38 = blk;
-    this->unk48 = blk;
-    char* fnames = blk + this->unk18;  // src: GUESS (low)
-    this->unk50 = fnames;
-    u64 fnLen = this->unk1C;  // src: GUESS (low)
+    char* blk = (char*)ScrapHeap_Allocate((char*)this->scrapHeap, total, 8);  // src: GUESS (low)
+    this->directoryBuffer = blk;
+    this->folderNames = blk;
+    char* fnames = blk + this->folderNamesLength;  // src: GUESS (low)
+    this->fileNames = fnames;
+    u64 fnLen = this->fileNamesLength;  // src: GUESS (low)
     char* frecs = fnames + fnLen;
 
     char* names = blk;
@@ -283,20 +283,20 @@ char* BSResource__ArchiveInfo::ArchiveInfo(void* stream__p) {
             }
             readOffset += got4;
             names += n;
-            u64 fc = ((Struct_ArchiveInfo_folder*)((char*)this->unk28 + roff))->unk08;  // src: GUESS (low)
+            u64 fc = ((Struct_ArchiveInfo_folder*)((char*)this->folderRecords + roff))->unk08;  // src: GUESS (low)
             {
                 SpinGuard g(spinLock);
                 reader = &stream->unk28;
                 BSBufferedStream_Read(reader, frecs, (void*)readOffset, 0x10ull * fc, &got5);
             }
             readOffset += got5;
-            ((Struct_ArchiveInfo_folder*)((char*)this->unk28 + roff))->unk10 = frecs;
-            frecs += 0x10ull * ((Struct_ArchiveInfo_folder*)((char*)this->unk28 + roff))->unk08;
+            ((Struct_ArchiveInfo_folder*)((char*)this->folderRecords + roff))->unk10 = frecs;
+            frecs += 0x10ull * ((Struct_ArchiveInfo_folder*)((char*)this->folderRecords + roff))->unk08;
             roff += 0x18;
             --loopCnt;
         } while (loopCnt);
-        tail = this->unk1C;
-        tailp = (char*)this->unk50;
+        tail = this->fileNamesLength;
+        tailp = (char*)this->fileNames;
     }
     {
         SpinGuard g(spinLock);
@@ -305,12 +305,12 @@ char* BSResource__ArchiveInfo::ArchiveInfo(void* stream__p) {
     unsigned end = (unsigned)got6 + (unsigned)readOffset;
 
     if (recCount) {
-        unsigned acc = this->unk40;  // src: GUESS (low)
-        unsigned* pfc = &((Struct_140ec8f90_unk28*)this->unk28)->unk08;  // src: GUESS (low)
+        unsigned acc = this->fileCount;  // src: GUESS (low)
+        unsigned* pfc = &((Struct_140ec8f90_unk28*)this->folderRecords)->unk08;  // src: GUESS (low)
         u64 n = cnt64;
         do {
             acc += *pfc;
-            this->unk40 = acc;
+            this->fileCount = acc;
             pfc += 6;
             --n;
         } while (n);

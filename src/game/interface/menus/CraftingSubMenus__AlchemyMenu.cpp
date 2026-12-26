@@ -711,7 +711,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
             (*(void**)cb) = str_SetSliderValue + 0x18;
             RefCountImpl_AddRef((char*)this);
             cb->subMenu = this;
-            *(bool*)&cb->unk18 = hasEffects;
+            *(bool*)&cb->hasEffects = hasEffects;
         }
 
         IMessageBoxCallback* oldCb = msgData->callback;

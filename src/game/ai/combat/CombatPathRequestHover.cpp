@@ -101,7 +101,7 @@ char* CombatPathRequestHover::Construct_1408db2c0() {
     CombatPathRequestHover* self /* src: GUESS (medium) */ = this;
     try {
         self->unk00 = 0;
-        Struct_1408db2c0_member* member = (Struct_1408db2c0_member*)&self->unk08;  // src: GUESS (low)
+        Struct_1408db2c0_member* member = (Struct_1408db2c0_member*)&self->goals;  // src: GUESS (low)
         BSTArrayHeapAllocator_ctor(member);
         BSTArrayBase_ctor(&member->unk10);  // the array's count at +0x18 (retail: lea rcx,[rbx+0x10])
     } catch (...) {

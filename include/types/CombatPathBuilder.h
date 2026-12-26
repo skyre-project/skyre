@@ -42,7 +42,7 @@ struct CombatPathBuilder : public IPathBuilder {
     CombatPathingRequest* request;            // 08  (retail code: CombatPathingRequest)  // src: FO4_PDB +0x8 (old: unk08)
     Struct_1408ded50* solution;               // 10  (retail code: Struct_1408ded50)  // src: FO4_PDB +0x10 (old: unk10)
     uint8_t startLocation[16];                // 18  std::uint8_t [0x10]  // src: FO4_PDB (confidence: high) CombatPathBuilder::StartLocation (old: unk18)
-    void* unk28;                              // 28
+    void* connectedNavmesh;                   // 28  // src: GUESS (confidence: medium) (found navmeshes not connected to this one are dropped)
     unsigned char _pad_30[0x18];
     int32_t state;                            // 48  std::int32_t  // src: FO4_PDB +0x48 (old: unk48)
     int32_t stage;                            // 4C  std::int32_t  // src: FO4_PDB +0x4C (old: unk4C)
@@ -64,6 +64,6 @@ static_assert(sizeof(CombatPathBuilder) == 0x50, "CombatPathBuilder layout");
 static_assert(offsetof(CombatPathBuilder, request) == 0x08, "CombatPathBuilder layout");
 static_assert(offsetof(CombatPathBuilder, solution) == 0x10, "CombatPathBuilder layout");
 static_assert(offsetof(CombatPathBuilder, startLocation) == 0x18, "CombatPathBuilder layout");
-static_assert(offsetof(CombatPathBuilder, unk28) == 0x28, "CombatPathBuilder layout");
+static_assert(offsetof(CombatPathBuilder, connectedNavmesh) == 0x28, "CombatPathBuilder layout");
 static_assert(offsetof(CombatPathBuilder, state) == 0x48, "CombatPathBuilder layout");
 static_assert(offsetof(CombatPathBuilder, stage) == 0x4C, "CombatPathBuilder layout");

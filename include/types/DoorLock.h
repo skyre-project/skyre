@@ -27,8 +27,8 @@ struct DoorLock {
     unsigned char _pad_11[0x7];
     void* unk18;                             // 18
     void* doorCell;                          // 20  // src: FO4_PDB (confidence: medium) (DoorLock::pDoorCell)
-    void* unk28;                             // 28
-    void* unk30;                             // 30
+    void* teleportCell;                      // 28  // src: GUESS (confidence: high) (set to the cell of the door's teleport destination)
+    void* owner;                             // 30  // src: GUESS (confidence: high) (set from GetOwner of the door reference)
     uint32_t ownershipRank;                  // 38  // src: FO4_PDB (confidence: medium) (DoorLock::iOwnershipRank)
     unsigned char _pad_3C[0x4];
     void* ownershipGlobal;                   // 40  // src: FO4_PDB (confidence: medium) (DoorLock::pOwnershipGlobal)

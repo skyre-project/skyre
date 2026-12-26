@@ -88,7 +88,7 @@ extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* strea
 char* CombatBehaviorWatchTarget::Construct_1408bb120(float offsetX /* src: GUESS (low) */, float aimScale /* src: GUESS (low) */, bool forceAim /* src: GUESS (low) */) {
     SKD_FN(1408bb120);
     CombatBehaviorWatchTarget* outRef /* src: GUESS (medium) */ = this;
-    outRef->unk00 = 0;
+    outRef->aimController = 0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     CombatTrackTargetAimController* obj = (CombatTrackTargetAimController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
@@ -99,11 +99,11 @@ char* CombatBehaviorWatchTarget::Construct_1408bb120(float offsetX /* src: GUESS
         Opaque_1408bb120_param* param = (Opaque_1408bb120_param*)subsystem->unk20;  // src: GUESS (low)
         obj = obj->Construct((CombatController*)param, 2, aimScale, forceAim);
     }
-    NiRefObject* oldObj = (NiRefObject*)outRef->unk00;  // src: GUESS (medium)
-    if (outRef->unk00 != obj) {
+    NiRefObject* oldObj = (NiRefObject*)outRef->aimController;  // src: GUESS (medium)
+    if (outRef->aimController != obj) {
         if (obj)
             _InterlockedIncrement((volatile long*)&obj->_refCount);
-        outRef->unk00 = obj;
+        outRef->aimController = obj;
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
             oldObj->DeleteThis();
     }

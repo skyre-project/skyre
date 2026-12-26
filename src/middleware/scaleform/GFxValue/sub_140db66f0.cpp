@@ -178,9 +178,9 @@ extern "C" GASFunctionRef* sub_140db66f0(GASFunctionRef* functionRef, Struct_140
 
     GASCFunctionObject* cFunctionObject = (GASCFunctionObject*)((long long*)object)[0xAA];
     unsigned char mode2 = 0;
-    Struct_140d17a90* vt = (Struct_140d17a90*)cFunctionObject->unk20;
+    Struct_140d17a90* vt = (Struct_140d17a90*)cFunctionObject->objectInterfaceVtable;
     unsigned char* var = GASValue_ctor_0baa0((unsigned char*)&v20, functionRef);
-    (((IfaceFn)vt->unk50))(&cFunctionObject->unk20, &stringContext, (long long*)object + 7, var, &mode2);
+    (((IfaceFn)vt->unk50))(&cFunctionObject->objectInterfaceVtable, &stringContext, (long long*)object + 7, var, &mode2);
     GASValue_dtor((char*)&v20);
     release((long long)pthis);
     return functionRef;

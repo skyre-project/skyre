@@ -221,9 +221,9 @@ extern "C" long long* sub_140dc92d0(GASFunctionRef* functionRef, Struct_140dc92d
 
     GASCFunctionObject* unk550 = (GASCFunctionObject*)object->unk550;
     propertyFlags.b = 0;
-    Struct_140d17a90* vt2 = (Struct_140d17a90*)unk550->unk20;
+    Struct_140d17a90* vt2 = (Struct_140d17a90*)unk550->objectInterfaceVtable;
     unsigned char* value = GASValue_ctor_0baa0(vals, functionRef);
-    ((void (*)(char*, void*, char*, void*, void*))vt2->unk50)((char*)&unk550->unk20, &ref, (char*)&object->unk110, value, &propertyFlags);
+    ((void (*)(char*, void*, char*, void*, void*))vt2->unk50)((char*)&unk550->objectInterfaceVtable, &ref, (char*)&object->unk110, value, &propertyFlags);
     GASValue_dtor(vals);
     relRef((char*)pthis);
     return (long long*)functionRef;

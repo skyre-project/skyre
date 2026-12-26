@@ -20,14 +20,14 @@ struct Projectile__ImpactData {
     float unk0C;                             // 0C
     float unk10;                             // 10
     float unk14;                             // 14
-    uint32_t unk18;                          // 18
+    uint32_t targetHandle;                   // 18  // src: GUESS (confidence: medium) (handle resolved to the hit reference whose 3D holds the bone and world object)
     unsigned char _pad_1C[0x4];
-    char* unk20;                             // 20
+    char* targetWorldObject;                 // 20  // src: GUESS (confidence: high) (Havok world object of the target, saved as its index in the target's 3D)
     uint64_t materialType;                   // 28  // src: FO4_PDB (confidence: medium) (Projectile::ImpactData::pMaterialType)
     unsigned char _pad_30[0x8];
     void* closestBone;                       // 38  // src: FO4_PDB (confidence: medium) (Projectile::ImpactData::spClosestBone)
     unsigned char _pad_40[0x4];
     int16_t targetWorldObjectCount;          // 44  // src: FO4_PDB (confidence: medium) (Projectile::ImpactData::sTargetWorldObjectCount)
-    int16_t unk46;                           // 46
+    int16_t targetWorldObjectIndex;          // 46  // src: GUESS (confidence: high) (set by GetHavokWorldObjectIndexInSceneGraph, used to find the object on load)
 };
-static_assert(offsetof(Projectile__ImpactData, unk46) == 0x46, "Projectile__ImpactData layout");
+static_assert(offsetof(Projectile__ImpactData, targetWorldObjectIndex) == 0x46, "Projectile__ImpactData layout");

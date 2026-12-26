@@ -25,7 +25,7 @@ struct NiTimeControllerState {
     void* unk38;                              // 38
     int64_t unk40;                            // 40  std::int64_t
     unsigned char _pad_48[0xC0];
-    uint8_t unk108[72];                       // 108  std::uint8_t [0x48]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t interpolators[72];                // 108  std::uint8_t [0x48]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (nine pointers cloned and handed to the copy by SetInterpolator index)
     uint32_t unk150;                          // 150  std::uint32_t
     uint16_t unk154;                          // 154  std::uint16_t
     unsigned char _pad_156[0x2];
@@ -46,7 +46,7 @@ static_assert(offsetof(NiTimeControllerState, unk28) == 0x28, "NiTimeControllerS
 static_assert(offsetof(NiTimeControllerState, unk2C) == 0x2C, "NiTimeControllerState layout");
 static_assert(offsetof(NiTimeControllerState, unk38) == 0x38, "NiTimeControllerState layout");
 static_assert(offsetof(NiTimeControllerState, unk40) == 0x40, "NiTimeControllerState layout");
-static_assert(offsetof(NiTimeControllerState, unk108) == 0x108, "NiTimeControllerState layout");
+static_assert(offsetof(NiTimeControllerState, interpolators) == 0x108, "NiTimeControllerState layout");
 static_assert(offsetof(NiTimeControllerState, unk150) == 0x150, "NiTimeControllerState layout");
 static_assert(offsetof(NiTimeControllerState, unk154) == 0x154, "NiTimeControllerState layout");
 static_assert(offsetof(NiTimeControllerState, unk158) == 0x158, "NiTimeControllerState layout");

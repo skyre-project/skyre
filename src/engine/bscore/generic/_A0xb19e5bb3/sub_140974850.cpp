@@ -42,12 +42,12 @@ extern "C" long long sub_140974850(_A0xb19e5bb3__ApparelUnequipper* filter /* sr
         unsigned char formType = form->formType;  // src: GUESS (high)
         if (formType == 0x1A) {
             BGSBipedObjectForm* owner = form->GetBipedModel();  // src: GUESS (low)
-            if (!owner->FillsBipedSlot(filter->unk08) && !owner->FillsBipedSlot(filter->unk0C))
+            if (!owner->FillsBipedSlot(filter->firstBipedSlot) && !owner->FillsBipedSlot(filter->unk0C))
                 return 1;
         } else if (formType != 0x29) {
             return 1;
         }
-        Struct_140974850_list* list = (Struct_140974850_list*)*(char**)&filter->unk10;  // src: GUESS (medium)
+        Struct_140974850_list* list = (Struct_140974850_list*)*(char**)&filter->unequippedForms;  // src: GUESS (medium)
         {
             Fn f((void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)list);  // src: GUESS (medium)
             unsigned index = BSTArrayBase_AddUninitialized(&list->unk10, &f, list->unk08, 8);  // src: GUESS (medium)

@@ -35,10 +35,10 @@ extern "C" long long sub_140210a40(Struct_140210a40_newNode* newNode /* src: GUE
     long long ret;  // src: GUESS (low)
     if (insertPos < 0x1f) {
         long long midKey = *pendingKey;  // src: GUESS (low)
-        *pendingKey = node->unkF0;
-        newRightChild = node->unk2E8;
-        crt_memcpy_s_0c240(newNode, 0xf8, &node->unkF8, 0xf8);
-        crt_memcpy_s_0c240(&newNode->unk1F8, 0xf8, &node->unk2F0, 0xf8);
+        *pendingKey = node->middleKey;
+        newRightChild = node->middleChild;
+        crt_memcpy_s_0c240(newNode, 0xf8, &node->upperKeys, 0xf8);
+        crt_memcpy_s_0c240(&newNode->unk1F8, 0xf8, &node->upperChildren, 0xf8);
         ShiftSlotRunUpByOne((char*)node, insertPos, 0x1e);
         ret = insertPos + 1;  // src: GUESS (low)
         ((long long*)node)[insertPos] = midKey;
@@ -49,8 +49,8 @@ extern "C" long long sub_140210a40(Struct_140210a40_newNode* newNode /* src: GUE
         bool needTail = true;  // src: GUESS (low)
         if (insertPos != 0x1f) {
             long long upKey = *pendingKey;  // src: GUESS (low)
-            *pendingKey = node->unkF8;
-            newRightChild = node->unk2F0;
+            *pendingKey = node->upperKeys;
+            newRightChild = node->upperChildren;
             sub_140210be0((char*)newNode, 0, (char*)node, 0x20, insertPos - 0x20);
             ((long long*)newNode)[insertPos - 0x20] = upKey;
             copyStart = insertPos - 0x1f;

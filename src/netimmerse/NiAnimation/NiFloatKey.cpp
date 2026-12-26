@@ -45,7 +45,7 @@ int NiFloatKey::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     NiAnimationKey_LoadBinary(ctx, stream);
     NiBinaryStream* iStr = stream->iStr;
     int count = 4;  // src: GUESS (medium) element count passed by pointer
-    int bytesRead = (((int (*)(void*, void*, unsigned int, int*, int))iStr->_readFn))(iStr, ctx->unk04, 4u, &count, 1);  // src: GUESS (medium) result of stream call
+    int bytesRead = (((int (*)(void*, void*, unsigned int, int*, int))iStr->_readFn))(iStr, ctx->keyValue, 4u, &count, 1);  // src: GUESS (medium) result of stream call
     *(int*)&iStr->_absoluteCurrentPos += bytesRead;
     return bytesRead;  // src: GUESS (low)
 }

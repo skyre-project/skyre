@@ -825,10 +825,10 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* param_2) {
                                 if (ok) {
                                     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                                     BSLightLinkNode* node = (BSLightLinkNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
-                                    if (node != 0) node->unk08 = 0;
+                                    if (node != 0) node->prev = 0;
                                     *(long long*)&node->target = lVar11;
                                     node->next = 0;
-                                    node->unk08 = (long long)lVar16->portalList.tail;
+                                    node->prev = (long long)lVar16->portalList.tail;
                                     if (lVar16->portalList.tail == nullptr)
                                         lVar16->portalList.head = node;
                                     else

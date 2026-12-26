@@ -77,9 +77,9 @@ struct _A0x14f04957__in32FileType {
     uint8_t unkBCA;                           // BCA  std::uint8_t
     unsigned char _pad_BCB[0x5];
     void* memoryBuffer;                       // BD0  // src: GUESS (confidence: medium) (base address that ReadF and WriteF copy from and to; released with VirtualFree)
-    uint64_t unkBD8;                          // BD8  std::uint64_t  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
+    uint64_t committedEnd;                    // BD8  std::uint64_t  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (end of committed memory; grown by each VirtualAlloc commit)
     int32_t bufferPos;                        // BE0  std::int32_t  // src: GUESS (confidence: high) (offset in the buffer advanced by ReadF and WriteF; Open resets it to 0)
-    int8_t unkBE4;                            // BE4  std::int8_t
+    int8_t isLoaded;                          // BE4  std::int8_t  // src: GUESS (confidence: medium) (set after Open loads the data, so later opens only rewind)
     unsigned char _pad_BE5[0x3];
 };
 
@@ -120,6 +120,6 @@ static_assert(offsetof(_A0x14f04957__in32FileType, unkBC4) == 0xBC4, "_A0x14f049
 static_assert(offsetof(_A0x14f04957__in32FileType, unkBC8) == 0xBC8, "_A0x14f04957__in32FileType layout");
 static_assert(offsetof(_A0x14f04957__in32FileType, unkBCA) == 0xBCA, "_A0x14f04957__in32FileType layout");
 static_assert(offsetof(_A0x14f04957__in32FileType, memoryBuffer) == 0xBD0, "_A0x14f04957__in32FileType layout");
-static_assert(offsetof(_A0x14f04957__in32FileType, unkBD8) == 0xBD8, "_A0x14f04957__in32FileType layout");
+static_assert(offsetof(_A0x14f04957__in32FileType, committedEnd) == 0xBD8, "_A0x14f04957__in32FileType layout");
 static_assert(offsetof(_A0x14f04957__in32FileType, bufferPos) == 0xBE0, "_A0x14f04957__in32FileType layout");
-static_assert(offsetof(_A0x14f04957__in32FileType, unkBE4) == 0xBE4, "_A0x14f04957__in32FileType layout");
+static_assert(offsetof(_A0x14f04957__in32FileType, isLoaded) == 0xBE4, "_A0x14f04957__in32FileType layout");

@@ -99,12 +99,12 @@ extern "C" int sub_140552120(_A0x6a635d9d__SynchronizedClipGenVisitor* ctx /* sr
     if (!root) return 1;
     Struct_140552120_owner* owner = root->unk58;  // src: GUESS (medium)
     if (!owner) return 1;
-    unsigned flags = ctx->unk10;  // src: GUESS (medium)
+    unsigned flags = ctx->traversalFlags;  // src: GUESS (medium)
     if (flags & 1) {
         Struct_140552120_entries* entries = owner->unk98;  // src: GUESS (medium)
         unsigned count = entries->unk08;  // src: GUESS (medium)
         for (unsigned i = 0; i < count; ++i) {  // src: GUESS (medium)
-            if (ctx->unk18) break;
+            if (ctx->clonedClip) break;
             Opaque_140552120_entry* entry = (Opaque_140552120_entry*)(entries->unk00)[(int)i].unk50;  // src: GUESS (medium)
             if (entry) Probe((char*)ctx, (char*)owner, (char*)entry);
         }
@@ -113,7 +113,7 @@ extern "C" int sub_140552120(_A0x6a635d9d__SynchronizedClipGenVisitor* ctx /* sr
     long long iter[12];  // src: GUESS (medium) -- iterator: page list at iter[1..], count dword at iter[7], scrap holder at iter[8]
     GraphTraverser_ctor(iter, flags, key);
     for (char* node = GraphTraverser_Next((char*)iter); node; node = GraphTraverser_Next((char*)iter)) {  // src: GUESS (medium)
-        if (ctx->unk18) break;
+        if (ctx->clonedClip) break;
         Probe((char*)ctx, (char*)owner, node);
     }
     MemoryManager_AutoScrapBuffer_dtor(&iter[8]);

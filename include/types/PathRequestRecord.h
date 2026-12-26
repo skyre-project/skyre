@@ -16,11 +16,11 @@ struct PathRequestRecord {
     unsigned char _pad_0[0x8];
     IAIWorldLocation* targetLocation;         // 08  // src: FO4_PDB +0x8 (old: unk08)
     PathingRequest* pathRequest;              // 10  // src: FO4_PDB +0x10 (old: unk10)
-    uint8_t unk18;                            // 18  std::uint8_t
+    uint8_t needsFlightStart;                 // 18  std::uint8_t  // src: GUESS (confidence: high) (set when the actor has no 3D yet; ProcessHigh then calls StartFlight and clears it)
     unsigned char _pad_19[0x7];
 };
 
 static_assert(sizeof(PathRequestRecord) == 0x20, "PathRequestRecord layout");
 static_assert(offsetof(PathRequestRecord, targetLocation) == 0x08, "PathRequestRecord layout");
 static_assert(offsetof(PathRequestRecord, pathRequest) == 0x10, "PathRequestRecord layout");
-static_assert(offsetof(PathRequestRecord, unk18) == 0x18, "PathRequestRecord layout");
+static_assert(offsetof(PathRequestRecord, needsFlightStart) == 0x18, "PathRequestRecord layout");

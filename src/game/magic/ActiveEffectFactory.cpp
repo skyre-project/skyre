@@ -227,16 +227,16 @@ bool ActiveEffectFactory::CheckTargetLevelMagnitude(int value /* src: GUESS (low
         actor = MagicTarget_GetTargetAsActor((MagicTarget*)ctx->target);
     else
         actor = 0;
-    float* threshold = (float*)&ctx->unk10;  // src: GUESS (medium)
+    float* threshold = (float*)&ctx->magnitude;  // src: GUESS (medium)
     BGSEntryPoint_HandleEntryPoint(0x1D, (Obj*)ctx->handle, ctx->magicItem, actor, threshold);
-    if (ctx->unk28) {
+    if (ctx->isDualCasting) {
         Struct_1405ba950_obj* obj = (Struct_1405ba950_obj*)ctx->handle;  // src: GUESS (medium)
         if (obj) {
-            if (ctx->unk18) {
+            if (ctx->baseEffect) {
                 float baseValue = MagicItem_CalculateTotalGoldValue((MagicItem*)ctx->magicItem, (Actor*)obj);  // src: GUESS (low)
                 float scaledValue = MagicFormulas_CalcDualCastingEffectivenessMult(obj ? (char*)&obj->unkB8 : 0, baseValue);  // src: GUESS (low)
                 // flag bit 21 on the object's flags selects whether the threshold is scaled
-                if (((((Struct_1405ba950_unk18*)ctx->unk18)->unk68) >> 21) & 1)
+                if (((((Struct_1405ba950_unk18*)ctx->baseEffect)->unk68) >> 21) & 1)
                     *threshold = scaledValue * *threshold;
             }
         }

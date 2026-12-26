@@ -11,10 +11,10 @@
 
 
 struct CombatThreadContext {
-    void* unk00;                              // 00
-    void* unk08;                              // 08
-    void* unk10;                              // 10
-    void* unk18;                              // 18
+    void* combatGroup;                        // 00  // src: GUESS (confidence: medium) (passed to CombatGroup_FindTargetNearLocation when fleeing through a door)
+    void* combatState;                        // 08  // src: GUESS (confidence: high) (returned by CombatBehaviorController::GetCurrentCombatState)
+    void* combatInventory;                    // 10  // src: GUESS (confidence: high) (returned by CombatBehaviorController::GetCurrentCombatInventory)
+    void* blackboard;                         // 18  // src: GUESS (confidence: medium) (hash map looked up with a combat blackboard key for the last used door)
     CombatThreadContext* parentContext;       // 20  // src: GUESS (confidence: medium) +0x20 (old: unk20)
     uint32_t actorHandle;                     // 28  std::uint32_t  // src: GUESS (confidence: medium) (handle resolved to the acting combatant when actor pointers are not used)
     uint32_t targetHandle;                    // 2C  std::uint32_t  // src: GUESS (confidence: medium) (handle resolved to the target, the one attacked or fled from)
@@ -30,10 +30,10 @@ struct CombatThreadContext {
 };
 
 static_assert(sizeof(CombatThreadContext) == 0x160, "CombatThreadContext layout");
-static_assert(offsetof(CombatThreadContext, unk00) == 0x00, "CombatThreadContext layout");
-static_assert(offsetof(CombatThreadContext, unk08) == 0x08, "CombatThreadContext layout");
-static_assert(offsetof(CombatThreadContext, unk10) == 0x10, "CombatThreadContext layout");
-static_assert(offsetof(CombatThreadContext, unk18) == 0x18, "CombatThreadContext layout");
+static_assert(offsetof(CombatThreadContext, combatGroup) == 0x00, "CombatThreadContext layout");
+static_assert(offsetof(CombatThreadContext, combatState) == 0x08, "CombatThreadContext layout");
+static_assert(offsetof(CombatThreadContext, combatInventory) == 0x10, "CombatThreadContext layout");
+static_assert(offsetof(CombatThreadContext, blackboard) == 0x18, "CombatThreadContext layout");
 static_assert(offsetof(CombatThreadContext, parentContext) == 0x20, "CombatThreadContext layout");
 static_assert(offsetof(CombatThreadContext, actorHandle) == 0x28, "CombatThreadContext layout");
 static_assert(offsetof(CombatThreadContext, targetHandle) == 0x2C, "CombatThreadContext layout");

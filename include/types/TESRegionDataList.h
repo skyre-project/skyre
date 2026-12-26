@@ -19,7 +19,7 @@ struct TESRegionDataList {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* regionData;                        // 00  // src: GUESS (confidence: medium) (list item that Validate checks and Copy merges)
-    void* unk08;                             // 08
+    void* next;                              // 08  // src: GUESS (confidence: high) (Copy walks the source list through this pointer)
     char unk10;                              // 10
 };
 static_assert(offsetof(TESRegionDataList, unk10) == 0x10, "TESRegionDataList layout");

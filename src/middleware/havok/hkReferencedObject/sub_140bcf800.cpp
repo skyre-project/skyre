@@ -54,15 +54,15 @@ extern "C" bool sub_140bcf800(BShkbAnimationGraph* self, long long* key) {
         if (m->projectData != nullptr) {
             unsigned h[2];
             BSCRC32_CRC_8Bytes(h, *key);
-            char* b = (char*)m->unkC8;
+            char* b = (char*)m->eventIdMapEntries;
             if (b) {
-                unsigned long long idx = (m->unkAC - 1u) & h[0];
+                unsigned long long idx = (m->eventIdMapCapacity - 1u) & h[0];
                 Struct_140bcf800_n* n = &((Struct_140bcf800_n*)b)[idx];
                 if (n->unk10 != 0) {
                     long long k = *key;
                     while (n->unk00 != k) {
                         n = (Struct_140bcf800_n*)n->unk10;
-                        if ((long long*)n == (long long*)m->unkB8) return r;
+                        if ((long long*)n == (long long*)m->eventIdMapSentinel) return r;
                     }
                     Q* q = (Q*)self->characterInstance.unk80;
                     int target = n->unk08;

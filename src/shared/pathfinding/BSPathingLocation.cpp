@@ -531,26 +531,26 @@ void* BSPathingLocation::SetLocationAndCell(int* arLocation /* name src: FO4_PDB
     self->unk28 = 0xFFFF;
     self->unk2A = 0;
     BSPathingCell* newRef = (BSPathingCell*)*aspCell;  // src: GUESS (medium)
-    PathingCell* oldRef = (PathingCell*)self->unk20;  // src: GUESS (medium) [retyped oldRef -> PathingCell: GUESS (confidence: medium), read off the code]
+    PathingCell* oldRef = (PathingCell*)self->pathingCell;  // src: GUESS (medium) [retyped oldRef -> PathingCell: GUESS (confidence: medium), read off the code]
     if (newRef != oldRef) {
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->_refCount);
-        self->unk20 = newRef;
+        self->pathingCell = newRef;
         // release the previous reference; destroy when the count drops to zero
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
     Struct_1411b6cf0_handle* handle = (Struct_1411b6cf0_handle*)BSPathing_pInstance->GetPotentialNavMeshInfoForLocation((PathingCell*)(*aspCell));  // src: GUESS (low)
-    self->unk18 = handle;
+    self->navMeshInfo = handle;
     if (handle && handle->unk10 == 1) {
         handle = (Struct_1411b6cf0_handle*)handle->unk00;
         Struct_1411b6cf0* target = (Struct_1411b6cf0*)handle->unk00;  // src: GUESS (low)
         self->unk2A |= 1;
-        self->unk18 = 0;
-        self->unk10 = target;
+        self->navMeshInfo = 0;
+        self->navMesh = target;
     } else {
         self->unk2A &= ~1;
-        self->unk10 = 0;
+        self->navMesh = 0;
     }
     return handle;  // src: GUESS (low)
 }
@@ -829,7 +829,7 @@ unsigned char BSPathingLocation::ResolveNavMeshInfo(FindTriangleForLocationFilte
     }
     if (!loc->candidateNavMeshInfos)
         return result;
-    BSPathingCell* queryObj = loc->unk20;  // src: GUESS (medium)
+    BSPathingCell* queryObj = loc->pathingCell;  // src: GUESS (medium)
     if (queryObj && queryObj->QLoaded()) {
         // query object ready: nearest-distance selection
         unsigned count = loc->candidateNavMeshInfos->unk10;  // src: GUESS (high)

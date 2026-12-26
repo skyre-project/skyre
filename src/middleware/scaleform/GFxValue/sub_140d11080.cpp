@@ -15,13 +15,13 @@ extern "C" GASObject* sub_140d11080(GASObject* self, long long* stringContext, c
     self->pUserDataHolder = 0;
     self->pProto = 0;
     *(void**)self = DAT_141a27f20;
-    self->unk20 = DAT_141a27f68;
+    self->objectInterfaceVtable = DAT_141a27f68;
     self->Members = 0;
     self->ResolveHandler_Flags = 0;
     self->ResolveHandler_Function = 0;
     self->ResolveHandler_LocalFrame = 0;
     self->pWatchpoints = 0;
     self->ArePropertiesSet = 0;
-    GASObject_Set_proto(&self->unk20, stringContext, protoObj);
+    GASObject_Set_proto(&self->objectInterfaceVtable, stringContext, protoObj);
     return self;
 }

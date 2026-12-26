@@ -29,10 +29,10 @@ struct PathSmootherRayCastUsePreferredTris : public IPathSmootherRayCast {
 
     // flat union member was: const PathSmootherRayCastUsePreferredTris_vtbl* vtbl; // classhdr: vtable access
 
-    float unk08;                              // 08
-    uint8_t unk0C;                            // 0C  std::uint8_t
-    uint8_t unk0D;                            // 0D  std::uint8_t
-    uint8_t unk0E;                            // 0E  std::uint8_t
+    float preferredTriCostMult;               // 08  // src: GUESS (confidence: medium) (multiplies distance when the triangle has flag 0x40)
+    uint8_t isLargeActor;                     // 0C  std::uint8_t  // src: GUESS (confidence: medium) (copied by the constructor from a record flag set by the large actor radius test)
+    uint8_t canSwim;                          // 0D  std::uint8_t  // src: GUESS (confidence: medium) (copied from actor flag bit 5, which allows water triangles)
+    uint8_t canWalk;                          // 0E  std::uint8_t  // src: GUESS (confidence: medium) (copied from actor flag bit 4, which allows non-water triangles)
     unsigned char _pad_F[0x1];
 
     // ---- class methods (classhdr.py) ----
@@ -41,7 +41,7 @@ struct PathSmootherRayCastUsePreferredTris : public IPathSmootherRayCast {
 };
 
 static_assert(sizeof(PathSmootherRayCastUsePreferredTris) == 0x10, "PathSmootherRayCastUsePreferredTris layout");
-static_assert(offsetof(PathSmootherRayCastUsePreferredTris, unk08) == 0x08, "PathSmootherRayCastUsePreferredTris layout");
-static_assert(offsetof(PathSmootherRayCastUsePreferredTris, unk0C) == 0x0C, "PathSmootherRayCastUsePreferredTris layout");
-static_assert(offsetof(PathSmootherRayCastUsePreferredTris, unk0D) == 0x0D, "PathSmootherRayCastUsePreferredTris layout");
-static_assert(offsetof(PathSmootherRayCastUsePreferredTris, unk0E) == 0x0E, "PathSmootherRayCastUsePreferredTris layout");
+static_assert(offsetof(PathSmootherRayCastUsePreferredTris, preferredTriCostMult) == 0x08, "PathSmootherRayCastUsePreferredTris layout");
+static_assert(offsetof(PathSmootherRayCastUsePreferredTris, isLargeActor) == 0x0C, "PathSmootherRayCastUsePreferredTris layout");
+static_assert(offsetof(PathSmootherRayCastUsePreferredTris, canSwim) == 0x0D, "PathSmootherRayCastUsePreferredTris layout");
+static_assert(offsetof(PathSmootherRayCastUsePreferredTris, canWalk) == 0x0E, "PathSmootherRayCastUsePreferredTris layout");

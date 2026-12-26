@@ -97,28 +97,28 @@ extern "C" bool sub_1404ea080(NavMeshSearchContext* self) {
     if (arr != 0) arrHdr->unk20 = 0;
     ((void (*)(void*, long long, void*))(*(AStarSearch_vtbl**)self)->GetNodeConnections)(self, (long long)self->frontierNode, arrHdr);
     unsigned i = 0;  // src: GUESS (medium) scratch array index
-    if (self->unk150 != 0) {
+    if (self->connectionCount != 0) {
         do {
             long long* arrData = &arrHdr->unk08;  // src: GUESS (medium) scratch array base
             if (-1 < (int)arrHdr->unk00) arrData = (long long*)arrHdr->unk08;
             NavMeshSearchNode* node = (NavMeshSearchNode*)arrData[i];  // src: GUESS (medium) node being re-linked
-            float nodeLo = node->unk00;  // src: GUESS (low) first key of node
-            float nodeHi = node->unk04;  // src: GUESS (low) second key of node
+            float nodeLo = node->costFromStart;  // src: GUESS (low) first key of node
+            float nodeHi = node->heuristicCost;  // src: GUESS (low) second key of node
             if (node->navVertex != nullptr) *(long long*)node->navVertex = (long long)node->bucketNext;
             long long* pnext = (long long*)&node->bucketNext;  // src: GUESS (medium) next link of node
             if (*pnext != 0) *(long long*)(*pnext + 0x50) = (long long)node->navVertex;
             node->navVertex = 0;
             *pnext = 0;
             NavMeshSearchNode* head = self->frontierNode;  // src: GUESS (medium) current list head
-            if (head->unk00 > nodeLo) {
-                node->unk00 = head->unk00;
+            if (head->costFromStart > nodeLo) {
+                node->costFromStart = head->costFromStart;
                 head = self->frontierNode;
             }
             if ((char*)head->next == (char*)node) {
                 self->frontierNode = 0;
                 break;
             }
-            float key = node->unk04 + node->unk00;  // src: GUESS (low) sort key of node
+            float key = node->heuristicCost + node->costFromStart;  // src: GUESS (low) sort key of node
             node->next = head;
             unsigned bucket;  // src: GUESS (medium) bucket index for key
             if (key >= self->frontierBucketRange)
@@ -147,9 +147,9 @@ extern "C" bool sub_1404ea080(NavMeshSearchContext* self) {
             *pnext = nv;
             *(void**)&node->navVertex = slot;
             *slot = (long long)node;
-            if (nodeHi < self->currentNode->unk04) self->currentNode = node;
+            if (nodeHi < self->currentNode->heuristicCost) self->currentNode = node;
             i++;
-        } while (i < self->unk150);
+        } while (i < self->connectionCount);
     }
     unsigned long long* pp = (unsigned long long*)((long long*)self + 0xF);  // src: GUESS (medium) walks the 20 bucket heads
     unsigned long long r = 0;  // src: GUESS (medium) popped head node

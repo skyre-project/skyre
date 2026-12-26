@@ -71,7 +71,7 @@ extern "C" GASFunctionRef* sub_140da58b0(GASFunctionRef* constructor /* src: GUE
     if (cFunctionObject) {
         GASCFunctionObject_ctor_16080(cFunctionObject, (void**)&s, (void*)GASColorTransformCtorFunction_GlobalCtor);
         *(void**)cFunctionObject = DAT_141a31550;
-        cFunctionObject->unk20 = DAT_141a315d8;
+        cFunctionObject->objectInterfaceVtable = DAT_141a315d8;
         constructorFunction = cFunctionObject;
     } else {
         constructorFunction = nullptr;
@@ -104,10 +104,10 @@ extern "C" GASFunctionRef* sub_140da58b0(GASFunctionRef* constructor /* src: GUE
     }
     GASCFunctionObject* flashGeomPackage = (GASCFunctionObject*)globalContext->FlashGeomPackage;
     *(char*)&nameKey = 0;
-    Struct_140da58b0_v14* unk20 = (Struct_140da58b0_v14*)flashGeomPackage->unk20;
+    Struct_140da58b0_v14* unk20 = (Struct_140da58b0_v14*)flashGeomPackage->objectInterfaceVtable;
     unsigned char* value = GASValue_ctor_0baa0((unsigned char*)v20, constructor);
     (*(void (**)(void*, void*, void*, unsigned char*, int*))unk20->unk50)(
-        (char*)&globalContext->FlashGeomPackage->unk20, &s, (long long*)globalContext + 0x12, value, &nameKey);
+        (char*)&globalContext->FlashGeomPackage->objectInterfaceVtable, &s, (long long*)globalContext + 0x12, value, &nameKey);
     GASValue_dtor((char*)v20);
     if (object) {
         unsigned int unk10 = object->unk10;

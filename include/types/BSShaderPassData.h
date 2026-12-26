@@ -14,7 +14,7 @@ struct Struct_14154c600;
 struct BSShaderPassData {
     unsigned char _pad_0[0x8];
     Struct_14154c600* owner;                  // 08  // src: GUESS (confidence: medium) +0x8
-    void* unk10;                              // 10
+    void* geometry;                           // 10  // src: GUESS (confidence: high) (cast to the tri shape being set up in SetupGeometry)
     uint32_t unk18;                           // 18  std::uint32_t
     uint8_t unk1C;                            // 1C  std::uint8_t
     unsigned char _pad_1D[0x1];
@@ -26,7 +26,7 @@ struct BSShaderPassData {
 
 static_assert(sizeof(BSShaderPassData) == 0x40, "BSShaderPassData layout");
 static_assert(offsetof(BSShaderPassData, owner) == 0x08, "BSShaderPassData layout");
-static_assert(offsetof(BSShaderPassData, unk10) == 0x10, "BSShaderPassData layout");
+static_assert(offsetof(BSShaderPassData, geometry) == 0x10, "BSShaderPassData layout");
 static_assert(offsetof(BSShaderPassData, unk18) == 0x18, "BSShaderPassData layout");
 static_assert(offsetof(BSShaderPassData, unk1C) == 0x1C, "BSShaderPassData layout");
 static_assert(offsetof(BSShaderPassData, unk1E) == 0x1E, "BSShaderPassData layout");

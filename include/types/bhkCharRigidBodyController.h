@@ -171,14 +171,14 @@ static_assert(offsetof(bhkCharRigidBodyController, maxSlope) == 0x300, "bhkCharR
 static_assert(offsetof(bhkCharRigidBodyController, surfaceMaterial) == 0x304, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, supportLayer) == 0x308, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, supportHeightOffset) == 0x30C, "bhkCharRigidBodyController layout");
-static_assert(offsetof(bhkCharRigidBodyController, unk310) == 0x310, "bhkCharRigidBodyController layout");
+static_assert(offsetof(bhkCharRigidBodyController, supportRunDistance) == 0x310, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, numCollisions) == 0x314, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, stickyCollisionGroup) == 0x318, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, stopsOnTargetContact) == 0x31D, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, fakeSupport) == 0x31E, "bhkCharRigidBodyController layout");
-static_assert(offsetof(bhkCharRigidBodyController, unk31F) == 0x31F, "bhkCharRigidBodyController layout");
+static_assert(offsetof(bhkCharRigidBodyController, updatesPitchAndRoll) == 0x31F, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, useBumper) == 0x320, "bhkCharRigidBodyController layout");
-static_assert(offsetof(bhkCharRigidBodyController, unk321) == 0x321, "bhkCharRigidBodyController layout");
+static_assert(offsetof(bhkCharRigidBodyController, hasBumper) == 0x321, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, unk328) == 0x328, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, __vftable_hkpCharacterRigidBodyListener) == 0x330, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, unk338) == 0x338, "bhkCharRigidBodyController layout");

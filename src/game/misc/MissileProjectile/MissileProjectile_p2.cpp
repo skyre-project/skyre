@@ -719,8 +719,8 @@ void MissileProjectile::ProcessStick() {
                         hitRef->AddHitAmmoToInventory(this->ammoSource);
                 }
             }
-            if (!impact->unk38) Projectile_ImpactData_FindClosestBone((char*)impact);
-            if (impact->unk38) {
+            if (!impact->hitBone) Projectile_ImpactData_FindClosestBone((char*)impact);
+            if (impact->hitBone) {
                 if (collision) {
                     Struct_1407f43a0_c10* c10 = collision->unk10;  // src: GUESS (low)
                     Struct_1407f43a0_c20* c20 = (Struct_1407f43a0_c20*)(c10 ? (char*)&c10->unk20 : nullptr);  // src: GUESS (low)
@@ -742,7 +742,7 @@ void MissileProjectile::ProcessStick() {
                 inv.t[0] = 0.0f;
                 inv.t[1] = 0.0f;
                 inv.t[2] = 0.0f;
-                NiTransform_Invert_f5510(&((Struct_1407f43a0_unk38*)impact->unk38)->unk7C, (float*)&inv);
+                NiTransform_Invert_f5510(&((Struct_1407f43a0_unk38*)impact->hitBone)->unk7C, (float*)&inv);
 
                 float tz = dist * this->velocity.z + impact->impactZ;  // src: GUESS (medium)
                 float ty = dist * this->velocity.y + impact->impactY;  // src: GUESS (medium)
@@ -768,10 +768,10 @@ void MissileProjectile::ProcessStick() {
                 DWORD tid = GetCurrentThreadId();  // src: GUESS (medium)
                 _mm_lfence();
                 bool locked = true;  // src: GUESS (medium)
-                if ((DWORD)this->unk90.owningThread == tid) {
-                    _InterlockedIncrement((volatile long*)&this->unk90.lockCount);
-                } else if (_InterlockedCompareExchange((volatile long*)&this->unk90.lockCount, 1, 0) == 0) {
-                    this->unk90.owningThread = tid;
+                if ((DWORD)this->set3DLock.owningThread == tid) {
+                    _InterlockedIncrement((volatile long*)&this->set3DLock.lockCount);
+                } else if (_InterlockedCompareExchange((volatile long*)&this->set3DLock.lockCount, 1, 0) == 0) {
+                    this->set3DLock.owningThread = tid;
                     _mm_sfence();
                 } else {
                     locked = false;
@@ -779,21 +779,21 @@ void MissileProjectile::ProcessStick() {
                 if (locked) {
                     ((void (*)(char*, void*, unsigned int))(*(MissileProjectile_vtbl**)this)->Set3D)((char*)this, nullptr, 1);
                     _mm_lfence();
-                    if ((DWORD)this->unk90.owningThread == GetCurrentThreadId()) {
-                        if ((int)this->unk90.lockCount == 1) {
-                            this->unk90.owningThread = 0;
+                    if ((DWORD)this->set3DLock.owningThread == GetCurrentThreadId()) {
+                        if ((int)this->set3DLock.lockCount == 1) {
+                            this->set3DLock.owningThread = 0;
                             _mm_mfence();
-                            _InterlockedCompareExchange((volatile long*)&this->unk90.lockCount, 0, 1);
+                            _InterlockedCompareExchange((volatile long*)&this->set3DLock.lockCount, 0, 1);
                         } else {
-                            _InterlockedDecrement((volatile long*)&this->unk90.lockCount);
+                            _InterlockedDecrement((volatile long*)&this->set3DLock.lockCount);
                         }
                     }
                 }
 
                 if (((Struct_1407f43a0_node*)node)->unk30) {
-                    TaskQueueInterface_QueueNodeAttach(*(void**)TaskQueueInterface_pInstance, node, (char*)impact->unk38, 1, 0);
+                    TaskQueueInterface_QueueNodeAttach(*(void**)TaskQueueInterface_pInstance, node, (char*)impact->hitBone, 1, 0);
                 } else {
-                    NiNode* parent = (NiNode*)impact->unk38;  // src: GUESS (medium)
+                    NiNode* parent = (NiNode*)impact->hitBone;  // src: GUESS (medium)
                     ((void (*)(char*, char*, unsigned int))(*(const NiNode_vtbl**)parent)->AttachChild)((char*)parent, node, 1);
                 }
 

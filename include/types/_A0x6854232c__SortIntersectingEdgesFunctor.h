@@ -28,11 +28,11 @@ struct _A0x6854232c__SortIntersectingEdgesFunctor : public BSPathing__EdgeFoundV
 
     // flat union member was: const _A0x6854232c__SortIntersectingEdgesFunctor_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk28;                              // 28
-    void* unk30;                              // 30
-    float unk38;                              // 38
-    float unk3C;                              // 3C
-    float unk40;                              // 40
+    void* sortedEdges;                        // 28  // src: GUESS (confidence: medium) (array of navmesh, triangle, edge and point records, inserted in distance order)
+    void* origin;                             // 30  // src: GUESS (confidence: medium) (point edges are projected from; distance and height are measured from it)
+    float maxDistanceSq;                      // 38  // src: GUESS (confidence: high) (edges with a larger squared horizontal distance are passed over)
+    float maxDepthBelow;                      // 3C  // src: GUESS (confidence: medium) (edge point must be less than this far under the origin)
+    float maxHeightAbove;                     // 40  // src: GUESS (confidence: medium) (edge point must be less than this far over the origin)
     unsigned char _pad_44[0x4];
 };
 
@@ -43,8 +43,8 @@ static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, unk10) == 0x1
 static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, unk18) == 0x18, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
 static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, unk20) == 0x20, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
 static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, unk24) == 0x24, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
-static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, unk28) == 0x28, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
-static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, unk30) == 0x30, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
-static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, unk38) == 0x38, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
-static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, unk3C) == 0x3C, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
-static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, unk40) == 0x40, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
+static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, sortedEdges) == 0x28, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
+static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, origin) == 0x30, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
+static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, maxDistanceSq) == 0x38, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
+static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, maxDepthBelow) == 0x3C, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
+static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, maxHeightAbove) == 0x40, "_A0x6854232c__SortIntersectingEdgesFunctor layout");

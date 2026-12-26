@@ -2906,7 +2906,7 @@ void TESObjectCELL::AttachToWorld(NiNode* parentNode /* src: GUESS (medium) */) 
 
     LOADED_CELL_DATA* lighting = this->loadedData;  // src: GUESS (medium)
     if (lighting) {
-        NiObject* lightSrc = (NiObject*)lighting->unk28;  // src: GUESS (low)
+        NiObject* lightSrc = (NiObject*)lighting->waterFlowMapNode;  // src: GUESS (low)
         if (lightSrc) {
             NiNode* lightNode = lightSrc->AsNode();  // src: GUESS (low)
             if (lightNode) {
@@ -3580,7 +3580,7 @@ TESForm* TESObjectCELL::GetWaterType() {
 int TESObjectCELL::CheckSkyCellActorsProcessLevel() {
     SKD_FN(1402bf490);
     LOADED_CELL_DATA* lightingData = this->loadedData;  // src: GUESS (medium) lighting template payload
-    unsigned count = lightingData->unk158;  // src: GUESS (medium) number of handles
+    unsigned count = lightingData->skyCellActorRefCount;  // src: GUESS (medium) number of handles
     char result = 0;  // src: GUESS (high) always returned as 0
     if (count) {
         unsigned offset = 0;  // src: GUESS (high) byte offset into handle array
@@ -5527,8 +5527,8 @@ unsigned int TESObjectCELL::AddAnimatedRef(int* key /* src: GUESS (low) */) {
                     } else {
                         nodeRef = 0;
                     }
-                    *(char**)&nodeRef->unk08 = (char*)tmpl->unk38;
-                    tmpl->unk38 = nodeRef;
+                    *(char**)&nodeRef->unk08 = (char*)tmpl->nextLargeAnimatedRef;
+                    tmpl->nextLargeAnimatedRef = nodeRef;
                     formKey = *key;
                 }
                 tmpl->largeAnimatedRefs = formKey;

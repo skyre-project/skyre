@@ -225,7 +225,7 @@ L10:
         *(void**)&self->LOSMap = created;
         if (prevCached) {
             // drop the old sub-object's reference; free it when the count reaches zero
-            if (_InterlockedExchangeAdd((volatile long*)&prevCached->unk70, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&prevCached->refCount, -1) == 1) {
                 BSPathingLOSMap_dtor(prevCached);
                 operator_delete_sized(prevCached, 0x78u);
             }
@@ -246,7 +246,7 @@ void* CombatPathingGoalPolicySearch::SaveGame(BGSSaveGameBuffer* buf /* src: GUE
     if (recordsField == 0)
         count = 0;
     else
-        count = src->unk20;
+        count = src->pointCount;
     BGSSaveGameBuffer_SaveVariableSizedValue(buf, count);
     if (count) {
         size_t byteOff /* src: GUESS (high) */ = 0;
@@ -286,12 +286,12 @@ long long CombatPathingGoalPolicySearch::sub_1408c9bc0(void* arPolicy__p) {
     Struct_1408c9bc0_src* arPolicy /* name src: FO4_PDB */ = (Struct_1408c9bc0_src*)arPolicy__p;
     dst->searchVolumeOwnerHandle = arPolicy->unk00;
     Struct_1408c9bc0_newRef* newRef = (Struct_1408c9bc0_newRef*)arPolicy->unk08;  // src: GUESS (medium)
-    Struct_1408c9bc0_oldRef* oldRef = (Struct_1408c9bc0_oldRef*)dst->unk08;  // src: GUESS (medium)
+    Struct_1408c9bc0_oldRef* oldRef = (Struct_1408c9bc0_oldRef*)dst->losGridMap;  // src: GUESS (medium)
     if ((char*)newRef != (char*)oldRef) {
         // refcount lives at +0x80 for this block
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->unk80);
-        dst->unk08 = newRef;
+        dst->losGridMap = newRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk80, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
@@ -300,12 +300,12 @@ long long CombatPathingGoalPolicySearch::sub_1408c9bc0(void* arPolicy__p) {
     dst->unk2C = arPolicy->unk2C;
     dst->unk30 = arPolicy->unk30;
     long long result = arPolicy->unk38;  // src: GUESS (low)
-    char* oldTail = (char*)dst->unk38;  // src: GUESS (low)
+    char* oldTail = (char*)dst->losMap;  // src: GUESS (low)
     if ((char*)result != oldTail) {
         // refcount lives at +0x70 for this block
         if (result)
             _InterlockedIncrement((volatile long*)&((Struct_1408c9bc0_unk38_2*)result)->unk70[0]);
-        *(long long*)&dst->unk38 = result;
+        *(long long*)&dst->losMap = result;
         if (oldTail) {
             if (_InterlockedExchangeAdd((volatile long*)&((Struct_1408c9bc0_unk38*)oldTail)->unk70[0], -1) == 1) {
                 ((long long (*)(void*))BSPathingLOSMap_dtor)(oldTail);

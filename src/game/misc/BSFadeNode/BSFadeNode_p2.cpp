@@ -41,7 +41,7 @@ extern "C" char DAT_1433d3c80[];
 void BSFadeNode::UpdateSelectedDownwardPass(NiUpdateData* data /* src: GUESS (medium) */, unsigned arg2 /* src: GUESS (medium) */) {
     SKD_FN(1414e6850);
     if (!BSFadeNode_bFadeEnabled[0]) {
-        this->unk138 = *(unsigned*)data;
+        this->lastUpdateTime = *(unsigned*)data;
         bool callbackAllowed = !(0.0f >= *(float*)data);  // src: GUESS (medium)
         if (callbackAllowed) {
             if (g_Main_Init_ptr_8)

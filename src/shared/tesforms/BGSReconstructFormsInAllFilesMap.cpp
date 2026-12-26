@@ -90,7 +90,7 @@ unsigned long long BGSReconstructFormsInAllFilesMap::ReconstructForms(unsigned c
 int BGSReconstructFormsInAllFilesMap::InitReconstructedForm() {
     SKD_FN(140612f20);
     BGSReconstructFormsInAllFilesMap* ctx /* src: GUESS (low) */ = this;
-    TESObjectREFR* obj = (TESObjectREFR*)ctx->unk00;  // src: GUESS (low)
+    TESObjectREFR* obj = (TESObjectREFR*)ctx->form;  // src: GUESS (low)
     TESObjectREFR* refr = obj->AsReference2();  // src: GUESS (medium)
     if (refr) {
         // type byte 0x3E selects the hook path

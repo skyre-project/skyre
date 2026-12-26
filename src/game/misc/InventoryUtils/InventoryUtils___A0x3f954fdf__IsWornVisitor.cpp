@@ -21,7 +21,7 @@ InventoryUtils___A0x3f954fdf__IsWornVisitor* InventoryUtils___A0x3f954fdf__IsWor
 // sub_140242410: if (sub_1402294f0(a2) & *(u32*)(a1+8)) == 0 return 1; else set byte a1+0xC = 1, return 0.
 long long InventoryUtils___A0x3f954fdf__IsWornVisitor::TestFlagsAndMark(InventoryEntryData* key /* src: GUESS (low) */) {
     SKD_FN(140242410);
-    if ((sub_1402294f0(key) & this->unk08) == 0)
+    if ((sub_1402294f0(key) & this->categoryMask) == 0)
         return 1;
     this->unk0C = 1;
     return 0;

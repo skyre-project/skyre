@@ -294,16 +294,16 @@ long long CombatPathT_Generic_SearchWander_Standard_None::CreatePathingRequest_1
         CombatPathingRequest_ctor_e4d90((void**)newRequest);
         newRequest->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander_Co_vftable;
         newRequest->unk118 = (this->unk40);
-        newRequest->unk120 = (void*)this->unk48;
-        if (this->unk48)
-            _InterlockedIncrement((volatile long*)((char*)this->unk48 + 0x80));
+        newRequest->unk120 = (void*)this->searchVolume;
+        if (this->searchVolume)
+            _InterlockedIncrement((volatile long*)((char*)this->searchVolume + 0x80));
         newRequest->unk128 = this->goalPosition;
-        newRequest->unk12C = this->unk54;
-        newRequest->unk130 = this->unk58;
-        newRequest->unk138 = (void*)this->unk60;
-        if (this->unk60)
-            _InterlockedIncrement((volatile long*)((char*)this->unk60 + 0x70));
-        newRequest->unk140 = (void*)this->unk68;
+        newRequest->unk12C = this->goalPositionY;
+        newRequest->unk130 = this->goalPositionZ;
+        newRequest->unk138 = (void*)this->losMap;
+        if (this->losMap)
+            _InterlockedIncrement((volatile long*)((char*)this->losMap + 0x70));
+        newRequest->unk140 = (void*)this->navmeshSearch;
         _mm_storeu_si128((__m128i*)&newRequest->unk148, _mm_loadu_si128((__m128i*)&this->searchPolicy[0]));
     } else {
         newRequest = 0;

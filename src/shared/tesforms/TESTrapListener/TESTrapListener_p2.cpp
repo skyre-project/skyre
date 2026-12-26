@@ -94,18 +94,18 @@ void TESTrapListener::UnregisterTrap(int* targetId /* src: GUESS (medium) */) {
         sub_140407460(&node->unk28, &id);
     }
     node->unk30 = 0;
-    while (node->unk50 != 0) {
-        Struct_140407bc0_entry* entry = (Struct_140407bc0_entry*)node->unk40;  // src: GUESS (medium)
+    while (node->entryCount != 0) {
+        Struct_140407bc0_entry* entry = (Struct_140407bc0_entry*)node->entryListHead;  // src: GUESS (medium)
         Struct_140407bc0_next* next = entry->unk00;  // src: GUESS (medium)
-        node->unk40 = next;
+        node->entryListHead = next;
         if (next == 0)
             node->unk48 = 0;
         else
             next->unk08 = 0;
         long long data = entry->unk10;  // src: GUESS (low)
         // rdx holds the entry when the allocator's vfunc +0x10 runs: it is Deallocate(entry).
-        ((void (*)(void*, void*))(*(const BSPointerListBase_vtbl**)&node->unk38)->DeleteItem)(&node->unk38, entry);  // class: GUESS (confidence: medium) (read, not recorded)
-        node->unk50 = node->unk50 - 1;
+        ((void (*)(void*, void*))(*(const BSPointerListBase_vtbl**)&node->entryList)->DeleteItem)(&node->entryList, entry);  // class: GUESS (confidence: medium) (read, not recorded)
+        node->entryCount = node->entryCount - 1;
         operator_delete_sized((void*)data, 8);
     }
 }

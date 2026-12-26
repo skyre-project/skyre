@@ -342,7 +342,7 @@ long long BGSBodyPart::QueueModels(BSAutoQueuedResourceCollection* request /* sr
     BGSBodyPart* self /* src: GUESS (high) */ = this;
     long long result;  // src: GUESS (high)
     int initParams[3];  // src: GUESS (medium)
-    result = BSFixedString_length((char* const*)(&self->unk30));
+    result = BSFixedString_length((char* const*)(&self->modelPath));
     if ((int)result) {
         initParams[0] = 1;
         initParams[1] = 3;
@@ -372,7 +372,7 @@ long long BGSBodyPart::QueueModels(BSAutoQueuedResourceCollection* request /* sr
                     ((PolymorphicObject*)prevObj)->DeletingDtor(1);
             }
         }
-        sub_1401d1790(request->queuedHandles, &self->unk28, initParams);
+        sub_1401d1790(request->queuedHandles, &self->model, initParams);
     }
     Struct_14038aca0_child* child;  // src: GUESS (medium)
     child = (Struct_14038aca0_child*)self->unk88;

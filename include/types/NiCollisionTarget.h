@@ -20,7 +20,7 @@ struct NiCollisionTarget {
     unsigned char _pad_A0[0x78];
     void* userData;                           // 118  // src: GUESS (confidence: medium) +0x118 (old: unk118)
     unsigned char _pad_120[0x2];
-    uint16_t unk122;                          // 122  std::uint16_t
+    uint16_t childCount;                      // 122  std::uint16_t  // src: GUESS (confidence: high) (bound of the loop over the node's children)
     unsigned char _pad_124[0x8];
     uint32_t flags;                           // 12C  std::uint32_t  // src: GUESS (confidence: medium) +0x12C (old: unk12C)
 };
@@ -30,5 +30,5 @@ static_assert(offsetof(NiCollisionTarget, vtable) == 0x00, "NiCollisionTarget la
 static_assert(offsetof(NiCollisionTarget, listNode) == 0x40, "NiCollisionTarget layout");
 static_assert(offsetof(NiCollisionTarget, unk9C) == 0x9C, "NiCollisionTarget layout");
 static_assert(offsetof(NiCollisionTarget, userData) == 0x118, "NiCollisionTarget layout");
-static_assert(offsetof(NiCollisionTarget, unk122) == 0x122, "NiCollisionTarget layout");
+static_assert(offsetof(NiCollisionTarget, childCount) == 0x122, "NiCollisionTarget layout");
 static_assert(offsetof(NiCollisionTarget, flags) == 0x12C, "NiCollisionTarget layout");

@@ -28,8 +28,8 @@ struct _A0x9542c6a2__ObjectFactoryVisitor : public IFormFactory__IFactoryVisitor
 
     // flat union member was: const _A0x9542c6a2__ObjectFactoryVisitor_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* innerVisitor;                       // 08  // src: GUESS (confidence: medium) (factory is forwarded to its virtual function when the type does not match)
 };
 
 static_assert(sizeof(_A0x9542c6a2__ObjectFactoryVisitor) == 0x10, "_A0x9542c6a2__ObjectFactoryVisitor layout");
-static_assert(offsetof(_A0x9542c6a2__ObjectFactoryVisitor, unk08) == 0x08, "_A0x9542c6a2__ObjectFactoryVisitor layout");
+static_assert(offsetof(_A0x9542c6a2__ObjectFactoryVisitor, innerVisitor) == 0x08, "_A0x9542c6a2__ObjectFactoryVisitor layout");

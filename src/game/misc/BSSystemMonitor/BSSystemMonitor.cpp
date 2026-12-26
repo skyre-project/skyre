@@ -1018,8 +1018,8 @@ int BSSystemMonitor::CreateThreads() {
     SKD_FN(141594a20);
     BSSystemMonitor* self = this;
     // sub_140ce40a0 is BSThread::Start (known name); 0x10000 is the thread stack size.
-    ((bool (*)(char*, int, void*))BSThread_Initialize)((char*)&self->unk18, 0x10000, g_strBSSysMonSocket);
-    BSThread_SetPriority(&self->unk18, -1);
+    ((bool (*)(char*, int, void*))BSThread_Initialize)((char*)&self->socketThread, 0x10000, g_strBSSysMonSocket);
+    BSThread_SetPriority(&self->socketThread, -1);
     ((bool (*)(char*, int, void*))BSThread_Initialize)((char*)&self->threadMemOps, 0x10000, g_strBSSysMonMemOps);
     return ((int (*)(char*, int))BSThread_SetPriority)((char*)&self->threadMemOps, -1);
 }
@@ -1101,7 +1101,7 @@ void BSSystemMonitor::ProcessClientMessage(void* message__p) {
 unsigned char BSSystemMonitor::DoSocketThreadProc() {
     SKD_FN(141595200);
     BSSystemMonitor* self /* src: GUESS (medium) */ = this;
-    unsigned char active = self->unk60;  // src: GUESS (medium)
+    unsigned char active = self->isSocketThreadActive;  // src: GUESS (medium)
     if (!active)
         return active;  // src: GUESS (low)
 
@@ -1124,7 +1124,7 @@ unsigned char BSSystemMonitor::DoSocketThreadProc() {
             g_BSSystemMonitor_DoSocketThreadProc_flag = 1;
         }
 
-        if (self->unk60) {
+        if (self->isSocketThreadActive) {
             while (keepReading) {
                 size_t bytesRead = 0;
                 int errCode;
@@ -1161,13 +1161,13 @@ unsigned char BSSystemMonitor::DoSocketThreadProc() {
                     keepReading = false;
                 }
 
-                if (!self->unk60)
+                if (!self->isSocketThreadActive)
                     break;
             }
         }
 
         BSSocket_Close(&self->connection);
-    } while (self->unk60);
+    } while (self->isSocketThreadActive);
 
     return 0;
 }

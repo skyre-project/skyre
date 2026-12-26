@@ -63,31 +63,31 @@ extern "C" void sub_140d1f110(GASExecutionContext* self, int a2) {
     long long enumeratedObject;
     long long unk00, environment;
 
-    GASValue_ctor_0b700(buffer, ((Struct_140d1f110_unk00*)self->unk00)->unk10);
-    unk00 = (long long)self->unk00;
+    GASValue_ctor_0b700(buffer, ((Struct_140d1f110_unk00*)self->environment)->unk10);
+    unk00 = (long long)self->environment;
     GASValue_dtor(((Struct_140d1f110_v4*)unk00)->unk10);
     *(long long*)&((Struct_140d1f110_v4*)unk00)->unk10 -= 0x20;
     if ((unsigned long long)((Struct_140d1f110_v4*)unk00)->unk10 < ((Struct_140d1f110_v4*)unk00)->unk18)
         GASPagedStack_GASValue_32_PopPage((long long*)&((Struct_140d1f110_v4*)unk00)->unk10);
     v17[0] = 0;
     GASValue_DropRefs((unsigned char*)v17);
-    environment = (long long)self->unk00;
+    environment = (long long)self->environment;
     v17[0] = 1;
     ((Struct_140d1f110_v5*)environment)->unk10 += 0x20;
     if (((Struct_140d1f110_v5*)environment)->unk10 >= ((Struct_140d1f110_v5*)environment)->unk20)
         GASPagedStack_GASValue_32_PushPage((long long*)&((Struct_140d1f110_v5*)environment)->unk10);
     GASValue_ctor_0b700((char*)((Struct_140d1f110_v5*)environment)->unk10, v17);
     if (a2 == 0x55) {
-        enumeratedObject = GASValue_ToObjectInterface(buffer, (long long)self->unk00);
+        enumeratedObject = GASValue_ToObjectInterface(buffer, (long long)self->environment);
         if (enumeratedObject)
             goto LABEL_12;
     } else {
-        GASValue_ToStringImpl(buffer, &varname, (long long)self->unk00, -1, 0);
+        GASValue_ToStringImpl(buffer, &varname, (long long)self->environment, -1, 0);
         long long pwithStack = (long long)self->unk38;
-        long long v9 = (long long)self->unk00;
+        long long v9 = (long long)self->environment;
         presult[0] = 0;
         if (GASEnvironment_GetVariable(v9, &varname, presult, pwithStack, 0, 0, 0)) {
-            enumeratedObject = GASValue_ToObjectInterface(presult, (long long)self->unk00);
+            enumeratedObject = GASValue_ToObjectInterface(presult, (long long)self->environment);
             if (enumeratedObject) {
                 GASValue_dtor(presult);
                 int* rc = (int*)(varname + 0x10);
@@ -106,7 +106,7 @@ extern "C" void sub_140d1f110(GASExecutionContext* self, int a2) {
     return;
 
 LABEL_12: {
-    long long environmentPointer = (long long)self->unk00;
+    long long environmentPointer = (long long)self->environment;
     visitorStorage[0] = DAT_141a293e8;
     visitorStorage[1] = (void*)environmentPointer;
     visitorStorage[2] = (long long*)self + 8;

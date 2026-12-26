@@ -11,7 +11,7 @@ extern "C" __int64 sub_14148fc20(Struct_14148fc20* self /* src: GUESS (low) */, 
     ScriptReferenceListNode* node = (ScriptReferenceListNode*)(*slot);  // src: GUESS (medium)
     s64 ret;  // src: GUESS (medium)
     if (node) {
-        int childCount = node->unk68;  // src: GUESS (high)
+        int childCount = node->childCount;  // src: GUESS (high)
         if (childCount) {
             unsigned __int64 childSlot = (unsigned long long)&node->next;  // src: GUESS (medium)
             // recurse over all children, then the last one
@@ -30,7 +30,7 @@ extern "C" __int64 sub_14148fc20(Struct_14148fc20* self /* src: GUESS (low) */, 
             // push node onto the free list at ctx+0x18
             *(unsigned long long*)&node->next = self->unk18;
             ret = 0;
-            node->unk68 = 0;
+            node->childCount = 0;
             self->unk18 = (unsigned __int64)node;
         }
         *slot = 0;

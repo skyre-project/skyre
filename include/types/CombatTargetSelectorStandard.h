@@ -42,7 +42,7 @@ struct CombatTargetSelectorStandard : public CombatTargetSelector {
     // flat union member was: const CombatTargetSelectorStandard_vtbl* vtbl; // classhdr: vtable access
 
     float selectTimerStart;                   // 28  // src: GUESS (confidence: high) (target is searched again when time since this exceeds the interval)
-    float unk2C;                              // 2C
+    float selectInterval;                     // 2C  // src: GUESS (confidence: high) (the target is searched again once this time has passed)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatTargetSelectorStandard* Construct(void* apCombatController /* name src: FO4_PDB */, unsigned int aePriority /* name src: FO4_PDB */);           // sub_140861fc0
@@ -60,4 +60,4 @@ static_assert(offsetof(CombatTargetSelectorStandard, target) == 0x18, "CombatTar
 static_assert(offsetof(CombatTargetSelectorStandard, priority) == 0x1C, "CombatTargetSelectorStandard layout");
 static_assert(offsetof(CombatTargetSelectorStandard, flags) == 0x20, "CombatTargetSelectorStandard layout");
 static_assert(offsetof(CombatTargetSelectorStandard, selectTimerStart) == 0x28, "CombatTargetSelectorStandard layout");
-static_assert(offsetof(CombatTargetSelectorStandard, unk2C) == 0x2C, "CombatTargetSelectorStandard layout");
+static_assert(offsetof(CombatTargetSelectorStandard, selectInterval) == 0x2C, "CombatTargetSelectorStandard layout");

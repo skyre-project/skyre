@@ -10,10 +10,10 @@
 extern "C" void BGSEntryPointFunction_ExecuteFunction(int, void*, unsigned int, unsigned char, void*, void*);  // 14038d1f0
 
 extern "C" __int64 sub_14038d170(_A0xc46cef40__HandleEntryPointVisitor* self /* src: GUESS (medium) */, BGSPerkEntry* entry /* src: GUESS (medium) */) {
-    if (entry && (*(BGSPerkEntry_vtbl**)(entry))->CheckConditionFilters(entry, self->unk28, self->unk10)) {
+    if (entry && (*(BGSPerkEntry_vtbl**)(entry))->CheckConditionFilters(entry, self->conditionArgumentCount, self->unk10)) {
         __int64 functionData = (__int64)entry->GetFunctionData();  // src: GUESS (medium)
         unsigned char functionId = ((unsigned char (*)(void*))(*(BGSPerkEntry_vtbl**)(entry))->GetFunction)(entry);  // src: GUESS (low)
-        BGSEntryPointFunction_ExecuteFunction(functionId, self->unk20, self->unk08, self->unk29, self->unk18, (void*)functionData);
+        BGSEntryPointFunction_ExecuteFunction(functionId, self->perkOwner, self->unk08, self->unk29, self->unk18, (void*)functionData);
     }
     return 1;
 }

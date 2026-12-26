@@ -32,7 +32,7 @@ struct NiIntersector {
 
     float maxTime;                            // 08  // src: GUESS (confidence: high) (upper bound of the root search; an iterate past it ends with no contact)
     float derivativeStep;                     // 0C  // src: GUESS (confidence: high) (offset used for the finite-difference slope of the evaluator)
-    float unk10;                              // 10
+    float inverseDerivativeStep;              // 10  // src: GUESS (confidence: high) (set to 1 / derivativeStep and multiplied into the finite-difference slope)
     float tolerance;                          // 14  // src: GUESS (confidence: high) (contact is accepted once the evaluated distance is at or below it)
     int32_t maxIterations;                    // 18  std::int32_t  // src: GUESS (confidence: high) (bounds the Newton iteration counter)
     int32_t intersectionType;                 // 1C  std::int32_t  // src: FO4_PDB +0x1C (old: unk1C)
@@ -48,7 +48,7 @@ struct NiIntersector {
 static_assert(sizeof(NiIntersector) == 0x28, "NiIntersector layout");
 static_assert(offsetof(NiIntersector, maxTime) == 0x08, "NiIntersector layout");
 static_assert(offsetof(NiIntersector, derivativeStep) == 0x0C, "NiIntersector layout");
-static_assert(offsetof(NiIntersector, unk10) == 0x10, "NiIntersector layout");
+static_assert(offsetof(NiIntersector, inverseDerivativeStep) == 0x10, "NiIntersector layout");
 static_assert(offsetof(NiIntersector, tolerance) == 0x14, "NiIntersector layout");
 static_assert(offsetof(NiIntersector, maxIterations) == 0x18, "NiIntersector layout");
 static_assert(offsetof(NiIntersector, intersectionType) == 0x1C, "NiIntersector layout");

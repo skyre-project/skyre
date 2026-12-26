@@ -22,7 +22,7 @@ extern "C" int sub_1402f8910(_A0x7816fe07__AddExtraMissingRefIDFunctor* self /* 
     // Only act when the object's flag word at +0x10 has bit 0x400 set.
     if (obj && ((obj->unk10 >> 10) & 1)) {
         ExtraMissingLinkedRefIDs* subobj = ExtraDataList_GetOrCreateExtraMissingLinkedRefIDs(&obj->unk70);  // src: GUESS (low)
-        SmallArray16_Append(subobj, value, self->unk08);
+        SmallArray16_Append(subobj, value, self->formID);
     }
     return 1;
 }

@@ -106,7 +106,7 @@ bool BGSEntryPointFunctionDataBooleanGraphVariable::CopyFrom(TESFile* source__p 
     MemoryManager_AutoScrapBuffer_ctor(&allocBuf, source->actualChunkSize, 8);
     char* buffer = (char*)allocBuf;  // src: GUESS (medium) (allocation result)
     TESFile_GetChunkData((char*)source, buffer);
-    BSString_Set_0d710((BSStr*)&this->unk08, buffer, 0);
+    BSString_Set_0d710((BSStr*)&this->variableName, buffer, 0);
     MemoryManager_AutoScrapBuffer_dtor(&allocBuf);
     return true;
 }

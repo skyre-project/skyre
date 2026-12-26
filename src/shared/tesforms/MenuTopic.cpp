@@ -173,18 +173,18 @@ DialogueResponseEntry* MenuTopic::Construct_1405ed830(TESQuest* sourceStream /* 
     record->unk00 = 0;
     record->formId = 0;
     record->responses = 0;
-    record->unk20 = 0;
+    record->nextResponseNode = 0;
     record->unk4A = 0;
     record->currentResponse = 0;
-    record->unk28 = 0;
+    record->parentQuest = 0;
     record->topic = 0;
-    record->unk30 = 0;
+    record->parentTopicInfo = 0;
     record->unk38 = topic;
     record->flags = 0;
     *(unsigned short*)&record->unk11 = 0;
     if (topic && animRef) {
-        record->unk49 = *(unsigned char*)&animRef->saidOnce == 0;
-        record->unk30 = animRef;
+        record->isNeverSaid = *(unsigned char*)&animRef->saidOnce == 0;
+        record->parentTopicInfo = animRef;
         if (!flagOnly || ((*(unsigned char*)&animRef->data.flags >> 4) & 1))
             record->unk11 = (*(unsigned char*)&animRef->data.flags >> 4) & 1;
         if (lookup((char*)animRef)) {
@@ -228,7 +228,7 @@ DialogueResponseEntry* MenuTopic::Construct_1405ed830(TESQuest* sourceStream /* 
         int formIdVal = topic->formID;  // src: GUESS (low)
         if (formIdVal == 0xfd || formIdVal == 0x118)
             record->unk12 = 1;
-        TESTopicInfo* listOwner = (TESTopicInfo*)record->unk30;  // src: GUESS (low)
+        TESTopicInfo* listOwner = (TESTopicInfo*)record->parentTopicInfo;  // src: GUESS (low)
         Holder lst;  // src: GUESS (low)
         lst.p = 0;
         TESTopicInfo_GetResponseList_Thunk((char*)listOwner, &lst.p);
@@ -244,7 +244,7 @@ DialogueResponseEntry* MenuTopic::Construct_1405ed830(TESQuest* sourceStream /* 
                         child = (long long)DialogueResponse_ctor(mem, topic, listOwner, (char*)parentRec, (long long)node);
                     if (child) {
                         Struct_1405ed830_link* link = (Struct_1405ed830_link*)&record->responses;  // src: GUESS (low)
-                        for (Struct_1405ed830_it* it = (Struct_1405ed830_it*)record->unk20; it; it = it->unk08)  // src: GUESS (low)
+                        for (Struct_1405ed830_it* it = (Struct_1405ed830_it*)record->nextResponseNode; it; it = it->unk08)  // src: GUESS (low)
                             link = (Struct_1405ed830_link*)it;
                         if (link->unk00) {
                             if (MemoryManager_Instance_uiinitFence != 2)
@@ -268,7 +268,7 @@ DialogueResponseEntry* MenuTopic::Construct_1405ed830(TESQuest* sourceStream /* 
         }
     }
     record->topic = topic;
-    record->unk28 = sourceStream;
+    record->parentQuest = sourceStream;
     return record;  // src: GUESS (low)
 }
 
@@ -279,7 +279,7 @@ void MenuTopic::FillResponseList(TESTopic* ctx /* src: GUESS (low) */, TESTopicI
     MenuTopic* self /* src: GUESS (medium) */ = this;
     Guard g;
     g.p = 0;
-    ((void (*)(char*, void*))TESTopicInfo_GetResponseList_Thunk)((char*)self->unk30, &g.p);
+    ((void (*)(char*, void*))TESTopicInfo_GetResponseList_Thunk)((char*)self->topicInfo, &g.p);
     Struct_1403ec8a0* entry = (Struct_1403ec8a0*)g.p;  // src: GUESS (medium)
     int appended = 0;  // src: GUESS (medium)
     if (entry) {
@@ -294,8 +294,8 @@ void MenuTopic::FillResponseList(TESTopic* ctx /* src: GUESS (low) */, TESTopicI
                 else
                     newRecord = 0;
                 if (newRecord) {
-                    Struct_1405edcd0_chainNode* tail = (Struct_1405edcd0_chainNode*)&self->unk18;  // src: GUESS (medium) (chain tail slot)
-                    for (Struct_1405edcd0_cursor* cursor = (Struct_1405edcd0_cursor*)self->unk20; cursor; cursor = cursor->unk08)  // src: GUESS (medium)
+                    Struct_1405edcd0_chainNode* tail = (Struct_1405edcd0_chainNode*)&self->responses;  // src: GUESS (medium) (chain tail slot)
+                    for (Struct_1405edcd0_cursor* cursor = (Struct_1405edcd0_cursor*)self->nextResponseNode; cursor; cursor = cursor->unk08)  // src: GUESS (medium)
                         tail = (Struct_1405edcd0_chainNode*)cursor;
                     if (tail->unk00) {
                         if (MemoryManager_Instance_uiinitFence != 2)

@@ -23,10 +23,10 @@ struct MenuTopic {
     unsigned char unk10[0x1];                // 10
     unsigned char unk11[0x1];                // 11
     unsigned char unk12[0x6];                // 12
-    unsigned char unk18[0x8];                // 18
-    void* unk20;                             // 20
+    unsigned char responses[0x8];            // 18  // src: GUESS (confidence: medium) (FillResponseList puts the first new dialogue response in this list head)
+    void* nextResponseNode;                  // 20  // src: GUESS (confidence: medium) (FillResponseList follows it to the tail of the response list)
     uint64_t unk28;                          // 28
-    void* unk30;                             // 30
+    void* topicInfo;                         // 30  // src: GUESS (confidence: high) (set from the TESTopicInfo argument and passed to GetResponseList)
     uint64_t unk38;                          // 38
     unsigned char _pad_40[0x8];
     uint8_t unk48;                           // 48

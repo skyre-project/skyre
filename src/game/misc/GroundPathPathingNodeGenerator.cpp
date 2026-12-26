@@ -128,7 +128,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 long long GroundPathPathingNodeGenerator::GenerateNodesForArc(char* a2, char* a3, Struct_141243470* a4, long long a5) {
     SKD_FN(1412419a0);
     clib::BSScrapArray<void>* ctx = (clib::BSScrapArray<void>*)this->outNodes;  // src: GUESS (medium) [retyped ctx -> clib::BSScrapArray<void>: GUESS (confidence: medium), read off the code]
-    float* limits = (float*)this->unk10;  // src: GUESS (medium)
+    float* limits = (float*)this->arcLimits;  // src: GUESS (medium)
     char vecBuf[16];  // src: GUESS (medium) {ctx, &((char*)this)-homeslot} / out vector {x, y, z}
     *(char**)(vecBuf) = (char*)ctx;
     ((Struct_1412419a0_vecBuf*)vecBuf)->unk08 = (char*)&((char*)this);
@@ -190,8 +190,8 @@ bool GroundPathPathingNodeGenerator::GenerateNodesForSegment(float* startLoc /* 
         dir.f[2] = 0.0f;
     }
 
-    float p1C = this->unk1C;  // src: GUESS (low) (scale parameter read from this)
-    float p18 = this->unk18;  // src: GUESS (low) (threshold parameter read from this)
+    float p1C = this->actorHeight;  // src: GUESS (low) (scale parameter read from this)
+    float p18 = this->actorRadius;  // src: GUESS (low) (threshold parameter read from this)
     Struct_141241da0* f8 = (Struct_141241da0*)this->outNodes;  // src: GUESS (low) (context pointer read from this)
 
     NavLocScrapArray state(startLoc, endLoc, dir.f, p18, fMaxDistanceFromNavmeshMult_Pathfinding * p1C, (char*)f8);  // src: GUESS (medium) (scrap array holding raycast state)

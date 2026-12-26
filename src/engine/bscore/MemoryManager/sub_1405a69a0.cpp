@@ -125,7 +125,7 @@ extern "C" int sub_1405a69a0(JPEGDecoder* state /* src: GUESS (medium) */, int m
                 huffValues[i] = get8((char*)state->context);
             if (tableClass != 0) {
                 // Build the fast AC lookup table for this table id
-                int16_t* fast_ac = (int16_t*)((char*)&state->unk3588 + ((size_t)(unsigned int)tableId << 10));
+                int16_t* fast_ac = (int16_t*)((char*)&state->fastAcTables + ((size_t)(unsigned int)tableId << 10));
                 unsigned char* fast = (unsigned char*)&huff_base->unk1A48;
                 for (int i = 0; i < 512; ++i) {
                     unsigned char f = fast[i];

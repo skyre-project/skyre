@@ -29,7 +29,7 @@ extern "C" long long sub_1405d6530(_A0x69accfbb__DispelWornItemEnchantsVisitor* 
         BaseExtraList* fallback = (BaseExtraList*)(extra ? extra->unk00 : (void*)0);  // src: GUESS (medium)
         // Dispatch only when the lookup reports a match.
         if (TESEnchantableForm_GetFormEnchanting(form, fallback))
-            MagicTarget_Dispel_d0db0((MagicTarget*)self->unk08, params->object, 0);
+            MagicTarget_Dispel_d0db0((MagicTarget*)self->magicTarget, params->object, 0);
     }
     return 1;
 }

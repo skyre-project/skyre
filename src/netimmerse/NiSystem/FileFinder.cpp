@@ -433,10 +433,10 @@ int FileFinder::LookForFile(char* filePath /* src: GUESS (high) */, unsigned fla
     if (!(*(char*)&ArchiveManager_bUseArchives) || (*(char*)&ArchiveManager_bInvalidateOlderFiles)) effectiveFlags = 0;
     if (FileFinder_SearchCWD(searchTable, effectiveFlags, x) && _access(filePath, 0) != -1) return 1;
     if (FileFinder_SearchAlternateSubdirectories(searchTable, effectiveFlags, x)) {
-        unsigned prefixCount = searchTable->unk10;  // src: GUESS (medium)
+        unsigned prefixCount = searchTable->searchPrefixCount;  // src: GUESS (medium)
         if (prefixCount != 0) {
             unsigned idx = 0;  // src: GUESS (medium)
-            char** prefixes = (char**)searchTable->unk00;  // src: GUESS (medium)
+            char** prefixes = (char**)searchTable->searchPrefixes;  // src: GUESS (medium)
             char candidate[272];  // src: GUESS (medium) -- prefix + path buffer, MAX_PATH sized
             do {
                 char* prefix = ((char**)prefixes)[(unsigned long long)idx];  // src: GUESS (medium)

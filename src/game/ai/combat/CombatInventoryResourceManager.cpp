@@ -118,10 +118,10 @@ char* CombatInventoryResourceManager::Construct_140829da0(void* ptrA__p, void* p
     self->unk00 = 0;
     self->unk08 = 0;
     self->unk10 = 0;
-    BSTArrayBase_ctor(&self->unk18);  // src: GUESS (low)
+    BSTArrayBase_ctor(&self->entryCount);  // src: GUESS (low)
     self->requiredMult = floatA;
     self->owner = ptrA;
-    self->unk34 = floatB;
+    self->restoreRateMult = floatB;
     self->inventory = ptrB;
     return (char*)self;  // src: GUESS (low)
 }

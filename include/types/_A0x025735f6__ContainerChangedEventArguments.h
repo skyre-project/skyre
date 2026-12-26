@@ -28,12 +28,12 @@ struct _A0x025735f6__ContainerChangedEventArguments : public BSScript__IFunction
 
     // flat union member was: const _A0x025735f6__ContainerChangedEventArguments_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* newContainer;                       // 08  // src: GUESS (confidence: high) (the sender passes the reference looked up from newContainer)
+    void* oldContainer;                       // 10  // src: GUESS (confidence: high) (the sender passes the reference looked up from oldContainer)
     void* unk18;                              // 18
 };
 
 static_assert(sizeof(_A0x025735f6__ContainerChangedEventArguments) == 0x20, "_A0x025735f6__ContainerChangedEventArguments layout");
-static_assert(offsetof(_A0x025735f6__ContainerChangedEventArguments, unk08) == 0x08, "_A0x025735f6__ContainerChangedEventArguments layout");
-static_assert(offsetof(_A0x025735f6__ContainerChangedEventArguments, unk10) == 0x10, "_A0x025735f6__ContainerChangedEventArguments layout");
+static_assert(offsetof(_A0x025735f6__ContainerChangedEventArguments, newContainer) == 0x08, "_A0x025735f6__ContainerChangedEventArguments layout");
+static_assert(offsetof(_A0x025735f6__ContainerChangedEventArguments, oldContainer) == 0x10, "_A0x025735f6__ContainerChangedEventArguments layout");
 static_assert(offsetof(_A0x025735f6__ContainerChangedEventArguments, unk18) == 0x18, "_A0x025735f6__ContainerChangedEventArguments layout");

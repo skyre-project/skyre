@@ -19,7 +19,7 @@ struct PathingLocationRecord {
     unsigned char _pad_C[0x4];
     void* navMeshInfo;                        // 10  // src: GUESS (confidence: high) (chosen navmesh info; BSNavmeshInfo_GetNavMesh is called on it)
     Struct_1411b70d0* candidateNavMeshInfos;  // 18  (retail code: Struct_1411b70d0)  // src: GUESS (confidence: high) (array of navmesh infos; resolving picks one into the single slot and clears this)
-    BSPathingCell* unk20;                     // 20  (run time: BSPathingCell)
+    BSPathingCell* pathingCell;               // 20  (run time: BSPathingCell)  // src: GUESS (confidence: high) (BSPathingCell queried for loaded state during navmesh resolution)
     uint16_t triangleIndex;                   // 28  std::uint16_t  // src: GUESS (confidence: high) (filled by the find-triangle calls on the navmesh, 0xFFFF when there is none)
     uint8_t flags;                            // 2A  std::uint8_t  // src: GUESS (confidence: medium) +0x2A (old: unk2A)
     unsigned char _pad_2B[0x5];
@@ -31,6 +31,6 @@ static_assert(offsetof(PathingLocationRecord, posY) == 0x04, "PathingLocationRec
 static_assert(offsetof(PathingLocationRecord, posZ) == 0x08, "PathingLocationRecord layout");
 static_assert(offsetof(PathingLocationRecord, navMeshInfo) == 0x10, "PathingLocationRecord layout");
 static_assert(offsetof(PathingLocationRecord, candidateNavMeshInfos) == 0x18, "PathingLocationRecord layout");
-static_assert(offsetof(PathingLocationRecord, unk20) == 0x20, "PathingLocationRecord layout");
+static_assert(offsetof(PathingLocationRecord, pathingCell) == 0x20, "PathingLocationRecord layout");
 static_assert(offsetof(PathingLocationRecord, triangleIndex) == 0x28, "PathingLocationRecord layout");
 static_assert(offsetof(PathingLocationRecord, flags) == 0x2A, "PathingLocationRecord layout");

@@ -2035,14 +2035,14 @@ void NavMesh::ExtractTriangleSubset(void* tri_list__p, Struct_1404b9ca0** target
                                 CombatNavmeshEdge* new_edge = BSNavmesh_SetEmptyEdgeExtraInfo((char*)*target_ref + 0x28, tri_i64, edge_i);  // src: GUESS (medium)
                                 new_edge->vertexA = 3;
                                 new_edge->vertexB = nav_sub->QNavmeshID();
-                                new_edge->unk08 = edge_val;
+                                new_edge->triangleIndex = edge_val;
 
                                 CombatNavmeshEdge* new_edge2 = nav_sub->FindOrCreateEntry(edge_val, slot);  // src: GUESS (medium)
                                 new_edge2->vertexA = 3;
                                 target = target_ref;
                                 char* a3_sub = (char*)*target_ref + 0x28;
                                 new_edge2->vertexB = (*(uint32_t (**)(char*))(*(char**)a3_sub + 8))(a3_sub);
-                                new_edge2->unk08 = tri_i64;
+                                new_edge2->triangleIndex = tri_i64;
                                 goto next_edge;
                             }
                         } else {

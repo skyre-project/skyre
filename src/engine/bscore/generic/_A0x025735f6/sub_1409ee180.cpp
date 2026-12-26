@@ -27,10 +27,10 @@ extern "C" char sub_1409ee180(_A0x025735f6__ContainerChangedEventArguments* self
     TagScope tag(0x14);  // src: GUESS (medium)
     BSTArray_T_SetSize(out, 2u);
     Variant v;  // src: GUESS (medium)
-    BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(v.d, (void*)*(long long*)&self->unk08, (void*)*(long long*)&self->unk18);
+    BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(v.d, (void*)*(long long*)&self->newContainer, (void*)*(long long*)&self->unk18);
     BSScript_Variable_Assign(out->data, v.d);
     BSScript_Variable_Cleanup(&v);
-    BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(v.d, (void*)*(long long*)&self->unk10, (void*)*(long long*)&self->unk18);
+    BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(v.d, (void*)*(long long*)&self->oldContainer, (void*)*(long long*)&self->unk18);
     BSScript_Variable_Assign(out->data + 2, v.d);
     BSScript_Variable_Cleanup(&v);
     return 1;

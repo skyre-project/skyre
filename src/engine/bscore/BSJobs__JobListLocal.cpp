@@ -203,14 +203,14 @@ void BSJobs__JobListLocal::InsertSyncPoint(int mode) {
         if (modeOff == 1) {
             if ((self->flags >> 2) & 1) {
                 Functor allocFunctor(vtbl_1417e16e8, (char*)self);  // src: GUESS (medium) allocator for the entry array
-                unsigned entryIdx = BSTArrayBase_AddUninitialized(&self->jobCount, &allocFunctor, self->unk08, 0x10);  // src: GUESS (medium) new entry slot
+                unsigned entryIdx = BSTArrayBase_AddUninitialized(&self->jobCount, &allocFunctor, self->jobCapacity, 0x10);  // src: GUESS (medium) new entry slot
                 void** entry = (void**)((Struct_140ebbc60_unk00_el*)self->unk00)[entryIdx].unk00;  // src: GUESS (medium) slot pointer
                 entry[0] = (void*)EmptyFunction_bdea0;
                 ((Struct_140ebbc60_entry*)entry)->unk08 = BSJobs_JobListLocal_JOB_SYNCHRONIZE;
                 self->flags &= ~4u;
                 allocFunctor.vt = vtbl_1417e16e8;
                 allocFunctor.arr = &self->syncPointFlags;
-                unsigned zeroIdx = BSTArrayBase_AddUninitialized(&self->syncPointFlagCount, &allocFunctor, self->unk50, 4);  // src: GUESS (medium) new u32 slot
+                unsigned zeroIdx = BSTArrayBase_AddUninitialized(&self->syncPointFlagCount, &allocFunctor, self->syncPointFlagCapacity, 4);  // src: GUESS (medium) new u32 slot
                 if (zeroIdx != 0xFFFFFFFFu) self->syncPointFlags[zeroIdx] = 0;
                 ++self->syncPointCount;
             }
@@ -220,12 +220,12 @@ void BSJobs__JobListLocal::InsertSyncPoint(int mode) {
         if (count) {
             unsigned delta = count - self->lastSignalJob;  // src: GUESS (high) entries since last mark
             Functor allocFunctor(vtbl_1417e16e8, (char*)&self->signalGroupJobCounts);  // src: GUESS (medium) allocator for the u64 delta array
-            unsigned markIdx = BSTArrayBase_AddUninitialized(&self->signalGroupCount, &allocFunctor, self->unk20, 8);  // src: GUESS (medium) new delta slot
+            unsigned markIdx = BSTArrayBase_AddUninitialized(&self->signalGroupCount, &allocFunctor, self->signalGroupCapacity, 8);  // src: GUESS (medium) new delta slot
             if (markIdx != 0xFFFFFFFFu) ((unsigned long long*)self->signalGroupJobCounts)[markIdx] = delta;
             self->lastSignalJob = self->jobCount;
             allocFunctor.vt = vtbl_1417e16e8;
             allocFunctor.arr = self;
-            unsigned entryIdx = BSTArrayBase_AddUninitialized(&self->jobCount, &allocFunctor, self->unk08, 0x10);  // src: GUESS (medium) new entry slot
+            unsigned entryIdx = BSTArrayBase_AddUninitialized(&self->jobCount, &allocFunctor, self->jobCapacity, 0x10);  // src: GUESS (medium) new entry slot
             void** entry = (void**)((Struct_140ebbc60_unk00_el*)self->unk00)[entryIdx].unk00;  // src: GUESS (medium) slot pointer
             entry[0] = (void*)EmptyFunction_bdea0;
             ((Struct_140ebbc60_entry*)entry)->unk08 = BSJobs_JobListLocal_JOB_SIGNAL;
@@ -366,15 +366,15 @@ void* BSJobs__JobListLocal::JobListLocal(void* internName /* src: GUESS (medium)
         Functor_140ebcdc0 f(vtbl_1417e16e8, (char*)&self->signalGroupJobCounts);  // src: GUESS (low)
         BSTArrayBase_InitialReserve(&self->signalGroupCount, &f, count + 1, 8);
     }
-    BSTArrayHeapAllocator_ctor(&self->unk30);
-    BSTArrayBase_ctor(&self->unk40);
+    BSTArrayHeapAllocator_ctor(&self->savedSignalGroupJobCounts);
+    BSTArrayBase_ctor(&self->savedSignalGroupCount);
     BSTArrayHeapAllocator_ctor(&self->syncPointFlags);
     BSTArrayBase_ctor(&self->syncPointFlagCount);
     {
         Functor_140ebcdc0 f(vtbl_1417e16e8, (char*)&self->syncPointFlags);  // src: GUESS (low)
         BSTArrayBase_InitialReserve(&self->syncPointFlagCount, &f, count + 1, 4);
     }
-    BSFixedString_ctor_b1040(&self->unk60, internName);
+    BSFixedString_ctor_b1040(&self->name, internName);
     *(HANDLE*)&self->threadSignOffEvent = CreateEventA(nullptr, 0, 0, nullptr);
     self->unk70 = 0;
     self->unk78 = 0;
@@ -384,14 +384,14 @@ void* BSJobs__JobListLocal::JobListLocal(void* internName /* src: GUESS (medium)
     self->unk98 = 0;
     self->unkA0 = 0;
     self->unkA8 = 0;
-    self->unkB0 = owner;
+    self->completionEvent = owner;
     self->syncPointCount = 0;
-    self->unkBC = hintA;
-    self->unkC0 = hintB;
+    self->jobCountHint = hintA;
+    self->maxRunsPerPass = hintB;
     (*(unsigned long long*)&self->lastSignalJob) = 0;
     unsigned cap = 0x20;  // src: GUESS (medium) clamped slot count
     if (slotCountIn < 0x20) cap = slotCountIn;
-    self->unkCC = cap;
+    self->maxThreadCount = cap;
     self->flags = 0;
     self->overallPriority = flagsByte;
     if (g_InitJobThreads_int > 6 && (forceFlag || cap > 6))

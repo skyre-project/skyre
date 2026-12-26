@@ -704,8 +704,8 @@ struct PlayerCharacter : public Character {
     uint64_t unkB78;                          // B78  std::uint64_t
     uint64_t unkB80;                          // B80  std::uint64_t
     uint64_t unkB88;                          // B88  std::uint64_t
-    uint64_t unkB90;                          // B90  std::uint64_t
-    int32_t unkB98;                           // B98  std::int32_t
+    uint64_t savedRace;                       // B90  std::uint64_t  // src: GUESS (confidence: medium) (written into the player's actor base race field when game data is loaded)
+    int32_t savedSex;                         // B98  std::int32_t  // src: GUESS (confidence: medium) (value 1 sets flag 1 of the player's actor base on load)
     uint32_t padB9C;                          // B9C  std::uint32_t
     uint64_t currentAlchemyEffect;            // BA0  std::uint64_t  // src: GUESS (confidence: high) (set to the effect while its strength is computed; a condition reads its keywords)
     InventoryEntryData* temperingItem;        // BA8
@@ -1242,8 +1242,8 @@ static_assert(offsetof(PlayerCharacter, unkB60) == 0xB60, "PlayerCharacter layou
 static_assert(offsetof(PlayerCharacter, unkB78) == 0xB78, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, unkB80) == 0xB80, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, unkB88) == 0xB88, "PlayerCharacter layout");
-static_assert(offsetof(PlayerCharacter, unkB90) == 0xB90, "PlayerCharacter layout");
-static_assert(offsetof(PlayerCharacter, unkB98) == 0xB98, "PlayerCharacter layout");
+static_assert(offsetof(PlayerCharacter, savedRace) == 0xB90, "PlayerCharacter layout");
+static_assert(offsetof(PlayerCharacter, savedSex) == 0xB98, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, padB9C) == 0xB9C, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, currentAlchemyEffect) == 0xBA0, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, temperingItem) == 0xBA8, "PlayerCharacter layout");

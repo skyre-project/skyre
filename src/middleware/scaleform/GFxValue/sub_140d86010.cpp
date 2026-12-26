@@ -157,7 +157,7 @@ extern "C" long long sub_140d86010(GVClass_141a2e370* self, GASEnvironment* envi
     constStringNode = (Struct_140d86010_v26*)GASStringManager_CreateConstStringNode(
         (char*)environment->StringContext_pContext->StringManager,
         DAT_141a2d918, 0xE, 0);
-    pthis = (char*)&self->unk20;
+    pthis = (char*)&self->objectInterfaceVtable;
     ++constStringNode->unk10;
     if (!self)
         pthis = 0;

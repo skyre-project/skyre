@@ -85,16 +85,16 @@ char Pathing__AddAvoidNodesForActorFunctor::sub_1404db970(void* handle /* src: G
     NodeRef ref;  // src: GUESS (medium)
     sub_14018ff80(handle, &ref.p);
     TESObjectREFR* node = (TESObjectREFR*)ref.p;  // src: GUESS (medium)
-    if (node && (char*)node != (char*)this->unk18) {
-        float dz = this->unk08 - node->data.location.z;  // src: GUESS (medium)
-        float dy = this->unk04 - node->data.location.y;  // src: GUESS (medium)
-        float dx = this->unk00 - node->data.location.x;  // src: GUESS (medium)
+    if (node && (char*)node != (char*)this->excludedActor) {
+        float dz = this->actorPositionZ - node->data.location.z;  // src: GUESS (medium)
+        float dy = this->actorPositionY - node->data.location.y;  // src: GUESS (medium)
+        float dx = this->actorPositionX - node->data.location.x;  // src: GUESS (medium)
         float distSq = dx * dx + dy * dy + dz * dz;  // src: GUESS (medium)
         float radius = ((IMovementState*)&((Struct_1404db970_node*)node)->unkC0)->DoGetMovementRadius();  // src: GUESS (medium)
-        float limit = radius + this->unk24;  // src: GUESS (medium)
+        float limit = radius + this->searchRange;  // src: GUESS (medium)
         if (distSq < limit * limit) {
-            float sphereRadius = radius + this->unk20;  // src: GUESS (medium)
-            Struct_1404db970_arr* arr = (Struct_1404db970_arr*)this->unk10;  // src: GUESS (medium)
+            float sphereRadius = radius + this->actorRadius;  // src: GUESS (medium)
+            Struct_1404db970_arr* arr = (Struct_1404db970_arr*)this->avoidNodes;  // src: GUESS (medium)
             unsigned slot;  // src: GUESS (medium)
             {
                 RetailHeapFn f(((char*)arr));  // src: GUESS (low)

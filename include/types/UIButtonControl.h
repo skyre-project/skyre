@@ -18,7 +18,7 @@ struct UIButtonControl {
     void* owner;                              // 78  // src: GUESS (confidence: medium) +0x78 (old: unk78)
     void* callback;                           // 80  // src: GUESS (confidence: medium) +0x80 (old: unk80)
     unsigned char _pad_88[0x8];
-    int32_t unk90;                            // 90  std::int32_t
+    int32_t soundType;                        // 90  std::int32_t  // src: GUESS (confidence: medium) (selects the OK, Cancel or Focus menu sound when the button activates)
     unsigned char _pad_94[0x4];
 };
 
@@ -27,4 +27,4 @@ static_assert(offsetof(UIButtonControl, isEnabled) == 0x08, "UIButtonControl lay
 static_assert(offsetof(UIButtonControl, isPressed) == 0x09, "UIButtonControl layout");
 static_assert(offsetof(UIButtonControl, owner) == 0x78, "UIButtonControl layout");
 static_assert(offsetof(UIButtonControl, callback) == 0x80, "UIButtonControl layout");
-static_assert(offsetof(UIButtonControl, unk90) == 0x90, "UIButtonControl layout");
+static_assert(offsetof(UIButtonControl, soundType) == 0x90, "UIButtonControl layout");

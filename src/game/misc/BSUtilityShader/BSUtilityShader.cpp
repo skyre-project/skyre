@@ -1003,13 +1003,13 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* a2) {
         BSPixelShaderState* p50 = (BSPixelShaderState*)(*(unsigned char**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);  // src: GUESS (low)
         float val = (v23->unk63 != 0) ? BSShadowLight_fFadeDistanceSquared : kFloat_1e8;  // src: GUESS (medium)
         ((float*)v6->unk08)[p48->unk55] = val;
-        ((Struct_1415673f0_unk08_a*)v9->unk08)->unk08[p50->unk48] = val;
+        ((Struct_1415673f0_unk08_a*)v9->unk08)->unk08[p50->pointLightColorROffset] = val;
 
         unsigned int flags = this->currentTechnique;  // src: GUESS (medium)
         if ((flags & 0x1800000) != 0) {
-            ((unsigned int*)v9->unk08)[v5->unk48] = v23->unk48->unk128;
+            ((unsigned int*)v9->unk08)[v5->pointLightColorROffset] = v23->unk48->unk128;
         } else if ((flags & 0x400000) != 0) {
-            ((unsigned int*)v9->unk08)[v5->unk48] = v23->unk568;
+            ((unsigned int*)v9->unk08)[v5->pointLightColorROffset] = v23->unk568;
         }
 
         Struct_1415673f0_v20* v32;

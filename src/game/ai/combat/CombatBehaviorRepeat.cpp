@@ -48,9 +48,9 @@ void CombatBehaviorRepeat::Update() {
     SKD_FN(140870fc0);
     CombatBehaviorRepeat* self /* src: GUESS (high) */ = this;
     // Timer already running: expire it once the stored duration has elapsed.
-    if (self->unk0C != 0.0f) {
-        if (AITimer_fTimer - self->unk08 > self->unk0C) {
-            *(uint32_t*)&self->unk0C = 0;
+    if (self->delayDuration != 0.0f) {
+        if (AITimer_fTimer - self->delayStartTime > self->delayDuration) {
+            *(uint32_t*)&self->delayDuration = 0;
             // Per-thread base; slot +0x6A0 holds the combat manager.
             Struct_140870fc0_tlsBase* tlsBase = (Struct_140870fc0_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
             CombatBehaviorThread_Descend(tlsBase->unk6A0, nullptr);
@@ -62,7 +62,7 @@ void CombatBehaviorRepeat::Update() {
     Struct_140870fc0_tlsBase* tlsBase = (Struct_140870fc0_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
     Struct_140870fc0_combatMgr* combatMgr = (Struct_140870fc0_combatMgr*)tlsBase->unk6A0;  // src: GUESS (medium)
     if (combatMgr->unk148 == 1) {
-        if (((self->unk00 >> 1) & 1) == 0) {
+        if (((self->repeatFlags >> 1) & 1) == 0) {
             CombatBehaviorThread_Ascend(combatMgr);
             return;
         }
@@ -75,8 +75,8 @@ void CombatBehaviorRepeat::Update() {
     float duration = self->repeatTime;  // src: GUESS (medium)
     if (duration > 0.0f) {
         // Start the timer: record the start time and the duration.
-        self->unk08 = AITimer_fTimer;
-        self->unk0C = duration;
+        self->delayStartTime = AITimer_fTimer;
+        self->delayDuration = duration;
     } else {
         CombatBehaviorThread_Descend(tlsBase->unk6A0, nullptr);
     }

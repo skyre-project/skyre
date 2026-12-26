@@ -63,7 +63,7 @@ extern "C" GASFunctionRef* sub_140ddad10(GASFunctionRef* constructor, GASGlobalC
     if (v5) {
         GASCFunctionObject_ctor_16080(v5, (void**)&ctx, (void*)EmptyFunction_d8b70);
         *(void**)v5 = DAT_141a38fe0;
-        v5->unk20 = DAT_141a39068;
+        v5->objectInterfaceVtable = DAT_141a39068;
         cFunctionObject = v5;
     } else {
         cFunctionObject = 0;
@@ -99,10 +99,10 @@ extern "C" GASFunctionRef* sub_140ddad10(GASFunctionRef* constructor, GASGlobalC
     }
     GASCFunctionObject* global = (GASCFunctionObject*)globalContext->pGlobal;
     *(unsigned char*)&propertyFlags = 0;
-    Struct_140d17a90* vt = (Struct_140d17a90*)global->unk20;
+    Struct_140d17a90* vt = (Struct_140d17a90*)global->objectInterfaceVtable;
     unsigned char* r9 = GASValue_ctor_0baa0((unsigned char*)prototypeMemory, constructor);
     (((void (*)(void*, void*, void*, unsigned char*, int*))vt->unk50))(
-        &global->unk20, &ctx, (long long*)globalContext + 0xB, r9, &propertyFlags);
+        &global->objectInterfaceVtable, &ctx, (long long*)globalContext + 0xB, r9, &propertyFlags);
     GASValue_dtor((char*)prototypeMemory);
     if (buttonProto) {
         unsigned int c = buttonProto->unk10;

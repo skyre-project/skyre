@@ -93,54 +93,54 @@ extern "C" char sub_1415c51c0(DetailsPageSlot* self /* src: GUESS (medium) */, u
         }
         sub_1415c1cc0(3u, "UIMenuFocus", nullptr, 0);
         int flagHi = 0x3E800000;  // src: GUESS (low)
-        float scrollPos = (float)self->slotIndex * self->unk70;  // src: GUESS (medium)
-        float scrollEnd = scrollPos + self->unk7C;  // src: GUESS (medium)
+        float scrollPos = (float)self->slotIndex * self->itemSpacing;  // src: GUESS (medium)
+        float scrollEnd = scrollPos + self->scrollTargetPosition;  // src: GUESS (medium)
         if (scrollEnd <= -300.0f) {
             float negPos = -scrollPos;  // src: GUESS (medium)
             int flagLo = 0x3E800000;  // src: GUESS (low)
-            float prevVal = self->unk74;  // src: GUESS (low)
+            float prevVal = self->scrollPosition;  // src: GUESS (low)
             float newVal;  // src: GUESS (low)
             if (prevVal == negPos) {
                 flagLo = 0;
                 newVal = negPos;
             } else {
-                newVal = self->unk74;
+                newVal = self->scrollPosition;
             }
-            self->unk74 = newVal;
-            self->unk78 = prevVal;
-            self->unk7C = negPos;
-            self->unk84 = flagLo;
+            self->scrollPosition = newVal;
+            self->scrollStartPosition = prevVal;
+            self->scrollTargetPosition = negPos;
+            self->scrollDuration = flagLo;
             self->unk80 = 1;
             self->unk88 = 0;
         }
         if (scrollEnd >= 3250.0f) {
-            float prevVal2 = self->unk74;  // src: GUESS (low)
-            float targetVal = (0.44999999f - (float)(self->slotIndex - 4)) * self->unk70;  // src: GUESS (low)
+            float prevVal2 = self->scrollPosition;  // src: GUESS (low)
+            float targetVal = (0.44999999f - (float)(self->slotIndex - 4)) * self->itemSpacing;  // src: GUESS (low)
             float newVal2;  // src: GUESS (low)
             if (prevVal2 == targetVal) {
                 flagHi = 0;
-                newVal2 = (0.44999999f - (float)(self->slotIndex - 4)) * self->unk70;
+                newVal2 = (0.44999999f - (float)(self->slotIndex - 4)) * self->itemSpacing;
             } else {
-                newVal2 = self->unk74;
+                newVal2 = self->scrollPosition;
             }
-            self->unk74 = newVal2;
-            self->unk78 = prevVal2;
-            self->unk7C = targetVal;
-            self->unk84 = flagHi;
+            self->scrollPosition = newVal2;
+            self->scrollStartPosition = prevVal2;
+            self->scrollTargetPosition = targetVal;
+            self->scrollDuration = flagHi;
             self->unk80 = 1;
             self->unk88 = 0;
         }
         int maxIndex = (int)self->flags - 1;  // src: GUESS (medium)
         if (self->unk9D) {
             int curSlot = self->slotIndex;  // src: GUESS (medium)
-            self->unkA8 = curSlot != 0;
-            self->unkB8 = curSlot != maxIndex;
+            self->canScrollBack = curSlot != 0;
+            self->canScrollForward = curSlot != maxIndex;
             slotIndex = curSlot != maxIndex;
         } else {
-            float scrollOffset = self->unk7C;  // src: GUESS (medium)
-            self->unkA8 = !(scrollOffset >= -380.0f);
-            slotIndex = (float)((float)maxIndex * self->unk70) + scrollOffset > 3550.0f;
-            self->unkB8 = slotIndex;
+            float scrollOffset = self->scrollTargetPosition;  // src: GUESS (medium)
+            self->canScrollBack = !(scrollOffset >= -380.0f);
+            slotIndex = (float)((float)maxIndex * self->itemSpacing) + scrollOffset > 3550.0f;
+            self->canScrollForward = slotIndex;
         }
     }
     return slotIndex;

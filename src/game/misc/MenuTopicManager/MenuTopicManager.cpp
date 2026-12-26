@@ -1412,7 +1412,7 @@ void MenuTopicManager::sub_1405f0820() {
         DialogueSpeakerRecord* owner = self->lastSelectedDialogue;  // src: GUESS (low)
         Struct_1405efe90* ownerBase = 0;  // src: GUESS (low)
         if (owner)
-            ownerBase = owner->unk30;
+            ownerBase = owner->topicInfo;
         char* refPtr = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(&self->speaker, (Struct_14017be10*)&refPtr);
         RefGuard_1405f0820 g;

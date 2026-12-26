@@ -256,7 +256,7 @@ __int64 CombatBehaviorStalk::Enter() {
     handleOut[1] = (char*)payload;
     float score = CombatAIFormulas_CalcStalkTime(payload);  // src: GUESS (medium)
     self->stalkTimer = AITimer_fTimer;  // timestamp
-    self->unk0C = score;
+    self->stalkDuration = score;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     CombatTrackTargetAimController* obj = (CombatTrackTargetAimController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)

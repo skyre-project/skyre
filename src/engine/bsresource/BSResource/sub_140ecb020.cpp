@@ -89,8 +89,8 @@ extern "C" unsigned char sub_140ecb020(Struct_140ecb020_tree* tree /* src: GUESS
     unsigned long long lo /* src: GUESS (medium) (lower bound of binary search) */ = 0;
     unsigned long long level /* src: GUESS (high) (current tree level) */ = lo;
     u64 nextLevel;  // src: GUESS (medium) (level + 1, the child level)
-    if ((long long)cur->unk00 != tree->unk08) {
-        cur->unk00 = tree->unk08;
+    if ((long long)cur->rootNode != tree->unk08) {
+        cur->rootNode = tree->unk08;
         cur->unk08 = tree->unk10;
         level = 0;
     }

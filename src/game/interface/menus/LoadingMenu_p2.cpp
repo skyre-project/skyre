@@ -152,7 +152,7 @@ void LoadingMenu::PopulateLoadScreens() {
             if (sub) {
                 f7 = (float)(int16_t)sub->subobjectCount;
                 f8 = (float)(int16_t)sub->flags;
-                srcVec = (float*)&sub->unk18;
+                srcVec = (float*)&sub->translationOffset;
             } else {
                 f7 = kFloat_180;
                 f8 = kFloat_Neg180;

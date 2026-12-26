@@ -30,18 +30,18 @@ struct NavMeshSearchFitSphere : public AStarSearch {
 
     // flat union member was: const NavMeshSearchFitSphere_vtbl* vtbl;      // classhdr: vtable access
 
-    uint8_t unk158;                           // 158  std::uint8_t
+    uint8_t isOnTaskletThread;                // 158  std::uint8_t  // src: GUESS (confidence: high) (result of IsTaskletThread; the search then sleeps every 50 steps)
     unsigned char _pad_159[0x7];
-    float unk160;                             // 160
+    float centerX;                            // 160  // src: GUESS (confidence: high) (x of the query location; node distance from it is limited by searchRadius)
     float unk164;                             // 164
     float unk168;                             // 168
     float searchRadius;                       // 16C  // src: FO4_PDB (confidence: high) NavMeshSearchFitSphere::fSearchRadius (old: unk16C)
-    float unk170;                             // 170
+    float clearRadius;                        // 170  // src: GUESS (confidence: medium) (radius of the sphere that must be clear; the dragon rider landing setting replaces it)
     unsigned char _pad_174[0x4];
     clib::BSTArray<void> keepMeshesAround;    // 178  BSTArray<void>  // src: FO4_PDB (confidence: high) NavMeshSearchFitSphere::keepMeshesAround (old: unk178)
-    void* unk190;                             // 190
+    void* obstacles;                          // 190  // src: GUESS (confidence: medium) (avoidance shapes of the query; a goal inside them is rejected)
     uint8_t unk198;                           // 198  std::uint8_t
-    uint8_t unk199;                           // 199  std::uint8_t
+    uint8_t isDragonRiderLanding;             // 199  std::uint8_t  // src: GUESS (confidence: medium) (with it the landing clear radius is used and an extra check against the player runs)
     unsigned char _pad_19A[0x6];
 
     // ---- class methods (classhdr.py) ----
@@ -82,13 +82,13 @@ static_assert(offsetof(NavMeshSearchFitSphere, connectedNodesData) == 0x138, "Na
 static_assert(offsetof(NavMeshSearchFitSphere, connectedNodesSize) == 0x140, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, isRunningInTasklet) == 0x148, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, connectedNodesCount) == 0x150, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, unk158) == 0x158, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, unk160) == 0x160, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, isOnTaskletThread) == 0x158, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, centerX) == 0x160, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, unk164) == 0x164, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, unk168) == 0x168, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, searchRadius) == 0x16C, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, unk170) == 0x170, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, clearRadius) == 0x170, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, keepMeshesAround) == 0x178, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, unk190) == 0x190, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, obstacles) == 0x190, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, unk198) == 0x198, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, unk199) == 0x199, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, isDragonRiderLanding) == 0x199, "NavMeshSearchFitSphere layout");

@@ -86,7 +86,7 @@ extern "C" GASFunctionRef* sub_140dab1b0(GASFunctionRef* constructor, GASGlobalC
     if (r) {
         GASCFunctionObject_ctor_16080((void**)r, (void**)&stringContext, (void*)GASTransformCtorFunction_GlobalCtor);
         *(void**)cFunctionObject = DAT_141a32090;
-        cFunctionObject->unk20 = DAT_141a32118;
+        cFunctionObject->objectInterfaceVtable = DAT_141a32118;
     } else {
         cFunctionObject = 0;
     }
@@ -122,10 +122,10 @@ extern "C" GASFunctionRef* sub_140dab1b0(GASFunctionRef* constructor, GASGlobalC
     }
     GASObject* flashGeomPackage = globalContext->FlashGeomPackage;
     *(unsigned char*)&nameKey = 0;
-    char* packageVtable = (char*)flashGeomPackage->unk20;
+    char* packageVtable = (char*)flashGeomPackage->objectInterfaceVtable;
     unsigned char* value = GASValue_ctor_0baa0((unsigned char*)v20, constructor);
     (*(void (**)(void*, void*, void*, void*, void*))(packageVtable + 0x50))(
-        (char*)&globalContext->FlashGeomPackage->unk20,
+        (char*)&globalContext->FlashGeomPackage->objectInterfaceVtable,
         &stringContext,
         ((Struct_140dab1b0_a2_2*)globalContext)->unk70,
         value,

@@ -349,9 +349,9 @@ char FutBinaryFileC::openForOverwrite(Struct_1415a0260* a_fname /* name src: FO4
     self->fptr = file;
     if (file) {
         char* data = (char*)&this->fileId;  // src: GUESS (medium) (buffer, inline or heap)
-        if ((unsigned long long)self->unk40 >= 0x10)
+        if ((unsigned long long)self->fileIdCapacity >= 0x10)
             data = *(char**)data;
-        unsigned int size = *(uint32_t*)&self->unk38;  // src: GUESS (medium) (byte count written)
+        unsigned int size = *(uint32_t*)&self->fileIdLength;  // src: GUESS (medium) (byte count written)
         if (((char (*)(void*, void*, unsigned int, int))(*(const FutBinaryFileC_vtbl**)(self))->writeHeader)(this, data, size, 1)) {
             if ((long long*)&this->fileName != (long long*)a_fname) {
                 const void* src = a_fname;  // src: GUESS (medium) (source string data for assign)

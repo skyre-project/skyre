@@ -63,23 +63,23 @@ int32_t InventoryChanges__FindBestSoulGemVisitor::Visit(InventoryEntryData* entr
                 remainingCount -= soulCount;
                 node = node->unk08;
             }
-            unsigned char skipCheck = Actor_IsNPC((Actor*)this->unk08);  // src: GUESS (low)
-            unsigned int soulSize = Actor_GetSoulLevel(this->unk08);  // src: GUESS (high)
+            unsigned char skipCheck = Actor_IsNPC((Actor*)this->soulActor);  // src: GUESS (low)
+            unsigned int soulSize = Actor_GetSoulLevel(this->soulActor);  // src: GUESS (high)
             unsigned int gemCapacity = TESSoulGem_GetSoulLevelValue(soulSize);  // src: GUESS (low)
             if (remainingCount > 0 && (!skipCheck || (*(unsigned int*)(*(char**)ctx + 0x10) & 0x20000) != 0)) {
                 unsigned int candidateCapacity = TESSoulGem_GetSoulLevelValue(candidate->unk109);  // src: GUESS (medium)
                 unsigned int bestCapacity = 0;  // src: GUESS (medium)
-                Struct_140237180_bestEntry* bestEntry = (Struct_140237180_bestEntry*)this->unk10;  // src: GUESS (medium)
+                Struct_140237180_bestEntry* bestEntry = (Struct_140237180_bestEntry*)this->bestSoulGem;  // src: GUESS (medium)
                 if (bestEntry)
                     bestCapacity = TESSoulGem_GetSoulLevelValue(bestEntry->unk109);
                 if (candidateCapacity >= gemCapacity) {
-                    Struct_140237180_currentBest* currentBest = (Struct_140237180_currentBest*)this->unk10;  // src: GUESS (medium)
+                    Struct_140237180_currentBest* currentBest = (Struct_140237180_currentBest*)this->bestSoulGem;  // src: GUESS (medium)
                     // Replace the recorded best when it is empty or the candidate is at least as good.
                     if (!currentBest || bestCapacity > candidateCapacity ||
                         (!skipCheck && bestCapacity == candidateCapacity &&
                          (currentBest->unk10 & 0x20000) != 0 &&
                          (candidate->unk10 & 0x20000) == 0)) {
-                        this->unk10 = candidate;
+                        this->bestSoulGem = candidate;
                     }
                 }
             }

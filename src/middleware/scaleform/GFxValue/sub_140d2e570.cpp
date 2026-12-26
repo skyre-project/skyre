@@ -56,7 +56,7 @@ extern "C" void GASEnvironment_GetVariable(long long ctx, long long* out, char* 
 extern "C" unsigned char GFxCharacter_GetVersion(void* p);  // 140d35710
 
 extern "C" void sub_140d2e570(GASExecutionContext* self) {
-    Struct_140d2e570* unk00 = (Struct_140d2e570*)self->unk00;
+    Struct_140d2e570* unk00 = (Struct_140d2e570*)self->environment;
     void* ppnewTarget = 0;
     Struct_140d2e570_v21* varname = 0;
     alignas(8) unsigned char v17_ff[0x20];  // frame_fix: retail frame object v17 (v17), class 20
@@ -77,7 +77,7 @@ extern "C" void sub_140d2e570(GASExecutionContext* self) {
     if (ch == 5)
         goto L11;
     if (ch != 7) {
-        targetText = GASValue_ToStringVersioned(v17, (long long*)&varname, (long long)self->unk00, self->unk60);
+        targetText = GASValue_ToStringVersioned(v17, (long long*)&varname, (long long)self->environment, self->unk60);
         if ((unsigned char)v17[0] >= 5)
             GASValue_DropRefs((unsigned char*)v17);
         v17[0] = 5;
@@ -90,7 +90,7 @@ extern "C" void sub_140d2e570(GASExecutionContext* self) {
     }
     if (ch == 5) {
     L11:
-        GASValue_ToStringImpl(v17, (long long*)&varname, (long long)self->unk00, -1, 0);
+        GASValue_ToStringImpl(v17, (long long*)&varname, (long long)self->environment, -1, 0);
         unk18 = varname->unk18;
         if ((varname->unk10)-- == 1)
             GASStringNode_ReleaseNode((Obj*)varname);
@@ -101,23 +101,23 @@ extern "C" void sub_140d2e570(GASExecutionContext* self) {
         }
         {
             char* pwithStack = (char*)self->unk38;
-            Struct_140d2e570* v11 = (Struct_140d2e570*)self->unk00;
+            Struct_140d2e570* v11 = (Struct_140d2e570*)self->environment;
             *(char*)presult = 0;
             GASValue_ToStringImpl((char*)v11->unk10, (long long*)&varname, (long long)v11, -1, 0);
-            GASEnvironment_GetVariable((long long)self->unk00, (long long*)&varname, (char*)presult, (long long**)pwithStack, (long long**)&ppnewTarget, 0, 0);
+            GASEnvironment_GetVariable((long long)self->environment, (long long*)&varname, (char*)presult, (long long**)pwithStack, (long long**)&ppnewTarget, 0, 0);
             nameNode = varname;
             if ((nameNode->unk10)-- == 1)
                 GASStringNode_ReleaseNode((Obj*)nameNode);
             GASValue_dtor((char*)presult);
         }
     } else if (ch == 7) {
-        unk08 = GASValue_ToASCharacter(((Struct_140d2e570_unk00*)self->unk00)->unk10, self->unk00);
+        unk08 = GASValue_ToASCharacter(((Struct_140d2e570_unk00*)self->environment)->unk10, self->environment);
         ppnewTarget = unk08;
         goto L19;
     }
     unk08 = ppnewTarget;
 L19:
-    environment = (GASEnvironment*)self->unk00;
+    environment = (GASEnvironment*)self->environment;
     if (unk08) {
         *(char*)&environment->unk186 &= ~2u;
         unkE8 = unk08;
@@ -129,8 +129,8 @@ L19:
     }
     environment->StringContext_SWFVersion = GFxCharacter_GetVersion(unkE8);
     {
-        GASEnvironment* currentEnvironment = (GASEnvironment*)self->unk00;
-        GASValue_dtor(((Struct_140d2e570_unk00*)self->unk00)->unk10);
+        GASEnvironment* currentEnvironment = (GASEnvironment*)self->environment;
+        GASValue_dtor(((Struct_140d2e570_unk00*)self->environment)->unk10);
         *(long long*)&currentEnvironment->Stack -= 0x20;
         if ((unsigned long long)(void*)currentEnvironment->Stack < (uint64_t)currentEnvironment->Stack_pPageStart)
             GASPagedStack_GASValue_32_PopPage((long long*)&(void*)currentEnvironment->Stack);

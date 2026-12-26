@@ -18,8 +18,8 @@ struct NavMeshArray {
     SKD_METHOD void RemoveRefFromLockedArray(void* refSlot__p); // sub_1404c1e80
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    int64_t unk00;                           // 00
+    int64_t navmeshes;                       // 00  // src: GUESS (confidence: high) (array of navmeshes searched for the closest triangle)
     unsigned char _pad_8[0x8];
-    uint32_t unk10;                          // 10
+    uint32_t navmeshCount;                   // 10  // src: GUESS (confidence: high) (size of the navmesh array, checked before the search loop)
 };
-static_assert(offsetof(NavMeshArray, unk10) == 0x10, "NavMeshArray layout");
+static_assert(offsetof(NavMeshArray, navmeshCount) == 0x10, "NavMeshArray layout");

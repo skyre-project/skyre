@@ -77,7 +77,7 @@ static_assert(offsetof(BSShadowFrustumLight, unk0C) == 0x0C, "BSShadowFrustumLig
 static_assert(offsetof(BSShadowFrustumLight, luminance) == 0x10, "BSShadowFrustumLight layout");
 static_assert(offsetof(BSShadowFrustumLight, lodDimmer) == 0x14, "BSShadowFrustumLight layout");
 static_assert(offsetof(BSShadowFrustumLight, geomList) == 0x18, "BSShadowFrustumLight layout");
-static_assert(offsetof(BSShadowFrustumLight, unk038) == 0x38, "BSShadowFrustumLight layout");
+static_assert(offsetof(BSShadowFrustumLight, lensFlareFrames) == 0x38, "BSShadowFrustumLight layout");
 static_assert(offsetof(BSShadowFrustumLight, lensFlareIndex) == 0x40, "BSShadowFrustumLight layout");
 static_assert(offsetof(BSShadowFrustumLight, pointLight) == 0x44, "BSShadowFrustumLight layout");
 static_assert(offsetof(BSShadowFrustumLight, ambientLight) == 0x45, "BSShadowFrustumLight layout");

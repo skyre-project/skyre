@@ -24,11 +24,11 @@ struct Json__StreamWriter {
 
     // flat union member was: const Json__StreamWriter_vtbl* vtbl;          // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* output;                             // 08  // src: GUESS (confidence: high) (every piece of text the writer produces is inserted into this stream)
     uint64_t unk10;                           // 10  std::uint64_t
     uint64_t unk18;                           // 18  std::uint64_t
     uint64_t unk20;                           // 20  std::uint64_t
-    void* unk28;                              // 28
+    void* indentString;                       // 28  // src: GUESS (confidence: high) (written after a newline; unindent shortens it by the indentation size)
     unsigned char _pad_30[0x8];
     uint64_t unk38;                           // 38  std::uint64_t
     uint64_t unk40;                           // 40  std::uint64_t
@@ -36,9 +36,9 @@ struct Json__StreamWriter {
     unsigned char _pad_4C[0x4];
     void* unk50;                              // 50
     unsigned char _pad_58[0x8];
-    uint64_t unk60;                           // 60  std::uint64_t
+    uint64_t indentationSize;                 // 60  std::uint64_t  // src: GUESS (confidence: high) (a newline and indent are written only when this length is not zero)
     uint64_t unk68;                           // 68  std::uint64_t
-    int32_t unk70;                            // 70  std::int32_t
+    int32_t commentStyle;                     // 70  std::int32_t  // src: GUESS (confidence: medium) (writeValue writes no comments at all when this is zero)
     unsigned char _pad_74[0x4];
     void* unk78;                              // 78
     unsigned char _pad_80[0x8];
@@ -55,18 +55,18 @@ struct Json__StreamWriter {
 };
 
 static_assert(sizeof(Json__StreamWriter) == 0xD8, "Json__StreamWriter layout");
-static_assert(offsetof(Json__StreamWriter, unk08) == 0x08, "Json__StreamWriter layout");
+static_assert(offsetof(Json__StreamWriter, output) == 0x08, "Json__StreamWriter layout");
 static_assert(offsetof(Json__StreamWriter, unk10) == 0x10, "Json__StreamWriter layout");
 static_assert(offsetof(Json__StreamWriter, unk18) == 0x18, "Json__StreamWriter layout");
 static_assert(offsetof(Json__StreamWriter, unk20) == 0x20, "Json__StreamWriter layout");
-static_assert(offsetof(Json__StreamWriter, unk28) == 0x28, "Json__StreamWriter layout");
+static_assert(offsetof(Json__StreamWriter, indentString) == 0x28, "Json__StreamWriter layout");
 static_assert(offsetof(Json__StreamWriter, unk38) == 0x38, "Json__StreamWriter layout");
 static_assert(offsetof(Json__StreamWriter, unk40) == 0x40, "Json__StreamWriter layout");
 static_assert(offsetof(Json__StreamWriter, unk48) == 0x48, "Json__StreamWriter layout");
 static_assert(offsetof(Json__StreamWriter, unk50) == 0x50, "Json__StreamWriter layout");
-static_assert(offsetof(Json__StreamWriter, unk60) == 0x60, "Json__StreamWriter layout");
+static_assert(offsetof(Json__StreamWriter, indentationSize) == 0x60, "Json__StreamWriter layout");
 static_assert(offsetof(Json__StreamWriter, unk68) == 0x68, "Json__StreamWriter layout");
-static_assert(offsetof(Json__StreamWriter, unk70) == 0x70, "Json__StreamWriter layout");
+static_assert(offsetof(Json__StreamWriter, commentStyle) == 0x70, "Json__StreamWriter layout");
 static_assert(offsetof(Json__StreamWriter, unk78) == 0x78, "Json__StreamWriter layout");
 static_assert(offsetof(Json__StreamWriter, unk88) == 0x88, "Json__StreamWriter layout");
 static_assert(offsetof(Json__StreamWriter, unk90) == 0x90, "Json__StreamWriter layout");

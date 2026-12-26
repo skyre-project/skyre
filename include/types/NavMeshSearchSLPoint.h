@@ -35,13 +35,13 @@ struct NavMeshSearchSLPoint : public BSNavmeshSearch {
     // flat union member was: const NavMeshSearchSLPoint_vtbl* vtbl;        // classhdr: vtable access
 
     float goalPointX;                         // 1B0  // src: GUESS (confidence: high) (x of the point found on the goal circle, stored when IsGoalNode succeeds)
-    float unk1B4;                             // 1B4
+    float goalPointY;                         // 1B4  // src: GUESS (confidence: high) (second component of the found point, between goalPointX and goalPointZ)
     float goalPointZ;                         // 1B8  // src: GUESS (confidence: high) (z of the point found on the goal circle, stored when IsGoalNode succeeds)
     float tangentDirectionX;                  // 1BC  // src: GUESS (confidence: medium) (x of the unit cross product stored with the goal circle, used to project vertices)
     float tangentDirectionY;                  // 1C0  // src: GUESS (confidence: medium) (y of the unit cross product stored with the goal circle, used to project vertices)
     float tangentDirectionZ;                  // 1C4  // src: GUESS (confidence: medium) (z of the unit cross product stored with the goal circle, used to project vertices)
     float tangentOriginX;                     // 1C8  // src: GUESS (confidence: medium) (x of a point past the goal radius; base of the line IsGoalNode samples)
-    float unk1CC;                             // 1CC
+    float tangentOriginY;                     // 1CC  // src: GUESS (confidence: high) (start y of the sampled segment, beside tangentOriginX and tangentOriginZ)
     float tangentOriginZ;                     // 1D0  // src: GUESS (confidence: medium) (z of a point past the goal radius; base of the line IsGoalNode samples)
     unsigned char _pad_1D4[0x4];
     Struct_1404f14a0* currentRequest;         // 1D8  (retail code: Struct_1404f14a0)  // src: FO4_PDB +0x1D8 (old: unk1D8)
@@ -99,13 +99,13 @@ static_assert(offsetof(NavMeshSearchSLPoint, unk198) == 0x198, "NavMeshSearchSLP
 static_assert(offsetof(NavMeshSearchSLPoint, navmeshSearchFilters) == 0x1A0, "NavMeshSearchSLPoint layout");
 static_assert(offsetof(NavMeshSearchSLPoint, preferredTriangleMultiplier) == 0x1A8, "NavMeshSearchSLPoint layout");
 static_assert(offsetof(NavMeshSearchSLPoint, goalPointX) == 0x1B0, "NavMeshSearchSLPoint layout");
-static_assert(offsetof(NavMeshSearchSLPoint, unk1B4) == 0x1B4, "NavMeshSearchSLPoint layout");
+static_assert(offsetof(NavMeshSearchSLPoint, goalPointY) == 0x1B4, "NavMeshSearchSLPoint layout");
 static_assert(offsetof(NavMeshSearchSLPoint, goalPointZ) == 0x1B8, "NavMeshSearchSLPoint layout");
 static_assert(offsetof(NavMeshSearchSLPoint, tangentDirectionX) == 0x1BC, "NavMeshSearchSLPoint layout");
 static_assert(offsetof(NavMeshSearchSLPoint, tangentDirectionY) == 0x1C0, "NavMeshSearchSLPoint layout");
 static_assert(offsetof(NavMeshSearchSLPoint, tangentDirectionZ) == 0x1C4, "NavMeshSearchSLPoint layout");
 static_assert(offsetof(NavMeshSearchSLPoint, tangentOriginX) == 0x1C8, "NavMeshSearchSLPoint layout");
-static_assert(offsetof(NavMeshSearchSLPoint, unk1CC) == 0x1CC, "NavMeshSearchSLPoint layout");
+static_assert(offsetof(NavMeshSearchSLPoint, tangentOriginY) == 0x1CC, "NavMeshSearchSLPoint layout");
 static_assert(offsetof(NavMeshSearchSLPoint, tangentOriginZ) == 0x1D0, "NavMeshSearchSLPoint layout");
 static_assert(offsetof(NavMeshSearchSLPoint, currentRequest) == 0x1D8, "NavMeshSearchSLPoint layout");
 static_assert(offsetof(NavMeshSearchSLPoint, badNodes) == 0x1E0, "NavMeshSearchSLPoint layout");

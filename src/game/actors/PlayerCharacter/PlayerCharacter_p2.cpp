@@ -2453,7 +2453,7 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     }
 
     CombatGroupRecord* ptr9E0 = (CombatGroupRecord*)this->combatGroup;
-    int val9E0 = ptr9E0 ? ptr9E0->unk04 : 0;
+    int val9E0 = ptr9E0 ? ptr9E0->groupID : 0;
     BGSSaveGameBuffer_SaveDataEndian(buf, &val9E0, 4u, 4u, 0u);
 
     float f1 = GetGlobal_58c30();

@@ -43,8 +43,8 @@ extern "C" SynchronizedQueue* sub_14059d830(SynchronizedQueue* self /* src: GUES
     } else {
         node = 0;
     }
-    *(void***)&self->unk08 = node;
-    *(void***)&self->unk10 = node;
+    *(void***)&self->queueHead = node;
+    *(void***)&self->queueTail = node;
     *(int*)&self->unk18 = maxCount;
     unsigned long long hi;
     unsigned long long lo = _umul128(8ull, (unsigned long long)(unsigned int)(a2 + a2), &hi);

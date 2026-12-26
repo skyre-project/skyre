@@ -38,7 +38,7 @@ struct BSInputDeviceManager {
     uint16_t unkE2;                           // E2  std::uint16_t
     uint32_t unkE4;                           // E4  std::uint32_t
     uint64_t unkE8;                           // E8  std::uint64_t
-    uint8_t unkF0;                            // F0  std::uint8_t
+    uint8_t isRemoteGamepadEventPending;      // F0  std::uint8_t  // src: GUESS (confidence: medium) (read and cleared each poll; when set, a remote gamepad event is sent)
     unsigned char _pad_F1[0xF];
 
     // ---- class methods (classhdr.py) ----
@@ -75,4 +75,4 @@ static_assert(offsetof(BSInputDeviceManager, unkE1) == 0xE1, "BSInputDeviceManag
 static_assert(offsetof(BSInputDeviceManager, unkE2) == 0xE2, "BSInputDeviceManager layout");
 static_assert(offsetof(BSInputDeviceManager, unkE4) == 0xE4, "BSInputDeviceManager layout");
 static_assert(offsetof(BSInputDeviceManager, unkE8) == 0xE8, "BSInputDeviceManager layout");
-static_assert(offsetof(BSInputDeviceManager, unkF0) == 0xF0, "BSInputDeviceManager layout");
+static_assert(offsetof(BSInputDeviceManager, isRemoteGamepadEventPending) == 0xF0, "BSInputDeviceManager layout");

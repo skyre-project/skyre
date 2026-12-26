@@ -31,9 +31,9 @@ struct PathingCoverLocation {
     // flat union member was: const PathingCoverLocation_vtbl* vtbl;        // classhdr: vtable access
 
     unsigned char _pad_8[0x8];
-    void* unk10;                              // 10  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
-    void* unk18;                              // 18  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
-    void* unk20;                              // 20  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
+    void* navMesh;                            // 10  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (takes the single navmesh out of the navmesh info and sets flag bit 0)
+    void* navMeshInfo;                        // 18  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (result of GetPotentialNavMeshInfoForLocation; zeroed once resolved)
+    void* pathingCell;                        // 20  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (reference counted pathing cell passed to SetLocationAndCell)
     uint16_t unk28;                           // 28  std::uint16_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     uint8_t unk2A;                            // 2A  std::uint8_t  // src: SHAPE (gap member: 3 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_2B[0xD];
@@ -72,9 +72,9 @@ struct PathingCoverLocation {
 };
 
 static_assert(sizeof(PathingCoverLocation) == 0x68, "PathingCoverLocation layout");
-static_assert(offsetof(PathingCoverLocation, unk10) == 0x10, "PathingCoverLocation layout");
-static_assert(offsetof(PathingCoverLocation, unk18) == 0x18, "PathingCoverLocation layout");
-static_assert(offsetof(PathingCoverLocation, unk20) == 0x20, "PathingCoverLocation layout");
+static_assert(offsetof(PathingCoverLocation, navMesh) == 0x10, "PathingCoverLocation layout");
+static_assert(offsetof(PathingCoverLocation, navMeshInfo) == 0x18, "PathingCoverLocation layout");
+static_assert(offsetof(PathingCoverLocation, pathingCell) == 0x20, "PathingCoverLocation layout");
 static_assert(offsetof(PathingCoverLocation, unk28) == 0x28, "PathingCoverLocation layout");
 static_assert(offsetof(PathingCoverLocation, unk2A) == 0x2A, "PathingCoverLocation layout");
 static_assert(offsetof(PathingCoverLocation, leftVertexX) == 0x38, "PathingCoverLocation layout");

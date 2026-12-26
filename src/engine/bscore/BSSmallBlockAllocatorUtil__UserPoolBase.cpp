@@ -23,21 +23,21 @@ BSSmallBlockAllocatorUtil__UserPoolBase* BSSmallBlockAllocatorUtil__UserPoolBase
     SKD_FN(140ce9710);
     BSSmallBlockAllocatorUtil__UserPoolBase* self = this;
     *(void**)self = vtbl_141a22900;
-    this->unk08 = 0;
+    this->headPage = 0;
     this->unk10 = 0;
-    this->unk18 = 0;
+    this->freeBlockCount = 0;
     *(long long*)&self->unk20 = 0;  // src: GUESS (confidence: medium) (read off the code: member BSSmallBlockAllocatorUtil__UserPoolBase)
     *(char**)&this->smallBlockAllocator = heap;
     this->initialReserve = minCount;
-    this->unk24 = (itemSize + 7) & 0xFFFFFFF8u;
+    this->blockSize = (itemSize + 7) & 0xFFFFFFF8u;
     if (!heap) return self;
     CRITICAL_SECTION* cs = (CRITICAL_SECTION*)(heap + 0x1208);  // src: GUESS (medium) (lock at allocator +0x1208)
     EnterCriticalSection(cs);
     Opaque_140ce9710_extra* extra = nullptr;  // src: GUESS (low) (out-param of sub_140ceacc0)
-    while (*(unsigned int*)&self->unk18 < minCount) {
+    while (*(unsigned int*)&self->freeBlockCount < minCount) {
         Opaque_140ce9710_page* page = (Opaque_140ce9710_page*)BSSmallBlockAllocator_AllocBlockPage(heap, &extra, true);  // src: GUESS (high) (fresh arena page)
         if (!page) break;
-        BSSmallBlockAllocatorUtil_Pool_AddPage(&self->unk08, page, extra);
+        BSSmallBlockAllocatorUtil_Pool_AddPage(&self->headPage, page, extra);
     }
     if (cs) LeaveCriticalSection(cs);
     return self;

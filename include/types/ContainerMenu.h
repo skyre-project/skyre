@@ -60,7 +60,7 @@ struct ContainerMenu : public IMenu {
     uint16_t padAA;                           // AA  std::uint16_t
     uint32_t padAC;                           // AC  std::uint32_t
     int32_t value;                            // B0  std::int32_t
-    uint32_t unkB4;                           // B4  std::uint32_t
+    uint32_t sortType;                        // B4  std::uint32_t  // src: GUESS (confidence: high) (each sort button of the menu switches it between two values)
     uint8_t containerAccessed;                // B8  std::uint8_t  // src: FO4_PDB (confidence: medium) ContainerMenu::bContainerAccessed (old: unkB8)
     bool pcControlsReady;                     // B9
     uint8_t unkBA;                            // BA  std::uint8_t
@@ -119,7 +119,7 @@ static_assert(offsetof(ContainerMenu, padA9) == 0xA9, "ContainerMenu layout");
 static_assert(offsetof(ContainerMenu, padAA) == 0xAA, "ContainerMenu layout");
 static_assert(offsetof(ContainerMenu, padAC) == 0xAC, "ContainerMenu layout");
 static_assert(offsetof(ContainerMenu, value) == 0xB0, "ContainerMenu layout");
-static_assert(offsetof(ContainerMenu, unkB4) == 0xB4, "ContainerMenu layout");
+static_assert(offsetof(ContainerMenu, sortType) == 0xB4, "ContainerMenu layout");
 static_assert(offsetof(ContainerMenu, containerAccessed) == 0xB8, "ContainerMenu layout");
 static_assert(offsetof(ContainerMenu, pcControlsReady) == 0xB9, "ContainerMenu layout");
 static_assert(offsetof(ContainerMenu, unkBA) == 0xBA, "ContainerMenu layout");

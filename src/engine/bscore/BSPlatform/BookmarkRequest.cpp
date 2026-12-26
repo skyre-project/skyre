@@ -181,8 +181,8 @@ void* BookmarkRequest::Construct_14135f330(void* a2__p, void* a3__p, void* a4__p
     *(void***)a1 = vtbl_141af5fe0;
     JsonWriter_ctor_ffec0((char*)((Struct_14135f330_a1_2*)a1)->unk21FB8);
 
-    a1->unk23028 = a4->unk00;
-    a1->unk23030 = a4->unk08;
+    a1->callback = a4->unk00;
+    a1->callbackDeleter = a4->unk08;
     a4->unk00 = nullptr;
     a4->unk08 = nullptr;
     a1->unk23038 = nullptr;

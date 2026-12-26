@@ -65,7 +65,7 @@ struct RaceSexMenu : public IMenu, public MenuEventHandler {
     uint8_t isClosing;                        // 1A0  std::uint8_t  // src: GUESS (confidence: medium) (set in StartClose; ChangeRace does nothing once set)
     uint8_t hasCustomName;                    // 1A1  std::uint8_t  // src: GUESS (confidence: high) (set by ChangeName; ctor sets it if the name differs from the default one)
     uint8_t unk1A2;                           // 1A2  std::uint8_t  // src: SHAPE (gap member: 2 accesses in 2 functions, width from our code; no class evidence)
-    uint8_t unk1A3;                           // 1A3  std::uint8_t
+    uint8_t raceChangePending;                // 1A3  std::uint8_t  // src: GUESS (confidence: high) (set by ChangeRace; AdvanceMovie then waits for preloads and clears it)
     uint8_t sexChangePending;                 // 1A4  std::uint8_t  // src: GUESS (confidence: medium) (set by ChangeSex; AdvanceMovie then waits for preloads and rebuilds sliders)
     uint8_t unk1A5;                           // 1A5  std::uint8_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_1A6[0x2];
@@ -152,6 +152,6 @@ static_assert(offsetof(RaceSexMenu, pad19F) == 0x19F, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, isClosing) == 0x1A0, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, hasCustomName) == 0x1A1, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, unk1A2) == 0x1A2, "RaceSexMenu layout");
-static_assert(offsetof(RaceSexMenu, unk1A3) == 0x1A3, "RaceSexMenu layout");
+static_assert(offsetof(RaceSexMenu, raceChangePending) == 0x1A3, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, sexChangePending) == 0x1A4, "RaceSexMenu layout");
 static_assert(offsetof(RaceSexMenu, unk1A5) == 0x1A5, "RaceSexMenu layout");

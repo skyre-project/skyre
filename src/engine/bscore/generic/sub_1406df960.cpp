@@ -32,7 +32,7 @@ __forceinline long long call_38fa40() {
 
 // Unequip dispatch: picks the slot handles and forwards each to ActorEquipManager::UnequipObject.
 extern "C" uint64_t sub_1406df960(_A0x2e88eb60__nequipAllVisitor* self /* src: GUESS (low) */, InventoryEntryData* entry /* src: GUESS (low) */) {
-    Actor* actor = (Actor*)self->unk08;  // src: GUESS (low)
+    Actor* actor = (Actor*)self->actor;  // src: GUESS (low)
     InventoryEntryData* entryChars = entry;  // src: GUESS (low)
     Struct_1406de5c0* ctx = (Struct_1406de5c0*)ActorEquipManager_pInstance;  // src: GUESS (low)
     if (!actor || !entry)

@@ -234,13 +234,13 @@ extern "C" GASFunctionRef* sub_140d989c0(GASFunctionRef* constructor, Struct_140
     }
     GASCFunctionObject* unk550 = (GASCFunctionObject*)object->unk550;
     unsigned char flag = 0;
-    Struct_140d17a90* unk20 = (Struct_140d17a90*)unk550->unk20;
+    Struct_140d17a90* unk20 = (Struct_140d17a90*)unk550->objectInterfaceVtable;
     union {
         Val tmp;
         char tmp_room[0x20];
     };  // stackobj: retail rsp0-0x58 next 0x20 room 0x20; sub_140d0baa0 touches 0x19 through it
     void* value = GASValue_ctor_0baa0(&tmp, constructor);
-    (((MemberFn)unk20->unk50))(&unk550->unk20, &ctx, &object->unk60, value, &flag);
+    (((MemberFn)unk20->unk50))(&unk550->objectInterfaceVtable, &ctx, &object->unk60, value, &flag);
     GASValue_dtor(&tmp);
     Struct_140d989c0_v16* unk510 = object->unk510;
     void** unk118 = (void**)&object->unk118;
@@ -292,7 +292,7 @@ notfound:
         flag = 0;
         functionValue.type = 0xb;
         ++((Struct_140d989c0_p*)functionValue.p)->unk10;
-        (*(MemberFn*)((Struct_140d989c0_unk20*)function->unk20)->unk50)(&function->unk20, &ctx, unk118, &functionValue, &flag);
+        (*(MemberFn*)((Struct_140d989c0_unk20*)function->objectInterfaceVtable)->unk50)(&function->objectInterfaceVtable, &ctx, unk118, &functionValue, &flag);
         GASValue_dtor(&functionValue);
     }
     if (textFieldProto) {

@@ -371,13 +371,13 @@ unsigned int BGSSynchronizedAnimationInstance::getCharactersAtMarksImpl() {
 // then advances the counter modulo the count at +0x90. From the retail asm (2026-11-18; fk03 draft, checked).
 void BGSSynchronizedAnimationInstance::setLocalSceneTimeOffsetImpl(float val /* src: GUESS (medium) */) {
     SKD_FN(14054e990);
-    uint32_t idx = this->unk94;  // src: GUESS (medium)
+    uint32_t idx = this->timeOffsetCallIndex;  // src: GUESS (medium)
     if (idx == 0)
         this->sceneLocalTimeOffset = val;
     uint32_t next = idx + 1;  // src: GUESS (medium)
     if (next >= this->currentNumCharactersInScene)
         next = 0;
-    this->unk94 = next;
+    this->timeOffsetCallIndex = next;
 }
 
 namespace paired_animation {

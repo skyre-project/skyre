@@ -55,21 +55,21 @@ long long* GParagraph__CharactersIterator::CharactersIterator(void* owner__p, lo
     self->unk00 = 0;
     self->unk08 = 0;
     self->unk10 = 0;
-    self->unk18 = (long long)&owner->unk20;
+    self->rangeArray = (long long)&owner->unk20;
     // BSTArrayBase::GetClampedIterator (sub_140e40730)
-    sub_140e40730((IntervalRangeArray*)&owner->unk20, &self->unk20, (void*)n);
+    sub_140e40730((IntervalRangeArray*)&owner->unk20, &self->iteratorArray, (void*)n);
     self->unk30 = (long long)owner;
-    self->unk38 = n;
-    unsigned long long idx = self->unk28;  // src: GUESS (medium) current chunk index
+    self->textPosition = n;
+    unsigned long long idx = self->rangeIndex;  // src: GUESS (medium) current chunk index
     if ((long long)idx >= 0) {
-        unsigned long long cnt = ((Struct_140e3af10_unk20*)self->unk20)->unk08;  // src: GUESS (medium) chunk count
+        unsigned long long cnt = ((Struct_140e3af10_unk20*)self->iteratorArray)->unk08;  // src: GUESS (medium) chunk count
         if (idx < cnt) {
-            char* base = *(char**)self->unk20;  // src: GUESS (low) chunk table base
+            char* base = *(char**)self->iteratorArray;  // src: GUESS (low) chunk table base
             long long lo = ((Struct_140e3af10_base_el*)base)[idx].unk00;  // src: GUESS (low) chunk range start
             // advance the cursor only when n lies outside the chunk's range and the bounds check passes
             if (((n < lo) || (lo - 1 + ((Struct_140e3af10_base_el*)base)[idx].unk08 < n)) && lo < (int)n &&
                 (long long)idx < (long long)cnt)
-                self->unk28 = idx + 1;
+                self->rangeIndex = idx + 1;
         }
     }
     return (long long*)self;

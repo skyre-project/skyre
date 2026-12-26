@@ -118,7 +118,7 @@ __int64 FootIKUtils__FootIKUtilFunctor::sub_1407dda40(BShkbAnimationGraph* graph
                         }
                     }
                     graph->SetGraphVariableFloat(&g_strMWorldFromModelFeedbackGain, blendValue);
-                    if (skipBlend || (this->unk23 != 0 && speed != 0.0f)) {
+                    if (skipBlend || (this->disableWhenMoving != 0 && speed != 0.0f)) {
                         enable = 1;
                     } else {
                         enable = 0;
@@ -138,18 +138,18 @@ __int64 FootIKUtils__FootIKUtilFunctor::sub_1407dda40(BShkbAnimationGraph* graph
                 *reinterpret_cast<float*>(this) = scalar;
                 __m128 vecY = _mm_shuffle_ps(vecOut, vecOut, 0x55);  // src: GUESS (low)
                 _mm_store_ss(&scalar, vecY);
-                *(float*)&this->unk04 = scalar;
+                *(float*)&this->errorTranslationY = scalar;
                 __m128 vecZ = _mm_shuffle_ps(vecOut, vecOut, 0xAA);  // src: GUESS (low)
                 _mm_store_ss(&scalar, vecZ);
                 *reinterpret_cast<float*>((char*)((Struct_1407dda40_outState_2*)this)->unk08) = scalar;
                 char* resultPtr = hkbFootIkDriver_getHitSomething(graph->characterInstance.unk40, &scalar);  // src: GUESS (low)
-                this->unk22 = (*resultPtr != 0);
+                this->hitSomething = (*resultPtr != 0);
                 *reinterpret_cast<unsigned short*>((char*)((Struct_1407dda40_outState_2*)this)->unk20) = 0x101;
             }
         } else {
             this->translError = BShkbAnimationGraph_GetVariableImpl_d35a0(graph, &g_strMErrorOutTranslation, this);
-            this->unk21 = BShkbAnimationGraph_GetVariableValue_Thunk(graph, &g_strMAlignWithGroundRotation, &this->unk10);
-            this->unk22 = 1;
+            this->hasAlignRotation = BShkbAnimationGraph_GetVariableValue_Thunk(graph, &g_strMAlignWithGroundRotation, &this->unk10);
+            this->hitSomething = 1;
         }
     }
     return 0;

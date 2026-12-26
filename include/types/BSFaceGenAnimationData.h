@@ -107,7 +107,7 @@ struct BSFaceGenAnimationData : public NiExtraData {
     uint32_t headBaseHeading;                 // 1AC  std::uint32_t  // src: GUESS (confidence: medium) (centre of the head heading limits; eased toward its own target)
     uint32_t headBasePitch;                   // 1B0  std::uint32_t  // src: GUESS (confidence: medium) (centre of the head pitch limits; eased toward its own target)
     uint32_t nk1B4;                           // 1B4  std::uint32_t
-    uint32_t unk1B8;                          // 1B8  std::uint32_t
+    uint32_t headPitch;                       // 1B8  std::uint32_t  // src: GUESS (confidence: medium) (current pitch stepped toward the target pitch and clamped in UpdateHeadTracking)
     float eyesHeading;                        // 1BC
     float eyesPitch;                          // 1C0
     uint32_t pad1C4;                          // 1C4  std::uint32_t
@@ -119,11 +119,11 @@ struct BSFaceGenAnimationData : public NiExtraData {
     float eyesHeadingBase;                    // 1D4
     float eyesPitchBase;                      // 1D8
     uint32_t headHeadingSpeed;                // 1DC  std::uint32_t  // src: GUESS (confidence: medium) (multiplied by delta time to limit the head heading step)
-    uint32_t unk1E0;                          // 1E0  std::uint32_t
+    uint32_t headPitchSpeed;                  // 1E0  std::uint32_t  // src: GUESS (confidence: medium) (multiplied by delta time to limit the head pitch step)
     uint32_t headBaseBlendSpeed;              // 1E4  std::uint32_t  // src: GUESS (confidence: medium) (scales the per step limit for easing base heading and pitch)
-    uint32_t unk1E8;                          // 1E8  std::uint32_t
+    uint32_t headBaseHeadingTarget;           // 1E8  std::uint32_t  // src: GUESS (confidence: medium) (BlendInLipFile eases the base head heading toward this value)
     uint32_t headBasePitchTarget;             // 1EC  std::uint32_t  // src: GUESS (confidence: medium) (value the base head pitch is eased toward when blending a lip file)
-    uint32_t unk1F0;                          // 1F0  std::uint32_t
+    uint32_t headHeadingTarget;               // 1F0  std::uint32_t  // src: GUESS (confidence: medium) (UpdateHeadTracking steps the current head heading toward it)
     uint32_t headPitchTarget;                 // 1F4  std::uint32_t  // src: GUESS (confidence: medium) (UpdateHeadTracking steps the current head pitch toward it)
     uint64_t unk1F8;                          // 1F8  std::uint64_t
     uint32_t eyesBlinkingStage;               // 200  EyesBlinkingStage
@@ -134,11 +134,11 @@ struct BSFaceGenAnimationData : public NiExtraData {
     uint16_t unk214;                          // 214  std::uint16_t
     uint8_t unk216;                           // 216  std::uint8_t
     bool hasChanged;                          // 217  // src: GUESS (confidence: high) (cleared at the start of Update, set on any change, returned by it)
-    uint8_t unk218;                           // 218  std::uint8_t
+    uint8_t isUpdatePending;                  // 218  std::uint8_t  // src: GUESS (confidence: medium) (forces UpdateFaceGenAnimation to run and is cleared when the update is done)
     uint8_t unk219;                           // 219  std::uint8_t
     uint8_t isDead;                           // 21A  std::uint8_t  // src: GUESS (confidence: medium) (when set, eyes are shut and head tracking and script values are ignored)
     uint8_t isExternalOverrideEnabled;        // 21B  std::uint8_t  // src: GUESS (confidence: medium) (SetEnabled toggles it; Update then takes all externally set keyframes)
-    uint8_t unk21C;                           // 21C  std::uint8_t
+    uint8_t wasExternalOverrideEnabled;       // 21C  std::uint8_t  // src: GUESS (confidence: high) (Update stores isExternalOverrideEnabled here and compares it on the next call)
     uint8_t unk21D;                           // 21D  std::uint8_t
     bool exprOverride;                        // 21E
     uint8_t unk21F;                           // 21F  std::uint8_t
@@ -195,7 +195,7 @@ static_assert(offsetof(BSFaceGenAnimationData, unk1A8) == 0x1A8, "BSFaceGenAnima
 static_assert(offsetof(BSFaceGenAnimationData, headBaseHeading) == 0x1AC, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, headBasePitch) == 0x1B0, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, nk1B4) == 0x1B4, "BSFaceGenAnimationData layout");
-static_assert(offsetof(BSFaceGenAnimationData, unk1B8) == 0x1B8, "BSFaceGenAnimationData layout");
+static_assert(offsetof(BSFaceGenAnimationData, headPitch) == 0x1B8, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, eyesHeading) == 0x1BC, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, eyesPitch) == 0x1C0, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, pad1C4) == 0x1C4, "BSFaceGenAnimationData layout");
@@ -207,11 +207,11 @@ static_assert(offsetof(BSFaceGenAnimationData, unk1D3) == 0x1D3, "BSFaceGenAnima
 static_assert(offsetof(BSFaceGenAnimationData, eyesHeadingBase) == 0x1D4, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, eyesPitchBase) == 0x1D8, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, headHeadingSpeed) == 0x1DC, "BSFaceGenAnimationData layout");
-static_assert(offsetof(BSFaceGenAnimationData, unk1E0) == 0x1E0, "BSFaceGenAnimationData layout");
+static_assert(offsetof(BSFaceGenAnimationData, headPitchSpeed) == 0x1E0, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, headBaseBlendSpeed) == 0x1E4, "BSFaceGenAnimationData layout");
-static_assert(offsetof(BSFaceGenAnimationData, unk1E8) == 0x1E8, "BSFaceGenAnimationData layout");
+static_assert(offsetof(BSFaceGenAnimationData, headBaseHeadingTarget) == 0x1E8, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, headBasePitchTarget) == 0x1EC, "BSFaceGenAnimationData layout");
-static_assert(offsetof(BSFaceGenAnimationData, unk1F0) == 0x1F0, "BSFaceGenAnimationData layout");
+static_assert(offsetof(BSFaceGenAnimationData, headHeadingTarget) == 0x1F0, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, headPitchTarget) == 0x1F4, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, unk1F8) == 0x1F8, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, eyesBlinkingStage) == 0x200, "BSFaceGenAnimationData layout");
@@ -222,11 +222,11 @@ static_assert(offsetof(BSFaceGenAnimationData, eyesPitchOffset) == 0x210, "BSFac
 static_assert(offsetof(BSFaceGenAnimationData, unk214) == 0x214, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, unk216) == 0x216, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, hasChanged) == 0x217, "BSFaceGenAnimationData layout");
-static_assert(offsetof(BSFaceGenAnimationData, unk218) == 0x218, "BSFaceGenAnimationData layout");
+static_assert(offsetof(BSFaceGenAnimationData, isUpdatePending) == 0x218, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, unk219) == 0x219, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, isDead) == 0x21A, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, isExternalOverrideEnabled) == 0x21B, "BSFaceGenAnimationData layout");
-static_assert(offsetof(BSFaceGenAnimationData, unk21C) == 0x21C, "BSFaceGenAnimationData layout");
+static_assert(offsetof(BSFaceGenAnimationData, wasExternalOverrideEnabled) == 0x21C, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, unk21D) == 0x21D, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, exprOverride) == 0x21E, "BSFaceGenAnimationData layout");
 static_assert(offsetof(BSFaceGenAnimationData, unk21F) == 0x21F, "BSFaceGenAnimationData layout");

@@ -72,8 +72,8 @@ unsigned long long* BGSTrespassEvent::Construct_140530cd0(TESObjectREFR* ref1 /*
         CreateRefHandle(&handle, ref2);
         id = handle;
     }  // src: GUESS (medium) handle from CreateRefHandle
-    self->unk04 = id;
-    self->unk10 = flags;
+    self->trespasserHandle = id;
+    self->isCrime = flags;
     ((unsigned long long*)self)[1] = (unsigned long long)value;
     return (unsigned long long*)self;
 }

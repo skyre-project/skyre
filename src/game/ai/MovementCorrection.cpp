@@ -158,7 +158,7 @@ uint64_t MovementCorrection::Write(PathingStreamSaveGame* stream /* src: GUESS (
     SKD_FN(141218cf0);
     MovementCorrection* src /* src: GUESS (medium) */ = this;
     // Leading 32-bit value at offset 0 of the source structure
-    ((void (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(stream))->DoWrite_4)(stream, src->unk00);
+    ((void (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(stream))->DoWrite_4)(stream, src->correctionType);
     float* cur = (float*)&src->unk0C;  // src: GUESS (high)
     size_t remaining = 10;  // src: GUESS (high)
     // 30 floats in 10 triplets starting at offset 0xc

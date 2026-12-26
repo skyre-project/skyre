@@ -914,8 +914,8 @@ unsigned char Pathing::FindClosePointViaNavMesh(PathingQueryObject** managerHand
                 if (m->useGoalPoint) {
                     if ((m->unk82 & 2) == 0) {
                         queryPoint[0] = m->flags;
-                        queryPoint[1] = m->unk5C;
-                        queryPoint[2] = m->unk60;
+                        queryPoint[1] = m->goalPointY;
+                        queryPoint[2] = m->goalPointZ;
                     }
                 } else {
                     Struct_1404d7ec0_last* last = (Struct_1404d7ec0_last*)(visited.data + ((unsigned long long)(visited.size - 1) << 5));  // src: GUESS (medium) (last visited entry)

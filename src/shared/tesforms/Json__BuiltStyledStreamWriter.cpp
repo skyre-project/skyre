@@ -197,7 +197,7 @@ void Json__BuiltStyledStreamWriter::unindent() {
 void Json__BuiltStyledStreamWriter::writeValue(void* a2__p) {
     SKD_FN(140a92680);
     Struct_140a92680_a2* a2 = (Struct_140a92680_a2*)a2__p;
-    if ((unsigned int)this->unk70 == 0)
+    if ((unsigned int)this->commentStyle == 0)
         return;
 
     Struct_140a92680_v4* v4 = (Struct_140a92680_v4*)a2->unk10;
@@ -213,16 +213,16 @@ void Json__BuiltStyledStreamWriter::writeValue(void* a2__p) {
             {
                 StdStr tmp2;
                 tmp2.move_from(ins);
-                std_Insert_string(this->unk08, tmp2.c_str(), tmp2.size);
+                std_Insert_string(this->output, tmp2.c_str(), tmp2.size);
             }
         }
         v4 = (Struct_140a92680_v4*)a2->unk10;
     }
 
     if (v4 && v4->unk10) {
-        if (this->unk60) {
-            StdStr* prefix = (StdStr*)&this->unk28;
-            std::ostream* os = (std::ostream*)std_write_78a60(this->unk08, 0x0A);
+        if (this->indentationSize) {
+            StdStr* prefix = (StdStr*)&this->indentString;
+            std::ostream* os = (std::ostream*)std_write_78a60(this->output, 0x0A);
             const char* pstr = prefix->buf;
             uint64_t plen = prefix->size;
             if (prefix->res >= 0x10)
@@ -247,6 +247,6 @@ void Json__BuiltStyledStreamWriter::writeValue(void* a2__p) {
             s2 = str_141b58020;
         }
         std_string_assign_0d1b0(&tmp3.s, s2, len2);
-        std_Insert_string(this->unk08, tmp3.s.c_str(), tmp3.s.size);
+        std_Insert_string(this->output, tmp3.s.c_str(), tmp3.s.size);
     }
 }

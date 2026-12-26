@@ -18,22 +18,22 @@ struct CombatGroupRecord {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
     unsigned char _pad_0[0x4];
-    int32_t unk04;                            // 04  std::int32_t
+    int32_t groupID;                          // 04  std::int32_t  // src: GUESS (confidence: high) (the group constructor stores the manager's next group ID here; saved with the player)
     void* items;                              // 08  // src: GUESS (confidence: medium) +0x8 (old: unk08)
     unsigned char _pad_10[0x8];
     uint32_t count;                           // 18  std::uint32_t  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     unsigned char _pad_1C[0x4];
     void* owner;                              // 20  // src: GUESS (confidence: medium) +0x20 (old: unk20)
     unsigned char _pad_28[0x8];
-    uint32_t unk30;                           // 30  std::uint32_t
+    uint32_t memberCount;                     // 30  std::uint32_t  // src: GUESS (confidence: high) (loop bound over the group's member handles checked for hostility)
     unsigned char _pad_34[0x4];
 
     // ---- class methods (classhdr.py) ----
 };
 
 static_assert(sizeof(CombatGroupRecord) == 0x38, "CombatGroupRecord layout");
-static_assert(offsetof(CombatGroupRecord, unk04) == 0x04, "CombatGroupRecord layout");
+static_assert(offsetof(CombatGroupRecord, groupID) == 0x04, "CombatGroupRecord layout");
 static_assert(offsetof(CombatGroupRecord, items) == 0x08, "CombatGroupRecord layout");
 static_assert(offsetof(CombatGroupRecord, count) == 0x18, "CombatGroupRecord layout");
 static_assert(offsetof(CombatGroupRecord, owner) == 0x20, "CombatGroupRecord layout");
-static_assert(offsetof(CombatGroupRecord, unk30) == 0x30, "CombatGroupRecord layout");
+static_assert(offsetof(CombatGroupRecord, memberCount) == 0x30, "CombatGroupRecord layout");

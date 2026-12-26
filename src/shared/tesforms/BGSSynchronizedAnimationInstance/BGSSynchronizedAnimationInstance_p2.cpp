@@ -945,7 +945,7 @@ void BGSSynchronizedAnimationInstance::addCharacterToSceneImpl() {
         PlaceOthers(participants, lead);
         AlignPlayer(participants);
     }
-    this->unk98 = appTimer;
+    this->sceneStartTime = appTimer;
 }
 
 // sub_14054d7a0  name: BGSSynchronizedAnimationInstance::PrintDebugText  // src: FO4_PDB (?PrintDebugText@BGSSynchronizedAnimationInstance@@QEBAXAEAVIDebugText@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 11.8)

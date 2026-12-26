@@ -32,8 +32,8 @@ struct _A0x76f1ac9e__RefreshEnchantedWeaponsVisitor : public InventoryChanges__I
 
     // flat union member was: const _A0x76f1ac9e__RefreshEnchantedWeaponsVisitor_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* actor;                              // 08  // src: GUESS (confidence: high) (passed as the Actor to Actor_RefreshChargeExtra)
 };
 
 static_assert(sizeof(_A0x76f1ac9e__RefreshEnchantedWeaponsVisitor) == 0x10, "_A0x76f1ac9e__RefreshEnchantedWeaponsVisitor layout");
-static_assert(offsetof(_A0x76f1ac9e__RefreshEnchantedWeaponsVisitor, unk08) == 0x08, "_A0x76f1ac9e__RefreshEnchantedWeaponsVisitor layout");
+static_assert(offsetof(_A0x76f1ac9e__RefreshEnchantedWeaponsVisitor, actor) == 0x08, "_A0x76f1ac9e__RefreshEnchantedWeaponsVisitor layout");

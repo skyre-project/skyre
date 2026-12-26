@@ -44,7 +44,7 @@ struct _A0x3d37f7d5__BSResourceAssetLoader : public hkbAssetLoader {
     uint32_t unk58;                           // 58  std::uint32_t
     unsigned char _pad_5C[0x4];
     uint64_t unk60;                           // 60  std::uint64_t
-    void* unk68;                              // 68
+    void* lastLoadedAsset;                    // 68  // src: GUESS (confidence: medium) (its handle is copied by ReplicateLastLoadedHandle)
     uint8_t unk70[16];                        // 70  std::uint8_t [0x10]
     uint8_t unk80;                            // 80  std::uint8_t
     bool unk81;                               // 81
@@ -65,7 +65,7 @@ static_assert(offsetof(_A0x3d37f7d5__BSResourceAssetLoader, unk48) == 0x48, "_A0
 static_assert(offsetof(_A0x3d37f7d5__BSResourceAssetLoader, unk50) == 0x50, "_A0x3d37f7d5__BSResourceAssetLoader layout");
 static_assert(offsetof(_A0x3d37f7d5__BSResourceAssetLoader, unk58) == 0x58, "_A0x3d37f7d5__BSResourceAssetLoader layout");
 static_assert(offsetof(_A0x3d37f7d5__BSResourceAssetLoader, unk60) == 0x60, "_A0x3d37f7d5__BSResourceAssetLoader layout");
-static_assert(offsetof(_A0x3d37f7d5__BSResourceAssetLoader, unk68) == 0x68, "_A0x3d37f7d5__BSResourceAssetLoader layout");
+static_assert(offsetof(_A0x3d37f7d5__BSResourceAssetLoader, lastLoadedAsset) == 0x68, "_A0x3d37f7d5__BSResourceAssetLoader layout");
 static_assert(offsetof(_A0x3d37f7d5__BSResourceAssetLoader, unk70) == 0x70, "_A0x3d37f7d5__BSResourceAssetLoader layout");
 static_assert(offsetof(_A0x3d37f7d5__BSResourceAssetLoader, unk80) == 0x80, "_A0x3d37f7d5__BSResourceAssetLoader layout");
 static_assert(offsetof(_A0x3d37f7d5__BSResourceAssetLoader, unk81) == 0x81, "_A0x3d37f7d5__BSResourceAssetLoader layout");

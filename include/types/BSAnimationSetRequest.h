@@ -13,10 +13,10 @@ struct BSAnimationSetRequest {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x40];
-    void* unk40;                             // 40
+    void* callback;                          // 40  // src: GUESS (confidence: medium) (receives the IAnimationSetCallbackFunctor argument of the constructor)
     uint64_t unk48;                          // 48
     uint64_t unk50;                          // 50
-    void* unk58;                             // 58
+    void* spinLock;                          // 58  // src: GUESS (confidence: medium) (receives the BSSpinLock pointer argument of the constructor)
     char unk60;                              // 60
     unsigned char unk61[0x8];                // 61
 };

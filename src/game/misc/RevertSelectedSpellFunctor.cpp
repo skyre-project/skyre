@@ -12,7 +12,7 @@ extern "C" char DAT_14191c4c8[];
 // sub_1406bbc50: forwards this->[+8] and the second arg to sub_1406d6d40 with a null 3rd arg; returns 1.
 char RevertSelectedSpellFunctor::operator()(int aeCastingSource /* name src: FO4_PDB */) {
     SKD_FN(1406bbc50);
-    Actor_SetSelectedSpell((Actor*)this->unk08, aeCastingSource, 0);
+    Actor_SetSelectedSpell((Actor*)this->actor, aeCastingSource, 0);
     return 1;
 }
 

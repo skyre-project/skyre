@@ -17,7 +17,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // sub_140980460: if sub_140983ba0(obj->+0x28, obj->+0x30) == 1, tail-dispatch vtbl[1](obj, &DAT_1432589e8); else return result.
 int LineNode::ProcessMatchedEntry() {
     SKD_FN(140980460);
-    int matchResult = sub_140983ba0(this->unk28, this->unk30);  // src: GUESS (medium)
+    int matchResult = sub_140983ba0(this->statsNode, this->unk30);  // src: GUESS (medium)
     if (matchResult == 1)
         return this->NotifyAnimationGraph(g_strUnlocked);
     return matchResult;  // src: GUESS (low)

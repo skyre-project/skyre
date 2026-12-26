@@ -411,12 +411,12 @@ long long CombatBehaviorHover::Enter() {
     }
     if (goals.size) {
         char* path = sub_1408edbf0((char*)actor, &goals, 3);
-        NiAssign(&*(char**)&slots->unk00, path);
-        CombatPath_Start((char*)slots->unk00);
+        NiAssign(&*(char**)&slots->path, path);
+        CombatPath_Start((char*)slots->path);
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         CombatDisableActionController* p = (CombatDisableActionController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
         if (p) p = (CombatDisableActionController*)p->Construct(actor);
-        NiAssign(&*(char**)&slots->unk08, (char*)p);
+        NiAssign(&*(char**)&slots->disableActionController, (char*)p);
     } else {
         Struct_140882580* c = (Struct_140882580*)ptr_tls6a0;
         CombatBehaviorThread_SetStatus((char*)c, true);

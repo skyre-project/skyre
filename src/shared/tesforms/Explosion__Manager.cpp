@@ -74,7 +74,7 @@ void Explosion__Manager::Add(TESObjectREFR* obj /* src: GUESS (high) */) {
             } f;  // src: GUESS (low) allocator functor
             f.vtbl = vtbl_1417e16e8;
             f.owner = arr;
-            unsigned idx = BSTArrayBase_AddUninitialized(&self->explosionCount, &f, self->unk10, 4);  // src: GUESS (low) insertion slot
+            unsigned idx = BSTArrayBase_AddUninitialized(&self->explosionCount, &f, self->explosionCapacity, 4);  // src: GUESS (low) insertion slot
             if (idx != 0xffffffffu)
                 (((Struct_1407e3610_arr*)arr)->unk00)[idx] = id;
         }

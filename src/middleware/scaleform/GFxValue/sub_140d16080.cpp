@@ -15,6 +15,6 @@ extern "C" GASCFunctionObject* sub_140d16080(GASCFunctionObject* self, void** st
     ((void**)self)[0] = vtbl_141a28558;
     ((void**)self)[4] = vtbl_141a285e0;
     void* r = GASGlobalContext_GetPrototype(*str, 7);
-    GASObject_Set_proto(&self->unk20, str, r);
+    GASObject_Set_proto(&self->objectInterfaceVtable, str, r);
     return self;
 }

@@ -20,5 +20,5 @@ void AnimationSystemUtils__GetMotionStateFunctor::sub_140549320(void* aspGraph__
     AnimationSystemUtils__GetMotionStateFunctor* self /* src: GUESS (medium) */ = this;
     Struct_140549320_handle* aspGraph /* name src: FO4_PDB */ = (Struct_140549320_handle*)aspGraph__p;
     if (aspGraph->unk00)
-        self->unk08 = sub_140bd0560(aspGraph->unk00, self->unk00);  // result stored at +8
+        self->stateFound = sub_140bd0560(aspGraph->unk00, self->unk00);  // result stored at +8
 }

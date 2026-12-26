@@ -55,10 +55,10 @@ struct BGSFootIkRaycastInterfaceDB : public BSIFootIkRaycastInterfaceDB {
 
 static_assert(sizeof(BGSFootIkRaycastInterfaceDB) == 0x58, "BGSFootIkRaycastInterfaceDB layout");
 static_assert(offsetof(BGSFootIkRaycastInterfaceDB, unk08) == 0x08, "BGSFootIkRaycastInterfaceDB layout");
-static_assert(offsetof(BGSFootIkRaycastInterfaceDB, unk1C) == 0x1C, "BGSFootIkRaycastInterfaceDB layout");
+static_assert(offsetof(BGSFootIkRaycastInterfaceDB, tableCapacity) == 0x1C, "BGSFootIkRaycastInterfaceDB layout");
 static_assert(offsetof(BGSFootIkRaycastInterfaceDB, unk20) == 0x20, "BGSFootIkRaycastInterfaceDB layout");
 static_assert(offsetof(BGSFootIkRaycastInterfaceDB, unk24) == 0x24, "BGSFootIkRaycastInterfaceDB layout");
-static_assert(offsetof(BGSFootIkRaycastInterfaceDB, unk28) == 0x28, "BGSFootIkRaycastInterfaceDB layout");
-static_assert(offsetof(BGSFootIkRaycastInterfaceDB, unk38) == 0x38, "BGSFootIkRaycastInterfaceDB layout");
+static_assert(offsetof(BGSFootIkRaycastInterfaceDB, tableSentinel) == 0x28, "BGSFootIkRaycastInterfaceDB layout");
+static_assert(offsetof(BGSFootIkRaycastInterfaceDB, tableEntries) == 0x38, "BGSFootIkRaycastInterfaceDB layout");
 static_assert(offsetof(BGSFootIkRaycastInterfaceDB, cachedRaycastData) == 0x40, "BGSFootIkRaycastInterfaceDB layout");
 static_assert(offsetof(BGSFootIkRaycastInterfaceDB, cachedRaycastDataCount) == 0x50, "BGSFootIkRaycastInterfaceDB layout");

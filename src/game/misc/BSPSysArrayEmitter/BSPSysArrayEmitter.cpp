@@ -305,17 +305,17 @@ void BSPSysArrayEmitter::ProcessClone(NiCloningProcess* arCloneData /* name src:
                                 arr = (unsigned long long)slot->avObjectData;
                                 if (raw == emptyVal) {
                                     if (*(volatile signed __int32**)(arr + offset) != emptyVal) {
-                                        (slot->unk94) += 0xFFFF;
+                                        (slot->avObjectUsedCount) += 0xFFFF;
                                     }
                                 } else {
                                     if (*(volatile signed __int32**)(arr + offset) == emptyVal) {
-                                        ++(slot->unk94);
+                                        ++(slot->avObjectUsedCount);
                                     }
                                 }
                             } else {
                                 slot->avObjectCount = count + 1;
                                 if (raw != (*(volatile signed __int32**)&NiTObjectArray_SetAtGrow_static_pNiRefObject)) {
-                                    ++(slot->unk94);
+                                    ++(slot->avObjectUsedCount);
                                 }
                                 arr = (unsigned long long)slot->avObjectData;
                             }

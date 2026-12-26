@@ -20,10 +20,10 @@ struct CombatInventoryResourceManager {
     uint64_t unk08;                          // 08
     uint32_t unk10;                          // 10
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];                // 18
+    unsigned char entryCount[0x8];           // 18  // src: GUESS (confidence: medium) (size of the array that AddEntry grows and the value lookup walks)
     void* owner;                             // 20  // src: FO4_PDB (confidence: medium) (CombatInventoryResourceManager::pOwner)
     void* inventory;                         // 28  // src: FO4_PDB (confidence: medium) (CombatInventoryResourceManager::pInventory)
     float requiredMult;                      // 30  // src: FO4_PDB (confidence: medium) (CombatInventoryResourceManager::fRequiredMult)
-    float unk34;                             // 34
+    float restoreRateMult;                   // 34  // src: GUESS (confidence: medium) (multiplies a record's restore rate in the refusal test beside requiredMult)
 };
-static_assert(offsetof(CombatInventoryResourceManager, unk34) == 0x34, "CombatInventoryResourceManager layout");
+static_assert(offsetof(CombatInventoryResourceManager, restoreRateMult) == 0x34, "CombatInventoryResourceManager layout");

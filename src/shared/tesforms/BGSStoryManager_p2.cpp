@@ -493,7 +493,7 @@ void BGSStoryManager::ClearData() {
     Struct_140534d30_entry* entry = (Struct_140534d30_entry*)self->unk40;  // src: GUESS (medium)
     unsigned remaining;  // src: GUESS (medium)
     if (entry) {
-        remaining = self->unk24;
+        remaining = self->eventNodeMapCapacity;
         if (remaining) {
             do {
                 --remaining;
@@ -503,13 +503,13 @@ void BGSStoryManager::ClearData() {
                 }
                 ++entry;
             } while (remaining);
-            remaining = self->unk24;
+            remaining = self->eventNodeMapCapacity;
         }
     } else {
-        self->unk24 = 0;
+        self->eventNodeMapCapacity = 0;
         remaining = 0;
     }
-    self->unk28 = remaining;
+    self->eventNodeMapFree = remaining;
     self->unk2C = remaining;
     self->root = 0;
 }

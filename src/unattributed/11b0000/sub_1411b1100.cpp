@@ -27,11 +27,11 @@ extern "C" PatriciaTreeNode* sub_1411b1100(PatriciaTreeNode* root /* src: GUESS 
     node->rightChild = node;
     node->unk20 = 0;
     node->unk18 = 0;
-    node->unk10 = 0;
+    node->parent = 0;
     PatriciaTreeNode* cur = root->leftChild;  // src: GUESS (medium)
     if (!cur) {
         root->leftChild = node;
-        node->unk10 = root;
+        node->parent = root;
         return nullptr;
     }
     unsigned long long key = node->blockSize;  // src: GUESS (medium)
@@ -44,7 +44,7 @@ extern "C" PatriciaTreeNode* sub_1411b1100(PatriciaTreeNode* root /* src: GUESS 
             PatriciaTreeNode* child = (PatriciaTreeNode*)slot->unk00;  // src: GUESS (medium)
             if (!child) {
                 slot->unk00 = node;
-                node->unk10 = cur;
+                node->parent = cur;
                 return nullptr;
             }
             cur = child;

@@ -27,8 +27,8 @@ struct bhkFilteredCdBodyCollector {
     // flat union member was: const bhkFilteredCdBodyCollector_vtbl* vtbl;  // classhdr: vtable access
 
     unsigned char _pad_8[0x8];
-    void* unk10;                              // 10
-    int32_t unk18;                            // 18  std::int32_t
+    void* hits;                               // 10  // src: GUESS (confidence: high) (collected entries scanned so each root collidable is added once)
+    int32_t hitCount;                         // 18  std::int32_t  // src: GUESS (confidence: high) (bounds the scan over the collected entries)
     unsigned char _pad_1C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -37,5 +37,5 @@ struct bhkFilteredCdBodyCollector {
 };
 
 static_assert(sizeof(bhkFilteredCdBodyCollector) == 0x20, "bhkFilteredCdBodyCollector layout");
-static_assert(offsetof(bhkFilteredCdBodyCollector, unk10) == 0x10, "bhkFilteredCdBodyCollector layout");
-static_assert(offsetof(bhkFilteredCdBodyCollector, unk18) == 0x18, "bhkFilteredCdBodyCollector layout");
+static_assert(offsetof(bhkFilteredCdBodyCollector, hits) == 0x10, "bhkFilteredCdBodyCollector layout");
+static_assert(offsetof(bhkFilteredCdBodyCollector, hitCount) == 0x18, "bhkFilteredCdBodyCollector layout");

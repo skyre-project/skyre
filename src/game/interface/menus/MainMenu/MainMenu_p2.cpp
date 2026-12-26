@@ -357,7 +357,7 @@ BSEventNotifyControl MainMenu::ProcessEvent(const BSSystemEvent* event_ /* src: 
         return BSEventNotifyControl::kContinue;
     }
 
-    Struct_140958340_img* img = (Struct_140958340_img*)event->unk08;  // src: GUESS (medium)
+    Struct_140958340_img* img = (Struct_140958340_img*)event->iconImage;  // src: GUESS (medium)
     char* msg = nullptr;  // src: GUESS (medium)
     if (img) {
         NiSourceTexture* texObj = (NiSourceTexture*)NiSourceTexture_Create_f3b40(&FixedStr(sGamerIconTextureName_General));  // src: GUESS (medium)

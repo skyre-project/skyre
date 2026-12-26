@@ -64,15 +64,15 @@ __int64 BSXAudio2AudioListener::SetPosition(float* newPos /* src: GUESS (high) *
     distSq = distSq + dz * dz;
     float distance = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
     float invElapsed = 1.0f / (float)elapsedMs;  // src: GUESS (medium)
-    this->unk3C = distance * invElapsed;
+    this->speed = distance * invElapsed;
     *(unsigned*)&this->listenerPosition.x = *(unsigned*)newPos;
     *(unsigned*)&this->listenerPosition.y = ((Struct_140cd8c90_newPos*)newPos)->unk04;
     *(unsigned*)&this->listenerPosition.z = ((Struct_140cd8c90_newPos*)newPos)->unk08;
     this->lastPositionTick = tick;
-    *(unsigned int*)&this->unk58 = *(unsigned*)newPos;
+    *(unsigned int*)&this->x3dPositionXY = *(unsigned*)newPos;
     ((Struct_140cd8c90_this*)this)->unk5C = ((Struct_140cd8c90_newPos*)newPos)->unk08;
     unsigned yBits = *((unsigned*)newPos + 1);  // src: GUESS (medium) raw bits of newPos[1]
-    *(unsigned int*)&this->unk60 = yBits;
+    *(unsigned int*)&this->x3dPositionZ = yBits;
     return yBits;  // src: GUESS (low)
 }
 

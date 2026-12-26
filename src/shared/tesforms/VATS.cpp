@@ -356,13 +356,13 @@ __forceinline bool UpdateShotTime(VATS* vats, Command* command) {
         return false;
     vats->safetyTime -= RealSeconds();
     bool hasHit = false;
-    if (!vats->unk79) {
+    if (!vats->isShotOver) {
         const Projectile* projectile = ShotProjectile(vats);
         hasHit = projectile && shot->data.nearTargetDistance > 0.0f && (projectile->flags & kUnk24ProjectileFlag);
     }
     if (vats->safetyTime > 0.0f && !hasHit)
         return false;
-    vats->unk79 = true;
+    vats->isShotOver = true;
     ClearTimes(vats);
     return true;
 }
@@ -556,13 +556,13 @@ __forceinline void SetTarget(VATS* vats, unsigned int target, const ShotNodes& n
 
 __forceinline void StartImageSpace(VATS* vats) {
     BGSCameraShot* shot = Shot(vats);
-    if (vats->unk60) {
-        ImageSpaceModifierInstanceForm_StartTransition(vats->unk60, shot->imageSpaceModifying, fVATSImageSpaceTransitionTime, 1.0f, shot->avObject);
+    if (vats->imageSpaceModifier) {
+        ImageSpaceModifierInstanceForm_StartTransition(vats->imageSpaceModifier, shot->imageSpaceModifying, fVATSImageSpaceTransitionTime, 1.0f, shot->avObject);
         return;
     }
-    vats->unk60 = ImageSpaceModifierInstanceForm_Trigger_a3940(shot->imageSpaceModifying, 1.0f, shot->avObject);
-    if (vats->unk60)
-        vats->unk60->flags |= 1;
+    vats->imageSpaceModifier = ImageSpaceModifierInstanceForm_Trigger_a3940(shot->imageSpaceModifying, 1.0f, shot->avObject);
+    if (vats->imageSpaceModifier)
+        vats->imageSpaceModifier->flags |= 1;
 }
 
 // Starts the shot once the command has got to the action that it shows.
@@ -645,7 +645,7 @@ __forceinline void PlayShot(VATS* vats, Command* command) {
     SetGameSpeed(g_BGSCameraShot_flag ? kAlmostZero : Shot(vats)->data.globalTimeMult);
     // The image is blurred most halfway between two shots.
     const float progress = g_BGSCameraShot_float_2 > 0.5f ? 1.0f - g_BGSCameraShot_float_2 : g_BGSCameraShot_float_2;
-    vats->unk68->strength = fVATSCamTransRBStrengthCap * progress;
+    vats->camTransitionBlur->strength = fVATSCamTransRBStrengthCap * progress;
 }
 
 __forceinline void CrouchOrStand(VATS* vats, const Command* command) {

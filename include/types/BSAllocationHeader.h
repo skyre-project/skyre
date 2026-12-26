@@ -12,9 +12,9 @@
 
 struct BSAllocationHeader {
     uint64_t unk00;                           // 00  std::uint64_t
-    uint64_t unk08;                           // 08  std::uint64_t
+    uint64_t blockSize;                       // 08  std::uint64_t  // src: GUESS (confidence: high) (set to the requested size when the read buffer block is handed out)
 };
 
 static_assert(sizeof(BSAllocationHeader) == 0x10, "BSAllocationHeader layout");
 static_assert(offsetof(BSAllocationHeader, unk00) == 0x00, "BSAllocationHeader layout");
-static_assert(offsetof(BSAllocationHeader, unk08) == 0x08, "BSAllocationHeader layout");
+static_assert(offsetof(BSAllocationHeader, blockSize) == 0x08, "BSAllocationHeader layout");

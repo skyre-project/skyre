@@ -15,9 +15,9 @@ struct ActorEquipCache {
     unsigned char _pad_8[0x8];
     void* equipSlot;                          // 10  // src: GUESS (confidence: high) (compared with left hand slot and tested for slot conflicts)
     void* unk18;                              // 18
-    char unk20;                               // 20
+    char shouldQueue;                         // 20  // src: GUESS (confidence: medium) (when set the unequip is queued instead of done at once)
     unsigned char _pad_21[0x3];
-    char unk24;                               // 24
+    char wasUnequipped;                       // 24  // src: GUESS (confidence: medium) (holds the result returned by Actor::UnequipObject)
     unsigned char _pad_25[0x3];
 };
 
@@ -25,5 +25,5 @@ static_assert(sizeof(ActorEquipCache) == 0x28, "ActorEquipCache layout");
 static_assert(offsetof(ActorEquipCache, extraList) == 0x00, "ActorEquipCache layout");
 static_assert(offsetof(ActorEquipCache, equipSlot) == 0x10, "ActorEquipCache layout");
 static_assert(offsetof(ActorEquipCache, unk18) == 0x18, "ActorEquipCache layout");
-static_assert(offsetof(ActorEquipCache, unk20) == 0x20, "ActorEquipCache layout");
-static_assert(offsetof(ActorEquipCache, unk24) == 0x24, "ActorEquipCache layout");
+static_assert(offsetof(ActorEquipCache, shouldQueue) == 0x20, "ActorEquipCache layout");
+static_assert(offsetof(ActorEquipCache, wasUnequipped) == 0x24, "ActorEquipCache layout");

@@ -26,7 +26,7 @@ struct BSDiscBootSystemUtility {
 
     // flat union member was: const BSDiscBootSystemUtility_vtbl* vtbl;     // classhdr: vtable access
 
-    uint8_t unk08;                            // 08  std::uint8_t
+    uint8_t titleID;                          // 08  std::uint8_t  // src: GUESS (confidence: medium) (filled from the string that fills leadTitleID, but only while empty)
     unsigned char _pad_9[0x3F];
     uint8_t leadTitleID[68];                  // 48  std::uint8_t [0x44]  // src: FO4_PDB (confidence: medium) BSDiscBootSystemUtility::cLeadTitleID (old: unk48)
     uint32_t parentalLevel;                   // 8C  std::uint32_t  // src: FO4_PDB +0x8C (old: unk8C)
@@ -40,7 +40,7 @@ struct BSDiscBootSystemUtility {
 };
 
 static_assert(sizeof(BSDiscBootSystemUtility) == 0x98, "BSDiscBootSystemUtility layout");
-static_assert(offsetof(BSDiscBootSystemUtility, unk08) == 0x08, "BSDiscBootSystemUtility layout");
+static_assert(offsetof(BSDiscBootSystemUtility, titleID) == 0x08, "BSDiscBootSystemUtility layout");
 static_assert(offsetof(BSDiscBootSystemUtility, leadTitleID) == 0x48, "BSDiscBootSystemUtility layout");
 static_assert(offsetof(BSDiscBootSystemUtility, parentalLevel) == 0x8C, "BSDiscBootSystemUtility layout");
 static_assert(offsetof(BSDiscBootSystemUtility, allowDiscEjectChange) == 0x90, "BSDiscBootSystemUtility layout");

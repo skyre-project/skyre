@@ -18,10 +18,10 @@ struct CombatNavmeshSearchLocation {
     float posY;                               // 14  // src: GUESS (confidence: medium) +0x14 (old: unk14)
     float posZ;                               // 18  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     unsigned char _pad_1C[0x4];
-    float unk20;                              // 20
-    float unk24;                              // 24
-    float unk28;                              // 28
-    float unk2C;                              // 2C
+    float directionX;                         // 20  // src: GUESS (confidence: medium) (negated and scaled to offset the end point of the path curve)
+    float directionY;                         // 24  // src: GUESS (confidence: medium) (negated and scaled to offset the end point of the path curve)
+    float directionZ;                         // 28  // src: GUESS (confidence: medium) (negated and scaled to offset the end point of the path curve)
+    float tangentLength;                      // 2C  // src: GUESS (confidence: medium) (a third of it offsets the end point along the direction; float max means none)
 };
 
 static_assert(sizeof(CombatNavmeshSearchLocation) == 0x30, "CombatNavmeshSearchLocation layout");
@@ -30,7 +30,7 @@ static_assert(offsetof(CombatNavmeshSearchLocation, triangleIndex) == 0x08, "Com
 static_assert(offsetof(CombatNavmeshSearchLocation, posX) == 0x10, "CombatNavmeshSearchLocation layout");
 static_assert(offsetof(CombatNavmeshSearchLocation, posY) == 0x14, "CombatNavmeshSearchLocation layout");
 static_assert(offsetof(CombatNavmeshSearchLocation, posZ) == 0x18, "CombatNavmeshSearchLocation layout");
-static_assert(offsetof(CombatNavmeshSearchLocation, unk20) == 0x20, "CombatNavmeshSearchLocation layout");
-static_assert(offsetof(CombatNavmeshSearchLocation, unk24) == 0x24, "CombatNavmeshSearchLocation layout");
-static_assert(offsetof(CombatNavmeshSearchLocation, unk28) == 0x28, "CombatNavmeshSearchLocation layout");
-static_assert(offsetof(CombatNavmeshSearchLocation, unk2C) == 0x2C, "CombatNavmeshSearchLocation layout");
+static_assert(offsetof(CombatNavmeshSearchLocation, directionX) == 0x20, "CombatNavmeshSearchLocation layout");
+static_assert(offsetof(CombatNavmeshSearchLocation, directionY) == 0x24, "CombatNavmeshSearchLocation layout");
+static_assert(offsetof(CombatNavmeshSearchLocation, directionZ) == 0x28, "CombatNavmeshSearchLocation layout");
+static_assert(offsetof(CombatNavmeshSearchLocation, tangentLength) == 0x2C, "CombatNavmeshSearchLocation layout");

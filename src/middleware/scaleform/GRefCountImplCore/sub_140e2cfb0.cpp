@@ -177,7 +177,7 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* a1, Struct_140e2cfb0_a2* a2, St
     if (!initCount)
         return;
 
-    void* heap = a1->unk48;
+    void* heap = a1->heap;
     Struct_140e2cfb0_v6* v6 = (Struct_140e2cfb0_v6*)(*(char*(__fastcall**)(void*, uint64_t, uint64_t))(*(char**)heap + 0x50))(heap, 0x50, 0);
     if (v6) {
         void* obj18_2 = a3->unk18;
@@ -244,7 +244,7 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* a1, Struct_140e2cfb0_a2* a2, St
     }
 
     uint32_t rc = v6->unk08 + 1;
-    _mm_storeu_ps((float*)&v6->unk10, _mm_loadu_ps((const float*)&a1->unk18));
+    _mm_storeu_ps((float*)&v6->unk10, _mm_loadu_ps((const float*)&a1->nominalGlyphSize));
     v6->unk08 = rc;
 
     void* oldObj = a3->unk20;
@@ -252,7 +252,7 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* a1, Struct_140e2cfb0_a2* a2, St
         GRefCountNTSImpl_Release(oldObj);
     a3->unk20 = v6;
 
-    float scale = (float)((int32_t)a1->unk18) / DAT_141a3ebd4;
+    float scale = (float)((int32_t)a1->nominalGlyphSize) / DAT_141a3ebd4;
     void* obj18_3 = a3->unk18;
     uint32_t total = (*(uint32_t(__fastcall**)(void*))(*(char**)obj18_3 + 0x70))(obj18_3);
 
@@ -275,7 +275,7 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* a1, Struct_140e2cfb0_a2* a2, St
         float y2 = bounds[3];
 
         if ((x2 - x1) > 0.0f && (y2 - y1) > 0.0f) {
-            float pad = a1->unk1C;
+            float pad = a1->glyphPadding;
             x2 = (x2 * scale) + pad;
             x1 = (x1 * scale) - pad;
             y1 = (y1 * scale) - pad;

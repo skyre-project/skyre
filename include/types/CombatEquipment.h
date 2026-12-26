@@ -21,7 +21,7 @@ struct CombatEquipment {
     char* items;                             // 00  // src: GUESS (confidence: high) (data of the array of refcounted inventory items added, searched and saved)
     uint32_t unk08;                          // 08
     unsigned char _pad_C[0x4];
-    uint32_t unk10;                          // 10
+    uint32_t itemCount;                      // 10  // src: GUESS (confidence: high) (saved as the element count ahead of the items array)
     unsigned char _pad_14[0x4];
     uint32_t slotMask;                       // 18  // src: GUESS (confidence: high) (union of the items' slot flags, tested before adding or searching)
     float totalItemScore;                    // 1C  // src: GUESS (confidence: high) (adds the score of each item counted and gates further ones by a fraction)

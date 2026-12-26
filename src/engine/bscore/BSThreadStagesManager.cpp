@@ -77,7 +77,7 @@ int BSThreadStagesManager::Reset() {
 bool BSThreadStagesManager::Test(unsigned int auiThread /* name src: FO4_PDB */, unsigned int auiStage /* name src: FO4_PDB */) {
     SKD_FN(140ec1cc0);
     BSThreadStagesManager* table /* src: GUESS (medium) */ = this;
-    Struct_140ec1cc0_entry* entry = (Struct_140ec1cc0_entry*)((void**)(table->unk08))[auiThread];  // src: GUESS (medium)
+    Struct_140ec1cc0_entry* entry = (Struct_140ec1cc0_entry*)((void**)(table->threadEntries))[auiThread];  // src: GUESS (medium)
     if (!entry)
         return true;
     HANDLE handle = ((HANDLE*)(entry->unk00))[auiStage];  // src: GUESS (medium)

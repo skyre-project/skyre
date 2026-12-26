@@ -126,7 +126,7 @@ struct BSSegmentedTriShape : public NiTriShape {
 
     void* segments;                           // 138  // src: GUESS (confidence: high) (array of 20-byte segment records, loaded, saved and cloned)
     uint32_t segmentCount;                    // 140  std::uint32_t  // src: GUESS (confidence: high) (record count read from the stream and used as the loop bound)
-    uint32_t unk144;                          // 144  std::uint32_t
+    uint32_t activeSegmentCount;              // 144  std::uint32_t  // src: GUESS (confidence: medium) (OnVisible only draws when it is above 0; reset along with segmentCount)
     uint16_t unk148;                          // 148  std::uint16_t
     unsigned char _pad_14A[0x6];
 
@@ -172,5 +172,5 @@ static_assert(offsetof(BSSegmentedTriShape, spSkinInstance) == 0x128, "BSSegment
 static_assert(offsetof(BSSegmentedTriShape, unk130) == 0x130, "BSSegmentedTriShape layout");
 static_assert(offsetof(BSSegmentedTriShape, segments) == 0x138, "BSSegmentedTriShape layout");
 static_assert(offsetof(BSSegmentedTriShape, segmentCount) == 0x140, "BSSegmentedTriShape layout");
-static_assert(offsetof(BSSegmentedTriShape, unk144) == 0x144, "BSSegmentedTriShape layout");
+static_assert(offsetof(BSSegmentedTriShape, activeSegmentCount) == 0x144, "BSSegmentedTriShape layout");
 static_assert(offsetof(BSSegmentedTriShape, unk148) == 0x148, "BSSegmentedTriShape layout");

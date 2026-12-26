@@ -4,7 +4,7 @@ extern "C" void png_error(PngReadContext* obj, const char* s);  // 1411a14b0
 extern "C" char DAT_141a9ce30[];
 
 extern "C" __int64 sub_141186a00(PngReadContext* self, __int64 a2, __int64 a3) {
-    char* p = (char*)self->unk128;
+    char* p = (char*)self->ioPtr;
     int r = (*(int (**)(char*))(*(char**)p + 0x48))(p);
     if (r < 0)
         goto fail;

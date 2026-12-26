@@ -71,15 +71,15 @@ unsigned int MovementSelectIdleUtils__SelectClosestIdleToPath::SelectBestIdle(St
     xf.pos.x = 0.0f;
     xf.pos.y = 0.0f;
     xf.pos.z = 0.0f;
-    IMovementState_GetTransform(this->unk08, (NiTransform*)&xf);
+    IMovementState_GetTransform(this->movementState, (NiTransform*)&xf);
 
-    IMovementState* obj8 = this->unk08;
+    IMovementState* obj8 = this->movementState;
     Vec3 rot = {0.0f, 0.0f, 0.0f};
     ((void (*)(void*, Vec3*))(*(IMovementState_vtbl**)obj8)->DoGetEulerAngles)(obj8, &rot);
 
     unsigned int count = itemList->unk18;
     for (unsigned int i = 0; i < count; ++i) {
-        IMovementQueryPathFollowing* obj10 = this->unk10;
+        IMovementQueryPathFollowing* obj10 = this->pathFollowing;
         size_t offset = (size_t)i * 0x68;
         char* base = (char*)itemList->unk08;
         float vx = *(float*)(base + offset + 0x0);
@@ -110,7 +110,7 @@ unsigned int MovementSelectIdleUtils__SelectClosestIdleToPath::SelectBestIdle(St
                 angle = fmodf(angle - -3.1415927f, 6.2831855f) + 3.1415927f;
             }
 
-            IMovementSelectIdle* obj18 = this->unk18;
+            IMovementSelectIdle* obj18 = this->selectIdle;
             Opaque_141235c30_itemPtr* itemPtr = (Opaque_141235c30_itemPtr*)((char*)itemList->unk08 + offset);
             Vec3 checkVec;
             checkVec.x = NiPoint3_ZERO;
@@ -132,11 +132,11 @@ unsigned int MovementSelectIdleUtils__SelectClosestIdleToPath::SelectBestIdle(St
                     float outDist = *(float*)&maxBits2;
 
                     float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((x0 * x0 + y0 * y0) + z0 * z0)));
-                    MovementUtils_ComputeSpeedForSlowDownDistance(this->unk20, this->unk24 - len, this->unk28, &outVal1, &outDist);
+                    MovementUtils_ComputeSpeedForSlowDownDistance(this->deceleration, this->unk24 - len, this->unk28, &outVal1, &outDist);
 
                     float factor = 1.0f - fTweeningMaxPercentSpeedDelta_Pathfinding;
                     if (outDist * outDist > (((x1 * x1 + y1 * y1) + z1 * z1) * factor) * factor) {
-                        IMovementQueryPathFollowing* obj10_2 = this->unk10;
+                        IMovementQueryPathFollowing* obj10_2 = this->pathFollowing;
                         float limitVal = 0.0f;
                         ((void (*)(void*, float, float*))(*(IMovementQueryPathFollowing_vtbl**)obj10_2)->GetDistanceToParameter)(obj10_2, hitParam, &limitVal);
 

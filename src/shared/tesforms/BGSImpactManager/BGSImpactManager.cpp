@@ -761,12 +761,12 @@ L7:
     _mm_lfence();
     unsigned int threadId = GetCurrentThreadId();  // src: GUESS (high) current thread id
     if (this->unk18 == threadId) {
-        if ((this->unk1C) == 1) {
+        if ((this->lockCount) == 1) {
             this->unk18 = 0;
             _mm_mfence();
-            return _InterlockedCompareExchange((volatile long*)&this->unk1C, 0, 1);
+            return _InterlockedCompareExchange((volatile long*)&this->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&this->unk1C);
+            _InterlockedDecrement((volatile long*)&this->lockCount);
         }
     }
     return threadId;  // src: GUESS (low)

@@ -34,7 +34,7 @@ int NiFilename::Splitpath(const char* FullPath) {
     SKD_FN(140eb0110);
     NiFilename* parts /* src: GUESS (medium) */ = this;
     // parts layout: [0x000] dir, [0x100] drive (3 bytes), [0x103] ext, [0x203] fname
-    return _splitpath_s(FullPath, (char*)&parts->unk100, 3, (char*)parts, 0x100, (char*)&parts->unk203, 0x100, (char*)&parts->unk103, 0x100);
+    return _splitpath_s(FullPath, (char*)&parts->drive, 3, (char*)parts, 0x100, (char*)&parts->unk203, 0x100, (char*)&parts->unk103, 0x100);
 }
 
 // sub_140eb0170  name: NiFilename::Makepath  // src: LE_MAP (?Makepath@NiFilename@@ABE_NPADI@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (folded key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)

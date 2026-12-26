@@ -21,7 +21,7 @@ extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
 void* BSFaceGenDB__BaseData::BaseData(BSResourceFaceGenBinaryFile* sourceStr /* src: FO4_PDB */ /* src: GUESS (medium) */) {
     SKD_FN(1404279d0);
     BSFaceGenDB__BaseData* result /* src: GUESS (medium) */ = this;
-    Struct_1404279d0_charsPtr* charsPtr = (Struct_1404279d0_charsPtr*)&sourceStr->unk08;  // src: GUESS (medium)
+    Struct_1404279d0_charsPtr* charsPtr = (Struct_1404279d0_charsPtr*)&sourceStr->fileName;  // src: GUESS (medium)
     result->refCount = 0;
     if (charsPtr->unk18 >= 0x10u)
         charsPtr = (Struct_1404279d0_charsPtr*)charsPtr->unk00;  // capacity >= 0x10 means the chars live on the heap

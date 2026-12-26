@@ -112,8 +112,8 @@ struct CombatGroup {
     CombatGroupDetectionListener* detectionListener; // 38  // src: FO4_PDB (confidence: medium) (CombatGroup::spDetectionListener)
     unsigned char unk40[0x8];                // 40
     unsigned char unk48[0x8];                // 48
-    float unk50;                             // 50
-    float unk54;                             // 54
+    float combatStrengthUpdateTime;          // 50  // src: GUESS (confidence: high) (set to the game timer when UpdateCombatStrength recomputes, checked for age)
+    float combatStrengthUpdateInterval;      // 54  // src: GUESS (confidence: high) (set from fCombatGroupCombatStrengthUpdateTime, delay before the next update)
     unsigned char unk58[0x58];               // 58
     unsigned char unkB0[0x8];                // B0
     unsigned char unkB8[0x8];                // B8
@@ -121,7 +121,7 @@ struct CombatGroup {
     float unkC8;                             // C8
     float unkCC;                             // CC
     float unkD0;                             // D0
-    float unkD4;                             // D4
+    float averageTargetStrength;             // D4  // src: GUESS (confidence: high) (summed combat strength of the targets divided by their number)
     int32_t searchCount;                     // D8  // src: FO4_PDB (confidence: medium) (CombatGroup::uiSearchCount)
     unsigned char _pad_DC[0x4];
     void* losGridMap;                        // E0  // src: GUESS (confidence: medium) (ref counted BSPathingLOSGridMap released by ClearSearch)
@@ -147,8 +147,8 @@ struct CombatGroup {
     uint32_t searchDoorCount;                // 148  // src: GUESS (confidence: medium) (loop bound over the entries FindSearchDoor scans)
     unsigned char _pad_14C[0x4];
     int32_t unk150;                          // 150
-    int32_t unk154;                          // 154
-    int32_t unk158;                          // 158
+    int32_t fleeingMemberCount;              // 154  // src: GUESS (confidence: medium) (UpdateCounts counts members that are fleeing and should flee)
+    int32_t nonFleeingMemberCount;           // 158  // src: GUESS (confidence: medium) (UpdateCounts counts members that are not both fleeing and due to flee)
     unsigned char unk15C[0x4];               // 15C
     uint32_t lock;                           // 160  // src: FO4_PDB (confidence: medium) (CombatGroup::Lock)
 };

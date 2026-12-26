@@ -26,12 +26,12 @@ struct ActivateChoiceMenuCallbackFunctor {
 
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t pad0C;                           // 0C  std::uint32_t
-    uint32_t unk10;                           // 10  ObjectRefHandle
-    uint32_t unk14;                           // 14  std::uint32_t
+    uint32_t targetHandle;                    // 10  ObjectRefHandle  // src: GUESS (confidence: high) (resolved to the reference that the player then activates)
+    uint32_t activateChoiceIndex;             // 14  std::uint32_t  // src: GUESS (confidence: medium) (choosing the button with this index activates the reference directly)
 };
 
 static_assert(sizeof(ActivateChoiceMenuCallbackFunctor) == 0x18, "ActivateChoiceMenuCallbackFunctor layout");
 static_assert(offsetof(ActivateChoiceMenuCallbackFunctor, _refCount) == 0x08, "ActivateChoiceMenuCallbackFunctor layout");
 static_assert(offsetof(ActivateChoiceMenuCallbackFunctor, pad0C) == 0x0C, "ActivateChoiceMenuCallbackFunctor layout");
-static_assert(offsetof(ActivateChoiceMenuCallbackFunctor, unk10) == 0x10, "ActivateChoiceMenuCallbackFunctor layout");
-static_assert(offsetof(ActivateChoiceMenuCallbackFunctor, unk14) == 0x14, "ActivateChoiceMenuCallbackFunctor layout");
+static_assert(offsetof(ActivateChoiceMenuCallbackFunctor, targetHandle) == 0x10, "ActivateChoiceMenuCallbackFunctor layout");
+static_assert(offsetof(ActivateChoiceMenuCallbackFunctor, activateChoiceIndex) == 0x14, "ActivateChoiceMenuCallbackFunctor layout");

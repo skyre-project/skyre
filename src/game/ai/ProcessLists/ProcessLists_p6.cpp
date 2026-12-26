@@ -156,7 +156,7 @@ __forceinline void StopHighProcess(Actor* actor, AIProcess* process, TESForm* go
     const unsigned char kDialogue = 0x1C;  // src: GUESS (medium)
     ReferencePointer target;
     if (const PackageProcedureNodeState* const state = (const PackageProcedureNodeState*)sub_1407220d0(process)) {
-        unsigned handle = state->unk18;
+        unsigned handle = state->targetHandle;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &target.object);
         if (Is(target.object, gone)) actor->EndInterruptPackage(0);
     } else if (package->packData.packType == kDialogue) {

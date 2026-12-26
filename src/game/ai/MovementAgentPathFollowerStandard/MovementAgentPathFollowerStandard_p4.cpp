@@ -433,7 +433,7 @@ char MovementAgentPathFollowerStandard::GetCurrentGoalFaceTarget(Struct_1411d1ff
             if (pathIndex) {
                 pathNode = (Struct_1411d1ff0_pathNode*)ARRAY_ELEMENT(Struct_1411d1ff0_unk90_el, pathData->pathNodes, (unsigned)(pathIndex - 1));
                 // a door on the way; with unkA8 set any point will do
-                if (pathNode && (pathData->unkA8 != 0 || (pathData->lastLoadedVirtualNodeIndex != pathData->unk80 - 1 && BSPathingNode_IsTeleportDoorNode((char*)pathNode))))
+                if (pathNode && (pathData->unkA8 != 0 || (pathData->lastLoadedVirtualNodeIndex != pathData->virtualNodeCount - 1 && BSPathingNode_IsTeleportDoorNode((char*)pathNode))))
                     found = true;
             }
         }

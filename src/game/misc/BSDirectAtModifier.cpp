@@ -265,7 +265,7 @@ long long BSDirectAtModifier::Update(void** context /* name src: FO4_PDB */, flo
     this->hasTarget = this->directAtTarget;
     this->timeStep = timestep;
     if (BSIDirectAtModifierSingleton_pInstanceS)
-        ((BSIDirectAtModifierSingleton*)BSIDirectAtModifierSingleton_pInstanceS)->GetTargetInfoImpl((hkbContext*)context, &this->hasTarget, &this->unkC0[0], this->userInfo);
+        ((BSIDirectAtModifierSingleton*)BSIDirectAtModifierSingleton_pInstanceS)->GetTargetInfoImpl((hkbContext*)context, &this->hasTarget, &this->targetLocation[0], this->userInfo);
     Struct_140bb6790_obj* obj = (Struct_140bb6790_obj*)*context;  // src: GUESS (low)
     Opaque_140bb6790_graph* graph = (Opaque_140bb6790_graph*)obj->unk50->unk20;  // src: GUESS (medium)
     if (graph) {

@@ -64,16 +64,16 @@ struct BSGraphics__Renderer {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x30];
-    char unk30;                              // 30
+    char wantsFullScreen;                    // 30  // src: GUESS (confidence: medium) (same byte ResizeWindow sets; gates leaving full screen on deactivation)
     unsigned char _pad_31[0x1];
     char unk32;                              // 32
     unsigned char _pad_33[0x15];
     void* device;                            // 48  // src: GUESS (confidence: high) (used as the ID3D11Device for CreateBuffer and texture creation)
-    void* unk50;                             // 50
-    uint64_t unk58;                          // 58
+    void* deviceContext;                     // 50  // src: GUESS (confidence: high) (passed with the device to CaptureTexture as the D3D11 context)
+    uint64_t windowHandle;                   // 58  // src: GUESS (confidence: high) (HWND passed to ShowWindow and compared with the foreground window)
     unsigned char _pad_60[0x10];
-    void* unk70;                             // 70
+    void* swapChain;                         // 70  // src: GUESS (confidence: high) (SetFullscreenState of the swap chain is called on it)
     unsigned char _pad_78[0x2770];
-    bool unk27E8;                            // 27E8
+    bool stencilClearValue;                  // 27E8  // src: GUESS (confidence: high) (passed as the stencil value of ClearDepthStencilView)
 };
-static_assert(offsetof(BSGraphics__Renderer, unk27E8) == 0x27E8, "BSGraphics__Renderer layout");
+static_assert(offsetof(BSGraphics__Renderer, stencilClearValue) == 0x27E8, "BSGraphics__Renderer layout");

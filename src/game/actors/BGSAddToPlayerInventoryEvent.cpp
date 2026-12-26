@@ -65,8 +65,8 @@ void* BGSAddToPlayerInventoryEvent::Construct_1405305f0(TESObjectREFR* refA /* s
         handleB = BSUntypedPointerHandle_16_10_hNull;
     }
     ((Struct_1405305f0_out_2*)out)->unk04 = handleB;
-    out->unk10 = valB;
-    out->unk18 = flagsA;
+    out->itemBaseForm = valB;
+    out->acquireType = flagsA;
     return out;
 }
 

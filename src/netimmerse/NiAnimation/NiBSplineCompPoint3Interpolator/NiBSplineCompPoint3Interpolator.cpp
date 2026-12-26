@@ -186,7 +186,7 @@ unsigned int NiBSplineCompPoint3Interpolator::Update3(float time /* src: GUESS (
     if (keyIndex != 0xffff) {
         float lerpT = (time - this->startTime) / (this->endTime - this->startTime);  // src: GUESS (medium)
         float afValues[4] /* name src: FO4_PDB */;  // name was: splineOut (GUESS medium) -- filled by sub_140f77460
-        NiBSplineData_GetCompactedValueDegree3(this->unk20, lerpT, afValues, 3, (void*)this->unk28, keyIndex,
+        NiBSplineData_GetCompactedValueDegree3(this->splineData, lerpT, afValues, 3, (void*)this->unk28, keyIndex,
                                                this->compScalarPoint3Offset, this->compScalarPoint3Range);
         // Output triple is stored with [2] written before [1] (order kept as in the binary).
         this->point3ValueX = afValues[0];

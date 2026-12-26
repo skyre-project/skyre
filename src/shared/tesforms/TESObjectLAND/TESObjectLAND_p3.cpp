@@ -680,7 +680,7 @@ TESForm* TESObjectLAND::GetMainTexture(Opaque_1402aaa70_lookupCtx* lookupCtx /* 
             ++idx;
         } while (idx < 6);
         if (bestWeight <= 1.0f - weightSum) {
-            if (this->loadedData != nullptr) form = (TESForm*)((void**)(&this->loadedData->unk4890))[(unsigned long long)blend.t];
+            if (this->loadedData != nullptr) form = (TESForm*)((void**)(&this->loadedData->quadDefaultTextures))[(unsigned long long)blend.t];
         } else if (bestIdx < 6 && this->loadedData != nullptr) {
             form = (TESForm*)((void**)(&this->loadedData->quadLayerTextures))[((unsigned long long)bestIdx + (unsigned long long)blend.t * 6)];
         }

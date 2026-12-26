@@ -40,9 +40,9 @@ struct ModelLoader {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];                // 08
+    unsigned char queuedReferences[0x8];     // 08  // src: GUESS (confidence: medium) (RemoveReferenceFromMap removes the key from this hash map)
     unsigned char unk10[0x4];                // 10
-    int32_t unk14;                           // 14
+    int32_t queuedReferenceCapacity;         // 14  // src: GUESS (confidence: medium) (minus the free count gives the references shown as loading)
     int32_t unk18;                           // 18
     unsigned char _pad_1C[0x1C];
     unsigned char unk38[0x30];               // 38
@@ -50,6 +50,6 @@ struct ModelLoader {
     uint32_t lockReferences;                 // 98  // src: FO4_PDB (confidence: medium) (ModelLoader::LockReferences)
     unsigned char _pad_9C[0x4];
     unsigned char unkA0[0x10];               // A0
-    void* unkB0;                             // B0
+    void* backgroundProcessThread;           // B0  // src: GUESS (confidence: high) (constructor starts it as thread BackgroundProcessThread)
 };
-static_assert(offsetof(ModelLoader, unkB0) == 0xB0, "ModelLoader layout");
+static_assert(offsetof(ModelLoader, backgroundProcessThread) == 0xB0, "ModelLoader layout");

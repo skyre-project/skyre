@@ -15,7 +15,7 @@ struct InventoryUtils___A0x3f954fdf__IsWornVisitor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~InventoryUtils___A0x3f954fdf__IsWornVisitor(); // slot 000 (no vtable struct)
 
-    uint32_t unk08;                           // 08  std::uint32_t
+    uint32_t categoryMask;                    // 08  std::uint32_t  // src: GUESS (confidence: medium) (ANDed with the entry's item category code before marking a match)
     uint8_t unk0C;                            // 0C  std::uint8_t
     unsigned char _pad_D[0x3];
 
@@ -25,5 +25,5 @@ struct InventoryUtils___A0x3f954fdf__IsWornVisitor {
 };
 
 static_assert(sizeof(InventoryUtils___A0x3f954fdf__IsWornVisitor) == 0x10, "InventoryUtils___A0x3f954fdf__IsWornVisitor layout");
-static_assert(offsetof(InventoryUtils___A0x3f954fdf__IsWornVisitor, unk08) == 0x08, "InventoryUtils___A0x3f954fdf__IsWornVisitor layout");
+static_assert(offsetof(InventoryUtils___A0x3f954fdf__IsWornVisitor, categoryMask) == 0x08, "InventoryUtils___A0x3f954fdf__IsWornVisitor layout");
 static_assert(offsetof(InventoryUtils___A0x3f954fdf__IsWornVisitor, unk0C) == 0x0C, "InventoryUtils___A0x3f954fdf__IsWornVisitor layout");

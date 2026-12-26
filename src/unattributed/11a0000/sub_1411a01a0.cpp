@@ -56,12 +56,12 @@ extern "C" void sub_1411a01a0(Struct_1411a01a0_png* png /* src: GUESS (high) png
     if (*(u8*)&png->unk154 & 0x80) {  // PNG_BACKGROUND
         info->colorType &= 0xfb;
         info->numTrans = 0;
-        memcpy(&info->unk6A, &png->unk268, 8);
-        info->unk72 = png->unk270;
+        memcpy(&info->background, &png->unk268, 8);
+        info->backgroundGray = png->unk270;
     }
     if ((u32)png->unk154 & 0x2000) {  // PNG_GAMMA
-        info->unk2C = png->unk294;
-        info->unk140 = png->unk414;
+        info->gamma = png->unk294;
+        info->intGamma = png->unk414;
     }
     if (((u32)png->unk154 & 0x400) && (u8)info->bitDepth == 0x10)  // PNG_16_TO_8
         info->bitDepth = 8;

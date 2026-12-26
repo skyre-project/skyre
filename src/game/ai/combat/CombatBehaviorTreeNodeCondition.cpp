@@ -37,7 +37,7 @@ void CombatBehaviorTreeNodeCondition::Enter(Struct_1408b01e0* thread /* src: GUE
         attackerState = &static_cast<ActorState&>(*attacker);
     else
         attackerState = 0;
-    if (((unsigned (*)(void*))(this->unk28))(attackerState) != this->unk30)
+    if (((unsigned (*)(void*))(this->memberFunction))(attackerState) != this->unk30)
         thread->unk148 = 1;
     CombatBehaviorThread_Ascend(thread);
 }

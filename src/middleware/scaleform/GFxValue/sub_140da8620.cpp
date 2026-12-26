@@ -38,7 +38,7 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
 extern "C" long long sub_140da8620(GASEnvironment* environment /* src: GUESS (medium) */, GASObject* a2, Struct_140da8620_a3* object /* src: GUESS (low) */) {
     char* unkF0 = (char*)&environment->StringContext_pContext;
-    char* unk20 = (char*)&a2->unk20;
+    char* unk20 = (char*)&a2->objectInterfaceVtable;
     Struct_140da8620_tmp* tmp;
     long long result;
 

@@ -1356,7 +1356,7 @@ __int64 ModelLoader::RemoveReferenceFromMap(int* key /* src: GUESS (medium) */) 
         if (tls->unk5D0) {
             char* lock = (char*)&self->lockReferences;  // src: GUESS (medium) lock embedded in self
             ((void (*)(void* lock /* src: GUESS (high) */))BSReadWriteLock_LockForWrite)(lock);
-            lockedResult = BSTHashMap_Remove_9dfa0(&self->unk08, key);  // src: GUESS (low)
+            lockedResult = BSTHashMap_Remove_9dfa0(&self->queuedReferences, key);  // src: GUESS (low)
             if (lock)
                 ((void (*)(void* lock /* src: GUESS (high) */))BSReadWriteLock_UnlockForWrite)(lock);
         }

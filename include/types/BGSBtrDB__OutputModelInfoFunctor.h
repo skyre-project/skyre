@@ -10,9 +10,9 @@ struct BGSBtrDB__OutputModelInfoFunctor {
     SKD_METHOD void sub_140511e10(void* ctxSlot__p);    // sub_140511e10
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
-    uint32_t unk08;                          // 08
+    void* entries;                           // 00  // src: GUESS (confidence: medium) (array of resource entries walked to print each model)
+    uint32_t entryCount;                     // 08  // src: GUESS (confidence: high) (loop bound over the entry array)
     unsigned char _pad_C[0x10];
-    int32_t unk1C;                           // 1C
+    int32_t lock;                            // 1C  // src: GUESS (confidence: medium) (taken as a shared lock while the entries are walked, then released)
 };
-static_assert(offsetof(BGSBtrDB__OutputModelInfoFunctor, unk1C) == 0x1C, "BGSBtrDB__OutputModelInfoFunctor layout");
+static_assert(offsetof(BGSBtrDB__OutputModelInfoFunctor, lock) == 0x1C, "BGSBtrDB__OutputModelInfoFunctor layout");

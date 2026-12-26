@@ -528,7 +528,7 @@ void CombatBehaviorGroundAttack::Update() {
     guard1.ptr = (char*)ptr1;
 
     CombatPath* curRef = (CombatPath*)slot->path;  // src: GUESS (medium)
-    if (slot->unk14 == 0.0f) {
+    if (slot->attackDuration == 0.0f) {
         if (curRef != nullptr) {
             curRef->Update();
             CombatPath* cur = (CombatPath*)slot->path;  // src: GUESS (medium)
@@ -551,8 +551,8 @@ void CombatBehaviorGroundAttack::Update() {
                     ReleaseObj((char*)subObj);
                 }
                 float res = CombatAIFormulas_CalcGroundAttackTime(guard1.ptr);  // src: GUESS (medium)
-                slot->unk10 = AITimer_fTimer;
-                slot->unk14 = res;
+                slot->attackStartTime = AITimer_fTimer;
+                slot->attackDuration = res;
             } else if (flags == 2) {
                 CombatBehaviorThread_Ascend((char*)tlsData->unk6A0);
             }
@@ -618,7 +618,7 @@ void CombatBehaviorGroundAttack::Update() {
         }
     }
 
-    if (slot->unk14 != 0.0f && (AITimer_fTimer - slot->unk10) > slot->unk14) {
+    if (slot->attackDuration != 0.0f && (AITimer_fTimer - slot->attackStartTime) > slot->attackDuration) {
         Actor* actor = (Actor*)guard1.ptr;  // src: GUESS (medium)
         if (!Actor_IsMidAction(actor)) {
             if (Actor_CanFly(actor)) {
@@ -628,7 +628,7 @@ void CombatBehaviorGroundAttack::Update() {
                     ReleaseObj((char*)cur);
                 }
                 Actor_RequestFlight(guard1.ptr);
-                slot->unk14 = 0.0f;
+                slot->attackDuration = 0.0f;
             }
         }
     }

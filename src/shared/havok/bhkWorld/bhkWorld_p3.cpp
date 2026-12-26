@@ -435,12 +435,12 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
                         } while (left);
                     }
                 }
-                if (this->unkC580) {
+                if (this->constraintsToProjectCount) {
                     __declspec(align(16)) char buf[0x90];
                     sub_1410a20d0(buf, 3);
-                    hkpConstraintProjector_project(buf, &this->unkC578, 0, 0.0f);
-                    hkReferencedObject_removeReferences((char*)this->unkC578, this->unkC580, 8);
-                    this->unkC580 = 0;
+                    hkpConstraintProjector_project(buf, &this->constraintsToProject, 0, 0.0f);
+                    hkReferencedObject_removeReferences((char*)this->constraintsToProject, this->constraintsToProjectCount, 8);
+                    this->constraintsToProjectCount = 0;
                 }
             } while (!sub_140b5b230((char*)wrapper));
         }

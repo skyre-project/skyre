@@ -10,8 +10,8 @@ struct SkyrimVM__WaitingTimerSaveFunctor {
     SKD_METHOD bool sub_1409ea950(void* saveStateRaw__p); // sub_1409ea950
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
+    void* waitingTimers;                     // 00  // src: GUESS (confidence: medium) (array of timer entries that are each saved with their stack ID)
     unsigned char _pad_8[0x8];
-    uint32_t unk10;                          // 10
+    uint32_t waitingTimerCount;              // 10  // src: GUESS (confidence: medium) (number of timer entries in the array that is saved)
 };
-static_assert(offsetof(SkyrimVM__WaitingTimerSaveFunctor, unk10) == 0x10, "SkyrimVM__WaitingTimerSaveFunctor layout");
+static_assert(offsetof(SkyrimVM__WaitingTimerSaveFunctor, waitingTimerCount) == 0x10, "SkyrimVM__WaitingTimerSaveFunctor layout");

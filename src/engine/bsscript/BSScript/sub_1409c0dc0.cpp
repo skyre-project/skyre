@@ -116,7 +116,7 @@ const int kError = 2;
 // Makes an object of the type for a thing that has none.
 __forceinline bool MakeObject(const Binding& binding, void* typeName, u64 thing, ScriptObject* object) {
     int type = 0;
-    const bool isPossible = binding.machine->GetTypeIDForScriptObject(typeName, &type) && binding.context->unk18->TypeCanBeBound(typeName, thing);
+    const bool isPossible = binding.machine->GetTypeIDForScriptObject(typeName, &type) && binding.context->bindInterface->TypeCanBeBound(typeName, thing);
     if (!isPossible) {
         char message[0x200];
         Text thingText;

@@ -728,7 +728,7 @@ long long* TESObjectLIGH::GenDynamic(long long* ref /* src: GUESS (medium) */, l
     light->unk120 = unk120;
     light->unk124 = unk124;
 
-    for (node = (Struct_140274390_plVar7*)((LightAttachParentNode*)parentNode)->unk18; node != 0; node = node->unk40) {
+    for (node = (Struct_140274390_plVar7*)((LightAttachParentNode*)parentNode)->controllers; node != 0; node = node->unk40) {
         hasAddonNodes = ((VF)(*(const NiTimeController_vtbl**)((long long*)node))->IsTransformController)((long long*)node);  // class: RECORDED (receiver seen in the original game)
         if (hasAddonNodes != '\0') {
             this->data_E0.flags |= 1;

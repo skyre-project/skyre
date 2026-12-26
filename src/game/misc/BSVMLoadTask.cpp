@@ -171,7 +171,7 @@ void BSVMLoadTask::Run_1401e80c0() {
     Mem memStorage;  // src: GUESS (medium) temp BSMemStorage, destructor releases it
     void* callArgs[2];  // src: GUESS (low) argument pair passed to sub_14148a0c0
     Opaque_1401e80c0_bufferOwner* bufferOwner = (Opaque_1401e80c0_bufferOwner*)this->buffer;  // src: GUESS (low)
-    int fieldValue = this->unk28;  // src: GUESS (low)
+    int fieldValue = this->bufferSize;  // src: GUESS (low)
     memStorage.a = 0;
     memStorage.b = 0;
     memStorage.c = 0;

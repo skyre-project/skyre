@@ -28,19 +28,19 @@ struct _A0x9a252de4__ResetElapsedTimeMatchingEffects : public MagicTarget__ForEa
 
     // flat union member was: const _A0x9a252de4__ResetElapsedTimeMatchingEffects_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* spell;                              // 08  // src: GUESS (confidence: high) (compared with the spell of each active effect before restarting it)
+    void* caster;                             // 10  // src: GUESS (confidence: high) (when set, passed to the active effect's IsCaster check)
     void* unk18;                              // 18
-    void* unk20;                              // 20
-    int32_t unk28;                            // 28  std::int32_t
+    void* source;                             // 20  // src: GUESS (confidence: high) (compared with the active effect's source when source stacking applies)
+    int32_t castingSource;                    // 28  std::int32_t  // src: GUESS (confidence: high) (compared with the active effect's casting source)
     int8_t unk2C;                             // 2C  std::int8_t
     unsigned char _pad_2D[0x3];
 };
 
 static_assert(sizeof(_A0x9a252de4__ResetElapsedTimeMatchingEffects) == 0x30, "_A0x9a252de4__ResetElapsedTimeMatchingEffects layout");
-static_assert(offsetof(_A0x9a252de4__ResetElapsedTimeMatchingEffects, unk08) == 0x08, "_A0x9a252de4__ResetElapsedTimeMatchingEffects layout");
-static_assert(offsetof(_A0x9a252de4__ResetElapsedTimeMatchingEffects, unk10) == 0x10, "_A0x9a252de4__ResetElapsedTimeMatchingEffects layout");
+static_assert(offsetof(_A0x9a252de4__ResetElapsedTimeMatchingEffects, spell) == 0x08, "_A0x9a252de4__ResetElapsedTimeMatchingEffects layout");
+static_assert(offsetof(_A0x9a252de4__ResetElapsedTimeMatchingEffects, caster) == 0x10, "_A0x9a252de4__ResetElapsedTimeMatchingEffects layout");
 static_assert(offsetof(_A0x9a252de4__ResetElapsedTimeMatchingEffects, unk18) == 0x18, "_A0x9a252de4__ResetElapsedTimeMatchingEffects layout");
-static_assert(offsetof(_A0x9a252de4__ResetElapsedTimeMatchingEffects, unk20) == 0x20, "_A0x9a252de4__ResetElapsedTimeMatchingEffects layout");
-static_assert(offsetof(_A0x9a252de4__ResetElapsedTimeMatchingEffects, unk28) == 0x28, "_A0x9a252de4__ResetElapsedTimeMatchingEffects layout");
+static_assert(offsetof(_A0x9a252de4__ResetElapsedTimeMatchingEffects, source) == 0x20, "_A0x9a252de4__ResetElapsedTimeMatchingEffects layout");
+static_assert(offsetof(_A0x9a252de4__ResetElapsedTimeMatchingEffects, castingSource) == 0x28, "_A0x9a252de4__ResetElapsedTimeMatchingEffects layout");
 static_assert(offsetof(_A0x9a252de4__ResetElapsedTimeMatchingEffects, unk2C) == 0x2C, "_A0x9a252de4__ResetElapsedTimeMatchingEffects layout");

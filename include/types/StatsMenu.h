@@ -95,7 +95,7 @@ struct StatsMenu : public IMenu {
     float cameraStartPosY;                    // 254  // src: GUESS (confidence: high) (camera world y saved at start, lerp start for the camera y)
     float cameraStartPosZ;                    // 258  // src: GUESS (confidence: high) (camera world z saved in StartCameraAnimating, lerp start in InterpolateCamera)
     float cameraEndRotation;                  // 25C  // src: GUESS (confidence: high) (quaternion built from the target matrix, used as the slerp end)
-    float unk260;                             // 260
+    float cameraEndRotationX;                 // 260  // src: GUESS (confidence: medium) (second quaternion component after cameraEndRotation in the slerp dot product)
     float unk264;                             // 264
     float unk268;                             // 268
     float cameraEndPosX;                      // 26C  // src: GUESS (confidence: high) (x of the target position in StartCameraAnimating, lerp end for the camera x)
@@ -217,7 +217,7 @@ static_assert(offsetof(StatsMenu, cameraStartPosX) == 0x250, "StatsMenu layout")
 static_assert(offsetof(StatsMenu, cameraStartPosY) == 0x254, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, cameraStartPosZ) == 0x258, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, cameraEndRotation) == 0x25C, "StatsMenu layout");
-static_assert(offsetof(StatsMenu, unk260) == 0x260, "StatsMenu layout");
+static_assert(offsetof(StatsMenu, cameraEndRotationX) == 0x260, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk264) == 0x264, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, unk268) == 0x268, "StatsMenu layout");
 static_assert(offsetof(StatsMenu, cameraEndPosX) == 0x26C, "StatsMenu layout");

@@ -300,7 +300,7 @@ void AttackBlockHandler::ProcessButton(float* buttonEvent /* src: GUESS (medium)
         }
         if (tmp.userEvent.data == ((const char*)g_pUserEvents->dualAttack.data)) {
             bool active = (tmp.value != 0.0f || tmp.heldDownSecs < 0.0f);  // src: GUESS (low)
-            this->unkBB = active;
+            this->isRightAttackHeld = active;
             this->isLeftAttackHeld = active;
             this->HandleDualAttackEvent((ButtonEvent*)&tmp);
             if (tmp.value == 0.0f && tmp.heldDownSecs >= 0.0f) {
@@ -323,7 +323,7 @@ void AttackBlockHandler::ProcessButton(float* buttonEvent /* src: GUESS (medium)
         }
         if (tmp.userEvent.data == ((const char*)g_pUserEvents->rightAttack.data)) {
             bool active = (tmp.value != 0.0f || tmp.heldDownSecs < 0.0f);  // src: GUESS (low)
-            this->unkBB = active;
+            this->isRightAttackHeld = active;
             this->ProcessButtonEvent((ButtonEvent*)&tmp);
         }
     }

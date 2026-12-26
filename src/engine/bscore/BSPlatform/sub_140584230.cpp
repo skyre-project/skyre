@@ -46,7 +46,7 @@ extern "C" bool sub_140584230(BSPlatformNamedEntryMap* owner /* src: GUESS (medi
             do {
                 BSPlatform__BSUserContent* elem = &((BSPlatform__BSUserContent*)recs->unk00)[idx];  // src: GUESS (medium)
                 if (sub_14125d340(elem) || elem->isBundle)
-                    BSTArray_AppendAndInitElement(&self->unk28, elem);
+                    BSTArray_AppendAndInitElement(&self->creations, elem);
                 ++idx;
             } while (idx < recs->unk10);
         }

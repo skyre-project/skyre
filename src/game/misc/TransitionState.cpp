@@ -112,7 +112,7 @@ int TransitionState::UpdateTargetFromCameraRef() {
     if ((char)status) {
         NiQuaternion_FromRotation(&this->startRotation, (float*)&spcameraRoot->unk48);
         // flip the quaternion when its dot with the stored one is negative
-        if ((this->unk34 * this->unk24 + this->unk30 * this->startRotation) + this->unk38 * this->unk28 + this->unk3C * this->unk2C < 0.0f) {
+        if ((this->targetRotationX * this->unk24 + this->targetRotation * this->startRotation) + this->unk38 * this->unk28 + this->unk3C * this->unk2C < 0.0f) {
             _mm_storeu_ps(&this->startRotation,
                           _mm_loadu_ps(NiQuaternion_Conjugate(&this->startRotation, scratch)));
         }
@@ -191,7 +191,7 @@ __int64 TransitionState::SetTarget(s64* newRef /* src: GUESS (medium) */, float 
         ret = ((__int64 (*)(__int64, char*))(*(TESCameraState_vtbl**)(self->rootNode))->GetTranslation)(
             (long long)self->rootNode, (char*)((Struct_1405590f0_self*)self)->unk4C);
     }
-    self->unk5C = value;
+    self->transitionDuration = value;
     return ret;  // src: GUESS (low)
 }
 
@@ -201,7 +201,7 @@ void TransitionState::Update_1405591d0(void* outRef__p) {
     SKD_FN(1405591d0);
     RefPtr* outRef /* src: GUESS (low) */ = (RefPtr*)outRef__p;
     NodePtr node;  // src: GUESS (medium)
-    float duration = this->unk5C;  // src: GUESS (medium)
+    float duration = this->duration;  // src: GUESS (medium)
     float factor;  // src: GUESS (medium)
     if (duration == 0.0f) {
         factor = 1.0f;
@@ -209,11 +209,11 @@ void TransitionState::Update_1405591d0(void* outRef__p) {
         uint32_t elapsed = appTimer - this->startTime;  // src: GUESS (medium)
         factor = (float)elapsed / duration;
     }
-    this->unk6C = factor;
+    this->transitionFactor = factor;
     if (factor > 1.0f) {
-        this->unk6C = 1.0f;
+        this->transitionFactor = 1.0f;
     } else if (factor < 0.0f) {
-        this->unk6C = 0.0f;
+        this->transitionFactor = 0.0f;
     }
 
     if (this->camera->GetCameraRoot((NiNode**)&node.ptr)) {
@@ -222,11 +222,11 @@ void TransitionState::Update_1405591d0(void* outRef__p) {
             float f[4];
         } q;  // src: GUESS (medium)
 
-        float t = this->unk6C;  // src: GUESS (medium)
+        float t = this->transitionFactor;  // src: GUESS (medium)
         if (t == 1.0f) {
-            q.vec = _mm_loadu_ps(&this->unk30);
+            q.vec = _mm_loadu_ps(&this->targetRotation);
         } else {
-            NiQuaternion_Slerp(&q.vec, t, &this->startRotation, &this->unk30);
+            NiQuaternion_Slerp(&q.vec, t, &this->startRotation, &this->targetRotation);
         }
 
         float* dst = (float*)node.ptr;  // src: GUESS (medium)
@@ -259,11 +259,11 @@ void TransitionState::Update_1405591d0(void* outRef__p) {
         ((NiAVObject*)dst)->local.rotate.entry[2][2] = 1.0f - (yy + xx);
 
         float startZ = this->startPositionZ;  // src: GUESS (medium)
-        float dz = this->unk54 - startZ;  // src: GUESS (medium)
+        float dz = this->targetPositionZ - startZ;  // src: GUESS (medium)
         float startY = this->startPositionY;  // src: GUESS (medium)
-        float dy = this->unk50 - startY;  // src: GUESS (medium)
+        float dy = this->targetPositionY - startY;  // src: GUESS (medium)
         float startX = this->startPositionX;  // src: GUESS (medium)
-        float dx = this->unk4C - startX;  // src: GUESS (medium)
+        float dx = this->targetPositionX - startX;  // src: GUESS (medium)
 
         float lenSq = (dx * dx) + (dy * dy) + (dz * dz);  // src: GUESS (low)
         float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium)
@@ -278,7 +278,7 @@ void TransitionState::Update_1405591d0(void* outRef__p) {
             dz = 0.0f;
         }
 
-        float dist = len * this->unk6C;  // src: GUESS (low)
+        float dist = len * this->transitionFactor;  // src: GUESS (low)
         float stepX = dist * dx;  // src: GUESS (low)
         float stepY = dist * dy;  // src: GUESS (low)
         float stepZ = dist * dz;  // src: GUESS (low)
@@ -291,12 +291,12 @@ void TransitionState::Update_1405591d0(void* outRef__p) {
         u64 updateArg = 0;  // src: GUESS (low)
         NiAVObject_Update((NiAVObject*)node.ptr, (NiUpdateData*)&updateArg);
 
-        this->unk60 = stepX + this->startPositionX;
-        this->unk64 = stepY + this->startPositionY;
-        this->unk68 = stepZ + this->startPositionZ;
+        this->currentPositionX = stepX + this->startPositionX;
+        this->currentPositionY = stepY + this->startPositionY;
+        this->currentPositionZ = stepZ + this->startPositionZ;
     }
 
-    if (1.0f == this->unk6C) {
+    if (1.0f == this->transitionFactor) {
         outRef->assign(this->targetState);
     }
 }

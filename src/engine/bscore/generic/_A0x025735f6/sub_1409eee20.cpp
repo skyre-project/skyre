@@ -99,7 +99,7 @@ extern "C" void sub_1409eee20(_A0x025735f6__ScriptFoundCallback* self /* src: GU
         trimmed[newLen] = '\0';
 
         TagScope tagScope(0x14);  // src: GUESS (medium) TLS alloc tag for this insert
-        SpinLockGuard tableLock((unsigned*)&self->unk08);  // src: GUESS (medium) table lock
+        SpinLockGuard tableLock((unsigned*)&self->scriptNamesLock);  // src: GUESS (medium) table lock
         TempFixedStr tmpStr(trimmed);  // src: GUESS (medium) temporary fixed string key
         BSTScatterTable_InsertIfAbsent((char*)SCATTER_BODY(&self->scriptNames), &tmpStr.data, &tmpStr.data, &ver);  // BSTScatterTable::InsertIfAbsent
     }

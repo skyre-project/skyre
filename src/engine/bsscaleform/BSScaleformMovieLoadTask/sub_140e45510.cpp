@@ -44,7 +44,7 @@ extern "C" void sub_140e45510(
             long long half = n >> 1;  // src: GUESS (medium) binary search midpoint
             StyledTextBuffer* c = (StyledTextBuffer*)(*tbl)[half + lo];  // src: GUESS (medium) chunk at midpoint [retyped c -> StyledTextBuffer: GUESS (confidence: medium), read off the code]
             unsigned long long base = (unsigned long long)c->startIndex;  // src: GUESS (medium) chunk start position
-            if (((pos < base) || (c->unk08 + base <= pos)) && (int)base - (int)pos < 0) {
+            if (((pos < base) || (c->length + base <= pos)) && (int)base - (int)pos < 0) {
                 lo = half + lo + 1;
                 half = n + (-1 - half);
             }
@@ -54,7 +54,7 @@ extern "C" void sub_140e45510(
     if (lo < (unsigned long long)self->unk20) {
         StyledTextBuffer* c = (StyledTextBuffer*)(*tbl)[lo];  // src: GUESS (medium) candidate chunk
         unsigned long long base = (unsigned long long)c->startIndex;  // src: GUESS (medium) candidate chunk start
-        if (((base <= pos) && (pos < c->unk08 + base)) || (int)base == (int)pos) {
+        if (((base <= pos) && (pos < c->length + base)) || (int)base == (int)pos) {
             idx = (long long)(int)lo;
             off = pos - ((Struct_140e45510_idx*)((*tbl)[idx]))->unk38;
             goto go;
@@ -69,7 +69,7 @@ go:
         long long* c = (long long*)(*tbl)[i];  // src: GUESS (medium) current chunk
         if (off == 0) GFxTextParagraph_SetFormat_45450((StyledTextBuffer*)c, self->unk10, visitCtx);
         if (rem == 0) break;
-        unsigned long long len = ((StyledTextBuffer*)c)->unk08;  // src: GUESS (medium) chunk length
+        unsigned long long len = ((StyledTextBuffer*)c)->length;  // src: GUESS (medium) chunk length
         if (len != 0) {
             unsigned long long last = len - 1;  // src: GUESS (medium) last unit index
             short* ps = ((c[0] == 0) || (len <= last)) ? 0 : &((short*)c[0])[last];  // src: GUESS (low) terminator probe

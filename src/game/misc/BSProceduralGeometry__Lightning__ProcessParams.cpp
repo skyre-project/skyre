@@ -91,11 +91,11 @@ int BSProceduralGeometry__Lightning__ProcessParams::LoadBinary(NiStream* ctx /* 
     int cursor;  // src: GUESS (low)
     cursor = 4;
     Step((char*)ctx, (char*)data, 4, &cursor, 4);
-    Step((char*)ctx, (char*)&data->unk04, 4, &cursor, 4);
-    Step((char*)ctx, (char*)&data->unk08, 4, &cursor, 4);
-    Step((char*)ctx, (char*)&data->unk0C, 4, &cursor, 4);
-    Step((char*)ctx, (char*)&data->unk10, 4, &cursor, 1);
-    Step((char*)ctx, (char*)&data->unk18, 1, &cursor, 1);
-    Step((char*)ctx, (char*)&data->unk19, 1, &cursor, 1);
-    return Last((char*)ctx, (char*)&data->unk1A, 1, &cursor);
+    Step((char*)ctx, (char*)&data->lengthVar, 4, &cursor, 4);
+    Step((char*)ctx, (char*)&data->width, 4, &cursor, 4);
+    Step((char*)ctx, (char*)&data->childWidthMultiplier, 4, &cursor, 4);
+    Step((char*)ctx, (char*)&data->arcOffset, 4, &cursor, 1);
+    Step((char*)ctx, (char*)&data->fadeMainBolt, 1, &cursor, 1);
+    Step((char*)ctx, (char*)&data->fadeChildBolts, 1, &cursor, 1);
+    return Last((char*)ctx, (char*)&data->animateArcOffset, 1, &cursor);
 }

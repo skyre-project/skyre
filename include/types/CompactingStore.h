@@ -23,10 +23,10 @@ struct CompactingStore {
     uint32_t blockCount;                      // 270  std::uint32_t  // src: GUESS (confidence: high) +0x270 (old: unk270)
     unsigned char _pad_274[0x4];
     int64_t totalBytes;                       // 278  std::int64_t  // src: GUESS (confidence: high) +0x278 (old: unk278)
-    int32_t unk280;                           // 280  std::int32_t
+    int32_t usedBlockCount;                   // 280  std::int32_t  // src: GUESS (confidence: high) (decremented on free; GetHeapStats adds it to free blocks to get numBlocks)
     unsigned char _pad_284[0x4];
-    int64_t unk288;                           // 288  std::int64_t
-    int32_t unk290;                           // 290  std::int32_t
+    int64_t freeBytes;                        // 288  std::int64_t  // src: GUESS (confidence: high) (grows by each freed block; GetHeapStats reports it as memFreeInBlocks)
+    int32_t freeBlockCount;                   // 290  std::int32_t  // src: GUESS (confidence: high) (GetHeapStats reports it as numFreeBlocks)
     int32_t unk294;                           // 294  std::int32_t
     uint32_t flags;                           // 298  std::uint32_t  // src: GUESS (confidence: high) +0x298 (old: unk298)
     unsigned char _pad_29C[0x4];
@@ -40,8 +40,8 @@ static_assert(offsetof(CompactingStore, unk08) == 0x08, "CompactingStore layout"
 static_assert(offsetof(CompactingStore, threadPool) == 0x268, "CompactingStore layout");
 static_assert(offsetof(CompactingStore, blockCount) == 0x270, "CompactingStore layout");
 static_assert(offsetof(CompactingStore, totalBytes) == 0x278, "CompactingStore layout");
-static_assert(offsetof(CompactingStore, unk280) == 0x280, "CompactingStore layout");
-static_assert(offsetof(CompactingStore, unk288) == 0x288, "CompactingStore layout");
-static_assert(offsetof(CompactingStore, unk290) == 0x290, "CompactingStore layout");
+static_assert(offsetof(CompactingStore, usedBlockCount) == 0x280, "CompactingStore layout");
+static_assert(offsetof(CompactingStore, freeBytes) == 0x288, "CompactingStore layout");
+static_assert(offsetof(CompactingStore, freeBlockCount) == 0x290, "CompactingStore layout");
 static_assert(offsetof(CompactingStore, unk294) == 0x294, "CompactingStore layout");
 static_assert(offsetof(CompactingStore, flags) == 0x298, "CompactingStore layout");

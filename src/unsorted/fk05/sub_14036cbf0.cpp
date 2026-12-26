@@ -118,32 +118,32 @@ extern "C" void sub_14036cbf0(Struct_14036cbf0_a1* a1, Struct_14036cbf0_a2* a2) 
             if (*p == BShkbAnimationGraph_GraphTypeName) {
                 BShkbAnimationGraph* graph = base[i];
                 AnimationGraphVariableKey* cmd = (AnimationGraphVariableKey*)a2->unk00;
-                GraphVarTypeQuery query((uint64_t)cmd->unk00);
+                GraphVarTypeQuery query((uint64_t)cmd->variableName);
                 sub_140bca0d0(graph, &query);
                 switch (query.type) {
                 case 0: {
-                    bool val = atoi((const char*)cmd->unk08) != 0;
+                    bool val = atoi((const char*)cmd->valueString) != 0;
                     graph->SetGraphVariableBool((long long*)cmd, val);
                     break;
                 }
                 case 1:
                 case 2:
                 case 3: {
-                    int val = atoi((const char*)cmd->unk08);
+                    int val = atoi((const char*)cmd->valueString);
                     graph->SetGraphVariableInt((long long*)cmd, val);
                     break;
                 }
                 case 4: {
-                    float val = atof((const char*)cmd->unk08);
+                    float val = atof((const char*)cmd->valueString);
                     graph->SetGraphVariableFloat((long long*)cmd, val);
                     break;
                 }
                 case 6:
                 case 7:
                 case 8: {
-                    float z = atof((const char*)cmd->unk18);
-                    float y = atof((const char*)cmd->unk10);
-                    float x = atof((const char*)cmd->unk08);
+                    float z = atof((const char*)cmd->valueStringZ);
+                    float y = atof((const char*)cmd->valueStringY);
+                    float x = atof((const char*)cmd->valueString);
                     float vec[4];
                     vec[0] = x;
                     vec[1] = y;

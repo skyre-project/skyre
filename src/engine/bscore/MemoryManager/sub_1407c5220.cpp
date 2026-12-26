@@ -132,9 +132,9 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
     long long startTime = BSPrecisionTimer_GetTimer();
     long long maxDuration = BSPrecisionTimer_fFrequencyMS * kFloat_4;
 
-    if (self->unk48 < 0x80u) {
-        ActorKnowledge* arr7 = (ActorKnowledge*)&self->unk38;
-        unsigned int req = self->unk30 + arr7->owner;
+    if (self->freeStateCount < 0x80u) {
+        ActorKnowledge* arr7 = (ActorKnowledge*)&self->freeStates;
+        unsigned int req = self->retiredStateCount + arr7->owner;
         unsigned int cur = arr7->_refCount;
         bool ok = true;
         if (cur < req) {
@@ -144,9 +144,9 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
             ok = BSTArrayBase_SetAllocSize(&arr7->owner, (void***)&func, cur, req, 8) != 0;
         }
         if (ok) {
-            unsigned int count = self->unk30;
+            unsigned int count = self->retiredStateCount;
             if (count != 0) {
-                RefObj** begin = (RefObj**)self->unk20;
+                RefObj** begin = (RefObj**)self->retiredStates;
                 RefObj** end = begin + count;
                 if (begin != end) {
                     do {
@@ -172,9 +172,9 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
         }
     }
 
-    RefObj** arr4 = (RefObj**)self->unk20;
+    RefObj** arr4 = (RefObj**)self->retiredStates;
     if (arr4) {
-        unsigned int count = self->unk30;
+        unsigned int count = self->retiredStateCount;
         if (count) {
             u64 n = count;
             do {
@@ -183,7 +183,7 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
                 --n;
             } while (n);
         }
-        self->unk30 = 0;
+        self->retiredStateCount = 0;
     }
 
     unsigned int qCount = self->count;
@@ -194,18 +194,18 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
             _mm_lfence();
             // spin-lock on (self + 0x1c) with owner thread id at (self + 0x18)
             if ((DWORD)self->capacity == tid) {
-                _InterlockedIncrement((volatile long*)&self->unk1C);
+                _InterlockedIncrement((volatile long*)&self->lockCount);
             } else {
                 unsigned int spins = 0;
-                if (_InterlockedCompareExchange((volatile long*)&self->unk1C, 1, 0) != 0) {
+                if (_InterlockedCompareExchange((volatile long*)&self->lockCount, 1, 0) != 0) {
                     _mm_pause();
-                    if (_InterlockedCompareExchange((volatile long*)&self->unk1C, 1, 0) != 0) {
+                    if (_InterlockedCompareExchange((volatile long*)&self->lockCount, 1, 0) != 0) {
                         DWORD sleepMs = 0;
                         for (;;) {
                             ++spins;
                             for (;;) {
                                 Sleep(sleepMs);
-                                if (_InterlockedCompareExchange((volatile long*)&self->unk1C, 1, 0) == 0)
+                                if (_InterlockedCompareExchange((volatile long*)&self->lockCount, 1, 0) == 0)
                                     goto lock_acquired;
                                 if (spins < 0x2710u)
                                     break;
@@ -255,27 +255,27 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
 
             _mm_lfence();
             if ((DWORD)self->capacity == GetCurrentThreadId()) {
-                if ((DWORD)self->unk1C == 1) {
+                if ((DWORD)self->lockCount == 1) {
                     self->capacity = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&self->unk1C, 0, 1);
+                    _InterlockedCompareExchange((volatile long*)&self->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&self->unk1C);
+                    _InterlockedDecrement((volatile long*)&self->lockCount);
                 }
             }
 
             if (!done) {
                 PtrGuard workerGuard(nullptr);
-                if (self->unk48 > 0) {
-                    RefObj** pool = (RefObj**)self->unk38;
-                    RefObj* w = pool[self->unk48 - 1];
+                if (self->freeStateCount > 0) {
+                    RefObj** pool = (RefObj**)self->freeStates;
+                    RefObj* w = pool[self->freeStateCount - 1];
                     if (w) {
                         _InterlockedIncrement(&w->refCount);
                         workerGuard.p = w;
                     }
                     DetectionState_Reset(workerGuard.p);
-                    ReleaseRef(((RefObj**)self->unk38)[self->unk48 - 1]);
-                    --self->unk48;
+                    ReleaseRef(((RefObj**)self->freeStates)[self->freeStateCount - 1]);
+                    --self->freeStateCount;
                 } else {
                     if (MemoryManager_Instance_uiinitFence != 2) {
                         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -330,7 +330,7 @@ extern "C" long long sub_1407c5220(PathingRequestHeap* self /* src: GUESS (low) 
                 }
                 PtrGuard subGuard(subObj);
                 if (subObj) {
-                    ActorKnowledge* arr4Ptr = (ActorKnowledge*)&self->unk20;
+                    ActorKnowledge* arr4Ptr = (ActorKnowledge*)&self->retiredStates;
                     IAllocatorFunctor func;
                     func.vftable = vtbl_1417e16e8;
                     func.alloc = arr4Ptr;

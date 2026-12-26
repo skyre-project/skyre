@@ -31,7 +31,7 @@ struct MagicMenuAddActiveEffectVisitor {
     ItemCard* itemCard;                       // 18
     uint64_t unk20;                           // 20  std::uint64_t
     uint8_t cardsBySpell[4];                  // 28  std::uint8_t [0x4]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (scatter table keyed by spell, holding the card and active effect)
-    uint32_t unk2C;                           // 2C  std::uint32_t
+    uint32_t cardsBySpellCapacity;            // 2C  std::uint32_t  // src: GUESS (confidence: high) (capacity minus one masks the hash into the spell table)
     unsigned char _pad_30[0x4];
     uint32_t unk34;                           // 34  std::uint32_t
     uint64_t cardsBySpellSentinel;            // 38  std::uint64_t  // src: GUESS (confidence: medium) (chain end marker compared while walking the spell table)
@@ -49,7 +49,7 @@ static_assert(offsetof(MagicMenuAddActiveEffectVisitor, effectDescription) == 0x
 static_assert(offsetof(MagicMenuAddActiveEffectVisitor, itemCard) == 0x18, "MagicMenuAddActiveEffectVisitor layout");
 static_assert(offsetof(MagicMenuAddActiveEffectVisitor, unk20) == 0x20, "MagicMenuAddActiveEffectVisitor layout");
 static_assert(offsetof(MagicMenuAddActiveEffectVisitor, cardsBySpell) == 0x28, "MagicMenuAddActiveEffectVisitor layout");
-static_assert(offsetof(MagicMenuAddActiveEffectVisitor, unk2C) == 0x2C, "MagicMenuAddActiveEffectVisitor layout");
+static_assert(offsetof(MagicMenuAddActiveEffectVisitor, cardsBySpellCapacity) == 0x2C, "MagicMenuAddActiveEffectVisitor layout");
 static_assert(offsetof(MagicMenuAddActiveEffectVisitor, unk34) == 0x34, "MagicMenuAddActiveEffectVisitor layout");
 static_assert(offsetof(MagicMenuAddActiveEffectVisitor, cardsBySpellSentinel) == 0x38, "MagicMenuAddActiveEffectVisitor layout");
 static_assert(offsetof(MagicMenuAddActiveEffectVisitor, unk40) == 0x40, "MagicMenuAddActiveEffectVisitor layout");

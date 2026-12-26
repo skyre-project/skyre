@@ -15,6 +15,6 @@ void ListenerSet::RemoveRange(int index /* src: GUESS (medium) */, unsigned int 
     if (tailCount < removeCount)
         moveCount = tailCount;
     // ArrayBase::MoveElements: shift the tail down over the removed slots (elemSize 8 = pointers).
-    BSTArrayBase_MoveItems(&this->count, this->unk00, index, elementCount - moveCount, moveCount, 8);
+    BSTArrayBase_MoveItems(&this->count, this->listeners, index, elementCount - moveCount, moveCount, 8);
     this->count -= removeCount;
 }

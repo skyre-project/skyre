@@ -44,7 +44,7 @@ unsigned int BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor::Wr
     self->argumentIndex = 0;
     self->argumentCount = mode;
     if (enabled) {
-        SaveStorageWrapper* stream = (SaveStorageWrapper*)*(char**)&self->unk10;  // src: GUESS (medium)
+        SaveStorageWrapper* stream = (SaveStorageWrapper*)*(char**)&self->storage;  // src: GUESS (medium)
         char byte = value;  // src: GUESS (medium)
         if (stream->useStreamBuffer && stream->streamBuffer) {
             if (!BSStorage_PrepareStreamBuffer(stream, 1)) {
@@ -71,7 +71,7 @@ bool BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor::Step(void*
     BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor* stateMachine /* src: GUESS (medium) */ = (BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor*)this;
     BSScript__UnlinkedTypes___A0xe61fef15__riteInstructionsFunctor* const self_ = stateMachine;
     Struct_1414dbc20_self* self = (Struct_1414dbc20_self*)stateMachine;
-    bool stillActive = *(char*)&self->unk24 && BSScript_ByteCode_Argument_WriteToStorage(context, self_->unk08, self_->unk10);  // src: GUESS (medium)
+    bool stillActive = *(char*)&self->unk24 && BSScript_ByteCode_Argument_WriteToStorage(context, self_->stringTable, self_->storage);  // src: GUESS (medium)
     *(char*)&self->unk24 = stillActive;
     if (stillActive) {
         // ONE 0xc record {int type; 8-byte value @+4} (retail rsp+0x28): sub_1414a2300 writes type and the qword at +4
@@ -86,12 +86,12 @@ bool BSScript__UnlinkedTypes___A0xe61fef15__WriteInstructionsFunctor::Step(void*
             if (self_->argumentIndex != 1)
                 goto LABEL_14;
             payload = (Struct_1414a2300*)BSScript_ByteCode_Argument_CreateIntLiteral(&record, self_->argumentCount - 2);
-            *(char*)&self->unk24 = BSScript_ByteCode_Argument_WriteToStorage(payload, self_->unk08, self_->unk10);
+            *(char*)&self->unk24 = BSScript_ByteCode_Argument_WriteToStorage(payload, self_->stringTable, self_->storage);
         } else {
             if (((kind - 0x17) & 0xFFFFFFFD) != 0 || self_->argumentIndex != 2)
                 goto LABEL_14;
             payload = (Struct_1414a2300*)BSScript_ByteCode_Argument_CreateIntLiteral(&record, self_->argumentCount - 3);
-            *(char*)&self->unk24 = BSScript_ByteCode_Argument_WriteToStorage(payload, self_->unk08, self_->unk10);
+            *(char*)&self->unk24 = BSScript_ByteCode_Argument_WriteToStorage(payload, self_->stringTable, self_->storage);
         }
         if ((unsigned)(recType - 1) <= 1)
             BSFixedString_Release(record.value);  // retail rcx = rsp+0x2c (the string at +4)

@@ -46,9 +46,9 @@ struct CombatPathT_Hover_None : public CombatPathT {
 
     // flat union member was: const CombatPathT_Hover_None_vtbl* vtbl;      // classhdr: vtable access
 
-    uint32_t unk48;                           // 48  std::uint32_t
+    uint32_t hoverPointCapacity;              // 48  std::uint32_t  // src: GUESS (confidence: medium) (capacity of the array of 0x50-byte records with a pathing location each)
     unsigned char _pad_4C[0x4];
-    uint32_t unk50;                           // 50  std::uint32_t
+    uint32_t hoverPointCount;                 // 50  std::uint32_t  // src: GUESS (confidence: medium) (size of the array of 0x50-byte records with a pathing location each)
     unsigned char _pad_54[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -73,5 +73,5 @@ static_assert(offsetof(CombatPathT_Hover_None, pathController) == 0x30, "CombatP
 static_assert(offsetof(CombatPathT_Hover_None, request) == 0x38, "CombatPathT_Hover_None layout");
 static_assert(offsetof(CombatPathT_Hover_None, unk40) == 0x40, "CombatPathT_Hover_None layout");
 static_assert(offsetof(CombatPathT_Hover_None, unk44) == 0x44, "CombatPathT_Hover_None layout");
-static_assert(offsetof(CombatPathT_Hover_None, unk48) == 0x48, "CombatPathT_Hover_None layout");
-static_assert(offsetof(CombatPathT_Hover_None, unk50) == 0x50, "CombatPathT_Hover_None layout");
+static_assert(offsetof(CombatPathT_Hover_None, hoverPointCapacity) == 0x48, "CombatPathT_Hover_None layout");
+static_assert(offsetof(CombatPathT_Hover_None, hoverPointCount) == 0x50, "CombatPathT_Hover_None layout");

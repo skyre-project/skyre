@@ -148,7 +148,7 @@ extern "C" unsigned sub_140fd4870(BSResourceLoaderContext* table /* src: GUESS (
         unsigned long long pendingNode = entry->unk10;
         if (pendingNode) {
             entry->unk10 = 0;
-            unsigned long long poolBase = (unsigned long long)(&table->unk438);
+            unsigned long long poolBase = (unsigned long long)(&table->nodePool);
             if (pendingNode >= poolBase && pendingNode < poolBase + 0x4000) {
                 BSFixedString_Release((void*)(pendingNode + 8));
                 unsigned retries = 0;  // src: GUESS (low)

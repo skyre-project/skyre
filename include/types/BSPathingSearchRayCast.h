@@ -27,7 +27,7 @@ struct BSPathingSearchRayCast {
 
     uint8_t startLocation[48];                // 08  std::uint8_t [0x30]  // src: FO4_PDB (confidence: high) BSPathingSearchRayCast::StartLocation (old: unk08)
     float endLocation;                        // 38  // src: GUESS (confidence: high) (second pathing location, BuildPath uses it as the end of the path)
-    float unk3C;                              // 3C
+    float endLocationY;                       // 3C  // src: GUESS (confidence: high) (merged into the bounds as Y beside the X at the start of endLocation)
     float unk40;                              // 40
     unsigned char _pad_44[0x24];
     void* request;                            // 68  // src: FO4_PDB +0x68 (old: unk68)
@@ -71,7 +71,7 @@ struct BSPathingSearchRayCast {
 static_assert(sizeof(BSPathingSearchRayCast) == 0xC8, "BSPathingSearchRayCast layout");
 static_assert(offsetof(BSPathingSearchRayCast, startLocation) == 0x08, "BSPathingSearchRayCast layout");
 static_assert(offsetof(BSPathingSearchRayCast, endLocation) == 0x38, "BSPathingSearchRayCast layout");
-static_assert(offsetof(BSPathingSearchRayCast, unk3C) == 0x3C, "BSPathingSearchRayCast layout");
+static_assert(offsetof(BSPathingSearchRayCast, endLocationY) == 0x3C, "BSPathingSearchRayCast layout");
 static_assert(offsetof(BSPathingSearchRayCast, unk40) == 0x40, "BSPathingSearchRayCast layout");
 static_assert(offsetof(BSPathingSearchRayCast, request) == 0x68, "BSPathingSearchRayCast layout");
 static_assert(offsetof(BSPathingSearchRayCast, type) == 0x70, "BSPathingSearchRayCast layout");

@@ -15,13 +15,13 @@ extern "C" char DAT_141840150[];
 // sub_1409e33e0: virtual-dispatch helper; optional predicate gates a final vcall, returns 1.
 long long SkyrimVM__EventRelayFunctor::Invoke(BGSRefAlias* eventData /* src: GUESS (low) */) {
     SKD_FN(1409e33e0);
-    BSScript__IVirtualMachine* obj = this->unk18;  // src: GUESS (medium)
+    BSScript__IVirtualMachine* obj = this->virtualMachine;  // src: GUESS (medium)
     BSScript__IObjectHandlePolicy* dispatcher = (BSScript__IObjectHandlePolicy*)obj->GetObjectHandlePolicy1();  // src: GUESS (low)
     void* payload = (void*)dispatcher->GetHandleForObject(0x8c, eventData);  // src: GUESS (low)
-    char** filter = (char**)this->unk20;  // src: GUESS (medium)
+    char** filter = (char**)this->eventFilter;  // src: GUESS (medium)
     // a null filter means the event is always forwarded
     if (!filter || ((unsigned char (*)(void*, void*))(*(const SkyrimVM__ISendEventFilter_vtbl**)filter)->ObjectPasses)(filter, payload)) {
-        this->unk18->SendEvent((uint64_t)payload, &this->unk08, this->unk10);
+        this->virtualMachine->SendEvent((uint64_t)payload, &this->unk08, this->unk10);
     }
     return 1;
 }

@@ -66,7 +66,7 @@ extern "C" char sub_140d13c50(GASPrototypeBase* self, GASObject* pthis, GASStrin
             }
         }
     }
-    char* obj = (char*)&pthis->unk20;
+    char* obj = (char*)&pthis->objectInterfaceVtable;
     char* vt = *(char**)obj;
     propertyFlags = 3;
     *(char*)&out.p = 0xA;

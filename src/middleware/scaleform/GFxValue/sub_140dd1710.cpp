@@ -53,9 +53,9 @@ extern "C" void GASNameFunction_AddConstMembers(void** reg, long long* ctx, long
 extern "C" void** sub_140dd1710(GVClass_141a387c0* self, long long* stringContext /* src: GUESS (medium) */) {
     GASCFunctionObject_ctor_16080(self, (void**)stringContext, (void*)GASObjectProto_GlobalCtor);
     *(void**)self = DAT_141a387c0;
-    self->unk20 = DAT_141a38850;
-    GASAsBroadcaster_InitializeInstance_b95c0(stringContext, &self->unk20);
-    GASNameFunction_AddConstMembers(&self->unk20, stringContext, (long long*)DAT_141a382e0, 7);
+    self->objectInterfaceVtable = DAT_141a38850;
+    GASAsBroadcaster_InitializeInstance_b95c0(stringContext, &self->objectInterfaceVtable);
+    GASNameFunction_AddConstMembers(&self->objectInterfaceVtable, stringContext, (long long*)DAT_141a382e0, 7);
     const char* v4 = *(const char**)DAT_141a38350;
     if (v4) {
         size_t offset = 0;
@@ -74,7 +74,7 @@ extern "C" void** sub_140dd1710(GVClass_141a387c0* self, long long* stringContex
             } while (v4[position]);
             constStringNode = (Struct_140dd1710_v15*)GASStringManager_CreateConstStringNode((char*)globalContext->unk4F8, v4, position, 0);
             ++constStringNode->unk10;
-            void** obj = &self->unk20;
+            void** obj = &self->objectInterfaceVtable;
             (*(void (**)(void*, long long*, long long*, char*, unsigned char*))((char*)*obj + 0x50))(
                 obj, stringContext, (long long*)&constStringNode, v12, &propertyFlags);
             if ((constStringNode->unk10)-- == 1)

@@ -147,8 +147,8 @@ extern "C" void sub_140d951c0(Struct_140d951c0* a1, const GFxTextHighlightInfo* 
         Obj* nameNode = (Obj*)GASStringManager_CreateConstStringNode(pool2, "underlineStyle", 14, 0);
         ++nameNode->refCount;
 
-        (*(void (**)(char*, char*, Obj**, GASValue*, char*))((Struct_140d951c0_unk20*)obj->unk20)->unk50)(
-            (char*)&obj->unk20,
+        (*(void (**)(char*, char*, Obj**, GASValue*, char*))((Struct_140d951c0_unk20*)obj->objectInterfaceVtable)->unk50)(
+            (char*)&obj->objectInterfaceVtable,
             (char*)&ctx2->unkF0,
             &nameNode,
             &val,
@@ -174,8 +174,8 @@ after_style:
         Obj* nameNode = (Obj*)GASStringManager_CreateConstStringNode(pool, "underlineColor", 14, 0);
         ++nameNode->refCount;
 
-        (*(void (**)(char*, char*, Obj**, GASValue*, char*))((Struct_140d951c0_unk20*)obj->unk20)->unk50)(
-            (char*)&obj->unk20,
+        (*(void (**)(char*, char*, Obj**, GASValue*, char*))((Struct_140d951c0_unk20*)obj->objectInterfaceVtable)->unk50)(
+            (char*)&obj->objectInterfaceVtable,
             (char*)&ctx2->unkF0,
             &nameNode,
             &val,
@@ -198,8 +198,8 @@ after_style:
         Obj* nameNode = (Obj*)GASStringManager_CreateConstStringNode(pool, "backgroundColor", 15, 0);
         ++nameNode->refCount;
 
-        (*(void (**)(char*, char*, Obj**, GASValue*, char*))((Struct_140d951c0_unk20*)obj->unk20)->unk50)(
-            (char*)&obj->unk20,
+        (*(void (**)(char*, char*, Obj**, GASValue*, char*))((Struct_140d951c0_unk20*)obj->objectInterfaceVtable)->unk50)(
+            (char*)&obj->objectInterfaceVtable,
             (char*)&ctx2->unkF0,
             &nameNode,
             &val,
@@ -222,8 +222,8 @@ after_style:
         Obj* nameNode = (Obj*)GASStringManager_CreateConstStringNode(pool, "textColor", 9, 0);
         ++nameNode->refCount;
 
-        (*(void (**)(char*, char*, Obj**, GASValue*, char*))((Struct_140d951c0_unk20*)obj->unk20)->unk50)(
-            (char*)&obj->unk20,
+        (*(void (**)(char*, char*, Obj**, GASValue*, char*))((Struct_140d951c0_unk20*)obj->objectInterfaceVtable)->unk50)(
+            (char*)&obj->objectInterfaceVtable,
             (char*)&ctx2->unkF0,
             &nameNode,
             &val,

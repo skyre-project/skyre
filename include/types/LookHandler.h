@@ -40,7 +40,7 @@ struct LookHandler : public PlayerInputHandler {
 
     // flat union member was: const LookHandler_vtbl* vtbl;                 // classhdr: vtable access
 
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t minSixaxisSampleCount;           // 10  std::uint32_t  // src: GUESS (confidence: medium) (sixaxisSampleCount must reach it before the aiming check)
     uint32_t pad14;                           // 14  std::uint32_t
     clib::SixaxisEvent sixaxisEvent;          // 18  SixaxisEvent
     float smoothedPitchDelta;                 // A8  // src: GUESS (confidence: high) (smoothed with the last value, passed to AdjustLookPitch and stored back)
@@ -61,7 +61,7 @@ static_assert(offsetof(LookHandler, inputEventHandlingEnabled) == 0x08, "LookHan
 static_assert(offsetof(LookHandler, pad09) == 0x09, "LookHandler layout");
 static_assert(offsetof(LookHandler, pad0A) == 0x0A, "LookHandler layout");
 static_assert(offsetof(LookHandler, pad0C) == 0x0C, "LookHandler layout");
-static_assert(offsetof(LookHandler, unk10) == 0x10, "LookHandler layout");
+static_assert(offsetof(LookHandler, minSixaxisSampleCount) == 0x10, "LookHandler layout");
 static_assert(offsetof(LookHandler, pad14) == 0x14, "LookHandler layout");
 static_assert(offsetof(LookHandler, sixaxisEvent) == 0x18, "LookHandler layout");
 static_assert(offsetof(LookHandler, smoothedPitchDelta) == 0xA8, "LookHandler layout");

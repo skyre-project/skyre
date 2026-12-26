@@ -131,7 +131,7 @@ extern "C" char sub_14020fb00(DirTreeNode* tree /* src: GUESS (high) */, char* p
         }
         if (inserted) {
         done:
-            ++tree->unk18;
+            ++tree->entryCount;
         }
         return inserted;  // src: GUESS (low)
     }

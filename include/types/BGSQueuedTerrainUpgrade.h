@@ -36,7 +36,7 @@ struct BGSQueuedTerrainUpgrade : public BGSQueuedTerrainUpdate {
 
     // flat union member was: const BGSQueuedTerrainUpgrade_vtbl* vtbl;     // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* terrainNode;                        // 08  // src: GUESS (confidence: high) (the node given to the constructor, later passed to UnloadData)
     uint32_t unk10;                           // 10  std::uint32_t
     uint8_t isCancelled;                      // 14  std::uint8_t  // src: GUESS (confidence: medium) (cleared at creation, set at the end of Cancel)
     unsigned char _pad_15[0x3];
@@ -52,7 +52,7 @@ struct BGSQueuedTerrainUpgrade : public BGSQueuedTerrainUpdate {
 };
 
 static_assert(sizeof(BGSQueuedTerrainUpgrade) == 0x38, "BGSQueuedTerrainUpgrade layout");
-static_assert(offsetof(BGSQueuedTerrainUpgrade, unk08) == 0x08, "BGSQueuedTerrainUpgrade layout");
+static_assert(offsetof(BGSQueuedTerrainUpgrade, terrainNode) == 0x08, "BGSQueuedTerrainUpgrade layout");
 static_assert(offsetof(BGSQueuedTerrainUpgrade, unk10) == 0x10, "BGSQueuedTerrainUpgrade layout");
 static_assert(offsetof(BGSQueuedTerrainUpgrade, isCancelled) == 0x14, "BGSQueuedTerrainUpgrade layout");
 static_assert(offsetof(BGSQueuedTerrainUpgrade, newChunks) == 0x18, "BGSQueuedTerrainUpgrade layout");

@@ -103,8 +103,8 @@ __forceinline void SetColorMember(
     unsigned long long* s = GASStringManager_CreateConstStringNode(((Struct_SetColorMember_psc*)sc)->unk4F8, name, 2, 0);
     *pStrSlot = s;
     ++((Struct_SetColorMember_SetColorMember*)s)->unk10;
-    (*(void (**)(char*, char*, unsigned long long**, GASVal*, char*))(*(char**)&((GASObject*)obj)->unk20 + 0x50))(
-        (char*)&((GASObject*)obj)->unk20, psc, pStrSlot, pValSlot, pPropFlags);
+    (*(void (**)(char*, char*, unsigned long long**, GASVal*, char*))(*(char**)&((GASObject*)obj)->objectInterfaceVtable + 0x50))(
+        (char*)&((GASObject*)obj)->objectInterfaceVtable, psc, pStrSlot, pValSlot, pPropFlags);
     unsigned long long* s2 = *pStrSlot;
     if (--((Struct_SetColorMember_pStrSlot*)s2)->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)s2);

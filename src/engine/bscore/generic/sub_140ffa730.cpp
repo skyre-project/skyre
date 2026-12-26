@@ -39,11 +39,11 @@ struct Guard {
 extern "C" __int64 sub_140ffa730(_A0x75def1f1__LogWriteThread* a1) {
     _A0x75def1f1__LogWriteThread* const self_ = a1;
     _A0x75def1f1__LogWriteThread* self = a1;
-    if (self->unk50) {
+    if (self->isRunning) {
         do {
             DWORD threadId = GetCurrentThreadId();  // src: GUESS (medium)
             _mm_lfence();
-            Lk* volatile lk = (Lk*)&self->unk54;  // src: GUESS (medium)
+            Lk* volatile lk = (Lk*)&self->logBuffersLock;  // src: GUESS (medium)
             if (lk->owner == threadId) {
                 // re-entrant acquire by the owning thread
                 _InterlockedIncrement(&lk->count);
@@ -76,15 +76,15 @@ extern "C" __int64 sub_140ffa730(_A0x75def1f1__LogWriteThread* a1) {
                     if (entry) {
                         DWORD entryKey = entry->capacity;  // src: GUESS (low)
                         Guard entryGuard;  // src: GUESS (medium)
-                        BSAutoLock_BSSpinLock_ctor(&entryGuard.p, &entry->unk18);
+                        BSAutoLock_BSSpinLock_ctor(&entryGuard.p, &entry->lock);
                         BSLog_FlushBufferToFile(entry, entryKey, 0);
                     }
                     ++callbackIdx;
                 } while (callbackIdx < self_->logBufferCount);
             }
-            ReleaseLk((Lk*)&self->unk54);
+            ReleaseLk((Lk*)&self->logBuffersLock);
             Sleep(1);
-        } while ((char)self->unk50);
+        } while ((char)self->isRunning);
         self->unk51 = 0;
     } else {
         self->unk51 = 0;

@@ -13,7 +13,7 @@ struct CombatBehaviorCastConcentrationSpell {
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */); // sub_1408b5730
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    float unk00;                             // 00
+    float timerStartTime;                    // 00  // src: GUESS (confidence: medium) (set to the AI timer; Update waits for the duration after it)
     int32_t unk04;                           // 04
     uint8_t dualCast;                        // 08  // src: FO4_PDB (confidence: medium) (CombatBehaviorCastConcentrationSpell::bDualCast)
 };

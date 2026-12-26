@@ -934,14 +934,14 @@ unsigned int CombatBehaviorThread::Load(BGSLoadGameBuffer* apLoadGameBuffer /* n
 void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */) {
     SKD_FN(140873750);
     CombatBehaviorTreeNodeData* self /* src: GUESS (medium) */ = (CombatBehaviorTreeNodeData*)this;
-    BGSLoadGameBuffer_LoadDataEndian(stream, &self->unk154, 4u, 4u);
-    unsigned* field148 = (unsigned*)&self->unk148;  // src: GUESS (low) header flags word
+    BGSLoadGameBuffer_LoadDataEndian(stream, &self->threadID, 4u, 4u);
+    unsigned* field148 = (unsigned*)&self->status;  // src: GUESS (low) header flags word
     BGSLoadGameBuffer_LoadDataEndian(stream, field148, 4u, 4u);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &self->unk14C, 4u, 4u);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &self->state, 4u, 4u);
     unsigned* field150 = &self->flags;  // src: GUESS (low) header flags word
     BGSLoadGameBuffer_LoadDataEndian(stream, field150, 4u, 4u);
 
-    unsigned saved14c = self->unk14C;
+    unsigned saved14c = self->state;
     unsigned childCount = stream->ReadVarCount();  // src: GUESS (medium) count read from stream
 
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
@@ -952,10 +952,10 @@ void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (hig
     unsigned childIndex = 0;  // src: GUESS (medium) loop counter over children
     if (childCount) {
         while (1) {
-            self->unk140 = self->unk138;
+            self->previousNode = self->currentNode;
             FixedStr nameStr;  // src: GUESS (medium) child name read from stream
             stream->LoadStringA_140637c30(&nameStr.data);
-            void* parentNode = self->unk140;  // src: GUESS (medium) current parent node
+            void* parentNode = self->previousNode;  // src: GUESS (medium) current parent node
             __int64 childRef = 0;  // src: GUESS (medium) resolved child node
             if (!parentNode || (childRef = CombatBehaviorTreeNode_FindChild(parentNode, &nameStr.data)) == 0) {
                 if (CombatBehaviorTree_ctor_guard > tls->initThreadEpoch) {
@@ -971,18 +971,18 @@ void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (hig
                 }
                 childRef = sub_140874660(g_CombatBehaviorTreeManager_func_data, &nameStr.data);
                 if (!childRef) {
-                    void* prevNode = childIndex ? self->unk140 : nullptr;  // src: GUESS (low)
-                    Struct_140873750_curNode* curNode = (Struct_140873750_curNode*)self->unk140;  // src: GUESS (low)
-                    self->unk138 = prevNode;
+                    void* prevNode = childIndex ? self->previousNode : nullptr;  // src: GUESS (low)
+                    Struct_140873750_curNode* curNode = (Struct_140873750_curNode*)self->previousNode;  // src: GUESS (low)
+                    self->currentNode = prevNode;
                     const char* curName = curNode ? (const char*)curNode->unk08 : "Unknown";  // src: GUESS (low)
                     SaveGameWarning("Could not find child node '%s' of node '%s'", (const char*)nameStr.data, curName);
                     break;
                 }
             }
-            *(long long*)&self->unk138 = childRef;
-            unsigned nodeId = self->unk0C;  // src: GUESS (low) node id from header
-            self->unk120 = nodeId;
-            Struct_140873750_arrBase* arrBase = (Struct_140873750_arrBase*)&self->unk10;
+            *(long long*)&self->currentNode = childRef;
+            unsigned nodeId = self->stackSize;  // src: GUESS (low) node id from header
+            self->stackPos = nodeId;
+            Struct_140873750_arrBase* arrBase = (Struct_140873750_arrBase*)&self->stackFrame;
             unsigned idx;
             {
                 SmallArrFunctor fn(((char*)arrBase));
@@ -995,34 +995,34 @@ void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (hig
                 *(__int64*)(dataPtr + 8 * off) = childRef;
                 *(unsigned*)(dataPtr + 8 * off + 8) = nodeId;
             }
-            void* cur = self->unk138;
+            void* cur = self->currentNode;
             (*(void (**)(void*, char*, char*))(*(char**)cur + 0x38))(cur, (char*)self, (char*)stream);
             if (++childIndex >= childCount)
                 break;
         }
     }
 
-    self->unk140 = self->unk138;
+    self->previousNode = self->currentNode;
     *tlsSlot = oldTlsVal;
 
     if (saved14c == 2) {
         FixedStr afterStr;  // src: GUESS (low) second name read when flag is 2
         stream->LoadStringA_140637c30(&afterStr.data);
-        if (self->unk118 == childCount) {
-            void* nextNode = self->unk138;  // src: GUESS (low)
-            self->unk140 = nextNode;
+        if (self->stackFrameCount == childCount) {
+            void* nextNode = self->currentNode;  // src: GUESS (low)
+            self->previousNode = nextNode;
             __int64 resolvedRef = 0;  // src: GUESS (low)
             if (nextNode)
                 resolvedRef = CombatBehaviorTreeNode_FindChild(nextNode, &afterStr.data);
-            *(long long*)&self->unk138 = resolvedRef;
+            *(long long*)&self->currentNode = resolvedRef;
             if (!resolvedRef) {
                 Struct_140874660* rootNode = (Struct_140874660*)CombatBehaviorTreeManager_func();  // src: GUESS (low)
-                *(long long*)&self->unk138 = sub_140874660((char*)rootNode, &afterStr.data);
+                *(long long*)&self->currentNode = sub_140874660((char*)rootNode, &afterStr.data);
             }
         }
     }
 
-    unsigned count118 = self->unk118;  // src: GUESS (low)
+    unsigned count118 = self->stackFrameCount;  // src: GUESS (low)
     if (count118 != childCount) {
         if (*field148 <= 1u)
             *field148 = 1;
@@ -1031,7 +1031,7 @@ void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (hig
             *field150 = flags;
             if (((flags >> 1) & 1) == 0) {
                 CombatBehaviorController_QueueThread((char*)self->behavior, (long long)self);
-                count118 = self->unk118;
+                count118 = self->stackFrameCount;
             }
         }
         if (!count118) {

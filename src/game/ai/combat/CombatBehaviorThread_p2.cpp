@@ -524,14 +524,14 @@ void CombatBehaviorThread::Unsuspend() {
     if (!parent || ((parent->flags >> 1) & 1) == 0) {
         self->flags &= ~2u;  // clear the dirty bit before walking children
         unsigned i = 0;  // src: GUESS (medium)
-        if (self->unk190) {
+        if (self->childCount) {
             do {
                 char* childArray = (char*)&self->owner;  // src: GUESS (low)
-                if (self->unk168 >= 0)
+                if (self->childrenCapacity >= 0)
                     childArray = (char*)self->owner;  // inline storage vs. heap-allocated array
                 sub_140873220((CombatBehaviorTreeNodeData*)(*(char**)(childArray + 8 * i)));
                 i = i + 1;
-            } while (i < self->unk190);
+            } while (i < self->childCount);
         }
         if ((*(unsigned char*)&self->flags & 1) == 0) {
             CombatBehaviorController_QueueThread(self->behavior, self);  // notify the owner that this node was processed

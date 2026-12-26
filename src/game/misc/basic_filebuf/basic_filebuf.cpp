@@ -130,12 +130,12 @@ long long basic_filebuf::Construct(void* file /* src: GUESS (medium) */, int mod
         Opaque_140a74d40_Pointer* Pointer = 0;  // src: GUESS (medium) current buffer pointer returned by the CRT
         Opaque_140a74d40_Count* Count = 0;  // src: GUESS (medium) buffer count returned by the CRT
         sub_100000000000001cf(file, &Base, &Pointer, &Count);
-        this->unk18 = Base;
-        this->unk20 = Base;
+        this->getFirstPointer = Base;
+        this->putFirstPointer = Base;
         this->getNextPointer = Pointer;
-        this->unk40 = Pointer;
+        this->putNextPointer = Pointer;
         this->getCountPointer = Count;
-        this->unk58 = Count;
+        this->putCountPointer = Count;
     }
     this->unk80 = file;
     long long r = g_std_basic_ifstream_char_ctor_qword;  // src: GUESS (low) value returned to the caller

@@ -331,7 +331,7 @@ bool NavMeshSearchFitSphere::GetNodeConnections(char* searchNode /* src: GUESS (
         if (mesh != node->mesh) KeepMesh((ArraySlot*)&this->keepMeshesAround, held.p);
 
         const Point3 place = CenterOf(mesh, triangle);
-        const float fromCenter = Length(place - *(const Point3*)&this->unk160);
+        const float fromCenter = Length(place - *(const Point3*)&this->centerX);
         const float radius = this->searchRadius;
         if (!(fromCenter < radius)) continue;
         const float cost = node->cost + Length(place - node->place);
@@ -359,12 +359,12 @@ unsigned int NavMeshSearchFitSphere::IsGoalNode(char* apNode /* name src: FO4_PD
     SKD_FN(1404eb2d0);
     Buf pos((char*)&hit->data);  // src: GUESS (medium)
     bool passes = false;  // src: GUESS (high)
-    Opaque_1404eb2d0_hitActor* hitActor = (Opaque_1404eb2d0_hitActor*)this->unk190;  // src: GUESS (medium)
+    Opaque_1404eb2d0_hitActor* hitActor = (Opaque_1404eb2d0_hitActor*)this->obstacles;  // src: GUESS (medium)
     // hitActor == NULL or its sample value <= 0 means the actor-side test does not reject the hit
     if (!hitActor || !(SumAvoidanceShapeWeights((char*)hitActor, (char*)pos.v) > 0.0f)) {
         if (this->unk198) {
             // flag set: NavMesh::IsSphereClear against the fit sphere
-            passes = NavMesh_IsSphereClear(BSPathing_pInstance, (char*)pos.v, this->unk170);
+            passes = NavMesh_IsSphereClear(BSPathing_pInstance, (char*)pos.v, this->clearRadius);
             if (!passes)
                 goto done;
         } else {
@@ -374,13 +374,13 @@ unsigned int NavMeshSearchFitSphere::IsGoalNode(char* apNode /* name src: FO4_PD
             unsigned int flags = ((Struct_1404eb2d0_table_el*)table)[(size_t)index].unk0C;  // src: GUESS (low)
             // bit 9 of the table entry rejects the hit; otherwise CheckSphere decides
             if (((flags >> 9) & 1) != 0 ||
-                !sub_1411be080(BSPathing_pInstance, (char*)pos.v, this->unk170)) {
+                !sub_1411be080(BSPathing_pInstance, (char*)pos.v, this->clearRadius)) {
                 passes = false;
                 goto done;
             }
             passes = true;
         }
-        if (this->unk199) {
+        if (this->isDragonRiderLanding) {
             float center[4];  // src: GUESS (medium)
             center[0] = pos.v[0];
             center[1] = pos.v[1];

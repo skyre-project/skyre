@@ -13,7 +13,7 @@
 struct NavMeshKeyTable {
     unsigned char _pad_0[0xC];
     uint32_t count;                           // 0C  std::uint32_t  // src: GUESS (confidence: medium) +0xC (old: unk0C)
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t freeCount;                       // 10  std::uint32_t  // src: GUESS (confidence: medium) (incremented each time an entry is erased from the table)
     unsigned char _pad_14[0x4];
     void* data;                               // 18  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     unsigned char _pad_20[0x8];
@@ -22,6 +22,6 @@ struct NavMeshKeyTable {
 
 static_assert(sizeof(NavMeshKeyTable) == 0x30, "NavMeshKeyTable layout");
 static_assert(offsetof(NavMeshKeyTable, count) == 0x0C, "NavMeshKeyTable layout");
-static_assert(offsetof(NavMeshKeyTable, unk10) == 0x10, "NavMeshKeyTable layout");
+static_assert(offsetof(NavMeshKeyTable, freeCount) == 0x10, "NavMeshKeyTable layout");
 static_assert(offsetof(NavMeshKeyTable, data) == 0x18, "NavMeshKeyTable layout");
 static_assert(offsetof(NavMeshKeyTable, entries) == 0x28, "NavMeshKeyTable layout");

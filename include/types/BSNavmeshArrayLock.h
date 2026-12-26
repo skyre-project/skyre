@@ -12,6 +12,6 @@ struct BSNavmeshArrayLock {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    char* unk08;                             // 08
+    char* navmeshes;                         // 08  // src: GUESS (confidence: high) (storage of the array of refcounted navmesh pointers that the lock holds)
 };
-static_assert(offsetof(BSNavmeshArrayLock, unk08) == 0x8, "BSNavmeshArrayLock layout");
+static_assert(offsetof(BSNavmeshArrayLock, navmeshes) == 0x8, "BSNavmeshArrayLock layout");

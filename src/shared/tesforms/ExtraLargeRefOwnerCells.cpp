@@ -103,7 +103,7 @@ unsigned int ExtraLargeRefOwnerCells::LockedGetField28() {
     SKD_FN(140294130);
     auto* lock = (clib::BSSpinLock*)&g_ExtraDataList_AddLargeRefOwnerCell_data;
     spinlock::Lock(lock);
-    unsigned int value = unk28;
+    unsigned int value = gridKey;
     spinlock::Unlock(lock);
     return value;
 }

@@ -77,7 +77,7 @@ extern "C" char sub_1409eec60(_A0x025735f6__PlayerBowShotArguments* self /* src:
     TagScope tagGuard((unsigned*)(tlsBlock + 0x768), 0x14);  // src: GUESS (medium) restores tag on return
 
     TESForm* firstForm = 0;  // src: GUESS (medium)
-    Struct_1409eec60_s* s = (Struct_1409eec60_s*)self->unk08;  // src: GUESS (low)
+    Struct_1409eec60_s* s = (Struct_1409eec60_s*)self->shotData;  // src: GUESS (low)
     unsigned k = s->unk00;  // src: GUESS (low)
     if (k) {
         TESForm* form = TESForm_GetFormByNumericID(k);  // src: GUESS (medium)
@@ -86,7 +86,7 @@ extern "C" char sub_1409eec60(_A0x025735f6__PlayerBowShotArguments* self /* src:
     }
 
     TESForm* secondForm = 0;  // src: GUESS (medium)
-    unsigned k2 = ((Struct_1409eec60_unk08*)self->unk08)->unk04;  // src: GUESS (low)
+    unsigned k2 = ((Struct_1409eec60_unk08*)self->shotData)->unk04;  // src: GUESS (low)
     if (k2) {
         TESForm* form = TESForm_GetFormByNumericID(k2);  // src: GUESS (medium)
         if (form->formType == 0x2A)
@@ -96,11 +96,11 @@ extern "C" char sub_1409eec60(_A0x025735f6__PlayerBowShotArguments* self /* src:
     BSTArray_T_SetSize(dstContainer, 4);
 
     unsigned long long variant[2];  // src: GUESS (medium)
-    sub_1409ea100(variant, firstForm, self->unk10);
+    sub_1409ea100(variant, firstForm, self->virtualMachine);
     BSScript_Variable_Assign(dstContainer->unk08, variant);
     BSScript_Variable_Cleanup(variant);
 
-    sub_1409e98f0(variant, secondForm, self->unk10);
+    sub_1409e98f0(variant, secondForm, self->virtualMachine);
     BSScript_Variable_Assign(&dstContainer->unk08->unk10, variant);
     BSScript_Variable_Cleanup(variant);
 
@@ -108,13 +108,13 @@ extern "C" char sub_1409eec60(_A0x025735f6__PlayerBowShotArguments* self /* src:
         float f;
         unsigned u;
     } c;  // src: GUESS (medium)
-    c.f = ((Struct_1409eec60_unk08*)self->unk08)->unk08;
+    c.f = ((Struct_1409eec60_unk08*)self->shotData)->unk08;
     variant[0] = 4;
     variant[1] = c.u;
     BSScript_Variable_Assign(&dstContainer->unk08->unk20, variant);
     BSScript_Variable_Cleanup(variant);
 
-    unsigned char flag = ((Struct_1409eec60_unk08*)self->unk08)->unk0C;  // src: GUESS (low)
+    unsigned char flag = ((Struct_1409eec60_unk08*)self->shotData)->unk0C;  // src: GUESS (low)
     variant[0] = 5;
     variant[1] = (flag != 0);
     BSScript_Variable_Assign(&dstContainer->unk08->unk30, variant);

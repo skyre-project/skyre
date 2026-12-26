@@ -565,8 +565,8 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
         }
     }
 
-    if (v60 && (*(bool(__fastcall**)(char*, char*, void*, void*))((uint64_t)v60->unk20 + 0x20))(
-                   (char*)&v60->unk20, (char*)self, (*(void**)params), params->pResult)) {
+    if (v60 && (*(bool(__fastcall**)(char*, char*, void*, void*))((uint64_t)v60->objectInterfaceVtable + 0x20))(
+                   (char*)&v60->objectInterfaceVtable, (char*)self, (*(void**)params), params->pResult)) {
         if (!params->pOwner)
             return 1;
         GASValue_ctor_0bb00(buffer, v60);

@@ -69,13 +69,13 @@ char* BSNavmeshEdgeLocation::Construct_141237e80(void* src__p) {
 int BSNavmeshEdgeLocation::Print(char* apBuffer /* name src: FO4_PDB */, unsigned int aiSize /* name src: FO4_PDB */) {
     SKD_FN(141237ee0);
     BSNavmeshEdgeLocation* navPoint /* src: GUESS (low) */ = this;
-    int* navHandle = (int*)navPoint->unk00;  // src: GUESS (medium) (first field is a pointer to the nav object)
+    int* navHandle = (int*)navPoint->navMesh;  // src: GUESS (medium) (first field is a pointer to the nav object)
     int navId = navHandle ? *navHandle : 0;  // src: GUESS (high) (id read from nav object, 0 if null)
     return crt_sprintf_s_18990(apBuffer, aiSize, "(Nav 0x%08x, Tri %d, Edge %d, (%g, %g, %g))",
                                navId,
-                               (int)navPoint->unk08,
-                               navPoint->unk10,
-                               (double)navPoint->unk18,
-                               (double)navPoint->unk1C,
-                               (double)navPoint->unk20);
+                               (int)navPoint->triangleIndex,
+                               navPoint->edgeIndex,
+                               (double)navPoint->locationX,
+                               (double)navPoint->locationY,
+                               (double)navPoint->locationZ);
 }

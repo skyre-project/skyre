@@ -43,15 +43,15 @@ char* ActorLockData::Construct_140268130(void* src__p) {
     dst->unk00 = src->unk00;
     dst->unk08 = src->unk08;
     dst->unk10 = src->unk10;
-    unsigned char count = src->unk20;  // src: GUESS (medium)
-    dst->unk20 = count;
+    unsigned char count = src->otherKeyCount;  // src: GUESS (medium)
+    dst->otherKeyCount = count;
     if (count) {
         u64 allocSize = 8ULL * count;  // src: GUESS (low)
         // Lazily initialise the allocator slot once before first use.
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Opaque_140268130_buffer* buffer = (Opaque_140268130_buffer*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
-        size_t byteCount = 4ULL * dst->unk20;  // src: GUESS (medium)
+        size_t byteCount = 4ULL * dst->otherKeyCount;  // src: GUESS (medium)
         dst->otherKeysA = buffer;
         crt_memcpy_s_0c240(buffer, byteCount, src->otherKeysA, byteCount);
     } else {

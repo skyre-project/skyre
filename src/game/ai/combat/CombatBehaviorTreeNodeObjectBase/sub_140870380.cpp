@@ -68,7 +68,7 @@ extern "C" void sub_140870380(Struct_140870380_self* self /* src: GUESS (high) *
             ++cursor;
             continue;
         }
-        if ((int)child->unk148 == 1) CombatBehaviorThread_SetStatus(ptr_tls6a0, true);
+        if ((int)child->status == 1) CombatBehaviorThread_SetStatus(ptr_tls6a0, true);
         CombatBehaviorThread_dtor(child);
         operator_delete_sized(child, 0x198);
         char* data = (char*)self->unk00;  // src: GUESS (medium) (child array data)

@@ -163,7 +163,7 @@ void BSSaveDataSystemUtility__Entry::ParseFileName(const char* path /* src: GUES
         const char* s = arr.data[sz - 1].data;  // src: GUESS (medium) last token
         const char* p = s ? s : def;  // src: GUESS (medium) last token or fallback
         uint32_t ver = strtoul(p, nullptr, 10);  // src: GUESS (medium) format version
-        this->unk178 = ver;
+        this->fileNameVersion = ver;
         uint32_t curSz = arr.base.size;  // src: GUESS (medium) token count after version
         if (ver == 1) {
             *(uint8_t*)&this->fileNameValid = (curSz == 9);

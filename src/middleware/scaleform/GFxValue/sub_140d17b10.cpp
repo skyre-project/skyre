@@ -475,7 +475,7 @@ extern "C" void sub_140d17b10(long long* a1) {
                 if (a1[4]) {
                     char* stringNode = (char*)GASStringManager_CreateStringNode_09c80((long long)((Struct_140d17b10_xF0_b*)(((Struct_140d17b10_a1_e*)a1[1])->unkF0))->unk4F8, (char*)a1[4]);
                     ++((Struct_140d17b10_stringNode*)stringNode)->unk10;
-                    Struct_140d17b10_v70* owner = (Struct_140d17b10_v70*)GASObjectInterface_FindOwner((char*)&v67->unk20, (char*)a1[1] + 0xF0, &stringNode);
+                    Struct_140d17b10_v70* owner = (Struct_140d17b10_v70*)GASObjectInterface_FindOwner((char*)&v67->objectInterfaceVtable, (char*)a1[1] + 0xF0, &stringNode);
                     if (owner) addRef((char*)owner);
                     if ((((Struct_140d17b10_stringNode*)stringNode)->unk10)-- == 1) GASStringNode_ReleaseNode(stringNode);
                     if (owner) {
@@ -494,7 +494,7 @@ extern "C" void sub_140d17b10(long long* a1) {
                         }
                     }
                 }
-                ((void (*)(void*, void*, void*))(((void**)v67->unk20)[0x70 / 8]))(&v67->unk20, &refPair, (char*)a1[1] + 0xF0);
+                ((void (*)(void*, void*, void*))(((void**)v67->objectInterfaceVtable)[0x70 / 8]))(&v67->objectInterfaceVtable, &refPair, (char*)a1[1] + 0xF0);
                 object = (GVClass_141a288b0*)((char* (*)(void*, int, int))VT(contextHeap, 0x50))(contextHeap, 0x98, 0);
                 if (object) {
                     char* proto = (char*)v67->pProto;

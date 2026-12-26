@@ -11,7 +11,7 @@ extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" GASCFunctionObject* sub_140d16530(GASCFunctionObject* self, char flags) {
     *(void**)self = DAT_141a28428;
-    self->unk20 = DAT_141a284b0;
+    self->objectInterfaceVtable = DAT_141a284b0;
     GASObject_dtor((char*)self);
     if (flags & 1) {
         if (!(flags & 4)) {

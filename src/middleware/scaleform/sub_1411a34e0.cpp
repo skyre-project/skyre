@@ -5,10 +5,10 @@ extern "C" void png_free_data(char* mgr, PngInfo* obj, unsigned mask, int idx); 
 
 extern "C" void sub_1411a34e0(char* a1, PngInfo* pngInfo, char* a3) {
     if (a1 && pngInfo) {
-        char* v = (char*)pngInfo->unk138;
+        char* v = (char*)pngInfo->rowPointers;
         if (v && v != a3)
             png_free_data(a1, pngInfo, 0x40, 0);
-        pngInfo->unk138 = a3;
+        pngInfo->rowPointers = a3;
         if (a3)
             pngInfo->valid |= 0x8000u;
     }

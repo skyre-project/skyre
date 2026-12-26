@@ -50,9 +50,9 @@ struct GameSettingCollection : public SettingCollectionMap {
     uint8_t unk08;                            // 08  std::uint8_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_9[0x107];
     void* settingFile;                        // 110  // src: SHAPE (gap member: 2 accesses in 2 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (file stored by ReadSetting and written through by WriteSetting)
-    void* unk118;                             // 118  // src: SHAPE (gap member: 5 accesses in 2 functions, width from our code; no class evidence)
+    void* settingsMap;                        // 118  // src: SHAPE (gap member: 5 accesses in 2 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (string keyed map in which ReadSetting looks up the setting name)
     unsigned char _pad_120[0x8];
-    void* unk128;                             // 128  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
+    void* settingsMapBuckets;                 // 128  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (bucket array of the settings map, indexed by the name hash)
     unsigned char _pad_130[0x10];
 
     // ---- class methods (classhdr.py) ----
@@ -63,5 +63,5 @@ struct GameSettingCollection : public SettingCollectionMap {
 static_assert(sizeof(GameSettingCollection) == 0x140, "GameSettingCollection layout");
 static_assert(offsetof(GameSettingCollection, unk08) == 0x08, "GameSettingCollection layout");
 static_assert(offsetof(GameSettingCollection, settingFile) == 0x110, "GameSettingCollection layout");
-static_assert(offsetof(GameSettingCollection, unk118) == 0x118, "GameSettingCollection layout");
-static_assert(offsetof(GameSettingCollection, unk128) == 0x128, "GameSettingCollection layout");
+static_assert(offsetof(GameSettingCollection, settingsMap) == 0x118, "GameSettingCollection layout");
+static_assert(offsetof(GameSettingCollection, settingsMapBuckets) == 0x128, "GameSettingCollection layout");

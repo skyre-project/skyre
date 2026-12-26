@@ -127,7 +127,7 @@ void BGSTopicSubtypeUnion::Load(TESFile* file) {
     file->ReadData(&raw, 8);
     if (file->isBigEndian) *hi = _byteswap_ulong(*hi);
     uint32_t kind = (unsigned char)raw;  // src: GUESS (high) low byte is the kind tag
-    self->unk00 = kind;
+    self->dataType = kind;
     if (kind != 0) {
         self->specificTopicID = TESTopic_GetDialogueSubtypeFrom4CC(*hi);
     } else {

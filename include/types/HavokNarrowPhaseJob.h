@@ -14,12 +14,12 @@ struct HavokNarrowPhaseJob {
     uint8_t unk00;                            // 00  std::uint8_t
     uint8_t unk01;                            // 01  std::uint8_t
     unsigned char _pad_2[0x6];
-    void* unk08;                              // 08
+    void* contactHandler;                     // 08  // src: GUESS (confidence: medium) (object called with both bodies, input and result when the agent's output changes)
     uint8_t unk10;                            // 10  std::uint8_t
     unsigned char _pad_11[0x1];
-    uint8_t unk12;                            // 12  std::uint8_t
+    uint8_t entrySizeBlocks;                  // 12  std::uint8_t  // src: GUESS (confidence: medium) (times 0x50 gives the byte step between entries in the sector)
     unsigned char _pad_13[0x5];
-    void* unk18;                              // 18
+    void* bodyA;                              // 18  // src: GUESS (confidence: medium) (first of the two objects passed to the contact result call)
     void* unk20;                              // 20
     unsigned char _pad_28[0x8];
     void* unk30;                              // 30
@@ -28,9 +28,9 @@ struct HavokNarrowPhaseJob {
 static_assert(sizeof(HavokNarrowPhaseJob) == 0x38, "HavokNarrowPhaseJob layout");
 static_assert(offsetof(HavokNarrowPhaseJob, unk00) == 0x00, "HavokNarrowPhaseJob layout");
 static_assert(offsetof(HavokNarrowPhaseJob, unk01) == 0x01, "HavokNarrowPhaseJob layout");
-static_assert(offsetof(HavokNarrowPhaseJob, unk08) == 0x08, "HavokNarrowPhaseJob layout");
+static_assert(offsetof(HavokNarrowPhaseJob, contactHandler) == 0x08, "HavokNarrowPhaseJob layout");
 static_assert(offsetof(HavokNarrowPhaseJob, unk10) == 0x10, "HavokNarrowPhaseJob layout");
-static_assert(offsetof(HavokNarrowPhaseJob, unk12) == 0x12, "HavokNarrowPhaseJob layout");
-static_assert(offsetof(HavokNarrowPhaseJob, unk18) == 0x18, "HavokNarrowPhaseJob layout");
+static_assert(offsetof(HavokNarrowPhaseJob, entrySizeBlocks) == 0x12, "HavokNarrowPhaseJob layout");
+static_assert(offsetof(HavokNarrowPhaseJob, bodyA) == 0x18, "HavokNarrowPhaseJob layout");
 static_assert(offsetof(HavokNarrowPhaseJob, unk20) == 0x20, "HavokNarrowPhaseJob layout");
 static_assert(offsetof(HavokNarrowPhaseJob, unk30) == 0x30, "HavokNarrowPhaseJob layout");

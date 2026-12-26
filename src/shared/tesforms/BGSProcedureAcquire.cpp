@@ -364,7 +364,7 @@ void BGSProcedureAcquire::ProcessHigh(unsigned long long* actionData /* src: GUE
 
     Actor* nullableRef = nullptr;  // src: GUESS (low)
     RefGuard_14045db50 rg{nullptr};  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer(&stateData->unk0C, &rg.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&stateData->acquireRefHandle, &rg.p);
     Actor* refObj = (Actor*)rg.p;  // src: GUESS (medium)
     if (refObj) {
         unsigned int flags = actor->actorState1.lifeState;  // src: GUESS (medium)

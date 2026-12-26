@@ -2867,7 +2867,7 @@ void StatsMenu::StartCameraAnimating(Opaque_140980280_a2* a2, unsigned int* blen
     __m128 inv2 = _mm_div_ss(_mm_set_ss(1.0f), _mm_sqrt_ss(_mm_set_ss(t)));
     _mm_storeu_ps(endRotation, _mm_mul_ps(_mm_shuffle_ps(inv2, inv2, 0), _mm_loadu_ps(endRotation)));
 
-    float d = ((this->unk260 * startRotation[1] + this->cameraEndRotation * startRotation[0]) + this->unk264 * startRotation[2]) + this->unk268 * startRotation[3];
+    float d = ((this->cameraEndRotationX * startRotation[1] + this->cameraEndRotation * startRotation[0]) + this->unk264 * startRotation[2]) + this->unk268 * startRotation[3];
     if (d < 0.0f) {
         char buf[16];
         _mm_storeu_ps(endRotation, _mm_loadu_ps((float*)NiQuaternion_Conjugate(&this->cameraEndRotation, buf)));

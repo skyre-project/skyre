@@ -77,7 +77,7 @@ struct Sky {
     float windAngle;                          // 190
     float fogNear;                            // 194
     float fogFar;                             // 198
-    uint32_t unk19C;                          // 19C  std::uint32_t
+    uint32_t waterFogFar;                     // 19C  std::uint32_t  // src: GUESS (confidence: medium) (copied into the fog property endWaterDistance)
     uint32_t unk1A0;                          // 1A0  std::uint32_t
     uint32_t unk1A4;                          // 1A4  std::uint32_t
     float fogPower;                           // 1A8
@@ -219,7 +219,7 @@ static_assert(offsetof(Sky, windSpeed) == 0x18C, "Sky layout");
 static_assert(offsetof(Sky, windAngle) == 0x190, "Sky layout");
 static_assert(offsetof(Sky, fogNear) == 0x194, "Sky layout");
 static_assert(offsetof(Sky, fogFar) == 0x198, "Sky layout");
-static_assert(offsetof(Sky, unk19C) == 0x19C, "Sky layout");
+static_assert(offsetof(Sky, waterFogFar) == 0x19C, "Sky layout");
 static_assert(offsetof(Sky, unk1A0) == 0x1A0, "Sky layout");
 static_assert(offsetof(Sky, unk1A4) == 0x1A4, "Sky layout");
 static_assert(offsetof(Sky, fogPower) == 0x1A8, "Sky layout");

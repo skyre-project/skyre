@@ -17,12 +17,12 @@ struct CombatBehaviorDodgeThreat {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* path;                              // 00  // src: FO4_PDB (confidence: medium) (CombatBehaviorAvoidThreatBase::spPath)
-    unsigned char unk08[0x8];                // 08
+    unsigned char pathingRequest[0x8];       // 08  // src: GUESS (confidence: medium) (loaded with DoReadPathingRequest and used to set the actor's pathfinding goal)
     void* unk10;                             // 10
     void* threat;                            // 18  // src: GUESS (confidence: high) (loaded from CombatThreatMap GetThreat, its position is dodged)
     float waitTimer;                         // 20  // src: FO4_PDB (confidence: medium) (CombatBehaviorDodgeThreat::WaitTimer)
-    float unk24;                             // 24
+    float waitDuration;                      // 24  // src: GUESS (confidence: high) (the behaviour ends when the time since waitTimer exceeds it)
     float checkThreatTimer;                  // 28  // src: FO4_PDB (confidence: medium) (CombatBehaviorDodgeThreat::CheckThreatTimer)
-    float unk2C;                             // 2C
+    float checkThreatInterval;               // 2C  // src: GUESS (confidence: high) (the threat is rechecked once this long has passed since the last check)
 };
-static_assert(offsetof(CombatBehaviorDodgeThreat, unk2C) == 0x2C, "CombatBehaviorDodgeThreat layout");
+static_assert(offsetof(CombatBehaviorDodgeThreat, checkThreatInterval) == 0x2C, "CombatBehaviorDodgeThreat layout");

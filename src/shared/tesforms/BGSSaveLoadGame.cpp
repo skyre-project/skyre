@@ -1561,7 +1561,7 @@ char BGSSaveLoadGame::LoadForm(TESForm* form /* src: GUESS (medium) */, BGSLoadF
     pair.unk0 = 0;
     pair.ptr = nullptr;
 
-    if (BGSSaveLoadChangesMap_GetChanges((char*)loadMgr->unk330, formId, &pair) && pair.ptr) {
+    if (BGSSaveLoadChangesMap_GetChanges((char*)loadMgr->changesMap, formId, &pair) && pair.ptr) {
         unsigned int savedType = BGSSaveLoadFormInfo_GetFormType(pair.ptr);  // src: GUESS (medium)
         unsigned int curType = form->formType;
         if (curType != savedType) {
@@ -1575,7 +1575,7 @@ char BGSSaveLoadGame::LoadForm(TESForm* form /* src: GUESS (medium) */, BGSLoadF
                 formId,
                 savedTypeName,
                 curTypeName);
-            BGSSaveLoadChangesMap_RemoveChanges((char*)loadMgr->unk330, formId);
+            BGSSaveLoadChangesMap_RemoveChanges((char*)loadMgr->changesMap, formId);
             return 0;
         }
 
@@ -1584,7 +1584,7 @@ char BGSSaveLoadGame::LoadForm(TESForm* form /* src: GUESS (medium) */, BGSLoadF
         *(unsigned int*)&tls->unk670 |= 1u;
 
         BGSUnloadedFormBuffer_FillLoadFormBuffer(&pair.ptr, loadCtx);
-        sub_1406137b0((char*)loadMgr->unk330, formId, &pair.unk0);
+        sub_1406137b0((char*)loadMgr->changesMap, formId, &pair.unk0);
 
         loadCtx->form = form;
         unsigned int unkVal = pair.unk0;  // src: GUESS (low)
@@ -1604,7 +1604,7 @@ char BGSSaveLoadGame::LoadForm(TESForm* form /* src: GUESS (medium) */, BGSLoadF
             copy = nullptr;
 
         {
-            Struct_140616160_arr* arr = (Struct_140616160_arr*)&loadMgr->unk318;  // src: GUESS (low)
+            Struct_140616160_arr* arr = (Struct_140616160_arr*)&loadMgr->loadedFormData;  // src: GUESS (low)
             // (fix 2026-10-27 functor sweep: retail {vtbl_1417e16e8, array} pair instead of an invented C++ functor)
             BSTArrayAllocatorFunctorImage func = {vtbl_1417e16e8, (char*)arr};  // src: GUESS (low)
             unsigned int idx = BSTArrayBase_AddUninitialized((unsigned int*)&arr->unk10, &func, arr->unk08, 8);  // src: GUESS (low)
@@ -1615,9 +1615,9 @@ char BGSSaveLoadGame::LoadForm(TESForm* form /* src: GUESS (medium) */, BGSLoadF
             Struct_140616160_world* world = (Struct_140616160_world*)((Struct_140616160_form*)form)->unk60;  // src: GUESS (medium)
             TESWorldSpace* cell = TESObjectREFR_GetWorldSpace((void**)form);  // src: GUESS (medium)
             if (world && ((world->unk40 & 1) != 0 || ((world->unk10 >> 13) & 1) != 0)) {
-                KeyedIntArrayMap_RemoveValue((char*)&loadMgr->unkF8, world->unk14, formId);
+                KeyedIntArrayMap_RemoveValue((char*)&loadMgr->cellReferenceIDsMap, world->unk14, formId);
             } else if (cell) {
-                BGSSaveLoadReferencesMap_RemoveReference((char*)&loadMgr->unkC8, cell->formID, formId, ((Struct_140616160_form*)form)->unk54);
+                BGSSaveLoadReferencesMap_RemoveReference((char*)&loadMgr->referencesMap, cell->formID, formId, ((Struct_140616160_form*)form)->unk54);
             } else {
                 const char* editorId = form->GetFormEditorID();  // src: GUESS (medium)
                 ((void (*)(void* a, ...))SaveGameWarning)(
@@ -1627,7 +1627,7 @@ char BGSSaveLoadGame::LoadForm(TESForm* form /* src: GUESS (medium) */, BGSLoadF
             }
 
             if (status == 6)
-                BGSSaveLoadReferencesMap_RemoveMovedReference((char*)&loadMgr->unkC8, formId);
+                BGSSaveLoadReferencesMap_RemoveMovedReference((char*)&loadMgr->referencesMap, formId);
         }
 
         BGSSaveLoadGame_SetThreadAllowChanges((long long)loadMgr, prevFlag);

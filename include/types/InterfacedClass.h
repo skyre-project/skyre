@@ -25,8 +25,8 @@ struct InterfacedClass {
 
     // flat union member was: const InterfacedClass_vtbl* vtbl;             // classhdr: vtable access
 
-    SynchronizedQueueNode* unk08;             // 08  (retail code: SynchronizedQueueNode)
-    uint32_t unk10;                           // 10  std::uint32_t
+    SynchronizedQueueNode* queueHead;         // 08  (retail code: SynchronizedQueueNode)  // src: GUESS (confidence: medium) (queue constructor stores the dummy node here and in the next pointer)
+    uint32_t queueTail;                       // 10  std::uint32_t  // src: GUESS (confidence: medium) (queue constructor stores the dummy node here after the head pointer)
     unsigned char _pad_14[0x4];
     void* unk18;                              // 18
     void* interfaceSlots;                     // 20  // src: GUESS (confidence: medium) (Array of two pointers per thread; AllocateInterface hands out a thread's pair)
@@ -37,7 +37,7 @@ struct InterfacedClass {
 };
 
 static_assert(sizeof(InterfacedClass) == 0x28, "InterfacedClass layout");
-static_assert(offsetof(InterfacedClass, unk08) == 0x08, "InterfacedClass layout");
-static_assert(offsetof(InterfacedClass, unk10) == 0x10, "InterfacedClass layout");
+static_assert(offsetof(InterfacedClass, queueHead) == 0x08, "InterfacedClass layout");
+static_assert(offsetof(InterfacedClass, queueTail) == 0x10, "InterfacedClass layout");
 static_assert(offsetof(InterfacedClass, unk18) == 0x18, "InterfacedClass layout");
 static_assert(offsetof(InterfacedClass, interfaceSlots) == 0x20, "InterfacedClass layout");

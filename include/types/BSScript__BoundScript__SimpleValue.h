@@ -27,7 +27,7 @@ struct BSScript__BoundScript__SimpleValue {
     SKD_METHOD char AsArray(ScriptVariableRange* dstArray /* src: GUESS (medium) */); // sub_141497700
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint16_t unk00;                          // 00
+    uint16_t type;                           // 00  // src: GUESS (confidence: high) (value tag: AsString returns the string only when it is 2)
     unsigned char _pad_2[0x6];
     float unk08;                             // 08
 };

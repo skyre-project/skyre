@@ -8,6 +8,6 @@ extern "C" char DAT_141a284b0[];
 extern "C" void** sub_140d161f0(GVClass_141a28428* a1, char* a2) {
     GASObject_ctor_10f50(a1, a2);
     ((void**)a1)[0] = DAT_141a28428;
-    a1->unk20 = DAT_141a284b0;
+    a1->objectInterfaceVtable = DAT_141a284b0;
     return (void**)a1;
 }

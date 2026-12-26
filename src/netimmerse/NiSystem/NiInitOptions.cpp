@@ -25,9 +25,9 @@ char* NiInitOptions::Construct_140eae990() {
     NiAllocator* alloc = (NiAllocator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8ull, 0u, false);  // src: GUESS (medium)
     if (alloc) {
         *(void**)alloc = NiStandardAllocator_vftable;
-        self->unk00 = alloc;
+        self->allocator = alloc;
     } else {
-        self->unk00 = 0;
+        self->allocator = 0;
     }
     self->unk08 = 1;
     return (char*)self;  // src: GUESS (low)

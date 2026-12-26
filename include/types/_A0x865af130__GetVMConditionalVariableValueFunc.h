@@ -29,16 +29,16 @@ struct _A0x865af130__GetVMConditionalVariableValueFunc : public BSScript__IForEa
     // flat union member was: const _A0x865af130__GetVMConditionalVariableValueFunc_vtbl* vtbl; // classhdr: vtable access
 
     void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* handle;                             // 10  // src: GUESS (confidence: high) (object handle passed to GetVariableValue2)
     clib::BSFixedString variableName;         // 18  BSFixedString  // src: GUESS (confidence: high) (name looked up without case in a conditional script to read the variable's value)
-    float unk20;                              // 20
-    uint8_t unk24;                            // 24  std::uint8_t
+    float value;                              // 20  // src: GUESS (confidence: high) (receives the script variable as a number and is copied to the caller's result)
+    uint8_t succeeded;                        // 24  std::uint8_t  // src: GUESS (confidence: high) (set when the variable name is found; the caller takes the value only then)
     unsigned char _pad_25[0x3];
 };
 
 static_assert(sizeof(_A0x865af130__GetVMConditionalVariableValueFunc) == 0x28, "_A0x865af130__GetVMConditionalVariableValueFunc layout");
 static_assert(offsetof(_A0x865af130__GetVMConditionalVariableValueFunc, unk08) == 0x08, "_A0x865af130__GetVMConditionalVariableValueFunc layout");
-static_assert(offsetof(_A0x865af130__GetVMConditionalVariableValueFunc, unk10) == 0x10, "_A0x865af130__GetVMConditionalVariableValueFunc layout");
+static_assert(offsetof(_A0x865af130__GetVMConditionalVariableValueFunc, handle) == 0x10, "_A0x865af130__GetVMConditionalVariableValueFunc layout");
 static_assert(offsetof(_A0x865af130__GetVMConditionalVariableValueFunc, variableName) == 0x18, "_A0x865af130__GetVMConditionalVariableValueFunc layout");
-static_assert(offsetof(_A0x865af130__GetVMConditionalVariableValueFunc, unk20) == 0x20, "_A0x865af130__GetVMConditionalVariableValueFunc layout");
-static_assert(offsetof(_A0x865af130__GetVMConditionalVariableValueFunc, unk24) == 0x24, "_A0x865af130__GetVMConditionalVariableValueFunc layout");
+static_assert(offsetof(_A0x865af130__GetVMConditionalVariableValueFunc, value) == 0x20, "_A0x865af130__GetVMConditionalVariableValueFunc layout");
+static_assert(offsetof(_A0x865af130__GetVMConditionalVariableValueFunc, succeeded) == 0x24, "_A0x865af130__GetVMConditionalVariableValueFunc layout");

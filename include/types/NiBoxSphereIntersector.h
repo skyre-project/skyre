@@ -55,7 +55,7 @@ struct NiBoxSphereIntersector : public NiIntersector {
 static_assert(sizeof(NiBoxSphereIntersector) == 0x58, "NiBoxSphereIntersector layout");
 static_assert(offsetof(NiBoxSphereIntersector, maxTime) == 0x08, "NiBoxSphereIntersector layout");
 static_assert(offsetof(NiBoxSphereIntersector, derivativeStep) == 0x0C, "NiBoxSphereIntersector layout");
-static_assert(offsetof(NiBoxSphereIntersector, unk10) == 0x10, "NiBoxSphereIntersector layout");
+static_assert(offsetof(NiBoxSphereIntersector, inverseDerivativeStep) == 0x10, "NiBoxSphereIntersector layout");
 static_assert(offsetof(NiBoxSphereIntersector, tolerance) == 0x14, "NiBoxSphereIntersector layout");
 static_assert(offsetof(NiBoxSphereIntersector, maxIterations) == 0x18, "NiBoxSphereIntersector layout");
 static_assert(offsetof(NiBoxSphereIntersector, intersectionType) == 0x1C, "NiBoxSphereIntersector layout");

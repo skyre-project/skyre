@@ -2023,7 +2023,7 @@ float Actor::GetCombatScore() {
     CombatController* combatCtrl = this->combatController;  // src: GUESS (medium)
     if (combatCtrl) {
         // Clamped term is only added when a combat controller is attached.
-        float gap = AITimer_fTimer - combatCtrl->state->unk24;  // src: GUESS (low)
+        float gap = AITimer_fTimer - combatCtrl->state->lastAttackTime;  // src: GUESS (low)
         float clampedGap = gap < fCombatRangedAttackChanceLastAttackBonusTime ? gap : fCombatRangedAttackChanceLastAttackBonusTime;  // src: GUESS (low)
         float scaledResult = fCombatRangedAttackChanceLastAttackBonus * baseScore;  // src: GUESS (low)
         return MapRangeClamped(clampedGap, 0.0f, fCombatRangedAttackChanceLastAttackBonusTime, 0.0f, scaledResult) + baseScore;  // src: GUESS (low)

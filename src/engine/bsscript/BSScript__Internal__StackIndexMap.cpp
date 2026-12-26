@@ -89,17 +89,17 @@ char* BSScript__Internal__StackIndexMap::StackIndexMap(void* src__p) {
         } else {
             capacity = 0;
         }
-        table->unk08 = capacity;
+        table->capacity = capacity;
         if (capacity) {
             mask = capacity - 1;
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                capacity = table->unk08;
+                capacity = table->capacity;
             }
             u64 allocBytes = (u64)capacity << 2;  // src: GUESS (medium) 4 bytes per slot
             ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
             table->slots = heap->Allocate(allocBytes, 8);  // src: GUESS (low)
-            for (idx = 0; idx < table->unk08; ++idx)
+            for (idx = 0; idx < table->capacity; ++idx)
                 ((unsigned int*)table->slots)[idx] = 0x1ffff;
             entryIdx = 0;
             count = src->unk0A;

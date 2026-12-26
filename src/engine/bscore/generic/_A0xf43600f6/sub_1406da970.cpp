@@ -19,13 +19,13 @@ extern "C" void MagicCaster_CastAbility(void* a, TESForm* b, unsigned char c);  
 extern "C" int sub_1406da970(_A0xf43600f6__StopStartEquipabilityFunctor* self /* src: GUESS (medium) */, Effect* source /* src: GUESS (medium) */) {
     MagicItem* target = (MagicItem*)(source->baseEffect->data).equipAbility;  // src: GUESS (medium)
     if (target) {
-        if (self->unk18) {
+        if (self->isStarting) {
             // Flagged path: vcall slot 0x2e0 yields a cleanup object, then release it.
-            Opaque_1406da970_cleanupObj* cleanupObj = (Opaque_1406da970_cleanupObj*)((void* (*)(void*, int))(*(const Actor_vtbl**)self->unk10)->GetMagicCaster)(self->unk10, 3);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+            Opaque_1406da970_cleanupObj* cleanupObj = (Opaque_1406da970_cleanupObj*)((void* (*)(void*, int))(*(const Actor_vtbl**)self->actor)->GetMagicCaster)(self->actor, 3);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
             MagicCaster_CastAbility(cleanupObj, (TESForm*)(source->baseEffect->data).equipAbility, 0);
             return 1;
         }
-        Opaque_1406da970_owner* owner = (Opaque_1406da970_owner*)self->unk10;  // src: GUESS (medium)
+        Opaque_1406da970_owner* owner = (Opaque_1406da970_owner*)self->actor;  // src: GUESS (medium)
         // Functor block passed to MagicItem::Traverse: [0]=vtable-like DAT, [2]=owner, [3]=target.
         void* functor[4];  // src: GUESS (medium)
         functor[1] = 0;

@@ -20,7 +20,7 @@ struct GParagraph {
     uint64_t unk28;                          // 28
     uint64_t unk30;                          // 30
     uint64_t unk38;                          // 38
-    uint32_t unk40;                          // 40
+    uint32_t uniqueID;                       // 40  // src: GUESS (confidence: medium) (assigned from an incrementing counter in the constructor context)
     uint16_t unk44;                          // 44
 };
 static_assert(offsetof(GParagraph, unk44) == 0x44, "GParagraph layout");

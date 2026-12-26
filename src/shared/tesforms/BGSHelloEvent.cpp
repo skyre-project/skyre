@@ -25,7 +25,7 @@ char* BGSHelloEvent::Construct_1405304f0(BGSLocation* value /* src: GUESS (low) 
     BGSHelloEvent* record /* src: GUESS (medium) */ = this;
     unsigned int id;  // src: GUESS (medium)
     unsigned int tmp;  // src: GUESS (medium)
-    record->unk08 = 0;
+    record->actorHandles = 0;
     record->location = value;
     // Zero or refcount-flagged refs take the global default id instead of a lookup.
     if (!refA || (refA->_refCount & 0x3ff) != 0) {
@@ -35,7 +35,7 @@ char* BGSHelloEvent::Construct_1405304f0(BGSLocation* value /* src: GUESS (low) 
     } else {
         id = BSUntypedPointerHandle_16_10_hNull;
     }
-    *(unsigned int*)&record->unk08 = id;
+    *(unsigned int*)&record->actorHandles = id;
     if (!refB || (refB->_refCount & 0x3ff) != 0) {
         // CreateRefHandle: resolves the ref into a handle id
         CreateRefHandle(&tmp, refB);

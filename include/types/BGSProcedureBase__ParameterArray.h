@@ -19,9 +19,9 @@ struct BGSProcedureBase__ParameterArray {
     SKD_METHOD long long GetParam(unsigned index /* src: GUESS (medium) */, Struct_14044bcd0* ctx /* src: GUESS (low) */); // sub_14045c380
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
+    void* params;                            // 00  // src: GUESS (confidence: high) (array base that SetIndexMode walks for the count of entries at 0x10)
     unsigned char _pad_8[0x8];
-    uint32_t unk10;                          // 10
+    uint32_t paramCount;                     // 10  // src: GUESS (confidence: high) (loop bound over the entry array in SetIndexMode)
     unsigned char _pad_14[0x4];
     char pointerMode;                        // 18  // src: FO4_PDB (confidence: medium) (BGSProcedureBase::ParameterArray::bPointerMode)
 };

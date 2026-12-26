@@ -467,7 +467,7 @@ struct MissileProjectile {
     TESObjectCELL* parentCell;                // 60
     LOADED_REF_DATA* loadedData;              // 68
     clib::ExtraDataList extraList;            // 70  ExtraDataList
-    clib::BSSpinLock unk90;                   // 90  BSSpinLock
+    clib::BSSpinLock set3DLock;               // 90  BSSpinLock  // src: GUESS (confidence: medium) (spin lock held while ProcessStick calls Set3D with null)
     uint16_t refScale;                        // 98  std::uint16_t
     int8_t modelState;                        // 9A  std::int8_t
     bool preDestroyed;                        // 9B
@@ -548,7 +548,7 @@ static_assert(offsetof(MissileProjectile, data) == 0x40, "MissileProjectile layo
 static_assert(offsetof(MissileProjectile, parentCell) == 0x60, "MissileProjectile layout");
 static_assert(offsetof(MissileProjectile, loadedData) == 0x68, "MissileProjectile layout");
 static_assert(offsetof(MissileProjectile, extraList) == 0x70, "MissileProjectile layout");
-static_assert(offsetof(MissileProjectile, unk90) == 0x90, "MissileProjectile layout");
+static_assert(offsetof(MissileProjectile, set3DLock) == 0x90, "MissileProjectile layout");
 static_assert(offsetof(MissileProjectile, refScale) == 0x98, "MissileProjectile layout");
 static_assert(offsetof(MissileProjectile, modelState) == 0x9A, "MissileProjectile layout");
 static_assert(offsetof(MissileProjectile, preDestroyed) == 0x9B, "MissileProjectile layout");

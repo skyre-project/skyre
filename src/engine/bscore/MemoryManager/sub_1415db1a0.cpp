@@ -134,7 +134,7 @@ extern "C" int sub_1415db1a0(JpegDecodeState* jpeg /* src: GUESS (medium) */, in
             for (int i = 0; i < numValues; ++i)
                 values[i] = get8_inline((stbi_ctx*)jpeg->vtable);
             if (tableClass != 0) {
-                int16_t* fast_ac = (int16_t*)((unsigned char*)&jpeg->unk3588 + ((uint64_t)(unsigned int)tableIdx << 10));  // src: GUESS (medium) 9-bit AC fast lookup
+                int16_t* fast_ac = (int16_t*)((unsigned char*)&jpeg->fastAcTables + ((uint64_t)(unsigned int)tableIdx << 10));  // src: GUESS (medium) 9-bit AC fast lookup
                 unsigned char* fast = (unsigned char*)&huff->unk1A48;  // src: GUESS (medium) 9-bit code lookup
                 for (int i = 0; i < (1 << 9); ++i) {
                     unsigned char fast_v = fast[i];

@@ -179,10 +179,10 @@ extern "C" GASFunctionRef* sub_140dc5de0(GASFunctionRef* functionRef, Struct_140
     }
     unk550 = (GASCFunctionObject*)object->unk550;
     *(unsigned char*)&flags = 0;
-    unk20 = (Struct_140d17a90*)unk550->unk20;
+    unk20 = (Struct_140d17a90*)unk550->objectInterfaceVtable;
     value = GASValue_ctor_0baa0((unsigned char*)v20, functionRef);
     (((void (*)(void*, void*, void*, void*, void*))unk20->unk50))(
-        &unk550->unk20, &stringContext, (long long*)object + 0x17, value, &flags);
+        &unk550->objectInterfaceVtable, &stringContext, (long long*)object + 0x17, value, &flags);
     GASValue_dtor((char*)v20);
     if (pthis) {
         unsigned int contextRefs = pthis->unk10;

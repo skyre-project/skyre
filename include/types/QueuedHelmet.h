@@ -60,7 +60,7 @@ struct QueuedHelmet {
     // flat union member was: const QueuedHelmet_vtbl* vtbl;                // classhdr: vtable access
 
     uint32_t refCount;                        // 08  std::uint32_t  // src: COMMONLIB +0x8 (old: unk08)
-    int32_t unk0C;                            // 0C  std::int32_t
+    int32_t taskState;                        // 0C  std::int32_t  // src: GUESS (confidence: medium) (value 6 makes the collection finished handler return at once)
     uint32_t unk10;                           // 10  std::uint32_t
     unsigned char _pad_14[0xC];
     int64_t parent;                           // 20  std::int64_t  // src: COMMONLIB +0x20 (old: unk20)
@@ -94,7 +94,7 @@ struct QueuedHelmet {
 
 static_assert(sizeof(QueuedHelmet) == 0x5B8, "QueuedHelmet layout");
 static_assert(offsetof(QueuedHelmet, refCount) == 0x08, "QueuedHelmet layout");
-static_assert(offsetof(QueuedHelmet, unk0C) == 0x0C, "QueuedHelmet layout");
+static_assert(offsetof(QueuedHelmet, taskState) == 0x0C, "QueuedHelmet layout");
 static_assert(offsetof(QueuedHelmet, unk10) == 0x10, "QueuedHelmet layout");
 static_assert(offsetof(QueuedHelmet, parent) == 0x20, "QueuedHelmet layout");
 static_assert(offsetof(QueuedHelmet, children) == 0x28, "QueuedHelmet layout");

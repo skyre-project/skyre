@@ -12,10 +12,10 @@
 
 struct ScriptExecutionContext {
     void* unk00;                              // 00
-    void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* baseObject;                         // 08  // src: GUESS (confidence: medium) (set to the base object of the default reference the script runs on)
+    void* locals;                             // 10  // src: GUESS (confidence: high) (script locals passed in, or cloned with CloneLocals when none; used for variables)
     void* unk18;                              // 18
-    void* unk20;                              // 20
+    void* script;                             // 20  // src: GUESS (confidence: high) (holds the running script, cleared at the end; non-null blocks re-entry)
     int32_t count;                            // 28  std::int32_t  // src: GUESS (confidence: medium) +0x28 (old: unk28)
     int32_t flags;                            // 2C  std::int32_t  // src: GUESS (confidence: medium) +0x2C (old: unk2C)
     void* unk30;                              // 30
@@ -26,10 +26,10 @@ struct ScriptExecutionContext {
 
 static_assert(sizeof(ScriptExecutionContext) == 0x60, "ScriptExecutionContext layout");
 static_assert(offsetof(ScriptExecutionContext, unk00) == 0x00, "ScriptExecutionContext layout");
-static_assert(offsetof(ScriptExecutionContext, unk08) == 0x08, "ScriptExecutionContext layout");
-static_assert(offsetof(ScriptExecutionContext, unk10) == 0x10, "ScriptExecutionContext layout");
+static_assert(offsetof(ScriptExecutionContext, baseObject) == 0x08, "ScriptExecutionContext layout");
+static_assert(offsetof(ScriptExecutionContext, locals) == 0x10, "ScriptExecutionContext layout");
 static_assert(offsetof(ScriptExecutionContext, unk18) == 0x18, "ScriptExecutionContext layout");
-static_assert(offsetof(ScriptExecutionContext, unk20) == 0x20, "ScriptExecutionContext layout");
+static_assert(offsetof(ScriptExecutionContext, script) == 0x20, "ScriptExecutionContext layout");
 static_assert(offsetof(ScriptExecutionContext, count) == 0x28, "ScriptExecutionContext layout");
 static_assert(offsetof(ScriptExecutionContext, flags) == 0x2C, "ScriptExecutionContext layout");
 static_assert(offsetof(ScriptExecutionContext, unk30) == 0x30, "ScriptExecutionContext layout");

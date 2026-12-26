@@ -19,9 +19,9 @@ struct BGSCameraPathManager {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x28];
-    void* unk28;                             // 28
-    uint16_t unk30;                          // 30
+    void* loadedPaths;                       // 28  // src: GUESS (confidence: high) (array of camera path forms that InitLoadedPaths initialises and compacts)
+    uint16_t loadedPathCapacity;             // 30  // src: GUESS (confidence: medium) (set to the number of slots allocated for the compacted array)
     uint16_t loadedPathCount;                // 32  // src: GUESS (confidence: medium) (AddLoadedPath appends at this index, InitLoadedPaths loops up to it)
-    uint16_t unk34;                          // 34
+    uint16_t usedPathCount;                  // 34  // src: GUESS (confidence: medium) (lowered per dropped entry, then used as the compacted array size)
 };
-static_assert(offsetof(BGSCameraPathManager, unk34) == 0x34, "BGSCameraPathManager layout");
+static_assert(offsetof(BGSCameraPathManager, usedPathCount) == 0x34, "BGSCameraPathManager layout");

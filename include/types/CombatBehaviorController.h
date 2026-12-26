@@ -39,16 +39,16 @@ struct CombatBehaviorController {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     int64_t unk00;                           // 00
-    unsigned char unk08[0x18];               // 08
+    unsigned char threads[0x18];             // 08  // src: GUESS (confidence: high) (AddThread, RemoveThread and GetThread insert, erase and search this array of threads)
     void* combatController;                  // 20  // src: FO4_PDB (confidence: medium) (CombatBehaviorController::pCombatController)
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x4];                // 30
+    unsigned char resources[0x4];            // 30  // src: GUESS (confidence: high) (AddResource inserts each resource here under its resourceID)
     unsigned char unk34[0x8];                // 34
     uint32_t unk3C;                          // 3C
     void* unk40;                             // 40
     unsigned char _pad_48[0x8];
     int64_t unk50;                           // 50
-    unsigned char unk58[0x18];               // 58
+    unsigned char queuedThreads[0x18];       // 58  // src: GUESS (confidence: high) (QueueThread moves a thread to the end of this array; Update drains it)
     uint32_t unk70;                          // 70
 };
 static_assert(offsetof(CombatBehaviorController, unk70) == 0x70, "CombatBehaviorController layout");

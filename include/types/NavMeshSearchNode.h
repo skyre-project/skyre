@@ -12,8 +12,8 @@
 struct Struct_1404ea080;
 
 struct NavMeshSearchNode {
-    float unk00;                              // 00
-    float unk04;                              // 04
+    float costFromStart;                      // 00  // src: GUESS (confidence: medium) (added to the second key to sort the open list; raised to head's value)
+    float heuristicCost;                      // 04  // src: GUESS (confidence: medium) (node with the lowest value is kept as current best)
     int64_t unk08;                            // 08  std::int64_t
     uint16_t unk10;                           // 10  std::uint16_t
     unsigned char _pad_12[0x6];
@@ -32,8 +32,8 @@ struct NavMeshSearchNode {
 };
 
 static_assert(sizeof(NavMeshSearchNode) == 0x60, "NavMeshSearchNode layout");
-static_assert(offsetof(NavMeshSearchNode, unk00) == 0x00, "NavMeshSearchNode layout");
-static_assert(offsetof(NavMeshSearchNode, unk04) == 0x04, "NavMeshSearchNode layout");
+static_assert(offsetof(NavMeshSearchNode, costFromStart) == 0x00, "NavMeshSearchNode layout");
+static_assert(offsetof(NavMeshSearchNode, heuristicCost) == 0x04, "NavMeshSearchNode layout");
 static_assert(offsetof(NavMeshSearchNode, unk08) == 0x08, "NavMeshSearchNode layout");
 static_assert(offsetof(NavMeshSearchNode, unk10) == 0x10, "NavMeshSearchNode layout");
 static_assert(offsetof(NavMeshSearchNode, unk18) == 0x18, "NavMeshSearchNode layout");

@@ -1840,9 +1840,9 @@ bool BSPathSmootherPOVSearch::RemoveShortOrBlockedEdges() {
 bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(char* a2__p, char* object /* src: GUESS (low) */, int32_t* a4) {
     PathSmootherPovSearchState* povSearchState = (PathSmootherPovSearchState*)a2__p;
     SKD_FN(14123b930);
-    Struct_14123f6f0* searchState = (Struct_14123f6f0*)&povSearchState->unk08;
+    Struct_14123f6f0* searchState = (Struct_14123f6f0*)&povSearchState->currentNode;
     Struct_14123b930_v7* unk18 = (Struct_14123b930_v7*)((Struct_14123b930_a2*)povSearchState)->unk18;
-    int32_t* unk08 = (int32_t*)povSearchState->unk08;
+    int32_t* unk08 = (int32_t*)povSearchState->currentNode;
     Struct_14123b930_v9* unk80 = (Struct_14123b930_v9*)povSearchState->unk80;
     if (unk80)
         unk80 = (Struct_14123b930_v9*)unk80->unk08;
@@ -1906,8 +1906,8 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(char* a2__p, char* objec
 
             bool v26 = true;
             if (edgeSide == 2) {
-                pointInfo.f0 = *(uint64_t*)&this->unk1B0;
-                pointInfo.f8 = this->unk1B8;
+                pointInfo.f0 = *(uint64_t*)&this->startNavMesh;
+                pointInfo.f8 = this->startTriangle;
                 pointInfo.f10 = 0xFFFFFFFF;
                 float* p1C0 = (float*)&this->startPointX;
                 pointInfo.x = p1C0[0];
@@ -1983,7 +1983,7 @@ bool BSPathSmootherPOVSearch::CheckAndAddNodeConnection(char* a2__p, char* objec
 
                         if (v37 && BSPathSmootherPOVSearch_CheckSegmentAgainstAvoidNodes(this, searchState->POV, object, &v62.x, &v70.x, &costA)) {
                             float fRes = sub_14123f8c0(&segInfo.a, ((Struct_14123b930_v8*)unk08)->unk10);
-                            float totalCost = fRes * ((Struct_14123b930_v8*)unk08)->unk30 + povSearchState->unk00 /* retail: mov rax,[rbp+0x128] (a2 home); addss xmm2,[rax] */ + (costA + costB) * ((Struct_14123b930_a3*)object)->unk30;
+                            float totalCost = fRes * ((Struct_14123b930_v8*)unk08)->unk30 + povSearchState->costToCurrentNode /* retail: mov rax,[rbp+0x128] (a2 home); addss xmm2,[rax] */ + (costA + costB) * ((Struct_14123b930_a3*)object)->unk30;
 
                             noEdges = 0;
                             int32_t idx = *(int32_t*)cursor;
@@ -2607,17 +2607,17 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
             float unk04 = v8->unk04;
             float deltaX = this->startPointX - unk04;
             float unk08 = v8->unk08;
-            float deltaY = this->unk1C4 - unk08;
+            float deltaY = this->startPointY - unk08;
             float unk0C = v8->unk0C;
-            float deltaZ = this->unk1C8 - unk0C;
+            float deltaZ = this->startPointZ - unk0C;
             float distanceSquared = deltaY * deltaY + deltaX * deltaX;
             float unk10 = v8->unk10;
             if (distanceSquared < unk10 * unk10) {
                 bool go = true;
                 if (!(distanceSquared > 0.010000001f)) {
                     deltaX = this->goalPointX - unk04;
-                    deltaY = this->unk1E4 - unk08;
-                    deltaZ = this->unk1E8 - unk0C;
+                    deltaY = this->goalPointY - unk08;
+                    deltaZ = this->goalPointZ - unk0C;
                     distanceSquared = deltaY * deltaY + deltaX * deltaX;
                     go = distanceSquared > 0.010000001f;
                 }
@@ -2640,8 +2640,8 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
             }
 
             float v27 = this->goalPointX - v8->unk04;
-            float v28 = this->unk1E4 - v8->unk08;
-            float v29 = this->unk1E8 - v8->unk0C;
+            float v28 = this->goalPointY - v8->unk08;
+            float v29 = this->goalPointZ - v8->unk0C;
             float v30 = v28 * v28 + v27 * v27;
             float v31 = v8->unk10;
             if (v30 < v31 * v31) {
@@ -2649,8 +2649,8 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
                 bool go = true;
                 if (!(v30 > 0.010000001f)) {
                     v27 = this->startPointX - v8->unk04;
-                    v28 = this->unk1C4 - v8->unk08;
-                    v29 = this->unk1C8 - v8->unk0C;
+                    v28 = this->startPointY - v8->unk08;
+                    v29 = this->startPointZ - v8->unk0C;
                     v30 = v28 * v28 + v27 * v27;
                     go = v30 > 0.010000001f;
                 }

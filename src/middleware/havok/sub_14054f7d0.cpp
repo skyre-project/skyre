@@ -70,7 +70,7 @@ extern "C" void sub_14054f7d0(Struct_14054f7d0_self* self, long long* out, unsig
     o->characterHandlesCapacity = 0x80000000;
     BSTArrayBase_ctor(&o->characterHandleCount);
     *(long long*)&o->currentNumCharactersInScene = 0;
-    o->unk98 = 0;
+    o->sceneStartTime = 0;
     hkReferencedObject_AddReference(o);
     if (*out)
         hkReferencedObject_RemoveReference((void*)*out);

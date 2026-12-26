@@ -319,10 +319,10 @@ extern "C" GASFunctionRef* sub_140e561f0(GASFunctionRef* functionRef, Struct_140
 
     GASCFunctionObject* cFunctionObject = (GASCFunctionObject*)rp.p0;
     *(unsigned char*)&nameKey = 0;
-    Struct_140d17a90* unk20 = (Struct_140d17a90*)cFunctionObject->unk20;
+    Struct_140d17a90* unk20 = (Struct_140d17a90*)cFunctionObject->objectInterfaceVtable;
     unsigned char* value = GASValue_ctor_0baa0(buffer, functionRef);
     typedef void (*VFunc50_2)(char*, void**, char*, unsigned char*, int*);
-    (((VFunc50_2)unk20->unk50))((char*)&cFunctionObject->unk20, &ctx.ctx, (char*)&object->unk118, value, &nameKey);
+    (((VFunc50_2)unk20->unk50))((char*)&cFunctionObject->objectInterfaceVtable, &ctx.ctx, (char*)&object->unk118, value, &nameKey);
     GASValue_dtor((char*)buffer);
 
     unsigned char flags = rp.flags;

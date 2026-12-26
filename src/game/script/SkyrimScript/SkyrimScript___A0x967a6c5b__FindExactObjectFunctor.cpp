@@ -29,7 +29,7 @@ unsigned int SkyrimScript___A0x967a6c5b__FindExactObjectFunctor::sub_1409c0b50(c
     }
     char* newTarget = oldBlock->name.data;  // src: GUESS (medium)
     targetChanged = (newTarget != (char*)(*(void**)&this->scriptName));
-    this->unk10 = (newTarget == (char*)(*(void**)&this->scriptName));
+    this->isFound = (newTarget == (char*)(*(void**)&this->scriptName));
     // drop our reference on the old block; free it when this was the last one
     if (_InterlockedExchangeAdd((volatile long*)oldBlock, -1) == 1) {
         oldBlock->Destruct_141491e00();

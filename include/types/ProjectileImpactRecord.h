@@ -11,7 +11,7 @@
 
 
 struct ProjectileImpactRecord {
-    int64_t unk00;                            // 00  std::int64_t
+    int64_t shape;                            // 00  std::int64_t  // src: GUESS (confidence: medium) (its +0x10 object is used as a bhkShape to read the material ID)
     unsigned char _pad_8[0x18];
     char unk20;                               // 20
     unsigned char _pad_21[0x7];
@@ -21,7 +21,7 @@ struct ProjectileImpactRecord {
 };
 
 static_assert(sizeof(ProjectileImpactRecord) == 0x30, "ProjectileImpactRecord layout");
-static_assert(offsetof(ProjectileImpactRecord, unk00) == 0x00, "ProjectileImpactRecord layout");
+static_assert(offsetof(ProjectileImpactRecord, shape) == 0x00, "ProjectileImpactRecord layout");
 static_assert(offsetof(ProjectileImpactRecord, unk20) == 0x20, "ProjectileImpactRecord layout");
 static_assert(offsetof(ProjectileImpactRecord, unk28) == 0x28, "ProjectileImpactRecord layout");
 static_assert(offsetof(ProjectileImpactRecord, impactFlags) == 0x2C, "ProjectileImpactRecord layout");

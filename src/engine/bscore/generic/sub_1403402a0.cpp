@@ -61,12 +61,12 @@ extern "C" unsigned int sub_1403402a0(_A0x865af130__GetVMConditionalVariableValu
         if (sub_141491e50((char*)refObj, g_strconditional, true)) {
             int index = FindNameIndexCaseInsensitive((char*)refObj, &self->variableName);  // src: GUESS (low)
             if (index != -1) {
-                self->unk24 = 1;
+                self->succeeded = 1;
                 Variant tv;  // src: GUESS (medium) variant result of the virtual lookup
                 {
                     char* obj = (char*)self->unk08;  // src: GUESS (medium) object whose vtable provides the getter
                     char* vtbl = *(char**)obj;  // src: GUESS (medium) vtable pointer of obj
-                    if (((BSScript__IVirtualMachine*)obj)->GetVariableValue2((uint64_t)self->unk10, (char*)&refObj->unk08, index, &tv)) {
+                    if (((BSScript__IVirtualMachine*)obj)->GetVariableValue2((uint64_t)self->handle, (char*)&refObj->unk08, index, &tv)) {
                         int tagAdj = 1;  // src: GUESS (low) normalises the variant tag
                         int tagVal = (int)(unsigned int)tv.lo;  // src: GUESS (low)
                         unsigned int tagNorm;  // src: GUESS (low)
@@ -86,7 +86,7 @@ extern "C" unsigned int sub_1403402a0(_A0x865af130__GetVMConditionalVariableValu
                                         tagVal = tagAdj;
                                     }
                                     if (tagVal == 5 && tv.hi)
-                                        *(unsigned int*)&self->unk20 = 0x3F800000u;
+                                        *(unsigned int*)&self->value = 0x3F800000u;
                                 }
                             } else {
                                 if ((unsigned int)tv.lo >= 0x10) {
@@ -98,7 +98,7 @@ extern "C" unsigned int sub_1403402a0(_A0x865af130__GetVMConditionalVariableValu
                                     asFloat = *(float*)&tv.hi;
                                 else
                                     asFloat = 0.0f;
-                                self->unk20 = asFloat;
+                                self->value = asFloat;
                             }
                         } else {
                             if ((unsigned int)tv.lo >= 0x10) {
@@ -107,7 +107,7 @@ extern "C" unsigned int sub_1403402a0(_A0x865af130__GetVMConditionalVariableValu
                             }
                             int asInt = 0;  // src: GUESS (medium) integer payload when tag == 3
                             if (tagVal == 3) asInt = tv.hi;
-                            self->unk20 = asInt;
+                            self->value = asInt;
                         }
                     }
                 }
@@ -118,6 +118,6 @@ extern "C" unsigned int sub_1403402a0(_A0x865af130__GetVMConditionalVariableValu
             operator_delete_sized(refHeld, 0x38u);
         }
     }
-    result = ((char)self->unk24 == 0) ? 1u : 0u;
+    result = ((char)self->succeeded == 0) ? 1u : 0u;
     return result;
 }

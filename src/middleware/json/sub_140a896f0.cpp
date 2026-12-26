@@ -39,6 +39,6 @@ extern "C" void* sub_140a896f0(Json__BuiltStyledStreamWriter* self /* src: GUESS
         unsigned long long n = object->unk10;
         if (object->unk18 >= 0x10u)
             object = (Struct_140a896f0_a2*)object->unk00;
-        return std_Insert_string(self->unk08, object, n);
+        return std_Insert_string(self->output, object, n);
     }
 }

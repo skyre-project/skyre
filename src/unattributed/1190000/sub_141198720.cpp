@@ -69,23 +69,23 @@ extern "C" void sub_141198720(Struct_141198720* png_ptr /* src: GUESS (medium) *
             png_read_start_row((long long)png_ptr);
         png_read_transform_info((char*)png_ptr, info_ptr);
         png_free_data((char*)png_ptr, info_ptr, 0x40, 0);
-        if (info_ptr->unk138 == nullptr) {
+        if (info_ptr->rowPointers == nullptr) {
             Opaque_141198720_row_pointers* row_pointers;  // src: GUESS (medium)
             row_pointers = (Opaque_141198720_row_pointers*)png_malloc((PngReadContext*)png_ptr, 8u * info_ptr->height);
-            info_ptr->unkDC |= 0x40u;
+            info_ptr->freeMe |= 0x40u;
             int row_index = 0;  // src: GUESS (medium)
-            info_ptr->unk138 = row_pointers;
+            info_ptr->rowPointers = row_pointers;
             if ((int)info_ptr->height > 0) {
                 long long offset = 0;  // src: GUESS (medium)
                 do {
                     unsigned int row_bytes = sub_1411a2100((char*)png_ptr, (char*)info_ptr);  // src: GUESS (medium)
                     offset += 8;
                     ++row_index;
-                    *(void**)(offset + (char*)info_ptr->unk138 - 8) = png_malloc((PngReadContext*)png_ptr, row_bytes);
+                    *(void**)(offset + (char*)info_ptr->rowPointers - 8) = png_malloc((PngReadContext*)png_ptr, row_bytes);
                 } while (row_index < (int)info_ptr->height);
             }
         }
-        png_read_image((char*)png_ptr, (void**)info_ptr->unk138);
+        png_read_image((char*)png_ptr, (void**)info_ptr->rowPointers);
         info_ptr->valid |= 0x8000u;
         png_read_end((long long)png_ptr, (unsigned long long)info_ptr);
     }

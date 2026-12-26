@@ -41,18 +41,18 @@ BSEventNotifyControl FavoriteSpellHandler::ProcessEvent(void* objRef__p) {
     if (typeId <= 0xD) {
         long typeMask = 0x221D;  // src: GUESS (medium) accepted type ids as bitmask
         if (_bittest(&typeMask, typeId)) {
-            if ((int32_t)self->unk08.size == (int32_t)self->unk08.capacity) {
-                int count = self->unk08.size;  // src: GUESS (medium)
-                Opaque_1409a36d0_items* items = (Opaque_1409a36d0_items*)(*(void**)&self->unk08);  // src: GUESS (medium)
+            if ((int32_t)self->recentSpells.size == (int32_t)self->recentSpells.capacity) {
+                int count = self->recentSpells.size;  // src: GUESS (medium)
+                Opaque_1409a36d0_items* items = (Opaque_1409a36d0_items*)(*(void**)&self->recentSpells);  // src: GUESS (medium)
                 if (count == 1) {
                     if (items)
-                        self->unk08.size = 0;
+                        self->recentSpells.size = 0;
                 } else {
-                    BSTArrayBase_MoveItems(&self->unk08.size, items, 0, 1, count - 1, 8);
-                    --*(int32_t*)&self->unk08.size;
+                    BSTArrayBase_MoveItems(&self->recentSpells.size, items, 0, 1, count - 1, 8);
+                    --*(int32_t*)&self->recentSpells.size;
                 }
             }
-            BSTArray_Push_a4b10(&self->unk08, objRef);
+            BSTArray_Push_a4b10(&self->recentSpells, objRef);
         }
     }
     return BSEventNotifyControl::kContinue;

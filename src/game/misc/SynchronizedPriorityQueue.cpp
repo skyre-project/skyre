@@ -83,8 +83,8 @@ SynchronizedPriorityQueue* SynchronizedPriorityQueue::Construct(unsigned int cou
                 TagScope inner(4);  // src: GUESS (low)
                 ((SynchronizedQueue*)q)->unk30 = 0;
                 QNode* nd = new QNode();  // src: GUESS (medium)
-                *(void**)&((SynchronizedQueue*)q)->unk08 = nd;
-                *(void**)&((SynchronizedQueue*)q)->unk10 = nd;
+                *(void**)&((SynchronizedQueue*)q)->queueHead = nd;
+                *(void**)&((SynchronizedQueue*)q)->queueTail = nd;
                 *(int*)&((SynchronizedQueue*)q)->unk18 = prio;
                 *(u64*)&((SynchronizedQueue*)q)->interfaceSlots = (u64)MMAlloc(arrBytes8((u32)(n * 2)));
                 SynchronizedPriorityQueue* p = 0;  // src: GUESS (low)

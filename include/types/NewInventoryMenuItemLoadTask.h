@@ -69,7 +69,7 @@ struct NewInventoryMenuItemLoadTask {
     unsigned char _pad_5C[0x4];
     clib::BSTArray<void> unk60;               // 60  BSTArray<void>
     unsigned char _pad_78[0x8];
-    void* unk80;                              // 80
+    void* boundObject;                        // 80  // src: GUESS (confidence: medium) (object whose model is requested through BoundObjectInfo)
     void* unk88;                              // 88
 
     // ---- class methods (classhdr.py) ----
@@ -84,5 +84,5 @@ static_assert(offsetof(NewInventoryMenuItemLoadTask, unk38) == 0x38, "NewInvento
 static_assert(offsetof(NewInventoryMenuItemLoadTask, unk50) == 0x50, "NewInventoryMenuItemLoadTask layout");
 static_assert(offsetof(NewInventoryMenuItemLoadTask, resourceHandles) == 0x58, "NewInventoryMenuItemLoadTask layout");
 static_assert(offsetof(NewInventoryMenuItemLoadTask, unk60) == 0x60, "NewInventoryMenuItemLoadTask layout");
-static_assert(offsetof(NewInventoryMenuItemLoadTask, unk80) == 0x80, "NewInventoryMenuItemLoadTask layout");
+static_assert(offsetof(NewInventoryMenuItemLoadTask, boundObject) == 0x80, "NewInventoryMenuItemLoadTask layout");
 static_assert(offsetof(NewInventoryMenuItemLoadTask, unk88) == 0x88, "NewInventoryMenuItemLoadTask layout");

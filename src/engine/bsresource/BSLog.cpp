@@ -337,7 +337,7 @@ bool BSLog::FlushBufferToFile(unsigned int n /* src: GUESS (low) */, bool flag /
     SKD_FN(140ffa5d0);
     ScriptLogRingBuffer* self = (ScriptLogRingBuffer*)this;
     bool result = true;  // src: GUESS (medium)
-    if (self->unk41) {
+    if (self->isOpen) {
         unsigned long long windowLen = self->capacity;  // src: GUESS (medium)
         if ((unsigned)windowLen) {
             unsigned long long bufBase = (unsigned long long)self->data;  // src: GUESS (medium)
@@ -362,9 +362,9 @@ bool BSLog::FlushBufferToFile(unsigned int n /* src: GUESS (low) */, bool flag /
                         newPos = bufBase + chunk2Len;
                     }
                     self->writePos = newPos;
-                    result = ((unsigned char (*)(int* flagsWord /* src: GUESS (low) */, const void* srcPtr /* src: GUESS (low) */, unsigned int srcLen /* src: GUESS (low) */))WriteToFile_fad10)((int*)&self->unk48, (const void*)readPtr, chunk1Count);
+                    result = ((unsigned char (*)(int* flagsWord /* src: GUESS (low) */, const void* srcPtr /* src: GUESS (low) */, unsigned int srcLen /* src: GUESS (low) */))WriteToFile_fad10)((int*)&self->logFile, (const void*)readPtr, chunk1Count);
                     if (result && chunk2Base && chunk2Len)
-                        result = ((unsigned char (*)(int* flagsWord /* src: GUESS (low) */, const void* srcPtr /* src: GUESS (low) */, unsigned int srcLen /* src: GUESS (low) */))WriteToFile_fad10)((int*)&self->unk48, (const void*)chunk2Base, chunk2Len);
+                        result = ((unsigned char (*)(int* flagsWord /* src: GUESS (low) */, const void* srcPtr /* src: GUESS (low) */, unsigned int srcLen /* src: GUESS (low) */))WriteToFile_fad10)((int*)&self->logFile, (const void*)chunk2Base, chunk2Len);
                     if (self->writePos == self->readPos)
                         self->writePos = 0;  // wrap read position back to start
                     if (!result)
@@ -375,9 +375,9 @@ bool BSLog::FlushBufferToFile(unsigned int n /* src: GUESS (low) */, bool flag /
     }
     if (!flag)
         return result;
-    unsigned refreshResult = BSSystemFile_DoFlush(&self->unk48);  // src: GUESS (medium)
-    self->unk48 &= 0xA0000000u;  // keep preserved high bits of flags word
-    self->unk48 |= refreshResult;
+    unsigned refreshResult = BSSystemFile_DoFlush(&self->logFile);  // src: GUESS (medium)
+    self->logFile &= 0xA0000000u;  // keep preserved high bits of flags word
+    self->logFile |= refreshResult;
     return refreshResult == 0;  // src: GUESS (low)
 }
 

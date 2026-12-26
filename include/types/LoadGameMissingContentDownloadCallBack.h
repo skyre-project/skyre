@@ -31,9 +31,9 @@ struct LoadGameMissingContentDownloadCallBack : public IMessageBoxCallback {
     void* unk10;                              // 10
     uint32_t unk18;                           // 18  std::uint32_t
     unsigned char _pad_1C[0x4];
-    clib::BSTArray<void> unk20;               // 20  BSTArray<void>
-    clib::BSTArray<void> unk38;               // 38  BSTArray<void>
-    clib::BSTArray<void> unk50;               // 50  BSTArray<void>
+    clib::BSTArray<void> missingContent;      // 20  BSTArray<void>  // src: GUESS (confidence: medium) (copied from the list the inactive content callback keeps as missing)
+    clib::BSTArray<void> inactiveContent;     // 38  BSTArray<void>  // src: GUESS (confidence: medium) (copied from the list the inactive content callback keeps as inactive)
+    clib::BSTArray<void> unrecognizedContent; // 50  BSTArray<void>  // src: GUESS (confidence: medium) (copied from the list the inactive content callback keeps as unrecognized)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Destruct();                        // sub_14062c2d0
@@ -46,6 +46,6 @@ static_assert(offsetof(LoadGameMissingContentDownloadCallBack, _refCount) == 0x0
 static_assert(offsetof(LoadGameMissingContentDownloadCallBack, pad0C) == 0x0C, "LoadGameMissingContentDownloadCallBack layout");
 static_assert(offsetof(LoadGameMissingContentDownloadCallBack, unk10) == 0x10, "LoadGameMissingContentDownloadCallBack layout");
 static_assert(offsetof(LoadGameMissingContentDownloadCallBack, unk18) == 0x18, "LoadGameMissingContentDownloadCallBack layout");
-static_assert(offsetof(LoadGameMissingContentDownloadCallBack, unk20) == 0x20, "LoadGameMissingContentDownloadCallBack layout");
-static_assert(offsetof(LoadGameMissingContentDownloadCallBack, unk38) == 0x38, "LoadGameMissingContentDownloadCallBack layout");
-static_assert(offsetof(LoadGameMissingContentDownloadCallBack, unk50) == 0x50, "LoadGameMissingContentDownloadCallBack layout");
+static_assert(offsetof(LoadGameMissingContentDownloadCallBack, missingContent) == 0x20, "LoadGameMissingContentDownloadCallBack layout");
+static_assert(offsetof(LoadGameMissingContentDownloadCallBack, inactiveContent) == 0x38, "LoadGameMissingContentDownloadCallBack layout");
+static_assert(offsetof(LoadGameMissingContentDownloadCallBack, unrecognizedContent) == 0x50, "LoadGameMissingContentDownloadCallBack layout");

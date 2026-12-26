@@ -27,16 +27,16 @@ bool SkyrimVM__InventoryFilterSaveFunctor::sub_1409e8510(void* ctx__p, void* rec
     Opaque_1409e8510_ctx* ctx /* src: GUESS (low) */ = (Opaque_1409e8510_ctx*)ctx__p;
     Struct_1409e8510_recHolder* recHolder /* src: GUESS (low) */ = (Struct_1409e8510_recHolder*)recHolder__p;
     bool ok = false;  // src: GUESS (medium) result of the child write
-    if (self->unk00) {
+    if (self->succeeded) {
         char* child = (char*)self->unk10;  // src: GUESS (medium) nested object with a vtable
-        char* stream = (char*)self->unk08;  // src: GUESS (medium) stream passed to child
+        char* stream = (char*)self->saveStream;  // src: GUESS (medium) stream passed to child
         ok = (*(unsigned char (**)(void*, void*, void*))(*(char**)child + 0x10))(child, stream, ctx) != 0;
     }
-    self->unk00 = ok;
+    self->succeeded = ok;
     unsigned* rec = (unsigned int*)recHolder->unk00;  // src: GUESS (medium) record whose lists are written below
     if (rec) {
         if (ok) {
-            BSMemStorage* out = (BSMemStorage*)self->unk08;  // src: GUESS (medium) output stream
+            BSMemStorage* out = (BSMemStorage*)self->saveStream;  // src: GUESS (medium) output stream
             unsigned value = rec[5] - rec[6];  // src: GUESS (low) size delta written as field
             if (out->swapBytes)
                 value = _byteswap_ulong(value);
@@ -50,7 +50,7 @@ bool SkyrimVM__InventoryFilterSaveFunctor::sub_1409e8510(void* ctx__p, void* rec
             } else if (!out->Write(4, &value)) {
                 goto LABEL_14;
             }
-            self->unk00 = 0;
+            self->succeeded = 0;
             return false;
         LABEL_14:
             if (!BSStream_WriteUInt32(out, rec[0x11] - rec[0x12])) {
@@ -62,24 +62,24 @@ bool SkyrimVM__InventoryFilterSaveFunctor::sub_1409e8510(void* ctx__p, void* rec
                 sub_1409eab50(rec + 2, &visitor.p);
                 sub_1409eab50(rec + 0xE, &visitor.p);
                 if (visitor.ok) {
-                    self->unk00 = 1;
+                    self->succeeded = 1;
                     return true;
                 }
             }
         }
-        self->unk00 = 0;
+        self->succeeded = 0;
         return false;
     }
-    if (!ok || BSStream_WriteUInt32(self->unk08, 0)) {
-        self->unk00 = 0;
+    if (!ok || BSStream_WriteUInt32(self->saveStream, 0)) {
+        self->succeeded = 0;
         return false;
     }
-    SaveStorageWrapper* out2 = (SaveStorageWrapper*)self->unk08;  // src: GUESS (medium) stream for the final check
-    self->unk00 = 1;
+    SaveStorageWrapper* out2 = (SaveStorageWrapper*)self->saveStream;  // src: GUESS (medium) stream for the final check
+    self->succeeded = 1;
     if (BSStream_WriteUInt32(out2, 0)) {
-        self->unk00 = 0;
+        self->succeeded = 0;
         return false;
     }
-    self->unk00 = 1;
+    self->succeeded = 1;
     return true;
 }

@@ -13,20 +13,20 @@
 struct ScriptObjectTreeNode {
     void* unk00;                              // 00
     void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* typeNames;                          // 10  // src: GUESS (confidence: medium) (array the name of each newly inserted object type is appended to)
     void* unk18;                              // 18  // src: SHAPE (gap member: 4 accesses in 1 functions, width from our code; no class evidence)
-    int32_t unk20;                            // 20  std::int32_t
-    int32_t unk24;                            // 24  std::int32_t
-    void* unk28;                              // 28
-    void* unk30;                              // 30
+    int32_t entryCount;                       // 20  std::int32_t  // src: GUESS (confidence: medium) (increased by the number of entries each tree insert adds)
+    int32_t nodeCapacity;                     // 24  std::int32_t  // src: GUESS (confidence: medium) (grows by 6 each time a new tree node is allocated)
+    void* root;                               // 28  // src: GUESS (confidence: medium) (node passed to the recursive B-tree insert and replaced when the tree grows)
+    void* freeNodes;                          // 30  // src: GUESS (confidence: medium) (list of spare tree nodes popped before allocating from the scrap heap)
 };
 
 static_assert(sizeof(ScriptObjectTreeNode) == 0x38, "ScriptObjectTreeNode layout");
 static_assert(offsetof(ScriptObjectTreeNode, unk00) == 0x00, "ScriptObjectTreeNode layout");
 static_assert(offsetof(ScriptObjectTreeNode, unk08) == 0x08, "ScriptObjectTreeNode layout");
-static_assert(offsetof(ScriptObjectTreeNode, unk10) == 0x10, "ScriptObjectTreeNode layout");
+static_assert(offsetof(ScriptObjectTreeNode, typeNames) == 0x10, "ScriptObjectTreeNode layout");
 static_assert(offsetof(ScriptObjectTreeNode, unk18) == 0x18, "ScriptObjectTreeNode layout");
-static_assert(offsetof(ScriptObjectTreeNode, unk20) == 0x20, "ScriptObjectTreeNode layout");
-static_assert(offsetof(ScriptObjectTreeNode, unk24) == 0x24, "ScriptObjectTreeNode layout");
-static_assert(offsetof(ScriptObjectTreeNode, unk28) == 0x28, "ScriptObjectTreeNode layout");
-static_assert(offsetof(ScriptObjectTreeNode, unk30) == 0x30, "ScriptObjectTreeNode layout");
+static_assert(offsetof(ScriptObjectTreeNode, entryCount) == 0x20, "ScriptObjectTreeNode layout");
+static_assert(offsetof(ScriptObjectTreeNode, nodeCapacity) == 0x24, "ScriptObjectTreeNode layout");
+static_assert(offsetof(ScriptObjectTreeNode, root) == 0x28, "ScriptObjectTreeNode layout");
+static_assert(offsetof(ScriptObjectTreeNode, freeNodes) == 0x30, "ScriptObjectTreeNode layout");

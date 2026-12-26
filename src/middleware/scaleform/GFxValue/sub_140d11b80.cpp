@@ -34,7 +34,7 @@ extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" GASObject* sub_140d11b80(GASObject* a1, char flags) {
     a1->__vftable = DAT_141a28148;
-    a1->unk20 = DAT_141a28190;
+    a1->objectInterfaceVtable = DAT_141a28190;
     char* v4 = (char*)((Struct_140d11b80_a1_2*)a1)->unk68;
     *(void**)v4 = DAT_141a28238;
     GASPrototypeBase_dtor((Rec*)v4);

@@ -2582,7 +2582,7 @@ void BipedAnim::HideShowSkinParts(BSTriShape* ctx /* src: GUESS (low) unused */,
     if (actorRef)
         actorMask = (TESRace*)((TESNPC*)actorRef->data.objectReference)->race;
     if ((unsigned)count) {
-        unsigned short* e = (unsigned short*)base->unk02;
+        unsigned short* e = (unsigned short*)base->bodyPart;
         u64 left = count;
         do {
             bool on = false;

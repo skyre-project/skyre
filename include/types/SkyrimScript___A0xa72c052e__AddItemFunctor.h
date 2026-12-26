@@ -18,7 +18,7 @@ struct SkyrimScript___A0xa72c052e__AddItemFunctor {
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t stackID;                         // 0C  VMStackID
     uint8_t containerHandle[4];               // 10  std::uint8_t [0x4]  // src: GUESS (confidence: high) (resolved to the reference that receives the added item)
-    uint32_t unk14;                           // 14  std::uint32_t
+    uint32_t itemFormID;                      // 14  std::uint32_t  // src: GUESS (confidence: high) (looked up with GetFormByNumericID and added as the item)
     uint32_t count;                           // 18  std::uint32_t  // src: COMMUNITY +0x18 (old: unk18)
     uint8_t silent;                           // 1C  std::uint8_t  // src: COMMUNITY +0x1C (old: unk1C)
     unsigned char _pad_1D[0x3];
@@ -35,7 +35,7 @@ static_assert(sizeof(SkyrimScript___A0xa72c052e__AddItemFunctor) == 0x28, "Skyri
 static_assert(offsetof(SkyrimScript___A0xa72c052e__AddItemFunctor, _refCount) == 0x08, "SkyrimScript___A0xa72c052e__AddItemFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__AddItemFunctor, stackID) == 0x0C, "SkyrimScript___A0xa72c052e__AddItemFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__AddItemFunctor, containerHandle) == 0x10, "SkyrimScript___A0xa72c052e__AddItemFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__AddItemFunctor, unk14) == 0x14, "SkyrimScript___A0xa72c052e__AddItemFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__AddItemFunctor, itemFormID) == 0x14, "SkyrimScript___A0xa72c052e__AddItemFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__AddItemFunctor, count) == 0x18, "SkyrimScript___A0xa72c052e__AddItemFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__AddItemFunctor, silent) == 0x1C, "SkyrimScript___A0xa72c052e__AddItemFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__AddItemFunctor, vm) == 0x20, "SkyrimScript___A0xa72c052e__AddItemFunctor layout");

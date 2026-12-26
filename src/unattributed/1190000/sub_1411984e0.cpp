@@ -93,7 +93,7 @@ extern "C" void sub_1411984e0(s64* png_slot /* src: GUESS (medium) */,
         state->unk45C = 0xf4240;
         state->unk460 = 0xf4240;
         state->zbuf = png_malloc(state, buf_size);
-        state->unk198 = state;
+        state->zstreamOpaque = state;
         state->unk188 = (void*)png_zalloc;
         state->unk190 = (void*)png_free_Thunk;
         // zlib-style stream init; dispatch on its return code

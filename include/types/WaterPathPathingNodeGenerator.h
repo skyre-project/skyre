@@ -35,7 +35,7 @@ struct WaterPathPathingNodeGenerator : public IPathingNodeGenerator {
 
     // flat union member was: const WaterPathPathingNodeGenerator_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk10;                              // 10
+    void* rangeThresholds;                    // 10  // src: GUESS (confidence: medium) (record whose bounds are compared with the candidate value to choose the node generation)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned char AddPathingNode(Struct_1412418c0* arLocation /* name src: FO4_PDB */, float* arTangent /* name src: FO4_PDB */); // sub_141241da0
@@ -46,4 +46,4 @@ struct WaterPathPathingNodeGenerator : public IPathingNodeGenerator {
 
 static_assert(sizeof(WaterPathPathingNodeGenerator) == 0x18, "WaterPathPathingNodeGenerator layout");
 static_assert(offsetof(WaterPathPathingNodeGenerator, outNodes) == 0x08, "WaterPathPathingNodeGenerator layout");
-static_assert(offsetof(WaterPathPathingNodeGenerator, unk10) == 0x10, "WaterPathPathingNodeGenerator layout");
+static_assert(offsetof(WaterPathPathingNodeGenerator, rangeThresholds) == 0x10, "WaterPathPathingNodeGenerator layout");

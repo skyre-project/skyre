@@ -12,8 +12,8 @@ struct CombatBehaviorCastImmediateSpell {
     static SKD_METHOD long long Exit();                 // sub_1408b53a0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    float unk00;                             // 00
-    float unk04;                             // 04
+    float timerStartTime;                    // 00  // src: GUESS (confidence: high) (set to the AI timer and subtracted from it)
+    float timerDuration;                     // 04  // src: GUESS (confidence: medium) (compared with the AI time elapsed since the stored start before casting)
     char dualCast;                           // 08  // src: FO4_PDB (confidence: medium) (CombatBehaviorCastImmediateSpell::bDualCast)
 };
 static_assert(offsetof(CombatBehaviorCastImmediateSpell, dualCast) == 0x8, "CombatBehaviorCastImmediateSpell layout");

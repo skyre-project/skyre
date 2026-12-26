@@ -41,7 +41,7 @@ struct BGSEntryPointFunctionDataBooleanGraphVariable : public BGSEntryPointFunct
 
     // flat union member was: const BGSEntryPointFunctionDataBooleanGraphVariable_vtbl* vtbl; // classhdr: vtable access
 
-    clib::BSString unk08;                     // 08  BSString
+    clib::BSString variableName;              // 08  BSString  // src: GUESS (confidence: medium) (string loaded from the data chunk of the graph variable function data)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool CopyFrom(TESFile* source__p /* src: GUESS (low) */); // sub_14038e5b0
@@ -50,4 +50,4 @@ struct BGSEntryPointFunctionDataBooleanGraphVariable : public BGSEntryPointFunct
 };
 
 static_assert(sizeof(BGSEntryPointFunctionDataBooleanGraphVariable) == 0x18, "BGSEntryPointFunctionDataBooleanGraphVariable layout");
-static_assert(offsetof(BGSEntryPointFunctionDataBooleanGraphVariable, unk08) == 0x08, "BGSEntryPointFunctionDataBooleanGraphVariable layout");
+static_assert(offsetof(BGSEntryPointFunctionDataBooleanGraphVariable, variableName) == 0x08, "BGSEntryPointFunctionDataBooleanGraphVariable layout");

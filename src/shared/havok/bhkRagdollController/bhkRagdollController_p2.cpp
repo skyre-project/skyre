@@ -1568,7 +1568,7 @@ rtti_done:
                     this->unk280 = 0;
                     this->unk288 = 0;
                     this->unk2B0 = 0;
-                    this->unk386 = hasArms;
+                    this->hasArms = hasArms;
                 }
             }
 

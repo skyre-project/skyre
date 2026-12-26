@@ -5,7 +5,7 @@ extern "C" void png_error(PngReadContext* obj, const char* s);  // 1411a14b0
 extern "C" char DAT_141a9ce20[];
 
 extern "C" long long sub_1411869b0(PngReadContext* rcx, long long a2, long long a3) {
-    char* p = (char*)rcx->unk128;
+    char* p = (char*)rcx->ioPtr;
     // GFile::Read(buffer, length): retail passes rdx (the libpng buffer) and r8 (the length) straight through; the call was
     // written with no buffer and no length (it only worked because the compiled code left rdx / r8 untouched)
     int r = (*(int (**)(void*, long long, int))(*(char**)p + 0x50))(p, a2, a3);

@@ -29,7 +29,7 @@ struct CraftingSubMenus__AlchemyMenu__CraftItemCallback : public IMessageBoxCall
     // flat union member was: const CraftingSubMenus__AlchemyMenu__CraftItemCallback_vtbl* vtbl; // classhdr: vtable access
 
     void* subMenu;                            // 10  AlchemyMenu*
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t hasEffects;                      // 18  std::uint32_t  // src: GUESS (confidence: medium) (constructed from the hasEffects flag of the pending potion)
     unsigned char _pad_1C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -40,4 +40,4 @@ static_assert(sizeof(CraftingSubMenus__AlchemyMenu__CraftItemCallback) == 0x20, 
 static_assert(offsetof(CraftingSubMenus__AlchemyMenu__CraftItemCallback, _refCount) == 0x08, "CraftingSubMenus__AlchemyMenu__CraftItemCallback layout");
 static_assert(offsetof(CraftingSubMenus__AlchemyMenu__CraftItemCallback, pad0C) == 0x0C, "CraftingSubMenus__AlchemyMenu__CraftItemCallback layout");
 static_assert(offsetof(CraftingSubMenus__AlchemyMenu__CraftItemCallback, subMenu) == 0x10, "CraftingSubMenus__AlchemyMenu__CraftItemCallback layout");
-static_assert(offsetof(CraftingSubMenus__AlchemyMenu__CraftItemCallback, unk18) == 0x18, "CraftingSubMenus__AlchemyMenu__CraftItemCallback layout");
+static_assert(offsetof(CraftingSubMenus__AlchemyMenu__CraftItemCallback, hasEffects) == 0x18, "CraftingSubMenus__AlchemyMenu__CraftItemCallback layout");

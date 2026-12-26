@@ -52,7 +52,7 @@ extern "C" unsigned int sub_140bda0f0(_A0xfa78e63f__BSHashMapEventFindFunctor* s
         void* defaultHandle = InputEvent_QUserEvent_7eed0();  // src: GUESS (low) fallback key when none given
         BSFixedString_assign_b11e0(&key.v, defaultHandle);
     }
-    Struct_140bda0f0_table* table = (Struct_140bda0f0_table*)self->unk08;  // src: GUESS (medium) hash table at this+8
+    Struct_140bda0f0_table* table = (Struct_140bda0f0_table*)self->eventMap;  // src: GUESS (medium) hash table at this+8
     unsigned hash;  // src: GUESS (medium) hash of the key
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key.v);
     char* buckets = (char*)table->unk28;  // src: GUESS (medium) bucket array

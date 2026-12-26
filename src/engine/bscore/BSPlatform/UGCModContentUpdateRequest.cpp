@@ -147,7 +147,7 @@ void* UGCModContentUpdateRequest::Construct_14136d690(void* a2__p, void* a3__p, 
     bnet_Request_ctor_d39a0(self, 10, urlStr, 2, 0, 0);
     *(void**)self = vtbl_141af2038;
 
-    char* jsonWriter = (char*)self->unk21FB8;
+    char* jsonWriter = (char*)self->jsonWriter;
     JsonWriter_ctor_ffec0(jsonWriter);
 
     (((Struct_14136d690_self_3*)self)->unk23028) = a4->unk00;

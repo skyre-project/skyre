@@ -125,7 +125,7 @@ struct MiddleHighProcessData {
     uint8_t update3DModel;                    // 311  REX::TEnumSet<RESET_3D_FLAGS, std::uint8_t>
     uint16_t aimingTarget;                    // 312  std::uint16_t  // src: FO4_PDB (confidence: medium) MiddleHighProcessData::bAimingTarget (old: unk312)
     uint16_t unk314;                          // 314  std::uint16_t
-    bool unk316;                              // 316
+    bool forceWeaponDrawn;                    // 316  // src: GUESS (confidence: medium) (set to the flag argument of ForceWeaponDrawnSheathed)
     bool unk317;                              // 317
     bool pickPackIdle;                        // 318  // src: FO4_PDB +0x318 (old: unk318)
     bool doneOnce;                            // 319  // src: FO4_PDB +0x319 (old: unk319)
@@ -259,7 +259,7 @@ static_assert(offsetof(MiddleHighProcessData, unk310) == 0x310, "MiddleHighProce
 static_assert(offsetof(MiddleHighProcessData, update3DModel) == 0x311, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, aimingTarget) == 0x312, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, unk314) == 0x314, "MiddleHighProcessData layout");
-static_assert(offsetof(MiddleHighProcessData, unk316) == 0x316, "MiddleHighProcessData layout");
+static_assert(offsetof(MiddleHighProcessData, forceWeaponDrawn) == 0x316, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, unk317) == 0x317, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, pickPackIdle) == 0x318, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, doneOnce) == 0x319, "MiddleHighProcessData layout");

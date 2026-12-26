@@ -37,7 +37,7 @@ extern "C" GASAsFunctionObject* sub_140d16440(GASAsFunctionObject* self, char fl
         }
     }
     *(void**)self = off_141A28428;
-    self->unk20 = off_141A284B0;
+    self->objectInterfaceVtable = off_141A284B0;
     GASObject_dtor((char*)self);
     if (flags & 1) {
         if (!(flags & 4)) {

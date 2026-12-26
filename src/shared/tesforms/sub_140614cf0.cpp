@@ -58,7 +58,7 @@ extern "C" int sub_140614cf0(FormIdNumericIndex* self, int key /* src: GUESS (hi
                 do {
                     if (*(int*)node == key) return ((int*)node)[1];
                     node = (Struct_140614cf0_node*)*(int**)&node->unk08;
-                } while ((void*)node != self->unk18);
+                } while ((void*)node != self->formIDToIndexSentinel);
             }
         }
         // not found: allocate the next id and insert both directions

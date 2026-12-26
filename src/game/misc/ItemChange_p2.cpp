@@ -511,7 +511,7 @@ unsigned int ItemChange::GetSoulLevel() {
 bool ItemChange::HasUniqueID() {
     SKD_FN(140229260);
     ItemChange* a1 = this;
-    Node* cur = (Node*)a1->unk08;
+    Node* cur = (Node*)a1->extraLists;
     bool res = false;
     while (cur && !res) {
         BaseExtraList* item = (BaseExtraList*)(cur->item);

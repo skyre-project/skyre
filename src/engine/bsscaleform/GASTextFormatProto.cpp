@@ -260,8 +260,8 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* a1) {
         val.num = ((double)tw + 80.0) / 20.0;
         Struct_140dc7270_k* k = (Struct_140dc7270_k*)GASStringManager_CreateConstStringNode(((Struct_140dc7270_unkF0*)e->unkF0)->unk4F8, "textFieldWidth", 14, 0);
         k->unk10 += 1;
-        (*(void (**)(char*, char*, unsigned long long**, GFxVal*, uint8_t*))((uint64_t)obj->unk20 + 0x50))(
-            (char*)&obj->unk20, (char*)&e->unkF0, (unsigned long long**)&k, &val, &flags);
+        (*(void (**)(char*, char*, unsigned long long**, GFxVal*, uint8_t*))((uint64_t)obj->objectInterfaceVtable + 0x50))(
+            (char*)&obj->objectInterfaceVtable, (char*)&e->unkF0, (unsigned long long**)&k, &val, &flags);
         if (--k->unk10 == 0)
             GASStringNode_ReleaseNode((Obj*)k);
         GASValue_dtor((char*)&val);
@@ -276,8 +276,8 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* a1) {
         val.num = ((double)th + 80.0) / 20.0;
         Struct_140dc7270_k* k = (Struct_140dc7270_k*)GASStringManager_CreateConstStringNode(((Struct_140dc7270_unkF0*)e->unkF0)->unk4F8, "textFieldHeight", 15, 0);
         k->unk10 += 1;
-        (*(void (**)(char*, char*, unsigned long long**, GFxVal*, uint8_t*))((uint64_t)obj->unk20 + 0x50))(
-            (char*)&obj->unk20, (char*)&e->unkF0, (unsigned long long**)&k, &val, &flags);
+        (*(void (**)(char*, char*, unsigned long long**, GFxVal*, uint8_t*))((uint64_t)obj->objectInterfaceVtable + 0x50))(
+            (char*)&obj->objectInterfaceVtable, (char*)&e->unkF0, (unsigned long long**)&k, &val, &flags);
         if (--k->unk10 == 0)
             GASStringNode_ReleaseNode((Obj*)k);
         GASValue_dtor((char*)&val);
@@ -292,8 +292,8 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* a1) {
         val.num = (double)w / 20.0;
         Struct_140dc7270_k* k = (Struct_140dc7270_k*)GASStringManager_CreateConstStringNode(((Struct_140dc7270_unkF0*)e->unkF0)->unk4F8, "width", 5, 0);
         k->unk10 += 1;
-        (*(void (**)(char*, char*, unsigned long long**, GFxVal*, uint8_t*))((uint64_t)obj->unk20 + 0x50))(
-            (char*)&obj->unk20, (char*)&e->unkF0, (unsigned long long**)&k, &val, &flags);
+        (*(void (**)(char*, char*, unsigned long long**, GFxVal*, uint8_t*))((uint64_t)obj->objectInterfaceVtable + 0x50))(
+            (char*)&obj->objectInterfaceVtable, (char*)&e->unkF0, (unsigned long long**)&k, &val, &flags);
         if (--k->unk10 == 0)
             GASStringNode_ReleaseNode((Obj*)k);
         GASValue_dtor((char*)&val);
@@ -308,8 +308,8 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* a1) {
         val.num = (double)h / 20.0;
         Struct_140dc7270_k* k = (Struct_140dc7270_k*)GASStringManager_CreateConstStringNode(((Struct_140dc7270_unkF0*)e->unkF0)->unk4F8, "height", 6, 0);
         k->unk10 += 1;
-        (*(void (**)(char*, char*, unsigned long long**, GFxVal*, uint8_t*))((uint64_t)obj->unk20 + 0x50))(
-            (char*)&obj->unk20, (char*)&e->unkF0, (unsigned long long**)&k, &val, &flags);
+        (*(void (**)(char*, char*, unsigned long long**, GFxVal*, uint8_t*))((uint64_t)obj->objectInterfaceVtable + 0x50))(
+            (char*)&obj->objectInterfaceVtable, (char*)&e->unkF0, (unsigned long long**)&k, &val, &flags);
         if (--k->unk10 == 0)
             GASStringNode_ReleaseNode((Obj*)k);
         GASValue_dtor((char*)&val);
@@ -352,8 +352,8 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* a1) {
         val.num = iAscent;
         Struct_140dc7270_k* k = (Struct_140dc7270_k*)GASStringManager_CreateConstStringNode(((Struct_140dc7270_unkF0*)e->unkF0)->unk4F8, "ascent", 6, 0);
         k->unk10 += 1;
-        (*(void (**)(char*, char*, unsigned long long**, GFxVal*, uint8_t*))((uint64_t)obj->unk20 + 0x50))(
-            (char*)&obj->unk20, (char*)&e->unkF0, (unsigned long long**)&k, &val, &flags);
+        (*(void (**)(char*, char*, unsigned long long**, GFxVal*, uint8_t*))((uint64_t)obj->objectInterfaceVtable + 0x50))(
+            (char*)&obj->objectInterfaceVtable, (char*)&e->unkF0, (unsigned long long**)&k, &val, &flags);
         if (--k->unk10 == 0)
             GASStringNode_ReleaseNode((Obj*)k);
         GASValue_dtor((char*)&val);
@@ -367,8 +367,8 @@ void GASTextFormatProto::GetTextExtent(GASFnCall* a1) {
         val.num = iDescent;
         Struct_140dc7270_k* k = (Struct_140dc7270_k*)GASStringManager_CreateConstStringNode(((Struct_140dc7270_unkF0*)e->unkF0)->unk4F8, "descent", 7, 0);
         k->unk10 += 1;
-        (*(void (**)(char*, char*, unsigned long long**, GFxVal*, uint8_t*))((uint64_t)obj->unk20 + 0x50))(
-            (char*)&obj->unk20, (char*)&e->unkF0, (unsigned long long**)&k, &val, &flags);
+        (*(void (**)(char*, char*, unsigned long long**, GFxVal*, uint8_t*))((uint64_t)obj->objectInterfaceVtable + 0x50))(
+            (char*)&obj->objectInterfaceVtable, (char*)&e->unkF0, (unsigned long long**)&k, &val, &flags);
         if (--k->unk10 == 0)
             GASStringNode_ReleaseNode((Obj*)k);
         GASValue_dtor((char*)&val);

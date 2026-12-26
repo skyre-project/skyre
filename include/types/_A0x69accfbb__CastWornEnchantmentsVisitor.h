@@ -32,14 +32,14 @@ struct _A0x69accfbb__CastWornEnchantmentsVisitor : public InventoryChanges__IIte
 
     // flat union member was: const _A0x69accfbb__CastWornEnchantmentsVisitor_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* actor;                              // 08  // src: GUESS (confidence: high) (the casting actor, checked by CanCastWornEnchantments)
+    void* magicCaster;                        // 10  // src: GUESS (confidence: high) (the caster that casts each worn enchantment)
     uint8_t castItemsAllocator[8];            // 18  std::uint8_t [0x8]  // src: GUESS (confidence: high) (scrap allocator used to grow and free the array that follows it)
     clib::BSTArray<void> castItems;           // 20  BSTArray<void>  // src: GUESS (confidence: high) (Visit appends each item after casting its enchantment and skips listed ones)
 };
 
 static_assert(sizeof(_A0x69accfbb__CastWornEnchantmentsVisitor) == 0x38, "_A0x69accfbb__CastWornEnchantmentsVisitor layout");
-static_assert(offsetof(_A0x69accfbb__CastWornEnchantmentsVisitor, unk08) == 0x08, "_A0x69accfbb__CastWornEnchantmentsVisitor layout");
-static_assert(offsetof(_A0x69accfbb__CastWornEnchantmentsVisitor, unk10) == 0x10, "_A0x69accfbb__CastWornEnchantmentsVisitor layout");
+static_assert(offsetof(_A0x69accfbb__CastWornEnchantmentsVisitor, actor) == 0x08, "_A0x69accfbb__CastWornEnchantmentsVisitor layout");
+static_assert(offsetof(_A0x69accfbb__CastWornEnchantmentsVisitor, magicCaster) == 0x10, "_A0x69accfbb__CastWornEnchantmentsVisitor layout");
 static_assert(offsetof(_A0x69accfbb__CastWornEnchantmentsVisitor, castItemsAllocator) == 0x18, "_A0x69accfbb__CastWornEnchantmentsVisitor layout");
 static_assert(offsetof(_A0x69accfbb__CastWornEnchantmentsVisitor, castItems) == 0x20, "_A0x69accfbb__CastWornEnchantmentsVisitor layout");

@@ -10,8 +10,8 @@ extern "C" void* sub_14129a240(Callback* self, char flags) {
     try {
         void (*function)(void*) = *(void (**)(void*))(&self->unk10);
         if (function)
-            function(self->unk08);
-        self->unk08 = 0;
+            function(self->storedCallback);
+        self->storedCallback = 0;
         if ((flags & 1) != 0)
             ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x4c8);
         return self;

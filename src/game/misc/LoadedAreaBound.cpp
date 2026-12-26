@@ -545,7 +545,7 @@ long long LoadedAreaBound::Clear() {
             } while (count);
             count = this->contactBodyCapacity;
         }
-        this->unk58 = count;
+        this->contactBodyFreeCount = count;
         this->contactBodyLastFreeIndex = count;
     } else {
         *(long long*)&this->contactBodyCapacity = 0;
@@ -651,8 +651,8 @@ have_pos: {
     out[2] = z;
     float s = kFloat_0p0142875;  // src: GUESS (high) -- 1/70 scale
     __m128 v = _mm_set_ps(0.0f, z * s, y * s, x * s);  // src: GUESS (medium) -- scaled position
-    Struct_1404025e0_b1* b1 = (Struct_1404025e0_b1*)*(char**)((char*)this->unk20 + 0x10);  // src: GUESS (medium) -- bounding box A
-    Struct_1404025e0_b2* b2 = (Struct_1404025e0_b2*)*(char**)((char*)this->unk38 + 0x10);  // src: GUESS (medium) -- bounding box B
+    Struct_1404025e0_b1* b1 = (Struct_1404025e0_b1*)*(char**)((char*)this->minYPhantom + 0x10);  // src: GUESS (medium) -- bounding box A
+    Struct_1404025e0_b2* b2 = (Struct_1404025e0_b2*)*(char**)((char*)this->maxYPhantom + 0x10);  // src: GUESS (medium) -- bounding box B
     __m128 a = _mm_loadu_ps(&b1->unk100);  // src: GUESS (medium)
     __m128 mn = _mm_min_ps(kVec4_3p40282e38, a);  // src: GUESS (medium) -- running min
     __m128 mx = _mm_max_ps(kVec4_Neg3p40282e38, a);  // src: GUESS (medium) -- running max

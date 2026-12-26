@@ -141,7 +141,7 @@ void BSFaceGenNiNode::UpdateFaceGenAnimation(char* updateRecord /* src: GUESS (h
         return;
     }
     BSFaceGenAnimationData* faceGen = this->animationData;  // src: GUESS (medium) (face-gen animation object P)
-    if (!faceGen || (!(updateRecord[4] & 1) && !faceGen->unk218)) {
+    if (!faceGen || (!(updateRecord[4] & 1) && !faceGen->isUpdatePending)) {
         core1_tlsAllocTag = savedTag;
         return;
     }
@@ -150,7 +150,7 @@ void BSFaceGenNiNode::UpdateFaceGenAnimation(char* updateRecord /* src: GUESS (h
     bool forceUpdate = ((unsigned char)*(char*)&this->flags_160 >> 2) & 1;  // src: GUESS (low) (bit2 of +0x160)
     unsigned char changed;  // src: GUESS (medium) (node changed result)
     if (forceUpdate) {
-        faceGen->unk218 = 0;
+        faceGen->isUpdatePending = 0;
         changed = BSFaceGenAnimationData_Update_24ae0(faceGen, appTimer_2, 1);
     } else {
         changed = faceGen->hasChanged;

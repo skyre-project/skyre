@@ -186,8 +186,8 @@ extern "C" long long sub_1415d4dc0(const char* path /* src: GUESS (medium) */,
                 DecodedImageSurface* pImg;  // src: GUESS (confidence: low) (read off the code: pImg -> DecodedImageSurface)
             } info;  // src: GUESS (medium)
             info.pImg = image;
-            info.w = image->unk14;
-            info.h = image->unk18;
+            info.w = image->width;
+            info.h = image->height;
 
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

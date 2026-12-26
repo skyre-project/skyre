@@ -18,7 +18,7 @@ struct MissileImpactRecord {
     uint8_t hitRefHandle[8];                  // 18  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (resolved to the ref that was hit; checked for being an actor)
     void* hitHavokObject;                     // 20  // src: GUESS (confidence: medium) (its world is locked and its collidable gives the 3D node that was hit)
     unsigned char _pad_28[0x10];
-    void* unk38;                              // 38
+    void* hitBone;                            // 38  // src: GUESS (confidence: medium) (filled by FindClosestBone; the arrow is attached to this node)
     unsigned char _pad_40[0x8];
     uint8_t settled;                          // 48  std::uint8_t  // src: GUESS (confidence: medium) +0x48 (old: unk48)
     unsigned char _pad_49[0x7];
@@ -30,5 +30,5 @@ static_assert(offsetof(MissileImpactRecord, impactY) == 0x04, "MissileImpactReco
 static_assert(offsetof(MissileImpactRecord, impactZ) == 0x08, "MissileImpactRecord layout");
 static_assert(offsetof(MissileImpactRecord, hitRefHandle) == 0x18, "MissileImpactRecord layout");
 static_assert(offsetof(MissileImpactRecord, hitHavokObject) == 0x20, "MissileImpactRecord layout");
-static_assert(offsetof(MissileImpactRecord, unk38) == 0x38, "MissileImpactRecord layout");
+static_assert(offsetof(MissileImpactRecord, hitBone) == 0x38, "MissileImpactRecord layout");
 static_assert(offsetof(MissileImpactRecord, settled) == 0x48, "MissileImpactRecord layout");

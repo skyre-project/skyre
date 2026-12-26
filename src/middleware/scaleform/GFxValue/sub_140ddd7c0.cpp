@@ -44,12 +44,12 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" void* sub_140ddd7c0(Struct_140ddd7c0_p* self, char flags) {
     GASObject* p = (GASObject*)self;
     p->__vftable = DAT_141a39a98;
-    p->unk20 = DAT_141a39ae0;
+    p->objectInterfaceVtable = DAT_141a39ae0;
     Struct_140ddd7c0_q* q = (Struct_140ddd7c0_q*)((Struct_140ddd7c0_p_2*)p)->unk108;
     q->unk00 = DAT_141a39b88;
     GASPrototypeBase_dtor((Rec*)q);
     p->__vftable = DAT_141a399a8;
-    p->unk20 = DAT_141a399f0;
+    p->objectInterfaceVtable = DAT_141a399f0;
     GASObject_dtor(p);
     if (flags & 1) {
         if (!(flags & 4)) {

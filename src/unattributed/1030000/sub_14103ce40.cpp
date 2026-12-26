@@ -35,7 +35,7 @@ extern "C" void sub_14103ce40(Opaque_14103b290_self* ctx /* src: GUESS (low) */,
 
     for (size_t i = 0; i < 16; i += 4) {  // src: GUESS (high)
         {
-            size_t subset = str_Empty_18[((partition_base + (const uint8_t)block->unk06) << 4) + i];  // src: GUESS (medium)
+            size_t subset = str_Empty_18[((partition_base + (const uint8_t)block->partitionIndex) << 4) + i];  // src: GUESS (medium)
             indices[i + 0] = 0;
             float dx0 = (float)pixels[0] - (float)palette[subset][0][0];  // src: GUESS (medium)
             float dy0 = (float)pixels[1] - (float)palette[subset][0][1];  // src: GUESS (medium)
@@ -62,7 +62,7 @@ extern "C" void sub_14103ce40(Opaque_14103b290_self* ctx /* src: GUESS (low) */,
             errors[subset] += best_dist;
         }
         {
-            size_t subset = ByteTable_00000000_7[((partition_base + (const uint8_t)block->unk06) << 4) + i];  // src: GUESS (medium)
+            size_t subset = ByteTable_00000000_7[((partition_base + (const uint8_t)block->partitionIndex) << 4) + i];  // src: GUESS (medium)
             indices[i + 1] = 0;
             float dx0 = (float)pixels[3] - (float)palette[subset][0][0];  // src: GUESS (medium)
             float dy0 = (float)pixels[4] - (float)palette[subset][0][1];  // src: GUESS (medium)
@@ -89,7 +89,7 @@ extern "C" void sub_14103ce40(Opaque_14103b290_self* ctx /* src: GUESS (low) */,
             errors[subset] += best_dist;
         }
         {
-            size_t subset = ByteTable_00000000_8[((partition_base + (const uint8_t)block->unk06) << 4) + i];  // src: GUESS (medium)
+            size_t subset = ByteTable_00000000_8[((partition_base + (const uint8_t)block->partitionIndex) << 4) + i];  // src: GUESS (medium)
             indices[i + 2] = 0;
             float dx0 = (float)pixels[6] - (float)palette[subset][0][0];  // src: GUESS (medium)
             float dy0 = (float)pixels[7] - (float)palette[subset][0][1];  // src: GUESS (medium)
@@ -116,7 +116,7 @@ extern "C" void sub_14103ce40(Opaque_14103b290_self* ctx /* src: GUESS (low) */,
             errors[subset] += best_dist;
         }
         {
-            size_t subset = ByteTable_00000000_9[((partition_base + (const uint8_t)block->unk06) << 4) + i];  // src: GUESS (medium)
+            size_t subset = ByteTable_00000000_9[((partition_base + (const uint8_t)block->partitionIndex) << 4) + i];  // src: GUESS (medium)
             indices[i + 3] = 0;
             float dx0 = (float)pixels[9] - (float)palette[subset][0][0];  // src: GUESS (medium)
             float dy0 = (float)pixels[10] - (float)palette[subset][0][1];  // src: GUESS (medium)

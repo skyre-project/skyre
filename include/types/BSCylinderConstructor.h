@@ -31,7 +31,7 @@ struct BSCylinderConstructor : public BSShapeConstructor {
 
     unsigned char _pad_8[0x8];
     float unk10;                              // 10
-    uint32_t unk14;                           // 14  std::uint32_t
+    uint32_t sliceCount;                      // 14  std::uint32_t  // src: GUESS (confidence: high) (loop bound for the slices around the generated cylinder)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSCylinderConstructor* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_141573f10
@@ -39,4 +39,4 @@ struct BSCylinderConstructor : public BSShapeConstructor {
 
 static_assert(sizeof(BSCylinderConstructor) == 0x18, "BSCylinderConstructor layout");
 static_assert(offsetof(BSCylinderConstructor, unk10) == 0x10, "BSCylinderConstructor layout");
-static_assert(offsetof(BSCylinderConstructor, unk14) == 0x14, "BSCylinderConstructor layout");
+static_assert(offsetof(BSCylinderConstructor, sliceCount) == 0x14, "BSCylinderConstructor layout");

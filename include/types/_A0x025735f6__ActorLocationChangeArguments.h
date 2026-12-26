@@ -28,12 +28,12 @@ struct _A0x025735f6__ActorLocationChangeArguments : public BSScript__IFunctionAr
 
     // flat union member was: const _A0x025735f6__ActorLocationChangeArguments_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* oldLocation;                        // 08  // src: GUESS (confidence: high) (the sender passes the event's old location)
+    void* newLocation;                        // 10  // src: GUESS (confidence: high) (the sender passes the event's new location)
     void* unk18;                              // 18
 };
 
 static_assert(sizeof(_A0x025735f6__ActorLocationChangeArguments) == 0x20, "_A0x025735f6__ActorLocationChangeArguments layout");
-static_assert(offsetof(_A0x025735f6__ActorLocationChangeArguments, unk08) == 0x08, "_A0x025735f6__ActorLocationChangeArguments layout");
-static_assert(offsetof(_A0x025735f6__ActorLocationChangeArguments, unk10) == 0x10, "_A0x025735f6__ActorLocationChangeArguments layout");
+static_assert(offsetof(_A0x025735f6__ActorLocationChangeArguments, oldLocation) == 0x08, "_A0x025735f6__ActorLocationChangeArguments layout");
+static_assert(offsetof(_A0x025735f6__ActorLocationChangeArguments, newLocation) == 0x10, "_A0x025735f6__ActorLocationChangeArguments layout");
 static_assert(offsetof(_A0x025735f6__ActorLocationChangeArguments, unk18) == 0x18, "_A0x025735f6__ActorLocationChangeArguments layout");

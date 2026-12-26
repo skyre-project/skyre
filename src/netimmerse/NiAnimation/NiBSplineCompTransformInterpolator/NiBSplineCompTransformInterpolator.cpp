@@ -255,11 +255,11 @@ unsigned int NiBSplineCompTransformInterpolator::Update(float keyTime /* src: GU
     int idx0 = this->transCPHandle;  // src: GUESS (medium)
     if (idx0 != 0xFFFF) {
         NiBSplineData_GetCompactedValueDegree3(
-            (char*)this->unk20,
+            (char*)this->splineData,
             normT,
             buf,
             3u,
-            (char*)this->unk28,
+            (char*)this->basisData,
             idx0,
             this->compScalarPositionOffset,
             this->compScalarPositionRange);
@@ -274,11 +274,11 @@ unsigned int NiBSplineCompTransformInterpolator::Update(float keyTime /* src: GU
     int idx1 = this->rotCPHandle;  // src: GUESS (medium)
     if (idx1 != 0xFFFF) {
         NiBSplineData_GetCompactedValueDegree3(
-            (char*)this->unk20,
+            (char*)this->splineData,
             normT,
             buf,
             4u,
-            (char*)this->unk28,
+            (char*)this->basisData,
             idx1,
             this->compScalarRotationOffset,
             this->compScalarRotationRange);
@@ -307,11 +307,11 @@ unsigned int NiBSplineCompTransformInterpolator::Update(float keyTime /* src: GU
     int idx2 = this->scaleCPHandle;  // src: GUESS (medium)
     if (idx2 != 0xFFFF) {
         NiBSplineData_GetCompactedValueDegree3(
-            (char*)this->unk20,
+            (char*)this->splineData,
             normT,
             buf,
             1u,
-            (char*)this->unk28,
+            (char*)this->basisData,
             idx2,
             this->compScalarScaleOffset,
             this->compScalarScaleRange);

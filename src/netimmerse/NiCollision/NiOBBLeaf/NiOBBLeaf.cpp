@@ -154,9 +154,9 @@ long long NiOBBLeaf::FindIntersections(float* rayOrigin /* src: GUESS (low) */, 
     bool hit = NiCollision_RayTriangleIntersect(
         rayOrigin,
         rayDir,
-        (float*)this->unkA0,
-        (float*)this->unkA8,
-        (float*)this->unkB0,
+        (float*)this->vertex0,
+        (float*)this->vertex1,
+        (float*)this->vertex2,
         ((Struct_140f41600_query*)query)->unk10,
         &hitPos.x,
         (float*)&stamp,
@@ -207,8 +207,8 @@ long long NiOBBLeaf::FindIntersections(float* rayOrigin /* src: GUESS (low) */, 
         entry->dist = *(float*)&stamp;
 
         if (((Struct_140f41600_query*)query)->unk49 != 0) {
-            float* v1 = (float*)this->unkA8;
-            float* v0 = (float*)this->unkA0;
+            float* v1 = (float*)this->vertex1;
+            float* v0 = (float*)this->vertex0;
             float v0x = v0[0];
             float e1x = v1[0] - v0x;
             float v0y = v0[1];
@@ -216,7 +216,7 @@ long long NiOBBLeaf::FindIntersections(float* rayOrigin /* src: GUESS (low) */, 
             float v0z = v0[2];
             float e1z = v1[2] - v0z;
 
-            float* v2 = (float*)this->unkB0;
+            float* v2 = (float*)this->vertex2;
             float e2x = v2[0] - v0x;
             float e2y = v2[1] - v0y;
             float e2z = v2[2] - v0z;
@@ -347,7 +347,7 @@ long long NiOBBLeaf::FaceFaceCollision(void* leafB__p, s64 pkRoot0 /* name src: 
     if (!NiOBBLeaf_FindIntersection_42980(leafA, leafB, &pairCtx.f[0], &pairCtx.f[1]))
         return 0;
     outFlag->unk00 = 1;
-    // +0xa0 is the leaf's per-node field (unkA0 in the layout)
+    // +0xa0 is the leaf's per-node field (vertex0 in the layout)
     pairCtx.q0 = (long long)(leafA + 0xa0);
     pairCtx.q1 = (long long)&leafB->unkA0;
     // +8 is the leaf's box (NiOBBox) at offset 0x08

@@ -96,7 +96,7 @@ long long NiRotKey::LoadBinary(BSStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f6f530);
     NiRotKey* self /* src: GUESS (medium) */ = this;
     NiAnimationKey_LoadBinary(self, stream);
-    return NiQuaternion_LoadBinary(self->unk04, stream);
+    return NiQuaternion_LoadBinary(self->rotation, stream);
 }
 
 // sub_140f6f580  name: NiRotKey::SaveBinary  // src: LE_MAP (?SaveBinary@NiRotKey@@KAXAAVNiStream@@PAVNiAnimationKey@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

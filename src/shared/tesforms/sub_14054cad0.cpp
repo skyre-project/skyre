@@ -100,15 +100,15 @@ struct EvArr {
 __forceinline bool Lookup(char* tblArg, unsigned long long key, unsigned* hash, unsigned* value) {
     BShkbHkxDB__ProjectDBData* tbl = (BShkbHkxDB__ProjectDBData*)tblArg;
     BSCRC32_CRC_8Bytes(hash, key);
-    char* buckets = (char*)tbl->unkC8;
+    char* buckets = (char*)tbl->eventIdMapEntries;
     if (!buckets)
         return false;
-    char* e = (char*)&((Struct_Lookup_unk10_el*)buckets)[(*hash & (unsigned long long)(tbl->unkAC - 1))];
+    char* e = (char*)&((Struct_Lookup_unk10_el*)buckets)[(*hash & (unsigned long long)(tbl->eventIdMapCapacity - 1))];
     if (!*(char**)&((Struct_14054cad0_Lookup_e*)e)->unk10)
         return false;
     while (*(unsigned long long*)e != key) {
         e = *(char**)&((Struct_14054cad0_Lookup_e*)e)->unk10;
-        if (e == (char*)tbl->unkB8)
+        if (e == (char*)tbl->eventIdMapSentinel)
             return false;
     }
     *value = (unsigned)((Struct_14054cad0_Lookup_e*)e)->unk08;

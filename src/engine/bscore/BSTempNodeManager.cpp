@@ -94,13 +94,13 @@ long long BSTempNodeManager::DecayWeights(float weight /* src: GUESS (medium) */
     g17.p = nullptr;
     Obj* heldRef = nullptr;  // src: GUESS (medium) keeps one entry alive across the loop
     long long result = 0;
-    float prevWeight = this->unk128;  // src: GUESS (medium)
+    float prevWeight = this->lastUpdateTime;  // src: GUESS (medium)
     float delta;  // src: GUESS (medium)
     if (prevWeight == 0.0f)
-        delta = this->unk128;
+        delta = this->lastUpdateTime;
     else
         delta = weight - prevWeight;
-    this->unk128 = weight;
+    this->lastUpdateTime = weight;
     unsigned index = this->children.freeIdx;  // src: GUESS (medium)
     if (this->children.freeIdx) {
         long long byteOffset = 8LL * (long long)index;  // src: GUESS (medium)

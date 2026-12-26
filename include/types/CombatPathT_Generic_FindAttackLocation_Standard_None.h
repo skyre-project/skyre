@@ -41,10 +41,10 @@ struct CombatPathT_Generic_FindAttackLocation_Standard_None : public CombatPathT
     // flat union member was: const CombatPathT_Generic_FindAttackLocation_Standard_None_vtbl* vtbl; // classhdr: vtable access
 
     uint32_t unk48;                           // 48  std::uint32_t
-    uint32_t unk4C;                           // 4C  std::uint32_t
-    uint32_t unk50;                           // 50  std::uint32_t
+    uint32_t searchCenterY;                   // 4C  std::uint32_t  // src: GUESS (confidence: medium) (second float of the center that CalculateKey and IsGoalNode measure from)
+    uint32_t searchCenterZ;                   // 50  std::uint32_t  // src: GUESS (confidence: medium) (third float of the center that CalculateKey and IsGoalNode measure from)
     uint32_t unk54;                           // 54  std::uint32_t
-    clib::BSTScatterTable unk58;              // 58  BSTScatterTable
+    clib::BSTScatterTable visitedCells;       // 58  BSTScatterTable  // src: GUESS (confidence: medium) (table copied into the request; IsGoalNode skips cell keys already in it)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long SaveGame_140890610(BGSSaveGameBuffer* saveBuf /* src: GUESS (high) */); // sub_140890610
@@ -70,7 +70,7 @@ static_assert(offsetof(CombatPathT_Generic_FindAttackLocation_Standard_None, req
 static_assert(offsetof(CombatPathT_Generic_FindAttackLocation_Standard_None, unk40) == 0x40, "CombatPathT_Generic_FindAttackLocation_Standard_None layout");
 static_assert(offsetof(CombatPathT_Generic_FindAttackLocation_Standard_None, unk44) == 0x44, "CombatPathT_Generic_FindAttackLocation_Standard_None layout");
 static_assert(offsetof(CombatPathT_Generic_FindAttackLocation_Standard_None, unk48) == 0x48, "CombatPathT_Generic_FindAttackLocation_Standard_None layout");
-static_assert(offsetof(CombatPathT_Generic_FindAttackLocation_Standard_None, unk4C) == 0x4C, "CombatPathT_Generic_FindAttackLocation_Standard_None layout");
-static_assert(offsetof(CombatPathT_Generic_FindAttackLocation_Standard_None, unk50) == 0x50, "CombatPathT_Generic_FindAttackLocation_Standard_None layout");
+static_assert(offsetof(CombatPathT_Generic_FindAttackLocation_Standard_None, searchCenterY) == 0x4C, "CombatPathT_Generic_FindAttackLocation_Standard_None layout");
+static_assert(offsetof(CombatPathT_Generic_FindAttackLocation_Standard_None, searchCenterZ) == 0x50, "CombatPathT_Generic_FindAttackLocation_Standard_None layout");
 static_assert(offsetof(CombatPathT_Generic_FindAttackLocation_Standard_None, unk54) == 0x54, "CombatPathT_Generic_FindAttackLocation_Standard_None layout");
-static_assert(offsetof(CombatPathT_Generic_FindAttackLocation_Standard_None, unk58) == 0x58, "CombatPathT_Generic_FindAttackLocation_Standard_None layout");
+static_assert(offsetof(CombatPathT_Generic_FindAttackLocation_Standard_None, visitedCells) == 0x58, "CombatPathT_Generic_FindAttackLocation_Standard_None layout");

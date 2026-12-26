@@ -39,7 +39,7 @@ struct BSAudioListener {
     uint64_t unk28;                           // 28  std::uint64_t
     uint64_t unk30;                           // 30  std::uint64_t
     uint32_t lastPositionTick;                // 38  std::uint32_t  // src: GUESS (confidence: medium) (tick of the last SetPosition, used to compute listener speed)
-    float unk3C;                              // 3C
+    float speed;                              // 3C  // src: GUESS (confidence: high) (distance moved since the last SetPosition divided by the elapsed ms)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSAudioListener* DeletingDtor(char flags);       // sub_140cd6980
@@ -53,4 +53,4 @@ static_assert(offsetof(BSAudioListener, unk20) == 0x20, "BSAudioListener layout"
 static_assert(offsetof(BSAudioListener, unk28) == 0x28, "BSAudioListener layout");
 static_assert(offsetof(BSAudioListener, unk30) == 0x30, "BSAudioListener layout");
 static_assert(offsetof(BSAudioListener, lastPositionTick) == 0x38, "BSAudioListener layout");
-static_assert(offsetof(BSAudioListener, unk3C) == 0x3C, "BSAudioListener layout");
+static_assert(offsetof(BSAudioListener, speed) == 0x3C, "BSAudioListener layout");

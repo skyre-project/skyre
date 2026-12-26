@@ -222,7 +222,7 @@ void CombatBehaviorFleeThroughDoor::Enter() {
             TESWorldSpace* cellT = target->GetSpace();  // src: GUESS (confidence: medium) (read off the code: cellT -> TESWorldSpace)
             if ((char*)cellT == (char*)attacker->GetSpace()) {
                 CombatThreadContext* ctl2 = (CombatThreadContext*)((Struct_14089fa20_unk158*)(((Struct_14089fa20_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;  // src: GUESS (medium) combat controller
-                Struct_14089fa20_map* map = (Struct_14089fa20_map*)ctl2->unk18;  // src: GUESS (medium) last-used reference map
+                Struct_14089fa20_map* map = (Struct_14089fa20_map*)ctl2->blackboard;  // src: GUESS (medium) last-used reference map
                 struct {
                     uint64_t ref;
                     float time;
@@ -288,7 +288,7 @@ void CombatBehaviorFleeThroughDoor::Enter() {
                                 DefaultPos(lp);
                                 ResolveHandleToBaseRef(lh, (char*)&lp);
                                 if (CombatController_CheckMovement(ctl2, &lp, 0.0f) &&
-                                    !CombatGroup_FindTargetNearLocation((char*)ctl2->unk00, (char*)&p, *(float*)fCombatFleeDoorTargetCheckDistance, 0)) {
+                                    !CombatGroup_FindTargetNearLocation((char*)ctl2->combatGroup, (char*)&p, *(float*)fCombatFleeDoorTargetCheckDistance, 0)) {
                                     float d = CombatUtilities_CalculateDistanceSquared_6a730(attacker, ref);  // src: GUESS (medium) distance
                                     if (!(d >= bestD)) {
                                         bestD = d;

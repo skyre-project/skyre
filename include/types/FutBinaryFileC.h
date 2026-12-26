@@ -52,8 +52,8 @@ struct FutBinaryFileC {
     int64_t fileNameCapacity;                 // 20  std::int64_t  // src: GUESS (confidence: medium) (capacity word of the string at +0x08: 15 at start, tested against 16 for heap storage)
     void* fileId;                             // 28  // src: GUESS (confidence: high) (string set by changeFileId and written out as the header of a new file)
     unsigned char _pad_30[0x8];
-    void* unk38;                              // 38
-    int64_t unk40;                            // 40  std::int64_t
+    void* fileIdLength;                       // 38  // src: GUESS (confidence: high) (length word of the file ID string, passed to writeHeader as the byte count)
+    int64_t fileIdCapacity;                   // 40  std::int64_t  // src: GUESS (confidence: high) (capacity word of the file ID string; 16 or more means heap storage)
     void* fptr;                               // 48  // src: FO4_PDB +0x48 (old: unk48)
 
     // ---- class methods (classhdr.py) ----
@@ -70,6 +70,6 @@ static_assert(offsetof(FutBinaryFileC, fileName) == 0x08, "FutBinaryFileC layout
 static_assert(offsetof(FutBinaryFileC, unk18) == 0x18, "FutBinaryFileC layout");
 static_assert(offsetof(FutBinaryFileC, fileNameCapacity) == 0x20, "FutBinaryFileC layout");
 static_assert(offsetof(FutBinaryFileC, fileId) == 0x28, "FutBinaryFileC layout");
-static_assert(offsetof(FutBinaryFileC, unk38) == 0x38, "FutBinaryFileC layout");
-static_assert(offsetof(FutBinaryFileC, unk40) == 0x40, "FutBinaryFileC layout");
+static_assert(offsetof(FutBinaryFileC, fileIdLength) == 0x38, "FutBinaryFileC layout");
+static_assert(offsetof(FutBinaryFileC, fileIdCapacity) == 0x40, "FutBinaryFileC layout");
 static_assert(offsetof(FutBinaryFileC, fptr) == 0x48, "FutBinaryFileC layout");

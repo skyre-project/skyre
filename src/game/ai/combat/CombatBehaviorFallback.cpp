@@ -429,7 +429,7 @@ void CombatBehaviorFallback::Update() {
     CombatBehaviorFallback* self /* src: GUESS (medium) */ = this;
     RefObj* target = (RefObj*)self->path;  // src: GUESS (medium) stored ref at offset 0
     if (!target) {
-        if (AITimer_fTimer - self->waitStartTime <= self->unk14) {
+        if (AITimer_fTimer - self->waitStartTime <= self->waitDuration) {
             return;
         }
         CombatBehaviorThread_Ascend(get_tls_6a0());
@@ -481,11 +481,11 @@ void CombatBehaviorFallback::Update() {
 
         float res = CombatAIFormulas_CalcFallbackWaitTime((Actor*)ptr);  // src: GUESS (low)
         self->waitStartTime = AITimer_fTimer;
-        self->unk14 = res;
+        self->waitDuration = res;
         return;
     }
 
-    if (AITimer_fTimer - self->lastUpdateTime <= self->unk0C) {
+    if (AITimer_fTimer - self->lastUpdateTime <= self->updateInterval) {
         return;
     }
 
@@ -551,13 +551,13 @@ void CombatBehaviorFallback::Update() {
                 release_ref_obj((RefObj**)self);
                 float val = fCombatFallbackWaitTimeMin;  // src: GUESS (low)
                 self->waitStartTime = AITimer_fTimer;
-                self->unk14 = val;
+                self->waitDuration = val;
             }
         }
     }
 
     self->lastUpdateTime = AITimer_fTimer;
-    *(uint32_t*)&self->unk0C = 0x3DCCCCCDu;
+    *(uint32_t*)&self->updateInterval = 0x3DCCCCCDu;
 }
 
 // sub_1408842c0  name: CombatBehaviorFallback::LoadGame  // src: FO4_PDB (order: between 140884280 and 140884960; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 93, here 102)

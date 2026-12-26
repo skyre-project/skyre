@@ -363,8 +363,8 @@ void CombatBehaviorFlyingAttack::Enter() {
 
     if (!p2->IsRunning() && Actor_ShouldAttackKillActor(g1.v, (char*)p2)) {
         ctrl->targetLocation = *(unsigned int*)&p2->data.location.x;
-        ctrl->unk1C = *(unsigned int*)&p2->data.location.y;
-        ctrl->unk20 = *(unsigned int*)&p2->data.location.z;
+        ctrl->targetLocationY = *(unsigned int*)&p2->data.location.y;
+        ctrl->targetLocationZ = *(unsigned int*)&p2->data.location.z;
 
         RefObj* r0 = (RefObj*)CombatPathUtilities_CreateFlyingAttackPath(g1.v, (char*)p2, 3);  // src: GUESS (low) new path/ref object
         RefObj* old0 = (RefObj*)ctrl->path;  // src: GUESS (low) previous slot value
@@ -385,15 +385,15 @@ void CombatBehaviorFlyingAttack::Enter() {
         CombatPath_Start((long long*)ctrl->path);
 
         RefObj* r1 = (RefObj*)new Helper28(*(void**)(((Struct_1408ac6e0_combat_tls6a0*)combat_tls6a0)->unk158 + 0x20), (char*)p2, 3);  // src: GUESS (low) combat helper
-        SetSmartPtr((RefObj**)&ctrl->unk08, r1);
+        SetSmartPtr((RefObj**)&ctrl->targetSelector, r1);
 
-        RefObj* cur1 = (RefObj*)ctrl->unk08;  // src: GUESS (low) current helper object
+        RefObj* cur1 = (RefObj*)ctrl->targetSelector;  // src: GUESS (low) current helper object
         (*(void (**)(RefObj*))((Struct_1408ac6e0_vt_2*)cur1->vt)->unk28)(cur1);
 
         RefObj* r2 = (RefObj*)new Helper18(g1.v);  // src: GUESS (low) secondary helper
-        SetSmartPtr((RefObj**)&ctrl->unk10, r2);
+        SetSmartPtr((RefObj**)&ctrl->disableActionController, r2);
 
-        ctrl->unk24 = AITimer_fTimer;
+        ctrl->recheckTimerStart = AITimer_fTimer;
         ctrl->unk28 = 0x3F000000;
     }
 

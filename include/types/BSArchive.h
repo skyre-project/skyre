@@ -12,8 +12,8 @@ struct BSArchive {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x10];
-    uint32_t unk10;                          // 10
+    uint32_t folderCount;                    // 10  // src: GUESS (confidence: medium) (bound of the walk over 0x18-byte records that each hold a count and a base of 16-byte items)
     unsigned char _pad_14[0x14];
-    void* unk28;                             // 28
+    void* folders;                           // 28  // src: GUESS (confidence: medium) (array of records, each a count and base of 16-byte file entries, searched by address)
 };
-static_assert(offsetof(BSArchive, unk28) == 0x28, "BSArchive layout");
+static_assert(offsetof(BSArchive, folders) == 0x28, "BSArchive layout");

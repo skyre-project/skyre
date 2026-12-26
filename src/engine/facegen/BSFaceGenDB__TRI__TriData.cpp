@@ -71,14 +71,14 @@ char* BSFaceGenDB__TRI__TriData::TriData(FutBinaryFileC* src /* src: GUESS (medi
     char* strData = (char*)&src->fileName;  // src: GUESS (medium)
     if (*(unsigned long long*)&src->fileNameCapacity >= 0x10)
         strData = *(char**)strData;
-    BSFixedString_ctor_b0f90(&self->unk08, strData);  // src: GUESS (low)
+    BSFixedString_ctor_b0f90(&self->fileName, strData);  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor(&self->data);  // src: GUESS (low)
     BSTArrayBase_ctor(&self->unk20);  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor(&self->unk28);  // src: GUESS (low)
     BSTArrayBase_ctor(&self->unk38);  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor(&self->unk40);  // src: GUESS (low)
     BSTArrayBase_ctor(&self->unk50);  // src: GUESS (low)
-    self->unk58 = 0;
+    self->morphData = 0;
     unsigned int flags = 0;  // src: GUESS (medium)
     if (!settings->unk05)
         flags = settings->unk00;
@@ -96,11 +96,11 @@ char* BSFaceGenDB__TRI__TriData::TriData(FutBinaryFileC* src /* src: GUESS (medi
         if (allocB)
             sharedRef = (Struct_140428120_sharedRef*)allocB->Construct((char*)&self->data);  // src: GUESS (low)
     }
-    NiRefObject* oldRef = (NiRefObject*)self->unk58;  // src: GUESS (medium)
+    NiRefObject* oldRef = (NiRefObject*)self->morphData;  // src: GUESS (medium)
     if ((char*)oldRef != (char*)sharedRef) {
         if (sharedRef)
             _InterlockedIncrement((volatile long*)&sharedRef->unk08);
-        *(char**)&self->unk58 = (char*)sharedRef;
+        *(char**)&self->morphData = (char*)sharedRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             oldRef->DeleteThis();
     }

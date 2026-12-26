@@ -63,10 +63,10 @@ extern "C" bool sub_1414c8ec0(Struct_1414ca890* self /* src: GUESS (high) */, Op
         }
         rec->entryCount = 1;
         rec->next = cur;
-        rec->unk00 = result.lo;
+        rec->firstKey = result.lo;
         if (result.lo)
             BSScript_Object_IncRef((BSScript__Object*)result.lo);
-        rec->unk38 = result.hi;
+        rec->secondChild = result.hi;
         self->unk10 = rec;
     }
     self->unk08 += stepCount;

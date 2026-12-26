@@ -38,7 +38,7 @@ int SkyrimScript___A0x74852251__FindRefrObjVisitor::sub_1409bac30(char* containe
         BaseExtraList* entry = (BaseExtraList*)(node->unk00);  // src: GUESS (medium)
         if (entry) {
             ExtraDataList_GetUniqueID(entry, &nodeKey, &nodeId32);
-            unsigned short key = this->unk10;  // src: GUESS (medium)
+            unsigned short key = this->uniqueID;  // src: GUESS (medium)
             keepGoing = (nodeKey != key);
             if (nodeKey == key) {
                 unsigned* handle = ExtraDataList_GetContainerReferenceHandle(entry, &scratch);  // src: GUESS (medium)

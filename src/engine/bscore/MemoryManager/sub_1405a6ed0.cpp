@@ -63,8 +63,8 @@ extern "C" int sub_1405a6ed0(JPEGDecoder* jpeg /* src: GUESS (medium) */) {
         return 0;
     }
 
-    JpegComp* comps = (JpegComp*)&jpeg->unk45A0;  // src: GUESS (medium)
-    int* compOrder = &jpeg->unk474C;  // src: GUESS (medium)
+    JpegComp* comps = (JpegComp*)&jpeg->components;  // src: GUESS (medium)
+    int* compOrder = &jpeg->scanComponentOrder;  // src: GUESS (medium)
     for (int i = 0; i < jpeg->scanComponentCount; ++i) {
         int compId = get8((char*)jpeg->context);  // src: GUESS (medium)
         unsigned int packed = get8((char*)jpeg->context);  // src: GUESS (medium)

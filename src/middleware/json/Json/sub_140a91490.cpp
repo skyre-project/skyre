@@ -23,14 +23,14 @@ extern "C" void Json_BuiltStyledStreamWriter_writeValue_92680(Json__BuiltStyledS
 
 extern "C" long long sub_140a91490(Json__BuiltStyledStreamWriter* self, long long root /* name src: FO4_PDB */, long long sout /* name src: FO4_PDB */) {
     *(char*)&self->unkD8 &= 0xfe;
-    Struct_140a91490_rdi* rdi = (Struct_140a91490_rdi*)&self->unk28;
+    Struct_140a91490_rdi* rdi = (Struct_140a91490_rdi*)&self->indentString;
     *(char*)&self->unkD8 |= 2;
-    *(long long*)&self->unk08 = sout;
+    *(long long*)&self->output = sout;
     std_string_assign_0d1b0((long long*)rdi, str_Empty_19, 0);
     Json_BuiltStyledStreamWriter_writeCommentBeforeValue(self, root);
     unsigned char v6 = (unsigned char)(char)self->unkD8;
-    if ((v6 & 2) == 0 && self->unk60) {
-        void* v7 = std_write_78a60(self->unk08, 0xa);
+    if ((v6 & 2) == 0 && self->indentationSize) {
+        void* v7 = std_write_78a60(self->output, 0xa);
         unsigned long long r8 = rdi->unk10;
         char* p = (char*)rdi;
         if (rdi->unk18 >= 0x10)
@@ -44,7 +44,7 @@ extern "C" long long sub_140a91490(Json__BuiltStyledStreamWriter* self, long lon
     char* q = (char*)&self->unkB8;
     if (self->unkD0 >= 0x10)
         q = *(char**)q;
-    std_Insert_string(self->unk08, q, self->unkC8);
-    self->unk08 = nullptr;
+    std_Insert_string(self->output, q, self->unkC8);
+    self->output = nullptr;
     return 0;
 }

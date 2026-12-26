@@ -664,7 +664,7 @@ void NiOldAnimationConverter::ConvertPathController(NiTimeControllerRecord* pkCo
         flags &= 0xFFF7;
     node->flags18 = flags;
 
-    node->d54 = pkController->unk84;
+    node->d54 = pkController->bankDir;
 
     if (test_bit(pkController->flags, 4)) {
         node->flags18 = flags | 0x10;
@@ -681,7 +681,7 @@ void NiOldAnimationConverter::ConvertPathController(NiTimeControllerRecord* pkCo
     uint16_t flags2 = node->flags18;  // src: GUESS (medium)
     node->f44 = pkController->beginKeyTime;
     node->f48 = pkController->endKeyTime;
-    node->w4C = pkController->unk7C;
+    node->w4C = pkController->followAxis;
 
     if (test_bit(pkController->flags, 6))
         flags2 |= 0x40;

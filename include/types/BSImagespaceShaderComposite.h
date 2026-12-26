@@ -12,8 +12,8 @@ struct BSImagespaceShaderComposite {
     SKD_METHOD char* Construct_141544640(BSImagespaceShader* primary /* src: GUESS (medium) */, BSImagespaceShaderISDisplayDepth* secondary /* src: GUESS (low) */); // sub_141544640
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
-    void* unk08;                             // 08
+    void* primaryShader;                     // 00  // src: GUESS (confidence: medium) (constructor stores the primary shader argument and sets it active)
+    void* secondaryShader;                   // 08  // src: GUESS (confidence: medium) (constructor stores the secondary shader argument here)
     uint8_t unk10;                           // 10
     unsigned char _pad_11[0x13];
     unsigned char unk24[0x8];                // 24

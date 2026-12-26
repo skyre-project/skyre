@@ -57,7 +57,7 @@ extern "C" int sub_1405a2d40(JPEGDecoder* self /* src: GUESS (low) */) {
                 while (true) {
                     JpegInputStream* stream = (JpegInputStream*)self->context;  // src: GUESS (medium)
                     if (stream->readCallback != nullptr) {
-                        if ((((int (*)(void*))stream->eofCallback))(stream->unk28) != 0) {
+                        if ((((int (*)(void*))stream->eofCallback))(stream->userData) != 0) {
                             if (stream->bufferPos == 0)
                                 goto next_marker;
                             if ((uintptr_t)stream->buffer >= (uintptr_t)stream->source)
@@ -75,9 +75,9 @@ extern "C" int sub_1405a2d40(JPEGDecoder* self /* src: GUESS (low) */) {
                         stream2->buffer = cur + 1;
                     } else if (stream2->bufferPos != 0) {
                         // refill the input buffer from the source
-                        unsigned char* buf = (unsigned char*)&stream2->unk38;  // src: GUESS (medium)
+                        unsigned char* buf = (unsigned char*)&stream2->inputBuffer;  // src: GUESS (medium)
                         int n = (((int (*)(void*, void*, unsigned int))stream2->readCallback))(  // src: GUESS (medium)
-                            stream2->unk28, buf, stream2->unk34);
+                            stream2->userData, buf, stream2->unk34);
                         stream2->buffer = buf;
                         if (n != 0) {
                             stream2->source = buf + n;
@@ -132,7 +132,7 @@ extern "C" int sub_1405a2d40(JPEGDecoder* self /* src: GUESS (low) */) {
         // dequantize and IDCT every block of every component
         int n = 0;
         if (((Struct_1405a2d40_vtable*)self->context)->unk08 > 0) {
-            Struct_1405a2d40_vtable* comp = (Struct_1405a2d40_vtable*)&self->unk45F0;  // src: GUESS (medium)
+            Struct_1405a2d40_vtable* comp = (Struct_1405a2d40_vtable*)&self->component0Coefficients;  // src: GUESS (medium)
             do {
                 int w = (*(int32_t*)((char*)comp - 0x34) + 7) >> 3;  // src: GUESS (medium)
                 int h = (*(int32_t*)((char*)comp - 0x30) + 7) >> 3;  // src: GUESS (medium)
@@ -143,7 +143,7 @@ extern "C" int sub_1405a2d40(JPEGDecoder* self /* src: GUESS (low) */) {
                             for (int i = 0; i < w; ++i, x_off += 8) {  // src: GUESS (medium)
                                 int blk_idx = (j * comp->unk08 + i) << 6;  // src: GUESS (medium)
                                 Opaque_1405a2d40_data* data = (Opaque_1405a2d40_data*)(*(char**)comp + (intptr_t)blk_idx * 2);  // src: GUESS (medium)
-                                Opaque_1405a2d40_dequant* dequant = (Opaque_1405a2d40_dequant*)((char*)&self->unk3488 + ((intptr_t)*(int32_t*)((char*)comp - 0x44) << 6));  // src: GUESS (medium)
+                                Opaque_1405a2d40_dequant* dequant = (Opaque_1405a2d40_dequant*)((char*)&self->dequantTables + ((intptr_t)*(int32_t*)((char*)comp - 0x44) << 6));  // src: GUESS (medium)
                                 JPEGDecoder_DequantizeBlock(data, dequant);
 
                                 int w2 = *(int32_t*)((char*)comp - 0x2c);  // src: GUESS (medium)

@@ -24,6 +24,6 @@ struct NiFixedAllocator {
     void* deallocChunk;                      // 30  // src: GUESS (confidence: medium) (chunk record that receives the freed block and is tested for being fully free)
     void* emptyChunk;                        // 38  // src: GUESS (confidence: medium) (keeps the fully free chunk; an older one is released when a second becomes free)
     unsigned char _pad_40[0x40];
-    unsigned char unk80[0x8];                // 80
+    unsigned char allocatorLock[0x8];        // 80  // src: GUESS (confidence: high) (InitializeCriticalSection is run on it)
 };
-static_assert(offsetof(NiFixedAllocator, unk80) == 0x80, "NiFixedAllocator layout");
+static_assert(offsetof(NiFixedAllocator, allocatorLock) == 0x80, "NiFixedAllocator layout");

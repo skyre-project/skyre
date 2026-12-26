@@ -59,11 +59,11 @@ extern "C" void sub_140a225c0(TeleportTravelState* state /* src: GUESS (low) */,
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             ((void (*)(void*, int))(*(BSScript__Internal__VirtualMachine_vtbl**)oldRef)->__vecDelDtor)(oldRef, 1);
     }
-    state->unk08 = BSPrecisionTimer_GetTimer();
+    state->startTime = BSPrecisionTimer_GetTimer();
     state->unk10 = _mm_cvttss_si64(_mm_setzero_ps());
     if (state->unk18) {
         state->isTeleporting = 1;
-        state->unk20 = code;
+        state->stackID = code;
         BSTEventSource_BGSActorCellEvent_RegisterSink(&g_pPlayer->sinks, state);
         if (mode) {
             if (mode == 1) {
@@ -100,7 +100,7 @@ extern "C" void sub_140a225c0(TeleportTravelState* state /* src: GUESS (low) */,
                     char buf[128] /* name src: FO4_PDB */;  // name was: msgBuf (GUESS medium)
                     crt_sprintf_s_18990(buf, 0x80, str_LatentPlayerMoverCouldNotFindDestination, *key);
                     BSScript__Internal__VirtualMachine* msgTarget = (BSScript__Internal__VirtualMachine*)state->unk18;  // src: GUESS (medium)
-                    msgTarget->PostErrorToLogger_2(buf, state->unk20, 2);
+                    msgTarget->PostErrorToLogger_2(buf, state->stackID, 2);
                     state->isTeleporting = 0;
                 }
             }

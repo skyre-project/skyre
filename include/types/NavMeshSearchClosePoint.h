@@ -37,7 +37,7 @@ struct NavMeshSearchClosePoint : public AStarSearch {
     uint64_t unk178;                          // 178  std::uint64_t
     uint32_t unk180;                          // 180  std::uint32_t
     unsigned char _pad_184[0x4];
-    float unk188;                             // 188
+    float minDistance;                        // 188  // src: GUESS (confidence: medium) (a node is accepted only at this 2D distance or more from the request point)
     uint32_t unk18C;                          // 18C  std::uint32_t
     unsigned char _pad_190[0x4];
     uint32_t unk194;                          // 194  std::uint32_t
@@ -47,7 +47,7 @@ struct NavMeshSearchClosePoint : public AStarSearch {
     float targetPoint;                        // 1A4  // src: GUESS (confidence: medium) (triangle worth falls off with distance from this point within the search radius)
     float unk1A8;                             // 1A8
     float unk1AC;                             // 1AC
-    float unk1B0;                             // 1B0
+    float searchRadius;                       // 1B0  // src: GUESS (confidence: high) (local radius in Worth; a triangle is worth this radius minus its distance to the target)
     unsigned char _pad_1B4[0x4];
     void* pathSearchContext;                  // 1B8  // src: GUESS (confidence: medium) (passed to PathSearchContext_ValidateEdgeAndApplyCost for every edge)
 
@@ -88,12 +88,12 @@ static_assert(offsetof(NavMeshSearchClosePoint, unk158) == 0x158, "NavMeshSearch
 static_assert(offsetof(NavMeshSearchClosePoint, currentRequest) == 0x160, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk178) == 0x178, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk180) == 0x180, "NavMeshSearchClosePoint layout");
-static_assert(offsetof(NavMeshSearchClosePoint, unk188) == 0x188, "NavMeshSearchClosePoint layout");
+static_assert(offsetof(NavMeshSearchClosePoint, minDistance) == 0x188, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk18C) == 0x18C, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk194) == 0x194, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk19C) == 0x19C, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, targetPoint) == 0x1A4, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk1A8) == 0x1A8, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, unk1AC) == 0x1AC, "NavMeshSearchClosePoint layout");
-static_assert(offsetof(NavMeshSearchClosePoint, unk1B0) == 0x1B0, "NavMeshSearchClosePoint layout");
+static_assert(offsetof(NavMeshSearchClosePoint, searchRadius) == 0x1B0, "NavMeshSearchClosePoint layout");
 static_assert(offsetof(NavMeshSearchClosePoint, pathSearchContext) == 0x1B8, "NavMeshSearchClosePoint layout");

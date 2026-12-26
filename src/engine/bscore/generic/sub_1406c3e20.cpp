@@ -5,8 +5,8 @@
 
 // Returns 0 when the package is accepted and stored, 1 when it is null or fails validation.
 extern "C" long long sub_1406c3e20(_A0xafcbe69d__QualifyAsCurrentPackage* self /* src: GUESS (medium) */, TESPackage* package /* src: GUESS (medium) */) {
-    if (!package || !package->QualifyAsCurrentPackage((Actor*)self->unk08))
+    if (!package || !package->QualifyAsCurrentPackage((Actor*)self->actor))
         return 1;
-    self->unk10 = package;
+    self->foundPackage = package;
     return 0;
 }

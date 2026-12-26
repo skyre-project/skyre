@@ -13,7 +13,7 @@ struct Struct_14044bcd0;
 
 struct ConditionEvalContext {
     void* subject;                            // 00  // src: GUESS (confidence: medium) (the reference conditions are evaluated on; swapped with the target by run-on kind)
-    void* unk08;                              // 08
+    void* target;                             // 08  // src: GUESS (confidence: high) (compared with subject; condition code calls this slot the target)
     void* quest;                              // 10  // src: GUESS (confidence: medium) (set to the owning quest; used to resolve quest alias references)
     void* startEventData;                     // 18  // src: GUESS (confidence: medium) (copied from the quest's start event data when a quest is set)
     void* packageActor;                       // 20  // src: GUESS (confidence: medium) (if set, replaces the subject when resolving a package data target)
@@ -36,7 +36,7 @@ struct ConditionEvalContext {
 
 static_assert(sizeof(ConditionEvalContext) == 0x68, "ConditionEvalContext layout");
 static_assert(offsetof(ConditionEvalContext, subject) == 0x00, "ConditionEvalContext layout");
-static_assert(offsetof(ConditionEvalContext, unk08) == 0x08, "ConditionEvalContext layout");
+static_assert(offsetof(ConditionEvalContext, target) == 0x08, "ConditionEvalContext layout");
 static_assert(offsetof(ConditionEvalContext, quest) == 0x10, "ConditionEvalContext layout");
 static_assert(offsetof(ConditionEvalContext, startEventData) == 0x18, "ConditionEvalContext layout");
 static_assert(offsetof(ConditionEvalContext, packageActor) == 0x20, "ConditionEvalContext layout");

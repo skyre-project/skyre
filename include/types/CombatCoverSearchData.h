@@ -16,21 +16,21 @@ struct CombatCoverSearchData {
     SKD_METHOD char* Construct_1408137c0();             // sub_1408137c0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint32_t unk00;                          // 00
+    uint32_t actor;                          // 00  // src: GUESS (confidence: medium) (constructor stores the attacker handle, saved as an object handle)
     unsigned char unk04[0x4];                // 04
-    unsigned char unk08[0x4];                // 08
-    unsigned char unk0C[0x4];                // 0C
-    unsigned char unk10[0x1];                // 10
-    unsigned char unk11[0x3];                // 11
-    unsigned char unk14[0x4];                // 14
-    unsigned char unk18[0x4];                // 18
-    unsigned char unk1C[0xC];                // 1C
-    unsigned char unk28[0x10];               // 28
-    void* unk38;                             // 38
+    unsigned char actorRadius[0x4];          // 08  // src: GUESS (confidence: high) (constructor stores the actor's GetBoundRadius)
+    unsigned char actorHeight[0x4];          // 0C  // src: GUESS (confidence: medium) (constructor stores the sneak or standing height of the actor)
+    unsigned char standCoverHeight[0x1];     // 10  // src: GUESS (confidence: medium) (standing height quantized to navmesh units)
+    unsigned char crouchCoverHeight[0x3];    // 11  // src: GUESS (confidence: medium) (current actor height quantized to navmesh units)
+    unsigned char minDistance[0x4];          // 14  // src: GUESS (confidence: medium) (the search copies it to its minDistance field)
+    unsigned char maxDistance[0x4];          // 18  // src: GUESS (confidence: medium) (the search copies it to its maxDistance field)
+    unsigned char actorLocation[0xC];        // 1C  // src: GUESS (confidence: high) (constructor copies the actor's location)
+    unsigned char threatLocation[0x10];      // 28  // src: GUESS (confidence: high) (constructor copies the target's location)
+    void* secondaryThreats;                  // 38  // src: GUESS (confidence: medium) (array the constructor fills with other targets' last seen locations)
     uint32_t unk40;                          // 40
     unsigned char _pad_44[0x4];
-    uint32_t unk48;                          // 48
+    uint32_t secondaryThreatCount;           // 48  // src: GUESS (confidence: medium) (element count of the location array, saved before its elements)
     unsigned char _pad_4C[0x4];
-    void* unk50;                             // 50
+    void* aimController;                     // 50  // src: GUESS (confidence: medium) (reference counted aim controller, cloned from the previous one)
 };
-static_assert(offsetof(CombatCoverSearchData, unk50) == 0x50, "CombatCoverSearchData layout");
+static_assert(offsetof(CombatCoverSearchData, aimController) == 0x50, "CombatCoverSearchData layout");

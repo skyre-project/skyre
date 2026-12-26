@@ -64,7 +64,7 @@ struct BSFaceGenDB__TRI__QueuedHandles {
     unsigned char _pad_40[0x10];
     int32_t unk50;                            // 50  std::int32_t
     unsigned char _pad_54[0x4];
-    uint8_t unk58[40];                        // 58  std::uint8_t [0x28]
+    uint8_t triEntries[40];                   // 58  std::uint8_t [0x28]  // src: GUESS (confidence: medium) (array that AddTRIEntry appends each entry and name to)
     uint8_t unk80[8];                         // 80  std::uint8_t [0x8]
 
     // ---- class methods (classhdr.py) ----
@@ -78,5 +78,5 @@ struct BSFaceGenDB__TRI__QueuedHandles {
 static_assert(sizeof(BSFaceGenDB__TRI__QueuedHandles) == 0x88, "BSFaceGenDB__TRI__QueuedHandles layout");
 static_assert(offsetof(BSFaceGenDB__TRI__QueuedHandles, unk38) == 0x38, "BSFaceGenDB__TRI__QueuedHandles layout");
 static_assert(offsetof(BSFaceGenDB__TRI__QueuedHandles, unk50) == 0x50, "BSFaceGenDB__TRI__QueuedHandles layout");
-static_assert(offsetof(BSFaceGenDB__TRI__QueuedHandles, unk58) == 0x58, "BSFaceGenDB__TRI__QueuedHandles layout");
+static_assert(offsetof(BSFaceGenDB__TRI__QueuedHandles, triEntries) == 0x58, "BSFaceGenDB__TRI__QueuedHandles layout");
 static_assert(offsetof(BSFaceGenDB__TRI__QueuedHandles, unk80) == 0x80, "BSFaceGenDB__TRI__QueuedHandles layout");

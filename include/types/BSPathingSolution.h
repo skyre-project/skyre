@@ -46,17 +46,17 @@ struct BSPathingSolution {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    int32_t unk08;                           // 08
+    int32_t virtualNodeCapacity;             // 08  // src: GUESS (confidence: medium) (its sign bit selects inline or heap storage of the virtual node array)
     unsigned char _pad_C[0x4];
-    void* unk10;                             // 10
+    void* virtualNodes;                      // 10  // src: GUESS (confidence: medium) (0x38-byte virtual pathing nodes, stored inline here or behind this pointer)
     unsigned char _pad_18[0x68];
-    uint32_t unk80;                          // 80
+    uint32_t virtualNodeCount;               // 80  // src: GUESS (confidence: high) (count written first and used as the loop bound over the virtual nodes)
     unsigned char _pad_84[0x4];
-    uint32_t unk88;                          // 88
-    uint32_t unk8C;                          // 8C
-    void* unk90;                             // 90
+    uint32_t detailedPathStartIndex;         // 88  // src: GUESS (confidence: medium) (total length adds virtual nodes up to here, then the detailed path)
+    uint32_t detailedPathEndIndex;           // 8C  // src: GUESS (confidence: medium) (total length adds virtual nodes from here to the last after the detailed path)
+    void* detailedPathNodes;                 // 90  // src: GUESS (confidence: medium) (0x48-byte pathing nodes destroyed by ClearCurrentDetailedPath)
     unsigned char _pad_98[0x8];
-    uint32_t unkA0;                          // A0
+    uint32_t detailedPathNodeCount;          // A0  // src: GUESS (confidence: high) (loop bound over the 0x48-byte node array, zeroed when the path is cleared)
     unsigned char _pad_A4[0x4];
     uint8_t unkA8;                           // A8
     uint8_t unkA9;                           // A9

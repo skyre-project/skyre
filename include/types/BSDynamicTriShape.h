@@ -206,7 +206,7 @@ struct BSDynamicTriShape {
     clib::BSSpinLock lock;                    // 168  mutable BSSpinLock
     uint32_t dataSize;                        // 170  std::uint32_t
     uint32_t frameCount;                      // 174  std::uint32_t
-    uint32_t unk178;                          // 178  std::uint32_t
+    uint32_t dynamicDataOffset;               // 178  std::uint32_t  // src: GUESS (confidence: medium) (offset written when the shape data is mapped into the dynamic buffer each frame)
     uint32_t unk17C;                          // 17C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
@@ -271,5 +271,5 @@ static_assert(offsetof(BSDynamicTriShape, dynamicData) == 0x160, "BSDynamicTriSh
 static_assert(offsetof(BSDynamicTriShape, lock) == 0x168, "BSDynamicTriShape layout");
 static_assert(offsetof(BSDynamicTriShape, dataSize) == 0x170, "BSDynamicTriShape layout");
 static_assert(offsetof(BSDynamicTriShape, frameCount) == 0x174, "BSDynamicTriShape layout");
-static_assert(offsetof(BSDynamicTriShape, unk178) == 0x178, "BSDynamicTriShape layout");
+static_assert(offsetof(BSDynamicTriShape, dynamicDataOffset) == 0x178, "BSDynamicTriShape layout");
 static_assert(offsetof(BSDynamicTriShape, unk17C) == 0x17C, "BSDynamicTriShape layout");

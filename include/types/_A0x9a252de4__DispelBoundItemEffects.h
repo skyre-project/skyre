@@ -29,13 +29,13 @@ struct _A0x9a252de4__DispelBoundItemEffects : public MagicTarget__ForEachActiveE
     // flat union member was: const _A0x9a252de4__DispelBoundItemEffects_vtbl* vtbl; // classhdr: vtable access
 
     void* unk08;                              // 08
-    void* unk10;                              // 10
-    void* unk18;                              // 18
-    void* unk20;                              // 20
+    void* magicTarget;                        // 10  // src: GUESS (confidence: high) (object DispelFromBoundObject is called on)
+    void* boundObject;                        // 18  // src: GUESS (confidence: medium) (passed to DispelFromBoundObject in the bound object position)
+    void* boundEffect;                        // 20  // src: GUESS (confidence: medium) (compared with each active effect's effect by CheckBoundItemEffects)
 };
 
 static_assert(sizeof(_A0x9a252de4__DispelBoundItemEffects) == 0x28, "_A0x9a252de4__DispelBoundItemEffects layout");
 static_assert(offsetof(_A0x9a252de4__DispelBoundItemEffects, unk08) == 0x08, "_A0x9a252de4__DispelBoundItemEffects layout");
-static_assert(offsetof(_A0x9a252de4__DispelBoundItemEffects, unk10) == 0x10, "_A0x9a252de4__DispelBoundItemEffects layout");
-static_assert(offsetof(_A0x9a252de4__DispelBoundItemEffects, unk18) == 0x18, "_A0x9a252de4__DispelBoundItemEffects layout");
-static_assert(offsetof(_A0x9a252de4__DispelBoundItemEffects, unk20) == 0x20, "_A0x9a252de4__DispelBoundItemEffects layout");
+static_assert(offsetof(_A0x9a252de4__DispelBoundItemEffects, magicTarget) == 0x10, "_A0x9a252de4__DispelBoundItemEffects layout");
+static_assert(offsetof(_A0x9a252de4__DispelBoundItemEffects, boundObject) == 0x18, "_A0x9a252de4__DispelBoundItemEffects layout");
+static_assert(offsetof(_A0x9a252de4__DispelBoundItemEffects, boundEffect) == 0x20, "_A0x9a252de4__DispelBoundItemEffects layout");

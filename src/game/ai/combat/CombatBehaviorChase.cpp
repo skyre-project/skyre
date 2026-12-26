@@ -565,7 +565,7 @@ void CombatBehaviorChase::Update() {
 void CombatBehaviorChase::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140898370);
     CombatBehaviorChase* subobjects /* src: GUESS (medium) */ = this;
-    CombatObject_Save(stream, subobjects->unk00);
+    CombatObject_Save(stream, subobjects->path);
     CombatObject_Save(stream, subobjects->aimController);
     CombatObject_Save(stream, subobjects->targetLocationSearch);
     CombatObject_Save(stream, subobjects->targetLocationSearchResult);

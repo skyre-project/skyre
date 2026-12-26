@@ -16,7 +16,7 @@ struct BGSJailEvent {
     int32_t guardHandle;                     // 00  // src: FO4_PDB (confidence: medium) (BGSJailEvent::hGuard)
     unsigned char _pad_4[0x4];
     int64_t crimeGroup;                      // 08  // src: FO4_PDB (confidence: medium) (BGSJailEvent::pCrimeGroup)
-    int64_t unk10;                           // 10
+    int64_t location;                        // 10  // src: GUESS (confidence: high) (third story event member, registered as Location in CreateMembers)
     int32_t crimeGold;                       // 18  // src: FO4_PDB (confidence: medium) (BGSJailEvent::iCrimeGold)
 };
 static_assert(offsetof(BGSJailEvent, crimeGold) == 0x18, "BGSJailEvent layout");

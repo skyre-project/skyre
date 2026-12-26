@@ -114,10 +114,10 @@ struct BSPSysArrayEmitter : public NiPSysVolumeEmitter {
     unsigned char _pad_7C[0x4];
     void* avObjects;                          // 80  // src: GUESS (confidence: high) +0x80 (old: unk80)
     void* avObjectData;                       // 88  // src: GUESS (confidence: high) (Element storage of the avObjects array, read per entry when cloning and freed on delete)
-    uint16_t unk90;                           // 90  std::uint16_t
+    uint16_t avObjectCapacity;                // 90  std::uint16_t  // src: GUESS (confidence: high) (array is resized when the new index reaches this value)
     uint16_t avObjectCount;                   // 92  std::uint16_t  // src: GUESS (confidence: high) (Number of avObjects entries: loop bound in clone and copy, next index in Add)
-    uint16_t unk94;                           // 94  std::uint16_t  // src: SHAPE (gap member: 3 accesses in 1 functions, width from our code; no class evidence)
-    uint16_t unk96;                           // 96  std::uint16_t
+    uint16_t avObjectUsedCount;               // 94  std::uint16_t  // src: SHAPE (gap member: 3 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (raised or lowered as a slot changes between empty and non-empty)
+    uint16_t avObjectGrowBy;                  // 96  std::uint16_t  // src: GUESS (confidence: high) (added to the index to get the new array size on resize)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char* CreateClone(Opaque_140fe0960_srcRecord* srcRecord /* src: GUESS (low) */);    // sub_140fe0960
@@ -160,7 +160,7 @@ static_assert(offsetof(BSPSysArrayEmitter, emitterObj) == 0x70, "BSPSysArrayEmit
 static_assert(offsetof(BSPSysArrayEmitter, type) == 0x78, "BSPSysArrayEmitter layout");
 static_assert(offsetof(BSPSysArrayEmitter, avObjects) == 0x80, "BSPSysArrayEmitter layout");
 static_assert(offsetof(BSPSysArrayEmitter, avObjectData) == 0x88, "BSPSysArrayEmitter layout");
-static_assert(offsetof(BSPSysArrayEmitter, unk90) == 0x90, "BSPSysArrayEmitter layout");
+static_assert(offsetof(BSPSysArrayEmitter, avObjectCapacity) == 0x90, "BSPSysArrayEmitter layout");
 static_assert(offsetof(BSPSysArrayEmitter, avObjectCount) == 0x92, "BSPSysArrayEmitter layout");
-static_assert(offsetof(BSPSysArrayEmitter, unk94) == 0x94, "BSPSysArrayEmitter layout");
-static_assert(offsetof(BSPSysArrayEmitter, unk96) == 0x96, "BSPSysArrayEmitter layout");
+static_assert(offsetof(BSPSysArrayEmitter, avObjectUsedCount) == 0x94, "BSPSysArrayEmitter layout");
+static_assert(offsetof(BSPSysArrayEmitter, avObjectGrowBy) == 0x96, "BSPSysArrayEmitter layout");

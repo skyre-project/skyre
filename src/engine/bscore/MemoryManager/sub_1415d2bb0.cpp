@@ -12,12 +12,12 @@ extern "C" void UIManager_DispatchMessageToTarget(void* self, void* msg, UIScrol
 extern "C" unsigned long long sub_1415d2bb0(Opaque_1415d2bb0_owner* owner /* src: GUESS (low) */, UIScrollingListEntry* list /* src: GUESS (low) */) {
     UIManager_AddScrollingListWidget(owner, list);
     u64 index = 0;  // src: GUESS (medium)
-    u64 count = (unsigned long long)((long long)list->unk28 - (long long)list->labelText) >> 3;  // src: GUESS (medium) element count
+    u64 count = (unsigned long long)((long long)list->itemsEnd - (long long)list->labelText) >> 3;  // src: GUESS (medium) element count
     if (count) {
         do {
             UIManager_DispatchMessageToTarget(owner, ((void**)list->labelText)[index], list);
             index++;
-            count = (unsigned long long)((long long)list->unk28 - (long long)list->labelText) >> 3;
+            count = (unsigned long long)((long long)list->itemsEnd - (long long)list->labelText) >> 3;
         } while (index < count);
     }
     return count;  // src: GUESS (low)

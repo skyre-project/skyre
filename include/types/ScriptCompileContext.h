@@ -12,7 +12,7 @@
 
 struct ScriptCompileContext {
     unsigned char _pad_0[0xC];
-    int32_t unk0C;                            // 0C  std::int32_t
+    int32_t printsToConsole;                  // 0C  std::int32_t  // src: GUESS (confidence: medium) (value 1 makes ScriptError also print the message to the console)
     void* buffer;                             // 10  // src: GUESS (confidence: medium) +0x10 (old: unk10)
     uint16_t unk18;                           // 18  std::uint16_t
     unsigned char _pad_1A[0xE];
@@ -24,7 +24,7 @@ struct ScriptCompileContext {
 };
 
 static_assert(sizeof(ScriptCompileContext) == 0x50, "ScriptCompileContext layout");
-static_assert(offsetof(ScriptCompileContext, unk0C) == 0x0C, "ScriptCompileContext layout");
+static_assert(offsetof(ScriptCompileContext, printsToConsole) == 0x0C, "ScriptCompileContext layout");
 static_assert(offsetof(ScriptCompileContext, buffer) == 0x10, "ScriptCompileContext layout");
 static_assert(offsetof(ScriptCompileContext, unk18) == 0x18, "ScriptCompileContext layout");
 static_assert(offsetof(ScriptCompileContext, flags) == 0x28, "ScriptCompileContext layout");

@@ -50,7 +50,7 @@ char SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor::WriteFlagIfMatching
     SKD_FN(140a23420);
     bool flag;  // src: GUESS (medium) (cached entry+0x48 flag written to the output)
     // Every check must pass before the flag is considered for output.
-    if (((SkyrimScript__DelayFunctor*)this)->Save(stream) && sub_1409d1ad0(stream, (char*)&this->refAHandle[0]) && sub_1409d1ad0(stream, (char*)&this->unk3C[0]) && !Stream_WriteStringWithLength(stream, *(void**)&this->refANode, 0) && !Stream_WriteStringWithLength(stream, *(void**)&this->refBNode, 0) && !BinaryWriter_WriteFloat(stream, this->refALocalOffsetX) && !BinaryWriter_WriteFloat(stream, this->unk14) && !BinaryWriter_WriteFloat(stream, this->unk18) && !BinaryWriter_WriteFloat(stream, this->unk1C) && !BinaryWriter_WriteFloat(stream, this->unk20) && !BinaryWriter_WriteFloat(stream, this->unk24)) {
+    if (((SkyrimScript__DelayFunctor*)this)->Save(stream) && sub_1409d1ad0(stream, (char*)&this->refAHandle[0]) && sub_1409d1ad0(stream, (char*)&this->refBHandle[0]) && !Stream_WriteStringWithLength(stream, *(void**)&this->refANode, 0) && !Stream_WriteStringWithLength(stream, *(void**)&this->refBNode, 0) && !BinaryWriter_WriteFloat(stream, this->refALocalOffsetX) && !BinaryWriter_WriteFloat(stream, this->refALocalOffsetY) && !BinaryWriter_WriteFloat(stream, this->refALocalOffsetZ) && !BinaryWriter_WriteFloat(stream, this->refBLocalOffsetX) && !BinaryWriter_WriteFloat(stream, this->refBLocalOffsetY) && !BinaryWriter_WriteFloat(stream, this->refBLocalOffsetZ)) {
         flag = this->isAdding != 0;
         // Buffered path when the stream has a write buffer; otherwise delegate via vtable.
         if (((Struct_140a23420_stream*)stream)->unk18 && ((Struct_140a23420_stream*)stream)->unk10) {
@@ -82,7 +82,7 @@ unsigned int SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor::sub_140a235
     float field24[6];  // src: GUESS (low) floats; field24[0] goes to this+0x24
     unsigned char flagValue;  // src: GUESS (low) raw byte read from reader
 
-    if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)reader) || !SkyrimScript_LoadObjectReferenceHandle(reader, &this->refAHandle[0]) || !SkyrimScript_LoadObjectReferenceHandle(reader, &this->unk3C[0]) || ReadLengthPrefixedString_2ea70(reader, &this->refANode, 0) || ReadLengthPrefixedString_2ea70(reader, &this->refBNode, 0) || ((BSStorage*)reader)->Read(4, (void*)&field10))
+    if (!((SkyrimScript__DelayFunctor*)this)->ReadFormID((BSStorage*)reader) || !SkyrimScript_LoadObjectReferenceHandle(reader, &this->refAHandle[0]) || !SkyrimScript_LoadObjectReferenceHandle(reader, &this->refBHandle[0]) || ReadLengthPrefixedString_2ea70(reader, &this->refANode, 0) || ReadLengthPrefixedString_2ea70(reader, &this->refBNode, 0) || ((BSStorage*)reader)->Read(4, (void*)&field10))
         goto fail;
     this->refALocalOffsetX = field10;
     if (reader[0xC])
@@ -90,33 +90,33 @@ unsigned int SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor::sub_140a235
 
     if (((BSStorage*)reader)->Read(4, (void*)&field14))
         goto fail;
-    this->unk14 = field14;
+    this->refALocalOffsetY = field14;
     if (reader[0xC])
-        *(unsigned int*)&this->unk14 = _byteswap_ulong((*(unsigned*)&this->unk14));
+        *(unsigned int*)&this->refALocalOffsetY = _byteswap_ulong((*(unsigned*)&this->refALocalOffsetY));
 
     if (((BSStorage*)reader)->Read(4, (void*)&field18))
         goto fail;
-    this->unk18 = field18;
+    this->refALocalOffsetZ = field18;
     if (reader[0xC])
-        *(unsigned int*)&this->unk18 = _byteswap_ulong((*(unsigned*)&this->unk18));
+        *(unsigned int*)&this->refALocalOffsetZ = _byteswap_ulong((*(unsigned*)&this->refALocalOffsetZ));
 
     if (((BSStorage*)reader)->Read(4, (void*)&field1C))
         goto fail;
-    this->unk1C = field1C;
+    this->refBLocalOffsetX = field1C;
     if (reader[0xC])
-        *(unsigned int*)&this->unk1C = _byteswap_ulong((*(unsigned*)&this->unk1C));
+        *(unsigned int*)&this->refBLocalOffsetX = _byteswap_ulong((*(unsigned*)&this->refBLocalOffsetX));
 
     if (((BSStorage*)reader)->Read(4, (void*)&field20))
         goto fail;
-    this->unk20 = field20;
+    this->refBLocalOffsetY = field20;
     if (reader[0xC])
-        *(unsigned int*)&this->unk20 = _byteswap_ulong((*(unsigned*)&this->unk20));
+        *(unsigned int*)&this->refBLocalOffsetY = _byteswap_ulong((*(unsigned*)&this->refBLocalOffsetY));
 
     if (((BSStorage*)reader)->Read(4, (void*)&field24[0]))
         goto fail;
-    this->unk24 = field24[0];
+    this->refBLocalOffsetZ = field24[0];
     if (reader[0xC])
-        *(unsigned int*)&this->unk24 = _byteswap_ulong((*(unsigned*)&this->unk24));
+        *(unsigned int*)&this->refBLocalOffsetZ = _byteswap_ulong((*(unsigned*)&this->refBLocalOffsetZ));
 
     if (((BSStorage*)reader)->Read(1, (void*)&flagValue))
         goto fail;

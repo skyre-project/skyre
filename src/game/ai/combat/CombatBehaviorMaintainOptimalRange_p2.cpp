@@ -107,7 +107,7 @@ char CombatBehaviorMaintainOptimalRange::Update() {
     Struct_1408c48e0_actor* actor = (Struct_1408c48e0_actor*)refHandle->combatPath;  // src: GUESS (low)
     if ((unsigned)(actor->unk14 - 1) > 2 || (targetChanged = CombatBehavior_CheckTargetChanged()) != 0) {
         CombatBehaviorThread_Ascend(*(char**)(((char**)__readgsqword(0x58))[*(unsigned*)g_tls_index] + 0x6a0));
-    } else if ((*(float*)AITimer_fTimer - throttle->lastUpdateTime) > throttle->unk0C) {
+    } else if ((*(float*)AITimer_fTimer - throttle->lastUpdateTime) > throttle->updateInterval) {
         // Throttle elapsed: resolve current target and its root, then re-check placement
         RelRef targetGuard;  // src: GUESS (low)
         targetGuard.p = 0;
@@ -161,7 +161,7 @@ char CombatBehaviorMaintainOptimalRange::Update() {
         }
         // Stamp the throttle with the current time and reset the 0.1s interval
         *(unsigned int*)&throttle->lastUpdateTime = *(unsigned*)AITimer_fTimer;
-        throttle->unk0C = 0.1f;
+        throttle->updateInterval = 0.1f;
         BSPathingLocation_dtor_b6ab0(posBuf);
     }
     return targetChanged;  // src: GUESS (low)

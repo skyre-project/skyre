@@ -71,7 +71,7 @@ char* BGSJailEvent::Construct_140530c20(TESObjectREFR* refr /* src: GUESS (mediu
         handle = BSUntypedPointerHandle_16_10_hNull;
     }
     out->guardHandle = handle;
-    out->unk10 = valueHi;
+    out->location = valueHi;
     out->crimeGold = extra;
     out->crimeGroup = valueLo;
     return (char*)out;  // src: GUESS (low)

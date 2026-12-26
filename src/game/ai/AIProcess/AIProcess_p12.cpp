@@ -3113,8 +3113,8 @@ char AIProcess::GetCachedPathingLocation(TESObjectREFR* refr /* src: GUESS (high
   ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guardLock, &cache->cachedPathingLocationLock);
   cache = this->high;
   if (refr->data.location.x != cache->cachedPathingLocation
-    || refr->data.location.y != cache->unk1A4
-    || fabsf(cache->unk1A8 - refr->data.location.z) > 8.0f
+    || refr->data.location.y != cache->cachedPathingLocationY
+    || fabsf(cache->cachedPathingLocationZ - refr->data.location.z) > 8.0f
     || (char*)cache->unk1B0 == 0
     || ((Struct_140703070_unk1B0*)cache->unk1B0)->unk28 != (void*)cache->unk1D0) {
     Struct_1411b6ab0* src;  // src: GUESS (low) selected source Rec_140703070

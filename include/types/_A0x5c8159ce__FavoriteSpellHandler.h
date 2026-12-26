@@ -24,8 +24,8 @@ struct _A0x5c8159ce__FavoriteSpellHandler {
 
     // flat union member was: const _A0x5c8159ce__FavoriteSpellHandler_vtbl* vtbl; // classhdr: vtable access
 
-    clib::BSTArray<void> unk08;               // 08  BSTArray<void>
+    clib::BSTArray<void> recentSpells;        // 08  BSTArray<void>  // src: GUESS (confidence: high) (each attack spell is pushed, the oldest is dropped when full)
 };
 
 static_assert(sizeof(_A0x5c8159ce__FavoriteSpellHandler) == 0x20, "_A0x5c8159ce__FavoriteSpellHandler layout");
-static_assert(offsetof(_A0x5c8159ce__FavoriteSpellHandler, unk08) == 0x08, "_A0x5c8159ce__FavoriteSpellHandler layout");
+static_assert(offsetof(_A0x5c8159ce__FavoriteSpellHandler, recentSpells) == 0x08, "_A0x5c8159ce__FavoriteSpellHandler layout");

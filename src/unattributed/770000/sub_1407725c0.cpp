@@ -10,6 +10,6 @@ extern "C" void sub_1407725c0(EventListenerSet* self /* src: GUESS (medium) */, 
     unsigned int remaining = (unsigned int)total - (unsigned int)dstIdx - count;  // src: GUESS (medium)
     if (remaining < count)
         moveCount = remaining;
-    BSTArrayBase_MoveItems(&self->count, (char*)self->unk00, dstIdx, total - (int)moveCount, moveCount, 8);
+    BSTArrayBase_MoveItems(&self->count, (char*)self->listeners, dstIdx, total - (int)moveCount, moveCount, 8);
     *countField -= (int)count;
 }

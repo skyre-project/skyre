@@ -18,6 +18,6 @@ struct CollectionListRequestResponse {
     uint64_t unk28;                          // 28
     uint32_t unk30;                          // 30
     unsigned char _pad_34[0x4];
-    unsigned char unk38[0x8];                // 38
+    unsigned char collections[0x8];          // 38  // src: GUESS (confidence: medium) (constructor copies an array of UserContentCollection entries into it)
 };
-static_assert(offsetof(CollectionListRequestResponse, unk38) == 0x38, "CollectionListRequestResponse layout");
+static_assert(offsetof(CollectionListRequestResponse, collections) == 0x38, "CollectionListRequestResponse layout");

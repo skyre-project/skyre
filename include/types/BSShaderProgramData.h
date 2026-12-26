@@ -16,8 +16,8 @@ struct BSShaderProgramData {
     unsigned char _pad_14[0x4];
     void* vertexShader;                       // 18  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     void* pixelShader;                        // 20  // src: GUESS (confidence: medium) +0x20 (old: unk20)
-    void* unk28;                              // 28
-    void* unk30;                              // 30
+    void* perMaterialBuffer;                  // 28  // src: GUESS (confidence: medium) (buffer that SetupMaterial maps before writing material constants)
+    void* perMaterialData;                    // 30  // src: GUESS (confidence: medium) (SetupMaterial stores the mapped pointer of the buffer at 0x28 here)
     void* perGeometryBuffer;                  // 38  // src: GUESS (confidence: medium) (buffer the SetupGeometry functions map before writing constants)
     void* perGeometryData;                    // 40  // src: GUESS (confidence: medium) (mapped data of that buffer, constants are written into it)
     unsigned char _pad_48[0x8];
@@ -43,8 +43,8 @@ static_assert(sizeof(BSShaderProgramData) == 0x60, "BSShaderProgramData layout")
 static_assert(offsetof(BSShaderProgramData, flags) == 0x10, "BSShaderProgramData layout");
 static_assert(offsetof(BSShaderProgramData, vertexShader) == 0x18, "BSShaderProgramData layout");
 static_assert(offsetof(BSShaderProgramData, pixelShader) == 0x20, "BSShaderProgramData layout");
-static_assert(offsetof(BSShaderProgramData, unk28) == 0x28, "BSShaderProgramData layout");
-static_assert(offsetof(BSShaderProgramData, unk30) == 0x30, "BSShaderProgramData layout");
+static_assert(offsetof(BSShaderProgramData, perMaterialBuffer) == 0x28, "BSShaderProgramData layout");
+static_assert(offsetof(BSShaderProgramData, perMaterialData) == 0x30, "BSShaderProgramData layout");
 static_assert(offsetof(BSShaderProgramData, perGeometryBuffer) == 0x38, "BSShaderProgramData layout");
 static_assert(offsetof(BSShaderProgramData, perGeometryData) == 0x40, "BSShaderProgramData layout");
 static_assert(offsetof(BSShaderProgramData, unk50) == 0x50, "BSShaderProgramData layout");

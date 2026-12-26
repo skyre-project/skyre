@@ -28,7 +28,7 @@ extern "C" unsigned sub_14064f2a0(GarbageCollector* self /* src: GUESS (high) */
         while (matchIdx == 0xFFFFFFFF) {
             matchIdx = scanIdx;
             idxTmp = scanIdx++;
-            if (((unsigned*)gcData->unk38)[idxTmp] != *key)
+            if (((unsigned*)gcData->queuedRefHandles)[idxTmp] != *key)
                 matchIdx = 0xFFFFFFFF;
             if (scanIdx >= entryCount) {
                 if (matchIdx == 0xFFFFFFFF)
@@ -41,7 +41,7 @@ extern "C" unsigned sub_14064f2a0(GarbageCollector* self /* src: GUESS (high) */
             unsigned t = entryCount - matchIdx - 1;
             removeCount = (t < 1) ? t : 1;
         }
-        BSTArrayBase_MoveItems(&gcData->handleCount, gcData->unk38, matchIdx, entryCount - removeCount, removeCount, 4);
+        BSTArrayBase_MoveItems(&gcData->handleCount, gcData->queuedRefHandles, matchIdx, entryCount - removeCount, removeCount, 4);
         --*countPtr;
     }
 LABEL_10:

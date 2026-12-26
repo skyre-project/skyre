@@ -55,13 +55,13 @@ extern "C" bool sub_140bcf690(BShkbAnimationGraph* self, unsigned long long* a2)
         if (d && d->projectData) {
             unsigned v19;
             BSCRC32_CRC_8Bytes(&v19, *a2);
-            Struct_140bcf690_bucket* bucket = (Struct_140bcf690_bucket*)d->unkC8;
+            Struct_140bcf690_bucket* bucket = (Struct_140bcf690_bucket*)d->eventIdMapEntries;
             if (bucket) {
-                Struct_140bcf690_e* e = &((Struct_140bcf690_e*)bucket)[(v19 & (unsigned)(d->unkAC - 1))];
+                Struct_140bcf690_e* e = &((Struct_140bcf690_e*)bucket)[(v19 & (unsigned)(d->eventIdMapCapacity - 1))];
                 if (e->unk10) {
                     while (e->unk00 != *a2) {
                         e = (Struct_140bcf690_e*)e->unk10;
-                        if ((unsigned long long)e == (unsigned long long)d->unkB8)
+                        if ((unsigned long long)e == (unsigned long long)d->eventIdMapSentinel)
                             return v6;
                     }
                     unsigned v11 = e->unk08;

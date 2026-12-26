@@ -11,10 +11,10 @@
 
 
 struct LightingConstantBuffer {
-    uint64_t unk00;                           // 00  std::uint64_t
+    uint64_t d3dBuffer;                       // 00  std::uint64_t  // src: GUESS (confidence: medium) (when present, MapBuffer is called on it to get data to fill)
     void* data;                               // 08  // src: GUESS (confidence: medium) +0x8 (old: unk08)
 };
 
 static_assert(sizeof(LightingConstantBuffer) == 0x10, "LightingConstantBuffer layout");
-static_assert(offsetof(LightingConstantBuffer, unk00) == 0x00, "LightingConstantBuffer layout");
+static_assert(offsetof(LightingConstantBuffer, d3dBuffer) == 0x00, "LightingConstantBuffer layout");
 static_assert(offsetof(LightingConstantBuffer, data) == 0x08, "LightingConstantBuffer layout");

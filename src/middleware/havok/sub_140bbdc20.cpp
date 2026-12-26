@@ -243,7 +243,7 @@ extern "C" void sub_140bbdc20(BSDirectAtModifier* a1, hkaSkeleton* a2, __m128* a
     uint8_t hasTarget = a1->hasTarget;
     __m128 targetPos = *(__m128*)&a1->unk70;
     if (hasTarget)
-        targetPos = *(__m128*)&a1->unkC0;
+        targetPos = *(__m128*)&a1->targetLocation;
 
     __m128 zero = _mm_setzero_ps();
     if (a1->directAtCamera) {

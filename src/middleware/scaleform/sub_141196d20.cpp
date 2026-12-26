@@ -72,7 +72,7 @@ extern "C" void sub_141196d20(char* mgr, PngInfo* obj, unsigned mask, int idx) {
     if (!mgr) return;
     if (!obj) return;
     int i = 0;
-    if ((((obj->unkDC & mask) >> 14) & 1)) {
+    if ((((obj->freeMe & mask) >> 14) & 1)) {
         if (idx != -1) {
             if (obj->unk40) {
                 char* slot = (char*)((Struct_141196d20_unk40_el*)obj->unk40)[(long long)idx].unk08;
@@ -94,12 +94,12 @@ extern "C" void sub_141196d20(char* mgr, PngInfo* obj, unsigned mask, int idx) {
         }
     }
     unsigned long long z = 0;
-    if ((((obj->unkDC & mask) >> 13) & 1)) {
+    if ((((obj->freeMe & mask) >> 13) & 1)) {
         FREE_(obj->unk58);
         obj->valid &= 0xffffffef;
         obj->unk58 = 0;
     }
-    unsigned m1 = obj->unkDC & mask;
+    unsigned m1 = obj->freeMe & mask;
     if (((m1 >> 8) & 1)) obj->valid &= 0xffffbfff;
     if ((char)m1 < 0) {
         FREE_(obj->unkB8);
@@ -123,14 +123,14 @@ extern "C" void sub_141196d20(char* mgr, PngInfo* obj, unsigned mask, int idx) {
         obj->valid &= 0xfffffbff;
     }
     i = 0;
-    if (obj->unkDC & mask & 0x10) {
+    if (obj->freeMe & mask & 0x10) {
         FREE_(obj->unkF0);
         FREE_(obj->unkF8);
         obj->valid &= 0xffffefff;
         obj->unkF0 = 0;
         obj->unkF8 = 0;
     }
-    if (obj->unkDC & mask & 0x20) {
+    if (obj->freeMe & mask & 0x20) {
         if (idx != -1) {
             if (obj->unk108) {
                 long long off = (long long)idx * 0x20;
@@ -161,7 +161,7 @@ extern "C" void sub_141196d20(char* mgr, PngInfo* obj, unsigned mask, int idx) {
         ((Struct_141196d20_mgr*)mgr)->unk470 = 0;
     }
     i = 0;
-    if ((((obj->unkDC & mask) >> 9) & 1)) {
+    if ((((obj->freeMe & mask) >> 9) & 1)) {
         if (idx != -1) {
             if (obj->unkE0) {
                 FREE_(((Struct_141196d20_unkE0_el*)(*(char**)&obj->unkE0))[(long long)idx].unk08);
@@ -181,34 +181,34 @@ extern "C" void sub_141196d20(char* mgr, PngInfo* obj, unsigned mask, int idx) {
             }
         }
     }
-    if (obj->unkDC & mask & 8) {
+    if (obj->freeMe & mask & 8) {
         FREE_(obj->unk90);
         obj->valid &= 0xffffffbf;
         obj->unk90 = 0;
     }
-    if ((((obj->unkDC & mask) >> 12) & 1)) {
+    if ((((obj->freeMe & mask) >> 12) & 1)) {
         FREE_(obj->palette);
         obj->valid &= 0xfffffff7;
         obj->palette = 0;
         obj->numPalette = 0;
     }
-    if (obj->unkDC & mask & 0x40) {
-        if (obj->unk138) {
+    if (obj->freeMe & mask & 0x40) {
+        if (obj->rowPointers) {
             if (0 < (int)obj->height) {
                 unsigned long long off = 0;
                 int k = 0;
                 do {
-                    FREE_(*(void**)((*(char**)&obj->unk138) + off));
+                    FREE_(*(void**)((*(char**)&obj->rowPointers) + off));
                     k++;
-                    *(void**)((char*)obj->unk138 + off) = 0;
+                    *(void**)((char*)obj->rowPointers + off) = 0;
                     off += 8;
                 } while (k < (int)obj->height);
             }
-            FREE_(obj->unk138);
-            obj->unk138 = 0;
+            FREE_(obj->rowPointers);
+            obj->rowPointers = 0;
         }
         obj->valid &= 0xffff7fff;
     }
     if (idx != -1) mask &= 0xffffbddf;
-    obj->unkDC &= ~mask;
+    obj->freeMe &= ~mask;
 }

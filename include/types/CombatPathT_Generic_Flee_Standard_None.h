@@ -40,8 +40,8 @@ struct CombatPathT_Generic_Flee_Standard_None : public CombatPathT {
 
     // flat union member was: const CombatPathT_Generic_Flee_Standard_None_vtbl* vtbl; // classhdr: vtable access
 
-    uint32_t unk48;                           // 48  std::uint32_t
-    uint32_t unk4C;                           // 4C  std::uint32_t
+    uint32_t retreatCenterZ;                  // 48  std::uint32_t  // src: GUESS (confidence: medium) (z of the sphere center in the Retreat goal policy saved and loaded here)
+    uint32_t retreatRadius;                   // 4C  std::uint32_t  // src: GUESS (confidence: high) (Retreat goal policy IsGoal accepts points at least this far from the center)
     uint64_t unk50;                           // 50  std::uint64_t
 
     // ---- class methods (classhdr.py) ----
@@ -67,6 +67,6 @@ static_assert(offsetof(CombatPathT_Generic_Flee_Standard_None, pathController) =
 static_assert(offsetof(CombatPathT_Generic_Flee_Standard_None, request) == 0x38, "CombatPathT_Generic_Flee_Standard_None layout");
 static_assert(offsetof(CombatPathT_Generic_Flee_Standard_None, unk40) == 0x40, "CombatPathT_Generic_Flee_Standard_None layout");
 static_assert(offsetof(CombatPathT_Generic_Flee_Standard_None, unk44) == 0x44, "CombatPathT_Generic_Flee_Standard_None layout");
-static_assert(offsetof(CombatPathT_Generic_Flee_Standard_None, unk48) == 0x48, "CombatPathT_Generic_Flee_Standard_None layout");
-static_assert(offsetof(CombatPathT_Generic_Flee_Standard_None, unk4C) == 0x4C, "CombatPathT_Generic_Flee_Standard_None layout");
+static_assert(offsetof(CombatPathT_Generic_Flee_Standard_None, retreatCenterZ) == 0x48, "CombatPathT_Generic_Flee_Standard_None layout");
+static_assert(offsetof(CombatPathT_Generic_Flee_Standard_None, retreatRadius) == 0x4C, "CombatPathT_Generic_Flee_Standard_None layout");
 static_assert(offsetof(CombatPathT_Generic_Flee_Standard_None, unk50) == 0x50, "CombatPathT_Generic_Flee_Standard_None layout");

@@ -13,14 +13,14 @@ struct CombatInventoryItemDataMap {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0xC];
-    uint32_t unk0C;                          // 0C
+    uint32_t countMapCapacity;               // 0C  // src: GUESS (confidence: medium) (key CRC is masked with this minus one to pick a bucket)
     unsigned char _pad_10[0x8];
-    void* unk18;                             // 18
+    void* countMapSentinel;                  // 18  // src: GUESS (confidence: medium) (bucket chain walk stops when it reaches this pointer)
     unsigned char _pad_20[0x8];
-    void* unk28;                             // 28
+    void* countMapEntries;                   // 28  // src: GUESS (confidence: medium) (bucket array of the key to count table read by GetCount)
     unsigned char _pad_30[0x148];
-    void* unk178;                            // 178
+    void* items;                             // 178  // src: GUESS (confidence: medium) (entries whose object form is compared with the given weapon)
     unsigned char _pad_180[0x8];
-    uint32_t unk188;                         // 188
+    uint32_t itemCount;                      // 188  // src: GUESS (confidence: medium) (loop bound over the entry array searched for the weapon)
 };
-static_assert(offsetof(CombatInventoryItemDataMap, unk188) == 0x188, "CombatInventoryItemDataMap layout");
+static_assert(offsetof(CombatInventoryItemDataMap, itemCount) == 0x188, "CombatInventoryItemDataMap layout");

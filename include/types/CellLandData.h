@@ -17,7 +17,7 @@ struct CellLandData {
     unsigned char _pad_20[0x4];
     float unk24;                              // 24
     unsigned char _pad_28[0x30];
-    uint8_t unk58;                            // 58  std::uint8_t
+    uint8_t lightingInheritFlags;             // 58  std::uint8_t  // src: GUESS (confidence: medium) (bit 0x20 takes the directional value from the lighting template)
     unsigned char _pad_59[0x7];
 };
 
@@ -25,4 +25,4 @@ static_assert(sizeof(CellLandData) == 0x60, "CellLandData layout");
 static_assert(offsetof(CellLandData, flags) == 0x18, "CellLandData layout");
 static_assert(offsetof(CellLandData, waterHeight) == 0x1C, "CellLandData layout");
 static_assert(offsetof(CellLandData, unk24) == 0x24, "CellLandData layout");
-static_assert(offsetof(CellLandData, unk58) == 0x58, "CellLandData layout");
+static_assert(offsetof(CellLandData, lightingInheritFlags) == 0x58, "CellLandData layout");

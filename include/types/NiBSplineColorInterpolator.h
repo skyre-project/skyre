@@ -137,7 +137,7 @@ struct NiBSplineColorInterpolator : public NiBSplineInterpolator {
     // flat union member was: const NiBSplineColorInterpolator_vtbl* vtbl;  // classhdr: vtable access
 
     void* splineData;                         // 20  // src: GUESS (confidence: high) (passed as the NiBSplineData to the value evaluation in Update)
-    void* unk28;                              // 28
+    void* basisData;                          // 28  // src: GUESS (confidence: high) (passed to GetValueDegree3, which builds the degree 3 basis from it)
     float colorAValueR;                       // 30  // src: GAMEBRYO_SRC +0x30 (old: unk30)
     float colorAValueG;                       // 34  // src: GAMEBRYO_SRC +0x34 (old: unk34)
     float colorAValueB;                       // 38  // src: GAMEBRYO_SRC +0x38 (old: unk38)
@@ -168,7 +168,7 @@ static_assert(offsetof(NiBSplineColorInterpolator, pad14) == 0x14, "NiBSplineCol
 static_assert(offsetof(NiBSplineColorInterpolator, startTime) == 0x18, "NiBSplineColorInterpolator layout");
 static_assert(offsetof(NiBSplineColorInterpolator, endTime) == 0x1C, "NiBSplineColorInterpolator layout");
 static_assert(offsetof(NiBSplineColorInterpolator, splineData) == 0x20, "NiBSplineColorInterpolator layout");
-static_assert(offsetof(NiBSplineColorInterpolator, unk28) == 0x28, "NiBSplineColorInterpolator layout");
+static_assert(offsetof(NiBSplineColorInterpolator, basisData) == 0x28, "NiBSplineColorInterpolator layout");
 static_assert(offsetof(NiBSplineColorInterpolator, colorAValueR) == 0x30, "NiBSplineColorInterpolator layout");
 static_assert(offsetof(NiBSplineColorInterpolator, colorAValueG) == 0x34, "NiBSplineColorInterpolator layout");
 static_assert(offsetof(NiBSplineColorInterpolator, colorAValueB) == 0x38, "NiBSplineColorInterpolator layout");

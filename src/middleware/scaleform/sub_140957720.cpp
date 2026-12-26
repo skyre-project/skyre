@@ -177,7 +177,7 @@ extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* a1) {
         TableEntry32* mapEntries = (TableEntry32*)self->cardsBySpellEntries;
         bool hasMatch = false;
         if (mapEntries) {
-            TableEntry32* slot = &mapEntries[hash & (self->unk2C - 1)];
+            TableEntry32* slot = &mapEntries[hash & (self->cardsBySpellCapacity - 1)];
             if (slot->next != nullptr) {
                 while (true) {
                     if (slot->key == curKey) {

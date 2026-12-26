@@ -16,7 +16,7 @@ struct PackageProcedureState {
     unsigned char _pad_C[0x4];
     void* owner;                              // 10  // src: GUESS (confidence: medium) +0x10 (old: unk10)
     uint8_t flags;                            // 18  std::uint8_t  // src: GUESS (confidence: medium) +0x18 (old: unk18)
-    uint8_t unk19;                            // 19  std::uint8_t
+    uint8_t isWaitingForLifeStateChange;      // 19  std::uint8_t  // src: GUESS (confidence: medium) (once set, the node succeeds only after the actor's life state changes)
     unsigned char _pad_1A[0x6];
 };
 
@@ -24,4 +24,4 @@ static_assert(sizeof(PackageProcedureState) == 0x20, "PackageProcedureState layo
 static_assert(offsetof(PackageProcedureState, targetHandle) == 0x08, "PackageProcedureState layout");
 static_assert(offsetof(PackageProcedureState, owner) == 0x10, "PackageProcedureState layout");
 static_assert(offsetof(PackageProcedureState, flags) == 0x18, "PackageProcedureState layout");
-static_assert(offsetof(PackageProcedureState, unk19) == 0x19, "PackageProcedureState layout");
+static_assert(offsetof(PackageProcedureState, isWaitingForLifeStateChange) == 0x19, "PackageProcedureState layout");

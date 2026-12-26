@@ -35,7 +35,7 @@ struct _A0xf5a7a308__OutputInfoStream : public NiBinaryStream {
     // flat union member was: const _A0xf5a7a308__OutputInfoStream_vtbl* vtbl; // classhdr: vtable access
 
     unsigned char _pad_20[0x200];
-    uint32_t unk220;                          // 220  std::uint32_t
+    uint32_t systemFile;                      // 220  std::uint32_t  // src: GUESS (confidence: medium) (its address is the file object passed to BSSystemFile_DoSeek)
     unsigned char _pad_224[0x4];
 };
 
@@ -44,4 +44,4 @@ static_assert(offsetof(_A0xf5a7a308__OutputInfoStream, _absoluteCurrentPos) == 0
 static_assert(offsetof(_A0xf5a7a308__OutputInfoStream, _pad0C) == 0x0C, "_A0xf5a7a308__OutputInfoStream layout");
 static_assert(offsetof(_A0xf5a7a308__OutputInfoStream, _readFn) == 0x10, "_A0xf5a7a308__OutputInfoStream layout");
 static_assert(offsetof(_A0xf5a7a308__OutputInfoStream, _writeFn) == 0x18, "_A0xf5a7a308__OutputInfoStream layout");
-static_assert(offsetof(_A0xf5a7a308__OutputInfoStream, unk220) == 0x220, "_A0xf5a7a308__OutputInfoStream layout");
+static_assert(offsetof(_A0xf5a7a308__OutputInfoStream, systemFile) == 0x220, "_A0xf5a7a308__OutputInfoStream layout");

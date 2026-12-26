@@ -1862,7 +1862,7 @@ bool BSNavmesh::GetMatchingEdge_1411e0010(BSNavmeshTriHandle* out /* src: GUESS 
             Struct_1411e0010_outRef* ref = outRef;  // src: GUESS (low) object whose +0x110 field is copied
             out->navMeshInfo = ref->unk110;
             out->triangle = outFlags;
-            out->unk10 = outCount;
+            out->edge = outCount;
             found = true;
         }
     }

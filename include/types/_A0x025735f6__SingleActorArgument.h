@@ -29,9 +29,9 @@ struct _A0x025735f6__SingleActorArgument : public BSScript__IFunctionArguments {
     // flat union member was: const _A0x025735f6__SingleActorArgument_vtbl* vtbl; // classhdr: vtable access
 
     void* actor;                              // 08  // src: GUESS (confidence: high) (form packed as the single actor argument, checked for the actor reference type)
-    void* unk10;                              // 10
+    void* virtualMachine;                     // 10  // src: GUESS (confidence: high) (constructed from the VM and used to get the actor property value)
 };
 
 static_assert(sizeof(_A0x025735f6__SingleActorArgument) == 0x18, "_A0x025735f6__SingleActorArgument layout");
 static_assert(offsetof(_A0x025735f6__SingleActorArgument, actor) == 0x08, "_A0x025735f6__SingleActorArgument layout");
-static_assert(offsetof(_A0x025735f6__SingleActorArgument, unk10) == 0x10, "_A0x025735f6__SingleActorArgument layout");
+static_assert(offsetof(_A0x025735f6__SingleActorArgument, virtualMachine) == 0x10, "_A0x025735f6__SingleActorArgument layout");

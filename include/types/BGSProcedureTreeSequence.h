@@ -54,11 +54,11 @@ struct BGSProcedureTreeSequence : public BGSTypedItem {
     // flat union member was: const BGSProcedureTreeSequence_vtbl* vtbl;    // classhdr: vtable access
 
     unsigned char _pad_8[0x8];
-    uint64_t unk10;                           // 10  std::uint64_t
+    uint64_t children;                        // 10  std::uint64_t  // src: GUESS (confidence: high) (array of procedure tree nodes indexed by the current child index)
     unsigned char _pad_18[0x8];
-    uint32_t unk20;                           // 20  std::uint32_t
+    uint32_t childCount;                      // 20  std::uint32_t  // src: GUESS (confidence: high) (loop bound when searching the child nodes)
     unsigned char _pad_24[0x4];
-    uint8_t unk28;                            // 28  std::uint8_t
+    uint8_t isRepeating;                      // 28  std::uint8_t  // src: GUESS (confidence: medium) (bit 0 restarts at the first child after the last and avoids failing)
     unsigned char _pad_29[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -67,6 +67,6 @@ struct BGSProcedureTreeSequence : public BGSTypedItem {
 };
 
 static_assert(sizeof(BGSProcedureTreeSequence) == 0x30, "BGSProcedureTreeSequence layout");
-static_assert(offsetof(BGSProcedureTreeSequence, unk10) == 0x10, "BGSProcedureTreeSequence layout");
-static_assert(offsetof(BGSProcedureTreeSequence, unk20) == 0x20, "BGSProcedureTreeSequence layout");
-static_assert(offsetof(BGSProcedureTreeSequence, unk28) == 0x28, "BGSProcedureTreeSequence layout");
+static_assert(offsetof(BGSProcedureTreeSequence, children) == 0x10, "BGSProcedureTreeSequence layout");
+static_assert(offsetof(BGSProcedureTreeSequence, childCount) == 0x20, "BGSProcedureTreeSequence layout");
+static_assert(offsetof(BGSProcedureTreeSequence, isRepeating) == 0x28, "BGSProcedureTreeSequence layout");

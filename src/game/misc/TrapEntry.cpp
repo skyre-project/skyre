@@ -33,7 +33,7 @@ long long TrapEntry::Run(long long context /* src: GUESS (low) */) {
     long long callResult;  // src: GUESS (low) last vfunc return value
     if (node) {
         do {
-            next = (char*)(node->unk10);
+            next = (char*)(node->next);
             callResult = ((long long (*)(void*, void*, long long))(*(const TargetEntry_vtbl**)node)->Run)(node, this, context);
             node = (TargetEntry*)next;
         } while (next);

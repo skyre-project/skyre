@@ -69,10 +69,10 @@ unsigned int GameSettingCollection::ReadSetting(void* file /* src: GUESS (medium
     this->settingFile = file;
     unsigned char read_ok = 0;  // src: GUESS (medium)
     this->unk08 = 0;
-    unsigned int bucket = ((unsigned int (*)(void*, void*))(*(const NiTStringTemplateMap_vtbl**)&this->unk118)->KeyToHashIndex)(&this->unk118, name);  // src: GUESS (medium)
-    Struct_14024ecf0_node* node = (Struct_14024ecf0_node*)((void***)this->unk128)[(unsigned long long)bucket];  // src: GUESS (medium)
+    unsigned int bucket = ((unsigned int (*)(void*, void*))(*(const NiTStringTemplateMap_vtbl**)&this->settingsMap)->KeyToHashIndex)(&this->settingsMap, name);  // src: GUESS (medium)
+    Struct_14024ecf0_node* node = (Struct_14024ecf0_node*)((void***)this->settingsMapBuckets)[(unsigned long long)bucket];  // src: GUESS (medium)
     if (node) {
-        while (!((NiTStringTemplateMap*)&this->unk118)->IsKeysEqual((const char*)name, (const char*)node->unk08)) {
+        while (!((NiTStringTemplateMap*)&this->settingsMap)->IsKeysEqual((const char*)name, (const char*)node->unk08)) {
             node = (Struct_14024ecf0_node*)node->unk00;
             if (!node)
                 goto LABEL_7;

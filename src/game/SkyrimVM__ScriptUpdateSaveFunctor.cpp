@@ -47,16 +47,16 @@ int SkyrimVM__ScriptUpdateSaveFunctor::sub_1409e7290(void* entryRef__p) {
     SKD_FN(1409e7290);
     SkyrimVM__ScriptUpdateSaveFunctor* saveCtx /* src: GUESS (low) */ = this;
     Struct_1409e7290_entryRef* entryRef /* src: GUESS (low) */ = (Struct_1409e7290_entryRef*)entryRef__p;
-    if (!saveCtx->unk00 || !entryRef->unk00) {
-        saveCtx->unk00 = false;
+    if (!saveCtx->saveSucceeded || !entryRef->unk00) {
+        saveCtx->saveSucceeded = false;
         return false;
     }
 
-    saveCtx->unk00 = true;
+    saveCtx->saveSucceeded = true;
     char* entry = (char*)entryRef->unk00;
     bool flagByte = entry[4] != 0;  // src: GUESS (medium) flag copied from entry+4
 
-    SaveStorageWrapper* saveStream = (SaveStorageWrapper*)saveCtx->unk08;  // src: GUESS (medium) output stream
+    SaveStorageWrapper* saveStream = (SaveStorageWrapper*)saveCtx->saveStorage;  // src: GUESS (medium) output stream
     int writeResult;  // src: GUESS (low)
     if (saveStream->useStreamBuffer && saveStream->streamBuffer) {
         // Buffered path: reserve one byte, then write the flag directly into the buffer
@@ -72,14 +72,14 @@ int SkyrimVM__ScriptUpdateSaveFunctor::sub_1409e7290(void* entryRef__p) {
     }
 
     bool writeOk = (writeResult == 0);  // src: GUESS (medium) success of flag write
-    saveCtx->unk00 = writeOk;
+    saveCtx->saveSucceeded = writeOk;
 
-    int offsetDelta = entryRef->unk00->unk08 - saveCtx->unk10;  // src: GUESS (medium) offset from current
-    unsigned int maxOffset = saveCtx->unk14;  // src: GUESS (medium) configured maximum
+    int offsetDelta = entryRef->unk00->unk08 - saveCtx->currentTime;  // src: GUESS (medium) offset from current
+    unsigned int maxOffset = saveCtx->maxUpdateOffset;  // src: GUESS (medium) configured maximum
     if (maxOffset && (unsigned int)abs(offsetDelta) > maxOffset) {
         // Offset too large: log it and clamp to 1000 before saving
         StrGuard nameGuard;  // src: GUESS (medium) holds object name string
-        char* logMgr = (char*)saveCtx->unk20;  // src: GUESS (low) log manager
+        char* logMgr = (char*)saveCtx->virtualMachine;  // src: GUESS (low) log manager
         char* logSubMgr = (*(char* (**)(void*))(*(char**)logMgr + 0x168))(logMgr);  // src: GUESS (low) sub manager
         (*(void (**)(void*, unsigned long long, char**))(*(char**)logSubMgr + 0x58))(
             logSubMgr,
@@ -93,23 +93,23 @@ int SkyrimVM__ScriptUpdateSaveFunctor::sub_1409e7290(void* entryRef__p) {
             "Update offset for object %s is over the maximum - forcing to 1 second before save. (Target: %u, Current: %u, Offset: %d)",
             nameGuard.p,
             (unsigned int)entryRef->unk00->unk08,
-            (unsigned int)saveCtx->unk10,
+            (unsigned int)saveCtx->currentTime,
             offsetDelta);
 
-        logMgr = (char*)saveCtx->unk20;
+        logMgr = (char*)saveCtx->virtualMachine;
         (*(void (**)(void*, const char*, unsigned))(*(char**)logMgr + 0x18))(logMgr, messageBuf, 1);
         offsetDelta = 1000;
     }
 
     if (writeOk &&
-        sub_1409ebe60(saveCtx->unk08, offsetDelta) == 0 &&
-        (saveCtx->unk00 = true, BSStream_WriteUInt32(saveCtx->unk08, entryRef->unk00->unk0C) == 0) &&
-        (saveCtx->unk00 = true,
-         ((BSScript__IHandleReaderWriter*)saveCtx->unk18)->WriteHandle((BSStorage*)saveCtx->unk08, entryRef->unk00->unk10))) {
-        saveCtx->unk00 = true;
+        sub_1409ebe60(saveCtx->saveStorage, offsetDelta) == 0 &&
+        (saveCtx->saveSucceeded = true, BSStream_WriteUInt32(saveCtx->saveStorage, entryRef->unk00->unk0C) == 0) &&
+        (saveCtx->saveSucceeded = true,
+         ((BSScript__IHandleReaderWriter*)saveCtx->handleWriter)->WriteHandle((BSStorage*)saveCtx->saveStorage, entryRef->unk00->unk10))) {
+        saveCtx->saveSucceeded = true;
         return true;
     } else {
-        saveCtx->unk00 = false;
+        saveCtx->saveSucceeded = false;
         return false;
     }
 }

@@ -45,7 +45,7 @@ struct MapCameraStates__Transition {
     uint32_t id;                              // 18  CameraState
     uint32_t pad1C;                           // 1C  std::uint32_t
     uint8_t unk20[16];                        // 20  std::uint8_t [0x10]
-    uint8_t unk30[16];                        // 30  std::uint8_t [0x10]
+    uint8_t destinationRotation[16];          // 30  std::uint8_t [0x10]  // src: GUESS (confidence: medium) (receives GetRotation of the target state next to zoomDestination)
     clib::NiPoint3 currentPosition;           // 40  NiPoint3
     clib::NiPoint3 zoomDestination;           // 4C  NiPoint3
     uint32_t unk58;                           // 58  std::uint32_t
@@ -65,7 +65,7 @@ static_assert(offsetof(MapCameraStates__Transition, camera) == 0x10, "MapCameraS
 static_assert(offsetof(MapCameraStates__Transition, id) == 0x18, "MapCameraStates__Transition layout");
 static_assert(offsetof(MapCameraStates__Transition, pad1C) == 0x1C, "MapCameraStates__Transition layout");
 static_assert(offsetof(MapCameraStates__Transition, unk20) == 0x20, "MapCameraStates__Transition layout");
-static_assert(offsetof(MapCameraStates__Transition, unk30) == 0x30, "MapCameraStates__Transition layout");
+static_assert(offsetof(MapCameraStates__Transition, destinationRotation) == 0x30, "MapCameraStates__Transition layout");
 static_assert(offsetof(MapCameraStates__Transition, currentPosition) == 0x40, "MapCameraStates__Transition layout");
 static_assert(offsetof(MapCameraStates__Transition, zoomDestination) == 0x4C, "MapCameraStates__Transition layout");
 static_assert(offsetof(MapCameraStates__Transition, unk58) == 0x58, "MapCameraStates__Transition layout");

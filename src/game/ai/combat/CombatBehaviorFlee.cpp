@@ -249,7 +249,7 @@ void CombatBehaviorFlee::Enter() {
             }
         }
 
-        CombatBehaviorContextFlee_AddFleeAvoidNodes((char*)this->path, this->unk08);
+        CombatBehaviorContextFlee_AddFleeAvoidNodes((char*)this->path, this->avoidNodeRadius);
 
         Struct_1408a08c0_node1* node1 = (Struct_1408a08c0_node1*)(*(char* (**)(long long*))(*(uintptr_t*)this->path + 0x28))((long long*)this->path);
         node1->unkBA |= 1;

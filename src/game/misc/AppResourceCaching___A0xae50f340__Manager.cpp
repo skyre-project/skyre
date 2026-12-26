@@ -84,28 +84,28 @@ BSEventNotifyControl AppResourceCaching___A0xae50f340__Manager::sub_14063d780(St
     SKD_FN(14063d780);
     uint32_t hash = *((uint32_t*)pathInfo->unk08 + 2);  // src: GUESS (medium)
     uint8_t foundEntry;  // src: GUESS (medium)
-    if (hash == this->unk11C) {
+    if (hash == this->lastDirectoryHash) {
         // Same hash as the last lookup: reuse the cached result.
-        foundEntry = this->unk12C;
+        foundEntry = this->lastLookupFound;
     } else {
-        this->unk11C = hash;
+        this->lastDirectoryHash = hash;
         foundEntry = 0;
-        char* bucketTable = (char*)this->unk48;  // src: GUESS (medium)
+        char* bucketTable = (char*)this->directoryMapEntries;  // src: GUESS (medium)
         if (bucketTable) {
-            Struct_14063d780_bucket* bucket = (Struct_14063d780_bucket*)(bucketTable + 0x10ULL * (hash & (this->unk2C - 1)));  // src: GUESS (medium)
+            Struct_14063d780_bucket* bucket = (Struct_14063d780_bucket*)(bucketTable + 0x10ULL * (hash & (this->directoryMapCapacity - 1)));  // src: GUESS (medium)
             if (bucket->unk08) {
                 while (bucket->unk00 != hash) {
                     bucket = (Struct_14063d780_bucket*)bucket->unk08;
-                    if ((char*)bucket == (char*)this->unk38) {
-                        this->unk12C = 0;
+                    if ((char*)bucket == (char*)this->directoryMapSentinel) {
+                        this->lastLookupFound = 0;
                         goto LABEL_10;
                     }
                 }
-                this->unk120 = bucket->unk04;
+                this->lastFoundOrder = bucket->unk04;
                 foundEntry = 1;
             }
         }
-        this->unk12C = foundEntry;
+        this->lastLookupFound = foundEntry;
     }
 LABEL_10:
     if (foundEntry) {
@@ -129,7 +129,7 @@ LABEL_10:
             }
             *outPtr++ = outChar;
         } while (notEnd);
-        AppResourceCaching_Manager_AddOp(this, normalized, pathInfo->unk10, this->unk120);
+        AppResourceCaching_Manager_AddOp(this, normalized, pathInfo->unk10, this->lastFoundOrder);
     }
     return BSEventNotifyControl::kContinue;
 }

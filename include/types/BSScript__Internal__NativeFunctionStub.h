@@ -72,7 +72,7 @@ struct BSScript__Internal__NativeFunctionStub : public BSScript__IFunction {
     unsigned char _pad_28[0x8];
     void* varDescriptors;                     // 30  // src: GUESS (confidence: high) (16-byte name entries indexed by GetParam and GetVarNameForStackIndex)
     uint16_t paramCount;                      // 38  std::uint16_t  // src: GUESS (confidence: high) (returned by GetParamCount; bounds the index in GetParam)
-    uint16_t unk3A;                           // 3A  std::uint16_t
+    uint16_t varNameCount;                    // 3A  std::uint16_t  // src: GUESS (confidence: high) (bounds the index into varDescriptors for a variable name)
     unsigned char _pad_3C[0xC];
     clib::BSFixedString docString;            // 48  BSFixedString  // src: FO4_PDB +0x48 (old: unk48)
 
@@ -94,5 +94,5 @@ static_assert(offsetof(BSScript__Internal__NativeFunctionStub, objName) == 0x18,
 static_assert(offsetof(BSScript__Internal__NativeFunctionStub, stateName) == 0x20, "BSScript__Internal__NativeFunctionStub layout");
 static_assert(offsetof(BSScript__Internal__NativeFunctionStub, varDescriptors) == 0x30, "BSScript__Internal__NativeFunctionStub layout");
 static_assert(offsetof(BSScript__Internal__NativeFunctionStub, paramCount) == 0x38, "BSScript__Internal__NativeFunctionStub layout");
-static_assert(offsetof(BSScript__Internal__NativeFunctionStub, unk3A) == 0x3A, "BSScript__Internal__NativeFunctionStub layout");
+static_assert(offsetof(BSScript__Internal__NativeFunctionStub, varNameCount) == 0x3A, "BSScript__Internal__NativeFunctionStub layout");
 static_assert(offsetof(BSScript__Internal__NativeFunctionStub, docString) == 0x48, "BSScript__Internal__NativeFunctionStub layout");

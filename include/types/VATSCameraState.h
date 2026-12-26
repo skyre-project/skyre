@@ -41,10 +41,10 @@ struct VATSCameraState : public TESCameraState {
     // flat union member was: const VATSCameraState_vtbl* vtbl;             // classhdr: vtable access
 
     float angleX;                             // 20  // src: GUESS (confidence: medium) (first of three Euler angles passed to the XYZ rotation builder)
-    float unk24;                              // 24
+    float angleY;                             // 24  // src: GUESS (confidence: high) (second Euler angle passed to NiMatrix3 FromEulerAnglesXYZ)
     float unk28;                              // 28
     float positionX;                          // 2C  // src: GUESS (confidence: high) (x of the state position that looks at the VATS target position)
-    float unk30;                              // 30
+    float positionY;                          // 30  // src: GUESS (confidence: high) (read as y of the state position between positionX and positionZ)
     float positionZ;                          // 34  // src: GUESS (confidence: high) (z of the state position that looks at the VATS target position)
 
     // ---- class methods (classhdr.py) ----
@@ -61,8 +61,8 @@ static_assert(offsetof(VATSCameraState, camera) == 0x10, "VATSCameraState layout
 static_assert(offsetof(VATSCameraState, id) == 0x18, "VATSCameraState layout");
 static_assert(offsetof(VATSCameraState, pad1C) == 0x1C, "VATSCameraState layout");
 static_assert(offsetof(VATSCameraState, angleX) == 0x20, "VATSCameraState layout");
-static_assert(offsetof(VATSCameraState, unk24) == 0x24, "VATSCameraState layout");
+static_assert(offsetof(VATSCameraState, angleY) == 0x24, "VATSCameraState layout");
 static_assert(offsetof(VATSCameraState, unk28) == 0x28, "VATSCameraState layout");
 static_assert(offsetof(VATSCameraState, positionX) == 0x2C, "VATSCameraState layout");
-static_assert(offsetof(VATSCameraState, unk30) == 0x30, "VATSCameraState layout");
+static_assert(offsetof(VATSCameraState, positionY) == 0x30, "VATSCameraState layout");
 static_assert(offsetof(VATSCameraState, positionZ) == 0x34, "VATSCameraState layout");

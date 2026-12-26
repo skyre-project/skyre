@@ -33,10 +33,10 @@ struct _A0xf44e5ea0__InitWornVisitor : public InventoryChanges__IItemChangeVisit
 
     // flat union member was: const _A0xf44e5ea0__InitWornVisitor_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* npc;                                // 08  // src: GUESS (confidence: high) (TESNPC that InitWornObject is called on)
     void* unk10;                              // 10
 };
 
 static_assert(sizeof(_A0xf44e5ea0__InitWornVisitor) == 0x18, "_A0xf44e5ea0__InitWornVisitor layout");
-static_assert(offsetof(_A0xf44e5ea0__InitWornVisitor, unk08) == 0x08, "_A0xf44e5ea0__InitWornVisitor layout");
+static_assert(offsetof(_A0xf44e5ea0__InitWornVisitor, npc) == 0x08, "_A0xf44e5ea0__InitWornVisitor layout");
 static_assert(offsetof(_A0xf44e5ea0__InitWornVisitor, unk10) == 0x10, "_A0xf44e5ea0__InitWornVisitor layout");

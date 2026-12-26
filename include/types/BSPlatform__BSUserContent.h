@@ -21,13 +21,13 @@ struct BSPlatform__BSUserContent {
     clib::BSString unk48;                     // 48  BSString
     clib::BSString unk58;                     // 58  BSString
     clib::BSString unk68;                     // 68  BSString
-    clib::BSString unk78;                     // 78  BSString
+    clib::BSString timeText;                  // 78  BSString  // src: GUESS (confidence: medium) (filled by FormatTime from the mod record time when the record is copied)
     clib::BSString downloadFilePath;          // 88  BSString  // src: GUESS (confidence: medium) (filled from download info and checked for a complete downloaded file)
     uint8_t version[24];                      // 98  std::uint8_t [0x18]  // src: GUESS (confidence: medium) (filled from download info and compared as newer than the installed entry)
     clib::BSString unkB0;                     // B0  BSString
     uint64_t unkC0;                           // C0  std::uint64_t
     uint64_t unkC8;                           // C8  std::uint64_t
-    uint32_t unkD0;                           // D0  std::uint32_t
+    uint32_t contentId;                       // D0  std::uint32_t  // src: GUESS (confidence: medium) (ContentData built from the mod record id text and copied as base of each content id)
     uint32_t unkD4;                           // D4  std::uint32_t
     uint64_t unkD8;                           // D8  std::uint64_t
     unsigned char _pad_E0[0x8];
@@ -77,9 +77,9 @@ struct BSPlatform__BSUserContent {
     uint64_t unk1A0;                          // 1A0  std::uint64_t
     void* unk1A8;                             // 1A8
     clib::BSTArray<void> unk1B0;              // 1B0  BSTArray<void>
-    clib::BSTArray<void> unk1C8;              // 1C8  BSTArray<void>
+    clib::BSTArray<void> categoryFlags;       // 1C8  BSTArray<void>  // src: GUESS (confidence: medium) (collects one unique flag for each category type of the mod record)
     clib::BSTArray<void> unk1E0;              // 1E0  BSTArray<void>
-    clib::BSTArray<void> unk1F8;              // 1F8  BSTArray<void>
+    clib::BSTArray<void> contentItems;        // 1F8  BSTArray<void>  // src: GUESS (confidence: medium) (gets one ContentData for each entry of the mod record contents list)
     clib::BSTArray<void> unk210;              // 210  BSTArray<void>
     clib::BSTArray<void> unk228;              // 228  BSTArray<void>
     clib::BSTArray<void> unk240;              // 240  BSTArray<void>
@@ -115,13 +115,13 @@ static_assert(offsetof(BSPlatform__BSUserContent, unk38) == 0x38, "BSPlatform__B
 static_assert(offsetof(BSPlatform__BSUserContent, unk48) == 0x48, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk58) == 0x58, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk68) == 0x68, "BSPlatform__BSUserContent layout");
-static_assert(offsetof(BSPlatform__BSUserContent, unk78) == 0x78, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, timeText) == 0x78, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, downloadFilePath) == 0x88, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, version) == 0x98, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unkB0) == 0xB0, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unkC0) == 0xC0, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unkC8) == 0xC8, "BSPlatform__BSUserContent layout");
-static_assert(offsetof(BSPlatform__BSUserContent, unkD0) == 0xD0, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, contentId) == 0xD0, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unkD4) == 0xD4, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unkD8) == 0xD8, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unkE8) == 0xE8, "BSPlatform__BSUserContent layout");
@@ -166,9 +166,9 @@ static_assert(offsetof(BSPlatform__BSUserContent, unk198) == 0x198, "BSPlatform_
 static_assert(offsetof(BSPlatform__BSUserContent, unk1A0) == 0x1A0, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk1A8) == 0x1A8, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk1B0) == 0x1B0, "BSPlatform__BSUserContent layout");
-static_assert(offsetof(BSPlatform__BSUserContent, unk1C8) == 0x1C8, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, categoryFlags) == 0x1C8, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk1E0) == 0x1E0, "BSPlatform__BSUserContent layout");
-static_assert(offsetof(BSPlatform__BSUserContent, unk1F8) == 0x1F8, "BSPlatform__BSUserContent layout");
+static_assert(offsetof(BSPlatform__BSUserContent, contentItems) == 0x1F8, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk210) == 0x210, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk228) == 0x228, "BSPlatform__BSUserContent layout");
 static_assert(offsetof(BSPlatform__BSUserContent, unk240) == 0x240, "BSPlatform__BSUserContent layout");

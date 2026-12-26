@@ -586,8 +586,8 @@ void BGSProcedureOrbit::ProcessHigh(Struct_140477f70* context /* src: GUESS (hig
     this->InitExecState();
     if (!Actor_DoesFly((char*)actor)) return;
 
-    if (state->unk18 && actor->Get3D2()) {  // the first step since the game was loaded; src: GUESS (medium)
-        state->unk18 = 0;
+    if (state->needsFlightStart && actor->Get3D2()) {  // the first step since the game was loaded; src: GUESS (medium)
+        state->needsFlightStart = 0;
         actor->StartFlight(2);
         if (void* const old = state->pathRequest) {
             state->pathRequest = nullptr;

@@ -115,7 +115,7 @@ unsigned MovementPathManagerAgentAvoidBox::Update() {
                 MovementUtils_ComputeTimeAndDistanceToStop(v22, spd, &v36, &v58);
             mover = (IMovementState*)this->movementState;
             float t = mover->DoGetMovementWidth();
-            this->unk68 = (float)(t * 0.5f) * 0.80000001f;
+            this->boxHalfWidth = (float)(t * 0.5f) * 0.80000001f;
             mover = (IMovementState*)this->movementState;
             t = mover->DoGetMovementHeight();
             this->unk6C = t * 0.25f;
@@ -126,7 +126,7 @@ unsigned MovementPathManagerAgentAvoidBox::Update() {
             v40[2] = 0.0f;
             mover = (IMovementState*)this->movementState;
             mover->DoGetEulerAngles((clib::NiPoint3*)v40);
-            this->unk70 = v40[2];
+            this->targetHeading = v40[2];
             float v34[4];
             ((long long*)v34)[0] = 0;
             v34[2] = 0.0f;
@@ -171,7 +171,7 @@ unsigned MovementPathManagerAgentAvoidBox::Update() {
                 v46[1] = x7;
                 v46[2] = v60;
                 BSPathingLocation_SetLocation(follow, v46);
-                this->unk70 = NiPoint3_GetZAngleFromVector(v38);
+                this->targetHeading = NiPoint3_GetZAngleFromVector(v38);
                 IMovementQueryPathFollowing_INodeVisitor_dtor((void**)&sj);
             }
             sub_141210b40(*(void**)MovementAvoidBoxManager_pInstance, this->unk20, (const float*)follow, &this->unk78);

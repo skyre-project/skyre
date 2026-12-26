@@ -66,7 +66,7 @@ extern "C" long long sub_140bc87e0(Struct_140bc87e0_cache* cache /* src: GUESS (
         retireState = 3;
         Opaque_140bc87e0_slots* slots = (Opaque_140bc87e0_slots*)cache->unk40;  // src: GUESS (medium) open-addressed slot array
         int mask = probesLeft - 1;  // src: GUESS (medium) capacity mask
-        unsigned slotIndex = (unsigned)mask & entry->unk00;  // src: GUESS (low) hash index
+        unsigned slotIndex = (unsigned)mask & entry->hash;  // src: GUESS (low) hash index
         for (;;) {
             if (((char**)slots)[slotIndex] == (char*)entry) {
                 ((char**)slots)[slotIndex] = g_BSResource_EntryDB_GetOrCreateEntry_c70d0_pEntry;  // replace entry with tombstone

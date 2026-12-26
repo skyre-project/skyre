@@ -100,7 +100,7 @@ extern "C" uint32_t sub_14051faa0(BSResourceManager* a1, Struct_14051faa0_a2_2* 
     RefPtr v20;
 
     if (a5 == 0x10000000) {
-        res = BSResource_AcquireCachedResource(a1, a2, (void*)a3, a1->unk2B0, &v20.p);
+        res = BSResource_AcquireCachedResource(a1, a2, (void*)a3, a1->location, &v20.p);
     } else {
         RefObj* raw = (RefObj*)(((Struct_14051faa0_a2_3*)a2)->unk20);
         RefObj* v21 = raw;

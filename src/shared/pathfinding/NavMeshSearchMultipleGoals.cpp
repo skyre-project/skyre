@@ -217,11 +217,11 @@ unsigned int NavMeshSearchMultipleGoals::BuildNodePath_1404f0bd0(void* startRef_
     NavMeshSearchClosePoint* pathCtx /* src: GUESS (low) */ = (NavMeshSearchClosePoint*)this;
     Struct_1404f0bd0_startRef* startRef /* src: GUESS (medium) */ = (Struct_1404f0bd0_startRef*)startRef__p;
     NavMeshSearchContext* self = (NavMeshSearchContext*)pathCtx;
-    Struct_1404f0bd0_startLoc* startLoc = (Struct_1404f0bd0_startLoc*)&self->unk160;
+    Struct_1404f0bd0_startLoc* startLoc = (Struct_1404f0bd0_startLoc*)&self->startNavMesh;
     Struct_1404f0bd0_mesh* mesh = startRef->unk00;
     startLoc->unk00 = mesh;
     unsigned short triIdx = startRef->unk08;
-    self->unk168 = triIdx;
+    self->startTriangle = triIdx;
 
     unsigned short* tri = (unsigned short*)(mesh->unk28 + ((unsigned long long)triIdx << 4));
     float* verts = (float*)mesh->unk10;
@@ -233,9 +233,9 @@ unsigned int NavMeshSearchMultipleGoals::BuildNodePath_1404f0bd0(void* startRef_
     float x = (verts[v1] + verts[v0] + verts[v2]) * third;
     float y = (verts[v1 + 1] + verts[v0 + 1] + verts[v2 + 1]) * third;
     float z = (verts[v1 + 2] + verts[v0 + 2] + verts[v2 + 2]) * third;
-    self->unk170 = x;
-    self->unk174 = y;
-    self->unk178 = z;
+    self->startPositionX = x;
+    self->startPositionY = y;
+    self->startPositionZ = z;
 
     void* meshObj = startLoc->unk00;
     unsigned int highId = (*(unsigned int (**)(void*))(*(long long*)meshObj + 8))(meshObj);
@@ -259,12 +259,12 @@ unsigned int NavMeshSearchMultipleGoals::BuildNodePath_1404f0bd0(void* startRef_
         node = nullptr;
     }
 
-    if (!self->unk128) {
-        self->unk128 = selectedNode;
+    if (!self->startNode) {
+        self->startNode = selectedNode;
     }
 
     unsigned int count = goalList->size;
-    Struct_1404f0bd0_scrapArr* scrapArr = (Struct_1404f0bd0_scrapArr*)&self->unk1B0;
+    Struct_1404f0bd0_scrapArr* scrapArr = (Struct_1404f0bd0_scrapArr*)&self->goalKeys;
     unsigned int* pSize = (unsigned int*)&scrapArr->unk18;
     unsigned int req = *pSize + count;
     unsigned int cap = scrapArr->unk10;
@@ -297,7 +297,7 @@ unsigned int NavMeshSearchMultipleGoals::BuildNodePath_1404f0bd0(void* startRef_
                     if (!foundGoal) {
                         self->unk180 = (long long)gm;
                         unsigned short gt = goalTri;
-                        self->unk188 = gt;
+                        self->firstGoalTriangle = gt;
                         unsigned short* gTriPtr = (unsigned short*)(gm->unk28 + ((unsigned long long)gt << 4));
                         float* gVerts = (float*)gm->unk10;
                         unsigned long long gv0 = 3ULL * gTriPtr[0];
@@ -306,9 +306,9 @@ unsigned int NavMeshSearchMultipleGoals::BuildNodePath_1404f0bd0(void* startRef_
                         float gx = (gVerts[gv0] + gVerts[gv1] + gVerts[gv2]) * third;
                         float gy = (gVerts[gv1 + 1] + gVerts[gv0 + 1] + gVerts[gv2 + 1]) * third;
                         float gz = (gVerts[gv1 + 2] + gVerts[gv0 + 2] + gVerts[gv2 + 2]) * third;
-                        self->unk190 = gx;
-                        self->unk194 = gy;
-                        self->unk198 = gz;
+                        self->firstGoalPositionX = gx;
+                        self->firstGoalPositionY = gy;
+                        self->firstGoalPositionZ = gz;
                         foundGoal = true;
                     }
                 } else {
@@ -331,14 +331,14 @@ unsigned int NavMeshSearchMultipleGoals::BuildNodePath_1404f0bd0(void* startRef_
         } while (i < goalList->size);
     }
 
-    self->unk1A0 = userData;
+    self->userData = userData;
     BSWin32TaskletManager* mgr = BSTaskletManager_QInstance();
     DWORD tid = GetCurrentThreadId();
     self->isTaskletThread = mgr->IsTaskletThread(tid);
 
     NavMeshSearchNode* popped = nullptr;
     unsigned int bucketIdx = 0;
-    char** bucket = (char**)&self->unk78;
+    char** bucket = (char**)&self->frontierBuckets;
     while (!*bucket) {
         ++bucketIdx;
         ++bucket;
@@ -375,11 +375,11 @@ done_pop:
     unsigned int retVal;
     if (finalNode) {
         CombatNavmeshSearchT_FlattenHitList((long long)pathCtx, finalNode, outA, outB);
-        retVal = self->unk1D0;
+        retVal = self->reachedGoalIndex;
     } else {
         retVal = 0xFFFFFFFF;
     }
-    self->unk1A0 = 0;
+    self->userData = 0;
     return retVal;
 }
 

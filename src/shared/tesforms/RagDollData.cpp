@@ -671,7 +671,7 @@ bool RagDollData::UpdateDataFromReference(Character* refObj /* src: GUESS (mediu
                     if (rec != nullptr && rec->unk122 != 0 &&
                         *(void**)(rec->unk118) != nullptr) {
                         NiMatrix3_ToEulerAnglesXYZ(*(char**)(rec->unk118) + 0x48, &state->bip01Rot, &state->bip01RotY,
-                                                   &state->unk18);
+                                                   &state->bip01RotZ);
                     }
                 }
             }
@@ -708,7 +708,7 @@ bool RagDollData::UpdateReferenceFromData(TESObjectREFR* ref /* src: GUESS (high
             TESObjectREFR* actor = (TESObjectREFR*)(((char)ref->formType == 0x3e) ? (char*)ref : 0);  // src: GUESS (medium) (type tag 0x3e check)
             if (actor) {
                 BSFadeNode* rootObj = (BSFadeNode*)ref->Get3D2();  // src: GUESS (low) (ref vtbl +0x380 result) [retyped vcall BSFadeNode: GUESS (confidence: medium), read off the code]
-                float dx = settings->bip01Rot, dy = settings->bip01RotY, dz = settings->unk18;  // src: GUESS (high) (rotation delta components)
+                float dx = settings->bip01Rot, dy = settings->bip01RotY, dz = settings->bip01RotZ;  // src: GUESS (high) (rotation delta components)
                 if (dx != NiPoint3_ZERO[0] || NiPoint3_ZERO[1] != dy || NiPoint3_ZERO[2] != dz) {
                     if (rootObj) {
                         M3 deltaMat;  // src: GUESS (medium) (rotation matrix from delta)

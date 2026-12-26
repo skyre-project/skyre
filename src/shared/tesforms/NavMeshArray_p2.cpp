@@ -86,15 +86,15 @@ unsigned int NavMeshArray::FindClosestNavmeshAndTriangleForPoint(float* point /*
     unsigned int bestEntry = 0xFFFFFFFF;  // src: GUESS (medium)
     unsigned char result;  // src: GUESS (high)
 
-    if (candidates->unk10 != 0) {
+    if (candidates->navmeshCount != 0) {
         do {
             unsigned short subIdx = 0xFFFF;  // src: GUESS (medium)
             char hasPlaneHit = 0;  // src: GUESS (low)
-            Opaque_1404c2530_entryData* entryData = (Opaque_1404c2530_entryData*)(((char**)candidates->unk00)[(size_t)i] + 0x28);  // src: GUESS (low)
+            Opaque_1404c2530_entryData* entryData = (Opaque_1404c2530_entryData*)(((char**)candidates->navmeshes)[(size_t)i] + 0x28);  // src: GUESS (low)
             if (((BSNavmesh*)entryData)->FindClosestTriangleForLocation(point, &subIdx, &hasPlaneHit)) {
                 if (hasPlaneHit) {
                     float hitZ = point[2];  // src: GUESS (low)
-                    BSNavmesh_ComputeTriangleZForLocation((BSNavmesh*)(((long long*)candidates->unk00)[(size_t)i] + 0x28), subIdx, point, &hitZ);
+                    BSNavmesh_ComputeTriangleZForLocation((BSNavmesh*)(((long long*)candidates->navmeshes)[(size_t)i] + 0x28), subIdx, point, &hitZ);
                     float dz = hitZ - point[2];  // src: GUESS (medium)
                     float distSq = dz * dz;  // src: GUESS (medium)
                     if (bestDistSq > distSq)
@@ -105,7 +105,7 @@ unsigned int NavMeshArray::FindClosestNavmeshAndTriangleForPoint(float* point /*
                     bestEntry = candIdx;
                     bestDistSq = (distSq < bestDistSq) ? distSq : bestDistSq;
                 } else {
-                    Struct_1404c2530_entry* entry = (Struct_1404c2530_entry*)((long long*)candidates->unk00)[(size_t)i];  // src: GUESS (medium)
+                    Struct_1404c2530_entry* entry = (Struct_1404c2530_entry*)((long long*)candidates->navmeshes)[(size_t)i];  // src: GUESS (medium)
                     unsigned short* tri = (unsigned short*)(entry->unk50)[(size_t)subIdx].unk00;  // src: GUESS (medium)
                     char* verts = (char*)entry->unk38;  // src: GUESS (medium)
                     unsigned long long idx0 = tri[0], idx1 = tri[1], idx2 = tri[2];  // src: GUESS (medium)
@@ -130,13 +130,13 @@ unsigned int NavMeshArray::FindClosestNavmeshAndTriangleForPoint(float* point /*
                 }
             }
             i = i + 1;
-        } while (i < candidates->unk10);
+        } while (i < candidates->navmeshCount);
     }
 
     if (bestEntry == 0xFFFFFFFF) {
         result = 0;
     } else {
-        long long newRef = ((long long*)candidates->unk00)[(size_t)bestEntry];  // src: GUESS (medium)
+        long long newRef = ((long long*)candidates->navmeshes)[(size_t)bestEntry];  // src: GUESS (medium)
         long long oldRef = *outRef;  // src: GUESS (medium)
         if (newRef != oldRef) {
             if (newRef)

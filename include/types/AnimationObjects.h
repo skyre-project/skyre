@@ -24,9 +24,9 @@ struct AnimationObjects {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    void* unk08;                             // 08
+    void* objects;                           // 08  // src: GUESS (confidence: high) (array of 0x28-byte animation object entries saved and released)
     unsigned char _pad_10[0x8];
-    uint32_t unk18;                          // 18
+    uint32_t objectCount;                    // 18  // src: GUESS (confidence: high) (bounds the loop that saves the entries)
     unsigned char _pad_1C[0x4];
     unsigned char unk20[0x8];                // 20
 };

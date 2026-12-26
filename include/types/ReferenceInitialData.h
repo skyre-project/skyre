@@ -14,11 +14,11 @@ struct ReferenceInitialData {
     uint32_t locationID;                     // 00  // src: FO4_PDB (confidence: medium) (ReferenceInitialData::iLocationID)
     unsigned char _pad_4[0x4];
     uint32_t originalLocationID;             // 08  // src: FO4_PDB (confidence: medium) (ReferenceInitialData::iOriginalLocationID)
-    int16_t unk0C;                           // 0C
+    int16_t originalCellX;                   // 0C  // src: GUESS (confidence: high) (passed as cell X to the worldspace lookup for the original location)
     unsigned char _pad_E[0x2];
     int16_t unk10;                           // 10
     unsigned char _pad_12[0x2];
-    float unk14;                             // 14
-    float unk18;                             // 18
+    float positionX;                         // 14  // src: GUESS (confidence: high) (divided into 4096-unit grid cells to find the location cell's X)
+    float positionY;                         // 18  // src: GUESS (confidence: high) (divided into 4096-unit grid cells to find the location cell's Y)
 };
-static_assert(offsetof(ReferenceInitialData, unk18) == 0x18, "ReferenceInitialData layout");
+static_assert(offsetof(ReferenceInitialData, positionY) == 0x18, "ReferenceInitialData layout");

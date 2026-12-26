@@ -26,6 +26,6 @@ extern "C" void** sub_140d10f50(GASObject* self, GASEnvironment* ctx) {
     ((void**)self)[0xb] = 0;
     *(short*)((void**)self + 0xc) = 0;
     Opaque_140d10f50_x* x = (Opaque_140d10f50_x*)(GASGlobalContext_GetPrototype((void*)(*(int64_t*)&ctx->StringContext_pContext), 1));
-    GASObject_Set_proto(&self->unk20, &ctx->StringContext_pContext, x);
+    GASObject_Set_proto(&self->objectInterfaceVtable, &ctx->StringContext_pContext, x);
     return (void**)self;
 }

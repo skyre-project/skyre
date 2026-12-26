@@ -125,31 +125,31 @@ extern "C" long long sub_140d240a0(GASExecutionContext* self) {
     Val v34;
     Ref r27;
     Ref r30;
-    GASValue_ctor_0b700(&v36, ((Struct_140d240a0_unk00*)self->unk00)->unk10);
-    unsigned long long stackTopAddress = *(unsigned long long*)&((Struct_140d240a0_unk00*)self->unk00)->unk10;
+    GASValue_ctor_0b700(&v36, ((Struct_140d240a0_unk00*)self->environment)->unk10);
+    unsigned long long stackTopAddress = *(unsigned long long*)&((Struct_140d240a0_unk00*)self->environment)->unk10;
     long long v3 = stackTopAddress - 0x20;
-    if (stackTopAddress <= ((Struct_140d240a0_unk00*)self->unk00)->unk18)
-        v3 = ((Struct_140d240a0_unk00*)self->unk00)->unk28;
+    if (stackTopAddress <= ((Struct_140d240a0_unk00*)self->environment)->unk18)
+        v3 = ((Struct_140d240a0_unk00*)self->environment)->unk28;
     GASValue_ctor_0b700(&v35, v3);
-    GASValue_ToFunction(&v36, &r30, (long long)self->unk00);
-    GASValue_ToFunction(&v35, &r27, (long long)self->unk00);
+    GASValue_ToFunction(&v36, &r30, (long long)self->environment);
+    GASValue_ToFunction(&v35, &r27, (long long)self->environment);
     if (r30.p && r27.p) {
-        Struct_140d240a0_v13* unk00 = (Struct_140d240a0_v13*)self->unk00;
+        Struct_140d240a0_v13* unk00 = (Struct_140d240a0_v13*)self->environment;
         v33.b[0] = 0;
         if ((*(VGet*)(((Struct_140d240a0_p*)r30.p)->unk20 + 0x58))(r30.p + 0x20, (long long)&unk00->unkF0, unk00->unkF0 + 0x278, &v33) &&
             v33.b[0] == 6) {
-            Struct_140d240a0_v6* object = (Struct_140d240a0_v6*)GASValue_ToObject(&v33, (long long)self->unk00);
+            Struct_140d240a0_v6* object = (Struct_140d240a0_v6*)GASValue_ToObject(&v33, (long long)self->environment);
             if (object)
                 object->unk10 = (object->unk10 + 1) & 0x8FFFFFFF;
-            long long contextHeap = ((Struct_140d240a0_xF0*)(((Struct_140d240a0_unk00_b*)self->unk00)->unkF0))->unk520;
+            long long contextHeap = ((Struct_140d240a0_xF0*)(((Struct_140d240a0_unk00_b*)self->environment)->unkF0))->unk520;
             long long v8 = (*(AllocFn*)(*(long long*)contextHeap + 0x50))(contextHeap, 0xA8, 0);
             Struct_140d240a0_v9* objectProto;
             if (v8)
-                objectProto = (Struct_140d240a0_v9*)sub_140d11370(v8, (long long)self->unk00 + 0xF0, (long long)object);
+                objectProto = (Struct_140d240a0_v9*)sub_140d11370(v8, (long long)self->environment + 0xF0, (long long)object);
             else
                 objectProto = 0;
-            GASFunctionObject_SetPrototype(r27.p, (long long)self->unk00 + 0xF0, (long long)objectProto);
-            Struct_140d240a0_v13* environment = (Struct_140d240a0_v13*)self->unk00;
+            GASFunctionObject_SetPrototype(r27.p, (long long)self->environment + 0xF0, (long long)objectProto);
+            Struct_140d240a0_v13* environment = (Struct_140d240a0_v13*)self->environment;
             char propertyFlags = 3;
             GASValue_ctor_0baa0(&v34, &r30);
             (*(VSet*)(objectProto->unk20)->unk50)((long long)&objectProto->unk20, (long long)&environment->unkF0, environment->unkF0 + 0x290, &v34, &propertyFlags);
@@ -161,9 +161,9 @@ extern "C" long long sub_140d240a0(GASExecutionContext* self) {
         }
         GASValue_dtor(&v33);
     }
-    Struct_140d240a0_v13* currentEnvironment = (Struct_140d240a0_v13*)self->unk00;
-    char* stackTop = *(char**)&((Struct_140d240a0_unk00*)self->unk00)->unk10;
-    if ((unsigned long long)(stackTop - 0x40) >= ((Struct_140d240a0_unk00*)self->unk00)->unk18) {
+    Struct_140d240a0_v13* currentEnvironment = (Struct_140d240a0_v13*)self->environment;
+    char* stackTop = *(char**)&((Struct_140d240a0_unk00*)self->environment)->unk10;
+    if ((unsigned long long)(stackTop - 0x40) >= ((Struct_140d240a0_unk00*)self->environment)->unk18) {
         GASValue_dtor(stackTop);
         *(long long*)&currentEnvironment->unk10 -= 0x20;
         GASValue_dtor(currentEnvironment->unk10);

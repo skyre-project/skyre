@@ -14,6 +14,6 @@ struct BSNavmeshTriHandle {
     int64_t navMeshInfo;                     // 00  // src: FO4_PDB (confidence: medium) (BSNavmeshTriHandle::pNavMeshInfo)
     uint16_t triangle;                       // 08  // src: FO4_PDB (confidence: medium) (BSNavmeshTriHandle::usTriangle)
     unsigned char _pad_A[0x6];
-    uint32_t unk10;                          // 10
+    uint32_t edge;                           // 10  // src: GUESS (confidence: high) (receives the edge index output of GetMatchingEdge, next to the triangle)
 };
-static_assert(offsetof(BSNavmeshTriHandle, unk10) == 0x10, "BSNavmeshTriHandle layout");
+static_assert(offsetof(BSNavmeshTriHandle, edge) == 0x10, "BSNavmeshTriHandle layout");

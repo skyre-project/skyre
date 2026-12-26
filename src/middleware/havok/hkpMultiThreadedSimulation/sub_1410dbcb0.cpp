@@ -276,7 +276,7 @@ extern "C" void sub_1410dbcb0(hkpMultiThreadedSimulation* a1, hkpProcessCollisio
     _mm_store_ps(&dst->unk70, _mm_load_ps((const float*)&a2->toi));
     _mm_store_ps(&dst->unk80, _mm_load_ps((const float*)((Struct_1410dbcb0_a2*)a2)->unk3020));
 
-    Struct_1410dbcb0_c0* c0 = (Struct_1410dbcb0_c0*)a3->unk18;
+    Struct_1410dbcb0_c0* c0 = (Struct_1410dbcb0_c0*)a3->bodyA;
     dst->unk10 = (char*)c0 + (int8_t)c0->unk20;
 
     Struct_1410dbcb0_c1* c1 = (Struct_1410dbcb0_c1*)a3->unk20;
@@ -285,7 +285,7 @@ extern "C" void sub_1410dbcb0(hkpMultiThreadedSimulation* a1, hkpProcessCollisio
     _mm_storeu_ps(&dst->unk28, _mm_loadu_ps((const float*)((Struct_1410dbcb0_a2*)a2)->unk3050));
     _mm_storeu_ps(&dst->unk38, _mm_loadu_ps((const float*)((Struct_1410dbcb0_a2*)a2)->unk3060));
 
-    dst->unk20 = (unsigned long long)a3->unk08;
+    dst->unk20 = (unsigned long long)a3->contactHandler;
     dst->unk48 = a2->toi.properties.extendedUserDatas[0];
     dst->unk4C = a2->toi.properties.extendedUserDatas[1];
     dst->unk50 = a2->toi.properties.extendedUserDatas[2];

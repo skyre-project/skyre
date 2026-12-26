@@ -24,7 +24,7 @@ bool UpdateAnimationBIPObjectVisitor::sub_140217be0(void* b__p) {
     Struct_140217be0_b* b /* src: GUESS (low) */ = (Struct_140217be0_b*)b__p;
     Opaque_140217be0_child* child = (Opaque_140217be0_child*)b->unk60;  // src: GUESS (low)
     if (child != nullptr) {
-        IAnimationGraphManagerHolder_UpdateAnimationGraphManager_Thunk(child, a->unk00);
+        IAnimationGraphManagerHolder_UpdateAnimationGraphManager_Thunk(child, a->updateData);
     }
     return true;
 }

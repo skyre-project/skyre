@@ -506,7 +506,7 @@ void* CombatBehaviorController::Construct_14086d930(CombatController* owner /* s
     SKD_FN(14086d930);
     CombatBehaviorController* self = this;
     self->unk00 = 0;
-    Struct_14086d930_firstArr* firstArr = (Struct_14086d930_firstArr*)&self->unk08;  // src: GUESS (medium)
+    Struct_14086d930_firstArr* firstArr = (Struct_14086d930_firstArr*)&self->threads;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor(firstArr);
     BSTArrayBase_ctor(&firstArr->unk10);
     {
@@ -520,7 +520,7 @@ void* CombatBehaviorController::Construct_14086d930(CombatController* owner /* s
     self->unk3C = 0;
     self->unk40 = g_CombatBehaviorController_ctor_data;
     self->unk50 = 0;
-    Struct_14086d930_secondArr* secondArr = (Struct_14086d930_secondArr*)&self->unk58;  // src: GUESS (medium)
+    Struct_14086d930_secondArr* secondArr = (Struct_14086d930_secondArr*)&self->queuedThreads;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor(secondArr);
     BSTArrayBase_ctor(&secondArr->unk10);
     {
@@ -574,7 +574,7 @@ void CombatBehaviorController::Start(CombatBehaviorTreeRootNode* arg) {
     CombatBehaviorThread_SetCurrentNode(child, arg);
     // (fix 2026-10-27 functor sweep: retail {vtbl_1417e16e8, array} pair instead of an invented C++ functor)
     AllocFunctor_14086dac0 fn = {vtbl_1417e16e8, (void**)&self->ownerObject};  // src: GUESS (low)
-    unsigned int slot = BSTArrayBase_AddUninitialized(&self->threadCount, &fn, self->unk10, 8);  // src: GUESS (medium)
+    unsigned int slot = BSTArrayBase_AddUninitialized(&self->threadCount, &fn, self->threadCapacity, 8);  // src: GUESS (medium)
     if (slot != 0xffffffffu) ((void**)self->ownerObject)[(unsigned long long)slot] = self->parentBehavior;
 }
 
@@ -871,7 +871,7 @@ __int64 CombatBehaviorController::AddResource(CombatBehaviorResource* resource /
     CombatBehaviorController* self /* src: GUESS (high) */ = this;
     CombatBehaviorResource* resourceValue = resource;  // map value slot: holds the resource pointer (src: GUESS (low))
     char scratch;  // scratch byte passed to the table insert (src: GUESS (low))
-    return BSTScatterTable_insert_or_assign(&self->unk30, &resource->resourceID, (__int64*)&resourceValue, &scratch);  // src: GUESS (low)
+    return BSTScatterTable_insert_or_assign(&self->resources, &resource->resourceID, (__int64*)&resourceValue, &scratch);  // src: GUESS (low)
 }
 
 // sub_14086e7a0  name: CombatBehaviorController::LoadGame  // src: FO4_PDB (order: between 14086def0 and 14086eb40; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1228, here 913)
@@ -898,8 +898,8 @@ void CombatBehaviorController::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS 
     unsigned int n = count;
     if (!count ||
         count == controller->threadCount ||
-        n <= controller->unk10 ||
-        (controller->unk10
+        n <= controller->threadCapacity ||
+        (controller->threadCapacity
              ? sub_140ce0d50(&controller->ownerObject, n, controller->threadCount, 0, 0, 8)
              : BSTArrayHeapAllocator_Allocate(&controller->ownerObject, n, 8))) {
         controller->threadCount = n;
@@ -945,14 +945,14 @@ void CombatBehaviorController::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS 
             unsigned int hash;
             ((unsigned long long (*)(unsigned* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, str.data);
 
-            ScatterEntry* table = (ScatterEntry*)controller->unk50;
+            ScatterEntry* table = (ScatterEntry*)controller->resourceMapEntries;
             CombatBehaviorResource* ctrl;
             if (table) {
-                ScatterEntry* entry = &table[hash & (controller->unk34 - 1)];
+                ScatterEntry* entry = &table[hash & (controller->resourceMapCapacity - 1)];
                 if (entry->next) {
                     while (entry->key != str.data) {
                         entry = entry->next;
-                        if (entry == (ScatterEntry*)controller->unk40)
+                        if (entry == (ScatterEntry*)controller->resourceMapSentinel)
                             goto alloc_ctrl;
                     }
                     ctrl = (CombatBehaviorResource*)entry->val;
@@ -983,7 +983,7 @@ void* CombatBehaviorController::GetCurrentCombatState() {
     CombatThreadContext* p = (CombatThreadContext*)ptr_tls6a0;
     p = p->nextContext;
     p = p->parentContext;
-    return p->unk08;
+    return p->combatState;
 }
 
 // sub_14086eb80  name: CombatBehaviorController::GetCurrentCombatInventory  // src: COMMONLIB (CommonLibSSE-po3)
@@ -994,7 +994,7 @@ void* CombatBehaviorController::GetCurrentCombatInventory() {
     CombatThreadContext* p = (CombatThreadContext*)ptr_tls6a0;
     p = p->nextContext;
     p = p->parentContext;
-    return p->unk10;
+    return p->combatInventory;
 }
 
 // sub_14086ebc0  name: CombatBehaviorController::GetCurrentCombatGroup  // src: COMMONLIB (CommonLibSSE-po3)

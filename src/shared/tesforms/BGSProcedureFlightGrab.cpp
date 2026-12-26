@@ -561,10 +561,10 @@ void BGSProcedureFlightGrab::ProcessHigh(Struct_14045c070* args /* src: GUESS (l
         }
 
         uint32_t lifeState = actor->actorState1.lifeState;
-        if (state->unk19) {
+        if (state->isWaitingForLifeStateChange) {
             if ((lifeState & 0x1C0000) != 0x180000) {
                 BGSProcessContext_SetNodeSucceeded(args);
-                state->unk19 = 0;
+                state->isWaitingForLifeStateChange = 0;
                 RefObj* owner = (RefObj*)state->owner;
                 if (owner) {
                     state->owner = nullptr;
@@ -600,7 +600,7 @@ void BGSProcedureFlightGrab::ProcessHigh(Struct_14045c070* args /* src: GUESS (l
                                     if (((unsigned int (*)(char*, RefObj**))(*(const IMovementQueryPathingState_vtbl**)flyActionPtr)->DidRequestComplete)(flyActionPtr, &requestOwner) == 1 &&  // class: GUESS (confidence: medium) (read, not recorded)
                                         (actor->actorState1.lifeState & 0x1C0000) == 0x180000) {
                                         shouldInstantiate = false;
-                                        state->unk19 = 1;
+                                        state->isWaitingForLifeStateChange = 1;
                                     } else {
                                         shouldInstantiate = ((unsigned int (*)(char*, RefObj**))(*(const IMovementQueryPathingState_vtbl**)flyActionPtr)->DidRequestFail)(flyActionPtr, &requestOwner) == 1;  // class: GUESS (confidence: medium) (read, not recorded)
                                     }

@@ -798,18 +798,18 @@ bool MagicTarget::HasMagicEffectWithKeyword(BGSKeyword* keyword /* src: GUESS (m
 bool MagicTarget::AddTarget(void** arData /* name src: FO4_PDB */) {
     SKD_FN(1405d1da0);
     // Bail out early when the target is already handled and the gating checks pass.
-    Struct_1405d1da0_p2* p2 = (Struct_1405d1da0_p2*)*(void**)&((MagicTargetData*)arData)->unk10;  // src: GUESS (medium)
+    Struct_1405d1da0_p2* p2 = (Struct_1405d1da0_p2*)*(void**)&((MagicTargetData*)arData)->effect;  // src: GUESS (medium)
     Struct_1405d1da0_inner* inner = p2->effectSetting;  // src: GUESS (medium)
     if ((!inner || inner->unkDC != 0) &&
-        !((MagicItem*)((MagicTargetData*)arData)->unk08)->IgnoresResistance() &&
-        !((MagicItem*)((MagicTargetData*)arData)->unk08)->GetNoAbsorb() &&
-        this->CheckAbsorb((Actor*)(arData[0]), (MagicItem*)(((MagicTargetData*)arData)->unk08), (Effect*)(*(void**)&((MagicTargetData*)arData)->unk10))) {
+        !((MagicItem*)((MagicTargetData*)arData)->magicItem)->IgnoresResistance() &&
+        !((MagicItem*)((MagicTargetData*)arData)->magicItem)->GetNoAbsorb() &&
+        this->CheckAbsorb((Actor*)(arData[0]), (MagicItem*)(((MagicTargetData*)arData)->magicItem), (Effect*)(*(void**)&((MagicTargetData*)arData)->effect))) {
         return false;
     }
 
     TESObjectREFR* src = this->GetTargetStatsObject();  // src: GUESS (medium)
     if (src) {
-        Struct_1405d1da0_inner* innerData = (Struct_1405d1da0_inner*)((Struct_1405d1da0_arData*)*(void**)&((MagicTargetData*)arData)->unk10)->unk10;  // src: GUESS (low)
+        Struct_1405d1da0_inner* innerData = (Struct_1405d1da0_inner*)((Struct_1405d1da0_arData*)*(void**)&((MagicTargetData*)arData)->effect)->unk10;  // src: GUESS (low)
         unsigned h1Tmp;  // src: GUESS (low)
         unsigned* h1 = src->GetHandle(&h1Tmp);  // src: GUESS (low)
         RefPtr ref1;  // src: GUESS (medium)

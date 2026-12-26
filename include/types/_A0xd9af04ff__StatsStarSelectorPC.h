@@ -18,27 +18,27 @@ struct _A0xd9af04ff__StatsStarSelectorPC {
     void* __vftable;                          // 00
     const _A0xd9af04ff__StatsStarSelectorPC_vtbl* vtbl;
     };
-    void* unk08;                              // 08
-    int32_t unk10;                            // 10  std::int32_t
+    void* selectedStar;                       // 08  // src: GUESS (confidence: medium) (holds a reference to the nearest matching star node; StatsMenu reads it as the selection)
+    int32_t currentTreeActorValue;            // 10  std::int32_t  // src: GUESS (confidence: medium) (StatsMenu sets it to the actor value of the current tree; star's value compared)
     int32_t unk14;                            // 14  std::int32_t
     int32_t unk18;                            // 18  std::int32_t
     unsigned char _pad_1C[0x4];
-    void* unk20;                              // 20
+    void* camera;                             // 20  // src: GUESS (confidence: medium) (dereferenced and passed as the camera to NiCamera WorldPtToScreenPt)
     float unk28;                              // 28
-    float unk2C;                              // 2C
-    float unk30;                              // 30
+    float cursorPosY;                         // 2C  // src: GUESS (confidence: medium) (set by StatsMenu from the cursor height; subtracted from the projected star y)
+    float closestDistance;                    // 30  // src: GUESS (confidence: high) (starts at float max, lowered to the screen distance of each nearer star)
     uint8_t unk34;                            // 34  std::uint8_t
     unsigned char _pad_35[0x3];
 };
 
 static_assert(sizeof(_A0xd9af04ff__StatsStarSelectorPC) == 0x38, "_A0xd9af04ff__StatsStarSelectorPC layout");
 static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, __vftable) == 0x00, "_A0xd9af04ff__StatsStarSelectorPC layout");
-static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, unk08) == 0x08, "_A0xd9af04ff__StatsStarSelectorPC layout");
-static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, unk10) == 0x10, "_A0xd9af04ff__StatsStarSelectorPC layout");
+static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, selectedStar) == 0x08, "_A0xd9af04ff__StatsStarSelectorPC layout");
+static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, currentTreeActorValue) == 0x10, "_A0xd9af04ff__StatsStarSelectorPC layout");
 static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, unk14) == 0x14, "_A0xd9af04ff__StatsStarSelectorPC layout");
 static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, unk18) == 0x18, "_A0xd9af04ff__StatsStarSelectorPC layout");
-static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, unk20) == 0x20, "_A0xd9af04ff__StatsStarSelectorPC layout");
+static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, camera) == 0x20, "_A0xd9af04ff__StatsStarSelectorPC layout");
 static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, unk28) == 0x28, "_A0xd9af04ff__StatsStarSelectorPC layout");
-static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, unk2C) == 0x2C, "_A0xd9af04ff__StatsStarSelectorPC layout");
-static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, unk30) == 0x30, "_A0xd9af04ff__StatsStarSelectorPC layout");
+static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, cursorPosY) == 0x2C, "_A0xd9af04ff__StatsStarSelectorPC layout");
+static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, closestDistance) == 0x30, "_A0xd9af04ff__StatsStarSelectorPC layout");
 static_assert(offsetof(_A0xd9af04ff__StatsStarSelectorPC, unk34) == 0x34, "_A0xd9af04ff__StatsStarSelectorPC layout");

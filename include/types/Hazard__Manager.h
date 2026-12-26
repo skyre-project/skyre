@@ -13,7 +13,7 @@ struct Hazard__Manager {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0xC];                // 04
-    unsigned char unk10[0x8];                // 10
+    unsigned char hazardLock[0xC];           // 04  // src: GUESS (confidence: high) (recursive spin lock taken around Add and Update)
+    unsigned char hazardHandles[0x8];        // 10  // src: GUESS (confidence: high) (Add appends a reference handle once; Update resolves each as a Hazard and prunes)
 };
-static_assert(offsetof(Hazard__Manager, unk10) == 0x10, "Hazard__Manager layout");
+static_assert(offsetof(Hazard__Manager, hazardHandles) == 0x10, "Hazard__Manager layout");

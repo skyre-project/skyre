@@ -14,12 +14,12 @@ struct EffectShaderRuntimeData {
     unsigned char _pad_0[0x8];
     void* unk08;                              // 08
     unsigned char _pad_10[0x28];
-    float unk38;                              // 38
+    float fillAlpha;                          // 38  // src: GUESS (confidence: high) (AnimateEffectShader stores the pulsed fill texture alpha here)
     unsigned char _pad_3C[0xC];
-    float unk48;                              // 48
+    float edgeAlpha;                          // 48  // src: GUESS (confidence: high) (AnimateEffectShader stores the pulsed edge effect alpha here)
     float unk4C;                              // 4C
     float unk50;                              // 50
-    float unk54;                              // 54
+    float edgeFadeAlpha;                      // 54  // src: GUESS (confidence: medium) (edge alpha from AnimateValue before the pulse; effect runs while above zero)
     float unk58;                              // 58
     float unk5C;                              // 5C
     unsigned char _pad_60[0x1C];
@@ -29,11 +29,11 @@ struct EffectShaderRuntimeData {
 
 static_assert(sizeof(EffectShaderRuntimeData) == 0x80, "EffectShaderRuntimeData layout");
 static_assert(offsetof(EffectShaderRuntimeData, unk08) == 0x08, "EffectShaderRuntimeData layout");
-static_assert(offsetof(EffectShaderRuntimeData, unk38) == 0x38, "EffectShaderRuntimeData layout");
-static_assert(offsetof(EffectShaderRuntimeData, unk48) == 0x48, "EffectShaderRuntimeData layout");
+static_assert(offsetof(EffectShaderRuntimeData, fillAlpha) == 0x38, "EffectShaderRuntimeData layout");
+static_assert(offsetof(EffectShaderRuntimeData, edgeAlpha) == 0x48, "EffectShaderRuntimeData layout");
 static_assert(offsetof(EffectShaderRuntimeData, unk4C) == 0x4C, "EffectShaderRuntimeData layout");
 static_assert(offsetof(EffectShaderRuntimeData, unk50) == 0x50, "EffectShaderRuntimeData layout");
-static_assert(offsetof(EffectShaderRuntimeData, unk54) == 0x54, "EffectShaderRuntimeData layout");
+static_assert(offsetof(EffectShaderRuntimeData, edgeFadeAlpha) == 0x54, "EffectShaderRuntimeData layout");
 static_assert(offsetof(EffectShaderRuntimeData, unk58) == 0x58, "EffectShaderRuntimeData layout");
 static_assert(offsetof(EffectShaderRuntimeData, unk5C) == 0x5C, "EffectShaderRuntimeData layout");
 static_assert(offsetof(EffectShaderRuntimeData, flags) == 0x7C, "EffectShaderRuntimeData layout");

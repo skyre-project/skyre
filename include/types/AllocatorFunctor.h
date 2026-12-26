@@ -14,7 +14,7 @@ struct AllocatorFunctor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~AllocatorFunctor();                 // slot 000 (no vtable struct)
 
-    void* unk08;                              // 08
+    void* allocator;                          // 08  // src: GUESS (confidence: high) (receiver of BSTAlignedHeapArrayAllocatorBase_Reallocate)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1410ddf00
@@ -22,4 +22,4 @@ struct AllocatorFunctor {
 };
 
 static_assert(sizeof(AllocatorFunctor) == 0x10, "AllocatorFunctor layout");
-static_assert(offsetof(AllocatorFunctor, unk08) == 0x08, "AllocatorFunctor layout");
+static_assert(offsetof(AllocatorFunctor, allocator) == 0x08, "AllocatorFunctor layout");

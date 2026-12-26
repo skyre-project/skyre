@@ -165,11 +165,11 @@ __int64 NiCollisionData::FindCollisionProcessing(NiCollisionContactRecord* kIntr
     }
     // Snapshot the slots, then swap them so the second probe sees the reversed pair.
     savedF0 = kIntr->normalA;
-    savedF1 = kIntr->unk34;
-    savedF2 = kIntr->unk38;
+    savedF1 = kIntr->normalAY;
+    savedF2 = kIntr->normalAZ;
     savedF3 = kIntr->normalB;
-    savedF4 = kIntr->unk40;
-    savedF5 = kIntr->unk44;
+    savedF4 = kIntr->normalBY;
+    savedF5 = kIntr->normalBZ;
     savedQ9 = kIntr->triangleA;
     savedQ10 = kIntr->triangleB;
     savedQ0 = kIntr->rootA;
@@ -179,11 +179,11 @@ __int64 NiCollisionData::FindCollisionProcessing(NiCollisionContactRecord* kIntr
     kIntr->triangleA = savedQ10;
     kIntr->triangleB = savedQ9;
     kIntr->normalA = savedF3;
-    kIntr->unk34 = savedF4;
-    kIntr->unk38 = savedF5;
+    kIntr->normalAY = savedF4;
+    kIntr->normalAZ = savedF5;
     kIntr->normalB = savedF0;
-    kIntr->unk40 = savedF1;
-    kIntr->unk44 = savedF2;
+    kIntr->normalBY = savedF1;
+    kIntr->normalBZ = savedF2;
     kIntr->objectA = (__int64)savedQ3;
     kIntr->objectB = savedQ2;
     kIntr->rootA = (__int64)savedQ1;
@@ -209,11 +209,11 @@ __int64 NiCollisionData::FindCollisionProcessing(NiCollisionContactRecord* kIntr
     kIntr->triangleA = savedQ9;
     kIntr->triangleB = savedQ10;
     kIntr->normalA = savedF0;
-    kIntr->unk34 = savedF1;
-    kIntr->unk38 = savedF2;
+    kIntr->normalAY = savedF1;
+    kIntr->normalAZ = savedF2;
     kIntr->normalB = savedF3;
-    kIntr->unk40 = savedF4;
-    kIntr->unk44 = savedF5;
+    kIntr->normalBY = savedF4;
+    kIntr->normalBZ = savedF5;
     kIntr->objectA = savedQ2;
     kIntr->objectB = (__int64)savedQ3;
     kIntr->rootA = savedQ0;

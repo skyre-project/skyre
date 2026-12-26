@@ -402,7 +402,7 @@ extern "C" void sub_140d28d60(GASGlobalContext* a1, GFxMovieRoot* a2) {
     GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)((int64_t*)a1 + 0xA0), (int64_t*)a1 + 0xA0, (void**)&v210, HashInt(&v233));
 
     GASObject* g0 = a1->pGlobal;
-    GASNameFunction_AddConstMembers((void**)(g0 ? (char*)&g0->unk20 : nullptr), (long long*)&v214, GFxAction_Global_StaticFunctions, 0);
+    GASNameFunction_AddConstMembers((void**)(g0 ? (char*)&g0->objectInterfaceVtable : nullptr), (long long*)&v214, GFxAction_Global_StaticFunctions, 0);
 
     RegBuiltinMethod((int64_t*)a1, v214, v212, v233, v236, (void*)GAS_GlobalIMECommand, "imecommand", 0xA);
     RegBuiltinMethod((int64_t*)a1, v214, v212, v233, v236, (void*)GAS_SetIMECandidateListStyle, "setIMECandidateListStyle", 0x18);
@@ -477,7 +477,7 @@ extern "C" void sub_140d28d60(GASGlobalContext* a1, GFxMovieRoot* a2) {
     }
     v230.obj = (char*)gFinal;
     v230.ctx = &v214;
-    char* visitTarget = (char*)&gCall->unk20;
+    char* visitTarget = (char*)&gCall->objectInterfaceVtable;
     (*(VisitFn*)(*(char**)visitTarget + 0x40))(visitTarget, &v214, &v230, 4, 0);
 
     ReleaseRef(v230.obj);

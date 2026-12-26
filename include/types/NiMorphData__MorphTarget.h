@@ -14,7 +14,7 @@ struct NiMorphData__MorphTarget {
     SKD_METHOD long long SaveBinary(NiStream* stream /* src: GUESS (medium) */, int count /* src: GUESS (medium) */); // sub_140f81b40
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
+    void* targetVerts;                       // 00  // src: GUESS (confidence: high) (ReplaceTargetVerts frees the old array and stores the new one)
     unsigned char unk08[0x10];               // 08
     void* unk18;                             // 18
 };

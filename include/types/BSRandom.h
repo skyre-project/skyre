@@ -12,8 +12,8 @@ struct BSRandom {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];                // 04
-    unsigned char unk08[0x400];              // 08
+    unsigned char mtState[0x4];              // 04  // src: GUESS (confidence: high) (Seed writes the seed here as the first word of the generator state)
+    unsigned char mtStateRest[0x400];        // 08  // src: GUESS (confidence: medium) (Seed fills the following state words from the first one)
     unsigned char _pad_408[0x5BC];
     int32_t unk9C4;                          // 9C4
     char unk9C8;                             // 9C8

@@ -106,8 +106,8 @@ struct bhkAvoidBox : public bhkAabbPhantom {
 
     // flat union member was: const bhkAvoidBox_vtbl* vtbl;                 // classhdr: vtable access
 
-    uint8_t unk30[16];                        // 30  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unk40[16];                        // 40  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t aabbMin[16];                      // 30  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (copied from the info and passed as the start of the phantom's AABB)
+    uint8_t aabbMax[16];                      // 40  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (second corner of the AABB copied from the construction info)
     uint8_t unk50[16];                        // 50  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     uint8_t unk60[16];                        // 60  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     uint32_t checkDistance;                   // 70  std::uint32_t  // src: FNV_XBOX_PDB +0x70 (old: unk70)
@@ -128,8 +128,8 @@ static_assert(offsetof(bhkAvoidBox, referencedObject) == 0x10, "bhkAvoidBox layo
 static_assert(offsetof(bhkAvoidBox, serializable) == 0x18, "bhkAvoidBox layout");
 static_assert(offsetof(bhkAvoidBox, world) == 0x20, "bhkAvoidBox layout");
 static_assert(offsetof(bhkAvoidBox, unk28) == 0x28, "bhkAvoidBox layout");
-static_assert(offsetof(bhkAvoidBox, unk30) == 0x30, "bhkAvoidBox layout");
-static_assert(offsetof(bhkAvoidBox, unk40) == 0x40, "bhkAvoidBox layout");
+static_assert(offsetof(bhkAvoidBox, aabbMin) == 0x30, "bhkAvoidBox layout");
+static_assert(offsetof(bhkAvoidBox, aabbMax) == 0x40, "bhkAvoidBox layout");
 static_assert(offsetof(bhkAvoidBox, unk50) == 0x50, "bhkAvoidBox layout");
 static_assert(offsetof(bhkAvoidBox, unk60) == 0x60, "bhkAvoidBox layout");
 static_assert(offsetof(bhkAvoidBox, checkDistance) == 0x70, "bhkAvoidBox layout");

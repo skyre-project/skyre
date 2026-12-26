@@ -21,10 +21,10 @@ struct SingleSimpleArgument {
     void* __vftable;                          // 00
     const SingleSimpleArgument_vtbl* vtbl;
     };
-    float unk08;                              // 08
+    float argument;                           // 08  // src: GUESS (confidence: medium) (the one float pushed as the script function argument)
     unsigned char _pad_C[0x4];
 };
 
 static_assert(sizeof(SingleSimpleArgument) == 0x10, "SingleSimpleArgument layout");
 static_assert(offsetof(SingleSimpleArgument, __vftable) == 0x00, "SingleSimpleArgument layout");
-static_assert(offsetof(SingleSimpleArgument, unk08) == 0x08, "SingleSimpleArgument layout");
+static_assert(offsetof(SingleSimpleArgument, argument) == 0x08, "SingleSimpleArgument layout");

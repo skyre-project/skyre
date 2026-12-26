@@ -251,7 +251,7 @@ __int64 BGSPackageDataNameMap::Copy(void* src__p) {
     __int64 result;  // src: GUESS (low)
 
     if (dstEntry) {
-        unsigned oldCount = dst->unk18;  // src: GUESS (medium)
+        unsigned oldCount = dst->entryCount;  // src: GUESS (medium)
         if (oldCount) {
             u64 remaining = oldCount;  // src: GUESS (medium)
             do {
@@ -263,7 +263,7 @@ __int64 BGSPackageDataNameMap::Copy(void* src__p) {
         dstArray->unk10 = 0;
     }
 
-    unsigned srcCount = src->unk18;  // src: GUESS (medium)
+    unsigned srcCount = src->entryCount;  // src: GUESS (medium)
     if (srcCount) {
         srcEntry = (Struct_14044cc70_srcEntry*)src->entries;
         srcEnd = (char*)((Struct_14044cc70_srcEntry_el*)srcEntry)[(unsigned long long)srcCount].unk00;
