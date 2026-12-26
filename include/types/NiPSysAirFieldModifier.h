@@ -101,16 +101,10 @@ struct NiPSysAirFieldModifier : public NiPSysFieldModifier {
 
     // flat union member was: const NiPSysAirFieldModifier_vtbl* vtbl;      // classhdr: vtable access
 
-    float lastFieldPositionX;                 // 50  // src: FNV_XBOX_PDB +0x50 (old: unk50)
-    float lastFieldPositionY;                 // 54  // src: FNV_XBOX_PDB +0x54 (old: unk54)
-    float lastFieldPositionZ;                 // 58  // src: FNV_XBOX_PDB +0x58 (old: unk58)
+    clib::NiPoint3 lastFieldPosition;         // 50  NiPoint3  // src: FNV_XBOX_PDB +0x50 (old: unk50, unk54, unk58)
     float lastUpdateTime;                     // 5C  // src: FNV_XBOX_PDB +0x5C (old: unk5C)
-    float directionX;                         // 60  // src: GAMEBRYO_SRC +0x60 (old: unk60)
-    float directionY;                         // 64  // src: GAMEBRYO_SRC +0x64 (old: unk64)
-    float directionZ;                         // 68  // src: GAMEBRYO_SRC +0x68 (old: unk68)
-    float unitDirectionX;                     // 6C  // src: GAMEBRYO_SRC +0x6C (old: unk6C)
-    float unitDirectionY;                     // 70  // src: GAMEBRYO_SRC +0x70 (old: unk70)
-    float unitDirectionZ;                     // 74  // src: GAMEBRYO_SRC +0x74 (old: unk74)
+    clib::NiPoint3 direction;                 // 60  NiPoint3  // src: GAMEBRYO_SRC +0x60 (old: unk60, unk64, unk68)
+    clib::NiPoint3 unitDirection;             // 6C  NiPoint3  // src: GAMEBRYO_SRC +0x6C (old: unk6C, unk70, unk74)
     float airFriction;                        // 78  // src: GAMEBRYO_SRC +0x78 (old: unk78)
     float inheritVelocity;                    // 7C  // src: GAMEBRYO_SRC +0x7C (old: unk7C)
     int8_t inheritRotation;                   // 80  std::int8_t  // src: GAMEBRYO_SRC +0x80 (old: unk80)
@@ -146,16 +140,10 @@ static_assert(offsetof(NiPSysAirFieldModifier, attenuation) == 0x3C, "NiPSysAirF
 static_assert(offsetof(NiPSysAirFieldModifier, useMaxDistance) == 0x40, "NiPSysAirFieldModifier layout");
 static_assert(offsetof(NiPSysAirFieldModifier, maxDistance) == 0x44, "NiPSysAirFieldModifier layout");
 static_assert(offsetof(NiPSysAirFieldModifier, maxDistanceSqr) == 0x48, "NiPSysAirFieldModifier layout");
-static_assert(offsetof(NiPSysAirFieldModifier, lastFieldPositionX) == 0x50, "NiPSysAirFieldModifier layout");
-static_assert(offsetof(NiPSysAirFieldModifier, lastFieldPositionY) == 0x54, "NiPSysAirFieldModifier layout");
-static_assert(offsetof(NiPSysAirFieldModifier, lastFieldPositionZ) == 0x58, "NiPSysAirFieldModifier layout");
+static_assert(offsetof(NiPSysAirFieldModifier, lastFieldPosition) == 0x50, "NiPSysAirFieldModifier layout");
 static_assert(offsetof(NiPSysAirFieldModifier, lastUpdateTime) == 0x5C, "NiPSysAirFieldModifier layout");
-static_assert(offsetof(NiPSysAirFieldModifier, directionX) == 0x60, "NiPSysAirFieldModifier layout");
-static_assert(offsetof(NiPSysAirFieldModifier, directionY) == 0x64, "NiPSysAirFieldModifier layout");
-static_assert(offsetof(NiPSysAirFieldModifier, directionZ) == 0x68, "NiPSysAirFieldModifier layout");
-static_assert(offsetof(NiPSysAirFieldModifier, unitDirectionX) == 0x6C, "NiPSysAirFieldModifier layout");
-static_assert(offsetof(NiPSysAirFieldModifier, unitDirectionY) == 0x70, "NiPSysAirFieldModifier layout");
-static_assert(offsetof(NiPSysAirFieldModifier, unitDirectionZ) == 0x74, "NiPSysAirFieldModifier layout");
+static_assert(offsetof(NiPSysAirFieldModifier, direction) == 0x60, "NiPSysAirFieldModifier layout");
+static_assert(offsetof(NiPSysAirFieldModifier, unitDirection) == 0x6C, "NiPSysAirFieldModifier layout");
 static_assert(offsetof(NiPSysAirFieldModifier, airFriction) == 0x78, "NiPSysAirFieldModifier layout");
 static_assert(offsetof(NiPSysAirFieldModifier, inheritVelocity) == 0x7C, "NiPSysAirFieldModifier layout");
 static_assert(offsetof(NiPSysAirFieldModifier, inheritRotation) == 0x80, "NiPSysAirFieldModifier layout");

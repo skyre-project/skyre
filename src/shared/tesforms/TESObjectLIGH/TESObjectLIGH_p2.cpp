@@ -81,9 +81,9 @@ void TESObjectLIGH::Update(Struct_14015f7f0* stateSlot /* src: GUESS (medium) */
             if (v20 + f104 <= 0.0f)
                 v20 = 0.0f;
             LightFlickerState* node = stateSlot->unk00;
-            node->localTranslateY = v20 * v19;
-            node->localTranslateZ = v20 * g_TESObjectLIGH_Update_data[idx2];
-            node->localTranslateX = v20 * v18;
+            node->localTranslate.y = v20 * v19;
+            node->localTranslate.z = v20 * g_TESObjectLIGH_Update_data[idx2];
+            node->localTranslate.x = v20 * v18;
 
             int idx3 = (int)(v16 * 105.933525f + 52.966763f) & 0x1FF;
             int idx4 = (int)(v15 * 89.636063f + 152.38132f) & 0x1FF;
@@ -121,9 +121,9 @@ void TESObjectLIGH::Update(Struct_14015f7f0* stateSlot /* src: GUESS (medium) */
             float v34 = g_TESObjectLIGH_Update_data[idx];
             state->fade = (v33 * half100 + (1.0f - half100)) * v30;
             float f104 = this->data_E0.flickerMovementAmplitude;
-            state->localTranslateX = f104 * v33;
-            state->localTranslateY = f104 * v34;
-            state->localTranslateZ = v34 * v33 * f104;
+            state->localTranslate.x = f104 * v33;
+            state->localTranslate.y = f104 * v34;
+            state->localTranslate.z = v34 * v33 * f104;
         }
     }
 

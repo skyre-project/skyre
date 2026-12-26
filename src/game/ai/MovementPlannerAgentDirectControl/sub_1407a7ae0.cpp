@@ -23,5 +23,5 @@ extern "C" void* sub_1407a7ae0(MovementPlannerAgentDirectControl* self /* src: G
     } catch (...) {
         throw;
     }
-    return &self->targetAngleX;  // same address as base + 0x40
+    return &self->targetAngle.x;  // same address as base + 0x40
 }

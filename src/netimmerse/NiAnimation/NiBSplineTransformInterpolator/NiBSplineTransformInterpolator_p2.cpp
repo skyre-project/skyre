@@ -78,9 +78,9 @@ struct Obj_140f7bd60 {
     Obj_140f7bd60() {
         NiBSplineInterpolator_ctor((NiBSplineInterpolator*)this, 0, 0);
         (*(void**)this) = vtbl_141a58a80;
-        interp.transformValueTranslateX = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
-        interp.transformValueTranslateY = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
-        interp.transformValueTranslateZ = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
+        interp.transformValueTranslate.x = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
+        interp.transformValueTranslate.y = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
+        interp.transformValueTranslate.z = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
         // the four floats at 3C..48 are initialised with one 128-bit store
         _mm_storeu_ps(&interp.transformValueRotateW, _mm_loadu_ps(g_NiQuaternion));
         interp.transformValueScale = kFloat_NegMax_copy4;

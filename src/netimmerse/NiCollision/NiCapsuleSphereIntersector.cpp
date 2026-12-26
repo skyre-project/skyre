@@ -53,12 +53,12 @@ float NiCapsuleSphereIntersector::Pseudodistance(float* dirA /* src: GUESS (low)
     NiCapsuleBV* capsule = this->capsule;
     float A[3];  // src: GUESS (low)
     float B[6];  // src: GUESS (low)
-    B[0] = capsule->capsuleOriginX;
-    B[1] = capsule->capsuleOriginY;
-    B[2] = capsule->capsuleOriginZ;
-    B[3] = capsule->capsuleDirectionX;
-    B[4] = capsule->capsuleDirectionY;
-    B[5] = capsule->capsuleDirectionZ;
+    B[0] = capsule->capsuleOrigin.x;
+    B[1] = capsule->capsuleOrigin.y;
+    B[2] = capsule->capsuleOrigin.z;
+    B[3] = capsule->capsuleDirection.x;
+    B[4] = capsule->capsuleDirection.y;
+    B[5] = capsule->capsuleDirection.z;
     float scaledAx = scale * dirA[0];  // src: GUESS (low)
     NiSphereBV* sphereFloats = this->sphere;  // src: GUESS (medium)
     float scaledBx = scale * dirB[0];  // src: GUESS (low)

@@ -11,7 +11,7 @@ extern "C" void sub_140fbcb20(NiPSysVortexFieldModifier* self /* src: GUESS (hig
     using namespace ni_math;
     using namespace ni_particles;
     const clib::NiTransform fieldToSystem = FieldToSystem(*self);
-    const Point3 axis = Unitized(Rotate(fieldToSystem.rotate, (const Point3&)self->directionX));
+    const Point3 axis = Unitized(Rotate(fieldToSystem.rotate, (const Point3&)self->direction));
     for (unsigned short i = 0; i < data->active; ++i) {
         ParticleInfo& particle = ((ParticleInfo*)data->particleInfo)[i];
         const float timeStep = TimeStep(particle, time);

@@ -59,9 +59,9 @@ extern "C" long long sub_1411c57d0(Struct_1411c57d0_ctx* ctx, Struct_1411c57d0* 
     float srcZ = srcLoc->unk18;  // src: GUESS (medium) (source position z)
     uint64_t dstNav = dstLoc->cellId;  // src: GUESS (medium) (destination navmesh id)
     uint16_t dstTri = dstLoc->triangleIndex;  // src: GUESS (medium) (destination triangle index)
-    float dstX = dstLoc->posX;  // src: GUESS (medium) (destination position x)
-    float dstY = dstLoc->posY;  // src: GUESS (medium) (destination position y)
-    float dstZ = dstLoc->posZ;  // src: GUESS (medium) (destination position z)
+    float dstX = dstLoc->pos.x;  // src: GUESS (medium) (destination position x)
+    float dstY = dstLoc->pos.y;  // src: GUESS (medium) (destination position y)
+    float dstZ = dstLoc->pos.z;  // src: GUESS (medium) (destination position z)
 
     unsigned tries = 0;  // src: GUESS (high) (retry counter, capped at 3)
     float ctxScale = ctx->unk18;  // src: GUESS (high) (scale applied to both allowed lengths)
@@ -127,8 +127,8 @@ extern "C" long long sub_1411c57d0(Struct_1411c57d0_ctx* ctx, Struct_1411c57d0* 
             dstProbe[1] = dstStep * dstDir[1] + dstBase.pos[1];
             dstProbe[2] = dstStep * dstDir[2] + dstBase.pos[2];
             if (!(unsigned char)CombatNavmeshSearch_WalkStraightPath(&dstQuery, ctx->unk00, (void*)sub_1411c13c0, &dstSwept)) {
-                float dy = dstSwept.pos[1] - dstLoc->posY;  // src: GUESS (medium) (offset to swept point y)
-                float dx = dstSwept.pos[0] - dstLoc->posX;  // src: GUESS (medium) (offset to swept point x)
+                float dy = dstSwept.pos[1] - dstLoc->pos.y;  // src: GUESS (medium) (offset to swept point y)
+                float dx = dstSwept.pos[0] - dstLoc->pos.x;  // src: GUESS (medium) (offset to swept point x)
                 float dstDist = sqrtf(dy * dy + dx * dx) * 3.0f;  // src: GUESS (medium) (blocked distance, scaled)
                 *dstMaxLen = MinSS(dstDist, *dstMaxLen);
             }

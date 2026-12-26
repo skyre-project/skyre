@@ -73,9 +73,9 @@ PathingRequestFlyLand* PathingRequestFlyLand::Construct_1404f6d00() {
     this->Construct_1404f5230();
     *(void**)this = vtbl_1418df8d0;
     this->landingRefHandle = 0;
-    this->groundLocationX = NiPoint3_ZERO;
-    this->groundLocationY = g_HighProcessData_ctor_float;
-    this->groundLocationZ = g_HighProcessData_ctor_float_2;
+    this->groundLocation.x = NiPoint3_ZERO;
+    this->groundLocation.y = g_HighProcessData_ctor_float;
+    this->groundLocation.z = g_HighProcessData_ctor_float_2;
     // writes 8 bytes starting at unk138 (a uint32_t), so kept as a raw store
     *(u64*)&this->landingType = 0;
     this->searchOverrideGoalAngle = 0;
@@ -91,9 +91,9 @@ PathingRequestFlyLand* PathingRequestFlyLand::Construct_1404f6d70(PathingRequest
     // Not copied from other; reset to 0 for the new object.
     this->landingRefHandle = 0;
     // Tail fields copied as raw 32-bit words (float fields kept as integer moves).
-    this->groundLocationX = other->groundLocationX;
-    this->groundLocationY = other->groundLocationY;
-    this->groundLocationZ = other->groundLocationZ;
+    this->groundLocation.x = other->groundLocation.x;
+    this->groundLocation.y = other->groundLocation.y;
+    this->groundLocation.z = other->groundLocation.z;
     this->landingType = other->landingType;
     this->searchRadius = other->searchRadius;
     this->searchOverrideGoalAngle = other->searchOverrideGoalAngle;
@@ -117,9 +117,9 @@ __int64 PathingRequestFlyLand::Visit(BSPathingStreamWrite* visitor /* src: FO4_P
     SKD_FN(1404f6f10);
     this->PathingRequestFly::Write((char*)visitor);
     void** visObj = (void**)visitor;  // src: GUESS (medium) visitor object, dispatched through its vtable
-    (*(void (**)(void*, float))((char*)*visObj + 0x8))(visObj, this->groundLocationX);
-    (*(void (**)(void*, float))((char*)*visObj + 0x8))(visObj, this->groundLocationY);
-    (*(void (**)(void*, float))((char*)*visObj + 0x8))(visObj, this->groundLocationZ);
+    (*(void (**)(void*, float))((char*)*visObj + 0x8))(visObj, this->groundLocation.x);
+    (*(void (**)(void*, float))((char*)*visObj + 0x8))(visObj, this->groundLocation.y);
+    (*(void (**)(void*, float))((char*)*visObj + 0x8))(visObj, this->groundLocation.z);
     (*(void (**)(void*, unsigned))((char*)*visObj + 0x20))(visObj, this->landingType);
     (*(void (**)(void*, float))((char*)*visObj + 0x8))(visObj, this->searchRadius);
     (*(void (**)(void*, unsigned int))((char*)*visObj + 0x50))(visObj, this->searchOverrideGoalAngle);
@@ -148,9 +148,9 @@ int PathingRequestFlyLand::Load(BSPathingStreamRead* visitor /* src: FO4_PDB */ 
     unsigned int refHandle;  // src: GUESS (low)
     // Base load first, then the Land-specific fields are read through the visitor.
     this->PathingRequestFly::Read((long long*)visitor);
-    visitor->DoRead_1(&this->groundLocationX);
-    visitor->DoRead_1(&this->groundLocationY);
-    visitor->DoRead_1(&this->groundLocationZ);
+    visitor->DoRead_1(&this->groundLocation.x);
+    visitor->DoRead_1(&this->groundLocation.y);
+    visitor->DoRead_1(&this->groundLocation.z);
     visitor->DoRead_4(&fieldValue);
     this->landingType = fieldValue;
     visitor->DoRead_1(&this->searchRadius);

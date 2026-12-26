@@ -38,9 +38,7 @@ struct BGSPrimitivePlane : public BGSPrimitive {
     // flat union member was: const BGSPrimitivePlane_vtbl* vtbl;           // classhdr: vtable access
 
     unsigned char _pad_8[0x4];
-    float halfExtentX;                        // 0C  // src: GUESS (confidence: high) (IsInside requires the X coordinate to lie between minus and plus it)
-    float halfExtentY;                        // 10  // src: GUESS (confidence: high) (IsInside requires the Y coordinate to lie between minus and plus it)
-    float halfExtentZ;                        // 14  // src: GUESS (confidence: high) (IsInside requires the Z coordinate to lie between minus and plus it)
+    clib::NiPoint3 halfExtent;                // 0C  NiPoint3  // src: GUESS (confidence: high) (x: IsInside requires the X coordinate to lie between minus and plus it; y: IsInside requires the Y coordinate to lie between minus and plus it; z: IsInside requires the Z coordinate to lie between minus and plus it)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool IsInside(float* aPoint /* name src: FO4_PDB */);        // sub_140213020
@@ -51,6 +49,4 @@ struct BGSPrimitivePlane : public BGSPrimitive {
 };
 
 static_assert(sizeof(BGSPrimitivePlane) == 0x18, "BGSPrimitivePlane layout");
-static_assert(offsetof(BGSPrimitivePlane, halfExtentX) == 0x0C, "BGSPrimitivePlane layout");
-static_assert(offsetof(BGSPrimitivePlane, halfExtentY) == 0x10, "BGSPrimitivePlane layout");
-static_assert(offsetof(BGSPrimitivePlane, halfExtentZ) == 0x14, "BGSPrimitivePlane layout");
+static_assert(offsetof(BGSPrimitivePlane, halfExtent) == 0x0C, "BGSPrimitivePlane layout");

@@ -180,10 +180,10 @@ extern "C" uint8_t sub_1404f9980(void* a1, PathingQueryObject** a2, Struct_14050
     uint8_t res = 0;
     TagScope tag(0x4B);
 
-    if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)&((PathingQueryObject*)(*a2))->posX)) {
+    if (BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)&((PathingQueryObject*)(*a2))->pos.x)) {
         RefGuard ref;
         uint16_t idx = 0xFFFF;
-        if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)&((PathingQueryObject*)(*a2))->posX, &ref.p, &idx)) {
+        if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)&((PathingQueryObject*)(*a2))->pos.x, &ref.p, &idx)) {
             PosInfo info1;
             info1.x = 0.0f;
             info1.y = 0.0f;
@@ -254,7 +254,7 @@ extern "C" uint8_t sub_1404f9980(void* a1, PathingQueryObject** a2, Struct_14050
                     p2 = *a2;
                 }
 
-                Struct_1411b6f20* arg2 = (Struct_1411b6f20*)(&p2->posX);
+                Struct_1411b6f20* arg2 = (Struct_1411b6f20*)(&p2->pos.x);
                 PathBuilderFlight_AppendWaypoint((char*)*a3, arg2);
                 PathBuilderFlight_AppendWaypoint((char*)*a3, arg2);
                 BSPathingSolution_SetLoadedVirtualNodeIndices((char*)*a3, nullptr, (char*)1);

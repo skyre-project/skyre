@@ -168,9 +168,9 @@ BSPathingSearchRayCast* BSPathingSearchRayCast::Construct() {
         SubInit g2((char*)&this->goalLocation);  // src: GUESS (low)
     }
     this->request = 0;
-    *(unsigned long long*)&this->boundsMinX = 0;  // 8-byte store covers unk74 and padding; src: GUESS (confidence: medium) (read off the code: member BSPathingSearchRayCast)
-    *(unsigned long long*)&this->boundsMinZ = 0;
-    *(unsigned long long*)&this->boundsMaxY = 0;
+    *(unsigned long long*)&this->boundsMin.x = 0;  // 8-byte store covers unk74 and padding; src: GUESS (confidence: medium) (read off the code: member BSPathingSearchRayCast)
+    *(unsigned long long*)&this->boundsMin.z = 0;
+    *(unsigned long long*)&this->boundsMax.y = 0;
     this->aabbCacheBuffer = 0;
     this->aabbCacheSize = 0;
     this->havokWorld = 0;
@@ -292,12 +292,12 @@ unsigned BSPathingSearchRayCast::BuildPath(Struct_14123fe30* castRequest /* src:
         const float width = fabsf(b.x - a.x), depth = fabsf(b.y - a.y);
         const float half = (width > depth ? width : depth) * 0.5f;
         const float middleX = (a.x + b.x) * 0.5f, middleY = (a.y + b.y) * 0.5f;
-        this->boundsMinX = middleX - half;
-        this->boundsMinY = middleY - half;
-        this->boundsMaxX = middleX + half;
-        this->boundsMaxY = middleY + half;
-        this->boundsMinZ = a.z < b.z ? a.z : b.z;
-        this->boundsMaxZ = a.z > b.z ? a.z : b.z;
+        this->boundsMin.x = middleX - half;
+        this->boundsMin.y = middleY - half;
+        this->boundsMax.x = middleX + half;
+        this->boundsMax.y = middleY + half;
+        this->boundsMin.z = a.z < b.z ? a.z : b.z;
+        this->boundsMax.z = a.z > b.z ? a.z : b.z;
         if (!this->Init()) {
             result.code = CastResult::kBlocked;
             return CastResult::kBlocked;
@@ -470,18 +470,18 @@ __int64 BSPathingSearchRayCast::ComputeBounds(Opaque_141240f30_elems__p* elems__
             u64 elemOff = 5ull * elemIdx;  // src: GUESS (low)
             elemIdx = elemIdx + 1;
             float newMinX = mn(((Struct_141240f30_data*)(&((unsigned long long*)elems->data)[elemOff]))->unk18, minX);  // src: GUESS (low)
-            ((BSPathingSearchRayCast*)bounds)->boundsMinX = newMinX; minX = newMinX;
+            ((BSPathingSearchRayCast*)bounds)->boundsMin.x = newMinX; minX = newMinX;
             float newMinY = mn(((Struct_141240f30_data*)(&((unsigned long long*)elems->data)[elemOff]))->unk1C, minY);  // src: GUESS (low)
-            ((BSPathingSearchRayCast*)bounds)->boundsMinY = newMinY; minY = newMinY;
+            ((BSPathingSearchRayCast*)bounds)->boundsMin.y = newMinY; minY = newMinY;
             float newMinZ = mn(((Struct_141240f30_data*)(&((unsigned long long*)elems->data)[elemOff]))->unk20, minZ);  // src: GUESS (low)
-            ((BSPathingSearchRayCast*)bounds)->boundsMinZ = newMinZ; minZ = newMinZ;
+            ((BSPathingSearchRayCast*)bounds)->boundsMin.z = newMinZ; minZ = newMinZ;
             float newMaxX = mx(((Struct_141240f30_data*)(&((unsigned long long*)elems->data)[elemOff]))->unk18, runMaxX);  // src: GUESS (low)
-            ((BSPathingSearchRayCast*)bounds)->boundsMaxX = newMaxX; runMaxX = newMaxX;
+            ((BSPathingSearchRayCast*)bounds)->boundsMax.x = newMaxX; runMaxX = newMaxX;
             float newMaxY = mx(((Struct_141240f30_data*)(&((unsigned long long*)elems->data)[elemOff]))->unk1C, maxY);  // src: GUESS (low)
-            ((BSPathingSearchRayCast*)bounds)->boundsMaxY = newMaxY; maxY = newMaxY;
+            ((BSPathingSearchRayCast*)bounds)->boundsMax.y = newMaxY; maxY = newMaxY;
             firstPtr = (long long)elems->data;
             float newMaxZ = mx(((Struct_141240f30_data*)(&((unsigned long long*)elems->data)[elemOff]))->unk20, maxZ);  // src: GUESS (low)
-            ((BSPathingSearchRayCast*)bounds)->boundsMaxZ = newMaxZ; maxZ = newMaxZ;
+            ((BSPathingSearchRayCast*)bounds)->boundsMax.z = newMaxZ; maxZ = newMaxZ;
         } while (elemIdx < elems->size);
     }
     float baseX = bounds[0xE];  // src: GUESS (low)
@@ -493,7 +493,7 @@ __int64 BSPathingSearchRayCast::ComputeBounds(Opaque_141240f30_elems__p* elems__
     bounds[0x1F] = mergedMinZ;
     bounds[0x21] = mergedMaxY;
     bounds[0x1D] = mn(baseX, minX);
-    ((BSPathingSearchRayCast*)bounds)->boundsMaxX = mx(bounds[0x20], baseX);
+    ((BSPathingSearchRayCast*)bounds)->boundsMax.x = mx(bounds[0x20], baseX);
     return firstPtr;  // src: GUESS (low)
 }
 

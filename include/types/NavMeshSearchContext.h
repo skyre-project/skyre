@@ -29,16 +29,12 @@ struct NavMeshSearchContext {
     uint8_t startNavMesh[8];                  // 160  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (receives the mesh of the start reference in BuildNodePath)
     uint16_t startTriangle;                   // 168  std::uint16_t  // src: GUESS (confidence: medium) (receives the triangle index of the start reference)
     unsigned char _pad_16A[0x6];
-    float startPositionX;                     // 170  // src: GUESS (confidence: medium) (x of the start triangle's vertex average)
-    float startPositionY;                     // 174  // src: GUESS (confidence: medium) (y of the start triangle's vertex average)
-    float startPositionZ;                     // 178  // src: GUESS (confidence: medium) (z of the start triangle's vertex average)
+    clib::NiPoint3 startPosition;             // 170  NiPoint3  // src: GUESS (confidence: medium) (x: x of the start triangle's vertex average; y: y of the start triangle's vertex average; z: z of the start triangle's vertex average)
     unsigned char _pad_17C[0x4];
     int64_t unk180;                           // 180  std::int64_t
     uint16_t firstGoalTriangle;               // 188  std::uint16_t  // src: GUESS (confidence: medium) (triangle index of the first goal that resolves to a navmesh)
     unsigned char _pad_18A[0x6];
-    float firstGoalPositionX;                 // 190  // src: GUESS (confidence: medium) (x of the first resolved goal triangle's vertex average)
-    float firstGoalPositionY;                 // 194  // src: GUESS (confidence: medium) (y of the first resolved goal triangle's vertex average)
-    float firstGoalPositionZ;                 // 198  // src: GUESS (confidence: medium) (z of the first resolved goal triangle's vertex average)
+    clib::NiPoint3 firstGoalPosition;         // 190  NiPoint3  // src: GUESS (confidence: medium) (x: x of the first resolved goal triangle's vertex average; y: y of the first resolved goal triangle's vertex average; z: z of the first resolved goal triangle's vertex average)
     unsigned char _pad_19C[0x4];
     int64_t userData;                         // 1A0  std::int64_t  // src: GUESS (confidence: medium) (holds the userData argument during the search, zeroed afterwards)
     unsigned char _pad_1A8[0x8];
@@ -58,14 +54,10 @@ static_assert(offsetof(NavMeshSearchContext, connectionCount) == 0x150, "NavMesh
 static_assert(offsetof(NavMeshSearchContext, isTaskletThread) == 0x158, "NavMeshSearchContext layout");
 static_assert(offsetof(NavMeshSearchContext, startNavMesh) == 0x160, "NavMeshSearchContext layout");
 static_assert(offsetof(NavMeshSearchContext, startTriangle) == 0x168, "NavMeshSearchContext layout");
-static_assert(offsetof(NavMeshSearchContext, startPositionX) == 0x170, "NavMeshSearchContext layout");
-static_assert(offsetof(NavMeshSearchContext, startPositionY) == 0x174, "NavMeshSearchContext layout");
-static_assert(offsetof(NavMeshSearchContext, startPositionZ) == 0x178, "NavMeshSearchContext layout");
+static_assert(offsetof(NavMeshSearchContext, startPosition) == 0x170, "NavMeshSearchContext layout");
 static_assert(offsetof(NavMeshSearchContext, unk180) == 0x180, "NavMeshSearchContext layout");
 static_assert(offsetof(NavMeshSearchContext, firstGoalTriangle) == 0x188, "NavMeshSearchContext layout");
-static_assert(offsetof(NavMeshSearchContext, firstGoalPositionX) == 0x190, "NavMeshSearchContext layout");
-static_assert(offsetof(NavMeshSearchContext, firstGoalPositionY) == 0x194, "NavMeshSearchContext layout");
-static_assert(offsetof(NavMeshSearchContext, firstGoalPositionZ) == 0x198, "NavMeshSearchContext layout");
+static_assert(offsetof(NavMeshSearchContext, firstGoalPosition) == 0x190, "NavMeshSearchContext layout");
 static_assert(offsetof(NavMeshSearchContext, userData) == 0x1A0, "NavMeshSearchContext layout");
 static_assert(offsetof(NavMeshSearchContext, goalKeys) == 0x1B0, "NavMeshSearchContext layout");
 static_assert(offsetof(NavMeshSearchContext, reachedGoalIndex) == 0x1D0, "NavMeshSearchContext layout");

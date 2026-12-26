@@ -21,9 +21,9 @@ BSNullImplGameSound* BSNullImplGameSound::Construct_140cd6a20(Opaque_140cd6180_i
     // vtable pointer is written after the base ctor runs
     *(void**)this = BSNullImplGameSound_vftable;
     // 0xC8-0xD0 lie past the known prefix of the header (padC2 ends at 0xC8), so raw offsets stay
-    this->positionX = NiPoint3_ZERO;
-    this->positionY = g_HighProcessData_ctor_float;
-    this->positionZ = g_HighProcessData_ctor_float_2;
+    this->position.x = NiPoint3_ZERO;
+    this->position.y = g_HighProcessData_ctor_float;
+    this->position.z = g_HighProcessData_ctor_float_2;
     return this;
 }
 

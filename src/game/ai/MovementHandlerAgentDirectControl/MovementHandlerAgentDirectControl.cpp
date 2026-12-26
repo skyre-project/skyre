@@ -225,20 +225,20 @@ MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl::Construct_
         this->stateMovementDirectionEulerY = g_HighProcessData_ctor_float;
         this->unk28 = g_HighProcessData_ctor_float_2;
         this->stateMovementSpeedMult = 0;
-        this->stateMovementRotationSpeedMultX = NiPoint3_ZERO;
-        this->stateMovementRotationSpeedMultY = g_HighProcessData_ctor_float;
-        this->stateMovementRotationSpeedMultZ = g_HighProcessData_ctor_float_2;
+        this->stateMovementRotationSpeedMult.x = NiPoint3_ZERO;
+        this->stateMovementRotationSpeedMult.y = g_HighProcessData_ctor_float;
+        this->stateMovementRotationSpeedMult.z = g_HighProcessData_ctor_float_2;
         *(unsigned long long*)&this->stateMovementDirectionEulerTimeLeft = 0;  // 8-byte store spans stateMovementDirectionEulerTimeLeft and padding
         this->stateMovementRotationSpeedMultTimeLeft = 0;
         this->registerInterface = nullptr;  // 8-byte store, keeps the original width
         BSReadWriteLock_ctor((unsigned int*)&this->lock[0]);  // sub-object at +0x50
-        this->targetMovementDirectionEulerX = NiPoint3_ZERO;
-        this->targetMovementDirectionEulerY = g_HighProcessData_ctor_float;
-        this->targetMovementDirectionEulerZ = g_HighProcessData_ctor_float_2;
+        this->targetMovementDirectionEuler.x = NiPoint3_ZERO;
+        this->targetMovementDirectionEuler.y = g_HighProcessData_ctor_float;
+        this->targetMovementDirectionEuler.z = g_HighProcessData_ctor_float_2;
         this->targetMovementSpeedMult = 0;
-        this->targetMovementRotationSpeedMultX = NiPoint3_ZERO;
-        this->targetMovementRotationSpeedMultY = g_HighProcessData_ctor_float;
-        this->targetMovementRotationSpeedMultZ = g_HighProcessData_ctor_float_2;
+        this->targetMovementRotationSpeedMult.x = NiPoint3_ZERO;
+        this->targetMovementRotationSpeedMult.y = g_HighProcessData_ctor_float;
+        this->targetMovementRotationSpeedMult.z = g_HighProcessData_ctor_float_2;
     } catch (...) {
         throw;
     }
@@ -254,10 +254,10 @@ void MovementHandlerAgentDirectControl::RefreshCachedAgentState() {
     this->movementState->DoGetMovementSpeed();
     float f = this->movementState->DoGetMovementSpeed();  // src: GUESS (low)
     this->stateMovementSpeedMult = IMovementState_NormalizeSpeed((void*)this->movementState, f);
-    this->stateMovementRotationSpeedMultX = NiPoint3_ZERO;
-    this->stateMovementRotationSpeedMultY = g_HighProcessData_ctor_float;
+    this->stateMovementRotationSpeedMult.x = NiPoint3_ZERO;
+    this->stateMovementRotationSpeedMult.y = g_HighProcessData_ctor_float;
     float g = this->movementState->DoGetRotationSpeed();  // src: GUESS (low)
-    this->stateMovementRotationSpeedMultZ = IMovementState_NormalizeRotationSpeed((void*)this->movementState, g);  // retail: xmm1 = vfunc +0x30 result
+    this->stateMovementRotationSpeedMult.z = IMovementState_NormalizeRotationSpeed((void*)this->movementState, g);  // retail: xmm1 = vfunc +0x30 result
 }
 
 // sub_1407a2bc0  name: MovementHandlerAgentDirectControl::UpdateSmallDelta  // src: LE_MAP (?UpdateSmallDelta@MovementHandlerAgentDirectControl@@UAEXAAUMovementHandlerAgentUpdateDataSmallDelta@@@Z, matched by vtable slot 0x2 of MovementHandlerAgentDirectControl (+0x18))

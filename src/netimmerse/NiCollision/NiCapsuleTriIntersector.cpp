@@ -137,12 +137,12 @@ float NiCapsuleTriIntersector::Pseudodistance_140f46890(void* a2__p, void* a3__p
     const Vec3* a3 = (const Vec3*)a3__p;
     const NiCapsuleBV* src = this->capsule;
     BoundA b1;
-    b1.pos.x = src->capsuleOriginX;
-    b1.pos.y = src->capsuleOriginY;
-    b1.pos.z = src->capsuleOriginZ;
-    b1.ext[0] = src->capsuleDirectionX;
-    b1.ext[1] = src->capsuleDirectionY;
-    b1.ext[2] = src->capsuleDirectionZ;
+    b1.pos.x = src->capsuleOrigin.x;
+    b1.pos.y = src->capsuleOrigin.y;
+    b1.pos.z = src->capsuleOrigin.z;
+    b1.ext[0] = src->capsuleDirection.x;
+    b1.ext[1] = src->capsuleDirection.y;
+    b1.ext[2] = src->capsuleDirection.z;
 
     b1.pos.x += a4 * a2->x;
     b1.pos.y += a4 * a2->y;

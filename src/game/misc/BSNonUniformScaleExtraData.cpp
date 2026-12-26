@@ -43,7 +43,7 @@ extern "C" float DAT_1420ced80;
 void BSNonUniformScaleExtraData::LoadBinary(NiStream* ctx /* src: GUESS (medium) */) {
     SKD_FN(141004c50);
     this->NiExtraData::LoadBinary(ctx);
-    ReadNiPoint3(&this->scaleX, ctx);
+    ReadNiPoint3(&this->scale.x, ctx);
 }
 
 // sub_141004cb0  name: BSNonUniformScaleExtraData::SaveBinary  // src: FO4_PDB (BSNonUniformScaleExtraData::SaveBinary, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.753), agrees with candidate rank 1)
@@ -52,7 +52,7 @@ void BSNonUniformScaleExtraData::SaveBinary(NiStream* arStream /* name src: FO4_
     SKD_FN(141004cb0);
     this->NiExtraData::SaveBinary(arStream);
     // &this->unk18 is the same address as (char*)&this->unk18
-    return NiPoint3_SaveBinary(&this->scaleX, arStream);
+    return NiPoint3_SaveBinary(&this->scale.x, arStream);
 }
 
 // sub_141004cf0  name: BSNonUniformScaleExtraData::IsEqual  // src: LE_MAP (?IsEqual@BSNonUniformScaleExtraData@@UAE_NPAVNiObject@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1, Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
@@ -67,7 +67,7 @@ unsigned int BSNonUniformScaleExtraData::IsEqual_141004cf0(NiObject* apObject /*
     char defaultResult = 0;  // src: GUESS (low) (never written, returned on the fallthrough path)
     if (!typeMatches)
         candidate = 0;
-    if (isEqual && candidate && this->scaleX == candidate->scaleX && this->scaleY == candidate->scaleY && this->scaleZ == candidate->scaleZ)
+    if (isEqual && candidate && this->scale.x == candidate->scale.x && this->scale.y == candidate->scale.y && this->scale.z == candidate->scale.z)
         return 1;
     return (unsigned int)(unsigned char)(defaultResult);
 }
@@ -110,9 +110,9 @@ BSNonUniformScaleExtraData* BSNonUniformScaleExtraData::Create() {
     if (extra) {
         extra->Construct_140ef9a70();  // src: GUESS (low)
         *(void**)extra = BSNonUniformScaleExtraData_vftable;
-        extra->scaleX = g_Explosion_TestExplosionUnderWater_float;
-        extra->scaleY = g_Explosion_TestExplosionUnderWater_float_2;
-        extra->scaleZ = g_Explosion_TestExplosionUnderWater_float_3;
+        extra->scale.x = g_Explosion_TestExplosionUnderWater_float;
+        extra->scale.y = g_Explosion_TestExplosionUnderWater_float_2;
+        extra->scale.z = g_Explosion_TestExplosionUnderWater_float_3;
         NiExtraData_SetName(extra, BSNonUniformScaleExtraData_TagS);  // src: GUESS (low)
     } else {
         extra = 0;
@@ -136,9 +136,9 @@ BSNonUniformScaleExtraData* BSNonUniformScaleExtraData::Create_141004e60() {
         if (scaleExtra) {
             scaleExtra->Construct_140ef9a70();
             *(void**)scaleExtra = BSNonUniformScaleExtraData_vftable;
-            scaleExtra->scaleX = g_Explosion_TestExplosionUnderWater_float;
-            scaleExtra->scaleY = g_Explosion_TestExplosionUnderWater_float_2;
-            scaleExtra->scaleZ = g_Explosion_TestExplosionUnderWater_float_3;
+            scaleExtra->scale.x = g_Explosion_TestExplosionUnderWater_float;
+            scaleExtra->scale.y = g_Explosion_TestExplosionUnderWater_float_2;
+            scaleExtra->scale.z = g_Explosion_TestExplosionUnderWater_float_3;
             ((void* (*)(NiExtraData* a, void* name))NiExtraData_SetName)(scaleExtra, BSNonUniformScaleExtraData_TagS);
         } else {
             ret = 0;

@@ -150,11 +150,11 @@ NavMeshSearchSLPoint* NavMeshSearchSLPoint::Construct_1404f1170(float* arRequest
     SKD_FN(1404f1170);
     this->Construct();  // src: GUESS (low)
     *(void**)this = NavMeshSearchSLPoint_vftable;
-    *(unsigned long long*)&this->goalLocationX = 0;
-    *(unsigned long long*)&this->goalLocationZ = 0;
-    *(unsigned long long*)&this->rightUnitVectorY = 0;
-    *(unsigned long long*)&this->testStartPointX = 0;
-    *(unsigned int*)&this->testStartPointZ = 0;
+    *(unsigned long long*)&this->goalLocation.x = 0;
+    *(unsigned long long*)&this->goalLocation.z = 0;
+    *(unsigned long long*)&this->rightUnitVector.y = 0;
+    *(unsigned long long*)&this->testStartPoint.x = 0;
+    *(unsigned int*)&this->testStartPoint.z = 0;
     *(void**)&this->currentRequest = arRequest;
     *(void**)&this->badNodes = arBadNodeArray;
     *(void**)&this->highLevelSolution = arHighLevelSolution;
@@ -202,14 +202,14 @@ bool NavMeshSearchSLPoint::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
     float out[3];  // src: GUESS (high) result point
     *(unsigned long long*)&out[0] = 0;
     *(unsigned int*)&out[2] = 0;
-    if (!NavMeshSearchSLPoint_CheckPointOnGoalCircle((char*)this, &node->posX, origin, (char*)navmesh, out)) {
+    if (!NavMeshSearchSLPoint_CheckPointOnGoalCircle((char*)this, &node->pos.x, origin, (char*)navmesh, out)) {
         if (!(r > this->currentRequest->unkC0))
             return false;
         float *a, *b, *c;  // src: GUESS (medium) triangle vertex positions
         BSNavmesh_GetTriangleVertexPointers((char*)navmesh, tri, &a, &b, &c);
-        float ny = this->rightUnitVectorY;  // src: GUESS (medium) line direction y
-        float nx = this->rightUnitVectorX;  // src: GUESS (medium) line direction x
-        float nz = this->rightUnitVectorZ;  // src: GUESS (medium) line direction z
+        float ny = this->rightUnitVector.y;  // src: GUESS (medium) line direction y
+        float nx = this->rightUnitVector.x;  // src: GUESS (medium) line direction x
+        float nz = this->rightUnitVector.z;  // src: GUESS (medium) line direction z
         float d0 = (a[1] - py) * ny + (a[0] - px) * nx + (a[2] - pz) * nz;  // src: GUESS (low) projection
         float d1 = (b[1] - py) * ny + (b[0] - px) * nx + (b[2] - pz) * nz;  // src: GUESS (low) projection
         float mn = d0;  // src: GUESS (medium) min projection
@@ -222,9 +222,9 @@ bool NavMeshSearchSLPoint::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
         mx = mx > d2 ? mx : d2;
         if (mn >= 0.0f || !(mx > 0.0f))
             return false;
-        float sx = nx * mn + this->testStartPointX;  // src: GUESS (medium) segment start x
-        float sz = nz * mn + this->testStartPointZ;  // src: GUESS (medium) segment start z
-        float sy = ny * mn + this->testStartPointY;  // src: GUESS (medium) segment start y
+        float sx = nx * mn + this->testStartPoint.x;  // src: GUESS (medium) segment start x
+        float sz = nz * mn + this->testStartPoint.z;  // src: GUESS (medium) segment start z
+        float sy = ny * mn + this->testStartPoint.y;  // src: GUESS (medium) segment start y
         float dx = nx * mx - nx * mn;  // src: GUESS (low) segment vector
         float dy = ny * mx - ny * mn;  // src: GUESS (low) segment vector
         float dz = nz * mx - nz * mn;  // src: GUESS (low) segment vector
@@ -260,9 +260,9 @@ bool NavMeshSearchSLPoint::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
                 return false;
         }
     }
-    this->goalLocationX = out[0];
-    this->goalLocationY = out[1];
-    this->goalLocationZ = out[2];
+    this->goalLocation.x = out[0];
+    this->goalLocation.y = out[1];
+    this->goalLocation.z = out[2];
     return true;
 }
 
@@ -353,7 +353,7 @@ bool NavMeshSearchSLPoint::CheckPointOnGoalCircle(const float* a2, const float* 
     Struct_1404f14a0* ptr1d8 = this->currentRequest;
     float s2 = (f1f4 + ptr1d8->unkC0) * invDist;
 
-    float* p1c8 = &this->testStartPointX;
+    float* p1c8 = &this->testStartPoint.x;
     p1c8[0] = dx * s2;
     p1c8[1] = dy * s2;
     p1c8[2] = dz * s2;
@@ -390,9 +390,9 @@ bool NavMeshSearchSLPoint::CheckPointOnGoalCircle(const float* a2, const float* 
         nz = invCLen * cz;
     }
 
-    this->rightUnitVectorX = nz;
-    this->rightUnitVectorY = ny;
-    this->rightUnitVectorZ = nx;
+    this->rightUnitVector.x = nz;
+    this->rightUnitVector.y = ny;
+    this->rightUnitVector.z = nx;
 
     float r = this->currentRequest->unkC0;
     float rx = r * nx;
@@ -445,7 +445,7 @@ bool NavMeshSearchSLPoint::CheckPointOnGoalCircle(const float* a2, const float* 
 
     if (BSPathingLocation_GetNavMeshAndTriangle_b6f20(v64.data, &v71.p, &v69)) {
         BSNavmesh_IsPointInsideTriangle((BSNavmesh*)v71.p, v69, (const NiPoint3*)&v51, &v70);
-        if (v70 >= zero || !((v54.z - this->testStartPointZ) > zero)) {
+        if (v70 >= zero || !((v54.z - this->testStartPoint.z) > zero)) {
             v51.z = v51.z + v70;
             a5[0] = v51.x;
             a5[1] = v51.y;

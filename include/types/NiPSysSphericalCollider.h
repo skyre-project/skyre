@@ -103,9 +103,7 @@ struct NiPSysSphericalCollider : public NiPSysCollider {
     float radius;                             // 48  // src: GAMEBRYO_SRC +0x48 (old: unk48)
     float scaledRadius;                       // 4C  // src: FNV_XBOX_PDB +0x4C (old: unk4C)
     float radiusSq;                           // 50  // src: FNV_XBOX_PDB +0x50 (old: unk50)
-    float positionX;                          // 54  // src: FNV_XBOX_PDB +0x54 (old: unk54)
-    float positionY;                          // 58  // src: FNV_XBOX_PDB +0x58 (old: unk58)
-    float positionZ;                          // 5C  // src: FNV_XBOX_PDB +0x5C (old: unk5C)
+    clib::NiPoint3 position;                  // 54  NiPoint3  // src: FNV_XBOX_PDB +0x54 (old: unk54, unk58, unk5C)
     uint8_t lastColliderTransform[32];        // 60  std::uint8_t [0x20]  // src: FO4_PDB (confidence: high) NiPSysSphericalCollider::m_kLastColliderTransform (transform compared with the collider object's world transform)
     uint32_t cachedColliderRotate22;          // 80  std::uint32_t  // src: GUESS (confidence: medium) (last rotation element of the cached collider transform of 13 floats)
     uint32_t lastColliderTransformTranslateX; // 84  std::uint32_t  // src: FO4_PDB (confidence: high) NiPSysSphericalCollider::m_kLastColliderTransform.m_Translate.x (constructor sets it to minus FLT_MAX in both games)
@@ -142,9 +140,9 @@ static_assert(offsetof(NiPSysSphericalCollider, bounce) == 0x10, "NiPSysSpherica
 static_assert(offsetof(NiPSysSphericalCollider, spawnOnCollide) == 0x14, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, dieOnCollide) == 0x15, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, spawnModifier) == 0x18, "NiPSysSphericalCollider layout");
-static_assert(offsetof(NiPSysSphericalCollider, collisionPointX) == 0x20, "NiPSysSphericalCollider layout");
-static_assert(offsetof(NiPSysSphericalCollider, collisionPointY) == 0x24, "NiPSysSphericalCollider layout");
-static_assert(offsetof(NiPSysSphericalCollider, collisionPointZ) == 0x28, "NiPSysSphericalCollider layout");
+static_assert(offsetof(NiPSysSphericalCollider, collisionPoint.x) == 0x20, "NiPSysSphericalCollider layout");
+static_assert(offsetof(NiPSysSphericalCollider, collisionPoint.y) == 0x24, "NiPSysSphericalCollider layout");
+static_assert(offsetof(NiPSysSphericalCollider, collisionPoint.z) == 0x28, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, collisionTime) == 0x2C, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, manager) == 0x30, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, next) == 0x38, "NiPSysSphericalCollider layout");
@@ -152,9 +150,7 @@ static_assert(offsetof(NiPSysSphericalCollider, colliderObj) == 0x40, "NiPSysSph
 static_assert(offsetof(NiPSysSphericalCollider, radius) == 0x48, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, scaledRadius) == 0x4C, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, radiusSq) == 0x50, "NiPSysSphericalCollider layout");
-static_assert(offsetof(NiPSysSphericalCollider, positionX) == 0x54, "NiPSysSphericalCollider layout");
-static_assert(offsetof(NiPSysSphericalCollider, positionY) == 0x58, "NiPSysSphericalCollider layout");
-static_assert(offsetof(NiPSysSphericalCollider, positionZ) == 0x5C, "NiPSysSphericalCollider layout");
+static_assert(offsetof(NiPSysSphericalCollider, position) == 0x54, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, lastColliderTransform) == 0x60, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, cachedColliderRotate22) == 0x80, "NiPSysSphericalCollider layout");
 static_assert(offsetof(NiPSysSphericalCollider, lastColliderTransformTranslateX) == 0x84, "NiPSysSphericalCollider layout");

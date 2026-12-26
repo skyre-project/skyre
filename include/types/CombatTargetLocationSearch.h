@@ -46,9 +46,7 @@ struct CombatTargetLocationSearch : public CombatObject {
     uint32_t actorHandle;                     // 48  std::uint32_t  // src: FO4_PDB +0x48 (old: unk48)
     uint32_t targetHandle;                    // 4C  std::uint32_t  // src: FO4_PDB +0x4C (old: refHandle)
     uint32_t targetID;                        // 50  std::uint32_t  // src: FO4_PDB +0x50 (old: unk50)
-    float targetLocationX;                    // 54  // src: FO4_PDB +0x54 (old: unk54)
-    float targetLocationY;                    // 58  // src: FO4_PDB +0x58 (old: unk58)
-    float targetLocationZ;                    // 5C  // src: FO4_PDB +0x5C (old: unk5C)
+    clib::NiPoint3 targetLocation;            // 54  NiPoint3  // src: FO4_PDB +0x54 (old: unk54, unk58, unk5C)
     float distance;                           // 60  // src: FO4_PDB +0x60 (old: unk60)
     float actorSize;                          // 64  // src: FO4_PDB +0x64 (old: unk64)
     uint32_t state;                           // 68  std::uint32_t  // src: FO4_PDB +0x68 (old: unk68)
@@ -78,9 +76,7 @@ static_assert(offsetof(CombatTargetLocationSearch, goalLocationArray) == 0x30, "
 static_assert(offsetof(CombatTargetLocationSearch, actorHandle) == 0x48, "CombatTargetLocationSearch layout");
 static_assert(offsetof(CombatTargetLocationSearch, targetHandle) == 0x4C, "CombatTargetLocationSearch layout");
 static_assert(offsetof(CombatTargetLocationSearch, targetID) == 0x50, "CombatTargetLocationSearch layout");
-static_assert(offsetof(CombatTargetLocationSearch, targetLocationX) == 0x54, "CombatTargetLocationSearch layout");
-static_assert(offsetof(CombatTargetLocationSearch, targetLocationY) == 0x58, "CombatTargetLocationSearch layout");
-static_assert(offsetof(CombatTargetLocationSearch, targetLocationZ) == 0x5C, "CombatTargetLocationSearch layout");
+static_assert(offsetof(CombatTargetLocationSearch, targetLocation) == 0x54, "CombatTargetLocationSearch layout");
 static_assert(offsetof(CombatTargetLocationSearch, distance) == 0x60, "CombatTargetLocationSearch layout");
 static_assert(offsetof(CombatTargetLocationSearch, actorSize) == 0x64, "CombatTargetLocationSearch layout");
 static_assert(offsetof(CombatTargetLocationSearch, state) == 0x68, "CombatTargetLocationSearch layout");

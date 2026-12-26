@@ -117,12 +117,8 @@ struct bhkLiquidAction : public bhkUnaryAction {
     uint32_t neighborStrength;                // 2C  std::uint32_t  // src: FNV_XBOX_PDB +0x2C (old: unk2C)
     uint32_t initialStickForce;               // 30  std::uint32_t  // src: FNV_XBOX_PDB +0x30 (old: unk30)
     uint32_t stickStrength;                   // 34  std::uint32_t  // src: FNV_XBOX_PDB +0x34 (old: unk34)
-    float stickPointX;                        // 38  // src: FNV_XBOX_PDB +0x38 (old: unk38)
-    float stickPointY;                        // 3C  // src: FNV_XBOX_PDB +0x3C (old: unk3C)
-    float stickPointZ;                        // 40  // src: FNV_XBOX_PDB +0x40 (old: unk40)
-    float stickNormalX;                       // 44  // src: FNV_XBOX_PDB +0x44 (old: unk44)
-    float stickNormalY;                       // 48  // src: FNV_XBOX_PDB +0x48 (old: unk48)
-    float stickNormalZ;                       // 4C  // src: FNV_XBOX_PDB +0x4C (old: unk4C)
+    clib::NiPoint3 stickPoint;                // 38  NiPoint3  // src: FNV_XBOX_PDB +0x38 (old: unk38, unk3C, unk40)
+    clib::NiPoint3 stickNormal;               // 44  NiPoint3  // src: FNV_XBOX_PDB +0x44 (old: unk44, unk48, unk4C)
     int8_t firstUpdate;                       // 50  std::int8_t  // src: FNV_XBOX_PDB +0x50 (old: unk50)
     unsigned char _pad_51[0x7];
 
@@ -153,10 +149,6 @@ static_assert(offsetof(bhkLiquidAction, neighborDistance) == 0x28, "bhkLiquidAct
 static_assert(offsetof(bhkLiquidAction, neighborStrength) == 0x2C, "bhkLiquidAction layout");
 static_assert(offsetof(bhkLiquidAction, initialStickForce) == 0x30, "bhkLiquidAction layout");
 static_assert(offsetof(bhkLiquidAction, stickStrength) == 0x34, "bhkLiquidAction layout");
-static_assert(offsetof(bhkLiquidAction, stickPointX) == 0x38, "bhkLiquidAction layout");
-static_assert(offsetof(bhkLiquidAction, stickPointY) == 0x3C, "bhkLiquidAction layout");
-static_assert(offsetof(bhkLiquidAction, stickPointZ) == 0x40, "bhkLiquidAction layout");
-static_assert(offsetof(bhkLiquidAction, stickNormalX) == 0x44, "bhkLiquidAction layout");
-static_assert(offsetof(bhkLiquidAction, stickNormalY) == 0x48, "bhkLiquidAction layout");
-static_assert(offsetof(bhkLiquidAction, stickNormalZ) == 0x4C, "bhkLiquidAction layout");
+static_assert(offsetof(bhkLiquidAction, stickPoint) == 0x38, "bhkLiquidAction layout");
+static_assert(offsetof(bhkLiquidAction, stickNormal) == 0x44, "bhkLiquidAction layout");
 static_assert(offsetof(bhkLiquidAction, firstUpdate) == 0x50, "bhkLiquidAction layout");

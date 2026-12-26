@@ -54,9 +54,7 @@ struct CombatAreaRadius : public CombatArea {
     int8_t isEnabled;                         // 2C  std::int8_t  // src: GUESS (confidence: medium) (starts at 1, cleared when the reference is lost or the combatant flees)
     uint8_t isActive;                         // 2D  std::uint8_t  // src: GUESS (confidence: medium) (set from being at high process and not fleeing; saved as the active byte)
     unsigned char _pad_2E[0x2];
-    float locationX;                          // 30  // src: GUESS (confidence: medium) +0x30 (old: unk30)
-    float locationY;                          // 34  // src: GUESS (confidence: medium) +0x34 (old: unk34)
-    float locationZ;                          // 38  // src: GUESS (confidence: medium) +0x38 (old: unk38)
+    clib::NiPoint3 location;                  // 30  NiPoint3  // src: GUESS (confidence: medium) +0x30 (old: unk30, unk34, unk38)
     unsigned char _pad_3C[0x4];
     uint64_t locationSpace;                   // 40  std::uint64_t  // src: GUESS (confidence: medium) +0x40 (old: unk40)
     float combatAreaStandardRadius;           // 48  // src: EXE +0x48 (old: unk48)
@@ -82,8 +80,6 @@ static_assert(offsetof(CombatAreaRadius, updateTimer) == 0x20, "CombatAreaRadius
 static_assert(offsetof(CombatAreaRadius, priority) == 0x28, "CombatAreaRadius layout");
 static_assert(offsetof(CombatAreaRadius, isEnabled) == 0x2C, "CombatAreaRadius layout");
 static_assert(offsetof(CombatAreaRadius, isActive) == 0x2D, "CombatAreaRadius layout");
-static_assert(offsetof(CombatAreaRadius, locationX) == 0x30, "CombatAreaRadius layout");
-static_assert(offsetof(CombatAreaRadius, locationY) == 0x34, "CombatAreaRadius layout");
-static_assert(offsetof(CombatAreaRadius, locationZ) == 0x38, "CombatAreaRadius layout");
+static_assert(offsetof(CombatAreaRadius, location) == 0x30, "CombatAreaRadius layout");
 static_assert(offsetof(CombatAreaRadius, locationSpace) == 0x40, "CombatAreaRadius layout");
 static_assert(offsetof(CombatAreaRadius, combatAreaStandardRadius) == 0x48, "CombatAreaRadius layout");

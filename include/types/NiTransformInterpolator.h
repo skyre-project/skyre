@@ -140,9 +140,7 @@ struct NiTransformInterpolator : public NiKeyBasedInterpolator {
 
     // flat union member was: const NiTransformInterpolator_vtbl* vtbl;     // classhdr: vtable access
 
-    float transformValueTranslateX;           // 18  // src: GAMEBRYO_SRC +0x18 (old: unk18)
-    float transformValueTranslateY;           // 1C  // src: GAMEBRYO_SRC +0x1C (old: unk1C)
-    float transformValueTranslateZ;           // 20  // src: GAMEBRYO_SRC +0x20 (old: unk20)
+    clib::NiPoint3 transformValueTranslate;   // 18  NiPoint3  // src: GAMEBRYO_SRC +0x18 (old: unk18, unk1C, unk20)
     float transformValueRotateW;              // 24  // src: GAMEBRYO_SRC +0x24 (old: unk24)
     float transformValueRotateX;              // 28  // src: GAMEBRYO_SRC +0x28 (old: unk28)
     float transformValueRotateY;              // 2C  // src: GAMEBRYO_SRC +0x2C (old: unk2C)
@@ -176,9 +174,7 @@ static_assert(offsetof(NiTransformInterpolator, _refCount) == 0x08, "NiTransform
 static_assert(offsetof(NiTransformInterpolator, unk0C) == 0x0C, "NiTransformInterpolator layout");
 static_assert(offsetof(NiTransformInterpolator, lastTime) == 0x10, "NiTransformInterpolator layout");
 static_assert(offsetof(NiTransformInterpolator, pad14) == 0x14, "NiTransformInterpolator layout");
-static_assert(offsetof(NiTransformInterpolator, transformValueTranslateX) == 0x18, "NiTransformInterpolator layout");
-static_assert(offsetof(NiTransformInterpolator, transformValueTranslateY) == 0x1C, "NiTransformInterpolator layout");
-static_assert(offsetof(NiTransformInterpolator, transformValueTranslateZ) == 0x20, "NiTransformInterpolator layout");
+static_assert(offsetof(NiTransformInterpolator, transformValueTranslate) == 0x18, "NiTransformInterpolator layout");
 static_assert(offsetof(NiTransformInterpolator, transformValueRotateW) == 0x24, "NiTransformInterpolator layout");
 static_assert(offsetof(NiTransformInterpolator, transformValueRotateX) == 0x28, "NiTransformInterpolator layout");
 static_assert(offsetof(NiTransformInterpolator, transformValueRotateY) == 0x2C, "NiTransformInterpolator layout");

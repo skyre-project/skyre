@@ -161,11 +161,11 @@ void CombatAreaStandard::UpdateWatchedPosition() {
         }
         if (take) {
             Struct_14080f270_posData* posData = (Struct_14080f270_posData*)self->GetWorldLocation(&pos);  // src: GUESS (medium)
-            *(unsigned int*)&this->locationX = ((unsigned*)posData)[0];
-            *(unsigned int*)&this->locationY = *(unsigned*)&((clib::NiPoint3*)posData)->y;
+            *(unsigned int*)&this->location.x = ((unsigned*)posData)[0];
+            *(unsigned int*)&this->location.y = *(unsigned*)&((clib::NiPoint3*)posData)->y;
             unsigned posZ = *(unsigned*)&((clib::NiPoint3*)posData)->z;  // src: GUESS (medium)
             *(void**)&this->locationSpace = posData->unk10;
-            *(unsigned int*)&this->locationZ = posZ;
+            *(unsigned int*)&this->location.z = posZ;
         }
         this->combatAreaStandardRadius = held >= fCombatAreaStandardAttackedTime ? fCombatAreaStandardRadius : fCombatAreaStandardAttackedRadius;
         unsigned move = self->actorState1.lifeState & 0x1c0000;  // src: GUESS (medium)
@@ -184,10 +184,10 @@ void CombatAreaStandard::UpdateWatchedPosition() {
             else
                 this->combatAreaStandardRadius = fCombatAreaStandardFlyingRadiusMult * this->combatAreaStandardRadius;
             float tz = target->data.location.z;  // src: GUESS (medium)
-            float y = this->locationY;  // src: GUESS (medium)
-            this->locationX = this->locationX;
-            this->locationY = y;
-            this->locationZ = tz;
+            float y = this->location.y;  // src: GUESS (medium)
+            this->location.x = this->location.x;
+            this->location.y = y;
+            this->location.z = tz;
         }
     }
     *(float*)&this->updateTimer = AITimer_fTimer;
@@ -245,9 +245,9 @@ CombatAreaStandard* CombatAreaStandard::Construct_14080f1f0(CombatController* a2
     *(void**)this = vtbl_1419447f8;
     this->priority = 1;
     *(uint16_t*)&this->isEnabled = 0x101;
-    *(uint32_t*)&this->locationX = a3->x;
-    *(uint32_t*)&this->locationY = a3->y;
-    *(uint32_t*)&this->locationZ = a3->z;
+    *(uint32_t*)&this->location.x = a3->x;
+    *(uint32_t*)&this->location.y = a3->y;
+    *(uint32_t*)&this->location.z = a3->z;
     this->locationSpace = a3->unk10;
     *(void**)this = vtbl_1419448c8;
     this->combatAreaStandardRadius = radius;

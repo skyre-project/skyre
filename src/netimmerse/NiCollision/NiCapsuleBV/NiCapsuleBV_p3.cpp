@@ -89,13 +89,13 @@ bool NiCapsuleBV::CapsuleTriTestIntersect(float sweepT /* src: GUESS (medium) */
         }
     }
     if (dx == NiPoint3_ZERO[0] && dy == NiPoint3_ZERO[1] && dz == NiPoint3_ZERO[2]) {
-        result = NiSqrDistance_Compute_47490(&self->capsuleOriginX, tri, &n1, &dd, &n0);
+        result = NiSqrDistance_Compute_47490(&self->capsuleOrigin.x, tri, &n1, &dd, &n0);
     } else {
         float seg[11];  // src: GUESS (medium) segment buffer for the distance helper
-        __m128 v = _mm_loadu_ps(&self->capsuleOriginX);  // src: GUESS (low) segment start copy
+        __m128 v = _mm_loadu_ps(&self->capsuleOrigin.x);  // src: GUESS (low) segment start copy
         _mm_storeu_ps(seg, v);
-        seg[4] = self->capsuleDirectionY;
-        seg[5] = self->capsuleDirectionZ;
+        seg[4] = self->capsuleDirection.y;
+        seg[5] = self->capsuleDirection.z;
         seg[6] = dx * sweepT;
         seg[7] = dy * sweepT;
         seg[8] = dz * sweepT;

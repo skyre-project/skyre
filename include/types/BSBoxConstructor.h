@@ -34,9 +34,7 @@ struct BSBoxConstructor : public BSShapeConstructor {
 
     // flat union member was: const BSBoxConstructor_vtbl* vtbl;            // classhdr: vtable access
 
-    float extentsX;                           // 08  // src: FO4_PDB +0x8 (old: unk08)
-    float extentsY;                           // 0C  // src: FO4_PDB +0xC (old: unk0C)
-    float extentsZ;                           // 10  // src: FO4_PDB +0x10 (old: unk10)
+    clib::NiPoint3 extents;                   // 08  NiPoint3  // src: FO4_PDB +0x8 (old: unk08, unk0C, unk10)
     unsigned char _pad_14[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -46,6 +44,4 @@ struct BSBoxConstructor : public BSShapeConstructor {
 };
 
 static_assert(sizeof(BSBoxConstructor) == 0x18, "BSBoxConstructor layout");
-static_assert(offsetof(BSBoxConstructor, extentsX) == 0x08, "BSBoxConstructor layout");
-static_assert(offsetof(BSBoxConstructor, extentsY) == 0x0C, "BSBoxConstructor layout");
-static_assert(offsetof(BSBoxConstructor, extentsZ) == 0x10, "BSBoxConstructor layout");
+static_assert(offsetof(BSBoxConstructor, extents) == 0x08, "BSBoxConstructor layout");

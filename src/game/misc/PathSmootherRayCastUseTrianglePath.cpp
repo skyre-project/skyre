@@ -240,9 +240,9 @@ unsigned int PathSmootherRayCastUseTrianglePath::CheckSegmentAgainstNavMesh(floa
     unsigned char hit = CombatNavmeshSearchT_RaycastNavmesh_0c1d0(f.p17, t.v32, f.p25, segment);  // src: GUESS (medium)
     if (hit) {
         if (((Struct_14120ae00_triangle*)segment->triangle)->unk28 + ((long long)segment->triangleIndex << 4)) {
-            float dx = segment->posX - f.v26;
-            float dy = segment->posY - f.v27;
-            float dz = segment->posZ - f.v28;
+            float dx = segment->pos.x - f.v26;
+            float dy = segment->pos.y - f.v27;
+            float dz = segment->pos.z - f.v28;
             float s = (dy * dy + dx * dx) + dz * dz;
             float segLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s)));  // src: GUESS (medium)
             float weighted = f.v31 ? f.v30 * segLen : 1.0f * segLen;  // src: GUESS (medium)

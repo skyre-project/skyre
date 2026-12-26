@@ -503,8 +503,8 @@ unsigned int NavMeshSearchLOS::IsGoalNode(char* apNode /* name src: FO4_PDB */) 
         float radiusSq = radius * radius;  // src: GUESS (medium)
         unsigned i = 0;  // src: GUESS (low)
         for (;;) {
-            float dy = cand->posY - *(float*)(points + 12ull * i + 4);  // src: GUESS (low)
-            float dx = cand->posX - *(float*)(points + 12ull * i);  // src: GUESS (low)
+            float dy = cand->pos.y - *(float*)(points + 12ull * i + 4);  // src: GUESS (low)
+            float dx = cand->pos.x - *(float*)(points + 12ull * i);  // src: GUESS (low)
             if ((dy * dy + dx * dx) < radiusSq) break;
             i = i + 1;
             if (i >= pointCount) return 1;
@@ -522,9 +522,9 @@ L6:
 L17:
     if (!this->lastValidNode && (cand->navTriangleIndex != this->startNodeTriangle || cand->target != this->startNodeNavMesh)) {
         float* center = &((Struct_1404efae0_unk188*)this->LOSMap)->unk60;  // src: GUESS (medium)
-        float dy = center[1] - cand->posY;  // src: GUESS (low)
-        float dx = center[0] - cand->posX;  // src: GUESS (low)
-        float dz = center[2] - cand->posZ;  // src: GUESS (low)
+        float dy = center[1] - cand->pos.y;  // src: GUESS (low)
+        float dx = center[0] - cand->pos.x;  // src: GUESS (low)
+        float dz = center[2] - cand->pos.z;  // src: GUESS (low)
         float distSq = (dy * dy + dx * dx) + dz * dz;  // src: GUESS (medium)
         if (distSq < this->closestNodeDistanceSquared) {
             this->closestNodeDistanceSquared = distSq;

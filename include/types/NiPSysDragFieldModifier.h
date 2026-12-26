@@ -103,9 +103,7 @@ struct NiPSysDragFieldModifier : public NiPSysFieldModifier {
 
     uint8_t useDirection;                     // 50  std::uint8_t  // src: GAMEBRYO_SRC +0x50 (old: unk50)
     unsigned char _pad_51[0x3];
-    float directionX;                         // 54  // src: GAMEBRYO_SRC +0x54 (old: unk54)
-    float directionY;                         // 58  // src: GAMEBRYO_SRC +0x58 (old: unk58)
-    float directionZ;                         // 5C  // src: GAMEBRYO_SRC +0x5C (old: unk5C)
+    clib::NiPoint3 direction;                 // 54  NiPoint3  // src: GAMEBRYO_SRC +0x54 (old: unk54, unk58, unk5C)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void LoadBinary_140fab8e0(NiStream* stream /* src: GUESS (medium) */); // sub_140fab8e0
@@ -134,6 +132,4 @@ static_assert(offsetof(NiPSysDragFieldModifier, useMaxDistance) == 0x40, "NiPSys
 static_assert(offsetof(NiPSysDragFieldModifier, maxDistance) == 0x44, "NiPSysDragFieldModifier layout");
 static_assert(offsetof(NiPSysDragFieldModifier, maxDistanceSqr) == 0x48, "NiPSysDragFieldModifier layout");
 static_assert(offsetof(NiPSysDragFieldModifier, useDirection) == 0x50, "NiPSysDragFieldModifier layout");
-static_assert(offsetof(NiPSysDragFieldModifier, directionX) == 0x54, "NiPSysDragFieldModifier layout");
-static_assert(offsetof(NiPSysDragFieldModifier, directionY) == 0x58, "NiPSysDragFieldModifier layout");
-static_assert(offsetof(NiPSysDragFieldModifier, directionZ) == 0x5C, "NiPSysDragFieldModifier layout");
+static_assert(offsetof(NiPSysDragFieldModifier, direction) == 0x54, "NiPSysDragFieldModifier layout");

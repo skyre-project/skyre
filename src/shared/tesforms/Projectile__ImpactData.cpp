@@ -285,9 +285,9 @@ int Projectile__ImpactData::FindClosestBone() {
             NiNode* resolved = TESObjectREFR_Get3D2(target);  // src: GUESS (low)
             if (resolved) {
                 float vec[8];  // src: GUESS (low) (negated xyz components, only the first three are written)
-                float negZ = -self->normalZ;  // src: GUESS (low)
-                float negY = -self->normalY;  // src: GUESS (low)
-                vec[0] = -self->normalX;
+                float negZ = -self->normal.z;  // src: GUESS (low)
+                float negY = -self->normal.y;  // src: GUESS (low)
+                vec[0] = -self->normal.x;
                 vec[1] = negY;
                 vec[2] = negZ;
                 NiNode* result = Actor_GetClosestBone(target, self, vec);  // src: GUESS (low)

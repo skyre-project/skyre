@@ -633,9 +633,9 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                         vy = ctx->unk2C - dy;
                         vx = ctx->unk28 - dx;
                     } else {
-                        vz = this->startLocationLocationZ - dz;
-                        vy = this->startLocationLocationY - dy;
-                        vx = this->startLocationLocationX - dx;
+                        vz = this->startLocationLocation.z - dz;
+                        vy = this->startLocationLocation.y - dy;
+                        vx = this->startLocationLocation.x - dx;
                     }
 
                     float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((vx * vx + vy * vy) + vz * vz)));
@@ -772,7 +772,7 @@ TeleportDoorSearch* TeleportDoorSearch::DeletingDtor(char flags /* src: GUESS (m
     }
     BSTArrayBase_dtor_e0ca0(&this->spaceDoors.size);
     BSTArrayHeapAllocator_dtor(&this->spaceDoors);
-    BSPathingLocation_dtor_b6ab0(&this->startLocationLocationX);  // src: GUESS (low)
+    BSPathingLocation_dtor_b6ab0(&this->startLocationLocation.x);  // src: GUESS (low)
     this->Destruct_1404e5920();  // src: GUESS (low)
     // bit 0 set: free the object (size 0x1e0)
     if (flags & 1)

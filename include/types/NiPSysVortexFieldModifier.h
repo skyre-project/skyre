@@ -100,9 +100,7 @@ struct NiPSysVortexFieldModifier : public NiPSysFieldModifier {
 
     // flat union member was: const NiPSysVortexFieldModifier_vtbl* vtbl;   // classhdr: vtable access
 
-    float directionX;                         // 50  // src: GAMEBRYO_SRC +0x50 (old: unk50)
-    float directionY;                         // 54  // src: GAMEBRYO_SRC +0x54 (old: unk54)
-    float directionZ;                         // 58  // src: GAMEBRYO_SRC +0x58 (old: unk58)
+    clib::NiPoint3 direction;                 // 50  NiPoint3  // src: GAMEBRYO_SRC +0x50 (old: unk50, unk54, unk58)
     unsigned char _pad_5C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -130,6 +128,4 @@ static_assert(offsetof(NiPSysVortexFieldModifier, attenuation) == 0x3C, "NiPSysV
 static_assert(offsetof(NiPSysVortexFieldModifier, useMaxDistance) == 0x40, "NiPSysVortexFieldModifier layout");
 static_assert(offsetof(NiPSysVortexFieldModifier, maxDistance) == 0x44, "NiPSysVortexFieldModifier layout");
 static_assert(offsetof(NiPSysVortexFieldModifier, maxDistanceSqr) == 0x48, "NiPSysVortexFieldModifier layout");
-static_assert(offsetof(NiPSysVortexFieldModifier, directionX) == 0x50, "NiPSysVortexFieldModifier layout");
-static_assert(offsetof(NiPSysVortexFieldModifier, directionY) == 0x54, "NiPSysVortexFieldModifier layout");
-static_assert(offsetof(NiPSysVortexFieldModifier, directionZ) == 0x58, "NiPSysVortexFieldModifier layout");
+static_assert(offsetof(NiPSysVortexFieldModifier, direction) == 0x50, "NiPSysVortexFieldModifier layout");

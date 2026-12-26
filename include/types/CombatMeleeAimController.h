@@ -66,9 +66,9 @@ static_assert(sizeof(CombatMeleeAimController) == 0x58, "CombatMeleeAimControlle
 static_assert(offsetof(CombatMeleeAimController, _refCount) == 0x08, "CombatMeleeAimController layout");
 static_assert(offsetof(CombatMeleeAimController, unk0C) == 0x0C, "CombatMeleeAimController layout");
 static_assert(offsetof(CombatMeleeAimController, unk10) == 0x10, "CombatMeleeAimController layout");
-static_assert(offsetof(CombatMeleeAimController, targetLocationX) == 0x18, "CombatMeleeAimController layout");
-static_assert(offsetof(CombatMeleeAimController, targetLocationY) == 0x1C, "CombatMeleeAimController layout");
-static_assert(offsetof(CombatMeleeAimController, targetLocationZ) == 0x20, "CombatMeleeAimController layout");
+static_assert(offsetof(CombatMeleeAimController, targetLocation.x) == 0x18, "CombatMeleeAimController layout");
+static_assert(offsetof(CombatMeleeAimController, targetLocation.y) == 0x1C, "CombatMeleeAimController layout");
+static_assert(offsetof(CombatMeleeAimController, targetLocation.z) == 0x20, "CombatMeleeAimController layout");
 static_assert(offsetof(CombatMeleeAimController, combatController) == 0x28, "CombatMeleeAimController layout");
 static_assert(offsetof(CombatMeleeAimController, targetHandle) == 0x30, "CombatMeleeAimController layout");
 static_assert(offsetof(CombatMeleeAimController, priority) == 0x34, "CombatMeleeAimController layout");

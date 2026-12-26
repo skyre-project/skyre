@@ -220,9 +220,9 @@ NiObject* NiPSysBombModifier::CreateClone(void* cloning__p /* src: GUESS (low) *
     TagScope scope(0x42);
     NiPSysBombModifier_140fa6b80* clone = new NiPSysBombModifier_140fa6b80();  // src: GUESS (high)
     this->CopyMembers((NiPSysModifier*)clone, cloning);  // src: GUESS (low)
-    clone->f38 = this->bombAxisX;
-    clone->f3c = this->bombAxisY;
-    clone->f40 = this->bombAxisZ;
+    clone->f38 = this->bombAxis.x;
+    clone->f3c = this->bombAxis.y;
+    clone->f40 = this->bombAxis.z;
     clone->u44 = *(unsigned int*)&this->decay;
     clone->u48 = *(unsigned int*)&this->deltaV;
     clone->u4c = this->decayType;
@@ -236,7 +236,7 @@ void NiPSysBombModifier::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fa6d00);
     this->NiPSysModifier::LoadBinary(stream);
     NiStream_ReadLinkID((char*)stream);
-    ReadNiPoint3((char*)&this->bombAxisX, stream);  // ReadNiPoint3 into unk38
+    ReadNiPoint3((char*)&this->bombAxis, stream);  // ReadNiPoint3 into unk38
     NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)
     int size = 4;  // src: GUESS (medium)
     unsigned int value;  // src: GUESS (medium)
@@ -275,7 +275,7 @@ void NiPSysBombModifier::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140fa6e60);
     this->NiPSysModifier::SaveBinary(kStream);
     kStream->SaveLinkID(this->bombObj);
-    NiPoint3_SaveBinary((char*)&this->bombAxisX, kStream);
+    NiPoint3_SaveBinary((char*)&this->bombAxis, kStream);
     NiBinaryStream* ioStream = kStream->oStr;  // src: GUESS (medium)
     int size = 4;  // in/out byte count for the write call (src: GUESS (low))
     int written = (((int (*)(char*, char*, int, int*, int))ioStream->_writeFn))((char*)ioStream, (char*)&this->decay, 4, &size, 1);  // src: GUESS (medium)
@@ -312,7 +312,7 @@ bool NiPSysBombModifier::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
     } else if (otherNode) {
         return false;
     }
-    return other->bombAxisX == this->bombAxisX && other->bombAxisY == this->bombAxisY && other->bombAxisZ == this->bombAxisZ && other->decay == this->decay && other->deltaV == this->deltaV && this->decayType == other->decayType && this->symmType == other->symmType;
+    return other->bombAxis.x == this->bombAxis.x && other->bombAxis.y == this->bombAxis.y && other->bombAxis.z == this->bombAxis.z && other->decay == this->decay && other->deltaV == this->deltaV && this->decayType == other->decayType && this->symmType == other->symmType;
 }
 
 // sub_140fa7100  name: NiPSysBombModifier::NiPSysBombModifier  // src: GUESS (confidence: medium) (ctor stores vtable and fields, base init via BSFixedString)
@@ -326,9 +326,9 @@ NiPSysBombModifier* NiPSysBombModifier::Construct_140fa7100(const char* name /* 
     }
     (*(void**)this) = NiPSysBombModifier_vftable;
     *(long long*)&this->bombObj = nodeRef;
-    *(unsigned int*)&this->bombAxisX = triple[0];
-    *(unsigned int*)&this->bombAxisY = triple[1];
-    *(unsigned int*)&this->bombAxisZ = triple[2];
+    *(unsigned int*)&this->bombAxis.x = triple[0];
+    *(unsigned int*)&this->bombAxis.y = triple[1];
+    *(unsigned int*)&this->bombAxis.z = triple[2];
     this->decay = *(float*)&bits44;
     this->deltaV = *(float*)&bits48;
     this->decayType = unk4C;
@@ -343,9 +343,9 @@ char NiPSysBombModifier::Update(float time /* src: GUESS (medium) */, NiPSysData
     float pos_x = *(float*)NiPoint3_ZERO;
     float pos_y = *(float*)g_HighProcessData_ctor_float;
     float pos_z = *(float*)g_HighProcessData_ctor_float_2;
-    float dir_x = this->bombAxisX;
-    float dir_y = this->bombAxisY;
-    float dir_z = this->bombAxisZ;
+    float dir_x = this->bombAxis.x;
+    float dir_y = this->bombAxis.y;
+    float dir_z = this->bombAxis.z;
 
     if (particleData->active != 0) {
         Struct_140fa71b0_fieldObj* fieldObj = (Struct_140fa71b0_fieldObj*)this->bombObj;
@@ -382,9 +382,9 @@ char NiPSysBombModifier::Update(float time /* src: GUESS (medium) */, NiPSysData
 
             NiTransform_times((float*)&invSys, (float*)&relTr, (float*)&fieldTr);
 
-            float ly = this->bombAxisY;
-            float lx = this->bombAxisX;
-            float lz = this->bombAxisZ;
+            float ly = this->bombAxis.y;
+            float lx = this->bombAxis.x;
+            float lz = this->bombAxis.z;
 
             pos_x = relTr.t[0];
             pos_y = relTr.t[1];
@@ -527,9 +527,9 @@ NiPSysBombModifier* NiPSysBombModifier::Construct_140fa78d0() {
     this->Construct_140fa12b0();
     (*(void**)this) = NiPSysBombModifier_vftable;
     this->bombObj = 0;
-    this->bombAxisX = g_BSCubeMapCamera_SetFace_float;
-    this->bombAxisY = g_BSCubeMapCamera_SetFace_float_2;
-    this->bombAxisZ = g_BSCubeMapCamera_SetFace_float_3;
+    this->bombAxis.x = g_BSCubeMapCamera_SetFace_float;
+    this->bombAxis.y = g_BSCubeMapCamera_SetFace_float_2;
+    this->bombAxis.z = g_BSCubeMapCamera_SetFace_float_3;
     // 8-byte zero stores cover the unk44/unk48 and unk4C/unk50 pairs
     *(unsigned long long*)&this->decay = 0;
     *(unsigned long long*)&this->decayType = 0;
@@ -608,9 +608,9 @@ NiPSysBombModifier* NiPSysBombModifier::Create() {
         ((NiPSysModifier * (*)(NiPSysModifier * self)) NiPSysModifier_ctor_a12b0)((NiPSysModifier*)p);
         *(void**)p = NiPSysBombModifier_vftable;
         ((NiPSysBombModifier*)p)->bombObj = nullptr;
-        ((NiPSysBombModifier*)p)->bombAxisX = g_BSCubeMapCamera_SetFace_float;  // src: GUESS (confidence: medium) (read off the code: member NiPSysBombModifier)
-        ((NiPSysBombModifier*)p)->bombAxisY = g_BSCubeMapCamera_SetFace_float_2;
-        ((NiPSysBombModifier*)p)->bombAxisZ = g_BSCubeMapCamera_SetFace_float_3;
+        ((NiPSysBombModifier*)p)->bombAxis.x = g_BSCubeMapCamera_SetFace_float;  // src: GUESS (confidence: medium) (read off the code: member NiPSysBombModifier)
+        ((NiPSysBombModifier*)p)->bombAxis.y = g_BSCubeMapCamera_SetFace_float_2;
+        ((NiPSysBombModifier*)p)->bombAxis.z = g_BSCubeMapCamera_SetFace_float_3;
         *(unsigned long long*)p->unk44 = 0;
         *(unsigned long long*)p->unk4C = 0;
         return (NiPSysBombModifier*)p;

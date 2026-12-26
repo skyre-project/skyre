@@ -43,8 +43,8 @@ void* BGSPrimitiveSphere::CreateMultiBoundSphere() {
         float radius = this->sphereRadius;  // src: GUESS (medium) sphere radius
         obj->BSMultiBoundShape::Construct();  // src: GUESS (low)
         *(char**)obj = BSMultiBoundSphere_vftable;
-        *(void**)&obj->centerX = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
-        *(int*)&obj->centerZ = 0;
+        *(void**)&obj->center.x = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
+        *(int*)&obj->center.z = 0;
         obj->radius = radius;
     } else {
         obj = 0;

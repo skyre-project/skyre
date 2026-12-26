@@ -110,12 +110,8 @@ struct BSMultiBoundCapsule : public BSMultiBoundShape {
 
     // flat union member was: const BSMultiBoundCapsule_vtbl* vtbl;         // classhdr: vtable access
 
-    float pointAX;                            // 18  // src: FNV_XBOX_PDB +0x18 (old: unk18)
-    float pointAY;                            // 1C  // src: FNV_XBOX_PDB +0x1C (old: unk1C)
-    float pointAZ;                            // 20  // src: FNV_XBOX_PDB +0x20 (old: unk20)
-    float pointBX;                            // 24  // src: FNV_XBOX_PDB +0x24 (old: unk24)
-    float pointBY;                            // 28  // src: FNV_XBOX_PDB +0x28 (old: unk28)
-    float pointBZ;                            // 2C  // src: FNV_XBOX_PDB +0x2C (old: unk2C)
+    clib::NiPoint3 pointA;                    // 18  NiPoint3  // src: FNV_XBOX_PDB +0x18 (old: unk18, unk1C, unk20)
+    clib::NiPoint3 pointB;                    // 24  NiPoint3  // src: FNV_XBOX_PDB +0x24 (old: unk24, unk28, unk2C)
     float radius;                             // 30  // src: FNV_XBOX_PDB +0x30 (old: unk30)
     unsigned char _pad_34[0x4];
 
@@ -133,10 +129,6 @@ static_assert(offsetof(BSMultiBoundCapsule, _refCount) == 0x08, "BSMultiBoundCap
 static_assert(offsetof(BSMultiBoundCapsule, unk0C) == 0x0C, "BSMultiBoundCapsule layout");
 static_assert(offsetof(BSMultiBoundCapsule, cullResult) == 0x10, "BSMultiBoundCapsule layout");
 static_assert(offsetof(BSMultiBoundCapsule, pad14) == 0x14, "BSMultiBoundCapsule layout");
-static_assert(offsetof(BSMultiBoundCapsule, pointAX) == 0x18, "BSMultiBoundCapsule layout");
-static_assert(offsetof(BSMultiBoundCapsule, pointAY) == 0x1C, "BSMultiBoundCapsule layout");
-static_assert(offsetof(BSMultiBoundCapsule, pointAZ) == 0x20, "BSMultiBoundCapsule layout");
-static_assert(offsetof(BSMultiBoundCapsule, pointBX) == 0x24, "BSMultiBoundCapsule layout");
-static_assert(offsetof(BSMultiBoundCapsule, pointBY) == 0x28, "BSMultiBoundCapsule layout");
-static_assert(offsetof(BSMultiBoundCapsule, pointBZ) == 0x2C, "BSMultiBoundCapsule layout");
+static_assert(offsetof(BSMultiBoundCapsule, pointA) == 0x18, "BSMultiBoundCapsule layout");
+static_assert(offsetof(BSMultiBoundCapsule, pointB) == 0x24, "BSMultiBoundCapsule layout");
 static_assert(offsetof(BSMultiBoundCapsule, radius) == 0x30, "BSMultiBoundCapsule layout");

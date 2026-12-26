@@ -205,9 +205,9 @@ unsigned long long* SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor::sub_14
                         bhkRigidBody* body = (bhkRigidBody*)entry->unk18;
                         if (body) {
                             float f = TESHavokUtilities_ScaleGameplayImpulseForce(this->magnitude, body, false);
-                            float z = f * this->impulseAxisZ;
-                            float y = f * this->impulseAxisY;
-                            float x = f * this->impulseAxisX;
+                            float z = f * this->impulseAxis.z;
+                            float y = f * this->impulseAxis.y;
+                            float x = f * this->impulseAxis.x;
                             // hkVector4: 16-byte aligned like retail's [rbp-0x40]; the motion's applyLinearImpulse
                             // (sub_140b4f610) loads it with movaps -> #GP on an 8-aligned slot (GallowsRock01)
                             __declspec(align(16)) float vec[4];
@@ -248,11 +248,11 @@ bool SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor::sub_140a43f50(void* t
         return false;
     if (!sub_1409d1ad0(target, &this->refHandle[0]))
         return false;
-    if (BinaryWriter_WriteFloat(target, this->impulseAxisX) != 0)
+    if (BinaryWriter_WriteFloat(target, this->impulseAxis.x) != 0)
         return false;
-    if (BinaryWriter_WriteFloat(target, this->impulseAxisY) != 0)
+    if (BinaryWriter_WriteFloat(target, this->impulseAxis.y) != 0)
         return false;
-    if (BinaryWriter_WriteFloat(target, this->impulseAxisZ) != 0)
+    if (BinaryWriter_WriteFloat(target, this->impulseAxis.z) != 0)
         return false;
     if (BinaryWriter_WriteFloat(target, this->magnitude) != 0)
         return false;
@@ -275,19 +275,19 @@ unsigned int SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor::Load(char* st
         goto L16;
     if (((BSStorage*)stream)->Read(4, (void*)&f14))
         goto L16;
-    this->impulseAxisX = f14;
+    this->impulseAxis.x = f14;
     if (((Struct_140a43fe0_stream*)stream)->unk0C)
-        *(unsigned int*)&this->impulseAxisX = _byteswap_ulong((*(unsigned*)&this->impulseAxisX));
+        *(unsigned int*)&this->impulseAxis.x = _byteswap_ulong((*(unsigned*)&this->impulseAxis.x));
     if (((BSStorage*)stream)->Read(4, (void*)&f18))
         goto L16;
-    this->impulseAxisY = f18;
+    this->impulseAxis.y = f18;
     if (((Struct_140a43fe0_stream*)stream)->unk0C)
-        *(unsigned int*)&this->impulseAxisY = _byteswap_ulong((*(unsigned*)&this->impulseAxisY));
+        *(unsigned int*)&this->impulseAxis.y = _byteswap_ulong((*(unsigned*)&this->impulseAxis.y));
     if (((BSStorage*)stream)->Read(4, (void*)&f1C))
         goto L16;
-    this->impulseAxisZ = f1C;
+    this->impulseAxis.z = f1C;
     if (((Struct_140a43fe0_stream*)stream)->unk0C)
-        *(unsigned int*)&this->impulseAxisZ = _byteswap_ulong((*(unsigned*)&this->impulseAxisZ));
+        *(unsigned int*)&this->impulseAxis.z = _byteswap_ulong((*(unsigned*)&this->impulseAxis.z));
     if (((BSStorage*)stream)->Read(4, (void*)&f20))
         goto L16;
     this->magnitude = f20;

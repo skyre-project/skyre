@@ -14,7 +14,7 @@ extern "C" void sub_140fbc7d0(NiPSysVortexFieldModifier* self /* src: GUESS (hig
     using namespace ni_particles;
     const clib::NiTransform fieldToSystem = FieldToSystem(*self);
     const Point3 fieldPosition = fieldToSystem.translate;
-    const Point3 axis = Unitized(Rotate(fieldToSystem.rotate, (const Point3&)self->directionX));
+    const Point3 axis = Unitized(Rotate(fieldToSystem.rotate, (const Point3&)self->direction));
     // the engine squares the maximum distance but compares it with a distance that is not squared
     const float maxDistance = self->maxDistance * self->maxDistance;
     for (unsigned short i = 0; i < data->active; ++i) {

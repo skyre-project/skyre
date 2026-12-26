@@ -86,9 +86,9 @@ extern "C" unsigned int sub_140982bc0(_A0xd9af04ff__StatsStarSelector* self /* s
         outZ = (y * self->unk3C + x * self->unk38) + z * self->unk40;
     }
 
-    float dz = outZ - self->originX;  // src: GUESS (low)
-    float dx = outX - self->originY;  // src: GUESS (low)
-    float dy = outY - self->originZ;  // src: GUESS (low)
+    float dz = outZ - self->origin.x;  // src: GUESS (low)
+    float dx = outX - self->origin.y;  // src: GUESS (low)
+    float dy = outY - self->origin.z;  // src: GUESS (low)
     float lenSq = (dx * dx + dz * dz) + dy * dy;  // src: GUESS (medium)
     float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));  // src: GUESS (medium)
     float nx;  // src: GUESS (low)

@@ -105,9 +105,7 @@ struct NiPSysRotationModifier : public NiPSysModifier {
     float initialRotSpeedVar;                 // 34  // src: GAMEBRYO_SRC +0x34 (old: unk34)
     float initialRotAngle;                    // 38  // src: GAMEBRYO_SRC +0x38 (old: unk38)
     float initialRotAngleVar;                 // 3C  // src: GAMEBRYO_SRC +0x3C (old: unk3C)
-    float initialAxisX;                       // 40  // src: GAMEBRYO_SRC +0x40 (old: unk40)
-    float initialAxisY;                       // 44  // src: GAMEBRYO_SRC +0x44 (old: unk44)
-    float initialAxisZ;                       // 48  // src: GAMEBRYO_SRC +0x48 (old: unk48)
+    clib::NiPoint3 initialAxis;               // 40  NiPoint3  // src: GAMEBRYO_SRC +0x40 (old: unk40, unk44, unk48)
     uint8_t randomInitialAxis;                // 4C  std::uint8_t  // src: GAMEBRYO_SRC +0x4C (old: unk4C)
     uint8_t randomRotSpeedSign;               // 4D  std::uint8_t  // src: GAMEBRYO_SRC +0x4D (old: unk4D)
     unsigned char _pad_4E[0x2];
@@ -137,8 +135,6 @@ static_assert(offsetof(NiPSysRotationModifier, initialRotSpeed) == 0x30, "NiPSys
 static_assert(offsetof(NiPSysRotationModifier, initialRotSpeedVar) == 0x34, "NiPSysRotationModifier layout");
 static_assert(offsetof(NiPSysRotationModifier, initialRotAngle) == 0x38, "NiPSysRotationModifier layout");
 static_assert(offsetof(NiPSysRotationModifier, initialRotAngleVar) == 0x3C, "NiPSysRotationModifier layout");
-static_assert(offsetof(NiPSysRotationModifier, initialAxisX) == 0x40, "NiPSysRotationModifier layout");
-static_assert(offsetof(NiPSysRotationModifier, initialAxisY) == 0x44, "NiPSysRotationModifier layout");
-static_assert(offsetof(NiPSysRotationModifier, initialAxisZ) == 0x48, "NiPSysRotationModifier layout");
+static_assert(offsetof(NiPSysRotationModifier, initialAxis) == 0x40, "NiPSysRotationModifier layout");
 static_assert(offsetof(NiPSysRotationModifier, randomInitialAxis) == 0x4C, "NiPSysRotationModifier layout");
 static_assert(offsetof(NiPSysRotationModifier, randomRotSpeedSign) == 0x4D, "NiPSysRotationModifier layout");

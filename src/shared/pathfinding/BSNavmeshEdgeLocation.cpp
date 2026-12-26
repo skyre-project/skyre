@@ -75,7 +75,7 @@ int BSNavmeshEdgeLocation::Print(char* apBuffer /* name src: FO4_PDB */, unsigne
                                navId,
                                (int)navPoint->triangle,
                                navPoint->edgeIndex,
-                               (double)navPoint->locationX,
-                               (double)navPoint->locationY,
-                               (double)navPoint->locationZ);
+                               (double)navPoint->location.x,
+                               (double)navPoint->location.y,
+                               (double)navPoint->location.z);
 }

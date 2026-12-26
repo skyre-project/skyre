@@ -42,9 +42,7 @@ struct PathingRequestFlyHover : public PathingRequestFly {
 
     // flat union member was: const PathingRequestFlyHover_vtbl* vtbl;      // classhdr: vtable access
 
-    float hoverLocationX;                     // 128  // src: FO4_PDB (confidence: high) PathingRequestFlyHover::HoverLocation.x (first of three floats saved before the goal array)
-    float hoverLocationY;                     // 12C  // src: FO4_PDB (confidence: high) PathingRequestFlyHover::HoverLocation.y (second float in the same order)
-    float hoverLocationZ;                     // 130  // src: FO4_PDB (confidence: high) PathingRequestFlyHover::HoverLocation.z (third float in the same order)
+    clib::NiPoint3 hoverLocation;             // 128  NiPoint3  // src: FO4_PDB (confidence: high) PathingRequestFlyHover::HoverLocation (x: first of three floats saved before the goal array; y: second float in the same order; z: third float in the same order)
     unsigned char _pad_134[0x4];
     clib::BSTArray<void> prospectiveGoalsA;   // 138  BSTArray<void>  // src: FO4_PDB +0x138 (old: unk138)
 
@@ -75,7 +73,5 @@ static_assert(offsetof(PathingRequestFlyHover, keepsGroundClearance) == 0x114, "
 static_assert(offsetof(PathingRequestFlyHover, heightOffsetMin) == 0x118, "PathingRequestFlyHover layout");
 static_assert(offsetof(PathingRequestFlyHover, heightOffsetMax) == 0x11C, "PathingRequestFlyHover layout");
 static_assert(offsetof(PathingRequestFlyHover, useHeightOffset) == 0x120, "PathingRequestFlyHover layout");
-static_assert(offsetof(PathingRequestFlyHover, hoverLocationX) == 0x128, "PathingRequestFlyHover layout");
-static_assert(offsetof(PathingRequestFlyHover, hoverLocationY) == 0x12C, "PathingRequestFlyHover layout");
-static_assert(offsetof(PathingRequestFlyHover, hoverLocationZ) == 0x130, "PathingRequestFlyHover layout");
+static_assert(offsetof(PathingRequestFlyHover, hoverLocation) == 0x128, "PathingRequestFlyHover layout");
 static_assert(offsetof(PathingRequestFlyHover, prospectiveGoalsA) == 0x138, "PathingRequestFlyHover layout");

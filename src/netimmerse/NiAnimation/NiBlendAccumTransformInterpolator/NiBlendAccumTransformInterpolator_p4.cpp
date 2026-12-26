@@ -87,7 +87,7 @@ void NiBlendAccumTransformInterpolator::CopyMembers_140f6a9e0(NiBlendAccumTransf
     for (unsigned char i = 0; i < this->arraySize; ++i)
         ((ni_blend::AccumArrayItem*)clone->accumArray)[i] = ((const ni_blend::AccumArrayItem*)this->accumArray)[i];
 
-    (ni_blend::QuatTransform&)clone->accumulatedTransformValueTranslateX = (const ni_blend::QuatTransform&)this->accumulatedTransformValueTranslateX;
+    (ni_blend::QuatTransform&)clone->accumulatedTransformValueTranslate.x = (const ni_blend::QuatTransform&)this->accumulatedTransformValueTranslate.x;
 }
 
 // sub_140f6b930  name: NiBlendAccumTransformInterpolator::BlendValues  // src: LE_MAP (?BlendValues@NiBlendAccumTransformInterpolator@@IAE_NMPAVNiObjectNET@@AAVNiQuatTransform@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -108,7 +108,7 @@ bool NiBlendAccumTransformInterpolator::BlendValues_140f6b930(float /* not used 
     float scaleWeight = 1.0f;  // src: GUESS (high)
     bool hasScale = false;  // src: GUESS (high)
 
-    QuatTransform& accumulated = (QuatTransform&)this->accumulatedTransformValueTranslateX;
+    QuatTransform& accumulated = (QuatTransform&)this->accumulatedTransformValueTranslate.x;
     const bool starting = accumulated.IsInvalid();  // src: GUESS (high)
     if (starting)
         accumulated = {NiPoint3_ZERO, NiQuaternion_IDENTITY, 1.0f};
@@ -175,7 +175,7 @@ void NiBlendAccumTransformInterpolator::CalculateValue(unsigned char index /* sr
         return;
     }
 
-    const QuatTransform& accumulated = (const QuatTransform&)this->accumulatedTransformValueTranslateX;
+    const QuatTransform& accumulated = (const QuatTransform&)this->accumulatedTransformValueTranslate.x;
     if (this->reset || item.lastValue.IsInvalid()) {
         interpolator->Update1(time, target, &item.lastValue);
         SetReferenceFrame(item, accumulated, item.lastValue);

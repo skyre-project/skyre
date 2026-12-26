@@ -257,9 +257,9 @@ NiPSysSphericalCollider* NiPSysSphericalCollider::Construct(float p2 /* src: GUE
     (*(void**)this) = NiPSysSphericalCollider_vftable;
     *(long long*)&this->colliderObj = p6;
     this->radiusSq = 1.0f;
-    this->positionX = *(float*)NiPoint3_ZERO;
-    this->positionY = *(float*)g_HighProcessData_ctor_float;
-    this->positionZ = *(float*)g_HighProcessData_ctor_float_2;
+    this->position.x = *(float*)NiPoint3_ZERO;
+    this->position.y = *(float*)g_HighProcessData_ctor_float;
+    this->position.z = *(float*)g_HighProcessData_ctor_float_2;
     // 8-byte clear covers lastColliderTransformTranslateX and lastColliderTransformTranslateY
     *(long long*)&this->lastColliderTransformTranslateX = 0;
     this->lastColliderTransformTranslateZ = 0;
@@ -292,10 +292,10 @@ NiPSysSphericalCollider* NiPSysSphericalCollider::Construct(float p2 /* src: GUE
 void* NiPSysSphericalCollider::Resolve(float dt, float* fCollisionTime /* name src: FO4_PDB */, NiPSysData* pkData /* name src: FO4_PDB */, unsigned short usCurParticle /* name src: FO4_PDB */, float* arPosition /* name src: FO4_PDB */) {
     SKD_FN(140fba5f0);
     bool hit = false;  // src: GUESS (medium)
-    float dy = arPosition[1] - this->positionY;  // src: GUESS (medium)
+    float dy = arPosition[1] - this->position.y;  // src: GUESS (medium)
     float r2 = this->radiusSq;  // src: GUESS (medium)
-    float dx = arPosition[0] - this->positionX;  // src: GUESS (medium)
-    float dz = arPosition[2] - this->positionZ;  // src: GUESS (medium)
+    float dx = arPosition[0] - this->position.x;  // src: GUESS (medium)
+    float dz = arPosition[2] - this->position.z;  // src: GUESS (medium)
     float* dir = (float*)ARRAY_ELEMENT(Struct_NiPSysData_particleInfo_el, pkData->particleInfo, (unsigned long long)usCurParticle);  // src: GUESS (medium)
     float d = (dy * dy + dx * dx) + dz * dz - r2;  // src: GUESS (medium)
     const bool inside = !(d >= -0.001f);  // src: GUESS (medium) (retail setb: true for NaN, tested four times)
@@ -307,9 +307,9 @@ void* NiPSysSphericalCollider::Resolve(float dt, float* fCollisionTime /* name s
         if (inside || b > 0.0f) {
             float inv = 1.0f / ((vx * vx + vy * vy) + vz * vz);  // src: GUESS (medium)
             float t = b * inv;  // src: GUESS (medium)
-            float ey = (vy * t + arPosition[1]) - this->positionY;  // src: GUESS (low)
-            float ex = (vx * t + arPosition[0]) - this->positionX;  // src: GUESS (low)
-            float ez = (vz * t + arPosition[2]) - this->positionZ;  // src: GUESS (low)
+            float ey = (vy * t + arPosition[1]) - this->position.y;  // src: GUESS (low)
+            float ex = (vx * t + arPosition[0]) - this->position.x;  // src: GUESS (low)
+            float ez = (vz * t + arPosition[2]) - this->position.z;  // src: GUESS (low)
             float e2 = (ey * ey + ex * ex) + ez * ez;  // src: GUESS (low)
             if (inside || e2 < r2) {
                 float s = sqrtf((r2 - e2) * inv);  // src: GUESS (low)
@@ -319,19 +319,19 @@ void* NiPSysSphericalCollider::Resolve(float dt, float* fCollisionTime /* name s
                     *fCollisionTime = t2 + dt;
                     this->collisionTime = t2 + dt;
                     float x = dir[0];  // src: GUESS (low)
-                    this->collisionPointX = x;
-                    this->collisionPointY = dir[1];
-                    this->collisionPointZ = dir[2];
-                    float ny = t2 * this->collisionPointY;  // src: GUESS (low)
+                    this->collisionPoint.x = x;
+                    this->collisionPoint.y = dir[1];
+                    this->collisionPoint.z = dir[2];
+                    float ny = t2 * this->collisionPoint.y;  // src: GUESS (low)
                     float nx = x * t2;  // src: GUESS (low)
-                    float nz = t2 * this->collisionPointZ;  // src: GUESS (low)
-                    this->collisionPointY = ny;
-                    this->collisionPointX = nx;
-                    this->collisionPointZ = nz;
-                    float sy = this->collisionPointY;  // src: GUESS (low)
-                    this->collisionPointX = nx + arPosition[0];
-                    this->collisionPointY = sy + arPosition[1];
-                    this->collisionPointZ = arPosition[2] + this->collisionPointZ;
+                    float nz = t2 * this->collisionPoint.z;  // src: GUESS (low)
+                    this->collisionPoint.y = ny;
+                    this->collisionPoint.x = nx;
+                    this->collisionPoint.z = nz;
+                    float sy = this->collisionPoint.y;  // src: GUESS (low)
+                    this->collisionPoint.x = nx + arPosition[0];
+                    this->collisionPoint.y = sy + arPosition[1];
+                    this->collisionPoint.z = arPosition[2] + this->collisionPoint.z;
                 }
             }
         }
@@ -354,9 +354,9 @@ long long NiPSysSphericalCollider::Update(float extraFloat /* src: GUESS (low) *
     float inv = 1.0f / fields->scaledRadius;  // src: GUESS (medium) inverse radius (+0x4c)
     float* velocity = (float*)&((Struct_NiPSysData_particleInfo_el*)particleData->particleInfo)[(unsigned long long)index];  // src: GUESS (medium) particle velocity record
 
-    float ny = (fields->collisionPointY - fields->positionY) * inv;  // src: GUESS (medium) normal y component
-    float nz = (fields->collisionPointZ - fields->positionZ) * inv;  // src: GUESS (medium) normal z component
-    float nx = (fields->collisionPointX - fields->positionX) * inv;  // src: GUESS (medium) normal x component
+    float ny = (fields->collisionPoint.y - fields->position.y) * inv;  // src: GUESS (medium) normal y component
+    float nz = (fields->collisionPoint.z - fields->position.z) * inv;  // src: GUESS (medium) normal z component
+    float nx = (fields->collisionPoint.x - fields->position.x) * inv;  // src: GUESS (medium) normal x component
 
     float dot = (ny * velocity[1] + velocity[0] * nx) + nz * velocity[2];  // src: GUESS (high) dot(n, v)
     float sx = nx * dot;  // src: GUESS (medium) n * dot, x
@@ -424,9 +424,9 @@ char NiPSysSphericalCollider::UpdateCachedTransforms() {
         Xf out;
         NiTransform_times(iv.m, out.m, tmp.m);
         NiPSysSphericalCollider* f = this;
-        f->positionX = out.m[9];
-        f->positionY = out.m[10];
-        f->positionZ = out.m[11];
+        f->position.x = out.m[9];
+        f->position.y = out.m[10];
+        f->position.z = out.m[11];
         float sq = out.m[12] * f->radius;
         f->scaledRadius = sq;
         f->radiusSq = sq * sq;

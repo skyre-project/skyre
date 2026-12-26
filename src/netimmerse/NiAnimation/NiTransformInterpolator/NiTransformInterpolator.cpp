@@ -183,24 +183,24 @@ NiTransformInterpolator* NiTransformInterpolator::CreateClone(char* extra /* src
     if (clone) {
         clone->Construct_140f6e9c0();  // src: GUESS (low)
         *(void**)clone = NiTransformInterpolator_vftable;
-        clone->transformValueTranslateX = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
-        clone->transformValueTranslateY = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
-        clone->transformValueTranslateZ = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
+        clone->transformValueTranslate.x = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
+        clone->transformValueTranslate.y = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
+        clone->transformValueTranslate.z = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
         _mm_storeu_si128((__m128i*)&clone->transformValueRotateW, _mm_loadu_si128((const __m128i*)g_NiQuaternion));
         clone->data = 0;
         *(unsigned int*)&clone->lastTransIdx = 0;
         clone->lastScaleIdx = 0;
         clone->pose = 0;
-        *(unsigned int*)&clone->transformValueTranslateX = 0xff7fffff;
+        *(unsigned int*)&clone->transformValueTranslate.x = 0xff7fffff;
         *(unsigned int*)&clone->transformValueRotateX = 0xff7fffff;
         *(unsigned int*)&clone->transformValueScale = 0xff7fffff;
     } else {
         clone = nullptr;
     }
     ((void (*)(char*, char*, char*))NiKeyBasedInterpolator_CopyMembers)((char*)this, (char*)clone, extra);
-    *(int*)&clone->transformValueTranslateX = *(int*)&this->transformValueTranslateX;
-    clone->transformValueTranslateY = this->transformValueTranslateY;
-    clone->transformValueTranslateZ = this->transformValueTranslateZ;
+    *(int*)&clone->transformValueTranslate.x = *(int*)&this->transformValueTranslate.x;
+    clone->transformValueTranslate.y = this->transformValueTranslate.y;
+    clone->transformValueTranslate.z = this->transformValueTranslate.z;
     _mm_storeu_si128((__m128i*)&clone->transformValueRotateW, _mm_loadu_si128((const __m128i*)&this->transformValueRotateW));
     *(int*)&clone->transformValueScale = *(int*)&this->transformValueScale;
     // Swap the refcounted transform-data pointer: AddRef new, Release old.
@@ -225,7 +225,7 @@ long long NiTransformInterpolator::LoadBinary(BSStream* source /* src: GUESS (lo
     long long retVal;  // src: GUESS (medium) (new handle, later reused for decref result)
     volatile NiTransformData* oldHandle;  // src: GUESS (high) (previous this->unk38 value)
     ((void (*)(void*))NiKeyBasedInterpolator_LoadBinary)(this);
-    NiQuatTransform_LoadBinary(&this->transformValueTranslateX, source);
+    NiQuatTransform_LoadBinary(&this->transformValueTranslate.x, source);
     retVal = (long long)NiStream_ResolveLinkID(source);  // src: GUESS (low)
     oldHandle = this->data;
     if ((volatile long*)oldHandle != (volatile long*)retVal) {
@@ -239,7 +239,7 @@ long long NiTransformInterpolator::LoadBinary(BSStream* source /* src: GUESS (lo
                 retVal = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)oldHandle)->DeleteThis)((volatile long*)oldHandle);
         }
     }
-    this->pose = !this->data && (this->transformValueScale != kFloat_NegMax || this->transformValueRotateX != kFloat_NegMax || this->transformValueTranslateX != kFloat_NegMax);
+    this->pose = !this->data && (this->transformValueScale != kFloat_NegMax || this->transformValueRotateX != kFloat_NegMax || this->transformValueTranslate.x != kFloat_NegMax);
     return retVal;  // src: GUESS (low)
 }
 
@@ -262,7 +262,7 @@ bool NiTransformInterpolator::RegisterStreamables(NiStream* stream /* src: GUESS
 void NiTransformInterpolator::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f63520);
     NiKeyBasedInterpolator_SaveBinary();
-    NiQuatTransform_SaveBinary(&this->transformValueTranslateX, stream);
+    NiQuatTransform_SaveBinary(&this->transformValueTranslate.x, stream);
     // The vtable slot is typed for void; the cast keeps the original __int64 return shape.
     return (void)((__int64)stream->SaveLinkID((NiObject*)(*(__int64*)&this->data)));
 }
@@ -274,7 +274,7 @@ bool NiTransformInterpolator::IsEqual(NiObject* other__p /* src: GUESS (medium) 
     NiTransformInterpolator* other = (NiTransformInterpolator*)other__p;
     // base-class comparison (callee unnamed) must succeed before field checks
     unsigned char ok = ((unsigned char (*)(void*, void*))NiKeyBasedInterpolator_IsEqual)(this, other);  // src: GUESS (low)
-    if (!ok || other->transformValueTranslateX != this->transformValueTranslateX || other->transformValueTranslateY != this->transformValueTranslateY || other->transformValueTranslateZ != this->transformValueTranslateZ || other->transformValueRotateW != this->transformValueRotateW || other->transformValueRotateX != this->transformValueRotateX || other->transformValueRotateY != this->transformValueRotateY || other->transformValueRotateZ != this->transformValueRotateZ || other->transformValueScale != this->transformValueScale) {
+    if (!ok || other->transformValueTranslate.x != this->transformValueTranslate.x || other->transformValueTranslate.y != this->transformValueTranslate.y || other->transformValueTranslate.z != this->transformValueTranslate.z || other->transformValueRotateW != this->transformValueRotateW || other->transformValueRotateX != this->transformValueRotateX || other->transformValueRotateY != this->transformValueRotateY || other->transformValueRotateZ != this->transformValueRotateZ || other->transformValueScale != this->transformValueScale) {
         return 0;
     }
     NiTransformData* selfData = this->data;  // src: GUESS (medium)
@@ -294,16 +294,16 @@ NiTransformInterpolator* NiTransformInterpolator::Construct_140f63730(NiTransfor
     SKD_FN(140f63730);
     this->Construct_140f6e9c0();
     (*(void**)this) = NiTransformInterpolator_vftable;
-    this->transformValueTranslateX = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
-    this->transformValueTranslateY = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
-    this->transformValueTranslateZ = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
+    this->transformValueTranslate.x = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
+    this->transformValueTranslate.y = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
+    this->transformValueTranslate.z = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
     _mm_storeu_si128((__m128i*)&this->transformValueRotateW, _mm_loadu_si128((const __m128i*)g_NiQuaternion));
     this->transformValueScale = kFloat_NegMax_copy4;
     this->data = data;
     if (data)
         _InterlockedIncrement((volatile long*)&data->_refCount);
     // 0xFF7FFFFF is the bit pattern of -FLT_MAX (float defaults used as "unset" markers)
-    *(unsigned*)&this->transformValueTranslateX = 0xFF7FFFFFu;
+    *(unsigned*)&this->transformValueTranslate.x = 0xFF7FFFFFu;
     *(unsigned int*)&this->lastTransIdx = 0;
     this->lastScaleIdx = 0;
     this->pose = 0;
@@ -319,9 +319,9 @@ NiTransformInterpolator* NiTransformInterpolator::Construct_140f637d0(void* src 
     Struct_140f637d0_srcBytes* srcBytes = (Struct_140f637d0_srcBytes*)src;  // src: GUESS (medium) byte view of the source transform
     this->Construct_140f6e9c0();
     *(void**)this = NiTransformInterpolator_vftable;
-    *(int*)&this->transformValueTranslateX = srcBytes->unk00;
-    *(int32_t*)&this->transformValueTranslateY = srcBytes->unk04;
-    *(int32_t*)&this->transformValueTranslateZ = srcBytes->unk08;
+    *(int*)&this->transformValueTranslate.x = srcBytes->unk00;
+    *(int32_t*)&this->transformValueTranslate.y = srcBytes->unk04;
+    *(int32_t*)&this->transformValueTranslate.z = srcBytes->unk08;
     // copies 16 bytes (0x24..0x33) as one block, matching the original vector copy
     _mm_storeu_si128((__m128i*)&this->transformValueRotateW, _mm_loadu_si128((const __m128i*)&srcBytes->unk0C));
     *(int*)&this->transformValueScale = srcBytes->unk1C;
@@ -341,12 +341,12 @@ unsigned int NiTransformInterpolator::Update1(float time /* src: GUESS (medium) 
     float negmax = *(float*)&negmax_bits;
     if (!this->pose) {
         if (time == this->lastTime) {
-            *(int*)outRec = *(int*)&this->transformValueTranslateX;
-            ((Struct_140f63840_outRec*)outRec)->unk04 = *(int32_t*)&this->transformValueTranslateY;
-            ((Struct_140f63840_outRec*)outRec)->unk08 = *(int32_t*)&this->transformValueTranslateZ;
+            *(int*)outRec = *(int*)&this->transformValueTranslate.x;
+            ((Struct_140f63840_outRec*)outRec)->unk04 = *(int32_t*)&this->transformValueTranslate.y;
+            ((Struct_140f63840_outRec*)outRec)->unk08 = *(int32_t*)&this->transformValueTranslate.z;
             *(__m128i*)((Struct_140f63840_outRec*)outRec)->unk0C = *(__m128i*)&this->transformValueRotateW;
             ((Struct_140f63840_outRec*)outRec)->unk1C = *(int*)&this->transformValueScale;
-            if (this->transformValueScale != negmax || this->transformValueRotateX != negmax || this->transformValueTranslateX != negmax) {
+            if (this->transformValueScale != negmax || this->transformValueRotateX != negmax || this->transformValueTranslate.x != negmax) {
                 return 1;
             }
         } else {
@@ -371,9 +371,9 @@ unsigned int NiTransformInterpolator::Update1(float time /* src: GUESS (medium) 
                 unsigned int slot = this->lastTransIdx;  // src: GUESS (low) a dword slot: the callee reads 4 bytes
                 char buf[16];  // src: GUESS (low) scratch output for the callee
                 int* res = (int*)NiPosKey_GenInterp(buf, time, aKeys, aInt, aCount, &slot, aFlag);  // retail: the time a2 in xmm1 (it passed v10) (src: GUESS (low))
-                *(int*)&this->transformValueTranslateX = res[0];
-                *(int32_t*)&this->transformValueTranslateY = res[1];
-                *(int32_t*)&this->transformValueTranslateZ = res[2];
+                *(int*)&this->transformValueTranslate.x = res[0];
+                *(int32_t*)&this->transformValueTranslate.y = res[1];
+                *(int32_t*)&this->transformValueTranslate.z = res[2];
                 this->lastTransIdx = slot;
                 data = this->data;
             }
@@ -403,12 +403,12 @@ unsigned int NiTransformInterpolator::Update1(float time /* src: GUESS (medium) 
                     this->lastScaleIdx = slot;
                 }
             }
-            *(int*)outRec = *(int*)&this->transformValueTranslateX;
-            ((Struct_140f63840_outRec*)outRec)->unk04 = *(int32_t*)&this->transformValueTranslateY;
-            ((Struct_140f63840_outRec*)outRec)->unk08 = *(int32_t*)&this->transformValueTranslateZ;
+            *(int*)outRec = *(int*)&this->transformValueTranslate.x;
+            ((Struct_140f63840_outRec*)outRec)->unk04 = *(int32_t*)&this->transformValueTranslate.y;
+            ((Struct_140f63840_outRec*)outRec)->unk08 = *(int32_t*)&this->transformValueTranslate.z;
             *(__m128i*)((Struct_140f63840_outRec*)outRec)->unk0C = *(__m128i*)&this->transformValueRotateW;
             ((Struct_140f63840_outRec*)outRec)->unk1C = *(int*)&this->transformValueScale;
-            if (this->transformValueScale != negmax || this->transformValueRotateX != negmax || this->transformValueTranslateX != negmax) {
+            if (this->transformValueScale != negmax || this->transformValueRotateX != negmax || this->transformValueTranslate.x != negmax) {
                 this->lastTime = time;
                 return 1;
             }
@@ -416,9 +416,9 @@ unsigned int NiTransformInterpolator::Update1(float time /* src: GUESS (medium) 
         return 0;
     }
     this->lastTime = time;
-    *(int*)outRec = *(int*)&this->transformValueTranslateX;
-    ((Struct_140f63840_outRec*)outRec)->unk04 = *(int32_t*)&this->transformValueTranslateY;
-    ((Struct_140f63840_outRec*)outRec)->unk08 = *(int32_t*)&this->transformValueTranslateZ;
+    *(int*)outRec = *(int*)&this->transformValueTranslate.x;
+    ((Struct_140f63840_outRec*)outRec)->unk04 = *(int32_t*)&this->transformValueTranslate.y;
+    ((Struct_140f63840_outRec*)outRec)->unk08 = *(int32_t*)&this->transformValueTranslate.z;
     *(__m128i*)((Struct_140f63840_outRec*)outRec)->unk0C = *(__m128i*)&this->transformValueRotateW;
     ((Struct_140f63840_outRec*)outRec)->unk1C = *(int*)&this->transformValueScale;
     return 1;
@@ -432,7 +432,7 @@ bool NiTransformInterpolator::GetChannelPosed(uint16_t channel /* src: GUESS (lo
         if (this->data &&
             ((unsigned (*)(void*, uint16_t))(*(const NiTransformInterpolator_vtbl**)this)->GetKeyCount)(this, channel))
             return false;
-        return kFloat_NegMax != this->transformValueTranslateX;
+        return kFloat_NegMax != this->transformValueTranslate.x;
     }
     if (channel == 1) {
         if (this->data &&
@@ -480,10 +480,10 @@ void NiTransformInterpolator::Collapse() {
         int keyType = data->posType;  // src: GUESS (medium) key interpolation type
         if (keyCount == 0) {
             data->ReplacePosAnim(0, 0, 0);
-            if (Differs(this->transformValueTranslateX, invalid)) {
-                translate[0] = this->transformValueTranslateX;
-                translate[1] = this->transformValueTranslateY;
-                translate[2] = this->transformValueTranslateZ;
+            if (Differs(this->transformValueTranslate.x, invalid)) {
+                translate[0] = this->transformValueTranslate.x;
+                translate[1] = this->transformValueTranslate.y;
+                translate[2] = this->transformValueTranslate.z;
             }
         } else {
             float x = keyArray->unk04;  // src: GUESS (low) first key value x
@@ -513,10 +513,10 @@ void NiTransformInterpolator::Collapse() {
                 translate[0] = x;
                 translate[1] = y;
                 translate[2] = z;
-            } else if (Differs(this->transformValueTranslateX, invalid)) {
-                translate[0] = this->transformValueTranslateX;
-                translate[1] = this->transformValueTranslateY;
-                translate[2] = this->transformValueTranslateZ;
+            } else if (Differs(this->transformValueTranslate.x, invalid)) {
+                translate[0] = this->transformValueTranslate.x;
+                translate[1] = this->transformValueTranslate.y;
+                translate[2] = this->transformValueTranslate.z;
             }
         }
     }
@@ -613,9 +613,9 @@ void NiTransformInterpolator::Collapse() {
             data->DeleteThis();
     }
 
-    this->transformValueTranslateX = translate[0];
-    this->transformValueTranslateY = translate[1];
-    this->transformValueTranslateZ = translate[2];
+    this->transformValueTranslate.x = translate[0];
+    this->transformValueTranslate.y = translate[1];
+    this->transformValueTranslate.z = translate[2];
     this->transformValueScale = scale;
     memcpy(&this->transformValueRotateW, rotate, 0x10);
 }
@@ -770,9 +770,9 @@ unsigned int NiTransformInterpolator::CopyMembers(NiTransformInterpolator* pkDes
     SKD_FN(140f63370);
     NiTransformInterpolator* dstBytes = pkDest;  // this: GUESS (medium) byte view for offset copies
     ((long long (*)(NiKeyBasedInterpolator*, NiKeyBasedInterpolator*, void*))NiKeyBasedInterpolator_CopyMembers)(this, pkDest, (void*)kCloning);
-    dstBytes->transformValueTranslateX = this->transformValueTranslateX;
-    dstBytes->transformValueTranslateY = this->transformValueTranslateY;
-    dstBytes->transformValueTranslateZ = this->transformValueTranslateZ;
+    dstBytes->transformValueTranslate.x = this->transformValueTranslate.x;
+    dstBytes->transformValueTranslate.y = this->transformValueTranslate.y;
+    dstBytes->transformValueTranslate.z = this->transformValueTranslate.z;
     _mm_storeu_si128((__m128i*)&dstBytes->transformValueRotateW, _mm_loadu_si128((const __m128i*)&this->transformValueRotateW));
     dstBytes->transformValueScale = this->transformValueScale;
     NiTransformData* oldData = pkDest->data;  // this: GUESS (medium) refcounted ptr at +0x38
@@ -807,15 +807,15 @@ NiTransformInterpolator* NiTransformInterpolator::CreateObject() {
         // Base NiInterpolator constructor.
         obj->Construct_140f6e9c0();
         (*(void**)obj) = NiTransformInterpolator_vftable;
-        obj->transformValueTranslateX = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
-        obj->transformValueTranslateY = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
-        obj->transformValueTranslateZ = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
+        obj->transformValueTranslate.x = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
+        obj->transformValueTranslate.y = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
+        obj->transformValueTranslate.z = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
         _mm_storeu_ps(&obj->transformValueRotateW, _mm_loadu_ps((float*)g_NiQuaternion));
         obj->data = nullptr;
         *(unsigned int*)&obj->lastTransIdx = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
         obj->lastScaleIdx = 0;
         obj->pose = 0;
-        *(unsigned*)&obj->transformValueTranslateX = 0xFF7FFFFF;
+        *(unsigned*)&obj->transformValueTranslate.x = 0xFF7FFFFF;
         *(unsigned*)&obj->transformValueRotateX = 0xFF7FFFFF;
         *(unsigned*)&obj->transformValueScale = 0xFF7FFFFF;
     } else {

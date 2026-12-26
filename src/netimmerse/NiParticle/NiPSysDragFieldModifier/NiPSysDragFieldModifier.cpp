@@ -185,9 +185,9 @@ NiObject* NiPSysDragFieldModifier::CreateClone(void* cloning__p /* src: GUESS (l
     NiPSysDragFieldModifier_140fab6f0* clone = new NiPSysDragFieldModifier_140fab6f0();  // src: GUESS (high)
     this->CopyFields((char*)clone, cloning);  // src: GUESS (low)
     clone->f50 = this->useDirection;
-    clone->f54 = this->directionX;
-    clone->f58 = this->directionY;
-    clone->f5c = this->directionZ;
+    clone->f54 = this->direction.x;
+    clone->f58 = this->direction.y;
+    clone->f5c = this->direction.z;
     return (NiObject*)(clone);  // src: GUESS (low)
 }
 
@@ -203,7 +203,7 @@ void NiPSysDragFieldModifier::LoadBinary(NiStream* stream /* src: GUESS (medium)
     // read callback at binStream+0x10 fills flag; its return value is accumulated at +8
     *(int*)&binStream->_absoluteCurrentPos += (((int (*)(void*, char*, unsigned int, int*, int))binStream->_readFn))(binStream, &flag, 1, &count, 1);
     this->useDirection = flag != 0;
-    ReadNiPoint3((char*)&this->directionX, stream);
+    ReadNiPoint3((char*)&this->direction, stream);
 }
 
 // sub_140fab8e0  name: NiPSysDragFieldModifier::SaveBinary  // src: LE_MAP (?SaveBinary@NiPSysDragFieldModifier@@UAEXAAVNiStream@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
@@ -214,7 +214,7 @@ void NiPSysDragFieldModifier::LoadBinary_140fab8e0(NiStream* stream /* src: GUES
     char flag = this->useDirection;  // src: GUESS (medium) (unk50 byte written to the stream)
     int count = 1;  // src: GUESS (low) (element count passed to stream write)
     *(int*)&binStream->_absoluteCurrentPos += ((int (*)(char*, char*, int, int*, int))(binStream->_writeFn))((char*)binStream, &flag, 1, &count, 1);
-    NiPoint3_SaveBinary((char*)&this->directionX, stream);
+    NiPoint3_SaveBinary((char*)&this->direction, stream);
 }
 
 // sub_140fab960  name: NiPSysDragFieldModifier::IsEqual  // src: FO4_PDB (NiPSysDragFieldModifier::IsEqual, vttail_end sim 0.97)
@@ -226,11 +226,11 @@ bool NiPSysDragFieldModifier::IsEqual(NiObject* pkObject /* name src: FO4_PDB */
         return false;
     if (this->useDirection != other->useDirection)
         return false;
-    if (this->directionX != other->directionX)
+    if (this->direction.x != other->direction.x)
         return false;
-    if (this->directionY != other->directionY)
+    if (this->direction.y != other->direction.y)
         return false;
-    if (this->directionZ != other->directionZ)
+    if (this->direction.z != other->direction.z)
         return false;
     return true;
 }
@@ -244,9 +244,9 @@ NiPSysDragFieldModifier* NiPSysDragFieldModifier::Construct_140fabab0(const char
     (*(void**)this) = NiPSysDragFieldModifier_vftable;
     this->useDirection = flag50;
     // Three dwords copied raw; stored as unsigned ints over the float fields.
-    *(unsigned int*)&this->directionX = src[0];
-    *(unsigned int*)&this->directionY = src[1];
-    *(unsigned int*)&this->directionZ = src[2];
+    *(unsigned int*)&this->direction.x = src[0];
+    *(unsigned int*)&this->direction.y = src[1];
+    *(unsigned int*)&this->direction.z = src[2];
     return this;
 }
 
@@ -352,10 +352,10 @@ bool NiPSysDragFieldModifier::Update(float fTime, NiPSysData* pData__p2, void* p
         float axisY = 0.0f;
         float axisZ = 0.0f;
         if (self->useDirection) {
-            float ax = self->directionX;
-            if (ax != NiPoint3_ZERO || g_HighProcessData_ctor_float != self->directionY || g_HighProcessData_ctor_float_2 != self->directionZ) {
-                float ay = self->directionY;
-                float az = self->directionZ;
+            float ax = self->direction.x;
+            if (ax != NiPoint3_ZERO || g_HighProcessData_ctor_float != self->direction.y || g_HighProcessData_ctor_float_2 != self->direction.z) {
+                float ay = self->direction.y;
+                float az = self->direction.z;
                 NiPoint3 rotAxis;
                 rotAxis.x = ax * localDrag.rot.m[0] + ay * localDrag.rot.m[1] + az * localDrag.rot.m[2];
                 rotAxis.y = ax * localDrag.rot.m[3] + ay * localDrag.rot.m[4] + az * localDrag.rot.m[5];
@@ -471,9 +471,9 @@ NiPSysDragFieldModifier* NiPSysDragFieldModifier::Construct_140fac270() {
     this->useDirection = 0;
     // vptr store: the same vtable address, written through the typed vtbl member
     (*(const NiPSysDragFieldModifier_vtbl**)this) = (const NiPSysDragFieldModifier_vtbl*)NiPSysDragFieldModifier_vftable;
-    this->directionX = NiPoint3_ZERO;
-    this->directionY = g_HighProcessData_ctor_float;
-    this->directionZ = g_HighProcessData_ctor_float_2;
+    this->direction.x = NiPoint3_ZERO;
+    this->direction.y = g_HighProcessData_ctor_float;
+    this->direction.z = g_HighProcessData_ctor_float_2;
     return this;
 }
 
@@ -494,10 +494,10 @@ unsigned long long NiPSysDragFieldModifier::CopyMembers_140fab800(NiPSysDragFiel
     this->CopyFields((char*)pkDest, kCloning);
     pkDest->useDirection = this->useDirection;
     // 54/58/5C are float in the header but copied as raw 32-bit words; keep the integer access.
-    pkDest->directionX = this->directionX;
-    pkDest->directionY = this->directionY;
-    unsigned int copied = *(unsigned int*)&this->directionZ;  // this: GUESS (medium)
-    *(unsigned int*)&pkDest->directionZ = copied;
+    pkDest->direction.x = this->direction.x;
+    pkDest->direction.y = this->direction.y;
+    unsigned int copied = *(unsigned int*)&this->direction.z;  // this: GUESS (medium)
+    *(unsigned int*)&pkDest->direction.z = copied;
     return copied;  // this: GUESS (low)
 }
 
@@ -541,9 +541,9 @@ float* NiPSysDragFieldModifier::Create() {
         obj->Construct_140fc12a0();
         (*(void**)obj) = NiPSysDragFieldModifier_vftable;
         obj->useDirection = 0;
-        obj->directionX = NiPoint3_ZERO;
-        obj->directionY = g_HighProcessData_ctor_float;
-        obj->directionZ = g_HighProcessData_ctor_float_2;
+        obj->direction.x = NiPoint3_ZERO;
+        obj->direction.y = g_HighProcessData_ctor_float;
+        obj->direction.z = g_HighProcessData_ctor_float_2;
         return (float*)obj;
     }
     return nullptr;

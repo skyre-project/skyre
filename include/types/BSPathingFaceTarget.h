@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct PathingStreamSaveGame;  // classhdr: method type
 struct PathingStreamLoadGame;  // classhdr: method type
@@ -15,9 +16,7 @@ struct BSPathingFaceTarget {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint32_t targetType;                     // 00  // src: GUESS (confidence: high) (0 means no face target; ComputeTargetAngle branches on 1, 2 and 3)
-    float targetPositionX;                   // 04  // src: GUESS (confidence: high) (origin x is subtracted from it for the heading to the target)
-    float targetPositionY;                   // 08  // src: GUESS (confidence: high) (origin y is subtracted from it for the heading to the target)
-    float targetPositionZ;                   // 0C  // src: GUESS (confidence: high) (origin height is subtracted from it for the pitch to the target)
+    clib::NiPoint3 targetPosition;            // 04  NiPoint3  // src: GUESS (confidence: high) (x: origin x is subtracted from it for the heading to the target; y: origin y is subtracted from it for the heading to the target; z: origin height is subtracted from it for the pitch to the target)
     float targetAngle;                       // 10  // src: GUESS (confidence: high) (used directly as the z angle when the target type is 1)
     float unk14;                             // 14
 };

@@ -99,9 +99,9 @@ NiObject* NiBSplinePoint3Interpolator::CreateClone(void* cloning /* src: GUESS (
     TagScope scope(0x3F);
     NiBSplinePoint3Interpolator_140f7aa50* clone = new NiBSplinePoint3Interpolator_140f7aa50();  // src: GUESS (high)
     NiBSplineInterpolator_CopyMembers((char*)this, (char*)clone, cloning);  // src: GUESS (low)
-    clone->field30 = *(uint32_t*)&this->point3ValueX;
-    clone->field34 = *(uint32_t*)&this->point3ValueY;
-    clone->field38 = *(uint32_t*)&this->point3ValueZ;
+    clone->field30 = *(uint32_t*)&this->point3Value.x;
+    clone->field34 = *(uint32_t*)&this->point3Value.y;
+    clone->field38 = *(uint32_t*)&this->point3Value.z;
     clone->field3C = this->point3CPHandle;
     return (NiObject*)(clone);  // src: GUESS (low)
 }
@@ -111,7 +111,7 @@ NiObject* NiBSplinePoint3Interpolator::CreateClone(void* cloning /* src: GUESS (
 void NiBSplinePoint3Interpolator::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f7ab90);
     this->NiBSplineInterpolator::LoadBinary(stream);
-    ReadNiPoint3((char*)&this->point3ValueX, stream);
+    ReadNiPoint3((char*)&this->point3Value, stream);
     NiBinaryStream* binStream = stream->iStr;  // src: GUESS (low)
     int count = 4;  // src: GUESS (low) passed by pointer to the callee
     // read callback fills this->unk3C with 4 bytes; count is in/out
@@ -131,7 +131,7 @@ bool NiBSplinePoint3Interpolator::IsBaseSplineValid(NiStream* arg /* src: GUESS 
 int NiBSplinePoint3Interpolator::LoadBinary_140f7ac30(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f7ac30);
     this->NiBSplineInterpolator::SaveBinary(stream);
-    NiPoint3_SaveBinary((char*)&this->point3ValueX, stream);
+    NiPoint3_SaveBinary((char*)&this->point3Value, stream);
     NiBinaryStream* oStr = stream->oStr;
     int count = 4;  // in/out size argument, starts at 4 (src: GUESS (low))
     int bytesDone = ((int (*)(void*, void*, int, int*, int))oStr->_writeFn)(oStr, &this->point3CPHandle, 4, &count, 1);  // src: GUESS (low)
@@ -148,7 +148,7 @@ bool NiBSplinePoint3Interpolator::IsEqual(NiObject* other__p /* src: GUESS (medi
     Struct_140f7aca0_otherBytes* otherBytes = (Struct_140f7aca0_otherBytes*)other;  // src: GUESS (medium)
     if (!this->NiBSplineInterpolator::IsEqual(other))
         return false;
-    return otherBytes->unk30 == this->point3ValueX && otherBytes->unk34 == this->point3ValueY && otherBytes->unk38 == this->point3ValueZ && otherBytes->unk3C == (int)this->point3CPHandle;
+    return otherBytes->unk30 == this->point3Value.x && otherBytes->unk34 == this->point3Value.y && otherBytes->unk38 == this->point3Value.z && otherBytes->unk3C == (int)this->point3CPHandle;
 }
 
 // sub_140f7add0  name: NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator  // src: FO4_PDB (NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator, Diaphora partial match (Same low complexity and names, ratio 0.891), agrees with candidate rank 1)
@@ -158,8 +158,8 @@ NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::Construct_140f7add0(Ni
     this->Construct_140f97aa0(baseArg1, baseArg2);  // src: GUESS (low)
     (*(void**)this) = NiBSplinePoint3Interpolator_vftable;
     // unk30 and unk34 are cleared with one 64-bit store
-    *(uint64_t*)&this->point3ValueX = 0;
-    *(uint32_t*)&this->point3ValueZ = 0;
+    *(uint64_t*)&this->point3Value.x = 0;
+    *(uint32_t*)&this->point3Value.z = 0;
     this->point3CPHandle = value;
     return this;  // src: GUESS (low)
 }
@@ -170,9 +170,9 @@ NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::Construct_140f7ae20(un
     SKD_FN(140f7ae20);
     this->Construct_140f97aa0(0, 0);
     (*(void**)this) = NiBSplinePoint3Interpolator_vftable;
-    *(uint32_t*)&this->point3ValueX = src[0];  // Point3 copied as three dwords
-    *(uint32_t*)&this->point3ValueY = src[1];
-    *(uint32_t*)&this->point3ValueZ = src[2];
+    *(uint32_t*)&this->point3Value.x = src[0];  // Point3 copied as three dwords
+    *(uint32_t*)&this->point3Value.y = src[1];
+    *(uint32_t*)&this->point3Value.z = src[2];
     this->point3CPHandle = 0xFFFF;  // default flag
     return this;
 }
@@ -184,22 +184,22 @@ unsigned int NiBSplinePoint3Interpolator::Update(float keyTime /* src: GUESS (me
     SKD_FN(140f7ae70);
     // Cache hit: the last evaluated time matches, so return the cached vec3.
     if (keyTime == this->lastTime) {
-        outVec[0] = *(uint32_t*)&this->point3ValueX;
-        outVec[1] = *(uint32_t*)&this->point3ValueY;
-        outVec[2] = *(uint32_t*)&this->point3ValueZ;
+        outVec[0] = *(uint32_t*)&this->point3Value.x;
+        outVec[1] = *(uint32_t*)&this->point3Value.y;
+        outVec[2] = *(uint32_t*)&this->point3Value.z;
         return 1;
     }
     unsigned cacheIndex = this->point3CPHandle;  // src: GUESS (medium)
     if (cacheIndex != 0xFFFF) {
         float splinePos[4];  // src: GUESS (medium)
         NiBSplineData_GetValueDegree3((int64_t)this->splineData, (keyTime - this->startTime) / (this->endTime - this->startTime), splinePos, 3u, this->unk28, cacheIndex);
-        this->point3ValueX = splinePos[0];
-        this->point3ValueZ = splinePos[2];
-        this->point3ValueY = splinePos[1];
+        this->point3Value.x = splinePos[0];
+        this->point3Value.z = splinePos[2];
+        this->point3Value.y = splinePos[1];
     }
-    outVec[0] = *(uint32_t*)&this->point3ValueX;
-    outVec[1] = *(uint32_t*)&this->point3ValueY;
-    outVec[2] = *(uint32_t*)&this->point3ValueZ;
+    outVec[0] = *(uint32_t*)&this->point3Value.x;
+    outVec[1] = *(uint32_t*)&this->point3Value.y;
+    outVec[2] = *(uint32_t*)&this->point3Value.z;
     this->lastTime = keyTime;
     return 1;
 }
@@ -237,8 +237,8 @@ NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::CreateObject() {
         if (obj) {
             obj->Construct_140f97aa0(0, 0);  // src: GUESS (low)
             (*(const NiBSplinePoint3Interpolator_vtbl**)(obj)) = (const NiBSplinePoint3Interpolator_vtbl*)NiBSplinePoint3Interpolator_vftable;
-            *(unsigned long long*)&obj->point3ValueX = 0;  // 64-bit zeroing of unk30/unk34
-            obj->point3ValueZ = 0;
+            *(unsigned long long*)&obj->point3Value.x = 0;  // 64-bit zeroing of unk30/unk34
+            obj->point3Value.z = 0;
             obj->point3CPHandle = 0xffff;
         }
         return obj;  // src: GUESS (low)

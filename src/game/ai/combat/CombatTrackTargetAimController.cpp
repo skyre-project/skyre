@@ -152,16 +152,16 @@ void CombatTrackTargetAimController::UpdateTargetPosition() {
                 (*(uint64_t*)& pos.x = 0, *(uint32_t*)& pos.z = 0, flag) &&
                 !this->GetRelationshipToTarget() &&
                 this->GetLastSeenTargetLocation((uint32_t*)&pos)) {
-                this->targetLocationX = pos.x;
-                this->targetLocationY = pos.y;
-                this->targetLocationZ = pos.z;
+                this->targetLocation.x = pos.x;
+                this->targetLocation.y = pos.y;
+                this->targetLocation.z = pos.z;
                 this->updateTimerStartTime = AITimer_fTimer;
                 *(unsigned int*)&this->combatAimTrackTargetUpdateTime = 0;
                 *(unsigned*)&this->ownerID |= 1u;
             } else if (this->GetTargetRelationship()) {
-                this->targetLocationX = target2->data.location.x;
-                this->targetLocationY = target2->data.location.y;
-                this->targetLocationZ = target2->data.location.z;
+                this->targetLocation.x = target2->data.location.x;
+                this->targetLocation.y = target2->data.location.y;
+                this->targetLocation.z = target2->data.location.z;
                 this->updateTimerStartTime = AITimer_fTimer;
                 *(unsigned int*)&this->combatAimTrackTargetUpdateTime = 0;
                 *(unsigned*)&this->ownerID |= 1u;
@@ -188,9 +188,9 @@ void* CombatTrackTargetAimController::Clone_14080ae40() {
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         *(void**)clone = CombatAimController_vftable;
         *(long long*)&clone->unk10 = *(uint64_t*)&this->unk10;
-        clone->targetLocationX = this->targetLocationX;
-        clone->targetLocationY = this->targetLocationY;
-        clone->targetLocationZ = this->targetLocationZ;
+        clone->targetLocation.x = this->targetLocation.x;
+        clone->targetLocation.y = this->targetLocation.y;
+        clone->targetLocation.z = this->targetLocation.z;
         clone->combatController = this->combatController;
         clone->targetHandle = (int)this->targetHandle;
         clone->priority = this->priority;

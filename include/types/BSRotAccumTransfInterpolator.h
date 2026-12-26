@@ -147,9 +147,9 @@ static_assert(offsetof(BSRotAccumTransfInterpolator, _refCount) == 0x08, "BSRotA
 static_assert(offsetof(BSRotAccumTransfInterpolator, unk0C) == 0x0C, "BSRotAccumTransfInterpolator layout");
 static_assert(offsetof(BSRotAccumTransfInterpolator, lastTime) == 0x10, "BSRotAccumTransfInterpolator layout");
 static_assert(offsetof(BSRotAccumTransfInterpolator, pad14) == 0x14, "BSRotAccumTransfInterpolator layout");
-static_assert(offsetof(BSRotAccumTransfInterpolator, transformValueTranslateX) == 0x18, "BSRotAccumTransfInterpolator layout");
-static_assert(offsetof(BSRotAccumTransfInterpolator, transformValueTranslateY) == 0x1C, "BSRotAccumTransfInterpolator layout");
-static_assert(offsetof(BSRotAccumTransfInterpolator, transformValueTranslateZ) == 0x20, "BSRotAccumTransfInterpolator layout");
+static_assert(offsetof(BSRotAccumTransfInterpolator, transformValueTranslate.x) == 0x18, "BSRotAccumTransfInterpolator layout");
+static_assert(offsetof(BSRotAccumTransfInterpolator, transformValueTranslate.y) == 0x1C, "BSRotAccumTransfInterpolator layout");
+static_assert(offsetof(BSRotAccumTransfInterpolator, transformValueTranslate.z) == 0x20, "BSRotAccumTransfInterpolator layout");
 static_assert(offsetof(BSRotAccumTransfInterpolator, transformValueRotateW) == 0x24, "BSRotAccumTransfInterpolator layout");
 static_assert(offsetof(BSRotAccumTransfInterpolator, transformValueRotateX) == 0x28, "BSRotAccumTransfInterpolator layout");
 static_assert(offsetof(BSRotAccumTransfInterpolator, transformValueRotateY) == 0x2C, "BSRotAccumTransfInterpolator layout");

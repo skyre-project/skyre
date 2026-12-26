@@ -42,20 +42,20 @@ void* BSMultiBoundCapsule::CreateClone(NiCloningProcess* extra /* src: GUESS (lo
         if (allocated) {
             allocated->Construct();
             *(void**)capsule = BSMultiBoundCapsule_vftable;
-            *(unsigned long long*)&capsule->pointAX = 0;
-            *(unsigned long long*)&capsule->pointAZ = 0;
-            *(unsigned long long*)&capsule->pointBY = 0;
+            *(unsigned long long*)&capsule->pointA.x = 0;
+            *(unsigned long long*)&capsule->pointA.z = 0;
+            *(unsigned long long*)&capsule->pointB.y = 0;
         } else {
             capsule = 0;
         }
         BSMultiBoundShape_CopyMembers((char*)this, (char*)capsule, (unsigned long long)extra);  // this: GUESS (low)
         // copy the trailing dwords of the source into the new capsule
-        capsule->pointAX = this->pointAX;
-        capsule->pointAY = this->pointAY;
-        capsule->pointAZ = this->pointAZ;
-        capsule->pointBX = this->pointBX;
-        capsule->pointBY = this->pointBY;
-        capsule->pointBZ = this->pointBZ;
+        capsule->pointA.x = this->pointA.x;
+        capsule->pointA.y = this->pointA.y;
+        capsule->pointA.z = this->pointA.z;
+        capsule->pointB.x = this->pointB.x;
+        capsule->pointB.y = this->pointB.y;
+        capsule->pointB.z = this->pointB.z;
         capsule->radius = this->radius;
         return capsule;  // this: GUESS (low)
     } catch (...) {
@@ -68,8 +68,8 @@ void* BSMultiBoundCapsule::CreateClone(NiCloningProcess* extra /* src: GUESS (lo
 void BSMultiBoundCapsule::LoadBinary(NiStream* ctx /* src: GUESS (medium) */) {
     SKD_FN(1410024d0);
     BSMultiBoundShape_LoadBinary();
-    ReadNiPoint3((char*)&this->pointAX, ctx);
-    ReadNiPoint3((char*)&this->pointBX, ctx);
+    ReadNiPoint3((char*)&this->pointA, ctx);
+    ReadNiPoint3((char*)&this->pointB, ctx);
     // iStr at +0x298 is the stream object whose read function is called below
     NiBinaryStream* binStream = ctx->iStr;  // src: GUESS (medium)
     int bytes = 4;  // src: GUESS (low)
@@ -92,8 +92,8 @@ void BSMultiBoundCapsule::SaveBinary(NiStream* arStream /* name src: FO4_PDB */)
     SKD_FN(141002570);
     BSMultiBoundShape_SaveBinary();
     // two Point3 reads (NiStream::ReadPoint3) fill the 12-byte blocks at 0x18 and 0x24
-    NiPoint3_SaveBinary((char*)&this->pointAX, arStream);
-    NiPoint3_SaveBinary((char*)&this->pointBX, arStream);
+    NiPoint3_SaveBinary((char*)&this->pointA, arStream);
+    NiPoint3_SaveBinary((char*)&this->pointB, arStream);
     // oStr is the output binary stream; its vtable is not typed yet, so offsets are kept raw
     NiBinaryStream* oStream = arStream->oStr;  // src: GUESS (high)
     int bufSize = 4;  // src: GUESS (low)
@@ -109,8 +109,8 @@ bool BSMultiBoundCapsule::IsEqual(NiObject* apObject /* name src: FO4_PDB */) {
     BSMultiBoundCapsule* boundA /* src: GUESS (low) */ = this;
     bool headMatch = ((bool (*)(float*, float*))BSMultiBoundShape_IsEqual)((float*)boundA, boundB);  // src: GUESS (medium)
     if (headMatch) {
-        bool triple1Equal = boundB[6] == boundA->pointAX && boundB[7] == boundA->pointAY && boundB[8] == boundA->pointAZ;  // src: GUESS (low)
-        bool triple2Equal = boundB[9] == boundA->pointBX && boundB[10] == boundA->pointBY && boundB[11] == boundA->pointBZ;  // src: GUESS (low)
+        bool triple1Equal = boundB[6] == boundA->pointA.x && boundB[7] == boundA->pointA.y && boundB[8] == boundA->pointA.z;  // src: GUESS (low)
+        bool triple2Equal = boundB[9] == boundA->pointB.x && boundB[10] == boundA->pointB.y && boundB[11] == boundA->pointB.z;  // src: GUESS (low)
         headMatch = triple1Equal && triple2Equal;
         if (boundB[12] != boundA->radius)
             return false;
@@ -125,9 +125,9 @@ BSMultiBoundCapsule* BSMultiBoundCapsule::Construct() {
     this->BSMultiBoundShape::Construct();
     (*(void**)this) = BSMultiBoundCapsule_vftable;
     // +0x18/+0x20/+0x28 are pointer-sized slots (header types them as uint32_t), so keep the raw stores.
-    *(void**)&this->pointAX = 0;
-    *(void**)&this->pointAZ = 0;
-    *(void**)&this->pointBY = 0;
+    *(void**)&this->pointA.x = 0;
+    *(void**)&this->pointA.z = 0;
+    *(void**)&this->pointB.y = 0;
     return this;
 }
 

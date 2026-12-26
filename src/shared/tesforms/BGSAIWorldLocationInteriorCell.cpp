@@ -109,9 +109,9 @@ BGSAIWorldLocationInteriorCell* BGSAIWorldLocationInteriorCell::DeletingDtor(cha
 BGSAIWorldLocationPointRadius* BGSAIWorldLocationInteriorCell::Construct() {
     SKD_FN(140449260);
     BGSAIWorldLocationPointRadius* self = (BGSAIWorldLocationPointRadius*)this;
-    *(unsigned long long*)&self->pointX = 0;
+    *(unsigned long long*)&self->point.x = 0;
     (*(const BGSAIWorldLocationPointRadius_vtbl**)(self)) = (const BGSAIWorldLocationPointRadius_vtbl*)vtbl_1418c4008;
-    self->pointZ = ((Struct_140449260_DAT_14331c458*)NiPoint3_ZERO)->unk00;
+    self->point.z = ((Struct_140449260_DAT_14331c458*)NiPoint3_ZERO)->unk00;
     // +0x14 is padding and +0x18 holds a pointer slot in the header, so these stay as raw offsets
     ((Struct_140449260_this*)self)->unk14 = ((Struct_140449260_DAT_14331c458*)NiPoint3_ZERO)->unk04;
     *(float*)&self->parentCell = ((Struct_140449260_DAT_14331c458*)NiPoint3_ZERO)->unk08;

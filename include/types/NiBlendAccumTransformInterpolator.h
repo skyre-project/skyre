@@ -131,9 +131,7 @@ struct NiBlendAccumTransformInterpolator : public NiBlendInterpolator {
 
     // flat union member was: const NiBlendAccumTransformInterpolator_vtbl* vtbl; // classhdr: vtable access
 
-    float accumulatedTransformValueTranslateX; // 48  // src: FNV_XBOX_PDB +0x48 (old: unk48)
-    float accumulatedTransformValueTranslateY; // 4C  // src: FNV_XBOX_PDB +0x4C (old: unk4C)
-    float accumulatedTransformValueTranslateZ; // 50  // src: FNV_XBOX_PDB +0x50 (old: unk50)
+    clib::NiPoint3 accumulatedTransformValueTranslate; // 48  NiPoint3  // src: FNV_XBOX_PDB +0x48 (old: unk48, unk4C, unk50)
     float accumulatedTransformValueRotateW;   // 54  // src: FNV_XBOX_PDB +0x54 (old: unk54)
     float accumulatedTransformValueRotateX;   // 58  // src: FNV_XBOX_PDB +0x58 (old: unk58)
     float accumulatedTransformValueRotateY;   // 5C  // src: FNV_XBOX_PDB +0x5C (old: unk5C)
@@ -179,9 +177,7 @@ static_assert(offsetof(NiBlendAccumTransformInterpolator, singleTime) == 0x34, "
 static_assert(offsetof(NiBlendAccumTransformInterpolator, highSumOfWeights) == 0x38, "NiBlendAccumTransformInterpolator layout");
 static_assert(offsetof(NiBlendAccumTransformInterpolator, nextHighSumOfWeights) == 0x3C, "NiBlendAccumTransformInterpolator layout");
 static_assert(offsetof(NiBlendAccumTransformInterpolator, highEaseSpinner) == 0x40, "NiBlendAccumTransformInterpolator layout");
-static_assert(offsetof(NiBlendAccumTransformInterpolator, accumulatedTransformValueTranslateX) == 0x48, "NiBlendAccumTransformInterpolator layout");
-static_assert(offsetof(NiBlendAccumTransformInterpolator, accumulatedTransformValueTranslateY) == 0x4C, "NiBlendAccumTransformInterpolator layout");
-static_assert(offsetof(NiBlendAccumTransformInterpolator, accumulatedTransformValueTranslateZ) == 0x50, "NiBlendAccumTransformInterpolator layout");
+static_assert(offsetof(NiBlendAccumTransformInterpolator, accumulatedTransformValueTranslate) == 0x48, "NiBlendAccumTransformInterpolator layout");
 static_assert(offsetof(NiBlendAccumTransformInterpolator, accumulatedTransformValueRotateW) == 0x54, "NiBlendAccumTransformInterpolator layout");
 static_assert(offsetof(NiBlendAccumTransformInterpolator, accumulatedTransformValueRotateX) == 0x58, "NiBlendAccumTransformInterpolator layout");
 static_assert(offsetof(NiBlendAccumTransformInterpolator, accumulatedTransformValueRotateY) == 0x5C, "NiBlendAccumTransformInterpolator layout");

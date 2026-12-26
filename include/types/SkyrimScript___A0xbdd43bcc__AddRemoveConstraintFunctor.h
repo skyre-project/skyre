@@ -16,12 +16,8 @@ struct SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor {
 
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t stackID;                         // 0C  VMStackID
-    float refALocalOffsetX;                   // 10  // src: GUESS (confidence: medium) (start of the first pivot passed with node A to CreateOrRemoveConstraint)
-    float refALocalOffsetY;                   // 14  // src: GUESS (confidence: high) (second float of the pivot passed for node A)
-    float refALocalOffsetZ;                   // 18  // src: GUESS (confidence: high) (third float of the pivot passed for node A)
-    float refBLocalOffsetX;                   // 1C  // src: GUESS (confidence: high) (start of the second pivot passed to CreateOrRemoveConstraint)
-    float refBLocalOffsetY;                   // 20  // src: GUESS (confidence: high) (second float of the pivot passed for node B)
-    float refBLocalOffsetZ;                   // 24  // src: GUESS (confidence: high) (third float of the pivot passed for node B)
+    clib::NiPoint3 refALocalOffset;           // 10  NiPoint3  // src: GUESS (confidence: medium) (x: start of the first pivot passed with node A to CreateOrRemoveConstraint; y: second float of the pivot passed for node A; z: third float of the pivot passed for node A)
+    clib::NiPoint3 refBLocalOffset;           // 1C  NiPoint3  // src: GUESS (confidence: high) (x: start of the second pivot passed to CreateOrRemoveConstraint; y: second float of the pivot passed for node B; z: third float of the pivot passed for node B)
     clib::BSFixedString refANode;             // 28  BSFixedString  // src: COMMUNITY +0x28 (old: unk28)
     clib::BSFixedString refBNode;             // 30  BSFixedString  // src: COMMUNITY +0x30 (old: unk30)
     uint8_t refAHandle[4];                    // 38  std::uint8_t [0x4]  // src: GUESS (confidence: high) (resolved as the first reference, whose node is looked up by refANode)
@@ -39,12 +35,8 @@ struct SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor {
 static_assert(sizeof(SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor) == 0x50, "SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor, _refCount) == 0x08, "SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor, stackID) == 0x0C, "SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor, refALocalOffsetX) == 0x10, "SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor, refALocalOffsetY) == 0x14, "SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor, refALocalOffsetZ) == 0x18, "SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor, refBLocalOffsetX) == 0x1C, "SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor, refBLocalOffsetY) == 0x20, "SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor, refBLocalOffsetZ) == 0x24, "SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor, refALocalOffset) == 0x10, "SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor, refBLocalOffset) == 0x1C, "SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor, refANode) == 0x28, "SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor, refBNode) == 0x30, "SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor, refAHandle) == 0x38, "SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor layout");

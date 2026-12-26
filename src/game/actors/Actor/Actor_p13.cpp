@@ -855,8 +855,8 @@ long long Actor::OnWarpActor(MovementMessageWarpToLocation* warp /* src: GUESS (
             int typeId = ((BSPathingCell*)ref)->GetType();  // src: GUESS (low)
             if (typeId == (int)PathingCell_GetClassType()) {
                 // retail reads both from the message before each of the three calls (xmm2 = +0x48, xmm3 = +0x40)
-                const float& heading = warp->eulerAnglesZ;  // src: GUESS (medium)
-                const float& pitch = warp->eulerAnglesX;  // src: GUESS (medium)
+                const float& heading = warp->eulerAngles.z;  // src: GUESS (medium)
+                const float& pitch = warp->eulerAngles.x;  // src: GUESS (medium)
                 TESForm* lookupA = PathingCell_GetWorldSpace((char*)ref);  // src: GUESS (low)
                 TESObjectCELL* lookupB = PathingCell_GetCell((char*)ref);  // src: GUESS (low)
                 Actor_WarpTo(this, (long long)buf, heading, pitch, (long long)lookupB, (long long)lookupA, 0);

@@ -133,9 +133,9 @@ static_assert(offsetof(NiPSysPlanarCollider, bounce) == 0x10, "NiPSysPlanarColli
 static_assert(offsetof(NiPSysPlanarCollider, spawnOnCollide) == 0x14, "NiPSysPlanarCollider layout");
 static_assert(offsetof(NiPSysPlanarCollider, dieOnCollide) == 0x15, "NiPSysPlanarCollider layout");
 static_assert(offsetof(NiPSysPlanarCollider, spawnModifier) == 0x18, "NiPSysPlanarCollider layout");
-static_assert(offsetof(NiPSysPlanarCollider, collisionPointX) == 0x20, "NiPSysPlanarCollider layout");
-static_assert(offsetof(NiPSysPlanarCollider, collisionPointY) == 0x24, "NiPSysPlanarCollider layout");
-static_assert(offsetof(NiPSysPlanarCollider, collisionPointZ) == 0x28, "NiPSysPlanarCollider layout");
+static_assert(offsetof(NiPSysPlanarCollider, collisionPoint.x) == 0x20, "NiPSysPlanarCollider layout");
+static_assert(offsetof(NiPSysPlanarCollider, collisionPoint.y) == 0x24, "NiPSysPlanarCollider layout");
+static_assert(offsetof(NiPSysPlanarCollider, collisionPoint.z) == 0x28, "NiPSysPlanarCollider layout");
 static_assert(offsetof(NiPSysPlanarCollider, collisionTime) == 0x2C, "NiPSysPlanarCollider layout");
 static_assert(offsetof(NiPSysPlanarCollider, manager) == 0x30, "NiPSysPlanarCollider layout");
 static_assert(offsetof(NiPSysPlanarCollider, next) == 0x38, "NiPSysPlanarCollider layout");

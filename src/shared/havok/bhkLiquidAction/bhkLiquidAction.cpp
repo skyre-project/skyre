@@ -514,8 +514,8 @@ void bhkLiquidAction::Update(float dt /* src: GUESS (medium) */) {
     float py = p.m128_f32[1] * toGame;  // src: GUESS (medium)
     float pz = p.m128_f32[2] * toGame;  // src: GUESS (medium)
     alignas(16) __m128 vel = rb ? _mm_loadu_ps((const float*)(rb + 0x230)) : _mm_loadu_ps((const float*)kVec4_Zero_copy2);  // src: GUESS (medium)
-    if (rb && hkpEntity_getNumConstraints(rb) && AtZero(&this->stickPointX)) {
-        for (int i = 0; AtZero(&this->stickPointX) && i < hkpEntity_getNumConstraints(rb); ++i) {  // src: GUESS (high)
+    if (rb && hkpEntity_getNumConstraints(rb) && AtZero(&this->stickPoint.x)) {
+        for (int i = 0; AtZero(&this->stickPoint.x) && i < hkpEntity_getNumConstraints(rb); ++i) {  // src: GUESS (high)
             hkpConstraintInstance* c = (hkpConstraintInstance*)GetIndexedEntryValue(rb, i);  // src: GUESS (medium)
             Struct_1410bdfe0_data* data = (Struct_1410bdfe0_data*)*(char**)&c->data;  // src: GUESS (low)
             if (((hkpConstraintData*)data)->getType() != 0xb)
@@ -545,26 +545,26 @@ void bhkLiquidAction::Update(float dt /* src: GUESS (medium) */) {
             __m128 q = _mm_loadu_ps(&rec->unk30);  // src: GUESS (medium)
             if (!(n.m128_f32[2] < 0.5f))
                 continue;
-            this->stickPointY = q.m128_f32[1] * toGame;
-            this->stickPointX = q.m128_f32[0] * toGame;
-            this->stickPointZ = q.m128_f32[2] * toGame;
-            this->stickNormalX = n.m128_f32[0];
-            this->stickNormalZ = n.m128_f32[2];
-            this->stickNormalY = n.m128_f32[1];
+            this->stickPoint.y = q.m128_f32[1] * toGame;
+            this->stickPoint.x = q.m128_f32[0] * toGame;
+            this->stickPoint.z = q.m128_f32[2] * toGame;
+            this->stickNormal.x = n.m128_f32[0];
+            this->stickNormal.z = n.m128_f32[2];
+            this->stickNormal.y = n.m128_f32[1];
             vel = _mm_setzero_ps();
         }
     }
     float k;  // src: GUESS (medium)
-    if (AtZero(&this->stickPointX)) {
+    if (AtZero(&this->stickPoint.x)) {
         k = g_bhkLiquidAction_Update_float;
     } else {
-        float dx = this->stickPointX - px;  // src: GUESS (medium)
-        float dy = this->stickPointY - py;  // src: GUESS (medium)
-        float dz = this->stickPointZ - pz;  // src: GUESS (medium)
+        float dx = this->stickPoint.x - px;  // src: GUESS (medium)
+        float dy = this->stickPoint.y - py;  // src: GUESS (medium)
+        float dz = this->stickPoint.z - pz;  // src: GUESS (medium)
         lift = 1;
         cur = true;
         if ((dy * dy + dx * dx) + dz * dz > 0.0f) {
-            float nx = this->stickNormalX, ny = this->stickNormalY, nz = this->stickNormalZ;  // src: GUESS (medium)
+            float nx = this->stickNormal.x, ny = this->stickNormal.y, nz = this->stickNormal.z;  // src: GUESS (medium)
             float pr = (dy * ny + dx * nx) + dz * nz;  // src: GUESS (medium)
             fx = fx + nx * pr;
             fy = fy + ny * pr;
@@ -621,7 +621,7 @@ void bhkLiquidAction::Update(float dt /* src: GUESS (medium) */) {
                         f = f * (*(float*)&this->neighborStrength);
                         float gx = f * nx, gy = f * ny, gz = f * nz;  // src: GUESS (medium)
                         if (cur) {
-                            float cnx = this->stickNormalX, cny = this->stickNormalY, cnz = this->stickNormalZ;  // src: GUESS (medium)
+                            float cnx = this->stickNormal.x, cny = this->stickNormal.y, cnz = this->stickNormal.z;  // src: GUESS (medium)
                             float pr = (cnx * gx + cny * gy) + cnz * gz;  // src: GUESS (medium)
                             gx = gx - pr * cnx;
                             gy = gy - pr * cny;

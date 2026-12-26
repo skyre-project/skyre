@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct BSNavmeshEdgeLocation {
     SKD_METHOD char* Construct_141237e80(void* src__p); // sub_141237e80
@@ -16,8 +17,6 @@ struct BSNavmeshEdgeLocation {
     unsigned char _pad_A[0x6];
     int32_t edgeIndex;                       // 10  // src: FO4_PDB (confidence: high) BSNavmeshEdgeLocation::iEdgeIndex (printed as the edge in Print in both games)
     unsigned char _pad_14[0x4];
-    float locationX;                         // 18  // src: FO4_PDB (confidence: high) BSNavmeshEdgeLocation::Location.x (first value of the printed point in Print in both games)
-    float locationY;                         // 1C  // src: FO4_PDB (confidence: high) BSNavmeshEdgeLocation::Location.y (second value of the printed point in Print in both games)
-    float locationZ;                         // 20  // src: FO4_PDB (confidence: high) BSNavmeshEdgeLocation::Location.z (third value of the printed point in Print in both games)
+    clib::NiPoint3 location;                  // 18  NiPoint3  // src: FO4_PDB (confidence: high) BSNavmeshEdgeLocation::Location (x: first value of the printed point in Print in both games; y: second value of the printed point in Print in both games; z: third value of the printed point in Print in both games)
 };
-static_assert(offsetof(BSNavmeshEdgeLocation, locationZ) == 0x20, "BSNavmeshEdgeLocation layout");
+static_assert(offsetof(BSNavmeshEdgeLocation, location.z) == 0x20, "BSNavmeshEdgeLocation layout");

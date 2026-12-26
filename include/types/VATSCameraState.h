@@ -40,12 +40,8 @@ struct VATSCameraState : public TESCameraState {
 
     // flat union member was: const VATSCameraState_vtbl* vtbl;             // classhdr: vtable access
 
-    float vatsRotationX;                      // 20  // src: FO4_PDB (confidence: high) VATSCameraState::VATSRotation.x (rotation triple used to build the camera rotation)
-    float vatsRotationY;                      // 24  // src: FO4_PDB (confidence: high) VATSCameraState::VATSRotation.y (rotation triple used to build the camera rotation)
-    float vatsRotationZ;                      // 28  // src: FO4_PDB (confidence: high) VATSCameraState::VATSRotation.z (third of the rotation triple used to build the camera rotation)
-    float vatsTranslationX;                   // 2C  // src: FO4_PDB (confidence: high) VATSCameraState::VATSTranslation.x (position the VATS target position is subtracted from in GetRotation)
-    float vatsTranslationY;                   // 30  // src: FO4_PDB (confidence: high) VATSCameraState::VATSTranslation.y (position the VATS target position is subtracted from in GetRotation)
-    float vatsTranslationZ;                   // 34  // src: FO4_PDB (confidence: high) VATSCameraState::VATSTranslation.z (position the VATS target position is subtracted from in GetRotation)
+    clib::NiPoint3 vatsRotation;              // 20  NiPoint3  // src: FO4_PDB (confidence: high) VATSCameraState::VATSRotation (x: rotation triple used to build the camera rotation; y: rotation triple used to build the camera rotation; z: third of the rotation triple used to build the camera rotation)
+    clib::NiPoint3 vatsTranslation;           // 2C  NiPoint3  // src: FO4_PDB (confidence: high) VATSCameraState::VATSTranslation (position the VATS target position is subtracted from in GetRotation)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD VATSCameraState* Construct(PlayerCamera* camera /* src: GUESS (medium) */, int id /* src: GUESS (low) */);           // sub_1408ffa20
@@ -60,9 +56,5 @@ static_assert(offsetof(VATSCameraState, pad0C) == 0x0C, "VATSCameraState layout"
 static_assert(offsetof(VATSCameraState, camera) == 0x10, "VATSCameraState layout");
 static_assert(offsetof(VATSCameraState, id) == 0x18, "VATSCameraState layout");
 static_assert(offsetof(VATSCameraState, pad1C) == 0x1C, "VATSCameraState layout");
-static_assert(offsetof(VATSCameraState, vatsRotationX) == 0x20, "VATSCameraState layout");
-static_assert(offsetof(VATSCameraState, vatsRotationY) == 0x24, "VATSCameraState layout");
-static_assert(offsetof(VATSCameraState, vatsRotationZ) == 0x28, "VATSCameraState layout");
-static_assert(offsetof(VATSCameraState, vatsTranslationX) == 0x2C, "VATSCameraState layout");
-static_assert(offsetof(VATSCameraState, vatsTranslationY) == 0x30, "VATSCameraState layout");
-static_assert(offsetof(VATSCameraState, vatsTranslationZ) == 0x34, "VATSCameraState layout");
+static_assert(offsetof(VATSCameraState, vatsRotation) == 0x20, "VATSCameraState layout");
+static_assert(offsetof(VATSCameraState, vatsTranslation) == 0x2C, "VATSCameraState layout");

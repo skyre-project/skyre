@@ -23,7 +23,7 @@ struct Struct_1415921f0_arrow {
     float thickness;                    // 08  src: GUESS (high)
     clib::NiPoint3 direction;           // 0C  src: GUESS (high) as long as the arrow
 };
-static_assert(sizeof(Struct_1415921f0_arrow) == sizeof(BSArrowConstructor) && offsetof(Struct_1415921f0_arrow, direction) == offsetof(BSArrowConstructor, vectorX), "BSArrowConstructor layout");
+static_assert(sizeof(Struct_1415921f0_arrow) == sizeof(BSArrowConstructor) && offsetof(Struct_1415921f0_arrow, direction) == offsetof(BSArrowConstructor, vector.x), "BSArrowConstructor layout");
 
 // Struct_1415921f0_box: a BSBoxConstructor with names; src: SHAPE
 struct Struct_1415921f0_box {

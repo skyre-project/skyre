@@ -234,10 +234,10 @@ bool NavMeshSearchHide::IsGoalNode(char* apNode /* name src: FO4_PDB */) {
         return false;
 
     float pos[4];  // src: GUESS (medium) query point copy for plane test
-    float z = node->posZ;  // src: GUESS (medium) z of query
+    float z = node->pos.z;  // src: GUESS (medium) z of query
     float* ref_pt = &this->threatLocationX;  // src: GUESS (medium) reference point
-    float x = node->posX;  // src: GUESS (medium) x of query
-    float y = node->posY;  // src: GUESS (medium) y of query
+    float x = node->pos.x;  // src: GUESS (medium) x of query
+    float y = node->pos.y;  // src: GUESS (medium) y of query
     float dx = ref_pt[0] - x;  // src: GUESS (medium) x offset from reference point
     Struct_1404ee290_ctx* ctx = (Struct_1404ee290_ctx*)this->currentHideRequest;  // src: GUESS (medium) search context
     pos[2] = z;

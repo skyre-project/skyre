@@ -38,10 +38,10 @@ unsigned int NiPSysVortexFieldModifier::CopyMembers(NiPSysVortexFieldModifier* p
     // unk50..unk58 are copied as raw dwords, so the words are accessed as int
     NiPSysVortexFieldModifier* srcWords = this;  // this: GUESS (medium)
     NiPSysVortexFieldModifier* dstWords = pkDest;  // this: GUESS (medium)
-    dstWords->directionX = srcWords->directionX;
-    dstWords->directionY = srcWords->directionY;
-    int lastValue = *(int*)&srcWords->directionZ;  // this: GUESS (medium)
-    *(int*)&dstWords->directionZ = lastValue;
+    dstWords->direction.x = srcWords->direction.x;
+    dstWords->direction.y = srcWords->direction.y;
+    int lastValue = *(int*)&srcWords->direction.z;  // this: GUESS (medium)
+    *(int*)&dstWords->direction.z = lastValue;
     return lastValue;
 }
 
@@ -59,8 +59,8 @@ NiPSysVortexFieldModifier* NiPSysVortexFieldModifier::Create() {
         return nullptr;
     modifier->Construct_140fc12a0();
     (*(void**)modifier) = NiPSysVortexFieldModifier_vftable;
-    modifier->directionX = NiPoint3_ZERO;
-    modifier->directionY = g_HighProcessData_ctor_float;
-    modifier->directionZ = g_HighProcessData_ctor_float_2;
+    modifier->direction.x = NiPoint3_ZERO;
+    modifier->direction.y = g_HighProcessData_ctor_float;
+    modifier->direction.z = g_HighProcessData_ctor_float_2;
     return modifier;
 }

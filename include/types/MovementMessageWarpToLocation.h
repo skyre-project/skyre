@@ -37,9 +37,7 @@ struct MovementMessageWarpToLocation : public MovementMessage {
     // flat union member was: const MovementMessageWarpToLocation_vtbl* vtbl; // classhdr: vtable access
 
     uint8_t location[48];                     // 10  std::uint8_t [0x30]  // src: FO4_PDB +0x10 (old: unk10)
-    float eulerAnglesX;                       // 40  // src: FO4_PDB +0x40 (old: unk40)
-    float eulerAnglesY;                       // 44  // src: FO4_PDB +0x44 (old: unk44)
-    float eulerAnglesZ;                       // 48  // src: FO4_PDB +0x48 (old: unk48)
+    clib::NiPoint3 eulerAngles;               // 40  NiPoint3  // src: FO4_PDB +0x40 (old: unk40, unk44, unk48)
     unsigned char _pad_4C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -56,6 +54,4 @@ struct MovementMessageWarpToLocation : public MovementMessage {
 static_assert(sizeof(MovementMessageWarpToLocation) == 0x50, "MovementMessageWarpToLocation layout");
 static_assert(offsetof(MovementMessageWarpToLocation, _refCount) == 0x08, "MovementMessageWarpToLocation layout");
 static_assert(offsetof(MovementMessageWarpToLocation, location) == 0x10, "MovementMessageWarpToLocation layout");
-static_assert(offsetof(MovementMessageWarpToLocation, eulerAnglesX) == 0x40, "MovementMessageWarpToLocation layout");
-static_assert(offsetof(MovementMessageWarpToLocation, eulerAnglesY) == 0x44, "MovementMessageWarpToLocation layout");
-static_assert(offsetof(MovementMessageWarpToLocation, eulerAnglesZ) == 0x48, "MovementMessageWarpToLocation layout");
+static_assert(offsetof(MovementMessageWarpToLocation, eulerAngles) == 0x40, "MovementMessageWarpToLocation layout");

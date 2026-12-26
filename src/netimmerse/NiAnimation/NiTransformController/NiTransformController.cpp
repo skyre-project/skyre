@@ -408,9 +408,9 @@ NiBlendAccumTransformInterpolator* NiTransformController::CreateBlendInterpolato
             return 0;
         blendInterp->Construct_140f5cba0(blendFlags, weightThreshold, arraySize);  // src: GUESS (low)
         *(void**)blendInterp = NiBlendAccumTransformInterpolator_vftable;
-        blendInterp->accumulatedTransformValueTranslateX = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
-        blendInterp->accumulatedTransformValueTranslateY = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
-        blendInterp->accumulatedTransformValueTranslateZ = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
+        blendInterp->accumulatedTransformValueTranslate.x = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
+        blendInterp->accumulatedTransformValueTranslate.y = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
+        blendInterp->accumulatedTransformValueTranslate.z = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
         _mm_storeu_ps(&blendInterp->accumulatedTransformValueRotateW, _mm_loadu_ps((const float*)g_NiQuaternion));
         blendInterp->accumulatedTransformValueScale = kFloat_NegMax_copy4;
         blendInterp->accumArray = 0;

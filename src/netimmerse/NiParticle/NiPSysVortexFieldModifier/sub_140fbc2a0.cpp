@@ -20,7 +20,7 @@ extern "C" bool sub_140fbc2a0(NiPSysVortexFieldModifier* self /* src: GUESS (hig
                               const ni_math::Point3* positions /* src: GUESS (high) */, void* /* not used */, void* /* not used */) {
     using namespace ni_math;
     using namespace ni_particles;
-    const Point3& direction = (const Point3&)self->directionX;
+    const Point3& direction = (const Point3&)self->direction;
     if (self->magnitude == 0.0f || data->active == 0 || NiPoint3_ZERO == direction || !self->fieldObj)
         return true;
     if (self->attenuation == 0.0f) {

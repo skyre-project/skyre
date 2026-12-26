@@ -205,9 +205,9 @@ struct Obj {
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         *(void**)d = CombatAimController_vftable;
         d->unk10 = (void* const)s->unk10;
-        *(int*)&d->targetLocationX = *(const int*)&s->targetLocationX;
-        *(int*)&d->targetLocationY = *(const int*)&s->targetLocationY;
-        *(int*)&d->targetLocationZ = *(const int*)&s->targetLocationZ;
+        *(int*)&d->targetLocation.x = *(const int*)&s->targetLocation.x;
+        *(int*)&d->targetLocation.y = *(const int*)&s->targetLocation.y;
+        *(int*)&d->targetLocation.z = *(const int*)&s->targetLocation.z;
         *(void**)&d->combatController = *(void* const*)&s->combatController;
         d->targetHandle = s->targetHandle;
         d->priority = s->priority;
@@ -225,15 +225,15 @@ struct Obj {
         *(int*)&d->anticipatedFireLocationX = *(const int*)&s->anticipatedFireLocationX;
         *(int*)&d->unk6C = *(const int*)&s->unk6C;
         *(int*)&d->unk70 = *(const int*)&s->unk70;
-        *(int*)&d->anticipatedTargetLocationX = *(const int*)&s->anticipatedTargetLocationX;
-        *(int*)&d->anticipatedTargetLocationY = *(const int*)&s->anticipatedTargetLocationY;
-        *(int*)&d->anticipatedTargetLocationZ = *(const int*)&s->anticipatedTargetLocationZ;
-        *(int*)&d->targetPartOffsetX = *(const int*)&s->targetPartOffsetX;
-        *(int*)&d->targetPartOffsetY = *(const int*)&s->targetPartOffsetY;
-        *(int*)&d->targetPartOffsetZ = *(const int*)&s->targetPartOffsetZ;
-        *(int*)&d->targetLocationOffsetX = *(const int*)&s->targetLocationOffsetX;
-        *(int*)&d->targetLocationOffsetY = *(const int*)&s->targetLocationOffsetY;
-        *(int*)&d->targetLocationOffsetZ = *(const int*)&s->targetLocationOffsetZ;
+        *(int*)&d->anticipatedTargetLocation.x = *(const int*)&s->anticipatedTargetLocation.x;
+        *(int*)&d->anticipatedTargetLocation.y = *(const int*)&s->anticipatedTargetLocation.y;
+        *(int*)&d->anticipatedTargetLocation.z = *(const int*)&s->anticipatedTargetLocation.z;
+        *(int*)&d->targetPartOffset.x = *(const int*)&s->targetPartOffset.x;
+        *(int*)&d->targetPartOffset.y = *(const int*)&s->targetPartOffset.y;
+        *(int*)&d->targetPartOffset.z = *(const int*)&s->targetPartOffset.z;
+        *(int*)&d->targetLocationOffset.x = *(const int*)&s->targetLocationOffset.x;
+        *(int*)&d->targetLocationOffset.y = *(const int*)&s->targetLocationOffset.y;
+        *(int*)&d->targetLocationOffset.z = *(const int*)&s->targetLocationOffset.z;
         *(int*)&d->releaseTime = *(const int*)&s->releaseTime;
         *(int*)&d->rangeMaxRange = *(const int*)&s->rangeMaxRange;
         d->aimVariance = s->aimVariance;
@@ -243,9 +243,9 @@ struct Obj {
             _InterlockedIncrement((volatile long*)p->unk08);
         *(void**)&((CombatProjectileAimController*)d)->fireNode = p;
         *(float*)&((CombatProjectileAimController*)d)->blockedTimeStamp = *(const float*)&((CombatProjectileAimController*)s)->blockedTimeStamp;
-        *(int*)&d->releaseOffsetX = *(const int*)&s->releaseOffsetX;
-        *(int*)&d->releaseOffsetY = *(const int*)&s->releaseOffsetY;
-        *(int*)&d->releaseOffsetZ = *(const int*)&s->releaseOffsetZ;
+        *(int*)&d->releaseOffset.x = *(const int*)&s->releaseOffset.x;
+        *(int*)&d->releaseOffset.y = *(const int*)&s->releaseOffset.y;
+        *(int*)&d->releaseOffset.z = *(const int*)&s->releaseOffset.z;
         *(float*)&((CombatProjectileAimController*)d)->releaseOffsetTime = *(const float*)&((CombatProjectileAimController*)s)->releaseOffsetTime;
         BSFixedString_ctor_b1040((void**)&((CombatProjectileAimController*)d)->fireNodeName, (void* const*)((char*)&((CombatProjectileAimController*)s)->fireNodeName));
     }
@@ -425,9 +425,9 @@ CombatProjectileAimController* CombatProjectileAimController::Construct(void* ct
 
     ((NiPoint3*)&this->anticipatedLocationX)->LoadGlobal();
     ((NiPoint3*)&this->anticipatedFireLocationX)->LoadGlobal();
-    ((NiPoint3*)&this->anticipatedTargetLocationX)->LoadGlobal();
-    ((NiPoint3*)&this->targetPartOffsetX)->LoadGlobal();
-    ((NiPoint3*)&this->targetLocationOffsetX)->LoadGlobal();
+    ((NiPoint3*)&this->anticipatedTargetLocation)->LoadGlobal();
+    ((NiPoint3*)&this->targetPartOffset)->LoadGlobal();
+    ((NiPoint3*)&this->targetLocationOffset)->LoadGlobal();
 
     *(uint32_t*)&this->releaseTime = 0;
     this->rangeMaxRange = maxRange;
@@ -438,7 +438,7 @@ CombatProjectileAimController* CombatProjectileAimController::Construct(void* ct
     }
 
     *(uint32_t*)&this->blockedTimeStamp = 0xFF7FFFFFU;
-    ((NiPoint3*)&this->releaseOffsetX)->LoadGlobal();
+    ((NiPoint3*)&this->releaseOffset)->LoadGlobal();
     *(uint32_t*)&this->releaseOffsetTime = 0xFF7FFFFFU;
     *(uint64_t*)&this->fireNodeName = 0;
 
@@ -587,7 +587,7 @@ resolve_first:
             this->Update();
         }
 
-        float* origin = &this->targetLocationX;  // src: GUESS (medium) -- this position
+        float* origin = &this->targetLocation.x;  // src: GUESS (medium) -- this position
         if (!CombatUtilities_CheckFiringArc(&this->anticipatedLocationX, origin, this->anticipatedHeading, deltaTime * kFloat_0p01745329)) {
             inSight = false;
         } else {
@@ -617,13 +617,13 @@ resolve_first:
             r2.ptr = p2;
 
             float point[3];  // src: GUESS (medium) -- aim point offset from origin
-            float z = origin[2] + this->targetLocationOffsetZ;
-            float y = origin[1] + this->targetLocationOffsetY;
-            point[0] = this->targetLocationOffsetX + origin[0];
+            float z = origin[2] + this->targetLocationOffset.z;
+            float y = origin[1] + this->targetLocationOffset.y;
+            point[0] = this->targetLocationOffset.x + origin[0];
             point[1] = y;
             point[2] = z;
 
-            inSight = this->CheckProjectileAim((Actor*)p2, (Actor*)targetRef, &this->anticipatedFireLocationX, (Opaque_14080c040_collisionFilter*)point, &this->anticipatedTargetLocationX);
+            inSight = this->CheckProjectileAim((Actor*)p2, (Actor*)targetRef, &this->anticipatedFireLocationX, (Opaque_14080c040_collisionFilter*)point, &this->anticipatedTargetLocation.x);
             if (inSight) {
                 *(unsigned*)&this->ownerID &= ~0x20u;
                 this->blockedTimeStamp = kFloat_NegMax;
@@ -652,11 +652,11 @@ resolve_first:
 __int64 CombatProjectileAimController::CheckAim(__int64 unkArg /* src: GUESS (low) (passed through to vslot 0x28) */) {
     SKD_FN(14080bd60);
     float delta[3];  // src: GUESS (medium) (float3 passed to vslot 0x28)
-    float x = this->anticipatedTargetLocationX - this->targetPartOffsetX;  // src: GUESS (medium) (delta x component)
+    float x = this->anticipatedTargetLocation.x - this->targetPartOffset.x;  // src: GUESS (medium) (delta x component)
     __int64 vt = *(__int64*)this;  // src: GUESS (medium) (vtable pointer, kept as raw value for identical codegen)
     delta[0] = x;
-    delta[1] = this->anticipatedTargetLocationY - this->targetPartOffsetY;
-    delta[2] = this->anticipatedTargetLocationZ - this->targetPartOffsetZ;
+    delta[1] = this->anticipatedTargetLocation.y - this->targetPartOffset.y;
+    delta[2] = this->anticipatedTargetLocation.z - this->targetPartOffset.z;
     return ((long long (*)(CombatProjectileAimController*, long long, float*))(*(const CombatAimController_vtbl**)this)->CheckAim)(this, unkArg, delta);
 }
 
@@ -683,14 +683,14 @@ void* CombatProjectileAimController::Save(BGSSaveGameBuffer* buf /* src: GUESS (
     ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->anticipatedHeading, 4u, 4u, 0);
     ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->anticipatedLocationX, 0xCu, 4u, 0);
     ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->anticipatedFireLocationX, 0xCu, 4u, 0);
-    ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->anticipatedTargetLocationX, 0xCu, 4u, 0);
-    ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->targetPartOffsetX, 0xCu, 4u, 0);
-    ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->targetLocationOffsetX, 0xCu, 4u, 0);
+    ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->anticipatedTargetLocation.x, 0xCu, 4u, 0);
+    ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->targetPartOffset.x, 0xCu, 4u, 0);
+    ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->targetLocationOffset.x, 0xCu, 4u, 0);
     ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->aimVariance, 4u, 4u, 0);
     ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->releaseTime, 4u, 4u, 0);
     ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->rangeMaxRange, 4u, 4u, 0);
     AITimeStamp_SaveGame((char*)&this->blockedTimeStamp, buf);
-    ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->releaseOffsetX, 0xCu, 4u, 0);
+    ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->releaseOffset.x, 0xCu, 4u, 0);
     AITimeStamp_SaveGame((char*)&this->releaseOffsetTime, buf);
     return ((Fn639b90)BGSSaveGameBuffer_SaveString)((char*)buf, (const char*)(*(void**)&this->fireNodeName), 0);
 }
@@ -710,14 +710,14 @@ void CombatProjectileAimController::Load(BGSLoadGameBuffer* buf /* src: GUESS (m
     buf->LoadDataEndian(&this->anticipatedHeading, 4u);
     buf->LoadDataEndian(&this->anticipatedLocationX, 0xCu);
     buf->LoadDataEndian(&this->anticipatedFireLocationX, 0xCu);
-    buf->LoadDataEndian(&this->anticipatedTargetLocationX, 0xCu);
-    buf->LoadDataEndian(&this->targetPartOffsetX, 0xCu);
-    buf->LoadDataEndian(&this->targetLocationOffsetX, 0xCu);
+    buf->LoadDataEndian(&this->anticipatedTargetLocation.x, 0xCu);
+    buf->LoadDataEndian(&this->targetPartOffset.x, 0xCu);
+    buf->LoadDataEndian(&this->targetLocationOffset.x, 0xCu);
     buf->LoadDataEndian(&this->aimVariance, 4u);
     buf->LoadDataEndian(&this->releaseTime, 4u);
     buf->LoadDataEndian(&this->rangeMaxRange, 4u);
     AITimeStamp_LoadGame(&this->blockedTimeStamp, buf);
-    buf->LoadDataEndian(&this->releaseOffsetX, 0xCu);
+    buf->LoadDataEndian(&this->releaseOffset.x, 0xCu);
     AITimeStamp_LoadGame(&this->releaseOffsetTime, buf);
     return buf->LoadStringA_140637c30(&this->fireNodeName);
 }
@@ -950,9 +950,9 @@ void CombatProjectileAimController::CalculateAimLocation(TESObjectREFR* target) 
     const float angle = FollowTarget(aim, target, at);
     const float height = HeightToAimAt(aim, at, angle);
 
-    this->targetLocationX = at.x;
-    this->targetLocationY = at.y;
-    this->targetLocationZ = height;
+    this->targetLocation.x = at.x;
+    this->targetLocation.y = at.y;
+    this->targetLocation.z = height;
     this->updateTimerStartTime = AITimer_fTimer;  // now
     this->combatAimTrackTargetUpdateTime = 0.0f;
     this->ownerID |= kHasAimLocation;
@@ -1058,15 +1058,15 @@ bool CombatProjectileAimController::CalculateReleaseOffset(float* outVec /* src:
             dz = (((dist - limit) * sinP) / cosP) + dz;
         }
 
-        static_cast<CombatProjectileAimController*>(self)->releaseOffsetX = dx;
-        static_cast<CombatProjectileAimController*>(self)->releaseOffsetY = dy;
-        static_cast<CombatProjectileAimController*>(self)->releaseOffsetZ = dz;
+        static_cast<CombatProjectileAimController*>(self)->releaseOffset.x = dx;
+        static_cast<CombatProjectileAimController*>(self)->releaseOffset.y = dy;
+        static_cast<CombatProjectileAimController*>(self)->releaseOffset.z = dz;
         static_cast<CombatProjectileAimController*>(self)->releaseOffsetTime = AITimer_fTimer;
     }
 
-    outVec[0] = static_cast<CombatProjectileAimController*>(self)->releaseOffsetX;
-    outVec[1] = static_cast<CombatProjectileAimController*>(self)->releaseOffsetY;
-    outVec[2] = static_cast<CombatProjectileAimController*>(self)->releaseOffsetZ;
+    outVec[0] = static_cast<CombatProjectileAimController*>(self)->releaseOffset.x;
+    outVec[1] = static_cast<CombatProjectileAimController*>(self)->releaseOffset.y;
+    outVec[2] = static_cast<CombatProjectileAimController*>(self)->releaseOffset.z;
     return true;
 }
 
@@ -1156,9 +1156,9 @@ have_p2:
         ((void (*)(CombatAimController* a1, const void* a2, float dist, void* out))CombatProjectileAimController_CalculateReleaseLocation)(this, a2, dist, &pos.x);
 
         Vec3 adj;
-        float az = (this->targetLocationZ - this->anticipatedTargetLocationZ) + a3[2] + this->targetPartOffsetZ;
-        float ay = (this->targetLocationY - this->anticipatedTargetLocationY) + a3[1] + this->targetPartOffsetY;
-        adj.x = (this->targetLocationX - this->anticipatedTargetLocationX) + a3[0] + this->targetPartOffsetX;
+        float az = (this->targetLocation.z - this->anticipatedTargetLocation.z) + a3[2] + this->targetPartOffset.z;
+        float ay = (this->targetLocation.y - this->anticipatedTargetLocation.y) + a3[1] + this->targetPartOffset.y;
+        adj.x = (this->targetLocation.x - this->anticipatedTargetLocation.x) + a3[0] + this->targetPartOffset.x;
         adj.y = ay;
         adj.z = az;
 
@@ -1260,12 +1260,12 @@ void CombatProjectileAimController::UpdateAimPoint() {
     _ReadWriteBarrier();
     *(uint32_t*)&this->ownerID |= 0x40u;
 
-    float x = this->targetLocationOffsetX + this->targetLocationX;
-    float y = this->targetLocationOffsetY + this->targetLocationY;
-    float z = this->targetLocationOffsetZ + this->targetLocationZ;
-    this->targetLocationX = x;
-    this->targetLocationY = y;
-    this->targetLocationZ = z;
+    float x = this->targetLocationOffset.x + this->targetLocation.x;
+    float y = this->targetLocationOffset.y + this->targetLocation.y;
+    float z = this->targetLocationOffset.z + this->targetLocation.z;
+    this->targetLocation.x = x;
+    this->targetLocation.y = y;
+    this->targetLocation.z = z;
 
     this->updateTimerStartTime = AITimer_fTimer;
     *(uint32_t*)&this->combatAimTrackTargetUpdateTime = 0;

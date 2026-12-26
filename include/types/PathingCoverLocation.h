@@ -37,15 +37,9 @@ struct PathingCoverLocation {
     uint16_t unk28;                           // 28  std::uint16_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     uint8_t unk2A;                            // 2A  std::uint8_t  // src: SHAPE (gap member: 3 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_2B[0xD];
-    float leftVertexX;                        // 38  // src: FNV_XBOX_PDB +0x38 (old: unk38)
-    float leftVertexY;                        // 3C  // src: FNV_XBOX_PDB +0x3C (old: unk3C)
-    float leftVertexZ;                        // 40  // src: FNV_XBOX_PDB +0x40 (old: unk40)
-    float rightVertexX;                       // 44  // src: FNV_XBOX_PDB +0x44 (old: unk44)
-    float rightVertexY;                       // 48  // src: FNV_XBOX_PDB +0x48 (old: unk48)
-    float rightVertexZ;                       // 4C  // src: FNV_XBOX_PDB +0x4C (old: unk4C)
-    float edgeDirectionX;                     // 50  // src: FNV_XBOX_PDB +0x50 (old: unk50)
-    float edgeDirectionY;                     // 54  // src: FNV_XBOX_PDB +0x54 (old: unk54)
-    float edgeDirectionZ;                     // 58  // src: FNV_XBOX_PDB +0x58 (old: unk58)
+    clib::NiPoint3 leftVertex;                // 38  NiPoint3  // src: FNV_XBOX_PDB +0x38 (old: unk38, unk3C, unk40)
+    clib::NiPoint3 rightVertex;               // 44  NiPoint3  // src: FNV_XBOX_PDB +0x44 (old: unk44, unk48, unk4C)
+    clib::NiPoint3 edgeDirection;             // 50  NiPoint3  // src: FNV_XBOX_PDB +0x50 (old: unk50, unk54, unk58)
     uint8_t coverHeight;                      // 5C  std::uint8_t  // src: FNV_XBOX_PDB +0x5C (old: unk5C)
     uint8_t standCover;                       // 5D  std::uint8_t  // src: FNV_XBOX_PDB +0x5D (old: unk5D)
     uint8_t higherThanCrouch;                 // 5E  std::uint8_t  // src: FNV_XBOX_PDB +0x5E (old: unk5E)
@@ -77,15 +71,9 @@ static_assert(offsetof(PathingCoverLocation, navMeshInfo) == 0x18, "PathingCover
 static_assert(offsetof(PathingCoverLocation, pathingCell) == 0x20, "PathingCoverLocation layout");
 static_assert(offsetof(PathingCoverLocation, unk28) == 0x28, "PathingCoverLocation layout");
 static_assert(offsetof(PathingCoverLocation, unk2A) == 0x2A, "PathingCoverLocation layout");
-static_assert(offsetof(PathingCoverLocation, leftVertexX) == 0x38, "PathingCoverLocation layout");
-static_assert(offsetof(PathingCoverLocation, leftVertexY) == 0x3C, "PathingCoverLocation layout");
-static_assert(offsetof(PathingCoverLocation, leftVertexZ) == 0x40, "PathingCoverLocation layout");
-static_assert(offsetof(PathingCoverLocation, rightVertexX) == 0x44, "PathingCoverLocation layout");
-static_assert(offsetof(PathingCoverLocation, rightVertexY) == 0x48, "PathingCoverLocation layout");
-static_assert(offsetof(PathingCoverLocation, rightVertexZ) == 0x4C, "PathingCoverLocation layout");
-static_assert(offsetof(PathingCoverLocation, edgeDirectionX) == 0x50, "PathingCoverLocation layout");
-static_assert(offsetof(PathingCoverLocation, edgeDirectionY) == 0x54, "PathingCoverLocation layout");
-static_assert(offsetof(PathingCoverLocation, edgeDirectionZ) == 0x58, "PathingCoverLocation layout");
+static_assert(offsetof(PathingCoverLocation, leftVertex) == 0x38, "PathingCoverLocation layout");
+static_assert(offsetof(PathingCoverLocation, rightVertex) == 0x44, "PathingCoverLocation layout");
+static_assert(offsetof(PathingCoverLocation, edgeDirection) == 0x50, "PathingCoverLocation layout");
 static_assert(offsetof(PathingCoverLocation, coverHeight) == 0x5C, "PathingCoverLocation layout");
 static_assert(offsetof(PathingCoverLocation, standCover) == 0x5D, "PathingCoverLocation layout");
 static_assert(offsetof(PathingCoverLocation, higherThanCrouch) == 0x5E, "PathingCoverLocation layout");

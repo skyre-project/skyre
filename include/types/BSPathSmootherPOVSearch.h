@@ -45,16 +45,12 @@ struct BSPathSmootherPOVSearch : public AStarSearch {
     void* startTriLocationNavMesh;            // 1B0  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::StartTriLocation.pNavMesh (start node navmesh in CheckAndAddNodeConnection in both games)
     uint16_t startTriLocationTriangle;        // 1B8  std::uint16_t  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::StartTriLocation.usTriangle (paired with the start navmesh when the start node is built)
     unsigned char _pad_1BA[0x6];
-    float startTriLocationLocationX;          // 1C0  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::StartTriLocation.Location.x (x of the start point compared against avoid nodes in both games)
-    float startTriLocationLocationY;          // 1C4  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::StartTriLocation.Location.y (y of the start point compared against avoid nodes in both games)
-    float startTriLocationLocationZ;          // 1C8  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::StartTriLocation.Location.z (z of the start point compared against avoid nodes in both games)
+    clib::NiPoint3 startTriLocationLocation;  // 1C0  NiPoint3  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::StartTriLocation.Location (x: x of the start point compared against avoid nodes in both games; y: y of the start point compared against avoid nodes in both games; z: z of the start point compared against avoid nodes in both games)
     unsigned char _pad_1CC[0x4];
     uint64_t unk1D0;                          // 1D0  std::uint64_t
     uint16_t unk1D8;                          // 1D8  std::uint16_t
     unsigned char _pad_1DA[0x6];
-    float goalTriLocationLocationX;           // 1E0  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::GoalTriLocation.Location.x (x of the goal point, tested after the start point against avoid nodes)
-    float goalTriLocationLocationY;           // 1E4  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::GoalTriLocation.Location.y (y of the goal point, second of the three goal coordinates)
-    float goalTriLocationLocationZ;           // 1E8  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::GoalTriLocation.Location.z (z of the goal point, third of the three goal coordinates)
+    clib::NiPoint3 goalTriLocationLocation;   // 1E0  NiPoint3  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::GoalTriLocation.Location (x: x of the goal point, tested after the start point against avoid nodes; y: y of the goal point, second of the three goal coordinates; z: z of the goal point, third of the three goal coordinates)
     unsigned char _pad_1EC[0x4];
     uint64_t preferredRayCast;                // 1F0  std::uint64_t  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::rPreferredRayCast (read with the actor radius for the ray cast; first of three pointers)
     GroundPathRayValidator* rayValidator;           // 1F8  (run time: GroundPathRayValidator)  // src: FO4_PDB (confidence: high) BSPathSmootherPOVSearch::rRayValidator (ValidateZDelta called through it in CheckAndAddNodeConnection)
@@ -135,14 +131,10 @@ static_assert(offsetof(BSPathSmootherPOVSearch, isOnTaskletThread) == 0x1A0, "BS
 static_assert(offsetof(BSPathSmootherPOVSearch, request) == 0x1A8, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, startTriLocationNavMesh) == 0x1B0, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, startTriLocationTriangle) == 0x1B8, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, startTriLocationLocationX) == 0x1C0, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, startTriLocationLocationY) == 0x1C4, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, startTriLocationLocationZ) == 0x1C8, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, startTriLocationLocation) == 0x1C0, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk1D0) == 0x1D0, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, unk1D8) == 0x1D8, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, goalTriLocationLocationX) == 0x1E0, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, goalTriLocationLocationY) == 0x1E4, "BSPathSmootherPOVSearch layout");
-static_assert(offsetof(BSPathSmootherPOVSearch, goalTriLocationLocationZ) == 0x1E8, "BSPathSmootherPOVSearch layout");
+static_assert(offsetof(BSPathSmootherPOVSearch, goalTriLocationLocation) == 0x1E0, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, preferredRayCast) == 0x1F0, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, rayValidator) == 0x1F8, "BSPathSmootherPOVSearch layout");
 static_assert(offsetof(BSPathSmootherPOVSearch, nodeGenerator) == 0x200, "BSPathSmootherPOVSearch layout");

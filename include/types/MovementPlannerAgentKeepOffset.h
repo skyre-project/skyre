@@ -53,12 +53,8 @@ struct MovementPlannerAgentKeepOffset : public MovementPlannerAgent, public IMov
     uint32_t dataLock;                        // 30  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (read write lock built in the constructor, held while the update reads)
     unsigned char _pad_34[0x4];
     uint32_t targetHandle;                    // 38  std::uint32_t  // src: GUESS (confidence: high) (actor handle saved and loaded; the update places the agent beside it)
-    float offsetX;                            // 3C  // src: GUESS (confidence: high) (first of the offset from the target, transformed by the target's transform)
-    float offsetY;                            // 40  // src: GUESS (confidence: high) (second of the offset from the target, saved and loaded in order)
-    float offsetZ;                            // 44  // src: GUESS (confidence: high) (third of the offset from the target, saved and loaded in order)
-    float offsetAngleX;                       // 48  // src: GUESS (confidence: high) (first of the angles added to the actor's angles for the rotation)
-    float offsetAngleY;                       // 4C  // src: GUESS (confidence: high) (second of the angles added to the actor's angles for the rotation)
-    float offsetAngleZ;                       // 50  // src: GUESS (confidence: high) (third of the angles added to the actor's angles for the rotation)
+    clib::NiPoint3 offset;                    // 3C  NiPoint3  // src: GUESS (confidence: high) (x: first of the offset from the target, transformed by the target's transform; y: second of the offset from the target, saved and loaded in order; z: third of the offset from the target, saved and loaded in order)
+    clib::NiPoint3 offsetAngle;               // 48  NiPoint3  // src: GUESS (confidence: high) (x: first of the angles added to the actor's angles for the rotation; y: second of the angles added to the actor's angles for the rotation; z: third of the angles added to the actor's angles for the rotation)
     float catchUpRadius;                      // 54  // src: GUESS (confidence: high) (distance at which the update's movement reaches full strength)
     float followRadius;                       // 58  // src: GUESS (confidence: high) (distance within which the update stops moving toward the place)
     unsigned char _pad_5C[0x4];
@@ -82,11 +78,7 @@ static_assert(offsetof(MovementPlannerAgentKeepOffset, __vftable_IMovementPlanne
 static_assert(offsetof(MovementPlannerAgentKeepOffset, movementController) == 0x28, "MovementPlannerAgentKeepOffset layout");
 static_assert(offsetof(MovementPlannerAgentKeepOffset, dataLock) == 0x30, "MovementPlannerAgentKeepOffset layout");
 static_assert(offsetof(MovementPlannerAgentKeepOffset, targetHandle) == 0x38, "MovementPlannerAgentKeepOffset layout");
-static_assert(offsetof(MovementPlannerAgentKeepOffset, offsetX) == 0x3C, "MovementPlannerAgentKeepOffset layout");
-static_assert(offsetof(MovementPlannerAgentKeepOffset, offsetY) == 0x40, "MovementPlannerAgentKeepOffset layout");
-static_assert(offsetof(MovementPlannerAgentKeepOffset, offsetZ) == 0x44, "MovementPlannerAgentKeepOffset layout");
-static_assert(offsetof(MovementPlannerAgentKeepOffset, offsetAngleX) == 0x48, "MovementPlannerAgentKeepOffset layout");
-static_assert(offsetof(MovementPlannerAgentKeepOffset, offsetAngleY) == 0x4C, "MovementPlannerAgentKeepOffset layout");
-static_assert(offsetof(MovementPlannerAgentKeepOffset, offsetAngleZ) == 0x50, "MovementPlannerAgentKeepOffset layout");
+static_assert(offsetof(MovementPlannerAgentKeepOffset, offset) == 0x3C, "MovementPlannerAgentKeepOffset layout");
+static_assert(offsetof(MovementPlannerAgentKeepOffset, offsetAngle) == 0x48, "MovementPlannerAgentKeepOffset layout");
 static_assert(offsetof(MovementPlannerAgentKeepOffset, catchUpRadius) == 0x54, "MovementPlannerAgentKeepOffset layout");
 static_assert(offsetof(MovementPlannerAgentKeepOffset, followRadius) == 0x58, "MovementPlannerAgentKeepOffset layout");

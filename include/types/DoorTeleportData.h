@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct TESForm;  // classhdr: method type
 struct TESWorldSpace;  // classhdr: method type
@@ -25,12 +26,8 @@ struct DoorTeleportData {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint32_t unk00;                          // 00
-    float positionX;                         // 04  // src: FO4_PDB (confidence: high) DoorTeleportData::position.x (first vector checked and reset to zero in InitItem in both games)
-    float positionY;                         // 08  // src: FO4_PDB (confidence: high) DoorTeleportData::position.y (second part of the first vector checked in InitItem)
-    float positionZ;                         // 0C  // src: FO4_PDB (confidence: high) DoorTeleportData::position.z (third part of the first vector checked in InitItem)
-    float rotationX;                         // 10  // src: FO4_PDB (confidence: high) DoorTeleportData::rotation.x (second vector checked and reset to zero in InitItem in both games)
-    float rotationY;                         // 14  // src: FO4_PDB (confidence: high) DoorTeleportData::rotation.y (second part of the second vector checked in InitItem)
-    float rotationZ;                         // 18  // src: FO4_PDB (confidence: high) DoorTeleportData::rotation.z (third part of the second vector checked in InitItem)
+    clib::NiPoint3 position;                  // 04  NiPoint3  // src: FO4_PDB (confidence: high) DoorTeleportData::position (x: first vector checked and reset to zero in InitItem in both games; y: second part of the first vector checked in InitItem; z: third part of the first vector checked in InitItem)
+    clib::NiPoint3 rotation;                  // 10  NiPoint3  // src: FO4_PDB (confidence: high) DoorTeleportData::rotation (x: second vector checked and reset to zero in InitItem in both games; y: second part of the second vector checked in InitItem; z: third part of the second vector checked in InitItem)
     uint8_t unk1C;                           // 1C
 };
 static_assert(offsetof(DoorTeleportData, unk1C) == 0x1C, "DoorTeleportData layout");

@@ -102,9 +102,7 @@ struct NiPSysBombModifier : public NiPSysModifier {
     // flat union member was: const NiPSysBombModifier_vtbl* vtbl;          // classhdr: vtable access
 
     NiNode* bombObj;                          // 30  (run time: NiNode)  // src: GAMEBRYO_SRC +0x30 (old: unk30)
-    float bombAxisX;                          // 38  // src: GAMEBRYO_SRC +0x38 (old: unk38)
-    float bombAxisY;                          // 3C  // src: GAMEBRYO_SRC +0x3C (old: unk3C)
-    float bombAxisZ;                          // 40  // src: GAMEBRYO_SRC +0x40 (old: unk40)
+    clib::NiPoint3 bombAxis;                  // 38  NiPoint3  // src: GAMEBRYO_SRC +0x38 (old: unk38, unk3C, unk40)
     float decay;                              // 44  // src: GAMEBRYO_SRC +0x44 (old: unk44)
     float deltaV;                             // 48  // src: GAMEBRYO_SRC +0x48 (old: unk48)
     int32_t decayType;                        // 4C  std::int32_t  // src: GAMEBRYO_SRC +0x4C (old: unk4C)
@@ -131,9 +129,7 @@ static_assert(offsetof(NiPSysBombModifier, target) == 0x20, "NiPSysBombModifier 
 static_assert(offsetof(NiPSysBombModifier, active) == 0x28, "NiPSysBombModifier layout");
 static_assert(offsetof(NiPSysBombModifier, pad29) == 0x29, "NiPSysBombModifier layout");
 static_assert(offsetof(NiPSysBombModifier, bombObj) == 0x30, "NiPSysBombModifier layout");
-static_assert(offsetof(NiPSysBombModifier, bombAxisX) == 0x38, "NiPSysBombModifier layout");
-static_assert(offsetof(NiPSysBombModifier, bombAxisY) == 0x3C, "NiPSysBombModifier layout");
-static_assert(offsetof(NiPSysBombModifier, bombAxisZ) == 0x40, "NiPSysBombModifier layout");
+static_assert(offsetof(NiPSysBombModifier, bombAxis) == 0x38, "NiPSysBombModifier layout");
 static_assert(offsetof(NiPSysBombModifier, decay) == 0x44, "NiPSysBombModifier layout");
 static_assert(offsetof(NiPSysBombModifier, deltaV) == 0x48, "NiPSysBombModifier layout");
 static_assert(offsetof(NiPSysBombModifier, decayType) == 0x4C, "NiPSysBombModifier layout");

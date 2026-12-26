@@ -168,9 +168,9 @@ NiPathInterpolator* NiPathInterpolator::CreateClone(char* cloning /* src: GUESS 
         clone->pathData = nullptr;
         clone->pctData = nullptr;
         _mm_storeu_si128((__m128i*)&clone->rotation[0], _mm_loadu_si128((const __m128i*)g_NiQuaternion_2));
-        clone->positionX = *NiInterpolator_INVALID_POINT3;
-        clone->positionY = *g_NiBlendPoint3Interpolator_Update3_float;
-        clone->positionZ = *g_NiBlendPoint3Interpolator_Update3_float_2;
+        clone->position.x = *NiInterpolator_INVALID_POINT3;
+        clone->position.y = *g_NiBlendPoint3Interpolator_Update3_float;
+        clone->position.z = *g_NiBlendPoint3Interpolator_Update3_float_2;
         *(unsigned long long*)&clone->lastPathIdx = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
         *(unsigned long long*)&clone->maxBankAngle = 0;
         clone->bankDir = 1;
@@ -326,9 +326,9 @@ NiPathInterpolator* NiPathInterpolator::Construct(NiPosData* posData /* src: GUE
         if (floatData)
             _InterlockedIncrement((volatile long*)&floatData->_refCount);
         _mm_storeu_ps((float*)&this->rotation[0], _mm_loadu_ps((const float*)g_NiQuaternion_2));
-        this->positionX = (*(float*)&NiInterpolator_INVALID_POINT3);
-        this->positionY = (*(float*)&g_NiBlendPoint3Interpolator_Update3_float);
-        this->positionZ = (*(float*)&g_NiBlendPoint3Interpolator_Update3_float_2);
+        this->position.x = (*(float*)&NiInterpolator_INVALID_POINT3);
+        this->position.y = (*(float*)&g_NiBlendPoint3Interpolator_Update3_float);
+        this->position.z = (*(float*)&g_NiBlendPoint3Interpolator_Update3_float_2);
         *(unsigned long long*)&this->lastPathIdx = 0;
         *(unsigned long long*)&this->maxBankAngle = 0;
         this->bankDir = 1;
@@ -362,18 +362,18 @@ bool NiPathInterpolator::Update(float time /* src: GUESS (medium) */, NiNode* un
     SKD_FN(140f650e0);
     (void)((void*)unusedArg);
     if (time == this->lastTime) {
-        float x = this->positionX;
+        float x = this->position.x;
         if (x == (*(float*)&NiInterpolator_INVALID_POINT3) &&
-            (*(float*)&g_NiBlendPoint3Interpolator_Update3_float) == this->positionY &&
-            (*(float*)&g_NiBlendPoint3Interpolator_Update3_float_2) == this->positionZ) {
+            (*(float*)&g_NiBlendPoint3Interpolator_Update3_float) == this->position.y &&
+            (*(float*)&g_NiBlendPoint3Interpolator_Update3_float_2) == this->position.z) {
             ((Struct_140f650e0_outBuf*)outBuf)->unk00 = 0xFF7FFFFFu;
             ((Struct_140f650e0_outBuf*)outBuf)->unk10 = 0xFF7FFFFFu;
             ((Struct_140f650e0_outBuf*)outBuf)->unk1C = 0xFF7FFFFFu;
             return false;
         }
         *(float*)&((Struct_140f650e0_outBuf*)outBuf)->unk00 = x;
-        ((Struct_140f650e0_outBuf*)outBuf)->unk04 = *(uint32_t*)&this->positionY;
-        ((Struct_140f650e0_outBuf*)outBuf)->unk08 = *(uint32_t*)&this->positionZ;
+        ((Struct_140f650e0_outBuf*)outBuf)->unk04 = *(uint32_t*)&this->position.y;
+        ((Struct_140f650e0_outBuf*)outBuf)->unk08 = *(uint32_t*)&this->position.z;
         if (((*(uint8_t*)&this->flags >> 5) & 1) != 0) {
             _mm_storeu_ps((float*)&((Struct_140f650e0_outBuf*)outBuf)->unk0C[0], _mm_loadu_ps((const float*)&this->rotation[0]));
         }
@@ -494,13 +494,13 @@ bool NiPathInterpolator::Update(float time /* src: GUESS (medium) */, NiNode* un
         posKeys + (unsigned int)posKeySize * idx1,
         &pt);
 
-    this->positionX = pt.x;
-    this->positionZ = pt.z;
-    this->positionY = pt.y;
+    this->position.x = pt.x;
+    this->position.z = pt.z;
+    this->position.y = pt.y;
 
-    ((Struct_140f650e0_outBuf*)outBuf)->unk00 = *(uint32_t*)&this->positionX;
-    ((Struct_140f650e0_outBuf*)outBuf)->unk04 = *(uint32_t*)&this->positionY;
-    ((Struct_140f650e0_outBuf*)outBuf)->unk08 = *(uint32_t*)&this->positionZ;
+    ((Struct_140f650e0_outBuf*)outBuf)->unk00 = *(uint32_t*)&this->position.x;
+    ((Struct_140f650e0_outBuf*)outBuf)->unk04 = *(uint32_t*)&this->position.y;
+    ((Struct_140f650e0_outBuf*)outBuf)->unk08 = *(uint32_t*)&this->position.z;
 
     if (((*(uint8_t*)&this->flags >> 5) & 1) != 0) {
         _mm_storeu_ps((float*)&((Struct_140f650e0_outBuf*)outBuf)->unk0C[0], _mm_loadu_ps((const float*)&this->rotation[0]));
@@ -624,9 +624,9 @@ NiPathInterpolator* NiPathInterpolator::CreateObject() {
             self->pathData = nullptr;
             self->pctData = nullptr;
             _mm_storeu_ps((float*)&self->rotation[0], _mm_loadu_ps((float*)g_NiQuaternion_2));
-            self->positionX = (*(float*)&NiInterpolator_INVALID_POINT3);
-            self->positionY = (*(float*)&g_NiBlendPoint3Interpolator_Update3_float);
-            self->positionZ = (*(float*)&g_NiBlendPoint3Interpolator_Update3_float_2);
+            self->position.x = (*(float*)&NiInterpolator_INVALID_POINT3);
+            self->position.y = (*(float*)&g_NiBlendPoint3Interpolator_Update3_float);
+            self->position.z = (*(float*)&g_NiBlendPoint3Interpolator_Update3_float_2);
             *(unsigned long long*)&self->lastPathIdx = 0;
             *(unsigned long long*)&self->maxBankAngle = 0;
             self->bankDir = 1;

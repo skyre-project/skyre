@@ -86,9 +86,9 @@ char Pathing__AddAvoidNodesForActorFunctor::sub_1404db970(void* handle /* src: G
     sub_14018ff80(handle, &ref.p);
     TESObjectREFR* node = (TESObjectREFR*)ref.p;  // src: GUESS (medium)
     if (node && (char*)node != (char*)this->thisActor) {
-        float dz = this->thisActorLocationZ - node->data.location.z;  // src: GUESS (medium)
-        float dy = this->thisActorLocationY - node->data.location.y;  // src: GUESS (medium)
-        float dx = this->thisActorLocationX - node->data.location.x;  // src: GUESS (medium)
+        float dz = this->thisActorLocation.z - node->data.location.z;  // src: GUESS (medium)
+        float dy = this->thisActorLocation.y - node->data.location.y;  // src: GUESS (medium)
+        float dx = this->thisActorLocation.x - node->data.location.x;  // src: GUESS (medium)
         float distSq = dx * dx + dy * dy + dz * dz;  // src: GUESS (medium)
         float radius = ((IMovementState*)&((Struct_1404db970_node*)node)->unkC0)->DoGetMovementRadius();  // src: GUESS (medium)
         float limit = radius + this->maxDistance;  // src: GUESS (medium)

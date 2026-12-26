@@ -25,7 +25,7 @@ using namespace ni_particles;
 
 // the part of the field object's own velocity that the wind takes over; keeps the position and time for the next update
 __forceinline Point3 InheritedVelocity(NiPSysAirFieldModifier& modifier, const Point3& fieldPosition, float time) {
-    Point3& lastPosition = (Point3&)modifier.lastFieldPositionX;
+    Point3& lastPosition = (Point3&)modifier.lastFieldPosition;
     Point3 velocity = NiPoint3_ZERO;
     if (!(lastPosition == NiPSysAirFieldModifier_m_ckUninitializePosition) && modifier.lastUpdateTime != FLT_MAX && modifier.lastUpdateTime != time)
         velocity = (fieldPosition - lastPosition) * (modifier.inheritVelocity / (time - modifier.lastUpdateTime));
@@ -48,7 +48,7 @@ extern "C" bool sub_140fa5010(NiPSysAirFieldModifier* self /* src: GUESS (high) 
     }
 
     const clib::NiTransform fieldToSystem = FieldToSystem(*self);
-    const Point3& ownDirection = (const Point3&)self->unitDirectionX;  // src: GUESS (high)
+    const Point3& ownDirection = (const Point3&)self->unitDirection;  // src: GUESS (high)
     const Point3 direction = self->inheritRotation ? Rotate(fieldToSystem.rotate, ownDirection) : ownDirection;
     const Point3 inherited = InheritedVelocity(*self, fieldToSystem.translate, time);
     const Point3 wind = direction * self->magnitude + inherited;  // src: GUESS (high)

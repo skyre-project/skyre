@@ -42,9 +42,7 @@ struct PathingRequestFlyLand : public PathingRequestFly {
     // flat union member was: const PathingRequestFlyLand_vtbl* vtbl;       // classhdr: vtable access
 
     int32_t landingRefHandle;                 // 128  std::int32_t  // src: FO4_PDB (confidence: medium) PathingRequestFlyLand::hLandingRef (old: unk128)
-    float groundLocationX;                    // 12C  // src: FO4_PDB +0x12C (old: unk12C)
-    float groundLocationY;                    // 130  // src: FO4_PDB +0x130 (old: unk130)
-    float groundLocationZ;                    // 134  // src: FO4_PDB +0x134 (old: unk134)
+    clib::NiPoint3 groundLocation;            // 12C  NiPoint3  // src: FO4_PDB +0x12C (old: unk12C, unk130, unk134)
     uint32_t landingType;                     // 138  std::uint32_t  // src: FO4_PDB +0x138 (old: unk138)
     float searchRadius;                       // 13C  // src: FO4_PDB +0x13C (old: unk13C)
     uint8_t searchOverrideGoalAngle;          // 140  std::uint8_t  // src: FO4_PDB +0x140 (old: unk140)
@@ -78,9 +76,7 @@ static_assert(offsetof(PathingRequestFlyLand, heightOffsetMin) == 0x118, "Pathin
 static_assert(offsetof(PathingRequestFlyLand, heightOffsetMax) == 0x11C, "PathingRequestFlyLand layout");
 static_assert(offsetof(PathingRequestFlyLand, useHeightOffset) == 0x120, "PathingRequestFlyLand layout");
 static_assert(offsetof(PathingRequestFlyLand, landingRefHandle) == 0x128, "PathingRequestFlyLand layout");
-static_assert(offsetof(PathingRequestFlyLand, groundLocationX) == 0x12C, "PathingRequestFlyLand layout");
-static_assert(offsetof(PathingRequestFlyLand, groundLocationY) == 0x130, "PathingRequestFlyLand layout");
-static_assert(offsetof(PathingRequestFlyLand, groundLocationZ) == 0x134, "PathingRequestFlyLand layout");
+static_assert(offsetof(PathingRequestFlyLand, groundLocation) == 0x12C, "PathingRequestFlyLand layout");
 static_assert(offsetof(PathingRequestFlyLand, landingType) == 0x138, "PathingRequestFlyLand layout");
 static_assert(offsetof(PathingRequestFlyLand, searchRadius) == 0x13C, "PathingRequestFlyLand layout");
 static_assert(offsetof(PathingRequestFlyLand, searchOverrideGoalAngle) == 0x140, "PathingRequestFlyLand layout");

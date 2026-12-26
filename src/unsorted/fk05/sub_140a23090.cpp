@@ -80,7 +80,7 @@ extern "C" Variable* sub_140a23090(SkyrimScript___A0xbdd43bcc__AddRemoveConstrai
                         NiAVObject* node1 = root1->GetObjectByName(&a1->refANode);
                         NiAVObject* node2 = root2->GetObjectByName(&a1->refBNode);
                         if (node1 && node2) {
-                            bhkUtilFunctions_CreateOrRemoveConstraint(0, (long long*)root1, (long long*)root2, node1, node2, &a1->refALocalOffsetX, &a1->refBLocalOffsetX, world, self_->isAdding);
+                            bhkUtilFunctions_CreateOrRemoveConstraint(0, (long long*)root1, (long long*)root2, node1, node2, &a1->refALocalOffset.x, &a1->refBLocalOffset.x, world, self_->isAdding);
                             result = true;
                         } else {
                             char buf[0x104];

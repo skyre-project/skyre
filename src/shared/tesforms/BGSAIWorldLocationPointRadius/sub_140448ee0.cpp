@@ -10,9 +10,9 @@ extern "C" float DAT_1420a0280;
 
 extern "C" BGSAIWorldLocationPointRadius* sub_140448ee0(unsigned int* point /* src: GUESS (medium) */, TESObjectCELL* cell /* src: GUESS (high) */, TESWorldSpace* worldSpace /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, int flags /* src: GUESS (low) */) {
     BGSAIWorldLocationPointRadius* record = (BGSAIWorldLocationPointRadius*)((BSTDerivedCreator*)g_pAutoRegisterCreator_2)->CreateImpl();  // src: GUESS (low)
-    *(unsigned int*)&record->pointX = point[0];
-    *(unsigned int*)&record->pointY = point[1];
-    *(unsigned int*)&record->pointZ = point[2];
+    *(unsigned int*)&record->point.x = point[0];
+    *(unsigned int*)&record->point.y = point[1];
+    *(unsigned int*)&record->point.z = point[2];
     record->parentCell = cell;
     record->worldSpace = worldSpace;
     float clampedRadius = fAIDistanceRadiusMinLocation > radius ? fAIDistanceRadiusMinLocation : radius;  // clamp to minimum (src: GUESS (low))

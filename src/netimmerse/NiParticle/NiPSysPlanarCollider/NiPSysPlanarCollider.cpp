@@ -107,9 +107,9 @@ __forceinline bool IsInRectangle(const NiPSysPlanarCollider& collider, const ni_
 __forceinline void RecordHit(NiPSysPlanarCollider& collider, const ni_math::Point3& point, float time, float* collisionTime) {
     *collisionTime = time;
     collider.NiPSysCollider::collisionTime = time;
-    collider.collisionPointX = point.x;
-    collider.collisionPointY = point.y;
-    collider.collisionPointZ = point.z;
+    collider.collisionPoint.x = point.x;
+    collider.collisionPoint.y = point.y;
+    collider.collisionPoint.z = point.z;
 }
 }
 extern "C" long long NiPSysCollider_Update(NiPSysCollider* a1, float a2, NiPSysData* a3, unsigned short a4, int* a5, int a6, void* a7);  // 140fc1f30

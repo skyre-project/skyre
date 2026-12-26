@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct PathingStreamMasterFileRead;  // classhdr: method type
 struct BSNavmeshInfo {
@@ -20,9 +21,7 @@ struct BSNavmeshInfo {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint32_t unk00;                          // 00
-    float approxLocationX;                   // 04  // src: FO4_PDB (confidence: high) BSNavmeshInfo::ApproxLocation.x (first of three floats read after the flags in Read in both games)
-    float approxLocationY;                   // 08  // src: FO4_PDB (confidence: high) BSNavmeshInfo::ApproxLocation.y (second of three floats read after the flags in Read in both games)
-    float approxLocationZ;                   // 0C  // src: FO4_PDB (confidence: high) BSNavmeshInfo::ApproxLocation.z (third of three floats read after the flags in Read in both games)
+    clib::NiPoint3 approxLocation;            // 04  NiPoint3  // src: FO4_PDB (confidence: high) BSNavmeshInfo::ApproxLocation (x: first of three floats read after the flags in Read in both games; y: second of three floats read after the flags in Read in both games; z: third of three floats read after the flags in Read in both games)
     void* connectedDoors;                    // 10  // src: FO4_PDB (confidence: high) BSNavmeshInfo::pConnectedDoorsA (array of counted door pointers read and fixed up after the linked IDs)
     void* adjacentMeshes;                    // 18  // src: FO4_PDB (confidence: high) BSNavmeshInfo::pAdjacentMeshesA (holds both ID lists, second copied at the preferred start index, in both games)
     uint16_t connectedDoorCount;             // 20  // src: FO4_PDB (confidence: high) BSNavmeshInfo::usConnectedDoorCount (bounds the door loop in FixupNumericIDs and Read)

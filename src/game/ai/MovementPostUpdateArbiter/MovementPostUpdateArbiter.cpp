@@ -65,9 +65,9 @@ MovementPostUpdateArbiter* MovementPostUpdateArbiter::Construct() {
     this->unk3C = NiPoint3_ZERO;
     this->stateLastLocationY = g_HighProcessData_ctor_float;
     this->stateLastLocationZ = g_HighProcessData_ctor_float_2;
-    this->stateLastOrientationX = NiPoint3_ZERO;
-    this->stateLastOrientationY = g_HighProcessData_ctor_float;
-    this->stateLastOrientationZ = g_HighProcessData_ctor_float_2;
+    this->stateLastOrientation.x = NiPoint3_ZERO;
+    this->stateLastOrientation.y = g_HighProcessData_ctor_float;
+    this->stateLastOrientation.z = g_HighProcessData_ctor_float_2;
     *(uint32_t*)&this->stateLastFrameDelta = 0;
     this->stateMovementRotationX = NiPoint3_ZERO;
     this->unk24 = g_HighProcessData_ctor_float;
@@ -108,7 +108,7 @@ long long MovementPostUpdateArbiter::ProcessPostUpdate() {
     // The held object's class is not in the headers, so its vtable is reached by raw slot offset.
     ((void (*)(void*, char*))(*(MovementControllerNPC_vtbl**)obj)->GetInterface_3)(obj, (char*)&this->unk3C);
     obj = this->movementState;
-    return ((long long (*)(void*, char*))(*(MovementControllerNPC_vtbl**)obj)->UnregisterInterface)(obj, (char*)&this->stateLastOrientationX);
+    return ((long long (*)(void*, char*))(*(MovementControllerNPC_vtbl**)obj)->UnregisterInterface)(obj, (char*)&this->stateLastOrientation);
 }
 
 // sub_14121bae0  name: MovementPostUpdateArbiter::UpdateSmallDelta  // src: FO4_PDB (MovementPostUpdateArbiter::UpdateSmallDelta, vtable sim 0.75)
@@ -126,7 +126,7 @@ unsigned int MovementPostUpdateArbiter::UpdateSmallDelta(unsigned int* arUpdateD
     IMovementState* deltaSource = this->movementState;  // src: GUESS (low)
     deltaSource->DoGetLocation((clib::NiPoint3*)&this->unk3C);
     deltaSource = this->movementState;
-    deltaSource->DoGetEulerAngles((clib::NiPoint3*)&this->stateLastOrientationX);
+    deltaSource->DoGetEulerAngles((clib::NiPoint3*)&this->stateLastOrientation);
     unsigned int stored = arUpdateData[0x2d];  // src: GUESS (medium)
     *(uint32_t*)&this->stateLastFrameDelta = stored;
     return stored;  // src: GUESS (low)
@@ -144,7 +144,7 @@ unsigned int MovementPostUpdateArbiter::UpdateLargeDelta(unsigned int* arUpdateD
     this->unk38 = g_HighProcessData_ctor_float_2;
     // Calls into the sub-object at unk10 with the two inline float triples (unk3C, stateLastOrientationX).
     this->movementState->DoGetLocation((clib::NiPoint3*)&this->unk3C);
-    this->movementState->DoGetEulerAngles((clib::NiPoint3*)&this->stateLastOrientationX);
+    this->movementState->DoGetEulerAngles((clib::NiPoint3*)&this->stateLastOrientation);
     unsigned int value = *arUpdateData;  // src: GUESS (medium)
     *(uint32_t*)&this->stateLastFrameDelta = value;
     return value;  // src: GUESS (low)
@@ -167,9 +167,9 @@ __int64 MovementPostUpdateArbiter::SaveGame(PathingStreamSaveGame* arStream /* n
     arStream->DoWrite_1(this->unk3C);
     arStream->DoWrite_1(this->stateLastLocationY);
     arStream->DoWrite_1(this->stateLastLocationZ);
-    arStream->DoWrite_1(this->stateLastOrientationX);
-    arStream->DoWrite_1(this->stateLastOrientationY);
-    arStream->DoWrite_1(this->stateLastOrientationZ);
+    arStream->DoWrite_1(this->stateLastOrientation.x);
+    arStream->DoWrite_1(this->stateLastOrientation.y);
+    arStream->DoWrite_1(this->stateLastOrientation.z);
     return ((long long (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)arStream)->DoWrite_1)(arStream, this->stateLastFrameDelta);
 }
 
@@ -189,9 +189,9 @@ void MovementPostUpdateArbiter::LoadGame(PathingStreamLoadGame* arStream /* name
     arStream->DoRead_1((void*)&this->unk3C);
     arStream->DoRead_1((void*)&this->stateLastLocationY);
     arStream->DoRead_1((void*)&this->stateLastLocationZ);
-    arStream->DoRead_1((void*)&this->stateLastOrientationX);
-    arStream->DoRead_1((void*)&this->stateLastOrientationY);
-    arStream->DoRead_1((void*)&this->stateLastOrientationZ);
+    arStream->DoRead_1((void*)&this->stateLastOrientation);
+    arStream->DoRead_1((void*)&this->stateLastOrientation.y);
+    arStream->DoRead_1((void*)&this->stateLastOrientation.z);
     arStream->DoRead_1((void*)&this->stateLastFrameDelta);
 }
 

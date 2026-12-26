@@ -34,15 +34,9 @@ struct NavMeshSearchSLPoint : public BSNavmeshSearch {
 
     // flat union member was: const NavMeshSearchSLPoint_vtbl* vtbl;        // classhdr: vtable access
 
-    float goalLocationX;                      // 1B0  // src: FO4_PDB (confidence: high) NavMeshSearchSLPoint::GoalLocation.x (IsGoalNode stores the found point here in both games)
-    float goalLocationY;                      // 1B4  // src: FO4_PDB (confidence: high) NavMeshSearchSLPoint::GoalLocation.y (y of the point stored by IsGoalNode)
-    float goalLocationZ;                      // 1B8  // src: FO4_PDB (confidence: high) NavMeshSearchSLPoint::GoalLocation.z (z of the point stored by IsGoalNode)
-    float rightUnitVectorX;                   // 1BC  // src: FO4_PDB (confidence: high) NavMeshSearchSLPoint::RightUnitVector.x (unit vector IsGoalNode projects triangle vertices onto)
-    float rightUnitVectorY;                   // 1C0  // src: FO4_PDB (confidence: high) NavMeshSearchSLPoint::RightUnitVector.y (y of the unit vector used to project vertices)
-    float rightUnitVectorZ;                   // 1C4  // src: FO4_PDB (confidence: high) NavMeshSearchSLPoint::RightUnitVector.z (z of the unit vector used to project vertices)
-    float testStartPointX;                    // 1C8  // src: FO4_PDB (confidence: high) NavMeshSearchSLPoint::TestStartPoint.x (start point computed by CheckPointOnGoalCircle in both games)
-    float testStartPointY;                    // 1CC  // src: FO4_PDB (confidence: high) NavMeshSearchSLPoint::TestStartPoint.y (y of that start point)
-    float testStartPointZ;                    // 1D0  // src: FO4_PDB (confidence: high) NavMeshSearchSLPoint::TestStartPoint.z (z of that start point)
+    clib::NiPoint3 goalLocation;              // 1B0  NiPoint3  // src: FO4_PDB (confidence: high) NavMeshSearchSLPoint::GoalLocation (x: IsGoalNode stores the found point here in both games; y: y of the point stored by IsGoalNode; z: z of the point stored by IsGoalNode)
+    clib::NiPoint3 rightUnitVector;           // 1BC  NiPoint3  // src: FO4_PDB (confidence: high) NavMeshSearchSLPoint::RightUnitVector (x: unit vector IsGoalNode projects triangle vertices onto; y: y of the unit vector used to project vertices; z: z of the unit vector used to project vertices)
+    clib::NiPoint3 testStartPoint;            // 1C8  NiPoint3  // src: FO4_PDB (confidence: high) NavMeshSearchSLPoint::TestStartPoint (x: start point computed by CheckPointOnGoalCircle in both games; y: y of that start point; z: z of that start point)
     unsigned char _pad_1D4[0x4];
     Struct_1404f14a0* currentRequest;         // 1D8  (retail code: Struct_1404f14a0)  // src: FO4_PDB +0x1D8 (old: unk1D8)
     uint64_t badNodes;                        // 1E0  std::uint64_t  // src: FO4_PDB +0x1E0 (old: unk1E0)
@@ -98,15 +92,9 @@ static_assert(offsetof(NavMeshSearchSLPoint, unk194) == 0x194, "NavMeshSearchSLP
 static_assert(offsetof(NavMeshSearchSLPoint, unk198) == 0x198, "NavMeshSearchSLPoint layout");
 static_assert(offsetof(NavMeshSearchSLPoint, filters) == 0x1A0, "NavMeshSearchSLPoint layout");
 static_assert(offsetof(NavMeshSearchSLPoint, preferredTriangleMultiplier) == 0x1A8, "NavMeshSearchSLPoint layout");
-static_assert(offsetof(NavMeshSearchSLPoint, goalLocationX) == 0x1B0, "NavMeshSearchSLPoint layout");
-static_assert(offsetof(NavMeshSearchSLPoint, goalLocationY) == 0x1B4, "NavMeshSearchSLPoint layout");
-static_assert(offsetof(NavMeshSearchSLPoint, goalLocationZ) == 0x1B8, "NavMeshSearchSLPoint layout");
-static_assert(offsetof(NavMeshSearchSLPoint, rightUnitVectorX) == 0x1BC, "NavMeshSearchSLPoint layout");
-static_assert(offsetof(NavMeshSearchSLPoint, rightUnitVectorY) == 0x1C0, "NavMeshSearchSLPoint layout");
-static_assert(offsetof(NavMeshSearchSLPoint, rightUnitVectorZ) == 0x1C4, "NavMeshSearchSLPoint layout");
-static_assert(offsetof(NavMeshSearchSLPoint, testStartPointX) == 0x1C8, "NavMeshSearchSLPoint layout");
-static_assert(offsetof(NavMeshSearchSLPoint, testStartPointY) == 0x1CC, "NavMeshSearchSLPoint layout");
-static_assert(offsetof(NavMeshSearchSLPoint, testStartPointZ) == 0x1D0, "NavMeshSearchSLPoint layout");
+static_assert(offsetof(NavMeshSearchSLPoint, goalLocation) == 0x1B0, "NavMeshSearchSLPoint layout");
+static_assert(offsetof(NavMeshSearchSLPoint, rightUnitVector) == 0x1BC, "NavMeshSearchSLPoint layout");
+static_assert(offsetof(NavMeshSearchSLPoint, testStartPoint) == 0x1C8, "NavMeshSearchSLPoint layout");
 static_assert(offsetof(NavMeshSearchSLPoint, currentRequest) == 0x1D8, "NavMeshSearchSLPoint layout");
 static_assert(offsetof(NavMeshSearchSLPoint, badNodes) == 0x1E0, "NavMeshSearchSLPoint layout");
 static_assert(offsetof(NavMeshSearchSLPoint, highLevelSolution) == 0x1E8, "NavMeshSearchSLPoint layout");

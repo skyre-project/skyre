@@ -81,11 +81,11 @@ VATSCameraState* VATSCameraState::Construct(PlayerCamera* camera /* src: GUESS (
     (*(void**)this) = vtbl_14196ea58;
     this->camera = camera;
     this->id = id;
-    this->vatsRotationX = g_TESCamera_ctor_float;
-    this->vatsRotationY = g_TESCamera_ctor_float_2;
-    this->vatsRotationZ = g_TESCamera_ctor_float_3;
-    *(uint64_t*)&this->vatsTranslationX = 0;
-    *(uint32_t*)&this->vatsTranslationZ = 0;
+    this->vatsRotation.x = g_TESCamera_ctor_float;
+    this->vatsRotation.y = g_TESCamera_ctor_float_2;
+    this->vatsRotation.z = g_TESCamera_ctor_float_3;
+    *(uint64_t*)&this->vatsTranslation.x = 0;
+    *(uint32_t*)&this->vatsTranslation.z = 0;
     return this;
 }
 
@@ -159,9 +159,9 @@ void VATSCameraState::GetRotation(float* out /* src: GUESS (high) */) {
     VATSCameraState* self /* src: GUESS (high) VATSCameraState data */ = this;
     float tmp[4];  // src: GUESS (low) scratch for sub_140807fd0 return
     float upZ = g_BSCubeMapCamera_SetFace_float_8;  // src: GUESS (medium) world up z
-    float px = self->vatsTranslationX;  // src: GUESS (medium) state position x
-    float py = self->vatsTranslationY;  // src: GUESS (medium) state position y
-    float pz = self->vatsTranslationZ;  // src: GUESS (medium) state position z
+    float px = self->vatsTranslation.x;  // src: GUESS (medium) state position x
+    float py = self->vatsTranslation.y;  // src: GUESS (medium) state position y
+    float pz = self->vatsTranslation.z;  // src: GUESS (medium) state position z
     float upY = g_BSCubeMapCamera_SetFace_float_7;  // src: GUESS (medium) world up y
     float upX = g_BSCubeMapCamera_SetFace_float_6;  // src: GUESS (medium) world up x
     float* at = VATS_GetTargetPos(VATS_pInstance, tmp);  // src: GUESS (medium) look-at target
@@ -230,7 +230,7 @@ void VATSCameraState::GetRotation(float* out /* src: GUESS (high) */) {
     M[8] = uz;
 
     float E[9];  // src: GUESS (low) Euler matrix, retail [rsp+0x70]
-    NiMatrix3_FromEulerAnglesXYZ(E, self->vatsRotationX, self->vatsRotationY, self->vatsRotationZ);
+    NiMatrix3_FromEulerAnglesXYZ(E, self->vatsRotation.x, self->vatsRotation.y, self->vatsRotation.z);
 
     float R[9];  // src: GUESS (low) combined rotation matrix
     R[0] = (E[0] * M[0] + E[3] * M[1]) + E[6] * M[2];

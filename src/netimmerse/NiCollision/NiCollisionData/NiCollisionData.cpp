@@ -305,18 +305,18 @@ NiCollisionData* NiCollisionData::Construct_140f23740(NiNode* unkArg /* src: GUE
     this->Construct_14156aec0(unkArg);
     (*(void**)this) = NiCollisionData_vftable;
     // zero the 8-byte field pairs in one store each
-    *(long long*)&this->localVelocityX = 0;
-    *(long long*)&this->localVelocityZ = 0;
-    *(long long*)&this->worldVelocityY = 0;
+    *(long long*)&this->localVelocity.x = 0;
+    *(long long*)&this->localVelocity.z = 0;
+    *(long long*)&this->worldVelocity.y = 0;
     this->worldVertex = nullptr;
     this->worldNormal = nullptr;
     this->worldVerticesNeedUpdate = 0;
-    this->localVelocityX = NiPoint3_ZERO;
-    this->localVelocityY = g_HighProcessData_ctor_float;
-    this->localVelocityZ = g_HighProcessData_ctor_float_2;
-    this->worldVelocityX = NiPoint3_ZERO;
-    this->worldVelocityY = g_HighProcessData_ctor_float;
-    this->worldVelocityZ = g_HighProcessData_ctor_float_2;
+    this->localVelocity.x = NiPoint3_ZERO;
+    this->localVelocity.y = g_HighProcessData_ctor_float;
+    this->localVelocity.z = g_HighProcessData_ctor_float_2;
+    this->worldVelocity.x = NiPoint3_ZERO;
+    this->worldVelocity.y = g_HighProcessData_ctor_float;
+    this->worldVelocity.z = g_HighProcessData_ctor_float_2;
     this->modelABV = nullptr;
     this->worldABV = nullptr;
     this->obbRoot = nullptr;
@@ -389,35 +389,35 @@ void NiCollisionData::UpdateWorldData() {
             if (updateRoot) parentWorld = (float*)updateRoot->collisionObject;
             if (parentWorld) {
                 // local offset rotated by the parent matrix, then translated by the parent's world offset
-                float x = this->localVelocityX;  // src: GUESS (high) (local vector x)
-                float y = this->localVelocityY;  // src: GUESS (high) (local vector y)
-                float z = this->localVelocityZ;  // src: GUESS (high) (local vector z)
+                float x = this->localVelocity.x;  // src: GUESS (high) (local vector x)
+                float y = this->localVelocity.y;  // src: GUESS (high) (local vector y)
+                float z = this->localVelocity.z;  // src: GUESS (high) (local vector z)
                 float r0 = (y * parentNode->unk80 + x * parentNode->unk7C) + z * parentNode->unk84;  // src: GUESS (medium) (transformed x)
                 float r1 = (x * parentNode->unk88 + y * parentNode->unk8C) + z * parentNode->unk90;  // src: GUESS (medium) (transformed y)
                 float r2 = (x * parentNode->unk94 + y * parentNode->unk98) + z * parentNode->unk9C;  // src: GUESS (medium) (transformed z)
-                this->worldVelocityX = r0;
-                this->worldVelocityY = r1;
-                this->worldVelocityZ = r2;
-                this->worldVelocityX = r0 + parentWorld[9];
-                this->worldVelocityY = parentWorld[10] + this->worldVelocityY;
-                this->worldVelocityZ = parentWorld[11] + this->worldVelocityZ;
+                this->worldVelocity.x = r0;
+                this->worldVelocity.y = r1;
+                this->worldVelocity.z = r2;
+                this->worldVelocity.x = r0 + parentWorld[9];
+                this->worldVelocity.y = parentWorld[10] + this->worldVelocity.y;
+                this->worldVelocity.z = parentWorld[11] + this->worldVelocity.z;
             } else {
             L14:
-                float x = this->localVelocityX;  // src: GUESS (high) (local vector x)
-                float y = this->localVelocityY;  // src: GUESS (high) (local vector y)
-                float z = this->localVelocityZ;  // src: GUESS (high) (local vector z)
+                float x = this->localVelocity.x;  // src: GUESS (high) (local vector x)
+                float y = this->localVelocity.y;  // src: GUESS (high) (local vector y)
+                float z = this->localVelocity.z;  // src: GUESS (high) (local vector z)
                 float r0 = (y * parentNode->unk80 + x * parentNode->unk7C) + z * parentNode->unk84;  // src: GUESS (medium) (transformed x)
                 float r1 = (x * parentNode->unk88 + y * parentNode->unk8C) + z * parentNode->unk90;  // src: GUESS (medium) (transformed y)
                 float r2 = (x * parentNode->unk94 + y * parentNode->unk98) + z * parentNode->unk9C;  // src: GUESS (medium) (transformed z)
-                this->worldVelocityX = r0;
-                this->worldVelocityY = r1;
-                this->worldVelocityZ = r2;
+                this->worldVelocity.x = r0;
+                this->worldVelocity.y = r1;
+                this->worldVelocity.z = r2;
             }
         } else {
             // no parent: copy the local offset straight into the scene-space slot
-            this->worldVelocityX = this->localVelocityX;
-            this->worldVelocityY = this->localVelocityY;
-            this->worldVelocityZ = this->localVelocityZ;
+            this->worldVelocity.x = this->localVelocity.x;
+            this->worldVelocity.y = this->localVelocity.y;
+            this->worldVelocity.z = this->localVelocity.z;
         }
     }
     this->worldVerticesNeedUpdate = 0x101;
@@ -429,18 +429,18 @@ NiCollisionData* NiCollisionData::Construct_140f242c0() {
     SKD_FN(140f242c0);
     this->Construct_14156aec0(0);
     (*(void**)this) = NiCollisionData_vftable;
-    *(unsigned long long*)&this->localVelocityX = 0;
-    *(unsigned long long*)&this->localVelocityZ = 0;
-    *(unsigned long long*)&this->worldVelocityY = 0;
+    *(unsigned long long*)&this->localVelocity.x = 0;
+    *(unsigned long long*)&this->localVelocity.z = 0;
+    *(unsigned long long*)&this->worldVelocity.y = 0;
     this->worldVertex = nullptr;
     this->worldNormal = nullptr;
     this->worldVerticesNeedUpdate = 0;
-    this->localVelocityX = NiPoint3_ZERO;
-    this->localVelocityY = g_HighProcessData_ctor_float;
-    this->localVelocityZ = g_HighProcessData_ctor_float_2;
-    this->worldVelocityX = NiPoint3_ZERO;
-    this->worldVelocityY = g_HighProcessData_ctor_float;
-    this->worldVelocityZ = g_HighProcessData_ctor_float_2;
+    this->localVelocity.x = NiPoint3_ZERO;
+    this->localVelocity.y = g_HighProcessData_ctor_float;
+    this->localVelocity.z = g_HighProcessData_ctor_float_2;
+    this->worldVelocity.x = NiPoint3_ZERO;
+    this->worldVelocity.y = g_HighProcessData_ctor_float;
+    this->worldVelocity.z = g_HighProcessData_ctor_float_2;
     this->modelABV = nullptr;
     this->worldABV = nullptr;
     this->obbRoot = nullptr;
@@ -613,16 +613,16 @@ long long NiCollisionData::FindOBBCollisions(float deltaTime /* src: GUESS (medi
     Struct_140f240d0_pOtherObj* pOtherObj /* name src: FO4_PDB */ = (Struct_140f240d0_pOtherObj*)pOtherObj__p;
     NiOBBRoot* root /* src: GUESS (medium) */ = this->obbRoot;
     root->deltaTime = deltaTime;
-    root->velocity.x = this->worldVelocityX;
-    root->velocity.y = this->worldVelocityY;
-    root->velocity.z = this->worldVelocityZ;
+    root->velocity.x = this->worldVelocity.x;
+    root->velocity.y = this->worldVelocity.y;
+    root->velocity.z = this->worldVelocity.z;
     root->Transform((NiTransform*)&this->sceneObject->world);
 
     NiOBBRoot* otherRoot /* src: GUESS (medium) */ = pkTestData->obbRoot;
     otherRoot->deltaTime = deltaTime;
-    otherRoot->velocity.x = pkTestData->worldVelocityX;
-    otherRoot->velocity.y = pkTestData->worldVelocityY;
-    otherRoot->velocity.z = pkTestData->worldVelocityZ;
+    otherRoot->velocity.x = pkTestData->worldVelocity.x;
+    otherRoot->velocity.y = pkTestData->worldVelocity.y;
+    otherRoot->velocity.z = pkTestData->worldVelocity.z;
     otherRoot->Transform((NiTransform*)&pOtherObj->unk7C);
 
     // Dispatch reloads this->obbRoot after the calls above, so the original loads are kept.

@@ -62,9 +62,9 @@ static_assert(sizeof(CombatTrackTargetAimController) == 0x50, "CombatTrackTarget
 static_assert(offsetof(CombatTrackTargetAimController, _refCount) == 0x08, "CombatTrackTargetAimController layout");
 static_assert(offsetof(CombatTrackTargetAimController, unk0C) == 0x0C, "CombatTrackTargetAimController layout");
 static_assert(offsetof(CombatTrackTargetAimController, unk10) == 0x10, "CombatTrackTargetAimController layout");
-static_assert(offsetof(CombatTrackTargetAimController, targetLocationX) == 0x18, "CombatTrackTargetAimController layout");
-static_assert(offsetof(CombatTrackTargetAimController, targetLocationY) == 0x1C, "CombatTrackTargetAimController layout");
-static_assert(offsetof(CombatTrackTargetAimController, targetLocationZ) == 0x20, "CombatTrackTargetAimController layout");
+static_assert(offsetof(CombatTrackTargetAimController, targetLocation.x) == 0x18, "CombatTrackTargetAimController layout");
+static_assert(offsetof(CombatTrackTargetAimController, targetLocation.y) == 0x1C, "CombatTrackTargetAimController layout");
+static_assert(offsetof(CombatTrackTargetAimController, targetLocation.z) == 0x20, "CombatTrackTargetAimController layout");
 static_assert(offsetof(CombatTrackTargetAimController, combatController) == 0x28, "CombatTrackTargetAimController layout");
 static_assert(offsetof(CombatTrackTargetAimController, targetHandle) == 0x30, "CombatTrackTargetAimController layout");
 static_assert(offsetof(CombatTrackTargetAimController, priority) == 0x34, "CombatTrackTargetAimController layout");

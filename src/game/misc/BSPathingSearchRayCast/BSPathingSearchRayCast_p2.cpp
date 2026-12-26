@@ -189,13 +189,13 @@ void BSPathingSearchRayCast::PerformRayCast() {
     SKD_FN(141240310);
     // 8-float buffer: xyz scaled, w=0 (pair of 4-float vectors)
     float transform[8];  // src: GUESS (medium)
-    transform[0] = this->boundsMinX * kFloat_0p0142875;
-    transform[1] = this->boundsMinY * kFloat_0p0142875;
-    transform[2] = this->boundsMinZ * kFloat_0p0142875;
+    transform[0] = this->boundsMin.x * kFloat_0p0142875;
+    transform[1] = this->boundsMin.y * kFloat_0p0142875;
+    transform[2] = this->boundsMin.z * kFloat_0p0142875;
     transform[3] = 0.0f;
-    transform[4] = this->boundsMaxX * kFloat_0p0142875;
-    transform[5] = this->boundsMaxY * kFloat_0p0142875;
-    transform[6] = this->boundsMaxZ * kFloat_0p0142875;
+    transform[4] = this->boundsMax.x * kFloat_0p0142875;
+    transform[5] = this->boundsMax.y * kFloat_0p0142875;
+    transform[6] = this->boundsMax.z * kFloat_0p0142875;
     transform[7] = 0.0f;
 
     Struct_141240310_holder* holder = (Struct_141240310_holder*)BSPathingLocation_GetCell((char*)((Struct_141240310_unk68*)this->request)->unk10);  // src: GUESS (low)

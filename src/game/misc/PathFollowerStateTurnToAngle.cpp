@@ -78,9 +78,9 @@ PathFollowerStateTurnToAngle* PathFollowerStateTurnToAngle::Construct() {
     *(void**)this = PathFollowerStateTurnToAngle_vftable;
     // fields past the vptr are not in the header yet; offsets kept as raw accesses
     this->faceTargetType = 0;
-    this->faceTargetPointX = NiPoint3_INFINITY_POINT3;
-    this->faceTargetPointY = g_ConstructElem34Range_float;
-    this->faceTargetPointZ = g_ConstructElem34Range_float_2;
+    this->faceTargetPoint.x = NiPoint3_INFINITY_POINT3;
+    this->faceTargetPoint.y = g_ConstructElem34Range_float;
+    this->faceTargetPoint.z = g_ConstructElem34Range_float_2;
     this->faceTargetAngle = 0;
     // 0x7F7FFFFF is FLT_MAX stored as raw bits
     this->faceTargetAngleToleranceCCW = 0x7F7FFFFF;

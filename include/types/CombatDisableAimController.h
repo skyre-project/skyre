@@ -48,9 +48,9 @@ static_assert(sizeof(CombatDisableAimController) == 0x48, "CombatDisableAimContr
 static_assert(offsetof(CombatDisableAimController, _refCount) == 0x08, "CombatDisableAimController layout");
 static_assert(offsetof(CombatDisableAimController, unk0C) == 0x0C, "CombatDisableAimController layout");
 static_assert(offsetof(CombatDisableAimController, unk10) == 0x10, "CombatDisableAimController layout");
-static_assert(offsetof(CombatDisableAimController, targetLocationX) == 0x18, "CombatDisableAimController layout");
-static_assert(offsetof(CombatDisableAimController, targetLocationY) == 0x1C, "CombatDisableAimController layout");
-static_assert(offsetof(CombatDisableAimController, targetLocationZ) == 0x20, "CombatDisableAimController layout");
+static_assert(offsetof(CombatDisableAimController, targetLocation.x) == 0x18, "CombatDisableAimController layout");
+static_assert(offsetof(CombatDisableAimController, targetLocation.y) == 0x1C, "CombatDisableAimController layout");
+static_assert(offsetof(CombatDisableAimController, targetLocation.z) == 0x20, "CombatDisableAimController layout");
 static_assert(offsetof(CombatDisableAimController, combatController) == 0x28, "CombatDisableAimController layout");
 static_assert(offsetof(CombatDisableAimController, targetHandle) == 0x30, "CombatDisableAimController layout");
 static_assert(offsetof(CombatDisableAimController, priority) == 0x34, "CombatDisableAimController layout");

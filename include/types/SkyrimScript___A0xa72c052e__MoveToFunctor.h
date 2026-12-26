@@ -21,9 +21,7 @@ struct SkyrimScript___A0xa72c052e__MoveToFunctor {
     float xOffset;                            // 18  // src: COMMUNITY +0x18 (old: unk18)
     float yOffset;                            // 1C  // src: COMMUNITY +0x1C (old: unk1C)
     float zOffset;                            // 20  // src: COMMUNITY +0x20 (old: unk20)
-    float angleOffsetX;                       // 24  // src: GUESS (confidence: high) (added to the X angle of the moved reference when placing it)
-    float angleOffsetY;                       // 28  // src: GUESS (confidence: high) (added to the Y angle of the moved reference when placing it)
-    float angleOffsetZ;                       // 2C  // src: GUESS (confidence: high) (added to the Z angle of the moved reference when placing it)
+    clib::NiPoint3 angleOffset;               // 24  NiPoint3  // src: GUESS (confidence: high) (x: added to the X angle of the moved reference when placing it; y: added to the Y angle of the moved reference when placing it; z: added to the Z angle of the moved reference when placing it)
     uint8_t matchRotation;                    // 30  std::uint8_t  // src: COMMUNITY +0x30 (old: unk30)
     uint8_t isAbsolutePosition;               // 31  std::uint8_t  // src: GUESS (confidence: medium) (when set the offsets are used as the position and rotation, not added to the target's)
     unsigned char _pad_32[0x6];
@@ -44,9 +42,7 @@ static_assert(offsetof(SkyrimScript___A0xa72c052e__MoveToFunctor, targetHandle) 
 static_assert(offsetof(SkyrimScript___A0xa72c052e__MoveToFunctor, xOffset) == 0x18, "SkyrimScript___A0xa72c052e__MoveToFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__MoveToFunctor, yOffset) == 0x1C, "SkyrimScript___A0xa72c052e__MoveToFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__MoveToFunctor, zOffset) == 0x20, "SkyrimScript___A0xa72c052e__MoveToFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__MoveToFunctor, angleOffsetX) == 0x24, "SkyrimScript___A0xa72c052e__MoveToFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__MoveToFunctor, angleOffsetY) == 0x28, "SkyrimScript___A0xa72c052e__MoveToFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__MoveToFunctor, angleOffsetZ) == 0x2C, "SkyrimScript___A0xa72c052e__MoveToFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__MoveToFunctor, angleOffset) == 0x24, "SkyrimScript___A0xa72c052e__MoveToFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__MoveToFunctor, matchRotation) == 0x30, "SkyrimScript___A0xa72c052e__MoveToFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__MoveToFunctor, isAbsolutePosition) == 0x31, "SkyrimScript___A0xa72c052e__MoveToFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__MoveToFunctor, virtualMachine) == 0x38, "SkyrimScript___A0xa72c052e__MoveToFunctor layout");

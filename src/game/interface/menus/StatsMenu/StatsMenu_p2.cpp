@@ -855,11 +855,11 @@ void StatsMenu::InterpolateCamera(float factor /* src: GUESS (medium) */) {
     s.f = 0.0f;
     NiAVObject_Update(this->camera, &s);
 
-    float startZ = this->cameraStartPosZ;  // src: GUESS (low)
+    float startZ = this->cameraStartPos.z;  // src: GUESS (low)
     NiCamera* target = this->camera;  // src: GUESS (medium)
-    float endZ = this->cameraEndPosZ;  // src: GUESS (low)
-    float blendY = ((this->cameraEndPosY - this->cameraStartPosY) * clamped) + this->cameraStartPosY;  // src: GUESS (low)
-    target->local.translate.x = ((this->cameraEndPosX - this->cameraStartPosX) * clamped) + this->cameraStartPosX;
+    float endZ = this->cameraEndPos.z;  // src: GUESS (low)
+    float blendY = ((this->cameraEndPos.y - this->cameraStartPos.y) * clamped) + this->cameraStartPos.y;  // src: GUESS (low)
+    target->local.translate.x = ((this->cameraEndPos.x - this->cameraStartPos.x) * clamped) + this->cameraStartPos.x;
     target->local.translate.y = blendY;
     target->local.translate.z = ((endZ - startZ) * clamped) + startZ;
 

@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct VelocityObstacle__Polygon {
     SKD_METHOD unsigned* Polygon();                     // sub_141246ee0
@@ -16,12 +17,8 @@ struct VelocityObstacle__Polygon {
     SKD_METHOD long long Read(char* archive /* src: GUESS (medium) */); // sub_1412477d0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    float boundsMinX;                        // 00  // src: FO4_PDB (confidence: high) Polygon::BoundsMin.x (first of six floats streamed in order by Read and Write)
-    float boundsMinY;                        // 04  // src: FO4_PDB (confidence: high) Polygon::BoundsMin.y (second of six floats streamed in order by Read and Write)
-    float boundsMinZ;                        // 08  // src: FO4_PDB (confidence: high) Polygon::BoundsMin.z (third of six floats streamed in order by Read and Write)
-    float boundsMaxX;                        // 0C  // src: FO4_PDB (confidence: high) Polygon::BoundsMax.x (fourth of six floats streamed in order by Read and Write)
-    float boundsMaxY;                        // 10  // src: FO4_PDB (confidence: high) Polygon::BoundsMax.y (fifth of six floats streamed in order by Read and Write)
-    float boundsMaxZ;                        // 14  // src: FO4_PDB (confidence: high) Polygon::BoundsMax.z (sixth of six floats streamed in order by Read and Write)
+    clib::NiPoint3 boundsMin;                 // 00  NiPoint3  // src: FO4_PDB (confidence: high) Polygon::BoundsMin (x: first of six floats streamed in order by Read and Write; y: second of six floats streamed in order by Read and Write; z: third of six floats streamed in order by Read and Write)
+    clib::NiPoint3 boundsMax;                 // 0C  NiPoint3  // src: FO4_PDB (confidence: high) Polygon::BoundsMax (x: fourth of six floats streamed in order by Read and Write; y: fifth of six floats streamed in order by Read and Write; z: sixth of six floats streamed in order by Read and Write)
     int32_t vertices;                        // 18  // src: FO4_PDB (confidence: high) Polygon::Vertices (small point array resized by Read after the bounds)
     unsigned char _pad_1C[0x4];
     char* vertexData;                        // 20  // src: GUESS (confidence: medium) (inline or heap storage of the point array, chosen by the sign of +0x18)

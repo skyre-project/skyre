@@ -47,9 +47,7 @@ struct MovementPlannerAgentDirectControl : public MovementPlannerAgent {
     float targetVectorEulerAnglesX;           // 30  // src: FO4_PDB (confidence: high) MovementPlannerAgentDirectControl::TargetVector.EulerAngles.x (first part of the vector stored by SetTargetDirection in both games)
     float targetVectorEulerAnglesY;           // 34  // src: FO4_PDB (confidence: high) MovementPlannerAgentDirectControl::TargetVector.EulerAngles.y (second part of the vector stored by SetTargetDirection)
     uint64_t targetDirectionZ;                // 38  std::uint64_t  // src: GUESS (confidence: high) (z of the vector stored by SetTargetDirection)
-    float targetAngleX;                       // 40  // src: GUESS (confidence: high) (x of the vector stored by SetTargetAngle)
-    float targetAngleY;                       // 44  // src: GUESS (confidence: high) (y of the vector stored by SetTargetAngle)
-    float targetAngleZ;                       // 48  // src: GUESS (confidence: high) (z of the vector stored by SetTargetAngle)
+    clib::NiPoint3 targetAngle;               // 40  NiPoint3  // src: GUESS (confidence: high) (x: x of the vector stored by SetTargetAngle; y: y of the vector stored by SetTargetAngle; z: z of the vector stored by SetTargetAngle)
     unsigned char _pad_4C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -74,6 +72,4 @@ static_assert(offsetof(MovementPlannerAgentDirectControl, lock) == 0x28, "Moveme
 static_assert(offsetof(MovementPlannerAgentDirectControl, targetVectorEulerAnglesX) == 0x30, "MovementPlannerAgentDirectControl layout");
 static_assert(offsetof(MovementPlannerAgentDirectControl, targetVectorEulerAnglesY) == 0x34, "MovementPlannerAgentDirectControl layout");
 static_assert(offsetof(MovementPlannerAgentDirectControl, targetDirectionZ) == 0x38, "MovementPlannerAgentDirectControl layout");
-static_assert(offsetof(MovementPlannerAgentDirectControl, targetAngleX) == 0x40, "MovementPlannerAgentDirectControl layout");
-static_assert(offsetof(MovementPlannerAgentDirectControl, targetAngleY) == 0x44, "MovementPlannerAgentDirectControl layout");
-static_assert(offsetof(MovementPlannerAgentDirectControl, targetAngleZ) == 0x48, "MovementPlannerAgentDirectControl layout");
+static_assert(offsetof(MovementPlannerAgentDirectControl, targetAngle) == 0x40, "MovementPlannerAgentDirectControl layout");

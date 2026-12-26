@@ -38,7 +38,7 @@ long long NiPSysAirFieldModifier::CopyMembers(NiPSysAirFieldModifier* pkDest /* 
     SKD_FN(140fa4a70);
     // Base-class load runs first, then the 0x60 field is passed on.
     this->CopyFields((char*)pkDest, (void*)kCloning);
-    return NiPSysAirFieldModifier_SetDirection(pkDest, (char*)&this->directionX);
+    return NiPSysAirFieldModifier_SetDirection(pkDest, (char*)&this->direction);
 }
 
 // sub_140fa5f20  name: NiPSysAirFieldModifier::SetDirection  // src: FO4_PDB (NiPSysAirFieldModifier::SetDirection, name bridge: our GUESS name, sim 0.97, call graph consistent)
@@ -48,11 +48,11 @@ void NiPSysAirFieldModifier::SetDirection(float* kDirection /* name src: FO4_PDB
     unsigned int* srcWords = (unsigned int*)kDirection;  // src: GUESS (medium)
     NiPSysAirFieldModifier* fieldWords = this;  // src: GUESS (medium)
     // unk60..unk68 are copied as raw 32-bit words
-    *(unsigned int*)&fieldWords->directionX = srcWords[0];
-    *(unsigned int*)&fieldWords->directionY = srcWords[1];
-    *(unsigned int*)&fieldWords->directionZ = srcWords[2];
+    *(unsigned int*)&fieldWords->direction.x = srcWords[0];
+    *(unsigned int*)&fieldWords->direction.y = srcWords[1];
+    *(unsigned int*)&fieldWords->direction.z = srcWords[2];
     // vec3 at unk6C, the same address as float index 0x1B
-    float* vec = &this->unitDirectionX;  // src: GUESS (medium)
+    float* vec = &this->unitDirection.x;  // src: GUESS (medium)
     unsigned int* vecWords = (unsigned int*)vec;  // src: GUESS (medium)
     vecWords[0] = srcWords[0];
     vecWords[1] = srcWords[1];

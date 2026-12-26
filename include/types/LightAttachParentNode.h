@@ -18,9 +18,7 @@ struct LightAttachParentNode {
     void* parent;                             // 30  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (compared with the wanted parent node before attaching this node to it)
     unsigned char _pad_38[0x10];
     uint8_t localRotation[36];                // 48  std::uint8_t [0x24]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (receives the 3x3 rotation of the computed local transform)
-    float localTranslateX;                    // 6C  // src: GUESS (confidence: high) (receives the X translation of the computed local transform)
-    float localTranslateY;                    // 70  // src: GUESS (confidence: high) (receives the Y translation of the computed local transform)
-    float localTranslateZ;                    // 74  // src: GUESS (confidence: high) (receives the Z translation of the computed local transform)
+    clib::NiPoint3 localTranslate;            // 6C  NiPoint3  // src: GUESS (confidence: high) (x: receives the X translation of the computed local transform; y: receives the Y translation of the computed local transform; z: receives the Z translation of the computed local transform)
     float localScale;                         // 78  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: high) (receives the absolute scale of the computed local transform)
     unsigned char _pad_7C[0x78];
     uint32_t flags;                           // F4  std::uint32_t  // src: GUESS (confidence: medium) +0xF4 (old: unkF4)
@@ -37,9 +35,7 @@ static_assert(offsetof(LightAttachParentNode, unk00) == 0x00, "LightAttachParent
 static_assert(offsetof(LightAttachParentNode, controllers) == 0x18, "LightAttachParentNode layout");
 static_assert(offsetof(LightAttachParentNode, parent) == 0x30, "LightAttachParentNode layout");
 static_assert(offsetof(LightAttachParentNode, localRotation) == 0x48, "LightAttachParentNode layout");
-static_assert(offsetof(LightAttachParentNode, localTranslateX) == 0x6C, "LightAttachParentNode layout");
-static_assert(offsetof(LightAttachParentNode, localTranslateY) == 0x70, "LightAttachParentNode layout");
-static_assert(offsetof(LightAttachParentNode, localTranslateZ) == 0x74, "LightAttachParentNode layout");
+static_assert(offsetof(LightAttachParentNode, localTranslate) == 0x6C, "LightAttachParentNode layout");
 static_assert(offsetof(LightAttachParentNode, localScale) == 0x78, "LightAttachParentNode layout");
 static_assert(offsetof(LightAttachParentNode, flags) == 0xF4, "LightAttachParentNode layout");
 static_assert(offsetof(LightAttachParentNode, childSlots) == 0x118, "LightAttachParentNode layout");

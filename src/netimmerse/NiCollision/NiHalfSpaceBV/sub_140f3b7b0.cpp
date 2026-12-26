@@ -25,9 +25,9 @@ extern "C" bool sub_140f3b7b0(
     Vec3* outNormal /* src: GUESS (medium) */,
     Vec3* normal /* src: GUESS (medium) */) {
     // plane data sits at 08..14 of the half-space record
-    float nx = plane->planeNormalX;
-    float ny = plane->planeNormalY;
-    float nz = plane->planeNormalZ;
+    float nx = plane->planeNormal.x;
+    float ny = plane->planeNormal.y;
+    float nz = plane->planeNormal.z;
     float d = plane->planeConstant;
 
     float d0 = (nx * v0->x + ny * v0->y + nz * v0->z) - d;
@@ -35,9 +35,9 @@ extern "C" bool sub_140f3b7b0(
         *outT = 0.0f;
         *outPoint = *v0;
         if (wantNormal) {
-            normal->x = plane->planeNormalX;
-            normal->y = plane->planeNormalY;
-            normal->z = plane->planeNormalZ;
+            normal->x = plane->planeNormal.x;
+            normal->y = plane->planeNormal.y;
+            normal->z = plane->planeNormal.z;
             outNormal->x = normal->x;
             outNormal->y = normal->y;
             outNormal->z = normal->z;
@@ -53,9 +53,9 @@ extern "C" bool sub_140f3b7b0(
         *outT = 0.0f;
         *outPoint = *v1;
         if (wantNormal) {
-            normal->x = plane->planeNormalX;
-            normal->y = plane->planeNormalY;
-            normal->z = plane->planeNormalZ;
+            normal->x = plane->planeNormal.x;
+            normal->y = plane->planeNormal.y;
+            normal->z = plane->planeNormal.z;
             outNormal->x = normal->x;
             outNormal->y = normal->y;
             outNormal->z = normal->z;
@@ -71,9 +71,9 @@ extern "C" bool sub_140f3b7b0(
         *outT = 0.0f;
         *outPoint = *v2;
         if (wantNormal) {
-            normal->x = plane->planeNormalX;
-            normal->y = plane->planeNormalY;
-            normal->z = plane->planeNormalZ;
+            normal->x = plane->planeNormal.x;
+            normal->y = plane->planeNormal.y;
+            normal->z = plane->planeNormal.z;
             outNormal->x = normal->x;
             outNormal->y = normal->y;
             outNormal->z = normal->z;
@@ -146,9 +146,9 @@ extern "C" bool sub_140f3b7b0(
     }
 
     if (wantNormal) {
-        normal->x = plane->planeNormalX;
-        normal->y = plane->planeNormalY;
-        normal->z = plane->planeNormalZ;
+        normal->x = plane->planeNormal.x;
+        normal->y = plane->planeNormal.y;
+        normal->z = plane->planeNormal.z;
         outNormal->x = normal->x;
         outNormal->y = normal->y;
         outNormal->z = normal->z;

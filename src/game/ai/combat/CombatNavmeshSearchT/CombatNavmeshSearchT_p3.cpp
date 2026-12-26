@@ -1052,17 +1052,17 @@ float* CombatNavmeshSearchT::UpdateOrAddNode(long long key, CombatNavSearchSourc
     if (!found) {
         unsigned long long srcKey = (unsigned long long)src->owner;  // src: GUESS (medium) (copied from src record)
         unsigned short srcFlags = src->navNodeIndex;  // src: GUESS (low) (16-bit field of src)
-        float srcA = src->posX;  // src: GUESS (low) (float field of src)
-        float srcB = src->posY;  // src: GUESS (low) (float field of src)
-        float srcC = src->posZ;  // src: GUESS (low) (float field of src)
+        float srcA = src->pos.x;  // src: GUESS (low) (float field of src)
+        float srcB = src->pos.y;  // src: GUESS (low) (float field of src)
+        float srcC = src->pos.z;  // src: GUESS (low) (float field of src)
         node = (Struct_1404e9880_node*)((NavSearchNodePage * (*)(void* pool)) PagePool_Allocate)(&self->nodeHeap);
         status = 0;
         ((float*)&((NavSearchNodePage*)node)->costs)[1] = 0.0f;
         node->unk08 = srcKey;
         node->unk10 = srcFlags;
-        ((NavSearchNodePage*)node)->posX = srcA;
-        ((NavSearchNodePage*)node)->posY = srcB;
-        ((NavSearchNodePage*)node)->posZ = srcC;
+        ((NavSearchNodePage*)node)->pos.x = srcA;
+        ((NavSearchNodePage*)node)->pos.y = srcB;
+        ((NavSearchNodePage*)node)->pos.z = srcC;
         *(float*)&((NavSearchNodePage*)node)->unk48 = 0.0f;
         ((float*)&((NavSearchNodePage*)node)->unk48)[1] = 0.0f;
         node->unk50 = 0.0f;

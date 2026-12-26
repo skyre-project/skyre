@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct VelocityObstacle__ObstaclePolygon {
     SKD_METHOD unsigned int* ObstaclePolygon();         // sub_141247d00
@@ -16,9 +17,7 @@ struct VelocityObstacle__ObstaclePolygon {
     float unk00;                             // 00
     float unk04;                             // 04
     float unk08;                             // 08
-    float polygonDataBoundsMaxX;             // 0C  // src: FO4_PDB (confidence: high) ObstaclePolygon::PolygonData.BoundsMax.x (reflected through in IsPointInside as twice this minus the minimum)
-    float polygonDataBoundsMaxY;             // 10  // src: FO4_PDB (confidence: high) ObstaclePolygon::PolygonData.BoundsMax.y (reflected through in IsPointInside as twice this minus the minimum)
-    float polygonDataBoundsMaxZ;             // 14  // src: FO4_PDB (confidence: high) ObstaclePolygon::PolygonData.BoundsMax.z (reflected through in IsPointInside as twice this minus the minimum)
+    clib::NiPoint3 polygonDataBoundsMax;      // 0C  NiPoint3  // src: FO4_PDB (confidence: high) ObstaclePolygon::PolygonData.BoundsMax (reflected through in IsPointInside as twice this minus the minimum)
     int32_t unk18;                           // 18
     unsigned char _pad_1C[0x4];
     void* unk20;                             // 20

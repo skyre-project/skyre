@@ -36,9 +36,7 @@ struct PathFollowerStateKeepLastDirection : public IPathFollowerState {
 
     // flat union member was: const PathFollowerStateKeepLastDirection_vtbl* vtbl; // classhdr: vtable access
 
-    float lastDirectionEulerX;                // 08  // src: FO4_PDB (confidence: high) PathFollowerStateKeepLastDirection::LastDirectionEuler.x (first of the direction floats saved and loaded before the speed)
-    float lastDirectionEulerY;                // 0C  // src: FO4_PDB (confidence: high) PathFollowerStateKeepLastDirection::LastDirectionEuler.y (second direction float in the same order)
-    float lastDirectionEulerZ;                // 10  // src: FO4_PDB (confidence: high) PathFollowerStateKeepLastDirection::LastDirectionEuler.z (third direction float in the same order)
+    clib::NiPoint3 lastDirectionEuler;        // 08  NiPoint3  // src: FO4_PDB (confidence: high) PathFollowerStateKeepLastDirection::LastDirectionEuler (x: first of the direction floats saved and loaded before the speed; y: second direction float in the same order; z: third direction float in the same order)
     float lastSpeed;                          // 14  // src: FO4_PDB +0x14 (old: unk14)
     CheckStoppedMovingFunctor* checkEndReachedFunctor; // 18  (run time: CheckStoppedMovingFunctor)  // src: FO4_PDB +0x18 (old: checkStoppedMovingFunctor)
 
@@ -51,8 +49,6 @@ struct PathFollowerStateKeepLastDirection : public IPathFollowerState {
 };
 
 static_assert(sizeof(PathFollowerStateKeepLastDirection) == 0x20, "PathFollowerStateKeepLastDirection layout");
-static_assert(offsetof(PathFollowerStateKeepLastDirection, lastDirectionEulerX) == 0x08, "PathFollowerStateKeepLastDirection layout");
-static_assert(offsetof(PathFollowerStateKeepLastDirection, lastDirectionEulerY) == 0x0C, "PathFollowerStateKeepLastDirection layout");
-static_assert(offsetof(PathFollowerStateKeepLastDirection, lastDirectionEulerZ) == 0x10, "PathFollowerStateKeepLastDirection layout");
+static_assert(offsetof(PathFollowerStateKeepLastDirection, lastDirectionEuler) == 0x08, "PathFollowerStateKeepLastDirection layout");
 static_assert(offsetof(PathFollowerStateKeepLastDirection, lastSpeed) == 0x14, "PathFollowerStateKeepLastDirection layout");
 static_assert(offsetof(PathFollowerStateKeepLastDirection, checkEndReachedFunctor) == 0x18, "PathFollowerStateKeepLastDirection layout");

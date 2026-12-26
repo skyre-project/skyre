@@ -11,7 +11,7 @@ extern "C" void sub_140fb0c80(NiPSysGravityFieldModifier* self /* src: GUESS (hi
     using namespace ni_math;
     using namespace ni_particles;
     const clib::NiTransform fieldToSystem = FieldToSystem(*self);
-    const Point3 acceleration = Unitized(Rotate(fieldToSystem.rotate, (const Point3&)self->directionX)) * self->magnitude;  // src: GUESS (high)
+    const Point3 acceleration = Unitized(Rotate(fieldToSystem.rotate, (const Point3&)self->direction)) * self->magnitude;  // src: GUESS (high)
     for (unsigned short i = 0; i < data->active; ++i) {
         ParticleInfo& particle = ((ParticleInfo*)data->particleInfo)[i];
         const float timeStep = TimeStep(particle, time);

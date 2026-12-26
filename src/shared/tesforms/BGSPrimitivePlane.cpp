@@ -59,15 +59,15 @@ struct Vec3 {
 }
 
 // sub_140213020  name: BGSPrimitivePlane::IsInside  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of BGSPrimitive; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// sub_140213020: returns true if point lies within the origin-centred box whose half-extents are self->halfExtentX/halfExtentY/halfExtentZ.
+// sub_140213020: returns true if point lies within the origin-centred box whose half-extents are self->halfExtent.x/halfExtent.y/halfExtent.z.
 bool BGSPrimitivePlane::IsInside(float* aPoint /* name src: FO4_PDB */) {
     SKD_FN(140213020);
     bool result = false;
-    if (aPoint[0] >= -this->halfExtentX) {
+    if (aPoint[0] >= -this->halfExtent.x) {
         float y = aPoint[1];  // src: GUESS (medium)
-        if (y >= -this->halfExtentY) {
+        if (y >= -this->halfExtent.y) {
             float z = aPoint[2];  // src: GUESS (medium)
-            if (z >= -this->halfExtentZ && aPoint[0] <= this->halfExtentX && y <= this->halfExtentY && z <= this->halfExtentZ)
+            if (z >= -this->halfExtent.z && aPoint[0] <= this->halfExtent.x && y <= this->halfExtent.y && z <= this->halfExtent.z)
                 return true;
         }
     }
@@ -84,8 +84,8 @@ void* BGSPrimitivePlane::CreateRenderObject() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     BSOcclusionPlane* obj = (BSOcclusionPlane*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x118, 0, 0);  // src: GUESS (medium) -- 0x118-byte allocation
     if (obj) {
-        float pairSecond = this->halfExtentZ;  // src: GUESS (low)
-        float pairFirst = this->halfExtentX;  // src: GUESS (low)
+        float pairSecond = this->halfExtent.z;  // src: GUESS (low)
+        float pairFirst = this->halfExtent.x;  // src: GUESS (low)
         float posPair[2];  // src: GUESS (medium) -- position pair passed to sub_140fe8640
         posPair[0] = pairFirst;
         posPair[1] = pairSecond;
@@ -105,8 +105,8 @@ void* BGSPrimitivePlane::CreatePortal() {
     BSPortal* portal = (BSPortal*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x130, 0, false);  // src: GUESS (medium) BSPortal allocation
     if (portal) {
         FloatPair dims;  // src: GUESS (low) bounds passed to init
-        dims.x = this->halfExtentX;
-        dims.y = this->halfExtentZ;
+        dims.x = this->halfExtent.x;
+        dims.y = this->halfExtent.z;
         portal->Construct_140fe8640(&(*(unsigned int*)&NiPoint3_ZERO), (double*)&dims, (Struct_140fe8640*)NiMatrix3_IDENTITY);  // src: GUESS (low)
         *(void***)portal = vtbl_141800560;
         portal->sharedGeometry = 0;

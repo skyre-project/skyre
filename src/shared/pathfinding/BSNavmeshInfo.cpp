@@ -300,9 +300,9 @@ void BSNavmeshInfo::Read(PathingStreamMasterFileRead* arc /* src: GUESS (medium)
     int v38 = 0;
     ((void (*)(void*, int*))(*(PathingStreamMasterFileRead_vtbl**)(arc))->DoRead_4)(arc, &v38);  // class: GUESS (confidence: medium) (read, not recorded)
     rec->flags = v38;
-    ((void (*)(void*, char*))(*(PathingStreamMasterFileRead_vtbl**)(arc))->DoRead_1)(arc, (char*)&rec->approxLocationX);  // class: GUESS (confidence: medium) (read, not recorded)
-    ((void (*)(void*, char*))(*(PathingStreamMasterFileRead_vtbl**)(arc))->DoRead_1)(arc, (char*)&rec->approxLocationY);  // class: GUESS (confidence: medium) (read, not recorded)
-    ((void (*)(void*, char*))(*(PathingStreamMasterFileRead_vtbl**)(arc))->DoRead_1)(arc, (char*)&rec->approxLocationZ);  // class: GUESS (confidence: medium) (read, not recorded)
+    ((void (*)(void*, char*))(*(PathingStreamMasterFileRead_vtbl**)(arc))->DoRead_1)(arc, (char*)&rec->approxLocation);  // class: GUESS (confidence: medium) (read, not recorded)
+    ((void (*)(void*, char*))(*(PathingStreamMasterFileRead_vtbl**)(arc))->DoRead_1)(arc, (char*)&rec->approxLocation.y);  // class: GUESS (confidence: medium) (read, not recorded)
+    ((void (*)(void*, char*))(*(PathingStreamMasterFileRead_vtbl**)(arc))->DoRead_1)(arc, (char*)&rec->approxLocation.z);  // class: GUESS (confidence: medium) (read, not recorded)
     struct alignas(8) v39_frame {  // frame_fix: retail frame object v39 (v39), class 14
         int v39;  // 00
         unsigned char _pad_4[0xC];

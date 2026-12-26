@@ -18,7 +18,7 @@ struct Tmp24 {
 
 extern "C" NiHalfSpaceBV* sub_140f3bb80(NiHalfSpaceBV* self /* src: GUESS (high) */, float* center /* src: GUESS (high) */, float* normal /* src: GUESS (high) */) {
     *(void**)self = NiHalfSpaceBV_vftable;
-    NiPlane_ctor_f7430(&self->planeNormalX);
+    NiPlane_ctor_f7430(&self->planeNormal.x);
     *(long long*)&self->centerX = 0;
     self->centerZ = 0;
     *(float*)&self->centerX = center[0];
@@ -41,9 +41,9 @@ extern "C" NiHalfSpaceBV* sub_140f3bb80(NiHalfSpaceBV* self /* src: GUESS (high)
         normY = (kFloat_1_copy10 / len) * ny;
         normZ = (kFloat_1_copy10 / len) * nz;
     }
-    self->planeNormalX = normX;
-    self->planeNormalY = normY;
-    self->planeNormalZ = normZ;
+    self->planeNormal.x = normX;
+    self->planeNormal.y = normY;
+    self->planeNormal.z = normZ;
     self->planeConstant = dot / len;
     return self;
 }

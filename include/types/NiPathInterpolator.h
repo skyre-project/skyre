@@ -156,9 +156,7 @@ struct NiPathInterpolator : public NiKeyBasedInterpolator {
     float maxCurvature;                       // 50  // src: GAMEBRYO_SRC +0x50 (old: unk50)
     uint32_t bankDir;                         // 54  std::uint32_t  // src: GAMEBRYO_SRC +0x54 (old: unk54)
     uint8_t rotation[16];                     // 58  std::uint8_t [0x10]  // src: FO4_PDB +0x58 (old: unk58)
-    float positionX;                          // 68  // src: GAMEBRYO_SRC +0x68 (old: unk68)
-    float positionY;                          // 6C  // src: GAMEBRYO_SRC +0x6C (old: unk6C)
-    float positionZ;                          // 70  // src: GAMEBRYO_SRC +0x70 (old: unk70)
+    clib::NiPoint3 position;                  // 68  NiPoint3  // src: GAMEBRYO_SRC +0x68 (old: unk68, unk6C, unk70)
     uint32_t lastComputedTime;                // 74  std::uint32_t  // src: GUESS (confidence: medium) (holds the time of the last computed position, reset to minus FLT_MAX)
 
     // ---- class methods (classhdr.py) ----
@@ -206,7 +204,5 @@ static_assert(offsetof(NiPathInterpolator, followAxis) == 0x4C, "NiPathInterpola
 static_assert(offsetof(NiPathInterpolator, maxCurvature) == 0x50, "NiPathInterpolator layout");
 static_assert(offsetof(NiPathInterpolator, bankDir) == 0x54, "NiPathInterpolator layout");
 static_assert(offsetof(NiPathInterpolator, rotation) == 0x58, "NiPathInterpolator layout");
-static_assert(offsetof(NiPathInterpolator, positionX) == 0x68, "NiPathInterpolator layout");
-static_assert(offsetof(NiPathInterpolator, positionY) == 0x6C, "NiPathInterpolator layout");
-static_assert(offsetof(NiPathInterpolator, positionZ) == 0x70, "NiPathInterpolator layout");
+static_assert(offsetof(NiPathInterpolator, position) == 0x68, "NiPathInterpolator layout");
 static_assert(offsetof(NiPathInterpolator, lastComputedTime) == 0x74, "NiPathInterpolator layout");

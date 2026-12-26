@@ -13,9 +13,7 @@
 struct ParticleBoundUpdateContext {
     unsigned char _pad_0[0x12];
     uint16_t activeCount;                     // 12  std::uint16_t  // src: GUESS (confidence: medium) +0x12 (old: unk12)
-    float boundCenterX;                       // 14  // src: GUESS (confidence: medium) +0x14 (old: unk14)
-    float boundCenterY;                       // 18  // src: GUESS (confidence: medium) +0x18 (old: unk18)
-    float boundCenterZ;                       // 1C  // src: GUESS (confidence: medium) +0x1C (old: unk1C)
+    clib::NiPoint3 boundCenter;               // 14  NiPoint3  // src: GUESS (confidence: medium) +0x14 (old: unk14, unk18, unk1C)
     float boundRadius;                        // 20  // src: GUESS (confidence: medium) +0x20 (old: unk20)
     unsigned char _pad_24[0x1C];
     void* unk40;                              // 40
@@ -28,9 +26,7 @@ struct ParticleBoundUpdateContext {
 
 static_assert(sizeof(ParticleBoundUpdateContext) == 0xB0, "ParticleBoundUpdateContext layout");
 static_assert(offsetof(ParticleBoundUpdateContext, activeCount) == 0x12, "ParticleBoundUpdateContext layout");
-static_assert(offsetof(ParticleBoundUpdateContext, boundCenterX) == 0x14, "ParticleBoundUpdateContext layout");
-static_assert(offsetof(ParticleBoundUpdateContext, boundCenterY) == 0x18, "ParticleBoundUpdateContext layout");
-static_assert(offsetof(ParticleBoundUpdateContext, boundCenterZ) == 0x1C, "ParticleBoundUpdateContext layout");
+static_assert(offsetof(ParticleBoundUpdateContext, boundCenter) == 0x14, "ParticleBoundUpdateContext layout");
 static_assert(offsetof(ParticleBoundUpdateContext, boundRadius) == 0x20, "ParticleBoundUpdateContext layout");
 static_assert(offsetof(ParticleBoundUpdateContext, unk40) == 0x40, "ParticleBoundUpdateContext layout");
 static_assert(offsetof(ParticleBoundUpdateContext, unk48) == 0x48, "ParticleBoundUpdateContext layout");

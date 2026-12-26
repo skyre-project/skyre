@@ -86,7 +86,7 @@ char* NiPSysGravityFieldModifier::CreateClone(__int64 kCloning /* name src: FO4_
     NiPSysGravityFieldModifier* mem = (NiPSysGravityFieldModifier*)(CloneObj::operator new(sizeof(CloneObj)));  // src: GUESS (medium) raw allocation
     NiPSysGravityFieldModifier* clone = mem ? (NiPSysGravityFieldModifier*)mem->Construct_140fb0b70() : nullptr;  // src: GUESS (medium)
     this->CopyFields((char*)clone, (void*)kCloning);  // src: GUESS (low)
-    clone->SetDirection((unsigned int*)&this->directionX);  // src: GUESS (low)
+    clone->SetDirection((unsigned int*)&this->direction.x);  // src: GUESS (low)
     return (char*)clone;  // src: GUESS (low)
 }
 
@@ -96,8 +96,8 @@ void NiPSysGravityFieldModifier::LoadBinary(NiStream* kStream /* name src: FO4_P
     SKD_FN(140fb0500);
     this->NiPSysFieldModifier::LoadBinary(kStream);
     // sub-object at +0x50 of the modifier; passed as both target and secondary arg below
-    ReadNiPoint3((char*)&this->directionX, kStream);
-    return (void)(this->SetDirection((unsigned int*)&this->directionX));
+    ReadNiPoint3((char*)&this->direction, kStream);
+    return (void)(this->SetDirection((unsigned int*)&this->direction.x));
 }
 
 // sub_140fb0570  name: NiPSysGravityFieldModifier::SaveBinary  // src: FO4_PDB (NiPSysGravityFieldModifier::SaveBinary, Diaphora partial match (Local affinity, ratio 0.736), agrees with candidate rank 1)
@@ -105,13 +105,13 @@ void NiPSysGravityFieldModifier::LoadBinary(NiStream* kStream /* name src: FO4_P
 void NiPSysGravityFieldModifier::LoadBinary_140fb0570(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(140fb0570);
     this->NiPSysFieldModifier::SaveBinary(kStream);
-    NiPoint3_SaveBinary((char*)&this->directionX, kStream);
+    NiPoint3_SaveBinary((char*)&this->direction, kStream);
 }
 
 // sub_140fb05b0  name: NiPSysGravityFieldModifier::IsEqual  // src: FO4_PDB (NiPSysGravityFieldModifier::IsEqual, vttail_end sim 0.96)
 bool NiPSysGravityFieldModifier::IsEqual(float* pkObject /* name src: FO4_PDB */) {
     SKD_FN(140fb05b0);
-    return this->NiPSysFieldModifier::IsEqual((NiObject*)pkObject) && this->directionX == pkObject[0x14] && this->directionY == pkObject[0x15] && this->directionZ == pkObject[0x16];
+    return this->NiPSysFieldModifier::IsEqual((NiObject*)pkObject) && this->direction.x == pkObject[0x14] && this->direction.y == pkObject[0x15] && this->direction.z == pkObject[0x16];
 }
 
 // sub_140fb06b0  name: NiPSysGravityFieldModifier::NiPSysGravityFieldModifier  // src: FO4_PDB (NiPSysGravityFieldModifier::NiPSysGravityFieldModifier, callerprop (fixpoint) sim 0.86)
@@ -122,9 +122,9 @@ NiPSysGravityFieldModifier* NiPSysGravityFieldModifier::Construct_140fb06b0(cons
     // store the NiPSysGravityFieldModifier vtable pointer
     (*(const NiPSysGravityFieldModifier_vtbl**)this) = (const NiPSysGravityFieldModifier_vtbl*)NiPSysGravityFieldModifier_vftable;
     // zero the three 8-byte fields at 0x50/0x58/0x60
-    *(unsigned long long*)&this->directionX = 0;
-    *(unsigned long long*)&this->directionZ = 0;
-    *(unsigned long long*)&this->unitDirectionY = 0;
+    *(unsigned long long*)&this->direction.x = 0;
+    *(unsigned long long*)&this->direction.z = 0;
+    *(unsigned long long*)&this->unitDirection.y = 0;
     this->SetDirection((unsigned int*)group);
     return this;
 }
@@ -182,25 +182,25 @@ NiPSysGravityFieldModifier* NiPSysGravityFieldModifier::Construct_140fb0b70() {
     SKD_FN(140fb0b70);
     this->Construct_140fc12a0();
     (*(void**)this) = NiPSysGravityFieldModifier_vftable;
-    *(long long*)&this->directionX = 0;
-    *(long long*)&this->directionZ = 0;
-    *(long long*)&this->unitDirectionY = 0;
-    this->directionX = -NiPoint3_UNIT_Y;
-    this->directionY = -g_BSCubeMapCamera_SetFace_float_4;
-    this->directionZ = -g_BSCubeMapCamera_SetFace_float_5;
-    this->unitDirectionX = -NiPoint3_UNIT_Y;
-    this->unitDirectionY = -g_BSCubeMapCamera_SetFace_float_4;
-    this->unitDirectionZ = -g_BSCubeMapCamera_SetFace_float_5;
-    NiPoint3_Unitize(&this->unitDirectionX);
+    *(long long*)&this->direction.x = 0;
+    *(long long*)&this->direction.z = 0;
+    *(long long*)&this->unitDirection.y = 0;
+    this->direction.x = -NiPoint3_UNIT_Y;
+    this->direction.y = -g_BSCubeMapCamera_SetFace_float_4;
+    this->direction.z = -g_BSCubeMapCamera_SetFace_float_5;
+    this->unitDirection.x = -NiPoint3_UNIT_Y;
+    this->unitDirection.y = -g_BSCubeMapCamera_SetFace_float_4;
+    this->unitDirection.z = -g_BSCubeMapCamera_SetFace_float_5;
+    NiPoint3_Unitize(&this->unitDirection.x);
     // Only flip the default vector when it still matches the expected constants.
-    if (NiPoint3_ZERO != this->unitDirectionX)
+    if (NiPoint3_ZERO != this->unitDirection.x)
         return this;
-    if (g_HighProcessData_ctor_float != this->unitDirectionY)
+    if (g_HighProcessData_ctor_float != this->unitDirection.y)
         return this;
-    if (g_HighProcessData_ctor_float_2 == this->unitDirectionZ) {
-        this->unitDirectionX = -NiPoint3_UNIT_Y;
-        this->unitDirectionY = -g_BSCubeMapCamera_SetFace_float_4;
-        this->unitDirectionZ = -g_BSCubeMapCamera_SetFace_float_5;
+    if (g_HighProcessData_ctor_float_2 == this->unitDirection.z) {
+        this->unitDirection.x = -NiPoint3_UNIT_Y;
+        this->unitDirection.y = -g_BSCubeMapCamera_SetFace_float_4;
+        this->unitDirection.z = -g_BSCubeMapCamera_SetFace_float_5;
     }
     return this;
 }

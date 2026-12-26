@@ -126,13 +126,9 @@ struct NiBSPNode : public NiNode {
 
     // flat union member was: const NiBSPNode_vtbl* vtbl;                   // classhdr: vtable access
 
-    float modelPlaneNormalX;                  // 128  // src: GAMEBRYO_SRC +0x128 (old: unk128)
-    float modelPlaneNormalY;                  // 12C  // src: GAMEBRYO_SRC +0x12C (old: unk12C)
-    float modelPlaneNormalZ;                  // 130  // src: GAMEBRYO_SRC +0x130 (old: unk130)
+    clib::NiPoint3 modelPlaneNormal;          // 128  NiPoint3  // src: GAMEBRYO_SRC +0x128 (old: unk128, unk12C, unk130)
     float modelPlaneConstant;                 // 134  // src: GAMEBRYO_SRC +0x134 (old: unk134)
-    float worldPlaneNormalX;                  // 138  // src: GAMEBRYO_SRC +0x138 (old: unk138)
-    float worldPlaneNormalY;                  // 13C  // src: GAMEBRYO_SRC +0x13C (old: unk13C)
-    float worldPlaneNormalZ;                  // 140  // src: GAMEBRYO_SRC +0x140 (old: unk140)
+    clib::NiPoint3 worldPlaneNormal;          // 138  NiPoint3  // src: GAMEBRYO_SRC +0x138 (old: unk138, unk13C, unk140)
     float worldPlaneConstant;                 // 144  // src: GAMEBRYO_SRC +0x144 (old: unk144)
 
     // ---- class methods (classhdr.py) ----
@@ -170,11 +166,7 @@ static_assert(offsetof(NiBSPNode, flags02) == 0x109, "NiBSPNode layout");
 static_assert(offsetof(NiBSPNode, unk10A) == 0x10A, "NiBSPNode layout");
 static_assert(offsetof(NiBSPNode, pad10C) == 0x10C, "NiBSPNode layout");
 static_assert(offsetof(NiBSPNode, children) == 0x110, "NiBSPNode layout");
-static_assert(offsetof(NiBSPNode, modelPlaneNormalX) == 0x128, "NiBSPNode layout");
-static_assert(offsetof(NiBSPNode, modelPlaneNormalY) == 0x12C, "NiBSPNode layout");
-static_assert(offsetof(NiBSPNode, modelPlaneNormalZ) == 0x130, "NiBSPNode layout");
+static_assert(offsetof(NiBSPNode, modelPlaneNormal) == 0x128, "NiBSPNode layout");
 static_assert(offsetof(NiBSPNode, modelPlaneConstant) == 0x134, "NiBSPNode layout");
-static_assert(offsetof(NiBSPNode, worldPlaneNormalX) == 0x138, "NiBSPNode layout");
-static_assert(offsetof(NiBSPNode, worldPlaneNormalY) == 0x13C, "NiBSPNode layout");
-static_assert(offsetof(NiBSPNode, worldPlaneNormalZ) == 0x140, "NiBSPNode layout");
+static_assert(offsetof(NiBSPNode, worldPlaneNormal) == 0x138, "NiBSPNode layout");
 static_assert(offsetof(NiBSPNode, worldPlaneConstant) == 0x144, "NiBSPNode layout");

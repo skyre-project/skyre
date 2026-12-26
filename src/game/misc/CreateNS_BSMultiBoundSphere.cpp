@@ -26,8 +26,8 @@ BSMultiBoundSphere* CreateNS_BSMultiBoundSphere::Create() {
             // Base-class constructor (BSMultiBoundAABB) runs on the new object before the vtable is set.
             allocated->Construct();  // src: GUESS (low)
             *(void**)sphere = BSMultiBoundSphere_vftable;  // vtable pointer
-            *(unsigned long long*)&sphere->centerX = 0;
-            *(unsigned int*)&sphere->centerZ = 0;
+            *(unsigned long long*)&sphere->center.x = 0;
+            *(unsigned int*)&sphere->center.z = 0;
             return sphere;  // src: GUESS (low)
         }
         return (BSMultiBoundSphere*)allocated;  // src: GUESS (low)

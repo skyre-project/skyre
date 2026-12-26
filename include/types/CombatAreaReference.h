@@ -70,9 +70,9 @@ static_assert(offsetof(CombatAreaReference, updateTimer) == 0x20, "CombatAreaRef
 static_assert(offsetof(CombatAreaReference, priority) == 0x28, "CombatAreaReference layout");
 static_assert(offsetof(CombatAreaReference, isEnabled) == 0x2C, "CombatAreaReference layout");
 static_assert(offsetof(CombatAreaReference, isActive) == 0x2D, "CombatAreaReference layout");
-static_assert(offsetof(CombatAreaReference, locationX) == 0x30, "CombatAreaReference layout");
-static_assert(offsetof(CombatAreaReference, locationY) == 0x34, "CombatAreaReference layout");
-static_assert(offsetof(CombatAreaReference, locationZ) == 0x38, "CombatAreaReference layout");
+static_assert(offsetof(CombatAreaReference, location.x) == 0x30, "CombatAreaReference layout");
+static_assert(offsetof(CombatAreaReference, location.y) == 0x34, "CombatAreaReference layout");
+static_assert(offsetof(CombatAreaReference, location.z) == 0x38, "CombatAreaReference layout");
 static_assert(offsetof(CombatAreaReference, locationSpace) == 0x40, "CombatAreaReference layout");
 static_assert(offsetof(CombatAreaReference, combatAreaStandardRadius) == 0x48, "CombatAreaReference layout");
 static_assert(offsetof(CombatAreaReference, refHandle) == 0x50, "CombatAreaReference layout");

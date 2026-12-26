@@ -165,9 +165,9 @@ unsigned int NiBSplineTransformInterpolator::CopyMembers(NiBSplineTransformInter
     NiBSplineTransformInterpolator* d = pkDest;  // src: GUESS (low)
     NiBSplineInterpolator_CopyMembers((NiBSplineInterpolator*)this, (NiBSplineInterpolator*)pkDest, kCloning);
     // unk30..unk3C are float in the header but copied as raw dwords/vectors here; keep byte offsets.
-    d->transformValueTranslateX = this->transformValueTranslateX;
-    d->transformValueTranslateY = this->transformValueTranslateY;
-    d->transformValueTranslateZ = this->transformValueTranslateZ;
+    d->transformValueTranslate.x = this->transformValueTranslate.x;
+    d->transformValueTranslate.y = this->transformValueTranslate.y;
+    d->transformValueTranslate.z = this->transformValueTranslate.z;
     _mm_storeu_ps(&d->transformValueRotateW, _mm_loadu_ps(&this->transformValueRotateW));
     d->transformValueScale = this->transformValueScale;
     pkDest->transCPHandle = this->transCPHandle;
@@ -182,7 +182,7 @@ unsigned int NiBSplineTransformInterpolator::CopyMembers(NiBSplineTransformInter
 int NiBSplineTransformInterpolator::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f7b380);
     NiBSplineInterpolator_LoadBinary((NiBSplineInterpolator*)this, stream);
-    NiQuatTransform_LoadBinary(&this->transformValueTranslateX, stream);
+    NiQuatTransform_LoadBinary(&this->transformValueTranslate.x, stream);
     NiBinaryStream* binStream0 = stream->iStr;  // src: GUESS (medium) iStr at 0x298, read per call
     int byteCount = 4;  // src: GUESS (low) element size passed by pointer
     // _readFn (stored at +0x10 of the binary stream) is called with the stream as first argument
@@ -212,7 +212,7 @@ int NiBSplineTransformInterpolator::SaveBinary(NiStream* kStream /* name src: FO
     SKD_FN(140f7b480);
     int transferSize;  // src: GUESS (low)
     NiBSplineInterpolator_SaveBinary((NiBSplineInterpolator*)this, kStream);
-    NiQuatTransform_SaveBinary(&this->transformValueTranslateX, kStream);
+    NiQuatTransform_SaveBinary(&this->transformValueTranslate.x, kStream);
     NiBinaryStream* outStream = kStream->oStr;  // src: GUESS (medium)
     transferSize = 4;
     int bytesRead1 = ((int (*)(void*, void*, int, int*, int))outStream->_writeFn)(outStream, &this->transCPHandle, 4, &transferSize, 1);  // src: GUESS (low)
@@ -234,9 +234,9 @@ bool NiBSplineTransformInterpolator::IsEqual(NiBSplineTransformInterpolator* pkO
     SKD_FN(140f7b550);
     // base-class fields are compared first; bail out early on mismatch
     if (!NiBSplineInterpolator_IsEqual((NiBSplineInterpolator*)this, (NiBSplineInterpolator*)pkObject)) return false;
-    if (pkObject->transformValueTranslateX != this->transformValueTranslateX) return false;
-    if (pkObject->transformValueTranslateY != this->transformValueTranslateY) return false;
-    if (pkObject->transformValueTranslateZ != this->transformValueTranslateZ) return false;
+    if (pkObject->transformValueTranslate.x != this->transformValueTranslate.x) return false;
+    if (pkObject->transformValueTranslate.y != this->transformValueTranslate.y) return false;
+    if (pkObject->transformValueTranslate.z != this->transformValueTranslate.z) return false;
     if (pkObject->transformValueRotateW != this->transformValueRotateW) return false;
     if (pkObject->transformValueRotateX != this->transformValueRotateX) return false;
     if (pkObject->transformValueRotateY != this->transformValueRotateY) return false;
@@ -255,9 +255,9 @@ NiBSplineTransformInterpolator* NiBSplineTransformInterpolator::Construct_140f7b
     // base ctor takes the second and last argument unchanged
     NiBSplineInterpolator_ctor((NiBSplineInterpolator*)this, (NiBSplineData*)ctorArg1, (NiBSplineBasisData*)ctorArg3);
     (*(void**)(this)) = NiBSplineTransformInterpolator_vftable;
-    this->transformValueTranslateX = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
-    this->transformValueTranslateY = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
-    this->transformValueTranslateZ = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
+    this->transformValueTranslate.x = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
+    this->transformValueTranslate.y = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
+    this->transformValueTranslate.z = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
     // 16-byte copy of a default block into unk3C..unk4B
     _mm_storeu_si128((__m128i*)&this->transformValueRotateW, _mm_loadu_si128((const __m128i*)g_NiQuaternion));
     this->transformValueScale = kFloat_NegMax_copy4;
@@ -274,9 +274,9 @@ NiBSplineTransformInterpolator* NiBSplineTransformInterpolator::Construct_140f7b
     NiBSplineInterpolator_ctor((NiBSplineInterpolator*)this, 0, 0);
     (*(void**)this) = NiBSplineTransformInterpolator_vftable;
     // copy the transform block from src into the fields at 0x30..0x4C
-    *(int*)&this->transformValueTranslateX = src->unk00;
-    *(int*)&this->transformValueTranslateY = src->unk04;
-    *(int*)&this->transformValueTranslateZ = src->unk08;
+    *(int*)&this->transformValueTranslate.x = src->unk00;
+    *(int*)&this->transformValueTranslate.y = src->unk04;
+    *(int*)&this->transformValueTranslate.z = src->unk08;
     _mm_storeu_si128((__m128i*)&this->transformValueRotateW, _mm_loadu_si128((__m128i*)&src->unk0C));
     *(int*)&this->transformValueScale = src->unk1C;
     // 0xFFFF sentinels mark the three trailing fields as unset
@@ -297,15 +297,15 @@ unsigned int NiBSplineTransformInterpolator::Update1(float animTime /* src: GUES
     float quat[4];  // src: GUESS (medium) quaternion scratch
 
     if (animTime == this->lastTime) {
-        outTransform->unk00 = *(uint32_t*)&this->transformValueTranslateX;
-        outTransform->unk04 = *(uint32_t*)&this->transformValueTranslateY;
-        outTransform->unk08 = *(uint32_t*)&this->transformValueTranslateZ;
+        outTransform->unk00 = *(uint32_t*)&this->transformValueTranslate.x;
+        outTransform->unk04 = *(uint32_t*)&this->transformValueTranslate.y;
+        outTransform->unk08 = *(uint32_t*)&this->transformValueTranslate.z;
         _mm_storeu_ps((float*)&outTransform->unk0C, _mm_loadu_ps(&this->transformValueRotateW));
         outTransform->unk1C = *(uint32_t*)&this->transformValueScale;
         float sentinel = kFloat_NegMax;  // src: GUESS (medium) "unset" marker value
         if (this->transformValueScale != sentinel ||
             this->transformValueRotateX != sentinel ||
-            this->transformValueTranslateX != sentinel) {
+            this->transformValueTranslate.x != sentinel) {
             return (unsigned int)(bool)(true);
         }
         return (unsigned int)(bool)(false);
@@ -317,9 +317,9 @@ unsigned int NiBSplineTransformInterpolator::Update1(float animTime /* src: GUES
     if (idx0 != 0xFFFF) {
         NiBSplineData_GetValueDegree3(this->splineData, normTime, buf, 3u, this->unk28, idx0);
         float y = buf[1];  // src: GUESS (medium) second component
-        this->transformValueTranslateX = buf[0];
-        this->transformValueTranslateZ = buf[2];
-        this->transformValueTranslateY = y;
+        this->transformValueTranslate.x = buf[0];
+        this->transformValueTranslate.z = buf[2];
+        this->transformValueTranslate.y = y;
     }
 
     unsigned idx1 = this->rotCPHandle;  // src: GUESS (medium) rotation track index; 0xFFFF means no track
@@ -358,16 +358,16 @@ unsigned int NiBSplineTransformInterpolator::Update1(float animTime /* src: GUES
         this->transformValueScale = buf[0];
     }
 
-    outTransform->unk00 = *(uint32_t*)&this->transformValueTranslateX;
-    outTransform->unk04 = *(uint32_t*)&this->transformValueTranslateY;
-    outTransform->unk08 = *(uint32_t*)&this->transformValueTranslateZ;
+    outTransform->unk00 = *(uint32_t*)&this->transformValueTranslate.x;
+    outTransform->unk04 = *(uint32_t*)&this->transformValueTranslate.y;
+    outTransform->unk08 = *(uint32_t*)&this->transformValueTranslate.z;
     _mm_storeu_ps((float*)&outTransform->unk0C, _mm_loadu_ps(&this->transformValueRotateW));
     outTransform->unk1C = *(uint32_t*)&this->transformValueScale;
 
     float sentinel = kFloat_NegMax;  // src: GUESS (medium) "unset" marker value
     if (this->transformValueScale == sentinel &&
         this->transformValueRotateX == sentinel &&
-        this->transformValueTranslateX == sentinel) {
+        this->transformValueTranslate.x == sentinel) {
         return (unsigned int)(bool)(false);
     }
 
@@ -408,7 +408,7 @@ bool NiBSplineTransformInterpolator::GetChannelPosed(unsigned short channel /* s
     if (index == 0) {
         if (((unsigned int (*)(void*))(*(const NiBSplineTransformInterpolator_vtbl**)(this))->GetControlPointCount)(this))
             return 0;
-        equalsNegMax = kFloat_NegMax == this->transformValueTranslateX;
+        equalsNegMax = kFloat_NegMax == this->transformValueTranslate.x;
     } else if (index - 1 == 0) {
         if (((unsigned int (*)(void*))(*(const NiBSplineTransformInterpolator_vtbl**)(this))->GetControlPointCount)(this))
             return 0;

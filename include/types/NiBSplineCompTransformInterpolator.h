@@ -185,9 +185,7 @@ struct NiBSplineCompTransformInterpolator {
     float endTime;                            // 1C  // src: FNV_XBOX_PDB
     void* splineData;                         // 20  // src: GUESS (confidence: high) (passed as the spline data to GetCompactedValueDegree3)
     void* basisData;                          // 28  // src: GUESS (confidence: high) (passed as the basis data to GetCompactedValueDegree3)
-    float transformValueTranslateX;           // 30  // src: GAMEBRYO_SRC +0x30 (old: unk30)
-    float transformValueTranslateY;           // 34  // src: GAMEBRYO_SRC +0x34 (old: unk34)
-    float transformValueTranslateZ;           // 38  // src: GAMEBRYO_SRC +0x38 (old: unk38)
+    clib::NiPoint3 transformValueTranslate;   // 30  NiPoint3  // src: GAMEBRYO_SRC +0x30 (old: unk30, unk34, unk38)
     float transformValueRotateW;              // 3C  // src: GAMEBRYO_SRC +0x3C (old: unk3C)
     float transformValueRotateX;              // 40  // src: GAMEBRYO_SRC +0x40 (old: unk40)
     float transformValueRotateY;              // 44  // src: GAMEBRYO_SRC +0x44 (old: unk44)
@@ -224,9 +222,7 @@ static_assert(offsetof(NiBSplineCompTransformInterpolator, startTime) == 0x18, "
 static_assert(offsetof(NiBSplineCompTransformInterpolator, endTime) == 0x1C, "NiBSplineCompTransformInterpolator layout");
 static_assert(offsetof(NiBSplineCompTransformInterpolator, splineData) == 0x20, "NiBSplineCompTransformInterpolator layout");
 static_assert(offsetof(NiBSplineCompTransformInterpolator, basisData) == 0x28, "NiBSplineCompTransformInterpolator layout");
-static_assert(offsetof(NiBSplineCompTransformInterpolator, transformValueTranslateX) == 0x30, "NiBSplineCompTransformInterpolator layout");
-static_assert(offsetof(NiBSplineCompTransformInterpolator, transformValueTranslateY) == 0x34, "NiBSplineCompTransformInterpolator layout");
-static_assert(offsetof(NiBSplineCompTransformInterpolator, transformValueTranslateZ) == 0x38, "NiBSplineCompTransformInterpolator layout");
+static_assert(offsetof(NiBSplineCompTransformInterpolator, transformValueTranslate) == 0x30, "NiBSplineCompTransformInterpolator layout");
 static_assert(offsetof(NiBSplineCompTransformInterpolator, transformValueRotateW) == 0x3C, "NiBSplineCompTransformInterpolator layout");
 static_assert(offsetof(NiBSplineCompTransformInterpolator, transformValueRotateX) == 0x40, "NiBSplineCompTransformInterpolator layout");
 static_assert(offsetof(NiBSplineCompTransformInterpolator, transformValueRotateY) == 0x44, "NiBSplineCompTransformInterpolator layout");

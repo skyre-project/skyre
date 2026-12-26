@@ -177,9 +177,9 @@ unsigned int NiBSplineCompPoint3Interpolator::Update3(float time /* src: GUESS (
     SKD_FN(140f79610);
     float newTime = time;  // src: GUESS (medium) -- copy of the input time, cached at the end
     if (time == this->lastTime) {
-        outValues[0] = *(uint32_t*)&this->point3ValueX;
-        outValues[1] = *(uint32_t*)&this->point3ValueY;
-        outValues[2] = *(uint32_t*)&this->point3ValueZ;
+        outValues[0] = *(uint32_t*)&this->point3Value.x;
+        outValues[1] = *(uint32_t*)&this->point3Value.y;
+        outValues[2] = *(uint32_t*)&this->point3Value.z;
         return 1;
     }
     int keyIndex = this->point3CPHandle;  // src: GUESS (low) -- 0xffff is a "no data" sentinel
@@ -189,13 +189,13 @@ unsigned int NiBSplineCompPoint3Interpolator::Update3(float time /* src: GUESS (
         NiBSplineData_GetCompactedValueDegree3(this->splineData, lerpT, afValues, 3, (void*)this->unk28, keyIndex,
                                                this->compScalarPoint3Offset, this->compScalarPoint3Range);
         // Output triple is stored with [2] written before [1] (order kept as in the binary).
-        this->point3ValueX = afValues[0];
-        this->point3ValueZ = afValues[2];
-        this->point3ValueY = afValues[1];
+        this->point3Value.x = afValues[0];
+        this->point3Value.z = afValues[2];
+        this->point3Value.y = afValues[1];
     }
-    outValues[0] = *(uint32_t*)&this->point3ValueX;
-    outValues[1] = *(uint32_t*)&this->point3ValueY;
-    outValues[2] = *(uint32_t*)&this->point3ValueZ;
+    outValues[0] = *(uint32_t*)&this->point3Value.x;
+    outValues[1] = *(uint32_t*)&this->point3Value.y;
+    outValues[2] = *(uint32_t*)&this->point3Value.z;
     this->lastTime = newTime;
     return 1;
 }

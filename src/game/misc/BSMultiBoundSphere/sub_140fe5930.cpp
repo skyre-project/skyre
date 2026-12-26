@@ -5,9 +5,9 @@ extern "C" void sub_140fe5930_dummy_unused();
 extern "C" char sub_140fe5930(BSMultiBoundSphere* self, float* xform /* src: GUESS (medium) */) {
     float scale = xform[0xC];  // src: GUESS (medium)
     float center[3];  // src: GUESS (medium)
-    center[0] = ((((self->centerY * xform[1]) + (self->centerX * xform[0])) + (self->centerZ * xform[2])) * scale) + xform[9];
-    center[1] = ((((self->centerX * xform[3]) + (self->centerY * xform[4])) + (self->centerZ * xform[5])) * scale) + xform[10];
-    center[2] = ((((self->centerX * xform[6]) + (self->centerY * xform[7])) + (self->centerZ * xform[8])) * scale) + xform[11];
+    center[0] = ((((self->center.y * xform[1]) + (self->center.x * xform[0])) + (self->center.z * xform[2])) * scale) + xform[9];
+    center[1] = ((((self->center.x * xform[3]) + (self->center.y * xform[4])) + (self->center.z * xform[5])) * scale) + xform[10];
+    center[2] = ((((self->center.x * xform[6]) + (self->center.y * xform[7])) + (self->center.z * xform[8])) * scale) + xform[11];
     // vtbl slot 02D (+0x168) is SetCenter; called with the transformed point
     self->SetCenter(center);
     self->radius = self->radius * xform[0xC];
