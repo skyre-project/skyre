@@ -136,7 +136,8 @@ BSImagespaceShaderLensFlare* BSImagespaceShaderLensFlare::Construct() {
         *(long long*)&this->depthSampler.depthBuffer = 0;
         this->depthSampler.clampMode = 0;
         this->depthSampler.isAcquired = 0;
-        this->unk288 = 0;
+        this->angle = 0;
+        this->lensFlareAlignment = 0;
         this->unk290 = 1;
         this->name = "BSLensFlare";
         ImageSpaceShaderParam_AllocateConstantGroups((ImageSpaceShaderParam*)&this->param[0], 2, 4);

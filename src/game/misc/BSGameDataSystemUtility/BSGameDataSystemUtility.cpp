@@ -48,9 +48,11 @@ void* BSGameDataSystemUtility::Construct() {
     ((Struct_14159a430_this*)((long long*)this))->unk08 = 0;
     this->newGameData = 0;
     this->gameDataStatus = 0;
-    this->unk430 = 0;
+    this->totalModSpaceKB = 0;
+    this->errNeedSizeKB = 0;
     ((Struct_14159a430_this*)((long long*)this))->unk438 = 0;
-    this->unk440 = 0;
+    this->numCacheDrivePartitions = 0;
+    this->appType = 0;
     this->unk448 = 0;
     ((Struct_14159a430_this*)((long long*)this))->unk450 = 0;
     BSTArrayHeapAllocator_ctor((long long*)this + 0xcc);  // src: GUESS (low)

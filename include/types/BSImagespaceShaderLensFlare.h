@@ -52,7 +52,8 @@ struct BSImagespaceShaderLensFlare : public BSImagespaceShader {
     clib::ImageSpaceTexture renderTarget;     // 228  ImageSpaceTexture  // src: FO4_PDB (confidence: high) BSImagespaceShaderLensFlare::RenderTarget (first of three texture slots, set up and released in the same order in both games)
     clib::ImageSpaceTexture lensFlareSampler;    // 248  ImageSpaceTexture  // src: FO4_PDB (confidence: high) BSImagespaceShaderLensFlare::LensFlareSampler (second of three texture slots, set up and released in the same order in both games)
     clib::ImageSpaceTexture depthSampler;     // 268  ImageSpaceTexture  // src: FO4_PDB (confidence: high) BSImagespaceShaderLensFlare::DepthSampler (third of three texture slots, set up and released in the same order in both games)
-    int64_t unk288;                           // 288  std::int64_t
+    float angle;                              // 288  // src: FO4_PDB (confidence: medium) BSImagespaceShaderLensFlare::fAngle (after the three textures in both games)
+    float lensFlareAlignment;                 // 28C  // src: FO4_PDB (confidence: medium) BSImagespaceShaderLensFlare::fLensFlareAlignment (after the three textures in both games)
     int8_t unk290;                            // 290  std::int8_t
     unsigned char _pad_291[0x7];
 
@@ -101,5 +102,5 @@ static_assert(offsetof(BSImagespaceShaderLensFlare, param) == 0x1A8, "BSImagespa
 static_assert(offsetof(BSImagespaceShaderLensFlare, renderTarget) == 0x228, "BSImagespaceShaderLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderLensFlare, lensFlareSampler) == 0x248, "BSImagespaceShaderLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderLensFlare, depthSampler) == 0x268, "BSImagespaceShaderLensFlare layout");
-static_assert(offsetof(BSImagespaceShaderLensFlare, unk288) == 0x288, "BSImagespaceShaderLensFlare layout");
+static_assert(offsetof(BSImagespaceShaderLensFlare, angle) == 0x288, "BSImagespaceShaderLensFlare layout");
 static_assert(offsetof(BSImagespaceShaderLensFlare, unk290) == 0x290, "BSImagespaceShaderLensFlare layout");
