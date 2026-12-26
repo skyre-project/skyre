@@ -28,11 +28,11 @@ struct _A0x69accfbb__CountActorValueEffects : public MagicTarget__ForEachActiveE
 
     // flat union member was: const _A0x69accfbb__CountActorValueEffects_vtbl* vtbl; // classhdr: vtable access
 
-    uint32_t unk08;                           // 08  std::uint32_t
-    uint8_t unk0C;                            // 0C  std::uint8_t
+    uint32_t actorValue;                      // 08  std::uint32_t  // src: GUESS (confidence: medium) (compared with the two actor value fields of each effect setting)
+    uint8_t foundEffect;                      // 0C  std::uint8_t  // src: GUESS (confidence: medium) (set when an effect uses the actor value looked for)
     unsigned char _pad_D[0x3];
 };
 
 static_assert(sizeof(_A0x69accfbb__CountActorValueEffects) == 0x10, "_A0x69accfbb__CountActorValueEffects layout");
-static_assert(offsetof(_A0x69accfbb__CountActorValueEffects, unk08) == 0x08, "_A0x69accfbb__CountActorValueEffects layout");
-static_assert(offsetof(_A0x69accfbb__CountActorValueEffects, unk0C) == 0x0C, "_A0x69accfbb__CountActorValueEffects layout");
+static_assert(offsetof(_A0x69accfbb__CountActorValueEffects, actorValue) == 0x08, "_A0x69accfbb__CountActorValueEffects layout");
+static_assert(offsetof(_A0x69accfbb__CountActorValueEffects, foundEffect) == 0x0C, "_A0x69accfbb__CountActorValueEffects layout");

@@ -15,21 +15,21 @@ struct MagicCaster__FindTargetsInAreaFunctor {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* caster;                            // 00  // src: FO4_PDB (confidence: medium) (MagicCaster::FindTargetsInAreaFunctor::rCaster)
     void* target;                            // 08  // src: FO4_PDB (confidence: medium) (MagicCaster::FindTargetsInAreaFunctor::pTarget)
-    void* unk10;                             // 10
-    void* unk18;                             // 18
-    void* unk20;                             // 20
-    void* unk28;                             // 28
-    void* unk30;                             // 30
-    float unk38;                             // 38
+    void* effect;                            // 10  // src: GUESS (confidence: high) (an Effect whose area, magnitude and explosion are read for each target)
+    void* mainEffect;                        // 18  // src: GUESS (confidence: medium) (MagicCaster's area cast fills this slot with the collected main effect)
+    void* magicItem;                         // 20  // src: GUESS (confidence: high) (passed as the magic item to CheckWillKill and into the add target data)
+    void* sourceObject;                      // 28  // src: GUESS (confidence: medium) (copied into the add target data in the slot that holds the source)
+    void* casterActor;                       // 30  // src: GUESS (confidence: high) (set from GetCasterAsActor; candidates equal to it are passed over)
+    float power;                             // 38  // src: GUESS (confidence: medium) (the area cast stores its power value here; handed to the post creation step)
     unsigned char _pad_3C[0x4];
-    void* unk40;                             // 40
-    float unk48;                             // 48
+    void* centerPosition;                    // 40  // src: GUESS (confidence: high) (candidates are measured by squared distance from this position)
+    float radiusSquared;                     // 48  // src: GUESS (confidence: high) (effect area times units per foot, squared; compared with distance)
     unsigned char _pad_4C[0x4];
-    void* unk50;                             // 50
+    void* projectile;                        // 50  // src: GUESS (confidence: medium) (the area cast stores its projectile here; handed to post creation)
     int32_t unk58;                           // 58
     char loadCast;                           // 5C  // src: FO4_PDB (confidence: medium) (MagicCaster::FindTargetsInAreaFunctor::bLoadCast)
     char unk5D;                              // 5D
     char unk5E;                              // 5E
-    char unk5F;                              // 5F
+    char ignoresDistance;                    // 5F  // src: GUESS (confidence: medium) (when set, the radius check against the candidate is skipped)
 };
-static_assert(offsetof(MagicCaster__FindTargetsInAreaFunctor, unk5F) == 0x5F, "MagicCaster__FindTargetsInAreaFunctor layout");
+static_assert(offsetof(MagicCaster__FindTargetsInAreaFunctor, ignoresDistance) == 0x5F, "MagicCaster__FindTargetsInAreaFunctor layout");

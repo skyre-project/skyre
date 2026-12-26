@@ -34,7 +34,7 @@ struct SkyrimScript__DataFileHandleReaderWriter : public SkyrimScript__BaseHandl
 
     // flat union member was: const SkyrimScript__DataFileHandleReaderWriter_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* file;                               // 08  // src: GUESS (confidence: high) (TESFile used to add the compile index to the read form ID)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD SkyrimScript__DataFileHandleReaderWriter* Destruct_1401e7800(char deleteFlags /* src: GUESS (medium) */); // sub_1401e7800
@@ -43,4 +43,4 @@ struct SkyrimScript__DataFileHandleReaderWriter : public SkyrimScript__BaseHandl
 };
 
 static_assert(sizeof(SkyrimScript__DataFileHandleReaderWriter) == 0x10, "SkyrimScript__DataFileHandleReaderWriter layout");
-static_assert(offsetof(SkyrimScript__DataFileHandleReaderWriter, unk08) == 0x08, "SkyrimScript__DataFileHandleReaderWriter layout");
+static_assert(offsetof(SkyrimScript__DataFileHandleReaderWriter, file) == 0x08, "SkyrimScript__DataFileHandleReaderWriter layout");

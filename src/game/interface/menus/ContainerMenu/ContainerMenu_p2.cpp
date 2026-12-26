@@ -1247,15 +1247,15 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
                 g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->containerMenu, 3, 0);
                 Menu_SendUserEvent(&v4->fixedStr, v7);
             } else if (v6 == g_strSortABC_2) {
-                this->unkB4 = (this->unkB4 == 1) + 1;
+                this->sortType = (this->sortType == 1) + 1;
                 ContainerMenu_RefreshItemList_12a80(this);
                 Menu_SendUserEvent(&v4->fixedStr, v7);
             } else if (v6 == g_strSortWeight_2) {
-                this->unkB4 = (this->unkB4 != 4) + 3;
+                this->sortType = (this->sortType != 4) + 3;
                 ContainerMenu_RefreshItemList_12a80(this);
                 Menu_SendUserEvent(&v4->fixedStr, v7);
             } else if (v6 == g_strSortValue_2) {
-                this->unkB4 = (this->unkB4 != 6) + 5;
+                this->sortType = (this->sortType != 6) + 5;
                 ContainerMenu_RefreshItemList_12a80(this);
                 Menu_SendUserEvent(&v4->fixedStr, v7);
             } else {

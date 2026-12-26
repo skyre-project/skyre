@@ -22,9 +22,9 @@ struct NiTimeControllerRecord {
     unsigned char _pad_68[0xC];
     float beginKeyTime;                       // 74  // src: GUESS (confidence: medium) +0x74 (old: unk74)
     float endKeyTime;                         // 78  // src: GUESS (confidence: medium) +0x78 (old: unk78)
-    uint16_t unk7C;                           // 7C  std::uint16_t
+    uint16_t followAxis;                      // 7C  std::uint16_t  // src: GUESS (confidence: high) (ConvertPathController copies it into the path interpolator's followAxis slot)
     unsigned char _pad_7E[0x6];
-    uint32_t unk84;                           // 84  std::uint32_t
+    uint32_t bankDir;                         // 84  std::uint32_t  // src: GUESS (confidence: high) (ConvertPathController copies it into the path interpolator's bankDir slot)
 };
 
 static_assert(sizeof(NiTimeControllerRecord) == 0x88, "NiTimeControllerRecord layout");
@@ -36,5 +36,5 @@ static_assert(offsetof(NiTimeControllerRecord, unk58) == 0x58, "NiTimeController
 static_assert(offsetof(NiTimeControllerRecord, unk60) == 0x60, "NiTimeControllerRecord layout");
 static_assert(offsetof(NiTimeControllerRecord, beginKeyTime) == 0x74, "NiTimeControllerRecord layout");
 static_assert(offsetof(NiTimeControllerRecord, endKeyTime) == 0x78, "NiTimeControllerRecord layout");
-static_assert(offsetof(NiTimeControllerRecord, unk7C) == 0x7C, "NiTimeControllerRecord layout");
-static_assert(offsetof(NiTimeControllerRecord, unk84) == 0x84, "NiTimeControllerRecord layout");
+static_assert(offsetof(NiTimeControllerRecord, followAxis) == 0x7C, "NiTimeControllerRecord layout");
+static_assert(offsetof(NiTimeControllerRecord, bankDir) == 0x84, "NiTimeControllerRecord layout");

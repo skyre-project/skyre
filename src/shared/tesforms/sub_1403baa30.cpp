@@ -41,7 +41,7 @@ extern "C" bool sub_1403baa30(StateObj** stateRef /* src: GUESS (medium) */, TES
     case 0x12A3:
     case 0x12A8:
     case 0x12D5:
-        if (condNode->data.object == 1 || (uint64_t)handles->subject != (uint64_t)handles->unk08) {
+        if (condNode->data.object == 1 || (uint64_t)handles->subject != (uint64_t)handles->target) {
             return TESConditionItem_IsTrue_a7b10(condNode, handles);
         }
         break;

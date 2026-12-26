@@ -218,10 +218,10 @@ extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* a1, long long* a2) {
 
     GASCFunctionObject* globalObj = (GASCFunctionObject*)a2[0xAA];
     *(unsigned char*)&key = 0;
-    Struct_140d17a90* globalVtbl = (Struct_140d17a90*)globalObj->unk20;
+    Struct_140d17a90* globalVtbl = (Struct_140d17a90*)globalObj->objectInterfaceVtable;
     unsigned char* ctorVal = GASValue_ctor_0baa0(val, (long long*)a1);
     (((void (*)(char*, EnvRef*, long long*, unsigned char*, int*))globalVtbl->unk50))(
-        (char*)&globalObj->unk20, &envRef, a2 + 0x21, ctorVal, &key);
+        (char*)&globalObj->objectInterfaceVtable, &envRef, a2 + 0x21, ctorVal, &key);
     GASValue_dtor((char*)val);
 
     if (proto) {

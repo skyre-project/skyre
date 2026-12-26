@@ -446,12 +446,12 @@ void CombatBehaviorSearchInvestigateDoor::Update() {
             }
             if (!Actor_GetCurrentProcessType(target)) {
                 Actor_FadeOut(target);
-                self->unk0C = AITimer_fTimer;
+                self->fadeOutStartTime = AITimer_fTimer;
                 self->waitDuration = 3.0f;
             }
             self->searchDoorHandle = 0;
         } else {
-            if (AITimer_fTimer - self->unk0C > self->waitDuration) {
+            if (AITimer_fTimer - self->fadeOutStartTime > self->waitDuration) {
                 CombatBehaviorThread_Ascend(tls_6a0_tls6a0);
             }
         }

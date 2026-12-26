@@ -92,7 +92,7 @@ unsigned char BSResourceFaceGenBinaryFile::openForRead(unsigned long long* srcNa
     }
 
     ByteVec buf = {nullptr, nullptr, nullptr};  // src: GUESS (medium) read buffer
-    u64 want = (u64)(long long)this->unk38 + 1;  // src: GUESS (medium) byte count to read
+    u64 want = (u64)(long long)this->magicLength + 1;  // src: GUESS (medium) byte count to read
     char* data = nullptr;  // src: GUESS (medium) read data start
     if (want) {
         if (want > 0x7fffffffffffffffull)
@@ -133,20 +133,20 @@ unsigned char BSResourceFaceGenBinaryFile::openForRead(unsigned long long* srcNa
         copyBegin = copy.begin;
         char* magic = (char*)((long long*)this + 5);  // src: GUESS (medium) inline magic string at this+0x28
         char* mp = magic;  // src: GUESS (medium) magic data pointer (heap if long)
-        if ((u64)this->unk40 >= 0x10)
+        if ((u64)this->magicCapacity >= 0x10)
             mp = *(char**)magic;
         copyBegin[5] = mp[5];
         do
             ++srcLen;
         while (copyBegin[srcLen]);
         mp = magic;
-        if ((u64)this->unk40 >= 0x10)
+        if ((u64)this->magicCapacity >= 0x10)
             mp = *(char**)magic;
         int err;  // src: GUESS (medium) FaceGen error code (2 bad magic, 4 bad version)
-        if ((u64)(long long)this->unk38 == srcLen && !memcmp(mp, copyBegin, (long long)this->unk38)) {
+        if ((u64)(long long)this->magicLength == srcLen && !memcmp(mp, copyBegin, (long long)this->magicLength)) {
             signed char ver = buf.begin[5];  // src: GUESS (medium) version byte
-            if (ver <= 0x30 || ((u64)this->unk40 >= 0x10 ? *(char**)magic : magic)[5] == ver) {
-                if ((u64)this->unk40 >= 0x10)
+            if (ver <= 0x30 || ((u64)this->magicCapacity >= 0x10 ? *(char**)magic : magic)[5] == ver) {
+                if ((u64)this->magicCapacity >= 0x10)
                     magic = *(char**)magic;
                 magic[5] = ver;
                 ok = 1;

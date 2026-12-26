@@ -13,6 +13,6 @@ struct CombatBehaviorFlee {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* path;                              // 00  // src: FO4_PDB (confidence: medium) (CombatBehaviorFleeBase::spPath)
-    float unk08;                             // 08
+    float avoidNodeRadius;                   // 08  // src: GUESS (confidence: medium) (passed as the radius argument of AddFleeAvoidNodes)
 };
-static_assert(offsetof(CombatBehaviorFlee, unk08) == 0x8, "CombatBehaviorFlee layout");
+static_assert(offsetof(CombatBehaviorFlee, avoidNodeRadius) == 0x8, "CombatBehaviorFlee layout");

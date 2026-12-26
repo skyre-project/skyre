@@ -22,6 +22,6 @@ struct BGSPackageDataNameMap {
     unsigned char _pad_4[0x4];
     void* entries;                           // 08  // src: GUESS (confidence: high) (array of name entries filled by Load and duplicated by Copy)
     unsigned char _pad_10[0x8];
-    uint32_t unk18;                          // 18
+    uint32_t entryCount;                     // 18  // src: GUESS (confidence: high) (number of name entries released, copied and searched)
 };
-static_assert(offsetof(BGSPackageDataNameMap, unk18) == 0x18, "BGSPackageDataNameMap layout");
+static_assert(offsetof(BGSPackageDataNameMap, entryCount) == 0x18, "BGSPackageDataNameMap layout");

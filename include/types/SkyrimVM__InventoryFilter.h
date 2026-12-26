@@ -14,7 +14,7 @@ struct SkyrimVM__InventoryFilter {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x30];               // 10
-    unsigned char unk40[0x8];                // 40
+    unsigned char filterFormIDs[0x30];       // 10  // src: GUESS (confidence: high) (AddInventoryEventFilter puts forms that are not form lists here)
+    unsigned char filterFormListIDs[0x8];    // 40  // src: GUESS (confidence: high) (AddInventoryEventFilter puts form lists here)
 };
-static_assert(offsetof(SkyrimVM__InventoryFilter, unk40) == 0x40, "SkyrimVM__InventoryFilter layout");
+static_assert(offsetof(SkyrimVM__InventoryFilter, filterFormListIDs) == 0x40, "SkyrimVM__InventoryFilter layout");

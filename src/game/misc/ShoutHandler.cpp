@@ -48,9 +48,9 @@ void ShoutHandler::ProcessButton(float* ref /* src: GUESS (low) */) {
         BSFixedString_assign_b11e0((char**)&this->userEvent, (char**)node);
     }
     float rateA;  // src: GUESS (low)
-    if (this->unk10 || (rateA = ((ButtonEvent*)ref)->value, rateA == 0.0f) || (((ButtonEvent*)ref)->heldDownSecs != 0.0f && (rateA == 0.0f || ((ButtonEvent*)ref)->heldDownSecs < 0.0f || sub_1406d9250((char*)g_pPlayer)))) {
+    if (this->shoutActivationFailed || (rateA = ((ButtonEvent*)ref)->value, rateA == 0.0f) || (((ButtonEvent*)ref)->heldDownSecs != 0.0f && (rateA == 0.0f || ((ButtonEvent*)ref)->heldDownSecs < 0.0f || sub_1406d9250((char*)g_pPlayer)))) {
         if (((ButtonEvent*)ref)->value == 0.0f && ((ButtonEvent*)ref)->heldDownSecs >= 0.0f) {
-            this->unk10 = 0;
+            this->shoutActivationFailed = 0;
             PlayerCharacter* mgr = g_pPlayer;  // src: GUESS (medium)
             unsigned long long handle = Actor_GetEquippedPower((char*)mgr);  // src: GUESS (low)
             MagicCaster* caster = (MagicCaster*)(((long long (*)(char*, long long))(*(const PlayerCharacter_vtbl**)(mgr))->GetMagicCaster)((char*)mgr, 2));  // src: GUESS (medium)
@@ -59,9 +59,9 @@ void ShoutHandler::ProcessButton(float* ref /* src: GUESS (low) */) {
     } else {
         PlayerCharacter* gameObj = g_pPlayer;  // src: GUESS (medium)
         TESForm* key = (TESForm*)Actor_GetEquippedShout((char*)gameObj);  // src: GUESS (low)
-        this->unk10 = !sub_140758200(gameObj, key);
+        this->shoutActivationFailed = !sub_140758200(gameObj, key);
     }
-    this->unk11 = (((ButtonEvent*)ref)->value != 0.0f || ((ButtonEvent*)ref)->heldDownSecs < 0.0f);
+    this->isShoutButtonHeld = (((ButtonEvent*)ref)->value != 0.0f || ((ButtonEvent*)ref)->heldDownSecs < 0.0f);
 }
 
 // sub_1407b50c0  name: ShoutHandler::CanProcess  // src: COMMONLIB (vtable slot 0x1: bool CanProcess(InputEvent* a_event) override)

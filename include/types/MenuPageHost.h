@@ -12,13 +12,13 @@
 
 struct MenuPageHost {
     unsigned char _pad_0[0x30];
-    void* unk30;                              // 30
+    void* detailsPage;                        // 30  // src: GUESS (confidence: medium) (receiver of UI_detailsPage_SetItem)
     unsigned char _pad_38[0x58];
     int64_t unk90;                            // 90  std::int64_t
     void* entriesEnd;                         // 98  // src: GUESS (confidence: medium) (count is (this - value at 0x90) / 8 and the last entry is read just before it) (old: childWidget)
 };
 
 static_assert(sizeof(MenuPageHost) == 0xA0, "MenuPageHost layout");
-static_assert(offsetof(MenuPageHost, unk30) == 0x30, "MenuPageHost layout");
+static_assert(offsetof(MenuPageHost, detailsPage) == 0x30, "MenuPageHost layout");
 static_assert(offsetof(MenuPageHost, unk90) == 0x90, "MenuPageHost layout");
 static_assert(offsetof(MenuPageHost, entriesEnd) == 0x98, "MenuPageHost layout");

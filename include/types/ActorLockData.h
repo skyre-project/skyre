@@ -16,7 +16,7 @@ struct ActorLockData {
     int64_t unk08;                           // 08
     int64_t unk10;                           // 10
     void* otherKeysA;                        // 18  // src: FO4_PDB (confidence: high) (ActorLockData::pOtherKeysA)
-    uint8_t unk20;                           // 20
+    uint8_t otherKeyCount;                   // 20  // src: GUESS (confidence: high) (number of elements copied into otherKeysA)
     char unk21;                              // 21
     char unk22;                              // 22
     char unk23;                              // 23

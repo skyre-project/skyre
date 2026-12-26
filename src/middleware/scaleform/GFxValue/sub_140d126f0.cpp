@@ -10,7 +10,7 @@ extern "C" GASObject* sub_140d126f0(GASObjectInterface* v, GASStringContext* str
         return nullptr;
     while (!(*(unsigned char (**)(void*, void*, void*, int))(*(char**)v + 0x48))(v, stringContext, name, 0)) {
         GASObject* n = (GASObject*)(char*)v->pProto;
-        v = (GASObjectInterface*)(n ? (char*)&n->unk20 : 0);
+        v = (GASObjectInterface*)(n ? (char*)&n->objectInterfaceVtable : 0);
         if (!v)
             return nullptr;
     }

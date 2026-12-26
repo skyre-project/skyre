@@ -140,8 +140,8 @@ __int64 BSPSysArrayEmitter::Add(volatile long* apObject /* name src: FO4_PDB */)
             NiObjectNET* objRef = obj;  // src: GUESS (medium)
             _InterlockedIncrement(apObject + 2);
             unsigned int index = this->avObjectCount;  // src: GUESS (medium)
-            if (index >= this->unk90)
-                NiTPointerArray_Resize((clib::NiTArray<void>*)(&this->avObjects), index + this->unk96);
+            if (index >= this->avObjectCapacity)
+                NiTPointerArray_Resize((clib::NiTArray<void>*)(&this->avObjects), index + this->avObjectGrowBy);
             NiTObjectArray_SetAtGrow((char*)&this->avObjects, index, &objRef);
             RefHold hold = {apObject, (char*)obj};  // src: GUESS (medium)
         }

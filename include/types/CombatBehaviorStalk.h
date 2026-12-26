@@ -17,7 +17,7 @@ struct CombatBehaviorStalk {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* path;                              // 00  // src: GUESS (confidence: high) (Update stores a new combat path here, updates it and releases it)
     uint32_t stalkTimer;                     // 08  // src: FO4_PDB (confidence: medium) (CombatBehaviorStalk::StalkTimer)
-    float unk0C;                             // 0C
+    float stalkDuration;                     // 0C  // src: GUESS (confidence: high) (set from CombatAIFormulas_CalcStalkTime next to the start timestamp)
     void* aimController;                     // 10  // src: GUESS (confidence: high) (Enter stores a new track target aim controller here)
 };
 static_assert(offsetof(CombatBehaviorStalk, aimController) == 0x10, "CombatBehaviorStalk layout");

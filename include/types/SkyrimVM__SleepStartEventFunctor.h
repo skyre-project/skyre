@@ -28,8 +28,8 @@ struct SkyrimVM__SleepStartEventFunctor : public BSScript__IFunctionArguments {
 
     // flat union member was: const SkyrimVM__SleepStartEventFunctor_vtbl* vtbl; // classhdr: vtable access
 
-    float unk08;                              // 08
-    float unk0C;                              // 0C
+    float startTime;                          // 08  // src: GUESS (confidence: medium) (first float argument; the sender's copy of this functor calls it startTime)
+    float desiredStopTime;                    // 0C  // src: GUESS (confidence: medium) (second float argument; the sender's copy calls it desiredStopTime)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char BuildArguments(char* variantArr /* src: GUESS (medium) */); // sub_1409e7970
@@ -37,5 +37,5 @@ struct SkyrimVM__SleepStartEventFunctor : public BSScript__IFunctionArguments {
 };
 
 static_assert(sizeof(SkyrimVM__SleepStartEventFunctor) == 0x10, "SkyrimVM__SleepStartEventFunctor layout");
-static_assert(offsetof(SkyrimVM__SleepStartEventFunctor, unk08) == 0x08, "SkyrimVM__SleepStartEventFunctor layout");
-static_assert(offsetof(SkyrimVM__SleepStartEventFunctor, unk0C) == 0x0C, "SkyrimVM__SleepStartEventFunctor layout");
+static_assert(offsetof(SkyrimVM__SleepStartEventFunctor, startTime) == 0x08, "SkyrimVM__SleepStartEventFunctor layout");
+static_assert(offsetof(SkyrimVM__SleepStartEventFunctor, desiredStopTime) == 0x0C, "SkyrimVM__SleepStartEventFunctor layout");

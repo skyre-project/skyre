@@ -58,8 +58,8 @@ struct BGSSynchronizedAnimationInstance {
     uint32_t characterHandleCount;            // 88  std::uint32_t  // src: GUESS (confidence: medium) (loop bound over the handle array; zeroed when the array is freed)
     unsigned char _pad_8C[0x4];
     uint32_t currentNumCharactersInScene;     // 90  std::uint32_t  // src: FO4_PDB (confidence: high) BGSSynchronizedAnimationInstance::uiCurrentNumCharactersInScene (old: unk90)
-    uint32_t unk94;                           // 94  std::uint32_t  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
-    uint32_t unk98;                           // 98  std::uint32_t
+    uint32_t timeOffsetCallIndex;             // 94  std::uint32_t  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (counts time offset calls modulo the character count; value taken on 0)
+    uint32_t sceneStartTime;                  // 98  std::uint32_t  // src: GUESS (confidence: medium) (set to the app timer once all required characters have joined)
     unsigned char _pad_9C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -95,5 +95,5 @@ static_assert(offsetof(BGSSynchronizedAnimationInstance, characterHandlesCapacit
 static_assert(offsetof(BGSSynchronizedAnimationInstance, characterHandles) == 0x80, "BGSSynchronizedAnimationInstance layout");
 static_assert(offsetof(BGSSynchronizedAnimationInstance, characterHandleCount) == 0x88, "BGSSynchronizedAnimationInstance layout");
 static_assert(offsetof(BGSSynchronizedAnimationInstance, currentNumCharactersInScene) == 0x90, "BGSSynchronizedAnimationInstance layout");
-static_assert(offsetof(BGSSynchronizedAnimationInstance, unk94) == 0x94, "BGSSynchronizedAnimationInstance layout");
-static_assert(offsetof(BGSSynchronizedAnimationInstance, unk98) == 0x98, "BGSSynchronizedAnimationInstance layout");
+static_assert(offsetof(BGSSynchronizedAnimationInstance, timeOffsetCallIndex) == 0x94, "BGSSynchronizedAnimationInstance layout");
+static_assert(offsetof(BGSSynchronizedAnimationInstance, sceneStartTime) == 0x98, "BGSSynchronizedAnimationInstance layout");

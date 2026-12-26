@@ -20,19 +20,19 @@ extern "C" char BSPathingNode_GetActionAtNode(void* self, void* slot);  // 14120
 extern "C" int MovementMessageJump_GetClassType();  // 14121b360
 
 extern "C" int sub_141230310(_A0x9d0d3146__SkipJumpNode* self /* src: GUESS (medium) */, unsigned int* src /* src: GUESS (medium) */, __int64 ctx /* src: GUESS (low) */, float threshold /* src: GUESS (medium) */) {
-    if (self->unk20) {
-        if (threshold > self->unk08) {
-            BSPathingLocation_assign(self->unk10, src);
-            unsigned int* dstRec = (unsigned int*)self->unk18;  // src: GUESS (medium)
+    if (self->lastNodeWasJump) {
+        if (threshold > self->targetDistance) {
+            BSPathingLocation_assign(self->outLocation, src);
+            unsigned int* dstRec = (unsigned int*)self->outDirection;  // src: GUESS (medium)
             dstRec[0] = src[0xE];
             dstRec[1] = src[0xF];
             dstRec[2] = src[0x10];
             return 0;
         }
-        self->unk20 = 0;
+        self->lastNodeWasJump = 0;
         return 1;
     }
-    if (threshold > self->unk08)
+    if (threshold > self->targetDistance)
         return 0;
     Struct_141230310_refObj* refObj = 0;  // src: GUESS (medium)
     bool isValid = false;  // src: GUESS (medium)
@@ -42,7 +42,7 @@ extern "C" int sub_141230310(_A0x9d0d3146__SkipJumpNode* self /* src: GUESS (med
         if (objKind == MovementMessageJump_GetClassType())
             isValid = true;
     }
-    self->unk20 = isValid;
+    self->lastNodeWasJump = isValid;
     char* heldObj = (char*)refObj;  // src: GUESS (medium)
     if (refObj) {
         // refcount decrement; the last reference releases the object via vfunc+0

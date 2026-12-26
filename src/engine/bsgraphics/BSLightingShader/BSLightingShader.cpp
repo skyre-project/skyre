@@ -913,7 +913,7 @@ unsigned int BSLightingShader::SetupTechnique(int rawTechnique /* src: GUESS (me
     Opaque_141547d20_bufB* bufB = (Opaque_141547d20_bufB*)cbSetB->perTechniqueBuffer;  // src: GUESS (low)
     if (bufB) {
         ((long (*)(void*, void*, unsigned int, unsigned int, unsigned int, Mapped*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Map)(BSGraphics_pContext, bufB, 0, 4, 0, &mapped);  // class: GUESS (confidence: medium) (read, not recorded)
-        cbSetB->unk18 = mapped.pData;
+        cbSetB->perTechniqueData = mapped.pData;
     }
 
     if (g_BSGraphics_Renderer_Init_07b70_int_20[0] != 3) {
@@ -1055,7 +1055,7 @@ unsigned int BSLightingShader::SetupTechnique(int rawTechnique /* src: GUESS (me
 
     BSLightingShader_FindLoadedTechniqueID((char*)&cbSetA->vertexShader, (char*)&cbSetB->perTechniqueBuffer);
     unsigned slotIdx = ((Struct_141547d20_DAT_1420cff50*)g_BSGraphics_SetPixelShader_pBSPixelShaderState)->unk54;  // src: GUESS (low)
-    char* constData = (char*)cbSetB->unk18;  // src: GUESS (low)
+    char* constData = (char*)cbSetB->perTechniqueData;  // src: GUESS (low)
     *(unsigned long long*)&((Struct_141547d20_constData*)(&((unsigned int*)constData)[slotIdx]))->unk00 = 0;
     ((Struct_141547d20_constData*)(&((unsigned int*)constData)[slotIdx]))->unk08 = 0;
     ((Struct_141547d20_constData*)(&((unsigned int*)constData)[slotIdx]))->unk00 = g_BSLightingShader_float;
@@ -1085,7 +1085,7 @@ unsigned int BSLightingShader::SetupTechnique(int rawTechnique /* src: GUESS (me
             g_BSGraphics_Renderer_Init_07b70_int |= 0x4000;
         }
         unsigned slotIdx2 = cbSetB->unk4B;  // src: GUESS (low)
-        char* constData2 = (char*)cbSetB->unk18;  // src: GUESS (low)
+        char* constData2 = (char*)cbSetB->perTechniqueData;  // src: GUESS (low)
         ((Struct_141547d20_constData2*)(&((unsigned int*)constData2)[slotIdx2]))->unk00 = 1.0f / (float)(long long)g_BSGraphics_ApplyImageSpacePostPass_int;
         unsigned screenH = g_BSGraphics_ApplyImageSpacePostPass_int_2;  // src: GUESS (low)
         ((Struct_141547d20_constData2*)(&((unsigned int*)constData2)[slotIdx2]))->unk08 = 0;
@@ -1103,11 +1103,11 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
     BSPixelShaderState* psState = (BSPixelShaderState*)(*(void**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);  // src: GUESS (low) (per-shader state block, pixel side)
     MapSubresource mapped;
 
-    Opaque_141548820_v110* v7 = (Opaque_141548820_v110*)vsState->unk28;
+    Opaque_141548820_v110* v7 = (Opaque_141548820_v110*)vsState->perMaterialBuffer;
     if (v7) {
         void* ctx = BSGraphics_pContext;
         ((void (*)(void*, void*, unsigned int, unsigned int, unsigned int, void*))(*(ID3D11DeviceContext_vtbl**)ctx)->Map)(ctx, v7, 0, 4, 0, &mapped);  // class: GUESS (confidence: medium) (read, not recorded)
-        vsState->unk30 = mapped.pData;
+        vsState->perMaterialData = mapped.pData;
         psBytes = (BSPixelShaderState*)(*(void**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);
     }
 
@@ -1154,7 +1154,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
 
     case 5:
     case 6: {
-        unsigned int idx = psBytes->unk57;
+        unsigned int idx = psBytes->tintColorOffset;
         float* buf = (float*)psState->perMaterialData;
         float f2 = ((Struct_141548820_material*)material)->unkA8;
         float f1 = ((Struct_141548820_material*)material)->unkA4;
@@ -1180,7 +1180,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
     case 8:
     case 19: {
         float f2 = g_BSLightingShader_SetupMaterial_flag ? one : 0.0f;
-        unsigned int idx = psBytes->unk58;
+        unsigned int idx = psBytes->terrainTexParamsOffset;
         float* buf = (float*)psState->perMaterialData;
         float f0 = static_cast<BSLightingShaderMaterialLandscape*>(material)->terrainTexOffsetX;
         float f3 = static_cast<BSLightingShaderMaterialLandscape*>(material)->terrainTexFade;
@@ -1311,7 +1311,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
     case 18: {
         float f2 = g_BSLightingShader_SetupMaterial_flag ? one : 0.0f;
         float f0 = static_cast<BSLightingShaderMaterialLODLandscape*>(material)->terrainTexOffsetY;
-        unsigned int idx = psBytes->unk58;
+        unsigned int idx = psBytes->terrainTexParamsOffset;
         float* buf = (float*)psState->perMaterialData;
         float f3 = (*(float*)&static_cast<BSLightingShaderMaterialLODLandscape*>(material)->unkC0);
         float f1 = static_cast<BSLightingShaderMaterialLODLandscape*>(material)->terrainTexFade;
@@ -1367,7 +1367,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
         break;
 
     case 14: {
-        unsigned int idx = psBytes->unk5A;
+        unsigned int idx = psBytes->sparkleParamsOffset;
         float* buf = (float*)psState->perMaterialData;
         float f3 = static_cast<BSLightingShaderMaterialSnow*>(material)->sparkleParams.alpha;
         float f2 = static_cast<BSLightingShaderMaterialSnow*>(material)->sparkleParams.blue;
@@ -1384,7 +1384,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
         BSLightingShader_SetTextureSlot5(static_cast<BSLightingShaderMaterialEye*>(material)->envMaskTexture, material, bit9Set);
         {
             unsigned char* vs = (unsigned char*)(*(void**)&BSGraphics_pDefaultContext);
-            float* vbuf = (float*)vsState->unk30;
+            float* vbuf = (float*)vsState->perMaterialData;
             float c2 = static_cast<BSLightingShaderMaterialEye*>(material)->eyeCenter[0].z;
             float c1 = static_cast<BSLightingShaderMaterialEye*>(material)->eyeCenter[0].y;
             unsigned int cidx = ((Struct_141548820_vs*)vs)->unk59;
@@ -1395,7 +1395,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
         }
         {
             unsigned char* vs = (unsigned char*)(*(void**)&BSGraphics_pDefaultContext);
-            float* vbuf = (float*)vsState->unk30;
+            float* vbuf = (float*)vsState->perMaterialData;
             float c2 = static_cast<BSLightingShaderMaterialEye*>(material)->eyeCenter[1].z;
             float c1 = static_cast<BSLightingShaderMaterialEye*>(material)->eyeCenter[1].y;
             unsigned int cidx = ((Struct_141548820_vs*)vs)->unk5A;
@@ -1421,7 +1421,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
 
     {
         unsigned char* vs = (unsigned char*)(*(void**)&BSGraphics_pDefaultContext);
-        unsigned int* vbuf = (unsigned int*)vsState->unk30;
+        unsigned int* vbuf = (unsigned int*)vsState->perMaterialData;
         unsigned int vidx = ((Struct_141548820_vs*)vs)->unk5B;
         vbuf[vidx] = ((Struct_141548820_material_c*)(&((unsigned long long*)material)[(uint64_t)g_Main_OnIdle_index]))->unk0C;
         vbuf[vidx + 1] = ((Struct_141548820_material_c*)(&((unsigned long long*)material)[(uint64_t)g_Main_OnIdle_index]))->unk10;
@@ -1480,7 +1480,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
             g_BSGraphics_Renderer_Init_07b70_int_17 = smp;
             (g_BSGraphics_Renderer_Init_07b70_int) |= 0x1000u;
         }
-        unsigned int cidx = psState->unk5C;
+        unsigned int cidx = psState->lightingEffectParamsOffset;
         unsigned int* pbuf = (unsigned int*)psState->perMaterialData;
         pbuf[cidx] = ((Struct_141548820_material*)material)->unk90;
         pbuf[cidx + 1] = ((Struct_141548820_material*)material)->unk94;
@@ -1594,12 +1594,12 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
             }
         }
         __m128i val = g_CharacterLight_Execute_flag ? _mm_loadu_si128(&_mm_loadu_si128((const __m128i*)g_CharacterLight_Execute_float)) : _mm_setzero_si128();
-        unsigned int cidx = psState->unk63;
+        unsigned int cidx = psState->characterLightParamsOffset;
         char* pbuf = (char*)psState->perMaterialData;
         _mm_storeu_si128((__m128i*)&((Struct_141548820_pbuf*)(&((unsigned int*)pbuf)[cidx]))->unk00[0], val);
     }
 
-    Opaque_141548820_v110* v110 = (Opaque_141548820_v110*)vsState->unk28;
+    Opaque_141548820_v110* v110 = (Opaque_141548820_v110*)vsState->perMaterialBuffer;
     if (v110) {
         void* ctx = BSGraphics_pContext;
         ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->Unmap)(ctx, v110, 0);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -1612,7 +1612,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
 
     {
         void* ctx = BSGraphics_pContext;
-        ((void (*)(void*, unsigned int, unsigned int, void*))(*(ID3D11DeviceContext_vtbl**)ctx)->VSSetConstantBuffers)(ctx, 1, 1, &vsState->unk28);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((void (*)(void*, unsigned int, unsigned int, void*))(*(ID3D11DeviceContext_vtbl**)ctx)->VSSetConstantBuffers)(ctx, 1, 1, &vsState->perMaterialBuffer);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     {
         void* ctx = BSGraphics_pContext;
@@ -1631,7 +1631,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
 long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_currentPass) */, unsigned int flags /* src: COMMONLIB (a_flags) */) {
     BSShaderPassData* pass = (BSShaderPassData*)pass__p;
     SKD_FN(141549550);
-    BSMultiIndexTriShape* geom = (BSMultiIndexTriShape*)pass->unk10;  // src: GUESS (medium)
+    BSMultiIndexTriShape* geom = (BSMultiIndexTriShape*)pass->geometry;  // src: GUESS (medium)
     Struct_141549550_vcbGroup* vcbGroup = (Struct_141549550_vcbGroup*)BSGraphics_pDefaultContext;  // src: GUESS (medium)
     BSPixelShaderState* pcbGroup = (BSPixelShaderState*)g_BSGraphics_SetPixelShader_pBSPixelShaderState;  // src: GUESS (medium)
     Struct_14154b6a0* vcb = (Struct_14154b6a0*)&vcbGroup->unk38;  // src: GUESS (medium)
@@ -1644,7 +1644,7 @@ long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_cur
 
     if (vcb->unk00) MapBuffer((unsigned long long*)vcb);
     LightingConstantBuffer* pcb = (LightingConstantBuffer*)&pcbGroup->perGeometryBuffer;  // src: GUESS (medium)
-    if (pcb->unk00) MapBuffer((unsigned long long*)pcb);
+    if (pcb->d3dBuffer) MapBuffer((unsigned long long*)pcb);
 
     unsigned char technique = pass->unk1C;  // src: GUESS (medium)
     char useEyeBlend = 0;  // src: GUESS (low)
@@ -2077,7 +2077,7 @@ long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_cur
         }
     }
 
-    float* fog = &((float*)pcb->data)[(unsigned char)(char)pcbIdx->unk50];  // src: GUESS (low)
+    float* fog = &((float*)pcb->data)[(unsigned char)(char)pcbIdx->specMaskParamsOffset];  // src: GUESS (low)
     if (fog) {
         fog[0] = fSpecMaskBegin_Display;
         fog[1] = fSpecMaskSpan_Display + fSpecMaskBegin_Display;
@@ -2088,7 +2088,7 @@ long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_cur
     }
 
     if (vcb->unk00) ((void (*)(void*, void*, unsigned))(*(const ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, (void*)vcb->unk00, 0);  // class: GUESS (confidence: medium) (read, not recorded)
-    if (pcb->unk00) ((void (*)(void*, void*, unsigned))(*(const ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, (void*)pcb->unk00, 0);  // class: GUESS (confidence: medium) (read, not recorded)
+    if (pcb->d3dBuffer) ((void (*)(void*, void*, unsigned))(*(const ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, (void*)pcb->d3dBuffer, 0);  // class: GUESS (confidence: medium) (read, not recorded)
     ((void (*)(void*, unsigned, unsigned, void*))(*(const ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->VSSetConstantBuffers)(BSGraphics_pContext, 2, 1, vcb);  // class: GUESS (confidence: medium) (read, not recorded)
     return ((long long (*)(void*, unsigned, unsigned, void*))Vf(BSGraphics_pContext, SlotOf(ID3D11DeviceContext, PSSetConstantBuffers)))(BSGraphics_pContext, 2, 1, pcb);
 }

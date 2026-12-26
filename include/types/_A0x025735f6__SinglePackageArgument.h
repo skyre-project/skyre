@@ -28,10 +28,10 @@ struct _A0x025735f6__SinglePackageArgument : public BSScript__IFunctionArguments
 
     // flat union member was: const _A0x025735f6__SinglePackageArgument_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* package;                            // 08  // src: GUESS (confidence: high) (the sender passes the package of the package event)
     void* unk10;                              // 10
 };
 
 static_assert(sizeof(_A0x025735f6__SinglePackageArgument) == 0x18, "_A0x025735f6__SinglePackageArgument layout");
-static_assert(offsetof(_A0x025735f6__SinglePackageArgument, unk08) == 0x08, "_A0x025735f6__SinglePackageArgument layout");
+static_assert(offsetof(_A0x025735f6__SinglePackageArgument, package) == 0x08, "_A0x025735f6__SinglePackageArgument layout");
 static_assert(offsetof(_A0x025735f6__SinglePackageArgument, unk10) == 0x10, "_A0x025735f6__SinglePackageArgument layout");

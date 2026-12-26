@@ -79,9 +79,9 @@ struct MovementTweenerArbiter {
     uint8_t unk90[32];                        // 90  std::uint8_t [0x20]
     uint32_t unkB0;                           // B0  std::uint32_t
     uint32_t unkB4;                           // B4  std::uint32_t
-    uint32_t unkB8;                           // B8  std::uint32_t
+    uint32_t initialTranslationY;             // B8  std::uint32_t  // src: GUESS (confidence: medium) (inside the NiTransform that SetInitialAgentXForms copies in)
     uint32_t unkBC;                           // BC  std::uint32_t
-    uint32_t unkC0;                           // C0  std::uint32_t
+    uint32_t initialScale;                    // C0  std::uint32_t  // src: GUESS (confidence: medium) (last value of the NiTransform that SetInitialAgentXForms copies in)
     float tweenVelocityX;                     // C4  // src: GUESS (confidence: medium) (x of the agents' summed offset divided by the time step in Update)
     float tweenVelocityY;                     // C8  // src: GUESS (confidence: medium) (y of the agents' summed offset divided by the time step in Update)
     float tweenVelocityZ;                     // CC  // src: GUESS (confidence: medium) (z of the agents' summed offset divided by the time step in Update)
@@ -125,9 +125,9 @@ static_assert(offsetof(MovementTweenerArbiter, unk8C) == 0x8C, "MovementTweenerA
 static_assert(offsetof(MovementTweenerArbiter, unk90) == 0x90, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, unkB0) == 0xB0, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, unkB4) == 0xB4, "MovementTweenerArbiter layout");
-static_assert(offsetof(MovementTweenerArbiter, unkB8) == 0xB8, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, initialTranslationY) == 0xB8, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, unkBC) == 0xBC, "MovementTweenerArbiter layout");
-static_assert(offsetof(MovementTweenerArbiter, unkC0) == 0xC0, "MovementTweenerArbiter layout");
+static_assert(offsetof(MovementTweenerArbiter, initialScale) == 0xC0, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, tweenVelocityX) == 0xC4, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, tweenVelocityY) == 0xC8, "MovementTweenerArbiter layout");
 static_assert(offsetof(MovementTweenerArbiter, tweenVelocityZ) == 0xCC, "MovementTweenerArbiter layout");

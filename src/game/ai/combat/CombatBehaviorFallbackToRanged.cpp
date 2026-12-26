@@ -303,7 +303,7 @@ void CombatBehaviorFallbackToRanged::Update() {
         return;
     }
     // throttle: re-evaluate only once the timer interval has elapsed
-    if (AITimer_fTimer - timer->unk08 > timer->unk0C) {
+    if (AITimer_fTimer - timer->lastUpdateTime > timer->unk0C) {
         Temp27 anchor;  // src: GUESS (low)
         if ((unsigned char)CombatPath_GetPathDestination(*(void**)timer, &anchor)) {
             Struct_140884660_ctx* ctx = (Struct_140884660_ctx*)tls_6a0;  // src: GUESS (medium)
@@ -373,7 +373,7 @@ void CombatBehaviorFallbackToRanged::Update() {
                 }
             }
         }
-        timer->unk08 = AITimer_fTimer;
+        timer->lastUpdateTime = AITimer_fTimer;
         timer->unk0C = 0.1f;
     }
 }

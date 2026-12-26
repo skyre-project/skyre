@@ -20,6 +20,6 @@ struct BSCurrent__ActionArray {
     void* buffer;                            // 00  // src: FO4_PDB (confidence: medium) (BSCurrent::ActionArray::pBuffer)
     int32_t capacity;                        // 08  // src: GUESS (confidence: high) (number of 16 byte entries allocated for the buffer)
     int32_t effectiveSize;                   // 0C  // src: FO4_PDB (confidence: medium) (BSCurrent::ActionArray::uiEffectiveSize)
-    int32_t unk10;                           // 10
+    int32_t actionCount;                     // 10  // src: GUESS (confidence: high) (raised once for every action found in the copied buffer)
 };
-static_assert(offsetof(BSCurrent__ActionArray, unk10) == 0x10, "BSCurrent__ActionArray layout");
+static_assert(offsetof(BSCurrent__ActionArray, actionCount) == 0x10, "BSCurrent__ActionArray layout");

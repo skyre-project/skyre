@@ -30,13 +30,13 @@ struct _A0x39d57269__FindPreferredConnectedNavmeshInfosWithinRadiusVisitor : pub
 
     // flat union member was: const _A0x39d57269__FindPreferredConnectedNavmeshInfosWithinRadiusVisitor_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
-    void* unk10;                              // 10
-    float unk18;                              // 18
+    void* foundInfos;                         // 08  // src: GUESS (confidence: high) (array that collects each accepted navmesh info once)
+    void* center;                             // 10  // src: GUESS (confidence: high) (point each navmesh info's position is measured from)
+    float radiusSquared;                      // 18  // src: GUESS (confidence: high) (squared distance to the center must not exceed it)
     unsigned char _pad_1C[0x4];
 };
 
 static_assert(sizeof(_A0x39d57269__FindPreferredConnectedNavmeshInfosWithinRadiusVisitor) == 0x20, "_A0x39d57269__FindPreferredConnectedNavmeshInfosWithinRadiusVisitor layout");
-static_assert(offsetof(_A0x39d57269__FindPreferredConnectedNavmeshInfosWithinRadiusVisitor, unk08) == 0x08, "_A0x39d57269__FindPreferredConnectedNavmeshInfosWithinRadiusVisitor layout");
-static_assert(offsetof(_A0x39d57269__FindPreferredConnectedNavmeshInfosWithinRadiusVisitor, unk10) == 0x10, "_A0x39d57269__FindPreferredConnectedNavmeshInfosWithinRadiusVisitor layout");
-static_assert(offsetof(_A0x39d57269__FindPreferredConnectedNavmeshInfosWithinRadiusVisitor, unk18) == 0x18, "_A0x39d57269__FindPreferredConnectedNavmeshInfosWithinRadiusVisitor layout");
+static_assert(offsetof(_A0x39d57269__FindPreferredConnectedNavmeshInfosWithinRadiusVisitor, foundInfos) == 0x08, "_A0x39d57269__FindPreferredConnectedNavmeshInfosWithinRadiusVisitor layout");
+static_assert(offsetof(_A0x39d57269__FindPreferredConnectedNavmeshInfosWithinRadiusVisitor, center) == 0x10, "_A0x39d57269__FindPreferredConnectedNavmeshInfosWithinRadiusVisitor layout");
+static_assert(offsetof(_A0x39d57269__FindPreferredConnectedNavmeshInfosWithinRadiusVisitor, radiusSquared) == 0x18, "_A0x39d57269__FindPreferredConnectedNavmeshInfosWithinRadiusVisitor layout");

@@ -57,7 +57,7 @@ struct BarterMenu : public IMenu {
     int32_t playerGold;                       // 90  std::int32_t
     int32_t merchantGold;                     // 94  std::int32_t
     uint32_t playerLevel;                     // 98  std::uint32_t  // src: GUESS (confidence: medium) (stores the player level sent to UpdatePlayerInfo)
-    uint32_t unk9C;                           // 9C  std::uint32_t
+    uint32_t vendorGold;                      // 9C  std::uint32_t  // src: GUESS (confidence: medium) (shown as the amount in the sNotEnoughVendorGold warning)
     uint32_t sortMode;                        // A0  std::uint32_t  // src: GUESS (confidence: high) (toggled by the name, weight and value sort events)
     bool pcControlsReady;                     // A4
     uint8_t padA5;                            // A5  std::uint8_t
@@ -104,7 +104,7 @@ static_assert(offsetof(BarterMenu, pendingRefreshItems) == 0x80, "BarterMenu lay
 static_assert(offsetof(BarterMenu, playerGold) == 0x90, "BarterMenu layout");
 static_assert(offsetof(BarterMenu, merchantGold) == 0x94, "BarterMenu layout");
 static_assert(offsetof(BarterMenu, playerLevel) == 0x98, "BarterMenu layout");
-static_assert(offsetof(BarterMenu, unk9C) == 0x9C, "BarterMenu layout");
+static_assert(offsetof(BarterMenu, vendorGold) == 0x9C, "BarterMenu layout");
 static_assert(offsetof(BarterMenu, sortMode) == 0xA0, "BarterMenu layout");
 static_assert(offsetof(BarterMenu, pcControlsReady) == 0xA4, "BarterMenu layout");
 static_assert(offsetof(BarterMenu, padA5) == 0xA5, "BarterMenu layout");

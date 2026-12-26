@@ -137,7 +137,7 @@ void* BSResource__ReadBuffer::Allocate(unsigned size /* src: GUESS (high) */) {
         }
         unsigned long long end = (unsigned long long)size + (long long)block;  // src: GUESS (medium)
         if (end < allocator->arenaEnd) {
-            ((BSAllocationHeader*)header)->unk08 = size;
+            ((BSAllocationHeader*)header)->blockSize = size;
             *header = (long long)allocator->lastBlockHeader;
             *(void**)&allocator->lastBlockHeader = header;
             *(unsigned long long*)&allocator->data = end;

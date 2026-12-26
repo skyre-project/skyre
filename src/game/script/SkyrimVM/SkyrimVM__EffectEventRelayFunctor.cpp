@@ -16,14 +16,14 @@ int SkyrimVM__EffectEventRelayFunctor::RelayActiveEffectEvent(ActiveEffect* acti
     SKD_FN(1409e3460);
     if (activeEffect) {
         if (activeEffect->usUniqueID) {
-            BSScript__IVirtualMachine* manager = this->unk18;  // src: GUESS (low)
+            BSScript__IVirtualMachine* manager = this->virtualMachine;  // src: GUESS (low)
             BSScript__IObjectHandlePolicy* subsystem = (BSScript__IObjectHandlePolicy*)manager->GetObjectHandlePolicy1();  // src: GUESS (low)
             void* message = (void*)subsystem->GetHandleForObject(0x8e, activeEffect);  // src: GUESS (low)
-            void* filter = this->unk20;  // src: GUESS (low)
+            void* filter = this->filter;  // src: GUESS (low)
             // a null filter means no check; otherwise the filter must accept the message
             if (!filter || ((unsigned char (*)(void*, void*))(*(const SkyrimVM__ISendEventFilter_vtbl**)filter)->ObjectPasses)(filter, message)) {
-                BSScript__IVirtualMachine* manager2 = this->unk18;  // src: GUESS (low)
-                manager2->SendEvent((uint64_t)message, &this->eventName, this->unk10);
+                BSScript__IVirtualMachine* manager2 = this->virtualMachine;  // src: GUESS (low)
+                manager2->SendEvent((uint64_t)message, &this->eventName, this->eventArgs);
             }
         }
     }

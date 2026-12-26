@@ -12,25 +12,25 @@
 struct IMovementState;
 
 struct PathFollowSteeringState {
-    float unk00;                              // 00
-    float unk04;                              // 04
-    float unk08;                              // 08
+    float positionX;                          // 00  // src: GUESS (confidence: medium) (subtracted from the target and probed points to get the movement direction)
+    float positionY;                          // 04  // src: GUESS (confidence: medium) (subtracted from the target and probed points to get the movement direction)
+    float positionZ;                          // 08  // src: GUESS (confidence: medium) (subtracted from the probed point's z to get the direction offset)
     unsigned char _pad_C[0xC];
-    void* unk18;                              // 18
+    void* pathingRequest;                     // 18  // src: GUESS (confidence: high) (used as BSPathingRequest for its default movement parameters and goal)
     void* pathingSolution;                    // 20  // src: GUESS (confidence: high) (passed to BSPathingSolution functions to find points on the path)
-    IMovementState* unk28;                    // 28  (run time: IMovementState)
+    IMovementState* movementState;            // 28  (run time: IMovementState)  // src: GUESS (confidence: high) (IMovementState asked for the movement radius)
     unsigned char _pad_30[0x8];
-    void* unk38;                              // 38
+    void* targetPosition;                     // 38  // src: GUESS (confidence: medium) (point whose offset from the position is the fallback movement direction)
     float speedScale;                         // 40  // src: GUESS (confidence: medium) +0x40 (old: unk40)
     unsigned char _pad_44[0x4];
 };
 
 static_assert(sizeof(PathFollowSteeringState) == 0x48, "PathFollowSteeringState layout");
-static_assert(offsetof(PathFollowSteeringState, unk00) == 0x00, "PathFollowSteeringState layout");
-static_assert(offsetof(PathFollowSteeringState, unk04) == 0x04, "PathFollowSteeringState layout");
-static_assert(offsetof(PathFollowSteeringState, unk08) == 0x08, "PathFollowSteeringState layout");
-static_assert(offsetof(PathFollowSteeringState, unk18) == 0x18, "PathFollowSteeringState layout");
+static_assert(offsetof(PathFollowSteeringState, positionX) == 0x00, "PathFollowSteeringState layout");
+static_assert(offsetof(PathFollowSteeringState, positionY) == 0x04, "PathFollowSteeringState layout");
+static_assert(offsetof(PathFollowSteeringState, positionZ) == 0x08, "PathFollowSteeringState layout");
+static_assert(offsetof(PathFollowSteeringState, pathingRequest) == 0x18, "PathFollowSteeringState layout");
 static_assert(offsetof(PathFollowSteeringState, pathingSolution) == 0x20, "PathFollowSteeringState layout");
-static_assert(offsetof(PathFollowSteeringState, unk28) == 0x28, "PathFollowSteeringState layout");
-static_assert(offsetof(PathFollowSteeringState, unk38) == 0x38, "PathFollowSteeringState layout");
+static_assert(offsetof(PathFollowSteeringState, movementState) == 0x28, "PathFollowSteeringState layout");
+static_assert(offsetof(PathFollowSteeringState, targetPosition) == 0x38, "PathFollowSteeringState layout");
 static_assert(offsetof(PathFollowSteeringState, speedScale) == 0x40, "PathFollowSteeringState layout");

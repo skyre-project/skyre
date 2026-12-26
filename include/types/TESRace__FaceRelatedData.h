@@ -14,14 +14,14 @@ struct TESRace__FaceRelatedData {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x10];               // 80
-    void* unk90;                             // 90
-    void* unk98;                             // 98
-    uint32_t unkA0;                          // A0
+    unsigned char presetBitCounts[0x10];     // 80  // src: GUESS (confidence: medium) (InitItem writes the number of set bits of each of four bit groups here)
+    void* tintAssets;                        // 90  // src: GUESS (confidence: medium) (entries with a default color, color list and alphas that InitItem resolves)
+    void* faceTextureSets;                   // 98  // src: GUESS (confidence: medium) (InitItem resolves each entry as a texture set and drops the unresolved ones)
+    uint32_t defaultFaceTextureSet;          // A0  // src: GUESS (confidence: medium) (single form id resolved with the same type as the texture set list)
     unsigned char _pad_A4[0x4];
-    void* unkA8;                             // A8
-    void* unkB0;                             // B0
-    uint32_t unkB8;                          // B8
+    void* presetNPCs;                        // A8  // src: GUESS (confidence: high) (array of NPC forms that InitItem resolves and flags as presets)
+    void* hairColors;                        // B0  // src: GUESS (confidence: medium) (array of color forms that InitItem resolves and prunes)
+    uint32_t defaultHairColor;               // B8  // src: GUESS (confidence: medium) (single form id resolved with the same type as the hair color list)
     unsigned char _pad_BC[0x4];
     void* headParts;                         // C0  // src: GUESS (confidence: high) (array whose head part IDs InitItem resolves and ValidateData checks)
 };

@@ -19,7 +19,7 @@ struct CombatBehaviorAttackFromCover {
     float waitStartTime;                     // 00  // src: GUESS (confidence: high) (set to the AI timer in Enter; Update measures elapsed time from it)
     float maxWaitTime;                       // 04  // src: GUESS (confidence: high) (set from fCombatCoverAttackMaxWaitTime; Update compares the elapsed time with it)
     float attackCheckStartTime;              // 08  // src: GUESS (confidence: medium) (start of the short timer Update waits on before testing view cone and attack range)
-    float unk0C;                             // 0C
+    float attackCheckInterval;               // 0C  // src: GUESS (confidence: high) (time that must pass since attackCheckStartTime before the next check)
     void* path;                              // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorAttackFromCover::spPath)
 };
 static_assert(offsetof(CombatBehaviorAttackFromCover, path) == 0x10, "CombatBehaviorAttackFromCover layout");

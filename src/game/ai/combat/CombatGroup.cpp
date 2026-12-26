@@ -930,7 +930,7 @@ void CombatGroup::StartSearch() {
     const float areaUpdateTime = fCombatSearchAreaUpdateTime;
     self->areaUpdateStartTime = AITimer_fTimer;
     self->areaUpdateDelay = areaUpdateTime;
-    self->unkF8 = AITimer_fTimer;
+    self->searchStartTime = AITimer_fTimer;
 
     CombatTarget* const freshest = FindFreshest((CombatTarget*)self->refr, numTargets);
     if (freshest && freshest->lastDetectedTime != kNever) SayLost(self, freshest);
@@ -952,8 +952,8 @@ int CombatGroup::CalculateDetectionLevel(unsigned* ctx /* src: GUESS (low) */) {
     ctxInts[0x28] = BSUntypedPointerHandle_16_10_hNull;
     sub_14018ff80(ctx, (char**)&target);
     if (target) {
-        for (unsigned idx = 0; idx < self->unk30; idx = idx + 1) {
-            int* entry = (int*)ARRAY_ELEMENT(Struct_140820f50_unk20_el, self->unk20, idx);  // src: GUESS (medium)
+        for (unsigned idx = 0; idx < self->memberCount; idx = idx + 1) {
+            int* entry = (int*)ARRAY_ELEMENT(Struct_140820f50_unk20_el, self->members, idx);  // src: GUESS (medium)
             candidate = 0;
             sub_14018ff80((unsigned*)entry, (char**)&candidate);
             Actor* candidateRef = (Actor*)candidate;  // src: GUESS (medium)
@@ -1527,7 +1527,7 @@ bool CombatGroup::CheckRemoveCombatTarget(void* target__p) {
         float dist2 = now - target->unk94;  // src: GUESS (low)
         float minDist = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(dist1), _mm_set_ss(dist2)));  // src: GUESS (medium)
 
-        if (((ActorTrackedEntryRecord*)this)->unk158 != 0 || ((ActorTrackedEntryRecord*)this)->unk154 == 0 || minDist <= fCombatDetectionFleeingLostRemoveTime) {
+        if (((ActorTrackedEntryRecord*)this)->nonFleeingMemberCount != 0 || ((ActorTrackedEntryRecord*)this)->fleeingMemberCount == 0 || minDist <= fCombatDetectionFleeingLostRemoveTime) {
             if (minDist <= fCombatDetectionLostRemoveTime)
                 goto LABEL_24;
             if (target->unkA4 != 0) {

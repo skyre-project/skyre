@@ -70,12 +70,12 @@ struct TagScope {
 TESBoundObject* ContainerObject::InitItem(TESForm* targetForm /* src: GUESS (medium) */) {
     SKD_FN(1401dfdb0);
     ContainerObject* cacheOwner /* src: GUESS (low) */ = this;
-    unsigned formID = cacheOwner->unk08;  // src: GUESS (medium) formID read before the cache slot is overwritten
+    unsigned formID = cacheOwner->object;  // src: GUESS (medium) formID read before the cache slot is overwritten
     TESFile* modFile = TESForm_GetFile(targetForm, -1);  // src: GUESS (medium)
     TESForm_AddCompileIndex((TESForm*)&formID, modFile);
     TESForm* resolvedForm = TESForm_GetFormByNumericID(formID);  // src: GUESS (medium)
     long long boundObject = (long long)RTDynamicCast_a97da(resolvedForm, 0, desc_1420db9f8, desc_1420dba80, 0);  // src: GUESS (medium) RTTI cast to TESBoundObject
-    *(long long*)&cacheOwner->unk08 = boundObject;
+    *(long long*)&cacheOwner->object = boundObject;
     // reentrancy guard around the fallback virtual call (GetFormEditorID, slot 0x32)
     if (!boundObject && targetForm && !g_BGSBipedModelList_ResolveListFormRef_flag) {
         g_BGSBipedModelList_ResolveListFormRef_flag = 1;

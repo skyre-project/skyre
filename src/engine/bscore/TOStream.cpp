@@ -23,7 +23,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 TOStream* TOStream::Construct(void** src /* src: GUESS (high) */) {
     SKD_FN(140fe4bd0);
     try {
-        *(void**)&this->unk08 = *src;
+        *(void**)&this->stream = *src;
         BSIOStreamRefCountBlock* obj = (BSIOStreamRefCountBlock*)*src;  // src: GUESS (medium)
         if (obj) {
             // lock-free add of 0x1000 to the refcount field at +0x10

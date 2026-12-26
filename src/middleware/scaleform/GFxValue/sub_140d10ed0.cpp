@@ -27,7 +27,7 @@ extern "C" GASObject* sub_140d10ed0(GASObject* self, void* a2) {
     self->pProto = 0;
     _ReadWriteBarrier();
     *(void**)self = DAT_141a27f20;
-    self->unk20 = DAT_141a27f68;
+    self->objectInterfaceVtable = DAT_141a27f68;
     self->Members = 0;
     self->ResolveHandler_Flags = 0;
     self->ResolveHandler_Function = 0;

@@ -15,6 +15,6 @@ struct CombatBehaviorMaintainOptimalRange {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* combatPath;                        // 00  // src: GUESS (confidence: high) (refcounted object Update passes to CombatPath_Update; restored in LoadGame)
     float lastUpdateTime;                    // 08  // src: GUESS (confidence: high) (AI timer value; Update waits until more than the interval has passed since it)
-    float unk0C;                             // 0C
+    float updateInterval;                    // 0C  // src: GUESS (confidence: high) (time that must pass since lastUpdateTime before the next check)
 };
-static_assert(offsetof(CombatBehaviorMaintainOptimalRange, unk0C) == 0xC, "CombatBehaviorMaintainOptimalRange layout");
+static_assert(offsetof(CombatBehaviorMaintainOptimalRange, updateInterval) == 0xC, "CombatBehaviorMaintainOptimalRange layout");

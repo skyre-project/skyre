@@ -27,7 +27,7 @@ extern "C" unsigned int sub_140665160(_A0x3b6c7024__MemoryManagerFileFactory* se
         _mm_mfence();
         void** slot = &self->singletonFile;  // src: GUESS (medium)
         self->singletonFile = MemoryManagerFile_vftable;
-        BSSystemFile_ctor_bfd70(&self->unk10[0], ctx, (void*)1, (void*)2, false, 0);
+        BSSystemFile_ctor_bfd70(&self->systemFile[0], ctx, (void*)1, (void*)2, false, 0);
         outSlot->unk00 = slot;
     }
     return (unsigned int)(bool)(won);

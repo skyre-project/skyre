@@ -18,12 +18,12 @@ struct BSCompressedNavmeshBounds {
     float unk00;                             // 00
     float unk04;                             // 04
     float unk08;                             // 08
-    float unk0C;                             // 0C
-    float unk10;                             // 10
-    float unk14;                             // 14
-    void* unk18;                             // 18
-    void* unk20;                             // 20
-    uint8_t unk28;                           // 28
-    uint8_t unk29;                           // 29
+    float maxX;                              // 0C  // src: GUESS (confidence: high) (minus the X minimum gives the extent that vertex X is quantized by)
+    float maxY;                              // 10  // src: GUESS (confidence: high) (minus the Y minimum gives the extent that vertex Y is quantized by)
+    float maxZ;                              // 14  // src: GUESS (confidence: high) (minus the Z minimum gives the extent that vertex Z is quantized by)
+    void* triangles;                         // 18  // src: GUESS (confidence: medium) (3-byte entries packed from the source triples of 16-bit indices)
+    void* vertices;                          // 20  // src: GUESS (confidence: high) (3 bytes per vertex, quantized from float positions within the bounds)
+    uint8_t triangleCount;                   // 28  // src: GUESS (confidence: medium) (bounds the loop over the entries of the array at 0x18)
+    uint8_t vertexCount;                     // 29  // src: GUESS (confidence: high) (bounds the loop that packs and unpacks the vertex array)
 };
-static_assert(offsetof(BSCompressedNavmeshBounds, unk29) == 0x29, "BSCompressedNavmeshBounds layout");
+static_assert(offsetof(BSCompressedNavmeshBounds, vertexCount) == 0x29, "BSCompressedNavmeshBounds layout");

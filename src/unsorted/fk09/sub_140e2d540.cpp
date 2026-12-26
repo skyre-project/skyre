@@ -212,8 +212,8 @@ extern "C" void sub_140e2d540(GlyphTextureCache* a1, GlyphNodeArray* a2, unsigne
             } while (i < count);
         }
 
-        unsigned int w = self->unk20;
-        unsigned int h = self->unk24;
+        unsigned int w = self->maxTextureWidth;
+        unsigned int h = self->maxTextureHeight;
         if (maxX <= (w >> 1)) {
             w = 1;
             if (maxX > 1) {
@@ -232,7 +232,7 @@ extern "C" void sub_140e2d540(GlyphTextureCache* a1, GlyphNodeArray* a2, unsigne
         }
 
         GlyphTextureCache* pSelf = a1;
-        void* heap = a1->unk48;
+        void* heap = a1->heap;
         GImage* rawImg = (*(GImage * (**)(void*, uint64_t, uint64_t))(*(char**)heap + 0x50))(heap, 0x48, 0);
         GImage* pImg;
         if (rawImg) {
@@ -256,15 +256,15 @@ extern "C" void sub_140e2d540(GlyphTextureCache* a1, GlyphNodeArray* a2, unsigne
                     void* shape = (*(void* (**)(void*, unsigned int, uint64_t))(*(char**)fontProvider + 0x30))(
                         fontProvider, node->glyphIndex, 0);
                     if (shape) {
-                        float scale1 = (1024.0f / (float)pSelf->unk18) * 0.0625f;
-                        (*(void (**)(void*, char*, float))(*(char**)shape + 0x30))(shape, (char*)&pSelf->unk1A8, scale1);
-                        char* rast = (char*)&pSelf->unk108;
+                        float scale1 = (1024.0f / (float)pSelf->nominalGlyphSize) * 0.0625f;
+                        (*(void (**)(void*, char*, float))(*(char**)shape + 0x30))(shape, (char*)&pSelf->glyphShape, scale1);
+                        char* rast = (char*)&pSelf->rasterizer;
                         sub_140e857b0(rast);
-                        float scale2 = (float)pSelf->unk18 / 1024.0f;
-                        GRasterizer_AddShape(rast, &pSelf->unk1A8, scale2, 0xFFFFFFFF);
+                        float scale2 = (float)pSelf->nominalGlyphSize / 1024.0f;
+                        GRasterizer_AddShape(rast, &pSelf->glyphShape, scale2, 0xFFFFFFFF);
                         if (GRasterizer_SortCells(rast)) {
-                            int dy = pSelf->unk194 - a1->unk18C;
-                            int pad = a1->unk1C;
+                            int dy = pSelf->rasterizerMaxY - a1->unk18C;
+                            int pad = a1->glyphPadding;
                             int startX = pad + (int)floorf(node->x0);
                             int startY = pad + (int)floorf(node->y0);
                             unsigned int row = 0;
@@ -288,18 +288,18 @@ extern "C" void sub_140e2d540(GlyphTextureCache* a1, GlyphNodeArray* a2, unsigne
             maxX = 0;
         }
 
-        uint32_t* pIdGen = (uint32_t*)pSelf->unk28;
+        uint32_t* pIdGen = (uint32_t*)pSelf->textureIdCounter;
         uint32_t texId = *pIdGen;
         float invW = 1.0f / (float)((Struct_140e2d540_pImg*)pImg)->unk14;
         float imgH = ((Struct_140e2d540_pImg*)pImg)->unk18;
         *pIdGen = texId + 1;
 
         ImageCreateInfoRaw info;
-        void* pCreator = pSelf->unk30;
+        void* pCreator = pSelf->imageCreator;
         info.f28 = pSelf->unk38;
         info.f30 = pSelf->unk40;
         info.f50 = pSelf->unk220;
-        info.f48 = (uint64_t)pSelf->unk48;
+        info.f48 = (uint64_t)pSelf->heap;
         info.f0 = 1;
         info.pImage = pImg;
         info.f8 = 0;
@@ -312,7 +312,7 @@ extern "C" void sub_140e2d540(GlyphTextureCache* a1, GlyphNodeArray* a2, unsigne
 
         RefCountObj* pTexInfo = (*(RefCountObj * (**)(void*, ImageCreateInfoRaw*))(*(char**)pCreator + 0x8))(pCreator, &info);
 
-        void* heap2 = pSelf->unk48;
+        void* heap2 = pSelf->heap;
         Struct_140e2d540_pImgRes* pImgRes = (Struct_140e2d540_pImgRes*)(*(char* (**)(void*, uint64_t, uint64_t))(*(char**)heap2 + 0x50))(heap2, 0x38, 0);
         if (pImgRes) {
             pImgRes->unk10 = 0;
@@ -380,7 +380,7 @@ extern "C" void sub_140e2d540(GlyphTextureCache* a1, GlyphNodeArray* a2, unsigne
                 }
 
                 if (pIdx == curPage) {
-                    void* heap3 = a1->unk48;
+                    void* heap3 = a1->heap;
                     Struct_140e2d540_pTexGlyph* pTexGlyph = (Struct_140e2d540_pTexGlyph*)(*(char* (**)(void*, uint64_t, uint64_t))(*(char**)heap3 + 0x50))(heap3, 0x38, 0);
                     if (pTexGlyph) {
                         *(void**)pTexGlyph = vtbl_1418ef390;

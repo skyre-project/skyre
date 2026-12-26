@@ -75,9 +75,9 @@ void BGSRefAliasInstanceData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (
     unsigned int objKey = 0;  // src: GUESS (medium)
     stream->LoadDataEndian(&objKey, 4);
     if (outPair->quest) {
-        outPair->unk08 = TESQuest_GetAlias(outPair->quest, objKey);  // TESQuest::LoadAliasReference
+        outPair->alias = TESQuest_GetAlias(outPair->quest, objKey);  // TESQuest::LoadAliasReference
     }
-    BGSBaseAlias* keyPtr = (BGSBaseAlias*)outPair->unk08;  // src: GUESS (medium)
+    BGSBaseAlias* keyPtr = (BGSBaseAlias*)outPair->alias;  // src: GUESS (medium)
     if (keyPtr) {
         BSCRC32_CRC_8Bytes(&formId, (unsigned long long)keyPtr);
         ScatterEntry* table = (ScatterEntry*)g_BGSRefAlias_pScatterEntry_5;  // src: GUESS (medium)

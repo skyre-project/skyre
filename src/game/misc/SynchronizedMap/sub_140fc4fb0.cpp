@@ -26,7 +26,7 @@ struct Struct_140fc4fb0_unk08_a {
 }
 
 extern "C" SynchronizedMapEntry* sub_140fc4fb0(BSTaskManager* owner /* src: GUESS (low) */) {
-    Struct_140fc3e90* slotTable = (Struct_140fc3e90*)owner->unk28;  // src: GUESS (medium)
+    Struct_140fc3e90* slotTable = (Struct_140fc3e90*)owner->threadInterfaceTable;  // src: GUESS (medium)
     SynchronizedMapEntry* cached = (SynchronizedMapEntry*)TlsGetValue(slotTable->unk04);  // src: GUESS (medium)
     if (!cached) {
         SynchronizedMapEntry* entry = nullptr;  // src: GUESS (medium)

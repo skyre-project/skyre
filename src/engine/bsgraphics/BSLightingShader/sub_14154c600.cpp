@@ -60,7 +60,7 @@ extern "C" long long sub_14154c600(LightingConstantBuffer* ctx /* src: GUESS (lo
         ((Struct_14154c600_outBuf_b*)(&((unsigned int*)outBuf)[slotB]))->unk08 = *(uint32_t*)&srcRecB->projectedUVColor.blue;
         ((Struct_14154c600_outBuf_b*)(&((unsigned int*)outBuf)[slotB]))->unk0C = *(uint32_t*)&srcRecB->projectedUVColor.alpha;
     }
-    unsigned long long slotResult = (unsigned char)(char)globals->unk4E;  // src: GUESS (medium)
+    unsigned long long slotResult = (unsigned char)(char)globals->projectedUVTilingParamsOffset;  // src: GUESS (medium)
     ((Struct_14154c600_outBuf_c*)(&((unsigned int*)outBuf)[slotResult]))->unk00 = fProjectedUVDiffuseNormalTilingScale_Display;
     ((Struct_14154c600_outBuf_c*)(&((unsigned int*)outBuf)[slotResult]))->unk04 = fProjectedUVNormalDetailTilingScale_Display;
     ((Struct_14154c600_outBuf_c*)(&((unsigned int*)outBuf)[slotResult]))->unk08 = 0;

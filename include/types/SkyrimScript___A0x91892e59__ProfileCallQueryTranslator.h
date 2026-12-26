@@ -15,7 +15,7 @@ struct SkyrimScript___A0x91892e59__ProfileCallQueryTranslator {
     virtual ~SkyrimScript___A0x91892e59__ProfileCallQueryTranslator(); // slot 000 (no vtable struct)
 
     unsigned char _pad_8[0x10];
-    uint8_t unk18[16];                        // 18  std::uint8_t [0x10]
+    uint8_t selfVariable[16];                 // 18  std::uint8_t [0x10]  // src: GUESS (confidence: medium) (variable returned by the self variable query)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* sub_1409c57c0();                   // sub_1409c57c0
@@ -25,4 +25,4 @@ struct SkyrimScript___A0x91892e59__ProfileCallQueryTranslator {
 };
 
 static_assert(sizeof(SkyrimScript___A0x91892e59__ProfileCallQueryTranslator) == 0x28, "SkyrimScript___A0x91892e59__ProfileCallQueryTranslator layout");
-static_assert(offsetof(SkyrimScript___A0x91892e59__ProfileCallQueryTranslator, unk18) == 0x18, "SkyrimScript___A0x91892e59__ProfileCallQueryTranslator layout");
+static_assert(offsetof(SkyrimScript___A0x91892e59__ProfileCallQueryTranslator, selfVariable) == 0x18, "SkyrimScript___A0x91892e59__ProfileCallQueryTranslator layout");

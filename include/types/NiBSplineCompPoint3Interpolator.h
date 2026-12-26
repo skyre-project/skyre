@@ -184,7 +184,7 @@ struct NiBSplineCompPoint3Interpolator {
     uint32_t pad14;                           // 14  std::uint32_t
     float startTime;                          // 18  // src: FNV_XBOX_PDB
     float endTime;                            // 1C  // src: FNV_XBOX_PDB
-    void* unk20;                              // 20
+    void* splineData;                         // 20  // src: GUESS (confidence: high) (passed to NiBSplineData_GetCompactedValueDegree3)
     int64_t unk28;                            // 28  std::int64_t
     float point3ValueX;                       // 30  // src: GAMEBRYO_SRC +0x30 (old: unk30)
     float point3ValueY;                       // 34  // src: GAMEBRYO_SRC +0x34 (old: unk34)
@@ -208,7 +208,7 @@ static_assert(offsetof(NiBSplineCompPoint3Interpolator, lastTime) == 0x10, "NiBS
 static_assert(offsetof(NiBSplineCompPoint3Interpolator, pad14) == 0x14, "NiBSplineCompPoint3Interpolator layout");
 static_assert(offsetof(NiBSplineCompPoint3Interpolator, startTime) == 0x18, "NiBSplineCompPoint3Interpolator layout");
 static_assert(offsetof(NiBSplineCompPoint3Interpolator, endTime) == 0x1C, "NiBSplineCompPoint3Interpolator layout");
-static_assert(offsetof(NiBSplineCompPoint3Interpolator, unk20) == 0x20, "NiBSplineCompPoint3Interpolator layout");
+static_assert(offsetof(NiBSplineCompPoint3Interpolator, splineData) == 0x20, "NiBSplineCompPoint3Interpolator layout");
 static_assert(offsetof(NiBSplineCompPoint3Interpolator, unk28) == 0x28, "NiBSplineCompPoint3Interpolator layout");
 static_assert(offsetof(NiBSplineCompPoint3Interpolator, point3ValueX) == 0x30, "NiBSplineCompPoint3Interpolator layout");
 static_assert(offsetof(NiBSplineCompPoint3Interpolator, point3ValueY) == 0x34, "NiBSplineCompPoint3Interpolator layout");

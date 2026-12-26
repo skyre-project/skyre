@@ -28,8 +28,8 @@ struct _A0x3d37f7d5__MapEventFindFunctor : public BSSynchronizedClipGeneratorUti
 
     // flat union member was: const _A0x3d37f7d5__MapEventFindFunctor_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* eventMap;                           // 08  // src: GUESS (confidence: medium) (hash table searched by the event name)
 };
 
 static_assert(sizeof(_A0x3d37f7d5__MapEventFindFunctor) == 0x10, "_A0x3d37f7d5__MapEventFindFunctor layout");
-static_assert(offsetof(_A0x3d37f7d5__MapEventFindFunctor, unk08) == 0x08, "_A0x3d37f7d5__MapEventFindFunctor layout");
+static_assert(offsetof(_A0x3d37f7d5__MapEventFindFunctor, eventMap) == 0x08, "_A0x3d37f7d5__MapEventFindFunctor layout");

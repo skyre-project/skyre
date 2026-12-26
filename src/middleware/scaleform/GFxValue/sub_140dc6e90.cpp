@@ -189,10 +189,10 @@ extern "C" long long* sub_140dc6e90(Struct_140dc6e90_a1* a1, long long* object /
 
     GASCFunctionObject* cFunctionObject = (GASCFunctionObject*)object[0xAA];
     *(unsigned char*)&key = 0;
-    char* unk20 = (char*)cFunctionObject->unk20;
+    char* unk20 = (char*)cFunctionObject->objectInterfaceVtable;
     unsigned char* constructorValue = GASValue_ctor_0baa0((unsigned char*)v20, (long long*)a1);
     (*(void(__fastcall**)(char*, long long**, long long*, unsigned char*, int*))(unk20 + 0x50))(
-        (char*)&cFunctionObject->unk20,
+        (char*)&cFunctionObject->objectInterfaceVtable,
         &ctx.ptr,
         object + 0x9D,
         constructorValue,

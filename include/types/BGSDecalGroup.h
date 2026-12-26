@@ -15,7 +15,7 @@ struct BGSDecalGroup {
     SKD_METHOD void Load(BGSLoadFormBuffer* buffer /* src: GUESS (high) */); // sub_140201780
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint8_t unk00;                           // 00
+    uint8_t usesGlobalLookup;                // 00  // src: GUESS (confidence: medium) (passed to RemoveDecal to choose the global entry lookup for its ids)
     unsigned char _pad_1[0x7];
     void* decalIDs;                          // 08  // src: GUESS (confidence: medium) (each entry is passed to RemoveDecal and looked up when saving)
     unsigned char _pad_10[0x8];

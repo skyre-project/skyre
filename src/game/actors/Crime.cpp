@@ -554,7 +554,7 @@ unsigned char Crime::ShouldCrimeBeRemoved() {
         TESObjectREFR* actor = 0;  // src: GUESS (medium) [retyped actor -> TESObjectREFR: GUESS (confidence: medium), read off the code]
         sub_14018ff80(&record->criminalHandle, &actor);
         TESObjectREFR* ref = 0;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer(&record->unk08, &ref);
+        BSPointerHandleManagerInterface_GetSmartPointer(&record->victimHandle, &ref);
         char event[80];  // src: GUESS (medium)
         BGSCrimeGoldEvent_ctor(event, ref, actor, (TESForm*)record->crimeFaction, record->crimeGold, record->crimeType);
         if (Papyrus_Actor_SetRelationshipRank_guard > boot_tls2a08) {
@@ -570,7 +570,7 @@ unsigned char Crime::ShouldCrimeBeRemoved() {
         ReleaseRef(actor);
         return result;
     }
-    char* lock = (char*)&record->unk6C;  // src: GUESS (medium) (read lock inside the record)
+    char* lock = (char*)&record->actorHandleLock;  // src: GUESS (medium) (read lock inside the record)
     BSReadWriteLock_LockForRead(lock);
     unsigned n = record->actorHandleCount;  // src: GUESS (medium) (handle list count)
     if (n) {
@@ -578,7 +578,7 @@ unsigned char Crime::ShouldCrimeBeRemoved() {
         unsigned i = 0;  // src: GUESS (medium)
         while (ok) {
             Struct_1407b7550_actor* actor = 0;  // src: GUESS (medium)
-            sub_14018ff80(&((unsigned int*)record->unk28)[i], &actor);
+            sub_14018ff80(&((unsigned int*)record->actorHandles)[i], &actor);
             if (!actor || !((TESObjectREFR*)actor)->IsDead(true))
                 ok = false;
             else if (char* proc = actor->unkF8)  // src: GUESS (medium) (actor's current process)

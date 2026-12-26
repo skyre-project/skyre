@@ -17,11 +17,11 @@ struct Range {
 char BSArchive::IsFileEntryInArchive(u64 addr /* src: GUESS (medium) address being tested */) {
     SKD_FN(140ec4a40);
     BSArchive* self = this;
-    unsigned int rangeCount = self->unk10;  // src: GUESS (medium) range records count
+    unsigned int rangeCount = self->folderCount;  // src: GUESS (medium) range records count
     u64 idx = 0;  // src: GUESS (medium) current range index
     if (!rangeCount)
         return 0;
-    Range* ranges = (Range*)self->unk28;  // src: GUESS (medium) range record array
+    Range* ranges = (Range*)self->folders;  // src: GUESS (medium) range record array
     while (true) {
         u64 base = ranges[idx].base;  // src: GUESS (confidence: low) (read off the code: base -> u64)
         if (addr >= base && addr < base + 0x10ull * ranges[idx].count)

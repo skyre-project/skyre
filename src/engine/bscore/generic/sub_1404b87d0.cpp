@@ -59,7 +59,7 @@ extern "C" char sub_1404b87d0(_A0xfb1f2ecb__PhysicsWorldHandler* owner /* src: G
     char* child = (char*)owner->physicsWorld;  // src: GUESS (medium)
     if (child) {
         retVal = (*(char (**)(char*, char*, unsigned int, unsigned int, int, char))(*(char**)child + 0x1a8))(
-            child, (char*)list, 1, 1, owner->unk10, 1);
+            child, (char*)list, 1, 1, owner->collisionFilter, 1);
         char* formList = (char*)list->unk40;  // src: GUESS (medium)
         if (formList) {
             Struct_1404b87d0_cur* cur = (Struct_1404b87d0_cur*)(*(char* (**)(char*))(*(char**)formList + 0x10))(formList);  // src: GUESS (low)

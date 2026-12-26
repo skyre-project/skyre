@@ -767,7 +767,7 @@ bool ExtraDataList::IsIgnoredBySandbox() {
     bool hasFlag = 0;  // src: GUESS (medium)
     ExtraPresenceBits* presenceBits = ((BaseExtraList*)this)->presence;  // src: GUESS (medium)
     if (presenceBits)
-        hasFlag = (presenceBits->unk0F & 0x10) != 0;  // bit 4 of byte 0xF is the flag
+        hasFlag = (presenceBits->presenceBits120To127 & 0x10) != 0;  // bit 4 of byte 0xF is the flag
     return hasFlag;  // src: GUESS (low)
 }
 // sub_1401739a0  name: ExtraDataList::SetInteraction  // src: LE_MAP (?SetInteraction@ExtraDataList@@QAEXABV?$BSTSmartPointer@VRefrInteraction@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

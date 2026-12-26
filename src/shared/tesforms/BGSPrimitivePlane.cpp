@@ -59,15 +59,15 @@ struct Vec3 {
 }
 
 // sub_140213020  name: BGSPrimitivePlane::IsInside  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of BGSPrimitive; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
-// sub_140213020: returns true if point lies within the origin-centred box whose half-extents are self->halfExtentX/unk10/halfExtentZ.
+// sub_140213020: returns true if point lies within the origin-centred box whose half-extents are self->halfExtentX/halfExtentY/halfExtentZ.
 bool BGSPrimitivePlane::IsInside(float* aPoint /* name src: FO4_PDB */) {
     SKD_FN(140213020);
     bool result = false;
     if (aPoint[0] >= -this->halfExtentX) {
         float y = aPoint[1];  // src: GUESS (medium)
-        if (y >= -this->unk10) {
+        if (y >= -this->halfExtentY) {
             float z = aPoint[2];  // src: GUESS (medium)
-            if (z >= -this->halfExtentZ && aPoint[0] <= this->halfExtentX && y <= this->unk10 && z <= this->halfExtentZ)
+            if (z >= -this->halfExtentZ && aPoint[0] <= this->halfExtentX && y <= this->halfExtentY && z <= this->halfExtentZ)
                 return true;
         }
     }

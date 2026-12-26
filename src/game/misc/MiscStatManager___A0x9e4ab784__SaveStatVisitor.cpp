@@ -9,9 +9,9 @@ extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* self, const void* src, un
 // the 5th argument, stack) into the BGSSaveGameBuffer at self+8; always returns 1.
 unsigned MiscStatManager___A0x9e4ab784__SaveStatVisitor::WriteStringFlagAndValue(const char** strPtr /* src: GUESS (medium) */, long long reserved /* src: GUESS (low) */, char byteValue /* src: GUESS (medium) */, unsigned dwordValue /* src: GUESS (medium) */) {
     SKD_FN(1406655d0);
-    BGSSaveGameBuffer_SaveString((char*)this->unk08, *strPtr);
+    BGSSaveGameBuffer_SaveString((char*)this->saveBuffer, *strPtr);
     char flag = byteValue;  // src: GUESS (low)
-    BGSSaveGameBuffer_SaveDataEndian((char*)this->unk08, &flag, 1u);
-    BGSSaveGameBuffer_SaveDataEndian((char*)this->unk08, &dwordValue, 4u);
+    BGSSaveGameBuffer_SaveDataEndian((char*)this->saveBuffer, &flag, 1u);
+    BGSSaveGameBuffer_SaveDataEndian((char*)this->saveBuffer, &dwordValue, 4u);
     return 1;
 }

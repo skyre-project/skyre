@@ -13,7 +13,7 @@
 struct PatriciaTreeNode {
     PatriciaTreeNode* leftChild;              // 00  // src: GUESS (confidence: medium) +0x0
     PatriciaTreeNode* rightChild;             // 08  // src: GUESS (confidence: medium) +0x8
-    PatriciaTreeNode* unk10;                  // 10
+    PatriciaTreeNode* parent;                 // 10  // src: GUESS (confidence: high) (set to the node, or the root, under which the new node is linked)
     void* unk18;                              // 18
     void* unk20;                              // 20
     uint64_t addrParent;                      // 28  std::uint64_t  // src: GUESS (confidence: high) (Address tree insert stores the parent node, or the root slot, here) (old: key)
@@ -26,7 +26,7 @@ struct PatriciaTreeNode {
 static_assert(sizeof(PatriciaTreeNode) == 0x50, "PatriciaTreeNode layout");
 static_assert(offsetof(PatriciaTreeNode, leftChild) == 0x00, "PatriciaTreeNode layout");
 static_assert(offsetof(PatriciaTreeNode, rightChild) == 0x08, "PatriciaTreeNode layout");
-static_assert(offsetof(PatriciaTreeNode, unk10) == 0x10, "PatriciaTreeNode layout");
+static_assert(offsetof(PatriciaTreeNode, parent) == 0x10, "PatriciaTreeNode layout");
 static_assert(offsetof(PatriciaTreeNode, unk18) == 0x18, "PatriciaTreeNode layout");
 static_assert(offsetof(PatriciaTreeNode, unk20) == 0x20, "PatriciaTreeNode layout");
 static_assert(offsetof(PatriciaTreeNode, addrParent) == 0x28, "PatriciaTreeNode layout");

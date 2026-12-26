@@ -11,8 +11,8 @@ namespace {
 char* BSImagespaceShaderComposite::Construct_141544640(BSImagespaceShader* primary /* src: GUESS (medium) */, BSImagespaceShaderISDisplayDepth* secondary /* src: GUESS (low) */) {
     SKD_FN(141544640);
     BSImagespaceShaderComposite* self = this;
-    self->unk00 = primary;
-    self->unk08 = secondary;
+    self->primaryShader = primary;
+    self->secondaryShader = secondary;
     self->unk10 = 1;
     *(unsigned char*)&primary->active = 1;  // active flag on the wrapped shader
     (*(unsigned long long*)&self->unk24) = 0;

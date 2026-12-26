@@ -216,10 +216,10 @@ extern "C" GASFunctionRef* sub_140db98b0(GASFunctionRef* functionRef, Struct_140
 
     GASCFunctionObject* unk550 = (GASCFunctionObject*)object->unk550;
     *(unsigned char*)&flags = 0;
-    Struct_140d17a90* unk20 = (Struct_140d17a90*)unk550->unk20;
+    Struct_140d17a90* unk20 = (Struct_140d17a90*)unk550->objectInterfaceVtable;
     unsigned char* value = GASValue_ctor_0baa0(valueStorage.bytes, functionRef);
     typedef void(__fastcall * VFunc50)(void*, void*, void*, unsigned char*, void*);
-    (((VFunc50)unk20->unk50))(&unk550->unk20, &ctx.ptr, &object->unkA8, value, &flags);
+    (((VFunc50)unk20->unk50))(&unk550->objectInterfaceVtable, &ctx.ptr, &object->unkA8, value, &flags);
     GASValue_dtor((char*)valueStorage.bytes);
 
     if (pthis) {

@@ -15,7 +15,7 @@ struct SkyrimScript___A0x74852251__FindRefrObjVisitor {
     virtual ~SkyrimScript___A0x74852251__FindRefrObjVisitor(); // slot 000 (no vtable struct)
 
     int64_t unk08;                            // 08  std::int64_t
-    uint16_t unk10;                           // 10  std::uint16_t
+    uint16_t uniqueID;                        // 10  std::uint16_t  // src: GUESS (confidence: high) (compared with the unique ID of each extra data list)
     unsigned char _pad_12[0x6];
 
     // ---- class methods (classhdr.py) ----
@@ -25,4 +25,4 @@ struct SkyrimScript___A0x74852251__FindRefrObjVisitor {
 
 static_assert(sizeof(SkyrimScript___A0x74852251__FindRefrObjVisitor) == 0x18, "SkyrimScript___A0x74852251__FindRefrObjVisitor layout");
 static_assert(offsetof(SkyrimScript___A0x74852251__FindRefrObjVisitor, unk08) == 0x08, "SkyrimScript___A0x74852251__FindRefrObjVisitor layout");
-static_assert(offsetof(SkyrimScript___A0x74852251__FindRefrObjVisitor, unk10) == 0x10, "SkyrimScript___A0x74852251__FindRefrObjVisitor layout");
+static_assert(offsetof(SkyrimScript___A0x74852251__FindRefrObjVisitor, uniqueID) == 0x10, "SkyrimScript___A0x74852251__FindRefrObjVisitor layout");

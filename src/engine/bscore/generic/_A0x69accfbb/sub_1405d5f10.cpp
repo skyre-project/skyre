@@ -12,13 +12,13 @@ extern "C" unsigned int sub_1405d5f10(_A0x69accfbb__CountActorValueEffects* self
     if (obj) {
         if (ActiveEffect_QEffectSetting(obj)) {
             if (*(unsigned*)(((char*)ActiveEffect_QEffectSetting(obj)) + 0x68) & 2) {
-                if (*(unsigned*)(((char*)ActiveEffect_QEffectSetting(obj)) + 0xC4) == self->unk08) {
-                    self->unk0C = 1;
-                } else if (*(unsigned*)(((char*)ActiveEffect_QEffectSetting(obj)) + 0xE0) == self->unk08) {
-                    self->unk0C = 1;
+                if (*(unsigned*)(((char*)ActiveEffect_QEffectSetting(obj)) + 0xC4) == self->actorValue) {
+                    self->foundEffect = 1;
+                } else if (*(unsigned*)(((char*)ActiveEffect_QEffectSetting(obj)) + 0xE0) == self->actorValue) {
+                    self->foundEffect = 1;
                 }
             }
         }
     }
-    return (unsigned int)(bool)(self->unk0C == 0);
+    return (unsigned int)(bool)(self->foundEffect == 0);
 }

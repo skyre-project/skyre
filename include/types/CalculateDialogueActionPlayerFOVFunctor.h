@@ -10,8 +10,8 @@ struct CalculateDialogueActionPlayerFOVFunctor {
     SKD_METHOD uint32_t sub_1403aa190(void* ctx__p);    // sub_1403aa190
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
+    void* actions;                           // 00  // src: GUESS (confidence: medium) (array of scene actions walked by operator; the caller passes the scene's action array)
     unsigned char _pad_8[0x8];
-    uint32_t unk10;                          // 10
+    uint32_t actionCount;                    // 10  // src: GUESS (confidence: medium) (bound of the walk over the scene action pointers)
 };
-static_assert(offsetof(CalculateDialogueActionPlayerFOVFunctor, unk10) == 0x10, "CalculateDialogueActionPlayerFOVFunctor layout");
+static_assert(offsetof(CalculateDialogueActionPlayerFOVFunctor, actionCount) == 0x10, "CalculateDialogueActionPlayerFOVFunctor layout");

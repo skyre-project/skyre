@@ -16,8 +16,8 @@ extern "C" unsigned int sub_14122e4e0(MovementPlannerAgentNavmeshBounds* self /*
     Opaque_14122e4e0_cursor* elements = (Opaque_14122e4e0_cursor*)((slotSelector >= 0) ? *headSlot : (char*)headSlot);  // src: GUESS (low) array head
     if (elements) {
         char* cursor = (slotSelector >= 0) ? *headSlot : (char*)headSlot;  // src: GUESS (low) iterator over elements
-        unsigned long long remaining = self->unk2A8;  // src: GUESS (medium) element count
-        if (self->unk2A8) {
+        unsigned long long remaining = self->obstaclePolygonCount;  // src: GUESS (medium) element count
+        if (self->obstaclePolygonCount) {
             do {
                 VelocityObstacle_ObstaclePolygon_dtor(cursor);
                 cursor += 0xa8;
@@ -25,10 +25,10 @@ extern "C" unsigned int sub_14122e4e0(MovementPlannerAgentNavmeshBounds* self /*
             } while (remaining);
         }
     }
-    self->unk2A8 = 0;
-    BSTSmallArrayHeapAllocatorCore_Adopt(self, otherBytes, otherBytes->unk2A8, 0xa8u, 0x2a0u);
-    unsigned int movedCount = otherBytes->unk2A8;  // src: GUESS (medium) transferred count
-    self->unk2A8 = movedCount;
-    otherBytes->unk2A8 = 0;
+    self->obstaclePolygonCount = 0;
+    BSTSmallArrayHeapAllocatorCore_Adopt(self, otherBytes, otherBytes->obstaclePolygonCount, 0xa8u, 0x2a0u);
+    unsigned int movedCount = otherBytes->obstaclePolygonCount;  // src: GUESS (medium) transferred count
+    self->obstaclePolygonCount = movedCount;
+    otherBytes->obstaclePolygonCount = 0;
     return movedCount;  // src: GUESS (low)
 }

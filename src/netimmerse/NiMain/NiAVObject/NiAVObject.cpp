@@ -1905,7 +1905,7 @@ struct Flare {
     unsigned int& index;                // its place among the points
 };
 __forceinline Flare FlareOf(BSLight* light) {
-    unsigned int* const members = (unsigned int*)&light->unk038;
+    unsigned int* const members = (unsigned int*)&light->lensFlareFrames;
     return {members[0], members[1], light->lensFlareIndex};
 }
 __forceinline Flare Sun() {

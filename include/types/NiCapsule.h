@@ -11,6 +11,6 @@ struct NiCapsule {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x18];
-    float unk18;                             // 18
+    float radius;                            // 18  // src: GUESS (confidence: medium) (float compared in operator== after the segments are equal)
 };
-static_assert(offsetof(NiCapsule, unk18) == 0x18, "NiCapsule layout");
+static_assert(offsetof(NiCapsule, radius) == 0x18, "NiCapsule layout");

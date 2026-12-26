@@ -51,14 +51,14 @@ struct BGSSaveLoadManager : public BSTEventSinkT<BSSaveDataEvent>, public BSTEve
     uint32_t pad54;                           // 6C  std::uint32_t
     unsigned char _pad_70[0x8];
     clib::BV_BGSSaveLoadManager_characterIDNameMap characterIDNameMap; // 78  BSTHashMap<std::uint64_t, BSFixedString> (view: our accesses)
-    uint64_t unk0A0;                          // A0  std::uint64_t
+    uint64_t locationNameMap;                 // A0  std::uint64_t  // src: GUESS (confidence: medium) (hash map from location editor ID string to location name, used on cache miss)
     uint32_t unk0A8;                          // A8  std::uint32_t
-    uint32_t unk0AC;                          // AC  std::uint32_t
+    uint32_t locationNameMapCapacity;         // AC  std::uint32_t  // src: GUESS (confidence: medium) (size of the name cache hash table; hash is masked with it minus one)
     uint32_t unk0B0;                          // B0  std::uint32_t
     uint32_t unk0B4;                          // B4  std::uint32_t
-    uint64_t unk0B8;                          // B8  std::uint64_t
+    uint64_t locationNameMapSentinel;         // B8  std::uint64_t  // src: GUESS (confidence: medium) (end-of-chain marker of the name cache hash table)
     uint64_t unk0C0;                          // C0  std::uint64_t
-    uint64_t unk0C8;                          // C8  std::uint64_t
+    uint64_t locationNameMapEntries;          // C8  std::uint64_t  // src: GUESS (confidence: medium) (entry array probed by the save's location editor ID for a cached name)
     uint32_t currentCharacterID;              // D0  std::uint32_t
     uint32_t currentCharacterModded;          // D4  std::uint32_t
     uint32_t displayCharacterID;              // D8  std::uint32_t
@@ -217,14 +217,14 @@ static_assert(offsetof(BGSSaveLoadManager, pad51) == 0x69, "BGSSaveLoadManager l
 static_assert(offsetof(BGSSaveLoadManager, pad52) == 0x6A, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, pad54) == 0x6C, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, characterIDNameMap) == 0x78, "BGSSaveLoadManager layout");
-static_assert(offsetof(BGSSaveLoadManager, unk0A0) == 0xA0, "BGSSaveLoadManager layout");
+static_assert(offsetof(BGSSaveLoadManager, locationNameMap) == 0xA0, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, unk0A8) == 0xA8, "BGSSaveLoadManager layout");
-static_assert(offsetof(BGSSaveLoadManager, unk0AC) == 0xAC, "BGSSaveLoadManager layout");
+static_assert(offsetof(BGSSaveLoadManager, locationNameMapCapacity) == 0xAC, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, unk0B0) == 0xB0, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, unk0B4) == 0xB4, "BGSSaveLoadManager layout");
-static_assert(offsetof(BGSSaveLoadManager, unk0B8) == 0xB8, "BGSSaveLoadManager layout");
+static_assert(offsetof(BGSSaveLoadManager, locationNameMapSentinel) == 0xB8, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, unk0C0) == 0xC0, "BGSSaveLoadManager layout");
-static_assert(offsetof(BGSSaveLoadManager, unk0C8) == 0xC8, "BGSSaveLoadManager layout");
+static_assert(offsetof(BGSSaveLoadManager, locationNameMapEntries) == 0xC8, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, currentCharacterID) == 0xD0, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, currentCharacterModded) == 0xD4, "BGSSaveLoadManager layout");
 static_assert(offsetof(BGSSaveLoadManager, displayCharacterID) == 0xD8, "BGSSaveLoadManager layout");

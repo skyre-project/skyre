@@ -92,9 +92,9 @@ struct BGSAssociationType : public TESForm {
     // flat union member was: const BGSAssociationType_vtbl* vtbl;          // classhdr: vtable access
 
     uint8_t maleParentLabel[8];               // 20  std::uint8_t [0x8]  // src: GUESS (confidence: high) (Load fills it from the MPRT record; first of the four label strings)
-    uint8_t unk28[8];                         // 28  std::uint8_t [0x8]
-    uint8_t unk30[8];                         // 30  std::uint8_t [0x8]
-    uint8_t unk38[8];                         // 38  std::uint8_t [0x8]
+    uint8_t femaleParentLabel[8];             // 28  std::uint8_t [0x8]  // src: GUESS (confidence: high) (loaded from the FPRT record)
+    uint8_t maleChildLabel[8];                // 30  std::uint8_t [0x8]  // src: GUESS (confidence: high) (loaded from the MCHT record)
+    uint8_t femaleChildLabel[8];              // 38  std::uint8_t [0x8]  // src: GUESS (confidence: high) (loaded from the FCHT record)
     uint32_t flags;                           // 40  REX::TEnumSet<FLAGS, std::uint32_t>
     uint32_t pad44;                           // 44  std::uint32_t
 
@@ -113,8 +113,8 @@ static_assert(offsetof(BGSAssociationType, formType) == 0x1A, "BGSAssociationTyp
 static_assert(offsetof(BGSAssociationType, pad1B) == 0x1B, "BGSAssociationType layout");
 static_assert(offsetof(BGSAssociationType, pad1C) == 0x1C, "BGSAssociationType layout");
 static_assert(offsetof(BGSAssociationType, maleParentLabel) == 0x20, "BGSAssociationType layout");
-static_assert(offsetof(BGSAssociationType, unk28) == 0x28, "BGSAssociationType layout");
-static_assert(offsetof(BGSAssociationType, unk30) == 0x30, "BGSAssociationType layout");
-static_assert(offsetof(BGSAssociationType, unk38) == 0x38, "BGSAssociationType layout");
+static_assert(offsetof(BGSAssociationType, femaleParentLabel) == 0x28, "BGSAssociationType layout");
+static_assert(offsetof(BGSAssociationType, maleChildLabel) == 0x30, "BGSAssociationType layout");
+static_assert(offsetof(BGSAssociationType, femaleChildLabel) == 0x38, "BGSAssociationType layout");
 static_assert(offsetof(BGSAssociationType, flags) == 0x40, "BGSAssociationType layout");
 static_assert(offsetof(BGSAssociationType, pad44) == 0x44, "BGSAssociationType layout");

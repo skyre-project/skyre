@@ -27,9 +27,9 @@ struct CombatTreeNodeObject {
     void* unk130;                             // 130
     void* currentNode;                        // 138  // src: GUESS (confidence: medium) (Threads with none are freed and skipped; matches currentNode at 138 of CombatBehaviorThread)
     void* unk140;                             // 140
-    uint32_t unk148;                          // 148  std::uint32_t
+    uint32_t status;                          // 148  std::uint32_t  // src: GUESS (confidence: medium) (set by SetStatus with a failed flag; a finished child with 1 marks the parent failed)
     unsigned char _pad_14C[0x8];
-    int32_t unk154;                           // 154  std::int32_t
+    int32_t threadID;                         // 154  std::int32_t  // src: GUESS (confidence: medium) (key under which BuildThreadMap files each thread; saved and loaded with it)
     CombatBehaviorNode* behavior;             // 158  // src: GUESS (confidence: medium) +0x158 (old: unk158)
     Struct_140872ae0* unk160;                 // 160
     int32_t childrenCapacity;                 // 168  std::int32_t  // src: GUESS (confidence: medium) (Sign picks inline or heap child storage; passed to the small array deallocator)
@@ -51,8 +51,8 @@ static_assert(offsetof(CombatTreeNodeObject, unk128) == 0x128, "CombatTreeNodeOb
 static_assert(offsetof(CombatTreeNodeObject, unk130) == 0x130, "CombatTreeNodeObject layout");
 static_assert(offsetof(CombatTreeNodeObject, currentNode) == 0x138, "CombatTreeNodeObject layout");
 static_assert(offsetof(CombatTreeNodeObject, unk140) == 0x140, "CombatTreeNodeObject layout");
-static_assert(offsetof(CombatTreeNodeObject, unk148) == 0x148, "CombatTreeNodeObject layout");
-static_assert(offsetof(CombatTreeNodeObject, unk154) == 0x154, "CombatTreeNodeObject layout");
+static_assert(offsetof(CombatTreeNodeObject, status) == 0x148, "CombatTreeNodeObject layout");
+static_assert(offsetof(CombatTreeNodeObject, threadID) == 0x154, "CombatTreeNodeObject layout");
 static_assert(offsetof(CombatTreeNodeObject, behavior) == 0x158, "CombatTreeNodeObject layout");
 static_assert(offsetof(CombatTreeNodeObject, unk160) == 0x160, "CombatTreeNodeObject layout");
 static_assert(offsetof(CombatTreeNodeObject, childrenCapacity) == 0x168, "CombatTreeNodeObject layout");

@@ -82,14 +82,14 @@ BSEventNotifyControl MenuModeChangeListener::ProcessEvent(void* ctx__p) {
         formB = (Struct_1405e80d0_formB*)BGSDefaultObjectManager_GetDefaultObject(0x8c);
         if (ctx->unk08) {
             // Activate branch: create the cache object on first use, then push values to both forms.
-            if (!slotOwner->unk08) {
+            if (!slotOwner->menuModeScope) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 newObj = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, 0);
                 cacheSlotCopy = (Opaque_1405e80d0_cacheSlotCopy*)newObj;
                 if (newObj)
                     _InterlockedIncrement(&g_MenuModeChangeListener_ProcessEvent_int);
-                slotOwner->unk08 = newObj;
+                slotOwner->menuModeScope = newObj;
             }
             onValue = BSAudioUtil_ClampFadeTimeSeconds(fMenuModeFadeOutTime_Audio);
             if (formA) {
@@ -112,11 +112,11 @@ BSEventNotifyControl MenuModeChangeListener::ProcessEvent(void* ctx__p) {
                 InitPointerHolder(offBufB, &formB->unk30);
                 BSSoundCategoryHandle_UnPause(offBufB, 0);
             }
-            oldObj = (Opaque_1405e80d0_cacheSlotCopy*)*(char**)&slotOwner->unk08;
+            oldObj = (Opaque_1405e80d0_cacheSlotCopy*)*(char**)&slotOwner->menuModeScope;
             if (oldObj) {
                 _InterlockedDecrement(&g_MenuModeChangeListener_ProcessEvent_int);
                 operator_delete_sized(oldObj, 1);
-                slotOwner->unk08 = nullptr;
+                slotOwner->menuModeScope = nullptr;
             }
             flagWord = uAudioThreadSleepTimeGameMode_Audio;
         }

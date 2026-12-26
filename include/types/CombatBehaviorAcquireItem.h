@@ -18,12 +18,12 @@ struct CombatBehaviorAcquireItem {
     void* path;                              // 00  // src: GUESS (confidence: high) (CombatPath created to the item, started, updated and released)
     uint32_t itemHandle;                     // 08  // src: GUESS (confidence: medium) (reference handle walked to, then activated to pick the weapon up)
     unsigned char _pad_C[0x4];
-    void* unk10;                             // 10
+    void* itemBaseObject;                    // 10  // src: GUESS (confidence: medium) (compared with the reference base object and used to count items to take)
     float unk18;                             // 18
     unsigned char _pad_1C[0x4];
-    float unk20;                             // 20
-    float unk24;                             // 24
-    float unk28;                             // 28
-    float unk2C;                             // 2C
+    float pickUpTimerStart;                  // 20  // src: GUESS (confidence: medium) (AI timer when the pick-up animation began, paired with 0x24)
+    float pickUpTimerLength;                 // 24  // src: GUESS (confidence: medium) (time of the PickUp animation event; when elapsed the item is activated)
+    float actionTimerStart;                  // 28  // src: GUESS (confidence: medium) (AI timer at start of the delay or pick-up animation being waited out)
+    float actionTimerLength;                 // 2C  // src: GUESS (confidence: medium) (duration of the pick-up delay, then of the pick-up animation)
 };
-static_assert(offsetof(CombatBehaviorAcquireItem, unk2C) == 0x2C, "CombatBehaviorAcquireItem layout");
+static_assert(offsetof(CombatBehaviorAcquireItem, actionTimerLength) == 0x2C, "CombatBehaviorAcquireItem layout");

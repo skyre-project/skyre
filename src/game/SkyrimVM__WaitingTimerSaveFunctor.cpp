@@ -60,12 +60,12 @@ bool SkyrimVM__WaitingTimerSaveFunctor::sub_1409ea950(void* saveStateRaw__p) {
     Struct_1409ea950_state* saveStateRaw /* src: GUESS (medium) */ = (Struct_1409ea950_state*)saveStateRaw__p;
     SkyrimVM__WaitingTimerSaveFunctor* list = stackListRaw;  // src: GUESS (medium) - array of 0x10-byte stack entries, count at +0x10
     Struct_1409ea950_state* state = saveStateRaw;  // src: GUESS (medium) - saver state: flag, stream, offset, max, log
-    unsigned count = list->unk10;  // src: GUESS (medium)
+    unsigned count = list->waitingTimerCount;  // src: GUESS (medium)
     if (!count)
         return true;
-    Struct_1409ea950_entry* entry = (Struct_1409ea950_entry*)list->unk00;  // src: GUESS (medium)
+    Struct_1409ea950_entry* entry = (Struct_1409ea950_entry*)list->waitingTimers;  // src: GUESS (medium)
     char* end = (char*)((Struct_1409ea950_entry_el*)entry)[(unsigned long long)count].unk00;  // src: GUESS (medium)
-    if ((char*)list->unk00 == end)
+    if ((char*)list->waitingTimers == end)
         return true;
     unsigned char pending = state->unk00;  // src: GUESS (medium) - loop continues while set
     do {

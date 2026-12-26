@@ -15,7 +15,7 @@ struct SkyrimScript___A0x967a6c5b__FindExactObjectFunctor {
     virtual ~SkyrimScript___A0x967a6c5b__FindExactObjectFunctor(); // slot 000 (no vtable struct)
 
     clib::BSFixedString scriptName;           // 08  BSFixedString  // src: GUESS (confidence: medium) (compared with each script object's type name to find the exact one)
-    int8_t unk10;                             // 10  std::int8_t
+    int8_t isFound;                           // 10  std::int8_t  // src: GUESS (confidence: high) (set when the script object type name equals scriptName)
     unsigned char _pad_11[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -25,4 +25,4 @@ struct SkyrimScript___A0x967a6c5b__FindExactObjectFunctor {
 
 static_assert(sizeof(SkyrimScript___A0x967a6c5b__FindExactObjectFunctor) == 0x18, "SkyrimScript___A0x967a6c5b__FindExactObjectFunctor layout");
 static_assert(offsetof(SkyrimScript___A0x967a6c5b__FindExactObjectFunctor, scriptName) == 0x08, "SkyrimScript___A0x967a6c5b__FindExactObjectFunctor layout");
-static_assert(offsetof(SkyrimScript___A0x967a6c5b__FindExactObjectFunctor, unk10) == 0x10, "SkyrimScript___A0x967a6c5b__FindExactObjectFunctor layout");
+static_assert(offsetof(SkyrimScript___A0x967a6c5b__FindExactObjectFunctor, isFound) == 0x10, "SkyrimScript___A0x967a6c5b__FindExactObjectFunctor layout");

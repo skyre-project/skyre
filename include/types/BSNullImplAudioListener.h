@@ -48,4 +48,4 @@ static_assert(offsetof(BSNullImplAudioListener, unk20) == 0x20, "BSNullImplAudio
 static_assert(offsetof(BSNullImplAudioListener, unk28) == 0x28, "BSNullImplAudioListener layout");
 static_assert(offsetof(BSNullImplAudioListener, unk30) == 0x30, "BSNullImplAudioListener layout");
 static_assert(offsetof(BSNullImplAudioListener, lastPositionTick) == 0x38, "BSNullImplAudioListener layout");
-static_assert(offsetof(BSNullImplAudioListener, unk3C) == 0x3C, "BSNullImplAudioListener layout");
+static_assert(offsetof(BSNullImplAudioListener, speed) == 0x3C, "BSNullImplAudioListener layout");

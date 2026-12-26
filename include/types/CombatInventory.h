@@ -20,22 +20,22 @@ struct TESShout;  // classhdr: method type
 struct TESForm;  // classhdr: method type
 struct CombatInventory {
     void* unk00;                              // 00
-    unsigned char unk08[0xA8];                // 08
+    unsigned char itemsByCategory[0xA8];      // 08  // src: GUESS (confidence: medium) (seven arrays; AddItem picks one by the item's GetCategory and inserts sorted)
     int64_t unkB0;                            // B0
     unsigned char _pad_B8[0x8];
-    uint32_t unkC0;                           // C0
+    uint32_t rangedWeaponCount;               // C0  // src: GUESS (confidence: high) (count of the array that takes bows and crossbows, paired with ammo)
     unsigned char _pad_C4[0x4];
     int64_t unkC8;                            // C8
     unsigned char _pad_D0[0x8];
-    uint32_t unkD8;                           // D8
+    uint32_t ammoCount;                       // D8  // src: GUESS (confidence: high) (count of the array that takes ammo forms, paired with ranged weapons)
     unsigned char _pad_DC[0x4];
     char* unkE0;                              // E0
     unsigned char _pad_E8[0x8];
-    unsigned char unkF0[0x4];                 // F0
-    uint32_t unkF4;                           // F4
+    unsigned char itemCountMap[0x4];          // F0  // src: GUESS (confidence: medium) (StoreItemData inserts the item's form with its count here)
+    uint32_t itemCountMapCapacity;            // F4  // src: GUESS (confidence: medium) (size of the entry array of the form-to-count table walked in SaveGame)
     uint32_t unkF8;                           // F8
     unsigned char _pad_FC[0x14];
-    void* unk110;                             // 110
+    void* itemCountMapEntries;                // 110  // src: GUESS (confidence: medium) (entry array of the form-to-count table saved as form and count)
     unsigned char desiredEquipment[0x30];     // 118  // src: FO4_PDB (confidence: medium) (CombatInventory::DesiredEquipment)
     unsigned char currentEquipment[0x30];     // 148  // src: FO4_PDB (confidence: medium) (CombatInventory::CurrentEquipment)
     void* equippedItems;                      // 178  // src: GUESS (confidence: high) (equip appends the item with a time here, unequip erases it)

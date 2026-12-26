@@ -28,12 +28,12 @@ struct _A0x025735f6__ActorEquipArguments : public BSScript__IFunctionArguments {
 
     // flat union member was: const _A0x025735f6__ActorEquipArguments_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* baseObject;                         // 08  // src: GUESS (confidence: high) (the sender passes the form of the equipped base object)
+    void* objectRef;                          // 10  // src: GUESS (confidence: high) (the sender passes the equipped object's reference)
     void* unk18;                              // 18
 };
 
 static_assert(sizeof(_A0x025735f6__ActorEquipArguments) == 0x20, "_A0x025735f6__ActorEquipArguments layout");
-static_assert(offsetof(_A0x025735f6__ActorEquipArguments, unk08) == 0x08, "_A0x025735f6__ActorEquipArguments layout");
-static_assert(offsetof(_A0x025735f6__ActorEquipArguments, unk10) == 0x10, "_A0x025735f6__ActorEquipArguments layout");
+static_assert(offsetof(_A0x025735f6__ActorEquipArguments, baseObject) == 0x08, "_A0x025735f6__ActorEquipArguments layout");
+static_assert(offsetof(_A0x025735f6__ActorEquipArguments, objectRef) == 0x10, "_A0x025735f6__ActorEquipArguments layout");
 static_assert(offsetof(_A0x025735f6__ActorEquipArguments, unk18) == 0x18, "_A0x025735f6__ActorEquipArguments layout");

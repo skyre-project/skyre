@@ -31,10 +31,10 @@ unsigned int SkyrimScript___A0x74852251__FindBaseObjVisitor::sub_1409babb0(char*
             break;
         if (node->unk00) {
             ExtraDataList_GetUniqueID(node->unk00, &key16, &out32);
-            unsigned short selfKey = this->unk10;  // src: GUESS (medium)
+            unsigned short selfKey = this->uniqueID;  // src: GUESS (medium)
             keepGoing = (key16 != selfKey);
             if (key16 == selfKey)
-                this->unk08 = list->object;
+                this->foundObject = list->object;
         }
         node = node->unk08;
     }

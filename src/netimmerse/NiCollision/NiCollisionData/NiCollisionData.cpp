@@ -589,12 +589,12 @@ long long NiCollisionData::TestOBBCollisions(float deltaTime /* src: GUESS (medi
     CollisionBvhNode* objA /* src: GUESS (low) */ = (CollisionBvhNode*)this;
     Opaque_140f24010_pThisObj* pThisObj /* name src: FO4_PDB */ = (Opaque_140f24010_pThisObj*)pThisObj__p;
     Struct_140f24010_pOtherObj* pOtherObj /* name src: FO4_PDB */ = (Struct_140f24010_pOtherObj*)pOtherObj__p;
-    NiOBBRoot* rootA = (NiOBBRoot*)objA->unk48;  // src: GUESS (medium)
-    Struct_140f24010_srcA* srcA = (Struct_140f24010_srcA*)objA->unk10;  // src: GUESS (medium)
+    NiOBBRoot* rootA = (NiOBBRoot*)objA->obbRoot;  // src: GUESS (medium)
+    Struct_140f24010_srcA* srcA = (Struct_140f24010_srcA*)objA->sceneObject;  // src: GUESS (medium)
     rootA->deltaTime = deltaTime;
-    *(int*)&rootA->velocity.x = objA->unk24;
-    *(int*)&rootA->velocity.y = objA->unk28;
-    *(int*)&rootA->velocity.z = objA->unk2C;
+    *(int*)&rootA->velocity.x = objA->velocityX;
+    *(int*)&rootA->velocity.y = objA->velocityY;
+    *(int*)&rootA->velocity.z = objA->velocityZ;
     rootA->Transform((NiTransform*)&srcA->unk7C);
     NiOBBRoot* rootB = (NiOBBRoot*)pkTestData->unk48;  // src: GUESS (medium)
     rootB->deltaTime = deltaTime;
@@ -603,8 +603,8 @@ long long NiCollisionData::TestOBBCollisions(float deltaTime /* src: GUESS (medi
     *(int*)&rootB->velocity.z = pkTestData->unk2C;
     rootB->Transform((NiTransform*)&pOtherObj->unk7C);
     // vtable slot 1 of the first root's object; slot has no typed signature in NiOBBRoot_vtbl, so left as a cast
-    return (*(long long (**)(void*, void*, void*, void*, int, int))(*(char**)objA->unk48 + 8))(
-        objA->unk48, pkTestData->unk48, pThisObj, pOtherObj, iMaxDepth, iTestMaxDepth);
+    return (*(long long (**)(void*, void*, void*, void*, int, int))(*(char**)objA->obbRoot + 8))(
+        objA->obbRoot, pkTestData->unk48, pThisObj, pOtherObj, iMaxDepth, iTestMaxDepth);
 }
 
 // sub_140f240d0  name: NiCollisionData::FindOBBCollisions  // src: FO4_PDB (NiCollisionData::FindOBBCollisions, Diaphora partial match (Local affinity, ratio 0.706), agrees with candidate rank 1)
@@ -625,7 +625,7 @@ long long NiCollisionData::FindOBBCollisions(float deltaTime /* src: GUESS (medi
     otherRoot->velocity.z = pkTestData->worldVelocityZ;
     otherRoot->Transform((NiTransform*)&pOtherObj->unk7C);
 
-    // Dispatch reloads this->unk48 after the calls above, so the original loads are kept.
+    // Dispatch reloads this->obbRoot after the calls above, so the original loads are kept.
     return ((long long (*)(void*, void*, long long, long long, long long, char*, int, int, long long))(*(const NiOBBRoot_vtbl**)this->obbRoot)->FindCollisions)(this->obbRoot, pkTestData->obbRoot, pThisRoot, pOtherRoot, pThisObj, (char*)&pOtherObj->unk7C, iMaxDepth, iTestMaxDepth, bCollision);
 }
 

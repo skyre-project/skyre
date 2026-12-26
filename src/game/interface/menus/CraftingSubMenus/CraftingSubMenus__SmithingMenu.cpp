@@ -858,12 +858,12 @@ void CraftingSubMenus__SmithingMenu::SetChosenItem(unsigned idx /* src: GUESS (m
     unsigned cur = self->selectedIndex;  // src: GUESS (medium) (currently selected index)
     if (cur < arr->size)
         arr->data[(size_t)cur * 0x30 + 0x2a] = 0;  // clear the flag on the previously selected entry
-    Owner_140925f70* old = (Owner_140925f70*)self->unk160;  // src: GUESS (medium) (owned helper, released below)
+    Owner_140925f70* old = (Owner_140925f70*)self->chosenEntryData;  // src: GUESS (medium) (owned helper, released below)
     if (old) {
         ((void (*)(void* self))InventoryEntryData_dtor)(old);
         ((void (*)(void* block, unsigned long long size))operator_delete_sized)(old, 0x18);
     }
-    self->unk160 = 0;
+    self->chosenEntryData = 0;
     self->selectedIndex = 0xffffffff;
     if (idx < arr->size) {
         size_t off = (size_t)idx * 0x30;  // src: GUESS (high) (entry stride 0x30)
@@ -876,12 +876,12 @@ void CraftingSubMenus__SmithingMenu::SetChosenItem(unsigned idx /* src: GUESS (m
         if (v != 0xffffffff &&
             *(float*)(d + off + 0x24) - *(float*)(d + off + 0x20) >= 1.0f) {
             Helper* h = new Helper(*(void**)(arr->data + (size_t)self->selectedIndex * 0x30));  // src: GUESS (medium) (helper wrapping the entry)
-            self->unk160 = (InventoryEntryData*)h;
+            self->chosenEntryData = (InventoryEntryData*)h;
             Struct_140925f70_pp* pp = (Struct_140925f70_pp*)*(void***)&((Struct_140925f70_h*)h)->unk08;  // src: GUESS (low) (cached node pointer)
             ExtraDataList* n;  // src: GUESS (low) (node used for the update)
             if (!pp || (n = (ExtraDataList*)pp->unk00) == 0) {
                 n = (ExtraDataList*)new Node();
-                ItemChange_AddExtraDataHead(self->unk160, n, true);
+                ItemChange_AddExtraDataHead(self->chosenEntryData, n, true);
             }
             Struct_140925f70_e* e = (Struct_140925f70_e*)(arr->data + (size_t)self->selectedIndex * 0x30);  // src: GUESS (medium) (selected entry)
             float a = e->unk1C;  // src: GUESS (low) (range end)
@@ -927,7 +927,7 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
             continue;
 
         Struct_1409217e0_form* form = (Struct_1409217e0_form*)*entry;
-        if ((unsigned int)form->unk1A != a1->unk158)
+        if ((unsigned int)form->unk1A != a1->itemFormType)
             goto destroy_entry;
 
         char* found = nullptr;
@@ -935,9 +935,9 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
         unsigned int hash1;
         BSCRC32_CRC_4Bytes(&hash1, formId);
 
-        ScatterNode* table = (ScatterNode*)a1->unk140;
+        ScatterNode* table = (ScatterNode*)a1->recipesEntries;
         if (table) {
-            ScatterNode* node = &table[hash1 & (a1->unk124 - 1)];
+            ScatterNode* node = &table[hash1 & (a1->recipesCapacity - 1)];
             if (node->next != nullptr) {
                 while (true) {
                     if (node->key == formId) {
@@ -947,7 +947,7 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
                         break;
                     }
                     node = node->next;
-                    if (node == (ScatterNode*)a1->unk130)
+                    if (node == (ScatterNode*)a1->recipesSentinel)
                         break;
                 }
             }
@@ -971,17 +971,17 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
             unsigned int hash2;
             BSCRC32_CRC_4Bytes(&hash2, subFormId);
 
-            ScatterNode* table2 = (ScatterNode*)a1->unk140;
+            ScatterNode* table2 = (ScatterNode*)a1->recipesEntries;
             if (!table2)
                 goto destroy_entry;
 
-            ScatterNode* node2 = &table2[hash2 & (a1->unk124 - 1)];
+            ScatterNode* node2 = &table2[hash2 & (a1->recipesCapacity - 1)];
             if (!node2->next)
                 goto destroy_entry;
 
             while (node2->key != subFormId) {
                 node2 = node2->next;
-                if (node2 == (ScatterNode*)a1->unk130)
+                if (node2 == (ScatterNode*)a1->recipesSentinel)
                     goto check_found;
             }
             found = node2->val;

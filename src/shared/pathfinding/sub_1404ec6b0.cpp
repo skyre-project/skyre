@@ -57,7 +57,7 @@ LABEL_9:
     bool done;  // src: GUESS (high) (poll callback result)
     do {
         done = sub_1404ec7e0(self);
-        if (self->unk158) {
+        if (self->isOnTaskletThread) {
             if (++spins == 0x32) {
                 spins = 0;
                 Sleep(1);

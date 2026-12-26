@@ -29,15 +29,15 @@ struct CombatState {
     float unk18;                              // 18  src: SHAPE (gap member)
     float unk1C;                              // 1C  src: SHAPE (gap member)
     float unk20;                              // 20  src: SHAPE (gap member)
-    float unk24;                              // 24  src: SHAPE (gap member)
+    float lastAttackTime;                     // 24  src: SHAPE (gap member)  // src: GUESS (confidence: medium) (age of it is mapped to the last attack time bonus of the ranged attack score)
     float unk28;                              // 28  src: SHAPE (gap member)
-    float unk2C;                              // 2C  src: SHAPE (gap member)
+    float attackDialogueTimerStart;           // 2C  src: SHAPE (gap member)  // src: GUESS (confidence: high) (timer for how long ago an attack, bash or block line was said)
     unsigned char _pad_30[0x4];
-    float unk34;                              // 34  src: SHAPE (gap member)
+    float tauntDialogueTimerStart;            // 34  src: SHAPE (gap member)  // src: GUESS (confidence: high) (timer of the taunt line, restarted in Update with a random delay)
     float unk38;                              // 38  src: SHAPE (gap member)
-    float unk3C;                              // 3C  src: SHAPE (gap member)
+    float bleedoutDialogueTimerStart;         // 3C  src: SHAPE (gap member)  // src: GUESS (confidence: high) (timer for how long ago the bleedout line was said)
     unsigned char _pad_40[0x4];
-    float unk44;                              // 44  src: SHAPE (gap member)
+    float fleeDialogueTimerStart;             // 44  src: SHAPE (gap member)  // src: GUESS (confidence: high) (timer for how long ago the flee line was said)
     unsigned char _pad_48[0x4];
     float unk4C;                              // 4C  src: SHAPE (gap member)
     clib::BSTArray<void*> anticipatedThreats; // 50  src: GUESS (confidence: medium) (filled by CombatThreatMap::FindAnticipatedThreats)
@@ -96,13 +96,13 @@ static_assert(offsetof(CombatState, unk14) == 0x14, "CombatState layout");
 static_assert(offsetof(CombatState, unk18) == 0x18, "CombatState layout");
 static_assert(offsetof(CombatState, unk1C) == 0x1C, "CombatState layout");
 static_assert(offsetof(CombatState, unk20) == 0x20, "CombatState layout");
-static_assert(offsetof(CombatState, unk24) == 0x24, "CombatState layout");
+static_assert(offsetof(CombatState, lastAttackTime) == 0x24, "CombatState layout");
 static_assert(offsetof(CombatState, unk28) == 0x28, "CombatState layout");
-static_assert(offsetof(CombatState, unk2C) == 0x2C, "CombatState layout");
-static_assert(offsetof(CombatState, unk34) == 0x34, "CombatState layout");
+static_assert(offsetof(CombatState, attackDialogueTimerStart) == 0x2C, "CombatState layout");
+static_assert(offsetof(CombatState, tauntDialogueTimerStart) == 0x34, "CombatState layout");
 static_assert(offsetof(CombatState, unk38) == 0x38, "CombatState layout");
-static_assert(offsetof(CombatState, unk3C) == 0x3C, "CombatState layout");
-static_assert(offsetof(CombatState, unk44) == 0x44, "CombatState layout");
+static_assert(offsetof(CombatState, bleedoutDialogueTimerStart) == 0x3C, "CombatState layout");
+static_assert(offsetof(CombatState, fleeDialogueTimerStart) == 0x44, "CombatState layout");
 static_assert(offsetof(CombatState, unk4C) == 0x4C, "CombatState layout");
 static_assert(offsetof(CombatState, anticipatedThreats) == 0x50, "CombatState layout");
 static_assert(offsetof(CombatState, unk68) == 0x68, "CombatState layout");

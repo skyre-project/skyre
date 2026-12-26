@@ -153,7 +153,7 @@ static_assert(offsetof(NiBSplineCompFloatInterpolator, pad14) == 0x14, "NiBSplin
 static_assert(offsetof(NiBSplineCompFloatInterpolator, startTime) == 0x18, "NiBSplineCompFloatInterpolator layout");
 static_assert(offsetof(NiBSplineCompFloatInterpolator, endTime) == 0x1C, "NiBSplineCompFloatInterpolator layout");
 static_assert(offsetof(NiBSplineCompFloatInterpolator, splineData) == 0x20, "NiBSplineCompFloatInterpolator layout");
-static_assert(offsetof(NiBSplineCompFloatInterpolator, unk28) == 0x28, "NiBSplineCompFloatInterpolator layout");
+static_assert(offsetof(NiBSplineCompFloatInterpolator, basisData) == 0x28, "NiBSplineCompFloatInterpolator layout");
 static_assert(offsetof(NiBSplineCompFloatInterpolator, floatValue) == 0x30, "NiBSplineCompFloatInterpolator layout");
 static_assert(offsetof(NiBSplineCompFloatInterpolator, floatCPHandle) == 0x34, "NiBSplineCompFloatInterpolator layout");
 static_assert(offsetof(NiBSplineCompFloatInterpolator, compactOffset) == 0x38, "NiBSplineCompFloatInterpolator layout");

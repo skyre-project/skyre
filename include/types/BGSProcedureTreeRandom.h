@@ -55,11 +55,11 @@ struct BGSProcedureTreeRandom : public BGSTypedItem {
     // flat union member was: const BGSProcedureTreeRandom_vtbl* vtbl;      // classhdr: vtable access
 
     unsigned char _pad_8[0x8];
-    uint64_t unk10;                           // 10  std::uint64_t
+    uint64_t children;                        // 10  std::uint64_t  // src: GUESS (confidence: high) (indexed to get the child item that is processed next)
     unsigned char _pad_18[0x8];
-    uint32_t unk20;                           // 20  std::uint32_t
+    uint32_t childCount;                      // 20  std::uint32_t  // src: GUESS (confidence: high) (sizes the order array of child indices when the run state is created)
     unsigned char _pad_24[0x4];
-    uint8_t unk28;                            // 28  std::uint8_t
+    uint8_t isRepeating;                      // 28  std::uint8_t  // src: GUESS (confidence: medium) (bit 0 set starts a new permutation when all children are done, not a finish)
     unsigned char _pad_29[0x7];
     uint8_t tryEachBeforeRepeating;           // 30  std::uint8_t  // src: FO4_PDB +0x30 (old: unk30)
     unsigned char _pad_31[0x7];
@@ -71,7 +71,7 @@ struct BGSProcedureTreeRandom : public BGSTypedItem {
 };
 
 static_assert(sizeof(BGSProcedureTreeRandom) == 0x38, "BGSProcedureTreeRandom layout");
-static_assert(offsetof(BGSProcedureTreeRandom, unk10) == 0x10, "BGSProcedureTreeRandom layout");
-static_assert(offsetof(BGSProcedureTreeRandom, unk20) == 0x20, "BGSProcedureTreeRandom layout");
-static_assert(offsetof(BGSProcedureTreeRandom, unk28) == 0x28, "BGSProcedureTreeRandom layout");
+static_assert(offsetof(BGSProcedureTreeRandom, children) == 0x10, "BGSProcedureTreeRandom layout");
+static_assert(offsetof(BGSProcedureTreeRandom, childCount) == 0x20, "BGSProcedureTreeRandom layout");
+static_assert(offsetof(BGSProcedureTreeRandom, isRepeating) == 0x28, "BGSProcedureTreeRandom layout");
 static_assert(offsetof(BGSProcedureTreeRandom, tryEachBeforeRepeating) == 0x30, "BGSProcedureTreeRandom layout");

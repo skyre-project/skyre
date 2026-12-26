@@ -280,7 +280,7 @@ LABEL_47:
     curCost = st.c;
 LABEL_48:
     *(long long*)&outState->triangle = st.nav;
-    outState->unk10 = curCost;
+    outState->edgeIndex = curCost;
     outState->triangleIndex = st.tri;
     outState->posX = st.pos[0];
     outState->posZ = st.pos[2];
@@ -289,7 +289,7 @@ LABEL_48:
         unsigned tri2 = outState->triangleIndex;  // src: GUESS (medium)
         BSNavmesh* nav2 = (BSNavmesh*)outState->triangle;  // src: GUESS (medium)
         t = tgt[2];
-        outState->unk10 = 0xFFFFFFFF;
+        outState->edgeIndex = 0xFFFFFFFF;
         BSNavmesh_ComputeTriangleZForLocation(nav2, tri2, tgt, &t);
         outState->posX = tgt[0];
         outState->posZ = t;

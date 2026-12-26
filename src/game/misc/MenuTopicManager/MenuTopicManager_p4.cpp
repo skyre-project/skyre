@@ -125,9 +125,9 @@ void MenuTopicManager::ProcessCurrentTopic(char skipOwner /* src: GUESS (low) */
             }
         }
         {
-            TESTopicInfo* topicInfo = (TESTopicInfo*)selNode->unk30;  // src: GUESS (low)
+            TESTopicInfo* topicInfo = (TESTopicInfo*)selNode->topicInfo;  // src: GUESS (low)
             TESTopicInfo* rootInfo = 0;  // src: GUESS (confidence: low) (read off the code: rootInfo -> TESTopicInfo)
-            if (selNode->unk10)
+            if (selNode->hasLinkedTopics)
                 rootInfo = topicInfo;
             self->rootTopicInfo = rootInfo;
             if (topicInfo) {
@@ -157,7 +157,7 @@ void MenuTopicManager::ProcessCurrentTopic(char skipOwner /* src: GUESS (low) */
         if (!skipOwner)
             ownerNode = selNodeObj;
         if (ownerNode) {
-            s64* dataPtr = (s64*)ownerNode->unk40;
+            s64* dataPtr = (s64*)ownerNode->currentResponse;
             if (dataPtr) {
                 if (*dataPtr && !forceFlag) {
                     g_MenuTopicManager_flag_3 = 1;

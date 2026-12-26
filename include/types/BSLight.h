@@ -47,7 +47,7 @@ struct BSLight : public NiRefObject {
     float luminance;                          // 10
     float lodDimmer;                          // 14
     clib::BV_BSLight_geomList geomList;       // 18  NodeListT<NiPointer<BSTriShape>> (view: our accesses)
-    uint64_t unk038;                          // 38  std::uint64_t
+    uint64_t lensFlareFrames;                 // 38  std::uint64_t  // src: GUESS (confidence: medium) (read as the pair of last seen frame and consecutive frame count for the lens flare)
     uint32_t lensFlareIndex;                  // 40  std::uint32_t  // src: FO4_PDB +0x40 (old: unk040)
     bool pointLight;                          // 44
     bool ambientLight;                        // 45
@@ -112,7 +112,7 @@ static_assert(offsetof(BSLight, unk0C) == 0x0C, "BSLight layout");
 static_assert(offsetof(BSLight, luminance) == 0x10, "BSLight layout");
 static_assert(offsetof(BSLight, lodDimmer) == 0x14, "BSLight layout");
 static_assert(offsetof(BSLight, geomList) == 0x18, "BSLight layout");
-static_assert(offsetof(BSLight, unk038) == 0x38, "BSLight layout");
+static_assert(offsetof(BSLight, lensFlareFrames) == 0x38, "BSLight layout");
 static_assert(offsetof(BSLight, lensFlareIndex) == 0x40, "BSLight layout");
 static_assert(offsetof(BSLight, pointLight) == 0x44, "BSLight layout");
 static_assert(offsetof(BSLight, ambientLight) == 0x45, "BSLight layout");

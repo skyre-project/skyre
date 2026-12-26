@@ -89,10 +89,10 @@ extern "C" GASFunctionRef* sub_140da9250(GASFunctionRef* constructor, GASGlobalC
     }
     GASObject* flashGeomPackage = globalContext->FlashGeomPackage;
     *(unsigned char*)&propertyFlags = 0;
-    char* vt = (char*)flashGeomPackage->unk20;
+    char* vt = (char*)flashGeomPackage->objectInterfaceVtable;
     unsigned char* value = GASValue_ctor_0baa0((unsigned char*)v20, constructor);
     (*(void (**)(void*, void*, void*, void*, void*))(vt + 0x50))(
-        (char*)&globalContext->FlashGeomPackage->unk20, &stringContext, (long long*)globalContext + 0x11, value, &propertyFlags);
+        (char*)&globalContext->FlashGeomPackage->objectInterfaceVtable, &stringContext, (long long*)globalContext + 0x11, value, &propertyFlags);
     GASValue_dtor((char*)v20);
     if (rectangleProto) {
         unsigned unk10 = rectangleProto->unk10;

@@ -11,7 +11,7 @@
 
 
 struct LocationDiscoveryEventSource {
-    int64_t unk00;                            // 00  std::int64_t
+    int64_t listeners;                        // 00  std::int64_t  // src: GUESS (confidence: medium) (data of the 8-byte element array that RemoveRange shifts down)
     unsigned char _pad_8[0x8];
     int32_t listenerCount;                    // 10  std::int32_t  // src: GUESS (confidence: medium) +0x10 (old: unk10)
     unsigned char _pad_14[0x3C];
@@ -20,6 +20,6 @@ struct LocationDiscoveryEventSource {
 };
 
 static_assert(sizeof(LocationDiscoveryEventSource) == 0x58, "LocationDiscoveryEventSource layout");
-static_assert(offsetof(LocationDiscoveryEventSource, unk00) == 0x00, "LocationDiscoveryEventSource layout");
+static_assert(offsetof(LocationDiscoveryEventSource, listeners) == 0x00, "LocationDiscoveryEventSource layout");
 static_assert(offsetof(LocationDiscoveryEventSource, listenerCount) == 0x10, "LocationDiscoveryEventSource layout");
 static_assert(offsetof(LocationDiscoveryEventSource, unk50) == 0x50, "LocationDiscoveryEventSource layout");

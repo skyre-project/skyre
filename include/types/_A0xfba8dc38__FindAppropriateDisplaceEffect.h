@@ -28,13 +28,13 @@ struct _A0xfba8dc38__FindAppropriateDisplaceEffect : public MagicTarget__ForEach
 
     // flat union member was: const _A0xfba8dc38__FindAppropriateDisplaceEffect_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
-    void* unk10;                              // 10
-    bool unk18;                               // 18
+    void* displacementSpell;                  // 08  // src: GUESS (confidence: high) (set from the effect's displacementSpell; matched against active spells)
+    void* sourceSpell;                        // 10  // src: GUESS (confidence: high) (set from the effect's own spell; matched against addiction items)
+    bool hasMatch;                            // 18  // src: GUESS (confidence: high) (Accept stores whether a matching effect was found)
     unsigned char _pad_19[0x7];
 };
 
 static_assert(sizeof(_A0xfba8dc38__FindAppropriateDisplaceEffect) == 0x20, "_A0xfba8dc38__FindAppropriateDisplaceEffect layout");
-static_assert(offsetof(_A0xfba8dc38__FindAppropriateDisplaceEffect, unk08) == 0x08, "_A0xfba8dc38__FindAppropriateDisplaceEffect layout");
-static_assert(offsetof(_A0xfba8dc38__FindAppropriateDisplaceEffect, unk10) == 0x10, "_A0xfba8dc38__FindAppropriateDisplaceEffect layout");
-static_assert(offsetof(_A0xfba8dc38__FindAppropriateDisplaceEffect, unk18) == 0x18, "_A0xfba8dc38__FindAppropriateDisplaceEffect layout");
+static_assert(offsetof(_A0xfba8dc38__FindAppropriateDisplaceEffect, displacementSpell) == 0x08, "_A0xfba8dc38__FindAppropriateDisplaceEffect layout");
+static_assert(offsetof(_A0xfba8dc38__FindAppropriateDisplaceEffect, sourceSpell) == 0x10, "_A0xfba8dc38__FindAppropriateDisplaceEffect layout");
+static_assert(offsetof(_A0xfba8dc38__FindAppropriateDisplaceEffect, hasMatch) == 0x18, "_A0xfba8dc38__FindAppropriateDisplaceEffect layout");

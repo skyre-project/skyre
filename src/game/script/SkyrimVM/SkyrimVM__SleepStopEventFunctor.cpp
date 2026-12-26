@@ -32,7 +32,7 @@ char SkyrimVM__SleepStopEventFunctor::sub_1409e7b30(void* out__p) {
     BSTArray_T_SetSize(out, 1);
     Variant variant;  // src: GUESS (medium)
     variant.d[0] = 5;
-    variant.d[1] = (this->unk08 != 0) ? 1ULL : 0ULL;
+    variant.d[1] = (this->isInterrupted != 0) ? 1ULL : 0ULL;
     BSScript_Variable_Assign(((Struct_1409e7b30_out*)out)->unk08, variant.d);
     return 1;
 }

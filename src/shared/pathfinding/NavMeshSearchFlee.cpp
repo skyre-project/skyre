@@ -965,15 +965,15 @@ allocate_node: {
     NavSearchNodePage* newNodeVal = newNode;  // src: GUESS (medium)
     node = (Struct_1404ecf40_node*)newNode;
     newNode->costs = 0;
-    newNode->unk08 = queryVal;
-    newNode->unk10 = queryFlags;
+    newNode->navMesh = queryVal;
+    newNode->triangle = queryFlags;
     newNode->posX = qx;
     newNode->posY = qy;
     newNode->posZ = qz;
     newNode->unk48 = 0;
     newNode->prevLink = 0;
     newNode->nextNode = 0;
-    newNode->unk40 = key;
+    newNode->nodeKey = key;
     char insertedFlag;  // src: GUESS (low)
     ((bool (*)(long long param_1, long long* param_2, long long* param_3, char* param_4))BSTScatterTable_InsertOrAssign_e8cf0)((unsigned long long)&((Struct_1404ecf40_self*)self)->unk48[0], (long long*)&keyCopy, (long long*)&newNodeVal, &insertedFlag);
     status = 0;

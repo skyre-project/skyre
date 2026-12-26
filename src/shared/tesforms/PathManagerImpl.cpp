@@ -707,9 +707,9 @@ unsigned int PathManagerImpl::GetRayCastPathToNavmesh(u64* keyPtr /* src: GUESS 
         unsigned long long key = *keyPtr;  // src: GUESS (medium)
         int hashIdx;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hashIdx, key);
-        char* table = (char*)self->unk10C0;  // src: GUESS (medium)
+        char* table = (char*)self->dataMapEntries;  // src: GUESS (medium)
         if (table) {
-            unsigned long long mask = (unsigned)(self->unk10A4 - 1);  // src: GUESS (medium)
+            unsigned long long mask = (unsigned)(self->dataMapCapacity - 1);  // src: GUESS (medium)
             mask &= (unsigned)hashIdx;
             Struct_1411f5f80_entry* entry = (Struct_1411f5f80_entry*)(table + 0x18 * mask);  // src: GUESS (medium)
             if (((char*)entry)[0x10] != 0) {
@@ -724,7 +724,7 @@ unsigned int PathManagerImpl::GetRayCastPathToNavmesh(u64* keyPtr /* src: GUESS 
                         break;
                     }
                     entry = (Struct_1411f5f80_entry*)entry->unk10;
-                    if ((char*)entry == (char*)self->unk10B0) break;
+                    if ((char*)entry == (char*)self->dataMapSentinel) break;
                 }
             }
         }
@@ -849,13 +849,13 @@ char PathManagerImpl::CancelCurrentPathsAndPause() {
     PathManagerImpl* self /* src: GUESS (high) */ = this;
     try {
         char outBuf;  // src: GUESS (low) output of sub_1411f7070
-        Struct_1411f6330_recLock* recLock = (Struct_1411f6330_recLock*)&self->unk40;  // src: GUESS (medium) lock at +0x40
+        Struct_1411f6330_recLock* recLock = (Struct_1411f6330_recLock*)&self->stateLock;  // src: GUESS (medium) lock at +0x40
         char* recLockSaved = (char*)recLock;  // src: GUESS (low)
-        BSRecursiveLock_Lock(&self->unk40, 0);
+        BSRecursiveLock_Lock(&self->stateLock, 0);
         BSWin32TaskletManager* mgr = BSTaskletManager_QInstance();  // src: GUESS (low)
         BSTaskletManager_CloseTaskGroup(mgr, self);
         ((char*)self)[0x3c] = 1;
-        char* owner = self->unk00;  // src: GUESS (medium)
+        char* owner = self->taskGroupData;  // src: GUESS (medium)
         if (owner && !owner[8])
             ((BSTaskletGroupData*)owner)->WaitForCompletion(false);
         sub_1411f6910(self);
@@ -864,20 +864,20 @@ char PathManagerImpl::CancelCurrentPathsAndPause() {
         ClearDataMapFunctor_call(&self->unk10A0, &outBuf, 0);
         if (lock1090)
             BSReadWriteLock_UnlockForWrite(lock1090);
-        ++self->unk48;
+        ++self->pauseCount;
         self->state = 1;
         unsigned spinCount = 0;  // src: GUESS (medium)
-        BSRecursiveLock_Lock(&self->unk30, 0);
-        if (self->unk38) {
+        BSRecursiveLock_Lock(&self->runningTaskLock, 0);
+        if (self->runningTaskCount) {
             do {
                 _mm_lfence();
-                if (self->unk30 == GetCurrentThreadId()) {
-                    if (self->unk34 == 1) {
-                        self->unk30 = 0;
+                if (self->runningTaskLock == GetCurrentThreadId()) {
+                    if (self->runningTaskLockCount == 1) {
+                        self->runningTaskLock = 0;
                         _mm_mfence();
-                        _InterlockedCompareExchange((volatile long*)&self->unk34, 0, 1);
+                        _InterlockedCompareExchange((volatile long*)&self->runningTaskLockCount, 0, 1);
                     } else {
-                        _InterlockedDecrement((volatile long*)&self->unk34);
+                        _InterlockedDecrement((volatile long*)&self->runningTaskLockCount);
                     }
                 }
                 DWORD sleepMs;  // src: GUESS (high) backoff delay
@@ -890,19 +890,19 @@ char PathManagerImpl::CancelCurrentPathsAndPause() {
                 Sleep(sleepMs);
                 DWORD threadId = GetCurrentThreadId();  // src: GUESS (medium)
                 _mm_lfence();
-                if (self->unk30 == threadId) {
-                    _InterlockedIncrement((volatile long*)&self->unk34);
+                if (self->runningTaskLock == threadId) {
+                    _InterlockedIncrement((volatile long*)&self->runningTaskLockCount);
                 } else {
                     unsigned innerSpin = 0;  // src: GUESS (medium)
                     DWORD sleepArg;  // src: GUESS (low)
-                    if (_InterlockedCompareExchange((volatile long*)&self->unk34, 1, 0)) {
+                    if (_InterlockedCompareExchange((volatile long*)&self->runningTaskLockCount, 1, 0)) {
                         _mm_pause();
-                        if (_InterlockedCompareExchange((volatile long*)&self->unk34, 1, 0)) {
+                        if (_InterlockedCompareExchange((volatile long*)&self->runningTaskLockCount, 1, 0)) {
                         LABEL_18:
                             ++innerSpin;
                             for (sleepArg = 0;; sleepArg = 1) {
                                 Sleep(sleepArg);
-                                if (!_InterlockedCompareExchange((volatile long*)&self->unk34, 1, 0))
+                                if (!_InterlockedCompareExchange((volatile long*)&self->runningTaskLockCount, 1, 0))
                                     break;
                                 if (innerSpin < 0x2710)
                                     goto LABEL_18;
@@ -910,21 +910,21 @@ char PathManagerImpl::CancelCurrentPathsAndPause() {
                         }
                         _mm_lfence();
                     }
-                    self->unk30 = threadId;
+                    self->runningTaskLock = threadId;
                     _mm_sfence();
                 }
-            } while (self->unk38);
+            } while (self->runningTaskCount);
             recLock = (Struct_1411f6330_recLock*)recLockSaved;
         }
         self->state = 2;
         _mm_lfence();
-        if (self->unk30 == GetCurrentThreadId()) {
-            if (self->unk34 == 1) {
-                self->unk30 = 0;
+        if (self->runningTaskLock == GetCurrentThreadId()) {
+            if (self->runningTaskLockCount == 1) {
+                self->runningTaskLock = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&self->unk34, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&self->runningTaskLockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&self->unk34);
+                _InterlockedDecrement((volatile long*)&self->runningTaskLockCount);
             }
             recLock = (Struct_1411f6330_recLock*)recLockSaved;
         }

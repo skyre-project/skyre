@@ -14,10 +14,10 @@ struct Struct_1409928f0;
 struct UIMessageQueueNode {
     void* payload;                            // 00  // src: GUESS (confidence: medium) +0x0 (old: unk00)
     Struct_1409928f0* next;                   // 08  // src: GUESS (confidence: medium) +0x8 (old: unk08)
-    void* unk10;                              // 10
+    void* compiler;                           // 10  // src: GUESS (confidence: high) (passed as the compiler argument of Script CompileAndRun)
 };
 
 static_assert(sizeof(UIMessageQueueNode) == 0x18, "UIMessageQueueNode layout");
 static_assert(offsetof(UIMessageQueueNode, payload) == 0x00, "UIMessageQueueNode layout");
 static_assert(offsetof(UIMessageQueueNode, next) == 0x08, "UIMessageQueueNode layout");
-static_assert(offsetof(UIMessageQueueNode, unk10) == 0x10, "UIMessageQueueNode layout");
+static_assert(offsetof(UIMessageQueueNode, compiler) == 0x10, "UIMessageQueueNode layout");

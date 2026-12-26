@@ -240,7 +240,7 @@ bool Movie::Update(long long a2 /* src: GUESS (low) */, char forceContinue /* sr
                 sub_14100e460(BSGraphics_gRenderer, ((void**)player->unk38)[player->unk0C - 1]);
             }
             player->unk0C = 0;
-            if (copyOk) ++((*(int*)&movie->unk14));
+            if (copyOk) ++((*(int*)&movie->copiedFrameCount));
             BinkNextFrame(movie->binkHandle);
             ++((*(int*)&movie->decodedFrameCount));
         }

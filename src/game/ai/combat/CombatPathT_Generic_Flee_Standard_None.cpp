@@ -246,8 +246,8 @@ void* CombatPathT_Generic_Flee_Standard_None::CreatePathingRequest_1408a4600() {
         // copy the request parameters from ((char*)this) into the new object
         request->unk118 = (this->unk40);
         request->unk11C = this->unk44;
-        request->unk120 = this->unk48;
-        request->unk124 = this->unk4C;
+        request->unk120 = this->retreatCenterZ;
+        request->unk124 = this->retreatRadius;
         request->unk128 = this->unk50;
         _mm_storeu_si128((__m128i*)&request->unk130, _mm_loadu_si128((const __m128i*)((Struct_1408a42b0_this*)this)->unk58));
     } else {

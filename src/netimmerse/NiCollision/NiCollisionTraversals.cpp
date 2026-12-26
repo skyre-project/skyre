@@ -723,7 +723,7 @@ int NiCollisionTraversals::FindCollisionDataAndCollisions(float f /* src: GUESS 
     NiCollisionTarget* listA = ctxA->unk10;  // src: GUESS (medium)
     if (listA->listNode == nullptr &&
         ((void* (*)(void*))(((void**)listA->vtable))[3])(listA) != 0) {
-        unsigned countA = listA->unk122;  // src: GUESS (medium)
+        unsigned countA = listA->childCount;  // src: GUESS (medium)
         unsigned indexA = 0;  // src: GUESS (medium)
         // Start from the list head; if the cursor sentinel is found, begin at its saved index.
         Struct_140f21980_itemA* itemA = (Struct_140f21980_itemA*)((void* (*)(void*))(((void**)listA->vtable))[2])(listA);  // src: GUESS (medium)
@@ -758,7 +758,7 @@ int NiCollisionTraversals::FindCollisionDataAndCollisions(float f /* src: GUESS 
     NiCollisionTarget* listB = ctxB->unk10;  // src: GUESS (medium)
     if (listB->listNode != nullptr) return 0;
     if (((void* (*)(void*))(((void**)listB->vtable))[3])(listB) == 0) return 0;
-    unsigned countB = listB->unk122;  // src: GUESS (medium)
+    unsigned countB = listB->childCount;  // src: GUESS (medium)
     unsigned indexB = 0;  // src: GUESS (medium)
     Struct_140f21980_itemB* itemB = (Struct_140f21980_itemB*)((void* (*)(void*))(((void**)listB->vtable))[2])(listB);  // src: GUESS (medium)
     if (itemB) {

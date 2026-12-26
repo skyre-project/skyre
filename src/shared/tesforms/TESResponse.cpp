@@ -273,42 +273,42 @@ void TESResponse::Load(TESFile* rec /* src: GUESS (high) */) {
 TESIdleForm* TESResponse::InitItem(TESTopicInfo* nameArg /* src: GUESS (low) */) {
     SKD_FN(1403ecb10);
     TESResponse* record /* src: GUESS (medium) */ = this;
-    unsigned formID /* name src: FO4_PDB */ = *(int*)&record->unk08;  // name was: formId (GUESS medium)
+    unsigned formID /* name src: FO4_PDB */ = *(int*)&record->topic;  // name was: formId (GUESS medium)
     if (formID) {
         if (nameArg) {
             TESFile* fileHandle = TESForm_GetFile(nameArg, -1);  // src: GUESS (medium) [retyped fileHandle -> TESFile: GUESS (confidence: low), read off the code]
             TESForm_AddCompileIndex((TESForm*)&formID, fileHandle);
             TESForm* form = TESForm_GetFormByNumericID(formID);  // src: GUESS (medium)
             long long castResult = (long long)RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420de338, 0);  // src: GUESS (medium)
-            record->unk08 = castResult;
+            record->topic = castResult;
             if (!castResult)
                 ResponseWarn(str_TESTopic, nameArg, formID);
         }
     }
-    formID = *(int*)&record->unk18;
+    formID = *(int*)&record->sound;
     if (formID) {
         if (nameArg) {
             TESFile* fileHandle = TESForm_GetFile(nameArg, -1);  // src: GUESS (medium)
             TESForm_AddCompileIndex((TESForm*)&formID, fileHandle);
             long long soundForm = (long long)BGSAudio_GetSoundDescriptor_59a10(formID);  // src: GUESS (low)
-            record->unk18 = soundForm;
+            record->sound = soundForm;
             if (!soundForm)
                 ResponseWarn(str_Sound_copy2, nameArg, formID);
         }
     }
-    formID = *(int*)&record->unk30;
+    formID = *(int*)&record->speakerIdle;
     if (formID) {
         if (nameArg) {
             TESFile* fileHandle = TESForm_GetFile(nameArg, -1);  // src: GUESS (medium)
             TESForm_AddCompileIndex((TESForm*)&formID, fileHandle);
             TESForm* form = TESForm_GetFormByNumericID(formID);  // src: GUESS (medium)
             long long castResult = (long long)RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420dfd60, 0);  // src: GUESS (medium)
-            record->unk30 = castResult;
+            record->speakerIdle = castResult;
             if (!castResult)
                 ResponseWarn(str_SpeakerIdle, nameArg, formID);
         }
     }
-    formID = *(int*)&record->unk38;
+    formID = *(int*)&record->listenerIdle;
     long long returnValue = formID;  // src: GUESS (medium)
     if (formID) {
         if (nameArg) {
@@ -316,7 +316,7 @@ TESIdleForm* TESResponse::InitItem(TESTopicInfo* nameArg /* src: GUESS (low) */)
             TESForm_AddCompileIndex((TESForm*)&formID, fileHandle);
             TESForm* form = TESForm_GetFormByNumericID(formID);  // src: GUESS (medium)
             returnValue = (long long)RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420dfd60, 0);  // src: GUESS (low)
-            record->unk38 = returnValue;
+            record->listenerIdle = returnValue;
             if (!returnValue)
                 returnValue = ResponseWarn(str_ListenerIdle, nameArg, formID);  // src: GUESS (low)
         }
@@ -394,7 +394,7 @@ void TESResponse::GetAudioFilename(char* dst /* src: GUESS (high) */, void* form
     TESResponse* response /* src: GUESS (medium) */ = this;
     Struct_1403ed000_form* form /* src: GUESS (medium) */ = (Struct_1403ed000_form*)form__p;
     if (form) {
-        unsigned int count = response->unk10;  // src: GUESS (medium)
+        unsigned int count = response->responseNumber;  // src: GUESS (medium)
         if (count)
             crt_sprintf_s_18990(dst, 0x104, "%08X_%u", form->unk14 & 0xFFFFFF, count);
         else

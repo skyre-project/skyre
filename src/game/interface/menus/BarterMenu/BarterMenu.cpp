@@ -1034,7 +1034,7 @@ void BarterMenu::UpdatePlayerInfo() {
     }
 
     int playerXp = InventoryChanges_GetGoldAmount(*(char**)(((char*)g_pTESDataHandler) + 0xDB8));  // src: GUESS (medium) (XP getter result)
-    this->unk9C = playerXp;
+    this->vendorGold = playerXp;
     {
         GFxValue tmp((double)playerXp);  // src: GUESS (high) (temporary GFxValue for Add_140901f10)
         resp.Add_140901f10(tmp);

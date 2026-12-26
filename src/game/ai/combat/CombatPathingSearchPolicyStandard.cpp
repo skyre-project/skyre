@@ -251,7 +251,7 @@ float CombatPathingSearchPolicyStandard::CalculateCost(void* segStart__p, Struct
     float d0 = segEnd->unk10 - pa[0];  // src: GUESS (medium)
     float d1 = segEnd->unk14 - pa[1];  // src: GUESS (medium)
     float d2 = segEnd->unk18 - pa[2];  // src: GUESS (medium)
-    Struct_1408e3fc0_owner* owner = (Struct_1408e3fc0_owner*)self->unk00;  // src: GUESS (medium)
+    Struct_1408e3fc0_owner* owner = (Struct_1408e3fc0_owner*)self->request;  // src: GUESS (medium)
     Struct_1408e3fc0_list* list = owner->unk98;  // src: GUESS (medium)
     float acc = sqrt_ss(d1 * d1 + d0 * d0 + d2 * d2);  // src: GUESS (medium)
     if (!list) return acc;
@@ -276,7 +276,7 @@ float CombatPathingSearchPolicyStandard::CalculateCost(void* segStart__p, Struct
                 float y = segEnd->unk14 - s.c[1];  // src: GUESS (low)
                 float z = segEnd->unk18 - s.c[2];  // src: GUESS (low)
                 float dot = y * d1 + x * d0 + z * d2;  // src: GUESS (medium)
-                if (self->unk08 == 0) {
+                if (self->isReverseSearch == 0) {
                     if (t0 != 0.0f) return flt_max();
                     if (dot <= 0.0f) return flt_max();
                 } else {
@@ -321,8 +321,8 @@ void CombatPathingSearchPolicyStandard::InitFromActor(const CombatNavmeshSearchT
     SKD_FN(1408e4420);
     CombatNavmeshSearchState* combatNavmeshSearchState = (CombatNavmeshSearchState*)this;
     BSPathingRequest* unk168 = (BSPathingRequest*)combatNavmeshSearchT->request;
-    combatNavmeshSearchState->unk00 = unk168;
-    combatNavmeshSearchState->unk09 = unk168->actorAttributes.radius > fPathingLargeActorRadius_Pathfinding;
-    combatNavmeshSearchState->unk0A = ((volatile uint32_t)unk168->actorAttributes.data >> 4) & 1;
-    combatNavmeshSearchState->unk0B = ((volatile uint32_t)unk168->actorAttributes.data >> 5) & 1;
+    combatNavmeshSearchState->pathingRequest = unk168;
+    combatNavmeshSearchState->isLargeActor = unk168->actorAttributes.radius > fPathingLargeActorRadius_Pathfinding;
+    combatNavmeshSearchState->canWalk = ((volatile uint32_t)unk168->actorAttributes.data >> 4) & 1;
+    combatNavmeshSearchState->canSwim = ((volatile uint32_t)unk168->actorAttributes.data >> 5) & 1;
 }

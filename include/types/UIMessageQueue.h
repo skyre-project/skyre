@@ -20,7 +20,7 @@ struct UIMessageQueue {
     uint16_t pad002;                          // 02  std::uint16_t
     uint32_t pad004;                          // 04  std::uint32_t
     unsigned char messages[0x340];                      // 08  BSTCommonStaticMessageQueue<UIMessage*, 100>
-    clib::BSTScatterTable unk348;             // 348  BSTHashMap<UnkKey, UnkValue>
+    clib::BSTScatterTable messageDataPools;   // 348  BSTHashMap<UnkKey, UnkValue>  // src: GUESS (confidence: high) (maps a name to an array of data objects, from which a free one is claimed)
     uint32_t poolUsed;                        // 378  std::uint32_t
     uint32_t pad37C;                          // 37C  std::uint32_t
     clib::UIMessage messagePool[64];          // 380  UIMessage [kPoolSize]
@@ -43,7 +43,7 @@ static_assert(offsetof(UIMessageQueue, pad001) == 0x01, "UIMessageQueue layout")
 static_assert(offsetof(UIMessageQueue, pad002) == 0x02, "UIMessageQueue layout");
 static_assert(offsetof(UIMessageQueue, pad004) == 0x04, "UIMessageQueue layout");
 static_assert(offsetof(UIMessageQueue, messages) == 0x08, "UIMessageQueue layout");
-static_assert(offsetof(UIMessageQueue, unk348) == 0x348, "UIMessageQueue layout");
+static_assert(offsetof(UIMessageQueue, messageDataPools) == 0x348, "UIMessageQueue layout");
 static_assert(offsetof(UIMessageQueue, poolUsed) == 0x378, "UIMessageQueue layout");
 static_assert(offsetof(UIMessageQueue, pad37C) == 0x37C, "UIMessageQueue layout");
 static_assert(offsetof(UIMessageQueue, messagePool) == 0x380, "UIMessageQueue layout");

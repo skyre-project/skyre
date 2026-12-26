@@ -14,11 +14,11 @@ struct TESRegionData;
 struct RegionDataListNode {
     TESRegionData* data;                      // 00  (run time: TESRegionData)  // src: GUESS (confidence: medium) +0x0 (old: unk00)
     RegionDataListNode* next;                 // 08  // src: GUESS (confidence: medium) +0x8 (old: unk08)
-    char unk10;                               // 10
+    char ownsData;                            // 10  // src: GUESS (confidence: high) (when set, Clear deletes the region data objects)
     unsigned char _pad_11[0x7];
 };
 
 static_assert(sizeof(RegionDataListNode) == 0x18, "RegionDataListNode layout");
 static_assert(offsetof(RegionDataListNode, data) == 0x00, "RegionDataListNode layout");
 static_assert(offsetof(RegionDataListNode, next) == 0x08, "RegionDataListNode layout");
-static_assert(offsetof(RegionDataListNode, unk10) == 0x10, "RegionDataListNode layout");
+static_assert(offsetof(RegionDataListNode, ownsData) == 0x10, "RegionDataListNode layout");

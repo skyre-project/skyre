@@ -19,6 +19,6 @@ struct NiRotKey {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];                // 04
+    unsigned char rotation[0x8];             // 04  // src: GUESS (confidence: high) (loaded with NiQuaternion_LoadBinary)
 };
-static_assert(offsetof(NiRotKey, unk04) == 0x4, "NiRotKey layout");
+static_assert(offsetof(NiRotKey, rotation) == 0x4, "NiRotKey layout");

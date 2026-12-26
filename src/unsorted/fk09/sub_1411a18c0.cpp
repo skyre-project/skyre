@@ -6,7 +6,7 @@
 extern "C" void png_error(PngReadContext* obj, const char* s);  // 1411a14b0
 
 extern "C" void sub_1411a18c0(PngReadContext* pngReadContext, void* a2, size_t a3) {
-    void (*fn)(char*, void*, size_t) = (void (*)(char*, void*, size_t))pngReadContext->unk120;
+    void (*fn)(char*, void*, size_t) = (void (*)(char*, void*, size_t))pngReadContext->ioDataFn;
     if (fn)
         fn((char*)pngReadContext, a2, a3);
     else

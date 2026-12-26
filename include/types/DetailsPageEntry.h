@@ -26,11 +26,11 @@ struct DetailsPageEntry {
     unsigned char _pad_94[0x4];
     float unk98;                              // 98  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_9C[0x1];
-    char unk9D;                               // 9D
+    char isWholeScreen;                       // 9D  // src: GUESS (confidence: medium) (ImageScroller SetCompact sets this byte when the pictures fill the screen)
     unsigned char _pad_9E[0x2];
-    void* unkA0;                              // A0
+    void* leftArrow;                          // A0  // src: GUESS (confidence: medium) (ImageScroller SetCompact places it as the left arrow element)
     unsigned char _pad_A8[0x8];
-    void* unkB0;                              // B0
+    void* rightArrow;                         // B0  // src: GUESS (confidence: medium) (ImageScroller SetCompact places it as the right arrow element)
 };
 
 static_assert(sizeof(DetailsPageEntry) == 0xB8, "DetailsPageEntry layout");
@@ -43,6 +43,6 @@ static_assert(offsetof(DetailsPageEntry, unk58) == 0x58, "DetailsPageEntry layou
 static_assert(offsetof(DetailsPageEntry, flags) == 0x68, "DetailsPageEntry layout");
 static_assert(offsetof(DetailsPageEntry, state) == 0x90, "DetailsPageEntry layout");
 static_assert(offsetof(DetailsPageEntry, unk98) == 0x98, "DetailsPageEntry layout");
-static_assert(offsetof(DetailsPageEntry, unk9D) == 0x9D, "DetailsPageEntry layout");
-static_assert(offsetof(DetailsPageEntry, unkA0) == 0xA0, "DetailsPageEntry layout");
-static_assert(offsetof(DetailsPageEntry, unkB0) == 0xB0, "DetailsPageEntry layout");
+static_assert(offsetof(DetailsPageEntry, isWholeScreen) == 0x9D, "DetailsPageEntry layout");
+static_assert(offsetof(DetailsPageEntry, leftArrow) == 0xA0, "DetailsPageEntry layout");
+static_assert(offsetof(DetailsPageEntry, rightArrow) == 0xB0, "DetailsPageEntry layout");

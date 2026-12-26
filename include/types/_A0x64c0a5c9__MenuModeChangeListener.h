@@ -30,8 +30,8 @@ struct _A0x64c0a5c9__MenuModeChangeListener : public BSTEventSinkT<MenuModeChang
 
     // flat union member was: const _A0x64c0a5c9__MenuModeChangeListener_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* menuModeScope;                      // 08  // src: GUESS (confidence: medium) (one-byte counted object made on entering menu mode, deleted on leaving)
 };
 
 static_assert(sizeof(_A0x64c0a5c9__MenuModeChangeListener) == 0x10, "_A0x64c0a5c9__MenuModeChangeListener layout");
-static_assert(offsetof(_A0x64c0a5c9__MenuModeChangeListener, unk08) == 0x08, "_A0x64c0a5c9__MenuModeChangeListener layout");
+static_assert(offsetof(_A0x64c0a5c9__MenuModeChangeListener, menuModeScope) == 0x08, "_A0x64c0a5c9__MenuModeChangeListener layout");

@@ -70,17 +70,17 @@ extern "C" int sub_1411c5010(_A0x6854232c__SortIntersectingEdgesFunctor* self /*
     closest[0] = 0;
     closest[1] = 0;
     closest[2] = 0;
-    BSNavmeshMath_ProjectPointOntoSegment_f8f00(self->unk30, segA, segB, closest);
-    float* origin = (float*)self->unk30;  // src: GUESS (medium)
+    BSNavmeshMath_ProjectPointOntoSegment_f8f00(self->origin, segA, segB, closest);
+    float* origin = (float*)self->origin;  // src: GUESS (medium)
     float dz = closest[2] - origin[2];  // src: GUESS (medium)
     float dy = closest[1] - origin[1];  // src: GUESS (medium)
     float dx = closest[0] - origin[0];  // src: GUESS (medium)
     float distSq = dy * dy + dx * dx;  // src: GUESS (high)
-    if (distSq > self->unk38)
+    if (distSq > self->maxDistanceSq)
         return 1;
-    if (!(dz > -self->unk3C))
+    if (!(dz > -self->maxDepthBelow))
         return 1;
-    if (!(dz < self->unk40))
+    if (!(dz < self->maxHeightAbove))
         return 1;
 
     unsigned index = 0xFFFFFFFFu;  // src: GUESS (medium)
@@ -125,7 +125,7 @@ extern "C" int sub_1411c5010(_A0x6854232c__SortIntersectingEdgesFunctor* self /*
         cx = closest[0];
         cy = closest[1];
         cz = closest[2];
-        Struct_1411c5010_recHdr* recHdr = (Struct_1411c5010_recHdr*)self->unk28;  // src: GUESS (medium)
+        Struct_1411c5010_recHdr* recHdr = (Struct_1411c5010_recHdr*)self->sortedEdges;  // src: GUESS (medium)
         allocArgs[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         allocArgs[1] = recHdr;
         if (!BSTArrayBase_InsertUninitialized(&((Struct_1411c5010_recHdr_2*)recHdr)->unk18, allocArgs, recHdr->unk08, recHdr->unk10, index, 0x28))
@@ -148,7 +148,7 @@ extern "C" int sub_1411c5010(_A0x6854232c__SortIntersectingEdgesFunctor* self /*
     cx = closest[0];
     cy = closest[1];
     cz = closest[2];
-    Struct_1411c5010_recHdr* recHdr = (Struct_1411c5010_recHdr*)self->unk28;  // src: GUESS (medium)
+    Struct_1411c5010_recHdr* recHdr = (Struct_1411c5010_recHdr*)self->sortedEdges;  // src: GUESS (medium)
     allocArgs[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     allocArgs[1] = recHdr;
     unsigned recIndex = BSTArrayBase_AddUninitialized(&((Struct_1411c5010_recHdr_2*)recHdr)->unk18, allocArgs, recHdr->unk10, 0x28);  // src: GUESS (medium)

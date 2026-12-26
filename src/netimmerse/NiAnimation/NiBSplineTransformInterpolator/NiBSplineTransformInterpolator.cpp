@@ -315,7 +315,7 @@ unsigned int NiBSplineTransformInterpolator::Update1(float animTime /* src: GUES
 
     unsigned idx0 = this->transCPHandle;  // src: GUESS (medium) track index; 0xFFFF means no track
     if (idx0 != 0xFFFF) {
-        NiBSplineData_GetValueDegree3(this->unk20, normTime, buf, 3u, this->unk28, idx0);
+        NiBSplineData_GetValueDegree3(this->splineData, normTime, buf, 3u, this->unk28, idx0);
         float y = buf[1];  // src: GUESS (medium) second component
         this->transformValueTranslateX = buf[0];
         this->transformValueTranslateZ = buf[2];
@@ -324,7 +324,7 @@ unsigned int NiBSplineTransformInterpolator::Update1(float animTime /* src: GUES
 
     unsigned idx1 = this->rotCPHandle;  // src: GUESS (medium) rotation track index; 0xFFFF means no track
     if (idx1 != 0xFFFF) {
-        NiBSplineData_GetValueDegree3(this->unk20, normTime, buf, 4u, this->unk28, idx1);
+        NiBSplineData_GetValueDegree3(this->splineData, normTime, buf, 4u, this->unk28, idx1);
         NiQuaternion_ctor_f8a30(quat, buf[0], buf[1], buf[2], buf[3]);
 
         float qx = quat[0];  // src: GUESS (medium) quaternion x
@@ -354,7 +354,7 @@ unsigned int NiBSplineTransformInterpolator::Update1(float animTime /* src: GUES
 
     unsigned idx2 = this->scaleCPHandle;  // src: GUESS (medium) scale track index; 0xFFFF means no track
     if (idx2 != 0xFFFF) {
-        NiBSplineData_GetValueDegree3(this->unk20, normTime, buf, 1u, this->unk28, idx2);
+        NiBSplineData_GetValueDegree3(this->splineData, normTime, buf, 1u, this->unk28, idx2);
         this->transformValueScale = buf[0];
     }
 

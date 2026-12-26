@@ -10,7 +10,7 @@ struct CheckForHostileCasterFunctor {
     SKD_METHOD bool sub_140838770(void* apMagicCaster__p); // sub_140838770
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    float unk00;                             // 00
+    float distanceSquared;                   // 00  // src: GUESS (confidence: medium) (compared with the square of the projectile maximum range)
     char checkCharge;                        // 04  // src: FO4_PDB (confidence: medium) (CheckForHostileCasterFunctor::bCheckCharge)
     char hostileCaster;                      // 05  // src: FO4_PDB (confidence: medium) (CheckForHostileCasterFunctor::bHostileCaster)
 };

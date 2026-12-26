@@ -81,7 +81,7 @@ __int64 MapCameraStates__Transition::Update(void* arg /* src: GUESS (low) */) {
     if (inner && (int)inner->id == 0) {
         MapCameraStates_World_UpdateLandHeightPick(inner);  // TESForm::UpdateOffsetPosition
         ((TESCameraState*)inner)->GetTranslation(&this->zoomDestination);
-        ((TESCameraState*)inner)->GetRotation(&this->unk30[0]);
+        ((TESCameraState*)inner)->GetRotation(&this->destinationRotation[0]);
     }
     TransitionState_Update((TransitionState*)this, arg);  // TransitionState::UpdateCameraTransition
     struct {

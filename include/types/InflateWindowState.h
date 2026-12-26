@@ -15,7 +15,7 @@ struct InflateWindowState {
     uint32_t windowSize;                      // 28  std::uint32_t  // src: GUESS (confidence: medium) +0x28 (old: unk28)
     uint32_t windowHave;                      // 2C  std::uint32_t  // src: GUESS (confidence: medium) +0x2C (old: unk2C)
     uint32_t windowNext;                      // 30  std::uint32_t  // src: GUESS (confidence: medium) +0x30 (old: unk30)
-    uint32_t unk34;                           // 34  std::uint32_t
+    uint32_t windowWriteIndex;                // 34  std::uint32_t  // src: GUESS (confidence: high) (output is copied into the window at this index, which wraps at the size)
     void* window;                             // 38  // src: GUESS (confidence: medium) +0x38 (old: unk38)
 };
 
@@ -23,5 +23,5 @@ static_assert(sizeof(InflateWindowState) == 0x40, "InflateWindowState layout");
 static_assert(offsetof(InflateWindowState, windowSize) == 0x28, "InflateWindowState layout");
 static_assert(offsetof(InflateWindowState, windowHave) == 0x2C, "InflateWindowState layout");
 static_assert(offsetof(InflateWindowState, windowNext) == 0x30, "InflateWindowState layout");
-static_assert(offsetof(InflateWindowState, unk34) == 0x34, "InflateWindowState layout");
+static_assert(offsetof(InflateWindowState, windowWriteIndex) == 0x34, "InflateWindowState layout");
 static_assert(offsetof(InflateWindowState, window) == 0x38, "InflateWindowState layout");

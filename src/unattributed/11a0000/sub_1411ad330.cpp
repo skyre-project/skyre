@@ -10,7 +10,7 @@ extern "C" __int64 png_write_data_a1850(void* self, void* buf, unsigned int size
 extern "C" __int64 sub_1411ad330(PngReadContext* self /* src: GUESS (high) */) {
     s64 result;
     if (self) {
-        unsigned int value = self->unk238;  // src: GUESS (medium)
+        unsigned int value = self->chunkCrc;  // src: GUESS (medium)
         unsigned char bytes[4];  // src: GUESS (high)
         // big-endian byte order
         bytes[0] = (unsigned char)(value >> 24);

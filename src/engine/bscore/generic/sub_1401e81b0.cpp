@@ -4,8 +4,8 @@
 #include "types/_A0x9542c6a2__ObjectTypeFinder.h"
 extern "C" int sub_1401e81b0(_A0x9542c6a2__ObjectTypeFinder* self /* src: GUESS (medium) */, void* candidate /* src: GUESS (low) */) {
     unsigned int result = ((unsigned int (*)(void*))(*(const IFormFactory_vtbl**)candidate)->GetObjectType)(candidate);  // src: GUESS (low)
-    if (result != self->unk08)
+    if (result != self->targetType)
         return 1;
-    self->unk10 = candidate;
+    self->foundFactory = candidate;
     return 0;
 }

@@ -14,8 +14,8 @@ struct SpawnData {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* hazard;                            // 00  // src: FO4_PDB (confidence: high) (SpawnData::pHazard)
     unsigned char _pad_8[0x38];
-    float unk40;                             // 40
-    float unk44;                             // 44
+    float duration;                          // 40  // src: GUESS (confidence: high) (set from GetLongestDuration of the source item)
+    float area;                              // 44  // src: GUESS (confidence: high) (set from GetLargestArea of the source item)
     float unk48;                             // 48
 };
 static_assert(offsetof(SpawnData, unk48) == 0x48, "SpawnData layout");

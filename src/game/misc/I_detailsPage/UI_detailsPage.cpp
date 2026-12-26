@@ -1544,14 +1544,14 @@ char UI_detailsPage::HitTest(float* pos /* src: GUESS (high) */, Opaque_1415c7c1
     if (pos[0] < child->boundsLeft) goto LABEL_28;
     posY2 = pos[1];
     if (posY2 > child->boundsBottom || posY2 < child->boundsTop) goto LABEL_28;
-    if (childCount > 5 || child->unk9D) {
-        if (((VFn3)(*(void**)(*(char**)(child->unkA0) + 0x20)))(child->unkA0, pos, result, childFn))
+    if (childCount > 5 || child->isWholeScreen) {
+        if (((VFn3)(*(void**)(*(char**)(child->leftArrow) + 0x20)))(child->leftArrow, pos, result, childFn))
             return 1;
-        if (((VFn2)(*(void**)(*(char**)(child->unkB0) + 0x20)))(child->unkB0, pos, result))
+        if (((VFn2)(*(void**)(*(char**)(child->rightArrow) + 0x20)))(child->rightArrow, pos, result))
             return 1;
     }
     item = (DetailsPageEntry*)((char**)child->unk58)[child->state];
-    if (child->unk9D) {
+    if (child->isWholeScreen) {
         result->data = item->unk58;
     LABEL_20:
         result->pad0C = child->state;

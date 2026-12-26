@@ -680,7 +680,7 @@ void MistMenu::AdvanceMovie(float seconds /* src: GUESS (high) */, unsigned time
 long long MistMenu::PostDisplay(long long unusedArg /* src: GUESS (low) */) {
     SKD_FN(140965180);
     // loading overlay flag (the sub_ comment calls this a1+0x137)
-    if (this->unk137) {
+    if (this->isEffectStopped) {
         Struct_140352f10* loadGlobal = (Struct_140352f10*)UI_pInstance;  // src: GUESS (low)
         if (loadGlobal->unk164 != 0)
             return (long long)loadGlobal;

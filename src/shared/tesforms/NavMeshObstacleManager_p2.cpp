@@ -83,8 +83,8 @@ void NavMeshObstacleManager::UnregisterKeyedEntries() {
     SKD_FN(1404cda60);
     ObstacleTable* const waiting = (ObstacleTable*)this->openDoorObstacles;  // not on the navmeshes yet; src: GUESS (medium)
     ObstacleTable* const placed = (ObstacleTable*)this->closedDoorObstacles;
-    const unsigned* const handles = (const unsigned*)this->unk118;
-    for (unsigned i = 0, count = this->unk128; i < count; ++i) {
+    const unsigned* const handles = (const unsigned*)this->queuedRemovedDoors;
+    for (unsigned i = 0, count = this->queuedRemovedDoorCount; i < count; ++i) {
         const unsigned handle = handles[i];
         const ObstacleEntry* const entry = Find(placed, handle);
         if (!entry) {
@@ -99,5 +99,5 @@ void NavMeshObstacleManager::UnregisterKeyedEntries() {
                 ::sub_1404ce6f0(this, obstacle->meshes[m]->triangles[k])->AddOperation((Struct_1404cdfb0*)&obstacle->meshes[m], kRemoved);
         Erase(placed, handle);
     }
-    if (this->unk118) this->unk128 = 0;
+    if (this->queuedRemovedDoors) this->queuedRemovedDoorCount = 0;
 }

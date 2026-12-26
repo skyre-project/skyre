@@ -69,7 +69,7 @@ BSEventNotifyControl SkyrimScript___A0x3a897ab3__LatentPlayerMover::Stop(BGSActo
             void* heldRef = self_->virtualMachine;  // src: GUESS (low)
             if (heldRef) {
                 Variant msg;  // src: GUESS (low)
-                long long elapsed = BSPrecisionTimer_GetTimer() - self_->unk08;  // src: GUESS (low)
+                long long elapsed = BSPrecisionTimer_GetTimer() - self_->startTime;  // src: GUESS (low)
                 float scaled = ((float)elapsed * *(float*)BSPrecisionTimer_fFrequencyMSRecip) * *(float*)kFloat_0p001;  // src: GUESS (low)
                 u64 tmp = 0;  // src: GUESS (low) // variant type tag = 4 (float)
                 *(unsigned int*)&tmp = 4;
@@ -77,7 +77,7 @@ BSEventNotifyControl SkyrimScript___A0x3a897ab3__LatentPlayerMover::Stop(BGSActo
                 unsigned int floatBits = *(unsigned int*)&scaled;  // src: GUESS (low)
                 msg.d[1] = floatBits;
                 (*(void (**)(void*, unsigned int, Variant*))(*(char**)heldRef + 0x158))(
-                    heldRef, self_->unk20, &msg);
+                    heldRef, self_->stackID, &msg);
                 BSScript_Variable_Cleanup(&msg);
             }
             Struct_140a227b0_heldRefToRelease* heldRefToRelease = (Struct_140a227b0_heldRefToRelease*)self_->virtualMachine;  // src: GUESS (low)
@@ -87,7 +87,7 @@ BSEventNotifyControl SkyrimScript___A0x3a897ab3__LatentPlayerMover::Stop(BGSActo
                 if (_InterlockedExchangeAdd((volatile long*)&heldRefToRelease->unk08, -1) == 1)
                     ((PolymorphicObject*)heldRefToRelease)->DeletingDtor(1);
             }
-            self_->unk20 = 0;
+            self_->stackID = 0;
             self_->unk24 = 0;
         }
         return BSEventNotifyControl::kContinue;

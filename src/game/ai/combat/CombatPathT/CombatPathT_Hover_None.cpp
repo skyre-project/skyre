@@ -176,11 +176,11 @@ CombatPathT* CombatPathT_Hover_None::Construct_1408ee9d0(Actor* baseSrc /* src: 
         if (source->unk00)
             _InterlockedIncrement((volatile long*)((Struct_1408ec0d0_previous*)source->unk00)->unk08);
         BSTArrayHeapAllocator_ctor((char*)&this->unk40);
-        BSTArrayBase_ctor((char*)&this->unk50);
+        BSTArrayBase_ctor((char*)&this->hoverPointCount);
         void* allocFunctor[2];  // src: GUESS (medium) (vtable + owner pair passed as functor)
         allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFunctor[1] = &this->unk40;
-        BSTArrayBase_InitialReserve(&this->unk50, (void***)allocFunctor, source->unk18, 0x50);
+        BSTArrayBase_InitialReserve(&this->hoverPointCount, (void***)allocFunctor, source->unk18, 0x50);
         allocFunctor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
         unsigned count = source->unk18;  // src: GUESS (medium) (record count)
         if (count) {
@@ -192,8 +192,8 @@ CombatPathT* CombatPathT_Hover_None::Construct_1408ee9d0(Actor* baseSrc /* src: 
                     void* newFunctor[2];  // src: GUESS (medium) (vtable + owner pair passed as functor)
                     newFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                     newFunctor[1] = &this->unk40;
-                    unsigned idx = BSTArrayBase_AddUninitialized(&this->unk50, (IAllocatorFunctor*)newFunctor,  // src: GUESS (low)
-                                                                 this->unk48, 0x50);  // src: GUESS (medium) (allocated slot index)
+                    unsigned idx = BSTArrayBase_AddUninitialized(&this->hoverPointCount, (IAllocatorFunctor*)newFunctor,  // src: GUESS (low)
+                                                                 this->hoverPointCapacity, 0x50);  // src: GUESS (medium) (allocated slot index)
                     newFunctor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                     if (idx != 0xFFFFFFFF) {
                         unsigned* dstRec = (unsigned*)(*(char**)&this->unk40 + 0x50ULL * idx);  // src: GUESS (medium) (destination record)

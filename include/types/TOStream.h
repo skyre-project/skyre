@@ -17,7 +17,7 @@ struct TOStream {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~TOStream();                         // slot 000 (no vtable struct)
 
-    BSIOStreamRefCountBlock* unk08;           // 08  (retail code: BSIOStreamRefCountBlock)
+    BSIOStreamRefCountBlock* stream;          // 08  (retail code: BSIOStreamRefCountBlock)  // src: GUESS (confidence: medium) (reference counted stream block, referenced on construction and released on destruction)
     uint8_t valid;                            // 10  std::uint8_t  // src: FO4_PDB +0x10 (old: unk10)
     unsigned char _pad_11[0x7];
     clib::BSFixedString fileName;             // 18  BSFixedString  // src: FO4_PDB +0x18 (old: unk18)
@@ -29,6 +29,6 @@ struct TOStream {
 };
 
 static_assert(sizeof(TOStream) == 0x20, "TOStream layout");
-static_assert(offsetof(TOStream, unk08) == 0x08, "TOStream layout");
+static_assert(offsetof(TOStream, stream) == 0x08, "TOStream layout");
 static_assert(offsetof(TOStream, valid) == 0x10, "TOStream layout");
 static_assert(offsetof(TOStream, fileName) == 0x18, "TOStream layout");

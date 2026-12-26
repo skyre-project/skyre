@@ -27,6 +27,6 @@ struct CombatPathDestinationRef {
     void* locationSpace;                     // 18  // src: GUESS (confidence: high) (cell or worldspace pointer of the stored world location)
     float destinationRadius;                 // 20  // src: GUESS (confidence: high) (set from the constructor's radius argument)
     float updateStartTime;                   // 24  // src: GUESS (confidence: medium) (start of an AITimer, set to the current timer value when the location is refreshed)
-    float unk28;                             // 28
+    float updateDuration;                    // 28  // src: GUESS (confidence: high) (set from CalcPathRefLocationUpdateTime along with updateStartTime)
 };
-static_assert(offsetof(CombatPathDestinationRef, unk28) == 0x28, "CombatPathDestinationRef layout");
+static_assert(offsetof(CombatPathDestinationRef, updateDuration) == 0x28, "CombatPathDestinationRef layout");

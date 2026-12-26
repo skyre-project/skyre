@@ -42,23 +42,23 @@ struct BGSDecalManager {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0xC];
-    int32_t unk0C;                           // 0C
+    int32_t validSimpleDecalCount;           // 0C  // src: GUESS (confidence: medium) (incremented for each finished simple decal flagged valid, zeroed on remove all)
     unsigned char _pad_10[0x4];
     signed char unk14;                       // 14
     unsigned char _pad_15[0x3];
-    char* unk18;                             // 18
+    char* pendingSimpleDecals;               // 18  // src: GUESS (confidence: medium) (array of BSTempEffectSimpleDecal processed and released by the flush and update)
     unsigned char _pad_20[0x8];
-    uint32_t unk28;                          // 28
+    uint32_t pendingSimpleDecalCount;        // 28  // src: GUESS (confidence: medium) (loop bound over the simple decal array, decremented when one is removed)
     unsigned char _pad_2C[0x4];
-    void* unk30;                             // 30
-    uint32_t unk38;                          // 38
+    void* decalEmitters;                     // 30  // src: GUESS (confidence: high) (AddDecalEmitter stores the emitter here; UpdateDecalEmitters walks it)
+    uint32_t decalEmitterCapacity;           // 38  // src: GUESS (confidence: medium) (passed as the capacity of the emitter array when a slot is added)
     unsigned char _pad_3C[0x4];
-    uint32_t unk40;                          // 40
+    uint32_t decalEmitterCount;              // 40  // src: GUESS (confidence: high) (size of the emitter array, loop bound in UpdateDecalEmitters)
     unsigned char _pad_44[0x4];
-    void* unk48;                             // 48
+    void* decalNodes;                        // 48  // src: GUESS (confidence: medium) (array of ref counted nodes whose decal lists SaveAllDecals writes out)
     unsigned char _pad_50[0x8];
-    uint32_t unk58;                          // 58
+    uint32_t decalNodeCount;                 // 58  // src: GUESS (confidence: medium) (count of the node array swept in UpdateDecalNodeA and saved in SaveAllDecals)
     unsigned char _pad_5C[0x2C];
-    uint32_t unk88;                          // 88
+    uint32_t decalNodeSweepIndex;            // 88  // src: GUESS (confidence: medium) (cursor where UpdateDecalNodeA resumes its sweep of at most 16 nodes per call)
 };
-static_assert(offsetof(BGSDecalManager, unk88) == 0x88, "BGSDecalManager layout");
+static_assert(offsetof(BGSDecalManager, decalNodeSweepIndex) == 0x88, "BGSDecalManager layout");

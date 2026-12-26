@@ -208,10 +208,10 @@ extern "C" long long* sub_140dd0d50(Struct_140dd0d50_a1* a1, long long* object /
 
     GASCFunctionObject* cFunctionObject = (GASCFunctionObject*)object[0xAA];
     *(unsigned char*)&propertyFlags = 0;
-    Struct_140d17a90* objectVtable = (Struct_140d17a90*)cFunctionObject->unk20;
+    Struct_140d17a90* objectVtable = (Struct_140d17a90*)cFunctionObject->objectInterfaceVtable;
     unsigned char* value = GASValue_ctor_0baa0(buffer, (long long*)a1);
     (((void (*)(char*, Ctx16*, long long*, unsigned char*, int*))objectVtable->unk50))(
-        (char*)&cFunctionObject->unk20, &stringContext, object + 0x2D, value, &propertyFlags);
+        (char*)&cFunctionObject->objectInterfaceVtable, &stringContext, object + 0x2D, value, &propertyFlags);
     GASValue_dtor((char*)buffer);
 
     if (pthis) {

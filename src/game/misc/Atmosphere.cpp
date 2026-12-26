@@ -417,7 +417,7 @@ void Atmosphere::Update(Sky* sky, float arg2) {
         ((Struct_14040b950_fog*)this->fog)->unk74 = sky->unk1A4;
 
         BSFogProperty* v31 = this->fog;
-        int32_t v32 = sky->unk19C;
+        int32_t v32 = sky->waterFogFar;
         v31->unk5C = sky->unk1A0;
         v31->endWaterDistance = v32;
 

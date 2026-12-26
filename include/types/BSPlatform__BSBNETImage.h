@@ -15,8 +15,8 @@ struct BSPlatform__BSBNETImage {
     virtual ~BSPlatform__BSBNETImage();          // slot 000 (no vtable struct)
 
     uint64_t unk08;                           // 08  std::uint64_t
-    int32_t unk10;                            // 10  std::int32_t
-    int32_t unk14;                            // 14  std::int32_t
+    int32_t defaultWidth;                     // 10  std::int32_t  // src: GUESS (confidence: high) (used as the request width when the caller passes 0)
+    int32_t defaultHeight;                    // 14  std::int32_t  // src: GUESS (confidence: high) (used as the request height when the caller passes 0)
     uint64_t unk18;                           // 18  std::uint64_t
     uint64_t unk20;                           // 20  std::uint64_t
     void* unk28;                              // 28
@@ -30,8 +30,8 @@ struct BSPlatform__BSBNETImage {
 
 static_assert(sizeof(BSPlatform__BSBNETImage) == 0x30, "BSPlatform__BSBNETImage layout");
 static_assert(offsetof(BSPlatform__BSBNETImage, unk08) == 0x08, "BSPlatform__BSBNETImage layout");
-static_assert(offsetof(BSPlatform__BSBNETImage, unk10) == 0x10, "BSPlatform__BSBNETImage layout");
-static_assert(offsetof(BSPlatform__BSBNETImage, unk14) == 0x14, "BSPlatform__BSBNETImage layout");
+static_assert(offsetof(BSPlatform__BSBNETImage, defaultWidth) == 0x10, "BSPlatform__BSBNETImage layout");
+static_assert(offsetof(BSPlatform__BSBNETImage, defaultHeight) == 0x14, "BSPlatform__BSBNETImage layout");
 static_assert(offsetof(BSPlatform__BSBNETImage, unk18) == 0x18, "BSPlatform__BSBNETImage layout");
 static_assert(offsetof(BSPlatform__BSBNETImage, unk20) == 0x20, "BSPlatform__BSBNETImage layout");
 static_assert(offsetof(BSPlatform__BSBNETImage, unk28) == 0x28, "BSPlatform__BSBNETImage layout");

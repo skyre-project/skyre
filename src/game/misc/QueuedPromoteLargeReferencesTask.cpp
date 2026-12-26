@@ -263,15 +263,15 @@ void QueuedPromoteLargeReferencesTask::PostProcess_1402942a0() {
             if (world && (obj->formFlags & 0x820) != 0 && uLargeRefLODGridSize_General > uGridsToLoad_General) {
                 ExtraLargeRefOwnerCells* extra = (ExtraLargeRefOwnerCells*)(BaseExtraList_GetExtraByType((long long)(&obj->extraList), 0xA5));  // src: GUESS (medium) extra data of ref
                 if (extra) {
-                    LockGuard guard((volatile unsigned long*)&world->unk2E0);
+                    LockGuard guard((volatile unsigned long*)&world->largeRefLock);
                     unsigned int k = sub_140294130(extra);  // src: GUESS (medium) hashed key of extra
                     unsigned int h;  // src: GUESS (low) bucket hash output
                     BSCRC32_CRC_4Bytes(&h, k);
-                    ScatterEntry* table = (ScatterEntry*)world->unk318.entries;  // src: GUESS (medium) scatter bucket array
+                    ScatterEntry* table = (ScatterEntry*)world->largeRefOwnerCounts.entries;  // src: GUESS (medium) scatter bucket array
                     if (table) {
-                        ScatterEntry* entry = &table[h & (world->unk318.capacity - 1)];  // src: GUESS (medium) current bucket node
+                        ScatterEntry* entry = &table[h & (world->largeRefOwnerCounts.capacity - 1)];  // src: GUESS (medium) current bucket node
                         if (entry->next != nullptr) {
-                            ScatterEntry* sentinel = (ScatterEntry*)world->unk318.sentinel;  // src: GUESS (medium) list end marker
+                            ScatterEntry* sentinel = (ScatterEntry*)world->largeRefOwnerCounts.sentinel;  // src: GUESS (medium) list end marker
                             do {
                                 if (entry->key == k) {
                                     u64 val = *(uint64_t*)&entry->val_lo;  // src: GUESS (medium) packed count/value [retyped val -> u64: GUESS (confidence: low), read off the code]
@@ -285,7 +285,7 @@ void QueuedPromoteLargeReferencesTask::PostProcess_1402942a0() {
                                         }
                                         unsigned int k2 = sub_140294130(extra);  // src: GUESS (low) re-hashed key
                                         char dummy[8];
-                                        BSTScatterTable_InsertOrAssign_93460((char*)SCATTER_BODY(&world->unk318), &k2, &val, dummy);
+                                        BSTScatterTable_InsertOrAssign_93460((char*)SCATTER_BODY(&world->largeRefOwnerCounts), &k2, &val, dummy);
                                     }
                                     break;
                                 }
@@ -305,6 +305,6 @@ void QueuedPromoteLargeReferencesTask::PostProcess_1402942a0() {
     if (world) {
         int key = this->gridKey;  // src: GUESS (low) lookup key
         TagScope tag(0x6B);
-        BSTHashMap_Erase_951b0((char*)&world->unk2E8, &key);
+        BSTHashMap_Erase_951b0((char*)&world->pendingLargeRefPromotions, &key);
     }
 }

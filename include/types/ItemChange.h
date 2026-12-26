@@ -33,6 +33,6 @@ struct ItemChange {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     int64_t unk00;                           // 00
-    void* unk08;                             // 08
+    void* extraLists;                        // 08  // src: GUESS (confidence: high) (list of BaseExtraList pointers walked by HasUniqueID)
 };
-static_assert(offsetof(ItemChange, unk08) == 0x8, "ItemChange layout");
+static_assert(offsetof(ItemChange, extraLists) == 0x8, "ItemChange layout");

@@ -95,7 +95,7 @@ struct bhkCharProxyController {
     uint32_t pushCount;                       // 278  std::uint32_t
     uint32_t shapeType;                       // 27C  std::uint32_t  // src: FO4_PDB +0x27C (old: unk26C)
     void* unk270;                             // 280
-    int32_t unk278;                           // 288  std::int32_t
+    int32_t shapeIndex;                       // 288  std::int32_t  // src: GUESS (confidence: high) (indexes the two-entry shapes array when the phantom is created)
     uint32_t unk27C;                          // 28C  std::uint32_t
     bhkShape* shapes[2];                      // 290  NiPointer<bhkShape> [2]
     float radius;                             // 2A0  // src: FO4_PDB +0x2A0 (old: unk290)
@@ -119,8 +119,8 @@ struct bhkCharProxyController {
     float unk310;                             // 320
     int32_t charContactCount;                 // 324  std::int32_t  // src: GUESS (confidence: medium) (Raised and lowered by contact added and removed callbacks for layer 30 contacts)
     uint32_t contactFilterGroup;              // 328  std::uint32_t  // src: GUESS (confidence: medium) (Callbacks count a contact only if this is zero or equals its collision group)
-    uint8_t unk32C;                           // 32C  std::uint8_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
-    uint8_t unk31D;                           // 32D  std::uint8_t
+    uint8_t hasOnlySteepSupport;              // 32C  std::uint8_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (set when every support counted is one with a too steep slope)
+    uint8_t stopsOnContact;                   // 32D  std::uint8_t  // src: GUESS (confidence: medium) (a matching new contact sets the linear velocity to zero when this is set)
     uint8_t unk31E;                           // 32E  std::uint8_t  // src: SHAPE (gap member: 4 accesses in 2 functions, width from our code; no class evidence)
     uint8_t unk31F;                           // 32F  std::uint8_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     uint8_t unk320;                           // 330  std::uint8_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
@@ -210,7 +210,7 @@ static_assert(offsetof(bhkCharProxyController, speedPct) == 0x274, "bhkCharProxy
 static_assert(offsetof(bhkCharProxyController, pushCount) == 0x278, "bhkCharProxyController layout");
 static_assert(offsetof(bhkCharProxyController, shapeType) == 0x27C, "bhkCharProxyController layout");
 static_assert(offsetof(bhkCharProxyController, unk270) == 0x280, "bhkCharProxyController layout");
-static_assert(offsetof(bhkCharProxyController, unk278) == 0x288, "bhkCharProxyController layout");
+static_assert(offsetof(bhkCharProxyController, shapeIndex) == 0x288, "bhkCharProxyController layout");
 static_assert(offsetof(bhkCharProxyController, unk27C) == 0x28C, "bhkCharProxyController layout");
 static_assert(offsetof(bhkCharProxyController, shapes) == 0x290, "bhkCharProxyController layout");
 static_assert(offsetof(bhkCharProxyController, radius) == 0x2A0, "bhkCharProxyController layout");
@@ -233,8 +233,8 @@ static_assert(offsetof(bhkCharProxyController, unk30C) == 0x31C, "bhkCharProxyCo
 static_assert(offsetof(bhkCharProxyController, unk310) == 0x320, "bhkCharProxyController layout");
 static_assert(offsetof(bhkCharProxyController, charContactCount) == 0x324, "bhkCharProxyController layout");
 static_assert(offsetof(bhkCharProxyController, contactFilterGroup) == 0x328, "bhkCharProxyController layout");
-static_assert(offsetof(bhkCharProxyController, unk32C) == 0x32C, "bhkCharProxyController layout");
-static_assert(offsetof(bhkCharProxyController, unk31D) == 0x32D, "bhkCharProxyController layout");
+static_assert(offsetof(bhkCharProxyController, hasOnlySteepSupport) == 0x32C, "bhkCharProxyController layout");
+static_assert(offsetof(bhkCharProxyController, stopsOnContact) == 0x32D, "bhkCharProxyController layout");
 static_assert(offsetof(bhkCharProxyController, unk31E) == 0x32E, "bhkCharProxyController layout");
 static_assert(offsetof(bhkCharProxyController, unk31F) == 0x32F, "bhkCharProxyController layout");
 static_assert(offsetof(bhkCharProxyController, unk320) == 0x330, "bhkCharProxyController layout");

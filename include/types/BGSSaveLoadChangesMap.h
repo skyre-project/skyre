@@ -22,9 +22,9 @@ struct BGSSaveLoadChangesMap {
     unsigned char _pad_0[0xC];
     unsigned char unk0C[0x8];                // 0C
     uint32_t unk14;                          // 14
-    void* unk18;                             // 18
+    void* chainTerminator;                   // 18  // src: GUESS (confidence: high) (set to the scatter table terminator; chain walks stop at this node)
     unsigned char _pad_20[0x8];
     uint64_t unk28;                          // 28
-    uint32_t unk30;                          // 30
+    uint32_t mapLock;                        // 30  // src: GUESS (confidence: high) (built by the read-write lock constructor and locked by the map's methods)
 };
-static_assert(offsetof(BGSSaveLoadChangesMap, unk30) == 0x30, "BGSSaveLoadChangesMap layout");
+static_assert(offsetof(BGSSaveLoadChangesMap, mapLock) == 0x30, "BGSSaveLoadChangesMap layout");

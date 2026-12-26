@@ -136,7 +136,7 @@ struct NiBSplinePoint3Interpolator : public NiBSplineInterpolator {
 
     // flat union member was: const NiBSplinePoint3Interpolator_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk20;                              // 20
+    void* splineData;                         // 20  // src: GUESS (confidence: high) (passed to NiBSplineData_GetValueDegree3)
     int64_t unk28;                            // 28  std::int64_t
     float point3ValueX;                       // 30  // src: GAMEBRYO_SRC +0x30 (old: unk30)
     float point3ValueY;                       // 34  // src: GAMEBRYO_SRC +0x34 (old: unk34)
@@ -165,7 +165,7 @@ static_assert(offsetof(NiBSplinePoint3Interpolator, lastTime) == 0x10, "NiBSplin
 static_assert(offsetof(NiBSplinePoint3Interpolator, pad14) == 0x14, "NiBSplinePoint3Interpolator layout");
 static_assert(offsetof(NiBSplinePoint3Interpolator, startTime) == 0x18, "NiBSplinePoint3Interpolator layout");
 static_assert(offsetof(NiBSplinePoint3Interpolator, endTime) == 0x1C, "NiBSplinePoint3Interpolator layout");
-static_assert(offsetof(NiBSplinePoint3Interpolator, unk20) == 0x20, "NiBSplinePoint3Interpolator layout");
+static_assert(offsetof(NiBSplinePoint3Interpolator, splineData) == 0x20, "NiBSplinePoint3Interpolator layout");
 static_assert(offsetof(NiBSplinePoint3Interpolator, unk28) == 0x28, "NiBSplinePoint3Interpolator layout");
 static_assert(offsetof(NiBSplinePoint3Interpolator, point3ValueX) == 0x30, "NiBSplinePoint3Interpolator layout");
 static_assert(offsetof(NiBSplinePoint3Interpolator, point3ValueY) == 0x34, "NiBSplinePoint3Interpolator layout");

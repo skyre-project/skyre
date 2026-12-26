@@ -142,7 +142,7 @@ void CombatEquipment::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) 
     ptrdiff_t count = 0;  // src: GUESS (medium) element count at record+0x10
     __int64 elemOffset;  // src: GUESS (medium) byte offset into the pointer array
     if (record)
-        count = record->unk10;
+        count = record->itemCount;
     else
         count = 0;
     stream->SaveVariableSizedValue(count, ctx, flags);

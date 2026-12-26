@@ -29,25 +29,25 @@ extern "C" __int64 sub_14023f8c0(_A0x3f954fdf__CountObjectsWithKeywordFunctor* s
         handle = (BGSKeywordForm*)TESForm_GetDescription(form);
     else
         handle = 0;
-    int mode = self->unk14;  // src: GUESS (medium) match mode stored at +0x14
+    int mode = self->formType;  // src: GUESS (medium) match mode stored at +0x14
     if (mode) {
         if (handle) {
             if (form->formType == mode) {
-                if (((bool (*)(void*, void*))(*(BGSKeywordForm_vtbl**)handle)->HasKeyword)(handle, self->unk08)) {
+                if (((bool (*)(void*, void*))(*(BGSKeywordForm_vtbl**)handle)->HasKeyword)(handle, self->keyword)) {
                     // Mode 0x1a needs an extra check on the sub-object at +0x1a0.
-                    if (self->unk14 != 0x1a ||
+                    if (self->formType != 0x1a ||
                         !BGSEquipSlot_IsHandedSlot((BGSEquipSlot*)((BGSEquipType*)&((Struct_14023f8c0_form*)form)->unk1A0)->GetEquipSlot())) {
-                        ++self->unk10;
+                        ++self->count;
                     }
                 }
             }
         }
-    } else if (handle && ((bool (*)(void*, void*))(*(BGSKeywordForm_vtbl**)handle)->HasKeyword)(handle, self->unk08)) {
-        self->unk10 += node->countDelta;
+    } else if (handle && ((bool (*)(void*, void*))(*(BGSKeywordForm_vtbl**)handle)->HasKeyword)(handle, self->keyword)) {
+        self->count += node->countDelta;
     } else {
         for (Struct_140231280* entry = (Struct_140231280*)node->extraLists; entry; entry = entry->unk08) {  // src: GUESS (medium) walks the list at node+8
-            if (entry->unk00 && ExtraDataList_HasKeyWordOnAlias(entry->unk00, self->unk08))
-                ++self->unk10;
+            if (entry->unk00 && ExtraDataList_HasKeyWordOnAlias(entry->unk00, self->keyword))
+                ++self->count;
         }
     }
     return 1;

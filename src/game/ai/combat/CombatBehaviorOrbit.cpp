@@ -255,18 +255,18 @@ void CombatBehaviorOrbit::Enter() {
     float scale = fCombatOrbitDistance;  // src: GUESS (low)
     unsigned* resultPtr = TESObjectREFR_GetWorldLocation((TESObjectREFR*)ref19.q, outBuf);  // src: GUESS (low)
     Struct_1408aa590_combined* combined = (Struct_1408aa590_combined*)CombatPath_Create_ed770(target, resultPtr, scale, 3);  // src: GUESS (low)
-    NiRefObject* oldRef = (NiRefObject*)refSlot->unk00;  // src: GUESS (medium)
+    NiRefObject* oldRef = (NiRefObject*)refSlot->path;  // src: GUESS (medium)
     if (((char*)oldRef) != (char*)combined) {
         if (combined)
             _InterlockedIncrement((volatile long*)&combined->unk08);
-        refSlot->unk00 = (long long)combined;
+        refSlot->path = (long long)combined;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             oldRef->DeleteThis();
     }
-    CombatPath_Start((long long*)refSlot->unk00);
+    CombatPath_Start((long long*)refSlot->path);
     float value = CombatAIFormulas_CalcOrbitTime(target);  // src: GUESS (low)
-    refSlot->unk08 = AITimer_fTimer;
-    refSlot->unk0C = value;
+    refSlot->startTime = AITimer_fTimer;
+    refSlot->orbitTime = value;
 }
 
 // sub_1408aa760  name: CombatBehaviorOrbit::Update  // src: FO4_PDB (?Update@CombatBehaviorOrbit@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.7, gap 6.6)

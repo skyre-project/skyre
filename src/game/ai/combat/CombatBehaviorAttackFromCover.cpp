@@ -319,13 +319,13 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* a2) {
     }
 
     float now = AITimer_fTimer;
-    float dur = a1->unk0C;
+    float dur = a1->attackCheckInterval;
     if (dur != 0.0f) {
         if (now - a1->attackCheckStartTime <= dur) {
             return;
         }
         a1->attackCheckStartTime = now;
-        *(uint32_t*)&a1->unk0C = 0x3E800000u;
+        *(uint32_t*)&a1->attackCheckInterval = 0x3E800000u;
 
         Struct_1408d3e80_mgr* mgr = (Struct_1408d3e80_mgr*)tls_tls6a0;
         Struct_1408d3e80_ctx* ctx = (Struct_1408d3e80_ctx*)((Struct_1408d3e80_unk158*)mgr->unk158)->unk20;
@@ -415,7 +415,7 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* a2) {
 
         float res = _mm_cvtss_f32(sub_1408f2280(p3));
         a1->attackCheckStartTime = AITimer_fTimer;
-        a1->unk0C = res;
+        a1->attackCheckInterval = res;
     }
 }
 

@@ -272,7 +272,7 @@ void BSFaceGenDB__TRI__QueuedHandles::AddTRIEntry(void* slot__p, bool flag /* sr
     slot->unk00 = 0;
     char* nameCopy;  // src: GUESS (medium)
     BSFixedString_ctor_b1040(&nameCopy, name);
-    Struct_14042bf50_arr* arr = (Struct_14042bf50_arr*)&this->unk58[0];  // src: GUESS (medium)
+    Struct_14042bf50_arr* arr = (Struct_14042bf50_arr*)&this->triEntries[0];  // src: GUESS (medium)
     AllocFunctor f;  // src: GUESS (medium)
     f.vtbl = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
     f.array = (char*)arr;

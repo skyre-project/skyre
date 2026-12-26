@@ -210,9 +210,9 @@ unsigned int PathSmootherRayCastUseTrianglePath::CheckSegmentAgainstNavMesh(floa
     float queryY = query[7];  // src: GUESS (medium) (y component)
     f.p18[0] = &this->triangleIndexMap;
     f.p18[1] = this->trianglePath;
-    t.v33 = this->unk44;
-    t.v34 = this->unk45;
-    char v9 = this->unk46;
+    t.v33 = this->isLarge;
+    t.v34 = this->canSwim;
+    char v9 = this->canWalk;
     f.p17[1] = queryAux;
     unsigned long long sampleIndex = ((Struct_14120ae00_query*)query)->unk08;  // src: GUESS (low) (16-bit index, scaled by 16 below)
     t.v35 = v9;

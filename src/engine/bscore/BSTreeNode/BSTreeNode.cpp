@@ -465,7 +465,7 @@ void BSTreeNode::Destruct() {
 void BSTreeNode::OnVisible(BSCullingProcess* context /* src: GUESS (low) */, unsigned long long arg3 /* src: GUESS (low) */) {
     SKD_FN(1414e93d0);
     BSCullingProcess* stateSrc = context;  // src: GUESS (low) byte at +0x121 gates the update
-    if (!stateSrc->unk121 || !bDisableHighTreeShadow_Display ||
+    if (!stateSrc->isShadowPass || !bDisableHighTreeShadow_Display ||
         (this->worldBound.center.z - g_Main_DrawWorld_Init_float_7) <= fMaxHeightShadowCastingTrees_Display) {
         this->BSLeafAnimNode::OnVisible((NiCullingProcess*)context, arg3);
         NiSwitchNode* switchNode = this->switchNode;  // src: GUESS (medium) child switch node

@@ -48,14 +48,14 @@ struct RefPair {
 }
 extern "C" GFxTaggedValueSlot* sub_140d0bb00(GFxTaggedValueSlot* out, GASObject* o) {
     RefPair r;
-    if (o == 0 || ((int (*)(void*))((void**)o->unk20)[2])(&o->unk20) != 0x17) {
+    if (o == 0 || ((int (*)(void*))((void**)o->objectInterfaceVtable)[2])(&o->objectInterfaceVtable) != 0x17) {
         out->valueType = 6;
         out->valueData = o;
         if (o) o->RefCount = ((int)(*(int32_t*)&o->RefCount) + 1U) & 0x8fffffff;
         return out;
     }
     out->valueType = 8;
-    RefPair* p = ((RefPair * (*)(void*, void*))((void**)o->unk20)[0x60 / 8])(&o->unk20, &r);
+    RefPair* p = ((RefPair * (*)(void*, void*))((void**)o->objectInterfaceVtable)[0x60 / 8])(&o->objectInterfaceVtable, &r);
     (((Struct_140d0bb00_out*)out)->unk18) = 0;
     Struct_140d0bb00_x* x = (Struct_140d0bb00_x*)p->a;
     out->valueData = x;

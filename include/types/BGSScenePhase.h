@@ -23,7 +23,7 @@ struct BGSScenePhase {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];                // 08
+    unsigned char completionConditions[0x8]; // 08  // src: GUESS (confidence: medium) (second TESCondition; receives the CTDA records read after the next-phase marker)
     unsigned char active[0x1];               // 10  // src: FO4_PDB (confidence: medium) (BGSScenePhase::bActive)
     unsigned char scriptEndRun[0x1];         // 11  // src: FO4_PDB (confidence: medium) (BGSScenePhase::bScriptEndRun)
     unsigned char runEnd[0x8];               // 12  // src: FO4_PDB (confidence: medium) (BGSScenePhase::bRunEnd)

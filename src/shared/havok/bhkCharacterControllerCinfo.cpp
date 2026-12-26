@@ -248,7 +248,7 @@ bhkCharacterControllerCinfo* bhkCharacterControllerCinfo::Construct(char createS
     SKD_FN(141062510);
     *(void**)this = vtbl_141a7f768;
     this->unk10 = 0;
-    this->unk18 = 0;
+    this->collisionFilterInfo = 0;
     this->unk20 = 0;
     this->acrobatics = 0;
     *(long long*)&this->gravity = 0x3f800000;
@@ -277,7 +277,7 @@ bhkCharacterControllerCinfo* bhkCharacterControllerCinfo::Construct(char createS
         groupId = 0xa;
         filterCounter->nextSystemGroup = 0xa;
     }
-    this->unk18 = (groupId << 16) | 0x1e;
+    this->collisionFilterInfo = (groupId << 16) | 0x1e;
     if (createSharedState) {
         char* stateMachine = *(char**)bhkCharacterControllerCinfo_pDefaultManager;  // src: GUESS (medium)
         if (!stateMachine) {

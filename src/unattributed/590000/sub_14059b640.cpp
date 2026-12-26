@@ -34,7 +34,7 @@ extern "C" long long sub_14059b640(s64 newHandle /* src: GUESS (medium) */, s64*
         memset(thread, 0, 0xe8);
         thread->Construct();
         *(void**)thread = ImageCreationThread_vftable;
-        SynchronizedQueue_TextureCreator_createTask_ctor(&thread->unk68[0], 2, 8);
+        SynchronizedQueue_TextureCreator_createTask_ctor(&thread->pendingTaskQueue[0], 2, 8);
         SynchronizedQueue_TextureCreator_createTask_ctor(&thread->createTaskQueue[0], 2, 8);
     } else {
         thread = 0;

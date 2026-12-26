@@ -12,8 +12,8 @@
 
 struct BSResourceLoadContext {
     unsigned char _pad_0[0x160];
-    void* unk160;                             // 160
+    void* location;                           // 160  // src: GUESS (confidence: medium) (passed as the loader location when the resource is loaded)
 };
 
 static_assert(sizeof(BSResourceLoadContext) == 0x168, "BSResourceLoadContext layout");
-static_assert(offsetof(BSResourceLoadContext, unk160) == 0x160, "BSResourceLoadContext layout");
+static_assert(offsetof(BSResourceLoadContext, location) == 0x160, "BSResourceLoadContext layout");

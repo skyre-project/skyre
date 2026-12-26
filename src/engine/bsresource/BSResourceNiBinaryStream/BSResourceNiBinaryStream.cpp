@@ -534,11 +534,11 @@ void BSResourceNiBinaryStream::get_info(void* out__p /* src: GUESS (medium) */) 
         streamSize = stream->totalSize;
     else
         streamSize = 0;
-    out->unk08 = streamSize;
+    out->streamSize = streamSize;
     long long buffer = (long long)this->buffer;  // src: GUESS (medium)
     if (buffer) {
-        BSResource_StreamBuffer_LockAtRead(buffer, out, &out->unk10, *(long long*)&this->streamPos);
-        out->unk0C = out->unk10;
+        BSResource_StreamBuffer_LockAtRead(buffer, out, &out->lockedSize, *(long long*)&this->streamPos);
+        out->unk0C = out->lockedSize;
         // clear the record's dirty bit after the window is filled
         this->buffer->unk30 &= ~1u;
     } else {

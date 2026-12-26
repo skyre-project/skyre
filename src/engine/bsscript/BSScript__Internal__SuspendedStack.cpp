@@ -66,7 +66,7 @@ __int64 BSScript__Internal__SuspendedStack::ReadStack(SkyrimScript__Store* reade
     }
 
     char dispatchOk = (*(char (**)(char*, unsigned int, void**))(*(char**)visitor + 0x78))(visitor, value, (void**)holder);  // src: GUESS (medium)
-    bool newFlag = dispatchOk && holder->unk00 && *outFlag;  // src: GUESS (medium)
+    bool newFlag = dispatchOk && holder->stack && *outFlag;  // src: GUESS (medium)
     *outFlag = newFlag;
 
     if (!readOk || reader->Read(1, &tailFlag)) {

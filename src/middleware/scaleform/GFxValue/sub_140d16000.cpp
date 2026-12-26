@@ -17,6 +17,6 @@ extern "C" void** sub_140d16000(GASCFunctionObject* self, GASEnvironment* ctx /*
     GASObject_ctor_10f50(self, (char*)ctx);
     self->pFunction = 0;
     *(void**)self = DAT_141a28558;
-    self->unk20 = DAT_141a285e0;
+    self->objectInterfaceVtable = DAT_141a285e0;
     return (void**)self;
 }

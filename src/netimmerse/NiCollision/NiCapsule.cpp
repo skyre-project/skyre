@@ -15,5 +15,5 @@ bool NiCapsule::sub_140f459d0(void* kCapsule__p) {
     // Both objects must pass the sub_140f4e990 check before the float at +0x18 is compared.
     if (!NiSegment_IsEqual(lhs, kCapsule))
         return false;
-    return kCapsule->unk18 == lhs->unk18;
+    return kCapsule->radius == lhs->radius;
 }

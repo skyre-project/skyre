@@ -12,7 +12,7 @@ struct MenuLight {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x28];
-    void* unk28;                             // 28
+    void* bsLight;                           // 28  // src: GUESS (confidence: high) (passed to ShadowSceneNode RemoveLight, then released)
     void* next;                              // 30  // src: FO4_PDB (confidence: high) (MenuLight::pNext)
 };
 static_assert(offsetof(MenuLight, next) == 0x30, "MenuLight layout");

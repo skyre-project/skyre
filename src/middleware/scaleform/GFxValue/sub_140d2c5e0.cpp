@@ -36,7 +36,7 @@ extern "C" GASObject* sub_140d2c5e0(GASEnvironment* ctx, GASObject* prov, GASStr
     Variant v;
     void* res;
     v.tag = 0;
-    char ok = ((char (*)(void*, void*, void*, void*))((void**)prov->unk20)[4])(&prov->unk20, ctx, key, &v);
+    char ok = ((char (*)(void*, void*, void*, void*))((void**)prov->objectInterfaceVtable)[4])(&prov->objectInterfaceVtable, ctx, key, &v);
     if (ok && (v.tag == 8 || v.tag == 0xb)) {
         void* x = GASValue_ToFunction(&v, &r, ctx);
         res = GASEnvironment_OperatorNew_2bff0(ctx, x, a4, a5);

@@ -11,7 +11,7 @@
 
 
 struct InventoryEventSource {
-    void* unk00;                              // 00
+    void* listeners;                          // 00  // src: GUESS (confidence: medium) (data of the 8-byte element array that RemoveRange shifts down)
     unsigned char _pad_8[0x8];
     int32_t listenerCount;                    // 10  std::int32_t  // src: GUESS (confidence: medium) +0x10 (old: unk10)
     unsigned char _pad_14[0x3C];
@@ -20,6 +20,6 @@ struct InventoryEventSource {
 };
 
 static_assert(sizeof(InventoryEventSource) == 0x58, "InventoryEventSource layout");
-static_assert(offsetof(InventoryEventSource, unk00) == 0x00, "InventoryEventSource layout");
+static_assert(offsetof(InventoryEventSource, listeners) == 0x00, "InventoryEventSource layout");
 static_assert(offsetof(InventoryEventSource, listenerCount) == 0x10, "InventoryEventSource layout");
 static_assert(offsetof(InventoryEventSource, unk50) == 0x50, "InventoryEventSource layout");

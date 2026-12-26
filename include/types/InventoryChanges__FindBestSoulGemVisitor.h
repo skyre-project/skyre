@@ -32,13 +32,13 @@ struct InventoryChanges__FindBestSoulGemVisitor : public InventoryChanges__IItem
 
     // flat union member was: const InventoryChanges__FindBestSoulGemVisitor_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* soulActor;                          // 08  // src: GUESS (confidence: medium) (actor whose soul level decides the gem capacity needed)
+    void* bestSoulGem;                        // 10  // src: GUESS (confidence: high) (its soul level is compared with each candidate gem's)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD InventoryChanges__FindBestSoulGemVisitor* Destruct_1406daba0(char flags); // sub_1406daba0
 };
 
 static_assert(sizeof(InventoryChanges__FindBestSoulGemVisitor) == 0x18, "InventoryChanges__FindBestSoulGemVisitor layout");
-static_assert(offsetof(InventoryChanges__FindBestSoulGemVisitor, unk08) == 0x08, "InventoryChanges__FindBestSoulGemVisitor layout");
-static_assert(offsetof(InventoryChanges__FindBestSoulGemVisitor, unk10) == 0x10, "InventoryChanges__FindBestSoulGemVisitor layout");
+static_assert(offsetof(InventoryChanges__FindBestSoulGemVisitor, soulActor) == 0x08, "InventoryChanges__FindBestSoulGemVisitor layout");
+static_assert(offsetof(InventoryChanges__FindBestSoulGemVisitor, bestSoulGem) == 0x10, "InventoryChanges__FindBestSoulGemVisitor layout");

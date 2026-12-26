@@ -15,10 +15,10 @@ struct GParagraph__CharactersIterator {
     int64_t unk08;                           // 08
     uint16_t unk10;                          // 10
     unsigned char _pad_12[0x6];
-    int64_t unk18;                           // 18
-    int64_t unk20;                           // 20
-    int64_t unk28;                           // 28
+    int64_t rangeArray;                      // 18  // src: GUESS (confidence: medium) (set to the owner's range array, the one the iterator is built over)
+    int64_t iteratorArray;                   // 20  // src: GUESS (confidence: medium) (filled by GetClampedIterator; holds the array whose count bounds the index)
+    int64_t rangeIndex;                      // 28  // src: GUESS (confidence: medium) (entry whose start and length are tested against the position, then advanced)
     int64_t unk30;                           // 30
-    int64_t unk38;                           // 38
+    int64_t textPosition;                    // 38  // src: GUESS (confidence: high) (start index; GetRemainingTextPtr adds it to the text and subtracts it from size)
 };
-static_assert(offsetof(GParagraph__CharactersIterator, unk38) == 0x38, "GParagraph__CharactersIterator layout");
+static_assert(offsetof(GParagraph__CharactersIterator, textPosition) == 0x38, "GParagraph__CharactersIterator layout");

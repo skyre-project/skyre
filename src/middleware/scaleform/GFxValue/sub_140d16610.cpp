@@ -11,7 +11,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" GVClass_141a28428* sub_140d16610(GVClass_141a28428* self, char flags) {
     *(void**)self = DAT_141a28428;
-    self->unk20 = DAT_141a284b0;
+    self->objectInterfaceVtable = DAT_141a284b0;
     GASObject_dtor((char*)self);
     if (flags & 1) {
         if (!(flags & 4)) {

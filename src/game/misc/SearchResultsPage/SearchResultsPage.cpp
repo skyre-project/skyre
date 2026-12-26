@@ -528,7 +528,7 @@ void SearchResultsPage::ProcessInput(Struct_1416141c0* input /* src: GUESS (medi
             Struct_1415cad60* v7 = (Struct_1415cad60*)(*(void* (**)(void*))(*(char**)elem + 0x88))(elem);
             if (v7) {
                 MenuPageHost* c60 = this->unk60;
-                UI_detailsPage_SetItem(c60->unk30, v7);
+                UI_detailsPage_SetItem(c60->detailsPage, v7);
                 sub_1415ee420((const void**)this->unk60, 1, 0, 0);
                 sub_1415c1cc0(3u, "UIMenuOK", 0, 0);
             }

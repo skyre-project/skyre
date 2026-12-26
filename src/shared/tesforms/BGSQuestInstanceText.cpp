@@ -454,17 +454,17 @@ void BGSQuestInstanceText::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (me
     SKD_FN(140398f10);
     put((char*)saveBuf, this, 4);  // retail +0x16..+0x30: the first write (4 bytes at +0) sits inside the prologue; it was missing
     unsigned headerCount;  // src: GUESS (medium)
-    char* hdrSlot = (char*)&this->unk08;  // src: GUESS (medium)
+    char* hdrSlot = (char*)&this->aliasValues;  // src: GUESS (medium)
     if (hdrSlot == 0)
         headerCount = 0;
     else
-        headerCount = this->unk18;
+        headerCount = this->aliasValueCount;
     BGSSaveGameBuffer_SaveVariableSizedValue(saveBuf, headerCount);
     if (headerCount) {
         unsigned long long entryOff = 0;  // src: GUESS (medium)
         unsigned remaining = headerCount;  // src: GUESS (medium)
         do {
-            Struct_140398f10_entry* entry = (Struct_140398f10_entry*)(this->unk08 + entryOff);  // src: GUESS (medium)
+            Struct_140398f10_entry* entry = (Struct_140398f10_entry*)(this->aliasValues + entryOff);  // src: GUESS (medium)
             put((char*)saveBuf, entry, 4);
             ((A80Fn)BGSSaveGameBuffer_SaveFormID_39a80)((char*)saveBuf, entry->unk04, 0);
             entryOff += 8;
@@ -674,7 +674,7 @@ unsigned char BGSQuestInstanceText::UpdateValueForGlobal(TESGlobal* obj) {
     BGSQuestInstanceText* self = this;  // src: GUESS (confidence: medium) (read off the code: obj -> TESGlobal)
     unsigned count = self->globalValueCount;  // src: GUESS (high) count at +0x30
     if (!count) return 0;
-    Struct_140399a90_entry* entry = (Struct_140399a90_entry*)self->unk20;  // src: GUESS (high) array base at +0x20
+    Struct_140399a90_entry* entry = (Struct_140399a90_entry*)self->globalValues;  // src: GUESS (high) array base at +0x20
     char* entryEnd = (char*)&((Struct_140399a90_entry_el*)entry)[(unsigned long long)count];  // src: GUESS (high) 16-byte stride
     if ((char*)entry == entryEnd) return 0;
     do {
@@ -728,7 +728,7 @@ void BGSQuestInstanceText::GetJournalText(TESQuest* obj /* src: GUESS (medium) *
     Opaque_140399b70_aux* aux /* src: GUESS (medium) */ = (Opaque_140399b70_aux*)aux__p;
     if (!obj)
         return;
-    obj->GetJournalTextForStageItem((Opaque_1403d8d30_out__p*)aux, rec->unk38, *((unsigned char*)rec->unk3A));
+    obj->GetJournalTextForStageItem((Opaque_1403d8d30_out__p*)aux, rec->journalStage, *((unsigned char*)rec->unk3A));
     int key = *(int*)rec;  // src: GUESS (medium)
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     unsigned* tagSlot = &tls[g_tls_index]->allocTag;  // src: GUESS (medium)

@@ -10,6 +10,6 @@ struct UpdateAnimationBIPObjectVisitor {
     SKD_METHOD bool sub_140217be0(void* b__p);          // sub_140217be0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
+    void* updateData;                        // 00  // src: GUESS (confidence: high) (passed as the update data to UpdateAnimationGraphManager)
 };
-static_assert(offsetof(UpdateAnimationBIPObjectVisitor, unk00) == 0x0, "UpdateAnimationBIPObjectVisitor layout");
+static_assert(offsetof(UpdateAnimationBIPObjectVisitor, updateData) == 0x0, "UpdateAnimationBIPObjectVisitor layout");

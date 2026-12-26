@@ -98,7 +98,7 @@ __int64 MenuLight::DeleteChildren() {
         // Re-read: the recursive call may have changed the slot.
         child = (MenuLight*)self->next;
         if (child) {
-            NiRefObject* holder = (NiRefObject*)child->unk28;  // src: GUESS (high)
+            NiRefObject* holder = (NiRefObject*)child->bsLight;  // src: GUESS (high)
             // Drop one reference; the last release runs the holder's virtual dtor (slot 1).
             if (holder && _InterlockedExchangeAdd((volatile long*)&holder->_refCount, -1) == 1)
                 holder->DeleteThis();

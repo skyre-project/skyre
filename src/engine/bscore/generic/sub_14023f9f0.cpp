@@ -25,11 +25,11 @@ extern "C" long long DAT_1431a42f8;
 // Calls ActorEquipManager::UnequipObject when the object's type byte matches and the check passes.
 extern "C" long long sub_14023f9f0(_A0x3f954fdf__nequipArmorFunctor* self /* src: GUESS (medium) */, InventoryEntryData* objHandle /* src: GUESS (low) */) {
     TESBoundObject* obj = objHandle->object;  // src: GUESS (medium)
-    if ((char)obj->formType == 0x1a && BGSBipedObjectForm_FillsBipedSlot((BGSBipedObjectForm*)((Struct_14023f9f0_obj*)obj)->unk1B0, self->unk08)) {
+    if ((char)obj->formType == 0x1a && BGSBipedObjectForm_FillsBipedSlot((BGSBipedObjectForm*)((Struct_14023f9f0_obj*)obj)->unk1B0, self->bipedSlot)) {
         Struct_1406de5c0* equipMgr = (Struct_1406de5c0*)ActorEquipManager_pInstance;  // src: GUESS (low) [retyped equipMgr -> Struct_1406de5c0: GUESS (confidence: low), read off the code]
         typedef long long (*F0)();
         long long ctx = ((F0)&BGSEquipSlot_GetRightHandSlot)();  // src: GUESS (low)
-        ActorEquipManager_UnequipObject(equipMgr, (long long)self->unk10, obj, 0, 1, ctx, 1, 1, 1, 0, 0);
+        ActorEquipManager_UnequipObject(equipMgr, (long long)self->actor, obj, 0, 1, ctx, 1, 1, 1, 0, 0);
     }
     return 1;
 }

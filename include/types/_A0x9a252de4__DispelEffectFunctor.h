@@ -28,9 +28,9 @@ struct _A0x9a252de4__DispelEffectFunctor : public MagicTarget__ForEachActiveEffe
 
     // flat union member was: const _A0x9a252de4__DispelEffectFunctor_vtbl* vtbl; // classhdr: vtable access
 
-    int8_t unk08;                             // 08  std::int8_t
+    int8_t isForced;                          // 08  std::int8_t  // src: GUESS (confidence: high) (passed as the force flag of ActiveEffect Dispel)
     unsigned char _pad_9[0x7];
 };
 
 static_assert(sizeof(_A0x9a252de4__DispelEffectFunctor) == 0x10, "_A0x9a252de4__DispelEffectFunctor layout");
-static_assert(offsetof(_A0x9a252de4__DispelEffectFunctor, unk08) == 0x08, "_A0x9a252de4__DispelEffectFunctor layout");
+static_assert(offsetof(_A0x9a252de4__DispelEffectFunctor, isForced) == 0x08, "_A0x9a252de4__DispelEffectFunctor layout");

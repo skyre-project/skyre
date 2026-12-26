@@ -31,7 +31,7 @@ struct BGSAnimSoundStateManager : public BSTEventSinkT<BGSAnimSoundEvent> {
     // flat union member was: const BGSAnimSoundStateManager_vtbl* vtbl;    // classhdr: vtable access
 
     unsigned char _pad_8[0x8];
-    clib::BSTScatterTable unk10;              // 10  BSTScatterTable
+    clib::BSTScatterTable soundMapsByFormID;  // 10  BSTScatterTable  // src: GUESS (confidence: high) (keyed by form ID; each value maps a name to a playing sound handle)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSAnimSoundStateManager* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_1401f5770
@@ -39,4 +39,4 @@ struct BGSAnimSoundStateManager : public BSTEventSinkT<BGSAnimSoundEvent> {
 };
 
 static_assert(sizeof(BGSAnimSoundStateManager) == 0x40, "BGSAnimSoundStateManager layout");
-static_assert(offsetof(BGSAnimSoundStateManager, unk10) == 0x10, "BGSAnimSoundStateManager layout");
+static_assert(offsetof(BGSAnimSoundStateManager, soundMapsByFormID) == 0x10, "BGSAnimSoundStateManager layout");

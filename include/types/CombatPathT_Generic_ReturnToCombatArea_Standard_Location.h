@@ -54,7 +54,7 @@ struct CombatPathT_Generic_ReturnToCombatArea_Standard_Location : public CombatP
     uint32_t unk70;                           // 70  std::uint32_t
     unsigned char _pad_74[0x4];
     uint8_t searchPolicy[24];                 // 78  std::uint8_t [0x18]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (saved by CombatPathingSearchPolicyStandard_SaveGame)
-    uint8_t unk90[32];                        // 90  std::uint8_t [0x20]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t destinationLocation[32];          // 90  std::uint8_t [0x20]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (SaveGame passes it to CombatPathDestinationLocation::SaveGame)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long SaveGame_1408c0270(BGSSaveGameBuffer* buffer /* src: GUESS (medium) */); // sub_1408c0270
@@ -87,4 +87,4 @@ static_assert(offsetof(CombatPathT_Generic_ReturnToCombatArea_Standard_Location,
 static_assert(offsetof(CombatPathT_Generic_ReturnToCombatArea_Standard_Location, unk6C) == 0x6C, "CombatPathT_Generic_ReturnToCombatArea_Standard_Location layout");
 static_assert(offsetof(CombatPathT_Generic_ReturnToCombatArea_Standard_Location, unk70) == 0x70, "CombatPathT_Generic_ReturnToCombatArea_Standard_Location layout");
 static_assert(offsetof(CombatPathT_Generic_ReturnToCombatArea_Standard_Location, searchPolicy) == 0x78, "CombatPathT_Generic_ReturnToCombatArea_Standard_Location layout");
-static_assert(offsetof(CombatPathT_Generic_ReturnToCombatArea_Standard_Location, unk90) == 0x90, "CombatPathT_Generic_ReturnToCombatArea_Standard_Location layout");
+static_assert(offsetof(CombatPathT_Generic_ReturnToCombatArea_Standard_Location, destinationLocation) == 0x90, "CombatPathT_Generic_ReturnToCombatArea_Standard_Location layout");

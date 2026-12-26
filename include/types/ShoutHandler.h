@@ -37,8 +37,8 @@ struct ShoutHandler : public PlayerInputHandler {
 
     // flat union member was: const ShoutHandler_vtbl* vtbl;                // classhdr: vtable access
 
-    uint8_t unk10;                            // 10  std::uint8_t
-    uint8_t unk11;                            // 11  std::uint8_t
+    uint8_t shoutActivationFailed;            // 10  std::uint8_t  // src: GUESS (confidence: medium) (set when TryActivateShout fails; presses are then ignored until release)
+    uint8_t isShoutButtonHeld;                // 11  std::uint8_t  // src: GUESS (confidence: high) (set from the pressed state of the button event)
     unsigned char _pad_12[0x6];
     clib::BSFixedString userEvent;            // 18  BSFixedString  // src: GUESS (confidence: medium) (assigned the button event's user event name when the button is first pressed)
 
@@ -52,6 +52,6 @@ static_assert(offsetof(ShoutHandler, inputEventHandlingEnabled) == 0x08, "ShoutH
 static_assert(offsetof(ShoutHandler, pad09) == 0x09, "ShoutHandler layout");
 static_assert(offsetof(ShoutHandler, pad0A) == 0x0A, "ShoutHandler layout");
 static_assert(offsetof(ShoutHandler, pad0C) == 0x0C, "ShoutHandler layout");
-static_assert(offsetof(ShoutHandler, unk10) == 0x10, "ShoutHandler layout");
-static_assert(offsetof(ShoutHandler, unk11) == 0x11, "ShoutHandler layout");
+static_assert(offsetof(ShoutHandler, shoutActivationFailed) == 0x10, "ShoutHandler layout");
+static_assert(offsetof(ShoutHandler, isShoutButtonHeld) == 0x11, "ShoutHandler layout");
 static_assert(offsetof(ShoutHandler, userEvent) == 0x18, "ShoutHandler layout");

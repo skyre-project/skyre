@@ -35,7 +35,7 @@ void* CombatBlackboardFlag::Construct_140810250(const char* str /* src: GUESS (m
     SKD_FN(140810250);
     CombatBlackboardFlag* self /* src: GUESS (high) */ = this;
     BSFixedString_ctor_b0f90(self, str);  // src: GUESS (low)
-    self->unk08 = 1u << bitIndex;
+    self->bitMask = 1u << bitIndex;
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
     // TLS tag word for this thread; TagScope restores the old value on exit
     unsigned int* tagWord = (unsigned int*)(((char**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (medium)
@@ -43,7 +43,7 @@ void* CombatBlackboardFlag::Construct_140810250(const char* str /* src: GUESS (m
     *tagWord = 0x74;
     CombatBlackboardFlag* selfRef = self;  // src: GUESS (medium)
     Opaque_140810250_tlsObj* tlsObj = (Opaque_140810250_tlsObj*)sub_140810fc0(0x768);  // src: GUESS (medium)
-    int bits = self->unk08;  // src: GUESS (medium)
+    int bits = self->bitMask;  // src: GUESS (medium)
     char flag;  // src: GUESS (low)
     BSTScatterTable_Insert_109f0(((Struct_140810250_tlsObj*)tlsObj)->unk38, &bits, &selfRef, &flag);
     return self;  // src: GUESS (low)

@@ -28,11 +28,11 @@ struct _A0x9542c6a2__ObjectTypeFinder : public IFormFactory__IFactoryVisitor {
 
     // flat union member was: const _A0x9542c6a2__ObjectTypeFinder_vtbl* vtbl; // classhdr: vtable access
 
-    uint32_t unk08;                           // 08  std::uint32_t
+    uint32_t targetType;                      // 08  std::uint32_t  // src: GUESS (confidence: high) (each factory's object type is compared with it)
     unsigned char _pad_C[0x4];
-    void* unk10;                              // 10
+    void* foundFactory;                       // 10  // src: GUESS (confidence: high) (set to the factory whose object type matches)
 };
 
 static_assert(sizeof(_A0x9542c6a2__ObjectTypeFinder) == 0x18, "_A0x9542c6a2__ObjectTypeFinder layout");
-static_assert(offsetof(_A0x9542c6a2__ObjectTypeFinder, unk08) == 0x08, "_A0x9542c6a2__ObjectTypeFinder layout");
-static_assert(offsetof(_A0x9542c6a2__ObjectTypeFinder, unk10) == 0x10, "_A0x9542c6a2__ObjectTypeFinder layout");
+static_assert(offsetof(_A0x9542c6a2__ObjectTypeFinder, targetType) == 0x08, "_A0x9542c6a2__ObjectTypeFinder layout");
+static_assert(offsetof(_A0x9542c6a2__ObjectTypeFinder, foundFactory) == 0x10, "_A0x9542c6a2__ObjectTypeFinder layout");

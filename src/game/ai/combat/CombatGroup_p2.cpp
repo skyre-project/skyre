@@ -2410,18 +2410,18 @@ void CombatGroup::Update() {
     CombatGroup_UpdateCounts((char*)self);
 
     float now = AITimer_fTimer;  // src: GUESS (medium) current game time
-    if (now - self->unkB0 > self->unkB4) {
+    if (now - self->groupUpdateStartTime > self->unkB4) {
         CombatGroup_UpdateAttackerCounts((char*)self);
         CombatGroup_UpdateTargets(self);
         CombatGroup_UpdateMembers((char*)self);
-        self->unkB0 = AITimer_fTimer;
+        self->groupUpdateStartTime = AITimer_fTimer;
         self->unkB4 = 1.0f;
         now = AITimer_fTimer;
     }
 
-    float dt = now - self->unkC0;  // src: GUESS (medium) time since last entry pass
-    if (dt > self->unkC4) {
-        if (self->unkC4 == 0.0f)
+    float dt = now - self->stealthPointUpdateStartTime;  // src: GUESS (medium) time since last entry pass
+    if (dt > self->stealthPointUpdateDelay) {
+        if (self->stealthPointUpdateDelay == 0.0f)
             dt = 0.1f;
 
         uint32_t entryTotal = self->targetCount;  // src: GUESS (medium) number of entries
@@ -2467,25 +2467,25 @@ void CombatGroup::Update() {
                 now = AITimer_fTimer;
             }
         }
-        self->unkC0 = now;
-        self->unkC4 = 0.1f;
+        self->stealthPointUpdateStartTime = now;
+        self->stealthPointUpdateDelay = 0.1f;
     }
 
     CombatGroup_UpdateSearch(self);
 
     if (self->flags == 0xFF) {
-        if (self->unkBC == 0.0f) {
+        if (self->threatRatioTimerDelay == 0.0f) {
             if (self->searchState <= 0) {
                 float c0 = fCombatMusicGroupThreatRatioTimer;  // src: GUESS (low) reset delay
-                self->unkB8 = AITimer_fTimer;
-                self->unkBC = c0;
+                self->threatRatioTimerStart = AITimer_fTimer;
+                self->threatRatioTimerDelay = c0;
             }
-        } else if (AITimer_fTimer - self->unkB8 > self->unkBC) {
+        } else if (AITimer_fTimer - self->threatRatioTimerStart > self->threatRatioTimerDelay) {
             self->flags = 0;
             CombatGroup_UpdateCombatStrength((char*)self);
-            float d0 = self->unkD0;  // src: GUESS (low) divisor
+            float d0 = self->totalTargetStrength;  // src: GUESS (low) divisor
             if (d0 > 0.0f) {
-                float ratio = self->unkC8 / d0;  // src: GUESS (low) ratio of two fields
+                float ratio = self->totalMemberStrength / d0;  // src: GUESS (low) ratio of two fields
                 if (ratio > fCombatMusicGroupThreatRatioMin && ratio < fCombatMusicGroupThreatRatioMax) {
                     self->flags = 1;
                 }
@@ -3262,7 +3262,7 @@ void CombatGroup::UpdateSearch() {
     if (v3 != 0) {
         unsigned int v4 = a1->targetCount;
         bool flag = false;
-        if (v4 == 0 || a1->unk154 >= v3) {
+        if (v4 == 0 || a1->fleeingMemberCount >= v3) {
             flag = true;
         }
         if (a1->searchState > 0) {
@@ -3365,15 +3365,15 @@ void CombatGroup::UpdateSearch() {
     }
 
     char* v65 = nullptr;
-    unsigned int* h_fc = (unsigned int*)&a1->unkFC;
+    unsigned int* h_fc = (unsigned int*)&a1->pathingActorHandle;
     ((bool (*)(unsigned* handle, char** out))sub_14018ff80)(h_fc, &v65);
     if (!v65 || Actor_DidPathingFail(v65) || !Actor_IsWaitingOnPath(v65)) {
         *h_fc = 0;
     }
 
     float now = AITimer_fTimer;
-    if ((now - a1->unkE8) > a1->searchUpdateDelay) {
-        void** pE0 = (void**)&a1->unkE0;
+    if ((now - a1->searchUpdateStartTime) > a1->searchUpdateDelay) {
+        void** pE0 = (void**)&a1->searchGridMap;
         BSPathingLOSGridMap* v26 = (BSPathingLOSGridMap*)*pE0;
         if (v26 && v26->percentSeen > kFloat_0p99) {
             sub_141200530(v26);
@@ -3382,17 +3382,17 @@ void CombatGroup::UpdateSearch() {
             now = AITimer_fTimer;
         }
         bool v27 = false;
-        float* p100 = (float*)&a1->unk100;
+        float* p100 = (float*)&a1->searchCenter;
         if ((now - a1->areaUpdateStartTime) > a1->areaUpdateDelay) {
             CombatGroup_UpdateSearchLocations((char*)a1);
             PosData savedPos;
             savedPos.x = p100[0];
             savedPos.y = p100[1];
             savedPos.z = p100[2];
-            savedPos.unk10 = (uint64_t)a1->unk110;
-            float old118 = a1->unk118;
+            savedPos.unk10 = (uint64_t)a1->searchSpace;
+            float old118 = a1->searchRadius;
             CombatGroup_ComputeSearchArea((char*)a1);
-            float new118 = a1->unk118;
+            float new118 = a1->searchRadius;
             float eps = kFloat_128;
             if (old118 > (new118 + eps) || old118 < (new118 - eps) ||
                 ((float (*)(const float* a1, const float* a2))BGSWorldLocation_GetDistanceSquared)(&savedPos.x, p100) > kFloat_4096) {
@@ -3424,7 +3424,7 @@ void CombatGroup::UpdateSearch() {
                                 BSPathingLOSGridMap* obj = mem ? mem->Construct() : nullptr;
                                 BSTSmartPointer_assign_229b0((long long*)pE0, (long long)obj);
                             }
-                            BSPathingLOSGridMap_Initialize((char*)*pE0, &v84, a1->unk118);
+                            BSPathingLOSGridMap_Initialize((char*)*pE0, &v84, a1->searchRadius);
                             ((Struct_14081d020_pE0*)(*pE0))->unk74 = fCombatSearchSightRadius;
                         }
                         BSPathingLocation_dtor_b6ab0(&v84);
@@ -3472,7 +3472,7 @@ void CombatGroup::UpdateSearch() {
                     unsigned int h = *(unsigned int*)((char*)a1->members + offset);
                     TESObjectREFR* ref = nullptr;
                     ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&h, (char**)&ref);
-                    if (ref && (char*)ref->GetSpace() == (char*)a1->unk110) {
+                    if (ref && (char*)ref->GetSpace() == (char*)a1->searchSpace) {
                         PathObj tmpObj;
                         ((void* (*)(Self* self, T* out, char* key))Pathing_MakePathingLocation_d71a0)((Self*)Pathing_pInstance, (T*)&tmpObj, (char*)ref);
                         if (tmpObj.unk20 || tmpObj.unk28) {
@@ -3530,7 +3530,7 @@ void CombatGroup::UpdateSearch() {
         }
 
         float f18 = fCombatSearchUpdateTime;
-        a1->unkE8 = AITimer_fTimer;
+        a1->searchUpdateStartTime = AITimer_fTimer;
         a1->searchUpdateDelay = f18;
 
         Actor* v49 = (Actor*)CombatGroup_FindRandomMember((char*)a1, (*(char**)&g_pPlayer));
@@ -4099,7 +4099,7 @@ Struct_14081f450* CombatGroup::UnreserveSearchDoor(TESObjectREFR* ref /* src: GU
 void CombatGroup::UpdateCombatStrength() {
     SKD_FN(14081f4d0);
     // early out unless the cached timestamp has aged past the stored interval
-    if (AITimer_fTimer - this->unk50 <= this->unk54)
+    if (AITimer_fTimer - this->combatStrengthUpdateTime <= this->combatStrengthUpdateInterval)
         return;
 
     *(uint64_t*)&this->unkC8 = 0;
@@ -4195,13 +4195,13 @@ void CombatGroup::UpdateCombatStrength() {
         } while (remaining2);
 
         if (validCount2) {
-            this->unkD4 = this->unkD0 / (float)(unsigned int)validCount2;
+            this->averageTargetStrength = this->unkD0 / (float)(unsigned int)validCount2;
         }
     }
 
     float nextInterval = fCombatGroupCombatStrengthUpdateTime;
-    this->unk50 = AITimer_fTimer;
-    this->unk54 = nextInterval;
+    this->combatStrengthUpdateTime = AITimer_fTimer;
+    this->combatStrengthUpdateInterval = nextInterval;
 }
 
 // sub_14081f790  name: CombatGroup::GetCombatGroupIsAggressor  // src: FO4_PDB (?GetCombatGroupIsAggressor@CombatGroup@@QEBA_NXZ, matched within its source file (tools: small pool), confidence: medium: score 16.1, gap 10.8)
@@ -4911,7 +4911,7 @@ int CombatGroup::UpdateCounts() {
     SKD_FN(140821830);
     CombatGroup* self /* src: GUESS (medium) */ = this;
     *(long long*)&self->unk150 = 0;
-    self->unk158 = 0;
+    self->nonFleeingMemberCount = 0;
     unsigned count = self->memberCount;  // src: GUESS (medium) record count
     unsigned ret = count;  // src: GUESS (low) return status accumulator
     if (count) {
@@ -4930,9 +4930,9 @@ int CombatGroup::UpdateCounts() {
                     if (!((Struct_140821830_a0*)inner)->unkA0)
                         ++self->unk150;
                     if (((unsigned int (*)(void* target /* src: GUESS (medium) */))CombatController_IsFleeing)(target) && CombatState_CheckShouldFlee((char*)target->unk08))
-                        ++self->unk154;
+                        ++self->fleeingMemberCount;
                     else
-                        ++self->unk158;
+                        ++self->nonFleeingMemberCount;
                 }
             }
             off += 0xC;

@@ -91,11 +91,11 @@ BSLODMultiIndexTriShape* BSLODMultiIndexTriShape::Construct_14158a600(unsigned* 
     *slot = 0x26;
     this->lodMode = 3;
     this->lod0PrimitiveCount = initA[0x58];
-    this->unk1DC = initB[0];
+    this->lod0SecondPrimitiveCount = initB[0];
     this->lod1PrimitiveCount = initA[0x59];
-    this->unk1E4 = initB[1];
+    this->lod1SecondPrimitiveCount = initB[1];
     this->lod2PrimitiveCount = initA[0x5A];
-    this->unk1EC = initB[2];
+    this->lod2SecondPrimitiveCount = initB[2];
     this->type = 6;
     *slot = old;
     return this;

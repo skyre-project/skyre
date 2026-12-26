@@ -54,7 +54,7 @@ struct Out {
 extern "C" void sub_140d0d6d0(GASValue* var, GASObject* obj) {
     int tc;
     if (obj == 0 ||
-        (tc = ((VfType)((void**)obj->unk20)[0x10 / 8])(&obj->unk20), tc != 0x17)) {
+        (tc = ((VfType)((void**)obj->objectInterfaceVtable)[0x10 / 8])(&obj->objectInterfaceVtable), tc != 0x17)) {
         if ((char)var->T != 6 || (char*)var->unk08 != (char*)obj) {
             GASValue_DropRefs(var);
             var->T = 6;
@@ -67,7 +67,7 @@ extern "C" void sub_140d0d6d0(GASValue* var, GASObject* obj) {
 
     Out out;
     Struct_140d0d6d0_inner* inner =
-        (Struct_140d0d6d0_inner*)((VfFetch)((void**)obj->unk20)[0x60 / 8])(&obj->unk20, &out);
+        (Struct_140d0d6d0_inner*)((VfFetch)((void**)obj->objectInterfaceVtable)[0x60 / 8])(&obj->objectInterfaceVtable, &out);
 
     if ((char)var->T != 8 || (long long)var->unk08 != inner->unk00) {
         GASValue_DropRefs(var);

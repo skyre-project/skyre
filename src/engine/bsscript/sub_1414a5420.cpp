@@ -329,7 +329,7 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
         unsigned char r;
         Store* s;
         unsigned raw;
-        if (!BSScript_Internal_ReadableStringTable_ReadString(self->readableStringTable, self->scriptStore, &out->unk88)) {
+        if (!BSScript_Internal_ReadableStringTable_ReadString(self->readableStringTable, self->scriptStore, &out->parentName)) {
             m = str_ErrorReadingParentClassNameFromStore;
         LOGHDR:
             Log((char*)self, m, 3);
@@ -337,10 +337,10 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
         } else {
             // docstring kept only when loader flags & 3 == 3
             if ((self->loadDebugInfo & 3) == 3) {
-                r = CompiledScriptLoader_ReadStringIndex_aa930(self->readableStringTable, self->scriptStore, &out->unk90);
+                r = CompiledScriptLoader_ReadStringIndex_aa930(self->readableStringTable, self->scriptStore, &out->docString);
             } else {
                 r = CompiledScriptLoader_SkipDocString(self->readableStringTable, self->scriptStore);
-                BSFixedString_assign_b11e0(&out->unk90, InputEvent_QUserEvent_7eed0());
+                BSFixedString_assign_b11e0(&out->docString, InputEvent_QUserEvent_7eed0());
             }
             if (!r) {
                 m = str_ErrorReadingObjectDocstringFromStore;
@@ -351,8 +351,8 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
                 m = str_ErrorReadingObjectUserFlagsFromStore;
                 goto LOGHDR;
             }
-            out->unk98 = raw;
-            if (s->swap) out->unk98 = _byteswap_ulong(out->unk98);
+            out->userFlags = raw;
+            if (s->swap) out->userFlags = _byteswap_ulong(out->userFlags);
             if (!BSScript_Internal_ReadableStringTable_ReadString(self->readableStringTable, self->scriptStore, ((Struct_1414a5420_out*)out)->unk1C8)) {
                 m = str_ErrorReadingObjectAutostateFromStore;
                 goto LOGHDR;
@@ -417,7 +417,7 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
             } while (ok);
         }
     }
-    SwapTab(&vars.t, (clib::BSTScatterTableBody*)&out->unkA8);
+    SwapTab(&vars.t, (clib::BSTScatterTableBody*)&out->variables);
 
     // ---- properties ----
     unsigned short nProps = 0;
@@ -443,7 +443,7 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
             } while (ok);
         }
     }
-    SwapTab(&props.t, (clib::BSTScatterTableBody*)&out->unkD8);
+    SwapTab(&props.t, (clib::BSTScatterTableBody*)&out->properties);
 
     // ---- states ----
     unsigned short nStates = 0;
@@ -480,7 +480,7 @@ extern "C" unsigned char sub_1414a5420(BSScript__CompiledScriptLoader* self, Com
                             sawEmpty = 1;
                             out->functionCount += inst.t.cap - inst.t.freeCnt;
                             SwapTab(&inst.t, (clib::BSTScatterTableBody*)&out->statelessFunctions);
-                            SwapTab(&glob.t, (clib::BSTScatterTableBody*)&out->unk108);
+                            SwapTab(&glob.t, (clib::BSTScatterTableBody*)&out->staticFunctions);
                         }
                     } else {
                         unsigned h;

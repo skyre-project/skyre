@@ -141,7 +141,7 @@ extern "C" unsigned int sub_140983070(_A0xd9af04ff__pdateConstellationAnims* sel
             typedef bool (*fn_69f920)(char*, char*);
             bool hasPerk = ((fn_69f920)&Actor_HasPerk)(g_pPlayer, (char*)perk);  // src: GUESS (high)
 
-            if ((char*)self->unk08 == (char*)avInfo) {
+            if ((char*)self->selectedSkillInfo == (char*)avInfo) {
                 char* obj = (char*)actorRef->unk00;  // src: GUESS (medium)
                 ((IAnimationGraphManagerHolder*)obj)->NotifyAnimationGraph((void*)g_strReset);  // class: GUESS (confidence: medium) (read, not recorded)
             }
@@ -168,7 +168,7 @@ extern "C" unsigned int sub_140983070(_A0xd9af04ff__pdateConstellationAnims* sel
                 do {
                     Struct_140983070_elem* elem = (Struct_140983070_elem*)((char**)(((Struct_140983070_res*)vis.res)->unk10))[(uintptr_t)idx];  // src: GUESS (medium)
                     void* eventArg;  // src: GUESS (low)
-                    if ((char*)self->unk08 == (char*)avInfo) {
+                    if ((char*)self->selectedSkillInfo == (char*)avInfo) {
                         eventArg = g_strReset;
                     } else {
                         if (!hasPerk || !((fn_69f920)&Actor_HasPerk)(g_pPlayer, (char*)elem->unk40)) {

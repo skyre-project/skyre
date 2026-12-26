@@ -12,7 +12,7 @@
 
 struct FormSaveRecord {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* serializedData;                     // 08  // src: GUESS (confidence: high) (input buffer of serializedSize bytes that gets compressed)
     unsigned char _pad_10[0x4];
     uint32_t serializedSize;                  // 14  std::uint32_t  // src: GUESS (confidence: medium) +0x14 (old: unk14)
     unsigned char _pad_18[0x8];
@@ -22,7 +22,7 @@ struct FormSaveRecord {
 };
 
 static_assert(sizeof(FormSaveRecord) == 0x30, "FormSaveRecord layout");
-static_assert(offsetof(FormSaveRecord, unk08) == 0x08, "FormSaveRecord layout");
+static_assert(offsetof(FormSaveRecord, serializedData) == 0x08, "FormSaveRecord layout");
 static_assert(offsetof(FormSaveRecord, serializedSize) == 0x14, "FormSaveRecord layout");
 static_assert(offsetof(FormSaveRecord, unk20) == 0x20, "FormSaveRecord layout");
 static_assert(offsetof(FormSaveRecord, unk28) == 0x28, "FormSaveRecord layout");

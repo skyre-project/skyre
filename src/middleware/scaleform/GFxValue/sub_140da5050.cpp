@@ -40,7 +40,7 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
 extern "C" void sub_140da5050(GASEnvironment* environment /* src: GUESS (medium) */, GASObject* a2, Struct_140da5050_a3* object /* src: GUESS (low) */) {
     char* unkF0 = (char*)&environment->StringContext_pContext;
-    char* unk20 = (char*)&a2->unk20;
+    char* unk20 = (char*)&a2->objectInterfaceVtable;
     Obj* strObj;
 
     strObj = (Obj*)GASStringManager_CreateConstStringNode(((Struct_140da5050_unkF0*)(*(char**)unkF0))->unk4F8, "redMultiplier", 0xD, 0);

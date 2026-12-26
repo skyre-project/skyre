@@ -55,7 +55,7 @@ char* BSScript__Value::Value(void* src__p) {
     else
         *(int*)&storedBlock = 1;
     _ReadWriteBarrier();
-    self->unk00 = storedBlock;
+    self->type = storedBlock;
     self->unk08 = 0;
     BSScript_Variable_FromObject_90830(self, src);
     return (char*)self;

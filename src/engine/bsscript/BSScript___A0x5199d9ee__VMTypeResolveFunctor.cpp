@@ -129,7 +129,7 @@ unsigned int BSScript___A0x5199d9ee__VMTypeResolveFunctor::ResolveTypeName(const
         *outType = tmp;
     } else {
         ObjTypePtr info;
-        BSScript__IVirtualMachine* loader = (BSScript__IVirtualMachine*)((BSScript___A0x5199d9ee__MTypeResolveFunctor*)this)->unk08;  // src: GUESS (medium)
+        BSScript__IVirtualMachine* loader = (BSScript__IVirtualMachine*)((BSScript___A0x5199d9ee__MTypeResolveFunctor*)this)->virtualMachine;  // src: GUESS (medium)
         char ok = loader->GetScriptObjectType1(&cleanStr.p, &info.ptr);
         if (ok && info.ptr) {
             found = true;

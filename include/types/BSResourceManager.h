@@ -14,9 +14,9 @@ struct BSResourceManager {
     unsigned char _pad_0[0x2A8];
     int32_t unk2A8;                           // 2A8  std::int32_t
     unsigned char _pad_2AC[0x4];
-    void* unk2B0;                             // 2B0
+    void* location;                           // 2B0  // src: GUESS (confidence: medium) (passed as the loader location to BSResource_AcquireCachedResource)
 };
 
 static_assert(sizeof(BSResourceManager) == 0x2B8, "BSResourceManager layout");
 static_assert(offsetof(BSResourceManager, unk2A8) == 0x2A8, "BSResourceManager layout");
-static_assert(offsetof(BSResourceManager, unk2B0) == 0x2B0, "BSResourceManager layout");
+static_assert(offsetof(BSResourceManager, location) == 0x2B0, "BSResourceManager layout");

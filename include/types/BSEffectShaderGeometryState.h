@@ -12,19 +12,19 @@
 
 struct BSEffectShaderGeometryState {
     unsigned char _pad_0[0x30];
-    uint32_t unk30;                           // 30  std::uint32_t
+    uint32_t alpha;                           // 30  std::uint32_t  // src: GUESS (confidence: medium) (written as fourth colour component to the pixel constants, later scaled)
     unsigned char _pad_34[0x4];
-    uint64_t unk38;                           // 38  std::uint64_t
+    uint64_t shaderFlags;                     // 38  std::uint64_t  // src: GUESS (confidence: high) (64-bit flags whose bits pick depth and blend states in SetupGeometry)
     unsigned char _pad_40[0x20];
-    void* unk60;                              // 60
+    void* fadeNode;                           // 60  // src: GUESS (confidence: medium) (object whose float at 0x14C scales the output alpha)
     uint64_t unk68;                           // 68  std::uint64_t
     unsigned char _pad_70[0x18];
-    void* unk88;                              // 88
+    void* color;                              // 88  // src: GUESS (confidence: medium) (three floats written as colour before alpha; white-like default if null)
 };
 
 static_assert(sizeof(BSEffectShaderGeometryState) == 0x90, "BSEffectShaderGeometryState layout");
-static_assert(offsetof(BSEffectShaderGeometryState, unk30) == 0x30, "BSEffectShaderGeometryState layout");
-static_assert(offsetof(BSEffectShaderGeometryState, unk38) == 0x38, "BSEffectShaderGeometryState layout");
-static_assert(offsetof(BSEffectShaderGeometryState, unk60) == 0x60, "BSEffectShaderGeometryState layout");
+static_assert(offsetof(BSEffectShaderGeometryState, alpha) == 0x30, "BSEffectShaderGeometryState layout");
+static_assert(offsetof(BSEffectShaderGeometryState, shaderFlags) == 0x38, "BSEffectShaderGeometryState layout");
+static_assert(offsetof(BSEffectShaderGeometryState, fadeNode) == 0x60, "BSEffectShaderGeometryState layout");
 static_assert(offsetof(BSEffectShaderGeometryState, unk68) == 0x68, "BSEffectShaderGeometryState layout");
-static_assert(offsetof(BSEffectShaderGeometryState, unk88) == 0x88, "BSEffectShaderGeometryState layout");
+static_assert(offsetof(BSEffectShaderGeometryState, color) == 0x88, "BSEffectShaderGeometryState layout");

@@ -15,7 +15,7 @@ struct PngInfoStruct {
     uint32_t height;                          // 04  std::uint32_t  // src: GUESS (confidence: high) +0x4 (old: unk04)
     uint8_t bitDepth;                         // 08  std::uint8_t  // src: GUESS (confidence: high) +0x8 (old: unk08)
     unsigned char _pad_9[0xF];
-    uint16_t unk18;                           // 18  std::uint16_t
+    uint16_t paletteCount;                    // 18  std::uint16_t  // src: GUESS (confidence: high) (bKGD palette index is checked against it, else "Incorrect bKGD chunk index value")
     uint16_t unk1A;                           // 1A  std::uint16_t
     uint8_t unk1C;                            // 1C  std::uint8_t
     uint8_t unk1D;                            // 1D  std::uint8_t
@@ -30,7 +30,7 @@ static_assert(sizeof(PngInfoStruct) == 0x30, "PngInfoStruct layout");
 static_assert(offsetof(PngInfoStruct, width) == 0x00, "PngInfoStruct layout");
 static_assert(offsetof(PngInfoStruct, height) == 0x04, "PngInfoStruct layout");
 static_assert(offsetof(PngInfoStruct, bitDepth) == 0x08, "PngInfoStruct layout");
-static_assert(offsetof(PngInfoStruct, unk18) == 0x18, "PngInfoStruct layout");
+static_assert(offsetof(PngInfoStruct, paletteCount) == 0x18, "PngInfoStruct layout");
 static_assert(offsetof(PngInfoStruct, unk1A) == 0x1A, "PngInfoStruct layout");
 static_assert(offsetof(PngInfoStruct, unk1C) == 0x1C, "PngInfoStruct layout");
 static_assert(offsetof(PngInfoStruct, unk1D) == 0x1D, "PngInfoStruct layout");

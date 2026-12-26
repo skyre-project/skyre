@@ -257,10 +257,10 @@ void* CombatPathT_Generic_FlankDistant_Standard_Location::SetPathingRequest() {
         request->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlankDistant_Co_vftable;
         request->unk118 = this->unk40;
         request->unk11C = this->unk44;
-        request->unk120 = this->unk48;
+        request->unk120 = this->flankReferenceZ;
         request->unk124 = this->unk4C;
-        request->unk128 = this->unk50;
-        request->unk12C = this->unk54;
+        request->unk128 = this->flankCenterY;
+        request->unk12C = this->flankCenterZ;
         request->unk130 = this->unk58;
         _mm_storeu_si128((__m128i*)&request->unk138,
                          _mm_loadu_si128((__m128i*)&this->searchPolicy[0]));

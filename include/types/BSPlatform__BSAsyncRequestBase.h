@@ -26,7 +26,7 @@ struct BSPlatform__BSAsyncRequestBase {
 
     // flat union member was: const BSPlatform__BSAsyncRequestBase_vtbl* vtbl; // classhdr: vtable access
 
-    uint8_t unk08[16];                        // 08  std::uint8_t [0x10]
+    uint8_t operationProxy[16];               // 08  std::uint8_t [0x10]  // src: GUESS (confidence: high) (constructed by bnet_AsyncOperationProxy_ctor on copy)
     uint8_t unk18[24];                        // 18  std::uint8_t [0x18]
     int64_t creationTimeMs;                   // 30  std::int64_t  // src: GUESS (confidence: high) (constructor stores the current tick time converted to milliseconds)
     clib::BSFixedString unk38;                // 38  BSFixedString
@@ -45,7 +45,7 @@ struct BSPlatform__BSAsyncRequestBase {
 };
 
 static_assert(sizeof(BSPlatform__BSAsyncRequestBase) == 0x88, "BSPlatform__BSAsyncRequestBase layout");
-static_assert(offsetof(BSPlatform__BSAsyncRequestBase, unk08) == 0x08, "BSPlatform__BSAsyncRequestBase layout");
+static_assert(offsetof(BSPlatform__BSAsyncRequestBase, operationProxy) == 0x08, "BSPlatform__BSAsyncRequestBase layout");
 static_assert(offsetof(BSPlatform__BSAsyncRequestBase, unk18) == 0x18, "BSPlatform__BSAsyncRequestBase layout");
 static_assert(offsetof(BSPlatform__BSAsyncRequestBase, creationTimeMs) == 0x30, "BSPlatform__BSAsyncRequestBase layout");
 static_assert(offsetof(BSPlatform__BSAsyncRequestBase, unk38) == 0x38, "BSPlatform__BSAsyncRequestBase layout");

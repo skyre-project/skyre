@@ -17,6 +17,6 @@ struct BGSCastMagicEvent {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint64_t unk00;                          // 00
     void* location;                          // 08  // src: FO4_PDB (confidence: medium) (BGSCastMagicEvent::pLocation)
-    void* unk10;                             // 10
+    void* spellForm;                         // 10  // src: GUESS (confidence: high) (fourth story event member, registered as SpellForm in CreateMembers)
 };
-static_assert(offsetof(BGSCastMagicEvent, unk10) == 0x10, "BGSCastMagicEvent layout");
+static_assert(offsetof(BGSCastMagicEvent, spellForm) == 0x10, "BGSCastMagicEvent layout");

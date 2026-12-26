@@ -72,7 +72,7 @@ void* GParagraph::Construct_140e3b590(void* ctx__p) {
     _ReadWriteBarrier();
     uint32_t id = ctx->unk28;
     ctx->unk28 = id + 1;
-    self->unk40 = id;
+    self->uniqueID = id;
     return self;
 }
 

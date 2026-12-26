@@ -21,7 +21,7 @@ extern "C" bool sub_1410717d0(bhkRagdollController* self /* src: GUESS (high) */
         do {
             if (found)
                 break;
-            unsigned nodeCount = (*(unsigned*)&self->unkB0);  // src: GUESS (medium)
+            unsigned nodeCount = (*(unsigned*)&self->boneNodeCount);  // src: GUESS (medium)
             short* record = *(short**)((char*)self->footIkLegs + recordOffset);  // src: GUESS (medium)
             // Node indices are bounds-checked against nodeCount; out of range yields null.
             unsigned nodeIdx14 = (unsigned)(int)record[0xE];  // src: GUESS (medium)

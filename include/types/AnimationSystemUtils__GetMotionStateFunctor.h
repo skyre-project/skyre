@@ -11,6 +11,6 @@ struct AnimationSystemUtils__GetMotionStateFunctor {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* unk00;                             // 00
-    char unk08;                              // 08
+    char stateFound;                         // 08  // src: GUESS (confidence: medium) (success result of the graph state name lookup that fills the output string)
 };
-static_assert(offsetof(AnimationSystemUtils__GetMotionStateFunctor, unk08) == 0x8, "AnimationSystemUtils__GetMotionStateFunctor layout");
+static_assert(offsetof(AnimationSystemUtils__GetMotionStateFunctor, stateFound) == 0x8, "AnimationSystemUtils__GetMotionStateFunctor layout");

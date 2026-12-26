@@ -216,17 +216,17 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
                 BSTArrayHeapAllocator_Deallocate(&g_ProcessPendingStateTransition_BSTArrayHeapAllocator_3);
                 g_ProcessPendingStateTransition_BSTArrayBase_3 = 0;
             }
-            BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&this->unk20, &g_ProcessPendingStateTransition_BSTArrayHeapAllocator);
-            BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&this->unk38, &g_ProcessPendingStateTransition_BSTArrayHeapAllocator_2);
-            BSTArray_BSFixedString_assign((BSTArr*)&this->unk50, (BSTArr*)&g_ProcessPendingStateTransition_BSTArrayHeapAllocator_3);
+            BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&this->missingContent, &g_ProcessPendingStateTransition_BSTArrayHeapAllocator);
+            BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&this->inactiveContent, &g_ProcessPendingStateTransition_BSTArrayHeapAllocator_2);
+            BSTArray_BSFixedString_assign((BSTArr*)&this->unrecognizedContent, (BSTArr*)&g_ProcessPendingStateTransition_BSTArrayHeapAllocator_3);
             appMain[0x11] = 1;
         } else {
             ((char*)mgr)[0x2b1] = 1;
             BSTArr arr;
             BSTArrayHeapAllocator_ctor((char*)&arr.data);
             BSTArrayBase_ctor((char*)&arr.size);
-            for (uint32_t i = 0; i < this->unk20.size; ++i) {
-                char* entryBase = (char*)(*(void**)&this->unk20);  // src: GUESS (medium) 16-byte entry base
+            for (uint32_t i = 0; i < this->missingContent.size; ++i) {
+                char* entryBase = (char*)(*(void**)&this->missingContent);  // src: GUESS (medium) 16-byte entry base
                 IAllocatorFunctor func;
                 func.vtbl = vtbl_1417e16e8;
                 func.alloc = &arr.data;
@@ -269,11 +269,11 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
             BSTArrayBase_dtor_e0ca0(&arr.size);
             BSTArrayHeapAllocator_dtor(&arr.data);
         }
-    } else if (this->unk38.size != 0) {
+    } else if (this->inactiveContent.size != 0) {
         BSStr s_list;
         s_list.data = nullptr;
         s_list.len_cap = 0;
-        sub_140630bb0(&this->unk38, &s_list, true);
+        sub_140630bb0(&this->inactiveContent, &s_list, true);
 
         BSStr s_msg;
         s_msg.data = nullptr;
@@ -334,9 +334,9 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
             callbackObj->unk10 = savedUnk10;
             callbackObj->unk18 = savedUnk18;
             sub_14062b9d0(((Struct_14062cf00_callbackObj_2*)callbackObj)->unk20);
-            BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&this->unk20, ((Struct_14062cf00_callbackObj_2*)callbackObj)->unk20);
-            BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&this->unk38, ((Struct_14062cf00_callbackObj_2*)callbackObj)->unk38);
-            BSTArray_BSFixedString_assign((BSTArr*)&this->unk50, (BSTArr*)((Struct_14062cf00_callbackObj_2*)callbackObj)->unk50);
+            BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&this->missingContent, ((Struct_14062cf00_callbackObj_2*)callbackObj)->unk20);
+            BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&this->inactiveContent, ((Struct_14062cf00_callbackObj_2*)callbackObj)->unk38);
+            BSTArray_BSFixedString_assign((BSTArr*)&this->unrecognizedContent, (BSTArr*)((Struct_14062cf00_callbackObj_2*)callbackObj)->unk50);
         } else {
             callbackObj = nullptr;
         }
@@ -369,7 +369,7 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
         BSStr s_list;
         s_list.data = nullptr;
         s_list.len_cap = 0;
-        sub_140630bb0(&this->unk20, &s_list, true);
+        sub_140630bb0(&this->missingContent, &s_list, true);
 
         BSStr s_msg;
         s_msg.data = nullptr;

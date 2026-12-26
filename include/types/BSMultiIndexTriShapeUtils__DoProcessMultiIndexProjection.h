@@ -12,7 +12,7 @@ struct BSMultiIndexTriShapeUtils__DoProcessMultiIndexProjection {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x34];               // 0C
-    char* unk40;                             // 40
+    unsigned char projectionTransform[0x34]; // 0C  // src: GUESS (confidence: medium) (transform combined with the shape world transform to build the projection)
+    char* relativeToObject;                  // 40  // src: GUESS (confidence: medium) (the inverse of its world transform is applied to the projection)
 };
-static_assert(offsetof(BSMultiIndexTriShapeUtils__DoProcessMultiIndexProjection, unk40) == 0x40, "BSMultiIndexTriShapeUtils__DoProcessMultiIndexProjection layout");
+static_assert(offsetof(BSMultiIndexTriShapeUtils__DoProcessMultiIndexProjection, relativeToObject) == 0x40, "BSMultiIndexTriShapeUtils__DoProcessMultiIndexProjection layout");

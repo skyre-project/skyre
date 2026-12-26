@@ -126,9 +126,9 @@ NewInventoryMenuItemLoadTask* NewInventoryMenuItemLoadTask::DeletingDtor(char fl
 void NewInventoryMenuItemLoadTask::DoRequestHandles() {
     SKD_FN(14093f990);
     Out12 out;  // src: GUESS (medium)
-    ModelLoader_BoundObjectInfo_ctor(&out, this->unk80, (TESObjectREFR*)this->unk88);
+    ModelLoader_BoundObjectInfo_ctor(&out, this->boundObject, (TESObjectREFR*)this->unk88);
     TESModel* str_slot = (TESModel*)out.ptr;  // src: GUESS (low)
-    Struct_14093f990_item* item = (Struct_14093f990_item*)this->unk80;  // src: GUESS (medium)
+    Struct_14093f990_item* item = (Struct_14093f990_item*)this->boundObject;  // src: GUESS (medium)
     if (item->unk1A == 0x22) {
         str_slot = (TESModel*)(item ? (char*)&item->unk30 : nullptr);
     }

@@ -18,10 +18,10 @@ long long BSAudioManager__CategoryMessenger::sub_140cca580(unsigned* value /* sr
     BSAudioManager__CategoryMessenger* pair /* src: GUESS (low) */ = this;
     // Global audio manager must exist, the pair must be populated, and the category must be enabled.
     if (tManagerInstanceS) {
-        if (pair->unk00) {
-            if (pair->unk08) {
-                if (arg->IsCategoryEnabled((BSISoundCategory*)pair->unk00)) {
-                    unsigned* node = BSAudioManager_AllocMessage((BSAudioManager*)tManagerInstanceS, (unsigned*)pair->unk08);  // src: GUESS (low)
+        if (pair->category) {
+            if (pair->message) {
+                if (arg->IsCategoryEnabled((BSISoundCategory*)pair->category)) {
+                    unsigned* node = BSAudioManager_AllocMessage((BSAudioManager*)tManagerInstanceS, (unsigned*)pair->message);  // src: GUESS (low)
                     node[1] = *value;
                     // Free the node again if the manager did not accept it.
                     if (BSAudioManager_ProcessMessage((BSAudioManager*)tManagerInstanceS, node) != 1)

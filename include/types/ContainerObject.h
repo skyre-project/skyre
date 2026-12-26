@@ -16,7 +16,7 @@ struct ContainerObject {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint32_t unk00;                          // 00
     unsigned char _pad_4[0x4];
-    uint32_t unk08;                          // 08
+    uint32_t object;                         // 08  // src: GUESS (confidence: high) (form ID that InitItem replaces with the bound object's pointer)
     unsigned char _pad_C[0x4];
     void* itemExtra;                         // 10  // src: FO4_PDB (confidence: high) (ContainerObject::pItemExtra)
 };

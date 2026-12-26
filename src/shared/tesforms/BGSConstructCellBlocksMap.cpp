@@ -70,10 +70,10 @@ extern "C" int DAT_14369ac98;
 long long BGSConstructCellBlocksMap::AddCellForm(TESObjectCELL* ref /* src: GUESS (low) */, Actor* form /* src: GUESS (medium) */, int extraA /* src: GUESS (low) */, int extraB /* src: GUESS (low) */) {
     SKD_FN(1401f96b0);
     BGSConstructCellBlocksMap* self /* src: GUESS (medium) */ = this;
-    if (self->unk38 && form) {
+    if (self->separatesPersistentForms && form) {
         TESObjectREFR* formData = form->AsReference2();  // src: GUESS (medium) virtual getter slot 0x160
         if (formData && TESObjectREFR_GetPermanentlyPersistent(formData) && (*(char*)&formData->inGameFormFlags & 2) == 0) {
-            Struct_1401f96b0_cacheEntry* cacheEntry = (Struct_1401f96b0_cacheEntry*)self->unk30;  // lazily allocated 0x38 cache object (src: GUESS (low))
+            Struct_1401f96b0_cacheEntry* cacheEntry = (Struct_1401f96b0_cacheEntry*)self->persistentFormsMap;  // lazily allocated 0x38 cache object (src: GUESS (low))
             if (!cacheEntry) {
                 cacheEntry = (Struct_1401f96b0_cacheEntry*)MemoryManager_Allocate_0b9f0(0x38);  // src: GUESS (low)
                 if (cacheEntry) {
@@ -85,7 +85,7 @@ long long BGSConstructCellBlocksMap::AddCellForm(TESObjectCELL* ref /* src: GUES
                 } else {
                     cacheEntry = 0;
                 }
-                self->unk30 = cacheEntry;
+                self->persistentFormsMap = cacheEntry;
             }
             return BGSConstructFormsMap_AddForm(cacheEntry, form, extraA, extraB);  // src: GUESS (low)
         }
@@ -94,13 +94,13 @@ long long BGSConstructCellBlocksMap::AddCellForm(TESObjectCELL* ref /* src: GUES
     unsigned long long hashValue;  // src: GUESS (low) CRC output, reused as new node ptr
     BSCRC32_CRC_4Bytes(&hashValue, formKey);
     char* entry;  // src: GUESS (low) found or newly created node
-    char* bucketArray = (char*)self->unk28;  // hash buckets, 0x18 bytes each (src: GUESS (low))
+    char* bucketArray = (char*)self->cellBlockMapEntries;  // hash buckets, 0x18 bytes each (src: GUESS (low))
     Struct_1401f96b0_node* node;  // src: GUESS (low)
-    if (bucketArray && (node = (Struct_1401f96b0_node*)(bucketArray + 0x18ULL * ((unsigned)hashValue & (self->unk0C - 1))),
+    if (bucketArray && (node = (Struct_1401f96b0_node*)(bucketArray + 0x18ULL * ((unsigned)hashValue & (self->cellBlockMapCapacity - 1))),
                         *(char**)&node->unk10)) {
         while (node->unk00 != formKey) {
             node = (Struct_1401f96b0_node*)node->unk10;
-            if ((char*)node == (char*)self->unk18)
+            if ((char*)node == (char*)self->cellBlockMapSentinel)
                 goto LABEL_16;
         }
         entry = (char*)node->unk08;
@@ -121,7 +121,7 @@ long long BGSConstructCellBlocksMap::AddCellForm(TESObjectCELL* ref /* src: GUES
         }
         long long nodeSlot[1];  // src: GUESS (low) out-param array for bucket insert
         nodeSlot[0] = (long long)entry;
-        BSTHashMap_Insert_fcc60(&self->unk08, &formKey, nodeSlot, &hashValue);
+        BSTHashMap_Insert_fcc60(&self->cellBlockMap, &formKey, nodeSlot, &hashValue);
     }
     BGSConstructCellsMap_AddCellForm_f9210(entry, ref, form, extraA, extraB);
 }

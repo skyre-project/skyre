@@ -31,7 +31,7 @@ struct BGSLensFlareSprite : public BSLensFlareSpriteRenderData {
     // flat union member was: const BGSLensFlareSprite_vtbl* vtbl;          // classhdr: vtable access
 
     uint8_t spriteTexture[8];                 // 48  std::uint8_t [0x8]  // src: FO4_PDB (confidence: medium) BGSLensFlareSprite::SpriteTexture (old: unk48)
-    clib::BSFixedString unk50;                // 50  BSFixedString
+    clib::BSFixedString texturePath;          // 50  BSFixedString  // src: GUESS (confidence: medium) (copied into textureName before the sprite texture is updated)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSLensFlareSprite* Construct();           // sub_140263330
@@ -54,4 +54,4 @@ static_assert(offsetof(BGSLensFlareSprite, unk30) == 0x30, "BGSLensFlareSprite l
 static_assert(offsetof(BGSLensFlareSprite, textureName) == 0x38, "BGSLensFlareSprite layout");
 static_assert(offsetof(BGSLensFlareSprite, texture) == 0x40, "BGSLensFlareSprite layout");
 static_assert(offsetof(BGSLensFlareSprite, spriteTexture) == 0x48, "BGSLensFlareSprite layout");
-static_assert(offsetof(BGSLensFlareSprite, unk50) == 0x50, "BGSLensFlareSprite layout");
+static_assert(offsetof(BGSLensFlareSprite, texturePath) == 0x50, "BGSLensFlareSprite layout");

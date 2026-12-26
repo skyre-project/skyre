@@ -1109,7 +1109,7 @@ unsigned int BSProceduralLightningController::CopyMembers_140ffc740(ProceduralLi
     Opaque_140ffc740_ctx* ctx /* src: GUESS (low) */ = (Opaque_140ffc740_ctx*)ctx__p;
     NiTimeController_CopyMembers(src, dst, ctx);
     unsigned short index = 0;  // src: GUESS (medium)
-    unsigned long long* slot = (unsigned long long*)&src->unk108;  // src: GUESS (medium)
+    unsigned long long* slot = (unsigned long long*)&src->interpolators;  // src: GUESS (medium)
     do {
         if (*slot) {
             // vtable is read before the call, as in the original order

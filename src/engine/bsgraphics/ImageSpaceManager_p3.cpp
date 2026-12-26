@@ -49,19 +49,19 @@ extern "C" ImageSpaceManager* DAT_1433d40a0;
 void ImageSpaceManager::RenderEffectPasses(unsigned int rtA /* src: GUESS (low) */, unsigned int finalTarget /* src: GUESS (medium) */) {
     SKD_FN(1414edbf0);
     bool hasScale = false;
-    (this->unk40) = -1;
-    (this->unk3C) = 0;
+    (this->lastActiveEffectIndex) = -1;
+    (this->activeEffectCount) = 0;
     int lastActive = -1;
 
     if (g_BSGraphics_SetWireframeMode_flag) {
         for (int i = 0; i < 8; ++i) {
             ImageSpaceEffect* effect = ((ImageSpaceEffect**)this->effects.data)[(size_t)i];
             if (effect && effect->IsActive()) {
-                ++(*(int32_t*)&this->unk3C);
-                (this->unk40) = i;
+                ++(*(int32_t*)&this->activeEffectCount);
+                (this->lastActiveEffectIndex) = i;
             }
         }
-        lastActive = (this->unk40);
+        lastActive = (this->lastActiveEffectIndex);
     }
 
     unsigned int pingPong = (this->pingPongTarget);
@@ -82,7 +82,7 @@ void ImageSpaceManager::RenderEffectPasses(unsigned int rtA /* src: GUESS (low) 
                 }
             }
             ++idx;
-        } while (idx <= (this->unk40));
+        } while (idx <= (this->lastActiveEffectIndex));
     }
 
     if (!g_DynamicResolution_Execute_int && (g_DynamicResolution_Execute_float != 1.0f || g_DynamicResolution_Execute_float_2 != 1.0f)) {

@@ -216,7 +216,7 @@ __int64 BGSQueuedTerrainUpgrade::UpdateHandles() {
     char** handleSlot = (char**)(&this->newChunks[0]);  // src: GUESS (medium) (walks the 4 handle slots at this+0x18)
     do {
         if (*handleSlot) {
-            char* entryTable = ((Struct_14051a9b0_unk08*)this->unk08)->unk30;  // src: GUESS (medium) (per-slot entry array)
+            char* entryTable = ((Struct_14051a9b0_unk08*)this->terrainNode)->unk30;  // src: GUESS (medium) (per-slot entry array)
             Struct_14051a9b0_entry* entry;  // src: GUESS (medium) (entry for this slot, null if no table)
             if (entryTable)
                 entry = (Struct_14051a9b0_entry*)ARRAY_ELEMENT(Struct_14051a9b0_entryTable_el, entryTable, slot);
@@ -255,8 +255,8 @@ __int64 BGSQueuedTerrainUpgrade::UpdateHandles() {
         ++slot;
         ++handleSlot;
     } while (slot < 4);
-    BGSTerrainNode_UnloadData(this->unk08, 1);
-    Struct_14051a9b0_result* result = (Struct_14051a9b0_result*)*(__int64*)&this->unk08;
+    BGSTerrainNode_UnloadData(this->terrainNode, 1);
+    Struct_14051a9b0_result* result = (Struct_14051a9b0_result*)*(__int64*)&this->terrainNode;
     // Final state flags on the object: clear and set bit 3.
     result->unk40 &= 0xFFFFFFE9;
     result->unk40 |= 8u;

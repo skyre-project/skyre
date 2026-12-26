@@ -52,7 +52,7 @@ struct LineNode : public SimpleAnimationGraphManagerHolder {
 
     unsigned char _pad_18[0x8];
     NiAVObject* unk20;                        // 20  (retail code: NiAVObject)
-    StatsNode* unk28;                         // 28  (retail code: StatsNode)
+    StatsNode* statsNode;                     // 28  (retail code: StatsNode)  // src: GUESS (confidence: medium) (StatsNode tested to decide the Unlocked animation)
     uint32_t unk30;                           // 30  std::uint32_t
     unsigned char _pad_34[0x4];
 
@@ -65,5 +65,5 @@ static_assert(sizeof(LineNode) == 0x38, "LineNode layout");
 static_assert(offsetof(LineNode, animationGraphManager) == 0x08, "LineNode layout");
 static_assert(offsetof(LineNode, loadingTask) == 0x10, "LineNode layout");
 static_assert(offsetof(LineNode, unk20) == 0x20, "LineNode layout");
-static_assert(offsetof(LineNode, unk28) == 0x28, "LineNode layout");
+static_assert(offsetof(LineNode, statsNode) == 0x28, "LineNode layout");
 static_assert(offsetof(LineNode, unk30) == 0x30, "LineNode layout");

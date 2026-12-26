@@ -18,11 +18,11 @@ struct PathPolylineData {
     unsigned char _pad_18[0x68];
     int32_t pointCount;                       // 80  std::int32_t  // src: GUESS (confidence: medium) +0x80 (old: unk80)
     unsigned char _pad_84[0x4];
-    int32_t unk88;                            // 88  std::int32_t
-    int32_t unk8C;                            // 8C  std::int32_t
-    void* unk90;                              // 90
+    int32_t detailedStartIndex;               // 88  std::int32_t  // src: GUESS (confidence: high) (point index up to which the first coarse stretch is measured)
+    int32_t detailedEndIndex;                 // 8C  std::int32_t  // src: GUESS (confidence: high) (point index where the detailed path ends and the last coarse stretch begins)
+    void* detailedPoints;                     // 90  // src: GUESS (confidence: high) (array of points whose positions are summed into the detailed path length)
     unsigned char _pad_98[0x8];
-    uint32_t unkA0;                           // A0  std::uint32_t
+    uint32_t detailedPointCount;              // A0  std::uint32_t  // src: GUESS (confidence: high) (loop bound over the detailed points)
     unsigned char _pad_A4[0x4];
 };
 
@@ -30,7 +30,7 @@ static_assert(sizeof(PathPolylineData) == 0xA8, "PathPolylineData layout");
 static_assert(offsetof(PathPolylineData, pointCapacity) == 0x08, "PathPolylineData layout");
 static_assert(offsetof(PathPolylineData, pointData) == 0x10, "PathPolylineData layout");
 static_assert(offsetof(PathPolylineData, pointCount) == 0x80, "PathPolylineData layout");
-static_assert(offsetof(PathPolylineData, unk88) == 0x88, "PathPolylineData layout");
-static_assert(offsetof(PathPolylineData, unk8C) == 0x8C, "PathPolylineData layout");
-static_assert(offsetof(PathPolylineData, unk90) == 0x90, "PathPolylineData layout");
-static_assert(offsetof(PathPolylineData, unkA0) == 0xA0, "PathPolylineData layout");
+static_assert(offsetof(PathPolylineData, detailedStartIndex) == 0x88, "PathPolylineData layout");
+static_assert(offsetof(PathPolylineData, detailedEndIndex) == 0x8C, "PathPolylineData layout");
+static_assert(offsetof(PathPolylineData, detailedPoints) == 0x90, "PathPolylineData layout");
+static_assert(offsetof(PathPolylineData, detailedPointCount) == 0xA0, "PathPolylineData layout");

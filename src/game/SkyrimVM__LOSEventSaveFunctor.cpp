@@ -37,31 +37,31 @@ bool SkyrimVM__LOSEventSaveFunctor::sub_1409e71b0(void* entry__p) {
     SKD_FN(1409e71b0);
     SkyrimVM__LOSEventSaveFunctor* state /* src: GUESS (medium) */ = this;
     Struct_1409e71b0_entry* entry /* src: GUESS (medium) */ = (Struct_1409e71b0_entry*)entry__p;
-    if (state->unk00 && entry->unk00) {
-        state->unk00 = true;
+    if (state->succeeded && entry->unk00) {
+        state->succeeded = true;
         char* owner = (char*)state->unk10;  // src: GUESS (medium) (vcall receiver)
         bool valid = (*(bool (**)(void*, void*, void*))(*(char**)owner + 0x10))(  // src: GUESS (low)
-            owner, state->unk08, entry->unk00->unk08);
-        state->unk00 = valid;
-        if (valid && sub_1409cf9b0((SaveStorageWrapper*)(state->unk08), entry->unk00->unk10)) {
-            SaveStorageWrapper* target = (SaveStorageWrapper*)state->unk08;  // src: GUESS (medium)
-            state->unk00 = true;
+            owner, state->saveStream, entry->unk00->unk08);
+        state->succeeded = valid;
+        if (valid && sub_1409cf9b0((SaveStorageWrapper*)(state->saveStream), entry->unk00->unk10)) {
+            SaveStorageWrapper* target = (SaveStorageWrapper*)state->saveStream;  // src: GUESS (medium)
+            state->succeeded = true;
             if (sub_1409cf9b0(target, entry->unk00->unk14)) {
-                Opaque_1409e71b0_target2* target2 = (Opaque_1409e71b0_target2*)state->unk08;  // src: GUESS (medium)
-                state->unk00 = true;
+                Opaque_1409e71b0_target2* target2 = (Opaque_1409e71b0_target2*)state->saveStream;  // src: GUESS (medium)
+                state->succeeded = true;
                 if (!BSStorage_Write_unsigned_char(target2, entry->unk00->unk18)) {
-                    Opaque_1409e71b0_target2* target3 = (Opaque_1409e71b0_target2*)state->unk08;  // src: GUESS (medium)
-                    state->unk00 = true;
+                    Opaque_1409e71b0_target2* target3 = (Opaque_1409e71b0_target2*)state->saveStream;  // src: GUESS (medium)
+                    state->succeeded = true;
                     if (!BSStorage_Write_unsigned_char(target3, entry->unk00->unk1C)) {
-                        state->unk00 = true;
+                        state->succeeded = true;
                         return true;
                     }
                 }
             }
         }
-        state->unk00 = false;
+        state->succeeded = false;
         return false;
     }
-    state->unk00 = false;
+    state->succeeded = false;
     return false;
 }

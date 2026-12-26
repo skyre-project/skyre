@@ -1780,7 +1780,7 @@ __int64 RaceSexMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) */) {
 // sub_140968830: updates loading menu camera/state, dispatches ThumbstickEvent and HideLoadingIcon, and tails to sub_14116ee30
 void RaceSexMenu::AdvanceMovie(double interval /* src: GUESS (medium) */, unsigned int currentTime /* src: GUESS (medium) */) {
     SKD_FN(140968830);
-    if (this->sexChangePending || this->unk1A3) {
+    if (this->sexChangePending || this->raceChangePending) {
         unsigned int i = 0;
         unsigned int n0 = g_RaceSexMenu_ReleaseGlobalTables_BSTArrayBase;
         for (; i < n0; ++i) {
@@ -1876,7 +1876,7 @@ void RaceSexMenu::AdvanceMovie(double interval /* src: GUESS (medium) */, unsign
             FxResponseArgs0 args;
             FxValue_AssignAndInvokeCall(this->uiMovie, str_HideLoadingIcon, (Provider*)&args, 0);
             AppResourceCaching_Resume();
-            *(unsigned short*)&this->unk1A3 = 0;  // src: GUESS (confidence: medium) (read off the code: member unsigned short*)
+            *(unsigned short*)&this->raceChangePending = 0;  // src: GUESS (confidence: medium) (read off the code: member unsigned short*)
         }
     }
 

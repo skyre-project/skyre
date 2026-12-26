@@ -138,11 +138,11 @@ void BGSBtoDB__OutputModelInfoFunctor::sub_140506370(void* ctxPtr__p) {
     SKD_FN(140506370);
     BGSBtoDB__OutputModelInfoFunctor* table /* src: GUESS (medium) */ = this;
     Struct_140506370_ctxPtr* ctxPtr /* src: GUESS (medium) */ = (Struct_140506370_ctxPtr*)ctxPtr__p;
-    LockScope tableLock((volatile long*)&table->unk1C);  // src: GUESS (medium)
+    LockScope tableLock((volatile long*)&table->lock);  // src: GUESS (medium)
 
-    uint32_t entryCount = table->unk08;  // src: GUESS (low)
-    for (uint32_t index = 0; index < entryCount; entryCount = table->unk08, ++index) {  // src: GUESS (high)
-        char** entries = (char**)table->unk00;  // src: GUESS (low)
+    uint32_t entryCount = table->entryCount;  // src: GUESS (low)
+    for (uint32_t index = 0; index < entryCount; entryCount = table->entryCount, ++index) {  // src: GUESS (high)
+        char** entries = (char**)table->entries;  // src: GUESS (low)
         Struct_140506370_entry* entry = (Struct_140506370_entry*)entries[index];  // src: GUESS (low)
         if (!entry || (char*)entry == g_BSResource_EntryDB_GetOrCreateEntry_074e0_pNode) {
             continue;

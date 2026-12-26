@@ -75,7 +75,7 @@ char* CollectionListRequestResponse::Construct_1405f36e0(int requestType /* src:
     self->unk28 = 0;
     self->unk30 = 0;
 
-    Struct_1405f36e0_collection* collection = (Struct_1405f36e0_collection*)&self->unk38;  // src: GUESS (medium)
+    Struct_1405f36e0_collection* collection = (Struct_1405f36e0_collection*)&self->collections;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor(collection);
     BSTArrayBase_ctor(&collection->unk10);
 

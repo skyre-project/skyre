@@ -81,7 +81,7 @@ struct UpdateData {
 extern "C" void sub_1408fcd50(PlayerCameraTransitionState* self /* src: GUESS (high) */, RefObjVfunc0** nextState) {
     GuardVfunc8 nodeGuard;  // src: GUESS (medium) holds the target node ref
     float blend = 1.0f;  // src: GUESS (high) interpolation factor after smoothstep
-    int duration = self->unk24;  // src: GUESS (medium) transition length
+    int duration = self->duration;  // src: GUESS (medium) transition length
     float nx = 0.0f;  // src: GUESS (low) normalized x delta
 
     if (duration) {
@@ -103,7 +103,7 @@ extern "C" void sub_1408fcd50(PlayerCameraTransitionState* self /* src: GUESS (h
             if (self->updatesFromState) {
                 fromState->Update(&stateGuard.p);
             }
-            if (self->unk3D) {
+            if (self->updatesToState) {
                 TESCameraState* toState = self->transitionTo;  // src: GUESS (medium) second camera state
                 toState->Update(&stateGuard.p);
             }

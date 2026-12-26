@@ -107,7 +107,7 @@ BGSProcedureTreeStacked* BGSProcedureTreeStacked::DeletingDtor(char flags /* src
 // sub_14048b6a0: evaluates and dispatches a package/procedure item on its target state
 void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB */) {
     SKD_FN(14048b6a0);
-    uint32_t count = this->unk20;  // src: GUESS (medium)
+    uint32_t count = this->childCount;  // src: GUESS (medium)
     Struct_14048b6a0_state* state = (Struct_14048b6a0_state*)arContext[1];  // src: GUESS (low)
     BGSProcedureTreeProcedure* item = nullptr;  // src: GUESS (medium)
 
@@ -116,7 +116,7 @@ void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB 
 
     if ((u64)state->unk08 != 0 && ((Struct_14048b6a0_arContext_b*)(*arContext))->unk21 == 0) {
         uint32_t idx = ((uint32_t(__fastcall*)(char*))((const StackedProcedureState_vtbl*)state->unk00)->GetRunningIndex)((char*)state);  // class: GUESS (confidence: low) (placeholder: class not known)
-        item = (BGSProcedureTreeProcedure*)((char**)this->unk10)[idx];
+        item = (BGSProcedureTreeProcedure*)((char**)this->children)[idx];
     } else {
         CondParam condParam;  // src: GUESS (low)
         ConditionCheckParams_ctor(&condParam);
@@ -135,7 +135,7 @@ void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB 
             do {
                 if (item != nullptr)
                     break;
-                BGSProcedureTreeProcedure* cand = (BGSProcedureTreeProcedure*)*(char**)(offset + (u64)this->unk10);  // src: GUESS (medium)
+                BGSProcedureTreeProcedure* cand = (BGSProcedureTreeProcedure*)*(char**)(offset + (u64)this->children);  // src: GUESS (medium)
                 if (((bool(__fastcall*)(char*, u64**))(*(const BGSProcedureTreeProcedure_vtbl**)cand)->Validate)((char*)cand, arContext) &&  // class: GUESS (confidence: medium) (read, not recorded)
                     TESCondition_IsTrue_a6e70((TESCondition*)&cand->conditions[0], (ConditionEvalContext*)&condParam)) {
                     item = cand;
@@ -182,7 +182,7 @@ void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB 
         u64 val2 = obj2 ? (u64)obj2->package : 0;  // src: GUESS (low)
 
         if (obj2 == targetObj && val2 == targetVal && (char)actionParam.f10 != 0) {
-            if ((this->unk28 & 1) != 0) {
+            if ((this->isRepeating & 1) != 0) {
                 BGSProcedureTreeOneChildExecState_SetChildState(state, 0, arContext);
                 state->unk10 = 0;
             } else {
@@ -191,7 +191,7 @@ void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB 
         }
     } else {
         BGSProcedureTreeOneChildExecState_SetChildState(state, 0, arContext);
-        if ((this->unk28 & 1) == 0) {
+        if ((this->isRepeating & 1) == 0) {
             BGSProcessContext_SetNodeFailed(arContext);
         }
     }

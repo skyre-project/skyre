@@ -79,10 +79,10 @@ extern "C" void sub_140246c20(Struct_140246c20_mgr* mgr /* src: GUESS (medium) *
             if (((bits - 0x10000000) & 0xEFFFFFFF) != 0) break;
             bits = _InterlockedCompareExchange(state, 0xF0000000, bits);
             if (bits == prevBits) {
-                Struct_140246c20_node* node = (Struct_140246c20_node*)job->unk10;  // src: GUESS (medium)
+                Struct_140246c20_node* node = (Struct_140246c20_node*)job->loadRequest;  // src: GUESS (medium)
                 unsigned long long poolBase = (unsigned long long)mgr + 0x168;  // src: GUESS (medium)
                 unsigned spins = 0;  // src: GUESS (medium)
-                job->unk10 = 0;
+                job->loadRequest = 0;
                 if (node && (unsigned long long)node >= poolBase && (unsigned long long)node < (unsigned long long)mgr + 0x568) {
                     BSFixedString_Release(&node->unk08);
                     unsigned long long bucket = poolBase + 8ull * (unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_140246c20_mgr_2*)mgr)->unk768, 1);  // src: GUESS (medium)
@@ -114,8 +114,8 @@ extern "C" void sub_140246c20(Struct_140246c20_mgr* mgr /* src: GUESS (medium) *
             if (eq) break;
         }
     }
-    Struct_140246c20* slot = (Struct_140246c20*)job->unk10;  // src: GUESS (medium)
-    job->unk10 = 0;
+    Struct_140246c20* slot = (Struct_140246c20*)job->loadRequest;  // src: GUESS (medium)
+    job->loadRequest = 0;
     int cancelled = sub_140246ab0(mgr, job, (void*)slot->unk08, slot, kind);  // src: GUESS (medium)
     BSResourcePool_ReturnSlot(((Struct_140246c20_mgr_2*)mgr)->unk168, (unsigned long long)slot);
     if (cancelled) {

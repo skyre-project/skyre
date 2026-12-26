@@ -40,10 +40,10 @@ struct CombatPathT_Generic_FlankDistant_Standard_Location : public CombatPathT {
 
     // flat union member was: const CombatPathT_Generic_FlankDistant_Standard_Location_vtbl* vtbl; // classhdr: vtable access
 
-    uint32_t unk48;                           // 48  std::uint32_t
+    uint32_t flankReferenceZ;                 // 48  std::uint32_t  // src: GUESS (confidence: medium) (z of the point whose side of the flank center IsGoalNode rejects)
     uint32_t unk4C;                           // 4C  std::uint32_t
-    uint32_t unk50;                           // 50  std::uint32_t
-    uint32_t unk54;                           // 54  std::uint32_t
+    uint32_t flankCenterY;                    // 50  std::uint32_t  // src: GUESS (confidence: medium) (y of the center of the radius that IsGoalNode requires nodes to be outside)
+    uint32_t flankCenterZ;                    // 54  std::uint32_t  // src: GUESS (confidence: medium) (z of the center of the radius that IsGoalNode requires nodes to be outside)
     uint32_t unk58;                           // 58  std::uint32_t
     unsigned char _pad_5C[0x4];
     uint8_t searchPolicy[24];                 // 60  std::uint8_t [0x18]  // src: GUESS (confidence: high) (saved and loaded by CombatPathingSearchPolicyStandard functions)
@@ -71,9 +71,9 @@ static_assert(offsetof(CombatPathT_Generic_FlankDistant_Standard_Location, pathC
 static_assert(offsetof(CombatPathT_Generic_FlankDistant_Standard_Location, request) == 0x38, "CombatPathT_Generic_FlankDistant_Standard_Location layout");
 static_assert(offsetof(CombatPathT_Generic_FlankDistant_Standard_Location, unk40) == 0x40, "CombatPathT_Generic_FlankDistant_Standard_Location layout");
 static_assert(offsetof(CombatPathT_Generic_FlankDistant_Standard_Location, unk44) == 0x44, "CombatPathT_Generic_FlankDistant_Standard_Location layout");
-static_assert(offsetof(CombatPathT_Generic_FlankDistant_Standard_Location, unk48) == 0x48, "CombatPathT_Generic_FlankDistant_Standard_Location layout");
+static_assert(offsetof(CombatPathT_Generic_FlankDistant_Standard_Location, flankReferenceZ) == 0x48, "CombatPathT_Generic_FlankDistant_Standard_Location layout");
 static_assert(offsetof(CombatPathT_Generic_FlankDistant_Standard_Location, unk4C) == 0x4C, "CombatPathT_Generic_FlankDistant_Standard_Location layout");
-static_assert(offsetof(CombatPathT_Generic_FlankDistant_Standard_Location, unk50) == 0x50, "CombatPathT_Generic_FlankDistant_Standard_Location layout");
-static_assert(offsetof(CombatPathT_Generic_FlankDistant_Standard_Location, unk54) == 0x54, "CombatPathT_Generic_FlankDistant_Standard_Location layout");
+static_assert(offsetof(CombatPathT_Generic_FlankDistant_Standard_Location, flankCenterY) == 0x50, "CombatPathT_Generic_FlankDistant_Standard_Location layout");
+static_assert(offsetof(CombatPathT_Generic_FlankDistant_Standard_Location, flankCenterZ) == 0x54, "CombatPathT_Generic_FlankDistant_Standard_Location layout");
 static_assert(offsetof(CombatPathT_Generic_FlankDistant_Standard_Location, unk58) == 0x58, "CombatPathT_Generic_FlankDistant_Standard_Location layout");
 static_assert(offsetof(CombatPathT_Generic_FlankDistant_Standard_Location, searchPolicy) == 0x60, "CombatPathT_Generic_FlankDistant_Standard_Location layout");

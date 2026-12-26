@@ -46,14 +46,14 @@ struct BSResourceFaceGenBinaryFile {
 
     // flat union member was: const BSResourceFaceGenBinaryFile_vtbl* vtbl; // classhdr: vtable access
 
-    int8_t unk08;                             // 08  std::int8_t
+    int8_t fileName;                          // 08  std::int8_t  // src: GUESS (confidence: high) (openForRead copies the file name into this string)
     unsigned char _pad_9[0xF];
     int64_t unk18;                            // 18  std::int64_t
     int64_t unk20;                            // 20  std::int64_t
     void* unk28;                              // 28
     unsigned char _pad_30[0x8];
-    void* unk38;                              // 38
-    int64_t unk40;                            // 40  std::int64_t
+    void* magicLength;                        // 38  // src: GUESS (confidence: high) (compared with the length of the magic read from the file)
+    int64_t magicCapacity;                    // 40  std::int64_t  // src: GUESS (confidence: medium) (16 or more means the magic string is held on the heap)
     void* fptr;                               // 48  // src: FO4_PDB +0x48 (old: unk48)
     BSResourceNiBinaryStream* stream;         // 50  (run time: BSResourceNiBinaryStream)  // src: FO4_PDB +0x50 (old: unk50)
 
@@ -71,11 +71,11 @@ struct BSResourceFaceGenBinaryFile {
 };
 
 static_assert(sizeof(BSResourceFaceGenBinaryFile) == 0x58, "BSResourceFaceGenBinaryFile layout");
-static_assert(offsetof(BSResourceFaceGenBinaryFile, unk08) == 0x08, "BSResourceFaceGenBinaryFile layout");
+static_assert(offsetof(BSResourceFaceGenBinaryFile, fileName) == 0x08, "BSResourceFaceGenBinaryFile layout");
 static_assert(offsetof(BSResourceFaceGenBinaryFile, unk18) == 0x18, "BSResourceFaceGenBinaryFile layout");
 static_assert(offsetof(BSResourceFaceGenBinaryFile, unk20) == 0x20, "BSResourceFaceGenBinaryFile layout");
 static_assert(offsetof(BSResourceFaceGenBinaryFile, unk28) == 0x28, "BSResourceFaceGenBinaryFile layout");
-static_assert(offsetof(BSResourceFaceGenBinaryFile, unk38) == 0x38, "BSResourceFaceGenBinaryFile layout");
-static_assert(offsetof(BSResourceFaceGenBinaryFile, unk40) == 0x40, "BSResourceFaceGenBinaryFile layout");
+static_assert(offsetof(BSResourceFaceGenBinaryFile, magicLength) == 0x38, "BSResourceFaceGenBinaryFile layout");
+static_assert(offsetof(BSResourceFaceGenBinaryFile, magicCapacity) == 0x40, "BSResourceFaceGenBinaryFile layout");
 static_assert(offsetof(BSResourceFaceGenBinaryFile, fptr) == 0x48, "BSResourceFaceGenBinaryFile layout");
 static_assert(offsetof(BSResourceFaceGenBinaryFile, stream) == 0x50, "BSResourceFaceGenBinaryFile layout");

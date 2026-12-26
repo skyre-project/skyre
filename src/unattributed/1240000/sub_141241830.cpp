@@ -10,10 +10,10 @@ extern "C" bool GenerateLocationsAndTangents(void*, void*, void*, float, float);
 
 extern "C" bool sub_141241830(PathSmootherAddNodeForWaterPath* self /* src: GUESS (medium) */) {
     PathSmootherAddNodeForWaterPath* obj = self;  // src: GUESS (medium) byte-offset view, no class header available
-    if (obj->unk18 == 0)
+    if (obj->nodeCount == 0)
         return false;
-    BSScrapArray_Insert_44110(obj, 0, obj->unk20);
-    BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(obj, obj->unk28);
+    BSScrapArray_Insert_44110(obj, 0, obj->startLocation);
+    BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(obj, obj->endLocation);
     return GenerateLocationsAndTangents(obj, obj->outNodes, obj->unitDelta,
-                                        obj->unk3C, obj->unk38);
+                                        obj->maxDistanceFromNavmesh, obj->unk38);
 }

@@ -14,7 +14,7 @@ struct BGSRemoveFromPlayerEvent {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     int64_t unk00;                           // 00
     int64_t location;                        // 08  // src: FO4_PDB (confidence: medium) (BGSRemoveFromPlayerEvent::pLocation)
-    int64_t unk10;                           // 10
-    int32_t unk18;                           // 18
+    int64_t objectForm;                      // 10  // src: GUESS (confidence: high) (story member ObjectForm; AddPlayerRemoveItemEvent passes the removed object here)
+    int32_t removeType;                      // 18  // src: GUESS (confidence: high) (story member RemoveType; AddPlayerRemoveItemEvent passes aeType here)
 };
-static_assert(offsetof(BGSRemoveFromPlayerEvent, unk18) == 0x18, "BGSRemoveFromPlayerEvent layout");
+static_assert(offsetof(BGSRemoveFromPlayerEvent, removeType) == 0x18, "BGSRemoveFromPlayerEvent layout");

@@ -127,8 +127,8 @@ unsigned BSScript__UnlinkedTypes__Property::Swap(Struct_1414db3c0* rhs /* src: G
     UnlinkedPropertyData* lhs /* src: GUESS (medium) */ = (UnlinkedPropertyData*)this;
     // mode field at +0 is swapped first
     unsigned mode = rhs->unk00;  // src: GUESS (medium) mode field at +0
-    rhs->unk00 = lhs->unk00;
-    lhs->unk00 = mode;
+    rhs->unk00 = lhs->permissions;
+    lhs->permissions = mode;
 
     // typeName is a BSFixedString; swap via a temporary copy
     {
@@ -139,12 +139,12 @@ unsigned BSScript__UnlinkedTypes__Property::Swap(Struct_1414db3c0* rhs /* src: G
 
     // getter and setter are plain pointer-sized slots
     long long getter = (long long)rhs->getFunction;  // src: GUESS (low) getter slot
-    rhs->getFunction = lhs->unk10;
-    *(long long*)&lhs->unk10 = getter;
+    rhs->getFunction = lhs->getFunction;
+    *(long long*)&lhs->getFunction = getter;
 
     long long setter = (long long)rhs->setFunction;  // src: GUESS (low) setter slot
-    rhs->setFunction = lhs->unk18;
-    *(long long*)&lhs->unk18 = setter;
+    rhs->setFunction = lhs->setFunction;
+    *(long long*)&lhs->setFunction = setter;
 
     // autoVar is a BSFixedString; swap via a temporary copy
     {
@@ -162,8 +162,8 @@ unsigned BSScript__UnlinkedTypes__Property::Swap(Struct_1414db3c0* rhs /* src: G
 
     // userFlags at +0x30 are swapped, and the lhs value is returned
     unsigned rhsFlags = rhs->unk30;  // src: GUESS (medium) userFlags at +0x30
-    unsigned lhsFlags = lhs->unk30;  // src: GUESS (medium) userFlags at +0x30
+    unsigned lhsFlags = lhs->userFlags;  // src: GUESS (medium) userFlags at +0x30
     rhs->unk30 = lhsFlags;
-    lhs->unk30 = rhsFlags;
+    lhs->userFlags = rhsFlags;
     return lhsFlags;  // src: GUESS (low) lhs userFlags returned
 }

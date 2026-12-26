@@ -9,12 +9,12 @@
 
 struct BSSystemEvent {
     void* __vftable;                          // 00
-    void* unk08;                              // 08  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
+    void* iconImage;                          // 08  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (image whose pixels become the gamer icon texture)
     uint32_t unk10;                           // 10  std::uint32_t
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(BSSystemEvent) == 0x18, "BSSystemEvent layout");
 static_assert(offsetof(BSSystemEvent, __vftable) == 0x00, "BSSystemEvent layout");
-static_assert(offsetof(BSSystemEvent, unk08) == 0x08, "BSSystemEvent layout");
+static_assert(offsetof(BSSystemEvent, iconImage) == 0x08, "BSSystemEvent layout");
 static_assert(offsetof(BSSystemEvent, unk10) == 0x10, "BSSystemEvent layout");

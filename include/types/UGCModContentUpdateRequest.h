@@ -11,6 +11,6 @@ struct UGCModContentUpdateRequest {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x21FB8];
-    unsigned char unk21FB8[0x8];             // 21FB8
+    unsigned char jsonWriter[0x8];           // 21FB8  // src: GUESS (confidence: high) (a JsonWriter is constructed here)
 };
-static_assert(offsetof(UGCModContentUpdateRequest, unk21FB8) == 0x21FB8, "UGCModContentUpdateRequest layout");
+static_assert(offsetof(UGCModContentUpdateRequest, jsonWriter) == 0x21FB8, "UGCModContentUpdateRequest layout");

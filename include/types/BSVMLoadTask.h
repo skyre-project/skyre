@@ -40,7 +40,7 @@ struct BSVMLoadTask : public IOTask {
 
     void* buffer;                             // 18  // src: FO4_PDB (confidence: medium) BSVMLoadTask::pBuffer (old: unk18)
     void* file;                               // 20  // src: GUESS (confidence: medium) +0x20 (old: unk20)
-    int32_t unk28;                            // 28  std::int32_t
+    int32_t bufferSize;                       // 28  std::int32_t  // src: GUESS (confidence: medium) (set into the BSMemStorage that reads the task's buffer)
     unsigned char _pad_2C[0x4];
     void* objHandle;                          // 30  // src: FO4_PDB +0x30 (old: unk30)
 
@@ -57,5 +57,5 @@ static_assert(offsetof(BSVMLoadTask, taskState) == 0x0C, "BSVMLoadTask layout");
 static_assert(offsetof(BSVMLoadTask, unk10) == 0x10, "BSVMLoadTask layout");
 static_assert(offsetof(BSVMLoadTask, buffer) == 0x18, "BSVMLoadTask layout");
 static_assert(offsetof(BSVMLoadTask, file) == 0x20, "BSVMLoadTask layout");
-static_assert(offsetof(BSVMLoadTask, unk28) == 0x28, "BSVMLoadTask layout");
+static_assert(offsetof(BSVMLoadTask, bufferSize) == 0x28, "BSVMLoadTask layout");
 static_assert(offsetof(BSVMLoadTask, objHandle) == 0x30, "BSVMLoadTask layout");

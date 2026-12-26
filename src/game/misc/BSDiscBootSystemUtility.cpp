@@ -15,8 +15,8 @@ int BSDiscBootSystemUtility::Initialize(const char* src /* src: GUESS (medium) *
     int vf2Result = ((int (*)(void*))(*(const BSDiscBootSystemUtility_vtbl**)(this))->Destroy)(this);  // src: GUESS (low)
     if (src) {
         // Second buffer is always written; first only when its leading byte is clear.
-        if (!this->unk08)
-            strcpy_s((char*)&this->unk08, 0x40, src);
+        if (!this->titleID)
+            strcpy_s((char*)&this->titleID, 0x40, src);
         vf2Result = strcpy_s((char*)&this->leadTitleID[0], 0x40, src);
     }
     (int)this->parentalLevel == -1;

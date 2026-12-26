@@ -239,7 +239,7 @@ extern "C" long long sub_140983220(_A0xd9af04ff__pdateStarText* a1, RefHolder* a
         float x = 0.0f;
         float y = 0.0f;
 
-        NiCamera_WorldPtToScreenPtNoClip(a1->unk40, pos, &x, &y, &z, kFloat_1em5);
+        NiCamera_WorldPtToScreenPtNoClip(a1->camera, pos, &x, &y, &z, kFloat_1em5);
 
         if (z > 0.0f && x >= 0.0f) {
             float one = kFloat_1_copy10;
@@ -297,7 +297,7 @@ extern "C" long long sub_140983220(_A0xd9af04ff__pdateStarText* a1, RefHolder* a
                     strcpy_s(copy, len + 1, source);
 
                     {
-                        Struct_140983220_arr8* arr8 = (Struct_140983220_arr8*)&a1->unk08;
+                        Struct_140983220_arr8* arr8 = (Struct_140983220_arr8*)&a1->textCopies;
                         IAllocatorFunctor func1;
                         func1.vftable = vtbl_1417efb40;
                         func1.allocator = arr8;
@@ -307,7 +307,7 @@ extern "C" long long sub_140983220(_A0xd9af04ff__pdateStarText* a1, RefHolder* a
                         }
                     }
 
-                    arr28 = (Arr*)&a1->unk28.data;
+                    arr28 = (Arr*)&a1->movieArgs.data;
                     {
                         IAllocatorFunctor func2;
                         func2.vftable = vtbl_1417e16e8;
@@ -323,7 +323,7 @@ extern "C" long long sub_140983220(_A0xd9af04ff__pdateStarText* a1, RefHolder* a
                     }
                 } else {
                     Elem eUnknown("Unknown");
-                    arr28 = (Arr*)&a1->unk28.data;
+                    arr28 = (Arr*)&a1->movieArgs.data;
                     BSTArray_PushBack_83990(arr28, &eUnknown);
                 }
 

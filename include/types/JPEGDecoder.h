@@ -18,18 +18,18 @@ struct JPEGDecoder {
 
     void* context;                            // 00  // src: GUESS (confidence: high) (read as the input stream: buffer at B8, end at C0, component count at 08; not a method table) (old: vtable)
     unsigned char _pad_8[0x3480];
-    uint8_t unk3488[256];                     // 3488  std::uint8_t [0x100]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unk3588[4104];                    // 3588  std::uint8_t [0x1008]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t dequantTables[256];               // 3488  std::uint8_t [0x100]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (indexed by a component's table id, 64 bytes each, for DequantizeBlock)
+    uint8_t fastAcTables[4104];               // 3588  std::uint8_t [0x1008]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (the fast AC lookup table of each Huffman table id is built here)
     int32_t unk4590;                          // 4590  std::int32_t
     int32_t unk4594;                          // 4594  std::int32_t
     unsigned char _pad_4598[0x8];
-    uint8_t unk45A0[24];                      // 45A0  std::uint8_t [0x18]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t components[24];                   // 45A0  std::uint8_t [0x18]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (start of the component records that the scan header is matched against)
     int32_t unk45B8;                          // 45B8  std::int32_t
     unsigned char _pad_45BC[0x1C];
     uint64_t component0RawData;               // 45D8  std::uint64_t  // src: GUESS (confidence: high) (first of four 0x60-step records; freed per component, its aligned data slot cleared too) (old: scanBuffer)
     uint64_t component0RawCoeff;              // 45E0  std::uint64_t  // src: GUESS (confidence: high) (second buffer of the same record, freed with the coefficient slot 0x10 above it) (old: scanBufferEnd)
     unsigned char _pad_45E8[0x8];
-    uint8_t unk45F0[40];                      // 45F0  std::uint8_t [0x28]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t component0Coefficients[40];       // 45F0  std::uint8_t [0x28]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (coefficient pointer of the first component record, walked in DecodeImage)
     int32_t unk4618;                          // 4618  std::int32_t
     unsigned char _pad_461C[0x1C];
     uint64_t component1RawData;               // 4638  std::uint64_t  // src: GUESS (confidence: high) (same slot one 0x60 record on; freed by the per-component loop, not a stream) (old: inputStream)
@@ -54,7 +54,7 @@ struct JPEGDecoder {
     uint32_t successiveLow;                   // 4740  std::uint32_t  // src: GUESS (confidence: high) (low nibble of that byte; the block decoder shifts coefficients by it) (old: imageHeight)
     int32_t unk4744;                          // 4744  std::int32_t
     int32_t scanComponentCount;               // 4748  std::int32_t  // src: GUESS (confidence: high) (set to the scan header's component count (1 to 4) and bounds the per-component loops)
-    int32_t unk474C;                          // 474C  std::int32_t
+    int32_t scanComponentOrder;               // 474C  std::int32_t  // src: GUESS (confidence: high) (per scan entry, filled by ParseJpegSOSMarker with the matching component)
     unsigned char _pad_4750[0xC];
     int32_t mcusPerRestart;                   // 475C  std::int32_t  // src: GUESS (confidence: high) (read from the JPEG DRI marker, reloads the restart countdown while decoding)
     int32_t unk4760;                          // 4760  std::int32_t
@@ -68,15 +68,15 @@ struct JPEGDecoder {
 
 static_assert(sizeof(JPEGDecoder) == 0x4770, "JPEGDecoder layout");
 static_assert(offsetof(JPEGDecoder, context) == 0x00, "JPEGDecoder layout");
-static_assert(offsetof(JPEGDecoder, unk3488) == 0x3488, "JPEGDecoder layout");
-static_assert(offsetof(JPEGDecoder, unk3588) == 0x3588, "JPEGDecoder layout");
+static_assert(offsetof(JPEGDecoder, dequantTables) == 0x3488, "JPEGDecoder layout");
+static_assert(offsetof(JPEGDecoder, fastAcTables) == 0x3588, "JPEGDecoder layout");
 static_assert(offsetof(JPEGDecoder, unk4590) == 0x4590, "JPEGDecoder layout");
 static_assert(offsetof(JPEGDecoder, unk4594) == 0x4594, "JPEGDecoder layout");
-static_assert(offsetof(JPEGDecoder, unk45A0) == 0x45A0, "JPEGDecoder layout");
+static_assert(offsetof(JPEGDecoder, components) == 0x45A0, "JPEGDecoder layout");
 static_assert(offsetof(JPEGDecoder, unk45B8) == 0x45B8, "JPEGDecoder layout");
 static_assert(offsetof(JPEGDecoder, component0RawData) == 0x45D8, "JPEGDecoder layout");
 static_assert(offsetof(JPEGDecoder, component0RawCoeff) == 0x45E0, "JPEGDecoder layout");
-static_assert(offsetof(JPEGDecoder, unk45F0) == 0x45F0, "JPEGDecoder layout");
+static_assert(offsetof(JPEGDecoder, component0Coefficients) == 0x45F0, "JPEGDecoder layout");
 static_assert(offsetof(JPEGDecoder, unk4618) == 0x4618, "JPEGDecoder layout");
 static_assert(offsetof(JPEGDecoder, component1RawData) == 0x4638, "JPEGDecoder layout");
 static_assert(offsetof(JPEGDecoder, component1RawCoeff) == 0x4640, "JPEGDecoder layout");
@@ -95,7 +95,7 @@ static_assert(offsetof(JPEGDecoder, successiveHigh) == 0x473C, "JPEGDecoder layo
 static_assert(offsetof(JPEGDecoder, successiveLow) == 0x4740, "JPEGDecoder layout");
 static_assert(offsetof(JPEGDecoder, unk4744) == 0x4744, "JPEGDecoder layout");
 static_assert(offsetof(JPEGDecoder, scanComponentCount) == 0x4748, "JPEGDecoder layout");
-static_assert(offsetof(JPEGDecoder, unk474C) == 0x474C, "JPEGDecoder layout");
+static_assert(offsetof(JPEGDecoder, scanComponentOrder) == 0x474C, "JPEGDecoder layout");
 static_assert(offsetof(JPEGDecoder, mcusPerRestart) == 0x475C, "JPEGDecoder layout");
 static_assert(offsetof(JPEGDecoder, unk4760) == 0x4760, "JPEGDecoder layout");
 static_assert(offsetof(JPEGDecoder, idctBlockKernel) == 0x4768, "JPEGDecoder layout");

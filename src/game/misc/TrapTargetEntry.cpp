@@ -200,7 +200,7 @@ char TrapTargetEntry::Run(char* other /* src: GUESS (low) */, char* outFailed /*
         __m128i posA, posB;  // src: GUESS (low)
         TrapTargetEntry_CalculateTrapPositionAndVelocity(this, (TrapEntry*)other, (__m128*)&posA, (__m128*)&posB);
         float timeScale = *(float*)BSPrecisionTimer_fFrequencyMSRecip;  // src: GUESS (low)
-        if ((float)(long long)(BSPrecisionTimer_GetTimer() - this->unk60) * timeScale > *(float*)fTrapHitEventDelayMS_Havok) {
+        if ((float)(long long)(BSPrecisionTimer_GetTimer() - this->lastHitEventTime) * timeScale > *(float*)fTrapHitEventDelayMS_Havok) {
             unsigned char flag160;  // src: GUESS (low)
             if (otherBase)
                 flag160 = otherBase->unk160;
@@ -230,7 +230,7 @@ char TrapTargetEntry::Run(char* other /* src: GUESS (low) */, char* outFailed /*
             release_(pay.p1);
             release_(pay.p0);
             release_(otherObj);
-            this->unk60 = BSPrecisionTimer_GetTimer();
+            this->lastHitEventTime = BSPrecisionTimer_GetTimer();
         }
         result = ((char (*)(char*, char*, char*))(*(const TESObjectREFR_vtbl**)handleObj)->DoTrap2)((char*)handleObj, other, (char*)this);
     } else {

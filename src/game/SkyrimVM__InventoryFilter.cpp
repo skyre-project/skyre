@@ -71,7 +71,7 @@ bool SkyrimVM__InventoryFilter::Load(BSMemStorage* stream /* src: GUESS (low) */
             break;
         ok = SkyrimScript_ReadFormIDFromSave(stream, &record);  // src: GUESS (low)
         if (ok)
-            BSTHashSet_Insert((char*)&this->unk10, &record, &record, &bufA);
+            BSTHashSet_Insert((char*)&this->filterFormIDs, &record, &record, &bufA);
         ++i;
     } while (ok);
     // second list: count2 records inserted into the hash set at this+0x40
@@ -80,7 +80,7 @@ bool SkyrimVM__InventoryFilter::Load(BSMemStorage* stream /* src: GUESS (low) */
             break;
         ok = SkyrimScript_ReadFormIDFromSave(stream, &record);  // src: GUESS (low)
         if (ok)
-            BSTHashSet_Insert((char*)&this->unk40, &record, &record, &bufB);
+            BSTHashSet_Insert((char*)&this->filterFormListIDs, &record, &record, &bufB);
     }
     return ok;  // src: GUESS (low)
 }

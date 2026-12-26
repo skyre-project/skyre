@@ -36,7 +36,7 @@ struct BSSaveDataSystemUtility__Entry {
     uint32_t unk168;                          // 168  std::uint32_t
     uint32_t pad16C;                          // 16C  std::uint32_t
     uint64_t unk170;                          // 170  std::uint64_t
-    uint32_t unk178;                          // 178  std::uint32_t
+    uint32_t fileNameVersion;                 // 178  std::uint32_t  // src: GUESS (confidence: medium) (last token of the save file name; only value 1 makes the name valid)
     uint32_t saveNumber;                      // 17C  std::uint32_t
     uint32_t characterID;                     // 180  std::uint32_t
     uint32_t headerDataSize;                  // 184  std::uint32_t  // src: GUESS (confidence: medium) (byte count copied from the data pointer into the load buffer)
@@ -72,7 +72,7 @@ static_assert(offsetof(BSSaveDataSystemUtility__Entry, headerData) == 0x160, "BS
 static_assert(offsetof(BSSaveDataSystemUtility__Entry, unk168) == 0x168, "BSSaveDataSystemUtility__Entry layout");
 static_assert(offsetof(BSSaveDataSystemUtility__Entry, pad16C) == 0x16C, "BSSaveDataSystemUtility__Entry layout");
 static_assert(offsetof(BSSaveDataSystemUtility__Entry, unk170) == 0x170, "BSSaveDataSystemUtility__Entry layout");
-static_assert(offsetof(BSSaveDataSystemUtility__Entry, unk178) == 0x178, "BSSaveDataSystemUtility__Entry layout");
+static_assert(offsetof(BSSaveDataSystemUtility__Entry, fileNameVersion) == 0x178, "BSSaveDataSystemUtility__Entry layout");
 static_assert(offsetof(BSSaveDataSystemUtility__Entry, saveNumber) == 0x17C, "BSSaveDataSystemUtility__Entry layout");
 static_assert(offsetof(BSSaveDataSystemUtility__Entry, characterID) == 0x180, "BSSaveDataSystemUtility__Entry layout");
 static_assert(offsetof(BSSaveDataSystemUtility__Entry, headerDataSize) == 0x184, "BSSaveDataSystemUtility__Entry layout");

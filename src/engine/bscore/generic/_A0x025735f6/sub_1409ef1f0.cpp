@@ -56,9 +56,9 @@ extern "C" char sub_1409ef1f0(_A0x025735f6__SingleRefAliasFunctionArguments* sel
     int* tlsFlags = (int*)((char*)*((void**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
     TlsGuard guard(tlsFlags);  // src: GUESS (medium)
     BSTArray_T_SetSize(out, 1u);
-    TESForm* form = TESForm_GetFormByNumericID(self->unk08);  // src: GUESS (medium)
+    TESForm* form = TESForm_GetFormByNumericID(self->questFormID);  // src: GUESS (medium)
     if (form && form->formType == FormType::kQuest) {
-        BGSBaseAlias* alias = TESQuest_GetAlias(form, self->unk0C);  // src: GUESS (medium)
+        BGSBaseAlias* alias = TESQuest_GetAlias(form, self->aliasID);  // src: GUESS (medium)
         BGSBaseAlias* aliasPtr = alias;  // src: GUESS (medium)
         BGSBaseAlias* matched = 0;  // src: GUESS (medium)
         if (alias) {
@@ -67,7 +67,7 @@ extern "C" char sub_1409ef1f0(_A0x025735f6__SingleRefAliasFunctionArguments* sel
                 matched = aliasPtr;
         }
         unsigned long long variantBuf[6];  // src: GUESS (medium)
-        BSScript_Object_GetPropertyValue(variantBuf, matched, self->unk10);
+        BSScript_Object_GetPropertyValue(variantBuf, matched, self->propertyName);
         BSScript_Variable_Assign((unsigned long long*)out->unk08, variantBuf);
         BSScript_Variable_Cleanup(variantBuf);
     } else {

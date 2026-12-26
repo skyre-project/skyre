@@ -286,7 +286,7 @@ bool BSPathingLOSMap::Setup(void* list__p) {
     SKD_FN(141202cb0);
     NavMeshSearchLOSContext* self /* src: GUESS (high) */ = (NavMeshSearchLOSContext*)this;
     Struct_141202cb0_list* list /* src: GUESS (medium) */ = (Struct_141202cb0_list*)list__p;
-    unsigned* total = (unsigned*)&self->unk50;  // src: GUESS (medium) running size
+    unsigned* total = (unsigned*)&self->triangleCount;  // src: GUESS (medium) running size
     *total = 0;
     for (unsigned i = 0; i < list->unk18; ++i) {  // src: GUESS (high) loop index
         BSNavmesh* obj = (BSNavmesh*)((char**)list->unk08)[i];  // src: GUESS (medium) list element
@@ -296,7 +296,7 @@ bool BSPathingLOSMap::Setup(void* list__p) {
         BSTScatterTable_int_int_InsertOrAssign(((Struct_141202cb0_self*)self)->unk08, &id, total, &inserted);
         *total += ((Struct_141202cb0_i*)(((char**)list->unk08)[i]))->unk38;
         Struct_141202cb0_slot* slot = (Struct_141202cb0_slot*)((char**)list->unk08 + i);  // src: GUESS (medium) element slot
-        Struct_141202cb0_arr* arr = (Struct_141202cb0_arr*)&self->unk38;  // src: GUESS (medium) counted reference array
+        Struct_141202cb0_arr* arr = (Struct_141202cb0_arr*)&self->navmeshes;  // src: GUESS (medium) counted reference array
         Functor f = { vtbl_1417e16e8, (char*)arr };  // src: GUESS (medium) allocator functor
         // BSTArrayBase::ReserveSlot
         unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (low) array slot index
@@ -371,33 +371,33 @@ char BSPathingLOSMap::GetUnseenNavMeshAndTriangle(void* outRef__p, unsigned shor
     BSPathingLOSMap* self = this;
     Struct_141202f50_outRef* outRef /* src: GUESS (medium) */ = (Struct_141202f50_outRef*)outRef__p;
   unsigned i;  // src: GUESS (medium)
-  if (self->unk48) {
-    for (i = 0; i < self->unk50; i++) {
-      if (*(signed char*)((char*)self->triangleSeenStates + i) <= 0 && self->unk48) {
+  if (self->navMeshCount) {
+    for (i = 0; i < self->triangleCount; i++) {
+      if (*(signed char*)((char*)self->triangleSeenStates + i) <= 0 && self->navMeshCount) {
         unsigned matchOffset = 0;  // src: GUESS (medium)
         unsigned k = 0;  // src: GUESS (medium)
         for (;;) {
-          void* obj = ((void**)self->unk38)[k];  // src: GUESS (medium)
+          void* obj = ((void**)self->navMeshes)[k];  // src: GUESS (medium)
           unsigned key = (*(unsigned (**)(void*))(*(char**)obj + 8))(obj);  // src: GUESS (medium)
           unsigned hash;  // src: GUESS (medium)
           BSCRC32_CRC_4Bytes(&hash, key);
-          char* tbl = (char*)self->unk28;  // src: GUESS (medium)
+          char* tbl = (char*)self->navMeshOffsetEntries;  // src: GUESS (medium)
           if (!tbl) break;
-          unsigned long long bucket = (unsigned long long)hash & (unsigned)(self->unk0C - 1);  // src: GUESS (medium)
+          unsigned long long bucket = (unsigned long long)hash & (unsigned)(self->navMeshOffsetCapacity - 1);  // src: GUESS (medium)
           Struct_141202f50_e* e = (Struct_141202f50_e*)(tbl + bucket * 0x10);  // src: GUESS (medium)
           if (!e->unk08) break;
           // Walk the collision chain (next pointer at +8) until the key matches or the chain ends.
           while (e->unk00 != key) {
             e = (Struct_141202f50_e*)e->unk08;
-            if ((char*)e == (char*)self->unk18) goto next;
+            if ((char*)e == (char*)self->navMeshOffsetSentinel) goto next;
           }
           if (e->unk04 <= i) {
             k++;
             matchOffset = e->unk04;
-            if (k < (unsigned int)self->unk48) continue;
+            if (k < (unsigned int)self->navMeshCount) continue;
           }
           *outOffset = i - matchOffset;
-          Struct_141202f50_newRef* newRef = (Struct_141202f50_newRef*)((void**)self->unk38)[k - 1];  // src: GUESS (medium)
+          Struct_141202f50_newRef* newRef = (Struct_141202f50_newRef*)((void**)self->navMeshes)[k - 1];  // src: GUESS (medium)
           void* oldRef = outRef->ptr;  // src: GUESS (medium)
           if (newRef != oldRef) {
             // Take a ref on the new object before releasing the old one.

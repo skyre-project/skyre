@@ -1502,15 +1502,15 @@ unsigned int TESObjectLAND::ReleaseQueuedAndLoadedData() {
             world = 0;
         }
         if (world) {
-            char* ptr49B0 = (char*)data->unk49B0;  // src: GUESS (low)
+            char* ptr49B0 = (char*)data->worldObject;  // src: GUESS (low)
             if (ptr49B0) {
                 ((bhkWorldObject*)ptr49B0)->RemoveFromCurrentWorld();  // class: GUESS (confidence: medium) (read, not recorded)
                 data = this->loadedData;
             }
         }
-        NiRefObject* rc49B0 = (NiRefObject*)data->unk49B0;  // src: GUESS (low)
+        NiRefObject* rc49B0 = (NiRefObject*)data->worldObject;  // src: GUESS (low)
         if (rc49B0) {
-            data->unk49B0 = 0;
+            data->worldObject = 0;
             if (_InterlockedExchangeAdd((volatile long*)&rc49B0->_refCount, -1) == 1)
                 rc49B0->DeleteThis();
         }
@@ -1789,7 +1789,7 @@ void* TESObjectLAND::GetMinMaxLandHeight(char* out /* src: GUESS (medium) */) {
     LandTextureLayerData* landData = this->loadedData;  // src: GUESS (medium)
     if (landData) {
         // Recompute the cached bounds only when either stored float still holds its sentinel.
-        if (landData->unk4888 == (*(float*)&kFloat_Max) || landData->unk488C == (*(float*)&kFloat_NegMax)) {
+        if (landData->minHeight == (*(float*)&kFloat_Max) || landData->maxHeight == (*(float*)&kFloat_NegMax)) {
             if ((*(unsigned char*)&this->data.flags & 1) != 0) {
                 float pairBuf[2];  // src: GUESS (medium) pair: sub_1402b0780 writes +0 and reads/writes +4
                 for (int i = 0; i < 4; ++i) {  // src: GUESS (high) loop index over four sub-ranges
@@ -1818,11 +1818,11 @@ void* TESObjectLAND::GetMinMaxLandHeight(char* out /* src: GUESS (medium) */) {
                     }
                 }
                 LandTextureLayerData* ld = this->loadedData;  // src: GUESS (medium)
-                ld->unk4888 = minVal;
-                ld->unk488C = maxVal;
+                ld->minHeight = minVal;
+                ld->maxHeight = maxVal;
             }
         }
-        *(unsigned long long*)out = *(unsigned long long*)((char*)this->loadedData + offsetof(LandTextureLayerData, unk4888));
+        *(unsigned long long*)out = *(unsigned long long*)((char*)this->loadedData + offsetof(LandTextureLayerData, minHeight));
         return out;
     } else {
         // No land data: return the float extremes (FLT_MAX, -FLT_MAX) as the bounds.

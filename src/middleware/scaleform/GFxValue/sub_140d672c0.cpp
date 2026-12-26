@@ -85,7 +85,7 @@ extern "C" void sub_140d672c0(GASMovieClipObject* self, char* stringContext, GAS
         }
     }
     self->RefCount = protoObj;
-    if (protoObj && (*(unsigned (**)(char*))((Struct_140d672c0_unk20*)protoObj->unk20)->unk10)((char*)(Struct_140d672c0_unk20**)&protoObj->unk20) != 0xB) {
+    if (protoObj && (*(unsigned (**)(char*))((Struct_140d672c0_unk20*)protoObj->objectInterfaceVtable)->unk10)((char*)(Struct_140d672c0_unk20**)&protoObj->objectInterfaceVtable) != 0xB) {
         v13 = DAT_141a2c468;
         {
             Struct_140d672c0_p* p = (Struct_140d672c0_p*)((char*)self - 0x20);

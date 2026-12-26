@@ -12,7 +12,7 @@ extern "C" char DAT_141ab8e08[];
 
 extern "C" void sub_1411a1870(PngReadContext* self, Opaque_1411a1870_buffer* buffer, u64 n) {
     if (self) {
-        Opaque_1411a1870_stream* stream = (Opaque_1411a1870_stream*)(self->unk128);
+        Opaque_1411a1870_stream* stream = (Opaque_1411a1870_stream*)(self->ioPtr);
         if (fread_a99c6(buffer, 1, n, stream) != n)
             png_error(self, DAT_141ab8e08);
     }

@@ -16,6 +16,6 @@ struct HavokWorkerThreadInfo {
     void* unk10;                             // 10
     int32_t unk18;                           // 18
     uint32_t unk1C;                          // 1C
-    void* unk20;                             // 20
+    void* name;                              // 20  // src: GUESS (confidence: high) (set to the string HavokWorkerThread)
 };
-static_assert(offsetof(HavokWorkerThreadInfo, unk20) == 0x20, "HavokWorkerThreadInfo layout");
+static_assert(offsetof(HavokWorkerThreadInfo, name) == 0x20, "HavokWorkerThreadInfo layout");

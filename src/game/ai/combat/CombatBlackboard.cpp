@@ -254,32 +254,32 @@ void CombatBlackboard::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (medium
         found_done:
             unsigned long long handlerSlot = handler;  // src: GUESS (low) (address-taken copy of handler)
             unsigned int elemSize = (*reinterpret_cast<unsigned int (**)(unsigned long long)>(*reinterpret_cast<unsigned long long*>(handler) + 0x8))(handler);  // src: GUESS (medium) (size reported by handler)
-            unsigned int newUsed = outBuf->unk3C + ((elemSize + 3) & ~3u);  // src: GUESS (medium) (4-byte aligned end offset)
-            if (newUsed > outBuf->unk38) {
-                Opaque_140563320_newData* oldBuf = (Opaque_140563320_newData*)outBuf->unk30;  // src: GUESS (medium) (previous data buffer)
+            unsigned int newUsed = outBuf->dataSize + ((elemSize + 3) & ~3u);  // src: GUESS (medium) (4-byte aligned end offset)
+            if (newUsed > outBuf->dataCapacity) {
+                Opaque_140563320_newData* oldBuf = (Opaque_140563320_newData*)outBuf->dataBuffer;  // src: GUESS (medium) (previous data buffer)
                 unsigned int newCap = 0x10;  // src: GUESS (medium) (new capacity, minimum 16)
                 if (2 * newUsed > 0x10)
                     newCap = 2 * newUsed;
-                outBuf->unk38 = newCap;
+                outBuf->dataCapacity = newCap;
                 if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
                 Opaque_140563320_newData* newBuf = (Opaque_140563320_newData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, newCap, 0, false);  // src: GUESS (medium) (grown data buffer)
-                outBuf->unk30 = newBuf;
+                outBuf->dataBuffer = newBuf;
                 if (oldBuf) {
-                    crt_memcpy_s_0c240(newBuf, outBuf->unk38, oldBuf, outBuf->unk3C);
+                    crt_memcpy_s_0c240(newBuf, outBuf->dataCapacity, oldBuf, outBuf->dataSize);
                     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
                     MemoryManager_Instance_cbuffer.Deallocate(oldBuf, false);
                 }
             }
 
-            unsigned int offset = outBuf->unk3C;  // src: GUESS (medium) (write position for this entry)
-            outBuf->unk3C = newUsed;
+            unsigned int offset = outBuf->dataSize;  // src: GUESS (medium) (write position for this entry)
+            outBuf->dataSize = newUsed;
             unsigned int offsetSlot = offset;  // src: GUESS (low) (address-taken copy of offset)
-            char* dst = (char*)outBuf->unk30 + offset;  // src: GUESS (medium) (destination for entry data)
+            char* dst = (char*)outBuf->dataBuffer + offset;  // src: GUESS (medium) (destination for entry data)
             (*reinterpret_cast<void (**)(unsigned long long, char*)>(*reinterpret_cast<unsigned long long*>(handler) + 0x10))(handler, dst);
             (*reinterpret_cast<void (**)(unsigned long long, char*, char*)>(*reinterpret_cast<unsigned long long*>(handler) + 0x30))(handler, (char*)loadBuf, dst);
-            BSTHashMap_Insert_644c0(&outBuf->unk08, &handlerSlot, &offsetSlot);
+            BSTHashMap_Insert_644c0(&outBuf->dataOffsetMap, &handlerSlot, &offsetSlot);
             --rem;
         } while (rem);
     }

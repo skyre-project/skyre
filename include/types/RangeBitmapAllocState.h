@@ -12,20 +12,20 @@
 
 struct RangeBitmapAllocState {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
-    uint64_t unk10;                           // 10  std::uint64_t
-    int64_t unk18;                            // 18  std::int64_t
-    uint64_t unk20;                           // 20  std::uint64_t
+    void* pageMapper;                         // 08  // src: GUESS (confidence: medium) (its virtual method is told the address range before bits are cleared)
+    uint64_t pageSize;                        // 10  std::uint64_t  // src: GUESS (confidence: medium) (power of two that the bitmap byte size is rounded up to)
+    int64_t unitShift;                        // 18  std::int64_t  // src: GUESS (confidence: high) (shift that converts byte addresses and lengths to bitmap units)
+    uint64_t segmentSize;                     // 20  std::uint64_t  // src: GUESS (confidence: high) (added to a segment start to get the end of the segment)
     unsigned char _pad_28[0x8];
-    uint64_t unk30;                           // 30  std::uint64_t
+    uint64_t freeSize;                        // 30  std::uint64_t  // src: GUESS (confidence: medium) (reduced by the byte length of each range marked allocated)
     unsigned char _pad_38[0x300];
-    uint64_t unk338;                          // 338  std::uint64_t
+    uint64_t segmentCount;                    // 338  std::uint64_t  // src: GUESS (confidence: high) (bounds the binary search over the segment records in findSegment)
 };
 
 static_assert(sizeof(RangeBitmapAllocState) == 0x340, "RangeBitmapAllocState layout");
-static_assert(offsetof(RangeBitmapAllocState, unk08) == 0x08, "RangeBitmapAllocState layout");
-static_assert(offsetof(RangeBitmapAllocState, unk10) == 0x10, "RangeBitmapAllocState layout");
-static_assert(offsetof(RangeBitmapAllocState, unk18) == 0x18, "RangeBitmapAllocState layout");
-static_assert(offsetof(RangeBitmapAllocState, unk20) == 0x20, "RangeBitmapAllocState layout");
-static_assert(offsetof(RangeBitmapAllocState, unk30) == 0x30, "RangeBitmapAllocState layout");
-static_assert(offsetof(RangeBitmapAllocState, unk338) == 0x338, "RangeBitmapAllocState layout");
+static_assert(offsetof(RangeBitmapAllocState, pageMapper) == 0x08, "RangeBitmapAllocState layout");
+static_assert(offsetof(RangeBitmapAllocState, pageSize) == 0x10, "RangeBitmapAllocState layout");
+static_assert(offsetof(RangeBitmapAllocState, unitShift) == 0x18, "RangeBitmapAllocState layout");
+static_assert(offsetof(RangeBitmapAllocState, segmentSize) == 0x20, "RangeBitmapAllocState layout");
+static_assert(offsetof(RangeBitmapAllocState, freeSize) == 0x30, "RangeBitmapAllocState layout");
+static_assert(offsetof(RangeBitmapAllocState, segmentCount) == 0x338, "RangeBitmapAllocState layout");

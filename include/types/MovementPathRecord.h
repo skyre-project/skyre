@@ -12,7 +12,7 @@
 
 struct MovementPathRecord {
     unsigned char _pad_0[0x80];
-    int32_t unk80;                            // 80  std::int32_t
+    int32_t virtualNodeCount;                 // 80  std::int32_t  // src: GUESS (confidence: high) (bounds the walk over virtual pathing nodes; last loaded index is compared to it)
     unsigned char _pad_84[0x4];
     uint32_t unk88;                           // 88  std::uint32_t
     int32_t lastLoadedVirtualNodeIndex;       // 8C  std::int32_t  // src: GUESS (confidence: medium) (end of the detailed part; compared with the virtual node count minus one)
@@ -26,7 +26,7 @@ struct MovementPathRecord {
 };
 
 static_assert(sizeof(MovementPathRecord) == 0xB0, "MovementPathRecord layout");
-static_assert(offsetof(MovementPathRecord, unk80) == 0x80, "MovementPathRecord layout");
+static_assert(offsetof(MovementPathRecord, virtualNodeCount) == 0x80, "MovementPathRecord layout");
 static_assert(offsetof(MovementPathRecord, unk88) == 0x88, "MovementPathRecord layout");
 static_assert(offsetof(MovementPathRecord, lastLoadedVirtualNodeIndex) == 0x8C, "MovementPathRecord layout");
 static_assert(offsetof(MovementPathRecord, pathNodes) == 0x90, "MovementPathRecord layout");

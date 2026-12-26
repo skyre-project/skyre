@@ -26,8 +26,8 @@ struct ImageSpaceManager {
     clib::NiTArray<ImageSpaceEffect*> effects; // 20  NiTPrimitiveArray<ImageSpaceEffect*>
     bool initEffects;                         // 38
     unsigned char _pad_39[0x3];
-    uint32_t unk3C;                           // 3C  std::uint32_t
-    int32_t unk40;                            // 40  std::int32_t
+    uint32_t activeEffectCount;               // 3C  std::uint32_t  // src: GUESS (confidence: high) (zeroed, then incremented for every active effect)
+    int32_t lastActiveEffectIndex;            // 40  std::int32_t  // src: GUESS (confidence: high) (reset to -1, set to each active effect's index and used as loop end)
     unsigned char _pad_44[0x4];
     BSTriShape* fullScreenShape;              // 48  NiPointer<BSTriShape>  // src: GUESS (confidence: high) (four vertex quad built at start and drawn for image space passes)
     BSTriShape* unk50;                        // 50  NiPointer<BSTriShape>
@@ -110,8 +110,8 @@ static_assert(offsetof(ImageSpaceManager, unk08) == 0x08, "ImageSpaceManager lay
 static_assert(offsetof(ImageSpaceManager, rect) == 0x10, "ImageSpaceManager layout");
 static_assert(offsetof(ImageSpaceManager, effects) == 0x20, "ImageSpaceManager layout");
 static_assert(offsetof(ImageSpaceManager, initEffects) == 0x38, "ImageSpaceManager layout");
-static_assert(offsetof(ImageSpaceManager, unk3C) == 0x3C, "ImageSpaceManager layout");
-static_assert(offsetof(ImageSpaceManager, unk40) == 0x40, "ImageSpaceManager layout");
+static_assert(offsetof(ImageSpaceManager, activeEffectCount) == 0x3C, "ImageSpaceManager layout");
+static_assert(offsetof(ImageSpaceManager, lastActiveEffectIndex) == 0x40, "ImageSpaceManager layout");
 static_assert(offsetof(ImageSpaceManager, fullScreenShape) == 0x48, "ImageSpaceManager layout");
 static_assert(offsetof(ImageSpaceManager, unk50) == 0x50, "ImageSpaceManager layout");
 static_assert(offsetof(ImageSpaceManager, useAlternateShape) == 0x58, "ImageSpaceManager layout");

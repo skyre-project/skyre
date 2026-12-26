@@ -144,7 +144,7 @@ struct NiPathInterpolator : public NiKeyBasedInterpolator {
     uint16_t flags;                           // 18  std::uint16_t  // src: FNV_XBOX_PDB +0x18 (old: unk18)
     unsigned char _pad_1A[0x2];
     uint32_t lastPathIdx;                     // 1C  std::uint32_t  // src: GAMEBRYO_SRC +0x1C (old: unk1C)
-    uint8_t unk20[8];                         // 20  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t lastPctIdx[8];                    // 20  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (last index cache passed to NiFloatKey_GenInterp for the percentage keys)
     NiPosData* pathData;                      // 28  (run time: NiPosData)  // src: GAMEBRYO_SRC +0x28 (old: unk28)
     NiFloatData* pctData;                     // 30  (run time: NiFloatData)  // src: GAMEBRYO_SRC +0x30 (old: unk30)
     void* pfPartialLength;                    // 38  // src: GAMEBRYO_SRC +0x38 (old: unk38)
@@ -195,7 +195,7 @@ static_assert(offsetof(NiPathInterpolator, lastTime) == 0x10, "NiPathInterpolato
 static_assert(offsetof(NiPathInterpolator, pad14) == 0x14, "NiPathInterpolator layout");
 static_assert(offsetof(NiPathInterpolator, flags) == 0x18, "NiPathInterpolator layout");
 static_assert(offsetof(NiPathInterpolator, lastPathIdx) == 0x1C, "NiPathInterpolator layout");
-static_assert(offsetof(NiPathInterpolator, unk20) == 0x20, "NiPathInterpolator layout");
+static_assert(offsetof(NiPathInterpolator, lastPctIdx) == 0x20, "NiPathInterpolator layout");
 static_assert(offsetof(NiPathInterpolator, pathData) == 0x28, "NiPathInterpolator layout");
 static_assert(offsetof(NiPathInterpolator, pctData) == 0x30, "NiPathInterpolator layout");
 static_assert(offsetof(NiPathInterpolator, pfPartialLength) == 0x38, "NiPathInterpolator layout");

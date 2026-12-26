@@ -11,7 +11,7 @@ struct BSAudioManager__CategoryMessenger {
     SKD_METHOD long long sub_140cca580(unsigned* value /* src: GUESS (low) */, BSXAudio2GameSound* arg /* src: GUESS (low) */); // sub_140cca580
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    int64_t unk00;                           // 00
-    int64_t unk08;                           // 08
+    int64_t category;                        // 00  // src: GUESS (confidence: high) (sounds are filtered with IsCategoryEnabled on it)
+    int64_t message;                         // 08  // src: GUESS (confidence: medium) (template copied by AllocMessage for each sound in the category)
 };
-static_assert(offsetof(BSAudioManager__CategoryMessenger, unk08) == 0x8, "BSAudioManager__CategoryMessenger layout");
+static_assert(offsetof(BSAudioManager__CategoryMessenger, message) == 0x8, "BSAudioManager__CategoryMessenger layout");

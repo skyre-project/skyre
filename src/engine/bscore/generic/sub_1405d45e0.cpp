@@ -11,12 +11,12 @@ extern "C" bool EffectItem_Compare(Effect* a, const Effect* b);  // 140148680
 
 extern "C" unsigned int sub_1405d45e0(_A0x9a252de4__ResetElapsedTimeMatchingEffects* self, ActiveEffect* ref) {
     if (!((unsigned char)(ref->flags >> 0x12) & 1) &&
-        (char*)ref->spell == (char*)self->unk08) {
+        (char*)ref->spell == (char*)self->spell) {
         if (ref->GetAllowMultipleCastingSourceStacking()) {
-            if (self->unk28 != ref->castingSource) return 1;
-            if ((char*)self->unk20 != (char*)ref->source) return 1;
+            if (self->castingSource != ref->castingSource) return 1;
+            if ((char*)self->source != (char*)ref->source) return 1;
         }
-        Actor* checkData = (Actor*)self->unk10;  // src: GUESS (low) (optional extra check argument from filter)
+        Actor* checkData = (Actor*)self->caster;  // src: GUESS (low) (optional extra check argument from filter)
         if (checkData && !ref->IsCaster(checkData)) return 1;
         if (EffectItem_Compare((Effect*)self->unk18, ref->effect)) return 1;
         ref->Restart();

@@ -11,7 +11,7 @@ struct BGSSceneActionPackage__CalculateCurrentScenePackageFunctor {
     SKD_METHOD int sub_1403ac860(TESPackage* pkg /* src: GUESS (high) */); // sub_1403ac860
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    int32_t unk00;                           // 00
+    int32_t rejectedPackageCount;            // 00  // src: GUESS (confidence: medium) (incremented for each package that does not qualify before the walk continues)
     unsigned char _pad_4[0x4];
     void* actor;                             // 08  // src: FO4_PDB (confidence: high) (BGSSceneActionPackage::CalculateCurrentScenePackageFunctor::pActor)
 };

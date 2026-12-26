@@ -28,10 +28,10 @@ struct _A0x025735f6__ActiveMagicEffectEventArguments : public BSScript__IFunctio
 
     // flat union member was: const _A0x025735f6__ActiveMagicEffectEventArguments_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* effectEvent;                        // 08  // src: GUESS (confidence: medium) (apply or remove event holding the two references pushed as arguments)
+    void* virtualMachine;                     // 10  // src: GUESS (confidence: high) (constructed from the virtual machine and used to make the variables)
 };
 
 static_assert(sizeof(_A0x025735f6__ActiveMagicEffectEventArguments) == 0x18, "_A0x025735f6__ActiveMagicEffectEventArguments layout");
-static_assert(offsetof(_A0x025735f6__ActiveMagicEffectEventArguments, unk08) == 0x08, "_A0x025735f6__ActiveMagicEffectEventArguments layout");
-static_assert(offsetof(_A0x025735f6__ActiveMagicEffectEventArguments, unk10) == 0x10, "_A0x025735f6__ActiveMagicEffectEventArguments layout");
+static_assert(offsetof(_A0x025735f6__ActiveMagicEffectEventArguments, effectEvent) == 0x08, "_A0x025735f6__ActiveMagicEffectEventArguments layout");
+static_assert(offsetof(_A0x025735f6__ActiveMagicEffectEventArguments, virtualMachine) == 0x10, "_A0x025735f6__ActiveMagicEffectEventArguments layout");

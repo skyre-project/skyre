@@ -457,17 +457,17 @@ char BSTaskManager::RequeueTask(BSTask* task /* src: GUESS (medium) */, void* pa
 // sub_140fc3840 -- thread-pool release: when last ref dropped, drain (post 3 until idle), signal every worker, return true
 bool BSTaskManager::ShutdownWorkers() {
     SKD_FN(140fc3840);
-    if (this->unkA4 != 0) {
-        if (_InterlockedExchangeAdd((long*)&this->unkA4, -1) - 1 == 0) {
+    if (this->pauseCount != 0) {
+        if (_InterlockedExchangeAdd((long*)&this->pauseCount, -1) - 1 == 0) {
             unsigned totalCount = this->workerThreadCount;  // src: GUESS (medium) compared against loop bound
-            unsigned pendingCount = this->unkA0;  // src: GUESS (medium) decremented as workers are signalled
+            unsigned pendingCount = this->pausedThreadCount;  // src: GUESS (medium) decremented as workers are signalled
             if (pendingCount != totalCount) {
                 do {
                     int v = 3;  // src: GUESS (low) message code posted to the queue
                     BSTEventSource_enum_BSTaskManagerWaitAction_Notify(&this->waitActionSource[0], &v);  // BSTEventSource<Event>::SendEvent
                     Sleep(1);
                     totalCount = this->workerThreadCount;
-                    pendingCount = this->unkA0;
+                    pendingCount = this->pausedThreadCount;
                 } while (pendingCount != totalCount);
             }
             u64 i = 0;  // src: GUESS (high) loop index over worker array
@@ -476,7 +476,7 @@ bool BSTaskManager::ShutdownWorkers() {
                     Struct_140fc3840_worker* worker = (Struct_140fc3840_worker*)((char**)this->unk98)[i];  // src: GUESS (medium) worker entry from array at +0x98
                     SetEvent(worker->unk50);
                     ReleaseSemaphore(worker->unk58, 1, 0);
-                    _InterlockedDecrement((long*)&this->unkA0);
+                    _InterlockedDecrement((long*)&this->pausedThreadCount);
                     unsigned k = (unsigned)i + 1;  // src: GUESS (high) next index
                     i = k;
                 } while (i < this->workerThreadCount);

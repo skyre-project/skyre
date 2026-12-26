@@ -475,17 +475,17 @@ void BSNavmeshBounds::CopyTo(void* dst__p) {
     }
 
     // array of 12-byte records at 0x20, count taken from src+0x2A
-    dst->unk2A = src->unk2A;
-    uint16_t cnt20 = src->unk2A;  // src: GUESS (medium)
+    dst->numVertices = src->numVertices;
+    uint16_t cnt20 = src->numVertices;  // src: GUESS (medium)
     if (cnt20) {
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            cnt20 = src->unk2A;
+            cnt20 = src->numVertices;
         }
         u64 bytes = (u64)cnt20 * 12;  // src: GUESS (medium)
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
         dst->vertices = heap->Allocate(bytes, 8);
-        for (uint16_t i = 0; i < (const uint16_t)src->unk2A; ++i) {  // src: GUESS (medium)
+        for (uint16_t i = 0; i < (const uint16_t)src->numVertices; ++i) {  // src: GUESS (medium)
             const char* s = (const char*)src->vertices;  // src: GUESS (medium)
             char* d = (char*)dst->vertices;  // src: GUESS (medium)
             size_t off = (size_t)i * 12;  // src: GUESS (medium)

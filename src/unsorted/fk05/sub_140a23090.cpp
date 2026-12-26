@@ -62,7 +62,7 @@ extern "C" Variable* sub_140a23090(SkyrimScript___A0xbdd43bcc__AddRemoveConstrai
     RefGuard ref1;
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&a1->refAHandle, &ref1.p);  // src: GUESS (confidence: low) (read off the code: member none)
     RefGuard ref2;
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&a1->unk3C, &ref2.p);
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&a1->refBHandle, &ref2.p);
 
     bool result = false;
     TESObjectREFR* r1 = (TESObjectREFR*)(ref1.p);
@@ -80,7 +80,7 @@ extern "C" Variable* sub_140a23090(SkyrimScript___A0xbdd43bcc__AddRemoveConstrai
                         NiAVObject* node1 = root1->GetObjectByName(&a1->refANode);
                         NiAVObject* node2 = root2->GetObjectByName(&a1->refBNode);
                         if (node1 && node2) {
-                            bhkUtilFunctions_CreateOrRemoveConstraint(0, (long long*)root1, (long long*)root2, node1, node2, &a1->refALocalOffsetX, &a1->unk1C, world, self_->isAdding);
+                            bhkUtilFunctions_CreateOrRemoveConstraint(0, (long long*)root1, (long long*)root2, node1, node2, &a1->refALocalOffsetX, &a1->refBLocalOffsetX, world, self_->isAdding);
                             result = true;
                         } else {
                             char buf[0x104];

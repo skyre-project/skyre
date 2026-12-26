@@ -26,10 +26,10 @@ struct _A0xafcbe69d__QualifyAsCurrentPackage : public PackageList__IPackageVisit
 
     // flat union member was: const _A0xafcbe69d__QualifyAsCurrentPackage_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* actor;                              // 08  // src: GUESS (confidence: high) (passed as the actor to each package's qualify check)
+    void* foundPackage;                       // 10  // src: GUESS (confidence: high) (set to the first package that qualifies)
 };
 
 static_assert(sizeof(_A0xafcbe69d__QualifyAsCurrentPackage) == 0x18, "_A0xafcbe69d__QualifyAsCurrentPackage layout");
-static_assert(offsetof(_A0xafcbe69d__QualifyAsCurrentPackage, unk08) == 0x08, "_A0xafcbe69d__QualifyAsCurrentPackage layout");
-static_assert(offsetof(_A0xafcbe69d__QualifyAsCurrentPackage, unk10) == 0x10, "_A0xafcbe69d__QualifyAsCurrentPackage layout");
+static_assert(offsetof(_A0xafcbe69d__QualifyAsCurrentPackage, actor) == 0x08, "_A0xafcbe69d__QualifyAsCurrentPackage layout");
+static_assert(offsetof(_A0xafcbe69d__QualifyAsCurrentPackage, foundPackage) == 0x10, "_A0xafcbe69d__QualifyAsCurrentPackage layout");

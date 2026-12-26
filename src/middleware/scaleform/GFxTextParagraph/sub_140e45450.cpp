@@ -35,7 +35,7 @@ extern "C" void sub_140e45450(StyledTextBuffer* self, Struct_140dfe0d0* objA /* 
     }
     (self->textData) = newRef;
     // +0x44 is inside the untyped padding, so it stays a raw access
-    self->unk44 = (short)self->unk44 + 1;
+    self->modificationCount = (short)self->modificationCount + 1;
     if (newRef != 0) {
         *newRef -= 1;
         if (*newRef == 0) {

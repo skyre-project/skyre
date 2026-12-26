@@ -13,7 +13,7 @@
 struct TerrainLodQuadState {
     char unk00;                               // 00
     unsigned char _pad_1[0x7];
-    void* unk08;                              // 08
+    void* worldSpace;                         // 08  // src: GUESS (confidence: high) (read as TESWorldSpace for its distant LOD multiplier)
     unsigned char _pad_10[0x10];
     uint32_t minLODLevel;                     // 20  std::uint32_t  // src: GUESS (confidence: medium) (a node whose LOD level equals this is never split further)
     unsigned char _pad_24[0x7C];
@@ -24,7 +24,7 @@ struct TerrainLodQuadState {
 
 static_assert(sizeof(TerrainLodQuadState) == 0xA8, "TerrainLodQuadState layout");
 static_assert(offsetof(TerrainLodQuadState, unk00) == 0x00, "TerrainLodQuadState layout");
-static_assert(offsetof(TerrainLodQuadState, unk08) == 0x08, "TerrainLodQuadState layout");
+static_assert(offsetof(TerrainLodQuadState, worldSpace) == 0x08, "TerrainLodQuadState layout");
 static_assert(offsetof(TerrainLodQuadState, minLODLevel) == 0x20, "TerrainLodQuadState layout");
 static_assert(offsetof(TerrainLodQuadState, flags) == 0xA0, "TerrainLodQuadState layout");
 static_assert(offsetof(TerrainLodQuadState, forcedLODLevel) == 0xA4, "TerrainLodQuadState layout");

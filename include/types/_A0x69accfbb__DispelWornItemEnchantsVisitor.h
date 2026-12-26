@@ -32,8 +32,8 @@ struct _A0x69accfbb__DispelWornItemEnchantsVisitor : public InventoryChanges__II
 
     // flat union member was: const _A0x69accfbb__DispelWornItemEnchantsVisitor_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk08;                              // 08
+    void* magicTarget;                        // 08  // src: GUESS (confidence: high) (MagicTarget on which the enchantment is dispelled)
 };
 
 static_assert(sizeof(_A0x69accfbb__DispelWornItemEnchantsVisitor) == 0x10, "_A0x69accfbb__DispelWornItemEnchantsVisitor layout");
-static_assert(offsetof(_A0x69accfbb__DispelWornItemEnchantsVisitor, unk08) == 0x08, "_A0x69accfbb__DispelWornItemEnchantsVisitor layout");
+static_assert(offsetof(_A0x69accfbb__DispelWornItemEnchantsVisitor, magicTarget) == 0x08, "_A0x69accfbb__DispelWornItemEnchantsVisitor layout");

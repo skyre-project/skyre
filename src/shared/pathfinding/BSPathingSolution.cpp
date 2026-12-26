@@ -602,29 +602,29 @@ void BSPathingSolution::Destruct_1411d7300() {
 void BSPathingSolution::Write(PathingStreamSaveGame* vis /* src: GUESS (medium) */) {
     SKD_FN(1411d7720);
     BSPathingSolution* self /* src: GUESS (medium) */ = this;
-  unsigned int elemCount = self->unk80;  // src: GUESS (medium)
+  unsigned int elemCount = self->virtualNodeCount;  // src: GUESS (medium)
   ((void (*)(char*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(vis))->DoWrite_4)((char*)vis, elemCount);
   if (elemCount) {
     s64 byteOff = 0;  // src: GUESS (medium)
     do {
-      char* elemBase = (char*)&self->unk10;  // src: GUESS (medium)
-      if (self->unk08 >= 0)
-        elemBase = (char*)self->unk10;
+      char* elemBase = (char*)&self->virtualNodes;  // src: GUESS (medium)
+      if (self->virtualNodeCapacity >= 0)
+        elemBase = (char*)self->virtualNodes;
       // per-element visit, 0x38-byte stride (BehaviorNode::Accept)
       BSVirtualPathingNode_Write(byteOff + elemBase, vis);
       byteOff += 0x38;
       --elemCount;
     } while (elemCount);
   }
-  ((void (*)(char*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(vis))->DoWrite_5)((char*)vis, self->unk88);
-  ((void (*)(char*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(vis))->DoWrite_5)((char*)vis, self->unk8C);
-  unsigned int entryCount = self->unkA0;  // src: GUESS (medium)
+  ((void (*)(char*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(vis))->DoWrite_5)((char*)vis, self->detailedPathStartIndex);
+  ((void (*)(char*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(vis))->DoWrite_5)((char*)vis, self->detailedPathEndIndex);
+  unsigned int entryCount = self->detailedPathNodeCount;  // src: GUESS (medium)
   ((void (*)(char*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(vis))->DoWrite_4)((char*)vis, entryCount);
   if (entryCount) {
     long long entryOff = 0;  // src: GUESS (medium)
     do {
       // per-entry save, 0x48-byte stride (AIObject::Save)
-      BSPathingNode_Write(entryOff + (char*)self->unk90, vis);
+      BSPathingNode_Write(entryOff + (char*)self->detailedPathNodes, vis);
       entryOff += 0x48;
       --entryCount;
     } while (entryCount);
@@ -799,11 +799,11 @@ float BSPathingSolution::ComputeTotalPathLength() {
     PathPolylineData* self /* src: GUESS (high) */ = (PathPolylineData*)this;
   int pointCount = self->pointCount;  // src: GUESS (medium)
   if (pointCount == 0) return 0.0f;
-  int segStart = self->unk88;  // src: GUESS (medium)
-  if (segStart >= 0 && segStart < pointCount && self->unk8C >= 0 && self->unk8C < pointCount) {
+  int segStart = self->detailedStartIndex;  // src: GUESS (medium)
+  if (segStart >= 0 && segStart < pointCount && self->detailedEndIndex >= 0 && self->detailedEndIndex < pointCount) {
     float firstLen = BSPathingSolution_ComputeVirtualDistanceBetweenParameters(self, 0.0f, segStart);  // src: GUESS (medium)
     float middleLen = ((float (*)(void*))BSPathingSolution_ComputeDetailedPathLength)(self);  // src: GUESS (medium)
-    float lastLen = BSPathingSolution_ComputeVirtualDistanceBetweenParameters(self, self->unk8C, (float)(unsigned int)(self->pointCount - 1));  // src: GUESS (medium)
+    float lastLen = BSPathingSolution_ComputeVirtualDistanceBetweenParameters(self, self->detailedEndIndex, (float)(unsigned int)(self->pointCount - 1));  // src: GUESS (medium)
     return lastLen + (middleLen + firstLen);
   }
   return BSPathingSolution_ComputeVirtualPathLength(self, 0, pointCount - 1);

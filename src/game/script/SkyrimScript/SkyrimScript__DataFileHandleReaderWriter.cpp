@@ -85,7 +85,7 @@ unsigned int SkyrimScript__DataFileHandleReaderWriter::ReadFormID_1409baae0(BSMe
         *outValue = value;
         if (stream->swapBytes)
             *outValue = _byteswap_ulong(*outValue);
-        TESForm_AddCompileIndex((TESForm*)outValue, (TESFile*)this->unk08);
+        TESForm_AddCompileIndex((TESForm*)outValue, (TESFile*)this->file);
         return (unsigned int)(bool)(true);
     }
     *outValue = 0;

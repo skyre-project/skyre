@@ -43,7 +43,7 @@ struct LoadingMenu : public IMenu {
     clib::GFxValue root;                      // 30  GFxValue
     BGSLocation* currentLocation;             // 48
     bool isInterior;                          // 50  // src: GUESS (confidence: medium) (copied from the menu data's interior flag; shows no load screen when set)
-    bool unk51;                               // 51
+    bool isFadedIn;                           // 51  // src: GUESS (confidence: high) (set after FadeInMenu is invoked, so that it happens only once)
     uint16_t pad52;                           // 52  std::uint16_t
     uint32_t pad54;                           // 54  std::uint32_t
     clib::BSTArray<TESLoadScreen*> loadScreens; // 58  BSTArray<TESLoadScreen*>
@@ -74,7 +74,7 @@ static_assert(offsetof(LoadingMenu, fxDelegate) == 0x28, "LoadingMenu layout");
 static_assert(offsetof(LoadingMenu, root) == 0x30, "LoadingMenu layout");
 static_assert(offsetof(LoadingMenu, currentLocation) == 0x48, "LoadingMenu layout");
 static_assert(offsetof(LoadingMenu, isInterior) == 0x50, "LoadingMenu layout");
-static_assert(offsetof(LoadingMenu, unk51) == 0x51, "LoadingMenu layout");
+static_assert(offsetof(LoadingMenu, isFadedIn) == 0x51, "LoadingMenu layout");
 static_assert(offsetof(LoadingMenu, pad52) == 0x52, "LoadingMenu layout");
 static_assert(offsetof(LoadingMenu, pad54) == 0x54, "LoadingMenu layout");
 static_assert(offsetof(LoadingMenu, loadScreens) == 0x58, "LoadingMenu layout");

@@ -37,18 +37,18 @@ struct Json__BuiltStyledStreamWriter : public Json__StreamWriter {
 };
 
 static_assert(sizeof(Json__BuiltStyledStreamWriter) == 0xE0, "Json__BuiltStyledStreamWriter layout");
-static_assert(offsetof(Json__BuiltStyledStreamWriter, unk08) == 0x08, "Json__BuiltStyledStreamWriter layout");
+static_assert(offsetof(Json__BuiltStyledStreamWriter, output) == 0x08, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, unk10) == 0x10, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, unk18) == 0x18, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, unk20) == 0x20, "Json__BuiltStyledStreamWriter layout");
-static_assert(offsetof(Json__BuiltStyledStreamWriter, unk28) == 0x28, "Json__BuiltStyledStreamWriter layout");
+static_assert(offsetof(Json__BuiltStyledStreamWriter, indentString) == 0x28, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, unk38) == 0x38, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, unk40) == 0x40, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, unk48) == 0x48, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, unk50) == 0x50, "Json__BuiltStyledStreamWriter layout");
-static_assert(offsetof(Json__BuiltStyledStreamWriter, unk60) == 0x60, "Json__BuiltStyledStreamWriter layout");
+static_assert(offsetof(Json__BuiltStyledStreamWriter, indentationSize) == 0x60, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, unk68) == 0x68, "Json__BuiltStyledStreamWriter layout");
-static_assert(offsetof(Json__BuiltStyledStreamWriter, unk70) == 0x70, "Json__BuiltStyledStreamWriter layout");
+static_assert(offsetof(Json__BuiltStyledStreamWriter, commentStyle) == 0x70, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, unk78) == 0x78, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, unk88) == 0x88, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, unk90) == 0x90, "Json__BuiltStyledStreamWriter layout");

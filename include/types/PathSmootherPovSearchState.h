@@ -11,9 +11,9 @@
 
 
 struct PathSmootherPovSearchState {
-    float unk00;                              // 00
+    float costToCurrentNode;                  // 00  // src: GUESS (confidence: medium) (added to the segment cost to give the total cost of a connection)
     unsigned char _pad_4[0x4];
-    void* unk08;                              // 08
+    void* currentNode;                        // 08  // src: GUESS (confidence: medium) (node the search connects from; its cost factor scales the segment)
     unsigned char _pad_10[0x8];
     void* unk18;                              // 18  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_20[0x60];
@@ -21,7 +21,7 @@ struct PathSmootherPovSearchState {
 };
 
 static_assert(sizeof(PathSmootherPovSearchState) == 0x88, "PathSmootherPovSearchState layout");
-static_assert(offsetof(PathSmootherPovSearchState, unk00) == 0x00, "PathSmootherPovSearchState layout");
-static_assert(offsetof(PathSmootherPovSearchState, unk08) == 0x08, "PathSmootherPovSearchState layout");
+static_assert(offsetof(PathSmootherPovSearchState, costToCurrentNode) == 0x00, "PathSmootherPovSearchState layout");
+static_assert(offsetof(PathSmootherPovSearchState, currentNode) == 0x08, "PathSmootherPovSearchState layout");
 static_assert(offsetof(PathSmootherPovSearchState, unk18) == 0x18, "PathSmootherPovSearchState layout");
 static_assert(offsetof(PathSmootherPovSearchState, unk80) == 0x80, "PathSmootherPovSearchState layout");

@@ -15,8 +15,8 @@ struct CombatBehaviorHover {
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408aa4e0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
-    void* unk08;                             // 08
+    void* path;                              // 00  // src: GUESS (confidence: medium) (receives the combat path built from the hover goals, which is then started)
+    void* disableActionController;           // 08  // src: GUESS (confidence: high) (holds the newly constructed CombatDisableActionController)
     unsigned char _pad_10[0x4];
     float unk14;                             // 14
 };

@@ -204,11 +204,11 @@ void BGSProcedureSandboxExecState::PickProcedure(unsigned long long** pkgRefHold
             int entHandle /* src: GUESS (medium) */ = ent->unk00;
             this->SetProcedureAndTarget(pkgRefHolder, ent->unk04, &entHandle);
             bump((char*)&this->procedureWeights);
-            bump((char*)&this->unkA5);
-            bump((char*)&this->unkA6);
-            bump((char*)&this->unkA7);
+            bump((char*)&this->eatWeight);
+            bump((char*)&this->stayWeight);
+            bump((char*)&this->furnitureWeight);
             bump((char*)&this->unkA8);
-            bump((char*)&this->unkA9);
+            bump((char*)&this->idleMarkerWeight);
             bump((char*)&this->unkAA);
 
             Opaque_14047fff0_newCur* newCur /* src: GUESS (medium) */ = 0;

@@ -288,10 +288,10 @@ TESObjectREFRSync__REFRSyncController* TESObjectREFRSync__REFRSyncController::RE
     _mm_storeu_si128((__m128i*)&this->offsetTransform, _mm_loadu_si128((const __m128i*)src));
     _mm_storeu_si128((__m128i*)&this->unk70, _mm_loadu_si128((const __m128i*)((Struct_140305860_src*)src)->unk10));
     this->unk80 = src->unk20;
-    this->unk84 = src->unk24;
-    this->unk88 = src->unk28;
-    this->unk8C = src->unk2C;
-    this->unk90 = src->unk30;
+    this->offsetTranslationX = src->unk24;
+    this->offsetTranslationY = src->unk28;
+    this->offsetTranslationZ = src->unk2C;
+    this->offsetScale = src->unk30;
     this->NiTimeController::SetTarget(target);
     return this;
 }

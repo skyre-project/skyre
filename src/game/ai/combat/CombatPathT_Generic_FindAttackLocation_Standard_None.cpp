@@ -300,10 +300,10 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::UpdatePathingRequest
             _InterlockedIncrement((volatile long*)(sharedRef + 8));
         request->unk118 = sharedRef;
         request->unk120 = this->unk48;
-        request->unk124 = this->unk4C;
-        request->unk128 = this->unk50;
+        request->unk124 = this->searchCenterY;
+        request->unk128 = this->searchCenterZ;
         request->unk12C = this->unk54;
-        CopyScatterTable(&request->unk130, &this->unk58);  // src: GUESS (low)
+        CopyScatterTable(&request->unk130, &this->visitedCells);  // src: GUESS (low)
         _mm_storeu_si128((__m128i*)&request->unk160, _mm_loadu_si128((__m128i*)((Struct_140890610_this*)this)->unk88));
     } else {
         request = 0;

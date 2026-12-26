@@ -354,11 +354,11 @@ extern "C" bool sub_140d61380(GFxSprite* a1, GASEnvironment* a2, char* a3, long 
 
     GASObject* pa8 = a1->pProto;
     if (pa8) {
-        if (a2 && (*(unsigned char (**)(char*, char*, long long*, unsigned char*))((char*)pa8->unk20 + 0x20))(
-                      (char*)&(char*)pa8->unk20, (char*)a2, a4, (unsigned char*)a5))
+        if (a2 && (*(unsigned char (**)(char*, char*, long long*, unsigned char*))((char*)pa8->objectInterfaceVtable + 0x20))(
+                      (char*)&(char*)pa8->objectInterfaceVtable, (char*)a2, a4, (unsigned char*)a5))
             return true;
-        if (a3 && (*(unsigned char (**)(char*, char*, long long*, unsigned char*))((char*)pa8->unk20 + 0x58))(
-                      (char*)&(char*)pa8->unk20, a3, a4, (unsigned char*)a5))
+        if (a3 && (*(unsigned char (**)(char*, char*, long long*, unsigned char*))((char*)pa8->objectInterfaceVtable + 0x58))(
+                      (char*)&(char*)pa8->objectInterfaceVtable, a3, a4, (unsigned char*)a5))
             return true;
     }
 

@@ -26,7 +26,7 @@ __int64 MasterFilePathingStreamGetSize::GetType() {
 char MasterFilePathingStreamGetSize::DoWrite(char* const* arText /* name src: FO4_PDB */) {
     SKD_FN(1404e4700);
     MasterFilePathingStreamGetSize* self /* src: GUESS (medium) */ = this;
-    self->unk08 += 4;  // counter at +8
-    self->unk08 += (int)BSFixedString_length(arText);
+    self->streamSize += 4;  // counter at +8
+    self->streamSize += (int)BSFixedString_length(arText);
     return 1;
 }

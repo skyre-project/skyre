@@ -184,7 +184,7 @@ static_assert(sizeof(BlockIter) == 0x60, "retail iterator object size (sub_140be
 }  // namespace
 
 extern "C" long long sub_140bdc370(_A0xfa78e63f__SynchronizedClipNameVisitor* self /* src: GUESS (medium) */, s64 key /* src: GUESS (medium) */) {
-    int iterFlags = self->unk10;  // src: GUESS (medium)
+    int iterFlags = self->traversalFlags;  // src: GUESS (medium)
     Struct_140bdc370_owner* owner;  // src: GUESS (medium)
     Struct_140bdc370_manager* manager;  // src: GUESS (medium)
     if ((iterFlags & 1) != 0 &&
@@ -203,7 +203,7 @@ extern "C" long long sub_140bdc370(_A0xfa78e63f__SynchronizedClipNameVisitor* se
                         FixedStr path(rawPath);  // src: GUESS (medium)
                         long long outVal;  // src: GUESS (low)
                         BSTScatterTable_InsertIfAbsent(
-                            reinterpret_cast<char*>(*(long long*)&self->unk18) + 0x08,
+                            reinterpret_cast<char*>(*(long long*)&self->clipNames) + 0x08,
                             &path.data,
                             &path.data,
                             &outVal);
@@ -224,7 +224,7 @@ extern "C" long long sub_140bdc370(_A0xfa78e63f__SynchronizedClipNameVisitor* se
                     FixedStr path(rawPath);  // src: GUESS (medium)
                     long long outVal;  // src: GUESS (low)
                     BSTScatterTable_InsertIfAbsent(
-                        reinterpret_cast<char*>(*(long long*)&self->unk18) + 0x08,
+                        reinterpret_cast<char*>(*(long long*)&self->clipNames) + 0x08,
                         &path.data,
                         &path.data,
                         &outVal);

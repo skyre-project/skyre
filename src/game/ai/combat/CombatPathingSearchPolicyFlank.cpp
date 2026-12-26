@@ -1130,7 +1130,7 @@ float CombatPathingSearchPolicyFlank::CalculateCost(void* query__p, Struct_1404e
     Opaque_14089af30_query* query /* src: GUESS (low) */ = (Opaque_14089af30_query*)query__p;
     float baseScore = CombatPathingSearchPolicyStandard_CalculateCost(self, query, point);  // src: GUESS (medium)
     float score = baseScore;  // src: GUESS (medium)
-    unsigned flags = *(unsigned*)&((Struct_14089af30_unk120*)(((Struct_14089af30_unk50*)self->unk50)->unk120))->unk40 & 0xF;  // src: GUESS (medium)
+    unsigned flags = *(unsigned*)&((Struct_14089af30_unk120*)(((Struct_14089af30_unk50*)self->search)->unk120))->unk40 & 0xF;  // src: GUESS (medium)
     if (flags >> 1) {
         float halfCount = (float)(long long)(((flags >> 1) + 1) >> 1);  // src: GUESS (low)
         score = baseScore * (halfCount * fCombatFlankingDirectionOffsetCostMult);
@@ -1140,7 +1140,7 @@ float CombatPathingSearchPolicyFlank::CalculateCost(void* query__p, Struct_1404e
                                      | ((unsigned)(int)(scale * point->unk14) & 0x3fffu)));
     unsigned hash;  // src: GUESS (low)
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, key);  // src: GUESS (low)
-    char* buckets = (char*)self->unk48;  // src: GUESS (medium)
+    char* buckets = (char*)self->locationCountEntries;  // src: GUESS (medium)
     if (buckets) {
         // hashed key selects a bucket; walk its chain for the matching key
         unsigned bucketIndex = (self->flags - 1) & hash;  // src: GUESS (medium)
@@ -1148,7 +1148,7 @@ float CombatPathingSearchPolicyFlank::CalculateCost(void* query__p, Struct_1404e
         if (node->unk08) {
             while (node->unk00 != key) {
                 node = (Struct_14089af30_node*)node->unk08;
-                if ((char*)node == (char*)self->unk38)
+                if ((char*)node == (char*)self->locationCountSentinel)
                     return score;  // src: GUESS (low)
             }
             unsigned char count = node->unk04;  // src: GUESS (medium)

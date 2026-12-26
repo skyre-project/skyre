@@ -244,14 +244,14 @@ void CombatBehaviorLand::Enter() {
 
         if (!target) {
             player = g_pPlayer;
-            float maxDist = a1->unk10;
+            float maxDist = a1->maxLandingDistance;
             if (maxDist == kFloat_Max || !flag || actor->IsMountedBy(player)) {
                 target = (TESObjectREFR*)Actor_FindClosestLandingZone((char*)actor, posPtr, true, flag != 0);
                 if (!target)
                     goto cleanup;
                 float dy = target->data.location.y - posPtr->unk04;
                 float dx = target->data.location.x - posPtr->unk00;
-                float r = a1->unk10;
+                float r = a1->maxLandingDistance;
                 if ((dx * dx + dy * dy) >= (r * r))
                     goto cleanup;
             } else {
@@ -263,7 +263,7 @@ void CombatBehaviorLand::Enter() {
                 if (target) {
                     float dy = target->data.location.y - posPtr->unk04;
                     float dx = target->data.location.x - posPtr->unk00;
-                    float r = a1->unk10;
+                    float r = a1->maxLandingDistance;
                     if ((dx * dx + dy * dy) < (r * r))
                         useB = true;
                 }
@@ -273,7 +273,7 @@ void CombatBehaviorLand::Enter() {
                         goto cleanup;
                     float dy = target->data.location.y - posPtr->unk04;
                     float dx = target->data.location.x - posPtr->unk00;
-                    float r = a1->unk10;
+                    float r = a1->maxLandingDistance;
                     if ((dx * dx + dy * dy) >= (r * r))
                         goto cleanup;
                 }

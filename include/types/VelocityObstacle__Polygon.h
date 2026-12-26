@@ -26,6 +26,6 @@ struct VelocityObstacle__Polygon {
     unsigned char _pad_1C[0x4];
     char* vertexData;                        // 20  // src: GUESS (confidence: medium) (inline or heap storage of the point array, chosen by the sign of +0x18)
     unsigned char _pad_28[0x70];
-    uint32_t unk98;                          // 98
+    uint32_t vertexCount;                    // 98  // src: GUESS (confidence: high) (written before the vertices and bounds the loop over them)
 };
-static_assert(offsetof(VelocityObstacle__Polygon, unk98) == 0x98, "VelocityObstacle__Polygon layout");
+static_assert(offsetof(VelocityObstacle__Polygon, vertexCount) == 0x98, "VelocityObstacle__Polygon layout");

@@ -675,7 +675,7 @@ Console* Console::Construct() {
 unsigned int Console::ProcessMessage_1409092d0(UIMessage* message /* src: GUESS (high) */) {
     SKD_FN(1409092d0);
     // Minimized state byte at +0x4C; non-zero means the console is minimized.
-    unsigned char isMinimized = this->unk4c;  // src: GUESS (medium)
+    unsigned char isMinimized = this->isMinimized;  // src: GUESS (medium)
     unsigned int result = isMinimized ? 2 : 0;  // src: GUESS (medium)
     GFxMovieRoot* movie = (GFxMovieRoot*)this->uiMovie;  // src: GUESS (medium)
     if (!movie || !message)
@@ -723,7 +723,7 @@ unsigned int Console::ProcessMessage_1409092d0(UIMessage* message /* src: GUESS 
         GFxMovieView_Invoke((char*)this->uiMovie, "Console.SetTextSize", "%d", iConsoleTextSize_Menu);
         GFxMovieView_Invoke((char*)this->uiMovie, "Console.SetHistoryTextColor", "%d", rConsoleHistoryTextColor_Menu >> 8);
         GFxMovieView_Invoke((char*)this->uiMovie, "Console.SetHistoryCharBufferSize", "%d", iConsoleHistoryCharBufferSize_Menu);
-        if (this->unk4c != 0) {
+        if (this->isMinimized != 0) {
             GFxMovieRoot* m = (GFxMovieRoot*)this->uiMovie;  // src: GUESS (medium)
             ((void (*)(void*, const char*, void*, void*, unsigned int))(*(const GFxMovieRoot_vtbl**)m)->vf17)(  // class: GUESS (confidence: medium) (read, not recorded)
                 m, "Console.Minimize", nullptr, nullptr, 0);

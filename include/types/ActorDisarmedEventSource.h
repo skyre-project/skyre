@@ -13,7 +13,7 @@
 struct ActorDisarmedEventSource {
     int64_t unk00;                            // 00  std::int64_t
     unsigned char _pad_8[0x8];
-    int32_t unk10;                            // 10  std::int32_t
+    int32_t elementCount;                     // 10  std::int32_t  // src: GUESS (confidence: medium) (size of the array at unk00, lowered when a range is removed)
     unsigned char _pad_14[0x3C];
     char unk50;                               // 50
     unsigned char _pad_51[0x7];
@@ -21,5 +21,5 @@ struct ActorDisarmedEventSource {
 
 static_assert(sizeof(ActorDisarmedEventSource) == 0x58, "ActorDisarmedEventSource layout");
 static_assert(offsetof(ActorDisarmedEventSource, unk00) == 0x00, "ActorDisarmedEventSource layout");
-static_assert(offsetof(ActorDisarmedEventSource, unk10) == 0x10, "ActorDisarmedEventSource layout");
+static_assert(offsetof(ActorDisarmedEventSource, elementCount) == 0x10, "ActorDisarmedEventSource layout");
 static_assert(offsetof(ActorDisarmedEventSource, unk50) == 0x50, "ActorDisarmedEventSource layout");

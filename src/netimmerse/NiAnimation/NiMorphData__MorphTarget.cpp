@@ -72,11 +72,11 @@ void NiMorphData__MorphTarget::ReplaceTargetVerts(void* newValue__p) {
     NiMorphData__MorphTarget* slot /* src: GUESS (medium) */ = this;
     Opaque_140f819c0_newValue* newValue /* src: GUESS (medium) */ = (Opaque_140f819c0_newValue*)newValue__p;
     try {
-        Opaque_140f819c0_newValue* oldValue = (Opaque_140f819c0_newValue*)slot->unk00;  // src: GUESS (high)
+        Opaque_140f819c0_newValue* oldValue = (Opaque_140f819c0_newValue*)slot->targetVerts;  // src: GUESS (high)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(oldValue, 0);
-        slot->unk00 = newValue;
+        slot->targetVerts = newValue;
     } catch (...) {
         throw;
     }

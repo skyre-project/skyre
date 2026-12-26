@@ -64,7 +64,7 @@ struct FirstPersonState : public TESCameraState {
     float prevPitchOffsetMult;                // 70  // src: FO4_PDB +0x70 (old: unk70)
     float currentPitchOffset;                 // 74
     float targetPitchOffset;                  // 78
-    float unk7C;                              // 7C
+    float pitchOffsetVelocity;                // 7C  // src: GUESS (confidence: high) (velocity of the step that moves currentPitchOffset toward targetPitchOffset)
     float dampeningBlend;                     // 80  // src: GUESS (confidence: medium) (ramps between 0 and 1 and scales the camera dampening offset)
     uint32_t dampeningWeight;                 // 84  std::uint32_t  // src: FO4_PDB +0x84 (old: unk84)
     bool cameraOverride;                      // 88
@@ -114,7 +114,7 @@ static_assert(offsetof(FirstPersonState, currPitchOffsetMult) == 0x6C, "FirstPer
 static_assert(offsetof(FirstPersonState, prevPitchOffsetMult) == 0x70, "FirstPersonState layout");
 static_assert(offsetof(FirstPersonState, currentPitchOffset) == 0x74, "FirstPersonState layout");
 static_assert(offsetof(FirstPersonState, targetPitchOffset) == 0x78, "FirstPersonState layout");
-static_assert(offsetof(FirstPersonState, unk7C) == 0x7C, "FirstPersonState layout");
+static_assert(offsetof(FirstPersonState, pitchOffsetVelocity) == 0x7C, "FirstPersonState layout");
 static_assert(offsetof(FirstPersonState, dampeningBlend) == 0x80, "FirstPersonState layout");
 static_assert(offsetof(FirstPersonState, dampeningWeight) == 0x84, "FirstPersonState layout");
 static_assert(offsetof(FirstPersonState, cameraOverride) == 0x88, "FirstPersonState layout");

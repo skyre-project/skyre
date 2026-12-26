@@ -183,7 +183,7 @@ char NiBSplineCompColorInterpolator::Update(float t /* src: GUESS (medium) */, v
         // cache slot is recomputed only when the key is valid
         __declspec(align(16)) float recomputed[4];  // src: GUESS (medium)
         NiBSplineData_GetCompactedValueDegree3(this->splineData, (t - this->startTime) / (this->endTime - this->startTime), recomputed, 4u,
-                                               this->unk28, key,
+                                               this->basisData, key,
                                                this->compactOffset, this->compactRange);
         _mm_storeu_ps(&this->colorAValueR, _mm_load_ps(recomputed));
     }

@@ -630,7 +630,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
             psBuf[dIdx + 2] = dScale * dLight->unk154;
 
             float* pBase = (float*)psCB->unk08;
-            float* pColR = pBase + v4->unk48;
+            float* pColR = pBase + v4->pointLightColorROffset;
             float* pColG = pBase + v4->unk49;
             float* pColB = pBase + v4->unk4A;
             float* pPosX = pBase + v4->unk44;
@@ -712,7 +712,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
             ((void (*)(void*, unsigned int, unsigned int, long long*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->VSSetConstantBuffers)(BSGraphics_pContext, 0xB, 1, lockHandle);  // class: GUESS (confidence: medium) (read, not recorded)
         }
 
-        float* v113 = (float*)v2->unk88;
+        float* v113 = (float*)v2->color;
         size_t v114 = v4->unk40;
         float* v115 = (float*)psCB->unk08;
         if (v113) {
@@ -724,7 +724,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
             v115[v114 + 1] = 1.0f;
         }
         v115[v114 + 2] = v24;
-        ((unsigned*)v115)[v114 + 3] = v2->unk30;
+        ((unsigned*)v115)[v114 + 3] = v2->alpha;
 
         uint32_t v116 = this->currentTechnique;
         if ((v116 & 0x4000) != 0) {
@@ -759,7 +759,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
         }
 
         if ((int8_t)(unsigned char)v5->unk1E < 0) {
-            v115[v114 + 3] = ((Struct_141557090_unk60*)v2->unk60)->unk14C * v115[v114 + 3];
+            v115[v114 + 3] = ((Struct_141557090_unk60*)v2->fadeNode)->unk14C * v115[v114 + 3];
         }
     }
 
@@ -773,7 +773,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
             v123 = (g_BSGraphics_RenderLocalMap_pStateCache);
         }
     } else {
-        uint64_t v121 = v2->unk38;
+        uint64_t v121 = v2->shaderFlags;
         if ((v121 & 0x100000000ULL) != 0 || (v121 & 0x80000000ULL) == 0) {
             v123 = (g_BSGraphics_RenderLocalMap_pStateCache);
         } else {
@@ -788,7 +788,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
                 g_BSGraphics_RenderLocalMap_pStateCache = v123;
             }
         }
-        if ((*(uint32_t*)&v2->unk38 & 0x80000000u) == 0 && g_BSGraphics_RenderLocalMap_index != 0) {
+        if ((*(uint32_t*)&v2->shaderFlags & 0x80000000u) == 0 && g_BSGraphics_RenderLocalMap_index != 0) {
             g_BSGraphics_RenderLocalMap_index = 0;
             if (g_BSWaterShader_SetupGeometry_int != 0)
                 v123 |= 4u;
@@ -796,7 +796,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
                 v123 &= ~4u;
             g_BSGraphics_RenderLocalMap_pStateCache = v123;
         }
-        uint64_t v124 = v2->unk38;
+        uint64_t v124 = v2->shaderFlags;
         if ((v124 & 0x100000000ULL) != 0 && (v124 & 0x80000000ULL) != 0) {
             if (BSRenderPass_GetAlphaProperty((char*)v5) && (*(uint8_t*)&((NiAlphaProperty*)BSRenderPass_GetAlphaProperty((char*)v5))->alphaFlags & 1) != 0) {
                 v123 = (g_BSGraphics_RenderLocalMap_pStateCache);
@@ -814,7 +814,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
         }
     }
 
-    if ((v2->unk38 & 0x1000000000000ULL) != 0) {
+    if ((v2->shaderFlags & 0x1000000000000ULL) != 0) {
         if (!v23 && g_BSGraphics_RenderLocalMap_index != 3) {
             g_BSGraphics_RenderLocalMap_index = 3;
             if (g_BSWaterShader_SetupGeometry_int == 3)
@@ -830,7 +830,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
         }
     }
 
-    if ((v2->unk38 & 0x200000000000ULL) != 0) {
+    if ((v2->shaderFlags & 0x200000000000ULL) != 0) {
         if (!v23 && g_BSGraphics_Renderer_Init_07b70_index_2 != 2) {
             g_BSGraphics_Renderer_Init_07b70_index_2 = 2;
             g_BSGraphics_RenderLocalMap_pStateCache = v123 | 0x40u;

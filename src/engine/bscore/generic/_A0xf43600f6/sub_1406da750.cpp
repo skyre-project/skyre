@@ -48,12 +48,12 @@ extern "C" unsigned int sub_1406da750(_A0xf43600f6__CheckSummonedActorEffect* ho
         char* tempRef = smartPtr;  // src: GUESS (low)
         RefRel refGuard;  // src: GUESS (low) - releases the temporary handle ref on scope exit
         refGuard.p = tempRef;
-        if (smartPtr == (char*)holder->unk10) {
-            if (holder->unk18)
+        if (smartPtr == (char*)holder->searchedActor) {
+            if (holder->shouldDispel)
                 ActiveEffect_Dispel((ActiveEffect*)ref, 1);
-            holder->unk08 = ref;
+            holder->matchingEffect = ref;
         }
     }
-    unbound = (holder->unk08 == nullptr);
+    unbound = (holder->matchingEffect == nullptr);
     return unbound;  // src: GUESS (low)
 }

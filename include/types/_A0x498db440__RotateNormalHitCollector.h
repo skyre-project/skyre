@@ -28,9 +28,9 @@ struct _A0x498db440__RotateNormalHitCollector : public hkpRayHitCollector {
 
     // flat union member was: const _A0x498db440__RotateNormalHitCollector_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk10;                              // 10
+    void* innerCollector;                     // 10  // src: GUESS (confidence: high) (the rotated ray hit is forwarded to its addRayHit)
 };
 
 static_assert(sizeof(_A0x498db440__RotateNormalHitCollector) == 0x18, "_A0x498db440__RotateNormalHitCollector layout");
 static_assert(offsetof(_A0x498db440__RotateNormalHitCollector, earlyOutHitFraction) == 0x08, "_A0x498db440__RotateNormalHitCollector layout");
-static_assert(offsetof(_A0x498db440__RotateNormalHitCollector, unk10) == 0x10, "_A0x498db440__RotateNormalHitCollector layout");
+static_assert(offsetof(_A0x498db440__RotateNormalHitCollector, innerCollector) == 0x10, "_A0x498db440__RotateNormalHitCollector layout");

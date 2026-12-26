@@ -11,7 +11,7 @@
 
 
 struct BSResourceCacheEntry {
-    uint32_t unk00;                           // 00  std::uint32_t
+    uint32_t hash;                            // 00  std::uint32_t  // src: GUESS (confidence: high) (masked with the table capacity to find the entry's slot)
     unsigned char _pad_4[0x8];
     int32_t refCount;                         // 0C  std::int32_t  // src: GUESS (confidence: medium) +0xC (old: unk0C)
     void* unk10;                              // 10
@@ -21,7 +21,7 @@ struct BSResourceCacheEntry {
 };
 
 static_assert(sizeof(BSResourceCacheEntry) == 0x30, "BSResourceCacheEntry layout");
-static_assert(offsetof(BSResourceCacheEntry, unk00) == 0x00, "BSResourceCacheEntry layout");
+static_assert(offsetof(BSResourceCacheEntry, hash) == 0x00, "BSResourceCacheEntry layout");
 static_assert(offsetof(BSResourceCacheEntry, refCount) == 0x0C, "BSResourceCacheEntry layout");
 static_assert(offsetof(BSResourceCacheEntry, unk10) == 0x10, "BSResourceCacheEntry layout");
 static_assert(offsetof(BSResourceCacheEntry, stream) == 0x20, "BSResourceCacheEntry layout");

@@ -19,7 +19,7 @@ struct BSScript__Array {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    uint32_t unk08;                          // 08
+    uint32_t elementType;                    // 08  // src: GUESS (confidence: high) (type tag, or a pointer to type info whose name is written when saving)
     unsigned char _pad_C[0x4];
     uint32_t elementCount;                   // 10  // src: GUESS (confidence: high) (loop bound over the variables in PreSave and SaveArray)
     unsigned char elementsLock[0x8];         // 14  // src: FO4_PDB (confidence: medium) (BSScript::Array::ElementsLock)

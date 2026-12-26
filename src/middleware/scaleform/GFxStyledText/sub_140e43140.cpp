@@ -97,7 +97,7 @@ extern "C" void GFxTextParagraph_AppendTermNull(unsigned long long* self /* src:
 namespace {
 // paragraph length without a trailing NUL (retail dereferences null when len != 0 and the buffer is null)
 __forceinline unsigned long long TrimLen(const char* para /* src: GUESS (medium) */) {
-    unsigned long long n = *(const unsigned long long*)&((StyledTextBuffer*)para)->unk08;  // src: GUESS (medium)
+    unsigned long long n = *(const unsigned long long*)&((StyledTextBuffer*)para)->length;  // src: GUESS (medium)
     if (n) {
         unsigned long long i = n - 1;  // src: GUESS (low)
         const unsigned short* data = *(unsigned short* const*)para;  // src: GUESS (low)

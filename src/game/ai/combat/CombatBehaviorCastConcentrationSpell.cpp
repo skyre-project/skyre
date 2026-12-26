@@ -94,7 +94,7 @@ char CombatBehaviorCastConcentrationSpell::Enter() {
     char probeResult;  // src: GUESS (medium) value returned by the flag check
     // gate chain: child check, TryExecuteOnTarget, IsResolvedTargetMatching, threshold, flag check
     if ((!state->children || sub_14080ba70(state->children)) && CombatBehaviorContextMagic_CheckStartCast(state) && CombatBehaviorContextMagic_CheckDetection(state) && CombatBehaviorContextMagic_CheckAim(state, fCombatMagicProjectileFiringArc) && (probeResult = CombatBehaviorContextMagic_CastSpell((char*)state, out->dualCast)) != 0) {
-        out->unk00 = AITimer_fTimer;
+        out->timerStartTime = AITimer_fTimer;
         out->unk04 = 0x3f800000;
         return probeResult;  // src: GUESS (low)
     } else {

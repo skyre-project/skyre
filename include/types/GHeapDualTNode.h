@@ -12,15 +12,15 @@
 struct GHeapDualTNode {
     unsigned char _pad_0[0x28];
     void* AddrParent;                         // 28  // src: SCALEFORM_SDK +0x28 (old: unk28)
-    void* unk30;                              // 30
-    void* unk38;                              // 38
+    void* leftChild;                          // 30  // src: GUESS (confidence: medium) (tree node link taken when the other child is null)
+    void* rightChild;                         // 38  // src: GUESS (confidence: medium) (tree node link preferred when Remove looks for a replacement node)
     uint64_t ParentSeg;                       // 40  // src: SCALEFORM_SDK +0x40 (old: unk40)
     uint64_t Size;                            // 48  // src: SCALEFORM_SDK +0x48 (old: unk48)
 };
 
 static_assert(sizeof(GHeapDualTNode) == 0x50, "GHeapDualTNode layout");
 static_assert(offsetof(GHeapDualTNode, AddrParent) == 0x28, "GHeapDualTNode layout");
-static_assert(offsetof(GHeapDualTNode, unk30) == 0x30, "GHeapDualTNode layout");
-static_assert(offsetof(GHeapDualTNode, unk38) == 0x38, "GHeapDualTNode layout");
+static_assert(offsetof(GHeapDualTNode, leftChild) == 0x30, "GHeapDualTNode layout");
+static_assert(offsetof(GHeapDualTNode, rightChild) == 0x38, "GHeapDualTNode layout");
 static_assert(offsetof(GHeapDualTNode, ParentSeg) == 0x40, "GHeapDualTNode layout");
 static_assert(offsetof(GHeapDualTNode, Size) == 0x48, "GHeapDualTNode layout");

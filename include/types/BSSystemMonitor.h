@@ -31,9 +31,9 @@ struct BSSystemMonitor {
     unsigned char _pad_0[0x8];
     void* clientMemOpMessageEvent;           // 08  // src: FO4_PDB (confidence: medium) (BSSystemMonitor::ClientMemOpMessageEvent)
     void* messageAvailEvent;                 // 10  // src: FO4_PDB (confidence: medium) (BSSystemMonitor::MessageAvailEvent)
-    void* unk18;                             // 18
+    void* socketThread;                      // 18  // src: GUESS (confidence: high) (initialized as the thread named for the system monitor socket)
     unsigned char _pad_20[0x40];
-    uint8_t unk60;                           // 60
+    uint8_t isSocketThreadActive;            // 60  // src: GUESS (confidence: medium) (DoSocketThreadProc runs and keeps looping only while it is set)
     unsigned char _pad_61[0x7];
     void* unk68;                             // 68
     void* connection;                        // 70  // src: GUESS (confidence: high)

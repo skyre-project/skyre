@@ -14,8 +14,8 @@ struct SkyrimScript___A0x74852251__FindBaseObjVisitor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~SkyrimScript___A0x74852251__FindBaseObjVisitor(); // slot 000 (no vtable struct)
 
-    void* unk08;                              // 08
-    uint16_t unk10;                           // 10  std::uint16_t
+    void* foundObject;                        // 08  // src: GUESS (confidence: high) (set to the entry's object when the unique ID matches)
+    uint16_t uniqueID;                        // 10  std::uint16_t  // src: GUESS (confidence: high) (compared with each extra list's unique ID)
     unsigned char _pad_12[0x6];
 
     // ---- class methods (classhdr.py) ----
@@ -24,5 +24,5 @@ struct SkyrimScript___A0x74852251__FindBaseObjVisitor {
 };
 
 static_assert(sizeof(SkyrimScript___A0x74852251__FindBaseObjVisitor) == 0x18, "SkyrimScript___A0x74852251__FindBaseObjVisitor layout");
-static_assert(offsetof(SkyrimScript___A0x74852251__FindBaseObjVisitor, unk08) == 0x08, "SkyrimScript___A0x74852251__FindBaseObjVisitor layout");
-static_assert(offsetof(SkyrimScript___A0x74852251__FindBaseObjVisitor, unk10) == 0x10, "SkyrimScript___A0x74852251__FindBaseObjVisitor layout");
+static_assert(offsetof(SkyrimScript___A0x74852251__FindBaseObjVisitor, foundObject) == 0x08, "SkyrimScript___A0x74852251__FindBaseObjVisitor layout");
+static_assert(offsetof(SkyrimScript___A0x74852251__FindBaseObjVisitor, uniqueID) == 0x10, "SkyrimScript___A0x74852251__FindBaseObjVisitor layout");

@@ -12,6 +12,6 @@ struct DoAdjustSkinComplexion {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    char* unk08;                             // 08
+    char* textureSetEntries;                 // 08  // src: GUESS (confidence: medium) (array whose chosen entry gives the texture set applied to the skin)
 };
-static_assert(offsetof(DoAdjustSkinComplexion, unk08) == 0x8, "DoAdjustSkinComplexion layout");
+static_assert(offsetof(DoAdjustSkinComplexion, textureSetEntries) == 0x8, "DoAdjustSkinComplexion layout");

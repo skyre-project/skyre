@@ -118,11 +118,11 @@ struct BSLODMultiIndexTriShape : public BSMultiIndexTriShape {
     // flat union member was: const BSLODMultiIndexTriShape_vtbl* vtbl;     // classhdr: vtable access
 
     uint32_t lod0PrimitiveCount;              // 1D8  std::uint32_t  // src: GUESS (confidence: medium) (first entry of the [LOD][index set] table read by GetNumPrimitivesAtLodMode)
-    uint32_t unk1DC;                          // 1DC  std::uint32_t
+    uint32_t lod0SecondPrimitiveCount;        // 1DC  std::uint32_t  // src: GUESS (confidence: medium) (second index set entry of LOD 0 in the table of primitive counts)
     uint32_t lod1PrimitiveCount;              // 1E0  std::uint32_t  // src: GUESS (confidence: medium) (LOD 1 entry of the table read by GetNumPrimitivesAtLodMode)
-    uint32_t unk1E4;                          // 1E4  std::uint32_t
+    uint32_t lod1SecondPrimitiveCount;        // 1E4  std::uint32_t  // src: GUESS (confidence: medium) (second index set entry of LOD 1 in the table of primitive counts)
     uint32_t lod2PrimitiveCount;              // 1E8  std::uint32_t  // src: GUESS (confidence: medium) (LOD 2 entry of the table read by GetNumPrimitivesAtLodMode)
-    uint32_t unk1EC;                          // 1EC  std::uint32_t
+    uint32_t lod2SecondPrimitiveCount;        // 1EC  std::uint32_t  // src: GUESS (confidence: medium) (second index set entry of LOD 2 in the table of primitive counts)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSLODMultiIndexTriShape* Construct_14158a600(unsigned* initA /* src: GUESS (low) */, unsigned* initB /* src: GUESS (low) */); // sub_14158a600
@@ -185,8 +185,8 @@ static_assert(offsetof(BSLODMultiIndexTriShape, materialScale) == 0x1CC, "BSLODM
 static_assert(offsetof(BSLODMultiIndexTriShape, normalDampener) == 0x1D0, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, unk1D4) == 0x1D4, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, lod0PrimitiveCount) == 0x1D8, "BSLODMultiIndexTriShape layout");
-static_assert(offsetof(BSLODMultiIndexTriShape, unk1DC) == 0x1DC, "BSLODMultiIndexTriShape layout");
+static_assert(offsetof(BSLODMultiIndexTriShape, lod0SecondPrimitiveCount) == 0x1DC, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, lod1PrimitiveCount) == 0x1E0, "BSLODMultiIndexTriShape layout");
-static_assert(offsetof(BSLODMultiIndexTriShape, unk1E4) == 0x1E4, "BSLODMultiIndexTriShape layout");
+static_assert(offsetof(BSLODMultiIndexTriShape, lod1SecondPrimitiveCount) == 0x1E4, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, lod2PrimitiveCount) == 0x1E8, "BSLODMultiIndexTriShape layout");
-static_assert(offsetof(BSLODMultiIndexTriShape, unk1EC) == 0x1EC, "BSLODMultiIndexTriShape layout");
+static_assert(offsetof(BSLODMultiIndexTriShape, lod2SecondPrimitiveCount) == 0x1EC, "BSLODMultiIndexTriShape layout");

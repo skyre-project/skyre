@@ -120,7 +120,7 @@ struct BSTempNodeManager : public NiNode {
 
     // flat union member was: const BSTempNodeManager_vtbl* vtbl;           // classhdr: vtable access
 
-    float unk128;                             // 128
+    float lastUpdateTime;                     // 128  // src: GUESS (confidence: medium) (its difference from the new value is taken off each temp node's timer)
     unsigned char _pad_12C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -156,4 +156,4 @@ static_assert(offsetof(BSTempNodeManager, flags02) == 0x109, "BSTempNodeManager 
 static_assert(offsetof(BSTempNodeManager, unk10A) == 0x10A, "BSTempNodeManager layout");
 static_assert(offsetof(BSTempNodeManager, pad10C) == 0x10C, "BSTempNodeManager layout");
 static_assert(offsetof(BSTempNodeManager, children) == 0x110, "BSTempNodeManager layout");
-static_assert(offsetof(BSTempNodeManager, unk128) == 0x128, "BSTempNodeManager layout");
+static_assert(offsetof(BSTempNodeManager, lastUpdateTime) == 0x128, "BSTempNodeManager layout");

@@ -62,8 +62,8 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" char DAT_1420bce08[];
 
 extern "C" unsigned long long sub_140b3b0d0(bhkFilteredCdBodyCollector* self, hkpCdBody* bodyA, hkpCdBody* bodyB) {
-    Struct_140b3b0d0_v3* unk10 = (Struct_140b3b0d0_v3*)&self->unk10;
-    if (self->unk18 == (((Struct_140b3b0d0_a1*)self)->unk1C & 0x3FFFFFFF))
+    Struct_140b3b0d0_v3* unk10 = (Struct_140b3b0d0_v3*)&self->hits;
+    if (self->hitCount == (((Struct_140b3b0d0_a1*)self)->unk1C & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)unk10, 0x20);
     char* unk00 = (char*)bodyA;
     long long idx = unk10->unk08;

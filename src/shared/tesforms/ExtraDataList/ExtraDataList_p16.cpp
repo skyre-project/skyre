@@ -476,7 +476,7 @@ TESObjectREFR* ExtraDataList::GetLinkedRef(BGSKeyword* key /* src: GUESS (low) *
                         BSReadWriteLock_LockForRead(lock);
                         unsigned char hasPresence = 0;  // src: GUESS (medium) (presence bit gating the fallback)
                         if (self->presence != nullptr)
-                            hasPresence = self->presence->unk06 & 1;
+                            hasPresence = self->presence->presenceBits48To55 & 1;
                         if (lock != 0) BSReadWriteLock_UnlockForRead(lock);
                         if (hasPresence != 0) {
                             Struct_140167450_holder2* holder2 = (Struct_140167450_holder2*)self->GetExtraByType(0x30);  // src: GUESS (medium) (second pair-array table)

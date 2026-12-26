@@ -16,12 +16,12 @@ struct CombatBehaviorFlyingAttack {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* path;                              // 00  // src: FO4_PDB (confidence: medium) (CombatBehaviorFlyingAttack::spPath)
-    void* unk08;                             // 08
-    unsigned char unk10[0x8];                // 10
+    void* targetSelector;                    // 08  // src: GUESS (confidence: high) (holds a new CombatTargetSelectorFixed made for the attack target)
+    unsigned char disableActionController[0x8]; // 10  // src: GUESS (confidence: high) (holds a new CombatDisableActionController)
     uint32_t targetLocation;                 // 18  // src: FO4_PDB (confidence: medium) (CombatBehaviorFlyingAttack::TargetLocation)
-    uint32_t unk1C;                          // 1C
-    uint32_t unk20;                          // 20
-    float unk24;                             // 24
+    uint32_t targetLocationY;                // 1C  // src: GUESS (confidence: medium) (second float of the target position stored at targetLocation)
+    uint32_t targetLocationZ;                // 20  // src: GUESS (confidence: medium) (third float of the target position stored at targetLocation)
+    float recheckTimerStart;                 // 24  // src: GUESS (confidence: medium) (AI timer start; when elapsed the target's movement is checked again)
     uint32_t unk28;                          // 28
 };
 static_assert(offsetof(CombatBehaviorFlyingAttack, unk28) == 0x28, "CombatBehaviorFlyingAttack layout");

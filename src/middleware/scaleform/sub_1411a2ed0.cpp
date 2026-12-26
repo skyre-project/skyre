@@ -34,7 +34,7 @@ extern "C" void sub_1411a2ed0(Struct_1411a2ed0_png* png, PngInfo* info, unsigned
                 }
                 void* h = png->unk3A0;
                 info->valid = info->valid | 0x40;
-                info->unkDC = info->unkDC | 8;
+                info->freeMe = info->freeMe | 8;
                 info->unk90 = h;
                 return;
             }

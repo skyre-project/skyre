@@ -59,8 +59,8 @@ extern "C" void sub_1411a8a50(Struct_141196a30* self /* src: GUESS (high) */, Pn
         if (png_crc_finish(self, 0) == 0) {
             if (self->unk256 == 3) {
                 self->unk268 = bkgd[0];
-                if (info->unk18 != 0) {
-                    if (info->unk18 < (unsigned short)bkgd[0]) {
+                if (info->paletteCount != 0) {
+                    if (info->paletteCount < (unsigned short)bkgd[0]) {
                         png_warning_a16f0((PngReadContext*)self, "Incorrect bKGD chunk index value");
                         return;
                     }

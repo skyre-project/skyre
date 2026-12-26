@@ -242,7 +242,7 @@ void ScriptCompiler::ScriptError(ScriptCompileContext* self /* src: GUESS (low) 
     // self+0x28 holds the line number of the failing statement.
     FormatString_27190(&heapMsg, str_SCRIPTSScriptSLineDS, name, self->flags, Buffer);
     // self+0xC == 1 means the message should also go to the console.
-    if (self->unk0C == 1)
+    if (self->printsToConsole == 1)
         ConsoleLog_PrintLine(g_pConsoleLog, Buffer);
 }
 

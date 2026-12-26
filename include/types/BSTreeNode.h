@@ -187,7 +187,7 @@ static_assert(offsetof(BSTreeNode, fadeNodeMinNearDistance) == 0x128, "BSTreeNod
 static_assert(offsetof(BSTreeNode, farDistSqr) == 0x12C, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, currentFade) == 0x130, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, boundRadius) == 0x134, "BSTreeNode layout");
-static_assert(offsetof(BSTreeNode, unk138) == 0x138, "BSTreeNode layout");
+static_assert(offsetof(BSTreeNode, lastUpdateTime) == 0x138, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, frameCounter) == 0x13C, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, blendedTargetFade) == 0x140, "BSTreeNode layout");
 static_assert(offsetof(BSTreeNode, currentShaderLODLevel) == 0x144, "BSTreeNode layout");

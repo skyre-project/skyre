@@ -17,6 +17,6 @@ struct CombatBehaviorLand {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* path;                              // 00  // src: FO4_PDB (confidence: medium) (CombatBehaviorLand::spPath)
     void* disableActionController;           // 08  // src: GUESS (confidence: high) (holds the CombatDisableActionController created on Enter)
-    float unk10;                             // 10
+    float maxLandingDistance;                // 10  // src: GUESS (confidence: high) (a landing marker is taken only if it is closer than this)
 };
-static_assert(offsetof(CombatBehaviorLand, unk10) == 0x10, "CombatBehaviorLand layout");
+static_assert(offsetof(CombatBehaviorLand, maxLandingDistance) == 0x10, "CombatBehaviorLand layout");

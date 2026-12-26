@@ -452,7 +452,7 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
     }
 
     // Replace the map at +0x48 with the freshly collected one.
-    if ((char*)&local != (char*)&this->unk48) {
+    if ((char*)&local != (char*)&this->contactBodies) {
         Table* dst = (Table*)&this->unk50;
         ClearTable(dst);
         Struct_140400180_e* e = 0;

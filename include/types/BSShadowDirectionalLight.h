@@ -99,7 +99,7 @@ struct BSShadowDirectionalLight {
     uint32_t shadowMapCount;                  // 140  std::uint32_t
     uint32_t unk144;                          // 144  std::uint32_t
     clib::BSTArray<void> shadowMapDataList;   // 148  BSTArray<ShadowMapData>
-    uint8_t unk160[1];                        // 160  std::uint8_t [0x1]
+    uint8_t focusShadowMapData[1];            // 160  std::uint8_t [0x1]  // src: GUESS (confidence: high) (start of the 0xF0-byte records rendered when hasFocusShadows is set)
     unsigned char shadowMapData[0x3BF];                 // 161  ShadowMapData [4]
     uint32_t maskIndex;                       // 520  std::uint32_t
     uint32_t accumulatedIndex;                // 524  std::uint32_t
@@ -165,7 +165,7 @@ static_assert(offsetof(BSShadowDirectionalLight, lensFlareData) == 0x138, "BSSha
 static_assert(offsetof(BSShadowDirectionalLight, shadowMapCount) == 0x140, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, unk144) == 0x144, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, shadowMapDataList) == 0x148, "BSShadowDirectionalLight layout");
-static_assert(offsetof(BSShadowDirectionalLight, unk160) == 0x160, "BSShadowDirectionalLight layout");
+static_assert(offsetof(BSShadowDirectionalLight, focusShadowMapData) == 0x160, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, shadowMapData) == 0x161, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, maskIndex) == 0x520, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, accumulatedIndex) == 0x524, "BSShadowDirectionalLight layout");

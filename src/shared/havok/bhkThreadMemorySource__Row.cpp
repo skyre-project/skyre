@@ -26,7 +26,7 @@ unsigned short bhkThreadMemorySource__Row::AddPage(void* apPage__p, int aiBuffer
     bhkThreadMemorySource__Row* freeList /* src: GUESS (medium) */ = this;
     Struct_1410e2910_block* apPage /* name src: FO4_PDB */ = (Struct_1410e2910_block*)apPage__p;
     // freeList+0x18 is a running byte total; the pool struct is not in the shown headers, so it stays raw.
-    freeList->unk18 += 0x2000;
+    freeList->totalPageBytes += 0x2000;
     if (freeList->pageList) {
         apPage->right = freeList->pageList;
         apPage->left = *(char**)freeList->pageList;
@@ -53,7 +53,7 @@ unsigned short bhkThreadMemorySource__Row::AddPage(void* apPage__p, int aiBuffer
     apPage->unk1A = numElems;
     apPage->unk18 = numElems;
     freeList->totalFreeBlocks += numElems;
-    freeList->unk08 = apPage;
+    freeList->newestPage = apPage;
     freeList->pageList = apPage;
     return numElems;  // src: GUESS (low)
 }

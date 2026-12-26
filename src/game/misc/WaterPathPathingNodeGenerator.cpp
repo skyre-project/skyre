@@ -196,7 +196,7 @@ unsigned char WaterPathPathingNodeGenerator::AddPathingNode(Struct_1412418c0* ar
 // sub_141241e70: float-range dispatch over two candidate records; calls 243470 or 243d70/1438f0.
 unsigned int WaterPathPathingNodeGenerator::GenerateNodesForArc(char* candidate /* src: GUESS (medium) */, char* other /* src: GUESS (medium) */, Struct_141243470* a4 /* src: GUESS (low) */, Opaque_141241e70_a5* a5 /* src: GUESS (low) */) {
     SKD_FN(141241e70);
-    Struct_141241e70_rangeData* rangeData = (Struct_141241e70_rangeData*)this->unk10;  // src: GUESS (medium) range thresholds record
+    Struct_141241e70_rangeData* rangeData = (Struct_141241e70_rangeData*)this->rangeThresholds;  // src: GUESS (medium) range thresholds record
     void* rangeRefs[2];  // src: GUESS (medium) two-element argument pair
     void* args[2];  // src: GUESS (medium) argument block for sub_141243470
     // splitlocal_fix: retail stack record rsp+0x50..0x74 {v14 +0x0, v15 +0x18, v16 +0x20} as ONE object (were separate locals)

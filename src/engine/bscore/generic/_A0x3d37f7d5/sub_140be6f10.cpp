@@ -17,7 +17,7 @@ extern "C" void hkbHandlePointer_assign(void* dst, void* src);  // 140be24f0
 extern "C" void BSResource_DecRefAndRelease(void* p);  // 140bc8780
 
 extern "C" bool sub_140be6f10(_A0x3d37f7d5__BSResourceAssetLoader* self /* src: GUESS (low) */, Struct_140be6f10_slot* slot /* src: GUESS (medium) */) {
-    Struct_140be6f10* child = (Struct_140be6f10*)*(char**)&self->unk68;  // src: GUESS (medium)
+    Struct_140be6f10* child = (Struct_140be6f10*)*(char**)&self->lastLoadedAsset;  // src: GUESS (medium)
     bool hasChild = child != 0;  // src: GUESS (medium)
     if (child) {
         hkbHandlePointer_assign(slot, &child->unk08);

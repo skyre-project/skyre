@@ -16,13 +16,13 @@ struct BGSConstructFormsInFileMap {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];                // 08
-    uint32_t unk0C;                          // 0C
+    unsigned char formTypeMap[0x4];          // 08  // src: GUESS (confidence: medium) (address given to the scatter table insert, keyed by the saved form type)
+    uint32_t formTypeMapCapacity;            // 0C  // src: GUESS (confidence: medium) (key hash is masked with this minus one to pick the map bucket)
     unsigned char _pad_10[0x8];
-    void* unk18;                             // 18
+    void* formTypeMapSentinel;               // 18  // src: GUESS (confidence: medium) (bucket chain walk stops when it reaches this pointer)
     unsigned char _pad_20[0x8];
-    void* unk28;                             // 28
+    void* formTypeMapEntries;                // 28  // src: GUESS (confidence: medium) (base of the 24-byte bucket entries searched by hashed form type)
     unsigned char _pad_30[0x10];
-    uint32_t unk40;                          // 40
+    uint32_t formCount;                      // 40  // src: GUESS (confidence: medium) (incremented once after each form added by AddForm)
 };
-static_assert(offsetof(BGSConstructFormsInFileMap, unk40) == 0x40, "BGSConstructFormsInFileMap layout");
+static_assert(offsetof(BGSConstructFormsInFileMap, formCount) == 0x40, "BGSConstructFormsInFileMap layout");

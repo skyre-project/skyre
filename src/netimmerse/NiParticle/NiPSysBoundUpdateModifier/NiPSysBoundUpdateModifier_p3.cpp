@@ -184,7 +184,7 @@ void NiPSysBoundUpdateModifier::UpdateMeshBounds(void* unused /* src: GUESS (hig
     SKD_FN(140fa8580);
     Obj* slices /* src: GUESS (medium) */ = (Obj*)this;
     (void)unused;
-    uint16_t count = ctx->unk7C;  // src: GUESS (medium) particle count
+    uint16_t count = ctx->particleCount;  // src: GUESS (medium) particle count
     Struct_140fa8580_node* node = (Struct_140fa8580_node*)ctx->particleArray;  // src: GUESS (medium) target node
     if (slices->cap == -1) {
         NiPSysBoundUpdateModifier_SetUpdateSkip((NiPSysBoundUpdateModifier*)slices, ctx->activeCount / 0x14u + 1);

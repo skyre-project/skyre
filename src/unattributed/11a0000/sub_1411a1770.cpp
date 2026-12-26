@@ -9,7 +9,7 @@ extern "C" unsigned int fwrite_a99d8(const void* buf, size_t size, size_t count,
 
 extern "C" void sub_1411a1770(PngReadContext* self /* src: GUESS (medium) */, const Opaque_1411a1770_buf* buf /* src: GUESS (medium) */, size_t n /* src: GUESS (medium) */) {
     if (self) {
-        void* stream = self->unk128;  // src: GUESS (medium) (file stream at +0x128)
+        void* stream = self->ioPtr;  // src: GUESS (medium) (file stream at +0x128)
         if (fwrite_a99d8(buf, 1, n, stream) != n)  // short write
             png_error(self, "Write Error");
     }

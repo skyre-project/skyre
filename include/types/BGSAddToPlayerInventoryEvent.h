@@ -14,7 +14,7 @@ struct BGSAddToPlayerInventoryEvent {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     int64_t unk00;                           // 00
     int64_t location;                        // 08  // src: FO4_PDB (confidence: medium) (BGSAddToPlayerInventoryEvent::pLocation)
-    int64_t unk10;                           // 10
-    int32_t unk18;                           // 18
+    int64_t itemBaseForm;                    // 10  // src: GUESS (confidence: medium) (the base object is passed for it when an item is picked up)
+    int32_t acquireType;                     // 18  // src: GUESS (confidence: medium) (receives the picked up constant when an item is taken)
 };
-static_assert(offsetof(BGSAddToPlayerInventoryEvent, unk18) == 0x18, "BGSAddToPlayerInventoryEvent layout");
+static_assert(offsetof(BGSAddToPlayerInventoryEvent, acquireType) == 0x18, "BGSAddToPlayerInventoryEvent layout");

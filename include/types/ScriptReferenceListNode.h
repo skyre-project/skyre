@@ -14,10 +14,10 @@ struct ScriptReferenceListNode {
     unsigned char _pad_0[0x30];
     ScriptReferenceListNode* next;            // 30  // src: GUESS (confidence: medium) +0x30 (old: unk30)
     unsigned char _pad_38[0x30];
-    int32_t unk68;                            // 68  std::int32_t
+    int32_t childCount;                       // 68  std::int32_t  // src: GUESS (confidence: medium) (bounds the recursion over the child slots at +0x30 before the node is freed)
     unsigned char _pad_6C[0x4];
 };
 
 static_assert(sizeof(ScriptReferenceListNode) == 0x70, "ScriptReferenceListNode layout");
 static_assert(offsetof(ScriptReferenceListNode, next) == 0x30, "ScriptReferenceListNode layout");
-static_assert(offsetof(ScriptReferenceListNode, unk68) == 0x68, "ScriptReferenceListNode layout");
+static_assert(offsetof(ScriptReferenceListNode, childCount) == 0x68, "ScriptReferenceListNode layout");

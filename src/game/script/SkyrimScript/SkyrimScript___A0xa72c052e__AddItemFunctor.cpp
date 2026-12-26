@@ -98,7 +98,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__AddItemFunctor::AddItem(unsigned
         message = str_CannotAddItemsToANoneContainer;
         goto L10;
     }
-    item = TESForm_GetFormByNumericID(this->unk14);
+    item = TESForm_GetFormByNumericID(this->itemFormID);
     if (!item) {
         message = str_CannotAddANoneItemToAContainer;
         goto L10;
@@ -134,7 +134,7 @@ L11: {
 char SkyrimScript___A0xa72c052e__AddItemFunctor::sub_140a41720(BSMemStorage* writer /* src: GUESS (low) */) {
     SKD_FN(140a41720);
     bool flag;  // src: GUESS (medium)
-    if (((SkyrimScript__DelayFunctor*)this)->Save(writer) && sub_1409d1ad0(writer, &this->containerHandle[0]) && sub_1409cf9b0(writer, this->unk14) && !BSStream_WriteUInt32((SaveStorageWrapper*)writer, this->count)) {
+    if (((SkyrimScript__DelayFunctor*)this)->Save(writer) && sub_1409d1ad0(writer, &this->containerHandle[0]) && sub_1409cf9b0(writer, this->itemFormID) && !BSStream_WriteUInt32((SaveStorageWrapper*)writer, this->count)) {
         flag = this->silent != 0;
         // Fast path: writer already has a buffer; append the flag byte directly.
         if (writer->useStreamBuffer && writer->streamBuffer) {
@@ -160,7 +160,7 @@ unsigned int SkyrimScript___A0xa72c052e__AddItemFunctor::sub_140a417f0(BSMemStor
     char flagByte = 0;  // src: GUESS (medium)
     char flagValue;  // src: GUESS (low)
     unsigned int value;  // src: GUESS (medium)
-    if (((SkyrimScript__DelayFunctor*)this)->ReadFormID(stream) && SkyrimScript_LoadObjectReferenceHandle(stream, &this->containerHandle[0]) && SkyrimScript_ReadFormIDFromSave(stream, &this->unk14) && !stream->Read(4, &value)) {
+    if (((SkyrimScript__DelayFunctor*)this)->ReadFormID(stream) && SkyrimScript_LoadObjectReferenceHandle(stream, &this->containerHandle[0]) && SkyrimScript_ReadFormIDFromSave(stream, &this->itemFormID) && !stream->Read(4, &value)) {
         this->count = value;
         if (((char*)stream)[0xc])
             this->count = _byteswap_ulong(this->count);

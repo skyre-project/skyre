@@ -10,8 +10,8 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 // Calls a1->member(+0x20) vfunc+0x50 with a sub-object built by sub_140d0bb00, then sub_140d0be30 cleanup.
 extern "C" void sub_140d17a90(GASObject* self, GASStringContext* stringContext, GASObject* pprototype) {
     long long context = (long long)stringContext->pContext;
-    char* obj = (char*)&self->unk20;
-    Struct_140d17a90* unk20 = (Struct_140d17a90*)self->unk20;
+    char* obj = (char*)&self->objectInterfaceVtable;
+    Struct_140d17a90* unk20 = (Struct_140d17a90*)self->objectInterfaceVtable;
     unsigned char buffer[40];
     char propertyFlags = 0;
     unsigned char* prototypeValue = GASValue_ctor_0bb00(buffer, (char*)pprototype);

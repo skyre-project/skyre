@@ -105,7 +105,7 @@ extern "C" long long* sub_140da0780(GASFunctionRef* functionRef, Struct_140da078
     if (cFunctionObject) {
         GASCFunctionObject_ctor_16080(cFunctionObject, &ref, (void*)GASColorCtorFunction_GlobalCtor);
         *(char**)cFunctionObject = vtbl_141a30b40;
-        cFunctionObject->unk20 = vtbl_141a30bc8;
+        cFunctionObject->objectInterfaceVtable = vtbl_141a30bc8;
     } else {
         cFunctionObject = 0;
     }
@@ -170,9 +170,9 @@ extern "C" long long* sub_140da0780(GASFunctionRef* functionRef, Struct_140da078
 
     GASCFunctionObject* unk550 = (GASCFunctionObject*)object->unk550;
     propertyFlags.b = 0;
-    Struct_140d17a90* vt2 = (Struct_140d17a90*)unk550->unk20;
+    Struct_140d17a90* vt2 = (Struct_140d17a90*)unk550->objectInterfaceVtable;
     unsigned char* value = GASValue_ctor_0baa0(vals, functionRef);
-    ((void (*)(char*, void*, char*, void*, void*))vt2->unk50)((char*)&unk550->unk20, &ref, (char*)&object->unk68, value, &propertyFlags);
+    ((void (*)(char*, void*, char*, void*, void*))vt2->unk50)((char*)&unk550->objectInterfaceVtable, &ref, (char*)&object->unk68, value, &propertyFlags);
     GASValue_dtor(vals);
     relRef((char*)pthis);
     return (long long*)functionRef;

@@ -11,6 +11,6 @@ struct BShkbHkxDB__NameContext {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x108];
-    void* unk108;                            // 108
+    void* preparedName;                      // 108  // src: GUESS (confidence: medium) (pointer returned by BSResource_PrepareName for the name in this object)
 };
-static_assert(offsetof(BShkbHkxDB__NameContext, unk108) == 0x108, "BShkbHkxDB__NameContext layout");
+static_assert(offsetof(BShkbHkxDB__NameContext, preparedName) == 0x108, "BShkbHkxDB__NameContext layout");

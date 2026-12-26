@@ -142,7 +142,7 @@ bool BSPhysicsHitHandler::Hit(unsigned* handle /* src: GUESS (medium) */, unsign
     if (bEnableHavokHit_Animation) {
         unsigned empty = 0xFFFFFFFF;
         unsigned idx = 0;
-        unsigned count = this->unkB0;
+        unsigned count = this->hitRecordCount;
         if (!count) return false;
         if (count) {
             unsigned emptyKey = BSUntypedPointerHandle_16_10_hNull;

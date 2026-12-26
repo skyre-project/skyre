@@ -228,10 +228,10 @@ Struct_14020e730* LocalizedStringTable::Construct_14020e730(const char* name /* 
     SKD_FN(14020e730);
     *(unsigned*)this = 0;
     this->stringData = 0;
-    *(void**)&this->unk10 = 0;
+    *(void**)&this->stringDataSize = 0;
     this->entries = 0;
     this->streamLock = 0;
-    BSFixedString_ctor_b1040(&this->unk28, ((void** (*)())InputEvent_QUserEvent_7eed0)());
+    BSFixedString_ctor_b1040(&this->filePath, ((void** (*)())InputEvent_QUserEvent_7eed0)());
     this->dataSize = index;
     unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
     core1_tlsAllocTag = 0x64;
@@ -246,7 +246,7 @@ Struct_14020e730* LocalizedStringTable::Construct_14020e730(const char* name /* 
         name = stem;
     }
     crt_sprintf_s_18990(path, 0x104, "%s/%s_%s%s", LoadTextFromTESFile_pStringsFileDirPathC, name, lang, ext);
-    BSFixedString_write(&this->unk28, path);
+    BSFixedString_write(&this->filePath, path);
     unsigned count = 0, dataSize = 0;  // src: GUESS (high)
     unsigned long long got = 0;  // src: GUESS (medium)
     void** streamSlot = &this->entries;  // src: GUESS (medium)
@@ -267,7 +267,7 @@ Struct_14020e730* LocalizedStringTable::Construct_14020e730(const char* name /* 
             unsigned dirBytes = count * 8;  // src: GUESS (high)
             Buf_14020e730 dir;  // src: GUESS (medium)
             ((void** (*)(void** out, unsigned long long size, unsigned long long align))MemoryManager_AutoScrapBuffer_ctor)(&dir.p, dirBytes, 8);
-            this->unk10 = dataSize;
+            this->stringDataSize = dataSize;
             bool dirOk = false;  // src: GUESS (medium)
             if (headerOk && readable((Struct_14020e730_readable_s*)*streamSlot) &&
                 ((ReadFn)((const BSResource__Stream_vtbl*)(VT(*streamSlot)))->DoRead)(*streamSlot, dir.p, dirBytes, &got) == 0 && got == dirBytes)  // class: GUESS (confidence: medium) (read, not recorded)

@@ -1295,7 +1295,7 @@ void BGSSaveLoadStatsMap::OutputStats() {
 
     SaveLoadManagerState* histObj = (SaveLoadManagerState*)pSaveLoadGame;
     historyMgr = histObj;
-    unsigned int histCount = histObj->unk310;
+    unsigned int histCount = histObj->saveLoadHistoryCount;
     int indent = 0;
     if (histCount) {
         if (this->file)
@@ -1359,7 +1359,7 @@ unsigned int BGSSaveLoadStatsMap::GetCompressedSize(FormSaveRecord* in /* src: G
     (void)unused;
 
     try {
-        inBuf = (char*)in->unk08;
+        inBuf = (char*)in->serializedData;
         inSize = in->serializedSize;
         if (inSize <= 0x1000) {
             outBuf = stackBuf;

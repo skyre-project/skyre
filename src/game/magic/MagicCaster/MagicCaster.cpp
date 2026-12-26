@@ -1410,7 +1410,7 @@ void MagicCaster::FinishCast() {
                 idx1 = next1;
             } while ((unsigned)idx1 < count);
         }
-        if (matchIdx < mgr->unk18) {
+        if (matchIdx < mgr->unlimitedProjectileCount) {
             mgr = (ProjectileManagerState*)mgr->unlimitedProjectiles;
             chosenId[0] = ((unsigned*)mgr)[(unsigned long long)matchIdx];
         } else {

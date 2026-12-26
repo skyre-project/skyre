@@ -82,7 +82,7 @@ unsigned long BGSImpactManager__ImpactDebugDataManager::TrackImpact(char* objA /
     Struct_1406439b0_lockWord* lockWord = (Struct_1406439b0_lockWord*)&self->debugDataLock;  // src: GUESS (medium)
     BSRecursiveLock_Lock(lockWord, 0);
     unsigned long threadId;  // src: GUESS (medium)
-    if (self->unk28 && self->unk24 >= minCount) {
+    if (self->isEnabled && self->unk24 >= minCount) {
         char* fallback;  // src: GUESS (medium)
         char* item0;  // src: GUESS (low)
         char* item1;  // src: GUESS (low)
@@ -116,15 +116,15 @@ unsigned long BGSImpactManager__ImpactDebugDataManager::TrackImpact(char* objA /
         if (!item2) item2 = fallback;
         if (!item3) item3 = fallback;
         // ring buffer: 32-byte records, index at +0x20 wraps at capacity +0x10
-        *(char**)((char*)self->unk00 + ((unsigned long long)self->unk20 << 5)) = item0;
-        *(char**)((char*)self->unk00 + ((unsigned long long)self->unk20 << 5) + 8) = item1;
-        *(char**)((char*)self->unk00 + ((unsigned long long)self->unk20 << 5) + 0x10) = item2;
-        *(char**)((char*)self->unk00 + ((unsigned long long)(self->unk20)++ << 5) + 0x18) = item3;
-        unsigned idx = self->unk20;  // src: GUESS (medium)
-        bool carry = idx < self->unk10;  // src: GUESS (medium)
+        *(char**)((char*)self->records + ((unsigned long long)self->nextRecordIndex << 5)) = item0;
+        *(char**)((char*)self->records + ((unsigned long long)self->nextRecordIndex << 5) + 8) = item1;
+        *(char**)((char*)self->records + ((unsigned long long)self->nextRecordIndex << 5) + 0x10) = item2;
+        *(char**)((char*)self->records + ((unsigned long long)(self->nextRecordIndex)++ << 5) + 0x18) = item3;
+        unsigned idx = self->nextRecordIndex;  // src: GUESS (medium)
+        bool carry = idx < self->recordCapacity;  // src: GUESS (medium)
         self->dataChanged = 1;
         if (!carry) idx = 0;  // wrap index back to start of ring
-        self->unk20 = idx;
+        self->nextRecordIndex = idx;
     }
     _mm_lfence();
     threadId = GetCurrentThreadId();

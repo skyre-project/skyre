@@ -41,9 +41,9 @@ __int64 BGSCellNumericIDArrayMap::Clear() {
     BGSCellNumericIDArrayMap* self /* src: GUESS (medium) */ = this;
     __int64 freeRet;  // src: GUESS (low)
     try {
-        Struct_1406313e0_table* table = (Struct_1406313e0_table*)self->unk28;  // src: GUESS (medium)
+        Struct_1406313e0_table* table = (Struct_1406313e0_table*)self->mapEntries;  // src: GUESS (medium)
         if (table) {
-            int remaining = self->unk0C;  // src: GUESS (medium)
+            int remaining = self->mapCapacity;  // src: GUESS (medium)
             if (remaining) {
                 char* slot = (char*)&table->unk10;  // src: GUESS (medium)
                 do {
@@ -63,13 +63,13 @@ __int64 BGSCellNumericIDArrayMap::Clear() {
                     }
                     slot += 0x18;
                 } while (remaining);
-                remaining = self->unk0C;
+                remaining = self->mapCapacity;
             }
-            self->unk10 = remaining;
-            self->unk14 = remaining;
+            self->mapFreeCount = remaining;
+            self->mapLastFree = remaining;
         } else {
-            *(long long*)&self->unk0C = 0;
-            self->unk14 = 0;
+            *(long long*)&self->mapCapacity = 0;
+            self->mapLastFree = 0;
         }
     } catch (...) {
         throw;

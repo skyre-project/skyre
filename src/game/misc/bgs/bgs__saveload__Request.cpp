@@ -16,7 +16,7 @@ bgs__saveload__Request* bgs__saveload__Request::BGSSaveLoadRequest(int flags /* 
     this->_refCount = 0;
     *(void**)this = bgs_saveload_Request_vftable;
     this->requestFlags = flags;
-    this->unk10 = id;
+    this->requestID = id;
     if ((flags & 0x40000000) != 0) {
         BSWin32SystemUtility* singleton = ((BSWin32SystemUtility * (*)(void*)) BSWin32SystemUtility_func)(this);  // src: GUESS (low)
         sub_141599520(singleton);

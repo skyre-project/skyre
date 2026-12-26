@@ -28,14 +28,14 @@ struct _A0x6a635d9d__SynchronizedClipGenVisitor : public BSAnimGraphVisit__BShkb
 
     // flat union member was: const _A0x6a635d9d__SynchronizedClipGenVisitor_vtbl* vtbl; // classhdr: vtable access
 
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t traversalFlags;                  // 10  std::uint32_t  // src: GUESS (confidence: high) (passed to the graph traverser; bit 0 walks the active nodes only)
     unsigned char _pad_14[0x4];
-    void* unk18;                              // 18
+    void* clonedClip;                         // 18  // src: GUESS (confidence: high) (receives the node clone of the matching clip and stops the visit)
     clib::BSFixedString unk20;                // 20  BSFixedString
 };
 
 static_assert(sizeof(_A0x6a635d9d__SynchronizedClipGenVisitor) == 0x28, "_A0x6a635d9d__SynchronizedClipGenVisitor layout");
 static_assert(offsetof(_A0x6a635d9d__SynchronizedClipGenVisitor, character) == 0x08, "_A0x6a635d9d__SynchronizedClipGenVisitor layout");
-static_assert(offsetof(_A0x6a635d9d__SynchronizedClipGenVisitor, unk10) == 0x10, "_A0x6a635d9d__SynchronizedClipGenVisitor layout");
-static_assert(offsetof(_A0x6a635d9d__SynchronizedClipGenVisitor, unk18) == 0x18, "_A0x6a635d9d__SynchronizedClipGenVisitor layout");
+static_assert(offsetof(_A0x6a635d9d__SynchronizedClipGenVisitor, traversalFlags) == 0x10, "_A0x6a635d9d__SynchronizedClipGenVisitor layout");
+static_assert(offsetof(_A0x6a635d9d__SynchronizedClipGenVisitor, clonedClip) == 0x18, "_A0x6a635d9d__SynchronizedClipGenVisitor layout");
 static_assert(offsetof(_A0x6a635d9d__SynchronizedClipGenVisitor, unk20) == 0x20, "_A0x6a635d9d__SynchronizedClipGenVisitor layout");

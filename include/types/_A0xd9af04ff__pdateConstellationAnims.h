@@ -18,9 +18,9 @@ struct _A0xd9af04ff__pdateConstellationAnims {
     void* __vftable;                          // 00
     const _A0xd9af04ff__pdateConstellationAnims_vtbl* vtbl;
     };
-    void* unk08;                              // 08
+    void* selectedSkillInfo;                  // 08  // src: GUESS (confidence: medium) (ActorValueInfo of the selected tree; a matching constellation gets the Reset animation)
 };
 
 static_assert(sizeof(_A0xd9af04ff__pdateConstellationAnims) == 0x10, "_A0xd9af04ff__pdateConstellationAnims layout");
 static_assert(offsetof(_A0xd9af04ff__pdateConstellationAnims, __vftable) == 0x00, "_A0xd9af04ff__pdateConstellationAnims layout");
-static_assert(offsetof(_A0xd9af04ff__pdateConstellationAnims, unk08) == 0x08, "_A0xd9af04ff__pdateConstellationAnims layout");
+static_assert(offsetof(_A0xd9af04ff__pdateConstellationAnims, selectedSkillInfo) == 0x08, "_A0xd9af04ff__pdateConstellationAnims layout");

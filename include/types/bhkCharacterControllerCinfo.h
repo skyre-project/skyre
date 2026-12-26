@@ -35,7 +35,7 @@ struct bhkCharacterControllerCinfo {
 
     unsigned char _pad_8[0x8];
     int64_t unk10;                            // 10  std::int64_t
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t collisionFilterInfo;             // 18  std::uint32_t  // src: GUESS (confidence: high) (built from a new system group number and layer 0x1e)
     unsigned char _pad_1C[0x4];
     int64_t unk20;                            // 20  std::int64_t
     int32_t acrobatics;                       // 28  std::int32_t  // src: GUESS (confidence: high) (set from Actor GetAcrobatics and copied to the controller acrobatics)
@@ -70,7 +70,7 @@ struct bhkCharacterControllerCinfo {
 
 static_assert(sizeof(bhkCharacterControllerCinfo) == 0xA8, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, unk10) == 0x10, "bhkCharacterControllerCinfo layout");
-static_assert(offsetof(bhkCharacterControllerCinfo, unk18) == 0x18, "bhkCharacterControllerCinfo layout");
+static_assert(offsetof(bhkCharacterControllerCinfo, collisionFilterInfo) == 0x18, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, unk20) == 0x20, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, acrobatics) == 0x28, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, gravity) == 0x2C, "bhkCharacterControllerCinfo layout");
