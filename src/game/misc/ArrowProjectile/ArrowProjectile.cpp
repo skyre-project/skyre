@@ -11,7 +11,7 @@
 #include "types/TESObjectWEAP.h"
 #include "types/AlchemyItem.h"
 #include "types/NiObject.h"
-#include "types/ProjectileImpactData.h"
+#include "types/Projectile__ImpactData.h"
 #include "types/bhkWorldObject.h"
 #include "types/ArrowProjectile.h"
 #include "field_vcall_array_lock_bit_helpers.h"
@@ -559,7 +559,7 @@ char* ArrowProjectile::AddImpact(TESObjectREFR* ref, long long targetLoc /* src:
            kStick = 4 };  // src: COMMONLIB (ImpactResult)
     enum { kOtherCasting = 2,
            kInstantCasting = 3 };  // src: COMMONLIB (MagicSystem::CastingSource)
-    ProjectileImpactData* const impact = (ProjectileImpactData*)this->MissileProjectile::AddImpact(ref, targetLoc, velocity, collidable, arg6, arg7);
+    Projectile__ImpactData* const impact = (Projectile__ImpactData*)this->MissileProjectile::AddImpact(ref, targetLoc, velocity, collidable, arg6, arg7);
     if (!impact) return nullptr;
 
     Actor* const target = AsActor(ref);
@@ -567,7 +567,7 @@ char* ArrowProjectile::AddImpact(TESObjectREFR* ref, long long targetLoc /* src:
         Projectile_ImpactData_FindClosestBone((char*)impact);  // finds the part of the body that was hit
         if (const bhkRigidBody* const body = GetRigidBody((NiAVObject*)impact->closestBone)) {
             const unsigned int hitFilter = GetCollisionFilter(body);
-            impact->material = GetMaterial(body);
+            impact->materialType = GetMaterial(body);
             impact->collisionLayer = hitFilter & 0x7F;
             const unsigned int kPartMask = 0x1F00, kShield = 0x1200;  // src: GUESS (medium)
             if ((hitFilter & kPartMask) == kShield) {
@@ -605,7 +605,7 @@ char* ArrowProjectile::AddImpact(TESObjectREFR* ref, long long targetLoc /* src:
     }
 
     if (!impact->resultOverride) {
-        const BGSMaterialType* const material = (const BGSMaterialType*)impact->material;
+        const BGSMaterialType* const material = (const BGSMaterialType*)impact->materialType;
         const unsigned int kArrowsStick = 2;  // src: COMMONLIB (BGSMaterialType::FLAG)
         if (!material)
             this->impactResult = kDestroy;

@@ -63,7 +63,7 @@ struct TESFaction;  // classhdr: method type
 struct Struct_1407f1040;  // classhdr: method type
 struct BSFadeNode;  // classhdr: method type
 struct BGSMaterialType;  // classhdr: method type
-struct ProjectileImpactData;  // classhdr: method type
+struct Projectile__ImpactData;  // classhdr: method type
 struct ProjectileImpactRecord;  // classhdr: method type
 struct MagicCaster;  // classhdr: method type
 struct Projectile_vtbl {
@@ -416,7 +416,7 @@ struct Projectile : public TESObjectREFR {
     SKD_METHOD float GetSpeed();                        // sub_1407fbfa0
     SKD_METHOD Struct_1407f1040* GetImpactData(Actor* p2 /* src: GUESS (medium) */);      // sub_1407fc080
     SKD_METHOD bool HandleNew3D(BSFadeNode* target /* src: GUESS (low) */);        // sub_1407fe510
-    SKD_METHOD BGSMaterialType* GetMaterialAtImpact(ProjectileImpactData* unused /* src: GUESS (low) */, ProjectileImpactRecord* record /* src: GUESS (medium) */, int overrideIndex /* src: GUESS (medium) */); // sub_1407ff170
+    SKD_METHOD BGSMaterialType* GetMaterialAtImpact(Projectile__ImpactData* unused /* src: GUESS (low) */, ProjectileImpactRecord* record /* src: GUESS (medium) */, int overrideIndex /* src: GUESS (medium) */); // sub_1407ff170
     static SKD_METHOD unsigned int InitGlobalFloatObjects(); // sub_1407ff230
     SKD_METHOD void* GetCollisionShape_1407ff6a0();     // sub_1407ff6a0
     SKD_METHOD MagicCaster* DetermineMagicCaster();     // sub_1407fe200

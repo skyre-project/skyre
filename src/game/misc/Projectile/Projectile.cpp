@@ -14,7 +14,7 @@
 #include "types/TESRace.h"
 #include "types/bhkRigidBody.h"
 #include "types/hkpRigidBody.h"
-#include "projectile_impact.h"
+#include "types/Projectile__ImpactData.h"
 #include "ref_handle.h"
 #include "types/BGSImpactDataSet.h"
 #include "polymorphic_object.h"
@@ -28,7 +28,6 @@
 #include "types/ProjectileImpactRecord.h"
 #include "types/Struct_1407ea750.h"
 #include "types/_nested.h"
-#include "types/ProjectileImpactData.h"
 #include "types/Struct_1401d36e0.h"
 #include "types/bhkRefObject.h"
 #include "types/TESObjectWEAP.h"
@@ -2176,10 +2175,10 @@ __forceinline Actor* AsActor(TESObjectREFR* reference) {
 }
 
 // Whoever shot the thing answers for what a movable body does after the hit.
-void BlameForMovement(Projectile* projectile, const ProjectileImpact* impact, TESObjectREFR* target) {
-    const ahkpWorld* const world = (const ahkpWorld*)impact->body->world;
+void BlameForMovement(Projectile* projectile, const Projectile__ImpactData* impact, TESObjectREFR* target) {
+    const ahkpWorld* const world = (const ahkpWorld*)impact->colObj->world;
     if (world && world->userData) bhkWorld_LockForRead((char*)world->userData);
-    const hkpCollidable& collidable = impact->body->collidable;
+    const hkpCollidable& collidable = impact->colObj->collidable;
     const int kEntity = 1;  // src: HAVOK_SDK (hkpWorldObject::BroadPhaseType)
     const hkpRigidBody* const entity =
         collidable.broadPhaseHandle.type == kEntity ? (const hkpRigidBody*)((const char*)&collidable + collidable.ownerOffset) : nullptr;
@@ -2213,8 +2212,8 @@ void DamageThing(Projectile* projectile, TESObjectREFR* target, TESObjectREFR* s
     TaskQueueInterface_QueueUpdateDestructibleObject(TaskQueueInterface_pInstance, target, damage, 0, shooter);
 }
 
-__forceinline void ApplyPlainHit(Projectile* projectile, const ProjectileImpact* impact, TESObjectREFR* target, TESObjectREFR* shooter) {
-    if (impact->body) BlameForMovement(projectile, impact, target);
+__forceinline void ApplyPlainHit(Projectile* projectile, const Projectile__ImpactData* impact, TESObjectREFR* target, TESObjectREFR* shooter) {
+    if (impact->colObj) BlameForMovement(projectile, impact, target);
     if (AsActor(target) && !impact->isProcessed)
         HitWith(projectile, (Actor*)target);
     else
@@ -2229,7 +2228,7 @@ __forceinline void ApplyPlainHit(Projectile* projectile, const ProjectileImpact*
 }
 
 // Hurts, pushes and enchants what was hit; for an actor shot by an actor the combat code does it all. True if the target looks different now.
-bool ApplyHit(Projectile* projectile, const ProjectileImpact* impact, TESObjectREFR* target) {
+bool ApplyHit(Projectile* projectile, const Projectile__ImpactData* impact, TESObjectREFR* target) {
     const void* const oldModel = TESObjectREFR_Get3D2((char*)target);
     unsigned shooterHandle = projectile->shooter;
     refhandle::ReferencePointer shooter;
@@ -2242,15 +2241,15 @@ bool ApplyHit(Projectile* projectile, const ProjectileImpact* impact, TESObjectR
 }
 
 // Dust, sparks, a decal: unless there is an explosion that shows enough, or the hit has broken the target.
-__forceinline void ShowHit(Projectile* projectile, ProjectileImpact* impact, TESObjectREFR* target, bool hasModelChanged) {
+__forceinline void ShowHit(Projectile* projectile, Projectile__ImpactData* impact, TESObjectREFR* target, bool hasModelChanged) {
     const BGSExplosion* const explosion = projectile->explosion;
     const unsigned kShowsImpactToo = 1 << 7;  // src: GUESS (low)
     const unsigned kAltTrigger = 1 << 2, kNoImpactEffects = 1 << 23;  // src: GUESS (low)
     const unsigned baseFlags = *(const unsigned*)&((const BGSProjectile*)projectile->data.objectReference)->data_80.flags;
     if (explosion && !(explosion->data.flags & kShowsImpactToo) && !(baseFlags & kAltTrigger)) return;
     if (hasModelChanged || projectile->flags & kNoImpactEffects) return;
-    char* const collidable = impact->body ? (char*)&impact->body->collidable : nullptr;
-    const int materialId = impact->material ? (int)impact->material->materialID : 0;
+    char* const collidable = impact->colObj ? (char*)&impact->colObj->collidable : nullptr;
+    const int materialId = impact->materialType ? (int)impact->materialType->materialID : 0;
     Projectile_SpawnCollisionEffects(projectile, target, (char*)impact, (char*)&impact->normal, materialId, false);
     ::sub_140802310(projectile, (char*)impact, (char*)&projectile->velocity, collidable);
 }
@@ -2268,7 +2267,7 @@ unsigned int Projectile::ProcessImpacts() {
     if (!node->next && !node->item) return false;
     bool isAnyProcessed = false;
     while (node && (node->next || node->item)) {
-        ProjectileImpact* const impact = *(ProjectileImpact* const*)&node->item;
+        Projectile__ImpactData* const impact = *(Projectile__ImpactData* const*)&node->item;
         node = (const clib::BSSimpleList<void*>*)node->next;
         refhandle::ReferencePointer target;
         BSPointerHandleManagerInterface_GetSmartPointer(&impact->collidee, (Struct_14017be10*)&target.object);
@@ -3191,15 +3190,15 @@ __forceinline void* Allocate(unsigned size) {
     return MemoryManager_Allocate_size_align_aligned((MemoryManager*)unk_14369A810, size, 0, 0);
 }
 
-__forceinline ProjectileImpact* NewImpact() {
-    ProjectileImpact* const impact = (ProjectileImpact*)Allocate(sizeof(ProjectileImpact));
+__forceinline Projectile__ImpactData* NewImpact() {
+    Projectile__ImpactData* const impact = (Projectile__ImpactData*)Allocate(sizeof(Projectile__ImpactData));
     if (!impact) return nullptr;
     const clib::NiPoint3& zero = *(const clib::NiPoint3*)&NiPoint3_ZERO;
     impact->location = zero;
     impact->normal = zero;
     impact->collidee = BSUntypedPointerHandle_16_10_hNull;
-    impact->body = nullptr;
-    impact->material = nullptr;
+    impact->colObj = nullptr;
+    impact->materialType = nullptr;
     impact->damageLimb = -1;
     impact->collisionLayer = 0;
     impact->closestBone = nullptr;
@@ -3209,9 +3208,9 @@ __forceinline ProjectileImpact* NewImpact() {
 }
 
 // A projectile that is sure to hit its target hits it in the middle, whatever it has touched.
-void SetToTarget(ProjectileImpact* impact, Projectile* projectile) {
+void SetToTarget(Projectile__ImpactData* impact, Projectile* projectile) {
     impact->collidee = projectile->desiredTarget;
-    impact->body = nullptr;
+    impact->colObj = nullptr;
     refhandle::ReferencePointer target;
     BSPointerHandleManagerInterface_GetSmartPointer(&projectile->desiredTarget, (Struct_14017be10*)&target.object);
     impact->location = target.object ? target.object->data.location : *(const clib::NiPoint3*)&NiPoint3_ZERO;
@@ -3227,21 +3226,21 @@ void SetToTarget(ProjectileImpact* impact, Projectile* projectile) {
     if (impact->closestBone) {
         impact->damageLimb = Actor_GetDamageLocation(actor, (long long)impact->closestBone);
         const bhkRefObject* const body = (bhkRefObject*)((bhkNiCollisionObject*)impact->closestBone->collisionObject)->body;  // bhkNiCollisionObject::body
-        impact->body = body ? (hkpWorldObject*)body->referencedObject : nullptr;
+        impact->colObj = body ? (hkpWorldObject*)body->referencedObject : nullptr;
     }
-    if (impact->body) ((hkReferencedObject*)impact->body)->AddReference();
+    if (impact->colObj) ((hkReferencedObject*)impact->colObj)->AddReference();
 }
 
-void SetToTouched(ProjectileImpact* impact, TESObjectREFR* touched, const int* location, const int* normal, const hkpCollidable* collidable) {
+void SetToTouched(Projectile__ImpactData* impact, TESObjectREFR* touched, const int* location, const int* normal, const hkpCollidable* collidable) {
     const bool isBeingDeleted = touched && (touched->_refCount & refs::kHandleRefCountMask) == 0;
     unsigned handle = BSUntypedPointerHandle_16_10_hNull;
     if (!isBeingDeleted) CreateRefHandle(&handle, touched);
     impact->collidee = handle;
     impact->location = *(const clib::NiPoint3*)location;
     impact->normal = *(const clib::NiPoint3*)normal;
-    impact->body = collidable ? (hkpWorldObject*)((char*)collidable + collidable->ownerOffset) : nullptr;
-    if (impact->body) {
-        ((hkReferencedObject*)impact->body)->AddReference();
+    impact->colObj = collidable ? (hkpWorldObject*)((char*)collidable + collidable->ownerOffset) : nullptr;
+    if (impact->colObj) {
+        ((hkReferencedObject*)impact->colObj)->AddReference();
         const int kEntity = 1;  // src: HAVOK_SDK (hkpWorldObject::BroadPhaseType)
         const unsigned kBiped = 8, kDeadBip = 32, kBipedNoCC = 33;  // src: COMMONLIB (COL_LAYER)
         const unsigned layer = collidable->broadPhaseHandle.collisionFilterInfo & 0x7F;
@@ -3285,7 +3284,7 @@ __forceinline void EndKillcamIfMissed(Projectile* projectile, const TESObjectREF
 }
 
 // The newest one goes first; the list's first item is in the projectile itself.
-__forceinline void AddToImpacts(Projectile* projectile, ProjectileImpact* impact) {
+__forceinline void AddToImpacts(Projectile* projectile, Projectile__ImpactData* impact) {
     clib::BSSimpleList<void*>* const first = (clib::BSSimpleList<void*>*)&projectile->impacts;
     if (first->item) {
         clib::BSSimpleList<void*>* node = (clib::BSSimpleList<void*>*)Allocate(sizeof(clib::BSSimpleList<void*>));
@@ -3309,7 +3308,7 @@ long long Projectile::AddImpact(TESObjectREFR* touched /* src: GUESS (high) */, 
     SKD_FN(140800410);
     MemoryTag tag(0x6d);
     const hkpCollidable* const collidable = (const hkpCollidable*)collidableData;
-    ProjectileImpact* const impact = NewImpact();
+    Projectile__ImpactData* const impact = NewImpact();
     impact->collisionLayer = collidable ? collidable->broadPhaseHandle.collisionFilterInfo & 0x7F : 0;
     impact->isSpellCast = (bool)(char)isSpellCast;
     const unsigned kHitsTargetForSure = 1 << 12;  // src: GUESS (medium)
@@ -3318,10 +3317,10 @@ long long Projectile::AddImpact(TESObjectREFR* touched /* src: GUESS (high) */, 
     else
         SetToTouched(impact, touched, location, normal, collidable);
 
-    impact->material = (BGSMaterialType*)Projectile_GetMaterialAtImpact(touched, (long long)impact, collidableData, shapeKey);
+    impact->materialType = (BGSMaterialType*)Projectile_GetMaterialAtImpact(touched, (long long)impact, collidableData, shapeKey);
     if (BGSImpactDataSet* const effects = ImpactEffectsOf(this))
-        if (impact->material)
-            if (const BGSImpactData* const effect = effects->GetImpactData(impact->material)) impact->resultOverride = effect->data.resultOverride;
+        if (impact->materialType)
+            if (const BGSImpactData* const effect = effects->GetImpactData(impact->materialType)) impact->resultOverride = effect->data.resultOverride;
     EndKillcamIfMissed(this, touched);
     if (touched) TESObjectREFR_SetTargeted(touched, 1);
     AddToImpacts(this, impact);
@@ -3354,7 +3353,7 @@ __forceinline NiPoint3 ToUnits(const float* meters) {
     return units;
 }
 
-__forceinline void DamageAtOnce(Projectile* projectile, TESObjectREFR* touched, ProjectileImpact* impact) {
+__forceinline void DamageAtOnce(Projectile* projectile, TESObjectREFR* touched, Projectile__ImpactData* impact) {
     Actor* const target = AsActor(touched);
     if (!target) return;
     unsigned shooterHandle = projectile->shooter;
@@ -3378,7 +3377,7 @@ char Projectile::HandleHits(char* collector /* src: GUESS (high) */) {
     const auto& hits = ((hkpAllCdPointCollector*)collector)->hits;
     const unsigned ownGroup = this->GetCollisionGroup();
     TESObjectREFR* touched = nullptr;
-    ProjectileImpact* impact = nullptr;
+    Projectile__ImpactData* impact = nullptr;
     int i = 0;
     for (; i < hits.size; ++i) {
         const hkpRootCdPoint& hit = ((const hkpRootCdPoint*)hits.data)[i];
@@ -3399,7 +3398,7 @@ char Projectile::HandleHits(char* collector /* src: GUESS (high) */) {
         against.x = -this->velocity.x;
         against.y = -this->velocity.y;
         against.z = -this->velocity.z;
-        impact = (ProjectileImpact*)this->AddImpact(touched, (int*)&location, (int*)&against, (long long)hit.rootCollidableB, shapeKey, isSpellCast);
+        impact = (Projectile__ImpactData*)this->AddImpact(touched, (int*)&location, (int*)&against, (long long)hit.rootCollidableB, shapeKey, isSpellCast);
         if (impact || !touched || !this->CheckTriggerBox(touched, layer)) break;
     }
     if (i >= hits.size) return true;
@@ -3579,7 +3578,7 @@ char* Projectile::CheckExplosion(float deltaTime /* src: GUESS (high) */) {
     float scale = this->scale;
     if (this->flags & kDualCast && this->avEffect && !EffectSetting_IsExplosionScaleOverridden((char*)this->avEffect)) scale = this->avEffect->data.dualCastScale;
 
-    ProjectileImpact* const impact = (ProjectileImpact*)this->impacts.item;
+    Projectile__ImpactData* const impact = (Projectile__ImpactData*)this->impacts.item;
     TESObjectREFR* target = nullptr;
     if (impact) {
         refhandle::ReferencePointer touched;
@@ -3601,7 +3600,7 @@ char* Projectile::CheckExplosion(float deltaTime /* src: GUESS (high) */) {
     Explosion* const explosion = (Explosion*)Explosion_SpawnExplosion(&start);
     if (explosion) {
         const bool hasHit = this->impacts.next || this->impacts.item;
-        if (hasHit && this->IsMissileProjectile()) explosion->negativeVelocity = ((ProjectileImpact*)this->impacts.item)->normal;
+        if (hasHit && this->IsMissileProjectile()) explosion->negativeVelocity = ((Projectile__ImpactData*)this->impacts.item)->normal;
         if (this->weaponSource) explosion->weaponSource = this->weaponSource;
     }
     if (this->flags & kEndsWithExplosion) {
