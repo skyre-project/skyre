@@ -223,9 +223,9 @@ struct BSDynamicTriShape {
     SKD_METHOD long long LockDynamicData_140efd6e0();   // sub_140efd6e0
     SKD_METHOD __int16 UpdateFromShaderProperty();      // sub_141533cc0
     SKD_METHOD void CopyStateTo(BSDynamicTriShape* dst /* src: GUESS (high) */, NiCloningProcess* arg3 /* src: GUESS (low) */); // sub_140efd1c0
-    static SKD_METHOD void* Create();                   // sub_140efd470
+    static __declspec(noinline) void* Create();                   // sub_140efd470
     SKD_METHOD unsigned Unlock();                       // sub_140efd710
-    static SKD_METHOD void* CreateInstance();           // sub_140efdf30
+    static __declspec(noinline) void* CreateInstance();           // sub_140efdf30
 };
 
 static_assert(sizeof(BSDynamicTriShape) == 0x180, "BSDynamicTriShape layout");

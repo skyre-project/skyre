@@ -113,7 +113,7 @@ struct bhkSerializable : public bhkRefObject {
     virtual SKD_METHOD unsigned int LoadCInfo(NiStream* stream /* src: GUESS (medium) */); // slot 02D  sub_141082b10
     virtual long long Init(char* shapeInfo);            // slot 02E  signature: slot_sigs.csv (sigunify)
     virtual long long CreateCinfo(bool* isNull);        // slot 02F  signature: slot_sigs.csv (sigunify)
-    virtual SKD_METHOD void Kill();                     // slot 030  sub_141082b90
+    virtual __declspec(noinline) void Kill();                     // slot 030  sub_141082b90
     virtual void PostInit(char* src);                   // slot 031  signature: slot_sigs.csv (sigunify)
 
     // flat union member was: const bhkSerializable_vtbl* vtbl;             // classhdr: vtable access

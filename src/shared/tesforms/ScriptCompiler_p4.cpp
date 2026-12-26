@@ -8,10 +8,10 @@
 extern "C" char* DAT_1421a3c60;
 extern "C" char DAT_1421a3ca0[];
 extern "C" void BSReadWriteLock_LockForRead(void*);
-extern "C" void BSReadWriteLock_UnlockForRead(void*);
+extern "C" void BSReadWriteLock_UnlockForRead(void*) throw(...);
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);
 extern "C" void BSFixedString_Release(void* s);
-extern "C" bool FindByFixedStringKey(void* tbl, void* key, void* out);
+extern "C" bool FindByFixedStringKey(void* tbl, void* key, void* out) throw(...);
 // 1401e7bf0
 namespace {
 struct Lk {

@@ -51,7 +51,7 @@ struct hkpWorldObject : public hkReferencedObject {
     void* treeData;                           // C8
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void SetPropertyLocked(unsigned id /* src: GUESS (high) */, long long* valuePtr /* src: GUESS (medium) */); // sub_141047e00
+    __declspec(noinline) void SetPropertyLocked(unsigned id /* src: GUESS (high) */, long long* valuePtr /* src: GUESS (medium) */); // sub_141047e00
     SKD_METHOD char hasProperty(int key /* src: GUESS (high) */); // sub_141047ea0
     SKD_METHOD bool IsDepthBelowThreshold(float threshold /* src: GUESS (medium) */); // sub_140524e30
     SKD_METHOD bool UpdateWaterActivation(float threshold /* src: GUESS (medium) */); // sub_140526820

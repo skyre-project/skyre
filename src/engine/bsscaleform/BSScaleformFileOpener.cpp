@@ -104,7 +104,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 #pragma pack(push, 1)
 #pragma pack(pop)
 extern "C" char BSResource_IEntryDB_ExistsIn(void* a, void* b);
-extern "C" void BSResource_FlushDeferredQueue(void*, unsigned char);
+extern "C" void BSResource_FlushDeferredQueue(void*, unsigned char) throw(...);
 // 141176780
 namespace {
 struct TagScope_141174580 {

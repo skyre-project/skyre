@@ -100,8 +100,8 @@ struct NiFloatExtraData : public NiExtraData {
     SKD_METHOD void* DeletingDtor(unsigned char flags /* src: GUESS (medium) */);       // sub_140f11120
     SKD_METHOD unsigned int CopyMembers_140f10e80(void* pDest__p, NiCloningProcess* kCloning /* name src: FO4_PDB */); // sub_140f10e80
     static SKD_METHOD void* RTTI_ctor_init();           // sub_1400e5650
-    static SKD_METHOD void* Create();                   // sub_140f10fb0
-    static SKD_METHOD void* Create_140f11070();         // sub_140f11070
+    static __declspec(noinline) void* Create();                   // sub_140f10fb0
+    static __declspec(noinline) void* Create_140f11070();         // sub_140f11070
 };
 
 static_assert(sizeof(NiFloatExtraData) == 0x20, "NiFloatExtraData layout");

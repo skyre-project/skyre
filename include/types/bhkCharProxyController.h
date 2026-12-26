@@ -146,7 +146,7 @@ struct bhkCharProxyController {
     SKD_METHOD char IntegrateStepImpl();                // sub_141098c90
     SKD_METHOD int PostIntegrateImpl();                 // sub_141098e20
     SKD_METHOD void CheckSupportImpl();                 // sub_141098e90
-    SKD_METHOD char GetCurrentCollisionsImpl(char* out__p /* src: GUESS (low) */); // sub_141098fa0
+    __declspec(noinline) char GetCurrentCollisionsImpl(char* out__p /* src: GUESS (low) */); // sub_141098fa0
     SKD_METHOD unsigned int CheckPenetrationImpl();     // sub_141099080
     SKD_METHOD bhkCharProxyController* DeletingDtor(char a2);       // sub_141099420
     SKD_METHOD void Destruct();                         // sub_141097430

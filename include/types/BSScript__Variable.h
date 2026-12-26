@@ -15,7 +15,7 @@ struct BSMemStorage;  // classhdr: method type
 struct BSScript__Variable {
     SKD_METHOD void SetToNone();                        // sub_141490410
     SKD_METHOD long long FromString(void* const* src /* src: GUESS (medium) */); // sub_1414906d0
-    SKD_METHOD void FromObject(ScriptBoundObjectRef** srcObj /* src: GUESS (medium) */); // sub_141490830
+    __declspec(noinline) void FromObject(ScriptBoundObjectRef** srcObj /* src: GUESS (medium) */); // sub_141490830
     SKD_METHOD void FromObject_1414908f0(long long* src /* src: GUESS (medium) */, long long* srcPtr /* src: GUESS (medium) */); // sub_1414908f0
     SKD_METHOD long long* AsArrayReference();           // sub_1414909a0
     SKD_METHOD void* FromArray(ScriptBoundObjectRef** src /* src: GUESS (medium) */); // sub_141490a30

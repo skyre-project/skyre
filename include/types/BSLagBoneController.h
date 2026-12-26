@@ -94,7 +94,7 @@ struct BSLagBoneController : public NiTimeController {
     virtual ~BSLagBoneController();              // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_141004bf0
     virtual SKD_METHOD NiObject* CreateClone(void* cloning__p /* src: GUESS (medium) */) override; // slot 017  sub_141003e20
-    virtual SKD_METHOD void LoadBinary(NiStream* stream) override; // slot 018  sub_141003fe0
+    virtual __declspec(noinline) void LoadBinary(NiStream* stream) override; // slot 018  sub_141003fe0
     virtual SKD_METHOD void LinkObject(NiStream* arStream /* name src: FO4_PDB */) override; // slot 019  sub_1410040e0
     virtual bool RegisterStreamables(NiStream* stream) override; // slot 01A  retail: sub_141004110
     virtual SKD_METHOD void SaveBinary(NiStream* arStream /* name src: FO4_PDB */) override; // slot 01B  sub_141004120

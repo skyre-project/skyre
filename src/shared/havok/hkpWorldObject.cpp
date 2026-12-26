@@ -9,8 +9,8 @@
 #include "global_names.h"  // global names
 #include "types/BSFadeNode.h"
 extern "C" void bhkWorld_LockForWrite(void*);  // 14104fce0
-extern "C" void bhkWorld_UnlockForWrite(void*);  // 14104fd00
-extern "C" void hkpWorldObject_SetProperty(hkpWorldObject*, int, void*);  // 140b5d6d0
+extern "C" void bhkWorld_UnlockForWrite(void*) throw(...);  // 14104fd00
+extern "C" void hkpWorldObject_SetProperty(hkpWorldObject*, int, void*) throw(...);  // 140b5d6d0
 namespace {
 struct LockG {
     char* sub;  // src: GUESS (medium)

@@ -46,7 +46,7 @@ struct HUDData : public IUIMessageData {
     SKD_METHOD HUDData* DeletingDtor(char flags /* src: GUESS (high) */);       // sub_14098d420
     static SKD_METHOD IUIMessageData* CreateHUDData(int msgType /* src: GUESS (low) */, char flags /* src: GUESS (low) */, const char* text /* src: GUESS (medium) */, int param /* src: GUESS (low) */); // sub_14098da10
     static SKD_METHOD HUDData* CreateHUDData_14098dab0(unsigned id /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */); // sub_14098dab0
-    static SKD_METHOD void SetHUDPickRef(unsigned int* crosshairHandle /* src: GUESS (medium) */); // sub_14098db30
+    static __declspec(noinline) void SetHUDPickRef(unsigned int* crosshairHandle /* src: GUESS (medium) */); // sub_14098db30
 };
 
 static_assert(sizeof(HUDData) == 0x48, "HUDData layout");

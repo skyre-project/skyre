@@ -26,7 +26,7 @@ extern "C" int DAT_14369ac98;
 struct MemoryManager;
 extern "C" char vtbl_141a43bc0[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" void* BSTSmartPointer_BSResource_Stream_assign_ca3f0(void* slot, void* obj);  // 140eca3f0
+extern "C" void* BSTSmartPointer_BSResource_Stream_assign_ca3f0(void* slot, void* obj) throw(...);  // 140eca3f0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 // module-TLS +0x768
 namespace {

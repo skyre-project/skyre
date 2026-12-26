@@ -113,8 +113,8 @@ extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" u64* BSFixedString_write(u64* self, const char* str);  // 140eb1120
 extern "C" long long BSScript_Variable_FromString(unsigned int* a1, void* const* a2);  // 1414906d0
-extern "C" void BSScript_Variable_Cleanup(Variant* variant);  // 141491a00
-extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
+extern "C" void BSScript_Variable_Cleanup(Variant* variant) throw(...);  // 141491a00
+extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src) throw(...);  // 141491b00
 namespace {
 struct TagScope {
     unsigned* p;
@@ -156,7 +156,7 @@ extern "C" char* BGSStoryEvent_QLocation(char* a, char* b);  // 140532a20
 extern "C" char* BGSStoryEvent_QKeyword(char* a, char* b);  // 140532a40
 extern "C" uint64_t* BSScript_LoadVariant(uint64_t* a1, uint64_t a2, void* a3);  // 1409d1c20
 extern "C" unsigned long long* sub_1409d1ed0(unsigned long long* result, long long key, BSScript__IVirtualMachine* context);
-extern "C" void SkyrimScript_ConvertHandleToVariant(unsigned* handle, char* owner, BSScript__Internal__VirtualMachine* source, unsigned long long* dst);  // 1409d54a0
+extern "C" void SkyrimScript_ConvertHandleToVariant(unsigned* handle, char* owner, BSScript__Internal__VirtualMachine* source, unsigned long long* dst) throw(...);  // 1409d54a0
 namespace {
 struct TagScope_1409d2df0 {
     unsigned* p;

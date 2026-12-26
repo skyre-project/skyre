@@ -710,7 +710,7 @@ struct Struct_1401ddfe0_arr {
 };
 static_assert(sizeof(Struct_1401ddfe0_arr) == 0x18, "Struct_1401ddfe0_arr layout");
 }
-extern "C" char BSTArray_CopyTo(const void* src, void* dst);  // 1401de0b0
+extern "C" char BSTArray_CopyTo(const void* src, void* dst) throw(...);  // 1401de0b0
 namespace {
 struct TagScope_1401ddfe0 {
     unsigned old;

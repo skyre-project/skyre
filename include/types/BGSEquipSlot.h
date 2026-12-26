@@ -87,7 +87,7 @@ struct BGSEquipSlot : public TESForm {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BGSEquipSlot();                     // slot 000
     virtual SKD_METHOD void InitializeData() override;  // slot 004  sub_14038f480
-    virtual SKD_METHOD void ClearData() override;       // slot 005  sub_14038f490
+    virtual __declspec(noinline) void ClearData() override;       // slot 005  sub_14038f490
     virtual SKD_METHOD bool Load(TESFile* mod) override; // slot 006  sub_14038f510
     virtual void InitItemImpl() override;               // slot 013  retail: sub_14038f7d0
 

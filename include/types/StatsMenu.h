@@ -45,7 +45,7 @@ static_assert(sizeof(StatsMenu_vtbl) == 0x48, "StatsMenu vtable");
 struct StatsMenu : public IMenu {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~StatsMenu();                        // slot 000
-    virtual SKD_METHOD void Accept(FxDelegateHandler__CallbackProcessor* processor /* src: COMMONLIB (Accept param a_processor) */) override; // slot 001  sub_140978020
+    virtual __declspec(noinline) void Accept(FxDelegateHandler__CallbackProcessor* processor /* src: COMMONLIB (Accept param a_processor) */) override; // slot 001  sub_140978020
     virtual SKD_METHOD void MovieLoaded() override;     // slot 003  sub_14097bd20
     virtual __int64 ProcessMessage(UIMessage* message /* src: GUESS (medium) */) override; // slot 004  retail: sub_140976a50
     virtual SKD_METHOD void PostDisplay() override;     // slot 006  sub_140977fd0

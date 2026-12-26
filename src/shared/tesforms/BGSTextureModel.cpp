@@ -8,7 +8,7 @@
 #include <stddef.h>
 #include "types/BGSTextureModel.h"
 #include "global_names.h"  // global names
-extern "C" unsigned long long* BSFixedString_write(void* self, const char* str);  // 140eb1120
+extern "C" unsigned long long* BSFixedString_write(void* self, const char* str) throw(...);  // 140eb1120
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 // module TLS +0x768
 namespace {

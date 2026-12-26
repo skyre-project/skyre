@@ -155,7 +155,7 @@ typedef void (*VF1)(void*, void*);
 #define WF(OBJ) BGSSaveGameBuffer_SaveFormID_39b00(buf, (void*)(OBJ), 0)
 #define NODE_NEXT(p) *(char**)&((Struct_NODE_NEXT_p*)p)->unk08
 extern "C" void BSReadWriteLock_LockForWrite(void*);  // 140ce32d0
-extern "C" void BSReadWriteLock_UnlockForWrite(void*);  // 140ce3520
+extern "C" void BSReadWriteLock_UnlockForWrite(void*) throw(...);  // 140ce3520
 namespace {
 struct LockGuard {
     void* lock;

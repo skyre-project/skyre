@@ -61,9 +61,9 @@ struct VATS {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void SetMagicTimeSlowdown(float timeScale /* src: GUESS (medium) */, float fadeTime /* src: GUESS (low) */); // sub_140808210
-    SKD_METHOD float GetTargetUpdateMult();             // sub_1408083d0
+    __declspec(noinline) float GetTargetUpdateMult();             // sub_1408083d0
     SKD_METHOD bool CalculateProbableKillShot(Actor* actor /* src: GUESS (high) */); // sub_1408061c0
-    SKD_METHOD float GetPlayerUpdateMult();             // sub_1408082d0
+    __declspec(noinline) float GetPlayerUpdateMult();             // sub_1408082d0
     SKD_METHOD long long InitPlayerDeath();             // sub_1408066d0
     SKD_METHOD void QuitVATSPlayback(bool forceUpdate /* src: GUESS (medium) */, bool compact /* src: GUESS (medium) */, bool resetThreshold /* src: GUESS (low) */); // sub_140806b40
     SKD_METHOD long long RemoveAttachedEntriesForRef(TESObjectREFR* ref /* src: GUESS (medium) */); // sub_140806db0

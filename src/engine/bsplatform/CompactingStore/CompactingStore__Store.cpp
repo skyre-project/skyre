@@ -110,7 +110,7 @@ extern "C" void AllocateFromScrapHeap(void* a, void* b);
 extern "C" char* CompactingStore_Accessor_BeginStoreBlockAccess(void* p);
 extern "C" char DAT_1420ccae8[];
 extern "C" long DAT_143275638;
-extern "C" unsigned long long CompactingStore_Store_RequestCompact(void* self, unsigned long long want);
+extern "C" unsigned long long CompactingStore_Store_RequestCompact(void* self, unsigned long long want) throw(...);
 // 140ce5c10
 namespace {
 struct SpinLockGuard {

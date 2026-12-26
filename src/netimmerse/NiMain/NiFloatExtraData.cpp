@@ -19,7 +19,7 @@ struct NiExtraData;
 extern "C" char vtbl_141a4d440[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess* aw3);  // 140ef9840
-extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self);  // 140ef9a70
+extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self) throw(...);  // 140ef9a70
 namespace {
 struct TagScope {
     unsigned old;

@@ -111,7 +111,7 @@ struct bhkConstraint : public bhkSerializable {
     virtual bool RegisterStreamables(NiStream* stream) override; // slot 01A  retail: sub_141091700
     virtual void SaveBinary(NiStream* stream /* src: GUESS (high) */) override; // slot 01B  retail: sub_141091750
     virtual SKD_METHOD bool IsEqual(NiObject* other /* src: GUESS (medium) */) override; // slot 01C  sub_1410917a0
-    virtual SKD_METHOD void SetReferencedObject(hkReferencedObject* newRef /* src: GUESS (medium) */) override; // slot 025  sub_1410918c0
+    virtual __declspec(noinline) void SetReferencedObject(hkReferencedObject* newRef /* src: GUESS (medium) */) override; // slot 025  sub_1410918c0
     virtual void AdjustRefCount(char a2) override;      // slot 026  retail: sub_1410923e0
     virtual hkpWorld* GetWorld1() override;             // slot 027  retail: sub_141091870
     virtual ahkpWorld* GetWorld2() override;            // slot 028  retail: sub_1410918b0

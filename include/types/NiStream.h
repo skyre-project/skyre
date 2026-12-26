@@ -126,7 +126,7 @@ struct NiStream {
     SKD_METHOD void ReadBytes(void* dst /* src: GUESS (medium) */, size_t n /* src: GUESS (medium) */); // sub_140ee86b0
     SKD_METHOD long long LoadCString(long long* outBuf /* src: GUESS (medium) */); // sub_140ee4820
     SKD_METHOD unsigned ReadUInt32(void* dst__p);       // sub_140edcbf0
-    SKD_METHOD hkReferencedObject* ReadHavokObject();   // sub_1410cf600
+    __declspec(noinline) hkReferencedObject* ReadHavokObject();   // sub_1410cf600
     SKD_METHOD void RemoveChild(void* target__p);       // sub_140ee3ed0
     SKD_METHOD unsigned int ExecuteAndSignalCompletion(); // sub_140ee43b0
     SKD_METHOD long long SetFileName(const char* src /* src: GUESS (high) */); // sub_140ee4420

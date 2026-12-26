@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct HandleManager {
-    static SKD_METHOD void WarnForUndestroyedHandles(); // sub_140227d10
+    static __declspec(noinline) void WarnForUndestroyedHandles(); // sub_140227d10
 };

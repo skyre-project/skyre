@@ -130,7 +130,7 @@ struct bhkMoppBvTreeShape : public bhkBvTreeShape {
     SKD_METHOD void KillCinfo(bool freeBlock /* src: GUESS (high) */);         // sub_1410b2cb0
     SKD_METHOD long long Init(void* input /* src: GUESS (medium) */);           // sub_1410b2d60
     SKD_METHOD int LoadCInfo_1410b2f90(NiStream* stream /* src: GUESS (high) */);  // sub_1410b2f90
-    SKD_METHOD void PostInit(bhkMoppBvTreeShape* self /* src: GUESS (medium) */);           // sub_1410b31c0
+    __declspec(noinline) void PostInit(bhkMoppBvTreeShape* self /* src: GUESS (medium) */);           // sub_1410b31c0
     SKD_METHOD bhkMoppBvTreeShape* DeletingDtor_1410b34b0(unsigned char deleteFlags /* src: GUESS (medium) */); // sub_1410b34b0
     SKD_METHOD bhkMoppBvTreeShape* Construct(void* a2, char a3);           // sub_1410b2870
     SKD_METHOD void Init_1410b30e0(void* ctx__p, bool flag /* src: GUESS (low) */); // sub_1410b30e0

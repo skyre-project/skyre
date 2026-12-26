@@ -141,7 +141,7 @@ struct BSValueNode : public BSNiNode {
     static SKD_METHOD BSValueNode* CreateObject();      // sub_140fd3470
     SKD_METHOD unsigned int ParseNameForValue_140fd35f0(); // sub_140fd35f0
     static SKD_METHOD void* RTTI_init();                // sub_1400e80b0
-    static SKD_METHOD void* Create();                   // sub_140fd3730
+    static __declspec(noinline) void* Create();                   // sub_140fd3730
 };
 
 static_assert(sizeof(BSValueNode) == 0x138, "BSValueNode layout");

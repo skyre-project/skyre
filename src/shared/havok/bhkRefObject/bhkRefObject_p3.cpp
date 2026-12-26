@@ -11,9 +11,9 @@
 // Opaque_1410873f0_hook: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410873f0_hook;
 extern "C" void bhkWorld_LockForWrite(void* a);  // 14104fce0
-extern "C" void bhkWorld_UnlockForWrite(void* a);  // 14104fd00
+extern "C" void bhkWorld_UnlockForWrite(void* a) throw(...);  // 14104fd00
 extern "C" __int64 hkpShapePhantom_SetTransform(char* a, void* b);  // 140b65e30
-extern "C" void hkpShapePhantom_SetPosition(hkpShapePhantom* obj, const void* arg, float f);  // 140b65eb0
+extern "C" void hkpShapePhantom_SetPosition(hkpShapePhantom* obj, const void* arg, float f) throw(...);  // 140b65eb0
 namespace {
 struct Guard {
     char* o;  // src: GUESS (medium) (guarded owner object)

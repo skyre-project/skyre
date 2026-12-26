@@ -9,5 +9,5 @@
 struct BSAttachTechniques__AttachTechniqueInput;  // classhdr: method type
 struct BGSAttachTechniques {
     static SKD_METHOD unsigned char AttachItem(BSAttachTechniques__AttachTechniqueInput* self); // sub_1401f6170
-    static SKD_METHOD char DetachItem(BSAttachTechniques__AttachTechniqueInput* self); // sub_1401f6240
+    static __declspec(noinline) char DetachItem(BSAttachTechniques__AttachTechniqueInput* self); // sub_1401f6240
 };

@@ -12,7 +12,7 @@ struct Struct_140ef71e0_Obj_d {
 static_assert(sizeof(Struct_140ef71e0_Obj_d) == 0x20, "Struct_140ef71e0_Obj_d layout");
 }
 struct NiExtraData;
-extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData*);
+extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData*) throw(...);
 extern "C" char vtbl_141a49908[];
 namespace {
 struct Obj {

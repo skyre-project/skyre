@@ -10,7 +10,7 @@ struct BSMultiBoundAABB;
 struct MemoryManager;
 extern "C" char vtbl_141800260[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" BSMultiBoundAABB* BSMultiBoundAABB_ctor_cea20(BSMultiBoundAABB*);
+extern "C" BSMultiBoundAABB* BSMultiBoundAABB_ctor_cea20(BSMultiBoundAABB*) throw(...);
 extern "C" void operator_delete_sized(void*, unsigned long long);
 // 1415a743c
 namespace {

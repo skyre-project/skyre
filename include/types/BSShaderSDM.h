@@ -8,6 +8,6 @@
 
 // a namespace in the original
 struct BSShaderSDM {
-    static SKD_METHOD void InitSDM();                   // sub_141562320
+    static __declspec(noinline) void InitSDM();                   // sub_141562320
     static SKD_METHOD __int64 KillSDM();                // sub_1415623d0
 };

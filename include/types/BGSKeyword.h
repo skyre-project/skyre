@@ -86,7 +86,7 @@ static_assert(sizeof(BGSKeyword_vtbl) == 0x1D8, "BGSKeyword vtable");
 struct BGSKeyword : public TESForm {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BGSKeyword();                       // slot 000
-    virtual SKD_METHOD bool Load(TESFile* mod /* src: GUESS (high) */) override; // slot 006  sub_140391fe0
+    virtual __declspec(noinline) bool Load(TESFile* mod /* src: GUESS (high) */) override; // slot 006  sub_140391fe0
     virtual const char* GetFormEditorID() override;     // slot 032  retail: sub_14029e710
     virtual SKD_METHOD bool SetFormEditorID(const char* apEditorID /* name src: FO4_PDB */) override; // slot 033  sub_14029e720
 

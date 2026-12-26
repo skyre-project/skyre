@@ -121,7 +121,7 @@ struct BGSCameraShot : public TESForm, public TESModel, public TESImageSpaceModi
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSCameraShot* Construct();              // sub_140318900
     SKD_METHOD unsigned int InitItemImpl_140318c50();   // sub_140318c50
-    SKD_METHOD bool IsInitialized();                    // sub_140319330
+    __declspec(noinline) bool IsInitialized();                    // sub_140319330
     SKD_METHOD void SetCameraLocation(NiNode* apLocation /* name src: FO4_PDB */); // sub_1403194c0
     SKD_METHOD char* GetTargetPos(char* a2);            // sub_140319f60
     SKD_METHOD BGSCameraShot* DeletingDtor(unsigned int a2);       // sub_14031a0c0

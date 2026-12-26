@@ -43,7 +43,7 @@ struct BSPathingSolution {
     SKD_METHOD bool ComputeLocationFromParameter(float afCurrentSplineParameter /* name src: FO4_PDB */, void* out__p); // sub_1411d8b00
     SKD_METHOD int FindPointOnPath(float sampleParam /* src: GUESS (medium) */, float f3 /* src: GUESS (low) */, bool b /* src: GUESS (low) */, long long a5 /* src: GUESS (low) */, long long a6 /* src: GUESS (low) */, float a7 /* src: GUESS (low) */); // sub_1411d8c20
     SKD_METHOD bool FindPointOnVirtualPath(float segPos /* src: GUESS (medium) */, float budget /* src: GUESS (medium) */, unsigned char forward /* src: GUESS (medium) */, float* outParam /* src: GUESS (medium) */, void* outPoint__p); // sub_1411d9b70
-    SKD_METHOD long long CopyTo(void* dst__p);          // sub_1411d9f40
+    __declspec(noinline) long long CopyTo(void* dst__p);          // sub_1411d9f40
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];

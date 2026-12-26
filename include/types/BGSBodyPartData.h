@@ -119,7 +119,7 @@ struct BGSBodyPartData : public TESForm, public TESModel, public BGSPreloadable 
     SKD_METHOD void** Destruct_14038b1a0();             // sub_14038b1a0
     SKD_METHOD void ClearParts();                       // sub_14038b6b0
     SKD_METHOD long long LoadModelMesh();               // sub_14038b850
-    SKD_METHOD bool ValidateParts(Opaque_14038b930_ctx__p* ctx__p); // sub_14038b930
+    __declspec(noinline) bool ValidateParts(Opaque_14038b930_ctx__p* ctx__p); // sub_14038b930
     SKD_METHOD void CollectFlaggedParts(Struct_14038bca0* list__p); // sub_14038bca0
     SKD_METHOD void TestHavokLayer();                   // sub_14038bd70
     SKD_METHOD unsigned char UpdateDismemberPartitionValues(NiNode* target /* src: GUESS (medium) */, NiAVObject* root /* src: GUESS (medium) */, int skip /* src: GUESS (medium) */, NiAVObject* holder /* src: GUESS (low) */, unsigned char val /* src: GUESS (medium) */); // sub_14038bf90

@@ -116,7 +116,7 @@ struct BSLightingShaderPropertyUShortController : public NiFloatInterpController
     virtual bool RegisterStreamables(NiStream* stream) override; // slot 01A  retail: sub_14157b260
     virtual void SaveBinary(NiStream* stream) override; // slot 01B  retail: sub_14157b270
     virtual bool IsEqual(NiObject* pkObject /* name src: FO4_PDB */) override; // slot 01C  retail: sub_14157b2d0
-    virtual SKD_METHOD void PostLinkObject(NiStream* stream) override; // slot 01E  sub_14157b200
+    virtual __declspec(noinline) void PostLinkObject(NiStream* stream) override; // slot 01E  sub_14157b200
     virtual void Update(void* data) override;           // slot 027  retail: sub_14157b3c0
     virtual const char* GetCtlrID() override;           // slot 036  retail: sub_14157b590
     virtual void InterpTargetIsCorrectType() override;  // slot 03C  retail: sub_14157b3f0

@@ -63,7 +63,7 @@ struct QueuedCharacter : public QueuedActor {
     SKD_METHOD unsigned int ProcessDeferredLoad();      // sub_140198ac0
     SKD_METHOD void Create3D();                         // sub_140198bd0
     SKD_METHOD QueuedCharacter* DeletingDtor(char a2);       // sub_14019c020
-    SKD_METHOD void FinishLoad();                       // sub_140198db0
+    __declspec(noinline) void FinishLoad();                       // sub_140198db0
 };
 
 static_assert(sizeof(QueuedCharacter) == 0x2F0, "QueuedCharacter layout");

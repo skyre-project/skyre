@@ -242,7 +242,7 @@ struct TESNPC : public TESActorBase, public TESRaceForm, public BGSOverridePackC
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char SwitchRace(char* a2);               // sub_1403be3c0
-    SKD_METHOD long long GetUniqueActor();              // sub_1403bf0f0
+    __declspec(noinline) long long GetUniqueActor();              // sub_1403bf0f0
     SKD_METHOD unsigned long long GetSkin();            // sub_1403bf580
     SKD_METHOD void CalculateBodyTintColor(float* rgbOut /* src: GUESS (high) */, char* effectSource /* src: GUESS (medium) */, bool recompute /* src: GUESS (medium) */); // sub_1403bfe40
     SKD_METHOD void UpdateNeck(void* p__p);             // sub_1403c0080
@@ -306,7 +306,7 @@ struct TESNPC : public TESActorBase, public TESRaceForm, public BGSOverridePackC
     SKD_METHOD void ClearTintLayers();                  // sub_1403c8ac0
     SKD_METHOD int CollectHeadParts(Opaque_1403ca2e0_visit__p* visit__p); // sub_1403ca2e0
     SKD_METHOD long long UpdateHeadParts(NiAVObject* ctx__p); // sub_1404342a0
-    SKD_METHOD void CopyTemplateArray(const char* rhs /* src: GUESS (medium) */); // sub_1401ddfe0
+    __declspec(noinline) void CopyTemplateArray(const char* rhs /* src: GUESS (medium) */); // sub_1401ddfe0
     SKD_METHOD const char* GetRaceNameForSex();         // sub_1403be2a0
     SKD_METHOD void GetRaceEditorID(char* out /* src: GUESS (medium) */); // sub_1403be2e0
     SKD_METHOD long long ComputeGuardWarnOverrideInteruptPackage(Actor* form /* src: GUESS (low) */); // sub_1403bea20

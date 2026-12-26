@@ -62,7 +62,7 @@ struct BSScript__ObjectBindPolicy {
     SKD_METHOD BSScript__ObjectBindPolicy* Destruct_1409f0a60(char flags /* src: GUESS (high) */); // sub_1409f0a60
     SKD_METHOD unsigned long long GetInitialPropertyValues(unsigned long long requestId /* src: GUESS (medium) */, void* extra /* src: GUESS (low) */, char* entries__p /* src: GUESS (medium) */, unsigned* outFlag /* src: GUESS (medium) */); // sub_141488850
     SKD_METHOD void RemoveAttachedScript(unsigned long long key /* src: GUESS (medium) */); // sub_141489380
-    SKD_METHOD void BindObject(void* objectHandle /* src: GUESS (low) */, void* bindArg3 /* src: GUESS (low) */); // sub_141489b40
+    __declspec(noinline) void BindObject(void* objectHandle /* src: GUESS (low) */, void* bindArg3 /* src: GUESS (low) */); // sub_141489b40
     SKD_METHOD void LoadObjectScriptProperties(long long auiCObjHandle /* name src: FO4_PDB */, SkyrimScript__DataFileHandleReaderWriter* akHandleReaderWriter /* name src: FO4_PDB */, BSMemStorage* in); // sub_14148a0c0
     SKD_METHOD void Teardown();                         // sub_141488250
     SKD_METHOD __int64 RemoveAttachedScript_141489930(unsigned long long handle /* src: GUESS (low) */); // sub_141489930

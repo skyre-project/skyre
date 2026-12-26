@@ -56,7 +56,7 @@ struct Opaque_14015fed0_mem;
 extern "C" unsigned DAT_14369a278;
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 struct BaseExtraList;
-extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
+extern "C" void BSReadWriteLock_UnlockForWrite(char* lock) throw(...);  // 140ce3520
 extern "C" BSExtraData* BaseExtraList_GetExtraByType(BaseExtraList* self, unsigned long long typeId);  // 14017e840
 extern "C" void* ExtraScriptedAnimDependence_AddScriptedDependentManager(void* self, void* arg);  // 14018d0a0
 namespace {

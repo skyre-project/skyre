@@ -180,7 +180,7 @@ struct BSFadeNode : public NiNode {
     static SKD_METHOD __int64 KillSDM();                // sub_1414e6e20
     static SKD_METHOD BSFadeNode* FindParentFadeNode(BSFadeNode* node /* src: GUESS (medium) */); // sub_1414e70b0
     static SKD_METHOD void SetupSettings();             // sub_1414e6ec0
-    static SKD_METHOD void* Create();                   // sub_1414e5990
+    static __declspec(noinline) void* Create();                   // sub_1414e5990
     SKD_METHOD void SetLODMultType(char* b);            // sub_1414e6a10
 };
 

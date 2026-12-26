@@ -275,7 +275,7 @@ struct AIProcess {
     SKD_METHOD volatile long** GetCurrentDialogueRef(volatile long** outRef /* src: GUESS (medium) */); // sub_1406f4be0
     SKD_METHOD void ProcessObserveCombat(Actor* a2);    // sub_1406f4d10
     SKD_METHOD unsigned GetHighProcessUnk368();         // sub_1406f51c0
-    SKD_METHOD void ClearLastHitData();                 // sub_140727a40
+    __declspec(noinline) void ClearLastHitData();                 // sub_140727a40
     SKD_METHOD bool GetReactedToDeadBody(int* key /* src: GUESS (medium) */); // sub_140727bf0
     SKD_METHOD unsigned long long EnterCombat(Actor* actor /* src: GUESS (medium) */, Actor* target /* src: GUESS (medium) */, Struct_140818d00* arg4 /* src: GUESS (low) */);       // sub_1406f5520
     SKD_METHOD void StartCombatFleePackage(TESObjectREFR* target /* src: GUESS (low) */, Actor* extra /* src: GUESS (low) */);         // sub_1406f5730

@@ -57,7 +57,7 @@ struct QueuedPlayer : public QueuedCharacter {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD QueuedPlayer* Construct(unsigned aePriority /* name src: FO4_PDB */);           // sub_140199220
-    SKD_METHOD void FinishLoad();                       // sub_140199280
+    __declspec(noinline) void FinishLoad();                       // sub_140199280
     SKD_METHOD unsigned int UpdateQueuedRef();          // sub_1401992e0
     SKD_METHOD QueuedPlayer* DeletingDtor(char a2);       // sub_14019c270
 };

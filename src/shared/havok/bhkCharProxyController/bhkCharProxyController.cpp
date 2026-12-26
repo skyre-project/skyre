@@ -330,7 +330,7 @@ extern "C" int DAT_1420d2430;
 extern "C" long long DAT_1420d2438;
 extern "C" void bhkCharacterController_ctor(void* self, bhkCharacterControllerCinfo* a2);  // 141063880
 extern "C" bhkCharacterPointCollector* sub_1410dd3d0(char* a1, char* a2);
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg) throw(...);  // 140ce0a20
 namespace {
 struct LockExit {
     unsigned tid;

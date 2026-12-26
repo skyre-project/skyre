@@ -897,7 +897,7 @@ struct PF {
 };
 }
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
-extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
+extern "C" void BSReadWriteLock_UnlockForRead(void* p) throw(...);  // 140ce3510
 extern "C" float DAT_1420d3e90;
 struct Struct_141204080;
 namespace {

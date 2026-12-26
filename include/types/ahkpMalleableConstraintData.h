@@ -48,7 +48,7 @@ struct ahkpMalleableConstraintData : public hkpMalleableConstraintData {
 
 
     // ---- class methods ----
-    SKD_METHOD void SetChild(hkReferencedObject* obj);  // sub_14108fed0
+    __declspec(noinline) void SetChild(hkReferencedObject* obj);  // sub_14108fed0
     SKD_METHOD void* sub_1410908d0(unsigned int flags); // sub_1410908d0
 };
 

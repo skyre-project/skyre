@@ -41,21 +41,21 @@ struct StoryEventArguments {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool BuildArgumentArray(void* out__p);   // sub_1409d2ac0
     SKD_METHOD bool sub_1409d2df0(void* out__p);        // sub_1409d2df0
-    SKD_METHOD bool sub_1409d2fd0(void* out__p);        // sub_1409d2fd0
-    SKD_METHOD bool sub_1409d3160(void* arr__p);        // sub_1409d3160
-    SKD_METHOD bool PackScriptArguments(void* out__p);  // sub_1409d3340
-    SKD_METHOD bool sub_1409d34a0(void* out__p);        // sub_1409d34a0
-    SKD_METHOD bool sub_1409d3600(void* dst__p);        // sub_1409d3600
-    SKD_METHOD bool sub_1409d3730(void* out__p);        // sub_1409d3730
-    SKD_METHOD bool sub_1409d38f0(void* out__p);        // sub_1409d38f0
-    SKD_METHOD bool sub_1409d3a80(void* outArgs__p);    // sub_1409d3a80
-    SKD_METHOD bool sub_1409d3be0(void* out__p);        // sub_1409d3be0
+    __declspec(noinline) bool sub_1409d2fd0(void* out__p);        // sub_1409d2fd0
+    __declspec(noinline) bool sub_1409d3160(void* arr__p);        // sub_1409d3160
+    __declspec(noinline) bool PackScriptArguments(void* out__p);  // sub_1409d3340
+    __declspec(noinline) bool sub_1409d34a0(void* out__p);        // sub_1409d34a0
+    __declspec(noinline) bool sub_1409d3600(void* dst__p);        // sub_1409d3600
+    __declspec(noinline) bool sub_1409d3730(void* out__p);        // sub_1409d3730
+    __declspec(noinline) bool sub_1409d38f0(void* out__p);        // sub_1409d38f0
+    __declspec(noinline) bool sub_1409d3a80(void* outArgs__p);    // sub_1409d3a80
+    __declspec(noinline) bool sub_1409d3be0(void* out__p);        // sub_1409d3be0
     SKD_METHOD bool sub_1409d3d70(void* args__p);       // sub_1409d3d70
     SKD_METHOD bool sub_1409d4270(void* args__p);       // sub_1409d4270
-    SKD_METHOD bool sub_1409d4400(void* varArgs__p);    // sub_1409d4400
-    SKD_METHOD bool sub_1409d4530(void* outArr__p);     // sub_1409d4530
+    __declspec(noinline) bool sub_1409d4400(void* varArgs__p);    // sub_1409d4400
+    __declspec(noinline) bool sub_1409d4530(void* outArr__p);     // sub_1409d4530
     SKD_METHOD bool sub_1409d4690(void* outArr__p);     // sub_1409d4690
-    SKD_METHOD bool sub_1409d4840(void* out__p);        // sub_1409d4840
+    __declspec(noinline) bool sub_1409d4840(void* out__p);        // sub_1409d4840
     SKD_METHOD bool sub_1409d4b60(void* out__p);        // sub_1409d4b60
     SKD_METHOD char sub_1409d4cc0(void* out__p);        // sub_1409d4cc0
     SKD_METHOD StoryEventArguments* DeletingDtor_ActorValueStoryEventArgConverter(char flags /* src: GUESS (high) */); // sub_1409d4e20

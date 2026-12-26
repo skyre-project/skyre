@@ -136,7 +136,7 @@ struct ScriptEventSourceHolder {
     SKD_METHOD void QueueChangeNotification(int x /* src: GUESS (low) */, void* refBIn__p, int y /* src: GUESS (low) */, void* refAIn__p); // sub_1403f5960
     SKD_METHOD void ForwardRefPairToSubobject(void* refA__p, void* refB__p); // sub_140409900
     SKD_METHOD void SendEquipEvent(void* objSlot__p, int a /* src: GUESS (low) */, short c /* src: GUESS (low) */, int b /* src: GUESS (low) */, char d /* src: GUESS (low) */); // sub_1406c2af0
-    SKD_METHOD void SendRefPairEvent(void* refA__p, void* refB__p, short shortVal /* src: GUESS (low) */, char byteVal /* src: GUESS (low) */); // sub_1405bf000
+    __declspec(noinline) void SendRefPairEvent(void* refA__p, void* refB__p, short shortVal /* src: GUESS (low) */, char byteVal /* src: GUESS (low) */); // sub_1405bf000
 };
 
 static_assert(sizeof(ScriptEventSourceHolder) == 0x1290, "ScriptEventSourceHolder layout");

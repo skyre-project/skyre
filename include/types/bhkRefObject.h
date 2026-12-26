@@ -109,7 +109,7 @@ struct bhkRefObject : public NiObject {
     SKD_METHOD void SetCollisionEnabled(char set);      // sub_1405266e0
     SKD_METHOD bhkRefObject* Construct();               // sub_141082510
     SKD_METHOD __int64 SetTransform(void* transform /* src: GUESS (medium) */); // sub_1410873f0
-    SKD_METHOD void SetPosition(void* arg /* src: GUESS (low) (value forwarded to SetPosition) */); // sub_141087480
+    __declspec(noinline) void SetPosition(void* arg /* src: GUESS (low) (value forwarded to SetPosition) */); // sub_141087480
     SKD_METHOD void* GetTransform(float* dst /* src: GUESS (medium) */); // sub_1410b1940
     SKD_METHOD void ExportTransformToWorld(float* out /* src: GUESS (high) */); // sub_140805070
     SKD_METHOD void** Destruct_141082540();             // sub_141082540

@@ -82,7 +82,7 @@ struct TagScope_140ece650 {
     ~TagScope_140ece650() { core1_tlsAllocTag = old; }
 };
 }
-extern "C" long long BSResource_RegisterPathHash(void* pool /* src: GUESS (low) */, long long key /* src: GUESS (low) */);
+extern "C" long long BSResource_RegisterPathHash(void* pool /* src: GUESS (low) */, long long key /* src: GUESS (low) */) throw(...);
 namespace {
 // Struct_140ece7f0_globalState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ece7f0_globalState {

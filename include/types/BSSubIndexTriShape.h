@@ -121,7 +121,7 @@ struct BSSubIndexTriShape : public BSTriShape {
     virtual bool RegisterStreamables(NiStream* kStream /* name src: FO4_PDB */) override; // slot 01A  retail: sub_140ff6320
     virtual SKD_METHOD void SaveBinary(NiStream* stream) override; // slot 01B  sub_140ff6330
     virtual bool IsEqual(NiObject* object) override;    // slot 01C  retail: sub_140ff6470
-    virtual SKD_METHOD void OnVisible(NiCullingProcess* process /* src: GUESS (medium) */, int32_t alphaGroupIndex /* src: COMMONLIB (a_alphaGroupIndex) */) override; // slot 034  sub_140ff6990
+    virtual __declspec(noinline) void OnVisible(NiCullingProcess* process /* src: GUESS (medium) */, int32_t alphaGroupIndex /* src: COMMONLIB (a_alphaGroupIndex) */) override; // slot 034  sub_140ff6990
 
     // flat union member was: const BSSubIndexTriShape_vtbl* vtbl;          // classhdr: vtable access
 

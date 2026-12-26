@@ -29,7 +29,7 @@ struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* NiExtraData_SetName(NiExtraData* a /* src: GUESS (low) */, void* /* src: GUESS (low) */);
 extern "C" char vtbl_141a6f958[];
-extern "C" NiExtraData* NiExtraData_ctor_f9aa0(NiExtraData* self, void* nameSlot);
+extern "C" NiExtraData* NiExtraData_ctor_f9aa0(NiExtraData* self, void* nameSlot) throw(...);
 // 140ef9b50
 namespace {
 // Struct_140ff1a70_Bound_d: the fields this code uses; src: SHAPE (9 accesses, class not known)

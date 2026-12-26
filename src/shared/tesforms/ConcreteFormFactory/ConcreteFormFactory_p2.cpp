@@ -146,7 +146,7 @@ struct SpellItemT : SpellItemBases {
 };
 
 }
-extern "C" void BGSKeyword_ctor(void*);  // 140391f50
+extern "C" void BGSKeyword_ctor(void*) throw(...);  // 140391f50
 extern "C" char vtbl_14181d4e0[];
 struct BGSStoryManagerNodeBase;
 namespace {

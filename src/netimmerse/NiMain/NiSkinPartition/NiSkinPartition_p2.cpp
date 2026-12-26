@@ -12,7 +12,7 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 extern "C" void NiSkinPartition_Partition_ReleaseBuffers(void*);  // 140f074d0
 struct NiObject;
-extern "C" NiObject* NiObject_ctor(NiObject*);  // 140edcbc0
+extern "C" NiObject* NiObject_ctor(NiObject*) throw(...);  // 140edcbc0
 extern "C" char vtbl_141a4bb08[];
 namespace {
 struct Obj {

@@ -100,7 +100,7 @@ struct BSBehaviorGraphExtraData : public NiExtraData {
     SKD_METHOD void Destruct();                         // sub_140feb230
     SKD_METHOD BSBehaviorGraphExtraData* DeletingDtor(char flags);       // sub_140feb310
     static SKD_METHOD BSBehaviorGraphExtraData* CreateObject(); // sub_140feb1a0
-    static SKD_METHOD void* Create();                   // sub_140feb280
+    static __declspec(noinline) void* Create();                   // sub_140feb280
 };
 
 static_assert(sizeof(BSBehaviorGraphExtraData) == 0x28, "BSBehaviorGraphExtraData layout");

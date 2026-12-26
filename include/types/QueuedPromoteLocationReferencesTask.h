@@ -32,7 +32,7 @@ static_assert(sizeof(QueuedPromoteLocationReferencesTask_vtbl) == 0x48, "QueuedP
 struct QueuedPromoteLocationReferencesTask : public QueuedPromoteReferencesTask {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~QueuedPromoteLocationReferencesTask(); // slot 000
-    virtual SKD_METHOD void Run() override;             // slot 001  sub_14029dff0
+    virtual __declspec(noinline) void Run() override;             // slot 001  sub_14029dff0
     virtual void Finish() override;                     // slot 002  retail: sub_14029cf70
 
     // flat union member was: const QueuedPromoteLocationReferencesTask_vtbl* vtbl; // classhdr: vtable access

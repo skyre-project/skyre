@@ -30,7 +30,7 @@ static_assert(sizeof(BGSTextureModel_vtbl) == 0x38, "BGSTextureModel vtable");
 struct BGSTextureModel : public TESModel {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BGSTextureModel();                  // slot 000
-    virtual SKD_METHOD uint64_t* SetModel(const char* apModel /* name src: FO4_PDB */) override; // slot 005  sub_1401dbae0
+    virtual __declspec(noinline) uint64_t* SetModel(const char* apModel /* name src: FO4_PDB */) override; // slot 005  sub_1401dbae0
 
     // flat union member was: const BGSTextureModel_vtbl* vtbl;             // classhdr: vtable access
 

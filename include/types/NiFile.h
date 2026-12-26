@@ -60,7 +60,7 @@ struct NiFile : public NiBinaryStream {
     SKD_METHOD NiFile* Construct_140eadb20(const char* path /* src: GUESS (medium) */, int mode /* src: GUESS (medium) */, unsigned int id /* src: GUESS (medium) */); // sub_140eadb20
     SKD_METHOD void Destruct();                         // sub_140eadbf0
     SKD_METHOD unsigned DiskRead(void* buf /* src: GUESS (high) */, unsigned n /* src: GUESS (high) */); // sub_140eadda0
-    SKD_METHOD bool Flush();                            // sub_140eade30
+    __declspec(noinline) bool Flush();                            // sub_140eade30
     SKD_METHOD unsigned int FileRead(char* dst /* src: GUESS (medium) */, unsigned int n /* src: GUESS (medium) */);     // sub_140eadf00
     SKD_METHOD int FileWrite(char* src /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_140eadff0
     SKD_METHOD unsigned int good_140eaf5b0();           // sub_140eaf5b0

@@ -69,7 +69,7 @@ struct Struct_141490830_self {
 };
 static_assert(sizeof(Struct_141490830_self) == 0x10, "Struct_141490830_self layout");
 }
-extern "C" void BSScript_Object_IncRef(void*);  // 14148eeb0
+extern "C" void BSScript_Object_IncRef(void*) throw(...);  // 14148eeb0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 // retail module TLS +0x768 (same name as module_tls_alloc_fields.h)
 namespace {
