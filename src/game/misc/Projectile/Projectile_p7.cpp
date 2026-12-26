@@ -9,7 +9,7 @@
 #include "types/bhkRefObject.h"
 #include "types/NiAVObject.h"
 #include "types/BSFadeNode.h"
-#include "types/ProjectileImpactData.h"
+#include "types/Projectile__ImpactData.h"
 #include "types/ProjectileImpactRecord.h"
 #include "types/TES.h"
 #include "types/bhkShape.h"
@@ -208,7 +208,7 @@ bool Projectile::HandleNew3D(BSFadeNode* target /* src: GUESS (low) */) {
 // actor (form type 0x3e) is not in a state mode 0x1d and its +0x1f8 sub-object has +0x2e8 set, or
 // when kind 0x11 and the global setting resolves; else look up the record and trigger
 // sub_1403226f0 (BGSMaterialType::GetMaterialType) with its id (or an override index).
-BGSMaterialType* Projectile::GetMaterialAtImpact(ProjectileImpactData* unused /* src: GUESS (low) */, ProjectileImpactRecord* record /* src: GUESS (medium) */, int overrideIndex /* src: GUESS (medium) */) {
+BGSMaterialType* Projectile::GetMaterialAtImpact(Projectile__ImpactData* unused /* src: GUESS (low) */, ProjectileImpactRecord* record /* src: GUESS (medium) */, int overrideIndex /* src: GUESS (medium) */) {
     SKD_FN(1407ff170);
     TESObjectREFR* self /* src: GUESS (medium) */ = this;
     if (!record) return nullptr;
