@@ -7247,7 +7247,7 @@ void Actor::EquipObject(TESForm* item /* src: GUESS (medium) */, Struct_1406de92
     }
 
 check_count:
-    InventoryChanges* inv = (InventoryChanges*)this->MakeInventoryChanges();  // src: GUESS (medium)
+    InventoryChanges* inv = this->MakeInventoryChanges();  // src: GUESS (medium)
     int itemCount = inv->GetObjectCount(item);  // src: GUESS (medium)
 
     if ((unsigned char)(item->formType - 0x29) > 1u) {

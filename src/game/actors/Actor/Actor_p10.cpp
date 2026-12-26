@@ -1702,7 +1702,7 @@ void Actor::ProcessActivateRef(TESObjectREFR* ref) {
             player->TrespassAlarm(ref, (char*)ref->GetOwner(), -1);
         ref->AddLockChange();
     } else if (baseType == FormType::kContainer) {
-        InventoryChanges* const inventory = (InventoryChanges*)ref->MakeInventoryChanges();
+        InventoryChanges* const inventory = ref->MakeInventoryChanges();
         const unsigned char isOwner = TESObjectREFR_IsAnOwner(ref, this, 1, 0);
         InventoryChanges_RemoveAllItems(inventory, this, this, isOwner, 0, 1, 0);
     } else if (baseType == FormType::kStatic || baseType == FormType::kFurniture) {

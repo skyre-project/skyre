@@ -2704,7 +2704,7 @@ L810:
                 }
             }
             if ((long long)this->currentProcess) {
-                void** o = this->MakeInventoryChanges();
+                InventoryChanges* o = this->MakeInventoryChanges();
                 long long* res = InventoryChanges_GetWornItem((InventoryChanges*)o, this->race->data.shieldObject, 1, 0, 0);
                 if (res) AIProcess_Set3DUpdateFlag(this->currentProcess, (void*)1);
             }

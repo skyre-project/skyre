@@ -3542,7 +3542,7 @@ void PlayerCharacter::RemovePerk_1407619f0(BGSPerk* perk /* src: GUESS (high) */
 
     PlayerCharacter* mgr = g_pPlayer;
     mgr->OnArmorActorValueChanged();
-    void** unk = g_pPlayer->MakeInventoryChanges();
+    InventoryChanges* unk = g_pPlayer->MakeInventoryChanges();
     if (unk)
         sub_14023e450((char*)unk);
 }

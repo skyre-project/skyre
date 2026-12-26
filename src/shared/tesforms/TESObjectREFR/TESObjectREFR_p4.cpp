@@ -266,7 +266,7 @@ void TESObjectREFR::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (medium) */) {
 
     if (flags & 0x8000020) {
         BaseExtraList_RemoveExtraByType_0x15((char*)&this->extraList);
-        void** holder = this->MakeInventoryChanges();
+        InventoryChanges* holder = this->MakeInventoryChanges();
         if (holder) {
             InventoryChanges_LoadGame(holder, (char*)buf);
         } else {

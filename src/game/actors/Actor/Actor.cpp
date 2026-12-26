@@ -2649,7 +2649,7 @@ struct LockGuard {
     ~LockGuard() { if (lock) BSReadWriteLock_UnlockForRead((long long*)lock); }
 };
 }
-extern "C" void** TESObjectREFR_MakeInventoryChanges(TESObjectREFR* self);  // 14022b2e0
+extern "C" InventoryChanges* TESObjectREFR_MakeInventoryChanges(TESObjectREFR* self);  // 14022b2e0
 extern "C" char* BaseExtraList_GetExtraByType_0x8e(void*);  // 1401648b0
 extern "C" char DAT_1431df320;
 struct Node { void* d; Node* next; };
@@ -5060,7 +5060,7 @@ extern "C" char* BaseExtraList_GetExtraByType_0x47(char* a);  // 140164140
 extern "C" unsigned char ExtraDataList_GetCanNotWear(char* s);  // 1401647c0
 extern "C" TESForm* TESEnchantableForm_GetFormEnchanting(TESBoundObject* self, BaseExtraList* fallback);  // 1401e1fd0
 extern "C" void BipedAnim_RemovePart_184d0(char* p1, void* p2);  // 1402184d0
-extern "C" void InventoryChanges_AddWorn(void** self, char* a2, int a3, Actor* a4, void** a5, unsigned char a6, unsigned char a7, char a8);  // 140231280
+extern "C" void InventoryChanges_AddWorn(InventoryChanges* self, char* a2, int a3, Actor* a4, void** a5, unsigned char a6, unsigned char a7, char a8);  // 140231280
 extern "C" char* TESNPC_GetSkin(void* a1);  // 1403bf580
 extern "C" bool Actor_IsRefractive(Actor* self);  // 1406d4620
 extern "C" bool ActorEquipManager_IsSlotCurrentlyBeingReplaced(void* a, void* b);  // 1406dd5b0
@@ -6098,7 +6098,7 @@ void Actor::AddWornOutfit(TESForm* form /* src: GUESS (high) */, char flag /* sr
     if (form == nullptr)
         return;
 
-    InventoryChanges* nodeSet = (InventoryChanges*)this->MakeInventoryChanges();  // src: GUESS (medium)
+    InventoryChanges* nodeSet = this->MakeInventoryChanges();  // src: GUESS (medium)
     int formIdKey = form->formID;  // src: GUESS (medium)
     ActorOutfitItemNode* bucket = (ActorOutfitItemNode*)nodeSet->entryList;  // src: GUESS (low)
     Actor* target = 0;  // src: GUESS (medium)
@@ -14059,7 +14059,7 @@ bool Actor::AddWornItem(TESBoundObject* item, int count /* src: GUESS (medium) *
     SKD_FN(1406b3650);
     const BipedAnimPointer* const body = (const BipedAnimPointer*)this->GetBiped1(false);
     BGSBipedObjectForm* const places = item->GetBipedModel();
-    void** const inventory = this->MakeInventoryChanges();
+    InventoryChanges* const inventory = this->MakeInventoryChanges();
 
     if (places && body->object) {
         const TESObjectARMO* const skin = (const TESObjectARMO*)TESNPC_GetSkin(this->data.objectReference);
@@ -16910,7 +16910,7 @@ unsigned long long Actor::SetWeaponMagicDrawn(bool flag /* src: GUESS (medium) *
     }
 
     Actor_ResetAIProcessFlags(actor);
-    void** handle = TESObjectREFR_MakeInventoryChanges(actor);  // src: GUESS (low)
+    InventoryChanges* handle = TESObjectREFR_MakeInventoryChanges(actor);  // src: GUESS (low)
     if (handle) {
         sub_14023e450((char*)handle);
     }
