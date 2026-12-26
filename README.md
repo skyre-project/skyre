@@ -15,7 +15,7 @@ code that matches. The rules behind this are in [CONTRIBUTING.md](CONTRIBUTING.m
 ## Progress
 
 <!-- numbers: written by skyre-exe tools/progress.py -->
-**33.0 %** of the 126,744 functions with source are byte-identical, **7.1 %** of the code by size (build of 24 December 2026).
+**38.5 %** of the 126,744 functions with source are byte-identical, **10.4 %** of the code by size (build of 26 December 2026).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="units/progress-dark.svg">
