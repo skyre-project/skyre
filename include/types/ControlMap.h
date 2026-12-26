@@ -25,13 +25,13 @@ struct ControlMap {
     void* controlMap[17];                     // 60  InputContext* [InputContextID::kTotal]
     clib::BSTArray<void> linkedMappings;      // E8  BSTArray<LinkedMapping>
     clib::BSTArray<void> contextPriorityStack; // 100  BSTArray<InputContextID>
-    uint32_t enabledControls;                 // 118  REX::TEnumSet<UEFlag, std::uint32_t>
+    uint32_t contextStackSize;                // 118  // src: GUESS (confidence: high) (Push and pop use it as the element count of the input context array, limit 10) (old: enabledControls)
     unsigned char _pad_11C[0x4];
-    int8_t textEntryCount;                    // 120  std::int8_t
-    bool ignoreKeyboardMouse;                 // 121
-    bool ignoreActivateDisabledEvents;        // 122
+    int8_t enabledControls;                   // 120  first byte of a 32-bit mask  // src: GUESS (confidence: high) (SetUserEventEnabled sets and clears mask bits in this 32-bit word; starts as all ones) (old: textEntryCount)
+    bool unk121;                              // 121
+    bool unk122;                              // 122
     uint8_t pad123;                           // 123  std::uint8_t
-    uint32_t gamePadMapType;                  // 124  REX::TEnumSet<PC_GAMEPAD_TYPE, std::uint32_t>
+    uint32_t storedControls;                  // 124  // src: GUESS (confidence: high) (Takes the same mask bits as 0x120 unless it is 0x80000000, its empty value) (old: gamePadMapType)
     uint8_t textInputCount;                   // 128  std::uint8_t  // src: GUESS (confidence: high) (counted up and down by SetTextEntryMode; typed characters are forwarded while it is above 0)
     unsigned char _pad_129[0x7];
 
@@ -67,10 +67,10 @@ static_assert(offsetof(ControlMap, pad54) == 0x5C, "ControlMap layout");
 static_assert(offsetof(ControlMap, controlMap) == 0x60, "ControlMap layout");
 static_assert(offsetof(ControlMap, linkedMappings) == 0xE8, "ControlMap layout");
 static_assert(offsetof(ControlMap, contextPriorityStack) == 0x100, "ControlMap layout");
-static_assert(offsetof(ControlMap, enabledControls) == 0x118, "ControlMap layout");
-static_assert(offsetof(ControlMap, textEntryCount) == 0x120, "ControlMap layout");
-static_assert(offsetof(ControlMap, ignoreKeyboardMouse) == 0x121, "ControlMap layout");
-static_assert(offsetof(ControlMap, ignoreActivateDisabledEvents) == 0x122, "ControlMap layout");
+static_assert(offsetof(ControlMap, contextStackSize) == 0x118, "ControlMap layout");
+static_assert(offsetof(ControlMap, enabledControls) == 0x120, "ControlMap layout");
+static_assert(offsetof(ControlMap, unk121) == 0x121, "ControlMap layout");
+static_assert(offsetof(ControlMap, unk122) == 0x122, "ControlMap layout");
 static_assert(offsetof(ControlMap, pad123) == 0x123, "ControlMap layout");
-static_assert(offsetof(ControlMap, gamePadMapType) == 0x124, "ControlMap layout");
+static_assert(offsetof(ControlMap, storedControls) == 0x124, "ControlMap layout");
 static_assert(offsetof(ControlMap, textInputCount) == 0x128, "ControlMap layout");

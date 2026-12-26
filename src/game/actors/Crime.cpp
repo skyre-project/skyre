@@ -540,7 +540,7 @@ unsigned char Crime::ShouldCrimeBeRemoved() {
     SKD_FN(1407b7550);
     ActorAlarmRecord* record /* src: GUESS (medium) (the a1 record the function checks) */ = (ActorAlarmRecord*)this;
     unsigned char result = 0;  // src: GUESS (medium)
-    float elapsed = (*(float*)&AITimer_fTimer) - record->timeRemaining;  // src: GUESS (medium)
+    float elapsed = (*(float*)&AITimer_fTimer) - record->startTime;  // src: GUESS (medium)
     if (!(elapsed > 1.0f))
         return result;
     if ((char*)record == ((char*)g_pPlayer->resistArrestCrime) && ((*(unsigned char*)&g_pPlayer->playerFlags.attemptedYieldInCurrentCombat) & 0x40) != 0) {
@@ -552,11 +552,11 @@ unsigned char Crime::ShouldCrimeBeRemoved() {
     if (elapsed >= fKillWitnessesTimerSetting) {
         record->reported = 1;
         TESObjectREFR* actor = 0;  // src: GUESS (medium) [retyped actor -> TESObjectREFR: GUESS (confidence: medium), read off the code]
-        sub_14018ff80(&record->crimeFactionId, &actor);
+        sub_14018ff80(&record->criminalHandle, &actor);
         TESObjectREFR* ref = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(&record->unk08, &ref);
         char event[80];  // src: GUESS (medium)
-        BGSCrimeGoldEvent_ctor(event, ref, actor, (TESForm*)record->timestamp, record->crimeType, record->formId);
+        BGSCrimeGoldEvent_ctor(event, ref, actor, (TESForm*)record->crimeFaction, record->crimeGold, record->crimeType);
         if (Papyrus_Actor_SetRelationshipRank_guard > boot_tls2a08) {
             crt_Init_thread_header(&Papyrus_Actor_SetRelationshipRank_guard);
             if (Papyrus_Actor_SetRelationshipRank_guard == -1) {

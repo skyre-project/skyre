@@ -237,7 +237,7 @@ void Console::CalculateConsolePickRefs() {
     cam->WindowPointToRay(cx, cy, (float*)&pos, (float*)&dir, w, h);
 
     // result array (+0x30) and its count (+0x48) live inside the this object
-    Struct_14090a930_outArr* outArr = (Struct_14090a930_outArr*)&this->opcode;
+    Struct_14090a930_outArr* outArr = (Struct_14090a930_outArr*)&this->pickRefHandles;
     if (outArr->unk00) {
         BSTArrayHeapAllocator_Deallocate((void**)outArr);
         outArr->unk10 = 0;

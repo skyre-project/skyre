@@ -82,8 +82,8 @@ extern "C" long long sub_14016bd10(BaseExtraList* self /* src: GUESS (medium) */
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             ExtraRoomRefDataBlock* newRec = (ExtraRoomRefDataBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
             if (newRec) {
-                newRec->count = 0;
-                newRec->data = 0;
+                newRec->item = 0;
+                newRec->next = 0;
                 newRec->linkedRooms = 0;
                 newRec->unk18 = 0;
                 newRec->isMasterRoom = 0;

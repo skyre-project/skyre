@@ -1111,11 +1111,11 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
         psBytes = (BSPixelShaderState*)(*(void**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);
     }
 
-    Opaque_141548820_v111* v8 = (Opaque_141548820_v111*)psState->unk20;
+    Opaque_141548820_v111* v8 = (Opaque_141548820_v111*)psState->perMaterialBuffer;
     if (v8) {
         void* ctx = BSGraphics_pContext;
         ((void (*)(void*, void*, unsigned int, unsigned int, unsigned int, void*))(*(ID3D11DeviceContext_vtbl**)ctx)->Map)(ctx, v8, 0, 4, 0, &mapped);  // class: GUESS (confidence: medium) (read, not recorded)
-        psState->pixelShaderObject = mapped.pData;
+        psState->perMaterialData = mapped.pData;
         psBytes = (BSPixelShaderState*)(*(void**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);
     }
 
@@ -1132,7 +1132,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
             float f0 = static_cast<BSLightingShaderMaterialEnvmap*>(material)->envMaskTexture ? one : 0.0f;
             unsigned char* ps = (unsigned char*)(*(void**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);
             unsigned int idx = ((Struct_141548820_ps*)ps)->unk55;
-            float* buf = (float*)psState->pixelShaderObject;
+            float* buf = (float*)psState->perMaterialData;
             buf[idx + 1] = f0;
             buf[idx] = static_cast<BSLightingShaderMaterialEnvmap*>(material)->envMapScale;
         }
@@ -1155,7 +1155,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
     case 5:
     case 6: {
         unsigned int idx = psBytes->unk57;
-        float* buf = (float*)psState->pixelShaderObject;
+        float* buf = (float*)psState->perMaterialData;
         float f2 = ((Struct_141548820_material*)material)->unkA8;
         float f1 = ((Struct_141548820_material*)material)->unkA4;
         float f0 = ((Struct_141548820_material*)material)->unkA0;
@@ -1171,7 +1171,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
             float f1 = static_cast<BSLightingShaderMaterialParallaxOcc*>(material)->parallaxOccMaxPasses;
             unsigned int idx = ((Struct_141548820_ps*)ps)->unk56;
             float f0 = static_cast<BSLightingShaderMaterialParallaxOcc*>(material)->parallaxOccScale;
-            float* buf = (float*)psState->pixelShaderObject;
+            float* buf = (float*)psState->perMaterialData;
             buf[idx + 1] = f1;
             buf[idx] = f0;
         }
@@ -1181,7 +1181,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
     case 19: {
         float f2 = g_BSLightingShader_SetupMaterial_flag ? one : 0.0f;
         unsigned int idx = psBytes->unk58;
-        float* buf = (float*)psState->pixelShaderObject;
+        float* buf = (float*)psState->perMaterialData;
         float f0 = static_cast<BSLightingShaderMaterialLandscape*>(material)->terrainTexOffsetX;
         float f3 = static_cast<BSLightingShaderMaterialLandscape*>(material)->terrainTexFade;
         float f1 = static_cast<BSLightingShaderMaterialLandscape*>(material)->terrainTexOffsetY;
@@ -1256,7 +1256,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
         doTextures = false;
         {
             unsigned char* ps = (unsigned char*)(*(void**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);
-            float* pbuf = (float*)psState->pixelShaderObject;
+            float* pbuf = (float*)psState->perMaterialData;
             float c1 = static_cast<BSLightingShaderMaterialLandscape*>(material)->textureIsSpecPower[1];
             float c3 = static_cast<BSLightingShaderMaterialLandscape*>(material)->textureIsSpecPower[3];
             unsigned int cidx = ((Struct_141548820_ps*)ps)->unk60;
@@ -1269,7 +1269,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
         }
         {
             unsigned char* ps = (unsigned char*)(*(void**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);
-            float* pbuf = (float*)psState->pixelShaderObject;
+            float* pbuf = (float*)psState->perMaterialData;
             float c1 = static_cast<BSLightingShaderMaterialLandscape*>(material)->textureIsSpecPower[5];
             unsigned int cidx = ((Struct_141548820_ps*)ps)->unk61;
             float c0 = static_cast<BSLightingShaderMaterialLandscape*>(material)->textureIsSpecPower[4];
@@ -1280,7 +1280,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
         if ((this->currentRawTechnique & 0x200000) != 0) {
             {
                 unsigned char* ps = (unsigned char*)(*(void**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);
-                float* pbuf = (float*)psState->pixelShaderObject;
+                float* pbuf = (float*)psState->perMaterialData;
                 float c3 = static_cast<BSLightingShaderMaterialLandscape*>(material)->textureIsSnow[3];
                 float c2 = static_cast<BSLightingShaderMaterialLandscape*>(material)->textureIsSnow[2];
                 unsigned int cidx = ((Struct_141548820_ps*)ps)->unk5E;
@@ -1296,7 +1296,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
                 unsigned char* ps = (unsigned char*)(*(void**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);
                 int divVal = iLandscapeMultiNormalTilingFactor_Display;
                 float c1 = static_cast<BSLightingShaderMaterialLandscape*>(material)->textureIsSnow[5];
-                float* pbuf = (float*)psState->pixelShaderObject;
+                float* pbuf = (float*)psState->perMaterialData;
                 unsigned int cidx = ((Struct_141548820_ps*)ps)->unk5F;
                 float c0 = static_cast<BSLightingShaderMaterialLandscape*>(material)->textureIsSnow[4];
                 pbuf[cidx + 1] = c1;
@@ -1312,7 +1312,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
         float f2 = g_BSLightingShader_SetupMaterial_flag ? one : 0.0f;
         float f0 = static_cast<BSLightingShaderMaterialLODLandscape*>(material)->terrainTexOffsetY;
         unsigned int idx = psBytes->unk58;
-        float* buf = (float*)psState->pixelShaderObject;
+        float* buf = (float*)psState->perMaterialData;
         float f3 = (*(float*)&static_cast<BSLightingShaderMaterialLODLandscape*>(material)->unkC0);
         float f1 = static_cast<BSLightingShaderMaterialLODLandscape*>(material)->terrainTexFade;
         buf[idx] = f0;
@@ -1342,7 +1342,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
         sub_14154c9a0(8, (NiSourceTexture*)((*(void**)&static_cast<BSLightingShaderMaterialMultiLayerParallax*>(material)->layerTexture)), material);
         {
             unsigned char* ps = (unsigned char*)(*(void**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);
-            float* buf = (float*)psState->pixelShaderObject;
+            float* buf = (float*)psState->perMaterialData;
             float c3 = static_cast<BSLightingShaderMaterialMultiLayerParallax*>(material)->parallaxInnerLayerVScale;
             float c2 = static_cast<BSLightingShaderMaterialMultiLayerParallax*>(material)->parallaxInnerLayerUScale;
             unsigned int cidx = ((Struct_141548820_ps*)ps)->unk5B;
@@ -1360,7 +1360,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
             unsigned char* ps = (unsigned char*)(*(void**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);
             unsigned int idx = ((Struct_141548820_ps*)ps)->unk55;
             float f0 = static_cast<BSLightingShaderMaterialMultiLayerParallax*>(material)->envmapScale;
-            float* buf = (float*)psState->pixelShaderObject;
+            float* buf = (float*)psState->perMaterialData;
             buf[idx + 1] = f1;
             buf[idx] = f0;
         }
@@ -1368,7 +1368,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
 
     case 14: {
         unsigned int idx = psBytes->unk5A;
-        float* buf = (float*)psState->pixelShaderObject;
+        float* buf = (float*)psState->perMaterialData;
         float f3 = static_cast<BSLightingShaderMaterialSnow*>(material)->sparkleParams.alpha;
         float f2 = static_cast<BSLightingShaderMaterialSnow*>(material)->sparkleParams.blue;
         float f1 = static_cast<BSLightingShaderMaterialSnow*>(material)->sparkleParams.green;
@@ -1409,7 +1409,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
             unsigned char* ps = (unsigned char*)(*(void**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);
             unsigned int idx = ((Struct_141548820_ps*)ps)->unk55;
             float f0 = static_cast<BSLightingShaderMaterialEye*>(material)->envMapScale;
-            float* buf = (float*)psState->pixelShaderObject;
+            float* buf = (float*)psState->perMaterialData;
             buf[idx + 1] = f1;
             buf[idx] = f0;
         }
@@ -1435,7 +1435,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
         float vy = ((Struct_141548820_material*)material)->unk3C * scale;
         float vz = ((Struct_141548820_material*)material)->unk40 * scale;
         unsigned char* ps = (unsigned char*)(*(void**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);
-        float* pbuf = (float*)psState->pixelShaderObject;
+        float* pbuf = (float*)psState->perMaterialData;
         unsigned int cidx = ((Struct_141548820_ps*)ps)->unk59;
         pbuf[cidx] = vx;
         pbuf[cidx + 1] = vy;
@@ -1463,7 +1463,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
     }
 
     if ((this->currentRawTechnique & 0x20000) != 0) {
-        char* pbuf = (char*)psState->pixelShaderObject;
+        char* pbuf = (char*)psState->perMaterialData;
         unsigned int cidx = psState->unk46;
         _mm_storeu_si128((__m128i*)&((Struct_141548820_pbuf*)(&((unsigned int*)pbuf)[cidx]))->unk00[0], _mm_loadu_si128(&_mm_loadu_si128((const __m128i*)g_BSShaderManager_SetDirectionalAmbientColors_float_14)));
     }
@@ -1481,7 +1481,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
             (g_BSGraphics_Renderer_Init_07b70_int) |= 0x1000u;
         }
         unsigned int cidx = psState->unk5C;
-        unsigned int* pbuf = (unsigned int*)psState->pixelShaderObject;
+        unsigned int* pbuf = (unsigned int*)psState->perMaterialData;
         pbuf[cidx] = ((Struct_141548820_material*)material)->unk90;
         pbuf[cidx + 1] = ((Struct_141548820_material*)material)->unk94;
     }
@@ -1499,7 +1499,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
             (g_BSGraphics_Renderer_Init_07b70_int) |= 0x1000u;
         }
         unsigned char* ps = (unsigned char*)(*(void**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);
-        unsigned int* pbuf = (unsigned int*)psState->pixelShaderObject;
+        unsigned int* pbuf = (unsigned int*)psState->perMaterialData;
         unsigned int cidx = ((Struct_141548820_ps*)ps)->unk5C;
         pbuf[cidx] = ((Struct_141548820_material*)material)->unk90;
         pbuf[cidx + 1] = ((Struct_141548820_material*)material)->unk94;
@@ -1528,7 +1528,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
         float f1 = fSnowGeometrySpecPower_Display;
         float f0 = fSnowRimLightIntensity_Display;
         unsigned int cidx = ((Struct_141548820_ps*)ps)->unk62;
-        float* pbuf = (float*)psState->pixelShaderObject;
+        float* pbuf = (float*)psState->perMaterialData;
         pbuf[cidx] = f0;
         pbuf[cidx + 1] = f1;
         pbuf[cidx + 2] = f2;
@@ -1569,7 +1569,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
                            ? _mm_loadu_si128((const __m128i*)&this->skyColor0)
                            : _mm_loadu_si128((const __m128i*)&this->cloudLightRadius);
         unsigned char* ps = (unsigned char*)(*(void**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);
-        unsigned int* pbuf = (unsigned int*)psState->pixelShaderObject;
+        unsigned int* pbuf = (unsigned int*)psState->perMaterialData;
         unsigned int tmp[4];
         _mm_storeu_si128((__m128i*)tmp, v104);
         unsigned int cidx = ((Struct_141548820_ps*)ps)->unk5D;
@@ -1595,7 +1595,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
         }
         __m128i val = g_CharacterLight_Execute_flag ? _mm_loadu_si128(&_mm_loadu_si128((const __m128i*)g_CharacterLight_Execute_float)) : _mm_setzero_si128();
         unsigned int cidx = psState->unk63;
-        char* pbuf = (char*)psState->pixelShaderObject;
+        char* pbuf = (char*)psState->perMaterialData;
         _mm_storeu_si128((__m128i*)&((Struct_141548820_pbuf*)(&((unsigned int*)pbuf)[cidx]))->unk00[0], val);
     }
 
@@ -1604,7 +1604,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
         void* ctx = BSGraphics_pContext;
         ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->Unmap)(ctx, v110, 0);  // class: GUESS (confidence: medium) (read, not recorded)
     }
-    Opaque_141548820_v111* v111 = (Opaque_141548820_v111*)psState->unk20;
+    Opaque_141548820_v111* v111 = (Opaque_141548820_v111*)psState->perMaterialBuffer;
     if (v111) {
         void* ctx = BSGraphics_pContext;
         ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->Unmap)(ctx, v111, 0);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -1616,7 +1616,7 @@ void BSLightingShader::SetupMaterial(BSShaderMaterial* material) {
     }
     {
         void* ctx = BSGraphics_pContext;
-        ((void (*)(void*, unsigned int, unsigned int, void*))(*(ID3D11DeviceContext_vtbl**)ctx)->PSSetConstantBuffers)(ctx, 1, 1, &psState->unk20);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((void (*)(void*, unsigned int, unsigned int, void*))(*(ID3D11DeviceContext_vtbl**)ctx)->PSSetConstantBuffers)(ctx, 1, 1, &psState->perMaterialBuffer);  // class: GUESS (confidence: medium) (read, not recorded)
     }
 }
 
@@ -1761,7 +1761,7 @@ long long BSLightingShader::SetupGeometry(char* pass__p /* src: COMMONLIB (a_cur
     BSUtilities_GetInverseWorldMatrix(world, 0, worldMat);
 
     // material: specular colour * strength, light direction
-    Struct_141549550* mat = (Struct_141549550*)((Struct_141549550_unk38*)(*(char**)(pass->flags ? (char*)pass->lights : (char*)0)))->unk48;  // src: GUESS (medium)
+    Struct_141549550* mat = (Struct_141549550*)((Struct_141549550_unk38*)(*(char**)(pass->numLights ? (char*)pass->lights : (char*)0)))->unk48;  // src: GUESS (medium)
     {
         BSPixelShaderState* pc = (BSPixelShaderState*)g_BSGraphics_SetPixelShader_pBSPixelShaderState;  // src: GUESS (low)
         float* o = (float*)&((Struct_141549550_data_el*)pcb->data)[(unsigned char)(char)pc->unk44];  // src: GUESS (low)

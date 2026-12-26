@@ -197,7 +197,7 @@ unsigned char BSAudioManager::Precache(BSXAudio2GameSound* sound /* src: GUESS (
     // skip sounds already present in the cache map (BSAudioManager::IsInCache)
     if (pIOManager && sound && sound->audioBytes <= this->maxSizeForCachedSound && *(char*)&sound->soundType >= 0 &&
         sound->priority <= 0x80 &&
-        !this->IsInCache((unsigned long long)sound->resourceID.dir | ((unsigned long long)*(unsigned*)sound->resourceID.unk08 << 32))) {
+        !this->IsInCache((unsigned long long)sound->resourceID.fileCRC | ((unsigned long long)*(unsigned*)sound->resourceID.dirCRC << 32))) {
         sound->soundType |= 0x40;  // mark as queued for cache load
         Task* task = new Task((char*)sound, sound->priority > 0x80 ? 4 : 0);  // src: GUESS (medium)
         sound->flags |= 0x1000;  // mark sound as loading

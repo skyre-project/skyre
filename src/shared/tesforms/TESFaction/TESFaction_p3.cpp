@@ -342,7 +342,7 @@ void TESFaction::SetCrimeGoldValue(long long key /* src: GUESS (medium) */, int 
         long long buckets = (long long)table->buckets;  // src: GUESS (medium)
         long long* prev = nullptr;  // src: GUESS (low)
         if (buckets != 0) {
-            unsigned long long bucketIdx = (unsigned int)((int)table->crimeGold - 1) & (unsigned int)keyCopy;  // src: GUESS (medium)
+            unsigned long long bucketIdx = (unsigned int)((int)table->capacity - 1) & (unsigned int)keyCopy;  // src: GUESS (medium)
             long long* node = (long long*)(buckets + bucketIdx * 0x18);  // src: GUESS (low)
             if (*(long long*)(buckets + 0x10 + bucketIdx * 0x18) != 0) {
                 Struct_1403b51a0_cur* cur = nullptr;  // src: GUESS (low)
@@ -371,7 +371,7 @@ void TESFaction::SetCrimeGoldValue(long long key /* src: GUESS (medium) */, int 
                             }
                             nextNode->unk10 = 0;
                         }
-                        table->unk10 = (table->unk10) + 1;
+                        table->freeCount = (table->freeCount) + 1;
                         break;
                     }
                     node = (long long*)((long long*)cur)[2];
@@ -380,7 +380,7 @@ void TESFaction::SetCrimeGoldValue(long long key /* src: GUESS (medium) */, int 
             }
         }
         table = this->crimeGoldMap;
-        if ((int)table->crimeGold == (table->unk10)) {
+        if ((int)table->capacity == (table->freeCount)) {
             if (table != nullptr) {
                 sub_1403b6080(((Struct_1403b51a0_table*)table)->unk08);
                 operator_delete_sized(table, 0x30);
@@ -434,7 +434,7 @@ void TESFaction::ModCrimeGoldValue(TESBoundObject* key, int delta) {
     unsigned int currentGold = 0;  // src: GUESS (medium) value found for key, 0 if absent
     char* buckets = (char*)crimeMap->buckets;  // src: GUESS (medium) bucket array
     if (buckets) {
-        unsigned int bucketIdx = (crimeMap->crimeGold - 1) & keyHash;  // src: GUESS (medium) mask-indexed bucket
+        unsigned int bucketIdx = (crimeMap->capacity - 1) & keyHash;  // src: GUESS (medium) mask-indexed bucket
         Struct_1403b5360_node* node = (Struct_1403b5360_node*)(buckets + bucketIdx * 0x18);  // src: GUESS (medium) current chain node
         if (*(unsigned long long*)(buckets + 0x10 + bucketIdx * 0x18) != 0) {
             do {
@@ -464,7 +464,7 @@ unsigned TESFaction::GetCrimeGoldValue(unsigned long long a2) {
         BSCRC32_CRC_8Bytes(&hash, a2);
         char* rdx = (char*)rdi->buckets;
         if (rdx) {
-            unsigned long long idx = (unsigned long long)(rdi->crimeGold - 1) & (unsigned long long)hash;
+            unsigned long long idx = (unsigned long long)(rdi->capacity - 1) & (unsigned long long)hash;
             Struct_1403b5480_node* node = (Struct_1403b5480_node*)(rdx + idx * 24);
             if (node->unk10) {
                 while (node->unk00 != a2) {

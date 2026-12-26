@@ -35,7 +35,7 @@ int JPEGDecoder::ReadHeader(unsigned int headerOnly /* src: GUESS (low) */) {
     SKD_FN(1405a2c10);
     unsigned int marker;  // src: GUESS (medium)
     JpegInputStream* reader;  // src: GUESS (low)
-    this->hasFrameHeader = 0xFF;
+    this->pendingMarker = 0xFF;
     if (JPEGDecoder_stbi_get_marker(this) != 0xD8) {
         g_LoadJpegImage_a01a0_ptr = "no SOI";
         return 0;
@@ -58,7 +58,7 @@ int JPEGDecoder::ReadHeader(unsigned int headerOnly /* src: GUESS (low) */) {
             goto L14;
     }
     while (1) {
-        reader = (JpegInputStream*)this->vtable;
+        reader = (JpegInputStream*)this->context;
         if (!reader->readCallback)
             break;
         if (((int (*)(void*))reader->eofCallback)(reader->unk28)) {
@@ -77,7 +77,7 @@ L16:
     g_LoadJpegImage_a01a0_ptr = "no SOF";
     return 0;
 L14:
-    this->componentCount = (marker == 0xC2);
+    this->isProgressive = (marker == 0xC2);
     return stbi_jpeg_ProcessFrameHeader(this, headerOnly) != 0;
 }
 
@@ -94,17 +94,17 @@ char JPEGDecoder::stbi__get_marker() {
     char nextByte;  // src: GUESS (medium) byte read inside the 0xFF run loop
 
     // Cached slot is consumed first; a non-0xFF value is returned once and the slot is re-armed.
-    cached = this->hasFrameHeader;
+    cached = this->pendingMarker;
     if (cached != (char)0xFF) {
-        this->hasFrameHeader = (char)0xFF;
+        this->pendingMarker = (char)0xFF;
         return cached;  // src: GUESS (low)
     }
-    state = (Struct_1405a3110_state*)this->vtable;
-    cursor = ((Struct_1405a3110_vtable*)this->vtable)->unkB8;
-    if ((unsigned long long)cursor >= ((Struct_1405a3110_vtable*)this->vtable)->unkC0) {
+    state = (Struct_1405a3110_state*)this->context;
+    cursor = ((Struct_1405a3110_vtable*)this->context)->unkB8;
+    if ((unsigned long long)cursor >= ((Struct_1405a3110_vtable*)this->context)->unkC0) {
         if (!state->unk30)
             return 0xFF;
-        sub_1405a7260(this->vtable);
+        sub_1405a7260(this->context);
         cursor = (char*)state->unkB8;
     }
     byte = *cursor;
@@ -112,12 +112,12 @@ char JPEGDecoder::stbi__get_marker() {
     if (byte == (char)0xFF) {
         // An escaped 0xFF: skip any run of further 0xFF bytes and return the first non-0xFF byte.
         while (1) {
-            state2 = (Struct_1405a3110_state*)this->vtable;
-            cursor2 = ((Struct_1405a3110_vtable*)this->vtable)->unkB8;
-            if ((unsigned long long)cursor2 >= ((Struct_1405a3110_vtable*)this->vtable)->unkC0) {
+            state2 = (Struct_1405a3110_state*)this->context;
+            cursor2 = ((Struct_1405a3110_vtable*)this->context)->unkB8;
+            if ((unsigned long long)cursor2 >= ((Struct_1405a3110_vtable*)this->context)->unkC0) {
                 if (!state2->unk30)
                     return 0;
-                sub_1405a7260(this->vtable);
+                sub_1405a7260(this->context);
                 cursor2 = (char*)state2->unkB8;
             }
             nextByte = *cursor2;

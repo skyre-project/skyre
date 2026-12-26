@@ -545,7 +545,7 @@ char Actor::MurderAlarm(TESForm* killer) {
             sub_1406bfb70(stats, &tmp);
         }
         TESFaction* faction = (TESFaction*)Actor_GetCrimeTrackingFaction(this);  // src: GUESS (medium) [retyped faction -> TESFaction: GUESS (confidence: medium), read off the code]
-        crime->victimActor = faction;
+        crime->crimeFaction = faction;
         unsigned victimHandle = crime->victimHandle;  // src: GUESS (medium)
         Opaque_140683550_victimRef* victimRef = nullptr;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&victimHandle, (char**)&victimRef);
@@ -592,7 +592,7 @@ char Actor::MurderAlarm(TESForm* killer) {
                         (int)w->Actor::RequestDetectionLevel((Actor*)Player(), 3) > 0) {
                         if ((w->boolBits >> 0x1e) & 1) {
                             faction = (TESFaction*)Actor_GetCrimeTrackingFaction(w);
-                            crime->victimActor = faction;
+                            crime->crimeFaction = faction;
                             factionSet = true;
                         } else {
                             chosen = (TESFaction*)Actor_GetCrimeTrackingFaction(w);
@@ -619,7 +619,7 @@ char Actor::MurderAlarm(TESForm* killer) {
                 }
                 RefRelease((char*)w);
             }
-            if (chosen && !factionSet) crime->victimActor = chosen;
+            if (chosen && !factionSet) crime->crimeFaction = chosen;
             RefRelease(ctx.victim);
             RefRelease(ctx.criminal);
             if (witnesses.data) {
@@ -635,7 +635,7 @@ char Actor::MurderAlarm(TESForm* killer) {
         if (alarm) {
             Actor_AddFactionMajorCrime(this, 1);
             Actor_AddCrimeTrackingFactionCrimeGold(this, (char*)crime);
-            TESFaction* fac = (TESFaction*)crime->victimActor;  // src: GUESS (medium)
+            TESFaction* fac = (TESFaction*)crime->crimeFaction;  // src: GUESS (medium)
             if (fac) {
                 TESFaction_SetPCAnEnemy(fac, 1);
                 AIProcess_SetEndAlarm(*(char**)(Player() + 0xf8), 0);

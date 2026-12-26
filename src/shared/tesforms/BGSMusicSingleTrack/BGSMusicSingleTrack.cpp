@@ -160,8 +160,8 @@ BGSMusicSingleTrack* BGSMusicSingleTrack::Construct_140325f50() {
     __assume(this != nullptr);
     BasePart* basePart = new ((char*)this) BasePart();  // src: GUESS (medium)
     *(void***)this = &vtbl_141833c08;
-    *(uint64_t*)&this->trackID.dir = 0;  // trackID
-    *(uint64_t*)&this->trackID.unk08 = 0;
+    *(uint64_t*)&this->trackID.fileCRC = 0;  // trackID
+    *(uint64_t*)&this->trackID.dirCRC = 0;
     *(uint64_t*)&this->finaleID.ext = 0;
 
     // cuePoints BSTArray at +0x38; its inner buffer/alloc sits at +0x10 from there
@@ -181,8 +181,8 @@ BGSMusicSingleTrack* BGSMusicSingleTrack::Construct_140325f50() {
     *(uint8_t*)&this->trackHandle.assumeSuccess = 0;
     this->trackHandle.state = 0;
     this->finaleSoundHandle = 0xFFFFFFFF;
-    this->finaleHandle.unk00 = 0;  // finaleHandle
-    this->finaleHandle.unk04 = 0;
+    this->unk78.unk00 = 0;  // finaleHandle
+    this->unk78.unk04 = 0;
 
     (void)basePart;
     (void)cuePointsAlloc;
@@ -237,7 +237,7 @@ bool BGSMusicSingleTrack::Load_140326090(TESFile* mod) {
                 if (mod->ReadData(source, 0x104u)) {
                     path2.ptr = BSResource_PrepareName(path2.buf, 0x104u, source, "music\\");
                     ResourceID* res = (ResourceID*)BSResource_ID_ctor((long long*)&id2, path2.ptr);
-                    *(ResourceID*)&this->trackID.dir = *res;
+                    *(ResourceID*)&this->trackID.fileCRC = *res;
                 }
                 break;
 
@@ -245,7 +245,7 @@ bool BGSMusicSingleTrack::Load_140326090(TESFile* mod) {
                 if (mod->ReadData(source, 0x104u)) {
                     path1.ptr = BSResource_PrepareName(path1.buf, 0x104u, source, "music\\");
                     ResourceID* res = (ResourceID*)BSResource_ID_ctor((long long*)&id1, path1.ptr);
-                    *(ResourceID*)&this->finaleID.dir = *res;
+                    *(ResourceID*)&this->finaleID.fileCRC = *res;
                 }
                 break;
 
@@ -366,7 +366,7 @@ long long BGSMusicSingleTrack::DoUpdate_1403264b0() {
                     float* cueTimes2 = (float*)this->cuePoints.data;  // src: GUESS (medium)
                     nextCueTime = BSAudioUtil_SecondsToMilliseconds(cueTimes2[this->nextCuePoint]);
                     if (playbackPos >= nextCueTime || (returnValue = nextCueTime - playbackPos, (unsigned)returnValue < 0x32)) {
-                        if (this->cuePoints.size && this->finaleID.dir) {
+                        if (this->cuePoints.size && this->finaleID.fileCRC) {
                             unsigned short fadeOutVol = BSAudioUtil_ClampFadeTimeSeconds(*(float*)fMusicFinaleCrossFadeTimeOut_Audio);  // src: GUESS (low)
                             BSSoundHandle_FadeOutAndRelease((int*)&this->trackHandle, fadeOutVol);
                             unsigned short fadeInVol = BSAudioUtil_ClampFadeTimeSeconds(*(float*)fMusicFinaleCrossFadeTimeIn_Audio);  // src: GUESS (low)

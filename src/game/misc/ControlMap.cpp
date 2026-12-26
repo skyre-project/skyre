@@ -502,7 +502,7 @@ void ControlMap::PushInputContext(int aeNewActiveContext /* name src: FO4_PDB */
     SKD_FN(140cef8a0);
   int contextIdRef = aeNewActiveContext;   // address taken for sub_140cf2a40 (src: GUESS (low))
   int contextIdCopy = aeNewActiveContext;  // value stored into the array below (src: GUESS (low))
-  unsigned count = this->enabledControls;  // src: GUESS (medium) (bounded by 10)
+  unsigned count = this->contextStackSize;  // src: GUESS (medium) (bounded by 10)
   if (count < 10 && aeNewActiveContext < 0x12) {  // 0x12 == InputContextID::kTotal
     if (count == 0)
       goto LABEL_8;
@@ -517,7 +517,7 @@ LABEL_8:
       void* allocator[4];  // src: GUESS (low)
       allocator[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
       allocator[1] = &this->contextPriorityStack.capacity;
-      unsigned slot = BSTArrayBase_AddUninitialized(&this->enabledControls, allocator,  // src: GUESS (low)
+      unsigned slot = BSTArrayBase_AddUninitialized(&this->contextStackSize, allocator,  // src: GUESS (low)
                                     this->contextPriorityStack.size, 4u);
       if (slot != 0xFFFFFFFFu)
         ((*(int**)&this->contextPriorityStack.capacity))[slot] = contextIdCopy;
@@ -537,8 +537,8 @@ unsigned int ControlMap::PopInputContext(int aeContext /* name src: FO4_PDB */) 
     int count;  // src: GUESS (medium)
 
     // Scan from the last element backwards; +0x108 holds the array data pointer.
-    if (this->enabledControls)
-        cursor = (int*)*(char**)&this->contextPriorityStack.capacity + (unsigned)((int)this->enabledControls - 1);
+    if (this->contextStackSize)
+        cursor = (int*)*(char**)&this->contextPriorityStack.capacity + (unsigned)((int)this->contextStackSize - 1);
     else
         cursor = nullptr;
 
@@ -546,7 +546,7 @@ unsigned int ControlMap::PopInputContext(int aeContext /* name src: FO4_PDB */) 
         keepGoing = false;
         if (!removed) {
             flags |= 1u;
-            if (this->enabledControls)
+            if (this->contextStackSize)
                 endEntry = (int*)(*(char**)&this->contextPriorityStack.capacity - 4);
             else
                 endEntry = nullptr;
@@ -562,18 +562,18 @@ unsigned int ControlMap::PopInputContext(int aeContext /* name src: FO4_PDB */) 
             continue;
         }
         data = *(char**)&this->contextPriorityStack.capacity;
-        count = this->enabledControls;
+        count = this->contextStackSize;
         if (count != 1) {
             // Shift the tail down over the match, then drop the count.
             int idx = ((char*)cursor - data) >> 2;  // src: GUESS (medium)
-            BSTArrayBase_MoveItems(&this->enabledControls, data, idx, idx + 1, count - idx - 1, 4);
-            --*(int*)&this->enabledControls;
+            BSTArrayBase_MoveItems(&this->contextStackSize, data, idx, idx + 1, count - idx - 1, 4);
+            --*(int*)&this->contextStackSize;
             removed = 1;
             cursor -= 1;
             continue;
         }
         if (data)
-            this->enabledControls = 0;
+            this->contextStackSize = 0;
         removed = 1;
         cursor -= 1;
     }
@@ -607,7 +607,7 @@ char* ControlMap::Construct_140ceeaa0() {
   void* args[2];  // src: GUESS (medium) -- functor and bound pointer passed to the array reserve
   args[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
   args[1] = (char*)&((ControlMap*)self)->contextPriorityStack.capacity;
-  EHCALL(BSTArrayBase_SetAllocSize((char*)&((ControlMap*)self)->enabledControls, args, *(unsigned*)&((Struct_140ceeaa0_self*)self)->unk110, 0xA, 4));  // src: GUESS (low)
+  EHCALL(BSTArrayBase_SetAllocSize((char*)&((ControlMap*)self)->contextStackSize, args, *(unsigned*)&((Struct_140ceeaa0_self*)self)->unk110, 0xA, 4));  // src: GUESS (low)
   ControlMap_DoLoadControlMapFile(self, sControlsDefinitionFile_value, 7);  // src: GUESS (low)
   ControlMap_LoadRemappingsFromFile(self);  // src: GUESS (low)
   ControlMap_ResolveLinkedMappings(self);  // src: GUESS (low)
@@ -629,9 +629,9 @@ void ControlMap::Destruct_140ceec30() {
     }
     if (*(void**)&self->contextPriorityStack.capacity) {
         BSTArrayHeapAllocator_Deallocate(&self->contextPriorityStack.capacity);
-        self_->enabledControls = 0;
+        self_->contextStackSize = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->enabledControls);
+    BSTArrayBase_dtor_e0ca0(&self->contextStackSize);
     BSTArrayHeapAllocator_dtor(&self->contextPriorityStack.capacity);
     sub_140cf24c0(&self->linkedMappings.capacity);
     sub_140cf26b0(&self->sinks);
@@ -726,14 +726,14 @@ unsigned int ControlMap::IsEventDefined(s64* key /* src: GUESS (medium) */) {
     do {
         if (level >= 3)
             break;
-        int count = self_->enabledControls;                                       // src: GUESS (medium) table entry count
+        int count = self_->contextStackSize;                                       // src: GUESS (medium) table entry count
         int* idx = count ? ARRAY_ELEMENT(int, (*(char**)&self->contextPriorityStack.capacity), (unsigned)(count - 1)) : nullptr; // src: GUESS (medium) current index slot
     LABEL6:
         while (1) {
             bool more = false;     // src: GUESS (low) loop continue flag
             if (!found) {
                 flags |= 1u;
-                long long end = self_->enabledControls ? *(long long*)&self->contextPriorityStack.capacity - 4 : 0; // src: GUESS (low) sentinel bound
+                long long end = self_->contextStackSize ? *(long long*)&self->contextPriorityStack.capacity - 4 : 0; // src: GUESS (low) sentinel bound
                 if (idx != (int*)end)
                     more = true;
             }

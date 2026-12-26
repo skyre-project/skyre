@@ -105,23 +105,23 @@ extern "C" void sub_14082a940(SourceArray* source /* src: GUESS (medium) */,
 
         float score = item->itemScore;  // src: GUESS (medium)
         bool flag;  // src: GUESS (low)
-        if (ctx->handle == 0 || CombatInventory_IsItemEquipped(ctx, item))
+        if (ctx->equippedItemCount == 0 || CombatInventory_IsItemEquipped(ctx, item))
             flag = true;
         else
             flag = false;
 
         float itemValue = item->GetEquipRange();  // src: GUESS (low)
-        float sum = itemValue + ctx->score;  // src: GUESS (low)
+        float sum = itemValue + ctx->attackerTargetExtents;  // src: GUESS (low)
         float extra = flag ? fCombatInventoryMaxRangeEquippedBonus : 0.0f;  // src: GUESS (low)
-        float limit = ctx->maxRange;  // src: GUESS (low)
+        float limit = ctx->effectiveDistanceMin;  // src: GUESS (low)
 
         if (limit > extra + sum) {
             score *= (fCombatInventoryMaxRangeScoreMult * sum) / limit;
         } else {
             float altValue = item->GetMinRange();  // src: GUESS (low)
             if (altValue > 0.0f) {
-                float bias = (flag ? 0.0f : fCombatInventoryMinRangeUnequippedBonus) + ctx->score;  // src: GUESS (low)
-                if (altValue + bias > ctx->minRange)
+                float bias = (flag ? 0.0f : fCombatInventoryMinRangeUnequippedBonus) + ctx->attackerTargetExtents;  // src: GUESS (low)
+                if (altValue + bias > ctx->effectiveDistanceMax)
                     score *= fCombatInventoryMinRangeScoreMult;
             }
         }

@@ -74,15 +74,15 @@ extern "C" int sub_1405a69a0(JPEGDecoder* state /* src: GUESS (medium) */, int m
         return err("expected marker");
 
     case 0xDD:
-        if (ReadBigEndianUInt16((MemoryManager*)state->vtable) != 4)
+        if (ReadBigEndianUInt16((MemoryManager*)state->context) != 4)
             return err("bad DRI len");
-        state->mcusPerRestart = ReadBigEndianUInt16((MemoryManager*)state->vtable);
+        state->mcusPerRestart = ReadBigEndianUInt16((MemoryManager*)state->context);
         return 1;
 
     case 0xDB:
-        remaining = ReadBigEndianUInt16((MemoryManager*)state->vtable) - 2;  // src: GUESS (low)
+        remaining = ReadBigEndianUInt16((MemoryManager*)state->context) - 2;  // src: GUESS (low)
         while (remaining > 0) {
-            int byte = get8((char*)state->vtable);  // src: GUESS (medium)
+            int byte = get8((char*)state->context);  // src: GUESS (medium)
             int precision = byte >> 4;  // src: GUESS (medium)
             int tableId = byte & 15;  // src: GUESS (medium)
             if (precision != 0)
@@ -90,24 +90,24 @@ extern "C" int sub_1405a69a0(JPEGDecoder* state /* src: GUESS (medium) */, int m
             if (tableId > 3)
                 return err("bad DQT table");
             for (int i = 0; i < 64; ++i)
-                *((unsigned char*)state + ((size_t)(unsigned int)tableId << 6) + g_ProcessJpegMarker_data[i] + 0x3488) = get8((char*)state->vtable);
+                *((unsigned char*)state + ((size_t)(unsigned int)tableId << 6) + g_ProcessJpegMarker_data[i] + 0x3488) = get8((char*)state->context);
             remaining -= 65;
         }
         return remaining == 0;  // src: GUESS (low)
 
     case 0xC4:
-        remaining = ReadBigEndianUInt16((MemoryManager*)state->vtable) - 2;  // src: GUESS (low)
+        remaining = ReadBigEndianUInt16((MemoryManager*)state->context) - 2;  // src: GUESS (low)
         while (remaining > 0) {
             unsigned char* huffValues;  // src: GUESS (medium)
             int codeLengths[16];  // src: GUESS (medium)
             int numSymbols = 0;  // src: GUESS (medium)
-            int byte = get8((char*)state->vtable);  // src: GUESS (low)
+            int byte = get8((char*)state->context);  // src: GUESS (low)
             int tableClass = byte >> 4;  // src: GUESS (medium)
             int tableId = byte & 15;  // src: GUESS (medium)
             if (tableClass > 1 || tableId > 3)
                 return err("bad DHT header");
             for (int i = 0; i < 16; ++i) {
-                codeLengths[i] = get8((char*)state->vtable);
+                codeLengths[i] = get8((char*)state->context);
                 numSymbols += codeLengths[i];
             }
             remaining -= 17;
@@ -122,7 +122,7 @@ extern "C" int sub_1405a69a0(JPEGDecoder* state /* src: GUESS (medium) */, int m
                 huffValues = (unsigned char*)&huff_base->unk1E48;
             }
             for (int i = 0; i < numSymbols; ++i)
-                huffValues[i] = get8((char*)state->vtable);
+                huffValues[i] = get8((char*)state->context);
             if (tableClass != 0) {
                 // Build the fast AC lookup table for this table id
                 int16_t* fast_ac = (int16_t*)((char*)&state->unk3588 + ((size_t)(unsigned int)tableId << 10));
@@ -152,8 +152,8 @@ extern "C" int sub_1405a69a0(JPEGDecoder* state /* src: GUESS (medium) */, int m
     }
 
     if ((unsigned int)(marker - 0xE0) <= 0xF || marker == 0xFE) {
-        int n = ReadBigEndianUInt16((MemoryManager*)state->vtable);
-        BufferedStream_Skip_a72d0(state->vtable, n - 2);
+        int n = ReadBigEndianUInt16((MemoryManager*)state->context);
+        BufferedStream_Skip_a72d0(state->context, n - 2);
         return 1;
     }
     return 0;

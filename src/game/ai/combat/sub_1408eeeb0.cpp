@@ -57,9 +57,9 @@ extern "C" char* sub_1408eeeb0(Struct_1408eeeb0_self* self /* src: GUESS (medium
     void* hdr[2];  // src: GUESS (medium) allocator functor + owner pair
     hdr[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     hdr[1] = table;
-    BSTArrayBase_InitialReserve(&table->unk10, hdr, src->flags, 8);
+    BSTArrayBase_InitialReserve(&table->unk10, hdr, src->goalCount, 8);
     hdr[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-    unsigned count = src->flags;  // src: GUESS (medium) pair count
+    unsigned count = src->goalCount;  // src: GUESS (medium) pair count
     if (count) {
         unsigned* it = (unsigned int*)src->goals;  // src: GUESS (medium) source pair cursor
         unsigned* end = it + 2 * count;  // src: GUESS (medium) end of pairs

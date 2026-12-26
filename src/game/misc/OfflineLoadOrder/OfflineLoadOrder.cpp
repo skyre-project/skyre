@@ -527,8 +527,8 @@ __int64 OfflineLoadOrder::Update(float delta /* src: GUESS (low) (passed to ever
     } else {
         MenuPageHost* listObj = this->unk60;  // src: GUESS (medium) (object at 0x60 with a vector-like pair at 0x90/0x98)
         long long tailValue = 0;  // src: GUESS (low) (last element of that vector, or 0 if empty)
-        if (((long long)listObj->childWidget - (long long)listObj->unk90) >> 3)
-            tailValue = *(long long*)((char*)listObj->childWidget - 8);
+        if (((long long)listObj->entriesEnd - (long long)listObj->unk90) >> 3)
+            tailValue = *(long long*)((char*)listObj->entriesEnd - 8);
         sub_1415e5a00(this->unk58, tailValue == 0);
         target = (UI_bottomBar*)this->unk58;
     }

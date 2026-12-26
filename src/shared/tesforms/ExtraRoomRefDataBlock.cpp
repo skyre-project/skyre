@@ -17,21 +17,21 @@ extern "C" void operator_delete_sized(void* p, unsigned long long sz);  // 1415a
 // the current head (sub_14017b8e0 then sized delete 0x10), head = next; finally count = 0.
 void ExtraRoomRefDataBlock::BSSimpleList_ClearNodes() {
     SKD_FN(14017b8e0);
-  Struct_14017b8e0_cursor* cursor = (Struct_14017b8e0_cursor*)this->data;  // src: GUESS (medium) walks the list from the head
+  Struct_14017b8e0_cursor* cursor = (Struct_14017b8e0_cursor*)this->next;  // src: GUESS (medium) walks the list from the head
   if (cursor != nullptr) {
     do {
       char** link = (char**)&cursor->unk08;  // src: GUESS (medium) next pointer of the current node
       cursor = (Struct_14017b8e0_cursor*)*link;
       *link = nullptr;  // detach the next node before freeing the old head
-      ExtraRoomRefDataBlock* oldHead = (ExtraRoomRefDataBlock*)this->data;  // src: GUESS (high) head node being released
+      ExtraRoomRefDataBlock* oldHead = (ExtraRoomRefDataBlock*)this->next;  // src: GUESS (high) head node being released
       if (oldHead != nullptr) {
         EHCALL(oldHead->BSSimpleList_ClearNodes());
         EHCALL(operator_delete_sized(oldHead, 0x10));
       }
-      this->data = cursor;
+      this->next = cursor;
     } while (cursor != nullptr);
-    this->count = 0;  // count = 0
+    this->item = 0;  // count = 0
   } else {
-    this->count = 0;  // count = 0
+    this->item = 0;  // count = 0
   }
 }

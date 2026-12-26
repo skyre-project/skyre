@@ -13,13 +13,13 @@ struct Struct_14154c600;
 
 struct BSShaderPassData {
     unsigned char _pad_0[0x8];
-    Struct_14154c600* owner;                  // 08  // src: GUESS (confidence: medium) +0x8 (old: unk08)
+    Struct_14154c600* owner;                  // 08  // src: GUESS (confidence: medium) +0x8
     void* unk10;                              // 10
     uint32_t unk18;                           // 18  std::uint32_t
     uint8_t unk1C;                            // 1C  std::uint8_t
     unsigned char _pad_1D[0x1];
     int8_t unk1E;                             // 1E  std::int8_t
-    uint8_t flags;                            // 1F  std::uint8_t  // src: GUESS (confidence: medium) +0x1F (old: unk1F)
+    uint8_t numLights;                        // 1F  std::uint8_t  // src: GUESS (confidence: high) (SetLights stores the light count here; QLights returns the array only when above 0) (old: flags)
     unsigned char _pad_20[0x18];
     void* lights;                             // 38  // src: GUESS (confidence: high) (returned by BSRenderPass::QLights when the pass has lights; [0] is read as the sun light)
 };
@@ -30,5 +30,5 @@ static_assert(offsetof(BSShaderPassData, unk10) == 0x10, "BSShaderPassData layou
 static_assert(offsetof(BSShaderPassData, unk18) == 0x18, "BSShaderPassData layout");
 static_assert(offsetof(BSShaderPassData, unk1C) == 0x1C, "BSShaderPassData layout");
 static_assert(offsetof(BSShaderPassData, unk1E) == 0x1E, "BSShaderPassData layout");
-static_assert(offsetof(BSShaderPassData, flags) == 0x1F, "BSShaderPassData layout");
+static_assert(offsetof(BSShaderPassData, numLights) == 0x1F, "BSShaderPassData layout");
 static_assert(offsetof(BSShaderPassData, lights) == 0x38, "BSShaderPassData layout");

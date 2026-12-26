@@ -2640,7 +2640,7 @@ unsigned char NavMeshObstacleManager::PushTask(ObstacleTaskData* task /* src: GU
     TaskPoolQueueState* self = (TaskPoolQueueState*)this;
     BSTasklet tasklet((void*)task);  // src: GUESS (medium)
     char* arrLock = (char*)&self->pendingLock;  // src: GUESS (medium)
-    void** taskArr = &self->pendingTail;  // src: GUESS (medium)
+    void** taskArr = &self->pendingTasks;  // src: GUESS (medium)
     unsigned spinCount = 0;  // src: GUESS (medium)
     unsigned foundIdx = 0;  // src: GUESS (medium)
     unsigned taskCount = 0;  // src: GUESS (medium)
@@ -3054,7 +3054,7 @@ void NavMeshObstacleManager::QueueTasks() {
         unsigned hashKey = **(unsigned**)(elemOff + (char*)self->unk210);  // src: GUESS (medium)
         unsigned hash;  // src: GUESS (medium)
         BSCRC32_CRC_4Bytes(&hash, hashKey);
-        char* buckets = (char*)self->pendingHead;  // src: GUESS (medium)
+        char* buckets = (char*)self->mapEntries;  // src: GUESS (medium)
         if (buckets) {
             Struct_1404cb8f0_node* node = &((Struct_1404cb8f0_node*)buckets)[((unsigned long long)(self->unk1B4 - 1) & hash)];  // src: GUESS (medium)
             bool atEnd = node->unk10 == nullptr;  // src: GUESS (low)
@@ -3080,7 +3080,7 @@ void NavMeshObstacleManager::QueueTasks() {
         ++pendingIdx;
     }
 
-    char* b = (char*)self->pendingHead;  // src: GUESS (medium)
+    char* b = (char*)self->mapEntries;  // src: GUESS (medium)
     char* stop = b ? (char*)&((Struct_1404cb8f0_unk10_el*)b)[self->unk1B4] : 0;  // src: GUESS (medium)
     char* val = 0;  // src: GUESS (medium)
     Struct_1404cb8f0_cur* cur = 0;  // src: GUESS (medium)
@@ -3132,10 +3132,10 @@ void NavMeshObstacleManager::QueueTasks() {
             }
             AllocFunctor_1404cb8f0 f;  // src: GUESS (medium)
             f.vtbl = ((char*)vtbl_1417e16e8);
-            f.arr = &self->pendingTail;
+            f.arr = &self->pendingTasks;
             unsigned slotIdx = ((unsigned (*)(unsigned* size, IAllocatorFunctor_1404cb8f0* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&self->pendingTaskCount, (IAllocatorFunctor_1404cb8f0*)&f, self->unk1E0, 8);  // src: GUESS (medium)
             if (slotIdx != 0xFFFFFFFFu)
-                ((char**)self->pendingTail)[slotIdx] = val;
+                ((char**)self->pendingTasks)[slotIdx] = val;
             _mm_lfence();
             if ((DWORD)self->pendingLock == GetCurrentThreadId()) {
                 if (self->unk20C == 1) {
@@ -3153,7 +3153,7 @@ void NavMeshObstacleManager::QueueTasks() {
         while ((char*)cur < lim && !cur->unk10);
     }
 
-    Struct_1404cb8f0_n* n = (Struct_1404cb8f0_n*)self->pendingHead;  // src: GUESS (medium)
+    Struct_1404cb8f0_n* n = (Struct_1404cb8f0_n*)self->mapEntries;  // src: GUESS (medium)
     if (n) {
         unsigned left = self->unk1B4;  // src: GUESS (low)
         if (left) {

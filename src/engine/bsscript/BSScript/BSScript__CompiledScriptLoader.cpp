@@ -143,7 +143,7 @@ unsigned char BSScript__CompiledScriptLoader::ReadObjects(CompiledScriptObjectTe
         BSScript_UnlinkedTypes_Object_ClearClassInfo(out);
         const char* msg;  // src: GUESS (medium) (error text for the failing read)
         // CompiledScriptLoader::ReadStringIndex: name handle goes to out+0x80
-        if (BSScript_Internal_ReadableStringTable_ReadString(this->readableStringTable, this->scriptStore, &out->states)) {
+        if (BSScript_Internal_ReadableStringTable_ReadString(this->readableStringTable, this->scriptStore, &out->name)) {
             SkyrimScript__Store* s = this->scriptStore;  // src: GUESS (low) (store alias inside the loop)
             unsigned size;  // src: GUESS (medium) (per-object byte size)
             unsigned rd;  // src: GUESS (medium) (raw u32 size read)
@@ -151,7 +151,7 @@ unsigned char BSScript__CompiledScriptLoader::ReadObjects(CompiledScriptObjectTe
                 volatile unsigned sz = rd;  // src: GUESS (low) (byte-swapped copy of rd)
                 if (s->swapBytes) sz = _byteswap_ulong(sz);
                 size = sz;
-                if ((const char*)out->states == *name) {
+                if ((const char*)out->name == *name) {
                     // matching object: parse its body
                     ok = BSScript_CompiledScriptLoader_ReadObject(this, out);
                     found = 1;

@@ -170,9 +170,9 @@ struct Obj {
         *(float*)&((PlayerControls*)a1)->data.prevMoveVec.y = g_PlayerControls_Ctor_float;
         *(float*)&((PlayerControls*)a1)->data.prevLookVec.x = NiPoint2_ZERO;
         *(float*)&((PlayerControls*)a1)->data.prevLookVec.y = g_PlayerControls_Ctor_float;
-        ((PlayerControls*)a1)->data.unk20 = 0;
+        ((PlayerControls*)a1)->data.pendingLookPitchInput = 0;
         *(short*)&((PlayerControls*)a1)->data.autoMove = 0;
-        *(int*)&((PlayerControls*)a1)->data.unk26 = 0;
+        *(int*)&((PlayerControls*)a1)->data.hasUserInput = 0;
         *(short*)&((PlayerControls*)a1)->data.checkHeldStates = 0;
         ((PlayerControls*)a1)->data.remapMode = 0;
     }
@@ -541,9 +541,9 @@ PlayerControls* PlayerControls::Ctor() {
     this->data.prevMoveVec.y = g_PlayerControls_Ctor_float;
     this->data.prevLookVec.x = NiPoint2_ZERO;
     this->data.prevLookVec.y = g_PlayerControls_Ctor_float;
-    this->data.unk20 = 0;
+    this->data.pendingLookPitchInput = 0;
     *(short*)&this->data.autoMove = 0;
-    *(int*)&this->data.unk26 = 0;
+    *(int*)&this->data.hasUserInput = 0;
     *(short*)&this->data.checkHeldStates = 0;
     *(char*)&this->data.remapMode = 0;
 
@@ -651,7 +651,7 @@ __forceinline void ProcessEvents(PlayerControls* self, InputEvent* events) {
         AddAndRemoveHandlers(self);
         const unsigned kMouse = 1;
         if (!*(void**)event->QUserEvent()) continue;  // nothing the player means
-        if (!sub_140cf9840((char*)g_Main_ctor_ptr) || event->device > kMouse) self->data.unk26 = true;
+        if (!sub_140cf9840((char*)g_Main_ctor_ptr) || event->device > kMouse) self->data.hasUserInput = true;
     }
 }
 
@@ -719,7 +719,7 @@ __forceinline bool IsZero(const clib::NiPoint2& vector) { return vector.x == NiP
 BSEventNotifyControl PlayerControls::ProcessEvent(void** events /* src: GUESS (high) */) {
     SKD_FN(1407ad900);
     clib::PlayerControlsData& input = this->data;
-    input.unk26 = false;
+    input.hasUserInput = false;
     input.moveInputVec = {NiPoint2_ZERO, g_PlayerControls_Ctor_float};  // zero
     input.lookInputVec = {NiPoint2_ZERO, g_PlayerControls_Ctor_float};
     if (IsInputIgnored(this)) return BSEventNotifyControl::kContinue;
@@ -733,7 +733,7 @@ BSEventNotifyControl PlayerControls::ProcessEvent(void** events /* src: GUESS (h
     PlayerControls_ProcessLookInput((char*)this, &input.lookInputVec);
     DampenLook(&input.lookInputVec);
     this->HandleMovementInput();
-    input.unk26 = input.unk26 || !IsZero(input.moveInputVec) || !IsZero(input.lookInputVec);
+    input.hasUserInput = input.hasUserInput || !IsZero(input.moveInputVec) || !IsZero(input.lookInputVec);
     input.prevMoveVec = input.moveInputVec;
     input.prevLookVec = input.lookInputVec;
     return BSEventNotifyControl::kContinue;

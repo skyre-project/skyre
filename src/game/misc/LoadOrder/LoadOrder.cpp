@@ -628,8 +628,8 @@ __int64 LoadOrder::UpdateBottomBar(float timeDelta /* src: GUESS (low) */) {
         activeChild = this->unkA8;
     } else {
         MenuPageHost* listB = this->unk60;  // src: GUESS (low)
-        if (((unsigned long long)listB->childWidget - (unsigned long long)listB->unk90) >> 3)
-            lastEntry = (Opaque_1415f6b90_lastEntry*)*(char**)((char*)listB->childWidget - 8);
+        if (((unsigned long long)listB->entriesEnd - (unsigned long long)listB->unk90) >> 3)
+            lastEntry = (Opaque_1415f6b90_lastEntry*)*(char**)((char*)listB->entriesEnd - 8);
         sub_1415e5a00((char*)this->unk58, lastEntry == 0);
         activeChild = (UI_bottomBar*)this->unk58;
     }

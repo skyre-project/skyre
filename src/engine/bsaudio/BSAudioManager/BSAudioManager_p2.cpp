@@ -496,7 +496,7 @@ void BSAudioManager::AddToCache(BSXAudio2GameSound* sound /* src: GUESS (medium)
 
     SpinLockGuard guard((SpinLock*)&CacheSpinLock);  // src: GUESS (medium)
 
-    unsigned long long key = ((unsigned long long)*(unsigned*)&sound->resourceID.unk08 << 32) | sound->resourceID.dir;  // src: GUESS (medium)
+    unsigned long long key = ((unsigned long long)*(unsigned*)&sound->resourceID.dirCRC << 32) | sound->resourceID.fileCRC;  // src: GUESS (medium)
     if (!this->IsInCache(key)) {
         long long ctx[3];  // src: GUESS (medium)
         BSResource_ID_ctor(ctx, str_141b58020);

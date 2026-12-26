@@ -8918,7 +8918,7 @@ char Actor::StealAlarm(TESObjectREFR* a2, TESObjectWEAP* a3, int a4, int a5, cha
 
   v24 = 0;
   if (v11) v24 = Actor_GetCrimeTrackingFaction(v11);
-  v21->victimActor = v24;
+  v21->crimeFaction = v24;
   ProcessLists_AddtoGlobalCrimeList((char*)ProcessLists_pInstance, (char*)v21);
   if (v15 && v15[0x1A] == 0xB) v13 = v15;
   else v14 = (Struct_140681de0_v14*)v15;
@@ -8966,7 +8966,7 @@ L50:
     v30 = (int)v27->RequestDetectionLevel((Actor*)v10, 3) > 0;
     v55 = v30;
   }
-  v21->victimActor = v27->GetCrimeTrackingFaction();
+  v21->crimeFaction = v27->GetCrimeTrackingFaction();
   v31 = false;
   v32 = v27->currentProcess;
   if (v32) v31 = (v32->processLevel == 0);
@@ -9036,7 +9036,7 @@ L64:
     Actor_SayCrimeDialogue((char*)v10, v21->crimeType, (char*)v58, a2, 0x26);
     if (v31 && v55) v27->InitiateAlarm((long long)v21, 0, 1, 0);
     v42 = false;
-    if (v21->victimActor) {
+    if (v21->crimeFaction) {
       v64 = v21->criminalHandle;
       v70 = 0;
       BSPointerHandleManagerInterface_GetSmartPointer_676c0(&v64, (char**)&v70);
@@ -9084,7 +9084,7 @@ L64:
                 Actor_HasFactionThatCaresAboutCrime(v48, v45) && (int)Actor_RequestDetectionLevel(v48, g_pPlayer, 3) > 0) {
               if (((Struct_140681de0_v48*)v48)->unkE8 & 0x40000000) {
                 v45 = Actor_GetCrimeTrackingFaction(v48);
-                v21->victimActor = v45;
+                v21->crimeFaction = v45;
                 v88 = 1;
               } else {
                 v46 = Actor_GetCrimeTrackingFaction(v48);
@@ -9102,7 +9102,7 @@ L64:
           }
           ++v47;
         } while (v47 < v76.cnt);
-        if (v46 && !v88) v21->victimActor = v46;
+        if (v46 && !v88) v21->crimeFaction = v46;
       }
       if (v61) {
         if ((_InterlockedDecrement((volatile long*)(v61 + 0x28)) & 0x3FF) == 0) {
@@ -9120,7 +9120,7 @@ L64:
     }
     if (v55) {
       v27->AddCrimeTrackingFactionCrimeGold((Struct_14068fb70*)v21);
-      if (v21->victimActor) AIProcess_CallforHelp(v10->unkF8, (char*)v10, (char*)v21);
+      if (v21->crimeFaction) AIProcess_CallforHelp(v10->unkF8, (char*)v10, (char*)v21);
     } else if ((char*)v10 == ((char*)TESObjectREFR_pPlayerRefr)) {
       v52 = (TESFaction*)BGSLocation_GetUnreportedCrimeFactionForRef((char*)g_pPlayer);
       if (v52) g_pPlayer->AddStolenItemValue((unsigned long long)v52, v56);
@@ -15334,7 +15334,7 @@ int Actor::UpdateCombat() {
             stamp = combatCtrl->targetHandle;
             handle = stamp;
             if ((this->actorState1.lifeState & 0x1E00000) != 0xC00000
-                && (stamp != hPlayer || (((ControlMap*)ControlMap_pInstance)->textEntryCount & 1))) {
+                && (stamp != hPlayer || (((ControlMap*)ControlMap_pInstance)->enabledControls & 1))) {
                 if (Actor_IsInSittingSleepingState(this, 1)
                     && this->IsInCombat()
                     && !combatCtrl->ignoringCombat
@@ -17968,7 +17968,7 @@ CombatPath* Actor::Create_1408ed2d0(CombatPathDesc* goal__p /* src: GUESS (mediu
     CombatPathDesc* goal = (CombatPathDesc*)goal__p;
     SKD_FN(1408ed2d0);
     unsigned int flags = 0;  // src: GUESS (medium) bit 1 = dest cleanup, bit 0 = req cleanup
-    if ((int)goal->flags == 1) {
+    if ((int)goal->goalCount == 1) {
         // single-goal path: resolve the goal's smart pointer and build directly
         RefGuard_1408ed2d0 g;
         char* out = nullptr;  // src: GUESS (medium)

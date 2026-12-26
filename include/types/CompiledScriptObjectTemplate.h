@@ -12,7 +12,7 @@
 
 struct CompiledScriptObjectTemplate {
     unsigned char _pad_0[0x80];
-    void* states;                             // 80  // src: GUESS (confidence: medium) +0x80 (old: unk80)
+    void* name;                               // 80  // src: GUESS (confidence: high) (Read from the store as the object name and compared with the wanted name) (old: states)
     uint8_t unk88[8];                         // 88  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     uint8_t unk90[8];                         // 90  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 2 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
     uint32_t unk98;                           // 98  std::uint32_t
@@ -38,7 +38,7 @@ struct CompiledScriptObjectTemplate {
 };
 
 static_assert(sizeof(CompiledScriptObjectTemplate) == 0x198, "CompiledScriptObjectTemplate layout");
-static_assert(offsetof(CompiledScriptObjectTemplate, states) == 0x80, "CompiledScriptObjectTemplate layout");
+static_assert(offsetof(CompiledScriptObjectTemplate, name) == 0x80, "CompiledScriptObjectTemplate layout");
 static_assert(offsetof(CompiledScriptObjectTemplate, unk88) == 0x88, "CompiledScriptObjectTemplate layout");
 static_assert(offsetof(CompiledScriptObjectTemplate, unk90) == 0x90, "CompiledScriptObjectTemplate layout");
 static_assert(offsetof(CompiledScriptObjectTemplate, unk98) == 0x98, "CompiledScriptObjectTemplate layout");

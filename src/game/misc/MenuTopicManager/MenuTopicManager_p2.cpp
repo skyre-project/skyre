@@ -412,8 +412,8 @@ L97:
             DialogueSpeakerRecord* v43 = this->lastSelectedDialogue;
             if (v43) {
                 DialogueSoundQueueNode* v44 = v43->topicRecord;
-                if (v44 && v44->next) {
-                    const char* s = (const char*)v44->next->next;
+                if (v44 && v44->unk00) {
+                    const char* s = (const char*)v44->unk00->unk00;
                     DialogueMenuUtils_ShowDialogueText(s ? s : "");
                     goto L115;
                 }

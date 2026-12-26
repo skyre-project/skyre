@@ -49,7 +49,7 @@ void* VecArrayImplementation::DeletingDtor(char flags /* src: GUESS (medium) */)
     VecArrayImplementation* obj /* src: GUESS (high) */ = this;
     VecArrayImplementation* self = obj;  // src: GUESS (medium) object being destroyed
     *(void**)self = VecArrayImplementation_vftable;
-    hkMemoryAllocator* buffer = (hkMemoryAllocator*)self->world;  // src: GUESS (medium) heap buffer pointer
+    hkMemoryAllocator* buffer = (hkMemoryAllocator*)self->allocator;  // src: GUESS (medium) heap buffer pointer
     int capacityFlags = self->capacityAndFlags;  // src: GUESS (medium) bit 31 = external/static buffer
     self->componentCount = 0;
     if (capacityFlags >= 0) {
@@ -83,7 +83,7 @@ __int64 VecArrayImplementation::setSize_140c63930(int count /* src: GUESS (mediu
     int newCount = count * this->stride;  // src: GUESS (medium)
     int capacity = this->capacityAndFlags & 0x3FFFFFFFu;  // src: GUESS (medium)
     if (capacity < newCount) {
-        void*** alloc = (void***)this->world;  // src: GUESS (medium)
+        void*** alloc = (void***)this->allocator;  // src: GUESS (medium)
         int doubled = 2 * capacity;  // src: GUESS (low)
         int reqCount = newCount;  // src: GUESS (low)
         if (newCount < doubled)

@@ -596,7 +596,7 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* a2, float* a3) {
         case 8:
             goto label69;
         case 0xa: {
-            sub_1411d1e20(agent, req, ((MovementPathRecord*)agent->path)->goalIndex - 1);
+            sub_1411d1e20(agent, req, ((MovementPathRecord*)agent->path)->pathNodeCount - 1);
             Struct_1411cd150_p* p = (Struct_1411cd150_p*)*pathPtrAddr;  // src: GUESS (medium) current path
             if (p->unkA8) {
                 PathFollower_SetTargetLocation((char*)&a1->unk88, req, (char*)&(*(unsigned int*)&a1->checkGoalReachedFunctor), zero, (unsigned long long)&a1->checkedParameter);
@@ -782,7 +782,7 @@ unsigned int MovementAgentPathFollowerStandard::GetNextAction(void** ctx /* src:
     MovementPathRecord* pathData = outer->path;  // src: GUESS (low)
     if (!pathData)
         return 0;
-    unsigned recordCount = pathData->goalIndex;  // src: GUESS (medium)
+    unsigned recordCount = pathData->pathNodeCount;  // src: GUESS (medium)
     if (!recordCount)
         return 0;
     unsigned recordIndex = outer->nextNodeWithAction;  // src: GUESS (medium)

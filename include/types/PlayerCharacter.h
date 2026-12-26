@@ -622,7 +622,7 @@ struct PlayerCharacter : public Character {
     float grabDistance;                       // 8E0
     float openCloseActivateTimer;             // 8E4  // src: GUESS (confidence: medium) (set to 5 s on activating an open/close object, counts down to clear its flag)
     uint64_t unk8E8;                          // 8E8  std::uint64_t
-    uint32_t secondsToSleepPerUpdate;         // 8F0  std::uint32_t  // src: FO4_PDB +0x8F0 (old: unk8F0)
+    uint32_t secondsToSleepPerUpdate;         // 8F0  std::uint32_t  // src: FO4_PDB +0x8F0
     uint32_t sleepSeconds;                    // 8F4  std::uint32_t
     BipedAnim* largeBiped;                    // 8F8  BSTSmartPointer<BipedAnim>
     BSFadeNode* firstPerson3D;                // 900  NiPointer<NiNode>
@@ -660,7 +660,7 @@ struct PlayerCharacter : public Character {
     Struct_14073b010* skills;                 // 9C0  PlayerSkills*  (retail code: Struct_14073b010)
     uint32_t autoAimActor;                    // 9C8  ActorHandle
     uint32_t lockedTargetHandle;              // 9CC  RefHandle  // src: GUESS (confidence: high) (target while the dragon ride target lock is on; camera copies it as lock handle)
-    uint64_t unk9D0;                          // 9D0  std::uint64_t
+    uint64_t targetCycleDirection;            // 9D0  std::uint64_t  // src: GUESS (confidence: medium) (set to +1 or -1; the update steps the locked target index that way and clears it)
     NiAVObject* targeted3D;                   // 9D8  NiPointer<NiAVObject>
     CombatGroup* combatGroup;                 // 9E0
     clib::BSTArray<uint32_t> actorsToDisplayOnTheHUDArray; // 9E8  BSTArray<ActorHandle>
@@ -674,7 +674,7 @@ struct PlayerCharacter : public Character {
     uint32_t unkA2C;                          // A2C  std::uint32_t
     uint8_t unkA30[160];                      // A30  std::uint8_t [0xA0]
     uint32_t attackingCombatantCount;         // AD0  std::uint32_t  // src: GUESS (confidence: medium) (counts enemies targeting the player, recently seeing and in attack range)
-    uint32_t activeCombatantCount;            // AD4  std::uint32_t  // src: FO4_PDB +0xAD4 (old: unkAD4)
+    uint32_t activeCombatantCount;            // AD4  std::uint32_t  // src: FO4_PDB +0xAD4
     BGSLocation* currentLocation;             // AD8
     clib::AITimeStamp cachedVelocityTimeStamp; // AE0  AITimeStamp
     float telekinesisDistance;                // AE4
@@ -1198,7 +1198,7 @@ static_assert(offsetof(PlayerCharacter, lastDropAngleMod) == 0x9BC, "PlayerChara
 static_assert(offsetof(PlayerCharacter, skills) == 0x9C0, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, autoAimActor) == 0x9C8, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, lockedTargetHandle) == 0x9CC, "PlayerCharacter layout");
-static_assert(offsetof(PlayerCharacter, unk9D0) == 0x9D0, "PlayerCharacter layout");
+static_assert(offsetof(PlayerCharacter, targetCycleDirection) == 0x9D0, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, targeted3D) == 0x9D8, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, combatGroup) == 0x9E0, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, actorsToDisplayOnTheHUDArray) == 0x9E8, "PlayerCharacter layout");

@@ -688,7 +688,7 @@ void PlayerCharacter::fk03_SetSignFromFlag(uint8_t positive /* src: GUESS (mediu
 // sub_14075d520: stores 2 * a2 - 1 into field at +0x9D0
 void PlayerCharacter::SetSignFromFlag(uint8_t a2) {
     SKD_FN(14075d520);
-    *(int32_t*)&this->unk9D0 = 2 * (uint32_t)a2 - 1;
+    *(int32_t*)&this->targetCycleDirection = 2 * (uint32_t)a2 - 1;
 }
 
 // sub_14075e030  name: PlayerCharacter::Reset  // src: GUESS (confidence: medium) (pops the "WarHorseMode" HUD mode, sets self+0x9d4 to -1, then re-registers menu data)

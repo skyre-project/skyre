@@ -193,14 +193,14 @@ unsigned BSResource__CompressedArchiveStream::Read(char* dst, size_t n, unsigned
     BSTSmartPointer_CompareExchange_c6830(this, &ref);
 
     avail = left;
-    if ((unsigned)(st->unk10 - st->remainingSize) < left)
-        avail = (unsigned)(st->unk10 - st->remainingSize);
+    if ((unsigned)(st->decodedSize - st->bufferOffset) < left)
+        avail = (unsigned)(st->decodedSize - st->bufferOffset);
     if (avail) {
         if (dst) {
-            crt_memcpy_s_0c240(dst, left, blk + st->remainingSize, avail);
+            crt_memcpy_s_0c240(dst, left, blk + st->bufferOffset, avail);
             dst += avail;
         }
-        st->remainingSize += (unsigned)avail;
+        st->bufferOffset += (unsigned)avail;
         copied = avail;
         left -= avail;
     }
@@ -230,7 +230,7 @@ unsigned BSResource__CompressedArchiveStream::Read(char* dst, size_t n, unsigned
         goto commit;
     }
 
-    *(unsigned long long*)&st->remainingSize = 0;
+    *(unsigned long long*)&st->bufferOffset = 0;
     src = cur;
     do {
         slen = span;
@@ -241,7 +241,7 @@ unsigned BSResource__CompressedArchiveStream::Read(char* dst, size_t n, unsigned
             continue;
         pos += slen;
         remain = endPos - pos;
-        st->unk10 = dcap;
+        st->decodedSize = dcap;
         take = left;
         if ((unsigned)dcap < (unsigned)left)
             take = (unsigned)dcap;
@@ -251,13 +251,13 @@ unsigned BSResource__CompressedArchiveStream::Read(char* dst, size_t n, unsigned
                 crt_memcpy_s_0c240(dst, left, blk, take);
                 dst += take;
             }
-            st->remainingSize += (unsigned)take;
+            st->bufferOffset += (unsigned)take;
             copied += take;
             left -= take;
         }
         if (!left)
             break;
-        *(unsigned long long*)&st->remainingSize = 0;
+        *(unsigned long long*)&st->bufferOffset = 0;
         if (slen >= span) {
             unsigned cap = wc->unk20;
             unsigned want = (unsigned)(remain + 0xfff) & 0xfffff000u;

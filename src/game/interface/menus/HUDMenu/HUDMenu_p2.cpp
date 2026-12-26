@@ -691,7 +691,7 @@ unsigned HUDMenu::ProcessMessage_140933180(UIMessage* msg) {
                 }
             }
         }
-        if (!(ControlMap_pInstance->textEntryCount & 1))
+        if (!(ControlMap_pInstance->enabledControls & 1))
             HUDData_GenerateHUDMessage("MovementDisabled", 1);
         // meter pointers are the HUDMenu health/stamina/magicka/shout members
         HUDMeter_SetPercent(this->health, 1);

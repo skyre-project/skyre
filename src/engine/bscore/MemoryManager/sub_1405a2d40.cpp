@@ -33,14 +33,14 @@ extern "C" const char* DAT_143211020;
 
 extern "C" int sub_1405a2d40(JPEGDecoder* self /* src: GUESS (low) */) {
     // reset the per-image pointers and the marker state before parsing
-    self->scanBuffer = 0;
-    self->scanBufferEnd = 0;
-    self->inputStream = 0;
-    self->inputStreamEnd = 0;
-    self->huffmanTable = 0;
-    self->huffmanTableEnd = 0;
-    self->outputBuffer = 0;
-    self->outputBufferEnd = 0;
+    self->component0RawData = 0;
+    self->component0RawCoeff = 0;
+    self->component1RawData = 0;
+    self->component1RawCoeff = 0;
+    self->component2RawData = 0;
+    self->component2RawCoeff = 0;
+    self->component3RawData = 0;
+    self->component3RawCoeff = 0;
     self->mcusPerRestart = 0;
 
     if (!self->ReadHeader(0))
@@ -53,9 +53,9 @@ extern "C" int sub_1405a2d40(JPEGDecoder* self /* src: GUESS (low) */) {
             if (!ParseJpegSOSMarker(self) || !DecodeJpegScan(self))
                 return 0;
 
-            if (self->hasFrameHeader == 0xFF) {
+            if (self->pendingMarker == 0xFF) {
                 while (true) {
-                    JpegInputStream* stream = (JpegInputStream*)self->vtable;  // src: GUESS (medium)
+                    JpegInputStream* stream = (JpegInputStream*)self->context;  // src: GUESS (medium)
                     if (stream->readCallback != nullptr) {
                         if ((((int (*)(void*))stream->eofCallback))(stream->unk28) != 0) {
                             if (stream->bufferPos == 0)
@@ -67,7 +67,7 @@ extern "C" int sub_1405a2d40(JPEGDecoder* self /* src: GUESS (low) */) {
                         goto next_marker;
                     }
 
-                    JpegInputStream* stream2 = (JpegInputStream*)self->vtable;  // src: GUESS (medium)
+                    JpegInputStream* stream2 = (JpegInputStream*)self->context;  // src: GUESS (medium)
                     unsigned char* cur = (unsigned char*)stream2->buffer;  // src: GUESS (medium)
                     unsigned char c;  // src: GUESS (medium)
                     if ((uintptr_t)cur < (uintptr_t)stream2->source) {
@@ -95,20 +95,20 @@ extern "C" int sub_1405a2d40(JPEGDecoder* self /* src: GUESS (low) */) {
 
                     if (c == 0xFF) {
                         // 0xFF followed by a marker byte: store the marker and leave the scan
-                        JpegInputStream* stream3 = (JpegInputStream*)self->vtable;  // src: GUESS (medium)
+                        JpegInputStream* stream3 = (JpegInputStream*)self->context;  // src: GUESS (medium)
                         unsigned char* p = (unsigned char*)stream3->buffer;  // src: GUESS (medium)
                         if ((uintptr_t)p < (uintptr_t)stream3->source) {
                             unsigned char v = *p;  // src: GUESS (medium)
                             stream3->buffer = p + 1;
-                            self->hasFrameHeader = v;
+                            self->pendingMarker = v;
                         } else if (stream3->bufferPos != 0) {
                             sub_1405a7260(stream3);
                             unsigned char* p2 = (unsigned char*)stream3->buffer;  // src: GUESS (medium)
                             unsigned char v = *p2;  // src: GUESS (medium)
                             stream3->buffer = p2 + 1;
-                            self->hasFrameHeader = v;
+                            self->pendingMarker = v;
                         } else {
-                            self->hasFrameHeader = 0;
+                            self->pendingMarker = 0;
                         }
                         break;
                     }
@@ -128,10 +128,10 @@ extern "C" int sub_1405a2d40(JPEGDecoder* self /* src: GUESS (low) */) {
         marker = (unsigned char)JPEGDecoder_stbi_get_marker(self);
     }
 
-    if (self->componentCount != 0) {
+    if (self->isProgressive != 0) {
         // dequantize and IDCT every block of every component
         int n = 0;
-        if (((Struct_1405a2d40_vtable*)self->vtable)->unk08 > 0) {
+        if (((Struct_1405a2d40_vtable*)self->context)->unk08 > 0) {
             Struct_1405a2d40_vtable* comp = (Struct_1405a2d40_vtable*)&self->unk45F0;  // src: GUESS (medium)
             do {
                 int w = (*(int32_t*)((char*)comp - 0x34) + 7) >> 3;  // src: GUESS (medium)
@@ -148,14 +148,14 @@ extern "C" int sub_1405a2d40(JPEGDecoder* self /* src: GUESS (low) */) {
 
                                 int w2 = *(int32_t*)((char*)comp - 0x2c);  // src: GUESS (medium)
                                 char* dst = *(char**)((char*)comp - 0x20) + x_off + (intptr_t)((w2 * j) << 3);  // src: GUESS (medium)
-                                (((void (*)(char*, int, char*))self->userData))(dst, w2, (char*)data);
+                                (((void (*)(char*, int, char*))self->idctBlockKernel))(dst, w2, (char*)data);
                             }
                         }
                     }
                 }
                 ++n;
                 ++comp;
-            } while (n < ((Struct_1405a2d40_vtable*)self->vtable)->unk08);
+            } while (n < ((Struct_1405a2d40_vtable*)self->context)->unk08);
         }
     }
 

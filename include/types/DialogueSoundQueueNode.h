@@ -11,7 +11,7 @@
 
 
 struct DialogueSoundQueueNode {
-    DialogueSoundQueueNode* next;             // 00  // src: GUESS (confidence: medium) +0x0 (old: unk00)
+    DialogueSoundQueueNode* unk00;            // 00
     DialogueSoundQueueNode* nextNode;         // 08  // src: GUESS (confidence: medium) (followed to drop the head node of the speaker's topic list)
     uint32_t unk10;                           // 10  std::uint32_t
     uint32_t unk14;                           // 14  std::uint32_t
@@ -24,7 +24,7 @@ struct DialogueSoundQueueNode {
 };
 
 static_assert(sizeof(DialogueSoundQueueNode) == 0x40, "DialogueSoundQueueNode layout");
-static_assert(offsetof(DialogueSoundQueueNode, next) == 0x00, "DialogueSoundQueueNode layout");
+static_assert(offsetof(DialogueSoundQueueNode, unk00) == 0x00, "DialogueSoundQueueNode layout");
 static_assert(offsetof(DialogueSoundQueueNode, nextNode) == 0x08, "DialogueSoundQueueNode layout");
 static_assert(offsetof(DialogueSoundQueueNode, unk10) == 0x10, "DialogueSoundQueueNode layout");
 static_assert(offsetof(DialogueSoundQueueNode, unk14) == 0x14, "DialogueSoundQueueNode layout");

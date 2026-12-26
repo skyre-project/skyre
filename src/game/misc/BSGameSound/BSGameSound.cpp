@@ -69,9 +69,9 @@ char* BSGameSound::Construct(unsigned int* resourceID /* src: GUESS (high) */) {
     this->beamEnd.z = g_HighProcessData_ctor_float_2;
     this->soundMessageList.head = nullptr;
     this->soundMessageList.tail = nullptr;
-    this->resourceID.dir = resourceID[0];
+    this->resourceID.fileCRC = resourceID[0];
     this->resourceID.ext = resourceID[1];
-    *(unsigned int*)&this->resourceID.unk08 = resourceID[2];
+    *(unsigned int*)&this->resourceID.dirCRC = resourceID[2];
     *(uint64_t*)&this->soundID = 0;
     *(uint64_t*)&this->sourceID = 0;
     // flags = 0x100, durationMilliseconds = 0 (one 64-bit store)
@@ -299,8 +299,8 @@ char BSGameSound::Copy_140cd5910(const BSXAudio2GameSound* src /* src: GUESS (hi
     SKD_FN(140cd5910);
     this->sourceID = src->sourceID;
     this->unk58 = src->unk58;
-    *(uint32_t*)&this->resourceID.unk08 = *(const uint32_t*)&src->resourceID.unk08[0];
-    this->resourceID.dir = src->resourceID.dir;
+    *(uint32_t*)&this->resourceID.dirCRC = *(const uint32_t*)&src->resourceID.dirCRC[0];
+    this->resourceID.fileCRC = src->resourceID.fileCRC;
     this->resourceID.ext = src->resourceID.ext;
 
     // keep this bit 15 (0x8000) while taking only bits 0, 8 from src

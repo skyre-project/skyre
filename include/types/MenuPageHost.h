@@ -15,10 +15,10 @@ struct MenuPageHost {
     void* unk30;                              // 30
     unsigned char _pad_38[0x58];
     int64_t unk90;                            // 90  std::int64_t
-    void* childWidget;                        // 98  // src: GUESS (confidence: medium) +0x98 (old: unk98)
+    void* entriesEnd;                         // 98  // src: GUESS (confidence: medium) (count is (this - value at 0x90) / 8 and the last entry is read just before it) (old: childWidget)
 };
 
 static_assert(sizeof(MenuPageHost) == 0xA0, "MenuPageHost layout");
 static_assert(offsetof(MenuPageHost, unk30) == 0x30, "MenuPageHost layout");
 static_assert(offsetof(MenuPageHost, unk90) == 0x90, "MenuPageHost layout");
-static_assert(offsetof(MenuPageHost, childWidget) == 0x98, "MenuPageHost layout");
+static_assert(offsetof(MenuPageHost, entriesEnd) == 0x98, "MenuPageHost layout");

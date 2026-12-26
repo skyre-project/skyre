@@ -896,7 +896,7 @@ void PlayerCamera::Update() {
 
         Actor* obj1 = (Actor*)(ref1.p);
         if (this->currentState == this->cameraStates[1]) {
-            if (((PlayerControls*)PlayerControls_pInstance)->data.unk26) {
+            if (((PlayerControls*)PlayerControls_pInstance)->data.hasUserInput) {
                 TESCameraState* r = this->PopState();
                 this->SetState(r);
                 *(unsigned*)&this->idleTimer = 0;
@@ -908,7 +908,7 @@ void PlayerCamera::Update() {
             }
         } else if (this->allowAutoVanityMode && PlayerControls_IsPOVSwitchAllowed(PlayerControls_pInstance) && !g_pPlayer->IsOnMount()) {
             float val;
-            if (((PlayerControls*)PlayerControls_pInstance)->data.unk26) {
+            if (((PlayerControls*)PlayerControls_pInstance)->data.hasUserInput) {
                 *(unsigned*)&this->idleTimer = 0;
                 val = 0.0f;
             } else {

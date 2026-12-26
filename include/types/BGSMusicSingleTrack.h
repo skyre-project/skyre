@@ -59,7 +59,7 @@ struct BGSMusicSingleTrack : public BGSMusicTrack {
     void* loopData;                           // 60  LoopData*
     clib::BSSoundHandle trackHandle;          // 68  BSSoundHandle
     uint32_t finaleSoundHandle;               // 74  std::uint32_t  // src: GUESS (confidence: high) (DoFinish gets a sound handle for finaleID into it; DoUpdate fades it in at the cue)
-    clib::BV_BGSMusicSingleTrack_finaleHandle finaleHandle; // 78  BSSoundHandle (view: our accesses)
+    clib::BV_BGSMusicSingleTrack_finaleHandle unk78;        // 78  BSSoundHandle (view: our accesses)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSMusicSingleTrack* Construct_140325f50();           // sub_140325f50
@@ -85,4 +85,4 @@ static_assert(offsetof(BGSMusicSingleTrack, pad5C) == 0x5C, "BGSMusicSingleTrack
 static_assert(offsetof(BGSMusicSingleTrack, loopData) == 0x60, "BGSMusicSingleTrack layout");
 static_assert(offsetof(BGSMusicSingleTrack, trackHandle) == 0x68, "BGSMusicSingleTrack layout");
 static_assert(offsetof(BGSMusicSingleTrack, finaleSoundHandle) == 0x74, "BGSMusicSingleTrack layout");
-static_assert(offsetof(BGSMusicSingleTrack, finaleHandle) == 0x78, "BGSMusicSingleTrack layout");
+static_assert(offsetof(BGSMusicSingleTrack, unk78) == 0x78, "BGSMusicSingleTrack layout");
