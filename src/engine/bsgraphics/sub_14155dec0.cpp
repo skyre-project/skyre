@@ -4,7 +4,7 @@
 #include "types/Struct_14155dec0.h"
 #include "types/BSBatchRenderer.h"
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" void BSBatchRenderer_ClearCache(BSBatchRenderer* self, int flag);  // 14155ec70
+extern "C" void BSBatchRenderer_ClearCache(BSBatchRenderer* self, int flag) throw(...);  // 14155ec70
 
 namespace {
 struct TagScope {
@@ -14,7 +14,7 @@ struct TagScope {
 };
 }
 
-extern "C" void sub_14155dec0(Struct_14155dec0* self /* src: GUESS (high) */) {
+extern "C" void sub_14155dec0(Struct_14155dec0* self /* src: GUESS (high) */) throw(...) {
     TagScope tagScope;  // src: GUESS (medium) restores the TLS alloc tag on exit
     *(void**)&self->unk08 = 0;
     *(void**)&self->unk10 = 0;

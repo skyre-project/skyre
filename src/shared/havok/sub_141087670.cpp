@@ -20,7 +20,7 @@ struct Struct_141087670_self {
 static_assert(sizeof(Struct_141087670_self) == 0x18, "Struct_141087670_self layout");
 }
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
-extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
+extern "C" void bhkWorld_UnlockForRead(char* a) throw(...);  // 14104fcc0
 
 namespace {
 struct Guard {
@@ -41,7 +41,7 @@ struct Guard {
 };
 }
 
-extern "C" void sub_141087670(Struct_141087670_self* self /* src: GUESS (medium) */, char* arg /* src: GUESS (low) */) {
+extern "C" void sub_141087670(Struct_141087670_self* self /* src: GUESS (medium) */, char* arg /* src: GUESS (low) */) throw(...) {
     char* target = (char*)self->unk10;  // src: GUESS (medium)
     if (target) {
         // Guard brackets the calls below; its ctor/dtor bracket the target's lock state.

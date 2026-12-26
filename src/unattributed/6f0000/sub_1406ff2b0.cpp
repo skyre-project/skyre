@@ -31,7 +31,7 @@ extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" void* sub_1407f5750(void*, void*, void*);
+extern "C" void* sub_1407f5750(void*, void*, void*) throw(...);
 namespace {
 struct Obj40 {
     char b[0x40];
@@ -43,7 +43,7 @@ struct Obj40 {
     __declspec(noinline) Obj40(void* a, void* b) { sub_1407f5750(this, a, b); }
 };
 }
-extern "C" void sub_1406ff2b0(Struct_1406ff2b0_self* self /* src: GUESS (low) */, Opaque_1406ff2b0_initA* initA /* src: GUESS (low) */, TESForm* initB /* src: GUESS (low) */) {
+extern "C" void sub_1406ff2b0(Struct_1406ff2b0_self* self /* src: GUESS (low) */, Opaque_1406ff2b0_initA* initA /* src: GUESS (low) */, TESForm* initB /* src: GUESS (low) */) throw(...) {
     Struct_1406ff2b0_owner* owner = self->unk10;  // src: GUESS (medium)
     if (owner && owner->unk3C8 == 0) {
         Obj40* lazy = new Obj40(initA, (void*)initB);  // src: GUESS (medium)

@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140f1ab10_slot) == 0x18, "Struct_140f1ab10_slot layo
 typedef uint64_t u64;
 
 extern "C" unsigned int ComputeStringHashMod513(void* table, const char* str, unsigned int len);  // 140f1adb0
-extern "C" unsigned int NiTPrimitiveArray_T_AddFirstEmpty_1afd0(void* a, void* pv);  // 140f1afd0
+extern "C" unsigned int NiTPrimitiveArray_T_AddFirstEmpty_1afd0(void* a, void* pv) throw(...);  // 140f1afd0
 
 extern "C" u64 DAT_14331dbe0;
 extern "C" u64 DAT_14331dbd8;
@@ -40,7 +40,7 @@ struct TagScope {
 };
 }
 
-extern "C" void sub_140f1ab10(Struct_140f1ab10_table* table /* src: GUESS (medium) string table base */, u64* pv /* src: GUESS (medium) string pointer slot */, u64 len /* src: GUESS (medium) string length */) {
+extern "C" void sub_140f1ab10(Struct_140f1ab10_table* table /* src: GUESS (medium) string table base */, u64* pv /* src: GUESS (medium) string pointer slot */, u64 len /* src: GUESS (medium) string length */) throw(...) {
     TagScope guard(0x3D);  // src: GUESS (high) scoped TLS allocation tag for this insert
     unsigned bucket = ComputeStringHashMod513(table, (const char*)*pv, len);  // src: GUESS (medium) bucket index from hash
     EnterCriticalSection((LPCRITICAL_SECTION)&table->unk3080);

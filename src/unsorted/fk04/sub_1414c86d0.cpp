@@ -31,8 +31,8 @@ struct TagScope {
 
 }  // namespace
 
-extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr) throw(...);  // 140ce11f0
+extern "C" void BSScript_Variable_Cleanup(void* v) throw(...);  // 141491a00
 
 namespace {
 __forceinline Variant::~Variant() {
@@ -40,7 +40,7 @@ __forceinline Variant::~Variant() {
 }
 }  // namespace
 
-extern "C" bool sub_1414c86d0(BSScript__Internal___A0x16aab8a9__ZeroArguments* self, ScrapArray* a2) {
+extern "C" bool sub_1414c86d0(BSScript__Internal___A0x16aab8a9__ZeroArguments* self, ScrapArray* a2) throw(...) {
     (void)((void*)self);
     TagScope scope(0x14);
     Variant* p = a2->data;

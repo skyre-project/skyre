@@ -10,9 +10,9 @@ extern "C" char DAT_141b58020[];
 extern "C" void* DAT_1431e09f0;
 extern "C" bool SplitPathExtension(const char*, void*, void*);  // 140ec10e0
 extern "C" void* BSFixedString_ctor_b0f90(void*, const char*);  // 140eb0f90
-extern "C" void BSFixedString_Release(void*);  // 140eb1100
+extern "C" void BSFixedString_Release(void*) throw(...);  // 140eb1100
 extern "C" char AnimationClipDataSingleton_GetProjectRootBehavior(void*, void*, void*);  // 14053f9d0
-extern "C" bool BShkbUtils_BuildResourcePath(const char*, const void*, void*);  // 140ec0e50
+extern "C" bool BShkbUtils_BuildResourcePath(const char*, const void*, void*) throw(...);  // 140ec0e50
 namespace {
 struct Str {
     void* p;
@@ -25,7 +25,7 @@ struct Hdl {
     ~Hdl() { BSFixedString_Release(&p); }
 };
 }
-extern "C" bool sub_140549370(Opaque_140549370_a* a, Opaque_140549370_b* b, Struct_140be0b90* c) {
+extern "C" bool sub_140549370(Opaque_140549370_a* a, Opaque_140549370_b* b, Struct_140be0b90* c) throw(...) {
     bool found = false;  // src: GUESS (medium) set when the table lookup succeeds
     struct {
         char buf[0x108];

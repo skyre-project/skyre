@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 
 extern "C" unsigned long long sub_140942700(char* a1, char* a2);
-extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p) throw(...);  // 140cf6890
 
 extern "C" char* DAT_1420ad688;
 extern "C" char* DAT_1420ad6a0;

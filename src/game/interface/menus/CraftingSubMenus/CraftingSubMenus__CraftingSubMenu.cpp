@@ -63,7 +63,7 @@ extern "C" void* sub_140947110(void* mem, void* movie);
 extern "C" long long GFxValue_ObjectInterface_Invoke(long long obj, long long ctx, long long, const char* name, long long arg, long long cnt, bool flag);  // 140cf6160
 struct GFxValue;
 extern "C" void GFxValue_ObjectInterface_SetElement(long long obj, long long ctx, int idx, void* out);  // 140cf8100
-extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, GFxValue* t, int* p);  // 140cf6890
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, GFxValue* t, int* p) throw(...);  // 140cf6890
 extern "C" void RefCountImpl_AddRef(void* movie);  // 140cf31e0
 extern "C" void sub_1407b49d0(char* a, char* b);
 extern "C" char DAT_1418ef390[];

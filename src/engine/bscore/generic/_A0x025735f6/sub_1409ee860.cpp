@@ -15,8 +15,8 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" bool BSTArray_T_SetSize(Arr* a, unsigned n);  // 1409d5630
 extern "C" void* BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(unsigned long long* a1, void* a2, void* a3);  // 1409e9e50
 extern "C" unsigned long long* BSScript_Internal_VirtualMachine_GetVariableValue_e9390(unsigned long long* a1, void* a2, char* a3);  // 1409e9390
-extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
-extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
+extern "C" void BSScript_Variable_Cleanup(Variant* v) throw(...);  // 141491a00
+extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src) throw(...);  // 141491b00
 
 namespace {
 struct TagScope {
@@ -56,7 +56,7 @@ struct Event2 {
     char* f10;
 };
 
-extern "C" bool sub_1409ee860(Event2* a1, Arr* a2) {
+extern "C" bool sub_1409ee860(Event2* a1, Arr* a2) throw(...) {
     TagScope scope(0x14);  // src: GUESS (low) RAII tag save/restore
     TESForm* form = nullptr;  // src: GUESS (medium) form matching type 0x12
     unsigned int key = a1->inner->formId;  // src: GUESS (medium) form lookup key

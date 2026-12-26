@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_141305670_a1) == 0x10, "Struct_141305670_a1 layout")
 }
 
 extern "C" void bnet_SharedMutex_lock_shared(void* lock);  // 141382200
-extern "C" void bnet_SharedMutex_unlock_shared(void* lock);  // 141382260
+extern "C" void bnet_SharedMutex_unlock_shared(void* lock) throw(...);  // 141382260
 extern "C" char DAT_141b58020[];
 
 namespace {

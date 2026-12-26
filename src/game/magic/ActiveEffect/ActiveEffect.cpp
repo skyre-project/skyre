@@ -129,7 +129,7 @@ static __forceinline bool test_bit1(unsigned v) {
     return ((unsigned char)(v >> 1) & 1) != 0;
 }
 }
-extern "C" void sub_140419db0(clib::BSSimpleList<void*>* self, void (*cb)(void*, void*), void* arg);
+extern "C" void sub_140419db0(clib::BSSimpleList<void*>* self, void (*cb)(void*, void*), void* arg) throw(...);
 extern "C" void sub_1405bea30(void*, int);
 extern "C" void operator_delete_sized(void*, u64) noexcept;  // 1415a743c
 extern "C" char vtbl_1418f5d20[];

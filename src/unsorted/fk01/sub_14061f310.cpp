@@ -24,7 +24,7 @@ struct TagScope {
 };
 }
 
-extern "C" bool sub_14061f310(NiBinaryStream* a1, BGSLoadGameBuffer* a2) {
+extern "C" bool sub_14061f310(NiBinaryStream* a1, BGSLoadGameBuffer* a2) throw(...) {
     TagScope scope(0x5B);
 
     ((NiFile*)a1)->seek_6(0, kInt32_0);

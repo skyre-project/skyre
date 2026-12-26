@@ -27,7 +27,7 @@ struct Node {
 };
 }
 
-extern "C" void sub_1401c9150(void* self, NodeCallback cb, Opaque_1401c9150_arg* arg) {
+extern "C" void sub_1401c9150(void* self, NodeCallback cb, Opaque_1401c9150_arg* arg) throw(...) {
     Node* head = (Node*)self;  // src: GUESS (medium) chain owner whose val is cleared
     Node* cur = head->next;  // src: GUESS (medium) first node in the chain
     if (cur) {

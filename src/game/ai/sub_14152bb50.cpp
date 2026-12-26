@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_14152bb50_self) == 0x68, "Struct_14152bb50_self layo
 }
 
 // Known name: BSCullingProcess::ProcessObjectArray (comment only; symbol stays sub_140fee650)
-extern "C" void* BSCullingProcess_ProcessObjectArray(void*, void*, void*, unsigned char, char);  // 140fee650
+extern "C" void* BSCullingProcess_ProcessObjectArray(void*, void*, void*, unsigned char, char) throw(...);  // 140fee650
 
 namespace {
 struct TagScope {
@@ -42,7 +42,7 @@ __forceinline TagScope::~TagScope() {
 }
 }
 
-extern "C" void* sub_14152bb50(Struct_14152bb50_self* self /* src: GUESS (medium) */) {
+extern "C" void* sub_14152bb50(Struct_14152bb50_self* self /* src: GUESS (medium) */) throw(...) {
     TagScope tagScope(0x20);  // src: GUESS (high) scope tag 0x20 set for the callee's duration
     void* result = BSCullingProcess_ProcessObjectArray(self->unk30,
                                                        self->unk48,

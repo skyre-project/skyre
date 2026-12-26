@@ -63,9 +63,9 @@ struct IAllocatorFunctor {
 }  // namespace
 
 extern "C" int InventoryEntryData_GetSoulLevel(InventoryEntryData* a1);  // 140228bc0
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 
-extern "C" void sub_140946260(Struct_140946260_a1* a1, Struct_140946260_a2* a2) {
+extern "C" void sub_140946260(Struct_140946260_a1* a1, Struct_140946260_a2* a2) throw(...) {
     if (!a1->unk50) {
         uint32_t count = a1->unk48;
         if (count) {

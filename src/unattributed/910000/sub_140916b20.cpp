@@ -15,7 +15,7 @@ struct IAllocatorFunctor {
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 extern "C" void* Effect_Copy(void* self, void* src);  // 140148150
 
 namespace {
@@ -31,7 +31,7 @@ struct FunctorGuard {
 };
 }
 
-extern "C" unsigned sub_140916b20(clib::BSTArray<void>* self, Rec* src) {
+extern "C" unsigned sub_140916b20(clib::BSTArray<void>* self, Rec* src) throw(...) {
     unsigned idx;  // src: GUESS (medium) (new element index; 0xFFFFFFFF means grow failed)
     {
         FunctorGuard g((char*)self);  // src: GUESS (low) (scoped allocator functor for the grow call)

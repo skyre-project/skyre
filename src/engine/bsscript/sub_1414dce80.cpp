@@ -3,8 +3,8 @@
 // (+0x20) and the parameter-type array (+0x40) under allocation tag 0x17. Returns the second resize's bool result.
 #include "types/Struct_1414a1170.h"
 #include "pex8_common.h"
-extern "C" bool BSTArray_BSFixedString_Resize_cd640(void*, unsigned);  // 1414cd640
-extern "C" bool sub_1414dce80(Struct_1414a1170* self /* src: GUESS (high) */, unsigned paramCount /* src: GUESS (high) */) {
+extern "C" bool BSTArray_BSFixedString_Resize_cd640(void*, unsigned) throw(...);  // 1414cd640
+extern "C" bool sub_1414dce80(Struct_1414a1170* self /* src: GUESS (high) */, unsigned paramCount /* src: GUESS (high) */) throw(...) {
     TagScope s(0x17);
     BSTArray_BSFixedString_Resize_cd640(&self->unk20, paramCount);  // parameter-name array
     return BSTArray_BSFixedString_Resize_cd640(&self->unk40, paramCount);  // parameter-type array; its result is returned

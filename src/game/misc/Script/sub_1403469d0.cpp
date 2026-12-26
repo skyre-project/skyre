@@ -4,7 +4,7 @@
 // destroying each (flag 1) as it is detached, clear list[0], and free the 0x10-byte list header when
 // the deleting flag (bit 0) is set. Returns the list.
 #include "types/Struct_140341fd0.h"
-extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long) throw(...);  // 1415a743c
 extern "C" long long* sub_1403469d0(Struct_140341fd0* list /* src: GUESS (medium) */, unsigned flag /* src: GUESS (medium) */) noexcept {
     long long node = (long long)list->unk08;  // src: GUESS (medium) head node of the chain
     if (node != 0) {

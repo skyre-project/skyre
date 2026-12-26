@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_140535660_children) == 0x18, "Struct_140535660_child
 }
 struct Node;
 extern "C" void BGSStoryManagerNodeBase_ClearData(void* self);  // 140536120
-extern "C" void TESCondition_dtor(Node** list);  // 1404a6810
+extern "C" void TESCondition_dtor(Node** list) throw(...);  // 1404a6810
 extern "C" char DAT_1417f5fb0[];
 namespace {
 struct MemberG {

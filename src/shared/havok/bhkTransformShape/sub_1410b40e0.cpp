@@ -42,7 +42,7 @@ struct TagScope {
 };
 }  // namespace
 
-extern "C" void sub_1410b40e0(bhkTransformShape* self /* src: GUESS (high) */) {
+extern "C" void sub_1410b40e0(bhkTransformShape* self /* src: GUESS (high) */) throw(...) {
     TagScope scope(0x35);
     hkReferencedObject* referenced = self->referencedObject;  // src: GUESS (low)
     if (referenced) {

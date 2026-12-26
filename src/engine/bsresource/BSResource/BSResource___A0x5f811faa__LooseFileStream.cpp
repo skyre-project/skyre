@@ -76,7 +76,7 @@ extern "C" void* vtbl_141a453f8[];
 extern "C" void* vtbl_141a45408[];
 extern "C" void* vtbl_141a43b90[];
 extern "C" void LooseFileStreamBase_dtor_d5900(void* self);  // 140ed5900
-extern "C" void LooseFileStreamBase_dtor_d5610(void* self);  // 140ed5610
+extern "C" void LooseFileStreamBase_dtor_d5610(void* self) throw(...);  // 140ed5610
 extern "C" void* vtbl_141a45298[];
 extern "C" void BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100

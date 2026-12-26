@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_141091520_self) == 0x30, "Struct_141091520_self layo
 struct RefObj;
 
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
-extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj) throw(...);  // 140aa2770
 
 namespace {
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
@@ -27,7 +27,7 @@ struct TagScope {
 };
 }
 
-extern "C" void sub_141091520(Struct_141091520_self* self, RefObj* p) {
+extern "C" void sub_141091520(Struct_141091520_self* self, RefObj* p) throw(...) {
     TagScope t(0x32);
     if (p)
         hkReferencedObject_AddReference((char*)p);

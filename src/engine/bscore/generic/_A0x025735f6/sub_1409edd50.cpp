@@ -34,8 +34,8 @@ struct TagScope {
 extern "C" bool BSTArray_T_SetSize(void* a, unsigned int n);  // 1409d5630
 extern "C" long long* sub_1409e9ba0(void* a1, TESBoundObject* a2, BSScript__Internal__VirtualMachine* a3);
 extern "C" void* BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(void* a1, void* a2, void* a3);  // 1409e9e50
-extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
-extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
+extern "C" void BSScript_Variable_Cleanup(void* v) throw(...);  // 141491a00
+extern "C" void BSScript_Variable_Assign(void* dst, void* src) throw(...);  // 141491b00
 
 namespace {
 __forceinline Variant::Variant(long long a2, long long a3) {
@@ -50,7 +50,7 @@ __forceinline Variant::~Variant() {
 }  // namespace
 
 // src: pair of 16-byte values read from a1 at indices 1-3, written into out->data
-extern "C" bool sub_1409edd50(_A0x025735f6__ActorEquipArguments* self /* src: GUESS (low) */, Arr* out /* src: GUESS (medium) */) {
+extern "C" bool sub_1409edd50(_A0x025735f6__ActorEquipArguments* self /* src: GUESS (low) */, Arr* out /* src: GUESS (medium) */) throw(...) {
     TagScope tag(0x14);  // scoped TLS alloc tag, restored on exit  // src: GUESS (low)
     BSTArray_T_SetSize(out, 2u);
     {

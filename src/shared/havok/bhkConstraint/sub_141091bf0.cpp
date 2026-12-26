@@ -2,8 +2,8 @@
 #include "types/bhkRefObject.h"
 #include "task_msg_ref28_spin_guard.h"
 extern "C" void bhkWorld_LockForRead(void*);  // 14104fca0
-extern "C" void bhkWorld_UnlockForRead(void*);  // 14104fcc0
-extern "C" bool* hkpConstraintInstance_isEnabled(void*, void*);  // 140b642c0
+extern "C" void bhkWorld_UnlockForRead(void*) throw(...);  // 14104fcc0
+extern "C" bool* hkpConstraintInstance_isEnabled(void*, void*) throw(...);  // 140b642c0
 namespace {
 struct LG2 {
     char* h;  // src: GUESS (low)
@@ -22,7 +22,7 @@ struct LG2 {
     }
 };
 }
-extern "C" bool sub_141091bf0(bhkRefObject* self) {
+extern "C" bool sub_141091bf0(bhkRefObject* self) throw(...) {
     // self->referencedObject (0x10) is the object this check runs on
     hkReferencedObject* refObj = self->referencedObject;  // src: GUESS (medium)
     if (refObj && F_(void*, refObj, 0x10)) {

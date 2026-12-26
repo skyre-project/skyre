@@ -15,7 +15,7 @@ struct Struct_14098df90_msg {
 static_assert(sizeof(Struct_14098df90_msg) == 0x14, "Struct_14098df90_msg layout");
 }
 
-extern "C" IUIMessageData* BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(void* key);  // 14062e6a0
+extern "C" IUIMessageData* BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(void* key) throw(...);  // 14062e6a0
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" UIMessageQueue* DAT_1421a05c0;
@@ -36,7 +36,7 @@ struct TagScope {
 }  // namespace
 
 // Forwards a message to the UI queue (UIMessageQueue::AddMessage) with tag 0x46 active.
-extern "C" void sub_14098df90(void* src /* src: GUESS (medium) */, int type /* src: GUESS (medium) */, int* value /* src: GUESS (medium) */) {
+extern "C" void sub_14098df90(void* src /* src: GUESS (medium) */, int type /* src: GUESS (medium) */, int* value /* src: GUESS (medium) */) throw(...) {
     TagScope scope(0x46);  // src: GUESS (high) restores previous TLS tag on exit
     if (g_pUIMessageQueue) {
         Struct_14098df90_msg* msg = (Struct_14098df90_msg*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->refHandleUIData);  // src: GUESS (medium)
