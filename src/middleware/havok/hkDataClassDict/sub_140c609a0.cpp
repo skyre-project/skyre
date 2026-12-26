@@ -37,7 +37,7 @@ extern "C" int32_t sub_140c609a0(hkDataClassDict* self, void* key) {
     int32_t idx = 0;
     void* interned;
     if (key) {
-        Struct_140c609a0_mgr* mgr = (Struct_140c609a0_mgr*)((Struct_140c609a0_self_unk10*)self->unk10)->unk10;
+        Struct_140c609a0_mgr* mgr = (Struct_140c609a0_mgr*)((Struct_140c609a0_self_unk10*)self->world)->unk10;
         interned = hkCachedHashMap_getWithDefault(&mgr->unk78, key, nullptr);
         if (!interned) {
             interned = hkString_strDup_a5e80(key);
@@ -47,9 +47,9 @@ extern "C" int32_t sub_140c609a0(hkDataClassDict* self, void* key) {
         interned = nullptr;
     }
 
-    intptr_t count = self->unk48;
+    intptr_t count = self->memberInfoSize;
     if ((int32_t)count > 0) {
-        Entry* p = (Entry*)(void*)self->unk40;
+        Entry* p = (Entry*)(void*)self->memberInfo;
         intptr_t i = 0;
         do {
             if (p->key == interned)

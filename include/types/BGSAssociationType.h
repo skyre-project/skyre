@@ -91,7 +91,7 @@ struct BGSAssociationType : public TESForm {
 
     // flat union member was: const BGSAssociationType_vtbl* vtbl;          // classhdr: vtable access
 
-    uint8_t maleParentLabel[8];               // 20  std::uint8_t [0x8]  // src: GUESS (confidence: high) (Load fills it from the MPRT record; first of the four label strings)
+    uint8_t associationLabel[8];              // 20  std::uint8_t [0x8]  // src: FO4_PDB (confidence: high) BGSAssociationType::pAssociationLabel (start of the two by two label array, set up and loaded in the same way)
     uint8_t femaleParentLabel[8];             // 28  std::uint8_t [0x8]  // src: GUESS (confidence: high) (loaded from the FPRT record)
     uint8_t maleChildLabel[8];                // 30  std::uint8_t [0x8]  // src: GUESS (confidence: high) (loaded from the MCHT record)
     uint8_t femaleChildLabel[8];              // 38  std::uint8_t [0x8]  // src: GUESS (confidence: high) (loaded from the FCHT record)
@@ -112,7 +112,7 @@ static_assert(offsetof(BGSAssociationType, inGameFormFlags) == 0x18, "BGSAssocia
 static_assert(offsetof(BGSAssociationType, formType) == 0x1A, "BGSAssociationType layout");
 static_assert(offsetof(BGSAssociationType, pad1B) == 0x1B, "BGSAssociationType layout");
 static_assert(offsetof(BGSAssociationType, pad1C) == 0x1C, "BGSAssociationType layout");
-static_assert(offsetof(BGSAssociationType, maleParentLabel) == 0x20, "BGSAssociationType layout");
+static_assert(offsetof(BGSAssociationType, associationLabel) == 0x20, "BGSAssociationType layout");
 static_assert(offsetof(BGSAssociationType, femaleParentLabel) == 0x28, "BGSAssociationType layout");
 static_assert(offsetof(BGSAssociationType, maleChildLabel) == 0x30, "BGSAssociationType layout");
 static_assert(offsetof(BGSAssociationType, femaleChildLabel) == 0x38, "BGSAssociationType layout");

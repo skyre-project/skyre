@@ -11,10 +11,10 @@ struct SCRIPT_WORD {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x200];
-    uint32_t unk200;                         // 200
-    uint8_t unk204;                          // 204
+    uint32_t refObjectIndex;                 // 200  // src: FO4_PDB (confidence: high) SCRIPT_WORD::uiRefObjectIndex (first field cleared by the constructor at the same place)
+    uint8_t variableType;                    // 204  // src: FO4_PDB (confidence: high) SCRIPT_WORD::cVariableType (byte cleared by the constructor in both games)
     unsigned char _pad_205[0x3];
     uint64_t unk208;                         // 208
-    uint64_t unk210;                         // 210
+    uint64_t form;                           // 210  // src: FO4_PDB (confidence: high) SCRIPT_WORD::pForm (pointer cleared last before the text buffer is wiped)
 };
-static_assert(offsetof(SCRIPT_WORD, unk210) == 0x210, "SCRIPT_WORD layout");
+static_assert(offsetof(SCRIPT_WORD, form) == 0x210, "SCRIPT_WORD layout");

@@ -135,11 +135,11 @@ struct MovementControllerNPC {
     uint32_t movementType;                    // 1C0  std::uint32_t  // src: FO4_PDB +0x1C0 (old: unk1C0)
     uint8_t flying;                           // 1C4  std::uint8_t  // src: FO4_PDB +0x1C4 (old: unk1C4)
     bool controlsDriven;                      // 1C5
-    uint8_t unk1C6;                           // 1C6  std::uint8_t
-    uint8_t unk1C7;                           // 1C7  std::uint8_t
-    int8_t unk1C8;                            // 1C8  std::int8_t
-    int8_t unk1C9;                            // 1C9  std::int8_t
-    uint8_t unk1CA;                           // 1CA  std::uint8_t
+    uint8_t directControl;                    // 1C6  std::uint8_t  // src: FO4_PDB (confidence: high) MovementControllerNPC::bDirectControl (same order of bytes read in LoadGame, after flying and controls driven)
+    uint8_t plannerDirectControl;             // 1C7  std::uint8_t  // src: FO4_PDB (confidence: high) MovementControllerNPC::bPlannerDirectControl (same order of bytes read in LoadGame)
+    int8_t setLoaded;                         // 1C8  std::int8_t  // src: FO4_PDB (confidence: high) MovementControllerNPC::bSetLoaded (same LoadGame order; cleared with the next byte in ForceCurrentMovementType)
+    int8_t fullSetLoaded;                     // 1C9  std::int8_t  // src: FO4_PDB (confidence: high) MovementControllerNPC::bFullSetLoaded (same order of bytes read in LoadGame)
+    uint8_t staticPath;                       // 1CA  std::uint8_t  // src: FO4_PDB (confidence: high) MovementControllerNPC::bStaticPath (same order of bytes read in LoadGame)
     unsigned char _pad_1CB[0x5];
 
     // ---- class methods (classhdr.py) ----
@@ -248,8 +248,8 @@ static_assert(offsetof(MovementControllerNPC, actorPtr) == 0x1B8, "MovementContr
 static_assert(offsetof(MovementControllerNPC, movementType) == 0x1C0, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, flying) == 0x1C4, "MovementControllerNPC layout");
 static_assert(offsetof(MovementControllerNPC, controlsDriven) == 0x1C5, "MovementControllerNPC layout");
-static_assert(offsetof(MovementControllerNPC, unk1C6) == 0x1C6, "MovementControllerNPC layout");
-static_assert(offsetof(MovementControllerNPC, unk1C7) == 0x1C7, "MovementControllerNPC layout");
-static_assert(offsetof(MovementControllerNPC, unk1C8) == 0x1C8, "MovementControllerNPC layout");
-static_assert(offsetof(MovementControllerNPC, unk1C9) == 0x1C9, "MovementControllerNPC layout");
-static_assert(offsetof(MovementControllerNPC, unk1CA) == 0x1CA, "MovementControllerNPC layout");
+static_assert(offsetof(MovementControllerNPC, directControl) == 0x1C6, "MovementControllerNPC layout");
+static_assert(offsetof(MovementControllerNPC, plannerDirectControl) == 0x1C7, "MovementControllerNPC layout");
+static_assert(offsetof(MovementControllerNPC, setLoaded) == 0x1C8, "MovementControllerNPC layout");
+static_assert(offsetof(MovementControllerNPC, fullSetLoaded) == 0x1C9, "MovementControllerNPC layout");
+static_assert(offsetof(MovementControllerNPC, staticPath) == 0x1CA, "MovementControllerNPC layout");

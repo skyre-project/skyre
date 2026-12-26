@@ -15,9 +15,9 @@ struct Scaleform__Render__Text__LineBuffer {
     SKD_METHOD unsigned* InsertNewLine(unsigned idx /* src: GUESS (medium) */, unsigned countA /* src: GUESS (low) */, unsigned countB /* src: GUESS (low) */, int kind /* src: GUESS (medium) */); // sub_140e33360
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
-    int64_t unk08;                           // 08
+    void* linesData;                         // 00  // src: FO4_PDB (confidence: high) LineBuffer::Lines.Data.Data (line pointer array indexed in Scale and FindLineAtYOffset)
+    int64_t linesSize;                       // 08  // src: FO4_PDB (confidence: high) LineBuffer::Lines.Data.Size (line count bounding the loop in Scale)
     unsigned char _pad_10[0x78];
-    uint8_t unk88;                           // 88
+    uint8_t geomFlags;                       // 88  // src: FO4_PDB (confidence: high) LineBuffer::Geom.Flags (bit 1 set at the end of Scale in both games)
 };
-static_assert(offsetof(Scaleform__Render__Text__LineBuffer, unk88) == 0x88, "Scaleform__Render__Text__LineBuffer layout");
+static_assert(offsetof(Scaleform__Render__Text__LineBuffer, geomFlags) == 0x88, "Scaleform__Render__Text__LineBuffer layout");

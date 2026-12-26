@@ -122,8 +122,8 @@ struct BSDynamicLines : public BSLines {
     // flat union member was: const BSDynamicLines_vtbl* vtbl;              // classhdr: vtable access
 
     uint32_t dynamicDataSize;                 // 160  std::uint32_t  // src: FO4_PDB (confidence: high) BSDynamicLines::uiDynamicDataSize (old: unk160)
-    uint32_t lockOwningThread;                // 164  std::uint32_t  // src: GUESS (confidence: high) +0x164 (old: unk164)
-    uint32_t lockCount;                       // 168  std::uint32_t  // src: GUESS (confidence: high) +0x168 (old: unk168)
+    uint32_t dynamicDataAccessSpinLock;       // 164  std::uint32_t  // src: FO4_PDB (confidence: high) BSDynamicLines::DynamicDataAccessSpinLock (lock between the dynamic data size and data pointer in both games)
+    uint32_t dynamicDataAccessSpinLockLockCount; // 168  std::uint32_t  // src: FO4_PDB (confidence: high) BSDynamicLines::DynamicDataAccessSpinLock.uiLockCount (count word of the lock between the data size and data pointer)
     unsigned char _pad_16C[0x4];
     void* dynamicData;                        // 170  // src: FO4_PDB +0x170 (old: unk170)
 
@@ -180,6 +180,6 @@ static_assert(offsetof(BSDynamicLines, pad154) == 0x154, "BSDynamicLines layout"
 static_assert(offsetof(BSDynamicLines, lineCount) == 0x158, "BSDynamicLines layout");
 static_assert(offsetof(BSDynamicLines, vertexCount) == 0x15A, "BSDynamicLines layout");
 static_assert(offsetof(BSDynamicLines, dynamicDataSize) == 0x160, "BSDynamicLines layout");
-static_assert(offsetof(BSDynamicLines, lockOwningThread) == 0x164, "BSDynamicLines layout");
-static_assert(offsetof(BSDynamicLines, lockCount) == 0x168, "BSDynamicLines layout");
+static_assert(offsetof(BSDynamicLines, dynamicDataAccessSpinLock) == 0x164, "BSDynamicLines layout");
+static_assert(offsetof(BSDynamicLines, dynamicDataAccessSpinLockLockCount) == 0x168, "BSDynamicLines layout");
 static_assert(offsetof(BSDynamicLines, dynamicData) == 0x170, "BSDynamicLines layout");

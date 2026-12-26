@@ -144,28 +144,28 @@ extern "C" bool sub_140815160(Struct_140815160_query* query /* src: GUESS (low) 
         info.b[0] = 0;
         if (!r || r != 2) {
             status = 1;
-            *(int32_t*)&state->checkStatus[0] = status;
+            *(int32_t*)&state->result[0] = status;
             return status == 0x10;
         }
     }
 
-    int32_t mode = *(int32_t*)&state->unk14[0];
+    int32_t mode = *(int32_t*)&state->searchDataFlags[0];
     if (mode != 0) {
         if (mode != 1 || c < state->unk21[0]) {
             status = 1;
-            *(int32_t*)&state->checkStatus[0] = status;
+            *(int32_t*)&state->result[0] = status;
             return status == 0x10;
         }
     } else if (r != 2) {
         if (c <= state->unk21[0]) {
-            if (state->unk20[0] <= c) {
+            if (state->searchDataActorStandCoverHeight[0] <= c) {
                 status = 1;
-                *(int32_t*)&state->checkStatus[0] = status;
+                *(int32_t*)&state->result[0] = status;
                 return status == 0x10;
             }
         } else if (!info.b[1] && !info.b[2]) {
             status = 1;
-            *(int32_t*)&state->checkStatus[0] = status;
+            *(int32_t*)&state->result[0] = status;
             return status == 0x10;
         }
     }
@@ -180,7 +180,7 @@ extern "C" bool sub_140815160(Struct_140815160_query* query /* src: GUESS (low) 
 
     sub_140813630((char*)&obj, (unsigned short*)query);
 
-    float rad = *(float*)&state->agentRadius[0];
+    float rad = *(float*)&state->searchDataActorRadius[0];
     if (obj.f54 < rad + rad) {
         status = 2;
     } else {
@@ -197,7 +197,7 @@ extern "C" bool sub_140815160(Struct_140815160_query* query /* src: GUESS (low) 
         pt.z = nZ + midZ;
 
         float maxDist = fCombatCoverMidPointMaxRangeBuffer + *(float*)&state->maxDistance[0];
-        float* target = (float*)&state->unk38[0];
+        float* target = (float*)&state->searchDataThreatLocation[0];
         float dz = pt.z - target[2];
         float dy = pt.y - target[1];
         float dx = pt.x - target[0];
@@ -244,7 +244,7 @@ extern "C" bool sub_140815160(Struct_140815160_query* query /* src: GUESS (low) 
                         arr.cap = 0;
                         BSTArrayBase_ctor((char*)&arr.size);
 
-                        if (CombatCoverMap_FindCoverReservations(((Struct_140815160_DAT_143254a78*)pCombatManager)->unk30, (char*)&obj, (void*)&state->unk10, &arr)) {
+                        if (CombatCoverMap_FindCoverReservations(((Struct_140815160_DAT_143254a78*)pCombatManager)->unk30, (char*)&obj, (void*)&state->searchDataActorHandle, &arr)) {
                             for (uint32_t i = 0; i < arr.size; ++i) {
                                 if (CombatCoverUtilities_CheckCoverLocation(&obj, arr.data[i], (int64_t)state)) {
                                     status = 0x10;
@@ -263,6 +263,6 @@ extern "C" bool sub_140815160(Struct_140815160_query* query /* src: GUESS (low) 
         }
     }
 
-    *(int32_t*)&state->checkStatus[0] = status;
+    *(int32_t*)&state->result[0] = status;
     return status == 0x10;
 }

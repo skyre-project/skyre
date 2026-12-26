@@ -543,9 +543,9 @@ bool AIProcess::LoadInstantInteractionAnimations(Actor* animSource /* src: GUESS
                 newObj = 0;
             BSTSmartPointer_InstantInteractionCallback_assign(&this->middleHigh->instantInteractionCallback, newObj);
             MiddleHighProcessData* inner2 = this->middleHigh;  // src: GUESS (low)
-            Struct_1406f2770_child* child = (Struct_1406f2770_child*)inner2->animationSets.data;  // src: GUESS (low)
+            Struct_1406f2770_child* child = (Struct_1406f2770_child*)inner2->subGraphHandles.data;  // src: GUESS (low)
             child->unk80 = sub_1407da170(&actionData->animEvent, animSource, 4, 5, inner2->instantInteractionCallback, &inner2->lock, 1);
-            initialized = ((Struct_1406f2770_data*)this->middleHigh->animationSets.data)->unk80 != 0;
+            initialized = ((Struct_1406f2770_data*)this->middleHigh->subGraphHandles.data)->unk80 != 0;
         }
         Struct_1406f2770_guard* lockHeld = guard;  // src: GUESS (low)
         if (lockHeld) {

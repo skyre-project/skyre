@@ -109,11 +109,11 @@ struct Archive {
     uint64_t fileNameArrayOffset;             // 1C8  std::uint64_t  // src: FO4_PDB +0x1C8 (old: unk1C8)
     uint64_t lastDirectoryIndex;              // 1D0  std::uint64_t  // src: FO4_PDB +0x1D0 (old: unk1D0)
     uint64_t lastFileIndex;                   // 1D8  std::uint64_t  // src: FO4_PDB +0x1D8 (old: unk1D8)
-    uint64_t criticalSection;                 // 1E0  std::uint64_t  // src: GUESS (confidence: high) +0x1E0 (old: unk1E0)
+    uint64_t archiveCriticalSection;          // 1E0  std::uint64_t  // src: FO4_PDB (confidence: high) Archive::ArchiveCriticalSection (follows file time, name offset and last indexes in the same order)
     uint64_t unk1E8;                          // 1E8  std::uint64_t
-    uint64_t unk1F0;                          // 1F0  std::uint64_t
-    uint64_t unk1F8;                          // 1F8  std::uint64_t
-    uint64_t unk200;                          // 200  std::uint64_t
+    uint64_t archiveCriticalSectionOwningThread; // 1F0  std::uint64_t  // src: FO4_PDB (confidence: high) Archive::ArchiveCriticalSection.CriticalSection.OwningThread (inside the critical section, same relative place)
+    uint64_t archiveCriticalSectionLockSemaphore; // 1F8  std::uint64_t  // src: FO4_PDB (confidence: high) Archive::ArchiveCriticalSection.CriticalSection.LockSemaphore (inside the critical section, same relative place)
+    uint64_t archiveCriticalSectionSpinCount; // 200  std::uint64_t  // src: FO4_PDB (confidence: high) Archive::ArchiveCriticalSection.CriticalSection.SpinCount (last part of the critical section, right before the archive flags)
     uint8_t archiveFlags;                     // 208  std::uint8_t  // src: FO4_PDB (confidence: high) Archive::cArchiveFlags (old: unk208)
     unsigned char _pad_209[0x7];
     uint64_t directoryStringArray;            // 210  std::uint64_t  // src: FO4_PDB (confidence: medium) Archive::pDirectoryStringArray (old: unk210)
@@ -187,11 +187,11 @@ static_assert(offsetof(Archive, archiveFileTime) == 0x1C0, "Archive layout");
 static_assert(offsetof(Archive, fileNameArrayOffset) == 0x1C8, "Archive layout");
 static_assert(offsetof(Archive, lastDirectoryIndex) == 0x1D0, "Archive layout");
 static_assert(offsetof(Archive, lastFileIndex) == 0x1D8, "Archive layout");
-static_assert(offsetof(Archive, criticalSection) == 0x1E0, "Archive layout");
+static_assert(offsetof(Archive, archiveCriticalSection) == 0x1E0, "Archive layout");
 static_assert(offsetof(Archive, unk1E8) == 0x1E8, "Archive layout");
-static_assert(offsetof(Archive, unk1F0) == 0x1F0, "Archive layout");
-static_assert(offsetof(Archive, unk1F8) == 0x1F8, "Archive layout");
-static_assert(offsetof(Archive, unk200) == 0x200, "Archive layout");
+static_assert(offsetof(Archive, archiveCriticalSectionOwningThread) == 0x1F0, "Archive layout");
+static_assert(offsetof(Archive, archiveCriticalSectionLockSemaphore) == 0x1F8, "Archive layout");
+static_assert(offsetof(Archive, archiveCriticalSectionSpinCount) == 0x200, "Archive layout");
 static_assert(offsetof(Archive, archiveFlags) == 0x208, "Archive layout");
 static_assert(offsetof(Archive, directoryStringArray) == 0x210, "Archive layout");
 static_assert(offsetof(Archive, directoryStringOffsets) == 0x218, "Archive layout");

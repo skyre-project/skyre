@@ -70,7 +70,7 @@ __int64 ImageSpaceManager::RenderEffect_1414ee060(unsigned index /* src: GUESS (
     slot->SetEffectTexture(0, (char*)&v17, 0);
     unsigned count = 0;  // src: GUESS (medium)
     if (hookArg)
-        count = hookArg->unk08;
+        count = hookArg->filtermode;
     slot->SetEffectTexture(1, (char*)&v14, count);
     u64 offset = 0x50;  // src: GUESS (medium)
     if (!this->useAlternateShape)

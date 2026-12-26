@@ -56,8 +56,8 @@ struct CombatPathingRequest : public PathingRequest {
     // flat union member was: const CombatPathingRequest_vtbl* vtbl;        // classhdr: vtable access
 
     uint32_t actorHandle;                     // 100  std::uint32_t  // src: FO4_PDB +0x100 (old: unk100)
-    uint32_t flags;                           // 104  std::uint32_t  // src: GUESS (confidence: medium) +0x104 (old: unk104)
-    uint32_t searchRadius;                    // 108  std::uint32_t  // src: GUESS (confidence: medium) (written by CombatPath::SetSearchRadius, FLT_MAX by default)
+    uint32_t flags;                           // 104  std::uint32_t  // src: FO4_PDB (confidence: high) CombatPathingRequest::Flags (copied after the actor handle in CopyTo in both games)
+    uint32_t searchRadius;                    // 108  std::uint32_t  // src: FO4_PDB (confidence: high) CombatPathingRequest::fSearchRadius (third value copied in CopyTo, set to the largest float in the constructor)
     unsigned char _pad_10C[0x4];
     void* updatingPath;                       // 110  // src: FO4_PDB (confidence: high) CombatPathingRequest::spUpdatingPath (old: unk110)
 

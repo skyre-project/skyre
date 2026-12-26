@@ -14,6 +14,6 @@ struct BSArchive {
     unsigned char _pad_0[0x10];
     uint32_t folderCount;                    // 10  // src: GUESS (confidence: medium) (bound of the walk over 0x18-byte records that each hold a count and a base of 16-byte items)
     unsigned char _pad_14[0x14];
-    void* folders;                           // 28  // src: GUESS (confidence: medium) (array of records, each a count and base of 16-byte file entries, searched by address)
+    void* directories;                       // 28  // src: FO4_PDB (confidence: high) BSArchive::pDirectories (directory records searched by IsFileEntryInArchive in both games)
 };
-static_assert(offsetof(BSArchive, folders) == 0x28, "BSArchive layout");
+static_assert(offsetof(BSArchive, directories) == 0x28, "BSArchive layout");

@@ -280,10 +280,10 @@ extern "C" void sub_141231980(MovementTweenerArbiter* self, Struct_141231980_in*
         }
         float* Rm = f.Rm;
         float inv = 1.0f / *(float*)&in->unk1C;
-        self->tweenVelocityZ = W2 * inv;
-        self->tweenVelocityY = W1 * inv;
-        self->tweenVelocityX = W0 * inv;
-        self->tweenYawRate = zA / *(float*)&in->unk1C;
+        self->stateLastFrameSpeedVectorZ = W2 * inv;
+        self->stateLastFrameSpeedVectorY = W1 * inv;
+        self->stateLastFrameSpeedVectorX = W0 * inv;
+        self->stateLastFrameRotationSpeed = zA / *(float*)&in->unk1C;
         float inv2 = 1.0f / *(float*)&in->unk1C;
         float N0 = ((W1 * Rm[3] + W0 * Rm[0]) + W2 * Rm[6]) * inv2;
         float N1 = ((W1 * Rm[4] + W0 * Rm[1]) + W2 * Rm[7]) * inv2;

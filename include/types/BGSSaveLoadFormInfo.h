@@ -11,6 +11,6 @@ struct BGSSaveLoadFormInfo {
     static SKD_METHOD unsigned char InitSaveGameFormTypes(); // sub_140632e10
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint8_t unk00;                           // 00
+    uint8_t data;                            // 00  // src: FO4_PDB (confidence: high) BGSSaveLoadFormInfo::cData (keeps top two bits and takes the form type in SetFormType in both games)
 };
-static_assert(offsetof(BGSSaveLoadFormInfo, unk00) == 0x0, "BGSSaveLoadFormInfo layout");
+static_assert(offsetof(BGSSaveLoadFormInfo, data) == 0x0, "BGSSaveLoadFormInfo layout");

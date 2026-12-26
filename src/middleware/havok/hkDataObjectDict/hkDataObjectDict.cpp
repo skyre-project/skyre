@@ -102,13 +102,13 @@ unsigned int hkDataObjectDict::_hasMember(s64 key /* src: GUESS (medium) */) {
     StructArrayImplementation* self /* src: GUESS (high) */ = (StructArrayImplementation*)this;
     int entryCount = *(int*)&self->unk20;  // src: GUESS (medium) entry count of this level
     if (entryCount > 0) {
-        long long* entry = *(long long**)&self->unk18;  // src: GUESS (medium) 16-byte entry array
+        long long* entry = *(long long**)&self->memberDataSize;  // src: GUESS (medium) 16-byte entry array
         for (long long i = 0; i < entryCount; ++i, entry += 2)  // src: GUESS (high) loop index
             if (*entry == key)
                 return 1;
     }
     // walk the parent-level chain; each level keeps its 0x28-byte entries at +0x40
-    for (Struct_140c5ed20_level* level = (Struct_140c5ed20_level*)self->unk10; level; level = (Struct_140c5ed20_level*)level->unk28) {  // src: GUESS (medium) parent level chain
+    for (Struct_140c5ed20_level* level = (Struct_140c5ed20_level*)self->memberDataData; level; level = (Struct_140c5ed20_level*)level->unk28) {  // src: GUESS (medium) parent level chain
         int levelCount = level->unk48;  // src: GUESS (medium) entry count of parent level
         int entryIndex = 0;  // src: GUESS (high) entry index
         long long* entry = (long long*)level->unk40;  // src: GUESS (medium) 0x28-byte entry array
@@ -144,8 +144,8 @@ __int64 hkDataObjectDict::selfDestruct() {
     if (*(int*)&self->unk20 > 0) {
         __int64 entryOffset = 0;  // src: GUESS (high)
         do {
-            char* keyBuffer = *(char**)&self->unk18;  // src: GUESS (medium)
-            Struct_140c62ae0_node* node = (Struct_140c62ae0_node*)self->unk10;  // src: GUESS (medium)
+            char* keyBuffer = *(char**)&self->memberDataSize;  // src: GUESS (medium)
+            Struct_140c62ae0_node* node = (Struct_140c62ae0_node*)self->memberDataData;  // src: GUESS (medium)
             int matchIndex = 0;  // src: GUESS (medium)
             s64 probeCount = 0;  // src: GUESS (medium)
             if (node) {
@@ -176,14 +176,14 @@ __int64 hkDataObjectDict::selfDestruct() {
             entryOffset += 0x10;
         } while (entryIndex < *(int*)&self->unk20);
     }
-    Struct_140c5eb90* head = self->unk10;  // src: GUESS (medium)
+    Struct_140c5eb90* head = self->memberDataData;  // src: GUESS (medium)
     unsigned flushCount = ((Struct_140c62ae0_self*)self)->unk24;  // src: GUESS (medium)
     hkMemoryAllocator* /* src: FO4_PDB */ flushTarget = (hkMemoryAllocator*)((Struct_140c62ae0_unk10*)head->unk10)->unk18;  // src: GUESS (medium)
     *(int*)&self->unk20 = 0;
     result = (__int64)head;
     if ((int)flushCount >= 0)
-        result = ((long long (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)flushTarget)->bufFree)(flushTarget, *(void**)&self->unk18, 0x10u * flushCount);
+        result = ((long long (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)flushTarget)->bufFree)(flushTarget, *(void**)&self->memberDataSize, 0x10u * flushCount);
     ((Struct_140c62ae0_self*)self)->unk24 = (int)0x80000000;
-    *(long long*)&self->unk18 = 0;
+    *(long long*)&self->memberDataSize = 0;
     return result;
 }

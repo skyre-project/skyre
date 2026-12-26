@@ -54,11 +54,11 @@ struct ScrapAllocFunctor {
 volatile long* PathingTaskData::SetSources(void** src /* src: GUESS (medium) */, volatile long** dst /* src: GUESS (medium) */) {
     SKD_FN(1411f4410);
     Struct_1411f4410_newObj* newObj = (Struct_1411f4410_newObj*)*src;  // src: GUESS (medium)
-    void* oldObj = this->pathingRequest;  // src: GUESS (medium)
+    void* oldObj = this->request;  // src: GUESS (medium)
     if (newObj != oldObj) {
         if (newObj)
             _InterlockedIncrement((volatile long*)&newObj->unk08);
-        this->pathingRequest = newObj;
+        this->request = newObj;
         // Last reference to the old object: release it through its vtable.
         if (oldObj && _InterlockedExchangeAdd((volatile long*)((Struct_1411f4410_oldObj*)oldObj)->unk08, -1) == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);

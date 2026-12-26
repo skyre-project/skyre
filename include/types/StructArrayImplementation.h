@@ -97,13 +97,13 @@ struct StructArrayImplementation {
     // flat union member was: const StructArrayImplementation_vtbl* vtbl;   // classhdr: vtable access
 
     uint64_t unk08;                           // 08  std::uint64_t
-    Struct_140c5eb90* unk10;                  // 10  (retail code: Struct_140c5eb90)
-    int32_t unk18;                            // 18  std::int32_t
-    uint32_t unk1C;                           // 1C  std::uint32_t
+    Struct_140c5eb90* memberDataData;         // 10  (retail code: Struct_140c5eb90)  // src: FO4_PDB (confidence: high) StructArrayImplementation::m_memberData.m_data (per-member array indexed by the find-or-add result)
+    int32_t memberDataSize;                   // 18  std::int32_t  // src: FO4_PDB (confidence: high) StructArrayImplementation::m_memberData.m_size (member count bounding the loops in reserve and setSize)
+    uint32_t memberDataCapacityAndFlags;      // 1C  std::uint32_t  // src: FO4_PDB (confidence: high) StructArrayImplementation::m_memberData.m_capacityAndFlags (set to 0x80000000 in the constructor in both games)
     void* unk20;                              // 20
     uint32_t size;                            // 28  std::uint32_t  // src: FO4_PDB +0x28 (old: unk28)
     unsigned char _pad_2C[0x4];
-    void* unk30;                              // 30
+    void* world;                              // 30  // src: FO4_PDB (confidence: high) StructArrayImplementation::m_world (last constructor argument stored after class and size)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD StructArrayImplementation* Construct(Opaque_140c5d6c0_source* source /* src: GUESS (medium) */, char* owner /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */);           // sub_140c5d6c0
@@ -122,9 +122,9 @@ struct StructArrayImplementation {
 
 static_assert(sizeof(StructArrayImplementation) == 0x38, "StructArrayImplementation layout");
 static_assert(offsetof(StructArrayImplementation, unk08) == 0x08, "StructArrayImplementation layout");
-static_assert(offsetof(StructArrayImplementation, unk10) == 0x10, "StructArrayImplementation layout");
-static_assert(offsetof(StructArrayImplementation, unk18) == 0x18, "StructArrayImplementation layout");
-static_assert(offsetof(StructArrayImplementation, unk1C) == 0x1C, "StructArrayImplementation layout");
+static_assert(offsetof(StructArrayImplementation, memberDataData) == 0x10, "StructArrayImplementation layout");
+static_assert(offsetof(StructArrayImplementation, memberDataSize) == 0x18, "StructArrayImplementation layout");
+static_assert(offsetof(StructArrayImplementation, memberDataCapacityAndFlags) == 0x1C, "StructArrayImplementation layout");
 static_assert(offsetof(StructArrayImplementation, unk20) == 0x20, "StructArrayImplementation layout");
 static_assert(offsetof(StructArrayImplementation, size) == 0x28, "StructArrayImplementation layout");
-static_assert(offsetof(StructArrayImplementation, unk30) == 0x30, "StructArrayImplementation layout");
+static_assert(offsetof(StructArrayImplementation, world) == 0x30, "StructArrayImplementation layout");

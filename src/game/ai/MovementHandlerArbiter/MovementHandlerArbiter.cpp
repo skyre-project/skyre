@@ -244,8 +244,8 @@ void* MovementHandlerArbiter::Construct() {
 void MovementHandlerArbiter::Destruct() {
     SKD_FN(141223780);
     (*(void**)this) = MovementHandlerArbiter_vftable;
-    if (this->movementControllerNPC)
-        this->movementControllerNPC = 0;
+    if (this->registerInterface)
+        this->registerInterface = 0;
     // drop one reference on the object at 0x68; release it when this was the last one
     NiRefObject* refObj = (NiRefObject*)this->debugGeometry;  // src: GUESS (medium) (ref-counted object at 0x68)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
@@ -432,8 +432,8 @@ bool MovementHandlerArbiter::RemoveAgent(void** ref /* src: GUESS (medium) */) {
 MovementHandlerArbiter* MovementHandlerArbiter::DeletingDtor(char deallocate /* src: GUESS (medium) */) {
     SKD_FN(1412241a0);
   (*(void**)this) = MovementHandlerArbiter_vftable;
-  if (this->movementControllerNPC)
-    this->movementControllerNPC = 0;
+  if (this->registerInterface)
+    this->registerInterface = 0;
   // refcounted object at +0x68, released with an interlocked decrement
   NiRefObject* refCounted = (NiRefObject*)this->debugGeometry;  // src: GUESS (medium)
   if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
@@ -453,7 +453,7 @@ MovementHandlerArbiter* MovementHandlerArbiter::DeletingDtor(char deallocate /* 
 // sub_141223900  name: MovementHandlerArbiter::RegisterWithController  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of MovementArbiter; the LE vtable of the class has the same number of slots and this function there; 4 of 4 other sourced functions in this slot have the name)
 void MovementHandlerArbiter::RegisterWithController_141223900(unsigned long long b) {
     SKD_FN(141223900);
-    *(unsigned long long*)&this->movementControllerNPC = b;
+    *(unsigned long long*)&this->registerInterface = b;
 }
 
 // sub_141223dd0  name: MovementHandlerArbiter::UpdateSmallDelta  // src: FO4_PDB (?UpdateSmallDelta@MovementHandlerArbiter@@AEAAXAEAUMovementHandlerUpdateDataSmallDelta@@AEAUMovementHandlerOutputDataSmallDelta@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.4, gap 7.9)

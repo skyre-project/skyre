@@ -434,8 +434,8 @@ void CombatBehaviorSearchLocation::SaveGame(BGSSaveGameBuffer* stream /* src: GU
     TmpGuard guard = {tmp};  // src: GUESS (medium) releases tmp on scope exit
     // first field at offset 0 is a pointer to an object read from the stream
     CombatObject_Save(stream, self->path);
-    BGSWorldLocation_SaveGame(&self->searchLocation, stream);
-    AITimer_SaveGame(&self->checkTimer, stream);
+    BGSWorldLocation_SaveGame(&self->searchLocationWorldLoc, stream);
+    AITimer_SaveGame(&self->checkTimerStartTime, stream);
     PathingStreamSaveGame_ctor(tmp, stream);
     BSPathingLocation_Write(&self->searchPathingLocation, (BSPathingStreamWrite*)tmp);
 }

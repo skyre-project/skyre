@@ -42,7 +42,7 @@ void MemoryManagerFile::Destruct() {
 unsigned MemoryManagerFile::Read(void* buf /* src: GUESS (low) */, unsigned size /* src: GUESS (low) */) {
     SKD_FN(140665300);
     u64 out;  // src: GUESS (medium) out-param filled by helper
-    uint32_t* field8 = &this->flags;  // src: GUESS (medium) status word at +8
+    uint32_t* field8 = &this->fileFlags;  // src: GUESS (medium) status word at +8
     int helperResult = BSSystemFile_DoRead(field8, buf, size, &out);  // src: GUESS (medium) helper return value
     // keep the top bits of the dword at +8, replace the low bits with the helper result
     *field8 &= 0xA0000000u;
@@ -54,9 +54,9 @@ unsigned MemoryManagerFile::Read(void* buf /* src: GUESS (low) */, unsigned size
 // Forwards to sub_140ec0600 on the field at +8, merges result into it under mask 0xA0000000, returns the out value.
 unsigned int MemoryManagerFile::Write(const void* buf /* src: GUESS (medium) */, unsigned long count /* src: GUESS (medium) */) {
     SKD_FN(140665330);
-    unsigned int* flags = &this->flags;  // src: GUESS (low) -- field at +8 used as bit flags
+    unsigned int* flags = &this->fileFlags;  // src: GUESS (low) -- field at +8 used as bit flags
     u64 written;  // src: GUESS (medium) -- sub_140ec0600 stores a qword (low dword returned)
-    int status = BSSystemFile_DoWrite(&this->flags, buf, count, &written);  // src: GUESS (medium)
+    int status = BSSystemFile_DoWrite(&this->fileFlags, buf, count, &written);  // src: GUESS (medium)
     *flags &= 0xA0000000u;
     *flags |= (unsigned int)status;
     return written;
@@ -67,7 +67,7 @@ unsigned int MemoryManagerFile::Write(const void* buf /* src: GUESS (medium) */,
 unsigned int MemoryManagerFile::GetPosition() {
     SKD_FN(140665360);
     s64 outQword;  // sub_140ec0710 stores a qword (low dword returned) // src: GUESS (medium)
-    uint32_t* fieldDword = &this->flags;  // src: GUESS (high) status word at +8
+    uint32_t* fieldDword = &this->fileFlags;  // src: GUESS (high) status word at +8
     int callResult = BSSystemFile_DoGetSize(fieldDword, &outQword);  // src: GUESS (medium)
     *fieldDword &= 0xA0000000u;
     *fieldDword |= (unsigned int)callResult;
@@ -78,9 +78,9 @@ unsigned int MemoryManagerFile::GetPosition() {
 // sub_140665390: call sub_140ec0670(this+8, (int64)a2, 0, &tmp); merge result into dword at this+8 keeping bits 0xA0000000.
 int MemoryManagerFile::Seek(int offset /* src: GUESS (medium) */) {
     SKD_FN(140665390);
-    unsigned* flags = &this->flags;  // dword at this+8, updated in place (src: GUESS (low))
+    unsigned* flags = &this->fileFlags;  // dword at this+8, updated in place (src: GUESS (low))
     s64 tmp;  // src: GUESS (medium) out-param for sub_140ec0670
-    int status = BSSystemFile_DoSeek((BSResourceStreamCursor*)&this->flags, offset, 0, &tmp);  // src: GUESS (medium)
+    int status = BSSystemFile_DoSeek((BSResourceStreamCursor*)&this->fileFlags, offset, 0, &tmp);  // src: GUESS (medium)
     *flags &= 0xA0000000u;
     *flags |= (unsigned)status;
     return status;  // src: GUESS (low)

@@ -2716,7 +2716,7 @@ void** PlayerCharacter::Destruct_140740690() {
     }
 
     sub_14076a620((int*)&this->grabSpring, 1);
-    BSTArrayBase_dtor_e0ca0(&this->grabSpringCount);
+    BSTArrayBase_dtor_e0ca0(&this->grabSpringsSize);
 
     ReleaseRefObj((char*)this->unk738);
 

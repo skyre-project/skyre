@@ -214,19 +214,19 @@ void* DoorLock::SetFromDoorRef(TESObjectREFR* ref /* src: GUESS (medium) */) {
     TESForm* formRef = (TESForm*)TESObjectREFR_GetTeleport(ref);  // src: GUESS (low)
     if (formRef)
         formRef = (TESForm*)DoorTeleportData_GetTeleportCell(formRef);
-    out->teleportCell = formRef;
+    out->teleportDoorCell = formRef;
     Struct_140267920_lockData* lockData = (Struct_140267920_lockData*)ref->GetLock();  // GetLock; src: GUESS (medium)
     if (lockData) {
-        out->unk08 = lockData->unk08;
+        out->lockDataKey = lockData->unk08;
         out->unk00 = lockData->unk00;
-        out->unk10 = lockData->unk10;
+        out->lockDataFlags = lockData->unk10;
     } else {
         *(void**)out = 0;
-        out->unk08 = 0;
-        *(void**)&out->unk10 = 0;
+        out->lockDataKey = 0;
+        *(void**)&out->lockDataFlags = 0;
         out->unk18 = 0;
     }
-    out->owner = ref->GetOwner();  // GetOwner
+    out->ownershipForm = ref->GetOwner();  // GetOwner
     out->ownershipRank = ref->GetOwnershipRank();
     Opaque_140267920_outPtr* outPtr = (Opaque_140267920_outPtr*)TESObjectREFR_GetOwnershipGlobal(ref);  // src: GUESS (low)
     out->ownershipGlobal = outPtr;

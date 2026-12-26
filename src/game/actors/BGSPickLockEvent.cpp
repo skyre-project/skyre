@@ -22,7 +22,7 @@ extern "C" int DAT_14219e55c;
 long long BGSPickLockEvent::Construct_140530780(TESObjectREFR* primaryRef /* src: GUESS (medium) */, TESObjectREFR* secondaryRef /* src: GUESS (medium) */) {
     SKD_FN(140530780);
     BGSPickLockEvent* result /* src: GUESS (medium) */ = this;
-    result->unk00 = 0;
+    result->actorHandle = 0;
     int primaryHandle;  // src: GUESS (medium)
     if (!primaryRef || (primaryRef->_refCount & 0x3ff)) {
         unsigned handle;  // src: GUESS (medium)

@@ -51,7 +51,7 @@ extern "C" bool sub_140bcf800(BShkbAnimationGraph* self, long long* key) {
     hkbBehaviorGraph* o = self->behaviorGraph;
     if (o && o->isActive) {
         BShkbHkxDB__ProjectDBData* m = self->projectDBData;
-        if (m->projectData != nullptr) {
+        if (m->phkbProjectData != nullptr) {
             unsigned h[2];
             BSCRC32_CRC_8Bytes(h, *key);
             char* b = (char*)m->eventIdMapEntries;

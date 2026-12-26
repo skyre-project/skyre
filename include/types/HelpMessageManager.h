@@ -32,9 +32,9 @@ struct HelpMessageManager : public BSTSingletonSDM, public BSTEventSink {
     // flat union member was: const HelpMessageManager_vtbl* vtbl;          // classhdr: vtable access
 
     unsigned char _pad_8[0x8];
-    clib::BSTArray<void> messages;            // 10  BSTArray<void>  // src: GUESS (confidence: high) (array of 32 byte help messages that are timed and shown)
+    clib::BSTArray<void> activeArray;         // 10  BSTArray<void>  // src: FO4_PDB (confidence: high) HelpMessageManager::ActiveArray (message array indexed by the current index in EndCurrentShowing in both games)
     clib::BSTArray<void> completedEvents;     // 28  BSTArray<void>  // src: GUESS (confidence: high) (names of finished help events, matching messages are dropped)
-    uint32_t currentMessageIndex;             // 40  std::uint32_t  // src: GUESS (confidence: high) (index of the message being shown, -1 when there is none)
+    uint32_t currentMessageIndex;             // 40  std::uint32_t  // src: FO4_PDB (confidence: high) HelpMessageManager::uiCurrentMessageIndex (compared with the message count and set to -1 in EndCurrentShowing in both games)
     unsigned char _pad_44[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -50,6 +50,6 @@ struct HelpMessageManager : public BSTSingletonSDM, public BSTEventSink {
 };
 
 static_assert(sizeof(HelpMessageManager) == 0x48, "HelpMessageManager layout");
-static_assert(offsetof(HelpMessageManager, messages) == 0x10, "HelpMessageManager layout");
+static_assert(offsetof(HelpMessageManager, activeArray) == 0x10, "HelpMessageManager layout");
 static_assert(offsetof(HelpMessageManager, completedEvents) == 0x28, "HelpMessageManager layout");
 static_assert(offsetof(HelpMessageManager, currentMessageIndex) == 0x40, "HelpMessageManager layout");

@@ -414,7 +414,7 @@ void Atmosphere::Update(Sky* sky, float arg2) {
         *(uint64_t*)&fogProperty->farColor.red = *(uint64_t*)&sky->skyColor[12].red;
         fogProperty->farColor.blue = sky->skyColor[12].blue;
 
-        ((Struct_14040b950_fog*)this->fog)->unk74 = sky->unk1A4;
+        ((Struct_14040b950_fog*)this->fog)->unk74 = sky->fogHeight;
 
         BSFogProperty* v31 = this->fog;
         int32_t v32 = sky->waterFogFar;
@@ -422,8 +422,8 @@ void Atmosphere::Update(Sky* sky, float arg2) {
         v31->endWaterDistance = v32;
 
         BSFogProperty* v33 = this->fog;
-        v33->unk78 = *(uint64_t*)&sky->unk174;
-        *(int32_t*)&v33->unk80 = ((Struct_14040b950_sky*)sky)->unk17C;
+        v33->waterColorR = *(uint64_t*)&sky->waterFogColorR;
+        *(int32_t*)&v33->waterColorB = ((Struct_14040b950_sky*)sky)->unk17C;
     }
 
     if (*(uint8_t*)&this->updateFogDistance) {

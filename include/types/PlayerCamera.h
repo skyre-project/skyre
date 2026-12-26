@@ -45,7 +45,7 @@ struct PlayerCamera : public TESCamera {
     uint16_t pad03A;                          // 3A  std::uint16_t
     uint32_t cameraTarget;                    // 3C  ActorHandle
     clib::BV_PlayerCamera_tempReturnStates tempReturnStates; // 40  BSTSmallArray<TESCameraState*, CameraStates::kTotal> (view: our accesses)
-    uint32_t tempReturnStateCount;            // B0  std::uint32_t  // src: GUESS (confidence: high) (used as the element count of tempReturnStates in PopState and others)
+    uint32_t tempReturnStatesSize;            // B0  std::uint32_t  // src: FO4_PDB (confidence: high) PlayerCamera::TempReturnStatesA.iSize (element count used in PopState and IsInFurnitureMode in both games)
     unsigned char _pad_B4[0x4];
     TESCameraState* cameraStates[13];         // B8  BSTSmartPointer<TESCameraState> [CameraStates::kTotal]
     void* cameraCaster;                       // 120  Unk120*  // src: GUESS (confidence: medium) (object made by InitCameraCaster and used by ApplyCameraCaster)
@@ -141,7 +141,7 @@ static_assert(offsetof(PlayerCamera, pad039) == 0x39, "PlayerCamera layout");
 static_assert(offsetof(PlayerCamera, pad03A) == 0x3A, "PlayerCamera layout");
 static_assert(offsetof(PlayerCamera, cameraTarget) == 0x3C, "PlayerCamera layout");
 static_assert(offsetof(PlayerCamera, tempReturnStates) == 0x40, "PlayerCamera layout");
-static_assert(offsetof(PlayerCamera, tempReturnStateCount) == 0xB0, "PlayerCamera layout");
+static_assert(offsetof(PlayerCamera, tempReturnStatesSize) == 0xB0, "PlayerCamera layout");
 static_assert(offsetof(PlayerCamera, cameraStates) == 0xB8, "PlayerCamera layout");
 static_assert(offsetof(PlayerCamera, cameraCaster) == 0x120, "PlayerCamera layout");
 static_assert(offsetof(PlayerCamera, rigidBody) == 0x128, "PlayerCamera layout");

@@ -90,7 +90,7 @@ unsigned int BGSQueuedTerrainInitialLoad::IsTargetFlagStateSet() {
 void BGSQueuedTerrainInitialLoad::Complete() {
     SKD_FN(14051ada0);
     BGSTerrainChunk_Attach(((Struct_14051ada0_unk18*)this->newChunk)->data);
-    Struct_14051ada0* node = this->terrainNode;  // src: GUESS (medium)
+    Struct_14051ada0* node = this->node;  // src: GUESS (medium)
     Struct_14051ad70* newLink = this->newChunk;  // src: GUESS (medium)
     Struct_14051ad70* oldLink = node->unk08;  // src: GUESS (medium)
     // Swap the link at node+8 only when it actually changes; release the old one.
@@ -98,12 +98,12 @@ void BGSQueuedTerrainInitialLoad::Complete() {
         this->newChunk = 0;
         node->unk08 = newLink;
         BSResource_ReleaseEntryRef_14e00(oldLink);
-        node = this->terrainNode;
+        node = this->node;
     }
     // Flag fix-up on node+0x40: clear bits 0x1A and 0x10 (mask 0xffffffe5), set 4.
     node->unk40 &= 0xffffffe5u;
     node->unk40 |= 4u;
-    Struct_14051ada0* head = this->terrainNode;  // src: GUESS (low)
+    Struct_14051ada0* head = this->node;  // src: GUESS (low)
     Struct_14051ada0_cur* cur = (Struct_14051ada0_cur*)head->unk38;  // src: GUESS (low)
     // Walk the +0x38 chain while entries carry flag 2, retagging each one.
     while (cur) {
@@ -147,7 +147,7 @@ L6:
 // sub_14051c670: false if the record at +0x38 has flag 4; otherwise true only when all four 0x50-byte entries have bit 1 set
 unsigned int BGSQueuedTerrainInitialLoad::IsInitialLoadComplete() {
     SKD_FN(14051c670);
-    Struct_14051ada0* record = this->terrainNode;  // src: GUESS (medium)
+    Struct_14051ada0* record = this->node;  // src: GUESS (medium)
     if (((Flags*)((Struct_14051c670_unk38*)record->unk38)->unk40)->b2) return 0;
     char* entries = (char*)record->unk30;  // src: GUESS (medium)
     for (uint32_t i = 0; i < 4; i++) {  // src: GUESS (low)

@@ -51,20 +51,20 @@ struct hkDataClassDict : public hkDataClassImpl {
 
     // flat union member was: const hkDataClassDict_vtbl* vtbl;             // classhdr: vtable access
 
-    void* unk10;                              // 10
+    void* world;                              // 10  // src: FO4_PDB (confidence: high) hkDataClassDict::m_world (set from the world argument of the constructor)
     unsigned char unk18[0x8];                 // 18
-    int32_t unk20;                            // 20
+    int32_t version;                          // 20  // src: FO4_PDB (confidence: high) hkDataClassDict::m_version (set from the version argument of the constructor)
     unsigned char _pad_24[0x4];
-    int64_t unk28;                            // 28
-    int64_t unk30;                            // 30
-    int32_t unk38;                            // 38
-    uint32_t unk3C;                           // 3C
-    int64_t unk40;                            // 40
-    int32_t unk48;                            // 48
-    uint32_t unk4C;                           // 4C
-    int64_t unk50;                            // 50
-    int32_t unk58;                            // 58
-    uint32_t unk5C;                           // 5C
+    int64_t parent;                           // 28  // src: FO4_PDB (confidence: high) hkDataClassDict::m_parent (cleared pointer in a run of members that all agree in order and type)
+    int64_t enums;                            // 30  // src: FO4_PDB (confidence: high) hkDataClassDict::m_enums (first of three arrays, emptied and freed in selfDestruct)
+    int32_t enumsSize;                        // 38  // src: FO4_PDB (confidence: high) hkDataClassDict::m_enums.m_size (size of the first array, used as the loop bound)
+    uint32_t enumsCapacityAndFlags;           // 3C  // src: FO4_PDB (confidence: high) hkDataClassDict::m_enums.m_capacityAndFlags (capacity word of the first array, tested before freeing)
+    int64_t memberInfo;                       // 40  // src: FO4_PDB (confidence: high) hkDataClassDict::m_memberInfo (data of the second array, with larger entries holding references)
+    int32_t memberInfoSize;                   // 48  // src: FO4_PDB (confidence: high) hkDataClassDict::m_memberInfo.m_size (size of the second array)
+    uint32_t memberInfoCapacityAndFlags;      // 4C  // src: FO4_PDB (confidence: high) hkDataClassDict::m_memberInfo.m_capacityAndFlags (capacity word of the second array)
+    int64_t hiddenMemberInfo;                 // 50  // src: FO4_PDB (confidence: high) hkDataClassDict::m_hiddenMemberInfo (third array in a run of members that all agree in order and type)
+    int32_t hiddenMemberInfoSize;             // 58  // src: FO4_PDB (confidence: high) hkDataClassDict::m_hiddenMemberInfo.m_size (size of the third array in the same agreeing run)
+    uint32_t hiddenMemberInfoCapacityAndFlags; // 5C  // src: FO4_PDB (confidence: high) hkDataClassDict::m_hiddenMemberInfo.m_capacityAndFlags (capacity word of the third array, set as empty by the constructor)
 
     // ---- class methods ----
     SKD_METHOD uint32_t getNumMembers_140c60ed0();      // sub_140c60ed0
@@ -75,16 +75,16 @@ static_assert(sizeof(hkDataClassDict) == 0x60, "hkDataClassDict layout");
 static_assert(offsetof(hkDataClassDict, memSize) == 0x08, "hkDataClassDict layout");
 static_assert(offsetof(hkDataClassDict, externalCount) == 0x0A, "hkDataClassDict layout");
 static_assert(offsetof(hkDataClassDict, count) == 0x0C, "hkDataClassDict layout");
-static_assert(offsetof(hkDataClassDict, unk10) == 0x10, "hkDataClassDict layout");
+static_assert(offsetof(hkDataClassDict, world) == 0x10, "hkDataClassDict layout");
 static_assert(offsetof(hkDataClassDict, unk18) == 0x18, "hkDataClassDict layout");
-static_assert(offsetof(hkDataClassDict, unk20) == 0x20, "hkDataClassDict layout");
-static_assert(offsetof(hkDataClassDict, unk28) == 0x28, "hkDataClassDict layout");
-static_assert(offsetof(hkDataClassDict, unk30) == 0x30, "hkDataClassDict layout");
-static_assert(offsetof(hkDataClassDict, unk38) == 0x38, "hkDataClassDict layout");
-static_assert(offsetof(hkDataClassDict, unk3C) == 0x3C, "hkDataClassDict layout");
-static_assert(offsetof(hkDataClassDict, unk40) == 0x40, "hkDataClassDict layout");
-static_assert(offsetof(hkDataClassDict, unk48) == 0x48, "hkDataClassDict layout");
-static_assert(offsetof(hkDataClassDict, unk4C) == 0x4C, "hkDataClassDict layout");
-static_assert(offsetof(hkDataClassDict, unk50) == 0x50, "hkDataClassDict layout");
-static_assert(offsetof(hkDataClassDict, unk58) == 0x58, "hkDataClassDict layout");
-static_assert(offsetof(hkDataClassDict, unk5C) == 0x5C, "hkDataClassDict layout");
+static_assert(offsetof(hkDataClassDict, version) == 0x20, "hkDataClassDict layout");
+static_assert(offsetof(hkDataClassDict, parent) == 0x28, "hkDataClassDict layout");
+static_assert(offsetof(hkDataClassDict, enums) == 0x30, "hkDataClassDict layout");
+static_assert(offsetof(hkDataClassDict, enumsSize) == 0x38, "hkDataClassDict layout");
+static_assert(offsetof(hkDataClassDict, enumsCapacityAndFlags) == 0x3C, "hkDataClassDict layout");
+static_assert(offsetof(hkDataClassDict, memberInfo) == 0x40, "hkDataClassDict layout");
+static_assert(offsetof(hkDataClassDict, memberInfoSize) == 0x48, "hkDataClassDict layout");
+static_assert(offsetof(hkDataClassDict, memberInfoCapacityAndFlags) == 0x4C, "hkDataClassDict layout");
+static_assert(offsetof(hkDataClassDict, hiddenMemberInfo) == 0x50, "hkDataClassDict layout");
+static_assert(offsetof(hkDataClassDict, hiddenMemberInfoSize) == 0x58, "hkDataClassDict layout");
+static_assert(offsetof(hkDataClassDict, hiddenMemberInfoCapacityAndFlags) == 0x5C, "hkDataClassDict layout");

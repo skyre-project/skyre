@@ -29,12 +29,12 @@ struct StartSpellHelpers__SpellEffectGatherFunctor : public StartSpellHelpers__E
 
     // flat union member was: const StartSpellHelpers__SpellEffectGatherFunctor_vtbl* vtbl; // classhdr: vtable access
 
-    int64_t spell;                            // 20  std::int64_t  // src: GUESS (confidence: high) (active effects whose spell equals it are gathered)
+    int64_t spell;                            // 20  std::int64_t  // src: FO4_PDB (confidence: high) SpellEffectGatherFunctor::pSpell (compared with each active effect's spell)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD StartSpellHelpers__SpellEffectGatherFunctor* Destruct_1405d49e0(char flags /* src: GUESS (medium) */); // sub_1405d49e0
 };
 
 static_assert(sizeof(StartSpellHelpers__SpellEffectGatherFunctor) == 0x28, "StartSpellHelpers__SpellEffectGatherFunctor layout");
-static_assert(offsetof(StartSpellHelpers__SpellEffectGatherFunctor, gatheredEffects) == 0x08, "StartSpellHelpers__SpellEffectGatherFunctor layout");
+static_assert(offsetof(StartSpellHelpers__SpellEffectGatherFunctor, results) == 0x08, "StartSpellHelpers__SpellEffectGatherFunctor layout");
 static_assert(offsetof(StartSpellHelpers__SpellEffectGatherFunctor, spell) == 0x20, "StartSpellHelpers__SpellEffectGatherFunctor layout");

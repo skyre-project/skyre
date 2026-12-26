@@ -824,7 +824,7 @@ struct CollectedPoint {  // hkpCdPoint; src: HAVOK_SDK (the names)
 };
 
 __forceinline const hkpCollidable* OwnBody(const bhkCharRigidBodyController* controller) {
-    char* const character = (char*)controller->characterRigidBody;
+    char* const character = (char*)controller->charRigidBodyCharRigidObject;
     const unsigned long long body = character ? hkpCharacterRigidBody_getRigidBody(character) : 0;
     return (const hkpCollidable*)(body + 0x20);  // hkpWorldObject::m_collidable
 }
@@ -1070,11 +1070,11 @@ char bhkCharRigidBodyController::Initialize(char* a2) {
     }
 
     bhkRigidBody* curRb = this->rigidBody;
-    ahkpCharacterRigidBody* unk350 = this->characterRigidBody;
+    ahkpCharacterRigidBody* unk350 = this->charRigidBodyCharRigidObject;
     hkReferencedObject* arg = (hkReferencedObject*)(unk350 ? hkpCharacterRigidBody_getRigidBody((char*)unk350) : 0);
     curRb->SetReferencedObject(arg);
 
-    ahkpCharacterRigidBody* p350 = this->characterRigidBody;
+    ahkpCharacterRigidBody* p350 = this->charRigidBodyCharRigidObject;
     if (p350) {
         Struct_141099af0_hkBodyPrev* v16 = (Struct_141099af0_hkBodyPrev*)(char*)((bhkSerializable*)&this->charRigidBody)->GetWorld1();
         char* v17 = v16 ? (char*)v16->unk430 : nullptr;
@@ -1105,7 +1105,7 @@ void bhkCharRigidBodyController::SetWorldImpl(bhkWorld* newWorld /* src: GUESS (
         if (newWorld) {
             bhkRigidBody* rigidBody = this->rigidBody;  // src: GUESS (medium)
             rigidBody->MoveToWorld(newWorld);
-            ahkpCharacterRigidBody* charBody = this->characterRigidBody;  // src: GUESS (medium)
+            ahkpCharacterRigidBody* charBody = this->charRigidBodyCharRigidObject;  // src: GUESS (medium)
             unsigned long long result;  // src: GUESS (low)
             if (charBody) {
                 result = hkpCharacterRigidBody_getRigidBody((char*)charBody);
@@ -1137,7 +1137,7 @@ void bhkCharRigidBodyController::SetTransformImpl(void* transform /* src: GUESS 
     SKD_FN(14109b0c0);
     bhkWorld* world = this->GetWorldImpl();  // src: GUESS (medium)
     LockGuard guard(world ? (char*)world->GetWorld2() : nullptr);  // src: GUESS (medium)
-    char* body = (char*)this->characterRigidBody;  // src: GUESS (medium)
+    char* body = (char*)this->charRigidBodyCharRigidObject;  // src: GUESS (medium)
     Opaque_14109b0c0_target* target = (Opaque_14109b0c0_target*)(body ? (void*)((unsigned long long (*)(char* body /* src: GUESS (low) */))hkpCharacterRigidBody_getRigidBody)(body) : nullptr);  // src: GUESS (low)
     hkpRigidBody_setRotation_4cf20((hkpRigidBody*)target, (clib::hkQuaternionf*)transform);
 }
@@ -1145,7 +1145,7 @@ void bhkCharRigidBodyController::SetTransformImpl(void* transform /* src: GUESS 
 // sub_14109b180  name: bhkCharRigidBodyController::GetLinearVelocityImpl  // src: COMMONLIB (vtable slot 0x6: virtual void GetLinearVelocityImpl(hkVector4& a_velocity) const = 0)
 void bhkCharRigidBodyController::GetLinearVelocityImpl(void* arLinVel /* name src: FO4_PDB */) {
     SKD_FN(14109b180);
-    ahkpCharacterRigidBody* body = this->characterRigidBody;  // src: GUESS (medium)
+    ahkpCharacterRigidBody* body = this->charRigidBodyCharRigidObject;  // src: GUESS (medium)
     if (body) {
         __m128 value = _mm_loadu_ps((float*)sub_140b997a0((char*)body));  // src: GUESS (medium)
         _mm_storeu_ps((float*)arLinVel, value);
@@ -1172,7 +1172,7 @@ unsigned int bhkCharRigidBodyController::SetLinearVelocityImpl_14109b1c0(void* v
     Opaque_14109b1c0_ownerSink* ownerSink;  // src: GUESS (low)
     Opaque_14109b1c0_ownerSink* ownerSink2;  // src: GUESS (low)
     ahkpCharacterRigidBody* ahkpBody2;  // src: GUESS (low)
-    ahkpCharacterRigidBody* ahkpBody = this->characterRigidBody;  // src: GUESS (medium)
+    ahkpCharacterRigidBody* ahkpBody = this->charRigidBodyCharRigidObject;  // src: GUESS (medium)
     if (ahkpBody)
         retval = (Struct_14109b1c0_entity*)hkpCharacterRigidBody_getRigidBody((char*)ahkpBody);
     else
@@ -1183,7 +1183,7 @@ unsigned int bhkCharRigidBodyController::SetLinearVelocityImpl_14109b1c0(void* v
         if (ownerSink)
             bhkWorld_LockForWrite((char*)ownerSink);
     }
-    ahkpBody2 = this->characterRigidBody;
+    ahkpBody2 = this->charRigidBodyCharRigidObject;
     if (ahkpBody2)
         retval = (Struct_14109b1c0_entity*)(unsigned long long)hkpCharacterRigidBody_setLinearVelocity((char*)ahkpBody2, velocity, this->stepInfo.unk08);
     if (ownerObj) {
@@ -1199,7 +1199,7 @@ unsigned int bhkCharRigidBodyController::SetLinearVelocityImpl_14109b1c0(void* v
 unsigned int* bhkCharRigidBodyController::GetCollisionFilterInfo(unsigned int* collisionFilterInfo /* src: GUESS (high) */) {
     SKD_FN(14109b270);
     // +0x350 holds the character rigid body; resolve it to its controller object
-    char* charBody = (char*)this->characterRigidBody;  // src: GUESS (low)
+    char* charBody = (char*)this->charRigidBodyCharRigidObject;  // src: GUESS (low)
     Struct_14109b270_rbHandle* rbHandle = (Struct_14109b270_rbHandle*)(charBody ? hkpCharacterRigidBody_getRigidBody(charBody) : 0ULL);  // src: GUESS (low)
     Struct_141099af0_hkBodyPrev* rbInner = rbHandle->unk10;  // src: GUESS (low)
     if (rbInner) {
@@ -1209,7 +1209,7 @@ unsigned int* bhkCharRigidBodyController::GetCollisionFilterInfo(unsigned int* c
             bhkWorld_LockForRead((char*)innerLock);
     }
     Struct_14109b270_filterObj* filterObj = 0;  // src: GUESS (low)
-    ahkpCharacterRigidBody* filterSrc = this->characterRigidBody;  // src: GUESS (low)
+    ahkpCharacterRigidBody* filterSrc = this->charRigidBodyCharRigidObject;  // src: GUESS (low)
     if (filterSrc)
         filterObj = (Struct_14109b270_filterObj*)hkpCharacterRigidBody_getRigidBody((char*)filterSrc);
     *collisionFilterInfo = filterObj->unk4C;
@@ -1229,7 +1229,7 @@ int bhkCharRigidBodyController::SetCollisionFilterImpl(int value /* src: GUESS (
     Struct_141099af0_hkBodyPrev* chainBase;  // src: GUESS (low)
     Struct_14109b320_helperResult* storeTarget = 0;  // src: GUESS (low)
     try {
-        ahkpCharacterRigidBody* ahkBody = this->characterRigidBody;  // src: GUESS (medium)
+        ahkpCharacterRigidBody* ahkBody = this->charRigidBodyCharRigidObject;  // src: GUESS (medium)
         if (ahkBody)
             helperResult = (Struct_14109b320_helperResult*)hkpCharacterRigidBody_getRigidBody((char*)ahkBody);
         else
@@ -1240,7 +1240,7 @@ int bhkCharRigidBodyController::SetCollisionFilterImpl(int value /* src: GUESS (
             if (pendingObj)
                 bhkWorld_LockForWrite((char*)pendingObj);
         }
-        ahkpCharacterRigidBody* ahkBodyAgain = this->characterRigidBody;  // src: GUESS (medium)
+        ahkpCharacterRigidBody* ahkBodyAgain = this->charRigidBodyCharRigidObject;  // src: GUESS (medium)
         if (ahkBodyAgain) {
             helperResult = (Struct_14109b320_helperResult*)hkpCharacterRigidBody_getRigidBody((char*)ahkBodyAgain);
             storeTarget = helperResult;
@@ -1297,7 +1297,7 @@ bool bhkCharRigidBodyController::GetCurrentCollisionsImpl(void* outActors__p) {
     ScrapArray* outActors /* src: GUESS (medium) */ = (ScrapArray*)outActors__p;
     SmallArrGuard v36;
 
-    ahkpCharacterRigidBody* v8 = this->characterRigidBody;
+    ahkpCharacterRigidBody* v8 = this->charRigidBodyCharRigidObject;
     unsigned long long v9 = v8 ? hkpCharacterRigidBody_getRigidBody((char*)v8) : 0;
     uintptr_t v10 = (uintptr_t)v9 + 0x20;
 
@@ -1427,7 +1427,7 @@ void bhkCharRigidBodyController::CheckStickyCollisions() {
                 unsigned int filter = self->stickyCollisionGroup;  // src: GUESS (medium) (optional owner filter, 0 = any)
                 if (!filter || (flags >> 16) == filter) {
                     ++*(unsigned int*)&self->numCollisions;
-                    if (self->stopsOnTargetContact) {
+                    if (self->stickyCollisions) {
                         scaled[0] = NiPoint3_ZERO * scale;
                         scaled[1] = g_HighProcessData_ctor_float * scale;
                         scaled[2] = g_HighProcessData_ctor_float_2 * scale;

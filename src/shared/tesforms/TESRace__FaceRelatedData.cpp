@@ -317,7 +317,7 @@ void TESRace__FaceRelatedData::InitItem(TESRace* form, int isFemale) {
     }
 
     // Texture sets: resolve each entry and drop unresolved ones.
-    Array* texSets = (Array*)self->faceTextureSets;
+    Array* texSets = (Array*)self->faceDetailsTextureSets;
     if (texSets && (int)texSets->size > 0) {
         for (int i = 0; i < (int)texSets->size; ++i) {
             unsigned int localId = 0;
@@ -327,16 +327,16 @@ void TESRace__FaceRelatedData::InitItem(TESRace* form, int isFemale) {
                 TESForm* resolved = ResolveForm(&localId, (char*)form, desc_1420e04b8);  // src: GUESS (medium) (resolved texture set)
                 *slot = resolved;
                 if (!resolved) {
-                    RemoveAt((Array*)self->faceTextureSets, i, i + 1, 8);
+                    RemoveAt((Array*)self->faceDetailsTextureSets, i, i + 1, 8);
                     --i;
                 }
             }
-            texSets = (Array*)self->faceTextureSets;
+            texSets = (Array*)self->faceDetailsTextureSets;
         }
     }
 
     // Tint layers: resolve the default color and each color entry, keeping the parallel arrays in sync.
-    Array* tintAssets = (Array*)self->tintAssets;
+    Array* tintAssets = (Array*)self->tintingTemplate;
     if (tintAssets && tintAssets->size > 0) {
         unsigned int outerIdx = 0;
         do {
@@ -370,7 +370,7 @@ void TESRace__FaceRelatedData::InitItem(TESRace* form, int isFemale) {
                     ++nextJ;
                 } while (j < (int)asset->colors.size);
             }
-            tintAssets = (Array*)self->tintAssets;
+            tintAssets = (Array*)self->tintingTemplate;
             ++outerIdx;
         } while (outerIdx < tintAssets->size);
     }
@@ -403,7 +403,7 @@ void TESRace__FaceRelatedData::InitItem(TESRace* form, int isFemale) {
     }
 
     // Hair colors: resolve each entry and drop unresolved ones.
-    Array* hairColors = (Array*)self->hairColors;
+    Array* hairColors = (Array*)self->availableHairColors;
     if (hairColors && hairColors->size > 0) {
         for (unsigned int i = 0; i < hairColors->size; ++i) {
             unsigned int colId = 0;
@@ -413,11 +413,11 @@ void TESRace__FaceRelatedData::InitItem(TESRace* form, int isFemale) {
                 TESForm* col = ResolveForm(&colId, (char*)form, desc_1420e6a98);  // src: GUESS (medium) (resolved hair color)
                 *slot = col;
                 if (!col) {
-                    RemoveAt((Array*)self->hairColors, i, i + 1, 8);
+                    RemoveAt((Array*)self->availableHairColors, i, i + 1, 8);
                     --i;
                 }
             }
-            hairColors = (Array*)self->hairColors;
+            hairColors = (Array*)self->availableHairColors;
         }
     }
 

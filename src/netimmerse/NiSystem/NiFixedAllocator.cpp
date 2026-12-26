@@ -42,18 +42,18 @@ long long NiFixedAllocator::DoDeallocate(void* p__p) {
     NiFixedAllocator* ring /* src: GUESS (low) */ = this;
     Struct_140eb0570_outByte* p /* name src: FO4_PDB */ = (Struct_140eb0570_outByte*)p__p;
     Struct_140eb0570_cur* cur = (Struct_140eb0570_cur*)ring->deallocChunk;  // src: GUESS (medium)
-    unsigned long long divisor = ring->blockSize;  // src: GUESS (low)
+    unsigned long long divisor = ring->stBlockSize;  // src: GUESS (low)
     p->unk00 = cur->unk08;
     unsigned long long delta = (unsigned long long)p - cur->unk00;  // src: GUESS (low)
     ++cur->unk09;
     cur->unk08 = delta / divisor;
     Struct_140eb0570_head* head = (Struct_140eb0570_head*)ring->deallocChunk;  // src: GUESS (medium)
-    long long ret = ring->blocksPerChunk;  // src: GUESS (medium)
+    long long ret = ring->numBlocks;  // src: GUESS (medium)
     if (head->unk09 == (unsigned char)ret) {
         char* spare = (char*)ring->emptyChunk;  // src: GUESS (medium)
         if (spare) {
             // last node in the ring, swapped with the spare slot before unlinking
-            char* last = (char*)ring->chunks - 0x10 + 0x10 * ring->chunkCount;  // src: GUESS (medium)
+            char* last = (char*)ring->chunks - 0x10 + 0x10 * ring->stNumChunks;  // src: GUESS (medium)
             if (last == (char*)head) {
                 ring->deallocChunk = spare;
             } else if (last != spare) {
@@ -63,7 +63,7 @@ long long NiFixedAllocator::DoDeallocate(void* p__p) {
             }
             sub_140eacd60(*(char**)last);
             head = (Struct_140eb0570_head*)ring->deallocChunk;
-            --ring->chunkCount;
+            --ring->stNumChunks;
             ring->allocChunk = head;
         }
         ring->emptyChunk = head;
@@ -77,15 +77,15 @@ void* NiFixedAllocator::Construct_140eb06b0() {
     SKD_FN(140eb06b0);
     NiFixedAllocator* self /* src: GUESS (medium) */ = this;
     NiFixedAllocator* base = self;  // src: GUESS (medium)
-    base->blockSize = 0;
-    base->blocksPerChunk = 0;
+    base->stBlockSize = 0;
+    base->numBlocks = 0;
     base->chunks = 0;
-    base->chunkCount = 0;
-    base->unk20 = 0;
+    base->stNumChunks = 0;
+    base->stMaxNumChunks = 0;
     base->allocChunk = 0;
     base->deallocChunk = 0;
     base->emptyChunk = 0;
     // Critical section lives at +0x80, initialised in place
-    InitializeCriticalSection((LPCRITICAL_SECTION)&base->allocatorLock);
+    InitializeCriticalSection((LPCRITICAL_SECTION)&base->criticalSection);
     return self;  // src: GUESS (low)
 }

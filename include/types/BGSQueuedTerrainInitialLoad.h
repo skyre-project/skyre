@@ -38,7 +38,7 @@ struct BGSQueuedTerrainInitialLoad : public BGSQueuedTerrainUpdate {
 
     // flat union member was: const BGSQueuedTerrainInitialLoad_vtbl* vtbl; // classhdr: vtable access
 
-    Struct_14051ada0* terrainNode;            // 08  (retail code: Struct_14051ada0)  // src: GUESS (confidence: medium) +0x8 (old: unk08)
+    Struct_14051ada0* node;                   // 08  (retail code: Struct_14051ada0)  // src: FO4_PDB (confidence: high) BGSQueuedTerrainInitialLoad::pNode (node whose chunk handle and state bits Perform updates)
     unsigned char _pad_10[0x8];
     Struct_14051ad70* newChunk;               // 18  (retail code: Struct_14051ad70)  // src: FO4_PDB +0x18 (old: unk18)
 
@@ -50,5 +50,5 @@ struct BGSQueuedTerrainInitialLoad : public BGSQueuedTerrainUpdate {
 };
 
 static_assert(sizeof(BGSQueuedTerrainInitialLoad) == 0x20, "BGSQueuedTerrainInitialLoad layout");
-static_assert(offsetof(BGSQueuedTerrainInitialLoad, terrainNode) == 0x08, "BGSQueuedTerrainInitialLoad layout");
+static_assert(offsetof(BGSQueuedTerrainInitialLoad, node) == 0x08, "BGSQueuedTerrainInitialLoad layout");
 static_assert(offsetof(BGSQueuedTerrainInitialLoad, newChunk) == 0x18, "BGSQueuedTerrainInitialLoad layout");

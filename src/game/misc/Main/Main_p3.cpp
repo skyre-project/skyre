@@ -2008,7 +2008,7 @@ void Main::DrawWorld_UpdateWater() {
 
     if (!bailOut) {
         g_TESWaterSystem_UpdateWaterSystem_int = 0;
-        TESWaterSystem_pInstance->unk010 = 0;
+        TESWaterSystem_pInstance->accumulationCount = 0;
         (*(uint8_t*)&TESWaterSystem_pInstance->playerUnderwater) = 0;
         sub_14052da20(TESWaterSystem_pInstance);
         ImageSpaceEffectOption_InitOptionFlags_On();

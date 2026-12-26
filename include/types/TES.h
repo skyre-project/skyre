@@ -88,7 +88,7 @@ struct TES : public ICellAttachDetachEventSource, public BSTEventSinkT<BSResourc
     Sky* sky;                                 // 100
     clib::BSSimpleList<ImageSpaceModifierInstance*> activeImageSpaceModifiers; // 108  BSSimpleList<NiPointer<ImageSpaceModifierInstance>>
     uint64_t unk118;                          // 118  std::uint64_t
-    uint64_t unk120;                          // 120  std::uint64_t
+    uint64_t cellCaptureStartTime;            // 120  std::uint64_t  // src: FO4_PDB (confidence: medium) TES::CellCaptureStartTime (second value cleared after the modifier list in the same order)
     uint8_t unk128;                           // 128  std::uint8_t
     unsigned char _pad_129[0x3];
     uint32_t landBorderMode;                  // 12C  std::uint32_t
@@ -98,7 +98,7 @@ struct TES : public ICellAttachDetachEventSource, public BSTEventSinkT<BSResourc
     uint8_t collisionBoxes;                   // 136  std::uint8_t  // src: FO4_PDB +0x136 (old: unk136)
     bool runningCellTests;                    // 137
     bool runningCellTests2;                   // 138
-    uint8_t unk139;                           // 139  std::uint8_t
+    uint8_t runningGraphicsTests;             // 139  std::uint8_t  // src: FO4_PDB (confidence: medium) TES::bRunningGraphicsTests (between the cell test flags and the unused purge flag in a matching run)
     uint16_t unk13A;                          // 13A  std::uint16_t
     bool allowUnusedPurge;                    // 13C
     uint8_t unk13D;                           // 13D  std::uint8_t
@@ -109,7 +109,7 @@ struct TES : public ICellAttachDetachEventSource, public BSTEventSinkT<BSResourc
     clib::BSSimpleList<void*> deadCount;      // 150  BSSimpleList<void*>
     void* preloadedAddonNodes;                // 160  // src: FO4_PDB (confidence: medium) TES::spPreloadedAddonNodes (old: unk160)
     void* bloodDecalPreload1;                 // 168  // src: FO4_PDB +0x168 (old: unk168)
-    void* preloadedForms;                     // 170  // src: GUESS (confidence: medium) (Queued file built by PreloadForms for the preloaded forms, released by UnPreloadForms)
+    void* preloadedForms;                     // 170  // src: FO4_PDB (confidence: high) TES::spPreloadedForms (queued file built in PreloadForms and released in UnPreloadForms)
     void* preloadedDefaultModels;             // 178  // src: FO4_PDB +0x178 (old: unk178)
     uint64_t unk180;                          // 180  std::uint64_t
     uint64_t unk188;                          // 188  std::uint64_t
@@ -333,7 +333,7 @@ static_assert(offsetof(TES, TACRegionFilter) == 0xF8, "TES layout");
 static_assert(offsetof(TES, sky) == 0x100, "TES layout");
 static_assert(offsetof(TES, activeImageSpaceModifiers) == 0x108, "TES layout");
 static_assert(offsetof(TES, unk118) == 0x118, "TES layout");
-static_assert(offsetof(TES, unk120) == 0x120, "TES layout");
+static_assert(offsetof(TES, cellCaptureStartTime) == 0x120, "TES layout");
 static_assert(offsetof(TES, unk128) == 0x128, "TES layout");
 static_assert(offsetof(TES, landBorderMode) == 0x12C, "TES layout");
 static_assert(offsetof(TES, borderColorAGBR) == 0x130, "TES layout");
@@ -342,7 +342,7 @@ static_assert(offsetof(TES, forceUpdateMultiBoundExterior) == 0x135, "TES layout
 static_assert(offsetof(TES, collisionBoxes) == 0x136, "TES layout");
 static_assert(offsetof(TES, runningCellTests) == 0x137, "TES layout");
 static_assert(offsetof(TES, runningCellTests2) == 0x138, "TES layout");
-static_assert(offsetof(TES, unk139) == 0x139, "TES layout");
+static_assert(offsetof(TES, runningGraphicsTests) == 0x139, "TES layout");
 static_assert(offsetof(TES, unk13A) == 0x13A, "TES layout");
 static_assert(offsetof(TES, allowUnusedPurge) == 0x13C, "TES layout");
 static_assert(offsetof(TES, unk13D) == 0x13D, "TES layout");

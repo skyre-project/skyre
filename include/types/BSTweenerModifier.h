@@ -71,8 +71,8 @@ struct BSTweenerModifier : public hkbModifier {
     uint8_t targetRotation[16];               // 70  std::uint8_t [0x10]  // src: FO4_PDB +0x70 (old: unk70)
     float duration;                           // 80  // src: EXE +0x80 (old: unk80)
     unsigned char _pad_84[0xC];
-    uint8_t startPosition[16];                // 90  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 3 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (interpolated toward targetPosition by time over duration in modify)
-    uint8_t startRotation[32];                // A0  std::uint8_t [0x20]  // src: GUESS (confidence: medium) (interpolated toward targetRotation by time over duration in modify)
+    uint8_t startTransform[16];               // 90  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 3 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: FO4_PDB (confidence: high) BSTweenerModifier::m_startTransform (blended against the target position in modify; copied after duration)
+    uint8_t startTransformRotation[32];       // A0  std::uint8_t [0x20]  // src: FO4_PDB (confidence: high) BSTweenerModifier::m_startTransform.m_rotation (interpolated toward the target rotation in modify in both games)
     float time;                               // C0  // src: EXE +0xC0 (old: unkC0)
     unsigned char _pad_C4[0x4];
 
@@ -107,6 +107,6 @@ static_assert(offsetof(BSTweenerModifier, tweenDuration) == 0x54, "BSTweenerModi
 static_assert(offsetof(BSTweenerModifier, targetPosition) == 0x60, "BSTweenerModifier layout");
 static_assert(offsetof(BSTweenerModifier, targetRotation) == 0x70, "BSTweenerModifier layout");
 static_assert(offsetof(BSTweenerModifier, duration) == 0x80, "BSTweenerModifier layout");
-static_assert(offsetof(BSTweenerModifier, startPosition) == 0x90, "BSTweenerModifier layout");
-static_assert(offsetof(BSTweenerModifier, startRotation) == 0xA0, "BSTweenerModifier layout");
+static_assert(offsetof(BSTweenerModifier, startTransform) == 0x90, "BSTweenerModifier layout");
+static_assert(offsetof(BSTweenerModifier, startTransformRotation) == 0xA0, "BSTweenerModifier layout");
 static_assert(offsetof(BSTweenerModifier, time) == 0xC0, "BSTweenerModifier layout");

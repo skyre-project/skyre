@@ -15,6 +15,6 @@ struct MemoryLevelManager {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x11];
-    char unk11;                              // 11
+    char backgroundThreadOOM;                // 11  // src: FO4_PDB (confidence: medium) MemoryLevelManager::bBackgroundThreadOOM (CheckMemoryLevel sets it from the memory manager problem signal in both)
 };
-static_assert(offsetof(MemoryLevelManager, unk11) == 0x11, "MemoryLevelManager layout");
+static_assert(offsetof(MemoryLevelManager, backgroundThreadOOM) == 0x11, "MemoryLevelManager layout");

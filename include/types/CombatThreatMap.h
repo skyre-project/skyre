@@ -29,7 +29,7 @@ struct CombatThreatMap {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    unsigned char threats[0x4];              // 08  // src: GUESS (confidence: medium) (hash map keyed by form ID, popped in RemoveThreat and inserted into in AddThreat)
+    unsigned char threatMap[0x4];            // 08  // src: FO4_PDB (confidence: high) CombatThreatMap::ThreatMap (hash map locked and popped by form ID in RemoveThreat in both games)
     uint32_t threatsCapacity;                // 0C  // src: GUESS (confidence: medium) (size of the threats hash table; key hash is masked with it minus one)
     unsigned char _pad_10[0x8];
     void* threatsSentinel;                   // 18  // src: GUESS (confidence: medium) (end-of-chain marker compared while walking the threats hash chains)

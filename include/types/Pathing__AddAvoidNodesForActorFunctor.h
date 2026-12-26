@@ -10,13 +10,13 @@ struct Pathing__AddAvoidNodesForActorFunctor {
     SKD_METHOD char sub_1404db970(void* handle /* src: GUESS (medium) */); // sub_1404db970
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    float actorPositionX;                    // 00  // src: GUESS (confidence: high) (X of the searching actor, which callers copy in for the distance test)
-    float actorPositionY;                    // 04  // src: GUESS (confidence: high) (Y of the searching actor, which callers copy in for the distance test)
-    float actorPositionZ;                    // 08  // src: GUESS (confidence: high) (Z of the searching actor, which callers copy in for the distance test)
+    float thisActorLocationX;                // 00  // src: FO4_PDB (confidence: high) AddAvoidNodesForActorFunctor::ThisActorLocation.x (x subtracted from each actor location in the same distance test)
+    float thisActorLocationY;                // 04  // src: FO4_PDB (confidence: high) AddAvoidNodesForActorFunctor::ThisActorLocation.y (y subtracted from each actor location in the same distance test)
+    float thisActorLocationZ;                // 08  // src: FO4_PDB (confidence: high) AddAvoidNodesForActorFunctor::ThisActorLocation.z (z subtracted from each actor location in the same distance test)
     unsigned char _pad_C[0x4];
-    void* avoidNodes;                        // 10  // src: GUESS (confidence: medium) (array that a node record with position and radius is appended to)
-    void* excludedActor;                     // 18  // src: GUESS (confidence: high) (callers store the searching actor, which is skipped as an obstacle)
-    float actorRadius;                       // 20  // src: GUESS (confidence: medium) (the caller's movement radius or reach, added to each avoid radius)
-    float searchRange;                       // 24  // src: GUESS (confidence: medium) (added to the other radius to limit how far actors are considered)
+    void* outArray;                          // 10  // src: FO4_PDB (confidence: high) AddAvoidNodesForActorFunctor::rOutArray (array the new avoid node is appended to in both games)
+    void* thisActor;                         // 18  // src: FO4_PDB (confidence: high) AddAvoidNodesForActorFunctor::rThisActor (actor skipped by the pointer comparison in both games)
+    float thisActorRadius;                   // 20  // src: FO4_PDB (confidence: high) AddAvoidNodesForActorFunctor::fThisActorRadius (added to the other actor radius for the stored node radius)
+    float maxDistance;                       // 24  // src: FO4_PDB (confidence: high) AddAvoidNodesForActorFunctor::fMaxDistance (added to the movement radius and squared as the distance limit)
 };
-static_assert(offsetof(Pathing__AddAvoidNodesForActorFunctor, searchRange) == 0x24, "Pathing__AddAvoidNodesForActorFunctor layout");
+static_assert(offsetof(Pathing__AddAvoidNodesForActorFunctor, maxDistance) == 0x24, "Pathing__AddAvoidNodesForActorFunctor layout");

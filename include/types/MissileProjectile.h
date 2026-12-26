@@ -473,7 +473,7 @@ struct MissileProjectile {
     bool preDestroyed;                        // 9B
     uint32_t pad9C;                           // 9C  std::uint32_t
     clib::BSSimpleList<void*> impacts;        // A0  BSSimpleList<ImpactData*>
-    clib::NiTransform stickTransform;         // B0  NiTransform  // src: GUESS (confidence: medium) (ProcessStick stores pose relative to the hit node; UpdateImpl reapplies it)
+    clib::NiTransform followOffset;           // B0  NiTransform  // src: FO4_PDB (confidence: medium) MissileProjectile::kFollowOffset (UpdateImpl multiplies the node world transform by it and applies the result in both)
     float unk0E4;                             // E4
     void* unk0E8;                             // E8  bhkSimpleShapePhantom*
     clib::BSSpinLock unk0F0;                  // F0  mutable BSSpinLock
@@ -554,7 +554,7 @@ static_assert(offsetof(MissileProjectile, modelState) == 0x9A, "MissileProjectil
 static_assert(offsetof(MissileProjectile, preDestroyed) == 0x9B, "MissileProjectile layout");
 static_assert(offsetof(MissileProjectile, pad9C) == 0x9C, "MissileProjectile layout");
 static_assert(offsetof(MissileProjectile, impacts) == 0xA0, "MissileProjectile layout");
-static_assert(offsetof(MissileProjectile, stickTransform) == 0xB0, "MissileProjectile layout");
+static_assert(offsetof(MissileProjectile, followOffset) == 0xB0, "MissileProjectile layout");
 static_assert(offsetof(MissileProjectile, unk0E4) == 0xE4, "MissileProjectile layout");
 static_assert(offsetof(MissileProjectile, unk0E8) == 0xE8, "MissileProjectile layout");
 static_assert(offsetof(MissileProjectile, unk0F0) == 0xF0, "MissileProjectile layout");

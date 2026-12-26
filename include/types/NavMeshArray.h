@@ -18,8 +18,8 @@ struct NavMeshArray {
     SKD_METHOD void RemoveRefFromLockedArray(void* refSlot__p); // sub_1404c1e80
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    int64_t navmeshes;                       // 00  // src: GUESS (confidence: high) (array of navmeshes searched for the closest triangle)
+    int64_t navMeshes;                       // 00  // src: FO4_PDB (confidence: high) NavMeshArray::NavMeshes (the navmesh array searched by the closest-triangle function in both games)
     unsigned char _pad_8[0x8];
-    uint32_t navmeshCount;                   // 10  // src: GUESS (confidence: high) (size of the navmesh array, checked before the search loop)
+    uint32_t navMeshesSize;                  // 10  // src: FO4_PDB (confidence: high) NavMeshArray::NavMeshes.iSize (size of that array, bounding the same search loop)
 };
-static_assert(offsetof(NavMeshArray, navmeshCount) == 0x10, "NavMeshArray layout");
+static_assert(offsetof(NavMeshArray, navMeshesSize) == 0x10, "NavMeshArray layout");

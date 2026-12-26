@@ -88,7 +88,7 @@ struct AIProcess {
     uint32_t target;                          // 114  RefHandle
     uint32_t arrestTarget;                    // 118  RefHandle
     unsigned char _pad_11C[0x4];
-    uint64_t targetFormList;                  // 120  std::uint64_t  // src: GUESS (confidence: high) (form list kept for a package target and stepped through by index)
+    uint64_t targetFormList;                  // 120  std::uint64_t  // src: FO4_PDB (confidence: high) AIProcess::pTargetFormList (same list cursor with index reset in SetTargetData and form cast in LoadGame)
     uint64_t topicToSay;                      // 128  std::uint64_t  // src: COMMUNITY +0x128 (old: unk128)
     uint32_t unk130;                          // 130  std::uint32_t
     uint16_t formListNumb;                    // 134  std::uint16_t  // src: FO4_PDB +0x134 (old: unk134)

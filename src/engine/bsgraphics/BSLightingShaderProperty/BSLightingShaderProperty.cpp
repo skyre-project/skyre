@@ -448,7 +448,7 @@ unsigned int BSLightingShaderProperty::LinkObject_141518970(NiStream* kStream /*
                 memset(mem, 0, 0x58u);
                 NiObject_ctor((void**)newObj);
                 *(void**)newObj = BSShaderTextureSet_vftable;
-                EHVectorConstructorIterator(&newObj->texturePaths[0], 8, 9,
+                EHVectorConstructorIterator(&newObj->textureNames[0], 8, 9,
                                             (void(__cdecl*)(void*))BSFixedString_ctor_9a7d0,
                                             (void(__cdecl*)(void*))BSFixedString_Release);
             } else {
@@ -558,7 +558,7 @@ BSLightingShaderProperty* BSLightingShaderProperty::Construct() {
     *(unsigned int*)&self->projectedUVColor.green = 0x3F333333u;
     *(unsigned int*)&self->projectedUVColor.blue = 0x3F4CCCCDu;
     *(unsigned int*)&self->projectedUVColor.alpha = 0x3F800000u;
-    self->pendingTechniqueID = -1;
+    self->baseTechniqueID = -1;
     // pad130 and the two queue indices are written as one dword
     *(unsigned*)&self->pad130 = 0x201FFFFu;
     clib::BSShaderPropertyLightData* lightingLightData = &self->lightingLightData;  // src: GUESS (medium)

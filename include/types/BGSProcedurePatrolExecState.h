@@ -46,18 +46,18 @@ struct BGSProcedurePatrolExecState : public BGSTypedItem {
 
     // flat union member was: const BGSProcedurePatrolExecState_vtbl* vtbl; // classhdr: vtable access
 
-    float patrolPointRadius;                  // 08  // src: GUESS (confidence: high) (GetPatrolPointRadius starts from it and returns it)
+    float standardPatrolPointRadius;          // 08  // src: FO4_PDB (confidence: high) BGSProcedurePatrolExecState::fStandardPatrolPointRadius (start value of GetPatrolPointRadius in both games)
     unsigned char _pad_C[0x4];
     PatrolActorPackageData* patrolData;       // 10  (run time: PatrolActorPackageData)  // src: FO4_PDB +0x10 (old: patrolActorPackageData)
     BGSProcedureUseIdleMarkerExecState* useIdleMarkerExecState; // 18  (FO4_PDB: BGSProcedureUseIdleMarkerExecState)  // src: FO4_PDB +0x18 (old: unk18)
     BGSProcedureSitSleepExecState* sitSleepExecState;  // 20  // src: FO4_PDB +0x20 (old: unk20)
-    uint64_t packageDataRef;                  // 28  std::uint64_t  // src: GUESS (confidence: high) +0x28 (old: unk28)
+    uint64_t furnTarget;                      // 28  std::uint64_t  // src: FO4_PDB (confidence: high) BGSProcedurePatrolExecState::FurnTarget (embedded wrapper passed to the sit or sleep state in InitLoadGame)
     uint64_t nextPath;                           // 30  std::uint64_t  // src: FO4_PDB +0x30 (old: unk30)
     uint64_t toOneAheadMarkerPathRequest;                           // 38  std::uint64_t  // src: FO4_PDB +0x38 (old: unk38)
     void* oneToTwoAheadMarkerPathRequest;                              // 40  // src: FO4_PDB +0x40 (old: unk40)
     PathingRequest* pathRequest;              // 48  // src: FO4_PDB +0x48 (old: unk48)
-    uint8_t pathsThroughMarker;               // 50  std::uint8_t  // src: GUESS (confidence: medium) (StartTravelToRef keeps its paths-through-marker flag here; saved)
-    bool isPatrolDone;                        // 51  // src: GUESS (confidence: high) +0x51 (old: unk51)
+    uint8_t pathThroughMarker;                // 50  std::uint8_t  // src: FO4_PDB (confidence: high) BGSProcedurePatrolExecState::bPathThroughMarker (cleared and set in StartTravelToRef and saved after the path request)
+    bool completed;                           // 51  // src: FO4_PDB (confidence: high) BGSProcedurePatrolExecState::bCompleted (makes the node succeed in AtRef and is set after the at reference behaviour)
     uint8_t initInFlight;                            // 52  std::uint8_t  // src: FO4_PDB +0x52 (old: unk52)
     unsigned char _pad_53[0x5];
 
@@ -74,15 +74,15 @@ struct BGSProcedurePatrolExecState : public BGSTypedItem {
 };
 
 static_assert(sizeof(BGSProcedurePatrolExecState) == 0x58, "BGSProcedurePatrolExecState layout");
-static_assert(offsetof(BGSProcedurePatrolExecState, patrolPointRadius) == 0x08, "BGSProcedurePatrolExecState layout");
+static_assert(offsetof(BGSProcedurePatrolExecState, standardPatrolPointRadius) == 0x08, "BGSProcedurePatrolExecState layout");
 static_assert(offsetof(BGSProcedurePatrolExecState, patrolData) == 0x10, "BGSProcedurePatrolExecState layout");
 static_assert(offsetof(BGSProcedurePatrolExecState, useIdleMarkerExecState) == 0x18, "BGSProcedurePatrolExecState layout");
 static_assert(offsetof(BGSProcedurePatrolExecState, sitSleepExecState) == 0x20, "BGSProcedurePatrolExecState layout");
-static_assert(offsetof(BGSProcedurePatrolExecState, packageDataRef) == 0x28, "BGSProcedurePatrolExecState layout");
+static_assert(offsetof(BGSProcedurePatrolExecState, furnTarget) == 0x28, "BGSProcedurePatrolExecState layout");
 static_assert(offsetof(BGSProcedurePatrolExecState, nextPath) == 0x30, "BGSProcedurePatrolExecState layout");
 static_assert(offsetof(BGSProcedurePatrolExecState, toOneAheadMarkerPathRequest) == 0x38, "BGSProcedurePatrolExecState layout");
 static_assert(offsetof(BGSProcedurePatrolExecState, oneToTwoAheadMarkerPathRequest) == 0x40, "BGSProcedurePatrolExecState layout");
 static_assert(offsetof(BGSProcedurePatrolExecState, pathRequest) == 0x48, "BGSProcedurePatrolExecState layout");
-static_assert(offsetof(BGSProcedurePatrolExecState, pathsThroughMarker) == 0x50, "BGSProcedurePatrolExecState layout");
-static_assert(offsetof(BGSProcedurePatrolExecState, isPatrolDone) == 0x51, "BGSProcedurePatrolExecState layout");
+static_assert(offsetof(BGSProcedurePatrolExecState, pathThroughMarker) == 0x50, "BGSProcedurePatrolExecState layout");
+static_assert(offsetof(BGSProcedurePatrolExecState, completed) == 0x51, "BGSProcedurePatrolExecState layout");
 static_assert(offsetof(BGSProcedurePatrolExecState, initInFlight) == 0x52, "BGSProcedurePatrolExecState layout");

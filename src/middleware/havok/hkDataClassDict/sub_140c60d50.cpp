@@ -69,22 +69,22 @@ extern "C" unsigned long long sub_140c60d50(hkDataClassDict* self /* src: GUESS 
     unsigned long long result = (*(unsigned long long (**)(void*))((*(Struct_140c60d50_unk00**)self))->unk48)(self);
     int sum = memberIndex - (int)result;
     while (1) {
-        sum += unk28->unk48;
+        sum += unk28->memberInfoSize;
         if (sum >= 0)
             break;
-        unk28 = (hkDataClassDict*)(void*)unk28->unk28;
+        unk28 = (hkDataClassDict*)(void*)unk28->parent;
         if (!unk28)
             return result;
     }
     long long idx = sum;
-    Struct_140c60d50_v9* memberInfo = &(*(Struct_140c60d50_v9**)&unk28->unk40)[idx];
+    Struct_140c60d50_v9* memberInfo = &(*(Struct_140c60d50_v9**)&unk28->memberInfo)[idx];
     out->unk00 = memberInfo->unk00;
     out->unk08 = self;
     out->unk10 = memberInfo->unk18;
     void* unk10 = memberInfo->unk08->unk10;
     void* v11;
     if (unk10)
-        v11 = hkCachedHashMap_getWithDefault(((Struct_140c60d50_v6_unk10*)self->unk10)->unk10 + 8, unk10, 0);
+        v11 = hkCachedHashMap_getWithDefault(((Struct_140c60d50_v6_unk10*)self->world)->unk10 + 8, unk10, 0);
     else
         v11 = 0;
     out->unk18 = v11;

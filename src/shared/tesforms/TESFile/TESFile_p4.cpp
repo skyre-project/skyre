@@ -730,8 +730,8 @@ extern "C" void ByteSwapWordPair(void* p);
 TESFile* TESFile::Construct(const char* dir /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */, unsigned bufSize /* src: GUESS (medium) */, unsigned mode /* src: GUESS (medium) */, TESFile* parent /* src: GUESS (medium) */) {
     SKD_FN(1401c9b20);
     // Zero the reader state; volatile keeps the stores in place.
-    this->currentGroup = nullptr;
-    this->parentGroups = 0;
+    this->grouplist = nullptr;
+    this->grouplistNext = 0;
     this->masters.item = nullptr;
     this->masters.next = nullptr;
     this->mastersData.item = nullptr;
@@ -890,7 +890,7 @@ void TESFile::Destruct_1401c9d00() noexcept {
     FreeBlockAndNull(&this->createdBy);
     sub_1401d0870(&this->mastersData);
     sub_1401d07f0(&this->masters);
-    sub_1401d08f0(&this->currentGroup);
+    sub_1401d08f0(&this->grouplist);
 }
 
 // sub_1401caeb0  name: TESFile::Delete  // src: GUESS (confidence: medium) (closes the file via CloseTES, builds its full path from path and fileName, then returns whether a fi)
@@ -931,7 +931,7 @@ bool TESFile::IsOpen() {
 char TESFile::FindForm(TESForm* target /* src: GUESS (medium) */) {
     SKD_FN(1401ccd50);
     char found = 0;  // src: GUESS (medium)
-    if (target && this->hasGroupedRecords && ((bLoadEsmInMemory_Archive && this->memoryBuffer && this->isInMemory) || (this->file != nullptr && ((char*)this->file)[0x44]))) {
+    if (target && this->hasGroups && ((bLoadEsmInMemory_Archive && this->memoryBuffer && this->isInMemory) || (this->file != nullptr && ((char*)this->file)[0x44]))) {
         if (target->FindInFileFast(this))
             return 1;
         this->TESRewind(true);
@@ -984,7 +984,7 @@ void TESFile::StartAndEndGroupsForForm(TESForm* reader /* src: GUESS (low) */) {
     }
 
     ChunkRecord* lastPop = nullptr;  // src: GUESS (medium)
-    ListNode* head = (ListNode*)&this->currentGroup;  // src: GUESS (medium)
+    ListNode* head = (ListNode*)&this->grouplist;  // src: GUESS (medium)
     ListNode* curr = head;  // src: GUESS (medium)
     if (head != nullptr) {
         do {
@@ -1532,8 +1532,8 @@ char* TESFile::GetThreadSafeCopy(unsigned int key /* src: GUESS (medium) */, uns
 // sub_1401caf90 / sub_1401cac40. Returns `self`.
 TESFile* TESFile::Construct_1401cf970(TESFile* src /* src: GUESS (medium) */, int allocSize /* src: GUESS (medium) */) {
     SKD_FN(1401cf970);
-    this->currentGroup = 0;
-    this->parentGroups = 0;
+    this->grouplist = 0;
+    this->grouplistNext = 0;
     this->masters.item = 0;
     this->masters.next = 0;
     this->mastersData.item = 0;
@@ -1695,20 +1695,20 @@ void TESFile::PushRecordAndNotify(void* record__p) {
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
             Struct_1401cac40* node = (Struct_1401cac40*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1c, 0, 0);  // src: GUESS (medium) new list node
             if (node) {
-                if (this->currentGroup) {
+                if (this->grouplist) {
                     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
                     Struct_1401cc930* extra = (Struct_1401cc930*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) secondary link node
                     if (extra) {
-                        extra->unk00 = this->currentGroup;
+                        extra->unk00 = this->grouplist;
                         extra->unk08 = 0;
                     } else {
                         extra = nullptr;
                     }
-                    *(void**)&extra->unk08 = (void*)this->parentGroups;
-                    *(void**)&this->parentGroups = extra;
+                    *(void**)&extra->unk08 = (void*)this->grouplistNext;
+                    *(void**)&this->grouplistNext = extra;
                 }
-                this->currentGroup = node;
+                this->grouplist = node;
             }
             _mm_storeu_si128((__m128i*)node, _mm_loadu_si128((const __m128i*)record));
             node->unk10 = record->unk10;
@@ -1716,7 +1716,7 @@ void TESFile::PushRecordAndNotify(void* record__p) {
         }
         BSFile* notifier = this->file;  // src: GUESS (medium) object notified after the push
         if (notifier) {
-            Struct_1401cac40* head = this->currentGroup;  // src: GUESS (medium) newly pushed record
+            Struct_1401cac40* head = this->grouplist;  // src: GUESS (medium) newly pushed record
             notifier->seek_6(0, (kInt32_2));
             BSFile* owner = this->file;  // src: GUESS (medium) same object as notifier
             int value = owner->auxTrueFilePos;  // src: GUESS (low) priority or id value
@@ -1733,7 +1733,7 @@ void TESFile::PushRecordAndNotify(void* record__p) {
 // sub_1401ccab0: if this->+0x2d8 is set, sync its timing field via vfunc+0x30 on this->+0x38, call sub_1401cfe50, then sub_1401ccc80.
 void TESFile::EndGroup() {
     SKD_FN(1401ccab0);
-    Struct_1401cac40* syncBuf = this->currentGroup;  // src: GUESS (low) (pointer stored at +0x2D8, used as a sync record)
+    Struct_1401cac40* syncBuf = this->grouplist;  // src: GUESS (low) (pointer stored at +0x2D8, used as a sync record)
     if (syncBuf) {
         BSFile* fileObj = this->file;  // src: GUESS (medium) (BSFile at +0x38 with vfunc +0x30)
         if (fileObj) {
@@ -1755,7 +1755,7 @@ void TESFile::EndGroup() {
 // sub_1401cd1c0: walks the 0x2d8 node list, flushing each node via vtable calls when the TLS flag at +0x5d8 is set.
 void TESFile::FlushPendingChunks() {
     SKD_FN(1401cd1c0);
-    Struct_1401cac40* node = this->currentGroup;  // src: GUESS (medium) (current node of the 0x2d8 list)
+    Struct_1401cac40* node = this->grouplist;  // src: GUESS (medium) (current node of the 0x2d8 list)
     if (node) {
         char* tlsBase = ((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (per-thread data block)
         char* flag = tlsBase + 0x5d8;  // src: GUESS (medium) (TLS flush-enable byte)
@@ -1776,7 +1776,7 @@ void TESFile::FlushPendingChunks() {
                 }
             }
             TESFile_CloseGroup(this);
-            node = this->currentGroup;
+            node = this->grouplist;
         } while (node);
     }
 }

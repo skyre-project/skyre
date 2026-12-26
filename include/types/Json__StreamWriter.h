@@ -24,7 +24,7 @@ struct Json__StreamWriter {
 
     // flat union member was: const Json__StreamWriter_vtbl* vtbl;          // classhdr: vtable access
 
-    void* output;                             // 08  // src: GUESS (confidence: high) (every piece of text the writer produces is inserted into this stream)
+    void* sout;                               // 08  // src: FO4_PDB (confidence: high) StreamWriter::sout_ (stream that all the writer's text is inserted into in both games)
     uint64_t unk10;                           // 10  std::uint64_t
     uint64_t unk18;                           // 18  std::uint64_t
     uint64_t unk20;                           // 20  std::uint64_t
@@ -55,7 +55,7 @@ struct Json__StreamWriter {
 };
 
 static_assert(sizeof(Json__StreamWriter) == 0xD8, "Json__StreamWriter layout");
-static_assert(offsetof(Json__StreamWriter, output) == 0x08, "Json__StreamWriter layout");
+static_assert(offsetof(Json__StreamWriter, sout) == 0x08, "Json__StreamWriter layout");
 static_assert(offsetof(Json__StreamWriter, unk10) == 0x10, "Json__StreamWriter layout");
 static_assert(offsetof(Json__StreamWriter, unk18) == 0x18, "Json__StreamWriter layout");
 static_assert(offsetof(Json__StreamWriter, unk20) == 0x20, "Json__StreamWriter layout");

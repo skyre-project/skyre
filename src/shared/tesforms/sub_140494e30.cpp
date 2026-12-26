@@ -44,8 +44,8 @@ extern "C" long long sub_140494e30(BGSProcedureWanderExecState* handle /* src: G
         if ((newRefCount & 0x3FF) == 0)
             ret = ((long long (*)(void*))(*(const BSHandleRefObject_vtbl**)vtblHolder)->DeleteThis)(vtblHolder);
     }
-    *(int*)&handle->timeUntilNextWander = 0;
-    handle->minDistance = scale;
+    *(int*)&handle->delayTimer = 0;
+    handle->minDist = scale;
     (((Struct_140494e30_handle_2*)handle)->unk20) = flag;
     return ret;  // src: GUESS (low)
 }

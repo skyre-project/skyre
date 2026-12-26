@@ -17,16 +17,16 @@ struct BSPathingLOSMap {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0xC];
-    int32_t navMeshOffsetCapacity;           // 0C  // src: GUESS (confidence: medium) (masks the hashed navmesh ID to a bucket of the offset table)
+    int32_t navMeshToOffsetMapSize;          // 0C  // src: FO4_PDB (confidence: high) BSPathingLOSMap::NavMeshToOffsetMap.uiSize (navmesh hash is masked with this minus one in both games)
     unsigned char _pad_10[0x8];
-    void* navMeshOffsetSentinel;             // 18  // src: GUESS (confidence: medium) (ends the collision chain walk of the navmesh offset table)
+    void* navMeshToOffsetMapTerminator;      // 18  // src: FO4_PDB (confidence: high) BSPathingLOSMap::NavMeshToOffsetMap.pTerminator (ends the collision chain walk in GetUnseenNavMeshAndTriangle)
     unsigned char _pad_20[0x8];
-    void* navMeshOffsetEntries;              // 28  // src: GUESS (confidence: high) (bucket array mapping navmesh ID to its first triangle index, filled in Setup)
-    char* triangleSeenStates;                // 30  // src: GUESS (confidence: medium) (byte per triangle, zero or less means not yet seen)
-    void* navMeshes;                         // 38  // src: GUESS (confidence: high) (Setup stores a counted reference to every navmesh of the list here)
+    void* navMeshToOffsetMapTable;           // 28  // src: FO4_PDB (confidence: high) BSPathingLOSMap::NavMeshToOffsetMap.pTable (bucket array tested before the lookup in both games)
+    char* triangleScores;                    // 30  // src: FO4_PDB (confidence: high) BSPathingLOSMap::pTriangleScores (byte per triangle, zero or less is unseen, in both games)
+    void* navMeshesBuffer;                   // 38  // src: FO4_PDB (confidence: high) BSPathingLOSMap::NavMeshes.pBuffer (array of navmeshes filled in Setup and indexed in the lookups)
     unsigned char _pad_40[0x8];
-    int32_t navMeshCount;                    // 48  // src: GUESS (confidence: high) (bounds the index into the navmesh array in both lookup functions)
+    int32_t navMeshesSize;                   // 48  // src: FO4_PDB (confidence: high) BSPathingLOSMap::NavMeshes.iSize (tested for zero before the triangle loop in both games)
     unsigned char _pad_4C[0x4];
-    uint32_t triangleCount;                  // 50  // src: GUESS (confidence: high) (Setup sums each navmesh's triangles here and sizes the seen-state bytes by it)
+    uint32_t totalTriangleCount;             // 50  // src: FO4_PDB (confidence: high) BSPathingLOSMap::iTotalTriangleCount (zeroed and summed in Setup and bounds the lookup loop in both games)
 };
-static_assert(offsetof(BSPathingLOSMap, triangleCount) == 0x50, "BSPathingLOSMap layout");
+static_assert(offsetof(BSPathingLOSMap, totalTriangleCount) == 0x50, "BSPathingLOSMap layout");

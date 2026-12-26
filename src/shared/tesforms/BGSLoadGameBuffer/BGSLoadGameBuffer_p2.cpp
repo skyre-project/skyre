@@ -130,9 +130,9 @@ __int64 BGSLoadGameBuffer::SetBufferSize(unsigned int capacity /* src: GUESS (me
     if (this->bufferCapacity < capacity) {
         uint64_t oldBuffer = (uint64_t)this->buffer;  // src: GUESS (medium)
         if (oldBuffer) {
-            ScrapHeap_Deallocate((char*)this->scrapHeap, oldBuffer);
+            ScrapHeap_Deallocate((char*)this->bufferScrapHeap, oldBuffer);
             this->buffer = nullptr;
-            this->scrapHeap = 0;
+            this->bufferScrapHeap = 0;
             this->bufferCapacity = 0;
         }
         result = (__int64)BGSSaveLoadScrapBuffer_AllocateBuffer((char*)&this->buffer, capacity);

@@ -47,10 +47,10 @@ __forceinline void call_free(char* p) { reinterpret_cast<void (*)(char*, unsigne
 void BSScript__Internal__LinkedType::Destruct_1414de1d0() {
     SKD_FN(1414de1d0);
     BSScript__Internal__LinkedType* self /* src: GUESS (high) */ = this;
-    Struct_1414de1d0_table* table = (Struct_1414de1d0_table*)self->unk1A0;  // src: GUESS (medium) per-slot table base
+    Struct_1414de1d0_table* table = (Struct_1414de1d0_table*)self->statesTable;  // src: GUESS (medium) per-slot table base
     unsigned count;  // src: GUESS (medium) number of slots in the table
     if (table) {
-        count = self->unk184;
+        count = self->statesSize;
         if (count) {
             do {
                 --count;
@@ -65,30 +65,30 @@ void BSScript__Internal__LinkedType::Destruct_1414de1d0() {
                 }
                 ++table;
             } while (count);
-            count = self->unk184;
+            count = self->statesSize;
         }
     } else {
-        self->unk184 = 0;
+        self->statesSize = 0;
         count = 0;
     }
-    self->unk188 = count;
-    self->unk18C = count;
-    SkyrimScript_ObjectBindPolicy_ClearAttachedTable(&self->unk1B8);
+    self->statesFree = count;
+    self->statesLastFree = count;
+    SkyrimScript_ObjectBindPolicy_ClearAttachedTable(&self->initialValues);
     call_eb((char*)&self->unk1A8);
-    BSScrapArray_Clear_e3260(&self->unk180);
-    BSScript_Array_Clear(&self->unk150);
-    BSScript_Array_Clear(&self->unk120);
-    BSScrapArray_Clear_e33d0(&self->unkF0);
-    sub_1414a1360(&self->unkC0);
-    sub_1414a1360(&self->unk90);
-    BSScrapArray_Clear_e3490(&self->unk60);
+    BSScrapArray_Clear_e3260(&self->states);
+    BSScript_Array_Clear(&self->emptyState);
+    BSScript_Array_Clear(&self->staticFunctions);
+    BSScrapArray_Clear_e33d0(&self->properties);
+    sub_1414a1360(&self->variableOrder);
+    sub_1414a1360(&self->variablesFlags);
+    BSScrapArray_Clear_e3490(&self->variablesTypes);
     call_eb((char*)&self->unk50);
-    BSScrapHashMap_Clear_dc520(&self->unk28);
-    volatile long* refCount = (volatile long*)self->unk10;  // src: GUESS (medium) refcounted owner
+    BSScrapHashMap_Clear_dc520(&self->userFlagCrossRef);
+    volatile long* refCount = (volatile long*)self->parentTypeInfo;  // src: GUESS (medium) refcounted owner
     // last reference released: destroy and free the owned object
     if (refCount && _InterlockedExchangeAdd(refCount, 0xFFFFFFFF) == 1) {
         BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)refCount);
         call_free((char*)refCount);
     }
-    call_eb((char*)&self->unk08);
+    call_eb((char*)&self->name);
 }

@@ -1240,7 +1240,7 @@ void AIProcess::FinishLoadGame(BGSLoadFormBuffer* a2) {
             if (refNode && sub_1407217e0(self_, &g37.p)) {
                 BSAnimationGraphManager* sequencer = (BSAnimationGraphManager*)(g37.p);  // src: GUESS (low)
                 MiddleHighProcessData* middleHighData = self_->middleHigh;  // src: GUESS (medium)
-                Obj** slotObj = (Obj**)middleHighData->animationSets.data;  // src: GUESS (low)
+                Obj** slotObj = (Obj**)middleHighData->subGraphHandles.data;  // src: GUESS (low)
                 char* cbCtx = (char*)&middleHighData->lock;  // src: GUESS (low)
                 void* sceneObj = ((void* (*)())GetEmptyUserEvent)();  // src: GUESS (low)
                 *slotObj = BGSAnimationSystemUtils_RequestAnimationSet_da500(sceneObj, sequencer, 0, 0, (void*)&sub_14072bae0, self_, cbCtx, false);

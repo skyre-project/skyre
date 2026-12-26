@@ -16,10 +16,10 @@ struct CombatBehaviorAttackFromCover {
     SKD_METHOD __int64 LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */); // sub_1408d4230
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    float waitStartTime;                     // 00  // src: GUESS (confidence: high) (set to the AI timer in Enter; Update measures elapsed time from it)
-    float maxWaitTime;                       // 04  // src: GUESS (confidence: high) (set from fCombatCoverAttackMaxWaitTime; Update compares the elapsed time with it)
-    float attackCheckStartTime;              // 08  // src: GUESS (confidence: medium) (start of the short timer Update waits on before testing view cone and attack range)
-    float attackCheckInterval;               // 0C  // src: GUESS (confidence: high) (time that must pass since attackCheckStartTime before the next check)
+    float waitTimerStartTime;                // 00  // src: FO4_PDB (confidence: high) CombatBehaviorAttackFromCover::WaitTimer.fStartTime (first timer loaded and saved; set in Enter with the max wait time)
+    float waitTimerTargetTime;               // 04  // src: FO4_PDB (confidence: high) CombatBehaviorAttackFromCover::WaitTimer.fTargetTime (set from fCombatCoverAttackMaxWaitTime in Enter as in FO4)
+    float attackTimerStartTime;              // 08  // src: FO4_PDB (confidence: high) CombatBehaviorAttackFromCover::AttackTimer.fStartTime (second timer loaded and saved, after the wait timer)
+    float attackTimerTargetTime;             // 0C  // src: FO4_PDB (confidence: high) CombatBehaviorAttackFromCover::AttackTimer.fTargetTime (duration of the second timer, set to 0.25 to retry)
     void* path;                              // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorAttackFromCover::spPath)
 };
 static_assert(offsetof(CombatBehaviorAttackFromCover, path) == 0x10, "CombatBehaviorAttackFromCover layout");

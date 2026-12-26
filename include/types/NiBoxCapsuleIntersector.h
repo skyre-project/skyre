@@ -43,7 +43,7 @@ struct NiBoxCapsuleIntersector : public NiIntersector {
     NiBoxBV* box;                             // 40  // src: FNV_XBOX_PDB
     NiCapsuleBV* capsule;                     // 48  // src: FNV_XBOX_PDB
     float invRadiusSqr;                       // 50  // src: FNV_XBOX_PDB
-    float closestBoxParameter;                // 54  // src: GUESS (confidence: medium) (first of the closest point's box-axis coordinates, reset to FLT_MAX)
+    float parameter;                          // 54  // src: FO4_PDB (confidence: high) NiBoxCapsuleIntersector::m_afParameter (start of the parameter array the constructor sets to FLT_MAX)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiBoxCapsuleIntersector* Construct(NiBoxBV* box /* src: GUESS (high) */, NiCapsuleBV* capsule /* src: GUESS (high) */, float originX /* src: GUESS (low) */, float originY /* src: GUESS (low) */, float originZ /* src: GUESS (low) */, int flags /* src: GUESS (low) */);           // sub_140f45520
@@ -54,13 +54,13 @@ struct NiBoxCapsuleIntersector : public NiIntersector {
 
 static_assert(sizeof(NiBoxCapsuleIntersector) == 0x58, "NiBoxCapsuleIntersector layout");
 static_assert(offsetof(NiBoxCapsuleIntersector, maxTime) == 0x08, "NiBoxCapsuleIntersector layout");
-static_assert(offsetof(NiBoxCapsuleIntersector, derivativeStep) == 0x0C, "NiBoxCapsuleIntersector layout");
-static_assert(offsetof(NiBoxCapsuleIntersector, inverseDerivativeStep) == 0x10, "NiBoxCapsuleIntersector layout");
-static_assert(offsetof(NiBoxCapsuleIntersector, tolerance) == 0x14, "NiBoxCapsuleIntersector layout");
+static_assert(offsetof(NiBoxCapsuleIntersector, derivativeTimeStep) == 0x0C, "NiBoxCapsuleIntersector layout");
+static_assert(offsetof(NiBoxCapsuleIntersector, invDerivativeTimeStep) == 0x10, "NiBoxCapsuleIntersector layout");
+static_assert(offsetof(NiBoxCapsuleIntersector, pseudodistanceThreshold) == 0x14, "NiBoxCapsuleIntersector layout");
 static_assert(offsetof(NiBoxCapsuleIntersector, maxIterations) == 0x18, "NiBoxCapsuleIntersector layout");
 static_assert(offsetof(NiBoxCapsuleIntersector, intersectionType) == 0x1C, "NiBoxCapsuleIntersector layout");
 static_assert(offsetof(NiBoxCapsuleIntersector, contactTime) == 0x20, "NiBoxCapsuleIntersector layout");
-static_assert(offsetof(NiBoxCapsuleIntersector, unk24) == 0x24, "NiBoxCapsuleIntersector layout");
+static_assert(offsetof(NiBoxCapsuleIntersector, contactPointX) == 0x24, "NiBoxCapsuleIntersector layout");
 static_assert(offsetof(NiBoxCapsuleIntersector, unk28) == 0x28, "NiBoxCapsuleIntersector layout");
 static_assert(offsetof(NiBoxCapsuleIntersector, unk2C) == 0x2C, "NiBoxCapsuleIntersector layout");
 static_assert(offsetof(NiBoxCapsuleIntersector, unk30) == 0x30, "NiBoxCapsuleIntersector layout");
@@ -69,4 +69,4 @@ static_assert(offsetof(NiBoxCapsuleIntersector, unk38) == 0x38, "NiBoxCapsuleInt
 static_assert(offsetof(NiBoxCapsuleIntersector, box) == 0x40, "NiBoxCapsuleIntersector layout");
 static_assert(offsetof(NiBoxCapsuleIntersector, capsule) == 0x48, "NiBoxCapsuleIntersector layout");
 static_assert(offsetof(NiBoxCapsuleIntersector, invRadiusSqr) == 0x50, "NiBoxCapsuleIntersector layout");
-static_assert(offsetof(NiBoxCapsuleIntersector, closestBoxParameter) == 0x54, "NiBoxCapsuleIntersector layout");
+static_assert(offsetof(NiBoxCapsuleIntersector, parameter) == 0x54, "NiBoxCapsuleIntersector layout");

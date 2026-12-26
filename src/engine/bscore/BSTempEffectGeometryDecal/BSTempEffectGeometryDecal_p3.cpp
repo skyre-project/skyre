@@ -684,7 +684,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
                             ((void(__fastcall*)(volatile long*))(*(const NiRefObject_vtbl**)curSkin)->DeleteThis)(curSkin);  // class: GUESS (confidence: high) (read, not recorded)
                     }
 
-                    this->vertexCount = outVertCount;
+                    this->numVerts = outVertCount;
                 }
 
                 if (texSet && _InterlockedExchangeAdd(texSet + 2, -1) == 1)

@@ -52,6 +52,6 @@ struct NiString {
     SKD_METHOD void CopyOnWrite(char force /* src: GUESS (medium) */); // sub_14156e950
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* charBuffer;                        // 00  // src: GUESS (confidence: high) (character buffer of the string, with its length and ref count stored before it)
+    void* handle;                            // 00  // src: FO4_PDB (confidence: high) NiString::m_kHandle (the character buffer handled by the same string functions)
 };
-static_assert(offsetof(NiString, charBuffer) == 0x0, "NiString layout");
+static_assert(offsetof(NiString, handle) == 0x0, "NiString layout");

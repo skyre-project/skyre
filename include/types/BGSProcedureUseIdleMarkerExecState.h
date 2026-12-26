@@ -47,7 +47,7 @@ struct BGSProcedureUseIdleMarkerExecState : public BGSTypedItem {
     unsigned char _pad_9[0x3];
     uint32_t targetHandle;                    // 0C  std::uint32_t  // src: FO4_PDB +0xC (old: unk0C)
     TESIdleForm* currentIdle;                 // 10  (retail code: TESIdleForm)  // src: FO4_PDB +0x10 (old: unk10)
-    uint8_t unk18[8];                         // 18  std::uint8_t [0x8]
+    uint8_t packageIdleNumber[8];             // 18  std::uint8_t [0x8]  // src: FO4_PDB (confidence: high) BGSProcedureUseIdleMarkerExecState::iPackageIdleNumber (starts at -1 and is saved as four bytes right after the current idle)
     PathingRequest* pathRequest;              // 20  (run time: PathingRequest)  // src: FO4_PDB +0x20 (old: pathingRequest)
     uint8_t skipMovement;                     // 28  std::uint8_t  // src: FO4_PDB (confidence: high) BGSProcedureUseIdleMarkerExecState::bSkipMovement (old: unk28)
     unsigned char _pad_29[0x7];
@@ -71,6 +71,6 @@ static_assert(sizeof(BGSProcedureUseIdleMarkerExecState) == 0x30, "BGSProcedureU
 static_assert(offsetof(BGSProcedureUseIdleMarkerExecState, newPackage) == 0x08, "BGSProcedureUseIdleMarkerExecState layout");
 static_assert(offsetof(BGSProcedureUseIdleMarkerExecState, targetHandle) == 0x0C, "BGSProcedureUseIdleMarkerExecState layout");
 static_assert(offsetof(BGSProcedureUseIdleMarkerExecState, currentIdle) == 0x10, "BGSProcedureUseIdleMarkerExecState layout");
-static_assert(offsetof(BGSProcedureUseIdleMarkerExecState, unk18) == 0x18, "BGSProcedureUseIdleMarkerExecState layout");
+static_assert(offsetof(BGSProcedureUseIdleMarkerExecState, packageIdleNumber) == 0x18, "BGSProcedureUseIdleMarkerExecState layout");
 static_assert(offsetof(BGSProcedureUseIdleMarkerExecState, pathRequest) == 0x20, "BGSProcedureUseIdleMarkerExecState layout");
 static_assert(offsetof(BGSProcedureUseIdleMarkerExecState, skipMovement) == 0x28, "BGSProcedureUseIdleMarkerExecState layout");

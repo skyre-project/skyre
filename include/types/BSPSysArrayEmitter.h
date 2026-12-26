@@ -112,12 +112,12 @@ struct BSPSysArrayEmitter : public NiPSysVolumeEmitter {
 
     uint32_t type;                            // 78  std::uint32_t  // src: FO4_PDB +0x78 (old: unk78)
     unsigned char _pad_7C[0x4];
-    void* avObjects;                          // 80  // src: GUESS (confidence: high) +0x80 (old: unk80)
-    void* avObjectData;                       // 88  // src: GUESS (confidence: high) (Element storage of the avObjects array, read per entry when cloning and freed on delete)
-    uint16_t avObjectCapacity;                // 90  std::uint16_t  // src: GUESS (confidence: high) (array is resized when the new index reaches this value)
-    uint16_t avObjectCount;                   // 92  std::uint16_t  // src: GUESS (confidence: high) (Number of avObjects entries: loop bound in clone and copy, next index in Add)
+    void* objects;                            // 80  // src: FO4_PDB (confidence: high) BSPSysArrayEmitter::aObjects (the NiObject array of the emitter, freed, resized and copied in both games)
+    void* objectsBase;                        // 88  // src: FO4_PDB (confidence: high) BSPSysArrayEmitter::aObjects.m_pBase (element storage read per entry when copying and freed on delete)
+    uint16_t objectsMaxSize;                  // 90  std::uint16_t  // src: FO4_PDB (confidence: high) BSPSysArrayEmitter::aObjects.m_usMaxSize (compared with the size in Add before the array is resized)
+    uint16_t objectsSize;                     // 92  std::uint16_t  // src: FO4_PDB (confidence: high) BSPSysArrayEmitter::aObjects.m_usSize (next index in Add and loop bound in CopyMembers)
     uint16_t avObjectUsedCount;               // 94  std::uint16_t  // src: SHAPE (gap member: 3 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (raised or lowered as a slot changes between empty and non-empty)
-    uint16_t avObjectGrowBy;                  // 96  std::uint16_t  // src: GUESS (confidence: high) (added to the index to get the new array size on resize)
+    uint16_t objectsGrowBy;                   // 96  std::uint16_t  // src: FO4_PDB (confidence: high) BSPSysArrayEmitter::aObjects.m_usGrowBy (added to the size for the new capacity in Add)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char* CreateClone(Opaque_140fe0960_srcRecord* srcRecord /* src: GUESS (low) */);    // sub_140fe0960
@@ -158,9 +158,9 @@ static_assert(offsetof(BSPSysArrayEmitter, lifeSpanVar) == 0x68, "BSPSysArrayEmi
 static_assert(offsetof(BSPSysArrayEmitter, scale) == 0x6C, "BSPSysArrayEmitter layout");
 static_assert(offsetof(BSPSysArrayEmitter, emitterObj) == 0x70, "BSPSysArrayEmitter layout");
 static_assert(offsetof(BSPSysArrayEmitter, type) == 0x78, "BSPSysArrayEmitter layout");
-static_assert(offsetof(BSPSysArrayEmitter, avObjects) == 0x80, "BSPSysArrayEmitter layout");
-static_assert(offsetof(BSPSysArrayEmitter, avObjectData) == 0x88, "BSPSysArrayEmitter layout");
-static_assert(offsetof(BSPSysArrayEmitter, avObjectCapacity) == 0x90, "BSPSysArrayEmitter layout");
-static_assert(offsetof(BSPSysArrayEmitter, avObjectCount) == 0x92, "BSPSysArrayEmitter layout");
+static_assert(offsetof(BSPSysArrayEmitter, objects) == 0x80, "BSPSysArrayEmitter layout");
+static_assert(offsetof(BSPSysArrayEmitter, objectsBase) == 0x88, "BSPSysArrayEmitter layout");
+static_assert(offsetof(BSPSysArrayEmitter, objectsMaxSize) == 0x90, "BSPSysArrayEmitter layout");
+static_assert(offsetof(BSPSysArrayEmitter, objectsSize) == 0x92, "BSPSysArrayEmitter layout");
 static_assert(offsetof(BSPSysArrayEmitter, avObjectUsedCount) == 0x94, "BSPSysArrayEmitter layout");
-static_assert(offsetof(BSPSysArrayEmitter, avObjectGrowBy) == 0x96, "BSPSysArrayEmitter layout");
+static_assert(offsetof(BSPSysArrayEmitter, objectsGrowBy) == 0x96, "BSPSysArrayEmitter layout");

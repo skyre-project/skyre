@@ -11,7 +11,7 @@ struct GameScript__ObjectBindPolicy__QueuedObject {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* createdObject;                     // 00  // src: FO4_PDB (confidence: high) (GameScript::ObjectBindPolicy::QueuedObject::kCreatedObject)
-    void* unk08;                             // 08
-    void* unk10;                             // 10
+    void* boundInfo;                         // 08  // src: FO4_PDB (confidence: high) QueuedObject::kBoundInfo (second reference-counted pointer in the copy constructor, start of the bound info)
+    void* boundInfoParentScript;             // 10  // src: FO4_PDB (confidence: high) QueuedObject::kBoundInfo.pkParentScript (third reference-counted pointer copied by the copy constructor in both games)
 };
-static_assert(offsetof(GameScript__ObjectBindPolicy__QueuedObject, unk10) == 0x10, "GameScript__ObjectBindPolicy__QueuedObject layout");
+static_assert(offsetof(GameScript__ObjectBindPolicy__QueuedObject, boundInfoParentScript) == 0x10, "GameScript__ObjectBindPolicy__QueuedObject layout");

@@ -3591,7 +3591,7 @@ void PlayerCharacter::StartGrabObject() {
                         if (controller) threshold = bhkRigidBody_GetInverseMass((char*)&controller->unk150);
                         if (*(float*)fGrabMaxWeightWalking >= threshold) {
                             ::sub_140752630((char*)this, (char*)ref, 1, *(float*)kFloat_1000, false);
-                            if (this->grabSpringCount != 0)
+                            if (this->grabSpringsSize != 0)
                                 ref->AddChange(4);
                             ExtraDataList_NotifyGuardsAboutActivation((char*)&ref->extraList, ref, this);
                             clib::BSReadWriteLock* rwLock = &ref->extraList._lock;  // src: GUESS (medium)
@@ -3616,7 +3616,7 @@ unsigned PlayerCharacter::DestroyMouseSprings() {
     TagScope_140754110 allocScope(&core1_tlsAllocTag, 0x31);  // src: GUESS (medium)
     Struct_140754110_lastOwner* lastOwner = 0;  // src: GUESS (low)
     unsigned i = 0;  // src: GUESS (medium)
-    if (this->grabSpringCount) {
+    if (this->grabSpringsSize) {
         long long* v6 = &((Struct_140754110_this*)this)->unk8B0;
         do {
             long long* v8 = Elems(this, v6);
@@ -3659,7 +3659,7 @@ unsigned PlayerCharacter::DestroyMouseSprings() {
                 }
             }
             ++i;
-        } while (i < (unsigned)this->grabSpringCount);
+        } while (i < (unsigned)this->grabSpringsSize);
     }
     sub_14076a620(&this->grabSpring, true);
     this->RemovePlayerAction(4, 0);

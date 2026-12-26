@@ -688,7 +688,7 @@ BGSProcedureSandboxExecState* BGSProcedureSandboxExecState::Construct() {
     this->pathRequest = nullptr;
 
     // embedded sub-object at +0x48: two vtable pointers plus a pointer slot
-    Struct_14047dd90_subobj* subobj = (Struct_14047dd90_subobj*)&self->packageDataRef;  // src: GUESS (medium)
+    Struct_14047dd90_subobj* subobj = (Struct_14047dd90_subobj*)&self->targetWrapper;  // src: GUESS (medium)
     *(volatile uint64_t*)&subobj->unk10 = 1;
     subobj->unk10 = 0;
     subobj->unk00 = vtbl_1418c5d00;
@@ -702,20 +702,20 @@ BGSProcedureSandboxExecState* BGSProcedureSandboxExecState::Construct() {
 
     *(uint64_t*)&self->procedureDuration = 0;
     // 0xFF7FFFFF is -FLT_MAX, used as a "no value yet" sentinel for float fields
-    *(volatile uint32_t*)&self->locationWaitEndTime = 0xFF7FFFFFu;
-    *(volatile uint32_t*)&self->nextScanTime = 0xFF7FFFFFu;
+    *(volatile uint32_t*)&self->nextTimeToChangeLocations = 0xFF7FFFFFu;
+    *(volatile uint32_t*)&self->nextTimeToScanWorld = 0xFF7FFFFFu;
     *(volatile uint32_t*)&this->currentTargetObjectHandle = 0;
-    *(volatile uint32_t*)&this->previousTargetObjectHandle = 0;
+    *(volatile uint32_t*)&this->prevTargetObjectHandle = 0;
     this->location = nullptr;
-    this->flags = 0;
+    this->bitFlag = 0;
     this->procedure = 0xFFFFFFFFu;
     this->procedureExecState = nullptr;
     *(uint32_t*)&self->lastTimeChanged = 0;
-    *(uint32_t*)&self->nextScanTime = 0xFF7FFFFFu;
-    *(uint32_t*)&self->locationWaitEndTime = 0xFF7FFFFFu;
+    *(uint32_t*)&self->nextTimeToScanWorld = 0xFF7FFFFFu;
+    *(uint32_t*)&self->nextTimeToChangeLocations = 0xFF7FFFFFu;
     this->mightHaveNextLocation = 1;
     this->currentTargetObjectHandle = BSUntypedPointerHandle_16_10_hNull;
-    this->previousTargetObjectHandle = BSUntypedPointerHandle_16_10_hNull;
+    this->prevTargetObjectHandle = BSUntypedPointerHandle_16_10_hNull;
     this->currentTargetMarker = 0xFF;
     this->centerRefHandle = BSUntypedPointerHandle_16_10_hNull;
     this->state = 1;
@@ -723,7 +723,7 @@ BGSProcedureSandboxExecState* BGSProcedureSandboxExecState::Construct() {
     *(uint64_t*)&self->activityDuration = 0;
     this->minWanderDist = 0;
     this->activity = 0xFFFFFFFFu;
-    *(uint32_t*)&self->procedureWeights = 0x80808080u;
+    *(uint32_t*)&self->procedureWeight = 0x80808080u;
     *(uint32_t*)&self->unkA8 = 0x00808080u;
     *(uint32_t*)&self->shouldPickNewProcedure = 1;
     this->reservationWasStolen = 0;
@@ -761,7 +761,7 @@ void** BGSProcedureSandboxExecState::Destruct() {
             (*(void (**)(void*, void*))(*(char**)found2 + 0x10))(found2, handler2);
     }
     this->location = 0;
-    ((BGSPackageDataPointerTemplate*)&this->packageDataRef)->Destruct_140454360();
+    ((BGSPackageDataPointerTemplate*)&this->targetWrapper)->Destruct_140454360();
     long rc = 0;  // src: GUESS (low) (unused, kept for code identity)
     // +0x30 is a refcounted object; drop one reference and destroy it at zero
     PathingRequest* refObj = this->pathRequest;  // src: GUESS (medium)
@@ -1078,7 +1078,7 @@ L59:
                     Actor_SetPathfindingGoal_a56b0(actor, (char**)reqSlot);
                     process->StopCurrentIdle(actor, 0);
                     this->state = 1;
-                    *(unsigned int*)&this->nextScanTime = 0xFF7FFFFFu;
+                    *(unsigned int*)&this->nextTimeToScanWorld = 0xFF7FFFFFu;
                     v49c = 0;
                     core1_tlsAllocTag = oldTag;
                 }
@@ -1359,7 +1359,7 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(uint64_t** srcPair /* s
     self->lastTimeChanged = Calendar_GetHour((const Struct_140645ef0*)(*(void**)&Calendar_pInstance));
     self->procedureDuration = AiFormulas_ComputeRandomSandboxSubProcessDuration(self->energy, self->procedure);
 
-    char* subObj = (char*)self->packageTarget;  // src: GUESS (medium) (sub-object owned by self)
+    char* subObj = (char*)self->targetWrapperPointer;  // src: GUESS (medium) (sub-object owned by self)
     PackageTarget_SetTargType((unsigned char*)subObj, (unsigned int)nullptr);
     int stateCopy = self->currentTargetObjectHandle;  // src: GUESS (medium) (copy of state word passed by address)
     PackageTarget_SetTargReferenceHandle(subObj, (char*)&stateCopy);
@@ -1372,7 +1372,7 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(uint64_t** srcPair /* s
         u64 fac = BSTScatterTable_Lookup_5d070(mgr, &BGSTypedItem_BGSProcedureSitSleepExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (medium) (factory lookup result)
         char* obj = fac ? ((char* (*)(unsigned long long))(*(const AutoRegisterCreator_vtbl**)fac)->Create)(fac) : nullptr;  // src: GUESS (medium) (new state object)
         self->procedureExecState = (IProcedureTreeExecState*)obj;
-        BGSProcedureSitSleepExecState_InitSit(obj, (u64)&self->packageDataRef);
+        BGSProcedureSitSleepExecState_InitSit(obj, (u64)&self->targetWrapper);
         break;
     }
     case 1: {
@@ -1380,7 +1380,7 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(uint64_t** srcPair /* s
         u64 fac = BSTScatterTable_Lookup_5d070(mgr, &BGSTypedItem_BGSProcedureSitSleepExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (medium) (factory lookup result)
         char* obj = fac ? ((char* (*)(unsigned long long))(*(const AutoRegisterCreator_vtbl**)fac)->Create)(fac) : nullptr;  // src: GUESS (medium) (new state object)
         self->procedureExecState = (IProcedureTreeExecState*)obj;
-        BGSProcedureSitSleepExecState_InitSleep(obj, (u64)&self->packageDataRef);
+        BGSProcedureSitSleepExecState_InitSleep(obj, (u64)&self->targetWrapper);
         break;
     }
     case 2: {
@@ -1400,7 +1400,7 @@ void BGSProcedureSandboxExecState::SetProcedureAndTarget(uint64_t** srcPair /* s
         BSPointerHandleManagerInterface_GetSmartPointer(&self->centerRefHandle, &ref.p);
         TESObjectREFR* p = (TESObjectREFR*)(ref.p);  // src: GUESS (medium) (resolved reference, may be null)
         float f = *(float*)&self->minWanderDist;  // src: GUESS (low) (float parameter for the handler)
-        bool b = (*(bool*)&self->unkAF[0]);  // src: GUESS (low) (flag passed to the handler)
+        bool b = (*(bool*)&self->wanderPreferred[0]);  // src: GUESS (low) (flag passed to the handler)
         if (p) {
             sub_140494e30(obj, p, b, f);
         } else {
@@ -1532,7 +1532,7 @@ bool BGSProcedureSandboxExecState::UpdateIsActorAtLocation(Actor* actor /* src: 
             if (p70 && ((ExtraDataList*)p70)->GetLinkedRef(0)) {
                 float* fptr = (float*)ExtraDataList_GetPatrolRefData(p70);
                 if (fptr) {
-                    this->locationWaitEndTime = *fptr + AITimer_fTimer;
+                    this->nextTimeToChangeLocations = *fptr + AITimer_fTimer;
                     unsigned int mode = this->procedure;
                     if (mode <= 6) {
                         this->procedureDuration = AiFormulas_ComputeRandomSandboxSubProcessDuration(this->energy, mode);
@@ -1622,8 +1622,8 @@ __forceinline bool IsActivityWanted(BGSProcedureSandboxExecState* sandbox) {
         return false;
     const unsigned int activity = sandbox->activity;
     if (activity == 0)
-        return sandbox->hasBedTarget != 0;  // src: GUESS (medium): there is something to eat at
-    return activity <= 3 && sandbox->hasChairTarget != 0;
+        return sandbox->bed != 0;  // src: GUESS (medium): there is something to eat at
+    return activity <= 3 && sandbox->chair != 0;
 }
 
 struct Weights {
@@ -1763,7 +1763,7 @@ int BGSProcedureSandboxExecState::SelectNextProcedure(Actor* actor) {
     if (IsActivityWanted(this))
         weights.SetForActivity(this->activity);
     else
-        weights.SetFromPackage(&this->procedureWeights);
+        weights.SetFromPackage(&this->procedureWeight);
 
     const Targets targets = {this};
     const unsigned int count = this->potentialTargets.size;
@@ -1790,27 +1790,27 @@ void BGSProcedureSandboxExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS
     buf->SaveDataEndian(&this->procedureDuration, 4);
     buf->SaveDataEndian(&this->lastTimeChanged, 4);
     buf->SaveDataEndian(&this->started, 1);
-    AITimeStamp_SaveGame(&this->locationWaitEndTime, buf);
+    AITimeStamp_SaveGame(&this->nextTimeToChangeLocations, buf);
     buf->SaveDataEndian(&this->procedureDuration, 4);
-    AITimeStamp_SaveGame(&this->nextScanTime, buf);
+    AITimeStamp_SaveGame(&this->nextTimeToScanWorld, buf);
     buf->SaveDataEndian(&this->shouldPickNewProcedure, 1);
-    buf->SaveDataEndian(&this->hasChairTarget, 1);
-    buf->SaveDataEndian(&this->hasBedTarget, 1);
-    buf->SaveDataEndian(&this->unkAF[0], 1);
-    buf->SaveDataEndian(&this->unk7C[0], 4);
+    buf->SaveDataEndian(&this->chair, 1);
+    buf->SaveDataEndian(&this->bed, 1);
+    buf->SaveDataEndian(&this->wanderPreferred[0], 1);
+    buf->SaveDataEndian(&this->idleMarkers[0], 4);
     buf->SaveDataEndian(&this->currentTargetMarker, 1);
     buf->SaveDataEndian(&this->activityStartDay, 4);
     buf->SaveDataEndian(&this->activityStartHour, 4);
     buf->SaveDataEndian(&this->activityDuration, 4);
     buf->SaveDataEndian(&this->energy, 4);
     buf->SaveDataEndian(&this->activity, 4);
-    buf->SaveDataEndian(&this->procedureWeights, 7);
+    buf->SaveDataEndian(&this->procedureWeight, 7);
 
     unsigned field6C = this->centerRefHandle;  // src: GUESS (low)
     BGSSaveGameBuffer_WriteRefHandle(buf, &field6C, 0);
     unsigned field80 = this->currentTargetObjectHandle;  // src: GUESS (low)
     BGSSaveGameBuffer_WriteRefHandle(buf, &field80, 0);
-    unsigned field88 = this->previousTargetObjectHandle;  // src: GUESS (low)
+    unsigned field88 = this->prevTargetObjectHandle;  // src: GUESS (low)
     BGSSaveGameBuffer_WriteRefHandle(buf, &field88, 0);
 
     char* entries = (char*)&this->potentialTargets;  // src: GUESS (medium)
@@ -1857,7 +1857,7 @@ void BGSProcedureSandboxExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS
     } else {
         BGSSaveGameBuffer_SaveString(buf, str_Empty_19, 0);
     }
-    buf->SaveDataEndian(&this->flags, 4);
+    buf->SaveDataEndian(&this->bitFlag, 4);
     void* v22[10];
     PathingStreamSaveGame_ctor((char*)v22, (char*)buf);
     PathingRequest* req = this->pathRequest;  // src: GUESS (medium)
@@ -1881,24 +1881,24 @@ void BGSProcedureSandboxExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS
     buf->LoadDataEndian(&this->procedureDuration, 4);
     buf->LoadDataEndian(&this->lastTimeChanged, 4);
     buf->LoadDataEndian(&this->started, 1);
-    AITimeStamp_LoadGame(&this->locationWaitEndTime, buf);
+    AITimeStamp_LoadGame(&this->nextTimeToChangeLocations, buf);
     buf->LoadDataEndian(&this->procedureDuration, 4);
-    AITimeStamp_LoadGame(&this->nextScanTime, buf);
+    AITimeStamp_LoadGame(&this->nextTimeToScanWorld, buf);
     buf->LoadDataEndian(&this->shouldPickNewProcedure, 1);
-    buf->LoadDataEndian(&this->hasChairTarget, 1);
-    buf->LoadDataEndian(&this->hasBedTarget, 1);
-    buf->LoadDataEndian(&this->unkAF[0], 1);
-    buf->LoadDataEndian(&this->unk7C[0], 4);
+    buf->LoadDataEndian(&this->chair, 1);
+    buf->LoadDataEndian(&this->bed, 1);
+    buf->LoadDataEndian(&this->wanderPreferred[0], 1);
+    buf->LoadDataEndian(&this->idleMarkers[0], 4);
     buf->LoadDataEndian(&this->currentTargetMarker, 1);
     buf->LoadDataEndian(&this->activityStartDay, 4);
     buf->LoadDataEndian(&this->activityStartHour, 4);
     buf->LoadDataEndian(&this->activityDuration, 4);
     buf->LoadDataEndian(&this->energy, 4);
     buf->LoadDataEndian(&this->activity, 4);
-    buf->LoadDataEndian(&this->procedureWeights, 7);
+    buf->LoadDataEndian(&this->procedureWeight, 7);
     buf->LoadFormID_14017a940(&this->centerRefHandle);
     buf->LoadFormID_14017a940(&this->currentTargetObjectHandle);
-    buf->LoadFormID_14017a940(&this->previousTargetObjectHandle);
+    buf->LoadFormID_14017a940(&this->prevTargetObjectHandle);
 
     unsigned entryCount = buf->ReadVarCount();  // src: GUESS (medium)
     bool resized = true;
@@ -1968,7 +1968,7 @@ void BGSProcedureSandboxExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS
         }
     }
     BSFixedString_Release((clib::BSFixedString*)&formKey);
-    buf->LoadDataEndian(&this->flags, 4);
+    buf->LoadDataEndian(&this->bitFlag, 4);
     void* stateArr[10];  // src: GUESS (medium)
     PathingStreamLoadGame_ctor((char*)stateArr, (char*)buf);
     (*(void (**)(void**, char*))((char*)stateArr[0] + 0x68))(stateArr, (char*)&this->pathRequest);
@@ -2045,7 +2045,7 @@ void BGSProcedureSandboxExecState::InitLoadGame(char* ctx /* src: GUESS (low) */
     }
 
     ref = (TESObjectREFR*)g1.p;
-    char* syncTarget = (char*)this->packageTarget;  // src: GUESS (medium) (object synced with extra data)
+    char* syncTarget = (char*)this->targetWrapperPointer;  // src: GUESS (medium) (object synced with extra data)
     PackageTarget_SetTargType((unsigned char*)syncTarget, (unsigned int)nullptr);
     unsigned int hVal = this->currentTargetObjectHandle;
     PackageTarget_SetTargReferenceHandle(syncTarget, (char*)&hVal);
@@ -2053,7 +2053,7 @@ void BGSProcedureSandboxExecState::InitLoadGame(char* ctx /* src: GUESS (low) */
     if (!changed && ref) {
         int state = this->procedure;
         if (state == 0 || state == 1 || state == 3 || state == 6) {
-            BGSProcedureSitSleepExecState_SetExternalTarget((char*)this->procedureExecState, (unsigned long long)(&this->packageDataRef));
+            BGSProcedureSitSleepExecState_SetExternalTarget((char*)this->procedureExecState, (unsigned long long)(&this->targetWrapper));
         }
     } else {
         this->procedure = -1;
@@ -2062,7 +2062,7 @@ void BGSProcedureSandboxExecState::InitLoadGame(char* ctx /* src: GUESS (low) */
         this->currentTargetMarker = 0xFF;
         this->shouldPickNewProcedure = 1;
         if (changed) {
-            this->nextScanTime = (*(float*)&kFloat_NegMax);
+            this->nextTimeToScanWorld = (*(float*)&kFloat_NegMax);
         }
     }
 
@@ -2088,7 +2088,7 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor* userData /* src: GUESS (low)
         BSTArrayHeapAllocator_Deallocate(&self->potentialTargets);
         this->potentialTargets.size = 0;
     }
-    *(uint16_t*)&self->hasChairTarget = 0;
+    *(uint16_t*)&self->chair = 0;
 
     IAIWorldLocation* obj28 = this->location;
     TESObjectCELL* primaryObj = (TESObjectCELL*)obj28->GetParentCell();  // src: GUESS (low)
@@ -2158,19 +2158,19 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor* userData /* src: GUESS (low)
         }
 
         unsigned rnd = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFF);
-        this->nextScanTime = (((rangeMax - rangeMin) * (float)(uint64_t)rnd) * kFloat_2p328306em10 + rangeMin) + lodBase;
+        this->nextTimeToScanWorld = (((rangeMax - rangeMin) * (float)(uint64_t)rnd) * kFloat_2p328306em10 + rangeMin) + lodBase;
 
-        uint32_t flags = this->flags;
+        uint32_t flags = this->bitFlag;
         if ((flags >> 3) & 1) {
             sub_140296ed0(pLoadedReferenceCollection, (__int64)&pos, radius, (__int64)BGSProcedureSandboxExecState_EvaluateReferenceforUse, (__int64)&ctx);
-            flags = this->flags;
+            flags = this->bitFlag;
         }
         if ((flags & 0x52) != 0) {
             sub_140296f10(pLoadedReferenceCollection, (long long)&pos, radius, (long long)BGSProcedureSandboxExecState_EvaluateReferenceforUse, (long long)&ctx);
         }
     }
 
-    if ((*(uint8_t*)&self->flags & 1) != 0) {
+    if ((*(uint8_t*)&self->bitFlag & 1) != 0) {
         HandlePair hp1;
         hp1.h0 = (BSUntypedPointerHandle_16_10_hNull);
         hp1.h1 = 2;
@@ -2185,7 +2185,7 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor* userData /* src: GUESS (low)
         FindOrAppendKeyedElement(&self->potentialTargets, &hp1);
     }
 
-    if (((this->flags >> 5) & 1) != 0) {
+    if (((this->bitFlag >> 5) & 1) != 0) {
         HandlePair hp2;
         hp2.h0 = (BSUntypedPointerHandle_16_10_hNull);
         hp2.h1 = 4;
@@ -2229,7 +2229,7 @@ BGSProcedureSandboxExecState* BGSProcedureSandboxExecState::DeletingDtor(char de
             entry2->Destroy(heldTask);
     }
     this->location = 0;
-    ((BGSPackageDataPointerTemplate*)&this->packageDataRef)->Destruct_140454360();
+    ((BGSPackageDataPointerTemplate*)&this->targetWrapper)->Destruct_140454360();
     PathingRequest* pathReq = this->pathRequest;  // src: GUESS (medium) -- refcounted, released on last ref
     if (pathReq && _InterlockedExchangeAdd((volatile long*)&pathReq->_refCount, -1) == 1)
         ((PolymorphicObject*)pathReq)->DeletingDtor(1);

@@ -39,22 +39,22 @@ struct TagScope {
 Struct_141179e80* DebugTextData::Construct_141179e80() {
     SKD_FN(141179e80);
     DebugTextData* self /* src: GUESS (high) */ = this;
-    self->unk10 = 0;
-    self->unk18 = 0;
+    self->node = 0;
+    self->text = 0;
     self->unk20 = 0;
     *(unsigned long long*)((Struct_141179e80_self_2*)self)->unk2C = 0;
     *(unsigned long long*)((Struct_141179e80_self_2*)self)->unk34 = 0;
     TagScope tag;  // src: GUESS (medium)
     self->unk00 = 0;
-    self->unk08 = 0;
-    NiRefObject* refObj = (NiRefObject*)self->unk10;  // src: GUESS (low)
+    self->justify = 0;
+    NiRefObject* refObj = (NiRefObject*)self->node;  // src: GUESS (low)
     if (refObj) {
-        self->unk10 = 0;
+        self->node = 0;
         if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
             refObj->DeleteThis();
     }
-    BSString_Set_0d710(&self->unk18, nullptr, 0u);
+    BSString_Set_0d710(&self->text, nullptr, 0u);
     self->die = 0xBF800000u;
-    self->unk40 = 0;
+    self->drawText = 0;
     return (Struct_141179e80*)self;
 }

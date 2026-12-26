@@ -92,7 +92,7 @@ struct ImageSpaceModifierInstanceRB : public ImageSpaceModifierInstanceTemp {
 
     // flat union member was: const ImageSpaceModifierInstanceRB_vtbl* vtbl; // classhdr: vtable access
 
-    int64_t modData;                          // 30  std::int64_t  // src: GUESS (confidence: medium) (block passed to ImageSpaceManager ApplyModData)
+    int64_t data;                             // 30  std::int64_t  // src: FO4_PDB (confidence: high) ImageSpaceModifierInstanceRB::kData (block filled by the constructor and passed to ApplyModData in both games)
     int64_t unk38;                            // 38  std::int64_t
     int64_t unk40;                            // 40  std::int64_t
     float unk48;                              // 48
@@ -124,7 +124,7 @@ static_assert(offsetof(ImageSpaceModifierInstanceRB, age) == 0x20, "ImageSpaceMo
 static_assert(offsetof(ImageSpaceModifierInstanceRB, flags) == 0x24, "ImageSpaceModifierInstanceRB layout");
 static_assert(offsetof(ImageSpaceModifierInstanceRB, duration) == 0x28, "ImageSpaceModifierInstanceRB layout");
 static_assert(offsetof(ImageSpaceModifierInstanceRB, pad3C) == 0x2C, "ImageSpaceModifierInstanceRB layout");
-static_assert(offsetof(ImageSpaceModifierInstanceRB, modData) == 0x30, "ImageSpaceModifierInstanceRB layout");
+static_assert(offsetof(ImageSpaceModifierInstanceRB, data) == 0x30, "ImageSpaceModifierInstanceRB layout");
 static_assert(offsetof(ImageSpaceModifierInstanceRB, unk38) == 0x38, "ImageSpaceModifierInstanceRB layout");
 static_assert(offsetof(ImageSpaceModifierInstanceRB, unk40) == 0x40, "ImageSpaceModifierInstanceRB layout");
 static_assert(offsetof(ImageSpaceModifierInstanceRB, unk48) == 0x48, "ImageSpaceModifierInstanceRB layout");

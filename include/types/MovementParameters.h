@@ -44,11 +44,11 @@ struct MovementParameters : public IMovementParameters {
 
     // flat union member was: const MovementParameters_vtbl* vtbl;          // classhdr: vtable access
 
-    float maxSpeed;                           // 10  // src: GUESS (confidence: high) (returned by GetMaxSpeed)
-    float acceleration;                       // 14  // src: GUESS (confidence: high) (returned by GetAcceleration)
-    float deceleration;                       // 18  // src: GUESS (confidence: high) (returned by GetDeceleration)
+    float maxSpeed;                           // 10  // src: FO4_PDB (confidence: high) MovementParameters::fMaxSpeed (first value written by Write and returned by GetMaxSpeed)
+    float acceleration;                       // 14  // src: FO4_PDB (confidence: high) MovementParameters::fAcceleration (returned by GetAcceleration in both games)
+    float deceleration;                       // 18  // src: FO4_PDB (confidence: high) MovementParameters::fDeceleration (returned by GetDeceleration in both games)
     float maxRotationSpeed;                   // 1C  // src: GUESS (confidence: high) (returned by GetMaxRotationSpeed)
-    float angleAcceleration;                  // 20  // src: GUESS (confidence: high) (returned by GetAngleAcceleration)
+    float angleAcceleration;                  // 20  // src: FO4_PDB (confidence: high) MovementParameters::fAngleAcceleration (returned by GetAngleAcceleration in both games)
     unsigned char _pad_24[0x4];
 
     // ---- class methods (classhdr.py) ----

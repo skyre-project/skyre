@@ -16,8 +16,8 @@ struct CombatBehaviorPerchAttack {
     SKD_METHOD bool CheckTargetAngle(float* fromState /* src: GUESS (low) */, float* toState /* src: GUESS (low) */); // sub_1408ac630
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* perchPath;                         // 00  // src: GUESS (confidence: medium) (combat path updated while not waiting on the perch; released at take-off)
-    void* unk08;                             // 08
+    void* path;                              // 00  // src: FO4_PDB (confidence: high) CombatBehaviorPerchAttack::spPath (first object saved and loaded)
+    void* disableActionController;           // 08  // src: FO4_PDB (confidence: high) CombatBehaviorPerchAttack::spDisableActionController (second object saved and loaded, before the two timers)
     float waitTimer;                         // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorPerchAttack::WaitTimer)
     unsigned char _pad_14[0x4];
     float checkTargetTimer;                  // 18  // src: FO4_PDB (confidence: medium) (CombatBehaviorPerchAttack::CheckTargetTimer)

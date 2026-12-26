@@ -186,12 +186,12 @@ void Projectile__ImpactData::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (m
     refPtr = 0;
     BSPointerHandleManagerInterface_GetSmartPointer(&((Struct_1407f6c80_self_2*)self)->unk18, &refPtr);
     refObj = refPtr;
-    if (refPtr && self->targetWorldObject) {
+    if (refPtr && self->colObj) {
         // resolve keys through the object's vtable slot 0x380
         NiNode* keyA = (NiNode*)refPtr->Get3D2();  // src: GUESS (low)
         self->targetWorldObjectCount = GetHavokWorldObjectCountInSceneGraph(keyA);
         NiNode* keyB = (NiNode*)refObj->Get3D2();  // src: GUESS (low)
-        self->targetWorldObjectIndex = GetHavokWorldObjectIndexInSceneGraph(keyB, (unsigned long long)self->targetWorldObject);
+        self->targetWorldObjectIndex = GetHavokWorldObjectIndexInSceneGraph(keyB, (unsigned long long)self->colObj);
     }
     stream->SaveDataEndian(&self->targetWorldObjectCount, 2u);
     stream->SaveDataEndian(&self->targetWorldObjectIndex, 2u);
@@ -275,7 +275,7 @@ int Projectile__ImpactData::FindClosestBone() {
     char* refHandle = 0;  // src: GUESS (medium) (out-param of sub_14017ebe0)
     Actor* target = 0;  // src: GUESS (medium) (ref whose type byte is 0x3E)
     char ret = 0;  // src: GUESS (medium) (return value, nonzero when the impact result is valid)
-    BSPointerHandleManagerInterface_GetSmartPointer(&self->targetHandle, &refHandle);
+    BSPointerHandleManagerInterface_GetSmartPointer(&self->collideeHandle, &refHandle);
     RefRel g{refHandle};  // src: GUESS (low) (RAII release of refHandle on scope exit)
     Actor* ref = (Actor*)refHandle;  // src: GUESS (medium)
     if (ref) {
@@ -285,9 +285,9 @@ int Projectile__ImpactData::FindClosestBone() {
             NiNode* resolved = TESObjectREFR_Get3D2(target);  // src: GUESS (low)
             if (resolved) {
                 float vec[8];  // src: GUESS (low) (negated xyz components, only the first three are written)
-                float negZ = -self->unk14;  // src: GUESS (low)
-                float negY = -self->unk10;  // src: GUESS (low)
-                vec[0] = -self->unk0C;
+                float negZ = -self->normalZ;  // src: GUESS (low)
+                float negY = -self->normalY;  // src: GUESS (low)
+                vec[0] = -self->normalX;
                 vec[1] = negY;
                 vec[2] = negZ;
                 NiNode* result = Actor_GetClosestBone(target, self, vec);  // src: GUESS (low)

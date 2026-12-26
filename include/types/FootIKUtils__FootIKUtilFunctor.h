@@ -19,9 +19,9 @@ struct FootIKUtils__FootIKUtilFunctor {
     uint8_t unk10;                           // 10
     unsigned char _pad_11[0xF];
     uint8_t translError;                     // 20  // src: FO4_PDB (confidence: high) (FootIKUtils::FootIKUtilFunctor::bTranslError)
-    uint8_t hasAlignRotation;                // 21  // src: GUESS (confidence: medium) (result of looking up the graph's align with ground rotation variable)
-    uint8_t hitSomething;                    // 22  // src: GUESS (confidence: high) (set from the foot IK driver's getHitSomething result)
+    uint8_t rotError;                        // 21  // src: FO4_PDB (confidence: high) FootIKUtilFunctor::bRotError (holds the result of reading the align-with-ground rotation variable in both games)
+    uint8_t hitSomething;                    // 22  // src: FO4_PDB (confidence: high) FootIKUtilFunctor::bHitSomething (set from the foot IK driver's getHitSomething in both games)
     uint8_t disableWhenMoving;               // 23  // src: GUESS (confidence: high) (when set and the sampled speed is not zero, foot IK is disabled)
-    uint8_t unk24;                           // 24
+    uint8_t humanGraph;                      // 24  // src: FO4_PDB (confidence: high) FootIKUtilFunctor::bHumanGraph (set to 1 once the humanoid foot IK variable is found in both games)
 };
-static_assert(offsetof(FootIKUtils__FootIKUtilFunctor, unk24) == 0x24, "FootIKUtils__FootIKUtilFunctor layout");
+static_assert(offsetof(FootIKUtils__FootIKUtilFunctor, humanGraph) == 0x24, "FootIKUtils__FootIKUtilFunctor layout");

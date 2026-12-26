@@ -18,12 +18,12 @@ struct CombatPathingGoalPolicySearch {
     static SKD_METHOD int GetClassType();               // sub_1408cfa70
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint32_t searchVolumeOwnerHandle;        // 00  // src: GUESS (confidence: medium) (handle resolved in Setup to the object whose search volume is taken)
+    uint32_t actorHandle;                    // 00  // src: FO4_PDB (confidence: high) CombatPathingGoalPolicySearch::hActor (handle written first in SaveGame in both games)
     unsigned char _pad_4[0x4];
     void* losGridMap;                        // 08  // src: GUESS (confidence: medium) (counted reference destroyed as a line of sight grid map)
-    void* unk10;                             // 10
+    void* ignoreLocationArray;               // 10  // src: FO4_PDB (confidence: high) CombatPathingGoalPolicySearch::IgnoreLocationArray (array of 12 byte points resized and filled in LoadGame in both games)
     unsigned char _pad_18[0x8];
-    uint32_t pointCount;                     // 20  // src: GUESS (confidence: medium) (number of 12 byte records saved and loaded from the array)
+    uint32_t ignoreLocationArraySize;        // 20  // src: FO4_PDB (confidence: high) CombatPathingGoalPolicySearch::IgnoreLocationArray.iSize (record count saved before the points in SaveGame in both games)
     unsigned char _pad_24[0x4];
     uint32_t searchLocation;                 // 28  // src: FO4_PDB (confidence: medium) (CombatPathingGoalPolicySearch::SearchLocation)
     uint32_t unk2C;                          // 2C

@@ -2839,7 +2839,7 @@ bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS
         }
     }
 
-    if ((unsigned int)this->grabSpringCount == 0) {
+    if ((unsigned int)this->grabSpringsSize == 0) {
         unsigned handle;
         if (((Struct_140752630_ref*)ref)->unk28 & 0x3ff) {
             unsigned tmp;

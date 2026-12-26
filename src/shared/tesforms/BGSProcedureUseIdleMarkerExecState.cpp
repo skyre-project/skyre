@@ -360,7 +360,7 @@ BGSProcedureUseIdleMarkerExecState* BGSProcedureUseIdleMarkerExecState::Construc
     ((void**)this)[0] = BGSProcedureUseIdleMarkerExecState_vftable;
     bytes->targetHandle = BSUntypedPointerHandle_16_10_hNull;
     this->currentIdle = nullptr;
-    *(unsigned*)&bytes->unk18 = 0xffffffffu;  // invalid handle value
+    *(unsigned*)&bytes->packageIdleNumber = 0xffffffffu;  // invalid handle value
     this->pathRequest = nullptr;
     bytes->skipMovement = 0;
     return this;  // src: GUESS (low)
@@ -403,7 +403,7 @@ void BGSProcedureUseIdleMarkerExecState::SaveGame(BGSSaveGameBuffer* stream /* s
     if (obj && ((_InterlockedExchangeAdd((volatile long*)&obj->unk28, -1) - 1) & 0x3FF) == 0)
         ((NiRefObject*)&obj->unk20)->DeleteThis();
     stream->WriteTag3((unsigned long long)this->currentIdle);
-    stream->SaveDataEndian(&this->unk18[0], 4);
+    stream->SaveDataEndian(&this->packageIdleNumber[0], 4);
     PathingStreamSaveGame_ctor((char*)buf.p, (char*)stream);
     PathingRequest* ptr = this->pathRequest;  // src: GUESS (medium) (unk20 ref, addref'd below)
     refs[0] = (char*)ptr;
@@ -441,7 +441,7 @@ void BGSProcedureUseIdleMarkerExecState::LoadGame(BGSLoadGameBuffer* reader /* s
     formKey2 = 0;
     reader->ReadTag3((int*)&formKey2);
     *(void**)&this->currentIdle = RTDynamicCast_a97da(TESForm_GetFormByNumericID(formKey2), 0, TESForm_TypeDescriptor, TESIdleForm_TypeDescriptor, 0);
-    reader->LoadDataEndian(&this->unk18[0], 4);
+    reader->LoadDataEndian(&this->packageIdleNumber[0], 4);
     PathingStreamLoadGame_ctor((char*)&refHandle, (char*)reader);
     resultPtr[0] = 0;
     PathingStreamLoadGame* objBase = (PathingStreamLoadGame*)&refHandle;  // src: GUESS (low) [retyped objBase -> PathingStreamLoadGame: GUESS (confidence: medium), read off the code]
@@ -608,7 +608,7 @@ unsigned long long BGSProcedureUseIdleMarkerExecState::Init(int* ahTarget /* nam
     this->targetHandle = *ahTarget;
     result = 0xFFFFFFFFULL;
     this->currentIdle = 0;
-    (*(int*)&this->unk18) = -1;
+    (*(int*)&this->packageIdleNumber) = -1;
     PathingRequest* obj = this->pathRequest;  // src: GUESS (medium)
     if (obj) {
         // Detach the held object, then drop one reference; destroy it on the last release.

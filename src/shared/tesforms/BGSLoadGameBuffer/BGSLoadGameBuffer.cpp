@@ -541,9 +541,9 @@ void BGSLoadGameBuffer::Destruct() {
         ((void**)this)[0] = vtbl_14190bf98;
         if (this->buffer) {
             // ScrapHeap::Deallocate(heap, buffer)
-            ((ScrapHeap*)this->scrapHeap)->Deallocate((unsigned long long)this->buffer);
+            ((ScrapHeap*)this->bufferScrapHeap)->Deallocate((unsigned long long)this->buffer);
             this->buffer = 0;
-            this->scrapHeap = nullptr;
+            this->bufferScrapHeap = nullptr;
             ((BGSLoadGameBuffer*)((void**)this))->bufferCapacity = 0;  // bufferCapacity cleared as an int
         }
     } catch (...) { throw; }
@@ -592,9 +592,9 @@ BGSLoadGameBuffer* BGSLoadGameBuffer::DeletingDtor(char flags /* src: GUESS (med
         (*(void**)this) = BGSLoadGameBuffer_vftable;
         unsigned long long size = (unsigned long long)this->buffer;  // src: GUESS (medium) (buffer length read as 64-bit)
         if (size) {
-            ((ScrapHeap*)this->scrapHeap)->Deallocate(size);
+            ((ScrapHeap*)this->bufferScrapHeap)->Deallocate(size);
             this->buffer = 0;
-            this->scrapHeap = 0;
+            this->bufferScrapHeap = 0;
             this->bufferCapacity = 0;
         }
         if (flags & 1)

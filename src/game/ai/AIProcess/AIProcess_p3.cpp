@@ -98,14 +98,14 @@ void AIProcess::ClearFurniture(Actor* refr /* src: GUESS (low) */) {
     unsigned long* recursiveLock = (unsigned long*)&highData->lock;  // src: GUESS (medium)
     BSRecursiveLock_Lock(recursiveLock, 0);
 
-    Struct_14071fec0_pathState* pathState = (Struct_14071fec0_pathState*)*(long long*)&this->middleHigh->animationSets.data;  // src: GUESS (low)
+    Struct_14071fec0_pathState* pathState = (Struct_14071fec0_pathState*)*(long long*)&this->middleHigh->subGraphHandles.data;  // src: GUESS (low)
     if (pathState->unk98 == 0) {
         if (pathState->unk80 != 0)
             AnimationFileManagerSingleton_CancelRequest((void*)g_pAnimationFileManagerSingleton, (void*)pathState->unk80);
     } else {
         ReturnObjectArrayToPool((unsigned long long)&pathState->unk88[0], 1);
     }
-    ((Struct_14071fec0_x1b8*)(*(long long*)&this->middleHigh->animationSets.data))->unk80 = 0;
+    ((Struct_14071fec0_x1b8*)(*(long long*)&this->middleHigh->subGraphHandles.data))->unk80 = 0;
 
     Struct_14071fec0_pathPackage* pathPackage = (Struct_14071fec0_pathPackage*)*(long long**)&this->middleHigh->instantInteractionCallback;  // src: GUESS (medium)
     if (pathPackage != 0) {

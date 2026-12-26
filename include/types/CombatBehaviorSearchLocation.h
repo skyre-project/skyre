@@ -16,9 +16,9 @@ struct CombatBehaviorSearchLocation {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* path;                              // 00  // src: GUESS (confidence: medium) (saved as a combat object; same slot is passed to CombatPath_Update in Update)
-    float checkTimer;                        // 08  // src: GUESS (confidence: medium) (saved with AITimer_SaveGame; Update waits until its duration has elapsed)
+    float checkTimerStartTime;               // 08  // src: FO4_PDB (confidence: high) CombatBehaviorSearchLocation::CheckTimer.fStartTime (timer saved between the search location and the pathing location)
     unsigned char _pad_C[0x4];
-    unsigned char searchLocation[0x18];      // 10  // src: GUESS (confidence: high) (saved as a world location; its distance to a reference is checked)
+    unsigned char searchLocationWorldLoc[0x18]; // 10  // src: FO4_PDB (confidence: high) CombatBehaviorSearchLocation::SearchLocation.WorldLoc (world location saved where FO4 saves the search location)
     unsigned char searchPathingLocation[0x8]; // 28  // src: FO4_PDB (confidence: medium) (CombatBehaviorSearchLocation::SearchPathingLocation)
 };
 static_assert(offsetof(CombatBehaviorSearchLocation, searchPathingLocation) == 0x28, "CombatBehaviorSearchLocation layout");

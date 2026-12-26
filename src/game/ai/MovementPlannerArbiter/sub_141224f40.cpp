@@ -17,13 +17,13 @@ extern "C" void sub_141224f40(IMovementPlannerSetArbitration* self /* src: GUESS
     // `this` is the IMovementPlannerSetArbitration subobject (secondary vtable, MovementPlannerArbiter + 0x18)
     MovementPlannerArbiter* arbiter = (MovementPlannerArbiter*)((char*)self - 0x18);  // src: GUESS (high)
     RefObj* next = *newRef;  // src: GUESS (medium)
-    RefObj* prev = (RefObj*)(*(void**)&arbiter->movementArbitrationVectorAdd);  // src: GUESS (medium)
+    RefObj* prev = (RefObj*)(*(void**)&arbiter->translationArbitrationScheme);  // src: GUESS (medium)
     if (next != prev) {
         if (next) {
             _InterlockedIncrement(&next->refCount);
         }
         // Take a new reference before releasing the old one at +0x30.
-        *(void**)&arbiter->movementArbitrationVectorAdd = next;
+        *(void**)&arbiter->translationArbitrationScheme = next;
         if (prev) {
             if (_InterlockedExchangeAdd(&prev->refCount, -1) == 1) {
                 ((PolymorphicObject*)prev)->DeletingDtor(1);

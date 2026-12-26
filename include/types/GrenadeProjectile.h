@@ -327,7 +327,7 @@ static_assert(offsetof(GrenadeProjectile, pad9C) == 0x9C, "GrenadeProjectile lay
 static_assert(offsetof(GrenadeProjectile, impacts) == 0xA0, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, followOffset) == 0xB0, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, unk0E4) == 0xE4, "GrenadeProjectile layout");
-static_assert(offsetof(GrenadeProjectile, phantom) == 0xE8, "GrenadeProjectile layout");
+static_assert(offsetof(GrenadeProjectile, collisionObject) == 0xE8, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, phantomLock) == 0xF0, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, velocity) == 0xF8, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, linearVelocity) == 0x104, "GrenadeProjectile layout");

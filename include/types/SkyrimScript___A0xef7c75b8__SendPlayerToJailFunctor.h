@@ -17,7 +17,7 @@ struct SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor {
 
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t stackID;                         // 0C  VMStackID
-    uint32_t factionFormID;                   // 10  std::uint32_t  // src: GUESS (confidence: high) (looked up with GetFormByNumericID, checked as a faction, passed to GoToPrison)
+    uint32_t factionFormID;                   // 10  std::uint32_t  // src: FO4_PDB (confidence: medium) SendPlayerToJailFunctor::uiFactionFormID (form ID looked up and checked as a faction)
     uint8_t jailFlags;                        // 14  std::uint8_t  // src: GUESS (confidence: medium) (bits 1 and 2 are passed as the two bool arguments of GoToPrison)
     unsigned char _pad_15[0x3];
     void* vm;                                 // 18  // src: EXE +0x18 (old: unk18)

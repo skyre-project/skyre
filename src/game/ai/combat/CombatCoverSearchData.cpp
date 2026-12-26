@@ -191,21 +191,21 @@ void CombatCoverSearchData::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (mediu
     SKD_FN(140813d70);
     CombatCoverSearchData* self /* src: GUESS (high) */ = this;
     // first dword of the object, written as a header value before the fields
-    unsigned headerValue = self->actor;  // src: GUESS (low)
+    unsigned headerValue = self->actorHandle;  // src: GUESS (low)
     buf->WriteObjectHandle(&headerValue, 0);
-    buf->SaveDataEndian(&self->unk04, 4u);
+    buf->SaveDataEndian(&self->flags, 4u);
     buf->SaveDataEndian(&self->actorRadius, 4u);
     buf->SaveDataEndian(&self->actorHeight, 4u);
-    buf->SaveDataEndian(&self->standCoverHeight, 1u);
-    buf->SaveDataEndian(&self->crouchCoverHeight, 1u);
+    buf->SaveDataEndian(&self->actorStandCoverHeight, 1u);
+    buf->SaveDataEndian(&self->actorCrouchCoverHeight, 1u);
     buf->SaveDataEndian(&self->minDistance, 4u);
     buf->SaveDataEndian(&self->maxDistance, 4u);
     buf->SaveDataEndian(&self->actorLocation, 0xCu);
     buf->SaveDataEndian(&self->threatLocation, 0xCu);
 
     // element array: data pointer at +0x38, count at +0x48
-    char* elements = (char*)&self->secondaryThreats;  // src: GUESS (medium)
-    unsigned count = elements ? self->secondaryThreatCount : 0;  // src: GUESS (medium)
+    char* elements = (char*)&self->secondaryThreatArray;  // src: GUESS (medium)
+    unsigned count = elements ? self->secondaryThreatArraySize : 0;  // src: GUESS (medium)
     buf->SaveVariableSizedValue(count, 0, 0);
     if (count) {
         uintptr_t offset = 0;

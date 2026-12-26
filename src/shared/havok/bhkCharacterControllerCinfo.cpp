@@ -247,27 +247,27 @@ inline float gf(char* d /* src: GUESS (high) */) { return *(float*)d; }
 bhkCharacterControllerCinfo* bhkCharacterControllerCinfo::Construct(char createSharedState /* src: GUESS (medium) */, char flag /* src: GUESS (low) */) {
     SKD_FN(141062510);
     *(void**)this = vtbl_141a7f768;
-    this->unk10 = 0;
-    this->collisionFilterInfo = 0;
-    this->unk20 = 0;
+    this->object = 0;
+    this->colFilter = 0;
+    this->world = 0;
     this->acrobatics = 0;
     *(long long*)&this->gravity = 0x3f800000;
     this->unk38 = nullptr;
     this->niShape = nullptr;
-    this->characterStateManager = nullptr;
-    this->unk50 = 0x3ee2c56d;
+    this->manager = nullptr;
+    this->stepHeight = 0x3ee2c56d;
     this->scale = 0x3f800000;
     this->unk58 = 1;
-    this->unk60 = 0;
-    this->unk64 = 0x41200000;
-    this->unk68 = 0x40000000;
-    *(long long*)&this->unk6C = 0x40000000;
+    this->center = 0;
+    this->height = 0x41200000;
+    this->radius = 0x40000000;
+    *(long long*)&this->destRadius = 0x40000000;
     this->unk74 = 0;
-    _mm_storeu_ps((float*)&this->unk80, _mm_load_ps((const float*)kVec4_Zero_copy2));
-    EHVectorConstructorIterator(&this->collisionShapes[0], 8, 2, (void (*)(void*))sub_141068be0, (void (*)(void*))SmartPointerRelease);  // src: GUESS (low)
+    _mm_storeu_ps((float*)&this->rotCenter, _mm_load_ps((const float*)kVec4_Zero_copy2));
+    EHVectorConstructorIterator(&this->shapes[0], 8, 2, (void (*)(void*))sub_141068be0, (void (*)(void*))SmartPointerRelease);  // src: GUESS (low)
     this->unkA0 = 0;
-    this->unkA4 = 0;
-    this->unkA5 = flag;
+    this->keepScaledCharacterStep = 0;
+    this->shrinkConvex = flag;
     unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium)
     core1_tlsAllocTag = 0x32;
     bhkCollisionFilter* filterCounter = bhkCollisionFilter_pInstance;  // src: GUESS (medium)
@@ -277,7 +277,7 @@ bhkCharacterControllerCinfo* bhkCharacterControllerCinfo::Construct(char createS
         groupId = 0xa;
         filterCounter->nextSystemGroup = 0xa;
     }
-    this->collisionFilterInfo = (groupId << 16) | 0x1e;
+    this->colFilter = (groupId << 16) | 0x1e;
     if (createSharedState) {
         char* stateMachine = *(char**)bhkCharacterControllerCinfo_pDefaultManager;  // src: GUESS (medium)
         if (!stateMachine) {
@@ -327,10 +327,10 @@ bhkCharacterControllerCinfo* bhkCharacterControllerCinfo::Construct(char createS
         }
         hkReferencedObject_AddReference((hkReferencedObject*)stateMachine);
     store:
-        hkpCharacterStateManager* oldRef = this->characterStateManager;  // src: GUESS (low)
+        hkpCharacterStateManager* oldRef = this->manager;  // src: GUESS (low)
         if (oldRef)
             hkReferencedObject_RemoveReference(oldRef);
-        *(char**)&this->characterStateManager = stateMachine;
+        *(char**)&this->manager = stateMachine;
     }
     core1_tlsAllocTag = oldTag;
     return this;  // src: GUESS (low)

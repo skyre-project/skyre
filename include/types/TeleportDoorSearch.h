@@ -34,21 +34,21 @@ struct TeleportDoorSearch : public AStarSearch {
 
     // flat union member was: const TeleportDoorSearch_vtbl* vtbl;          // classhdr: vtable access
 
-    TESForm* startWorldSpace;                 // 158  (retail code: TESForm)  // src: GUESS (confidence: medium) (worldspace of the start; restriction 1 only takes doors leading into it)
+    TESForm* startNodeWorldSpace;             // 158  (retail code: TESForm)  // src: FO4_PDB (confidence: high) TeleportDoorSearch::StartNode.pWorldSpace (compared with the door target worldspace when restricted to the start space)
     uint64_t cell;                            // 160  std::uint64_t  // src: GUESS (confidence: medium) +0x160 (old: unk160)
-    float startLocation;                      // 168  // src: GUESS (confidence: high) (BuildNodePath assigns the start location here; door distance is measured from it)
-    float startLocationY;                     // 16C  // src: GUESS (confidence: high) (second coordinate of the start point, subtracted from the door's for distance)
-    float startLocationZ;                     // 170  // src: GUESS (confidence: high) (third coordinate of the start point, subtracted from the door's for distance)
+    float startLocationLocationX;             // 168  // src: FO4_PDB (confidence: high) TeleportDoorSearch::StartLocation.Location.x (start point assigned in BuildNodePath and used for door distance)
+    float startLocationLocationY;             // 16C  // src: FO4_PDB (confidence: high) TeleportDoorSearch::StartLocation.Location.y (second coordinate of the start point used for door distance)
+    float startLocationLocationZ;             // 170  // src: FO4_PDB (confidence: high) TeleportDoorSearch::StartLocation.Location.z (third coordinate of the start point used for door distance)
     unsigned char _pad_174[0x24];
     int8_t unk198;                            // 198  std::int8_t
     unsigned char _pad_199[0x7];
     int64_t unk1A0;                           // 1A0  std::int64_t
     int64_t unk1A8;                           // 1A8  std::int64_t
-    int32_t pathRestriction;                  // 1B0  std::int32_t  // src: GUESS (confidence: high) (BuildNodePath stores its restriction argument; limits which doors and goals count)
-    float maxDistance;                        // 1B4  // src: GUESS (confidence: high) (BuildNodePath stores maxDistance; doors past it in path cost are skipped)
-    void* lockData;                           // 1B8  // src: GUESS (confidence: high) (BuildNodePath stores lockData; its CanTraverse is asked for each door)
+    int32_t restrictions;                     // 1B0  std::int32_t  // src: FO4_PDB (confidence: high) TeleportDoorSearch::Restrictions (restriction argument stored by BuildNodePath and tested per door)
+    float maxDist;                            // 1B4  // src: FO4_PDB (confidence: high) TeleportDoorSearch::fMaxDist (distance limit argument stored by BuildNodePath)
+    void* lockData;                           // 1B8  // src: FO4_PDB (confidence: high) TeleportDoorSearch::pLockData (lock data argument stored by BuildNodePath)
     clib::BSTArray<void> spaceDoors;          // 1C0  BSTArray<void>  // src: GUESS (confidence: medium) (refilled with the doors of the searched space, each tried as a connection)
-    uint32_t doorLockDisposition;             // 1D8  std::uint32_t  // src: GUESS (confidence: medium) (BuildNodePath stores its argument; decides if a locked door is skipped or penalized)
+    uint32_t doorLockDisposition;             // 1D8  std::uint32_t  // src: FO4_PDB (confidence: high) TeleportDoorSearch::DoorLockDisposition (lock disposition argument stored by BuildNodePath and tested before doors)
     unsigned char _pad_1DC[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -87,16 +87,16 @@ static_assert(offsetof(TeleportDoorSearch, connectedNodesData) == 0x138, "Telepo
 static_assert(offsetof(TeleportDoorSearch, connectedNodesSize) == 0x140, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, isRunningInTasklet) == 0x148, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, connectedNodesCount) == 0x150, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, startWorldSpace) == 0x158, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, startNodeWorldSpace) == 0x158, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, cell) == 0x160, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, startLocation) == 0x168, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, startLocationY) == 0x16C, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, startLocationZ) == 0x170, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, startLocationLocationX) == 0x168, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, startLocationLocationY) == 0x16C, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, startLocationLocationZ) == 0x170, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, unk198) == 0x198, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, unk1A0) == 0x1A0, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, unk1A8) == 0x1A8, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, pathRestriction) == 0x1B0, "TeleportDoorSearch layout");
-static_assert(offsetof(TeleportDoorSearch, maxDistance) == 0x1B4, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, restrictions) == 0x1B0, "TeleportDoorSearch layout");
+static_assert(offsetof(TeleportDoorSearch, maxDist) == 0x1B4, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, lockData) == 0x1B8, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, spaceDoors) == 0x1C0, "TeleportDoorSearch layout");
 static_assert(offsetof(TeleportDoorSearch, doorLockDisposition) == 0x1D8, "TeleportDoorSearch layout");

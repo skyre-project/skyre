@@ -232,7 +232,7 @@ extern "C" void crt_global_delete();  // 141177a80
 void bhkCharRigidBodyController::SetPositionImpl(void* pos__p, bool applyCenterOffset /* src: GUESS (high) */, bool forceWarp /* src: GUESS (high) */) {
     SKD_FN(14109ab10);
     __m128* pos /* src: GUESS (high) */ = (__m128*)pos__p;
-    ahkpCharacterRigidBody* p350 = this->characterRigidBody;
+    ahkpCharacterRigidBody* p350 = this->charRigidBodyCharRigidObject;
     hkpWorldObject* bodyObject = (hkpWorldObject*)(p350 ? (char*)hkpCharacterRigidBody_getRigidBody((char*)p350) : nullptr);
     WorldLockGuard lock1((char*)bodyObject->world);
 
@@ -241,7 +241,7 @@ void bhkCharRigidBodyController::SetPositionImpl(void* pos__p, bool applyCenterO
     __m128 rotatedOffset = v13;
 
     if (applyCenterOffset) {
-        ahkpCharacterRigidBody* p = this->characterRigidBody;
+        ahkpCharacterRigidBody* p = this->charRigidBodyCharRigidObject;
         Struct_14109ab10_v16* rotationBody = (Struct_14109ab10_v16*)(p ? (char*)hkpCharacterRigidBody_getRigidBody((char*)p) : nullptr);
         hkVector4_setRotatedDir(&rotatedOffset, &rotationBody->unk170, this->direction);
         centerOffset = rotatedOffset;
@@ -252,7 +252,7 @@ void bhkCharRigidBodyController::SetPositionImpl(void* pos__p, bool applyCenterO
     __m128 position = targetPosition;
     __m128 newVel = v13;
 
-    ahkpCharacterRigidBody* p2 = this->characterRigidBody;
+    ahkpCharacterRigidBody* p2 = this->charRigidBodyCharRigidObject;
     Struct_14109ab10_v19* positionBody = (Struct_14109ab10_v19*)(p2 ? (char*)hkpCharacterRigidBody_getRigidBody((char*)p2) : nullptr);
 
     __m128 diff = _mm_sub_ps(targetPosition, *(__m128*)positionBody->unk1A0);
@@ -264,11 +264,11 @@ void bhkCharRigidBodyController::SetPositionImpl(void* pos__p, bool applyCenterO
         bhkWorld* vcall_res = this->GetWorldImpl();
 
         if (forceWarp && warpDistance > 0.0f && vcall_res != nullptr && (((this->flags) >> 17) & 1) == 0) {
-            char* characterRigidBody = (char*)this->characterRigidBody;
+            char* characterRigidBody = (char*)this->charRigidBodyCharRigidObject;
             hkpEntity* entity;  // src: GUESS (confidence: medium) (read off the code: v23 -> hkpEntity)
             if (characterRigidBody) {
                 entity = (hkpEntity*)hkpCharacterRigidBody_getRigidBody(characterRigidBody);
-                characterRigidBody = (char*)this->characterRigidBody;
+                characterRigidBody = (char*)this->charRigidBodyCharRigidObject;
             } else {
                 entity = nullptr;
             }
@@ -277,7 +277,7 @@ void bhkCharRigidBodyController::SetPositionImpl(void* pos__p, bool applyCenterO
             char* reloadedCharacterRigidBody;
             if (characterRigidBody) {
                 res_ptr = (hkpEntity*)hkpCharacterRigidBody_getRigidBody(characterRigidBody);
-                reloadedCharacterRigidBody = (char*)this->characterRigidBody;
+                reloadedCharacterRigidBody = (char*)this->charRigidBodyCharRigidObject;
             } else {
                 res_ptr = nullptr;
                 reloadedCharacterRigidBody = nullptr;
@@ -317,7 +317,7 @@ void bhkCharRigidBodyController::SetPositionImpl(void* pos__p, bool applyCenterO
         }
     }
 
-    ahkpCharacterRigidBody* v40 = this->characterRigidBody;
+    ahkpCharacterRigidBody* v40 = this->charRigidBodyCharRigidObject;
     if (v40) {
         hkpCharacterRigidBody_setLinearVelocity((char*)v40, &newVel, this->stepInfo.unk08);
     }
@@ -328,14 +328,14 @@ void bhkCharRigidBodyController::GetTransformImpl(void* outTransform__p) {
     SKD_FN(14109b030);
     __m128i* outTransform /* src: GUESS (medium) */ = (__m128i*)outTransform__p;
     __m128i* hkSrc = 0;  // src: GUESS (medium)
-    ahkpCharacterRigidBody* charBody = this->characterRigidBody;  // src: GUESS (medium)  // callee takes char*, so the cast stays
+    ahkpCharacterRigidBody* charBody = this->charRigidBodyCharRigidObject;  // src: GUESS (medium)  // callee takes char*, so the cast stays
     Struct_14109b030_ret* ret;  // src: GUESS (medium)
     if (charBody)
         ret = (Struct_14109b030_ret*)hkpCharacterRigidBody_getRigidBody((char*)charBody);  // src: GUESS (low)
     else
         ret = 0;
     _mm_storeu_si128(outTransform + 3, _mm_loadu_si128((__m128i*)&ret->unk1A0));
-    ahkpCharacterRigidBody* charBodyAlt = this->characterRigidBody;  // src: GUESS (medium)  // re-read of the same member, kept as in the original
+    ahkpCharacterRigidBody* charBodyAlt = this->charRigidBodyCharRigidObject;  // src: GUESS (medium)  // re-read of the same member, kept as in the original
     if (charBodyAlt) {
         ret = (Struct_14109b030_ret*)hkpCharacterRigidBody_getRigidBody((char*)charBodyAlt);  // src: GUESS (low)
         hkSrc = (__m128i*)ret;
@@ -431,12 +431,12 @@ void bhkCharRigidBodyController::RotateImpl(void* targetTransform__p /* src: GUE
     __m128 sum_xy = _mm_add_ss(_mm_shuffle_ps(v34, v34, 0x55), v34);
     float volatile speedSq = _mm_cvtss_f32(_mm_add_ss(_mm_shuffle_ps(v34, v34, 0xAA), sum_xy));  // src: GUESS (medium) (squared angular speed)
 
-    char* charBody = (char*)this->characterRigidBody;  // src: GUESS (medium) (character body used for the speed limit lookup)
+    char* charBody = (char*)this->charRigidBodyCharRigidObject;  // src: GUESS (medium) (character body used for the speed limit lookup)
     Struct_14109bb50_charInfo* charInfo = (Struct_14109bb50_charInfo*)(charBody ? hkpCharacterRigidBody_getRigidBody(charBody) : 0ULL);  // src: GUESS (low)
     float speedLimit = str_Empty_11[charInfo->unk21B];  // src: GUESS (low) (per-material limit from table)
     if (!(speedSq > speedLimit * speedLimit)) {
         WorldLockGuard_14109bb50 guard((char*)world);
-        hkpCharacterRigidBody_setAngularVelocity(this->characterRigidBody, &angularVelSnapshot);
+        hkpCharacterRigidBody_setAngularVelocity(this->charRigidBodyCharRigidObject, &angularVelSnapshot);
     } else {
         this->SetTransformImpl(targetTransform);
     }
@@ -448,7 +448,7 @@ bhkCharRigidBodyController* bhkCharRigidBodyController::DeletingDtor(int flags /
     *(char**)this = bhkCharRigidBodyController_vftable;
     this->__vftable_hkpCharacterRigidBodyListener = bhkCharRigidBodyController_vftable_hkpCharacterRigidBodyListener;
     if (((char* (*)(char*))bhkCharRigidBodyController_vftable_slot15)((char*)this)) {
-        ahkpCharacterRigidBody* ahkBody = this->characterRigidBody;  // src: GUESS (medium)
+        ahkpCharacterRigidBody* ahkBody = this->charRigidBodyCharRigidObject;  // src: GUESS (medium)
         if (ahkBody) {
             ahkpWorld* ownerBody;  // src: GUESS (low)
             Struct_14109ab10_v34* charRbNode = (Struct_14109ab10_v34*)(char*)((bhkSerializable*)&this->charRigidBody)->GetWorld1();  // src: GUESS (low)

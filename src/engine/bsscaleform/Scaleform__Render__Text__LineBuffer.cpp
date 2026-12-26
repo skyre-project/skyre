@@ -192,13 +192,13 @@ void* Scaleform__Render__Text__LineBuffer::FindLineAtYOffset(void* result__p, fl
     int lastStart;  // src: GUESS (low) chosen entry start field
     int lastDuration;  // src: GUESS (low) chosen entry duration term
 
-    if (!table->unk08)
+    if (!table->linesSize)
         goto LABEL_20;
-    remaining = table->unk08;
+    remaining = table->linesSize;
     lo = 0;
     while (remaining > 0) {
         mid = (remaining >> 1) + lo;
-        entry = (Struct_140e32ce0_entry*)((char**)table->unk00)[mid];
+        entry = (Struct_140e32ce0_entry*)((char**)table->linesData)[mid];
         entryStart = entry->unk10;
         if (keyTime >= entryStart && (entry->unk00 >= 0
                                           ? (startOffset = entry->unk18, endOffset = entry->unk28)
@@ -212,14 +212,14 @@ void* Scaleform__Render__Text__LineBuffer::FindLineAtYOffset(void* result__p, fl
         }
     }
     index = (unsigned int)(lo - 1);
-    if (lo != table->unk08)
+    if (lo != table->linesSize)
         index = (unsigned int)lo;
-    lastEntry = (Struct_140e32ce0_entry*)((char**)table->unk00)[index];
+    lastEntry = (Struct_140e32ce0_entry*)((char**)table->linesData)[index];
     if (keyTime >= (float)lastEntry->unk10 && (lastEntry->unk00 >= 0
                                                    ? (lastStart = lastEntry->unk18, lastDuration = lastEntry->unk28)
                                                    : (lastStart = lastEntry->unk16, lastDuration = lastEntry->unk1D),
                                                (float)(lastStart + lastEntry->unk10 + lastDuration) > keyTime)) {
-        unsigned char flag = (table->unk88 & 4) != 0;  // src: GUESS (low) flag bit 4 of +0x88
+        unsigned char flag = (table->geomFlags & 4) != 0;  // src: GUESS (low) flag bit 4 of +0x88
         result->unk00 = table;
         result->unk18 = flag;
         result->unk10 = index;
@@ -414,13 +414,13 @@ bool Scaleform__Render__Text__LineBuffer::Scale(float scaleFactor /* name src: F
     Scaleform__Render__Text__LineBuffer* listObj /* src: GUESS (low) */ = this;
     uint32_t nodeIdx = 0;  // src: GUESS (medium)
     while (true) {
-        bool finished = !listObj || (uint64_t)nodeIdx >= listObj->unk08 || (int32_t)nodeIdx < 0;  // src: GUESS (medium)
+        bool finished = !listObj || (uint64_t)nodeIdx >= listObj->linesSize || (int32_t)nodeIdx < 0;  // src: GUESS (medium)
         if (finished) {
-            listObj->unk88 |= 1u;
+            listObj->geomFlags |= 1u;
             return finished;  // src: GUESS (low)
         }
 
-        Struct_140e33b60_node* node = (Struct_140e33b60_node*)((uintptr_t*)listObj->unk00)[nodeIdx];  // src: GUESS (medium)
+        Struct_140e33b60_node* node = (Struct_140e33b60_node*)((uintptr_t*)listObj->linesData)[nodeIdx];  // src: GUESS (medium)
         uint32_t isCompact = (uint32_t)node->unk00 >> 31;  // src: GUESS (medium)
 
         int32_t widthA = (node->unk00 < 0) ? (int32_t)(int8_t)node->unk1D  // src: GUESS (low)
@@ -556,7 +556,7 @@ bool Scaleform__Render__Text__LineBuffer::Scale(float scaleFactor /* name src: F
         if (st.ptrA)
             sub_140d4fb80(st.ptrA);
 
-        if ((uint64_t)nodeIdx < listObj->unk08)
+        if ((uint64_t)nodeIdx < listObj->linesSize)
             ++nodeIdx;
     }
 }

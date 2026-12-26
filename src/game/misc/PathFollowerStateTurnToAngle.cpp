@@ -77,13 +77,13 @@ PathFollowerStateTurnToAngle* PathFollowerStateTurnToAngle::Construct() {
     IPathFollowerState_ctor((void**)this);  // src: GUESS (low)
     *(void**)this = PathFollowerStateTurnToAngle_vftable;
     // fields past the vptr are not in the header yet; offsets kept as raw accesses
-    this->unk08 = 0;
-    this->unk0C = NiPoint3_INFINITY_POINT3;
-    this->unk10 = g_ConstructElem34Range_float;
-    this->unk14 = g_ConstructElem34Range_float_2;
-    this->unk18 = 0;
+    this->faceTargetType = 0;
+    this->faceTargetPointX = NiPoint3_INFINITY_POINT3;
+    this->faceTargetPointY = g_ConstructElem34Range_float;
+    this->faceTargetPointZ = g_ConstructElem34Range_float_2;
+    this->faceTargetAngle = 0;
     // 0x7F7FFFFF is FLT_MAX stored as raw bits
-    this->unk1C = 0x7F7FFFFF;
+    this->faceTargetAngleToleranceCCW = 0x7F7FFFFF;
     return this;  // src: GUESS (low)
 }
 
@@ -98,13 +98,13 @@ int PathFollowerStateTurnToAngle::Update(Struct_141246930* input /* src: GUESS (
                 return 1;
         }
     }
-    if (Actor_IsFacingTarget(&this->unk08, input->unk28))
+    if (Actor_IsFacingTarget(&this->faceTargetType, input->unk28))
         return 1;
     float pos[3];  // src: GUESS (medium) target vector copied from input+0xc
     pos[0] = input->unk0C;
     pos[1] = input->unk10;
     pos[2] = input->unk14;
-    ComputeAimAngles_442d0(&this->unk08, input->unk28, pos);
+    ComputeAimAngles_442d0(&this->faceTargetType, input->unk28, pos);
     ((Struct_141246930_output*)output)->unk14 = 0x3f000000u;
     ((Struct_141246930_output*)output)->unk18 = pos[0];
     ((Struct_141246930_output*)output)->unk1C = pos[1];

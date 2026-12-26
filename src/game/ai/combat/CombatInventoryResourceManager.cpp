@@ -115,13 +115,13 @@ char* CombatInventoryResourceManager::Construct_140829da0(void* ptrA__p, void* p
     CombatInventoryResourceManager* self /* src: GUESS (high) */ = this;
     Opaque_140829da0_ptrA* ptrA /* src: GUESS (low) */ = (Opaque_140829da0_ptrA*)ptrA__p;
     Opaque_140829da0_ptrB* ptrB /* src: GUESS (low) */ = (Opaque_140829da0_ptrB*)ptrB__p;
-    self->unk00 = 0;
+    self->actorValueArray = 0;
     self->unk08 = 0;
     self->unk10 = 0;
-    BSTArrayBase_ctor(&self->entryCount);  // src: GUESS (low)
+    BSTArrayBase_ctor(&self->actorValueArraySize);  // src: GUESS (low)
     self->requiredMult = floatA;
     self->owner = ptrA;
-    self->restoreRateMult = floatB;
+    self->regenTime = floatB;
     self->inventory = ptrB;
     return (char*)self;  // src: GUESS (low)
 }

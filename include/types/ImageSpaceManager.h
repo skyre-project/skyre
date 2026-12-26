@@ -29,11 +29,11 @@ struct ImageSpaceManager {
     uint32_t activeEffectCount;               // 3C  std::uint32_t  // src: GUESS (confidence: high) (zeroed, then incremented for every active effect)
     int32_t lastActiveEffectIndex;            // 40  std::int32_t  // src: GUESS (confidence: high) (reset to -1, set to each active effect's index and used as loop end)
     unsigned char _pad_44[0x4];
-    BSTriShape* fullScreenShape;              // 48  NiPointer<BSTriShape>  // src: GUESS (confidence: high) (four vertex quad built at start and drawn for image space passes)
+    BSTriShape* screenTriShape;               // 48  NiPointer<BSTriShape>  // src: FO4_PDB (confidence: medium) ImageSpaceManager::spScreenTriShape (screen covering shape created in Initialize and drawn by image space passes)
     BSTriShape* unk50;                        // 50  NiPointer<BSTriShape>
     uint8_t useAlternateShape;                // 58  std::uint8_t  // src: GUESS (confidence: medium) (selects the second shape slot over the first when drawing effects)
     unsigned char _pad_59[0x3];
-    uint32_t unk5C;                           // 5C  std::uint32_t
+    uint32_t mainTarget;                      // 5C  std::uint32_t  // src: FO4_PDB (confidence: high) ImageSpaceManager::iMainTarget (set to one in Initialize, followed by the swap target set to two)
     uint32_t pingPongTarget;                  // 60  std::uint32_t  // src: GUESS (confidence: medium) (starting second render target swapped between effect passes)
     uint32_t debugDisplayTarget;              // 64  RENDER_TARGET  // src: GUESS (confidence: high) (render target chosen by the FunctionDisplayRenderTarget command, -1 off)
     uint32_t unk68;                           // 68  std::uint32_t
@@ -112,10 +112,10 @@ static_assert(offsetof(ImageSpaceManager, effects) == 0x20, "ImageSpaceManager l
 static_assert(offsetof(ImageSpaceManager, initEffects) == 0x38, "ImageSpaceManager layout");
 static_assert(offsetof(ImageSpaceManager, activeEffectCount) == 0x3C, "ImageSpaceManager layout");
 static_assert(offsetof(ImageSpaceManager, lastActiveEffectIndex) == 0x40, "ImageSpaceManager layout");
-static_assert(offsetof(ImageSpaceManager, fullScreenShape) == 0x48, "ImageSpaceManager layout");
+static_assert(offsetof(ImageSpaceManager, screenTriShape) == 0x48, "ImageSpaceManager layout");
 static_assert(offsetof(ImageSpaceManager, unk50) == 0x50, "ImageSpaceManager layout");
 static_assert(offsetof(ImageSpaceManager, useAlternateShape) == 0x58, "ImageSpaceManager layout");
-static_assert(offsetof(ImageSpaceManager, unk5C) == 0x5C, "ImageSpaceManager layout");
+static_assert(offsetof(ImageSpaceManager, mainTarget) == 0x5C, "ImageSpaceManager layout");
 static_assert(offsetof(ImageSpaceManager, pingPongTarget) == 0x60, "ImageSpaceManager layout");
 static_assert(offsetof(ImageSpaceManager, debugDisplayTarget) == 0x64, "ImageSpaceManager layout");
 static_assert(offsetof(ImageSpaceManager, unk68) == 0x68, "ImageSpaceManager layout");

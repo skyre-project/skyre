@@ -18,6 +18,6 @@ struct CombatBehaviorChase {
     void* path;                              // 00  // src: GUESS (confidence: high) (receiver of CombatPath_Start, CombatPath_Update and CombatPath_Stop)
     void* targetLocationSearch;              // 08  // src: FO4_PDB (confidence: medium) (CombatBehaviorChase::spTargetLocationSearch)
     void* targetLocationSearchResult;        // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorChase::spTargetLocationSearchResult)
-    void* aimController;                     // 18  // src: GUESS (confidence: high) (assigned a new CombatTrackTargetAimController on Enter)
+    void* aimController;                     // 18  // src: FO4_PDB (confidence: high) CombatBehaviorChase::spAimController (assigned on Enter and saved second, after the path)
 };
 static_assert(offsetof(CombatBehaviorChase, aimController) == 0x18, "CombatBehaviorChase layout");

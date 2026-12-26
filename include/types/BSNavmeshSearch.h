@@ -47,7 +47,7 @@ struct BSNavmeshSearch : public AStarSearch {
     float unk194;                             // 194
     float unk198;                             // 198
     unsigned char _pad_19C[0x4];
-    BSNavmeshSearchFilters* navmeshSearchFilters; // 1A0  (run time: BSNavmeshSearchFilters)  // src: GUESS (confidence: medium) +0x1A0 (old: unk1A0)
+    BSNavmeshSearchFilters* filters;              // 1A0  (run time: BSNavmeshSearchFilters)  // src: FO4_PDB (confidence: high) BSNavmeshSearch::pFilters (cleared before the preferred triangle multiplier and asked about edge crossing)
     float preferredTriangleMultiplier;        // 1A8  // src: EXE +0x1A8 (old: unk1A8)
     unsigned char _pad_1AC[0x4];
 
@@ -94,5 +94,5 @@ static_assert(offsetof(BSNavmeshSearch, unk188) == 0x188, "BSNavmeshSearch layou
 static_assert(offsetof(BSNavmeshSearch, unk190) == 0x190, "BSNavmeshSearch layout");
 static_assert(offsetof(BSNavmeshSearch, unk194) == 0x194, "BSNavmeshSearch layout");
 static_assert(offsetof(BSNavmeshSearch, unk198) == 0x198, "BSNavmeshSearch layout");
-static_assert(offsetof(BSNavmeshSearch, navmeshSearchFilters) == 0x1A0, "BSNavmeshSearch layout");
+static_assert(offsetof(BSNavmeshSearch, filters) == 0x1A0, "BSNavmeshSearch layout");
 static_assert(offsetof(BSNavmeshSearch, preferredTriangleMultiplier) == 0x1A8, "BSNavmeshSearch layout");

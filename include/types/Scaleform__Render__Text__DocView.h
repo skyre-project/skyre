@@ -28,41 +28,41 @@ struct Scaleform__Render__Text__DocView {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* unk00;                             // 00
     uint64_t unk08;                          // 08
-    void* document;                          // 10  // src: GUESS (confidence: medium)
+    void* document;                          // 10  // src: FO4_PDB (confidence: medium) DocView::pDocument (same place in the run with document listener and highlighter)
     unsigned char _pad_18[0x8];
-    void* listener;                          // 20  // src: GUESS (confidence: medium)
-    void* highlight;                         // 28  // src: GUESS (confidence: medium)
+    void* documentListener;                  // 20  // src: FO4_PDB (confidence: medium) DocView::pDocumentListener (same place in the run with document and highlighter)
+    void* highlight;                         // 28  // src: FO4_PDB (confidence: high) DocView::pHighlight (passed to UpdateGlyphIndices with the editor's composition string)
     uint8_t unk30;                           // 30
     unsigned char _pad_31[0x7];
     unsigned char unk38[0x10];               // 38
-    void* lines;                             // 48  // src: GUESS (confidence: medium)
+    void* lineBuffer;                        // 48  // src: FO4_PDB (confidence: medium) DocView::mLineBuffer (line buffer checked and filled by Format)
     unsigned char _pad_50[0x20];
     uint32_t firstVisibleLine;               // 70  // src: GUESS (confidence: medium)
     unsigned char textRect[0x10];            // 74  // where the text is drawn
-    uint32_t hScrollOffset;                  // 84  // src: GUESS (confidence: medium)
+    uint32_t lineBufferHScrollOffset;        // 84  // src: FO4_PDB (confidence: medium) DocView::mLineBuffer.Geom.HScrollOffset (follows the visible rectangle and is tested for no clipping in Format)
     unsigned char _pad_88[0x48];
-    uint8_t geometryFlags;                   // D0  // src: GUESS (confidence: medium)
+    uint8_t lineBufferFlags;                 // D0  // src: FO4_PDB (confidence: medium) DocView::mLineBuffer.Geom.Flags (flag byte of the line buffer geometry set and cleared in Format)
     unsigned char _pad_D1[0x27];
     float unkF8;                             // F8
     float unkFC;                             // FC
     uint16_t unk100;                         // 100
     unsigned char _pad_102[0x3E];
-    unsigned char lineAllocator[0x18];       // 140  // src: GUESS (confidence: medium)
-    unsigned char viewRect[0x10];            // 158  // src: GUESS (confidence: medium)
-    uint32_t textWidth;                      // 168  // src: GUESS (confidence: medium)
-    uint32_t textHeight;                     // 16C  // src: GUESS (confidence: medium)
+    unsigned char lineBufferLineAllocator[0x18]; // 140  // src: FO4_PDB (confidence: medium) DocView::mLineBuffer.LineAllocator (allocator that frees the temporary line after Format)
+    unsigned char viewRect[0x10];            // 158  // src: FO4_PDB (confidence: high) DocView::ViewRect (rectangle compared with text width and height in Format)
+    uint32_t textWidth;                      // 168  // src: FO4_PDB (confidence: high) DocView::TextWidth (set from the formatted size, in a run that agrees)
+    uint32_t textHeight;                     // 16C  // src: FO4_PDB (confidence: high) DocView::TextHeight (set from the formatted size, in a run that agrees)
     unsigned char _pad_170[0x4];
-    uint32_t maxVScroll;                     // 174  // src: GUESS (confidence: medium)
+    uint32_t maxVScrollValue;                // 174  // src: FO4_PDB (confidence: high) DocView::MaxVScroll.Value (old maximum vertical scroll read at the start of Format)
     unsigned char _pad_178[0x8];
-    void* editor;                            // 180  // src: GUESS (confidence: medium)
+    void* editorKit;                         // 180  // src: FO4_PDB (confidence: high) DocView::pEditorKit (asked for the composition string before updating highlights)
     unsigned char _pad_188[0x30];
     void* log;                               // 1B8  // src: GUESS (confidence: medium)
-    uint16_t formatCounter;                  // 1C0  // src: GUESS (confidence: medium)
-    uint16_t unk1C2;                         // 1C2
-    uint8_t alignProps;                      // 1C4  // src: GUESS (confidence: medium)
+    uint16_t formatCounter;                  // 1C0  // src: FO4_PDB (confidence: high) DocView::FormatCounter (counter advanced after each format pass)
+    uint16_t fontScaleFactor;                // 1C2  // src: FO4_PDB (confidence: high) DocView::FontScaleFactor (set to scale times 20 in SetFontScaleFactor in both games)
+    uint8_t alignProps;                      // 1C4  // src: FO4_PDB (confidence: high) DocView::AlignProps (alignment and auto fit bits tested in Format)
     unsigned char _pad_1C5[0x1];
-    uint8_t flags;                           // 1C6  // src: GUESS (confidence: medium)
+    uint8_t flags;                           // 1C6  // src: FO4_PDB (confidence: high) DocView::Flags (multiline and auto size bits tested in Format)
     unsigned char _pad_1C7[0x1];
-    uint8_t runtimeFlags;                    // 1C8  // src: GUESS (confidence: medium)
+    uint8_t rtFlags;                         // 1C8  // src: FO4_PDB (confidence: high) DocView::RTFlags (same bit 4 set and cleared in SetFontScaleFactor)
 };
-static_assert(offsetof(Scaleform__Render__Text__DocView, runtimeFlags) == 0x1C8, "Scaleform__Render__Text__DocView layout");
+static_assert(offsetof(Scaleform__Render__Text__DocView, rtFlags) == 0x1C8, "Scaleform__Render__Text__DocView layout");

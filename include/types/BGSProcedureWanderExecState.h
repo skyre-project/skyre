@@ -45,9 +45,9 @@ struct BGSProcedureWanderExecState : public BGSTypedItem {
     // flat union member was: const BGSProcedureWanderExecState_vtbl* vtbl; // classhdr: vtable access
 
     IAIWorldLocation* location;               // 08  // src: FO4_PDB +0x8 (old: aiWorldLocationRefRadius)
-    float timeUntilNextWander;                // 10  // src: GUESS (confidence: high) (set by ComputeTimeTillNextWander; a new path starts when it is 0 or less)
-    float minDistance;                        // 14  // src: GUESS (confidence: high) (copied into the close point request's minimum distance)
-    PathingRequest* pathingRequest;           // 18  (run time: PathingRequest)  // src: GUESS (confidence: medium) +0x18 (old: unk18)
+    float delayTimer;                         // 10  // src: FO4_PDB (confidence: high) BGSProcedureWanderExecState::fDelayTimer (set from ComputeTimeTillNextWander and saved right after the location)
+    float minDist;                            // 14  // src: FO4_PDB (confidence: high) BGSProcedureWanderExecState::fMinDist (saved after the one byte flag and before the path request)
+    PathingRequest* pathRequest;              // 18  (run time: PathingRequest)  // src: FO4_PDB (confidence: high) BGSProcedureWanderExecState::spPathRequest (released in RecycleChildren and saved and loaded as the path request)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Process(char*** recPtr /* src: GUESS (medium) */, long long arg3 /* src: GUESS (low) */);      // sub_140494ec0
@@ -63,6 +63,6 @@ struct BGSProcedureWanderExecState : public BGSTypedItem {
 
 static_assert(sizeof(BGSProcedureWanderExecState) == 0x20, "BGSProcedureWanderExecState layout");
 static_assert(offsetof(BGSProcedureWanderExecState, location) == 0x08, "BGSProcedureWanderExecState layout");
-static_assert(offsetof(BGSProcedureWanderExecState, timeUntilNextWander) == 0x10, "BGSProcedureWanderExecState layout");
-static_assert(offsetof(BGSProcedureWanderExecState, minDistance) == 0x14, "BGSProcedureWanderExecState layout");
-static_assert(offsetof(BGSProcedureWanderExecState, pathingRequest) == 0x18, "BGSProcedureWanderExecState layout");
+static_assert(offsetof(BGSProcedureWanderExecState, delayTimer) == 0x10, "BGSProcedureWanderExecState layout");
+static_assert(offsetof(BGSProcedureWanderExecState, minDist) == 0x14, "BGSProcedureWanderExecState layout");
+static_assert(offsetof(BGSProcedureWanderExecState, pathRequest) == 0x18, "BGSProcedureWanderExecState layout");

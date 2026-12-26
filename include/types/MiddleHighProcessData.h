@@ -33,7 +33,7 @@ struct bhkRagdollPenetrationUtil;
 struct MiddleHighProcessData {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
-    clib::BSTEventSource unk000;              // 00  BSTEventSource<void*>
+    clib::BSTEventSource inventoryEventSource; // 00  BSTEventSource<void*>  // src: FO4_PDB (confidence: medium) MiddleHighProcessData::InventoryEventSource (event source constructed first, before the run once package, in both constructors)
     clib::ActorPackage runOncePackage;        // 58  ActorPackage
     clib::BSTArray<uint32_t> deadDetectList;  // 88  BSTArray<ActorHandle>
     clib::BSSimpleList<TESObjectREFR*> refListChairBed; // A0  BSSimpleList<TESObjectREFR*>
@@ -62,7 +62,7 @@ struct MiddleHighProcessData {
     clib::BSSimpleList<ActiveEffect*>* activeEffects; // 1A0  BSSimpleList<ActiveEffect*>*
     BSAnimationGraphManager* animationGraphManager; // 1A8  BSTSmartPointer<BSAnimationGraphManager>
     BSAnimationGraphVariableCache* animationVariableCache; // 1B0
-    clib::BSTArray<void*> animationSets;      // 1B8  BSTArray<void*>  // src: GUESS (confidence: medium) (five 0x20-byte entries holding loaded animation data and requests; see ClearAnimationSets)
+    clib::BSTArray<void*> subGraphHandles;    // 1B8  BSTArray<void*>  // src: FO4_PDB (confidence: medium) MiddleHighProcessData::SubGraphHandleA (array of 0x20 byte sets; weapon change code uses entries two and three in both)
     clib::BSTArray<void*> subGraphIdleManagerRootA; // 1D0  BSTArray<void*>  // src: FO4_PDB +0x1D0 (old: unk1D0)
     clib::BSSpinLock lock;                    // 1E8  mutable BSSpinLock  // src: GUESS (confidence: high) +0x1E8 (old: unk1E8)
     void* weaponAnimationCallback;            // 1F0  // src: GUESS (confidence: medium) (ref-counted callback made when requesting weapon-change animations, then released)
@@ -114,7 +114,7 @@ struct MiddleHighProcessData {
     uint32_t reservationSlot;                 // 2E4  std::uint32_t
     uint32_t currentFurnitureMarkerID;        // 2E8  std::uint32_t
     uint32_t occupiedFurnitureMarkerId;       // 2EC  std::uint32_t  // src: FO4_PDB +0x2EC (old: unk2EC)
-    uint64_t tickCount;                       // 2F0  std::uint64_t  // src: GUESS (confidence: medium) +0x2F0 (old: unk2F0)
+    uint64_t nextExtraArrow3DUpdate;          // 2F0  std::uint64_t  // src: FO4_PDB (confidence: high) MiddleHighProcessData::uiNextExtraArrow3DUpdate (time of the next extra arrow 3D update; same place after furniture marker ids)
     uint32_t deferredKill;                    // 2F8  std::uint32_t  // src: FO4_PDB +0x2F8 (old: unk2F8)
     uint32_t unk2FC;                          // 2FC  std::uint32_t
     uint32_t useItem;                         // 300  std::uint32_t  // src: FO4_PDB (confidence: medium) MiddleHighProcessData::eUseItem (old: unk300)
@@ -167,7 +167,7 @@ struct MiddleHighProcessData {
 };
 
 static_assert(sizeof(MiddleHighProcessData) == 0x338, "MiddleHighProcessData layout");
-static_assert(offsetof(MiddleHighProcessData, unk000) == 0x00, "MiddleHighProcessData layout");
+static_assert(offsetof(MiddleHighProcessData, inventoryEventSource) == 0x00, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, runOncePackage) == 0x58, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, deadDetectList) == 0x88, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, refListChairBed) == 0xA0, "MiddleHighProcessData layout");
@@ -196,7 +196,7 @@ static_assert(offsetof(MiddleHighProcessData, headDeferredHideLimb) == 0x198, "M
 static_assert(offsetof(MiddleHighProcessData, activeEffects) == 0x1A0, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, animationGraphManager) == 0x1A8, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, animationVariableCache) == 0x1B0, "MiddleHighProcessData layout");
-static_assert(offsetof(MiddleHighProcessData, animationSets) == 0x1B8, "MiddleHighProcessData layout");
+static_assert(offsetof(MiddleHighProcessData, subGraphHandles) == 0x1B8, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, subGraphIdleManagerRootA) == 0x1D0, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, lock) == 0x1E8, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, weaponAnimationCallback) == 0x1F0, "MiddleHighProcessData layout");
@@ -248,7 +248,7 @@ static_assert(offsetof(MiddleHighProcessData, packageIdleNumber) == 0x2E0, "Midd
 static_assert(offsetof(MiddleHighProcessData, reservationSlot) == 0x2E4, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, currentFurnitureMarkerID) == 0x2E8, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, occupiedFurnitureMarkerId) == 0x2EC, "MiddleHighProcessData layout");
-static_assert(offsetof(MiddleHighProcessData, tickCount) == 0x2F0, "MiddleHighProcessData layout");
+static_assert(offsetof(MiddleHighProcessData, nextExtraArrow3DUpdate) == 0x2F0, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, deferredKill) == 0x2F8, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, unk2FC) == 0x2FC, "MiddleHighProcessData layout");
 static_assert(offsetof(MiddleHighProcessData, useItem) == 0x300, "MiddleHighProcessData layout");

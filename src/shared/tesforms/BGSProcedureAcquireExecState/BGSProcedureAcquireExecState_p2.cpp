@@ -112,7 +112,7 @@ void** BGSProcedureAcquireExecState::Destruct() {
             (*(void (**)(void*, void*))(*(char**)handler + 0x10))(handler, execState);
     }
     this->activateExecState = 0;
-    BGSPackageDataPointerTemplate_dtor_54360(&this->packageDataRef);
+    BGSPackageDataPointerTemplate_dtor_54360(&this->targetWrapper);
     *(char**)this = IProcedureTreeExecState_vftable;
     return (void**)IProcedureTreeExecState_vftable;
 }
@@ -220,7 +220,7 @@ unsigned char BGSProcedureAcquireExecState::SetTargetIfValid(BGSPackageDataObjec
             this->acquireRefHandle = formId;
             this->acquireObject = (TESBoundObject*)((void* (*)(char*, char**))(*(BGSPackageDataObjectList_vtbl**)(a2))->vf5)((char*)a2, (char**)a3);
             this->acquireType = mode;
-            char* v35 = (char*)this->packageTarget;
+            char* v35 = (char*)this->targetWrapperPointer;
             PackageTarget_SetTargType(v35, 0);
             unsigned tmp = formId;
             PackageTarget_SetTargReferenceHandle(v35, &tmp);

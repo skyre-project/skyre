@@ -23,7 +23,7 @@ extern "C" unsigned int DAT_14219e55c;
 void* BGSDiscoverDeadBodyEvent::Construct_1405308e0(TESObjectREFR* refA /* src: GUESS (medium) */, TESObjectREFR* refB /* src: GUESS (medium) */, BGSLocation* tag /* src: GUESS (medium) */) {
     SKD_FN(1405308e0);
     BGSDiscoverDeadBodyEvent* out /* src: GUESS (medium) */ = this;  // src: GUESS (confidence: low) (read off the code: tag -> BGSLocation)
-    out->unk00 = 0;
+    out->actorHandle = 0;
     unsigned handle;  // src: GUESS (medium)
     unsigned lo;  // src: GUESS (medium)
     // Null ref or flagged bits in _refCount: resolve a handle, otherwise use the default global.

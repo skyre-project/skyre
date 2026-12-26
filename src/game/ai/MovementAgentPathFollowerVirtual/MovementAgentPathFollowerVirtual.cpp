@@ -279,7 +279,7 @@ MovementAgentPathFollowerVirtual* MovementAgentPathFollowerVirtual::Construct() 
         BSReadWriteLock_ctor((unsigned int*)this->_pad_38);
         unsigned int zero = 0;  // src: GUESS (low)
         this->state = zero;
-        *(uint64_t*)&this->pathingRequest = zero;
+        *(uint64_t*)&this->request = zero;
         *(unsigned long long*)&this->path = zero;
         *(unsigned long long*)&this->registerInterface = zero;
     } catch (...) {
@@ -539,7 +539,7 @@ unsigned int MovementAgentPathFollowerVirtual::StopMoving(int a2) {
 __int64 MovementAgentPathFollowerVirtual::SaveGame(PathingStreamSaveGame* arStream /* name src: FO4_PDB */) {
     SKD_FN(14122a550);
     ((void (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_4)(arStream, this->state);
-    ((void (*)(void*, char*))(*(PathingStreamSaveGame_vtbl**)(arStream))->DoWritePathingRequest)(arStream, (char*)&this->pathingRequest);
+    ((void (*)(void*, char*))(*(PathingStreamSaveGame_vtbl**)(arStream))->DoWritePathingRequest)(arStream, (char*)&this->request);
     return ((__int64 (*)(void*, char*))(*(PathingStreamSaveGame_vtbl**)(arStream))->DoWritePathingSolution)(arStream, (char*)&this->path);
 }
 
@@ -550,7 +550,7 @@ __int64 MovementAgentPathFollowerVirtual::LoadGame(PathingStreamLoadGame* arStre
     int value;  // src: GUESS (low)
     arStream->DoRead_4(&value);
     this->state = value;
-    ((void (*)(char*, char*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoReadPathingRequest)((char*)arStream, (char*)&this->pathingRequest);
+    ((void (*)(char*, char*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoReadPathingRequest)((char*)arStream, (char*)&this->request);
     __int64 result = ((__int64 (*)(char*, char*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoReadPathingSolution)((char*)arStream, (char*)&this->path);  // src: GUESS (low)
     MovementPathData* target = this->path;  // src: GUESS (low)
     if (target) {
@@ -664,7 +664,7 @@ __forceinline void MoveToNode(MovementAgentPathFollowerVirtual* follower, unsign
     Teleporter* const teleporter = TeleporterOf(follower);
     if (!teleporter)
         return;
-    const BSPathingRequest* const request = (const BSPathingRequest*)follower->pathingRequest;
+    const BSPathingRequest* const request = (const BSPathingRequest*)follower->request;
     clib::NiPoint3 angles = {0.0f, 0.0f, 0.0f};
     ((MovementState*)follower->movementState)->DoGetEulerAngles(&angles);
     if (request->goal.location.clientData & kAngleMask)
@@ -679,7 +679,7 @@ __forceinline void MoveToNode(MovementAgentPathFollowerVirtual* follower, unsign
 // The way ends between two nodes. If the goal is there, goes on in small steps until it is near enough.
 __forceinline void StopBetween(MovementAgentPathFollowerVirtual* follower, unsigned int node, float part, float length, bool reachesGoal) {
     const float kStep = 10.0f;
-    const BSPathingRequest* const request = (const BSPathingRequest*)follower->pathingRequest;
+    const BSPathingRequest* const request = (const BSPathingRequest*)follower->request;
     char* const path = (char*)follower->path;
     Location place;
     bool isOnPath = BSPathingSolution_ComputeApproxLocationForParameter(path, (float)node + part, &place);
@@ -718,7 +718,7 @@ unsigned int MovementAgentPathFollowerVirtual::ProcessFollowingVirtualPath(float
     using namespace virtual_path;
     enum { kArrived = 2,
            kLost = 3 };  // state
-    const BSPathingRequest* const request = (const BSPathingRequest*)this->pathingRequest;
+    const BSPathingRequest* const request = (const BSPathingRequest*)this->request;
     if (0.0f >= *seconds || HasToWait(request)) return false;
     MovementState* const mover = (MovementState*)this->movementState;
     Location place;
@@ -735,8 +735,8 @@ unsigned int MovementAgentPathFollowerVirtual::ProcessFollowingVirtualPath(float
     }
     int firstNode = INT_MAX, secondNode = INT_MAX;
     BSPathingSolution_GetPrevAndNextNodeIndex((char*)this->path, parameter, &firstNode, &secondNode);
-    if (!this->pathingRequest->defaultParameters) SetDefaultParameters(mover, this->pathingRequest);
-    const float speed = IMovementState_DenormalizeSpeed((IMovementInterface*)mover, this->pathingRequest->defaultParameters->GetMaxSpeed());
+    if (!this->request->defaultParameters) SetDefaultParameters(mover, this->request);
+    const float speed = IMovementState_DenormalizeSpeed((IMovementInterface*)mover, this->request->defaultParameters->GetMaxSpeed());
     if (!(speed > 0.0f)) return false;
 
     float left = speed * *seconds;
@@ -781,7 +781,7 @@ void** MovementAgentPathFollowerVirtual::DeletingDtor(char freeFlag /* src: GUES
         operator_delete_sized((void*)sharedObj, 0xb0);
     }
     // refcounted pointer stored at unk48; release via its vtable when last ref drops
-    PathingRequest* sharedPtr /* src: GUESS (medium) */ = self->pathingRequest;
+    PathingRequest* sharedPtr /* src: GUESS (medium) */ = self->request;
     if (sharedPtr && _InterlockedExchangeAdd((volatile long*)&sharedPtr->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(const PathingRequest_vtbl**)sharedPtr)->__vecDelDtor)(sharedPtr, 1);
     ((Struct_14122ac30_a0*)raw)->unk30 = IMovementSetPathFollowing_vftable;

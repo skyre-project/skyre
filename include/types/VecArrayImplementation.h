@@ -72,9 +72,9 @@ struct VecArrayImplementation : public hkDataArrayImpl {
 
     // flat union member was: const VecArrayImplementation_vtbl* vtbl;      // classhdr: vtable access
 
-    void* components;                         // 10  // src: GUESS (confidence: medium) (element buffer that setVec writes at row * stride + column; freed if owned)
-    int32_t componentCount;                   // 18  std::int32_t  // src: GUESS (confidence: high) (element total: getSize divides it by the stride, clear zeroes it)
-    uint32_t capacityAndFlags;                // 1C  std::uint32_t  // src: GUESS (confidence: high) (low 30 bits compared as capacity; top bit marks a buffer that is not freed)
+    void* dataData;                           // 10  // src: FO4_PDB (confidence: high) VecArrayImplementation::m_data.m_data (element buffer written by setVec, grown by setSize, freed in the destructor)
+    int32_t dataSize;                         // 18  std::int32_t  // src: FO4_PDB (confidence: high) VecArrayImplementation::m_data.m_size (element total set by setSize and zeroed by clear)
+    uint32_t dataCapacityAndFlags;            // 1C  std::uint32_t  // src: FO4_PDB (confidence: high) VecArrayImplementation::m_data.m_capacityAndFlags (capacity and flag word tested before growing and freeing)
     void* allocator;                          // 20  // src: GUESS (confidence: high) (passed to the array reserve as allocator; the destructor calls bufFree on it) (old: world)
     int32_t stride;                           // 28  std::int32_t  // src: GUESS (confidence: high) (elements per vector: multiplies the count in setSize, divides it in getSize)
     unsigned char _pad_2C[0x4];
@@ -88,8 +88,8 @@ struct VecArrayImplementation : public hkDataArrayImpl {
 
 static_assert(sizeof(VecArrayImplementation) == 0x30, "VecArrayImplementation layout");
 static_assert(offsetof(VecArrayImplementation, hkDataRefCounted::memSize) == 0x08, "VecArrayImplementation layout");
-static_assert(offsetof(VecArrayImplementation, components) == 0x10, "VecArrayImplementation layout");
-static_assert(offsetof(VecArrayImplementation, componentCount) == 0x18, "VecArrayImplementation layout");
-static_assert(offsetof(VecArrayImplementation, capacityAndFlags) == 0x1C, "VecArrayImplementation layout");
+static_assert(offsetof(VecArrayImplementation, dataData) == 0x10, "VecArrayImplementation layout");
+static_assert(offsetof(VecArrayImplementation, dataSize) == 0x18, "VecArrayImplementation layout");
+static_assert(offsetof(VecArrayImplementation, dataCapacityAndFlags) == 0x1C, "VecArrayImplementation layout");
 static_assert(offsetof(VecArrayImplementation, allocator) == 0x20, "VecArrayImplementation layout");
 static_assert(offsetof(VecArrayImplementation, stride) == 0x28, "VecArrayImplementation layout");

@@ -20,5 +20,5 @@ static_assert(sizeof(Struct_140c61a20_object) == 0x18, "Struct_140c61a20_object 
 }
 
 extern "C" int sub_140c61a20(StructArrayImplementation__Object* self /* src: GUESS (high) */, int index /* src: GUESS (high) */) {
-    return index < self->impl->unk18;
+    return index < self->impl->memberDataSize;
 }

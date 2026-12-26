@@ -534,13 +534,13 @@ bool CombatController::CheckTargetValidity() {
         HandleOrPtr hp2 = GetRef2((char*)this);
         RefGuard_140561330 g2(hp2);
         if (sub_1406cb9d0(g2.ptr) || Actor_IsAttackState6(g2.ptr)) {
-            this->unk41 = 1;
+            this->stoppingCombat = 1;
             result = false;
         } else {
             result = true;
         }
     } else {
-        this->unk41 = 0;
+        this->stoppingCombat = 0;
         result = false;
     }
     return result;

@@ -318,12 +318,12 @@ ImageSpaceEffectDepthOfField* ImageSpaceEffectDepthOfField::Construct() {
         this->options.data = nullptr;
         flags->vtbl = vtbl_141b47fb0;
         *(void**)this = vtbl_141b48018;
-        *(void**)&this->unk0A8 = 0;
-        this->unk0B0 = 0xFFFFFFFFu;
-        *(unsigned long long*)&this->unk0B4 = 0;
+        *(void**)&this->maskBufferTexture = 0;
+        this->maskBufferRenderTarget = 0xFFFFFFFFu;
+        *(unsigned long long*)&this->maskBufferFilterMode = 0;
         this->unk0BC = 0;
-        *(char*)&this->unk0C0 = 0;
-        EHVectorConstructorIterator(this->unk0C8, 0x20, 4, (void*)sub_14043df10, (void*)ReleaseRefCountedSlot_54ed0);
+        *(char*)&this->maskBufferAcquiredTarget = 0;
+        EHVectorConstructorIterator(this->buffers, 0x20, 4, (void*)sub_14043df10, (void*)ReleaseRefCountedSlot_54ed0);
         *(char*)&this->enabled = 1;
 
         // effect pointer array SetSize(7)

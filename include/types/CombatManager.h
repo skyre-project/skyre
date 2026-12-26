@@ -41,9 +41,9 @@ struct CombatManager {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    char* combatGroups;                      // 08  // src: GUESS (confidence: high) (array whose entries are destroyed as CombatGroup objects)
+    char* combatGroupsBase;                  // 08  // src: FO4_PDB (confidence: high) CombatManager::CombatGroups.m_pBase (group array walked and emptied in UpdateMainThread in both games)
     uint32_t unk10;                          // 10
-    uint16_t combatGroupCount;               // 14  // src: GUESS (confidence: medium) (lowered per removed group; the array is freed when it reaches zero)
+    uint16_t combatGroupsESize;              // 14  // src: FO4_PDB (confidence: high) CombatManager::CombatGroups.m_usESize (lowered for each removed group in UpdateMainThread)
     unsigned char _pad_16[0x2];
     unsigned char localActorLock[0x8];       // 18  // src: FO4_PDB (confidence: medium) (CombatManager::LocalActorLock)
     char* localActorTargetingMap;            // 20  // src: FO4_PDB (confidence: medium) (CombatManager::pLocalActorTargetingMap)
@@ -51,9 +51,9 @@ struct CombatManager {
     unsigned char _pad_30[0x18];
     float combatMusicStartedTimeStamp;       // 48  // src: FO4_PDB (confidence: medium) (CombatManager::fCombatMusicStartedTimeStamp)
     float combatMusicStopTimer;              // 4C  // src: FO4_PDB (confidence: medium) (CombatManager::CombatMusicStopTimer)
-    float combatMusicStopDelay;              // 50  // src: GUESS (confidence: high) (set to fCombatMusicStopTime; music stops once that long has passed)
+    float combatMusicStopTimerTargetTime;    // 50  // src: FO4_PDB (confidence: high) CombatManager::CombatMusicStopTimer.fTargetTime (set to the music stop time and compared with elapsed time in both games)
     float combatMusicUpdateTimer;            // 54  // src: FO4_PDB (confidence: medium) (CombatManager::CombatMusicUpdateTimer)
-    float combatMusicUpdateDelay;            // 58  // src: GUESS (confidence: high) (set to fCombatMusicUpdateTime; compared with time since the last update)
+    float combatMusicUpdateTimerTargetTime;  // 58  // src: FO4_PDB (confidence: high) CombatManager::CombatMusicUpdateTimer.fTargetTime (set to the music update time and compared with elapsed time in both games)
     int32_t combatantCount;                  // 5C  // src: FO4_PDB (confidence: medium) (CombatManager::uiCombatantCount)
     int32_t nextGroupID;                     // 60  // src: FO4_PDB (confidence: medium) (CombatManager::uiNextGroupID)
 };

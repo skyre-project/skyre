@@ -260,29 +260,29 @@ NiPSysSphericalCollider* NiPSysSphericalCollider::Construct(float p2 /* src: GUE
     this->positionX = *(float*)NiPoint3_ZERO;
     this->positionY = *(float*)g_HighProcessData_ctor_float;
     this->positionZ = *(float*)g_HighProcessData_ctor_float_2;
-    // 8-byte clear covers unk84 and cachedColliderTranslateY
-    *(long long*)&this->unk84 = 0;
-    this->cachedColliderTranslateZ = 0;
-    this->unkB8 = 0;
+    // 8-byte clear covers lastColliderTransformTranslateX and lastColliderTransformTranslateY
+    *(long long*)&this->lastColliderTransformTranslateX = 0;
+    this->lastColliderTransformTranslateZ = 0;
+    this->lastPSysTransformTranslateX = 0;
     // negative radius keeps the default already written above
     if (radius >= 0.0f)
         this->radius = radius;
-    this->unkBC = 0xFF7FFFFF;
-    this->unkC0 = 0xFF7FFFFF;
-    this->unkB8 = 0xFF7FFFFF;
-    this->unk84 = 0xFF7FFFFF;
-    this->cachedColliderTranslateY = this->unkBC;
-    this->cachedColliderTranslateZ = this->unkC0;
-    _mm_storeu_ps((float*)&this->cachedSystemWorld[0], _mm_loadu_ps((const float*)g_TESObjectBOOK_Activate_vector));
-    _mm_storeu_ps((float*)&this->cachedSystemWorld[16], _mm_loadu_ps((const float*)g_TESObjectBOOK_Activate_vector_2));
+    this->lastPSysTransformTranslateY = 0xFF7FFFFF;
+    this->lastPSysTransformTranslateZ = 0xFF7FFFFF;
+    this->lastPSysTransformTranslateX = 0xFF7FFFFF;
+    this->lastColliderTransformTranslateX = 0xFF7FFFFF;
+    this->lastColliderTransformTranslateY = this->lastPSysTransformTranslateY;
+    this->lastColliderTransformTranslateZ = this->lastPSysTransformTranslateZ;
+    _mm_storeu_ps((float*)&this->lastPSysTransform[0], _mm_loadu_ps((const float*)g_TESObjectBOOK_Activate_vector));
+    _mm_storeu_ps((float*)&this->lastPSysTransform[16], _mm_loadu_ps((const float*)g_TESObjectBOOK_Activate_vector_2));
     unsigned int defaultB4 /* src: GUESS (low) */ = *(unsigned int*)g_TESObjectBOOK_Activate_int;
     this->cachedSystemRotate22 = defaultB4;
-    __m128 vec94 /* src: GUESS (low) */ = _mm_loadu_ps((const float*)&this->cachedSystemWorld[0]);
-    this->unkC4 = 0xFF7FFFFF;
-    __m128 vecA4 /* src: GUESS (low) */ = _mm_loadu_ps((const float*)&this->cachedSystemWorld[16]);
-    this->unk90 = 0xFF7FFFFF;
-    _mm_storeu_ps((float*)&this->cachedColliderWorld[0], vec94);
-    _mm_storeu_ps((float*)&this->cachedColliderWorld[16], vecA4);
+    __m128 vec94 /* src: GUESS (low) */ = _mm_loadu_ps((const float*)&this->lastPSysTransform[0]);
+    this->lastPSysTransformScale = 0xFF7FFFFF;
+    __m128 vecA4 /* src: GUESS (low) */ = _mm_loadu_ps((const float*)&this->lastPSysTransform[16]);
+    this->lastColliderTransformScale = 0xFF7FFFFF;
+    _mm_storeu_ps((float*)&this->lastColliderTransform[0], vec94);
+    _mm_storeu_ps((float*)&this->lastColliderTransform[16], vecA4);
     this->cachedColliderRotate22 = defaultB4;
     return this;
 }
@@ -386,9 +386,9 @@ long long NiPSysSphericalCollider::Update(float extraFloat /* src: GUESS (low) *
 // NiTransform = 13 floats: rotate[9], translate[3], scale.
 char NiPSysSphericalCollider::UpdateCachedTransforms() {
     SKD_FN(140fba980);
-    char r = NiTransform_IsDifferent((float*)&this->cachedColliderWorld[0], &((Struct_140fba980_colliderObj*)this->colliderObj)->unk7C);
+    char r = NiTransform_IsDifferent((float*)&this->lastColliderTransform[0], &((Struct_140fba980_colliderObj*)this->colliderObj)->unk7C);
     if (!r) {
-        r = NiTransform_IsDifferent((float*)&this->cachedSystemWorld[0], (const float*)&this->manager->target->world);
+        r = NiTransform_IsDifferent((float*)&this->lastPSysTransform[0], (const float*)&this->manager->target->world);
         if (!r) goto tail;
     }
     {
@@ -430,9 +430,9 @@ char NiPSysSphericalCollider::UpdateCachedTransforms() {
         float sq = out.m[12] * f->radius;
         f->scaledRadius = sq;
         f->radiusSq = sq * sq;
-        float* d1 = (float*)&this->cachedSystemWorld[0];
+        float* d1 = (float*)&this->lastPSysTransform[0];
         for (int i = 0; i < 13; ++i) d1[i] = B[i];
-        float* d0 = (float*)&this->cachedColliderWorld[0];
+        float* d0 = (float*)&this->lastColliderTransform[0];
         for (int i = 0; i < 13; ++i) d0[i] = tmp.m[i];
         // retail leaves eax = low bits of tmp[8] here
         union {

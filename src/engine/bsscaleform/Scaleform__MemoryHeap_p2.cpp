@@ -13,7 +13,7 @@ extern "C" __declspec(dllimport) void LeaveCriticalSection(void*);
 unsigned char Scaleform__MemoryHeap::DumpMemoryLeaks() {
     SKD_FN(140cf8f60);
     Scaleform__MemoryHeap* self = this;
-    void* criticalSection = &self->unk98;  // src: GUESS (medium) CRITICAL_SECTION embedded at +0x98
+    void* criticalSection = &self->heapLock;  // src: GUESS (medium) CRITICAL_SECTION embedded at +0x98
     EnterCriticalSection(criticalSection);
     // virtual slot 0x100 / 8 = 32; returns a byte result computed under the lock
     unsigned char result = ((GMemoryHeap*)self)->vtbl->DumpMemoryLeaks_Internal((GMemoryHeap*)self);  // src: GUESS (medium) result of the locked virtual call

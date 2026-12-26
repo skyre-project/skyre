@@ -25,7 +25,7 @@ void NavMeshObstacleManager::AddObstacleForReference(TESObjectREFR* payload /* s
     SKD_FN(1404c96a0);
     TagScope tag(0x4f);
     Guard g(UpdateLock);
-    AddUnique_TESObjectREFR_ptr64_BSTArrayHeapAllocator((char*)&this->queuedNewReferences, &((void*)payload));
+    AddUnique_TESObjectREFR_ptr64_BSTArrayHeapAllocator((char*)&this->queuedRefsToAdds, &((void*)payload));
 }
 
 namespace {

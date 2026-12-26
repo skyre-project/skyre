@@ -58,7 +58,7 @@ struct CombatPathingRequestMultiGoal : public CombatPathingRequest {
 
     clib::BSTArray<void> goalArray;           // 118  BSTArray<void>  // src: FO4_PDB +0x118 (old: unk118)
     clib::BSTArray<void> goalLocationArray;   // 130  BSTArray<void>  // src: FO4_PDB (confidence: high) CombatPathingRequestMultiGoal::GoalLocationArray (old: unk130)
-    uint32_t foundGoalIndex;                  // 148  std::uint32_t  // src: GUESS (confidence: medium) (set to the matching goal's index at search finish, minus one if none)
+    uint32_t chosenGoal;                      // 148  std::uint32_t  // src: FO4_PDB (confidence: high) CombatPathingRequestMultiGoal::uiChosenGoal (set in FinishSearch and saved last in SaveGame in both games)
     unsigned char _pad_14C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -90,4 +90,4 @@ static_assert(offsetof(CombatPathingRequestMultiGoal, searchRadius) == 0x108, "C
 static_assert(offsetof(CombatPathingRequestMultiGoal, updatingPath) == 0x110, "CombatPathingRequestMultiGoal layout");
 static_assert(offsetof(CombatPathingRequestMultiGoal, goalArray) == 0x118, "CombatPathingRequestMultiGoal layout");
 static_assert(offsetof(CombatPathingRequestMultiGoal, goalLocationArray) == 0x130, "CombatPathingRequestMultiGoal layout");
-static_assert(offsetof(CombatPathingRequestMultiGoal, foundGoalIndex) == 0x148, "CombatPathingRequestMultiGoal layout");
+static_assert(offsetof(CombatPathingRequestMultiGoal, chosenGoal) == 0x148, "CombatPathingRequestMultiGoal layout");

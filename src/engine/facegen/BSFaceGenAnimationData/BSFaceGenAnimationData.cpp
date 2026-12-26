@@ -344,7 +344,7 @@ void BSFaceGenAnimationData::UpdateBlinking(float deltaTime /* src: GUESS (mediu
     }
 
     case 4:
-        if ((char)this->isDead != 0) {
+        if ((char)this->dead != 0) {
             float val = 1.0f;  // src: GUESS (medium)
             if (timer > deltaTime) {
                 timer -= deltaTime;
@@ -397,9 +397,9 @@ back:
     (self->unk1A0) = NiPoint3_ZERO;
     (self->unk1A4) = g_HighProcessData_ctor_float;
     (self->unk1A8) = g_HighProcessData_ctor_float_2;
-    (*(unsigned short*)(*(unsigned char(*)[2])(&self->hasChanged))) = 0;
+    (*(unsigned short*)(*(unsigned char(*)[2])(&self->changedLastUpdate))) = 0;
     (self->unk214) = 0x100;
-    (*(unsigned short*)(*(unsigned char(*)[2])(&self->unk219))) = 0;
+    (*(unsigned short*)(*(unsigned char(*)[2])(&self->doNotUpdateNextTime))) = 0;
     (*(unsigned short*)(*(unsigned char(*)[3])(&self->unk21D))) = 0;
     (self->unk1F8) = 0;
     (*(unsigned int*)&self->eyesOffsetTimer) = 0;

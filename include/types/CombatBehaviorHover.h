@@ -18,6 +18,6 @@ struct CombatBehaviorHover {
     void* path;                              // 00  // src: GUESS (confidence: medium) (receives the combat path built from the hover goals, which is then started)
     void* disableActionController;           // 08  // src: GUESS (confidence: high) (holds the newly constructed CombatDisableActionController)
     unsigned char _pad_10[0x4];
-    float unk14;                             // 14
+    float hoverTimerTargetTime;              // 14  // src: FO4_PDB (confidence: medium) CombatBehaviorHover::HoverTimer.fTargetTime (Exit only acts while it is set, as FO4 does with the hover timer)
 };
-static_assert(offsetof(CombatBehaviorHover, unk14) == 0x14, "CombatBehaviorHover layout");
+static_assert(offsetof(CombatBehaviorHover, hoverTimerTargetTime) == 0x14, "CombatBehaviorHover layout");

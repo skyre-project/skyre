@@ -42,7 +42,7 @@ struct PathingRequestFlyOrbit : public PathingRequestFly {
     // flat union member was: const PathingRequestFlyOrbit_vtbl* vtbl;      // classhdr: vtable access
 
     float radius;                             // 128  // src: FO4_PDB +0x128 (old: unk128)
-    uint32_t unk12C;                          // 12C  std::uint32_t
+    uint32_t direction;                       // 12C  std::uint32_t  // src: FO4_PDB (confidence: high) PathingRequestFlyOrbit::eDirection (integer saved right after the radius, as in Fallout 4)
     float unk130;                             // 130
     float unk134;                             // 134
     float unk138;                             // 138
@@ -77,7 +77,7 @@ static_assert(offsetof(PathingRequestFlyOrbit, heightOffsetMin) == 0x118, "Pathi
 static_assert(offsetof(PathingRequestFlyOrbit, heightOffsetMax) == 0x11C, "PathingRequestFlyOrbit layout");
 static_assert(offsetof(PathingRequestFlyOrbit, useHeightOffset) == 0x120, "PathingRequestFlyOrbit layout");
 static_assert(offsetof(PathingRequestFlyOrbit, radius) == 0x128, "PathingRequestFlyOrbit layout");
-static_assert(offsetof(PathingRequestFlyOrbit, unk12C) == 0x12C, "PathingRequestFlyOrbit layout");
+static_assert(offsetof(PathingRequestFlyOrbit, direction) == 0x12C, "PathingRequestFlyOrbit layout");
 static_assert(offsetof(PathingRequestFlyOrbit, unk130) == 0x130, "PathingRequestFlyOrbit layout");
 static_assert(offsetof(PathingRequestFlyOrbit, unk134) == 0x134, "PathingRequestFlyOrbit layout");
 static_assert(offsetof(PathingRequestFlyOrbit, unk138) == 0x138, "PathingRequestFlyOrbit layout");

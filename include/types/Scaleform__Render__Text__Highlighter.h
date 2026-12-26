@@ -16,11 +16,11 @@ struct Scaleform__Render__Text__Highlighter {
     SKD_METHOD BSScaleformMovieLoadRecord* GetHighlighterPtr(int target /* src: GUESS (medium) */); // sub_140e76f30
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    int64_t unk00;                           // 00
-    int64_t unk08;                           // 08
+    int64_t highlightersData;                // 00  // src: FO4_PDB (confidence: high) Highlighter::Highlighters.Data.Data (record array walked in UpdateGlyphIndices)
+    int64_t highlightersSize;                // 08  // src: FO4_PDB (confidence: high) Highlighter::Highlighters.Data.Size (record count of that loop)
     unsigned char _pad_10[0x10];
-    int64_t unk20;                           // 20
-    int64_t unk28;                           // 28
+    int64_t correctionPos;                   // 20  // src: FO4_PDB (confidence: high) Highlighter::CorrectionPos (cleared then set to the composition position)
+    int64_t correctionLen;                   // 28  // src: FO4_PDB (confidence: high) Highlighter::CorrectionLen (cleared then set to the composition length)
     uint16_t unk30;                          // 30
 };
 static_assert(offsetof(Scaleform__Render__Text__Highlighter, unk30) == 0x30, "Scaleform__Render__Text__Highlighter layout");

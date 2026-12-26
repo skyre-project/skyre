@@ -13,9 +13,9 @@ struct BGSCrimeGoldEvent {
     static SKD_METHOD __int64 CreateMembers();          // sub_1405320e0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    int64_t unk00;                           // 00
+    int64_t victimHandle;                    // 00  // src: FO4_PDB (confidence: high) BGSCrimeGoldEvent::hVictim (first handle written by the constructor in both games)
     int64_t faction;                         // 08  // src: FO4_PDB (confidence: medium) (BGSCrimeGoldEvent::pFaction)
-    int32_t goldValue;                       // 10  // src: GUESS (confidence: high) (story member GoldValue; caller passes the crime record's crimeGold to the constructor)
-    int32_t crimeType;                       // 14  // src: GUESS (confidence: high) (story member iCrimeType; caller passes the crime record's crimeType to the constructor)
+    int32_t goldAmount;                      // 10  // src: FO4_PDB (confidence: high) BGSCrimeGoldEvent::iGoldAmount (gold argument stored after the faction in the constructor)
+    int32_t crimeType;                       // 14  // src: FO4_PDB (confidence: high) BGSCrimeGoldEvent::iCrimeType (crime type argument stored last in the constructor)
 };
 static_assert(offsetof(BGSCrimeGoldEvent, crimeType) == 0x14, "BGSCrimeGoldEvent layout");

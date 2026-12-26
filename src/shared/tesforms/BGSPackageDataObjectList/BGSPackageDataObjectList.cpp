@@ -220,7 +220,7 @@ __int64 BGSPackageDataObjectList::Copy(void* apSource /* name src: FO4_PDB */) {
     BGSPackageDataObjectList* cast = (BGSPackageDataObjectList*)RTDynamicCast_a97da(apSource, 0, IPackageData_TypeDescriptor, BGSPackageDataObjectList_TypeDescriptor, 0);  // src: GUESS (medium)
     __int64 result = (__int64)cast;  // src: GUESS (medium)
     if (cast) {
-        BSTArray_CopyTo_52b80(&cast->objectListItem, (char*)&this->iterInterface);
+        BSTArray_CopyTo_52b80(&cast->array, (char*)&this->iterInterface);
         result = *(unsigned int*)&cast->radius;
         (*(unsigned int*)&outer->radius) = result;
     }
@@ -240,7 +240,7 @@ bool BGSPackageDataObjectList::Compare(void* apCompare /* name src: FO4_PDB */) 
             BGSPackageDataObjectList* matchB = (BGSPackageDataObjectList*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, BGSPackageDataObjectList_TypeDescriptor, 0);  // src: GUESS (medium)
             if (matchB) {
                 if (matchB->radius == (*(float*)&this->unk30) &&
-                    RTDynamicCast_52810(((Struct_140451710_this*)this)->unk18, &matchB->objectListItem, &flag))
+                    RTDynamicCast_52810(((Struct_140451710_this*)this)->unk18, &matchB->array, &flag))
                     return false;
             }
         }
@@ -305,7 +305,7 @@ void BGSPackageDataObjectList::GetDescription(Opaque_140451950_dst* dst /* src: 
     char* it = 0;  // src: GUESS (medium) current entry
     char* end;  // src: GUESS (medium) one past last entry
     if (count != 0) {
-        it = (char*)outer->objectListItem;
+        it = (char*)outer->array;
         end = it + (unsigned long long)count * 0x30;
     } else {
         end = 0;
@@ -339,7 +339,7 @@ char BGSPackageDataObjectList::Validate(Opaque_140451b00_context* arContext /* n
     unsigned int count = outer->unk30;  // src: GUESS (high)
     if (!count)
         return 0;
-    Struct_140451b00_entries* entries = (Struct_140451b00_entries*)*(char**)&outer->objectListItem;  // src: GUESS (high)
+    Struct_140451b00_entries* entries = (Struct_140451b00_entries*)*(char**)&outer->array;  // src: GUESS (high)
     char* entriesEnd = (char*)((Struct_140451b00_entries_el*)entries)[(unsigned long long)count].unk00;  // src: GUESS (high)
     if ((char*)entries == entriesEnd)
         return 0;
@@ -362,7 +362,7 @@ void* BGSPackageDataObjectList::AllocateLocation(void** handleSlot /* src: GUESS
     BGSAIWorldLocationRefRadius* result = nullptr;  // src: GUESS (medium)
     if (this->unk30 != 0) {
         RefGuard keepAlive(((char*)*handleSlot));  // src: GUESS (medium)
-        ObjectListItem* item = (ObjectListItem*)*reinterpret_cast<char**>((char*)&this->objectListItem);  // src: GUESS (low)
+        ObjectListItem* item = (ObjectListItem*)*reinterpret_cast<char**>((char*)&this->array);  // src: GUESS (low)
         RefGuard found;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(reinterpret_cast<unsigned*>((char*)&item->ref), &found.p);
         float scale = this->radius;  // src: GUESS (low)
@@ -393,7 +393,7 @@ char BGSPackageDataObjectList::IsRefAtLocation(Opaque_140451cf0_context* context
     TagScope_140451cf0 tagScope(0x73);  // src: GUESS (low)
     char refAtLocation = 0;  // src: GUESS (medium)
     if (this->unk30) {
-        ObjectListItem* obj = this->objectListItem;
+        ObjectListItem* obj = this->array;
         refAtLocation = ((char (*)(void*, void*, void*))(*(ObjectListItem_vtbl**)(obj))->IsRefAtLocation)(obj, context, ref);
     }
     return refAtLocation;  // src: GUESS (low)
@@ -405,7 +405,7 @@ long long BGSPackageDataObjectList::GetAcquireType() {
     SKD_FN(140451d90);
     try {
         if (this->unk30 != 0) {
-            ObjectListItem* item = this->objectListItem;  // src: GUESS (medium) (holds cached pointer at +0x18)
+            ObjectListItem* item = this->array;  // src: GUESS (medium) (holds cached pointer at +0x18)
             long long cached = (int64_t)item->object;  // src: GUESS (medium) (cached target, null until fetched)
             if (!cached) {
                 TESObjectREFR* smartPtr = 0;  // src: GUESS (medium) (out-param of GetSmartPointer, refcounted)
@@ -435,7 +435,7 @@ unsigned int BGSPackageDataObjectList::IsValidTarget(uintptr_t unusedA2 /* src: 
     uint32_t count = this->unk30;  // src: GUESS (medium) number of entries in the list
     for (uint32_t i = 0; i < count && foundIdx == 0xFFFFFFFF; ++i)  // src: GUESS (medium) loop index over entries
     {
-        ObjectListItem* base = this->objectListItem;  // src: GUESS (medium) start of the entry array
+        ObjectListItem* base = this->array;  // src: GUESS (medium) start of the entry array
         RefGuard_140451e30 guard;  // src: GUESS (medium) keeps the resolved reference alive for this iteration
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&((Struct_140451e30_ref_el*)(&base->ref))[(uintptr_t)i], &guard.p);
         bool match = (guard.p == (char*)apRef);  // src: GUESS (medium) entry resolves to the target
@@ -452,7 +452,7 @@ void BGSPackageDataObjectList::RemoveFirstEntry() {
     // count at +0x30 is kept as unsigned, matching the original comparisons and decrement
     if ((unsigned)this->unk30 == 0)
         return;
-    char* e = (char*)this->objectListItem;  // src: GUESS (medium)
+    char* e = (char*)this->array;  // src: GUESS (medium)
     if ((unsigned)this->unk30 == 1) {
         if (e) {
             // retail keeps the generic "destroy count elements" loop with count 1
@@ -466,7 +466,7 @@ void BGSPackageDataObjectList::RemoveFirstEntry() {
         }
     } else {
         ((PolymorphicObject*)e)->DeletingDtor(0);
-        BSTArrayBase_MoveItems(&this->unk30, (char*)this->objectListItem, 0, 1, (unsigned)this->unk30 - 1, 0x30);
+        BSTArrayBase_MoveItems(&this->unk30, (char*)this->array, 0, 1, (unsigned)this->unk30 - 1, 0x30);
         --*(unsigned*)&this->unk30;
     }
 }
@@ -478,7 +478,7 @@ __int64 BGSPackageDataObjectList::SaveGame(BGSSaveGameBuffer* saveBuffer /* src:
     // `this` is the IPackageData sub-object at +0x8 (retail: BGSPackageDataObjectList's vtable for IPackageData, slot 0x7); the object is `outer`
     BGSPackageDataObjectList* outer = reinterpret_cast<BGSPackageDataObjectList*>(reinterpret_cast<char*>(this) - 0x8);
     BGSPackageDataObjectList* self = this;
-    char** elementsSlot = (char**)&outer->objectListItem;  // src: GUESS (low)
+    char** elementsSlot = (char**)&outer->array;  // src: GUESS (low)
     unsigned long long count;  // src: GUESS (medium)
     u64 byteOffset = 0;  // src: GUESS (high)
     __int64 result;  // src: GUESS (medium)
@@ -507,11 +507,11 @@ long long BGSPackageDataObjectList::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer
     BGSPackageDataObjectList* outer = reinterpret_cast<BGSPackageDataObjectList*>(reinterpret_cast<char*>(this) - 0x8);
     BGSPackageDataObjectList* a1 = this;
     long long v4 = (unsigned int)BGSLoadGameBuffer_ReadVarCount(apLoadGameBuffer);
-    long long result = BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(&outer->objectListItem, v4);
+    long long result = BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(&outer->array, v4);
     if ((unsigned int)v4) {
         long long v6 = 0;
         do {
-            IPackageData* obj = (IPackageData*)(v6 + (char*)outer->objectListItem + 8);  // src: GUESS (confidence: medium) (read off the code: obj -> IPackageData)
+            IPackageData* obj = (IPackageData*)(v6 + (char*)outer->array + 8);  // src: GUESS (confidence: medium) (read off the code: obj -> IPackageData)
             result = ((long long (*)(void*, void*))(*(const IPackageData_vtbl**)obj)->LoadBuffer)(obj, apLoadGameBuffer);
             v6 += 0x30;
             --v4;
@@ -525,7 +525,7 @@ BGSPackageDataObjectList* BGSPackageDataObjectList::DeletingDtor(char flags /* s
     SKD_FN(140452610);
     (*(const BGSPackageDataObjectList_vtbl**)this) = (const BGSPackageDataObjectList_vtbl*)BGSPackageDataObjectList_vftable;
     this->unk08 = (int64_t)BGSPackageDataObjectList_vftable_IPackageData;
-    sub_140453100(&this->objectListItem);  // src: GUESS (low)
+    sub_140453100(&this->array);  // src: GUESS (low)
     // clear low tag bits of dataName
     *(uintptr_t*)&this->dataName &= ~(uintptr_t)3;
     (*(const BGSPackageDataObjectList_vtbl**)this) = (const BGSPackageDataObjectList_vtbl*)BGSNamedPackageData_IAITarget_vftable;
@@ -546,7 +546,7 @@ void** BGSPackageDataObjectList::Construct_1404531c0() {
     *(void**)this = BGSPackageDataObjectList_vftable;
     *(void**)&this->unk08 = BGSPackageDataObjectList_vftable_IPackageData;
     // Initialise the array-like member at +0x20 (BSTArray_DestroyElements per known names).
-    sub_140453100(&this->objectListItem);
+    sub_140453100(&this->array);
     // Clear the low two bits of the handle at +0x10.
     *(unsigned long long*)&this->dataName &= 0xFFFFFFFFFFFFFFFCull;
     *(void**)this = BGSNamedPackageData_IAITarget_vftable;
@@ -567,7 +567,7 @@ void* BGSPackageDataObjectList::GetObjectA(void* a2__p) {
     if ((unsigned int)this->unk30 == 0) {
         p = (const OutVal*)&BSUntypedPointerHandle_16_10_hNull;
     } else {
-        p = (const OutVal*)((Struct_140451d60_objectListItem*)this->objectListItem)->unk10;
+        p = (const OutVal*)((Struct_140451d60_objectListItem*)this->array)->unk10;
     }
     *a2 = *p;
     return a2;
@@ -579,7 +579,7 @@ uint32_t BGSPackageDataObjectList::IsValidTarget_140451e10() {
     SKD_FN(140451e10);
     if ((this->unk30) == 0)
         return 0xFFFFFFFFu;
-    return ((ObjectListItem*)(*(const char**)&this->objectListItem))->acquireType;
+    return ((ObjectListItem*)(*(const char**)&this->array))->acquireType;
 }
 
 // sub_140451f10  name: BGSPackageDataObjectList::GetHasFurtherTargets  // src: LE_MAP (by vtable slot, confidence: high: slot 0x8 of IAITarget; 3 of 3 other sourced functions in this slot have the name)
@@ -595,7 +595,7 @@ uint64_t BGSPackageDataObjectList::GetCount() {
     if ((uint32_t)(this->unk30) == 0)
         return 0;
 
-    ObjectListItem* obj = this->objectListItem;
+    ObjectListItem* obj = this->array;
     return ((uint64_t (*)(void*))(*(ObjectListItem_vtbl**)(obj))->GetCount_A)(obj);
 }
 

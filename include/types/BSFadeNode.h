@@ -141,9 +141,9 @@ struct BSFadeNode : public NiNode {
     float farDistSqr;                         // 12C  // src: FNV_XBOX_PDB +0x12C (old: unk12C)
     float currentFade;                        // 130
     uint32_t boundRadius;                     // 134  std::uint32_t  // src: FO4_PDB (confidence: medium) BSFadeNode::fBoundRadius (old: unk134)
-    uint32_t lastUpdateTime;                  // 138  std::uint32_t  // src: GUESS (confidence: medium) (stores the time from the NiUpdateData when fading is disabled)
+    uint32_t timeSinceUpdate;                 // 138  std::uint32_t  // src: FO4_PDB (confidence: high) BSFadeNode::fTimeSinceUpdate (takes the update time when fading is disabled in the same function)
     uint32_t frameCounter;                    // 13C  std::uint32_t  // src: FO4_PDB (confidence: high) BSFadeNode::iFrameCounter (old: unk13C)
-    float blendedTargetFade;                  // 140  // src: GUESS (confidence: medium) (steps toward a requested fade value and is copied to currentFade)
+    float previousMaxes;                      // 140  // src: FO4_PDB (confidence: high) BSFadeNode::fPreviousMaxA (set to 1 in Init and tracks the fade in UpdateFadeAmount in both games)
     float currentShaderLODLevel;              // 144  // src: FO4_PDB (confidence: high) BSFadeNode::fCurrentShaderLODLevel (old: unk144)
     uint32_t previousShaderLODLevel;          // 148  std::uint32_t  // src: FO4_PDB (confidence: medium) BSFadeNode::fPreviousShaderLODLevel (old: unk148)
     float meshLODFadeAmount;                  // 14C  // src: GUESS (confidence: medium) (0 to 1 progress stepped by the mesh LOD fade time in DetermineMeshLODLevel)
@@ -214,9 +214,9 @@ static_assert(offsetof(BSFadeNode, fadeNodeMinNearDistance) == 0x128, "BSFadeNod
 static_assert(offsetof(BSFadeNode, farDistSqr) == 0x12C, "BSFadeNode layout");
 static_assert(offsetof(BSFadeNode, currentFade) == 0x130, "BSFadeNode layout");
 static_assert(offsetof(BSFadeNode, boundRadius) == 0x134, "BSFadeNode layout");
-static_assert(offsetof(BSFadeNode, lastUpdateTime) == 0x138, "BSFadeNode layout");
+static_assert(offsetof(BSFadeNode, timeSinceUpdate) == 0x138, "BSFadeNode layout");
 static_assert(offsetof(BSFadeNode, frameCounter) == 0x13C, "BSFadeNode layout");
-static_assert(offsetof(BSFadeNode, blendedTargetFade) == 0x140, "BSFadeNode layout");
+static_assert(offsetof(BSFadeNode, previousMaxes) == 0x140, "BSFadeNode layout");
 static_assert(offsetof(BSFadeNode, currentShaderLODLevel) == 0x144, "BSFadeNode layout");
 static_assert(offsetof(BSFadeNode, previousShaderLODLevel) == 0x148, "BSFadeNode layout");
 static_assert(offsetof(BSFadeNode, meshLODFadeAmount) == 0x14C, "BSFadeNode layout");

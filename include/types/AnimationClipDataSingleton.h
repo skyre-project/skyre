@@ -27,7 +27,7 @@ struct AnimationClipDataSingleton : public BSTSingletonSDM {
     // flat union member was: const AnimationClipDataSingleton_vtbl* vtbl;  // classhdr: vtable access
 
     unsigned char _pad_8[0x8];
-    clib::BSTScatterTable projects;           // 10  BSTScatterTable  // src: GUESS (confidence: high) (table keyed by project name that AddProject fills and the getters search)
+    clib::BSTScatterTable clipGeneratorData;  // 10  BSTScatterTable  // src: FO4_PDB (confidence: medium) AnimationClipDataSingleton::mClipGeneratorData (first name keyed table set up in the constructor, holds per project data)
     clib::BSTArray<void> emptyFilenames;      // 40  BSTArray<void>  // src: GUESS (confidence: medium) (array returned when the project lookup fails; nothing shown fills it)
 
     // ---- class methods (classhdr.py) ----
@@ -41,5 +41,5 @@ struct AnimationClipDataSingleton : public BSTSingletonSDM {
 };
 
 static_assert(sizeof(AnimationClipDataSingleton) == 0x58, "AnimationClipDataSingleton layout");
-static_assert(offsetof(AnimationClipDataSingleton, projects) == 0x10, "AnimationClipDataSingleton layout");
+static_assert(offsetof(AnimationClipDataSingleton, clipGeneratorData) == 0x10, "AnimationClipDataSingleton layout");
 static_assert(offsetof(AnimationClipDataSingleton, emptyFilenames) == 0x40, "AnimationClipDataSingleton layout");

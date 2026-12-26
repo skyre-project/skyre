@@ -98,8 +98,8 @@ struct BSFogProperty : public NiFogProperty {
     uint64_t unk60;                           // 60  std::uint64_t
     uint64_t unk68;                           // 68  std::uint64_t
     uint64_t unk70;                           // 70  std::uint64_t
-    uint64_t unk78;                           // 78  std::uint64_t
-    float unk80;                              // 80
+    uint64_t waterColorR;                     // 78  std::uint64_t  // src: FO4_PDB (confidence: high) BSFogProperty::kWaterColor.r (receives the sky water colour after the water distances in Atmosphere Update)
+    float waterColorB;                        // 80  // src: FO4_PDB (confidence: high) BSFogProperty::kWaterColor.b (third colour part written from the sky right after the first two)
     float power;                              // 84
     float clamp;                              // 88
     uint32_t pad8C;                           // 8C  std::uint32_t
@@ -130,8 +130,8 @@ static_assert(offsetof(BSFogProperty, unk5C) == 0x5C, "BSFogProperty layout");
 static_assert(offsetof(BSFogProperty, unk60) == 0x60, "BSFogProperty layout");
 static_assert(offsetof(BSFogProperty, unk68) == 0x68, "BSFogProperty layout");
 static_assert(offsetof(BSFogProperty, unk70) == 0x70, "BSFogProperty layout");
-static_assert(offsetof(BSFogProperty, unk78) == 0x78, "BSFogProperty layout");
-static_assert(offsetof(BSFogProperty, unk80) == 0x80, "BSFogProperty layout");
+static_assert(offsetof(BSFogProperty, waterColorR) == 0x78, "BSFogProperty layout");
+static_assert(offsetof(BSFogProperty, waterColorB) == 0x80, "BSFogProperty layout");
 static_assert(offsetof(BSFogProperty, power) == 0x84, "BSFogProperty layout");
 static_assert(offsetof(BSFogProperty, clamp) == 0x88, "BSFogProperty layout");
 static_assert(offsetof(BSFogProperty, pad8C) == 0x8C, "BSFogProperty layout");

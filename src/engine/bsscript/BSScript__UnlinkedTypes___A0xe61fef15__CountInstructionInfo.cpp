@@ -40,16 +40,16 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 int BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo::sub_1414dbac0(int opcode /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
     SKD_FN(1414dbac0);
     BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo* self /* src: GUESS (high) */ = this;
-    unsigned bits = self->bitCount + 6;  // src: GUESS (medium) -- running bit total
-    self->fixedArgumentCount = count;
-    self->bitCount = bits;
-    self->argumentIndex = 0;
+    unsigned bits = self->numInstructionBits + 6;  // src: GUESS (medium) -- running bit total
+    self->numOutputArgs = count;
+    self->numInstructionBits = bits;
+    self->curArg = 0;
     if (opcode >= 0x14) {
         if (opcode <= 0x16) {
             ++(((Struct_1414dbac0_self*)self)->unk0C);
-            self->fixedArgumentCount = count - 1;
+            self->numOutputArgs = count - 1;
         } else if (opcode <= 0x19) {
-            self->bitCount = bits + 9;
+            self->numInstructionBits = bits + 9;
             return 1;
         }
     }
@@ -60,13 +60,13 @@ int BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo::sub_1414dbac0(i
 // sub_1414dbb10: conditionally accumulate sub_1414a29f0 result into a1[2], bump a1[5], return 1
 long long BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo::sub_1414dbb10(void* ctx /* src: GUESS (low) */) {
     SKD_FN(1414dbb10);
-    unsigned int index = this->argumentIndex;  // src: GUESS (low)
-    if (index < this->fixedArgumentCount) {
-        // accumulate only while the index is below the limit in this->fixedArgumentCount
-        this->bitCount += (unsigned int)BSScript_ByteCode_Argument_GetBitStreamSize(ctx, this->unk18, this->unk1C);
-        index = this->argumentIndex;
+    unsigned int index = this->curArg;  // src: GUESS (low)
+    if (index < this->numOutputArgs) {
+        // accumulate only while the index is below the limit in this->numOutputArgs
+        this->numInstructionBits += (unsigned int)BSScript_ByteCode_Argument_GetBitStreamSize(ctx, this->localVarBitCount, this->memberVarBitCount);
+        index = this->curArg;
     }
-    this->argumentIndex = index + 1;
+    this->curArg = index + 1;
     return 1;
 }
 

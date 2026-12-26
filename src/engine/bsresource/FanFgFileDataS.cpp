@@ -16,7 +16,7 @@ extern "C" void operator_delete_sized(void* p, unsigned long long bytes);
 void FanFgFileDataS::Destruct_14042b240() {
     SKD_FN(14042b240);
     FanFgFileDataS* self = this;
-    char* begin = (char*)self->unkA0;  // src: GUESS (medium) vector begin pointer at +0xa0
+    char* begin = (char*)self->detailTexJpeg;  // src: GUESS (medium) vector begin pointer at +0xa0
     if (begin) {
         unsigned long long bytes = (char*)self->unkB0 - begin;  // src: GUESS (medium) end minus begin
         char* alloc = begin;  // src: GUESS (medium) pointer actually handed to the free routine
@@ -27,10 +27,10 @@ void FanFgFileDataS::Destruct_14042b240() {
             if ((unsigned long long)(begin - alloc) - 8 > 0x1f) _invalid_parameter_noinfo_noreturn();
         }
         operator_delete_sized(alloc, bytes);
-        self->unkA0 = 0;
+        self->detailTexJpeg = 0;
         self->unkA8 = 0;
         self->unkB0 = 0;
     }
-    sub_14042b140(&self->unk88);
-    CRT_EHVectorDestructorIterator(&self->unk08, 0x20, 4, (void (*)(void*))ReleaseContainerBuffer);
+    sub_14042b140(&self->residualCtrls);
+    CRT_EHVectorDestructorIterator(&self->coord, 0x20, 4, (void (*)(void*))ReleaseContainerBuffer);
 }

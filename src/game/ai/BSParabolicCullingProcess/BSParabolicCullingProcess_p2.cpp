@@ -57,7 +57,7 @@ void BSParabolicCullingProcess::SetCamera(NiCamera* cam /* src: GUESS (medium) *
     *(int*)&this->lightPosition.y = ((Struct_141586c90_world*)(&cam->world))->unk28;
     *(int*)&this->lightPosition.z = ((Struct_141586c90_world*)(&cam->world))->unk2C;
     this->lightRadius = radius;
-    this->unk301F8 = radius;
+    this->cameraRadius = radius;
     this->planes.activePlanes = 0;
 }
 

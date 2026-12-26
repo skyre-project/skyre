@@ -12,6 +12,6 @@ struct Scaleform__GFx__LoadProcess {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x3E8];
-    char* unk3E8;                            // 3E8
+    char* altStream;                         // 3E8  // src: FO4_PDB (confidence: high) LoadProcess::pAltStream (used when set, else the built-in process info, when reading a colour)
 };
-static_assert(offsetof(Scaleform__GFx__LoadProcess, unk3E8) == 0x3E8, "Scaleform__GFx__LoadProcess layout");
+static_assert(offsetof(Scaleform__GFx__LoadProcess, altStream) == 0x3E8, "Scaleform__GFx__LoadProcess layout");

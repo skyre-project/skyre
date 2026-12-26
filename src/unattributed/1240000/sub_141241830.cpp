@@ -15,5 +15,5 @@ extern "C" bool sub_141241830(PathSmootherAddNodeForWaterPath* self /* src: GUES
     BSScrapArray_Insert_44110(obj, 0, obj->startLocation);
     BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(obj, obj->endLocation);
     return GenerateLocationsAndTangents(obj, obj->outNodes, obj->unitDelta,
-                                        obj->maxDistanceFromNavmesh, obj->unk38);
+                                        obj->maxDistanceFromNavmesh, obj->actorRadius);
 }

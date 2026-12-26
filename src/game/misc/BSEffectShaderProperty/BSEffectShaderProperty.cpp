@@ -491,7 +491,7 @@ BSEffectShaderProperty* BSEffectShaderProperty::Construct_141529a00() {
         this->Construct();
     } catch (...) { throw; }
     (*(void**)this) = vtbl_141b40608;
-    this->unk88 = nullptr;
+    this->externalEmitColor = nullptr;
     this->shadowMapRenderPassList = 0;
     this->unk98 = 0;
     // SetMaterial(this, DAT_1434866e0, 0) -- sub_1414e8000 is BSShaderProperty::SetMaterial

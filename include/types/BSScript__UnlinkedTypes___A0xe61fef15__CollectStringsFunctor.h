@@ -14,7 +14,7 @@ struct BSScript__UnlinkedTypes___A0xe61fef15__CollectStringsFunctor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSScript__UnlinkedTypes___A0xe61fef15__CollectStringsFunctor(); // slot 000 (no vtable struct)
 
-    void* stringTable;                        // 08  // src: GUESS (confidence: high) (every string argument of an instruction is added to this table)
+    void* stringTable;                        // 08  // src: FO4_PDB (confidence: medium) CollectStringsFunctor::rStringTable (table that receives every string argument; same position and size)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int sub_1414dbfd0(unsigned* mode /* src: GUESS (medium) */); // sub_1414dbfd0

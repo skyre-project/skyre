@@ -39,7 +39,7 @@ struct BGSWaterCollisionManager__BGSWaterUpdateI {
     unsigned char _pad_C[0x4];
     clib::BSTArray<void> unk10;               // 10  BSTArray<void>
     int64_t next;                             // 28  std::int64_t  // src: GUESS (confidence: high) (links the global list of water updaters; walked, spliced and pushed at the head)
-    void* waterType;                          // 30  // src: GUESS (confidence: high) (passed to SetCurrentWaterType, and its image space sets the underwater data)
+    void* waterType;                          // 30  // src: FO4_PDB (confidence: high) BGSWaterUpdateI::pWaterType (water type used to set the current water in Add in both games)
     void* unk38;                              // 38
 
     // ---- class methods (classhdr.py) ----

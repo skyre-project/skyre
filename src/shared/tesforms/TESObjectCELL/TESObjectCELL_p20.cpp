@@ -739,7 +739,7 @@ void* TESObjectCELL::GetActiveDataPtr() {
     if ((*(char*)&this->cellFlags & 1) != 0)
         return (char*)(*(BGSLightingTemplate**)&this->loadedData) + 0xD0;
     else
-        return *(void**)&((LOADED_CELL_DATA*)(*(LOADED_CELL_DATA**)&this->worldSpace))->unk140;
+        return *(void**)&((LOADED_CELL_DATA*)(*(LOADED_CELL_DATA**)&this->worldSpace))->decalRefsSize;
 }
 
 // sub_1402d9f10  name: TESObjectCELL::AddWaterRef  // src: FO4_PDB (?AddWaterRef@TESObjectCELL@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.3, 3.1 above the next one)

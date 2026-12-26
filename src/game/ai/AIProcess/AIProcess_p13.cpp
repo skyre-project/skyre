@@ -3820,7 +3820,7 @@ void AIProcess::ProcessSleep_High(Actor* actor) {
 
     if ((a2->actorState1.lifeState & 0x3C000) == 0x1C000) {
         BSFaceGenAnimationData* fg = a2->GetFaceGenAnimationData();
-        if (fg && fg->isDead == 0) {
+        if (fg && fg->dead == 0) {
             fg->ToggleCompositeEffect(1, 0);
         }
     }
@@ -4545,7 +4545,7 @@ void AIProcess::SaveCharController(BGSSaveGameBuffer* a2) {
 
     SaveDataEndian(a2, &charCtrl->outVelocity, 0x10, 4, 0);
     SaveDataEndian(a2, &charCtrl->initialVelocity, 0x10, 4, 0);
-    SaveDataEndian(a2, &charCtrl->linearVelocity, 0xC, 4, 0);
+    SaveDataEndian(a2, &charCtrl->cachedLinearVelocityX, 0xC, 4, 0);
 
     NiPoint3_1407287b0 pt2;
     __m128 v17_2;
@@ -5045,12 +5045,12 @@ void AIProcess::UpdateMiddleHigh_14072bb00(Actor* actor) {
 
     DWORD tick = GetTickCount();
     MiddleHighProcessData* middleHighProcessData = this->middleHigh;
-    uint64_t nextTick = middleHighProcessData ? middleHighProcessData->tickCount : 0xFFFFFFFFULL;
+    uint64_t nextTick = middleHighProcessData ? middleHighProcessData->nextExtraArrow3DUpdate : 0xFFFFFFFFULL;
     if ((uint64_t)tick >= nextTick) {
         Actor_UpdateExtraArrows3D(actor, false);
         MiddleHighProcessData* middleHigh = this->middleHigh;
         if (middleHigh)
-            middleHigh->tickCount = (uint32_t)(tick + 1000);
+            middleHigh->nextExtraArrow3DUpdate = (uint32_t)(tick + 1000);
     }
 }
 

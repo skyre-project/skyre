@@ -31,13 +31,13 @@ void MovementPlannerArbiter::Destruct() {
         this->registerInterface = 0;
     }
     // refcount at +8: the release that drops it to zero destroys the object (vslot 0, flag 1)
-    MovementArbitrationMaxWeightParameters* maxWeightParams = this->movementArbitrationMaxWeightParameters;  // src: GUESS (low)
+    MovementArbitrationMaxWeightParameters* maxWeightParams = this->parametersArbitrationScheme;  // src: GUESS (low)
     if (maxWeightParams && _InterlockedExchangeAdd((volatile long*)&maxWeightParams->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(MovementArbitrationMaxWeightParameters_vtbl**)(maxWeightParams))->vf0)(maxWeightParams, 1);
-    MovementArbitrationMaxWeightPoint* maxWeightPoint = this->movementArbitrationMaxWeightPoint;  // src: GUESS (low)
+    MovementArbitrationMaxWeightPoint* maxWeightPoint = this->angleArbitrationScheme;  // src: GUESS (low)
     if (maxWeightPoint && _InterlockedExchangeAdd((volatile long*)&maxWeightPoint->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(MovementArbitrationMaxWeightPoint_vtbl**)(maxWeightPoint))->vf0)(maxWeightPoint, 1);
-    MovementArbitrationVectorAdd* vectorAdd = this->movementArbitrationVectorAdd;  // src: GUESS (low)
+    MovementArbitrationVectorAdd* vectorAdd = this->translationArbitrationScheme;  // src: GUESS (low)
     if (vectorAdd && _InterlockedExchangeAdd((volatile long*)&vectorAdd->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(MovementArbitrationVectorAdd_vtbl**)(vectorAdd))->vf0)(vectorAdd, 1);
     if (*(void**)&this->agentsA) {

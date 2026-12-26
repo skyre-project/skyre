@@ -1815,13 +1815,13 @@ struct Furniture {
         return true;
     }
 
-    struct Idles {                              // of MiddleHighProcessData::animationSets
+    struct Idles {                              // of MiddleHighProcessData::subGraphHandles
         unsigned char unk00[0x80];
         unsigned long long next;                // the idle to be played
         unsigned char unk88[0x10];
         unsigned int unk98;                     // it plays
     };
-    __forceinline const Idles* CurrentIdles() const { return (const Idles*)process->middleHigh->animationSets.data; }
+    __forceinline const Idles* CurrentIdles() const { return (const Idles*)process->middleHigh->subGraphHandles.data; }
     __forceinline bool PlayAnimation() const {
         const TESFurniture* const base = TESObjectREFR_IsFurniture_ffa40((char*)reference) ? *(TESFurniture* const*)&reference->data.objectReference : nullptr;
         const bool hasKeyword = base && ((TESFurniture*)base)->HasRequiredKeyword();
@@ -1829,7 +1829,7 @@ struct Furniture {
         return PlayFurnitureAnimation((char*)process, (char*)actor, hasKeyword, (char*)&data->furniturePathPoint,
             *(const float*)&data->currentFurnitureSubgraphID,
                                         // PlayFurnitureAnimation
-                                        *(const long long*)&data->furnitureIdle, (long long)data->animationSets.data + offsetof(Idles, next));
+                                        *(const long long*)&data->furnitureIdle, (long long)data->subGraphHandles.data + offsetof(Idles, next));
     }
     __forceinline bool TryStart() const {
         SpinLockScope lock((unsigned*)&process->middleHigh->lock);

@@ -1210,7 +1210,7 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
                 WeaponAnimationLoadedCallback* mem = (WeaponAnimationLoadedCallback*)MMAlloc(0x28);
                 Struct_1406f9370_cb* cb = nullptr;
                 if (mem) {
-                    char* b8 = ((char*)this->middleHigh->animationSets.data);
+                    char* b8 = ((char*)this->middleHigh->subGraphHandles.data);
                     cb = (Struct_1406f9370_cb*)WeaponAnimationLoadedCallback_ctor(mem, this, a2, b8 + 0x20);
                 }
                 MiddleHighProcessData* p8 = this->middleHigh;
@@ -1243,7 +1243,7 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
 
                 Struct_1406f9370_cb* cb = (Struct_1406f9370_cb*)MMAlloc(0x58);
                 if (cb) {
-                    char* b8 = ((char*)this->middleHigh->animationSets.data);
+                    char* b8 = ((char*)this->middleHigh->subGraphHandles.data);
                     char* p455 = (char*)&this->high->pickNewIdle;
                     cb->unk08 = 0;
                     *(void**)cb = vtbl_141921640;
@@ -1316,7 +1316,7 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
 
             unsigned idxloop = 3;
             MiddleHighProcessData* p8_loop = this->middleHigh;
-            if (p8_loop->animationSets.size > 3u) {
+            if (p8_loop->subGraphHandles.size > 3u) {
                 do {
                     IAnimationSetCallbackFunctor* cbArg = nullptr;
                     bool hasCb = false;
@@ -1330,7 +1330,7 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
                         cbArg = (IAnimationSetCallbackFunctor*)p8_loop->instantInteractionCallback;
                         hasCb = (cbArg != nullptr);
                     }
-                    void** slotPtr = (void**)((Struct_1406f9370_data_el*)p8_loop->animationSets.data)[(uint64_t)idxloop].unk00;
+                    void** slotPtr = (void**)((Struct_1406f9370_data_el*)p8_loop->subGraphHandles.data)[(uint64_t)idxloop].unk00;
                     if (hasCb) {
                         BGSAnimationSystemUtils_LoadAnimationSet_dac80(a3, idxloop, cbArg, &p8_loop->lock, slotPtr, false);
                     } else {
@@ -1338,7 +1338,7 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
                     }
                     ++idxloop;
                     p8_loop = this->middleHigh;
-                } while (idxloop < p8_loop->animationSets.size);
+                } while (idxloop < p8_loop->subGraphHandles.size);
             }
 
             HighProcessData* p10_idle = this->high;
@@ -1422,7 +1422,7 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
             int infoId = 0;
             a3->ReadTag3(&infoId);
             p10_2->unk270 = RTDynamicCast_a97da(TESForm_GetFormByNumericID(infoId), 0, desc_1420db9f8, desc_1420de310, 0);
-            a3->LoadDataEndian(&this->high->forceGreet, 1u);
+            a3->LoadDataEndian(&this->high->forceGreeting, 1u);
             a3->LoadDataEndian(&this->high->queuedActivation, 1u);
         }
 

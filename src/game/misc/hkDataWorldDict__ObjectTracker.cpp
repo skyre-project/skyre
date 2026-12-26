@@ -160,12 +160,12 @@ void hkDataWorldDict__ObjectTracker::getTrackedStructArrays(void* a2__p, unsigne
     hkDataWorldDict__ObjectTracker* object /* src: GUESS (low) */ = this;
     Opaque_140c60fb0_a2* a2 = (Opaque_140c60fb0_a2*)a2__p;
     ArrData* a4 = (ArrData*)a4__p;
-    int idx = sub_140c60ae0(&object->unkA8, a2);
+    int idx = sub_140c60ae0(&object->arraysFromClass, a2);
     if (idx != -1) {
         do {
-            Node* base = (Node*)object->unkA8;
+            Node* base = (Node*)object->arraysFromClass;
             a4->push_back(base[idx].val);
-            idx = ((Node*)object->unkA8)[idx].next;
+            idx = ((Node*)object->arraysFromClass)[idx].next;
         } while (idx != -1);
     }
     if (baseClass) {
@@ -204,7 +204,7 @@ void hkDataWorldDict__ObjectTracker::removeClassContent(char* a2) {
         } while (idx != -1);
     }
 
-    long long* mapPtr = &a1->unk50;
+    long long* mapPtr = &a1->objectsFromClass;
     int cur = sub_140c60af0((char*)mapPtr, (char*)key);
     if (cur != -1) {
         ArrData_140c61d60 arr;
@@ -248,8 +248,8 @@ void hkDataWorldDict__ObjectTracker::removeClassContent(char* a2) {
             do {
                 Opaque_140c61d60_data* data = (Opaque_140c61d60_data*)arr.data;
                 Struct_140c61d60_obj* obj = (Struct_140c61d60_obj*)*(char**)((char*)data + off);
-                if ((char*)a1->unk48 == (char*)obj)
-                    a1->unk48 = 0;
+                if ((char*)a1->topLevelObject == (char*)obj)
+                    a1->topLevelObject = 0;
                 obj = (Struct_140c61d60_obj*)*(char**)((char*)data + off);
                 if (obj->unk0A > 0) {
                     void* stream[4];
@@ -368,10 +368,10 @@ __int64 hkDataWorldDict__ObjectTracker::retrackRenamedClass(__int64 oldName /* n
     else
         trackedClass = 0;
     if (newName) {
-        v3 = (__int64)hkCachedHashMap_getWithDefault(&object->unk78, (void*)newName, 0);
+        v3 = (__int64)hkCachedHashMap_getWithDefault(&object->interns, (void*)newName, 0);
         if (!v3) {
             v3 = (__int64)hkString_strDup_a5e80((void*)newName);
-            hkCachedHashMap_insert_b5b10(&object->unk78, (const char*)v3, (void*)v3);
+            hkCachedHashMap_insert_b5b10(&object->interns, (const char*)v3, (void*)v3);
         }
     }
     if (oldName != v3) {
@@ -391,7 +391,7 @@ int hkDataWorldDict__ObjectTracker::retractCastedObject(char* obj /* name src: F
     SKD_FN(140c628b0);
     hkDataWorldDict__ObjectTracker* a1 = this;
     Opaque_140c628b0_v9* object;
-    char* unk50 = (char*)&a1->unk50;
+    char* unk50 = (char*)&a1->objectsFromClass;
     unsigned long long v6 = (unsigned long long)((hkDataObjectDict*)obj)->getClass();
     int result = ((int (*)(char*, unsigned long long))sub_140c60af0)(unk50, v6);
     long long entryOffset = 0;

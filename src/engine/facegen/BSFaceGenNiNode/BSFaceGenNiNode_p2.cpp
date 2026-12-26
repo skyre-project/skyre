@@ -153,7 +153,7 @@ void BSFaceGenNiNode::UpdateFaceGenAnimation(char* updateRecord /* src: GUESS (h
         faceGen->isUpdatePending = 0;
         changed = BSFaceGenAnimationData_Update_24ae0(faceGen, appTimer_2, 1);
     } else {
-        changed = faceGen->hasChanged;
+        changed = faceGen->changedLastUpdate;
     }
 
     Actor* actor = 0;  // src: GUESS (high) (resolved from actor handle) [retyped actor -> Actor: GUESS (confidence: medium), read off the code]

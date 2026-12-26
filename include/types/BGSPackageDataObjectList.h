@@ -60,7 +60,7 @@ struct BGSPackageDataObjectList : public BGSNamedPackageData {
     int64_t unk08;                            // 08  std::int64_t
     clib::BSFixedString dataName;             // 10  BSFixedString  // src: GUESS (confidence: medium) (string read from the BNAM chunk, its low two bits hold flags)
     BGSPackageDataObjectList* iterInterface;  // 18  (run time: BGSPackageDataObjectList)  // src: FO4_PDB +0x18 (old: unk18)
-    ObjectListItem* objectListItem;           // 20  (run time: ObjectListItem)  // src: GUESS (confidence: medium) +0x20 (old: unk20)
+    ObjectListItem* array;                    // 20  (run time: ObjectListItem)  // src: FO4_PDB (confidence: high) BGSPackageDataObjectList::Array (first item used by GetAcquireType, GetCount and IsRefAtLocation)
     unsigned char _pad_28[0x8];
     int32_t unk30;                            // 30  std::int32_t
     unsigned char _pad_34[0x4];
@@ -96,6 +96,6 @@ static_assert(sizeof(BGSPackageDataObjectList) == 0x40, "BGSPackageDataObjectLis
 static_assert(offsetof(BGSPackageDataObjectList, unk08) == 0x08, "BGSPackageDataObjectList layout");
 static_assert(offsetof(BGSPackageDataObjectList, dataName) == 0x10, "BGSPackageDataObjectList layout");
 static_assert(offsetof(BGSPackageDataObjectList, iterInterface) == 0x18, "BGSPackageDataObjectList layout");
-static_assert(offsetof(BGSPackageDataObjectList, objectListItem) == 0x20, "BGSPackageDataObjectList layout");
+static_assert(offsetof(BGSPackageDataObjectList, array) == 0x20, "BGSPackageDataObjectList layout");
 static_assert(offsetof(BGSPackageDataObjectList, unk30) == 0x30, "BGSPackageDataObjectList layout");
 static_assert(offsetof(BGSPackageDataObjectList, radius) == 0x38, "BGSPackageDataObjectList layout");

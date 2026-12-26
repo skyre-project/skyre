@@ -32,11 +32,11 @@ struct NavMeshSearchMultipleGoals : public BSNavmeshSearch {
 
     // flat union member was: const NavMeshSearchMultipleGoals_vtbl* vtbl;  // classhdr: vtable access
 
-    uint64_t goalKeys;                        // 1B0  std::uint64_t  // src: GUESS (confidence: high) (scrap array holding one navmesh and triangle key for each goal)
-    void* goalKeyData;                        // 1B8  // src: GUESS (confidence: high) (element buffer of that array, searched by IsGoalNode)
-    uint32_t unk1C0;                          // 1C0  std::uint32_t
+    uint64_t goalNodeKeys;                    // 1B0  std::uint64_t  // src: FO4_PDB (confidence: high) NavMeshSearchMultipleGoals::GoalNodeKeys (scrap array of goal keys, built and freed by the same functions)
+    void* goalNodeKeysBuffer;                 // 1B8  // src: FO4_PDB (confidence: high) NavMeshSearchMultipleGoals::GoalNodeKeys.pBuffer (element buffer of the goal key array)
+    uint32_t goalNodeKeysAllocSize;           // 1C0  std::uint32_t  // src: FO4_PDB (confidence: high) NavMeshSearchMultipleGoals::GoalNodeKeys.uiAllocSize (zeroed with the buffer in the constructor, as the array capacity)
     unsigned char _pad_1C4[0x4];
-    int32_t goalKeyCount;                     // 1C8  std::int32_t  // src: GUESS (confidence: high) (count of packed goal triangle keys that IsGoalNode loops over)
+    int32_t goalNodeKeysSize;                 // 1C8  std::int32_t  // src: FO4_PDB (confidence: high) NavMeshSearchMultipleGoals::GoalNodeKeys.iSize (element count of the goal key array)
     unsigned char _pad_1CC[0x4];
     uint32_t firstGoalNodeFound;              // 1D0  std::uint32_t  // src: FNV_XBOX_PDB +0x1D0 (old: unk1D0)
     unsigned char _pad_1D4[0x4];
@@ -85,10 +85,10 @@ static_assert(offsetof(NavMeshSearchMultipleGoals, unk188) == 0x188, "NavMeshSea
 static_assert(offsetof(NavMeshSearchMultipleGoals, unk190) == 0x190, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, unk194) == 0x194, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, unk198) == 0x198, "NavMeshSearchMultipleGoals layout");
-static_assert(offsetof(NavMeshSearchMultipleGoals, navmeshSearchFilters) == 0x1A0, "NavMeshSearchMultipleGoals layout");
+static_assert(offsetof(NavMeshSearchMultipleGoals, filters) == 0x1A0, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, preferredTriangleMultiplier) == 0x1A8, "NavMeshSearchMultipleGoals layout");
-static_assert(offsetof(NavMeshSearchMultipleGoals, goalKeys) == 0x1B0, "NavMeshSearchMultipleGoals layout");
-static_assert(offsetof(NavMeshSearchMultipleGoals, goalKeyData) == 0x1B8, "NavMeshSearchMultipleGoals layout");
-static_assert(offsetof(NavMeshSearchMultipleGoals, unk1C0) == 0x1C0, "NavMeshSearchMultipleGoals layout");
-static_assert(offsetof(NavMeshSearchMultipleGoals, goalKeyCount) == 0x1C8, "NavMeshSearchMultipleGoals layout");
+static_assert(offsetof(NavMeshSearchMultipleGoals, goalNodeKeys) == 0x1B0, "NavMeshSearchMultipleGoals layout");
+static_assert(offsetof(NavMeshSearchMultipleGoals, goalNodeKeysBuffer) == 0x1B8, "NavMeshSearchMultipleGoals layout");
+static_assert(offsetof(NavMeshSearchMultipleGoals, goalNodeKeysAllocSize) == 0x1C0, "NavMeshSearchMultipleGoals layout");
+static_assert(offsetof(NavMeshSearchMultipleGoals, goalNodeKeysSize) == 0x1C8, "NavMeshSearchMultipleGoals layout");
 static_assert(offsetof(NavMeshSearchMultipleGoals, firstGoalNodeFound) == 0x1D0, "NavMeshSearchMultipleGoals layout");

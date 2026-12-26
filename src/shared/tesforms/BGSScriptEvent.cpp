@@ -61,7 +61,7 @@ void* BGSScriptEvent::Construct_1405303c0(BGSKeyword* apKeyword /* name src: FO4
     unsigned handleA;  // src: GUESS (medium)
     unsigned handleB;  // src: GUESS (medium)
     unsigned tmpHandle;  // src: GUESS (medium)
-    record->refHandles = 0;
+    record->ref1Handle = 0;
     record->keyword = (long long)apKeyword;
     record->location = (long long)apLocation;
     // Null or ref-counted refs get a freshly created handle; others share the default handle.
@@ -71,7 +71,7 @@ void* BGSScriptEvent::Construct_1405303c0(BGSKeyword* apKeyword /* name src: FO4
     } else {
         handleA = BSUntypedPointerHandle_16_10_hNull;
     }
-    *(unsigned int*)&record->refHandles = handleA;
+    *(unsigned int*)&record->ref1Handle = handleA;
     if (!apRef2 || (apRef2->_refCount & 0x3FF) != 0) {
         CreateRefHandle(&apRef2, apRef2);  // CreateRefHandle
         handleB = *(unsigned*)&apRef2;

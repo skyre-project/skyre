@@ -134,16 +134,16 @@ LABEL_11: {
     }
     unsigned divisor = this->stream->minPacketSize;  // src: GUESS (low) (alignment divisor)
     unsigned bucketSize = size + 2 * divisor - size % divisor;  // src: GUESS (medium) (rounded allocation size)
-    this->audioBufferSize = bucketSize;  // src: GUESS (confidence: medium) (read off the code: member BSXAudio2DataSrc members audioBufferSize (uint32_t) and unk80 (uint64_t))
+    this->asyncBufferBufferSize = bucketSize;  // src: GUESS (confidence: medium) (read off the code: member BSXAudio2DataSrc members audioBufferSize (uint32_t) and unk80 (uint64_t))
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    (*(void**)&this->audioBuffer) = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bucketSize, 0, false);
+    (*(void**)&this->asyncBufferPacketBuffer) = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bucketSize, 0, false);
 
     BSResource__AsyncStream* owner = this->stream;  // src: GUESS (low) (object whose vtbl+0x38 is invoked)
     int ret;  // src: GUESS (low) (return from vtbl+0x38)
     if (*(char*)&owner->flags & 1)
         ret = 8;
     else
-        ret = ((int (*)(char*, char*, unsigned int, int))(*(const BSResource__AsyncStream_vtbl**)owner)->DoStartPacketAlignedBufferedRead)((char*)owner, (char*)&this->unk80, size, 0);
+        ret = ((int (*)(char*, char*, unsigned int, int))(*(const BSResource__AsyncStream_vtbl**)owner)->DoStartPacketAlignedBufferedRead)((char*)owner, (char*)&this->asyncBufferResultOffset, size, 0);
     result = ret == 0;
 }
 

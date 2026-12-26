@@ -31,14 +31,14 @@ struct TagScope {
 extern "C" bhkCharacterPointCollector* sub_1403ffd00(bhkCharacterPointCollector* self, char flags) {
     {
         TagScope tag(0x34);
-        NiRefObject* unk220 = (NiRefObject*)self->unk220;
+        NiRefObject* unk220 = (NiRefObject*)self->startCollector;
         if (unk220) {
-            self->unk220 = 0;
+            self->startCollector = 0;
             if (_InterlockedExchangeAdd((volatile long*)(&unk220->_refCount), -1) == 1)
                 unk220->DeleteThis();
         }
     }
-    NiRefObject* refObject = (NiRefObject*)self->unk220;
+    NiRefObject* refObject = (NiRefObject*)self->startCollector;
     if (refObject && _InterlockedExchangeAdd((volatile long*)(&refObject->_refCount), -1) == 1)
         refObject->DeleteThis();
     hkpAllCdPointCollector_dtor_ffbe0(self);

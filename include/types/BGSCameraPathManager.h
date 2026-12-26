@@ -19,9 +19,9 @@ struct BGSCameraPathManager {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x28];
-    void* loadedPaths;                       // 28  // src: GUESS (confidence: high) (array of camera path forms that InitLoadedPaths initialises and compacts)
-    uint16_t loadedPathCapacity;             // 30  // src: GUESS (confidence: medium) (set to the number of slots allocated for the compacted array)
-    uint16_t loadedPathCount;                // 32  // src: GUESS (confidence: medium) (AddLoadedPath appends at this index, InitLoadedPaths loops up to it)
-    uint16_t usedPathCount;                  // 34  // src: GUESS (confidence: medium) (lowered per dropped entry, then used as the compacted array size)
+    void* loadedPathArrayBase;               // 28  // src: FO4_PDB (confidence: high) BGSCameraPathManager::LoadedPathArray.m_pBase (entry buffer walked and compacted in InitLoadedPaths)
+    uint16_t loadedPathArrayMaxSize;         // 30  // src: FO4_PDB (confidence: high) BGSCameraPathManager::LoadedPathArray.m_usMaxSize (set to the allocated slot count when the array is rebuilt)
+    uint16_t loadedPathArraySize;            // 32  // src: FO4_PDB (confidence: high) BGSCameraPathManager::LoadedPathArray.m_usSize (loop bound and append index in the same two functions)
+    uint16_t loadedPathArrayESize;           // 34  // src: FO4_PDB (confidence: high) BGSCameraPathManager::LoadedPathArray.m_usESize (lowered for each dropped entry in InitLoadedPaths)
 };
-static_assert(offsetof(BGSCameraPathManager, usedPathCount) == 0x34, "BGSCameraPathManager layout");
+static_assert(offsetof(BGSCameraPathManager, loadedPathArrayESize) == 0x34, "BGSCameraPathManager layout");

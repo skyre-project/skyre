@@ -18,11 +18,11 @@ struct CombatBehaviorDodgeThreat {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* path;                              // 00  // src: FO4_PDB (confidence: medium) (CombatBehaviorAvoidThreatBase::spPath)
     unsigned char pathingRequest[0x8];       // 08  // src: GUESS (confidence: medium) (loaded with DoReadPathingRequest and used to set the actor's pathfinding goal)
-    void* unk10;                             // 10
+    void* aimController;                     // 10  // src: FO4_PDB (confidence: high) CombatBehaviorDodgeThreat::spAimController (loaded after the base path as the aim controller is in FO4)
     void* threat;                            // 18  // src: GUESS (confidence: high) (loaded from CombatThreatMap GetThreat, its position is dodged)
     float waitTimer;                         // 20  // src: FO4_PDB (confidence: medium) (CombatBehaviorDodgeThreat::WaitTimer)
-    float waitDuration;                      // 24  // src: GUESS (confidence: high) (the behaviour ends when the time since waitTimer exceeds it)
+    float waitTimerTargetTime;               // 24  // src: FO4_PDB (confidence: high) CombatBehaviorDodgeThreat::WaitTimer.fTargetTime (behaviour ends when the first timer elapses)
     float checkThreatTimer;                  // 28  // src: FO4_PDB (confidence: medium) (CombatBehaviorDodgeThreat::CheckThreatTimer)
-    float checkThreatInterval;               // 2C  // src: GUESS (confidence: high) (the threat is rechecked once this long has passed since the last check)
+    float checkThreatTimerTargetTime;        // 2C  // src: FO4_PDB (confidence: high) CombatBehaviorDodgeThreat::CheckThreatTimer.fTargetTime (duration of the second timer that rechecks the threat)
 };
-static_assert(offsetof(CombatBehaviorDodgeThreat, checkThreatInterval) == 0x2C, "CombatBehaviorDodgeThreat layout");
+static_assert(offsetof(CombatBehaviorDodgeThreat, checkThreatTimerTargetTime) == 0x2C, "CombatBehaviorDodgeThreat layout");

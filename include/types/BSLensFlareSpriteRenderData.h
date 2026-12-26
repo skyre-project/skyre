@@ -29,7 +29,7 @@ struct BSLensFlareSpriteRenderData : public NiRefObject {
 
     // flat union member was: const BSLensFlareSpriteRenderData_vtbl* vtbl; // classhdr: vtable access
 
-    int32_t unk10;                            // 10  std::int32_t
+    int32_t colorR;                           // 10  std::int32_t  // src: FO4_PDB (confidence: high) BSLensFlareSpriteRenderData::Data.Color.r (start of the sprite data loaded as one block, first of three colour floats set to one)
     int32_t unk14;                            // 14  std::int32_t
     int32_t unk18;                            // 18  std::int32_t
     int32_t unk1C;                            // 1C  std::int32_t
@@ -40,7 +40,7 @@ struct BSLensFlareSpriteRenderData : public NiRefObject {
     int32_t unk30;                            // 30  std::int32_t
     unsigned char _pad_34[0x4];
     clib::BSFixedString textureName;          // 38  BSFixedString  // src: FO4_PDB (confidence: medium) BSLensFlareSpriteRenderData::TextureName (old: unk38)
-    void* texture;                            // 40  // src: GUESS (confidence: high) (ref-counted result of GetTexture on textureName)
+    void* loadedTexture;                      // 40  // src: FO4_PDB (confidence: medium) BSLensFlareSpriteRenderData::spLoadedTexture (reference counted texture loaded from the texture name)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSLensFlareSpriteRenderData* DeletingDtor(char freeSelf /* src: GUESS (medium) */);       // sub_140263640
@@ -50,7 +50,7 @@ struct BSLensFlareSpriteRenderData : public NiRefObject {
 static_assert(sizeof(BSLensFlareSpriteRenderData) == 0x48, "BSLensFlareSpriteRenderData layout");
 static_assert(offsetof(BSLensFlareSpriteRenderData, _refCount) == 0x08, "BSLensFlareSpriteRenderData layout");
 static_assert(offsetof(BSLensFlareSpriteRenderData, unk0C) == 0x0C, "BSLensFlareSpriteRenderData layout");
-static_assert(offsetof(BSLensFlareSpriteRenderData, unk10) == 0x10, "BSLensFlareSpriteRenderData layout");
+static_assert(offsetof(BSLensFlareSpriteRenderData, colorR) == 0x10, "BSLensFlareSpriteRenderData layout");
 static_assert(offsetof(BSLensFlareSpriteRenderData, unk14) == 0x14, "BSLensFlareSpriteRenderData layout");
 static_assert(offsetof(BSLensFlareSpriteRenderData, unk18) == 0x18, "BSLensFlareSpriteRenderData layout");
 static_assert(offsetof(BSLensFlareSpriteRenderData, unk1C) == 0x1C, "BSLensFlareSpriteRenderData layout");
@@ -59,4 +59,4 @@ static_assert(offsetof(BSLensFlareSpriteRenderData, unk24) == 0x24, "BSLensFlare
 static_assert(offsetof(BSLensFlareSpriteRenderData, unk2C) == 0x2C, "BSLensFlareSpriteRenderData layout");
 static_assert(offsetof(BSLensFlareSpriteRenderData, unk30) == 0x30, "BSLensFlareSpriteRenderData layout");
 static_assert(offsetof(BSLensFlareSpriteRenderData, textureName) == 0x38, "BSLensFlareSpriteRenderData layout");
-static_assert(offsetof(BSLensFlareSpriteRenderData, texture) == 0x40, "BSLensFlareSpriteRenderData layout");
+static_assert(offsetof(BSLensFlareSpriteRenderData, loadedTexture) == 0x40, "BSLensFlareSpriteRenderData layout");

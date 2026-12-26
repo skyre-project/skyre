@@ -29,6 +29,6 @@ struct BSScript__BoundScript__SimpleValue {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint16_t type;                           // 00  // src: GUESS (confidence: high) (value tag: AsString returns the string only when it is 2)
     unsigned char _pad_2[0x6];
-    float unk08;                             // 08
+    float data;                              // 08  // src: FO4_PDB (confidence: high) SimpleValue::data (read as float when the type tag is 4 in AsFloat in both games)
 };
-static_assert(offsetof(BSScript__BoundScript__SimpleValue, unk08) == 0x8, "BSScript__BoundScript__SimpleValue layout");
+static_assert(offsetof(BSScript__BoundScript__SimpleValue, data) == 0x8, "BSScript__BoundScript__SimpleValue layout");

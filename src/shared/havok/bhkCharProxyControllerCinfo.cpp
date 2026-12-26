@@ -30,28 +30,28 @@ bhkCharProxyControllerCinfo* bhkCharProxyControllerCinfo::Construct() {
     // Base constructor runs first, then the fields below are overwritten.
     this->bhkCharacterControllerCinfo::Construct(true, 0);  // src: GUESS (low)
     (*(void**)this) = bhkCharProxyControllerCinfo_vftable;
-    *(__m128*)&this->unkC0 = _mm_setzero_ps();
-    *(__m128*)&this->unkD0 = _mm_setzero_ps();
-    this->characterProxyCinfo = bhkCharacterProxyCinfo_vftable;
-    *(__m128*)&this->unkF0 = _mm_load_ps((float*)kVec4_0_1_0_0);
+    *(__m128*)&this->proxyInfoPosition = _mm_setzero_ps();
+    *(__m128*)&this->proxyInfoVelocity = _mm_setzero_ps();
+    this->proxyInfo = bhkCharacterProxyCinfo_vftable;
+    *(__m128*)&this->proxyInfoUp = _mm_load_ps((float*)kVec4_0_1_0_0);
     this->unkB8 = 0x1ffff;
     this->unkE0 = 0x3f800000LL;
-    this->unkE8 = 0x3dcccccd;
+    this->proxyInfoKeepContactTolerance = 0x3dcccccd;
     this->unk100 = 0;
     this->unk108 = 0;
-    this->keepDistance = 0x3d4ccccd;
-    this->contactAngleSensitivity = 0x41200000;
-    this->unk118 = 4;
-    this->unk11C = 0x41200000;
+    this->proxyInfoKeepDistance = 0x3d4ccccd;
+    this->proxyInfoContactAngleSensitivity = 0x41200000;
+    this->proxyInfoUserPlanes = 4;
+    this->proxyInfoMaxCharacterSpeedForSolver = 0x41200000;
     this->unk120 = 0x7f7fffeeLL;
-    this->unk128 = 0x3fc90fdb;
-    this->unk12C = 0x3f800000;
-    this->unk130 = 0xa;
-    this->unk134 = 0;
-    this->unk118 = 4;
-    this->unk11C = 0x41200000;
-    *(__m128*)&this->unkC0 = _mm_load_ps((float*)kVec4_Zero_copy2);
-    *(__m128*)&this->unkD0 = _mm_load_ps((float*)kVec4_Zero_copy2);
+    this->proxyInfoMaxSlope = 0x3fc90fdb;
+    this->proxyInfoPenetrationRecoverySpeed = 0x3f800000;
+    this->proxyInfoMaxCastIterations = 0xa;
+    this->proxyInfoRefreshManifoldInCheckSupport = 0;
+    this->proxyInfoUserPlanes = 4;
+    this->proxyInfoMaxCharacterSpeedForSolver = 0x41200000;
+    *(__m128*)&this->proxyInfoPosition = _mm_load_ps((float*)kVec4_Zero_copy2);
+    *(__m128*)&this->proxyInfoVelocity = _mm_load_ps((float*)kVec4_Zero_copy2);
     this->unk108 = 0;
     this->unkE0 = 0x3f800000LL;
     this->unk100 = 0;
@@ -63,7 +63,7 @@ bhkCharProxyControllerCinfo* bhkCharProxyControllerCinfo::DeletingDtor(int flags
     SKD_FN(1410994b0);
     DtorGuard g = {((void*)this)};
     (*(void**)this) = bhkCharProxyControllerCinfo_vftable;
-    this->characterProxyCinfo = hkBaseObject_vftable;
+    this->proxyInfo = hkBaseObject_vftable;
     this->Destruct();
     if ((flags & 1) == 0)
         return this;
@@ -81,17 +81,17 @@ bhkCharProxyControllerCinfo* bhkCharProxyControllerCinfo::DeletingDtor(int flags
 // sub_141097200  name: bhkCharProxyControllerCinfo::GetKeepDistanceImpl  // src: FO4_PDB (order: between 1410970a0 and 141097260; same size, bytes nearly identical, several like it, taken in order, 2 direct neighbours paired; FO4 size 9, here 9)
 float bhkCharProxyControllerCinfo::GetKeepDistanceImpl_141097200() {
     SKD_FN(141097200);
-    return *(float*)&this->keepDistance;
+    return *(float*)&this->proxyInfoKeepDistance;
 }
 
 // sub_141097210  name: bhkCharProxyControllerCinfo::GetContactAngleSensitivityImpl  // src: FO4_PDB (order: between 1410970a0 and 141097260; same size, bytes nearly identical, several like it, taken in order, 2 direct neighbours paired; FO4 size 9, here 9)
 float bhkCharProxyControllerCinfo::GetContactAngleSensitivityImpl_141097210() {
     SKD_FN(141097210);
-    return *(float*)&this->contactAngleSensitivity;
+    return *(float*)&this->proxyInfoContactAngleSensitivity;
 }
 
 // sub_141097220  name: bhkCharProxyControllerCinfo::SetContactAngleSensitivityImpl  // src: FO4_PDB (order: between 1410970a0 and 141097260; same size, bytes nearly identical, no other candidate close, 1 direct neighbour paired; FO4 size 9, here 9)
 void bhkCharProxyControllerCinfo::SetContactAngleSensitivityImpl_141097220(float b) {
     SKD_FN(141097220);
-    *(float*)&this->contactAngleSensitivity = b;
+    *(float*)&this->proxyInfoContactAngleSensitivity = b;
 }

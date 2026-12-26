@@ -238,7 +238,7 @@ BSDynamicLines* BSDynamicLines::Construct_141571300() {
     this->Construct_141570c10();
     (*(void**)this) = BSDynamicLines_vftable;
     *(unsigned long long*)&this->dynamicDataSize = 0;  // 8-byte write spans dynamicDataSize and the pad after it
-    this->lockCount = 0;  // inside _pad_164, no named member
+    this->dynamicDataAccessSpinLockLockCount = 0;  // inside _pad_164, no named member
     this->dynamicData = nullptr;  // written as 8 bytes, kept as raw store
     this->type = 0xD;
     return this;
@@ -327,8 +327,8 @@ BSDynamicLines* BSDynamicLines::CreateObject() {
         if (obj) {
             obj->Construct_141570c10();
             (*(void**)obj) = BSDynamicLines_vftable;
-            *(unsigned long long*)&obj->dynamicDataSize = 0;  // dynamicDataSize + lockOwningThread zeroed as one 8-byte write
-            obj->lockCount = 0;
+            *(unsigned long long*)&obj->dynamicDataSize = 0;  // dynamicDataSize + dynamicDataAccessSpinLock zeroed as one 8-byte write
+            obj->dynamicDataAccessSpinLockLockCount = 0;
             obj->dynamicData = nullptr;
             obj->type = 0xd;
             result = obj;
@@ -413,7 +413,7 @@ BSDynamicLines* BSDynamicLines::AllocateAndConstruct() {
             obj->Construct_141570c10();
             (*(void**)obj) = BSDynamicLines_vftable;
             *(unsigned long long*)&obj->dynamicDataSize = 0;
-            obj->lockCount = 0;
+            obj->dynamicDataAccessSpinLockLockCount = 0;
             obj->dynamicData = nullptr;
             obj->type = 0xd;
             r = obj;
@@ -428,15 +428,15 @@ unsigned long BSDynamicLines::Unlock() {
     SKD_FN(141571490);
     _mm_lfence();  // order the owner read before the recursion count reads
     DWORD threadId = GetCurrentThreadId();  // src: GUESS (high)
-    if (this->lockOwningThread == threadId) {
-        if (this->lockCount == 1) {
+    if (this->dynamicDataAccessSpinLock == threadId) {
+        if (this->dynamicDataAccessSpinLockLockCount == 1) {
             // final release: clear owner, then drop the count to 0 with a CAS
-            this->lockOwningThread = 0;
+            this->dynamicDataAccessSpinLock = 0;
             _mm_mfence();
-            return _InterlockedCompareExchange((volatile long*)&this->lockCount, 0, 1);
+            return _InterlockedCompareExchange((volatile long*)&this->dynamicDataAccessSpinLockLockCount, 0, 1);
         } else {
             // nested release: just decrement the recursion count
-            _InterlockedDecrement((volatile long*)&this->lockCount);
+            _InterlockedDecrement((volatile long*)&this->dynamicDataAccessSpinLockLockCount);
         }
     }
     return threadId;  // src: GUESS (low)

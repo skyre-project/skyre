@@ -441,8 +441,8 @@ bool MovementPlannerArbiter::RemoveAgent(void** aspAgent /* name src: FO4_PDB */
 long long MovementPlannerArbiter::LoadGame(PathingStreamLoadGame* arStream /* name src: FO4_PDB */) {
     SKD_FN(141225080);
     // Slot 0x50 of the target's vtable is called with a pointer into this at +0x24.
-    s64 callResult = ((long long (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_A)(arStream, &this->unk24);  // src: GUESS (medium)
-    this->translationModifiedTime = 0;
+    s64 callResult = ((long long (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_A)(arStream, &this->stateArbitrateResults);  // src: GUESS (medium)
+    this->stateTimeSinceLastUnblockedTranslation = 0;
     return callResult;  // src: GUESS (low)
 }
 
@@ -537,7 +537,7 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* a2, float* a3) 
         float v29 = kFltMax;
         unsigned cnt = ((Struct_141225d60_a2*)a2)->unk18;
         if (cnt == 0) {
-            this->translationModifiedTime = 0;
+            this->stateTimeSinceLastUnblockedTranslation = 0;
             return;
         }
         for (unsigned k = 0; k < ((Struct_141225d60_a2*)a2)->unk18; ++k) {
@@ -567,7 +567,7 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* a2, float* a3) 
             }
         }
         if (v28 || v29 >= *(float*)fMaxCollisionTime_Pathfinding) {
-            this->translationModifiedTime = 0;
+            this->stateTimeSinceLastUnblockedTranslation = 0;
             return;
         }
         bl = false;
@@ -659,14 +659,14 @@ void MovementPlannerArbiter::ModifyTranslationForObstacles(char* a2, float* a3) 
         ((void (*)(void* a))BSTArrayBase_dtor_e0ca0)(&arr.size);
     }
     if (bl) {
-        this->translationModifiedTime = 0;
+        this->stateTimeSinceLastUnblockedTranslation = 0;
         return;
     }
     ((Struct_141225d60_a2*)a2)->unk40 = x13;
     ((Struct_141225d60_a2*)a2)->unk44 = x14;
     ((Struct_141225d60_a2*)a2)->unk48 = x12;
     *(unsigned*)&((Struct_141225d60_a2*)a2)->unk4C = 0;
-    this->translationModifiedTime = *(float*)appTimer_2 + this->translationModifiedTime;
+    this->stateTimeSinceLastUnblockedTranslation = *(float*)appTimer_2 + this->stateTimeSinceLastUnblockedTranslation;
 }
 
 // sub_141226d10  name: MovementPlannerArbiter::~MovementPlannerArbiter  // src: GUESS (confidence: high) (resets vtables, releases held refcounted members, and conditionally frees the 0x70-byte object scala)
@@ -684,15 +684,15 @@ MovementPlannerArbiter* MovementPlannerArbiter::DeletingDtor(char flags /* src: 
         self_->registerInterface = 0;
     }
 
-    MovementArbitrationMaxWeightParameters* maxWeightParams = self_->movementArbitrationMaxWeightParameters;  // src: GUESS (medium)
+    MovementArbitrationMaxWeightParameters* maxWeightParams = self_->parametersArbitrationScheme;  // src: GUESS (medium)
     if (maxWeightParams && _InterlockedExchangeAdd((volatile long*)&maxWeightParams->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(MovementArbitrationMaxWeightParameters_vtbl**)(maxWeightParams))->vf0)(maxWeightParams, 1);
 
-    MovementArbitrationMaxWeightPoint* maxWeightPoint = self_->movementArbitrationMaxWeightPoint;  // src: GUESS (medium)
+    MovementArbitrationMaxWeightPoint* maxWeightPoint = self_->angleArbitrationScheme;  // src: GUESS (medium)
     if (maxWeightPoint && _InterlockedExchangeAdd((volatile long*)&maxWeightPoint->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(MovementArbitrationMaxWeightPoint_vtbl**)(maxWeightPoint))->vf0)(maxWeightPoint, 1);
 
-    MovementArbitrationVectorAdd* vectorAdd = self_->movementArbitrationVectorAdd;  // src: GUESS (medium)
+    MovementArbitrationVectorAdd* vectorAdd = self_->translationArbitrationScheme;  // src: GUESS (medium)
     if (vectorAdd && _InterlockedExchangeAdd((volatile long*)&vectorAdd->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(MovementArbitrationVectorAdd_vtbl**)(vectorAdd))->vf0)(vectorAdd, 1);
 

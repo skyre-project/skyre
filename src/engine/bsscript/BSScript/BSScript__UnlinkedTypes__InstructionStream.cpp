@@ -379,22 +379,22 @@ char* BSScript__UnlinkedTypes__InstructionStream::InstructionStream_1414d72d0(cl
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         table->scrapHeap = ((ScrapHeap * (*)(MemoryManager * self, const char* name)) MemoryManager_GetThreadScrapHeap_dd7e0)(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (low)
         table->numInstructions = entries->size;
-        (*(unsigned long long*)&table->argumentCount) = 0;
-        table->unk14 = 0;
+        (*(unsigned long long*)&table->numArguments) = 0;
+        table->memberVarBitCount = 0;
         ((unsigned long long* (*)(void* out, unsigned long long size, unsigned long long align))MemoryManager_AutoScrapBuffer_ctor)(&table->scrapBuffer,  // src: GUESS (low)
                                                                                                                                     (unsigned long long)entries->size * 12ULL, 8);
-        table->unk20 = table->scrapBuffer;
-        table->unk28 = table->scrapBuffer;
-        table->firstArgumentBlock = 0;
+        table->baseIntruction = table->scrapBuffer;
+        table->currentInstruction = table->scrapBuffer;
+        table->head = 0;
         table->current = 0;
-        table->tail = &table->firstArgumentBlock;
+        table->tail = &table->head;
         for (i = 0; i < entries->size; i++) {
             Struct_1414d72d0_srcEntry* srcEntry = (Struct_1414d72d0_srcEntry*)((Struct_1414d72d0_data_el*)entries->data)[i].unk00;  // src: GUESS (medium) 12-byte source record
-            Struct_1414d72d0_srcEntry* dstEntry = (Struct_1414d72d0_srcEntry*)table->unk28;  // src: GUESS (medium) current write slot
+            Struct_1414d72d0_srcEntry* dstEntry = (Struct_1414d72d0_srcEntry*)table->currentInstruction;  // src: GUESS (medium) current write slot
             dstEntry->unk00 = srcEntry->unk00;
             dstEntry->unk04 = srcEntry->unk04;
             dstEntry->unk08 = srcEntry->unk08;
-            *(char**)&table->unk28 += 12;
+            *(char**)&table->currentInstruction += 12;
         }
         if (list->size) {
             do {
@@ -418,7 +418,7 @@ void BSScript__UnlinkedTypes__InstructionStream::Destruct_1414d7400() {
     BSScript__UnlinkedTypes__InstructionStream* self = this;
     {
         TagScope_1414d7400 tag;
-        Struct_1414d7400_block* block = (Struct_1414d7400_block*)self->firstArgumentBlock;  // src: GUESS (high) (first block of the list at +0x30)
+        Struct_1414d7400_block* block = (Struct_1414d7400_block*)self->head;  // src: GUESS (high) (first block of the list at +0x30)
         if (block) {
             do {
                 Struct_1414d7400_block* nextBlock = block->unk08;  // src: GUESS (high) (+8 is the next link)
@@ -879,12 +879,12 @@ void* BSScript__UnlinkedTypes__InstructionStream::AddArgument(void* arArgument__
         self->tail = &block->unk08;
         self->current = block;
     }
-    if (!self->firstArgumentBlock) self->firstArgumentBlock = block;
+    if (!self->head) self->head = block;
     unsigned used = block->unk10;  // src: GUESS (medium)
     Opaque_1414d8e40_result* slot = (Opaque_1414d8e40_result*)ARRAY_ELEMENT(Struct_1414d8e40_unk18_el, block->unk18, used);  // src: GUESS (high)
     block->unk10 = used + 1;
     Opaque_1414d8e40_result* result = (Opaque_1414d8e40_result*)BSScript_Variable_ctor(slot, arArgument);  // src: GUESS (low)
-    ++self->argumentCount;
+    ++self->numArguments;
     return result;
 }
 

@@ -752,7 +752,7 @@ __forceinline bool GoToNextPlace(BGSProcedurePatrol* patrol, const ProcedureUpda
 }
 
 __forceinline void Finish(Struct_1404797c0* context, BGSProcedurePatrolExecState* state) {
-    state->isPatrolDone = true;
+    state->completed = true;
     ((void (*)(__int64* a1))BGSProcessContext_SetNodeSucceeded)((__int64*)context);
 }
 
@@ -933,7 +933,7 @@ __forceinline void Walk(BGSProcedureBase* patrol, Struct_1404797c0* context, Act
         if (!Actor_IsPathingComplete(actor))
             return;
         if (!IsRepeated(patrol, context)) {
-            state->isPatrolDone = true;
+            state->completed = true;
             ((void (*)(void* a))BGSProcessContext_SetNodeSucceeded)(context);
             return;
         }
@@ -1562,7 +1562,7 @@ void BGSProcedurePatrol::ProcessHigh(void*** arContext /* name src: FO4_PDB */) 
     }
 
     const bool isUnk4 = IsParameterSet(this, 4, arContext);
-    if (state->isPatrolDone) {
+    if (state->completed) {
         BGSProcedurePatrol_AtRef(this, arContext, isUnk4);
         return;
     }
@@ -1751,7 +1751,7 @@ void BGSProcedurePatrol::StartTravelToRef(Struct_1404797c0* context, bool mayRid
     SKD_FN(140479f20);
     using namespace travel_to_place;
     BGSProcedurePatrolExecState* const state = (BGSProcedurePatrolExecState*)context->execState;
-    bool& pathsThroughMarker = (bool&)state->pathsThroughMarker;  // src: FO4_PDB (the name)
+    bool& pathsThroughMarker = (bool&)state->pathThroughMarker;  // src: FO4_PDB (the name)
     pathsThroughMarker = false;
     if (state->useIdleMarkerExecState) EndIdleMarker(context->params, state);
 
@@ -1971,13 +1971,13 @@ void BGSProcedurePatrol::AtRef(Struct_1404797c0* context /* src: GUESS (high) */
     if (currentRequest.p != (char*)state->pathRequest) DropRequest(state);
 
     if (!HasArrived(actor, state, place.Get())) {
-        state->isPatrolDone = false;
+        state->completed = false;
         this->StartTravelToRef(context, allowPartial, nullptr);
         return;
     }
 
     const float waitingTime = _mm_cvtss_f32(BGSPatrolUtils_GetWaitTimeForPatrolPoint(place.p));  // (GetWaitTimeForPatrolPoint: its present name is wrong)
-    if (waitingTime > 0.0f || state->isPatrolDone) {
+    if (waitingTime > 0.0f || state->completed) {
         if (place.Get()->data.objectReference->formType == FormType::kIdleMarker) {
             if (!state->useIdleMarkerExecState) StartIdleMarker(state, placeHandle);
             BGSProcedureUseIdleMarkerExecState_Process((__int64)state->useIdleMarkerExecState, (__int64**)context);
@@ -1986,7 +1986,7 @@ void BGSProcedurePatrol::AtRef(Struct_1404797c0* context /* src: GUESS (high) */
             Actor_GetCurrentPathingRequest(actor, &idleRequest.p);
             ((void* (*)(char** self, char* n))BSTSmartPointer_PathingRequest_assign)((char**)&state->pathRequest, idleRequest.p);
         }
-        if (state->isPatrolDone) {
+        if (state->completed) {
             ((void (*)(__int64* a1))BGSProcessContext_SetNodeSucceeded)((__int64*)context);
             return;
         }
@@ -2004,7 +2004,7 @@ void BGSProcedurePatrol::AtRef(Struct_1404797c0* context /* src: GUESS (high) */
     ((void (*)(void* a1, unsigned* a2))PatrolActorPackageData_GetCurrentReference)(state->patrolData, &nextHandle);
     if (nextHandle == placeHandle) {  // a this of one place
         ((__int64 (*)(BGSProcedurePatrol* a1, Struct_1404797c0* a2))BGSProcedurePatrol_StartAtRefBehavior)(this, context);
-        state->isPatrolDone = true;
+        state->completed = true;
         return;
     }
     this->StartTravelToRef(context, allowPartial, nullptr);

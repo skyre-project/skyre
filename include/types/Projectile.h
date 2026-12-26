@@ -329,7 +329,7 @@ struct Projectile : public TESObjectREFR {
     clib::BSSimpleList<void*> impacts;        // A0  BSSimpleList<ImpactData*>
     clib::NiTransform followOffset;           // B0  NiTransform  // src: FO4_PDB (confidence: high) Projectile::kFollowOffset (old: unk0B0)
     float unk0E4;                             // E4
-    bhkRefObject* phantom;                    // E8  bhkSimpleShapePhantom*  (retail code: bhkRefObject)  // src: GUESS (confidence: high) (Havok object built in InitHavok from the collision shape and removed in DetachHavok)
+    bhkRefObject* collisionObject;            // E8  bhkSimpleShapePhantom*  (retail code: bhkRefObject)  // src: FO4_PDB (confidence: medium) Projectile::spCollisionObject (Havok object attached to new 3D and removed from the world in DetachHavok)
     clib::BSSpinLock phantomLock;             // F0  mutable BSSpinLock  // src: GUESS (confidence: high) (spin lock held while the object at E8 is moved or removed)
     clib::NiPoint3 velocity;                  // F8  NiPoint3
     clib::NiPoint3 linearVelocity;            // 104  NiPoint3
@@ -466,7 +466,7 @@ static_assert(offsetof(Projectile, pad9C) == 0x9C, "Projectile layout");
 static_assert(offsetof(Projectile, impacts) == 0xA0, "Projectile layout");
 static_assert(offsetof(Projectile, followOffset) == 0xB0, "Projectile layout");
 static_assert(offsetof(Projectile, unk0E4) == 0xE4, "Projectile layout");
-static_assert(offsetof(Projectile, phantom) == 0xE8, "Projectile layout");
+static_assert(offsetof(Projectile, collisionObject) == 0xE8, "Projectile layout");
 static_assert(offsetof(Projectile, phantomLock) == 0xF0, "Projectile layout");
 static_assert(offsetof(Projectile, velocity) == 0xF8, "Projectile layout");
 static_assert(offsetof(Projectile, linearVelocity) == 0x104, "Projectile layout");

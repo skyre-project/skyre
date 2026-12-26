@@ -55,26 +55,26 @@ MovementPostUpdateArbiter* MovementPostUpdateArbiter::Construct() {
     this->MovementArbiter::Construct();
     (*(void**)this) = MovementPostUpdateArbiter_vftable;
     (*(void**)&static_cast<IMovementQueryDeltas&>(*this)) = MovementPostUpdateArbiter_vftable_IMovementQueryDeltas;
-    this->unk20 = NiPoint3_ZERO;
+    this->stateMovementRotationX = NiPoint3_ZERO;
     this->unk24 = g_HighProcessData_ctor_float;
     this->unk28 = g_HighProcessData_ctor_float_2;
     *(uint32_t*)&this->unk2C = 0;
-    this->unk30 = NiPoint3_ZERO;
-    this->unk34 = g_HighProcessData_ctor_float;
+    this->stateRotationSpeedX = NiPoint3_ZERO;
+    this->stateRotationSpeedY = g_HighProcessData_ctor_float;
     this->unk38 = g_HighProcessData_ctor_float_2;
     this->unk3C = NiPoint3_ZERO;
-    this->unk40 = g_HighProcessData_ctor_float;
-    this->unk44 = g_HighProcessData_ctor_float_2;
-    this->angleX = NiPoint3_ZERO;
-    this->angleY = g_HighProcessData_ctor_float;
-    this->angleZ = g_HighProcessData_ctor_float_2;
-    *(uint32_t*)&this->updateDeltaTime = 0;
-    this->unk20 = NiPoint3_ZERO;
+    this->stateLastLocationY = g_HighProcessData_ctor_float;
+    this->stateLastLocationZ = g_HighProcessData_ctor_float_2;
+    this->stateLastOrientationX = NiPoint3_ZERO;
+    this->stateLastOrientationY = g_HighProcessData_ctor_float;
+    this->stateLastOrientationZ = g_HighProcessData_ctor_float_2;
+    *(uint32_t*)&this->stateLastFrameDelta = 0;
+    this->stateMovementRotationX = NiPoint3_ZERO;
     this->unk24 = g_HighProcessData_ctor_float;
     this->unk28 = g_HighProcessData_ctor_float_2;
     *(uint32_t*)&this->unk2C = 0;
-    this->unk30 = NiPoint3_ZERO;
-    this->unk34 = g_HighProcessData_ctor_float;
+    this->stateRotationSpeedX = NiPoint3_ZERO;
+    this->stateRotationSpeedY = g_HighProcessData_ctor_float;
     this->unk38 = g_HighProcessData_ctor_float_2;
     this->registerInterface = nullptr;
     return this;
@@ -108,45 +108,45 @@ long long MovementPostUpdateArbiter::ProcessPostUpdate() {
     // The held object's class is not in the headers, so its vtable is reached by raw slot offset.
     ((void (*)(void*, char*))(*(MovementControllerNPC_vtbl**)obj)->GetInterface_3)(obj, (char*)&this->unk3C);
     obj = this->movementState;
-    return ((long long (*)(void*, char*))(*(MovementControllerNPC_vtbl**)obj)->UnregisterInterface)(obj, (char*)&this->angleX);
+    return ((long long (*)(void*, char*))(*(MovementControllerNPC_vtbl**)obj)->UnregisterInterface)(obj, (char*)&this->stateLastOrientationX);
 }
 
 // sub_14121bae0  name: MovementPostUpdateArbiter::UpdateSmallDelta  // src: FO4_PDB (MovementPostUpdateArbiter::UpdateSmallDelta, vtable sim 0.75)
 // Copies 7 config dwords into this, dispatches two vfuncs on this->[0x10], stores a2[0xb4] to this+0x54.
 unsigned int MovementPostUpdateArbiter::UpdateSmallDelta(unsigned int* arUpdateData /* name src: FO4_PDB */) {
     SKD_FN(14121bae0);
-    *(unsigned int*)&this->unk20 = arUpdateData[0x2e];
+    *(unsigned int*)&this->stateMovementRotationX = arUpdateData[0x2e];
     *(unsigned int*)&this->unk24 = arUpdateData[0x2f];
     *(unsigned int*)&this->unk28 = arUpdateData[0x30];
     *(uint32_t*)&this->unk2C = arUpdateData[0x31];
-    *(unsigned int*)&this->unk30 = arUpdateData[0x32];
-    *(unsigned int*)&this->unk34 = arUpdateData[0x33];
+    *(unsigned int*)&this->stateRotationSpeedX = arUpdateData[0x32];
+    *(unsigned int*)&this->stateRotationSpeedY = arUpdateData[0x33];
     *(unsigned int*)&this->unk38 = arUpdateData[0x34];
     // unk10 is the sub-object whose vfuncs at 0x18/0x20 fill the two float triples at +0x3C and +0x48
     IMovementState* deltaSource = this->movementState;  // src: GUESS (low)
     deltaSource->DoGetLocation((clib::NiPoint3*)&this->unk3C);
     deltaSource = this->movementState;
-    deltaSource->DoGetEulerAngles((clib::NiPoint3*)&this->angleX);
+    deltaSource->DoGetEulerAngles((clib::NiPoint3*)&this->stateLastOrientationX);
     unsigned int stored = arUpdateData[0x2d];  // src: GUESS (medium)
-    *(uint32_t*)&this->updateDeltaTime = stored;
+    *(uint32_t*)&this->stateLastFrameDelta = stored;
     return stored;  // src: GUESS (low)
 }
 
 // sub_14121bb70  name: MovementPostUpdateArbiter::UpdateLargeDelta  // src: FO4_PDB (MovementPostUpdateArbiter::UpdateLargeDelta, vtable sim 0.84)
 unsigned int MovementPostUpdateArbiter::UpdateLargeDelta(unsigned int* arUpdateData /* name src: FO4_PDB */) {
     SKD_FN(14121bb70);
-    this->unk20 = NiPoint3_ZERO;
+    this->stateMovementRotationX = NiPoint3_ZERO;
     this->unk24 = g_HighProcessData_ctor_float;
     this->unk28 = g_HighProcessData_ctor_float_2;
     *(uint32_t*)&this->unk2C = 0;
-    this->unk30 = NiPoint3_ZERO;
-    this->unk34 = g_HighProcessData_ctor_float;
+    this->stateRotationSpeedX = NiPoint3_ZERO;
+    this->stateRotationSpeedY = g_HighProcessData_ctor_float;
     this->unk38 = g_HighProcessData_ctor_float_2;
-    // Calls into the sub-object at unk10 with the two inline float triples (unk3C, angleX).
+    // Calls into the sub-object at unk10 with the two inline float triples (unk3C, stateLastOrientationX).
     this->movementState->DoGetLocation((clib::NiPoint3*)&this->unk3C);
-    this->movementState->DoGetEulerAngles((clib::NiPoint3*)&this->angleX);
+    this->movementState->DoGetEulerAngles((clib::NiPoint3*)&this->stateLastOrientationX);
     unsigned int value = *arUpdateData;  // src: GUESS (medium)
-    *(uint32_t*)&this->updateDeltaTime = value;
+    *(uint32_t*)&this->stateLastFrameDelta = value;
     return value;  // src: GUESS (low)
 }
 
@@ -157,20 +157,20 @@ __int64 MovementPostUpdateArbiter::SaveGame(PathingStreamSaveGame* arStream /* n
     // visitor's vtbl slot 1 receives each float field in turn
     typedef void (*VFv)(void*, float);
     typedef __int64 (*VFi)(void*, float);
-    arStream->DoWrite_1(this->unk20);
+    arStream->DoWrite_1(this->stateMovementRotationX);
     arStream->DoWrite_1(this->unk24);
     arStream->DoWrite_1(this->unk28);
     arStream->DoWrite_1(this->unk2C);
-    arStream->DoWrite_1(this->unk30);
-    arStream->DoWrite_1(this->unk34);
+    arStream->DoWrite_1(this->stateRotationSpeedX);
+    arStream->DoWrite_1(this->stateRotationSpeedY);
     arStream->DoWrite_1(this->unk38);
     arStream->DoWrite_1(this->unk3C);
-    arStream->DoWrite_1(this->unk40);
-    arStream->DoWrite_1(this->unk44);
-    arStream->DoWrite_1(this->angleX);
-    arStream->DoWrite_1(this->angleY);
-    arStream->DoWrite_1(this->angleZ);
-    return ((long long (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)arStream)->DoWrite_1)(arStream, this->updateDeltaTime);
+    arStream->DoWrite_1(this->stateLastLocationY);
+    arStream->DoWrite_1(this->stateLastLocationZ);
+    arStream->DoWrite_1(this->stateLastOrientationX);
+    arStream->DoWrite_1(this->stateLastOrientationY);
+    arStream->DoWrite_1(this->stateLastOrientationZ);
+    return ((long long (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)arStream)->DoWrite_1)(arStream, this->stateLastFrameDelta);
 }
 
 // sub_14121bd00  name: MovementPostUpdateArbiter::LoadGame  // src: FO4_PDB (MovementPostUpdateArbiter::LoadGame, vtable sim 0.79)
@@ -179,20 +179,20 @@ void MovementPostUpdateArbiter::LoadGame(PathingStreamLoadGame* arStream /* name
     SKD_FN(14121bd00);
     typedef void (*Fn)(void*, void*);
     // Visitor's slot +0x8 is called once per field, in ascending offset order.
-    arStream->DoRead_1((void*)&this->unk20);
+    arStream->DoRead_1((void*)&this->stateMovementRotationX);
     arStream->DoRead_1((void*)&this->unk24);
     arStream->DoRead_1((void*)&this->unk28);
     arStream->DoRead_1((void*)&this->unk2C);
-    arStream->DoRead_1((void*)&this->unk30);
-    arStream->DoRead_1((void*)&this->unk34);
+    arStream->DoRead_1((void*)&this->stateRotationSpeedX);
+    arStream->DoRead_1((void*)&this->stateRotationSpeedY);
     arStream->DoRead_1((void*)&this->unk38);
     arStream->DoRead_1((void*)&this->unk3C);
-    arStream->DoRead_1((void*)&this->unk40);
-    arStream->DoRead_1((void*)&this->unk44);
-    arStream->DoRead_1((void*)&this->angleX);
-    arStream->DoRead_1((void*)&this->angleY);
-    arStream->DoRead_1((void*)&this->angleZ);
-    arStream->DoRead_1((void*)&this->updateDeltaTime);
+    arStream->DoRead_1((void*)&this->stateLastLocationY);
+    arStream->DoRead_1((void*)&this->stateLastLocationZ);
+    arStream->DoRead_1((void*)&this->stateLastOrientationX);
+    arStream->DoRead_1((void*)&this->stateLastOrientationY);
+    arStream->DoRead_1((void*)&this->stateLastOrientationZ);
+    arStream->DoRead_1((void*)&this->stateLastFrameDelta);
 }
 
 // sub_14121be20  name: MovementPostUpdateArbiter::GetPredictedLocation  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of IMovementQueryDeltas; the LE vtable of the same class and base has the same number of slots (5) and this function there)
@@ -205,7 +205,7 @@ void MovementPostUpdateArbiter::GetPredictedLocation(float* dst /* src: GUESS (l
     dst[0] = src->unk24;
     dst[1] = src->unk28;
     dst[2] = src->unk2C;
-    MovementUtils_ComputeRotationFromEulerAngles(src->unk38, src->unk30, src->unk34, &A);
+    MovementUtils_ComputeRotationFromEulerAngles(src->unk38, src->stateRotationSpeedX, src->stateRotationSpeedY, &A);
     MovementUtils_ComputeRotationFromEulerAngles(*(float*)&src->movementState, *(float*)&src->_refCount, ((float*)src)[3], &B);
     float scaleA = ((float*)&src->movementState)[1];  // src: GUESS (medium) scale applied to both outputs
     float scaleB = src->unk3C;  // src: GUESS (medium) second scale applied to both outputs

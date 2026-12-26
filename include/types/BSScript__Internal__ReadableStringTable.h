@@ -12,6 +12,6 @@ struct BSScript__Internal__ReadableStringTable {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    void* entryArray;                        // 08  // src: GUESS (confidence: high) (GetEntryArray builds it on first use and returns it)
+    void* entries;                           // 08  // src: FO4_PDB (confidence: high) ReadableStringTable::spEntries (built on first use and returned by GetEntryArray in both games)
 };
-static_assert(offsetof(BSScript__Internal__ReadableStringTable, entryArray) == 0x8, "BSScript__Internal__ReadableStringTable layout");
+static_assert(offsetof(BSScript__Internal__ReadableStringTable, entries) == 0x8, "BSScript__Internal__ReadableStringTable layout");

@@ -165,14 +165,14 @@ BSFaceGenMorphDataHead* BSFaceGenMorphDataHead::Construct(char* morphSrc /* src:
     self->unk00 = NiRefObject_vftable;
     this->_refCount = 0;
     _InterlockedIncrement((volatile long*)NiRefObject_ms_uiObjects);
-    *(char**)&this->triFileData = morphSrc;
+    *(char**)&this->tri = morphSrc;
     self->unk00 = BSFaceGenMorphDataHead_vftable;
     Struct_140437ed0_smallArr* smallArr = (Struct_140437ed0_smallArr*)&self->unk50;  // src: GUESS (medium) unmatched-index list
     smallArr->unk00 = 0x80000000u;
     BSTArrayBase_ctor((char*)&smallArr->unk10);
     unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high) restored at end
     core1_tlsAllocTag = 0x54;
-    this->unk18 = -1;
+    this->morphMapping = -1;
     this->unk20 = -1;
     this->unk28 = 0xff;
     *(long long*)((Struct_140437ed0_self_2*)self)->unk29 = -1;
@@ -206,11 +206,11 @@ BSFaceGenMorphDataHead* BSFaceGenMorphDataHead::Construct(char* morphSrc /* src:
         unsigned char slotByte = i - 0x50;  // src: GUESS (medium) index offset by 0x50
         if (!Scan((char*)self, (char*)entry, storeFlag, slotByte)) {
             if (storeFlag) {
-                if ((int)this->dynamicMorphIndices.size != 0) {
+                if ((int)this->dynamicMorphs.size != 0) {
                     Opaque_140437ed0_data* data = (Opaque_140437ed0_data*)(((int)smallArr->unk00 >= 0) ? smallArr->unk08 : (char*)&smallArr->unk08);  // src: GUESS (medium)
                     if (data) {
                         BSTSmallArrayHeapAllocatorCore_Deallocate((int*)smallArr);
-                        this->dynamicMorphIndices.size = 0;
+                        this->dynamicMorphs.size = 0;
                     }
                 }
                 PushByte((char*)smallArr, slotByte);
@@ -227,17 +227,17 @@ void* BSFaceGenMorphDataHead::Destruct() {
     SKD_FN(1404382f0);
     try {
         *(void**)this = BSFaceGenMorphDataHead_vftable;
-        char* child = (char*)&this->dynamicMorphIndices.capacity;  // src: GUESS (medium) pointer at +0x58, used if +0x50 is non-negative
-        if (*(int*)&this->dynamicMorphIndices.data >= 0)
-            child = *(char**)&this->dynamicMorphIndices.capacity;
+        char* child = (char*)&this->dynamicMorphs.capacity;  // src: GUESS (medium) pointer at +0x58, used if +0x50 is non-negative
+        if (*(int*)&this->dynamicMorphs.data >= 0)
+            child = *(char**)&this->dynamicMorphs.capacity;
         char* baseObj;  // src: GUESS (medium) NiRefObject base subobject at +0x60
         if (child) {
             // release the owned child buffer (ReleaseOwnedBuffer), then clear its count slot
-            BSTSmallArrayHeapAllocatorCore_Deallocate((int*)&this->dynamicMorphIndices);
-            baseObj = (char*)&this->dynamicMorphIndices.size;
-            this->dynamicMorphIndices.size = 0;
+            BSTSmallArrayHeapAllocatorCore_Deallocate((int*)&this->dynamicMorphs);
+            baseObj = (char*)&this->dynamicMorphs.size;
+            this->dynamicMorphs.size = 0;
         } else {
-            baseObj = (char*)&this->dynamicMorphIndices.size;
+            baseObj = (char*)&this->dynamicMorphs.size;
         }
         // NiRefObject base destructor
         BSTArrayBase_dtor_e0ca0(baseObj);
@@ -254,23 +254,23 @@ void* BSFaceGenMorphDataHead::Destruct() {
 long long* BSFaceGenMorphDataHead::GetDynamicMorph(long long key /* src: GUESS (medium) */, long long* cmp /* src: GUESS (medium) */) {
     SKD_FN(140438730);
     u64 i = 0;  // src: GUESS (medium)
-    if (this->dynamicMorphIndices.size != 0) {
+    if (this->dynamicMorphs.size != 0) {
         do {
-            char* typeBytes = (char*)&this->dynamicMorphIndices.capacity;  // src: GUESS (medium)
-            if (-1 < *(int*)&this->dynamicMorphIndices.data) typeBytes = *(char**)&this->dynamicMorphIndices.capacity;  // inline vs heap storage
+            char* typeBytes = (char*)&this->dynamicMorphs.capacity;  // src: GUESS (medium)
+            if (-1 < *(int*)&this->dynamicMorphs.data) typeBytes = *(char**)&this->dynamicMorphs.capacity;  // inline vs heap storage
             unsigned char typeByte = typeBytes[i];  // src: GUESS (medium)
             long long* entry;  // src: GUESS (medium)
             if (typeByte < 0xb0) {
-                entry = (long long*)FffTriFileDataS_GetDiffMorph(this->triFileData, (void*)key, typeByte);  // retail 0x14043876e: r8d = b
+                entry = (long long*)FffTriFileDataS_GetDiffMorph(this->tri, (void*)key, typeByte);  // retail 0x14043876e: r8d = b
             } else if (typeByte != 0xff) {
-                entry = (long long*)FffTriFileDataS_GetStatMorph(this->triFileData, (void*)key, typeByte - 0xb0u);
+                entry = (long long*)FffTriFileDataS_GetStatMorph(this->tri, (void*)key, typeByte - 0xb0u);
             } else {
                 goto next;
             }
             if (entry != 0 && *entry == *cmp) return entry;
         next:
             i = (unsigned)((unsigned)i + 1);
-        } while ((unsigned)i < this->dynamicMorphIndices.size);
+        } while ((unsigned)i < this->dynamicMorphs.size);
     }
     return 0;
 }
@@ -280,14 +280,14 @@ BSFaceGenMorphDataHead* BSFaceGenMorphDataHead::DeletingDtor(char flags /* src: 
     SKD_FN(140438fc0);
     try {
         *(void**)this = BSFaceGenMorphDataHead_vftable;
-        char* ownedBuf = (char*)&this->dynamicMorphIndices.capacity;  // src: GUESS (low) pointer to owned buffer, inline or heap
-        if (*(int*)&this->dynamicMorphIndices.data >= 0)  // src: GUESS (confidence: medium) (read off the code: member none)
-            ownedBuf = *(char**)&this->dynamicMorphIndices.capacity;
-        char* releasePtr = (char*)&this->dynamicMorphIndices.size;  // src: GUESS (low) embedded object released below
+        char* ownedBuf = (char*)&this->dynamicMorphs.capacity;  // src: GUESS (low) pointer to owned buffer, inline or heap
+        if (*(int*)&this->dynamicMorphs.data >= 0)  // src: GUESS (confidence: medium) (read off the code: member none)
+            ownedBuf = *(char**)&this->dynamicMorphs.capacity;
+        char* releasePtr = (char*)&this->dynamicMorphs.size;  // src: GUESS (low) embedded object released below
         if (ownedBuf) {
             // release the owned buffer record, then clear its slot
-            BSTSmallArrayHeapAllocatorCore_Deallocate((int*)&this->dynamicMorphIndices);
-            releasePtr = (char*)&this->dynamicMorphIndices.size;
+            BSTSmallArrayHeapAllocatorCore_Deallocate((int*)&this->dynamicMorphs);
+            releasePtr = (char*)&this->dynamicMorphs.size;
             *(int*)releasePtr = 0;
         }
         BSTArrayBase_dtor_e0ca0(releasePtr);

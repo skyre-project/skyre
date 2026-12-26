@@ -107,7 +107,7 @@ struct NiPSysData : public NiParticlesData {
     NiParticleInfo* particleInfo;             // 90
     void* rotationSpeeds;                     // 98  float*
     uint16_t addedParticleCount;              // A0  std::uint16_t
-    uint16_t addedParticleBaseIndex;          // A2  std::uint16_t  // src: GUESS (confidence: high) (ResolveAddedParticles walks addedParticleCount particles from this index)
+    uint16_t addedParticlesBase;              // A2  std::uint16_t  // src: FO4_PDB (confidence: high) NiPSysData::m_usAddedParticlesBase (compared, copied and walked by the same functions as in Fallout 4)
     uint32_t padA4;                           // A4  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
@@ -153,5 +153,5 @@ static_assert(offsetof(NiPSysData, pad8C) == 0x8C, "NiPSysData layout");
 static_assert(offsetof(NiPSysData, particleInfo) == 0x90, "NiPSysData layout");
 static_assert(offsetof(NiPSysData, rotationSpeeds) == 0x98, "NiPSysData layout");
 static_assert(offsetof(NiPSysData, addedParticleCount) == 0xA0, "NiPSysData layout");
-static_assert(offsetof(NiPSysData, addedParticleBaseIndex) == 0xA2, "NiPSysData layout");
+static_assert(offsetof(NiPSysData, addedParticlesBase) == 0xA2, "NiPSysData layout");
 static_assert(offsetof(NiPSysData, padA4) == 0xA4, "NiPSysData layout");

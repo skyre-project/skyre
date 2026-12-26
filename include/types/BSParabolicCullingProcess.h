@@ -88,7 +88,7 @@ struct BSParabolicCullingProcess : public BSCullingProcess {
 
     // flat union member was: const BSParabolicCullingProcess_vtbl* vtbl;   // classhdr: vtable access
 
-    float unk301F8;                           // 301F8
+    float cameraRadius;                       // 301F8  // src: FO4_PDB (confidence: high) BSParabolicCullingProcess::fCameraRadius (set to the radius in SetCamera and stands just before the back accumulator)
     unsigned char _pad_301FC[0x4];
     BSShaderAccumulator* backHemisphereAccumulator; // 30200  NiPointer<BSShaderAccumulator>
     clib::NiPlane equatorialPlane;            // 30208  NiPlane
@@ -144,7 +144,7 @@ static_assert(offsetof(BSParabolicCullingProcess, unk301D6) == 0x301D6, "BSParab
 static_assert(offsetof(BSParabolicCullingProcess, alphaGroups) == 0x301D8, "BSParabolicCullingProcess layout");
 static_assert(offsetof(BSParabolicCullingProcess, alphaGroupIndex) == 0x301F0, "BSParabolicCullingProcess layout");
 static_assert(offsetof(BSParabolicCullingProcess, alphaGroupStopIndex) == 0x301F4, "BSParabolicCullingProcess layout");
-static_assert(offsetof(BSParabolicCullingProcess, unk301F8) == 0x301F8, "BSParabolicCullingProcess layout");
+static_assert(offsetof(BSParabolicCullingProcess, cameraRadius) == 0x301F8, "BSParabolicCullingProcess layout");
 static_assert(offsetof(BSParabolicCullingProcess, backHemisphereAccumulator) == 0x30200, "BSParabolicCullingProcess layout");
 static_assert(offsetof(BSParabolicCullingProcess, equatorialPlane) == 0x30208, "BSParabolicCullingProcess layout");
 static_assert(offsetof(BSParabolicCullingProcess, lightPosition) == 0x30218, "BSParabolicCullingProcess layout");

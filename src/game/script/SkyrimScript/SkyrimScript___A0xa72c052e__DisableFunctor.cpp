@@ -163,13 +163,13 @@ unsigned int SkyrimScript___A0xa72c052e__DisableFunctor::UpdateDebugInterfaceSta
     if (mode < 3)
         state = state != 0 ? 3 : 0;
     this->flags = state;
-    Struct_140a42cb0_oldPtr* oldPtr = (Struct_140a42cb0_oldPtr*)this->virtualMachine;  // src: GUESS (medium) refcounted pointer being replaced
+    Struct_140a42cb0_oldPtr* oldPtr = (Struct_140a42cb0_oldPtr*)this->vm;  // src: GUESS (medium) refcounted pointer being replaced
     BSScript__IVirtualMachine* newPtr = GameVM_pInstance->impl;  // src: GUESS (medium) new pointer from the VM debug interface
     if ((char*)newPtr == (char*)oldPtr)
         goto done;
     if (newPtr)
         _InterlockedIncrement((volatile long*)&*(int*)&newPtr->_refCount);
-    this->virtualMachine = newPtr;
+    this->vm = newPtr;
     if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->unk08, -1) == 1) {
         ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
         this->startTime = (appTimer);
@@ -184,7 +184,7 @@ done:
 // Release refcounted member at +0x20, base dtor sub_1409b2650, conditional free (size 0x28) when flag bit0 set; returns this.
 SkyrimScript___A0xa72c052e__DisableFunctor* SkyrimScript___A0xa72c052e__DisableFunctor::Destruct_140a50510(char flags /* src: GUESS (high) */) {
     SKD_FN(140a50510);
-    BSScript__IVirtualMachine* refObj = (BSScript__IVirtualMachine*)this->virtualMachine;  // src: GUESS (medium) member at +0x20, refcount at +8
+    BSScript__IVirtualMachine* refObj = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium) member at +0x20, refcount at +8
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         ((void (*)(char*, int))(*(const BSScript__IVirtualMachine_vtbl**)refObj)->__vecDelDtor)((char*)refObj, 1);
     SkyrimScript_DelayFunctor_dtor_b2650((void**)this);  // src: GUESS (low)

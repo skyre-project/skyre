@@ -22,13 +22,13 @@ struct DoorLock {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint8_t unk00;                           // 00
     unsigned char _pad_1[0x7];
-    void* unk08;                             // 08
-    uint8_t unk10;                           // 10
+    void* lockDataKey;                       // 08  // src: FO4_PDB (confidence: high) DoorLock::LockData.pKey (copied from the door lock and cleared without one in SetFromDoorRef in both games)
+    uint8_t lockDataFlags;                   // 10  // src: FO4_PDB (confidence: high) DoorLock::LockData.cFlags (third lock value copied in SetFromDoorRef in both games)
     unsigned char _pad_11[0x7];
     void* unk18;                             // 18
     void* doorCell;                          // 20  // src: FO4_PDB (confidence: medium) (DoorLock::pDoorCell)
-    void* teleportCell;                      // 28  // src: GUESS (confidence: high) (set to the cell of the door's teleport destination)
-    void* owner;                             // 30  // src: GUESS (confidence: high) (set from GetOwner of the door reference)
+    void* teleportDoorCell;                  // 28  // src: FO4_PDB (confidence: high) DoorLock::pTeleportDoorCell (set from the teleport data's cell in SetFromDoorRef in both games)
+    void* ownershipForm;                     // 30  // src: FO4_PDB (confidence: high) DoorLock::pOwnershipForm (set from the door's owner right before rank and global in both games)
     uint32_t ownershipRank;                  // 38  // src: FO4_PDB (confidence: medium) (DoorLock::iOwnershipRank)
     unsigned char _pad_3C[0x4];
     void* ownershipGlobal;                   // 40  // src: FO4_PDB (confidence: medium) (DoorLock::pOwnershipGlobal)

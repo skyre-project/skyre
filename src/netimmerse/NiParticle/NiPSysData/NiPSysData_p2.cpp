@@ -141,7 +141,7 @@ long long NiPSysData::CopyMembers(NiPSysData* pkDest /* name src: FO4_PDB */, Ni
     crt_NiFree((char*)pkDest->rotationSpeeds);
     pkDest->rotationSpeeds = speedsCopy;
     pkDest->addedParticleCount = this->addedParticleCount;
-    pkDest->addedParticleBaseIndex = this->addedParticleBaseIndex;
+    pkDest->addedParticlesBase = this->addedParticlesBase;
     int savedBoundTail = *(int*)&this->bound.radius;  // this: GUESS (low)
     pkDest->bound.center.x = this->bound.center.x;
     pkDest->bound.center.y = this->bound.center.y;

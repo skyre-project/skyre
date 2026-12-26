@@ -39,7 +39,7 @@ struct DetectionState : public NiRefObject {
     float lastDetectedTimeStamp;              // 28  // src: FO4_PDB (confidence: high) DetectionState::fLastDetectedTimeStamp (old: unk28)
     clib::NiPoint3 lastDetectedLocation;      // 2C  NiPoint3  // src: GUESS (confidence: high) (stored together with lastDetectedTimeStamp when the level is above zero)
     float detectionRunTimeStamp;              // 38  // src: FO4_PDB (confidence: high) DetectionState::fDetectionRunTimeStamp (old: unk38)
-    clib::NiPoint3 lastNoticedLocation;       // 3C  NiPoint3  // src: GUESS (confidence: medium) (written only when the level is exactly zero, then recorded as a detection event)
+    clib::NiPoint3 detectedEventLocationX;    // 3C  NiPoint3  // src: FO4_PDB (confidence: high) DetectionState::DetectedEventLocation.x (last location vector in save and load order, used as a detected event position)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD DetectionState* DeletingDtor(char flags /* src: GUESS (medium) */);       // sub_1407c69b0
@@ -64,4 +64,4 @@ static_assert(offsetof(DetectionState, lastSeenLocation) == 0x1C, "DetectionStat
 static_assert(offsetof(DetectionState, lastDetectedTimeStamp) == 0x28, "DetectionState layout");
 static_assert(offsetof(DetectionState, lastDetectedLocation) == 0x2C, "DetectionState layout");
 static_assert(offsetof(DetectionState, detectionRunTimeStamp) == 0x38, "DetectionState layout");
-static_assert(offsetof(DetectionState, lastNoticedLocation) == 0x3C, "DetectionState layout");
+static_assert(offsetof(DetectionState, detectedEventLocationX) == 0x3C, "DetectionState layout");

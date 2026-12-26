@@ -27,17 +27,17 @@ struct ImageSpaceShaderParam : public ImageSpaceEffectParam {
 
     // flat union member was: const ImageSpaceShaderParam_vtbl* vtbl;       // classhdr: vtable access
 
-    uint32_t unk08;                           // 08  std::uint32_t
+    uint32_t filtermode;                      // 08  std::uint32_t  // src: FO4_PDB (confidence: high) ImageSpaceShaderParam::iFiltermode (cleared first in the constructor, just before the clear flag)
     bool SLIMode;                             // 0C
     uint8_t pad0D;                            // 0D  std::uint8_t
     uint16_t pad0E;                           // 0E  std::uint16_t
     uint64_t unk10;                           // 10  std::uint64_t
     uint64_t unk18;                           // 18  std::uint64_t
-    uint8_t unk20;                            // 20  std::uint8_t
+    uint8_t stencil;                          // 20  std::uint8_t  // src: FO4_PDB (confidence: high) ImageSpaceShaderParam::bStencil (byte flag cleared after the clear color block in the constructor)
     uint8_t pad21;                            // 21  std::uint8_t
     uint16_t pad22;                           // 22  std::uint16_t
-    uint32_t unk24;                           // 24  std::uint32_t
-    float unk28;                              // 28
+    uint32_t depthStencilStencilMode;         // 24  std::uint32_t  // src: FO4_PDB (confidence: medium) ImageSpaceShaderParam::eDepthStencilStencilMode (cleared after the stencil flag in the constructor)
+    float dofBlurRadius;                      // 28  // src: FO4_PDB (confidence: high) ImageSpaceShaderParam::fDOFBlurRadius (set to 7.0 in the constructor in both games)
     uint32_t unk2C;                           // 2C  std::uint32_t
     void* vertexConstantGroup;                // 30  float*
     uint32_t vertexConstantGroupSize;         // 38  std::uint32_t
@@ -60,17 +60,17 @@ struct ImageSpaceShaderParam : public ImageSpaceEffectParam {
 };
 
 static_assert(sizeof(ImageSpaceShaderParam) == 0x80, "ImageSpaceShaderParam layout");
-static_assert(offsetof(ImageSpaceShaderParam, unk08) == 0x08, "ImageSpaceShaderParam layout");
+static_assert(offsetof(ImageSpaceShaderParam, filtermode) == 0x08, "ImageSpaceShaderParam layout");
 static_assert(offsetof(ImageSpaceShaderParam, SLIMode) == 0x0C, "ImageSpaceShaderParam layout");
 static_assert(offsetof(ImageSpaceShaderParam, pad0D) == 0x0D, "ImageSpaceShaderParam layout");
 static_assert(offsetof(ImageSpaceShaderParam, pad0E) == 0x0E, "ImageSpaceShaderParam layout");
 static_assert(offsetof(ImageSpaceShaderParam, unk10) == 0x10, "ImageSpaceShaderParam layout");
 static_assert(offsetof(ImageSpaceShaderParam, unk18) == 0x18, "ImageSpaceShaderParam layout");
-static_assert(offsetof(ImageSpaceShaderParam, unk20) == 0x20, "ImageSpaceShaderParam layout");
+static_assert(offsetof(ImageSpaceShaderParam, stencil) == 0x20, "ImageSpaceShaderParam layout");
 static_assert(offsetof(ImageSpaceShaderParam, pad21) == 0x21, "ImageSpaceShaderParam layout");
 static_assert(offsetof(ImageSpaceShaderParam, pad22) == 0x22, "ImageSpaceShaderParam layout");
-static_assert(offsetof(ImageSpaceShaderParam, unk24) == 0x24, "ImageSpaceShaderParam layout");
-static_assert(offsetof(ImageSpaceShaderParam, unk28) == 0x28, "ImageSpaceShaderParam layout");
+static_assert(offsetof(ImageSpaceShaderParam, depthStencilStencilMode) == 0x24, "ImageSpaceShaderParam layout");
+static_assert(offsetof(ImageSpaceShaderParam, dofBlurRadius) == 0x28, "ImageSpaceShaderParam layout");
 static_assert(offsetof(ImageSpaceShaderParam, unk2C) == 0x2C, "ImageSpaceShaderParam layout");
 static_assert(offsetof(ImageSpaceShaderParam, vertexConstantGroup) == 0x30, "ImageSpaceShaderParam layout");
 static_assert(offsetof(ImageSpaceShaderParam, vertexConstantGroupSize) == 0x38, "ImageSpaceShaderParam layout");

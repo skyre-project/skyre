@@ -130,9 +130,9 @@ struct BSLeafAnimNode : public BSFadeNode {
     // flat union member was: const BSLeafAnimNode_vtbl* vtbl;              // classhdr: vtable access
 
     unsigned char _pad_158[0x4];
-    uint32_t leafAmplitude;                   // 15C  std::uint32_t  // src: GUESS (confidence: high) (AddTree copies the tree form's data.leafAmplitude here)
-    uint32_t leafFrequency;                   // 160  std::uint32_t  // src: GUESS (confidence: high) (AddTree copies the tree form's data.leafFrequency here)
-    float windPhaseOffset;                    // 164  // src: GUESS (confidence: medium) (random at construction; added to a table value and scaled by time for wind noise)
+    uint32_t leafAmplitudeRefr;               // 15C  std::uint32_t  // src: FO4_PDB (confidence: high) BSLeafAnimNode::fLeafAmplitudeRefr (AddTree and AddSkinnedTree copy the tree form's leaf amplitude here)
+    uint32_t leafFrequency;                   // 160  std::uint32_t  // src: FO4_PDB (confidence: high) BSLeafAnimNode::fLeafFrequency (AddTree and AddSkinnedTree copy the tree form's leaf frequency here)
+    float runningTime;                        // 164  // src: FO4_PDB (confidence: high) BSLeafAnimNode::fRunningTime (added to a table value and scaled for branch wind noise in both games)
     float unk168;                             // 168
     unsigned char _pad_16C[0x4];
 
@@ -175,9 +175,9 @@ static_assert(offsetof(BSLeafAnimNode, fadeNodeMinNearDistance) == 0x128, "BSLea
 static_assert(offsetof(BSLeafAnimNode, farDistSqr) == 0x12C, "BSLeafAnimNode layout");
 static_assert(offsetof(BSLeafAnimNode, currentFade) == 0x130, "BSLeafAnimNode layout");
 static_assert(offsetof(BSLeafAnimNode, boundRadius) == 0x134, "BSLeafAnimNode layout");
-static_assert(offsetof(BSLeafAnimNode, lastUpdateTime) == 0x138, "BSLeafAnimNode layout");
+static_assert(offsetof(BSLeafAnimNode, timeSinceUpdate) == 0x138, "BSLeafAnimNode layout");
 static_assert(offsetof(BSLeafAnimNode, frameCounter) == 0x13C, "BSLeafAnimNode layout");
-static_assert(offsetof(BSLeafAnimNode, blendedTargetFade) == 0x140, "BSLeafAnimNode layout");
+static_assert(offsetof(BSLeafAnimNode, previousMaxes) == 0x140, "BSLeafAnimNode layout");
 static_assert(offsetof(BSLeafAnimNode, currentShaderLODLevel) == 0x144, "BSLeafAnimNode layout");
 static_assert(offsetof(BSLeafAnimNode, previousShaderLODLevel) == 0x148, "BSLeafAnimNode layout");
 static_assert(offsetof(BSLeafAnimNode, meshLODFadeAmount) == 0x14C, "BSLeafAnimNode layout");
@@ -187,7 +187,7 @@ static_assert(offsetof(BSLeafAnimNode, fadeStateFlags) == 0x153, "BSLeafAnimNode
 static_assert(offsetof(BSLeafAnimNode, canStippleFade) == 0x154, "BSLeafAnimNode layout");
 static_assert(offsetof(BSLeafAnimNode, unk155) == 0x155, "BSLeafAnimNode layout");
 static_assert(offsetof(BSLeafAnimNode, unk156) == 0x156, "BSLeafAnimNode layout");
-static_assert(offsetof(BSLeafAnimNode, leafAmplitude) == 0x15C, "BSLeafAnimNode layout");
+static_assert(offsetof(BSLeafAnimNode, leafAmplitudeRefr) == 0x15C, "BSLeafAnimNode layout");
 static_assert(offsetof(BSLeafAnimNode, leafFrequency) == 0x160, "BSLeafAnimNode layout");
-static_assert(offsetof(BSLeafAnimNode, windPhaseOffset) == 0x164, "BSLeafAnimNode layout");
+static_assert(offsetof(BSLeafAnimNode, runningTime) == 0x164, "BSLeafAnimNode layout");
 static_assert(offsetof(BSLeafAnimNode, unk168) == 0x168, "BSLeafAnimNode layout");

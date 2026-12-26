@@ -739,7 +739,7 @@ BGSSaveLoadManager* BGSSaveLoadManager::Construct() {
     ((Struct_140621be0_a0*)vtables)->unk10 = vtbl_14190ad58;
 
     ConstructMap(*(clib::BSTScatterTable*)&this->_pad_70, g_BGSSaveLoadManager_ctor_data_2);
-    ConstructMap(*(clib::BSTScatterTable*)&this->locationNameMap, g_BGSSaveLoadManager_ctor_data);
+    ConstructMap(*(clib::BSTScatterTable*)&this->editorIdLocationMap, g_BGSSaveLoadManager_ctor_data);
     *(uint64_t*)&this->currentCharacterID = 0;
     this->displayCharacterID = 0xFFFFFFFF;  // none
     this->displayCharacterModded = 0;
@@ -749,26 +749,26 @@ BGSSaveLoadManager* BGSSaveLoadManager::Construct() {
     ConstructArray(&this->saveGameList);
     this->isSaveListBuilt = 0;
     this->saveCount = 0;
-    *(uint16_t*)&this->isMeasuringSaveSize = 0;
-    this->isSavingAllowed = 1;
+    *(uint16_t*)&this->simulatedMode = 0;
+    this->savingAllowed = 1;
     *(char**)&this->lastFileName = this->lastFileFullName;
     this->lastFileNameLength = 0;
     this->maxFileNameLength = sizeof(this->lastFileFullName);
     this->lastFileFullName[0] = '\0';
 
-    this->lastFileDeviceID = -1;
+    this->mostRecentSaveGameDeviceID = -1;
     this->unk254 = 0;
     this->saveLoadFile = 0;
     this->unk260 = 1;
-    this->unk268 = 0;
-    this->unk270 = 0;
-    this->unk278 = 0;
-    this->unk280 = 0;
-    this->unk288 = 0;
-    this->unk290 = 0;
-    this->unk298 = 0;
-    this->unk2A0 = 0;
-    this->unk2A8 = 0;
+    this->saveDataCreateImageSize = 0;
+    this->saveDataCreateImageHeight = 0;
+    this->saveDataCreateImageBuffer = 0;
+    this->saveDataBackgroundImageSize = 0;
+    this->saveDataBackgroundImageHeight = 0;
+    this->saveDataBackgroundImageBuffer = 0;
+    this->saveDataIconEncodedImageSize = 0;
+    this->saveDataIconEncodedImageHeight = 0;
+    this->saveDataIconEncodedImageBuffer = 0;
     this->thread = 0;
     this->isReplayingPendingLoad = 0;
     this->pendingLoadEntry = nullptr;
@@ -779,10 +779,10 @@ BGSSaveLoadManager* BGSSaveLoadManager::Construct() {
     char* const thread = (char*)&this->saveLoadThread;
     BSThread_ctor(thread);
     *(void**)thread = vtbl_14190ad08;
-    *(uint16_t*)&this->isThreadRunning = 1;
+    *(uint16_t*)&this->saveLoadTasksThreadIsRunnning = 1;
     this->unk34C = 1;
-    this->eventHandle = CreateEventA(nullptr, FALSE, FALSE, nullptr);
-    ConstructQueue(*(RequestQueue*)&this->workerRequestQueue);
+    this->saveLoadTasksThreadHaveTask = CreateEventA(nullptr, FALSE, FALSE, nullptr);
+    ConstructQueue(*(RequestQueue*)&this->saveLoadTasksThreadAsyncSaveLoadOperationQueue);
     ConstructQueue(*(RequestQueue*)&this->mainThreadRequestQueue);
     this->tickCount = GetTickCount();
 
@@ -806,7 +806,7 @@ char BGSSaveLoadManager::Save_Impl(unsigned int saveKind /* src: GUESS (medium) 
     BSWin32SaveDataSystemUtility* saveUtil = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
     const bool isReady = BSSaveDataSystemUtility_GetCanSave((void***)saveUtil);
 
-    if (isReady && this->isSavingAllowed) {
+    if (isReady && this->savingAllowed) {
         PlayerCharacter* player = g_pPlayer;  // src: GUESS (medium)
         if (!player || (((player->actorState1.lifeState & 0x1E00000) - 0x200000) & 0xFFDFFFFF) != 0 && (player->byCharGenFlag & 1) == 0) {
             if (((Struct_1406227f0_DAT_1431a5720*)VATS_pInstance)->unk20 == 0 && ((player->boolFlags >> 3) & 1) == 0) {
@@ -1039,7 +1039,7 @@ bool BGSSaveLoadManager::CanSaveGame() {
     // Each gate below must pass in order; any failure falls through to false.
     BSWin32SaveDataSystemUtility* utility = (BSWin32SaveDataSystemUtility*)((void* (*)(char*))BSWin32SaveDataSystemUtility_GetSingleton)((char*)this);  // src: GUESS (medium)
     bool result = false;  // src: GUESS (high)
-    if (BSSaveDataSystemUtility_GetCanSave((void***)utility) && this->isSavingAllowed) {
+    if (BSSaveDataSystemUtility_GetCanSave((void***)utility) && this->savingAllowed) {
         PlayerCharacter* player = g_pPlayer;  // src: GUESS (medium)
         if (!player || ((((player->actorState1.lifeState) & 0x1E00000) - 0x200000) & 0xFFDFFFFF) != 0 && ((char)player->byCharGenFlag & 1) == 0) {
             if (!((Struct_VATS_pInstance*)(*(void**)&VATS_pInstance))->unk20 && ((player->boolFlags) & 8) == 0) {
@@ -1317,7 +1317,7 @@ bool BGSSaveLoadManager::PopulateSaveList() {
     *tagSlot = 0x5b;
     // lastFileFullName is the buffer the callee (BSString::Assign) writes into.
     bool result = BSString_Assign_9ebc0(this->lastFileFullName, saveFileName, 0);  // src: GUESS (medium)
-    this->lastFileDeviceID = -1;
+    this->mostRecentSaveGameDeviceID = -1;
     *tagSlot = savedTag;
     return result;
 }

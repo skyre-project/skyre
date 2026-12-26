@@ -44,9 +44,9 @@ extern "C" unsigned int sub_1405b40a0(Struct_140571400* movieObject /* src: GUES
     if (modConfirmCallback) {
         modConfirmCallback->_refCount = 0;
         *(void**)modConfirmCallback = DAT_1418f4980;
-        void** unk10 = &modConfirmCallback->unk10;
+        void** unk10 = &modConfirmCallback->deleteModObjectInterface;
         *unk10 = 0;
-        modConfirmCallback->unk18 = (int)movieObject->unk08;
+        modConfirmCallback->deleteModType = (int)movieObject->unk08;
         modConfirmCallback->unk20 = movieObject->unk10;
         if ((unsigned char)(movieObject->unk08 >> 6) & 1) {
             Struct_140cf5a40* unk00 = movieObject->unk00;

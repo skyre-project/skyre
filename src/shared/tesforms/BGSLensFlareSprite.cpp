@@ -67,7 +67,7 @@ BGSLensFlareSprite* BGSLensFlareSprite::Construct() {
     self->unk00 = NiRefObject_vftable;
     this->_refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    this->unk10 = 0x3F800000;
+    this->colorR = 0x3F800000;
     this->unk14 = 0x3F800000;
     this->unk18 = 0x3F800000;
     this->unk1C = 0x3DCCCCCD;
@@ -76,7 +76,7 @@ BGSLensFlareSprite* BGSLensFlareSprite::Construct() {
     this->unk2C = 0x3F800000;
     this->unk30 = 1;
     *(void**)&this->textureName = 0;
-    this->texture = 0;
+    this->loadedTexture = 0;
     // Vtable is set to the final class vtable only after the sub-object at +0x48 is built.
     self->unk00 = BGSLensFlareSprite_vftable;
     try {
@@ -92,7 +92,7 @@ BGSLensFlareSprite* BGSLensFlareSprite::Construct() {
 // sub_1402633c0 -- sub_140eb11e0(p+0x38, p+0x50); tail-call sub_14152e5b0((BSLensFlareSpriteRenderData*)p).
 void BGSLensFlareSprite::RefreshRenderData() {
     SKD_FN(1402633c0);
-    BSFixedString_assign_b11e0(&this->textureName, &this->texturePath);
+    BSFixedString_assign_b11e0(&this->textureName, &this->spriteTextureTextureName);
     this->UpdateSpriteTexture();
 }
 
@@ -100,7 +100,7 @@ void BGSLensFlareSprite::RefreshRenderData() {
 BGSLensFlareSprite* BGSLensFlareSprite::DeletingDtor(char flags /* src: GUESS (high) */) {
     SKD_FN(1402635c0);
     TESTexture_dtor_f2a20((TESTexture*)(&this->spriteTexture[0]));
-    NiRefObject* refObj = (NiRefObject*)this->texture;  // src: GUESS (low)
+    NiRefObject* refObj = (NiRefObject*)this->loadedTexture;  // src: GUESS (low)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         refObj->DeleteThis();
     BSFixedString_Release(&this->textureName);
@@ -126,7 +126,7 @@ char BGSLensFlareSprite::Load(TESFile* self /* src: GUESS (high) */) {
         {
             Rec r(self);
             if (self->ReadData(r.data, r.size))
-                BGSLensFlareSpriteData_LoadFrom(&ctx->unk10, &r.slot);
+                BGSLensFlareSpriteData_LoadFrom(&ctx->colorR, &r.slot);
         }
         self->NextChunk();
     }

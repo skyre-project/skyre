@@ -930,7 +930,7 @@ void PlayerCamera::LoadGame(BGSLoadGameBuffer* stream) {
         stream->LoadDataEndian(&this->zeroOutPitch, 1);
     }
 
-    if (stateIdx == 1 && this->tempReturnStateCount == 0) {
+    if (stateIdx == 1 && this->tempReturnStatesSize == 0) {
         BSTArray_Add_fc200((unsigned*)&this->tempReturnStates, (char*)this->cameraStates[0]);
     }
 }
@@ -981,8 +981,8 @@ void PlayerCamera::Revert(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) *
     if (arrayData) {
         if (arrayCapacity >= 0)
             elemPtr = (char**)*elemPtr;
-        if (this->tempReturnStateCount) {
-            u64 remaining = this->tempReturnStateCount;  // src: GUESS (low)
+        if (this->tempReturnStatesSize) {
+            u64 remaining = this->tempReturnStatesSize;  // src: GUESS (low)
             do {
                 DragonCameraState* elem = (DragonCameraState*)*elemPtr;  // src: GUESS (low) [retyped elem -> DragonCameraState: GUESS (confidence: medium), read off the code]
                 if (*elemPtr && _InterlockedExchangeAdd((volatile long*)&elem->_refCount, -1) == 1)
@@ -992,7 +992,7 @@ void PlayerCamera::Revert(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) *
             } while (remaining);
         }
         BSTSmallArrayHeapAllocatorCore_Deallocate((int*)&this->tempReturnStates);
-        this->tempReturnStateCount = 0;
+        this->tempReturnStatesSize = 0;
     }
     this->SetState(this->cameraStates[0]);
     *(unsigned int*)&this->idleTimer = 0;
@@ -1033,11 +1033,11 @@ TESCameraState* PlayerCamera::GetAutoVanityState() {
 TESCameraState* PlayerCamera::PopState() {
     SKD_FN(1408fc8a0);
     // Array count sits at +0xb0, inside the tempReturnStates block, so offsets stay as raw casts.
-    if (this->tempReturnStateCount != 0) {
+    if (this->tempReturnStatesSize != 0) {
         // Sign of the int at +0x40 selects the storage: non-negative means a heap pointer is stored at +0x48 (guess).
         void** base = &this->tempReturnStates.unk08;  // src: GUESS (medium)
         if (this->tempReturnStates.unk00 >= 0) base = *(void***)base;
-        unsigned int idx = this->tempReturnStateCount - 1;  // src: GUESS (medium)
+        unsigned int idx = this->tempReturnStatesSize - 1;  // src: GUESS (medium)
         TESCameraState* poppedValue = (TESCameraState*)base[idx];  // src: GUESS (medium)
         base = &this->tempReturnStates.unk08;
         if (this->tempReturnStates.unk00 >= 0) base = *(void***)base;
@@ -1050,7 +1050,7 @@ TESCameraState* PlayerCamera::PopState() {
                 ((PolymorphicObject*)element)->DeletingDtor(1);
             }
         }
-        this->tempReturnStateCount = this->tempReturnStateCount - 1;
+        this->tempReturnStatesSize = this->tempReturnStatesSize - 1;
         return poppedValue;  // src: GUESS (low)
     }
     return (TESCameraState*)(*(unsigned long long*)&this->cameraStates[0]);

@@ -22,9 +22,9 @@ struct BGSSaveLoadChangesMap {
     unsigned char _pad_0[0xC];
     unsigned char unk0C[0x8];                // 0C
     uint32_t unk14;                          // 14
-    void* chainTerminator;                   // 18  // src: GUESS (confidence: high) (set to the scatter table terminator; chain walks stop at this node)
+    void* terminator;                        // 18  // src: FO4_PDB (confidence: high) BGSSaveLoadChangesMap::pTerminator (set to the scatter table terminator in the constructor in both games)
     unsigned char _pad_20[0x8];
-    uint64_t unk28;                          // 28
-    uint32_t mapLock;                        // 30  // src: GUESS (confidence: high) (built by the read-write lock constructor and locked by the map's methods)
+    uint64_t table;                          // 28  // src: FO4_PDB (confidence: high) BGSSaveLoadChangesMap::pTable (table pointer cleared in the constructor just before the lock is built)
+    uint32_t rwLock;                         // 30  // src: FO4_PDB (confidence: high) BGSSaveLoadChangesMap::RWLock (built by the read-write lock constructor last in both constructors)
 };
-static_assert(offsetof(BGSSaveLoadChangesMap, mapLock) == 0x30, "BGSSaveLoadChangesMap layout");
+static_assert(offsetof(BGSSaveLoadChangesMap, rwLock) == 0x30, "BGSSaveLoadChangesMap layout");

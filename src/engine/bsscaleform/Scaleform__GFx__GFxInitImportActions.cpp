@@ -48,7 +48,7 @@ void Scaleform__GFx__GFxInitImportActions::Execute(GFxSprite* m /* name src: FO4
     SKD_FN(140d7f0d0);
     Scaleform__GFx__GFxInitImportActions* self /* src: GUESS (medium) */ = this;
     GFxMovieDefImpl* owner = (GFxMovieDefImpl*)((char* (*)(void*))m->vtbl->vf17)(m);  // src: GUESS (medium)
-    unsigned long long index = self->unk08;  // src: GUESS (medium)
+    unsigned long long index = self->importIndex;  // src: GUESS (medium)
     Struct_140d7f0d0_container* container = (Struct_140d7f0d0_container*)owner->pBindData;  // src: GUESS (medium)
     EnterCriticalSection((LPCRITICAL_SECTION)&container->unk98);
     char* lock = (char*)&container->unk98;  // src: GUESS (medium)
@@ -71,7 +71,7 @@ void Scaleform__GFx__GFxInitImportActions::ExecuteInContext(GFxSprite* m /* name
     SKD_FN(140d7f1a0);
     Scaleform__GFx__GFxInitImportActions* lookup /* src: GUESS (low) */ = this;
     Struct_140d7f1a0_manager* manager = (Struct_140d7f1a0_manager*)pbindDef->pBindData;  // src: GUESS (medium)
-    unsigned long long index = lookup->unk08;  // src: GUESS (medium)
+    unsigned long long index = lookup->importIndex;  // src: GUESS (medium)
     EnterCriticalSection((LPCRITICAL_SECTION)&manager->unk98);
     LPCRITICAL_SECTION lock = (LPCRITICAL_SECTION)&manager->unk98;  // src: GUESS (high)
     if (index < manager->unk88) {

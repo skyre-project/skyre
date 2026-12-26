@@ -25,6 +25,6 @@ void* BSFaceGenDB__BaseData::BaseData(BSResourceFaceGenBinaryFile* sourceStr /* 
     result->refCount = 0;
     if (charsPtr->unk18 >= 0x10u)
         charsPtr = (Struct_1404279d0_charsPtr*)charsPtr->unk00;  // capacity >= 0x10 means the chars live on the heap
-    BSFixedString_ctor_b0f90(&result->unk08, (char*)charsPtr);
+    BSFixedString_ctor_b0f90(&result->name, (char*)charsPtr);
     return result;
 }

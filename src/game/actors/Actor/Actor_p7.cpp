@@ -3335,7 +3335,7 @@ int Actor::CanRun() {
             float attr1FValue = static_cast<ActorValueOwner&>(*player).GetActorValue(0x1f);  // src: GUESS (medium) (read of attribute 0x1f)
             if (attr20Copy < attr1FValue) return 0;
         }
-        if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr) && ((PlayerCharacter*)g_pPlayer)->grabSpringCount != 0 && fZKeyHeavyWeight < ((PlayerCharacter*)g_pPlayer)->grabObjectWeight) return 0;
+        if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr) && ((PlayerCharacter*)g_pPlayer)->grabSpringsSize != 0 && fZKeyHeavyWeight < ((PlayerCharacter*)g_pPlayer)->grabObjectWeight) return 0;
     }
     return 1;
 }
@@ -6563,7 +6563,7 @@ __int64 Actor::OnPlayIdle(MovementMessagePlayIdle* msg /* src: GUESS (medium) */
     MovementControllerNPC* movementCtrl2 = this->movementController;  // src: GUESS (low)
     if (movementCtrl2)
         selectIdle = (IMovementSelectIdle*)((IMovementControllerRegisterInterface*)movementCtrl2)->GetInterface_3(IMovementSelectIdle_TypeString);
-    IMovementPlayIdleResult* playIdleResult = (IMovementPlayIdleResult*)*(__int64*)&msg->playIdleResult;  // src: GUESS (confidence: medium)
+    IMovementPlayIdleResult* playIdleResult = (IMovementPlayIdleResult*)*(__int64*)&msg->requester;  // src: GUESS (confidence: medium)
     if (playIdleResult)
         ((void (*)(long long, long long, unsigned int))(*(const IMovementPlayIdleResult_vtbl**)playIdleResult)->OnPlayIdleResult)((__int64)playIdleResult, (__int64)(&msg->animEventName), actionOk);
     if (!actionOk && selectIdle)
@@ -7550,7 +7550,7 @@ __forceinline bool StaysOnBody(Actor* actor, TESObjectWEAP* weapon, const Params
     const BodyPointer body(*(volatile long**)actor->GetBiped2());
     if (!body.p)
         return false;
-    const unsigned char numWeaponsToWear = ((TESNPC*)actor->data.objectReference)->gearedUpWeaponCount;  // src: GUESS (medium)
+    const unsigned char numWeaponsToWear = ((TESNPC*)actor->data.objectReference)->gearedUpWeapons;  // src: GUESS (medium)
     return sub_14021ac70((void*)body.p) < numWeaponsToWear;
 }
 

@@ -382,7 +382,7 @@ struct TextDocView {  // GFxTextDocView
                            kWordWrap = 8 };  // flags
     enum : unsigned char { kReformat = 1,
                            kCompleteReformat = 2,
-                           kBitmapFontUsed = 0x20 };  // runtimeFlags
+                           kBitmapFontUsed = 0x20 };  // rtFlags
     enum : unsigned char { kShrinkText = 0x10,
                            kFitText = 0x20,
                            kAutoFitMask = 0x30 };  // alignProps
@@ -1263,7 +1263,7 @@ char Scaleform__Render__Text__DocView::CreateVisibleTextLayout(Struct_140e48ee0*
         sub_140e763a0(self, &self->unk38, entryArray, &srcState->unk74, resultIndex, layoutWidth, layoutHeight);  // src: GUESS (low)
     }
 
-    Struct_140e48ee0_child* child = (Struct_140e48ee0_child*)self->lines;  // src: GUESS (medium)
+    Struct_140e48ee0_child* child = (Struct_140e48ee0_child*)self->lineBuffer;  // src: GUESS (medium)
     if (child && (child->unk90 || child->unkA8)) {
         return sub_140e06f20(&self->unk38, ctx3, ctx4, ctx5, 0, 0);
     }
@@ -2113,11 +2113,11 @@ void Scaleform__Render__Text__DocView::SetFontScaleFactor(float scale) {
     SKD_FN(140e4fcd0);
     Scaleform__Render__Text__DocView* self = this;
     if (scale == 1.0f) {
-        self->runtimeFlags &= ~4u;
-        self->unk1C2 = 20;
+        self->rtFlags &= ~4u;
+        self->fontScaleFactor = 20;
     } else {
-        self->runtimeFlags |= 4u;
-        self->unk1C2 = (uint16_t)(int)(scale * 20.0f);
+        self->rtFlags |= 4u;
+        self->fontScaleFactor = (uint16_t)(int)(scale * 20.0f);
     }
 }
 

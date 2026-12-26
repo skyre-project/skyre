@@ -38,8 +38,8 @@ typedef unsigned (*Slot3)(void*, void*, void*, void*, bool);
 }
 
 extern "C" unsigned sub_140ed14f0(BSResource___A0xac99f91c__GlobalLocations* self, void* a2, void* a3, void* a4, bool flag) {
-    ScopedLock g((char*)&self->listLock);
-    LNode* n = (LNode*)self->sortedLocations;
+    ScopedLock g((char*)&self->lock);
+    LNode* n = (LNode*)self->head;
     unsigned r = 1;
     for (; n; n = n->next) {
         if (!r) break;

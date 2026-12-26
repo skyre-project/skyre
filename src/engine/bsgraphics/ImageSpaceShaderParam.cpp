@@ -120,12 +120,12 @@ ImageSpaceShaderParam* ImageSpaceShaderParam::Construct() {
     ImageSpaceShaderParam* self = this;
     try {
         *(void**)self = vtbl_141b40a38;
-        this->unk08 = 0;
+        this->filtermode = 0;
         (*(unsigned char*)&this->SLIMode) = 0;
-        this->unk20 = 0;
-        this->unk24 = 0;
+        this->stencil = 0;
+        this->depthStencilStencilMode = 0;
         // 0x40e00000 is the float 7.0f default
-        *(unsigned int*)&self->unk28 = 0x40e00000;
+        *(unsigned int*)&self->dofBlurRadius = 0x40e00000;
         this->vertexConstantGroup = nullptr;
         this->vertexConstantGroupSize = 0;
         this->pixelConstantGroup = nullptr;

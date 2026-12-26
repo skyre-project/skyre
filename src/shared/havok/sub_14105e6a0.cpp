@@ -31,15 +31,15 @@ extern "C" bhkCharacterPointCollector* sub_14105e6a0(bhkCharacterPointCollector*
     {
         // release the +0x220 refcounted ref while the tag is set
         TagScope g(tagSlot);
-        NiRefObject* refObj = (NiRefObject*)*(volatile long**)&self->unk220;  // src: GUESS (medium)
+        NiRefObject* refObj = (NiRefObject*)*(volatile long**)&self->startCollector;  // src: GUESS (medium)
         if (refObj) {
-            self->unk220 = nullptr;
+            self->startCollector = nullptr;
             if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
                 refObj->DeleteThis();
         }
     }
     // second release of +0x220 after the tag is restored
-    NiRefObject* refObj2 = (NiRefObject*)*(volatile long**)&self->unk220;  // src: GUESS (medium)
+    NiRefObject* refObj2 = (NiRefObject*)*(volatile long**)&self->startCollector;  // src: GUESS (medium)
     if (refObj2 && _InterlockedExchangeAdd((volatile long*)&refObj2->_refCount, -1) == 1)
         refObj2->DeleteThis();
     try {

@@ -16,12 +16,12 @@ struct CombatBehaviorFlyingAttack {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* path;                              // 00  // src: FO4_PDB (confidence: medium) (CombatBehaviorFlyingAttack::spPath)
-    void* targetSelector;                    // 08  // src: GUESS (confidence: high) (holds a new CombatTargetSelectorFixed made for the attack target)
-    unsigned char disableActionController[0x8]; // 10  // src: GUESS (confidence: high) (holds a new CombatDisableActionController)
+    void* targetSelector;                    // 08  // src: FO4_PDB (confidence: high) CombatBehaviorFlyingAttack::spTargetSelector (new target selector stored and updated in Enter)
+    unsigned char disableActionController[0x8]; // 10  // src: FO4_PDB (confidence: high) CombatBehaviorFlyingAttack::spDisableActionController (new disable action controller stored after the selector)
     uint32_t targetLocation;                 // 18  // src: FO4_PDB (confidence: medium) (CombatBehaviorFlyingAttack::TargetLocation)
-    uint32_t targetLocationY;                // 1C  // src: GUESS (confidence: medium) (second float of the target position stored at targetLocation)
-    uint32_t targetLocationZ;                // 20  // src: GUESS (confidence: medium) (third float of the target position stored at targetLocation)
-    float recheckTimerStart;                 // 24  // src: GUESS (confidence: medium) (AI timer start; when elapsed the target's movement is checked again)
-    uint32_t unk28;                          // 28
+    uint32_t targetLocationY;                // 1C  // src: FO4_PDB (confidence: high) CombatBehaviorFlyingAttack::TargetLocation.y (copied from the target position)
+    uint32_t targetLocationZ;                // 20  // src: FO4_PDB (confidence: high) CombatBehaviorFlyingAttack::TargetLocation.z (copied from the target position)
+    float checkTargetTimerStartTime;         // 24  // src: FO4_PDB (confidence: high) CombatBehaviorFlyingAttack::CheckTargetTimer.fStartTime (set to the AI time at the end of Enter)
+    uint32_t checkTargetTimerTargetTime;     // 28  // src: FO4_PDB (confidence: high) CombatBehaviorFlyingAttack::CheckTargetTimer.fTargetTime (set to 0.5 next to the start time, as in FO4)
 };
-static_assert(offsetof(CombatBehaviorFlyingAttack, unk28) == 0x28, "CombatBehaviorFlyingAttack layout");
+static_assert(offsetof(CombatBehaviorFlyingAttack, checkTargetTimerTargetTime) == 0x28, "CombatBehaviorFlyingAttack layout");

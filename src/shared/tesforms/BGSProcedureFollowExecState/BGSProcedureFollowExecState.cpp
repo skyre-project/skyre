@@ -439,7 +439,7 @@ void** BGSProcedureFollowExecState::Destruct() {
     this->endWhenLeaderAtLocation = 0;
     this->endWhenLeaderLeavesLocation = 0;
     this->targetHandle = BSUntypedPointerHandle_16_10_hNull;
-    PathingRequest* refObj = this->pathingRequest;  // src: GUESS (medium)
+    PathingRequest* refObj = this->request;  // src: GUESS (medium)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)  // last reference: destroy
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     *(void**)this = IProcedureTreeExecState_vftable;
@@ -555,18 +555,18 @@ void BGSProcedureFollowExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
         (*reinterpret_cast<void (**)(char*, char*)>(*reinterpret_cast<char**>(obj) + 0xA0))(obj, (char*)buf);
     }
 
-    WriteBytes((char*)buf, &this->noLineOfSightTime[0], 4, 4, 0);
+    WriteBytes((char*)buf, &this->pursueTimer[0], 4, 4, 0);
     WriteBytes((char*)buf, &this->followRadiusMin, 4, 4, 0);
     WriteBytes((char*)buf, &this->followRadiusMax, 4, 4, 0);
 
     StreamWrapper stream((char*)buf);  // src: GUESS (low)
     {
-        SmartPtr sp((char*)this->pathingRequest);  // src: GUESS (low)
+        SmartPtr sp((char*)this->request);  // src: GUESS (low)
         (*reinterpret_cast<void (**)(void*, SmartPtr*)>(reinterpret_cast<char*>(stream.data[0]) + 0x60))(&stream, &sp);
 
-        WriteBytes((char*)buf, &this->requiresLineOfSight[0], 1, 1, 0);
-        WriteBytes((char*)buf, &this->unk3D[0], 1, 1, 0);
-        WriteBytes((char*)buf, &this->headtrackTarget[0], 1, 1, 0);
+        WriteBytes((char*)buf, &this->needLOS[0], 1, 1, 0);
+        WriteBytes((char*)buf, &this->accompany[0], 1, 1, 0);
+        WriteBytes((char*)buf, &this->onlyNeedLOS[0], 1, 1, 0);
         WriteBytes((char*)buf, &this->warnToLeave, 1, 1, 0);
         WriteBytes((char*)buf, ((Struct_14046fc90_this*)this)->unk40, 1, 1, 0);
     }
@@ -619,7 +619,7 @@ void BGSProcedureFollowExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
         this->endWhenLeaderLeavesLocation = (IAIWorldLocation*)LookupAndCreate(str3.data, &hash3, (char*)stream);
     }
 
-    ReadDword((char*)stream, &this->noLineOfSightTime[0]);
+    ReadDword((char*)stream, &this->pursueTimer[0]);
     ReadDword((char*)stream, &this->followRadiusMin);
     ReadDword((char*)stream, &this->followRadiusMax);
 
@@ -631,20 +631,20 @@ void BGSProcedureFollowExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
     (*(void (**)(StreamReader*, RefObj**))((Struct_14046ff60_vftable*)readerRef.vftable)->unk68)(&readerRef, &refTmp.p);
 
     RefObj* newRef = refTmp.p;
-    RefObj* oldRef = (RefObj*)this->pathingRequest;
+    RefObj* oldRef = (RefObj*)this->request;
     if (newRef != oldRef) {
         if (newRef) {
             _InterlockedIncrement(&newRef->refCount);
         }
-        *(RefObj**)&this->pathingRequest = newRef;
+        *(RefObj**)&this->request = newRef;
         if (oldRef && _InterlockedExchangeAdd(&oldRef->refCount, -1) == 1) {
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
         }
     }
 
-    ReadByteFlag((char*)stream, (char*)&this->requiresLineOfSight[0]);
-    ReadByteFlag((char*)stream, (char*)&this->unk3D[0]);
-    ReadByteFlag((char*)stream, (char*)&this->headtrackTarget[0]);
+    ReadByteFlag((char*)stream, (char*)&this->needLOS[0]);
+    ReadByteFlag((char*)stream, (char*)&this->accompany[0]);
+    ReadByteFlag((char*)stream, (char*)&this->onlyNeedLOS[0]);
     ReadByteFlag((char*)stream, (char*)&this->warnToLeave);
     ReadByteFlag((char*)stream, (char*)((Struct_14046fc90_this*)this)->unk40);
 
@@ -703,7 +703,7 @@ void BGSProcedureFollowExecState::ProcessLow(char** context /* src: GUESS (mediu
     }
     NiPtrGuard runningRequest;
     Actor_GetCurrentPathingRequest(follower, &runningRequest.p);
-    if ((char*)this->pathingRequest != runningRequest.p) AssignRequest(this->pathingRequest, nullptr);
+    if ((char*)this->request != runningRequest.p) AssignRequest(this->request, nullptr);
 
     Actor* const leadingActor = leader->formType == FormType::kActorCharacter ? (Actor*)leader : nullptr;
     if (leadingActor) Actor_AddFollower((void**)leadingActor, follower, (this->followRadiusMax + this->followRadiusMin) * 0.5f);
@@ -713,7 +713,7 @@ void BGSProcedureFollowExecState::ProcessLow(char** context /* src: GUESS (mediu
         return;
     }
 
-    if (this->pathingRequest && !Actor_IsPathingComplete(follower)) return;
+    if (this->request && !Actor_IsPathingComplete(follower)) return;
     const bool isFarOff = follower->GetDistanceSqFromReference(leader, false, false) > this->followRadiusMax * this->followRadiusMax;
     const bool endsAtLocation = this->endWhenFollowerAtLocation || this->endWhenLeaderAtLocation || this->endWhenLeaderLeavesLocation;
     if (!isFarOff && !endsAtLocation) return;
@@ -746,7 +746,7 @@ void BGSProcedureFollowExecState::ProcessLow(char** context /* src: GUESS (mediu
         NiPtrGuard argument(request.p);
         Actor_SetPathfindingGoal_a56b0(follower, &argument.p);
     }
-    AssignRequest(this->pathingRequest, (PathingRequest*)path);
+    AssignRequest(this->request, (PathingRequest*)path);
 }
 
 namespace {
@@ -806,7 +806,7 @@ BGSProcedureFollowExecState* BGSProcedureFollowExecState::DeletingDtor(char flag
     this->targetHandle = (BSUntypedPointerHandle_16_10_hNull);
 
     // refcounted member at 0x28: drop one reference, destroy on last release
-    PathingRequest* refObj = this->pathingRequest;  // src: GUESS (medium)
+    PathingRequest* refObj = this->request;  // src: GUESS (medium)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         ((void (*)(void*, int))(*(const BSPathingRequest_vtbl**)refObj)->__vecDelDtor)(refObj, 1);
 

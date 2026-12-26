@@ -250,7 +250,7 @@ void BSResource__CacheDrive__Impl::Destruct_140eda920() {
     // Drop the reference; the last owner destroys the object through its vtable slot 0.
     if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->unk08, -1) == 1)
         ((PolymorphicObject*)refCounted)->DeletingDtor(1);
-    CloseHandle(this->semaphoreHandle);
+    CloseHandle(this->exitSema);
     BSThread_dtor_e3fe0((char*)this);
 }
 
@@ -267,7 +267,7 @@ BSResource__CacheDrive__Impl* BSResource__CacheDrive__Impl::Destruct_140edab20(c
     Struct_140edab20_refHolder* refHolder = (Struct_140edab20_refHolder*)this->task;  // src: GUESS (low)
     if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->unk08, -1) == 1)
         ((PolymorphicObject*)refHolder)->DeletingDtor(1);
-    CloseHandle(this->semaphoreHandle);
+    CloseHandle(this->exitSema);
     BSThread_dtor_e3fe0((char*)this);
     if (flags & 1)
         operator_delete_sized(this, 0x98u);

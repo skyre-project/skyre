@@ -66,7 +66,7 @@ long long BGSRelationshipChangeRankEvent::Construct_140530990(TESObjectREFR* apA
     int idA;  // src: GUESS (medium)
     int idB;  // src: GUESS (medium)
     unsigned lookupResult;  // src: GUESS (medium)
-    record->unk00 = 0;
+    record->actor1Handle = 0;
     // A ref with a non-zero low refcount field is resolved through the handle lookup; otherwise the shared default id is used.
     if (!apActor1 || (apActor1->_refCount & 0x3FF) != 0) {
         CreateRefHandle(&lookupResult, apActor1);

@@ -124,9 +124,9 @@ struct BSTempEffectGeometryDecal : public BSTempEffect {
     clib::NiPoint3 origin;                    // 8C  NiPoint3
     clib::NiPoint3 direction;                 // 98  NiPoint3
     float width;                              // A4
-    uint32_t vertexCount;                     // A8  std::uint32_t  // src: GUESS (confidence: high) (DecalProjection stores the output vertex count; zero means nothing to attach)
+    uint32_t numVerts;                        // A8  std::uint32_t  // src: FO4_PDB (confidence: high) BSTempEffectGeometryDecal::iNumVerts (zero makes Attach give up, as in FO4; stored after projection)
     uint32_t flags;                           // AC  std::uint32_t
-    bool isFadingOut;                         // B0  // src: GUESS (confidence: high) (Set by Update when lifetime expires; then alpha fades and the decal is detached)
+    bool fading;                              // B0  // src: FO4_PDB (confidence: high) BSTempEffectGeometryDecal::bFading (same checks and set with lifetime 1 in Update in both games)
     unsigned char _pad_B1[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -164,6 +164,6 @@ static_assert(offsetof(BSTempEffectGeometryDecal, rotation) == 0x68, "BSTempEffe
 static_assert(offsetof(BSTempEffectGeometryDecal, origin) == 0x8C, "BSTempEffectGeometryDecal layout");
 static_assert(offsetof(BSTempEffectGeometryDecal, direction) == 0x98, "BSTempEffectGeometryDecal layout");
 static_assert(offsetof(BSTempEffectGeometryDecal, width) == 0xA4, "BSTempEffectGeometryDecal layout");
-static_assert(offsetof(BSTempEffectGeometryDecal, vertexCount) == 0xA8, "BSTempEffectGeometryDecal layout");
+static_assert(offsetof(BSTempEffectGeometryDecal, numVerts) == 0xA8, "BSTempEffectGeometryDecal layout");
 static_assert(offsetof(BSTempEffectGeometryDecal, flags) == 0xAC, "BSTempEffectGeometryDecal layout");
-static_assert(offsetof(BSTempEffectGeometryDecal, isFadingOut) == 0xB0, "BSTempEffectGeometryDecal layout");
+static_assert(offsetof(BSTempEffectGeometryDecal, fading) == 0xB0, "BSTempEffectGeometryDecal layout");

@@ -32,10 +32,10 @@ struct PackageTarget {
     SKD_METHOD unsigned int GetIdIfTypeTag5();          // sub_1404a5b80
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint8_t targetType;                      // 00  // src: GUESS (confidence: high) (type tag: 0 means the target at 08 is a reference handle or form ID)
+    uint8_t targType;                        // 00  // src: FO4_PDB (confidence: high) PackageTarget::eTargType (type tag tested by SetTargReference and InitItem in both games)
     unsigned char _pad_1[0x7];
     int32_t interruptTarg;                   // 08  // src: FO4_PDB (confidence: high) (PackageTarget::eInterruptTarg)
     unsigned char _pad_C[0x4];
-    int32_t unk10;                           // 10
+    int32_t value;                           // 10  // src: FO4_PDB (confidence: high) PackageTarget::iValue (value copied by Copy after the target)
 };
-static_assert(offsetof(PackageTarget, unk10) == 0x10, "PackageTarget layout");
+static_assert(offsetof(PackageTarget, value) == 0x10, "PackageTarget layout");

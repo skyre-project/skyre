@@ -345,7 +345,7 @@ TES* TES::Construct(void* apPathname /* name src: FO4_PDB */, NiNode* apRoot /* 
     self->activeImageSpaceModifiers.item = 0;
     self->activeImageSpaceModifiers.next = 0;
     self->unk118 = 0;
-    self->unk120 = 0;
+    self->cellCaptureStartTime = 0;
     self->unk128 = 0;
     *(u64*)&self->landBorderMode = 0;
     *(u64*)&self->fadeWhenLoading = 0;

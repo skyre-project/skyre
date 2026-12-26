@@ -87,10 +87,10 @@ struct BSWaterShaderMaterial : public BSShaderMaterial {
     float underwaterFogRange;                 // 168  // src: GUESS (confidence: high) (UpdateWaterMaterial sets it to underwater fog far distance minus near)
     float underwaterFogAmount;                // 16C
     float fresnelAmount;                      // 170
-    uint32_t unk174;                          // 174  std::uint32_t
-    uint32_t unk178;                          // 178  std::uint32_t
-    uint8_t unk17C;                           // 17C  std::uint8_t
-    uint8_t unk17D;                           // 17D  std::uint8_t
+    uint32_t uwTexOffsetX;                    // 174  std::uint32_t  // src: FO4_PDB (confidence: high) BSWaterShaderMaterial::uwTexOffsetX (hashed and copied as the first of four trailing fields, same run as FO4)
+    uint32_t uwTexOffsetY;                    // 178  std::uint32_t  // src: FO4_PDB (confidence: high) BSWaterShaderMaterial::uwTexOffsetY (hashed and copied second in the same trailing run as FO4)
+    uint8_t updateConstants;                  // 17C  std::uint8_t  // src: FO4_PDB (confidence: high) BSWaterShaderMaterial::bUpdateConstants (third of the trailing run copied in CopyMembers in both games)
+    uint8_t useDefaultReflectionTexture;      // 17D  std::uint8_t  // src: FO4_PDB (confidence: high) BSWaterShaderMaterial::bUseDefaultReflectionTexture (when set, the default texture is bound instead of the static reflection map)
     uint8_t unk17E;                           // 17E  std::uint8_t
     uint8_t unk17F;                           // 17F  std::uint8_t
 
@@ -154,9 +154,9 @@ static_assert(offsetof(BSWaterShaderMaterial, underwaterFogDistFar) == 0x164, "B
 static_assert(offsetof(BSWaterShaderMaterial, underwaterFogRange) == 0x168, "BSWaterShaderMaterial layout");
 static_assert(offsetof(BSWaterShaderMaterial, underwaterFogAmount) == 0x16C, "BSWaterShaderMaterial layout");
 static_assert(offsetof(BSWaterShaderMaterial, fresnelAmount) == 0x170, "BSWaterShaderMaterial layout");
-static_assert(offsetof(BSWaterShaderMaterial, unk174) == 0x174, "BSWaterShaderMaterial layout");
-static_assert(offsetof(BSWaterShaderMaterial, unk178) == 0x178, "BSWaterShaderMaterial layout");
-static_assert(offsetof(BSWaterShaderMaterial, unk17C) == 0x17C, "BSWaterShaderMaterial layout");
-static_assert(offsetof(BSWaterShaderMaterial, unk17D) == 0x17D, "BSWaterShaderMaterial layout");
+static_assert(offsetof(BSWaterShaderMaterial, uwTexOffsetX) == 0x174, "BSWaterShaderMaterial layout");
+static_assert(offsetof(BSWaterShaderMaterial, uwTexOffsetY) == 0x178, "BSWaterShaderMaterial layout");
+static_assert(offsetof(BSWaterShaderMaterial, updateConstants) == 0x17C, "BSWaterShaderMaterial layout");
+static_assert(offsetof(BSWaterShaderMaterial, useDefaultReflectionTexture) == 0x17D, "BSWaterShaderMaterial layout");
 static_assert(offsetof(BSWaterShaderMaterial, unk17E) == 0x17E, "BSWaterShaderMaterial layout");
 static_assert(offsetof(BSWaterShaderMaterial, unk17F) == 0x17F, "BSWaterShaderMaterial layout");

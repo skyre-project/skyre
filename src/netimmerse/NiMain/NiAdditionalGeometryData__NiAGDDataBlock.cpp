@@ -81,12 +81,12 @@ bool NiAdditionalGeometryData__NiAGDDataBlock::IsEqual(void* pkOther__p) {
 __int64 NiAdditionalGeometryData__NiAGDDataBlock::FreeBuffer() {
     SKD_FN(140f1d380);
     NiAdditionalGeometryData__NiAGDDataBlock* self /* src: GUESS (medium) */ = this;
-    Opaque_140f1d380_owned* owned = (Opaque_140f1d380_owned*)self->unk08;  // src: GUESS (medium)
-    if (owned && self->unk10)
+    Opaque_140f1d380_owned* owned = (Opaque_140f1d380_owned*)self->pucDataBlock;  // src: GUESS (medium)
+    if (owned && self->ownData)
         crt_NiFree((char*)owned);
-    self->unk08 = 0;
-    self->unk00 = 0;
-    (*(unsigned short*)&self->unk11) = 0;
-    self->unk10 = 0;
+    self->pucDataBlock = 0;
+    self->dataBlockSize = 0;
+    (*(unsigned short*)&self->bsHeap) = 0;
+    self->ownData = 0;
     return 0;
 }

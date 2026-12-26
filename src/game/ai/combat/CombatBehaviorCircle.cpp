@@ -458,21 +458,21 @@ void CombatBehaviorCircle::Update() {
 void CombatBehaviorCircle::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140885410);
     CombatBehaviorCircle* self /* src: GUESS (high) */ = this;
-    AITimer_SaveGame(&self->lastUpdateTime, stream);
-    CombatObject_Save(stream, self->combatPath);
+    AITimer_SaveGame(&self->checkPathTimerStartTime, stream);
+    CombatObject_Save(stream, self->path);
 }
 
 // sub_140885450  name: CombatBehaviorCircle::LoadGame  // src: FO4_PDB (order: between 140884a10 and 1408854b0; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 81, here 90)
 __int64 CombatBehaviorCircle::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140885450);
     CombatBehaviorCircle* self /* src: GUESS (medium) */ = this;
-    AITimer_LoadGame(&self->lastUpdateTime, stream);
+    AITimer_LoadGame(&self->checkPathTimerStartTime, stream);
     __int64 newPtr = (__int64)sub_140855090(stream);  // src: GUESS (medium)
-    volatile long* oldPtr = (volatile long*)self->combatPath;  // src: GUESS (medium)
-    if ((long long)self->combatPath != newPtr) {
+    volatile long* oldPtr = (volatile long*)self->path;  // src: GUESS (medium)
+    if ((long long)self->path != newPtr) {
         if (newPtr)
             _InterlockedIncrement((volatile long*)(newPtr + 8));
-        *(long long*)&self->combatPath = newPtr;
+        *(long long*)&self->path = newPtr;
         if (oldPtr) {
             // Release the old reference; destroy the object when the count hits zero.
             newPtr = (unsigned int)_InterlockedExchangeAdd(oldPtr + 2, -1);

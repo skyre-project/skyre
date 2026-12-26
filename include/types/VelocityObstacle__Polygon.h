@@ -16,16 +16,16 @@ struct VelocityObstacle__Polygon {
     SKD_METHOD long long Read(char* archive /* src: GUESS (medium) */); // sub_1412477d0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    float unk00;                             // 00
-    float unk04;                             // 04
-    float unk08;                             // 08
-    float unk0C;                             // 0C
-    float unk10;                             // 10
-    float unk14;                             // 14
-    int32_t vertices;                        // 18  // src: GUESS (confidence: medium) (start of the small point array, resized on load; its sign selects the storage)
+    float boundsMinX;                        // 00  // src: FO4_PDB (confidence: high) Polygon::BoundsMin.x (first of six floats streamed in order by Read and Write)
+    float boundsMinY;                        // 04  // src: FO4_PDB (confidence: high) Polygon::BoundsMin.y (second of six floats streamed in order by Read and Write)
+    float boundsMinZ;                        // 08  // src: FO4_PDB (confidence: high) Polygon::BoundsMin.z (third of six floats streamed in order by Read and Write)
+    float boundsMaxX;                        // 0C  // src: FO4_PDB (confidence: high) Polygon::BoundsMax.x (fourth of six floats streamed in order by Read and Write)
+    float boundsMaxY;                        // 10  // src: FO4_PDB (confidence: high) Polygon::BoundsMax.y (fifth of six floats streamed in order by Read and Write)
+    float boundsMaxZ;                        // 14  // src: FO4_PDB (confidence: high) Polygon::BoundsMax.z (sixth of six floats streamed in order by Read and Write)
+    int32_t vertices;                        // 18  // src: FO4_PDB (confidence: high) Polygon::Vertices (small point array resized by Read after the bounds)
     unsigned char _pad_1C[0x4];
     char* vertexData;                        // 20  // src: GUESS (confidence: medium) (inline or heap storage of the point array, chosen by the sign of +0x18)
     unsigned char _pad_28[0x70];
-    uint32_t vertexCount;                    // 98  // src: GUESS (confidence: high) (written before the vertices and bounds the loop over them)
+    uint32_t verticesSize;                   // 98  // src: FO4_PDB (confidence: high) Polygon::Vertices.iSize (point count written before the points and bounding the loop)
 };
-static_assert(offsetof(VelocityObstacle__Polygon, vertexCount) == 0x98, "VelocityObstacle__Polygon layout");
+static_assert(offsetof(VelocityObstacle__Polygon, verticesSize) == 0x98, "VelocityObstacle__Polygon layout");

@@ -30,10 +30,10 @@ struct TESRegionPointList {
     SKD_METHOD char SelfIntersects(char allowWrap /* src: GUESS (low) */); // sub_14025acb0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* regionPoint;                       // 00  // src: GUESS (confidence: high) (the region point of this list node, copied and distance-tested by the list methods)
+    void* item;                              // 00  // src: FO4_PDB (confidence: high) TESRegionPointList::m_item (point held by each list node in Copy and GetNearestPoint)
     void* next;                              // 08  // src: GUESS (confidence: high) (link to the next node of the point list, followed when walking it)
     unsigned char _pad_10[0x8];
-    char unk18;                              // 18
+    char ownsPointMemory;                    // 18  // src: FO4_PDB (confidence: high) TESRegionPointList::bOwnsPointMemory (copied to the new list and decides whether points are copied)
     unsigned char _pad_19[0x3];
     float minX;                              // 1C  // src: GUESS (confidence: high) (lowered to a new point's X in Add and used by IsInsideRegion)
     float minY;                              // 20  // src: GUESS (confidence: high) (lowered to a new point's Y in Add and used by IsInsideRegion)

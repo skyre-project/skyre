@@ -39,10 +39,10 @@ struct PathFollowerStateFollowPathToParameter : public IPathFollowerState {
     // flat union member was: const PathFollowerStateFollowPathToParameter_vtbl* vtbl; // classhdr: vtable access
 
     float unk08;                              // 08
-    float unk0C;                              // 0C
-    float targetParameter;                    // 10  // src: GUESS (confidence: medium) (path parameter that Update measures the remaining distance to)
+    float nextNodeSpeed;                      // 0C  // src: FO4_PDB (confidence: high) PathFollowerStateFollowPathToParameter::fNextNodeSpeed (Update reports it as the speed wanted at the action, as in Fallout 4)
+    float nextNodeParameter;                  // 10  // src: FO4_PDB (confidence: high) PathFollowerStateFollowPathToParameter::fNextNodeParameter (Update reports the distance to this path parameter, as in Fallout 4)
     unsigned char _pad_14[0x4];
-    ICheckEndReachedFunctor* checkEndReachedFunctor; // 18  (run time: ICheckEndReachedFunctor)  // src: GUESS (confidence: medium) +0x18 (old: unk18)
+    ICheckEndReachedFunctor* endReachedFunctor;      // 18  (run time: ICheckEndReachedFunctor)  // src: FO4_PDB (confidence: high) PathFollowerStateFollowPathToParameter::pEndReachedFunctor (end test functor saved and restored through the functor mapper)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD PathFollowerStateFollowPathToParameter* Construct();           // sub_141245df0
@@ -57,6 +57,6 @@ struct PathFollowerStateFollowPathToParameter : public IPathFollowerState {
 
 static_assert(sizeof(PathFollowerStateFollowPathToParameter) == 0x20, "PathFollowerStateFollowPathToParameter layout");
 static_assert(offsetof(PathFollowerStateFollowPathToParameter, unk08) == 0x08, "PathFollowerStateFollowPathToParameter layout");
-static_assert(offsetof(PathFollowerStateFollowPathToParameter, unk0C) == 0x0C, "PathFollowerStateFollowPathToParameter layout");
-static_assert(offsetof(PathFollowerStateFollowPathToParameter, targetParameter) == 0x10, "PathFollowerStateFollowPathToParameter layout");
-static_assert(offsetof(PathFollowerStateFollowPathToParameter, checkEndReachedFunctor) == 0x18, "PathFollowerStateFollowPathToParameter layout");
+static_assert(offsetof(PathFollowerStateFollowPathToParameter, nextNodeSpeed) == 0x0C, "PathFollowerStateFollowPathToParameter layout");
+static_assert(offsetof(PathFollowerStateFollowPathToParameter, nextNodeParameter) == 0x10, "PathFollowerStateFollowPathToParameter layout");
+static_assert(offsetof(PathFollowerStateFollowPathToParameter, endReachedFunctor) == 0x18, "PathFollowerStateFollowPathToParameter layout");

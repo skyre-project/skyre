@@ -36,7 +36,7 @@ struct CombatCoverSearchDebugData : public CombatObject {
 
     // flat union member was: const CombatCoverSearchDebugData_vtbl* vtbl;  // classhdr: vtable access
 
-    CombatProjectileAimController* combatProjectileAimController; // 10  (retail code: CombatProjectileAimController)  // src: GUESS (confidence: medium) +0x10 (old: unk10)
+    CombatProjectileAimController* coverSearch;                   // 10  (retail code: CombatProjectileAimController)  // src: FO4_PDB (confidence: high) CombatCoverSearchDebugData::spCoverSearch (first object saved and loaded, ahead of the result array)
     clib::BSTArray<void> resultArray;         // 18  BSTArray<void>  // src: FO4_PDB +0x18 (old: unk18)
 
     // ---- class methods (classhdr.py) ----
@@ -49,5 +49,5 @@ struct CombatCoverSearchDebugData : public CombatObject {
 static_assert(sizeof(CombatCoverSearchDebugData) == 0x30, "CombatCoverSearchDebugData layout");
 static_assert(offsetof(CombatCoverSearchDebugData, _refCount) == 0x08, "CombatCoverSearchDebugData layout");
 static_assert(offsetof(CombatCoverSearchDebugData, unk0C) == 0x0C, "CombatCoverSearchDebugData layout");
-static_assert(offsetof(CombatCoverSearchDebugData, combatProjectileAimController) == 0x10, "CombatCoverSearchDebugData layout");
+static_assert(offsetof(CombatCoverSearchDebugData, coverSearch) == 0x10, "CombatCoverSearchDebugData layout");
 static_assert(offsetof(CombatCoverSearchDebugData, resultArray) == 0x18, "CombatCoverSearchDebugData layout");

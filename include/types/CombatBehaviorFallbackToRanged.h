@@ -16,7 +16,7 @@ struct CombatBehaviorFallbackToRanged {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    float lastUpdateTime;                    // 08  // src: GUESS (confidence: high) (AI timer value; Update waits for the interval to pass after it)
-    float unk0C;                             // 0C
+    float checkPathTimerStartTime;           // 08  // src: FO4_PDB (confidence: high) CombatBehaviorFallbackToRanged::CheckPathTimer.fStartTime (throttle timer of the path check in Update)
+    float checkPathTimerTargetTime;          // 0C  // src: FO4_PDB (confidence: high) CombatBehaviorFallbackToRanged::CheckPathTimer.fTargetTime (set to 0.1 after each path check)
 };
-static_assert(offsetof(CombatBehaviorFallbackToRanged, unk0C) == 0xC, "CombatBehaviorFallbackToRanged layout");
+static_assert(offsetof(CombatBehaviorFallbackToRanged, checkPathTimerTargetTime) == 0xC, "CombatBehaviorFallbackToRanged layout");

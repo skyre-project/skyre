@@ -41,13 +41,13 @@ struct FurnitureCameraState : public TESCameraState {
 
     // flat union member was: const FurnitureCameraState_vtbl* vtbl;        // classhdr: vtable access
 
-    float actorHeading;                       // 20  // src: GUESS (confidence: medium) (set from the camera target's GetHeading and added to the yaw)
-    clib::NiPoint3 translationOffset;         // 24  NiPoint3  // src: GUESS (confidence: high) (loaded from the camera translate X, Y, Z settings and added to the camera position)
-    float cameraZoom;                         // 30  // src: GUESS (confidence: high) (set from the camera zoom settings; distance moved back along the view direction)
-    float cameraPitch;                        // 34  // src: GUESS (confidence: high) (set from fWorkbenchCameraPitch and used as the X angle of the rotation)
-    float cameraYaw;                          // 38  // src: GUESS (confidence: high) (set from fWorkbenchCameraYaw and used as the yaw of the rotation)
+    float origSittingHeading;                 // 20  // src: FO4_PDB (confidence: high) FurnitureCameraState::fOrigSittingHeading (set from the target's heading in Begin and added to the yaw in GetRotation)
+    clib::NiPoint3 focusTranslateX;           // 24  NiPoint3  // src: FO4_PDB (confidence: high) FurnitureCameraState::FocusTranslate.x (vector loaded from the camera translate settings in SetFurniture in both games)
+    float zoom;                               // 30  // src: FO4_PDB (confidence: high) FurnitureCameraState::fZoom (loaded from the camera zoom settings in SetFurniture in both games)
+    float pitch;                              // 34  // src: FO4_PDB (confidence: high) FurnitureCameraState::fPitch (pitch setting and X angle of the rotation in GetRotation in both games)
+    float yaw;                                // 38  // src: FO4_PDB (confidence: high) FurnitureCameraState::fYaw (yaw setting and yaw of the rotation in GetRotation in both games)
     uint8_t unk3C;                            // 3C  src: SHAPE (gap member): cleared together with 3D
-    uint8_t isWorkbench;                      // 3D  std::uint8_t  // src: GUESS (confidence: high) (set true in SetFurniture when the furniture has a workbench type)
+    uint8_t useCurrentHeading;                // 3D  std::uint8_t  // src: FO4_PDB (confidence: high) FurnitureCameraState::bUseCurrentHeading (set in SetFurniture for workbenches and tested in GetRotation in both games)
     uint8_t prevAllowAutoVanity;              // 3E  std::uint8_t  // src: FO4_PDB +0x3E (old: unk3E)
     unsigned char _pad_3F[0x1];
 
@@ -66,11 +66,11 @@ static_assert(offsetof(FurnitureCameraState, pad0C) == 0x0C, "FurnitureCameraSta
 static_assert(offsetof(FurnitureCameraState, camera) == 0x10, "FurnitureCameraState layout");
 static_assert(offsetof(FurnitureCameraState, id) == 0x18, "FurnitureCameraState layout");
 static_assert(offsetof(FurnitureCameraState, pad1C) == 0x1C, "FurnitureCameraState layout");
-static_assert(offsetof(FurnitureCameraState, actorHeading) == 0x20, "FurnitureCameraState layout");
-static_assert(offsetof(FurnitureCameraState, translationOffset) == 0x24, "FurnitureCameraState layout");
-static_assert(offsetof(FurnitureCameraState, cameraZoom) == 0x30, "FurnitureCameraState layout");
-static_assert(offsetof(FurnitureCameraState, cameraPitch) == 0x34, "FurnitureCameraState layout");
-static_assert(offsetof(FurnitureCameraState, cameraYaw) == 0x38, "FurnitureCameraState layout");
+static_assert(offsetof(FurnitureCameraState, origSittingHeading) == 0x20, "FurnitureCameraState layout");
+static_assert(offsetof(FurnitureCameraState, focusTranslateX) == 0x24, "FurnitureCameraState layout");
+static_assert(offsetof(FurnitureCameraState, zoom) == 0x30, "FurnitureCameraState layout");
+static_assert(offsetof(FurnitureCameraState, pitch) == 0x34, "FurnitureCameraState layout");
+static_assert(offsetof(FurnitureCameraState, yaw) == 0x38, "FurnitureCameraState layout");
 static_assert(offsetof(FurnitureCameraState, unk3C) == 0x3C, "FurnitureCameraState layout");
-static_assert(offsetof(FurnitureCameraState, isWorkbench) == 0x3D, "FurnitureCameraState layout");
+static_assert(offsetof(FurnitureCameraState, useCurrentHeading) == 0x3D, "FurnitureCameraState layout");
 static_assert(offsetof(FurnitureCameraState, prevAllowAutoVanity) == 0x3E, "FurnitureCameraState layout");

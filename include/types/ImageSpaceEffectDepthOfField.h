@@ -47,16 +47,16 @@ struct ImageSpaceEffectDepthOfField : public ImageSpaceEffectOption {
 
     // flat union member was: const ImageSpaceEffectDepthOfField_vtbl* vtbl; // classhdr: vtable access
 
-    uint64_t unk0A8;                          // A8  std::uint64_t
-    uint32_t unk0B0;                          // B0  std::uint32_t
-    uint32_t unk0B4;                          // B4  std::uint32_t
+    uint64_t maskBufferTexture;               // A8  std::uint64_t  // src: FO4_PDB (confidence: high) ImageSpaceEffectDepthOfField::MaskBuffer.pTexture (texture pointer of the buffer before the array, cleared first in the constructor)
+    uint32_t maskBufferRenderTarget;          // B0  std::uint32_t  // src: FO4_PDB (confidence: high) ImageSpaceEffectDepthOfField::MaskBuffer.iRenderTarget (set to minus one in the constructor, as the render target is)
+    uint32_t maskBufferFilterMode;            // B4  std::uint32_t  // src: FO4_PDB (confidence: high) ImageSpaceEffectDepthOfField::MaskBuffer.iFilterMode (cleared with the next 4 bytes, as filter and clamp mode are)
     uint32_t unk0B8;                          // B8  std::uint32_t
     uint32_t unk0BC;                          // BC  std::uint32_t
-    uint8_t unk0C0;                           // C0  std::uint8_t
+    uint8_t maskBufferAcquiredTarget;         // C0  std::uint8_t  // src: FO4_PDB (confidence: medium) ImageSpaceEffectDepthOfField::MaskBuffer.AcquiredTarget (byte flag cleared last among the buffer fields in the constructor)
     uint8_t unk0C1;                           // C1  std::uint8_t
     uint16_t unk0C2;                          // C2  std::uint16_t
     uint32_t unk0C4;                          // C4  std::uint32_t
-    clib::ImageSpaceTexture unk0C8[4];        // C8  ImageSpaceTexture [4]
+    clib::ImageSpaceTexture buffers[4];       // C8  ImageSpaceTexture [4]  // src: FO4_PDB (confidence: high) ImageSpaceEffectDepthOfField::pBufferA (texture array built in the constructor right after the mask buffer)
     bool enabled;                             // 148
     unsigned char _pad_149[0x3];
     float unk14C;                             // 14C
@@ -87,16 +87,16 @@ static_assert(offsetof(ImageSpaceEffectDepthOfField, pad89) == 0x89, "ImageSpace
 static_assert(offsetof(ImageSpaceEffectDepthOfField, pad8A) == 0x8A, "ImageSpaceEffectDepthOfField layout");
 static_assert(offsetof(ImageSpaceEffectDepthOfField, pad8C) == 0x8C, "ImageSpaceEffectDepthOfField layout");
 static_assert(offsetof(ImageSpaceEffectDepthOfField, options) == 0x90, "ImageSpaceEffectDepthOfField layout");
-static_assert(offsetof(ImageSpaceEffectDepthOfField, unk0A8) == 0xA8, "ImageSpaceEffectDepthOfField layout");
-static_assert(offsetof(ImageSpaceEffectDepthOfField, unk0B0) == 0xB0, "ImageSpaceEffectDepthOfField layout");
-static_assert(offsetof(ImageSpaceEffectDepthOfField, unk0B4) == 0xB4, "ImageSpaceEffectDepthOfField layout");
+static_assert(offsetof(ImageSpaceEffectDepthOfField, maskBufferTexture) == 0xA8, "ImageSpaceEffectDepthOfField layout");
+static_assert(offsetof(ImageSpaceEffectDepthOfField, maskBufferRenderTarget) == 0xB0, "ImageSpaceEffectDepthOfField layout");
+static_assert(offsetof(ImageSpaceEffectDepthOfField, maskBufferFilterMode) == 0xB4, "ImageSpaceEffectDepthOfField layout");
 static_assert(offsetof(ImageSpaceEffectDepthOfField, unk0B8) == 0xB8, "ImageSpaceEffectDepthOfField layout");
 static_assert(offsetof(ImageSpaceEffectDepthOfField, unk0BC) == 0xBC, "ImageSpaceEffectDepthOfField layout");
-static_assert(offsetof(ImageSpaceEffectDepthOfField, unk0C0) == 0xC0, "ImageSpaceEffectDepthOfField layout");
+static_assert(offsetof(ImageSpaceEffectDepthOfField, maskBufferAcquiredTarget) == 0xC0, "ImageSpaceEffectDepthOfField layout");
 static_assert(offsetof(ImageSpaceEffectDepthOfField, unk0C1) == 0xC1, "ImageSpaceEffectDepthOfField layout");
 static_assert(offsetof(ImageSpaceEffectDepthOfField, unk0C2) == 0xC2, "ImageSpaceEffectDepthOfField layout");
 static_assert(offsetof(ImageSpaceEffectDepthOfField, unk0C4) == 0xC4, "ImageSpaceEffectDepthOfField layout");
-static_assert(offsetof(ImageSpaceEffectDepthOfField, unk0C8) == 0xC8, "ImageSpaceEffectDepthOfField layout");
+static_assert(offsetof(ImageSpaceEffectDepthOfField, buffers) == 0xC8, "ImageSpaceEffectDepthOfField layout");
 static_assert(offsetof(ImageSpaceEffectDepthOfField, enabled) == 0x148, "ImageSpaceEffectDepthOfField layout");
 static_assert(offsetof(ImageSpaceEffectDepthOfField, unk14C) == 0x14C, "ImageSpaceEffectDepthOfField layout");
 static_assert(offsetof(ImageSpaceEffectDepthOfField, unk150) == 0x150, "ImageSpaceEffectDepthOfField layout");

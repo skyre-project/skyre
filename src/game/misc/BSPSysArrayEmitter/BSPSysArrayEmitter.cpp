@@ -193,16 +193,16 @@ char* BSPSysArrayEmitter::CreateClone(Opaque_140fe0960_srcRecord* srcRecord /* s
     else
         slots = 0;
     ((void (*)(char*, char*, char*))NiPSysVolumeEmitter_CopyMembers)((char*)this, (char*)slots, (char*)srcRecord);
-    unsigned int count = this->avObjectCount;  // src: GUESS (medium)
-    if (this->avObjectCount) {
-        NiTPointerArray_Resize((char*)&slots->unk80, this->avObjectCount);  // src: GUESS (low)
+    unsigned int count = this->objectsSize;  // src: GUESS (medium)
+    if (this->objectsSize) {
+        NiTPointerArray_Resize((char*)&slots->unk80, this->objectsSize);  // src: GUESS (low)
         ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
         int* tlsCounter = &tls->initThreadEpoch;  // src: GUESS (low)
         unsigned long long offset = 8ULL * count;  // src: GUESS (medium)
         do {
             --count;
             offset -= 8;
-            char* srcTable = (char*)this->avObjectData;  // src: GUESS (medium)
+            char* srcTable = (char*)this->objectsBase;  // src: GUESS (medium)
             if (NiTObjectArray_SetAtGrow_guard > *tlsCounter) {
                 crt_Init_thread_header(&NiTObjectArray_SetAtGrow_guard);
                 if (NiTObjectArray_SetAtGrow_guard == -1) {
@@ -269,7 +269,7 @@ void BSPSysArrayEmitter::ProcessClone(NiCloningProcess* arCloneData /* name src:
     }
 
     BSPSysArrayEmitter* slot = (BSPSysArrayEmitter*)bucket->unk08;  // src: GUESS (medium)
-    unsigned int count = slot->avObjectCount;  // src: GUESS (medium)
+    unsigned int count = slot->objectsSize;  // src: GUESS (medium)
     unsigned int matched = 0;  // src: GUESS (low)
 
     if (count != 0) {
@@ -277,7 +277,7 @@ void BSPSysArrayEmitter::ProcessClone(NiCloningProcess* arCloneData /* name src:
         do {
             --count;
             offset -= 8;
-            unsigned long long key = *(unsigned long long*)((unsigned long long)slot->avObjectData + offset);  // src: GUESS (medium)
+            unsigned long long key = *(unsigned long long*)((unsigned long long)slot->objectsBase + offset);  // src: GUESS (medium)
             BSCRC32_CRC_8Bytes(&hashIn, key);
 
             uint64_t tbl = (uint64_t)arCloneData->cloneMap.entries;  // src: GUESS (medium)
@@ -300,9 +300,9 @@ void BSPSysArrayEmitter::ProcessClone(NiCloningProcess* arCloneData /* name src:
                             }
 
                             uint64_t arr;  // src: GUESS (low)
-                            if (count < slot->avObjectCount) {
+                            if (count < slot->objectsSize) {
                                 volatile signed __int32* emptyVal = (*(volatile signed __int32**)&NiTObjectArray_SetAtGrow_static_pNiRefObject);  // src: GUESS (medium)
-                                arr = (unsigned long long)slot->avObjectData;
+                                arr = (unsigned long long)slot->objectsBase;
                                 if (raw == emptyVal) {
                                     if (*(volatile signed __int32**)(arr + offset) != emptyVal) {
                                         (slot->avObjectUsedCount) += 0xFFFF;
@@ -313,11 +313,11 @@ void BSPSysArrayEmitter::ProcessClone(NiCloningProcess* arCloneData /* name src:
                                     }
                                 }
                             } else {
-                                slot->avObjectCount = count + 1;
+                                slot->objectsSize = count + 1;
                                 if (raw != (*(volatile signed __int32**)&NiTObjectArray_SetAtGrow_static_pNiRefObject)) {
                                     ++(slot->avObjectUsedCount);
                                 }
-                                arr = (unsigned long long)slot->avObjectData;
+                                arr = (unsigned long long)slot->objectsBase;
                             }
 
                             volatile signed __int32** slotPtr = (volatile signed __int32**)(arr + offset);  // src: GUESS (low)
@@ -342,16 +342,16 @@ void BSPSysArrayEmitter::ProcessClone(NiCloningProcess* arCloneData /* name src:
             }
             {
                 RefObj tmp;  // src: GUESS (low)
-                NiTArray_NiPointer_NiTMallocInterface_RemoveAt((char*)&slot->avObjects, &tmp.p, count);
+                NiTArray_NiPointer_NiTMallocInterface_RemoveAt((char*)&slot->objects, &tmp.p, count);
             }
         next_iter:;
         } while (count);
 
-        count = slot->avObjectCount;
+        count = slot->objectsSize;
     }
 
     if (matched != (uint16_t)count) {
-        NiTArray_NiPointer_NiTMallocInterface_Compact((char*)&slot->avObjects);
+        NiTArray_NiPointer_NiTMallocInterface_Compact((char*)&slot->objects);
     }
 }
 
@@ -369,8 +369,8 @@ void BSPSysArrayEmitter::LoadBinary(NiStream* stream /* src: GUESS (low) */) {
 BSPSysArrayEmitter* BSPSysArrayEmitter::DeletingDtor(char a2) {
     SKD_FN(140fe1be0);
     try {
-        this->avObjects = NiTArray_NiPointer_NiAVObject_NiTMallocInterface_NiPointer_NiAVObject_vftable;
-        crt_NiFree((char*)this->avObjectData);
+        this->objects = NiTArray_NiPointer_NiAVObject_NiTMallocInterface_NiPointer_NiAVObject_vftable;
+        crt_NiFree((char*)this->objectsBase);
         this->Destruct();
         if ((a2 & 1) != 0)
             operator_delete_sized(this, 0x98);

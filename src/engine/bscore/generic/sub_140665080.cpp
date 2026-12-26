@@ -43,7 +43,7 @@ extern "C" bool sub_140665080(_A0x3b6c7024__MemoryManagerFileFactory* ctx /* src
     MemoryManagerFile* file = (MemoryManagerFile*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) MemoryManagerFile allocation
     if (file) {
         *(void**)file = MemoryManagerFile_vftable;
-        BSSystemFile_ctor_bfd70(&file->flags, initArg, (void*)1, (void*)2, false, nullptr);
+        BSSystemFile_ctor_bfd70(&file->fileFlags, initArg, (void*)1, (void*)2, false, nullptr);
     } else {
         file = nullptr;
     }

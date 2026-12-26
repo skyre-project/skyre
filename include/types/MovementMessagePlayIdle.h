@@ -40,7 +40,7 @@ struct MovementMessagePlayIdle : public MovementMessage {
 
     clib::BSFixedString animEventName;        // 10  BSFixedString  // src: GUESS (confidence: medium) (copied into the TESActionData request that OnPlayIdle processes)
     uint8_t correction[136];                  // 18  std::uint8_t [0x88]  // src: FO4_PDB (confidence: high) MovementMessagePlayIdle::Correction (old: unk18)
-    void* playIdleResult;                     // A0  // src: GUESS (confidence: high) (its OnPlayIdleResult is called with the outcome; refcounted by the message)
+    void* requester;                          // A0  // src: FO4_PDB (confidence: high) MovementMessagePlayIdle::spRequester (written as the play idle result in Write and released in the destructor)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct_14121a790();             // sub_14121a790
@@ -57,4 +57,4 @@ static_assert(sizeof(MovementMessagePlayIdle) == 0xA8, "MovementMessagePlayIdle 
 static_assert(offsetof(MovementMessagePlayIdle, _refCount) == 0x08, "MovementMessagePlayIdle layout");
 static_assert(offsetof(MovementMessagePlayIdle, animEventName) == 0x10, "MovementMessagePlayIdle layout");
 static_assert(offsetof(MovementMessagePlayIdle, correction) == 0x18, "MovementMessagePlayIdle layout");
-static_assert(offsetof(MovementMessagePlayIdle, playIdleResult) == 0xA0, "MovementMessagePlayIdle layout");
+static_assert(offsetof(MovementMessagePlayIdle, requester) == 0xA0, "MovementMessagePlayIdle layout");

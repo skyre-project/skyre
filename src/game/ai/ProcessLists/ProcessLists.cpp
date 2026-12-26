@@ -1692,8 +1692,8 @@ void ProcessLists::RunActorMagicUpdates() {
 long long ProcessLists::RemoveReferenceMuzzleFlash(TESObjectREFR* srcArg /* src: GUESS (medium) */) {
     SKD_FN(140784960);
     long long result = (long long)srcArg;
-    Struct_140784960_head* head = (Struct_140784960_head*)&this->muzzleFlashList;  // src: GUESS (medium)
-    if (this->muzzleFlashListNext || head->unk00) {
+    Struct_140784960_head* head = (Struct_140784960_head*)&this->referenceMuzzleFlashList;  // src: GUESS (medium)
+    if (this->referenceMuzzleFlashListNext || head->unk00) {
         Struct_140784960_head* cur = head;  // src: GUESS (medium)
         char first = 1;  // src: GUESS (low)
         unsigned key;  // src: GUESS (medium)
@@ -1709,7 +1709,7 @@ long long ProcessLists::RemoveReferenceMuzzleFlash(TESObjectREFR* srcArg /* src:
                 }
                 continue;
             }
-            Struct_140784960_head* tail = (Struct_140784960_head*)this->muzzleFlashListNext;  // src: GUESS (medium)
+            Struct_140784960_head* tail = (Struct_140784960_head*)this->referenceMuzzleFlashListNext;  // src: GUESS (medium)
             if (tail || head->unk00) {
                 Struct_140784960_head* walker = head;  // src: GUESS (medium)
                 Struct_140784960_head* prev = head;  // src: GUESS (medium)
@@ -1728,7 +1728,7 @@ long long ProcessLists::RemoveReferenceMuzzleFlash(TESObjectREFR* srcArg /* src:
                 }
                 if (tail) {
                     // unlink the head node
-                    *(long long*)&this->muzzleFlashListNext = tail->unk08;
+                    *(long long*)&this->referenceMuzzleFlashListNext = tail->unk08;
                     head->unk00 = tail->unk00;
                     tail->unk08 = 0;
                     ClearLinkedList_8c200(tail, 0, 0);

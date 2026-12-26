@@ -167,7 +167,7 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(char*** a2 /* the BGSProcess
     const float radius = place->PlaceRadius();
     bool isPathComplete = true;
     bool hasPathFailed = false;
-    uint8_t& isAtDestination = this->isAtDestination;
+    uint8_t& isAtDestination = this->atDestination;
     if (isAtDestination && place->PlaceHas(actor)) {
         RequestPointer dropped;
         dropped.p = this->request;

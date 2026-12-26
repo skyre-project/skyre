@@ -49,7 +49,7 @@ extern "C" __int64 sub_1403825e0(_A0xf5a7a308__PrintPapyrusObjectsOnMagicEffectT
             if (scriptName)
                 logName = scriptName;
             ConsoleLog_PrintLine(g_pConsoleLog, (void*)logName);
-            void* handler = (*(void* (**)(void*))(*(char**)self->virtualMachine + 0x168))(self->virtualMachine);  // src: GUESS (low)
+            void* handler = (*(void* (**)(void*))(*(char**)self->vm + 0x168))(self->vm);  // src: GUESS (low)
             void* updateRecord = (*(void* (**)(void*, unsigned int, void*))(*(char**)handler + 0x20))(handler, 0x8E, effect);  // src: GUESS (medium)
             float updateInterval = 0.0f;  // src: GUESS (medium)
             // SkyrimVM::GetScaledEntryValue / FindRegisteredSleepEventScale per known names
@@ -59,11 +59,11 @@ extern "C" __int64 sub_1403825e0(_A0xf5a7a308__PrintPapyrusObjectsOnMagicEffectT
                 ConsoleLog_PrintLine(g_pConsoleLog, "\tRegistered for game-time update every %.2f hours", updateInterval);
             Visitor visitor;  // src: GUESS (medium)
             visitor.vt = PrintPapyrusObjectsToConsole_vftable;
-            volatile long* attachedScripts = (volatile long*)self->virtualMachine;  // src: GUESS (medium)
+            volatile long* attachedScripts = (volatile long*)self->vm;  // src: GUESS (medium)
             visitor.obj = attachedScripts;
             if (attachedScripts) {
                 _InterlockedIncrement(attachedScripts + 2);
-                attachedScripts = (volatile long*)self->virtualMachine;
+                attachedScripts = (volatile long*)self->vm;
             }
             visitor.done = 0;
             (*(void (**)(void*, void*, Visitor*))(*(char**)attachedScripts + 0xD8))((void*)attachedScripts, updateRecord, &visitor);

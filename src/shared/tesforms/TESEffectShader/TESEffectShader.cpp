@@ -727,7 +727,7 @@ void TESEffectShader::SetupParticleShader(BSParticleShaderProperty* shader /* sr
         shader->animatedFrameCount = form.particleShaderAnimatedFrameCount;
         shader->animatedFrameCountVariance = form.particleShaderAnimatedFrameCountVariance;
     }
-    shader->particleGreyscaleColor = colorFromPalette;
+    shader->grayscaleToColor = colorFromPalette;
     shader->particleGreyscaleAlpha = alphaFromPalette;
 
     shader->colorScale = form.colorScale;

@@ -15,15 +15,15 @@ StartSpellHelpers__EffectGatherFunctor* StartSpellHelpers__EffectGatherFunctor::
     SKD_FN(1405d47d0);
     Opaque_1405d47d0_subobj* subobj;  // src: GUESS (low)
     // Tear down the held buffer first (if any), then the subobjects, before resetting the vftable.
-    if (*(void**)&this->gatheredEffects) {
-        BSTArrayHeapAllocator_Deallocate(&this->gatheredEffects);
-        subobj = (Opaque_1405d47d0_subobj*)(&this->gatheredEffects.size);
-        this->gatheredEffects.size = 0;
+    if (*(void**)&this->results) {
+        BSTArrayHeapAllocator_Deallocate(&this->results);
+        subobj = (Opaque_1405d47d0_subobj*)(&this->results.size);
+        this->results.size = 0;
     } else {
-        subobj = (Opaque_1405d47d0_subobj*)(&this->gatheredEffects.size);
+        subobj = (Opaque_1405d47d0_subobj*)(&this->results.size);
     }
     BSTArrayBase_dtor_e0ca0(subobj);
-    BSTArrayHeapAllocator_dtor(&this->gatheredEffects);
+    BSTArrayHeapAllocator_dtor(&this->results);
     (*(void**)this) = MagicTarget_ForEachActiveEffectVisitor_vftable;
     if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x20);

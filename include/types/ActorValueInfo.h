@@ -107,7 +107,7 @@ struct ActorValueInfo : public TESForm, public TESFullName, public TESDescriptio
     uint32_t flags;                           // 60  REX::TEnumSet<ActorValueFlag, std::uint32_t>
     uint32_t type;                            // 64  ActorValueType
     clib::BV_ActorValueInfo_computeBaseFunc computeBaseFunc; // 68  DynamicBaseValueFunctor (view: our accesses)
-    uint32_t unk070;                          // 70  std::uint32_t
+    uint32_t numDependentActorValues;         // 70  std::uint32_t  // src: FO4_PDB (confidence: high) ActorValueInfo::uiNumDependentActorValues (count clamped to 15 and used as copy bound in RegisterActorValue)
     uint32_t unk074;                          // 74  std::uint32_t
     uint32_t unk078;                          // 78  std::uint32_t
     uint32_t unk07C;                          // 7C  std::uint32_t
@@ -163,7 +163,7 @@ static_assert(offsetof(ActorValueInfo, abbreviation) == 0x58, "ActorValueInfo la
 static_assert(offsetof(ActorValueInfo, flags) == 0x60, "ActorValueInfo layout");
 static_assert(offsetof(ActorValueInfo, type) == 0x64, "ActorValueInfo layout");
 static_assert(offsetof(ActorValueInfo, computeBaseFunc) == 0x68, "ActorValueInfo layout");
-static_assert(offsetof(ActorValueInfo, unk070) == 0x70, "ActorValueInfo layout");
+static_assert(offsetof(ActorValueInfo, numDependentActorValues) == 0x70, "ActorValueInfo layout");
 static_assert(offsetof(ActorValueInfo, unk074) == 0x74, "ActorValueInfo layout");
 static_assert(offsetof(ActorValueInfo, unk078) == 0x78, "ActorValueInfo layout");
 static_assert(offsetof(ActorValueInfo, unk07C) == 0x7C, "ActorValueInfo layout");

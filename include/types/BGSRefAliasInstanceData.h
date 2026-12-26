@@ -14,7 +14,7 @@ struct BGSRefAliasInstanceData {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* quest;                             // 00  // src: FO4_PDB (confidence: medium) (BGSRefAliasInstanceData::pQuest)
-    void* alias;                             // 08  // src: GUESS (confidence: high) (receives TESQuest_GetAlias for the loaded alias id)
-    void* unk10;                             // 10
+    void* alias;                             // 08  // src: FO4_PDB (confidence: high) BGSRefAliasInstanceData::pAlias (set from GetAlias with the loaded alias id in LoadGame in both games)
+    void* instancedPackages;                 // 10  // src: FO4_PDB (confidence: high) BGSRefAliasInstanceData::pInstancedPackagesA (alias package array stored after the alias in LoadGame in both games)
 };
-static_assert(offsetof(BGSRefAliasInstanceData, unk10) == 0x10, "BGSRefAliasInstanceData layout");
+static_assert(offsetof(BGSRefAliasInstanceData, instancedPackages) == 0x10, "BGSRefAliasInstanceData layout");

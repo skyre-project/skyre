@@ -213,16 +213,16 @@ struct Obj {
         d->priority = s->priority;
         d->currentPriority = s->currentPriority;
         d->ownerID = s->ownerID;
-        *(F2*)&((CombatProjectileAimController*)d)->lastUpdateTime = *(const F2*)&((CombatProjectileAimController*)s)->lastUpdateTime;
+        *(F2*)&((CombatProjectileAimController*)d)->updateTimerStartTime = *(const F2*)&((CombatProjectileAimController*)s)->updateTimerStartTime;
         *(void**)d = CombatProjectileAimController_vftable;
         *(void**)&d->projectile = *(void* const*)&s->projectile;
         *(int*)&d->projectileSpeed = *(const int*)&s->projectileSpeed;
         *(int*)&d->projectileRadius = *(const int*)&s->projectileRadius;
         *(int*)&d->anticipatedHeading = *(const int*)&s->anticipatedHeading;
-        *(int*)&d->anticipatedShooterLocationX = *(const int*)&s->anticipatedShooterLocationX;
+        *(int*)&d->anticipatedLocationX = *(const int*)&s->anticipatedLocationX;
         *(int*)&d->unk60 = *(const int*)&s->unk60;
         *(int*)&d->unk64 = *(const int*)&s->unk64;
-        *(int*)&d->fireLocationX = *(const int*)&s->fireLocationX;
+        *(int*)&d->anticipatedFireLocationX = *(const int*)&s->anticipatedFireLocationX;
         *(int*)&d->unk6C = *(const int*)&s->unk6C;
         *(int*)&d->unk70 = *(const int*)&s->unk70;
         *(int*)&d->anticipatedTargetLocationX = *(const int*)&s->anticipatedTargetLocationX;
@@ -235,7 +235,7 @@ struct Obj {
         *(int*)&d->targetLocationOffsetY = *(const int*)&s->targetLocationOffsetY;
         *(int*)&d->targetLocationOffsetZ = *(const int*)&s->targetLocationOffsetZ;
         *(int*)&d->releaseTime = *(const int*)&s->releaseTime;
-        *(int*)&d->maxRange = *(const int*)&s->maxRange;
+        *(int*)&d->rangeMaxRange = *(const int*)&s->rangeMaxRange;
         d->aimVariance = s->aimVariance;
         d->fireNode = (void* const)s->fireNode;
         Struct_14080b650_Obj_p* p = (Struct_14080b650_Obj_p*)*(void* const*)&((CombatProjectileAimController*)s)->fireNode;
@@ -423,14 +423,14 @@ CombatProjectileAimController* CombatProjectileAimController::Construct(void* ct
     this->projectile = target;
     *(uint64_t*)&this->projectileSpeed = 0x7F7FFFFFULL;
 
-    ((NiPoint3*)&this->anticipatedShooterLocationX)->LoadGlobal();
-    ((NiPoint3*)&this->fireLocationX)->LoadGlobal();
+    ((NiPoint3*)&this->anticipatedLocationX)->LoadGlobal();
+    ((NiPoint3*)&this->anticipatedFireLocationX)->LoadGlobal();
     ((NiPoint3*)&this->anticipatedTargetLocationX)->LoadGlobal();
     ((NiPoint3*)&this->targetPartOffsetX)->LoadGlobal();
     ((NiPoint3*)&this->targetLocationOffsetX)->LoadGlobal();
 
     *(uint32_t*)&this->releaseTime = 0;
-    this->maxRange = maxRange;
+    this->rangeMaxRange = maxRange;
     this->aimVariance = 0;
     this->fireNode = sharedRef;
     if (sharedRef) {
@@ -481,7 +481,7 @@ CombatProjectileAimController* CombatProjectileAimController::Construct(void* ct
 
     uint32_t flags = (uint32_t)this->ownerID | 0x884U;  // src: GUESS (low)
     this->ownerID = flags;
-    if (!(fCombatRangedDistance >= this->maxRange)) {
+    if (!(fCombatRangedDistance >= this->rangeMaxRange)) {
         flags |= 8U;
     } else {
         flags &= ~8U;
@@ -541,7 +541,7 @@ int CombatProjectileAimController::UpdateAimTarget() {
         flags = this->ownerID;
     }
     float value44 = ((flags & 0x40) != 0) ? 0.0f : fCombatAimProjectileUpdateTime;  // src: GUESS (low) float stored at +0x44
-    this->lastUpdateTime = AITimer_fTimer;
+    this->updateTimerStartTime = AITimer_fTimer;
     this->combatAimTrackTargetUpdateTime = value44;
     return result;
 }
@@ -583,12 +583,12 @@ resolve_first:
     }
 
     if (targetRef && ((unsigned)this->ownerID & 0x200) == 0) {
-        if (this->lastUpdateTime < AITimer_fTimer) {
+        if (this->updateTimerStartTime < AITimer_fTimer) {
             this->Update();
         }
 
         float* origin = &this->targetLocationX;  // src: GUESS (medium) -- this position
-        if (!CombatUtilities_CheckFiringArc(&this->anticipatedShooterLocationX, origin, this->anticipatedHeading, deltaTime * kFloat_0p01745329)) {
+        if (!CombatUtilities_CheckFiringArc(&this->anticipatedLocationX, origin, this->anticipatedHeading, deltaTime * kFloat_0p01745329)) {
             inSight = false;
         } else {
             CombatController* sub2 = this->combatController;
@@ -623,7 +623,7 @@ resolve_first:
             point[1] = y;
             point[2] = z;
 
-            inSight = this->CheckProjectileAim((Actor*)p2, (Actor*)targetRef, &this->fireLocationX, (Opaque_14080c040_collisionFilter*)point, &this->anticipatedTargetLocationX);
+            inSight = this->CheckProjectileAim((Actor*)p2, (Actor*)targetRef, &this->anticipatedFireLocationX, (Opaque_14080c040_collisionFilter*)point, &this->anticipatedTargetLocationX);
             if (inSight) {
                 *(unsigned*)&this->ownerID &= ~0x20u;
                 this->blockedTimeStamp = kFloat_NegMax;
@@ -681,14 +681,14 @@ void* CombatProjectileAimController::Save(BGSSaveGameBuffer* buf /* src: GUESS (
     ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->projectileSpeed, 4u, 4u, 0);
     ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->projectileRadius, 4u, 4u, 0);
     ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->anticipatedHeading, 4u, 4u, 0);
-    ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->anticipatedShooterLocationX, 0xCu, 4u, 0);
-    ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->fireLocationX, 0xCu, 4u, 0);
+    ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->anticipatedLocationX, 0xCu, 4u, 0);
+    ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->anticipatedFireLocationX, 0xCu, 4u, 0);
     ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->anticipatedTargetLocationX, 0xCu, 4u, 0);
     ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->targetPartOffsetX, 0xCu, 4u, 0);
     ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->targetLocationOffsetX, 0xCu, 4u, 0);
     ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->aimVariance, 4u, 4u, 0);
     ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->releaseTime, 4u, 4u, 0);
-    ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->maxRange, 4u, 4u, 0);
+    ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->rangeMaxRange, 4u, 4u, 0);
     AITimeStamp_SaveGame((char*)&this->blockedTimeStamp, buf);
     ((Fn639f00)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &this->releaseOffsetX, 0xCu, 4u, 0);
     AITimeStamp_SaveGame((char*)&this->releaseOffsetTime, buf);
@@ -708,14 +708,14 @@ void CombatProjectileAimController::Load(BGSLoadGameBuffer* buf /* src: GUESS (m
     buf->LoadDataEndian(&this->projectileSpeed, 4u);
     buf->LoadDataEndian(&this->projectileRadius, 4u);
     buf->LoadDataEndian(&this->anticipatedHeading, 4u);
-    buf->LoadDataEndian(&this->anticipatedShooterLocationX, 0xCu);
-    buf->LoadDataEndian(&this->fireLocationX, 0xCu);
+    buf->LoadDataEndian(&this->anticipatedLocationX, 0xCu);
+    buf->LoadDataEndian(&this->anticipatedFireLocationX, 0xCu);
     buf->LoadDataEndian(&this->anticipatedTargetLocationX, 0xCu);
     buf->LoadDataEndian(&this->targetPartOffsetX, 0xCu);
     buf->LoadDataEndian(&this->targetLocationOffsetX, 0xCu);
     buf->LoadDataEndian(&this->aimVariance, 4u);
     buf->LoadDataEndian(&this->releaseTime, 4u);
-    buf->LoadDataEndian(&this->maxRange, 4u);
+    buf->LoadDataEndian(&this->rangeMaxRange, 4u);
     AITimeStamp_LoadGame(&this->blockedTimeStamp, buf);
     buf->LoadDataEndian(&this->releaseOffsetX, 0xCu);
     AITimeStamp_LoadGame(&this->releaseOffsetTime, buf);
@@ -953,7 +953,7 @@ void CombatProjectileAimController::CalculateAimLocation(TESObjectREFR* target) 
     this->targetLocationX = at.x;
     this->targetLocationY = at.y;
     this->targetLocationZ = height;
-    this->lastUpdateTime = AITimer_fTimer;  // now
+    this->updateTimerStartTime = AITimer_fTimer;  // now
     this->combatAimTrackTargetUpdateTime = 0.0f;
     this->ownerID |= kHasAimLocation;
     aim.targetLocation = at;
@@ -1139,7 +1139,7 @@ have_p2:
     }
 
     if (p1 && p2) {
-        if (this->lastUpdateTime < AITimer_fTimer) {
+        if (this->updateTimerStartTime < AITimer_fTimer) {
             this->Update();
         }
 
@@ -1267,7 +1267,7 @@ void CombatProjectileAimController::UpdateAimPoint() {
     this->targetLocationY = y;
     this->targetLocationZ = z;
 
-    this->lastUpdateTime = AITimer_fTimer;
+    this->updateTimerStartTime = AITimer_fTimer;
     *(uint32_t*)&this->combatAimTrackTargetUpdateTime = 0;
     *(uint32_t*)&this->ownerID |= 1u;
 }

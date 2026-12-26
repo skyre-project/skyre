@@ -116,7 +116,7 @@ struct NiGeometryData : public NiObject {
     NiPoint2* texture;                        // 40
     uint32_t lock;                            // 48  std::uint32_t  // src: GUESS (confidence: high) (constructed with BSReadWriteLock_ctor)
     uint32_t unk4C;                           // 4C  std::uint32_t
-    uint32_t unk50;                           // 50  std::uint32_t
+    uint32_t materialCRC;                     // 50  std::uint32_t  // src: FO4_PDB (confidence: high) NiGeometryData::m_uiMaterialCRC (4 bytes saved and loaded just before the normals flag, as in Fallout 4)
     uint32_t unk54;                           // 54  std::uint32_t
     NiAdditionalGeometryData* additionalGeomData; // 58  NiPointer<NiAdditionalGeometryData>
     uint8_t keepFlags;                        // 60  REX::TEnumSet<KeepFlag, std::uint8_t>
@@ -164,7 +164,7 @@ static_assert(offsetof(NiGeometryData, color) == 0x38, "NiGeometryData layout");
 static_assert(offsetof(NiGeometryData, texture) == 0x40, "NiGeometryData layout");
 static_assert(offsetof(NiGeometryData, lock) == 0x48, "NiGeometryData layout");
 static_assert(offsetof(NiGeometryData, unk4C) == 0x4C, "NiGeometryData layout");
-static_assert(offsetof(NiGeometryData, unk50) == 0x50, "NiGeometryData layout");
+static_assert(offsetof(NiGeometryData, materialCRC) == 0x50, "NiGeometryData layout");
 static_assert(offsetof(NiGeometryData, unk54) == 0x54, "NiGeometryData layout");
 static_assert(offsetof(NiGeometryData, additionalGeomData) == 0x58, "NiGeometryData layout");
 static_assert(offsetof(NiGeometryData, keepFlags) == 0x60, "NiGeometryData layout");

@@ -14,9 +14,9 @@ struct BSScript__UnlinkedTypes___A0xe61fef15__BuildInstructionOffsetMapFunctor {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSScript__UnlinkedTypes___A0xe61fef15__BuildInstructionOffsetMapFunctor(); // slot 000 (no vtable struct)
 
-    uint32_t instructionIndex;                // 08  std::uint32_t  // src: GUESS (confidence: medium) (inserted as the mapped value, then incremented on each visit)
+    uint32_t currentInstruction;              // 08  std::uint32_t  // src: FO4_PDB (confidence: medium) BuildInstructionOffsetMapFunctor::uiCurrentInstruction (counter stored into the map and raised per instruction visit; same position)
     unsigned char _pad_C[0x4];
-    clib::BSTScatterTable instructionIndexMap; // 10  BSTScatterTable  // src: GUESS (confidence: medium) (each visit inserts the visited value with the running index into it)
+    clib::BSTScatterTable instructionMap;      // 10  BSTScatterTable  // src: FO4_PDB (confidence: medium) BuildInstructionOffsetMapFunctor::InstructionMap (map filled with the visited value and running index; same position)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long sub_1414dbcf0(long long unused /* src: GUESS (high) */, int value /* src: GUESS (low) */); // sub_1414dbcf0
@@ -24,5 +24,5 @@ struct BSScript__UnlinkedTypes___A0xe61fef15__BuildInstructionOffsetMapFunctor {
 };
 
 static_assert(sizeof(BSScript__UnlinkedTypes___A0xe61fef15__BuildInstructionOffsetMapFunctor) == 0x40, "BSScript__UnlinkedTypes___A0xe61fef15__BuildInstructionOffsetMapFunctor layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__BuildInstructionOffsetMapFunctor, instructionIndex) == 0x08, "BSScript__UnlinkedTypes___A0xe61fef15__BuildInstructionOffsetMapFunctor layout");
-static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__BuildInstructionOffsetMapFunctor, instructionIndexMap) == 0x10, "BSScript__UnlinkedTypes___A0xe61fef15__BuildInstructionOffsetMapFunctor layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__BuildInstructionOffsetMapFunctor, currentInstruction) == 0x08, "BSScript__UnlinkedTypes___A0xe61fef15__BuildInstructionOffsetMapFunctor layout");
+static_assert(offsetof(BSScript__UnlinkedTypes___A0xe61fef15__BuildInstructionOffsetMapFunctor, instructionMap) == 0x10, "BSScript__UnlinkedTypes___A0xe61fef15__BuildInstructionOffsetMapFunctor layout");

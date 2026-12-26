@@ -117,7 +117,7 @@ struct BSLODMultiIndexTriShape : public BSMultiIndexTriShape {
 
     // flat union member was: const BSLODMultiIndexTriShape_vtbl* vtbl;     // classhdr: vtable access
 
-    uint32_t lod0PrimitiveCount;              // 1D8  std::uint32_t  // src: GUESS (confidence: medium) (first entry of the [LOD][index set] table read by GetNumPrimitivesAtLodMode)
+    uint32_t numPrimitives;                   // 1D8  std::uint32_t  // src: FO4_PDB (confidence: high) BSLODMultiIndexTriShape::uiNumPrimitivesA (table indexed by detail level and index set in GetNumPrimitivesAtLodMode)
     uint32_t lod0SecondPrimitiveCount;        // 1DC  std::uint32_t  // src: GUESS (confidence: medium) (second index set entry of LOD 0 in the table of primitive counts)
     uint32_t lod1PrimitiveCount;              // 1E0  std::uint32_t  // src: GUESS (confidence: medium) (LOD 1 entry of the table read by GetNumPrimitivesAtLodMode)
     uint32_t lod1SecondPrimitiveCount;        // 1E4  std::uint32_t  // src: GUESS (confidence: medium) (second index set entry of LOD 1 in the table of primitive counts)
@@ -184,7 +184,7 @@ static_assert(offsetof(BSLODMultiIndexTriShape, materialParams) == 0x1BC, "BSLOD
 static_assert(offsetof(BSLODMultiIndexTriShape, materialScale) == 0x1CC, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, normalDampener) == 0x1D0, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, unk1D4) == 0x1D4, "BSLODMultiIndexTriShape layout");
-static_assert(offsetof(BSLODMultiIndexTriShape, lod0PrimitiveCount) == 0x1D8, "BSLODMultiIndexTriShape layout");
+static_assert(offsetof(BSLODMultiIndexTriShape, numPrimitives) == 0x1D8, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, lod0SecondPrimitiveCount) == 0x1DC, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, lod1PrimitiveCount) == 0x1E0, "BSLODMultiIndexTriShape layout");
 static_assert(offsetof(BSLODMultiIndexTriShape, lod1SecondPrimitiveCount) == 0x1E4, "BSLODMultiIndexTriShape layout");

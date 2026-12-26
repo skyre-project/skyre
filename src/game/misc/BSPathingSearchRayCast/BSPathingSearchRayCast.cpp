@@ -165,7 +165,7 @@ BSPathingSearchRayCast* BSPathingSearchRayCast::Construct() {
     (*(void**)this) = BSPathingSearchRayCast_vftable;
     {
         SubInit g1((char*)&this->startLocation[0]);   // src: GUESS (low)
-        SubInit g2((char*)&this->endLocation);  // src: GUESS (low)
+        SubInit g2((char*)&this->goalLocation);  // src: GUESS (low)
     }
     this->request = 0;
     *(unsigned long long*)&this->boundsMinX = 0;  // 8-byte store covers unk74 and padding; src: GUESS (confidence: medium) (read off the code: member BSPathingSearchRayCast)
@@ -173,7 +173,7 @@ BSPathingSearchRayCast* BSPathingSearchRayCast::Construct() {
     *(unsigned long long*)&this->boundsMaxY = 0;
     this->aabbCacheBuffer = 0;
     this->aabbCacheSize = 0;
-    this->physicsWorld = 0;
+    this->havokWorld = 0;
     this->pickData = 0;
     this->hitCollector = 0;
     this->rayCastCount = 0;
@@ -189,7 +189,7 @@ long long BSPathingSearchRayCast::Destruct() {
   Struct_14123fdd0_p* p = (Struct_14123fdd0_p*)this->request;
   if (p && _InterlockedExchangeAdd((volatile long*)&p->unk08, -1) == 1)
     ((PolymorphicObject*)p)->DeletingDtor(1);
-  BSPathingLocation_dtor_b6ab0(&this->endLocation);
+  BSPathingLocation_dtor_b6ab0(&this->goalLocation);
   return BSPathingLocation_dtor_b6ab0(&this->startLocation[0]);
 }
 
@@ -270,7 +270,7 @@ unsigned BSPathingSearchRayCast::BuildPath(Struct_14123fe30* castRequest /* src:
     CastRequest& request = *(CastRequest*)castRequest;
     CastResult& result = *(CastResult*)castResult;
     Place& start = *(Place*)&this->startLocation;
-    Place& end = *(Place*)&this->endLocation;
+    Place& end = *(Place*)&this->goalLocation;
     this->type = request.mode;
     char* const old = (char*)this->request;
     if (request.pathingRequest != old) {
@@ -485,10 +485,10 @@ __int64 BSPathingSearchRayCast::ComputeBounds(Opaque_141240f30_elems__p* elems__
         } while (elemIdx < elems->size);
     }
     float baseX = bounds[0xE];  // src: GUESS (low)
-    float mergedMinY = mn(minY, ((BSPathingSearchRayCast*)bounds)->endLocationY);  // src: GUESS (low)
-    float mergedMinZ = mn(minZ, ((BSPathingSearchRayCast*)bounds)->unk40);  // src: GUESS (low)
-    float mergedMaxY = mx(maxY, ((BSPathingSearchRayCast*)bounds)->endLocationY);  // src: GUESS (low)
-    bounds[0x22] = mx(maxZ, ((BSPathingSearchRayCast*)bounds)->unk40);
+    float mergedMinY = mn(minY, ((BSPathingSearchRayCast*)bounds)->goalLocationLocationY);  // src: GUESS (low)
+    float mergedMinZ = mn(minZ, ((BSPathingSearchRayCast*)bounds)->goalLocationLocationZ);  // src: GUESS (low)
+    float mergedMaxY = mx(maxY, ((BSPathingSearchRayCast*)bounds)->goalLocationLocationY);  // src: GUESS (low)
+    bounds[0x22] = mx(maxZ, ((BSPathingSearchRayCast*)bounds)->goalLocationLocationZ);
     bounds[0x1E] = mergedMinY;
     bounds[0x1F] = mergedMinZ;
     bounds[0x21] = mergedMaxY;
@@ -504,7 +504,7 @@ BSPathingSearchRayCast* BSPathingSearchRayCast::DeletingDtor(char freeMemory /* 
     Struct_141241310_refHolder* refHolder = (Struct_141241310_refHolder*)this->request;  // src: GUESS (medium) ref-counted object at +0x68
     if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->unk08, -1) == 1)
         ((PolymorphicObject*)refHolder)->DeletingDtor(1);
-    BSPathingLocation_dtor_b6ab0(&this->endLocation);
+    BSPathingLocation_dtor_b6ab0(&this->goalLocation);
     BSPathingLocation_dtor_b6ab0(&this->startLocation[0]);
     if (freeMemory & 1)
         operator_delete_sized(this, 0xc8);

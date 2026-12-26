@@ -42,7 +42,7 @@ struct PathingRequestFly : public PathingRequest {
 
     // flat union member was: const PathingRequestFly_vtbl* vtbl;           // classhdr: vtable access
 
-    uint32_t refHandle;                       // 100  std::uint32_t  // src: GUESS (confidence: high) +0x100 (old: unk100)
+    uint32_t refHandle;                       // 100  std::uint32_t  // src: FO4_PDB (confidence: high) PathingRequestFly::hRef (reference handle saved and restored by Write and Read)
     unsigned char _pad_104[0x4];
     void* idle;                               // 108  // src: FO4_PDB +0x108 (old: unk108)
     float idleTargetSpeed;                    // 110  // src: FO4_PDB +0x110 (old: unk110)

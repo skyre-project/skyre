@@ -670,11 +670,11 @@ unsigned char CombatPathBuilder::FindCloseEdges(void* query /* src: GUESS (low) 
     BSPathingCellManager* mgr = (BSPathingCellManager*)(((char*)Pathing_pInstance) + 0x18);  // src: GUESS (medium) manager sub-object
     mgr->FindPotentialNavmeshesForLocation1(query, scale, &matches);
 
-    if (this->connectedNavmesh != nullptr) {
+    if (this->startLocationNavMesh != nullptr) {
         RefScrapArray sortedExcl;  // src: GUESS (medium) exclusion list, sorted below
         char cmpDummy;
 
-        Pathing_FindConnectedNavmeshes(Pathing_pInstance, this->connectedNavmesh, (long long)&sortedExcl);
+        Pathing_FindConnectedNavmeshes(Pathing_pInstance, this->startLocationNavMesh, (long long)&sortedExcl);
 
         unsigned int n2 = sortedExcl.base.size;
         if (n2 > 1) {

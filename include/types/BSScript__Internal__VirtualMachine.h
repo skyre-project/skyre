@@ -163,7 +163,7 @@ struct BSScript__Internal__VirtualMachine : public BSScript__IVirtualMachine, pu
     void* savePatcherInterface;               // B8  ISavePatcherInterface*
     clib::BSSpinLock typeInfoLock;            // C0  mutable BSSpinLock
     unsigned char linker[0x20];               // C8  LinkerProcessor, 0x90 bytes, goes on to 158
-    uint8_t unkE8;                            // E8  src: SHAPE (gap member)
+    uint8_t linkerForceReload;                // E8  src: SHAPE (gap member)  // src: FO4_PDB (confidence: high) VirtualMachine::kLinker.bForceReload (cleared right before the linker processes the type in GetObjectTypeImpl)
     unsigned char _pad_E9[0x6F];
     clib::BSTScatterTable objectTypeMap;      // 158  BSTHashMap<BSFixedString, BSTSmartPointer<ObjectTypeInfo>>
     clib::BSTScatterTable typeIDToObjectType; // 188  BSTHashMap<VMTypeID, BSFixedString>
@@ -352,7 +352,7 @@ static_assert(offsetof(BSScript__Internal__VirtualMachine, profilePolicy) == 0xB
 static_assert(offsetof(BSScript__Internal__VirtualMachine, savePatcherInterface) == 0xB8, "BSScript__Internal__VirtualMachine layout");
 static_assert(offsetof(BSScript__Internal__VirtualMachine, typeInfoLock) == 0xC0, "BSScript__Internal__VirtualMachine layout");
 static_assert(offsetof(BSScript__Internal__VirtualMachine, linker) == 0xC8, "BSScript__Internal__VirtualMachine layout");
-static_assert(offsetof(BSScript__Internal__VirtualMachine, unkE8) == 0xE8, "BSScript__Internal__VirtualMachine layout");
+static_assert(offsetof(BSScript__Internal__VirtualMachine, linkerForceReload) == 0xE8, "BSScript__Internal__VirtualMachine layout");
 static_assert(offsetof(BSScript__Internal__VirtualMachine, objectTypeMap) == 0x158, "BSScript__Internal__VirtualMachine layout");
 static_assert(offsetof(BSScript__Internal__VirtualMachine, typeIDToObjectType) == 0x188, "BSScript__Internal__VirtualMachine layout");
 static_assert(offsetof(BSScript__Internal__VirtualMachine, objectTypeToTypeID) == 0x1B8, "BSScript__Internal__VirtualMachine layout");

@@ -85,7 +85,7 @@ struct BSShadowDirectionalLight {
     uint32_t unk064;                          // 64  std::uint32_t
     void* geomListFence;                      // 68  NiTListItem<NiPointer<BSTriShape>>*
     uint8_t unk070[96];                       // 70  std::uint8_t [96]
-    uint8_t cullingPlanesTransformed;         // D0  std::uint8_t  // src: GUESS (confidence: high) (TransformClipSpacePlanes runs once while clear; UpdateCamerasI clears it)
+    uint8_t clipSpacePlanesReady;             // D0  std::uint8_t  // src: FO4_PDB (confidence: high) BSShadowDirectionalLight::bClipSpacePlanesReady (cleared at the end of the camera update in both games)
     uint8_t pad0D1;                           // D1  std::uint8_t
     uint16_t pad0D2;                          // D2  std::uint16_t
     uint32_t pad0D4;                          // D4  std::uint32_t
@@ -151,7 +151,7 @@ static_assert(offsetof(BSShadowDirectionalLight, lodFade) == 0x63, "BSShadowDire
 static_assert(offsetof(BSShadowDirectionalLight, unk064) == 0x64, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, geomListFence) == 0x68, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, unk070) == 0x70, "BSShadowDirectionalLight layout");
-static_assert(offsetof(BSShadowDirectionalLight, cullingPlanesTransformed) == 0xD0, "BSShadowDirectionalLight layout");
+static_assert(offsetof(BSShadowDirectionalLight, clipSpacePlanesReady) == 0xD0, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, pad0D1) == 0xD1, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, pad0D2) == 0xD2, "BSShadowDirectionalLight layout");
 static_assert(offsetof(BSShadowDirectionalLight, pad0D4) == 0xD4, "BSShadowDirectionalLight layout");

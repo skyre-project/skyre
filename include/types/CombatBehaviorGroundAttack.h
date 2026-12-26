@@ -16,8 +16,8 @@ struct CombatBehaviorGroundAttack {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* path;                              // 00  // src: FO4_PDB (confidence: medium) (CombatBehaviorGroundAttack::spPath)
-    void* disableActionController;           // 08  // src: GUESS (confidence: high) (holds the CombatDisableActionController created on Enter)
-    float attackStartTime;                   // 10  // src: GUESS (confidence: high) (set to the AI timer when the ground attack time is calculated)
-    float attackDuration;                    // 14  // src: GUESS (confidence: high) (set from CalcGroundAttackTime next to the start time)
+    void* disableActionController;           // 08  // src: FO4_PDB (confidence: high) CombatBehaviorGroundAttack::spDisableActionController (controller created on Enter and released in Update)
+    float waitTimerStartTime;                // 10  // src: FO4_PDB (confidence: high) CombatBehaviorGroundAttack::WaitTimer.fStartTime (set with the result of CalcGroundAttackTime as in FO4)
+    float waitTimerTargetTime;               // 14  // src: FO4_PDB (confidence: high) CombatBehaviorGroundAttack::WaitTimer.fTargetTime (holds the CalcGroundAttackTime result and is tested for expiry)
 };
-static_assert(offsetof(CombatBehaviorGroundAttack, attackDuration) == 0x14, "CombatBehaviorGroundAttack layout");
+static_assert(offsetof(CombatBehaviorGroundAttack, waitTimerTargetTime) == 0x14, "CombatBehaviorGroundAttack layout");

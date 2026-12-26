@@ -247,12 +247,12 @@ struct BSNavmeshInfoSearchObj {
         *(void**)this = vtbl_141abcd58;
         *(uint64_t*)&((BSNavmeshInfoSearch*)this)->unk1F8 = 0;
         ((BSNavmeshInfoSearch*)this)->unk200 = 0;
-        ((BSNavmeshInfoSearch*)this)->unk208 = nullptr;
+        ((BSNavmeshInfoSearch*)this)->startMesh = nullptr;
         *(uint64_t*)&((BSNavmeshInfoSearch*)this)->unk210 = 0;
         ((BSNavmeshInfoSearch*)this)->unk218 = 0.0f;
         ((BSNavmeshInfoSearch*)this)->goalMesh = nullptr;
-        ((BSNavmeshInfoSearch*)this)->pathingLockData = nullptr;
-        *(uint16_t*)&((BSNavmeshInfoSearch*)this)->unk234 = 0;
+        ((BSNavmeshInfoSearch*)this)->actorLockData = nullptr;
+        *(uint16_t*)&((BSNavmeshInfoSearch*)this)->sameSpace = 0;
     }
 };
 }

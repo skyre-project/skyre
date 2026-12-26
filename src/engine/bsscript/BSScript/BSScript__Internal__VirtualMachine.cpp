@@ -2388,7 +2388,7 @@ char BSScript__Internal__VirtualMachine::RefreshBoundObjectSlot(void** key /* sr
     }
     if (BSTHashMap_GetAt_ca0d0(&this->objectTypeMap, key, slot) && *slot && (((*slot)[8] & 3u) - 2) <= 1)
         return 1;
-    this->unkE8 = 0;
+    this->linkerForceReload = 0;
     // vtable predicate at +0xC8 decides whether to re-query the slot
     if (((BSScript__IObjectProcessor*)&this->linker)->Process(key)) {
         BSTHashMap_GetAt_ca0d0(&this->objectTypeMap, key, slot);

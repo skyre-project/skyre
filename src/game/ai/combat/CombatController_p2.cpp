@@ -1384,7 +1384,7 @@ void CombatController::Update() {
                 uint32_t count = this->aimControllers.size;  // src: GUESS (medium)
                 for (uint32_t i = 0; i < count; ++i) {  // src: GUESS (medium)
                     CombatAimController* elem = (CombatAimController*)((char**)this->aimControllers.data)[i];  // src: GUESS (low)
-                    if ((AITimer_fTimer - elem->lastUpdateTime) > elem->combatAimTrackTargetUpdateTime) {
+                    if ((AITimer_fTimer - elem->updateTimerStartTime) > elem->combatAimTrackTargetUpdateTime) {
                         uint32_t flags = elem->ownerID;  // src: GUESS (low)
                         if ((~(uint8_t)(flags >> 1)) & 1) {
                             elem->Update();
@@ -1668,7 +1668,7 @@ __int64 CombatController::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium)
     WriteBuf(buf, &this->forcedStance, 1);
     WriteBuf(buf, &this->startedCombat, 1);
     WriteBuf(buf, &this->stoppedCombat, 1);
-    WriteBuf(buf, &this->unk41, 1);
+    WriteBuf(buf, &this->stoppingCombat, 1);
     WriteBuf(buf, &this->ignoringCombat, 1);
     WriteBuf(buf, &this->inactive, 1);
     WriteBuf(buf, &this->lowMovementDelta, 4);
@@ -1735,7 +1735,7 @@ void CombatController::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
     stream->LoadDataEndian(&this->forcedStance, 1);
     stream->LoadDataEndian(&this->startedCombat, 1);
     stream->LoadDataEndian(&this->stoppedCombat, 1);
-    stream->LoadDataEndian(&this->unk41, 1);
+    stream->LoadDataEndian(&this->stoppingCombat, 1);
     stream->LoadDataEndian(&this->ignoringCombat, 1);
     stream->LoadDataEndian(&this->inactive, 1);
     stream->LoadDataEndian(&this->lowMovementDelta, 4);

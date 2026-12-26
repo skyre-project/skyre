@@ -59,20 +59,20 @@ struct MovementPostUpdateArbiter : public MovementArbiter, public IMovementQuery
 
     // flat union member was: const MovementPostUpdateArbiter_vtbl* vtbl;   // classhdr: vtable access
 
-    float unk20;                              // 20
+    float stateMovementRotationX;             // 20  // src: FO4_PDB (confidence: high) MovementPostUpdateArbiter::State.LastOutputData.MovementRotation.x (first of fourteen floats saved and loaded in the same order in both games)
     float unk24;                              // 24
     float unk28;                              // 28
     float unk2C;                              // 2C
-    float unk30;                              // 30
-    float unk34;                              // 34
+    float stateRotationSpeedX;                // 30  // src: FO4_PDB (confidence: high) MovementPostUpdateArbiter::State.LastOutputData.RotationSpeed.x (fifth float in the matched LoadGame order)
+    float stateRotationSpeedY;                // 34  // src: FO4_PDB (confidence: high) MovementPostUpdateArbiter::State.LastOutputData.RotationSpeed.y (sixth float in the matched LoadGame order)
     float unk38;                              // 38
     float unk3C;                              // 3C
-    float unk40;                              // 40
-    float unk44;                              // 44
-    float angleX;                             // 48  // src: GUESS (confidence: high) (filled by DoGetEulerAngles; current rotation used by GetPredictedLocation)
-    float angleY;                             // 4C  // src: GUESS (confidence: high) (filled by DoGetEulerAngles; current rotation used by GetPredictedLocation)
-    float angleZ;                             // 50  // src: GUESS (confidence: high) (filled by DoGetEulerAngles; current rotation used by GetPredictedLocation)
-    float updateDeltaTime;                    // 54  // src: GUESS (confidence: medium) (per-update value that scales speed into the predicted offset)
+    float stateLastLocationY;                 // 40  // src: FO4_PDB (confidence: high) MovementPostUpdateArbiter::State.LastLocation.y (second part of the last location in the LoadGame order)
+    float stateLastLocationZ;                 // 44  // src: FO4_PDB (confidence: high) MovementPostUpdateArbiter::State.LastLocation.z (third part of the last location in the LoadGame order)
+    float stateLastOrientationX;              // 48  // src: FO4_PDB (confidence: high) MovementPostUpdateArbiter::State.LastOrientation.x (filled by DoGetEulerAngles after the location in both games)
+    float stateLastOrientationY;              // 4C  // src: FO4_PDB (confidence: high) MovementPostUpdateArbiter::State.LastOrientation.y (second part of the last orientation in the LoadGame order)
+    float stateLastOrientationZ;              // 50  // src: FO4_PDB (confidence: high) MovementPostUpdateArbiter::State.LastOrientation.z (third part of the last orientation in the LoadGame order)
+    float stateLastFrameDelta;                // 54  // src: FO4_PDB (confidence: high) MovementPostUpdateArbiter::State.fLastFrameDelta (last float in the LoadGame order; set from the update time delta)
     MovementControllerNPC* registerInterface;     // 58  (run time: MovementControllerNPC)  // src: FO4_PDB (confidence: medium) MovementPostUpdateArbiter::pRegisterInterface (old: movementControllerNPC)
 
     // ---- class methods (classhdr.py) ----
@@ -94,18 +94,18 @@ static_assert(sizeof(MovementPostUpdateArbiter) == 0x60, "MovementPostUpdateArbi
 static_assert(offsetof(MovementPostUpdateArbiter, _refCount) == 0x08, "MovementPostUpdateArbiter layout");
 static_assert(offsetof(MovementPostUpdateArbiter, movementState) == 0x10, "MovementPostUpdateArbiter layout");
 // inherit.py: base IMovementQueryDeltas at 0x18 (was offsetof(MovementPostUpdateArbiter, __vftable_IMovementQueryDeltas_); `inherit.py verify` checks it)
-static_assert(offsetof(MovementPostUpdateArbiter, unk20) == 0x20, "MovementPostUpdateArbiter layout");
+static_assert(offsetof(MovementPostUpdateArbiter, stateMovementRotationX) == 0x20, "MovementPostUpdateArbiter layout");
 static_assert(offsetof(MovementPostUpdateArbiter, unk24) == 0x24, "MovementPostUpdateArbiter layout");
 static_assert(offsetof(MovementPostUpdateArbiter, unk28) == 0x28, "MovementPostUpdateArbiter layout");
 static_assert(offsetof(MovementPostUpdateArbiter, unk2C) == 0x2C, "MovementPostUpdateArbiter layout");
-static_assert(offsetof(MovementPostUpdateArbiter, unk30) == 0x30, "MovementPostUpdateArbiter layout");
-static_assert(offsetof(MovementPostUpdateArbiter, unk34) == 0x34, "MovementPostUpdateArbiter layout");
+static_assert(offsetof(MovementPostUpdateArbiter, stateRotationSpeedX) == 0x30, "MovementPostUpdateArbiter layout");
+static_assert(offsetof(MovementPostUpdateArbiter, stateRotationSpeedY) == 0x34, "MovementPostUpdateArbiter layout");
 static_assert(offsetof(MovementPostUpdateArbiter, unk38) == 0x38, "MovementPostUpdateArbiter layout");
 static_assert(offsetof(MovementPostUpdateArbiter, unk3C) == 0x3C, "MovementPostUpdateArbiter layout");
-static_assert(offsetof(MovementPostUpdateArbiter, unk40) == 0x40, "MovementPostUpdateArbiter layout");
-static_assert(offsetof(MovementPostUpdateArbiter, unk44) == 0x44, "MovementPostUpdateArbiter layout");
-static_assert(offsetof(MovementPostUpdateArbiter, angleX) == 0x48, "MovementPostUpdateArbiter layout");
-static_assert(offsetof(MovementPostUpdateArbiter, angleY) == 0x4C, "MovementPostUpdateArbiter layout");
-static_assert(offsetof(MovementPostUpdateArbiter, angleZ) == 0x50, "MovementPostUpdateArbiter layout");
-static_assert(offsetof(MovementPostUpdateArbiter, updateDeltaTime) == 0x54, "MovementPostUpdateArbiter layout");
+static_assert(offsetof(MovementPostUpdateArbiter, stateLastLocationY) == 0x40, "MovementPostUpdateArbiter layout");
+static_assert(offsetof(MovementPostUpdateArbiter, stateLastLocationZ) == 0x44, "MovementPostUpdateArbiter layout");
+static_assert(offsetof(MovementPostUpdateArbiter, stateLastOrientationX) == 0x48, "MovementPostUpdateArbiter layout");
+static_assert(offsetof(MovementPostUpdateArbiter, stateLastOrientationY) == 0x4C, "MovementPostUpdateArbiter layout");
+static_assert(offsetof(MovementPostUpdateArbiter, stateLastOrientationZ) == 0x50, "MovementPostUpdateArbiter layout");
+static_assert(offsetof(MovementPostUpdateArbiter, stateLastFrameDelta) == 0x54, "MovementPostUpdateArbiter layout");
 static_assert(offsetof(MovementPostUpdateArbiter, registerInterface) == 0x58, "MovementPostUpdateArbiter layout");

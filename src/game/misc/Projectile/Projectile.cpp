@@ -1749,7 +1749,7 @@ Projectile* Projectile::Construct_1407f8850() {
     this->impacts.next = nullptr;
     *(unsigned long long*)&this->followOffset.translate.x = 0;
     *(unsigned int*)&(this->followOffset.translate.z) = 0;
-    this->phantom = nullptr;
+    this->collisionObject = nullptr;
     *(unsigned long long*)&this->phantomLock.owningThread = 0;
     this->velocity.x = NiPoint3_ZERO;
     this->velocity.y = g_HighProcessData_ctor_float;
@@ -1827,7 +1827,7 @@ void Projectile::Destruct_1407f8e30() {
         this->inventoryEntryData = nullptr;
         {
             TagScope inner(0x34);  // src: GUESS (low)
-            DetachRef((char*)&this->phantom);
+            DetachRef((char*)&this->collisionObject);
         }
         {
             unsigned tid = GetCurrentThreadId();  // src: GUESS (high)
@@ -1921,7 +1921,7 @@ void Projectile::Destruct_1407f8e30() {
         this->actorCause->DecRefCount();
     ReleaseRef((char*)this->unk118);
     ReleaseRef((char*)this->light);
-    ReleaseRef((char*)this->phantom);
+    ReleaseRef((char*)this->collisionObject);
     sub_1406d0360(&this->impacts);
     this->Destruct();
 }
@@ -1939,7 +1939,7 @@ void* Projectile::InitHavok_1407f9fc0() {
             if (result) {
                 NiAVObject* node3D = this->Get3D2();  // src: GUESS (medium)
                 int collisionGroup = this->GetCollisionGroup();  // src: GUESS (medium)
-                bhkRefObject* phantom = this->phantom;  // src: GUESS (medium)
+                bhkRefObject* phantom = this->collisionObject;  // src: GUESS (medium)
                 if (!phantom) {
                     bhkShape* shape = this->GetCollisionShape();  // src: GUESS (medium)
                     unsigned int filterInfo = (unsigned int)(collisionGroup << 16) | (BGSProjectile_GetCollisionLayer(this->data.objectReference) & 0x7Fu);  // src: GUESS (medium)
@@ -1952,11 +1952,11 @@ void* Projectile::InitHavok_1407f9fc0() {
 
                     bhkSimpleShapePhantomObj* newPhantom = new bhkSimpleShapePhantomObj(&cinfo);  // src: GUESS (medium)
 
-                    bhkRefObject* oldPhantom = this->phantom;  // src: GUESS (medium)
+                    bhkRefObject* oldPhantom = this->collisionObject;  // src: GUESS (medium)
                     if ((bhkSimpleShapePhantomObj*)oldPhantom != newPhantom) {
                         if (newPhantom)
                             _InterlockedIncrement(&newPhantom->refCount);
-                        *(bhkSimpleShapePhantomObj**)&this->phantom = newPhantom;
+                        *(bhkSimpleShapePhantomObj**)&this->collisionObject = newPhantom;
                         if (oldPhantom && _InterlockedExchangeAdd(&*(volatile long*)&oldPhantom->_refCount, -1) == 1) {
                             oldPhantom->DeleteThis();
                         }
@@ -1964,18 +1964,18 @@ void* Projectile::InitHavok_1407f9fc0() {
 
                     *tlsSlot = oldTag;
 
-                    bhkSerializable* phantomObj = (bhkSerializable*)this->phantom;  // src: GUESS (medium)
+                    bhkSerializable* phantomObj = (bhkSerializable*)this->collisionObject;  // src: GUESS (medium)
                     phantomObj->MoveToWorld(world);
-                    sub_141047f70(this->phantom, node3D, 0);
+                    sub_141047f70(this->collisionObject, node3D, 0);
                     bhkWorld_EnableCollision(node3D, 0, 1, 0);
                     bhkWorld::SetMotion(node3D, 4, 1, 0, 1);
 
-                    phantom = this->phantom;
+                    phantom = this->collisionObject;
                 }
 
                 // rebind the phantom to the node if it points elsewhere
                 if ((unsigned long long)node3D != sub_141048090((char*)phantom, 0)) {
-                    sub_141047f70(this->phantom, node3D, 0);
+                    sub_141047f70(this->collisionObject, node3D, 0);
                     bhkWorld_EnableCollision(node3D, 0, 1, 0);
                     bhkWorld::SetMotion(node3D, 4, 1, 0, 1);
                     world->AddObjects(node3D, true, 0, collisionGroup, false);
@@ -1987,7 +1987,7 @@ void* Projectile::InitHavok_1407f9fc0() {
                 pos[1] = this->data.location.y * scale;
                 pos[2] = this->data.location.z * scale;
                 pos[3] = 0.0f;
-                this->phantom->SetPosition(pos);
+                this->collisionObject->SetPosition(pos);
 
                 result = (Struct_1407f9fc0_result*)this->loadedData;
                 if (result)
@@ -2002,14 +2002,14 @@ void* Projectile::InitHavok_1407f9fc0() {
 // Releases the held object at +0xE8 and the lock record it guards, then tail-calls sub_1402e9340.
 unsigned int Projectile::DetachHavok() {
     SKD_FN(1407fa360);
-    if (this->phantom) {
+    if (this->collisionObject) {
         LockGuard lockGuard;  // src: GUESS (medium) scoped spin-lock release
         BSAutoLock_BSSpinLock_ctor(&lockGuard.v, (volatile unsigned long*)&this->phantomLock);
-        sub_141047f70(this->phantom, 0, 0);
-        ((bhkSerializable*)this->phantom)->RemoveFromCurrentWorld();
-        bhkRefObject* heldObj = this->phantom;  // src: GUESS (medium) object at +0xE8
+        sub_141047f70(this->collisionObject, 0, 0);
+        ((bhkSerializable*)this->collisionObject)->RemoveFromCurrentWorld();
+        bhkRefObject* heldObj = this->collisionObject;  // src: GUESS (medium) object at +0xE8
         if (heldObj) {
-            this->phantom = 0;
+            this->collisionObject = 0;
             if (_InterlockedExchangeAdd((volatile long*)&heldObj->_refCount, -1) == 1)
                 ((NiRefObject*)heldObj)->DeleteThis();
         }

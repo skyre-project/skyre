@@ -136,7 +136,7 @@ long long UISaveLoadManager::Reset() {
     BGSSaveLoadManager_QueueSaveLoadTask(pSaveLoadManager, 0x10008000u);
     this->lastBatchUpdateTime = 0;
     this->nextSaveIndex = 0;
-    this->isListLoading = false;
+    this->loadingSaves = false;
     unsigned int v = this->entryList.type;
     s64 result = v >> 6;
     if (result & 1) {

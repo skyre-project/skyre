@@ -356,7 +356,7 @@ void* BSParticleShaderProperty::GetRenderPasses(BSGeometry* geometry /* src: GUE
             // Single-record fallback: pick the record type from the two flag bytes.
             unsigned char variant = *(unsigned char*)&this->particleGreyscaleAlpha;  // src: GUESS (low)
             BSRenderPass* record;  // src: GUESS (medium) [retyped record -> BSRenderPass: GUESS (confidence: medium), read off the code]
-            if (this->particleGreyscaleColor) {
+            if (this->grayscaleToColor) {
                 if (variant)
                     record = BSShaderProperty_RenderPassArray_Add(&this->renderPassList, g_BSParticleShader_ptr, this, geometry, 0x5C000066, false, 0, 0, 0, 0);
                 else

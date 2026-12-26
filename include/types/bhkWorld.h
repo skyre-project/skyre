@@ -132,7 +132,7 @@ struct bhkWorld : public bhkSerializable {
     uint8_t pendingAddEntities[24000];        // 6740  std::uint8_t [0x5DC0]  // src: GUESS (confidence: high) (3000 entity pointers queued by Add while batching)
     clib::BSTArray<void*> pendingAddPhantoms; // C500  BSTArray<void*>  // src: GUESS (confidence: high) (phantoms queued while batching, then added with addPhantomBatch)
     clib::BSTArray<void*> pendingRemovePhantoms; // C518  BSTArray<void*>  // src: GUESS (confidence: high) (phantoms queued by RemovePhantom, removed in a batch by ReleasePendingObjects)
-    clib::BSTArray<void*> stepListeners;      // C530  BSTArray<void*>  // src: GUESS (confidence: high) (filled by AddPhysicsStepListener, called during and after each physics step)
+    clib::BSTArray<void*> stepListeners;      // C530  BSTArray<void*>  // src: FO4_PDB (confidence: high) bhkWorld::StepListenerA (array filled by AddPhysicsStepListener and walked in Update)
     clib::BSTArray<void*> updatingActions;    // C548  BSTArray<void*>  // src: GUESS (confidence: medium) (filled by AddAction; Update runs each and drops those no longer in a world)
     void* ownedListeners;                     // C560  // src: GUESS (confidence: medium) (registered with the Havok world, updated each step, deleted by the destructor)
     uint32_t ownedListenerCount;              // C568  std::uint32_t  // src: GUESS (confidence: medium) (element count of the listener array walked by Update and the destructor)
@@ -144,7 +144,7 @@ struct bhkWorld : public bhkSerializable {
     uint64_t unkC588;                         // C588  std::uint64_t
     uint64_t unkC590;                         // C590  std::uint64_t
     clib::BSReadWriteLock worldLock;          // C598  mutable BSReadWriteLock
-    clib::BSReadWriteLock stepListenerLock;   // C5A0  mutable BSReadWriteLock  // src: GUESS (confidence: high) (taken around every access to the step listener array)
+    clib::BSReadWriteLock stepListenerALock;  // C5A0  mutable BSReadWriteLock  // src: FO4_PDB (confidence: high) bhkWorld::StepListenerALock (lock taken around the step listener array in the same functions)
     uint64_t unkC5A8;                         // C5A8  std::uint64_t
     unsigned char unkC5B0[0x10];                       // C5B0  hkVector4
     uint64_t trapEntityListener;              // C5C0  std::uint64_t  // src: GUESS (confidence: medium) (last listener added; TESTrapListener::GetListener steps back 0x10 from it to the object)
@@ -160,7 +160,7 @@ struct bhkWorld : public bhkSerializable {
     uint32_t pendingAddEntityCount;           // C6F4  std::uint32_t  // src: GUESS (confidence: high) (counts entities queued by Add, drained by AddBatchedEntitiesPartial)
     float tau;                                // C6F8
     float damping;                            // C6FC
-    uint8_t unkC700;                          // C700  std::uint8_t
+    uint8_t added;                            // C700  std::uint8_t  // src: FO4_PDB (confidence: high) bhkWorld::bAdded (set to 1 by AddObjects)
     bool toggleCollision;                     // C701
     int8_t unkC702;                           // C702  std::int8_t
     unsigned char _pad_C703[0x1];
@@ -247,7 +247,7 @@ static_assert(offsetof(bhkWorld, unkC584) == 0xC584, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, unkC588) == 0xC588, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, unkC590) == 0xC590, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, worldLock) == 0xC598, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, stepListenerLock) == 0xC5A0, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, stepListenerALock) == 0xC5A0, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, unkC5A8) == 0xC5A8, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, unkC5B0) == 0xC5B0, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, trapEntityListener) == 0xC5C0, "bhkWorld layout");
@@ -262,7 +262,7 @@ static_assert(offsetof(bhkWorld, pendingRemoveEntityCount) == 0xC6F0, "bhkWorld 
 static_assert(offsetof(bhkWorld, pendingAddEntityCount) == 0xC6F4, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, tau) == 0xC6F8, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, damping) == 0xC6FC, "bhkWorld layout");
-static_assert(offsetof(bhkWorld, unkC700) == 0xC700, "bhkWorld layout");
+static_assert(offsetof(bhkWorld, added) == 0xC700, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, toggleCollision) == 0xC701, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, unkC702) == 0xC702, "bhkWorld layout");
 static_assert(offsetof(bhkWorld, unkC704) == 0xC704, "bhkWorld layout");

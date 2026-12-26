@@ -141,7 +141,7 @@ bool* BSLimbIKModifierUtility::CastRayImpl(bool* hitResult /* src: GUESS (medium
     __m128* toPoint /* src: GUESS (medium) */ = (__m128*)toPoint__p;
     __m128* normalOut /* src: GUESS (medium) */ = (__m128*)normalOut__p;
     (void)((__int64)this);
-    if (query->physicsWorld) {
+    if (query->world) {
         uint32_t filter /* src: GUESS (medium) */ = (query->group << 16) | 0x2B;
         bhkCollisionFilter_SetLayerCollisionMask(bhkCollisionFilter_pInstance, 0x2B, 0x10002200EULL);
 
@@ -165,7 +165,7 @@ bool* BSLimbIKModifierUtility::CastRayImpl(bool* hitResult /* src: GUESS (medium
         ray.unkE0 = 0;
         ray.unkD8 = 0;
 
-        void* world /* src: GUESS (medium) */ = *(void**)&query->physicsWorld;
+        void* world /* src: GUESS (medium) */ = *(void**)&query->world;
         ((void(__fastcall*)(void*, RayCastData*))(*(const bhkWorld_vtbl**)world)->PickObject)(world, &ray);  // class: GUESS (confidence: medium) (read, not recorded)
 
         bool hit /* src: GUESS (medium) */ = ray.rootCollidable != 0;

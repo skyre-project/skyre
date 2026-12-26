@@ -776,11 +776,11 @@ unsigned int ControlMap::IsEventDefined(s64* key /* src: GUESS (medium) */) {
 // Increments or decrements (if non-zero) the byte counter at +0x128 and returns the new value.
 uint8_t ControlMap::SetTextEntryMode(bool inc) {
     SKD_FN(140cefd60);
-    uint8_t val = this->textInputCount;
+    uint8_t val = this->byTextEntryCount;
     if (inc) {
-        this->textInputCount = ++val;
+        this->byTextEntryCount = ++val;
     } else if (val) {
-        this->textInputCount = --val;
+        this->byTextEntryCount = --val;
     }
     return val;
 }

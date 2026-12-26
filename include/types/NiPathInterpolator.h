@@ -144,7 +144,7 @@ struct NiPathInterpolator : public NiKeyBasedInterpolator {
     uint16_t flags;                           // 18  std::uint16_t  // src: FNV_XBOX_PDB +0x18 (old: unk18)
     unsigned char _pad_1A[0x2];
     uint32_t lastPathIdx;                     // 1C  std::uint32_t  // src: GAMEBRYO_SRC +0x1C (old: unk1C)
-    uint8_t lastPctIdx[8];                    // 20  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (last index cache passed to NiFloatKey_GenInterp for the percentage keys)
+    uint8_t lastPctIdx[8];                    // 20  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: FO4_PDB (confidence: high) NiPathInterpolator::m_uiLastPctIdx (between the last path index and the path data, as in Fallout 4)
     NiPosData* pathData;                      // 28  (run time: NiPosData)  // src: GAMEBRYO_SRC +0x28 (old: unk28)
     NiFloatData* pctData;                     // 30  (run time: NiFloatData)  // src: GAMEBRYO_SRC +0x30 (old: unk30)
     void* pfPartialLength;                    // 38  // src: GAMEBRYO_SRC +0x38 (old: unk38)

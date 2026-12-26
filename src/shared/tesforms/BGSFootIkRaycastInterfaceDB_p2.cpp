@@ -53,7 +53,7 @@ unsigned long BGSFootIkRaycastInterfaceDB::CallWithHavokLock(Actor* holder /* sr
     if (holderIface->GetAnimationGraphManagerImpl(&guardedRef)) {
         void* argRefs[2];  // src: GUESS (low)
         argRefs[0] = &this->unk08[8];
-        argRefs[1] = &this->cachedRaycastData;
+        argRefs[1] = &this->cachedRaycasts;
         void** argsPtr = argRefs;  // src: GUESS (low)
         sub_14054b7b0((void*)guardedRef, &argsPtr);
     }

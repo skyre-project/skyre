@@ -394,7 +394,7 @@ void TESResponse::GetAudioFilename(char* dst /* src: GUESS (high) */, void* form
     TESResponse* response /* src: GUESS (medium) */ = this;
     Struct_1403ed000_form* form /* src: GUESS (medium) */ = (Struct_1403ed000_form*)form__p;
     if (form) {
-        unsigned int count = response->responseNumber;  // src: GUESS (medium)
+        unsigned int count = response->responseID;  // src: GUESS (medium)
         if (count)
             crt_sprintf_s_18990(dst, 0x104, "%08X_%u", form->unk14 & 0xFFFFFF, count);
         else

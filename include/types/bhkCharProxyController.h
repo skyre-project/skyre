@@ -129,7 +129,7 @@ struct bhkCharProxyController {
     uint64_t unk328;                          // 338  std::uint64_t
     clib::BV_bhkCharProxyController_proxy proxy; // 340  bhkCharacterProxy (view: our accesses)
     bhkCachingShapePhantom* cachingShapePhantom; // 5A0  (run time: bhkCachingShapePhantom)  // src: GUESS (confidence: medium) +0x5A0 (old: unk5A0)
-    uint8_t unk5A8;                           // 5A8  std::uint8_t
+    uint8_t noStairFixup;                     // 5A8  std::uint8_t  // src: FO4_PDB (confidence: high) bhkCharProxyController::bNoStairFixup (skips the step friction change in processConstraintsCallback when set)
     unsigned char _pad_5A9[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -242,4 +242,4 @@ static_assert(offsetof(bhkCharProxyController, unk321) == 0x331, "bhkCharProxyCo
 static_assert(offsetof(bhkCharProxyController, unk328) == 0x338, "bhkCharProxyController layout");
 static_assert(offsetof(bhkCharProxyController, proxy) == 0x340, "bhkCharProxyController layout");
 static_assert(offsetof(bhkCharProxyController, cachingShapePhantom) == 0x5A0, "bhkCharProxyController layout");
-static_assert(offsetof(bhkCharProxyController, unk5A8) == 0x5A8, "bhkCharProxyController layout");
+static_assert(offsetof(bhkCharProxyController, noStairFixup) == 0x5A8, "bhkCharProxyController layout");

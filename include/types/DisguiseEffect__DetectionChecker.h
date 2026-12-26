@@ -33,7 +33,7 @@ struct DisguiseEffect__DetectionChecker : public DetectionCollector {
 
     // flat union member was: const DisguiseEffect__DetectionChecker_vtbl* vtbl; // classhdr: vtable access
 
-    void* disguiseEffect;                     // 30  // src: GUESS (confidence: medium) +0x30 (old: unk30)
+    void* disguiseEffect;                     // 30  // src: FO4_PDB (confidence: high) DetectionChecker::pDisguiseEffect (set from the constructor argument and dispelled in DetectionFinished in both games)
     int32_t effectTarget;                     // 38  std::int32_t  // src: FO4_PDB +0x38 (old: refHandle)
     unsigned char _pad_3C[0x4];
 

@@ -132,7 +132,7 @@ struct BSParticleSystemManager : public NiNode {
 
     // flat union member was: const BSParticleSystemManager_vtbl* vtbl;     // classhdr: vtable access
 
-    clib::BSTArray<void> addQueue;            // 128  BSTArray<void>  // src: GUESS (confidence: high) (QueueMPS appends requests; FlushAddQueue attaches the systems and removes them)
+    clib::BSTArray<void> addQueue;            // 128  BSTArray<void>  // src: FO4_PDB (confidence: high) BSParticleSystemManager::AddQueue (array built in the constructor and cleared in the destructor in both games)
     Struct_140fef310* taskGroup;              // 140  (retail code: Struct_140fef310)  // src: GUESS (confidence: medium) (holder passed to CreateTaskGroup and DestroyTaskGroup of the tasklet manager)
 
     // ---- class methods (classhdr.py) ----

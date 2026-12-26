@@ -112,8 +112,8 @@ extern "C" void sub_1412315b0(MovementTweenerArbiter* self, Stream* a2) {
     }
 
     NiTransform_LoadBinary_32a30(a2, &self->unk90);
-    a2->vtbl->ReadFloat(a2, &self->tweenVelocityX);
-    a2->vtbl->ReadFloat(a2, &self->tweenVelocityY);
-    a2->vtbl->ReadFloat(a2, &self->tweenVelocityZ);
-    a2->vtbl->ReadFloat(a2, &self->tweenYawRate);
+    a2->vtbl->ReadFloat(a2, &self->stateLastFrameSpeedVectorX);
+    a2->vtbl->ReadFloat(a2, &self->stateLastFrameSpeedVectorY);
+    a2->vtbl->ReadFloat(a2, &self->stateLastFrameSpeedVectorZ);
+    a2->vtbl->ReadFloat(a2, &self->stateLastFrameRotationSpeed);
 }

@@ -74,19 +74,19 @@ void* BSFaceGenMorphDataHair::ApplyMorph(BSDynamicTriShape* target /* src: GUESS
     char buf[24];  // src: GUESS (low) (temp object buffer released at the end)
     if (!target)
         return 0;
-    if (*(unsigned int*)&owner->unk18 == 0xff)  // 0xff = invalid index sentinel
+    if (*(unsigned int*)&owner->morphMapping == 0xff)  // 0xff = invalid index sentinel
         return 0;
     if (scale < 0.0f)
         return 0;
     CompactingStore_Accessor_ctor_e4800(buf);
-    unsigned idx = *(unsigned int*)&owner->unk18;  // src: GUESS (medium)
+    unsigned idx = *(unsigned int*)&owner->morphMapping;  // src: GUESS (medium)
     Struct_140437020* result;  // src: GUESS (medium)
     if (idx >= 0xb0) {
         if (idx >= 0xff)
             return CompactingStore_Accessor_dtor(buf);
-        result = (Struct_140437020*)FffTriFileDataS_GetStatMorph(owner->triFileData, buf, idx - 0xb0);
+        result = (Struct_140437020*)FffTriFileDataS_GetStatMorph(owner->tri, buf, idx - 0xb0);
     } else {
-        result = (Struct_140437020*)FffTriFileDataS_GetDiffMorph(owner->triFileData, buf, idx);
+        result = (Struct_140437020*)FffTriFileDataS_GetDiffMorph(owner->tri, buf, idx);
     }
     if (result)
         sub_140436ff0(result, target, scale);

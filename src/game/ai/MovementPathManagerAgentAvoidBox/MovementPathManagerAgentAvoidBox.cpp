@@ -318,11 +318,11 @@ MovementPathManagerAgentAvoidBox* MovementPathManagerAgentAvoidBox::Construct() 
         sub38Ptr->unk34 = 0x7F7FFFFFu;
         sub38Ptr->unk38 = 0x7F7FFFFFu;
         this->unk78 = 0xFFFFFFFFu;
-        this->queryResultDoor = nullptr;
-        this->queryResultState = 0;
+        this->avoidBoxResultDoor = nullptr;
+        this->avoidBoxResultState = 0;
         BSReadWriteLock_ctor((unsigned int*)&this->lock);
         this->lastDoor = nullptr;
-        this->pathingLockData = nullptr;
+        this->lockData = nullptr;
     } catch (...) {
         throw;
     }
@@ -370,13 +370,13 @@ void MovementPathManagerAgentAvoidBox::Destruct() {
     }
     if (this->registerInterface)
         this->registerInterface = 0;
-    PathingLockData* lockData = this->pathingLockData;  // src: GUESS (medium) (refcounted PathingLockData)
+    PathingLockData* lockData = this->lockData;  // src: GUESS (medium) (refcounted PathingLockData)
     if (lockData && _InterlockedExchangeAdd((volatile long*)(&lockData->_refCount), -1) == 1)
         ((void (*)(void*, int))(*(const PathingLockData_vtbl**)(lockData))->vf0)(lockData, 1);
     CombatSearchLockData* unk98Tail = (CombatSearchLockData*)this->lastDoor;  // src: GUESS (low) (second read of unk98) [retyped unk98Tail -> CombatSearchLockData: GUESS (confidence: medium), read off the code]
     if (unk98Tail && _InterlockedExchangeAdd((volatile long*)&unk98Tail->_refCount, -1) == 1)
         ((PolymorphicObject*)unk98Tail)->DeletingDtor(1);
-    Struct_14122f430_unk80Ref* unk80Ref = (Struct_14122f430_unk80Ref*)this->queryResultDoor;  // src: GUESS (low) (refcounted copy of queryResultDoor)
+    Struct_14122f430_unk80Ref* unk80Ref = (Struct_14122f430_unk80Ref*)this->avoidBoxResultDoor;  // src: GUESS (low) (refcounted copy of avoidBoxResultDoor)
     if (unk80Ref) {
         int prevCount = _InterlockedExchangeAdd((volatile long*)&unk80Ref->unk08, -1);  // src: GUESS (high) (value returned by InterlockedExchangeAdd)
         if (prevCount == 1)
@@ -500,7 +500,7 @@ __int64 MovementPathManagerAgentAvoidBox::SaveGame(PathingStreamSaveGame* visito
     // retail: movss xmm1,[rdi+0x34] (float argument)
     visitor->DoWrite_1(this->normalizedDeceleration);
     MovementAvoidBoxQuery_Write(&this->unk38, visitor);
-    ((void (*)(void*, unsigned char))(*(const PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_A)(visitor, this->canActivateDoors);
+    ((void (*)(void*, unsigned char))(*(const PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_A)(visitor, this->canOpenDoors);
     char* agent = (char*)this->lastDoor;  // src: GUESS (medium)
     if (agent) {
         unsigned int agentValue = (*(unsigned int (**)(void*))(*(char**)agent + 0x8))(agent);  // src: GUESS (low)
@@ -510,12 +510,12 @@ __int64 MovementPathManagerAgentAvoidBox::SaveGame(PathingStreamSaveGame* visito
         // no agent: write a zero value in its place
         visitor->DoWrite_4(0u);
     }
-    PathingLockData* lockData = this->pathingLockData;  // src: GUESS (medium)
+    PathingLockData* lockData = this->lockData;  // src: GUESS (medium)
     if (!lockData)
         return visitor->DoWrite_4(0u);
     unsigned int lockValue = ((unsigned int (*)(void*))(*(const PathingLockData_vtbl**)(lockData))->GetType)(lockData);  // src: GUESS (low)
     visitor->DoWrite_4(lockValue);
-    return ((__int64 (*)(void*, void*))(*(const PathingLockData_vtbl**)(this->pathingLockData))->Write)(this->pathingLockData, visitor);
+    return ((__int64 (*)(void*, void*))(*(const PathingLockData_vtbl**)(this->lockData))->Write)(this->lockData, visitor);
 }
 
 // sub_14122fac0  name: MovementPathManagerAgentAvoidBox::LoadGame  // src: FO4_PDB (MovementPathManagerAgentAvoidBox::LoadGame, Diaphora partial match (Same KOKA hash and MD-Index, ratio 0.824), agrees with candidate rank 1)
@@ -530,9 +530,9 @@ void MovementPathManagerAgentAvoidBox::LoadGame(PathingStreamLoadGame* arStream 
     MovementAvoidBoxQuery_Read(&this->unk38, arStream);
     if (this->state == 1)
         this->state = 0;
-    arStream->DoRead_A(&this->canActivateDoors);
+    arStream->DoRead_A(&this->canOpenDoors);
     sub_1411eb040(arStream, &this->lastDoor);
-    sub_1412304c0(arStream, &this->pathingLockData);
+    sub_1412304c0(arStream, &this->lockData);
 }
 
 // sub_141230440  name: MovementPathManagerAgentAvoidBox::~MovementPathManagerAgentAvoidBox  // src: GUESS (confidence: high) (scalar deleting dtor, calls base dtor sub_14122f430, frees 0xB0 bytes)

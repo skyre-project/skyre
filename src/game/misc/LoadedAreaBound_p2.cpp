@@ -273,9 +273,9 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
             }
             float scale = *(float*)kFloat_69p99125;  // src: GUESS (medium)
             float* f = (float*)v;
-            this->boundsMax.x = f[4] * scale;
-            this->boundsMax.y = f[5] * scale;
-            this->boundsMax.z = f[6] * scale;
+            this->loadedBoundsMax.x = f[4] * scale;
+            this->loadedBoundsMax.y = f[5] * scale;
+            this->loadedBoundsMax.z = f[6] * scale;
             this->boundsMin.x = f[0] * scale;
             this->boundsMin.y = f[1] * scale;
             this->boundsMin.z = f[2] * scale;

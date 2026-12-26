@@ -245,7 +245,7 @@ __forceinline void AddProject(AnimationClipDataSingleton* all, const char* itsNa
     char* name;
     char isNew[2];
     BSFixedString_ctor_b0f90(&name, itsName);
-    BSScatterTable_Insert_40a50((char*)&all->projects.pad08, &name, (char**)&project.p, isNew);
+    BSScatterTable_Insert_40a50((char*)&all->clipGeneratorData.pad08, &name, (char**)&project.p, isNew);
     BSFixedString_Release((clib::BSFixedString*)&name);
 }
 
@@ -364,11 +364,11 @@ AnimationClipDataSingleton* AnimationClipDataSingleton::Construct() {
     using namespace animation_text;
     *(AnimationClipDataSingleton**)g_pAnimationClipDataSingleton = this;
     *(void**)this = vtbl_1418e8db8;
-    this->projects.capacity = 0;
-    this->projects.free = 0;
-    this->projects.good = 0;
-    this->projects.sentinel = g_AnimationClipDataSingleton_ctor_data_2;
-    this->projects.entries = nullptr;
+    this->clipGeneratorData.capacity = 0;
+    this->clipGeneratorData.free = 0;
+    this->clipGeneratorData.good = 0;
+    this->clipGeneratorData.sentinel = g_AnimationClipDataSingleton_ctor_data_2;
+    this->clipGeneratorData.entries = nullptr;
     animation_text::Construct(this->emptyFilenames);
 
     FileNames names;
@@ -403,7 +403,7 @@ volatile signed __int32* AnimationClipDataSingleton::GetBehaviorProjectFilenames
     SKD_FN(14053fbb0);
     char* lookupResult = nullptr;  // src: GUESS (medium)
     Struct_14053fbb0_refEntry* refEntry = nullptr;  // src: GUESS (medium)
-    if (sub_1405414f0(&this->projects, key, (int**)&refEntry))
+    if (sub_1405414f0(&this->clipGeneratorData, key, (int**)&refEntry))
         lookupResult = (char*)&refEntry->unk50;
     if (!lookupResult)
         lookupResult = (char*)&this->emptyFilenames;
@@ -424,7 +424,7 @@ long long AnimationClipDataSingleton::Destruct() {
     // Stores the vtable pointer at the start of the object.
     *(void**)this = AnimationClipDataSingleton_vftable;
     ((void (*)(char** self))BSTArray_BSFixedString_dtor)((char**)&this->emptyFilenames);
-    long long baseResult = ((long long (*)(char* self))AnimationClipDataSingleton_dtor_410e0)((char*)SCATTER_BODY(&this->projects));  // src: GUESS (medium)
+    long long baseResult = ((long long (*)(char* self))AnimationClipDataSingleton_dtor_410e0)((char*)SCATTER_BODY(&this->clipGeneratorData));  // src: GUESS (medium)
     (*(long long*)&g_pAnimationClipDataSingleton) = 0;
     return baseResult;  // src: GUESS (low)
 }

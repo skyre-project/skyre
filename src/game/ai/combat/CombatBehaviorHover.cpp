@@ -447,7 +447,7 @@ void CombatBehaviorHover::Exit() {
     SKD_FN(1408aa3c0);
     CombatBehaviorHover* self /* src: GUESS (high) */ = this;
     // Gate: only proceed when the float at +0x14 is non-zero.
-    if (self->unk14 != 0.0f) {
+    if (self->hoverTimerTargetTime != 0.0f) {
         Struct_1408aa3c0_threadData* threadData = (Struct_1408aa3c0_threadData*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) TLS slot for this thread
         Struct_1408aa3c0_ctx* ctx = threadData->unk6A0;  // src: GUESS (medium) per-thread context
         Struct_1408aa3c0_obj* obj = (Struct_1408aa3c0_obj*)ctx->unk158->unk20;  // src: GUESS (medium) actor-related object

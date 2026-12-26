@@ -103,11 +103,11 @@ char CombatBehaviorMaintainOptimalRange::Update() {
     char targetChanged = 0;  // src: GUESS (low)
     // Throttle state: +0x8 = last update time, +0xc = interval (0.1s)
     CombatBehaviorMaintainOptimalRange* throttle = refHandle;  // src: GUESS (medium)
-    CombatPath_Update((char*)refHandle->combatPath);
-    Struct_1408c48e0_actor* actor = (Struct_1408c48e0_actor*)refHandle->combatPath;  // src: GUESS (low)
+    CombatPath_Update((char*)refHandle->path);
+    Struct_1408c48e0_actor* actor = (Struct_1408c48e0_actor*)refHandle->path;  // src: GUESS (low)
     if ((unsigned)(actor->unk14 - 1) > 2 || (targetChanged = CombatBehavior_CheckTargetChanged()) != 0) {
         CombatBehaviorThread_Ascend(*(char**)(((char**)__readgsqword(0x58))[*(unsigned*)g_tls_index] + 0x6a0));
-    } else if ((*(float*)AITimer_fTimer - throttle->lastUpdateTime) > throttle->updateInterval) {
+    } else if ((*(float*)AITimer_fTimer - throttle->checkPathTimerStartTime) > throttle->checkPathTimerTargetTime) {
         // Throttle elapsed: resolve current target and its root, then re-check placement
         RelRef targetGuard;  // src: GUESS (low)
         targetGuard.p = 0;
@@ -155,13 +155,13 @@ char CombatBehaviorMaintainOptimalRange::Update() {
         float posBuf[14];  // src: GUESS (medium) position/velocity scratch
         BSPathingLocation_ctor_b65c0(posBuf);
         // Reposition only if the target check passes and the placement test fails
-        if (CombatPath_GetPathDestination((char*)refHandle->combatPath, posBuf) && !CombatUtilities_CheckMovementAngle(&targetRoot->unk54, posBuf, &otherRoot->unk54, *(float*)fCombatMaintainOptimalDistanceMaxAngle * *(float*)kFloat_0p01745329)) {
-            CombatPath_Stop((long long*)refHandle->combatPath);
+        if (CombatPath_GetPathDestination((char*)refHandle->path, posBuf) && !CombatUtilities_CheckMovementAngle(&targetRoot->unk54, posBuf, &otherRoot->unk54, *(float*)fCombatMaintainOptimalDistanceMaxAngle * *(float*)kFloat_0p01745329)) {
+            CombatPath_Stop((long long*)refHandle->path);
             CombatBehaviorThread_Ascend((char*)threadState->unk6A0);
         }
         // Stamp the throttle with the current time and reset the 0.1s interval
-        *(unsigned int*)&throttle->lastUpdateTime = *(unsigned*)AITimer_fTimer;
-        throttle->updateInterval = 0.1f;
+        *(unsigned int*)&throttle->checkPathTimerStartTime = *(unsigned*)AITimer_fTimer;
+        throttle->checkPathTimerTargetTime = 0.1f;
         BSPathingLocation_dtor_b6ab0(posBuf);
     }
     return targetChanged;  // src: GUESS (low)

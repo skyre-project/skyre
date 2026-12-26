@@ -93,7 +93,7 @@ struct BSBehaviorGraphExtraData : public NiExtraData {
     // flat union member was: const BSBehaviorGraphExtraData_vtbl* vtbl;    // classhdr: vtable access
 
     clib::BSFixedString graphPath;            // 18  BSFixedString  // src: FO4_PDB +0x18 (old: unk18)
-    uint8_t unk20[8];                         // 20  std::uint8_t [0x8]
+    uint8_t ctrlBaseSkel[8];                  // 20  std::uint8_t [0x8]  // src: FO4_PDB (confidence: high) BSBehaviorGraphExtraData::bCtrlBaseSkel (one byte loaded and saved right after the graph path in both games)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int RegisterStreamables_140feb0d0(NiStream* stream__p); // sub_140feb0d0
@@ -108,4 +108,4 @@ static_assert(offsetof(BSBehaviorGraphExtraData, _refCount) == 0x08, "BSBehavior
 static_assert(offsetof(BSBehaviorGraphExtraData, unk0C) == 0x0C, "BSBehaviorGraphExtraData layout");
 static_assert(offsetof(BSBehaviorGraphExtraData, name) == 0x10, "BSBehaviorGraphExtraData layout");
 static_assert(offsetof(BSBehaviorGraphExtraData, graphPath) == 0x18, "BSBehaviorGraphExtraData layout");
-static_assert(offsetof(BSBehaviorGraphExtraData, unk20) == 0x20, "BSBehaviorGraphExtraData layout");
+static_assert(offsetof(BSBehaviorGraphExtraData, ctrlBaseSkel) == 0x20, "BSBehaviorGraphExtraData layout");

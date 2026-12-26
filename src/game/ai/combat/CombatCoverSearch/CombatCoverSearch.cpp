@@ -32,7 +32,7 @@ long long CombatCoverSearch::Destruct() {
     SKD_FN(140814180);
     // install this class's vtable before tearing down members
     (*(void**)this) = CombatCoverSearch_vftable;
-    CombatCoverSearch_dtor_13af0(&this->unk10);
+    CombatCoverSearch_dtor_13af0(&this->searchDataActorHandle);
     return NiRefObject_dtor_54f30(this);
 }
 
@@ -41,21 +41,21 @@ long long CombatCoverSearch::Destruct() {
 void CombatCoverSearch::Save(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(140814330);
     CombatObject_SaveGame();
-    unsigned value = this->unk10;  // src: GUESS (low)
+    unsigned value = this->searchDataActorHandle;  // src: GUESS (low)
     buf->WriteObjectHandle(&value, 0);
     // Fixed-size fields written in declaration order.
-    buf->SaveDataEndian(&this->unk14[0], 4u);
-    buf->SaveDataEndian(&this->agentRadius[0], 4u);
+    buf->SaveDataEndian(&this->searchDataFlags[0], 4u);
+    buf->SaveDataEndian(&this->searchDataActorRadius[0], 4u);
     buf->SaveDataEndian(&this->unk1C[0], 4u);
-    buf->SaveDataEndian(&this->unk20[0], 1u);
+    buf->SaveDataEndian(&this->searchDataActorStandCoverHeight[0], 1u);
     buf->SaveDataEndian(&this->unk21[0], 1u);
     buf->SaveDataEndian(&this->minDistance[0], 4u);
     buf->SaveDataEndian(&this->maxDistance[0], 4u);
-    buf->SaveDataEndian(&this->unk2C[0], 0xCu);
-    buf->SaveDataEndian(&this->unk38[0], 0xCu);
+    buf->SaveDataEndian(&this->searchDataActorLocation[0], 0xCu);
+    buf->SaveDataEndian(&this->searchDataThreatLocation[0], 0xCu);
 
-    char* arr = (char*)&this->unk48;  // src: GUESS (medium)
-    unsigned count = arr ? this->secondaryThreatCount : 0;  // src: GUESS (medium)
+    char* arr = (char*)&this->searchDataSecondaryThreatArray;  // src: GUESS (medium)
+    unsigned count = arr ? this->searchDataSize : 0;  // src: GUESS (medium)
     buf->SaveVariableSizedValue(count, 0, 0);
     if (count) {
         // Each array element is a 12-byte record, written one at a time.
@@ -68,9 +68,9 @@ void CombatCoverSearch::Save(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
         } while (rem);
     }
     // Object references are saved through SaveObjectReference.
-    CombatObject_Save(buf, this->coverValidator);
+    CombatObject_Save(buf, this->searchDataAimController);
     CombatObject_Save(buf, this->coverSearchResult);
-    buf->SaveDataEndian(&this->checkStatus[0], 4u);
+    buf->SaveDataEndian(&this->result[0], 4u);
     buf->SaveDataEndian(&this->unk74[0], 0xCu);
     CombatObject_Save(buf, nullptr);
 }
@@ -82,9 +82,9 @@ __int64 CombatCoverSearch::LoadFromBuffer(BGSLoadGameBuffer* stream /* src: GUES
     CombatProjectileAimController* ret;  // src: GUESS (medium) [retyped ret -> CombatProjectileAimController: GUESS (confidence: low), read off the code]
     CombatProjectileAimController* refHeld;  // src: GUESS (medium)
     CombatObject_LoadGame(this);
-    CombatCoverSearchData_LoadGame(&this->unk10, stream);
+    CombatCoverSearchData_LoadGame(&this->searchDataActorHandle, stream);
     this->coverSearchResult = sub_140855090(stream);
-    stream->LoadDataEndian(&this->checkStatus[0], 4);
+    stream->LoadDataEndian(&this->result[0], 4);
     stream->LoadDataEndian(&this->unk74[0], 12);
     refToRelease = 0;
     refHeld = 0;
@@ -108,7 +108,7 @@ __int64 CombatCoverSearch::LoadFromBuffer(BGSLoadGameBuffer* stream /* src: GUES
 CombatCoverSearch* CombatCoverSearch::DeletingDtor(char deleteFlags /* src: GUESS (high) */) {
     SKD_FN(140816100);
     (*(void**)this) = CombatCoverSearch_vftable;
-    CombatCoverSearch_dtor_13af0(&this->unk10);  // Reset on the unk10 subobject (CombatCoverSearch::Reset)
+    CombatCoverSearch_dtor_13af0(&this->searchDataActorHandle);  // Reset on the searchDataActorHandle subobject (CombatCoverSearch::Reset)
     NiRefObject_dtor_54f30(this);  // src: GUESS (low)
     // bit 0 of the flags: free the object's storage (size 0x88)
     if ((deleteFlags & 1) != 0)

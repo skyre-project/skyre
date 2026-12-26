@@ -22,13 +22,13 @@ struct BSScript__StackFrame {
     SKD_METHOD void Clear();                            // sub_1414a1bf0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* parentStack;                       // 00  // src: GUESS (confidence: high) (used as the owning stack whose memory pages are searched for this frame)
+    void* rkParent;                          // 00  // src: FO4_PDB (confidence: high) StackFrame::rkParent (owning stack whose pages are searched in SaveFrame and LoadFrame)
     unsigned char _pad_8[0x8];
     void* owningFunction;                    // 10  // src: FO4_PDB (confidence: high) (BSScript::StackFrame::pOwningFunction)
     void* owningObjectType;                  // 18  // src: FO4_PDB (confidence: medium) (BSScript::StackFrame::pOwningObjectType)
     uint32_t IP;                             // 20  // src: FO4_PDB (confidence: medium) (BSScript::StackFrame::uiIP)
     unsigned char _pad_24[0x14];
     uint32_t size;                           // 38  // src: FO4_PDB (confidence: medium) (BSScript::StackFrame::uiSize)
-    uint8_t isResumable;                     // 3C  // src: GUESS (confidence: medium) (cleared when a saved function cannot be restored; resume requires it)
+    uint8_t instructionsValid;               // 3C  // src: FO4_PDB (confidence: high) StackFrame::bInstructionsValid (set and cleared in LoadFrame and saved as flag bit 2 in both games)
 };
-static_assert(offsetof(BSScript__StackFrame, isResumable) == 0x3C, "BSScript__StackFrame layout");
+static_assert(offsetof(BSScript__StackFrame, instructionsValid) == 0x3C, "BSScript__StackFrame layout");

@@ -15,8 +15,8 @@ struct CombatBehaviorBackoff {
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream); // sub_140885a90
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* combatPath;                        // 00  // src: GUESS (confidence: medium) (updated with CombatPath_Update each tick and stopped with CombatPath_Stop)
-    float lastCheckTime;                     // 08  // src: GUESS (confidence: medium) (AI timer stamp rewritten after each timed distance check between the two actors)
+    void* path;                              // 00  // src: FO4_PDB (confidence: high) CombatBehaviorBackoff::spPath (path saved and loaded after the timer, as in FO4)
+    float checkPathTimerStartTime;           // 08  // src: FO4_PDB (confidence: high) CombatBehaviorBackoff::CheckPathTimer.fStartTime (the only timer, saved and loaded before the path)
     float unk0C;                             // 0C
 };
 static_assert(offsetof(CombatBehaviorBackoff, unk0C) == 0xC, "CombatBehaviorBackoff layout");

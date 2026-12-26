@@ -1538,10 +1538,10 @@ void Sky::SaveGame(BGSSaveGameBuffer* buffer /* src: GUESS (medium) */) {
     writeData((char*)buffer, &this->currentWeatherPct, 4, 4, 0);
     writeData((char*)buffer, &this->flags, 4, 4, 0);
     writeData((char*)buffer, &this->lastMoonPhaseUpdate, 4, 4, 0);
-    writeData((char*)buffer, &this->unk174, 4, 4, 0);
+    writeData((char*)buffer, &this->waterFogColorR, 4, 4, 0);
     writeData((char*)buffer, &this->unk178, 4, 4, 0);
     writeData((char*)buffer, &((Struct_140417b70_this*)this)->unk17C, 4, 4, 0);
-    writeData((char*)buffer, &this->unk1A4, 4, 4, 0);
+    writeData((char*)buffer, &this->fogHeight, 4, 4, 0);
     writeData((char*)buffer, &this->fogPower, 4, 4, 0);
     writeData((char*)buffer, &this->mode, 4, 4, 0);
     curBit = 0;
@@ -1604,10 +1604,10 @@ void Sky::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */) {
     BGSLoadGameBuffer_LoadDataEndian(stream, &this->flags, 4, 4);
     this->flags |= 2u;
     BGSLoadGameBuffer_LoadDataEndian(stream, &this->lastMoonPhaseUpdate, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &this->unk174, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &this->waterFogColorR, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(stream, &this->unk178, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(stream, &((Struct_140417b70_this*)this)->unk17C, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &this->unk1A4, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &this->fogHeight, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(stream, &this->fogPower, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(stream, &this->mode, 4, 4);
 

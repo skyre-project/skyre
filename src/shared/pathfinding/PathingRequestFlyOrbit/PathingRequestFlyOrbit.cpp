@@ -26,7 +26,7 @@ PathingRequestFlyOrbit* PathingRequestFlyOrbit::Construct_1404f7310() {
     this->Construct_1404f5230();
     *(unsigned int*)&this->radius = 0;  // written as uint32 although the header type is float
     *(char**)this = PathingRequestFlyOrbit_vftable;  // vptr store at +0
-    this->unk12C = 6;
+    this->direction = 6;
     this->unk130 = NiPoint3_ZERO;
     this->unk134 = g_HighProcessData_ctor_float;
     this->unk138 = g_HighProcessData_ctor_float_2;
@@ -39,7 +39,7 @@ PathingRequestFlyOrbit* PathingRequestFlyOrbit::Construct_1404f7380(float value 
     this->Construct_1404f5230();
     this->radius = value;
     *(char**)this = PathingRequestFlyOrbit_vftable;  // vptr; not modelled in the header
-    this->unk12C = 6;
+    this->direction = 6;
     this->unk130 = NiPoint3_ZERO;
     this->unk134 = g_HighProcessData_ctor_float;
     this->unk138 = g_HighProcessData_ctor_float_2;
@@ -55,7 +55,7 @@ PathingRequestFlyOrbit* PathingRequestFlyOrbit::Construct_1404f7400(unsigned int
     *(void**)this = PathingRequestFlyOrbit_vftable;
     // raw dword copies: unk128 etc. are float in the header but are moved as integers
     *(uint32_t*)&this->radius = other[0x4A];
-    this->unk12C = other[0x4B];
+    this->direction = other[0x4B];
     *(uint32_t*)&this->unk130 = other[0x4C];
     *(uint32_t*)&this->unk134 = other[0x4D];
     *(uint32_t*)&this->unk138 = other[0x4E];
@@ -77,7 +77,7 @@ void PathingRequestFlyOrbit::Save(BSPathingStreamWrite* writer /* src: FO4_PDB *
     SKD_FN(1404f7570);
     this->PathingRequestFly::Write((char*)writer);
     writer->DoWrite_1(this->radius);
-    writer->DoWrite_4(this->unk12C);
+    writer->DoWrite_4(this->direction);
     writer->DoWrite_1(this->unk130);
     writer->DoWrite_1(this->unk134);
     writer->DoWrite_1(this->unk138);
@@ -121,7 +121,7 @@ void PathingRequestFlyOrbit::Read_1404f75f0(long long* a2) {
     SKD_FN(1404f75f0);
     this->PathingRequestFly::Read(a2);
     ((BSPathingStreamRead*)a2)->DoRead_1((void*)&this->radius);
-    ((BSPathingStreamRead*)a2)->DoRead_4((void*)&this->unk12C);
+    ((BSPathingStreamRead*)a2)->DoRead_4((void*)&this->direction);
     if ((*(unsigned int (**)(long long*))(*a2 + 0x98))(a2) >= 0x43) {
         ((BSPathingStreamRead*)a2)->DoRead_1((void*)&this->unk130);
         ((BSPathingStreamRead*)a2)->DoRead_1((void*)&this->unk134);

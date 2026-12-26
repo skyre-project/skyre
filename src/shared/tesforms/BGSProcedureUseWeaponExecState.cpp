@@ -275,20 +275,20 @@ void BGSProcedureUseWeaponExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUE
 
     // Form reference at 0x20, then raw fields.
     WriteForm((char*)buf, (unsigned long long)this->weaponObject);
-    WriteBytes((char*)buf, &this->unk28[0], 4);
+    WriteBytes((char*)buf, &this->weaponType[0], 4);
 
     {
         // Resolve the handle at 0x2C to its object and write that form.
-        unsigned handle = this->targetHandle;  // src: GUESS (medium)
+        unsigned handle = this->attackTargetHandle;  // src: GUESS (medium)
         RefGuard guard;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(&handle, &guard.p);
         WriteForm((char*)buf, (unsigned long long)guard.p);
     }
 
-    WriteBytes((char*)buf, &this->unk34[0], 2);
-    WriteBytes((char*)buf, &this->unk36[0], 2);
-    WriteBytes((char*)buf, &this->unk38[0], 2);
-    WriteBytes((char*)buf, &this->unk3C, 4);
+    WriteBytes((char*)buf, &this->shotsToFire[0], 2);
+    WriteBytes((char*)buf, &this->shotsFired[0], 2);
+    WriteBytes((char*)buf, &this->volleysFired[0], 2);
+    WriteBytes((char*)buf, &this->useItemTimer, 4);
 }
 
 // sub_140493c80  name: BGSProcedureUseWeaponExecState::LoadGame  // src: LE_MAP (?LoadGame@BGSProcedureUseWeaponExecState@@UAEXPAVBGSLoadFormBuffer@@PAVCustomActorPackageData@@@Z, matched by vtable slot 0x7 of BGSProcedureUseWeaponExecState)
@@ -366,7 +366,7 @@ void BGSProcedureUseWeaponExecState::LoadGame(BGSLoadGameBuffer* stream /* src: 
     TESForm* form = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
     *(void**)&this->weaponObject = RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420dba80, 0);
 
-    BGSLoadGameBuffer_LoadDataEndian(stream, &this->unk28[0], 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &this->weaponType[0], 4, 4);
 
     formId = 0;
     stream->ReadTag3(&formId);
@@ -380,13 +380,13 @@ void BGSProcedureUseWeaponExecState::LoadGame(BGSLoadGameBuffer* stream /* src: 
         CreateRefHandle(&tmpHandle, refr);
         handle = tmpHandle;
     }
-    this->targetHandle = handle;
+    this->attackTargetHandle = handle;
 
-    BGSLoadGameBuffer_LoadDataEndian(stream, &this->unk34[0], 2, 2);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &this->unk36[0], 2, 2);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &this->unk38[0], 2, 2);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &this->unk3C, 4, 4);
-    this->unk30 = 0;
+    BGSLoadGameBuffer_LoadDataEndian(stream, &this->shotsToFire[0], 2, 2);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &this->shotsFired[0], 2, 2);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &this->volleysFired[0], 2, 2);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &this->useItemTimer, 4, 4);
+    this->useWeaponStatus = 0;
 }
 
 // sub_140494230  name: BGSProcedureUseWeaponExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureUseWeaponExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureUseWeaponExecState)

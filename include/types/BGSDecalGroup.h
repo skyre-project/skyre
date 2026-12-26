@@ -15,10 +15,10 @@ struct BGSDecalGroup {
     SKD_METHOD void Load(BGSLoadFormBuffer* buffer /* src: GUESS (high) */); // sub_140201780
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint8_t usesGlobalLookup;                // 00  // src: GUESS (confidence: medium) (passed to RemoveDecal to choose the global entry lookup for its ids)
+    uint8_t permanentGroup;                  // 00  // src: FO4_PDB (confidence: high) BGSDecalGroup::bPermanentGroup (passed to the decal removal for each id in RemoveAllDecals)
     unsigned char _pad_1[0x7];
-    void* decalIDs;                          // 08  // src: GUESS (confidence: medium) (each entry is passed to RemoveDecal and looked up when saving)
+    void* decalGroups;                       // 08  // src: FO4_PDB (confidence: high) BGSDecalGroup::kDecalGroupA (id array walked and freed in RemoveAllDecals)
     unsigned char _pad_10[0x8];
-    uint32_t decalIDCount;                   // 18  // src: GUESS (confidence: high) (loop bound over the ID array; cleared when the array is freed)
+    uint32_t decalGroupsSize;                // 18  // src: FO4_PDB (confidence: high) BGSDecalGroup::kDecalGroupA.iSize (loop bound over the ids, cleared when the array is freed)
 };
-static_assert(offsetof(BGSDecalGroup, decalIDCount) == 0x18, "BGSDecalGroup layout");
+static_assert(offsetof(BGSDecalGroup, decalGroupsSize) == 0x18, "BGSDecalGroup layout");

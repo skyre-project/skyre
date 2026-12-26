@@ -118,8 +118,8 @@ BSNavmeshObstacleData* BSNavmeshObstacleData::Construct() {
         self->unk00 = BSNavmeshObstacleData_vftable;
         this->obstacleArray = 0;
         this->rigidBody = nullptr;
-        this->positionX = 0;
-        this->positionZ = 0;
+        this->centerX = 0;
+        this->centerZ = 0;
         *(unsigned long long*)((Struct_1411f2630_self_2*)self)->unk64 = 0;
         *(unsigned long long*)((Struct_1411f2630_self_2*)self)->unk6C = 0;
         *(unsigned long long*)((Struct_1411f2630_self_2*)self)->unk74 = 0;
@@ -132,7 +132,7 @@ BSNavmeshObstacleData* BSNavmeshObstacleData::Construct() {
         Struct_1411f2630_obstacleSub* obstacleSub = (Struct_1411f2630_obstacleSub*)&self->unkA0;  // src: GUESS (medium)
         BSTArrayHeapAllocator_ctor((char*)obstacleSub);
         BSTArrayBase_ctor((char*)&obstacleSub->unk10);
-        this->unkB8 = nullptr;
+        this->sp3DNode = nullptr;
         return (BSNavmeshObstacleData*)self;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -143,7 +143,7 @@ BSNavmeshObstacleData* BSNavmeshObstacleData::Construct() {
 void** BSNavmeshObstacleData::Destruct() {
     SKD_FN(1411f26f0);
     *(void**)this = BSNavmeshObstacleData_vftable;
-    NiRefObject* refB8 = (NiRefObject*)this->unkB8;  // src: GUESS (low)
+    NiRefObject* refB8 = (NiRefObject*)this->sp3DNode;  // src: GUESS (low)
     if (refB8 && _InterlockedExchangeAdd((volatile long*)&refB8->_refCount, -1) == 1)
         refB8->DeleteThis();
     if (*(void**)&this->unkA0) {
@@ -166,7 +166,7 @@ BSNavmeshObstacleData* BSNavmeshObstacleData::DeletingDtor(unsigned char flags /
     // install this class's vtable at offset 0
     (*(void**)(this)) = BSNavmeshObstacleData_vftable;
     // refcounted member at +0xB8; release when last reference drops
-    NiRefObject* ownedB8 = (NiRefObject*)this->unkB8;  // src: GUESS (low)
+    NiRefObject* ownedB8 = (NiRefObject*)this->sp3DNode;  // src: GUESS (low)
     if (ownedB8 && _InterlockedExchangeAdd((volatile long*)&ownedB8->_refCount, -1) == 1)
         ownedB8->DeleteThis();
     if (*(void**)&this->unkA0) {

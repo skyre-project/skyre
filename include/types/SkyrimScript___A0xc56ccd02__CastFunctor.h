@@ -18,9 +18,9 @@ struct SkyrimScript___A0xc56ccd02__CastFunctor {
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t stackID;                         // 0C  VMStackID
     void* spell;                              // 10  // src: EXE +0x10 (old: unk10)
-    uint8_t sourceHandle[4];                  // 18  std::uint8_t [0x4]  // src: GUESS (confidence: high) (resolved to the casting reference whose magic caster is used)
-    uint8_t targetHandle[4];                  // 1C  std::uint8_t [0x4]  // src: GUESS (confidence: high) (resolved to the target given to CastSpellImmediate)
-    uint32_t refHandle;                       // 20  std::uint32_t  // src: GUESS (confidence: high) +0x20 (old: unk20)
+    uint8_t casterHandle[4];                  // 18  std::uint8_t [0x4]  // src: FO4_PDB (confidence: medium) CastFunctor::hCaster (same place and type; casting reference)
+    uint8_t targetHandle[4];                  // 1C  std::uint8_t [0x4]  // src: FO4_PDB (confidence: medium) CastFunctor::hTarget (same place and type; target of the immediate cast)
+    uint32_t blameActorHandle;                // 20  std::uint32_t  // src: FO4_PDB (confidence: medium) CastFunctor::hBlameActor (same place and type; extra actor handle resolved beside caster and target)
     unsigned char _pad_24[0x4];
     void* vm;                                 // 28  // src: EXE +0x28 (old: unk28)
 
@@ -35,7 +35,7 @@ static_assert(sizeof(SkyrimScript___A0xc56ccd02__CastFunctor) == 0x30, "SkyrimSc
 static_assert(offsetof(SkyrimScript___A0xc56ccd02__CastFunctor, _refCount) == 0x08, "SkyrimScript___A0xc56ccd02__CastFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xc56ccd02__CastFunctor, stackID) == 0x0C, "SkyrimScript___A0xc56ccd02__CastFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xc56ccd02__CastFunctor, spell) == 0x10, "SkyrimScript___A0xc56ccd02__CastFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xc56ccd02__CastFunctor, sourceHandle) == 0x18, "SkyrimScript___A0xc56ccd02__CastFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xc56ccd02__CastFunctor, casterHandle) == 0x18, "SkyrimScript___A0xc56ccd02__CastFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xc56ccd02__CastFunctor, targetHandle) == 0x1C, "SkyrimScript___A0xc56ccd02__CastFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xc56ccd02__CastFunctor, refHandle) == 0x20, "SkyrimScript___A0xc56ccd02__CastFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xc56ccd02__CastFunctor, blameActorHandle) == 0x20, "SkyrimScript___A0xc56ccd02__CastFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xc56ccd02__CastFunctor, vm) == 0x28, "SkyrimScript___A0xc56ccd02__CastFunctor layout");

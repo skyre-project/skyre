@@ -2186,8 +2186,8 @@ long long SkyrimVM::SaveGame(SaveStorageWrapper* a2 /* src: GUESS (low) */) {
     long long saveResult /* src: GUESS (medium) */ = sub_1409dafe0(this);
     if ((unsigned char)saveResult) {
         if (this->saveLoadInterface) {
-            // isMeasuringSaveSize on the global save manager selects whether the script data is kept
-            unsigned char unk120Flag /* src: GUESS (medium) */ = pSaveLoadManager->isMeasuringSaveSize;
+            // simulatedMode on the global save manager selects whether the script data is kept
+            unsigned char unk120Flag /* src: GUESS (medium) */ = pSaveLoadManager->simulatedMode;
             saveResult = SkyrimVM_SaveGameImpl(this, a2, unk120Flag);  // src: GUESS (low)
             if (!(unsigned char)saveResult)
                 BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)&this->logger, str_ErrorsOccurredWhileSavingThePapyrusSaveGame, 2);

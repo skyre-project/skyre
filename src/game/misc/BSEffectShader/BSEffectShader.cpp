@@ -407,7 +407,7 @@ unsigned int BSEffectShader::SetupTechnique_141556840(unsigned int techniqueId /
     const unsigned int vertexShaderId = sub_14158dab0((char*)(size_t)technique);
     const unsigned int pixelShaderId = sub_14158dac0(technique);
     if (!this->FindShaderPair(vertexShaderId, pixelShaderId, 0)) return false;
-    this->currentTechnique = technique;
+    this->currentTechniqueID = technique;
 
     VertexShader& vertexShader = CurrentVertexShader();
     Map(&vertexShader.constants[kPerTechnique]);
@@ -454,9 +454,9 @@ unsigned int BSEffectShader::SetupTechnique_141556840(unsigned int techniqueId /
     Unmap(&pixelShader.constants[kPerTechnique]);
     SetPixelConstants(kPerTechnique, &pixelShader.constants[kPerTechnique]);
 
-    if (this->currentTechnique & effecttech::kTexture) {
+    if (this->currentTechniqueID & effecttech::kTexture) {
         SetFilterMode(0, 3);
-    } else if (!(this->currentTechnique & effecttech::kSoft)) {
+    } else if (!(this->currentTechniqueID & effecttech::kSoft)) {
         SetTexture(0, 0);
     }
     return true;
@@ -470,7 +470,7 @@ void BSEffectShader::SetupMaterial(const BSEffectShaderMaterial* material /* src
     SKD_FN(141556c40);
     using namespace renderstate;
     using namespace effectconstants;
-    const unsigned int technique = this->currentTechnique;
+    const unsigned int technique = this->currentTechniqueID;
     const unsigned int kWrapBoth = 3, kAnisotropic = 3, kBilinear = 1;  // src: GUESS (medium)
     if (technique & effecttech::kMembrane) {
         const MembraneMaterial* const membrane = (const MembraneMaterial*)material;  // src: GUESS (medium)
@@ -562,7 +562,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
     alignas(16) float v159[16];
     alignas(16) float v160[16];
 
-    uint32_t v11 = this->currentTechnique;
+    uint32_t v11 = this->currentTechniqueID;
     if ((v11 & 8) == 0) {
         if ((v11 & 0x1000) != 0) {
             alignas(16) NiTransform v153;
@@ -612,7 +612,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
         }
         D3DXMatrixTranspose_a9c78(&((unsigned int*)vsCB->buffer)[v144->unk50], v159);
         D3DXMatrixTranspose_a9c78(&((unsigned int*)vsCB->buffer)[v144->unk51], v160);
-        v11 = this->currentTechnique;
+        v11 = this->currentTechniqueID;
     }
 
     bool v23 = (uint8_t)(v5->unk1C - 2) <= 1u;
@@ -655,7 +655,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
 
                     Vec3 lpos = *(Vec3*)&lgt->unkA0;
                     float radius;
-                    if ((*(char*)&this->currentTechnique & 8) != 0) {
+                    if ((*(char*)&this->currentTechniqueID & 8) != 0) {
                         lpos.x -= g_BSGraphics_UpdateCameraState_float;
                         lpos.y -= g_BSGraphics_UpdateCameraState_float_2;
                         lpos.z -= g_BSGraphics_UpdateCameraState_float_3;
@@ -697,7 +697,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
             }
         }
 
-        if ((int8_t)*(char*)&this->currentTechnique < 0) {
+        if ((int8_t)*(char*)&this->currentTechniqueID < 0) {
             Struct_141557090_skinInst* skinInst = (Struct_141557090_skinInst*)(((Struct_141557090_v137_2*)v137)->unk158);
             uint32_t boneCount = skinInst->unk68;
             char* boneBuf = nullptr;
@@ -726,7 +726,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
         v115[v114 + 2] = v24;
         ((unsigned*)v115)[v114 + 3] = v2->alpha;
 
-        uint32_t v116 = this->currentTechnique;
+        uint32_t v116 = this->currentTechniqueID;
         if ((v116 & 0x4000) != 0) {
             size_t v117 = v4->unk41;
             float* v118 = (float*)v4->perGeometryData;
@@ -734,7 +734,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
             v118[v117 + 0] = (float)prop->alphaThreshold * (1.0f / 255.0f);
             v118[v117 + 1] = g_BSEffectShader_float;
             v118[v117 + 2] = g_BSEffectShader_float_2;
-            v116 = this->currentTechnique;
+            v116 = this->currentTechniqueID;
         }
 
         if ((v116 & 0x20000) != 0) {
@@ -765,7 +765,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
 
     uint32_t v123;
     if (v23) {
-        if ((this->currentTechnique & 0x4000000) == 0 && g_BSGraphics_RenderLocalMap_int != 0xB) {
+        if ((this->currentTechniqueID & 0x4000000) == 0 && g_BSGraphics_RenderLocalMap_int != 0xB) {
             v123 = (g_BSGraphics_RenderLocalMap_pStateCache) | 0x80u;
             g_BSGraphics_RenderLocalMap_int = 0xB;
             g_BSGraphics_RenderLocalMap_pStateCache = v123;
@@ -864,7 +864,7 @@ void* BSEffectShader::RestoreGeometry(void* stateRef__p /* src: GUESS (low) */, 
     unsigned char kindOffset = stateRef->accumulationHint - 2;  // src: GUESS (low)
     if (kindOffset <= 1) {
         wasKind1 = 1;
-        if ((this->currentTechnique & 0x4000000u) != 0 || (g_BSGraphics_RenderLocalMap_int) == 1) {
+        if ((this->currentTechniqueID & 0x4000000u) != 0 || (g_BSGraphics_RenderLocalMap_int) == 1) {
             flags = g_BSGraphics_RenderLocalMap_pStateCache;
         } else {
             flags = g_BSGraphics_RenderLocalMap_pStateCache | 0x80;
@@ -912,7 +912,7 @@ void* BSEffectShader::RestoreGeometry(void* stateRef__p /* src: GUESS (low) */, 
         g_Main_DrawWorldStandard_index = 0;
         g_BSGraphics_RenderLocalMap_pStateCache = flags;
     }
-    if ((this->currentTechnique & 0x8000u) != 0) {
+    if ((this->currentTechniqueID & 0x8000u) != 0) {
         if (!wasKind1) {
             if ((g_BSGraphics_Renderer_Init_07b70_index_2) != 0) {
                 flags |= 0x40;

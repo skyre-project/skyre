@@ -32,15 +32,15 @@ struct NavMeshSearchFitSphere : public AStarSearch {
 
     uint8_t isOnTaskletThread;                // 158  std::uint8_t  // src: GUESS (confidence: high) (result of IsTaskletThread; the search then sleeps every 50 steps)
     unsigned char _pad_159[0x7];
-    float centerX;                            // 160  // src: GUESS (confidence: high) (x of the query location; node distance from it is limited by searchRadius)
+    float searchCenterX;                      // 160  // src: FO4_PDB (confidence: high) NavMeshSearchFitSphere::SearchCenter.x (search center just before the search radius, as in Fallout 4)
     float unk164;                             // 164
     float unk168;                             // 168
     float searchRadius;                       // 16C  // src: FO4_PDB (confidence: high) NavMeshSearchFitSphere::fSearchRadius (old: unk16C)
-    float clearRadius;                        // 170  // src: GUESS (confidence: medium) (radius of the sphere that must be clear; the dragon rider landing setting replaces it)
+    float sphereRadius;                       // 170  // src: FO4_PDB (confidence: high) NavMeshSearchFitSphere::fSphereRadius (radius of the sphere tested by IsGoalNode in both games)
     unsigned char _pad_174[0x4];
     clib::BSTArray<void> keepMeshesAround;    // 178  BSTArray<void>  // src: FO4_PDB (confidence: high) NavMeshSearchFitSphere::keepMeshesAround (old: unk178)
-    void* obstacles;                          // 190  // src: GUESS (confidence: medium) (avoidance shapes of the query; a goal inside them is rejected)
-    uint8_t unk198;                           // 198  std::uint8_t
+    void* avoidNodeArray;                     // 190  // src: FO4_PDB (confidence: high) NavMeshSearchFitSphere::pAvoidNodeArray (IsGoalNode rejects a goal inside these avoid shapes in both games)
+    uint8_t allowWaterTriangles;              // 198  std::uint8_t  // src: FO4_PDB (confidence: high) NavMeshSearchFitSphere::bAllowWaterTriangles (when clear, IsGoalNode also rejects water triangles; follows the avoid array)
     uint8_t isDragonRiderLanding;             // 199  std::uint8_t  // src: GUESS (confidence: medium) (with it the landing clear radius is used and an extra check against the player runs)
     unsigned char _pad_19A[0x6];
 
@@ -83,12 +83,12 @@ static_assert(offsetof(NavMeshSearchFitSphere, connectedNodesSize) == 0x140, "Na
 static_assert(offsetof(NavMeshSearchFitSphere, isRunningInTasklet) == 0x148, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, connectedNodesCount) == 0x150, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, isOnTaskletThread) == 0x158, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, centerX) == 0x160, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, searchCenterX) == 0x160, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, unk164) == 0x164, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, unk168) == 0x168, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, searchRadius) == 0x16C, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, clearRadius) == 0x170, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, sphereRadius) == 0x170, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, keepMeshesAround) == 0x178, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, obstacles) == 0x190, "NavMeshSearchFitSphere layout");
-static_assert(offsetof(NavMeshSearchFitSphere, unk198) == 0x198, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, avoidNodeArray) == 0x190, "NavMeshSearchFitSphere layout");
+static_assert(offsetof(NavMeshSearchFitSphere, allowWaterTriangles) == 0x198, "NavMeshSearchFitSphere layout");
 static_assert(offsetof(NavMeshSearchFitSphere, isDragonRiderLanding) == 0x199, "NavMeshSearchFitSphere layout");

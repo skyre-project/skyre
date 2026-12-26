@@ -296,29 +296,29 @@ void MovementManager::Destruct_1411fd7a0() {
         BSPathingSolution_dtor((MovementControllerAI*)ownedRef);
         operator_delete_sized((void*)ownedRef, 0xb0);
     }
-    Struct_1411fd7a0_obj* obj = (Struct_1411fd7a0_obj*)self->unk28;  // src: GUESS (medium)
+    Struct_1411fd7a0_obj* obj = (Struct_1411fd7a0_obj*)self->nullPlayIdleResult;  // src: GUESS (medium)
     // Vtable slot 0x18 is a query; if it returns 0, slot 0 is called to release the object.
     if (obj && !((unsigned int (*)(void*))(*(const IMovementPlayIdleResult_vtbl**)obj)->SelectIdleResultDecRef)(obj)) {  // class: RECORDED (receiver seen in the original game)
         ((PolymorphicObject*)obj)->DeletingDtor(1);
     }
     // Refcount at +0x8 of each object; slot 0 is the release/destroy call at zero.
-    obj = (Struct_1411fd7a0_obj*)self->unk20;
+    obj = (Struct_1411fd7a0_obj*)self->movementBlockedMessage;
     if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1) {
         ((PolymorphicObject*)obj)->DeletingDtor(1);
     }
-    obj = (Struct_1411fd7a0_obj*)self->unk18;
+    obj = (Struct_1411fd7a0_obj*)self->parametersMaxWeight;
     if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1) {
         ((PolymorphicObject*)obj)->DeletingDtor(1);
     }
-    obj = (Struct_1411fd7a0_obj*)self->unk10;
+    obj = (Struct_1411fd7a0_obj*)self->vectorMaxWeight;
     if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1) {
         ((PolymorphicObject*)obj)->DeletingDtor(1);
     }
-    obj = (Struct_1411fd7a0_obj*)self->unk08;
+    obj = (Struct_1411fd7a0_obj*)self->floatAverage;
     if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1) {
         ((PolymorphicObject*)obj)->DeletingDtor(1);
     }
-    obj = (Struct_1411fd7a0_obj*)self->unk00;
+    obj = (Struct_1411fd7a0_obj*)self->vectorAdd;
     if (obj) {
         long oldRefCount = _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1);  // src: GUESS (medium)
         if (oldRefCount == 1) {

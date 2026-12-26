@@ -73,7 +73,7 @@ int BSNavmeshEdgeLocation::Print(char* apBuffer /* name src: FO4_PDB */, unsigne
     int navId = navHandle ? *navHandle : 0;  // src: GUESS (high) (id read from nav object, 0 if null)
     return crt_sprintf_s_18990(apBuffer, aiSize, "(Nav 0x%08x, Tri %d, Edge %d, (%g, %g, %g))",
                                navId,
-                               (int)navPoint->triangleIndex,
+                               (int)navPoint->triangle,
                                navPoint->edgeIndex,
                                (double)navPoint->locationX,
                                (double)navPoint->locationY,

@@ -109,7 +109,7 @@ struct NiMeshPSysData : public NiPSysData {
     bool fillPoolsOnLoad;                     // B0  // src: FNV_XBOX_PDB
     unsigned char _pad_B1[0x3];
     uint32_t defaultPoolSize;                 // B4  std::uint32_t  // src: FNV_XBOX_PDB
-    clib::NiTArray<void> meshPools;           // B8  NiTArray<void>  // src: GUESS (confidence: medium) (LoadBinary sizes it by poolCount; ReturnMeshToPool indexes it by pool index)
+    clib::NiTArray<void> pools;               // B8  NiTArray<void>  // src: FO4_PDB (confidence: high) NiMeshPSysData::m_kPools (array sized and filled by LoadBinary in both games)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* CreateClone(char* a2 /* src: GUESS (low) (second arg passed through to init and vcall) */); // sub_140fa2b70
@@ -158,9 +158,9 @@ static_assert(offsetof(NiMeshPSysData, pad8C) == 0x8C, "NiMeshPSysData layout");
 static_assert(offsetof(NiMeshPSysData, particleInfo) == 0x90, "NiMeshPSysData layout");
 static_assert(offsetof(NiMeshPSysData, rotationSpeeds) == 0x98, "NiMeshPSysData layout");
 static_assert(offsetof(NiMeshPSysData, addedParticleCount) == 0xA0, "NiMeshPSysData layout");
-static_assert(offsetof(NiMeshPSysData, addedParticleBaseIndex) == 0xA2, "NiMeshPSysData layout");
+static_assert(offsetof(NiMeshPSysData, addedParticlesBase) == 0xA2, "NiMeshPSysData layout");
 static_assert(offsetof(NiMeshPSysData, padA4) == 0xA4, "NiMeshPSysData layout");
 static_assert(offsetof(NiMeshPSysData, particleMeshes) == 0xA8, "NiMeshPSysData layout");
 static_assert(offsetof(NiMeshPSysData, fillPoolsOnLoad) == 0xB0, "NiMeshPSysData layout");
 static_assert(offsetof(NiMeshPSysData, defaultPoolSize) == 0xB4, "NiMeshPSysData layout");
-static_assert(offsetof(NiMeshPSysData, meshPools) == 0xB8, "NiMeshPSysData layout");
+static_assert(offsetof(NiMeshPSysData, pools) == 0xB8, "NiMeshPSysData layout");

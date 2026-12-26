@@ -51,10 +51,10 @@ struct BGSProcedureAcquireExecState : public BGSTypedItem {
     unsigned char _pad_14[0x4];
     TESBoundObject* acquireObject;            // 18  (retail code: TESBoundObject)  // src: FO4_PDB +0x18 (old: unk18)
     BGSProcedureActivateExecState* activateExecState;  // 20  // src: FO4_PDB +0x20 (old: unk20)
-    uint64_t packageDataRef;                  // 28  std::uint64_t  // src: GUESS (confidence: high) +0x28 (old: unk28)
+    uint64_t targetWrapper;                   // 28  std::uint64_t  // src: FO4_PDB (confidence: high) BGSProcedureAcquireExecState::TargetWrapper (embedded package data wrapper passed as external target in InitLoadGame)
     uint64_t unk30;                           // 30  std::uint64_t
-    int64_t unk38;                            // 38  std::int64_t
-    void* packageTarget;                      // 40  // src: GUESS (confidence: medium) (InitLoadGame sets its target type and reference handle)
+    int64_t targetWrapperNameAndFlags;        // 38  std::int64_t  // src: FO4_PDB (confidence: medium) BGSProcedureAcquireExecState::TargetWrapper.NameAndFlags (cleared in the constructor inside the embedded wrapper; same position)
+    void* targetWrapperPointer;               // 40  // src: FO4_PDB (confidence: high) BGSProcedureAcquireExecState::TargetWrapper.Pointer (target whose type is set in InitLoadGame and SetTargetIfValid)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSProcedureAcquireExecState* Construct();           // sub_14045e110
@@ -73,7 +73,7 @@ static_assert(offsetof(BGSProcedureAcquireExecState, acquireRefHandle) == 0x0C, 
 static_assert(offsetof(BGSProcedureAcquireExecState, acquireType) == 0x10, "BGSProcedureAcquireExecState layout");
 static_assert(offsetof(BGSProcedureAcquireExecState, acquireObject) == 0x18, "BGSProcedureAcquireExecState layout");
 static_assert(offsetof(BGSProcedureAcquireExecState, activateExecState) == 0x20, "BGSProcedureAcquireExecState layout");
-static_assert(offsetof(BGSProcedureAcquireExecState, packageDataRef) == 0x28, "BGSProcedureAcquireExecState layout");
+static_assert(offsetof(BGSProcedureAcquireExecState, targetWrapper) == 0x28, "BGSProcedureAcquireExecState layout");
 static_assert(offsetof(BGSProcedureAcquireExecState, unk30) == 0x30, "BGSProcedureAcquireExecState layout");
-static_assert(offsetof(BGSProcedureAcquireExecState, unk38) == 0x38, "BGSProcedureAcquireExecState layout");
-static_assert(offsetof(BGSProcedureAcquireExecState, packageTarget) == 0x40, "BGSProcedureAcquireExecState layout");
+static_assert(offsetof(BGSProcedureAcquireExecState, targetWrapperNameAndFlags) == 0x38, "BGSProcedureAcquireExecState layout");
+static_assert(offsetof(BGSProcedureAcquireExecState, targetWrapperPointer) == 0x40, "BGSProcedureAcquireExecState layout");

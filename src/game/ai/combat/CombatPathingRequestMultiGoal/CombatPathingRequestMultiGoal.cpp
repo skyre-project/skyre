@@ -339,7 +339,7 @@ bool CombatPathingRequestMultiGoal::StartSearch(AStarSearch* apSearch /* name sr
         state->startAStarNode = 0;
 
         *reinterpret_cast<uint32_t*>((uintptr_t)this + 0x8C) = 0x7F7FFFFF;
-        this->foundGoalIndex = 0xFFFFFFFF;
+        this->chosenGoal = 0xFFFFFFFF;
 
         uint32_t want = this->goalArray.size;
         clib::BSTArray<void>* arr = &this->goalLocationArray;  // src: GUESS (confidence: medium) (read off the code: arr -> clib::BSTArray<void>)
@@ -458,13 +458,13 @@ char CombatPathingRequestMultiGoal::RefreshCachedGoal(CombatNavmeshSearch* apSea
                 if (!same)
                     matchIndex = 0xFFFFFFFFu;
             }
-            this->foundGoalIndex = matchIndex;
+            this->chosenGoal = matchIndex;
             if (matchIndex != 0xFFFFFFFFu) {
                 unsigned char savedClient = this->goal.location.clientData;  // src: GUESS (medium)
                 BSPathingLocation_assign((Rec*)&this->goal.location.location.x,
                                          (const Rec*)((char*)(*(void**)&this->goalArray) + ((unsigned long long)matchIndex << 6)));  // src: GUESS (confidence: medium) (read off the code: member none)
                 this->goal.location.clientData = savedClient;
-                float radius = *(float*)(((unsigned long long)this->foundGoalIndex << 6)  // src: GUESS (medium)
+                float radius = *(float*)(((unsigned long long)this->chosenGoal << 6)  // src: GUESS (medium)
                                          + (char*)(*(void**)&this->goalArray) + 0x30);
                 if (radius <= 0.0f) {
                     unsigned fb = 0x7F7FFFFFu;  // src: GUESS (low)
@@ -526,7 +526,7 @@ void CombatPathingRequestMultiGoal::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer
             --remaining;
         } while (remaining != 0);
     }
-    apSaveGameBuffer->SaveDataEndian(&this->foundGoalIndex, 4);
+    apSaveGameBuffer->SaveDataEndian(&this->chosenGoal, 4);
 }
 
 // sub_1408e5be0  name: CombatPathingRequestMultiGoal::LoadGame  // src: LE_MAP (?LoadGame@CombatPathingRequestMultiGoal@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0xc of CombatPathingRequestMultiGoal)
@@ -549,7 +549,7 @@ void CombatPathingRequestMultiGoal::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer
             --remaining;
         } while (remaining);
     }
-    apLoadGameBuffer->LoadDataEndian(&this->foundGoalIndex, 4);  // BGSLoadGameBuffer::LoadDataEndian for tail field
+    apLoadGameBuffer->LoadDataEndian(&this->chosenGoal, 4);  // BGSLoadGameBuffer::LoadDataEndian for tail field
 }
 
 // sub_1408e69d0  name: CombatPathingRequestMultiGoal::`scalar deleting destructor'  // src: LE_MAP (??_GCombatPathingRequestMultiGoal@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatPathingRequestMultiGoal)
@@ -648,7 +648,7 @@ CombatPathingRequestMultiGoal* CombatPathingRequestMultiGoal::CopyFrom(char* src
         }
     }
 
-    this->foundGoalIndex = ((Struct_1408ef250_src*)src)->unk148;
+    this->chosenGoal = ((Struct_1408ef250_src*)src)->unk148;
     return this;  // src: GUESS (low)
 }
 

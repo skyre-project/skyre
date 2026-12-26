@@ -77,9 +77,9 @@ extern "C" long long sub_1405b2cd0(Struct_140571400* movieObject /* src: GUESS (
         if (modConfirmCallback) {
             modConfirmCallback->_refCount = 0;
             *(void**)modConfirmCallback = DAT_1418f4858;
-            char* unk10 = (char*)&modConfirmCallback->unk10;
-            modConfirmCallback->unk10 = 0;
-            modConfirmCallback->unk18 = (int)p->unk08;
+            char* unk10 = (char*)&modConfirmCallback->reportModObjectInterface;
+            modConfirmCallback->reportModObjectInterface = 0;
+            modConfirmCallback->reportModType = (int)p->unk08;
             modConfirmCallback->unk20 = movieObject->unk10;
             if ((p->unk08 & 0x40) != 0) {
                 Struct_140cf5a40* v7 = movieObject->unk00;

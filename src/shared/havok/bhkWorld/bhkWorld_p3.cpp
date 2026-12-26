@@ -304,7 +304,7 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
     unsigned char stepped = 0;  // src: GUESS (medium) (set once a step ran)
     g_bhkWorld_float_2 = 0;
     g_bhkWorld_Update_int = 0;
-    char* lk = (char*)&this->stepListenerLock;  // src: GUESS (medium) (world lock)
+    char* lk = (char*)&this->stepListenerALock;  // src: GUESS (medium) (world lock)
     if (this->pendingAddEntityCount) {
         this->AddBatchedEntitiesPartial(0, 0);
         bhkWorld_AddBatchedConstraints((char*)this);
@@ -637,7 +637,7 @@ unsigned int bhkWorld::InitHavok(NiAVObject* sceneObject /* src: COMMONLIB */, N
     if (bhkNiCollisionObject* const collision = object ? (bhkNiCollisionObject*)object->AsBhkNiCollisionObject() : nullptr) {
         canMove = !collision->QKeyframe();
         if (collision->body && canMove) {
-            this->unkC700 = 1;
+            this->added = 1;
             isMoved = true;
             if (root != sceneObject) GiveToRoot(sceneObject, root, collision);
         }

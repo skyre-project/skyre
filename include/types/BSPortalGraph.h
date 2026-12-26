@@ -41,7 +41,7 @@ struct BSPortalGraph : public NiRefObject {
     BSPortalSharedNode* portalSharedNode;     // 70  NiPointer<BSPortalSharedNode>
     clib::BSTArray<NiAVObject*> attachAlwaysRenderQueue; // 78  BSTArray<NiPointer<NiAVObject>>  // src: FO4_PDB +0x78 (old: unk78)
     clib::BSTArray<NiAVObject*> detachAlwaysRenderQueue; // 90  BSTArray<NiPointer<NiAVObject>>  // src: FO4_PDB +0x90 (old: unk90)
-    clib::BSTArray<NiNode*> nodes;            // A8  BSTArray<NiPointer<NiNode>>  // src: GUESS (confidence: high) +0xA8 (old: unkA8)
+    clib::BSTArray<NiNode*> unboundNodes;     // A8  BSTArray<NiPointer<NiNode>>  // src: FO4_PDB (confidence: high) BSPortalGraph::kUnboundNodes (array used by AddUnboundNode and RemoveUnboundNode in both games)
     uint32_t cellID;                          // C0  FormID
     uint32_t padC4;                           // C4  std::uint32_t
 
@@ -76,6 +76,6 @@ static_assert(offsetof(BSPortalGraph, alwaysRenderChildren) == 0x58, "BSPortalGr
 static_assert(offsetof(BSPortalGraph, portalSharedNode) == 0x70, "BSPortalGraph layout");
 static_assert(offsetof(BSPortalGraph, attachAlwaysRenderQueue) == 0x78, "BSPortalGraph layout");
 static_assert(offsetof(BSPortalGraph, detachAlwaysRenderQueue) == 0x90, "BSPortalGraph layout");
-static_assert(offsetof(BSPortalGraph, nodes) == 0xA8, "BSPortalGraph layout");
+static_assert(offsetof(BSPortalGraph, unboundNodes) == 0xA8, "BSPortalGraph layout");
 static_assert(offsetof(BSPortalGraph, cellID) == 0xC0, "BSPortalGraph layout");
 static_assert(offsetof(BSPortalGraph, padC4) == 0xC4, "BSPortalGraph layout");

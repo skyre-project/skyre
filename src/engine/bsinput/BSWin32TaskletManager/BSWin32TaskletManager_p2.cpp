@@ -63,8 +63,8 @@ char BSWin32TaskletManager::QueueTaskData(BSWin32TaskletData* slot /* src: GUESS
     if ((unsigned int)priority >= 0x40)
         priority = 0x3f;
     // empty list: tail pointer starts at the list head itself
-    if (!((Struct_140ec5700_unkA8_el*)(&this->taskQueueHeads))[priority].unk00)
-        *(char**)&((Struct_140ec5700_this_a*)this)->unk2A8[priority] = (char*)&((Struct_140ec5700_unkA8_el*)(&this->taskQueueHeads))[priority];
+    if (!((Struct_140ec5700_unkA8_el*)(&this->queueHead))[priority].unk00)
+        *(char**)&((Struct_140ec5700_this_a*)this)->unk2A8[priority] = (char*)&((Struct_140ec5700_unkA8_el*)(&this->queueHead))[priority];
     **(char***)&((Struct_140ec5700_this_a*)this)->unk2A8[priority] = (char*)slot;
     *(char**)&((Struct_140ec5700_this_a*)this)->unk2A8[priority] = (char*)&slot->link;
     slot->link = 0;
@@ -91,7 +91,7 @@ void BSWin32TaskletManager::ProcessQueue() {
         WaitForSingleObject(this->startSemaphore, INFINITE);
         if (!this->terminated) {
             EnterCriticalSection((LPCRITICAL_SECTION)(&this->queueLock[0]));
-            char** slot = (char**)&this->taskQueueHeads;  // src: GUESS (medium) (cursor over the priority bucket array)
+            char** slot = (char**)&this->queueHead;  // src: GUESS (medium) (cursor over the priority bucket array)
             for (unsigned i = 0; i < 0x40; ++i, ++slot) {  // src: GUESS (high) (loop over 0x40 buckets)
                 task = (BSWin32TaskletData*)*slot;
                 if (task) {

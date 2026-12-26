@@ -34,7 +34,7 @@ AbstractHeap* AbstractHeap::Construct(long long memHeapSize /* src: GUESS (mediu
     this->blockHead = nullptr;
     this->blockTail = nullptr;
     this->numFreeBlocks = 0;
-    this->unk44 = 0;
+    this->pageSizeFlag = 0;
     this->minFreeBlockSize = 0x30;
     return this;
 }

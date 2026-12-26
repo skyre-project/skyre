@@ -430,19 +430,19 @@ char TESRegionPointList::Add(float* point /* src: GUESS (medium) */, float minDi
     Struct_140259d60* removed;  // src: GUESS (low)
     if (!point)
         return 0;
-    firstPoint = (float*)list->regionPoint;
+    firstPoint = (float*)list->item;
     if (!firstPoint)
         goto LABEL_11;
     // reject points closer than minDist to the current head
     if (TESRegionPoint_GetDistanceSquared(firstPoint, point) < (float)(minDist * minDist))
         return 0;
-    if (list->regionPoint) {
+    if (list->item) {
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         node = (Struct_140259d60_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
         newNode = node;
         if (node) {
-            *(long long*)node = (long long)list->regionPoint;
+            *(long long*)node = (long long)list->item;
             ((long long*)node)[1] = 0;
         } else {
             newNode = nullptr;
@@ -451,7 +451,7 @@ char TESRegionPointList::Add(float* point /* src: GUESS (medium) */, float minDi
         list->next = newNode;
     }
 LABEL_11:
-    list->regionPoint = point;
+    list->item = point;
     count = list->count;
     if (count >= 4) {
         cursorHead = (float**)list;
@@ -489,13 +489,13 @@ LABEL_11:
             removed = (Struct_140259d60*)list->next;
             if (removed) {
                 list->next = removed->unk08;
-                list->regionPoint = removed->unk00;
+                list->item = removed->unk00;
                 removed->unk08 = 0;
                 sub_14025b490(removed, 0, 0);
                 operator_delete_sized(removed, 0x10);
                 return 0;
             }
-            list->regionPoint = 0;
+            list->item = 0;
             return 0;
         }
     }
@@ -708,7 +708,7 @@ void* TESRegionPointList::Copy(void* existingNode__p) {
         node = (Struct_14025aa30_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (low)
         if (node) {
             // flag byte at +0x18 is inherited from the first list item
-            node->unk18 = itemList->unk18;
+            node->unk18 = itemList->ownsPointMemory;
             node->unk00 = 0;
             node->unk08 = 0;
             *(unsigned long long*)((Struct_14025aa30_node_2*)node)->unk2C = 0x400;
@@ -725,11 +725,11 @@ void* TESRegionPointList::Copy(void* existingNode__p) {
     // walk the item list, adding each entry to the node
     while (itemList) {
         if (node->unk18) {
-            void* item = TESRegionPoint_Copy(itemList->regionPoint, 0);  // src: GUESS (medium)
+            void* item = TESRegionPoint_Copy(itemList->item, 0);  // src: GUESS (medium)
             if (!TESRegionPointList_Add(node, item, 0.0f))  // src: GUESS (low)
                 operator_delete_sized(item, 8);
         } else {
-            TESRegionPointList_Add(node, itemList->regionPoint, 0.0f);  // src: GUESS (low)
+            TESRegionPointList_Add(node, itemList->item, 0.0f);  // src: GUESS (low)
         }
         itemList = (TESRegionPointList*)itemList->next;
     }
@@ -949,13 +949,13 @@ float* TESRegionPointList::GetNearestPoint(float* target /* src: GUESS (medium) 
         return 0;
     if (list) {
         do {
-            float* node = (float*)cursor->regionPoint;  // src: GUESS (medium) current list node
+            float* node = (float*)cursor->item;  // src: GUESS (medium) current list node
             if (!node)
                 break;
             if (node != target) {
                 float dist = TESRegionPoint_GetDistanceSquared(node, target);  // src: GUESS (medium) distance to target
                 if (dist < bestDist) {
-                    best = (float*)cursor->regionPoint;
+                    best = (float*)cursor->item;
                     bestDist = dist;
                 }
             }

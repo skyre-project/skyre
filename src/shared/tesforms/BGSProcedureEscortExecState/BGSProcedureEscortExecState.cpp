@@ -437,8 +437,8 @@ after_resize:
             ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
     }
 
-    BGSLoadGameBuffer_LoadDataEndian(stream, &this->unk30, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &this->unk36, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &this->startStopDelay, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &this->waitingForEscortedActors, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(stream, &this->unk38, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(stream, ((Struct_140467540_this*)this)->unk3C, 4, 4);
 }
@@ -621,8 +621,8 @@ void BGSProcedureEscortExecState::SaveGame(BGSSaveGameBuffer* buf) {
     (*reinterpret_cast<void(__fastcall**)(StreamWrapper*, SmartObjPtr*)>(
         reinterpret_cast<uintptr_t>(streamRef.vftable[0]) + 0x60))(&streamRef, &ptr);
 
-    SaveDataEndian(buf, &this->unk30, 4);
-    SaveDataEndian(buf, &this->unk36, 1);
+    SaveDataEndian(buf, &this->startStopDelay, 4);
+    SaveDataEndian(buf, &this->waitingForEscortedActors, 1);
     SaveDataEndian(buf, &this->unk38, 4);
     SaveDataEndian(buf, ((Struct_140467310_self*)this)->unk3C, 4);
 }

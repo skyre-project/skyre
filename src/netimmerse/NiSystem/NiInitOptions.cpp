@@ -29,6 +29,6 @@ char* NiInitOptions::Construct_140eae990() {
     } else {
         self->allocator = 0;
     }
-    self->unk08 = 1;
+    self->allocatedInternally = 1;
     return (char*)self;  // src: GUESS (low)
 }

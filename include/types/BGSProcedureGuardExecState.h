@@ -42,7 +42,7 @@ struct BGSProcedureGuardExecState : public BGSTypedItem {
 
     // flat union member was: const BGSProcedureGuardExecState_vtbl* vtbl;  // classhdr: vtable access
 
-    IAIWorldLocation* childExecState;         // 08  (run time: IAIWorldLocation)  // src: GUESS (confidence: high) (created by type name on load, saved, recycled and destroyed here)
+    IAIWorldLocation* warnAndAttackArea;      // 08  (run time: IAIWorldLocation)  // src: FO4_PDB (confidence: medium) BGSProcedureGuardExecState::pWarnAndAttackArea (the one location saved with a type name, like the first guarded area)
     unsigned char _pad_10[0x8];
 
     // ---- class methods (classhdr.py) ----
@@ -54,4 +54,4 @@ struct BGSProcedureGuardExecState : public BGSTypedItem {
 };
 
 static_assert(sizeof(BGSProcedureGuardExecState) == 0x18, "BGSProcedureGuardExecState layout");
-static_assert(offsetof(BGSProcedureGuardExecState, childExecState) == 0x08, "BGSProcedureGuardExecState layout");
+static_assert(offsetof(BGSProcedureGuardExecState, warnAndAttackArea) == 0x08, "BGSProcedureGuardExecState layout");

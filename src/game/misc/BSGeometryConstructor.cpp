@@ -662,7 +662,7 @@ void* BSGeometryConstructor::AddWireQuad(const float* pts /* src: GUESS (low) */
     colors[3] = c;
     colors[4] = c;
 
-    return sub_14158f6f0(&self->unk28, 5u, &verts, colors, &flags);
+    return sub_14158f6f0(&self->linesConstructor, 5u, &verts, colors, &flags);
 }
 
 // sub_1415732a0  name: BSGeometryConstructor::AddAxisArrows  // src: LE_MAP (?AddAxisArrows@BSGeometryConstructor@@QAEXABVNiPoint3@@M@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -670,7 +670,7 @@ void* BSGeometryConstructor::AddWireQuad(const float* pts /* src: GUESS (low) */
 __int64 BSGeometryConstructor::AddAxisArrows(float* origin /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */) {
     SKD_FN(1415732a0);
     BSGeometryConstructor* self /* src: GUESS (medium) */ = this;
-    unsigned int* ctx = reinterpret_cast<unsigned int*>((char*)&self->unk28);  // src: GUESS (medium) ctx sits at +0x28 of self
+    unsigned int* ctx = reinterpret_cast<unsigned int*>((char*)&self->linesConstructor);  // src: GUESS (medium) ctx sits at +0x28 of self
     float pEnd[3];  // src: GUESS (medium) line end point
     float pStart[3];  // src: GUESS (medium) line start point
     __m128 colorVec;  // src: GUESS (medium) RGBA color for the line

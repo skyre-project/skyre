@@ -362,7 +362,7 @@ struct World {
         *(unsigned long long*)&self->addBatchDepth = 0;
         *(unsigned long long*)&self->pendingActionCount = 0;
         *(unsigned long long*)&self->pendingRemoveEntityCount = 0;
-        *(unsigned short*)&self->unkC700 = 0;
+        *(unsigned short*)&self->added = 0;
         self->unkC702 = 0;
         TagScope_141048b60 tag(0x30);
         ++bhkWorld_iCount;
@@ -1028,7 +1028,7 @@ char bhkWorld::AddObjects(NiAVObject* object /* src: GUESS (medium) */, char vis
         if (!info || (*((unsigned char*)((Struct_14104c2f0_info*)info)->unk18) & 2) == 0)
             return 0;
     }
-    this->unkC700 = 1;
+    this->added = 1;
     ctx.a = (long long)this;
     ctx.b = visitFlag;
     if (g_bhkWorld_flag) {

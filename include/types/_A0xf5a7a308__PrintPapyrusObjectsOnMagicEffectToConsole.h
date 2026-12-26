@@ -28,8 +28,8 @@ struct _A0xf5a7a308__PrintPapyrusObjectsOnMagicEffectToConsole : public MagicTar
 
     // flat union member was: const _A0xf5a7a308__PrintPapyrusObjectsOnMagicEffectToConsole_vtbl* vtbl; // classhdr: vtable access
 
-    void* virtualMachine;                     // 08  // src: GUESS (confidence: medium) (gives the object handle policy used to look up each effect)
+    void* vm;                                 // 08  // src: FO4_PDB (confidence: medium) PrintPapyrusObjectsOnMagicEffectToConsole::pvm (script machine used for the object handle lookups)
 };
 
 static_assert(sizeof(_A0xf5a7a308__PrintPapyrusObjectsOnMagicEffectToConsole) == 0x10, "_A0xf5a7a308__PrintPapyrusObjectsOnMagicEffectToConsole layout");
-static_assert(offsetof(_A0xf5a7a308__PrintPapyrusObjectsOnMagicEffectToConsole, virtualMachine) == 0x08, "_A0xf5a7a308__PrintPapyrusObjectsOnMagicEffectToConsole layout");
+static_assert(offsetof(_A0xf5a7a308__PrintPapyrusObjectsOnMagicEffectToConsole, vm) == 0x08, "_A0xf5a7a308__PrintPapyrusObjectsOnMagicEffectToConsole layout");

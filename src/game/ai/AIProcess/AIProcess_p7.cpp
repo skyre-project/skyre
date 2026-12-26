@@ -1560,7 +1560,7 @@ bool AIProcess::SetAnimationGraphManager(void* target__p) {
     if (target->ptr) {
         *(char**)&this->middleHigh->animationVariableCache = (char*)&target->ptr->unk70;
         LockH lk((char*)&this->middleHigh->lock);  // src: GUESS (medium) scoped lock over the cached-id update
-        if (((Struct_MiddleHighProcessData_unk1B8_data*)this->middleHigh->animationSets.data)->unk38) {
+        if (((Struct_MiddleHighProcessData_unk1B8_data*)this->middleHigh->subGraphHandles.data)->unk38) {
             TESBoundObject* idSrcA = (TESBoundObject*)AIProcess_GetEquippedLeftHand(this);  // src: GUESS (low)
             this->middleHigh->loadedLeftHandEquipType = BGSEquipType_GetEquipTypeID(idSrcA);
             TESBoundObject* idSrcB = (TESBoundObject*)AIProcess_GetEquippedRightHand(this);  // src: GUESS (low)
@@ -1836,11 +1836,11 @@ void AIProcess::HandleExtraArrow3DUpdate(Actor* target /* src: GUESS (low) */, u
     if (target == 0) return;
     unsigned long now = GetTickCount();  // src: GUESS (high)
     u64 deadline = 0xffffffffull;  // src: GUESS (high) -- 0xffffffff when no owner
-    if (this->middleHigh != nullptr) deadline = this->middleHigh->tickCount;
+    if (this->middleHigh != nullptr) deadline = this->middleHigh->nextExtraArrow3DUpdate;
     if (deadline <= now) {
         Actor_UpdateExtraArrows3D(target, flag);
         if (this->middleHigh != nullptr)
-            this->middleHigh->tickCount = (unsigned long long)(unsigned int)(now + 1000);
+            this->middleHigh->nextExtraArrow3DUpdate = (unsigned long long)(unsigned int)(now + 1000);
     }
 }
 

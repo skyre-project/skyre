@@ -832,11 +832,11 @@ MovementControllerAI* MovementControllerAI::Construct(int value /* src: GUESS (l
         this->_refCount = 0;
         *(char**)this = MovementControllerAI_vftable;
         this->arbiterCapacity = 0x80000000u;
-        BSTArrayBase_ctor((char*)&this->arbiterCount);
+        BSTArrayBase_ctor((char*)&this->arbitersSize);
         this->agentCapacity = 0x80000000u;
-        BSTArrayBase_ctor((char*)&this->agentCount);
+        BSTArrayBase_ctor((char*)&this->agentsSize);
         this->interfaceCapacity = 0x80000000u;
-        BSTArrayBase_ctor((char*)&this->unkF0.size);
+        BSTArrayBase_ctor((char*)&this->interfacesSize.size);
         BSReadWriteLock_ctor((unsigned int*)&this->interfacesLock);
         this->myID = value;
         if (MovementControllerAI_ctor_guard > boot_tls2a08) {
@@ -914,7 +914,7 @@ void MovementControllerAI::UpdateSmallDelta(float speed /* src: GUESS (low) */, 
     query.vec(0xc8, defaults);
 
     if (((bool (*)(char*))(*(const MovementControllerAI_vtbl**)this)->ShouldPerformSmallDeltaUpdate)((char*)this)) {
-        unsigned int n = this->arbiterCount;  // src: GUESS (medium) -- entry count
+        unsigned int n = this->arbitersSize;  // src: GUESS (medium) -- entry count
         if (n) {
             unsigned int i = 0;  // src: GUESS (medium) -- loop index
             do {
@@ -925,7 +925,7 @@ void MovementControllerAI::UpdateSmallDelta(float speed /* src: GUESS (low) */, 
                 if (((Struct_141213180_base2_el*)base2)[i].unk00 & 1)
                     ((MovementArbiter*)ent)->UpdateSmallDelta(query.b);
                 ++i;
-            } while (i < this->arbiterCount);
+            } while (i < this->arbitersSize);
         }
     } else {
         // Fallback path: the flagged-entry loop is skipped and the defaults are re-applied.
@@ -962,7 +962,7 @@ void MovementControllerAI::UpdateLargeDelta(float value /* src: GUESS (low) floa
     ev.i = 0;
     Pair t;
     unsigned loopIndex = 0;  // src: GUESS (medium) loop counter over handle list
-    if (this->arbiterCount) {
+    if (this->arbitersSize) {
         char* handleBase = (char*)&this->arbiterStorage;  // src: GUESS (medium) inline or heap handle array
         do {
             int listMode = this->arbiterCapacity;  // src: GUESS (low) heap/inline flag, sign tested
@@ -977,7 +977,7 @@ void MovementControllerAI::UpdateLargeDelta(float value /* src: GUESS (low) floa
                 handleBase = (char*)&this->arbiterStorage;
             }
             loopIndex = loopIndex + 1;
-        } while (loopIndex < this->arbiterCount);
+        } while (loopIndex < this->arbitersSize);
     }
     int tmpInt = ((Struct_1412133a0_target*)target)->unk10;  // src: GUESS (low) swap temp
     ((Struct_1412133a0_target*)target)->unk10 = t.b;
@@ -1020,7 +1020,7 @@ uint64_t MovementControllerAI::GetValueForKey(uint64_t* keyPtr /* src: GUESS (me
     SKD_FN(141213580);
     ReadLockGuard guard((unsigned*)&this->interfacesLock);  // src: GUESS (low) RAII read lock on this's lock
     unsigned int found = 0xFFFFFFFF;  // src: GUESS (medium) index of matching pair, or -1
-    unsigned int count = this->unkF0.size;  // src: GUESS (medium) number of pairs
+    unsigned int count = this->interfacesSize.size;  // src: GUESS (medium) number of pairs
     uint64_t result = 0;  // src: GUESS (medium) value of the matched pair
     unsigned int i = 0;  // src: GUESS (low) loop index
     if (count) {
@@ -1049,7 +1049,7 @@ unsigned long long MovementControllerAI::FindEntryValue(unsigned long long* arIn
     SKD_FN(141213650);
     LockGuard_141213650 guard((char*)&this->interfacesLock);  // src: GUESS (medium) lock field at 0x108
     unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium) index of matching entry, or -1
-    unsigned count = this->unkF0.size;  // src: GUESS (medium) entry count at 0x100
+    unsigned count = this->interfacesSize.size;  // src: GUESS (medium) entry count at 0x100
     unsigned long long value = 0;  // src: GUESS (medium)
     unsigned idx = 0;  // src: GUESS (medium)
     if (count) {
@@ -1090,7 +1090,7 @@ void MovementControllerAI::UnregisterInterface(unsigned long long* arInterfaceTy
     BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
     LockGuard_141213720 guard(lock);  // src: GUESS (low)
     matchIdx = 0xFFFFFFFF;
-    count = this->unkF0.size;
+    count = this->interfacesSize.size;
     i = 0;
     if (count) {
         entries = (char*)&this->interfaceStorage;
@@ -1121,7 +1121,7 @@ void MovementControllerAI::UnregisterInterface(unsigned long long* arInterfaceTy
                     entries += 16;
                     --n;
                 } while (n);
-                this->unkF0.size = 0;
+                this->interfacesSize.size = 0;
             }
         } else {
             base2 = (char*)&this->interfaceStorage;
@@ -1130,9 +1130,9 @@ void MovementControllerAI::UnregisterInterface(unsigned long long* arInterfaceTy
             BSFixedString_Release((clib::BSFixedString*)&((Struct_141213720_base2_el*)base2)[(unsigned long long)matchIdx]);
             if (this->interfaceCapacity >= 0)
                 entries = *(char**)entries;
-            BSTArrayBase_MoveItems(&this->unkF0.size, entries, matchIdx, matchIdx + 1,
-                                   this->unkF0.size - matchIdx - 1, 0x10);
-            --this->unkF0.size;
+            BSTArrayBase_MoveItems(&this->interfacesSize.size, entries, matchIdx, matchIdx + 1,
+                                   this->interfacesSize.size - matchIdx - 1, 0x10);
+            --this->interfacesSize.size;
         }
     }
 }
@@ -1142,7 +1142,7 @@ void MovementControllerAI::UnregisterInterface(unsigned long long* arInterfaceTy
 void MovementControllerAI::DestroyAllAgents() {
     SKD_FN(141215690);
     // First array: call two virtuals on each tagged element (slots 0x88, 0x50, 0x58, 0x60).
-    for (unsigned int i = 0; i < this->arbiterCount; ++i) {
+    for (unsigned int i = 0; i < this->arbitersSize; ++i) {
         uint64_t* slots;  // src: GUESS (medium) inline/heap pointer array
         uint64_t elem;  // src: GUESS (medium) tagged element pointer
 
@@ -1168,7 +1168,7 @@ void MovementControllerAI::DestroyAllAgents() {
     uint64_t* data1 = cap1 < 0 ? (uint64_t*)&this->arbiterStorage : (uint64_t*)this->arbiterStorage;  // src: GUESS (medium) array base
     if (data1) {
         uint64_t* cursor1 = cap1 < 0 ? (uint64_t*)&this->arbiterStorage : (uint64_t*)this->arbiterStorage;  // src: GUESS (medium) walking pointer
-        unsigned int count1 = this->arbiterCount;  // src: GUESS (medium) element count
+        unsigned int count1 = this->arbitersSize;  // src: GUESS (medium) element count
         if (count1) {
             size_t remaining = count1;  // src: GUESS (high) loop countdown
             do {
@@ -1184,11 +1184,11 @@ void MovementControllerAI::DestroyAllAgents() {
             } while (remaining);
         }
         BSTSmallArrayHeapAllocatorCore_Deallocate(&this->arbiterCapacity);
-        this->arbiterCount = 0;
+        this->arbitersSize = 0;
     }
 
     // Second array: same detach pass with slots 0x40, 0x48, 0x50.
-    for (unsigned int j = 0; j < this->agentCount; ++j) {
+    for (unsigned int j = 0; j < this->agentsSize; ++j) {
         uint64_t* slots;  // src: GUESS (medium) inline/heap pointer array
         uint64_t elem;  // src: GUESS (medium) tagged element pointer
 
@@ -1595,14 +1595,14 @@ void** MovementControllerAI::Destruct_141213070() {
 // sub_141214580: initializes and links pathing cell/space data streams using 10 BSScrapArrays
 unsigned int MovementControllerAI::ActivateSet(Struct_141214580* other /* src: GUESS (low) */) {
     SKD_FN(141214580);
-    ScrapArray arr1(this->arbiterCount, 4u);
-    ScrapArray arr2(this->agentCount, 4u);
-    ScrapArray arr3(this->arbiterCount, 8u);
-    ScrapArray arr4(this->agentCount, 8u);
-    ScrapArray arr5(this->arbiterCount, 4u);
-    ScrapArray arr6(this->agentCount, 4u);
-    ScrapArray arr7(this->arbiterCount, 8u);
-    ScrapArray arr8(this->agentCount, 8u);
+    ScrapArray arr1(this->arbitersSize, 4u);
+    ScrapArray arr2(this->agentsSize, 4u);
+    ScrapArray arr3(this->arbitersSize, 8u);
+    ScrapArray arr4(this->agentsSize, 8u);
+    ScrapArray arr5(this->arbitersSize, 4u);
+    ScrapArray arr6(this->agentsSize, 4u);
+    ScrapArray arr7(this->arbitersSize, 8u);
+    ScrapArray arr8(this->agentsSize, 8u);
 
     unsigned char ok = MovementControllerAI_BuildDescriptionDeltas(this, (uintptr_t)other, &arr1, &arr2, &arr3, &arr4, &arr5, &arr6, &arr7, &arr8);
     if (ok) {
@@ -1812,7 +1812,7 @@ unsigned int MovementControllerAI::ActivateSet(Struct_141214580* other /* src: G
     } else {
         char dest1[272];
         dest1[0] = 0;
-        for (unsigned int i = 0; i < this->arbiterCount; ++i) {
+        for (unsigned int i = 0; i < this->arbitersSize; ++i) {
             strcat_s(dest1, 0x104u, "\t");
             uintptr_t base = get_arr18((uintptr_t)this);
             uintptr_t obj = *(uintptr_t*)&((Struct_141214580_obj_el*)base)[i].unk00 & ~1ULL;
@@ -1820,7 +1820,7 @@ unsigned int MovementControllerAI::ActivateSet(Struct_141214580* other /* src: G
             strcat_s(dest1, 0x104u, *s);
             strcat_s(dest1, 0x104u, "\n");
         }
-        for (unsigned int i = 0; i < this->agentCount; ++i) {
+        for (unsigned int i = 0; i < this->agentsSize; ++i) {
             strcat_s(dest1, 0x104u, "\t");
             uintptr_t base = get_arr38((uintptr_t)this);
             uintptr_t obj = *(uintptr_t*)&((Struct_141214580_obj_el*)base)[i].unk00 & ~1ULL;
@@ -1851,7 +1851,7 @@ unsigned int MovementControllerAI::ActivateSet(Struct_141214580* other /* src: G
 bool MovementControllerAI::GetMovementArbiterForStage(void* ctx /* src: GUESS (medium) */, u64* outRef /* src: GUESS (medium) */) {
     SKD_FN(141215420);
     MovementControllerAI* container /* src: GUESS (low) */ = this;
-    unsigned int count = container->arbiterCount;  // src: GUESS (medium)
+    unsigned int count = container->arbitersSize;  // src: GUESS (medium)
     unsigned int i = 0;  // src: GUESS (high)
     unsigned int found = 0xFFFFFFFF;  // src: GUESS (high)  -- sentinel for "not found"
     if (count) {

@@ -99,8 +99,8 @@ PathFollowerStateFollowPathToParameter* PathFollowerStateFollowPathToParameter::
     // store the vtable pointer (__vftable at offset 0)
     (*(void**)this) = PathFollowerStateFollowPathToParameter_vftable;
     *(uint64_t*)&this->unk08 = 0;
-    *(unsigned*)&this->targetParameter = 0;
-    this->checkEndReachedFunctor = nullptr;
+    *(unsigned*)&this->nextNodeParameter = 0;
+    this->endReachedFunctor = nullptr;
     return this;
 }
 
@@ -110,7 +110,7 @@ PathFollowerStateFollowPathToParameter* PathFollowerStateFollowPathToParameter::
 int PathFollowerStateFollowPathToParameter::Update(PathFollowSteeringState* a2__p /* src: GUESS (medium) agent */, Struct_141245e80* a3 /* src: GUESS (medium) result record */) {
     PathFollowSteeringState* a2 = a2__p;
     SKD_FN(141245e80);
-    ICheckEndReachedFunctor* doneHelper = this->checkEndReachedFunctor;  // src: GUESS (medium)
+    ICheckEndReachedFunctor* doneHelper = this->endReachedFunctor;  // src: GUESS (medium)
     if (doneHelper && ((unsigned char (*)(char*))(*(ICheckEndReachedFunctor_vtbl**)(doneHelper))->IsEndReached)((char*)doneHelper))
         return 1;
     if (!((Struct_141245e80_unk20*)a2->pathingSolution)->unkA0)
@@ -159,14 +159,14 @@ int PathFollowerStateFollowPathToParameter::Update(PathFollowSteeringState* a2__
         limit = (float)(long long)(unsigned)(((Struct_141245e80_unk20*)a2->pathingSolution)->unkA0 - 1);
         clampToEnd = true;
     } else {
-        limit = this->targetParameter;
+        limit = this->nextNodeParameter;
         clampToEnd = curPos < limit;
     }
     if (clampToEnd)
         targetScore = BSPathingSolution_ComputeDistanceBetweenParameters((char*)a2->pathingSolution, curPos, limit);
     a3->unk48 = targetScore;
     a3->validGoalData = 1;
-    a3->unk4C = *(uint32_t*)&this->unk0C;
+    a3->unk4C = *(uint32_t*)&this->nextNodeSpeed;
     a3->unk51 = (((BSPathingRequest*)a2->pathingRequest)->goal.location.clientData & 3) == 1;
     return 0;
 }
@@ -179,9 +179,9 @@ long long PathFollowerStateFollowPathToParameter::SaveGame(PathingStreamSaveGame
     typedef unsigned (*GetP)(void*, void*);
     typedef long long (*Tail)(void*, unsigned);
     arStream->DoWrite_1(this->unk08);
-    arStream->DoWrite_1(this->unk0C);  // unk0C is read as a float here, so no member
-    arStream->DoWrite_1(this->targetParameter);
-    unsigned pathParam = (*(GetP*)((char*)*arFunctorMapper + 8))(arFunctorMapper, this->checkEndReachedFunctor);  // src: GUESS (low)
+    arStream->DoWrite_1(this->nextNodeSpeed);  // nextNodeSpeed is read as a float here, so no member
+    arStream->DoWrite_1(this->nextNodeParameter);
+    unsigned pathParam = (*(GetP*)((char*)*arFunctorMapper + 8))(arFunctorMapper, this->endReachedFunctor);  // src: GUESS (low)
     return (long long)arStream->DoWrite_4(pathParam);
 }
 
@@ -191,13 +191,13 @@ long long PathFollowerStateFollowPathToParameter::LoadGame(PathingStreamLoadGame
     SKD_FN(141246150);
     unsigned index;  // src: GUESS (medium)
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->unk08);
-    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->unk0C);
-    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->targetParameter);
+    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->nextNodeSpeed);
+    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_1)(stream, &this->nextNodeParameter);
     index = 0xFFFFFFFF;
     stream->DoRead_4(&index);
     // lookup returns the resolved object handle for the index
     long long result = (*(long long (**)(void*, unsigned))(*(char**)lookup + 0x10))(lookup, index);  // src: GUESS (medium)
-    *(long long*)&this->checkEndReachedFunctor = result;
+    *(long long*)&this->endReachedFunctor = result;
     return result;
 }
 

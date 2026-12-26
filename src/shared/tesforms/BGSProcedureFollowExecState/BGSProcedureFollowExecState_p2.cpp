@@ -342,12 +342,12 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
             ((VfV)(*(const Actor_vtbl**)((char*)actor))->InitiateGetUpPackage)((char*)actor);  // class: GUESS (confidence: medium) (read, not recorded)
             goto end;
         }
-        if (this->pathingRequest) {
+        if (this->request) {
             char* cur = 0;  // rbp+0x20
             Actor_GetCurrentPathingRequest(actor, &cur);
-            char* p = (char*)this->pathingRequest;
+            char* p = (char*)this->request;
             if (p != cur && p) {
-                this->pathingRequest = 0;
+                this->request = 0;
                 niRelease(p);
             }
             niReleaseN(cur);
@@ -453,7 +453,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
         {
             bool notMoving = !Actor_IsWaitingOnPath(actor);
             char flag70 = 0;  // rsp+0x70
-            if (this->headtrackTarget[0]) {
+            if (this->onlyNeedLOS[0]) {
                 AIProcess_SetActionHeadtrackTarget((char*)proc, (char*)tgt);
                 if (*typeP == 0x3e && tgt) {
                     if (Actor_IsInSittingSleepingState(actor, 0)) {
@@ -482,7 +482,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
 
             float dist = actor->GetDistanceSqFromReference(tgt, false, false);  // xmm10, rsp+0x50
             AIProcess* tpath = (AIProcess*)(ta ? (char*)ta->currentProcess : 0);
-            bool follow = this->unk3D[0] && tpath;  // rbp+0x270
+            bool follow = this->accompany[0] && tpath;  // rbp+0x270
             if (!(dist >= 3.402823466e+38F) && !follow && actor->IsPathing()) {
                 char* mo = *Actor_QMovementControllerNPC((char*)actor);  // rbp+0x90
                 if (mo)
@@ -565,7 +565,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                 char needPath = 1;  // rbp+0x288
                 float spd = 0.0f;  // xmm8
                 const float pi4 = 0.785398185f;  // xmm15 (0x141839e64)
-                if (this->pathingRequest) {
+                if (this->request) {
                     if (Actor_IsWaitingOnPath((Actor*)who) || (((Actor*)who)->IsPathing() && !Actor_GetHadTimeToFindPathErrors((char*)who))) {
                         needPath = 0;
                     } else {
@@ -573,28 +573,28 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                         Pathing_MakePathingLocation_d7410(Pathing_pInstance, &t1, &pos.x, (char*)tgt);
                         bool turned = false;
                         if (tact) {
-                            char* P = (char*)this->pathingRequest;
+                            char* P = (char*)this->request;
                             unsigned char m = ((PathingRequest*)P)->goal.location.clientData & 0xc;
                             if (m == 4) {
                                 V3 s = {0, 0, 0};  // rbp+0x38
                                 IMovementState_GetDirectionAngles(tact + 0xc0, &s.x);
                                 float z = s.z;
-                                Struct_1404703c0_P2* P2 = (Struct_1404703c0_P2*)&this->pathingRequest->goal;
+                                Struct_1404703c0_P2* P2 = (Struct_1404703c0_P2*)&this->request->goal;
                                 float a = BSPathingGoal_GetZAngle((char*)P2, (char*)&P2->unk10);
                                 turned = fabsf(GetShortestAngleDifference(a, z)) > pi4;
                             } else if (m) {
                                 V3 s = {0, 0, 0};  // rbp-0x18
                                 char* o = (char*)&static_cast<ActorState&>(*who);
                                 ((VfP)(*(const ActorState_vtbl**)o)->DoGetEulerAngles)(o, &s);  // class: GUESS (confidence: medium) (read, not recorded)
-                                BSPathingGoal_ComputeTargetAngle((char*)&this->pathingRequest->goal, (char*)&who->data.location, &s.x, 0.0f, &s.x);
+                                BSPathingGoal_ComputeTargetAngle((char*)&this->request->goal, (char*)&who->data.location, &s.x, 0.0f, &s.x);
                                 float z = s.z;
                                 float a = ((VfFi)vt((char*)who, SlotOf(Actor, GetHeading)))((char*)who, 0);
                                 turned = fabsf(GetShortestAngleDifference(z, a)) > pi4;
                             }
                         }
                         needPath = 1;
-                        if (!Actor_DidPathingFail((char*)who) && !turned && BSPathingLocation_IsCloseTo((char*)&this->pathingRequest->goal.location, &t1, near7)) {
-                            char* P = (char*)this->pathingRequest;
+                        if (!Actor_DidPathingFail((char*)who) && !turned && BSPathingLocation_IsCloseTo((char*)&this->request->goal.location, &t1, near7)) {
+                            char* P = (char*)this->request;
                             s64* q1 = (s64*)BSPathingLocation_GetCell(&t1);
                             s64* q2 = (s64*)BSPathingLocation_GetCell((char*)&((PathingRequest*)P)->goal.location.location.x);
                             if (*q2 == *q1) {
@@ -602,7 +602,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                                 if (!follow && tact && ((Actor*)tact)->IsMoving()) {
                                     Tmp30 t2;  // rbp+0x118
                                     Pathing_MakePathingLocation_d71a0(Pathing_pInstance, &t2, (char*)who);
-                                    needPath = BSPathingLocation_IsCloseTo((char*)&this->pathingRequest->goal.location, &t2, inner);
+                                    needPath = BSPathingLocation_IsCloseTo((char*)&this->request->goal.location, &t2, inner);
                                     BSPathingLocation_dtor_b6ab0(&t2);
                                 }
                             }
@@ -613,19 +613,19 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
 
                 // retail +0xb86
                 if (!(!((Actor*)who)->IsMoving() && !(dist > outer * outer) && !follow) && (flag70 || needPath)) {
-                    if (this->requiresLineOfSight[0]) {
+                    if (this->needLOS[0]) {
                         float g = ((Struct_1404703c0_DAT_14209fe58*)Setting_fAIPursueDistanceLineOfSight)->unk08;
                         if (dist > g * g && ta && !actor->RequestLOS(ta, 3)) {
-                            float t = ((Struct_1404703c0_unk00*)ctx->params)->unk30 + *(float*)&this->noLineOfSightTime;
-                            *(float*)&this->noLineOfSightTime = t;
+                            float t = ((Struct_1404703c0_unk00*)ctx->params)->unk30 + *(float*)&this->pursueTimer;
+                            *(float*)&this->pursueTimer = t;
                             if (t >= 30.0f) {
                                 BGSProcessContext_SetNodeFailed((char**)ctx);
-                                *(unsigned*)&this->noLineOfSightTime = 0;
+                                *(unsigned*)&this->pursueTimer = 0;
                                 refRelease(mover);
                                 goto rel_ta;
                             }
                         } else {
-                            *(unsigned*)&this->noLineOfSightTime = 0;
+                            *(unsigned*)&this->pursueTimer = 0;
                         }
                     }
                     if (follow) {
@@ -661,18 +661,18 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                         float dPT = (ey * ey + ex * ex) + ez * ez;
                         float dTA = (fx * fx + fy * fy) + fz * fz;
                         bool ok = false;
-                        if (this->pathingRequest) {
+                        if (this->request) {
                             Tmp30 t3;  // rbp+0x148
                             Pathing_MakePathingLocation_d7410(Pathing_pInstance, &t3, &pos.x, (char*)tgt);
-                            ok = BSPathingLocation_IsCloseTo((char*)&this->pathingRequest->goal.location, &t3, inner);
+                            ok = BSPathingLocation_IsCloseTo((char*)&this->request->goal.location, &t3, inner);
                             BSPathingLocation_dtor_b6ab0(&t3);
                         }
                         if (dTA > outer2 || dTA < inner2 || !ok) {
                             if (dPA < dPT || dTA < inner2) {
                                 actor->StopMoving(1.0f, 0, 0);
-                                PathingRequest* p = this->pathingRequest;
+                                PathingRequest* p = this->request;
                                 if (p) {
-                                    this->pathingRequest = 0;
+                                    this->request = 0;
                                     niRelease((char*)p);
                                 }
                             } else if (!BGSProcedureBase_MountOrDismountHorse((char**)ctx, forceFlag)) {
@@ -715,7 +715,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                                     niAddRef(R);
                                     okp = Actor_SetPathfindingGoal_a56b0(actor, &tmp2);
                                     niReleaseN(tmp2);
-                                    niAssignNN((char**)&this->pathingRequest, R);
+                                    niAssignNN((char**)&this->request, R);
                                     niRelease(R);
                                 }
                                 if (!okp) {
@@ -762,10 +762,10 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                             niAddRef(R);
                             Actor_SetPathfindingGoal_a56b0(actor, &tmp2);
                             niReleaseN(tmp2);
-                            niAssignNN((char**)&this->pathingRequest, R);
+                            niAssignNN((char**)&this->request, R);
                             niRelease(R);
                         }
-                        if (!this->pathingRequest)
+                        if (!this->request)
                             goto L1534;
                     }
                 L113b:

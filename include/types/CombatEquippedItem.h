@@ -13,7 +13,7 @@ struct CombatEquippedItem {
     SKD_METHOD void* SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */); // sub_140823950
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
+    void* item;                              // 00  // src: FO4_PDB (confidence: high) CombatEquippedItem::spItem (counted item pointer loaded and stored as in FO4 LoadGame)
     unsigned char equippedTimeStamp[0x8];    // 08  // src: FO4_PDB (confidence: medium) (CombatEquippedItem::fEquippedTimeStamp)
 };
 static_assert(offsetof(CombatEquippedItem, equippedTimeStamp) == 0x8, "CombatEquippedItem layout");

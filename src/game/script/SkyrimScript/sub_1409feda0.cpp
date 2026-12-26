@@ -256,13 +256,13 @@ __forceinline void PlacePile(TESObjectREFR* actor, void* pileBase) {
 extern "C" unsigned long long* sub_1409feda0(SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor* call, unsigned long long* result) {
     using namespace ash_pile;
     ReferencePointer actor;
-    sub_14018ff80(&call->refHandle, (char**)&actor.p);
+    sub_14018ff80(&call->targetActorHandle, (char**)&actor.p);
     if (!actor.p)
         ((BSScript__IVirtualMachine*)call->vm)->PostErrorToLogger_2("Cannot turn a None actor into an ash pile", call->stackID, kError);  // class: GUESS (confidence: medium) (read, not recorded)
-    else if (!call->ashPileForm)
+    else if (!call->ashObject)
         SkyrimScript_LogFormError((char*)actor.p, "Cannot replace the actor with a None ash pile", call->vm, call->stackID, kError);
     else
-        PlacePile(actor.p, call->ashPileForm);
+        PlacePile(actor.p, call->ashObject);
     void* const none = BSScript_GetNoneVariable();
     result[0] = 0;
     ((Struct_Arr_data_2*)result)->unk08 = 0;

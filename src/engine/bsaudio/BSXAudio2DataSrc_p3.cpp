@@ -46,17 +46,17 @@ BSXAudio2DataSrc* BSXAudio2DataSrc::Construct() {
     *(uint64_t*)&this->_refCount = 0;
     this->stream = 0;
     *(void***)this = vtbl_141a216b0;
-    this->externalLoad = 0;
-    this->waveFormat = &this->format;  // this-referential list head pointing at the inline buffer at +0x20
-    *(uint64_t*)&this->dataOffset = 0;
-    *(uint64_t*)&this->seekTableOffset = 0;
+    this->extPayload = 0;
+    this->riffDataFormatData = &this->format;  // this-referential list head pointing at the inline buffer at +0x20
+    *(uint64_t*)&this->riffDataDataIndex = 0;
+    *(uint64_t*)&this->riffDataDpdsIndex = 0;
     this->loopRange = 0;
     *(uint32_t*)&this->headerFlags = 0;  // one dword store: headerFlags and the 3 pad bytes after it
-    this->unk80 = 0;
-    this->audioBufferSize = 0;
-    this->audioBuffer = 0;
-    *(uint64_t*)&this->unk98 = 0;
-    this->unkA0 = 0;
+    this->asyncBufferResultOffset = 0;
+    this->asyncBufferBufferSize = 0;
+    this->asyncBufferPacketBuffer = 0;
+    *(uint64_t*)&this->asyncBufferDataRequestSize = 0;
+    this->asyncBufferDataStart = 0;
     this->decodedPacketCumulativeBytes = 0;
     this->audioBytes = 0;
     this->audioData = 0;
@@ -96,11 +96,11 @@ void BSXAudio2DataSrc::Destruct() {
                     ((PolymorphicObject*)inner)->DeletingDtor(1);
             }
         }
-        Struct_140cdb5a0_owner* owner = (Struct_140cdb5a0_owner*)(void*)this->externalLoad;  // src: GUESS (low)
+        Struct_140cdb5a0_owner* owner = (Struct_140cdb5a0_owner*)(void*)this->extPayload;  // src: GUESS (low)
         if (owner) {
             _InterlockedDecrement((volatile long*)owner);
         } else {
-            char* mem = (char*)(void*)this->audioBuffer;  // src: GUESS (low)
+            char* mem = (char*)(void*)this->asyncBufferPacketBuffer;  // src: GUESS (low)
             if (mem) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -154,12 +154,12 @@ void BSXAudio2DataSrc::GetLoopRange(unsigned* outLoopStart /* src: GUESS (medium
             *outLoopEnd = this->sourceBytes / (unsigned)this->format.unk0C;
             return;
         case 0x161: {
-            unsigned packetBytes = ((unsigned*)this->decodedPacketCumulativeBytes)[this->seekTableEntryCount - 1];  // src: GUESS (low)
+            unsigned packetBytes = ((unsigned*)this->decodedPacketCumulativeBytes)[this->riffDataDpdsPackets - 1];  // src: GUESS (low)
             *outLoopEnd = (packetBytes << 3) / ((unsigned)this->format.unk02 * (unsigned)this->format.unk0E);
             return;
         }
         case 0x166:
-            *outLoopEnd = this->xmaTotalSamples;
+            *outLoopEnd = this->xa2FormatData1;
             return;
         default:
             *outLoopEnd = 0;
@@ -181,14 +181,14 @@ uint32_t BSXAudio2DataSrc::GetTotalSamples() {
         return (const uint32_t)this->sourceBytes /
                (const uint16_t)this->format.unk0C;
     case 0x161: {
-        uint32_t idx = (const uint32_t)this->seekTableEntryCount - 1;  // src: GUESS (medium) // stored index is 1-based
+        uint32_t idx = (const uint32_t)this->riffDataDpdsPackets - 1;  // src: GUESS (medium) // stored index is 1-based
         const uint32_t* table = (const uint32_t* const)this->decodedPacketCumulativeBytes;  // src: GUESS (medium)
         uint32_t denom = static_cast<uint32_t>((const uint16_t)this->format.unk0E) *
                          static_cast<uint32_t>((const uint16_t)this->format.unk02);  // src: GUESS (low)
         return (table[idx] << 3) / denom;
     }
     case 0x166:
-        return this->xmaTotalSamples;
+        return this->xa2FormatData1;
     default:
         return 0;
     }
@@ -204,7 +204,7 @@ uint32_t BSXAudio2DataSrc::GetPlayBegin() {
     case 0x161:
         return 0;
     case 0x166:
-        return this->xmaPlayBegin;
+        return this->xa2FormatPlayBegin;
     default:
         return 0;
     }

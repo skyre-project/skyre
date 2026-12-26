@@ -54,30 +54,30 @@ struct BGSProcedureSandboxExecState : public BGSTypedItem {
     clib::BSTArray<void> potentialTargets;    // 10  BSTArray<void>  // src: FO4_PDB +0x10 (old: unk10)
     IAIWorldLocation* location;               // 28  (run time: IAIWorldLocation)  // src: FO4_PDB +0x28 (old: unk28)
     PathingRequest* pathRequest;              // 30  (run time: PathingRequest)  // src: FO4_PDB (confidence: high) BGSProcedureSandboxExecState::spPathRequest (old: pathingRequest)
-    uint32_t flags;                           // 38  std::uint32_t  // src: GUESS (confidence: medium) +0x38 (old: unk38)
+    uint32_t bitFlag;                         // 38  std::uint32_t  // src: FO4_PDB (confidence: high) BGSProcedureSandboxExecState::uiBitFlag (same bits tested for bed and chair in ShouldPickNewProcedure)
     int32_t procedure;                        // 3C  std::int32_t  // src: FO4_PDB (confidence: high) BGSProcedureSandboxExecState::eProcedure (old: unk3C)
     IProcedureTreeExecState* procedureExecState; // 40  (run time: IProcedureTreeExecState)  // src: FO4_PDB +0x40 (old: unk40)
-    uint64_t packageDataRef;                  // 48  std::uint64_t  // src: GUESS (confidence: high) +0x48 (old: unk48)
+    uint64_t targetWrapper;                   // 48  std::uint64_t  // src: FO4_PDB (confidence: high) BGSProcedureSandboxExecState::TargetWrapper (embedded wrapper passed to InitSit and InitSleep)
     uint64_t unk50;                           // 50  std::uint64_t
-    uint64_t unk58;                           // 58  std::uint64_t
-    void* packageTarget;                      // 60  // src: GUESS (confidence: high) (receives the target type and the current target ref handle)
+    uint64_t targetWrapperNameAndFlags;       // 58  std::uint64_t  // src: FO4_PDB (confidence: medium) BGSProcedureSandboxExecState::TargetWrapper.NameAndFlags (word inside the embedded wrapper before its target pointer; same position)
+    void* targetWrapperPointer;               // 60  // src: FO4_PDB (confidence: high) BGSProcedureSandboxExecState::TargetWrapper.Pointer (target whose type is set in InitLoadGame and SetProcedureAndTarget)
     float procedureDuration;                  // 68  // src: FO4_PDB (confidence: medium) BGSProcedureSandboxExecState::fProcedureDuration (old: unk68)
     uint32_t centerRefHandle;                 // 6C  std::uint32_t  // src: GUESS (confidence: medium) (ref the search area is moved onto; advanced to the linked ref of a patrol)
     float lastTimeChanged;                    // 70  // src: FO4_PDB (confidence: high) BGSProcedureSandboxExecState::fLastTimeChanged (old: unk70)
-    float locationWaitEndTime;                // 74  // src: GUESS (confidence: high) (patrol idle time plus now; next location only once it has passed)
-    float nextScanTime;                       // 78  // src: GUESS (confidence: high) (world is scanned again once the timer passes it; set to now plus a random delay)
-    uint8_t unk7C[4];                         // 7C  std::uint8_t [0x4]
+    float nextTimeToChangeLocations;          // 74  // src: FO4_PDB (confidence: high) BGSProcedureSandboxExecState::NextTimeToChangeLocations (next location only after this time passes in MoveToNextLocation)
+    float nextTimeToScanWorld;                // 78  // src: FO4_PDB (confidence: high) BGSProcedureSandboxExecState::NextTimeToScanWorld (reset to lowest float when the current target is dropped in both games)
+    uint8_t idleMarkers[4];                   // 7C  std::uint8_t [0x4]  // src: FO4_PDB (confidence: high) BGSProcedureSandboxExecState::iIdleMarkers (four bytes saved between the wander flag and the target marker)
     uint32_t currentTargetObjectHandle;       // 80  std::uint32_t  // src: FO4_PDB +0x80 (old: unk80)
     uint8_t currentTargetMarker;              // 84  std::uint8_t  // src: FO4_PDB +0x84 (old: unk84)
     unsigned char _pad_85[0x3];
-    uint32_t previousTargetObjectHandle;      // 88  std::uint32_t  // src: GUESS (confidence: high) (copy of the current target handle taken before a switch, restored from it)
+    uint32_t prevTargetObjectHandle;          // 88  std::uint32_t  // src: FO4_PDB (confidence: high) BGSProcedureSandboxExecState::hPrevTargetObject (second target handle saved and cleared together with the current one)
     uint32_t activityStartDay;                // 8C  std::uint32_t  // src: FO4_PDB +0x8C (old: unk8C)
     float activityStartHour;                  // 90  // src: FO4_PDB +0x90 (old: unk90)
     float activityDuration;                   // 94  // src: FO4_PDB +0x94 (old: unk94)
     float energy;                             // 98  // src: FO4_PDB +0x98 (old: unk98)
     uint32_t minWanderDist;                   // 9C  std::uint32_t  // src: FO4_PDB +0x9C (old: unk9C)
     uint32_t activity;                        // A0  std::uint32_t  // src: FO4_PDB +0xA0 (old: unkA0)
-    uint8_t procedureWeights;                 // A4  std::uint8_t  // src: GUESS (confidence: high) (per procedure bytes copied into the selection weights; bumped after a switch)
+    uint8_t procedureWeight;                  // A4  std::uint8_t  // src: FO4_PDB (confidence: high) BGSProcedureSandboxExecState::ucProcedureWeight (seven weight bytes started at 128 and saved as one block)
     uint8_t eatWeight;                        // A5  std::uint8_t  // src: GUESS (confidence: medium) (second of seven package weights, indexed by procedure number; 1 is eat)
     uint8_t stayWeight;                       // A6  std::uint8_t  // src: GUESS (confidence: medium) (third of seven package weights, indexed by procedure number; 2 is stay)
     uint8_t furnitureWeight;                  // A7  std::uint8_t  // src: GUESS (confidence: medium) (fourth of seven package weights, indexed by procedure number; 3 is furniture)
@@ -86,9 +86,9 @@ struct BGSProcedureSandboxExecState : public BGSTypedItem {
     uint8_t unkAA;                            // AA  std::uint8_t
     uint8_t started;                          // AB  std::uint8_t  // src: FO4_PDB (confidence: medium) BGSProcedureSandboxExecState::bStarted (old: unkAB)
     uint8_t shouldPickNewProcedure;           // AC  std::uint8_t  // src: FO4_PDB (confidence: medium) BGSProcedureSandboxExecState::bShouldPickNewProcedure (old: unkAC)
-    uint8_t hasChairTarget;                   // AD  std::uint8_t  // src: GUESS (confidence: medium) (set when a sittable furniture is added; used for activities 1 to 3)
-    uint8_t hasBedTarget;                     // AE  std::uint8_t  // src: GUESS (confidence: medium) (set when furniture that can be slept on is added to the targets)
-    uint8_t unkAF[1];                         // AF  std::uint8_t [0x1]
+    uint8_t chair;                            // AD  std::uint8_t  // src: FO4_PDB (confidence: high) BGSProcedureSandboxExecState::bChair (first flag saved after the pick new procedure flag, same tests)
+    uint8_t bed;                              // AE  std::uint8_t  // src: FO4_PDB (confidence: high) BGSProcedureSandboxExecState::bBed (second flag in the same save order, same tests)
+    uint8_t wanderPreferred[1];               // AF  std::uint8_t [0x1]  // src: FO4_PDB (confidence: high) BGSProcedureSandboxExecState::bWanderPreferred (third flag, passed on in InitActorLocation in both games)
     uint8_t mightHaveNextLocation;            // B0  std::uint8_t  // src: FO4_PDB (confidence: medium) BGSProcedureSandboxExecState::bMightHaveNextLocation (old: unkB0)
     uint8_t reservationWasStolen;             // B1  std::uint8_t  // src: FO4_PDB (confidence: high) BGSProcedureSandboxExecState::bReservationWasStolen (old: unkB1)
     unsigned char _pad_B2[0x6];
@@ -126,29 +126,29 @@ static_assert(offsetof(BGSProcedureSandboxExecState, state) == 0x08, "BGSProcedu
 static_assert(offsetof(BGSProcedureSandboxExecState, potentialTargets) == 0x10, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, location) == 0x28, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, pathRequest) == 0x30, "BGSProcedureSandboxExecState layout");
-static_assert(offsetof(BGSProcedureSandboxExecState, flags) == 0x38, "BGSProcedureSandboxExecState layout");
+static_assert(offsetof(BGSProcedureSandboxExecState, bitFlag) == 0x38, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, procedure) == 0x3C, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, procedureExecState) == 0x40, "BGSProcedureSandboxExecState layout");
-static_assert(offsetof(BGSProcedureSandboxExecState, packageDataRef) == 0x48, "BGSProcedureSandboxExecState layout");
+static_assert(offsetof(BGSProcedureSandboxExecState, targetWrapper) == 0x48, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, unk50) == 0x50, "BGSProcedureSandboxExecState layout");
-static_assert(offsetof(BGSProcedureSandboxExecState, unk58) == 0x58, "BGSProcedureSandboxExecState layout");
-static_assert(offsetof(BGSProcedureSandboxExecState, packageTarget) == 0x60, "BGSProcedureSandboxExecState layout");
+static_assert(offsetof(BGSProcedureSandboxExecState, targetWrapperNameAndFlags) == 0x58, "BGSProcedureSandboxExecState layout");
+static_assert(offsetof(BGSProcedureSandboxExecState, targetWrapperPointer) == 0x60, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, procedureDuration) == 0x68, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, centerRefHandle) == 0x6C, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, lastTimeChanged) == 0x70, "BGSProcedureSandboxExecState layout");
-static_assert(offsetof(BGSProcedureSandboxExecState, locationWaitEndTime) == 0x74, "BGSProcedureSandboxExecState layout");
-static_assert(offsetof(BGSProcedureSandboxExecState, nextScanTime) == 0x78, "BGSProcedureSandboxExecState layout");
-static_assert(offsetof(BGSProcedureSandboxExecState, unk7C) == 0x7C, "BGSProcedureSandboxExecState layout");
+static_assert(offsetof(BGSProcedureSandboxExecState, nextTimeToChangeLocations) == 0x74, "BGSProcedureSandboxExecState layout");
+static_assert(offsetof(BGSProcedureSandboxExecState, nextTimeToScanWorld) == 0x78, "BGSProcedureSandboxExecState layout");
+static_assert(offsetof(BGSProcedureSandboxExecState, idleMarkers) == 0x7C, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, currentTargetObjectHandle) == 0x80, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, currentTargetMarker) == 0x84, "BGSProcedureSandboxExecState layout");
-static_assert(offsetof(BGSProcedureSandboxExecState, previousTargetObjectHandle) == 0x88, "BGSProcedureSandboxExecState layout");
+static_assert(offsetof(BGSProcedureSandboxExecState, prevTargetObjectHandle) == 0x88, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, activityStartDay) == 0x8C, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, activityStartHour) == 0x90, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, activityDuration) == 0x94, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, energy) == 0x98, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, minWanderDist) == 0x9C, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, activity) == 0xA0, "BGSProcedureSandboxExecState layout");
-static_assert(offsetof(BGSProcedureSandboxExecState, procedureWeights) == 0xA4, "BGSProcedureSandboxExecState layout");
+static_assert(offsetof(BGSProcedureSandboxExecState, procedureWeight) == 0xA4, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, eatWeight) == 0xA5, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, stayWeight) == 0xA6, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, furnitureWeight) == 0xA7, "BGSProcedureSandboxExecState layout");
@@ -157,8 +157,8 @@ static_assert(offsetof(BGSProcedureSandboxExecState, idleMarkerWeight) == 0xA9, 
 static_assert(offsetof(BGSProcedureSandboxExecState, unkAA) == 0xAA, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, started) == 0xAB, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, shouldPickNewProcedure) == 0xAC, "BGSProcedureSandboxExecState layout");
-static_assert(offsetof(BGSProcedureSandboxExecState, hasChairTarget) == 0xAD, "BGSProcedureSandboxExecState layout");
-static_assert(offsetof(BGSProcedureSandboxExecState, hasBedTarget) == 0xAE, "BGSProcedureSandboxExecState layout");
-static_assert(offsetof(BGSProcedureSandboxExecState, unkAF) == 0xAF, "BGSProcedureSandboxExecState layout");
+static_assert(offsetof(BGSProcedureSandboxExecState, chair) == 0xAD, "BGSProcedureSandboxExecState layout");
+static_assert(offsetof(BGSProcedureSandboxExecState, bed) == 0xAE, "BGSProcedureSandboxExecState layout");
+static_assert(offsetof(BGSProcedureSandboxExecState, wanderPreferred) == 0xAF, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, mightHaveNextLocation) == 0xB0, "BGSProcedureSandboxExecState layout");
 static_assert(offsetof(BGSProcedureSandboxExecState, reservationWasStolen) == 0xB1, "BGSProcedureSandboxExecState layout");

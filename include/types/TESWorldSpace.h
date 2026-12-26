@@ -157,7 +157,7 @@ struct TESWorldSpace : public TESForm, public TESFullName, public TESModel {
     BGSMusicType* musicType;                  // 1B8
     clib::NiPoint2 minimumCoords;             // 1C0  NiPoint2
     clib::NiPoint2 maximumCoords;             // 1C8  NiPoint2
-    clib::BSTScatterTable offsetDataMap;      // 1D0  BSTHashMap<UnkKey, UnkValue>  // src: GUESS (confidence: high) (hash map used by GetOffsetData, CreateOffsetData and FreeOffsetData)
+    clib::BSTScatterTable offsetDataMap;      // 1D0  BSTHashMap<UnkKey, UnkValue>  // src: FO4_PDB (confidence: high) TESWorldSpace::OffsetDataMap (map searched, filled and freed by the three offset data functions)
     clib::BSString editorID;                  // 200  BSString
     float defaultLandHeight;                  // 210
     float defaultWaterHeight;                 // 214

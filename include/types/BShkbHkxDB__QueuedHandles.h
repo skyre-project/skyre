@@ -49,8 +49,8 @@ struct BShkbHkxDB__QueuedHandles : public BSQueuedResourceCollection {
 
     // flat union member was: const BShkbHkxDB__QueuedHandles_vtbl* vtbl;   // classhdr: vtable access
 
-    uint64_t unk88;                           // 88  std::uint64_t
-    uint64_t unk90;                           // 90  std::uint64_t
+    uint64_t arg;                             // 88  std::uint64_t  // src: FO4_PDB (confidence: medium) QueuedHandles::pArg (first of the two trailing values cleared by the constructor, as in FO4)
+    uint64_t callback;                        // 90  std::uint64_t  // src: FO4_PDB (confidence: medium) QueuedHandles::pCallback (second of the two trailing values cleared by the constructor)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BShkbHkxDB__QueuedHandles* QueuedHandles(void* ctorArg2 /* src: GUESS (low) */, QueuedFile* ctorArg3 /* src: GUESS (low) */); // sub_140bc5560
@@ -79,5 +79,5 @@ static_assert(offsetof(BShkbHkxDB__QueuedHandles, entryData) == 0x60, "BShkbHkxD
 static_assert(offsetof(BShkbHkxDB__QueuedHandles, unk70) == 0x70, "BShkbHkxDB__QueuedHandles layout");
 static_assert(offsetof(BShkbHkxDB__QueuedHandles, artObject) == 0x78, "BShkbHkxDB__QueuedHandles layout");
 static_assert(offsetof(BShkbHkxDB__QueuedHandles, unk80) == 0x80, "BShkbHkxDB__QueuedHandles layout");
-static_assert(offsetof(BShkbHkxDB__QueuedHandles, unk88) == 0x88, "BShkbHkxDB__QueuedHandles layout");
-static_assert(offsetof(BShkbHkxDB__QueuedHandles, unk90) == 0x90, "BShkbHkxDB__QueuedHandles layout");
+static_assert(offsetof(BShkbHkxDB__QueuedHandles, arg) == 0x88, "BShkbHkxDB__QueuedHandles layout");
+static_assert(offsetof(BShkbHkxDB__QueuedHandles, callback) == 0x90, "BShkbHkxDB__QueuedHandles layout");

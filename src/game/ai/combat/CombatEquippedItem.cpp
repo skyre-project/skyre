@@ -29,11 +29,11 @@ void* CombatEquippedItem::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name s
     SKD_FN(140823990);
     CombatEquippedItem* slot /* src: GUESS (medium) */ = this;
     CombatProjectileAimController* newObj = sub_140855090(apLoadGameBuffer);  // src: GUESS (medium) resolved object to store
-    NiRefObject* oldObj = (NiRefObject*)slot->unk00;  // src: GUESS (medium) previously held object
-    if (slot->unk00 != (void*)newObj) {
+    NiRefObject* oldObj = (NiRefObject*)slot->item;  // src: GUESS (medium) previously held object
+    if (slot->item != (void*)newObj) {
         if (newObj)
             _InterlockedIncrement((volatile long*)(&newObj->_refCount));
-        slot->unk00 = newObj;
+        slot->item = newObj;
         // Release the old reference; destroy via vtable slot 1 when count hits zero.
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
             oldObj->DeleteThis();

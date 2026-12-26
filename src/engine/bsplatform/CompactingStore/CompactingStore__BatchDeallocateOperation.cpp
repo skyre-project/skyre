@@ -44,15 +44,15 @@ void* CompactingStore__BatchDeallocateOperation::BatchDeallocateOperation() {
     CompactingStore__BatchDeallocateOperation* self /* src: GUESS (high) */ = this;
     CompactingStore__BatchDeallocateOperation* fields = self;  // src: GUESS (medium) byte view for offset-based field init
     MemoryManager_GetThreadScrapHeap_e3f00(self);  // src: GUESS (low)
-    fields->unk08 = 0;
-    fields->unk10 = &fields->unk08;  // self-linked list head
-    fields->unk18 = 0;
-    fields->unk20 = 0;
-    fields->unk28 = 0;
-    fields->unk30 = 0;
-    fields->unk38 = 0;
+    fields->handleArenaHead = 0;
+    fields->handleArenaTail = &fields->handleArenaHead;  // self-linked list head
+    fields->handleArenaCurr = 0;
+    fields->handleArenaAvail = 0;
+    fields->handleArenaCurrAddPos = 0;
+    fields->handleArenaCurrHeadPos = 0;
+    fields->handleArenaSize = 0;
     fields->store = 0;
-    fields->unk48 = 0;
+    fields->track = 0;
     fields->unk50 = 0;
     return self;  // src: GUESS (low)
 }

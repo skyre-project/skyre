@@ -79,7 +79,7 @@ static_assert(offsetof(MemoryHeap, criticalSection) == 0x08, "MemoryHeap layout"
 static_assert(offsetof(MemoryHeap, name) == 0x30, "MemoryHeap layout");
 static_assert(offsetof(MemoryHeap, minFreeBlockSize) == 0x38, "MemoryHeap layout");
 static_assert(offsetof(MemoryHeap, pageSize) == 0x40, "MemoryHeap layout");
-static_assert(offsetof(MemoryHeap, unk44) == 0x44, "MemoryHeap layout");
+static_assert(offsetof(MemoryHeap, pageSizeFlag) == 0x44, "MemoryHeap layout");
 static_assert(offsetof(MemoryHeap, memHeapSize) == 0x48, "MemoryHeap layout");
 static_assert(offsetof(MemoryHeap, initialSize) == 0x50, "MemoryHeap layout");
 static_assert(offsetof(MemoryHeap, currentSize) == 0x58, "MemoryHeap layout");

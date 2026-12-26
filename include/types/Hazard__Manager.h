@@ -14,6 +14,6 @@ struct Hazard__Manager {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x4];
     unsigned char hazardLock[0xC];           // 04  // src: GUESS (confidence: high) (recursive spin lock taken around Add and Update)
-    unsigned char hazardHandles[0x8];        // 10  // src: GUESS (confidence: high) (Add appends a reference handle once; Update resolves each as a Hazard and prunes)
+    unsigned char listData[0x8];             // 10  // src: FO4_PDB (confidence: high) Manager::listData (handle array that Add searches and appends to in both games)
 };
-static_assert(offsetof(Hazard__Manager, hazardHandles) == 0x10, "Hazard__Manager layout");
+static_assert(offsetof(Hazard__Manager, listData) == 0x10, "Hazard__Manager layout");

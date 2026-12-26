@@ -67,7 +67,7 @@ struct AbstractHeap : public IMemoryHeap {
     char* name;                               // 30
     size_t minFreeBlockSize;                  // 38  std::size_t
     uint32_t pageSize;                        // 40  std::uint32_t
-    uint32_t unk44;                           // 44  std::uint32_t
+    uint32_t pageSizeFlag;                    // 44  std::uint32_t  // src: FO4_PDB (confidence: high) AbstractHeap::iPageSizeFlag (zeroed in the constructor between the same neighbours; rest of layout matches)
     size_t memHeapSize;                       // 48  std::size_t
     size_t initialSize;                       // 50  std::size_t
     size_t currentSize;                       // 58  std::size_t
@@ -109,7 +109,7 @@ static_assert(offsetof(AbstractHeap, criticalSection) == 0x08, "AbstractHeap lay
 static_assert(offsetof(AbstractHeap, name) == 0x30, "AbstractHeap layout");
 static_assert(offsetof(AbstractHeap, minFreeBlockSize) == 0x38, "AbstractHeap layout");
 static_assert(offsetof(AbstractHeap, pageSize) == 0x40, "AbstractHeap layout");
-static_assert(offsetof(AbstractHeap, unk44) == 0x44, "AbstractHeap layout");
+static_assert(offsetof(AbstractHeap, pageSizeFlag) == 0x44, "AbstractHeap layout");
 static_assert(offsetof(AbstractHeap, memHeapSize) == 0x48, "AbstractHeap layout");
 static_assert(offsetof(AbstractHeap, initialSize) == 0x50, "AbstractHeap layout");
 static_assert(offsetof(AbstractHeap, currentSize) == 0x58, "AbstractHeap layout");

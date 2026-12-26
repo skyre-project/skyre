@@ -31,7 +31,7 @@ IAnimationGraphManagerLoadingTask* IAnimationGraphManagerLoadingTask::Construct_
     BShkbHkxDB_QueuedHandles_ctor_c5560((char*)this, id, 0);
     (*(const IAnimationGraphManagerLoadingTask_vtbl**)(this)) = (const IAnimationGraphManagerLoadingTask_vtbl*)vtbl_1418eb2b0;
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = vtbl_1418eb360;
-    char* elem = (char*)&this->projectEntries[0];  // src: GUESS (medium) first of the two 0x118-byte name slots
+    char* elem = (char*)&this->projectFilenames[0];  // src: GUESS (medium) first of the two 0x118-byte name slots
     EHVectorConstructorIterator(elem, 0x118, 2, (void*(__cdecl*)(void*))sub_14019a060, (void(__cdecl*)(void*))QueueData_dtor);
     this->loadState = 0;
     unsigned int n = 2;  // src: GUESS (medium) remaining name count

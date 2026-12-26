@@ -115,10 +115,10 @@ unsigned MovementPathManagerAgentAvoidBox::Update() {
                 MovementUtils_ComputeTimeAndDistanceToStop(v22, spd, &v36, &v58);
             mover = (IMovementState*)this->movementState;
             float t = mover->DoGetMovementWidth();
-            this->boxHalfWidth = (float)(t * 0.5f) * 0.80000001f;
+            this->avoidBoxQueryRadius = (float)(t * 0.5f) * 0.80000001f;
             mover = (IMovementState*)this->movementState;
             t = mover->DoGetMovementHeight();
-            this->unk6C = t * 0.25f;
+            this->avoidBoxQueryHeightOffset = t * 0.25f;
             Struct_14122fb60_follow* follow = (Struct_14122fb60_follow*)&this->unk38;  // follow record // src: GUESS (medium)
             BSPathingLocation_assign(follow, rec56);
             float v40[4];
@@ -126,7 +126,7 @@ unsigned MovementPathManagerAgentAvoidBox::Update() {
             v40[2] = 0.0f;
             mover = (IMovementState*)this->movementState;
             mover->DoGetEulerAngles((clib::NiPoint3*)v40);
-            this->targetHeading = v40[2];
+            this->avoidBoxQueryZAngle = v40[2];
             float v34[4];
             ((long long*)v34)[0] = 0;
             v34[2] = 0.0f;
@@ -171,7 +171,7 @@ unsigned MovementPathManagerAgentAvoidBox::Update() {
                 v46[1] = x7;
                 v46[2] = v60;
                 BSPathingLocation_SetLocation(follow, v46);
-                this->targetHeading = NiPoint3_GetZAngleFromVector(v38);
+                this->avoidBoxQueryZAngle = NiPoint3_GetZAngleFromVector(v38);
                 IMovementQueryPathFollowing_INodeVisitor_dtor((void**)&sj);
             }
             sub_141210b40(*(void**)MovementAvoidBoxManager_pInstance, this->unk20, (const float*)follow, &this->unk78);
@@ -202,14 +202,14 @@ unsigned MovementPathManagerAgentAvoidBox::Update() {
 
     // state 1
     void* resultObj = 0;  // consumed path result object // src: GUESS (medium)
-    if (_InterlockedCompareExchange((volatile long*)&this->queryResultState, -1, 1) == 1) {
+    if (_InterlockedCompareExchange((volatile long*)&this->avoidBoxResultState, -1, 1) == 1) {
         int v32 = this->unk78;
-        void* src = this->queryResultDoor;
+        void* src = this->avoidBoxResultDoor;
         if (src != resultObj) {
             addref((MovementMessage*)src);
             resultObj = src;
         }
-        _InterlockedExchange((volatile long*)&this->queryResultState, 0);
+        _InterlockedExchange((volatile long*)&this->avoidBoxResultState, 0);
         if (v32 != 1) {
             result = 1;
             if (*bAvoidBoxTriggersFailure_Pathfinding)
@@ -218,8 +218,8 @@ unsigned MovementPathManagerAgentAvoidBox::Update() {
         this->state = 0;
         if (v32 != 1 && resultObj && !((BSPathingDoor*)resultObj)->IsClosing() &&
             !((BSPathingCell*)resultObj)->QAttached()) {
-            if (((BSPathingDoor*)resultObj)->IsClosed() && this->canActivateDoors) {
-                PathingLockData* a0 = this->pathingLockData;
+            if (((BSPathingDoor*)resultObj)->IsClosed() && this->canOpenDoors) {
+                PathingLockData* a0 = this->lockData;
                 if (!a0 || a0->CanTraverse_3(&resultObj)) {
                     void* v37 = 0;
                     char r = ((BSPathingDoor*)resultObj)->GetOtherSideDoor(&v37);

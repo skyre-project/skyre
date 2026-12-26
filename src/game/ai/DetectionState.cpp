@@ -44,7 +44,7 @@ void* DetectionState::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) 
     sub_140639f00_w5((char*)stream, &this->losValue, 1u, 1u, zero);
     sub_140639f00_w5((char*)stream, &this->lastSeenLocation, 0xCu, zero + 4, zero);
     sub_140639f00_w5((char*)stream, &this->lastDetectedLocation, 0xCu, zero + 4, zero);
-    sub_140639f00_w5((char*)stream, &this->lastNoticedLocation, 0xCu, zero + 4, zero);
+    sub_140639f00_w5((char*)stream, &this->detectedEventLocationX, 0xCu, zero + 4, zero);
     // +0x18/+0x28/+0x38 are passed as sub-object addresses, not scalar reads
     AITimeStamp_SaveGame(&this->last360LOSTimeStamp, stream);
     AITimeStamp_SaveGame(&this->lastDetectedTimeStamp, stream);
@@ -63,7 +63,7 @@ void DetectionState::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (medium) *
     buffer->LoadDataEndian(&this->losValue, 1);
     buffer->LoadDataEndian(&this->lastSeenLocation, 0xC);
     buffer->LoadDataEndian(&this->lastDetectedLocation, 0xC);
-    buffer->LoadDataEndian(&this->lastNoticedLocation, 0xC);
+    buffer->LoadDataEndian(&this->detectedEventLocationX, 0xC);
     AITimeStamp_LoadGame(&this->last360LOSTimeStamp, buffer);
     AITimeStamp_LoadGame(&this->lastDetectedTimeStamp, buffer);
     AITimeStamp_LoadGame(&this->detectionRunTimeStamp, buffer);
@@ -94,9 +94,9 @@ DetectionState* DetectionState::Construct_1407c6510() {
     this->lastDetectedLocation.y = g_HighProcessData_ctor_float;
     this->lastDetectedLocation.z = g_HighProcessData_ctor_float_2;
     *(unsigned int*)&this->detectionRunTimeStamp = 0xFF7FFFFFu;
-    this->lastNoticedLocation.x = NiPoint3_ZERO;
-    this->lastNoticedLocation.y = g_HighProcessData_ctor_float;
-    this->lastNoticedLocation.z = g_HighProcessData_ctor_float_2;
+    this->detectedEventLocationX.x = NiPoint3_ZERO;
+    this->detectedEventLocationX.y = g_HighProcessData_ctor_float;
+    this->detectedEventLocationX.z = g_HighProcessData_ctor_float_2;
     return this;  // src: GUESS (low)
 }
 
@@ -120,10 +120,10 @@ unsigned long long DetectionState::SetState(int detection /* src: GUESS (medium)
     }
     if (detection <= 0) {
         if (detection == 0) {
-            *(unsigned int*)&this->lastNoticedLocation.x = pos1[0];
-            *(unsigned int*)&this->lastNoticedLocation.y = pos1[1];
+            *(unsigned int*)&this->detectedEventLocationX.x = pos1[0];
+            *(unsigned int*)&this->detectedEventLocationX.y = pos1[1];
             result = pos1[2];
-            *(unsigned int*)&this->lastNoticedLocation.z = result;
+            *(unsigned int*)&this->detectedEventLocationX.z = result;
         }
         this->detectionRunTimeStamp = AITimer_fTimer;
     } else {
@@ -157,9 +157,9 @@ void DetectionState::Reset() {
     this->lastDetectedLocation.x = NiPoint3_ZERO;
     this->lastDetectedLocation.y = g_HighProcessData_ctor_float;
     this->lastDetectedLocation.z = g_HighProcessData_ctor_float_2;
-    this->lastNoticedLocation.x = NiPoint3_ZERO;
-    this->lastNoticedLocation.y = g_HighProcessData_ctor_float;
-    this->lastNoticedLocation.z = g_HighProcessData_ctor_float_2;
+    this->detectedEventLocationX.x = NiPoint3_ZERO;
+    this->detectedEventLocationX.y = g_HighProcessData_ctor_float;
+    this->detectedEventLocationX.z = g_HighProcessData_ctor_float_2;
 }
 
 // sub_1407c6760  name: DetectionState::CopyFrom  // src: GUESS (confidence: low) (DetectionState type in source header; copies every field from a2 into self; no vtable or callers named)

@@ -9,9 +9,9 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
 extern "C" char* sub_1415713c0(BSDynamicLines* self /* src: GUESS (medium) */) {
     unsigned long tid = GetCurrentThreadId();  // src: GUESS (medium)
-    volatile long* count = (volatile long*)&self->lockCount;  // src: GUESS (medium)
+    volatile long* count = (volatile long*)&self->dynamicDataAccessSpinLockLockCount;  // src: GUESS (medium)
     _mm_lfence();
-    if (self->lockOwningThread == tid) {
+    if (self->dynamicDataAccessSpinLock == tid) {
         _InterlockedIncrement(count);
         return (char*)self->dynamicData;
     }
@@ -36,7 +36,7 @@ extern "C" char* sub_1415713c0(BSDynamicLines* self /* src: GUESS (medium) */) {
     locked:
         _mm_lfence();
     }
-    self->lockOwningThread = tid;
+    self->dynamicDataAccessSpinLock = tid;
     _mm_sfence();
     return (char*)self->dynamicData;
 }

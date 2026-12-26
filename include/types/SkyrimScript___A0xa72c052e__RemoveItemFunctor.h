@@ -17,7 +17,7 @@ struct SkyrimScript___A0xa72c052e__RemoveItemFunctor {
 
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t stackID;                         // 0C  VMStackID
-    uint8_t containerHandle[4];               // 10  std::uint8_t [0x4]  // src: GUESS (confidence: high) (resolved to the container the item is removed from)
+    uint8_t containerHandle[4];               // 10  std::uint8_t [0x4]  // src: FO4_PDB (confidence: medium) RemoveItemFunctor::hContainer (resolved to the container the item is removed from)
     uint8_t destContainerHandle[4];           // 14  std::uint8_t [0x4]  // src: GUESS (confidence: high) (resolved and passed to RemoveItem as the destination container)
     uint32_t itemFormID;                      // 18  std::uint32_t  // src: GUESS (confidence: high) (passed to GetFormByNumericID to find the item to remove)
     uint32_t count;                           // 1C  std::uint32_t  // src: COMMUNITY +0x1C (old: unk1C)

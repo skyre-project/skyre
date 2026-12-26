@@ -61,7 +61,7 @@ extern "C" char DAT_141abca10[];
 
 // sub_14120aac0  name: PathSmootherRayCastUsePreferredTris::CheckSegmentAgainstNavMesh  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of IPathSmootherRayCast; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // Runs the probe CombatNavmeshSearch::WalkStraightPathWithCost (sub_14120b9c0) on src (point at +0x18..0x20, slot index at +8) and, on success, writes src's accumulated offset (struct
-// field +0x24) plus the distance from src's point to dst's point (scaled by self->preferredTriCostMult when src's slot has flag 0x40) to *outDist; 0 on failure.
+// field +0x24) plus the distance from src's point to dst's point (scaled by self->paramsPreferredCostMultiplier when src's slot has flag 0x40) to *outDist; 0 on failure.
 unsigned int PathSmootherRayCastUsePreferredTris::CheckSegmentAgainstNavMesh(char* src /* src: GUESS (medium) */, long long ctx /* src: GUESS (low) */, NavmeshPathPoint* dst__p /* src: GUESS (medium) */, float* outDist /* src: GUESS (medium) */) {
     NavmeshPathPoint* dst = dst__p;
     SKD_FN(14120aac0);
@@ -76,7 +76,7 @@ unsigned int PathSmootherRayCastUsePreferredTris::CheckSegmentAgainstNavMesh(cha
     probe.y = ((Struct_14120aac0_src*)src)->unk1C;
     probe.z = ((Struct_14120aac0_src*)src)->unk20;
     probeArgs.a3 = ctx;
-    probe.scale = this->preferredTriCostMult;
+    probe.scale = this->paramsPreferredCostMultiplier;
     probeArgs.a2 = src;
     probe.flags = flagBytes;
     probe.outBuf = &outSlot;

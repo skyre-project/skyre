@@ -271,9 +271,9 @@ void* BGSSaveLoadChangesMap::Construct_140613000() {
     BGSSaveLoadChangesMap* self = obj;  // src: GUESS (medium)
     (*(unsigned long long*)&self->unk0C) = 0;
     self->unk14 = 0;
-    self->chainTerminator = BSTScatterTableKernel_QTerminatorAddr_deadbeef_9;
-    self->unk28 = 0;
-    MemberInit init((unsigned int*)&self->mapLock);  // src: GUESS (medium)
+    self->terminator = BSTScatterTableKernel_QTerminatorAddr_deadbeef_9;
+    self->table = 0;
+    MemberInit init((unsigned int*)&self->rwLock);  // src: GUESS (medium)
     return self;
 }
 

@@ -10,7 +10,7 @@ extern "C" unsigned char MagicSystem_CheckBoundItemEffects(const Effect* a, cons
 extern "C" unsigned int sub_1406da680(_A0xf43600f6__CanCastWornEnchantmentVisitor* self /* src: GUESS (high) */, ActiveEffect* other /* src: GUESS (low) */) {
     // Flag 0x100 at other+0x7C gates the callee check.
     if (other && (other->flags & 0x100) != 0 &&
-        MagicSystem_CheckBoundItemEffects((const Effect*)self->unk08, other->effect)) {
+        MagicSystem_CheckBoundItemEffects((const Effect*)self->toEquip, other->effect)) {
         self->unk10 = 0;
         return 0;
     }

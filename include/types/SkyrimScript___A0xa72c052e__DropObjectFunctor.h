@@ -18,8 +18,8 @@ struct SkyrimScript___A0xa72c052e__DropObjectFunctor {
 
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t stackID;                         // 0C  VMStackID
-    uint8_t containerHandle[4];               // 10  std::uint8_t [0x4]  // src: GUESS (confidence: high) (resolved to the reference that the item is removed from to drop it)
-    uint32_t itemFormID;                      // 14  std::uint32_t  // src: GUESS (confidence: high) (looked up as the form of the item that is dropped)
+    uint8_t dropperHandle[4];                 // 10  std::uint8_t [0x4]  // src: FO4_PDB (confidence: medium) DropObjectFunctor::hkDropper (reference the item is removed from to drop it)
+    uint32_t itemToDropFormID;                // 14  std::uint32_t  // src: FO4_PDB (confidence: medium) DropObjectFunctor::uiItemToDropFormID (form ID of the item that is dropped)
     uint32_t count;                           // 18  std::uint32_t  // src: COMMUNITY +0x18 (old: unk18)
     unsigned char _pad_1C[0x4];
     void* vm;                                 // 20  // src: EXE +0x20 (old: unk20)
@@ -34,7 +34,7 @@ struct SkyrimScript___A0xa72c052e__DropObjectFunctor {
 static_assert(sizeof(SkyrimScript___A0xa72c052e__DropObjectFunctor) == 0x28, "SkyrimScript___A0xa72c052e__DropObjectFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__DropObjectFunctor, _refCount) == 0x08, "SkyrimScript___A0xa72c052e__DropObjectFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__DropObjectFunctor, stackID) == 0x0C, "SkyrimScript___A0xa72c052e__DropObjectFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__DropObjectFunctor, containerHandle) == 0x10, "SkyrimScript___A0xa72c052e__DropObjectFunctor layout");
-static_assert(offsetof(SkyrimScript___A0xa72c052e__DropObjectFunctor, itemFormID) == 0x14, "SkyrimScript___A0xa72c052e__DropObjectFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__DropObjectFunctor, dropperHandle) == 0x10, "SkyrimScript___A0xa72c052e__DropObjectFunctor layout");
+static_assert(offsetof(SkyrimScript___A0xa72c052e__DropObjectFunctor, itemToDropFormID) == 0x14, "SkyrimScript___A0xa72c052e__DropObjectFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__DropObjectFunctor, count) == 0x18, "SkyrimScript___A0xa72c052e__DropObjectFunctor layout");
 static_assert(offsetof(SkyrimScript___A0xa72c052e__DropObjectFunctor, vm) == 0x20, "SkyrimScript___A0xa72c052e__DropObjectFunctor layout");

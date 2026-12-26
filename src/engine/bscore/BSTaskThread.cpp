@@ -10,7 +10,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // sub_14019e7c0  name: BSTaskThread::Signal  // src: GUESS (confidence: medium) (sets unk60 flag, then releases semaphore at +0x58)
 int BSTaskThread::Signal() {
     SKD_FN(14019e7c0);
-    this->isStopRequested = 1;
+    this->exit = 1;
     SignalWorkerThread_At50(this);
     // handle at +0x58 is not covered by the header layout, so it is read by raw offset
     return ReleaseSemaphore(this->semaphoreHandle, 1, nullptr);
@@ -22,7 +22,7 @@ void BSTaskThread::Destruct() {
     SKD_FN(140fc2770);
     // Reset the vtable to this class's before releasing owned handles.
     (*(void**)this) = BSTaskThread_vftable;
-    CloseHandle(this->eventHandle);
+    CloseHandle(this->taskEventEventHandle);
     CloseHandle(this->semaphoreHandle);
     // Base-class destructor runs last.
     this->Destruct_140ce3fe0();
@@ -34,7 +34,7 @@ BSTaskThread* BSTaskThread::DeletingDtor(char flags /* src: GUESS (medium) */) {
     // reset vtable to the base class before releasing members
     (*(void**)this) = BSTaskThread_vftable;
     // +0x50 and +0x58 fall in the header's padding, so they stay as raw offsets
-    CloseHandle(this->eventHandle);
+    CloseHandle(this->taskEventEventHandle);
     CloseHandle(this->semaphoreHandle);
     this->Destruct_140ce3fe0();
     // flags bit 0 set: also free the object (size 0x68)

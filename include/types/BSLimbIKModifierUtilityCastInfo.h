@@ -28,7 +28,7 @@ struct BSLimbIKModifierUtilityCastInfo : public BSLimbIKModifierCastInfo {
 
     uint32_t group;                           // 08  std::uint32_t  // src: FO4_PDB (confidence: medium) BSLimbIKModifierUtilityCastInfo::uiGroup (old: unk08)
     unsigned char _pad_C[0x4];
-    uint64_t physicsWorld;                    // 10  std::uint64_t  // src: GUESS (confidence: high) (set to the cell's bhkWorld; CastRayImpl calls PickObject on it)
+    uint64_t world;                           // 10  std::uint64_t  // src: FO4_PDB (confidence: high) BSLimbIKModifierUtilityCastInfo::pWorld (cleared after the group in both constructors and used for the ray cast)
     void* aabbCache;                          // 18  // src: GUESS (confidence: high) (buffer of aabbCacheSize bytes filled by calcAabbCache and freed in the destructor)
     uint32_t aabbCacheSize;                   // 20  std::uint32_t  // src: GUESS (confidence: high) (set from getAabbCacheSize; size used to allocate and free the cache)
     unsigned char _pad_24[0x4];
@@ -42,6 +42,6 @@ struct BSLimbIKModifierUtilityCastInfo : public BSLimbIKModifierCastInfo {
 
 static_assert(sizeof(BSLimbIKModifierUtilityCastInfo) == 0x28, "BSLimbIKModifierUtilityCastInfo layout");
 static_assert(offsetof(BSLimbIKModifierUtilityCastInfo, group) == 0x08, "BSLimbIKModifierUtilityCastInfo layout");
-static_assert(offsetof(BSLimbIKModifierUtilityCastInfo, physicsWorld) == 0x10, "BSLimbIKModifierUtilityCastInfo layout");
+static_assert(offsetof(BSLimbIKModifierUtilityCastInfo, world) == 0x10, "BSLimbIKModifierUtilityCastInfo layout");
 static_assert(offsetof(BSLimbIKModifierUtilityCastInfo, aabbCache) == 0x18, "BSLimbIKModifierUtilityCastInfo layout");
 static_assert(offsetof(BSLimbIKModifierUtilityCastInfo, aabbCacheSize) == 0x20, "BSLimbIKModifierUtilityCastInfo layout");

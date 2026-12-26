@@ -96,9 +96,9 @@ BSTweenerModifier* BSTweenerModifier::Construct_140bbc410(BSTweenerModifier* mod
     *(__m128*)&this->targetPosition = *(__m128*)&mod->targetPosition;
     *(__m128*)&this->targetRotation = *(__m128*)&mod->targetRotation;
     this->duration = mod->duration;
-    *(__m128*)&this->startPosition = *(__m128*)&mod->startPosition;
-    *(__m128*)&this->startRotation = *(__m128*)&mod->startRotation;
-    *(__m128*)&this->startRotation[16] = *(__m128*)&mod->startRotation[16];
+    *(__m128*)&this->startTransform = *(__m128*)&mod->startTransform;
+    *(__m128*)&this->startTransformRotation = *(__m128*)&mod->startTransformRotation;
+    *(__m128*)&this->startTransformRotation[16] = *(__m128*)&mod->startTransformRotation[16];
     this->time = mod->time;
     return this;
 }

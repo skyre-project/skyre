@@ -30,15 +30,15 @@ struct BGSQuestInstanceText {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    char* aliasValues;                       // 08  // src: GUESS (confidence: high) (8 byte entries of alias ID and name form ID, searched by alias ID)
+    char* stringDatas;                       // 08  // src: FO4_PDB (confidence: high) BGSQuestInstanceText::StringDataA (first array saved by SaveGame)
     unsigned char _pad_10[0x8];
-    uint32_t aliasValueCount;                // 18  // src: GUESS (confidence: high) (number of alias entries saved, loaded and searched)
+    uint32_t stringDatasSize;                // 18  // src: FO4_PDB (confidence: high) BGSQuestInstanceText::StringDataA.iSize (size of the first array saved by SaveGame)
     unsigned char _pad_1C[0x4];
-    void* globalValues;                      // 20  // src: GUESS (confidence: high) (16 byte entries of a global and its value, updated by UpdateValueForGlobal)
+    void* valueDatas;                        // 20  // src: FO4_PDB (confidence: high) BGSQuestInstanceText::ValueDataA (array searched by UpdateValueForGlobal)
     unsigned char _pad_28[0x8];
-    uint32_t globalValueCount;               // 30  // src: GUESS (confidence: high) (loop bound over the global value entries in UpdateValueForGlobal)
+    uint32_t valueDatasSize;                 // 30  // src: FO4_PDB (confidence: high) BGSQuestInstanceText::ValueDataA.iSize (loop bound of UpdateValueForGlobal)
     unsigned char _pad_34[0x4];
-    uint16_t journalStage;                   // 38  // src: GUESS (confidence: high) (stage number passed to GetJournalTextForStageItem)
+    uint16_t journalStage;                   // 38  // src: FO4_PDB (confidence: high) BGSQuestInstanceText::usJournalStage (passed to GetJournalTextForStageItem)
     unsigned char unk3A[0x8];                // 3A
 };
 static_assert(offsetof(BGSQuestInstanceText, unk3A) == 0x3A, "BGSQuestInstanceText layout");

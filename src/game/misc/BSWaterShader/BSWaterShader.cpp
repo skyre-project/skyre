@@ -211,7 +211,7 @@ void BSWaterShader::RestoreTechnique(long long techniqueId /* src: GUESS (medium
         g_BSGraphics_RenderLocalMap_pStateCache = cfgFlags0;
     }
     unsigned int cfgFlags1 = g_BSGraphics_Renderer_Init_07b70_index;  // src: GUESS (low)
-    unsigned int flags = this->flags;
+    unsigned int flags = this->currentTechniqueID;
     if (flags & 4) {
         if (g_BSGraphics_Renderer_Init_07b70_ptr[0]) {
             cfgFlags1 |= 1;
@@ -234,7 +234,7 @@ void BSWaterShader::RestoreTechnique(long long techniqueId /* src: GUESS (medium
             g_BSGraphics_Renderer_Init_07b70_index = cfgFlags1;
         }
     }
-    unsigned int flags94 = this->flags;  // src: GUESS (low)
+    unsigned int flags94 = this->currentTechniqueID;  // src: GUESS (low)
     if ((flags94 & 0x10) && (flags94 & 0xFFFFFF7Fu) && g_BSGraphics_Renderer_Init_07b70_ptr_8) {
         g_BSGraphics_Renderer_Init_07b70_ptr_8 = 0;
         g_BSGraphics_Renderer_Init_07b70_index = cfgFlags1 | 0x80;
@@ -263,7 +263,7 @@ unsigned int BSWaterShader::SetupTechnique_14154d330(unsigned int technique /* s
     const unsigned int vertexShaderId = ReturnArgument_8d0b0(flags);
     const unsigned int pixelShaderId = ReturnArgument_8d0c0(flags);
     if (!this->FindShaderPair(vertexShaderId, pixelShaderId, 0)) return false;
-    this->flags = flags;
+    this->currentTechniqueID = flags;
 
     VertexShader& vertexShader = CurrentVertexShader();
     PixelShader& pixelShader = CurrentPixelShader();
@@ -370,7 +370,7 @@ void BSWaterShader::UpdateConstantBuffers(const BSWaterShaderMaterial* material 
 // sub_14154f480 -- BSWaterShader: restore cached render-state globals after drawing (flag bits from shader +0x94).
 int BSWaterShader::RestoreGeometry() {
     SKD_FN(14154f480);
-    unsigned int shaderFlags = this->flags;  // src: GUESS (high) (flags read from shader +0x94)
+    unsigned int shaderFlags = this->currentTechniqueID;  // src: GUESS (high) (flags read from shader +0x94)
     unsigned int stateBits;  // src: GUESS (medium) (cached state global 00cfc00 mirror)
     if (g_UI3DSceneManager_DrawUIElements_int != 0 || g_UI3DSceneManager_DrawUIElements_int_2 != 0xFF) {
         stateBits = g_BSGraphics_RenderLocalMap_pStateCache | 8;

@@ -15,15 +15,15 @@ struct BSCompressedNavmeshBounds {
     SKD_METHOD void CopyTo(void* dstRec__p);            // sub_1411ed090
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    float unk00;                             // 00
-    float unk04;                             // 04
-    float unk08;                             // 08
+    float boundingBoxMinX;                   // 00  // src: FO4_PDB (confidence: high) BSCompressedNavmeshBounds::BoundingBoxMin.x (copied first and subtracted from vertex x in FromBSNavmeshBounds)
+    float boundingBoxMinY;                   // 04  // src: FO4_PDB (confidence: high) BSCompressedNavmeshBounds::BoundingBoxMin.y (copied second and subtracted from vertex y in FromBSNavmeshBounds)
+    float boundingBoxMinZ;                   // 08  // src: FO4_PDB (confidence: high) BSCompressedNavmeshBounds::BoundingBoxMin.z (copied third and subtracted from vertex z in FromBSNavmeshBounds)
     float maxX;                              // 0C  // src: GUESS (confidence: high) (minus the X minimum gives the extent that vertex X is quantized by)
     float maxY;                              // 10  // src: GUESS (confidence: high) (minus the Y minimum gives the extent that vertex Y is quantized by)
     float maxZ;                              // 14  // src: GUESS (confidence: high) (minus the Z minimum gives the extent that vertex Z is quantized by)
-    void* triangles;                         // 18  // src: GUESS (confidence: medium) (3-byte entries packed from the source triples of 16-bit indices)
-    void* vertices;                          // 20  // src: GUESS (confidence: high) (3 bytes per vertex, quantized from float positions within the bounds)
-    uint8_t triangleCount;                   // 28  // src: GUESS (confidence: medium) (bounds the loop over the entries of the array at 0x18)
-    uint8_t vertexCount;                     // 29  // src: GUESS (confidence: high) (bounds the loop that packs and unpacks the vertex array)
+    void* triangles;                         // 18  // src: FO4_PDB (confidence: high) BSCompressedNavmeshBounds::pTriangles (triangle array filled in FromBSNavmeshBounds and cleared in the constructor)
+    void* vertices;                          // 20  // src: FO4_PDB (confidence: high) BSCompressedNavmeshBounds::pVertices (quantized vertex array filled in FromBSNavmeshBounds in both games)
+    uint8_t numTriangles;                    // 28  // src: FO4_PDB (confidence: high) BSCompressedNavmeshBounds::uiNumTriangles (triangle count bounding the triangle copy loop in both games)
+    uint8_t numVertices;                     // 29  // src: FO4_PDB (confidence: high) BSCompressedNavmeshBounds::uiNumVertices (vertex count bounding the vertex loop in both games)
 };
-static_assert(offsetof(BSCompressedNavmeshBounds, vertexCount) == 0x29, "BSCompressedNavmeshBounds layout");
+static_assert(offsetof(BSCompressedNavmeshBounds, numVertices) == 0x29, "BSCompressedNavmeshBounds layout");

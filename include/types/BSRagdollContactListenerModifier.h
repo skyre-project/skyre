@@ -83,7 +83,7 @@ struct BSRagdollContactListenerModifier {
     uint8_t areBindablesCached;               // 28  std::uint8_t  // src: EXE +0x28 (old: unk28)
     unsigned char _pad_29[0x7];
     uint64_t userData;                        // 30  std::uint64_t  // src: EXE +0x30 (old: unk30)
-    uint8_t name[8];                          // 38  std::uint8_t [0x8]  // src: GUESS (confidence: medium) (hkStringPtr constructed before the node id)
+    uint8_t name[8];                          // 38  std::uint8_t [0x8]  // src: FO4_PDB (confidence: medium) BSRagdollContactListenerModifier::m_name (string built before the node id; position between matching members)
     uint16_t id;                              // 40  std::uint16_t  // src: EXE +0x40 (old: unk40)
     uint8_t cloneState;                       // 42  std::uint8_t  // src: EXE +0x42 (old: unk42)
     unsigned char _pad_43[0x5];

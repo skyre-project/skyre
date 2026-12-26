@@ -495,7 +495,7 @@ void ConeProjectile::UpdateImpl(float dt /* src: COMMONLIB (high) */) {
                     distanceExceeded = true;
             }
             this->UpdatePitchForGravity(dt);
-            if (this->phantom) {
+            if (this->collisionObject) {
                 float distance = this->distanceMoved;  // src: GUESS (medium)
                 if (distance > 0.0f) {
                     float coneRadius = distance * this->coneAngleTangent + this->initialCollisionSphereRadius;  // src: GUESS (medium)

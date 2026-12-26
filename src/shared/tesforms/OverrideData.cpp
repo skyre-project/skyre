@@ -26,9 +26,9 @@ char* OverrideData::Construct_14029c6e0() {
         BSTArrayHeapAllocator_ctor(self);  // src: GUESS (low)
         BSTArrayBase_ctor(&self->unk10);  // src: GUESS (low)
         *(unsigned long long*)((Struct_14029c6e0_self_2*)self)->unk24 = 0;
-        self->unk2C = 0;
-        self->unk30 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_3;
-        self->unk40 = 0;
+        self->removedDataSetLastFree = 0;
+        self->removedDataSetTerminator = BSTScatterTableKernel_QTerminatorAddr_deadbeef_3;
+        self->removedDataSetTable = 0;
         return (char*)self;  // src: GUESS (low)
     } catch (...) {
         throw;

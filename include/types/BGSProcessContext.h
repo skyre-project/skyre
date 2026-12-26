@@ -13,6 +13,6 @@ struct BGSProcessContext {
     uint64_t params;                         // 00  // src: FO4_PDB (confidence: medium) (BGSProcessContext::rParams)
     uint64_t execState;                      // 08  // src: FO4_PDB (confidence: medium) (BGSProcessContext::rExecState)
     uint16_t unk10;                          // 10
-    signed char unk12;                       // 12
+    signed char successCompletesPackage;     // 12  // src: FO4_PDB (confidence: high) BGSProcessContext::bSuccessCompletesPackage (tested in SetNodeSucceeded to mark the package done)
 };
-static_assert(offsetof(BGSProcessContext, unk12) == 0x12, "BGSProcessContext layout");
+static_assert(offsetof(BGSProcessContext, successCompletesPackage) == 0x12, "BGSProcessContext layout");

@@ -253,14 +253,14 @@ bool* CachedRaycastData::castRay(bool* outHit /* src: GUESS (medium) */, Opaque_
         WorldLockGuard guard((char*)colObj->world);  // src: GUESS (medium)
         hkpCachingShapePhantomRay_castRay_96bd0(this->shapePhantom, &ray, &ray.normal);
     } else if (this->rigidBody && !this->useWorldRaycast) {
-        bhkWorldM* worldWrap = this->worldM;  // src: GUESS (medium)
+        bhkWorldM* worldWrap = this->world;  // src: GUESS (medium)
         char* hkWorld = worldWrap
                             ? ((char* (*)(void*))(*(const bhkWorldM_vtbl**)worldWrap)->GetWorld2)(worldWrap)
                             : nullptr;
         WorldLockGuard guard(hkWorld);
         CastRayAgainstLinkedCollisions((hkpWorldObject*)this->rigidBody, &ray);
     } else {
-        bhkWorldM* worldWrap = this->worldM;  // src: GUESS (medium)
+        bhkWorldM* worldWrap = this->world;  // src: GUESS (medium)
         if (worldWrap) {
             ((void (*)(void*, void*))(*(const bhkWorldM_vtbl**)worldWrap)->PickObject)(worldWrap, &ray);
         }
@@ -315,7 +315,7 @@ void CachedRaycastData::ExtractCastInfo(unsigned* refHandle /* src: GUESS (high)
     this->refrHandle = BSUntypedPointerHandle_16_10_hNull;
     this->shapePhantom = nullptr;
     this->rigidBody = nullptr;
-    this->worldM = nullptr;
+    this->world = nullptr;
     this->group = 0;
 
     char* refObj = ref.p;  // src: GUESS (medium) resolved reference
@@ -334,10 +334,10 @@ void CachedRaycastData::ExtractCastInfo(unsigned* refHandle /* src: GUESS (high)
             unsigned int packed;  // src: GUESS (low) packed value, high half stored at info+0x28
             graph->GetCollisionFilterInfo(&packed);
             this->group = packed >> 16;
-            *(char**)&this->worldM = (char*)graph->GetWorldImpl();
+            *(char**)&this->world = (char*)graph->GetWorldImpl();
             Struct_14054b280_cacheEntry* cacheEntry = (Struct_14054b280_cacheEntry*)graph->GetBodyImpl();  // src: GUESS (low) cache entry
             if (cacheEntry) {
-                LockGuard lock1((char*)this->worldM);
+                LockGuard lock1((char*)this->world);
                 Struct_14054b280_entry* entry = (Struct_14054b280_entry*)&cacheEntry->unk20;  // src: GUESS (low) entry header
                 unsigned char kind = entry->unk28;  // src: GUESS (low) entry kind
                 if (kind == 2) {
@@ -346,7 +346,7 @@ void CachedRaycastData::ExtractCastInfo(unsigned* refHandle /* src: GUESS (high)
                         if (link) {
                             char* nextObj = (char*)link->unk10;  // src: GUESS (low) next object
                             if (nextObj) {
-                                LockGuard lock2((char*)this->worldM);
+                                LockGuard lock2((char*)this->world);
                                 if (((unsigned int (*)(char*))(*(const hkpPhantom_vtbl**)nextObj)->getType)(nextObj) == 2) {
                                     this->shapePhantom = nextObj;
                                 }
@@ -369,7 +369,7 @@ void CachedRaycastData::ExtractCastInfo(unsigned* refHandle /* src: GUESS (high)
                     bhkWorldObject* world = collObj->body;  // src: GUESS (medium) body / world object
                     if (world) {
                         Struct_14054b280_lockObj* lockObj = (Struct_14054b280_lockObj*)((char* (*)(char*))(*(bhkWorldObject_vtbl**)world)->GetWorld1)((char*)world);  // src: GUESS (low) lock owner
-                        *(char**)&this->worldM = lockObj ? (char*)lockObj->unk430 : nullptr;
+                        *(char**)&this->world = lockObj ? (char*)lockObj->unk430 : nullptr;
                         Struct_14054b280_data* data = (Struct_14054b280_data*)world->referencedObject;  // src: GUESS (low) body data
                         Struct_14054b280_dataHdr* dataHdr = (Struct_14054b280_dataHdr*)(data ? (char*)&data->unk20 : nullptr);  // src: GUESS (low) data header
                         unsigned int result = 0;  // src: GUESS (low) high half of header flags

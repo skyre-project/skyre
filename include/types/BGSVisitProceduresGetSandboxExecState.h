@@ -12,6 +12,6 @@ struct BGSVisitProceduresGetSandboxExecState {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    int64_t unk08;                           // 08
+    int64_t result;                          // 08  // src: FO4_PDB (confidence: high) BGSVisitProceduresGetSandboxExecState::pResult (receives the execution state when the procedure has a sandbox in Visit)
 };
-static_assert(offsetof(BGSVisitProceduresGetSandboxExecState, unk08) == 0x8, "BGSVisitProceduresGetSandboxExecState layout");
+static_assert(offsetof(BGSVisitProceduresGetSandboxExecState, result) == 0x8, "BGSVisitProceduresGetSandboxExecState layout");

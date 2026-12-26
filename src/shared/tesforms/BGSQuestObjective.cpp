@@ -507,7 +507,7 @@ __int64 BGSQuestObjective::InitializeData() {
 long long BGSQuestObjective::ProcessFlaggedTempRequest(s64 arg /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     SKD_FN(14039b790);
     s64 ret;  // src: GUESS (low) (uninitialised return value kept as-is)
-    if ((this->unk1F) == 1) {
+    if ((this->state) == 1) {
         char tempObj[64];  // src: GUESS (medium) (temp object passed by address)
         ConditionCheckParams_ctor(tempObj);
         ConditionCheckParams_InitFromForm((ConditionEvalContext*)tempObj, (const TESForm*)(this->ownerQuest));
@@ -527,7 +527,7 @@ long long BGSQuestObjective::ProcessFormWithTempContext(void* target__p, char fl
     SKD_FN(14039b810);
     Opaque_14039b810_target* target /* src: GUESS (low) */ = (Opaque_14039b810_target*)target__p;
     s64 ret = 0;  // src: GUESS (medium)
-    if ((this->unk1F) == 1) {
+    if ((this->state) == 1) {
         char temp[0x40];  // src: GUESS (low)
         ConditionCheckParams_ctor(temp);
         ConditionCheckParams_InitFromForm((ConditionEvalContext*)temp, (const TESForm*)(this->ownerQuest));

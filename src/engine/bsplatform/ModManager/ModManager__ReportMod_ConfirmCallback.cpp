@@ -82,12 +82,12 @@ void ModManager__ReportMod_ConfirmCallback::Execute(char mode /* src: GUESS (med
     if (holder) {
         holder->_refCount = 0;
         *(void**)holder = ModManager_ReportMod_CategoryCallback_vftable;
-        long long* holderData = (long long*)&holder->unk10;  // src: GUESS (low)
+        long long* holderData = (long long*)&holder->reportModObjectInterface;  // src: GUESS (low)
         *holderData = 0;
-        holder->unk18 = this->unk18;
+        holder->reportModType = this->reportModType;
         holder->unk20 = this->unk20;
-        if ((this->unk18 & 0x40) != 0) {
-            long long callbackObj = (long long)this->unk10;  // src: GUESS (medium)
+        if ((this->reportModType & 0x40) != 0) {
+            long long callbackObj = (long long)this->reportModObjectInterface;  // src: GUESS (medium)
             *holderData = callbackObj;
             GFxValue_ObjectInterface_ObjectAddRef((void*)callbackObj, holderData, (int*)*(long long*)&this->unk20);
         }
@@ -113,10 +113,10 @@ void ModManager__ReportMod_ConfirmCallback::Execute(char mode /* src: GUESS (med
 ModManager__ReportMod_ConfirmCallback* ModManager__ReportMod_ConfirmCallback::Destruct_1405b7ef0(char freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1405b7ef0);
     try {
-        // flag 0x40 in unk18 marks an owned unk10 that must be released first
-        if ((this->unk18 & 0x40) != 0) {
-            GFxValue_ObjectInterface_ObjectRelease(this->unk10, &this->unk10, this->unk20);
-            this->unk10 = 0;
+        // flag 0x40 in reportModType marks an owned reportModObjectInterface that must be released first
+        if ((this->reportModType & 0x40) != 0) {
+            GFxValue_ObjectInterface_ObjectRelease(this->reportModObjectInterface, &this->reportModObjectInterface, this->unk20);
+            this->reportModObjectInterface = 0;
         }
         *(void**)this = IMessageBoxCallback_vftable;
         // bit 0 requests the deallocation of the 0x28-byte object

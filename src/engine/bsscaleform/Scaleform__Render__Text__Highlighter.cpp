@@ -202,26 +202,26 @@ void Scaleform__Render__Text__Highlighter::UpdateGlyphIndices(void* other__p) {
     SKD_FN(140e77c00);
     Scaleform__Render__Text__Highlighter* self /* src: GUESS (medium) */ = this;
     Struct_140e77c00_other* other /* src: GUESS (medium) */ = (Struct_140e77c00_other*)other__p;
-    self->unk28 = 0;
-    self->unk20 = 0;
+    self->correctionLen = 0;
+    self->correctionPos = 0;
     if (other != 0) {
-        self->unk20 = other->unk60;  // source limit taken from other+0x60
+        self->correctionPos = other->unk60;  // source limit taken from other+0x60
         long long relocated = GetWideStringLength_40870(&other->unk28);  // src: GUESS (medium)
-        self->unk28 = relocated;
+        self->correctionLen = relocated;
     }
-    long long count = self->unk08;  // src: GUESS (medium)
+    long long count = self->highlightersSize;  // src: GUESS (medium)
     self->unk30 = 0;
     if (count != 0) {
         long long offset = 0;  // src: GUESS (medium)
         do {
-            Struct_140e77c00_rec* rec = (Struct_140e77c00_rec*)(self->unk00 + offset);  // src: GUESS (medium)
+            Struct_140e77c00_rec* rec = (Struct_140e77c00_rec*)(self->highlightersData + offset);  // src: GUESS (medium)
             unsigned long long lo = rec->unk00;  // src: GUESS (low)
             unsigned long long hi = rec->unk08;  // src: GUESS (low)
             rec->unk18 = lo;
             rec->unk20 = hi;
-            unsigned long long newBase = self->unk28;  // src: GUESS (medium)
+            unsigned long long newBase = self->correctionLen;  // src: GUESS (medium)
             if (newBase != 0) {
-                unsigned long long limit = self->unk20;  // src: GUESS (medium)
+                unsigned long long limit = self->correctionPos;  // src: GUESS (medium)
                 unsigned long long delta;  // src: GUESS (low)
                 if (inRange(limit, lo, hi)) {
                     delta = rec->unk10;

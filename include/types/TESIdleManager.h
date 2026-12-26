@@ -39,9 +39,9 @@ struct TESIdleManager {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
     unsigned char animRootMap[0x30];         // 08  // src: GUESS (confidence: medium) (hash map searched by name in GetIdleAnimRoot)
-    void* loadedIdles;                       // 38  // src: GUESS (confidence: high) (array AddLoadedIdle stores each idle form into)
-    uint32_t loadedIdleCapacity;             // 40  // src: GUESS (confidence: high) (capacity passed when a slot is added to the loaded idle array)
+    void* loadedIdleArrayBuffer;             // 38  // src: FO4_PDB (confidence: high) TESIdleManager::LoadedIdleArray.pBuffer (idle form array walked in InitLoadedIdles)
+    uint32_t loadedIdleArrayAllocSize;       // 40  // src: FO4_PDB (confidence: high) TESIdleManager::LoadedIdleArray.iAllocSize (capacity passed when a slot is added in AddLoadedIdle)
     unsigned char _pad_44[0x4];
-    int32_t loadedIdleCount;                 // 48  // src: GUESS (confidence: high) (size of the array AddLoadedIdle appends to; bounds the loading loop)
+    int32_t loadedIdleArraySize;             // 48  // src: FO4_PDB (confidence: high) TESIdleManager::LoadedIdleArray.iSize (array size bounding the loop and lowered on removal)
 };
-static_assert(offsetof(TESIdleManager, loadedIdleCount) == 0x48, "TESIdleManager layout");
+static_assert(offsetof(TESIdleManager, loadedIdleArraySize) == 0x48, "TESIdleManager layout");

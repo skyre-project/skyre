@@ -56,12 +56,12 @@ unsigned int SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor::sub_1409ff330(Sav
     bool passedFirst = SkyrimScript_DelayFunctor_Save((SkyrimScript__DelayFunctor*)this, other);  // src: GUESS (low)
     unsigned secondValue = 0;  // src: GUESS (low)
     Struct_1409ff330_handleObj* handleObj = 0;  // src: GUESS (medium)
-    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->refHandle, &handleObj);
+    BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->targetActorHandle, &handleObj);
     g.p = (char*)handleObj;
     unsigned firstValue = 0;  // src: GUESS (low)
     if (handleObj) firstValue = handleObj->unk14;
     bool firstPassed = passedFirst && sub_1409cf9b0(other, firstValue);  // src: GUESS (low)
-    TESForm* secondObj = (TESForm*)this->ashPileForm;  // src: GUESS (low)
+    TESForm* secondObj = (TESForm*)this->ashObject;  // src: GUESS (low)
     if (secondObj) secondValue = secondObj->formID;
     bool result = firstPassed && sub_1409cf9b0(other, secondValue);  // src: GUESS (low)
     return (unsigned int)(bool)(result);
@@ -89,7 +89,7 @@ unsigned int SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor::ResolveFromHandle
         // formType must be 0x3E for the lookup to be valid
         if (!form || form->formType != 0x3e)
             goto L12;
-        this->refHandle = *Actor_GetActorHandle((Actor*)form, &scratch);
+        this->targetActorHandle = *Actor_GetActorHandle((Actor*)form, &scratch);
     }
     if (SkyrimScript_ReadFormIDFromSave(handle, &formId)) {
         success = 1;
@@ -98,7 +98,7 @@ unsigned int SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor::ResolveFromHandle
         candidate = TESForm_GetFormByNumericID(formId);
         if (candidate) {
             if (candidate->IsBoundObject()) {
-                this->ashPileForm = candidate;
+                this->ashObject = candidate;
                 goto L13;
             }
         }

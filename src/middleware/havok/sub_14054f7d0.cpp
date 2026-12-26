@@ -60,7 +60,7 @@ extern "C" void sub_14054f7d0(Struct_14054f7d0_self* self, long long* out, unsig
     o->unk08 = 0x1FFFF;
     *(void**)o = vtbl_1418ea810;
     BSReadWriteLock_ctor(&o->characterALock);
-    o->requiredCharacterCount = a3;
+    o->numCharactersInScene = a3;
     o->charactersCapacity = 0x80000000;
     BSTArrayBase_ctor(&o->unk60.size);
     {
@@ -68,7 +68,7 @@ extern "C" void sub_14054f7d0(Struct_14054f7d0_self* self, long long* out, unsig
         BSTArrayBase_InitialReserve(&o->unk60.size, &f, a3, 0x18);
     }
     o->characterHandlesCapacity = 0x80000000;
-    BSTArrayBase_ctor(&o->characterHandleCount);
+    BSTArrayBase_ctor(&o->allSceneCharactersSize);
     *(long long*)&o->currentNumCharactersInScene = 0;
     o->sceneStartTime = 0;
     hkReferencedObject_AddReference(o);

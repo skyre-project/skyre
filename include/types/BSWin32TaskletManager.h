@@ -51,19 +51,19 @@ struct BSWin32TaskletManager : public BSTaskletManager {
     void* initThreadHandle;                   // 20  // src: FO4_PDB (confidence: medium) BSWin32TaskletManager::hInitThreadHandle (old: threadHandle)
     uint32_t numThreads;                      // 28  std::uint32_t  // src: FO4_PDB +0x28 (old: unk28)
     uint32_t numThreadsCreated;               // 2C  std::uint32_t  // src: FO4_PDB +0x2C (old: unk2C)
-    uint64_t threadHandles;                   // 30  std::uint64_t  // src: GUESS (confidence: high) (array filled with the CreateThread results, one per worker thread)
+    uint64_t threadHandles;                   // 30  std::uint64_t  // src: FO4_PDB (confidence: high) BSWin32TaskletManager::hThreadHandles (worker thread handles resumed, waited for and closed as in FO4)
     uint64_t unk38;                           // 38  std::uint64_t
     uint64_t unk40;                           // 40  std::uint64_t
     uint64_t unk48;                           // 48  std::uint64_t
     uint64_t unk50;                           // 50  std::uint64_t
     uint64_t unk58;                           // 58  std::uint64_t
-    uint64_t threadIDs;                       // 60  std::uint64_t  // src: GUESS (confidence: high) (receives each CreateThread ID; IsTaskletThread compares a thread ID against these)
+    uint64_t threadIDs;                       // 60  std::uint64_t  // src: FO4_PDB (confidence: high) BSWin32TaskletManager::dwThreadIDs (receives the thread ids and is searched by IsTaskletThread)
     uint64_t unk68;                           // 68  std::uint64_t
     uint64_t unk70;                           // 70  std::uint64_t
     bool terminated;                          // 78  // src: FO4_PDB +0x78 (old: unk78)
     unsigned char _pad_79[0x7];
     uint8_t queueLock[40];                    // 80  std::uint8_t [0x28]  // src: FO4_PDB (confidence: high) BSWin32TaskletManager::QueueLock (old: unk80)
-    uint64_t taskQueueHeads;                  // A8  std::uint64_t  // src: GUESS (confidence: medium) (indexed per priority; queued tasklet data is linked at the head and popped for processing)
+    uint64_t queueHead;                       // A8  std::uint64_t  // src: FO4_PDB (confidence: high) BSWin32TaskletManager::pQueueHead (per priority list heads linked in QueueTaskData and walked in ProcessQueue)
     uint64_t unkB0;                           // B0  std::uint64_t
     uint64_t unkB8;                           // B8  std::uint64_t
     uint64_t unkC0;                           // C0  std::uint64_t
@@ -169,7 +169,7 @@ static_assert(offsetof(BSWin32TaskletManager, unk68) == 0x68, "BSWin32TaskletMan
 static_assert(offsetof(BSWin32TaskletManager, unk70) == 0x70, "BSWin32TaskletManager layout");
 static_assert(offsetof(BSWin32TaskletManager, terminated) == 0x78, "BSWin32TaskletManager layout");
 static_assert(offsetof(BSWin32TaskletManager, queueLock) == 0x80, "BSWin32TaskletManager layout");
-static_assert(offsetof(BSWin32TaskletManager, taskQueueHeads) == 0xA8, "BSWin32TaskletManager layout");
+static_assert(offsetof(BSWin32TaskletManager, queueHead) == 0xA8, "BSWin32TaskletManager layout");
 static_assert(offsetof(BSWin32TaskletManager, unkB0) == 0xB0, "BSWin32TaskletManager layout");
 static_assert(offsetof(BSWin32TaskletManager, unkB8) == 0xB8, "BSWin32TaskletManager layout");
 static_assert(offsetof(BSWin32TaskletManager, unkC0) == 0xC0, "BSWin32TaskletManager layout");

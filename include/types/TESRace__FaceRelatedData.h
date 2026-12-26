@@ -15,14 +15,14 @@ struct TESRace__FaceRelatedData {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x80];
     unsigned char presetBitCounts[0x10];     // 80  // src: GUESS (confidence: medium) (InitItem writes the number of set bits of each of four bit groups here)
-    void* tintAssets;                        // 90  // src: GUESS (confidence: medium) (entries with a default color, color list and alphas that InitItem resolves)
-    void* faceTextureSets;                   // 98  // src: GUESS (confidence: medium) (InitItem resolves each entry as a texture set and drops the unresolved ones)
+    void* tintingTemplate;                   // 90  // src: FO4_PDB (confidence: medium) FaceRelatedData::pTintingTemplate (tint data first in a run of members that all agree; Skyrim holds an array)
+    void* faceDetailsTextureSets;            // 98  // src: FO4_PDB (confidence: high) FaceRelatedData::pFaceDetailsTextureSetsA (texture set array in a run of members that all agree)
     uint32_t defaultFaceTextureSet;          // A0  // src: GUESS (confidence: medium) (single form id resolved with the same type as the texture set list)
     unsigned char _pad_A4[0x4];
-    void* presetNPCs;                        // A8  // src: GUESS (confidence: high) (array of NPC forms that InitItem resolves and flags as presets)
-    void* hairColors;                        // B0  // src: GUESS (confidence: medium) (array of color forms that InitItem resolves and prunes)
+    void* presetNPCs;                        // A8  // src: FO4_PDB (confidence: high) FaceRelatedData::pPresetNPCsA (preset character array in a run of members that all agree)
+    void* availableHairColors;               // B0  // src: FO4_PDB (confidence: high) FaceRelatedData::pAvailableHairColorsA (hair colour array in a run of members that all agree)
     uint32_t defaultHairColor;               // B8  // src: GUESS (confidence: medium) (single form id resolved with the same type as the hair color list)
     unsigned char _pad_BC[0x4];
-    void* headParts;                         // C0  // src: GUESS (confidence: high) (array whose head part IDs InitItem resolves and ValidateData checks)
+    void* headParts;                         // C0  // src: FO4_PDB (confidence: high) FaceRelatedData::pHeadPartsA (array searched by GetHasDefaultHeadPart in both games)
 };
 static_assert(offsetof(TESRace__FaceRelatedData, headParts) == 0xC0, "TESRace__FaceRelatedData layout");

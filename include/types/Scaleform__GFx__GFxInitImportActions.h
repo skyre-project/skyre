@@ -14,6 +14,6 @@ struct Scaleform__GFx__GFxInitImportActions {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    uint32_t unk08;                          // 08
+    uint32_t importIndex;                    // 08  // src: FO4_PDB (confidence: high) GFxInitImportActions::ImportIndex (index read in Execute and ExecuteInContext in both games)
 };
-static_assert(offsetof(Scaleform__GFx__GFxInitImportActions, unk08) == 0x8, "Scaleform__GFx__GFxInitImportActions layout");
+static_assert(offsetof(Scaleform__GFx__GFxInitImportActions, importIndex) == 0x8, "Scaleform__GFx__GFxInitImportActions layout");

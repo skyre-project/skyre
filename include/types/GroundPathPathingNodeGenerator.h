@@ -32,9 +32,9 @@ struct GroundPathPathingNodeGenerator : public IPathingNodeGenerator {
 
     // flat union member was: const GroundPathPathingNodeGenerator_vtbl* vtbl; // classhdr: vtable access
 
-    void* arcLimits;                          // 10  // src: GUESS (confidence: medium) (GenerateNodesForArc compares arc size and radius against these floats)
-    float actorRadius;                        // 18  // src: GUESS (confidence: high) (constructor copies radius from the pathing request's actor attributes)
-    float actorHeight;                        // 1C  // src: GUESS (confidence: high) (constructor copies height from the pathing request's actor attributes)
+    void* arcParameters;                      // 10  // src: FO4_PDB (confidence: high) GroundPathPathingNodeGenerator::rArcParameters (pointer read by GenerateNodesForArc to check the arc in both games)
+    float actorRadius;                        // 18  // src: FO4_PDB (confidence: high) GroundPathPathingNodeGenerator::fActorRadius (float passed with the height in GenerateNodesForSegment in both games)
+    float actorHeight;                        // 1C  // src: FO4_PDB (confidence: high) GroundPathPathingNodeGenerator::fActorHeight (float read just before the radius in GenerateNodesForSegment in both games)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long GenerateNodesForArc(char* a2, char* a3, Struct_141243470* a4, long long a5); // sub_1412419a0
@@ -44,6 +44,6 @@ struct GroundPathPathingNodeGenerator : public IPathingNodeGenerator {
 
 static_assert(sizeof(GroundPathPathingNodeGenerator) == 0x20, "GroundPathPathingNodeGenerator layout");
 static_assert(offsetof(GroundPathPathingNodeGenerator, outNodes) == 0x08, "GroundPathPathingNodeGenerator layout");
-static_assert(offsetof(GroundPathPathingNodeGenerator, arcLimits) == 0x10, "GroundPathPathingNodeGenerator layout");
+static_assert(offsetof(GroundPathPathingNodeGenerator, arcParameters) == 0x10, "GroundPathPathingNodeGenerator layout");
 static_assert(offsetof(GroundPathPathingNodeGenerator, actorRadius) == 0x18, "GroundPathPathingNodeGenerator layout");
 static_assert(offsetof(GroundPathPathingNodeGenerator, actorHeight) == 0x1C, "GroundPathPathingNodeGenerator layout");

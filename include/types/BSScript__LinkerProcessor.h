@@ -43,13 +43,13 @@ struct BSScript__LinkerProcessor : public BSScript__IObjectProcessor {
     bool allowRelinking;                      // 20
     unsigned char _pad_21[0x7];
     unsigned char loadedParents[0x18];                 // 28  BSScrapArray<BSFixedString>
-    uint32_t loadedParentsCount;              // 40  std::uint32_t  // src: GUESS (confidence: high) (size of the loadedParents array, the bound of the parent search)
+    uint32_t loadedParentsSize;               // 40  std::uint32_t  // src: FO4_PDB (confidence: high) LinkerProcessor::LoadedParentsA.iSize (element count of the loaded parents array in LinkParent and Process)
     unsigned char _pad_44[0x4];
     unsigned char objectsToTypecheck[0x18];            // 48  BSScrapArray<BSFixedString>
-    uint32_t objectsToTypecheckCount;         // 60  std::uint32_t  // src: GUESS (confidence: high) (size of the objectsToTypecheck array, used as the TypeCheckObjects loop bound)
+    uint32_t objectsToTypechecksSize;         // 60  std::uint32_t  // src: FO4_PDB (confidence: high) LinkerProcessor::ObjectsToTypecheckA.iSize (loop bound of TypeCheckObjects in both games)
     unsigned char _pad_64[0x4];
     unsigned char processQueue[0x18];                  // 68  BSScrapArray<BSFixedString>
-    int32_t processQueueCount;                // 80  std::int32_t  // src: GUESS (confidence: high) (size of the processQueue array that Process walks)
+    int32_t processQueuesSize;                // 80  std::int32_t  // src: FO4_PDB (confidence: high) LinkerProcessor::ProcessQueueA.iSize (element count of the third array, built and freed in the same order)
     unsigned char _pad_84[0x4];
     void* classMap;                           // 88  BSTHashMap<BSFixedString, BSTSmartPointer<ObjectTypeInfo>>*
 
@@ -77,9 +77,9 @@ static_assert(offsetof(BSScript__LinkerProcessor, errorHandler) == 0x10, "BSScri
 static_assert(offsetof(BSScript__LinkerProcessor, loader) == 0x18, "BSScript__LinkerProcessor layout");
 static_assert(offsetof(BSScript__LinkerProcessor, allowRelinking) == 0x20, "BSScript__LinkerProcessor layout");
 static_assert(offsetof(BSScript__LinkerProcessor, loadedParents) == 0x28, "BSScript__LinkerProcessor layout");
-static_assert(offsetof(BSScript__LinkerProcessor, loadedParentsCount) == 0x40, "BSScript__LinkerProcessor layout");
+static_assert(offsetof(BSScript__LinkerProcessor, loadedParentsSize) == 0x40, "BSScript__LinkerProcessor layout");
 static_assert(offsetof(BSScript__LinkerProcessor, objectsToTypecheck) == 0x48, "BSScript__LinkerProcessor layout");
-static_assert(offsetof(BSScript__LinkerProcessor, objectsToTypecheckCount) == 0x60, "BSScript__LinkerProcessor layout");
+static_assert(offsetof(BSScript__LinkerProcessor, objectsToTypechecksSize) == 0x60, "BSScript__LinkerProcessor layout");
 static_assert(offsetof(BSScript__LinkerProcessor, processQueue) == 0x68, "BSScript__LinkerProcessor layout");
-static_assert(offsetof(BSScript__LinkerProcessor, processQueueCount) == 0x80, "BSScript__LinkerProcessor layout");
+static_assert(offsetof(BSScript__LinkerProcessor, processQueuesSize) == 0x80, "BSScript__LinkerProcessor layout");
 static_assert(offsetof(BSScript__LinkerProcessor, classMap) == 0x88, "BSScript__LinkerProcessor layout");

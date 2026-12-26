@@ -10309,11 +10309,11 @@ void Actor::InitiateFlee(TESObjectREFR* fleeRef /* src: GUESS (high) */, bool ru
         this->currentProcess->SavePackageToExtraData(this);
     }
 
-    ((*(bool*)&pkg->knowsFleeTarget[0])) = knows;
+    ((*(bool*)&pkg->bknowstarget[0])) = knows;
     pkg->procedureType = 0x11;
-    pkg->unk112[0] = 0;
-    (*(unsigned int*)&pkg->unk104) = 0;  // src: GUESS (confidence: medium) (read off the code: member unk104 (a 4-byte uint8_t array member of FleePackage, written as unsigned)
-    ((*(bool*)&pkg->isCombatMode)) = combatMode;
+    pkg->fleeSucceeded[0] = 0;
+    (*(unsigned int*)&pkg->fleeTimer) = 0;  // src: GUESS (confidence: medium) (read off the code: member unk104 (a 4-byte uint8_t array member of FleePackage, written as unsigned)
+    ((*(bool*)&pkg->combatMode)) = combatMode;
     if (combatMode) {
         pkg->packData.packFlags &= 0xF9FFFFFF;
     }
@@ -13701,7 +13701,7 @@ void Actor::ModifyMovementData(void* arg3 /* src: GUESS (low) */, float* out /* 
     if (process) {
         bhkCharacterController* procData = AIProcess_GetCharController(process);  // src: GUESS (medium) (result of helper call on process)
         if (procData) {
-            if (procData->stopsOnTargetContact) {
+            if (procData->stickyCollisions) {
                 if (procData->numCollisions) {
                     // Constant direction/offset written only when both flags are set.
                     out[0] = NiPoint3_ZERO;
@@ -14706,7 +14706,7 @@ void* Actor::BuildCharacterControllerInfo(char* outData__p /* src: GUESS (low) *
         }
     }
 done:
-    *(volatile long**)&outData->unk10 = handle;
+    *(volatile long**)&outData->object = handle;
     float havokPos[4];  // src: GUESS (medium)
     havokPos[0] = this->data.location.x * 0.0142875f;
     havokPos[1] = this->data.location.y * 0.0142875f;
@@ -14727,7 +14727,7 @@ done:
         scale = 1.0f;
     *(float*)&outData->scale = scale;
     bool keywordAndChild = hasKeyword && this->IsChild();  // src: GUESS (low)
-    outData->unkA4 = keywordAndChild;
+    outData->keepScaledCharacterStep = keywordAndChild;
     if (race) {
         if ((race->data.flags >> 3) & 1)
             *(unsigned int*)&outData->unk74 |= 0x2000000u;

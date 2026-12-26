@@ -806,13 +806,13 @@ unsigned long BSSystemMonitor::SendScreenshot(int dimX /* src: GUESS (low) */, i
     DWORD ret;  // src: GUESS (low)
 
     guards2[1] = (void*)(intptr_t)-2;
-    char* reqObj = (char*)&self->connection;  // src: GUESS (medium)
+    char* reqObj = (char*)&self->socket;  // src: GUESS (medium)
     req1.a = 1;
     req1.b = 0x14;
     req1.c = 0x29;
     req1.d = dimX;
     req1.e = dimY;
-    BSAutoLock_BSSpinLock_ctor(&guard1, &self->sendLock);
+    BSAutoLock_BSSpinLock_ctor(&guard1, &self->socketSendLock);
     ret = (*(DWORD(**)(void*, void*, void*, int))(*(char**)reqObj))(reqObj, resp1, &req1, req1.b);
     ReleaseGuard((char*)guard1);
 
@@ -831,7 +831,7 @@ unsigned long BSSystemMonitor::SendScreenshot(int dimX /* src: GUESS (low) */, i
         req2.d = offset;
         req2.e = chunk;
         crt_memcpy_s_0c240(scratch, 0x1000, srcPixels + offset, chunk);  // src: GUESS (low)
-        BSAutoLock_BSSpinLock_ctor(&guards2[0], &self->sendLock);  // src: GUESS (low)
+        BSAutoLock_BSSpinLock_ctor(&guards2[0], &self->socketSendLock);  // src: GUESS (low)
         ret = (*(DWORD(**)(void*, void*, void*, int))(*(char**)reqObj))(reqObj, resp2, &req2, req2.b);
         ReleaseGuard((char*)guards2[0]);
         offset += chunk;
@@ -848,10 +848,10 @@ unsigned long BSSystemMonitor::SendClientMessage(void* request__p) {
     Struct_1415945b0_request* request /* src: GUESS (low) */ = (Struct_1415945b0_request*)request__p;
     char outBuf;  // src: GUESS (low) - out buffer passed to the vfunc
     Struct_1415945b0_lockGuard* lockGuard;  // src: GUESS (medium) - BSAutoLock output, owner record at end
-    BSAutoLock_BSSpinLock_ctor(&lockGuard, &self->sendLock);
+    BSAutoLock_BSSpinLock_ctor(&lockGuard, &self->socketSendLock);
     // vfunc at self+0x70 is called with the request's length field at +4
-    DWORD result = (*(DWORD(**)(void*, void*, void*, DWORD))(self->connection))(
-        &self->connection, &outBuf, request, request->unk04);
+    DWORD result = (*(DWORD(**)(void*, void*, void*, DWORD))(self->socket))(
+        &self->socket, &outBuf, request, request->unk04);
     Struct_1415945b0_lockGuard* lockOwner = lockGuard;  // src: GUESS (medium) - owner thread id at +0, recursion count at +4
     if (lockOwner) {
         _mm_lfence();
@@ -935,9 +935,9 @@ unsigned long BSSystemMonitor::SendMemoryCapture() {
 
     lockParams.d[0] = 1;
     lockParams.d[1] = 0xC;
-    BSAutoLock_BSSpinLock_ctor(&autoLock, &self->sendLock);
-    ret = (*(int (**)(void*, void*, void*, unsigned, unsigned long long, unsigned long long, int))(self->connection))(
-        &self->connection, &outBuf, &lockParams.d[0], lockParams.d[1], -2, lockParams.q, 0x13);
+    BSAutoLock_BSSpinLock_ctor(&autoLock, &self->socketSendLock);
+    ret = (*(int (**)(void*, void*, void*, unsigned, unsigned long long, unsigned long long, int))(self->socket))(
+        &self->socket, &outBuf, &lockParams.d[0], lockParams.d[1], -2, lockParams.q, 0x13);
     record = autoLock;
     if (record) {
         _mm_lfence();
@@ -1018,8 +1018,8 @@ int BSSystemMonitor::CreateThreads() {
     SKD_FN(141594a20);
     BSSystemMonitor* self = this;
     // sub_140ce40a0 is BSThread::Start (known name); 0x10000 is the thread stack size.
-    ((bool (*)(char*, int, void*))BSThread_Initialize)((char*)&self->socketThread, 0x10000, g_strBSSysMonSocket);
-    BSThread_SetPriority(&self->socketThread, -1);
+    ((bool (*)(char*, int, void*))BSThread_Initialize)((char*)&self->threadSocket, 0x10000, g_strBSSysMonSocket);
+    BSThread_SetPriority(&self->threadSocket, -1);
     ((bool (*)(char*, int, void*))BSThread_Initialize)((char*)&self->threadMemOps, 0x10000, g_strBSSysMonMemOps);
     return ((int (*)(char*, int))BSThread_SetPriority)((char*)&self->threadMemOps, -1);
 }
@@ -1101,12 +1101,12 @@ void BSSystemMonitor::ProcessClientMessage(void* message__p) {
 unsigned char BSSystemMonitor::DoSocketThreadProc() {
     SKD_FN(141595200);
     BSSystemMonitor* self /* src: GUESS (medium) */ = this;
-    unsigned char active = self->isSocketThreadActive;  // src: GUESS (medium)
+    unsigned char active = self->threadSocketThreadIsActive;  // src: GUESS (medium)
     if (!active)
         return active;  // src: GUESS (low)
 
     do {
-        BSSocketServer_Connect(&self->connection, 0x2706);
+        BSSocketServer_Connect(&self->socket, 0x2706);
         ScrapBuffer buf(0x40000, 8);  // src: GUESS (medium)
         char* packetBuf = (char*)buf.ptr;  // src: GUESS (medium)
         size_t pendingLen = 0;  // src: GUESS (medium)
@@ -1116,20 +1116,20 @@ unsigned char BSSystemMonitor::DoSocketThreadProc() {
             HandshakePacket pkt;  // src: GUESS (medium)
             sub_141597930(pkt.header);
             {
-                SpinLockGuard guard((volatile unsigned long*)&self->sendLock);  // src: GUESS (medium)
+                SpinLockGuard guard((volatile unsigned long*)&self->socketSendLock);  // src: GUESS (medium)
                 int dummyOut;
-                (*(void(__fastcall**)(void*, int*, HandshakePacket*, unsigned int))(self->connection))(
-                    &self->connection, &dummyOut, &pkt, pkt.size);
+                (*(void(__fastcall**)(void*, int*, HandshakePacket*, unsigned int))(self->socket))(
+                    &self->socket, &dummyOut, &pkt, pkt.size);
             }
             g_BSSystemMonitor_DoSocketThreadProc_flag = 1;
         }
 
-        if (self->isSocketThreadActive) {
+        if (self->threadSocketThreadIsActive) {
             while (keepReading) {
                 size_t bytesRead = 0;
                 int errCode;
-                (*(void(__fastcall**)(void*, int*, char*, unsigned int, size_t*))((Struct_141595200_unk70*)self->connection)->unk08)(
-                    &self->connection, &errCode, packetBuf + pendingLen, 0x40000, &bytesRead);
+                (*(void(__fastcall**)(void*, int*, char*, unsigned int, size_t*))((Struct_141595200_unk70*)self->socket)->unk08)(
+                    &self->socket, &errCode, packetBuf + pendingLen, 0x40000, &bytesRead);
 
                 if (BSSocketError_NONE == errCode && bytesRead != 0) {
                     keepReading = true;
@@ -1161,13 +1161,13 @@ unsigned char BSSystemMonitor::DoSocketThreadProc() {
                     keepReading = false;
                 }
 
-                if (!self->isSocketThreadActive)
+                if (!self->threadSocketThreadIsActive)
                     break;
             }
         }
 
-        BSSocket_Close(&self->connection);
-    } while (self->isSocketThreadActive);
+        BSSocket_Close(&self->socket);
+    } while (self->threadSocketThreadIsActive);
 
     return 0;
 }

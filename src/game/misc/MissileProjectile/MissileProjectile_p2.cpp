@@ -843,13 +843,13 @@ void MissileProjectile::ProcessStick() {
                 NiTransform_Invert_f5510((float*)&hitNode->world, (float*)&inv);
                 Xf tmp;  // src: GUESS (medium)
                 Xf* r = (Xf*)NiTransform_times((float*)&inv, (float*)&tmp, (float*)&((NiAVObject*)node)->world.rotate.entry[0][0]);  // src: GUESS (medium)
-                _mm_storeu_ps((float*)&this->stickTransform, _mm_loadu_ps(&r->m[0]));
-                _mm_storeu_ps(&this->stickTransform.rotate.entry[1][1], _mm_loadu_ps(&r->m[4]));
-                this->stickTransform.rotate.entry[2][2] = r->m[8];
-                this->stickTransform.translate.x = r->t[0];
-                this->stickTransform.translate.y = r->t[1];
-                this->stickTransform.translate.z = r->t[2];
-                this->stickTransform.scale = r->s;
+                _mm_storeu_ps((float*)&this->followOffset, _mm_loadu_ps(&r->m[0]));
+                _mm_storeu_ps(&this->followOffset.rotate.entry[1][1], _mm_loadu_ps(&r->m[4]));
+                this->followOffset.rotate.entry[2][2] = r->m[8];
+                this->followOffset.translate.x = r->t[0];
+                this->followOffset.translate.y = r->t[1];
+                this->followOffset.translate.z = r->t[2];
+                this->followOffset.scale = r->s;
             }
         }
         if (node) {

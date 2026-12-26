@@ -38,7 +38,7 @@ struct bhkCharRigidBodyControllerCinfo : public bhkCharacterControllerCinfo {
     // flat union member was: const bhkCharRigidBodyControllerCinfo_vtbl* vtbl; // classhdr: vtable access
 
     unsigned char _pad_A8[0x8];
-    void* characterRigidBodyCinfo;            // B0  // src: GUESS (confidence: high) +0xB0 (old: unkB0)
+    void* rbInfo;                             // B0  // src: FO4_PDB (confidence: high) bhkCharRigidBodyControllerCinfo::RBInfo (embedded rigid body setup object constructed and destroyed with the class)
     uint32_t unkB8;                           // B8  std::uint32_t
     unsigned char _pad_BC[0x4];
     uint32_t unkC0;                           // C0  std::uint32_t
@@ -64,28 +64,28 @@ struct bhkCharRigidBodyControllerCinfo : public bhkCharacterControllerCinfo {
 };
 
 static_assert(sizeof(bhkCharRigidBodyControllerCinfo) == 0x130, "bhkCharRigidBodyControllerCinfo layout");
-static_assert(offsetof(bhkCharRigidBodyControllerCinfo, unk10) == 0x10, "bhkCharRigidBodyControllerCinfo layout");
-static_assert(offsetof(bhkCharRigidBodyControllerCinfo, collisionFilterInfo) == 0x18, "bhkCharRigidBodyControllerCinfo layout");
-static_assert(offsetof(bhkCharRigidBodyControllerCinfo, unk20) == 0x20, "bhkCharRigidBodyControllerCinfo layout");
+static_assert(offsetof(bhkCharRigidBodyControllerCinfo, object) == 0x10, "bhkCharRigidBodyControllerCinfo layout");
+static_assert(offsetof(bhkCharRigidBodyControllerCinfo, colFilter) == 0x18, "bhkCharRigidBodyControllerCinfo layout");
+static_assert(offsetof(bhkCharRigidBodyControllerCinfo, world) == 0x20, "bhkCharRigidBodyControllerCinfo layout");
 static_assert(offsetof(bhkCharRigidBodyControllerCinfo, acrobatics) == 0x28, "bhkCharRigidBodyControllerCinfo layout");
 static_assert(offsetof(bhkCharRigidBodyControllerCinfo, gravity) == 0x2C, "bhkCharRigidBodyControllerCinfo layout");
 static_assert(offsetof(bhkCharRigidBodyControllerCinfo, unk38) == 0x38, "bhkCharRigidBodyControllerCinfo layout");
 static_assert(offsetof(bhkCharRigidBodyControllerCinfo, niShape) == 0x40, "bhkCharRigidBodyControllerCinfo layout");
-static_assert(offsetof(bhkCharRigidBodyControllerCinfo, characterStateManager) == 0x48, "bhkCharRigidBodyControllerCinfo layout");
-static_assert(offsetof(bhkCharRigidBodyControllerCinfo, unk50) == 0x50, "bhkCharRigidBodyControllerCinfo layout");
+static_assert(offsetof(bhkCharRigidBodyControllerCinfo, manager) == 0x48, "bhkCharRigidBodyControllerCinfo layout");
+static_assert(offsetof(bhkCharRigidBodyControllerCinfo, stepHeight) == 0x50, "bhkCharRigidBodyControllerCinfo layout");
 static_assert(offsetof(bhkCharRigidBodyControllerCinfo, scale) == 0x54, "bhkCharRigidBodyControllerCinfo layout");
 static_assert(offsetof(bhkCharRigidBodyControllerCinfo, unk58) == 0x58, "bhkCharRigidBodyControllerCinfo layout");
-static_assert(offsetof(bhkCharRigidBodyControllerCinfo, unk60) == 0x60, "bhkCharRigidBodyControllerCinfo layout");
-static_assert(offsetof(bhkCharRigidBodyControllerCinfo, unk64) == 0x64, "bhkCharRigidBodyControllerCinfo layout");
-static_assert(offsetof(bhkCharRigidBodyControllerCinfo, unk68) == 0x68, "bhkCharRigidBodyControllerCinfo layout");
-static_assert(offsetof(bhkCharRigidBodyControllerCinfo, unk6C) == 0x6C, "bhkCharRigidBodyControllerCinfo layout");
+static_assert(offsetof(bhkCharRigidBodyControllerCinfo, center) == 0x60, "bhkCharRigidBodyControllerCinfo layout");
+static_assert(offsetof(bhkCharRigidBodyControllerCinfo, height) == 0x64, "bhkCharRigidBodyControllerCinfo layout");
+static_assert(offsetof(bhkCharRigidBodyControllerCinfo, radius) == 0x68, "bhkCharRigidBodyControllerCinfo layout");
+static_assert(offsetof(bhkCharRigidBodyControllerCinfo, destRadius) == 0x6C, "bhkCharRigidBodyControllerCinfo layout");
 static_assert(offsetof(bhkCharRigidBodyControllerCinfo, unk74) == 0x74, "bhkCharRigidBodyControllerCinfo layout");
-static_assert(offsetof(bhkCharRigidBodyControllerCinfo, unk80) == 0x80, "bhkCharRigidBodyControllerCinfo layout");
-static_assert(offsetof(bhkCharRigidBodyControllerCinfo, collisionShapes) == 0x90, "bhkCharRigidBodyControllerCinfo layout");
+static_assert(offsetof(bhkCharRigidBodyControllerCinfo, rotCenter) == 0x80, "bhkCharRigidBodyControllerCinfo layout");
+static_assert(offsetof(bhkCharRigidBodyControllerCinfo, shapes) == 0x90, "bhkCharRigidBodyControllerCinfo layout");
 static_assert(offsetof(bhkCharRigidBodyControllerCinfo, unkA0) == 0xA0, "bhkCharRigidBodyControllerCinfo layout");
-static_assert(offsetof(bhkCharRigidBodyControllerCinfo, unkA4) == 0xA4, "bhkCharRigidBodyControllerCinfo layout");
-static_assert(offsetof(bhkCharRigidBodyControllerCinfo, unkA5) == 0xA5, "bhkCharRigidBodyControllerCinfo layout");
-static_assert(offsetof(bhkCharRigidBodyControllerCinfo, characterRigidBodyCinfo) == 0xB0, "bhkCharRigidBodyControllerCinfo layout");
+static_assert(offsetof(bhkCharRigidBodyControllerCinfo, keepScaledCharacterStep) == 0xA4, "bhkCharRigidBodyControllerCinfo layout");
+static_assert(offsetof(bhkCharRigidBodyControllerCinfo, shrinkConvex) == 0xA5, "bhkCharRigidBodyControllerCinfo layout");
+static_assert(offsetof(bhkCharRigidBodyControllerCinfo, rbInfo) == 0xB0, "bhkCharRigidBodyControllerCinfo layout");
 static_assert(offsetof(bhkCharRigidBodyControllerCinfo, unkB8) == 0xB8, "bhkCharRigidBodyControllerCinfo layout");
 static_assert(offsetof(bhkCharRigidBodyControllerCinfo, unkC0) == 0xC0, "bhkCharRigidBodyControllerCinfo layout");
 static_assert(offsetof(bhkCharRigidBodyControllerCinfo, unkC8) == 0xC8, "bhkCharRigidBodyControllerCinfo layout");

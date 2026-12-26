@@ -37,17 +37,17 @@ unsigned PathingStreamMasterFileRead::GetTypeId() {
 // sub_1404e3af0: read one byte from stream cursor at +0x10 into *out; on failure set errno=EINVAL and call invalid_parameter_noinfo.
 char PathingStreamMasterFileRead::DoRead(char* out /* src: GUESS (high) */) {
     SKD_FN(1404e3af0);
-    Struct_1404e3af0* cursor = this->readCursor;  // src: GUESS (medium)
+    Struct_1404e3af0* cursor = this->pointer;  // src: GUESS (medium)
     if (out) {
         if (cursor) {
             *out = cursor->unk00;
-            ++*(long long*)&this->readCursor;
+            ++*(long long*)&this->pointer;
             return 1;
         }
         *out = 0;
     }
     *_errno() = 0x16;
     _invalid_parameter_noinfo();
-    ++*(long long*)&this->readCursor;
+    ++*(long long*)&this->pointer;
     return 1;
 }

@@ -13,11 +13,11 @@ struct CombatInventoryItemDataMap {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0xC];
-    uint32_t countMapCapacity;               // 0C  // src: GUESS (confidence: medium) (key CRC is masked with this minus one to pick a bucket)
+    uint32_t mapSize;                        // 0C  // src: FO4_PDB (confidence: high) CombatInventoryItemDataMap::Map.uiSize (key hash masked with this minus one in GetCount in both games)
     unsigned char _pad_10[0x8];
-    void* countMapSentinel;                  // 18  // src: GUESS (confidence: medium) (bucket chain walk stops when it reaches this pointer)
+    void* mapTerminator;                     // 18  // src: FO4_PDB (confidence: high) CombatInventoryItemDataMap::Map.pTerminator (ends the bucket chain walk in GetCount in both games)
     unsigned char _pad_20[0x8];
-    void* countMapEntries;                   // 28  // src: GUESS (confidence: medium) (bucket array of the key to count table read by GetCount)
+    void* mapTable;                          // 28  // src: FO4_PDB (confidence: high) CombatInventoryItemDataMap::Map.pTable (bucket array tested and indexed in GetCount in both games)
     unsigned char _pad_30[0x148];
     void* items;                             // 178  // src: GUESS (confidence: medium) (entries whose object form is compared with the given weapon)
     unsigned char _pad_180[0x8];

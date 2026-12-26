@@ -328,14 +328,14 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
     } while (loopCnt != 0);
 
     ret->unk6C = *stamp;
-    if (self->unk24 != 0) {
+    if (self->stateArbitrateResults != 0) {
         RefObj* moveParams = nullptr;
         VisitorRaw vis87;
         vis87.vftable = vtbl_141ac73c8;
         vis87.arr = &arrayGuard.arr;
         vis87.idx = 0xFFFFFFFFu;
         vis87.offset = 0x28;
-        MovementArbitrationMaxWeightParameters* obj58 = self->movementArbitrationMaxWeightParameters;
+        MovementArbitrationMaxWeightParameters* obj58 = self->parametersArbitrationScheme;
         if (obj58) {
             if (!((bool (*)(void*, VisitorRaw*, RefObj**))(*(MovementArbitrationMaxWeightParameters_vtbl**)obj58)->Arbitrate)(obj58, &vis87, &moveParams)) {
                 RefObj* old = moveParams;
@@ -357,7 +357,7 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
         vis84.arr = &arrayGuard.arr;
         vis84.idx = 0xFFFFFFFFu;
         vis84.offset = 0;
-        MovementArbitrationVectorAdd* obj48 = self->movementArbitrationVectorAdd;
+        MovementArbitrationVectorAdd* obj48 = self->translationArbitrationScheme;
         float speed;
         if (obj48 && ((bool (*)(void*, VisitorRaw*, Vec4*))(*(MovementArbitrationVectorAdd_vtbl**)obj48)->Arbitrate)(obj48, &vis84, &moveVec)) {
             speed = moveVec.w;
@@ -400,7 +400,7 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
         vis81.arr = &arrayGuard.arr;
         vis81.idx = 0xFFFFFFFFu;
         vis81.offset = 0x14;
-        MovementArbitrationMaxWeightPoint* obj50 = self->movementArbitrationMaxWeightPoint;
+        MovementArbitrationMaxWeightPoint* obj50 = self->angleArbitrationScheme;
         float* out50 = &ret->unk50;
         if (!obj50 || !((bool (*)(void*, VisitorRaw*, float*))(*(MovementArbitrationMaxWeightPoint_vtbl**)obj50)->Arbitrate)(obj50, &vis81, out50)) {
             void* obj10 = self->movementState;
@@ -498,6 +498,6 @@ extern "C" void sub_141225280(MovementPlannerArbiter* self /* src: GUESS (medium
         MovementParameters* p2 = (MovementParameters*)obj10_c->DoGetDefaultMovementParameters();
         ComputeRotationSpeed(self->movementState, p2, ctx908, &ret->unk40, &ret->unk78, &ret->unk7C);
 
-        self->unk24 = 1;
+        self->stateArbitrateResults = 1;
     }
 }

@@ -174,7 +174,7 @@ extern "C" unsigned sub_141067540(bhkCharacterController* a1, bhkCharacterContro
     core1_tlsAllocTag = 0x36;
     alignas(16) char tmp0[16];
     for (unsigned i = 0; i < 2; ++i)
-        setRef(ARRAY_ELEMENT(char*, (&a1->shapes[0]), i), ((char**)(&a2->collisionShapes[0]))[(int64_t)(int)i]);
+        setRef(ARRAY_ELEMENT(char*, (&a1->shapes[0]), i), ((char**)(&a2->shapes[0]))[(int64_t)(int)i]);
     int slot = 0;
     if ((int64_t)a2->niShape == 0) slot = *(int*)&a2->unk58;
     if (a1->currentShapeIndex != slot && slot < 2 && ((int64_t*)(&a1->shapes[0]))[(int64_t)slot] != 0) {
@@ -200,16 +200,16 @@ extern "C" unsigned sub_141067540(bhkCharacterController* a1, bhkCharacterContro
         *(float*)(desc + 0x30) = 1.0f;
         *(float*)(desc + 0x44) = 1.0f;
         *(__m128*)&((Struct_141067540_desc*)desc)->unk60[0] = _mm_setzero_ps();
-        *(unsigned*)(desc + 0x00) = (a2->collisionFilterInfo & 0xffffff80u) | 0x23;
+        *(unsigned*)(desc + 0x00) = (a2->colFilter & 0xffffff80u) | 0x23;
         *(int64_t*)(desc + 0x08) = 0;
-        BSFadeNode* shapeSrc = (BSFadeNode*)(char*)a2->unk10;
+        BSFadeNode* shapeSrc = (BSFadeNode*)(char*)a2->object;
         float v13;
         if (shapeSrc) {
             v13 = shapeSrc->worldBound.radius;
         } else {
             (*(Vf10*)(*(char**)a1 + 0x10))((char*)a1, tmp1, 0);
             v13 = kFloat_1_copy10;
-            shapeSrc = (BSFadeNode*)(char*)a2->unk10;
+            shapeSrc = (BSFadeNode*)(char*)a2->object;
         }
         if (!(v13 > 0.0f)) v13 = kFloat_1_copy10;
         float hx = g_Explosion_TestExplosionUnderWater_float;

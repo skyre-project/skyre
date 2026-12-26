@@ -65,7 +65,7 @@ void** BGSProcedurePatrolExecState::Destruct() {
         void** vtbl = (void**)refCounted->unk00;  // src: GUESS (high) (vtable slot call)
         ((void (*)(void*, int))vtbl[0])(refCounted, 1);
     }
-    BGSPackageDataPointerTemplate_dtor_54360((BGSPackageDataPointerTemplate*)&this->packageDataRef);  // base dtor on embedded base at +0x28
+    BGSPackageDataPointerTemplate_dtor_54360((BGSPackageDataPointerTemplate*)&this->furnTarget);  // base dtor on embedded base at +0x28
     (*(void**)this) = IProcedureTreeExecState_vftable;
     return (void**)IProcedureTreeExecState_vftable;
 }

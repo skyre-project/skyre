@@ -232,9 +232,9 @@ BGSBaseAlias* BGSSceneActionDialogue::InitItem(BGSScene* scene /* src: GUESS (me
 void BGSSceneActionDialogue::StartAction(BGSScene* apParentScene /* name src: FO4_PDB */) {
     SKD_FN(1403ab540);
     if (this->Loops()) {
-        float loopTimer = this->loopTimer;  // src: GUESS (medium)
+        float loopTimer = this->currentLoopTimer;  // src: GUESS (medium)
         if (loopTimer > 0.0f) {
-            this->loopTimer = loopTimer - appTimer_2;
+            this->currentLoopTimer = loopTimer - appTimer_2;
             return;
         }
     }
@@ -313,7 +313,7 @@ void BGSSceneActionDialogue::StartAction(BGSScene* apParentScene /* name src: FO
                         }
                     }
                     unsigned rnd = BSRandom_UnsignedInt((unsigned*)g_MersenneTwister, 0xFFFFFFFFu);  // src: GUESS (medium)
-                    this->loopTimer = ((float)rnd * kFloat_2p328306em10) * (loopMax - loopMin) + loopMin;
+                    this->currentLoopTimer = ((float)rnd * kFloat_2p328306em10) * (loopMax - loopMin) + loopMin;
                 }
                 return;
             }
@@ -434,10 +434,10 @@ char BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene /* name src: F
 }
 
 // sub_1403abc50  name: BGSSceneActionDialogue::LoadBuffer  // src: COMMONLIB (vtable slot 0x9: void LoadBuffer(void* a_arg1, BGSLoadGameBuffer* a_buf) override)
-// sub_1403abc50: copy 4 bytes from self->loopTimer into buf via sub_140637e70, then tail-call sub_1403aafa0((BGSSceneAction*)self, arg1, buf)
+// sub_1403abc50: copy 4 bytes from self->currentLoopTimer into buf via sub_140637e70, then tail-call sub_1403aafa0((BGSSceneAction*)self, arg1, buf)
 unsigned int BGSSceneActionDialogue::LoadBuffer(BGSScene* arg1, BGSLoadGameBuffer* buf) {
     SKD_FN(1403abc50);
-    buf->LoadDataEndian(&this->loopTimer, 4);
+    buf->LoadDataEndian(&this->currentLoopTimer, 4);
     return (unsigned int)(unsigned char)(this->BGSSceneAction::LoadBuffer(arg1, buf));
 }
 
@@ -446,8 +446,8 @@ unsigned int BGSSceneActionDialogue::LoadBuffer(BGSScene* arg1, BGSLoadGameBuffe
 void BGSSceneActionDialogue::SaveGame(BGSSaveGameBuffer* dst /* src: GUESS (medium) */) {
     SKD_FN(1403abca0);
     typedef void (*Fn4)(char*, const void*, unsigned, unsigned);
-    // copy the 4-byte loopTimer field into the caller's buffer (BGSSaveGameBuffer::SaveDataEndian), then forward to the base implementation
-    ((Fn4)BGSSaveGameBuffer_SaveDataEndian)((char*)dst, &this->loopTimer, 4u, 0u);
+    // copy the 4-byte currentLoopTimer field into the caller's buffer (BGSSaveGameBuffer::SaveDataEndian), then forward to the base implementation
+    ((Fn4)BGSSaveGameBuffer_SaveDataEndian)((char*)dst, &this->currentLoopTimer, 4u, 0u);
     // BGSSceneAction::Unk_0A
     return (void)(BGSSceneAction_SaveGame(this, dst));
 }

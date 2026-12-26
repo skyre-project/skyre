@@ -109,9 +109,9 @@ struct bhkWorldM : public bhkWorld {
 
     // flat union member was: const bhkWorldM_vtbl* vtbl;                   // classhdr: vtable access
 
-    uint8_t unkC710[16];                      // C710  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unkC720[16];                      // C720  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    uint8_t unkC730[16];                      // C730  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t worldTotalSize[16];               // C710  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: FO4_PDB (confidence: high) bhkWorldM::WorldTotalSize (set from the first size argument of the constructor)
+    uint8_t borderSize[16];                   // C720  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: FO4_PDB (confidence: high) bhkWorldM::BorderSize (set from the second size argument of the constructor)
+    uint8_t broadPhaseSize[16];               // C730  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: FO4_PDB (confidence: high) bhkWorldM::BroadPhaseSize (copied from the broad phase maximum of the world setup data)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkWorldM* Construct(char* base /* src: GUESS (medium) */, void* settingsA__p, void* settingsB__p);           // sub_141082060
@@ -140,7 +140,7 @@ static_assert(offsetof(bhkWorldM, unkC584) == 0xC584, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, unkC588) == 0xC588, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, unkC590) == 0xC590, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, worldLock) == 0xC598, "bhkWorldM layout");
-static_assert(offsetof(bhkWorldM, stepListenerLock) == 0xC5A0, "bhkWorldM layout");
+static_assert(offsetof(bhkWorldM, stepListenerALock) == 0xC5A0, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, unkC5A8) == 0xC5A8, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, unkC5B0) == 0xC5B0, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, trapEntityListener) == 0xC5C0, "bhkWorldM layout");
@@ -155,11 +155,11 @@ static_assert(offsetof(bhkWorldM, pendingRemoveEntityCount) == 0xC6F0, "bhkWorld
 static_assert(offsetof(bhkWorldM, pendingAddEntityCount) == 0xC6F4, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, tau) == 0xC6F8, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, damping) == 0xC6FC, "bhkWorldM layout");
-static_assert(offsetof(bhkWorldM, unkC700) == 0xC700, "bhkWorldM layout");
+static_assert(offsetof(bhkWorldM, added) == 0xC700, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, toggleCollision) == 0xC701, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, unkC702) == 0xC702, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, unkC704) == 0xC704, "bhkWorldM layout");
 static_assert(offsetof(bhkWorldM, unkC706) == 0xC706, "bhkWorldM layout");
-static_assert(offsetof(bhkWorldM, unkC710) == 0xC710, "bhkWorldM layout");
-static_assert(offsetof(bhkWorldM, unkC720) == 0xC720, "bhkWorldM layout");
-static_assert(offsetof(bhkWorldM, unkC730) == 0xC730, "bhkWorldM layout");
+static_assert(offsetof(bhkWorldM, worldTotalSize) == 0xC710, "bhkWorldM layout");
+static_assert(offsetof(bhkWorldM, borderSize) == 0xC720, "bhkWorldM layout");
+static_assert(offsetof(bhkWorldM, broadPhaseSize) == 0xC730, "bhkWorldM layout");

@@ -14,8 +14,8 @@ struct NiMorphData__MorphTarget {
     SKD_METHOD long long SaveBinary(NiStream* stream /* src: GUESS (medium) */, int count /* src: GUESS (medium) */); // sub_140f81b40
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* targetVerts;                       // 00  // src: GUESS (confidence: high) (ReplaceTargetVerts frees the old array and stores the new one)
+    void* targetVerts;                       // 00  // src: FO4_PDB (confidence: high) MorphTarget::m_aTargetVerts (ReplaceTargetVerts frees and replaces it)
     unsigned char unk08[0x10];               // 08
-    void* unk18;                             // 18
+    void* legacyInterpolator;                // 18  // src: FO4_PDB (confidence: high) MorphTarget::m_spLegacyInterpolator (reference released by the destructor after the vertices)
 };
-static_assert(offsetof(NiMorphData__MorphTarget, unk18) == 0x18, "NiMorphData__MorphTarget layout");
+static_assert(offsetof(NiMorphData__MorphTarget, legacyInterpolator) == 0x18, "NiMorphData__MorphTarget layout");

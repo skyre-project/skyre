@@ -577,7 +577,7 @@ extern "C" void sub_140704c70(char* self, Actor* actor) {
             ((Struct_140704c70_HI*)HI)->unk340 = ((Struct_140704c70_HI*)HI)->unk340 - DELTA;
             Struct_140704c70_h* h = (Struct_140704c70_h*)(HI);
             if (0.0f > h->unk340) {
-                if (((Vf208)vt((char*)actor, SlotOf(Actor, SetDialogueWithPlayer)))((char*)actor, true, (unsigned char)((HighProcessData*)h)->forceGreet, h->unk270))
+                if (((Vf208)vt((char*)actor, SlotOf(Actor, SetDialogueWithPlayer)))((char*)actor, true, (unsigned char)((HighProcessData*)h)->forceGreeting, h->unk270))
                     HI[0x464] = 0;
             }
             return;
@@ -585,7 +585,7 @@ extern "C" void sub_140704c70(char* self, Actor* actor) {
         float g = *(float*)fAIActivateReach;
         if ((*(char**)MenuTopicManager_pInstance)[0xb1] || g * g > ((Struct_140704c70_HI*)HI)->unk278) {
             Struct_140704c70_h* h = (Struct_140704c70_h*)(HI);
-            if (!((Vf208)vt((char*)actor, SlotOf(Actor, SetDialogueWithPlayer)))((char*)actor, true, (unsigned char)((HighProcessData*)h)->forceGreet, h->unk270))
+            if (!((Vf208)vt((char*)actor, SlotOf(Actor, SetDialogueWithPlayer)))((char*)actor, true, (unsigned char)((HighProcessData*)h)->forceGreeting, h->unk270))
                 goto L19f;
         } else {
             DialogueMenuUtils_CloseMenu();

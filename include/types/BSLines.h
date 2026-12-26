@@ -117,8 +117,8 @@ struct BSLines : public BSGeometry {
 
     // flat union member was: const BSLines_vtbl* vtbl;                     // classhdr: vtable access
 
-    uint16_t lineCount;                       // 158  std::uint16_t  // src: GUESS (confidence: high) (passed as the line count when drawing; the index count is twice this)
-    uint16_t vertexCount;                     // 15A  std::uint16_t  // src: GUESS (confidence: high) (number of points copied and packed, and the vertex count of the dynamic buffer)
+    uint16_t lineCount;                       // 158  std::uint16_t  // src: FO4_PDB (confidence: high) BSLines::usLineCount (copied with the vertex count in CopyMembers and doubled for the index count)
+    uint16_t vertexCount;                     // 15A  std::uint16_t  // src: FO4_PDB (confidence: high) BSLines::usVertexCount (copied after the line count and used as the dynamic vertex count in both games)
     unsigned char _pad_15C[0x4];
 
     // ---- class methods (classhdr.py) ----

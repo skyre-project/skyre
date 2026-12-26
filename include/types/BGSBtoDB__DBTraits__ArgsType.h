@@ -14,7 +14,7 @@ struct BGSBtoDB__DBTraits__ArgsType {
     int64_t node;                            // 00  // src: FO4_PDB (confidence: medium) (BGSBtoDB::DBTraits::ArgsType::pNode)
     int32_t cellX;                           // 08  // src: FO4_PDB (confidence: medium) (BGSBtoDB::DBTraits::ArgsType::iCellX)
     int32_t cellY;                           // 0C  // src: FO4_PDB (confidence: medium) (BGSBtoDB::DBTraits::ArgsType::iCellY)
-    int64_t objectsTexture;                  // 10  // src: GUESS (confidence: high) (requested with the terrain objects DDS path and waited on in WaitForTextures)
-    int64_t objectsNormalTexture;            // 18  // src: GUESS (confidence: high) (requested with the terrain normal map path and waited on in WaitForTextures)
+    int64_t diffuse;                         // 10  // src: FO4_PDB (confidence: high) ArgsType::Diffuse (first texture waited on in WaitForTextures)
+    int64_t normal;                          // 18  // src: FO4_PDB (confidence: high) ArgsType::Normal (second texture waited on in WaitForTextures)
 };
-static_assert(offsetof(BGSBtoDB__DBTraits__ArgsType, objectsNormalTexture) == 0x18, "BGSBtoDB__DBTraits__ArgsType layout");
+static_assert(offsetof(BGSBtoDB__DBTraits__ArgsType, normal) == 0x18, "BGSBtoDB__DBTraits__ArgsType layout");

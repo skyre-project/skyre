@@ -52,7 +52,7 @@ struct CombatController {
     uint8_t unk37;                            // 37  std::uint8_t
     TESCombatStyle* combatStyle;              // 38
     bool stoppedCombat;                       // 40
-    bool unk41;                               // 41
+    bool stoppingCombat;                      // 41  // src: FO4_PDB (confidence: medium) CombatController::bStoppingCombat (flag saved right after the stop combat flag, set when the target check fails)
     bool ignoringCombat;                      // 42
     bool inactive;                            // 43
     clib::AITimer updateTimer;                // 44  AITimer  // src: FO4_PDB +0x44 (old: unk44)
@@ -140,7 +140,7 @@ static_assert(offsetof(CombatController, unk36) == 0x36, "CombatController layou
 static_assert(offsetof(CombatController, unk37) == 0x37, "CombatController layout");
 static_assert(offsetof(CombatController, combatStyle) == 0x38, "CombatController layout");
 static_assert(offsetof(CombatController, stoppedCombat) == 0x40, "CombatController layout");
-static_assert(offsetof(CombatController, unk41) == 0x41, "CombatController layout");
+static_assert(offsetof(CombatController, stoppingCombat) == 0x41, "CombatController layout");
 static_assert(offsetof(CombatController, ignoringCombat) == 0x42, "CombatController layout");
 static_assert(offsetof(CombatController, inactive) == 0x43, "CombatController layout");
 static_assert(offsetof(CombatController, updateTimer) == 0x44, "CombatController layout");

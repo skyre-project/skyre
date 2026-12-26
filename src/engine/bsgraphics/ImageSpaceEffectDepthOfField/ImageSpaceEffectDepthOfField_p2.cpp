@@ -88,8 +88,8 @@ void ImageSpaceEffectDepthOfField::Destruct() {
         *(void**)this->effectParams.data = 0;
     }
     // Destroy the inline array of 4 x 0x20-byte elements at this+0xC8.
-    CRT_EHVectorDestructorIterator(this->unk0C8, 0x20, 4, (void (*)(void*))ReleaseRefCountedSlot_54ed0);
-    ReleaseRefCountedSlot_54ed0(&this->unk0A8);
+    CRT_EHVectorDestructorIterator(this->buffers, 0x20, 4, (void (*)(void*))ReleaseRefCountedSlot_54ed0);
+    ReleaseRefCountedSlot_54ed0(&this->maskBufferTexture);
     // Restore the base-class vtable before the tail call into the base teardown.
     this->options.__vftable = NiTArray_bool_NiTMallocInterface_bool_vftable;
     crt_NiFree((char*)this->options.data);
@@ -139,10 +139,10 @@ ImageSpaceEffectDepthOfField* ImageSpaceEffectDepthOfField::DeletingDtor(char de
         }
         *(void**)this->effectParams.data = 0;
     }
-    // unk0C8 is the ImageSpaceTexture[4] block, released via its own dtor
-    CRT_EHVectorDestructorIterator(this->unk0C8, 0x20, 4, (void (*)(void*))ReleaseRefCountedSlot_54ed0);  // src: GUESS (low)
-    // unk0A8 is the 8-byte member torn down before the options array
-    ReleaseRefCountedSlot_54ed0(&this->unk0A8);  // src: GUESS (low)
+    // buffers is the ImageSpaceTexture[4] block, released via its own dtor
+    CRT_EHVectorDestructorIterator(this->buffers, 0x20, 4, (void (*)(void*))ReleaseRefCountedSlot_54ed0);  // src: GUESS (low)
+    // maskBufferTexture is the 8-byte member torn down before the options array
+    ReleaseRefCountedSlot_54ed0(&this->maskBufferTexture);  // src: GUESS (low)
     this->options.__vftable = NiTArray_bool_NiTMallocInterface_bool_vftable;
     crt_NiFree((char*)this->options.data);  // src: GUESS (low)
     this->ImageSpaceEffect::Destruct();  // src: GUESS (low)

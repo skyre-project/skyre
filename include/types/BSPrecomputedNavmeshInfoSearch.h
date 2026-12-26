@@ -64,12 +64,12 @@ static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, isOnTaskletThread) == 0x1
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk1F8) == 0x1F8, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk1FC) == 0x1FC, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk200) == 0x200, "BSPrecomputedNavmeshInfoSearch layout");
-static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk208) == 0x208, "BSPrecomputedNavmeshInfoSearch layout");
+static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, startMesh) == 0x208, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk210) == 0x210, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk214) == 0x214, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk218) == 0x218, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, goalMesh) == 0x220, "BSPrecomputedNavmeshInfoSearch layout");
-static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, pathingLockData) == 0x228, "BSPrecomputedNavmeshInfoSearch layout");
+static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, actorLockData) == 0x228, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, doorLockDisposition) == 0x230, "BSPrecomputedNavmeshInfoSearch layout");
-static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk234) == 0x234, "BSPrecomputedNavmeshInfoSearch layout");
+static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, sameSpace) == 0x234, "BSPrecomputedNavmeshInfoSearch layout");
 static_assert(offsetof(BSPrecomputedNavmeshInfoSearch, unk235) == 0x235, "BSPrecomputedNavmeshInfoSearch layout");

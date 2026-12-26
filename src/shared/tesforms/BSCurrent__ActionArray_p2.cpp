@@ -125,7 +125,7 @@ unsigned long long* BSCurrent__ActionArray::ActionArray_140fcc2f0(void* src__p, 
     *(unsigned long long*)table = 0;
     unsigned copyBytes = slotCount << 4;  // src: GUESS (medium)
     extraSlots = BSCurrent_Action_Size[0] + extraSlots;
-    table->capacity = extraSlots;
+    table->bufferSize = extraSlots;
     unsigned long long allocSize = (unsigned)(extraSlots * 16);  // src: GUESS (medium)
     table->effectiveSize = slotCount;
     table->actionCount = 0;

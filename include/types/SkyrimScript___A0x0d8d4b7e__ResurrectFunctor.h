@@ -18,7 +18,7 @@ struct SkyrimScript___A0x0d8d4b7e__ResurrectFunctor {
 
     uint32_t _refCount;                       // 08  mutable volatile std::uint32_t
     uint32_t stackID;                         // 0C  VMStackID
-    uint32_t refHandle;                       // 10  std::uint32_t  // src: GUESS (confidence: high) +0x10 (old: unk10)
+    uint32_t targetActorHandle;               // 10  std::uint32_t  // src: FO4_PDB (confidence: medium) ResurrectFunctor::hTargetActor (same place and type; only handle of the functor)
     unsigned char _pad_14[0x4];
     void* vm;                                 // 18  // src: EXE +0x18 (old: unk18)
 
@@ -32,5 +32,5 @@ struct SkyrimScript___A0x0d8d4b7e__ResurrectFunctor {
 static_assert(sizeof(SkyrimScript___A0x0d8d4b7e__ResurrectFunctor) == 0x20, "SkyrimScript___A0x0d8d4b7e__ResurrectFunctor layout");
 static_assert(offsetof(SkyrimScript___A0x0d8d4b7e__ResurrectFunctor, _refCount) == 0x08, "SkyrimScript___A0x0d8d4b7e__ResurrectFunctor layout");
 static_assert(offsetof(SkyrimScript___A0x0d8d4b7e__ResurrectFunctor, stackID) == 0x0C, "SkyrimScript___A0x0d8d4b7e__ResurrectFunctor layout");
-static_assert(offsetof(SkyrimScript___A0x0d8d4b7e__ResurrectFunctor, refHandle) == 0x10, "SkyrimScript___A0x0d8d4b7e__ResurrectFunctor layout");
+static_assert(offsetof(SkyrimScript___A0x0d8d4b7e__ResurrectFunctor, targetActorHandle) == 0x10, "SkyrimScript___A0x0d8d4b7e__ResurrectFunctor layout");
 static_assert(offsetof(SkyrimScript___A0x0d8d4b7e__ResurrectFunctor, vm) == 0x18, "SkyrimScript___A0x0d8d4b7e__ResurrectFunctor layout");

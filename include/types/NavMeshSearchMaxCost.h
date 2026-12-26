@@ -35,7 +35,7 @@ struct NavMeshSearchMaxCost : public BSNavmeshSearch {
     void* currentRequest;                     // 1B0  // src: FO4_PDB (confidence: high) NavMeshSearchMaxCost::rCurrentRequest (old: unk1B0)
     void* badNodes;                           // 1B8  // src: FO4_PDB (confidence: high) NavMeshSearchMaxCost::rBadNodes (old: unk1B8)
     void* highLevelSolution;                  // 1C0  // src: FO4_PDB (confidence: high) NavMeshSearchMaxCost::rHighLevelSolution (old: unk1C0)
-    uint32_t unk1C8;                          // 1C8  std::uint32_t
+    uint32_t maxDist;                         // 1C8  std::uint32_t  // src: FO4_PDB (confidence: high) NavMeshSearchMaxCost::fMaxDist (constructor zeroes it next to the goal flag, in the same order as Fallout 4)
     uint8_t hasGoalNode;                      // 1CC  std::uint8_t  // src: FO4_PDB +0x1CC (old: unk1CC)
     unsigned char _pad_1CD[0x3];
 
@@ -83,10 +83,10 @@ static_assert(offsetof(NavMeshSearchMaxCost, unk188) == 0x188, "NavMeshSearchMax
 static_assert(offsetof(NavMeshSearchMaxCost, unk190) == 0x190, "NavMeshSearchMaxCost layout");
 static_assert(offsetof(NavMeshSearchMaxCost, unk194) == 0x194, "NavMeshSearchMaxCost layout");
 static_assert(offsetof(NavMeshSearchMaxCost, unk198) == 0x198, "NavMeshSearchMaxCost layout");
-static_assert(offsetof(NavMeshSearchMaxCost, navmeshSearchFilters) == 0x1A0, "NavMeshSearchMaxCost layout");
+static_assert(offsetof(NavMeshSearchMaxCost, filters) == 0x1A0, "NavMeshSearchMaxCost layout");
 static_assert(offsetof(NavMeshSearchMaxCost, preferredTriangleMultiplier) == 0x1A8, "NavMeshSearchMaxCost layout");
 static_assert(offsetof(NavMeshSearchMaxCost, currentRequest) == 0x1B0, "NavMeshSearchMaxCost layout");
 static_assert(offsetof(NavMeshSearchMaxCost, badNodes) == 0x1B8, "NavMeshSearchMaxCost layout");
 static_assert(offsetof(NavMeshSearchMaxCost, highLevelSolution) == 0x1C0, "NavMeshSearchMaxCost layout");
-static_assert(offsetof(NavMeshSearchMaxCost, unk1C8) == 0x1C8, "NavMeshSearchMaxCost layout");
+static_assert(offsetof(NavMeshSearchMaxCost, maxDist) == 0x1C8, "NavMeshSearchMaxCost layout");
 static_assert(offsetof(NavMeshSearchMaxCost, hasGoalNode) == 0x1CC, "NavMeshSearchMaxCost layout");

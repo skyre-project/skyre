@@ -1164,7 +1164,7 @@ MovementControllerNPC* MovementControllerNPC::Construct(unsigned formId /* src: 
     this->idleMessage = 0;
     this->actorPtr = 0;
     *(long long*)&this->movementType = 2;
-    *(int*)&this->unk1C8 = 0;
+    *(int*)&this->setLoaded = 0;
     TESForm* form = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
     if (form && form->formType == FormType::kActorCharacter)
         sel = form;
@@ -1838,15 +1838,15 @@ void MovementControllerNPC::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (lo
 
     stream.ReadByte(&this->flying);
     stream.ReadByte(&this->controlsDriven);
-    stream.ReadByte(&this->unk1C6);
-    stream.ReadByte(&this->unk1C7);
-    stream.ReadByte(&this->unk1C8);
-    stream.ReadByte(&this->unk1C9);
-    stream.ReadByte(&this->unk1CA);
+    stream.ReadByte(&this->directControl);
+    stream.ReadByte(&this->plannerDirectControl);
+    stream.ReadByte(&this->setLoaded);
+    stream.ReadByte(&this->fullSetLoaded);
+    stream.ReadByte(&this->staticPath);
 
     intptr_t state = (int)this->movementType;  // src: GUESS (medium) (current state id)
-    this->unk1C9 = 0;
-    this->unk1C8 = 0;
+    this->fullSetLoaded = 0;
+    this->setLoaded = 0;
 
     switch (state) {
     case 0:

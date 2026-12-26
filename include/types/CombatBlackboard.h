@@ -15,13 +15,13 @@ struct CombatBlackboard {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    unsigned char dataOffsetMap[0x4];        // 08  // src: GUESS (confidence: medium) (hash map from each value's handler to its offset in the buffer)
+    unsigned char map[0x4];                  // 08  // src: FO4_PDB (confidence: medium) CombatBlackboard::Map (hash map that entries are inserted into while loading)
     uint32_t unk0C;                          // 0C
     unsigned char _pad_10[0x18];
     void* unk28;                             // 28
-    void* dataBuffer;                        // 30  // src: GUESS (confidence: high) (buffer that loaded values are written into and that is reallocated to grow)
-    uint32_t dataCapacity;                   // 38  // src: GUESS (confidence: high) (buffer is grown when the new used size exceeds it)
-    uint32_t dataSize;                       // 3C  // src: GUESS (confidence: high) (used bytes; a new value's aligned size is added to it)
+    void* stackBuffer;                       // 30  // src: FO4_PDB (confidence: high) CombatBlackboard::Stack.pBuffer (buffer that loaded values are written into and that grows)
+    uint32_t stackBufferSize;                // 38  // src: FO4_PDB (confidence: high) CombatBlackboard::Stack.uiBufferSize (compared with the new used size before the buffer is grown)
+    uint32_t stackSize;                      // 3C  // src: FO4_PDB (confidence: high) CombatBlackboard::Stack.uiSize (used bytes, raised by each value's size rounded to four)
     unsigned char flags[0x8];                // 40  // src: FO4_PDB (confidence: medium) (CombatBlackboard::uiFlags)
 };
 static_assert(offsetof(CombatBlackboard, flags) == 0x40, "CombatBlackboard layout");

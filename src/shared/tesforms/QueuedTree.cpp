@@ -112,7 +112,7 @@ unsigned char QueuedTree::InitializeSkinnedTree(BSTreeNode* self /* src: GUESS (
             cachedTarget->flags_128 &= (unsigned short)0xfffe;
             cachedTarget = self->switchNode;
         }
-        *(float*)&self->unk170 = (kFloat_1_copy10 - fTreesMidLODSwitchDist_Display) / (float)cachedTarget->children.size;
+        *(float*)&self->distanceBetweenLODTrees = (kFloat_1_copy10 - fTreesMidLODSwitchDist_Display) / (float)cachedTarget->children.size;
     }
     return BSShaderProperty_SetFlagRecurse(self, 8, bTreesReceiveShadows_Display, 1);
 }

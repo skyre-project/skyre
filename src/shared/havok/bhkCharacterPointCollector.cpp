@@ -248,8 +248,8 @@ bhkCharacterPointCollector* bhkCharacterPointCollector::Construct(bhkCharacterPo
         this->hits.size = 0;
         this->earlyOutDistance = 3.40282e38f;
         *(char**)this = bhkCharacterPointCollector_vftable;
-        this->unk220 = target;
-        Struct_1410dd3d0_subobj* subobj = (Struct_1410dd3d0_subobj*)&this->trackedContacts;  // src: GUESS (medium)
+        this->startCollector = target;
+        Struct_1410dd3d0_subobj* subobj = (Struct_1410dd3d0_subobj*)&this->collisions;  // src: GUESS (medium)
         BSTAlignedHeapArrayAllocatorBase_ctor((char*)subobj);
         BSTArrayBase_ctor((char*)&subobj->unk10);
         this->hits.size = 0;
@@ -270,7 +270,7 @@ void* bhkCharacterPointCollector::Destruct() {
     unsigned* tag = &core1_tlsAllocTag;  // src: GUESS (medium) (TLS alloc tag pointer)
     unsigned saved = *tag;  // src: GUESS (medium) (previous tag, restored below)
     *tag = 0x37;  // tag used while the array storage is released
-    Struct_1410dd460_arr* arr = (Struct_1410dd460_arr*)&this->trackedContacts;  // src: GUESS (medium) (point-collector entry array: data +0, count +0x10)
+    Struct_1410dd460_arr* arr = (Struct_1410dd460_arr*)&this->collisions;  // src: GUESS (medium) (point-collector entry array: data +0, count +0x10)
     Struct_1410dd460_cur* cur = (Struct_1410dd460_cur*)((arr->unk10) ? (char*)arr->unk00 : 0);  // src: GUESS (medium) (iterator over 0x50-byte entries)
     for (;;) {
         unsigned cnt = arr->unk10;  // src: GUESS (low) (current entry count)
@@ -305,9 +305,9 @@ long long bhkCharacterPointCollector::ProcessContactEvents() {
     this->hits.size = 0;
     this->earlyOutDistance = 3.40282e38f;
 
-    unsigned int count = this->trackedContacts.size;  // src: GUESS (medium)
+    unsigned int count = this->collisions.size;  // src: GUESS (medium)
     if (count) {
-        char* entries = *(char**)&this->trackedContacts;  // src: GUESS (medium)
+        char* entries = *(char**)&this->collisions;  // src: GUESS (medium)
         char* entriesEnd = (char*)&((Struct_bhkCharacterPointCollector_unk228_el*)entries)[(long long)count];  // src: GUESS (medium)
         if (entries != entriesEnd) {
             // First pass: dispatch each entry to its handler by type (0 or 1).
@@ -336,26 +336,26 @@ long long bhkCharacterPointCollector::ProcessContactEvents() {
                 }
                 ++entry;
             } while ((char*)entry != entriesEnd);
-            count = this->trackedContacts.size;
+            count = this->collisions.size;
         }
     }
 
     Struct_1410dd460_cur* cursor = 0;  // src: GUESS (medium)
     if (count)
-        cursor = (Struct_1410dd460_cur*)*(char**)&this->trackedContacts;
+        cursor = (Struct_1410dd460_cur*)*(char**)&this->collisions;
 
     // Second pass: remove entries whose type is 1 (compacting the array), otherwise mark them 1.
     long long result;  // src: GUESS (low)
     for (;;) {
-        result = count ? (long long)((char*)&((Struct_bhkCharacterPointCollector_unk228_el*)(*(char**)&this->trackedContacts))[(long long)count]) : 0LL;
+        result = count ? (long long)((char*)&((Struct_bhkCharacterPointCollector_unk228_el*)(*(char**)&this->collisions))[(long long)count]) : 0LL;
         if ((long long)cursor == result)
             break;
         if (*(int*)cursor == 1) {
             Struct_1410dd8a0_refr* refr = (Struct_1410dd8a0_refr*)cursor->unk40;  // src: GUESS (medium)
             hkReferencedObject_RemoveReference((char*)refr + refr->unk20);
-            char* base = *(char**)&this->trackedContacts;  // src: GUESS (medium)
+            char* base = *(char**)&this->collisions;  // src: GUESS (medium)
             long long index = ((char*)cursor - base) / 0x50;  // src: GUESS (medium)
-            unsigned int* countPtr = &this->trackedContacts.size;  // src: GUESS (medium)
+            unsigned int* countPtr = &this->collisions.size;  // src: GUESS (medium)
             unsigned int curCount = *countPtr;  // src: GUESS (medium)
             if (curCount == 1) {
                 count = 1;
@@ -369,7 +369,7 @@ long long bhkCharacterPointCollector::ProcessContactEvents() {
                 count = --*countPtr;
             }
             if (count) {
-                cursor = (Struct_1410dd460_cur*)&((Struct_bhkCharacterPointCollector_unk228_el*)(*(char**)&this->trackedContacts))[index];
+                cursor = (Struct_1410dd460_cur*)&((Struct_bhkCharacterPointCollector_unk228_el*)(*(char**)&this->collisions))[index];
             } else {
                 count = 0;
                 cursor = 0;
@@ -377,7 +377,7 @@ long long bhkCharacterPointCollector::ProcessContactEvents() {
         } else {
             *(int*)cursor = 1;
             ++cursor;
-            count = this->trackedContacts.size;
+            count = this->collisions.size;
         }
     }
     return result;
@@ -437,7 +437,7 @@ unsigned bhkCharacterPointCollector::filterOutEdgeHits() {
             --loopCount;
         } while (loopCount);
     }
-    bhkCharacterPointCollector* other = this->unk220;  // src: GUESS (medium) second element array
+    bhkCharacterPointCollector* other = this->startCollector;  // src: GUESS (medium) second element array
     if (other) {
         long long cnt2 = other->hits.size;  // src: GUESS (medium) second array count
         if (other->hits.size) {
@@ -454,7 +454,7 @@ unsigned bhkCharacterPointCollector::filterOutEdgeHits() {
                         char* baseA = ((char*)this->hits.data);  // src: GUESS (medium) primary array
                         cnt3 = cnt3 - 1;
                         --rem;
-                        char* baseB = ((char*)this->unk220->hits.data);  // src: GUESS (medium) second array
+                        char* baseB = ((char*)this->startCollector->hits.data);  // src: GUESS (medium) second array
                         if (((Struct_1410ddad0_baseB*)((char*)baseB + off2))->unk28 == 1 && ((Struct_1410ddad0_baseA*)((char*)baseA + off3))->unk28 != 1) {
                             __m128 r = _mm_mul_ps(
                                 _mm_sub_ps(_mm_loadu_ps((float*)(baseB + off2)), _mm_loadu_ps((float*)(baseA + off3))),
@@ -493,7 +493,7 @@ void* bhkCharacterPointCollector::DeletingDtor(unsigned flags /* src: GUESS (med
     (*(void**)this) = vtbl_141a96730;
     {
         BaseDtor base = {((char*)this)};  // src: GUESS (medium)
-        HitArray* hits = (HitArray*)&this->trackedContacts;  // src: GUESS (medium)
+        HitArray* hits = (HitArray*)&this->collisions;  // src: GUESS (medium)
         struct ArrDtor {
             HitArray* a;  // src: GUESS (medium)
             __forceinline ~ArrDtor() { a->~HitArray(); }

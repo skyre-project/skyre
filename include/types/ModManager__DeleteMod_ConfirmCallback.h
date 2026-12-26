@@ -28,8 +28,8 @@ struct ModManager__DeleteMod_ConfirmCallback : public IMessageBoxCallback {
 
     // flat union member was: const ModManager__DeleteMod_ConfirmCallback_vtbl* vtbl; // classhdr: vtable access
 
-    void* unk10;                              // 10
-    uint32_t unk18;                           // 18  std::uint32_t
+    void* deleteModObjectInterface;           // 10  // src: FO4_PDB (confidence: high) DeleteMod_ConfirmCallback::deleteMod.pObjectInterface (value interface released and cleared in the destructor of both games)
+    uint32_t deleteModType;                   // 18  std::uint32_t  // src: FO4_PDB (confidence: high) DeleteMod_ConfirmCallback::deleteMod.Type (type word tested for the managed bit 0x40 in the destructor of both games)
     unsigned char _pad_1C[0x4];
     void* unk20;                              // 20
 
@@ -40,6 +40,6 @@ struct ModManager__DeleteMod_ConfirmCallback : public IMessageBoxCallback {
 static_assert(sizeof(ModManager__DeleteMod_ConfirmCallback) == 0x28, "ModManager__DeleteMod_ConfirmCallback layout");
 static_assert(offsetof(ModManager__DeleteMod_ConfirmCallback, _refCount) == 0x08, "ModManager__DeleteMod_ConfirmCallback layout");
 static_assert(offsetof(ModManager__DeleteMod_ConfirmCallback, pad0C) == 0x0C, "ModManager__DeleteMod_ConfirmCallback layout");
-static_assert(offsetof(ModManager__DeleteMod_ConfirmCallback, unk10) == 0x10, "ModManager__DeleteMod_ConfirmCallback layout");
-static_assert(offsetof(ModManager__DeleteMod_ConfirmCallback, unk18) == 0x18, "ModManager__DeleteMod_ConfirmCallback layout");
+static_assert(offsetof(ModManager__DeleteMod_ConfirmCallback, deleteModObjectInterface) == 0x10, "ModManager__DeleteMod_ConfirmCallback layout");
+static_assert(offsetof(ModManager__DeleteMod_ConfirmCallback, deleteModType) == 0x18, "ModManager__DeleteMod_ConfirmCallback layout");
 static_assert(offsetof(ModManager__DeleteMod_ConfirmCallback, unk20) == 0x20, "ModManager__DeleteMod_ConfirmCallback layout");

@@ -11,6 +11,6 @@ struct BGSPickLockEvent {
     SKD_METHOD long long Construct_140530780(TESObjectREFR* primaryRef /* src: GUESS (medium) */, TESObjectREFR* secondaryRef /* src: GUESS (medium) */); // sub_140530780
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    uint64_t unk00;                          // 00
+    uint64_t actorHandle;                    // 00  // src: FO4_PDB (confidence: high) BGSPickLockEvent::hActor (first handle written by the constructor in both games)
 };
-static_assert(offsetof(BGSPickLockEvent, unk00) == 0x0, "BGSPickLockEvent layout");
+static_assert(offsetof(BGSPickLockEvent, actorHandle) == 0x0, "BGSPickLockEvent layout");

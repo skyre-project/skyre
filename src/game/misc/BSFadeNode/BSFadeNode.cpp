@@ -809,7 +809,7 @@ unsigned char BSFadeNode::Init() {
     unsigned char newFlags = (prevFlags & 0xE8) | 2;  // src: GUESS (low) (masked and re-tagged flags)
     this->meshLODLevels = 0xF3;
     this->flags02 = newFlags;
-    this->blendedTargetFade = 1.0f;
+    this->previousMaxes = 1.0f;
     this->canStippleFade = 1;
     return newFlags;  // src: GUESS (low)
 }

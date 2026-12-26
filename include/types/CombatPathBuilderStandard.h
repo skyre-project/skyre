@@ -31,9 +31,9 @@ struct CombatPathBuilderStandard : public CombatPathBuilder {
     // flat union member was: const CombatPathBuilderStandard_vtbl* vtbl;   // classhdr: vtable access
 
     uint8_t goalLocation[48];                 // 50  std::uint8_t [0x30]  // src: FO4_PDB (confidence: high) CombatPathBuilderStandard::GoalLocation (old: unk50)
-    float unk80;                              // 80
-    float unk84;                              // 84
-    float unk88;                              // 88
+    float goalRadiusLocationX;                // 80  // src: FO4_PDB (confidence: high) CombatPathBuilderStandard::GoalRadiusLocation.x (point right after the goal location, used in the cylinder distance check)
+    float goalRadiusLocationY;                // 84  // src: FO4_PDB (confidence: high) CombatPathBuilderStandard::GoalRadiusLocation.y (second part of the point that follows the goal location)
+    float goalRadiusLocationZ;                // 88  // src: FO4_PDB (confidence: high) CombatPathBuilderStandard::GoalRadiusLocation.z (third part of the point that follows the goal location)
     uint32_t goalRadiusOverride;              // 8C  std::uint32_t  // src: FO4_PDB (confidence: medium) CombatPathBuilderStandard::fGoalRadiusOverride (old: unk8C)
     void* unk90;                              // 90
     unsigned char _pad_98[0x80];
@@ -53,13 +53,13 @@ static_assert(sizeof(CombatPathBuilderStandard) == 0x120, "CombatPathBuilderStan
 static_assert(offsetof(CombatPathBuilderStandard, request) == 0x08, "CombatPathBuilderStandard layout");
 static_assert(offsetof(CombatPathBuilderStandard, solution) == 0x10, "CombatPathBuilderStandard layout");
 static_assert(offsetof(CombatPathBuilderStandard, startLocation) == 0x18, "CombatPathBuilderStandard layout");
-static_assert(offsetof(CombatPathBuilderStandard, connectedNavmesh) == 0x28, "CombatPathBuilderStandard layout");
+static_assert(offsetof(CombatPathBuilderStandard, startLocationNavMesh) == 0x28, "CombatPathBuilderStandard layout");
 static_assert(offsetof(CombatPathBuilderStandard, state) == 0x48, "CombatPathBuilderStandard layout");
 static_assert(offsetof(CombatPathBuilderStandard, stage) == 0x4C, "CombatPathBuilderStandard layout");
 static_assert(offsetof(CombatPathBuilderStandard, goalLocation) == 0x50, "CombatPathBuilderStandard layout");
-static_assert(offsetof(CombatPathBuilderStandard, unk80) == 0x80, "CombatPathBuilderStandard layout");
-static_assert(offsetof(CombatPathBuilderStandard, unk84) == 0x84, "CombatPathBuilderStandard layout");
-static_assert(offsetof(CombatPathBuilderStandard, unk88) == 0x88, "CombatPathBuilderStandard layout");
+static_assert(offsetof(CombatPathBuilderStandard, goalRadiusLocationX) == 0x80, "CombatPathBuilderStandard layout");
+static_assert(offsetof(CombatPathBuilderStandard, goalRadiusLocationY) == 0x84, "CombatPathBuilderStandard layout");
+static_assert(offsetof(CombatPathBuilderStandard, goalRadiusLocationZ) == 0x88, "CombatPathBuilderStandard layout");
 static_assert(offsetof(CombatPathBuilderStandard, goalRadiusOverride) == 0x8C, "CombatPathBuilderStandard layout");
 static_assert(offsetof(CombatPathBuilderStandard, unk90) == 0x90, "CombatPathBuilderStandard layout");
 static_assert(offsetof(CombatPathBuilderStandard, unk118) == 0x118, "CombatPathBuilderStandard layout");

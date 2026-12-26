@@ -408,10 +408,10 @@ extern "C" void sub_141512540(char* scene, BSLight* geom, Struct_140222820* outL
         set = (Struct_141512540_set*)list->portalGraphEntry;
         if (set->unk130) {
             BSPortalGraph* shadows = (BSPortalGraph*)set->unk10;
-            if (shadows && shadows->nodes.size) {
+            if (shadows && shadows->unboundNodes.size) {
                 long long off = 0;
-                for (unsigned long long n = shadows->nodes.size; n; --n, off += 8)
-                    BSTArray_PushBackAddRef_122e0(outLights, (NiNode*)(*(void**)(off + (char*)shadows->nodes.data)));
+                for (unsigned long long n = shadows->unboundNodes.size; n; --n, off += 8)
+                    BSTArray_PushBackAddRef_122e0(outLights, (NiNode*)(*(void**)(off + (char*)shadows->unboundNodes.data)));
             }
             if (self_->children.freeIdx > 6) {
                 char* c = ((char*)self_->children.data[6]);

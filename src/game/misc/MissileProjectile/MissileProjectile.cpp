@@ -600,7 +600,7 @@ void MissileProjectile::UpdateImpl(float dt) {
             Struct_1407f2310_v17* v17 = (Struct_1407f2310_v17*)Node(self);
             if (xformSrc && v17) {
                 XformTmp t;
-                NiTransform_times((float*)&xformSrc->world, t.m, (float*)&((MissileProjectile*)self)->stickTransform.rotate.entry[0][0]);
+                NiTransform_times((float*)&xformSrc->world, t.m, (float*)&((MissileProjectile*)self)->followOffset.rotate.entry[0][0]);
                 (*(__m128*)&v17->unk48) = *(__m128*)&t.m[0];
                 (*(__m128*)&v17->unk58) = *(__m128*)&t.m[4];
                 v17->unk68 = t.m[8];

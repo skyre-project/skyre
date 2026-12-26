@@ -11,8 +11,8 @@ struct BGSScene__IsDialogueWaitFunctor {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* scene;                             // 00  // src: FO4_PDB (confidence: high) (BGSScene::IsDialogueWaitFunctor::pScene)
-    void* firstActor;                        // 08  // src: GUESS (confidence: medium) (receives the first actor found among the aliased references)
-    void* secondActor;                       // 10  // src: GUESS (confidence: medium) (receives the next actor found after the first one is stored)
+    void* speaker;                           // 08  // src: FO4_PDB (confidence: high) IsDialogueWaitFunctor::pSpeaker (receives the first actor found, same logic in both games)
+    void* target;                            // 10  // src: FO4_PDB (confidence: high) IsDialogueWaitFunctor::pTarget (receives the next actor once the first is set, same logic in both games)
     char result;                             // 18  // src: FO4_PDB (confidence: medium) (BGSScene::IsDialogueWaitFunctor::bResult)
 };
 static_assert(offsetof(BGSScene__IsDialogueWaitFunctor, result) == 0x18, "BGSScene__IsDialogueWaitFunctor layout");

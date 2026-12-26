@@ -25,8 +25,8 @@ struct hkgpMeshInternals__SimpleCollector {
 
     // flat union member was: const hkgpMeshInternals__SimpleCollector_vtbl* vtbl; // classhdr: vtable access
 
-    unsigned char unk08[0x8];                 // 08
+    unsigned char trianglesSize[0x8];         // 08  // src: FO4_PDB (confidence: medium) SimpleCollector::m_triangles.m_size (size and capacity words of the only member, an array at the start)
 };
 
 static_assert(sizeof(hkgpMeshInternals__SimpleCollector) == 0x10, "hkgpMeshInternals__SimpleCollector layout");
-static_assert(offsetof(hkgpMeshInternals__SimpleCollector, unk08) == 0x08, "hkgpMeshInternals__SimpleCollector layout");
+static_assert(offsetof(hkgpMeshInternals__SimpleCollector, trianglesSize) == 0x08, "hkgpMeshInternals__SimpleCollector layout");

@@ -11,9 +11,9 @@ struct FanFgFileDataS {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x80];               // 08
-    unsigned char unk88[0x18];               // 88
-    void* unkA0;                             // A0
+    unsigned char coord[0x80];               // 08  // src: FO4_PDB (confidence: high) FanFgFileDataS::coord (array of four elements destroyed last in the destructor, before the residual controls)
+    unsigned char residualCtrls[0x18];       // 88  // src: FO4_PDB (confidence: high) FanFgFileDataS::residualCtrls (second member released by the destructor, between the array and the detail texture)
+    void* detailTexJpeg;                     // A0  // src: FO4_PDB (confidence: high) FanFgFileDataS::detailTexJpeg (vector freed first by the destructor in both games)
     uint64_t unkA8;                          // A8
     void* unkB0;                             // B0
 };

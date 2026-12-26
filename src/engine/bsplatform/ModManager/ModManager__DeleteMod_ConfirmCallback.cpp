@@ -12,9 +12,9 @@ ModManager__DeleteMod_ConfirmCallback* ModManager__DeleteMod_ConfirmCallback::De
     SKD_FN(1405b7c00);
     try {
         // bit 6 of the flags word marks the +0x10 member as owned
-        if (((this->unk18 >> 6) & 1) != 0) {
-            GFxValue_ObjectInterface_ObjectRelease(this->unk10, &this->unk10, this->unk20);
-            this->unk10 = 0;
+        if (((this->deleteModType >> 6) & 1) != 0) {
+            GFxValue_ObjectInterface_ObjectRelease(this->deleteModObjectInterface, &this->deleteModObjectInterface, this->unk20);
+            this->deleteModObjectInterface = 0;
         }
         *(void**)this = IMessageBoxCallback_vftable;
         if ((a2 & 1) != 0)

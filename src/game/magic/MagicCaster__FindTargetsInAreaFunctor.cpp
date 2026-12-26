@@ -122,23 +122,23 @@ void* MagicCaster__FindTargetsInAreaFunctor::FindTargetsInAreaFunctor(void* owne
     MagicCaster__FindTargetsInAreaFunctor* self = obj;  // src: GUESS (medium) this pointer for field writes
     self->caster = owner;
     self->target = parent;
-    self->mainEffect = ctx6;
-    self->magicItem = ctx7;
+    self->dominantEffect = ctx6;
+    self->spell = ctx7;
     self->sourceObject = ctx8;
-    self->centerPosition = extra12;
+    self->location = extra12;
     self->projectile = extra14;
-    self->unk5D = mode10;
-    self->unk5E = mode11;
-    self->ignoresDistance = mode13;
-    self->power = scale;
-    self->effect = source;
-    self->unk58 = 0;
+    self->adjustOnlyHostileEffectiveness = mode10;
+    self->targetLocationEffectAppliedToCaster = mode11;
+    self->skipAreaCheck = mode13;
+    self->effectivenessMult = scale;
+    self->effectItem = source;
+    self->targetCount = 0;
     self->loadCast = flags;
     float scaleFactor = fMagicUnitsPerFoot;  // src: GUESS (medium) global scale factor
     int sourceValue = EffectItem_GetArea(source);  // src: GUESS (medium) value read from source
     MagicCaster* /* src: FO4_PDB */ ownerObj = (MagicCaster*)self->caster;  // src: GUESS (medium) owner object whose vfunc is called below
-    self->radiusSquared = ((float)sourceValue * scaleFactor) * ((float)sourceValue * scaleFactor);
-    self->casterActor = ownerObj->GetCasterAsActor();
+    self->areaSq = ((float)sourceValue * scaleFactor) * ((float)sourceValue * scaleFactor);
+    self->actorCaster = ownerObj->GetCasterAsActor();
     return obj;  // src: GUESS (low)
 }
 

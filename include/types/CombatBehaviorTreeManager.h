@@ -13,8 +13,8 @@ struct CombatBehaviorTreeManager {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0xC];
-    uint32_t treeCapacity;                   // 0C  // src: GUESS (confidence: medium) (InitializeTrees and ValidateTrees walk this many 24-byte slots, skipping empty ones)
+    uint32_t behaviorTreeMapSize;            // 0C  // src: FO4_PDB (confidence: high) CombatBehaviorTreeManager::BehaviorTreeMap.uiSize (number of slots walked in InitializeTrees and ValidateTrees)
     unsigned char _pad_10[0x18];
-    void* treeEntries;                       // 28  // src: GUESS (confidence: medium) (slot array of trees; ValidateTrees passes each occupied value to ValidateTree)
+    void* behaviorTreeMapTable;              // 28  // src: FO4_PDB (confidence: high) CombatBehaviorTreeManager::BehaviorTreeMap.pTable (slot array walked in InitializeTrees and ValidateTrees)
 };
-static_assert(offsetof(CombatBehaviorTreeManager, treeEntries) == 0x28, "CombatBehaviorTreeManager layout");
+static_assert(offsetof(CombatBehaviorTreeManager, behaviorTreeMapTable) == 0x28, "CombatBehaviorTreeManager layout");

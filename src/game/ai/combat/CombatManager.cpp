@@ -955,24 +955,24 @@ void CombatManager::UpdateMainThread(char skipExtra /* src: GUESS (low) */) {
   if (count) {
     unsigned i = 0;  // src: GUESS (medium)
     do {
-      Opaque_140851a00_entry* entry = (Opaque_140851a00_entry*)*ARRAY_ELEMENT(void*, self->combatGroups, i);  // src: GUESS (medium)
+      Opaque_140851a00_entry* entry = (Opaque_140851a00_entry*)*ARRAY_ELEMENT(void*, self->combatGroupsBase, i);  // src: GUESS (medium)
       if (entry && ((bool (*)(void* e))sub_1408197f0)(entry)) {
         CombatGroup_dtor_18310(entry);
         operator_delete_sized(entry);
         if (i < ((Struct_140851a00_self_2*)self)->unk12) {
-          if (*ARRAY_ELEMENT(void*, self->combatGroups, i))
-            --self->combatGroupCount;
+          if (*ARRAY_ELEMENT(void*, self->combatGroupsBase, i))
+            --self->combatGroupsESize;
         } else {
           ((Struct_140851a00_self_2*)self)->unk12 = i + 1;
         }
-        *ARRAY_ELEMENT(void*, self->combatGroups, i) = 0;
+        *ARRAY_ELEMENT(void*, self->combatGroupsBase, i) = 0;
       }
       ++i;
     } while (i < count);
-    if (!self->combatGroupCount) {
+    if (!self->combatGroupsESize) {
       if (((Struct_140851a00_self_2*)self)->unk12) {
-        Opaque_140851910_arr* oldArray = (Opaque_140851910_arr*)self->combatGroups;  // src: GUESS (medium)
-        self->combatGroups = 0;
+        Opaque_140851910_arr* oldArray = (Opaque_140851910_arr*)self->combatGroupsBase;  // src: GUESS (medium)
+        self->combatGroupsBase = 0;
         self->unk10 = 0;
         crt_NiFree((const char*)oldArray);
       }
@@ -1001,28 +1001,28 @@ void CombatManager::UpdateMainThread(char skipExtra /* src: GUESS (low) */) {
   unsigned inactiveBits = 0xFF7FFFFF;  // src: GUESS (medium)
   char wasActive = self->combatMusicStartedTimeStamp != *(float*)&inactiveBits;  // src: GUESS (medium)
   float now = AITimer_fTimer;  // src: GUESS (medium)
-  if ((now - self->combatMusicUpdateTimer) > self->combatMusicUpdateDelay && (pSaveLoadGame->globalFlags & 2) == 0) {
-    self->combatMusicUpdateDelay = fCombatMusicUpdateTime;
+  if ((now - self->combatMusicUpdateTimer) > self->combatMusicUpdateTimerTargetTime && (pSaveLoadGame->globalFlags & 2) == 0) {
+    self->combatMusicUpdateTimerTargetTime = fCombatMusicUpdateTime;
     self->combatMusicUpdateTimer = now;
     char isActive = CombatManager_ShouldPlayCombatMusic(self);  // src: GUESS (medium)
     if (wasActive != isActive) {
       struct Msg { char* p; int flag; } msg;  // src: GUESS (medium)
       if (isActive) {
-        *(unsigned int*)&self->combatMusicStopDelay = 0;
+        *(unsigned int*)&self->combatMusicStopTimerTargetTime = 0;
         self->combatMusicStartedTimeStamp = AITimer_fTimer;
         char* reply = (char*)BGSDefaultObjectManager_GetDefaultObject(9);  // src: GUESS (low)
         msg.flag = 0;
         msg.p = reply ? reply + 0x20 : 0;
       } else {
         float t = AITimer_fTimer;  // src: GUESS (low)
-        if (self->combatMusicStopDelay == 0.0f) {
-          self->combatMusicStopDelay = fCombatMusicStopTime;
+        if (self->combatMusicStopTimerTargetTime == 0.0f) {
+          self->combatMusicStopTimerTargetTime = fCombatMusicStopTime;
           self->combatMusicStopTimer = t;
           return;
         }
-        if ((AITimer_fTimer - self->combatMusicStopTimer) <= self->combatMusicStopDelay) return;
+        if ((AITimer_fTimer - self->combatMusicStopTimer) <= self->combatMusicStopTimerTargetTime) return;
         *(unsigned int*)&self->combatMusicStartedTimeStamp = 0xFF7FFFFF;
-        *(unsigned int*)&self->combatMusicStopDelay = 0;
+        *(unsigned int*)&self->combatMusicStopTimerTargetTime = 0;
         char* reply = (char*)BGSDefaultObjectManager_GetDefaultObject(9);  // src: GUESS (low)
         msg.p = reply ? reply + 0x20 : 0;
         msg.flag = 1;
@@ -1284,14 +1284,14 @@ void CombatManager::UpdateCombatMusic() {
   float negmax = *(float*)&negmaxBits;  // src: GUESS (high)
   char wasSet = self->combatMusicStartedTimeStamp != negmax;  // src: GUESS (medium)
   float now = DAT_14324430C;  // src: GUESS (medium)
-  if ((now - self->combatMusicUpdateTimer) > self->combatMusicUpdateDelay
+  if ((now - self->combatMusicUpdateTimer) > self->combatMusicUpdateTimerTargetTime
       && (((Struct_140852ca0_DAT_143223E18*)DAT_143223E18)->unk340 & 2) == 0) {
-    self->combatMusicUpdateDelay = DAT_1420A5048;
+    self->combatMusicUpdateTimerTargetTime = DAT_1420A5048;
     self->combatMusicUpdateTimer = now;
     char isSet = CombatManager_ShouldPlayCombatMusic(obj);  // src: GUESS (medium)
     if (wasSet != isSet) {
       if (isSet) {
-        *(unsigned int*)&self->combatMusicStopDelay = 0;
+        *(unsigned int*)&self->combatMusicStopTimerTargetTime = 0;
         self->combatMusicStartedTimeStamp = DAT_14324430C;
         TESForm* record = BGSDefaultObjectManager_GetDefaultObject(9);  // src: GUESS (medium)
         // splitlocal_fix: retail stack record rsp+0x20..0x2c {v9 +0x0, v10 +0x8} as ONE object (were separate locals)
@@ -1312,15 +1312,15 @@ void CombatManager::UpdateCombatMusic() {
         return;
       }
       float nowAgain = DAT_14324430C;  // src: GUESS (medium)
-      if (self->combatMusicStopDelay == 0.0f) {
-        self->combatMusicStopDelay = DAT_1420A5060;
+      if (self->combatMusicStopTimerTargetTime == 0.0f) {
+        self->combatMusicStopTimerTargetTime = DAT_1420A5060;
         self->combatMusicStopTimer = nowAgain;
         return;
       }
-      if ((nowAgain - self->combatMusicStopTimer) > self->combatMusicStopDelay) {
+      if ((nowAgain - self->combatMusicStopTimer) > self->combatMusicStopTimerTargetTime) {
         void* recordPtr = 0;  // src: GUESS (medium)
         *(unsigned int*)&self->combatMusicStartedTimeStamp = 0xFF7FFFFFu;
-        *(unsigned int*)&self->combatMusicStopDelay = 0;
+        *(unsigned int*)&self->combatMusicStopTimerTargetTime = 0;
         TESForm* found = BGSDefaultObjectManager_GetDefaultObject(9);  // src: GUESS (medium)
         if (found)
           recordPtr = (char*)found + 0x20;

@@ -125,7 +125,7 @@ extern "C" uint64_t** sub_140eb5ec0(
     StringListNode* pathList /* src: GUESS (medium) */,
     const char* Source /* src: GUESS (medium) */) {
     TagScope tagGuard(8);
-    LockScope lockGuard((LPCRITICAL_SECTION)&self->criticalSection);
+    LockScope lockGuard((LPCRITICAL_SECTION)&self->archiveCriticalSection);
 
     unsigned long long secIdx = 0;  // src: GUESS (medium)
     if (Archive_FindDirectory(self, keyIn, &secIdx, nullptr)) {

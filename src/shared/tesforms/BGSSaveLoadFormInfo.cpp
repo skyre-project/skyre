@@ -31,8 +31,8 @@ void BGSSaveLoadFormInfo::SetFormType(unsigned aeFormType /* name src: FO4_PDB *
         SaveGameWarning(str_UnknownFormTypeISInBGSSaveLoadFormInfo, aeFormType, typeName);
     }
     // keep the top two bits of the existing flags, replace the low six
-    self->unk00 = self->unk00 & 0xc0;
-    self->unk00 = self->unk00 | mappedFlags;
+    self->data = self->data & 0xc0;
+    self->data = self->data | mappedFlags;
 }
 
 // sub_140632e10  name: BGSSaveLoadFormInfo::InitSaveGameFormTypes  // src: FO4_PDB (BGSSaveLoadFormInfo::InitSaveGameFormTypes, tufill sim 0.84)

@@ -70,9 +70,9 @@ struct BSScript__Internal__NativeFunctionStub : public BSScript__IFunction {
     clib::BSFixedString objName;              // 18  BSFixedString  // src: FO4_PDB +0x18 (old: unk18)
     clib::BSFixedString stateName;            // 20  BSFixedString  // src: FO4_PDB +0x20 (old: unk20)
     unsigned char _pad_28[0x8];
-    void* varDescriptors;                     // 30  // src: GUESS (confidence: high) (16-byte name entries indexed by GetParam and GetVarNameForStackIndex)
-    uint16_t paramCount;                      // 38  std::uint16_t  // src: GUESS (confidence: high) (returned by GetParamCount; bounds the index in GetParam)
-    uint16_t varNameCount;                    // 3A  std::uint16_t  // src: GUESS (confidence: high) (bounds the index into varDescriptors for a variable name)
+    void* descTable;                          // 30  // src: FO4_PDB (confidence: high) NativeFunctionStub::kDescTable (entry table read by GetParam and released by the destructor in both games)
+    uint16_t descTableParamCount;             // 38  std::uint16_t  // src: FO4_PDB (confidence: high) NativeFunctionStub::kDescTable.usParamCount (bounds the parameter index in GetParam, inside the descriptor table)
+    uint16_t descTableTotalEntries;           // 3A  std::uint16_t  // src: FO4_PDB (confidence: high) NativeFunctionStub::kDescTable.usTotalEntries (bounds the index in GetVarNameForStackIndex in both games)
     unsigned char _pad_3C[0xC];
     clib::BSFixedString docString;            // 48  BSFixedString  // src: FO4_PDB +0x48 (old: unk48)
 
@@ -92,7 +92,7 @@ static_assert(offsetof(BSScript__Internal__NativeFunctionStub, pad0C) == 0x0C, "
 static_assert(offsetof(BSScript__Internal__NativeFunctionStub, name) == 0x10, "BSScript__Internal__NativeFunctionStub layout");
 static_assert(offsetof(BSScript__Internal__NativeFunctionStub, objName) == 0x18, "BSScript__Internal__NativeFunctionStub layout");
 static_assert(offsetof(BSScript__Internal__NativeFunctionStub, stateName) == 0x20, "BSScript__Internal__NativeFunctionStub layout");
-static_assert(offsetof(BSScript__Internal__NativeFunctionStub, varDescriptors) == 0x30, "BSScript__Internal__NativeFunctionStub layout");
-static_assert(offsetof(BSScript__Internal__NativeFunctionStub, paramCount) == 0x38, "BSScript__Internal__NativeFunctionStub layout");
-static_assert(offsetof(BSScript__Internal__NativeFunctionStub, varNameCount) == 0x3A, "BSScript__Internal__NativeFunctionStub layout");
+static_assert(offsetof(BSScript__Internal__NativeFunctionStub, descTable) == 0x30, "BSScript__Internal__NativeFunctionStub layout");
+static_assert(offsetof(BSScript__Internal__NativeFunctionStub, descTableParamCount) == 0x38, "BSScript__Internal__NativeFunctionStub layout");
+static_assert(offsetof(BSScript__Internal__NativeFunctionStub, descTableTotalEntries) == 0x3A, "BSScript__Internal__NativeFunctionStub layout");
 static_assert(offsetof(BSScript__Internal__NativeFunctionStub, docString) == 0x48, "BSScript__Internal__NativeFunctionStub layout");

@@ -253,8 +253,8 @@ struct Explosion : public TESObjectREFR {
     float imodRadius;                         // B8
     float damageMult;                         // BC  // src: FO4_PDB +0xBC (old: unkBC)
     bhkSerializable* phantom;                 // C0  bhkSimpleShapePhantom*  (run time: bhkSerializable)  // src: GUESS (confidence: high) (bhkSimpleShapePhantom created in InitHavok and queried in FindTargets)
-    Struct_1407e4090* firstTarget;            // C8  (retail code: Struct_1407e4090)  // src: GUESS (confidence: medium) (item of the inline list head that AddTarget fills with targets)
-    Struct_1407e5750* nextTargetNode;         // D0  (retail code: Struct_1407e5750)  // src: GUESS (confidence: medium) (next link of the inline target list, drained together with the head item)
+    Struct_1407e4090* targetList;             // C8  (retail code: Struct_1407e4090)  // src: FO4_PDB (confidence: high) Explosion::TargetList (head of the inline target list drained in Revert in both games)
+    Struct_1407e5750* targetListNext;         // D0  (retail code: Struct_1407e5750)  // src: FO4_PDB (confidence: high) Explosion::TargetList.m_pkNext (next link of the target list, moved into the head while draining in Revert)
     clib::BSSoundHandle sound01;              // D8  BSSoundHandle
     clib::BSSoundHandle sound02;              // E4  BSSoundHandle
     NiPointLight* light;                      // F0  NiPointer<NiPointLight>
@@ -266,7 +266,7 @@ struct Explosion : public TESObjectREFR {
     NonActorMagicCaster* magicCaster;         // 110
     TESObjectWEAP* weaponSource;              // 118
     uint32_t frameCount;                      // 120  std::uint32_t
-    clib::NiPoint3 impactPosition;            // 124  NiPoint3  // src: GUESS (confidence: medium) (set to the point found by the ray test in ApplyImpactDecals, saved)
+    clib::NiPoint3 closestPoint;              // 124  NiPoint3  // src: FO4_PDB (confidence: high) Explosion::ClosestPoint (vector saved right after the damage multiplier and reset to zero in Revert in both games)
     clib::NiPoint3 negativeVelocity;          // 130  NiPoint3
     float damage;                             // 13C
     float scale;                              // 140  // src: FO4_PDB +0x140 (old: unk140)
@@ -333,8 +333,8 @@ static_assert(offsetof(Explosion, radius) == 0xB4, "Explosion layout");
 static_assert(offsetof(Explosion, imodRadius) == 0xB8, "Explosion layout");
 static_assert(offsetof(Explosion, damageMult) == 0xBC, "Explosion layout");
 static_assert(offsetof(Explosion, phantom) == 0xC0, "Explosion layout");
-static_assert(offsetof(Explosion, firstTarget) == 0xC8, "Explosion layout");
-static_assert(offsetof(Explosion, nextTargetNode) == 0xD0, "Explosion layout");
+static_assert(offsetof(Explosion, targetList) == 0xC8, "Explosion layout");
+static_assert(offsetof(Explosion, targetListNext) == 0xD0, "Explosion layout");
 static_assert(offsetof(Explosion, sound01) == 0xD8, "Explosion layout");
 static_assert(offsetof(Explosion, sound02) == 0xE4, "Explosion layout");
 static_assert(offsetof(Explosion, light) == 0xF0, "Explosion layout");
@@ -346,7 +346,7 @@ static_assert(offsetof(Explosion, actorCause) == 0x108, "Explosion layout");
 static_assert(offsetof(Explosion, magicCaster) == 0x110, "Explosion layout");
 static_assert(offsetof(Explosion, weaponSource) == 0x118, "Explosion layout");
 static_assert(offsetof(Explosion, frameCount) == 0x120, "Explosion layout");
-static_assert(offsetof(Explosion, impactPosition) == 0x124, "Explosion layout");
+static_assert(offsetof(Explosion, closestPoint) == 0x124, "Explosion layout");
 static_assert(offsetof(Explosion, negativeVelocity) == 0x130, "Explosion layout");
 static_assert(offsetof(Explosion, damage) == 0x13C, "Explosion layout");
 static_assert(offsetof(Explosion, scale) == 0x140, "Explosion layout");

@@ -107,17 +107,17 @@ struct FleePackage : public TESPackage {
 
     // flat union member was: const FleePackage_vtbl* vtbl;                 // classhdr: vtable access
 
-    clib::BSTArray<void> avoidedRefHandles;   // E0  BSTArray<void>  // src: GUESS (confidence: high) (handles walked to build avoid nodes and to find the closest avoided ref)
-    uint64_t fleeDestination;                 // F8  std::uint64_t  // src: GUESS (confidence: high) (three floats that cache the computed flee position, saved)
+    clib::BSTArray<void> avoidRefs;           // E0  BSTArray<void>  // src: FO4_PDB (confidence: high) FleePackage::AvoidRefsA (handle array of avoided references used in ShouldShutDown and SaveGame in both games)
+    uint64_t fleePointX;                      // F8  std::uint64_t  // src: FO4_PDB (confidence: high) FleePackage::pFleePoint.x (12-byte point saved after the two flags in both games)
     uint32_t unk100;                          // 100  std::uint32_t
-    uint8_t unk104[4];                        // 104  std::uint8_t [0x4]
+    uint8_t fleeTimer[4];                     // 104  std::uint8_t [0x4]  // src: FO4_PDB (confidence: high) FleePackage::fFleeTimer (4-byte value saved right after the flee point in both games)
     uint32_t teleportDoorHandle;              // 108  std::uint32_t  // src: FO4_PDB (confidence: medium) FleePackage::hTeleportDoor (old: unk108)
     uint32_t refFleeToHandle;                 // 10C  std::uint32_t  // src: FO4_PDB (confidence: medium) FleePackage::hRefFleeTo (old: unk10C)
     uint8_t evaluatePoint;                    // 110  std::uint8_t  // src: FO4_PDB (confidence: medium) FleePackage::bEvaluatePoint (old: unk110)
-    uint8_t isCombatMode;                     // 111  std::uint8_t  // src: GUESS (confidence: high) (set from InitiateFlee's combat mode argument)
-    uint8_t unk112[1];                        // 112  std::uint8_t [0x1]
-    uint8_t knowsFleeTarget[1];               // 113  std::uint8_t [0x1]  // src: GUESS (confidence: medium) (set from the knows argument of InitiateFlee)
-    uint8_t unk114[4];                        // 114  std::uint8_t [0x4]
+    uint8_t combatMode;                       // 111  std::uint8_t  // src: FO4_PDB (confidence: high) FleePackage::bCombatMode (second value saved, set from the combat mode argument of InitiateFlee)
+    uint8_t fleeSucceeded[1];                 // 112  std::uint8_t [0x1]  // src: FO4_PDB (confidence: high) FleePackage::bFleeSucceeded (flag saved between the timer and the knows-target flag in both games)
+    uint8_t bknowstarget[1];                  // 113  std::uint8_t [0x1]  // src: FO4_PDB (confidence: high) FleePackage::bknowstarget (set from the knows argument of InitiateFlee and saved in the same place)
+    uint8_t busehorse[4];                     // 114  std::uint8_t [0x4]  // src: FO4_PDB (confidence: high) FleePackage::busehorse (last flag saved before the two handles in both games)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD FleePackage* Construct(TESForm* target /* src: GUESS (high) */, Opaque_1407b9ad0_arg3* arg3 /* src: GUESS (low) */, Opaque_1407b9ad0_arg4* arg4 /* src: GUESS (low) */);           // sub_1407b9ad0
@@ -161,14 +161,14 @@ static_assert(offsetof(FleePackage, onEnd) == 0x98, "FleePackage layout");
 static_assert(offsetof(FleePackage, onChange) == 0xB8, "FleePackage layout");
 static_assert(offsetof(FleePackage, procedureType) == 0xD8, "FleePackage layout");
 static_assert(offsetof(FleePackage, refCount) == 0xDC, "FleePackage layout");
-static_assert(offsetof(FleePackage, avoidedRefHandles) == 0xE0, "FleePackage layout");
-static_assert(offsetof(FleePackage, fleeDestination) == 0xF8, "FleePackage layout");
+static_assert(offsetof(FleePackage, avoidRefs) == 0xE0, "FleePackage layout");
+static_assert(offsetof(FleePackage, fleePointX) == 0xF8, "FleePackage layout");
 static_assert(offsetof(FleePackage, unk100) == 0x100, "FleePackage layout");
-static_assert(offsetof(FleePackage, unk104) == 0x104, "FleePackage layout");
+static_assert(offsetof(FleePackage, fleeTimer) == 0x104, "FleePackage layout");
 static_assert(offsetof(FleePackage, teleportDoorHandle) == 0x108, "FleePackage layout");
 static_assert(offsetof(FleePackage, refFleeToHandle) == 0x10C, "FleePackage layout");
 static_assert(offsetof(FleePackage, evaluatePoint) == 0x110, "FleePackage layout");
-static_assert(offsetof(FleePackage, isCombatMode) == 0x111, "FleePackage layout");
-static_assert(offsetof(FleePackage, unk112) == 0x112, "FleePackage layout");
-static_assert(offsetof(FleePackage, knowsFleeTarget) == 0x113, "FleePackage layout");
-static_assert(offsetof(FleePackage, unk114) == 0x114, "FleePackage layout");
+static_assert(offsetof(FleePackage, combatMode) == 0x111, "FleePackage layout");
+static_assert(offsetof(FleePackage, fleeSucceeded) == 0x112, "FleePackage layout");
+static_assert(offsetof(FleePackage, bknowstarget) == 0x113, "FleePackage layout");
+static_assert(offsetof(FleePackage, busehorse) == 0x114, "FleePackage layout");

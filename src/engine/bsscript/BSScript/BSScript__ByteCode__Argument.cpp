@@ -550,20 +550,20 @@ bool BSScript__ByteCode__Argument::WriteToStorage(Struct_1414ab550* ctx /* src: 
         return ok;
     case 1: {
         ScopedStr s1;  // src: GUESS (low)
-        char** src = (variant->type == 1) ? (char**)&variant->unk04 : (char**)GetEmptyUserEvent();  // src: GUESS (low)
+        char** src = (variant->type == 1) ? (char**)&variant->valBuffer : (char**)GetEmptyUserEvent();  // src: GUESS (low)
         BSFixedString_assign_b11e0(&s1.ptr, src);
         ok = (err == 0) && BSScript_Internal_WritableStringTable_WriteStringCI(ctx, stream, &s1.ptr);
         return ok;
     }
     case 2: {
         ScopedStr s2;  // src: GUESS (low)
-        char** src = (variant->type == 2) ? (char**)&variant->unk04 : (char**)GetEmptyUserEvent();  // src: GUESS (low)
+        char** src = (variant->type == 2) ? (char**)&variant->valBuffer : (char**)GetEmptyUserEvent();  // src: GUESS (low)
         BSFixedString_assign_b11e0(&s2.ptr, src);
         ok = (err == 0) && (sub_1414ab620(ctx, stream, &s2.ptr) != 0);
         return ok;
     }
     case 3: {
-        unsigned int v = variant->unk04;  // src: GUESS (medium)
+        unsigned int v = variant->valBuffer;  // src: GUESS (medium)
         if (err != 0)
             return false;
         unsigned int tmp = v;  // src: GUESS (medium)
@@ -584,7 +584,7 @@ bool BSScript__ByteCode__Argument::WriteToStorage(Struct_1414ab550* ctx /* src: 
         return false;
     }
     case 4: {
-        float vf = *(float*)&variant->unk04;  // src: GUESS (medium)
+        float vf = *(float*)&variant->valBuffer;  // src: GUESS (medium)
         if (err != 0)
             return false;
         float tmpf = vf;  // src: GUESS (medium)
@@ -606,7 +606,7 @@ bool BSScript__ByteCode__Argument::WriteToStorage(Struct_1414ab550* ctx /* src: 
         return false;
     }
     case 5: {
-        char bval = (variant->unk04 != 0);  // src: GUESS (medium)
+        char bval = (variant->valBuffer != 0);  // src: GUESS (medium)
         if (err != 0)
             return false;
         if ((unsigned int)BSStorage_Write_unsigned_char(stream, bval) != 0)

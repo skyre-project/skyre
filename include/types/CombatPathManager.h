@@ -23,12 +23,12 @@ struct CombatPathManager {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x4];
-    uint32_t queuedPathDataLock;             // 04  // src: GUESS (confidence: high) (BSReadWriteLock taken around every lookup in the queued path data at 18)
+    uint32_t lock;                           // 04  // src: FO4_PDB (confidence: high) CombatPathManager::Lock (read write lock taken around the lookup in GetPathData and UpdatePath)
     unsigned char _pad_8[0x10];
-    unsigned char queuedPathData[0xC];       // 18  // src: GUESS (confidence: high) (Table searched by GetPath and destroyed with the QueuedPathData destructor)
-    uint32_t unk24;                          // 24
-    void* unk28;                             // 28
+    unsigned char pathMap[0xC];              // 18  // src: FO4_PDB (confidence: high) CombatPathManager::PathMap (map searched by path in GetPathData in both games)
+    uint32_t pathMapLastFree;                // 24  // src: FO4_PDB (confidence: high) CombatPathManager::PathMap.uiLastFree (cleared after the map size in the constructor)
+    void* pathMapTerminator;                 // 28  // src: FO4_PDB (confidence: high) CombatPathManager::PathMap.pTerminator (set to the fixed end marker of the map in the constructor)
     unsigned char _pad_30[0x8];
-    int64_t unk38;                           // 38
+    int64_t pathMapTable;                    // 38  // src: FO4_PDB (confidence: high) CombatPathManager::PathMap.pTable (cleared entry table pointer of the map in the constructor)
 };
-static_assert(offsetof(CombatPathManager, unk38) == 0x38, "CombatPathManager layout");
+static_assert(offsetof(CombatPathManager, pathMapTable) == 0x38, "CombatPathManager layout");

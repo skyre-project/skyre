@@ -64,8 +64,8 @@ long long* BGSArrestEvent::Construct_140530e10(TESObjectREFR* refA /* src: GUESS
         id = BSUntypedPointerHandle_16_10_hNull;
     else
         CreateRefHandle(&id, refB);
-    outIds->arrestedActorHandle = id;
-    outIds->unk10 = dword;
+    outIds->criminalHandle = id;
+    outIds->crimeType = dword;
     ((long long*)outIds)[1] = qword;
     return (long long*)outIds;  // src: GUESS (low)
 }

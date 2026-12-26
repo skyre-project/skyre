@@ -42,7 +42,7 @@ struct BSResource__AsyncStream : public BSResource__StreamBase {
 
     // flat union member was: const BSResource__AsyncStream_vtbl* vtbl;     // classhdr: vtable access
 
-    uint32_t minPacketSize;                   // 18  std::uint32_t  // src: GUESS (confidence: high) (set from DoGetMinimumAsyncPacketSize, used to align the buffer size)
+    uint32_t minPacketSize;                   // 18  std::uint32_t  // src: FO4_PDB (confidence: high) AsyncStream::uiMinPacketSize (used to round the audio buffer size in DoStartAsyncOpen in both games)
     unsigned char _pad_1C[0x4];
 
     // ---- class methods (classhdr.py) ----

@@ -48,9 +48,9 @@ struct PathingRequestClosePoint : public PathingRequest {
     unsigned char _pad_12B[0x5];
     float minDistance;                        // 130  // src: FO4_PDB +0x130 (old: unk130)
     float maxDistance;                        // 134  // src: FO4_PDB +0x134 (old: unk134)
-    uint8_t unk138;                           // 138  std::uint8_t
-    uint8_t unk139;                           // 139  std::uint8_t
-    uint8_t unk13A;                           // 13A  std::uint8_t
+    uint8_t preferredTrisOnly;                // 138  std::uint8_t  // src: FO4_PDB (confidence: medium) PathingRequestClosePoint::bPreferredTrisOnly (flag saved after the distances and before the location)
+    uint8_t stochastic;                       // 139  std::uint8_t  // src: FO4_PDB (confidence: medium) PathingRequestClosePoint::bStochastic (first flag saved after the location)
+    uint8_t succeeded;                        // 13A  std::uint8_t  // src: FO4_PDB (confidence: medium) PathingRequestClosePoint::bSucceeded (second flag saved after the location)
     unsigned char _pad_13B[0x5];
 
     // ---- class methods (classhdr.py) ----
@@ -77,6 +77,6 @@ static_assert(offsetof(PathingRequestClosePoint, minDistLoc) == 0x100, "PathingR
 static_assert(offsetof(PathingRequestClosePoint, minDistLocFlags) == 0x12A, "PathingRequestClosePoint layout");
 static_assert(offsetof(PathingRequestClosePoint, minDistance) == 0x130, "PathingRequestClosePoint layout");
 static_assert(offsetof(PathingRequestClosePoint, maxDistance) == 0x134, "PathingRequestClosePoint layout");
-static_assert(offsetof(PathingRequestClosePoint, unk138) == 0x138, "PathingRequestClosePoint layout");
-static_assert(offsetof(PathingRequestClosePoint, unk139) == 0x139, "PathingRequestClosePoint layout");
-static_assert(offsetof(PathingRequestClosePoint, unk13A) == 0x13A, "PathingRequestClosePoint layout");
+static_assert(offsetof(PathingRequestClosePoint, preferredTrisOnly) == 0x138, "PathingRequestClosePoint layout");
+static_assert(offsetof(PathingRequestClosePoint, stochastic) == 0x139, "PathingRequestClosePoint layout");
+static_assert(offsetof(PathingRequestClosePoint, succeeded) == 0x13A, "PathingRequestClosePoint layout");

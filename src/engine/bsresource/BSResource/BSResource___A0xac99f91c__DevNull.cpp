@@ -57,10 +57,10 @@ BSResource___A0xac99f91c__DevNull* BSResource___A0xac99f91c__DevNull::Destruct_1
     try {
         *(void**)this = vtbl_141a44da8;
         // first embedded reference at +0x20
-        Opaque_140ed0a20_refAt20* refAt20 = (Opaque_140ed0a20_refAt20*)this->unk20;  // src: GUESS (high)
+        Opaque_140ed0a20_refAt20* refAt20 = (Opaque_140ed0a20_refAt20*)this->nullWriter;  // src: GUESS (high)
         if (refAt20) Release((void**)refAt20);
         // second embedded reference at +0x18
-        Opaque_140ed0a20_refAt18* refAt18 = (Opaque_140ed0a20_refAt18*)this->unk18;  // src: GUESS (high)
+        Opaque_140ed0a20_refAt18* refAt18 = (Opaque_140ed0a20_refAt18*)this->nullReader;  // src: GUESS (high)
         if (refAt18) Release((void**)refAt18);
         g_pBSResource_Location_5 = 0;
         *(void**)this = vtbl_1417ff5b8;

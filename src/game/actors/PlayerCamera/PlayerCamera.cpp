@@ -340,12 +340,12 @@ struct State5 : MMBase {
         *(char**)&((FurnitureCameraState*)this)->camera = cam;
         ((FurnitureCameraState*)this)->id = 5;
         *(void**)this = vtbl_14196dad0;
-        ((FurnitureCameraState*)this)->actorHeading = 0.0f;
-        ((FurnitureCameraState*)this)->translationOffset.x = NiPoint3_ZERO;
-        ((FurnitureCameraState*)this)->translationOffset.y = g_HighProcessData_ctor_float;
-        ((FurnitureCameraState*)this)->translationOffset.z = g_HighProcessData_ctor_float_2;
-        *(uint64_t*)&((FurnitureCameraState*)this)->cameraZoom = 0;
-        ((FurnitureCameraState*)this)->cameraYaw = 0.0f;
+        ((FurnitureCameraState*)this)->origSittingHeading = 0.0f;
+        ((FurnitureCameraState*)this)->focusTranslateX.x = NiPoint3_ZERO;
+        ((FurnitureCameraState*)this)->focusTranslateX.y = g_HighProcessData_ctor_float;
+        ((FurnitureCameraState*)this)->focusTranslateX.z = g_HighProcessData_ctor_float_2;
+        *(uint64_t*)&((FurnitureCameraState*)this)->zoom = 0;
+        ((FurnitureCameraState*)this)->yaw = 0.0f;
         *(uint16_t*)&((FurnitureCameraState*)this)->unk3C = 0;
         ((FurnitureCameraState*)this)->prevAllowAutoVanity = 0;
     }
@@ -817,7 +817,7 @@ void PlayerCamera::ReleaseMembers() {
     if (arr) {
         if ((int)flags >= 0)
             base = (char**)*base;
-        u64 n = this->tempReturnStateCount;  // src: GUESS (low)
+        u64 n = this->tempReturnStatesSize;  // src: GUESS (low)
         if (n) {
             do {
                 char* ref = *base;  // src: GUESS (medium)
@@ -828,7 +828,7 @@ void PlayerCamera::ReleaseMembers() {
             } while (n);
         }
         BSTSmallArrayHeapAllocatorCore_Deallocate((int*)&this->tempReturnStates);
-        this->tempReturnStateCount = 0;
+        this->tempReturnStatesSize = 0;
     }
     sub_140558420();
 
@@ -1037,7 +1037,7 @@ unsigned char PlayerCamera::IsInFurnitureMode() {
     SKD_FN(1408f9500);
     TESCameraState* rdi = this->cameraStates[5];
     if ((void*)this->currentState == rdi) return 1;
-    unsigned int cnt = this->tempReturnStateCount;
+    unsigned int cnt = this->tempReturnStatesSize;
     TESCameraState** arr = (this->tempReturnStates.unk00 >= 0) ? (TESCameraState**)this->tempReturnStates.unk08 : (TESCameraState**)&this->tempReturnStates.unk08;  // src: COMMONLIB (tempReturnStates: BSTSmallArray<BSTSmartPointer<TESCameraState>>)
     for (unsigned int i = 0; i < cnt; i++) {
         if (arr[i] == rdi) return 1;

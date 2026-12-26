@@ -45,7 +45,7 @@ struct BSWaterShader : public BSShader {
     // flat union member was: const BSWaterShader_vtbl* vtbl;               // classhdr: vtable access
 
     unsigned char _pad_90[0x4];
-    uint32_t flags;                           // 94  std::uint32_t  // src: GUESS (confidence: medium) +0x94 (old: unk94)
+    uint32_t currentTechniqueID;              // 94  std::uint32_t  // src: FO4_PDB (confidence: high) BSWaterShader::uiCurrentTechniqueID (stored by SetupTechnique and read back by RestoreGeometry)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSWaterShader* Construct();              // sub_14154d080
@@ -67,4 +67,4 @@ static_assert(offsetof(BSWaterShader, shaderType) == 0x20, "BSWaterShader layout
 static_assert(offsetof(BSWaterShader, vertexShaders) == 0x28, "BSWaterShader layout");
 static_assert(offsetof(BSWaterShader, pixelShaders) == 0x58, "BSWaterShader layout");
 static_assert(offsetof(BSWaterShader, fxpFilename) == 0x88, "BSWaterShader layout");
-static_assert(offsetof(BSWaterShader, flags) == 0x94, "BSWaterShader layout");
+static_assert(offsetof(BSWaterShader, currentTechniqueID) == 0x94, "BSWaterShader layout");

@@ -19,13 +19,13 @@ struct hkDataWorldDict__ObjectTracker {
     void* subclasses;                        // 20  // hkSerializeMultiMap: parent -> subclasses
     unsigned char _pad_28[0x14];
     unsigned char unk3C[0xC];                // 3C
-    void* unk48;                             // 48
-    int64_t unk50;                           // 50
+    void* topLevelObject;                    // 48  // src: FO4_PDB (confidence: high) ObjectTracker::m_topLevelObject (compared with an object and cleared in removeClassContent)
+    int64_t objectsFromClass;                // 50  // src: FO4_PDB (confidence: high) ObjectTracker::m_objectsFromClass (class to object map used by retractCastedObject)
     unsigned char _pad_58[0x14];
     unsigned char unk6C[0xC];                // 6C
-    unsigned char unk78[0x18];               // 78
+    unsigned char interns[0x18];             // 78  // src: FO4_PDB (confidence: high) ObjectTracker::m_interns (string map that retrackRenamedClass looks names up in)
     unsigned char classWrappers[0x18];       // 90  // hkStringMap: name -> referenced object
-    void* unkA8;                             // A8
+    void* arraysFromClass;                   // A8  // src: FO4_PDB (confidence: high) ObjectTracker::m_arraysFromClass (map read by getTrackedStructArrays)
     unsigned char _pad_B0[0x14];
     unsigned char unkC4[0x8];                // C4
 };

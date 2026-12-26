@@ -15,8 +15,8 @@ struct BGSTrespassEvent {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     uint32_t victimHandle;                   // 00  // src: FO4_PDB (confidence: medium) (BGSTrespassEvent::hVictim)
-    uint32_t trespasserHandle;               // 04  // src: GUESS (confidence: high) (handle of the second ref; callers pass the trespassing actor, story member Trespasser)
+    uint32_t trespasserHandle;               // 04  // src: FO4_PDB (confidence: high) BGSTrespassEvent::hTrespasser (second handle set from the trespasser in the constructor in both games)
     unsigned char _pad_8[0x8];
-    uint8_t isCrime;                         // 10  // src: GUESS (confidence: medium) (story member Crime; TrespassAlarm passes a crime flag, the on-entry caller passes 0)
+    uint8_t crime;                           // 10  // src: FO4_PDB (confidence: high) BGSTrespassEvent::bCrime (set from the crime flag argument in the constructor in both games)
 };
-static_assert(offsetof(BGSTrespassEvent, isCrime) == 0x10, "BGSTrespassEvent layout");
+static_assert(offsetof(BGSTrespassEvent, crime) == 0x10, "BGSTrespassEvent layout");

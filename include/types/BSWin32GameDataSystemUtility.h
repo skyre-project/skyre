@@ -39,15 +39,15 @@ struct BSWin32GameDataSystemUtility : public BSGameDataSystemUtility {
 
 static_assert(sizeof(BSWin32GameDataSystemUtility) == 0x6D8, "BSWin32GameDataSystemUtility layout");
 static_assert(offsetof(BSWin32GameDataSystemUtility, unk08) == 0x08, "BSWin32GameDataSystemUtility layout");
-static_assert(offsetof(BSWin32GameDataSystemUtility, unk0A) == 0x0A, "BSWin32GameDataSystemUtility layout");
-static_assert(offsetof(BSWin32GameDataSystemUtility, unk0C) == 0x0C, "BSWin32GameDataSystemUtility layout");
+static_assert(offsetof(BSWin32GameDataSystemUtility, newGameData) == 0x0A, "BSWin32GameDataSystemUtility layout");
+static_assert(offsetof(BSWin32GameDataSystemUtility, gameDataStatus) == 0x0C, "BSWin32GameDataSystemUtility layout");
 static_assert(offsetof(BSWin32GameDataSystemUtility, unk10) == 0x10, "BSWin32GameDataSystemUtility layout");
 static_assert(offsetof(BSWin32GameDataSystemUtility, unk430) == 0x430, "BSWin32GameDataSystemUtility layout");
 static_assert(offsetof(BSWin32GameDataSystemUtility, unk438) == 0x438, "BSWin32GameDataSystemUtility layout");
 static_assert(offsetof(BSWin32GameDataSystemUtility, unk440) == 0x440, "BSWin32GameDataSystemUtility layout");
 static_assert(offsetof(BSWin32GameDataSystemUtility, unk448) == 0x448, "BSWin32GameDataSystemUtility layout");
 static_assert(offsetof(BSWin32GameDataSystemUtility, unk450) == 0x450, "BSWin32GameDataSystemUtility layout");
-static_assert(offsetof(BSWin32GameDataSystemUtility, gamePath) == 0x454, "BSWin32GameDataSystemUtility layout");
+static_assert(offsetof(BSWin32GameDataSystemUtility, modsStagingDirectory) == 0x454, "BSWin32GameDataSystemUtility layout");
 static_assert(offsetof(BSWin32GameDataSystemUtility, unk558) == 0x558, "BSWin32GameDataSystemUtility layout");
 static_assert(offsetof(BSWin32GameDataSystemUtility, unk660) == 0x660, "BSWin32GameDataSystemUtility layout");
 static_assert(offsetof(BSWin32GameDataSystemUtility, unk678) == 0x678, "BSWin32GameDataSystemUtility layout");

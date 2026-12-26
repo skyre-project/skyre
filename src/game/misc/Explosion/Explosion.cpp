@@ -516,8 +516,8 @@ struct Explosion_1407e3d50 : ExplosionBase {
         *(uint64_t*)&self->radius = 0;
         self->damageMult = 1.0f;
         self->phantom = nullptr;
-        self->firstTarget = nullptr;
-        self->nextTargetNode = nullptr;
+        self->targetList = nullptr;
+        self->targetListNext = nullptr;
         self->sound01.soundID = 0xFFFFFFFFU;
         self->sound01.assumeSuccess = false;
         self->sound01.state = 0;
@@ -531,7 +531,7 @@ struct Explosion_1407e3d50 : ExplosionBase {
         self->magicCaster = nullptr;
         self->weaponSource = nullptr;
         *(uint64_t*)&self->frameCount = 0;
-        *(uint64_t*)&self->impactPosition.y = 0;
+        *(uint64_t*)&self->closestPoint.y = 0;
         *(uint64_t*)&self->negativeVelocity.x = 0;
         self->negativeVelocity.z = 0.0f;
         self->damage = -1.0f;
@@ -592,9 +592,9 @@ struct Explosion_1407e3d50 : ExplosionBase {
         }
         *(Helper68**)&self->magicCaster = helperObj;
 
-        self->impactPosition.x = NiPoint3_ZERO;
-        self->impactPosition.y = g_HighProcessData_ctor_float;
-        self->impactPosition.z = g_HighProcessData_ctor_float_2;
+        self->closestPoint.x = NiPoint3_ZERO;
+        self->closestPoint.y = g_HighProcessData_ctor_float;
+        self->closestPoint.z = g_HighProcessData_ctor_float_2;
         self->negativeVelocity.x = NiPoint3_ZERO;
         self->negativeVelocity.y = g_HighProcessData_ctor_float;
         self->negativeVelocity.z = g_HighProcessData_ctor_float_2;
@@ -1030,8 +1030,8 @@ Explosion* Explosion::Construct_1407e3be0() {
     // radius defaults to 1.0f (0x3F800000)
     *(unsigned int*)&this->damageMult = 0x3F800000u;
     this->phantom = nullptr;
-    this->firstTarget = nullptr;
-    this->nextTargetNode = nullptr;
+    this->targetList = nullptr;
+    this->targetListNext = nullptr;
     *(unsigned char*)&this->sound01.assumeSuccess = 0;
     this->sound01.state = 0;
     // sound handles start with soundID = -1 (no sound)
@@ -1046,7 +1046,7 @@ Explosion* Explosion::Construct_1407e3be0() {
     *(long long*)&((TESObjectWEAP*)this->magicCaster) = 0;
     this->weaponSource = nullptr;
     *(long long*)&this->frameCount = 0;
-    *(long long*)&this->impactPosition.y = 0;
+    *(long long*)&this->closestPoint.y = 0;
     *(long long*)&this->negativeVelocity.x = 0;
     *(unsigned*)&this->negativeVelocity.z = 0;
     // damage = -1.0f (0xBF800000)
@@ -1054,9 +1054,9 @@ Explosion* Explosion::Construct_1407e3be0() {
     // unk140 = 1.0f and the adjacent field is cleared in the same 8-byte store
     *(long long*)&this->scale = 0x3F800000LL;
     // default vectors copied from float globals
-    this->impactPosition.x = NiPoint3_ZERO;
-    this->impactPosition.y = g_HighProcessData_ctor_float;
-    this->impactPosition.z = g_HighProcessData_ctor_float_2;
+    this->closestPoint.x = NiPoint3_ZERO;
+    this->closestPoint.y = g_HighProcessData_ctor_float;
+    this->closestPoint.z = g_HighProcessData_ctor_float_2;
     this->negativeVelocity.x = NiPoint3_ZERO;
     this->negativeVelocity.y = g_HighProcessData_ctor_float;
     this->negativeVelocity.z = g_HighProcessData_ctor_float_2;
@@ -1082,10 +1082,10 @@ void** Explosion::ReleaseMembers() {
     (*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this)) = Explosion_vftable_IAnimationGraphManagerHolder;
     {
         TagScope tag;  // src: GUESS (low)
-        // list head lives at firstTarget; drained below
-        unsigned long long* listHead = (unsigned long long*)&this->firstTarget;  // src: GUESS (medium)
+        // list head lives at targetList; drained below
+        unsigned long long* listHead = (unsigned long long*)&this->targetList;  // src: GUESS (medium)
     LABEL_2:
-        while (this->nextTargetNode || *listHead) {
+        while (this->targetListNext || *listHead) {
             Struct_1407e4090* bucket = (Struct_1407e4090*)*listHead;  // src: GUESS (low)
             if (bucket) {
                 unsigned long long i = (unsigned long long)bucket->unk10;  // src: GUESS (low)
@@ -1104,9 +1104,9 @@ void** Explosion::ReleaseMembers() {
                 Explosion_FreeChildNodes(&bucket->unk08, 0);
                 operator_delete_sized(bucket, 0x18);
             }
-            Struct_1407e5750* front = this->nextTargetNode;  // src: GUESS (low)
+            Struct_1407e5750* front = this->targetListNext;  // src: GUESS (low)
             if (front) {
-                this->nextTargetNode = front->unk08;
+                this->targetListNext = front->unk08;
                 *listHead = (unsigned long long)front->unk00;
                 front->unk08 = 0;
                 ClearSinglyLinkedList_e9a20(front, 0);
@@ -1132,7 +1132,7 @@ void** Explosion::ReleaseMembers() {
     NiPointLight* lightRef = this->light;  // src: GUESS (medium)
     if (lightRef && _InterlockedExchangeAdd((volatile long*)&lightRef->_refCount, -1) == 1)
         lightRef->DeleteThis();
-    ClearSinglyLinkedList_e9a20(&this->firstTarget, 0);
+    ClearSinglyLinkedList_e9a20(&this->targetList, 0);
     bhkSimpleShapePhantom* ref = (bhkSimpleShapePhantom*)this->phantom;  // src: GUESS (medium)
     if (ref && _InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
         ((NiRefObject*)ref)->DeleteThis();
@@ -1346,7 +1346,7 @@ void Explosion::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     WriteStream((char*)buf, &this->frameCount, 4, 4);
     WriteStream((char*)buf, &this->hitTime, 4, 4);
     WriteStream((char*)buf, &this->damageMult, 4, 4);
-    WriteStream((char*)buf, &this->impactPosition, 12, 4);
+    WriteStream((char*)buf, &this->closestPoint, 12, 4);
     WriteStream((char*)buf, &this->negativeVelocity, 12, 4);
     WriteStream((char*)buf, &this->damage, 4, 4);
 
@@ -1407,14 +1407,14 @@ void Explosion::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_PDB 
         obj->DecRefCount();
     }
     this->damageMult = 1.0f;
-    this->impactPosition.x = NiPoint3_ZERO;
-    this->impactPosition.y = g_HighProcessData_ctor_float;
-    this->impactPosition.z = g_HighProcessData_ctor_float_2;
+    this->closestPoint.x = NiPoint3_ZERO;
+    this->closestPoint.y = g_HighProcessData_ctor_float;
+    this->closestPoint.z = g_HighProcessData_ctor_float_2;
     this->negativeVelocity.x = NiPoint3_ZERO;
     this->negativeVelocity.y = g_HighProcessData_ctor_float;
     this->negativeVelocity.z = g_HighProcessData_ctor_float_2;
-    while (this->nextTargetNode != 0 || this->firstTarget != 0) {
-        Struct_1407e4090* blk = this->firstTarget;  // src: GUESS (medium) (current queue block)
+    while (this->targetListNext != 0 || this->targetList != 0) {
+        Struct_1407e4090* blk = this->targetList;  // src: GUESS (medium) (current queue block)
         if (blk) {
             Struct_1407e4090* next = (Struct_1407e4090*)blk->unk10;  // src: GUESS (medium) (head of node chain)
             if (next) {
@@ -1434,15 +1434,15 @@ void Explosion::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_PDB 
             ((void* (*)(void** a1))Explosion_FreeChildNodes)(&blk->unk08);
             operator_delete_sized(blk, 0x18);
         }
-        Struct_1407e5750* pend = this->nextTargetNode;  // src: GUESS (medium) (pending block list head)
+        Struct_1407e5750* pend = this->targetListNext;  // src: GUESS (medium) (pending block list head)
         if (pend) {
-            this->nextTargetNode = pend->unk08;
-            this->firstTarget = pend->unk00;
+            this->targetListNext = pend->unk08;
+            this->targetList = pend->unk00;
             pend->unk08 = 0;
             ClearNodeList_e9fd0((long long*)pend, 0, 0);
             operator_delete_sized(pend, 0x10);
         } else {
-            this->firstTarget = 0;
+            this->targetList = 0;
         }
     }
 }
@@ -1708,7 +1708,7 @@ void Explosion::ProcessTargets() {
     const unsigned int kTargetsProcessed = 1 << 2;  // src: COMMONLIB (Explosion::Flags)
     this->flags |= kTargetsProcessed;
     const TargetNode* next;
-    for (const TargetNode* node = (const TargetNode*)&this->firstTarget; node; node = next) {
+    for (const TargetNode* node = (const TargetNode*)&this->targetList; node; node = next) {
         next = node->next;
         const Target* const target = node->target;
         if (!next && !target) return;
@@ -1891,9 +1891,9 @@ void Explosion::ApplyImpactDecals() {
                         } while (!hitFound);
 
                         if (hitFound) {
-                            this->impactPosition.x = posGame[0];
-                            this->impactPosition.y = posGame[1];
-                            this->impactPosition.z = posGame[2];
+                            this->closestPoint.x = posGame[0];
+                            this->closestPoint.y = posGame[1];
+                            this->closestPoint.z = posGame[2];
                             float* normDst = (float*)&this->negativeVelocity;
                             if (NiPoint3_ZERO == normDst[0] && g_HighProcessData_ctor_float == normDst[1] && g_HighProcessData_ctor_float_2 == normDst[2]) {
                                 normDst[0] = norm[0];
@@ -2056,9 +2056,9 @@ void Explosion::ApplyImpactDecals() {
                                                         *(uint8_t*)&((Struct_1407e6850_dd*)dd)->unkBF = 0;
                                                         *(uint32_t*)&((Struct_1407e6850_dd*)dd)->unkC0 = 0;
 
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk00 = this->impactPosition.x;
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk04 = this->impactPosition.y;
-                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk08 = this->impactPosition.z;
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk00 = this->closestPoint.x;
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk04 = this->closestPoint.y;
+                                                        *(float*)&((Struct_1407e6850_dd*)dd)->unk08 = this->closestPoint.z;
                                                         *(float*)&((Struct_1407e6850_dd*)dd)->unk0C = normDst[0];
                                                         *(float*)&((Struct_1407e6850_dd*)dd)->unk10 = normDst[1];
                                                         *(float*)&((Struct_1407e6850_dd*)dd)->unk14 = normDst[2];

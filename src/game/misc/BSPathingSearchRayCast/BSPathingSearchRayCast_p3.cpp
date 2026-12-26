@@ -138,7 +138,7 @@ bool BSPathingSearchRayCast::RayCast(const float* startPt /* src: GUESS (medium)
     _mm_storeu_ps((float*)&req->unk10, vEnd1);
     tmp = vEnd1;
 
-    void* world = (void*)this->physicsWorld;  // src: GUESS (medium)
+    void* world = (void*)this->havokWorld;  // src: GUESS (medium)
     typedef bool (*RayCastFn)(void*, void*);
     if (((bhkWorld*)world)->PickObject((void*)this->pickData)) {  // class: RECORDED (receiver seen in the original game)
         return false;
@@ -176,7 +176,7 @@ bool BSPathingSearchRayCast::RayCast(const float* startPt /* src: GUESS (medium)
     __m128 vEnd2 = PackVec4(p3x * scale, p3y * scale, p3z * scale, tmp);  // src: GUESS (low)
     _mm_storeu_ps((float*)&req->unk10, vEnd2);
 
-    world = (void*)this->physicsWorld;
+    world = (void*)this->havokWorld;
     if (!((bhkWorld*)world)->PickObject((void*)this->pickData)) {  // class: RECORDED (receiver seen in the original game)
         return false;
     }

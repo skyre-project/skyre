@@ -37,8 +37,8 @@ struct CombatTargetLocation : public CombatObject {
 
     int32_t ownerHandle;                      // 10  std::int32_t  // src: FO4_PDB +0x10 (old: unk10)
     int32_t targetID;                         // 14  std::int32_t  // src: FO4_PDB +0x14 (old: unk14)
-    float angle;                              // 18  // src: GUESS (confidence: high) (Compared with the Z angle of the direction to a point, wrapped to plus or minus pi)
-    float arcWidth;                           // 1C  // src: GUESS (confidence: high) (Half of it bounds the angle difference in CheckAngle; an arc's width is checked by it)
+    float angleAngle;                         // 18  // src: FO4_PDB (confidence: high) CombatTargetLocation::Angle.fAngle (compared with the direction angle in CheckAngle in both games)
+    float angleWidth;                         // 1C  // src: FO4_PDB (confidence: high) CombatTargetLocation::Angle.fWidth (halved and compared with the angle difference in CheckAngle in both games)
     unsigned char _pad_20[0x8];
     uint8_t locationOffset[16];               // 28  std::uint8_t [0x10]  // src: FO4_PDB (confidence: medium) CombatTargetLocation::LocationOffset (old: unk28)
 
@@ -55,6 +55,6 @@ static_assert(offsetof(CombatTargetLocation, _refCount) == 0x08, "CombatTargetLo
 static_assert(offsetof(CombatTargetLocation, unk0C) == 0x0C, "CombatTargetLocation layout");
 static_assert(offsetof(CombatTargetLocation, ownerHandle) == 0x10, "CombatTargetLocation layout");
 static_assert(offsetof(CombatTargetLocation, targetID) == 0x14, "CombatTargetLocation layout");
-static_assert(offsetof(CombatTargetLocation, angle) == 0x18, "CombatTargetLocation layout");
-static_assert(offsetof(CombatTargetLocation, arcWidth) == 0x1C, "CombatTargetLocation layout");
+static_assert(offsetof(CombatTargetLocation, angleAngle) == 0x18, "CombatTargetLocation layout");
+static_assert(offsetof(CombatTargetLocation, angleWidth) == 0x1C, "CombatTargetLocation layout");
 static_assert(offsetof(CombatTargetLocation, locationOffset) == 0x28, "CombatTargetLocation layout");

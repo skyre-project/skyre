@@ -159,10 +159,10 @@ NavMeshSearchMultipleGoals* NavMeshSearchMultipleGoals::Construct_1404f0b00() {
     try {
         this->Construct();
         (*(void**)(this)) = NavMeshSearchMultipleGoals_vftable;
-        this->goalKeys = 0;
-        this->goalKeyData = 0;
-        this->unk1C0 = 0;
-        BSTArrayBase_ctor(&this->goalKeyCount);
+        this->goalNodeKeys = 0;
+        this->goalNodeKeysBuffer = 0;
+        this->goalNodeKeysAllocSize = 0;
+        BSTArrayBase_ctor(&this->goalNodeKeysSize);
         this->firstGoalNodeFound = 0xFFFFFFFFu;
         return this;
     } catch (...) {
@@ -177,12 +177,12 @@ void NavMeshSearchMultipleGoals::Destruct() {
     try {
         // reset the vtable to the base class before tearing down members
         *(void**)this = NavMeshSearchMultipleGoals_vftable;
-        if (this->goalKeyData) {
-            BSScrapArrayAllocator_Deallocate(&this->goalKeys);
-            this->goalKeyCount = 0;
+        if (this->goalNodeKeysBuffer) {
+            BSScrapArrayAllocator_Deallocate(&this->goalNodeKeys);
+            this->goalNodeKeysSize = 0;
         } else {
         }
-        BSTArrayBase_dtor_e0ca0(&this->goalKeyCount);
+        BSTArrayBase_dtor_e0ca0(&this->goalNodeKeysSize);
     } catch (...) {
         throw;
     }
@@ -195,12 +195,12 @@ NavMeshSearchMultipleGoals* NavMeshSearchMultipleGoals::DeletingDtor(char freeMe
     SKD_FN(1404f10e0);
     try {
         (*(void**)(this)) = NavMeshSearchMultipleGoals_vftable;
-        if (this->goalKeyData) {
-            // member array at 0x1B0 lies in the unnamed padding before goalKeyData
-            BSScrapArrayAllocator_Deallocate(&this->goalKeys);
-            this->goalKeyCount = 0;
+        if (this->goalNodeKeysBuffer) {
+            // member array at 0x1B0 lies in the unnamed padding before goalNodeKeysBuffer
+            BSScrapArrayAllocator_Deallocate(&this->goalNodeKeys);
+            this->goalNodeKeysSize = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&this->goalKeyCount);
+        BSTArrayBase_dtor_e0ca0(&this->goalNodeKeysSize);
         ((void (*)(void** a /* src: GUESS (low) */))BSNavmeshSearch_dtor)((void**)this);
         if ((freeMemory & 1) != 0)
             operator_delete_sized(this, 0x1d8);

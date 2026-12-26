@@ -756,16 +756,16 @@ void TESObjectCELL::ClearReference3D() {
 
     LOADED_CELL_DATA* templ = this->loadedData;  // src: GUESS (medium) lighting template owner
     if (templ) {
-        Struct_1402c1400* node = (Struct_1402c1400*)(templ->unk08);  // src: GUESS (medium) node held at +8
+        Struct_1402c1400* node = (Struct_1402c1400*)(templ->cell3D);  // src: GUESS (medium) node held at +8
         if (node) {
             NiNode* child = (NiNode*)node->unk30;  // src: GUESS (medium) child at +0x30
             if (child) {
                 child->DetachChild2((NiAVObject*)node);  // retail rdx = the child (DetachChild)
                 templ = this->loadedData;
             }
-            NiRefObject* owner = (NiRefObject*)(templ->unk08);  // src: GUESS (medium) back-reference being dropped
+            NiRefObject* owner = (NiRefObject*)(templ->cell3D);  // src: GUESS (medium) back-reference being dropped
             if (owner) {
-                templ->unk08 = 0;
+                templ->cell3D = 0;
                 if (_InterlockedExchangeAdd((volatile long*)&owner->_refCount, -1) == 1)
                     owner->DeleteThis();
             }
@@ -1365,7 +1365,7 @@ void TESObjectCELL::AddSkyActorRef(TESObjectREFR* key) {
     if (this->loadedData != nullptr && key != 0) {
         char keyOut[8];  // src: GUESS (medium) scratch buffer passed as out-param to sub_1402f60c0
         Opaque_1402d9a90_resolved* resolved = (Opaque_1402d9a90_resolved*)key->GetHandle((unsigned*)keyOut);  // src: GUESS (medium) result of key resolution
-        BSTArray_int_PushBackUnique((char*)&this->loadedData->skyCellActorRefs, resolved);
+        BSTArray_int_PushBackUnique((char*)&this->loadedData->skyActors, resolved);
     }
 }
 

@@ -11,7 +11,7 @@ struct CombatBehaviorCheckUnreachableTarget {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* path;                              // 00  // src: FO4_PDB (confidence: medium) (CombatBehaviorCheckUnreachableTarget::spPath)
-    float checkStartTime;                    // 08  // src: GUESS (confidence: high) (set to the AI timer and subtracted from it before the next check)
-    float checkDuration;                     // 0C  // src: GUESS (confidence: high) (set from fCombatUnreachableTargetCheckTime)
+    float waitTimerStartTime;                // 08  // src: FO4_PDB (confidence: high) CombatBehaviorCheckUnreachableTarget::WaitTimer.fStartTime (set to the AI time with the unreachable check time)
+    float waitTimerTargetTime;               // 0C  // src: FO4_PDB (confidence: high) CombatBehaviorCheckUnreachableTarget::WaitTimer.fTargetTime (set from fCombatUnreachableTargetCheckTime as in FO4)
 };
-static_assert(offsetof(CombatBehaviorCheckUnreachableTarget, checkDuration) == 0xC, "CombatBehaviorCheckUnreachableTarget layout");
+static_assert(offsetof(CombatBehaviorCheckUnreachableTarget, waitTimerTargetTime) == 0xC, "CombatBehaviorCheckUnreachableTarget layout");

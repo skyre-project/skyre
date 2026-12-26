@@ -166,7 +166,7 @@ TESCamera* TESCamera::ActorMover_1408f79f0() {
     *(void**)self = PlayerCamera_vftable;  // vtable pointer
     self->cameraTarget = BSUntypedPointerHandle_16_10_hNull;
     self->tempReturnStates.unk00 = 0x80000000u;  // flags default
-    BSTArrayBase_ctor((char*)&self->tempReturnStateCount);  // src: GUESS (low)
+    BSTArrayBase_ctor((char*)&self->tempReturnStatesSize);  // src: GUESS (low)
     EHVectorConstructorIterator(&self->cameraStates[0], 8, 0xD, sub_1408fc2c0, ReleaseRefCountedPointer_59030);  // src: GUESS (low)
     self->cameraCaster = 0;
     self->rigidBody = 0;

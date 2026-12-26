@@ -156,7 +156,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     clib::BSTScatterTable references;         // 88  BSTSet<NiPointer<TESObjectREFR>>
     TESForm* firstReference;                  // B8  // src: GUESS (confidence: medium) (reference-counted pointer set when the cell's reference set first gets one entry)
     clib::BSTArray<TESObjectREFR*> objectList; // C0  BSTArray<TESObjectREFR*>
-    clib::BSTArray<void*> autoWaterObjects;   // D8  BSTArray<void*>  // src: GUESS (confidence: high) (InitHavokForPlaceableWater appends the auto water objects here)
+    clib::BSTArray<void*> autoWater;          // D8  BSTArray<void*>  // src: FO4_PDB (confidence: medium) TESObjectCELL::spAutoWater (auto water handled before the water set; one pointer in Fallout 4, an array here)
     clib::BSTArray<void*> waterObjects;       // F0  BSTArray<BGSWaterCollisionManager::BGSWaterUpdateI*>
     clib::BSTArray<void*> waterfallObjects;   // 108  BSTArray<void*>  // src: GUESS (confidence: high) (InitHavokForWaterfall appends here; DetachWaterfallHavok searches it)
     clib::BSSpinLock spinLock;                // 120  mutable BSSpinLock
@@ -459,7 +459,7 @@ static_assert(offsetof(TESObjectCELL, navMeshes) == 0x80, "TESObjectCELL layout"
 static_assert(offsetof(TESObjectCELL, references) == 0x88, "TESObjectCELL layout");
 static_assert(offsetof(TESObjectCELL, firstReference) == 0xB8, "TESObjectCELL layout");
 static_assert(offsetof(TESObjectCELL, objectList) == 0xC0, "TESObjectCELL layout");
-static_assert(offsetof(TESObjectCELL, autoWaterObjects) == 0xD8, "TESObjectCELL layout");
+static_assert(offsetof(TESObjectCELL, autoWater) == 0xD8, "TESObjectCELL layout");
 static_assert(offsetof(TESObjectCELL, waterObjects) == 0xF0, "TESObjectCELL layout");
 static_assert(offsetof(TESObjectCELL, waterfallObjects) == 0x108, "TESObjectCELL layout");
 static_assert(offsetof(TESObjectCELL, spinLock) == 0x120, "TESObjectCELL layout");

@@ -583,7 +583,7 @@ void BGSSaveLoadGame::UnloadForm(TESObjectREFR* apForm /* name src: FO4_PDB */, 
         BGSSaveLoadChangesMap_RemoveChanges(self->changeQueue, id);
         return;
     }
-    unsigned staleFlags = ~*(unsigned*)&((BGSSaveFormBuffer*)buf.raw)->changeFlags & info.flags;  // src: GUESS (medium)
+    unsigned staleFlags = ~*(unsigned*)&((BGSSaveFormBuffer*)buf.raw)->headerChangeFlags & info.flags;  // src: GUESS (medium)
     if (staleFlags) {
         info.flags &= ~staleFlags;
         if (BGSSaveLoadChangesMap_RemoveChangeFlags(self->changeQueue, id, staleFlags)) return;

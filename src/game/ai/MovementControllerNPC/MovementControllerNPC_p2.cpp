@@ -447,7 +447,7 @@ long long MovementControllerNPC::DoSetStaticPathing() {
 long long MovementControllerNPC::ForceCurrentMovementType(int a2) {
     SKD_FN(140798980);
     const int state = a2;
-    *(unsigned short*)&unk1C8 = 0;  // both flags
+    *(unsigned short*)&setLoaded = 0;  // both flags
     if (state < 0 || state > 0xE)
         return 0;
 

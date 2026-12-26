@@ -44,21 +44,21 @@ struct BGSStoryManagerQuestFinder : public BGSStoryManagerTreeVisitor {
     void* foundQuestA;                        // 50  // src: FO4_PDB +0x50 (old: unk50)
     int16_t unk58;                            // 58  std::int16_t
     unsigned char _pad_5A[0xE];
-    uint8_t startedCounts[4];                 // 68  std::uint8_t [0x4]  // src: GUESS (confidence: high) (table from quest node to the number of its quests started)
-    uint32_t startedCountsCapacity;           // 6C  std::uint32_t  // src: GUESS (confidence: high) (number of slots walked when the started counts table is reset)
-    int32_t unk70;                            // 70  std::int32_t
-    int32_t unk74;                            // 74  std::int32_t
+    uint8_t numQuestsStarted[4];              // 68  std::uint8_t [0x4]  // src: FO4_PDB (confidence: high) BGSStoryManagerQuestFinder::NumQuestsStarted (first table reset in Revert, maps quest node to started count)
+    uint32_t numQuestsStartedSize;            // 6C  std::uint32_t  // src: FO4_PDB (confidence: high) BGSStoryManagerQuestFinder::NumQuestsStarted.uiSize (loop bound when resetting the first table in Revert)
+    int32_t numQuestsStartedFree;             // 70  std::int32_t  // src: FO4_PDB (confidence: high) BGSStoryManagerQuestFinder::NumQuestsStarted.uiFree (reset to the size after clearing the first table in Revert)
+    int32_t numQuestsStartedLastFree;         // 74  std::int32_t  // src: FO4_PDB (confidence: high) BGSStoryManagerQuestFinder::NumQuestsStarted.uiLastFree (reset to the size after the free count in Revert)
     void* unk78;                              // 78
     unsigned char _pad_80[0x8];
-    void* startedCountEntries;                // 88  // src: GUESS (confidence: high) (slot array of the started counts table, cleared on Revert)
+    void* numQuestsStartedTable;              // 88  // src: FO4_PDB (confidence: high) BGSStoryManagerQuestFinder::NumQuestsStarted.pTable (entry array of the first table cleared in Revert)
     unsigned char _pad_90[0x8];
-    uint8_t rejectedNodes[4];                 // 98  std::uint8_t [0x4]  // src: GUESS (confidence: high) (table that IsRejected looks up and Reject inserts into)
-    uint32_t rejectedNodesCapacity;           // 9C  std::uint32_t  // src: GUESS (confidence: high) (number of slots walked when the rejected table is reset)
-    int32_t unkA0;                            // A0  std::int32_t
-    int32_t unkA4;                            // A4  std::int32_t
+    uint8_t knownFailures[4];                 // 98  std::uint8_t [0x4]  // src: FO4_PDB (confidence: high) BGSStoryManagerQuestFinder::KnownFailures (second table, reset after the started counts in Revert)
+    uint32_t knownFailuresSize;               // 9C  std::uint32_t  // src: FO4_PDB (confidence: high) BGSStoryManagerQuestFinder::KnownFailures.uiSize (loop bound when resetting the second table in Revert)
+    int32_t knownFailuresFree;                // A0  std::int32_t  // src: FO4_PDB (confidence: high) BGSStoryManagerQuestFinder::KnownFailures.uiFree (reset to the size after clearing the second table in Revert)
+    int32_t knownFailuresLastFree;            // A4  std::int32_t  // src: FO4_PDB (confidence: high) BGSStoryManagerQuestFinder::KnownFailures.uiLastFree (reset to the size after the free count in Revert)
     void* unkA8;                              // A8
     unsigned char _pad_B0[0x8];
-    void* rejectedNodeEntries;                // B8  // src: GUESS (confidence: high) (slot array of the rejected nodes table, cleared on Revert)
+    void* knownFailuresTable;                 // B8  // src: FO4_PDB (confidence: high) BGSStoryManagerQuestFinder::KnownFailures.pTable (entry array of the second table cleared in Revert)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* DeletingDtor(char deleteFlags /* src: GUESS (medium) */);       // sub_140535290
@@ -80,15 +80,15 @@ static_assert(offsetof(BGSStoryManagerQuestFinder, eventID) == 0x40, "BGSStoryMa
 static_assert(offsetof(BGSStoryManagerQuestFinder, event) == 0x48, "BGSStoryManagerQuestFinder layout");
 static_assert(offsetof(BGSStoryManagerQuestFinder, foundQuestA) == 0x50, "BGSStoryManagerQuestFinder layout");
 static_assert(offsetof(BGSStoryManagerQuestFinder, unk58) == 0x58, "BGSStoryManagerQuestFinder layout");
-static_assert(offsetof(BGSStoryManagerQuestFinder, startedCounts) == 0x68, "BGSStoryManagerQuestFinder layout");
-static_assert(offsetof(BGSStoryManagerQuestFinder, startedCountsCapacity) == 0x6C, "BGSStoryManagerQuestFinder layout");
-static_assert(offsetof(BGSStoryManagerQuestFinder, unk70) == 0x70, "BGSStoryManagerQuestFinder layout");
-static_assert(offsetof(BGSStoryManagerQuestFinder, unk74) == 0x74, "BGSStoryManagerQuestFinder layout");
+static_assert(offsetof(BGSStoryManagerQuestFinder, numQuestsStarted) == 0x68, "BGSStoryManagerQuestFinder layout");
+static_assert(offsetof(BGSStoryManagerQuestFinder, numQuestsStartedSize) == 0x6C, "BGSStoryManagerQuestFinder layout");
+static_assert(offsetof(BGSStoryManagerQuestFinder, numQuestsStartedFree) == 0x70, "BGSStoryManagerQuestFinder layout");
+static_assert(offsetof(BGSStoryManagerQuestFinder, numQuestsStartedLastFree) == 0x74, "BGSStoryManagerQuestFinder layout");
 static_assert(offsetof(BGSStoryManagerQuestFinder, unk78) == 0x78, "BGSStoryManagerQuestFinder layout");
-static_assert(offsetof(BGSStoryManagerQuestFinder, startedCountEntries) == 0x88, "BGSStoryManagerQuestFinder layout");
-static_assert(offsetof(BGSStoryManagerQuestFinder, rejectedNodes) == 0x98, "BGSStoryManagerQuestFinder layout");
-static_assert(offsetof(BGSStoryManagerQuestFinder, rejectedNodesCapacity) == 0x9C, "BGSStoryManagerQuestFinder layout");
-static_assert(offsetof(BGSStoryManagerQuestFinder, unkA0) == 0xA0, "BGSStoryManagerQuestFinder layout");
-static_assert(offsetof(BGSStoryManagerQuestFinder, unkA4) == 0xA4, "BGSStoryManagerQuestFinder layout");
+static_assert(offsetof(BGSStoryManagerQuestFinder, numQuestsStartedTable) == 0x88, "BGSStoryManagerQuestFinder layout");
+static_assert(offsetof(BGSStoryManagerQuestFinder, knownFailures) == 0x98, "BGSStoryManagerQuestFinder layout");
+static_assert(offsetof(BGSStoryManagerQuestFinder, knownFailuresSize) == 0x9C, "BGSStoryManagerQuestFinder layout");
+static_assert(offsetof(BGSStoryManagerQuestFinder, knownFailuresFree) == 0xA0, "BGSStoryManagerQuestFinder layout");
+static_assert(offsetof(BGSStoryManagerQuestFinder, knownFailuresLastFree) == 0xA4, "BGSStoryManagerQuestFinder layout");
 static_assert(offsetof(BGSStoryManagerQuestFinder, unkA8) == 0xA8, "BGSStoryManagerQuestFinder layout");
-static_assert(offsetof(BGSStoryManagerQuestFinder, rejectedNodeEntries) == 0xB8, "BGSStoryManagerQuestFinder layout");
+static_assert(offsetof(BGSStoryManagerQuestFinder, knownFailuresTable) == 0xB8, "BGSStoryManagerQuestFinder layout");

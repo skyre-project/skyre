@@ -43,7 +43,7 @@ struct BGSProcedureHoldPositionExecState : public BGSTypedItem {
 
     // flat union member was: const BGSProcedureHoldPositionExecState_vtbl* vtbl; // classhdr: vtable access
 
-    IAIWorldLocation* holdPositionLocation;   // 08  (run time: IAIWorldLocation)  // src: GUESS (confidence: high) (returned by GetHoldPositionLocation)
+    IAIWorldLocation* holdLocation;           // 08  (run time: IAIWorldLocation)  // src: FO4_PDB (confidence: high) BGSProcedureHoldPositionExecState::pHoldLocation (returned by GetHoldPositionLocation in both games)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSProcedureHoldPositionExecState* DeletingDtor(char releaseStorage /* src: GUESS (medium) */);       // sub_140458df0
@@ -55,4 +55,4 @@ struct BGSProcedureHoldPositionExecState : public BGSTypedItem {
 };
 
 static_assert(sizeof(BGSProcedureHoldPositionExecState) == 0x10, "BGSProcedureHoldPositionExecState layout");
-static_assert(offsetof(BGSProcedureHoldPositionExecState, holdPositionLocation) == 0x08, "BGSProcedureHoldPositionExecState layout");
+static_assert(offsetof(BGSProcedureHoldPositionExecState, holdLocation) == 0x08, "BGSProcedureHoldPositionExecState layout");

@@ -253,7 +253,7 @@ void ProcessLists::SpawnReferenceMuzzleFlash(Projectile* projectile /* src: GUES
     if (!owner || !projectile) return;
     owner->GetHandle(&hash);
     found = 0;
-    listHead = (Struct_1407845e0_listHead*)&this->muzzleFlashList;
+    listHead = (Struct_1407845e0_listHead*)&this->referenceMuzzleFlashList;
     node = listHead;
     while (node && (node->unk08 || node->unk00)) {
         entry = (Struct_1407f61c0*)node->unk00;

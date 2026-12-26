@@ -182,13 +182,13 @@ extern "C" void BGSPackageDataPointerTemplate_dtor_54360(void* p);  // 140454360
 BGSProcedurePatrolExecState* BGSProcedurePatrolExecState::Construct() {
     SKD_FN(14047bbc0);
     (*(void**)this) = vtbl_1418ced50;
-    *(uint32_t*)&this->patrolPointRadius = 0;
+    *(uint32_t*)&this->standardPatrolPointRadius = 0;
     this->patrolData = nullptr;
     this->useIdleMarkerExecState = nullptr;
     this->sitSleepExecState = nullptr;
 
     // embedded sub-object at +0x28 (its own vtables at +0 and +8)
-    Struct_14047bbc0_embedded* embedded = (Struct_14047bbc0_embedded*)&this->packageDataRef;  // src: GUESS (medium)
+    Struct_14047bbc0_embedded* embedded = (Struct_14047bbc0_embedded*)&this->furnTarget;  // src: GUESS (medium)
     *(volatile uint64_t*)&embedded->unk10 = 1;
     embedded->unk10 = 0;
     embedded->unk00 = vtbl_1418c5d00;
@@ -201,8 +201,8 @@ BGSProcedurePatrolExecState* BGSProcedurePatrolExecState::Construct() {
     embedded->unk08 = vtbl_1418c5e50;
 
     this->pathRequest = nullptr;
-    this->pathsThroughMarker = 0;
-    this->isPatrolDone = false;
+    this->pathThroughMarker = 0;
+    this->completed = false;
     this->initInFlight = 0;
 
     {
@@ -271,7 +271,7 @@ void BGSProcedurePatrolExecState::SaveGame(BGSSaveGameBuffer* stream /* src: GUE
     SKD_FN(14047bfa0);
     bool hadUnk18 = this->useIdleMarkerExecState != nullptr;  // src: GUESS (medium)
     bool hadUnk20 = this->sitSleepExecState != nullptr;  // src: GUESS (medium)
-    stream->SaveDataEndian(&this->patrolPointRadius, 4);
+    stream->SaveDataEndian(&this->standardPatrolPointRadius, 4);
     {
         // Member at unk10 is saved first via its vcall slot 5.
         PatrolActorPackageData* obj = this->patrolData;  // src: GUESS (medium)
@@ -293,7 +293,7 @@ void BGSProcedurePatrolExecState::SaveGame(BGSSaveGameBuffer* stream /* src: GUE
     if (ref48)
         _InterlockedIncrement((volatile long*)&ref48->unk08);  // refcount AddRef
     (*(void (**)(char*, char**))(scope.d[0] + 0x60))((char*)&scope, (char**)&ref48);
-    stream->SaveDataEndian(&this->pathsThroughMarker, 1);
+    stream->SaveDataEndian(&this->pathThroughMarker, 1);
     stream->SaveDataEndian(((Struct_14047bfa0_this*)this)->unk51, 1);
     stream->SaveDataEndian(&this->initInFlight, 1);
     // Release the ref taken above; free via vslot 0 when the count hits zero.
@@ -319,7 +319,7 @@ void BGSProcedurePatrolExecState::InitLoadGame() {
             PackageTarget_SetTargType(targetObj, 0);
             char* lookupRef2 = (char*)this->patrolData->GetCurrentReference((uint32_t*)&outTmp2);  // src: GUESS (medium)
             PackageTarget_SetTargReferenceHandle(targetObj, lookupRef2);
-            BGSProcedureSitSleepExecState_SetExternalTarget(this->sitSleepExecState, &this->packageDataRef);  // src: GUESS (medium) (block at +0x28)
+            BGSProcedureSitSleepExecState_SetExternalTarget(this->sitSleepExecState, &this->furnTarget);  // src: GUESS (medium) (block at +0x28)
         } else {
             char* pendingRef = (char*)this->sitSleepExecState;  // src: GUESS (medium)
             if (pendingRef) {
@@ -338,7 +338,7 @@ void BGSProcedurePatrolExecState::InitLoadGame() {
 // Resolves an object via sub_1407bc520/sub_14017ed00, clamps a float field to 35.0 by type/ptr check, releases the ref.
 float BGSProcedurePatrolExecState::GetPatrolPointRadius() {
     SKD_FN(14047c4a0);
-    float result = this->patrolPointRadius;  // src: GUESS (medium)
+    float result = this->standardPatrolPointRadius;  // src: GUESS (medium)
     unsigned handle;  // sub_1407bc520 stores a dword handle through rdx; src: GUESS (medium)
     void* handleRef = this->patrolData->GetCurrentReference(&handle);  // src: GUESS (low)
     char* refObj = 0;  // src: GUESS (medium)
@@ -389,7 +389,7 @@ BGSProcedurePatrolExecState* BGSProcedurePatrolExecState::DeletingDtor(char dele
     if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
         ((PolymorphicObject*)refCounted)->DeletingDtor(1);
 
-    BGSPackageDataPointerTemplate_dtor_54360(&this->packageDataRef);
+    BGSPackageDataPointerTemplate_dtor_54360(&this->furnTarget);
     (*(void**)this) = IProcedureTreeExecState_vftable;
     if (deleteFlag & 1)
         operator_delete_sized(this, 0x58);

@@ -103,8 +103,8 @@ BShkbHkxDB__QueuedHandles* BShkbHkxDB__QueuedHandles::QueuedHandles(void* ctorAr
         BSTArrayBase_ctor(&self->unk80);
         self->unk00 = BShkbHkxDB_QueuedHandles_vftable;
         self->unk38 = BShkbHkxDB_QueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
-        this->unk88 = 0;
-        this->unk90 = 0;
+        this->arg = 0;
+        this->callback = 0;
     } catch (...) {
         throw;
     }

@@ -86,7 +86,7 @@ void BGSPackageDataObjectList::InsertSorted(Struct_140451ff0* entry /* src: GUES
         f = *(float*)fAIDistanceRadiusMinLocation;
     entry->unk2C = f;
 
-    Struct_140451ff0_arr* arr = (Struct_140451ff0_arr*)&this->objectListItem;  // src: GUESS (high) (element array header)
+    Struct_140451ff0_arr* arr = (Struct_140451ff0_arr*)&this->array;  // src: GUESS (high) (element array header)
     unsigned int idx = 0xFFFFFFFFu;  // src: GUESS (medium) (insertion index, sentinel = not found)
     int n = this->unk30;
     if (n) {
@@ -143,7 +143,7 @@ void BGSPackageDataObjectList::InsertSorted(Struct_140451ff0* entry /* src: GUES
 // sub_140452140  name: BGSPackageDataObjectList::Clear  // src: FO4_PDB (BGSPackageDataObjectList::Clear, tufill sim 1.00)
 void BGSPackageDataObjectList::Clear() {
     SKD_FN(140452140);
-    char* items = (char*)this->objectListItem;  // src: GUESS (medium)
+    char* items = (char*)this->array;  // src: GUESS (medium)
     if (items) {
         unsigned int count = this->unk30;
         if (count) {
@@ -156,7 +156,7 @@ void BGSPackageDataObjectList::Clear() {
             } while (remaining);
         }
         // BSTArrayBase::FreeBuffer on the item array holder
-        BSTArrayHeapAllocator_Deallocate((void**)&this->objectListItem);
+        BSTArrayHeapAllocator_Deallocate((void**)&this->array);
         this->unk30 = 0;
     }
 }
@@ -174,7 +174,7 @@ void BGSPackageDataObjectList::Randomize() {
     unsigned first = 0;  // src: GUESS (medium)
     if (count != 0) {
         do {
-            Item* it = (Item*)this->objectListItem + first;  // src: GUESS (medium)
+            Item* it = (Item*)this->array + first;  // src: GUESS (medium)
             if (((int (*)(Item*))(*(void***)it)[6])(it) != 0)
                 break;
             ++first;
@@ -205,11 +205,11 @@ void BGSPackageDataObjectList::Randomize() {
         }
         unsigned j = BSRandom_UnsignedInt(g_MersenneTwister, i - first) + first;  // src: GUESS (medium)
         if (i != j) {
-            Item* items = (Item*)this->objectListItem;  // src: GUESS (medium)
+            Item* items = (Item*)this->array;  // src: GUESS (medium)
             Item* a = items + i;  // src: GUESS (medium)
             tmp.assign(a);
             a->assign(items + j);
-            ((Item*)this->objectListItem + j)->assign(&tmp);
+            ((Item*)this->array + j)->assign(&tmp);
         }
         --i;
     } while (i > first);

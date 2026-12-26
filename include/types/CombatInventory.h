@@ -20,36 +20,36 @@ struct TESShout;  // classhdr: method type
 struct TESForm;  // classhdr: method type
 struct CombatInventory {
     void* unk00;                              // 00
-    unsigned char itemsByCategory[0xA8];      // 08  // src: GUESS (confidence: medium) (seven arrays; AddItem picks one by the item's GetCategory and inserts sorted)
+    unsigned char inventoryArray[0xA8];       // 08  // src: FO4_PDB (confidence: high) CombatInventory::InventoryArray (the seven arrays walked by Clear and SaveGame in both games)
     int64_t unkB0;                            // B0
     unsigned char _pad_B8[0x8];
-    uint32_t rangedWeaponCount;               // C0  // src: GUESS (confidence: high) (count of the array that takes bows and crossbows, paired with ammo)
+    uint32_t primaryItemArraySize;            // C0  // src: FO4_PDB (confidence: high) CombatInventory::PrimaryItemArray.iSize (saved as the first count after the seven category arrays)
     unsigned char _pad_C4[0x4];
     int64_t unkC8;                            // C8
     unsigned char _pad_D0[0x8];
-    uint32_t ammoCount;                       // D8  // src: GUESS (confidence: high) (count of the array that takes ammo forms, paired with ranged weapons)
+    uint32_t secondaryItemArraySize;          // D8  // src: FO4_PDB (confidence: high) CombatInventory::SecondaryItemArray.iSize (saved as the second count after the seven category arrays)
     unsigned char _pad_DC[0x4];
     char* unkE0;                              // E0
     unsigned char _pad_E8[0x8];
-    unsigned char itemCountMap[0x4];          // F0  // src: GUESS (confidence: medium) (StoreItemData inserts the item's form with its count here)
-    uint32_t itemCountMapCapacity;            // F4  // src: GUESS (confidence: medium) (size of the entry array of the form-to-count table walked in SaveGame)
+    unsigned char itemDataMap[0x4];           // F0  // src: FO4_PDB (confidence: medium) CombatInventory::ItemDataMap (StoreItemData puts the item and its count into this map)
+    uint32_t itemDataMapSize;                 // F4  // src: FO4_PDB (confidence: high) CombatInventory::ItemDataMap.Map.uiSize (bounds the walk over the form to count table in SaveGame)
     uint32_t unkF8;                           // F8
     unsigned char _pad_FC[0x14];
-    void* itemCountMapEntries;                // 110  // src: GUESS (confidence: medium) (entry array of the form-to-count table saved as form and count)
+    void* itemDataMapTable;                   // 110  // src: FO4_PDB (confidence: high) CombatInventory::ItemDataMap.Map.pTable (entry array of the form to count table saved in SaveGame)
     unsigned char desiredEquipment[0x30];     // 118  // src: FO4_PDB (confidence: medium) (CombatInventory::DesiredEquipment)
     unsigned char currentEquipment[0x30];     // 148  // src: FO4_PDB (confidence: medium) (CombatInventory::CurrentEquipment)
-    void* equippedItems;                      // 178  // src: GUESS (confidence: high) (equip appends the item with a time here, unequip erases it)
+    void* equippedItemArrayBuffer;            // 178  // src: FO4_PDB (confidence: high) CombatInventory::EquippedItemArray.pBuffer (cleared by Clear and ForceEquipmentUpdate right after the current equipment)
     unsigned char _pad_180[0x8];
-    uint32_t equippedItemCount;               // 188  // src: GUESS (confidence: high) (bounds the loops over the equipped item array and is zeroed with it)
+    uint32_t equippedItemArraySize;           // 188  // src: FO4_PDB (confidence: high) CombatInventory::EquippedItemArray.iSize (empty test before the item equipped check, as in Fallout 4)
     unsigned char _pad_18C[0x4];
     unsigned char unk190[0x4];                // 190
     unsigned char updateTimer[0x4];           // 194  // src: FO4_PDB (confidence: medium) (CombatInventory::UpdateTimer)
-    uint32_t unk198;                          // 198
-    unsigned char unk19C[0x4];                // 19C
-    float unk1A0;                             // 1A0  src: SHAPE (gap member): reach of the weapon
-    float unk1A4;                             // 1A4  src: SHAPE (gap member)
-    unsigned char unk1A8[0x4];                // 1A8
-    unsigned char unk1AC[0x4];                // 1AC
+    uint32_t updateTimerTargetTime;           // 198  // src: FO4_PDB (confidence: high) CombatInventory::UpdateTimer.fTargetTime (set to minus one in ForceEquipmentUpdate after the equipped array)
+    unsigned char maxRange[0x4];              // 19C  // src: FO4_PDB (confidence: high) CombatInventory::fMaxRange (first of a run of floats saved in order, in step with the Fallout 4 layout)
+    float optimalMinRange;                    // 1A0  src: SHAPE (gap member): reach of the weapon  // src: FO4_PDB (confidence: high) CombatInventory::fOptimalMinRange (next float in the same saved run, in step with the Fallout 4 layout)
+    float optimalMaxRange;                    // 1A4  src: SHAPE (gap member)  // src: FO4_PDB (confidence: high) CombatInventory::fOptimalMaxRange (next float in the same saved run, in step with the Fallout 4 layout)
+    unsigned char actorExtents[0x4];          // 1A8  // src: FO4_PDB (confidence: high) CombatInventory::fActorExtents (next float in the same run before the effective minimum distance)
+    unsigned char actorCollisionExtents[0x4]; // 1AC  // src: FO4_PDB (confidence: high) CombatInventory::fActorCollisionExtents (last float of the run just before the effective minimum distance)
     float effectiveDistanceMin;               // 1B0  src: SHAPE (gap member): the magic casters compare a distance with it  // src: FO4_PDB (confidence: medium) CombatInventory::fEffectiveDistanceMin (old: unk1B0)
     unsigned char unk1B4[0x4];                // 1B4
     unsigned char unk1B8[0x4];                // 1B8
@@ -106,7 +106,7 @@ struct CombatInventory {
 };
 
 static_assert(sizeof(CombatInventory) == 0x1C8, "CombatInventory layout");
-static_assert(offsetof(CombatInventory, unk1A0) == 0x1A0, "CombatInventory layout");
-static_assert(offsetof(CombatInventory, unk1A4) == 0x1A4, "CombatInventory layout");
+static_assert(offsetof(CombatInventory, optimalMinRange) == 0x1A0, "CombatInventory layout");
+static_assert(offsetof(CombatInventory, optimalMaxRange) == 0x1A4, "CombatInventory layout");
 static_assert(offsetof(CombatInventory, effectiveDistanceMin) == 0x1B0, "CombatInventory layout");
 static_assert(offsetof(CombatInventory, unk1C4) == 0x1C4, "CombatInventory layout");

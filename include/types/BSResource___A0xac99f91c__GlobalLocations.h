@@ -14,10 +14,10 @@ struct BSResource___A0xac99f91c__GlobalLocations {
     uint16_t pad0A;                           // 0A  std::uint16_t
     uint32_t pad0C;                           // 0C  std::uint32_t
     unsigned char _pad_10[0x4];
-    uint8_t listLock[12];                     // 14  std::uint8_t [0xC]  // src: GUESS (confidence: high) (lock guard is taken on it around every change to the location lists)
-    void* sortedLocations;                    // 20  // src: GUESS (confidence: high) (list kept in priority order; pending entries are merged into it)
-    void* pendingLocations;                   // 28  // src: GUESS (confidence: high) (Insert queues nodes here; the re-sort empties it into the sorted list)
-    void* freeNodes;                          // 30  // src: GUESS (confidence: high) (spent list nodes are pushed here and reused before allocating)
+    uint8_t lock[12];                         // 14  std::uint8_t [0xC]  // src: FO4_PDB (confidence: high) GlobalLocations::Lock (lock around list changes; first of a four-member run in the same order)
+    void* head;                               // 20  // src: FO4_PDB (confidence: high) GlobalLocations::pHead (head of the ordered list; same order in the four-member run)
+    void* pendingMount;                       // 28  // src: FO4_PDB (confidence: high) GlobalLocations::pPendingMount (queue filled by Insert and later merged; same order in the run)
+    void* free;                               // 30  // src: FO4_PDB (confidence: high) GlobalLocations::pFree (stack of spent nodes reused before allocating; same order in the run)
 };
 
 static_assert(sizeof(BSResource___A0xac99f91c__GlobalLocations) == 0x38, "BSResource___A0xac99f91c__GlobalLocations layout");
@@ -26,7 +26,7 @@ static_assert(offsetof(BSResource___A0xac99f91c__GlobalLocations, mounted) == 0x
 static_assert(offsetof(BSResource___A0xac99f91c__GlobalLocations, pad09) == 0x09, "BSResource___A0xac99f91c__GlobalLocations layout");
 static_assert(offsetof(BSResource___A0xac99f91c__GlobalLocations, pad0A) == 0x0A, "BSResource___A0xac99f91c__GlobalLocations layout");
 static_assert(offsetof(BSResource___A0xac99f91c__GlobalLocations, pad0C) == 0x0C, "BSResource___A0xac99f91c__GlobalLocations layout");
-static_assert(offsetof(BSResource___A0xac99f91c__GlobalLocations, listLock) == 0x14, "BSResource___A0xac99f91c__GlobalLocations layout");
-static_assert(offsetof(BSResource___A0xac99f91c__GlobalLocations, sortedLocations) == 0x20, "BSResource___A0xac99f91c__GlobalLocations layout");
-static_assert(offsetof(BSResource___A0xac99f91c__GlobalLocations, pendingLocations) == 0x28, "BSResource___A0xac99f91c__GlobalLocations layout");
-static_assert(offsetof(BSResource___A0xac99f91c__GlobalLocations, freeNodes) == 0x30, "BSResource___A0xac99f91c__GlobalLocations layout");
+static_assert(offsetof(BSResource___A0xac99f91c__GlobalLocations, lock) == 0x14, "BSResource___A0xac99f91c__GlobalLocations layout");
+static_assert(offsetof(BSResource___A0xac99f91c__GlobalLocations, head) == 0x20, "BSResource___A0xac99f91c__GlobalLocations layout");
+static_assert(offsetof(BSResource___A0xac99f91c__GlobalLocations, pendingMount) == 0x28, "BSResource___A0xac99f91c__GlobalLocations layout");
+static_assert(offsetof(BSResource___A0xac99f91c__GlobalLocations, free) == 0x30, "BSResource___A0xac99f91c__GlobalLocations layout");

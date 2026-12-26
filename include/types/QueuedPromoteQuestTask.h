@@ -40,7 +40,7 @@ struct QueuedPromoteQuestTask : public QueuedPromoteReferencesTask {
 
     // flat union member was: const QueuedPromoteQuestTask_vtbl* vtbl;      // classhdr: vtable access
 
-    TESQuest* quest;                          // 50  (retail code: TESQuest)  // src: GUESS (confidence: medium) +0x50 (old: unk50)
+    TESQuest* quest;                          // 50  (retail code: TESQuest)  // src: FO4_PDB (confidence: high) QueuedPromoteQuestTask::pQuest (form ID and editor ID printed in GetDescription; used in Run)
     clib::BSTArray<void> locationReferencesArray; // 58  BSTArray<void>  // src: FO4_PDB +0x58 (old: unk58)
 
     // ---- class methods (classhdr.py) ----

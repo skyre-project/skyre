@@ -371,13 +371,13 @@ unsigned int BGSSynchronizedAnimationInstance::getCharactersAtMarksImpl() {
 // then advances the counter modulo the count at +0x90. From the retail asm (2026-11-18; fk03 draft, checked).
 void BGSSynchronizedAnimationInstance::setLocalSceneTimeOffsetImpl(float val /* src: GUESS (medium) */) {
     SKD_FN(14054e990);
-    uint32_t idx = this->timeOffsetCallIndex;  // src: GUESS (medium)
+    uint32_t idx = this->characterUpdated;  // src: GUESS (medium)
     if (idx == 0)
         this->sceneLocalTimeOffset = val;
     uint32_t next = idx + 1;  // src: GUESS (medium)
     if (next >= this->currentNumCharactersInScene)
         next = 0;
-    this->timeOffsetCallIndex = next;
+    this->characterUpdated = next;
 }
 
 namespace paired_animation {
@@ -530,14 +530,14 @@ __forceinline void SimulateAgain(Actor* actor) {
 void BGSSynchronizedAnimationInstance::removeCharacterFromSceneImpl() {
     SKD_FN(14054f110);
     using namespace paired_animation;
-    Characters characters(this->requiredCharacterCount);
+    Characters characters(this->numCharactersInScene);
     bool isAnyDead = false;
     {
         const WriteLock lock((char*)&this->characterALock);
         unsigned int& numLeft = this->currentNumCharactersInScene;
         const bool isNoneLeft = numLeft == 0;
         if (!isNoneLeft) --numLeft;
-        if (isNoneLeft || numLeft < this->requiredCharacterCount) isAnyDead = TakeCharacters(this, characters);
+        if (isNoneLeft || numLeft < this->numCharactersInScene) isAnyDead = TakeCharacters(this, characters);
     }
     for (unsigned int i = 0; i < characters.size; ++i) {
         TESObjectREFR* const character = characters.data[i];
@@ -556,7 +556,7 @@ BGSSynchronizedAnimationInstance* BGSSynchronizedAnimationInstance::DeletingDtor
         HkBase* base = (HkBase*)this;  // src: GUESS (medium)
         base->vftable = &vtbl_1418ea810;
 
-        unsigned int count = this->characterHandleCount;  // src: GUESS (medium)
+        unsigned int count = this->allSceneCharactersSize;  // src: GUESS (medium)
         for (unsigned int i = 0; i < count; ++i) {  // src: GUESS (medium)
             unsigned* arr = (unsigned*)&this->characterHandles;  // src: GUESS (medium)
             if (this->characterHandlesCapacity >= 0) {
@@ -583,9 +583,9 @@ BGSSynchronizedAnimationInstance* BGSSynchronizedAnimationInstance::DeletingDtor
         }
         if (ptr1) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(&this->characterHandlesCapacity);
-            this->characterHandleCount = 0;
+            this->allSceneCharactersSize = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&this->characterHandleCount);
+        BSTArrayBase_dtor_e0ca0(&this->allSceneCharactersSize);
 
         void* ptr2 = &this->charactersData;  // src: GUESS (medium)
         if (this->charactersCapacity >= 0) {

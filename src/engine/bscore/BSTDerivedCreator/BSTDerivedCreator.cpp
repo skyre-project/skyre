@@ -2229,9 +2229,9 @@ BSIMusicTrack* BSTDerivedCreator::CreateImpl_BGSMusicSingleTrack() {
         track->trackHandle.soundID = -1;
         track->trackHandle.assumeSuccess = 0;
         track->trackHandle.state = 0;
-        track->finaleSoundHandle = -1;
-        track->unk78.unk00 = 0;
-        track->unk78.unk04 = 0;
+        track->finaleHandle = -1;
+        track->finaleHandleAssumeSuccess.unk00 = 0;
+        track->finaleHandleAssumeSuccess.unk04 = 0;
         return track;  // src: GUESS (low)
     } else {
         return 0;
@@ -2581,10 +2581,10 @@ IPackageData* BSTDerivedCreator::Create_BGSPackageDataTopic() {
     BGSPackageDataTopic* result = object;  // src: GUESS (medium)
     if (!object)
         return 0;
-    *(volatile unsigned long long*)&object->dataName.data = 1;
-    *(volatile unsigned long long*)&object->dataName.data = 0;
+    *(volatile unsigned long long*)&object->nameAndFlags.data = 1;
+    *(volatile unsigned long long*)&object->nameAndFlags.data = 0;
     *(void**)object = BGSPackageDataTopic_vftable;
-    BGSTopicSubtypeUnion_ctor((char*)&object->topicOrSubtype[0]);
+    BGSTopicSubtypeUnion_ctor((char*)&object->data[0]);
     return (IPackageData*)(result);
 }
 
@@ -3229,7 +3229,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureHoldPositionExecS
     BGSProcedureHoldPositionExecState* holdPositionState = (BGSProcedureHoldPositionExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
     if (holdPositionState) {
         // Clear the second qword, then install the vtable pointer in the first.
-        holdPositionState->holdPositionLocation = 0;
+        holdPositionState->holdLocation = 0;
         *(char**)holdPositionState = BGSProcedureHoldPositionExecState_vftable;
     }
     return (IProcedureTreeExecState*)(holdPositionState);  // src: GUESS (low)
@@ -3343,7 +3343,7 @@ IProcedureTreeExecState* BSTDerivedCreator::Create_BGSProcedureSayExecState() {
     BGSProcedureSayExecState* sayExecState = (BGSProcedureSayExecState*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
     if (sayExecState) {
         // Clear the flag byte at +8, then store the vtable pointer at +0.
-        sayExecState->hasSpoken[0] = 0;
+        sayExecState->beganSpeaking[0] = 0;
         *(void**)sayExecState = BGSProcedureSayExecState_vftable;
     }
     return (IProcedureTreeExecState*)(sayExecState);  // src: GUESS (low)
@@ -4603,10 +4603,10 @@ BSPathingDoor* BSTDerivedCreator::CreateImpl_PathingDoor() {
             door->_refCount = zero;
             *(void**)door = PathingDoor_vftable;  // installs the vtable pointer
             *(unsigned long long*)&door->doorID = zero;
-            BSPathingLocation_ctor_b65c0(&door->thisSideLocation[0]);  // src: GUESS (low)
-            BSPathingLocation_ctor_b65c0(&door->otherSideLocation[0]);  // src: GUESS (low)
-            door->thisSideLocationFlags |= 2;  // flag bit set on both sub-objects
-            door->otherSideLocationFlags |= 2;
+            BSPathingLocation_ctor_b65c0(&door->thisSideDoorLoc[0]);  // src: GUESS (low)
+            BSPathingLocation_ctor_b65c0(&door->otherSideDoorLoc[0]);  // src: GUESS (low)
+            door->thisSideDoorLocFlags |= 2;  // flag bit set on both sub-objects
+            door->otherSideDoorLocFlags |= 2;
         }
         return door;  // src: GUESS (low)
     } catch (...) {
@@ -4639,7 +4639,7 @@ BSPathingLockData* BSTDerivedCreator::Create_PathingLockData() {
         // Store the vtable pointer for PathingLockData.
         *(void**)lockData = PathingLockData_vftable;
         lockData->actorHandle = 0;
-        ActorLockData_ctor_68110((char*)&lockData->actorLockData);  // src: GUESS (low)
+        ActorLockData_ctor_68110((char*)&lockData->lockData);  // src: GUESS (low)
         lockData->respectMinUse = 1;
         return lockData;  // src: GUESS (low)
     } catch (...) {
@@ -4702,8 +4702,8 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_PathingRequestClosePoint() {
         BSPathingLocation_ctor_b65c0(&obj->minDistLoc[0]);  // src: GUESS (low)
         *(unsigned int*)&obj->minDistance = 0x43000000u;
         *(unsigned int*)&obj->maxDistance = 0x45000000u;
-        *(unsigned short*)&obj->unk138 = 0;
-        obj->unk13A = 0;
+        *(unsigned short*)&obj->preferredTrisOnly = 0;
+        obj->succeeded = 0;
         obj->minDistLocFlags |= 2;
         obj->goal.location.flags |= 2;
         return obj;  // src: GUESS (low)
@@ -4973,7 +4973,7 @@ BSPathingRequest* BSTDerivedCreator::Create_PathingRequestFlyOrbit() {
     // vtable store at offset 0
     *(void**)obj = PathingRequestFlyOrbit_vftable;
     *(int*)&obj->radius = 0;
-    obj->unk12C = 6;
+    obj->direction = 6;
     obj->unk130 = NiPoint3_ZERO;
     obj->unk134 = g_HighProcessData_ctor_float;
     obj->unk138 = g_HighProcessData_ctor_float_2;
@@ -5319,15 +5319,15 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementHandlerAgentDirectControl()
     handler->Construct();  // src: GUESS (low)
     (*(char**)handler) = MovementHandlerAgentDirectControl_vftable;
     ((Struct_1407a26d0_handler*)handler)->unk18 = MovementHandlerAgentDirectControl_vftable_IMovementHandlerAgent;
-    handler->movementDirectionEulerX = NiPoint3_ZERO;
-    handler->movementDirectionEulerY = g_HighProcessData_ctor_float;
+    handler->stateMovementDirectionEulerX = NiPoint3_ZERO;
+    handler->stateMovementDirectionEulerY = g_HighProcessData_ctor_float;
     handler->unk28 = g_HighProcessData_ctor_float_2;
-    *(int*)&handler->movementSpeed = 0;
-    handler->movementRotationSpeedMultX = NiPoint3_ZERO;
-    handler->movementRotationSpeedMultY = g_HighProcessData_ctor_float;
-    handler->movementRotationSpeedMultZ = g_HighProcessData_ctor_float_2;
-    *(unsigned long long*)&handler->directionRampTime = 0;
-    handler->rotationSpeedRampTime = 0;
+    *(int*)&handler->stateMovementSpeedMult = 0;
+    handler->stateMovementRotationSpeedMultX = NiPoint3_ZERO;
+    handler->stateMovementRotationSpeedMultY = g_HighProcessData_ctor_float;
+    handler->stateMovementRotationSpeedMultZ = g_HighProcessData_ctor_float_2;
+    *(unsigned long long*)&handler->stateMovementDirectionEulerTimeLeft = 0;
+    handler->stateMovementRotationSpeedMultTimeLeft = 0;
     handler->registerInterface = 0;
     BSReadWriteLock_ctor((unsigned int*)&handler->lock[0]);  // src: GUESS (low)
     handler->targetMovementDirectionEulerX = NiPoint3_ZERO;
@@ -5539,10 +5539,10 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementPlannerAgentDirectControl()
         ((Struct_1407a75d0_obj*)obj)->unk18 = MovementPlannerAgentDirectControl_vftable_IMovementPlannerAgent;
         *(void**)&obj->registerInterface = 0;
         BSReadWriteLock_ctor(&((Struct_1407a75d0_obj*)obj)->unk28);  // src: GUESS (low)
-        *(unsigned long long*)&obj->targetDirectionX = 0;
+        *(unsigned long long*)&obj->targetVectorEulerAnglesX = 0;
         obj->targetDirectionZ = 0;
-        obj->targetDirectionX = NiPoint3_ZERO;
-        obj->targetDirectionY = g_HighProcessData_ctor_float;
+        obj->targetVectorEulerAnglesX = NiPoint3_ZERO;
+        obj->targetVectorEulerAnglesY = g_HighProcessData_ctor_float;
         *(float*)&obj->targetDirectionZ = g_HighProcessData_ctor_float_2;
         obj->targetAngleX = NiPoint3_ZERO;
         obj->targetAngleY = g_HighProcessData_ctor_float;
@@ -8150,7 +8150,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatAimController() {
     *(unsigned long long*)&controller->targetLocationX = 0;
     *(int*)&controller->targetLocationZ = 0;
     controller->targetHandle = 0;
-    *(unsigned long long*)&controller->lastUpdateTime = 0;
+    *(unsigned long long*)&controller->updateTimerStartTime = 0;
     return controller;  // src: GUESS (low)
 }
 
@@ -8213,7 +8213,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMeleeAimController() {
     *(void**)&controller->targetLocationX = 0;
     *(int*)&controller->targetLocationZ = 0;
     controller->targetHandle = 0;
-    *(void**)&controller->lastUpdateTime = 0;
+    *(void**)&controller->updateTimerStartTime = 0;
     // final vtable (overrides the first write)
     *(void**)controller = CombatMeleeAimController_vftable;
     return controller;  // src: GUESS (low)
@@ -8255,7 +8255,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatDisableAimController() {
     *(u64*)&controller->targetLocationX = 0;  // src: GUESS (confidence: medium) (read off the code: member u64)
     *(int*)&controller->targetLocationZ = 0;
     controller->targetHandle = 0;
-    *(u64*)&controller->lastUpdateTime = 0;
+    *(u64*)&controller->updateTimerStartTime = 0;
     *(void**)controller = CombatDisableAimController_vftable;
     return controller;  // src: GUESS (low)
 }
@@ -8325,7 +8325,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatAreaReference() {
     *(void**)&combatArea->locationSpace = 0;
     *(void**)combatArea = CombatAreaReference_vftable;
     *(void**)&combatArea->refHandle = 0;
-    *(int*)&combatArea->refreshInterval = 0;
+    *(int*)&combatArea->updateRefTimerTargetTime = 0;
     return combatArea;  // src: GUESS (low)
 }
 
@@ -8395,7 +8395,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatAreaHoldPosition() {
     holdPos->locationZ = g_HighProcessData_ctor_float_2;
     *(void**)&holdPos->locationSpace = 0;
     *(void**)&holdPos->refHandle = 0;
-    *(unsigned int*)&holdPos->refreshInterval = 0;
+    *(unsigned int*)&holdPos->updateRefTimerTargetTime = 0;
     *(void**)holdPos = CombatAreaHoldPosition_vftable;
     return holdPos;  // src: GUESS (low)
 }
@@ -9140,7 +9140,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatTargetSelectorStandard() {
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     selector->target = 0;
     *(void**)selector = CombatTargetSelectorStandard_vftable;
-    *(void**)&selector->selectTimerStart = 0;
+    *(void**)&selector->updateTimerStartTime = 0;
     return selector;  // src: GUESS (low)
 }
 
@@ -9565,8 +9565,8 @@ IUIMessageData* BSTDerivedCreator::CreateImpl_FaderData() {
         // field initialisation of the new FaderData object
         faderData->unk08 = 0;
         *(void**)faderData = FaderData_vftable;  // vtable pointer (offset 0)
-        faderData->fadeDoneCallback = 0;
-        faderData->depthPriority = 3;
+        faderData->callback = 0;
+        faderData->faderDepth = 3;
         *(unsigned int*)&faderData->minDuration = 0;
         faderData->fadeDuration = 1.0f;  // float 1.0f
         *(unsigned int*)&faderData->isFadingOut = 0x101;
@@ -9898,12 +9898,12 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementAgentActorState() {
     *(void**)&static_cast<IMovementSetState&>(*state) = MovementAgentActorState_vftable_IMovementSetState;
     *(void**)&static_cast<IMovementQueryState&>(*state) = MovementAgentActorState_vftable_IMovementQueryState;
     state->unk30 = 0;
-    state->faceTargetX = NiPoint3_INFINITY_POINT3;
-    state->faceTargetY = g_ConstructElem34Range_float;
-    state->faceTargetZ = g_ConstructElem34Range_float_2;
+    state->currentFaceTargetPointX = NiPoint3_INFINITY_POINT3;
+    state->currentFaceTargetPointY = g_ConstructElem34Range_float;
+    state->currentFaceTargetPointZ = g_ConstructElem34Range_float_2;
     state->unk40 = 0;
     // 0x7F7FFFFF = FLT_MAX bit pattern, stored as a pair of floats
-    *(unsigned long long*)&state->unk44 = 0x7F7FFFFFull;
+    *(unsigned long long*)&state->currentFaceTargetAngleToleranceCCW = 0x7F7FFFFFull;
     state->registerInterface = 0;
     state->state = 1;
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -10247,26 +10247,26 @@ MovementArbiter* BSTDerivedCreator::CreateImpl_MovementPostUpdateArbiter() {
         alloc->MovementArbiter::Construct();  // src: GUESS (low)
         (*(void**)arbiter) = MovementPostUpdateArbiter_vftable;  // vtable
         *(void**)&static_cast<IMovementQueryDeltas&>(*arbiter) = MovementPostUpdateArbiter_vftable_IMovementQueryDeltas;
-        arbiter->unk20 = NiPoint3_ZERO;
+        arbiter->stateMovementRotationX = NiPoint3_ZERO;
         arbiter->unk24 = g_HighProcessData_ctor_float;
         arbiter->unk28 = g_HighProcessData_ctor_float_2;
         *(int*)&arbiter->unk2C = 0;
-        arbiter->unk30 = NiPoint3_ZERO;
-        arbiter->unk34 = g_HighProcessData_ctor_float;
+        arbiter->stateRotationSpeedX = NiPoint3_ZERO;
+        arbiter->stateRotationSpeedY = g_HighProcessData_ctor_float;
         arbiter->unk38 = g_HighProcessData_ctor_float_2;
         arbiter->unk3C = NiPoint3_ZERO;
-        arbiter->unk40 = g_HighProcessData_ctor_float;
-        arbiter->unk44 = g_HighProcessData_ctor_float_2;
-        arbiter->angleX = NiPoint3_ZERO;
-        arbiter->angleY = g_HighProcessData_ctor_float;
-        arbiter->angleZ = g_HighProcessData_ctor_float_2;
-        *(int*)&arbiter->updateDeltaTime = 0;
-        arbiter->unk20 = NiPoint3_ZERO;
+        arbiter->stateLastLocationY = g_HighProcessData_ctor_float;
+        arbiter->stateLastLocationZ = g_HighProcessData_ctor_float_2;
+        arbiter->stateLastOrientationX = NiPoint3_ZERO;
+        arbiter->stateLastOrientationY = g_HighProcessData_ctor_float;
+        arbiter->stateLastOrientationZ = g_HighProcessData_ctor_float_2;
+        *(int*)&arbiter->stateLastFrameDelta = 0;
+        arbiter->stateMovementRotationX = NiPoint3_ZERO;
         arbiter->unk24 = g_HighProcessData_ctor_float;
         arbiter->unk28 = g_HighProcessData_ctor_float_2;
         *(int*)&arbiter->unk2C = 0;
-        arbiter->unk30 = NiPoint3_ZERO;
-        arbiter->unk34 = g_HighProcessData_ctor_float;
+        arbiter->stateRotationSpeedX = NiPoint3_ZERO;
+        arbiter->stateRotationSpeedY = g_HighProcessData_ctor_float;
         arbiter->unk38 = g_HighProcessData_ctor_float_2;
         arbiter->registerInterface = 0;
         return arbiter;  // src: GUESS (low)
@@ -10307,8 +10307,8 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementPathManagerAgentStaticAvoid
     agent->registerInterface = 0;
     MovementSampleTrail_ctor(&agent->unk40[0]);  // src: GUESS (low)
     agent->avoidNodeCapacity = 0x80000000;
-    BSTArrayBase_ctor((char*)&agent->avoidNodeCount);  // src: GUESS (low)
-    agent->pathingRequest = 0;
+    BSTArrayBase_ctor((char*)&agent->avoidNodesSize);  // src: GUESS (low)
+    agent->request = 0;
     *(unsigned long long*)&agent->errorDistanceThreshold = 0;
     agent->state = 0;
     return (MovementAgent*)(agent);  // src: GUESS (low)
@@ -10562,9 +10562,9 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementAgentPathFollowerFlight() {
     ((Struct_141227b00_self*)self)->unk28 = MovementAgentPathFollowerFlight_vftable_IMovementQueryPathFollowing;
     ((Struct_141227b00_self*)self)->unk30 = MovementAgentPathFollowerFlight_vftable_IMovementQueryFlight;
     *(void**)&self->unk38 = 0;
-    self->pathingRequest = 0;
+    self->request = 0;
     self->path = 0;
-    *(void**)&self->totalPathDistance = 0;
+    *(void**)&self->approximateSolutionDistance = 0;
     *(void**)&self->curPathNodeIndex = 0;
     MovementAgentPathFollowerFlight_ctor_741d0(&self->curve);
     self->myID = 0;
@@ -10904,10 +10904,10 @@ MovementArbiter* BSTDerivedCreator::CreateImpl_MovementTweenerArbiter() {
         *(unsigned int*)&arbiter->unk88 = 0;
         *(unsigned long long*)&arbiter->unkB4 = 0;
         arbiter->unkBC = 0;
-        arbiter->tweenVelocityX = NiPoint3_ZERO;
-        arbiter->tweenVelocityY = g_HighProcessData_ctor_float;
-        arbiter->tweenVelocityZ = g_HighProcessData_ctor_float_2;
-        *(unsigned int*)&arbiter->tweenYawRate = 0;
+        arbiter->stateLastFrameSpeedVectorX = NiPoint3_ZERO;
+        arbiter->stateLastFrameSpeedVectorY = g_HighProcessData_ctor_float;
+        arbiter->stateLastFrameSpeedVectorZ = g_HighProcessData_ctor_float_2;
+        *(unsigned int*)&arbiter->stateLastFrameRotationSpeed = 0;
         NiTransform_MakeIdentity((char*)&arbiter->unk90[0]);  // src: GUESS (low)
         ZeroInit_0x78((char*)&arbiter->unkD4[0]);  // src: GUESS (low)
         arbiter->myID = 0;

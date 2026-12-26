@@ -105,7 +105,7 @@ ImageSpaceModifierInstanceRB* ImageSpaceModifierInstanceRB::Construct_1402a4ca0(
     SKD_FN(1402a4ca0);
     this->Construct(value1, value0, modifier, value2);
     *(void**)this = ImageSpaceModifierInstanceRB_vftable;
-    this->modData = 0;
+    this->data = 0;
     this->unk38 = 0;
     this->unk40 = 0;
     *(long long*)&this->unk48 = 0;
@@ -142,9 +142,9 @@ __int64 ImageSpaceModifierInstanceRB::Update() {
             this->blurCenterX = refreshed[0];
             this->blurCenterY = refreshed[1];
         }
-        // Shared helper takes the global context and this object's modData block.
+        // Shared helper takes the global context and this object's data block.
         typedef __int64 (*Fn2)(char*, char*);
-        return ((Fn2)ImageSpaceManager_ApplyModData)(ImageSpaceManager_pInstance, (char*)&this->modData);
+        return ((Fn2)ImageSpaceManager_ApplyModData)(ImageSpaceManager_pInstance, (char*)&this->data);
     }
     return 0;
 }

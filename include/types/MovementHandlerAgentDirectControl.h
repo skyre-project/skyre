@@ -44,16 +44,16 @@ struct MovementHandlerAgentDirectControl : public MovementHandlerAgent {
 
     // flat union member was: const MovementHandlerAgentDirectControl_vtbl* vtbl; // classhdr: vtable access
 
-    float movementDirectionEulerX;            // 20  // src: GUESS (confidence: high) (set by SetMovementDirection together with the target direction X)
-    float movementDirectionEulerY;            // 24  // src: GUESS (confidence: high) (set by SetMovementDirection together with the target direction Y)
+    float stateMovementDirectionEulerX;       // 20  // src: FO4_PDB (confidence: high) MovementHandlerAgentDirectControl::State.MovementDirectionEuler.x (first part of the direction set by SetMovementDirection in both games)
+    float stateMovementDirectionEulerY;       // 24  // src: FO4_PDB (confidence: high) MovementHandlerAgentDirectControl::State.MovementDirectionEuler.y (second part of the direction set by SetMovementDirection)
     float unk28;                              // 28
-    float movementSpeed;                      // 2C  // src: GUESS (confidence: high) (set by SetMovementSpeed, returned by GetMovementSpeed under the lock)
-    float movementRotationSpeedMultX;         // 30  // src: GUESS (confidence: high) (set by SetRotationSpeed together with the target rotation speed X)
-    float movementRotationSpeedMultY;         // 34  // src: GUESS (confidence: high) (set by SetRotationSpeed together with the target rotation speed Y)
-    float movementRotationSpeedMultZ;         // 38  // src: GUESS (confidence: high) (set by SetRotationSpeed together with the target rotation speed Z)
-    int32_t directionRampTime;                // 3C  std::int32_t  // src: GUESS (confidence: high) (set to the ramp duration, zeroed when the direction is set at once)
+    float stateMovementSpeedMult;             // 2C  // src: FO4_PDB (confidence: high) MovementHandlerAgentDirectControl::State.fMovementSpeedMult (normalized speed stored in Init and returned by GetMovementSpeed)
+    float stateMovementRotationSpeedMultX;    // 30  // src: FO4_PDB (confidence: high) MovementHandlerAgentDirectControl::State.MovementRotationSpeedMult.x (set by SetRotationSpeed in both games)
+    float stateMovementRotationSpeedMultY;    // 34  // src: FO4_PDB (confidence: high) MovementHandlerAgentDirectControl::State.MovementRotationSpeedMult.y (set by SetRotationSpeed in both games)
+    float stateMovementRotationSpeedMultZ;    // 38  // src: FO4_PDB (confidence: high) MovementHandlerAgentDirectControl::State.MovementRotationSpeedMult.z (set by SetRotationSpeed in both games)
+    int32_t stateMovementDirectionEulerTimeLeft; // 3C  std::int32_t  // src: FO4_PDB (confidence: high) MovementHandlerAgentDirectControl::State.fMovementDirectionEulerTimeLeft (zeroed by SetMovementDirection in both games)
     unsigned char _pad_40[0x4];
-    uint32_t rotationSpeedRampTime;           // 44  std::uint32_t  // src: GUESS (confidence: high) (set to the ramp duration, zeroed when the rotation speed is set at once)
+    uint32_t stateMovementRotationSpeedMultTimeLeft; // 44  std::uint32_t  // src: FO4_PDB (confidence: high) MovementHandlerAgentDirectControl::State.fMovementRotationSpeedMultTimeLeft (zeroed by SetRotationSpeed in both games)
     void* registerInterface;                  // 48  // src: FO4_PDB +0x48 (old: unk48)
     uint8_t lock[8];                          // 50  std::uint8_t [0x8]  // src: FO4_PDB +0x50 (old: unk50)
     float targetMovementDirectionEulerX;      // 58  // src: FO4_PDB +0x58 (old: unk58)
@@ -85,15 +85,15 @@ static_assert(sizeof(MovementHandlerAgentDirectControl) == 0x78, "MovementHandle
 static_assert(offsetof(MovementHandlerAgentDirectControl, _refCount) == 0x08, "MovementHandlerAgentDirectControl layout");
 static_assert(offsetof(MovementHandlerAgentDirectControl, movementState) == 0x10, "MovementHandlerAgentDirectControl layout");
 static_assert(offsetof(MovementHandlerAgentDirectControl, __vftable_IMovementHandlerAgent_) == 0x18, "MovementHandlerAgentDirectControl layout");
-static_assert(offsetof(MovementHandlerAgentDirectControl, movementDirectionEulerX) == 0x20, "MovementHandlerAgentDirectControl layout");
-static_assert(offsetof(MovementHandlerAgentDirectControl, movementDirectionEulerY) == 0x24, "MovementHandlerAgentDirectControl layout");
+static_assert(offsetof(MovementHandlerAgentDirectControl, stateMovementDirectionEulerX) == 0x20, "MovementHandlerAgentDirectControl layout");
+static_assert(offsetof(MovementHandlerAgentDirectControl, stateMovementDirectionEulerY) == 0x24, "MovementHandlerAgentDirectControl layout");
 static_assert(offsetof(MovementHandlerAgentDirectControl, unk28) == 0x28, "MovementHandlerAgentDirectControl layout");
-static_assert(offsetof(MovementHandlerAgentDirectControl, movementSpeed) == 0x2C, "MovementHandlerAgentDirectControl layout");
-static_assert(offsetof(MovementHandlerAgentDirectControl, movementRotationSpeedMultX) == 0x30, "MovementHandlerAgentDirectControl layout");
-static_assert(offsetof(MovementHandlerAgentDirectControl, movementRotationSpeedMultY) == 0x34, "MovementHandlerAgentDirectControl layout");
-static_assert(offsetof(MovementHandlerAgentDirectControl, movementRotationSpeedMultZ) == 0x38, "MovementHandlerAgentDirectControl layout");
-static_assert(offsetof(MovementHandlerAgentDirectControl, directionRampTime) == 0x3C, "MovementHandlerAgentDirectControl layout");
-static_assert(offsetof(MovementHandlerAgentDirectControl, rotationSpeedRampTime) == 0x44, "MovementHandlerAgentDirectControl layout");
+static_assert(offsetof(MovementHandlerAgentDirectControl, stateMovementSpeedMult) == 0x2C, "MovementHandlerAgentDirectControl layout");
+static_assert(offsetof(MovementHandlerAgentDirectControl, stateMovementRotationSpeedMultX) == 0x30, "MovementHandlerAgentDirectControl layout");
+static_assert(offsetof(MovementHandlerAgentDirectControl, stateMovementRotationSpeedMultY) == 0x34, "MovementHandlerAgentDirectControl layout");
+static_assert(offsetof(MovementHandlerAgentDirectControl, stateMovementRotationSpeedMultZ) == 0x38, "MovementHandlerAgentDirectControl layout");
+static_assert(offsetof(MovementHandlerAgentDirectControl, stateMovementDirectionEulerTimeLeft) == 0x3C, "MovementHandlerAgentDirectControl layout");
+static_assert(offsetof(MovementHandlerAgentDirectControl, stateMovementRotationSpeedMultTimeLeft) == 0x44, "MovementHandlerAgentDirectControl layout");
 static_assert(offsetof(MovementHandlerAgentDirectControl, registerInterface) == 0x48, "MovementHandlerAgentDirectControl layout");
 static_assert(offsetof(MovementHandlerAgentDirectControl, lock) == 0x50, "MovementHandlerAgentDirectControl layout");
 static_assert(offsetof(MovementHandlerAgentDirectControl, targetMovementDirectionEulerX) == 0x58, "MovementHandlerAgentDirectControl layout");

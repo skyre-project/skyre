@@ -56,12 +56,12 @@ struct MovementControllerAI : public BSIntrusiveRefCounted {
     unsigned char _pad_14[0x4];
     uint64_t arbiterStorage;                  // 18  std::uint64_t  // src: GUESS (confidence: medium) (inline entries or heap pointer; DestroyAllAgents calls MovementArbiter slots on them)
     uint64_t unk020;                          // 20  std::uint64_t
-    uint32_t arbiterCount;                    // 28  std::uint32_t  // src: GUESS (confidence: high) (loop bound over the arbiter entries in Update, DestroyAllAgents, ActivateSet)
+    uint32_t arbitersSize;                    // 28  std::uint32_t  // src: FO4_PDB (confidence: high) MovementControllerAI::spArbitersA.iSize (loop bound over the arbiters in Update and DestroyAllAgents)
     unsigned char _pad_2C[0x4];
     uint32_t agentCapacity;                   // 30  std::uint32_t  // src: GUESS (confidence: medium) (header of second small array: sign bit selects inline storage; entries get Kill)
     unsigned char _pad_34[0x4];
     uint64_t agents;                          // 38  std::uint64_t  // src: GUESS (confidence: medium) (inline or heap array of the agents that DestroyAllAgents kills)
-    uint32_t agentCount;                      // 40  std::uint32_t  // src: GUESS (confidence: medium) (loop bound over the second array, whose entries DestroyAllAgents shuts down)
+    uint32_t agentsSize;                      // 40  std::uint32_t  // src: FO4_PDB (confidence: medium) MovementControllerAI::spAgentsA.iSize (loop bound over the second small array)
     unsigned char _pad_44[0x4];
     int32_t interfaceCapacity;                // 48  std::int32_t  // src: GUESS (confidence: medium) (sign bit selects inline storage for the name/interface pairs in GetInterface)
     unsigned char _pad_4C[0x4];
@@ -85,7 +85,7 @@ struct MovementControllerAI : public BSIntrusiveRefCounted {
     uint64_t unk0D8;                          // D8  std::uint64_t
     uint64_t unk0E0;                          // E0  std::uint64_t
     uint64_t unk0E8;                          // E8  std::uint64_t
-    clib::BSTArray<void> unkF0;               // F0  BSTArray<void>
+    clib::BSTArray<void> interfacesSize;      // F0  BSTArray<void>  // src: FO4_PDB (confidence: medium) MovementControllerAI::Interfaces.iSize (its size word is the pair count used by UnregisterInterface)
     clib::BSReadWriteLock interfacesLock;     // 108  BSReadWriteLock  // src: FO4_PDB (confidence: high) MovementControllerAI::InterfacesLock (old: lock)
     int32_t myID;                             // 110  std::int32_t  // src: FO4_PDB +0x110 (old: unk110)
     unsigned char _pad_114[0x4];
@@ -114,10 +114,10 @@ static_assert(offsetof(MovementControllerAI, unk00C) == 0x0C, "MovementControlle
 static_assert(offsetof(MovementControllerAI, arbiterCapacity) == 0x10, "MovementControllerAI layout");
 static_assert(offsetof(MovementControllerAI, arbiterStorage) == 0x18, "MovementControllerAI layout");
 static_assert(offsetof(MovementControllerAI, unk020) == 0x20, "MovementControllerAI layout");
-static_assert(offsetof(MovementControllerAI, arbiterCount) == 0x28, "MovementControllerAI layout");
+static_assert(offsetof(MovementControllerAI, arbitersSize) == 0x28, "MovementControllerAI layout");
 static_assert(offsetof(MovementControllerAI, agentCapacity) == 0x30, "MovementControllerAI layout");
 static_assert(offsetof(MovementControllerAI, agents) == 0x38, "MovementControllerAI layout");
-static_assert(offsetof(MovementControllerAI, agentCount) == 0x40, "MovementControllerAI layout");
+static_assert(offsetof(MovementControllerAI, agentsSize) == 0x40, "MovementControllerAI layout");
 static_assert(offsetof(MovementControllerAI, interfaceCapacity) == 0x48, "MovementControllerAI layout");
 static_assert(offsetof(MovementControllerAI, interfaceStorage) == 0x50, "MovementControllerAI layout");
 static_assert(offsetof(MovementControllerAI, unk058) == 0x58, "MovementControllerAI layout");
@@ -139,7 +139,7 @@ static_assert(offsetof(MovementControllerAI, unk0D0) == 0xD0, "MovementControlle
 static_assert(offsetof(MovementControllerAI, unk0D8) == 0xD8, "MovementControllerAI layout");
 static_assert(offsetof(MovementControllerAI, unk0E0) == 0xE0, "MovementControllerAI layout");
 static_assert(offsetof(MovementControllerAI, unk0E8) == 0xE8, "MovementControllerAI layout");
-static_assert(offsetof(MovementControllerAI, unkF0) == 0xF0, "MovementControllerAI layout");
+static_assert(offsetof(MovementControllerAI, interfacesSize) == 0xF0, "MovementControllerAI layout");
 static_assert(offsetof(MovementControllerAI, interfacesLock) == 0x108, "MovementControllerAI layout");
 static_assert(offsetof(MovementControllerAI, myID) == 0x110, "MovementControllerAI layout");
 static_assert(offsetof(MovementControllerAI, dataTracker) == 0x118, "MovementControllerAI layout");

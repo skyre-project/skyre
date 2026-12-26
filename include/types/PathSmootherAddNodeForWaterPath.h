@@ -18,8 +18,8 @@ struct PathSmootherAddNodeForWaterPath {
     void* startLocation;                     // 20  // src: GUESS (confidence: medium) (inserted at index 0 of the location array before generating)
     void* endLocation;                       // 28  // src: GUESS (confidence: medium) (appended to the end of the location array before generating)
     void* unitDelta;                         // 30  // src: FO4_PDB (confidence: medium) (PathSmootherAddNodeForWaterPath::rUnitDelta)
-    float unk38;                             // 38
-    float maxDistanceFromNavmesh;            // 3C  // src: GUESS (confidence: medium) (constructor scales fMaxDistanceFromNavmeshMult into it)
+    float actorRadius;                       // 38  // src: FO4_PDB (confidence: high) PathSmootherAddNodeForWaterPath::fActorRadius (between the unit delta and the maximum distance, as in Fallout 4)
+    float maxDistanceFromNavmesh;            // 3C  // src: FO4_PDB (confidence: high) PathSmootherAddNodeForWaterPath::fMaxDistanceFromNavmesh (same place in an agreeing run of fields, filled from the same setting)
     void* pointOnPlane;                      // 40  // src: FO4_PDB (confidence: medium) (PathSmootherAddNodeForWaterPath::rPointOnPlane)
     void* planeNormal;                       // 48  // src: FO4_PDB (confidence: medium) (PathSmootherAddNodeForWaterPath::rPlaneNormal)
     void* outNodes;                          // 50  // src: FO4_PDB (confidence: medium) (PathSmootherAddNodeForWaterPath::rOutNodes)

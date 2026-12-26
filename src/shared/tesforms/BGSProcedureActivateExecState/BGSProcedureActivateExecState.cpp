@@ -384,9 +384,9 @@ inline void nodeRelease(char* n) {
         ((PolymorphicObject*)n)->DeletingDtor(1);
 }
 inline void nodeClear(BGSProcedureActivateExecState* self) {
-    char* n = (char*)self->pathingRequest;
+    char* n = (char*)self->request;
     if (n) {
-        self->pathingRequest = nullptr;
+        self->request = nullptr;
         nodeRelease(n);
     }
 }
@@ -549,12 +549,12 @@ void BGSProcedureActivateExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUES
         refr = this->location;
         ((IAIWorldLocation*)refr)->SaveGame(buf);
     }
-    buf->SaveDataEndian(&this->remainingActivateCount, 4);
+    buf->SaveDataEndian(&this->numToActivate, 4);
     buf->SaveDataEndian(&this->activateAnimTimer, 4);
     buf->SaveDataEndian(&this->activateAnim, 1);
     buf->SaveDataEndian(&this->locationIsExactForFurniture, 1);
     PathingStreamSaveGame_ctor((char*)&guard, (char*)buf);
-    BSPathingRequest* heldRef = this->pathingRequest;  // src: GUESS (medium) refcounted PathingRequest
+    BSPathingRequest* heldRef = this->request;  // src: GUESS (medium) refcounted PathingRequest
     if (heldRef)
         _InterlockedIncrement((volatile long*)&heldRef->_refCount);
     ((void (*)(void*, char**))(guard.vt[0x60 / 8]))(&guard, (char**)&heldRef);
@@ -613,7 +613,7 @@ void BGSProcedureActivateExecState::LoadGame(BGSLoadGameBuffer* stream /* src: G
         *(void**)&this->location = factoryObj;
     }
 
-    stream->LoadDataEndian(&this->remainingActivateCount, 4);
+    stream->LoadDataEndian(&this->numToActivate, 4);
     stream->LoadDataEndian(&this->activateAnimTimer, 4);
     stream->LoadDataEndian(&this->activateAnim, 1);
     stream->LoadDataEndian(&this->locationIsExactForFurniture, 1);
@@ -623,12 +623,12 @@ void BGSProcedureActivateExecState::LoadGame(BGSLoadGameBuffer* stream /* src: G
     (*(void (**)(void*, RefObj**))((uintptr_t)refReader.vt[0] + 0x68))(&refReader, &refGuard.p);
 
     RefObj* newPtr = refGuard.p;
-    RefObj* oldPtr = (RefObj*)this->pathingRequest;
+    RefObj* oldPtr = (RefObj*)this->request;
     if (newPtr != oldPtr) {
         if (newPtr) {
             _InterlockedIncrement(&newPtr->rc);
         }
-        *(RefObj**)&this->pathingRequest = newPtr;
+        *(RefObj**)&this->request = newPtr;
         if (oldPtr && _InterlockedExchangeAdd(&oldPtr->rc, -1) == 1) {
             ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
         }
@@ -656,7 +656,7 @@ void BGSProcedureActivateExecState::ProcessHigh(char** ctx) {
         fl74 = (pa->packData.packFlags >> 2) & 1;
         fl70 = (pb->stateId >> 0xd) & 1;
     }
-    if (this->remainingActivateCount <= 0) {
+    if (this->numToActivate <= 0) {
         BGSProcessContext_SetNodeSucceeded((char*)ctx);
         return;
     }
@@ -751,7 +751,7 @@ void BGSProcedureActivateExecState::ProcessHigh(char** ctx) {
                 cleared = 1;
             }
             if (kind != 0) goto L_71b;
-            if (proc->GetCurrentFurnitureMarkerID_1407253c0() == 0xffffffffu && *(char**)&this->pathingRequest == 0) goto L_3d9;
+            if (proc->GetCurrentFurnitureMarkerID_1407253c0() == 0xffffffffu && *(char**)&this->request == 0) goto L_3d9;
             if (busy && !Actor_IsWaitingOnPath(actor)) goto L_3d9;
             if (cleared) goto L_3d9;
             if (!this->locationIsExactForFurniture) goto L_71b;
@@ -800,29 +800,29 @@ void BGSProcedureActivateExecState::ProcessHigh(char** ctx) {
                 PathingRequest* mem = (PathingRequest*)MemoryManager_Allocate_0b9f0(0x100);
                 char* req = 0;
                 if (mem) req = (char*)mem->Construct_1404e3260();
-                BSTSmartPointer_assign_sub((char*)&this->pathingRequest, req);
+                BSTSmartPointer_assign_sub((char*)&this->request, req);
                 float r = gf(fAIMarkerDestinationRadius);
                 char* o = *(char**)&this->location;
                 Struct_14045f920_vt* vt = (Struct_14045f920_vt*)vtab(o);
                 TESForm* a5 = (TESForm*)((void* (*)(char*))((const IAIWorldLocation_vtbl*)vt)->GetWorldSpace)(o);  // class: GUESS (confidence: medium) (read, not recorded)
                 TESObjectCELL* a4 = (TESObjectCELL*)((void* (*)(char*))((const IAIWorldLocation_vtbl*)vt)->GetParentCell)(o);  // class: GUESS (confidence: medium) (read, not recorded)
                 void* a3 = ((void* (*)(char*))((const IAIWorldLocation_vtbl*)(vtab(o)))->GetLocationCoord)(o);  // class: GUESS (confidence: medium) (read, not recorded)
-                actor->BuildRequest((char*)&this->pathingRequest, a3, a4, a5, r, 0);
-                char* n = *(char**)&this->pathingRequest;
+                actor->BuildRequest((char*)&this->request, a3, a4, a5, r, 0);
+                char* n = *(char**)&this->request;
                 ((Struct_14045f920_n*)n)->unk83 = (((Struct_14045f920_n*)n)->unk83 & 0xfd) | 1;
                 if (((unsigned char (*)(char*))((const IAIWorldLocation_vtbl*)(vtab(*(char**)&this->location)))->GetPathingShouldOrientAtEnd)(  // class: GUESS (confidence: medium) (read, not recorded)
                         *(char**)&this->location)) {
                     float ang = gf(fFurnitureMarkerAngleTolerance);
-                    Struct_14045f920_n2* n2 = (Struct_14045f920_n2*)*(char**)&this->pathingRequest;
+                    Struct_14045f920_n2* n2 = (Struct_14045f920_n2*)*(char**)&this->request;
                     float v = ((float (*)(char*))((const IAIWorldLocation_vtbl*)(vtab(*(char**)&this->location)))->GetOrientation)(  // class: GUESS (confidence: medium) (read, not recorded)
                         *(char**)&this->location);
                     n2->unk83 = (n2->unk83 & 0xf7) | 4;
                     n2->unk48 = v;
                     n2->unk54 = ang * kDeg;
                 }
-                ((Struct_14045f920_x20*)(*(char**)&this->pathingRequest))->unkBA &= 0xfffe;
+                ((Struct_14045f920_x20*)(*(char**)&this->request))->unkBA &= 0xfffe;
                 core1_tlsAllocTag = saved;
-                Actor_SetPathfindingGoal_a56b0(actor, (char*)&this->pathingRequest);
+                Actor_SetPathfindingGoal_a56b0(actor, (char*)&this->request);
             }
         }
     }
@@ -853,7 +853,7 @@ L_73e:
         }
         f.node = 0;
         Actor_GetCurrentPathingRequest(actor, &f.node);
-        char* req = *(char**)&this->pathingRequest;
+        char* req = *(char**)&this->request;
         if ((req && req == f.node) ||
             (f.node && ((int (*)(char*))((const BSPathingRequest_vtbl*)(vtab(f.node)))->GetType)(f.node) == PathingRequestFlyLand_GetClassType())) {  // class: GUESS (confidence: medium) (read, not recorded)
             fD8 = Actor_DidPathingFail(actor);
@@ -931,28 +931,28 @@ L_8ab:
             PathingRequest* mem = (PathingRequest*)MemoryManager_Allocate_0b9f0(0x100);
             char* req = 0;
             if (mem) req = (char*)mem->Construct_1404e3260();
-            BSTSmartPointer_assign_sub((char*)&this->pathingRequest, req);
+            BSTSmartPointer_assign_sub((char*)&this->request, req);
             float r6 = gf(fAIMarkerDestinationRadius);
             char* o = *(char**)&this->location;
             Struct_14045f920_vt* vt = (Struct_14045f920_vt*)vtab(o);
             void* a5 = ((void* (*)(char*))((const IAIWorldLocation_vtbl*)vt)->GetWorldSpace)(o);  // class: GUESS (confidence: medium) (read, not recorded)
             void* a4 = ((void* (*)(char*))((const IAIWorldLocation_vtbl*)vt)->GetParentCell)(o);  // class: GUESS (confidence: medium) (read, not recorded)
             void* a3 = ((void* (*)(char*))((const IAIWorldLocation_vtbl*)(vtab(o)))->GetLocationCoord)(o);  // class: GUESS (confidence: medium) (read, not recorded)
-            actor->BuildRequest((char*)&this->pathingRequest, a3, (TESObjectCELL*)a4, (TESForm*)a5, r6, 0);
+            actor->BuildRequest((char*)&this->request, a3, (TESObjectCELL*)a4, (TESForm*)a5, r6, 0);
             if (((unsigned char (*)(char*))((const IAIWorldLocation_vtbl*)(vtab(*(char**)&this->location)))->GetPathingShouldOrientAtEnd)(  // class: GUESS (confidence: medium) (read, not recorded)
                     *(char**)&this->location)) {
                 float ang = gf(fFurnitureMarkerAngleTolerance);
-                Struct_14045f920_n2* n2 = (Struct_14045f920_n2*)*(char**)&this->pathingRequest;
+                Struct_14045f920_n2* n2 = (Struct_14045f920_n2*)*(char**)&this->request;
                 float v = ((float (*)(char*))((const IAIWorldLocation_vtbl*)(vtab(*(char**)&this->location)))->GetOrientation)(  // class: GUESS (confidence: medium) (read, not recorded)
                     *(char**)&this->location);
                 n2->unk83 = (n2->unk83 & 0xf7) | 4;
                 n2->unk48 = v;
                 n2->unk54 = ang * kDeg;
             }
-            ((Struct_14045f920_x20*)(*(char**)&this->pathingRequest))->unkBA &= 0xfffe;
-            char* n = *(char**)&this->pathingRequest;
+            ((Struct_14045f920_x20*)(*(char**)&this->request))->unkBA &= 0xfffe;
+            char* n = *(char**)&this->request;
             ((Struct_14045f920_n*)n)->unk83 = (((Struct_14045f920_n*)n)->unk83 & 0xfd) | 1;
-            Actor_SetPathfindingGoal_a56b0(actor, (char*)&this->pathingRequest);
+            Actor_SetPathfindingGoal_a56b0(actor, (char*)&this->request);
             core1_tlsAllocTag = saved;
         }
         goto L_100f;
@@ -967,23 +967,23 @@ L_8ab:
                 core1_tlsAllocTag = 0x4e;
                 void* mem = MemoryManager_Allocate_0b9f0(0x100);
                 char* req = mem ? PathingRequest_ctor_e3260(mem) : 0;
-                BSTSmartPointer_assign_sub((char*)&this->pathingRequest, req);
+                BSTSmartPointer_assign_sub((char*)&this->request, req);
                 float r6 = gf(fAIMarkerDestinationRadius);
                 char* t60 = ((Struct_14045f920_target*)f.target)->unk60;
                 char* loc = TESObjectREFR_GetWorldSpace(f.target);
                 float* p3 = sub_140725330((char*)proc);
-                actor->BuildRequest((char*)&this->pathingRequest, p3, (TESObjectCELL*)t60, (TESForm*)loc, r6, 0);
-                char* n = *(char**)&this->pathingRequest;
+                actor->BuildRequest((char*)&this->request, p3, (TESObjectCELL*)t60, (TESForm*)loc, r6, 0);
+                char* n = *(char**)&this->request;
                 ((Struct_14045f920_n*)n)->unk83 = (((Struct_14045f920_n*)n)->unk83 & 0xfd) | 1;
                 float ang = gf(fFurnitureMarkerAngleTolerance);
-                Struct_14045f920_n2* n2 = (Struct_14045f920_n2*)*(char**)&this->pathingRequest;
+                Struct_14045f920_n2* n2 = (Struct_14045f920_n2*)*(char**)&this->request;
                 float v = AIProcess_GetFurnitureEntryAngle((char*)proc);
                 n2->unk83 = (n2->unk83 & 0xf7) | 4;
                 n2->unk48 = v;
                 n2->unk54 = ang * kDeg;
-                ((Struct_14045f920_x20*)(*(char**)&this->pathingRequest))->unkBA &= 0xfffe;
+                ((Struct_14045f920_x20*)(*(char**)&this->request))->unkBA &= 0xfffe;
                 core1_tlsAllocTag = saved;
-                bool ok = Actor_SetPathfindingGoal_a56b0(actor, (char*)&this->pathingRequest);
+                bool ok = Actor_SetPathfindingGoal_a56b0(actor, (char*)&this->request);
                 core1_tlsAllocTag = saved;
                 if (!ok) goto L_13e3;
                 goto L_100f;
@@ -993,7 +993,7 @@ L_8ab:
                 char* t60 = t2->unk60;
                 char* loc = TESObjectREFR_GetWorldSpace((char*)t2);
                 if (!Actor_SetPathfindingGoal_a57e0((char*)actor, &t2->unk54, t60, loc, speed, 0)) goto L_13e3;
-                Actor_GetCurrentPathingRequest(actor, (char*)&this->pathingRequest);
+                Actor_GetCurrentPathingRequest(actor, (char*)&this->request);
                 goto L_100f;
             }
         }
@@ -1025,8 +1025,8 @@ L_8ab:
             float a6 = gf(fIdleMarkerAngleTolerance) * kDeg;
             char* loc = TESObjectREFR_GetWorldSpace((char*)t2);
             if (!Actor_SetPathfindingGoalAndAngle_a5960((char*)actor, f.pos, t60, loc, r7, speed, a6, 0)) goto L_13e3;
-            Actor_GetCurrentPathingRequest(actor, (char*)&this->pathingRequest);
-            Actor_GetCurrentPathingRequest(actor, (char*)&this->pathingRequest);
+            Actor_GetCurrentPathingRequest(actor, (char*)&this->request);
+            Actor_GetCurrentPathingRequest(actor, (char*)&this->request);
             goto L_100f;
         }
         {
@@ -1034,7 +1034,7 @@ L_8ab:
             core1_tlsAllocTag = 0x4e;
             void* mem = MemoryManager_Allocate_0b9f0(0x100);
             char* req = mem ? PathingRequest_ctor_e3260(mem) : 0;
-            char* slot = (char*)&this->pathingRequest;
+            char* slot = (char*)&this->request;
             BSTSmartPointer_assign_sub(slot, req);
             Struct_14045f920_t2* t2 = (Struct_14045f920_t2*)f.target;
             char* t60 = t2->unk60;
@@ -1120,7 +1120,7 @@ L_10df: {
         } else {
             have = (short)ExtraDataList_GetCount_648f0((BaseExtraList*)&((TESObjectREFR*)f.target)->extraList);
         }
-        cnt = this->remainingActivateCount;
+        cnt = this->numToActivate;
         if (have < cnt) cnt = have;
         if (!f.target) goto L_126e;
         TESObjectREFR_ActivateRef(f.target, (char*)actor, 1, *(char**)&this->activateObject, cnt, false);
@@ -1132,13 +1132,13 @@ L_1291:
     if (TESObjectREFR_IsFurniture_ffa40(f.target)) {
         if ((kind & 0xfffffff9u) == 0 && kind != 4) {
             proc->AlignToFurnitureAndAddPostAnimSitSleep(actor);
-            Actor_GetCurrentPathingRequest(actor, (char*)&this->pathingRequest);
+            Actor_GetCurrentPathingRequest(actor, (char*)&this->request);
             goto L_1585;
         }
         if (((kind - 3) & 0xfffffffbu) != 0) goto L_1585;
         AIProcess_SetTargetActivated((Actor*)proc, 1);
         BGSProcessContext_SetNodeSucceeded((char*)ctx);
-        --this->remainingActivateCount;
+        --this->numToActivate;
         goto L_13e3;
     }
     {
@@ -1146,7 +1146,7 @@ L_1291:
         Struct_14045f920_tA* tA = (Struct_14045f920_tA*)((((TESObjectREFR*)t)->formType == 0x3e) ? t : 0);
         if ((char*)actor == (char*)tA) {
             if (!((int (*)(char*))((const IAITarget_vtbl*)(vtab(*(char**)&this->activateItem)))->IsValidTarget)(*(char**)&this->activateItem)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                --this->remainingActivateCount;
+                --this->numToActivate;
                 AIProcess_SetTargetActivated((Actor*)proc, 1);
                 BGSProcedureActivateExecState_AdvanceToNextTargetOrSetProcedureComplete(((char*)this), ctx);
                 goto L_13e3;
@@ -1159,7 +1159,7 @@ L_1291:
             }
         }
         TESFurniture* owner = (TESFurniture*)*(char**)&this->activateObject;
-        if (owner) cnt = this->remainingActivateCount;
+        if (owner) cnt = this->numToActivate;
         if (TESObjectREFR_ActivateRef(f.target, (char*)actor, 1, (char*)owner, cnt, false)) BGSProcessContext_SetNodeSucceeded((char*)ctx);
         goto L_13e3;
     }
@@ -1187,7 +1187,7 @@ L_1388:
         } else {
             have = (short)ExtraDataList_GetCount_648f0((BaseExtraList*)&((TESObjectREFR*)f.target)->extraList);
         }
-        cnt = this->remainingActivateCount;
+        cnt = this->numToActivate;
         if (have < cnt) cnt = have;
         if (!f.target) goto L_126e;
         if ((char*)actor == f.target) {
@@ -1204,24 +1204,24 @@ L_1388:
         void* a5 = ((void* (*)(char*))((const IAIWorldLocation_vtbl*)vt)->GetWorldSpace)(o);  // class: GUESS (confidence: medium) (read, not recorded)
         void* a4 = ((void* (*)(char*))((const IAIWorldLocation_vtbl*)vt)->GetParentCell)(o);  // class: GUESS (confidence: medium) (read, not recorded)
         void* a3 = ((void* (*)(char*))((const IAIWorldLocation_vtbl*)(vtab(o)))->GetLocationCoord)(o);  // class: GUESS (confidence: medium) (read, not recorded)
-        actor->BuildRequest((char*)&this->pathingRequest, a3, (TESObjectCELL*)a4, (TESForm*)a5, sp, 0);
-        char* n = *(char**)&this->pathingRequest;
+        actor->BuildRequest((char*)&this->request, a3, (TESObjectCELL*)a4, (TESForm*)a5, sp, 0);
+        char* n = *(char**)&this->request;
         ((Struct_14045f920_n*)n)->unk83 = (((Struct_14045f920_n*)n)->unk83 & 0xfd) | 1;
         if (((unsigned char (*)(char*))((const IAIWorldLocation_vtbl*)(vtab(*(char**)&this->location)))->GetPathingShouldOrientAtEnd)(*(char**)&this->location)) {  // class: GUESS (confidence: medium) (read, not recorded)
             float ang = gf(fDefaultAngleTolerance);
-            Struct_14045f920_n2* n2 = (Struct_14045f920_n2*)*(char**)&this->pathingRequest;
+            Struct_14045f920_n2* n2 = (Struct_14045f920_n2*)*(char**)&this->request;
             float v = ((float (*)(char*))((const IAIWorldLocation_vtbl*)(vtab(*(char**)&this->location)))->GetOrientation)(*(char**)&this->location);  // class: GUESS (confidence: medium) (read, not recorded)
             n2->unk83 = (n2->unk83 & 0xf7) | 4;
             n2->unk54 = ang * kDeg;
             n2->unk48 = v;
         }
-        ((Struct_14045f920_x20*)(*(char**)&this->pathingRequest))->unkBA |= 1;
-        Actor_SetPathfindingGoal_a56b0(actor, (char*)&this->pathingRequest);
+        ((Struct_14045f920_x20*)(*(char**)&this->request))->unkBA |= 1;
+        Actor_SetPathfindingGoal_a56b0(actor, (char*)&this->request);
         goto L_1585;
     }
 
 L_1260:
-    this->remainingActivateCount -= cnt;
+    this->numToActivate -= cnt;
     AIProcess_SetTargetActivated((Actor*)proc, 1);
 L_126e:
     BGSProcedureActivateExecState_AdvanceToNextTargetOrSetProcedureComplete(((char*)this), ctx);
@@ -1264,10 +1264,10 @@ Outcome ActivateActor(BGSProcedureActivateExecState* state, Actor* actor, AIProc
                       bool isDead, int count) {
     BGSPackageDataRef* const packageTarget = state->activateItem;
     if (target == actor && ((int (*)(void*))(*(const BGSPackageDataRef_vtbl**)packageTarget)->vf6)(packageTarget) == 0) {  // class: GUESS (confidence: medium) (read, not recorded)
-        const int left = state->remainingActivateCount - count;
-        state->remainingActivateCount = left < 0 ? 0 : left;
+        const int left = state->numToActivate - count;
+        state->numToActivate = left < 0 ? 0 : left;
         AIProcess_SetTargetActivated((Actor*)process, true);
-        return AfterActivation(state->remainingActivateCount);
+        return AfterActivation(state->numToActivate);
     }
     PlayerCharacter* const& player = *(PlayerCharacter**)&g_pPlayer;
     const unsigned char kBeingWoken = 1 << 1;  // src: GUESS (low)
@@ -1276,7 +1276,7 @@ Outcome ActivateActor(BGSProcedureActivateExecState* state, Actor* actor, AIProc
     } else if (base != state->activateObject) {
         if (isDead) {
             target->ActivateRef((char*)actor, true, (long long)state->activateObject, count, false);
-            state->remainingActivateCount -= count;
+            state->numToActivate -= count;
         }
     } else if (target != player) {
         return Outcome::kNextTarget;
@@ -1297,18 +1297,18 @@ Outcome ActivateThing(BGSProcedureActivateExecState* state, Actor* actor, TESObj
         SitDown(actor, target);
     else
         target->ActivateRef((char*)actor, true, (long long)state->activateObject, count, false);
-    state->remainingActivateCount -= count;
-    int left = state->remainingActivateCount;
+    state->numToActivate -= count;
+    int left = state->numToActivate;
     if (actor->currentProcess) {
         AIProcess_SetTargetActivated((Actor*)actor->currentProcess, true);
-        left = state->remainingActivateCount;
+        left = state->numToActivate;
     }
     return AfterActivation(left);
 }
 
 Outcome Activate(BGSProcedureActivateExecState* state, Actor* actor, AIProcess* process, TESObjectREFR* target) {
     const int available = CountAt(target, state->activateObject);
-    const int wanted = state->remainingActivateCount;
+    const int wanted = state->numToActivate;
     const int count = available < wanted ? available : wanted;
     const TESBoundObject* const base = target->data.objectReference;
     const bool isDead = target->IsDead(false);
@@ -1320,7 +1320,7 @@ Outcome Activate(BGSProcedureActivateExecState* state, Actor* actor, AIProcess* 
 __forceinline Outcome GoThere(BGSProcedureActivateExecState* state, Actor* actor, TESObjectREFR* target) {
     if (!Actor_IsPathingComplete(actor)) return Outcome::kKeepTrying;
     const bool isGoing = Actor_RefreshEquippedActorValueCharge_a58b0(actor, target, -1.0f, nullptr);  // the name is wrong: it plans a path; src: GUESS (medium)
-    Actor_GetCurrentPathingRequest(actor, &state->pathingRequest);
+    Actor_GetCurrentPathingRequest(actor, &state->request);
     return isGoing ? Outcome::kKeepTrying : Outcome::kNextTarget;
 }
 
@@ -1347,7 +1347,7 @@ void BGSProcedureActivateExecState::ProcessLow(long long** contextPointer /* src
     SKD_FN(140460f40);
     const TargetContext* const context = *(const TargetContext**)contextPointer;
     AIProcess* const process = context->actor->currentProcess;
-    if (this->remainingActivateCount <= 0) return BGSProcessContext_SetNodeSucceeded((char*)contextPointer);
+    if (this->numToActivate <= 0) return BGSProcessContext_SetNodeSucceeded((char*)contextPointer);
     if (!process) return BGSProcessContext_SetNodeFailed((char**)contextPointer);
 
     const Outcome outcome = DealWithTarget(this, context, process);
@@ -1382,7 +1382,7 @@ BGSProcedureActivateExecState* BGSProcedureActivateExecState::DeletingDtor(char 
     }
     this->location = nullptr;
     // drop one reference on the holder; destroy it when the count reaches zero
-    PathingRequest* refHolder = this->pathingRequest;  // src: GUESS (low)
+    PathingRequest* refHolder = this->request;  // src: GUESS (low)
     if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->_refCount, -1) == 1)
         ((PolymorphicObject*)refHolder)->DeletingDtor(1);
     *(void**)this = IProcedureTreeExecState_vftable;
@@ -1487,7 +1487,7 @@ void BGSProcedureActivateExecState::SetExternalTarget(unsigned long long b) {
 void BGSProcedureActivateExecState::GetPathingRequest(void* a2__p) {
     SKD_FN(14045f4d0);
     RefObject** a2 = (RefObject**)a2__p;
-    PathingRequest* next = this->pathingRequest;
+    PathingRequest* next = this->request;
     RefObject* old = *a2;
     if ((RefObject*)next != old) {
         if (next)

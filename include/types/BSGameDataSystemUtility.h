@@ -33,9 +33,9 @@ struct BSGameDataSystemUtility {
     // flat union member was: const BSGameDataSystemUtility_vtbl* vtbl;     // classhdr: vtable access
 
     uint16_t unk08;                           // 08  std::uint16_t
-    uint8_t unk0A;                            // 0A  std::uint8_t
+    uint8_t newGameData;                      // 0A  std::uint8_t  // src: FO4_PDB (confidence: medium) BSGameDataSystemUtility::bNewGameData (same place in a run of early members that agrees)
     unsigned char _pad_B[0x1];
-    uint32_t unk0C;                           // 0C  std::uint32_t
+    uint32_t gameDataStatus;                  // 0C  std::uint32_t  // src: FO4_PDB (confidence: high) BSGameDataSystemUtility::eGameDataStatus_ (cleared in the constructor, same place in a run that agrees)
     uint8_t unk10;                            // 10  std::uint8_t
     unsigned char _pad_11[0x41F];
     uint64_t unk430;                          // 430  std::uint64_t
@@ -44,7 +44,7 @@ struct BSGameDataSystemUtility {
     uint64_t unk440;                          // 440  std::uint64_t
     uint64_t unk448;                          // 448  std::uint64_t
     uint32_t unk450;                          // 450  std::uint32_t
-    uint8_t gamePath;                         // 454  std::uint8_t  // src: GUESS (confidence: high) (path string that data folder paths are built from as %sdata/)
+    uint8_t modsStagingDirectory;             // 454  std::uint8_t  // src: FO4_PDB (confidence: high) BSGameDataSystemUtility::cModsStagingDirectory (used to build the data folder paths in BuildFileList and GetModFileSize)
     unsigned char _pad_455[0x103];
     uint8_t unk558;                           // 558  std::uint8_t
     unsigned char _pad_559[0x107];
@@ -70,15 +70,15 @@ struct BSGameDataSystemUtility {
 
 static_assert(sizeof(BSGameDataSystemUtility) == 0x6D8, "BSGameDataSystemUtility layout");
 static_assert(offsetof(BSGameDataSystemUtility, unk08) == 0x08, "BSGameDataSystemUtility layout");
-static_assert(offsetof(BSGameDataSystemUtility, unk0A) == 0x0A, "BSGameDataSystemUtility layout");
-static_assert(offsetof(BSGameDataSystemUtility, unk0C) == 0x0C, "BSGameDataSystemUtility layout");
+static_assert(offsetof(BSGameDataSystemUtility, newGameData) == 0x0A, "BSGameDataSystemUtility layout");
+static_assert(offsetof(BSGameDataSystemUtility, gameDataStatus) == 0x0C, "BSGameDataSystemUtility layout");
 static_assert(offsetof(BSGameDataSystemUtility, unk10) == 0x10, "BSGameDataSystemUtility layout");
 static_assert(offsetof(BSGameDataSystemUtility, unk430) == 0x430, "BSGameDataSystemUtility layout");
 static_assert(offsetof(BSGameDataSystemUtility, unk438) == 0x438, "BSGameDataSystemUtility layout");
 static_assert(offsetof(BSGameDataSystemUtility, unk440) == 0x440, "BSGameDataSystemUtility layout");
 static_assert(offsetof(BSGameDataSystemUtility, unk448) == 0x448, "BSGameDataSystemUtility layout");
 static_assert(offsetof(BSGameDataSystemUtility, unk450) == 0x450, "BSGameDataSystemUtility layout");
-static_assert(offsetof(BSGameDataSystemUtility, gamePath) == 0x454, "BSGameDataSystemUtility layout");
+static_assert(offsetof(BSGameDataSystemUtility, modsStagingDirectory) == 0x454, "BSGameDataSystemUtility layout");
 static_assert(offsetof(BSGameDataSystemUtility, unk558) == 0x558, "BSGameDataSystemUtility layout");
 static_assert(offsetof(BSGameDataSystemUtility, unk660) == 0x660, "BSGameDataSystemUtility layout");
 static_assert(offsetof(BSGameDataSystemUtility, unk678) == 0x678, "BSGameDataSystemUtility layout");

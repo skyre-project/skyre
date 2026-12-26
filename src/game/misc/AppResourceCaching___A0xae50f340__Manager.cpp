@@ -56,12 +56,12 @@ AppResourceCaching___A0xae50f340__Manager* AppResourceCaching___A0xae50f340__Man
     *(void**)this = AppResourceCaching_Manager_vftable;
     this->__vftable_BSTEventSink = AppResourceCaching_Manager_vftable_BSTEventSink;
     this->__vftable_BSTEventSink_10 = AppResourceCaching_Manager_vftable_BSTEventSink_2;
-    if (this->unk12D) {
+    if (this->enabled) {
         sub_140ecf7b0((char*)this);  // src: GUESS (low)
         BSResource_UnregisterNameFoundEventSink((char*)&this->__vftable_BSTEventSink);  // src: GUESS (low)
         sub_14063e1e0(TESDataHandlerPostBuildFileListS_pInstance, (char*)&this->__vftable_BSTEventSink_10);  // src: GUESS (low)
     }
-    Struct_14063cd20_owner* owner = (Struct_14063cd20_owner*)this->cacheDriveTask;  // src: GUESS (low) (refcounted member at 0x110)
+    Struct_14063cd20_owner* owner = (Struct_14063cd20_owner*)this->task;  // src: GUESS (low) (refcounted member at 0x110)
     // drop one reference; destroy the object when this was the last one
     if (owner && _InterlockedExchangeAdd((volatile long*)&owner->unk08, -1) == 1)
         ((PolymorphicObject*)owner)->DeletingDtor(1);
@@ -84,11 +84,11 @@ BSEventNotifyControl AppResourceCaching___A0xae50f340__Manager::sub_14063d780(St
     SKD_FN(14063d780);
     uint32_t hash = *((uint32_t*)pathInfo->unk08 + 2);  // src: GUESS (medium)
     uint8_t foundEntry;  // src: GUESS (medium)
-    if (hash == this->lastDirectoryHash) {
+    if (hash == this->lastDir) {
         // Same hash as the last lookup: reuse the cached result.
-        foundEntry = this->lastLookupFound;
+        foundEntry = this->isElement;
     } else {
-        this->lastDirectoryHash = hash;
+        this->lastDir = hash;
         foundEntry = 0;
         char* bucketTable = (char*)this->directoryMapEntries;  // src: GUESS (medium)
         if (bucketTable) {
@@ -97,15 +97,15 @@ BSEventNotifyControl AppResourceCaching___A0xae50f340__Manager::sub_14063d780(St
                 while (bucket->unk00 != hash) {
                     bucket = (Struct_14063d780_bucket*)bucket->unk08;
                     if ((char*)bucket == (char*)this->directoryMapSentinel) {
-                        this->lastLookupFound = 0;
+                        this->isElement = 0;
                         goto LABEL_10;
                     }
                 }
-                this->lastFoundOrder = bucket->unk04;
+                this->lastDirPriority = bucket->unk04;
                 foundEntry = 1;
             }
         }
-        this->lastLookupFound = foundEntry;
+        this->isElement = foundEntry;
     }
 LABEL_10:
     if (foundEntry) {
@@ -129,7 +129,7 @@ LABEL_10:
             }
             *outPtr++ = outChar;
         } while (notEnd);
-        AppResourceCaching_Manager_AddOp(this, normalized, pathInfo->unk10, this->lastFoundOrder);
+        AppResourceCaching_Manager_AddOp(this, normalized, pathInfo->unk10, this->lastDirPriority);
     }
     return BSEventNotifyControl::kContinue;
 }

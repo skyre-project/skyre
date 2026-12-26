@@ -70,7 +70,7 @@ struct BGSSceneActionDialogue : public BGSSceneAction {
     int32_t headtrackActorID;                 // 28  std::int32_t
     float loopingMax;                         // 2C
     float loopingMin;                         // 30
-    float loopTimer;                          // 34  // src: GUESS (confidence: high) (counted down by frame time while a looping action waits, and saved)
+    float currentLoopTimer;                   // 34  // src: FO4_PDB (confidence: high) BGSSceneActionDialogue::fCurrentLoopTimer (counted down by frame time while looping in StartAction, and saved first)
     uint32_t emotionType;                     // 38  EmotionType
     uint32_t emotionValue;                    // 3C  std::uint32_t
 
@@ -96,6 +96,6 @@ static_assert(offsetof(BGSSceneActionDialogue, topic) == 0x20, "BGSSceneActionDi
 static_assert(offsetof(BGSSceneActionDialogue, headtrackActorID) == 0x28, "BGSSceneActionDialogue layout");
 static_assert(offsetof(BGSSceneActionDialogue, loopingMax) == 0x2C, "BGSSceneActionDialogue layout");
 static_assert(offsetof(BGSSceneActionDialogue, loopingMin) == 0x30, "BGSSceneActionDialogue layout");
-static_assert(offsetof(BGSSceneActionDialogue, loopTimer) == 0x34, "BGSSceneActionDialogue layout");
+static_assert(offsetof(BGSSceneActionDialogue, currentLoopTimer) == 0x34, "BGSSceneActionDialogue layout");
 static_assert(offsetof(BGSSceneActionDialogue, emotionType) == 0x38, "BGSSceneActionDialogue layout");
 static_assert(offsetof(BGSSceneActionDialogue, emotionValue) == 0x3C, "BGSSceneActionDialogue layout");

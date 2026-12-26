@@ -42,9 +42,9 @@ PathingRequestFlyHover* PathingRequestFlyHover::Construct() {
     this->Construct_1404f5230();
     *(char**)this = PathingRequestFlyHover_vftable;
     // float fields are read as raw 32-bit words from the constant pool
-    this->unk128 = *(float*)NiPoint3_ZERO;
-    this->unk12C = *(float*)g_HighProcessData_ctor_float;
-    this->unk130 = *(float*)g_HighProcessData_ctor_float_2;
+    this->hoverLocationX = *(float*)NiPoint3_ZERO;
+    this->hoverLocationY = *(float*)g_HighProcessData_ctor_float;
+    this->hoverLocationZ = *(float*)g_HighProcessData_ctor_float_2;
     {
         MemberGuard g((char*)&this->prospectiveGoalsA);
         BSTArrayHeapAllocator_ctor(g.p);
@@ -58,9 +58,9 @@ PathingRequestFlyHover* PathingRequestFlyHover::Construct() {
 void PathingRequestFlyHover::CopyTo(char* apDest /* name src: FO4_PDB */) {
     SKD_FN(1404f6310);
     // dest is the target object; its fields share the same offsets as this's.
-    ((PathingRequestFlyHover*)apDest)->unk128 = this->unk128;
-    ((PathingRequestFlyHover*)apDest)->unk12C = this->unk12C;
-    ((PathingRequestFlyHover*)apDest)->unk130 = this->unk130;
+    ((PathingRequestFlyHover*)apDest)->hoverLocationX = this->hoverLocationX;
+    ((PathingRequestFlyHover*)apDest)->hoverLocationY = this->hoverLocationY;
+    ((PathingRequestFlyHover*)apDest)->hoverLocationZ = this->hoverLocationZ;
     BSTArray_CopyTo_f6550((char*)&this->prospectiveGoalsA, apDest + 0x138);
     return PathingRequestFly_CopyTo((char*)this, apDest);
 }
@@ -87,9 +87,9 @@ long long PathingRequestFlyHover::Write(PathingStreamSaveGame* arStream /* name 
     // base-class visitor runs first
     this->PathingRequestFly::Write((char*)arStream);
     // three float setters through vtable slot 1 (+8); floats are read from the 0x128-0x130 fields
-    ((void (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_1)(arStream, this->unk128);
-    ((void (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_1)(arStream, this->unk12C);
-    ((void (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_1)(arStream, this->unk130);
+    ((void (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_1)(arStream, this->hoverLocationX);
+    ((void (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_1)(arStream, this->hoverLocationY);
+    ((void (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_1)(arStream, this->hoverLocationZ);
     recordCount = this->prospectiveGoalsA.size;
     lastResult = ((long long (*)(void*, unsigned))(*(const PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_4)(arStream, recordCount);
     if (recordCount) {
@@ -113,9 +113,9 @@ long long PathingRequestFlyHover::Read(void** arStream /* name src: FO4_PDB */) 
     unsigned i;  // src: GUESS (high) loop index
     this->PathingRequestFly::Read((long long*)arStream);
     // source vtable slot 1 reads the three fields that follow the base data
-    ((BSPathingStreamRead*)arStream)->DoRead_1((void*)&this->unk128);
-    ((BSPathingStreamRead*)arStream)->DoRead_1((void*)&this->unk12C);
-    ((BSPathingStreamRead*)arStream)->DoRead_1((void*)&this->unk130);
+    ((BSPathingStreamRead*)arStream)->DoRead_1((void*)&this->hoverLocationX);
+    ((BSPathingStreamRead*)arStream)->DoRead_1((void*)&this->hoverLocationY);
+    ((BSPathingStreamRead*)arStream)->DoRead_1((void*)&this->hoverLocationZ);
     ((BSPathingStreamRead*)arStream)->DoRead_4((void*)&count);
     result = BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetSize(&this->prospectiveGoalsA, count);
     for (i = 0; i < count; i++)

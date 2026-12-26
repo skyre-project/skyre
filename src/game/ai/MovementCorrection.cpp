@@ -159,7 +159,7 @@ uint64_t MovementCorrection::Write(PathingStreamSaveGame* stream /* src: GUESS (
     MovementCorrection* src /* src: GUESS (medium) */ = this;
     // Leading 32-bit value at offset 0 of the source structure
     ((void (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(stream))->DoWrite_4)(stream, src->correctionType);
-    float* cur = (float*)&src->unk0C;  // src: GUESS (high)
+    float* cur = (float*)&src->parameters;  // src: GUESS (high)
     size_t remaining = 10;  // src: GUESS (high)
     // 30 floats in 10 triplets starting at offset 0xc
     do {
@@ -170,9 +170,9 @@ uint64_t MovementCorrection::Write(PathingStreamSaveGame* stream /* src: GUESS (
         --remaining;
     } while (remaining);
     // Three trailing floats at offsets 0x7c, 0x80, 0x84
-    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, src->unk7C);
-    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, src->unk80);
-    return ((uint64_t (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, src->unk84);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, src->correctionStartTime);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, src->correctionEndTime);
+    return ((uint64_t (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, src->correctionStartRotateTime);
 }
 
 // sub_141218db0  name: MovementCorrection::Read  // src: FO4_PDB (?Read@MovementCorrection@@QEAAXAEAVBSPathingStreamRead@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 9.8)

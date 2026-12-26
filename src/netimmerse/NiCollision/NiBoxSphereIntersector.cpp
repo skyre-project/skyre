@@ -62,7 +62,7 @@ NiBoxSphereIntersector* NiBoxSphereIntersector::Construct(void* target /* src: G
     // 0x50 = 1 / (geometry->0x14)^2
     this->invRadiusSqr = kFloat_1_copy10 / (((Struct_140f439b0_geometry*)geometry)->unk14 * ((Struct_140f439b0_geometry*)geometry)->unk14);
     // 0x7F7FFFFF is FLT_MAX bit pattern, used as "unset" sentinel
-    *(int*)&this->unk54 = 0x7F7FFFFF;
+    *(int*)&this->parameter = 0x7F7FFFFF;
     ((Struct_140f439b0_this*)this)->unk58 = 0x7F7FFFFF;
     ((Struct_140f439b0_this*)this)->unk5C = 0x7F7FFFFF;
     return this;  // src: GUESS (low)

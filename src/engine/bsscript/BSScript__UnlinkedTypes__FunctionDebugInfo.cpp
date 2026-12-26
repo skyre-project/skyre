@@ -23,9 +23,9 @@ void BSScript__UnlinkedTypes__FunctionDebugInfo::Destruct_1414a8490() {
             self->unk38 = 0;
         }
         BSTArrayBase_dtor_e0ca0(&self->unk38);
-        BSFixedString_Release(&self->unk18);
-        BSFixedString_Release(&self->unk10);
-        BSFixedString_Release(&self->unk08);
+        BSFixedString_Release(&self->functionName);
+        BSFixedString_Release(&self->stateName);
+        BSFixedString_Release(&self->objectName);
     } catch (...) {
         throw;
     }

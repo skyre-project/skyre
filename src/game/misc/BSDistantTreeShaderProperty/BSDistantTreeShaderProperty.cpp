@@ -55,7 +55,7 @@ NiObject* BSDistantTreeShaderProperty::CreateClone(NiCloningProcess* arCloneData
             if (_InterlockedExchangeAdd(oldRef + 2, 0xFFFFFFFF) == 1)
                 ((NiRefObject*)oldRef)->DeleteThis();
         }
-        clone->depthPass = 0;
+        clone->depthRenderPass = 0;
     } else {
         clone = 0;
     }
@@ -106,10 +106,10 @@ void* BSDistantTreeShaderProperty::GetRenderPasses(BSGeometry* geometry /* src: 
 void* BSDistantTreeShaderProperty::GetRenderDepthPass(BSGeometry* geometry /* src: GUESS (high) */) {
     SKD_FN(141558dd0);
     // cached render pass at +0x98, created on first use
-    Struct_141555820* renderPass = (Struct_141555820*)*(void**)&this->depthPass;  // src: GUESS (medium)
+    Struct_141555820* renderPass = (Struct_141555820*)*(void**)&this->depthRenderPass;  // src: GUESS (medium)
     if (!renderPass) {
         renderPass = (Struct_141555820*)BSShader_MakeRenderPass(BSDistantTreeShader_pInstance, this, geometry, 0x5C00002F, 0, 0);  // src: GUESS (low)
-        *(void**)&this->depthPass = renderPass;
+        *(void**)&this->depthRenderPass = renderPass;
     }
     return renderPass;  // src: GUESS (low)
 }

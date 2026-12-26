@@ -167,14 +167,14 @@ StructArrayImplementation* StructArrayImplementation::Construct(Opaque_140c5d6c0
     int index = 0;  // src: GUESS (medium)
     this->unk08 = 0xFFFF;
     (*(void**)this) = StructArrayImplementation_vftable;
-    this->unk10 = 0;
-    this->unk18 = 0;
-    this->unk1C = 0x80000000u;
+    this->memberDataData = 0;
+    this->memberDataSize = 0;
+    this->memberDataCapacityAndFlags = 0x80000000u;
     if (owner)
         ++((Struct_140c5d6c0_owner*)owner)->unk0C;
     this->unk20 = owner;
     this->size = flags;
-    this->unk30 = source;
+    this->world = source;
     if ((int)((hkDataClassImpl*)owner)->getNumMembers() > 0) {
         do {
             Struct_140c5d6c0_list* list = (Struct_140c5d6c0_list*)this->unk20;  // src: GUESS (medium)
@@ -212,15 +212,15 @@ void** StructArrayImplementation::Destruct() {
     SKD_FN(140c5d9e0);
     int i = 0;  // src: GUESS (medium) loop index over elements
     *(void**)this = StructArrayImplementation_vftable;
-    if (this->unk18 > 0) {
+    if (this->memberDataSize > 0) {
         long long offset = 0;  // src: GUESS (medium) byte offset of current 16-byte element
         do {
-            Struct_140c5d9e0_elem* elem = (Struct_140c5d9e0_elem*)((Struct_140c5d9e0_unk10*)((char*)this->unk10 + offset))->unk08;  // src: GUESS (medium) refcounted element
+            Struct_140c5d9e0_elem* elem = (Struct_140c5d9e0_elem*)((Struct_140c5d9e0_unk10*)((char*)this->memberDataData + offset))->unk08;  // src: GUESS (medium) refcounted element
             if (--elem->unk0C == 0)
                 ((PolymorphicObject*)elem)->DeletingDtor(1);
             ++i;
             offset += 0x10;
-        } while (i < this->unk18);
+        } while (i < this->memberDataSize);
     }
     hkDataClassImpl* obj = (hkDataClassImpl*)this->unk20;  // src: GUESS (medium) owner object
     Struct_140c5d9e0_registry* registry = (Struct_140c5d9e0_registry*)((Struct_140c5d9e0_getWorld*)(obj->getWorld()))->unk10;  // src: GUESS (low) registry on owner
@@ -237,13 +237,13 @@ void** StructArrayImplementation::Destruct() {
         hkSerializeMultiMap_removeByIndex_61b20((char*)&registry->unkA8, key, idx);
     }
 LABEL_12:
-    int capacity = this->unk1C;  // src: GUESS (medium) buffer capacity, sign bit = external flag
-    hkMemoryAllocator* allocator = (hkMemoryAllocator*)this->unk30;  // src: GUESS (medium) allocator object
-    this->unk18 = 0;
+    int capacity = this->memberDataCapacityAndFlags;  // src: GUESS (medium) buffer capacity, sign bit = external flag
+    hkMemoryAllocator* allocator = (hkMemoryAllocator*)this->world;  // src: GUESS (medium) allocator object
+    this->memberDataSize = 0;
     if (capacity >= 0)
-        allocator->bufFree(this->unk10, ((unsigned)capacity & 0x3fffffff) << 4);
-    this->unk10 = 0;
-    this->unk1C = (int)0x80000000;
+        allocator->bufFree(this->memberDataData, ((unsigned)capacity & 0x3fffffff) << 4);
+    this->memberDataData = 0;
+    this->memberDataCapacityAndFlags = (int)0x80000000;
     Struct_140c5d6c0_owner* holder = (Struct_140c5d6c0_owner*)this->unk20;  // src: GUESS (low) ref-counted owner
     if (holder) {
         if (--holder->unk0C == 0)
@@ -284,30 +284,30 @@ void* StructArrayImplementation::asObject(int a2) {
     hkMemoryRouter* threadData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     hkMemoryAllocator* allocator = threadData->heap;  // src: GUESS (low)
     Struct_140c5f920_object* object = (Struct_140c5f920_object*)allocator->blockAlloc(0x20);  // src: GUESS (medium)
-    *(void**)&((StructArrayImplementation*)object)->unk10 = this;
+    *(void**)&((StructArrayImplementation*)object)->memberDataData = this;
     // 16-bit word written as 64-bit store (covers unk08 and padding); keep width
     object->unk08 = 0xFFFF;
     (*(void**)object) = StructArrayImplementation_Object_vftable;
-    ((StructArrayImplementation*)object)->unk18 = a2;
+    ((StructArrayImplementation*)object)->memberDataSize = a2;
     return object;  // src: GUESS (low)
 }
 
 // sub_140c603e0  name: StructArrayImplementation::clear  // src: LE_MAP (?clear@StructArrayImplementation@@UAEXXZ, matched by vtable slot 0x2 of StructArrayImplementation)
 __int64 StructArrayImplementation::clear() {
     SKD_FN(140c603e0);
-    int i = 0;  // src: GUESS (high) loop counter bounded by unk18
+    int i = 0;  // src: GUESS (high) loop counter bounded by memberDataSize
     __int64 result;  // src: GUESS (medium) last virtual call's return value
-    if (this->unk18 <= 0) {
+    if (this->memberDataSize <= 0) {
         this->size = 0;
     } else {
         ptrdiff_t off = 0;  // src: GUESS (medium) byte offset of the current 16-byte entry
         do {
             // each entry's pointer is at +8; the object's vtable slot 2 is invoked
-            char* obj = *(char**)((char*)this->unk10 + off + 8);  // src: GUESS (medium) element object
+            char* obj = *(char**)((char*)this->memberDataData + off + 8);  // src: GUESS (medium) element object
             result = (*(__int64 (**)(void*))(*(char**)obj + 0x10))(obj);
             ++i;
             off += 0x10;
-        } while (i < this->unk18);
+        } while (i < this->memberDataSize);
         // reset the counter field after the loop
         this->size = 0;
     }
@@ -320,14 +320,14 @@ long long StructArrayImplementation::reserve(unsigned int arg /* src: GUESS (low
     SKD_FN(140c62610);
     int i = 0;  // src: GUESS (medium)
     long long lastResult;  // src: GUESS (medium)
-    if (this->unk18 > 0) {
+    if (this->memberDataSize > 0) {
         long long offset = 0;  // src: GUESS (high)
         do {
-            char* obj = *(char**)((char*)this->unk10 + offset + 8);  // src: GUESS (medium)
+            char* obj = *(char**)((char*)this->memberDataData + offset + 8);  // src: GUESS (medium)
             lastResult = (*(long long (**)(void*, unsigned int))(*(char**)obj + 0x18))(obj, arg);
             ++i;
             offset += 0x10;
-        } while (i < this->unk18);
+        } while (i < this->memberDataSize);
     }
     return lastResult;  // src: GUESS (low)
 }
@@ -338,10 +338,10 @@ void StructArrayImplementation::setObject(unsigned int flags /* src: GUESS (low)
     SKD_FN(140c634d0);
     ++resolver[3];
     int i = 0;  // src: GUESS (medium) (loop counter over entries)
-    if (this->unk18 > 0) {
+    if (this->memberDataSize > 0) {
         long long off = 0;  // src: GUESS (medium) (byte offset of current 16-byte entry)
         do {
-            char* entries = (char*)this->unk10;  // src: GUESS (medium) (array of 16-byte key/ptr entries)
+            char* entries = (char*)this->memberDataData;  // src: GUESS (medium) (array of 16-byte key/ptr entries)
             char buf[16];  // src: GUESS (low) (scratch buffer passed to key resolver)
             void* resolved = (*(void* (**)(void*, void*, unsigned long long))(*(char**)resolver + 0x18))(resolver, buf, *(unsigned long long*)(entries + off));  // src: GUESS (medium) (result of key resolution)
             Opaque_140c634d0_target* target = (Opaque_140c634d0_target*)*(void**)(entries + off + 8);  // src: GUESS (medium) (ptr half of entry)
@@ -349,7 +349,7 @@ void StructArrayImplementation::setObject(unsigned int flags /* src: GUESS (low)
             hkDataArrayImpl_set(target, flags, &value);
             ++i;
             off += 0x10;
-        } while (i < this->unk18);
+        } while (i < this->memberDataSize);
     }
     if (resolver[3]-- == 1)
         ((PolymorphicObject*)resolver)->DeletingDtor(1);
@@ -362,15 +362,15 @@ __int64 StructArrayImplementation::setSize(unsigned int value /* src: GUESS (med
     int index = 0;  // src: GUESS (high)
     __int64 result;  // src: GUESS (medium)
     this->size = value;
-    if (this->unk18 > 0) {
+    if (this->memberDataSize > 0) {
         __int64 byteOffset = 0;  // src: GUESS (high)
         do {
             // element pointer is stored at +8 of each 0x10-byte entry
-            StructArrayImplementation* element = *(StructArrayImplementation**)&((Struct_140c637e0_unk10*)((char*)this->unk10 + byteOffset))->unk08;  // src: GUESS (medium) [retyped element -> StructArrayImplementation: GUESS (confidence: medium), read off the code]
+            StructArrayImplementation* element = *(StructArrayImplementation**)&((Struct_140c637e0_unk10*)((char*)this->memberDataData + byteOffset))->unk08;  // src: GUESS (medium) [retyped element -> StructArrayImplementation: GUESS (confidence: medium), read off the code]
             result = ((long long (*)(void*, unsigned int))(*(const StructArrayImplementation_vtbl**)element)->setSize)(element, value);
             ++index;
             byteOffset += 0x10;
-        } while (index < this->unk18);
+        } while (index < this->memberDataSize);
     }
     return result;
 }
@@ -379,7 +379,7 @@ __int64 StructArrayImplementation::setSize(unsigned int value /* src: GUESS (med
 void* StructArrayImplementation::swizzleObjectMember(long long key /* src: GUESS (low) */) {
     SKD_FN(140c63b90);
     int idx = StructArrayImplementation_find(this, key);  // src: GUESS (medium)
-    char* arr = (char*)this->unk10;  // src: GUESS (medium)
+    char* arr = (char*)this->memberDataData;  // src: GUESS (medium)
     return ((Struct_StructArrayImplementation_unk10_el*)arr)[(long long)idx].unk08;
 }
 

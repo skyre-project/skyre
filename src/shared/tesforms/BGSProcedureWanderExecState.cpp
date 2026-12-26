@@ -365,9 +365,9 @@ unsigned long long BGSProcedureWanderExecState::RecycleChildren() {
     }
     unsigned long long result = 0;
     this->location = nullptr;
-    PathingRequest* refObj = this->pathingRequest;  // src: GUESS (medium)
+    PathingRequest* refObj = this->pathRequest;  // src: GUESS (medium)
     if (refObj) {
-        this->pathingRequest = nullptr;
+        this->pathRequest = nullptr;
         result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1);
         if ((unsigned int)result == 1)
             return (unsigned long long)((PolymorphicObject*)refObj)->DeletingDtor(1);
@@ -387,11 +387,11 @@ void BGSProcedureWanderExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS 
         radius = this->location;
         ((void (*)(void*, void*))(*(IAIWorldLocation_vtbl**)radius)->SaveGame)(radius, buf);
     }
-    buf->SaveDataEndian(&this->timeUntilNextWander, 4);
+    buf->SaveDataEndian(&this->delayTimer, 4);
     buf->SaveDataEndian(((Struct_140495060_this*)this)->unk20, 1);
-    buf->SaveDataEndian(&this->minDistance, 4);
+    buf->SaveDataEndian(&this->minDist, 4);
     Guard g((char*)buf);
-    PathingRequest* pathReq = this->pathingRequest;  // src: GUESS (medium)
+    PathingRequest* pathReq = this->pathRequest;  // src: GUESS (medium)
     if (pathReq)
         _InterlockedIncrement((volatile long*)&pathReq->_refCount);
     (*(void (**)(void*, void*))(*(char**)g.d + 0x60))(g.d, &pathReq);
@@ -427,7 +427,7 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
     float maxDistance = Max(((float (*)(char*))(*(const IAIWorldLocation_vtbl**)(*(char**)&this->location))->GetRadius)(*(char**)&this->location), *(float*)fAIDistanceRadiusMinLocation);
     Opaque_140495370_v87* target = (Opaque_140495370_v87*)((IAIWorldLocation*)(*(char**)&this->location))->GetLocationCoord();
 
-    BSPathingRequest* pathingRequest = (BSPathingRequest*)*(char**)&this->pathingRequest;
+    BSPathingRequest* pathingRequest = (BSPathingRequest*)*(char**)&this->pathRequest;
     bool shouldTrack;
     bool isPathing;
     if (pathingRequest && (unsigned)(int)pathingRequest->GetType() == PathingRequestClosePoint_GetClassType()) {
@@ -441,10 +441,10 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
     if (isPathing) {
         char* mountRoot = nullptr;
         Actor_GetCurrentPathingRequest(actor, &mountRoot);
-        char* oldRequest = *(char**)&this->pathingRequest;
+        char* oldRequest = *(char**)&this->pathRequest;
         if (oldRequest != mountRoot) {
             if (oldRequest) {
-                *(char**)&this->pathingRequest = nullptr;
+                *(char**)&this->pathRequest = nullptr;
                 Release(oldRequest);
             }
             isPathing = false;
@@ -463,10 +463,10 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
     IAIWorldLocation* srcObj = (IAIWorldLocation*)*(char**)&this->location;
     r = ((char (*)(char*, char*))(*(IAIWorldLocation_vtbl**)srcObj)->IsInSameSpaceAs)((char*)srcObj, (char*)actor);
     if (r) {
-        float retryTimer = this->timeUntilNextWander;
+        float retryTimer = this->delayTimer;
         if (retryTimer <= 0.0f) {
             if (shouldTrack) {
-                PathingRequest* pathRequest = (PathingRequest*)*(char**)&this->pathingRequest;
+                PathingRequest* pathRequest = (PathingRequest*)*(char**)&this->pathRequest;
                 if (((Struct_140495370_v34*)pathRequest)->unk13A) {
                     v77[0] = pathRequest->goal.location.location.x;
                     v77[1] = pathRequest->goal.location.location.y;
@@ -499,15 +499,15 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
                     unsigned saved = core1_tlsAllocTag;
                     core1_tlsAllocTag = 0x4e;
                     MakeEffect(((char*)this));
-                    BSPathingRequest* v85 = (BSPathingRequest*)*(char**)&this->pathingRequest;
+                    BSPathingRequest* v85 = (BSPathingRequest*)*(char**)&this->pathRequest;
                     AddRef((char*)v85);
                     TESObjectCELL* cell = (TESObjectCELL*)(*(void**)&actor->parentCell);
                     TESWorldSpace* worldSpace = actor->GetWorldSpace();
                     actor->BuildRequest(&v85, v77, cell, worldSpace, arg, nullptr);
                     Release((char*)v85);
-                    char* eff = *(char**)&this->pathingRequest;
+                    char* eff = *(char**)&this->pathRequest;
                     ((Struct_140495370_eff*)eff)->unk83 = (((Struct_140495370_eff*)eff)->unk83 & 0xfd) | 1;
-                    BSPathingRequest* v47 = (BSPathingRequest*)*(char**)&this->pathingRequest;
+                    BSPathingRequest* v47 = (BSPathingRequest*)*(char**)&this->pathRequest;
                     SetFlag(v47, 0x20, Actor_IsAllowedToSwim((long long*)actor) != 0);
 
                     float* v48 = (float*)target;
@@ -534,8 +534,8 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
                     v90[0] = (v58 * v33 + v57 * v53) * rnd2 * maxDistance + v48[0];
                     v90[1] = y;
                     v90[2] = z;
-                    BSPathingGoal_SetPointToFace((char*)&((PathingRequest*)(*(char**)&this->pathingRequest))->goal.targetPoint.x, v90, *(float*)fDefaultAngleTolerance * *(float*)kFloat_0p01745329, 1);
-                    BSPathingRequest* v86 = (BSPathingRequest*)*(char**)&this->pathingRequest;
+                    BSPathingGoal_SetPointToFace((char*)&((PathingRequest*)(*(char**)&this->pathRequest))->goal.targetPoint.x, v90, *(float*)fDefaultAngleTolerance * *(float*)kFloat_0p01745329, 1);
+                    BSPathingRequest* v86 = (BSPathingRequest*)*(char**)&this->pathRequest;
                     AddRef((char*)v86);
                     bool v66 = Actor_SetPathfindingGoal_a56b0(actor, (char**)&v86);
                     Release((char*)v86);
@@ -543,13 +543,13 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
                         float tv = 1.0f;
                         if (!v35)
                             tv = AiFormulas_ComputeTimeTillNextWander(Actor_GetActorBaseEnergyLevel(actor));
-                        this->timeUntilNextWander = tv;
+                        this->delayTimer = tv;
                     }
                     r = saved;
                     core1_tlsAllocTag = saved;
                     return r;
                 } else if (pathRequest) {
-                    *(char**)&this->pathingRequest = nullptr;
+                    *(char**)&this->pathRequest = nullptr;
                     if (Release((char*)pathRequest))
                         r = 0;
                 }
@@ -563,23 +563,23 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
                 BSPathingLocation_assign(&pathingRequestClosePoint->start, t0);
                 BSPathingLocation_dtor_b6ab0(buffer);
                 pathingRequestClosePoint->goal.location.flags |= 2;
-                *(unsigned int*)&pathingRequestClosePoint->minDistance = *(unsigned*)&this->minDistance;
+                *(unsigned int*)&pathingRequestClosePoint->minDistance = *(unsigned*)&this->minDist;
                 void* t1 = Pathing_MakePathingLocation_d71a0(Pathing_pInstance, evaluationContext, actor);
                 BSPathingLocation_assign(&pathingRequestClosePoint->minDistLoc[0], t1);
                 BSPathingLocation_dtor_b6ab0(evaluationContext);
                 pathingRequestClosePoint->maxDistance = maxDistance;
-                pathingRequestClosePoint->unk138 = ((Struct_140495370_a0*)this)->unk20;
+                pathingRequestClosePoint->preferredTrisOnly = ((Struct_140495370_a0*)this)->unk20;
                 SetFlag(pathingRequestClosePoint, 0x10, sub_140673b20((char*)actor) != 0);
                 SetFlag(pathingRequestClosePoint, 0x20, Actor_IsAllowedToSwim((long long*)actor) != 0);
-                pathingRequestClosePoint->unk139 = 1;
+                pathingRequestClosePoint->stochastic = 1;
                 PathingRequestClosePoint* v88 = pathingRequestClosePoint;
                 AddRef((char*)pathingRequestClosePoint);
                 r = Actor_SetPathfindingGoal_a56b0(actor, (char**)&v88);
                 if (v88)
                     Release((char*)v88);
-                BSPathingRequest* old = (BSPathingRequest*)*(char**)&this->pathingRequest;
+                BSPathingRequest* old = (BSPathingRequest*)*(char**)&this->pathRequest;
                 AddRef((char*)pathingRequestClosePoint);
-                *(char**)&this->pathingRequest = (char*)pathingRequestClosePoint;
+                *(char**)&this->pathRequest = (char*)pathingRequestClosePoint;
                 if (old)
                     Release((char*)old);
                 if (_InterlockedExchangeAdd((volatile long*)&pathingRequestClosePoint->_refCount, -1) == 1)
@@ -588,7 +588,7 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
         } else {
             Struct_14045c650* p = (Struct_14045c650*)*actorHandle;
             r = (char)(long long)p;
-            this->timeUntilNextWander = retryTimer - p->unk30;
+            this->delayTimer = retryTimer - p->unk30;
         }
     } else {
         r = BGSProcedureBase_MountOrDismountHorse((char**)actorHandle, flag);
@@ -596,7 +596,7 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
             unsigned saved = core1_tlsAllocTag;
             core1_tlsAllocTag = 0x4e;
             MakeEffect(((char*)this));
-            BSPathingRequest* v83 = (BSPathingRequest*)*(char**)&this->pathingRequest;
+            BSPathingRequest* v83 = (BSPathingRequest*)*(char**)&this->pathRequest;
             AddRef((char*)v83);
             IAIWorldLocation* o = (IAIWorldLocation*)*(char**)&this->location;
             Struct_140495d10* vt = (Struct_140495d10*)*(char***)o;
@@ -606,16 +606,16 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
             Opaque_140495370_r38* r38 = (Opaque_140495370_r38*)((void* (*)(char*))(*(IAIWorldLocation_vtbl**)o)->GetLocationCoord)((char*)o);
             actor->BuildRequest(&v83, r38, r40, r48, f50, nullptr);
             Release((char*)v83);
-            char* eff = *(char**)&this->pathingRequest;
+            char* eff = *(char**)&this->pathRequest;
             ((Struct_140495370_eff*)eff)->unk83 = (((Struct_140495370_eff*)eff)->unk83 & 0xfe) | 2;
-            BSPathingRequest* v26 = (BSPathingRequest*)*(char**)&this->pathingRequest;
+            BSPathingRequest* v26 = (BSPathingRequest*)*(char**)&this->pathRequest;
             SetFlag(v26, 0x20, Actor_IsAllowedToSwim((long long*)actor) != 0);
-            BSPathingRequest* v84 = (BSPathingRequest*)*(char**)&this->pathingRequest;
+            BSPathingRequest* v84 = (BSPathingRequest*)*(char**)&this->pathRequest;
             AddRef((char*)v84);
             bool v28 = Actor_SetPathfindingGoal_a56b0(actor, (char**)&v84);
             Release((char*)v84);
             if (v28)
-                *(float*)&this->timeUntilNextWander = AiFormulas_ComputeTimeTillNextWander(Actor_GetActorBaseEnergyLevel(actor));
+                *(float*)&this->delayTimer = AiFormulas_ComputeTimeTillNextWander(Actor_GetActorBaseEnergyLevel(actor));
             r = saved;
             core1_tlsAllocTag = saved;
         }
@@ -663,10 +663,10 @@ void BGSProcedureWanderExecState::ProcessLow(char*** actorSlot /* src: GUESS (lo
     }
 
     AllocObj100* created = new AllocObj100();  // src: GUESS (medium) (newly allocated path request)
-    BSTSmartPointer_PathingRequest_assign((char**)&this->pathingRequest, (char*)created);
+    BSTSmartPointer_PathingRequest_assign((char**)&this->pathRequest, (char*)created);
 
     {
-        SmartPtr ref1((RefObject*)this->pathingRequest);  // src: GUESS (low) (scoped ref guard)
+        SmartPtr ref1((RefObject*)this->pathRequest);  // src: GUESS (low) (scoped ref guard)
         IAIWorldLocation* sourceRef3 = this->location;  // src: GUESS (low)
         Struct_140495d10* srcVtbl = (Struct_140495d10*)*(char**)sourceRef3;  // src: GUESS (low)
         float value50 = ((float (*)(void*))(*(const IAIWorldLocation_vtbl**)sourceRef3)->GetRadius)(sourceRef3);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
@@ -675,11 +675,11 @@ void BGSProcedureWanderExecState::ProcessLow(char*** actorSlot /* src: GUESS (lo
         actor->BuildRequest(&ref1.ptr, &pos, value40, ptr48, value50, nullptr);  // src: GUESS (low)
     }
 
-    PathingRequest* target = this->pathingRequest;  // src: GUESS (medium) (holder at +0x18)
+    PathingRequest* target = this->pathRequest;  // src: GUESS (medium) (holder at +0x18)
     unsigned char flags = target->goal.location.clientData;  // src: GUESS (low) (flag byte at +0x83)
     target->goal.location.clientData = (flags & 0xFEu) | 0x02u;
 
-    PathingRequest* target2 = this->pathingRequest;  // src: GUESS (low)
+    PathingRequest* target2 = this->pathRequest;  // src: GUESS (low)
     if (Actor_IsAllowedToSwim((long long*)actor)) {
         target2->actorAttributes.data |= 0x20u;
     } else {
@@ -688,13 +688,13 @@ void BGSProcedureWanderExecState::ProcessLow(char*** actorSlot /* src: GUESS (lo
 
     bool refreshed;  // src: GUESS (medium) (result of Actor::CombatStateActiveChange)
     {
-        SmartPtr ref2((RefObject*)this->pathingRequest);  // src: GUESS (low) (scoped ref guard)
+        SmartPtr ref2((RefObject*)this->pathRequest);  // src: GUESS (low) (scoped ref guard)
         refreshed = Actor_SetPathfindingGoal_a56b0(actor, (char**)&ref2.ptr);
     }
 
     if (refreshed) {
         unsigned int avValue = Actor_GetActorBaseEnergyLevel(actor);  // src: GUESS (low) (actor value query)
-        this->timeUntilNextWander = AiFormulas_ComputeTimeTillNextWander(avValue);
+        this->delayTimer = AiFormulas_ComputeTimeTillNextWander(avValue);
     }
 
     *tlsSlot = oldTag;
@@ -713,13 +713,13 @@ BGSProcedureWanderExecState* BGSProcedureWanderExecState::DeletingDtor(char dele
             entry->Destroy(handler);
     }
     this->location = nullptr;
-    PathingRequest* refObj = this->pathingRequest;  // src: GUESS (medium)
+    PathingRequest* refObj = this->pathRequest;  // src: GUESS (medium)
     if (refObj) {
-        this->pathingRequest = nullptr;
+        this->pathRequest = nullptr;
         if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
             ((PolymorphicObject*)refObj)->DeletingDtor(1);
     }
-    PathingRequest* refObjAgain = this->pathingRequest;  // src: GUESS (medium)
+    PathingRequest* refObjAgain = this->pathRequest;  // src: GUESS (medium)
     if (refObjAgain && _InterlockedExchangeAdd((volatile long*)&refObjAgain->_refCount, -1) == 1)
         ((PolymorphicObject*)refObjAgain)->DeletingDtor(1);
     *(void**)this = IProcedureTreeExecState_vftable;
@@ -764,9 +764,9 @@ void BGSProcedureWanderExecState::LoadGame(BGSLoadGameBuffer* buf) {
         *(void**)&this->location = created;
     }
 
-    buf->LoadDataEndian(&this->timeUntilNextWander, 4);  // src: GUESS (confidence: low) (read off the code: member none)
+    buf->LoadDataEndian(&this->delayTimer, 4);  // src: GUESS (confidence: low) (read off the code: member none)
     buf->LoadDataEndian((char*)this + 0x20, 1);
-    buf->LoadDataEndian(&this->minDistance, 4);
+    buf->LoadDataEndian(&this->minDist, 4);
 
     StreamGuard stream(buf);
     SmartPtrGuard sp;
@@ -774,12 +774,12 @@ void BGSProcedureWanderExecState::LoadGame(BGSLoadGameBuffer* buf) {
     streamRef.v68(&sp.p);
 
     RefObj* newObj = sp.p;
-    RefObj* oldObj = (RefObj*)this->pathingRequest;
+    RefObj* oldObj = (RefObj*)this->pathRequest;
     if (newObj != oldObj) {
         if (newObj) {
             _InterlockedIncrement(&newObj->refCount);
         }
-        *(RefObj**)&this->pathingRequest = newObj;
+        *(RefObj**)&this->pathRequest = newObj;
         if (oldObj && _InterlockedExchangeAdd(&oldObj->refCount, -1) == 1) {
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
         }

@@ -580,8 +580,8 @@ void BGSDecalManager::AddDecalEmitter(void* entry__p) {
         allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocator.p = &base->decalEmitters;
         // Reserve a slot in the array at +0x30; capacity is stored at +0x38.
-        unsigned slot /* src: GUESS (medium) */ = BSTArrayBase_AddUninitialized(&base->decalEmitterCount, &allocator,  // reserved index
-                                                                                base->decalEmitterCapacity, 8);  // src: GUESS (medium)
+        unsigned slot /* src: GUESS (medium) */ = BSTArrayBase_AddUninitialized(&base->decalEmittersSize, &allocator,  // reserved index
+                                                                                base->decalEmittersAllocSize, 8);  // src: GUESS (medium)
         if (slot != 0xFFFFFFFFu) {
             void** items = (void**)base->decalEmitters;  // src: GUESS (medium)
             items[slot] = entry;
@@ -970,7 +970,7 @@ void* BGSDecalManager::UpdateDecalEmitters() {
 void BGSDecalManager::UpdateDecalNodeA() {
     SKD_FN(1402009f0);
     BGSDecalManager* self = this;
-    unsigned int entryCount = self->decalNodeCount;  // src: GUESS (medium)
+    unsigned int entryCount = self->decalNodesSize;  // src: GUESS (medium)
     if (!entryCount)
         return;
 
@@ -978,7 +978,7 @@ void BGSDecalManager::UpdateDecalNodeA() {
     if (entryCount > 0x10)
         maxSweep = 0x10;
 
-    unsigned int sweepCursor = self->decalNodeSweepIndex;  // src: GUESS (medium)
+    unsigned int sweepCursor = self->decalNodeARemoveIter;  // src: GUESS (medium)
     unsigned int sweepIter = 0;  // src: GUESS (high)
     do {
         unsigned int lastIdx = entryCount - 1;  // src: GUESS (medium)
@@ -992,7 +992,7 @@ void BGSDecalManager::UpdateDecalNodeA() {
             ++sweepCursor;
         } else {
             // Entry is dead: release it and shift the tail down over it.
-            unsigned int curCount = self->decalNodeCount;  // src: GUESS (low)
+            unsigned int curCount = self->decalNodesSize;  // src: GUESS (low)
             unsigned int remaining = curCount - idx - 1;  // src: GUESS (medium)
             unsigned int moveCount = 1;  // src: GUESS (medium)
             if (remaining < 1)
@@ -1000,9 +1000,9 @@ void BGSDecalManager::UpdateDecalNodeA() {
             {
                 SmartPtr guard(entry);
             }
-            unsigned int newCount = self->decalNodeCount;  // src: GUESS (medium)
-            ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->decalNodeCount, self->decalNodes, sweepCursor, newCount - moveCount, moveCount, 8);
-            --self->decalNodeCount;
+            unsigned int newCount = self->decalNodesSize;  // src: GUESS (medium)
+            ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->decalNodesSize, self->decalNodes, sweepCursor, newCount - moveCount, moveCount, 8);
+            --self->decalNodesSize;
             entryCount = lastIdx;
             if (lastIdx >= maxSweep)
                 lastIdx = maxSweep;
@@ -1011,7 +1011,7 @@ void BGSDecalManager::UpdateDecalNodeA() {
         ++sweepIter;
     } while (sweepIter < maxSweep);
 
-    self->decalNodeSweepIndex = sweepCursor;
+    self->decalNodeARemoveIter = sweepCursor;
 }
 
 // sub_1401fee00  name: BGSDecalManager::ReleaseSharedStateAndSubObjects  // src: GUESS (confidence: low) (releases refcounted +0x78/+0x80 pointers, tears down sub-objects, clears a global; class unclear)

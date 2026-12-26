@@ -56,7 +56,7 @@ void BSBehaviorGraphExtraData::LoadBinary(NiStream* stream /* src: GUESS (high) 
     stream->LoadFixedString((long long*)&this->graphPath);
     NiBinaryStream* ioStream = stream->iStr;  // src: GUESS (medium)
     int flag = 1;  // src: GUESS (low)
-    int count = ((NiBinaryStreamIoFn)ioStream->_readFn)(ioStream, &this->unk20[0], 1, &flag, 1);  // src: GUESS (low)
+    int count = ((NiBinaryStreamIoFn)ioStream->_readFn)(ioStream, &this->ctrlBaseSkel[0], 1, &flag, 1);  // src: GUESS (low)
     *(int*)&ioStream->_absoluteCurrentPos += count;
     return;  // src: GUESS (low)
 }
@@ -84,7 +84,7 @@ void BSBehaviorGraphExtraData::SaveBinary(NiStream* stream /* src: GUESS (high) 
     NiBinaryStream* oStream = stream->oStr;  // src: GUESS (medium) NiBinaryStream* from the stream's oStr field, kept raw
     // function pointer stored at oStream+0x18 (_writeFn) is called directly, not through the vtbl
     int flag = 1;  // src: GUESS (low) passed by pointer as an in/out flag
-    int result = ((NiBinaryStreamIoFn)oStream->_writeFn)(oStream, &this->unk20[0], 1, &flag, 1);  // src: GUESS (medium) call result
+    int result = ((NiBinaryStreamIoFn)oStream->_writeFn)(oStream, &this->ctrlBaseSkel[0], 1, &flag, 1);  // src: GUESS (medium) call result
     *(int*)&oStream->_absoluteCurrentPos += result;
     return;
 }

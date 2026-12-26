@@ -123,10 +123,10 @@ char IOManager::UpdateQueue() {
     char ret = 1;  // src: GUESS (medium)
     g_IOManager_UpdateQueue_flag = 1;
     unsigned budget = iPostProcessMillisecondsLoadingQueuedPriority_BackgroundLoad;  // src: GUESS (medium)
-    if (this->loadQueuedPriority == 6) budget = iPostProcessMilliseconds_BackgroundLoad;
+    if (this->loadingQueuedPriority == 6) budget = iPostProcessMilliseconds_BackgroundLoad;
     long long sliceStart = BSPrecisionTimer_GetTimer();  // src: GUESS (medium)
     long long sliceLen = (float)budget * BSPrecisionTimer_fFrequencyMS;  // src: GUESS (medium)
-    char (*preHook)() = (char (*)())this->updateQueueCallback;  // src: GUESS (medium)
+    char (*preHook)() = (char (*)())this->updateSecondaryQueueCallback;  // src: GUESS (medium)
     if (preHook) ret = preHook();
     Hnd taskHnd;  // src: GUESS (medium)
     taskHnd.p = 0;
@@ -213,9 +213,9 @@ void IOManager::RequeuePrioritiesToNewPriority(int priority /* src: GUESS (low) 
             }
         } while ((it.b & 2) == 0);
 
-        n = this->entryDatabases.size;
+        n = this->resourceDBA.size;
         if (n) {
-            begin = (long long**)(*(void**)&this->entryDatabases);
+            begin = (long long**)(*(void**)&this->resourceDBA);
             end = begin + n;
         } else {
             end = 0;
@@ -258,12 +258,12 @@ long long IOManager::AppendPointer(long long value /* src: GUESS (medium) */) {
     SKD_FN(140fc7110);
     AllocFn f;
     f.vt = vtbl_1417e16e8;
-    f.arr = &this->entryDatabases;
+    f.arr = &this->resourceDBA;
     // slot index returned by the allocator; 0xFFFFFFFF signals failure
-    unsigned slot = BSTArrayBase_AddUninitialized(&this->entryDatabases.size, (IAllocatorFunctor*)&f, this->entryDatabases.capacity, 8u);  // src: GUESS (medium)
+    unsigned slot = BSTArrayBase_AddUninitialized(&this->resourceDBA.size, (IAllocatorFunctor*)&f, this->resourceDBA.capacity, 8u);  // src: GUESS (medium)
     long long result = slot;  // src: GUESS (medium)
     if (slot != 0xFFFFFFFFu) {
-        long long* data = (long long*)(*(void**)&this->entryDatabases);  // src: GUESS (medium)
+        long long* data = (long long*)(*(void**)&this->resourceDBA);  // src: GUESS (medium)
         data[slot] = value;
         result = (long long)data;
     }

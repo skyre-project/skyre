@@ -35,7 +35,7 @@ struct ObstacleTaskData : public BSWin32TaskletData {
     void* info;                               // 28  // src: FO4_PDB (confidence: high) ObstacleTaskData::pInfo (old: unk28)
     void* srcMesh;                            // 30  // src: FO4_PDB (confidence: medium) ObstacleTaskData::spSrcMesh (old: unk30)
     void* newNavMesh;                         // 38  // src: FO4_PDB (confidence: medium) ObstacleTaskData::spNewNavMesh (old: unk38)
-    clib::BSTArray<void> operations;          // 40  BSTArray<void>  // src: GUESS (confidence: high) (filled by AddOperation, sorted and then executed by Process)
+    clib::BSTArray<void> operations;          // 40  BSTArray<void>  // src: FO4_PDB (confidence: high) ObstacleTaskData::Operations (array filled by AddOperation and run by Process in both games)
     clib::BSTArray<void> portalSwaps;         // 58  BSTArray<void>  // src: GUESS (confidence: medium) (TaskPortalSwap output of BSNavmesh AddObstacle and RemoveObstacle)
     void* unk70;                              // 70
     unsigned char _pad_78[0x8];

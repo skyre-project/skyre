@@ -92,11 +92,11 @@ struct NiBSplineBasisData : public NiObject {
 
     // flat union member was: const NiBSplineBasisData_vtbl* vtbl;          // classhdr: vtable access
 
-    int32_t unk10;                            // 10  std::int32_t
+    int32_t basisDegree3Quantity;             // 10  std::int32_t  // src: FO4_PDB (confidence: high) NiBSplineBasisData::m_kBasisDegree3.m_iQuantity (IsEqual compares it and LoadBinary reads it, as in Fallout 4)
     unsigned char _pad_14[0x10];
-    uint32_t unk24;                           // 24  std::uint32_t
-    uint32_t unk28;                           // 28  std::uint32_t
-    uint32_t unk2C;                           // 2C  std::uint32_t
+    uint32_t basisDegree3LastTime;            // 24  std::uint32_t  // src: FO4_PDB (confidence: high) NiBSplineBasisData::m_kBasisDegree3.m_fLastTime (constructor sets it to -1.0 in both games)
+    uint32_t basisDegree3Min;                 // 28  std::uint32_t  // src: FO4_PDB (confidence: high) NiBSplineBasisData::m_kBasisDegree3.m_iMin (constructor zeroes it, between the last time and the maximum)
+    uint32_t basisDegree3Max;                 // 2C  std::uint32_t  // src: FO4_PDB (confidence: high) NiBSplineBasisData::m_kBasisDegree3.m_iMax (constructor sets it to 3 in both games)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int SaveBinary_140f76670(void* owner__p /* src: GUESS (low) */); // sub_140f76670
@@ -111,7 +111,7 @@ struct NiBSplineBasisData : public NiObject {
 static_assert(sizeof(NiBSplineBasisData) == 0x30, "NiBSplineBasisData layout");
 static_assert(offsetof(NiBSplineBasisData, _refCount) == 0x08, "NiBSplineBasisData layout");
 static_assert(offsetof(NiBSplineBasisData, unk0C) == 0x0C, "NiBSplineBasisData layout");
-static_assert(offsetof(NiBSplineBasisData, unk10) == 0x10, "NiBSplineBasisData layout");
-static_assert(offsetof(NiBSplineBasisData, unk24) == 0x24, "NiBSplineBasisData layout");
-static_assert(offsetof(NiBSplineBasisData, unk28) == 0x28, "NiBSplineBasisData layout");
-static_assert(offsetof(NiBSplineBasisData, unk2C) == 0x2C, "NiBSplineBasisData layout");
+static_assert(offsetof(NiBSplineBasisData, basisDegree3Quantity) == 0x10, "NiBSplineBasisData layout");
+static_assert(offsetof(NiBSplineBasisData, basisDegree3LastTime) == 0x24, "NiBSplineBasisData layout");
+static_assert(offsetof(NiBSplineBasisData, basisDegree3Min) == 0x28, "NiBSplineBasisData layout");
+static_assert(offsetof(NiBSplineBasisData, basisDegree3Max) == 0x2C, "NiBSplineBasisData layout");

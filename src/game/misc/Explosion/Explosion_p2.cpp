@@ -1021,7 +1021,7 @@ int* Explosion::GetAffectedLimbArray(TESObjectREFR* obj /* src: GUESS (medium) *
         CreateRefHandle(&tmp, obj);
         id = tmp;
     }
-    Struct_1407e8ad0_node* node = (Struct_1407e8ad0_node*)&this->firstTarget;  // src: GUESS (medium) list cursor, list at +0xc8
+    Struct_1407e8ad0_node* node = (Struct_1407e8ad0_node*)&this->targetList;  // src: GUESS (medium) list cursor, list at +0xc8
     while (node != 0) {
         if (node->unk08 == 0 && node->unk00 == 0) break;  // end-of-list sentinel
         int* entry = (int*)node->unk00;  // src: GUESS (medium) current list entry

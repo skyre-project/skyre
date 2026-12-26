@@ -14,15 +14,15 @@ struct DetectionManager {
     SKD_METHOD void* Construct_1407c5e00();             // sub_1407c5e00
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    void* unk00;                             // 00
+    void* detectionQueue;                    // 00  // src: FO4_PDB (confidence: high) DetectionManager::DetectionQueue (first array released and emptied by Clear in both games)
     unsigned char _pad_8[0x8];
     uint32_t unk10;                          // 10
     unsigned char _pad_14[0xC];
-    void* unk20;                             // 20
+    void* updatedDetectionStates;            // 20  // src: FO4_PDB (confidence: high) DetectionManager::UpdatedDetectionStates (second array released by Clear in both games, same offset in the run of three)
     unsigned char _pad_28[0x8];
     uint32_t unk30;                          // 30
     unsigned char _pad_34[0x4];
-    void* unk38;                             // 38
+    void* detectionStateCache;               // 38  // src: FO4_PDB (confidence: high) DetectionManager::DetectionStateCache (third array released by Clear in both games)
     unsigned char _pad_40[0x8];
     uint32_t unk48;                          // 48
 };

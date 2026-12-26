@@ -55,7 +55,7 @@ void Explosion__Manager::Add(TESObjectREFR* obj /* src: GUESS (high) */) {
         unsigned id;  // src: GUESS (medium) handle id resolved from obj
         TESObjectREFR_GetOrCreateRefHandle(&id, obj);
         if (id != BSUntypedPointerHandle_16_10_hNull) {
-            unsigned* arr = (unsigned*)&self->explosionHandles;  // src: GUESS (medium) dword array base [retyped arr -> unsigned*: GUESS (confidence: low), read off the code]
+            unsigned* arr = (unsigned*)&self->listData;  // src: GUESS (medium) dword array base [retyped arr -> unsigned*: GUESS (confidence: low), read off the code]
             int found = -1;  // src: GUESS (low) index of id in arr, -1 when absent
             unsigned i = 0;  // src: GUESS (low) scan index
             unsigned n = self->explosionCount;  // src: GUESS (medium) array size
@@ -96,7 +96,7 @@ int Explosion__Manager::Update(float f /* src: GUESS (low) */) {
         int moveCount;  // src: GUESS (high) (elements to shift, capped at 1)
         Explosion* obj;  // src: GUESS (medium) (object fetched from the array)
         elem = 0;
-        BSPointerHandleManager_GetSmartPointer(ARRAY_ELEMENT(int, self->explosionHandles, idx), (long long*)&elem);
+        BSPointerHandleManager_GetSmartPointer(ARRAY_ELEMENT(int, self->listData, idx), (long long*)&elem);
         obj = (Explosion*)elem;
         if (obj) {
             flags = obj->formFlags;
@@ -115,7 +115,7 @@ int Explosion__Manager::Update(float f /* src: GUESS (low) */) {
         count = self->explosionCount;
         remaining = count - idx - 1;
         moveCount = remaining < 1 ? (int)remaining : 1;
-        BSTArrayBase_MoveItems(&self->explosionCount, (char*)self->explosionHandles, idx, count - moveCount, moveCount, 4);
+        BSTArrayBase_MoveItems(&self->explosionCount, (char*)self->listData, idx, count - moveCount, moveCount, 4);
         --self->explosionCount;
         --idx;
     LABEL_11:

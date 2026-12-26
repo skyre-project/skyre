@@ -480,12 +480,12 @@ LockpickingMenu* LockpickingMenu::Construct() {
     ((Struct_14094ce20_self*)self)->unkF6 = 0;
     *(uint64_t*)&self->unkF8 = 0;
 
-    *(uint32_t*)&self->pickTensionSound = BSSoundHandle_NullHandle;
+    *(uint32_t*)&self->pickTensionSoundHandle = BSSoundHandle_NullHandle;
     *(uint8_t*)&self->unk104 = g_PlayerCharacter_flag_3;
-    *(uint32_t*)&self->unk108 = g_PlayerCharacter_int;
+    *(uint32_t*)&self->pickTensionSoundHandleState = g_PlayerCharacter_int;
     *(uint64_t*)&self->sweetSpotCenter = 0;
-    *(uint64_t*)&self->partialPickWidth = 0;
-    *(uint32_t*)&self->is3DInitialized = 0;
+    *(uint64_t*)&self->partialPickLength = 0;
+    *(uint32_t*)&self->modelsInit = 0;
     *(uint16_t*)&self->tutorialMenuOpening = 0;
     self->isTopMenu = 1;
 
@@ -527,10 +527,10 @@ LockpickingMenu* LockpickingMenu::Construct() {
         if (snd) {
             Obj140ccb320* sndObj = (Obj140ccb320*)&static_cast<BSISoundDescriptor&>(*snd);  // src: GUESS (medium)
             BSAudioManager* mgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
-            mgr->GetSoundHandle((int*)&self->pickTensionSound, sndObj, 0);
+            mgr->GetSoundHandle((int*)&self->pickTensionSoundHandle, sndObj, 0);
             TESForm* cat = BGSDefaultObjectManager_GetDefaultObject(0x97);  // src: GUESS (medium)
             BSISoundOutputModel* catObj = (BSISoundOutputModel*)(cat ? ((char*)((Struct_14094ce20_cat*)cat)->unk20) : nullptr);  // src: GUESS (medium)
-            BSSoundHandle_SetOutputModel((int*)&self->pickTensionSound, catObj);
+            BSSoundHandle_SetOutputModel((int*)&self->pickTensionSoundHandle, catObj);
         }
 
         sub_1403ccde0(&((UI*)UI_pInstance)->sinks, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*self));
@@ -561,7 +561,7 @@ unsigned int LockpickingMenu::ProcessMessage_14094d350(UIMessage* message /* src
                 LockpickingMenu_CreateSweetSpot((char*)this);
             }
         } else {
-            if (*(unsigned char*)&this->is3DInitialized == 0 &&
+            if (*(unsigned char*)&this->modelsInit == 0 &&
                 GetCurrentThreadId() == appMain->threadID) {
                 this->Init3DElements();
                 this->SendLockInfoToMenu();
@@ -572,7 +572,7 @@ unsigned int LockpickingMenu::ProcessMessage_14094d350(UIMessage* message /* src
             if (*(unsigned char*)&this->tutorialMenuOpening != 0)
                 *(char*)&this->tutorialMenuOpening = 0;
             LockpickingMenu_UpdateAnimations((char*)this);
-            if (*(unsigned char*)&this->isTurningLock == 0 &&
+            if (*(unsigned char*)&this->turningLock == 0 &&
                 this->lockAngle != 0.0f &&
                 uiUnlockDoorDelayTimer == 0) {
                 float scaledValue = fLockRotationSpeed_Interface * kFloat_Neg2;  // src: GUESS (low)
@@ -592,9 +592,9 @@ unsigned int LockpickingMenu::ProcessMessage_14094d350(UIMessage* message /* src
             if (*(unsigned char*)&this->isTopMenu != 0)
                 goto DONE;
         LABEL_30:
-            if (*(unsigned char*)&this->isTurningLock != 0) {
-                BSSoundHandle_Stop((int*)&this->pickTensionSound);
-                *(char*)&this->isTurningLock = 0;
+            if (*(unsigned char*)&this->turningLock != 0) {
+                BSSoundHandle_Stop((int*)&this->pickTensionSoundHandle);
+                *(char*)&this->turningLock = 0;
                 Rumble_ModifyContinuous(dword_1420baf5c, 0.0f);
                 Rumble_ModifyContinuous(dword_1420baf58, 0.0f);
             }
@@ -816,11 +816,11 @@ void LockpickingMenu::CreateSweetSpot() {
     float fperkBonuses /* name src: FO4_PDB */ = 1.0f;
     BGSEntryPoint_HandleEntryPoint(0x3B, (*(Obj**)&g_pPlayer), LockpickingMenu_pLockTarget_S, &fperkBonuses);
 
-    unsigned int lockLevel = this->picksBrokenOnLock;
-    this->sweetSpotWidth = GamePlayFormulas_GetSweetSpotAngle(skill, (*(unsigned int*)&LockpickingMenu_eLockLevel_S), lockLevel, fperkBonuses);
-    this->partialPickWidth = GamePlayFormulas_GetPartialPickAngle(skill, (*(unsigned int*)&LockpickingMenu_eLockLevel_S));
+    unsigned int lockLevel = this->picksBroken;
+    this->sweetSpotLength = GamePlayFormulas_GetSweetSpotAngle(skill, (*(unsigned int*)&LockpickingMenu_eLockLevel_S), lockLevel, fperkBonuses);
+    this->partialPickLength = GamePlayFormulas_GetPartialPickAngle(skill, (*(unsigned int*)&LockpickingMenu_eLockLevel_S));
 
-    float halfSweet = this->sweetSpotWidth * 0.5f;
+    float halfSweet = this->sweetSpotLength * 0.5f;
     float maxAngle = fPickMaxAngle;
     float minBound = halfSweet - maxAngle;
     float maxBound = maxAngle - halfSweet;
@@ -842,7 +842,7 @@ void LockpickingMenu::CreateSweetSpot() {
             ((hi - lo) * static_cast<float>(static_cast<int64_t>(r2)) * 2.3283064365386963e-10f) + lo;
     }
 
-    this->pickBreakSeconds = GamePlayFormulas_GetPickBreakSeconds(skill, (*(unsigned int*)&LockpickingMenu_eLockLevel_S), 1.0f);
+    this->pickBreakSecs = GamePlayFormulas_GetPickBreakSeconds(skill, (*(unsigned int*)&LockpickingMenu_eLockLevel_S), 1.0f);
 
     FxResponseArgs3 resp;
     {
@@ -851,11 +851,11 @@ void LockpickingMenu::CreateSweetSpot() {
         v0.AssignTo(resp.args[1]);
     }
     {
-        GFxValueTemp v1(static_cast<double>(this->sweetSpotWidth));
+        GFxValueTemp v1(static_cast<double>(this->sweetSpotLength));
         resp.Add(v1);
     }
     {
-        GFxValueTemp v2(static_cast<double>(this->partialPickWidth));
+        GFxValueTemp v2(static_cast<double>(this->partialPickLength));
         resp.Add(v2);
     }
 

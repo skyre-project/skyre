@@ -31,7 +31,7 @@ struct CombatPathBuilderOpen : public CombatPathBuilder {
 
     // flat union member was: const CombatPathBuilderOpen_vtbl* vtbl;       // classhdr: vtable access
 
-    CombatPathingRequest* rayCastPath;        // 50  (retail code: CombatPathingRequest)  // src: GUESS (confidence: medium) (built as a ray cast path object and polled for the ray cast result)
+    CombatPathingRequest* rayCastPathRequest; // 50  (retail code: CombatPathingRequest)  // src: FO4_PDB (confidence: high) CombatPathBuilderOpen::RayCastPath.spRequest (receives a counted copy of the builder request in the constructor)
     uint8_t unk58[48];                        // 58  std::uint8_t [0x30]
     uint8_t unk88[56];                        // 88  std::uint8_t [0x38]
     clib::BSTArray<void> knownPlaces;         // C0  BSTArray<void>  // src: GUESS (confidence: medium) (path locations turned into nodes by the step that adds known places)
@@ -48,10 +48,10 @@ static_assert(sizeof(CombatPathBuilderOpen) == 0xD8, "CombatPathBuilderOpen layo
 static_assert(offsetof(CombatPathBuilderOpen, request) == 0x08, "CombatPathBuilderOpen layout");
 static_assert(offsetof(CombatPathBuilderOpen, solution) == 0x10, "CombatPathBuilderOpen layout");
 static_assert(offsetof(CombatPathBuilderOpen, startLocation) == 0x18, "CombatPathBuilderOpen layout");
-static_assert(offsetof(CombatPathBuilderOpen, connectedNavmesh) == 0x28, "CombatPathBuilderOpen layout");
+static_assert(offsetof(CombatPathBuilderOpen, startLocationNavMesh) == 0x28, "CombatPathBuilderOpen layout");
 static_assert(offsetof(CombatPathBuilderOpen, state) == 0x48, "CombatPathBuilderOpen layout");
 static_assert(offsetof(CombatPathBuilderOpen, stage) == 0x4C, "CombatPathBuilderOpen layout");
-static_assert(offsetof(CombatPathBuilderOpen, rayCastPath) == 0x50, "CombatPathBuilderOpen layout");
+static_assert(offsetof(CombatPathBuilderOpen, rayCastPathRequest) == 0x50, "CombatPathBuilderOpen layout");
 static_assert(offsetof(CombatPathBuilderOpen, unk58) == 0x58, "CombatPathBuilderOpen layout");
 static_assert(offsetof(CombatPathBuilderOpen, unk88) == 0x88, "CombatPathBuilderOpen layout");
 static_assert(offsetof(CombatPathBuilderOpen, knownPlaces) == 0xC0, "CombatPathBuilderOpen layout");

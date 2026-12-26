@@ -1822,7 +1822,7 @@ unsigned char AIProcess::PerformInstantInteractionAnimationIfQueued(Actor* targe
         void* guardHandle = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(&dispatcher->occupiedFurniture, (char**)&ref);
         ((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)(&guardHandle, (volatile unsigned long*)&this->middleHigh->lock);
-        ((Struct_1406f2910_data*)this->middleHigh->animationSets.data)->unk80 = 0;
+        ((Struct_1406f2910_data*)this->middleHigh->subGraphHandles.data)->unk80 = 0;
         unsigned* lockObj = (unsigned*)guardHandle;  // src: GUESS (medium)
         if (lockObj) {
             // release the recursive lock if this thread owns it
@@ -1882,7 +1882,7 @@ bool AIProcess::IsWeaponAnimationChangeNecessary(bool skipIdCheck /* src: GUESS 
     if (owner) {
         LockGuard ownerLock;  // src: GUESS (medium)
         ((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)(&ownerLock.lockSlot, (volatile unsigned long*)&owner->lock);
-        if (((Struct_MiddleHighProcessData_unk1B8_data*)(((MiddleHighProcessData*)this->middleHigh)->animationSets.data))->unk38) {
+        if (((Struct_MiddleHighProcessData_unk1B8_data*)(((MiddleHighProcessData*)this->middleHigh)->subGraphHandles.data))->unk38) {
             unsigned long long idA = AIProcess_GetEquippedLeftHand((char*)this);  // src: GUESS (low)
             short idA16 = BGSEquipType_GetEquipTypeID((char*)idA);  // src: GUESS (low)
             unsigned long long idB = AIProcess_GetEquippedRightHand((char*)this);  // src: GUESS (low)
@@ -1915,7 +1915,7 @@ bool AIProcess::RequestLoadAnimationsForWeaponChange(Actor* target /* src: GUESS
     LockGuard_1406f2c20 guard((volatile unsigned long*)&((MiddleHighProcessData*)this->middleHigh)->lock);
 
     MiddleHighProcessData* state = this->middleHigh;  // src: GUESS (medium) view state
-    Struct_1406f2c20_renderData* renderData = (Struct_1406f2c20_renderData*)state->animationSets.data;  // src: GUESS (medium) render data block
+    Struct_1406f2c20_renderData* renderData = (Struct_1406f2c20_renderData*)state->subGraphHandles.data;  // src: GUESS (medium) render data block
     int hasLiveTarget = renderData->unk58;  // src: GUESS (medium) nonzero when a target is live
 
     if (hasLiveTarget || renderData->unk40) {
@@ -1926,7 +1926,7 @@ bool AIProcess::RequestLoadAnimationsForWeaponChange(Actor* target /* src: GUESS
         Opaque_1406f2c20_oldTarget* oldTarget = (Opaque_1406f2c20_oldTarget*)renderData->unk40;  // src: GUESS (medium) current render target
         if (oldTarget && !hasLiveTarget) {
             AnimationFileManagerSingleton_CancelRequest(g_pAnimationFileManagerSingleton, oldTarget);
-            ((Struct_MiddleHighProcessData_unk1B8_data*)(((MiddleHighProcessData*)this->middleHigh)->animationSets.data))->unk40 = nullptr;
+            ((Struct_MiddleHighProcessData_unk1B8_data*)(((MiddleHighProcessData*)this->middleHigh)->subGraphHandles.data))->unk40 = nullptr;
             MiddleHighProcessData* view = this->middleHigh;  // src: GUESS (medium) view state
             RefObj* oldRef = (RefObj*)view->weaponAnimationCallback;  // src: GUESS (medium) held reference
             if (oldRef) {
@@ -1940,7 +1940,7 @@ bool AIProcess::RequestLoadAnimationsForWeaponChange(Actor* target /* src: GUESS
         }
     }
 
-    RefObj* newRef = (RefObj*)new Helper0x28((char*)this, (void*)target, (char*)((MiddleHighProcessData*)this->middleHigh)->animationSets.data + 0x40);  // src: GUESS (medium) new held reference
+    RefObj* newRef = (RefObj*)new Helper0x28((char*)this, (void*)target, (char*)((MiddleHighProcessData*)this->middleHigh)->subGraphHandles.data + 0x40);  // src: GUESS (medium) new held reference
     MiddleHighProcessData* view2 = this->middleHigh;  // src: GUESS (medium) view state
     RefObj* prevRef = (RefObj*)view2->weaponAnimationCallback;  // src: GUESS (medium) previously held reference
     if (newRef != prevRef) {
@@ -1955,11 +1955,11 @@ bool AIProcess::RequestLoadAnimationsForWeaponChange(Actor* target /* src: GUESS
 
     int flags = 2;  // src: GUESS (low) creation flags passed by address
     MiddleHighProcessData* view3 = this->middleHigh;  // src: GUESS (medium) view state
-    Struct_1406f2c20_renderData2* renderData2 = (Struct_1406f2c20_renderData2*)view3->animationSets.data;  // src: GUESS (medium) render data block
+    Struct_1406f2c20_renderData2* renderData2 = (Struct_1406f2c20_renderData2*)view3->subGraphHandles.data;  // src: GUESS (medium) render data block
     renderData2->unk40 = RequestWeaponAnimationChange_1f500(target, renderFlag, w, h, &flags, view3->weaponAnimationCallback, view3);
 
     MiddleHighProcessData* view4 = this->middleHigh;  // src: GUESS (medium) view state
-    if (((Struct_1406f2c20_data*)view4->animationSets.data)->unk40) {
+    if (((Struct_1406f2c20_data*)view4->subGraphHandles.data)->unk40) {
         view4->requestedLeftHandEquipType = w;
         ((MiddleHighProcessData*)this->middleHigh)->requestedRightHandEquipType = h;
     } else {
@@ -1990,7 +1990,7 @@ void AIProcess::ClearUnusedWeaponAnimationSet(bool resetSlots /* src: GUESS (med
             if (mhCur->requestedLeftHandEquipType == (unsigned short)BGSEquipType_GetEquipTypeID((char*)pkgA) && (mhCur = this->middleHigh,
                                                                                               (unsigned long long)0 == 0 &&
                                                                                                   mhCur->requestedRightHandEquipType == (unsigned short)BGSEquipType_GetEquipTypeID((char*)AIProcess_GetEquippedRightHand((char*)this)))) {
-                Struct_1406f2ed0_stateBlock* stateBlock = (Struct_1406f2ed0_stateBlock*)mhCur->animationSets.data;  // src: GUESS (medium)
+                Struct_1406f2ed0_stateBlock* stateBlock = (Struct_1406f2ed0_stateBlock*)mhCur->subGraphHandles.data;  // src: GUESS (medium)
                 int swapA = stateBlock->unk58;  // src: GUESS (low)
                 stateBlock->unk58 = stateBlock->unk38;
                 stateBlock->unk38 = swapA;
@@ -2003,17 +2003,17 @@ void AIProcess::ClearUnusedWeaponAnimationSet(bool resetSlots /* src: GUESS (med
                 ((MiddleHighProcessData*)this->middleHigh)->loadedLeftHandEquipType = ((MiddleHighProcessData*)this->middleHigh)->requestedLeftHandEquipType;
                 ((MiddleHighProcessData*)this->middleHigh)->loadedRightHandEquipType = ((MiddleHighProcessData*)this->middleHigh)->requestedRightHandEquipType;
             } else {
-                Struct_1406f2ed0_stateBlock2* stateBlock2 = (Struct_1406f2ed0_stateBlock2*)mhCur->animationSets.data;  // src: GUESS (medium)
+                Struct_1406f2ed0_stateBlock2* stateBlock2 = (Struct_1406f2ed0_stateBlock2*)mhCur->subGraphHandles.data;  // src: GUESS (medium)
                 if (stateBlock2->unk58 == 0) {
                     Opaque_1406f2ed0_lockedAction* lockedAction = (Opaque_1406f2ed0_lockedAction*)stateBlock2->unk40;  // src: GUESS (low)
                     if (lockedAction)
                         AnimationFileManagerSingleton_CancelRequest((char*)(*(void**)&g_pAnimationFileManagerSingleton), lockedAction);
                 }
             }
-            *(unsigned long long*)&((Struct_MiddleHighProcessData_unk1B8_data*)(((MiddleHighProcessData*)this->middleHigh)->animationSets.data))->unk40 = 0;
+            *(unsigned long long*)&((Struct_MiddleHighProcessData_unk1B8_data*)(((MiddleHighProcessData*)this->middleHigh)->subGraphHandles.data))->unk40 = 0;
             if (resetSlots) {
                 MiddleHighProcessData* mhReload = this->middleHigh;  // src: GUESS (medium)
-                Struct_1406f2ed0_stateBlock3* stateBlock3 = (Struct_1406f2ed0_stateBlock3*)mhReload->animationSets.data;  // src: GUESS (medium)
+                Struct_1406f2ed0_stateBlock3* stateBlock3 = (Struct_1406f2ed0_stateBlock3*)mhReload->subGraphHandles.data;  // src: GUESS (medium)
                 int swapC = stateBlock3->unk58;  // src: GUESS (low)
                 stateBlock3->unk58 = mhReload->subGraphIdleManagerRootA.size;
                 mhReload->subGraphIdleManagerRootA.size = swapC;
@@ -2025,7 +2025,7 @@ void AIProcess::ClearUnusedWeaponAnimationSet(bool resetSlots /* src: GUESS (med
                 mhReload->subGraphIdleManagerRootA.data = swapQ;
                 *(float*)&((MiddleHighProcessData*)this->middleHigh)->weaponChangeClearTime = fWeaponChangeClearTime_Animation;
             }
-            ReturnObjectArrayToPool((char*)((MiddleHighProcessData*)this->middleHigh)->animationSets.data + 0x48, 1);
+            ReturnObjectArrayToPool((char*)((MiddleHighProcessData*)this->middleHigh)->subGraphHandles.data + 0x48, 1);
             MiddleHighProcessData* mhFinal = this->middleHigh;  // src: GUESS (medium)
             WeaponAnimationLoadedCallback* oldPtr = (WeaponAnimationLoadedCallback*)mhFinal->weaponAnimationCallback;  // src: GUESS (medium) [retyped oldPtr -> WeaponAnimationLoadedCallback: GUESS (confidence: medium), read off the code]
             if (oldPtr) {

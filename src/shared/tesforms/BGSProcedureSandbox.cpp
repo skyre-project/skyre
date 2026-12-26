@@ -419,9 +419,9 @@ L11:
     }
 L13:
     BGSVisitProceduresInitActorLocation_SetInitialLocation((char*)outRec, (char*)rec->location);
-    outRec->shouldRandomizeLocation = 1;
-    ret = (rec->unkAF[0]);
-    outRec->unk1D = ret;
+    outRec->randomizeLocationInInterior = 1;
+    ret = (rec->wanderPreferred[0]);
+    outRec->preferredTrisOnly = ret;
 L14:
     if (tempObj) {
         unsigned remaining = (unsigned)_InterlockedExchangeAdd(&tempObj->unk28, -1) - 1;  // src: GUESS (medium)

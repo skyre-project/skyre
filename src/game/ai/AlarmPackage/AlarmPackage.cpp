@@ -171,18 +171,18 @@ void** AlarmPackage::Destruct() {
         Struct_1407b7ee0_node* node;  // src: GUESS (medium) list node being freed
         AlarmEntryNode* head;  // src: GUESS (medium) current list head reloaded each pass
         void** nextPtr;  // src: GUESS (medium) link field inside the node
-        for (node = (Struct_1407b7ee0_node*)(*(void**)&this->nextCrimeNode); node; *(void**)& this->nextCrimeNode = node) {
+        for (node = (Struct_1407b7ee0_node*)(*(void**)&this->crimesNext); node; *(void**)& this->crimesNext = node) {
             nextPtr = (void**)&node->unk08;
             node = (Struct_1407b7ee0_node*)*nextPtr;
             *nextPtr = 0;
-            head = this->nextCrimeNode;
+            head = this->crimesNext;
             if (head) {
                 FreeIntrusiveNodeList((void**)head);
                 operator_delete_sized(head, 0x10);
             }
         }
-        this->firstCrime = 0;
-        FreeIntrusiveNodeList((void**)&this->firstCrime);
+        this->crimes = 0;
+        FreeIntrusiveNodeList((void**)&this->crimes);
     } catch (...) {
         throw;
     }
@@ -194,44 +194,44 @@ void** AlarmPackage::Destruct() {
 long long AlarmPackage::Copy(void* other /* src: GUESS (medium) */) {
     SKD_FN(1407b7fa0);
     TESForm_Copy();
-    AlarmEntryNode* cur = this->nextCrimeNode;  // src: GUESS (medium)
+    AlarmEntryNode* cur = this->crimesNext;  // src: GUESS (medium)
     while (cur) {
         char** nextLink = (char**)&cur->next;  // src: GUESS (medium)
         cur = (AlarmEntryNode*)*nextLink;
         *nextLink = 0;
-        AlarmEntryNode* entry = this->nextCrimeNode;  // src: GUESS (medium)
+        AlarmEntryNode* entry = this->crimesNext;  // src: GUESS (medium)
         if (entry) {
             BSSimpleList_RemoveAll_7f600((char*)entry, 0, 0);
             operator_delete_sized(entry, 0x10);
         }
-        this->nextCrimeNode = cur;
+        this->crimesNext = cur;
     }
-    this->firstCrime = 0;
+    this->crimes = 0;
     long long result = 0;
     AlarmPackage* castResult = (AlarmPackage*)RTDynamicCast_a97da(other, 0, TESForm_TypeDescriptor, AlarmPackage_TypeDescriptor, 0);  // src: GUESS (medium)
     if (castResult) {
-        Struct_1407b7fa0_node* node = (Struct_1407b7fa0_node*)&castResult->firstCrime;  // src: GUESS (medium)
+        Struct_1407b7fa0_node* node = (Struct_1407b7fa0_node*)&castResult->crimes;  // src: GUESS (medium)
         if (node && node->unk00) {
             do {
                 result = node->unk00;
                 if (!result)
                     break;
-                if (this->firstCrime) {
+                if (this->crimes) {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                     Struct_1407b7fa0_newNode* rawMem = (Struct_1407b7fa0_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
                     Struct_1407b7fa0_newNode* newNode = rawMem;  // src: GUESS (low)
                     if (rawMem) {
-                        newNode->unk00 = this->firstCrime;
+                        newNode->unk00 = this->crimes;
                         newNode->unk08 = 0;
                     } else {
                         newNode = nullptr;
                     }
-                    newNode->unk08 = (unsigned long long)this->nextCrimeNode;
-                    *(void**)&this->nextCrimeNode = newNode;
+                    newNode->unk08 = (unsigned long long)this->crimesNext;
+                    *(void**)&this->crimesNext = newNode;
                     result = node->unk00;
                 }
-                this->firstCrime = result;
+                this->crimes = result;
                 node = (Struct_1407b7fa0_node*)node->unk08;
             } while (node);
         }
@@ -248,8 +248,8 @@ void AlarmPackage::SaveGame(BGSSaveFormBuffer* buf /* src: GUESS (high) */) {
     unsigned countOffset;  // src: GUESS (medium) buffer offset of the count field
     this->TESPackage::SaveGame(buf);
     count = 0;
-    // list head lives in the firstCrime field of AlarmPackage
-    link = (Struct_1407b8300_link*)&this->firstCrime;
+    // list head lives in the crimes field of AlarmPackage
+    link = (Struct_1407b8300_link*)&this->crimes;
     countOffset = buf->StartVariableSizedValue();
     if (link) {
         do {
@@ -285,22 +285,22 @@ void AlarmPackage::LoadGame(BGSLoadFormBuffer* stream /* src: GUESS (medium) */)
             stream->LoadDataEndian(&word, 2);
             Struct_14074cec0* node = (Struct_14074cec0*)ProcessLists_GetCrimeByIndex(ProcessLists_pInstance, (char)*(char*)&slot, word);  // src: GUESS (medium)
             if (node) {
-                if (this->firstCrime) {
+                if (this->crimes) {
                     // Lazily initialise the global pool before the first allocation.
                     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
                     AlarmEntryNode* newNode = (AlarmEntryNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
                     slot = newNode;
                     if (newNode) {
-                        newNode->crime = (void*)this->firstCrime;
+                        newNode->crime = (void*)this->crimes;
                         newNode->next = 0;
                     } else {
                         newNode = nullptr;
                     }
-                    newNode->next = this->nextCrimeNode;
-                    this->nextCrimeNode = newNode;
+                    newNode->next = this->crimesNext;
+                    this->crimesNext = newNode;
                 }
-                *(void**)&this->firstCrime = node;
+                *(void**)&this->crimes = node;
             }
             --remaining;
         } while (remaining);
@@ -312,7 +312,7 @@ void AlarmPackage::LoadGame(BGSLoadFormBuffer* stream /* src: GUESS (medium) */)
 // Searches embedded singly-linked list at +0xE0 for a2.
 bool AlarmPackage::IsCrimeInList(Struct_14074cec0* a2) {
     SKD_FN(1407b82d0);
-    ListNode* volatile head = reinterpret_cast<ListNode*>((char*)&this->firstCrime);
+    ListNode* volatile head = reinterpret_cast<ListNode*>((char*)&this->crimes);
     ListNode* cur = head;
     while (cur) {
         if (cur->item == a2)

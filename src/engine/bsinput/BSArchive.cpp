@@ -21,7 +21,7 @@ char BSArchive::IsFileEntryInArchive(u64 addr /* src: GUESS (medium) address bei
     u64 idx = 0;  // src: GUESS (medium) current range index
     if (!rangeCount)
         return 0;
-    Range* ranges = (Range*)self->folders;  // src: GUESS (medium) range record array
+    Range* ranges = (Range*)self->directories;  // src: GUESS (medium) range record array
     while (true) {
         u64 base = ranges[idx].base;  // src: GUESS (confidence: low) (read off the code: base -> u64)
         if (addr >= base && addr < base + 0x10ull * ranges[idx].count)
