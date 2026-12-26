@@ -20,16 +20,11 @@
 #include "types/TESBoundObject.h"
 #include "types/ActorValueOwner.h"
 #include "global_names.h"  // global names
-#include "types/InventoryChangesListNode.h"
-#include "types/InventoryEntryNode.h"
 #include "types/BGSOutfit.h"
 #include "types/TESContainer.h"
 #include "types/InventoryChangesEntry.h"
 #include "types/AIProcess.h"
 #include "types/TESPackage.h"
-#include "types/InventoryChangesEntryGroup.h"
-#include "types/InventoryChangesEntryNode.h"
-#include "types/InventoryChangesList.h"
 #include "types/BGSBipedObjectForm.h"
 #include <new>
 #include "types/BSHandleRefObject.h"
@@ -2083,30 +2078,30 @@ float InventoryChanges::ComputeItemConditionScale(float value /* src: GUESS (low
 // (sub_1401648f0) and call sub_1406b2570(ctx, first).
 void InventoryChanges::WearOutfit(BGSOutfit* keyOwner /* src: GUESS (medium) */, Actor* ctx /* src: GUESS (medium) */) {
     SKD_FN(140233fd0);
-    InventoryChangesListNode* outerNode = (InventoryChangesListNode*)this->entryList;  // src: GUESS (medium)
+    clib::BSSimpleList<InventoryEntryData*>* outerNode = this->entryList;  // src: GUESS (medium)
     while (true) {
         if (outerNode == nullptr) {
             return;
         }
-        if (outerNode->next == nullptr && outerNode->entry == nullptr) {
+        if (outerNode->next == nullptr && outerNode->item == nullptr) {
             return;
         }
-        InventoryEntryNode* innerHead = outerNode->entry;  // src: GUESS (medium)
+        InventoryEntryData* innerHead = outerNode->item;  // src: GUESS (medium)
         if (innerHead == nullptr) {
             return;
         }
-        InventoryEntryNode* innerNode = innerHead->next;  // src: GUESS (medium)
-        while (innerNode != nullptr && innerNode->payload != nullptr) {
-            BaseExtraList* entry = (BaseExtraList*)(innerNode->payload);  // src: GUESS (medium)
+        clib::BSSimpleList<ExtraDataList*>* innerNode = innerHead->extraLists;  // src: GUESS (medium)
+        while (innerNode != nullptr && innerNode->item != nullptr) {
+            BaseExtraList* entry = (BaseExtraList*)(innerNode->item);  // src: GUESS (medium)
             if (BaseExtraList_GetExtraByType_0x8e(entry) != nullptr) {
                 int key = keyOwner->formID;  // src: GUESS (medium)
                 Struct_140233fd0_entryRecord* entryRecord = (Struct_140233fd0_entryRecord*)BaseExtraList_GetExtraByType_0x8e(entry);  // src: GUESS (medium)
                 if (entryRecord->unk10 == key) {
                     bool otherFlagged = false;  // src: GUESS (medium)
                     // scan for another entry flagged by BaseExtraList::IsWorn
-                    for (InventoryEntryNode* scanNode = innerHead->next; scanNode != nullptr && scanNode->payload != nullptr;  // src: GUESS (medium)
+                    for (clib::BSSimpleList<ExtraDataList*>* scanNode = innerHead->extraLists; scanNode != nullptr && scanNode->item != nullptr;  // src: GUESS (medium)
                          scanNode = scanNode->next) {
-                        if (((bool (*)(void* o, char a, char b))ExtraDataList_IsWorn)(scanNode->payload, true, 0) != 0) {
+                        if (((bool (*)(void* o, char a, char b))ExtraDataList_IsWorn)(scanNode->item, true, 0) != 0) {
                             otherFlagged = true;
                             break;
                         }
@@ -2120,7 +2115,7 @@ void InventoryChanges::WearOutfit(BGSOutfit* keyOwner /* src: GUESS (medium) */,
                         equipArgs.p18 = 0;
                         equipArgs.f20 = 0;
                         equipArgs.f24 = 0;
-                        ctx->EquipObject((TESForm*)innerHead->payload, (Struct_1406de920*)&equipArgs);
+                        ctx->EquipObject((TESForm*)innerHead->object, (Struct_1406de920*)&equipArgs);
                     }
                 }
             }
@@ -2366,14 +2361,14 @@ TESBoundObject* InventoryChanges::GetObjectbyPackObjType(int key, int* outCount)
 //   result record (0x18 head + 0x10 chain nodes) when found.
 long long* InventoryChanges::GetWornItem(int selector /* src: GUESS (medium) */, char strictFlag /* src: GUESS (low) */, char exactFlag /* src: GUESS (low) */, char forwardFlag /* src: GUESS (low) */) {
     SKD_FN(140236bb0);
-    InventoryChangesList* nodeList /* src: GUESS (medium) */ = (InventoryChangesList*)this;
+    InventoryChanges* nodeList /* src: GUESS (medium) */ = this;
     unsigned* tlsTag = (unsigned*)(*(long long*)(__readgsqword(0x58) +  // src: GUESS (low)
                                                  (unsigned long long)(unsigned long)_tls_index * 8) +
                                    0x768);  // src: GUESS (medium)
     unsigned savedTlsTag = *tlsTag;  // src: GUESS (medium)
     *tlsTag = 0x62;
 
-    InventoryChangesEntryNode* outer = nodeList->entryList;  // src: GUESS (low)
+    clib::BSSimpleList<InventoryEntryData*>* outer = nodeList->entryList;  // src: GUESS (low)
     long long* result;
     for (;;) {
         Struct_140236bb0_entry* entry = 0;  // src: GUESS (low)
@@ -2382,14 +2377,14 @@ long long* InventoryChanges::GetWornItem(int selector /* src: GUESS (medium) */,
             result = 0;
             goto done;
         }
-        InventoryChangesEntryGroup* chain = (InventoryChangesEntryGroup*)head->unk08;  // src: GUESS (low)
+        clib::BSSimpleList<ExtraDataList*>* chain = (clib::BSSimpleList<ExtraDataList*>*)head->unk08;  // src: GUESS (low)
         bool found = false;  // src: GUESS (low)
-        InventoryChangesEntryGroup* prev = chain;  // src: GUESS (low)
+        clib::BSSimpleList<ExtraDataList*>* prev = chain;  // src: GUESS (low)
         char hit = 0;  // src: GUESS (low)
         bool anyHit = false;  // src: GUESS (low)
-        while (prev != 0 && prev->unk00 != nullptr) {
-            hit = ((char (*)(long long))ExtraDataList_HasLeveledItem)((long long)prev->unk00);
-            prev = (InventoryChangesEntryGroup*)prev->unk08;
+        while (prev != 0 && prev->item != nullptr) {
+            hit = ((char (*)(long long))ExtraDataList_HasLeveledItem)((long long)prev->item);
+            prev = prev->next;
             if (hit != '\0') {
                 anyHit = true;
                 break;
@@ -2403,7 +2398,7 @@ long long* InventoryChanges::GetWornItem(int selector /* src: GUESS (medium) */,
         prev = 0;
         if (chain != 0) {
             do {
-                entry = (Struct_140236bb0_entry*)chain->unk00;
+                entry = (Struct_140236bb0_entry*)chain->item;
                 if (entry == 0) break;
                 if (found) goto insert;
                 if (((char (*)(long long, int, unsigned char))ExtraDataList_IsWorn)((long long)entry, 0, forwardFlag) != '\0') {
@@ -2432,34 +2427,34 @@ long long* InventoryChanges::GetWornItem(int selector /* src: GUESS (medium) */,
                             found = true;  // src: GUESS (low)
                     }
                 }
-                chain = (InventoryChangesEntryGroup*)chain->unk08;
-                prev = (InventoryChangesEntryGroup*)entry;
+                chain = chain->next;
+                prev = (clib::BSSimpleList<ExtraDataList*>*)entry;
             } while (chain != 0);
 
             if (found) {
             insert:
                 if (strictFlag == '\0' || ((Struct_140236bb0_unk00*)head->unk00)->unk1A == '\x1a') {
                     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    InventoryChangesEntryGroup* record = (InventoryChangesEntryGroup*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
+                    InventoryEntryData* record = (InventoryEntryData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
                     entry = 0;
                     if (record != 0) {
-                        record->unk00 = 0;
-                        record->unk08 = 0;
-                        record->unk10 = 0;
+                        record->object = 0;
+                        record->extraLists = 0;
+                        record->countDelta = 0;
                         entry = (Struct_140236bb0_entry*)record;
                     }
                     *(long long*)entry = head->unk00;
-                    head = (Struct_140236bb0_head*)(long long)((InventoryChangesEntryGroup*)entry)->unk08;
+                    head = (Struct_140236bb0_head*)(long long)((InventoryEntryData*)entry)->extraLists;
                     if (head == 0) {
                         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                         long long* newNode = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
                         head = 0;
                         if (newNode != 0) {
                             newNode[0] = 0;
-                            *(long long*)&((InventoryChangesEntryGroup*)newNode)->unk08 = 0;
+                            *(long long*)&((clib::BSSimpleList<ExtraDataList*>*)newNode)->next = 0;
                             head = (Struct_140236bb0_head*)newNode;
                         }
-                        *(long long*)&((InventoryChangesEntryGroup*)entry)->unk08 = (long long)head;
+                        *(long long*)&((InventoryEntryData*)entry)->extraLists = (long long)head;
                     }
                     if (prev != 0) {
                         if (head->unk00 != 0) {
@@ -2468,7 +2463,7 @@ long long* InventoryChanges::GetWornItem(int selector /* src: GUESS (medium) */,
                             Struct_140236bb0_newLink* newLink = 0;  // src: GUESS (low)
                             if (newNode != 0) {
                                 *newNode = head->unk00;
-                                *(long long*)&((InventoryChangesEntryGroup*)newNode)->unk08 = 0;
+                                *(long long*)&((clib::BSSimpleList<ExtraDataList*>*)newNode)->next = 0;
                                 newLink = (Struct_140236bb0_newLink*)newNode;
                             }
                             newLink->unk08 = head->unk08;

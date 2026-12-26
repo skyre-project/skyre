@@ -59,13 +59,13 @@
 #include "types/BGSEquipType.h"
 #include "types/Struct_14067d590.h"
 #include "types/Struct_1402e7ea0.h"
-#include "types/InventoryChangesList.h"
+#include "types/InventoryChanges.h"
 #include "types/Struct_140672e30.h"
 #include "types/ActorWornOutfitNode.h"
 #include "types/ActorOutfitItemNode.h"
 #include "types/Struct_140236bb0.h"
 #include "types/EquippedItemEntry.h"
-#include "types/InventoryEntryNode.h"
+#include "types/InventoryEntryData.h"
 #include "types/FleePackage.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/Struct_1406fc830.h"
@@ -97,7 +97,6 @@
 #include <windows.h>
 #include <math.h>
 #include <intrin.h>
-#include "types/InventoryChanges.h"
 #include "types/TESObjectWEAP.h"
 #include "types/PlayerCamera.h"
 #include "types/bhkRefObject.h"
@@ -133,7 +132,6 @@
 #include <xmmintrin.h>
 #include "types/TESFile.h"
 #include "types/TESNPC.h"
-#include "types/InventoryEntryData.h"
 #include "types/bhkCollisionObject.h"
 #include "types/bhkWorld.h"
 #include "types/hkpWorld.h"
@@ -4334,7 +4332,7 @@ extern "C" volatile long DAT_143242780;
 extern "C" void sub_140169b80(char* a1);
 extern "C" bool TESObjectREFR_HasExtraData93(char* a1);  // 140169bf0
 extern "C" void TESActorBaseData_SetFlagBit(char* self, unsigned int p2, char p3, char p4);  // 1401dd2c0
-extern "C" long long* InventoryChanges_GetWornItem(InventoryChangesList* nodeList, int selector, char strictFlag, char exactFlag, char forwardFlag);  // 140236bb0
+extern "C" long long* InventoryChanges_GetWornItem(InventoryChanges* nodeList, int selector, char strictFlag, char exactFlag, char forwardFlag);  // 140236bb0
 extern "C" void sub_14029b2b0(int a, unsigned b);
 extern "C" void TESObjectREFR_GetLocationRefType(char* a);  // 140301f50
 extern "C" bool IAnimationGraphManagerHolder_HasAnimationGraphManager(void* self);  // 140552eb0
@@ -5081,7 +5079,7 @@ struct ExtraRefraction {  // extra data of type 0x47
 
 // What the actor wears at one place of the body; a copy that the caller has to delete.
 __forceinline InventoryEntryData* FindEntryWornAt(Actor* actor, int place) {
-    InventoryChangesList* const inventory = (InventoryChangesList*)ExtraDataList_GetSeedIndex((BaseExtraList*)&actor->extraList);
+    InventoryChanges* const inventory = (InventoryChanges*)ExtraDataList_GetSeedIndex((BaseExtraList*)&actor->extraList);
     return (InventoryEntryData*)InventoryChanges_GetWornItem(inventory, place, 0, 0, 0);
 }
 
@@ -6100,7 +6098,7 @@ void Actor::AddWornOutfit(TESForm* form /* src: GUESS (high) */, char flag /* sr
     if (form == nullptr)
         return;
 
-    InventoryChangesList* nodeSet = (InventoryChangesList*)this->MakeInventoryChanges();  // src: GUESS (medium)
+    InventoryChanges* nodeSet = (InventoryChanges*)this->MakeInventoryChanges();  // src: GUESS (medium)
     int formIdKey = form->formID;  // src: GUESS (medium)
     ActorOutfitItemNode* bucket = (ActorOutfitItemNode*)nodeSet->entryList;  // src: GUESS (low)
     Actor* target = 0;  // src: GUESS (medium)
@@ -11080,11 +11078,11 @@ unsigned int Actor::MoveToHigh() {
             sub_14071fe60((char*)this->currentProcess);
             long long* inv = (long long*)ExtraDataList_GetSeedIndex((BaseExtraList*)&this->extraList);
             if (inv && level != 1) {
-                long long* item0 = InventoryChanges_GetWornItem((InventoryChangesList*)inv, 0x20, 0, 0, false);
+                long long* item0 = InventoryChanges_GetWornItem((InventoryChanges*)inv, 0x20, 0, 0, false);
                 if (item0) {
                     AIProcess_SetCurrentWeapon((long long)this->currentProcess, item0, 0, 0);
                 }
-                long long* item1 = InventoryChanges_GetWornItem((InventoryChangesList*)inv, 0x20, 0, 0, true);
+                long long* item1 = InventoryChanges_GetWornItem((InventoryChanges*)inv, 0x20, 0, 0, true);
                 if (item1) {
                     AIProcess_SetCurrentWeapon((long long)this->currentProcess, item1, 1, 0);
                 }
@@ -11157,7 +11155,7 @@ unsigned int Actor::MoveToHigh() {
                                 sub_1406ea1c0((char*)proc7, false);
                                 ProcessLists* mgr = ProcessLists_pInstance;
                                 unsigned int tmp62;
-                                unsigned* k = ((Actor*)this)->GetActorHandle(&tmp62);
+                                unsigned* k = this->GetActorHandle(&tmp62);
                                 mgr->RemoveReference(k, 0);
                                 sub_1406ea1c0((char*)proc7, true);
                             }
@@ -11201,9 +11199,9 @@ unsigned int Actor::MoveToHigh() {
             proc->FadeIn(this, 0);
             long long* inv = (long long*)ExtraDataList_GetSeedIndex((BaseExtraList*)&this->extraList);
             if (inv) {
-                long long* item0 = InventoryChanges_GetWornItem((InventoryChangesList*)inv, 0x20, 0, 0, false);
+                long long* item0 = InventoryChanges_GetWornItem((InventoryChanges*)inv, 0x20, 0, 0, false);
                 AIProcess_SetCurrentWeapon((long long)this->currentProcess, item0, 0, 0);
-                long long* item1 = InventoryChanges_GetWornItem((InventoryChangesList*)inv, 0x20, 0, 0, true);
+                long long* item1 = InventoryChanges_GetWornItem((InventoryChanges*)inv, 0x20, 0, 0, true);
                 AIProcess_SetCurrentWeapon((long long)this->currentProcess, item1, 1, 0);
             }
             if (!this->IsDead(0) &&
@@ -16405,7 +16403,7 @@ void Actor::RemoveCastScroll(TESBoundObject* handle /* src: GUESS (low) */, int 
   InventoryChanges* actorLookup = (InventoryChanges*)((void* (*)(char* a))TESObjectREFR_GetInventoryChanges)((char*)this);  // src: GUESS (low)
   if (!actorLookup)
     return;
-  InventoryEntryNode* spellEntry = (InventoryEntryNode*)actorLookup->GetObjectInList(handle, 1, 0);  // src: GUESS (low)
+  InventoryEntryData* spellEntry = (InventoryEntryData*)actorLookup->GetObjectInList(handle, 1, 0);  // src: GUESS (low)
   if (!spellEntry)
     return;
   BaseExtraList* handItemA = (BaseExtraList*)sub_140228e10((char*)spellEntry, 1);  // src: GUESS (low) (extra list of the entry worn in one hand)
@@ -16431,7 +16429,7 @@ L9:
   else
     extraParam = (BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot();
   BaseExtraList* selectedItem = useSecondHand ? handItemB : handItemA;  // src: GUESS (low)
-  ActorEquipManager_UnequipObject((Struct_1406de5c0*)ActorEquipManager_pInstance, this, (TESBoundObject*)spellEntry->payload, selectedItem, 1, (long long)extraParam, 0, 0, 1, 0, 0);
+  ActorEquipManager_UnequipObject((Struct_1406de5c0*)ActorEquipManager_pInstance, this, (TESBoundObject*)spellEntry->object, selectedItem, 1, (long long)extraParam, 0, 0, 1, 0, 0);
   // vtbl slot 056 is untyped (void*) in the header, so the call stays cast-through
   ((void (*)(char*, char*, long long, long long, int, long long, long long, long long, long long))(*(const TESObjectREFR_vtbl**)this)->RemoveItem)((char*)this, &unusedBuf, (long long)handle, 1, 0, 0, 0, 0, 0);
 }
@@ -17346,7 +17344,7 @@ void Actor::UpdateMountedState(char** targetRef /* src: GUESS (medium) */) {
     }
 
     PlayerCamera* player = (PlayerCamera*)PlayerCamera_pInstance;
-    if (*((Actor*)this)->GetActorHandle(&handleBuf3) == player->cameraTarget) {
+    if (*this->GetActorHandle(&handleBuf3) == player->cameraTarget) {
         PlayerCamera_StartHorseMode(PlayerCamera_pInstance, targetRef);
         ((void (*)(char* a))sub_140cefb30)(((char*)ControlMap_pInstance));
     }

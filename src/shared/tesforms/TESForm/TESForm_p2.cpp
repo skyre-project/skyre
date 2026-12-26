@@ -20,8 +20,7 @@
 #include <stdint.h>
 #include "types/InventoryUtils__ItemFilter.h"
 #include "types/InventoryChanges.h"
-#include "types/InventoryChangesListNode.h"
-#include "types/InventoryEntryNode.h"
+#include "types/InventoryEntryData.h"
 #include "types/TESContainer.h"
 #include "types/PlayerCharacter.h"
 #include <math.h>
@@ -1241,19 +1240,19 @@ int TESForm::ComputeFilteredMatchWeight(InventoryChanges* args /* src: GUESS (me
     } else {
         result = 0;
     }
-    InventoryChangesListNode* node = (InventoryChangesListNode*)args->entryList;  // src: GUESS (medium)
+    clib::BSSimpleList<InventoryEntryData*>* node = (clib::BSSimpleList<InventoryEntryData*>*)args->entryList;  // src: GUESS (medium)
     bool searching = true;  // src: GUESS (medium)
     // walk the list until an entry whose first field equals key
     for (;;) {
         if (!node) return result;
         if (!searching) break;
-        InventoryEntryNode* entry = node->entry;  // src: GUESS (medium)
-        if (entry && entry->payload == (void*)this)
+        InventoryEntryData* entry = node->item;  // src: GUESS (medium)
+        if (entry && entry->object == (void*)this)
             searching = false;
         else
             node = node->next;  // src: GUESS (low)
     }
-    InventoryEntryNode* match = node->entry;  // src: GUESS (medium)
+    InventoryEntryData* match = node->item;  // src: GUESS (medium)
     if (!match) return result;
     // visitor vtable slot 1 decides whether this match is accepted
     if (!((char (*)(void*, void*))(*(const InventoryUtils__ItemFilter_vtbl**)visitor)->operator__)(visitor, match)) return result;
