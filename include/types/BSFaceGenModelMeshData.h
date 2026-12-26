@@ -1,4 +1,4 @@
-// BSFaceGenModelMeshData -- the class owns functions of the original (names from its link map / debug information); its members are known in part (below)
+// BSFaceGenModelMeshData -- the class owns functions of the original (names from its link map / debug information); its members have the layout of Fallout 4's class
 // Declares the methods of src/engine/facegen/BSFaceGenModelMeshData.cpp;
 // keep it in step with the class file.
 #pragma once
@@ -6,14 +6,19 @@
 #include <stdint.h>
 #include "skd.h"
 
+struct Struct_1403c36c0;
 struct BSFaceGenModelMeshData {
     SKD_METHOD void Destruct_140434e90();               // sub_140434e90
 
-    // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
+    // members
     unsigned char _pad_0[0x8];
-    void* unk08;                             // 08
-    void* unk10;                             // 10
-    void* unk18;                             // 18
-    void* unk20;                             // 20
+    void* modelRoot;                         // 08  // src: FO4_PDB (confidence: high) BSFaceGenModelMeshData::spModelRoot (counted reference)
+    void* model;                             // 10  // src: FO4_PDB (confidence: high) BSFaceGenModelMeshData::spModel (Triangle shape set by PrepareHeadGeometry and cloned by CreateNewMesh)
+    Struct_1403c36c0* tri;                   // 18  // src: FO4_PDB (confidence: high) BSFaceGenModelMeshData::hTri (Filled by BSFaceGenDB_TRI_Demand with the morph file's entry)
+    void* charGenMorphs;                     // 20  // src: FO4_PDB (confidence: high) BSFaceGenModelMeshData::spCharGenMorphs (Holds the loaded object that ApplyDynamicMorph is then run with)
 };
-static_assert(offsetof(BSFaceGenModelMeshData, unk20) == 0x20, "BSFaceGenModelMeshData layout");
+static_assert(offsetof(BSFaceGenModelMeshData, modelRoot) == 0x08, "BSFaceGenModelMeshData layout");
+static_assert(offsetof(BSFaceGenModelMeshData, model) == 0x10, "BSFaceGenModelMeshData layout");
+static_assert(offsetof(BSFaceGenModelMeshData, tri) == 0x18, "BSFaceGenModelMeshData layout");
+static_assert(offsetof(BSFaceGenModelMeshData, charGenMorphs) == 0x20, "BSFaceGenModelMeshData layout");
+static_assert(sizeof(BSFaceGenModelMeshData) == 0x28, "BSFaceGenModelMeshData layout");

@@ -104,7 +104,7 @@ struct Archive {
     uint16_t archiveType;                     // 1B0  std::uint16_t
     uint16_t pad22;                           // 1B2  std::uint16_t
     uint32_t pad24;                           // 1B4  std::uint32_t
-    void* directories_1B8;                    // 1B8  BSDirectoryEntry*
+    void* directoryEntries;                   // 1B8  BSDirectoryEntry*
     uint64_t archiveFileTime;                 // 1C0  std::uint64_t  // src: FO4_PDB +0x1C0 (old: unk1C0)
     uint64_t fileNameArrayOffset;             // 1C8  std::uint64_t  // src: FO4_PDB +0x1C8 (old: unk1C8)
     uint64_t lastDirectoryIndex;              // 1D0  std::uint64_t  // src: FO4_PDB +0x1D0 (old: unk1D0)
@@ -182,7 +182,7 @@ static_assert(offsetof(Archive, fileNamesLength) == 0x1AC, "Archive layout");
 static_assert(offsetof(Archive, archiveType) == 0x1B0, "Archive layout");
 static_assert(offsetof(Archive, pad22) == 0x1B2, "Archive layout");
 static_assert(offsetof(Archive, pad24) == 0x1B4, "Archive layout");
-static_assert(offsetof(Archive, directories_1B8) == 0x1B8, "Archive layout");
+static_assert(offsetof(Archive, directoryEntries) == 0x1B8, "Archive layout");
 static_assert(offsetof(Archive, archiveFileTime) == 0x1C0, "Archive layout");
 static_assert(offsetof(Archive, fileNameArrayOffset) == 0x1C8, "Archive layout");
 static_assert(offsetof(Archive, lastDirectoryIndex) == 0x1D0, "Archive layout");

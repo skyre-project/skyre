@@ -18,7 +18,7 @@
 #include <stddef.h>
 #include <new>
 #include "types/Struct_1403c36c0.h"
-#include "types/FaceGenHeadMeshRecord.h"
+#include "types/BSFaceGenModelMeshData.h"
 #include "types/NiRefObject.h"
 #include "types/BSFaceGenModel.h"
 #include "types/BSFaceGenBaseMorphExtraData.h"
@@ -538,7 +538,7 @@ extern "C" void* BSFixedString_ctor_9a7d0(void** p);  // 14019a7d0
 extern "C" char* BSFaceGenModelMeshData_ctor(char* a);  // 140434e70
 extern "C" void BSFaceGenModelMeshData_dtor(char* self);  // 140434e90
 extern "C" char* BSFaceGenModel_ctor_34f80(BSFaceGenModel* a);  // 140434f80
-extern "C" void BSFaceGenUtils_LoadFaceGenMorphData(FaceGenHeadMeshRecord* self, const char* name, char flag);  // 14043b210
+extern "C" void BSFaceGenUtils_LoadFaceGenMorphData(BSFaceGenModelMeshData* self, const char* name, char flag);  // 14043b210
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" unsigned long long NiObjectNET_AddExtraData_ead40(long long param_1, long long* param_2);  // 140eead40
 extern "C" NiExtraData* NiExtraData_ctor_f9aa0(char* self, void* name);  // 140ef9aa0
@@ -1806,13 +1806,13 @@ void TESNPC::PrepareHeadGeometry(NiObject* object /* src: GUESS (medium) */, BGS
     BSFaceGenModel* mem1 = (BSFaceGenModel*)MMAlloc_1403c36c0(0x20);
     BSFaceGenModel* ext1 = (BSFaceGenModel*)(mem1 ? BSFaceGenModel_ctor_34f80(mem1) : nullptr);  // src: GUESS (low)
 
-    FaceGenHeadMeshRecord* mem2 = (FaceGenHeadMeshRecord*)MMAlloc_1403c36c0(0x28);
-    FaceGenHeadMeshRecord* morphData = (FaceGenHeadMeshRecord*)(mem2 ? BSFaceGenModelMeshData_ctor((char*)mem2) : nullptr);  // src: GUESS (medium)
+    BSFaceGenModelMeshData* mem2 = (BSFaceGenModelMeshData*)MMAlloc_1403c36c0(0x28);
+    BSFaceGenModelMeshData* morphData = (BSFaceGenModelMeshData*)(mem2 ? BSFaceGenModelMeshData_ctor((char*)mem2) : nullptr);  // src: GUESS (medium)
 
-    NiRefObject* oldShape = (NiRefObject*)morphData->baseMesh;  // src: GUESS (medium)
+    NiRefObject* oldShape = (NiRefObject*)morphData->model;  // src: GUESS (medium)
     if (((char*)oldShape) != (char*)triShape) {
         _InterlockedIncrement((volatile long*)&triShape->_refCount);
-        morphData->baseMesh = triShape;
+        morphData->model = triShape;
         if (oldShape) {
             if (_InterlockedExchangeAdd((volatile long*)&oldShape->_refCount, -1) == 1)
                 oldShape->DeleteThis();
@@ -1825,14 +1825,14 @@ void TESNPC::PrepareHeadGeometry(NiObject* object /* src: GUESS (medium) */, BGS
             const char* name = ((TESModel*)ownerSub)->GetModel();  // src: GUESS (medium)
             BSFaceGenUtils_LoadFaceGenMorphData(morphData, name, flag);
         }
-        Struct_1403c36c0* geomSlot = morphData->triHandle;  // src: GUESS (low)
+        Struct_1403c36c0* geomSlot = morphData->tri;  // src: GUESS (low)
         if (geomSlot) {
             if ((((geomSlot->unk0C & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
-                Struct_1403c36c0_geomData* geomData = (Struct_1403c36c0_geomData*)((Struct_1403c36c0_unk18*)morphData->triHandle)->unk28;  // src: GUESS (low)
+                Struct_1403c36c0_geomData* geomData = (Struct_1403c36c0_geomData*)((Struct_1403c36c0_unk18*)morphData->tri)->unk28;  // src: GUESS (low)
                 if (geomData && geomData->unk58) {
                     BSFaceGenBaseMorphExtraData* mem3 = (BSFaceGenBaseMorphExtraData*)MMAlloc_1403c36c0(0x28);
                     BSFaceGenBaseMorphExtraData* cloned = mem3  // src: GUESS (low)
-                                                              ? mem3->Construct((BSDynamicTriShape*)morphData->baseMesh, ((Struct_1403c36c0_unk18*)morphData->triHandle)->unk28 + 0x10)
+                                                              ? mem3->Construct((BSDynamicTriShape*)morphData->model, ((Struct_1403c36c0_unk18*)morphData->tri)->unk28 + 0x10)
                                                               : nullptr;
                     if (cloned)
                         NiObjectNET_AddExtraData_ead40((long long)object, (long long*)cloned);

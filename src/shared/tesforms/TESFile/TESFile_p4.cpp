@@ -2,10 +2,9 @@
 // Layout: types/TESFile.h
 // Part 4: methods whose helper headers / declarations cannot share a translation unit with TESFile.cpp.
 #include "engine_slots.h"
-#include "types/TESFileHandle.h"
+#include "types/TESFile.h"
 #include "polymorphic_object.h"
 #include <string.h>
-#include "types/TESFile.h"
 #include "types/NiTMapBase.h"
 #include "mem_tag_handle_ref_spin_guard.h"
 #include <windows.h>
@@ -124,10 +123,10 @@ struct Opaque_1401ce010_a4;
 struct Opaque_1402f3550_out__p;
 
 // Opaque_1401cf2e0_src: an object the code only passes on; src: SHAPE (class not known)
-struct TESFileHandle;
+struct TESFile;
 struct Opaque_1401cf2e0_src;
-extern "C" bool TESFile_OpenTES_ca490(TESFileHandle* self, const char* dir, const char* name, unsigned mode, bool forceWrite);  // 1401ca490
-extern "C" unsigned TESFile_LoadTESInfo(TESFileHandle* self, TESFile* parentFile);  // 1401caf90
+extern "C" bool TESFile_OpenTES_ca490(TESFile* self, const char* dir, const char* name, unsigned mode, bool forceWrite);  // 1401ca490
+extern "C" unsigned TESFile_LoadTESInfo(TESFile* self, TESFile* parentFile);  // 1401caf90
 extern "C" void sub_1401d07f0(void*) noexcept;
 extern "C" void sub_1401d0870(void*) noexcept;
 extern "C" void TESFile_RemoveFromOwnedIDMap(char*) noexcept;  // 1401d0240
@@ -683,7 +682,6 @@ __forceinline void swap_rec(char* rec /* src: GUESS (high) */) {
 }
 extern "C" void ByteSwapDwordPair(void* p);  // 1404a3350
 // Stream write helper: header/size-word framing via stream vtable, then sub_1401cfe50 payload write; errno=10 on short write.
-struct TESFile;
 namespace {
 // Struct_1401ce180_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401ce180_v10 {
@@ -725,7 +723,7 @@ extern "C" void ByteSwapWordPair(void* p);
 // sub_1401c9b20 -- TESFile constructor (this, dir, name, bufSize, mode, parent): zero/initialise the
 // 0x4C8-byte plugin reader (compile index 0xFF, default HEDR version 1.71, next-object-id 0x800, buffer
 // size = bufSize or 0x10000), open the file (sub_1401ca490), and if it has any size read the TES4 header
-// + master list (LoadHeader, sub_1401caf90), then Close (sub_1401cac40, failed = header load status).
+// + master list (LoadTESInfo, sub_1401caf90), then Close (sub_1401cac40, failed = header load status).
 // Returns this; status code lands in *(u32*)this.
 TESFile* TESFile::Construct(const char* dir /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */, unsigned bufSize /* src: GUESS (medium) */, unsigned mode /* src: GUESS (medium) */, TESFile* parent /* src: GUESS (medium) */) {
     SKD_FN(1401c9b20);
@@ -778,10 +776,10 @@ TESFile* TESFile::Construct(const char* dir /* src: GUESS (medium) */, const cha
     this->nextFormID = 0x800;
     // Default HEDR version 1.71 as a float bit pattern.
     *(volatile unsigned*)&this->version = 0x3FDAE148;
-    if (TESFile_OpenTES_ca490((TESFileHandle*)this, dir, name, mode, false)) {
+    if (TESFile_OpenTES_ca490(this, dir, name, mode, false)) {
         bool failed = false;  // src: GUESS (medium) -- set when the header/master load reports an error
         if (this->fileData.unk1C || this->fileData.unk20)
-            failed = ((TESFileHandle*)this)->LoadHeader(parent) != 0;
+            failed = this->LoadTESInfo(parent) != 0;
         this->CloseTES(failed);
     }
     return this;
@@ -1494,7 +1492,7 @@ char* TESFile::GetThreadSafeCopy(unsigned int key /* src: GUESS (medium) */, uns
         root = (char*)p;
     *(char**)&clone->threadSafeParent = root;
 
-    TESFile_OpenTES_ca490((TESFileHandle*)clone, &clone->path[0], &clone->fileName[0], 0, false);
+    TESFile_OpenTES_ca490((TESFile*)clone, &clone->path[0], &clone->fileName[0], 0, false);
 
     FileMap* targetMap = (FileMap*)this->threadSafeFileMap;  // src: GUESS (medium)
     if (!targetMap) {
@@ -1601,10 +1599,10 @@ TESFile* TESFile::Construct_1401cf970(TESFile* src /* src: GUESS (medium) */, in
         __movsq((u64*)&this->fileData, (const u64*)hdr, 0x28);
     }
     this->bufferAllocSize = this->fileData.unk20;
-    if (TESFile_OpenTES_ca490((TESFileHandle*)this, &src->path[0], &src->fileName[0], 0, false)) {
+    if (TESFile_OpenTES_ca490(this, &src->path[0], &src->fileName[0], 0, false)) {
         bool needsFinalize = false;  // src: GUESS (low)
         if (this->fileData.unk1C || this->fileData.unk20)
-            needsFinalize = ((TESFileHandle*)this)->LoadHeader(src) != 0;
+            needsFinalize = this->LoadTESInfo(src) != 0;
         this->CloseTES(needsFinalize);
     }
     return this;
@@ -1944,7 +1942,7 @@ L234:
     return 1;
 }
 
-// sub_1401cfde0  name: TESFile::OpenAndValidateHeader  // src: GUESS (confidence: low) (calls an open-like routine, then LoadHeader if size fields are nonzero, then CloseTES with the resul)
+// sub_1401cfde0  name: TESFile::OpenAndValidateHeader  // src: GUESS (confidence: low) (calls an open-like routine, then LoadTESInfo if size fields are nonzero, then CloseTES with the resul)
 void TESFile::OpenAndValidateHeader(void* param2 /* src: GUESS (low) */, void* param3 /* src: GUESS (low) */, void* param4__p, TESFile* param5 /* src: GUESS (low) */) {
     SKD_FN(1401cfde0);
     Opaque_1401cfde0_param4* param4 /* src: GUESS (low) */ = (Opaque_1401cfde0_param4*)param4__p;

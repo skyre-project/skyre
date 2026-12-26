@@ -30,10 +30,10 @@ extern "C" void sub_14042ee60(void*, void*, unsigned int);
 void BSFaceGenModelMeshData::Destruct_140434e90() {
     SKD_FN(140434e90);
     BSFaceGenModelMeshData* self = this;
-    char* heldRef = (char*)self->unk20;  // src: GUESS (medium) held ref at +0x20
+    char* heldRef = (char*)self->charGenMorphs;  // src: GUESS (medium) held ref at +0x20
     if (heldRef) RelRef8(heldRef);
     Struct_140434e90_manager* manager = (Struct_140434e90_manager*)g_BSResource_EntryDB_BSFaceGenDB_pInstance;  // src: GUESS (medium) global manager used for the queue call
-    Struct_140434e90_stateRef* stateRef = (Struct_140434e90_stateRef*)self->unk18;  // src: GUESS (medium) ref whose +0xc word is a state field
+    Struct_140434e90_stateRef* stateRef = (Struct_140434e90_stateRef*)self->tri;  // src: GUESS (medium) ref whose +0xc word is a state field
     if (stateRef) {
         int state = stateRef->unk0C;  // src: GUESS (medium) current state word
         for (;;) {
@@ -53,8 +53,8 @@ void BSFaceGenModelMeshData::Destruct_140434e90() {
             state = observed;
         }
     }
-    heldRef = (char*)self->unk10;
+    heldRef = (char*)self->model;
     if (heldRef) RelRef8(heldRef);
-    heldRef = (char*)self->unk08;
+    heldRef = (char*)self->modelRoot;
     if (heldRef) RelRef8(heldRef);
 }

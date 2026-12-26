@@ -4,7 +4,6 @@
 #include "types/Archive.h"
 #include <windows.h>
 #include <intrin.h>
-#include "types/BSArchiveFile.h"
 #include <string.h>
 #include <stddef.h>
 #include "types/BSAFileEntry.h"
@@ -258,17 +257,17 @@ const char* Archive::DoesFileCollide(unsigned long long key /* src: GUESS (low) 
     if (!ArchiveManager_bCheckRuntimeCollisions)
         return 0;
     // flags at +0x19c: bit0 and bit1 must both be set before any lookup
-    if (!(*(unsigned char*)&((BSArchiveFile*)this)->headerFlags & 1))
+    if (!(*(unsigned char*)&this->flags.flag & 1))
         return 0;
-    if (!((((BSArchiveFile*)this)->headerFlags >> 1) & 1))
+    if (!((this->flags.flag >> 1) & 1))
         return 0;
     _splitpath_s(path, nullptr, 0, dirBuf, 0x104, fileBuf, 0x104, nullptr, 0);
-    if (!Archive_FindDirectory(((BSArchiveFile*)this), (unsigned long long*)key, &folderIndex, nullptr))
+    if (!Archive_FindDirectory(this, (unsigned long long*)key, &folderIndex, nullptr))
         return 0;
-    if (!(unsigned char)Archive_FindFileInDirectory(((BSArchiveFile*)this), folderIndex, (unsigned long long*)hash, &fileIndex, nullptr, 0))
+    if (!(unsigned char)Archive_FindFileInDirectory(this, folderIndex, (unsigned long long*)hash, &fileIndex, nullptr, 0))
         return 0;
-    const char* dirName = Archive_GetDirectoryString((Archive*)((BSArchiveFile*)this), folderIndex);  // src: GUESS (medium)
-    const char* fileName = Archive_GetFileString(((BSArchiveFile*)this), folderIndex, fileIndex);  // src: GUESS (medium)
+    const char* dirName = Archive_GetDirectoryString(this, folderIndex);  // src: GUESS (medium)
+    const char* fileName = Archive_GetFileString(this, folderIndex, fileIndex);  // src: GUESS (medium)
     if (_stricmp(dirName, dirBuf))
         return dirName;  // src: GUESS (low)
     if (_stricmp(fileName, fileBuf))
@@ -292,7 +291,7 @@ int Archive::FindNewerAndInvalidate() {
     }
     int count = 0;
     for (unsigned int i = 0; i < this->directories; ++i) {
-        Folder& folder = ((Folder*)this->directories_1B8)[i];
+        Folder& folder = ((Folder*)this->directoryEntries)[i];
         if (Names(ArchiveManager_pInvalidateDirectoryHashes, folder.hash)) {
             for (unsigned int j = 0; j < folder.count; ++j) TakeOut(folder.files[j]);
             count += folder.count;
@@ -322,7 +321,7 @@ int Archive::FindNewerAndInvalidate() {
 // sub_140eb8300: bool lookup(arc, key, hash, outIndex, outFile, name) -- find in 380, then 500 (case-sensitive) with *outIndex as folder
 bool Archive::FindFile(void* key__p, u64* hash /* src: GUESS (medium) */, u64* outIndex /* src: GUESS (medium) */, u64* outFile /* src: GUESS (medium) */, const char* name /* src: GUESS (high) */) {
     SKD_FN(140eb8300);
-    BSArchiveFile* self /* src: GUESS (high) */ = (BSArchiveFile*)this;
+    Archive* self /* src: GUESS (high) */ = this;
     Opaque_140eb8300_key* key /* src: GUESS (low) */ = (Opaque_140eb8300_key*)key__p;
     // Folder lookup first; the file lookup only runs if the folder was found.
     return Archive_FindDirectory(self, key, outIndex, name) && (unsigned char)Archive_FindFileInDirectory(self, *outIndex, hash, outFile, name, 0);
@@ -338,11 +337,11 @@ bool Archive::FindFile(void* key__p, u64* hash /* src: GUESS (medium) */, u64* o
 // directory component of `path` (_splitpath_s) case-insensitively; a mismatch turns the result false.
 bool Archive::FindDirectory(u64* key /* src: GUESS (medium) */, u64* outIndex /* src: GUESS (medium) */, const char* path /* src: GUESS (medium) */) {
     SKD_FN(140eb8380);
-    BSArchiveFile* self = (BSArchiveFile*)this;
+    Archive* self = this;
     if ((char)self->archiveFlags & 1) return false;
     // cached last hit at +0x1d0
     unsigned long long cachedIndex = self->lastDirectoryIndex;  // src: GUESS (high)
-    unsigned recordCount = self->directoryCount;  // src: GUESS (high)
+    unsigned recordCount = self->directories;  // src: GUESS (high)
     bool found = false;
     if (cachedIndex < recordCount &&
         *key >= ((Struct_140eb8380_unk1B8_el*)self->directoryEntries)[cachedIndex].unk00 &&
@@ -369,7 +368,7 @@ bool Archive::FindDirectory(u64* key /* src: GUESS (medium) */, u64* outIndex /*
                     *outIndex = mid;
                     self->lastDirectoryIndex = mid;
                     found = true;
-                    if (path && ArchiveManager_bCheckRuntimeCollisions && (*(char*)&self->headerFlags & 1)) {
+                    if (path && ArchiveManager_bCheckRuntimeCollisions && (*(char*)&self->flags.flag & 1)) {
                         // verify the stored record name against the directory part of path
                         char dirName[260];  // src: GUESS (medium)
                         _splitpath_s(path, 0, 0, dirName, 0x104, 0, 0, 0, 0);
@@ -397,7 +396,7 @@ bool Archive::FindDirectory(u64* key /* src: GUESS (medium) */, u64* outIndex /*
 // the stored file name (sub_140eb8db0) must also equal the name part of the path.
 unsigned long long Archive::FindFileInDirectory(unsigned long long folder /* src: GUESS (medium) */, unsigned long long* hash /* src: GUESS (medium) */, u64* outIndex /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */, char anyCase /* src: GUESS (medium) */) {
     SKD_FN(140eb8500);
-    BSArchiveFile* arc /* src: GUESS (medium) */ = (BSArchiveFile*)this;
+    Archive* arc /* src: GUESS (medium) */ = this;
     unsigned char flags = arc->archiveFlags;  // src: GUESS (medium)
     if ((flags & 1) == 0) {
         unsigned long long cached = arc->lastFileIndex;  // src: GUESS (medium)
@@ -437,7 +436,7 @@ unsigned long long Archive::FindFileInDirectory(unsigned long long folder /* src
                     arc->lastFileIndex = midIdx64;
                     if (name == 0) return 1;
                     if (ArchiveManager_bCheckRuntimeCollisions == 0) return 1;
-                    if ((arc->headerFlags >> 1 & 1) == 0) return 1;
+                    if ((arc->flags.flag >> 1 & 1) == 0) return 1;
                     char fileNamePart[272];  // src: GUESS (high)
                     _splitpath_s(name, nullptr, 0, nullptr, 0, fileNamePart, 0x104, nullptr, 0);
                     const char* storedName = Archive_GetFileString(arc, folder, midIdx64);  // src: GUESS (medium)
@@ -460,7 +459,7 @@ unsigned long long Archive::FindFileInDirectory(unsigned long long folder /* src
 void* Archive::GetFile(u64 folderIndex /* src: GUESS (high) */, u64 fileIndex /* src: GUESS (high) */, int openFlags /* src: GUESS (low) */, const char* fileName /* src: GUESS (high) */) {
     SKD_FN(140eb8720);
     Opaque_140eb8720_created* created = 0;  // src: GUESS (high) result stays null when the record is invalid
-    Struct_140eb8720_record* record = (Struct_140eb8720_record*)(((Struct_140eb8720_directories_1B8_el*)this->directories_1B8)[folderIndex].unk10 + (fileIndex << 4));  // src: GUESS (high)
+    Struct_140eb8720_record* record = (Struct_140eb8720_record*)(((Struct_140eb8720_directories_1B8_el*)this->directoryEntries)[folderIndex].unk10 + (fileIndex << 4));  // src: GUESS (high)
     if (record) {
         if ((record->unk0C < 0) == ((this->archiveFlags & 8) != 0)) {
             unsigned dataSize = (unsigned int)record->unk0C & 0x7fffffff;  // src: GUESS (medium) size word without flag bit
@@ -484,7 +483,7 @@ bool Archive::InvalidateFile(ptrdiff_t idx /* src: GUESS (medium) */, void* look
     // sub_140eb8500 is BSAFile::FindFileByHash
     if (((char (*)(void*, long long, void*, void*, long long, bool))Archive_FindFileInDirectory)(this, idx, lookupKey, &slotIndex, 0, false)) {
         // table entries are 0x18 bytes; slot is a 16-byte-scaled offset into the backing store
-        Struct_140eb8aa0_entry* entry = (Struct_140eb8aa0_entry*)((slotIndex << 4) + ((Struct_140eb8aa0_directories_1B8_el*)this->directories_1B8)[idx].unk10);  // src: GUESS (medium)
+        Struct_140eb8aa0_entry* entry = (Struct_140eb8aa0_entry*)((slotIndex << 4) + ((Struct_140eb8aa0_directories_1B8_el*)this->directoryEntries)[idx].unk10);  // src: GUESS (medium)
         entry->unk0C &= 0x80000000;
         return true;
     }

@@ -19616,7 +19616,7 @@ va,size,section,source,provenance,match
 0x1401cac40,605,.text,src/shared/tesforms/TESFile/TESFile_p2.cpp,written,74
 0x1401caeb0,161,.text,src/shared/tesforms/TESFile/TESFile_p4.cpp,written,
 0x1401caf60,35,.text,src/shared/tesforms/TESFile/TESFile_p4.cpp,written,58
-0x1401caf90,1689,.text,src/shared/tesforms/TESFile/TESFileHandle.cpp,written,61
+0x1401caf90,1689,.text,src/shared/tesforms/TESFile/TESFile_p18.cpp,written,61
 0x1401cb630,7,.text,src/generated/setters/setters_02.cpp,generated,
 0x1401cb640,78,.text,src/shared/tesforms/TESFile/TESFile_p4.cpp,written,byte
 0x1401cb6a0,78,.text,src/shared/tesforms/TESFile/TESFile_p14.cpp,written,byte

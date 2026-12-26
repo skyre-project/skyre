@@ -144,7 +144,7 @@ extern "C" uint64_t** sub_140eb5ec0(
             QuickSortHashArray(hashArray, 0, numHashes - 1);  // src: GUESS (low)
         }
 
-        SectionRecord* secBase = (SectionRecord*)self->directories_1B8;  // src: GUESS (medium)
+        SectionRecord* secBase = (SectionRecord*)self->directoryEntries;  // src: GUESS (medium)
         SectionRecord* sec = &secBase[secIdx];  // src: GUESS (medium)
         unsigned int blk = 0;  // src: GUESS (medium)
         if (sec->count > 0) {
