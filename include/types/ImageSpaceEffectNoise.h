@@ -46,34 +46,10 @@ struct ImageSpaceEffectNoise : public ImageSpaceEffect {
 
     // flat union member was: const ImageSpaceEffectNoise_vtbl* vtbl;       // classhdr: vtable access
 
-    uint64_t noiseMapTexture;                 // 90  std::uint64_t  // src: FO4_PDB (confidence: high) ImageSpaceEffectNoise::pNoiseMap.pTexture (texture pointer of the first of four buffers built in order in the constructor)
-    uint32_t noiseMapRenderTarget;            // 98  std::uint32_t  // src: FO4_PDB (confidence: high) ImageSpaceEffectNoise::pNoiseMap.iRenderTarget (set to minus one in the first buffer in the constructor)
-    int32_t noiseMapFilterMode;               // 9C  std::int32_t  // src: FO4_PDB (confidence: high) ImageSpaceEffectNoise::pNoiseMap.iFilterMode (cleared with the next 4 bytes in the first buffer, as filter and clamp are)
-    unsigned char _pad_A0[0x4];
-    uint32_t unkA4;                           // A4  std::uint32_t
-    uint8_t noiseMapAcquiredTarget;           // A8  std::uint8_t  // src: FO4_PDB (confidence: medium) ImageSpaceEffectNoise::pNoiseMap.AcquiredTarget (byte flag cleared last in the first buffer in the constructor)
-    unsigned char _pad_A9[0x7];
-    uint64_t texBufferTexture;                // B0  std::uint64_t  // src: FO4_PDB (confidence: high) ImageSpaceEffectNoise::pTexBuffer.pTexture (texture pointer of the second of four buffers built in order in the constructor)
-    uint32_t texBufferRenderTarget;           // B8  std::uint32_t  // src: FO4_PDB (confidence: high) ImageSpaceEffectNoise::pTexBuffer.iRenderTarget (set to minus one in the second buffer in the constructor)
-    int32_t texBufferFilterMode;              // BC  std::int32_t  // src: FO4_PDB (confidence: high) ImageSpaceEffectNoise::pTexBuffer.iFilterMode (cleared with the next 4 bytes in the second buffer, as filter and clamp are)
-    unsigned char _pad_C0[0x4];
-    uint32_t unkC4;                           // C4  std::uint32_t
-    uint8_t texBufferAcquiredTarget;          // C8  std::uint8_t  // src: FO4_PDB (confidence: medium) ImageSpaceEffectNoise::pTexBuffer.AcquiredTarget (byte flag cleared last in the second buffer in the constructor)
-    unsigned char _pad_C9[0x7];
-    uint64_t permutedTex2DTexture;            // D0  std::uint64_t  // src: FO4_PDB (confidence: high) ImageSpaceEffectNoise::pPermutedTex2D.pTexture (texture pointer of the third of four buffers built in order in the constructor)
-    uint32_t permutedTex2DRenderTarget;       // D8  std::uint32_t  // src: FO4_PDB (confidence: high) ImageSpaceEffectNoise::pPermutedTex2D.iRenderTarget (set to minus one in the third buffer in the constructor)
-    int32_t permutedTex2DFilterMode;          // DC  std::int32_t  // src: FO4_PDB (confidence: high) ImageSpaceEffectNoise::pPermutedTex2D.iFilterMode (cleared with the next 4 bytes in the third buffer, as filter and clamp are)
-    unsigned char _pad_E0[0x4];
-    uint32_t unkE4;                           // E4  std::uint32_t
-    uint8_t permutedTex2DAcquiredTarget;      // E8  std::uint8_t  // src: FO4_PDB (confidence: medium) ImageSpaceEffectNoise::pPermutedTex2D.AcquiredTarget (byte flag cleared last in the third buffer in the constructor)
-    unsigned char _pad_E9[0x7];
-    uint64_t permutedGradientTexTexture;      // F0  std::uint64_t  // src: FO4_PDB (confidence: high) ImageSpaceEffectNoise::pPermutedGradientTex.pTexture (texture pointer of the fourth of four buffers built in order in the constructor)
-    uint32_t permutedGradientTexRenderTarget; // F8  std::uint32_t  // src: FO4_PDB (confidence: high) ImageSpaceEffectNoise::pPermutedGradientTex.iRenderTarget (set to minus one in the fourth buffer in the constructor)
-    int32_t permutedGradientTexFilterMode;    // FC  std::int32_t  // src: FO4_PDB (confidence: high) ImageSpaceEffectNoise::pPermutedGradientTex.iFilterMode (cleared with the next 4 bytes in the fourth buffer, as filter and clamp are)
-    unsigned char _pad_100[0x4];
-    uint32_t unk104;                          // 104  std::uint32_t
-    uint8_t permutedGradientTexAcquiredTarget; // 108  std::uint8_t  // src: FO4_PDB (confidence: medium) ImageSpaceEffectNoise::pPermutedGradientTex.AcquiredTarget (byte flag cleared last in the fourth buffer in the constructor)
-    unsigned char _pad_109[0x7];
+    clib::ImageSpaceTexture noiseMap;         // 90  ImageSpaceTexture  // src: FO4_PDB (confidence: high) ImageSpaceEffectNoise::pNoiseMap (texture pointer of the first of four buffers built in order in the constructor)
+    clib::ImageSpaceTexture texBuffer;        // B0  ImageSpaceTexture  // src: FO4_PDB (confidence: high) ImageSpaceEffectNoise::pTexBuffer (texture pointer of the second of four buffers built in order in the constructor)
+    clib::ImageSpaceTexture permutedTex2D;    // D0  ImageSpaceTexture  // src: FO4_PDB (confidence: high) ImageSpaceEffectNoise::pPermutedTex2D (texture pointer of the third of four buffers built in order in the constructor)
+    clib::ImageSpaceTexture permutedGradientTex;    // F0  ImageSpaceTexture  // src: FO4_PDB (confidence: high) ImageSpaceEffectNoise::pPermutedGradientTex (texture pointer of the fourth of four buffers built in order in the constructor)
     uint8_t permutationTable[256];            // 110  std::uint8_t [0x100]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (filled from the permutation source and indexed by ImprovedNoise2)
     uint8_t permutationTableRepeat[288];      // 210  std::uint8_t [0x120]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (second copy of the same 256 entries, directly after the first table)
     uint8_t isLoaded;                         // 330  std::uint8_t  // src: FNV_XBOX_PDB +0x330 (old: unk330)
@@ -104,26 +80,10 @@ static_assert(offsetof(ImageSpaceEffectNoise, unk88) == 0x88, "ImageSpaceEffectN
 static_assert(offsetof(ImageSpaceEffectNoise, pad89) == 0x89, "ImageSpaceEffectNoise layout");
 static_assert(offsetof(ImageSpaceEffectNoise, pad8A) == 0x8A, "ImageSpaceEffectNoise layout");
 static_assert(offsetof(ImageSpaceEffectNoise, pad8C) == 0x8C, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, noiseMapTexture) == 0x90, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, noiseMapRenderTarget) == 0x98, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, noiseMapFilterMode) == 0x9C, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, unkA4) == 0xA4, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, noiseMapAcquiredTarget) == 0xA8, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, texBufferTexture) == 0xB0, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, texBufferRenderTarget) == 0xB8, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, texBufferFilterMode) == 0xBC, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, unkC4) == 0xC4, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, texBufferAcquiredTarget) == 0xC8, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, permutedTex2DTexture) == 0xD0, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, permutedTex2DRenderTarget) == 0xD8, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, permutedTex2DFilterMode) == 0xDC, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, unkE4) == 0xE4, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, permutedTex2DAcquiredTarget) == 0xE8, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, permutedGradientTexTexture) == 0xF0, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, permutedGradientTexRenderTarget) == 0xF8, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, permutedGradientTexFilterMode) == 0xFC, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, unk104) == 0x104, "ImageSpaceEffectNoise layout");
-static_assert(offsetof(ImageSpaceEffectNoise, permutedGradientTexAcquiredTarget) == 0x108, "ImageSpaceEffectNoise layout");
+static_assert(offsetof(ImageSpaceEffectNoise, noiseMap) == 0x90, "ImageSpaceEffectNoise layout");
+static_assert(offsetof(ImageSpaceEffectNoise, texBuffer) == 0xB0, "ImageSpaceEffectNoise layout");
+static_assert(offsetof(ImageSpaceEffectNoise, permutedTex2D) == 0xD0, "ImageSpaceEffectNoise layout");
+static_assert(offsetof(ImageSpaceEffectNoise, permutedGradientTex) == 0xF0, "ImageSpaceEffectNoise layout");
 static_assert(offsetof(ImageSpaceEffectNoise, permutationTable) == 0x110, "ImageSpaceEffectNoise layout");
 static_assert(offsetof(ImageSpaceEffectNoise, permutationTableRepeat) == 0x210, "ImageSpaceEffectNoise layout");
 static_assert(offsetof(ImageSpaceEffectNoise, isLoaded) == 0x330, "ImageSpaceEffectNoise layout");

@@ -1564,7 +1564,7 @@ static_assert(sizeof(BSSaveDataSystemUtilityImage) == 0x18, "BSSaveDataSystemUti
 struct ImageSpaceTexture {
     NiSourceTexture* texture;  // 00
     uint32_t renderTarget;  // 08
-    uint32_t unk0C;  // 0C
+    uint32_t depthBuffer;  // 0C  // src: FO4_PDB (confidence: medium) ImageSpaceTexture::iDepthBuffer (after the render target in both games)
     uint32_t filterMode;  // 10
     uint32_t clampMode;  // 14
     bool isAcquired;  // 18
