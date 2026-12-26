@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
@@ -21,9 +22,7 @@ struct CombatBehaviorAcquireItem {
     void* itemObject;                        // 10  // src: FO4_PDB (confidence: high) CombatBehaviorAcquireItem::Item.Object (base object of the item, after the handle, used when picking it up)
     float itemRadius;                        // 18  // src: FO4_PDB (confidence: high) CombatBehaviorAcquireItem::Item.fRadius (added to the actor radius in Enter and set or tested around zero in Update)
     unsigned char _pad_1C[0x4];
-    float pickupTimerStartTime;              // 20  // src: FO4_PDB (confidence: high) CombatBehaviorAcquireItem::PickupTimer.fStartTime (timer started with the pick up animation; item is taken when it runs out)
-    float pickupTimerTargetTime;             // 24  // src: FO4_PDB (confidence: high) CombatBehaviorAcquireItem::PickupTimer.fTargetTime (duration of the same pick up timer)
-    float waitTimerStartTime;                // 28  // src: FO4_PDB (confidence: high) CombatBehaviorAcquireItem::WaitTimer.fStartTime (started with the pick up animation delay setting, as the FO4 wait timer)
-    float waitTimerTargetTime;               // 2C  // src: FO4_PDB (confidence: high) CombatBehaviorAcquireItem::WaitTimer.fTargetTime (duration of the same wait timer)
+    clib::AITimer pickupTimer;                // 20  AITimer  // src: FO4_PDB (confidence: high) CombatBehaviorAcquireItem::PickupTimer (timer started with the pick up animation; item is taken when it runs out)
+    clib::AITimer waitTimer;                  // 28  AITimer  // src: FO4_PDB (confidence: high) CombatBehaviorAcquireItem::WaitTimer (started with the pick up animation delay setting, as the FO4 wait timer)
 };
-static_assert(offsetof(CombatBehaviorAcquireItem, waitTimerTargetTime) == 0x2C, "CombatBehaviorAcquireItem layout");
+static_assert(offsetof(CombatBehaviorAcquireItem, waitTimer) == 0x28, "CombatBehaviorAcquireItem layout");

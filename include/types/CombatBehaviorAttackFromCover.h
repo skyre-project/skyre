@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct CombatBehaviorThread;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
@@ -16,10 +17,8 @@ struct CombatBehaviorAttackFromCover {
     SKD_METHOD __int64 LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */); // sub_1408d4230
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    float waitTimerStartTime;                // 00  // src: FO4_PDB (confidence: high) CombatBehaviorAttackFromCover::WaitTimer.fStartTime (first timer loaded and saved; set in Enter with the max wait time)
-    float waitTimerTargetTime;               // 04  // src: FO4_PDB (confidence: high) CombatBehaviorAttackFromCover::WaitTimer.fTargetTime (set from fCombatCoverAttackMaxWaitTime in Enter as in FO4)
-    float attackTimerStartTime;              // 08  // src: FO4_PDB (confidence: high) CombatBehaviorAttackFromCover::AttackTimer.fStartTime (second timer loaded and saved, after the wait timer)
-    float attackTimerTargetTime;             // 0C  // src: FO4_PDB (confidence: high) CombatBehaviorAttackFromCover::AttackTimer.fTargetTime (duration of the second timer, set to 0.25 to retry)
+    clib::AITimer waitTimer;                  // 00  AITimer  // src: FO4_PDB (confidence: high) CombatBehaviorAttackFromCover::WaitTimer (first timer loaded and saved; set in Enter with the max wait time)
+    clib::AITimer attackTimer;                // 08  AITimer  // src: FO4_PDB (confidence: high) CombatBehaviorAttackFromCover::AttackTimer (second timer loaded and saved, after the wait timer)
     void* path;                              // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorAttackFromCover::spPath)
 };
 static_assert(offsetof(CombatBehaviorAttackFromCover, path) == 0x10, "CombatBehaviorAttackFromCover layout");

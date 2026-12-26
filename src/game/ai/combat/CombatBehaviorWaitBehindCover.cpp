@@ -256,8 +256,8 @@ void CombatBehaviorWaitBehindCover::Enter() {
     }
 
     float f = sub_1408f2220(ptr);  // src: GUESS (low)
-    outRef->waitTimer = AITimer_fTimer;
-    outRef->waitTimerTargetTime = f;
+    outRef->waitTimer.startTime = AITimer_fTimer;
+    outRef->waitTimer.targetTime = f;
     if (*(char*)&slotPtr->unk00->unk94 & 1) {
         CombatController_ForceStance(*(char**)&((Struct_1408d42a0_unk158_b*)(((Struct_1408d42a0_unk_tls6a0*)unk_tls6a0)->unk158))->unk20, 1);
     }
@@ -284,14 +284,14 @@ void CombatBehaviorWaitBehindCover::Update() {
                 if (_InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)
                     held->DeleteThis();
             }
-            int saved = *(int*)&self->waitTimerTargetTime;  // src: GUESS (medium) timestamp-like field
-            *(unsigned int*)&self->waitTimer = (*(unsigned int*)&AITimer_fTimer);
-            *(int*)&self->waitTimerTargetTime = saved;
+            int saved = *(int*)&self->waitTimer.targetTime;  // src: GUESS (medium) timestamp-like field
+            *(unsigned int*)&self->waitTimer.startTime = (*(unsigned int*)&AITimer_fTimer);
+            *(int*)&self->waitTimer.targetTime = saved;
         }
     } else {
         // elapsed time since stored stamp, compared against the threshold at +0x14
-        float d = *(float*)&(*(unsigned int*)&AITimer_fTimer) - self->waitTimer;  // src: GUESS (medium)
-        if (d > self->waitTimerTargetTime)
+        float d = *(float*)&(*(unsigned int*)&AITimer_fTimer) - self->waitTimer.startTime;  // src: GUESS (medium)
+        if (d > self->waitTimer.targetTime)
             CombatBehaviorThread_Ascend(tls_blk());
     }
 }
@@ -301,7 +301,7 @@ void CombatBehaviorWaitBehindCover::Update() {
 void CombatBehaviorWaitBehindCover::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408d4690);
     CombatBehaviorWaitBehindCover* self = this;
-    AITimer_SaveGame(&self->waitTimer, stream);
+    AITimer_SaveGame(&self->waitTimer.startTime, stream);
     CombatObject_Save(stream, self->path);
     CombatObject_Save(stream, self->aimController);
 }
@@ -311,7 +311,7 @@ void* CombatBehaviorWaitBehindCover::LoadGame(BGSLoadGameBuffer* stream /* src: 
     SKD_FN(1408d46d0);
     CombatBehaviorWaitBehindCover* owner /* src: GUESS (medium) */ = this;
     CombatBehaviorWaitBehindCover* self = owner;  // src: GUESS (medium)
-    AITimer_LoadGame(&self->waitTimer, stream);
+    AITimer_LoadGame(&self->waitTimer.startTime, stream);
     CombatProjectileAimController* newSourceA = sub_140855090(stream);  // src: GUESS (medium)
     volatile long* oldA = (volatile long*)self->path;  // src: GUESS (medium)
     if ((void*)oldA != (void*)newSourceA) {

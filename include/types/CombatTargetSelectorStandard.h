@@ -41,8 +41,7 @@ struct CombatTargetSelectorStandard : public CombatTargetSelector {
 
     // flat union member was: const CombatTargetSelectorStandard_vtbl* vtbl; // classhdr: vtable access
 
-    float updateTimerStartTime;               // 28  // src: FO4_PDB (confidence: high) CombatTargetSelectorStandard::UpdateTimer.fStartTime (subtracted from the current time in SelectTarget in both games)
-    float updateTimerTargetTime;              // 2C  // src: FO4_PDB (confidence: high) CombatTargetSelectorStandard::UpdateTimer.fTargetTime (compared with the elapsed time in SelectTarget in both games)
+    clib::AITimer updateTimer;                // 28  AITimer  // src: FO4_PDB (confidence: high) CombatTargetSelectorStandard::UpdateTimer (subtracted from the current time in SelectTarget in both games)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatTargetSelectorStandard* Construct(void* apCombatController /* name src: FO4_PDB */, unsigned int aePriority /* name src: FO4_PDB */);           // sub_140861fc0
@@ -59,5 +58,4 @@ static_assert(offsetof(CombatTargetSelectorStandard, combatController) == 0x10, 
 static_assert(offsetof(CombatTargetSelectorStandard, target) == 0x18, "CombatTargetSelectorStandard layout");
 static_assert(offsetof(CombatTargetSelectorStandard, priority) == 0x1C, "CombatTargetSelectorStandard layout");
 static_assert(offsetof(CombatTargetSelectorStandard, flags) == 0x20, "CombatTargetSelectorStandard layout");
-static_assert(offsetof(CombatTargetSelectorStandard, updateTimerStartTime) == 0x28, "CombatTargetSelectorStandard layout");
-static_assert(offsetof(CombatTargetSelectorStandard, updateTimerTargetTime) == 0x2C, "CombatTargetSelectorStandard layout");
+static_assert(offsetof(CombatTargetSelectorStandard, updateTimer) == 0x28, "CombatTargetSelectorStandard layout");

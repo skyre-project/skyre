@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
@@ -17,7 +18,6 @@ struct CombatBehaviorWaitBehindCover {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* aimController;                     // 00  // src: FO4_PDB (confidence: medium) (CombatBehaviorWaitBehindCover::spAimController)
     void* path;                              // 08  // src: FO4_PDB (confidence: medium) (CombatBehaviorWaitBehindCover::spPath)
-    float waitTimer;                         // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorWaitBehindCover::WaitTimer)
-    float waitTimerTargetTime;               // 14  // src: FO4_PDB (confidence: high) CombatBehaviorWaitBehindCover::WaitTimer.fTargetTime (wait time computed on Enter and kept when the timer restarts)
+    clib::AITimer waitTimer;                  // 10  AITimer  // src: FO4_PDB (confidence: high) CombatBehaviorWaitBehindCover::WaitTimer (wait time computed on Enter and kept when the timer restarts)
 };
-static_assert(offsetof(CombatBehaviorWaitBehindCover, waitTimerTargetTime) == 0x14, "CombatBehaviorWaitBehindCover layout");
+static_assert(offsetof(CombatBehaviorWaitBehindCover, waitTimer) == 0x10, "CombatBehaviorWaitBehindCover layout");

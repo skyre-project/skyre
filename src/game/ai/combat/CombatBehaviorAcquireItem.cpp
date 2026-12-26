@@ -365,7 +365,7 @@ void CombatBehaviorAcquireItem::Update() {
         return;
     }
 
-    if (thread->waitTimerTargetTime == 0.0f) {
+    if (thread->waitTimer.targetTime == 0.0f) {
         Struct_140877320_mgr* mgr = (Struct_140877320_mgr*)*(char**)(*(char**)(get_tls_6a0() + 0x158) + 0x20);  // src: GUESS (medium)
         HandleRef ref;
         Struct_140877320_actor* actor;  // src: GUESS (medium)
@@ -391,14 +391,14 @@ void CombatBehaviorAcquireItem::Update() {
         if ((actor->unkCC & 0xE0u) < 0x60u) {
             float actionDelay = fCombatAcquirePickupAnimationDelay;  // src: GUESS (medium)
             float now = AITimer_fTimer;  // src: GUESS (medium)
-            thread->waitTimerStartTime = now;
-            thread->waitTimerTargetTime = actionDelay;
+            thread->waitTimer.startTime = now;
+            thread->waitTimer.targetTime = actionDelay;
         }
         return;
     }
 
     float now = AITimer_fTimer;  // src: GUESS (medium)
-    if (thread->pickupTimerTargetTime != 0.0f && (now - thread->pickupTimerStartTime) > thread->pickupTimerTargetTime) {
+    if (thread->pickupTimer.targetTime != 0.0f && (now - thread->pickupTimer.startTime) > thread->pickupTimer.targetTime) {
         Struct_140877320_tls* tls = (Struct_140877320_tls*)get_tls_base();  // src: GUESS (medium)
         Struct_140877320_mgr* mgr = (Struct_140877320_mgr*)*(char**)(((Struct_140877320_unk6A0*)tls->unk6A0)->unk158 + 0x20);  // src: GUESS (medium)
         HandleRef ref1;
@@ -448,12 +448,12 @@ void CombatBehaviorAcquireItem::Update() {
             Struct_140877320_mgr2* mgr2 = (Struct_140877320_mgr2*)*(char**)(((Struct_140877320_unk6A0*)tls->unk6A0)->unk158 + 0x20);  // src: GUESS (medium)
             CombatInventory_ForceEquipmentUpdate(mgr2->unk10);
         }
-        *(unsigned int*)&thread->pickupTimerTargetTime = 0;
+        *(unsigned int*)&thread->pickupTimer.targetTime = 0;
         thread->itemRadius = -1.0f;
         return;
     }
 
-    if ((now - thread->waitTimerStartTime) > thread->waitTimerTargetTime) {
+    if ((now - thread->waitTimer.startTime) > thread->waitTimer.targetTime) {
         if (thread->itemRadius < 0.0f) {
             ((void (*)(char* a))CombatBehaviorThread_Ascend)(get_tls_6a0());
         } else {
@@ -505,20 +505,20 @@ void CombatBehaviorAcquireItem::Update() {
                         }
                         float pickUpRaw = sub_14080e3d0((char*)&actionData, g_strPickUp);  // src: GUESS (medium)
                         float pickUpLength = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(pickUpRaw), _mm_set_ss(kFloat_0p01_copy3)));  // src: GUESS (medium)
-                        thread->pickupTimerStartTime = AITimer_fTimer;
-                        thread->pickupTimerTargetTime = pickUpLength;
+                        thread->pickupTimer.startTime = AITimer_fTimer;
+                        thread->pickupTimer.targetTime = pickUpLength;
 
                         float actionRaw = CombatAnimation_GetLength((char*)&actionData);  // src: GUESS (medium)
                         float actionLength = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(actionRaw), _mm_set_ss(kFloat_0p01_copy3)));  // src: GUESS (medium)
-                        thread->waitTimerStartTime = AITimer_fTimer;
-                        thread->waitTimerTargetTime = actionLength;
+                        thread->waitTimer.startTime = AITimer_fTimer;
+                        thread->waitTimer.targetTime = actionLength;
 
                         CombatAnimation_Execute((void***)&actionData);
                     } else {
-                        thread->pickupTimerStartTime = AITimer_fTimer;
-                        thread->pickupTimerTargetTime = 0.01f;
-                        thread->waitTimerStartTime = AITimer_fTimer;
-                        thread->waitTimerTargetTime = 0.01f;
+                        thread->pickupTimer.startTime = AITimer_fTimer;
+                        thread->pickupTimer.targetTime = 0.01f;
+                        thread->waitTimer.startTime = AITimer_fTimer;
+                        thread->waitTimer.targetTime = 0.01f;
                     }
                 }
             }

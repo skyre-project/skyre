@@ -429,7 +429,7 @@ void CombatBehaviorFallback::Update() {
     CombatBehaviorFallback* self /* src: GUESS (medium) */ = this;
     RefObj* target = (RefObj*)self->path;  // src: GUESS (medium) stored ref at offset 0
     if (!target) {
-        if (AITimer_fTimer - self->waitTimerStartTime <= self->waitTimerTargetTime) {
+        if (AITimer_fTimer - self->waitTimer.startTime <= self->waitTimer.targetTime) {
             return;
         }
         CombatBehaviorThread_Ascend(get_tls_6a0());
@@ -480,12 +480,12 @@ void CombatBehaviorFallback::Update() {
         guard.ptr = ptr;
 
         float res = CombatAIFormulas_CalcFallbackWaitTime((Actor*)ptr);  // src: GUESS (low)
-        self->waitTimerStartTime = AITimer_fTimer;
-        self->waitTimerTargetTime = res;
+        self->waitTimer.startTime = AITimer_fTimer;
+        self->waitTimer.targetTime = res;
         return;
     }
 
-    if (AITimer_fTimer - self->checkPathTimerStartTime <= self->checkPathTimerTargetTime) {
+    if (AITimer_fTimer - self->checkPathTimer.startTime <= self->checkPathTimer.targetTime) {
         return;
     }
 
@@ -550,14 +550,14 @@ void CombatBehaviorFallback::Update() {
                 !CombatUtilities_CheckMovementAngle(&ptr1->data.location.x, buf.data, &ptr2->data.location.x, fCombatFallbackMaxAngle * kFloat_0p01745329)) {
                 release_ref_obj((RefObj**)self);
                 float val = fCombatFallbackWaitTimeMin;  // src: GUESS (low)
-                self->waitTimerStartTime = AITimer_fTimer;
-                self->waitTimerTargetTime = val;
+                self->waitTimer.startTime = AITimer_fTimer;
+                self->waitTimer.targetTime = val;
             }
         }
     }
 
-    self->checkPathTimerStartTime = AITimer_fTimer;
-    *(uint32_t*)&self->checkPathTimerTargetTime = 0x3DCCCCCDu;
+    self->checkPathTimer.startTime = AITimer_fTimer;
+    *(uint32_t*)&self->checkPathTimer.targetTime = 0x3DCCCCCDu;
 }
 
 // sub_1408842c0  name: CombatBehaviorFallback::LoadGame  // src: FO4_PDB (order: between 140884280 and 140884960; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 93, here 102)
@@ -566,8 +566,8 @@ __int64 CombatBehaviorFallback::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS
     SKD_FN(1408842c0);
     CombatBehaviorFallback* obj /* src: GUESS (low) */ = this;
     CombatBehaviorFallback* self = obj;
-    AITimer_LoadGame(&self->checkPathTimerStartTime, stream);
-    AITimer_LoadGame(&self->waitTimerStartTime, stream);
+    AITimer_LoadGame(&self->checkPathTimer.startTime, stream);
+    AITimer_LoadGame(&self->waitTimer.startTime, stream);
     CombatProjectileAimController* newPtr = sub_140855090(stream);  // src: GUESS (medium) [retyped newPtr -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
     volatile long* oldObj = (volatile long*)self->path;  // src: GUESS (medium)
     if ((long long)self->path != (__int64)newPtr) {

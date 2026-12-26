@@ -1384,7 +1384,7 @@ void CombatController::Update() {
                 uint32_t count = this->aimControllers.size;  // src: GUESS (medium)
                 for (uint32_t i = 0; i < count; ++i) {  // src: GUESS (medium)
                     CombatAimController* elem = (CombatAimController*)((char**)this->aimControllers.data)[i];  // src: GUESS (low)
-                    if ((AITimer_fTimer - elem->updateTimerStartTime) > elem->combatAimTrackTargetUpdateTime) {
+                    if ((AITimer_fTimer - elem->updateTimer.startTime) > elem->updateTimer.targetTime) {
                         uint32_t flags = elem->ownerID;  // src: GUESS (low)
                         if ((~(uint8_t)(flags >> 1)) & 1) {
                             elem->Update();
@@ -1456,8 +1456,8 @@ char CombatController::UpdateLow() {
         }
         refBSlots[1] = refB;
         if (0.0f > this->lowMovementDelta) {
-            this->updateTimer.aiTimer = AITimer_fTimer;
-            *(long long*)&this->updateTimer.timer = 0x3F800000;
+            this->updateTimer.startTime = AITimer_fTimer;
+            *(long long*)&this->updateTimer.targetTime = 0x3F800000;
             if (refB) {
                 if (bEncounterZoneTargetRestrict_Combat) {
                     BGSEncounterZone* ptrB = TESObjectREFR_GetLocationEncounterZone(refB);  // src: GUESS (low)
@@ -1468,17 +1468,17 @@ char CombatController::UpdateLow() {
                 }
             }
         }
-        if (AITimer_fTimer - this->updateTimer.aiTimer > this->updateTimer.timer) {
+        if (AITimer_fTimer - this->updateTimer.startTime > this->updateTimer.targetTime) {
             CombatState_UpdateLow(this->state);
             sub_140563dc0((char*)this);
             ((void (*)(void* p))CombatBehaviorController_Update)(this->behaviorController);
             ok = ((bool (*)(char*))&Actor_IsPathing)((char*)refA);
             if (ok) {
-                this->lowMovementDelta = AITimer_fTimer - this->updateTimer.aiTimer;
+                this->lowMovementDelta = AITimer_fTimer - this->updateTimer.startTime;
                 ExtraDataList_AddBadPositionExtra((char*)&refA->unk70);
             }
-            this->updateTimer.aiTimer = AITimer_fTimer;
-            this->updateTimer.timer = 1.0f;
+            this->updateTimer.startTime = AITimer_fTimer;
+            this->updateTimer.targetTime = 1.0f;
         }
         if (heldB) {
             long remainingB = _InterlockedExchangeAdd((volatile long*)&heldB->unk28, -1) - 1;  // src: GUESS (medium)
@@ -2176,7 +2176,7 @@ CombatController* CombatController::Construct_14055fee0(Actor* actor /* src: GUE
     SKD_FN(14055fee0);
     *(uint64_t*)&this->attackerHandle = 0;  // src: GUESS (confidence: medium) (read off the code: member CombatController)
     this->previousTargetHandle = 0;
-    *(uint64_t*)&this->updateTimer.aiTimer = 0;
+    *(uint64_t*)&this->updateTimer.startTime = 0;
 
     new ((char*)&this->aimControllers) SubPair();
     (*(unsigned long long*)&this->aimControllerLock.owningThread) = 0;
@@ -2223,8 +2223,8 @@ CombatController* CombatController::Construct_14055fee0(Actor* actor /* src: GUE
     *(unsigned int*)&this->lowMovementDelta = 0;
     this->cacheCount = 0;
     (*(unsigned int*)&this->stoppedCombat) = 0;
-    this->updateTimer.aiTimer = AITimer_fTimer;
-    this->updateTimer.timer = 1.0f;
+    this->updateTimer.startTime = AITimer_fTimer;
+    this->updateTimer.targetTime = 1.0f;
 
     if (actor) {
         *(uint8_t*)&this->ignoringCombat = AIProcess_GetIgnoringCombat((char*)actor->currentProcess);

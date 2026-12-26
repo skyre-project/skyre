@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct CombatBehaviorTreeNodeObject;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
@@ -18,7 +19,6 @@ struct CombatBehaviorOrbit {
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     int64_t path;                            // 00  // src: GUESS (confidence: medium) (holds the combat path created around the target and started)
-    float orbitTimerStartTime;               // 08  // src: FO4_PDB (confidence: high) CombatBehaviorOrbit::OrbitTimer.fStartTime (set to the AI time in Enter after the path starts)
-    float orbitTimerTargetTime;              // 0C  // src: FO4_PDB (confidence: high) CombatBehaviorOrbit::OrbitTimer.fTargetTime (set from CalcOrbitTime as in FO4)
+    clib::AITimer orbitTimer;                 // 08  AITimer  // src: FO4_PDB (confidence: high) CombatBehaviorOrbit::OrbitTimer (set to the AI time in Enter after the path starts)
 };
-static_assert(offsetof(CombatBehaviorOrbit, orbitTimerTargetTime) == 0xC, "CombatBehaviorOrbit layout");
+static_assert(offsetof(CombatBehaviorOrbit, orbitTimer) == 0x08, "CombatBehaviorOrbit layout");

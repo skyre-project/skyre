@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct CombatBehaviorSearchInvestigateDoor {
@@ -16,7 +17,6 @@ struct CombatBehaviorSearchInvestigateDoor {
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* path;                              // 00  // src: FO4_PDB (confidence: high) (CombatBehaviorSearchInvestigateDoor::spPath)
     uint32_t searchDoorHandle;               // 08  // src: FO4_PDB (confidence: medium) (CombatBehaviorSearchInvestigateDoor::hSearchDoor)
-    float fadeTimerStartTime;                // 0C  // src: FO4_PDB (confidence: high) CombatBehaviorSearchInvestigateDoor::FadeTimer.fStartTime (set to the AI time right after FadeOut)
-    float fadeTimerTargetTime;               // 10  // src: FO4_PDB (confidence: high) CombatBehaviorSearchInvestigateDoor::FadeTimer.fTargetTime (set to 3 seconds after FadeOut as in FO4)
+    clib::AITimer fadeTimer;                  // 0C  AITimer  // src: FO4_PDB (confidence: high) CombatBehaviorSearchInvestigateDoor::FadeTimer (set to the AI time right after FadeOut)
 };
-static_assert(offsetof(CombatBehaviorSearchInvestigateDoor, fadeTimerTargetTime) == 0x10, "CombatBehaviorSearchInvestigateDoor layout");
+static_assert(offsetof(CombatBehaviorSearchInvestigateDoor, fadeTimer) == 0x0C, "CombatBehaviorSearchInvestigateDoor layout");

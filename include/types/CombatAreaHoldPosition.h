@@ -64,5 +64,5 @@ static_assert(offsetof(CombatAreaHoldPosition, location.z) == 0x38, "CombatAreaH
 static_assert(offsetof(CombatAreaHoldPosition, locationSpace) == 0x40, "CombatAreaHoldPosition layout");
 static_assert(offsetof(CombatAreaHoldPosition, combatAreaStandardRadius) == 0x48, "CombatAreaHoldPosition layout");
 static_assert(offsetof(CombatAreaHoldPosition, refHandle) == 0x50, "CombatAreaHoldPosition layout");
-static_assert(offsetof(CombatAreaHoldPosition, updateRefTimerStartTime) == 0x54, "CombatAreaHoldPosition layout");
-static_assert(offsetof(CombatAreaHoldPosition, updateRefTimerTargetTime) == 0x58, "CombatAreaHoldPosition layout");
+static_assert(offsetof(CombatAreaHoldPosition, updateRefTimer.startTime) == 0x54, "CombatAreaHoldPosition layout");
+static_assert(offsetof(CombatAreaHoldPosition, updateRefTimer.targetTime) == 0x58, "CombatAreaHoldPosition layout");

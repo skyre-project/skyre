@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd.h"
+#include "types/_nested.h"
 
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
@@ -20,9 +21,7 @@ struct CombatBehaviorDodgeThreat {
     unsigned char pathingRequest[0x8];       // 08  // src: GUESS (confidence: medium) (loaded with DoReadPathingRequest and used to set the actor's pathfinding goal)
     void* aimController;                     // 10  // src: FO4_PDB (confidence: high) CombatBehaviorDodgeThreat::spAimController (loaded after the base path as the aim controller is in FO4)
     void* threat;                            // 18  // src: GUESS (confidence: high) (loaded from CombatThreatMap GetThreat, its position is dodged)
-    float waitTimer;                         // 20  // src: FO4_PDB (confidence: medium) (CombatBehaviorDodgeThreat::WaitTimer)
-    float waitTimerTargetTime;               // 24  // src: FO4_PDB (confidence: high) CombatBehaviorDodgeThreat::WaitTimer.fTargetTime (behaviour ends when the first timer elapses)
-    float checkThreatTimer;                  // 28  // src: FO4_PDB (confidence: medium) (CombatBehaviorDodgeThreat::CheckThreatTimer)
-    float checkThreatTimerTargetTime;        // 2C  // src: FO4_PDB (confidence: high) CombatBehaviorDodgeThreat::CheckThreatTimer.fTargetTime (duration of the second timer that rechecks the threat)
+    clib::AITimer waitTimer;                  // 20  AITimer  // src: FO4_PDB (confidence: high) CombatBehaviorDodgeThreat::WaitTimer (behaviour ends when the first timer elapses)
+    clib::AITimer checkThreatTimer;           // 28  AITimer  // src: FO4_PDB (confidence: high) CombatBehaviorDodgeThreat::CheckThreatTimer (duration of the second timer that rechecks the threat)
 };
-static_assert(offsetof(CombatBehaviorDodgeThreat, checkThreatTimerTargetTime) == 0x2C, "CombatBehaviorDodgeThreat layout");
+static_assert(offsetof(CombatBehaviorDodgeThreat, checkThreatTimer) == 0x28, "CombatBehaviorDodgeThreat layout");

@@ -57,8 +57,7 @@ struct CombatAimController : public CombatAimControllerBase {
     int32_t priority;                         // 34  std::int32_t  // src: FO4_PDB +0x34 (old: unk34)
     int32_t currentPriority;                  // 38  std::int32_t  // src: FO4_PDB +0x38 (old: unk38)
     int32_t ownerID;                          // 3C  std::int32_t  // src: FO4_PDB (confidence: medium) CombatAimController::uiOwnerID (old: flags)
-    float updateTimerStartTime;               // 40  // src: FO4_PDB (confidence: high) CombatAimController::UpdateTimer.fStartTime (loaded as a timer after ownerID and compared with the AI time in CheckAim)
-    float combatAimTrackTargetUpdateTime;     // 44  // src: EXE +0x44 (old: unk44)
+    clib::AITimer updateTimer;                // 40  AITimer  // src: FO4_PDB (confidence: high) CombatAimController::UpdateTimer (loaded as a timer after ownerID and compared with the AI time in CheckAim)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatAimController* Construct_140809ee0(CombatController* owner /* src: GUESS (low) */, int initValue /* src: GUESS (low) */); // sub_140809ee0
@@ -85,5 +84,4 @@ static_assert(offsetof(CombatAimController, targetHandle) == 0x30, "CombatAimCon
 static_assert(offsetof(CombatAimController, priority) == 0x34, "CombatAimController layout");
 static_assert(offsetof(CombatAimController, currentPriority) == 0x38, "CombatAimController layout");
 static_assert(offsetof(CombatAimController, ownerID) == 0x3C, "CombatAimController layout");
-static_assert(offsetof(CombatAimController, updateTimerStartTime) == 0x40, "CombatAimController layout");
-static_assert(offsetof(CombatAimController, combatAimTrackTargetUpdateTime) == 0x44, "CombatAimController layout");
+static_assert(offsetof(CombatAimController, updateTimer) == 0x40, "CombatAimController layout");

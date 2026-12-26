@@ -1335,14 +1335,14 @@ void CombatPath::Update() {
                     BSPathingLocation_HasNavMeshData(&target->start) == 0 ||
                     StaticAvoidNodeManager_IsLocationInAvoidNode(StaticAvoidNodeManager_pInstance, &target->goal.location) != 0) {
                     float now = AITimer_fTimer;  // src: GUESS (high) current game time
-                    if (now - this->retryTimer.aiTimer > this->retryTimer.timer) {
+                    if (now - this->retryTimer.startTime > this->retryTimer.targetTime) {
                         this->state = 5;
                     } else {
-                        this->waitTimer.aiTimer = now;
-                        *(unsigned int*)&this->waitTimer.timer = 0x3e800000u;  // 0.25f
+                        this->waitTimer.startTime = now;
+                        *(unsigned int*)&this->waitTimer.targetTime = 0x3e800000u;  // 0.25f
                         this->state = 3;
                     }
-                } else if (AITimer_fTimer - this->waitTimer.aiTimer > this->waitTimer.timer) {
+                } else if (AITimer_fTimer - this->waitTimer.startTime > this->waitTimer.targetTime) {
                     sub_1408da4d0(this);
                     this->Start();
                 }
@@ -1503,7 +1503,7 @@ unsigned CombatPath::UpdateTargetState_1408dc4d0(unsigned* other /* src: GUESS (
             if ((unsigned)stateIndex != 0xFFFFFFFFu) {
                 char* table = (char*)this->pathController;  // src: GUESS (medium)
                 (*(unsigned int*)this) = *(unsigned*)(table + 8 * stateIndex);
-                *(unsigned int*)&this->retryTimer.aiTimer = *(unsigned*)(table + 8 * (unsigned long long)owner->unk148 + 4);
+                *(unsigned int*)&this->retryTimer.startTime = *(unsigned*)(table + 8 * (unsigned long long)owner->unk148 + 4);
                 char* refObj = 0;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)this, &refObj);
                 RefRel_1408dc4d0 refGuard(refObj);  // src: GUESS (low) (releases helper ref on scope exit)
@@ -1545,7 +1545,7 @@ unsigned CombatPath::UpdateTargetState_1408dc4d0(unsigned* other /* src: GUESS (
         Opaque_1408dc4d0_gateObj* gateRef = (Opaque_1408dc4d0_gateObj*)gateObj;  // src: GUESS (medium)
         if (gateRef) {
             // timing window check; a refresh is only valid inside it
-            if ((AITimer_fTimer - this->retryTimer.timer) > this->waitTimer.aiTimer && ((bool (*)(char* self, unsigned* other))CombatPathDestinationRef_UpdateRef)((char*)this, other)) {
+            if ((AITimer_fTimer - this->retryTimer.targetTime) > this->waitTimer.startTime && ((bool (*)(char* self, unsigned* other))CombatPathDestinationRef_UpdateRef)((char*)this, other)) {
                 stateCode = 2;
             }
         } else {

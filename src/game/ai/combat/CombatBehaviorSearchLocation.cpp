@@ -435,7 +435,7 @@ void CombatBehaviorSearchLocation::SaveGame(BGSSaveGameBuffer* stream /* src: GU
     // first field at offset 0 is a pointer to an object read from the stream
     CombatObject_Save(stream, self->path);
     BGSWorldLocation_SaveGame(&self->searchLocationWorldLoc, stream);
-    AITimer_SaveGame(&self->checkTimerStartTime, stream);
+    AITimer_SaveGame(&self->checkTimer.startTime, stream);
     PathingStreamSaveGame_ctor(tmp, stream);
     BSPathingLocation_Write(&self->searchPathingLocation, (BSPathingStreamWrite*)tmp);
 }

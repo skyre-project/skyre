@@ -220,13 +220,13 @@ unsigned int CombatMagicCasterWard::CheckStopCast_140834480(CombatController* ap
     float threshold = *(float*)fCombatMagicWardMagickaCastLimit;  // src: GUESS (medium) compared against the target's value
     if (magicTarget->GetActorValuePercentage(0x19) >= threshold) {
         // cooldown gate: re-evaluate only once the timer has expired or is unset
-        if (this->cooldownTimer.timer == 0.0f ||
-            (*(float*)AITimer_fTimer - this->cooldownTimer.aiTimer) > this->cooldownTimer.timer) {
+        if (this->cooldownTimer.targetTime == 0.0f ||
+            (*(float*)AITimer_fTimer - this->cooldownTimer.startTime) > this->cooldownTimer.targetTime) {
             if (this->CheckForHostileTarget((char*)apCombatController, true) || CombatMagicCasterWard_CheckForIncomingProjectile(this, (char*)apCombatController)) {
-                *(unsigned*)&this->cooldownTimer.timer = 0;
-            } else if (this->cooldownTimer.timer == 0.0f) {
-                this->cooldownTimer.aiTimer = *(float*)AITimer_fTimer;
-                this->cooldownTimer.timer = *(float*)fCombatMagicWardCooldownTime;
+                *(unsigned*)&this->cooldownTimer.targetTime = 0;
+            } else if (this->cooldownTimer.targetTime == 0.0f) {
+                this->cooldownTimer.startTime = *(float*)AITimer_fTimer;
+                this->cooldownTimer.targetTime = *(float*)fCombatMagicWardCooldownTime;
             } else {
                 stopCast = 1;
             }

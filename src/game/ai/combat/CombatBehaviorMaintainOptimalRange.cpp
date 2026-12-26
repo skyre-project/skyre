@@ -250,7 +250,7 @@ __int64 CombatBehaviorMaintainOptimalRange::LoadGame(BGSLoadGameBuffer* stream /
     CombatBehaviorMaintainOptimalRange* holder /* src: GUESS (medium) */ = this;
     __int64 newRef;  // src: GUESS (medium)
     volatile long* oldRef;  // src: GUESS (medium)
-    AITimer_LoadGame(&holder->checkPathTimerStartTime, stream);
+    AITimer_LoadGame(&holder->checkPathTimer.startTime, stream);
     newRef = (__int64)sub_140855090(stream);  // src: GUESS (low)
     oldRef = (volatile long*)holder->path;
     if ((long long)holder->path != newRef) {
