@@ -2,7 +2,7 @@
 // Releases array of owned objects at self+8 (count self+4), self+0x18 refcounted member, optionally frees self (flag bit 0).
 #include "array_element.h"
 #include "polymorphic_object.h"
-#include "types/BGSDestructionStageTable.h"
+#include "types/DestructibleObjectData.h"
 #include "types/MemoryManager.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -43,11 +43,11 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" volatile int DAT_14369ac98;
 
 // Destroys components, frees the items array, releases the refcounted member, and frees self if flag bit 0 is set.
-extern "C" char* sub_1401d6850(BGSDestructionStageTable* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" char* sub_1401d6850(DestructibleObjectData* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     unsigned index = 0;  // src: GUESS (high)
     // Walk the component array; count is a byte at self+4.
-    for (; index < (unsigned char)(char)self->count; index++) {
-        Struct_1401d6850_entry* entry = (Struct_1401d6850_entry*)*ARRAY_ELEMENT(char*, self->data, index);  // src: GUESS (medium)
+    for (; index < (unsigned char)(char)self->numStages; index++) {
+        Struct_1401d6850_entry* entry = (Struct_1401d6850_entry*)*ARRAY_ELEMENT(char*, self->stagesArray, index);  // src: GUESS (medium)
         if (entry) {
             // Owned sub-object at entry+0x20 is released via its first vtable slot before the entry is freed.
             void* owned = entry->unk20;  // src: GUESS (medium)
@@ -57,7 +57,7 @@ extern "C" char* sub_1401d6850(BGSDestructionStageTable* self /* src: GUESS (med
         }
     }
     // Items array is freed through the memory manager, which is lazily initialised once.
-    Opaque_1401d2af0_ptrArray* items = (Opaque_1401d2af0_ptrArray*)self->data;  // src: GUESS (medium)
+    Opaque_1401d2af0_ptrArray* items = (Opaque_1401d2af0_ptrArray*)self->stagesArray;  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(items, false);

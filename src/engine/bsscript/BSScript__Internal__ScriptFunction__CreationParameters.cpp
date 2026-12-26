@@ -2,7 +2,7 @@
 // Layout: types/BSScript__Internal__ScriptFunction__CreationParameters.h
 #include "types/BSScript__Internal__ScriptFunction__CreationParameters.h"
 // sub_1414dc6f0: conditional ScrapArray release at +0x60, then member teardown chain ending in tail call sub_140eb1100.
-struct BSScriptBytecodeCursor;
+struct BSScript__ByteCode__PackedInstructionStream;
 namespace {
 // Struct_1414dc6f0_base_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414dc6f0_base_3 {
@@ -37,7 +37,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void*);
 struct BSStringPool__Entry;
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
 extern "C" void BSFixedString_Release(void* str);
-extern "C" void BSScript_ByteCode_PackedInstructionStream_dtor(BSScriptBytecodeCursor* member /* src: GUESS (low) */);
+extern "C" void BSScript_ByteCode_PackedInstructionStream_dtor(BSScript__ByteCode__PackedInstructionStream* member /* src: GUESS (low) */);
 extern "C" void BSScript_Internal_VDescTable_RemoveTable(void* member /* src: GUESS (low) */);
 
 // sub_1414dc6f0  name: BSScript::Internal::ScriptFunction::CreationParameters::~CreationParameters  // src: FO4_PDB (order: between 1414dc6b0 and 1414dc900; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 117, here 140)
@@ -52,7 +52,7 @@ void BSScript__Internal__ScriptFunction__CreationParameters::Destruct_1414dc6f0(
             base->lineNumbers.size = 0;
         }
         BSFixedString_Release(((Struct_1414dc6f0_base_3*)base)->unk58);
-        BSScript_ByteCode_PackedInstructionStream_dtor((BSScriptBytecodeCursor*)((Struct_1414dc6f0_base_3*)base)->unk48);
+        BSScript_ByteCode_PackedInstructionStream_dtor((BSScript__ByteCode__PackedInstructionStream*)((Struct_1414dc6f0_base_3*)base)->unk48);
         BSFixedString_Release(((Struct_1414dc6f0_base_3*)base)->unk40);
         BSScript_Internal_VDescTable_RemoveTable(&((Struct_1414dc6f0_base_3*)base)->unk20);
         BSFixedString_Release(((Struct_1414dc6f0_base_3*)base)->unk10);

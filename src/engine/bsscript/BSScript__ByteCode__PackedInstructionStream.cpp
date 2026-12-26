@@ -1,7 +1,6 @@
 // BSScript__ByteCode__PackedInstructionStream: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSScript__ByteCode__PackedInstructionStream.h
 #include "types/BSScript__ByteCode__PackedInstructionStream.h"
-#include "types/BSScriptBytecodeCursor.h"
 #include <stdint.h>
 #include "types/MemoryManager.h"
 #include <cstdint>
@@ -9,8 +8,8 @@
 #include "skd_ints.h"
 #include <windows.h>
 #include "placeholder_slots.h"
-extern "C" void BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(BSScriptBytecodeCursor* a1);  // 1414a39c0
-struct BSScriptBytecodeCursor;
+extern "C" void BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(BSScript__ByteCode__PackedInstructionStream* a1);  // 1414a39c0
+struct BSScript__ByteCode__PackedInstructionStream;
 namespace {
 // Struct_1414a3170_srcBytes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a3170_srcBytes {
@@ -34,7 +33,7 @@ struct Struct_1414a3170_dstBytes {
 static_assert(sizeof(Struct_1414a3170_dstBytes) == 0x10, "Struct_1414a3170_dstBytes layout");
 }
 extern "C" __int64 BSScript_ByteCode_Argument_ReleaseBitStream(__int64* cursorState /* src: GUESS (low) */, unsigned int lo /* src: GUESS (low) */, unsigned int hi /* src: GUESS (low) */);  // 1414a2730
-extern "C" bool BSScript_ByteCode_PackedInstructionStream_ScanInstruction(BSScriptBytecodeCursor* self, long long* st, void* fn);  // 1414a37d0
+extern "C" bool BSScript_ByteCode_PackedInstructionStream_ScanInstruction(BSScript__ByteCode__PackedInstructionStream* self, long long* st, void* fn);  // 1414a37d0
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 namespace {
@@ -109,7 +108,7 @@ extern "C" unsigned int BSCRC32_GenerateCRC_e2510(void* out /* src: GUESS (low) 
 // sub_1414a3150: EH-framed forwarding thunk to sub_1414a39c0 (returns its result unchanged).
 void BSScript__ByteCode__PackedInstructionStream::Destruct_1414a3150() {
     SKD_FN(1414a3150);
-    BSScriptBytecodeCursor* a1 = (BSScriptBytecodeCursor*)this;
+    BSScript__ByteCode__PackedInstructionStream* a1 = this;
     try {
         BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(a1);
     } catch (...) {
@@ -121,16 +120,16 @@ void BSScript__ByteCode__PackedInstructionStream::Destruct_1414a3150() {
 // sub_1414a3170: reset dest via sub_1414a39c0, copy 16-byte record from src to dest, zero src's two qwords.
 long long BSScript__ByteCode__PackedInstructionStream::Adopt(void* srcBytes__p) {
     SKD_FN(1414a3170);
-    BSScriptBytecodeCursor* dst /* src: GUESS (medium) */ = (BSScriptBytecodeCursor*)this;
+    BSScript__ByteCode__PackedInstructionStream* dst /* src: GUESS (medium) */ = this;
     Struct_1414a3170_srcBytes* srcBytes /* src: GUESS (medium) */ = (Struct_1414a3170_srcBytes*)srcBytes__p;
     BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(dst);
-    BSScriptBytecodeCursor* dstBytes = dst;  // src: GUESS (medium)
+    BSScript__ByteCode__PackedInstructionStream* dstBytes = dst;  // src: GUESS (medium)
     // Copy the 16-byte record field by field: 4 + 2 + 1 + 1 bytes, then one qword.
-    dstBytes->offset = srcBytes->unk00;
-    dstBytes->operandSize = srcBytes->unk04;
-    dstBytes->opcode = srcBytes->unk06;
-    dstBytes->flags = srcBytes->unk07;
-    *(unsigned long long*)&dstBytes->data = srcBytes->unk08;
+    dstBytes->numInstructionBits = srcBytes->unk00;
+    dstBytes->jumpTargetBitCount = srcBytes->unk04;
+    dstBytes->localVariableBitCount = srcBytes->unk06;
+    dstBytes->memberVariableBitCount = srcBytes->unk07;
+    *(unsigned long long*)&dstBytes->instructions = srcBytes->unk08;
     // Clear the source record so it no longer owns the copied data.
     *(uint64_t*)&srcBytes->unk00 = 0;
     srcBytes->unk08 = 0;
@@ -141,20 +140,20 @@ long long BSScript__ByteCode__PackedInstructionStream::Adopt(void* srcBytes__p) 
 // sub_1414a39c0: iterate range cursor via sub_1414a37d0, then release/reset self->{+0,+8} under DAT_14369a810 lock.
 void BSScript__ByteCode__PackedInstructionStream::RemoveInstructions() {
     SKD_FN(1414a39c0);
-    BSScriptBytecodeCursor* self /* src: GUESS (medium) */ = (BSScriptBytecodeCursor*)this;
-    long long begin = (long long)self->data;  // src: GUESS (medium)
+    BSScript__ByteCode__PackedInstructionStream* self /* src: GUESS (medium) */ = this;
+    long long begin = (long long)self->instructions;  // src: GUESS (medium)
     long long cursor[2];  // src: GUESS (medium)
     cursor[0] = begin;
     cursor[1] = 0;
     unsigned int index = (unsigned int)cursor[1] + 8u * ((unsigned int)cursor[0] - (unsigned int)begin);  // src: GUESS (medium)
-    while (index < self->offset && BSScript_ByteCode_PackedInstructionStream_ScanInstruction(self, cursor, (void*)BSScript_ByteCode_Argument_ReleaseBitStream)) {
+    while (index < self->numInstructionBits && BSScript_ByteCode_PackedInstructionStream_ScanInstruction(self, cursor, (void*)BSScript_ByteCode_Argument_ReleaseBitStream)) {
         index = (unsigned int)cursor[1] + 8u * ((unsigned int)cursor[0] - (unsigned int)begin);
     }
-    void* buffer = self->data;  // src: GUESS (medium)
+    void* buffer = self->instructions;  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(buffer, 0);
-    self->data = 0;
+    self->instructions = 0;
     *(long long*)self = 0;
 }
 
@@ -168,17 +167,17 @@ void BSScript__ByteCode__PackedInstructionStream::RemoveInstructions() {
 // sub_1414a3410 called from sub_1414d9f40 with rcx = 0xe).
 unsigned int BSScript__ByteCode__PackedInstructionStream::BSScript_ByteCode_PackedInstructionStream_CountBytecodeInstructions() {
     SKD_FN(1414a31d0);
-    BSScriptBytecodeCursor* stream /* src: GUESS (medium) */ = (BSScriptBytecodeCursor*)this;
-    uint64_t* base = (uint64_t*)stream->data;
+    BSScript__ByteCode__PackedInstructionStream* stream /* src: GUESS (medium) */ = this;
+    uint64_t* base = (uint64_t*)stream->instructions;
     unsigned int steps = 0;  // src: GUESS (high) instruction count returned to caller
-    unsigned int bitLength = stream->offset;  // src: GUESS (medium) stream bit length in a1[0]
+    unsigned int bitLength = stream->numInstructionBits;  // src: GUESS (medium) stream bit length in a1[0]
     Cursor cur;  // src: GUESS (high) single 16-byte cursor object passed by address
     cur.p = base;
     cur.bit = 0;
     unsigned char ok = 1;  // src: GUESS (medium) last step result
     while ((unsigned int)((int)cur.bit + 8 * ((int)(uintptr_t)cur.p - (int)(uintptr_t)base)) < bitLength) {
         ++steps;
-        ok = ((unsigned char (*)(BSScriptBytecodeCursor* stream /* src: GUESS (medium) */, Cursor* cur /* src: GUESS (medium) */, void (*cb)()))BSScript_ByteCode_PackedInstructionStream_ScanInstruction)(stream, &cur, (void (*)())&BSScript_ByteCode_Argument_SkipBitStream);
+        ok = ((unsigned char (*)(BSScript__ByteCode__PackedInstructionStream* stream /* src: GUESS (medium) */, Cursor* cur /* src: GUESS (medium) */, void (*cb)()))BSScript_ByteCode_PackedInstructionStream_ScanInstruction)(stream, &cur, (void (*)())&BSScript_ByteCode_Argument_SkipBitStream);
         if (!ok)
             return 0xFFFFFFFFu;
     }

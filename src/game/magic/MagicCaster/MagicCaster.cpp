@@ -14,7 +14,7 @@
 #include "types/Effect.h"
 #include "types/Struct_1401488a0.h"
 #include "types/Struct_1405cc430.h"
-#include "types/ProjectileManagerState.h"
+#include "types/Projectile__Manager.h"
 #include "types/ProcessLists.h"
 #include "types/NiRefObject.h"
 #include "types/Actor.h"
@@ -1395,7 +1395,7 @@ void MagicCaster::FinishCast() {
         ((Struct_1405cd6b0_queryDesc*)queryDesc)->unk20 = EffectSetting_GetProjectile(avEffect, queryKind);
         ((Struct_1405cd6b0_queryDesc*)queryDesc)->unk78 = ((unsigned int (*)(long long*))(*(const MagicCaster_vtbl**)this)->GetCastingSource)((long long*)this);
 
-        ProjectileManagerState* mgr = (ProjectileManagerState*)Projectile_Manager_pInstance;  // src: GUESS (medium) manager singleton
+        Projectile__Manager* mgr = (Projectile__Manager*)Projectile_Manager_pInstance;  // src: GUESS (medium) manager singleton
         unsigned chosenId[2];  // src: GUESS (medium) id passed to sub_1405d0510
         chosenId[0] = BSUntypedPointerHandle_16_10_hNull;
         unsigned matchIdx = 0xffffffff;  // src: GUESS (medium) index of matching id
@@ -1404,24 +1404,24 @@ void MagicCaster::FinishCast() {
             unsigned long long idx1 = 0;  // src: GUESS (medium) loop index
             do {
                 if (matchIdx != 0xffffffff) break;
-                if (sub_1407f71c0(matchOut, (long long)mgr->unlimitedProjectiles.data + idx1 * 4, queryDesc) != 0)
+                if (sub_1407f71c0(matchOut, (long long)mgr->unlimited.data + idx1 * 4, queryDesc) != 0)
                     matchIdx = idx1;
                 unsigned next1 = (unsigned)idx1 + 1;  // src: GUESS (low) loop step
                 idx1 = next1;
             } while ((unsigned)idx1 < count);
         }
-        if (matchIdx < mgr->unlimitedProjectiles.size) {
-            mgr = (ProjectileManagerState*)mgr->unlimitedProjectiles.data;
+        if (matchIdx < mgr->unlimited.size) {
+            mgr = (Projectile__Manager*)mgr->unlimited.data;
             chosenId[0] = ((unsigned*)mgr)[(unsigned long long)matchIdx];
         } else {
             unsigned long long idx2 = 0;  // src: GUESS (medium) loop index
             matchIdx = 0xffffffff;
             u64 selIdx = 0xffffffff;  // src: GUESS (low) last matching index
-            count = mgr->limitedProjectiles.size;
+            count = mgr->limited.size;
             if (count != 0) {
                 do {
                     if (matchIdx != 0xffffffff) break;
-                    char ok1 = sub_1407f71c0(matchOut, (long long)mgr->limitedProjectiles.data + idx2 * 4, queryDesc);  // src: GUESS (low) match flag
+                    char ok1 = sub_1407f71c0(matchOut, (long long)mgr->limited.data + idx2 * 4, queryDesc);  // src: GUESS (low) match flag
                     matchIdx = selIdx;
                     if (ok1 != 0) {
                         selIdx = idx2;
@@ -1431,8 +1431,8 @@ void MagicCaster::FinishCast() {
                     idx2 = next2;
                 } while ((unsigned)idx2 < count);
             }
-            if (matchIdx < mgr->limitedProjectiles.size) {
-                mgr = (ProjectileManagerState*)mgr->limitedProjectiles.data;
+            if (matchIdx < mgr->limited.size) {
+                mgr = (Projectile__Manager*)mgr->limited.data;
                 chosenId[0] = ((unsigned*)mgr)[(unsigned long long)matchIdx];
             }
         }

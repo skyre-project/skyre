@@ -100,7 +100,7 @@
 #include "types/DetectionState.h"
 #include "types/Struct_140a45e40.h"
 #include "types/DetectionSoundEvent.h"
-#include "types/ProjectileManagerState.h"
+#include "types/Projectile__Manager.h"
 #include "types/Sky.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_1411b6f20.h"
@@ -6061,9 +6061,9 @@ void Actor::CalculateDetectionFormula(Actor* target /* src: GUESS (high) */, int
         }
 
         {
-            ProjectileManagerState* mgr = (ProjectileManagerState*)Projectile_Manager_pInstance;
-            SpinLockGuard_1406a33b0 guard((volatile unsigned long*)&mgr->projectileListLock);
-            CollectNearbyRefs_b79c0((char*)&mgr->unlimitedProjectiles, &q.field_0);
+            Projectile__Manager* mgr = (Projectile__Manager*)Projectile_Manager_pInstance;
+            SpinLockGuard_1406a33b0 guard((volatile unsigned long*)&mgr->projectileLock);
+            CollectNearbyRefs_b79c0((char*)&mgr->unlimited, &q.field_0);
         }
 
         if (q.arr_size) {

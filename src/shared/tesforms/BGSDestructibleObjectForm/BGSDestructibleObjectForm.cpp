@@ -6,7 +6,7 @@
 #include "types/Struct_1401d5ac0.h"
 #include "types/Struct_1401d2af0.h"
 #include "types/TESModel.h"
-#include "types/BGSDestructionStageTable.h"
+#include "types/DestructibleObjectData.h"
 #include "types/BGSDestructibleObjectForm.h"
 #include "mem_tag_scope_field64.h"
 #include "types/TESFile.h"
@@ -357,16 +357,16 @@ void BGSDestructibleObjectForm::CopyComponent(BaseFormComponent* rhs) {
         return;
     Struct_1401d2af0* srcTable = (Struct_1401d2af0*)*(char**)&(*(TESFileArray**)&srcComp->data);  // src: GUESS (medium)
     if (!srcTable) {
-        BGSDestructionStageTable* oldData = (BGSDestructionStageTable*)this->data;  // src: GUESS (medium)
+        DestructibleObjectData* oldData = this->data;  // src: GUESS (medium)
         if (oldData)
             BGSDestructibleObjectForm_Destroy(oldData, 1);
         this->data = nullptr;
         return;
     }
-    BGSDestructionStageTable* table = (BGSDestructionStageTable*)this->data;  // src: GUESS (medium)
+    DestructibleObjectData* table = this->data;  // src: GUESS (medium)
     if (table) {
-        for (unsigned i = 0; i < table->count; table = (BGSDestructionStageTable*)this->data) {  // src: GUESS (medium)
-            Struct_1401d2af0_stage* stage = (Struct_1401d2af0_stage*)((char**)table->data)[i];  // src: GUESS (medium)
+        for (unsigned i = 0; i < table->numStages; table = this->data) {  // src: GUESS (medium)
+            Struct_1401d2af0_stage* stage = (Struct_1401d2af0_stage*)((char**)table->stagesArray)[i];  // src: GUESS (medium)
             if (stage) {
                 void** stageObj = (void**)stage->unk20;  // src: GUESS (medium)
                 if (stageObj)
@@ -375,7 +375,7 @@ void BGSDestructibleObjectForm::CopyComponent(BaseFormComponent* rhs) {
             }
             ++i;
         }
-        Opaque_1401d2af0_ptrArray* ptrArray = (Opaque_1401d2af0_ptrArray*)table->data;  // src: GUESS (medium)
+        Opaque_1401d2af0_ptrArray* ptrArray = (Opaque_1401d2af0_ptrArray*)table->stagesArray;  // src: GUESS (medium)
         mm_ensure();
         MemoryManager_Instance_cbuffer.Deallocate(ptrArray, 0);
         ((Struct_1401d2af0_data*)this->data)->unk08 = 0;
@@ -396,18 +396,18 @@ void BGSDestructibleObjectForm::CopyComponent(BaseFormComponent* rhs) {
     ((Struct_1401d2af0_data*)this->data)->unk05 = srcTable->unk05;
     *(int*)this->data = srcTable->unk00;
     ((Struct_1401d2af0_data*)this->data)->unk04 = srcTable->unk04;
-    BGSDestructionStageTable* t = (BGSDestructionStageTable*)this->data;
-    if (!t->count)
+    DestructibleObjectData* t = this->data;
+    if (!t->numStages)
         return;
     ((Struct_1401d2af0_data*)this->data)->unk08 = BGSDestructibleObjectForm_AllocateStages(this, ((Struct_1401d2af0_data*)this->data)->unk04);
     unsigned stageIdx = 0;  // src: GUESS (medium)
-    BGSDestructionStageTable* dstTable = (BGSDestructionStageTable*)this->data;  // src: GUESS (medium)
-    if (!dstTable->count)
+    DestructibleObjectData* dstTable = this->data;  // src: GUESS (medium)
+    if (!dstTable->numStages)
         return;
     do {
         unsigned long long offset = 8ull * stageIdx;  // src: GUESS (medium)
         Struct_1401d2af0_srcStage* srcStage = (Struct_1401d2af0_srcStage*)*(char**)(offset + (char*)srcTable->unk08);  // src: GUESS (medium)
-        Struct_1401d2af0_srcStage* dstStage = (Struct_1401d2af0_srcStage*)*(char**)(offset + (char*)dstTable->data);  // src: GUESS (medium)
+        Struct_1401d2af0_srcStage* dstStage = (Struct_1401d2af0_srcStage*)*(char**)(offset + (char*)dstTable->stagesArray);  // src: GUESS (medium)
         if (srcStage) {
             dstStage->unk01 = srcStage->unk01;
             dstStage->unk04 = srcStage->unk04;
@@ -430,8 +430,8 @@ void BGSDestructibleObjectForm::CopyComponent(BaseFormComponent* rhs) {
             }
         }
         ++stageIdx;
-        dstTable = (BGSDestructionStageTable*)this->data;
-    } while (stageIdx < dstTable->count);
+        dstTable = this->data;
+    } while (stageIdx < dstTable->numStages);
 }
 
 // sub_1401d2dc0  name: BGSDestructibleObjectForm::ResolveDestructionStages  // src: GUESS (confidence: medium) (iterates stage records with explosion +8, debris +0x10, model-swap +0x20 fields; called from every I)
@@ -441,12 +441,12 @@ void BGSDestructibleObjectForm::ResolveDestructionStages(ScrollItem* form /* src
     SKD_FN(1401d2dc0);
     typedef void (*fn_defer_t)(void*);
     typedef float (*fn_f_t)(void*, int);
-    BGSDestructionStageTable* recs = (BGSDestructionStageTable*)this->data;  // src: GUESS (medium) record table header
+    DestructibleObjectData* recs = this->data;  // src: GUESS (medium) record table header
     if (recs == 0) return;
     unsigned long long idx = 0;  // src: GUESS (high) loop index
-    if ((char)recs->count != 0) {
+    if ((char)recs->numStages != 0) {
         do {
-            Struct_1401d2dc0_rec* rec = (Struct_1401d2dc0_rec*)((char**)recs->data)[idx];  // src: GUESS (medium) current record
+            Struct_1401d2dc0_rec* rec = (Struct_1401d2dc0_rec*)((char**)recs->stagesArray)[idx];  // src: GUESS (medium) current record
             long long explosionId = (long long)rec->unk08;  // src: GUESS (medium) explosion form id
             if (explosionId != 0) {
                 int formId = explosionId;  // src: GUESS (medium) form id
@@ -455,16 +455,16 @@ void BGSDestructibleObjectForm::ResolveDestructionStages(ScrollItem* form /* src
                 void* resolved = TESForm_GetFormByNumericID(formId);  // src: GUESS (low) looked-up form
                 void* cast = __RTDynamicCast(resolved, 0, desc_1420db9f8, desc_1420dbd80, 0);  // src: GUESS (medium) RTTI-cast result
                 rec->unk08 = cast;
-                recs = (BGSDestructionStageTable*)this->data;
+                recs = this->data;
                 if (rec->unk08 == 0 && form != nullptr && g_BGSBipedModelList_ResolveListFormRef_flag == 0) {
                     g_BGSBipedModelList_ResolveListFormRef_flag = 1;  // re-entry guard
                     void* obj = form;  // src: GUESS (medium) deferred-fixup target
                     ((fn_defer_t)(*(const TESForm_vtbl**)obj)->GetFormEditorID)(obj);  // class: RECORDED (memory, call not seen)
                     g_BGSBipedModelList_ResolveListFormRef_flag = 0;
-                    recs = (BGSDestructionStageTable*)this->data;
+                    recs = this->data;
                 }
             }
-            long long debrisId = ((Struct_1401d2dc0_idx*)(((char**)recs->data)[idx]))->unk10;  // src: GUESS (medium) debris form id
+            long long debrisId = ((Struct_1401d2dc0_idx*)(((char**)recs->stagesArray)[idx]))->unk10;  // src: GUESS (medium) debris form id
             if (debrisId != 0) {
                 int formId = debrisId;  // src: GUESS (medium) form id
                 unsigned long long fileIndex = TESForm_GetFile(form, 0xffffffffu);  // src: GUESS (low) compile index
@@ -472,22 +472,22 @@ void BGSDestructibleObjectForm::ResolveDestructionStages(ScrollItem* form /* src
                 void* resolved = TESForm_GetFormByNumericID(formId);  // src: GUESS (low) looked-up form
                 void* cast = __RTDynamicCast(resolved, 0, desc_1420db9f8, desc_1420dfbc8, 0);  // src: GUESS (medium) RTTI-cast result
                 rec->unk10 = cast;
-                recs = (BGSDestructionStageTable*)this->data;
+                recs = this->data;
                 if (rec->unk10 == 0 && form != nullptr && g_BGSBipedModelList_ResolveListFormRef_flag == 0) {
                     g_BGSBipedModelList_ResolveListFormRef_flag = 1;  // re-entry guard
                     void* obj = form;  // src: GUESS (medium) deferred-fixup target
                     ((fn_defer_t)(*(const TESForm_vtbl**)obj)->GetFormEditorID)(obj);  // class: RECORDED (memory, call not seen)
                     g_BGSBipedModelList_ResolveListFormRef_flag = 0;
-                    recs = (BGSDestructionStageTable*)this->data;
+                    recs = this->data;
                 }
             }
-            TESModelTextureSwap* extra = (TESModelTextureSwap*)(((Struct_1401d2dc0_idx*)(((char**)recs->data)[idx]))->unk20);  // src: GUESS (low) third record field
+            TESModelTextureSwap* extra = (TESModelTextureSwap*)(((Struct_1401d2dc0_idx*)(((char**)recs->stagesArray)[idx]))->unk20);  // src: GUESS (low) third record field
             if (extra != nullptr) {
                 extra->InitItem((BGSHeadPart*)form);
-                recs = (BGSDestructionStageTable*)this->data;
+                recs = this->data;
             }
             idx = (unsigned int)idx + 1;
-        } while ((unsigned int)idx < recs->count);
+        } while ((unsigned int)idx < recs->numStages);
     }
     if (form->formType == '+') {
         Struct_1401d2dc0_subObj* subObj = (Struct_1401d2dc0_subObj*)(((Struct_1401d2dc0_a1*)form)->unkE8);  // src: GUESS (low) vtable-bearing sub-object at +0xE8

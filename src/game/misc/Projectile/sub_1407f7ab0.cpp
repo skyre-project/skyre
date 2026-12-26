@@ -3,7 +3,7 @@
 // the recursive lock at self+0x50, append it to the third handle list (+0x38) unless it is already present in
 // any of the three lists (+0x08, +0x20, +0x38). EH unwind map: TagScope sub_140147420, lock guard
 // sub_14017b5d0, alloc functor sub_14010fd00.
-#include "types/ProjectileManagerState.h"
+#include "types/Projectile__Manager.h"
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -78,7 +78,7 @@ struct Functor {
     __forceinline ~Functor() { vt = vtbl_1417e1408; }
 };
 }
-extern "C" void sub_1407f7ab0(ProjectileManagerState* self /* src: GUESS (high) */, TESObjectREFR* ref /* src: GUESS (medium) -- hit ref whose handle is recorded */) {
+extern "C" void sub_1407f7ab0(Projectile__Manager* self /* src: GUESS (high) */, TESObjectREFR* ref /* src: GUESS (medium) -- hit ref whose handle is recorded */) {
     TagScope allocTag(0x6d);  // src: GUESS (medium) -- TLS alloc tag scope
     if (!ref) return;
     int handle;  // src: GUESS (high) -- ref's handle from sub_14064c930
@@ -87,9 +87,9 @@ extern "C" void sub_1407f7ab0(ProjectileManagerState* self /* src: GUESS (high) 
     else
         BSPointerHandleManagerInterface_CreateHandle(&handle, ref);
     if (handle == BSUntypedPointerHandle_16_10_hNull) return;
-    RecLockGuard lockGuard((char*)&self->projectileListLock);  // recursive lock at self+0x50 (src: GUESS (low))
-    HArr* listA = (HArr*)&self->unlimitedProjectiles;  // src: GUESS (medium) -- first handle list
-    HArr* listB = (HArr*)&self->limitedProjectiles;  // src: GUESS (medium) -- second handle list
+    RecLockGuard lockGuard((char*)&self->projectileLock);  // recursive lock at self+0x50 (src: GUESS (low))
+    HArr* listA = (HArr*)&self->unlimited;  // src: GUESS (medium) -- first handle list
+    HArr* listB = (HArr*)&self->limited;  // src: GUESS (medium) -- second handle list
     HArr* listC = (HArr*)((Struct_1407f7ab0_self*)self)->unk38;  // src: GUESS (medium) -- third handle list, append target
     if (listA->contains(handle)) return;
     if (listB->contains(handle)) return;

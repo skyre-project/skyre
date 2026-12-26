@@ -754,11 +754,11 @@ struct Struct_1408030b0_v12 {
 };
 static_assert(sizeof(Struct_1408030b0_v12) == 0x78, "Struct_1408030b0_v12 layout");
 }
-struct ProjectileManagerState;
+struct Projectile__Manager;
 struct Struct_14017be10;
 struct Struct_140560f80;
 extern "C" void* TESObjectREFR_ctor(void* param_1, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
-extern "C" void Projectile_AddUniqueHandleToHitList(ProjectileManagerState* self, TESObjectREFR* ref);  // 1407f7ab0
+extern "C" void Projectile_AddUniqueHandleToHitList(Projectile__Manager* self, TESObjectREFR* ref);  // 1407f7ab0
 extern "C" void Projectile_RequestArt(Projectile* self);  // 140803a10
 extern "C" float NiTransform_MakeIdentity(char* a);  // 140ef5b60
 extern "C" char DAT_141942a10[];
@@ -1790,7 +1790,7 @@ Projectile* Projectile::Construct_1407f8850() {
     NiTransform_MakeIdentity((char*)&this->followOffset);
     // flag 0x1D6 bit0 clear => register and attach the new projectile
     if (((unsigned char)(((Struct_1407f8850_this*)this)->unk1D6) & 1) == 0) {
-        Projectile_AddUniqueHandleToHitList((ProjectileManagerState*)Projectile_Manager_pInstance, this);
+        Projectile_AddUniqueHandleToHitList((Projectile__Manager*)Projectile_Manager_pInstance, this);
         Projectile_RequestArt(this);
         this->flags |= 0x10000u;
     }
@@ -2418,7 +2418,7 @@ void Projectile::FinishLoadGame(BGSLoadFormBuffer* buf__p /* src: GUESS (medium)
     }
     if (!this->Get3D2())
         this->flags &= ~0x100u;
-    Projectile_AddUniqueHandleToHitList((ProjectileManagerState*)Projectile_Manager_pInstance, this);
+    Projectile_AddUniqueHandleToHitList((Projectile__Manager*)Projectile_Manager_pInstance, this);
 }
 
 // sub_1407fbcf0  name: Projectile::Revert  // src: COMMONLIB (vtable slot 0x12: void Revert(BGSLoadFormBuffer* a_buf) override)
@@ -2477,7 +2477,7 @@ unsigned Projectile::Revert(char* buf /* src: GUESS (medium) */) {
     *(unsigned long long*)&((void*)this->avEffect) = 0;
     this->scale = 1.0f;
     if ((((((Struct_1407fbcf0_buf*)buf)->unk48) >> 2) & 1) != 0 && ((unsigned char)(((Struct_1407fbcf0_this*)this)->unk1D6) & 1) == 0) {
-        Projectile_AddUniqueHandleToHitList((ProjectileManagerState*)(*(void**)&Projectile_Manager_pInstance), this);
+        Projectile_AddUniqueHandleToHitList((Projectile__Manager*)(*(void**)&Projectile_Manager_pInstance), this);
         Projectile_RequestArt(this);
         this->flags |= 0x10000u;
     }

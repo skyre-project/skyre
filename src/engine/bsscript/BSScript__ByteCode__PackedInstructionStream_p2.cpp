@@ -2,17 +2,16 @@
 // Layout: types/BSScript__ByteCode__PackedInstructionStream.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSScript__ByteCode__PackedInstructionStream.cpp.
 #include "types/BSScript__ByteCode__PackedInstructionStream.h"
-#include "types/BSScriptBytecodeCursor.h"
 #include "skd_ints.h"
-extern "C" char BSScript_ByteCode_PackedInstructionStream_ScanInstruction(BSScriptBytecodeCursor*, long long*, void*, long long);
+extern "C" char BSScript_ByteCode_PackedInstructionStream_ScanInstruction(BSScript__ByteCode__PackedInstructionStream*, long long*, void*, long long);
 extern "C" long long BSScript_ByteCode_Argument_SkipBitStream(void* table /* src: GUESS (low) */, unsigned int index /* src: GUESS (low) */, unsigned int size /* src: GUESS (low) */);
 
 // sub_1414a3350  name: BSScript::ByteCode::PackedInstructionStream::GetInstructionNumberForOffset  // src: FO4_PDB (BSScript::ByteCode::PackedInstructionStream::GetInstructionNumberForOffset, callgraph sim 0.83)
 // sub_1414a3350: walks a stepped cursor via sub_1414a37d0 (ReadBitStreamRecord) until offset >= a2; returns step count if it lands exactly on a2, else -1.
 long long BSScript__ByteCode__PackedInstructionStream::GetInstructionNumberForOffset(unsigned int targetOffset /* src: GUESS (medium) */) {
     SKD_FN(1414a3350);
-    BSScriptBytecodeCursor* self /* src: GUESS (medium) */ = (BSScriptBytecodeCursor*)this;
-    long long startCursor = (long long)self->data;  // src: GUESS (medium)
+    BSScript__ByteCode__PackedInstructionStream* self /* src: GUESS (medium) */ = this;
+    long long startCursor = (long long)self->instructions;  // src: GUESS (medium)
     unsigned int stepCount = 0;  // src: GUESS (high)
     long long cursorPair[2];  // src: GUESS (medium) [0]=index, [1]=offset
     int curIndex = startCursor;  // src: GUESS (medium)

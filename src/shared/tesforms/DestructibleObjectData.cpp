@@ -35,8 +35,8 @@ long long DestructibleObjectData::Destruct_1401d25e0() {
     SKD_FN(1401d25e0);
     DestructibleObjectData* list /* src: GUESS (medium) */ = this;
     unsigned index = 0;  // src: GUESS (high)
-    while (index < (unsigned)(list->unk04)) {
-        Struct_1401d25e0_item* item = (Struct_1401d25e0_item*)*(char**)((char*)list->unk08 + index * 8);  // src: GUESS (medium)
+    while (index < (unsigned)(list->numStages)) {
+        Struct_1401d25e0_item* item = (Struct_1401d25e0_item*)*(char**)((char*)list->stagesArray + index * 8);  // src: GUESS (medium)
         if (item) {
             char* obj = (char*)item->unk20;  // src: GUESS (medium)
             if (obj)
@@ -45,11 +45,11 @@ long long DestructibleObjectData::Destruct_1401d25e0() {
         }
         index = index + 1;
     }
-    Opaque_1401d25e0_items* items = (Opaque_1401d25e0_items*)list->unk08;  // src: GUESS (medium)
+    Opaque_1401d25e0_items* items = (Opaque_1401d25e0_items*)list->stagesArray;  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(items, false);
-    Struct_1401d25e0_ref* ref = (Struct_1401d25e0_ref*)list->unk18;  // src: GUESS (medium)
+    Struct_1401d25e0_ref* ref = (Struct_1401d25e0_ref*)list->preloadedReplacementModels;  // src: GUESS (medium)
     long long remaining = 0;  // src: GUESS (low)
     if (ref) {
         remaining = (unsigned)_InterlockedExchangeAdd((volatile long*)&ref->unk08, -1);

@@ -12,7 +12,7 @@
 #include "skd_ints.h"
 #include <stddef.h>
 #include "types/BSScript__ErrorLogger.h"
-#include "types/BSScriptBytecodeCursor.h"
+#include "types/BSScript__ByteCode__PackedInstructionStream.h"
 #include "types/Struct_1414d7d00.h"
 #include "types/BSScript__UnlinkedTypes__InstructionStream__InstructionFunctor.h"
 #include "pex7_common.h"
@@ -240,7 +240,7 @@ struct Struct_1414d7d00_unk20_el {
 typedef unsigned long long u64;
 typedef unsigned int u32;
 typedef long long i64;
-struct BSScriptBytecodeCursor;
+struct BSScript__ByteCode__PackedInstructionStream;
 struct MemoryManager;
 struct ScrapHeap;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
@@ -250,9 +250,9 @@ extern "C" void BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction(void
 extern "C" void BSScript_Variable_GetInt(void* item, void* out);  // 1414a21c0
 extern "C" unsigned long long BSScript_ByteCode_Argument_WriteBitStream(void* bw, void* item, unsigned int a, unsigned int b);  // 1414a25e0
 extern "C" void BSScript_ByteCode_PackedInstructionStream_ctor(void* out, i64 buf, unsigned bits, unsigned width, int a, int b);  // 1414a37a0
-extern "C" long long BSScript_ByteCode_PackedInstructionStream_Adopt(BSScriptBytecodeCursor* a2, void* v);  // 1414a3170
+extern "C" long long BSScript_ByteCode_PackedInstructionStream_Adopt(BSScript__ByteCode__PackedInstructionStream* a2, void* v);  // 1414a3170
 extern "C" unsigned char BSScript_UnlinkedTypes_InstructionStream_Clear(void* a1);  // 1414d7570
-extern "C" void BSScript_ByteCode_PackedInstructionStream_dtor(BSScriptBytecodeCursor* v);  // 1414a3150
+extern "C" void BSScript_ByteCode_PackedInstructionStream_dtor(BSScript__ByteCode__PackedInstructionStream* v);  // 1414a3150
 extern "C" char vtbl_141b2d220[];
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
@@ -587,7 +587,7 @@ unsigned long long BSScript__UnlinkedTypes__InstructionStream::LookupVariables(v
 }
 
 // sub_1414d7d00  name: BSScript::UnlinkedTypes::InstructionStream::BuildLinkedStreamAndClearSelf  // src: FO4_PDB (order: between 1414d79f0 and 1414d8750; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1976, here 1773)
-unsigned* BSScript__UnlinkedTypes__InstructionStream::BuildLinkedStreamAndClearSelf(BSScriptBytecodeCursor* out /* src: GUESS (medium) */) {
+unsigned* BSScript__UnlinkedTypes__InstructionStream::BuildLinkedStreamAndClearSelf(BSScript__ByteCode__PackedInstructionStream* out /* src: GUESS (medium) */) {
     SKD_FN(1414d7d00);
     Struct_1414d7570* self /* src: GUESS (medium) */ = (Struct_1414d7570*)this;
     unsigned* tag = &core1_tlsAllocTag;
@@ -762,7 +762,7 @@ unsigned* BSScript__UnlinkedTypes__InstructionStream::BuildLinkedStreamAndClearS
     BSScript_ByteCode_PackedInstructionStream_ctor(v73, bufBase, totalBits, selBits, self->localVarBitCount, self->memberVarBitCount);  // src: GUESS (low)
     BSScript_ByteCode_PackedInstructionStream_Adopt(out, v73);
     BSScript_UnlinkedTypes_InstructionStream_Clear(self);
-    BSScript_ByteCode_PackedInstructionStream_dtor((BSScriptBytecodeCursor*)v73);
+    BSScript_ByteCode_PackedInstructionStream_dtor((BSScript__ByteCode__PackedInstructionStream*)v73);
     if (arr.data) {
         BSScrapArrayAllocator_Deallocate(&arr);
         arr.size = 0;
