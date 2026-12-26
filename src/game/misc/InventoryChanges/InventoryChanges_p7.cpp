@@ -1,7 +1,6 @@
 // InventoryChanges: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/InventoryChanges.h
-#include "types/InventoryChangesListNode.h"
-#include "types/InventoryEntryNode.h"
+#include "types/InventoryEntryData.h"
 #include "types/InventoryChanges.h"
 extern "C" bool ExtraDataList_HasQuestObjectAlias(void* extra /* src: GUESS (low) */);  // 140172d30
 
@@ -11,32 +10,32 @@ extern "C" bool ExtraDataList_HasQuestObjectAlias(void* extra /* src: GUESS (low
 char InventoryChanges::HasQuestItem() {
     SKD_FN(140234c20);
     char result = 0;  // src: GUESS (medium)
-    InventoryChangesListNode* node = (InventoryChangesListNode*)*((void**)this);  // src: GUESS (medium)
+    clib::BSSimpleList<InventoryEntryData*>* node = (clib::BSSimpleList<InventoryEntryData*>*)*((void**)this);  // src: GUESS (medium)
     if (node == nullptr) {
         return 0;
     }
     do {
         // end of outer list: stop and return what we have
-        if (node->next == nullptr && node->entry == nullptr) {
+        if (node->next == nullptr && node->item == nullptr) {
             return result;
         }
         if (result != 0) {
             return result;
         }
-        InventoryEntryNode* entry = node->entry;  // src: GUESS (medium)
-        if (entry != nullptr && entry->payload != nullptr) {
-            InventoryEntryNode* inner = entry->next;  // src: GUESS (medium)
+        InventoryEntryData* entry = node->item;  // src: GUESS (medium)
+        if (entry != nullptr && entry->object != nullptr) {
+            clib::BSSimpleList<ExtraDataList*>* inner = entry->extraLists;  // src: GUESS (medium)
             bool hasMatch = false;  // src: GUESS (medium)
             if (inner != nullptr) {
                 do {
                     // end of inner chain
-                    if (inner->next == nullptr && inner->payload == nullptr) {
+                    if (inner->next == nullptr && inner->item == nullptr) {
                         break;
                     }
                     if (hasMatch) {
                         break;
                     }
-                    if (ExtraDataList_HasQuestObjectAlias(inner->payload) == 0) {
+                    if (ExtraDataList_HasQuestObjectAlias(inner->item) == 0) {
                         inner = inner->next;
                     } else {
                         hasMatch = true;

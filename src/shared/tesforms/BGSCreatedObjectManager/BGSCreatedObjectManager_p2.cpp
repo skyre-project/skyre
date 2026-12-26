@@ -21,8 +21,7 @@
 #include <stdint.h>
 #include "types/InventoryUtils__ItemFilter.h"
 #include "types/InventoryChanges.h"
-#include "types/InventoryChangesListNode.h"
-#include "types/InventoryEntryNode.h"
+#include "types/InventoryEntryData.h"
 #include "types/TESContainer.h"
 #include "types/PlayerCharacter.h"
 #include <math.h>

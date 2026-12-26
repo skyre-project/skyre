@@ -33,7 +33,7 @@
 #include "types/TESGlobal.h"
 #include "types/REFR_LOCK.h"
 #include "types/NiTransformController.h"
-#include "types/InventoryChangesList.h"
+#include "types/InventoryChanges.h"
 #include "types/BSOcclusionBox.h"
 #include "types/TESObjectLIGH.h"
 #include "types/BGSSaveFormBuffer.h"  // sigunify retype: slot parameter type
@@ -94,7 +94,6 @@
 #include "types/BGSBaseAlias.h"
 #include "types/BGSDialogueBranch.h"
 #include "types/BaseExtraList.h"
-#include "types/InventoryChanges.h"
 #include "types/InventoryEntryData.h"
 #include "types/TESQuest.h"
 #include "types/TESContainer.h"
@@ -3974,7 +3973,7 @@ long long TESObjectREFR::InitLoadGame(char* buf /* src: GUESS (medium) */) {
     flags40 = ((Struct_1402e1020_buf*)buf)->unk40;
   }
   if ((flags40 & 0x8000020) != 0) {
-    InventoryChangesList* t = (InventoryChangesList*)this->MakeInventoryChanges();  // src: GUESS (low)
+    InventoryChanges* t = (InventoryChanges*)this->MakeInventoryChanges();  // src: GUESS (low)
     if (t) InventoryChanges_VisitEntryList((void**)t, buf);
   }
   TESBoundObject* baseObj = this->data.objectReference;  // src: GUESS (medium)
@@ -4698,7 +4697,7 @@ char TESObjectREFR::AddWornItem(TESBoundObject* item /* src: GUESS (high) */, in
         offset = 0x88;
     }
     if ((long long)baseObj + offset) {
-        InventoryChangesList* holder = (InventoryChangesList*)this->MakeInventoryChanges();  // src: GUESS (medium) (MakeInventoryChanges)
+        InventoryChanges* holder = (InventoryChanges*)this->MakeInventoryChanges();  // src: GUESS (medium) (MakeInventoryChanges)
         // InventoryChanges::RemoveItem (known name, comment only)
         InventoryChanges_AddWorn((void**)holder, (long long)item, count, this, arg4, false, false, false);
         return 1;

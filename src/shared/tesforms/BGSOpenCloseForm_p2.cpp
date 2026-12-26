@@ -31,7 +31,7 @@
 #include "types/TESGlobal.h"
 #include "types/REFR_LOCK.h"
 #include "types/NiTransformController.h"
-#include "types/InventoryChangesList.h"
+#include "types/InventoryChanges.h"
 #include "types/BSOcclusionBox.h"
 #include "types/TESObjectLIGH.h"
 #include "types/BGSSaveFormBuffer.h"  // sigunify retype: slot parameter type
@@ -92,7 +92,6 @@
 #include "types/BGSBaseAlias.h"
 #include "types/BGSDialogueBranch.h"
 #include "types/BaseExtraList.h"
-#include "types/InventoryChanges.h"
 #include "types/InventoryEntryData.h"
 #include "types/TESQuest.h"
 #include "types/TESContainer.h"

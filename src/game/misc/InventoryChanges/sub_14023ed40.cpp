@@ -1,9 +1,8 @@
 // name: InventoryChanges::VisitEntryList  // src: GUESS (confidence: medium) (nested list walk invoking a per-item callback with saved/restored fields; called from InitLoadGame)
 // Walks a two-level intrusive list under a1, invoking sub_140178f70 per entry with obj a2; saves/restores a2 fields.
 #include "types/BGSLoadFormBuffer.h"
-#include "types/InventoryChangesEntryGroup.h"
-#include "types/InventoryChangesEntryNode.h"
-#include "types/InventoryChangesList.h"
+#include "types/InventoryEntryData.h"
+#include "types/InventoryChanges.h"
 #include "types/TESForm.h"
 #include <windows.h>
 #include "skd_ints.h"
@@ -24,7 +23,7 @@ extern "C" TESForm* BGSLoadFormData_GetForm(void* self);  // 140637490
 
 typedef long long (*Fn3)(void*, void*, void*);
 
-extern "C" long long sub_14023ed40(InventoryChangesList* entryList /* src: GUESS (medium) */, BGSLoadFormBuffer* obj /* src: GUESS (medium) */) {
+extern "C" long long sub_14023ed40(InventoryChanges* entryList /* src: GUESS (medium) */, BGSLoadFormBuffer* obj /* src: GUESS (medium) */) {
     // Save the fields this walk overwrites so they can be restored at the end.
     TESForm* savedPtr38Src = BGSLoadFormData_GetForm(&obj->formID);  // src: GUESS (low)
     int savedAt40 = obj->changeFlags;  // src: GUESS (medium)
@@ -33,12 +32,12 @@ extern "C" long long sub_14023ed40(InventoryChangesList* entryList /* src: GUESS
     long long result = 0;  // src: GUESS (high)
     obj->form = 0;
     *(u64*)&obj->changeFlags = 0x400;  // src: GUESS (confidence: medium) (read off the code: member u64)
-    for (InventoryChangesEntryNode* entry = entryList->entryList; entry; entry = entry->next) {  // src: GUESS (medium)
-        InventoryChangesEntryGroup* group = entry->item;  // src: GUESS (medium)
+    for (clib::BSSimpleList<InventoryEntryData*>* entry = entryList->entryList; entry; entry = entry->next) {  // src: GUESS (medium)
+        InventoryEntryData* group = entry->item;  // src: GUESS (medium)
         if (group) {
-            for (InventoryChangesEntryNode* node = (InventoryChangesEntryNode*)group->unk08; node; node = node->next) {  // src: GUESS (medium)
+            for (clib::BSSimpleList<InventoryEntryData*>* node = (clib::BSSimpleList<InventoryEntryData*>*)group->extraLists; node; node = node->next) {  // src: GUESS (medium)
                 if (node->item)
-                    result = ((Fn3)ExtraDataList_InitLoadGame)(node->item, obj, group->unk00);
+                    result = ((Fn3)ExtraDataList_InitLoadGame)(node->item, obj, group->object);
             }
         }
     }

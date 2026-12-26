@@ -59,13 +59,13 @@
 #include "types/BGSEquipType.h"
 #include "types/Struct_14067d590.h"
 #include "types/Struct_1402e7ea0.h"
-#include "types/InventoryChangesList.h"
+#include "types/InventoryChanges.h"
 #include "types/Struct_140672e30.h"
 #include "types/ActorWornOutfitNode.h"
 #include "types/ActorOutfitItemNode.h"
 #include "types/Struct_140236bb0.h"
 #include "types/EquippedItemEntry.h"
-#include "types/InventoryEntryNode.h"
+#include "types/InventoryEntryData.h"
 #include "types/FleePackage.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/Struct_1406fc830.h"
@@ -97,7 +97,6 @@
 #include <windows.h>
 #include <math.h>
 #include <intrin.h>
-#include "types/InventoryChanges.h"
 #include "types/TESObjectWEAP.h"
 #include "types/PlayerCamera.h"
 #include "types/bhkRefObject.h"
@@ -133,7 +132,6 @@
 #include <xmmintrin.h>
 #include "types/TESFile.h"
 #include "types/TESNPC.h"
-#include "types/InventoryEntryData.h"
 #include "types/bhkCollisionObject.h"
 #include "types/bhkWorld.h"
 #include "types/hkpWorld.h"

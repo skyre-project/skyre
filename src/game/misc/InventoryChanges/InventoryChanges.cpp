@@ -9,15 +9,13 @@
 #include "types/TESForm.h"
 #include "types/BGSBipedObjectForm.h"
 #include "types/InventoryChangesEntry.h"
-#include "types/InventoryChangesListNode.h"
-#include "types/InventoryEntryNode.h"
+#include "types/InventoryEntryData.h"
 #include "types/ScriptEventSourceHolder.h"
 #include "types/InventoryChanges.h"
 #include "types/BGSKeyword.h"
 #include <windows.h>
 #include <stdint.h>
 #include <intrin.h>
-#include "types/InventoryEntryData.h"
 #include "types/TESObjectREFR.h"
 #include "types/BGSOutfit.h"
 #include "types/BaseExtraList.h"
@@ -665,9 +663,9 @@ InventoryChanges* InventoryChanges::Ctor(TESObjectREFR* owner /* src: GUESS (med
     this->owner = owner;
     if ((MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&(*(unsigned int*)&MemoryManager_Instance_uiinitFence));
-    InventoryChangesListNode* node = (InventoryChangesListNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
+    clib::BSSimpleList<InventoryEntryData*>* node = (clib::BSSimpleList<InventoryEntryData*>*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
     if (node) {
-        node->entry = 0;
+        node->item = 0;
         node->next = 0;
     } else {
         node = 0;
@@ -691,41 +689,41 @@ InventoryChanges* InventoryChanges::Ctor(TESObjectREFR* owner /* src: GUESS (med
 // sub_14022b850: tears down a two-list owner: frees nodes, clears links, calls vtbl+0x58 on a1[1], frees a1[0].
 void InventoryChanges::Dtor() {
     SKD_FN(14022b850);
-    InventoryChangesListNode* node = (InventoryChangesListNode*)this->entryList;  // src: GUESS (medium) first list head
+    clib::BSSimpleList<InventoryEntryData*>* node = (clib::BSSimpleList<InventoryEntryData*>*)this->entryList;  // src: GUESS (medium) first list head
     while (node) {
-        InventoryEntryData* entry = (InventoryEntryData*)(node->entry);  // src: GUESS (medium) list item payload
+        InventoryEntryData* entry = (InventoryEntryData*)(node->item);  // src: GUESS (medium) list item payload
         if (!entry) break;
         node = node->next;
         entry->ClearExtraLists();
         InventoryEntryData_dtor(entry);
         operator_delete_sized(entry, 0x18);
     }
-    InventoryChangesListNode* head = (InventoryChangesListNode*)this->entryList;  // src: GUESS (medium) same list, second pass
+    clib::BSSimpleList<InventoryEntryData*>* head = (clib::BSSimpleList<InventoryEntryData*>*)this->entryList;  // src: GUESS (medium) same list, second pass
     for (Struct_14022b850_next* next = (Struct_14022b850_next*)head->next; next; *(void**)& head->next = next) {  // src: GUESS (low) walks chain via link at +8
         void** nextSlot = (void**)&next->unk08;  // src: GUESS (low) link field of node
         next = (Struct_14022b850_next*)*nextSlot;
         *nextSlot = 0;
-        InventoryChangesListNode* cur = head->next;  // src: GUESS (low) node being freed
+        clib::BSSimpleList<InventoryEntryData*>* cur = head->next;  // src: GUESS (low) node being freed
         if (cur) {
             sub_140241f70((char*)cur, 0, 0);
             operator_delete_sized(cur, 0x10);
         }
     }
-    head->entry = 0;
+    head->item = 0;
     TESObjectREFR* owner = this->owner;
     if (owner)
         owner->RemoveChange(0x8000020u);
-    InventoryChangesListNode* head2 = (InventoryChangesListNode*)this->entryList;  // src: GUESS (medium) second list, freed last
+    clib::BSSimpleList<InventoryEntryData*>* head2 = (clib::BSSimpleList<InventoryEntryData*>*)this->entryList;  // src: GUESS (medium) second list, freed last
     if (head2) {
         for (Struct_14022b850_next2* next2 = (Struct_14022b850_next2*)head2->next; next2; *(void**)& head2->next = next2) {  // src: GUESS (low) walks chain via link at +8
             void** nextSlot2 = (void**)&next2->unk08;  // src: GUESS (low) link field of node
             next2 = (Struct_14022b850_next2*)*nextSlot2;
             *nextSlot2 = 0;
-            InventoryChangesListNode* cur2 = head2->next;  // src: GUESS (low) node being released
+            clib::BSSimpleList<InventoryEntryData*>* cur2 = head2->next;  // src: GUESS (low) node being released
             if (cur2)
                 InventoryChanges_EntryList_dtor((char*)cur2, 1u);
         }
-        head2->entry = 0;
+        head2->item = 0;
         operator_delete_sized(head2, 0x10);
     }
 }
@@ -752,25 +750,25 @@ void InventoryChanges::InitOutfitItems(BGSOutfit* obj /* src: GUESS (medium) */,
 //   children for a ref whose +0x14 == param_4 (releasing each visited ref, 0x3ff count).
 long long InventoryChanges::GetObjectInList(TESBoundObject* key /* src: GUESS (medium) */, unsigned long long param_3, int refKey /* src: GUESS (medium) */) {
     SKD_FN(140234120);
-    InventoryChangesListNode* node = (InventoryChangesListNode*)*((void**)this);  // src: GUESS (medium) list head
+    clib::BSSimpleList<InventoryEntryData*>* node = (clib::BSSimpleList<InventoryEntryData*>*)*((void**)this);  // src: GUESS (medium) list head
     bool searching = true;  // src: GUESS (high) loop flag
     while (true) {
         if (node == 0) return 0;
         if (!searching) break;
-        if (node->entry == nullptr || *(long long*)node->entry != (long long)key)
+        if (node->item == nullptr || *(long long*)node->item != (long long)key)
             node = node->next;
         else
             searching = false;
     }
     if (node == 0) return 0;
-    InventoryEntryNode* entry = node->entry;  // src: GUESS (medium) matched list entry
+    InventoryEntryData* entry = node->item;  // src: GUESS (medium) matched list entry
     if (entry == nullptr) return 0;
 
     if (refKey != 0) {
-        InventoryEntryNode* child = (InventoryEntryNode*)*(long long**)&entry->next;  // src: GUESS (medium) child list
+        clib::BSSimpleList<ExtraDataList*>* child = (clib::BSSimpleList<ExtraDataList*>*)*(long long**)&entry->extraLists;  // src: GUESS (medium) child list
         for (;;) {
             if (child == 0) return 0;
-            BaseExtraList* childObj = (BaseExtraList*)child->payload;  // src: GUESS (medium)
+            BaseExtraList* childObj = (BaseExtraList*)child->item;  // src: GUESS (medium)
             if (childObj != nullptr) {
                 char tmpA[8];  // src: GUESS (low) out buffer
                 int* flagPtr = (int*)ExtraDataList_GetContainerReferenceHandle(childObj, tmpA);  // src: GUESS (low)
@@ -805,11 +803,11 @@ long long InventoryChanges::GetObjectInList(TESBoundObject* key /* src: GUESS (m
 // (c0000005 in sub_140957cc0+0x15 when the Magic menu collected the inventory).
 void InventoryChanges::VisitInventory(InventoryChanges__IItemChangeVisitor* visitor /* src: GUESS (medium) */) {
     SKD_FN(1402372c0);
-    InventoryChangesListNode* node = (InventoryChangesListNode*)this->entryList;  // src: GUESS (medium) list head node
+    clib::BSSimpleList<InventoryEntryData*>* node = (clib::BSSimpleList<InventoryEntryData*>*)this->entryList;  // src: GUESS (medium) list head node
     do {
         if (!node)
             break;
-        InventoryEntryData* item = (InventoryEntryData*)node->entry;  // src: GUESS (high) node item slot
+        InventoryEntryData* item = (InventoryEntryData*)node->item;  // src: GUESS (high) node item slot
         if (!item)
             break;
         node = node->next;
@@ -825,20 +823,20 @@ void InventoryChanges::VisitInventory(InventoryChanges__IItemChangeVisitor* visi
 // while the visitor returns 1.
 void InventoryChanges::VisitWornItems(void* visitor /* src: GUESS (high) */) {
     SKD_FN(140237300);
-    InventoryChangesListNode* listNode = (InventoryChangesListNode*)*((char**)this);  // src: GUESS (medium) -- current list node
+    clib::BSSimpleList<InventoryEntryData*>* listNode = (clib::BSSimpleList<InventoryEntryData*>*)*((char**)this);  // src: GUESS (medium) -- current list node
     int keepGoing = 1;  // src: GUESS (medium) -- loop flag, set from visitor result
     do {
         if (listNode == 0) return;
-        char** item = (char**)listNode->entry;  // src: GUESS (medium) -- {form, sublist} pair
+        char** item = (char**)listNode->item;  // src: GUESS (medium) -- {form, sublist} pair
         if (item == 0) return;
-        InventoryEntryNode* subList = (InventoryEntryNode*)item[1];  // src: GUESS (medium) -- sublist of the item
+        clib::BSSimpleList<ExtraDataList*>* subList = (clib::BSSimpleList<ExtraDataList*>*)item[1];  // src: GUESS (medium) -- sublist of the item
         char anyTruthy = 0;  // src: GUESS (medium) -- set once any sublist entry is truthy
         listNode = listNode->next;
         if (subList != 0) {
             do {
-                if (subList->payload == nullptr) break;
+                if (subList->item == nullptr) break;
                 if (anyTruthy) goto L37b;
-                anyTruthy = ((ExtraDataList*)subList->payload)->IsWorn(1, 0);
+                anyTruthy = ((ExtraDataList*)subList->item)->IsWorn(1, 0);
                 subList = subList->next;
             } while (subList != 0);
             if (anyTruthy) {
@@ -1225,9 +1223,9 @@ unsigned int InventoryChanges::GetNextUniqueID() {
     ((Struct_14023f540_idSet*)idSet)->unk20 = 0;
     SetGuard guard = {idSet};  // src: GUESS (medium)
 
-    InventoryChangesListNode* node = (InventoryChangesListNode*)*((char**)this);  // src: GUESS (medium)
+    clib::BSSimpleList<InventoryEntryData*>* node = (clib::BSSimpleList<InventoryEntryData*>*)*((char**)this);  // src: GUESS (medium)
     while (node) {
-        if (!node->entry)
+        if (!node->item)
             break;
         node = node->next;
         if (((unsigned (*)(void*))((const _A0x3f954fdf__CollectUsedUniqueIDsVisitor_vtbl*)visitorCur)->Visit)(&visitorObj) != 1)

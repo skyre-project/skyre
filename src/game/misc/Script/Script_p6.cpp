@@ -54,7 +54,6 @@
 #include "types/TESGlobal.h"
 #include "types/REFR_LOCK.h"
 #include "types/NiTransformController.h"
-#include "types/InventoryChangesList.h"
 #include "types/BSOcclusionBox.h"
 #include "types/TESObjectLIGH.h"
 #include "types/BGSSaveFormBuffer.h"  // sigunify retype: slot parameter type

@@ -27,7 +27,7 @@ struct Actor;  // classhdr: method type
 struct TESObjectWEAP;  // classhdr: method type
 struct TESObjectMISC;  // classhdr: method type
 struct Character;  // classhdr: method type
-struct InventoryEntryNode;  // classhdr: method type
+struct InventoryEntryData;  // classhdr: method type
 struct ExtraDataList;  // classhdr: method type
 struct InventoryChanges {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
@@ -92,7 +92,7 @@ struct InventoryChanges {
     SKD_METHOD int GetGoldAmount();                     // sub_140239b70
     SKD_METHOD long long** RemoveGold(Actor* target /* src: GUESS (low) compared against global DAT_1431df300 */, unsigned int count /* src: GUESS (medium) passed through as item count */, Character* extra /* src: GUESS (low) forwarded to RemoveItem */);              // sub_140239cd0
     SKD_METHOD void TransferAllItems(void* /*unused*/, float* value, TESObjectREFR* from, TESObjectREFR* to, bool isStealing, bool keepOwnership, bool clearExtraData); // sub_140239f10
-    SKD_METHOD void RemoveItemEntry(void* itemRef__p, void* entryHead__p, int* remainingCount /* src: GUESS (medium) */, bool* listEmpty /* src: GUESS (medium) */, InventoryEntryNode* changes /* src: GUESS (medium) */, TESObjectWEAP* containerRef /* src: GUESS (medium) */, TESObjectREFR* actorRef /* src: GUESS (medium) */, TESObjectREFR* extraData /* src: GUESS (low) */, bool forceEquip /* src: GUESS (low) */, bool keepEquipped /* src: GUESS (low) */, bool doDrop /* src: GUESS (low) */); // sub_14023a2e0
+    SKD_METHOD void RemoveItemEntry(void* itemRef__p, void* entryHead__p, int* remainingCount /* src: GUESS (medium) */, bool* listEmpty /* src: GUESS (medium) */, InventoryEntryData* changes /* src: GUESS (medium) */, TESObjectWEAP* containerRef /* src: GUESS (medium) */, TESObjectREFR* actorRef /* src: GUESS (medium) */, TESObjectREFR* extraData /* src: GUESS (low) */, bool forceEquip /* src: GUESS (low) */, bool keepEquipped /* src: GUESS (low) */, bool doDrop /* src: GUESS (low) */); // sub_14023a2e0
     SKD_METHOD uint64_t* TransferAllItems_14023a5a0(long long unusedArg2 /* src: GUESS (high) */, float* totalWeight /* src: GUESS (high) */, bool arg4Flag /* src: GUESS (low) */, TESObjectREFR* targetRef /* src: GUESS (medium) */, TESObjectREFR* extraKeyArg /* src: GUESS (low) */, bool useReason1 /* src: GUESS (low) */, bool allowExtraData /* src: GUESS (medium) */, bool flag9 /* src: GUESS (low) */); // sub_14023a5a0
     SKD_METHOD bool ProcessEntryNode(void* foundEntry__p, unsigned long long* outEntry /* src: GUESS (low) */, void* itemSlot__p, void* nodeSlot__p, bool* altSetFlag /* src: GUESS (low) */, bool* setFlag /* src: GUESS (low) */, int* remainingCount /* src: GUESS (medium) */, char* baseForm /* src: GUESS (medium) */, bool skipIfQuestAlias /* src: GUESS (low) */, TESObjectREFR* ref /* src: GUESS (medium) */, long long extraData /* src: GUESS (low) */, bool useEquipMode /* src: GUESS (low) */, bool allowSwap /* src: GUESS (low) */, bool forceRemove /* src: GUESS (low) */); // sub_14023a960
     SKD_METHOD void RemoveStolenItems(TESObjectREFR* targetForm /* src: GUESS (low) */, TESObjectREFR* filterRef /* src: GUESS (low) */, long long ownerId /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */);   // sub_14023b240

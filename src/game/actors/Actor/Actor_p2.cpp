@@ -1034,7 +1034,7 @@ struct Struct_1406b1ab0_node {
 static_assert(sizeof(Struct_1406b1ab0_node) == 0xB8, "Struct_1406b1ab0_node layout");
 }
 struct BSStringPool__Entry;
-struct InventoryChangesList;
+struct InventoryChanges;
 struct Struct_140645ef0;
 struct Struct_1406e8240;
 extern "C" char ActorState_DoGetMoveModeBits(void*, int);  // 1406e1530
@@ -1165,7 +1165,7 @@ extern "C" char Actor_SetSwimming(Actor* a1, char a2);  // 1406ae890
 extern "C" void TESObjectREFR_RemoveTorch(TESObjectREFR* a1, unsigned char a2);  // 1402efc00
 extern "C" void TESObjectREFR_AttachTorch(TESObjectREFR* a1, void* a2, unsigned char a3);  // 1402ef9e0
 extern "C" void** AIProcess_GetEquippedSlotIfType0x1f(AIProcess* rec, unsigned char idx);  // 1407206c0
-extern "C" long long* InventoryChanges_GetWornItem(InventoryChangesList* nodeList, int selector, char strictFlag, char exactFlag, char forwardFlag);  // 140236bb0
+extern "C" long long* InventoryChanges_GetWornItem(InventoryChanges* nodeList, int selector, char strictFlag, char exactFlag, char forwardFlag);  // 140236bb0
 extern "C" void AIProcess_Set3DUpdateFlag(void* a, void* b);  // 140724600
 extern "C" long long TESObjectCELL_GetWaterType(TESObjectCELL* self);  // 1402bf3e0
 extern "C" float GetRandomFloat01();  // 1406c1190
@@ -2705,7 +2705,7 @@ L810:
             }
             if ((long long)this->currentProcess) {
                 void** o = this->MakeInventoryChanges();
-                long long* res = InventoryChanges_GetWornItem((InventoryChangesList*)o, this->race->data.shieldObject, 1, 0, 0);
+                long long* res = InventoryChanges_GetWornItem((InventoryChanges*)o, this->race->data.shieldObject, 1, 0, 0);
                 if (res) AIProcess_Set3DUpdateFlag(this->currentProcess, (void*)1);
             }
             this->ResetAIProcessFlags();
@@ -4450,7 +4450,7 @@ void Actor::InitiateAlarm(long long sourceRef /* src: GUESS (low) */, unsigned f
         } else {
             unsigned local_d8 = ((Struct_14068fb70_sourceRef*)sourceRef)->unk0C;
             AIProcess_SetTarget(((long long*)this)[0x1f], targetActor, &local_d8);
-            long long u = (long long)((Actor*)this)->GetActorHandle((unsigned*)local_9c);
+            long long u = (long long)this->GetActorHandle((unsigned*)local_9c);
             Crime_AddtoActorKnowList(sourceRef, u);
         }
         ((AIProcess*)((long long*)this)[0x1f])->SetProcedureIndexRunning(flags);
@@ -4826,8 +4826,8 @@ unsigned int Actor::MoveToMiddleHigh() {
 
     Opaque_140696060_v28* v28 = (Opaque_140696060_v28*)ExtraDataList_GetSeedIndex(&this->extraList);
     if (v28) {
-        long long* v30 = InventoryChanges_GetWornItem((InventoryChangesList*)v28, 0x20, 0, 0, 0);
-        long long* v32 = InventoryChanges_GetWornItem((InventoryChangesList*)v28, 0x20, 0, 0, 1);
+        long long* v30 = InventoryChanges_GetWornItem((InventoryChanges*)v28, 0x20, 0, 0, 0);
+        long long* v32 = InventoryChanges_GetWornItem((InventoryChanges*)v28, 0x20, 0, 0, 1);
         if (processLevel) {
             AIProcess_SetCurrentWeapon((long long)this->currentProcess, v30, 0, 0);
             AIProcess_SetCurrentWeapon((long long)this->currentProcess, v32, 1, 0);
@@ -4855,7 +4855,7 @@ unsigned int Actor::MoveToMiddleHigh() {
             this->currentProcess->hourLastProcessed = Calendar_GetHour((const Struct_140645ef0*)(*(void**)&Calendar_pInstance)) - kFloat_1_copy10;
             ProcessLists* mgr = ProcessLists_pInstance;
             unsigned int tmpKey;
-            unsigned int* keyPtr = ((Actor*)this)->GetActorHandle(&tmpKey);
+            unsigned int* keyPtr = this->GetActorHandle(&tmpKey);
             ProcessLists_AddReferenceUnique((char*)mgr, keyPtr, 1);
         }
         this->boolBits |= 0x2000u;
