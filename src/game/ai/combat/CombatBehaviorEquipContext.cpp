@@ -7,14 +7,14 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stddef.h>
-#include "types/CombatCandidateContext.h"
+#include "types/CombatInventory.h"
 #include "types/Struct_14088ce20.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "types/Struct_140399070.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatProjectileAimController.h"
 #include "global_names.h"  // global names
-struct CombatCandidateContext;
+struct CombatInventory;
 struct CombatInventoryItem;
 namespace {
 // Struct_14088ccf0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -65,8 +65,8 @@ namespace {
 }
 extern "C" unsigned int DAT_14369a278;
 extern "C" CombatInventoryItem* CombatEquipment_GetItem(void* p, unsigned int bit);  // 140823510
-extern "C" bool CombatInventory_CanEquip(CombatCandidateContext* p, int shift, CombatInventoryItem* obj);  // 140824480
-extern "C" bool CombatInventory_IsItemEquipped(CombatCandidateContext* p, CombatInventoryItem* obj);  // 140824770
+extern "C" bool CombatInventory_CanEquip(CombatInventory* p, int shift, CombatInventoryItem* obj);  // 140824480
+extern "C" bool CombatInventory_IsItemEquipped(CombatInventory* p, CombatInventoryItem* obj);  // 140824770
 // 140824770
 namespace {
 struct RefObj {
@@ -178,12 +178,12 @@ char CombatBehaviorEquipContext::CheckEquipmentChanged() {
     Struct_14088ccf0_ctx* ctx = (Struct_14088ccf0_ctx*)node->unk10;  // src: GUESS (low) passed to the helpers as p
     CombatInventoryItem* found = CombatEquipment_GetItem(&ctx->unk148, 1u << entry->slot);  // src: GUESS (medium) lookup result
     CombatInventoryItem* newRef = found;  // src: GUESS (medium) candidate to store
-    if (((void*)found) == entry->item || !CombatInventory_CanEquip((CombatCandidateContext*)ctx, entry->slot, found)) {
+    if (((void*)found) == entry->item || !CombatInventory_CanEquip((CombatInventory*)ctx, entry->slot, found)) {
         // Keep the current ref unless it is still valid for this context.
         if (!entry->equipped)
             return 0;
         CombatInventoryItem* current = (CombatInventoryItem*)entry->item;  // src: GUESS (medium) pointer currently held
-        if (!current || CombatInventory_IsItemEquipped((CombatCandidateContext*)ctx, current))
+        if (!current || CombatInventory_IsItemEquipped((CombatInventory*)ctx, current))
             return 0;
     }
     RefObj* oldRef = (RefObj*)entry->item;  // src: GUESS (medium) previously held ref
@@ -209,8 +209,8 @@ char CombatBehaviorEquipContext::CheckEquipmentChanged() {
 bool CombatBehaviorEquipContext::CanEquipItem() {
     SKD_FN(14088cde0);
     CombatBehaviorEquipContext* node /* src: GUESS (high) */ = this;
-    CombatCandidateContext* obj = (CombatCandidateContext*)*(void***)(*(char**)(((Struct_14088cde0_unk_tls6a0*)unk_tls6a0)->unk158 + 0x20) + 0x10);  // src: GUESS (medium) combat-context target object
-    return ((bool (*)(CombatCandidateContext* actor /* src: GUESS (medium) Actor::HasNoBlockingEntriesInRange target */, int range /* src: GUESS (low) */, CombatInventoryItem* param /* src: GUESS (low) */))CombatInventory_CanEquip)(obj, node->slot, (CombatInventoryItem*)node->item);
+    CombatInventory* obj = (CombatInventory*)*(void***)(*(char**)(((Struct_14088cde0_unk_tls6a0*)unk_tls6a0)->unk158 + 0x20) + 0x10);  // src: GUESS (medium) combat-context target object
+    return ((bool (*)(CombatInventory* actor /* src: GUESS (medium) Actor::HasNoBlockingEntriesInRange target */, int range /* src: GUESS (low) */, CombatInventoryItem* param /* src: GUESS (low) */))CombatInventory_CanEquip)(obj, node->slot, (CombatInventoryItem*)node->item);
 }
 
 // sub_14088ce20  name: CombatBehaviorEquipContext::EquipItem  // src: LE_MAP (?EquipItem@CombatBehaviorEquipContext@@QAE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

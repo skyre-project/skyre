@@ -6,7 +6,9 @@
 #include <stdint.h>
 #include "skd.h"
 #include "types/_nested.h"
+#include "types/CombatEquipment.h"
 
+struct CombatController;
 struct CombatInventoryItem;  // classhdr: method type
 struct TESObjectWEAP;  // classhdr: method type
 struct TESAmmo;  // classhdr: method type
@@ -20,34 +22,27 @@ struct MagicItem;  // classhdr: method type
 struct TESShout;  // classhdr: method type
 struct TESForm;  // classhdr: method type
 struct CombatInventory {
-    void* unk00;                              // 00
+    CombatController* combatController;       // 0  // src: FO4_PDB (confidence: high) CombatInventory::pCombatController (first member in both games; its actor is looked up from it)
     unsigned char inventoryArray[0xA8];       // 08  // src: FO4_PDB (confidence: high) CombatInventory::InventoryArray (the seven arrays walked by Clear and SaveGame in both games)
-    int64_t unkB0;                            // B0
-    unsigned char _pad_B8[0x8];
-    uint32_t primaryItemArraySize;            // C0  // src: FO4_PDB (confidence: high) CombatInventory::PrimaryItemArray.iSize (saved as the first count after the seven category arrays)
-    unsigned char _pad_C4[0x4];
-    int64_t unkC8;                            // C8
-    unsigned char _pad_D0[0x8];
-    uint32_t secondaryItemArraySize;          // D8  // src: FO4_PDB (confidence: high) CombatInventory::SecondaryItemArray.iSize (saved as the second count after the seven category arrays)
-    unsigned char _pad_DC[0x4];
-    char* unkE0;                              // E0
+    clib::BSTArray<void> primaryItemArray;    // B0  BSTArray  // src: FO4_PDB (confidence: high) CombatInventory::PrimaryItemArray (saved as the first list after the seven category arrays)
+    clib::BSTArray<void> secondaryItemArray;  // C8  BSTArray  // src: FO4_PDB (confidence: high) CombatInventory::SecondaryItemArray (saved as the second list after the seven category arrays)
+    char* equipSlotArray;                     // E0  // src: FO4_PDB (confidence: medium) CombatInventory::pEquipSlotArray (between the secondary items and the item data map in both games)
     clib::BSTScatterTable itemDataMap;        // E8  BSTScatterTable  // src: FO4_PDB (confidence: medium) CombatInventory::ItemDataMap (StoreItemData puts the item and its count into this map)
-    unsigned char desiredEquipment[0x30];     // 118  // src: FO4_PDB (confidence: medium) (CombatInventory::DesiredEquipment)
-    unsigned char currentEquipment[0x30];     // 148  // src: FO4_PDB (confidence: medium) (CombatInventory::CurrentEquipment)
+    CombatEquipment desiredEquipment;         // 118  // src: FO4_PDB (confidence: high) CombatInventory::DesiredEquipment (cleared and saved with the methods of CombatEquipment)
+    CombatEquipment currentEquipment;         // 148  // src: FO4_PDB (confidence: high) CombatInventory::CurrentEquipment (cleared and saved with the methods of CombatEquipment)
     clib::BSTArray<void> equippedItemArray;    // 178  BSTArray  // src: FO4_PDB (confidence: high) CombatInventory::EquippedItemArray (cleared by Clear and ForceEquipmentUpdate right after the current equipment) // size: src: FO4_PDB (confidence: high) CombatInventory::EquippedItemArray.iSize (empty test before the item equipped check, as in Fallout 4)
-    unsigned char unk190[0x4];                // 190
-    unsigned char updateTimer[0x4];           // 194  // src: FO4_PDB (confidence: medium) (CombatInventory::UpdateTimer)
-    uint32_t updateTimerTargetTime;           // 198  // src: FO4_PDB (confidence: high) CombatInventory::UpdateTimer.fTargetTime (set to minus one in ForceEquipmentUpdate after the equipped array)
-    unsigned char maxRange[0x4];              // 19C  // src: FO4_PDB (confidence: high) CombatInventory::fMaxRange (first of a run of floats saved in order, in step with the Fallout 4 layout)
-    float optimalMinRange;                    // 1A0  src: SHAPE (gap member): reach of the weapon  // src: FO4_PDB (confidence: high) CombatInventory::fOptimalMinRange (next float in the same saved run, in step with the Fallout 4 layout)
-    float optimalMaxRange;                    // 1A4  src: SHAPE (gap member)  // src: FO4_PDB (confidence: high) CombatInventory::fOptimalMaxRange (next float in the same saved run, in step with the Fallout 4 layout)
-    unsigned char actorExtents[0x4];          // 1A8  // src: FO4_PDB (confidence: high) CombatInventory::fActorExtents (next float in the same run before the effective minimum distance)
-    unsigned char actorCollisionExtents[0x4]; // 1AC  // src: FO4_PDB (confidence: high) CombatInventory::fActorCollisionExtents (last float of the run just before the effective minimum distance)
-    float effectiveDistanceMin;               // 1B0  src: SHAPE (gap member): the magic casters compare a distance with it  // src: FO4_PDB (confidence: medium) CombatInventory::fEffectiveDistanceMin (old: unk1B0)
-    unsigned char unk1B4[0x4];                // 1B4
-    unsigned char unk1B8[0x4];                // 1B8
-    unsigned char unk1BC[0x4];                // 1BC
-    unsigned char unk1C0[0x4];                // 1C0
+    uint32_t itemRestrictions;                // 190  // src: FO4_PDB (confidence: medium) CombatInventory::uiItemRestrictions (a mask compared with the type of an item; in Fallout 4 it sits after the floats)
+    clib::AITimer updateTimer;                // 194  // src: FO4_PDB (confidence: high) CombatInventory::UpdateTimer (its target time is set to minus one in ForceEquipmentUpdate)
+    float maxRange;                           // 19C  // src: FO4_PDB (confidence: high) CombatInventory::fMaxRange (same run of floats as in Fallout 4, where it is saved in the same order)
+    float optimalMinRange;                    // 1A0  // src: FO4_PDB (confidence: high) CombatInventory::fOptimalMinRange (same run of floats as in Fallout 4, where it is saved in the same order)
+    float optimalMaxRange;                    // 1A4  // src: FO4_PDB (confidence: high) CombatInventory::fOptimalMaxRange (same run of floats as in Fallout 4, where it is saved in the same order)
+    float actorExtents;                       // 1A8  // src: FO4_PDB (confidence: high) CombatInventory::fActorExtents (same run of floats as in Fallout 4, where it is saved in the same order)
+    float actorCollisionExtents;              // 1AC  // src: FO4_PDB (confidence: high) CombatInventory::fActorCollisionExtents (same run of floats as in Fallout 4, where it is saved in the same order)
+    float effectiveDistanceMin;               // 1B0  // src: FO4_PDB (confidence: high) CombatInventory::fEffectiveDistanceMin (same run of floats as in Fallout 4, where it is saved in the same order)
+    float effectiveDistanceMax;               // 1B4  // src: FO4_PDB (confidence: high) CombatInventory::fEffectiveDistanceMax (same run of floats as in Fallout 4, where it is saved in the same order)
+    float maximumOffensiveRange;              // 1B8  // src: FO4_PDB (confidence: high) CombatInventory::fMaximumOffensiveRange (same run of floats as in Fallout 4, where it is saved in the same order)
+    float maximumOptimalOffensiveRange;       // 1BC  // src: FO4_PDB (confidence: high) CombatInventory::fMaximumOptimalOffensiveRange (same run of floats as in Fallout 4, where it is saved in the same order)
+    float minimumRange;                       // 1C0  // src: FO4_PDB (confidence: high) CombatInventory::fMinimumRange (same run of floats as in Fallout 4, where it is saved in the same order)
     uint8_t unk1C4;                           // 1C4  src: SHAPE (gap member)
     unsigned char _pad_1C5[0x3];
 
@@ -99,6 +94,10 @@ struct CombatInventory {
 };
 
 static_assert(sizeof(CombatInventory) == 0x1C8, "CombatInventory layout");
+static_assert(offsetof(CombatInventory, secondaryItemArray) == 0xC8, "CombatInventory layout");
+static_assert(offsetof(CombatInventory, desiredEquipment) == 0x118, "CombatInventory layout");
+static_assert(offsetof(CombatInventory, updateTimer) == 0x194, "CombatInventory layout");
+static_assert(offsetof(CombatInventory, minimumRange) == 0x1C0, "CombatInventory layout");
 static_assert(offsetof(CombatInventory, optimalMinRange) == 0x1A0, "CombatInventory layout");
 static_assert(offsetof(CombatInventory, optimalMaxRange) == 0x1A4, "CombatInventory layout");
 static_assert(offsetof(CombatInventory, effectiveDistanceMin) == 0x1B0, "CombatInventory layout");
