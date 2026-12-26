@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """pr_files.py -- does a pull request add something that must not be in the repository?
 
-  python tools/pr_files.py --base main
+  python tools/pr_files.py --base develop
 
 Reads only what the change adds (needs git, no game files, no compiler). Exit code 1 when it adds
   - a file of a kind the repository does not hold (only source, headers, docs, tables, scripts and pictures of the progress);

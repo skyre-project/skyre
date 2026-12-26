@@ -5,7 +5,7 @@
      (in a class file: `// sub_<address> name: ...`).
   2. python tools/names.py            moves the calls to the new name and rewrites src/names/function_names.cpp
      python tools/names.py --check    changes nothing; lists what is out of step and exits 1 (for pull requests)
-  3. python tools/check.py --base main     proves that the compiled code is the same
+  3. python tools/check.py --base develop     proves that the compiled code is the same
 
 What it does
   Functions are called by a name made from `Class::Name` (Class_Name, Class_ctor, Class_dtor, Class_assign, ...) while the

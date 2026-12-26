@@ -8,7 +8,7 @@
 
 
 **Check output**
-(`python tools/check.py --base main` for a readability change that keeps the compiled code identical, with `--match`
+(`python tools/check.py --base develop` for a readability change that keeps the compiled code identical, with `--match`
 for everything else: the last lines are enough)
 
 ```
