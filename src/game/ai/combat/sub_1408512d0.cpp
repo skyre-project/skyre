@@ -88,9 +88,9 @@ extern "C" void* sub_1408512d0(void** self /* src: GUESS (medium) */) {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     {
-        CombatThreat* alloc1 = (CombatThreat*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
+        CombatThreatMap* alloc1 = (CombatThreatMap*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
         if (alloc1)
-            subObj = ((CombatThreatMap*)alloc1)->Construct();
+            subObj = alloc1->Construct();
         else
             subObj = 0;
     }

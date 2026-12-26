@@ -101,18 +101,9 @@ struct BSPSysSimpleColorModifier : public NiPSysModifier {
 
     // flat union member was: const BSPSysSimpleColorModifier_vtbl* vtbl;   // classhdr: vtable access
 
-    float color1R;                            // 30  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::kColor1.r (start of the first colour, compared, loaded and cloned as one NiColorA)
-    float color1G;                            // 34  // src: GUESS (confidence: high) (Update reads it as the green of the first color, at 0x30) (old: color1R)
-    float color1B;                            // 38  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::kColor1.b (third part of the first colour)
-    float color1A;                            // 3C  // src: GUESS (confidence: high) (Fourth float of the first color; Update takes it as the alpha the fade-in starts from) (old: color1B)
-    float color2R;                            // 40  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::kColor2.r (start of the second colour, loaded as one NiColorA)
-    float color2G;                            // 44  // src: GUESS (confidence: high) (Update reads it as the green of the second color, at 0x40) (old: color2R)
-    float color2B;                            // 48  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::kColor2.b (third part of the second colour)
-    float color2A;                            // 4C  // src: GUESS (confidence: high) (Fourth float of the second color; Update takes it as the alpha between the two fades) (old: color2B)
-    float color3R;                            // 50  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::kColor3.r (start of the third colour, loaded as one NiColorA)
-    float color3G;                            // 54  // src: GUESS (confidence: high) (Update reads it as the green of the third color, at 0x50) (old: color3R)
-    float color3B;                            // 58  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::kColor3.b (third part of the third colour)
-    float color3A;                            // 5C  // src: GUESS (confidence: high) (Fourth float of the third color; Update takes it as the alpha the fade-out ends at) (old: color3B)
+    clib::NiColorA color1;                    // 30  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::kColor1 (loaded, compared and copied as one colour)
+    clib::NiColorA color2;                    // 40  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::kColor2 (loaded, compared and copied as one colour)
+    clib::NiColorA color3;                    // 50  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::kColor3 (loaded, compared and copied as one colour)
     float fadeInPct;                          // 60  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::fFadeInPct (first float in load, compare and clone in both games)
     float fadeOutPct;                         // 64  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::fFadeOutPct (second float in load, compare and clone in both games)
     float color1EndPct;                       // 68  // src: FO4_PDB (confidence: high) BSPSysSimpleColorModifier::fColor1EndPct (third float in load, compare and clone in both games)
@@ -142,18 +133,9 @@ static_assert(offsetof(BSPSysSimpleColorModifier, pad1C) == 0x1C, "BSPSysSimpleC
 static_assert(offsetof(BSPSysSimpleColorModifier, target) == 0x20, "BSPSysSimpleColorModifier layout");
 static_assert(offsetof(BSPSysSimpleColorModifier, active) == 0x28, "BSPSysSimpleColorModifier layout");
 static_assert(offsetof(BSPSysSimpleColorModifier, pad29) == 0x29, "BSPSysSimpleColorModifier layout");
-static_assert(offsetof(BSPSysSimpleColorModifier, color1R) == 0x30, "BSPSysSimpleColorModifier layout");
-static_assert(offsetof(BSPSysSimpleColorModifier, color1G) == 0x34, "BSPSysSimpleColorModifier layout");
-static_assert(offsetof(BSPSysSimpleColorModifier, color1B) == 0x38, "BSPSysSimpleColorModifier layout");
-static_assert(offsetof(BSPSysSimpleColorModifier, color1A) == 0x3C, "BSPSysSimpleColorModifier layout");
-static_assert(offsetof(BSPSysSimpleColorModifier, color2R) == 0x40, "BSPSysSimpleColorModifier layout");
-static_assert(offsetof(BSPSysSimpleColorModifier, color2G) == 0x44, "BSPSysSimpleColorModifier layout");
-static_assert(offsetof(BSPSysSimpleColorModifier, color2B) == 0x48, "BSPSysSimpleColorModifier layout");
-static_assert(offsetof(BSPSysSimpleColorModifier, color2A) == 0x4C, "BSPSysSimpleColorModifier layout");
-static_assert(offsetof(BSPSysSimpleColorModifier, color3R) == 0x50, "BSPSysSimpleColorModifier layout");
-static_assert(offsetof(BSPSysSimpleColorModifier, color3G) == 0x54, "BSPSysSimpleColorModifier layout");
-static_assert(offsetof(BSPSysSimpleColorModifier, color3B) == 0x58, "BSPSysSimpleColorModifier layout");
-static_assert(offsetof(BSPSysSimpleColorModifier, color3A) == 0x5C, "BSPSysSimpleColorModifier layout");
+static_assert(offsetof(BSPSysSimpleColorModifier, color1) == 0x30, "BSPSysSimpleColorModifier layout");
+static_assert(offsetof(BSPSysSimpleColorModifier, color2) == 0x40, "BSPSysSimpleColorModifier layout");
+static_assert(offsetof(BSPSysSimpleColorModifier, color3) == 0x50, "BSPSysSimpleColorModifier layout");
 static_assert(offsetof(BSPSysSimpleColorModifier, fadeInPct) == 0x60, "BSPSysSimpleColorModifier layout");
 static_assert(offsetof(BSPSysSimpleColorModifier, fadeOutPct) == 0x64, "BSPSysSimpleColorModifier layout");
 static_assert(offsetof(BSPSysSimpleColorModifier, color1EndPct) == 0x68, "BSPSysSimpleColorModifier layout");

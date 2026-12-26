@@ -4,7 +4,7 @@
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "types/CombatThreat.h"
+#include "types/CombatThreatMap.h"
 #include "skd_ints.h"
 #include "types/Actor.h"
 
@@ -78,7 +78,7 @@ struct EntryNode {
 
 }  // namespace
 
-extern "C" float sub_140864b70(CombatThreat* self /* src: GUESS (high) */, TESObjectREFR* a2, Opaque_140864b70_a3* a3, float a4, RefArray* a5) {
+extern "C" float sub_140864b70(CombatThreatMap* self /* src: GUESS (high) */, TESObjectREFR* a2, Opaque_140864b70_a3* a3, float a4, RefArray* a5) {
     RefArray* arr = a5;  // src: GUESS (medium) output array
     RefObj** p = arr->data;  // src: GUESS (medium) cursor over array
     if (p) {
@@ -98,10 +98,10 @@ extern "C" float sub_140864b70(CombatThreat* self /* src: GUESS (high) */, TESOb
     }
 
     float total = 0.0f;  // src: GUESS (medium) summed weight
-    if (*(uint32_t*)&self->unk0C == self->threatID)
+    if (self->threatMap.capacity == self->threatMap.free)
         return 0.0f;
 
-    ReadLockGuard guard((unsigned*)&self->radius);
+    ReadLockGuard guard((unsigned*)&self->lock);
 
     TESObjectREFR* actor = a2;  // src: GUESS (medium) actor being filtered around
     unsigned handle = 0;  // src: GUESS (medium) handle of actor a2
@@ -113,9 +113,9 @@ extern "C" float sub_140864b70(CombatThreat* self /* src: GUESS (high) */, TESOb
     EntryNode* cur = nullptr;  // src: GUESS (medium) table iterator
     EntryNode* end = nullptr;  // src: GUESS (medium) table end
     EntryNode* sentinel = nullptr;  // src: GUESS (medium) table sentinel
-    EntryNode* table = *(EntryNode**)&self->threatAngleY;  // src: GUESS (medium) entry table
+    EntryNode* table = (EntryNode*)self->threatMap.entries;  // src: GUESS (medium) entry table
     if (table) {
-        end = table + *(uint32_t*)&self->unk0C;
+        end = table + self->threatMap.capacity;
         bool found = false;  // src: GUESS (low) skip-scan flag
         cur = table;
         do {
@@ -127,7 +127,7 @@ extern "C" float sub_140864b70(CombatThreat* self /* src: GUESS (high) */, TESOb
                 ++cur;
         } while (!found);
         if (table)
-            sentinel = table + *(uint32_t*)&self->unk0C;
+            sentinel = table + self->threatMap.capacity;
     }
 
     while (cur != sentinel) {

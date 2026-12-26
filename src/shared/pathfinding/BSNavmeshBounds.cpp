@@ -423,12 +423,12 @@ void BSNavmeshBounds::CopyTo(void* dst__p) {
     const BSNavmeshBounds* src /* src: GUESS (medium) */ = (const BSNavmeshBounds*)this;
     BSNavmeshBounds* dst /* src: GUESS (medium) */ = (BSNavmeshBounds*)dst__p;
     // copy the fixed-size header fields (0x00..0x14) verbatim
-    dst->boundingBoxMinX = src->boundingBoxMinX;
-    dst->boundingBoxMinY = src->boundingBoxMinY;
-    dst->boundingBoxMinZ = src->boundingBoxMinZ;
-    dst->boundingBoxMaxX = src->boundingBoxMaxX;
-    dst->boundingBoxMaxY = src->boundingBoxMaxY;
-    dst->boundingBoxMaxZ = src->boundingBoxMaxZ;
+    dst->boundingBoxMin.x = src->boundingBoxMin.x;
+    dst->boundingBoxMin.y = src->boundingBoxMin.y;
+    dst->boundingBoxMin.z = src->boundingBoxMin.z;
+    dst->boundingBoxMax.x = src->boundingBoxMax.x;
+    dst->boundingBoxMax.y = src->boundingBoxMax.y;
+    dst->boundingBoxMax.z = src->boundingBoxMax.z;
 
     // free old array at dst+0x20 before replacing it
     u64 old20 = (u64)dst->vertices;  // src: GUESS (medium)

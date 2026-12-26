@@ -44,14 +44,6 @@ struct BGSSaveGameBuffer;
 struct CombatThreat;
 struct TESObjectREFR;
 
-namespace {
-// Struct_1408638a0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408638a0_this {
-    unsigned char _pad_0[0x3C];
-    unsigned char unk3C[0x4];  // 3C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408638a0_this) == 0x40, "Struct_1408638a0_this layout");
-}
 extern "C" float DAT_14324430c;
 extern "C" unsigned int* TESObjectREFR_GetHandle_f60c0(TESObjectREFR*, void*);  // 1402f60c0
 extern "C" void CombatThreat_UpdateThreatDirection(CombatThreat*, void*);  // 140863f50
@@ -185,12 +177,12 @@ struct Struct_140863560_src {
     unsigned char _pad_8[0xC];
     unsigned int unk14;  // 14
     unsigned char _pad_18[0x30];
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
+    float unk48;                        // 48
+    float unk4C;                        // 4C
+    float unk50;                        // 50
+    float unk54;                        // 54
+    float unk58;                        // 58
+    float unk5C;                        // 5C
 };
 static_assert(sizeof(Struct_140863560_src) == 0x60, "Struct_140863560_src layout");
 }
@@ -213,13 +205,14 @@ void CombatThreat::InitFromReference(Struct_140863620* src, float paramA /* src:
     char scratch[16];  // src: GUESS (low) out-buffer for the handle lookup
     unsigned* handle = TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)src, scratch);  // src: GUESS (medium) handle pointer returned by lookup
     this->threatRefHandle = *handle;
-    this->threatLocationX = src->unk54;
-    this->threatLocationY = src->unk58;
-    this->threatLocationZ = src->unk5C;
-    this->threatAngleX = src->unk48;
-    this->threatAngleY = src->unk4C;
-    this->threatAngleZ = src->unk50;
-    this->coneLengthAndAngle = 0;
+    this->threatLocation.x = src->unk54;
+    this->threatLocation.y = src->unk58;
+    this->threatLocation.z = src->unk5C;
+    this->threatAngle.x = src->unk48;
+    this->threatAngle.y = src->unk4C;
+    this->threatAngle.z = src->unk50;
+    this->coneLength = 0;
+    this->coneAngle = 0;
     this->radius = paramA;
     *(float*)&this->damage[0] = paramB;
     *(float*)&this->endTimeStamp[0] = AITimer_fTimer + timeOffset;
@@ -228,10 +221,10 @@ void CombatThreat::InitFromReference(Struct_140863620* src, float paramA /* src:
     if (owner != 0) {
         this->ownerHandle = *(unsigned*)&owner->unk128;
         if (((Projectile*)owner)->IsFlameProjectile() != 0) {
-            *(unsigned*)&this->coneLengthAndAngle = ((Struct_140863620_unk40*)(*(char**)&owner->unk40))->unk8C;
-            ((unsigned*)&this->coneLengthAndAngle)[1] = *(unsigned*)&owner->unk1E4;
+            *(unsigned*)&this->coneLength = ((Struct_140863620_unk40*)(*(char**)&owner->unk40))->unk8C;
+            *(unsigned*)&this->coneAngle = *(unsigned*)&owner->unk1E4;
         } else if (*(char*)&owner->unk1A == 0x44) {
-            ((float*)&this->coneLengthAndAngle)[1] = ((Struct_140863620_unk40*)(*(char**)&owner->unk40))->unkE8 * 0.017453292f;
+            this->coneAngle = ((Struct_140863620_unk40*)(*(char**)&owner->unk40))->unkE8 * 0.017453292f;
         }
     }
 }
@@ -247,11 +240,11 @@ long long CombatThreat::Save(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &this->radius, 4u, 4u, 0);
     AITimeStamp_SaveGame(&this->endTimeStamp[0], apSaveGameBuffer);
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &this->damage[0], 4u, 4u, 0);
-    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &this->threatLocationX, 0xCu, 4u, 0);
-    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &this->threatAngleX, 0xCu, 4u, 0);
-    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &this->coneLengthAndAngle, 4u, 4u, 0);
-    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, ((Struct_1408638a0_this*)this)->unk3C, 4u, 4u, 0);
-    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &this->cachedLinearVelocityX, 0xCu, 4u, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &this->threatLocation, 0xCu, 4u, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &this->threatAngle, 0xCu, 4u, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &this->coneLength, 4u, 4u, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &this->coneAngle, 4u, 4u, 0);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &this->cachedLinearVelocity, 0xCu, 4u, 0);
     value = this->ownerHandle;
     return BGSSaveGameBuffer_WriteRefHandle(apSaveGameBuffer, &value, 0);
 }
@@ -265,11 +258,11 @@ void CombatThreat::Load(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB
     apLoadGameBuffer->LoadDataEndian(&this->radius, 4u);
     AITimeStamp_LoadGame(&this->endTimeStamp[0], apLoadGameBuffer);
     apLoadGameBuffer->LoadDataEndian(&this->damage[0], 4u);
-    apLoadGameBuffer->LoadDataEndian(&this->threatLocationX, 0xCu);
-    apLoadGameBuffer->LoadDataEndian(&this->threatAngleX, 0xCu);
-    apLoadGameBuffer->LoadDataEndian(&this->coneLengthAndAngle, 4u);
-    apLoadGameBuffer->LoadDataEndian(((Struct_1408638a0_this*)this)->unk3C, 4u);
-    apLoadGameBuffer->LoadDataEndian(&this->cachedLinearVelocityX, 0xCu);
+    apLoadGameBuffer->LoadDataEndian(&this->threatLocation, 0xCu);
+    apLoadGameBuffer->LoadDataEndian(&this->threatAngle, 0xCu);
+    apLoadGameBuffer->LoadDataEndian(&this->coneLength, 4u);
+    apLoadGameBuffer->LoadDataEndian(&this->coneAngle, 4u);
+    apLoadGameBuffer->LoadDataEndian(&this->cachedLinearVelocity, 0xCu);
     apLoadGameBuffer->LoadFormID_14017a940((unsigned*)&this->ownerHandle);
 }
 
@@ -453,20 +446,20 @@ CombatThreat* CombatThreat::Construct_140863560(void* src__p, float a, float b, 
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     *(void**)this = CombatThreat_vftable;
     *(uint64_t*)&this->threatRefHandle = 0;
-    *(uint64_t*)&this->threatLocationY = 0;
-    *(uint64_t*)&this->threatAngleX = 0;
-    this->threatAngleZ = 0;
+    *(uint64_t*)&this->threatLocation.y = 0;
+    *(uint64_t*)&this->threatAngle.x = 0;
+    this->threatAngle.z = 0;
     *(uint32_t*)&this->endTimeStamp = 0xff7fffffu;
     this->ownerHandle = 0;
-    *(uint64_t*)&this->cachedLinearVelocityX = 0;
-    this->cachedLinearVelocityZ = 0;
+    *(uint64_t*)&this->cachedLinearVelocity.x = 0;
+    this->cachedLinearVelocity.z = 0;
     this->cachedLinearVelocityTimer = 0xff7fffffu;
     this->InitFromReference((Struct_140863620*)src, a, b, c);
     this->cachedNode = nullptr;
     this->cachedRigidBody = nullptr;
-    this->cachedLinearVelocityX = NiPoint3_ZERO;
-    this->cachedLinearVelocityY = g_HighProcessData_ctor_float;
-    *(float*)&this->cachedLinearVelocityZ = g_HighProcessData_ctor_float_2;
+    this->cachedLinearVelocity.x = NiPoint3_ZERO;
+    this->cachedLinearVelocity.y = g_HighProcessData_ctor_float;
+    this->cachedLinearVelocity.z = g_HighProcessData_ctor_float_2;
     this->cachedLinearVelocityTimer = 0xff7fffffu;
     return this;
 }

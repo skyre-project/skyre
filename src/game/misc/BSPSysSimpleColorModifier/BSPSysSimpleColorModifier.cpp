@@ -277,7 +277,7 @@ NiObject* BSPSysSimpleColorModifier::CreateClone(void* kCloning /* name src: FO4
     BSPSysSimpleColorModifier_14157cd10* clone = new BSPSysSimpleColorModifier_14157cd10();  // src: GUESS (high) (returned as result)
     Struct_14157cd10_dst* dst = (Struct_14157cd10_dst*)clone;  // src: GUESS (medium) (base address of clone for raw copies)
     this->CopyMembers((NiPSysModifier*)dst, cloning);
-    *(ColorBlock*)dst->unk30 = *(const ColorBlock*)&this->color1R;  // src: GUESS (confidence: medium) (read off the code: member none)
+    *(ColorBlock*)dst->unk30 = *(const ColorBlock*)&this->color1;  // src: GUESS (confidence: medium) (read off the code: member none)
     dst->unk60 = *(uint32_t*)&this->fadeInPct;
     dst->unk64 = *(uint32_t*)&this->fadeOutPct;
     dst->unk68 = *(uint32_t*)&this->color1EndPct;
@@ -316,9 +316,9 @@ void BSPSysSimpleColorModifier::LoadBinary(NiStream* kStream /* name src: FO4_PD
     *(int*)&ioStr5->_absoluteCurrentPos += written5;
     NiBinaryStream* ioStr6 = kStream->iStr;  // src: GUESS (medium)
     *(int*)&ioStr6->_absoluteCurrentPos += ((XferFn)ioStr6->_readFn)(ioStr6, &this->color3StartPct, 4, &xferSize, 1);
-    NiColorA_LoadBinary_f31c0(&this->color1R, kStream);
-    NiColorA_LoadBinary_f31c0(&this->color2R, kStream);
-    return (void)(NiColorA_LoadBinary_f31c0(&this->color3R, kStream));
+    NiColorA_LoadBinary_f31c0(&this->color1, kStream);
+    NiColorA_LoadBinary_f31c0(&this->color2, kStream);
+    return (void)(NiColorA_LoadBinary_f31c0(&this->color3, kStream));
 }
 
 // sub_14157d040  name: BSPSysSimpleColorModifier::SaveBinary  // src: FO4_PDB (BSPSysSimpleColorModifier::SaveBinary, Diaphora partial match (Local affinity, ratio 0.703), agrees with candidate rank 1)
@@ -362,9 +362,9 @@ void BSPSysSimpleColorModifier::SaveBinary(NiStream* kStream /* name src: FO4_PD
     *(int*)&oStream->_absoluteCurrentPos += written;
 
     // three sub-objects serialized in turn (the color1, color2 and color3 blocks)
-    NiColorA_SaveBinary_f32b0(&this->color1R, kStream);
-    NiColorA_SaveBinary_f32b0(&this->color2R, kStream);
-    NiColorA_SaveBinary_f32b0(&this->color3R, kStream);
+    NiColorA_SaveBinary_f32b0(&this->color1, kStream);
+    NiColorA_SaveBinary_f32b0(&this->color2, kStream);
+    NiColorA_SaveBinary_f32b0(&this->color3, kStream);
 }
 
 // sub_14157d1b0  name: BSPSysSimpleColorModifier::IsEqual  // src: FO4_PDB (BSPSysSimpleColorModifier::IsEqual, vttail_end sim 0.98)
@@ -380,9 +380,9 @@ bool BSPSysSimpleColorModifier::IsEqual(NiObject* pkObject /* name src: FO4_PDB 
     if (this->color2StartPct != other[0x1B]) return false;
     if (this->color2EndPct != other[0x1C]) return false;
     if (this->color3StartPct != other[0x1D]) return false;
-    if (!NiColorA_IsEqual(other + 0xC, &this->color1R)) return false;
-    if (!NiColorA_IsEqual(other + 0x10, &this->color2R)) return false;
-    if (!NiColorA_IsEqual(other + 0x14, &this->color3R)) return false;
+    if (!NiColorA_IsEqual(other + 0xC, &this->color1)) return false;
+    if (!NiColorA_IsEqual(other + 0x10, &this->color2)) return false;
+    if (!NiColorA_IsEqual(other + 0x14, &this->color3)) return false;
     return true;
 }
 
@@ -400,9 +400,9 @@ BSPSysSimpleColorModifier* BSPSysSimpleColorModifier::Construct_14157d340(const 
         this->Construct_140fa12f0(nameHandle, 0xBB8);
     }
     (*(const BSPSysSimpleColorModifier_vtbl**)(this)) = (const BSPSysSimpleColorModifier_vtbl*)BSPSysSimpleColorModifier_vftable;
-    *(__m128i*)&this->color1R = *colorA;
-    *(__m128i*)&this->color2R = *colorB;  // src: GUESS (confidence: medium) (read off the code: member none)
-    *(__m128i*)&this->color3R = *colorC;
+    *(__m128i*)&this->color1 = *colorA;
+    *(__m128i*)&this->color2 = *colorB;  // src: GUESS (confidence: medium) (read off the code: member none)
+    *(__m128i*)&this->color3 = *colorC;
     this->fadeInPct = value60;
     this->fadeOutPct = value64;
     this->color1EndPct = value68;
@@ -443,12 +443,12 @@ BSPSysSimpleColorModifier* BSPSysSimpleColorModifier::Construct_14157d740() {
     SKD_FN(14157d740);
     this->Construct_140fa12b0();
     (*(void**)this) = BSPSysSimpleColorModifier_vftable;
-    *(uint64_t*)&this->color1R = 0;
-    *(uint64_t*)&this->color1B = 0;  // src: GUESS (confidence: medium) (read off the code: member BSPSysSimpleColorModifier)
-    *(uint64_t*)&this->color2R = 0;
-    *(uint64_t*)&this->color2B = 0;
-    *(uint64_t*)&this->color3R = 0;
-    *(uint64_t*)&this->color3B = 0;
+    *(uint64_t*)&this->color1.red = 0;
+    *(uint64_t*)&this->color1.blue = 0;  // src: GUESS (confidence: medium) (read off the code: member BSPSysSimpleColorModifier)
+    *(uint64_t*)&this->color2.red = 0;
+    *(uint64_t*)&this->color2.blue = 0;
+    *(uint64_t*)&this->color3.red = 0;
+    *(uint64_t*)&this->color3.blue = 0;
     this->setupSystem = 0;
     return this;
 }
@@ -468,9 +468,9 @@ void** BSPSysSimpleColorModifier::DeletingDtor(char flags /* src: GUESS (medium)
 unsigned int BSPSysSimpleColorModifier::CopyMembers_14157ce40(BSPSysSimpleColorModifier* dst /* src: GUESS (high) */, NiCloningProcess* cloning /* src: GUESS (medium) */) {
     SKD_FN(14157ce40);
     this->CopyMembers(dst, cloning);
-    _mm_storeu_ps(&dst->color1R, _mm_loadu_ps(&this->color1R));
-    _mm_storeu_ps(&dst->color2R, _mm_loadu_ps(&this->color2R));
-    _mm_storeu_ps(&dst->color3R, _mm_loadu_ps(&this->color3R));
+    _mm_storeu_ps(&dst->color1.red, _mm_loadu_ps(&this->color1.red));
+    _mm_storeu_ps(&dst->color2.red, _mm_loadu_ps(&this->color2.red));
+    _mm_storeu_ps(&dst->color3.red, _mm_loadu_ps(&this->color3.red));
     dst->fadeInPct = this->fadeInPct;
     dst->fadeOutPct = this->fadeOutPct;
     dst->color1EndPct = this->color1EndPct;
@@ -578,12 +578,12 @@ BSPSysSimpleColorModifier* BSPSysSimpleColorModifier::Create() {
     if (modifier) {
         modifier->Construct_140fa12b0();
         (*(void**)modifier) = BSPSysSimpleColorModifier_vftable;
-        *(uint64_t*)&modifier->color1R = 0;
-        *(uint64_t*)&modifier->color1B = 0;  // src: GUESS (confidence: medium) (read off the code: member BSPSysSimpleColorModifier)
-        *(uint64_t*)&modifier->color2R = 0;
-        *(uint64_t*)&modifier->color2B = 0;
-        *(uint64_t*)&modifier->color3R = 0;
-        *(uint64_t*)&modifier->color3B = 0;
+        *(uint64_t*)&modifier->color1.red = 0;
+        *(uint64_t*)&modifier->color1.blue = 0;  // src: GUESS (confidence: medium) (read off the code: member BSPSysSimpleColorModifier)
+        *(uint64_t*)&modifier->color2.red = 0;
+        *(uint64_t*)&modifier->color2.blue = 0;
+        *(uint64_t*)&modifier->color3.red = 0;
+        *(uint64_t*)&modifier->color3.blue = 0;
         modifier->setupSystem = 0;
     }
     return modifier;

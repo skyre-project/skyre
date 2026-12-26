@@ -79,12 +79,12 @@ struct Struct_140864270_handleTarget {
     void* unk20;                        // 20
     int unk28;                          // 28
     unsigned char _pad_2C[0x1C];
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
+    float unk48;                        // 48
+    float unk4C;                        // 4C
+    float unk50;                        // 50
+    float unk54;                        // 54
+    float unk58;                        // 58
+    float unk5C;                        // 5C
 };
 static_assert(sizeof(Struct_140864270_handleTarget) == 0x60, "Struct_140864270_handleTarget layout");
 }
@@ -95,12 +95,12 @@ struct Struct_140864270_target {
     Struct_140864270_unk20* unk20;      // 20
     long unk28;                         // 28
     unsigned char _pad_2C[0x1C];
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
+    float unk48;                        // 48
+    float unk4C;                        // 4C
+    float unk50;                        // 50
+    float unk54;                        // 54
+    float unk58;                        // 58
+    float unk5C;                        // 5C
 };
 static_assert(sizeof(Struct_140864270_target) == 0x60, "Struct_140864270_target layout");
 }
@@ -308,7 +308,7 @@ struct Struct_140864a40_refHolder {
 static_assert(sizeof(Struct_140864a40_refHolder) == 0x20, "Struct_140864a40_refHolder layout");
 }
 extern "C" unsigned int CombatMathUtilities_CreateCapsule(Actor* a, void* b, void* c);  // 140566b20
-extern "C" double CombatThreatMap_CheckLocationForThreats(CombatThreat* a, TESObjectREFR* b, void* c, float d, void* e);  // 140864b70
+extern "C" double CombatThreatMap_CheckLocationForThreats(CombatThreatMap* a, TESObjectREFR* b, void* c, float d, void* e);  // 140864b70
 struct BGSLoadGameBuffer;
 extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream /* src: GUESS (low) */);
 extern "C" char BSTHashMap_Insert_65990(void*, void*, void*, void*);  // 140865990
@@ -376,40 +376,40 @@ struct Threat {
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         vt = vtbl_141955f18;
         *(unsigned long long*)&s->threatRefHandle = 0;
-        *(unsigned long long*)&s->threatLocationY = 0;
-        *(unsigned long long*)&s->threatAngleX = 0;
-        *(int*)&s->threatAngleZ = 0;
+        *(unsigned long long*)&s->threatLocation.y = 0;
+        *(unsigned long long*)&s->threatAngle.x = 0;
+        *(int*)&s->threatAngle.z = 0;
         unsigned mf = 0xff7fffffu;
         *(unsigned*)&s->endTimeStamp[0] = mf;
         *(int*)&s->ownerHandle = 0;
-        *(unsigned long long*)&s->cachedLinearVelocityX = 0;
-        *(int*)&s->cachedLinearVelocityZ = 0;
+        *(unsigned long long*)&s->cachedLinearVelocity.x = 0;
+        *(int*)&s->cachedLinearVelocity.z = 0;
         *(unsigned*)&s->cachedLinearVelocityTimer = mf;
         CombatThreat_InitFromReference((CombatThreat*)this, key, a, b, c);
         *(unsigned long long*)&s->cachedNode = 0;
         *(unsigned long long*)&s->cachedRigidBody = 0;
-        *(float*)&s->cachedLinearVelocityX = NiPoint3_ZERO;
-        *(float*)&s->cachedLinearVelocityY = g_HighProcessData_ctor_float;
-        *(float*)&s->cachedLinearVelocityZ = g_HighProcessData_ctor_float_2;
+        s->cachedLinearVelocity.x = NiPoint3_ZERO;
+        s->cachedLinearVelocity.y = g_HighProcessData_ctor_float;
+        s->cachedLinearVelocity.z = g_HighProcessData_ctor_float_2;
         *(unsigned*)&s->cachedLinearVelocityTimer = mf;
     }
 };
 }
 
 // sub_140864150  name: CombatThreatMap::CombatThreatMap  // src: LE_MAP (??0CombatThreatMap@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-CombatThreat* CombatThreatMap::Construct() {
+CombatThreatMap* CombatThreatMap::Construct() {
     SKD_FN(140864150);
-    CombatThreat* self = (CombatThreat*)this;
-    *(u64*)&self->unk0C = 0;  // one 8-byte store clearing 0x0C..0x13 (_pad0C and threatID); src: GUESS (confidence: medium) (read off the code: member CombatThreat)
-    self->threatRefHandle = 0;
-    *(char**)&self->threatLocationX = g_CombatThreatMap_ctor_data;
-    *(unsigned long long*)&self->threatAngleY = 0;
+    CombatThreatMap* self = this;
+    *(u64*)&self->threatMap.capacity = 0;  // one 8-byte store clearing the capacity and the free count; src: GUESS (confidence: medium)
+    self->threatMap.good = 0;
+    self->threatMap.sentinel = g_CombatThreatMap_ctor_data;
+    self->threatMap.entries = 0;
     try {
-        BSReadWriteLock_ctor(&self->radius);
+        BSReadWriteLock_ctor(&self->lock);
     } catch (...) {
         throw;
     }
-    *(unsigned int*)&self->coneLengthAndAngle = 0xFF7FFFFF;  // default float value, -FLT_MAX
+    *(unsigned int*)&self->lastThreatAddTime = 0xFF7FFFFF;  // default float value, -FLT_MAX
     return self;  // src: GUESS (low)
 }
 
@@ -463,12 +463,12 @@ void CombatThreatMap::UpdateThreats() {
                 BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&actor->threatRefHandle, (char**)&handleTarget);
                 Struct_140864270_target* target = (Struct_140864270_target*)handleTarget;  // src: GUESS (medium)
                 if (target) {
-                    actor->threatLocationX = target->unk54;
-                    actor->threatLocationY = target->unk58;
-                    actor->threatLocationZ = target->unk5C;
-                    actor->threatAngleX = target->unk48;
-                    actor->threatAngleY = target->unk4C;
-                    actor->threatAngleZ = target->unk50;
+                    actor->threatLocation.x = target->unk54;
+                    actor->threatLocation.y = target->unk58;
+                    actor->threatLocation.z = target->unk5C;
+                    actor->threatAngle.x = target->unk48;
+                    actor->threatAngle.y = target->unk4C;
+                    actor->threatAngle.z = target->unk50;
                     CombatThreat_UpdateThreatDirection((char*)actor, (char*)target);
                 } else {
                     dropNode = true;
@@ -508,14 +508,14 @@ void CombatThreatMap::RemoveThreat(TESForm* form /* src: GUESS (high) */) {
     unsigned h;  // src: GUESS (medium) hash of key
     BSCRC32_CRC_4Bytes(&h, key);
     Ref* rp = &r;  // src: GUESS (low) out-ref slot
-    if (BSTHashMap_Pop_65270(&self->threatMap, self->threatsEntries, h, &key, &rp)) ((Struct_140864490_p*)r.p)->unk10 = 0;
+    if (BSTHashMap_Pop_65270(&self->threatMap.pad08, self->threatMap.entries, h, &key, &rp)) ((Struct_140864490_p*)r.p)->unk10 = 0;
 }
 
 // sub_140864600  name: CombatThreatMap::AddThreat  // src: LE_MAP (?AddThreat@CombatThreatMap@@QAEXPAVProjectile@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Health/damage float accumulation on the actor's combat state, then dispatch to sub_140864fc0.
 void CombatThreatMap::AddThreat(Projectile* obj /* src: GUESS (medium) */) {
     SKD_FN(140864600);
-    CombatThreat* self /* src: GUESS (medium) */ = (CombatThreat*)this;
+    CombatThreatMap* self = this;
     if (*(unsigned char*)&obj->flags & 1)
         return;
     Struct_140864600_target* target = (Struct_140864600_target*)*(char**)&obj->data.objectReference;  // src: GUESS (low)
@@ -590,9 +590,9 @@ void* CombatThreatMap::GetThreat(unsigned int key) {
 // sub_140864840: filters scatter table entries into a4 and returns their summed +0x34 field scaled by AV 0x18
 float CombatThreatMap::FindAnticipatedThreats(TESObjectREFR* target /* src: GUESS (medium) */, float deltaTime /* src: GUESS (low) */, void* results__p) {
     SKD_FN(140864840);
-    CombatThreat* threat /* src: GUESS (medium) */ = (CombatThreat*)this;
+    CombatThreatMap* threat = this;
     Struct_140864840_results* results /* src: GUESS (medium) */ = (Struct_140864840_results*)results__p;  // src: GUESS (confidence: low) (read off the code: threat -> CombatThreat)
-    CombatThreat* const threatData = threat;  // src: GUESS (medium)
+    CombatThreatMap* const threatData = threat;  // src: GUESS (medium)
     char** arr = (char**)results->unk08;  // src: GUESS (medium)
     if (arr) {
         unsigned count = results->unk18;  // src: GUESS (medium)
@@ -608,7 +608,7 @@ float CombatThreatMap::FindAnticipatedThreats(TESObjectREFR* target /* src: GUES
     }
 
     float sum = 0.0f;  // src: GUESS (medium)
-    if (*(uint32_t*)&threatData->unk0C == threatData->threatID)
+    if (threatData->threatMap.capacity == threatData->threatMap.free)
         return 0.0f;
 
     float pos[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
@@ -646,7 +646,7 @@ float CombatThreatMap::FindAnticipatedThreats(TESObjectREFR* target /* src: GUES
     ctx.outArr = (char*)results;
     ctx.angle = Actor_GetAimHeading((Actor*)target);
 
-    sub_1408655b0(&threat->_refCount, &ctx);
+    sub_1408655b0(&threat->threatMap.pad08, &ctx);
 
     unsigned resCount = results->unk18;  // src: GUESS (medium)
     if (resCount) {
@@ -664,7 +664,7 @@ float CombatThreatMap::FindAnticipatedThreats(TESObjectREFR* target /* src: GUES
 // sub_140864a40  name: CombatThreatMap::FindThreats  // src: LE_MAP (?FindThreats@CombatThreatMap@@QBEMPAVActor@@AAVShape@CombatMathUtilities@@MAAV?$BSScrapArray@V?$NiPointer@VCombatThreat@@@@@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.3, 3.4 above the next one)
 double CombatThreatMap::FindThreats(Actor* targetCtx /* src: GUESS (low) passed to sub_140566b20 */, float* outVec /* src: GUESS (low) output vector pointer */, float range /* src: GUESS (low) forwarded to sub_140864b70 */, void* refHolder__p) {
     SKD_FN(140864a40);
-    CombatThreat* self = (CombatThreat*)this;
+    CombatThreatMap* self = this;
     Struct_140864a40_refHolder* refHolder /* src: GUESS (medium) holder of a refcounted array */ = (Struct_140864a40_refHolder*)refHolder__p;
     volatile long** refs = (volatile long**)refHolder->unk08;  // src: GUESS (medium) array of refcounted pointers
     if (refs) {
@@ -683,7 +683,7 @@ double CombatThreatMap::FindThreats(Actor* targetCtx /* src: GUESS (low) passed 
         }
         refHolder->unk18 = 0;
     }
-    if (*(uint32_t*)&self->unk0C == self->threatID)
+    if (self->threatMap.capacity == self->threatMap.free)
         return 0.0;
     char params[0x24];  // src: GUESS (medium) parameter block passed to both callees
     ((Struct_140864a40_params*)params)->unk00 = (*(unsigned int*)&g_InitCollisionPairDispatchTable_index_2);
@@ -742,10 +742,10 @@ void CombatThreatMap::AddThreat_140864fc0(int* key /* src: GUESS (medium) */, fl
         unsigned key_hash = key[5];  // src: GUESS (medium)
         int bucket_hash;  // src: GUESS (medium)
         ((void (*)(int* out, unsigned key))BSCRC32_CRC_4Bytes)(&bucket_hash, key_hash);
-        char* buckets = (char*)this->threatsEntries;  // src: GUESS (medium)
+        char* buckets = (char*)this->threatMap.entries;  // src: GUESS (medium)
         if (buckets) {
-            Struct_140864fc0_node* node = &((Struct_140864fc0_node*)buckets)[((unsigned)bucket_hash & (this->threatsCapacity - 1))];  // src: GUESS (medium)
-            for (bool at_sentinel = node->unk10 == 0; !at_sentinel; at_sentinel = (char*)node == (char*)this->threatsSentinel) {  // src: GUESS (low)
+            Struct_140864fc0_node* node = &((Struct_140864fc0_node*)buckets)[((unsigned)bucket_hash & (this->threatMap.capacity - 1))];  // src: GUESS (medium)
+            for (bool at_sentinel = node->unk10 == 0; !at_sentinel; at_sentinel = (char*)node == (char*)this->threatMap.sentinel) {  // src: GUESS (low)
                 if (node->unk00 == key_hash) {
                     Struct_140864fc0_rec* rec = (Struct_140864fc0_rec*)node->unk08;  // src: GUESS (medium)
                     if (rec) {
@@ -770,7 +770,7 @@ void CombatThreatMap::AddThreat_140864fc0(int* key /* src: GUESS (medium) */, fl
                 held_ref = (char*)fresh;
             }
             int map_key = key[5];  // src: GUESS (medium)
-            BSTHashMap_Insert_65990(&this->threatMap, &map_key, &held_ref, &weight);
+            BSTHashMap_Insert_65990(&this->threatMap.pad08, &map_key, &held_ref, &weight);
         }
     found:
         this->lastThreatAddTime = (*(float*)&AITimer_fTimer);
