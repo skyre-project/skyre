@@ -5,7 +5,7 @@
 // allocator functor (sub_140ce0c10) and each element appended, using sub_140ce0a20 for any
 // overflow. Returns false only if growing failed.
 #include "types/_nested.h"
-#include "types/Struct_1411b70d0.h"
+#include "types/_nested.h"
 #include "skd_ints.h"
 
 namespace {
@@ -28,14 +28,14 @@ struct SFunc {  // {vftable, owning array}; the vtable is retail's (the callees 
 };
 }
 
-extern "C" char sub_1411b8840(Struct_1411b70d0* src /* src: GUESS (medium) */, clib::BSScrapArray<void>* dst /* src: GUESS (medium) */) {
-    unsigned srcCount = src->unk10;  // src: GUESS (medium)
+extern "C" char sub_1411b8840(clib::BSTArray<void>* src /* src: GUESS (medium) */, clib::BSScrapArray<void>* dst /* src: GUESS (medium) */) {
+    unsigned srcCount = src->size;  // src: GUESS (medium)
     if (dst->size >= srcCount) {
         unsigned copyIdx = 0;  // src: GUESS (medium)
         unsigned long long* srcPtr;  // src: GUESS (medium)
         u64 srcEnd;  // src: GUESS (medium)
         if (srcCount) {
-            srcPtr = (unsigned long long*)src->unk00;
+            srcPtr = (unsigned long long*)src->data;
             srcEnd = (unsigned long long)&((Struct_1411b8840_srcPtr_el*)srcPtr)[srcCount];
         } else {
             srcPtr = 0;
@@ -50,7 +50,7 @@ extern "C" char sub_1411b8840(Struct_1411b70d0* src /* src: GUESS (medium) */, c
                 ((unsigned long long*)dst->data)[copyIdx++] = *srcPtr++;
                 ++copied;
             } while (copied != copyCount);
-            srcCount = src->unk10;
+            srcCount = src->size;
         }
         // Trim capacity to the new count unless a grow/shrink call fails.
         if (!srcCount || srcCount == dst->size || srcCount <= dst->capacity ||
@@ -69,9 +69,9 @@ extern "C" char sub_1411b8840(Struct_1411b70d0* src /* src: GUESS (medium) */, c
     }
     unsigned dstCap = dst->size;  // src: GUESS (medium)
     unsigned outIdx = 0;  // src: GUESS (medium)
-    unsigned srcCount2 = src->unk10;  // src: GUESS (medium)
+    unsigned srcCount2 = src->size;  // src: GUESS (medium)
     if (srcCount2) {
-        unsigned long long* srcIt = (unsigned long long*)src->unk00;  // src: GUESS (medium)
+        unsigned long long* srcIt = (unsigned long long*)src->data;  // src: GUESS (medium)
         unsigned long long* srcEnd2 = srcIt + srcCount2;  // src: GUESS (medium)
         if (srcIt != srcEnd2) {
             do {

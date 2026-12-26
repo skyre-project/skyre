@@ -9,14 +9,11 @@
 #include <stdint.h>
 #include <windows.h>
 #include "types/Struct_140872dd0.h"
-#include "types/CombatTreeNodeObject.h"
-#include "types/Struct_14086def0.h"
+#include "types/CombatBehaviorThread.h"
 #include "array_functor.h"  // BSTArrayAllocatorFunctorImage: stack image of a BSTArrayAllocatorFunctor
-#include "types/CombatBehaviorTreeNodeData.h"
 #include "types/NiRefObject.h"
 #include "types/CombatBehaviorResource.h"
 #include <intrin.h>
-#include "types/CombatBehaviorThread.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/ScrapHeap.h"
 #include <stddef.h>
@@ -305,7 +302,7 @@ static_assert(sizeof(Struct_14086e7a0_slot) == 0x8, "Struct_14086e7a0_slot layou
 }
 typedef uint64_t u64;
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned n, unsigned r9);  // 140637e70
-extern "C" long long BuildThreadMap(char* a1, CombatTreeNodeObject* a2);  // 14086ecf0
+extern "C" long long BuildThreadMap(char* a1, CombatBehaviorThread* a2);  // 14086ecf0
 extern "C" void** BSScrapMap_dtor_6f060(char* a1);  // 14086f060
 extern "C" bool BSMapBase_unsigned_int_CombatBehaviorThread_IsKeysEqual(char* a, char* b, char* c);  // 14086f4d0
 extern "C" unsigned int BSMapBase_unsigned_int_CombatBehaviorThread_KeyToHashIndex(char* a, char* b);  // 14086f4e0
@@ -516,10 +513,10 @@ void* CombatBehaviorController::Construct_14086d930(CombatController* owner /* s
         BSTArrayBase_InitialReserve(&firstArr->unk10, &allocFn, 0x20, 8);
     }
     self->combatController = owner;
-    (*(long long*)&self->unk34) = 0;
-    self->unk3C = 0;
-    self->unk40 = g_CombatBehaviorController_ctor_data;
-    self->unk50 = 0;
+    (*(long long*)((unsigned char*)&self->resources.capacity)) = 0;
+    self->resources.good = 0;
+    self->resources.sentinel = g_CombatBehaviorController_ctor_data;
+    self->resources.entries = 0;
     Struct_14086d930_secondArr* secondArr = (Struct_14086d930_secondArr*)&self->queuedThreads;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor(secondArr);
     BSTArrayBase_ctor(&secondArr->unk10);
@@ -653,7 +650,7 @@ void CombatBehaviorController::Abort() {
                 entryCount = self->pendingThreadCount;
             }
         }
-        CombatTreeNodeObject* behaviorObj = self->parentBehavior;  // src: GUESS (medium)
+        CombatBehaviorThread* behaviorObj = self->parentBehavior;  // src: GUESS (medium)
         if (behaviorObj != 0) {
             CombatBehaviorThread_dtor(behaviorObj);
             operator_delete_sized(behaviorObj, 0x198);
@@ -669,22 +666,22 @@ void CombatBehaviorController::Abort() {
 // An unwritten trap stub until 2026-11-12 (melee fight, attacknpc.txt).
 void CombatBehaviorController::AddThread(char* apThread /* name src: FO4_PDB */) {
     SKD_FN(14086def0);
-    Struct_14086def0* self /* src: GUESS (medium) */ = (Struct_14086def0*)this;
+    CombatBehaviorController* self /* src: GUESS (medium) */ = this;
     Struct_14086def0_curSlot* curSlot = (Struct_14086def0_curSlot*)&combat_tls6a0;  // src: GUESS (medium)
     unsigned foundIdx = 0xffffffffu;  // src: GUESS (medium)
     if (curSlot->unk00) {
-        unsigned count = self->unk18;  // src: GUESS (medium)
+        unsigned count = self->threadArray.size;  // src: GUESS (medium)
         for (unsigned k = 0; k < count && foundIdx == 0xffffffffu; ++k) {  // src: GUESS (low)
             foundIdx = k;
-            if (((char**)self->unk08)[k] != (char*)curSlot->unk00)
+            if (((char**)self->threadArray.data)[k] != (char*)curSlot->unk00)
                 foundIdx = 0xffffffffu;
         }
     }
-    unsigned last = self->unk18 - 1;  // src: GUESS (medium)
+    unsigned last = self->threadArray.size - 1;  // src: GUESS (medium)
     if (foundIdx < last)
         last = foundIdx;
     unsigned insertAt = last + 1;  // src: GUESS (medium)
-    Struct_14086def0_array* array = (Struct_14086def0_array*)&self->unk08;  // src: GUESS (medium)
+    Struct_14086def0_array* array = (Struct_14086def0_array*)&self->threadArray.data;  // src: GUESS (medium)
     Functor functor = {vtbl_1417e16e8, (char*)array};  // src: GUESS (medium)
     if (BSTArrayBase_InsertUninitialized(&array->unk10, &functor, array->unk00, array->unk08, insertAt, 8))
         ((char**)array->unk00)[insertAt] = apThread;
@@ -700,22 +697,22 @@ void CombatBehaviorController::AddThread(char* apThread /* name src: FO4_PDB */)
 // 2026-11-12 (melee fight, attacknpc.txt).
 void CombatBehaviorController::AddThreads(void* nodeList__p) {
     SKD_FN(14086e000);
-    Struct_14086def0* nodeArr /* src: GUESS (medium) */ = (Struct_14086def0*)this;
+    CombatBehaviorController* nodeArr /* src: GUESS (medium) */ = this;
     Struct_14086e000_nodeList* nodeList /* src: GUESS (medium) */ = (Struct_14086e000_nodeList*)nodeList__p;
     Struct_14086e000_cur* cur = (Struct_14086e000_cur*)&combat_tls6a0;  // src: GUESS (medium)
     unsigned currentIdx = 0xffffffffu;  // src: GUESS (medium)
     if (cur->unk00) {
-        unsigned n = nodeArr->unk18;  // src: GUESS (medium)
+        unsigned n = nodeArr->threadArray.size;  // src: GUESS (medium)
         for (unsigned i = 0; i < n && currentIdx == 0xffffffffu; ++i) {  // src: GUESS (medium)
             currentIdx = i;
-            if (((char**)nodeArr->unk08)[i] != (char*)cur->unk00)
+            if (((char**)nodeArr->threadArray.data)[i] != (char*)cur->unk00)
                 currentIdx = 0xffffffffu;
         }
     }
-    unsigned insertAfter = nodeArr->unk18 - 1;  // src: GUESS (medium)
+    unsigned insertAfter = nodeArr->threadArray.size - 1;  // src: GUESS (medium)
     if (currentIdx < insertAfter)
         insertAfter = currentIdx;
-    Struct_14086e000_nodeArray* nodeArray = (Struct_14086e000_nodeArray*)&nodeArr->unk08;  // src: GUESS (medium)
+    Struct_14086e000_nodeArray* nodeArray = (Struct_14086e000_nodeArray*)&nodeArr->threadArray.data;  // src: GUESS (medium)
     unsigned count = nodeList->unk10;  // src: GUESS (medium)
     unsigned needed = count + nodeArray->unk10;  // src: GUESS (medium)
     if (needed > nodeArray->unk08) {
@@ -767,16 +764,16 @@ void CombatBehaviorController::QueueThread(long long item /* src: GUESS (medium)
 
 // sub_14086e2a0  name: CombatBehaviorController::RemoveThread  // src: LE_MAP (?RemoveThread@CombatBehaviorController@@QAEXPAVCombatBehaviorThread@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Find pointer a2 in array {data@+8,count@+0x18}; if found, erase it (shift tail, --count).
-void* CombatBehaviorController::RemoveThread(CombatBehaviorTreeNodeData* target /* src: GUESS (medium) */) {
+void* CombatBehaviorController::RemoveThread(CombatBehaviorThread* target /* src: GUESS (medium) */) {
     SKD_FN(14086e2a0);
-    Struct_14086def0* array /* src: GUESS (medium) */ = (Struct_14086def0*)this;
-    unsigned count = array->unk18;  // src: GUESS (medium)
+    CombatBehaviorController* array /* src: GUESS (medium) */ = this;
+    unsigned count = array->threadArray.size;  // src: GUESS (medium)
     unsigned index = 0;  // src: GUESS (medium)
     unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium)
     Opaque_14086e2a0_data* found = 0;  // src: GUESS (medium)
     if (count) {
         while (foundIdx == 0xFFFFFFFF) {
-            found = (Opaque_14086e2a0_data*)array->unk08;
+            found = (Opaque_14086e2a0_data*)array->threadArray.data;
             foundIdx = index;
             unsigned curIdx = index++;  // src: GUESS (medium)
             if (((void**)found)[curIdx] != target)
@@ -787,14 +784,14 @@ void* CombatBehaviorController::RemoveThread(CombatBehaviorTreeNodeData* target 
                 break;
             }
         }
-        Opaque_14086e2a0_data* data = (Opaque_14086e2a0_data*)array->unk08;  // src: GUESS (medium)
+        Opaque_14086e2a0_data* data = (Opaque_14086e2a0_data*)array->threadArray.data;  // src: GUESS (medium)
         if (count == 1) {
             if (data)
-                array->unk18 = 0;
+                array->threadArray.size = 0;
         } else {
             // Shift the tail down over the removed slot, then drop the count.
-            BSTArrayBase_MoveItems(&array->unk18, data, foundIdx, foundIdx + 1, count - foundIdx - 1, 8);
-            --array->unk18;
+            BSTArrayBase_MoveItems(&array->threadArray.size, data, foundIdx, foundIdx + 1, count - foundIdx - 1, 8);
+            --array->threadArray.size;
         }
     }
     return found;  // src: GUESS (low)
@@ -871,7 +868,7 @@ __int64 CombatBehaviorController::AddResource(CombatBehaviorResource* resource /
     CombatBehaviorController* self /* src: GUESS (high) */ = this;
     CombatBehaviorResource* resourceValue = resource;  // map value slot: holds the resource pointer (src: GUESS (low))
     char scratch;  // scratch byte passed to the table insert (src: GUESS (low))
-    return BSTScatterTable_insert_or_assign(&self->resources, &resource->resourceID, (__int64*)&resourceValue, &scratch);  // src: GUESS (low)
+    return BSTScatterTable_insert_or_assign(((unsigned char*)&self->resources.pad08), &resource->resourceID, (__int64*)&resourceValue, &scratch);  // src: GUESS (low)
 }
 
 // sub_14086e7a0  name: CombatBehaviorController::LoadGame  // src: FO4_PDB (order: between 14086def0 and 14086eb40; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1228, here 913)
@@ -890,7 +887,7 @@ void CombatBehaviorController::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS 
     if (hasRoot) {
         ThreadObj* t = new ThreadObj(((char*)controller));
         *(void**)&controller->parentBehavior = t;
-        CombatBehaviorThread::Load(src, (CombatTreeNodeObject*)t);
+        CombatBehaviorThread::Load(src, (CombatBehaviorThread*)t);
         BuildThreadMap((char*)&map, controller->parentBehavior);
     }
 

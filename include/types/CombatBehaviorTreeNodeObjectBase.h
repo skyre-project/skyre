@@ -35,7 +35,6 @@ struct CombatBehaviorTreeNodeObjectBase_vtbl {
 static_assert(sizeof(CombatBehaviorTreeNodeObjectBase_vtbl) == 0x50, "CombatBehaviorTreeNodeObjectBase vtable");
 
 struct CombatBehaviorNode;  // classhdr: method type
-struct Struct_140872ae0;  // classhdr: method type
 struct CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~CombatBehaviorTreeNodeObjectBase(); // slot 000
@@ -385,7 +384,7 @@ struct CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
     SKD_METHOD void UpdateBestCandidate(Opaque_140871a70_candidate* candidate /* src: GUESS (medium) */); // sub_140871a70
     SKD_METHOD void* Save_1408b5400(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_1408b5400
     SKD_METHOD void Load_1408b5450(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408b5450
-    SKD_METHOD void** Construct_140872ae0(CombatBehaviorNode* owner /* src: GUESS (medium) */, Struct_140872ae0* ctx /* src: GUESS (medium) */); // sub_140872ae0
+    SKD_METHOD void** Construct_140872ae0(CombatBehaviorNode* owner /* src: GUESS (medium) */, CombatBehaviorThread* ctx /* src: GUESS (medium) */); // sub_140872ae0
 };
 
 static_assert(sizeof(CombatBehaviorTreeNodeObjectBase) == 0x28, "CombatBehaviorTreeNodeObjectBase layout");

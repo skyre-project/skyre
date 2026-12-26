@@ -2,12 +2,11 @@
 // Layout: types/CombatBehaviorThread.h
 #include "types/CombatController.h"
 #include "types/AIProcess.h"
-#include "types/CombatTreeNodeObject.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_140874660.h"
-#include "types/Struct_14086def0.h"
-#include "types/CombatBehaviorTreeNodeData.h"
+#include "types/CombatBehaviorController.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "types/Struct_1408d3930.h"
@@ -21,7 +20,6 @@
 #include "types/TESBoundObject.h"
 #include "types/Struct_14088ce20.h"
 #include "types/BGSEquipSlot.h"
-#include "types/CombatBehaviorThread.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/MagicCaster.h"
 #include "types/CombatBehaviorTreeNodeObjectBase.h"
@@ -103,7 +101,7 @@ extern "C" void* CombatBehaviorTreeManager_func(void);  // 140564db0
 extern "C" void SaveGameWarning(void* a, ...);  // 140614100
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned n, unsigned count);  // 140637e70
 extern "C" void CombatBehaviorController_QueueThread(char* self, long long item);  // 14086e1c0
-extern "C" void* CombatBehaviorController_RemoveThread(Struct_14086def0* a1, CombatBehaviorTreeNodeData* a2);  // 14086e2a0
+extern "C" void* CombatBehaviorController_RemoveThread(CombatBehaviorController* a1, CombatBehaviorThread* a2);  // 14086e2a0
 extern "C" __int64 sub_140874660(char* a1, unsigned long long* a2);
 extern "C" __int64 CombatBehaviorTreeNode_FindChild(void* a1, unsigned long long* a2);  // 1408754d0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -916,7 +914,7 @@ void CombatBehaviorThread::Suspend() {
 // sub_1408734d0  name: CombatBehaviorThread::Load  // src: LE_MAP (?Load@CombatBehaviorThread@@SAXPAVBGSLoadFormBuffer@@PAV1@@Z, matched by call graph: the one unmatched caller of a matched callee)
 // sub_1408734d0: accumulate u32 at this+0x24 by a helper result, clamped upward-only; returns new sum.
 // static
-unsigned int CombatBehaviorThread::Load(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */, CombatTreeNodeObject* apThread /* name src: FO4_PDB */) {
+unsigned int CombatBehaviorThread::Load(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */, CombatBehaviorThread* apThread /* name src: FO4_PDB */) {
     SKD_FN(1408734d0);
     int helperResult = apLoadGameBuffer->ReadVarCount();  // src: GUESS (medium)
     int startPosition = apLoadGameBuffer->bufferPosition;  // src: GUESS (medium)
@@ -933,15 +931,15 @@ unsigned int CombatBehaviorThread::Load(BGSLoadGameBuffer* apLoadGameBuffer /* n
 // sub_140873750: Deserializes node header fields and child node references from stream
 void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */) {
     SKD_FN(140873750);
-    CombatBehaviorTreeNodeData* self /* src: GUESS (medium) */ = (CombatBehaviorTreeNodeData*)this;
-    BGSLoadGameBuffer_LoadDataEndian(stream, &self->threadID, 4u, 4u);
-    unsigned* field148 = (unsigned*)&self->status;  // src: GUESS (low) header flags word
+    CombatBehaviorThread* self /* src: GUESS (medium) */ = this;
+    BGSLoadGameBuffer_LoadDataEndian(stream, ((uint8_t*)&self->threadID), 4u, 4u);
+    unsigned* field148 = (unsigned*)((uint8_t*)&self->status);  // src: GUESS (low) header flags word
     BGSLoadGameBuffer_LoadDataEndian(stream, field148, 4u, 4u);
-    BGSLoadGameBuffer_LoadDataEndian(stream, &self->state, 4u, 4u);
-    unsigned* field150 = &self->flags;  // src: GUESS (low) header flags word
+    BGSLoadGameBuffer_LoadDataEndian(stream, (uint32_t*)&self->state, 4u, 4u);
+    unsigned* field150 = (uint32_t*)&self->flags;  // src: GUESS (low) header flags word
     BGSLoadGameBuffer_LoadDataEndian(stream, field150, 4u, 4u);
 
-    unsigned saved14c = self->state;
+    unsigned saved14c = (*(uint32_t*)&self->state);
     unsigned childCount = stream->ReadVarCount();  // src: GUESS (medium) count read from stream
 
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
@@ -973,16 +971,16 @@ void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (hig
                 if (!childRef) {
                     void* prevNode = childIndex ? self->previousNode : nullptr;  // src: GUESS (low)
                     Struct_140873750_curNode* curNode = (Struct_140873750_curNode*)self->previousNode;  // src: GUESS (low)
-                    self->currentNode = prevNode;
+                    self->currentNode = (CombatBehaviorTreeNode*)prevNode;
                     const char* curName = curNode ? (const char*)curNode->unk08 : "Unknown";  // src: GUESS (low)
                     SaveGameWarning("Could not find child node '%s' of node '%s'", (const char*)nameStr.data, curName);
                     break;
                 }
             }
             *(long long*)&self->currentNode = childRef;
-            unsigned nodeId = self->stackSize;  // src: GUESS (low) node id from header
+            unsigned nodeId = self->stack.size;  // src: GUESS (low) node id from header
             self->stackPos = nodeId;
-            Struct_140873750_arrBase* arrBase = (Struct_140873750_arrBase*)&self->stackFrame;
+            Struct_140873750_arrBase* arrBase = (Struct_140873750_arrBase*)&self->stackFrames;
             unsigned idx;
             {
                 SmallArrFunctor fn(((char*)arrBase));
@@ -1008,9 +1006,9 @@ void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (hig
     if (saved14c == 2) {
         FixedStr afterStr;  // src: GUESS (low) second name read when flag is 2
         stream->LoadStringA_140637c30(&afterStr.data);
-        if (self->stackFrameCount == childCount) {
+        if (self->stackFrames.size == childCount) {
             void* nextNode = self->currentNode;  // src: GUESS (low)
-            self->previousNode = nextNode;
+            self->previousNode = (CombatBehaviorTreeNode*)nextNode;
             __int64 resolvedRef = 0;  // src: GUESS (low)
             if (nextNode)
                 resolvedRef = CombatBehaviorTreeNode_FindChild(nextNode, &afterStr.data);
@@ -1022,7 +1020,7 @@ void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (hig
         }
     }
 
-    unsigned count118 = self->stackFrameCount;  // src: GUESS (low)
+    unsigned count118 = self->stackFrames.size;  // src: GUESS (low)
     if (count118 != childCount) {
         if (*field148 <= 1u)
             *field148 = 1;
@@ -1030,18 +1028,18 @@ void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (hig
             unsigned flags = *field150 & 0xfffffffe;  // src: GUESS (low)
             *field150 = flags;
             if (((flags >> 1) & 1) == 0) {
-                CombatBehaviorController_QueueThread((char*)self->behavior, (long long)self);
-                count118 = self->stackFrameCount;
+                CombatBehaviorController_QueueThread((char*)self->controller, (long long)self);
+                count118 = self->stackFrames.size;
             }
         }
         if (!count118) {
-            CombatBehaviorController_RemoveThread(self->behavior, self);
-            CombatBehaviorTreeNodeData* linked = self->nextNode;  // src: GUESS (low)
+            CombatBehaviorController_RemoveThread((CombatBehaviorController*)self->controller, self);
+            CombatBehaviorThread* linked = self->parent;  // src: GUESS (low)
             if (linked) {
                 unsigned linkedFlags = linked->flags & 0xfffffffe;  // src: GUESS (low)
                 linked->flags = linkedFlags;
                 if (((linkedFlags >> 1) & 1) == 0)
-                    CombatBehaviorController_QueueThread((char*)linked->behavior, (long long)linked);
+                    CombatBehaviorController_QueueThread((char*)linked->controller, (long long)linked);
             }
         }
     }

@@ -3,12 +3,11 @@
 #include "types/CombatBehaviorEquipObject.h"
 #include "types/CombatController.h"
 #include "types/AIProcess.h"
-#include "types/CombatTreeNodeObject.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_140874660.h"
-#include "types/Struct_14086def0.h"
-#include "types/CombatBehaviorTreeNodeData.h"
+#include "types/CombatBehaviorController.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "types/Struct_1408d3930.h"
@@ -22,7 +21,6 @@
 #include "types/TESBoundObject.h"
 #include "types/Struct_14088ce20.h"
 #include "types/BGSEquipSlot.h"
-#include "types/CombatBehaviorThread.h"
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/MagicCaster.h"
 #include "types/CombatBehaviorTreeNodeObjectBase.h"

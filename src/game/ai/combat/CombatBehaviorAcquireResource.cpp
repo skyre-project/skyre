@@ -4,13 +4,12 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
-#include "types/CombatTreeNodeObject.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/NiRefObject.h"
 #include "skd_ints.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/_nested.h"
 #include "types/CombatBehaviorTreeNode.h"
-#include "types/CombatBehaviorThread.h"
 #include "types/MemoryManager.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "global_names.h"  // global names
@@ -235,7 +234,7 @@ long long CombatBehaviorAcquireResource::Destruct_140871fb0() {
     SKD_FN(140871fb0);
     CombatBehaviorAcquireResource* self /* src: GUESS (medium) */ = this;
     s64 oldRefCount = 0;  // src: GUESS (medium)
-    CombatTreeNodeObject* sizedObj = (CombatTreeNodeObject*)self->childThread;  // src: GUESS (medium)
+    CombatBehaviorThread* sizedObj = (CombatBehaviorThread*)self->childThread;  // src: GUESS (medium)
     if (sizedObj) {
         // Tear down the sub-object, then free its 0x198-byte block.
         CombatBehaviorThread_dtor(sizedObj);
@@ -366,7 +365,7 @@ void CombatBehaviorAcquireResource::LoadGame(BGSLoadGameBuffer* loadBuf /* src: 
             result = (char*)CombatBehaviorThread_ctor((void**)mem, (long long)manager->unk158, manager);
         self->childThread = result;
         CombatBehaviorThread_SetCurrentNode(result, manager->unk138);
-        CombatBehaviorThread::Load(loadBuf, (CombatTreeNodeObject*)self->childThread);
+        CombatBehaviorThread::Load(loadBuf, (CombatBehaviorThread*)self->childThread);
     }
 }
 

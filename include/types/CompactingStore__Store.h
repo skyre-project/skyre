@@ -52,7 +52,8 @@ struct CompactingStore__Store : public IMemoryStoreBase {
     uint32_t numAllocatedBlocks;              // 280  std::uint32_t  // src: FO4_PDB +0x280 (old: unk280)
     unsigned char _pad_284[0x4];
     uint64_t free;                            // 288  std::uint64_t  // src: FO4_PDB +0x288 (old: unk288)
-    uint64_t unk290;                          // 290  std::uint64_t
+    uint32_t numFreeBlocks;                   // 290  // src: FO4_PDB (confidence: high) CompactingStore::Store::uiNumFreeBlocks (every other member sits at the same offset in both games) (old: unk290)
+    uint32_t compacted;                       // 294  // src: FO4_PDB (confidence: high) CompactingStore::Store::uiCompacted (every other member sits at the same offset in both games)
     uint32_t batchDeallocateTlsSlot;          // 298  std::uint32_t  // src: FO4_PDB +0x298 (old: unk298)
     unsigned char _pad_29C[0x4];
 
@@ -103,5 +104,5 @@ static_assert(offsetof(CompactingStore__Store, currentThread) == 0x270, "Compact
 static_assert(offsetof(CompactingStore__Store, allocated) == 0x278, "CompactingStore__Store layout");
 static_assert(offsetof(CompactingStore__Store, numAllocatedBlocks) == 0x280, "CompactingStore__Store layout");
 static_assert(offsetof(CompactingStore__Store, free) == 0x288, "CompactingStore__Store layout");
-static_assert(offsetof(CompactingStore__Store, unk290) == 0x290, "CompactingStore__Store layout");
+static_assert(offsetof(CompactingStore__Store, numFreeBlocks) == 0x290, "CompactingStore__Store layout");
 static_assert(offsetof(CompactingStore__Store, batchDeallocateTlsSlot) == 0x298, "CompactingStore__Store layout");

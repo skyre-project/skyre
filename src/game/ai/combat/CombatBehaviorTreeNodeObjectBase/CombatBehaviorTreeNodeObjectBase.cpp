@@ -8,13 +8,12 @@
 #include "types/Struct_14088d9d0.h"
 #include "types/Struct_140882010.h"
 #include "types/Struct_14055ebd0.h"
-#include "types/CombatTreeNodeObject.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/CombatPathT.h"
 #include "types/CombatPath.h"
 #include "types/Actor.h"
 #include "types/Struct_140877130.h"
 #include "types/CombatThreadContext.h"
-#include "types/CombatBehaviorThread.h"
 #include "types/MemoryManager.h"
 #include "types/Struct_14086d870.h"
 #include "types/NiRefObject.h"
@@ -5746,7 +5745,7 @@ void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorDynamicSelector(Combat
     SKD_FN(1408b07e0);
     unsigned top = stack->stack.size;  // src: GUESS (medium) (stack top offset)
     Struct_1408b07e0_entry* entry = (Struct_1408b07e0_entry*)(*(char**)stack + (unsigned)(top - 0x20));  // src: GUESS (medium) (entry at top - 0x20)
-    CombatTreeNodeObject* obj = (CombatTreeNodeObject*)entry->unk08;  // src: GUESS (medium) (owned object in entry)
+    CombatBehaviorThread* obj = (CombatBehaviorThread*)entry->unk08;  // src: GUESS (medium) (owned object in entry)
     if (obj) {
         // teardown first, then free the object with its size-0x198 deleter
         CombatBehaviorThread_dtor((void**)obj);
@@ -6071,7 +6070,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorDynamicSelect
         result = (char*)CombatBehaviorThread_ctor((void**)mem, tlsData->unk158, tlsData);
     fields->unk08 = result;
     CombatBehaviorThread_SetCurrentNode(result, (char*)tlsData->unk138);
-    CombatBehaviorThread::Load(stream, (CombatTreeNodeObject*)*(long long*)&fields->unk08);
+    CombatBehaviorThread::Load(stream, (CombatBehaviorThread*)*(long long*)&fields->unk08);
     return 0;
 }
 

@@ -24,7 +24,7 @@ struct BSNavmesh_vtbl {
 static_assert(sizeof(BSNavmesh_vtbl) == 0x10, "BSNavmesh vtable");
 
 struct BSPathingStreamWrite;  // classhdr: method type
-struct PathingLocationRecord;  // classhdr: method type
+struct BSPathingLocation;  // classhdr: method type
 struct Struct_1412014f0;  // classhdr: method type
 struct BSNavmeshTriHandle;  // classhdr: method type
 struct BSNavmesh {
@@ -108,7 +108,7 @@ struct BSNavmesh {
     SKD_METHOD bool GetBounds(unsigned* dstPosXyz /* src: GUESS (low) */, unsigned* dstAltXyz /* src: GUESS (low) */); // sub_1411e22c0
     SKD_METHOD void GetCircumCenter2D(unsigned short triangle /* src: GUESS (high) */, clib::NiPoint3* centre__p /* src: GUESS (high) */); // sub_1411e2620
     SKD_METHOD char FindClosestOpenEdgeForLocation(float* pos /* src: GUESS (high) */, float radius /* src: GUESS (medium) */, unsigned short* outTriangle /* src: GUESS (medium) */, unsigned* outEdge /* src: GUESS (medium) */, char useAltWindow /* src: GUESS (low) */); // sub_1411e3570
-    SKD_METHOD bool IsPointInsideNavmesh(PathingLocationRecord* a, FindTriangleForLocationFilterCheckDeltaZ* b); // sub_1411e3880
+    SKD_METHOD bool IsPointInsideNavmesh(BSPathingLocation* a, FindTriangleForLocationFilterCheckDeltaZ* b); // sub_1411e3880
     SKD_METHOD float* MoveAwayFromEdge(float* out /* src: GUESS (medium) */, float* pos /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */); // sub_1411e45d0
     SKD_METHOD bool DoesSegmentCrossEdge(unsigned short group /* src: GUESS (low) */, unsigned int edgeIndex /* src: GUESS (low) */, float* outA /* src: GUESS (low) */, float* outB /* src: GUESS (low) */); // sub_1411e5e30
     SKD_METHOD unsigned char AddObstacle(void* ctxB__p, void* ctxC__p); // sub_1411e5ef0
@@ -122,7 +122,7 @@ struct BSNavmesh {
     SKD_METHOD bool GetMatchingEdge_1411e0010(BSNavmeshTriHandle* out /* src: GUESS (medium) */); // sub_1411e0010
     SKD_METHOD int FindDoorPortalIndex(unsigned short id); // sub_1411e02c0
     SKD_METHOD long long Reset(char* arg2 /* src: GUESS (low) */); // sub_1411e0870
-    SKD_METHOD unsigned short FindClosestValidTriangle(PathingLocationRecord* ctxA /* src: GUESS (low) */, FindTriangleForLocationFilterCheckDeltaZ* ctxB /* src: GUESS (low) */); // sub_1411e2ed0
+    SKD_METHOD unsigned short FindClosestValidTriangle(BSPathingLocation* ctxA /* src: GUESS (low) */, FindTriangleForLocationFilterCheckDeltaZ* ctxB /* src: GUESS (low) */); // sub_1411e2ed0
     SKD_METHOD bool ComputeNavMeshZForLocation_1411e3cc0(void* point__p, __int64* callback /* src: GUESS (low) */, float* outDist /* src: GUESS (medium) */); // sub_1411e3cc0
     SKD_METHOD int GetCellIndexForPoint(const float* point /* src: GUESS (medium) */); // sub_1411e7120
     SKD_METHOD void GetTriangleVertexPointers(uint16_t triIdx, void* out0__p, void* out1__p, void* out2__p); // sub_1411df890

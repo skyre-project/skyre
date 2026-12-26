@@ -23,7 +23,6 @@
 #include "types/PlayerCharacter.h"
 #include "types/BSTEventSource.h"
 #include "types/Struct_1401bb0c0.h"
-#include "types/MenuListState.h"
 #include "types/MemoryManager.h"
 #include "types/BaseExtraList.h"
 #include <stddef.h>
@@ -525,7 +524,7 @@ extern "C" float GamePlayFormulas_CalculateItemHealthDamageBonus(float a1);
 extern "C" float GamePlayFormulas_CalculateItemHealthArmorBonus(float x, TESObjectARMO* o);
 extern "C" void BSTArray_QuickSort_0x30(void* arr, int (*cmp)(void**, void**), unsigned int first, unsigned int last);
 extern "C" void CraftingSubMenus_SmithingMenu_FillEntryList(char* a1, Struct_1409217e0* a2);
-extern "C" void CraftingSubMenus_SmithingMenu_SetChosenItem(MenuListState* self, unsigned idx);
+extern "C" void CraftingSubMenus_SmithingMenu_SetChosenItem(CraftingSubMenus__SmithingMenu* self, unsigned idx);
 extern "C" int CompareInventoryEntriesByName(void** a1, void** a2);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);
@@ -853,17 +852,17 @@ void CraftingSubMenus__SmithingMenu::FinishCraftItem() {
 // Toggles the selected entry at +0x100 array, rebuilds the owned helper at +0x160 and refreshes.
 void CraftingSubMenus__SmithingMenu::SetChosenItem(unsigned idx /* src: GUESS (medium) */) {
     SKD_FN(140925f70);
-    MenuListState* self = (MenuListState*)this;
+    CraftingSubMenus__SmithingMenu* self = this;
     Arr* arr = (Arr*)((Struct_140925f70_self*)self)->unk100;  // src: GUESS (medium) (entry array at +0x100)
-    unsigned cur = self->selectedIndex;  // src: GUESS (medium) (currently selected index)
+    unsigned cur = (*(uint32_t*)&self->selectedIndex);  // src: GUESS (medium) (currently selected index)
     if (cur < arr->size)
         arr->data[(size_t)cur * 0x30 + 0x2a] = 0;  // clear the flag on the previously selected entry
-    Owner_140925f70* old = (Owner_140925f70*)self->chosenEntryData;  // src: GUESS (medium) (owned helper, released below)
+    Owner_140925f70* old = (Owner_140925f70*)self->inventoryEntryData;  // src: GUESS (medium) (owned helper, released below)
     if (old) {
         ((void (*)(void* self))InventoryEntryData_dtor)(old);
         ((void (*)(void* block, unsigned long long size))operator_delete_sized)(old, 0x18);
     }
-    self->chosenEntryData = 0;
+    self->inventoryEntryData = 0;
     self->selectedIndex = 0xffffffff;
     if (idx < arr->size) {
         size_t off = (size_t)idx * 0x30;  // src: GUESS (high) (entry stride 0x30)
@@ -872,18 +871,18 @@ void CraftingSubMenus__SmithingMenu::SetChosenItem(unsigned idx /* src: GUESS (m
         unsigned v = 0xffffffff;  // src: GUESS (medium) (new selection, -1 if deselected)
         if (d[off + 0x2a]) v = idx;
         self->selectedIndex = v;
-        self->unk150 = v;
+        self->currentIndex = v;
         if (v != 0xffffffff &&
             *(float*)(d + off + 0x24) - *(float*)(d + off + 0x20) >= 1.0f) {
-            Helper* h = new Helper(*(void**)(arr->data + (size_t)self->selectedIndex * 0x30));  // src: GUESS (medium) (helper wrapping the entry)
-            self->chosenEntryData = (InventoryEntryData*)h;
+            Helper* h = new Helper(*(void**)(arr->data + (size_t)(*(uint32_t*)&self->selectedIndex) * 0x30));  // src: GUESS (medium) (helper wrapping the entry)
+            self->inventoryEntryData = (InventoryEntryData*)h;
             Struct_140925f70_pp* pp = (Struct_140925f70_pp*)*(void***)&((Struct_140925f70_h*)h)->unk08;  // src: GUESS (low) (cached node pointer)
             ExtraDataList* n;  // src: GUESS (low) (node used for the update)
             if (!pp || (n = (ExtraDataList*)pp->unk00) == 0) {
                 n = (ExtraDataList*)new Node();
-                ItemChange_AddExtraDataHead(self->chosenEntryData, n, true);
+                ItemChange_AddExtraDataHead(self->inventoryEntryData, n, true);
             }
-            Struct_140925f70_e* e = (Struct_140925f70_e*)(arr->data + (size_t)self->selectedIndex * 0x30);  // src: GUESS (medium) (selected entry)
+            Struct_140925f70_e* e = (Struct_140925f70_e*)(arr->data + (size_t)(*(uint32_t*)&self->selectedIndex) * 0x30);  // src: GUESS (medium) (selected entry)
             float a = e->unk1C;  // src: GUESS (low) (range end)
             float b = e->unk18;  // src: GUESS (low) (range start)
             ExtraDataList_SetHealth(n, a > b ? a : b);
@@ -897,7 +896,7 @@ void CraftingSubMenus__SmithingMenu::SetChosenItem(unsigned idx /* src: GUESS (m
 // Reconstruct sub_1409217e0: rebuilds and sorts the item entry array at self+0x100
 void CraftingSubMenus__SmithingMenu::RefreshItemList() {
     SKD_FN(1409217e0);
-    MenuListState* a1 = (MenuListState*)this;
+    CraftingSubMenus__SmithingMenu* a1 = this;
     Struct_1409217e0* arr = (Struct_1409217e0*)((Struct_1409217e0_a1*)a1)->unk100;
     char** data = (char**)arr->unk00;
     if (data) {
@@ -918,7 +917,7 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
     }
 
     CraftingSubMenus_SmithingMenu_SetChosenItem(a1, 0xFFFFFFFF);
-    a1->unk150 = 0;
+    a1->currentIndex = 0;
 
     int total = g_pPlayer->GetInventoryItemCount(0, 1);
     for (int i = 0; i < total; ++i) {
@@ -927,7 +926,7 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
             continue;
 
         Struct_1409217e0_form* form = (Struct_1409217e0_form*)*entry;
-        if ((unsigned int)form->unk1A != a1->itemFormType)
+        if ((unsigned int)form->unk1A != a1->smithingType)
             goto destroy_entry;
 
         char* found = nullptr;
@@ -935,9 +934,9 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
         unsigned int hash1;
         BSCRC32_CRC_4Bytes(&hash1, formId);
 
-        ScatterNode* table = (ScatterNode*)a1->recipesEntries;
+        ScatterNode* table = (ScatterNode*)a1->recipesByItemFormID.entries;
         if (table) {
-            ScatterNode* node = &table[hash1 & (a1->recipesCapacity - 1)];
+            ScatterNode* node = &table[hash1 & (a1->recipesByItemFormID.capacity - 1)];
             if (node->next != nullptr) {
                 while (true) {
                     if (node->key == formId) {
@@ -947,7 +946,7 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
                         break;
                     }
                     node = node->next;
-                    if (node == (ScatterNode*)a1->recipesSentinel)
+                    if (node == (ScatterNode*)a1->recipesByItemFormID.sentinel)
                         break;
                 }
             }
@@ -971,17 +970,17 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
             unsigned int hash2;
             BSCRC32_CRC_4Bytes(&hash2, subFormId);
 
-            ScatterNode* table2 = (ScatterNode*)a1->recipesEntries;
+            ScatterNode* table2 = (ScatterNode*)a1->recipesByItemFormID.entries;
             if (!table2)
                 goto destroy_entry;
 
-            ScatterNode* node2 = &table2[hash2 & (a1->recipesCapacity - 1)];
+            ScatterNode* node2 = &table2[hash2 & (a1->recipesByItemFormID.capacity - 1)];
             if (!node2->next)
                 goto destroy_entry;
 
             while (node2->key != subFormId) {
                 node2 = node2->next;
-                if (node2 == (ScatterNode*)a1->recipesSentinel)
+                if (node2 == (ScatterNode*)a1->recipesByItemFormID.sentinel)
                     goto check_found;
             }
             found = node2->val;

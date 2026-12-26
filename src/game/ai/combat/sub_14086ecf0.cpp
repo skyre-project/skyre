@@ -1,6 +1,6 @@
 // name: BuildThreadMap  // src: FO4_PDB (BuildThreadMap, confidence: medium; stands at the same place in 1 paired function; 3 neighbours of the same source file paired; size 1.33; callees same 0, other 0)
 // sub_14086ecf0: bucketed node insert/visit over a manager vtable, recursing into child list at +0x170.
-#include "types/CombatTreeNodeObject.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/BSScrapMap.h"
 #include <stddef.h>
 
@@ -18,10 +18,10 @@ struct Struct_14086ecf0_bucketHead {
 static_assert(sizeof(Struct_14086ecf0_bucketHead) == 0x10, "Struct_14086ecf0_bucketHead layout");
 }
 
-extern "C" long long sub_14086ecf0(BSScrapMap*, CombatTreeNodeObject* node /* src: GUESS (medium) */);
+extern "C" long long sub_14086ecf0(BSScrapMap*, CombatBehaviorThread* node /* src: GUESS (medium) */);
 
-extern "C" long long sub_14086ecf0(BSScrapMap* self /* src: GUESS (medium) */, CombatTreeNodeObject* node /* src: GUESS (medium) */) {
-    unsigned bucketKey = node->threadID;  // src: GUESS (medium)
+extern "C" long long sub_14086ecf0(BSScrapMap* self /* src: GUESS (medium) */, CombatBehaviorThread* node /* src: GUESS (medium) */) {
+    unsigned bucketKey = (*(int32_t*)&node->threadID);  // src: GUESS (medium)
     size_t bucketOffset = (size_t)(*(unsigned (**)(char*, unsigned))(*(char**)self + 8))((char*)self, bucketKey) * 8;  // src: GUESS (medium)
     Struct_14086ecf0_bucketHead* bucketHead = (Struct_14086ecf0_bucketHead*)*(char**)((size_t)self->buckets + bucketOffset);  // src: GUESS (medium)
     char* newNode;  // src: GUESS (medium)
@@ -45,11 +45,11 @@ extern "C" long long sub_14086ecf0(BSScrapMap* self /* src: GUESS (medium) */, C
         ++*(int*)&self->entryCount;
     }
     // Recurse into each child; the list is inline at +0x170 or indirect when the flag at +0x168 is non-negative.
-    for (unsigned childIndex = 0; childIndex < node->childCount; childIndex++) {  // src: GUESS (medium)
-        char* childBase = (char*)&node->childrenStorage;  // src: GUESS (medium)
-        if (node->childrenCapacity >= 0)
-            childBase = (char*)node->childrenStorage;
-        visitResult = sub_14086ecf0(self, (CombatTreeNodeObject*)(((char**)childBase)[childIndex]));  // src: GUESS (low)
+    for (unsigned childIndex = 0; childIndex < node->children.size; childIndex++) {  // src: GUESS (medium)
+        char* childBase = (char*)&node->children.data;  // src: GUESS (medium)
+        if ((*(int32_t*)&node->children.capacity) >= 0)
+            childBase = (char*)node->children.data;
+        visitResult = sub_14086ecf0(self, (CombatBehaviorThread*)(((char**)childBase)[childIndex]));  // src: GUESS (low)
     }
     return visitResult;  // src: GUESS (low)
 }

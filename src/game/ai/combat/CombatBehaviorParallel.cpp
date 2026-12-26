@@ -1,7 +1,7 @@
 // CombatBehaviorParallel: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/CombatBehaviorParallel.h
 #include "types/CombatBehaviorParallel.h"
-#include "types/CombatTreeNodeObject.h"
+#include "types/CombatBehaviorThread.h"
 #include "types/_nested.h"
 #include "types/CombatBehaviorTreeNodeObject.h"
 #include "types/MemoryManager.h"
@@ -82,7 +82,7 @@ long long CombatBehaviorParallel::Destruct_1408701a0() {
     clib::BSTArray<void>* owner /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
     unsigned i;  // src: GUESS (high)
     for (i = 0; i < owner->size; i = i + 1) {
-        CombatTreeNodeObject* entry = (CombatTreeNodeObject*)((void**)owner->data)[i];  // src: GUESS (medium)
+        CombatBehaviorThread* entry = (CombatBehaviorThread*)((void**)owner->data)[i];  // src: GUESS (medium)
         if (entry) {
             // free each owned entry with its sized deleter
             CombatBehaviorThread_dtor(entry);

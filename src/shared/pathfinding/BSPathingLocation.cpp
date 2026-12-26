@@ -22,8 +22,6 @@
 #include "types/Struct_1411b6b80.h"
 #include "types/HandleRefRecord.h"
 #include "types/Struct_1411b8000.h"
-#include "types/Struct_1411b70d0.h"
-#include "types/PathingLocationRecord.h"
 #include "types/FindTriangleForLocationFilterCheckDeltaZ.h"
 #include <float.h>
 #include "types/Struct_1404dd150.h"
@@ -187,7 +185,7 @@ struct Struct_1411b6900_self {
 static_assert(sizeof(Struct_1411b6900_self) == 0x30, "Struct_1411b6900_self layout");
 }
 struct FindTriangleForLocationFilterCheckDeltaZ;
-struct PathingLocationRecord;
+struct BSPathingLocation;
 namespace {
 // Struct_1411b6950_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b6950_record {
@@ -221,7 +219,7 @@ static_assert(sizeof(Struct_1411b6950_context) == 0x28, "Struct_1411b6950_contex
 typedef long long (*VF)(...);
 extern "C" void BSPathingLocation_SetupData(void*, void*, void*);  // 1411b83e0
 extern "C" void BSNavmeshInfo_GetNavMesh(long long, long long**, long long, long long);  // 1411eaa10
-extern "C" unsigned short BSNavmesh_FindClosestValidTriangle(void*, PathingLocationRecord*, FindTriangleForLocationFilterCheckDeltaZ*);  // 1411e2ed0
+extern "C" unsigned short BSNavmesh_FindClosestValidTriangle(void*, BSPathingLocation*, FindTriangleForLocationFilterCheckDeltaZ*);  // 1411e2ed0
 extern "C" long long DAT_1431eccb8;
 namespace {
 // Struct_1411b6ae0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -274,11 +272,11 @@ extern "C" bool BSNavmeshInfo_GetBounds(void* a1, void* a2);  // 1411eaad0
 extern "C" bool BSNavmeshBounds_IsPointInBounds(void* a1, void* a2);  // 1411ec320
 extern "C" void BSNavmeshBounds_dtor(void* self);  // 1411ebd60
 extern "C" void BSNavmeshBounds_DistanceFromPointToBounds(void* a1, float* out, void* a3);  // 1411ec460
-extern "C" bool BSPathingLocation_AreAllMeshesReachable(PathingLocationRecord* a1);  // 1411b84b0
+extern "C" bool BSPathingLocation_AreAllMeshesReachable(BSPathingLocation* a1);  // 1411b84b0
 namespace {
 // returns candidate i from the holder at loc+0x18
-char* itemAt(PathingLocationRecord* loc /* src: GUESS (high) */, unsigned i /* src: GUESS (high) */) {
-    char* holder = (char*)loc->candidateNavMeshInfos;
+char* itemAt(BSPathingLocation* loc /* src: GUESS (high) */, unsigned i /* src: GUESS (high) */) {
+    char* holder = (char*)loc->navMeshes;
     return (*(char***)holder)[i];
 }
 // drops one reference on o, calling its vslot 0 when the count hits zero
@@ -696,7 +694,7 @@ unsigned* BSPathingLocation::Construct_1411b6950(unsigned* point /* src: GUESS (
         BSNavmeshInfo_GetNavMesh(context->unk10, &navNode, (long long)context, worldspace);
         if (navNode != 0) {
             // retail calls the thunk sub_1411e2eb0, which sets r8 = (*(long long*)&DAT_1431ec8d8) + 8 and jumps here
-            short triIndex = BSNavmesh_FindClosestValidTriangle(navNode, (PathingLocationRecord*)point, (FindTriangleForLocationFilterCheckDeltaZ*)&((Pathing*)(*(long long*)&BSPathing_pInstance))->__vftable_BSTSingletonExplicit_);  // src: GUESS (medium) containing triangle index, -1 if none
+            short triIndex = BSNavmesh_FindClosestValidTriangle(navNode, (BSPathingLocation*)point, (FindTriangleForLocationFilterCheckDeltaZ*)&((Pathing*)(*(long long*)&BSPathing_pInstance))->__vftable_BSTSingletonExplicit_);  // src: GUESS (medium) containing triangle index, -1 if none
             record->triangle = triIndex;
             if (triIndex != -1) {
                 record->unk10 = context->unk10;
@@ -810,13 +808,13 @@ unsigned int BSPathingLocation::SetNavMeshInfo(Struct_1411b6b80* owner /* src: G
 // Returns 1 when a target was chosen (or the id filled), else 0 (or the last helper's result).
 unsigned char BSPathingLocation::ResolveNavMeshInfo(FindTriangleForLocationFilterCheckDeltaZ* ctx /* src: GUESS (medium) */) {
     SKD_FN(1411b70d0);
-    PathingLocationRecord* loc /* src: GUESS (high) */ = (PathingLocationRecord*)this;
+    BSPathingLocation* loc /* src: GUESS (high) */ = this;
     unsigned char result = 0;
     unsigned char* flags = &loc->flags;  // src: GUESS (high)
-    unsigned short* id = &loc->triangleIndex;  // src: GUESS (high)
+    unsigned short* id = &loc->triangle;  // src: GUESS (high)
     if (*flags & 2)
         return result;
-    Struct_1411b8000* target = (Struct_1411b8000*)loc->navMeshInfo;  // src: GUESS (high)
+    Struct_1411b8000* target = (Struct_1411b8000*)loc->navMesh;  // src: GUESS (high)
     if (target) {
         // target already set: only fill the triangle id
         if (*id == 0xFFFF) {
@@ -827,12 +825,12 @@ unsigned char BSPathingLocation::ResolveNavMeshInfo(FindTriangleForLocationFilte
         }
         return 1;
     }
-    if (!loc->candidateNavMeshInfos)
+    if (!loc->navMeshes)
         return result;
     BSPathingCell* queryObj = loc->pathingCell;  // src: GUESS (medium)
     if (queryObj && queryObj->QLoaded()) {
         // query object ready: nearest-distance selection
-        unsigned count = loc->candidateNavMeshInfos->unk10;  // src: GUESS (high)
+        unsigned count = loc->navMeshes->size;  // src: GUESS (high)
         unsigned bestIdx = 0xFFFFFFFFu;  // src: GUESS (medium)
         unsigned short bestId = 0xFFFF;  // src: GUESS (medium)
         float best = FLT_MAX;  // src: GUESS (medium)
@@ -854,8 +852,8 @@ unsigned char BSPathingLocation::ResolveNavMeshInfo(FindTriangleForLocationFilte
                             }
                         } else {
                             // close enough: take it immediately
-                            loc->navMeshInfo = itemAt(loc, i);
-                            loc->candidateNavMeshInfos = 0;
+                            loc->navMesh = itemAt(loc, i);
+                            loc->navMeshes = 0;
                             *id = triId;
                             *flags |= 1;
                             result = 1;
@@ -868,29 +866,29 @@ unsigned char BSPathingLocation::ResolveNavMeshInfo(FindTriangleForLocationFilte
             if (result)
                 return result;
             if (bestIdx != 0xFFFFFFFFu) {
-                loc->navMeshInfo = itemAt(loc, bestIdx);
-                loc->candidateNavMeshInfos = 0;
+                loc->navMesh = itemAt(loc, bestIdx);
+                loc->navMeshes = 0;
                 *id = bestId;
                 *flags = (*flags & 0xFE) | 1;
                 return 1;
             }
         }
         // fall back to the generic locator, preserving the position
-        float x = loc->pos.x;  // src: GUESS (medium)
-        float y = loc->pos.y;  // src: GUESS (medium)
-        float z = loc->pos.z;  // src: GUESS (medium)
+        float x = loc->location.x;  // src: GUESS (medium)
+        float y = loc->location.y;  // src: GUESS (medium)
+        float z = loc->location.z;  // src: GUESS (medium)
         unsigned char ok = BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b75a0((char*)loc, (void*)((*(long long*)&BSPathing_pInstance) + 8));  // src: GUESS (medium)
         result = ok;
         *id = 0xFFFF;
-        loc->pos.x = x;
-        loc->pos.y = y;
-        loc->pos.z = z;
+        loc->location.x = x;
+        loc->location.y = y;
+        loc->location.z = z;
         if (ok)
             *flags = ok | (*flags & 0xFE);
         return result;
     }
     // no query object (or it is not ready): containment test then nearest centre
-    unsigned count = loc->candidateNavMeshInfos->unk10;  // src: GUESS (high)
+    unsigned count = loc->navMeshes->size;  // src: GUESS (high)
     if (count) {
         for (unsigned i = 0; i < count;) {
             if (result)
@@ -900,8 +898,8 @@ unsigned char BSPathingLocation::ResolveNavMeshInfo(FindTriangleForLocationFilte
             BSNavmeshBounds_ctor(bounds);
             if (BSNavmeshInfo_GetBounds(item, bounds) && BSNavmeshBounds_IsPointInBounds(bounds, loc)) {
                 Struct_1411b8000* containing = (Struct_1411b8000*)itemAt(loc, i);  // src: GUESS (medium)
-                loc->navMeshInfo = containing;
-                loc->candidateNavMeshInfos = 0;
+                loc->navMesh = containing;
+                loc->navMeshes = 0;
                 BSNavmesh* containingRef = 0;  // src: GUESS (medium)
                 if (((bool (*)(char* self, char** out))BSNavmeshInfo_GetNavMesh)((char*)containing, (char**)&containingRef))
                     *id = ((unsigned short (*)(char* self, void* a, FindTriangleForLocationFilterCheckDeltaZ* b))BSNavmesh_FindClosestValidTriangle)((char*)containingRef, loc, ctx);
@@ -919,12 +917,12 @@ unsigned char BSPathingLocation::ResolveNavMeshInfo(FindTriangleForLocationFilte
     float minDistSq = FLT_MAX;  // src: GUESS (medium)
     unsigned nearestIdx = 0xFFFFFFFFu;  // src: GUESS (medium)
     unsigned i = 0;
-    Struct_1411b70d0* holder = loc->candidateNavMeshInfos;  // src: GUESS (high)
-    if (holder->unk10 <= i)
+    clib::BSTArray<void>* holder = loc->navMeshes;  // src: GUESS (high)
+    if (holder->size <= i)
         return result;
     do {
         float prevMinDistSq = minDistSq;  // src: GUESS (medium)
-        Struct_1411b70d0_item* item = (Struct_1411b70d0_item*)((char**)holder->unk00)[i];
+        Struct_1411b70d0_item* item = (Struct_1411b70d0_item*)((char**)holder->data)[i];
         char bounds[0x30];  // src: GUESS (medium)
         BSNavmeshBounds_ctor(bounds);
         if (BSNavmeshInfo_GetBounds(item, bounds)) {
@@ -941,20 +939,20 @@ unsigned char BSPathingLocation::ResolveNavMeshInfo(FindTriangleForLocationFilte
         }
         BSNavmeshBounds_dtor(bounds);
         ++i;
-        holder = loc->candidateNavMeshInfos;
-    } while (i < holder->unk10);
+        holder = loc->navMeshes;
+    } while (i < holder->size);
     if (minDistSq >= 16384.0f) {
         // nothing within range: use the locked candidate if any
         if (lockedIdx == 0xFFFFFFFFu)
             return result;
-        loc->navMeshInfo = ((char**)holder->unk00)[lockedIdx];
-        loc->candidateNavMeshInfos = 0;
+        loc->navMesh = ((char**)holder->data)[lockedIdx];
+        loc->navMeshes = 0;
         unsigned char s = (unsigned char)BSPathingLocation_AreAllMeshesReachable(loc) | (*flags & 0xFE);  // src: GUESS (medium)
         *flags = s;
         return s & 1;
     }
-    loc->navMeshInfo = ((char**)holder->unk00)[nearestIdx];
-    loc->candidateNavMeshInfos = 0;
+    loc->navMesh = ((char**)holder->data)[nearestIdx];
+    loc->navMeshes = 0;
     *id = 0xFFFF;
     *flags = (*flags & 0xFE) | 1;
     return 1;
@@ -1086,19 +1084,19 @@ bool BSPathingLocation::ResolveToClosestNavmeshAndTriangle(FindTriangleForLocati
 // sub_1411b7b20: filters candidate elements in a scrap array against a target object
 char BSPathingLocation::ResolveNavMeshInfoOnly() {
     SKD_FN(1411b7b20);
-    PathingLocationRecord* self /* src: GUESS (high) */ = (PathingLocationRecord*)this;
+    BSPathingLocation* self /* src: GUESS (high) */ = this;
     if ((self->flags & 2) != 0)
         return 0;
-    if (self->navMeshInfo != nullptr)
+    if (self->navMesh != nullptr)
         return 1;
-    Struct_1411b70d0* target = self->candidateNavMeshInfos;  // src: GUESS (medium)
+    clib::BSTArray<void>* target = self->navMeshes;  // src: GUESS (medium)
     if (!target)
         return 0;
 
-    unsigned int reserveCount = target->unk10;  // src: GUESS (medium)
+    unsigned int reserveCount = target->size;  // src: GUESS (medium)
     LocalScrapArray arr(reserveCount);  // src: GUESS (medium)
 
-    ((char (*)(void* a1, void* a2))BSTArray_CopyTo_b8840)(self->candidateNavMeshInfos, &arr.alloc);
+    ((char (*)(void* a1, void* a2))BSTArray_CopyTo_b8840)(self->navMeshes, &arr.alloc);
 
     unsigned int index = 0;  // src: GUESS (high)
     unsigned int count = arr.size;  // src: GUESS (high)
@@ -1142,8 +1140,8 @@ char BSPathingLocation::ResolveNavMeshInfoOnly() {
 
     char result;  // src: GUESS (medium)
     if (count == 1) {
-        self->navMeshInfo = arr.alloc.data[0];
-        self->candidateNavMeshInfos = nullptr;
+        self->navMesh = arr.alloc.data[0];
+        self->navMeshes = nullptr;
         self->flags = (self->flags & 0xFE) | 1;
         result = 1;
     } else {
@@ -1212,17 +1210,17 @@ int BSPathingLocation::PrintDebugText(char* text /* src: GUESS (high) */, int si
 // sub_1411b8000: validates object at a1 with radius a2 via four sub_1411bae60 probes (X/Y offsets)
 char BSPathingLocation::IsValidLocation(float radius /* src: GUESS (medium) */) {
     SKD_FN(1411b8000);
-    PathingLocationRecord* self /* src: GUESS (high) */ = (PathingLocationRecord*)this;
+    BSPathingLocation* self /* src: GUESS (high) */ = this;
     BSPathingLocation_ResolveNavMeshInfo_b70d0(self, ((Struct_1411b8000_DAT_1431ec8d8*)(*(void**)&BSPathing_pInstance))->unk08);
-    Struct_1411b8000* link = (Struct_1411b8000*)self->navMeshInfo;  // src: GUESS (low)
+    Struct_1411b8000* link = (Struct_1411b8000*)self->navMesh;  // src: GUESS (low)
     if (!link) return 0;
     if (!link->navMesh) return 0;
-    if (self->triangleIndex == 0xFFFF) return 0;
+    if (self->triangle == 0xFFFF) return 0;
     if (radius <= 0.0f) return 1;
-    float posX = self->pos.x;  // src: GUESS (medium)
-    float posY = self->pos.y;  // src: GUESS (medium)
-    float posZ = self->pos.z;  // src: GUESS (medium)
-    float minX = self->pos.x - radius;  // src: GUESS (medium)
+    float posX = self->location.x;  // src: GUESS (medium)
+    float posY = self->location.y;  // src: GUESS (medium)
+    float posZ = self->location.z;  // src: GUESS (medium)
+    float minX = self->location.x - radius;  // src: GUESS (medium)
     float probeW[4];  // src: GUESS (medium)
     float probeE[4];  // src: GUESS (medium)
     float probeS[4];  // src: GUESS (medium)

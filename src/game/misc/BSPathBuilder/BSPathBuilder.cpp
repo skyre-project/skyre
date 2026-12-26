@@ -11,7 +11,7 @@
 #include "types/Struct_1411ff100.h"
 #include "types/Struct_1411fee00.h"
 #include "types/NavmeshPathResult.h"
-#include "types/PathingLocationRecord.h"
+#include "types/BSPathingLocation.h"
 #include "types/BSNavmesh.h"
 #include "types/BSPathingCell.h"
 #include "types/BSPathingCellManager.h"
@@ -1508,10 +1508,10 @@ unsigned char BSPathBuilder::FindVirtualNodeSegments(void* outSpans__p) {
                             char* bufBase = bufA;  // src: GUESS (low)
                             if (kind >= 0)
                                 bufBase = *(char**)bufA;
-                            PathingLocationRecord* prevEntry = (PathingLocationRecord*)&((Struct_141204a20_unk10_el_2*)bufBase)[(unsigned int)(probe - 1)];  // src: GUESS (low)
+                            BSPathingLocation* prevEntry = (BSPathingLocation*)&((Struct_141204a20_unk10_el_2*)bufBase)[(unsigned int)(probe - 1)];  // src: GUESS (low)
                             if (kind >= 0)
                                 bufA = (char*)blk->unk10;
-                            PathingLocationRecord* curEntry = (PathingLocationRecord*)&((Struct_141204a20_unk10_el*)bufA)[(unsigned int)probe];  // src: GUESS (low)
+                            BSPathingLocation* curEntry = (BSPathingLocation*)&((Struct_141204a20_unk10_el*)bufA)[(unsigned int)probe];  // src: GUESS (low)
 
                             BSPathingLocation_ResolveNavMeshInfoOnly((char*)prevEntry);
                             BSPathingLocation_ResolveNavMeshInfoOnly((char*)curEntry);
