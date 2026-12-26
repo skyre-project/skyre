@@ -38,10 +38,12 @@ struct BSGameDataSystemUtility {
     uint32_t gameDataStatus;                  // 0C  std::uint32_t  // src: FO4_PDB (confidence: high) BSGameDataSystemUtility::eGameDataStatus_ (cleared in the constructor, same place in a run that agrees)
     uint8_t unk10;                            // 10  std::uint8_t
     unsigned char _pad_11[0x41F];
-    uint64_t unk430;                          // 430  std::uint64_t
+    uint32_t totalModSpaceKB;                 // 430  // src: FO4_PDB (confidence: medium) BSGameDataSystemUtility::_TotalModSpaceKB (cleared in the constructor, same place in both games)
+    uint32_t errNeedSizeKB;                   // 434  // src: FO4_PDB (confidence: medium) BSGameDataSystemUtility::uiErrNeedSizeKB (cleared in the constructor, same place in both games)
     uint32_t unk438;                          // 438  std::uint32_t
     unsigned char _pad_43C[0x4];
-    uint64_t unk440;                          // 440  std::uint64_t
+    uint32_t numCacheDrivePartitions;         // 440  // src: FO4_PDB (confidence: medium) BSGameDataSystemUtility::uiNumCacheDrivePartitions (cleared in the constructor, same place in both games)
+    uint32_t appType;                         // 444  // src: FO4_PDB (confidence: medium) BSGameDataSystemUtility::uiAppType (cleared in the constructor, same place in both games)
     uint64_t unk448;                          // 448  std::uint64_t
     uint32_t unk450;                          // 450  std::uint32_t
     uint8_t modsStagingDirectory;             // 454  std::uint8_t  // src: FO4_PDB (confidence: high) BSGameDataSystemUtility::cModsStagingDirectory (used to build the data folder paths in BuildFileList and GetModFileSize)
@@ -73,9 +75,9 @@ static_assert(offsetof(BSGameDataSystemUtility, unk08) == 0x08, "BSGameDataSyste
 static_assert(offsetof(BSGameDataSystemUtility, newGameData) == 0x0A, "BSGameDataSystemUtility layout");
 static_assert(offsetof(BSGameDataSystemUtility, gameDataStatus) == 0x0C, "BSGameDataSystemUtility layout");
 static_assert(offsetof(BSGameDataSystemUtility, unk10) == 0x10, "BSGameDataSystemUtility layout");
-static_assert(offsetof(BSGameDataSystemUtility, unk430) == 0x430, "BSGameDataSystemUtility layout");
+static_assert(offsetof(BSGameDataSystemUtility, totalModSpaceKB) == 0x430, "BSGameDataSystemUtility layout");
 static_assert(offsetof(BSGameDataSystemUtility, unk438) == 0x438, "BSGameDataSystemUtility layout");
-static_assert(offsetof(BSGameDataSystemUtility, unk440) == 0x440, "BSGameDataSystemUtility layout");
+static_assert(offsetof(BSGameDataSystemUtility, numCacheDrivePartitions) == 0x440, "BSGameDataSystemUtility layout");
 static_assert(offsetof(BSGameDataSystemUtility, unk448) == 0x448, "BSGameDataSystemUtility layout");
 static_assert(offsetof(BSGameDataSystemUtility, unk450) == 0x450, "BSGameDataSystemUtility layout");
 static_assert(offsetof(BSGameDataSystemUtility, modsStagingDirectory) == 0x454, "BSGameDataSystemUtility layout");

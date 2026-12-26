@@ -79,7 +79,8 @@ struct TES : public ICellAttachDetachEventSource, public BSTEventSinkT<BSResourc
     TESObjectCELL* interiorCell;              // C0
     TESObjectCELL** interiorBuffer;           // C8
     TESObjectCELL** exteriorBuffer;           // D0
-    uint64_t unk0D8;                          // D8  std::uint64_t
+    int32_t tempInteriorBufferSize;           // D8  // src: FO4_PDB (confidence: medium) TES::iTempInteriorBufferSize (between the exterior buffer and the save grid in both games)
+    int32_t tempExteriorBufferSize;           // DC  // src: FO4_PDB (confidence: medium) TES::iTempExteriorBufferSize (between the exterior buffer and the save grid in both games)
     int32_t saveGridX;                        // E0  std::int32_t
     int32_t saveGridY;                        // E4  std::int32_t
     uint64_t pfnTACCallbackFunc;              // E8  std::uint64_t  // src: FO4_PDB +0xE8 (old: unk0E8)
@@ -87,7 +88,8 @@ struct TES : public ICellAttachDetachEventSource, public BSTEventSinkT<BSResourc
     uint64_t TACRegionFilter;                 // F8  std::uint64_t  // src: FO4_PDB +0xF8 (old: unk0F8)
     Sky* sky;                                 // 100
     clib::BSSimpleList<ImageSpaceModifierInstance*> activeImageSpaceModifiers; // 108  BSSimpleList<NiPointer<ImageSpaceModifierInstance>>
-    uint64_t unk118;                          // 118  std::uint64_t
+    int32_t totalToLoad;                      // 118  // src: FO4_PDB (confidence: medium) TES::iTotalToLoad (after the list of image space modifiers in both games)
+    int32_t loaded;                           // 11C  // src: FO4_PDB (confidence: medium) TES::iLoaded (after the list of image space modifiers in both games)
     uint64_t cellCaptureStartTime;            // 120  std::uint64_t  // src: FO4_PDB (confidence: medium) TES::CellCaptureStartTime (second value cleared after the modifier list in the same order)
     uint8_t unk128;                           // 128  std::uint8_t
     unsigned char _pad_129[0x3];
@@ -99,7 +101,8 @@ struct TES : public ICellAttachDetachEventSource, public BSTEventSinkT<BSResourc
     bool runningCellTests;                    // 137
     bool runningCellTests2;                   // 138
     uint8_t runningGraphicsTests;             // 139  std::uint8_t  // src: FO4_PDB (confidence: medium) TES::bRunningGraphicsTests (between the cell test flags and the unused purge flag in a matching run)
-    uint16_t unk13A;                          // 13A  std::uint16_t
+    bool runningCellListGraphicsTests;        // 13A  // src: FO4_PDB (confidence: medium) TES::bRunningCellListGraphicsTests (between the graphics test flag and allowUnusedPurge in both games)
+    bool runningSubmergedObjectTest;          // 13B  // src: FO4_PDB (confidence: medium) TES::bRunningSubmergedObjectTest (between the graphics test flag and allowUnusedPurge in both games)
     bool allowUnusedPurge;                    // 13C
     uint8_t unk13D;                           // 13D  std::uint8_t
     uint16_t unk13E;                          // 13E  std::uint16_t
@@ -324,7 +327,7 @@ static_assert(offsetof(TES, currentQueuedY) == 0xBC, "TES layout");
 static_assert(offsetof(TES, interiorCell) == 0xC0, "TES layout");
 static_assert(offsetof(TES, interiorBuffer) == 0xC8, "TES layout");
 static_assert(offsetof(TES, exteriorBuffer) == 0xD0, "TES layout");
-static_assert(offsetof(TES, unk0D8) == 0xD8, "TES layout");
+static_assert(offsetof(TES, tempInteriorBufferSize) == 0xD8, "TES layout");
 static_assert(offsetof(TES, saveGridX) == 0xE0, "TES layout");
 static_assert(offsetof(TES, saveGridY) == 0xE4, "TES layout");
 static_assert(offsetof(TES, pfnTACCallbackFunc) == 0xE8, "TES layout");
@@ -332,7 +335,7 @@ static_assert(offsetof(TES, TACCallbackData) == 0xF0, "TES layout");
 static_assert(offsetof(TES, TACRegionFilter) == 0xF8, "TES layout");
 static_assert(offsetof(TES, sky) == 0x100, "TES layout");
 static_assert(offsetof(TES, activeImageSpaceModifiers) == 0x108, "TES layout");
-static_assert(offsetof(TES, unk118) == 0x118, "TES layout");
+static_assert(offsetof(TES, totalToLoad) == 0x118, "TES layout");
 static_assert(offsetof(TES, cellCaptureStartTime) == 0x120, "TES layout");
 static_assert(offsetof(TES, unk128) == 0x128, "TES layout");
 static_assert(offsetof(TES, landBorderMode) == 0x12C, "TES layout");
@@ -343,7 +346,7 @@ static_assert(offsetof(TES, collisionBoxes) == 0x136, "TES layout");
 static_assert(offsetof(TES, runningCellTests) == 0x137, "TES layout");
 static_assert(offsetof(TES, runningCellTests2) == 0x138, "TES layout");
 static_assert(offsetof(TES, runningGraphicsTests) == 0x139, "TES layout");
-static_assert(offsetof(TES, unk13A) == 0x13A, "TES layout");
+static_assert(offsetof(TES, runningCellListGraphicsTests) == 0x13A, "TES layout");
 static_assert(offsetof(TES, allowUnusedPurge) == 0x13C, "TES layout");
 static_assert(offsetof(TES, unk13D) == 0x13D, "TES layout");
 static_assert(offsetof(TES, unk13E) == 0x13E, "TES layout");
