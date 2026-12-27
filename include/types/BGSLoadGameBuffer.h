@@ -50,7 +50,7 @@ struct BGSLoadGameBuffer {
     SKD_METHOD unsigned char TryStartAnimationRequest(int flags /* src: GUESS (low) */, IAnimationSetCallbackFunctor* data /* src: GUESS (low) */, Opaque_1407dac80_extra* extra /* src: GUESS (low) */, void** outSlot /* src: GUESS (medium) */, bool forceSync /* src: GUESS (low) */); // sub_1407dac80
     SKD_METHOD void SetBuffer(char* src /* src: GUESS (medium) */, int value /* src: GUESS (low) */, int position /* src: GUESS (medium) */);      // sub_1406379f0
     SKD_METHOD void Load(NiBinaryStream* stream /* src: GUESS (low) */); // sub_1406378a0
-    SKD_METHOD void Load(Struct_140637950* stream /* src: GUESS (medium) */, unsigned int size /* src: GUESS (medium) */); // sub_140637950
+    __declspec(noinline) void Load(Struct_140637950* stream /* src: GUESS (medium) */, unsigned int size /* src: GUESS (medium) */); // sub_140637950
     SKD_METHOD __int64 SetBufferSize(unsigned int capacity /* src: GUESS (medium) */); // sub_140637a10
     SKD_METHOD bool ReadTag3(int* out /* src: GUESS (high) */); // sub_140637ab0
     SKD_METHOD char* ReadString(char* out /* src: GUESS (medium) (written as NUL-terminated string, allocated if null) */); // sub_140637b30

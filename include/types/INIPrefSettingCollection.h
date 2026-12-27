@@ -35,7 +35,7 @@ struct INIPrefSettingCollection : public INISettingCollection {
     virtual ~INIPrefSettingCollection();         // slot 000
     virtual void Unk_07() override;                     // slot 007  retail: sub_140cedde0
     virtual void WriteAllSettings() override;           // slot 008  retail: sub_140ceddf0
-    virtual SKD_METHOD void ReadAllSettings() override; // slot 009  sub_140cede70
+    virtual __declspec(noinline) void ReadAllSettings() override; // slot 009  sub_140cede70
 
     // flat union member was: const INIPrefSettingCollection_vtbl* vtbl;    // classhdr: vtable access
 

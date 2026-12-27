@@ -292,7 +292,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     SKD_METHOD unsigned long long SetReferencesFlag(char* flag /* src: GUESS (medium) */); // sub_1401acc70
     SKD_METHOD unsigned int BelongsInGroup(unsigned* group /* src: GUESS (medium) GRUP header */, unsigned char exact /* src: GUESS (high) caller's exact-match flag */, bool currentOnly);           // sub_1402b9370
     SKD_METHOD int GetDataAmbientColor(float* acolColor /* name src: FO4_PDB */); // sub_1402bbe40
-    SKD_METHOD void SetRegionList(long long newObj /* src: GUESS (low) */);      // sub_1402bed50
+    __declspec(noinline) void SetRegionList(long long newObj /* src: GUESS (low) */);      // sub_1402bed50
     SKD_METHOD __int64 ClearLocationMarkers();          // sub_1402c1230
     SKD_METHOD unsigned long long GetInteriorOffset(TESForm* form /* src: GUESS (low) */); // sub_1402c3c90
     SKD_METHOD void SetInteriorOffset(TESFile* form /* src: GUESS (low) */, unsigned int v /* src: GUESS (low) */);       // sub_1402c3d20

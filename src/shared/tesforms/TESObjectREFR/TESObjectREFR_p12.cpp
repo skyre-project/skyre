@@ -5,7 +5,7 @@
 #include "mem_tag_ref8_release_rwlock.h"
 #include "types/TESObjectREFR.h"
 struct ExtraLight;
-extern "C" ExtraLight* ExtraDataList_SetLightPtr(void*, void*);  // 14015f7f0
+extern "C" ExtraLight* ExtraDataList_SetLightPtr(void*, void*) throw(...);  // 14015f7f0
 namespace {
 struct Node {
     void* p;

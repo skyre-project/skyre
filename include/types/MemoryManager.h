@@ -52,8 +52,8 @@ struct MemoryManager {
     static SKD_METHOD void RegisterMemoryManager();     // sub_14063b3d0
     SKD_METHOD ScrapHeap* GetThreadScrapHeap(const char* name); // sub_140cdd7e0
     SKD_METHOD void Deallocate(void* p /* src: GUESS (high) freed pointer */, bool aligned /* src: GUESS (high) selects _aligned_free */); // sub_140cde6a0
-    SKD_METHOD void OneTimeInit(volatile int* once /* src: GUESS (high) */); // sub_140cde810
-    SKD_METHOD void* SpecifyMemoryLayout();             // sub_14063b950
+    __declspec(noinline) void OneTimeInit(volatile int* once /* src: GUESS (high) */); // sub_140cde810
+    __declspec(noinline) void* SpecifyMemoryLayout();             // sub_14063b950
     SKD_METHOD void* func(void* oldPtr /* src: GUESS (high) */, unsigned long long newSize /* src: GUESS (high) */, unsigned align /* src: GUESS (medium) */, unsigned char aligned /* src: GUESS (medium) */);           // sub_140cde4a0
     SKD_METHOD long long sub_1405a42f0(void* first /* src: GUESS (low) */, void* second /* src: GUESS (low) */, void* third /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */); // sub_1405a42f0
     SKD_METHOD long long* GetHeapForPointer(void* apMem /* name src: FO4_PDB */); // sub_140cddd10

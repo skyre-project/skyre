@@ -11,7 +11,7 @@ extern "C" __declspec(dllimport) int atoi(const char* str);
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" bool FindByFixedStringKey(char* self, long long key, long long* out);  // 1401e7bf0
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
-extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
+extern "C" void BSReadWriteLock_UnlockForRead(void* p) throw(...);  // 140ce3510
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* p);  // 140eb1100
 extern "C" char* DAT_1421a3c60;
@@ -83,7 +83,7 @@ struct Struct_1401e5860_table {
 };
 static_assert(sizeof(Struct_1401e5860_table) == 0x30, "Struct_1401e5860_table layout");
 }
-extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);  // crc32-style hash
+extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key) throw(...);  // crc32-style hash
 extern "C" extern char DAT_1421a3c98[];  // lock
 extern "C" extern char* DAT_1421a3808;  // the table
 namespace {

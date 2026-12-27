@@ -567,7 +567,7 @@ struct TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEvent
     SKD_METHOD void SetExtraRoom(BSMultiBoundRoom* newRoom /* src: GUESS (medium) */); // sub_14016ad90
     SKD_METHOD void RemoveItemFromExtraList(unsigned int* item /* src: GUESS (medium) */); // sub_14016b900
     SKD_METHOD void SetLightScale(float scale /* src: GUESS (medium) */, long long unused3 /* src: GUESS (low) */, long long unused4 /* src: GUESS (low) */); // sub_14016c830
-    SKD_METHOD void ClearExtraDataArray();              // sub_14016cf10
+    __declspec(noinline) void ClearExtraDataArray();              // sub_14016cf10
     SKD_METHOD void SetFormFlags0x01000000(bool set);   // sub_1401e6560
     SKD_METHOD bool InitInventoryIfRequired(bool keep /* src: GUESS (medium) */); // sub_14022b060
     SKD_METHOD void** Destruct();                       // sub_1402dd6e0
@@ -762,7 +762,7 @@ struct TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEvent
     SKD_METHOD void* GetOrCreateActorSingleton();       // sub_14076f700
     SKD_METHOD float GetScaledBoundY();                 // sub_140866880
     SKD_METHOD bool CheckActorSegmentSweepCollision(float* segStart /* src: GUESS (medium) */, float* segEnd /* src: GUESS (medium) */, float speed /* src: GUESS (low) */, float maxDist /* src: GUESS (medium) */); // sub_140869540
-    SKD_METHOD void SetLight(NiPointLight* r);          // sub_1402e7570
+    __declspec(noinline) void SetLight(NiPointLight* r);          // sub_1402e7570
     SKD_METHOD void AttachTorch(TESObjectLIGH* arg /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */); // sub_1402ef9e0
     SKD_METHOD void RemoveTorch(unsigned char flag /* src: GUESS (medium) */); // sub_1402efc00
     SKD_METHOD void SetMultiBoundRef(TESObjectREFR* other);      // sub_140301db0

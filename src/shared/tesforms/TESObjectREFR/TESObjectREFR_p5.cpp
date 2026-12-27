@@ -406,7 +406,7 @@ extern "C" void BaseExtraList_RemoveExtraByType(void*, int);  // 14017f8b0
 struct TES;
 struct TESDataHandler;
 struct NiUpdateData;
-extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHolder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHolder) throw(...);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" void operator_delete_sized(void*, int);  // 1415a743c

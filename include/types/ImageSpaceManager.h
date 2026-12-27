@@ -83,7 +83,7 @@ struct ImageSpaceManager {
     SKD_METHOD void AddEffect(unsigned idx /* src: GUESS (high) */, void* p__p); // sub_1414edaa0
     SKD_METHOD long long ReloadShaders();               // sub_1414edb70
     SKD_METHOD void RenderEffect(unsigned int index /* src: GUESS (medium) */, unsigned int arg /* src: GUESS (low) */, ImageSpaceShaderParam* arg2 /* src: GUESS (low) */); // sub_1414ee1c0
-    SKD_METHOD void* GetConsoleBaseData();              // sub_1414eeb20
+    __declspec(noinline) void* GetConsoleBaseData();              // sub_1414eeb20
     static SKD_METHOD __int64 GetRadialBlurCenterFromWorldBound(__int64 ctx /* src: GUESS (low) */, __int64 arg /* src: GUESS (low) */); // sub_1414eed20
     SKD_METHOD void ShutdownEffects();                  // sub_1414f4220
     SKD_METHOD void SetCurrentBaseData(unsigned long long b); // sub_1414eeaf0

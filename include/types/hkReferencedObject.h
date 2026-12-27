@@ -36,7 +36,7 @@ struct hkReferencedObject : public hkBaseObject {
     unsigned char _pad_C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void AddReference();                     // sub_140aa26b0
+    __declspec(noinline) void AddReference();                     // sub_140aa26b0
 };
 
 static_assert(sizeof(hkReferencedObject) == 0x10, "hkReferencedObject layout");
