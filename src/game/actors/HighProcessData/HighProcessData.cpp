@@ -603,16 +603,21 @@ void HighProcessData::ClearHeadtrackTarget(int idx /* src: GUESS (high) */, char
         this->SetHeadtrackTarget(0, ref);
 }
 
+namespace {
+// a form that nothing holds gets the null handle
+__forceinline unsigned HeadtrackHandle(TESObjectREFR* target) {
+    if (target && (target->_refCount & 0x3ff) == 0)
+        return BSUntypedPointerHandle_16_10_hNull;
+    unsigned handle;
+    CreateRefHandle(&handle, target);
+    return handle;
+}
+}
+
 // sub_14071fa50  name: HighProcessData::SetHeadtrackTarget  // src: COMMONLIB (CommonLibSSE-po3)
 void HighProcessData::SetHeadtrackTarget(int idx /* src: GUESS (medium) */, TESObjectREFR* target /* src: GUESS (high) */) {
     SKD_FN(14071fa50);
-    unsigned handle;  // src: GUESS (medium) ObjectRefHandle for target
-    // A null or not-yet-refcounted target gets the default handle; otherwise build one.
-    if (target == nullptr || (target->_refCount & 0x3ff) != 0) {
-        CreateRefHandle(&handle, target);
-    } else {
-        handle = BSUntypedPointerHandle_16_10_hNull;
-    }
+    const unsigned handle = HeadtrackHandle(target);
     this->headTrackTarget[idx] = handle;
     this->headTracked[idx] = target != nullptr;
     if (target != nullptr) this->RefreshHeadTrackTarget();

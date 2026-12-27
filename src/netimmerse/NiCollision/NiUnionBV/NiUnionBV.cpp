@@ -498,30 +498,25 @@ char NiUnionBV::UnionOtherTestIntersect(float x /* src: GUESS (low) */, void* li
 // sub_140f3dd60  name: NiUnionBV::UnionUnionTestIntersect  // src: FO4_PDB (NiUnionBV::UnionUnionTestIntersect, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.889), agrees with candidate rank 1)
 // Nested search over two pointer arrays; on match stores both indices at +0x20 and returns 1.
 // static
-char NiUnionBV::UnionUnionTestIntersect(float t /* src: GUESS (medium) */, void* listA__p, void* ctx__p, void* listB__p, char* extra /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Ownerf3dd60_f3dd60.cpp)
+bool NiUnionBV::UnionUnionTestIntersect(float t /* src: GUESS (medium) */, void* listA__p, void* ctx__p, void* listB__p, char* extra /* src: GUESS (low) */) {
     SKD_FN(140f3dd60);
     Struct_140f3dd60_listA* listA /* src: GUESS (medium) */ = (Struct_140f3dd60_listA*)listA__p;
     Opaque_140f3dd60_ctx* ctx /* src: GUESS (low) */ = (Opaque_140f3dd60_ctx*)ctx__p;
     Struct_140f3dd60_listA* listB /* src: GUESS (medium) */ = (Struct_140f3dd60_listA*)listB__p;
-    unsigned i = 0;  // index into listA (src: GUESS (low))
-    unsigned j;  // index into listB (src: GUESS (low))
-    Opaque_140f3dd60_itemA* itemA;  // src: GUESS (low)
-    if (!listA->unk1A) return 0;
-    for (;;) {
-        j = 0;
-        itemA = (Opaque_140f3dd60_itemA*)*(void**)((char*)listA->unk10 + 8 * i);
-        if (listB->unk1A) {
-            do {
-                if (((char (*)(float t /* src: GUESS (high) */, void* itemA /* src: GUESS (medium) */, void* ctx /* src: GUESS (low) */, void* itemB /* src: GUESS (medium) */, void* extra /* src: GUESS (low) */))NiBoundingVolume_TestIntersect)(t, itemA /* src: GUESS (low) */, ctx, *(void**)((char*)listB->unk10 + 8 * j /* src: GUESS (low) */), extra)) {
-                    // Record the matching indices in both lists before reporting success
-                    listA->unk20 = i;
-                    listB->unk20 = j;
-                    return 1;
-                }
-            } while (++j < listB->unk1A);
+    for (unsigned i = 0; i < listA->unk1A; ++i) {
+        void* itemA = ((void**)listA->unk10)[i];
+        for (unsigned j = 0; j < listB->unk1A; ++j) {
+            void* itemB = ((void**)listB->unk10)[j];
+            if (((char (*)(float, void*, void*, void*, void*))NiBoundingVolume_TestIntersect)(t, itemA, ctx, itemB, extra)) {
+                // Record the matching indices in both lists before reporting success
+                listA->unk20 = i;
+                listB->unk20 = j;
+                return true;
+            }
         }
-        if (++i >= listA->unk1A) return 0;
     }
+    return false;
 }
 
 // sub_140f3de30  name: NiUnionBV::UnionTriTestIntersect  // src: FO4_PDB (NiUnionBV::UnionTriTestIntersect, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.871), agrees with candidate rank 1)

@@ -8,27 +8,27 @@ extern "C" int DAT_143254b0c;
 extern "C" unsigned DAT_143254b08;
 extern "C" char DAT_141954428[];
 
-extern "C" unsigned CombatPathingGoalPolicyFindTargetLocation_GetClassType(void);  // 1408610a0
-extern "C" unsigned CombatNavmeshSearch_GetSearchPolicy(void);  // 140861130
-extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
+extern "C" unsigned CombatPathingGoalPolicyFindTargetLocation_GetClassType(void) throw(...);  // 1408610a0
+extern "C" unsigned CombatNavmeshSearch_GetSearchPolicy(void) throw(...);  // 140861130
+extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode) throw(...);  // 140ce2240
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 
-extern "C" unsigned sub_140860ff0(void) {
-    try {
-        if (CombatPathingRequestGeneric_GetType_60ff0_guard > boot_tls2a08) {
-            crt_Init_thread_header(&CombatPathingRequestGeneric_GetType_60ff0_guard);
-            if (CombatPathingRequestGeneric_GetType_60ff0_guard == -1) {
-                unsigned nameHash = 0;  // src: GUESS (medium) hash output of sub_140ce2240 on the type-name string
-                BSCRC32_GenerateCRC_e2240(&nameHash, str_CombatPathingRequestGeneric, 0);
-                unsigned nameHashCopy = nameHash;  // src: GUESS (low) saved before the other hash calls
-                unsigned seedHash = CombatPathingGoalPolicyFindTargetLocation_GetClassType();  // src: GUESS (low) second hash term
-                CombatPathingRequestGeneric_GetType_60ff0_static_int = seedHash ^ CombatNavmeshSearch_GetSearchPolicy() ^ nameHashCopy;
-                crt_Init_thread_footer(&CombatPathingRequestGeneric_GetType_60ff0_guard);
-            }
-        }
-        return CombatPathingRequestGeneric_GetType_60ff0_static_int;
-    } catch (...) {
-        throw;
-    }
+namespace {
+__forceinline unsigned HashName(const char* name) {
+    unsigned hash = 0;
+    BSCRC32_GenerateCRC_e2240(&hash, name, 0);
+    return hash;
+}
+// the key: the hash of the type name combined with the two other keys
+__forceinline unsigned ComputeTypeKey() {
+    const unsigned nameHash = HashName(str_CombatPathingRequestGeneric);
+    return CombatPathingGoalPolicyFindTargetLocation_GetClassType() ^ CombatNavmeshSearch_GetSearchPolicy() ^ nameHash;
+}
+}
+
+// body: MUDCRAB (unmapped/support/Obj860ff0.cpp)
+extern "C" unsigned sub_140860ff0(void) throw(...) {
+    static const unsigned key = ComputeTypeKey();
+    return key;
 }

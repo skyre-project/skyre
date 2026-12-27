@@ -107,7 +107,7 @@ struct bhkRefObject : public NiObject {
     SKD_METHOD hkReferencedObject* GetHavokObjectAndMargin(float* out /* src: GUESS (medium) */); // sub_141083d00
     SKD_METHOD void CopyCachedCinfo(char* dst /* src: GUESS (high) */); // sub_141092320
     SKD_METHOD void SetCollisionEnabled(char set);      // sub_1405266e0
-    SKD_METHOD bhkRefObject* Construct();               // sub_141082510
+    __declspec(noinline) bhkRefObject* Construct();               // sub_141082510
     SKD_METHOD __int64 SetTransform(void* transform /* src: GUESS (medium) */); // sub_1410873f0
     __declspec(noinline) void SetPosition(void* arg /* src: GUESS (low) (value forwarded to SetPosition) */); // sub_141087480
     SKD_METHOD void* GetTransform(float* dst /* src: GUESS (medium) */); // sub_1410b1940

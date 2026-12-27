@@ -97,7 +97,7 @@ struct BSModifyOnceModifier {
     SKD_METHOD BSModifyOnceModifier* Construct_140bbad60(); // sub_140bbad60
     SKD_METHOD BSModifyOnceModifier* Construct_140bbade0(); // sub_140bbade0
     SKD_METHOD void Destruct(long long self /* src: GUESS (medium) */, long long flags /* src: GUESS (medium) */, long long thirdArg /* src: GUESS (medium) */);           // sub_140bbae40
-    SKD_METHOD long long Activate(long long arContext /* name src: FO4_PDB */);    // sub_140bbaeb0
+    SKD_METHOD void Activate(long long arContext /* name src: FO4_PDB */);    // sub_140bbaeb0
     SKD_METHOD long long Deactivate(long long arContext /* name src: FO4_PDB */); // sub_140bbaf10
     SKD_METHOD __int64 precompute(__int64 arContext /* name src: FO4_PDB */); // sub_140bbaf60
     SKD_METHOD __int64 cloneNode(__int64 arRootBehavior /* name src: FO4_PDB */); // sub_140bbafb0

@@ -97,12 +97,6 @@ typedef void (*FnArg1)(void*);
 typedef void (*FnArg2)(void*, int);
 struct MemoryManager;
 namespace {
-struct TagScope_14151d6e0 {
-    unsigned* slot;
-    unsigned old;
-    TagScope_14151d6e0(unsigned* s, unsigned v) : slot(s), old(*s) { *s = v; }
-    ~TagScope_14151d6e0() { *slot = old; }
-};
 }
 struct BSGrassShaderProperty;
 // 14151d790
@@ -295,18 +289,36 @@ BSGrassShaderProperty* BSGrassShaderProperty::DeletingDtor(unsigned int freeFlag
     return this;
 }
 
+extern "C" void* sub_14151d790(void* self) throw(...);  // BSGrassShaderProperty::BSGrassShaderProperty
+namespace {
+// The new-expression: memory from the MemoryManager singleton, then the constructor if there is memory; the block is
+// given back if the constructor throws.
+__forceinline BSGrassShaderProperty* NewGrassShaderProperty() {
+    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    void* memory = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1d0, 0, 0);
+    struct FreeOnThrow {
+        void* block;
+        ~FreeOnThrow() {
+            if (block)
+                ((void (*)(void*, unsigned long long))operator_delete_sized)(block, 0x1d0);
+        }
+    } guard = { memory };
+    BSGrassShaderProperty* object = memory ? (BSGrassShaderProperty*)sub_14151d790(memory) : nullptr;
+    guard.block = nullptr;
+    return object;
+}
+}
+
+
 // sub_14151d6e0  name: BSGrassShaderProperty::CreateObject  // src: FO4_PDB (order: between 14151d570 and 14151d790; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 135, here 142)
 // sub_14151d6e0: allocate a 0x1d0 byte object from the MemoryManager (alloc tag 0x3d) and run its ctor sub_14151d790.
 // static
+// body: MUDCRAB (gamebryo/nimain/Owner151d6e0.cpp)
 BSGrassShaderProperty* BSGrassShaderProperty::CreateObject_14151d6e0() {
     SKD_FN(14151d6e0);
-    TagScope_14151d6e0 g(&core1_tlsAllocTag, 0x3d);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSGrassShaderProperty* prop = static_cast<BSGrassShaderProperty*>(((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x1d0, 0, 0));  // src: GUESS (medium)
-    if (prop)
-        prop = prop->Construct();  // src: GUESS (low)
-    return prop;  // src: GUESS (low)
+    TagScope tag(0x3d);  // thread-local allocation tag
+    return NewGrassShaderProperty();
 }
 
 // sub_14151de70  name: BSGrassShaderProperty::QClampMode  // src: FO4_PDB (order: between 14151d790 and 14151de80; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 7, here 7)

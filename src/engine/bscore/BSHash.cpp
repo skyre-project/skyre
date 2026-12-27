@@ -87,90 +87,72 @@ void* BSHash::Construct_140ec4230(const char* apString /* name src: FO4_PDB */, 
 
 // sub_140ec4350  name: BSHash::Create  // src: LE_MAP (?Create@BSHash@@SAXPBD0AAV1@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // static
+// body: MUDCRAB (bscore/FreeFunction_ec4350.cpp)
 void BSHash::Create(unsigned char* name /* src: GUESS (high) */, void* ext__p, void* hash__p) {
     SKD_FN(140ec4350);
-    Struct_140ec4350_ext* ext /* src: GUESS (high) */ = (Struct_140ec4350_ext*)ext__p;
-    Struct_140ec4350_hash* hash /* src: GUESS (high) */ = (Struct_140ec4350_hash*)hash__p;
-    int lc = tolower(*name);  // src: GUESS (medium) lowercased first char
-    u64 slot = 0;  // src: GUESS (medium) table index / accumulator
-    char ch = lc;  // src: GUESS (medium) first char
-    hash->unk03 = ch;
-    unsigned hashAcc = 0;  // src: GUESS (medium) extension hash
-    hash->unk04 = 0;
-    if (ch == 0) {
-        *(unsigned short*)&hash->unk01 = 0;
-        hash->unk00 = 0;
+    const unsigned char* extension /* src: GUESS (high) */ = (const unsigned char*)ext__p;
+    Struct_140ec4350_hash* result /* src: GUESS (high) */ = (Struct_140ec4350_hash*)hash__p;
+    const unsigned char* p;
+    unsigned int hash;
+    int c;
+    result->unk03 = (unsigned char)tolower(name[0]);  // first letter
+    result->unk04 = 0;                                // hash
+    hash = 0;
+    if (!result->unk03) {
+        result->unk02 = 0;  // length
+        result->unk01 = 0;
+        result->unk00 = 0;  // last letter
         return;
     }
-    unsigned char cur = name[1];  // src: GUESS (medium) second char
-    char lenCode;  // src: GUESS (medium) length class of the name
-    unsigned char* nextp;  // src: GUESS (medium) walking pointer
-    unsigned roll;  // src: GUESS (medium) rolling hash value
-    u64 rollAcc;  // src: GUESS (medium) rolling hash accumulator
-    if (cur == 0) {
-    L441b:
-        lenCode = 1;
+    p = name + 1;
+    if (p[0] && p[1]) {
+        unsigned int count = 3;
+        const unsigned char* end = p + 2;
+        while (*end) {
+            c = tolower(*p);
+            hash = c + (hash << 6) + (hash << 16) - hash;
+            ++count;
+            ++p;
+            ++end;
+        }
+        result->unk02 = (unsigned char)count;
+        result->unk04 = hash;
+        result->unk01 = (unsigned char)tolower(p[0]);
+        result->unk00 = (unsigned char)tolower(p[1]);
     } else {
-        if (name[2] != 0) {
-            nextp = name + 3;
-            ch = 3;
-            cur = *nextp;
-            roll = hashAcc;
-            rollAcc = slot;
-            while (name = name + 1, cur != 0) {
-                lc = tolower(*name);
-                nextp = nextp + 1;
-                ch = ch + 1;
-                roll = (int)rollAcc * 0x1003f + lc;
-                rollAcc = roll;
-                cur = *nextp;
-            }
-            hash->unk02 = ch;
-            hash->unk04 = roll;
-            lc = tolower(*name);
-            hash->unk01 = (char)lc;
-            lc = tolower(name[1]);
-            hash->unk00 = (char)lc;
-            goto L442a;
+        if (p[0]) {
+            result->unk00 = (unsigned char)tolower(p[0]);
+            result->unk02 = 2;
+        } else {
+            result->unk02 = 1;
+            result->unk00 = result->unk03;
         }
-        if (cur == 0) goto L441b;
-        lenCode = 2;
-        lc = tolower(cur);
-        ch = lc;
+        result->unk01 = 0;
     }
-    hash->unk00 = ch;
-    hash->unk02 = lenCode;
-    hash->unk01 = 0;
-L442a:
-    if (ext != 0) {
-        cur = ext->unk00;
-        int extBuf[4];  // src: GUESS (medium) lowercased extension copy
-        char* bufp = (char*)extBuf;  // src: GUESS (medium) write cursor into extBuf
-        if (cur != 0) {
-            rollAcc = slot;
-            do {
-                lc = tolower(cur);
-                *bufp = lc;
-                bufp = bufp + 1;
-                hashAcc = (int)rollAcc * 0x1003f + lc;
-                rollAcc = hashAcc;
-                cur = *(unsigned char*)(((long long)ext - (long long)extBuf) + (long long)bufp);
-            } while (cur != 0);
+    if (extension) {
+        char lower[16];  // lowercased extension
+        char* write = lower;
+        p = extension;
+        hash = 0;
+        while (*p) {
+            c = tolower(*p);
+            *write = (char)c;
+            ++write;
+            hash = c + (hash << 6) + (hash << 16) - hash;
+            ++p;
         }
-        hash->unk04 = hash->unk04 + hashAcc;
-        *bufp = 0;
-        // match the lowercased extension against the 6-entry known-extension table
-        do {
-            if (*(int*)(HashFileExtensionStrings + slot * 10) == extBuf[0]) {
-                cur = slot;
-                hash->unk03 = hash->unk03 + (cur & 0xfc) * ' ';
-                hash->unk00 = hash->unk00 + (cur & 0xfe) * '@';
-                hash->unk01 = hash->unk01 + cur * -0x80;
-                return;
+        *write = 0;
+        result->unk04 += hash;
+        // the first four letters of an extension are compared as one number; 6 known extensions
+        const unsigned int code = *(const unsigned int*)lower;
+        for (unsigned int i = 0; i < 6; ++i) {
+            if (*(const unsigned int*)((const char(*)[10])HashFileExtensionStrings)[i] == code) {
+                result->unk03 += (unsigned char)((i << 5) & 0x80);
+                result->unk00 += (unsigned char)((i << 6) & 0x80);
+                result->unk01 += (unsigned char)((i << 7) & 0x80);
+                break;
             }
-            hashAcc = (int)slot + 1;
-            slot = hashAcc;
-        } while (hashAcc < 6);
+        }
     }
 }
 

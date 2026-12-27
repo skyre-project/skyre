@@ -7,100 +7,109 @@
 #include "types/MemoryManager.h"
 #include <errno.h>
 #include <stdlib.h>
+#include <stdint.h>
+#include "types/_nested.h"
+#include <string.h>
+#include "global_names.h"  // global names
+extern "C" MemoryManager DAT_14369a810;
+extern "C" int DAT_14369ac98;
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void BSCRC32_CRC_4Bytes(unsigned* hash, unsigned key);
+
 namespace {
+// One slot of the table: key, value, next slot of the chain (null = slot is free).
 struct Entry {
     unsigned key;
     unsigned long long value;
     Entry* next;
 };
-struct Map {
-    unsigned pad0;
-    unsigned cap;
-    unsigned free;
-    unsigned cursor;
-    Entry* sentinel;
-    void* pad18;
-    Entry* entries;
+
+struct KeyHash {
+    unsigned value;
+    __forceinline explicit KeyHash(const unsigned& key) { BSCRC32_CRC_4Bytes(&value, key); }
 };
-}
-extern "C" {
-struct MemoryManager;
-extern MemoryManager DAT_14369a810;  // MemoryManager singleton
-extern int DAT_14369ac98;  // its init state (2 = ready)
-#include <stdint.h>
-#include "global_names.h"  // global names
-struct MemoryManager;
-void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);
+
+__forceinline Entry* GetFreeEntry(clib::BSTScatterTableBody* self, Entry* table) {
+    Entry* result = nullptr;
+    const unsigned available = self->free;
+    if (available != 0) {
+        const unsigned mask = self->capacity - 1;
+        do {
+            self->good = (self->good - 1) & mask;
+            Entry* candidate = &table[self->good];
+            if (candidate->next == nullptr)
+                result = candidate;
+        } while (result == nullptr);
+        self->free = available - 1;
+    }
+    return result;
 }
 
-static __forceinline void copy_entry(Entry* dst, const Entry* src) {  // memcpy_s(dst, 0x18, src, 0x18)
-    if (dst) {
-        *dst = *src;
-    } else {
-        *_errno() = EINVAL;
-        _invalid_parameter_noinfo();
-    }
+__forceinline void* AllocateEntries(unsigned long long size) {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-extern "C" void* sub_140322cb0(Map* m /* src: GUESS (medium) */) {
-    unsigned oldCap = m->cap;  // src: GUESS (medium)
-    Entry* old = m->entries;  // src: GUESS (medium)
-    unsigned cap = oldCap ? 2 * oldCap : 8;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Entry* tab = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * cap, 0, 0);  // src: GUESS (medium)
-    m->entries = tab;
-    m->cap = cap;
-    m->free = cap;
-    m->cursor = cap;
-    if (tab) {
-        for (unsigned n = cap; n; --n, ++tab) tab->next = 0;  // src: GUESS (low)
-    }
-    if (!old) return tab;
-    for (Entry* e = old; oldCap; ++e) {  // src: GUESS (medium)
-        --oldCap;
-        if (!e->next) continue;
-        unsigned h;  // src: GUESS (low)
-        BSCRC32_CRC_4Bytes(&h, e->key);
-        Entry* t = m->entries;  // src: GUESS (medium)
-        if (!t) continue;
-        unsigned mask = m->cap - 1;  // src: GUESS (medium)
-        Entry* slot = &t[h & mask];  // src: GUESS (medium)
-        if (!slot->next) {
-            *slot = *e;
-            slot->next = m->sentinel;
-            --m->free;
-            continue;
-        }
-        unsigned nfree = m->free;  // src: GUESS (medium)
-        Entry* fe = 0;  // src: GUESS (medium)
-        if (nfree) {
-            unsigned i = m->cursor;  // src: GUESS (low)
-            do {
-                i = mask & (i - 1);
-                m->cursor = i;
-                fe = &t[i];
-                if (fe->next) fe = 0;
-            } while (!fe);
-            m->free = nfree - 1;
-        }
-        unsigned h2;  // src: GUESS (low)
-        BSCRC32_CRC_4Bytes(&h2, slot->key);
-        Entry* home = &t[h2 & (m->cap - 1)];  // src: GUESS (medium)
-        if (slot == home) {
-            copy_entry(fe, e);
-            fe->next = slot->next;
-            slot->next = fe;
-        } else {
-            Entry* prev = home;  // src: GUESS (medium)
-            while (prev->next != slot) prev = prev->next;
-            copy_entry(fe, slot);
-            prev->next = fe;
-            *slot = *e;
-            slot->next = m->sentinel;
+__forceinline void FreeEntries(void* entries) {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+}
+}
+
+// sub_140322cb0: grows the table (8 entries when empty, else twice as many) and inserts the old entries again.
+// body: MUDCRAB (unmapped/support/FreeFunction_322cb0.cpp)
+extern "C" void sub_140322cb0(clib::BSTScatterTableBody* self) {
+    unsigned oldSize = self->capacity;
+    Entry* oldTable = (Entry*)self->entries;
+    unsigned newSize = oldSize ? oldSize * 2 : 8;
+    Entry* newTable = (Entry*)AllocateEntries(sizeof(Entry) * (unsigned long long)newSize);
+    self->entries = (decltype(self->entries))newTable;
+    self->capacity = newSize;
+    self->free = newSize;
+    self->good = newSize;
+    if (newTable) {
+        Entry* slot = newTable;
+        for (unsigned i = newSize; i != 0; --i) {
+            slot->next = nullptr;
+            ++slot;
         }
     }
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(old, 0);
-    return 0;
+    if (oldTable) {
+        Entry* old = oldTable;
+        while (oldSize--) {
+            if (old->next) {
+                KeyHash keyHash(old->key);
+                Entry* table = (Entry*)self->entries;
+                if (table) {
+                    Entry* dest = &table[keyHash.value & (self->capacity - 1)];
+                    if (!dest->next) {
+                        memcpy_s(dest, sizeof(Entry), old, sizeof(Entry));
+                        dest->next = (Entry*)self->sentinel;
+                        --self->free;
+                    } else {
+                        Entry* freeSlot = GetFreeEntry(self, table);
+                        KeyHash destHash(dest->key);
+                        Entry* home = &table[destHash.value & (self->capacity - 1)];
+                        if (dest == home) {
+                            memcpy_s(freeSlot, sizeof(Entry), old, sizeof(Entry));
+                            freeSlot->next = dest->next;
+                            dest->next = freeSlot;
+                        } else {
+                            Entry* prev = home;
+                            while (prev->next != dest)
+                                prev = prev->next;
+                            memcpy_s(freeSlot, sizeof(Entry), dest, sizeof(Entry));
+                            prev->next = freeSlot;
+                            memcpy_s(dest, sizeof(Entry), old, sizeof(Entry));
+                            dest->next = (Entry*)self->sentinel;
+                        }
+                    }
+                }
+            }
+            ++old;
+        }
+        FreeEntries(oldTable);
+    }
 }

@@ -5,13 +5,14 @@
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void sub_1406939e0(void* a, void* b);
 
-extern "C" long long sub_140a02280(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, Actor* out /* src: GUESS (low) */, unsigned stage /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim_shared/actors/Actor_a02280.cpp)
+extern "C" void sub_140a02280(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, Actor* out /* src: GUESS (low) */, unsigned stage /* src: GUESS (medium) */) {
     // Stages 0-4 are valid; anything else is reported through the actor's vtable.
     if (stage < 5) {
-        typedef long long (*Fn)(char*, char*);
-        return ((Fn)sub_1406939e0)((char*)out, (char*)(unsigned long long)stage);
+        ((void (*)(Actor*, unsigned))sub_1406939e0)(out, stage);
+    } else {
+        char message[0x400];  // src: GUESS (high)
+        crt_sprintf_s_18990(message, 0x400, "Actor critical stage of %d is invalid", stage);
+        ((void (*)(void*, char*, unsigned, int))(*(const BSScript__Internal__VirtualMachine_vtbl**)self)->PostErrorToLogger_2)(self, message, flags, 2);
     }
-    char message[0x400];  // src: GUESS (high)
-    crt_sprintf_s_18990(message, 0x400, "Actor critical stage of %d is invalid", stage);
-    return ((long long (*)(void*, char*, unsigned, int))(*(const BSScript__Internal__VirtualMachine_vtbl**)self)->PostErrorToLogger_2)(self, message, flags, 2);
 }

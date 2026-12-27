@@ -217,6 +217,7 @@ bhkBinaryAction* bhkBinaryAction::DeletingDtor_1410bd120(unsigned int a2) {
 
 // sub_1410ed830  name: bhkBinaryAction::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
 // sub_1410ed830: call helpers on a2, dispatch vslot 0x178 on self, zero result+8 and result+0x10.
+// body: MUDCRAB (unmapped/support/Obj10ed830.cpp)
 void bhkBinaryAction::LoadBinary(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(1410ed830);
     // NiStream::LoadLinkID (called twice on the same stream)
@@ -224,9 +225,9 @@ void bhkBinaryAction::LoadBinary(NiStream* ctx /* src: GUESS (low) */) {
     NiStream_ReadLinkID((char*)ctx);
     // bhkSerializable::LoadBinary
     this->bhkSerializable::LoadBinary(ctx);
-    void* outArgs[2];  // src: GUESS (low) out-params for slot 0x2F
-    // slot 0x178 (Unk_2F) fills outArgs and returns a pointer to the result block
-    Struct_1410ed830_outObject* outObject = (Struct_1410ed830_outObject*)this->CreateCinfo((bool*)outArgs);  // src: GUESS (low)
+    bool created;  // src: GUESS (low) out flag of slot 0x2F
+    // slot 0x178 (Unk_2F) sets the flag and returns a pointer to the result block
+    Struct_1410ed830_outObject* outObject = (Struct_1410ed830_outObject*)this->CreateCinfo(&created);  // src: GUESS (low)
     outObject->unk08 = 0;
     outObject->unk10 = 0;
     return;  // src: GUESS (low)

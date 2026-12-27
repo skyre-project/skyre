@@ -56,10 +56,10 @@ struct ChildRelease {
 extern "C" void operator_delete_sized();  // 1415a743c
 // Sets this->+8 to a new value, first releasing the old object via vtable calls and a lookup (sub_14045d070).
 typedef unsigned long long u64;
-extern "C" void* sub_14045adc0(void);  // 14045adc0
+extern "C" void* sub_14045adc0(void) throw(...);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" char DAT_141b58020[];
-extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
+extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key) throw(...);  // 140ce25f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 namespace {
 struct HNode {
@@ -168,34 +168,37 @@ void BGSProcedureTreeOneChildExecState::SaveGame(BGSSaveGameBuffer* apSaveGameBu
 
 // sub_14048b260  name: BGSProcedureTreeOneChildExecState::LoadGame  // src: LE_MAP (?LoadGame@BGSProcedureTreeOneChildExecState@@UAEXPAVBGSLoadFormBuffer@@PAVCustomActorPackageData@@@Z, matched by vtable slot 0x7 of BGSProcedureTreeOneChildExecState +3 more)
 // Hash-table lookup of key (via sub_140637c30), store found object at a1+8, invoke its vfunc +0x38, release key.
+// body: MUDCRAB (unmapped/support/BGSProcedureTreeOneChildExecState_48b260.cpp)
 void BGSProcedureTreeOneChildExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */, CustomActorPackageData* extra /* src: GUESS (low) */) {
     SKD_FN(14048b260);
-    char* found = 0;  // object looked up by key, returned to caller (src: GUESS (low))
-    KeyGuard g;  // RAII release of the key on scope exit (src: GUESS (medium))
-    g.k = 0;
-    buf->LoadStringA_140637c30(&g.k);
-    Struct_14048b260_owner* owner = (Struct_14048b260_owner*)sub_14045adc0();  // src: GUESS (low)
-    unsigned hash;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&hash, g.k);
-    char* buckets = (char*)owner->unk1820;  // src: GUESS (low)
-    if (buckets) {
-        unsigned bucket = (owner->unk0C - 1) & hash;  // src: GUESS (low)
-        HNode* node = (HNode*)(buckets + 0x18 * bucket);  // current chain node (src: GUESS (medium))
-        if (node->next) {
-            while (node->key != g.k) {
-                node = node->next;
-                if ((char*)node == (char*)owner->unk18)
-                    goto LABEL_8;
-            }
-            BSTDerivedCreator* entry = (BSTDerivedCreator*)node->val;  // src: GUESS (medium)
-            if (entry)
-                found = (char*)entry->CreateImpl();
+    BSTDerivedCreator* created = nullptr;
+    KeyGuard typeName;
+    typeName.k = 0;
+    buf->LoadStringA_140637c30(&typeName.k);
+    Struct_14048b260_owner* map = (Struct_14048b260_owner*)sub_14045adc0();
+    unsigned hash;
+    BSCRC32_CRC_8Bytes(&hash, typeName.k);
+    HNode* entries = (HNode*)map->unk1820;
+    if (entries) {
+        const HNode* entry = &entries[hash & (map->unk0C - 1)];
+        if (entry->next) {
+            BSTDerivedCreator* factory = nullptr;
+            bool found = false;
+            do {
+                if (entry->key == typeName.k) {
+                    factory = (BSTDerivedCreator*)entry->val;
+                    found = true;
+                } else {
+                    entry = entry->next;
+                }
+            } while (!found && entry != map->unk18);
+            if (factory)
+                created = (BSTDerivedCreator*)factory->CreateImpl();
         }
     }
-LABEL_8:
-    *(char**)&this->childState = found;
-    if (found)
-        (*(void (**)(char*, char*, void*))(*(char**)found + 0x38))(found, (char*)buf, extra);
+    *(BSTDerivedCreator**)&this->childState = created;
+    if (created)
+        (*(void (**)(char*, char*, void*))(*(char**)created + 0x38))((char*)created, (char*)buf, (void*)extra);
 }
 
 // sub_14045ac20  name: BGSProcedureTreeOneChildExecState::GetDialogueTopicSelection  // src: LE_MAP (?GetDialogueTopicSelection@BGSProcedureTreeOneChildExecState@@UBEPBVBGSTopicSubtypeUnion@@XZ, matched by vtable slot 0x3 of BGSProcedureTreeOneChildExecState +6 more)

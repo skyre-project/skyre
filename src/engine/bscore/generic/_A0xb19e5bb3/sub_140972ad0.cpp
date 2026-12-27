@@ -9,9 +9,8 @@ extern "C" long long RaceSexMenu_ChangeHeadPreset_6ae30(RaceSexMenu* a1, char a2
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char* DAT_14219e5c0;
 
-extern "C" bool sub_140972ad0(ConfirmDestructiveChangesCallback* self /* src: GUESS (medium) */, char flag /* src: GUESS (low) */) {
-    bool gateOpen = UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->raceSexMenu);  // src: GUESS (medium)
-    if (!gateOpen)
-        return gateOpen;  // src: GUESS (low)
-    return RaceSexMenu_ChangeHeadPreset_6ae30(self->menu, flag == 0, self->preset, self->unk18);
+// body: MUDCRAB (unmapped/support/Obj972ad0.cpp)
+extern "C" void sub_140972ad0(ConfirmDestructiveChangesCallback* self /* src: GUESS (medium) */, char flag /* src: GUESS (low) */) {
+    if (UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->raceSexMenu))
+        RaceSexMenu_ChangeHeadPreset_6ae30(self->menu, flag == 0, self->preset, self->unk18);
 }

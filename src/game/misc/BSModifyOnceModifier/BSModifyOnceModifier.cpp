@@ -155,18 +155,14 @@ void BSModifyOnceModifier::Destruct(long long a2, long long flags, long long a4)
 
 // sub_140bbaeb0  name: BSModifyOnceModifier::Activate  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x4 of hkbNode; the name our header has for it from CommonLib; LE: activate)
 // sub_140bbaeb0: if this->flag48 && this->obj50, call obj vtbl +0x20, +0x28(a2,0.0f), +0x38(a2) and return the last result.
-long long BSModifyOnceModifier::Activate(long long arContext /* name src: FO4_PDB */) {
+// body: MUDCRAB (unmapped/support/Objbbaeb0.cpp)
+void BSModifyOnceModifier::Activate(long long arContext /* name src: FO4_PDB */) {
     SKD_FN(140bbaeb0);
-    s64 result;
-    if (this->enable) {
-        void* obj = this->onActivateModifier;  // src: GUESS (medium) -- object at +0x50, the callee target
-        if (obj) {
-            ((hkbNode*)obj)->Activate((void*)arContext);
-            ((hkbNode*)this->onActivateModifier)->Update((void*)arContext, 0.0f);
-            return ((long long (*)(void*, long long))(*(const hkbNode_vtbl**)this->onActivateModifier)->Deactivate)(this->onActivateModifier, arContext);
-        }
+    if (this->enable && this->onActivateModifier) {
+        ((hkbNode*)this->onActivateModifier)->Activate((void*)arContext);
+        ((hkbNode*)this->onActivateModifier)->Update((void*)arContext, 0.0f);
+        ((void (*)(void*, long long))(*(const hkbNode_vtbl**)this->onActivateModifier)->Deactivate)(this->onActivateModifier, arContext);
     }
-    return result;
 }
 
 // sub_140bbaf10  name: BSModifyOnceModifier::Deactivate  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x7 of hkbNode; the name our header has for it from CommonLib; LE: deactivate)

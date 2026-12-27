@@ -310,47 +310,45 @@ void* bhkTriangleShape::LoadBinary(BSStream* stream /* src: GUESS (low) */) {
     return ret;  // src: GUESS (low)
 }
 
+namespace {
+struct Vertex {
+    float quad[4];
+};
+struct TriangleCinfo {
+    unsigned int unk00[4];
+    Vertex vertices[3];  // 10
+};
+inline void SwapEndian(float& value) {
+    reinterpret_cast<unsigned int&>(value) = _byteswap_ulong(reinterpret_cast<unsigned int&>(value));
+}
+inline void SwapEndian(Vertex& v) {
+    SwapEndian(v.quad[0]);
+    SwapEndian(v.quad[1]);
+    SwapEndian(v.quad[2]);
+    SwapEndian(v.quad[3]);
+}
+}
+
 // sub_1410b22a0  name: bhkTriangleShape::SaveBinary  // src: FNV_XBOX_PDB (vtable slot 0x1b of bhkTriangleShape, by order between named slots)
-long long bhkTriangleShape::SaveBinary_1410b22a0(NiStream* stream /* src: GUESS (medium) */) {
+// body: MUDCRAB (bshavok/bhkTriangleShape_10b22a0.cpp)
+void bhkTriangleShape::SaveBinary_1410b22a0(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(1410b22a0);
-    char scratch /* src: GUESS (low) */;
+    bool created;
     // Slot 0x2F hands back the buffer the fields are written into.
-    unsigned int* words /* src: GUESS (medium) */ = (unsigned int*)this->CreateCinfo((bool*)&scratch);
-    unsigned int* wordsBase /* src: GUESS (medium) */ = words;
+    TriangleCinfo* info = (TriangleCinfo*)this->CreateCinfo(&created);
     // Swap to big-endian unless the stream flag at 0x20C is 1.
     if (*(char*)((long long)stream + 0x20C) != 1) {
-        words[4] = _byteswap_ulong(words[4]);
-        words[5] = _byteswap_ulong(words[5]);
-        words[6] = _byteswap_ulong(words[6]);
-        words[7] = _byteswap_ulong(words[7]);
-        words[8] = _byteswap_ulong(words[8]);
-        words[9] = _byteswap_ulong(words[9]);
-        words[10] = _byteswap_ulong(words[10]);
-        words[11] = _byteswap_ulong(words[11]);
-        words[12] = _byteswap_ulong(words[12]);
-        words[13] = _byteswap_ulong(words[13]);
-        words[14] = _byteswap_ulong(words[14]);
-        words[15] = _byteswap_ulong(words[15]);
+        SwapEndian(info->vertices[0]);
+        SwapEndian(info->vertices[1]);
+        SwapEndian(info->vertices[2]);
     }
-    long long result = this->SaveBinary_141083c90(stream);
-    // Restore the swapped words after the base save; the last word is re-read for the return value.
+    this->SaveBinary_141083c90(stream);
+    // Restore the swapped words after the base save.
     if (*(char*)((long long)stream + 0x20C) != 1) {
-        wordsBase[4] = _byteswap_ulong(wordsBase[4]);
-        wordsBase[5] = _byteswap_ulong(wordsBase[5]);
-        wordsBase[6] = _byteswap_ulong(wordsBase[6]);
-        wordsBase[7] = _byteswap_ulong(wordsBase[7]);
-        wordsBase[8] = _byteswap_ulong(wordsBase[8]);
-        wordsBase[9] = _byteswap_ulong(wordsBase[9]);
-        wordsBase[10] = _byteswap_ulong(wordsBase[10]);
-        wordsBase[11] = _byteswap_ulong(wordsBase[11]);
-        wordsBase[12] = _byteswap_ulong(wordsBase[12]);
-        wordsBase[13] = _byteswap_ulong(wordsBase[13]);
-        wordsBase[14] = _byteswap_ulong(wordsBase[14]);
-        unsigned int lastWord /* src: GUESS (low) */ = _byteswap_ulong(wordsBase[15]);
-        wordsBase[15] = lastWord;
-        result = lastWord;
+        SwapEndian(info->vertices[0]);
+        SwapEndian(info->vertices[1]);
+        SwapEndian(info->vertices[2]);
     }
-    return result;
 }
 
 // sub_1410b2590  name: bhkTriangleShape::~bhkTriangleShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkTriangleShape, by order between named slots)

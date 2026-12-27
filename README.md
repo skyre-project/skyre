@@ -85,7 +85,7 @@ How the source is laid out: [docs/code-layout.md](docs/code-layout.md).
 ## Special thanks
 
 This work stands on what the Skyrim and Bethesda modding communities have worked out and published over the years.
-We used, for names, layouts and understanding:
+We used, for names, layouts, understanding and, where marked, code:
 
 - [CommonLibSSE](https://github.com/powerof3/CommonLibSSE) and
   [CommonLibSSE-NG](https://github.com/CharmedBaryon/CommonLibSSE-NG): class layouts, virtual functions and names
@@ -99,7 +99,10 @@ We used, for names, layouts and understanding:
 - [fnv_decomp](https://github.com/momusdigital/fnv_decomp) and [f3_decomp](https://github.com/momusdigital/f3_decomp):
   the convention of tagging every name with its source, the two-repository layout, and a few names (fnv_decomp);
 - [f4_decomp](https://github.com/momusdigital/f4_decomp): a second witness for the code both games share. Comparing the
-  two found mistakes in ours.
+  two found mistakes in ours;
+- [skyrim_decomp](https://github.com/Mudcrab-Team/skyrim_decomp) by the Mudcrab team and its
+  [contributors](https://github.com/Mudcrab-Team/skyrim_decomp/blob/main/data/contributors.json): matching function
+  bodies, ported onto our types and names with their permission. Each one is marked `body: MUDCRAB`.
 
 ## Legal
 

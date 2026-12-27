@@ -236,19 +236,16 @@ bhkSerializable* bhkBoxShape::GetOrCreateSerializable(bool* isNull /* src: GUESS
 
 // sub_141089540  name: bhkBoxShape::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 // Scoped TLS tag (+0x768 = 0x35) around a conditional heap release of self->serializable.
+// body: MUDCRAB (leaves/ScopedScrapFree.cpp)
 void bhkBoxShape::KillCinfo_141089540(char release /* src: GUESS (medium) */) {
     SKD_FN(141089540);
-    unsigned int tlsIndex = (g_tls_index);  // src: GUESS (medium)
-    ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBlocks[tlsIndex]->allocTag;  // src: GUESS (medium)
-    TagScope_141089540 tlsTag(tagSlot);  // src: GUESS (low)
+    TagScope_1410893f0 tag(0x35);
     if (release) {
-        u64 heapBlock = (u64)this->serializable;  // src: GUESS (medium)
-        if (heapBlock) {
+        void* p = this->serializable;
+        if (p) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
-            heap->Deallocate(heapBlock);
+            MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr)->Deallocate((u64)p);
             this->serializable = nullptr;
         }
     }

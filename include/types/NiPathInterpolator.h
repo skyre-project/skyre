@@ -171,7 +171,7 @@ struct NiPathInterpolator : public NiKeyBasedInterpolator {
     SKD_METHOD float GetTotalPathLength();              // sub_140f656c0
     SKD_METHOD void* GenPathInterp(void* out__p, int key0 /* src: GUESS (low) */, int key1 /* src: GUESS (low) */, float t /* src: GUESS (medium) */);      // sub_140f65ae0
     SKD_METHOD float* CalcRefFrame(unsigned int keyIdx1 /* src: GUESS (medium) */, unsigned int keyIdx2 /* src: GUESS (medium) */, float t, float* out);          // sub_140f65b70
-    SKD_METHOD float* GetPercentLoc(float time /* src: GUESS (medium) */, unsigned int* outIdx /* src: GUESS (medium) */, unsigned int* outIdx2 /* src: GUESS (medium) */, float* outT /* src: GUESS (medium) */);    // sub_140f66680
+    SKD_METHOD void GetPercentLoc(float time /* src: GUESS (medium) */, unsigned int* outIdx /* src: GUESS (medium) */, unsigned int* outIdx2 /* src: GUESS (medium) */, float* outT /* src: GUESS (medium) */);    // sub_140f66680
     SKD_METHOD void RebuildArcLengthTable();            // sub_140f66a40
     SKD_METHOD float PathSpeed(int firstKey /* src: GUESS (low) */, int secondKey /* src: GUESS (low) */, float time /* src: GUESS (high) */);              // sub_140f66b50
     SKD_METHOD unsigned int ReadUInt32FromStream(unsigned int* outValue /* src: GUESS (medium) */); // sub_140f66f50

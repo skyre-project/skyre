@@ -79,6 +79,14 @@ struct TagScope_1410ba660 {
     ~TagScope_1410ba660() { *slot = old; }
 };
 }
+namespace {
+// marks the thread-local allocation tag for a scope
+struct MemTagScope {
+    unsigned old;
+    MemTagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~MemTagScope() { core1_tlsAllocTag = old; }
+};
+}
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 // 140cde250
@@ -177,7 +185,7 @@ __int64 bhkRagdollLimitsConstraint::GetOrCreateCinfo(bool* wasNull /* src: GUESS
 // sub_1410ba660: TLS-tagged release of the object held at +0x18 (guarded by a2), then clear +0x18.
 void bhkRagdollLimitsConstraint::KillCinfo(bool releaseSerializable /* src: GUESS (low) */) {
     SKD_FN(1410ba660);
-    TagScope_1410ba660 tag(0x32);
+    MemTagScope tag(0x32);
     if (releaseSerializable) {
         char* serializable = (char*)this->serializable;  // src: GUESS (medium)
         if (serializable) {
@@ -231,26 +239,26 @@ bhkRagdollLimitsConstraint* bhkRagdollLimitsConstraint::Create_1410ba3a0() {
     return constraint;
 }
 
+namespace {
+// The new-expression of this function: memory from the MemoryManager singleton, then the constructor.
+struct NewObject_1410ba720 {
+    unsigned char unk00[0x20];
+    static void* operator new(unsigned long long size) {
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    }
+    static void operator delete(void* p, unsigned long long size) { operator_delete_sized(p, (unsigned int)size); }
+    NewObject_1410ba720() { ((bhkConstraint*)this)->Construct(); ((void**)this)[3] = 0; *(void**)this = bhkConstraint_vftable; ++bhkConstraint_iCount; *(void**)this = bhkRagdollLimitsConstraint_vftable; ++g_bhkRagdollLimitsConstraint_count; }
+};
+}
+
 // sub_1410ba720  name: bhkRagdollLimitsConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20-byte object via MM, runs bhkRefObject ctor, sets vtables, returns it)
 // sub_1410ba720: sets TLS tag 0x32, allocates a 0x20-byte bhkRagdollLimitsConstraint-style object via MM, restores tag.
 // static
+// body: MUDCRAB (leaves/EhContextCreateDerived6.cpp)
 bhkRagdollLimitsConstraint* bhkRagdollLimitsConstraint::Create_1410ba720() {
     SKD_FN(1410ba720);
-    // per-thread TLS slot holding the allocation tag
-    int* tagSlot = (int*)(((char**)__readgsqword(0x58))[(unsigned)(*(int*)&g_tls_index)] + 0x768);  // src: GUESS (medium)
-    TagScope_1410ba720 tag(tagSlot);  // src: GUESS (medium) (RAII restore of the TLS tag)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkConstraint* obj = (bhkConstraint*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct();  // src: GUESS (low)
-        ((void**)obj)[3] = 0;
-        *(void**)obj = bhkConstraint_vftable;
-        ++bhkConstraint_iCount;
-        *(void**)obj = bhkRagdollLimitsConstraint_vftable;
-        ++g_bhkRagdollLimitsConstraint_count;
-    } else {
-        obj = nullptr;
-    }
-    return (bhkRagdollLimitsConstraint*)obj;  // src: GUESS (low)
+    MemTagScope tag(0x32);  // thread-local allocation tag
+    return (bhkRagdollLimitsConstraint*)new NewObject_1410ba720;
 }

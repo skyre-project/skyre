@@ -100,13 +100,16 @@ long long SkyrimScript___A0xa72c052e__DropObjectFunctor::Drop(long long returnVa
 }
 
 // sub_140a43640  name: SkyrimScript::`anonymous namespace'::DropObjectFunctor::Save  // src: LE_MAP (?Save@DropObjectFunctor@?A0xfa5e5c7d@SkyrimScript@@UBE_NAAVBSStorage@@@Z, grow rv6 G3)
+// body: MUDCRAB (unmapped/support/Obja43640.cpp)
 bool SkyrimScript___A0xa72c052e__DropObjectFunctor::Compile(SaveStorageWrapper* ctx /* src: GUESS (low) */) {
     SKD_FN(140a43640);
     // Each stage validates one field of this against ctx; any failure short-circuits to false.
     if (((SkyrimScript__DelayFunctor*)this)->Save(ctx) && sub_1409d1ad0(ctx, (char*)&this->dropperHandle[0]) &&
         sub_1409cf9b0(ctx, this->itemToDropFormID)) {
         unsigned status = BSStream_WriteUInt32(ctx, this->count);  // src: GUESS (low)
-        return status == 0;  // src: GUESS (low)
+        if (status == 0)
+            return true;
+        return false;
     }
     return false;
 }

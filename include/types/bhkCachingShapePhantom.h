@@ -113,7 +113,7 @@ struct bhkCachingShapePhantom : public bhkShapePhantom {
     SKD_METHOD void* DeletingDtor_141096400(long long a2 /* src: GUESS (low) */); // sub_141096400
     SKD_METHOD void** DeletingDtor_141097020(unsigned int flags /* src: GUESS (high) */); // sub_141097020
     static SKD_METHOD bhkCachingShapePhantom* Create_141096440(); // sub_141096440
-    static SKD_METHOD bhkWorldObject* Create_141096ee0(); // sub_141096ee0
+    static __declspec(noinline) bhkWorldObject* Create_141096ee0(); // sub_141096ee0
 };
 
 static_assert(sizeof(bhkCachingShapePhantom) == 0x30, "bhkCachingShapePhantom layout");

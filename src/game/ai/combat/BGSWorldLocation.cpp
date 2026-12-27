@@ -114,9 +114,10 @@ struct Struct_1402a0cf0_pos {
 };
 static_assert(sizeof(Struct_1402a0cf0_pos) == 0x18, "Struct_1402a0cf0_pos layout");
 }
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);
-extern "C" void BSReadWriteLock_LockForRead(void* lock);
-extern "C" void BSReadWriteLock_UnlockForRead(void* p /* src: GUESS (low) */);
+extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key) throw(...);
+extern "C" __declspec(thread) unsigned char bsa2_tlsFlag5d8;  // module TLS +0x5d8
+extern "C" void BSReadWriteLock_LockForRead(void* lock) throw(...);
+extern "C" void BSReadWriteLock_UnlockForRead(void* p /* src: GUESS (low) */) throw(...);
 extern "C" char DAT_1431df4d0[];
 extern "C" unsigned DAT_14369a278;
 namespace {
@@ -244,57 +245,59 @@ float BGSWorldLocation::GetModifiedDistanceSquared(void* a2__p, const float* sca
     return (dy * dy + dx * dx) + dz * dz;
 }
 
+static __forceinline bool HasFormFlag(unsigned flags, unsigned bit) {
+    return ((flags >> bit) & 1) != 0;
+}
+
+// the grid cell a world coordinate falls in: floor division by 4096
+static __forceinline int CellCoordinate(float value) {
+    const float whole = (float)(int)value;
+    return (int)(value - whole >= 0.0f ? whole : whole - 1.0f) >> 12;
+}
+
 // sub_1402a0cf0  name: BGSWorldLocation::FindCellAtPosition  // src: GUESS (confidence: low) (quantizes x/y to 4096-unit grid cells, probes owner hash table under a lock, returns matching cell)
 // sub_1402a0cf0: quantize a1's (x,y) to 4096-unit cells, probe the hash table at obj+0x80 under a lock, and return the match (rejecting it if it is unflagged and TLS byte 0x5d8 is zero).
+// body: MUDCRAB (unmapped/support/FreeFunction_2a0cf0.cpp)
 TESObjectCELL* BGSWorldLocation::FindCellAtPosition() {
     SKD_FN(1402a0cf0);
     Struct_1402a0cf0_pos* pos /* src: GUESS (medium) */ = (Struct_1402a0cf0_pos*)this;
     Struct_1402a0cf0_owner* owner = (Struct_1402a0cf0_owner*)pos->unk10;  // src: GUESS (low)
-    if (!owner)
-        return nullptr;
-    char typeTag = owner->unk1A;  // src: GUESS (medium)
-    if (typeTag == 0x3c)
-        return (TESObjectCELL*)(pos->unk10);
-    if (typeTag != 0x47)
-        return nullptr;
+    if (owner) {
+        if (owner->unk1A == 0x3c)
+            return (TESObjectCELL*)owner;
+        if (owner->unk1A == 0x47) {
+            const int cellX = CellCoordinate(pos->unk00);
+            const int cellY = CellCoordinate(pos->unk04);
+            const unsigned cellKey = ((unsigned)cellX << 16) | (unsigned short)cellY;
 
-    float cellX = (float)(int)pos->unk00;  // src: GUESS (medium)
-    if ((pos->unk00 - cellX) < 0.0f)
-        cellX = cellX - 1.0f;
-    int cellXi = (int)cellX >> 0xc;  // src: GUESS (medium)
-
-    float cellY = (float)(int)pos->unk04;  // src: GUESS (medium)
-    if ((pos->unk04 - cellY) < 0.0f)
-        cellY = cellY - 1.0f;
-    unsigned cellKey = ((unsigned)cellXi << 0x10) | (unsigned short)((int)cellY >> 0xc);  // src: GUESS (medium)
-
-    TESObjectCELL* match = 0;  // src: GUESS (medium)
-    unsigned hash = 0;  // src: GUESS (medium)
-    {
-        LockGuard g((unsigned*)CellMapLock);  // src: GUESS (medium)
-        BSCRC32_CRC_4Bytes(&hash, cellKey);
-        char* buckets = owner->unk80;  // src: GUESS (medium)
-        if (buckets) {
-            unsigned long long idx = (unsigned long long)(owner->unk64 - 1) & (unsigned long long)hash;  // src: GUESS (low)
-            Struct_1402a0cf0_node* node = &((Struct_1402a0cf0_node*)buckets)[idx];  // src: GUESS (low)
-            bool atEnd = node->unk10 == 0;  // src: GUESS (low)
-            while (!atEnd) {
-                if (node->unk00 == cellKey) {
-                    match = (TESObjectCELL*)node->unk08;
-                    break;
+            TESObjectCELL* match = nullptr;
+            {
+                LockGuard g((unsigned*)CellMapLock);  // src: GUESS (medium)
+                unsigned hash;
+                BSCRC32_CRC_4Bytes(&hash, cellKey);
+                Struct_1402a0cf0_node* buckets = (Struct_1402a0cf0_node*)owner->unk80;
+                if (buckets) {
+                    Struct_1402a0cf0_node* node = &buckets[(unsigned long long)(owner->unk64 - 1) & (unsigned long long)hash];
+                    if (node->unk10) {
+                        do {
+                            if (node->unk00 == cellKey) {
+                                match = (TESObjectCELL*)node->unk08;
+                                break;
+                            }
+                            node = (Struct_1402a0cf0_node*)node->unk10;
+                        } while ((char*)node != owner->unk70);
+                    }
                 }
-                node = (Struct_1402a0cf0_node*)node->unk10;
-                atEnd = (char*)node == owner->unk70;
             }
+
+            if (match && !HasFormFlag(match->formFlags, 3)) {
+                if (!bsa2_tlsFlag5d8)
+                    match = nullptr;
+            }
+            return match;
         }
     }
-
-    if (match && (match->formFlags & 8) == 0) {
-        ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        if (!tls->unk5D8)
-            return nullptr;
-    }
-    return match;  // src: GUESS (low)
+    return nullptr;
 }
 
 // sub_1402a0e90  name: BGSWorldLocation::IsLocationLoaded  // src: FO4_PDB (BGSWorldLocation::IsLocationLoaded, exact hash of the masked bytes, unique on both sides)

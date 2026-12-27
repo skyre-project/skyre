@@ -23,7 +23,7 @@ struct SkyrimScript___A0xa72c052e__ResetFunctor {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long* Reset(unsigned long long* result /* src: GUESS (low) */); // sub_140a44130
     SKD_METHOD bool sub_140a443e0(void* other /* src: GUESS (low) */); // sub_140a443e0
-    SKD_METHOD unsigned int Matches(void* a2);          // sub_140a44440
+    SKD_METHOD bool Matches(void* a2);          // sub_140a44440
     SKD_METHOD SkyrimScript___A0xa72c052e__ResetFunctor* sub_140a51360(char flags /* src: GUESS (medium) */); // sub_140a51360
 };
 

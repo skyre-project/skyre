@@ -70,7 +70,7 @@ struct BGSProcedureUseMagic : public BGSProcedureTyped {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long InitExecState(long long** arContext /* name src: FO4_PDB */);        // sub_14048edf0
-    SKD_METHOD __int64 InitActorLocation(Struct_14048ef20* arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */); // sub_14048ef20
+    SKD_METHOD void InitActorLocation(Struct_14048ef20* arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */); // sub_14048ef20
     SKD_METHOD void Process(long long* arContext /* name src: FO4_PDB */);          // sub_14048efa0
     SKD_METHOD BGSProcedureUseMagic* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140490fe0
     SKD_METHOD void ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high) */);   // sub_14048f1d0

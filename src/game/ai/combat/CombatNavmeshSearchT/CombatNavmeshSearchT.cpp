@@ -2474,11 +2474,10 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyRetreat(cha
 
 // sub_14088acc0  name: CombatNavmeshSearchT<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>::GetSearchPolicy  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatNavmeshSearch; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_14088acc0: if sub_140861130() == a2 and a1 != 0, return a1 + 0x1F8; else 0.
+// body: MUDCRAB (leaves/TypeCheckedCast.cpp)
 __int64 CombatNavmeshSearchT::GetSearchPolicy_CombatPathingGoalPolicyRetreat(int expected /* src: GUESS (medium) */) {
     SKD_FN(14088acc0);
-    if (CombatNavmeshSearch_GetSearchPolicy() != (unsigned)expected)
-        return 0;
-    return this ? (__int64)this + 0x1F8 : 0;
+    return CombatNavmeshSearch_GetSearchPolicy() == (unsigned)expected ? (this ? (__int64)this + 0x1F8 : 0) : 0;
 }
 
 // sub_14088ad10  name: CombatNavmeshSearchT<CombatPathingGoalPolicyStandard,CombatPathingSearchPolicyStandard>::GetSearchPolicy  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatNavmeshSearch; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
@@ -2685,12 +2684,11 @@ __int64 CombatNavmeshSearchT::GetGoalPolicy_CombatPathingGoalPolicyFindAttackLoc
 
 // sub_14088fbb0  name: CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>::GetSearchPolicy  // src: LE_MAP (?GetSearchPolicy@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@UAEPAVCombatPathingSearchPolicy@@I@Z, matched by vtable slot 0x7 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@)
 // sub_14088fbb0: returns a1+0x238 if sub_140861130() == a2 and a1 != 0, else 0.
+// body: MUDCRAB (leaves/TypeCheckedCast.cpp)
 long long CombatNavmeshSearchT::GetSearchPolicy_CombatPathingGoalPolicyFindAttackLocation(int expected /* src: GUESS (medium) */) {
     SKD_FN(14088fbb0);
     // Bail out unless the global value matches the requested one.
-    if (CombatNavmeshSearch_GetSearchPolicy() != (unsigned)expected)
-        return 0;
-    return this ? (long long)this + 0x238 : 0;
+    return CombatNavmeshSearch_GetSearchPolicy() == (unsigned)expected ? (this ? (long long)this + 0x238 : 0) : 0;
 }
 
 // sub_14088fc00  name: CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>::GetNodeConnections  // src: LE_MAP (?GetNodeConnections@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@MAE_NPBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@AAV?$BSTSmallArray@PAV?$AStarNode@UBSFas..., matched by vtable slot 0x1 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@)
@@ -5217,14 +5215,10 @@ char* CombatNavmeshSearchT::GetGoalPolicy_CombatPathingGoalPolicySearch(unsigned
 }
 
 // sub_1408cb0e0  name: CombatNavmeshSearchT<CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>::GetSearchPolicy  // src: LE_MAP (?GetSearchPolicy@?$CombatNavmeshSearchT@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@@@UAEPAVCombatPathingSearchPolicy@@I@Z, matched by vtable slot 0x7 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@)
+// body: MUDCRAB (leaves/TypeCheckedCast.cpp)
 long long CombatNavmeshSearchT::GetSearchPolicy_CombatPathingGoalPolicySearch(int expectedValue /* src: GUESS (low) */) {
     SKD_FN(1408cb0e0);
-    s64 subobject = (long long)this + 0x230;  // src: GUESS (low) (fixed offset into this)
-    if (CombatNavmeshSearch_GetSearchPolicy() != (unsigned)expectedValue)
-        return 0;
-    if (!this)
-        return 0;
-    return subobject;  // src: GUESS (low)
+    return CombatNavmeshSearch_GetSearchPolicy() == (unsigned)expectedValue ? (this ? (long long)this + 0x230 : 0) : 0;
 }
 
 // sub_1408cb130  name: CombatNavmeshSearchT<CombatPathingGoalPolicySearch,CombatPathingSearchPolicyStandard>::GetNodeConnections  // src: LE_MAP (?GetNodeConnections@?$CombatNavmeshSearchT@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@@@MAE_NPBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@AAV?$BSTSmallArray@PAV?$AStarNode@UBSFastNavmeshTriL..., matched by vtable slot 0x1 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicySearch@@VCombatPathingSearchPolicyStandard@@)

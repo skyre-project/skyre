@@ -212,19 +212,27 @@ MovementHandlerAgentDirectControl* MovementHandlerAgentDirectControl::Construct_
     return this;
 }
 
+namespace {
+struct Point {
+    float x, y, z;
+    __forceinline void Set(const float& newX, const float& newY, const float& newZ) {
+        x = newX;
+        y = newY;
+        z = newZ;
+    }
+};
+}
+
 // sub_1407a2a70  name: MovementHandlerAgentDirectControl::Init  // src: LE_MAP (?Init@MovementHandlerAgentDirectControl@@UAEXAAVBSPathingStreamRead@@@Z, matched by vtable slot 0x7 of MovementHandlerAgentDirectControl)
 // sub_1407a2a70: refresh cached float fields (+0x2c,+0x30,+0x34,+0x38) of self via object at self+0x10.
+// body: MUDCRAB (skyrim/ai/movement/MovementHandlerAgentDirectControl_7a2a70.cpp)
 void MovementHandlerAgentDirectControl::RefreshCachedAgentState() {
     SKD_FN(1407a2a70);
     // this+0x10 is an object of unknown class; its vtable slots are called directly
     this->movementState->DoGetMovementRotation((clib::NiPoint3*)&this->stateMovementDirectionEulerX);
-    this->movementState->DoGetMovementSpeed();
-    float f = this->movementState->DoGetMovementSpeed();  // src: GUESS (low)
-    this->stateMovementSpeedMult = IMovementState_NormalizeSpeed((void*)this->movementState, f);
-    this->stateMovementRotationSpeedMult.x = NiPoint3_ZERO;
-    this->stateMovementRotationSpeedMult.y = g_HighProcessData_ctor_float;
-    float g = this->movementState->DoGetRotationSpeed();  // src: GUESS (low)
-    this->stateMovementRotationSpeedMult.z = IMovementState_NormalizeRotationSpeed((void*)this->movementState, g);  // retail: xmm1 = vfunc +0x30 result
+    this->stateMovementSpeedMult = IMovementState_NormalizeSpeed((void*)this->movementState, this->movementState->DoGetMovementSpeed());
+    ((Point*)&this->stateMovementRotationSpeedMult)->Set(NiPoint3_ZERO, g_HighProcessData_ctor_float, g_HighProcessData_ctor_float_2);
+    this->stateMovementRotationSpeedMult.z = IMovementState_NormalizeRotationSpeed((void*)this->movementState, this->movementState->DoGetRotationSpeed());
 }
 
 // sub_1407a2bc0  name: MovementHandlerAgentDirectControl::UpdateSmallDelta  // src: LE_MAP (?UpdateSmallDelta@MovementHandlerAgentDirectControl@@UAEXAAUMovementHandlerAgentUpdateDataSmallDelta@@@Z, matched by vtable slot 0x2 of MovementHandlerAgentDirectControl (+0x18))

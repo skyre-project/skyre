@@ -97,7 +97,7 @@ struct ImageSpaceManager {
     SKD_METHOD long long ValidateResourceId(long long key /* src: GUESS (low) */, int expected /* src: GUESS (medium) */); // sub_1414edfd0
     SKD_METHOD void RenderShapeWithBoundResources(ImageSpaceEffect* imageSpaceEffect /* src: GUESS (high) */, unsigned int argA /* src: GUESS (low) */, unsigned int argB /* src: GUESS (low) */, void* paramBlock__p); // sub_1414ee2b0
     SKD_METHOD void BindSlotsAndInvokeTarget(ImageSpaceEffect* target /* src: GUESS (high) */, int slotA /* src: GUESS (low) */, int slotB /* src: GUESS (low) */, int slotC /* src: GUESS (low) */, __int64 arg /* src: GUESS (low) */); // sub_1414ee400
-    SKD_METHOD void BSGraphics_BindTargetAndRender(unsigned int index /* src: GUESS (medium) */, NiSourceTexture* value /* src: GUESS (low) */, int flag /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */); // sub_1414ee590
+    __declspec(noinline) void BSGraphics_BindTargetAndRender(unsigned int index /* src: GUESS (medium) */, NiSourceTexture* value /* src: GUESS (low) */, int flag /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */); // sub_1414ee590
     SKD_METHOD void BindAndDispatchTarget(unsigned int index /* src: GUESS (medium) */, void* src1__p, void* src2__p, int value /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */); // sub_1414ee6d0
     static SKD_METHOD void GetDepthOfFieldParamsFromPoint(const float* pos /* src: GUESS (medium) */, float* outDist /* src: GUESS (medium) */); // sub_1414eed40
     SKD_METHOD void ApplyModData(void* b);              // sub_1414eece0

@@ -119,7 +119,7 @@ struct bhkSpringAction : public bhkBinaryAction {
     SKD_METHOD bhkSpringAction* Create(void* context /* src: GUESS (low) */); // sub_1410c0b80
     SKD_METHOD __int64 CopyMembers(bhkSerializable* ctx /* src: GUESS (low) */, void* settings /* src: GUESS (low) */);      // sub_1410c0c60
     SKD_METHOD void* GetOrCreateSpringData(bool* wasNull /* src: GUESS (high) */); // sub_1410c0ce0
-    SKD_METHOD void KillCinfo(bool doFree /* src: GUESS (medium) */);  // sub_1410c0df0
+    __declspec(noinline) void KillCinfo(bool doFree /* src: GUESS (medium) */);  // sub_1410c0df0
     SKD_METHOD long long Init_1410c0ea0(char* data /* src: GUESS (low) */);       // sub_1410c0ea0
     SKD_METHOD long long SwapDataEndian(NiStream* input /* src: GUESS (low) */); // sub_1410c0ff0
     SKD_METHOD __int64 ByteSwapStreamData(NiStream* stream /* src: GUESS (medium) */); // sub_1410c1090

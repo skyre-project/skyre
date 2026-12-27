@@ -121,8 +121,8 @@ struct NiPSysAirFieldModifier : public NiPSysFieldModifier {
     SKD_METHOD NiPSysAirFieldModifier* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140fa5ed0
     SKD_METHOD long long CopyMembers(NiPSysAirFieldModifier* pkDest /* name src: FO4_PDB */, long long kCloning /* name src: FO4_PDB */);          // sub_140fa4a70
     SKD_METHOD void SetDirection(float* kDirection /* name src: FO4_PDB */); // sub_140fa5f20
-    static SKD_METHOD NiPSysAirFieldModifier* CreateObject(); // sub_140fa4e50
-    static SKD_METHOD NiPSysAirFieldModifier* Create(); // sub_140fa5e40
+    static __declspec(noinline) NiPSysAirFieldModifier* CreateObject(); // sub_140fa4e50
+    static __declspec(noinline) NiPSysAirFieldModifier* Create(); // sub_140fa5e40
 };
 
 static_assert(sizeof(NiPSysAirFieldModifier) == 0x88, "NiPSysAirFieldModifier layout");

@@ -233,7 +233,7 @@ __forceinline unsigned int GetHandle(char* self /* src: GUESS (medium) */) {
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct TESObjectREFR;
-extern "C" TESObjectREFR* TESObjectREFR_GetLinkedRef(TESObjectREFR*, void*);  // 140302050
+extern "C" TESObjectREFR* TESObjectREFR_GetLinkedRef(TESObjectREFR*, void*) throw(...);  // 140302050
 
 // sub_1407bc0f0  name: PatrolActorPackageData::PatrolActorPackageData  // src: LE_MAP (??0PatrolActorPackageData@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1407bc0f0 -- PatrolActorPackageData constructor.
@@ -762,24 +762,44 @@ bool PatrolActorPackageData::QHasPatrolPoints() {
     return this->references.size != 0;
 }
 
+namespace {
+// Holds a reference to an object for the length of a scope.
+struct ScopedRefrPtr {
+    TESObjectREFR* ref;
+    __forceinline ScopedRefrPtr() : ref(nullptr) {}
+    __forceinline ~ScopedRefrPtr() {
+        if (ref)
+            Ref28 last((char*)ref);
+    }
+    __forceinline void operator=(TESObjectREFR* other) {
+        if (ref != other) {
+            if (other)
+                _InterlockedIncrement((volatile long*)&other->_refCount);
+            if (ref)
+                Ref28 last((char*)ref);
+            ref = other;
+        }
+    }
+};
+}
+
 // sub_1407bcb10  name: PatrolActorPackageData::GetInitialReferenceForSetup  // src: FO4_PDB (PatrolActorPackageData::GetInitialReferenceForSetup, tufill sim 0.77)
 // sub_1407bcb10 -- out = handle of the object resolved from b->+0x38 (sub_1404a3550) or, failing that, from a
 // (sub_140302050); the temporary reference is released. Returns out.
 // static
+// body: MUDCRAB (skyrim/ai/FreeFunction_7bcb10.cpp)
 unsigned* PatrolActorPackageData::GetInitialReferenceForSetup(unsigned* out /* src: GUESS (high) */, TESObjectREFR* apActor /* name src: FO4_PDB */, TESPackage* apPack /* name src: FO4_PDB */) {
     SKD_FN(1407bcb10);
-    Ref28 objRef(0);  // src: GUESS (low) holds the temporary reference, released on return
+    ScopedRefrPtr place;
     *out = 0;
-    TESObjectREFR* obj;  // src: GUESS (medium) [retyped obj -> TESObjectREFR: GUESS (confidence: low), read off the code]
-    // packLoc is read as a raw 8-byte value because the resolver takes a long long
-    if (apPack->packLoc == nullptr || (obj = (TESObjectREFR*)apPack->packLoc->GetLocReference()) == 0)
-        obj = TESObjectREFR_GetLinkedRef(apActor, 0);
-    if (obj != 0) {
-        _InterlockedIncrement((volatile long*)&obj->_refCount);
-        objRef.p = (char*)obj;
+    if (apPack->packLoc)
+        place = (TESObjectREFR*)apPack->packLoc->GetLocReference();
+    if (!place.ref)
+        place = TESObjectREFR_GetLinkedRef(apActor, 0);
+    if (place.ref) {
         char handleBuf[8];  // src: GUESS (low)
-        unsigned* handle = obj->GetHandle((unsigned*)handleBuf);  // src: GUESS (medium)
-        *out = *handle;
+        unsigned handle;
+        *out = *place.ref->GetHandle(&handle);
     }
     return out;
 }

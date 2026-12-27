@@ -85,7 +85,7 @@ struct BSScript__IVirtualMachine : public BSIntrusiveRefCounted {
     virtual bool IsCompletelyFrozen();                  // slot 007
     virtual bool RegisterObjectType(uint32_t typeID, const char* className); // slot 008
     virtual bool GetScriptObjectType1(void* className, void* outTypeInfoPtr); // slot 009
-    virtual bool GetScriptObjectType2(uint32_t typeID, void* outTypeInfoPtr); // slot 00A
+    virtual bool GetScriptObjectType2(uint32_t typeID, void* outTypeInfoPtr) throw(...); // slot 00A
     virtual bool GetScriptObjectTypeNoLoad1(void* className, void* typeInfoPtr); // slot 00B
     virtual bool GetScriptObjectTypeNoLoad2(uint32_t typeID, void* outTypeInfoPtr); // slot 00C
     virtual bool GetTypeIDForScriptObject(void* className, void* typeID); // slot 00D

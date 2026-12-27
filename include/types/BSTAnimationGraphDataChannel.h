@@ -57,7 +57,7 @@ struct BSTAnimationGraphDataChannel {
     SKD_METHOD unsigned int PollChannelUpdateImpl_Actor_Float_ActorLeftWeaponSpeedChannel(unsigned char flag /* src: GUESS (low) */); // sub_1406c0750
     SKD_METHOD unsigned long long PollChannelUpdateImpl_Actor_Float_ActorPitchChannel(unsigned char flag /* src: GUESS (low) */); // sub_1406c07a0
     SKD_METHOD unsigned int PollChannelUpdateImpl_Actor_Float_ActorPitchDeltaChannel(unsigned char mode /* src: GUESS (low) */); // sub_1406c07f0
-    SKD_METHOD unsigned __int64 PollChannelUpdateImpl_Actor_Float_ActorRollChannel(unsigned char flag /* src: GUESS (low) */); // sub_1406c0840
+    SKD_METHOD void PollChannelUpdateImpl_Actor_Float_ActorRollChannel(unsigned char flag /* src: GUESS (low) */); // sub_1406c0840
     SKD_METHOD unsigned int PollChannelUpdateImpl_Actor_Float_ActorSpeedChannel(unsigned char flag /* src: GUESS (low) */); // sub_1406c0890
     SKD_METHOD unsigned int PollChannelUpdateImpl_Actor_Float_ActorTargetSpeedChannel(unsigned char flag /* src: GUESS (low) */); // sub_1406c08e0
     SKD_METHOD unsigned int PollChannelUpdateImpl_Actor_Float_ActorTimeDeltaChannel(unsigned char flag /* src: GUESS (low) */); // sub_1406c0930

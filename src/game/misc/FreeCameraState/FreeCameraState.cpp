@@ -158,13 +158,20 @@ __forceinline clib::NiMatrix3 TurnAboutZ(const clib::NiMatrix3& matrix, const Si
 
 }
 
+namespace {
+struct StateBase {
+    virtual void unk();
+    char unk08[0x18];
+};
+struct HandlerState : StateBase, PlayerInputHandler {};
+}
+
 // sub_1408f5e30  name: FreeCameraState::Begin  // src: COMMONLIB (vtable slot 0x1: void Begin() override)
 // sub_1408f5e30: resets float globals and tail-calls sub_140cefba0 with (0xFFFFFFFF, 0x80000000).
 void FreeCameraState::Begin() {
     SKD_FN(1408f5e30);
-    PlayerInputHandler* inputHandler = (PlayerInputHandler*)((Struct_1408f5e30_this*)this)->unk20;  // src: GUESS (low) (points at the embedded PlayerInputHandler vftable slot)
-    if (!this)
-        inputHandler = 0;
+    // the state is also an input handler, at +0x20
+    PlayerInputHandler* inputHandler = static_cast<PlayerInputHandler*>(static_cast<HandlerState*>((void*)this));
     PlayerControls_RegisterHandler((char*)PlayerControls_pInstance, (char*)inputHandler, 0);
     // rotate the saved float globals and clear the last one
     g_FreeCameraState_float = fTriggerDeadzone_Controls;

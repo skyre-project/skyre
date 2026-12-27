@@ -142,11 +142,11 @@ void* bhkBvTreeShape::GetChildShape() {
 // sub_141089f30: calls two helpers, then vfunc+0x178 into a stack out-buffer and zeroes result+8.
 void bhkBvTreeShape::LoadBinary(NiStream* arg /* src: GUESS (low) */) {
     SKD_FN(141089f30);
-    char outBuf[16];  // src: GUESS (low) out-buffer passed to vfunc
+    bool owned;  // out flag of CreateCinfo
     NiStream_ReadLinkID((char*)arg);
     this->bhkShape::LoadBinary(arg);  // bhkShape::LoadBinary
-    // vfunc slot 0x2F (+0x178) fills outBuf and returns the object to post-process
-    Struct_141089f30_result* result = (Struct_141089f30_result*)this->CreateCinfo((bool*)outBuf);  // src: GUESS (medium) vfunc return value
+    // vfunc slot 0x2F (+0x178) fills the flag and returns the object to post-process
+    Struct_141089f30_result* result = (Struct_141089f30_result*)this->CreateCinfo(&owned);  // src: GUESS (medium) vfunc return value
     // clear the field at +8 of the returned object
     result->unk08 = 0;
     return;

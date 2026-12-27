@@ -7,7 +7,7 @@ namespace {
 // Struct_1404e2fd0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404e2fd0_table {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
@@ -31,30 +31,29 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1404e2fd0  name: PathingNumericIDVisitor::FixupNumericID  // src: FO4_PDB (PathingNumericIDVisitor::FixupNumericID, vtable sim 0.89)
 // Hash-table lookup: resolves *key through bucket chain, writes value back to *key, returns node.
-long long PathingNumericIDVisitor::LookupMappedID(unsigned int* arInOutID /* name src: FO4_PDB */) {
+// body: MUDCRAB (skyrim_shared/pathfinding/PathingNumericIDVisitor_4e2fd0.cpp)
+void PathingNumericIDVisitor::LookupMappedID(unsigned int* arInOutID /* name src: FO4_PDB */) {
     SKD_FN(1404e2fd0);
-    unsigned int outValue = *arInOutID;  // src: GUESS (medium) starts as key, replaced by found value
-    Struct_1404e2fd0_table* table = (Struct_1404e2fd0_table*)this->checkinIDRemap;  // src: GUESS (medium) hash table header
-    unsigned int hash;  // src: GUESS (high) filled by sub_140ce2570
-    Struct_1404e2fd0_node* node;  // src: GUESS (medium) current chain node
-    BSCRC32_CRC_4Bytes(&hash, *arInOutID);
+    unsigned int newID = *arInOutID;  // src: GUESS (medium) starts as key, replaced by found value
+    const Struct_1404e2fd0_table* table = (const Struct_1404e2fd0_table*)this->checkinIDRemap;  // src: GUESS (medium) hash table header
+    unsigned int hash;
+    BSCRC32_CRC_4Bytes(&hash, newID);
     char* buckets = (char*)table->unk28;  // src: GUESS (low)
     if (buckets) {
-        node = (Struct_1404e2fd0_node*)(buckets + 0x10 * (hash & (unsigned)(table->unk0C - 1)));
+        const Struct_1404e2fd0_node* node = &((const Struct_1404e2fd0_node*)buckets)[hash & (table->unk0C - 1)];  // src: GUESS (medium)
         if (node->unk08) {
-            while (node->unk00 != *arInOutID) {
-                node = (Struct_1404e2fd0_node*)node->unk08;
-                // end-of-chain sentinel reached: no match, return it with the original value
-                if ((char*)node == (char*)table->unk18) {
-                    *arInOutID = outValue;
-                    return (long long)node;
+            bool found = false;
+            do {
+                if (node->unk00 == *arInOutID) {
+                    newID = node->unk04;
+                    found = true;
+                } else {
+                    node = (const Struct_1404e2fd0_node*)node->unk08;
                 }
-            }
-            outValue = node->unk04;
+            } while (!found && (const char*)node != (const char*)table->unk18);
         }
     }
-    *arInOutID = outValue;
-    return (long long)node;
+    *arInOutID = newID;
 }
 
 // sub_1404e30a0  name: PathingNumericIDVisitor::`scalar deleting destructor'  // src: FO4_PDB (PathingNumericIDVisitor::`scalar deleting destructor', vtable sim 0.73)

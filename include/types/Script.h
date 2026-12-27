@@ -200,7 +200,7 @@ struct Script : public TESForm {
     static SKD_METHOD char GetSittingConditionFunction(TESForm* self_140331cf0, __int64 unusedA2 /* src: GUESS (low) */, __int64 unusedA3 /* src: GUESS (low) */, double* outMarkerBits /* src: GUESS (medium) */); // sub_140331cf0
     static SKD_METHOD char IsBleedingOutConditionFunction(TESForm* self_140332a40, void* unusedArg2__p, void* unusedArg3__p, double* outValue /* src: GUESS (medium) */); // sub_140332a40
     static SKD_METHOD char GetInFactionConditionFunction(TESForm* self_1403339f0, TESFaction* factionForm /* src: GUESS (medium) */, void* unusedArg__p, double* outResult /* src: GUESS (medium) */); // sub_1403339f0
-    static SKD_METHOD char IsWeaponMagicOutConditionFunction(TESForm* self_140334930, void* unused1__p, void* unused2__p, double* outBits /* src: GUESS (medium) */); // sub_140334930
+    static SKD_METHOD bool IsWeaponMagicOutConditionFunction(TESForm* self_140334930, void* unused1__p, void* unused2__p, double* outBits /* src: GUESS (medium) */); // sub_140334930
     static SKD_METHOD char GetKnockStateEnumConditionFunction(TESForm* self_140334ee0, void* arg2__p, void* arg3__p, double* outKnockState /* src: GUESS (medium) */); // sub_140334ee0
     static SKD_METHOD char GetAttackStateConditionFunction(TESForm* self_140334f70, void* unusedA2__p, void* unusedA3__p, double* outValue /* src: GUESS (medium) */); // sub_140334f70
     static SKD_METHOD char GetWeaponAnimTypeConditionFunction(TESForm* self_140334ff0, void* param2__p, void* param3__p, double* outValue /* src: GUESS (medium) */); // sub_140334ff0

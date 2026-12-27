@@ -11,7 +11,7 @@ struct BitReader {
 
     __forceinline void Skip(uint64_t bits) {
         uint64_t end = bit + bits;
-        word += end >> 6;
+        word += (int64_t)end >> 6;
         bit = end & 63;
     }
 };
@@ -28,50 +28,63 @@ using ReadOperand = void (*)(BitReader* reader, unsigned bits, unsigned otherBit
 constexpr unsigned kOpcodeBits = 6;
 constexpr unsigned kArgumentCountBits = 9;
 
-enum Opcode : unsigned {
-    kJump = 0x14,
-    kJumpIfTrue = 0x15,
-    kJumpIfFalse = 0x16,
-    kCallMethod = 0x17,
-    kCallParent = 0x18,
-    kCallStatic = 0x19,
-    kNumOpcodes = 0x24,
-};
-
-// The number of operands; calls have their arguments besides.
-constexpr uint8_t kNumOperands[kNumOpcodes] = {
-    0, 3, 3, 3, 3, 3, 3, 3, 3, 3,       // 00  nothing, arithmetic
-    2, 2, 2, 2, 2,                      // 0A  not, negate, assign, cast
-    3, 3, 3, 3, 3,                      // 0F  compare
-    0, 1, 1,                            // 14  jump
-    3, 2, 3, 1,                         // 17  call, return
-    3, 3, 3,                            // 1B  join strings, get and set a property
-    2, 2, 3, 3, 4, 4,                   // 1E  arrays
+// kinds: 0 nothing; 1-9 arithmetic; 10-14 not, negate, assign, cast; 15-19 compare; 20-22 jumps; 23-25 calls
+// (method, parent, static); 26 return; 27-29 join strings, get and set a property; 30-35 arrays
+enum Opcode : int {
+    kCallParent = 24,
 };
 
 }  // namespace
 
 extern "C" unsigned long long BitReader_ReadBits(void* reader, unsigned long long bits);  // 1414a3ab0: reads a number
 
-static __forceinline unsigned ReadOpcode(BitReader* reader) {
-    uint64_t bits = reader->word[0] >> reader->bit;
-    if (reader->bit + kOpcodeBits > 64)
-        bits += reader->word[1] << (64 - reader->bit);
-    reader->Skip(kOpcodeBits);
-    return (unsigned)bits & ((1 << kOpcodeBits) - 1);
+static __forceinline uint64_t ReadOpcode(BitReader* reader, uint64_t bits) {
+    uint64_t end = reader->bit + bits;
+    uint64_t value = *reader->word >> reader->bit;
+    if (end > 64)
+        value += reader->word[1] << (64 - reader->bit);
+    const uint64_t* next = reader->word + (end >> 6);
+    reader->bit = end & 63;
+    reader->word = next;
+    return value & 63;
 }
 
-extern "C" bool sub_1414a37d0(const InstructionStream* self, BitReader* reader, ReadOperand readOperand) {
-    unsigned opcode = ReadOpcode(reader);
-    if (opcode >= kNumOpcodes)
-        return false;
-    bool isCall = opcode == kCallMethod || opcode == kCallParent || opcode == kCallStatic;
-    uint64_t numArguments = isCall ? BitReader_ReadBits(reader, kArgumentCountBits) : 0;
-    for (unsigned i = 0; i < kNumOperands[opcode]; ++i)
-        readOperand(reader, self->unk6, self->unk7);
-    for (unsigned i = 0; i < numArguments; ++i)
-        readOperand(reader, self->unk6, self->unk7);
-    if (opcode == kJump || opcode == kJumpIfTrue || opcode == kJumpIfFalse)
-        reader->Skip(self->jumpTargetBits);
-    return true;
+// body: MUDCRAB (unmapped/support/PackedInstructionStream_14a37d0.cpp)
+extern "C" bool sub_1414a37d0(const InstructionStream* self, BitReader& reader, ReadOperand readOperand) {
+    bool ok = true;
+    int opcode = (int)ReadOpcode(&reader, kOpcodeBits);
+    switch (opcode) {
+    case 34: case 35:
+        readOperand(&reader, self->unk6, self->unk7);
+    case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9:
+    case 15: case 16: case 17: case 18: case 19: case 27: case 28: case 29: case 32: case 33:
+        readOperand(&reader, self->unk6, self->unk7);
+    case 10: case 11: case 12: case 13: case 14: case 30: case 31:
+        readOperand(&reader, self->unk6, self->unk7);
+    case 26:
+        readOperand(&reader, self->unk6, self->unk7);
+    case 0:
+        break;
+    case 20:
+        reader.Skip(self->jumpTargetBits);
+        break;
+    case 21: case 22:
+        readOperand(&reader, self->unk6, self->unk7);
+        reader.Skip(self->jumpTargetBits);
+        break;
+    case 23: case 24: case 25: {
+        uint64_t numArguments = BitReader_ReadBits(&reader, kArgumentCountBits);
+        if (opcode != kCallParent)
+            readOperand(&reader, self->unk6, self->unk7);
+        readOperand(&reader, self->unk6, self->unk7);
+        readOperand(&reader, self->unk6, self->unk7);
+        for (unsigned i = 0; i < numArguments; ++i)
+            readOperand(&reader, self->unk6, self->unk7);
+        break;
+    }
+    default:
+        ok = false;
+        break;
+    }
+    return ok;
 }

@@ -20,7 +20,7 @@ struct BSShaderUtil {
     static SKD_METHOD void SetWeaponBloodAmount(NiObject* self, float normalized /* src: GUESS (medium) */); // sub_1415153e0
     static SKD_METHOD unsigned long long SetEditorAlphaTestRef(NiObject* self_141515430, unsigned short value /* src: GUESS (low) */); // sub_141515430
     static SKD_METHOD char** InitSDM();                 // sub_141514b00
-    static SKD_METHOD int GetMultiBoundVisibleAgainstActiveOccluders(void* eye__p, NiCullingProcess* process /* src: GUESS (medium) */, BSMultiBoundAABB* bound /* src: GUESS (medium) */); // sub_141514e70
+    static SKD_METHOD bool GetMultiBoundVisibleAgainstActiveOccluders(void* eye__p, NiCullingProcess* process /* src: GUESS (medium) */, BSMultiBoundAABB* bound /* src: GUESS (medium) */); // sub_141514e70
     static SKD_METHOD void* FindBloodDecalGeometry(void* obj__p); // sub_1415153b0
     static SKD_METHOD void GenerateModelSpaceFromWorldSpaceVector(const float* inVec /* src: GUESS (medium) */, const float* matrix /* src: GUESS (medium) */, float* outVec /* src: GUESS (medium) */); // sub_141515490
     static SKD_METHOD void* GenerateWorldSpaceProjectionFromWorldSpaceVector(const float* dir /* src: GUESS (medium) */, const float* xform /* src: GUESS (medium) */, void* out__p); // sub_141515570

@@ -10,15 +10,15 @@ extern "C" void* std_vector_ctor_1cc90(void* out, const void* src);  // 14011cc9
 extern "C" void CollectAndReportEntryNames(unsigned int n, void* p);  // 1415c17a0
 extern "C" unsigned long long sub_1415ee420(const void* self, int v, long long, char f);
 
-extern "C" unsigned long long sub_141604920(Options* self /* src: GUESS (high) */) {
-    unsigned long long buf[5];  // src: GUESS (low)
-    Opaque_141604920_ret* ret = (Opaque_141604920_ret*)std_vector_ctor_1cc90(buf, &self->unk68);  // src: GUESS (low)
-    CollectAndReportEntryNames(0x18, ret);
+
+// body: MUDCRAB (skyrim/interface/Options_1604920.cpp)
+extern "C" void sub_141604920(Options* self /* src: GUESS (high) */) {
+    {
+        unsigned long long names[3];  // a copy of the name array
+        CollectAndReportEntryNames(0x18, std_vector_ctor_1cc90(names, &self->unk68));
+    }
     OptionsValueList* vec = self->unk60;  // src: GUESS (medium)
-    char* begin = (char*)vec->data;  // src: GUESS (medium)
-    // Element count: byte span of the vector divided by sizeof(unsigned int).
-    unsigned long long count = ((long long)vec->count - (long long)vec->data) >> 2;  // src: GUESS (medium)
-    if (count <= 1)
-        return sub_1415ee420(vec, 0u, 0, true);
-    return sub_1415ee420(vec, *(unsigned int*)(begin + count * 4 - 8), 0, true);
+    // the value before the last one, or 0 when the vector has fewer than two
+    const unsigned long long count = ((long long)vec->count - (long long)vec->data) >> 2;  // src: GUESS (medium)
+    sub_1415ee420(vec, count > 1 ? ((unsigned int*)vec->data)[count - 2] : 0u, 0, true);
 }

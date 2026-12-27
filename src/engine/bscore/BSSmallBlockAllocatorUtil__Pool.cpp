@@ -165,6 +165,25 @@ u64* BSSmallBlockAllocatorUtil__Pool::AllocateFromPage(void* page__p) {
     return blk;
 }
 
+namespace {
+// a page of the pool: ring links, free-block chain, capacity and free count
+struct BlockPage_140ce9510 {
+    BlockPage_140ce9510* next;      // 00
+    BlockPage_140ce9510* previous;  // 08
+    u64* freeList;                  // 10
+    unsigned short capacity;        // 18
+    unsigned short freeCount;       // 1A
+};
+// the pool: head and tail of the page ring and its counters
+struct BlockPool_140ce9510 {
+    BlockPage_140ce9510* head;  // 00
+    BlockPage_140ce9510* tail;  // 08
+    int usedBlocks;             // 10
+    int freeBlocks;             // 14
+    int bytes;                  // 18
+};
+}
+
 // sub_140ce9510  name: BSSmallBlockAllocatorUtil::Pool::DeallocateToPage  // src: FO4_PDB (?DeallocateToPage@Pool@BSSmallBlockAllocatorUtil@@QEAA_NPEAUBlockPage@2@PEAX@Z, best candidate within its source file (tools: small pool), confidence: medium: score 10.2, 2.2 above the next one)
 // sub_140ce9510 -- small-block pool: return one block `blk` to its page `page`.
 // Pool (a1): +0 head page of a circular list, +8 tail/cursor page, +0x10 / +0x14 / +0x18
@@ -174,57 +193,53 @@ u64* BSSmallBlockAllocatorUtil__Pool::AllocateFromPage(void* page__p) {
 // If the page now has exactly one free block and is not already the head, it is re-queued at
 // the head of the list (accounting removed/re-added) and 0 is returned. Otherwise returns
 // whether the page is now completely free (free count == capacity).
+// body: MUDCRAB (unmapped/support/ItemRing_ce9510.cpp)
 bool BSSmallBlockAllocatorUtil__Pool::DeallocateToPage(void* page__p, u64* blk) {
     SKD_FN(140ce9510);
-    u64* pool = (u64*)this;
-    Struct_140ce9510_page* page = (Struct_140ce9510_page*)page__p;
-    *blk = (u64)page->unk10;
-    ++page->unk1A;
-    page->unk10 = blk;
-    unsigned int* counters = (unsigned int*)pool;  // src: GUESS (medium) pool accounting counters at +0x10..+0x18
-    unsigned int usedBefore = counters[4];  // src: GUESS (medium) used-block count before this free
-    unsigned int freeBefore = counters[5] - 1;  // src: GUESS (medium) free-block count after this free
-    counters[5] = freeBefore;
-    unsigned int usedNow = usedBefore + 1;  // src: GUESS (medium) used-block count after this free
-    counters[4] = usedNow;
-    unsigned short freeCount = page->unk1A;  // src: GUESS (medium) page free-block count
-    if (freeCount != 1 || (u64*)page == (u64*)pool[0])
-        return freeCount == page->unk18;  // src: GUESS (low)
-
-    u64* prevPage = (u64*)page->unk08;  // src: GUESS (medium) previous page in the circular list
-    if (prevPage == (u64*)page) {
-        pool[0] = 0;
+    BlockPool_140ce9510* pool = (BlockPool_140ce9510*)this;
+    BlockPage_140ce9510* page = (BlockPage_140ce9510*)page__p;
+    *blk = (u64)page->freeList;
+    ++page->freeCount;
+    page->freeList = blk;
+    --pool->freeBlocks;
+    ++pool->usedBlocks;
+    bool result = false;
+    if (page->freeCount != 1 || page == pool->head) {
+        result = page->freeCount == page->capacity;
     } else {
-        *prevPage = page->unk00;
-        ((Struct_140ce9510_unk00*)page->unk00)->unk08 = (u64)prevPage;
-        usedNow = counters[4];
-        freeBefore = counters[5];
+        BlockPage_140ce9510* const previous = page->previous;
+        if (previous == page) {
+            pool->head = nullptr;
+        } else {
+            previous->next = page->next;
+            page->next->previous = previous;
+        }
+        if (page == pool->tail)
+            pool->tail = nullptr;
+        int held = page->freeCount;
+        pool->usedBlocks -= held;
+        pool->freeBlocks += held - page->capacity;
+        pool->bytes -= 0x2000;
+        page->previous = nullptr;
+        page->next = nullptr;
+        held = page->freeCount;
+        pool->usedBlocks += held;
+        pool->freeBlocks += page->capacity - held;
+        pool->bytes += 0x2000;
+        if (pool->head) {
+            page->previous = pool->head;
+            page->next = pool->head->next;
+            pool->head->next->previous = page;
+            pool->head->next = page;
+        } else {
+            page->previous = page;
+            page->next = page;
+        }
+        pool->head = page;
+        if (pool->tail == nullptr)
+            pool->tail = page;
     }
-    if ((u64*)page == (u64*)((Struct_140ce9510_a0*)pool)->unk08) ((Struct_140ce9510_a0*)pool)->unk08 = 0;
-    unsigned int freeCountA = page->unk1A;  // src: GUESS (medium) free count used for removal
-    counters[4] = usedNow - freeCountA;
-    unsigned int capA = page->unk18;  // src: GUESS (medium) page capacity
-    counters[6] += 0xFFFFE000u;
-    counters[5] = freeCountA + freeBefore - capA;
-    unsigned int freeCountB = page->unk1A;  // src: GUESS (medium) free count used for re-add
-    page->unk08 = 0;
-    page->unk00 = 0;
-    counters[4] += freeCountB;
-    unsigned int capB = page->unk18;  // src: GUESS (medium) page capacity
-    counters[6] += 0x2000;
-    counters[5] += capB - freeCountB;
-    if (pool[0]) {
-        *(u64*)&page->unk08 = pool[0];
-        page->unk00 = *(u64*)pool[0];
-        ((Struct_140ce9510_pool*)(*(u64*)pool[0]))->unk08 = (u64)page;
-        *(u64*)pool[0] = (u64)page;
-    } else {
-        page->unk08 = page;
-        page->unk00 = (u64)page;
-    }
-    pool[0] = (u64)page;
-    if (!((Struct_140ce9510_a0*)pool)->unk08) ((Struct_140ce9510_a0*)pool)->unk08 = (u64)page;
-    return false;
+    return result;
 }
 
 // sub_140ce9610  name: BSSmallBlockAllocatorUtil::Pool::AddPage  // src: FO4_PDB (BSSmallBlockAllocatorUtil::Pool::AddPage, grow rv6 G1)

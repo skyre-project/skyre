@@ -91,18 +91,14 @@ extern "C" void GarbageCollector_Update(GarbageCollector*);
 extern "C" void ProcessDeferredReleaseQueue(void);
 extern "C" long long sub_1406e4a90(unsigned char);
 extern "C" long long DAT_1421a05a8;
-extern "C" __int64 NavMeshObstacleManager_Update(__int64);
+extern "C" void NavMeshObstacleManager_Update(__int64) throw(...);
 // 1404c9e50
+extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;  // the allocation tag of this thread
 namespace {
 struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline TagScope(unsigned v) {
-        slot = (unsigned*)(*((char**)__readgsqword(0x58) + (*(unsigned int*)&g_tls_index)) + 0x768);
-        old = *slot;
-        *slot = v;
-    }
-    __forceinline ~TagScope() { *slot = old; }
+    unsigned int previous;
+    __forceinline explicit TagScope(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    __forceinline ~TagScope() { core1_tlsAllocTag = previous; }
 };
 }
 extern "C" void* DAT_143230a08;
@@ -420,10 +416,11 @@ long long JobListManager::Garbage() {
 // sub_1406e5ab0  name: JobListManager::PathUpdates  // src: FO4_PDB (matched by hand, confidence: high: text in the exe's job table; JobListManager::PathUpdates: the exe's job table gives this function the text "Path update")
 // sub_1406e5ab0: TLS tag scope (set 0x4F at module TLS+0x768), call sub_1404c9e50(DAT_1421a05a8), restore tag.
 // static
-__int64 JobListManager::PathUpdates() {
+// body: MUDCRAB (unmapped/support/Owner6e5ab0_6e5ab0.cpp)
+void JobListManager::PathUpdates() throw(...) {
     SKD_FN(1406e5ab0);
     TagScope scope(0x4F);
-    return NavMeshObstacleManager_Update(NavMeshObstacleManager_pInstance);
+    NavMeshObstacleManager_Update(NavMeshObstacleManager_pInstance);
 }
 
 // sub_1406e5b70  name: JobListManager::AvoidanceManager  // src: FO4_PDB (matched by hand, confidence: high: text in the exe's job table; JobListManager::AvoidanceManager: the exe's job table gives this function the text "Avoidance manager")

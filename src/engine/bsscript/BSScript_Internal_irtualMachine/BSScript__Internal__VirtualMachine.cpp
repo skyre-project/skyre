@@ -4405,27 +4405,60 @@ unsigned int BSScript__Internal__VirtualMachine::ReleaseHandleAndRelookup(int lo
     return (unsigned int)(unsigned char)(ok);
 }
 
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" void* sub_1414ce5e0(void* self, void* stack, void* vm, void* owner) throw(...);  // CodeTasklet::CodeTasklet
+namespace {
+// marks the thread-local allocation tag for a scope
+struct MemTagScope_1414b8eb0 {
+    unsigned old;
+    MemTagScope_1414b8eb0(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~MemTagScope_1414b8eb0() { core1_tlsAllocTag = old; }
+};
+// the tasklet, as far as this function needs it: memory from the MemoryManager singleton, ref count at +8
+struct CodeTasklet_1414b8eb0 {
+    void** vtbl;               // 00  slot 0 is the deleting destructor
+    volatile long refCount;    // 08
+    unsigned char unk0C[0x44];
+};
+// the new-expression: memory from the MemoryManager singleton, then the constructor if there is memory
+__forceinline CodeTasklet_1414b8eb0* NewCodeTasklet_1414b8eb0(void* stack, char* machine) {
+    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, (int*)&MemoryManager_Instance_uiinitFence);
+    void* memory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, sizeof(CodeTasklet_1414b8eb0), 0, false);
+    struct FreeOnThrow {
+        void* block;
+        ~FreeOnThrow() {
+            if (block)
+                operator_delete_sized(block, sizeof(CodeTasklet_1414b8eb0));
+        }
+    } guard = { memory };
+    CodeTasklet_1414b8eb0* made = memory ? (CodeTasklet_1414b8eb0*)sub_1414ce5e0(memory, stack, machine - 0x18, *(void**)(machine + 0x68)) : nullptr;
+    guard.block = nullptr;
+    return made;
+}
+struct CodeTaskletPointer_1414b8eb0 {
+    CodeTasklet_1414b8eb0* ptr;
+    __forceinline void operator=(CodeTasklet_1414b8eb0* object) {
+        CodeTasklet_1414b8eb0* old = ptr;
+        if (object != old) {
+            if (object)
+                _InterlockedIncrement(&object->refCount);
+            ptr = object;
+            if (old && _InterlockedExchangeAdd(&old->refCount, -1) == 1)
+                ((void (*)(void*, unsigned int))old->vtbl[0])(old, 1);
+        }
+    }
+};
+}
+
 // sub_1414b8eb0  name: BSScript::Internal::VirtualMachine::CreateEmptyTasklet  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x16 of BSScript::IVMSaveLoadInterface; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
 // sub_1414b8eb0: TLS-tagged lazy alloc + construct, then refcounted pointer swap into *a3; returns true.
-unsigned int BSScript__Internal__VirtualMachine::CreateCodeTasklet(char* src /* src: GUESS (low) */, void** outPtr /* src: GUESS (medium) */) {
+// body: MUDCRAB (bsscript/VirtualMachine14b8eb0.cpp)
+bool BSScript__Internal__VirtualMachine::CreateCodeTasklet(char* src /* src: GUESS (low) */, void** outPtr /* src: GUESS (medium) */) {
     SKD_FN(1414b8eb0);
-    Opaque_1414b8eb0_tlsBase* tlsBase = (Opaque_1414b8eb0_tlsBase*)__readgsqword(0x58);  // src: GUESS (high)
-    int* tlsSlot = (int*)(((char**)tlsBase)[(g_tls_index)] + 0x768);  // src: GUESS (medium)
-    TagScope_1414b8eb0 tag(tlsSlot, 0x15);  // src: GUESS (low)
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    volatile long* newObj = (volatile long*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium)
-    if (newObj)
-        newObj = (volatile long*)BSScript_Internal_CodeTasklet_ctor((void*)newObj, src, ((char*)this) - 0x18, *(void**)(((char*)this) + 0x68), -2);
-    volatile long* oldObj = (volatile long*)*outPtr;  // src: GUESS (medium)
-    if ((void*)newObj != *outPtr) {
-        if (newObj)
-            _InterlockedIncrement(newObj + 2);
-        *outPtr = (void*)newObj;
-        if (oldObj && _InterlockedExchangeAdd(oldObj + 2, -1) == 1)
-            ((PolymorphicObject*)oldObj)->DeletingDtor(1);
-    }
-    return (unsigned int)(bool)(true);
+    MemTagScope_1414b8eb0 memTag(0x15);  // src: GUESS (low)
+    *(CodeTaskletPointer_1414b8eb0*)outPtr = NewCodeTasklet_1414b8eb0(src, (char*)this);
+    return true;
 }
 
 // sub_1414b8fa0  name: BSScript::Internal::VirtualMachine::DumpRunningStacksToLog  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSScript::IVMDebugInterface; the LE vtable of the class has the same number of slots and this function there)

@@ -144,7 +144,7 @@ struct BSTreadTransfInterpolator : public NiKeyBasedInterpolator {
     NiFloatData* lerpData;                    // 30  (FO4_PDB: NiFloatData)  // src: FNV_XBOX_PDB +0x30 (old: unk30)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD NiObject* LoadBinary_140f8c820(NiStream* stream /* src: GUESS (medium) */); // sub_140f8c820
+    __declspec(noinline) void LoadBinary_140f8c820(NiStream* stream /* src: GUESS (medium) */); // sub_140f8c820
     SKD_METHOD unsigned int Accept(NiStream* visitor /* src: GUESS (low) (passed as call target object, vt[0x40]) */); // sub_140f8c9d0
     SKD_METHOD BSTreadTransfInterpolator* Construct_140f8cef0(); // sub_140f8cef0
     SKD_METHOD BSTreadTransfInterpolator* Construct_140f8cf30(int kind /* src: GUESS (medium) */, void* target /* src: GUESS (low) */, void* refobj /* src: GUESS (medium) */); // sub_140f8cf30

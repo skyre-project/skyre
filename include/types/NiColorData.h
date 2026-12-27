@@ -101,7 +101,7 @@ struct NiColorData : public NiObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiColorData* Construct();                // sub_1402a8a80
     SKD_METHOD NiColorData* DeletingDtor(unsigned int a2);       // sub_1402a8d70
-    SKD_METHOD long long SaveBinary_140f61ce0(NiStream* stream /* src: COMMONLIB (vtable slot 0x1b parameter name) */); // sub_140f61ce0
+    __declspec(noinline) void SaveBinary_140f61ce0(NiStream* stream /* src: COMMONLIB (vtable slot 0x1b parameter name) */); // sub_140f61ce0
     SKD_METHOD long long ReplaceAnim(void* pkKeys /* name src: FO4_PDB */, int uiNumKeys /* name src: FO4_PDB */, int eType /* name src: FO4_PDB */); // sub_140f61f60
     SKD_METHOD void** Destruct();                       // sub_140f61f00
     static SKD_METHOD void* CreateObject();             // sub_140f61e40

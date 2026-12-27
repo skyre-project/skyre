@@ -96,7 +96,7 @@ struct BSBoneMap : public NiExtraData {
     clib::BSTScatterTable boneNames;          // 18  BSTScatterTable  // src: FO4_PDB (confidence: high) BSBoneMap::mBoneNames (bone table size bounding the walk in IsEqual in both games); free: src: GUESS (confidence: high) (incremented when a key is removed, set to capacity on clear); good: src: GUESS (confidence: medium) (scatter table free search cursor, reset to the capacity on clear)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSBoneMap* Create(void* arg /* src: GUESS (low) */); // sub_140ff36e0
+    __declspec(noinline) BSBoneMap* Create(void* arg /* src: GUESS (low) */); // sub_140ff36e0
     SKD_METHOD bool IsEqual(BSBoneMap* other /* src: GUESS (high) */);           // sub_140ff37f0
     SKD_METHOD BSBoneMap* Construct_140ff39b0();        // sub_140ff39b0
     SKD_METHOD BSBoneMap* Construct_140ff3a00(BSBoneMap* a2); // sub_140ff3a00

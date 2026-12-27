@@ -192,54 +192,52 @@ struct Obj {
 };
 }
 
+namespace {
+// reads one 32-bit value through the binary stream's read function
+__forceinline void ReadStreamUint32(NiStream* stream, unsigned int& value) {
+    NiBinaryStream* in = stream->iStr;  // src: GUESS (medium) (stream's binary stream object)
+    unsigned int size = 4;
+    *(int*)&in->_absoluteCurrentPos += ((int (*)(void*, void*, unsigned int, unsigned int*, unsigned int))(*(char**)&in->_readFn))(
+        in, &value, 4, &size, 1);
+}
+// stores a name pointer and keeps the array's used-entry count
+__forceinline void SetNameAt(clib::NiTArray<void>& names, unsigned int i, void* name) {
+    if (i >= names.freeIdx) {
+        names.freeIdx = i + 1;
+        if (name)
+            ++names.size;
+    } else {
+        void* old = ((void**)names.data)[i];
+        if (name) {
+            if (!old)
+                ++names.size;
+        } else if (old) {
+            --names.size;
+        }
+    }
+    ((void**)names.data)[i] = name;
+}
+}
+
 // sub_140f86d80  name: NiSequence::LoadBinary  // src: FO4_PDB (NiSequence::LoadBinary, vttail_end sim 0.72)
 // LoadBinary implementation (0x140f86d80)
+// body: MUDCRAB (unmapped/support/NiSequence_f86d80.cpp)
 void NiSequence::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f86d80);
-    unsigned int count = 0;  // src: GUESS (medium) (element count read from stream)
-    long long pcKeyName /* name src: FO4_PDB */ = 0;  // name was: elem (GUESS medium) (scratch read buffer)
-
     NiObject_LoadBinary();
     this->pcName = nullptr;
     stream->LoadCString((int64_t*)&this->pcName);
-
-    NiBinaryStream* str1 = stream->iStr;  // src: GUESS (medium) (stream's binary stream object)
-    *(unsigned int*)&pcKeyName = 4;
-    *(int*)&str1->_absoluteCurrentPos += ((int (*)(char*, char*, unsigned int, long long*, unsigned int))(*(char**)&str1->_readFn))(
-        (char*)str1, (char*)&this->textKeyReference, 4, &pcKeyName, 1);
-
+    ReadStreamUint32(stream, this->textKeyReference);
     NiStream_ReadLinkID((char*)stream);
 
-    NiBinaryStream* str2 = stream->iStr;  // src: GUESS (medium) (stream's binary stream object)
-    *(unsigned int*)&pcKeyName = 4;
-    *(int*)&str2->_absoluteCurrentPos += ((int (*)(char*, unsigned int*, unsigned int, long long*, unsigned int))(*(char**)&str2->_readFn))(
-        (char*)str2, &count, 4, &pcKeyName, 1);
-
+    unsigned int count;
+    ReadStreamUint32(stream, count);
     NiTArray_char_ptr64_NiTMallocInterface_char_ptr64_SetSize((char*)&this->objectName, count);
 
-    for (unsigned int i = 0; i < count; ++i) {  // src: GUESS (high) (loop index)
-        pcKeyName = 0;
-        stream->LoadCString(&pcKeyName);
-        long long val = pcKeyName;  // src: GUESS (medium) (value just read)
-        if (i < this->objectName.freeIdx) {
-            long long* data = (long long*)(this->objectName.data);  // src: GUESS (medium) (object pointer array)
-            long long old = data[i];  // src: GUESS (medium) (previous entry)
-            if (val) {
-                if (!old) {
-                    ++this->objectName.size;
-                }
-            } else if (old) {
-                --this->objectName.size;
-            }
-            data[i] = val;
-        } else {
-            this->objectName.freeIdx = i + 1;
-            if (val) {
-                ++this->objectName.size;
-            }
-            long long* data = (long long*)(this->objectName.data);  // src: GUESS (medium) (object pointer array)
-            data[i] = val;
-        }
+    for (unsigned int i = 0; i < count; ++i) {
+        long long name = 0;
+        stream->LoadCString(&name);
+        SetNameAt(this->objectName, i, (void*)name);
         NiStream_ReadLinkID((char*)stream);
     }
 }

@@ -58,7 +58,7 @@ struct CombatBehaviorTreeNode {
     SKD_METHOD uint32_t FindChildIndex(const unsigned long long* key); // sub_140875510
     SKD_METHOD bool TestChildCount();                   // sub_14086d900
     static SKD_METHOD CombatBehaviorTreeNodeObject* Create(); // sub_1408a5ed0
-    static SKD_METHOD CombatBehaviorTreeNodeObject* Create_1408a5ff0(); // sub_1408a5ff0
+    static __declspec(noinline) CombatBehaviorTreeNodeObject* Create_1408a5ff0(); // sub_1408a5ff0
 };
 
 static_assert(sizeof(CombatBehaviorTreeNode) == 0x28, "CombatBehaviorTreeNode layout");

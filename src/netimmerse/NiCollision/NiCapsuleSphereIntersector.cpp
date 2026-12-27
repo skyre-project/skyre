@@ -46,38 +46,38 @@ NiCapsuleSphereIntersector* NiCapsuleSphereIntersector::Construct(char* shapeA /
     return this;
 }
 
+namespace {
+struct Point {
+    float x, y, z;
+    __forceinline Point(const Point& other) : x(other.x), y(other.y), z(other.z) {}
+    __forceinline Point(float x, float y, float z) : x(x), y(y), z(z) {}
+    __forceinline Point operator*(float scalar) const { return Point(x * scalar, y * scalar, z * scalar); }
+    __forceinline Point& operator+=(const Point& other) {
+        x += other.x;
+        y += other.y;
+        z += other.z;
+        return *this;
+    }
+};
+struct CapsuleSegment {
+    Point start;
+    Point axis;
+};
+}
+
 // sub_140f46070  name: NiCapsuleSphereIntersector::Pseudodistance  // src: FO4_PDB (NiCapsuleSphereIntersector::Pseudodistance, vtable sim 0.69)
 // Transforms two input vectors by a4 and this->+0x40/+0x48 offsets, calls sub_140f46b40, returns scaled result minus 1.0.
+// body: MUDCRAB (unmapped/support/CapsuleQuery_f46070.cpp)
 float NiCapsuleSphereIntersector::Pseudodistance(float* dirA /* src: GUESS (low) */, float* dirB /* src: GUESS (low) */, float scale /* src: GUESS (medium) */) {
     SKD_FN(140f46070);
-    NiCapsuleBV* capsule = this->capsule;
-    float A[3];  // src: GUESS (low)
-    float B[6];  // src: GUESS (low)
-    B[0] = capsule->capsuleOrigin.x;
-    B[1] = capsule->capsuleOrigin.y;
-    B[2] = capsule->capsuleOrigin.z;
-    B[3] = capsule->capsuleDirection.x;
-    B[4] = capsule->capsuleDirection.y;
-    B[5] = capsule->capsuleDirection.z;
-    float scaledAx = scale * dirA[0];  // src: GUESS (low)
-    NiSphereBV* sphereFloats = this->sphere;  // src: GUESS (medium)
-    float scaledBx = scale * dirB[0];  // src: GUESS (low)
-    float newB1 = (scale * dirA[1]) + B[1];  // src: GUESS (low)
-    B[0] = scaledAx + B[0];
-    float scaledAz = scale * dirA[2];  // src: GUESS (low)
-    B[1] = newB1;
-    float scaledBy = scale * dirB[1];  // src: GUESS (low)
-    float scaledBz = scale * dirB[2];  // src: GUESS (low)
-    A[0] = scaledBx;
-    A[1] = scaledBy;
-    A[2] = scaledBz;
-    B[2] = scaledAz + B[2];
-    A[0] = scaledBx + sphereFloats->sphereCenterX;
-    float newA1 = scaledBy + ((float*)sphereFloats)[3];  // src: GUESS (low)
-    A[1] = newA1;
-    A[2] = scaledBz + ((float*)sphereFloats)[4];
-    float intersectT = NiSqrDistance_Compute_46b40(A, B, &this->parameter);  // src: GUESS (low)
-    return (intersectT * this->invRadiusSumSqr) - kFloat_1_copy10;
+    CapsuleSegment segment = *(const CapsuleSegment*)&this->capsule->capsuleOrigin;
+    segment.start += *(const Point*)dirA * scale;
+    Point center(*(const Point*)dirB);
+    center.x *= scale;
+    center.y *= scale;
+    center.z *= scale;
+    center += *(const Point*)((const float*)this->sphere + 2);
+    return NiSqrDistance_Compute_46b40(&center, &segment, &this->parameter) * this->invRadiusSumSqr - kFloat_1_copy10;
 }
 
 // sub_140f463e0  name: NiCapsuleSphereIntersector::`scalar deleting destructor'  // src: FO4_PDB (NiCapsuleSphereIntersector::`scalar deleting destructor', vtable sim 0.74)

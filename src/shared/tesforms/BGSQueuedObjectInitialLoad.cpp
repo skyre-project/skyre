@@ -44,7 +44,7 @@ struct Struct_14051c5b0_entry {
 static_assert(sizeof(Struct_14051c5b0_entry) == 0x48, "Struct_14051c5b0_entry layout");
 }
 extern "C" void BSResource_ReleaseEntry_09980(long long);  // 140509980
-extern "C" void BGSDistantObjectBlock_Attach(void*, long long, long long);  // 140505710
+extern "C" void BGSDistantObjectBlock_Attach(void*);  // 140505710
 extern "C" void sub_140509820(char* base, char* val, unsigned int param3);
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1431eeb80[];
@@ -67,29 +67,38 @@ unsigned int BGSQueuedObjectInitialLoad::IsQueuedObjectTypeValid() {
 
 // sub_14051b460  name: BGSQueuedObjectInitialLoad::Perform  // src: LE_MAP (?Perform@BGSQueuedObjectInitialLoad@@UAEXXZ, matched by vtable slot 0x2 of BGSQueuedObjectInitialLoad)
 // sub_14051b460: conditional relink of a1->+0x18 into object, flag update, then walk +0x38 chain clearing bit 5 flag state.
-void* BGSQueuedObjectInitialLoad::Perform(long long arg2 /* src: GUESS (low) unused */, long long attachArg /* src: GUESS (low) forwarded to Attach */) {
+namespace {
+struct BlockBits {
+    unsigned bits;
+    bool Is20() const { return (bits & 0x20) != 0; }
+    void Set40() {
+        bits &= ~(0x20u | 0x80u | 0x100u);
+        bits |= 0x40u;
+    }
+};
+}
+
+// body: MUDCRAB (skyrim_shared/world/BGSQueuedObjectInitialLoad_51b460.cpp)
+void BGSQueuedObjectInitialLoad::Perform() {
     SKD_FN(14051b460);
-    long long linkTarget = (int64_t)this->newBlock;  // src: GUESS (medium) value being relinked into the owner
-    BGSQueuedObjectLoadEntry* owner = this->node;  // src: GUESS (medium) object at +0x08
-    long long oldLink = owner->loadState;  // src: GUESS (medium) previous link at +0x10
-    if (linkTarget != oldLink) {
+    // the node takes the new block over and lets go of the one held before
+    long long linkTarget = (long long)this->newBlock;
+    if (linkTarget != this->node->loadState) {
+        const long long previous = this->node->loadState;
         this->newBlock = nullptr;
-        owner->loadState = linkTarget;
-        BSResource_ReleaseEntry_09980(oldLink);
-        owner = this->node;
+        this->node->loadState = linkTarget;
+        BSResource_ReleaseEntry_09980(previous);
     }
-    owner->flags &= 0xFFFFFE9Fu;
+    BGSQueuedObjectLoadEntry* owner = this->node;
+    owner->flags &= ~(0x20u | 0x40u | 0x100u);
     owner->flags |= 0x80u;
-    BGSDistantObjectBlock_Attach(((Struct_14051b460_loadState*)this->node->loadState)->unk28, linkTarget, attachArg);
-    BGSQueuedObjectLoadEntry* resultNode = this->node;  // src: GUESS (medium) returned object
-    Struct_14051c5b0* chain = resultNode->resultNode;  // src: GUESS (medium) chain walked via +0x38
-    while (chain) {
-        unsigned int flags = chain->unk40;  // src: GUESS (medium) state flags at +0x40
-        if (!((flags >> 5) & 1)) break;
-        chain->unk40 = (flags & 0xFFFFFE5Fu) | 0x40u;
-        chain = (Struct_14051c5b0*)chain->unk38;
+    BGSDistantObjectBlock_Attach(((Struct_14051b460_loadState*)this->node->loadState)->unk28);
+
+    Struct_14051c5b0* block = this->node->resultNode;
+    while (block && ((const BlockBits*)&block->unk40)->Is20()) {
+        ((BlockBits*)&block->unk40)->Set40();
+        block = (Struct_14051c5b0*)block->unk38;
     }
-    return resultNode;  // src: GUESS (low)
 }
 
 // sub_14051c240  name: BGSQueuedObjectInitialLoad::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BGSQueuedTerrainUpdate; 3 of 3 other functions with a known name in this slot have it; the LE vtable of the class too)

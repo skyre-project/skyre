@@ -1,5 +1,5 @@
-// name: MarketplaceContent::LookupRecordFlag  // src: GUESS (confidence: low) (builds name string from self->unk20 or default, fills a 376-byte record, returns byte 0xE5 if lookup)
-// Looks up a named string (or default), runs sub_1415bde20/bd060 on a 376-byte record, returns record byte 0xE5 if ok.
+// name: MarketplaceContent::LookupRecordFlag  // src: GUESS (confidence: low) (builds name string from self->unk20 or default, fills a 0x168-byte record, returns byte 0xE5 if lookup)
+// Looks up a named string (or default), runs sub_1415bde20/bd060 on a 0x168-byte record, returns record byte 0xE5 if ok.
 #include "types/MarketplaceContent.h"
 #include "global_names.h"  // global names
 struct MarketplaceContent;
@@ -9,37 +9,40 @@ struct Opaque_1415bde20_arg4;
 struct Opaque_1415bde20_arg3;
 
 struct BSStr;
-extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
+extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve) throw(...);  // 14010d710
 extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept;  // 1415bdb80
-extern "C" void* MarketplaceContent_ctor_bde20(char* p1, long long* p2, Opaque_1415bde20_arg3* p3, Opaque_1415bde20_arg4* p4);
-extern "C" bool sub_1415bd060(void* self);
+extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0: the string's destructor
+extern "C" bool sub_1415bd060(void* self) throw(...);
 extern "C" char DAT_141b58020[];
 
+
 namespace {
+// the engine string: owns a copy of the text; the callee it is passed to destroys it
 struct Str {
     void* p;
     unsigned n;
+    __forceinline Str() : p(nullptr), n(0) {}
+    __forceinline Str(const char* text) : Str() { BSString_Set_0d710(this, text, 0); }
+    Str(const Str& other);  // declared only: never copied
+    ~Str() { FreeBlockAndNull(&p); }
 };
+}
+extern "C" void* sub_1415bde20(void* record, Str name) throw(...);  // 1415bde20: destroys name
+namespace {
+// the 0x168-byte record read from the content of that name
 struct Buf {
-    char d[376];
-    ~Buf() { MarketplaceContent_dtor_bdb80((MarketplaceContent*)d); }
+    char unk00[0xE5];
+    bool flag;       // 0xE5
+    char unkE6[0x168 - 0xE6];
+    // the name is the object's own string when set, otherwise the global default
+    __forceinline Buf(MarketplaceContent* self) { sub_1415bde20(this, self->unk20 ? (const char*)self->unk20 : str_Empty_19); }
+    ~Buf() { MarketplaceContent_dtor_bdb80((MarketplaceContent*)this); }
 };
 }
 
-extern "C" unsigned char sub_1405895f0(MarketplaceContent* self /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim/interface/MarketplaceFile_589440.cpp)
+extern "C" bool sub_1405895f0(MarketplaceContent* self /* src: GUESS (medium) */) throw(...) {
     // Use the per-object name string when set, otherwise the global default.
-    const char* name = str_Empty_19;  // src: GUESS (medium)
-    if (self->unk20)
-        name = (const char*)self->unk20;
-    unsigned char result = 0;  // src: GUESS (high)
-    Str str;  // src: GUESS (medium)
-    str.p = 0;
-    str.n = 0;
-    BSString_Set_0d710(&str, name, 0);
-    Buf record;  // src: GUESS (medium)
-    // Fill the 376-byte record from the name string; sub_1415bd060 validates it.
-    MarketplaceContent_ctor_bde20(record.d, (long long*)&str, 0, 0);
-    if (sub_1415bd060(record.d))
-        result = record.d[0xE5];
-    return result;
+    Buf record(self);  // src: GUESS (medium)
+    return sub_1415bd060(&record) ? record.flag : false;
 }

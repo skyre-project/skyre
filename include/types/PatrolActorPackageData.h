@@ -69,7 +69,7 @@ struct PatrolActorPackageData : public ActorPackageData {
     SKD_METHOD bool BuildReferenceArray(unsigned* handle /* src: GUESS (medium) */, bool recordIndex /* src: GUESS (low) */); // sub_1407bcbc0
     SKD_METHOD int ClearReservedPatrolRef();            // sub_1407bcda0
     SKD_METHOD bool QHasPatrolPoints();                 // sub_1407bc510
-    static SKD_METHOD unsigned* GetInitialReferenceForSetup(unsigned* out /* src: GUESS (high) */, TESObjectREFR* apActor /* name src: FO4_PDB */, TESPackage* apPack /* name src: FO4_PDB */); // sub_1407bcb10
+    static __declspec(noinline) unsigned* GetInitialReferenceForSetup(unsigned* out /* src: GUESS (high) */, TESObjectREFR* apActor /* name src: FO4_PDB */, TESPackage* apPack /* name src: FO4_PDB */); // sub_1407bcb10
 };
 
 static_assert(sizeof(PatrolActorPackageData) == 0x40, "PatrolActorPackageData layout");

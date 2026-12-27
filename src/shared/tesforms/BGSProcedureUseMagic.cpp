@@ -76,7 +76,7 @@ extern "C" void* BGSProcedureBase_ParameterArray_GetParam(char* a, unsigned b, S
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
-extern "C" __int64 BGSVisitProceduresInitActorLocation_SetInitialLocation(void* dst /* src: GUESS (low) */, void* obj /* src: GUESS (low) */);  // 1404964b0
+extern "C" void BGSVisitProceduresInitActorLocation_SetInitialLocation(void* dst /* src: GUESS (low) */, void* obj /* src: GUESS (low) */);  // 1404964b0
 typedef uint64_t u64;
 extern "C" void* sub_14045adc0(void);
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
@@ -132,21 +132,23 @@ long long BGSProcedureUseMagic::InitExecState(long long** arContext /* name src:
     return returnValue;  // src: GUESS (low)
 }
 
+// the child is there and its vtable slot 0x90 says yes
+static __forceinline bool HasReadyChild(Struct_14048ef20_inner* inner) {
+    return inner->unk20 && (*(unsigned char (**)(void*))(*(char**)inner->unk20 + 0x90))(inner->unk20);
+}
+
 // sub_14048ef20  name: BGSProcedureUseMagic::InitActorLocation  // src: LE_MAP (?InitActorLocation@BGSProcedureUseMagic@@UBEXAAVBGSProcessContext@@AAVBGSVisitProceduresInitActorLocation@@@Z, matched by vtable slot 0xa of BGSProcedureUseMagic)
-__int64 BGSProcedureUseMagic::InitActorLocation(Struct_14048ef20* arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */) {
+// body: MUDCRAB (skyrim/ai/BGSProcedureUseMagic_48ef20.cpp)
+void BGSProcedureUseMagic::InitActorLocation(Struct_14048ef20* arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */) {
     SKD_FN(14048ef20);
     Struct_14048ef20_inner* inner = (Struct_14048ef20_inner*)arContext->execState;  // src: GUESS (medium) (pointer read from source+8, used as holder of +0x20 child)
-    void* proc = inner->unk20;  // src: GUESS (medium) (child object with vtable slot 0x90 checked)
-    if (proc && (*(unsigned char (**)(void*))(*(char**)proc + 0x90))(proc))
-        return BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, inner->unk20);
-    __int64 result = ((__int64 (*)(void*, void*))(*(const BGSProcedureUseMagic_vtbl**)this)->InitExecState)(this, arContext);  // src: GUESS (medium) (base vfunc result, reused as flag)
-    void* next = inner->unk20;  // src: GUESS (medium) (re-read after virtual call, may have changed)
-    if (next) {
-        result = (*(__int64 (**)(void*))(*(char**)next + 0x90))(next);
-        if ((unsigned char)result)
-            return BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, inner->unk20);
+    // run InitExecState once first if the child is missing or not ready
+    if (!HasReadyChild(inner)) {
+        ((void (*)(void*, void*))(*(const BGSProcedureUseMagic_vtbl**)this)->InitExecState)(this, arContext);
+        if (!HasReadyChild(inner))
+            return;
     }
-    return result;
+    BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, inner->unk20);
 }
 
 // sub_14048efa0  name: BGSProcedureUseMagic::Process  // src: LE_MAP (?Process@BGSProcedureUseMagic@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureUseMagic)

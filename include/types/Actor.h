@@ -1611,7 +1611,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD void AddDeferredKill();                  // sub_1406cc930
     SKD_METHOD void UpdateBleedout(float x /* src: GUESS (low) */);   // sub_1406cf240
     SKD_METHOD void CheckCastWhenStrikesEnchantment(InventoryEntryData* handle /* src: GUESS (medium) */, unsigned char forceFlag /* src: GUESS (low) */, Actor* targetRef /* src: GUESS (low) */); // sub_1406d5ab0
-    SKD_METHOD char VisitMagicTargetEffects(TESObjectARMO* a, BaseExtraList* b); // sub_1406d5d50
+    __declspec(noinline) char VisitMagicTargetEffects(TESObjectARMO* a, BaseExtraList* b); // sub_1406d5d50
     SKD_METHOD void HandleCastingAudioVisuals(int idx /* src: GUESS (medium) */, unsigned char equip /* src: GUESS (low) */, unsigned char withAVEffect /* src: GUESS (low) */); // sub_1406d7770
     SKD_METHOD bool RefreshChargeExtra(TESObjectWEAP* owner /* src: GUESS (low) */, BaseExtraList* extraList /* src: GUESS (medium) (passed to ExtraDataList::SetCurrentCharge) */);      // sub_1406d9400
     SKD_METHOD void SetPackageInterruptFlag(char on);   // sub_1406ea020

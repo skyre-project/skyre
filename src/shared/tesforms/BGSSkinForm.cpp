@@ -60,6 +60,7 @@ void BGSSkinForm::CopyComponent(BaseFormComponent* rhs) {
 
 // sub_1401db940  name: BGSSkinForm::InitComponent  // src: FO4_PDB (order: between 1401db8f0 and 1401dba20; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 132, here 155)
 // sub_1401db940: cached ARMO form lookup via RTTI cast; on miss, guarded vcall +0x190 on form.
+// body: MUDCRAB (unmapped/support/Obj1db940.cpp)
 TESObjectARMO* BGSSkinForm::InitComponent(TESForm* form /* src: GUESS (medium) */) {
     SKD_FN(1401db940);
     // cache slot at +8 holds the resolved form; 0 means miss
@@ -68,9 +69,8 @@ TESObjectARMO* BGSSkinForm::InitComponent(TESForm* form /* src: GUESS (medium) *
         unsigned formKey = resolvedForm;  // src: GUESS (medium)
         TESFile* hdrCtx = TESForm_GetFile(form, -1);  // src: GUESS (medium)
         TESForm_AddCompileIndex((TESForm*)&formKey, hdrCtx);  // AddCompileIndex
-        TESForm* lookupForm = TESForm_GetFormByNumericID(formKey);  // src: GUESS (medium)
         // RTTI cast of the looked-up form to the expected type
-        resolvedForm = (long long)RTDynamicCast_a97da(lookupForm, 0, TESForm_TypeDescriptor, TESObjectARMO_TypeDescriptor, 0);  // src: GUESS (low)
+        resolvedForm = (long long)RTDynamicCast_a97da(TESForm_GetFormByNumericID(formKey), 0, TESForm_TypeDescriptor, TESObjectARMO_TypeDescriptor, 0);  // src: GUESS (low)
         *(long long*)&this->skin = resolvedForm;
         if (!resolvedForm) {
             if (form) {

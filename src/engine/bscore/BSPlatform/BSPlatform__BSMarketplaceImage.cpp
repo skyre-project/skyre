@@ -10,15 +10,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1412eac20_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1412eac20_owner {
-    unsigned char _pad_0[0x38];
-    void* unk38;  // 38
-};
-static_assert(sizeof(Struct_1412eac20_owner) == 0x40, "Struct_1412eac20_owner layout");
-}
-
-namespace {
 // Struct_1412ea910_asyncReq: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ea910_asyncReq {
     unsigned char _pad_0[0x48];
@@ -26,9 +17,6 @@ struct Struct_1412ea910_asyncReq {
 };
 static_assert(sizeof(Struct_1412ea910_asyncReq) == 0x50, "Struct_1412ea910_asyncReq layout");
 }
-
-// Opaque_1412eac20_ret: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1412eac20_ret;
 
 namespace {
 // Struct_1412ea910_chunk: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -246,37 +234,19 @@ __int64 BSPlatform__BSMarketplaceImage::MediaImageDownload(uint64_t payload /* s
     return result;
 }
 
+// this object seen through vtable slot 0x1; src: SHAPE (class not known)
+struct CallbackTarget_1412eac20 {
+    virtual void _slot0() = 0;
+    virtual void* Invoke(void* a, void* b, std::function<void()> callback) = 0;
+};
+
 // sub_1412eac20  name: ExecuteAndReleaseHandler  // src: GUESS (confidence: low) (calls target vt+8 with buffer, then releases owner+0x38 via vt+0x20 and clears it)
 // sub_1412eac20: calls a1->vt[1] with scratch buffer, releases *(a2+0x38) via vt[4], clears it, returns result.
-void* BSPlatform__BSMarketplaceImage::sub_1412eac20(char* owner /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/FreeFunction_12eac20.cpp)
+void* BSPlatform__BSMarketplaceImage::sub_1412eac20(std::function<void()> callback) {
     SKD_FN(1412eac20);
-    // splitlocal_fix: retail stack record rsp+0x28..0x68 {buf (retail v9) +0x0, v10 +0x38} as ONE object (were separate locals)
-    alignas(16) unsigned char slf_buf[0x8 + 0x40];
-    using slf_buf_t0 = char[0x38];
-    slf_buf_t0& buf = *reinterpret_cast<slf_buf_t0*>(slf_buf + 0x8 + 0x0);
-    static_assert(sizeof(slf_buf_t0) <= 0x38, "splitlocal_fix: buf overruns its retail slot");
-    using slf_buf_t1 = volatile void*;
-    slf_buf_t1& v10 = *reinterpret_cast<slf_buf_t1*>(slf_buf + 0x8 + 0x38);
-    static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: v10 overruns its retail slot");
-    v10 = 0;
-    Opaque_1412eac20_ret* vcallResult;  // src: GUESS (medium)
-    try {
-        void** handler = (void**)((Struct_1412eac20_owner*)owner)->unk38;  // src: GUESS (low)
-        if (handler) {
-            v10 = (*(void* (**)(void*, void*))(*(char**)handler))(handler, buf);
-        }
-        vcallResult = (Opaque_1412eac20_ret*)(*(void* (**)(void*, unsigned, unsigned, void*))(*(char**)this + 8))(this, 0u, 0u, buf);
-        Opaque_1412eac20_ret* ret = vcallResult;  // src: GUESS (medium)
-        void** released = (void**)((Struct_1412eac20_owner*)owner)->unk38;  // src: GUESS (low)
-        if (released) {
-            (*(void (**)(void*, bool))(*(char**)released + 0x20))(released, (void*)released != (void*)owner);
-            ((Struct_1412eac20_owner*)owner)->unk38 = 0;
-            return ret;  // src: GUESS (low)
-        }
-        return vcallResult;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // forward the callback with both optional arguments empty
+    return ((CallbackTarget_1412eac20*)this)->Invoke(nullptr, nullptr, callback);
 }
 
 // sub_1412ebfa0  name: BSPlatform::BSBNETImage::~BSBNETImage  // src: EXE (RTTI BSPlatform::BSBNETImage; scalar deleting destructor stores vtbl_141ae3ee8)

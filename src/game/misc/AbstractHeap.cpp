@@ -149,27 +149,38 @@ void AbstractHeap::Destruct() {
     IMemoryHeap_dtor_ebe10(this);
 }
 
+namespace {
+// block header word: bit 62 = free-list flag, bit 61 = held back, low 61 bits = payload size
+__forceinline bool IsFreeBlock(const HeapBlock* block) { return ((unsigned long long)block->memSize >> 62) & 1; }
+__forceinline bool IsHeldBlock(const HeapBlock* block) { return ((unsigned long long)block->memSize >> 61) & 1; }
+__forceinline unsigned long long BlockSize(const HeapBlock* block) { return block->memSize & 0x1FFFFFFFFFFFFFFFull; }
+// holds the heap's critical section for a scope
+struct HeapStatsGuard_140cebf80 {
+    LPCRITICAL_SECTION cs;
+    __forceinline explicit HeapStatsGuard_140cebf80(LPCRITICAL_SECTION section) : cs(section) { EnterCriticalSection(cs); }
+    __forceinline ~HeapStatsGuard_140cebf80() { if (cs) LeaveCriticalSection(cs); }
+};
+}
+
 // sub_140cebf80  name: AbstractHeap::GetHeapStats  // src: COMMONLIB (vtable slot 0xc: virtual void GetHeapStats(HeapStats* a_stats, bool a_fullBlockInfo) override)
 // sub_140cebf80 -- ScrapHeap/large-block heap statistics snapshot into `stats` under the
 // heap's critical section (+8).  With `fullBlockInfo` set, recounts used/free bytes by walking the
 // block chain from +0x90 to +0x98 (block header qword: bit62 = used flag, bit61 = other
 // flag, low 61 bits = payload size, header 0x20 bytes); otherwise takes the cached counters.
+// body: MUDCRAB (unmapped/support/AbstractHeap_cebf80.cpp)
 void AbstractHeap::GetHeapStats(HeapStats* stats /* src: GUESS (medium) */, bool fullBlockInfo /* src: GUESS (high) */) {
     SKD_FN(140cebf80);
-    LPCRITICAL_SECTION cs = (LPCRITICAL_SECTION)(&this->criticalSection);
-    EnterCriticalSection(cs);
+    HeapStatsGuard_140cebf80 guard((LPCRITICAL_SECTION)&this->criticalSection);
     stats->heapName = this->name;
     stats->memHeapSize = this->memHeapSize;
     stats->memHeapCommitted = this->currentSize;
     stats->memAllocatedToBlocks = this->memAllocated;
     stats->numBlocks = this->numBlocks;
-    int freeCount = this->numFreeBlocks;  // src: GUESS (medium)
-    stats->numFreeBlocks = freeCount;
+    stats->numFreeBlocks = this->numFreeBlocks;
     stats->heapOverhead = 0x2A8;
     stats->freeListOverhead = 0x200;
     stats->blockOverhead = (long long)(this->numBlocks << 5);
     HeapBlock* block = this->blockHead;  // src: GUESS (medium)
-    // used = memAllocated - blockMemAllocated; the second slot is the block-memory total
     stats->memFreeInBlocks = this->memAllocated - this->blockMemAllocated;
     stats->memUsedInBlocks = this->blockMemAllocated;
     stats->smallestFreeBlock = 0xFFFFFFFull;
@@ -178,26 +189,26 @@ void AbstractHeap::GetHeapStats(HeapStats* stats /* src: GUESS (medium) */, bool
         // recount from the block chain instead of trusting the cached counters
         stats->memFreeInBlocks = 0;
         stats->memUsedInBlocks = 0;
-        if (block) {
-            do {
-                unsigned long long header = block->memSize;  // src: GUESS (medium)
-                if (!((unsigned char)(header >> 62) & 1) || ((unsigned char)(header >> 61) & 1)) {
-                    stats->memUsedInBlocks += (header & 0x1FFFFFFFFFFFFFFFull) + 0x20;
-                } else {
-                    unsigned long long payloadSize = header & 0x1FFFFFFFFFFFFFFFull;  // src: GUESS (medium)
-                    stats->memFreeInBlocks += payloadSize + 0x20;
-                    if (payloadSize < stats->smallestFreeBlock) stats->smallestFreeBlock = payloadSize;
-                    if (payloadSize > stats->largestFreeBlock) stats->largestFreeBlock = payloadSize;
-                }
-                if ((long long*)block == (long long*)this->blockTail) break;
-                block = (HeapBlock*)((char*)block + ((unsigned long long)block->memSize & 0x1FFFFFFFFFFFFFFFull) + 0x20);
-            } while (block);
-            freeCount = stats->numFreeBlocks;
+        while (block) {
+            if (IsFreeBlock(block) && !IsHeldBlock(block)) {
+                const unsigned long long size = BlockSize(block);  // src: GUESS (medium)
+                stats->memFreeInBlocks += size + 0x20;
+                if (size < stats->smallestFreeBlock)
+                    stats->smallestFreeBlock = size;
+                if (size > stats->largestFreeBlock)
+                    stats->largestFreeBlock = size;
+            } else {
+                stats->memUsedInBlocks += BlockSize(block) + 0x20;
+            }
+            if ((void*)block == (void*)this->blockTail)
+                block = nullptr;
+            else
+                block = (HeapBlock*)((char*)block + 0x20 + BlockSize(block));
         }
-        if (!freeCount) stats->smallestFreeBlock = 0;
+        if (!stats->numFreeBlocks)
+            stats->smallestFreeBlock = 0;
     }
-    stats->totalFree = stats->memFreeInBlocks + stats->memHeapSize - stats->memAllocatedToBlocks;
-    if (cs) LeaveCriticalSection(cs);
+    stats->totalFree = stats->memHeapSize - stats->memAllocatedToBlocks + stats->memFreeInBlocks;
 }
 
 // sub_140ced240  name: AbstractHeap::~AbstractHeap  // src: COMMONLIB (vtable slot 0x0: virtual ~AbstractHeap())

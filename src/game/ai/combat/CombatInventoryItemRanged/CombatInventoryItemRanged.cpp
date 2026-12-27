@@ -114,27 +114,38 @@ __int64 CombatInventoryItemRanged::GetEquipType(BGSEquipSlot* auiSlotIndex /* na
     return failResult;  // src: GUESS (low)
 }
 
+namespace {
+// The new-expression of Clone: memory from the MemoryManager singleton, then the copy of the source item (base copy
+// constructor, then the fields of each class under its vtable).
+struct Copy_CombatInventoryItemRanged {
+    void* vtbl;            // 00
+    char base[0x28];       // 08
+    void* secondaryItem;   // 30
+    unsigned range;        // 38
+    unsigned rangeMax;     // 3C
+    static void* operator new(size_t bytes) {
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, 0);
+    }
+    static void operator delete(void* p, size_t size) { operator_delete_sized(p, size); }
+    Copy_CombatInventoryItemRanged(CombatInventoryItemRanged* src) {
+        ((CombatInventoryItem*)this)->Construct_14082cc90(src);
+        vtbl = CombatInventoryItemComposite_vftable;
+        secondaryItem = *(void**)&src->secondaryItem;
+        vtbl = CombatInventoryItemRanged_vftable;
+        range = *(const unsigned*)&src->range;
+        rangeMax = *(const unsigned*)&src->rangeMaxRange;
+    }
+};
+}
+
 // sub_14082d9b0  name: CombatInventoryItemRanged::Clone  // src: LE_MAP (?Clone@CombatInventoryItemRanged@@UBEPAV1@XZ, matched by vtable slot 0xd of CombatInventoryItemRanged)
-// Clones a combat inventory item into a new 0x40-byte CombatInventoryItemRanged (base copy ctor + field copy).
+// Clones a combat inventory item into a new 0x40-byte CombatInventoryItemRanged.
+// body: MUDCRAB (leaves/EhCreateCopyDerived1.cpp)
 CombatInventoryItemRanged* CombatInventoryItemRanged::Clone() {
     SKD_FN(14082d9b0);
-    try {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemRanged* ranged = (CombatInventoryItemRanged*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);  // src: GUESS (medium)
-        if (!ranged)
-            return nullptr;
-        const CombatInventoryItemRanged* src = this;  // src: GUESS (medium)
-        ranged->Construct_14082cc90((void*)src);  // src: GUESS (low)
-        (*(void**)(ranged)) = CombatInventoryItemComposite_vftable;
-        ranged->secondaryItem = src->secondaryItem;  // 30 is unk30 (void*), copied as raw 8 bytes
-        (*(void**)(ranged)) = CombatInventoryItemRanged_vftable;
-        *(unsigned int*)&ranged->range = *(const unsigned int*)&src->range;
-        *(unsigned int*)&ranged->rangeMaxRange = *(const unsigned int*)&src->rangeMaxRange;
-        return ranged;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (CombatInventoryItemRanged*)new Copy_CombatInventoryItemRanged(this);
 }
 
 // sub_14082da60  name: CombatInventoryItemRanged::CheckBusy  // src: LE_MAP (by vtable slot, confidence: high: slot 0xe of CombatInventoryItem; 3 of 3 other functions with a known name in this slot have it; the LE vtable of the class too)

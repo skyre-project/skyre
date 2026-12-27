@@ -61,7 +61,7 @@ struct Struct_140ff3a00_r {
 };
 static_assert(sizeof(Struct_140ff3a00_r) == 0x30, "Struct_140ff3a00_r layout");
 }
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14332e3e0[];
 extern "C" char DAT_141a6fff8[];
@@ -70,7 +70,7 @@ struct BSStringPool__Entry;
 struct NiCloningProcess;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiExtraData_CopyMembers(NiExtraData* self, NiExtraData* dst, NiCloningProcess* ctx);  // 140ef9840
-extern "C" NiExtraData* NiExtraData_ctor_f9aa0(char* self, void* name);  // 140ef9aa0
+extern "C" NiExtraData* NiExtraData_ctor_f9aa0(char* self, void* name) throw(...);  // 140ef9aa0
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 namespace {
 struct Entry {
@@ -175,25 +175,43 @@ extern "C" char NiDefaultAVObjectPalette_Insert(void* a, void* b, void* c, void*
 extern "C" int sub_140ff3ea0(BSBoneMap* node, Struct_140ff3ea0_ctx* ctx);
 extern "C" unsigned char HashMap_lookup_by_64_bit_key_CRC32_hashed_bucket_chain(void*, void*, void*);  // 140ff4050
 
+namespace {
+// a new, empty bone map
+struct NewBoneMap {
+    static void* operator new(size_t bytes) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+    }
+    static void operator delete(void* p, unsigned long long size) { operator_delete_sized(p, (unsigned int)size); }
+    NewBoneMap() {
+        NiExtraData_ctor_f9aa0((char*)this, BSBoneMap_TagS);
+        vtbl = BSBoneMap_vftable;
+        capacity = 0;
+        free = 0;
+        good = 0;
+        sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
+        entries = nullptr;
+    }
+    void* vtbl;           // 00
+    char base[0x1C];      // 08
+    unsigned capacity;    // 24
+    unsigned free;        // 28
+    unsigned good;        // 2C
+    void* sentinel;       // 30
+    char unk38[8];        // 38
+    void* entries;        // 40
+};
+}
+
 // sub_140ff36e0  name: BSBoneMap::CreateClone  // src: FO4_PDB (BSBoneMap::CreateClone, vttail_end sim 0.84)
 // BSBoneMap allocation + init (0x48 bytes), then bone-map build via sub_140ef9840.
+// body: MUDCRAB (unmapped/support/BSBoneMap_ff36e0.cpp)
 BSBoneMap* BSBoneMap::Create(void* arg /* src: GUESS (low) */) {
     SKD_FN(140ff36e0);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    BSBoneMap* obj /* this: GUESS (medium) */ = (BSBoneMap*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);
-    if (obj) {
-        obj->Construct_140ef9aa0(BSBoneMap_TagS);  // this: GUESS (low)
-        (*(const BSBoneMap_vtbl**)(obj)) = (const BSBoneMap_vtbl*)BSBoneMap_vftable;
-        *(unsigned long long*)&obj->boneNames.capacity = 0;
-        obj->boneNames.good = 0;
-        obj->boneNames.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
-        obj->boneNames.entries = 0;
-    } else {
-        obj = 0;
-    }
-    NiExtraData_CopyMembers(this, obj, (NiCloningProcess*)arg);
-    return obj;  // this: GUESS (low)
+    NewBoneMap* clone = new NewBoneMap();
+    NiExtraData_CopyMembers(this, (BSBoneMap*)clone, (NiCloningProcess*)arg);
+    return (BSBoneMap*)clone;
 }
 
 // sub_140ff37f0  name: BSBoneMap::IsEqual  // src: COMMONLIB (NiObject vtable slot 0x1c: virtual bool IsEqual(NiObject* a_object); class from RTTI, vtbl_141a6fff8)

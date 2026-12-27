@@ -56,7 +56,7 @@ struct CombatMeleeAimController : public CombatTrackTargetAimController {
     SKD_METHOD void UpdateAimRangeState();              // sub_14080b050
     SKD_METHOD unsigned int CheckAim(Opaque_14080b240_arg2* arLocation /* name src: FO4_PDB */);       // sub_14080b240
     SKD_METHOD unsigned int CheckAim(NiPoint3* arLocation /* name src: FO4_PDB */, const float* arTargetLocation /* name src: FO4_PDB */);                // sub_14080b330
-    SKD_METHOD void* Clone_14080b440();                 // sub_14080b440
+    __declspec(noinline) void* Clone_14080b440();                 // sub_14080b440
     SKD_METHOD void Load(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */); // sub_14080b5d0
     SKD_METHOD CombatMeleeAimController* Destruct_14080d570(char flags /* src: GUESS (medium) */); // sub_14080d570
     SKD_METHOD unsigned GetObjectType_14080db00();      // sub_14080db00

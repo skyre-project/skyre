@@ -28,7 +28,9 @@ One tag per name: the most reliable source that gives it, in this order.
 | `SHAPE` | Not a name: a placeholder type that records only how the code uses a value (below) |
 | `GUESS` | No source has a name: a description of what the code does, with a confidence |
 
-Names only, from every source: never code. A name from another game lands only where our own evidence (same class,
+These tags are for names only, never for code. A function whose body was ported from another project has its own line
+above it: `// body: MUDCRAB (<file>)` means Mudcrab's [skyrim_decomp](https://github.com/Mudcrab-Team/skyrim_decomp)
+(CC0), with the file it comes from; the names in it are still ours and carry their own tags. A name from another game lands only where our own evidence (same class,
 same slot or offset, same use) agrees.
 
 ## GUESS and its confidence

@@ -9,25 +9,52 @@ struct BSScript__ObjectTypeInfo;
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" __int64* sub_140a19430(__int64* outHandle /* src: GUESS (medium) */, BSScript__IVirtualMachine* source /* src: GUESS (medium) */) {
-    volatile long* refPtr = nullptr;  // src: GUESS (medium) out-param filled by slot 0x50
-    bool success = source->GetScriptObjectType2(4, &refPtr);  // src: GUESS (low)
-    volatile long* heldRef = refPtr;  // src: GUESS (medium) keeps ref for release below
-    __int64 value;  // src: GUESS (medium) value written to *outHandle
-    if (success) {
-        if (refPtr)
-            value = (__int64)refPtr;
+namespace {
+// the start of a script object type: its reference count
+struct ObjectType {
+    volatile long refCount;
+    __forceinline void Release() {
+        if (_InterlockedExchangeAdd(&refCount, -1) == 1) {
+            BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)this);
+            ::operator delete(this, (size_t)0x38);
+        }
+    }
+};
+// holds one reference to a script object type and gives it back when it goes out of scope
+struct ObjectTypeRef {
+    ObjectType* ptr;
+    __forceinline ObjectTypeRef() : ptr(nullptr) {}
+    __forceinline ~ObjectTypeRef() {
+        if (ptr)
+            ptr->Release();
+    }
+};
+// a plain pointer to the found object, or the error code 1
+struct FindResult {
+    union {
+        ObjectType* ref;
+        unsigned code;
+    };
+    __forceinline FindResult() : ref(nullptr) {}
+    static __forceinline FindResult Of(ObjectType* found) {
+        FindResult result;
+        if (found)
+            result.ref = found;
         else
-            value = 1;
-    } else {
-        s64 fallback = 1;  // src: GUESS (low) default when the read fails
-        value = fallback;
+            result.code = 1;
+        return result;
     }
-    *outHandle = value;
-    // Drop the local reference; the last release triggers destruction.
-    if (heldRef && _InterlockedExchangeAdd(heldRef, -1) == 1) {
-        BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)heldRef);
-        operator_delete_sized((char*)heldRef, 0x38);
+    static __forceinline FindResult Error(unsigned code) {
+        FindResult result;
+        result.code = code;
+        return result;
     }
-    return outHandle;  // src: GUESS (low)
+};
+}
+
+// body: MUDCRAB (unmapped/support/Obja19430.cpp)
+extern "C" FindResult sub_140a19430(BSScript__IVirtualMachine* source /* src: GUESS (medium) */) throw(...) {
+    ObjectTypeRef found;
+    const bool success = source->GetScriptObjectType2(4, (volatile long**)&found.ptr);  // src: GUESS (low)
+    return success ? FindResult::Of(found.ptr) : FindResult::Error(1);
 }

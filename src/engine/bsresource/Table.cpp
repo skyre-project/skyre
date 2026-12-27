@@ -11,7 +11,7 @@
 struct MemoryManager;
 extern "C" void EmptyFunction_94290(void*, void*);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct RefObj {
@@ -278,8 +278,25 @@ void Table::Rehash() {
     }
 }
 
+namespace {
+// an unused entry, searched downwards from where the last search stopped
+inline Entry_1414cb380* FreeEntry(Table_1414cb380* self, Entry_1414cb380* table) {
+    Entry_1414cb380* result = nullptr;
+    if (self->freeCount) {
+        do {
+            self->freeOffset = (self->freeOffset - 1) & (self->size - 1);
+            if (!table[self->freeOffset].next)
+                result = &table[self->freeOffset];
+        } while (!result);
+        --self->freeCount;
+    }
+    return result;
+}
+}
+
 // sub_1414cb380  name: Table::Rehash  // src: GUESS (confidence: medium) (doubles size, reinserts entries, uses free-slot list)
 // sub_1414cb380: grow and rehash a 24-byte-entry scatter table keyed by uint32
+// body: MUDCRAB (unmapped/support/FreeFunction_14cb380.cpp)
 void Table::Rehash_1414cb380() {
     SKD_FN(1414cb380);
     Table_1414cb380* self = (Table_1414cb380*)this;
@@ -289,78 +306,56 @@ void Table::Rehash_1414cb380() {
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Entry_1414cb380* newTable = (Entry_1414cb380*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * newSize, 0, false);
+    Entry_1414cb380* newTable = (Entry_1414cb380*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry_1414cb380) * newSize, 0, false);
 
     self->table = newTable;
     self->size = newSize;
     self->freeCount = newSize;
     self->freeOffset = newSize;
 
-    if (newTable && newSize) {
-        Entry_1414cb380** p = &newTable[0].next;
-        do {
-            *p = nullptr;
-            p += 3;
-            --newSize;
-        } while (newSize);
+    if (newTable) {
+        Entry_1414cb380* init = newTable;
+        for (unsigned i = newSize; i != 0; --i) {
+            init->next = nullptr;
+            ++init;
+        }
     }
 
     if (oldTable) {
-        for (Entry_1414cb380* i = oldTable; oldSize; ++i) {
-            --oldSize;
-            if (i->next != nullptr) {
-                unsigned h1;
-                BSCRC32_CRC_4Bytes(&h1, i->key);
+        Entry_1414cb380* entry = oldTable;
+        while (oldSize--) {
+            if (entry->next) {
+                unsigned hash;
+                BSCRC32_CRC_4Bytes(&hash, entry->key);
                 Entry_1414cb380* tab = self->table;
                 if (tab) {
-                    unsigned mask = self->size - 1;
-                    Entry_1414cb380* bucket = &tab[h1 & mask];
-                    if (bucket->next != nullptr) {
-                        unsigned fc = self->freeCount;
-                        Entry_1414cb380* freeSlot = nullptr;
-                        if (fc) {
-                            unsigned fo = self->freeOffset;
-                            do {
-                                fo = (fo - 1) & mask;
-                                self->freeOffset = fo;
-                                Entry_1414cb380* cand = &tab[fo];
-                                if (cand->next == nullptr)
-                                    freeSlot = cand;
-                            } while (!freeSlot);
-                            self->freeCount = fc - 1;
-                        }
-                        unsigned h2;
-                        BSCRC32_CRC_4Bytes(&h2, bucket->key);
-                        Entry_1414cb380* natural = &tab[h2 & (self->size - 1)];
-                        if (bucket == natural) {
-                            if (freeSlot) {
-                                *freeSlot = *i;
-                            } else {
-                                *_errno() = 0x16;
-                                _invalid_parameter_noinfo();
-                            }
-                            freeSlot->next = bucket->next;
-                            bucket->next = freeSlot;
-                        } else {
-                            for (Entry_1414cb380* j = natural->next; j != bucket; j = j->next)
-                                natural = j;
-                            if (freeSlot) {
-                                *freeSlot = *bucket;
-                            } else {
-                                *_errno() = 0x16;
-                                _invalid_parameter_noinfo();
-                            }
-                            natural->next = freeSlot;
-                            *bucket = *i;
-                            bucket->next = self->sentinel;
-                        }
-                    } else {
-                        *bucket = *i;
-                        bucket->next = self->sentinel;
+                    Entry_1414cb380* dest = &tab[hash & (self->size - 1)];
+                    if (!dest->next) {
+                        memcpy_s(dest, sizeof(Entry_1414cb380), entry, sizeof(Entry_1414cb380));
+                        dest->next = self->sentinel;
                         --self->freeCount;
+                    } else {
+                        Entry_1414cb380* slot = FreeEntry(self, tab);
+                        unsigned destHash;
+                        BSCRC32_CRC_4Bytes(&destHash, dest->key);
+                        Entry_1414cb380* home = &tab[destHash & (self->size - 1)];
+                        if (dest == home) {
+                            memcpy_s(slot, sizeof(Entry_1414cb380), entry, sizeof(Entry_1414cb380));
+                            slot->next = dest->next;
+                            dest->next = slot;
+                        } else {
+                            Entry_1414cb380* prev = home;
+                            while (prev->next != dest)
+                                prev = prev->next;
+                            memcpy_s(slot, sizeof(Entry_1414cb380), dest, sizeof(Entry_1414cb380));
+                            prev->next = slot;
+                            memcpy_s(dest, sizeof(Entry_1414cb380), entry, sizeof(Entry_1414cb380));
+                            dest->next = self->sentinel;
+                        }
                     }
                 }
             }
+            ++entry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

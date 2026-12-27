@@ -19,7 +19,7 @@ struct SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned sub_1409c0a40(char* chain /* src: GUESS (medium) */); // sub_1409c0a40
-    SKD_METHOD SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor* Destruct_1409c0bb0(char flags /* src: GUESS (low) */); // sub_1409c0bb0
+    SKD_METHOD SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor* Destruct_1409c0bb0(unsigned int flags /* src: GUESS (low) */); // sub_1409c0bb0
 };
 
 static_assert(sizeof(SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor) == 0x18, "SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor layout");

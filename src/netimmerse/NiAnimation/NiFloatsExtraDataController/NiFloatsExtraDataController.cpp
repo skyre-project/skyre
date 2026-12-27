@@ -168,36 +168,43 @@ void NiFloatsExtraDataController::Destruct() {
     this->Destruct_140f96f40();
 }
 
+namespace {
+__forceinline bool HasFlagBit(uint16_t flags, unsigned bit) {
+    return ((flags >> bit) & 1u) != 0;
+}
+}
+
+// decides from the flags and the time whether this update is skipped, and records the scaled time
+static __forceinline bool ShouldSkipUpdate(NiFloatsExtraDataController* self, const float& time) {
+    uint16_t flags = self->flags;
+    if (HasFlagBit(flags, 5)) {
+        self->scaledTime = kFloat_NegMax_copy3;
+        return false;
+    }
+    if (!HasFlagBit(flags, 3))
+        return true;
+    if (time == self->lastTime && !HasFlagBit(flags, 7))
+        return true;
+    if (HasFlagBit(flags, 6)) {
+        const float scaled = self->ComputeScaledTime(time);
+        if (scaled == self->scaledTime && !HasFlagBit(self->flags, 7))
+            return true;
+        self->scaledTime = scaled;
+        flags = self->flags;
+    }
+    self->flags = flags & 0xFF7F;
+    return false;
+}
+
 // sub_140f7c880  name: NiFloatsExtraDataController::Update  // src: FNV_XBOX_PDB (vtable slot 0x27 of NiFloatsExtraDataController, by order between named slots)
 // NiFloatsExtraDataController::Update (0x140f7c880)
+// body: MUDCRAB (gamebryo/nianimation/NiFloatsExtraDataController_f7c880.cpp)
 void NiFloatsExtraDataController::Update(void* pTime__p /* src: GUESS (medium) pointer to the current time value */) {
     SKD_FN(140f7c880);
-    float* pTime = (float*)pTime__p;
-    uint16_t flags = this->flags;  // src: GUESS (medium)
-    if (testBit(flags, 5)) {
-        this->scaledTime = kFloat_NegMax_copy3;
-    } else {
-        if (testBit(flags, 3) && (*pTime != this->lastTime || testBit(flags, 7))) {
-            if (!testBit(flags, 6)) {
-                this->flags = flags & 0xFF7F;
-                goto do_interp;
-            }
-            float scaled = this->ComputeScaledTime(*pTime);  // retail: xmm1 = *time (the load shared with the compare above)  // src: GUESS (medium)
-            if (scaled != this->scaledTime || testBit(*(uint8_t*)&this->flags, 7)) {
-                uint16_t curFlags = this->flags;  // src: GUESS (medium)
-                this->scaledTime = scaled;
-                this->flags = curFlags & 0xFF7F;
-                goto do_interp;
-            }
-        }
-        NiInterpolator* interp = this->interpolator;  // src: GUESS (low)
-        if (!interp)
-            return;
-        if (!interp->AlwaysUpdate())
+    if (ShouldSkipUpdate(this, *(const float*)pTime__p)) {
+        if (!this->interpolator || !this->interpolator->AlwaysUpdate())
             return;
     }
-
-do_interp:
     NiInterpolator* interp = this->interpolator;  // src: GUESS (low)
     if (interp) {
         float value;  // src: GUESS (medium) interpolated output

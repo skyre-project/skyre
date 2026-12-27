@@ -69,7 +69,7 @@ struct CombatBehaviorTreeNodeObject : public CombatBehaviorTreeNodeObjectBase {
     SKD_METHOD CombatBehaviorTreeNodeObject* DeletingDtor_CombatBehaviorBlockAttack(unsigned int flags /* src: GUESS (low) */); // sub_1408813e0
     SKD_METHOD long long Enter_CombatBehaviorBash(void** apThread /* name src: FO4_PDB */); // sub_140881720
     SKD_METHOD void* Enter_CombatBehaviorBlock(CombatBehaviorTreeNodeObject* apThread /* name src: FO4_PDB */); // sub_140881750
-    SKD_METHOD void* Enter_CombatBehaviorBlockAttack(char* apThread /* name src: FO4_PDB */); // sub_1408817a0
+    __declspec(noinline) void Enter_CombatBehaviorBlockAttack(char* apThread /* name src: FO4_PDB */); // sub_1408817a0
     SKD_METHOD CombatBehaviorTreeNodeObject* DeletingDtor_ConditionalChildSelector(unsigned int flags); // sub_140887f60
     SKD_METHOD CombatBehaviorTreeNodeObject* DeletingDtor_RandomValueChildSelector(unsigned int flags /* src: GUESS (medium) */); // sub_140887fa0
     SKD_METHOD CombatBehaviorTreeNodeObject* DeletingDtor_CombatBehaviorAdvance(unsigned int flag); // sub_140887fe0
@@ -157,7 +157,7 @@ struct CombatBehaviorTreeNodeObject : public CombatBehaviorTreeNodeObjectBase {
     SKD_METHOD CombatBehaviorTreeNodeObject* DeletingDtor_CombatBehaviorReturnToCombatArea(unsigned int flags /* src: GUESS (medium) */); // sub_1408c1a60
     SKD_METHOD unsigned long long* Enter(unsigned long long* apThread /* name src: FO4_PDB */);         // sub_1408c1bf0
     SKD_METHOD __int64 Enter_CombatBehaviorExitWater(void** target /* src: GUESS (low) */); // sub_1408c1c30
-    SKD_METHOD long long Enter_CombatBehaviorReturnToCombatArea(void* apThread /* name src: FO4_PDB */); // sub_1408c1c70
+    SKD_METHOD void Enter_CombatBehaviorReturnToCombatArea(void* apThread /* name src: FO4_PDB */); // sub_1408c1c70
     SKD_METHOD CombatBehaviorTreeNodeObject* DeletingDtor_CombatBehaviorMaintainOptimalRange(unsigned int flag); // sub_1408c5a90
     SKD_METHOD CombatBehaviorTreeNodeObject* DeletingDtor_CombatBehaviorStrafe(unsigned int flags); // sub_1408c5ad0
     SKD_METHOD __int64 Enter_CombatBehaviorMaintainOptimalRange(__int64 apThread /* name src: FO4_PDB */); // sub_1408c5e00

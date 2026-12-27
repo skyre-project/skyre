@@ -15,7 +15,7 @@ extern "C" char DAT_141a69fe0[];
 extern "C" char DAT_1417fffb8[];
 extern "C" volatile long DAT_14331c620;
 extern "C" void BSReference_SetName(BSReference* self, const char* s);  // 1410002a0
-extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" NiObject* BSStream_GetObjectReference(void* a, void* b);  // 140fd2a70
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
@@ -25,7 +25,7 @@ extern "C" volatile int DAT_14369ac98;
 struct MemoryManager;
 struct NiObject;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" NiObject* NiObject_ctor(NiObject* self /* src: GUESS (low) */);
+extern "C" NiObject* NiObject_ctor(NiObject* self /* src: GUESS (low) */) throw(...);
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, const char* src);
 
 // sub_140fd2a10  name: BSReference::`scalar deleting destructor'  // src: LE_MAP (??_GBSReference@@MAEPAXI@Z, matched by vtable slot 0x0 of BSReference; was: BSReference::~BSReference (src: FNV_XBOX_PDB))
@@ -37,7 +37,7 @@ BSReference* BSReference::DeletingDtor(unsigned int flags /* src: GUESS (medium)
     *(void**)this = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1)
-        ((void (*)(void*, int))operator_delete_sized)(this, 0x18);
+        operator_delete_sized(this, 0x18);
     return this;
 }
 
@@ -119,23 +119,25 @@ void BSReference::SetName(const char* apName /* name src: FO4_PDB */) {
     }
 }
 
+namespace {
+// The new-expression of this function: memory from the MemoryManager singleton, then the constructor.
+struct NewObject_1410006b0 {
+    unsigned char unk00[0x18];
+    static void* operator new(unsigned long long size) {
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    }
+    static void operator delete(void* p, unsigned long long size) { operator_delete_sized(p, (unsigned int)size); }
+    NewObject_1410006b0() { NiObject_ctor((NiObject*)this); *(void**)this = BSReference_vftable; ((void**)this)[2] = 0; }
+};
+}
+
 // sub_1410006b0  name: BSReference::Create  // src: GUESS (confidence: medium) (lazy-inits MemoryManager, allocates 0x18 bytes, sets vtable and zeroes a slot, returns the new objec)
 // sub_1410006b0: lazy-init MM singleton, allocate 0x18-byte BSReference, construct it (returns nullptr on failure)
 // static
+// body: MUDCRAB (leaves/EhCreateDerived3.cpp)
 BSReference* BSReference::Create() {
     SKD_FN(1410006b0);
-    try {
-        // one-time init of the memory manager; state 2 means already initialised
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        BSReference* ref = (BSReference*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ull, 0, false);  // src: GUESS (medium) (0x18-byte BSReference allocation)
-        if (!ref)
-            return nullptr;
-        ((NiObject * (*)(NiObject * self)) NiObject_ctor)(ref);  // src: GUESS (low)
-        *(void**)ref = BSReference_vftable;  // first slot is the vtable pointer
-        ((void**)ref)[2] = 0;
-        return ref;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (BSReference*)new NewObject_1410006b0;
 }

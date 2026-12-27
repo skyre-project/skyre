@@ -64,6 +64,12 @@ extern "C" float crt_fmodf(float, float);  // 1415a988e
 extern "C" char DAT_14331e190[];
 typedef void (*TabFn)(float, char*, char*, void*);  // the time within the segment, both keys, the result
 namespace {
+struct PathVector {
+    float x, y, z;
+    PathVector() : x(0.0f), y(0.0f), z(0.0f) {}
+};
+}
+namespace {
 // Struct_140f66f50_subObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f66f50_subObj {
     unsigned char _pad_0[0x8];
@@ -415,101 +421,60 @@ float* NiPathInterpolator::CalcRefFrame(unsigned int keyIdx1 /* src: GUESS (medi
 
 // sub_140f66680  name: NiPathInterpolator::GetPercentLoc  // src: LE_MAP (?GetPercentLoc@NiPathInterpolator@@IAEXMAAI0AAM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Table interpolation with Newton refinement over a 1D float curve; writes (idx, idx2, t) out-params, returns outT.
-float* NiPathInterpolator::GetPercentLoc(float time /* src: GUESS (medium) */, unsigned int* outIdx /* src: GUESS (medium) */, unsigned int* outIdx2 /* src: GUESS (medium) */, float* outT /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/NiPathInterpolator_f66680.cpp)
+void NiPathInterpolator::GetPercentLoc(float time /* src: GUESS (medium) */, unsigned int* outIdx /* src: GUESS (medium) */, unsigned int* outIdx2 /* src: GUESS (medium) */, float* outT /* src: GUESS (medium) */) {
     SKD_FN(140f66680);
-    NiPosData* keyData;  // src: GUESS (medium)
-    unsigned int resultIdx;  // src: GUESS (medium)
-    float t;  // src: GUESS (medium)
-    int keyCount;  // src: GUESS (medium)
-    float frac;  // src: GUESS (medium)
-    unsigned int hi;  // src: GUESS (medium)
-    float scaled;  // src: GUESS (medium)
-    unsigned int lo;  // src: GUESS (medium)
-    float segStart;  // src: GUESS (medium)
-    char* times;  // src: GUESS (medium)
-    float keyTime;  // src: GUESS (medium)
-    int i;  // src: GUESS (high)
-    float err;  // src: GUESS (medium)
-    NiPosData* cur;  // src: GUESS (medium)
-    char* keyVals;  // src: GUESS (medium)
-    int cbIndex;  // src: GUESS (medium)
-    unsigned char stride;  // src: GUESS (medium)
-    // ONE vec3 (retail rsp+0x20..0x2c): the key-type callback writes x, y, z through &vec -- as a u64 plus a separate
-    // float its z store hit the saved register holding the caller's ((char*)this) (Riverwood exterior crash in sub_140f650e0)
-    float vec[3];  // src: GUESS (medium)
-
-    keyData = this->pathData;
-    resultIdx = 0;
-    t = time;
-    if (keyData)
-        keyCount = keyData->numKeys;
-    else
-        keyCount = 0;
-    frac = 0.0f;
+    unsigned count = this->pathData ? this->pathData->numKeys : 0;
     if (time == 0.0f) {
-        hi = 1;
-    } else {
-        if (time < 0.0f)
-            t = crt_fmodf(time, 1.0f) + 1.0f;
-        if (t == 1.0f) {
-            hi = keyCount - 1;
-            frac = 1.0f;
-            resultIdx = keyCount - 2;
-        } else {
-            if (t > 1.0f)
-                t = crt_fmodf(t, 1.0f);
-            scaled = t * this->totalLength;
-            lo = 0;
-            hi = 1;
-            segStart = 0.0f;
-            if (keyCount != 1) {
-                times = (char*)this->pfPartialLength;
-                while (1) {
-                    keyTime = ((float*)times)[(unsigned long long)hi];
-                    if (scaled <= keyTime)
-                        break;
-                    ++lo;
-                    ++hi;
-                    if (lo >= (unsigned)(keyCount - 1))
-                        goto LABEL_18;
-                }
-                segStart = scaled - ((float*)times)[(unsigned long long)lo];
-                frac = segStart / (float)(keyTime - ((float*)times)[(unsigned long long)lo]);
-            }
-        LABEL_18:
-            for (i = 0; i < 0x20; ++i) {
-                err = this->PathLength(lo, hi, frac) - segStart;  // retail xmm3 = the current t (frac)
-                if (fabsf(err) <= 0.0001f)
-                    break;
-                cur = this->pathData;
-                keyVals = 0;
-                if (cur) {
-                    cbIndex = cur->type;
-                    stride = cur->keySize;
-                    keyVals = (char*)cur->pkKeys;
-                } else {
-                    cbIndex = 0;
-                    stride = 0;
-                }
-                vec[0] = vec[1] = vec[2] = 0.0f;
-                ((TabFn*)g_NiPathInterpolator_GetPercentLoc_pSampleFn)[cbIndex](
-                    frac,
-                    keyVals + (unsigned)lo * stride,
-                    keyVals + (unsigned)hi * stride,
-                    vec);
-                {
-                    float s = (vec[1] * vec[1] + vec[0] * vec[0]) + vec[2] * vec[2];
-                    float r = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(s)));
-                    frac = frac - (err / r);
-                }
-            }
-            resultIdx = lo;
+        *outIdx = 0;
+        *outIdx2 = 1;
+        *outT = 0.0f;
+        return;
+    }
+    if (time < 0.0f)
+        time = crt_fmodf(time, 1.0f) + 1.0f;
+    if (time == 1.0f) {
+        *outIdx = count - 2;
+        *outIdx2 = count - 1;
+        *outT = 1.0f;
+        return;
+    }
+    if (time > 1.0f)
+        time = crt_fmodf(time, 1.0f);
+    float distance = time * this->totalLength;
+    float localDistance = 0.0f, t = 0.0f;
+    unsigned start = 0, end = 1;
+    for (; start < count - 1; ++start, ++end) {
+        const float* partialLength = (const float*)this->pfPartialLength;
+        if (distance <= partialLength[end]) {
+            localDistance = distance - partialLength[start];
+            t = localDistance / (partialLength[end] - partialLength[start]);
+            break;
         }
     }
-    *outIdx = resultIdx;
-    *outIdx2 = hi;
-    *outT = frac;
-    return outT;  // src: GUESS (low)
+    for (int i = 0; i < 32; ++i) {
+        const float error = this->PathLength(start, end, t) - localDistance;
+        if (fabsf(error) <= 0.0001f)
+            break;
+        NiPosData* data = this->pathData;
+        char* keys = nullptr;
+        int type;
+        unsigned char stride;
+        if (data) {
+            type = data->type;
+            stride = data->keySize;
+            keys = (char*)data->pkKeys;
+        } else {
+            type = 0;
+            stride = 0;
+        }
+        PathVector derivative;
+        ((TabFn*)g_NiPathInterpolator_GetPercentLoc_pSampleFn)[type](t, keys + start * stride, keys + end * stride, &derivative);
+        t -= error / sqrtf(derivative.x * derivative.x + derivative.y * derivative.y + derivative.z * derivative.z);
+    }
+    *outIdx = start;
+    *outIdx2 = end;
+    *outT = t;
 }
 
 // sub_140f66a40  name: NiPathInterpolator::GetTotalPathLength  // src: LE_MAP (?GetTotalPathLength@NiPathInterpolator@@QBEMXZ, matched within its source file (tools: small pool), confidence: medium: score 10.9, gap 3.2)

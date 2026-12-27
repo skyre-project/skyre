@@ -154,7 +154,7 @@ struct BSGrassShaderProperty : public BSLightingShaderProperty {
     SKD_METHOD BSGrassShaderProperty* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_14151dd60
     SKD_METHOD long long CopyMembers(BSGrassShaderProperty* dst /* src: GUESS (medium) */, Opaque_14151d650_a3* a3); // sub_14151d650
     SKD_METHOD void GrowFadeAlphas(int count /* src: GUESS (high) */); // sub_14151dbf0
-    static SKD_METHOD BSGrassShaderProperty* CreateObject_14151d6e0(); // sub_14151d6e0
+    static __declspec(noinline) BSGrassShaderProperty* CreateObject_14151d6e0(); // sub_14151d6e0
     SKD_METHOD unsigned int QClampMode_14151de70();     // sub_14151de70
     SKD_METHOD void SetClampMode_14151de80(unsigned int b); // sub_14151de80
     SKD_METHOD void* GetRenderPasses_ShadowMapOrMask_14151db90(void* b, unsigned int c, void* d); // sub_14151db90

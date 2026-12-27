@@ -62,7 +62,7 @@ struct CombatInventoryItemRanged : public CombatInventoryItemComposite {
     virtual void GetEquipType() override;               // slot 00A  retail: sub_14082d750
     virtual void GetCategory() override;                // slot 00B  retail: sub_14082d780
     virtual float CalculateScore(void* controller) override; // slot 00C  retail: sub_14082d790
-    virtual SKD_METHOD CombatInventoryItemRanged* Clone() override; // slot 00D  sub_14082d9b0
+    virtual __declspec(noinline) CombatInventoryItemRanged* Clone() override; // slot 00D  sub_14082d9b0
     virtual bool CheckBusy(void* controller) override;  // slot 00E  retail: sub_14082da60
 
     // flat union member was: const CombatInventoryItemRanged_vtbl* vtbl;   // classhdr: vtable access

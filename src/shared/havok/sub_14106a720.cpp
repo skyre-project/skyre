@@ -12,7 +12,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 
@@ -36,108 +36,87 @@ struct Table {
     Entry* table;
 };
 
-__forceinline void copy_val(EntryVal* dst, const EntryVal* src) {
-    if (dst) {
-        *dst = *src;
-    } else {
-        *_errno() = EINVAL;
-        _invalid_parameter_noinfo();
-    }
-}
 
 }  // namespace
 
-extern "C" void sub_14106a720(Table* self) {
-    uint32_t oldSize = self->size;
-    Entry* oldTable = self->table;
-    uint32_t newSize = oldSize ? (oldSize * 2) : 8;  // grow by 2x, minimum 8
-
-    // one-time init guard for the memory manager
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+namespace {
+// an unused entry, searched downwards from where the last search stopped
+inline Entry* FreeEntry(Table* self, Entry* table) {
+    Entry* result = nullptr;
+    if (self->freeCount) {
+        do {
+            self->lastFree = (self->lastFree - 1) & (self->size - 1);
+            if (!table[self->lastFree].next)
+                result = &table[self->lastFree];
+        } while (!result);
+        --self->freeCount;
     }
-    Entry* newTable = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)newSize << 6, 0, false);  // src: GUESS (medium)
+    return result;
+}
+}
+
+// body: MUDCRAB (unmapped/support/FreeFunction_106a720.cpp)
+extern "C" void sub_14106a720(Table* self) {
+    SKD_FN(14106a720);
+    unsigned oldSize = self->size;
+    Entry* oldTable = self->table;
+    unsigned newSize = oldSize ? oldSize * 2 : 8;
+
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    Entry* newTable = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry) * newSize, 0, false);
 
     self->table = newTable;
     self->size = newSize;
     self->freeCount = newSize;
     self->lastFree = newSize;
 
-    // clear every new bucket's next pointer
-    if (newTable && newSize) {
-        Entry** pNext = &newTable[0].next;  // src: GUESS (medium)
-        uint32_t count = newSize;
-        do {
-            *pNext = nullptr;
-            pNext = (Entry**)((char*)pNext + sizeof(Entry));
-            --count;
-        } while (count);
+    if (newTable) {
+        Entry* init = newTable;
+        for (unsigned i = newSize; i != 0; --i) {
+            init->next = nullptr;
+            ++init;
+        }
     }
 
-    // rehash live entries from the old table into the new one
     if (oldTable) {
-        Entry* oldEntry = oldTable;  // src: GUESS (medium)
-        for (uint32_t remaining = oldSize; remaining != 0; ++oldEntry) {  // src: GUESS (medium)
-            --remaining;
-            if (oldEntry->next != nullptr) {
-                unsigned hash = 0;
-                BSCRC32_CRC_8Bytes(&hash, oldEntry->val.key);
-                Entry* tbl = self->table;
-                if (tbl) {
-                    uint32_t mask = self->size - 1;
-                    Entry* target = &tbl[hash & mask];  // src: GUESS (medium)
-                    if (target->next == nullptr) {
-                        // home bucket is free, drop the entry straight in
-                        target->val = oldEntry->val;
-                        target->next = self->sentinel;
+        Entry* entry = oldTable;
+        while (oldSize--) {
+            if (entry->next) {
+                unsigned hash;
+                BSCRC32_CRC_8Bytes(&hash, entry->val.key);
+                Entry* tab = self->table;
+                if (tab) {
+                    Entry* dest = &tab[hash & (self->size - 1)];
+                    if (!dest->next) {
+                        memcpy_s(dest, sizeof(Entry), entry, sizeof(Entry));
+                        dest->next = self->sentinel;
                         --self->freeCount;
                     } else {
-                        // collision: take a free slot from the back of the table
-                        uint32_t freeCnt = self->freeCount;
-                        Entry* freeEntry = nullptr;  // src: GUESS (medium)
-                        if (freeCnt) {
-                            uint32_t lf = self->lastFree;  // src: GUESS (medium)
-                            do {
-                                uint32_t idx = (lf - 1) & mask;  // src: GUESS (medium)
-                                Entry* cand = &tbl[idx];  // src: GUESS (medium)
-                                lf = idx;
-                                self->lastFree = idx;
-                                if (cand->next != nullptr) {
-                                    cand = freeEntry;
-                                }
-                                freeEntry = cand;
-                            } while (!freeEntry);
-                            self->freeCount = freeCnt - 1;
-                        }
-
-                        unsigned existingHash = 0;
-                        BSCRC32_CRC_8Bytes(&existingHash, target->val.key);
-                        Entry* head = &tbl[existingHash & (self->size - 1)];  // src: GUESS (medium)
-                        if (target == head) {
-                            // occupant belongs here, chain new entry behind it
-                            copy_val(&freeEntry->val, &oldEntry->val);
-                            freeEntry->next = target->next;
-                            target->next = freeEntry;
+                        Entry* slot = FreeEntry(self, tab);
+                        unsigned destHash;
+                        BSCRC32_CRC_8Bytes(&destHash, dest->val.key);
+                        Entry* home = &tab[destHash & (self->size - 1)];
+                        if (dest == home) {
+                            memcpy_s(slot, sizeof(Entry), entry, sizeof(Entry));
+                            slot->next = dest->next;
+                            dest->next = slot;
                         } else {
-                            // occupant is misplaced, move it to the free slot
-                            for (Entry* j = head->next; j != target; j = j->next) {  // src: GUESS (medium)
-                                head = j;
-                            }
-                            copy_val(&freeEntry->val, &target->val);
-                            freeEntry->next = target->next;
-                            head->next = freeEntry;
-                            target->val = oldEntry->val;
-                            target->next = self->sentinel;
+                            Entry* prev = home;
+                            while (prev->next != dest)
+                                prev = prev->next;
+                            memcpy_s(slot, sizeof(Entry), dest, sizeof(Entry));
+                            prev->next = slot;
+                            memcpy_s(dest, sizeof(Entry), entry, sizeof(Entry));
+                            dest->next = self->sentinel;
                         }
                     }
                 }
             }
+            ++entry;
         }
-
-        // release the old bucket array
-        if (MemoryManager_Instance_uiinitFence != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
         MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);
     }
 }

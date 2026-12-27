@@ -12,18 +12,16 @@ struct Opaque_1415a0930_a4;
 struct Opaque_1415a0930_bufRef;
 extern "C" __declspec(dllimport) int fseek(void* f, long off, int whence);
 extern "C" unsigned long long* std_string_ctor_0cbc0(void* self, void* other);  // 14010cbc0
-extern "C" void futSetLastError(int code, void* s, void* a3, void* a4);  // 14159f770
+extern "C" void futSetLastError(int code, void* s);  // 14159f770
 
+// body: MUDCRAB (unmapped/support/Obj15a0930.cpp)
 extern "C" char sub_1415a0930(FutBinaryFileC* self, long offset /* src: GUESS (high) */) {
     void* file = self->fptr;  // src: GUESS (high)
     if (!file)
         return 0;
     if (fseek(file, offset, 0)) {
-        unsigned long long scratch[5];  // src: GUESS (medium)
-        Opaque_1415a0930_bufRef* bufRef = (Opaque_1415a0930_bufRef*)std_string_ctor_0cbc0(scratch, &self->fname);  // src: GUESS (low)
-        Opaque_1415a0930_a3* a3;  // src: GUESS (low)
-        Opaque_1415a0930_a4* a4;  // src: GUESS (low)
-        futSetLastError(7, bufRef, a3, a4);
+        unsigned long long scratch[4];  // room for a string
+        futSetLastError(7, std_string_ctor_0cbc0(scratch, &self->fname));
         // vfA is slot 0x50 in the vtable; called with self as its object argument
         ((void (*)(FutBinaryFileC*))(*(const FutBinaryFileC_vtbl**)(self))->close)(self);
         return 0;

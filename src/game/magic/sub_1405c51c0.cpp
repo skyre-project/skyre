@@ -12,38 +12,41 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned) throw(...);  // 140cde250
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1418f6b88[];
 
 namespace {
-struct TagScope {
-    int* slot;  // src: GUESS (medium)
-    int old;  // src: GUESS (medium)
-    TagScope(int* s /* src: GUESS (medium) */, int v /* src: GUESS (medium) */) : slot(s), old(*s) { *s = v; }
-    ~TagScope() { *slot = old; }
+}
+
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+#include "game_heap_new.h"
+namespace {
+struct AllocTagScope {
+    unsigned old;
+    AllocTagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~AllocTagScope() { core1_tlsAllocTag = old; }
+};
+// the storage of a new CureEffect and how it is built
+struct NewCureEffect : GameHeapObject {
+    NewCureEffect(TESObjectREFR* caster, MagicItem* spell, void* source) {
+        CureEffect* effect = (CureEffect*)this;
+        effect->Construct(caster, spell, source);
+        *(void**)effect = CureEffect_vftable;
+        effect->spellType = 1;
+        effect->archetypeID = -1;
+    }
+    char storage[0x98];
 };
 }
 
 // name-tag scope is restored on return; the memory manager is initialised lazily
-extern "C" CureEffect* sub_1405c51c0(TESObjectREFR* initArg /* src: GUESS (low) */, MagicItem* ownerPtr /* src: GUESS (low) */, long long initArg2 /* src: GUESS (low) */) {
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tg((int*)&tls->allocTag, 0x5F);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CureEffect* result;  // src: GUESS (medium)
-    CureEffect* obj = (CureEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98, 0, 0);  // src: GUESS (medium)
-    if (obj) {
-        obj->Construct(initArg, ownerPtr, (void*)initArg2);
-        *(void**)obj = CureEffect_vftable;
-        obj->spellType = 1;
-        obj->archetypeID = -1;
-        result = obj;
-    } else {
-        result = 0;
-    }
-    return result;
+// body: MUDCRAB (unmapped/support/Owner5c51c0_5c51c0.cpp)
+extern "C" CureEffect* sub_1405c51c0(TESObjectREFR* initArg /* src: GUESS (low) */, MagicItem* ownerPtr /* src: GUESS (low) */, long long initArg2 /* src: GUESS (low) */) throw(...) {
+    SKD_FN(1405c51c0);
+    AllocTagScope tag(0x5F);
+    return (CureEffect*)new NewCureEffect(initArg, ownerPtr, (void*)initArg2);
 }

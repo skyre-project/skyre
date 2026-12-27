@@ -579,7 +579,7 @@ extern "C" __int64 MagicFavorites_ValidateFavoriteEntry(__int64 p);  // 1408b577
 extern "C" long long CombatBehaviorAttack_Enter(unsigned long long p);  // 1408b9550
 extern "C" char CombatAnimation_ExecuteFromScript(char* p);  // 1408b9880
 extern "C" __int64 VCombatObject_StartCombatPath(void* p);  // 1408bc7f0
-extern "C" long long CombatBehaviorThread_UpdateReturnToCombatAreaPath(long long* p);  // 1408bc3c0
+extern "C" void CombatBehaviorThread_UpdateReturnToCombatAreaPath(long long* p);  // 1408bc3c0
 namespace {
 struct OutRec {
     void* base;  // src: GUESS (medium)
@@ -967,15 +967,17 @@ void* CombatBehaviorTreeNodeObject::Enter_CombatBehaviorBlock(CombatBehaviorTree
 }
 
 // sub_1408817a0  name: CombatBehaviorTreeNodeObject<CombatBehaviorBlockAttack>::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject@VCombatBehaviorBlockAttack@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject@VCombatBehaviorBlockAttack@@)
-void* CombatBehaviorTreeNodeObject::Enter_CombatBehaviorBlockAttack(char* apThread /* name src: FO4_PDB */) {
+// body: MUDCRAB (unmapped/support/Function_8817a0.cpp)
+void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorBlockAttack(char* apThread /* name src: FO4_PDB */) {
     SKD_FN(1408817a0);
-    unsigned char out[16];  // src: GUESS (medium) // 16-byte scratch filled by ReserveAdvance
-    (void)((void*)this);
-    ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)out, 16);
-    Struct_1408817a0_slot* slot = (Struct_1408817a0_slot*)(*(char**)apThread + ((Struct_14055f460_out*)out)->unk08);  // src: GUESS (medium)
-    slot->unk00 = 0;
-    slot->unk08 = 0;
-    return CombatBehaviorThread_EvaluateTargetRange(*(char**)apThread + ((Struct_14055f420_apThread*)apThread)->unk120);
+    {
+        unsigned char out[16];  // src: GUESS (medium) // 16-byte scratch filled by ReserveAdvance
+        ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)out, 16);
+        Struct_1408817a0_slot* slot = (Struct_1408817a0_slot*)(*(char**)apThread + ((Struct_14055f460_out*)out)->unk08);  // src: GUESS (medium)
+        slot->unk00 = 0;
+        slot->unk08 = 0;
+    }
+    CombatBehaviorThread_EvaluateTargetRange(*(char**)apThread + ((Struct_14055f420_apThread*)apThread)->unk120);
 }
 
 // sub_140887f60  name: CombatBehaviorTreeNodeObject<CombatBehaviorChildSelector<ConditionalChildSelector> >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorChildSelector<ConditionalChildSelector> >::`scalar deleting destructor', vtable sim 0.74)
@@ -2107,16 +2109,19 @@ __int64 CombatBehaviorTreeNodeObject::Enter_CombatBehaviorExitWater(void** targe
 
 // sub_1408c1c70  name: CombatBehaviorTreeNodeObject<CombatBehaviorReturnToCombatArea>::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject@VCombatBehaviorReturnToCombatArea@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject@VCombatBehaviorReturnToCombatArea@@)
 // sub_1408c1c70: fills 16-byte out-record via sub_14055f110, zeroes two qwords at base+off, tail-calls sub_1408bc3c0.
-long long CombatBehaviorTreeNodeObject::Enter_CombatBehaviorReturnToCombatArea(void* apThread /* name src: FO4_PDB */) {
+// body: MUDCRAB (unmapped/support/Function_8c1c70.cpp)
+void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorReturnToCombatArea(void* apThread /* name src: FO4_PDB */) {
     SKD_FN(1408c1c70);
-    OutRec rec;  // src: GUESS (medium)
-    // helper (ByteBuffer::ReserveAdvance) fills the 16-byte record
-    ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)&rec, 0x10);
-    Struct_1408817a0_slot* slot = (Struct_1408817a0_slot*)(*(char**)apThread + rec.offset);  // src: GUESS (medium)
-    slot->unk00 = 0;
-    slot->unk08 = 0;
-    // tail-call into UpdateReturnToCombatAreaPath with the field at +0x120
-    return CombatBehaviorThread_UpdateReturnToCombatAreaPath((long long*)(*(char**)apThread + ((Struct_14055f420_apThread*)apThread)->unk120));
+    {
+        OutRec rec;  // src: GUESS (medium)
+        // helper (ByteBuffer::ReserveAdvance) fills the 16-byte record
+        ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)&rec, 0x10);
+        unsigned long long* slot = (unsigned long long*)(*(char**)apThread + rec.offset);  // src: GUESS (medium)
+        slot[0] = 0;
+        slot[1] = 0;
+    }
+    // UpdateReturnToCombatAreaPath with the field at +0x120
+    CombatBehaviorThread_UpdateReturnToCombatAreaPath((long long*)(*(char**)apThread + ((Struct_14055f420_apThread*)apThread)->unk120));
 }
 
 // sub_1408c5a90  name: CombatBehaviorTreeNodeObject<CombatBehaviorMaintainOptimalRange>::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeNodeObject<CombatBehaviorMaintainOptimalRange>::`scalar deleting destructor', vtable sim 0.74)

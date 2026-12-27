@@ -64,7 +64,7 @@ struct UI3DSceneManager {
     SKD_METHOD unsigned CreateUICamera();               // sub_1409894d0
     SKD_METHOD void DrawUIElements(int a2, NiCamera* a3, bool a4); // sub_1409899c0
     SKD_METHOD char* UpdateShadowLights(float* cam /* src: GUESS (medium) */); // sub_14098a670
-    SKD_METHOD unsigned int AdvanceSlotMovie(NiNode* flags /* src: GUESS (low) */); // sub_14098aa30
+    __declspec(noinline) void AdvanceSlotMovie(NiNode* flags /* src: GUESS (low) */); // sub_14098aa30
     SKD_METHOD void SyncTransformFromNode();            // sub_14098af00
     SKD_METHOD __int64 ProcessSlotEntry(unsigned int slotIndex /* src: GUESS (medium) */); // sub_14098be80
 };

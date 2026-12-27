@@ -1319,8 +1319,8 @@ __int64 CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicySearchWander(
     __int64 ret;  // src: GUESS (medium)
     this->CombatPathingRequest::CopyTo(dst);
     ret = (__int64)CombatPathingGoalPolicySearchWander_assign((char*)dst + 0x118, ((Struct_1408ccd00_this*)this)->goalData);  // src: GUESS (low)
-    _mm_storeu_si128((__m128i*)((char*)dst + 0x148),
-                     _mm_loadu_si128((const __m128i*)((Struct_1408ccd00_this*)this)->unk148));
+    _mm_storeu_ps((float*)((char*)dst + 0x148),
+                     _mm_loadu_ps((const float*)((Struct_1408ccd00_this*)this)->unk148));
     return ret;  // src: GUESS (low)
 }
 

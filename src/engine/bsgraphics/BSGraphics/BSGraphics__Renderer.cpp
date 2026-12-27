@@ -1563,36 +1563,39 @@ long long BSGraphics__Renderer::MapDynamicTriShapeDynamicData(Struct_14100c6d0* 
 // sub_14100d270: allocate a 0x38-byte node, fill its fields, and dispatch two vtable fill calls.
 void* BSGraphics__Renderer::CreateDynamicLineShape(s64 srcA /* src: GUESS (low) */, int slot /* src: GUESS (low) */, size_t count /* src: GUESS (low) */, int scale /* src: GUESS (low) */, s64 extra /* src: GUESS (low) */, int weight /* src: GUESS (low) */) {
     SKD_FN(14100d270);
-    BSGraphics__Renderer* self /* src: GUESS (medium) */ = this;
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    Struct_14100d270_node* node = (Struct_14100d270_node*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    Struct_14100d270_node* node = (Struct_14100d270_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Struct_14100d270_node), 0, false);
     node->unk10 = count;
     node->unk20 = 1;
     node->unk18 = -1;
     node->unk1C = scale * (int)((count >> 2) & 0x3C);
     node->unk30 = 0;
     if (slot) {
-        char* handler = (char*)self->device;  // src: GUESS (medium)
-        Blk desc1;  // src: GUESS (low)
-        desc1.a = slot;
-        desc1.b = 0;
-        desc1.c = 1;
-        desc1.d = 0;
-        long long key1 = srcA;  // src: GUESS (low)
-        (*(void (**)(void*, void*, void*, void*))(*(char**)handler + 0x18))(handler, &desc1, &key1, node);
+        D3D11_BUFFER_DESC desc;
+        desc.ByteWidth = slot;
+        desc.Usage = D3D11_USAGE_DEFAULT;
+        desc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
+        desc.CPUAccessFlags = 0;
+        desc.MiscFlags = 0;
+        desc.StructureByteStride = 0;
+        D3D11_SUBRESOURCE_DATA init;
+        init.pSysMem = (const void*)srcA;
+        ((ID3D11Device*)this->device)->CreateBuffer(&desc, &init, (ID3D11Buffer**)&node->unk00);
     } else {
         node->unk00 = 0;
     }
-    char* handler2 = (char*)self->device;  // src: GUESS (medium)
-    Blk desc2;  // src: GUESS (low)
-    desc2.b = 0;
-    desc2.a = 2 * weight;
-    long long key2 = extra;  // src: GUESS (low)
-    desc2.c = 2;
-    desc2.d = 0;
-    (*(void (**)(void*, void*, void*, void*))(*(char**)handler2 + 0x18))(handler2, &desc2, &key2, &node->unk08);
-    return node;  // src: GUESS (low)
+    D3D11_BUFFER_DESC desc;
+    desc.ByteWidth = weight * 2;
+    desc.Usage = D3D11_USAGE_DEFAULT;
+    desc.BindFlags = D3D11_BIND_INDEX_BUFFER;
+    desc.CPUAccessFlags = 0;
+    desc.MiscFlags = 0;
+    desc.StructureByteStride = 0;
+    D3D11_SUBRESOURCE_DATA init;
+    init.pSysMem = (const void*)extra;
+    ((ID3D11Device*)this->device)->CreateBuffer(&desc, &init, (ID3D11Buffer**)&node->unk08);
+    return node;
 }
 
 // sub_14100d3f0  name: BSGraphics::Renderer::DrawDynamicLineShape  // src: FO4_PDB (?DrawDynamicLineShape@Renderer@BSGraphics@@QEAAXPEAVDynamicLineShape@2@II@Z, best candidate within its source file (tools: small pool), confidence: medium: score 13.4, 2.5 above the next one)

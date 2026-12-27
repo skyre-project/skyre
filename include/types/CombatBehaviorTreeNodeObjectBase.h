@@ -326,12 +326,12 @@ struct CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
     SKD_METHOD long long LoadGame_CombatBehaviorReturnToCombatArea(CombatBehaviorThread* owner /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408c2630
     SKD_METHOD void* SaveGame_CombatBehaviorCheckUnreachableTarget(CombatBehaviorThread* ctx /* src: GUESS (medium) */, BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_1408c26f0
     SKD_METHOD void SaveGame_CombatBehaviorReturnToCombatArea(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_1408c2750
-    SKD_METHOD unsigned __int64 Update_CombatBehaviorExitWater(CombatBehaviorThread* self /* src: GUESS (medium) */); // sub_1408c27a0
+    SKD_METHOD void Update_CombatBehaviorExitWater(CombatBehaviorThread* self /* src: GUESS (medium) */); // sub_1408c27a0
     SKD_METHOD void Update_CombatBehaviorReturnToCombatArea(CombatBehaviorThread* ctx /* src: GUESS (low) */); // sub_1408c2830
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorMaintainOptimalRange(unsigned int freeMemory /* src: GUESS (high) (bit 0 gates the sized free) */); // sub_1408c5b10
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorStrafe(unsigned int flags); // sub_1408c5b50
     SKD_METHOD long long Exit_CombatBehaviorMaintainOptimalRange(CombatBehaviorThread* str /* src: GUESS (medium) */); // sub_1408c5ee0
-    SKD_METHOD long long Exit_CombatBehaviorStrafe(CombatBehaviorThread* array /* src: GUESS (medium) */); // sub_1408c5f30
+    SKD_METHOD void Exit_CombatBehaviorStrafe(CombatBehaviorThread* array /* src: GUESS (medium) */); // sub_1408c5f30
     SKD_METHOD void* GetType_CombatBehaviorMaintainOptimalRange(); // sub_1408c6010
     SKD_METHOD void* LoadGame_CombatBehaviorMaintainOptimalRange(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408c62b0
     SKD_METHOD long long LoadGame_CombatBehaviorStrafe(void** obj /* src: GUESS (medium) */, BGSLoadGameBuffer* src /* src: GUESS (medium) */); // sub_1408c6350

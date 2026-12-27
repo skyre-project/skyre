@@ -18,15 +18,19 @@ extern "C" char* BSAutoQueuedResourceCollection_arrow_52160(BSAutoQueuedResource
 extern "C" void sub_1401d1790(TESModelDB__TESQueuedHandles* self, TESModel* obj, void* x);
 
 // Packs a record {sub_1401aa120(a2), 3, 0x1010001} and forwards it to sub_1401d1790 with obj = a2 ? a2+0x40 : 0.
+namespace {
+struct PreloadRecord {
+    int lodMult;
+    int unk04;
+    int unk08;
+};
+}
+// body: MUDCRAB (unmapped/support/Obj153420.cpp)
 extern "C" void sub_140153420(_A0x569cf5d7__PreloadModelsVisitor* owner /* src: GUESS (low) */, Struct_140153420_a2* a2 /* src: GUESS (low) */) {
-    int record[6];  // src: GUESS (medium)
-    record[0] = TES_GetLODMult(a2);
-    BSAutoQueuedResourceCollection* holder = (BSAutoQueuedResourceCollection*)(*(char**)&owner->queued);  // src: GUESS (low)
-    record[1] = 3;
-    record[2] = 0x1010001;
-    void** inner = (void**)BSAutoQueuedResourceCollection_arrow_52160(holder);  // src: GUESS (low)
-    TESModel* target = (TESModel*)&a2->unk40;  // src: GUESS (low)
-    if (!a2)
-        target = 0;
-    sub_1401d1790((TESModelDB__TESQueuedHandles*)*inner, target, record);
+    PreloadRecord record;
+    record.lodMult = TES_GetLODMult(a2);
+    record.unk04 = 3;
+    record.unk08 = 0x1010001;
+    void** inner = (void**)BSAutoQueuedResourceCollection_arrow_52160(*(BSAutoQueuedResourceCollection**)&owner->queued);
+    sub_1401d1790((TESModelDB__TESQueuedHandles*)*inner, a2 ? (TESModel*)&a2->unk40 : nullptr, (int*)&record);
 }

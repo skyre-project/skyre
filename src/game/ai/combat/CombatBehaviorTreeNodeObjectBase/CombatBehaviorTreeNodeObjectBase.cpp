@@ -1739,7 +1739,7 @@ extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const 
 extern "C" void AITimer_SaveGame(float* self, BGSSaveGameBuffer* stream);  // 140736e90
 extern "C" long long AITimeStamp_SaveGame(float* self, BGSSaveGameBuffer* stream);  // 140736f90
 extern "C" void CombatBehaviorThread_Ascend(char* self);  // 140872fa0
-extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
+extern "C" void CombatBehaviorThread_SetStatus(char* a, bool b);  // 1408732d0
 extern "C" void CombatBehaviorFallbackSelector_NextChildSelector_Enter(char* a);  // 14055f210
 extern "C" long long CombatBehaviorParallel_dtor(clib::BSTArray<void>* owner);  // 1408701a0
 extern "C" void sub_140874bc0(void* obj, void* out);
@@ -2594,7 +2594,7 @@ void CombatBehaviorTreeNodeObjectBase::Update_NextChildSelector(CombatBehaviorTh
         CombatBehaviorThread_Ascend((char*)threadCtx);  // CombatBehaviorThread::Ascend
         return;
     }
-    CombatBehaviorThread_SetStatus((char*)threadCtx, 0);
+    CombatBehaviorThread_SetStatus((char*)threadCtx, false);
     CombatBehaviorFallbackSelector_NextChildSelector_Enter((char*)targetKey);  // CombatBehaviorThread::UpdateState
 }
 
@@ -2937,7 +2937,7 @@ __int64 CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorFindWeapon(Combat
         char** tlsBlock = (char**)__readgsqword(0x58);  // src: GUESS (medium)
         if (nodeType == 5) {
             Opaque_14087a240_thread* thread = (Opaque_14087a240_thread*)((Struct_14087a240_g_tls_index*)tlsBlock[g_tls_index])->unk6A0;  // src: GUESS (medium)
-            CombatBehaviorThread_SetStatus((char*)thread, (char*)1);
+            CombatBehaviorThread_SetStatus((char*)thread, true);
             return ((__int64 (*)(char*))CombatBehaviorThread_Ascend)((char*)thread);
         } else {
             Struct_14055f590_threadBlk* threadSlots = (Struct_14055f590_threadBlk*)tlsBlock[g_tls_index];  // src: GUESS (medium)
@@ -3587,7 +3587,7 @@ void CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorBlockAttack(CombatBe
     }
 
     if (timer[3] == 0.0f) {
-        CombatBehaviorThread_SetStatus(tls_6a0, nullptr);
+        CombatBehaviorThread_SetStatus(tls_6a0, false);
         timer[2] = AITimer_fTimer;
         timer[3] = 0.25f;
     }
@@ -4681,7 +4681,7 @@ void CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorFindLateralAttackLoc
         // per-thread block: TLS array from gs:[0x58] indexed by the module's TLS slot
         Struct_140893360_tls* tls = (Struct_140893360_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
         Opaque_140893360_thread* thread = (Opaque_140893360_thread*)tls->unk6A0;  // src: GUESS (medium)
-        CombatBehaviorThread_SetStatus((char*)thread, (char*)1);
+        CombatBehaviorThread_SetStatus((char*)thread, true);
         CombatBehaviorThread_Ascend((char*)thread);
         return;
     }
@@ -6527,7 +6527,7 @@ unsigned long long CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorDiveBo
         // TLS slot holds the current combat thread; type 5 entries hand off to Ascend
         Struct_140893360_tls* tls = (Struct_140893360_tls*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)(g_tls_index) * 8);  // src: GUESS (medium)
         Opaque_1408b2820_thread* thread = (Opaque_1408b2820_thread*)tls->unk6A0;  // src: GUESS (medium)
-        CombatBehaviorThread_SetStatus((char*)thread, (char*)1);
+        CombatBehaviorThread_SetStatus((char*)thread, true);
         CombatBehaviorThread_Ascend((char*)thread);
         return 0;
     }
@@ -7241,23 +7241,22 @@ void CombatBehaviorTreeNodeObjectBase::SaveGame_CombatBehaviorReturnToCombatArea
     CombatObject_Save(stream, entries[1]);
 }
 
+extern "C" __declspec(thread) char* combat_tls6a0;  // the CombatBehaviorThread that runs on this thread
+
 // sub_1408c27a0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorExitWater>::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 46 of 46 other sourced functions in this slot have the name)
-unsigned __int64 CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorExitWater(CombatBehaviorThread* self /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Function_8c27a0.cpp)
+void CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorExitWater(CombatBehaviorThread* self /* src: GUESS (medium) */) {
     SKD_FN(1408c27a0);
-    Struct_140881f30_tlsSlot* node = (Struct_140881f30_tlsSlot*)(self->stack.buffer + self->stackPos);  // src: GUESS (medium) child node looked up via self+0x120
+    Struct_140881f30_tlsSlot* node = (Struct_140881f30_tlsSlot*)(self->stack.buffer + self->stackPos);  // src: GUESS (medium)
     ((CombatPath*)node->unk00)->Update();
-    int state = ((Struct_14088c7e0_unk00*)node->unk00)->unk14;  // src: GUESS (medium) state field at +0x14
+    unsigned state = ((Struct_14088c7e0_unk00*)node->unk00)->unk14;  // src: GUESS (medium)
     if (state == 5) {
-        // state 5 path: fetch the per-thread object at TLS slot 0x6a0 and run it
-        Opaque_1408c27a0_thread* thread = (Opaque_1408c27a0_thread*)*(char**)(*(char**)(__readgsqword(0x58) + (unsigned __int64)g_tls_index * 8) + 0x6a0);  // src: GUESS (medium)
-        ((void (*)(char* thread /* src: GUESS (medium) */, char* value /* src: GUESS (low) */))CombatBehaviorThread_SetStatus)((char*)thread, (char*)1);
-        return ((unsigned __int64 (*)(char*))CombatBehaviorThread_Ascend)((char*)thread);
+        char* thread = combat_tls6a0;
+        CombatBehaviorThread_SetStatus(thread, true);
+        CombatBehaviorThread_Ascend(thread);
+    } else if (state < 1 || state > 3) {
+        CombatBehaviorThread_Ascend(combat_tls6a0);
     }
-    size_t idx = (unsigned int)(state - 1);  // src: GUESS (low) state-1 used as range index
-    if ((unsigned int)idx > 2)
-        return ((unsigned __int64 (*)(char*))CombatBehaviorThread_Ascend)(
-            *(char**)(*(char**)(__readgsqword(0x58) + (unsigned __int64)g_tls_index * 8) + 0x6a0));
-    return idx;  // src: GUESS (low)
 }
 
 // sub_1408c2830  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorReturnToCombatArea>::Update  // src: LE_MAP (?Update@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorReturnToCombatArea@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x4 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorReturnToCombatArea@@ +1 more)
@@ -7325,20 +7324,25 @@ long long CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorMaintainOptimalRa
     }
 }
 
-// sub_1408c5f30  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorStrafe>::Exit  // src: FO4_PDB (CombatBehaviorTreeNodeObjectBase<CombatBehaviorStrafe>::Exit, vtable sim 0.71)
-long long CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorStrafe(CombatBehaviorThread* array /* src: GUESS (medium) */) {
-    SKD_FN(1408c5f30);
-    long long result = 0;
-    {
-        SizeDec g{((char*)array)};
-        // Element pointer at data[size - 8]; the size is popped when g goes out of scope.
-        volatile signed __int32* refObj = *(volatile signed __int32**)(*(char**)array + (unsigned int)(array->stack.size - 8));  // src: GUESS (medium)
-        if (refObj && (result = (unsigned int)_InterlockedExchangeAdd((volatile long*)(refObj + 2), -1), (unsigned int)result == 1)) {
-            // Last reference dropped: call the object's destroy slot (vtable +0x8).
-            result = ((long long (*)(volatile int*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);
-        }
+namespace {
+struct StackRefPtr {
+    NiRefObject* object;
+    ~StackRefPtr() {
+        NiRefObject* held = object;
+        if (held && _InterlockedDecrement((volatile long*)((char*)held + 8)) == 0)
+            held->DeleteThis();
     }
-    return result;
+};
+}
+
+// sub_1408c5f30  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorStrafe>::Exit  // src: FO4_PDB (CombatBehaviorTreeNodeObjectBase<CombatBehaviorStrafe>::Exit, vtable sim 0.71)
+// body: MUDCRAB (unmapped/support/FreeFunction_8c5f30.cpp)
+void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorStrafe(CombatBehaviorThread* array /* src: GUESS (medium) */) {
+    SKD_FN(1408c5f30);
+    // the counted pointer on top of the thread's stack is destroyed, then popped
+    const unsigned int step = sizeof(StackRefPtr);
+    ((StackRefPtr*)(*(char**)array + (unsigned int)(array->stack.size - step)))->~StackRefPtr();
+    array->stack.size -= step;
 }
 
 // sub_1408c6010  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorMaintainOptimalRange>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorMaintainOptimalRange@@@@UBEABVBSFixedString@@XZ, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: CombatBehaviorTreeNodeObject::GetType)

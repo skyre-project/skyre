@@ -37,36 +37,32 @@ FindTriangleForLocationWaterFilter* FindTriangleForLocationWaterFilter::Deleting
     return this;  // src: GUESS (low)
 }
 
+static __forceinline bool IsWaterTriangle(const Struct_1411b8fe0_entry* entry) { return (entry->unk0C >> 9) & 1; }
+
 // sub_1411b8fe0  name: FindTriangleForLocationWaterFilter::IsValidTri  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of FindTriangleForLocationFilter; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_1411b8fe0: height-window test chosen by flag 0x200 of the a3->tbl[a4] entry (0x10 bytes each, table at +0x28).
-unsigned int FindTriangleForLocationWaterFilter::IsValidTri_1411b8fe0(void* posA__p, BSNavmesh* owner /* src: GUESS (medium) */, unsigned short index /* src: GUESS (medium) */, void* posB__p) {
+// body: MUDCRAB (skyrim_shared/pathfinding/FindTriangleForLocationWaterFilter_11b8fe0.cpp)
+bool FindTriangleForLocationWaterFilter::IsValidTri_1411b8fe0(void* posA__p, BSNavmesh* owner /* src: GUESS (medium) */, unsigned short index /* src: GUESS (medium) */, void* posB__p) {
     SKD_FN(1411b8fe0);
     FindTriangleForLocationFilterCheckDeltaZ* bounds /* src: GUESS (medium) */ = (FindTriangleForLocationFilterCheckDeltaZ*)this;
     Struct_1411b8fe0_posA* posA /* src: GUESS (medium) */ = (Struct_1411b8fe0_posA*)posA__p;
     Struct_1411b8fe0_posA* posB /* src: GUESS (medium) */ = (Struct_1411b8fe0_posA*)posB__p;
     Struct_1411b8fe0_entry* entry = (Struct_1411b8fe0_entry*)&((clib::BSNavmeshTriangle*)owner->triangles.data)[(unsigned long long)index];  // src: GUESS (medium)
     // bit 9 (0x200) of the entry flags selects the two-sided window check
-    if (entry && ((entry->unk0C >> 9) & 1)) {
-        float zA = posA->unk08;  // src: GUESS (medium)
-        float dA = zA - posB->unk08;  // src: GUESS (medium)
-        if (dA >= 0.0f) {
-            if (!(zA > ((float*)bounds)[4]))
-                return 1;
-            if (dA >= 0.0f)
-                return 0;
-        }
-        if (!(dA >= *(float*)kFloat_Neg64))
-            return 0;
-        return 1;
+    if (entry && IsWaterTriangle(entry)) {
+        const float d = posA->unk08 - posB->unk08;
+        if (d >= 0.0f && !(posA->unk08 > ((float*)bounds)[4]))
+            return true;
+        if (d < 0.0f && d >= *(float*)kFloat_Neg64)
+            return true;
+        return false;
+    } else {
+        const float d = posA->unk08 - posB->unk08;
+        if (d >= 0.0f && !(d > bounds->maxDistAbove))
+            return true;
+        if (d < 0.0f && !(-d > bounds->maxDistBelow))
+            return true;
+        return false;
     }
-    float d = posA->unk08 - posB->unk08;  // src: GUESS (medium)
-    if (d >= 0.0f) {
-        if (!(d > bounds->maxDistAbove))
-            return 1;
-        if (d >= 0.0f)
-            return 0;
-    }
-    if (-d > bounds->maxDistBelow)
-        return 0;
-    return 1;
 }
+

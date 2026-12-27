@@ -741,11 +741,11 @@ unsigned int* bhkLiquidAction::LoadBinary_1410becd0(NiStream* ctx /* src: GUESS 
 
 // sub_1410bed30  name: bhkLiquidAction::SaveBinary  // src: FNV_XBOX_PDB (vtable slot 0x1b of bhkLiquidAction, by order between named slots)
 // sub_1410bed30: virtual fetch at vtbl+0x178, conditional bswap of 4 dwords, call sub_141090af0, bswap again.
-long long bhkLiquidAction::SaveBinary_1410bed30(NiStream* stream /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj10bed30.cpp)
+void bhkLiquidAction::SaveBinary_1410bed30(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(1410bed30);
     char flag;  // src: GUESS (low)  -- out-param for the virtual fetch
     unsigned int* fields = (unsigned int*)this->CreateCinfo((bool*)&flag);  // src: GUESS (medium)
-    unsigned int* fieldsOut = fields;  // src: GUESS (medium)  -- kept for the post-call swap
     // Byte-swap only when the stream is not in the native-endian mode (flag at +0x20C == 1).
     if (stream->saveLittleEndian != 1) {
         fields[4] = _byteswap_ulong(fields[4]);
@@ -753,15 +753,13 @@ long long bhkLiquidAction::SaveBinary_1410bed30(NiStream* stream /* src: GUESS (
         fields[6] = _byteswap_ulong(fields[6]);
         fields[7] = _byteswap_ulong(fields[7]);
     }
-    long long status = bhkUnaryAction_SaveBinary(this, stream);  // src: GUESS (medium)
+    bhkUnaryAction_SaveBinary(this, stream);  // src: GUESS (medium)
     if (stream->saveLittleEndian != 1) {
-        fieldsOut[4] = _byteswap_ulong(fieldsOut[4]);
-        fieldsOut[5] = _byteswap_ulong(fieldsOut[5]);
-        fieldsOut[6] = _byteswap_ulong(fieldsOut[6]);
-        status = _byteswap_ulong(fieldsOut[7]);
-        fieldsOut[7] = status;
+        fields[4] = _byteswap_ulong(fields[4]);
+        fields[5] = _byteswap_ulong(fields[5]);
+        fields[6] = _byteswap_ulong(fields[6]);
+        fields[7] = _byteswap_ulong(fields[7]);
     }
-    return status;  // src: GUESS (low)
 }
 
 // sub_1410bf2a0  name: bhkLiquidAction::~bhkLiquidAction  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkLiquidAction, by order between named slots)

@@ -290,15 +290,21 @@ unsigned int BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_Act
     return outDword;  // src: GUESS (low)
 }
 
+namespace {
+__forceinline float ReadRoll(void* source, void* name, unsigned char flag, void* actor) {
+    float roll;
+    ActorRollChannel_Actor_float_call(source, name, flag, actor, (unsigned int*)&roll);
+    return roll;
+}
+}
+
 // sub_1406c0840  name: BSTAnimationGraphDataChannel<Actor,float,ActorRollChannel>::PollChannelUpdateImpl  // src: LE_MAP (?PollChannelUpdateImpl@?$BSTAnimationGraphDataChannel@VActor@@MVActorRollChannel@@@@EAEXXZ, matched by vtable slot 0x1 of ?$BSTAnimationGraphDataChannel@VActor@@MVActorRollChannel@@)
 // Wrapper: forwards to sub_1407c6ba0, stores 32-bit out-value into this+0x18 and returns it.
-unsigned __int64 BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_ActorRollChannel(unsigned char flag /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Function_6c0840.cpp)
+void BSTAnimationGraphDataChannel::PollChannelUpdateImpl_Actor_Float_ActorRollChannel(unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1406c0840);
-    unsigned int outValue;  // src: GUESS (medium)
-    ActorRollChannel_Actor_float_call(&this->sourceActor, &this->channelName, flag, this->sourceActor, &outValue);
-    u64 widened = outValue;  // src: GUESS (medium)
-    this->value = outValue;
-    return widened;  // src: GUESS (low)
+    const float roll = ReadRoll(&this->sourceActor, &this->channelName, flag, this->sourceActor);
+    memcpy(&this->value, &roll, sizeof(roll));
 }
 
 // sub_1406c0890  name: BSTAnimationGraphDataChannel<Actor,float,ActorSpeedChannel>::PollChannelUpdateImpl  // src: LE_MAP (?PollChannelUpdateImpl@?$BSTAnimationGraphDataChannel@VActor@@MVActorSpeedChannel@@@@EAEXXZ, matched by vtable slot 0x1 of ?$BSTAnimationGraphDataChannel@VActor@@MVActorSpeedChannel@@)

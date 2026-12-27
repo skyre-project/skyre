@@ -166,7 +166,7 @@ struct Struct_1412283f0_a1 {
 };
 static_assert(sizeof(Struct_1412283f0_a1) == 0x88, "Struct_1412283f0_a1 layout");
 }
-extern "C" void MovementAgentPathFollowerFlight_ctor_741d0(void* p);  // 1415741d0
+extern "C" void MovementAgentPathFollowerFlight_ctor_741d0(void* p) throw(...);  // 1415741d0
 extern "C" unsigned int* BSReadWriteLock_ctor(unsigned int* p);  // 140ce3230
 extern "C" char DAT_141ac7a40[];
 extern "C" char DAT_141ac7ab8[];
@@ -231,18 +231,20 @@ struct LockGuard_141228700 {
     ~LockGuard_141228700() { if (p) BSReadWriteLock_UnlockForRead(p); }
 };
 }
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
 extern "C" void WriteBezierCurve(PathingStreamSaveGame* a, void* b);  // 1412299b0
 namespace {
 struct Hold {
   void* p;  // src: GUESS (medium)
   void* q;  // src: GUESS (low)
   unsigned n;  // src: GUESS (medium)
-  ~Hold() {
-    if (p) BSTArrayHeapAllocator_Deallocate((void**)this);
-    n = 0;
+  void Release() noexcept {
+    if (p) {
+      BSTArrayHeapAllocator_Deallocate((void**)this);
+      n = 0;
+    }
     BSTArrayBase_dtor_e0ca0(&n);
     BSTArrayHeapAllocator_dtor(this);
   }
@@ -637,16 +639,26 @@ unsigned int MovementAgentPathFollowerFlight::CalculateAnticipatedLocationAndDir
     return (unsigned int)(bool)(result);
 }
 
+namespace {
+// The two arrays the flight path is copied into; constructed and destroyed as one object.
+struct FlightSnapshot_141228880 {
+    Hold a;
+    Hold b;
+    FlightSnapshot_141228880() { MovementAgentPathFollowerFlight_ctor_741d0(this); }  // sub_1415741d0
+    ~FlightSnapshot_141228880() {
+        b.Release();
+        a.Release();
+    }
+};
+}
+
 // sub_141228880  name: MovementAgentPathFollowerFlight::SaveGame  // src: FO4_PDB (MovementAgentPathFollowerFlight::SaveGame, grow rv6 G2)
 // Visitor dispatch over a1's float/handle fields via a2 vtable, with two holder cleanups (EH frame).
+// body: MUDCRAB (unmapped/support/MovementAgentPathFollowerFlight_1228880.cpp)
 void MovementAgentPathFollowerFlight::SaveGame(PathingStreamSaveGame* visitor /* src: GUESS (medium) */) {
     SKD_FN(141228880);
   // ONE 0x30 object (retail rsp0-0x40): two arrays a (+0x0) and b (+0x18, retail rsp0-0x28); sub_1415741d0
   // initialises both (writes to +0x2c)
-  struct { Hold a; Hold b; } ab;  // src: GUESS (medium)
-  static_assert(sizeof(ab) == 0x30, "retail size");
-  Hold& a = ab.a;  // src: GUESS (medium)
-  Hold& b = ab.b;  // src: GUESS (medium)
   ((void (*)(void*, unsigned))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_4)(visitor, this->unk38);
   ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, 0.0f);
   ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, 0.0f);
@@ -659,18 +671,17 @@ void MovementAgentPathFollowerFlight::SaveGame(PathingStreamSaveGame* visitor /*
   ((void (*)(void*, unsigned))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_4)(visitor, this->curPathNodeIndex);
   ((void (*)(void*, unsigned))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_4)(visitor, this->lastPathNodeIndex);
   WriteBezierCurve(visitor, (char*)this + 0x60);
-  MovementAgentPathFollowerFlight_ctor_741d0(&ab);
+  FlightSnapshot_141228880 ab;  // src: GUESS (medium)
+  static_assert(sizeof(ab) == 0x30, "retail size");
+  Hold& a = ab.a;
+  Hold& b = ab.b;
   unsigned cnt = a.n;  // src: GUESS (medium)
   ((void (*)(void*, unsigned))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_4)(visitor, cnt);
-  if (cnt) {
-    size_t off = 0;  // src: GUESS (medium)
-    unsigned rem = cnt;  // src: GUESS (medium)
-    do {
-      ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, *(float*)((char*)a.p + off));
-      ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, *(float*)((char*)a.p + off + 4));
-      ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, *(float*)((char*)a.p + off + 8));
-      off += 12;
-    } while (--rem);
+  for (unsigned i = 0; i < cnt; ++i) {
+    const float* point = (const float*)((char*)a.p + 12ULL * i);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, point[0]);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, point[1]);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_1)(visitor, point[2]);
   }
   ((void (*)(void*, unsigned))(*(PathingStreamSaveGame_vtbl**)(visitor))->DoWrite_4)(visitor, b.n);
 }

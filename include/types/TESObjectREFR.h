@@ -593,7 +593,7 @@ struct TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEvent
     SKD_METHOD void* GetDeltaForAngle(void* outVec__p, float offset /* src: GUESS (medium) */);    // sub_1402f4290
     SKD_METHOD void AddWaterRefToWaterSystem();         // sub_1402f56e0
     SKD_METHOD void RemoveWaterRefFromWaterSystem();    // sub_1402f57f0
-    SKD_METHOD unsigned* GetHandle(unsigned* out /* src: GUESS (medium) */);           // sub_1402f60c0
+    __declspec(noinline) unsigned* GetHandle(unsigned* out /* src: GUESS (medium) */) throw(...);           // sub_1402f60c0
     SKD_METHOD void AttachEnchantmentVisuals(BSFadeNode* targetHint /* src: GUESS (low) */, TESBoundObject* targetRef /* src: GUESS (medium) */, BaseExtraList* keyOverride /* src: GUESS (medium) */); // sub_1402f6180
     SKD_METHOD bool IsSkyStaticRef();                   // sub_1402f62a0
     SKD_METHOD long long GetDisplayNameLength();        // sub_1402f6310

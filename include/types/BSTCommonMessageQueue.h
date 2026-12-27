@@ -70,13 +70,13 @@ struct BSTCommonMessageQueue : public BSTMessageQueue {
     SKD_METHOD unsigned int TryPush_NiPointer(void* msg /* src: GUESS (medium) */);            // sub_1411f8580
     SKD_METHOD BSTCommonMessageQueue* DeletingDtor_FunctionMessage(unsigned int flags /* src: GUESS (medium) */); // sub_1414c87d0
     SKD_METHOD BSTCommonMessageQueue* DeletingDtor_SuspendedStack(unsigned int flags /* src: GUESS (medium) */); // sub_1414c8800
-    SKD_METHOD unsigned int Pop_FunctionMessage(void* out /* src: GUESS (low) */); // sub_1414cabc0
+    SKD_METHOD bool Pop_FunctionMessage(void* out /* src: GUESS (low) */); // sub_1414cabc0
     SKD_METHOD unsigned int Pop_SuspendedStack(void* out /* src: GUESS (medium) */); // sub_1414cac10
     SKD_METHOD unsigned int Push_FunctionMessage(void* msg /* src: GUESS (medium) */); // sub_1414caef0
     SKD_METHOD unsigned int Push_SuspendedStack(void* msg /* src: GUESS (medium) */);      // sub_1414caf40
-    SKD_METHOD unsigned int TryPop_FunctionMessage(void* msg /* src: GUESS (medium) */); // sub_1414cd890
+    SKD_METHOD bool TryPop_FunctionMessage(void* msg /* src: GUESS (medium) */); // sub_1414cd890
     SKD_METHOD unsigned int TryPop_SuspendedStack(void* msg /* src: GUESS (medium) */); // sub_1414cd8f0
-    SKD_METHOD unsigned int TryPush_FunctionMessage(void* msg /* src: GUESS (low) */);  // sub_1414cd950
+    SKD_METHOD bool TryPush_FunctionMessage(void* msg /* src: GUESS (low) */);  // sub_1414cd950
     SKD_METHOD unsigned int TryPush_SuspendedStack(void* msg /* src: GUESS (medium) */);      // sub_1414cd9b0
 };
 

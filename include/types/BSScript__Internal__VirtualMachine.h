@@ -280,7 +280,7 @@ struct BSScript__Internal__VirtualMachine : public BSScript__IVirtualMachine, pu
     SKD_METHOD unsigned int FindObjectByHandle_1414b8c60(__int64 a2 /* src: GUESS (low) */, __int64* out /* src: GUESS (medium) */); // sub_1414b8c60
     SKD_METHOD bool ReadVersionedInt(BSMemStorage* stream /* src: GUESS (high) */, unsigned long long* outValue /* src: GUESS (high) */); // sub_1414b8d20
     SKD_METHOD unsigned int ReleaseHandleAndRelookup(int lookupKey /* src: GUESS (low) */, volatile long** handle /* src: GUESS (medium) */); // sub_1414b8dd0
-    SKD_METHOD unsigned int CreateCodeTasklet(char* src /* src: GUESS (low) */, void** outPtr /* src: GUESS (medium) */); // sub_1414b8eb0
+    __declspec(noinline) bool CreateCodeTasklet(char* src /* src: GUESS (low) */, void** outPtr /* src: GUESS (medium) */); // sub_1414b8eb0
     SKD_METHOD void PurgeUnreferencedHandles();         // sub_1414b8fa0
     SKD_METHOD void ProcessPendingEvents(void* ctx /* src: GUESS (low) */); // sub_1414bb1c0
     SKD_METHOD BSScript__Internal__VirtualMachine* Destruct_1414c8ab0(unsigned int flags /* src: GUESS (medium) */); // sub_1414c8ab0

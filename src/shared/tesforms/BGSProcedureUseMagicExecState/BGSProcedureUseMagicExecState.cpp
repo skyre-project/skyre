@@ -93,6 +93,7 @@ struct RefHold {
 };
 }
 extern "C" void Actor_ClearLookAtTarget(Actor* aw1);  // 1406a6c90
+extern "C" void Actor_SetLooking(Actor* actor, float pitch);  // 140692eb0
 extern "C" MagicCaster* Actor_GetMagicCasterAt(Actor* a, unsigned int b);  // 1406d4d20
 extern "C" void AIProcess_SetHigh_DetectAlert(char* a, char* b);  // 1406f22b0
 extern "C" void sub_140700dc0(char* a, char* b);
@@ -216,11 +217,12 @@ BSEventNotifyControl BGSProcedureUseMagicExecState::ProcessEvent(const TESSpellC
 
 // sub_1404906c0  name: BGSProcedureUseMagicExecState::CleanUp  // src: LE_MAP (?CleanUp@BGSProcedureUseMagicExecState@@UAEXAAVBGSProcedureCleanUpContext@@@Z, matched by vtable slot 0x1 of BGSProcedureUseMagicExecState)
 // sub_1404906c0: object state reset and component update
+// body: MUDCRAB (unmapped/support/BGSProcedureUseMagicExecState_4906c0.cpp)
 void BGSProcedureUseMagicExecState::CleanUp(Actor** arContext /* name src: FO4_PDB */) {
     SKD_FN(1404906c0);
     Actor* obj = *arContext;  // src: GUESS (medium)
     Actor_ClearLookAtTarget(obj);
-    obj->SetLooking(0.0f, 0, 0);  // Actor::SetLooking
+    Actor_SetLooking(obj, 0.0f);
     *(uint32_t*)&obj->actorState2 &= ~4u;  // clear flag bit in actorState2 (0xCC)
     if (this->magic != nullptr) {
         MagicCaster* caster = Actor_GetMagicCasterAt(obj, this->castingSource);  // src: GUESS (medium)

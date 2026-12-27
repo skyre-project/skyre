@@ -40,7 +40,7 @@ struct JobListManager__ServingThread : public BSThread, public BSTSingletonSDM {
     unsigned char _pad_73[0x5];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD JobListManager__ServingThread* Destruct_14060f130(char freeFlag /* src: GUESS (medium) */); // sub_14060f130
+    SKD_METHOD JobListManager__ServingThread* Destruct_14060f130(unsigned int freeFlag /* src: GUESS (medium) */); // sub_14060f130
     SKD_METHOD long long ServingThread_Run();           // sub_14060f1e0
 };
 
