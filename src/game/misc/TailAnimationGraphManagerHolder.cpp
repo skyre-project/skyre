@@ -162,6 +162,6 @@ TailAnimationGraphManagerHolder* TailAnimationGraphManagerHolder::DeletingDtor(u
         ((PolymorphicObject*)refHolder)->DeletingDtor(1);
     IAnimationGraphManagerHolder_dtor_53600(vptrSlot);
     if (flag & 1)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x30);
     return this;
 }

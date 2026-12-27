@@ -2388,7 +2388,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataRefOLD(unsigned
     *((void**)this) = IBSTCreator_IPackageData_vftable;
     // bit 0 set: the deleting-dtor path frees the object
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -2468,7 +2468,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataBool(unsigned i
     *((void**)this) = IBSTCreator_IPackageData_vftable;
     // bit 0 of flags requests freeing the object (deleting dtor)
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -2655,7 +2655,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureDialogueExecState
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
     // bit 0 of flags requests the delete (free) path
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -2715,7 +2715,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFlightGrabExecSta
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
     // bit 0 of flags is the "free storage" request of a scalar deleting dtor
     if (flags & 1)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -2725,7 +2725,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureFollowExecState(u
     // Store the global vtable pointer first; bit 0 of flags asks for the extra teardown call.
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -2948,7 +2948,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureTreeStackedExecSt
     *(void**)this = IBSTCreator_IProcedureTreeExecState_vftable;
     // bit 0 of flags requests freeing the object (scalar deleting dtor)
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -2958,7 +2958,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureUseIdleMarkerExec
     SKD_FN(140458b40);
     *((void**)this) = IBSTCreator_IProcedureTreeExecState_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -5167,7 +5167,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestSafeStraightLin
     *((void**)this) = IBSTCreator_BSPathingRequest_vftable;
     // bit 0 of flags requests the free path
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -5200,7 +5200,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_PathingRequestStopMoving(unsi
     *(void**)this = IBSTCreator_BSPathingRequest_vftable;
     // bit 0 of flags requests freeing the object (scalar deleting destructor)
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -5301,7 +5301,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementParametersFixed(unsig
     SKD_FN(14078fba0);
     *((void**)this) = IBSTCreator_IMovementParameters_vftable;
     if ((deleteFlag & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -5452,7 +5452,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentSprintAct
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
     // bit 0 of flags is the scalar-deleting "free this object" bit
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -5760,7 +5760,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_AllowRotationHandler(unsigned
     // Reset the vtable pointer to this class's vtable before any optional free.
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -6163,7 +6163,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightActionHandler(unsigned 
     SKD_FN(1407d2ce0);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)  // bit 0 of the deleting-dtor flags: free the object
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -6173,7 +6173,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_FlightActionReleaseHandler(un
     SKD_FN(1407d2d10);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);
     return this;
 }
 
@@ -6626,7 +6626,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_StopMountCameraHandler(unsign
     SKD_FN(1407d3520);
     *(char**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((freeMemory & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -6668,7 +6668,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_WeaponBeginDrawRightHandler(u
     SKD_FN(1407d35e0);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);
     return this;
 }
 
@@ -6711,7 +6711,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_ZeroPitchHandler(unsigned int
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 set: free the object after resetting the vptr
     if ((deleteFlags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -8371,7 +8371,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatAreaStandard(unsigned i
     // Reset the vtable pointer to this creator's vtable before any free.
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -9362,7 +9362,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathingRequestStandard(
     *((void**)this) = IBSTCreator_BSPathingRequest_vftable;
     // bit 0 of flags requests freeing the object after the dtor
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -9847,7 +9847,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BSUIScaleformData(unsigned in
     // Reset the vtable pointer to this creator's vtable before any free.
     *((void**)this) = IBSTCreator_IUIMessageData_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -10032,7 +10032,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BSPathingSolution(unsigned in
     SKD_FN(1411d71b0);
     *(char**)this = IBSTCreator_BSPathingSolution_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -10205,7 +10205,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageSetStaticPath(
     SKD_FN(14121af30);
     *((void**)this) = IBSTCreator_MovementMessage_vftable;
     if ((flag & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);
     return this;
 }
 
@@ -10280,7 +10280,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPostUpdateArbiter(uns
     SKD_FN(14121b6e0);
     *(char**)this = IBSTCreator_MovementArbiter_vftable;
     if ((deleteFlags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -10540,7 +10540,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementPathManagerAgentLoade
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
     // bit 0 of flags requests freeing this after the vtable is set
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);
     return this;
 }
 

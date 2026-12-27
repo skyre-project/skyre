@@ -14,7 +14,7 @@ struct Struct_1408b16e0_this {
 };
 static_assert(sizeof(Struct_1408b16e0_this) == 0x3C, "Struct_1408b16e0_this layout");
 }
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void* CombatBehaviorController_GetCurrentAttacker(void);  // 14086ec30
 
 // sub_1408afb40  name: CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor,FLY_STATE (__cdecl ActorState::*)(void)const __ptr64>,FLY_STATE,OpEquals> > >::`scalar deleting destructor'  // src: FO4_PDB (CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor,FLY_STATE (__cdecl ActorState::*)(void)const __ptr64>,FLY_STATE,OpEquals> > >::`scalar deleting destructor', vtable sim 0.74)
@@ -23,7 +23,7 @@ CombatBehaviorTreeValueNodeT* CombatBehaviorTreeValueNodeT::DeletingDtor_UInt_Ac
     this->Destruct();
     // flags bit 0 requests the storage be freed (deleting-destructor behaviour)
     if ((flags & 1) != 0)
-        operator_delete_sized(this);
+        operator_delete_sized(this, 0x40);
     return this;
 }
 

@@ -5,7 +5,7 @@
 extern "C" char DAT_1418c22a8[];
 extern "C" char DAT_1417df350[];
 extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e2e40
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" _A0xdf2ae3c3__ActorValueFormFactory* sub_140442e40(_A0xdf2ae3c3__ActorValueFormFactory* self /* src: GUESS (medium) */, unsigned char flags /* src: GUESS (medium) */) {
     try {
@@ -13,7 +13,7 @@ extern "C" _A0xdf2ae3c3__ActorValueFormFactory* sub_140442e40(_A0xdf2ae3c3__Acto
         IFormFactory_UnregisterFormFactory(0x5f);
         *(void**)self = IFormFactory_vftable;
         if (flags & 1)
-            operator_delete_sized(self);  // src: GUESS (low)
+            operator_delete_sized(self, 0x8);  // src: GUESS (low)
     } catch (...) {
         throw;
     }

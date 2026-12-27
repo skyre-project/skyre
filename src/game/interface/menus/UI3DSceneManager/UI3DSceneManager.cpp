@@ -83,7 +83,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* p);  // 140ce0ed0
 extern "C" void sub_14098c3a0(void* p);
 extern "C" long long MenuLight_DeleteChildren(void* p);  // 14098c240
 extern "C" long long MenuLight_ClearLights(void* p);  // 14098bf90
-extern "C" void operator_delete_sized(void* p);  // 1415a743c
+extern "C" void operator_delete_sized(void* p, unsigned long long);  // 1415a743c
 extern "C" UI3DSceneManager* DAT_143230a00;
 namespace {
 // ref-counted release: strong count at +8, scalar-deleting vfunc at slot 1
@@ -319,7 +319,7 @@ void UI3DSceneManager::Destruct_140989240() {
                 if (child) {
                     volatile long* childRef = (volatile long*)child->unk28;  // src: GUESS (medium)
                     if (childRef) RelRef(childRef);
-                    operator_delete_sized(child);
+                    operator_delete_sized(child, 0x38);
                 }
             }
             slot->unk30 = 0;
@@ -329,7 +329,7 @@ void UI3DSceneManager::Destruct_140989240() {
         if (slotObj) {
             volatile long* objRef = (volatile long*)slotObj->unk28;  // src: GUESS (medium)
             if (objRef) RelRef(objRef);
-            operator_delete_sized(slotObj);
+            operator_delete_sized(slotObj, 0x38);
             slots = (char*)this->menuLights.data;
         }
         *(void**)(byteOff + slots) = 0;

@@ -2,11 +2,11 @@
 // sub_140133fe0: calls sub_140134020, conditionally calls sub_1415a743c when bit 0 of a2 is set, returns a1.
 #include "types/Sizing__mpSizer.h"
 extern "C" void sub_140134020(void*);
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" void* sub_140133fe0(Sizing__mpSizer* self, char a2) {
     sub_140134020((void*)self);
     if ((a2 & 1) != 0)
-        operator_delete_sized((void*)self);
+        operator_delete_sized((void*)self, 0x78);
     return (void*)self;
 }

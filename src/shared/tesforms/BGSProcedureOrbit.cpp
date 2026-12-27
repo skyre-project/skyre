@@ -114,7 +114,7 @@ extern "C" __int64 BGSProcedureOrbit_ProcessHigh(void* a1, void** a2);  // 14047
 extern "C" int Actor_GetProcessLevel_af250(Actor* obj);  // 1406af250
 extern "C" __int64 BGSProcedureOrbit_ProcessLow(void* a1, void** a2);  // 1404786a0
 extern "C" char DAT_1418ce3d8[];
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 // Opaque_140478010_creatorEntry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140478010_creatorEntry;
 extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long table /* src: GUESS (medium) */, long long* key /* src: GUESS (medium) */, long long* value /* src: GUESS (medium) */);  // 14045c9f0
@@ -532,7 +532,7 @@ BGSProcedureOrbit* BGSProcedureOrbit::DeletingDtor(unsigned int flags /* src: GU
     this->Destruct();
     // bit 0 set: the deleting variant also frees the object
     if ((flags & 1) != 0)
-        operator_delete_sized((void**)this);
+        operator_delete_sized((void**)this, 0x38);
     return this;
 }
 

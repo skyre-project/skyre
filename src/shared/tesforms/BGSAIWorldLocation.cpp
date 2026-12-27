@@ -19,7 +19,7 @@ struct TESObjectREFR;
 struct TESWorldSpace;
 extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(TESObjectREFR* self);  // 1402f3e00
 extern "C" char DAT_1418c3ac8[];
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_140447a40  name: BGSAIWorldLocation::IsInSameSpaceAs  // src: LE_MAP (?IsInSameSpaceAs@BGSAIWorldLocation@@UBE_NPAVTESObjectREFR@@@Z, matched by vtable slot 0x3 of BGSAIWorldLocation +6 more)
 // Compares vfunc+0x40 result (flag-filtered) against a2[0xC]; falls back to vfunc+0x48 vs sub_1402f3e00(a2).
@@ -60,6 +60,6 @@ BGSAIWorldLocation* BGSAIWorldLocation::DeletingDtor(unsigned int flags /* src: 
     SKD_FN(1404496c0);
     *(char**)this = IAIWorldLocation_vftable;
     if ((flags & 1) != 0)  // bit 0 of the deleting-destructor flags: free the object
-        operator_delete_sized(this);  // src: GUESS (low)
+        operator_delete_sized(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }

@@ -27,6 +27,6 @@ void* NiPointer::Destruct_1414ed2b0(char flags /* src: GUESS (high) */) {
     if (obj && _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)
         obj->DeleteThis();
     if (flags & 1)
-        ((void (*)(void*))operator_delete_sized)(arr);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(arr, 0x8);
     return arr;  // src: GUESS (low)
 }

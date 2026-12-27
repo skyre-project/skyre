@@ -549,7 +549,7 @@ extern "C" float DAT_1420d9658;
 extern "C" float DAT_1417e2820;
 extern "C" float DAT_141b5be28;
 extern "C" char DAT_141b4f0f0[];
-extern "C" void operator_delete_sized(char*);  // 1415a743c
+extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 
 // sub_141587f90  name: BSShadowParabolicLight::BSShadowParabolicLight  // src: LE_MAP (??0BSShadowParabolicLight@@QAE@_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_141587f90: BSShadowParabolicLight constructor
@@ -760,6 +760,6 @@ BSShadowParabolicLight* BSShadowParabolicLight::DeletingDtor(unsigned int flags 
         ((Struct_141588dc0_data*)this->shadowMapDataList.data)->unk144 = -1;  // reset sub-object field before base dtor
     this->Destruct_14155c590();  // src: GUESS (low)
     if (flags & 1)
-        operator_delete_sized((char*)this);  // bit 0: free the object (deleting dtor) (src: GUESS (low))
+        operator_delete_sized((char*)this, 0x560);  // bit 0: free the object (deleting dtor) (src: GUESS (low))
     return this;  // src: GUESS (low)
 }

@@ -52,7 +52,7 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" char SkyrimScript_LoadObjectReferenceHandle(void* a, int* out);  // 1409d1b80
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" void SkyrimScript_DelayFunctor_dtor_b2650(void** a);  // 1409b2650
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_140a31a70  name: SkyrimScript::`anonymous namespace'::ScrollCastFunctor::operator()  // src: LE_MAP (??RScrollCastFunctor@?A0xeb4d5b8c@SkyrimScript@@UAE?AVVariable@BSScript@@XZ, matched by unique string "is in an unloaded cell, so it cannot cast spells...")
 unsigned long long* SkyrimScript___A0xbceaf3ce__ScrollCastFunctor::Cast(unsigned long long* result /* src: GUESS (medium) */) {
@@ -175,6 +175,6 @@ SkyrimScript___A0xbceaf3ce__ScrollCastFunctor* SkyrimScript___A0xbceaf3ce__Scrol
         ((void (*)(void*, int))(*(const BSScript__IVirtualMachine_vtbl**)refObj)->__vecDelDtor)(refObj, 1);
     SkyrimScript_DelayFunctor_dtor_b2650((void**)this);  // src: GUESS (low)
     if (flags & 1)
-        operator_delete_sized(this);  // src: GUESS (low)
+        operator_delete_sized(this, 0x28);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }

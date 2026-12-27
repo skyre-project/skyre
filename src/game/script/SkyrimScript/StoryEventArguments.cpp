@@ -1479,7 +1479,7 @@ StoryEventArguments* StoryEventArguments::DeletingDtor_1409d5060(unsigned int fl
     BSScript_IFunctionArguments_dtor((void**)this);  // src: GUESS (low)
     // bit 0 of flags requests the follow-up call
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x38);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

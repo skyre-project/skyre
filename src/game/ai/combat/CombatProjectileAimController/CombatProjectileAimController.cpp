@@ -983,7 +983,7 @@ CombatProjectileAimController* CombatProjectileAimController::Destruct_14080d5e0
         (*(void**)this) = CombatAimControllerBase_vftable;
         NiRefObject_dtor_54f30(this);
         if (freeFlags & 1)
-            ((void (*)(void*))operator_delete_sized)(this);
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0xd0);
     } catch (...) {
         throw;
     }

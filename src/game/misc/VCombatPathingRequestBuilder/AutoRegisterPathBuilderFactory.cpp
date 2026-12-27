@@ -192,7 +192,7 @@ AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_Com
     SKD_FN(14085e3c0);
     *((void**)this) = IPathBuilderFactoryBase_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -389,7 +389,7 @@ AutoRegisterPathBuilderFactory* AutoRegisterPathBuilderFactory::DeletingDtor_Com
     SKD_FN(1408a4070);
     *((void**)this) = IPathBuilderFactoryBase_vftable;  // install IPathBuilderFactoryBase vtable
     if ((deleteFlags & 1) != 0)  // bit 0 requests freeing the object
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

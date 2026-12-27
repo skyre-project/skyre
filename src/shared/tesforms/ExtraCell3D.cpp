@@ -5,7 +5,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_1417e5f20[];
 
 // sub_14017c430  name: ExtraCell3D::~ExtraCell3D  // src: COMMONLIB (vtable slot 0x0: ~ExtraCell3D() override)
@@ -20,7 +20,7 @@ ExtraCell3D* ExtraCell3D::DeletingDtor(unsigned int freeFlags /* src: GUESS (low
         *(char**)this = BSExtraData_vftable;
         // Bit 0 of freeFlags requests deletion of the object's storage.
         if (freeFlags & 1)
-            operator_delete_sized(this);  // src: GUESS (low)
+            operator_delete_sized(this, 0x18);  // src: GUESS (low)
     } catch (...) {
         throw;
     }

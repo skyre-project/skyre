@@ -19,7 +19,7 @@ extern "C" char* sub_140ee8d80(char* self /* src: GUESS (medium) */, char flags 
             BSFixedString_Release(self);
             // flags bit 1: free the block
             if ((flags & 1) != 0)
-                ((void (*)(void*))operator_delete_sized)(self);
+                ((void (*)(void*, unsigned long long))operator_delete_sized)(self, 0x8);
             return self;  // src: GUESS (low)
         }
     } catch (...) {

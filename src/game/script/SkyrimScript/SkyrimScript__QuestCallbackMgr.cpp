@@ -1134,7 +1134,7 @@ SkyrimScript__QuestCallbackMgr* SkyrimScript__QuestCallbackMgr::Construct(char f
     (*(void**)this) = BSTEventSink_TESQuestStageItemDoneEvent_vftable;
     GameScript_QuestCallbackMgr_pInstance = 0;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0xc8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

@@ -67,7 +67,7 @@ struct Impl : Base {
     }
 };
 }
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_1414fc780  name: BSImagespaceShaderISCopySubRegionCS::BSImagespaceShaderISCopySubRegionCS  // src: GUESS (confidence: high) (placement-constructs Impl in place, calls BSImagespaceShader base ctor, sets vtables and "ISCopySubR)
 // sub_1414fc780: ISCopySubRegionCS imagespace shader constructor (base ctor, vtables, shader-parameter name arrays).
@@ -83,6 +83,6 @@ BSImagespaceShaderISCopySubRegionCS* BSImagespaceShaderISCopySubRegionCS::Deleti
     SKD_FN(141508810);
     this->Destruct_1415647f0();
     if ((flags & 1) != 0)
-        operator_delete_sized(this);
+        operator_delete_sized(this, 0x1a8);
     return this;
 }

@@ -122,7 +122,7 @@ struct TagScope_1410c0570 {
 }
 extern "C" __int64 bhkUnaryAction_LoadBinary(bhkUnaryAction* a1, NiStream* a2);  // 141090a30
 extern "C" long long bhkUnaryAction_SaveBinary(bhkUnaryAction* self /* src: GUESS (medium) */, NiStream* ctx /* src: GUESS (low) */);  // 141090af0
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 struct MemoryManager;
 // 140cde250
 namespace {
@@ -312,7 +312,7 @@ bhkOrientHingedBodyAction* bhkOrientHingedBodyAction::DeletingDtor(int flags /* 
     bhkUnaryAction_dtor_90bb0(this);
     // bit 0 of flags requests freeing the object (scalar deleting dtor)
     if ((flags & 1) != 0)
-        operator_delete_sized(this);
+        operator_delete_sized(this, 0x20);
     return this;
 }
 

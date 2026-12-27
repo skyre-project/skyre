@@ -80,7 +80,7 @@ struct ScatterEntry {
 typedef void(__fastcall* VFn128)(void*, float, unsigned int);
 extern "C" float BGSGamebryoSequenceGenerator_GetBlendPercentage(BGSGamebryoSequenceGenerator*);  // 140bafa60
 extern "C" void NiControllerSequence_Update(void*, float, bool);  // 140f573e0
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_1418e9df0[];
 extern "C" void* DAT_143204668;
 extern "C" char vtbl_1418e9e18[];
@@ -187,7 +187,7 @@ BGSGamebryoSequenceGeneratorHolderSingleton* BGSGamebryoSequenceGeneratorHolderS
     *(void**)this = IGamebryoSequenceGeneratorHolderSingleton_vftable;
     g_pBGSGamebryoSequenceGeneratorHolderSingleton = 0;
     // bit 0 of flags requests freeing the object after the reset
-    if (flags & 1) operator_delete_sized(this);  // src: GUESS (low)
+    if (flags & 1) operator_delete_sized(this, 0x10);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

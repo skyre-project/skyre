@@ -95,7 +95,7 @@ struct Struct_14108a0e0_info {
 };
 static_assert(sizeof(Struct_14108a0e0_info) == 0x10, "Struct_14108a0e0_info layout");
 }
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 extern "C" void* NiStream_GetObjectFromLinkID(void* s);  // 140ee5390
 extern "C" void bhkShape_LinkObject();  // 141082d50
@@ -117,7 +117,7 @@ bhkBvTreeShape* bhkBvTreeShape::DeletingDtor(unsigned int a2) {
     SKD_FN(1403fb790);
     this->Destruct();
     if (a2 & 1)
-        operator_delete_sized(this);
+        operator_delete_sized(this, 0x28);
     return this;
 }
 

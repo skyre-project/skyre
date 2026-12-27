@@ -17,7 +17,7 @@
 #include <stddef.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" __m128 DAT_14181aba0;
 extern "C" __m128 DAT_141829430;
 extern "C" float DAT_1417f423c;
@@ -136,7 +136,7 @@ bhkPCollisionObject* bhkPCollisionObject::DeletingDtor(unsigned int a2) {
     SKD_FN(1402f93c0);
     this->Destruct();
     if ((a2 & 1) != 0)
-        operator_delete_sized(this);
+        operator_delete_sized(this, 0x28);
     return this;
 }
 

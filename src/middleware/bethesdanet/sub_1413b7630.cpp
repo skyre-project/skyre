@@ -4,7 +4,7 @@
 extern "C" char DAT_141b04770[];
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" void* sub_1413b7630(void* self, char a2) {
     Struct_141328320* p = (Struct_141328320*)self;
@@ -16,6 +16,6 @@ extern "C" void* sub_1413b7630(void* self, char a2) {
     bnet_TextBuffers_Clear((void**)&p->unk21FB8);
     bnet_Request_dtor_283c0((char*)p);
     if (a2 & 1)
-        operator_delete_sized(self);
+        operator_delete_sized(self, 0x23048);
     return self;
 }

@@ -446,7 +446,7 @@ extern "C" void HighProcessData_ClearHeadtrackTarget(char* self, int idx, char f
 extern "C" unsigned int BSSimpleList_CountNonNullItems(void* a1);  // 14071e790
 extern "C" void MiddleHighUtil_ClearShootingAction(char* self, Actor* p2);  // 140733e10
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
-extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
+extern "C" void operator_delete_sized(__int64 aw1, unsigned long long);  // 1415a743c
 extern "C" float DAT_1417e2820;
 extern "C" float DAT_1417ed6a0;
 extern "C" float DAT_1417ed6b0;
@@ -2481,7 +2481,7 @@ char AIProcess::ProcessUseItemAt_High(Actor* a2) {
                                         cur->unk08 = 0;
                                         cur->unk00 = 0;
                                     }
-                                    operator_delete_sized((__int64)cur);
+                                    operator_delete_sized((__int64)cur, 0x10);
                                 }
                             }
                         }
@@ -2538,7 +2538,7 @@ char AIProcess::ProcessUseItemAt_High(Actor* a2) {
                 Opaque_14070f670_old* old = (Opaque_14070f670_old*)list->unk08;
                 if (old) {
                     BSSimpleList_Clear_7f6b0((long long*)old, nullptr, nullptr);
-                    operator_delete_sized((__int64)old);
+                    operator_delete_sized((__int64)old, 0x10);
                 }
             }
             list->unk00 = 0;
@@ -3747,7 +3747,7 @@ void AIProcess::ProcessSleep_High(Actor* actor) {
                                         it->next = nullptr;
                                         it->item = nullptr;
                                     }
-                                    operator_delete_sized((__int64)it);
+                                    operator_delete_sized((__int64)it, 0x10);
                                 }
                             }
                         }
@@ -3794,7 +3794,7 @@ void AIProcess::ProcessSleep_High(Actor* actor) {
             ListNode* old = (ListNode*)mid->unkA8;
             if (old) {
                 BSSimpleList_Clear_7f6b0((long long*)old, nullptr, nullptr);
-                operator_delete_sized((__int64)old);
+                operator_delete_sized((__int64)old, 0x10);
             }
             mid->unkA8 = next;
             n = next;

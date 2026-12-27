@@ -63,7 +63,7 @@ MovementArbitrationMaxWeight* MovementArbitrationMaxWeight::DeletingDtor_NiPoint
     *(void**)this = MovementArbitrationScheme_NiPoint3_vftable;
     // Bit 0 of the flags requests freeing the object (scalar deleting destructor).
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x10);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

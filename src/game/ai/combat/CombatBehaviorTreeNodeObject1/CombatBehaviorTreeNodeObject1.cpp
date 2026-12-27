@@ -609,7 +609,7 @@ CombatBehaviorTreeNodeObject1* CombatBehaviorTreeNodeObject1::DeletingDtor_Comba
     SKD_FN(1408b6870);
     this->Destruct();
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x30);
     return this;
 }
 

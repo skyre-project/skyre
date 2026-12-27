@@ -16,7 +16,7 @@ extern "C" void* RTDynamicCast_a97da(void* p, long off, void* from, void* to, in
 extern "C" char DAT_1420e7b68[];
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_141835358[];
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_140329eb0  name: BGSSoundDescriptor::InitSound  // src: COMMONLIB (vtable slot 0x3: virtual void InitSound(TESForm* a_src))
 // Looks up a form from a1's id, dynamic-casts it to BGSSoundCategory, stores it in a1->+8, and dispatches its vfunc +0x98.
@@ -69,6 +69,6 @@ BGSSoundDescriptor* BGSSoundDescriptor::DeletingDtor(unsigned int freeMemory /* 
     // Vtable pointer is the first qword of the object.
     *(void**)this = BSISoundDescriptor_vftable;
     if ((freeMemory & 1) != 0)
-        operator_delete_sized(this);  // src: GUESS (low)
+        operator_delete_sized(this, 0x18);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }

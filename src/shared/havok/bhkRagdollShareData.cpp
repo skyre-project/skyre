@@ -37,7 +37,7 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 // module TLS +0x768
 namespace {
 struct TagScope_14107b1a0 {
@@ -130,6 +130,6 @@ bhkRagdollShareData* bhkRagdollShareData::DeletingDtor(unsigned int freeSelf /* 
     (*(void**)(this)) = NiRefObject_vftable;
     _InterlockedDecrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
     if (freeSelf & 1)
-        operator_delete_sized((void**)this);  // src: GUESS (low)
+        operator_delete_sized((void**)this, 0x40);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }

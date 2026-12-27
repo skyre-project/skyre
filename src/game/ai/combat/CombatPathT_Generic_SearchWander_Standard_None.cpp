@@ -383,6 +383,6 @@ void* CombatPathT_Generic_SearchWander_Standard_None::Destruct_1408ccbd0(char fr
         ((PolymorphicObject*)refHolder)->DeletingDtor(1);
     CombatPath_dtor_d8c20((unsigned long long*)obj, 0, 0, 0);  // base CombatPath dtor
     if ((freeSelf & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x88);
     return obj;  // src: GUESS (low)
 }

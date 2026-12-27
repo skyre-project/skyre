@@ -8,7 +8,7 @@ struct PlayerCamera;
 extern "C" PlayerCamera* DAT_1431a5478;
 extern "C" void sub_1408fb6a0(PlayerCamera* a, void* b);
 extern "C" char DAT_141937e30[];
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_1407cf3f0  name: PitchOverrideStartHandler::executeHandler  // src: LE_MAP (?executeHandler@PitchOverrideStartHandler@@MAE_NAAVActor@@ABVBSFixedStringCI@@@Z, matched by vtable slot 0x1 of PitchOverrideStartHandler)
 char PitchOverrideStartHandler::RefreshFirstPersonState() {
@@ -28,6 +28,6 @@ PitchOverrideStartHandler* PitchOverrideStartHandler::DeletingDtor(unsigned int 
     *(void**)this = IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 requests freeing the object after the vptr is reset
     if ((flags & 1) != 0)
-        operator_delete_sized(this);  // src: GUESS (low)
+        operator_delete_sized(this, 0x10);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }

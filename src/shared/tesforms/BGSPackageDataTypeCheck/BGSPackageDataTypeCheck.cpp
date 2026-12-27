@@ -35,7 +35,7 @@ BGSPackageDataTypeCheck* BGSPackageDataTypeCheck::DeletingDtor_BGSPackageDataBoo
     *((void**)this) = IPackageDataTypeCheck_vftable;
     // bit 0 requests the free; the vftable store happens first either way
     if ((deleteFlag & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

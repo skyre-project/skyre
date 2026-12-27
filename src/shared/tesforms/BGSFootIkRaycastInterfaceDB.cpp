@@ -126,7 +126,7 @@ struct TableEntry {
 }
 extern "C" void sub_14054c0c0(void*);
 extern "C" void sub_14054c160(void*);
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void* DAT_1431df418;
 extern "C" char DAT_1418e9ce0[];
 struct MemoryManager;
@@ -303,7 +303,7 @@ BGSFootIkRaycastInterfaceDB* BGSFootIkRaycastInterfaceDB::DeletingDtor(bool free
     BGSFootIkRaycastInterfaceDB_pInstance = 0;
     (*(void**)this) = BSIFootIkRaycastInterfaceDB_vftable;
     if (freeSelf)
-        operator_delete_sized(this);  // src: GUESS (low)
+        operator_delete_sized(this, 0x58);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

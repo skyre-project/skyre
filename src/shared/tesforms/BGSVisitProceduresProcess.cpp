@@ -4,7 +4,7 @@
 #include "types/IProcedure.h"
 #include "types/BGSProcedureTyped.h"
 #include "global_names.h"  // global names
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_141836cc8[];
 namespace {
 // Struct_1404963e0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -47,7 +47,7 @@ BGSVisitProceduresProcess* BGSVisitProceduresProcess::DeletingDtor(unsigned int 
     SKD_FN(1406efc40);
     *(void**)this = IVisitProcedures_vftable;
     if (flags & 1)
-        operator_delete_sized(this);
+        operator_delete_sized(this, 0x10);
     return this;
 }
 

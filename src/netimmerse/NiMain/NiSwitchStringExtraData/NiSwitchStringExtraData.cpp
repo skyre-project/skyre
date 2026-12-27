@@ -81,7 +81,7 @@ typedef void* (*AllocFn)(long long);
 extern "C" void sub_140ef9a70_base_unused_decl_guard();
 extern "C" void crt_NiFree(char* a);  // 140eaca30
 extern "C" char DAT_141a4e950[];
-extern "C" void operator_delete_sized(char*);  // 1415a743c
+extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
 namespace {
@@ -290,7 +290,7 @@ NiSwitchStringExtraData* NiSwitchStringExtraData::DeletingDtor(unsigned int dele
     this->ppcValue = 0;
     this->Destruct_140ef9b00();
     if ((deleteFlag & 1) != 0) {
-        operator_delete_sized((char*)this);
+        operator_delete_sized((char*)this, 0x30);
     }
     return this;
 }

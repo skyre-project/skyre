@@ -98,7 +98,7 @@ extern "C" char DAT_141ac4500[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" float IMovementState_DenormalizeSpeed(void* p, float x);  // 1411d6ac0
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 
 // sub_141217470  name: MovementMessageActivateDoor::MovementMessageActivateDoor  // src: GUESS (confidence: medium) (constructor setting vtables, storing target ref with locked refcount increment)
 // sub_141217470: MovementMessageActivateDoor ctor: this(+0x10) = *a2 (refcount at +8, locked inc), two vtable slots set.
@@ -246,7 +246,7 @@ MovementMessageActivateDoor* MovementMessageActivateDoor::DeletingDtor(unsigned 
         ((void (*)(void*, int))(*(const PathingDoor_vtbl**)(pathingDoor))->vf0)(pathingDoor, 1);
     MovementMessage_dtor((void**)this);
     if ((freeFlag & 1) != 0)
-        operator_delete_sized((void**)this);
+        operator_delete_sized((void**)this, 0x20);
     return this;
 }
 

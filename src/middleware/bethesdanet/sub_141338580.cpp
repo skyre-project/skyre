@@ -2,7 +2,7 @@
 #include "types/Struct_1412817b0.h"
 #include <windows.h>
 
-extern "C" void operator_delete_sized(char*);  // 1415a743c
+extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 
 extern "C" void* sub_141338580(Struct_1412817b0* self, char flag) {
     try {
@@ -15,7 +15,7 @@ extern "C" void* sub_141338580(Struct_1412817b0* self, char flag) {
             f2(self->unk08);
         self->unk08 = 0;
         if (flag & 1)
-            operator_delete_sized((char*)self);
+            operator_delete_sized((char*)self, 0x4d0);
     } catch (...) {
         throw;
     }

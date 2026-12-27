@@ -122,7 +122,7 @@ extern "C" char DAT_141b487c0[];
 extern "C" char DAT_141b32938[];
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" void operator_delete_sized(char*);  // 1415a743c
+extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" unsigned int BSGraphics_State_FlushDeferredState(char a1);
 // 141010de0
@@ -369,7 +369,7 @@ ImageSpaceEffect* ImageSpaceEffect::DeletingDtor(unsigned int flags /* src: GUES
     this->effects.__vftable = NiTArray_ImageSpaceEffect_Ptr_NiTMallocInterface_ImageSpaceEffect_Ptr_vftable;
     crt_NiFree(this->effects.data);  // src: GUESS (low)
     if (flags & 1)  // bit 0: free the object itself
-        operator_delete_sized((char*)this);  // src: GUESS (low)
+        operator_delete_sized((char*)this, 0x90);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

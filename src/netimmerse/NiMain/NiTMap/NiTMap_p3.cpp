@@ -99,7 +99,7 @@ void NiTMap::DeleteItem(char* self /* src: GUESS (medium) */) {
         ((Struct_1402dca60_self*)self)->unk28 = 0;
         if (self) {
             sub_1402dc4a0((char*)&((Struct_1402dca60_self*)self)->unk10);
-            ((void (*)(char*))operator_delete_sized)(self);
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(self, 0x30);
         }
     } catch (...) {
         throw;

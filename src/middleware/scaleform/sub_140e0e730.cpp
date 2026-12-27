@@ -2,11 +2,11 @@
 // sub_140e0e730: scalar deleting dtor - set vptr to off_141A28D18, free if (flags & 1), return this
 #include "types/GVClass_141a28d18.h"
 extern "C" char DAT_141a28d18[];
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 
 extern "C" void* sub_140e0e730(GVClass_141a28d18* a1 /* src: EXE (the objects of vtable 141a28d18 this stores) */, char a2) {
     a1->__vftable = DAT_141a28d18;
     if ((a2 & 1) != 0)
-        operator_delete_sized((void**)a1);
+        operator_delete_sized((void**)a1, 0x10);
     return a1;
 }

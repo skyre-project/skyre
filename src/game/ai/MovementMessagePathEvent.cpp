@@ -23,7 +23,7 @@ struct Struct_141236e50_src {
 }
 extern "C" char DAT_141aca2f0[];
 extern "C" char DAT_141930f18[];
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char vtbl_141aca2f0[];
 
 // sub_141237730  name: MovementMessagePathEvent::~MovementMessagePathEvent  // src: GUESS (confidence: high) (scalar deleting dtor, releases +0x10 ref)
@@ -35,7 +35,7 @@ MovementMessagePathEvent* MovementMessagePathEvent::DeletingDtor(unsigned int fl
         ((PolymorphicObject*)req)->DeletingDtor(1);
     (*(void**)this) = MovementMessage_vftable;
     if (flags & 1)
-        operator_delete_sized(this);
+        operator_delete_sized(this, 0x18);
     return this;
 }
 

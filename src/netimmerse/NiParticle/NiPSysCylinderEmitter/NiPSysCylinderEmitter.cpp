@@ -68,7 +68,7 @@ extern "C" char DAT_141a600d8[];
 extern "C" char DAT_141b5be14[];
 extern "C" char DAT_14331c6f0[];
 extern "C" char DAT_14331cef0[];
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 struct MemoryManager;
 // 140cde250
 namespace {
@@ -201,7 +201,7 @@ NiPSysCylinderEmitter* NiPSysCylinderEmitter::DeletingDtor(unsigned int flags) {
     SKD_FN(140f9fa10);
     this->Destruct();
     if ((flags & 1) != 0)
-        operator_delete_sized((void**)this);
+        operator_delete_sized((void**)this, 0x80);
     return this;
 }
 

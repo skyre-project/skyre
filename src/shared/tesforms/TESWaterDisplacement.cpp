@@ -160,7 +160,7 @@ TESWaterDisplacement* TESWaterDisplacement::DeletingDtor(unsigned int flags /* s
     *self = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x30);
     return this;  // src: GUESS (low)
 }
 

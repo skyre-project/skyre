@@ -30,7 +30,7 @@ struct ScrapGuard {
 }
 extern "C" void PathingRequestClosestGoal_dtor(void* p);  // 1404f3660
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_1408e1620  name: CombatPathBuilderOpen::CombatPathBuilderOpen  // src: GUESS (confidence: high) (calls base ctor, sets vtable on self, refcount swap at +0x50; called from CombatPathBuilderOpen::Cre)
 CombatPathBuilderOpen* CombatPathBuilderOpen::Construct(void** initArg /* src: GUESS (low) */, volatile long** ownerRef /* src: GUESS (low) */) {
@@ -104,6 +104,6 @@ void* CombatPathBuilderOpen::DeletingDtor(unsigned int flag) {
         ((void (*)(void*, int))(*(const CombatPathingRequest_vtbl**)refObj)->__vecDelDtor)(refObj, 1);
     base->Destruct();  // src: GUESS (low) base-class dtor runs before the optional free
     if (flag & 1)
-        operator_delete_sized(this);
+        operator_delete_sized(this, 0xd8);
     return base;  // src: GUESS (low)
 }

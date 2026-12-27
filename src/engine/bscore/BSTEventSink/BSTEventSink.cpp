@@ -996,7 +996,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_NameFoundEvent(unsigned int flag) {
     SKD_FN(140559da0);
     *(void**)this = BSTEventSink_BSResource_NameFoundEvent_vftable;
     if ((flag & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);
     return this;
 }
 
@@ -1048,7 +1048,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_1405e8540(unsigned int flags /* src: GU
     *((void**)this) = BSTEventSink_DefaultObjectsReadyEvent_Event_vftable;
     // bit 0 of flags is the "free this object" request from the deleting-dtor convention
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -1355,7 +1355,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066d4f0(unsigned int flags /* src: GU
     *(void**)this = BSTEventSink_SkillIncrease_Event_vftable;
     // bit 0 requests freeing the object after the vptr reset
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -1553,7 +1553,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066e430(unsigned int flags /* src: GU
     *(void**)this = BSTEventSink_ChestsLooted_Event_vftable;
     // bit 0 requests freeing the storage after destruction
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -1607,7 +1607,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066e6b0(unsigned int flags /* src: GU
     // Reset the vtable pointer first; bit 0 of flags requests freeing the object.
     *(char**)this = BSTEventSink_DragonSoulGained_Event_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -1616,7 +1616,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_14066e730(unsigned int flags /* src: GU
     SKD_FN(14066e730);
     *(void**)this = BSTEventSink_SoulGemsUsed_Event_vftable;  // reset vtable to BSTEventSink
     if ((flags & 1) != 0)  // bit 0 = free the object after destruction
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -2121,7 +2121,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_StatsEvent(unsigned int flags /* src: G
     SKD_FN(1409efa50);
     *((void**)this) = BSTEventSink_BSScript_StatsEvent_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -2132,7 +2132,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESActivateEvent(unsigned int flags /* 
     *(void**)this = BSTEventSink_TESActivateEvent_vftable;
     // Bit 0 of flags requests deletion of the object after destruction.
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -2164,7 +2164,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESAmiiboForcedStopDetectionEvent(unsig
     SKD_FN(1409efb10);
     *((void**)this) = BSTEventSink_TESAmiiboForcedStopDetectionEvent_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);
     return this;
 }
 
@@ -2175,7 +2175,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESAmiiboTouchEvent(unsigned int flags 
     *(void**)this = BSTEventSink_TESAmiiboTouchEvent_vftable;
     // Bit 0 of the deleting-dtor flags requests freeing the object.
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -2312,7 +2312,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESHitEvent(unsigned int deleteFlags /*
     // Reset the vtable pointer to BSTEventSink<TESHitEvent>'s before any free.
     *((void**)this) = BSTEventSink_TESHitEvent_vftable;
     if ((deleteFlags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -2341,7 +2341,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESMagicEffectApplyEvent(unsigned int f
     SKD_FN(1409efe40);
     *(char**)this = BSTEventSink_TESMagicEffectApplyEvent_vftable;  // install the sink's vtable pointer
     if ((flags & 1) != 0)  // bit 0 = delete flag: free the object
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -2400,7 +2400,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESPerkEntryRunEvent(unsigned int flags
     SKD_FN(1409eff60);
     *(char**)this = BSTEventSink_TESPerkEntryRunEvent_vftable;
     if (flags & 1)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -2505,7 +2505,7 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESSwitchRaceCompleteEvent(unsigned int
     *(void**)this = BSTEventSink_TESSwitchRaceCompleteEvent_vftable;
     // bit 0 of flags requests freeing the object storage
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

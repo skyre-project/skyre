@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 extern "C" void Actor_SetMountDismount(Actor* self, char flag);  // 140686420
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 extern "C" char DAT_141937e30[];
 
 // sub_1407ced60  name: MountDismountEndHandler::executeHandler  // src: LE_MAP (?executeHandler@MountDismountEndHandler@@MAE_NAAVActor@@ABVBSFixedStringCI@@@Z, matched by vtable slot 0x1 of MountDismountEndHandler)
@@ -35,6 +35,6 @@ MountDismountEndHandler* MountDismountEndHandler::DeletingDtor(unsigned int flag
     SKD_FN(1407d4390);
     *((void**)this) = IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if (flags & 1)
-        operator_delete_sized((void**)this);
+        operator_delete_sized((void**)this, 0x10);
     return this;
 }

@@ -19,7 +19,7 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" char DAT_14332e3f8[];
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
@@ -102,7 +102,7 @@ BSAnimInteractionMarker* BSAnimInteractionMarker::DeletingDtor(unsigned int flag
     *((void**)this) = BSAnimInteractionMarker_vftable;
     this->Destruct_140ef9b00();
     if ((flags & 1) != 0)
-        operator_delete_sized((void**)this);
+        operator_delete_sized((void**)this, 0x28);
     return this;
 }
 

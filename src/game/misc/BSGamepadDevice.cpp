@@ -145,7 +145,7 @@ BSGamepadDevice* BSGamepadDevice::DeletingDtor(unsigned int deleteFlags /* src: 
     *((void**)this) = BSIInputDevice_vftable;
     // bit 0 requests freeing the object itself (scalar deleting dtor)
     if ((deleteFlags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0xd0);
     return this;  // src: GUESS (low)
 }
 

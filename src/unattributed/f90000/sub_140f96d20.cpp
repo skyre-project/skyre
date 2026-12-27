@@ -19,7 +19,7 @@ extern "C" void* sub_140f96d20(void* self /* src: GUESS (medium) */, unsigned ch
         } else {
             // bit0 only: free the block directly
             if ((flags & 1) != 0)
-                ((void (*)(void*))operator_delete_sized)(self);
+                ((void (*)(void*, unsigned long long))operator_delete_sized)(self, 0x40);
             return self;  // src: GUESS (low)
         }
     } catch (...) {

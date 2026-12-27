@@ -139,7 +139,7 @@ struct TableEntry {
 };
 
 }
-extern "C" void operator_delete_sized(char*);  // 1415a743c
+extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 
 // sub_1404937b0  name: BGSProcedureUseWeaponExecState::~BGSProcedureUseWeaponExecState  // src: GUESS (confidence: medium) (resets vptr twice, releases three held slots, returns base vtable; dtor-like chain)
 // sub_1404937b0: BGSProcedureUseWeaponExecState dtor-like chain (3 held slots released, vptr reset)
@@ -425,6 +425,6 @@ BGSProcedureUseWeaponExecState* BGSProcedureUseWeaponExecState::DeletingDtor(uns
     *(void**)this = IProcedureTreeExecState_vftable;
     // bit 1 of freeFlags requests deleting the object itself
     if (freeFlags & 1)
-        operator_delete_sized((char*)this);
+        operator_delete_sized((char*)this, 0x40);
     return this;
 }

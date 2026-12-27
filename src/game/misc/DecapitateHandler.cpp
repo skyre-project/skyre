@@ -4,7 +4,7 @@
 #include "types/DecapitateHandler.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_141937e30[];
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_1407cd580  name: DecapitateHandler::executeHandler  // src: LE_MAP (?executeHandler@DecapitateHandler@@MAE_NAAVActor@@ABVBSFixedStringCI@@@Z, matched by vtable slot 0x1 of DecapitateHandler)
 // sub_1407cd580: forwards arg2 to sub_140697c50, returns true
@@ -22,6 +22,6 @@ DecapitateHandler* DecapitateHandler::DeletingDtor(unsigned int deleteFlags /* s
     SKD_FN(1407d3ca0);
     *(void**)this = IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((deleteFlags & 1) != 0)
-        operator_delete_sized(this);  // src: GUESS (low)
+        operator_delete_sized(this, 0x10);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }

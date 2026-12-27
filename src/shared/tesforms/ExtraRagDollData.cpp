@@ -13,7 +13,7 @@ struct Struct_140181e30_self {
 static_assert(sizeof(Struct_140181e30_self) == 0x18, "Struct_140181e30_self layout");
 }
 struct Opaque_140181dc0_owned;
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_1417e9d58[];
 extern "C" char DAT_1417e5f20[];
 extern "C" void RagDollData_dtor(void*);  // 14024b110
@@ -27,7 +27,7 @@ void* ExtraRagDollData::DeletingDtor(unsigned int flags /* src: GUESS (medium) *
     self->Destruct();  // src: GUESS (low)
     // bit0 of flags selects whether the object memory is freed after destruction
     if ((flags & 1) != 0)
-        operator_delete_sized(self);  // src: GUESS (low)
+        operator_delete_sized(self, 0x18);  // src: GUESS (low)
     return self;  // src: GUESS (low)
 }
 

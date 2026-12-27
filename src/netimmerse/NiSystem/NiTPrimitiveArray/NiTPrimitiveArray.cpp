@@ -422,7 +422,7 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_EffectInput(unsigned int flag
     crt_NiFree(self->unk08);
     // Bit 0 of flags requests freeing the object memory (deleting-destructor behaviour).
     if (flags & 1)
-        ((void (*)(char*))operator_delete_sized)((char*)self);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((char*)self, 0x18);
     return (NiTPrimitiveArray*)self;
 }
 

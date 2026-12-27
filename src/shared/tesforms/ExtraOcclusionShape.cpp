@@ -29,7 +29,7 @@ ExtraOcclusionShape* ExtraOcclusionShape::DeletingDtor(unsigned int flags /* src
         *(void**)this = BSExtraData_vftable;
         // bit 0 set: also free the object's memory
         if ((flags & 1) != 0)
-            ((void (*)(void*))operator_delete_sized)(this);
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x18);
         return this;  // src: GUESS (low)
     } catch (...) {
         throw;

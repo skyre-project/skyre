@@ -2,11 +2,11 @@
 // sub_1409a3770: calls sub_1409a4a00, optionally sub_1415a743c if (a2 & 1), returns a1.
 #include "types/_A0x5c8159ce__FavoriteSpellHandler.h"
 extern "C" void* FavoriteSpellHandler_dtor(void*, char);  // 1409a4a00
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" _A0x5c8159ce__FavoriteSpellHandler* sub_1409a3770(_A0x5c8159ce__FavoriteSpellHandler* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
     FavoriteSpellHandler_dtor(self, flags);  // src: GUESS (low)
     if ((flags & 1) != 0)
-        operator_delete_sized(self);  // src: GUESS (low)
+        operator_delete_sized(self, 0x20);  // src: GUESS (low)
     return self;  // src: GUESS (low)
 }

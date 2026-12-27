@@ -43,7 +43,7 @@ struct Functor {
     ~Functor() { vptr = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable; }
 };
 }
-extern "C" void operator_delete_sized(char*);  // 1415a743c
+extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 
 // sub_1414fd530  name: BSImagespaceShaderISDownsampleIgnoreBrightest::BSImagespaceShaderISDownsampleIgnoreBrightest  // src: GUESS (confidence: high) (constructor storing four vtables, base ctor call, shader name strings, ends calling LoadShaders)
 // sub_1414fd530: BSImagespaceShader constructor (generated from the retail asm, family template):
@@ -124,6 +124,6 @@ BSImagespaceShaderISDownsampleIgnoreBrightest* BSImagespaceShaderISDownsampleIgn
     this->Destruct_1415647f0();
     // bit0 of flags requests freeing the object after the dtor runs
     if ((flags & 1) != 0)
-        operator_delete_sized((char*)this);
+        operator_delete_sized((char*)this, 0x1a8);
     return this;
 }

@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "types/NiRefObject.h"
 
-extern "C" void operator_delete_sized(void* block);  // 1415a743c: operator delete
+extern "C" void operator_delete_sized(void* block, unsigned long long);  // 1415a743c: operator delete
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50: operator delete[]
 extern "C" void CRT_EHVectorDestructorIterator(void* items, unsigned long long itemSize, unsigned long long count, void (*destroy)(void*));  // 1415a7e5c
 extern "C" void ReleaseRefCountedPtr_473f0(void* pointer);  // 1401473f0: ~BSTSmartPointer
@@ -23,6 +23,6 @@ extern "C" void* sub_140147440(NiRefObject** pointer, unsigned flags) {
     if (object && _InterlockedExchangeAdd((volatile long*)&object->_refCount, -1) == 1)
         object->DeleteThis();
     if (flags & kFree)
-        operator_delete_sized(pointer);
+        operator_delete_sized(pointer, 0x8);
     return pointer;
 }

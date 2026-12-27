@@ -35,7 +35,7 @@ AutoRegisterMovementArbiterCreator* AutoRegisterMovementArbiterCreator::Deleting
     // Reset the vtable pointer first, then free the object if bit 0 (delete flag) is set.
     *((void**)this) = IBSTCreator_MovementArbiter_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

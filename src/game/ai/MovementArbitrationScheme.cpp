@@ -47,6 +47,6 @@ MovementArbitrationScheme* MovementArbitrationScheme::DeletingDtor_MovementVecto
     SKD_FN(141250b90);
     *(void**)this = MovementArbitrationScheme_MovementVector_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x10);
     return this;
 }

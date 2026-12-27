@@ -128,7 +128,7 @@ struct RefGuard {
     ~RefGuard() { PathingStreamLoadGame_dtor((void**)d); }
 };
 }
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_14046e260  name: BGSProcedureFlightGrabExecState::~BGSProcedureFlightGrabExecState  // src: FO4_PDB (BGSProcedureFlightGrabExecState::~BGSProcedureFlightGrabExecState, Diaphora partial match (Local affinity, ratio 0.912), agrees with candidate rank 1)
 // Destructor for BGSProcedureFlightGrabExecState: restores base vtable, releases refcounted member at +0x10.
@@ -237,6 +237,6 @@ BGSProcedureFlightGrabExecState* BGSProcedureFlightGrabExecState::DeletingDtor(u
         ((PolymorphicObject*)holder)->DeletingDtor(1);
     (*(void**)this) = IProcedureTreeExecState_vftable;
     if ((flags & 1) != 0)
-        operator_delete_sized(this);
+        operator_delete_sized(this, 0x20);
     return this;
 }

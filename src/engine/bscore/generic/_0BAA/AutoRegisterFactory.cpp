@@ -392,7 +392,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_BGSProcedureTravel(unsign
     SKD_FN(140489ed0);
     *((void**)this) = IBSTCreator_IProcedure_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -688,7 +688,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_CameraOverrideStartHandle
     (*(void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 of flags requests the extra teardown call
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -919,7 +919,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_FlightHoveringHandler(uns
     SKD_FN(1407d1c30);
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((deleteFlags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -1312,7 +1312,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_RightHandWeaponDrawHandle
     SKD_FN(1407d2320);
     *(void**)this = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

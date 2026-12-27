@@ -39,7 +39,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_BGSPackageDataRefOLD(unsi
     SKD_FN(14044fd10);
     *((void**)this) = IBSTCreator_IPackageData_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -671,7 +671,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_BowZoomStartHandler(unsig
     SKD_FN(1407d0640);
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -1214,7 +1214,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_PitchOverrideEndHandler(u
     *((void**)this) = IBSTCreator_IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     // bit 0 of the flags selects whether the object itself is freed
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

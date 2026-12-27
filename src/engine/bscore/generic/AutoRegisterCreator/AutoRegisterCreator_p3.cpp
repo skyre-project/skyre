@@ -21,7 +21,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_14088f540(unsigned int fl
     SKD_FN(14088f540);
     *((void**)this) = IBSTCreator_BSPathingRequest_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -80,7 +80,7 @@ AutoRegisterCreator* AutoRegisterCreator::DeletingDtor_1408bdc90(unsigned int fl
     // Reset vptr to the IBSTCreator<BSPathingRequest> vtable before any free.
     *(void**)this = IBSTCreator_BSPathingRequest_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

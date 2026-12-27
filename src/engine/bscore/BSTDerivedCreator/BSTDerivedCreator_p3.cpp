@@ -1149,7 +1149,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemPotion_Com
     SKD_FN(140831270);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -1178,7 +1178,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_Com
     // Install the vtable pointer first; bit 0 of flags requests the extra init call.
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     if (flags & 1)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -1238,7 +1238,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemMagic_Comb
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     // bit 0 requests the deleting path, which frees the object
     if (flags & 1)
-        ((void (*)(void**))operator_delete_sized)((void**)this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);
     return this;
 }
 
@@ -1446,7 +1446,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemScroll_Com
     SKD_FN(1408323b0);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)  // bit0 selects the extra teardown call
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -1680,7 +1680,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatInventoryItemShout_Comb
     *(char**)this = IBSTCreator_CombatObject_vftable;
     // bit 0 of flags requests freeing the object (deleting dtor)
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -3074,7 +3074,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_1408938b0(unsigned int flags 
     *(void**)this = IBSTCreator_CombatObject_vftable;
     // Bit 0 requests freeing the memory block after destruction.
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -3414,7 +3414,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestStandard_Com
     *(void**)this = IBSTCreator_CombatObject_vftable;
     // bit 0 of the flags requests freeing the object
     if ((deleteFlags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -3465,7 +3465,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_CombatPathRequestMultiGoal_Co
     SKD_FN(1408e9030);
     *((void**)this) = IBSTCreator_CombatObject_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

@@ -485,7 +485,7 @@ NativeFunction4* NativeFunction4::DeletingDtor_TESObjectREFR_TESFormUIntBoolBool
     SKD_FN(140a55b90);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x58);
     return this;
 }
 

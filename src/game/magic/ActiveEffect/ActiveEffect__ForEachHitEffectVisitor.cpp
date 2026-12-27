@@ -24,7 +24,7 @@ _A0xfba8dc38__StopHitEffectsVisitor* ActiveEffect__ForEachHitEffectVisitor::Dest
     _A0xfba8dc38__StopHitEffectsVisitor* self /* src: GUESS (high) */ = (_A0xfba8dc38__StopHitEffectsVisitor*)this;
     *(void**)self = ActiveEffect_ForEachHitEffectVisitor_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(self);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(self, 0x8);  // src: GUESS (low)
     return self;  // src: GUESS (low)
 }
 

@@ -3,7 +3,7 @@
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
 #include "types/NativeLatentFunction4.h"
 extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(BSScript__NF_util__NativeFunctionBase* self);  // 1414aa340
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_140a0d370  name: BSScript::NativeLatentFunction4<Actor,int,bool,BGSListForm *,bool,bool>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSScript::IFunction; 295 of 295 other sourced functions in this slot have the name)
 NativeLatentFunction4* NativeLatentFunction4::DeletingDtor_Actor(unsigned int flags /* src: GUESS (medium) */) {
@@ -11,7 +11,7 @@ NativeLatentFunction4* NativeLatentFunction4::DeletingDtor_Actor(unsigned int fl
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     // bit 0 of flags requests the extra cleanup call
     if ((flags & 1) != 0)
-        operator_delete_sized(this);
+        operator_delete_sized(this, 0x58);
     return this;
 }
 
@@ -42,6 +42,6 @@ NativeLatentFunction4* NativeLatentFunction4::DeletingDtor_TESObjectREFR_TESForm
     SKD_FN(140a560d0);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     if ((flags & 1) != 0)
-        operator_delete_sized(this);
+        operator_delete_sized(this, 0x58);
     return this;
 }

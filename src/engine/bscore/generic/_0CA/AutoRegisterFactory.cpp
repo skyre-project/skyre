@@ -253,7 +253,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_MovementPathManagerAgentS
     *(void**)this = IBSTCreator_MovementAgent_vftable;
     // bit 0 of flags requests freeing the object (deleting-dtor convention)
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -325,7 +325,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_MovementAgentPathFollower
     SKD_FN(141227c40);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -388,7 +388,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_MovementHandlerAgentDirec
     SKD_FN(14122c470);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -409,7 +409,7 @@ AutoRegisterFactory* AutoRegisterFactory::DeletingDtor_MovementHandlerAgentLarge
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
     // bit 0 of flags is the "free storage" request of a scalar deleting dtor
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

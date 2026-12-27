@@ -7,7 +7,7 @@
 struct Actor;
 extern "C" int DAT_14219e55c;
 extern "C" long long Actor_SetCart(Actor* a, void* p);  // 1406abc00
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 extern "C" char DAT_141937e30[];
 
 // sub_1407cee10  name: ExitCartEndHandler::executeHandler  // src: LE_MAP (?executeHandler@ExitCartEndHandler@@MAE_NAAVActor@@ABVBSFixedStringCI@@@Z, matched by vtable slot 0x1 of ExitCartEndHandler)
@@ -26,6 +26,6 @@ ExitCartEndHandler* ExitCartEndHandler::DeletingDtor(unsigned int deleteFlags /*
     // Vtable pointer is written first; bit 0 of the flags requests the memory free.
     *((void**)this) = IHandlerFunctor_Actor_BSFixedStringCI_vftable;
     if ((deleteFlags & 1) != 0)
-        operator_delete_sized((void**)this);  // src: GUESS (low)
+        operator_delete_sized((void**)this, 0x10);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }

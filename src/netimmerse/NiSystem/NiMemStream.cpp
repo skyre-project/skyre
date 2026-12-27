@@ -38,7 +38,7 @@ extern "C" long long crt_NiMalloc(long long);  // 140eac790
 extern "C" void crt_NiFree(const char* str);  // 140eaca30
 extern "C" void NiBinaryStream_dtor_ae160(void*);  // 140eae160
 extern "C" char DAT_141b4af08[];
-extern "C" void operator_delete_sized(char*);  // 1415a743c
+extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 struct Opaque_14156aab0_fn1;
 struct Opaque_14156aab0_fn2;
 extern "C" __int64 sub_14156a7d0(char* a1, void* a2, unsigned a3, unsigned* a4, unsigned a5);
@@ -110,7 +110,7 @@ NiMemStream* NiMemStream::DeletingDtor(unsigned int flags /* src: GUESS (medium)
             crt_NiFree((char*)this->buffer);  // src: GUESS (low)
         NiBinaryStream_dtor_ae160(this);  // src: GUESS (low)
         if (flags & 1)  // bit 0 requests freeing the object
-            operator_delete_sized((char*)this);  // src: GUESS (low)
+            operator_delete_sized((char*)this, 0x38);  // src: GUESS (low)
         return this;  // src: GUESS (low)
     } catch (...) {
         throw;

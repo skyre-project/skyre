@@ -39,7 +39,7 @@ extern "C" void* DAT_1421a36d8;
 extern "C" void* DAT_143230100;
 extern "C" void BSResource_UnregisterNameFoundEventSink(char* a);  // 140ecf260
 extern "C" void sub_140ecf7b0(char* a);
-extern "C" void operator_delete_sized(char*);  // 1415a743c
+extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 extern "C" void sub_14063e1e0(void* a, char* b);
 extern "C" void sub_14063c660(char* a);
 extern "C" void BSResourceEntryArray_Clear_3c8a0(char* a);  // 14063c8a0
@@ -74,7 +74,7 @@ AppResourceCaching___A0xae50f340__Manager* AppResourceCaching___A0xae50f340__Man
     this->__vftable_BSTEventSink = BSTEventSink_BSResource_ArchiveRegisteredEvent_vftable;
     *(void**)this = BSTEventSink_BSResource_NameFoundEvent_vftable;
     if (releaseMemory & 1)
-        operator_delete_sized((char*)this);  // src: GUESS (low)
+        operator_delete_sized((char*)this, 0x130);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

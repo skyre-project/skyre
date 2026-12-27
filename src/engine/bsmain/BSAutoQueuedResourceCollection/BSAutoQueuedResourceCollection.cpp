@@ -121,7 +121,7 @@ BSAutoQueuedResourceCollection* BSAutoQueuedResourceCollection::DeletingDtor_TES
         }
     }
     if (flags & 1)
-        ((void (*)(char*))operator_delete_sized)((char*)this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((char*)this, 0x20);
     return this;
 }
 

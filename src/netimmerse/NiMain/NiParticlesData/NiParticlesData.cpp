@@ -86,7 +86,7 @@ extern "C" float DAT_14331c460;
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
 extern "C" void crt_NiFree(char* a);  // 140eaca30
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 
 namespace particles_load {
 
@@ -383,7 +383,7 @@ NiParticlesData* NiParticlesData::DeletingDtor(unsigned int flags /* src: GUESS 
     (*(void**)this) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1)
-        operator_delete_sized((void**)this);  // src: GUESS (low)
+        operator_delete_sized((void**)this, 0x90);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

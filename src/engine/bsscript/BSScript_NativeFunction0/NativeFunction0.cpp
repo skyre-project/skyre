@@ -973,7 +973,7 @@ NativeFunction0* NativeFunction0::DeletingDtor_Actor_ToBool(unsigned int flags /
     SKD_FN(140a0c6b0);
     BSScript_NF_util_NativeFunctionBase_dtor((BSScript__NF_util__NativeFunctionBase*)this);
     if ((flags & 1) != 0)  // bit 0 = free the memory after destruction
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x58);
     return this;
 }
 

@@ -21,7 +21,7 @@ extern "C" volatile long** sub_14152b2f0(volatile long** arrayData /* src: GUESS
         if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
             refCounted->DeleteThis();
         if ((flags & 1) != 0)
-            ((void (*)(void*))operator_delete_sized)(arrayData);
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(arrayData, 0x8);
         return arrayData;  // src: GUESS (low)
     }
 }

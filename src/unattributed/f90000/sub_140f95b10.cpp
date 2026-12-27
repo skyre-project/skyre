@@ -15,7 +15,7 @@ extern "C" long long sub_140f95b10(long long obj /* src: GUESS (medium) */, char
             return obj - 8;
         } else {
             if ((flags & 1) != 0)
-                ((void (*)(void*))operator_delete_sized)((void*)obj);
+                ((void (*)(void*, unsigned long long))operator_delete_sized)((void*)obj, 0x4c);
             return obj;  // src: GUESS (low)
         }
     } catch (...) {

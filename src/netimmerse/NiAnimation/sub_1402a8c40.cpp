@@ -18,7 +18,7 @@ extern "C" void* sub_1402a8c40(char* elements /* src: GUESS (medium) */, int fla
         }
         // bit 0 only: free the single block
         if ((flags & 1) != 0)
-            ((void (*)(void*))operator_delete_sized)(elements);
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(elements, 0x14);
         return elements;  // src: GUESS (low)
     } catch (...) {
         throw;

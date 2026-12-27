@@ -179,7 +179,7 @@ struct GFxDisplayInfo {
 }
 extern "C" long long* GFxValue_assign(long long* a, long long* b);  // 1405759c0
 extern "C" void sub_14093b930(void*);
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_140939480  name: FloatingQuestMarker::Update  // src: LE_MAP (?Update@FloatingQuestMarker@@UAEXXZ, matched by vtable slot 0x1 of FloatingQuestMarker)
 // sub_140939480: projects 3D marker positions and updates GFxValue::DisplayInfo entries
@@ -294,7 +294,7 @@ FloatingQuestMarker* FloatingQuestMarker::DeletingDtor(unsigned int freeSelf /* 
         }
         this->Teardown();
         if (freeSelf & 1)
-            operator_delete_sized(this);
+            operator_delete_sized(this, 0xb8);
     } catch (...) {
         throw;
     }

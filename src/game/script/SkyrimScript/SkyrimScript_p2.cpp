@@ -132,7 +132,7 @@ struct ScriptLog;
 extern "C" clib::BSSpinLock DAT_143259e28;
 extern "C" ScriptLog* DAT_143259e30;
 extern "C" void SkyrimScript_Log_Close(ScriptLog* self);
-extern "C" void operator_delete_sized(void* block);
+extern "C" void operator_delete_sized(void* block, unsigned long long);
 namespace {
 // Struct_140a412e0_nativeFunc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a412e0_nativeFunc {
@@ -285,7 +285,7 @@ void SkyrimScript::CloseLog() {
     spinlock::Lock(&g_Papyrus_Debug_DumpAliasData_data);
     if (ScriptLog* log = g_pScriptLog) {
         SkyrimScript_Log_Close(log);
-        operator_delete_sized(log);
+        operator_delete_sized(log, 0x58);
     }
     spinlock::Unlock(&g_Papyrus_Debug_DumpAliasData_data);
     core1_tlsAllocTag = outerTag;

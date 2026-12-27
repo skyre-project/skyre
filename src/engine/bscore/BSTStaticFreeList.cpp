@@ -608,7 +608,7 @@ BSTStaticFreeList* BSTStaticFreeList::DeletingDtor_FunctionMessage(unsigned int 
         *(char**)self = BSTFreeList_BSScript_Internal_FunctionMessage_vftable;
         // bit 0 of the flag requests a delete of self
         if ((freeAfterInit & 1) != 0)
-            ((void (*)(void*))operator_delete_sized)(self);  // src: GUESS (low)
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(self, 0x8018);  // src: GUESS (low)
         return self;  // src: GUESS (low)
     } catch (...) {
         throw;

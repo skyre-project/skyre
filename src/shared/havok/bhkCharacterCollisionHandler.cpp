@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_14192e428[];
 extern "C" void* DAT_14324f0a0;
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 
 // sub_140793480  name: bhkCharacterCollisionHandler::`scalar deleting destructor'  // src: LE_MAP (??_GbhkCharacterCollisionHandler@@UAEPAXI@Z, matched by vtable slot 0x0 of bhkCharacterCollisionHandler)
 bhkCharacterCollisionHandler* bhkCharacterCollisionHandler::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
@@ -13,6 +13,6 @@ bhkCharacterCollisionHandler* bhkCharacterCollisionHandler::DeletingDtor(unsigne
     *((void**)this) = bhkCharacterCollisionHandler_vftable;
     bhkCharacterCollisionHandler_pInstance = 0;
     if ((flags & 1) != 0)
-        operator_delete_sized((void**)this);  // src: GUESS (low)
+        operator_delete_sized((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }

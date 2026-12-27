@@ -22,7 +22,7 @@ extern "C" char DAT_141b58020[];
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 
 // sub_141292d80  name: BSPlatform::BSBNETFile::download::download  // src: EXE (RTTI BSPlatform::BSBNETFile::download; constructor stores vtbl_141ad3d28)
 BSPlatform__BSBNETFile__download* BSPlatform__BSBNETFile__download::download() {
@@ -203,7 +203,7 @@ BSPlatform__BSBNETFile__download* BSPlatform__BSBNETFile__download::download_141
         BSPlatform_ContentId_dtor(self + 3);
         FreeBlockAndNull(self + 1);  // FreeBlockAndNull on sub-object
         if (freeSelf)
-            operator_delete_sized(self);
+            operator_delete_sized(self, 0x80);
         return (BSPlatform__BSBNETFile__download*)self;
     } catch (...) {
         throw;

@@ -3209,7 +3209,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSLightingTemplate(unsig
     // final vtable for this class
     *((void**)this) = IFormFactory_vftable;
     if ((freeOnDestroy & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x10);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -3471,7 +3471,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESImageSpaceModifier(uns
         *((void**)this) = IFormFactory_vftable;
         // bit 0 of flags requests destruction of the object
         if (flags & 1)
-            ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+            ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x10);  // src: GUESS (low)
     } catch (...) {
         throw;
     }
@@ -3534,7 +3534,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESObjectLAND(unsigned in
         ((void**)this)[0] = IFormFactory_vftable;
         // bit0 requests the deleting variant of the destructor
         if ((flags & 1) != 0)
-            ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+            ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x10);  // src: GUESS (low)
     } catch (...) {
         throw;
     }
@@ -3647,7 +3647,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_TESWaterForm(unsigned int
         *((void**)this) = IFormFactory_vftable;
         // bit 0 set: deleting dtor, free the object after teardown
         if ((flags & 1) != 0)
-            ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+            ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x10);  // src: GUESS (low)
         return this;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -3812,7 +3812,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSCameraPath(unsigned in
         IFormFactory_UnregisterFormFactory(0x61);
         *(void**)this = IFormFactory_vftable;
         if ((flags & 1) != 0)
-            ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x10);  // src: GUESS (low)
         return this;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -5051,7 +5051,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSRelationship(unsigned 
         IFormFactory_UnregisterFormFactory(0x79);
         (*(void**)this) = IFormFactory_vftable;
         if ((freeFlag & 1) != 0)
-            ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x10);  // src: GUESS (low)
     } catch (...) {
         throw;
     }
@@ -5085,7 +5085,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSVoiceType(unsigned int
         *(void**)this = IFormFactory_vftable;
         // bit 0 of flags selects the optional post-init call
         if (flags & 1)
-            ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x10);  // src: GUESS (low)
     } catch (...) {
         throw;
     }
@@ -5508,7 +5508,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSStoryManagerBranchNode
         IFormFactory_UnregisterFormFactory(0x70);
         *(void**)this = IFormFactory_vftable;
         if ((flags & 1) != 0)
-            ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x10);  // src: GUESS (low)
         return this;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -5542,7 +5542,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSStoryManagerEventNode(
     *(void**)this = IFormFactory_vftable;
     // Bit 0 requests freeing the object after teardown.
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x10);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -5569,7 +5569,7 @@ ConcreteFormFactory* ConcreteFormFactory::DeletingDtor_BGSStoryManagerQuestNode(
         IFormFactory_UnregisterFormFactory(0x71);
         *(void**)this = IFormFactory_vftable;
         if (flag & 1)
-            ((void (*)(void*))operator_delete_sized)(this);
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x10);
         return this;
     } catch (...) {
         throw;

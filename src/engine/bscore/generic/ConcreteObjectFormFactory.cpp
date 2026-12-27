@@ -62,7 +62,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_SpellItem(uns
         IFormFactory_UnregisterFormFactory(0x16);
         (*(void**)this) = IFormFactory_vftable;
         if (flags & 1)
-            ((void (*)(void**))operator_delete_sized)((void**)this);
+            ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x10);
     } catch (...) {
         throw;
     }
@@ -94,7 +94,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_BGSMovableSta
         IFormFactory_UnregisterFormFactory(0x24);
         *((void**)this) = IFormFactory_vftable;
         if ((flags & 1) != 0)
-            ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+            ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x10);  // src: GUESS (low)
         return this;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -195,7 +195,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_TESObjectLIGH
         IFormFactory_UnregisterFormFactory(0x1F);
         *(void**)this = IFormFactory_vftable;
         if (deleteFlags & 1)
-            ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x10);  // src: GUESS (low)
     } catch (...) {
         throw;
     }
@@ -307,7 +307,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::ctor(char flags /* src: GU
         IFormFactory_UnregisterFormFactory(0x22);
         *(char**)this = IFormFactory_vftable;
         if ((flags & 1) != 0)
-            ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x10);  // src: GUESS (low)
         return this;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -322,7 +322,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_TESObjectTREE
         IFormFactory_UnregisterFormFactory(0x26);
         *((void**)this) = IFormFactory_vftable;
         if (flags & 1)
-            ((void (*)(void*))operator_delete_sized)(this);
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x10);
     } catch (...) {
         throw;
     }

@@ -69,7 +69,7 @@ struct Obj : Base {
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
-extern "C" void operator_delete_sized(char*);  // 1415a743c
+extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 extern "C" char DAT_1417e5f20[];
 
 namespace {
@@ -156,7 +156,7 @@ ExtraReservedMarkers* ExtraReservedMarkers::DeletingDtor(unsigned int flag) {
         *(void**)this = BSExtraData_vftable;
         // Bit 0 of flag requests freeing the object's storage (deleting-dtor path).
         if (flag & 1)
-            operator_delete_sized((char*)this);
+            operator_delete_sized((char*)this, 0x30);
     } catch (...) {
         throw;
     }

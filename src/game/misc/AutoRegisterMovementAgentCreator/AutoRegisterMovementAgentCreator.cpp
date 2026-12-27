@@ -109,7 +109,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
     *(void**)this = IBSTCreator_MovementAgent_vftable;
     // Bit 0 requests the deleting path.
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -129,7 +129,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
     SKD_FN(1411ca4d0);
     *(void**)this = IBSTCreator_MovementAgent_vftable;  // reset vptr to the creator's vtable
     if ((flags & 1) != 0)  // bit 0 = free the object after destruction
-        ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -223,7 +223,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
     // bit 0 requests freeing the object after the vtable is reset
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -241,7 +241,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
 AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor_MovementHandlerAgentSpeedPassThrough(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(14122be50);
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
-    if (flags & 1) ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+    if (flags & 1) ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -252,7 +252,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
     // bit 0 of flags requests freeing the object after the vptr is reset
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -263,7 +263,7 @@ AutoRegisterMovementAgentCreator* AutoRegisterMovementAgentCreator::DeletingDtor
     *((void**)this) = IBSTCreator_MovementAgent_vftable;
     // bit 0 requests freeing the object after the vptr is reset
     if ((flags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

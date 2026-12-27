@@ -219,7 +219,7 @@ __forceinline void release_ref(void* obj /* src: GUESS (high) */) {
 }
 extern "C" BSRenderPass* BSShaderProperty_RenderPassArray_Add(void* a, void* b, void* c, BSGeometry* d, int e, bool f, void* g, void* h, void* i, void* j);  // 1414e78e0
 extern "C" void* DAT_143698c10;
-extern "C" void operator_delete_sized(void**);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 namespace {
 // Struct_141533780_sample: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141533780_sample {
@@ -407,7 +407,7 @@ void* BSParticleShaderProperty::DeletingDtor(unsigned int deleteFlag /* src: GUE
     ((BSShaderProperty*)self)->DestroyMembers();
     // Bit 0 of the argument requests the sized (heap-freeing) delete.
     if ((deleteFlag & 1) != 0)
-        operator_delete_sized((void**)self);
+        operator_delete_sized((void**)self, 0x198);
     return self;
 }
 

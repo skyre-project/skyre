@@ -1014,7 +1014,7 @@ MagicItem* MagicItem::DeletingDtor(unsigned int a2 /* src: GUESS (high) free-sel
     (*(void**)&static_cast<TESFullName&>(*this)) = BaseFormComponent_vftable;
     TESObject_dtor_76980((void**)this);
     if (a2 & 1)
-        ((void (*)(char*))operator_delete_sized)((char*)this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((char*)this, 0x90);
     return this;
 }
 

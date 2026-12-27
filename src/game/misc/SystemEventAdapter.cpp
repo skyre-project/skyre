@@ -9,7 +9,7 @@ extern "C" unsigned long long BSPlatform_BSBethesdaPlatform_HandleAppConstrained
 extern "C" MenuControls* DAT_1431dfd78;
 extern "C" void* DAT_1431e0138;
 extern "C" char DAT_1417f3e70[];
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_140651110  name: SystemEventAdapter::ProcessEvent  // src: GUESS (confidence: high) (by vtable slot: slot 0x1 of BSTEventSink<BSSystemEvent>; 4 of 4 other sourced functions in this slot have the name)
 // sub_140651110: dispatch on *(a2+0x10); sets flags on a1 and global state, returns 0
@@ -44,6 +44,6 @@ SystemEventAdapter* SystemEventAdapter::DeletingDtor(unsigned int flags /* src: 
     SKD_FN(1406511a0);
     *(char**)this = BSTEventSink_BSSystemEvent_vftable;
     if ((flags & 1) != 0)
-        operator_delete_sized(this);  // src: GUESS (low)
+        operator_delete_sized(this, 0x10);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }

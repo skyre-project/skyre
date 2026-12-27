@@ -35,7 +35,7 @@ SimpleAnimationGraphManagerLoadingTask* SimpleAnimationGraphManagerLoadingTask::
         this->CancelLoadingTask();
     this->Construct_140554780();
     if (flags & 1)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x2d8);
     return this;
 }
 

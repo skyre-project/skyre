@@ -16,7 +16,7 @@ extern "C" char DAT_141b5aec8[];  // UI_DialogDownloadCC's vtable
 extern "C" void* DAT_14369ace0;
 extern "C" void SharedPtrControlBlock_Decref(void* refCount);  // 14010bd30: drops one strong reference
 extern "C" void ReleaseEntryArray_0bf00(void* array);  // 14010bf00: the array's destructor; its items are gone by then
-extern "C" void operator_delete_sized(void* block);  // 1415a743c: operator delete
+extern "C" void operator_delete_sized(void* block, unsigned long long);  // 1415a743c: operator delete
 
 extern "C" UI_DialogDownloadCC* sub_14013efb0(UI_DialogDownloadCC* self, unsigned char flags) {
     *(const void**)self = UI_DialogDownloadCC_vftable;
@@ -36,6 +36,6 @@ extern "C" UI_DialogDownloadCC* sub_14013efb0(UI_DialogDownloadCC* self, unsigne
 
     self->UI_Dialog::Destruct();
     if (flags & 1)
-        operator_delete_sized(self);
+        operator_delete_sized(self, 0xd8);
     return self;
 }

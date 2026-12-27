@@ -66,7 +66,7 @@ __forceinline void RESERVE(char* arr, unsigned add) {
 }
 extern "C" long long ReleaseRefCountedSlot_54ed0(void* o);  // 141554ed0
 extern "C" void* ImageSpaceShaderParam_dtor_2aeb0(ImageSpaceShaderParam* o);  // 14152aeb0
-extern "C" void operator_delete_sized(char*);  // 1415a743c
+extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 struct BSTriShape;
 struct NiPoint3;
 namespace {
@@ -176,7 +176,7 @@ BSImagespaceShaderLensFlare* BSImagespaceShaderLensFlare::DeletingDtor(unsigned 
     // Base-class teardown (BSImagespaceShader).
     this->Destruct_1415647f0();
     if ((freeAfter & 1) != 0)
-        operator_delete_sized((char*)this);
+        operator_delete_sized((char*)this, 0x298);
     return this;
 }
 

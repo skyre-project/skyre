@@ -74,7 +74,7 @@ long long CombatPathT_RotatePath_Location::Destruct_1408eb840(char freeSelf /* s
         ((CombatPath*)this)->Destruct(0, 0, 0);
         // bit 0 of the flag selects heap free of the object
         if (freeSelf & 1)
-            ((void (*)(long long))operator_delete_sized)((long long)this);
+            operator_delete_sized(this, 0x68);
     } catch (...) {
         throw;
     }

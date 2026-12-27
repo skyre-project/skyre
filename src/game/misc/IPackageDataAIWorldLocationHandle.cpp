@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_1418c5518[];
 extern "C" char DAT_1418c5588[];
 
@@ -18,6 +18,6 @@ IPackageDataAIWorldLocationHandle* IPackageDataAIWorldLocationHandle::DeletingDt
     ((void**)this)[1] = IPackageData_vftable;  // IPackageData base vptr (+8)
     ((void**)this)[0] = IAIWorldLocationHandle_vftable;  // IAIWorldLocationHandle vptr (+0)
     if ((flags & 1) != 0)  // deleting-dtor bit: free the storage
-        operator_delete_sized(this);
+        operator_delete_sized(this, 0x10);
     return this;
 }

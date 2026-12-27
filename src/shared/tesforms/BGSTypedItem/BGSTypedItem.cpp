@@ -209,7 +209,7 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureTreeSequenceExecState(unsig
         // Restore the final vtable before the optional free.
         *(void**)this = IProcedureTreeExecState_vftable;
         if ((deleteFlag & 1) != 0)
-            ((void (*)(void*))operator_delete_sized)(this);  // src: GUESS (low)
+            ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x10);  // src: GUESS (low)
     } catch (...) {
         throw;
     }
@@ -306,7 +306,7 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureEscortExecState(unsigned in
     SKD_FN(140467cd0);
     *((void**)this) = IProcedureTreeExecState_vftable;
     if ((deleteFlags & 1) != 0)
-        ((void (*)(void**))operator_delete_sized)((void**)this);  // src: GUESS (low)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)((void**)this, 0x8);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 
@@ -455,7 +455,7 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureUseMagicExecState(unsigned 
     SKD_FN(140490f80);
     *(void**)this = IProcedureTreeExecState_vftable;
     if ((flags & 1) != 0)
-        ((void (*)(void*))operator_delete_sized)(this);
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8);
     return this;
 }
 

@@ -15,7 +15,7 @@ extern "C" void* sub_140f8f280(void* elements /* src: GUESS (medium) */, unsigne
             return (char*)elements - 8;
         } else {
             if ((flags & 1) != 0)
-                ((void (*)(void*))operator_delete_sized)(elements);
+                ((void (*)(void*, unsigned long long))operator_delete_sized)(elements, 0x40);
             return elements;  // src: GUESS (low)
         }
     } catch (...) {

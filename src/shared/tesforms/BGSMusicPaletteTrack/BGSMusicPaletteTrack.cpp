@@ -69,7 +69,7 @@ extern "C" unsigned int BSAudioUtil_SecondsToMilliseconds(float);  // 140cd4820
 extern "C" unsigned char SelectRandomPassingEntry(unsigned int* out, void* p, bool b, unsigned int idx);  // 14055a530
 extern "C" __declspec(dllimport) DWORD GetTickCount(void);
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
-extern "C" void operator_delete_sized(void*);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" unsigned int DAT_1431df618;
 extern "C" char DAT_1418337b8[];
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
@@ -398,7 +398,7 @@ BGSMusicPaletteTrack* BGSMusicPaletteTrack::DeletingDtor(unsigned int a2) {
     CRT_EHVectorDestructorIterator(this->layers, 0x18, 3, BGSMusicPaletteTrack_dtor_25320);
     this->Destruct();
     if (((unsigned char)a2 & 1) != 0)
-        operator_delete_sized(this);
+        operator_delete_sized(this, 0x90);
     return this;
 }
 
