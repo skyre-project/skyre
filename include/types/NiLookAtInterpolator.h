@@ -144,7 +144,7 @@ struct NiLookAtInterpolator : public NiInterpolator {
     SKD_METHOD long long Construct_140f80330(void* lookAt /* src: GUESS (high) */, unsigned int mode /* src: GUESS (low) */, bool enable /* src: GUESS (medium) */);           // sub_140f80330
     SKD_METHOD void** Destruct();                       // sub_140f80490
     SKD_METHOD __int64 GetActiveTimeRange(float* minTime /* src: GUESS (medium) */, float* maxTime /* src: GUESS (medium) */);           // sub_140f80e80
-    SKD_METHOD NiLookAtInterpolator* DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */);       // sub_140f81120
+    __declspec(noinline) NiLookAtInterpolator* DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) noexcept;       // sub_140f81120
     SKD_METHOD void CopyMembers(void* pkDest__p, __int64 kCloning /* name src: FO4_PDB */); // sub_140f7fe50
     static SKD_METHOD NiLookAtInterpolator* CreateObject(); // sub_140f80290
     static SKD_METHOD NiLookAtInterpolator* CreateObject_140f81070(); // sub_140f81070

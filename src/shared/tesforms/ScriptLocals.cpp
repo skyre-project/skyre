@@ -36,7 +36,7 @@ struct Struct_1403420d0_newItem {
 };
 static_assert(sizeof(Struct_1403420d0_newItem) == 0x10, "Struct_1403420d0_newItem layout");
 }
-extern "C" void ScriptLocals_ClearActionList(Struct_140341ed0* a1);
+extern "C" void ScriptLocals_ClearActionList(Struct_140341ed0* a1) throw(...);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -50,12 +50,14 @@ __forceinline void* mm_alloc16() {
 }
 struct Opaque_1403422f0_ret;
 struct Node;
-extern "C" void* ScriptLocals_ClearVariableList(Struct_140341ed0* self);  // 140341fd0
+extern "C" void* ScriptLocals_ClearVariableList(Struct_140341ed0* self) throw(...);  // 140341fd0
 namespace {
 // Struct_1403423d0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403423d0_cur {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    Struct_1403423d0_cur* unk08;        // 08
+    // a list node without an entry and without a next node ends the list
+    bool IsEmpty() const { return !unk08 && !unk00; }
 };
 static_assert(sizeof(Struct_1403423d0_cur) == 0x10, "Struct_1403423d0_cur layout");
 }
@@ -88,7 +90,7 @@ static_assert(sizeof(Struct_1403424e0_entry) == 0x10, "Struct_1403424e0_entry la
 struct Owner;
 extern "C" bool ScriptLocals_CheckActionFlag(Owner* self /* src: GUESS (medium) */, long long key /* src: GUESS (low) */, unsigned mask /* src: GUESS (low) */);  // 140341cb0
 extern "C" void BGSSaveGameBuffer_SaveFormID_39a80(BGSSaveGameBuffer* self /* src: GUESS (medium) */, unsigned a /* src: GUESS (medium) */, unsigned b /* src: GUESS (medium) */);  // 140639a80
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf /* src: GUESS (medium) */, const void* src /* src: GUESS (medium) */, unsigned n /* src: GUESS (medium) */);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf /* src: GUESS (medium) */, const void* src /* src: GUESS (medium) */, unsigned n /* src: GUESS (medium) */, unsigned elementSize, unsigned flags);  // 140639f00
 namespace {
 typedef void (*W5)(char*, const void*, unsigned, unsigned, unsigned);
 // Thin wrapper that forwards to the 5-argument BGSSaveGameBuffer writer with a zero trailing argument.
@@ -334,31 +336,25 @@ void* ScriptLocals::InitializeData(Script* apScript /* name src: FO4_PDB */) {
 
 // sub_1403423d0  name: ScriptLocals::GetVariable  // src: FO4_PDB (ScriptLocals::GetVariable, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.850), agrees with candidate rank 1)
 // TLS-cached lookup of a node in a linked list at a1+0x18, keyed by int a2; returns node->+8 as double or 0.0.
+// body: MUDCRAB (bsscript/ScriptLocals_342340.cpp)
 double ScriptLocals::GetVariable(int key /* src: GUESS (medium) */) {
     SKD_FN(1403423d0);  // src: GUESS (confidence: medium) (read off the code: this -> ScriptLocals)
     double* node = 0;  // src: GUESS (medium) cached/found list node
-    unsigned int idx = g_tls_index;  // src: GUESS (low) TLS slot index
-    ModuleTlsBlock* cache = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];  // src: GUESS (medium) per-thread cache entry
     // Use the per-thread cache when it matches this object and key.
-    if ((char*)cache->unk638 != (char*)this || cache->unk614 != key || (node = (double*)cache->unk630) == 0) {
-        Struct_1403423d0_cur* cur = (Struct_1403423d0_cur*)this->localList;  // src: GUESS (medium) list head
-        if (cur) {
-            char** next;  // src: GUESS (medium) next list link
-            do {
-                next = (char**)cur->unk08;
-                if (!next && !cur->unk00)
-                    break;
-                if (*(int*)cur->unk00 == key) {
-                    node = (double*)cur->unk00;
-                    break;
-                }
-                cur = (Struct_1403423d0_cur*)next;
-            } while (next);
+    if (tls_638 == this && tls_614 == key)
+        node = (double*)tls_630;
+    if (!node) {
+        for (Struct_1403423d0_cur* cur = (Struct_1403423d0_cur*)this->localList;  // src: GUESS (medium) list head
+             cur && !cur->IsEmpty(); cur = cur->unk08) {
+            if (*(int*)cur->unk00 == key) {
+                node = (double*)cur->unk00;
+                break;
+            }
         }
     }
-    cache->unk638 = this;
-    cache->unk614 = key;
-    cache->unk630 = node;
+    tls_638 = this;
+    tls_614 = key;
+    tls_630 = node;
     if (node)
         return node[1];  // src: GUESS (low)
     return 0.0;
@@ -409,22 +405,28 @@ void ScriptLocals::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     put5((char*)buf, &hasFlag, 1, 1);
 }
 
+namespace {
+// scope of one call in the destructor; the original leaves a nop where it ends
+struct CallScope_140341a10 {
+    ~CallScope_140341a10() noexcept {}
+};
+}
+
 // sub_140341a10  name: ScriptLocals::~ScriptLocals  // src: FO4_PDB (order: between 1403419f0 and 140341a90; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 88, here 63)
 // sub_140341a10: calls sub_140341ed0/fd0 on a1; if a1->+0x20 set, tail-calls sub_1415a743c(ptr, 8), else returns fd0 result.
-long long ScriptLocals::Destruct() {
+// body: MUDCRAB (unmapped/support/ListPair_341a10.cpp)
+void ScriptLocals::Destruct() noexcept {
     SKD_FN(140341a10);
-    ScriptEffect* self /* src: GUESS (high) */ = (ScriptEffect*)this;
-    try {
-        ((void (*)(void*))ScriptLocals_ClearActionList)(self);
-        ((void (*)(void*))ScriptLocals_ClearVariableList)(self);
-        s64 result;  // src: GUESS (low) -- never assigned on this path, returned as-is
-        Opaque_140341a10_handler* handler = (Opaque_140341a10_handler*)*(void**)&self->hitEffectController.windPoint.y;  // src: GUESS (low) -- offset 0x20 falls inside hitEffectController, no member
-        if (handler)
-            return ((long long (*)(void*, int))operator_delete_sized)(handler, 8);
-        return result;
-    } catch (...) {
-        throw;
+    {
+        CallScope_140341a10 scope;
+        ScriptLocals_ClearActionList((Struct_140341ed0*)this);
     }
+    {
+        CallScope_140341a10 scope;
+        ScriptLocals_ClearVariableList((Struct_140341ed0*)this);
+    }
+    if (this->scriptEffectData)
+        operator_delete_sized(this->scriptEffectData, 8);
 }
 
 // sub_140341ed0  name: ScriptLocals::ClearActionList  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; ScriptLocals::ClearActionList: frees the action objects of the list; the destructor calls it before ClearVariableList as in the .obj)

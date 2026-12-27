@@ -42,8 +42,8 @@ struct Guard10 {
 }
 extern "C" char* DAT_143230778;
 extern "C" void ExtraDataList_ClearTrespassPackage(void* a, void* b);  // 14016ee20
-extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other);  // 140639b00
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 

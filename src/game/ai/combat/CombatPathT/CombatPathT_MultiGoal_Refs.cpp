@@ -80,23 +80,21 @@ __int64 CombatPathT_MultiGoal_Refs::Init(BGSLoadGameBuffer* ctx /* src: GUESS (l
     return initResult;  // src: GUESS (low)
 }
 // sub_1408eaf40  name: CombatPathT<CombatPathRequestMultiGoal,CombatPathDestinationRefs>::UpdateDestination  // src: LE_MAP (?UpdateDestination@?$CombatPathT@VCombatPathRequestMultiGoal@@VCombatPathDestinationRefs@@@@MAEXXZ, matched by vtable slot 0x6 of ?$CombatPathT@VCombatPathRequestMultiGoal@@VCombatPathDestinationRefs@@)
-// sub_1408eaf40: dispatch on sub_1408dc4d0 result; state 0 sets this->+0x14 = 5, state 1 runs cleanup and sub_1408d9000
-char CombatPathT_MultiGoal_Refs::Update_1408eaf40() {
+// sub_1408eaf40: switch on sub_1408dc4d0 result; 1 (target gone) sets this->state = 5, 2 (checked) runs sub_1408da4d0 and sub_1408d9000, other values do nothing
+// body: MUDCRAB (skyrim/ai/combat/TargetedPath_85e850.cpp)
+void CombatPathT_MultiGoal_Refs::Update_1408eaf40() {
     SKD_FN(1408eaf40);
-    CombatPathT_MultiGoal_Refs* self /* src: GUESS (medium) */ = this;
-    int state;  // src: GUESS (medium)
-    // dispatch value is biased by 1: 0 -> state 0, 1 -> state 1
-    state = CombatPathDestinationRefs_Update(*(unsigned char(*)[8])(&self->destination), self) - 1;
-    if (state) {
-        if (state == 1) {
-            sub_1408da4d0(self);
-            CombatPath_Start((long long*)self);
-        }
-    } else {
-        // self[5] is the 4-byte state field at +0x14
-        self->state = 5;
+    switch (CombatPathDestinationRefs_Update(&this->destination, this)) {
+    case 1:  // target gone
+        this->state = 5;
+        break;
+    case 2:  // target checked: repath, then update
+        sub_1408da4d0(this);
+        CombatPath_Start((long long*)this);
+        break;
+    default:
+        break;
     }
-    return state;
 }
 // sub_1408eafc0  name: CombatPathT<CombatPathRequestMultiGoal,CombatPathDestinationRefs>::QueueRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0xa of CombatPath; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_1408eafc0: copy-out of refcounted ptr at this+0x38 via sub_1408dc9d0, then release (vcall dtor on last ref).

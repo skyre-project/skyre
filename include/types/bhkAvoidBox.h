@@ -118,7 +118,7 @@ struct bhkAvoidBox : public bhkAabbPhantom {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int Init(unsigned int* info /* src: GUESS (low) */);           // sub_14108eaa0
     SKD_METHOD char TryMoveToWorld(bhkWorld* obj /* src: GUESS (medium) */); // sub_14108efa0
-    SKD_METHOD bhkAvoidBox* DeletingDtor(int flags /* src: GUESS (medium) */);       // sub_14108f080
+    SKD_METHOD bhkAvoidBox* DeletingDtor(int flags /* src: GUESS (medium) */) noexcept;  // sub_14108f080
 };
 
 static_assert(sizeof(bhkAvoidBox) == 0x80, "bhkAvoidBox layout");

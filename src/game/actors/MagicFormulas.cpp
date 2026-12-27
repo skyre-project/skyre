@@ -60,20 +60,15 @@ float MagicFormulas::AdjustMagicSpellCost(ActorValueOwner* self, float x /* src:
 // sub_140421d10  name: MagicFormulas::GetMagicEffectCost  // src: FO4_PDB (?GetMagicEffectCost@MagicFormulas@@SAMMHHM_N0@Z, matched within its source file (tools: small pool), confidence: medium: score 12.3, gap 12.1)
 // sub_140421d10 -- scaled power curve: a * max(b*K1,1) * powf(y * max(d,1), K3) * (flag ? K4 : 1)
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_421d10.cpp)
 float MagicFormulas::GetMagicEffectCost(float scale /* src: GUESS (low) */, int level /* src: GUESS (low) */, int bonus /* src: GUESS (low) */, float ratio /* src: GUESS (low) */, bool useMultiplier /* src: GUESS (low) */, bool ignoreBonus /* src: GUESS (low) */) {
     SKD_FN(140421d10);
-    float clampedRatio = ratio > 1.0f ? ratio : 1.0f;  // src: GUESS (low)
-    float clampedScale = (float)level * fMagicAreaBaseCostMult;  // src: GUESS (low)
-    clampedScale = clampedScale > 1.0f ? clampedScale : 1.0f;
-    float bonusFactor;  // src: GUESS (low)
-    if (!ignoreBonus && bonus >= 1)
-        bonusFactor = (float)bonus * fMagicDurMagBaseCostMult;
-    else
-        bonusFactor = 1.0f;  // src: GUESS (low)
-    float curved = crt_powf(bonusFactor * clampedRatio, fMagicCostScale);  // src: GUESS (low)
-    curved = curved * (clampedScale * scale);
-    float flagMult = 1.0f;  // src: GUESS (low)
-    if (useMultiplier) flagMult = fMagicRangeTargetCostMult;
+    const float clampedRatio = ratio > 1.0f ? ratio : 1.0f;  // src: GUESS (low)
+    const float scaledLevel = (float)level * fMagicAreaBaseCostMult;
+    const float clampedScale = scaledLevel > 1.0f ? scaledLevel : 1.0f;  // src: GUESS (low)
+    const float bonusFactor = (!ignoreBonus && bonus >= 1) ? (float)bonus * fMagicDurMagBaseCostMult : 1.0f;  // src: GUESS (low)
+    const float curved = crt_powf(bonusFactor * clampedRatio, fMagicCostScale) * (clampedScale * scale);  // src: GUESS (low)
+    const float flagMult = useMultiplier ? fMagicRangeTargetCostMult : 1.0f;  // src: GUESS (low)
     return flagMult * curved;
 }
 

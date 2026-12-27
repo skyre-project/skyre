@@ -52,7 +52,7 @@ struct CombatInventoryItemOneHandedBlock : public CombatInventoryItemShield {
     virtual uint32_t GetObjectType() override;          // slot 002  retail: sub_14082e290
     virtual void GetCategory() override;                // slot 00B  retail: sub_14082e120
     virtual float CalculateScore(void* apCombatController /* name src: FO4_PDB */) override; // slot 00C  retail: sub_14082e130
-    virtual SKD_METHOD CombatInventoryItem* Clone() override; // slot 00D  sub_14082e140
+    __declspec(noinline) virtual CombatInventoryItem* Clone() override; // slot 00D  sub_14082e140
     virtual bool CheckShouldEquip(char* apCombatController /* name src: FO4_PDB */) override; // slot 00F  retail: sub_14082e1e0
 
     // flat union member was: const CombatInventoryItemOneHandedBlock_vtbl* vtbl; // classhdr: vtable access

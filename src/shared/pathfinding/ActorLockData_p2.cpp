@@ -7,12 +7,26 @@
 #include "mem_tag_rwlock_extra_list.h"
 #include "global_names.h"  // global names
 namespace {
+// one entry of the list: two words; the list is taken from and given back to the game's memory manager
+struct ActorLockEntry1402682f0 {
+    unsigned int unk00;  // 00
+    unsigned int unk04;  // 04
+    // the caller passes the byte size already saturated on overflow
+    static void* operator new[](unsigned long long size) {
+        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        return (void*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    }
+    static void operator delete[](void* memory) {
+        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(memory, 0);
+    }
+};
 // Struct_1402682f0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402682f0_dst {
     long long unk00;                    // 00
     long long unk08;                    // 08
     long long unk10;                    // 10
-    long long otherKeysA;               // 18  // src: FO4_PDB (confidence: high) (ActorLockData::pOtherKeysA)
+    ActorLockEntry1402682f0* otherKeysA;  // 18  // src: FO4_PDB (confidence: high) (ActorLockData::pOtherKeysA)
     unsigned char unk20;                // 20
     char unk21;                         // 21
     char unk22;                         // 22
@@ -37,30 +51,33 @@ struct Struct_1402682f0_src {
 };
 static_assert(sizeof(Struct_1402682f0_src) == 0x28, "Struct_1402682f0_src layout");
 }
-extern "C" void crt_memcpy_s_0c240(void*, unsigned long long, const void*, unsigned long long);
+extern "C" void crt_memcpy_s_0c240(void*, unsigned long long, const void*, unsigned long long) throw(...);
+namespace {
+// scope of the copy: it owns no data and has nothing to do when it ends; it lives across the calls below, which may throw
+struct ActorLockCopyScope1402682f0 {
+    ~ActorLockCopyScope1402682f0() throw(...) {}
+};
+}
 
 // sub_1402682f0  name: ActorLockData::operator=  // src: FO4_PDB (order: between 140267bf0 and 140268b00; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 276, here 284)
 // sub_1402682f0 -- copy-assign a record {3 qwords, element buffer ptr @+0x18, count byte @+0x20, 3 flag bytes @+0x21..}: when the
 // counts differ (the count itself is not copied), free and reallocate the buffer (saturating 8*count) then memcpy count*4 bytes.
+// body: MUDCRAB (unmapped/support/ActorLockData_2682f0.cpp)
 long long* ActorLockData::sub_1402682f0(void* src__p) {
     SKD_FN(1402682f0);
+    ActorLockCopyScope1402682f0 scope;
     Struct_1402682f0_dst* dst /* src: GUESS (medium) */ = (Struct_1402682f0_dst*)this;
     Struct_1402682f0_src* src /* src: GUESS (medium) */ = (Struct_1402682f0_src*)src__p;
     dst->unk00 = src->unk00;
     dst->unk08 = src->unk08;
     dst->unk10 = src->unk10;
     if ((char)dst->unk20 != src->unk20) {
-        long long oldBuffer = dst->otherKeysA;  // src: GUESS (medium) (element buffer before reallocation)
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate((void*)oldBuffer, 0);
-        if (dst->unk20 == 0) {
-            dst->otherKeysA = 0;
+        // the old list goes back to the memory manager; a new list is taken for this object's own count
+        delete[] dst->otherKeysA;
+        if (dst->unk20) {
+            dst->otherKeysA = new ActorLockEntry1402682f0[dst->unk20];
         } else {
-            unsigned long long mulHigh;  // src: GUESS (low) (high half of 8*count, overflow check)
-            unsigned long long allocSize = _umul128(8, dst->unk20, &mulHigh);  // src: GUESS (medium) (byte size to allocate)
-            if (mulHigh != 0) allocSize = 0xffffffffffffffffull;  // saturate on overflow
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            dst->otherKeysA = (long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);
+            dst->otherKeysA = nullptr;
         }
     }
     if (dst->unk20 != 0) {

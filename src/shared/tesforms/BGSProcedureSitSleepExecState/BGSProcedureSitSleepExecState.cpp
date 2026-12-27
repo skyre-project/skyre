@@ -115,7 +115,7 @@ extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d
 extern "C" void BGSProcedureActivateExecState_SetExternalTarget(char* a, unsigned long long b);  // 14045f4c0
 extern "C" char DAT_1418d0a18[];
 extern "C" char DAT_1418c6910[];
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" char BGSPackageDataList_GetUIDForData(void* p, long long v);  // 14044c140
 typedef long long (*SerFn5)(char*, const void*, unsigned, unsigned, unsigned);
 extern "C" u64 BGSPackageDataList_GetByUID(char* self, unsigned char b);  // 14044bcd0

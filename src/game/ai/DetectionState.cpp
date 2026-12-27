@@ -11,7 +11,7 @@
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
-extern "C" void AITimeStamp_SaveGame(void* self, BGSSaveGameBuffer* buf);
+extern "C" void* AITimeStamp_SaveGame(void* self, BGSSaveGameBuffer* buf);
 extern "C" void sub_140639f00_w5(char* buf, const void* src, unsigned n, unsigned r9, unsigned stk);
 #pragma comment(linker, "/alternatename:sub_140639f00_w5=sub_140639f00")
 extern "C" void AITimeStamp_LoadGame(void* obj, BGSLoadGameBuffer* s);
@@ -35,6 +35,7 @@ DetectionState* DetectionState::DeletingDtor(unsigned int flags /* src: GUESS (m
 
 // sub_1407c67d0  name: DetectionState::SaveGame  // src: LE_MAP (?SaveGame@DetectionState@@QAEXPAVBGSSaveFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1407c67d0: serialize header fields and sub-objects at +0x18/+0x28/+0x38 into stream a2.
+// body: MUDCRAB (unmapped/support/DetectionState_7c67d0.cpp)
 void* DetectionState::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1407c67d0);
     unsigned zero = 0;  // src: GUESS (high) zero-valued stack argument
@@ -48,7 +49,7 @@ void* DetectionState::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) 
     // +0x18/+0x28/+0x38 are passed as sub-object addresses, not scalar reads
     AITimeStamp_SaveGame(&this->last360LOSTimeStamp, stream);
     AITimeStamp_SaveGame(&this->lastDetectedTimeStamp, stream);
-    return AITimeStamp_SaveGame(&this->detectionRunTimeStamp, stream), (void*)0;
+    return AITimeStamp_SaveGame(&this->detectionRunTimeStamp, stream);
 }
 
 // sub_1407c68d0  name: DetectionState::LoadGame  // src: LE_MAP (?LoadGame@DetectionState@@QAEXPAVBGSLoadFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

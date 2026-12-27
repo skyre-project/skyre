@@ -637,12 +637,11 @@ void CombatBehaviorContextFlee::AddFleeAvoidNodes(CombatPath* self, float radius
 }
 
 // sub_14089ef40  name: CombatBehaviorContextFlee::StartFlee  // src: LE_MAP (?StartFlee@CombatBehaviorContextFlee@@QBE_NXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// body: MUDCRAB (skyrim/ai/combat/CombatBehaviorContextFlee_89ef40.cpp)
 char CombatBehaviorContextFlee::StartFlee() {
     SKD_FN(14089ef40);
-    // gs:[58h] is the TEB's thread-local storage pointer; the chain below is walked by byte offsets.
-    char* tlsBlock = (char*)__readgsqword(0x58);  // src: GUESS (low) (gs:[58h] thread-local storage base)
-    Struct_14089ef40_threadSlot* threadSlot = (Struct_14089ef40_threadSlot*)((char**)tlsBlock)[(unsigned long long)g_tls_index];  // src: GUESS (low) (per-thread slot indexed by global)
-    Struct_14089ef40_threadData* threadData = threadSlot->unk6A0;  // src: GUESS (low) (per-thread data block)
+    // the module's thread-local slot at 6A0 holds the per-thread data block
+    Struct_14089ef40_threadData* threadData = (Struct_14089ef40_threadData*)ptr_tls6a0;  // src: GUESS (low) (per-thread data block)
     Struct_14089ef40_subsystem* subsystem = threadData->unk158;  // src: GUESS (low) (subsystem pointer inside thread data)
     CombatController* handle = (CombatController*)(subsystem->unk20);  // src: GUESS (low) (handle argument passed to sub_140816f90)
     CombatDialogueManager_StartDialogue_16f90(pCombatDialogueManager, handle, 3, 0x1e, 1);

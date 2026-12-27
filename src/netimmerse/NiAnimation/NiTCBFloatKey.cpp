@@ -242,11 +242,14 @@ bool NiTCBFloatKey::Insert(float keyTime /* src: GUESS (medium) */, void* keys__
 // sub_140f94550  name: NiTCBFloatKey::Interpolate  // src: FO4_PDB (?Interpolate@NiTCBFloatKey@@KAXMPEBVNiAnimationKey@@0PEAX@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 6.0 above the next one)
 // Wrapper: gathers floats from a2/a3, calls sub_140f98ab0, stores float result to *a4.
 // static
+// body: MUDCRAB (gamebryo/nianimation/NiTCBFloatKey_f94240.cpp)
 void NiTCBFloatKey::Interpolate(float passthrough /* src: GUESS (low) */, float* inA /* src: GUESS (low) */, float* inB /* src: GUESS (low) */, float* out /* src: GUESS (medium) */) {
     SKD_FN(140f94550);
-    float s = inB[5];  // src: GUESS (low) slot 5 of inB is the fifth float argument
-    float r = HermiteSplineInterpolate(passthrough, inA[1], inA[6], inB[1], s);  // src: GUESS (low) result
-    *out = r;
+    float secondSlope = inB[5];  // src: GUESS (low) fifth float of the second key
+    float secondValue = inB[1];  // src: GUESS (low) value of the second key
+    float firstValue = inA[1];  // src: GUESS (low) value of the first key
+    float firstSlope = inA[6];  // src: GUESS (low) slope of the first key
+    *out = HermiteSplineInterpolate(passthrough, firstValue, firstSlope, secondValue, secondSlope);  // src: GUESS (low) result
 }
 
 // sub_140f94590  name: NiTCBFloatKey::Equal  // src: FO4_PDB (?Equal@NiTCBFloatKey@@KA_NAEBVNiAnimationKey@@0@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 7.9 above the next one)

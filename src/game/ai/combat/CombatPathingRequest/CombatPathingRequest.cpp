@@ -23,8 +23,8 @@ extern "C" int PathingStreamSaveGame_GetClassType();  // 1407ac310
 extern "C" unsigned int PathingStreamLoadGame_GetClassType();  // 1407abb60
 extern "C" void PathingRequest_Read();  // 1404e3390
 extern "C" bool sub_14018ff80(unsigned* handle, char** out);
-extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other);  // 140639b00
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" char* PathingStreamSaveGame_ctor(char* a, char* b);  // 1407ac290
 extern "C" void PathingStreamSaveGame_dtor(void** a);  // 1407ac2b0
 struct VObj;

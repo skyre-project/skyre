@@ -26,7 +26,7 @@ struct SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor {
     SKD_METHOD unsigned long long* GetReferenceVariable(unsigned long long* out /* src: GUESS (medium) */); // sub_140a01410
     SKD_METHOD char MatchEventForHandle(SaveStorageWrapper* query /* src: GUESS (medium) */); // sub_140a014e0
     SKD_METHOD unsigned int UpdateFormAndRefPtr(BSMemStorage* param2 /* src: GUESS (low) */); // sub_140a01580
-    SKD_METHOD SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor* Destruct_140a093c0(char flags /* src: GUESS (low) */); // sub_140a093c0
+    SKD_METHOD SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor* Destruct_140a093c0(unsigned int flags /* src: GUESS (low) */); // sub_140a093c0
 };
 
 static_assert(sizeof(SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor) == 0x20, "SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor layout");

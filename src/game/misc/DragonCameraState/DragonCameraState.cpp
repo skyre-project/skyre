@@ -67,8 +67,8 @@ extern "C" long long ThirdPersonState_End(ThirdPersonState* a1);  // 1408fd4e0
 extern "C" void* ThirdPersonState_ProcessButton(void* a1, float* a2, void* a3);  // 1408fdd20
 extern "C" UserEvents* DAT_1432048d0;
 extern "C" bool sub_14018ff80(unsigned* handle, char** out);
-extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other);  // 140639b00
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 namespace {
 struct RelGuard {
     char* p;

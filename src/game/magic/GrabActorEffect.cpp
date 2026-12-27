@@ -134,7 +134,7 @@ struct NodeCtx {
 };
 
 }
-extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 
 // sub_1405c6ea0  name: GrabActorEffect::ModifyActorValue  // src: COMMONLIB (vtable slot 0x20: void ModifyActorValue(Actor* a_actor, float a_value, ActorValue a_actorValue) override)
 // Applies effect value to target and secondary reference handle
@@ -324,15 +324,28 @@ void GrabActorEffect::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */)
     this->ActiveEffect::SaveGame(bufCopy);
 }
 
+namespace {
+// the reference held in unk98: releasing it deletes the object when this was the last reference
+struct RefRelease_1405c74a0 {
+    NiRefObject* ptr;
+    __forceinline explicit RefRelease_1405c74a0(void* p) : ptr((NiRefObject*)p) {}
+    __forceinline ~RefRelease_1405c74a0() {
+        if (ptr && _InterlockedExchangeAdd((volatile long*)&ptr->_refCount, -1) == 1)
+            ptr->DeleteThis();
+    }
+};
+}
+
 // sub_1405c74a0  name: GrabActorEffect::~GrabActorEffect  // src: COMMONLIB (vtable slot 0x13: ~GrabActorEffect() override)
-GrabActorEffect* GrabActorEffect::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
+// body: MUDCRAB (leaves/BaseRefPtrDeletingDtor.cpp)
+GrabActorEffect* GrabActorEffect::DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(1405c74a0);
-    GrabActorEffect* const grab = this;  // src: GUESS (medium)
-    NiRefObject* refCount = (NiRefObject*)grab->unk98;  // src: GUESS (medium)
-    if (refCount && _InterlockedExchangeAdd((volatile long*)&refCount->_refCount, -1) == 1)
-        refCount->DeleteThis();
+    {
+        // the held reference is released first, before the rest of the teardown
+        RefRelease_1405c74a0 held(this->unk98);  // src: GUESS (medium)
+    }
     this->Destruct_1405bccd0();
     if ((flags & 1) != 0)
-        ((void (*)(void**, unsigned int))operator_delete_sized)((void**)this, 0xb0);
+        operator_delete_sized(this, 0xb0);
     return this;
 }

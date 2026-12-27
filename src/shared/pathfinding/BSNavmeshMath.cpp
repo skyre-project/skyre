@@ -390,6 +390,7 @@ unsigned char* BSNavmeshMath::ProjectPointOntoLine(float* point /* src: GUESS (m
 //   the triangle's interpolated height? Barycentric weights from the 2D cross products; on success
 //   the signed height difference (interpolated z - p.z) is written to *outDz.
 // static
+// body: MUDCRAB (unmapped/support/BSNavmeshMath_11fa5f0.cpp)
 bool BSNavmeshMath::IsPointInsideTriangle(void* a__p, void* b__p, void* c__p, void* p__p, float* outDz /* src: GUESS (high) */, float above /* src: GUESS (medium) */, float below /* src: GUESS (medium) */) {
     SKD_FN(1411fa5f0);
     const Pt* a /* src: GUESS (high) */ = (const Pt*)a__p;
@@ -398,25 +399,31 @@ bool BSNavmeshMath::IsPointInsideTriangle(void* a__p, void* b__p, void* c__p, vo
     const Pt* p /* src: GUESS (high) */ = (const Pt*)p__p;
     float ay = a->y;
     float ax = a->x;
-    float det = (b->x - ax) * (c->y - ay) - (c->x - ax) * (b->y - ay);  // src: GUESS (medium)  twice the triangle area
-    if (det == 0.0f) return false;  // degenerate triangle
+    float by = b->y;
+    float bx = b->x;
+    float cy = c->y;
+    float cx = c->x;
+    float area = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay);  // twice the triangle area
+    if (area == 0.0f) return false;  // degenerate triangle
     float px = p->x;
-    float bx = b->x - px;
-    float by = b->y - p->y;
-    float cy = c->y - p->y;
-    float inv = 1.0f / det;  // src: GUESS (medium)  inverse of twice the area
-    float cx = c->x - px;
-    float weightA = (cy * bx - by * cx) * inv;  // src: GUESS (medium)  barycentric weight of a
-    if (weightA < 0.0f) return false;
-    float aY = ay - p->y;
-    float aX = ax - px;
-    float weightB = (aY * cx - aX * cy) * inv;  // src: GUESS (medium)  barycentric weight of b
-    if (weightB < 0.0f) return false;
-    float weightC = (aX * by - aY * bx) * inv;  // src: GUESS (medium)  barycentric weight of c
-    if (weightC < 0.0f) return false;
-    float heightDiff = weightB * b->z + weightA * a->z + weightC * c->z - p->z;  // src: GUESS (high)  interpolated z minus p.z
+    float py = p->y;
+    float dx2 = bx - px;
+    float dx3 = cx - px;
+    float dy2 = by - py;
+    float dy3 = cy - py;
+    float invArea = 1.0f / area;  // inverse of twice the area
+    float w0 = (dy3 * dx2 - dy2 * dx3) * invArea;  // barycentric weight of a
+    if (!(w0 >= 0.0f)) return false;
+    float dy0 = ay - py;
+    float dx0 = ax - px;
+    float w1 = (dy0 * dx3 - dx0 * dy3) * invArea;  // barycentric weight of b
+    if (!(w1 >= 0.0f)) return false;
+    float w2 = (dx0 * dy2 - dy0 * dx2) * invArea;  // barycentric weight of c
+    if (!(w2 >= 0.0f)) return false;
+    float heightDiff = w1 * b->z + w0 * a->z + w2 * c->z - p->z;  // interpolated z minus p.z
     if (heightDiff > above) return false;
-    if (heightDiff < -below) return false;
+    float lower = -below;
+    if (!(heightDiff >= lower)) return false;
     *outDz = heightDiff;
     return true;
 }
@@ -447,25 +454,35 @@ bool BSNavmeshMath::Find2DIntersection(float* a /* src: GUESS (medium) */, float
     return true;
 }
 
+namespace {
+// a point of the plane as laid out in the float arrays (x at 00, y at 04)
+struct Point_1411facd0 {
+    float x;
+    float y;
+};
+
+// true when segment p0-p1 and segment q0-q1 cross: each one's ends lie on opposite sides of the other
+bool Cross_1411facd0(const Point_1411facd0& a_p0, const Point_1411facd0& a_p1, const Point_1411facd0& a_q0, const Point_1411facd0& a_q1) {
+    const float side1 = (a_p0.x - a_q1.x) * (a_p1.y - a_q1.y) - (a_p1.x - a_q1.x) * (a_p0.y - a_q1.y);
+    const float side2 = (a_p0.x - a_q0.x) * (a_p1.y - a_q0.y) - (a_p1.x - a_q0.x) * (a_p0.y - a_q0.y);
+    if (!(side2 * side1 > 0.0f)) {
+        const float side3 = (a_q0.x - a_p0.x) * (a_q1.y - a_p0.y) - (a_q1.x - a_p0.x) * (a_q0.y - a_p0.y);
+        if (!((side3 + side2 - side1) * side3 >= 0.0f)) {
+            return true;
+        }
+    }
+    return false;
+}
+}
+
 // sub_1411facd0  name: BSNavmeshMath::Find2DIntersection  // src: FO4_PDB (order: between 1411f8750 and 1411fcda0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 261, here 261)
-// sub_1411facd0 -- 2D predicate on four points (a,b,c,d): sign tests of cross products; true when
-// the combined orientation product is negative.
+// sub_1411facd0 -- 2D segment crossing test on four points (a,b,c,d): true when the segments a-b and c-d cross.
 // static
+// body: MUDCRAB (unmapped/support/Segments_11facd0.cpp)
 bool BSNavmeshMath::Find2DIntersection_1411facd0(float* segAStart /* src: GUESS (medium) */, float* segAEnd /* src: GUESS (medium) */, float* segBStart /* src: GUESS (medium) */, float* segBEnd /* src: GUESS (medium) */) {
     SKD_FN(1411facd0);
-    float endY_B = segBEnd[1];  // src: GUESS (medium)
-    float startY_B = segBStart[1];  // src: GUESS (medium)
-    float endX_B = segBEnd[0];  // src: GUESS (medium)
-    float startX_A = segAStart[0];  // src: GUESS (medium)
-    float startY_A = segAStart[1];  // src: GUESS (medium)
-    float sideB_D = (startX_A - endX_B) * (segAEnd[1] - endY_B) - (segAEnd[0] - endX_B) * (startY_A - endY_B);  // src: GUESS (medium)
-    float startX_B = segBStart[0];  // src: GUESS (medium)
-    float sideB_C = (startX_A - startX_B) * (segAEnd[1] - startY_B) - (segAEnd[0] - startX_B) * (startY_A - startY_B);  // src: GUESS (medium)
-    // Both endpoints of one segment on the same side of the other: no crossing.
-    if (0.0f < sideB_C * sideB_D) return false;
-    float sideA_CD = (startX_B - startX_A) * (endY_B - startY_A) - (startY_B - startY_A) * (endX_B - startX_A);  // src: GUESS (medium)
-    if (0.0f <= ((sideA_CD + sideB_C) - sideB_D) * sideA_CD) return false;
-    return true;
+    return Cross_1411facd0(*(const Point_1411facd0*)segAStart, *(const Point_1411facd0*)segAEnd,
+                           *(const Point_1411facd0*)segBStart, *(const Point_1411facd0*)segBEnd);
 }
 
 // sub_1411fade0  name: BSNavmeshMath::LineSegment2DIntersection  // src: FO4_PDB (?LineSegment2DIntersection@BSNavmeshMath@@SA_NAEBVNiPoint2@@000@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 7.4 above the next one)
@@ -639,29 +656,38 @@ char BSNavmeshMath::Find2DIntersection_1411fb320(float* segStart /* src: GUESS (
     return 1;
 }
 
+namespace {
+// twice the signed area of the triangle (origin, a, b) seen from above; the sign tells on which side of the line a->b the origin lies
+inline float SignedArea2D_1411fb4b0(const float* origin, const float* a, const float* b) {
+    return ((a[0] - origin[0]) * (b[1] - origin[1])) - ((a[1] - origin[1]) * (b[0] - origin[0]));
+}
+}
+
 // sub_1411fb4b0  name: BSNavmeshMath::Find2DIntersectionStable  // src: LE_MAP (?Find2DIntersectionStable@BSNavmeshMath@@SA_NABVNiPoint3@@000PAV2@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Triangle/segment intersection test: writes intersection point to hitPoint and returns 1 on hit, 0 otherwise.
 // static
+// body: MUDCRAB (skyrim_shared/pathfinding/FreeFunction_11fb4b0.cpp)
 char BSNavmeshMath::Find2DIntersectionStable(float* segStart /* src: GUESS (low) */, float* segEnd /* src: GUESS (low) */, float* otherA /* src: GUESS (low) */, float* otherB /* src: GUESS (low) */, float* hitPoint /* src: GUESS (low) */) {
     SKD_FN(1411fb4b0);
-    float otherBY = otherB[1];  // src: GUESS (medium)
-    float segEndX = *segEnd;  // src: GUESS (medium)
-    float segEndY = segEnd[1];  // src: GUESS (medium)
-    float segStartX = *segStart;  // src: GUESS (medium)
-    float segStartY = segStart[1];  // src: GUESS (medium)
-    float side0 = (float)((float)(*segStart - *otherB) * (float)(segEndY - otherBY)) - (float)((float)(*segEnd - *otherB) * (float)(segStartY - otherBY));  // src: GUESS (low)
-    float side1 = (float)((float)(*otherA - segStartX) * (float)(otherBY - segStartY)) - (float)((float)(otherA[1] - segStartY) * (float)(*otherB - segStartX));  // src: GUESS (low)
-    float side2 = (float)((float)(*otherA - segEndX) * (float)(otherBY - segEndY)) - (float)((float)(*otherB - segEndX) * (float)(otherA[1] - segEndY));  // src: GUESS (low)
-    // Reject when the endpoints lie on the same side, or are degenerate.
-    if ((float)((float)((float)((float)(segEndY - otherA[1]) * (float)(*segStart - *otherA)) - (float)((float)(segStartY - otherA[1]) * (float)(*segEnd - *otherA))) * side0) > 0.0f || (float)(side2 * side1) > 0.0f || side0 == 0.0f || side2 == 0.0f) {
-        return 0;
+    float atSecondEnd = SignedArea2D_1411fb4b0(otherB, segStart, segEnd);  // src: GUESS (low)
+    float atSecondStart = SignedArea2D_1411fb4b0(otherA, segStart, segEnd);  // src: GUESS (low)
+    float atFirstStart = SignedArea2D_1411fb4b0(segStart, otherA, otherB);  // src: GUESS (low)
+    float atFirstEnd = SignedArea2D_1411fb4b0(segEnd, otherA, otherB);  // src: GUESS (low)
+    if (atSecondEnd * atSecondStart <= 0.0f && atFirstStart * atFirstEnd <= 0.0f && atSecondEnd != 0.0f && atFirstEnd != 0.0f) {
+        float part = atFirstStart / (atFirstStart - atFirstEnd);  // src: GUESS (low)
+        // the whole point is worked out before anything is written, since hitPoint may share memory with the segment
+        float dx = segEnd[0] - segStart[0];
+        float dy = segEnd[1] - segStart[1];
+        float dz = segEnd[2] - segStart[2];
+        float hitX = (dx * part) + segStart[0];
+        float hitY = (dy * part) + segStart[1];
+        float hitZ = (dz * part) + segStart[2];
+        hitPoint[0] = hitX;
+        hitPoint[1] = hitY;
+        hitPoint[2] = hitZ;
+        return 1;
     }
-    float t = side1 / (float)(side1 - side2);  // src: GUESS (low)
-    float hitZ = (float)((float)(segEnd[2] - segStart[2]) * t) + segStart[2];  // src: GUESS (medium)
-    *hitPoint = (float)((float)(segEndX - segStartX) * t) + segStartX;
-    hitPoint[1] = (float)((float)(segEndY - segStartY) * t) + segStartY;
-    hitPoint[2] = hitZ;
-    return 1;
+    return 0;
 }
 
 // sub_1411fb880  name: BSNavmeshMath::ClosestPointBetweenSegments  // src: LE_MAP (?ClosestPointBetweenSegments@BSNavmeshMath@@SAXABVNiPoint3@@000AAMAAV2@12@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -726,39 +752,40 @@ float* BSNavmeshMath::ClosestPointBetweenSegments(float* segAStart /* src: GUESS
     return outPointB;  // src: GUESS (low)
 }
 
+namespace {
+// the XY offset from one point to another, as the tangent helper uses it
+struct Offset2_1411fbe10 {
+    Offset2_1411fbe10(float a_x, float a_y) : x(a_x), y(a_y) {}
+    float x;
+    float y;
+};
+}
+
 // sub_1411fbe10  name: BSNavmeshMath::ComputeTangentPointsToCircleFromPoint  // src: FO4_PDB (order: between 1411f8750 and 1411fcda0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 281, here 282)
 // sub_1411fbe10: float2 segment/circle intersection helper; writes two points, returns 1 on hit, 0 otherwise.
 // static
+// body: MUDCRAB (unmapped/support/Owner11fbe10_11fbe10.cpp)
 char BSNavmeshMath::ComputeTangentPointsToCircleFromPoint(float* origin /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, float* target /* src: GUESS (medium) */, float* outA /* src: GUESS (low) */, float* outB /* src: GUESS (low) */) {
     SKD_FN(1411fbe10);
-    float dy = target[1] - origin[1];  // src: GUESS (medium)
-    float dx = target[0] - origin[0];  // src: GUESS (medium)
-    float radiusSq = radius * radius;  // src: GUESS (high)
-    float distSq = (dx * dx) + (dy * dy);  // src: GUESS (high)
-    // Early out: target lies inside the radius, so no tangent points exist.
-    if (distSq < radiusSq)
-        return 0;
-    outA[0] = origin[0];
-    outA[1] = origin[1];
-    outA[2] = origin[2];
-    float invDistSq = 1.0f / distSq;  // src: GUESS (medium)
-    outB[0] = origin[0];
-    outB[1] = origin[1];
-    outB[2] = origin[2];
-    float discr = distSq - radiusSq;  // src: GUESS (medium)
-    float dyR = dy * radius;  // src: GUESS (medium)
-    float dxR = dx * radius;  // src: GUESS (medium)
-    float sqrtDiscr = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(discr)));  // src: GUESS (medium)
-    // Recomputes dx * radius (same as dxR); kept as a separate value to match the compiled code.
-    float dxR2 = dx * radius;  // src: GUESS (medium)
-    float dyS = dy * sqrtDiscr;  // src: GUESS (medium)
-    float dxS = dx * sqrtDiscr;  // src: GUESS (medium)
-    outA[0] = (float)((float)((float)(dxR2 - dyS) * radius) * invDistSq) + outA[0];
-    outA[1] = (float)((float)((float)(dyR + dxS) * radius) * invDistSq) + outA[1];
-    float outBY = (float)((float)((float)(dyR - dxS) * radius) * invDistSq) + outB[1];  // src: GUESS (low)
-    outB[0] = (float)((float)((float)(dyS + dxR) * radius) * invDistSq) + outB[0];
-    outB[1] = outBY;
-    return 1;
+    Offset2_1411fbe10 delta(target[0] - origin[0], target[1] - origin[1]);  // src: GUESS (medium)
+    // Target outside the circle: two tangent points exist.
+    if (delta.x * delta.x + delta.y * delta.y >= radius * radius) {
+        float sqrLength = delta.x * delta.x + delta.y * delta.y;  // src: GUESS (medium)
+        float inverse = 1.0f / sqrLength;  // src: GUESS (medium)
+        float root = sqrtf(sqrLength - radius * radius);  // src: GUESS (medium)
+        outA[0] = origin[0];
+        outA[1] = origin[1];
+        outA[2] = origin[2];
+        outB[0] = origin[0];
+        outB[1] = origin[1];
+        outB[2] = origin[2];
+        outA[0] += (delta.x * radius - delta.y * root) * radius * inverse;
+        outA[1] += (delta.y * radius + delta.x * root) * radius * inverse;
+        outB[0] += (delta.y * root + delta.x * radius) * radius * inverse;
+        outB[1] += (delta.y * radius - delta.x * root) * radius * inverse;
+        return 1;
+    }
+    return 0;
 }
 
 // sub_1411fc180  name: BSNavmeshMath::ComputeTriangleXYArea  // src: LE_MAP (?ComputeTriangleXYArea@BSNavmeshMath@@SAMABVNiPoint3@@00@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -809,39 +836,48 @@ void BSNavmeshMath::ComputeTriangleNormalAndXYArea(const float* vertA /* src: GU
     *outArea = fabsf(nz) * 0.5f;
 }
 
+namespace {
+// a point or vector with the operations the function uses; copies are member-wise
+struct Vec3_1411fc300 {
+    float x;
+    float y;
+    float z;
+    explicit Vec3_1411fc300(const float* p) : x(p[0]), y(p[1]), z(p[2]) {}
+    Vec3_1411fc300(float px, float py, float pz) : x(px), y(py), z(pz) {}
+    Vec3_1411fc300 operator-(const Vec3_1411fc300& o) const { return Vec3_1411fc300(x - o.x, y - o.y, z - o.z); }
+    Vec3_1411fc300 operator+(const Vec3_1411fc300& o) const { return Vec3_1411fc300(x + o.x, y + o.y, z + o.z); }
+    Vec3_1411fc300 operator*(float s) const { return Vec3_1411fc300(x * s, y * s, z * s); }
+    float Dot(const Vec3_1411fc300& o) const { return x * o.x + y * o.y + z * o.z; }
+    float squared() const { return x * x + y * y + z * z; }
+};
+}
+
 // sub_1411fc300  name: BSNavmeshMath::DoCircleAndSegmentIntersect  // src: LE_MAP (?DoCircleAndSegmentIntersect@BSNavmeshMath@@SA_NABVNiPoint3@@M00@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Returns true if point lies within radius of segment [segA, segB] (squared-distance test).
 // static
+// body: MUDCRAB (unmapped/support/BSNavmeshMath_11fc300.cpp)
 bool BSNavmeshMath::DoCircleAndSegmentIntersect(float* point /* src: GUESS (high) */, float radius /* src: GUESS (high) */, float* segA /* src: GUESS (high) */, float* segB /* src: GUESS (high) */) {
     SKD_FN(1411fc300);
-    float closestX = segA[0];  // src: GUESS (medium)
-    float closestY = segA[1];  // src: GUESS (medium)
-    float closestZ = segA[2];  // src: GUESS (medium)
-    float dirX = segB[0] - segA[0];  // src: GUESS (medium)
-    float dirY = segB[1] - closestY;  // src: GUESS (medium)
-    float dirZ = segB[2] - closestZ;  // src: GUESS (medium)
+    Vec3_1411fc300 center(point);
+    Vec3_1411fc300 segStart(segA);
+    Vec3_1411fc300 segEnd(segB);
+    Vec3_1411fc300 closest = segStart;
+    Vec3_1411fc300 segment = segEnd - segStart;  // src: GUESS (medium)
     // Projection of (point - segA) onto the segment direction.
-    float dot = (float)((float)((float)(point[1] - closestY) * dirY) + (float)((float)(point[0] - segA[0]) * dirX))  // src: GUESS (low)
-                + (float)((float)(point[2] - closestZ) * dirZ);  // src: GUESS (medium)
+    float dot = (center - segStart).Dot(segment);  // src: GUESS (low)
     if (dot > 0.0f) {
-        float lenSq = (float)((float)(dirY * dirY) + (float)(dirX * dirX)) + (float)(dirZ * dirZ);  // src: GUESS (medium)
-        if (lenSq > dot) {
+        float lenSq = segment.squared();  // src: GUESS (medium)
+        // the original asks "not greater": a result that is not a number gives the segment end
+        if (!(lenSq > dot)) {
+            closest = segEnd;
+        } else {
             // Projection lands inside the segment: closest point = segA + t * dir.
             float t = dot / lenSq;  // src: GUESS (medium)
-            closestX = (float)(t * dirX) + closestX;
-            closestY = (float)(t * dirY) + closestY;
-            closestZ = (float)(t * dirZ) + closestZ;
-        } else {
-            // Projection beyond the far end: clamp to segB.
-            closestX = segB[0];
-            closestY = segB[1];
-            closestZ = segB[2];
+            closest = segStart + segment * t;
         }
     }
-    float dx = point[0] - closestX;  // src: GUESS (medium)
-    float dy = point[1] - closestY;  // src: GUESS (medium)
-    float dz = point[2] - closestZ;  // src: GUESS (medium)
-    return (float)(radius * radius) > (float)((float)(dy * dy) + (float)(dx * dx)) + (float)(dz * dz);
+    Vec3_1411fc300 diff = center - closest;  // src: GUESS (medium)
+    return radius * radius > diff.squared();
 }
 
 // sub_1411fc480  name: BSNavmeshMath::CircleLineIntersection  // src: LE_MAP (?CircleLineIntersection@BSNavmeshMath@@SA_NABUSphere@@ABUSegment@@AAUCSIResults@1@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -1199,30 +1235,53 @@ bool BSNavmeshMath::CheckArcAgainstCircle(float* sphereA /* src: GUESS (medium) 
 // sub_1411fcda0  name: BSNavmeshMath::RandomPointOnTriangle  // src: FO4_PDB (BSNavmeshMath::RandomPointOnTriangle, Diaphora partial match (Local affinity, ratio 0.829), agrees with candidate rank 1)
 // sub_1411fcda0 -- uniform random point in a triangle: out = a + (b-a)*s + (c-a)*t, where (s,t) are two
 // random draws (sub_1411fd340); if s+t >= 1 the pair is reflected (s = 1-s, t = 1-t) to stay in the triangle.
+namespace {
+// three floats with the vector operations of RandomPointOnTriangle
+struct Vec3_1411fcda0 {
+    Vec3_1411fcda0(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
+    Vec3_1411fcda0& operator=(const Vec3_1411fcda0& a_other) {
+        x = a_other.x;
+        y = a_other.y;
+        z = a_other.z;
+        return *this;
+    }
+    Vec3_1411fcda0 operator+(const Vec3_1411fcda0& a_other) const { return Vec3_1411fcda0(x + a_other.x, y + a_other.y, z + a_other.z); }
+    Vec3_1411fcda0 operator-(const Vec3_1411fcda0& a_other) const { return Vec3_1411fcda0(x - a_other.x, y - a_other.y, z - a_other.z); }
+    Vec3_1411fcda0 operator*(float a_scale) const { return Vec3_1411fcda0(x * a_scale, y * a_scale, z * a_scale); }
+    Vec3_1411fcda0& operator+=(const Vec3_1411fcda0& a_other) {
+        x += a_other.x;
+        y += a_other.y;
+        z += a_other.z;
+        return *this;
+    }
+
+    float x;
+    float y;
+    float z;
+};
+}
+
 // static
+// body: MUDCRAB (unmapped/support/TrianglePoint_11fcda0.cpp)
 void BSNavmeshMath::RandomPointOnTriangle(const float* aVert0 /* name src: FO4_PDB */, const float* aVert1 /* name src: FO4_PDB */, const float* aVert2 /* name src: FO4_PDB */, float* arRetPoint /* name src: FO4_PDB */) {
     SKD_FN(1411fcda0);
-    float abx = aVert1[0] - aVert0[0];  // src: GUESS (high)
-    float aby = aVert1[1] - aVert0[1];  // src: GUESS (high)
-    float abz = aVert1[2] - aVert0[2];  // src: GUESS (high)
-    float acx = aVert2[0] - aVert0[0];  // src: GUESS (high)
-    float acy = aVert2[1] - aVert0[1];  // src: GUESS (high)
-    float acz = aVert2[2] - aVert0[2];  // src: GUESS (high)
-    float sampleS = RandomFloat_fd340();  // src: GUESS (medium)
-    float sampleT = RandomFloat_fd340();  // src: GUESS (medium)
+    // the edges are taken from the vertices before the random draws; the first vertex is read again afterwards
+    const Vec3_1411fcda0& first = *reinterpret_cast<const Vec3_1411fcda0*>(aVert0);
+    const Vec3_1411fcda0& second = *reinterpret_cast<const Vec3_1411fcda0*>(aVert1);
+    const Vec3_1411fcda0& third = *reinterpret_cast<const Vec3_1411fcda0*>(aVert2);
+    const Vec3_1411fcda0 firstEdge = second - first;  // src: GUESS (high)
+    const Vec3_1411fcda0 secondEdge = third - first;  // src: GUESS (high)
+    float firstWeight = RandomFloat_fd340();  // src: GUESS (medium)
+    float secondWeight = RandomFloat_fd340();  // src: GUESS (medium)
     // Reflect into the triangle when the barycentric sum exceeds 1.
-    if (sampleT + sampleS >= 1.0f) {
-        sampleT = 1.0f - sampleT;
-        sampleS = 1.0f - sampleS;
+    if (secondWeight + firstWeight >= 1.0f) {
+        firstWeight = 1.0f - firstWeight;
+        secondWeight = 1.0f - secondWeight;
     }
-    float ox = aVert0[0];  // src: GUESS (high)
-    arRetPoint[0] = ox;
-    float oy = aVert0[1];  // src: GUESS (high)
-    arRetPoint[1] = oy;
-    float oz = (abz * sampleS + acz * sampleT) + aVert0[2];  // src: GUESS (high)
-    arRetPoint[0] = (abx * sampleS + acx * sampleT) + ox;
-    arRetPoint[1] = (aby * sampleS + acy * sampleT) + oy;
-    arRetPoint[2] = oz;
+    // the result is written in place: a member-wise copy of the first vertex, then the weighted edges are added
+    Vec3_1411fcda0& result = *reinterpret_cast<Vec3_1411fcda0*>(arRetPoint);
+    result = first;
+    result += firstEdge * firstWeight + secondEdge * secondWeight;
 }
 
 // sub_1411fcfc0  name: BSNavmeshMath::RaySphereIntersection  // src: LE_MAP (?RaySphereIntersection@BSNavmeshMath@@SAIABVNiPoint3@@00MAAM1@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
@@ -1311,14 +1370,15 @@ void BSNavmeshMath::ProjectVectorOntoPlane(float* v /* src: GUESS (high) */, flo
 // sub_1411fd240  name: BSNavmeshMath::SnapPointToPlane  // src: FO4_PDB (order: between 1411fcfc0 and 1411fd4f0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 83, here 82)
 // Finds the height of a plane below or above a point. False if the plane is nearly upright.
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_11fd240.cpp)
 bool BSNavmeshMath::SnapPointToPlane(const clib::NiPoint3* point, const clib::NiPoint3* planePoint, const clib::NiPoint3* normal, float* height) {
     SKD_FN(1411fd240);
     constexpr float kMinNormalZ = 0.001f;
-    if (!(fabsf(normal->z) > kMinNormalZ))
-        return false;
-    float rise = (point->x - planePoint->x) * normal->x + (point->y - planePoint->y) * normal->y;
-    *height = planePoint->z - rise / normal->z;
-    return true;
+    bool solvable = fabsf(normal->z) > kMinNormalZ;
+    if (solvable) {
+        *height = planePoint->z - ((point->x - planePoint->x) * normal->x + (point->y - planePoint->y) * normal->y) / normal->z;
+    }
+    return solvable;
 }
 
 // sub_1411fd2a0  name: BSNavmeshMath::SqrLengthFromVerticalSegment  // src: FO4_PDB (order: between 1411fcfc0 and 1411fd4f0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 148, here 148)

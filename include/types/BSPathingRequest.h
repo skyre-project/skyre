@@ -60,7 +60,7 @@ struct BSPathingRequest : public BSIntrusiveRefCounted {
     SKD_METHOD long long Destruct();                    // sub_1411cb9c0
     SKD_METHOD void SetActorLockData(Struct_1411cbe20* src /* src: GUESS (high) */);    // sub_1411cbe20
     SKD_METHOD unsigned FillPathingRecord(Struct_1411cbfd0* outRecord /* src: GUESS (medium) */); // sub_1411cbfd0
-    SKD_METHOD BSPathingRequest* DeletingDtor(unsigned int flags /* src: GUESS (low) */);       // sub_1411cc160
+    SKD_METHOD BSPathingRequest* DeletingDtor(unsigned int flags /* src: GUESS (low) */) noexcept;  // sub_1411cc160
     SKD_METHOD void sub_1404ee980(Struct_14046cf60* arrayObj /* src: GUESS (high) */); // sub_1404ee980
     SKD_METHOD void* SetDestination(void* aDestination__p); // sub_14071f990
     static SKD_METHOD unsigned GetClassType();          // sub_1411cbad0

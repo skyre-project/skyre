@@ -85,6 +85,8 @@ static_assert(sizeof(Struct_1405eca60_self) == 0x40, "Struct_1405eca60_self layo
 }
 extern "C" long long DialogueResponse_SaveGame(void* a1, BGSSaveGameBuffer* a2);
 extern "C" void BGSSaveGameBuffer_WriteVariableSizedInt(BGSSaveGameBuffer* self, unsigned v, unsigned off, __int64 aw4);
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned size, unsigned elemSize, unsigned flags);  // 140639f00, passes more arguments than SaveDataEndian declares
+extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* buf, void* form, unsigned flags);  // 140639b00, WriteTag3 with its flags argument
 // 140639de0
 namespace {
 struct ListNode {
@@ -221,52 +223,41 @@ DialogueItem* DialogueItem::Ctor(TESQuest* ownerForm /* src: GUESS (low) */, TES
 
 // sub_1405eca60  name: DialogueItem::SaveGame  // src: LE_MAP (?SaveGame@DialogueItem@@QAEXPAVBGSSaveGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1405eca60: serializes linked list and trailing handle fields to save stream
-unsigned long long DialogueItem::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */, __int64 a3 /* src: GUESS (low) unused by this function */, __int64 aw4 /* src: GUESS (low) passed through to the buffer call */) {
+// body: MUDCRAB (unmapped/support/FreeFunction_5eca60.cpp)
+void DialogueItem::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1405eca60);
     unsigned count = 0;  // src: GUESS (medium) number of non-null list items written
-    unsigned off = buf->StartVariableSizedValue();  // src: GUESS (medium) stream offset returned by buffer call
-    ListNode* head = (ListNode*)&this->responses;  // src: GUESS (medium) list head at +0x08
-    ListNode* cur = head;  // src: GUESS (high) iterator over list
-    if (head) {
-        do {
-            if (cur->item) {
-                DialogueResponse_SaveGame(cur->item, buf);
-                ++count;
-            }
-            cur = cur->next;
-        } while (cur);
-    }
-    BGSSaveGameBuffer_WriteVariableSizedInt(buf, count, off, aw4);
-
-    Struct_1405ec770* target = this->currentResponse;  // src: GUESS (medium) handle pointer at +0x18
-    uint16_t idx;  // src: GUESS (medium) index of target within list, 0xFFFF if none
-    if (target) {
-        idx = 0;
-        if (head) {
-            ListNode* n = head;  // src: GUESS (high) search cursor
-            ListNode* next;  // src: GUESS (high) next node during search
-            do {
-                next = n->next;
-                if (!next && !n->item)
-                    break;
-                if ((char*)target->unk00 == n->item)
-                    goto write_idx;
-                ++idx;
-                n = next;
-            } while (next);
+    const unsigned savedPos = buf->StartVariableSizedValue();  // src: GUESS (medium) stream offset returned by buffer call
+    ListNode* const head = (ListNode*)&this->responses;  // src: GUESS (medium) list head at +0x08
+    for (ListNode* cur = head; cur; cur = cur->next) {  // src: GUESS (high) iterator over list
+        if (cur->item) {
+            DialogueResponse_SaveGame(cur->item, buf);
+            ++count;
         }
-        idx = 0;
-    } else {
-        idx = 0xFFFFu;
     }
+    buf->WriteVariableSizedInt(count, savedPos);
 
-write_idx:
-    uint16_t outIdx = idx;  // src: GUESS (medium) 16-bit value written to stream
-    buf->SaveDataEndian(&outIdx, 2);
-    buf->WriteTag3((unsigned long long)this->info);
-    buf->WriteTag3((unsigned long long)this->topic);
-    buf->WriteTag3((unsigned long long)this->quest);
-    return buf->WriteTag3((unsigned long long)this->speaker);
+    int16_t idx;  // src: GUESS (medium) index of current response within list, -1 if none
+    if (this->currentResponse) {
+        idx = 0;
+        for (ListNode* cur = head;; cur = cur->next) {  // src: GUESS (high) search cursor
+            if (!cur || (!cur->next && !cur->item)) {
+                idx = 0;
+                break;
+            }
+            if ((char*)this->currentResponse->unk00 == cur->item)
+                break;
+            ++idx;
+        }
+    } else {
+        idx = -1;
+    }
+    int16_t selectedIndex = idx;
+    BGSSaveGameBuffer_SaveDataEndian(buf, &selectedIndex, sizeof(selectedIndex), sizeof(selectedIndex), 0);
+    BGSSaveGameBuffer_SaveFormID_39b00(buf, this->info, 0);
+    BGSSaveGameBuffer_SaveFormID_39b00(buf, this->topic, 0);
+    BGSSaveGameBuffer_SaveFormID_39b00(buf, this->quest, 0);
+    BGSSaveGameBuffer_SaveFormID_39b00(buf, this->speaker, 0);
 }
 
 // sub_1405ecb90  name: DialogueItem::LoadGame  // src: FO4_PDB (?LoadGame@DialogueItem@@QEAAXPEAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.3, gap 8.3)

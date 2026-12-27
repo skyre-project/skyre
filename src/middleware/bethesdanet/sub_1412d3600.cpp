@@ -25,7 +25,7 @@ struct Struct_1412d3600_src {
 static_assert(sizeof(Struct_1412d3600_src) == 0x80, "Struct_1412d3600_src layout");
 }
 
-extern "C" __declspec(dllimport) void* imp_alloc_143356368(size_t);
+extern "C" void* (*imp_alloc_143356368)(size_t);
 extern "C" void bnet_OwnedPointer_assign_d1df0(void* dst, void* src);  // 1412d1df0
 extern "C" void bnet_CallbackParams_ctor_d1760(void* dst, void* src);  // 1412d1760
 extern "C" void* bnet_DeleteObject_d0600(void* a1);  // 1412d0600

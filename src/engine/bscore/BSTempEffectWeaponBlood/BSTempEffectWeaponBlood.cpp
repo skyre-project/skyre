@@ -157,29 +157,36 @@ void** BSTempEffectWeaponBlood::Destruct() {
     return BSTempEffect_dtor_a98e0(this);
 }
 
+namespace {
+// keeps a number between 0 and 1
+inline float Clamp01_1404b60a0(float value) {
+    const float positive = value > 0.0f ? value : 0.0f;
+    return positive < 1.0f ? positive : 1.0f;
+}
+}
+
 // sub_1404b60a0  name: BSTempEffectWeaponBlood::Update  // src: COMMONLIB (vtable slot 0x28: bool Update(float a_arg1) override)
-// sub_1404b60a0: compute clamped ratio from a1+0x10/0x20, update a1+0x38 and notify via sub_1415153e0 when it drops.
+// sub_1404b60a0: once the base update reports the effect as over, fade the weapon's blood alpha; otherwise drop the weapon from the table.
+// body: MUDCRAB (unmapped/support/BSTempEffectWeaponBlood_4b60a0.cpp)
 bool BSTempEffectWeaponBlood::Update(float dt /* src: GUESS (medium) */) {
     SKD_FN(1404b60a0);
-    bool handled = BSTempEffect_Update(this, dt);  // src: GUESS (medium)
+    const bool alive = BSTempEffect_Update(this, dt);  // src: GUESS (medium)
     BSEffectShader_SetBloodParams(fWeaponBloodFalloffThreshold, fWeaponBloodAlphaToRGBScale);
-    if (handled) return handled;
-    float elapsed = this->age - this->lifetime;  // src: GUESS (medium)
-    if (elapsed > fWeaponBloodFadeDuration) {
+    if (!alive) {
+        const float overdue = this->age - this->lifetime;  // src: GUESS (medium)
+        if (overdue <= fWeaponBloodFadeDuration) {
+            const float newAlpha = Clamp01_1404b60a0((fWeaponBloodFadeDuration - overdue) / fWeaponBloodFadeDuration);  // src: GUESS (medium)
+            if (newAlpha < this->alphaThreshold) {
+                this->alphaThreshold = newAlpha;
+                ::sub_1415153e0(this->weapon3D, newAlpha);
+            }
+            BSEffectShader_SetBloodParams(fWeaponBloodFalloffThreshold, fWeaponBloodAlphaToRGBScale);
+            return true;
+        }
         NiAVObject* key = this->weapon3D;  // src: GUESS (low)
         ScatterTable_Erase(BSTempEffectWeaponBlood_EffectMap, &key);
-        return handled;  // src: GUESS (low)
     }
-    float ratio = (fWeaponBloodFadeDuration - elapsed) / fWeaponBloodFadeDuration;  // src: GUESS (medium)
-    __m128 clamped = _mm_max_ss(_mm_set_ss(ratio), _mm_setzero_ps());  // src: GUESS (low)
-    float clampedRatio = _mm_cvtss_f32(_mm_min_ss(clamped, _mm_set_ss(kFloat_1_copy10)));  // src: GUESS (medium)
-    if (clampedRatio < this->alphaThreshold) {
-        NiAVObject* weapon3D = this->weapon3D;  // src: GUESS (medium)
-        this->alphaThreshold = clampedRatio;
-        ::sub_1415153e0(weapon3D, clampedRatio);
-    }
-    BSEffectShader_SetBloodParams(fWeaponBloodFalloffThreshold, fWeaponBloodAlphaToRGBScale);
-    return true;
+    return alive;
 }
 
 // sub_1404b64c0  name: BSTempEffectWeaponBlood::~BSTempEffectWeaponBlood  // src: COMMONLIB (vtable slot 0x0: ~BSTempEffectWeaponBlood() override)

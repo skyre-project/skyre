@@ -1754,7 +1754,7 @@ extern "C" bool sub_1403e8a20(long long x);
 extern "C" unsigned long long AnimationSystemUtils_SyncFromTargetFunctor_call(unsigned char* param_1, long long* param_2);  // 1405492f0
 extern "C" unsigned long long RagdollSystemUtils_ResetRagdollFunctor_call(unsigned char* param_1, long long* param_2);  // 140556080
 extern "C" int sub_1405561d0(char* a1, void** a2);
-extern "C" DWORD CombatController_FinishLoadGame(CombatController* self, BGSLoadFormBuffer* a2);  // 140562620
+extern "C" void CombatController_FinishLoadGame(CombatController* self, BGSLoadFormBuffer* a2);  // 140562620
 extern "C" void MagicUtilities_CleanupOrphanedModifiers(Actor* self);  // 1405d55d0
 extern "C" long long Calendar_GetHoursPassed(char* self);  // 140646040
 extern "C" void TaskQueueInterface_QueueSendRaceSwitchComplete(char* a1, char* a2);  // 140669550

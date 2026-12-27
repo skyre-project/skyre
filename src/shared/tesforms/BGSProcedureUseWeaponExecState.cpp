@@ -83,9 +83,9 @@ extern "C" void ExtraDataList_SetForcedTarget(void* a, void* b);  // 1401722f0
 extern "C" int DAT_14219e55c;
 typedef unsigned long long u64;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other);  // 140639b00
-extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s);  // 140639b90
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s, unsigned flags);  // 140639b90
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 namespace {
 struct RefGuard {
     char* p;  // src: GUESS (low)

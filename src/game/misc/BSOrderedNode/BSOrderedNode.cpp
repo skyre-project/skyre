@@ -134,24 +134,30 @@ void BSOrderedNode::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     return;
 }
 
+namespace {
+// True when both centers and both radii are equal.
+bool SameBound_141570400(const clib::NiBound& a, const clib::NiBound& b) {
+    return a.center.x == b.center.x && a.center.y == b.center.y && a.center.z == b.center.z && a.radius == b.radius;
+}
+}
+
 // sub_141570400  name: BSOrderedNode::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)
 // sub_141570400: record equality test (sub_140ee17b0 gate, byte flag at +0x138, four floats at +0x128..+0x134)
+// body: MUDCRAB (gamebryo/nimain/BSOrderedNode_1570400.cpp)
 bool BSOrderedNode::IsEqual(NiObject* object) {
     SKD_FN(141570400);
-    // base NiNode equality gate first
-    if (!this->NiNode::IsEqual(object))
-        return false;
-    BSOrderedNode* other = (BSOrderedNode*)object;  // src: GUESS (medium)
-    char staticBound = ((char*)this)[0x138];  // src: GUESS (medium)
-    if (staticBound != ((char*)other)[0x138])
-        return false;
-    if (!staticBound)
-        return true;
-    // ordered bound compared only when the static-bound flag is set
-    if (other->orderedBound.center.x != this->orderedBound.center.x) return false;
-    if (other->orderedBound.center.y != this->orderedBound.center.y) return false;
-    if (other->orderedBound.center.z != this->orderedBound.center.z) return false;
-    return other->orderedBound.radius == this->orderedBound.radius;
+    bool equal = this->NiNode::IsEqual(object);
+    if (equal) {
+        BSOrderedNode* other = (BSOrderedNode*)object;  // src: GUESS (medium)
+        if (this->useStaticBound != other->useStaticBound) {
+            equal = false;
+        } else if (this->useStaticBound) {
+            equal = SameBound_141570400(this->orderedBound, other->orderedBound);
+        } else {
+            equal = true;
+        }
+    }
+    return equal;
 }
 
 // sub_141570530  name: BSOrderedNode::BSOrderedNode  // src: FO4_PDB (BSOrderedNode::BSOrderedNode, loose hash (mnemonics + operand kinds), unique on both sides)

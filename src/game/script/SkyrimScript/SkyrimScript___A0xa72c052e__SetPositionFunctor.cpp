@@ -170,7 +170,7 @@ done: {
 }
 
 // sub_140a50a60  name: SkyrimScript::`anonymous namespace'::SetPositionFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
-SkyrimScript___A0xa72c052e__SetPositionFunctor* SkyrimScript___A0xa72c052e__SetPositionFunctor::sub_140a50a60(char flags /* src: GUESS (low) */) {
+SkyrimScript___A0xa72c052e__SetPositionFunctor* SkyrimScript___A0xa72c052e__SetPositionFunctor::sub_140a50a60(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140a50a60);
     BSScript__IVirtualMachine* owned = (BSScript__IVirtualMachine*)this->virtualMachine;  // src: GUESS (medium) owned refcounted sub-object at +0x20
     // Drop one reference; the last owner runs the vtable release.

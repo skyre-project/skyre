@@ -139,9 +139,9 @@ struct Obj1dd3b0 {
     uint16_t maxVal;
 };
 }
-extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(char* buf, unsigned v);  // 140639cd0
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 // BGSSaveGameBuffer::SaveDataEndian
 typedef long long (*F00Fn)(char*, const void*, unsigned, int, unsigned);
 typedef long long (*CD0Fn)(char*, unsigned);

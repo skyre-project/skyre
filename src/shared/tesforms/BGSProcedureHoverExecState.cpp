@@ -101,8 +101,8 @@ struct RcSlot {
     }
 };
 }
-extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s);  // 140639b90
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s, unsigned flags);  // 140639b90
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 typedef void (*Fn5)(char*, const void*, unsigned, unsigned, unsigned);
 typedef void (*Fn3)(char*, const char*, unsigned);
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0

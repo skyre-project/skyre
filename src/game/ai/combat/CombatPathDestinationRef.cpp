@@ -69,6 +69,7 @@ namespace {
 }
 extern "C" TESForm* BGSWorldLocation_LoadGame(void* a, BGSLoadGameBuffer* b);  // 1402a10c0
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
+extern "C" void sub_140637e70(BGSLoadGameBuffer* stream, void* dst, unsigned int n, unsigned int count);  // 140637e70
 namespace {
 // Struct_1408dc040_state_v: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408dc040_state_v {
@@ -217,12 +218,13 @@ char* CombatPathDestinationRef::Construct_1408dbce0(Actor* target /* src: GUESS 
 
 // sub_1408dbfe0  name: CombatPathDestinationRef::LoadGame  // src: LE_MAP (?LoadGame@CombatPathDestinationRef@@QAEXPAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Initializes sub-objects of a1 from stream a2 (four helper calls, last one tail-called).
+// body: MUDCRAB (unmapped/support/Obj8dbfe0.cpp)
 void CombatPathDestinationRef::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408dbfe0);
     CombatPathDestinationRef* self /* src: GUESS (medium) */ = this;
     stream->LoadFormID_14017a940((unsigned*)self);
     BGSWorldLocation_LoadGame(&self->destination, stream);
-    stream->LoadDataEndian(&self->destinationRadius, 4);  // reads 4 bytes from stream into self+0x20
+    sub_140637e70(stream, &self->destinationRadius, 4, 4);  // reads 4 bytes from stream into self+0x20
     AITimer_LoadGame(&self->updateRefTimer.startTime, stream);
 }
 

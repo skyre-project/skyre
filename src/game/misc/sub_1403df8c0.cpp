@@ -14,6 +14,7 @@ static_assert(sizeof(Struct_1403df8c0_node) == 0x18, "Struct_1403df8c0_node layo
 }
 
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void*, unsigned long long);  // 140ce25f0
+// body: MUDCRAB (bssystem/UIntMap1f5830.cpp)
 extern "C" bool sub_1403df8c0(clib::BSTScatterTable* table /* src: GUESS (high) */, s64* pkey /* src: GUESS (medium) key to look up */, s64* pout /* src: GUESS (medium) receives matched value */) {
     unsigned hash;  // src: GUESS (high) hash of *pkey, filled by CRC32Calculator::SizeOf64
     BSCRC32_CRC_8Bytes(&hash, *pkey);
@@ -22,13 +23,16 @@ extern "C" bool sub_1403df8c0(clib::BSTScatterTable* table /* src: GUESS (high) 
     if (entries != 0) {
         unsigned long long bucket = (table->capacity - 1u) & hash;  // src: GUESS (medium) bucket index from mask
         Struct_1403df8c0_node* node = (Struct_1403df8c0_node*)(entries + bucket * 0x18);  // src: GUESS (medium) first node in bucket
-        if (*(long long*)(entries + 0x10 + bucket * 0x18) != 0) {
-            while (node->unk00 != *pkey) {
-                node = (Struct_1403df8c0_node*)node->unk10;  // chain link
-                if ((char*)node == (char*)table->sentinel) return false;  // reached sentinel: not present
-            }
-            found = true;
-            *pout = node->unk08;
+        if (node->unk10 != 0) {
+            const long long wanted = *pkey;
+            do {
+                if (node->unk00 == wanted) {
+                    *pout = node->unk08;
+                    found = true;
+                } else {
+                    node = (Struct_1403df8c0_node*)node->unk10;  // chain link
+                }
+            } while (!found && (char*)node != (char*)table->sentinel);
         }
     }
     return found;

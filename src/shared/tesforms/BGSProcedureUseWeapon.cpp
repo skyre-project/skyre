@@ -122,22 +122,23 @@ void BGSProcedureUseWeapon::InitExecState(long long** contextData /* src: GUESS 
     if (!location || !location->IsValid()) BGSProcessContext_SetNodeFailed((char*)context);
 }
 
+namespace {
+// Slot 0x12 of a target (the readiness check): true when the target is present and ready.
+__forceinline bool TargetReady_1404916f0(void* target) {
+    return (*(bool (**)(void*))(*(char**)target + 0x90))(target);
+}
+}
+
 // sub_1404916f0  name: BGSProcedureUseWeapon::InitActorLocation  // src: LE_MAP (by vtable slot, confidence: high: slot 0xa of IProcedure; the LE vtable of the class has the same number of slots and this function there; 18 of 18 other sourced functions in this slot have the name)
-// Conditional vtable dispatch on a2->+8 with fallback to a1's vslot +0x48, then sub_1404964b0(a3, ...).
-__int64 BGSProcedureUseWeapon::InitActorLocation(Struct_1404916f0* target /* src: GUESS (low) */, void* dest /* src: GUESS (low) */) {
+// Calls the virtual slot while the target is absent or not ready, then forwards a ready target (guess).
+// body: MUDCRAB (unmapped/support/Function_4916f0.cpp)
+void BGSProcedureUseWeapon::InitActorLocation(Struct_1404916f0* target /* src: GUESS (low) */, void* dest /* src: GUESS (low) */) {
     SKD_FN(1404916f0);
     Struct_1404916f0_link* link = (Struct_1404916f0_link*)target->unk08;  // src: GUESS (low)
-    __int64 callResult;  // src: GUESS (medium)
-    char* linkNext = (char*)link->unk08;  // src: GUESS (low)
-    if (!linkNext || (callResult = (*(__int64 (**)(void*))(*(char**)linkNext + 0x90))(linkNext), !(unsigned char)callResult))
-        callResult = ((__int64 (*)(void*, void*))(*(const BGSProcedureUseWeapon_vtbl**)this)->InitExecState)(this, target);
-    char* linkRetry = (char*)link->unk08;  // src: GUESS (low)
-    if (linkRetry) {
-        callResult = (*(__int64 (**)(void*))(*(char**)linkRetry + 0x90))(linkRetry);
-        if ((unsigned char)callResult)
-            return BGSVisitProceduresInitActorLocation_SetInitialLocation(dest, link->unk08);
-    }
-    return callResult;  // src: GUESS (low)
+    if (!link->unk08 || !TargetReady_1404916f0(link->unk08))
+        ((void (*)(void*, void*))(*(const BGSProcedureUseWeapon_vtbl**)this)->InitExecState)(this, target);
+    if (link->unk08 && TargetReady_1404916f0(link->unk08))
+        BGSVisitProceduresInitActorLocation_SetInitialLocation(dest, link->unk08);
 }
 
 // sub_140491770  name: BGSProcedureUseWeapon::Process  // src: LE_MAP (?Process@BGSProcedureUseWeapon@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureUseWeapon)

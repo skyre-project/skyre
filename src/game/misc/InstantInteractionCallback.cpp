@@ -41,17 +41,26 @@ InstantInteractionCallback* InstantInteractionCallback::Construct(Actor* payload
     return this;
 }
 
+namespace {
+// the array holds entries when its element count is above zero (unsigned compare)
+bool HasEntries_14071a780(const clib::BSTArray<void>* list) {
+    return list->size > 0;
+}
+}
+
 // sub_14071a780  name: InstantInteractionCallback::DoAnimationSetLoadedCallback  // src: LE_MAP (?DoAnimationSetLoadedCallback@InstantInteractionCallback@@EAEXIAAV?$BSTArray@V?$BSTSmartPointer@V?$Entry@PAVDBData@BShkbHkxDB@@UCArgs@?$EntryDBTraits@UDBTraits@BShkbHkxDB@@V?$EntryDB@UDBTraits@BShkbHkxDB@@@BSResource@@@BSResource@@@BSResour..., matched by vtable slot 0x1 of InstantInteractionCallback)
+// body: MUDCRAB (skyrim_shared/actors/InstantInteractionCallback_71a780.cpp)
 // Queries handler on sub-object and notifies target on failure or non-empty state
 void InstantInteractionCallback::DoAnimationSetLoadedCallback(unsigned int idx /* src: GUESS (medium) */, clib::BSTArray<void>* target /* src: GUESS (medium) */) {
     SKD_FN(14071a780);
     Actor* subObject = this->actor;  // src: GUESS (medium)
     AIProcess* handler = (AIProcess*)(*(char**)&subObject->currentProcess);  // src: GUESS (medium)
-    // The comma expression runs the swap call for its side effect before checking the array size.
-    if (!handler || !AIProcess_PerformInstantInteractionAnimationIfQueued(handler, subObject, &this->animationEvent) ||
-        (handler->SwapMiddleHighEntry(idx, (Struct_14072a2c0*)target), target->size != 0)) {
-        ReturnObjectArrayToPool(target, 1);
+    if (handler && AIProcess_PerformInstantInteractionAnimationIfQueued(handler, subObject, &this->animationEvent)) {
+        handler->SwapMiddleHighEntry(idx, (Struct_14072a2c0*)target);
+        if (!HasEntries_14071a780(target))
+            return;
     }
+    ReturnObjectArrayToPool(target, 1);
 }
 
 // sub_14071d1d0  name: InstantInteractionCallback::`scalar deleting destructor'  // src: LE_MAP (??_GInstantInteractionCallback@@UAEPAXI@Z, matched by vtable slot 0x0 of InstantInteractionCallback)

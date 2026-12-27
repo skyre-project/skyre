@@ -36,7 +36,7 @@ extern "C" char* BGSDestructibleObjectForm_ctor(char* a);  // 1401d26d0
 extern "C" BGSMessageIcon* sub_1401d9150(char* a);
 extern "C" char* BGSPickupPutdownSounds_ctor(char* a);  // 1401db6b0
 extern "C" char* BGSKeywordForm_ctor(char* a);  // 1401d85e0
-extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
+extern "C" unsigned int TESForm_SetInitialized(char* a, unsigned char b);  // 1401e60b0
 extern "C" char DAT_1417e1430[];
 extern "C" char DAT_141818860[];
 extern "C" char DAT_141818b18[];
@@ -49,18 +49,18 @@ extern "C" char DAT_141818c48[];
 extern "C" char DAT_141818c70[];
 extern "C" char DAT_141818c98[];
 extern "C" char DAT_1417df548[];
-extern "C" void BGSDestructibleObjectForm_dtor_d26f0(void** self);  // 1401d26f0
-extern "C" void BaseFormComponent_dtor_db6d0(void** a);  // 1401db6d0
+extern "C" void BGSDestructibleObjectForm_dtor_d26f0(void** self) throw(...);  // 1401d26f0
+extern "C" void BaseFormComponent_dtor_db6d0(void** a) throw(...);  // 1401db6d0
 extern "C" void TESForm_ClearData(void* self);  // 1401e36b0
-extern "C" void BGSModelMaterialSwap_dtor(void** self);  // 1401ecd30
+extern "C" void BGSModelMaterialSwap_dtor(void** self) throw(...);  // 1401ecd30
 extern "C" void TESTexture_dtor_f2a20(void** self);  // 1401f2a20
-extern "C" void BaseFormComponent_dtor_f34a0(void** a);  // 1401f34a0
-extern "C" void BaseFormComponent_dtor_f3720(void** a);  // 1401f3720
+extern "C" void BaseFormComponent_dtor_f34a0(void** a) throw(...);  // 1401f34a0
+extern "C" void BaseFormComponent_dtor_f3720(void** a) throw(...);  // 1401f3720
 struct BSStringPool__Entry;
 extern "C" void TESObject_dtor_76980(void** a);  // 140276980
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" void BGSKeywordForm_dtor_d8600(void** self);  // 1401d8600
-extern "C" void BGSMessageIcon_dtor_d91a0(void** self);  // 1401d91a0
+extern "C" void BSFixedString_Release(clib::BSFixedString* str) throw(...);  // 140eb1100
+extern "C" void BGSKeywordForm_dtor_d8600(void** self) throw(...);  // 1401d8600
+extern "C" void BGSMessageIcon_dtor_d91a0(void** self) throw(...);  // 1401d91a0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void BGSMessageIcon_LoadMessageIcon(char* a, char* rec);  // 1401d9240
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
@@ -118,7 +118,7 @@ TESObjectMISC* TESObjectMISC::Construct() {
     (*(void**)&static_cast<BGSPickupPutdownSounds&>(*this)) = TESObjectMISC_vftable_BGSPickupPutdownSounds;
     (*(void**)&static_cast<BGSKeywordForm&>(*this)) = TESObjectMISC_vftable_BGSKeywordForm;
     this->formType = 0x20;
-    TESForm_SetInitialized((char*)this, (char*)1);
+    TESForm_SetInitialized((char*)this, 1);
     return this;
 }
 
@@ -228,7 +228,7 @@ void TESObjectMISC::InitItemImpl() {
         BGSPickupPutdownSounds_InitComponent((char*)&static_cast<BGSPickupPutdownSounds&>(*this), (char*)this);
         ((void (*)(char*, char*))&BGSKeywordForm_InitComponent)((char*)&static_cast<BGSKeywordForm&>(*this), (char*)this);
         this->InitImpl();
-        return (void)(TESForm_SetInitialized((char*)this, (char*)1));
+        return (void)(TESForm_SetInitialized((char*)this, 1));
     }
     return;  // src: GUESS (low)
 }
@@ -276,43 +276,53 @@ void TESObjectMISC::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO
     return (void)(TESValueForm_LoadGame((char*)&(*(void**)&static_cast<TESValueForm&>(*this)), (char*)buf));  // src: GUESS (low)
 }
 
+namespace {
+// Member teardown of TESObjectMISC's deleting destructor. The constructor resets the vtables;
+// the destructor tears the members down in the original's order while this object is still alive.
+struct TESObjectMISCTeardown_140286fc0 {
+    TESObjectMISC* self;  // sub-object slots below: src: GUESS (medium)
+
+    explicit TESObjectMISCTeardown_140286fc0(TESObjectMISC* obj) : self(obj) {
+        // primary vtable, then the sub-object vtables
+        ((void**)self)[0] = TESObjectMISC_vftable;
+        *(void**)&static_cast<TESFullName&>(*self) = TESObjectMISC_vftable_TESFullName;
+        *((void**)self + 8) = TESObjectMISC_vftable_TESModelTextureSwap;
+        *((void**)self + 0xF) = TESObjectMISC_vftable_TESIcon;
+        *((void**)self + 0x11) = TESObjectMISC_vftable_TESValueForm;
+        *((void**)self + 0x13) = TESObjectMISC_vftable_TESWeightForm;
+        *((void**)self + 0x15) = TESObjectMISC_vftable_BGSDestructibleObjectForm;
+        *((void**)self + 0x17) = TESObjectMISC_vftable_BGSMessageIcon;
+        *((void**)self + 0x1A) = TESObjectMISC_vftable_BGSPickupPutdownSounds;
+        *((void**)self + 0x1D) = TESObjectMISC_vftable_BGSKeywordForm;
+    }
+
+    ~TESObjectMISCTeardown_140286fc0() {
+        // teardown order matches the code
+        TESForm_ClearData(self);
+        BGSKeywordForm_dtor_d8600((void**)self + 0x1D);
+        BaseFormComponent_dtor_db6d0((void**)self + 0x1A);
+        BGSMessageIcon_dtor_d91a0((void**)self + 0x17);
+        BGSDestructibleObjectForm_dtor_d26f0((void**)self + 0x15);
+        BaseFormComponent_dtor_f3720((void**)self + 0x13);
+        BaseFormComponent_dtor_f34a0((void**)self + 0x11);
+        TESTexture_dtor_f2a20((void**)self + 0xF);
+        BGSModelMaterialSwap_dtor((void**)self + 8);
+        *(void**)&static_cast<TESFullName&>(*self) = TESFullName_vftable;
+        BSFixedString_Release((clib::BSFixedString*)&self->fullName.data);
+        *(void**)&static_cast<TESFullName&>(*self) = BaseFormComponent_vftable;
+        TESObject_dtor_76980((void**)self);
+    }
+};
+}  // namespace
+
 // sub_140286fc0  name: TESObjectMISC::~TESObjectMISC  // src: COMMONLIB (vtable slot 0x0: ~TESObjectMISC() override)
 // sub_140286fc0: TESObjectMISC-style ctor; builds vtables and member sub-objects, optional free(0x100) when a2&1.
-TESObjectMISC* TESObjectMISC::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/TESObjectMISC_286fc0.cpp)
+TESObjectMISC* TESObjectMISC::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140286fc0);
-    // Reset primary vtable, then the TESModelTextureSwap/TESIcon/... sub-object vtables.
-    ((void**)this)[0] = TESObjectMISC_vftable;
-    *(void**)&static_cast<TESFullName&>(*this) = TESObjectMISC_vftable_TESFullName;
-    void** modelTextureSwap = (void**)this + 8;  // src: GUESS (medium)
-    *modelTextureSwap = TESObjectMISC_vftable_TESModelTextureSwap;
-    void** icon = (void**)this + 0xF;  // src: GUESS (medium)
-    *icon = TESObjectMISC_vftable_TESIcon;
-    void** valueForm = (void**)this + 0x11;  // src: GUESS (medium)
-    *valueForm = TESObjectMISC_vftable_TESValueForm;
-    void** weightForm = (void**)this + 0x13;  // src: GUESS (medium)
-    *weightForm = TESObjectMISC_vftable_TESWeightForm;
-    void** destructibleForm = (void**)this + 0x15;  // src: GUESS (medium)
-    *destructibleForm = TESObjectMISC_vftable_BGSDestructibleObjectForm;
-    void** messageIcon = (void**)this + 0x17;  // src: GUESS (medium)
-    *messageIcon = TESObjectMISC_vftable_BGSMessageIcon;
-    void** pickupPutdownSounds = (void**)this + 0x1A;  // src: GUESS (medium)
-    *pickupPutdownSounds = TESObjectMISC_vftable_BGSPickupPutdownSounds;
-    void** keywordForm = (void**)this + 0x1D;  // src: GUESS (medium)
-    *keywordForm = TESObjectMISC_vftable_BGSKeywordForm;
-    // Tear down member sub-objects (teardown order matches the code).
-    TESForm_ClearData(this);
-    BGSKeywordForm_dtor_d8600(keywordForm);
-    BaseFormComponent_dtor_db6d0(pickupPutdownSounds);
-    BGSMessageIcon_dtor_d91a0(messageIcon);
-    BGSDestructibleObjectForm_dtor_d26f0(destructibleForm);
-    BaseFormComponent_dtor_f3720(weightForm);
-    BaseFormComponent_dtor_f34a0(valueForm);
-    TESTexture_dtor_f2a20(icon);
-    BGSModelMaterialSwap_dtor(modelTextureSwap);
-    *(void**)&static_cast<TESFullName&>(*this) = TESFullName_vftable;
-    BSFixedString_Release((clib::BSFixedString*)&((TESObjectMISC*)((void**)this))->fullName.data);
-    *(void**)&static_cast<TESFullName&>(*this) = BaseFormComponent_vftable;
-    TESObject_dtor_76980((void**)this);
+    {
+        TESObjectMISCTeardown_140286fc0 teardown(this);
+    }
     // Bit 0 of flags is the "delete this object" request: free the 0x100-byte block.
     if ((flags & 1) != 0)
         operator_delete_sized((void**)this, 0x100);

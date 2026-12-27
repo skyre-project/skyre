@@ -4,7 +4,7 @@
 #include "types/AnimationStreamSaveGame.h"
 extern "C" void AnimationStreamSaveGame_dtor(void** a);  // 1407d95c0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 typedef void (*sub_140639f00_t5)(char*, const void*, unsigned, unsigned, unsigned);
 extern "C" void sub_140639f00_5(char* buf, const void* src, unsigned n, unsigned a4, unsigned a5);
 #pragma comment(linker, "/alternatename:sub_140639f00_5=sub_140639f00")
@@ -128,11 +128,12 @@ char AnimationStreamSaveGame::Load(const void* src /* src: GUESS (medium) */) {
 
 // sub_1407d9820  name: AnimationStreamSaveGame::WriteImpl  // src: LE_MAP (?WriteImpl@AnimationStreamSaveGame@@EAE_NABVhkQsTransform@@@Z, matched by vtable slot 0x1 of AnimationStreamSaveGame)
 // sub_1407d9820: copies two 16-byte blocks from src into self->buf, then virtual-dispatches on src+0x10; returns true.
+// body: MUDCRAB (unmapped/support/Obj7d9820.cpp)
 char AnimationStreamSaveGame::WriteImpl(char* arTransform /* name src: FO4_PDB */) {
     SKD_FN(1407d9820);
-    this->saveGameBuffer->SaveDataEndian(arTransform, 0x10u);
+    ((sub_140639f00_t5)BGSSaveGameBuffer_SaveDataEndian)((char*)this->saveGameBuffer, arTransform, 0x10u, 4u, 0u);
     // second 16-byte block sits at src+0x20
-    this->saveGameBuffer->SaveDataEndian(arTransform + 0x20, 0x10u);
+    ((sub_140639f00_t5)BGSSaveGameBuffer_SaveDataEndian)((char*)this->saveGameBuffer, arTransform + 0x20, 0x10u, 4u, 0u);
     // vtbl slot 2 (offset 0x10), called with src+0x10
     ((void (*)(char*, char*))(*(const AnimationStreamSaveGame_vtbl**)this)->WriteImpl_2)((char*)this, arTransform + 0x10);
     return 1;

@@ -32,15 +32,14 @@ Inventory__StatInventoryVisitor* Inventory__StatInventoryVisitor::Destruct_14024
 
 // sub_140242440  name: Inventory::StatInventoryVisitor::Visit  // src: GUESS (confidence: high) (by vtable slot: slot 0x1 of InventoryChanges::IItemChangeVisitor; 10 of 10 other sourced functions in this slot have the name)
 // sub_140242440: builds a {global, a2, a2->u32[+0x10], 0} record, calls sub_140241aa0 then sub_1402411a0(result, &rec); returns 1
+// body: MUDCRAB (unmapped/support/Obj242440.cpp)
 int32_t Inventory__StatInventoryVisitor::Visit(InventoryEntryData* entryData) {
     SKD_FN(140242440);
-    InventoryEntryData* evn = entryData;  // src: GUESS (medium)
     EvnRec rec;  // src: GUESS (medium)
     rec.g = g_pPlayer;
-    rec.v = evn->countDelta;
-    rec.p = evn;
+    rec.p = entryData;
+    rec.v = entryData->countDelta;
     rec.z = 0;
-    Source* source = (Source*)Inventory_GetEventSource();  // src: GUESS (medium)
-    BSTEventSource_T_SendEvent_411a0(source, &rec);
+    BSTEventSource_T_SendEvent_411a0((Source*)Inventory_GetEventSource(), &rec);
     return 1;
 }

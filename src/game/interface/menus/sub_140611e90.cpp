@@ -18,18 +18,14 @@ extern "C" float DAT_143223e08;
 extern "C" float DAT_143223e0c;
 extern "C" float DAT_14327560c;
 
+// body: MUDCRAB (unmapped/support/FreeFunction_611e90.cpp)
 extern "C" int sub_140611e90(Struct_140611e90_self* self /* src: GUESS (low) */) {
-    if (self->unk40) {
-        float totalTimer = g_MainMenu_UpdateMovieTimers_float_4;  // src: GUESS (medium)
-        if (totalTimer < g_MainMenu_UpdateMovieTimers_float_2) {
-            float stepTimer = g_TweenMenuCameraState_Update_float + g_MainMenu_UpdateMovieTimers_float_3;  // src: GUESS (medium)
-            g_MainMenu_UpdateMovieTimers_float_3 = stepTimer;
-            // Threshold reached: roll the step timer over into the total timer.
-            if (stepTimer >= g_MainMenu_UpdateMovieTimers_float) {
-                g_MainMenu_UpdateMovieTimers_float_4 = totalTimer + stepTimer;
-                g_MainMenu_UpdateMovieTimers_float_3 = 0.0f;
-            }
-            return 0;
+    if (self->unk40 && !(g_MainMenu_UpdateMovieTimers_float_4 >= g_MainMenu_UpdateMovieTimers_float_2)) {
+        g_MainMenu_UpdateMovieTimers_float_3 += g_TweenMenuCameraState_Update_float;
+        // Threshold reached: roll the step timer over into the total timer.
+        if (g_MainMenu_UpdateMovieTimers_float_3 >= g_MainMenu_UpdateMovieTimers_float) {
+            g_MainMenu_UpdateMovieTimers_float_4 += g_MainMenu_UpdateMovieTimers_float_3;
+            g_MainMenu_UpdateMovieTimers_float_3 = 0.0f;
         }
     }
     return 0;

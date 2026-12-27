@@ -52,7 +52,7 @@ struct Struct_14018b4c0_xformA {
 static_assert(sizeof(Struct_14018b4c0_xformA) == 0x20, "Struct_14018b4c0_xformA layout");
 }
 extern "C" void NiMatrix3_FromEulerAnglesXYZ(void*, float, float, float);  // 140ede280
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 namespace {
 typedef void (*Put5)(char*, const void*, unsigned, unsigned, unsigned);
 __forceinline void put(char* buf, const void* src, unsigned n) {

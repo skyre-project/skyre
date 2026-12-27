@@ -85,8 +85,8 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
-extern "C" void crt_NiFree(char* a);  // 140eaca30
-extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
+extern "C" void crt_NiFree(char* a) throw(...);  // 140eaca30
+extern "C" void operator_delete_sized(void**, unsigned long long) throw(...);  // 1415a743c
 
 namespace particles_load {
 
@@ -357,31 +357,43 @@ unsigned int NiParticlesData::RemoveParticle_140f14e40(unsigned short particleIn
     return 0xFFFF;
 }
 
+namespace {
+// frees one particle buffer: the one-time MM init guard, then the block goes back to the memory manager
+__forceinline void MMFree_140f150a0(void* block) {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    MemoryManager_Instance_cbuffer.Deallocate(block, 0);
+}
+
+// the destructor body of NiParticlesData: the buffers are released, then the vptr is the base's and the live object count drops
+struct DtorBody140f150a0 {
+    ~DtorBody140f150a0() {
+        NiParticlesData* self = (NiParticlesData*)this;
+        (*(void**)this) = NiParticlesData_vftable;
+        crt_NiFree((char*)self->positions);  // src: GUESS (low)
+        crt_NiFree((char*)self->color);  // src: GUESS (low)
+        crt_NiFree((char*)self->radii);  // src: GUESS (low)
+        crt_NiFree((char*)self->sizes);  // src: GUESS (low)
+        crt_NiFree((char*)self->rotationAngles);  // src: GUESS (low)
+        MMFree_140f150a0(self->rotations);
+        MMFree_140f150a0(self->rotationAxes);
+        char* textureIndices = (char*)self->textureIndices;  // src: GUESS (low)
+        if (textureIndices)
+            crt_NiFree(textureIndices);
+        char* subtextureOffsets = (char*)self->subtextureOffsets;  // src: GUESS (low)
+        if (subtextureOffsets)
+            crt_NiFree(subtextureOffsets);
+        (*(void**)this) = NiRefObject_vftable;
+        _InterlockedDecrement(&NiRefObject_ms_uiObjects);
+    }
+};
+}
+
 // sub_140f150a0  name: NiParticlesData::~NiParticlesData  // src: COMMONLIB (vtable slot 0x0: ~NiParticlesData() override)
-NiParticlesData* NiParticlesData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/NiParticlesData_f150a0.cpp)
+NiParticlesData* NiParticlesData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140f150a0);
-    (*(void**)this) = NiParticlesData_vftable;
-    crt_NiFree((char*)this->positions);  // src: GUESS (low)
-    crt_NiFree((char*)this->color);  // src: GUESS (low)
-    crt_NiFree((char*)this->radii);  // src: GUESS (low)
-    crt_NiFree((char*)this->sizes);  // src: GUESS (low)
-    crt_NiFree((char*)this->rotationAngles);  // src: GUESS (low)
-    NiQuaternion* rotations = this->rotations;  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(rotations, 0);
-    NiPoint3* rotationAxes = this->rotationAxes;  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(rotationAxes, 0);
-    char* textureIndices = (char*)this->textureIndices;  // src: GUESS (low)
-    if (textureIndices)
-        crt_NiFree(textureIndices);
-    char* subtextureOffsets = (char*)this->subtextureOffsets;  // src: GUESS (low)
-    if (subtextureOffsets)
-        crt_NiFree(subtextureOffsets);
-    (*(void**)this) = NiRefObject_vftable;
-    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
+    ((DtorBody140f150a0*)this)->~DtorBody140f150a0();
     if (flags & 1)
         operator_delete_sized((void**)this, 0x90);  // src: GUESS (low)
     return this;  // src: GUESS (low)

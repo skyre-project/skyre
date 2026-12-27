@@ -82,8 +82,8 @@ struct Struct_14018cd60_data {
 static_assert(sizeof(Struct_14018cd60_data) == 0x8, "Struct_14018cd60_data layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other);  // 140639b00
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 typedef long long (*Fn5)(char*, const void*, unsigned, unsigned, unsigned);
 typedef void (*Fn3)(char*, unsigned long long, unsigned);
 namespace {

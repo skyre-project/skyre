@@ -46,7 +46,7 @@ extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, VObj* obj);  // 140
 extern "C" char* PathingStreamSaveGame_ctor(char* a /* src: GUESS (low) */, char* b /* src: GUESS (low) */);  // 1407ac290
 extern "C" void PathingStreamSaveGame_dtor(void** a /* src: GUESS (low) */);  // 1407ac2b0
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf /* src: GUESS (medium) */, unsigned v /* src: GUESS (medium) */);  // 140639cd0
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf /* src: GUESS (medium) */, const void* src /* src: GUESS (medium) */, unsigned n /* src: GUESS (medium) */);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf /* src: GUESS (medium) */, const void* src /* src: GUESS (medium) */, unsigned n /* src: GUESS (medium) */, unsigned elementSize, unsigned flags);  // 140639f00
 // SaveDataEndian
 namespace {
 struct Guard {

@@ -193,7 +193,7 @@ struct UpdateParams {
 }
 extern "C" char DAT_141829988[];
 extern "C" BGSSaveLoadGame* DAT_143223e18;  // class: BGSSaveLoadGame (te: EVID1: alloc 0x348 + ctor 0x140615280 stored here; COMMONLIB BGSSaveLoadGame::GetSingleton, sizeof 0x348)
-extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
 extern "C" unsigned char sub_140553030(char* self, void* p, unsigned char f);
 extern "C" void TESObjectREFR_SaveControllerManager(NiControllerManager* self, BGSSaveGameBuffer* a, float f);  // 1402e31a0
 extern "C" void AnimationStreamSaveGame_dtor(void** a);  // 1407d95c0

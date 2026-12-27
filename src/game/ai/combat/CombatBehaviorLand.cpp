@@ -420,7 +420,7 @@ void* CombatBehaviorLand::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medi
     CombatObject_Save(stream, (VObj*)entries->path);
     CombatObject_Save(stream, (VObj*)entries->disableActionController);
     // Writes the 4 bytes that follow the two object slots (entries + 2) to the stream.
-    return ((void* (*)(char*, const void*, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)stream, (__int64*)entries + 2, 4u);
+    return ((void* (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)stream, (__int64*)entries + 2, 4u, 4u, 0);
 }
 
 // sub_1408ab810  name: CombatBehaviorLand::LoadGame  // src: FO4_PDB (order: between 1408ab2d0 and 1408ac0e0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 149, here 164)

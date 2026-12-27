@@ -24,7 +24,7 @@ extern "C" void SweptCapsule_OverlapsSweptSphere();  // 14056ed80
 extern "C" void sub_14056ee60();
 extern "C" void sub_14056ee70();
 extern "C" void sub_14056ee80(float* a1, float* a2);
-extern "C" bool sub_14056ef20(char* a1, float* a2);
+extern "C" void sub_14056ef20(char* a1, float* a2);
 extern "C" bool sub_14056efa0(char* a1, float* a2);
 extern "C" bool sub_14056f020(void* pa, void* pb);
 extern "C" void sub_14056f110();

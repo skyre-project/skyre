@@ -11,7 +11,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "global_names.h"  // global names
 extern "C" void BGSWorldLocation_SaveGame(void* a, BGSSaveGameBuffer* b);
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);
 extern "C" void BGSWorldLocation_LoadGame(CombatPath* a, BGSLoadGameBuffer* b);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buf, void* dst, unsigned n, unsigned count);  // 140637e70
 struct Pathing;

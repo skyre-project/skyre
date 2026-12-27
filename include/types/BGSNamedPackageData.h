@@ -18,10 +18,10 @@ struct BGSNamedPackageData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool Compare(IPackageData* apCompare /* name src: FO4_PDB */);       // sub_14044d5e0
-    SKD_METHOD unsigned long long LoadPackage_IPackageData(TESFile* reader /* src: GUESS (high) */); // sub_14044d640
+    SKD_METHOD void LoadPackage_IPackageData(TESFile* reader /* src: GUESS (high) */); // sub_14044d640
     SKD_METHOD BGSNamedPackageData* DeletingDtor_IPackageData(unsigned int flags /* src: GUESS (medium) */); // sub_14044d730
     SKD_METHOD bool Compare(BGSNamedPackageData* apCompare /* name src: FO4_PDB */);         // sub_14044ec90
-    SKD_METHOD unsigned long long LoadPackage_IAITarget(TESFile* file /* src: GUESS (high) */); // sub_14044ecf0
+    SKD_METHOD void LoadPackage_IAITarget(TESFile* file /* src: GUESS (high) */); // sub_14044ecf0
     SKD_METHOD BGSNamedPackageData* DeletingDtor_IAITarget(unsigned int flags /* src: GUESS (low) */); // sub_14044ede0
     SKD_METHOD bool Compare(void* apCompare /* name src: FO4_PDB */);                   // sub_14044f150
     SKD_METHOD unsigned long long LoadPackage_IPackageDataAIWorldLocationHandle(TESFile* reader /* src: GUESS (high) */); // sub_14044f1b0

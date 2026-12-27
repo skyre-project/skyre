@@ -19,16 +19,12 @@ extern "C" char DAT_141843238[];
 extern "C" char DAT_14184089c[];
 extern "C" char DAT_141840898[];
 
+// body: MUDCRAB (leaves/GlobalToggleHandler.cpp)
 extern "C" char sub_14037dd30() {
-    const char* stateText;  // src: GUESS (medium)
     Struct_14037dd30_underwaterMask* underwaterMask = (Struct_14037dd30_underwaterMask*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderISUnderwaterMask);  // src: GUESS (medium)
     underwaterMask->unk08 = (underwaterMask->unk08 == 0);
-    stateText = str_OFF;
     // reload the sub-object pointer; the flag was just written through it
     underwaterMask = (Struct_14037dd30_underwaterMask*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderISUnderwaterMask);
-    // pick the "on" or "off" label from the flag just written
-    if (underwaterMask->unk08)
-        stateText = str_ON;
-    ConsoleLog_PrintLine(g_pConsoleLog, str_UnderwaterMaskIsNowS, stateText);
+    ConsoleLog_PrintLine(g_pConsoleLog, str_UnderwaterMaskIsNowS, underwaterMask->unk08 ? str_ON : str_OFF);
     return 1;
 }

@@ -4,108 +4,89 @@
 #include "types/Struct_14124fc10.h"
 #include "types/CompiledScriptStringTable.h"
 
-namespace {
-// Struct_1414ae780_Free_p: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1414ae780_Free_p {
-    unsigned char _pad_0[0x1010];
-    unsigned long long unk1010;  // 1010
-};
-static_assert(sizeof(Struct_1414ae780_Free_p) == 0x1018, "Struct_1414ae780_Free_p layout");
-}
-
-namespace {
-// Struct_1414ae780_Free_arena: the fields this code uses; src: SHAPE (24 accesses, class not known)
-struct Struct_1414ae780_Free_arena {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08
-    void* unk10;                        // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned int unk38;                 // 38
-};
-static_assert(sizeof(Struct_1414ae780_Free_arena) == 0x40, "Struct_1414ae780_Free_arena layout");
-}
-
 extern "C" {
-void DeallocateFromScrapHeap(void* arena, void* page);
-void ScrapHeapAllocator_Dtor();
-void operator_delete_sized(void* p, unsigned long long size);
+void DeallocateFromScrapHeap(void* arena, void* page) throw(...);
+void ScrapHeapAllocator_Dtor(void* arena) throw(...);
+void operator_delete_sized(void* p, unsigned long long size) throw(...);
 }
 
 namespace {
-struct Arena {
-    static void operator delete(void* p, unsigned long long n) { operator_delete_sized(p, n); }
-    __forceinline ~Arena() {
-        Free((char*)this);
-        ScrapHeapAllocator_Dtor();
-    }
-    static void Free(char* arena);
+// one page of the arena: 0x1010 bytes of entries, then the link to the next page
+struct ArenaPage_1414ae780 {
+    unsigned char entries[0x1010];
+    ArenaPage_1414ae780* next;  // 1010
 };
+
+// the arena object as the destructor sees it: the scrap heap base at 00, then the page bookkeeping; 0x40 bytes
+struct Arena_1414ae780 {
+    void* heap;                    // 00
+    ArenaPage_1414ae780* first;    // 08; oldest page
+    ArenaPage_1414ae780** link;    // 10
+    ArenaPage_1414ae780* last;     // 18
+    ArenaPage_1414ae780* spare;    // 20; free list, linked through next
+    unsigned char* writePosition;  // 28
+    unsigned char* readPosition;   // 30
+    unsigned int count;            // 38
+    unsigned char _pad_3C[0x4];
+
+    // gives a page back; the last page takes the positions with it, and next becomes the first page
+    void ReleasePage_1414ae780(ArenaPage_1414ae780* page, ArenaPage_1414ae780* next) {
+        if (page == last) {
+            writePosition = nullptr;
+            readPosition = nullptr;
+            link = &first;
+            last = nullptr;
+        } else {
+            readPosition = (unsigned char*)next;
+        }
+        DeallocateFromScrapHeap(this, page);
+        first = next;
+    }
+
+    // drops the oldest entry, and its page when that is used up
+    void PopEntry_1414ae780() {
+        readPosition += 0x1010;
+        ArenaPage_1414ae780* const page = first;
+        ArenaPage_1414ae780** const end = &page->next;
+        if (readPosition >= (unsigned char*)end)
+            ReleasePage_1414ae780(page, *end);
+        --count;
+    }
+
+    void ClearPages_1414ae780() {
+        while (count != 0)
+            PopEntry_1414ae780();
+        while (first != nullptr) {
+            ArenaPage_1414ae780* const page = first;
+            ReleasePage_1414ae780(page, page->next);
+        }
+        link = &first;
+        last = nullptr;
+        writePosition = nullptr;
+        readPosition = nullptr;
+    }
+
+    void FreeSpares_1414ae780() {
+        while (spare != nullptr) {
+            ArenaPage_1414ae780* const page = spare;
+            ArenaPage_1414ae780* const next = page->next;
+            DeallocateFromScrapHeap(this, page);
+            spare = next;
+        }
+    }
+
+    ~Arena_1414ae780() {
+        ClearPages_1414ae780();
+        FreeSpares_1414ae780();
+        ScrapHeapAllocator_Dtor(this);
+    }
+
+    static void operator delete(void* p, unsigned long long n) { operator_delete_sized(p, n); }
+};
+static_assert(sizeof(Arena_1414ae780) == 0x40, "Arena_1414ae780 layout");
 }
 
-__forceinline void Arena::Free(char* arenaArg) {
-    Struct_1414ae780_Free_arena* arena = (Struct_1414ae780_Free_arena*)arenaArg;
-    unsigned long long* head = (unsigned long long*)(arena->unk08);  // src: GUESS (medium) head of the page chain
-    Struct_1414ae780_Free_p* page;  // src: GUESS (medium) page being released
-    if (arena->unk38) {
-        do {
-            arena->unk30 += 0x1010;
-            unsigned long long cur = *head;  // src: GUESS (medium) page at the head of the chain
-            unsigned long long* nextSlot = (unsigned long long*)(cur + 0x1010);  // src: GUESS (medium) link slot of cur
-            if (arena->unk30 < (unsigned long long)nextSlot) {
-                page = (Struct_1414ae780_Free_p*)cur;
-            } else {
-                page = (Struct_1414ae780_Free_p*)*nextSlot;
-                if (cur == arena->unk18) {
-                    arena->unk28 = 0;
-                    arena->unk30 = 0;
-                    arena->unk10 = head;
-                    arena->unk18 = 0;
-                } else {
-                    arena->unk30 = (unsigned long long)page;
-                }
-                DeallocateFromScrapHeap(arena, (void*)cur);
-                *head = (unsigned long long)page;
-            }
-        } while ((arena->unk38)-- != 1);
-    } else {
-        page = (Struct_1414ae780_Free_p*)*head;
-    }
-    if (page) {
-        unsigned long long next;  // src: GUESS (medium) following page in the chain
-        do {
-            next = page->unk1010;
-            if ((unsigned long long)page == arena->unk18) {
-                arena->unk28 = 0;
-                arena->unk30 = 0;
-                arena->unk10 = head;
-                arena->unk18 = 0;
-            } else {
-                arena->unk30 = next;
-            }
-            DeallocateFromScrapHeap(arena, (void*)page);
-            *head = next;
-            page = (Struct_1414ae780_Free_p*)next;
-        } while (next);
-    }
-    arena->unk10 = head;
-    arena->unk18 = 0;
-    arena->unk28 = 0;
-    arena->unk30 = 0;
-    if (arena->unk20) {
-        unsigned long long freePage;  // src: GUESS (medium) next entry of the free list
-        do {
-            Struct_1414ae780_Free_p* p = (Struct_1414ae780_Free_p*)arena->unk20;  // src: GUESS (medium) free-list head being released
-            freePage = p->unk1010;
-            DeallocateFromScrapHeap(arena, (void*)p);
-            arena->unk20 = freePage;
-        } while (freePage);
-    }
-}
-
-extern "C" void sub_1414ae780(CompiledScriptStringTable* strtab /* src: GUESS (low) unused by the destroy path */, Struct_14124fc10* arena /* src: GUESS (medium) string arena being destroyed */) {
-    if (!arena) return;
-    delete (Arena*)arena;
+// body: MUDCRAB (unmapped/support/QueueDeleter14ae780_14ae780.cpp)
+extern "C" void sub_1414ae780(CompiledScriptStringTable* strtab /* src: GUESS (low) unused by the destroy path */, Struct_14124fc10* arena /* src: GUESS (medium) string arena being destroyed */) noexcept {
+    delete (Arena_1414ae780*)arena;
 }

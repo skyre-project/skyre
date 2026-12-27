@@ -107,7 +107,7 @@ extern "C" char DAT_1417e1408[];
 extern "C" unsigned int TESDataHandler_GetSizeOfFormList(char* a, char* b);  // 1401ba9a0
 struct MemoryManager;
 extern "C" TESObjectCELL* TESWorldSpace_GetSkyCell(char* self);  // 140311640
-extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* self, unsigned long long other);  // 140639b00
+extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* self, unsigned long long other, unsigned flags);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);  // 140639cd0
 extern "C" void BGSSaveGameBuffer_SaveFormID_39a80(BGSSaveGameBuffer* s, unsigned v, unsigned z);  // 140639a80
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -134,7 +134,7 @@ struct HdrGuard {
 };
 }
 extern "C" bool sub_14018ff80(unsigned* handle, char** out);
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" char DAT_1431e7738[];
 extern "C" char DAT_1431e7740[];
 extern "C" unsigned long DAT_1431e7750;
@@ -398,7 +398,8 @@ void BGSSaveGameBuffer::Destruct() {
 // sub_140639f00 -- growable byte buffer append: ensure capacity for len+n (sub_14063a070),
 // copy n bytes of `src` to data+len unless the global "dry run" flag (+0x120 of DAT_143223e60)
 // is set, then raise the logical length to len+n if it grew.
-void BGSSaveGameBuffer::SaveDataEndian(const void* src /* src: GUESS (medium) */, unsigned n /* src: GUESS (medium) */) {
+// The element size (for byte swapping) and the flags are not used on this platform.
+void BGSSaveGameBuffer::SaveDataEndian(const void* src /* src: GUESS (medium) */, unsigned n /* src: GUESS (medium) */, unsigned elementSize /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */) {
     SKD_FN(140639f00);
     uint32_t oldLen = this->bufferPosition;  // src: GUESS (medium) -- length before append
     uint32_t newLen = oldLen + n;  // src: GUESS (medium) -- length after append

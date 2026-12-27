@@ -749,6 +749,7 @@ BSJobs__JobThread* BSJobs__JobThread::JobThread() {
 // sub_140ebde40 -- BSResource worker-pool slot picker: scans the 256 32-byte slots at pool+0xA58 and returns the slot whose
 // group (first qword) has the same owner (+0x60) as `grp` and whose priority (+0x10) is <= grp's (+0xA0) and is the highest
 // such; null if none.
+// body: MUDCRAB (bssystem/JobThread_ebde40.cpp)
 char* BSJobs__JobThread::FindHighestPrioritySlot(void* grp__p) {
     SKD_FN(140ebde40);
     Struct_140ebde40_grp* grp /* src: GUESS (medium) */ = (Struct_140ebde40_grp*)grp__p;
@@ -763,13 +764,8 @@ char* BSJobs__JobThread::FindHighestPrioritySlot(void* grp__p) {
         if (s->unk00) {
             if (s->unk00->unk60 == grp->unk60) {
                 int pri = s->unk10;  // src: GUESS (high) slot priority
-                if (pri <= grp->unkA0) {
-                    if (best) {
-                        if (pri > best->unk10) best = (Struct_140ebde40_best_2*)s;
-                    } else {
-                        best = (Struct_140ebde40_best_2*)s;
-                    }
-                }
+                if (pri <= grp->unkA0)
+                    best = best ? (pri > best->unk10 ? (Struct_140ebde40_best_2*)s : best) : (Struct_140ebde40_best_2*)s;
             }
         }
     } while (i < 0x100);

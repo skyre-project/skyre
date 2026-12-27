@@ -52,7 +52,7 @@ struct BGSProcedureLockUnlockExecState : public BGSTypedItem {
     SKD_METHOD void RecycleChildren();                  // sub_140476f50
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */); // sub_1404772c0
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_140477380
-    SKD_METHOD unsigned long long* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140477940
+    SKD_METHOD unsigned long long* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_140477940
     SKD_METHOD void Process(void*** pkgData /* src: GUESS (low) */);       // sub_140476fd0
 };
 

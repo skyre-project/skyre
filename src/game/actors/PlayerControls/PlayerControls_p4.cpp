@@ -121,7 +121,7 @@ struct LockGuard {
     }
 };
 }
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 namespace {
 typedef void (*Ser5)(char*, const void*, unsigned, int, int);
 }

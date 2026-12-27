@@ -6,13 +6,13 @@
 #include "types/_nested.h"
 extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
+#include <cstring>
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(unsigned int* out, unsigned int key);  // 140ce2570
-extern "C" __declspec(dllimport) int* _errno(void);
-extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
+
 
 namespace {
 struct Node {
@@ -23,90 +23,74 @@ struct Node {
 };
 }  // namespace
 
+// body: MUDCRAB (unmapped/support/FreeFunction_865e50.cpp)
 extern "C" void sub_140865e50(clib::BSTScatterTableBody* self) {
-    int oldCap = self->capacity;
-    Node* old = (Node*)self->entries;
-    unsigned int n = oldCap * 2;
-    if (oldCap == 0) n = 8;
+    unsigned int oldSize = self->capacity;
+    Node* oldTable = (Node*)self->entries;
+    unsigned int newSize = oldSize ? (oldSize * 2) : 8;
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Node* tbl = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)n * 0x18, 0, 0);
-    self->entries = tbl;
-    int cap = n;
-    self->capacity = cap;
-    self->free = cap;
-    self->good = cap;
-    if (tbl != 0 && cap != 0) {
-        Node* q = tbl;
-        unsigned int k;
-        do {
-            q->next = 0;
-            q++;
-            k = n - 1;
-            n = k;
-        } while (k != 0);
+    Node* newTable = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Node) * newSize, 0, false);
+
+    self->entries = newTable;
+    self->capacity = newSize;
+    self->free = newSize;
+    self->good = newSize;
+
+    if (newTable) {
+        Node* init = newTable;
+        for (unsigned int i = newSize; i != 0; --i) {
+            init->next = nullptr;
+            ++init;
+        }
     }
-    Node* src = old;
-    if (old != 0) {
-        while (oldCap != 0) {
-            oldCap = oldCap - 1;
-            if (src->next != 0) {
-                unsigned int h;
-                BSCRC32_CRC_4Bytes(&h, src->key);
-                Node* t = (Node*)self->entries;
-                if (t != 0) {
-                    unsigned int mask = self->capacity - 1;
-                    Node* slot = t + (unsigned long long)(mask & h);
-                    if (slot->next == 0) {
-                        *slot = *src;
-                        slot->next = (Node*)self->sentinel;
-                        self->free = self->free - 1;
+
+    if (oldTable) {
+        Node* entry = oldTable;
+        while (oldSize--) {
+            if (entry->next) {
+                unsigned int entryHash;
+                BSCRC32_CRC_4Bytes(&entryHash, entry->key);
+                Node* tbl = (Node*)self->entries;
+                if (tbl) {
+                    Node* dest = &tbl[(self->capacity - 1u) & entryHash];
+                    if (!dest->next) {
+                        memcpy_s(dest, sizeof(Node), entry, sizeof(Node));
+                        dest->next = (Node*)self->sentinel;
+                        --self->free;
                     } else {
-                        Node* freeN = 0;
-                        if (self->free != 0) {
-                            unsigned int idx = self->good;
-                            Node* prevFree = 0;
+                        // free slot: walk the free index backwards until an empty entry is found
+                        Node* newNode = nullptr;
+                        unsigned int freeCount = self->free;
+                        if (freeCount) {
+                            unsigned int mask = self->capacity - 1u;
                             do {
-                                idx = (idx - 1) & mask;
-                                self->good = idx;
-                                freeN = t + idx;
-                                if (freeN->next != 0) freeN = prevFree;
-                                prevFree = freeN;
-                            } while (freeN == 0);
-                            self->free = self->free - 1;
+                                self->good = (self->good - 1u) & mask;
+                                Node* candidate = &tbl[self->good];
+                                if (!candidate->next) newNode = candidate;
+                            } while (!newNode);
+                            self->free = freeCount - 1;
                         }
-                        unsigned int h2;
-                        BSCRC32_CRC_4Bytes(&h2, slot->key);
-                        Node* home = t + (unsigned long long)((self->capacity - 1u) & h2);
-                        if (slot == home) {
-                            if (freeN == 0) {
-                                *_errno() = 0x16;
-                                _invalid_parameter_noinfo();
-                                freeN->next = slot->next;
-                                slot->next = freeN;
-                            } else {
-                                *freeN = *src;
-                                freeN->next = slot->next;
-                                slot->next = freeN;
-                            }
+                        unsigned int destHash;
+                        BSCRC32_CRC_4Bytes(&destHash, dest->key);
+                        Node* home = &tbl[(self->capacity - 1u) & destHash];
+                        if (dest == home) {
+                            memcpy_s(newNode, sizeof(Node), entry, sizeof(Node));
+                            newNode->next = dest->next;
+                            dest->next = newNode;
                         } else {
                             Node* prev = home;
-                            for (Node* p = home->next; p != slot; p = p->next) prev = p;
-                            if (freeN == 0) {
-                                *_errno() = 0x16;
-                                _invalid_parameter_noinfo();
-                            } else {
-                                *freeN = *slot;
-                            }
-                            prev->next = freeN;
-                            *slot = *src;
-                            slot->next = (Node*)self->sentinel;
+                            while (prev->next != dest) prev = prev->next;
+                            memcpy_s(newNode, sizeof(Node), dest, sizeof(Node));
+                            prev->next = newNode;
+                            memcpy_s(dest, sizeof(Node), entry, sizeof(Node));
+                            dest->next = (Node*)self->sentinel;
                         }
                     }
                 }
             }
-            src++;
+            ++entry;
         }
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(old, 0);
+        MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);
     }
 }

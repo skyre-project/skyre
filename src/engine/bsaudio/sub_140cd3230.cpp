@@ -26,21 +26,25 @@ static_assert(sizeof(Struct_140cd3230_self) == 0xE8, "Struct_140cd3230_self layo
 }
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 
+// body: MUDCRAB (skyrim/ai/Ownercd3230.cpp)
 extern "C" unsigned long long sub_140cd3230(Struct_140cd3230_self* self /* src: GUESS (medium) */, u64* key /* src: GUESS (high) */) {
     u64 result = 0;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, *key);  // hash of the key (CRC32Calculator::SizeOf64 per known names)
-    unsigned long long buckets = self->unkE0;  // src: GUESS (medium)
+    Struct_140cd3230_node* buckets = (Struct_140cd3230_node*)self->unkE0;  // src: GUESS (medium)
     if (buckets) {
-        Struct_140cd3230_node* node = &((Struct_140cd3230_node*)buckets)[(hash & (unsigned long long)(self->unk0C - 1))];  // src: GUESS (medium)
+        Struct_140cd3230_node* node = &buckets[hash & (unsigned long long)(self->unk0C - 1)];  // src: GUESS (medium)
         if (node->unk10) {
-            // walk the chain until the stored key matches or we wrap back to the sentinel node
-            while (node->unk00 != *key) {
-                node = (Struct_140cd3230_node*)node->unk10;
-                if ((unsigned long long*)node == (unsigned long long*)self->unk18)
-                    return 0;
-            }
-            return node->unk08;  // src: GUESS (low)
+            // walk the chain; a match ends the loop with its value, reaching the sentinel ends it with 0
+            bool found = false;
+            do {
+                if (node->unk00 == *key) {
+                    result = node->unk08;  // src: GUESS (low)
+                    found = true;
+                } else {
+                    node = (Struct_140cd3230_node*)node->unk10;
+                }
+            } while (!found && node != (Struct_140cd3230_node*)self->unk18);
         }
     }
     return result;

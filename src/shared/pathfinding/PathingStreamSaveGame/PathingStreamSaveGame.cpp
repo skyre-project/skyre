@@ -94,9 +94,9 @@ static_assert(sizeof(Struct_1407ac8a0_pathCtx) == 0x60, "Struct_1407ac8a0_pathCt
 }
 extern "C" unsigned int DAT_14324feb8;
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" void BGSSaveGameBuffer_SaveFormID_39a80(void* a, void* b, int c);  // 140639a80
-extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s);  // 140639b90
+extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s, unsigned flags);  // 140639b90
 extern "C" unsigned _tls_index;
 extern "C" void PathingDataMap_SetValue(void* table, void** key, void** val);  // 1407acf60
 namespace {

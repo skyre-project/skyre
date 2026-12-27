@@ -113,7 +113,7 @@ typedef uint64_t u64;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" float DAT_1419ba810[4];
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" long long sub_1410ede20(bhkRefObject* ref /* src: GUESS (medium) */, void* extents /* src: GUESS (medium) */);
+extern "C" void sub_1410ede20(bhkRefObject* ref /* src: GUESS (medium) */, void* extents /* src: GUESS (medium) */);
 namespace {
 struct TagScope {
     unsigned old;

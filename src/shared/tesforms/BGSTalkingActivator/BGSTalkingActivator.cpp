@@ -54,7 +54,7 @@ struct HandleHold {
     }
 };
 }
-extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
 extern "C" char DAT_1420de278[];
 extern "C" void TESForm_Revert();  // 1401e5850
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c

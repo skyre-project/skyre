@@ -485,6 +485,7 @@ struct TagScope_14104d480 {
 }
 struct Owner;
 extern "C" void bhkWorld_AddBatchedConstraints(Owner* self);  // 14104f0a0
+extern "C" void sub_14104ea60(bhkWorld* self);  // 14104ea60
 // Teardown of per-thread task slots: sets TLS tag 0x31, notifies/releases each slot's object, zeroes the slot array, restores tag.
 struct RefObj_14104e760;
 extern "C" void hkpWorld_removeAction(char* w, void* arg);  // 140b55e20
@@ -1112,12 +1113,13 @@ __int64 bhkWorld::Init(char* arg__p /* src: GUESS (low) */) {
 }
 
 // sub_14104dfe0  name: bhkWorld::ProcessBatchAdds  // src: LE_MAP (?ProcessBatchAdds@bhkWorld@@QAEX_N0@Z, matched within its source file (tools: small pool), confidence: medium: score 11.5, gap 7.2)
+// body: MUDCRAB (unmapped/support/Obj104dfe0.cpp)
 void bhkWorld::ProcessBatchAdds(char mode /* src: GUESS (medium) */, long long payload /* src: GUESS (low) */) {
     SKD_FN(14104dfe0);
     if (mode)
         this->AddBatchedEntitiesPartial(0, payload);
     else
-        this->ProcessDeferredQueue(nullptr, (void*)payload, nullptr);
+        sub_14104ea60(this);
     this->FlushPendingRemovals();
     this->AddBatchedActions();
     bhkWorld_AddBatchedConstraints((Owner*)this);
@@ -1374,14 +1376,12 @@ bool bhkWorld::RemoveEntity(void* entry__p) {
 
 // sub_141050300  name: bhkWorld::AdjustRefCount  // src: COMMONLIB (vtable slot 0x26: virtual void AdjustRefCount(bool a_increment) override)
 // sub_141050300: vcall +0x138 on a1; if non-null store (a2 ? a1 : 0) at +0x430; tail-call sub_141082620((bhkRefObject*)a1, a2).
+// body: MUDCRAB (unmapped/support/Obj1050300.cpp)
 void bhkWorld::AdjustRefCount(char increment /* src: GUESS (high) */) {
     SKD_FN(141050300);
     hkpWorld* world = this->GetWorld1();  // src: GUESS (medium)
     if (world) {
-        bhkWorld* value = 0;  // src: GUESS (low)
-        if (increment)
-            value = this;
-        ((ahkpWorld*)world)->userData = value;
+        ((ahkpWorld*)world)->userData = increment != 0 ? this : nullptr;
     }
     return (void)(bhkRefObject_AdjustRefCount(this, increment));
 }

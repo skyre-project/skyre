@@ -4397,7 +4397,7 @@ extern "C" __declspec(thread) void* boot_tls698;
 extern "C" char DAT_1420b6e20[];
 extern "C" char vtbl_14191c4e0[];
 extern "C" char vtbl_14191c4c8[];
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const void* src, unsigned n, unsigned flag);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* self, unsigned long long other, unsigned flag);  // 140639b00
 extern "C" unsigned char AIProcess_QFarGeometry(char* a);  // 140701e40
 extern "C" void Actor_RemoveFarSkinObject(Actor* self);  // 140676030
@@ -11387,7 +11387,7 @@ struct Writer {
     BGSSaveGameBuffer* buffer;
 
     template <class T>
-    __forceinline void Value(const T& value) const { BGSSaveGameBuffer_SaveDataEndian(buffer, &value, sizeof(T), 0); }
+    __forceinline void Value(const T& value) const { BGSSaveGameBuffer_SaveDataEndian(buffer, &value, sizeof(T), sizeof(T) <= 8 ? sizeof(T) : 4, 0); }
     __forceinline void Form(const void* form) const { BGSSaveGameBuffer_SaveFormID_39b00(buffer, (unsigned long long)form, 0); }
 
     __forceinline void Killer(unsigned int handle) const {

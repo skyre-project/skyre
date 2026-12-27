@@ -70,7 +70,7 @@ struct BSXAudio2DataSrc : public BSAudioDataSrc {
     SKD_METHOD bool DoFinishAsyncOpen();                // sub_140cdbd80
     SKD_METHOD uint32_t SamplesToMilliseconds(uint32_t value /* src: GUESS (low) */); // sub_140cdc240
     SKD_METHOD uint32_t MillisecondsToSamples(uint32_t a2); // sub_140cdc280
-    SKD_METHOD bool TestReadFromStream();               // sub_140cdc3d0
+    __declspec(noinline) bool TestReadFromStream();     // sub_140cdc3d0
     SKD_METHOD bool DoStartAsyncOpen(unsigned* arFileID /* name src: FO4_PDB */); // sub_140cdbb60
     SKD_METHOD void BSXAudio2DataSrc_AlignXMA2SeekSample(unsigned* out); // sub_140cdc2b0
 };

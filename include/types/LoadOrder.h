@@ -83,7 +83,7 @@ struct LoadOrder : public UI_page {
     SKD_METHOD void Destruct();                         // sub_1415f7a00
     SKD_METHOD LoadOrder* Construct();                  // sub_1415f7f10
     SKD_METHOD void ToggleModEnabled();                 // sub_1415f6d60
-    SKD_METHOD void* HandleMenuOK();                    // sub_1415f6e90
+    SKD_METHOD void HandleMenuOK();                     // sub_1415f6e90
     SKD_METHOD long long RefreshModStateTags();         // sub_1415f6f10
     SKD_METHOD long long UpdateSelectedEntryInfo();     // sub_1415f7c00
     SKD_METHOD void* Initialize(MenuPageHost* parent /* src: GUESS (low) */); // sub_1415f7d60

@@ -8,7 +8,7 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_1419711d8[];
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void crt_global_delete(void* block, int size);  // 141177a80
+extern "C" void crt_global_delete(void* block, int size) throw(...);  // 141177a80
 namespace {
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
 
@@ -17,6 +17,12 @@ struct TagScope {
     unsigned old;  // src: GUESS (medium) previous tag value, restored on exit
     TagScope(unsigned* s /* src: GUESS (medium) */, unsigned v /* src: GUESS (medium) */) : slot(s), old(*s) { *s = v; }
     ~TagScope() { *slot = old; }
+};
+
+// sets the menu's vtable on entry; the dtor does nothing more than end the scope
+struct DtorScope14090f650 {
+    explicit DtorScope14090f650(ConsoleNativeUIMenu* menu) { *(void**)menu = ConsoleNativeUIMenu_vftable; }
+    ~DtorScope14090f650() {}
 };
 }
 
@@ -33,9 +39,10 @@ ConsoleNativeUIMenu* ConsoleNativeUIMenu::Construct() {
 
 // sub_14090f650  name: ConsoleNativeUIMenu::~ConsoleNativeUIMenu  // src: COMMONLIB (vtable slot 0x0: ~ConsoleNativeUIMenu() override)
 // ConsoleNativeUIMenu scalar deleting destructor (sub_14090f650)
-ConsoleNativeUIMenu* ConsoleNativeUIMenu::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/Obj90f650.cpp)
+ConsoleNativeUIMenu* ConsoleNativeUIMenu::DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(14090f650);
-    *((void**)this) = ConsoleNativeUIMenu_vftable;
+    DtorScope14090f650 scope(this);
     this->Destruct();
     if (flags & 1) {
         if (!(flags & 4)) {

@@ -135,7 +135,7 @@ struct CombatBehaviorTreeNodeObject : public CombatBehaviorTreeNodeObjectBase {
     SKD_METHOD long long Enter_CombatBehaviorHover(void** apThread /* name src: FO4_PDB */); // sub_1408b05a0
     SKD_METHOD void* Enter_CombatBehaviorLand(void* apThread /* name src: FO4_PDB */);   // sub_1408b05f0
     SKD_METHOD void Enter_CombatBehaviorOrbit(void* apThread /* name src: FO4_PDB */); // sub_1408b0640
-    SKD_METHOD void* Enter_CombatBehaviorOrbitDistant(char* apThread /* name src: FO4_PDB */); // sub_1408b0680
+    SKD_METHOD void Enter_CombatBehaviorOrbitDistant(char* apThread /* name src: FO4_PDB */); // sub_1408b0680
     SKD_METHOD long long Enter_CombatBehaviorPerchAttack(void** apThread /* name src: FO4_PDB */ /* src: GUESS (medium) */); // sub_1408b06c0
     SKD_METHOD void Enter_CombatBehaviorTakeoff(void* apThread /* name src: FO4_PDB */); // sub_1408b0710
     SKD_METHOD CombatBehaviorTreeNodeObject* DeletingDtor_CombatBehaviorAttackLow(unsigned int flag); // sub_1408b38d0

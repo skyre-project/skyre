@@ -108,27 +108,31 @@ char bhkAvoidBox::TryMoveToWorld(bhkWorld* obj /* src: GUESS (medium) */) {
     return moved;
 }
 
+namespace {
+// the class destructor, inlined into the deleting destructor: vtable store, then the base destructor chain
+struct DtorBody108f080 {
+    ~DtorBody108f080() {
+        *((void**)this) = bhkAvoidBox_vftable;
+        ((bhkAvoidBox*)this)->Destruct();
+    }
+};
+}
+
 // sub_14108f080  name: bhkAvoidBox::~bhkAvoidBox  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkAvoidBox, by order between named slots)
 // bhkAvoidBox scalar deleting dtor (sub_14108f080): vtable store, base dtor, conditional free.
-bhkAvoidBox* bhkAvoidBox::DeletingDtor(int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj108f080.cpp)
+bhkAvoidBox* bhkAvoidBox::DeletingDtor(int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14108f080);
-    try {
-        // store the bhkAvoidBox vtable pointer
-        *((void**)this) = bhkAvoidBox_vftable;
-        this->Destruct();
-        // bit 0 clear: no free requested
-        if ((flags & 1) == 0)
-            return this;
-        // bit 2 set: alternate free path with size 0x80
-        if ((flags & 4) != 0) {
+    ((DtorBody108f080*)this)->~DtorBody108f080();
+    // bit 0 set: free the block; bit 2 picks the alternate free path with size 0x80
+    if (flags & 1) {
+        if ((flags & 4) == 0) {
+            if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            MemoryManager_Instance_cbuffer.Deallocate(this, true);
+        } else {
             crt_global_delete(this, 0x80);
-            return this;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(this, true);
-        return this;
-    } catch (...) {
-        throw;
     }
+    return this;
 }

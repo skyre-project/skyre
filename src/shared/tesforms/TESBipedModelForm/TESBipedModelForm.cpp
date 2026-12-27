@@ -161,23 +161,50 @@ extern "C" char desc_1420ded08[];
 struct Opaque_1401df9c0_container;
 
 // sub_1401df2e0  name: TESBipedModelForm::~TESBipedModelForm  // src: FO4_PDB (order: between 1401df1d0 and 1401df3e0; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 224, here 236)
+namespace {
+// the form as its destructor sees it: each member with its own destructor
+struct FormBase_1401df2e0 {
+    void* vtbl;
+    ~FormBase_1401df2e0() { vtbl = BaseFormComponent_vftable; }
+};
+struct WorldModels_1401df2e0 {
+    char unk00[0x70];
+    ~WorldModels_1401df2e0() { CRT_EHVectorDestructorIterator(this, 0x38, 2, (void (*)(void*))BGSModelMaterialSwap_dtor); }
+};
+struct InventoryIcons_1401df2e0 {
+    char unk00[0x20];
+    ~InventoryIcons_1401df2e0() { CRT_EHVectorDestructorIterator(this, 0x10, 2, (void (*)(void*))TESTexture_dtor_46420); }
+};
+struct MessageIcons_1401df2e0 {
+    char unk00[0x30];
+    ~MessageIcons_1401df2e0() { CRT_EHVectorDestructorIterator(this, 0x18, 2, BGSMessageIcon_dtor_d91a0); }
+};
+struct ConstraintTemplate_1401df2e0 {
+    char unk00[0x28];
+    ~ConstraintTemplate_1401df2e0() { TESModel_dtor_ea9e0((void**)this); }
+};
+struct BipedModelForm_1401df2e0 : FormBase_1401df2e0 {
+    WorldModels_1401df2e0 worldModels;                // 08
+    InventoryIcons_1401df2e0 inventoryIcons;          // 78
+    MessageIcons_1401df2e0 messageIcons;              // 98
+    ConstraintTemplate_1401df2e0 constraintTemplate;  // c8
+    static void Clear(void* component) { ((BaseFormComponent*)component)->ClearDataComponent(); }
+    __forceinline ~BipedModelForm_1401df2e0() {
+        vtbl = TESBipedModelForm_vftable;
+        Clear(&worldModels.unk00[0]);
+        Clear(&worldModels.unk00[0x38]);
+        Clear(&inventoryIcons.unk00[0]);
+        Clear(&inventoryIcons.unk00[0x10]);
+        Clear(&constraintTemplate);
+    }
+};
+}
+
 // sub_1401df2e0: TESBipedModelForm dtor body: vptr reset, member dtors, array dtors, base vptr; returns base vtable.
-void** TESBipedModelForm::Destruct() {
+// body: MUDCRAB (skyrim_shared/forms/TESBipedModelForm_1df2e0.cpp)
+void** TESBipedModelForm::Destruct() noexcept {
     SKD_FN(1401df2e0);
-    TESBipedModelForm* base = this;  // src: GUESS (medium) byte view of the object for offset access
-    // Set the derived vtable first so the member dtors below run against this class.
-    ((void**)this)[0] = TESBipedModelForm_vftable;
-    ((BaseFormComponent*)&(*(clib::TESModelTextureSwap(*)[2])(base->worldModels))[0])->ClearDataComponent();
-    ((BaseFormComponent*)&(*(clib::TESModelTextureSwap(*)[2])(base->worldModels))[1])->ClearDataComponent();
-    ((BaseFormComponent*)&(*(unsigned char(*)[32])(base->inventoryIcons)))->ClearDataComponent();
-    ((BaseFormComponent*)&((Struct_1401df2e0_base*)base)->unk88)->ClearDataComponent();
-    ((BaseFormComponent*)&(*(clib::BV_TESBipedModelForm_constraintTemplate*)&base->constraintTemplate))->ClearDataComponent();
-    TESModel_dtor_ea9e0((void**)&(*(clib::BV_TESBipedModelForm_constraintTemplate*)&base->constraintTemplate));
-    CRT_EHVectorDestructorIterator(&(*(clib::BGSMessageIcon(*)[2])(base->messageIcons))[0], 0x18, 2, BGSMessageIcon_dtor_d91a0);
-    CRT_EHVectorDestructorIterator(&(*(unsigned char(*)[32])(base->inventoryIcons)), 0x10, 2, (void (*)(void*))TESTexture_dtor_46420);
-    CRT_EHVectorDestructorIterator(&(*(clib::TESModelTextureSwap(*)[2])(base->worldModels))[0], 0x38, 2, (void (*)(void*))BGSModelMaterialSwap_dtor);
-    // Restore the base-class vtable before returning.
-    ((void**)this)[0] = BaseFormComponent_vftable;
+    ((BipedModelForm_1401df2e0*)this)->~BipedModelForm_1401df2e0();
     return (void**)BaseFormComponent_vftable;
 }
 

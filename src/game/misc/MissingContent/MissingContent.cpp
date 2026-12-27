@@ -200,9 +200,9 @@ void MissingContent::Update(float dt /* src: GUESS (low) */) {
 
 // sub_141621720  name: MissingContent::Shutdown  // src: GUESS (confidence: low) (gated on flag at +8, calls vfunc+0x10 on three owned subobjects, tail-returns the last)
 // sub_141621720: if flag at +8 set, call vfunc+0x10 on +0x68 and +0x70, tail-call vfunc+0x10 on +0x78.
+// body: MUDCRAB (unmapped/support/Obj1621720.cpp)
 __int64 MissingContent::Shutdown() {
     SKD_FN(141621720);
-    s64 result;  // src: GUESS (low) (uninitialised on the flag-clear path, kept as-is)
     if (this->visible) {
         UI_image* first = this->unk68;  // src: GUESS (low) (object at +0x68, only its vtable slot is used)
         first->vf2();
@@ -212,7 +212,7 @@ __int64 MissingContent::Shutdown() {
         // the last call is a tail call: its return value becomes ours
         return third->vf2();
     }
-    return result;
+    // flag clear: nothing is called and rax is left as it is
 }
 
 // sub_141621be0  name: MissingContent::~MissingContent  // src: GUESS (confidence: high) (resets vtable first, frees members, then tail-calls base cleanup sub_1415e7980; destructor pattern)

@@ -271,16 +271,17 @@ char BSVirtualPathingNode::Read(PathingStreamLoadGame* arStream /* name src: FO4
 
 // sub_141203a30  name: BSVirtualPathingNode::Write  // src: FO4_PDB (BSVirtualPathingNode::Write, loose hash (mnemonics + operand kinds), unique on both sides)
 // sub_141203a30: dispatch via a1->+0x30 object (vfunc +8 result forwarded to a2 vfunc +0x20, then tail vfunc +0x10), or a2 vfunc +0x20 with 0 if null.
+// body: MUDCRAB (unmapped/support/Obj1203a30.cpp)
 long long BSVirtualPathingNode::Write(PathingStreamSaveGame* arStream /* name src: FO4_PDB */) {
     SKD_FN(141203a30);
     Struct_1411b8320* self /* src: GUESS (medium) */ = (Struct_1411b8320*)this;
     BSPathingLocation_Write(self, arStream);
-    MovementMessage* child = self->unk30;  // src: GUESS (medium)
-    if (!child)
-        return arStream->DoWrite_4(0);
-    unsigned int childId = ((unsigned int (*)(void*))(*(MovementMessage_vtbl**)child)->GetType)(child);  // src: GUESS (low)
-    arStream->DoWrite_4(childId);
-    return ((long long (*)(void*, void*))(*(MovementMessage_vtbl**)(self->unk30))->Write)(self->unk30, arStream);
+    if (self->unk30 != nullptr) {
+        unsigned int childId = ((unsigned int (*)(void*))(*(MovementMessage_vtbl**)self->unk30)->GetType)(self->unk30);  // src: GUESS (low)
+        arStream->DoWrite_4(childId);
+        return ((long long (*)(void*, void*))(*(MovementMessage_vtbl**)self->unk30)->Write)(self->unk30, arStream);
+    }
+    return arStream->DoWrite_4(0);
 }
 
 // sub_141203b50  name: BSVirtualPathingNode::SetLocation  // src: FO4_PDB (BSVirtualPathingNode::SetLocation, exact hash of the masked bytes, unique on both sides)

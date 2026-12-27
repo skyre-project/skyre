@@ -156,13 +156,13 @@ extern "C" unsigned char BSPathingLocation_HasNavMeshData(char* a);  // 1411b708
 extern "C" int BSPathingSolution_FindPointOnPath(void* a1, float a2, float a3, bool a4, long long a5, long long a6, float a7);  // 1411d8c20
 extern "C" unsigned* BSPathingLocation_ctor_b6950(unsigned* param_1, unsigned* param_2, long long param_3, long long param_4);  // 1411b6950
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
-extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
+extern "C" void BSPathingLocation_dtor_b6ab0(void* self) throw(...);  // 1411b6ab0
 extern "C" unsigned long long BSPathingLocation_GetBestNavMeshInfo(char* a);  // 1411b6dc0
 extern "C" bool BSNavmeshInfo_GetNavMesh(char* self, char** out);  // 1411eaa10
 extern "C" long long BSNavmesh_ComputeTriangleZForLocation(long long p1, unsigned short p2, float* p3, float* p4);  // 1411e3a50
 extern "C" void NiCamera_ScreenSpaceBoundBoundNoClip(NiCamera* world, float* a, float* b, float* c, float eps);  // 140ef0970
 extern "C" void BSPathingSolution_dtor(char* self);  // 1411d7300
-extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* p, unsigned long long size) throw(...);  // 1415a743c
 extern "C" unsigned char DAT_1420b81e8;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
@@ -287,8 +287,8 @@ __forceinline void relArr(char* wrapper) {  // 0x20-byte array wrapper, refcount
 }
 }
 extern "C" char DAT_141931da0[];
-extern "C" void ReleaseRefCountedArrayElements(int* self);  // 14071c030
-extern "C" void IMovementInterface_dtor_15fa0(void** a);  // 141215fa0
+extern "C" void ReleaseRefCountedArrayElements(int* self) throw(...);  // 14071c030
+extern "C" void IMovementInterface_dtor_15fa0(void** a) throw(...);  // 141215fa0
 namespace {
 // Struct_1407a9150_ref_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a9150_ref_a {
@@ -898,36 +898,79 @@ bool MovementPlannerAgentWarp::BuildBackwardRequest(char** requestOut /* src: GU
 
 // sub_1407aa870  name: MovementPlannerAgentWarp::`scalar deleting destructor'  // src: LE_MAP (??_GMovementPlannerAgentWarp@@UAEPAXI@Z, matched by vtable slot 0x0 of MovementPlannerAgentWarp)
 // MovementPlannerAgentWarp scalar deleting dtor (sub_1407aa870)
-void** MovementPlannerAgentWarp::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
+namespace {
+// the ref-counted path queue: a count, then the array of elements it releases; 0x30 bytes, sized delete
+struct PathElements_1407aa870 {
+    char unk00[0x28];
+    ~PathElements_1407aa870() { ReleaseRefCountedArrayElements((int*)this); }
+};
+struct PathQueue_1407aa870 {
+    volatile long refCount;           // 00
+    int unk04;                        // 04
+    PathElements_1407aa870 elements;  // 08
+};
+struct PathQueueRef_1407aa870 {
+    PathQueue_1407aa870* queue;
+    __forceinline ~PathQueueRef_1407aa870() {
+        PathQueue_1407aa870* held = queue;
+        if (held && _InterlockedExchangeAdd(&held->refCount, -1) == 1) {
+            held->~PathQueue_1407aa870();
+            operator_delete_sized(held, sizeof(PathQueue_1407aa870));
+        }
+    }
+};
+struct PathingLocation_1407aa870 {
+    char unk00[0x30];
+    ~PathingLocation_1407aa870() { BSPathingLocation_dtor_b6ab0(this); }
+};
+// the bases: MovementPlannerAgent at +0x00 and the IMovementSetWarp interface at +0x20
+struct PlannerAgentBase_1407aa870 {
+    void* vtbl;       // 00
+    char unk08[0x10];
+    void* vtblAgent;  // 18
+    ~PlannerAgentBase_1407aa870() { ((MovementPlannerAgentWarp*)this)->Destruct(); }
+};
+struct SetWarpBase_1407aa870 {
+    void* vtblWarp;  // 00
+    ~SetWarpBase_1407aa870() {
+        vtblWarp = IMovementSetWarp_vftable;
+        IMovementInterface_dtor_15fa0((void**)this);
+    }
+};
+// the controller's virtual slot 4
+struct InterfaceHost_1407aa870 {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void UnregisterInterface(const void* type);
+};
+struct PlannerWarpDtor_1407aa870 : PlannerAgentBase_1407aa870, SetWarpBase_1407aa870 {
+    PathingLocation_1407aa870 location;          // 28
+    PathingLocation_1407aa870 target;            // 58
+    char unk88[0x10];                            // 88
+    PathQueueRef_1407aa870 backwardPathQueue;    // 98
+    PathQueueRef_1407aa870 forwardPathQueue;     // a0
+    MovementControllerNPC* registerInterface;    // a8
+    __forceinline ~PlannerWarpDtor_1407aa870() {
+        vtbl = MovementPlannerAgentWarp_vftable;
+        vtblAgent = MovementPlannerAgentWarp_vftable_IMovementPlannerAgent;
+        vtblWarp = MovementPlannerAgentWarp_vftable_IMovementSetWarp;
+        if (registerInterface) {
+            ((InterfaceHost_1407aa870*)registerInterface)->UnregisterInterface(IMovementSetWarp_TypeString);
+            registerInterface = 0;
+        }
+    }
+};
+}  // namespace
+
+// body: MUDCRAB (unmapped/support/MovementPlannerAgentWarp_7aa870.cpp)
+void** MovementPlannerAgentWarp::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1407aa870);
-    void** objMem /* src: GUESS (medium) */ = (void**)this;
-    MovementPlannerAgentWarp* const self = (MovementPlannerAgentWarp*)objMem;  // typed view of the same object (src: GUESS (low))
-    objMem[0] = MovementPlannerAgentWarp_vftable;
-    ((Struct_1407aa870_a0*)objMem)->unk18 = MovementPlannerAgentWarp_vftable_IMovementPlannerAgent;
-    ((Struct_1407aa870_a0*)objMem)->unk20 = MovementPlannerAgentWarp_vftable_IMovementSetWarp;
-    MovementControllerNPC* controller = self->registerInterface;  // src: GUESS (high)
-    if (controller) {
-        ((void (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(controller))->UnregisterInterface)(controller, IMovementSetWarp_TypeString);
-        self->registerInterface = 0;
-    }
-    volatile long* unkA0Ref = (volatile long*)self->forwardPathQueue;  // src: GUESS (medium)
-    if (unkA0Ref && _InterlockedExchangeAdd(unkA0Ref, -1) == 1) {
-        ReleaseRefCountedArrayElements((int*)unkA0Ref + 2);  // ReleaseRefCountedArrayElements
-        ((void (*)(void*))operator_delete_sized)((void*)unkA0Ref);
-    }
-    volatile long* unk98Ref = (volatile long*)self->backwardPathQueue;  // src: GUESS (medium)
-    if (unk98Ref && _InterlockedExchangeAdd(unk98Ref, -1) == 1) {
-        ReleaseRefCountedArrayElements((int*)unk98Ref + 2);  // ReleaseRefCountedArrayElements
-        ((void (*)(void*))operator_delete_sized)((void*)unk98Ref);
-    }
-    BSPathingLocation_dtor_b6ab0(objMem + 0xB);  // src: GUESS (low)
-    BSPathingLocation_dtor_b6ab0(objMem + 5);  // src: GUESS (low)
-    ((Struct_1407aa870_a0*)objMem)->unk20 = IMovementSetWarp_vftable;
-    IMovementInterface_dtor_15fa0(objMem + 4);  // src: GUESS (low)
-    self->Destruct();  // src: GUESS (low)
+    ((PlannerWarpDtor_1407aa870*)this)->~PlannerWarpDtor_1407aa870();
     if (deleteFlags & 1)
-        ((void (*)(void*))operator_delete_sized)(objMem);
-    return objMem;  // src: GUESS (low)
+        operator_delete_sized(this, sizeof(MovementPlannerAgentWarp));
+    return (void**)this;  // src: GUESS (low)
 }
 
 // sub_1407a9150  name: MovementPlannerAgentWarp::~MovementPlannerAgentWarp  // src: EXE (RTTI MovementPlannerAgentWarp; destructor stores vtbl_141931dc8)

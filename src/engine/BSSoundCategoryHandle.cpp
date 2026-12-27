@@ -20,16 +20,15 @@ static_assert(sizeof(Struct_140cd4b00_objSlot) == 0x8, "Struct_140cd4b00_objSlot
 
 // sub_140cd48f0  name: BSSoundCategoryHandle::Pause  // src: FO4_PDB (?Pause@BSSoundCategoryHandle@@QEAAX_NG@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // sub_140cd48f0: if *a1 is set, call its vfunc+0x48 with true, then sub_140ccbd30(sub_140cca610(), *a1, a2, 5).
+// body: MUDCRAB (unmapped/support/FreeFunction_cd48f0.cpp)
 void BSSoundCategoryHandle::Pause(unsigned short value /* src: GUESS (low) */) {
     SKD_FN(140cd48f0);
     BSSoundCategoryHandle* slot /* src: GUESS (medium) */ = this;
-    unsigned short copy = value;  // src: GUESS (low)
     BSISoundCategory* obj = (BSISoundCategory*)slot->category;  // src: GUESS (medium) [retyped obj -> BSISoundCategory: GUESS (confidence: medium), read off the code]
     if (obj) {
         // vfunc+0x48 is not in BSAudio_vtbl for this object type, so it stays a raw call
         obj->SetCategoryPaused(true);
-        BSAudioManager* manager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (high)
-        BSAudioManager_CategoryFade(manager, slot->category, copy, 5);
+        BSAudioManager_CategoryFade((BSAudioManager*)BSAudioManager_GetSingleton_ca610(), slot->category, value, 5);
     }
 }
 

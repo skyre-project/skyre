@@ -41,7 +41,7 @@ struct Struct_1407c40d0_self {
 }
 // Opaque_1407c40d0_callResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407c40d0_callResult;
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);
 extern "C" void AITimeStamp_SaveGame(float* p, BGSSaveGameBuffer* ctx);
 extern "C" void* DetectionState_SaveGame(void* p, BGSSaveGameBuffer* ctx);
 // 1407c67d0

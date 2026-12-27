@@ -3270,7 +3270,7 @@ void TESObjectCELL::Clear3D() {
 
 // sub_1402be610  name: TESObjectCELL::SetDetachTime  // src: FO4_PDB (TESObjectCELL::SetDetachTime, grow rv6 G1 (name deferred to rv8: file was claimed by another lane))
 // sub_1402be610: conditional list call, then vtable dispatch (0x40000000 / 0x70000000 / 0x10000000 / 0x20000000) based on a2 and object state
-long long TESObjectCELL::SetDetachTime(int enable /* src: GUESS (low) */, char force /* src: GUESS (low) */) {
+long long TESObjectCELL::SetDetachTime(unsigned int enable /* src: GUESS (low) */, char force /* src: GUESS (low) */) {
     SKD_FN(1402be610);
     BGSSaveLoadGame* g = (BGSSaveLoadGame*)(pSaveLoadGame);  // src: GUESS (low)
     if ((g->globalFlags & 2) == 0 || !enable || force)

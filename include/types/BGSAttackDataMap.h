@@ -42,7 +42,7 @@ struct BGSAttackDataMap : public NiRefObject {
     SKD_METHOD void InitItem(TESForm* loadFile /* src: GUESS (medium) */);         // sub_14044a3c0
     SKD_METHOD void Copy(Struct_14044a880* other /* src: GUESS (medium) */);          // sub_14044a880
     SKD_METHOD bool GetBestAttackData(void** slot /* src: GUESS (high) */);    // sub_14044ab20
-    SKD_METHOD BGSAttackDataMap* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14044b030
+    SKD_METHOD BGSAttackDataMap* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_14044b030
 };
 
 static_assert(sizeof(BGSAttackDataMap) == 0x48, "BGSAttackDataMap layout");

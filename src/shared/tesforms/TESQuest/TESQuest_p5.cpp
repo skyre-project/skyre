@@ -1068,10 +1068,10 @@ struct BGSSaveGameBuffer;
 extern "C" void BGSQuestInstanceText_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 140398f10
 extern "C" void TESQuest_SaveAliasReferenceMap(void* a1, void* a2);  // 1403dc880
 extern "C" void BGSStoryEvent_SaveGame(void* a1, BGSSaveGameBuffer* a2);  // 140532a80
-extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* self, unsigned long long other);  // 140639b00
+extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* self, unsigned long long other, unsigned flags);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* self, unsigned v, void* a3, void* a4);  // 140639cd0
 extern "C" void BGSSaveGameBuffer_WriteVariableSizedInt(BGSSaveGameBuffer* self, unsigned v, unsigned off, __int64 aw4);  // 140639de0
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 // 140ce3510
 namespace {
 

@@ -259,7 +259,7 @@ struct RefGuard {
     }
 };
 }
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 typedef void (*copy5_fn)(char* buf /* src: GUESS (medium) */, const void* src /* src: GUESS (medium) */, unsigned n /* src: GUESS (medium) */, unsigned stride /* src: GUESS (low) */, int flag /* src: GUESS (low) */);
 extern "C" float crt_tanf(float x);  // 1415a9942
 extern "C" float DAT_1418121c8;

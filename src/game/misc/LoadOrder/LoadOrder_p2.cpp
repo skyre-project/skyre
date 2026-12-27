@@ -137,7 +137,7 @@ extern "C" char DAT_141b58640[];
 extern "C" char DAT_141b58f90[];
 extern "C" void* DAT_14369acd8;
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
-extern "C" void sub_1415c1cc0(unsigned code, void* a2, void* a3, void* a4);
+extern "C" void sub_1415c1cc0(unsigned code, void* a2);
 extern "C" char* sub_141600750(char* a, char* b);
 extern "C" void UIMessageManager_CreateDialogMessage(void* a, void* b);  // 1415f90c0
 extern "C" void sub_1415e5c60(void* a, unsigned b, void* c);
@@ -222,33 +222,35 @@ void LoadOrder::ToggleModEnabled() {
     }
 }
 
+namespace {
+// Argument_1415f6e90: the argument of the notify call, passed as one qword; only its bool member is written
+union Argument_1415f6e90 {
+    bool enable;
+    unsigned long long data;
+};
+}
+
 // sub_1415f6e90  name: LoadOrder::HandleMenuOK  // src: GUESS (confidence: medium) (Reads the selected menu entry, checks a virtual OK result, then notifies the target and fires a foll)
-void* LoadOrder::HandleMenuOK() {
+// body: MUDCRAB (unmapped/support/FreeFunction_15f6e90.cpp)
+void LoadOrder::HandleMenuOK() {
     SKD_FN(1415f6e90);
     LoadOrderBox* menu = this->loadOrderBox;  // src: GUESS (medium) current UI menu holder
     unsigned index = menu->selectedIndex;  // src: GUESS (medium) index into the entry table
-    void** entryTable = (void**)menu->entries.data;  // src: GUESS (medium) table of menu entries
-    Struct_1415f6e90_entry* entry = (Struct_1415f6e90_entry*)entryTable[index];  // src: GUESS (medium) selected menu entry
-    void* ret = entryTable;  // src: GUESS (low) value returned on every path
-    if (!entry->unkA8) {
-        unsigned long long okFlag = (*(unsigned long long (**)(void*))((Struct_1415f6e90_unk00*)entry->unk00)->unk78)(entry);  // src: GUESS (low) virtual OK check result
-        if ((unsigned char)okFlag) {
-            char* target = (char*)entry->unkA0;  // src: GUESS (low) object to notify
-            unsigned code = 8;  // src: GUESS (low) notification code
-            char flag = target[0xd8];  // src: GUESS (low) state flag on target
-            if (!flag)
-                code = 7;
-            unsigned long long flagArg;  // src: GUESS (low) boolean argument for notify
-            *(unsigned char*)&flagArg = flag == 0;
-            ReportContentAction(code, target, (void*)flagArg);
-            Opaque_1415f6e90_uiArg3* uiArg3;  // src: GUESS (low) unused trailing argument for the UI dispatch
-            Opaque_1415f6e90_uiArg4* uiArg4;  // src: GUESS (low) unused trailing argument for the UI dispatch
-            // DispatchUIEvent(3, DAT_141b58f90, ...)
-            sub_1415c1cc0(3u, str_UIMenuOK, uiArg3, uiArg4);
-            return ret;  // src: GUESS (low)
-        }
-    }
-    return ret;  // src: GUESS (low)
+    Struct_1415f6e90_entry* entry = (Struct_1415f6e90_entry*)((void**)menu->entries.data)[index];  // src: GUESS (medium) selected menu entry
+    if (entry->unkA8)
+        return;
+    unsigned long long okFlag = (*(unsigned long long (**)(void*))((Struct_1415f6e90_unk00*)entry->unk00)->unk78)(entry);  // src: GUESS (low) virtual OK check result
+    if (!(unsigned char)okFlag)
+        return;
+    char* target = (char*)entry->unkA0;  // src: GUESS (low) object to notify
+    char flag = target[0xd8];  // src: GUESS (low) state flag on target
+    Argument_1415f6e90 argument;
+    argument.enable = flag == 0;
+    if (flag)
+        ReportContentAction(8, target, (void*)argument.data);
+    else
+        ReportContentAction(7, target, (void*)argument.data);
+    sub_1415c1cc0(3u, str_UIMenuOK);
 }
 
 // sub_1415f6f10  name: LoadOrder::RefreshModStateTags  // src: GUESS (confidence: medium) (builds EnableMod/DisableMod and Like/Unlike tag strings for the selected target, then dispatches UI )

@@ -11,7 +11,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "global_names.h"  // global names
 #include "types/ScriptEventSourceHolder.h"
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n);
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);
 extern "C" char DAT_141914aa8[];
 extern "C" void sub_14024a510(void** self);
 extern "C" unsigned int GetGlobal_4a670();

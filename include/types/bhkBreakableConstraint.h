@@ -120,7 +120,7 @@ struct bhkBreakableConstraint : public bhkConstraint {
     SKD_METHOD __int64 GetOrCreatePrismaticCinfo(bool* isNull /* src: GUESS (medium) */); // sub_1410bc340
     SKD_METHOD void KillCinfo(bool releaseSerial /* src: GUESS (medium) */);        // sub_1410bc430
     SKD_METHOD void* LinkObject(BSStream* stream /* src: GUESS (low) */);           // sub_1410bc5d0
-    SKD_METHOD bhkBreakableConstraint* DeletingDtor(int flags /* src: GUESS (medium) */);       // sub_1410bc790
+    SKD_METHOD bhkBreakableConstraint* DeletingDtor(int flags /* src: GUESS (medium) */) noexcept;       // sub_1410bc790
     static SKD_METHOD bhkBreakableConstraint* Create_1410bc4f0(); // sub_1410bc4f0
     static SKD_METHOD bhkBreakableConstraint* Create_1410bc630(); // sub_1410bc630
 };

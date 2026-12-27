@@ -27,38 +27,38 @@ struct Struct_140ccbe60_node {
 static_assert(sizeof(Struct_140ccbe60_node) == 0x18, "Struct_140ccbe60_node layout");
 }
 
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
-extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
-extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
+extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key) throw(...);  // 140ce2570
+extern "C" void BSReadWriteLock_LockForRead(void* lock) throw(...);  // 140ce3250
+extern "C" void BSReadWriteLock_UnlockForRead(void* p) throw(...);  // 140ce3510
 extern "C" char DAT_143273950[];
 
 namespace {
+// holds the state map's read lock for the scope; the lock pointer is kept in the guard
 struct LockGuard {
-    ~LockGuard() { BSReadWriteLock_UnlockForRead(StateMapRWLock); }
+    void* lock;
+    explicit LockGuard(void* mutex) : lock(mutex) { BSReadWriteLock_LockForRead(lock); }
+    ~LockGuard() { BSReadWriteLock_UnlockForRead(lock); }
 };
 }
 
-extern "C" __m128 sub_140ccbe60(BSAudioManager* self /* src: GUESS (high) */, unsigned key /* src: GUESS (high) */) {
-    unsigned hash = 0;  // src: GUESS (medium)
-    float result = 0.0f;  // src: GUESS (medium)
-    LockGuard readGuard;  // src: GUESS (medium) RAII: releases the read lock on return
-    BSReadWriteLock_LockForRead(StateMapRWLock);
+// body: MUDCRAB (unmapped/support/FreeFunction_ccbe60.cpp)
+extern "C" float sub_140ccbe60(BSAudioManager* self /* src: GUESS (high) */, unsigned key /* src: GUESS (high) */) throw(...) {
+    unsigned hash;  // src: GUESS (medium)
+    LockGuard readGuard(StateMapRWLock);  // src: GUESS (medium) holds the read lock until return
     BSCRC32_CRC_4Bytes(&hash, key);
-    char* entries = (char*)self->stateMap.entries;  // src: GUESS (medium)
-    if (entries) {
-        uint64_t bucket = hash & (unsigned)(self->stateMap.capacity - 1);  // src: GUESS (medium)
-        Struct_140ccbe60_node* node = &((Struct_140ccbe60_node*)entries)[bucket];  // src: GUESS (medium)
-        for (;;) {
-            if (node->unk10 == 0) break;
-            if (node->unk00 == key) {
-                Struct_140ccbe60_value* value = (Struct_140ccbe60_value*)node->unk08;  // src: GUESS (medium)
-                if (!value) break;
-                result = value->unk08;
-                break;
-            }
-            node = (Struct_140ccbe60_node*)node->unk10;
-            if ((char*)node == (char*)self->stateMap.sentinel) break;
+    Struct_140ccbe60_value* result = nullptr;  // src: GUESS (medium)
+    Struct_140ccbe60_node* buckets = (Struct_140ccbe60_node*)self->stateMap.entries;  // src: GUESS (medium)
+    if (buckets) {
+        Struct_140ccbe60_node* node = &buckets[hash & (self->stateMap.capacity - 1)];  // src: GUESS (medium)
+        if (node->unk10) {
+            do {
+                if (node->unk00 == key) {
+                    result = (Struct_140ccbe60_value*)node->unk08;  // src: GUESS (medium)
+                    break;
+                }
+                node = (Struct_140ccbe60_node*)node->unk10;
+            } while (node != (Struct_140ccbe60_node*)self->stateMap.sentinel);
         }
     }
-    return _mm_set_ss(result);
+    return result ? result->unk08 : 0.0f;
 }

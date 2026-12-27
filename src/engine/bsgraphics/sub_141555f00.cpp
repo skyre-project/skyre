@@ -15,28 +15,29 @@ struct Struct_141555f00_ring {
 static_assert(sizeof(Struct_141555f00_ring) == 0x2000C, "Struct_141555f00_ring layout");
 }
 
+// body: MUDCRAB (bscore/LockFreeRing_78bc10.cpp)
 extern "C" void* sub_141555f00(Struct_141555f00_ring* ring /* src: GUESS (medium) */) {
-    volatile long* readIndex = (volatile long*)&ring->unk20000;  // src: GUESS (high)
-    volatile long* reclaimIndex = (volatile long*)&ring->unk20004;  // src: GUESS (high)
-    volatile long* writeIndex = (volatile long*)&ring->unk20008;  // src: GUESS (high)
+    volatile long* readClaim = (volatile long*)&ring->unk20000;  // src: GUESS (high)
+    volatile long* readComplete = (volatile long*)&ring->unk20004;  // src: GUESS (high)
+    volatile long* writeComplete = (volatile long*)&ring->unk20008;  // src: GUESS (high)
     void** slots = (void**)ring;  // src: GUESS (medium)
 
-    long readPos = *readIndex;  // src: GUESS (medium)
-    if (readPos == *writeIndex)
-        return nullptr;
-    while (_InterlockedCompareExchange(readIndex, readPos + 1, readPos) != readPos) {
-        readPos = *readIndex;
-        if (readPos == *writeIndex)
-            return nullptr;
+    long read = *readClaim;  // src: GUESS (medium)
+    while (read != *writeComplete) {
+        // claim the slot at the read index against other readers
+        if (_InterlockedCompareExchange(readClaim, read + 1, read) == read) {
+            void** item = (void**)slots[read & 0x3fff];  // src: GUESS (medium)
+            slots[read & 0x3fff] = nullptr;
+            // Advance the reclaim index past slots already emptied by readers.
+            long complete = *readComplete;  // src: GUESS (medium)
+            while (!slots[*readComplete & 0x3fff] && *readComplete != *readClaim) {
+                if (_InterlockedCompareExchange(readComplete, complete + 1, complete) != complete)
+                    break;
+                complete = *readComplete;
+            }
+            return item;
+        }
+        read = *readClaim;
     }
-    void** item = (void**)slots[readPos & 0x3fff];  // src: GUESS (medium)
-    slots[readPos & 0x3fff] = nullptr;
-    // Advance the reclaim index past slots already emptied by readers.
-    for (long reclaimPos = *reclaimIndex; !slots[*reclaimIndex & 0x3fff]; reclaimPos = *reclaimIndex) {  // src: GUESS (medium)
-        if (*reclaimIndex == *readIndex)
-            break;
-        if (_InterlockedCompareExchange(reclaimIndex, reclaimPos + 1, reclaimPos) != reclaimPos)
-            break;
-    }
-    return item;
+    return nullptr;
 }

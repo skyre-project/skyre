@@ -217,7 +217,7 @@ struct Vec3 {
 
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned n);  // 140637e70
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
@@ -896,7 +896,7 @@ void PackageLocation::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: 
     case 0xB:
         copySize = 1;
     LABEL_9:
-        BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, this->data, copySize);
+        BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, this->data, copySize, copySize, 0);
         break;
     default:
         break;

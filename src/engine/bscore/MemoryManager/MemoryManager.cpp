@@ -310,6 +310,16 @@ ScrapHeap* MemoryManager::GetThreadScrapHeap(const char* name) {
     return heap;
 }
 
+namespace {
+// hands a block to the C runtime; aligned blocks go to _aligned_free
+inline void ReleasePointer_140cde6a0(void* p, bool aligned) {
+    if (aligned)
+        _aligned_free(p);
+    else
+        free(p);
+}
+}
+
 // sub_140cde6a0  name: MemoryManager::Deallocate  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_140cde6a0 -- MemoryManager::Free(void* p, bool aligned).
 // When the manager is enabled (byte at +0 != 0) and a default heap exists (+0x28):
@@ -319,39 +329,39 @@ ScrapHeap* MemoryManager::GetThreadScrapHeap(const char* name) {
 //   * else the owning heap is looked up (sub_140cddd10) and its Free (vtable slot 5) is called;
 //   * the "zero-size allocation" sentinel (DAT_143273b78 and its ^0x10 twin) is ignored.
 // Everything else falls through to the CRT (free / _aligned_free).
+// body: MUDCRAB (unmapped/support/HeapRouter_cde6a0.cpp)
 void MemoryManager::Deallocate(void* p /* src: GUESS (high) freed pointer */, bool aligned /* src: GUESS (high) selects _aligned_free */) {
     SKD_FN(140cde6a0);
     if (!p)
         return;
-    if (this->initialized) {
-        PoolRange* pool = (PoolRange*)this->compactingStore;  // src: GUESS (medium) small-block pool range
-        if (pool && (unsigned long long)p >= (unsigned long long)pool->lo && (unsigned long long)p <= (unsigned long long)pool->hi) {
-            CompactingStore_Store_DeallocatePinned(pool, 0, 0, p);
-            return;
-        }
-        if (this->heapsByContext[2] != nullptr) {
-            BSSmallBlockAllocator* h = this->smallBlockAllocator;  // src: GUESS (medium) scrap/aux heap
-            if (h) {
-                if (BSSmallBlockAllocator_QBlockInStore(h, p)) {
-                    ((IHeap*)this->smallBlockAllocator)->Free(&p);
-                    return;
-                }
-            }
-            IHeap* owner = (IHeap*)this->GetHeapForPointer(p);  // src: GUESS (medium) owning heap
-            if (owner) {
-                owner->Free(&p);
-                return;
-            }
-            bool isSentinelB = p == (void*)((unsigned long long)IsZeroAlloc_pZeroAddress ^ 0x10);  // src: GUESS (high) sentinel twin check
-            bool isSentinelA = p == IsZeroAlloc_pZeroAddress;  // src: GUESS (high) sentinel check
-            if (isSentinelB | isSentinelA)
-                return;
-        }
+    if (!this->initialized) {
+        ReleasePointer_140cde6a0(p, aligned);
+        return;
     }
-    if (aligned)
-        _aligned_free(p);
-    else
-        free(p);
+    PoolRange* pool = (PoolRange*)this->compactingStore;  // src: GUESS (medium) small-block pool range
+    if (pool && p >= pool->lo && p <= pool->hi) {
+        CompactingStore_Store_DeallocatePinned(pool, 0, 0, p);
+        return;
+    }
+    if (!this->heapsByContext[2]) {
+        ReleasePointer_140cde6a0(p, aligned);
+        return;
+    }
+    // scrap/aux heap first, then the owning heap
+    if (this->smallBlockAllocator && BSSmallBlockAllocator_QBlockInStore(this->smallBlockAllocator, p)) {
+        ((IHeap*)this->smallBlockAllocator)->Free(&p);
+        return;
+    }
+    IHeap* owner = (IHeap*)this->GetHeapForPointer(p);  // src: GUESS (medium) owning heap
+    if (owner) {
+        owner->Free(&p);
+        return;
+    }
+    bool isEmpty = p == (void*)((unsigned long long)IsZeroAlloc_pZeroAddress ^ 0x10);  // src: GUESS (high) sentinel twin check
+    isEmpty |= p == IsZeroAlloc_pZeroAddress;  // src: GUESS (high) sentinel check
+    if (isEmpty)
+        return;
+    ReleasePointer_140cde6a0(p, aligned);
 }
 
 // sub_140cde810  name: MemoryManager::OneTimeInit  // src: GUESS (confidence: high) (lazy once-guard, header comment)

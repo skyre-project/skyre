@@ -30,17 +30,12 @@ extern "C" char* DAT_143245540;
 extern "C" void AIProcess_SetBumped(void* a, void* b);  // 1406fde10
 extern "C" __int64 Actor_UpdateMovement(void* a, float b);  // 14067bac0
 
-extern "C" __int64 sub_140789320(unsigned int tableIndex /* src: GUESS (medium) */) {
-    Struct_140789320_entry* entry = &((Struct_140789320_entry*)g_ProcessLists_RunActorUpdates_data)[(unsigned long long)tableIndex];  // src: GUESS (medium)
-    if (entry->unk00) {
-        // Sub-object is only released when it is present and the entry's flag is set.
-        Opaque_140789320_subObj* subObj = (Opaque_140789320_subObj*)(entry->unk00)->unkF8;  // src: GUESS (medium)
-        if (subObj) {
-            if (entry->unk0C) {
-                AIProcess_SetBumped(subObj, (char*)0xFFFFFFFF);
-                return Actor_UpdateMovement(entry->unk00, entry->unk08);
-            }
-        }
+// body: MUDCRAB (unmapped/support/FreeFunction_789320.cpp)
+extern "C" void sub_140789320(unsigned int tableIndex /* src: GUESS (medium) */) {
+    Struct_140789320_entry& entry = ((Struct_140789320_entry*)g_ProcessLists_RunActorUpdates_data)[(unsigned long long)tableIndex];  // src: GUESS (medium)
+    // the sub-object is released only when the entry, its sub-object and its flag are all set
+    if (entry.unk00 && entry.unk00->unkF8 && entry.unk0C) {
+        AIProcess_SetBumped(entry.unk00->unkF8, (char*)0xFFFFFFFF);
+        Actor_UpdateMovement(entry.unk00, entry.unk08);
     }
-    return 0;
 }

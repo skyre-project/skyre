@@ -161,7 +161,7 @@ unsigned int SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor::UpdateFormAndRefP
 
 // sub_140a093c0  name: SkyrimScript::`anonymous namespace'::MoveToPackLocFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
 // Release refcounted member at +0x18, run sub_1409b2650 on this, optionally call sub_1415a743c(this, 0x20); returns this.
-SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor* SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor::Destruct_140a093c0(char flags /* src: GUESS (low) */) {
+SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor* SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor::Destruct_140a093c0(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140a093c0);
     Struct_140a093c0_holder* holder = (Struct_140a093c0_holder*)this->vm;  // src: GUESS (medium) refcounted member at +0x18
     // Drop one reference; release through the object's slot 0 when the count hits 1.

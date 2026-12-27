@@ -363,33 +363,28 @@ int NiPSysMeshUpdateModifier::SaveBinary_140fa1930(NiStream* stream /* src: GUES
 }
 
 // sub_140fa19c0  name: NiPSysMeshUpdateModifier::IsEqual  // src: LE_MAP (?IsEqual@NiPSysMeshUpdateModifier@@UAE_NPAVNiObject@@@Z, LE mX pick , LE-FO4 name edge closes with the accepted FO4 pair (lever B))
+// body: MUDCRAB (unmapped/support/FreeFunction_fa19c0.cpp)
 bool NiPSysMeshUpdateModifier::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
     SKD_FN(140fa19c0);
     NiPSysMeshUpdateModifier* other = (NiPSysMeshUpdateModifier*)pkObject;
     if (!this->NiPSysModifier::IsEqual(other))
-        return 0;
+        return false;
     unsigned short count = this->meshes.freeIdx;  // src: GUESS (medium)
     if (count != other->meshes.freeIdx)
-        return 0;
-    unsigned int i = 0;  // src: GUESS (medium)
-    if (count) {
-        do {
-            NiPSysModifier* lhs = *(NiPSysModifier**)((char*)(this->meshes.data) + 8 * (unsigned long long)i);  // src: GUESS (medium)
-            NiObject* rhs;  // src: GUESS (medium)
-            if (i >= other->meshes.freeIdx)
-                rhs = 0;
-            else
-                rhs = *(NiObject**)((char*)(other->meshes.data) + 8 * (unsigned long long)i);
-            if (lhs) {
-                if (!rhs || !lhs->IsEqual(rhs))
-                    return 0;
-            } else if (rhs) {
-                return 0;
-            }
-            ++i;
-        } while (i < this->meshes.freeIdx);
+        return false;
+    for (unsigned int i = 0; i < this->meshes.freeIdx; ++i) {  // src: GUESS (medium)
+        NiPSysModifier* lhs = *(NiPSysModifier**)((char*)(this->meshes.data) + 8 * (unsigned long long)i);  // src: GUESS (medium)
+        NiObject* rhs = i < other->meshes.freeIdx
+            ? *(NiObject**)((char*)(other->meshes.data) + 8 * (unsigned long long)i)
+            : nullptr;  // src: GUESS (medium)
+        if (lhs) {
+            if (!rhs || !lhs->IsEqual(rhs))
+                return false;
+        } else if (rhs) {
+            return false;
+        }
     }
-    return 1;
+    return true;
 }
 
 // sub_140fa1eb0  name: NiPSysMeshUpdateModifier::Initialize  // src: LE_MAP (?Initialize@NiPSysMeshUpdateModifier@@UAEXPAVNiPSysData@@GPAVNiPoint3@@@Z, LE matcher vttail_head candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)

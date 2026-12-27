@@ -69,7 +69,7 @@ struct BGSProcedureUseWeapon : public BGSProcedureTyped {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void InitExecState(long long** iter /* src: GUESS (low) */);      // sub_1404913a0
-    SKD_METHOD __int64 InitActorLocation(Struct_1404916f0* target /* src: GUESS (low) */, void* dest /* src: GUESS (low) */);   // sub_1404916f0
+    SKD_METHOD void InitActorLocation(Struct_1404916f0* target /* src: GUESS (low) */, void* dest /* src: GUESS (low) */);   // sub_1404916f0
     SKD_METHOD void Process(long long* actionData /* src: GUESS (low) */);       // sub_140491770
     SKD_METHOD BGSProcedureUseWeapon* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1404941f0
     SKD_METHOD void ProcessHigh(Struct_140491770* a2);   // sub_140491990

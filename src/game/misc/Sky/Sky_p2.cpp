@@ -470,8 +470,8 @@ extern "C" void BSAudioManager_GetSoundHandleByNumericID(BSAudio* self, void* ou
 extern "C" unsigned char DAT_14209e840;
 extern "C" unsigned char DAT_1431e0d78;
 extern "C" bool BSSoundHandle_Stop(int* self);  // 140cc96a0
-extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other);  // 140639b00
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" void* ModelReferenceEffect_ctor_d6890(char* self /* src: GUESS (medium) */, long long* target /* src: GUESS (medium) */);  // 1405d6890
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s /* src: GUESS (medium) */, void* dst /* src: GUESS (medium) */, unsigned n /* src: GUESS (medium) */, unsigned elemSize /* src: GUESS (medium) */);  // 140637e70
 extern "C" char desc_1420e2098[];

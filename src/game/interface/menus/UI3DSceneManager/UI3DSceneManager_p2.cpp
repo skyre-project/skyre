@@ -236,7 +236,7 @@ extern "C" void sub_141516bc0(void* a1, void* a2);
 extern "C" void sub_141520c90(char* a, char* b);
 extern "C" void BSCullingProcess_CullingContext_ctor(void* self);  // 14152b6d0
 extern "C" void BSCullingProcess_Process_2b740(void* self, unsigned int a2, unsigned int a3);  // 14152b740
-extern "C" long long ImageSpaceEffectHDR_ClearAdaptedLight();  // 14153d830
+extern "C" void ImageSpaceEffectHDR_ClearAdaptedLight();  // 14153d830
 extern "C" unsigned sub_141544680(char* a1, unsigned a2, unsigned a3);
 extern "C" unsigned int sub_141544da0(char* a1, unsigned int a2, unsigned int a3);
 extern "C" unsigned int sub_141562bf0(char* a1);

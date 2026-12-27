@@ -234,17 +234,20 @@ long long CombatPathT_Generic_FindTargetLocation_Standard_Ref::LoadGame_14085e6f
 }
 // sub_14085e850  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation,CombatPathingSearchPolicyStandard>,CombatPathDestinationRef>::UpdateDestination  // src: LE_MAP (?UpdateDestination@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationRef@@@@MAEXXZ, matched by vtable slot 0x6 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindTargetLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationRef@@)
 // sub_14085e850: dispatches on sub_1408dbeb0 result; stores 5 at +0x14 or runs cleanup/tail-call.
+// body: MUDCRAB (skyrim/ai/combat/TargetedPath_85e850.cpp)
 void CombatPathT_Generic_FindTargetLocation_Standard_Ref::UpdateState_14085e850() {
     SKD_FN(14085e850);
-    int branch = CombatPathDestinationRef_Update((char*)&this->destination, this) - 1;  // src: GUESS (low)
-    if (branch == 0) {
+    // check result: 1 = target gone, 2 = target checked (still valid), anything else = no result
+    switch (CombatPathDestinationRef_Update((char*)&this->destination, this)) {
+    case 1:
         this->state = 5;
-        return;
-    }
-    if (branch == 1) {
+        break;
+    case 2:
         sub_1408da4d0(this);
         ((CombatPath*)this)->Start();  // CombatPath::Start
-        return;
+        break;
+    default:
+        break;
     }
 }
 // sub_14085e8c0  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindTargetLocation,CombatPathingSearchPolicyStandard>,CombatPathDestinationRef>::StartRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of CombatPath; the LE vtable of the same class and base has the same number of slots (13) and this function there)

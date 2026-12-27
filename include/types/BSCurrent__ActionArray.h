@@ -14,7 +14,7 @@ struct BSCurrent__ActionArray {
     SKD_METHOD unsigned __int64 GetFirstActionOfType(int key /* src: GUESS (medium) */, unsigned __int64 start /* src: GUESS (medium) */); // sub_140fcc8a0
     SKD_METHOD __int64 Do(void* rect__p);               // sub_140fcca40
     SKD_METHOD long long* ActionArray_140fcc400(void* src__p, int count /* src: GUESS (medium) */); // sub_140fcc400
-    SKD_METHOD void Destruct_140fcc500();               // sub_140fcc500
+    SKD_METHOD void Destruct_140fcc500() noexcept;      // sub_140fcc500
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* buffer;                            // 00  // src: FO4_PDB (confidence: medium) (BSCurrent::ActionArray::pBuffer)

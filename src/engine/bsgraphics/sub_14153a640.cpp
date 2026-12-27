@@ -10,20 +10,24 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
 
 extern "C" BSSceneGraph* DAT_1434362e8;  // class: BSSceneGraph (te: heap scan)
 extern "C" BSShaderAccumulator* DAT_143436230;
+extern "C" char BSShaderAccumulator_RenderBatches(BSShaderAccumulator* self, NiCamera* camera) throw(...);  // 141520a10
 
 namespace {
-struct TagScope {
+// sets the TLS allocation tag for a scope and restores the saved tag on exit
+struct TagScope_14153a640 {
     unsigned old;  // src: GUESS (medium) (saved previous TLS tag value)
-    TagScope() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x21; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope_14153a640() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x21; }
+    ~TagScope_14153a640() { core1_tlsAllocTag = old; }
 };
 }
 
-extern "C" char sub_14153a640() {
+// body: MUDCRAB (unmapped/support/FreeFunction_153a640.cpp)
+extern "C" char sub_14153a640() throw(...) {
     char result;  // src: GUESS (high) (returned value of sub_141520a10)
     {
-        TagScope t;  // src: GUESS (medium) (RAII restore of the TLS tag word)
-        result = g_pBSShaderAccumulator_3->RenderBatches_141520a10((NiCamera*)(*(void**)&g_pSceneGraph_2->camera));
+        TagScope_14153a640 t;  // src: GUESS (medium) (RAII restore of the TLS tag word)
+        NiCamera* camera = (NiCamera*)(*(void**)&g_pSceneGraph_2->camera);
+        result = BSShaderAccumulator_RenderBatches(g_pBSShaderAccumulator_3, camera);
     }
     return result;
 }

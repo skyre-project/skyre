@@ -235,7 +235,7 @@ struct CollectorScope {
 };
 
 }
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 typedef void* (*Fn5)(char*, const void*, unsigned, unsigned, unsigned);
 extern "C" void* DAT_1431a5720;
 extern "C" void* DAT_1431df300;

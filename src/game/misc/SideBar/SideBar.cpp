@@ -152,7 +152,7 @@ __forceinline void UpdateScrollTarget(char* self /* src: GUESS (high) */, float 
 }
 extern "C" int sub_1415d3220();
 extern "C" unsigned long long sub_1415d3280(char* a1);
-extern "C" long long GFxDrawTextManager_SetDisplayState();  // 1415d3370
+extern "C" void GFxDrawTextManager_SetDisplayState();  // 1415d3370
 extern "C" long long I_bottomBar_UpdateLayout(char* a1);  // 1415e4ea0
 extern "C" char vtbl_141b59790[];
 extern "C" char vtbl_141b599b8[];

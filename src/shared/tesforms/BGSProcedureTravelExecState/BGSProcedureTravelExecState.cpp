@@ -144,8 +144,8 @@ extern "C" char DAT_1418d0f20[];
 extern "C" char DAT_1418c6910[];
 extern "C" void* sub_140449860(void);
 extern "C" unsigned long long sub_140461a70(char* self, unsigned long long* pkey);
-extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s);  // 140639b90
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s, unsigned flags);  // 140639b90
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" char* PathingStreamSaveGame_ctor(char* a, char* b);  // 1407ac290
 extern "C" void PathingStreamSaveGame_dtor(void** a);  // 1407ac2b0
 extern "C" char BGSPackageDataList_GetUIDForData(char* a, char* b);  // 14044c140

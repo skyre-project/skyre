@@ -174,11 +174,11 @@ static unsigned ReadActorHandle(char* stream /* src: GUESS (high) */) {
     }
     return BSUntypedPointerHandle_16_10_hNull;
 }
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void NiRefObject_dtor_54f30(NiRefObject* self);  // 140854f30
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
+extern "C" void NiRefObject_dtor_54f30(NiRefObject* self) throw(...);  // 140854f30
 namespace {
 // Struct_140858f30_posBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140858f30_posBase {
@@ -813,23 +813,44 @@ void CombatTargetLocationSearch::LoadGame_14085a3c0(BGSLoadGameBuffer* stream /*
     BGSLoadGameBuffer_LoadDataEndian(stream, &this->goalLocationIndex, 4, 4);
 }
 
+namespace {
+// one BSTArray member of the object as its destructor sees it: release the storage when it is set, then the base and the allocator parts
+struct ArrayMember_14085d2d0 {
+    void* data;
+    unsigned int capacity;
+    unsigned int pad0C;
+    unsigned int size;
+    ~ArrayMember_14085d2d0() {
+        if (data) {
+            BSTArrayHeapAllocator_Deallocate((void**)this);
+            size = 0;
+        }
+        BSTArrayBase_dtor_e0ca0(&size);
+        BSTArrayHeapAllocator_dtor(this);
+    }
+};
+
+// the object's implicit destructor: the members in reverse declaration order, then the base
+struct ObjectDtor_14085d2d0 {
+    CombatTargetLocationSearch* obj;
+    explicit ObjectDtor_14085d2d0(CombatTargetLocationSearch* o) : obj(o) {}
+    ~ObjectDtor_14085d2d0() {
+        ((ArrayMember_14085d2d0*)&obj->goalLocationArray)->~ArrayMember_14085d2d0();
+        ((ArrayMember_14085d2d0*)&obj->goalTriangleKeyArray)->~ArrayMember_14085d2d0();
+        NiRefObject_dtor_54f30(obj);
+    }
+};
+}
+
 // sub_14085d2d0  name: CombatTargetLocationSearch::`scalar deleting destructor'  // src: LE_MAP (??_GCombatTargetLocationSearch@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatTargetLocationSearch)
 // sub_14085d2d0: release two (ptr,dword) slots at +0x30/+0x40 and +0x18/+0x28, run base release, optional free(0x78) when a2&1; returns this.
-CombatTargetLocationSearch* CombatTargetLocationSearch::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim/ai/combat/CombatTargetLocationSearch_85d2d0.cpp)
+CombatTargetLocationSearch* CombatTargetLocationSearch::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14085d2d0);
-    if (*(void**)&this->goalLocationArray) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->goalLocationArray);
-        this->goalLocationArray.size = 0;
+    {
+        // the members and the base are destroyed when this scope ends, before the block is freed
+        ObjectDtor_14085d2d0 destroyed(this);
     }
-    BSTArrayBase_dtor_e0ca0(&this->goalLocationArray.size);
-    BSTArrayHeapAllocator_dtor(&this->goalLocationArray);
-    if (*(void**)&this->goalTriangleKeyArray) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->goalTriangleKeyArray);
-        this->goalTriangleKeyArray.size = 0;
-    }
-    BSTArrayBase_dtor_e0ca0(&this->goalTriangleKeyArray.size);
-    BSTArrayHeapAllocator_dtor(&this->goalTriangleKeyArray);
-    NiRefObject_dtor_54f30(this);
     if (flags & 1)
         operator_delete_sized(this, 0x78u);
     return this;

@@ -93,7 +93,7 @@ struct BSDirectAtModifier : public hkbModifier {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSDirectAtModifier* Construct();           // sub_140bb6680
     SKD_METHOD void* Clone();                           // sub_140bb6740
-    SKD_METHOD long long Update(void** context /* name src: FO4_PDB */, float timestep /* name src: FO4_PDB */);       // sub_140bb6790
+    SKD_METHOD void Update(void** context /* name src: FO4_PDB */, float timestep /* name src: FO4_PDB */);       // sub_140bb6790
     SKD_METHOD void* modify(__int64* ctx /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */);  // sub_140bb6830
     SKD_METHOD BSDirectAtModifier* DeletingDtor(unsigned int flagBits /* src: GUESS (high) destructor flag argument */);       // sub_140bb6ad0
     SKD_METHOD uint64_t Activate_140bb66f0();           // sub_140bb66f0

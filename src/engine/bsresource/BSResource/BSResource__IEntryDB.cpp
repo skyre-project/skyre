@@ -38,7 +38,7 @@ extern "C" void EmptyElementDestructor_cdda0(void*);  // 140ecdda0
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" void EHVectorConstructorIterator(void*, unsigned long long, unsigned long long, void (*)(void*), void (*)(void*));  // 1415a7fc4
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, size_t size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, size_t size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
 extern "C" __declspec(dllimport) void Sleep(unsigned long ms);
 namespace {
 __forceinline void spin_lock(volatile long* lk) {
@@ -47,7 +47,7 @@ __forceinline void spin_lock(volatile long* lk) {
     }
 }
 }
-extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
+extern "C" void operator_delete_sized(void*, unsigned long long) throw(...);  // 1415a743c
 extern "C" char* sub_140ec7ef0(void*) throw(...);
 extern "C" void sub_140ec7f60(void*);
 extern "C" char sub_140ec8eb0(void*, void*) throw(...);
@@ -118,20 +118,27 @@ void BSResource__IEntryDB::sub_140ecd7c0(unsigned int count /* src: GUESS (low) 
     }
 }
 
+namespace {
+// the class's destructor body: the constructor sets the vtable; the 8 slots at +8 are destroyed by the call made while this object is alive
+struct DtorScope_140ecddb0 {
+    explicit DtorScope_140ecddb0(BSResource__IEntryDB* self) { *(void**)self = vtbl_141a440d0; }
+    ~DtorScope_140ecddb0() {}
+};
+}
+
 // sub_140ecddb0  name: BSResource::IEntryDB::~IEntryDB  // src: GUESS (confidence: medium) (resets vtable, destroys 8-element array at +8, frees 0xd0 bytes when flag bit 0 set)
 // sub_140ecddb0: scalar deleting destructor of BSResource::IEntryDB (0xd0 bytes): resets the
 // vtable, runs the destructor of the 8-element slot array at +8 (0x18-byte elements), then
 // frees the object when bit 0 of the flags is set.
-BSResource__IEntryDB* BSResource__IEntryDB::Destruct_140ecddb0(unsigned flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (bssystem/IEntryDB_ecddb0.cpp)
+BSResource__IEntryDB* BSResource__IEntryDB::Destruct_140ecddb0(unsigned flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140ecddb0);
-    try {
-        ((void**)this)[0] = vtbl_141a440d0;
-        CRT_EHVectorDestructorIterator((void**)this + 1, 0x18, 8, &EmptyElementDestructor_cdda0);
-        if (flags & 1)
-            operator_delete_sized(this, 0xd0);
-    } catch (...) {
-        throw;
+    {
+        DtorScope_140ecddb0 body(this);
+        CRT_EHVectorDestructorIterator((void**)this + 1, 0x18, 8, EmptyElementDestructor_cdda0);
     }
+    if (flags & 1)
+        operator_delete_sized(this, 0xd0);
     return this;
 }
 

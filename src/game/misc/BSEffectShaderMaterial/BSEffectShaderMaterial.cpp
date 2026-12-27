@@ -195,15 +195,16 @@ long long BSEffectShaderMaterial::CopyMembers_141556270(BSShaderMaterial* other 
 }
 
 // sub_141556360  name: BSEffectShaderMaterial::DoIsCopy  // src: COMMONLIB (vtable slot 0x3: bool DoIsCopy(BSShaderMaterial* a_other) override)
+// body: MUDCRAB (bsshader/BSEffectShaderMaterial_1556360.cpp)
 bool BSEffectShaderMaterial::DoIsCopy(BSShaderMaterial* other) {
     SKD_FN(141556360);
-    // other is the same object viewed as its effect-material subclass
-    BSEffectShaderMaterial* otherEffect = (BSEffectShaderMaterial*)other;  // src: GUESS (high)
-    char baseEqual = this->BSShaderMaterial::DoIsCopy(other);  // src: GUESS (medium)
-    if (baseEqual) {
-        return (bool)(otherEffect->falloffStartAngle == this->falloffStartAngle && otherEffect->falloffStopAngle == this->falloffStopAngle && otherEffect->falloffStartOpacity == this->falloffStartOpacity && otherEffect->falloffStopOpacity == this->falloffStopOpacity && otherEffect->softFalloffDepth == this->softFalloffDepth && otherEffect->baseColor.red == this->baseColor.red && otherEffect->baseColor.green == this->baseColor.green && otherEffect->baseColor.blue == this->baseColor.blue && otherEffect->baseColor.alpha == this->baseColor.alpha && otherEffect->baseColorScale == this->baseColorScale && otherEffect->effectClampMode == this->effectClampMode && otherEffect->lightingInfluence == this->lightingInfluence && (unsigned long long)otherEffect->sourceTexturePath.data == (unsigned long long)this->sourceTexturePath.data && (unsigned long long)otherEffect->greyscaleTexturePath.data == (unsigned long long)this->greyscaleTexturePath.data);
+    bool isCopy = this->BSShaderMaterial::DoIsCopy(other);
+    if (isCopy) {
+        // other is the same object viewed as its effect-material subclass
+        BSEffectShaderMaterial* otherEffect = static_cast<BSEffectShaderMaterial*>(other);  // src: GUESS (high)
+        isCopy = falloffStartAngle == otherEffect->falloffStartAngle && falloffStopAngle == otherEffect->falloffStopAngle && falloffStartOpacity == otherEffect->falloffStartOpacity && falloffStopOpacity == otherEffect->falloffStopOpacity && softFalloffDepth == otherEffect->softFalloffDepth && baseColor.red == otherEffect->baseColor.red && baseColor.green == otherEffect->baseColor.green && baseColor.blue == otherEffect->baseColor.blue && baseColor.alpha == otherEffect->baseColor.alpha && baseColorScale == otherEffect->baseColorScale && effectClampMode == otherEffect->effectClampMode && lightingInfluence == otherEffect->lightingInfluence && (unsigned long long)sourceTexturePath.data == (unsigned long long)otherEffect->sourceTexturePath.data && (unsigned long long)greyscaleTexturePath.data == (unsigned long long)otherEffect->greyscaleTexturePath.data;
     }
-    return 0;
+    return isCopy;
 }
 
 // sub_141556450  name: BSEffectShaderMaterial::ComputeCRC32  // src: COMMONLIB (vtable slot 0x4: std::uint32_t ComputeCRC32(void) override)

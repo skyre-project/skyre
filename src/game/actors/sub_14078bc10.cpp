@@ -18,28 +18,29 @@ static_assert(sizeof(Struct_14078bc10_q) == 0x4010, "Struct_14078bc10_q layout")
 // Opaque_14078bc10_item: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14078bc10_item;
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern "C" unsigned long long sub_14078bc10(Struct_14078bc10_q* q, Opaque_14078bc10_item* item) {
-    volatile unsigned* tailp = &q->queueAlloced;  // src: GUESS (high) tail index at +0x400c
-    volatile unsigned* headp = &q->unk4008;  // src: GUESS (high) head index at +0x4008
-    unsigned t = *tailp;  // src: GUESS (medium) claimed tail sequence number
+// body: MUDCRAB (bscore/LockFreeRing_78bc10.cpp)
+extern "C" void sub_14078bc10(Struct_14078bc10_q* q, Opaque_14078bc10_item* item) {
+    // the slot array starts at offset 0; the counters follow it (+0x4000 read claim, +0x4004 read done, +0x4008 write done, +0x400c write claim)
+    volatile long* writeClaim = (volatile long*)&q->queueAlloced;  // src: GUESS (high) tail index at +0x400c
+    volatile long* writeComplete = (volatile long*)&q->unk4008;  // src: GUESS (high) head index at +0x4008
+    Opaque_14078bc10_item** slots = (Opaque_14078bc10_item**)q;
+    long write = *writeClaim;  // src: GUESS (medium) claimed tail sequence number
     for (;;) {
-        while (((q->unk4004 ^ (t + 1)) & 0x7ff) == 0) {
+        if (((write + 1) & 0x7ff) == ((long)q->unk4004 & 0x7ff)) {
             Sleep(0);
-            t = *tailp;
+            write = *writeClaim;
+        } else if (_InterlockedCompareExchange(writeClaim, write + 1, write) == write) {
+            break;
+        } else {
+            write = *writeClaim;
         }
-        if ((unsigned)_InterlockedCompareExchange((volatile long*)tailp, t + 1, t) == t) break;
-        t = *tailp;
     }
-    unsigned long long idx = t & 0x7ff;  // src: GUESS (medium) ring slot index (mask 0x7ff = 2048 slots)
-    F_(void*, q, idx * 8) = item;
-    unsigned h = *headp;  // src: GUESS (medium) current head sequence number
-    long long v = F_(long long, q, (unsigned long long)(h & 0x7ff) * 8);  // src: GUESS (medium) content of head slot
-    for (;;) {
-        if (v == 0 || *headp == *tailp) return idx;
-        unsigned old = _InterlockedCompareExchange((volatile long*)headp, h + 1, h);  // src: GUESS (medium) head value seen by CAS
-        if (old != h) return old;
-        h = *headp;
-        idx = h & 0x7ff;
-        v = F_(long long, q, idx * 8);
+    slots[write & 0x7ff] = item;
+    long complete = *writeComplete;  // src: GUESS (medium) current head sequence number
+    while (slots[complete & 0x7ff] && *writeComplete != *writeClaim) {
+        if (_InterlockedCompareExchange(writeComplete, complete + 1, complete) != complete) {
+            break;
+        }
+        complete = *writeComplete;
     }
 }

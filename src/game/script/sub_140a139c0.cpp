@@ -11,16 +11,15 @@ struct BSScript__IVirtualMachine;
 struct TESObjectREFR;
 struct SkyrimVM;
 extern "C" char SkyrimScript_CheckRegisterLOSValid(Actor* a, TESObjectREFR* b, BSScript__IVirtualMachine* c, unsigned int d);  // 1409d1a40
-extern "C" char sub_1409d9a80(void* g, long long x, int y, int z);
+extern "C" void sub_1409d9a80(void* g, long long x, int y, int z);
 extern "C" SkyrimVM* DAT_1421a36e0;
 
-extern "C" char sub_140a139c0(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, BGSBaseAlias* arg3 /* src: GUESS (low) */, Actor* formA /* src: GUESS (low) */, TESObjectREFR* formB /* src: GUESS (low) */) {
-    char validated = SkyrimScript_CheckRegisterLOSValid(formA, formB, self, flags);  // src: GUESS (medium) (result of first check)
-    if (validated) {
+// body: MUDCRAB (unmapped/support/Function_a139c0.cpp)
+extern "C" void sub_140a139c0(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, BGSBaseAlias* arg3 /* src: GUESS (low) */, Actor* formA /* src: GUESS (low) */, TESObjectREFR* formB /* src: GUESS (low) */) {
+    if (SkyrimScript_CheckRegisterLOSValid(formA, formB, self, flags)) {
         // self->vt[0x168] returns a sub-object used for the 0x8b dispatch (slot is past Script_vtbl, so raw call kept)
         void* handler = self->GetObjectHandlePolicy1();  // src: GUESS (medium) (vtable call result)
         long long dispatchResult = (*(long long (**)(void*, int, void*))(*(char**)handler + 0x20))(handler, 0x8b, arg3);  // retail mov rdx, rax: the 64-bit handle (cellfix5)  // src: GUESS (medium) (vtable call result)
-        return sub_1409d9a80(GameVM_pInstance, dispatchResult, formA->formID, formB->formID);
+        sub_1409d9a80(GameVM_pInstance, dispatchResult, formA->formID, formB->formID);
     }
-    return validated;  // src: GUESS (low)
 }

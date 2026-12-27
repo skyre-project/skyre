@@ -195,7 +195,7 @@ clamp:
 }
 
 // sub_140a50330  name: SkyrimScript::`anonymous namespace'::EnableFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; 1 of 1 other functions with a known name in this slot have it; the LE vtable of the class too)
-SkyrimScript___A0xa72c052e__EnableFunctor* SkyrimScript___A0xa72c052e__EnableFunctor::Destruct_140a50330(char flags /* src: GUESS (medium) */) {
+SkyrimScript___A0xa72c052e__EnableFunctor* SkyrimScript___A0xa72c052e__EnableFunctor::Destruct_140a50330(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a50330);
     BSScript__IVirtualMachine* refObj = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium) field at +0x20 holds a refcounted object
     // Drop one reference; run the object's release slot when the count reaches zero.

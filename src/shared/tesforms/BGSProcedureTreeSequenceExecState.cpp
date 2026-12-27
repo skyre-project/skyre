@@ -9,20 +9,35 @@ struct BGSSaveGameBuffer;
 struct CustomActorPackageData;
 extern "C" char DAT_1418c6bb8[];
 extern "C" char DAT_1418c6910[];
-extern "C" void BGSProcedureTreeExecStateFactory_DestroySafe(void*);  // 14045ab50
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void BGSProcedureTreeExecStateFactory_DestroySafe(void*) throw(...);  // 14045ab50
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 extern "C" void BGSProcedureTreeOneChildExecState_SaveGame(void* a1, BGSSaveGameBuffer* a2, CustomActorPackageData* a3);  // 14048b1e0
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
 extern "C" void BGSProcedureTreeOneChildExecState_LoadGame(void* a, BGSLoadGameBuffer* b, CustomActorPackageData* c);  // 14048b260
 
+namespace {
+// scope of the deleting destructor's child release: the one-child vptr while the child is released, then the clearing and the base vptr
+struct SequenceStateGuard_1404590c0 {
+    BGSProcedureTreeSequenceExecState* self;
+    explicit SequenceStateGuard_1404590c0(BGSProcedureTreeSequenceExecState* s) : self(s) {
+        *((void**)self) = BGSProcedureTreeOneChildExecState_vftable;
+    }
+    ~SequenceStateGuard_1404590c0() {
+        self->childState = nullptr;
+        *((void**)self) = IProcedureTreeExecState_vftable;
+    }
+};
+}
+
 // sub_1404590c0  name: BGSProcedureTreeSequenceExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureTreeSequenceExecState@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
 // BGSProcedureTreeOneChildExecState scalar deleting dtor: resets vptrs, releases child, optionally frees (size 0x18).
-BGSProcedureTreeSequenceExecState* BGSProcedureTreeSequenceExecState::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim/ai/BGSProcedureTreeOneChildExecState_4590c0.cpp)
+BGSProcedureTreeSequenceExecState* BGSProcedureTreeSequenceExecState::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1404590c0);
-    *((void**)this) = BGSProcedureTreeOneChildExecState_vftable;
-    BGSProcedureTreeExecStateFactory_DestroySafe(this->childState);  // src: GUESS (low)
-    this->childState = nullptr;
-    *((void**)this) = IProcedureTreeExecState_vftable;
+    {
+        SequenceStateGuard_1404590c0 guard(this);
+        BGSProcedureTreeExecStateFactory_DestroySafe(this->childState);  // src: GUESS (low)
+    }
     if (freeFlags & 1)
         operator_delete_sized(this, 0x18);
     return this;  // src: GUESS (low)

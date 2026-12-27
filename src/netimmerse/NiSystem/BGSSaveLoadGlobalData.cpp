@@ -151,8 +151,8 @@ extern "C" void BGSStoryTeller_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 14
 extern "C" void BGSSynchronizedAnimationManager_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 140550b60
 extern "C" void TESAudio_SaveGame(BGSSaveGameBuffer* a1);  // 1405e9cd0
 extern "C" long long MenuTopicManager_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 1405f1330
-extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other);  // 140639b00
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" void BGSCreatedObjectManager_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 14063e910
 extern "C" void Main_SaveGame();  // 14065ca20
 extern "C" void MiscStatManager_SaveGame(BGSSaveGameBuffer* self);  // 140665490

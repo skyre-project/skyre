@@ -104,16 +104,16 @@ void InventoryEntryData::ClearExtraLists() {
 }
 
 // sub_140228940  name: InventoryEntryData::GetRoundedValue  // src: GUESS (confidence: medium) (rounds to 0.1 via helpers, reads object at offset 0)
+// body: MUDCRAB (unmapped/support/FreeFunction_228940.cpp)
 float InventoryEntryData::GetRoundedValue() {
     SKD_FN(140228940);
     float rawValue = InventoryEntryData_GetMaxHealthPercent(this);  // src: GUESS (low)
     int objectValue = TESValueForm_GetFormValue(this->object);  // src: GUESS (low)
     float weighted = sub_1404214f0(objectValue, rawValue);  // src: GUESS (low)
-    float scaled = weighted * kFloat_10;  // src: GUESS (medium)
-    int truncated = scaled;  // src: GUESS (medium)
-    float fraction = scaled - (float)truncated;  // src: GUESS (medium)
-    int rounded = truncated + (fraction >= kFloat_0p5_copy3 ? 1 : 0);  // src: GUESS (medium)
-    return (float)rounded * kFloat_0p1;
+    float scaled = weighted * 10.0f;  // src: GUESS (medium)
+    int whole = scaled;  // src: GUESS (medium)
+    int rounded = whole + ((scaled - (float)whole) >= 0.5f ? 1 : 0);  // src: GUESS (medium)
+    return (float)rounded * 0.1f;
 }
 
 // sub_140228d80  name: InventoryEntryData::HasNonStackableEntry  // src: GUESS (confidence: medium) (scans extra-data list, decides via stackable check)

@@ -30,7 +30,7 @@ struct FxDelegateHandler : public GRefCountBase {
     // flat union member was: const FxDelegateHandler_vtbl* vtbl;           // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD FxDelegateHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14091d8c0
+    SKD_METHOD FxDelegateHandler* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_14091d8c0
 };
 
 static_assert(sizeof(FxDelegateHandler) == 0x10, "FxDelegateHandler layout");

@@ -152,7 +152,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" unsigned InventoryEntryData_GetCountDelta(char* a);  // 140228e80
 extern "C" void ActiveEffect_SaveActiveEffectList(char* buf, char* a2);  // 1405bc2d0
 extern "C" unsigned MiddleHighUtil_SaveQueuedItems(char* a1, char* buf);  // 140733ff0
-extern "C" unsigned long long DialogueItem_SaveGame(char* self, char* buf);  // 1405eca60
+extern "C" void DialogueItem_SaveGame(char* self, char* buf);  // 1405eca60
 extern "C" char* PathingStreamSaveGame_ctor(char* obj, char* buf);  // 1407ac290
 extern "C" long long BSPathingAvoidNode_Write(char* node, char* obj);  // 1411fe750
 extern "C" void PathingStreamSaveGame_dtor(char* obj);  // 1407ac2b0

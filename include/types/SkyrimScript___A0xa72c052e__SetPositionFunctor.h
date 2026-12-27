@@ -24,7 +24,7 @@ struct SkyrimScript___A0xa72c052e__SetPositionFunctor {
     SKD_METHOD unsigned long long* MoveTo_Delayed(unsigned long long* out /* src: GUESS (medium) */); // sub_140a42f60
     SKD_METHOD bool sub_140a43060(void* target /* src: GUESS (low) */); // sub_140a43060
     SKD_METHOD unsigned int Load(char* stream /* src: GUESS (medium) */); // sub_140a430e0
-    SKD_METHOD SkyrimScript___A0xa72c052e__SetPositionFunctor* sub_140a50a60(char flags /* src: GUESS (low) */); // sub_140a50a60
+    SKD_METHOD SkyrimScript___A0xa72c052e__SetPositionFunctor* sub_140a50a60(unsigned int flags /* src: GUESS (low) */); // sub_140a50a60
 };
 
 static_assert(sizeof(SkyrimScript___A0xa72c052e__SetPositionFunctor) == 0x28, "SkyrimScript___A0xa72c052e__SetPositionFunctor layout");

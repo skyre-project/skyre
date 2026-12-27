@@ -472,8 +472,8 @@ struct AllocFunctor {
 extern "C" void BSTempEffectSimpleDecal_dtor_b0c40(BSTempEffectSimpleDecal*, unsigned int);  // 1404b0c40
 struct P_s;
 typedef P_s* P;
-extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other);  // 140639b00
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" unsigned long long TESObjectLAND_GetGeometry_b0fc0(char* a, char* b);  // 1402b0fc0
 extern "C" P TESObjectREFR_FindReferenceFor3D(P node);  // 1402eece0
 extern "C" void* BGSSaveGameBuffer_SaveData(char* a1, __int64 aw2);  // 140639f80

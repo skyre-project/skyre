@@ -2,6 +2,7 @@
 // Reconstruct sub_1401f58f0: grow and rehash 24-byte-entry scatter table
 #include "types/MemoryManager.h"
 #include <stdint.h>
+#include <string.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -34,101 +35,89 @@ struct Table {
     Entry* entries;
 };
 
+// finds a free slot for a collision: walks down from the last free index and returns the first empty entry, or null
+inline Entry* NewEntry_1401f58f0(Table* self, Entry* table) {
+    Entry* found = nullptr;
+    uint32_t freeCount = self->freeCount;
+    if (freeCount) {
+        uint32_t mask = self->capacity - 1;
+        do {
+            self->freeOffset = (self->freeOffset - 1) & mask;
+            Entry* cand = &table[self->freeOffset];
+            if (!cand->next)
+                found = cand;
+        } while (!found);
+        self->freeCount = freeCount - 1;
+    }
+    return found;
+}
+
 }  // namespace
 
+// body: MUDCRAB (unmapped/support/FreeFunction_1f58f0.cpp)
 extern "C" void sub_1401f58f0(Table* self) {
-    uint32_t oldCap = self->capacity;
-    Entry* oldEntries = self->entries;
-    uint32_t newCap = oldCap * 2;
-    if (!oldCap)
-        newCap = 8;
+    uint32_t oldSize = self->capacity;
+    Entry* oldTable = self->entries;
+    uint32_t newSize = oldSize ? (oldSize * 2) : 8;
 
-    // one-time init guard for the allocator before first use
-    if (MemoryManager_Instance_uiinitFence != 2)
+    // one-time init guard for the allocator before first use; the fence is read as a plain int
+    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    Entry* newTable = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry) * newSize, 0, false);
 
-    Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * newCap, 0, false);
-    self->entries = newEntries;
-    self->capacity = newCap;
-    self->freeCount = newCap;
-    self->freeOffset = newCap;
+    self->entries = newTable;
+    self->capacity = newSize;
+    self->freeCount = newSize;
+    self->freeOffset = newSize;
 
-    if (newEntries && newCap) {
-        Entry** pNext = &newEntries->next;
-        uint32_t count = newCap;
-        do {
-            *pNext = nullptr;
-            pNext += 3;
-            --count;
-        } while (count);
+    if (newTable) {
+        Entry* init = newTable;
+        for (uint32_t i = newSize; i != 0; --i) {
+            init->next = nullptr;
+            ++init;
+        }
     }
 
-    if (oldEntries) {
-        Entry* cur = oldEntries;
-        if (oldCap) {
-            do {
-                --oldCap;
-                if (cur->next) {
-                    unsigned hash1;
-                    BSCRC32_CRC_4Bytes(&hash1, cur->key);
-                    Entry* table = self->entries;
-                    if (table) {
-                        uint32_t mask = self->capacity - 1;
-                        Entry* slot = &table[hash1 & mask];
-                        if (!slot->next) {
-                            *slot = *cur;
-                            slot->next = self->sentinel;
-                            --self->freeCount;
+    if (oldTable) {
+        Entry* cur = oldTable;
+        while (oldSize--) {
+            if (cur->next) {
+                uint32_t hash;
+                BSCRC32_CRC_4Bytes(&hash, cur->key);
+                Entry* table = self->entries;
+                if (table) {
+                    Entry* slot = &table[hash & (self->capacity - 1)];
+                    if (!slot->next) {
+                        memcpy_s(slot, sizeof(Entry), cur, sizeof(Entry));
+                        slot->next = self->sentinel;
+                        --self->freeCount;
+                    } else {
+                        Entry* freeSlot = NewEntry_1401f58f0(self, table);
+                        uint32_t slotHash;
+                        BSCRC32_CRC_4Bytes(&slotHash, slot->key);
+                        Entry* head = &table[slotHash & (self->capacity - 1)];
+                        if (slot == head) {
+                            memcpy_s(freeSlot, sizeof(Entry), cur, sizeof(Entry));
+                            freeSlot->next = slot->next;
+                            slot->next = freeSlot;
                         } else {
-                            uint32_t freeCnt = self->freeCount;
-                            Entry* freeSlot = nullptr;
-                            if (freeCnt) {
-                                uint32_t offset = self->freeOffset;
-                                do {
-                                    offset = (offset - 1) & mask;
-                                    self->freeOffset = offset;
-                                    Entry* cand = &table[offset];
-                                    if (!cand->next)
-                                        freeSlot = cand;
-                                } while (!freeSlot);
-                                self->freeCount = freeCnt - 1;
-                            }
-
-                            unsigned hash2;
-                            BSCRC32_CRC_4Bytes(&hash2, slot->key);
-                            Entry* head = &table[hash2 & (self->capacity - 1)];
-                            if (slot == head) {
-                                if (freeSlot) {
-                                    *freeSlot = *cur;
-                                } else {
-                                    *_errno() = 0x16;
-                                    _invalid_parameter_noinfo();
-                                }
-                                freeSlot->next = slot->next;
-                                slot->next = freeSlot;
-                            } else {
-                                for (Entry* j = head->next; j != slot; j = j->next)
-                                    head = j;
-                                if (freeSlot) {
-                                    *freeSlot = *slot;
-                                } else {
-                                    *_errno() = 0x16;
-                                    _invalid_parameter_noinfo();
-                                }
-                                head->next = freeSlot;
-                                *slot = *cur;
-                                slot->next = self->sentinel;
-                            }
+                            Entry* prev = head;
+                            while (prev->next != slot)
+                                prev = prev->next;
+                            memcpy_s(freeSlot, sizeof(Entry), slot, sizeof(Entry));
+                            prev->next = freeSlot;
+                            memcpy_s(slot, sizeof(Entry), cur, sizeof(Entry));
+                            slot->next = self->sentinel;
                         }
                     }
                 }
-                ++cur;
-            } while (oldCap);
+            }
+            ++cur;
         }
 
         // re-check the init guard before releasing the old block
-        if (MemoryManager_Instance_uiinitFence != 2)
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
+        MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);
     }
 }

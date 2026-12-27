@@ -128,22 +128,20 @@ PointerArrayImplementation* PointerArrayImplementation::DeletingDtor(unsigned in
 }
 
 // sub_140c63470  name: PointerArrayImplementation::setObject  // src: LE_MAP (?setObject@PointerArrayImplementation@@UAEXHPAVhkDataObjectImpl@@@Z, matched by vtable slot 0x16 of PointerArrayImplementation)
-__int64 PointerArrayImplementation::setObject(int index /* src: GUESS (high) */, char* newObj /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/PointerArrayImplementation_c63470.cpp)
+void PointerArrayImplementation::setObject(int index /* src: GUESS (high) */, char* newObj /* src: GUESS (medium) */) {
     SKD_FN(140c63470);
-    // AddRef the incoming object (refcount at +0xC)
+    // AddRef the incoming object (refcount at +0xC), before the old entry is released
     if (newObj)
         ++((hkDataObjectDict*)newObj)->count;  // src: GUESS (confidence: medium) (read off the code: member hkDataObjectDict)
-    __int64 off = (__int64)index * 8;  // src: GUESS (high)
-    __int64 base = (int64_t)this->elements;  // src: GUESS (medium)
-    Struct_140c63470_oldObj* oldObj = (Struct_140c63470_oldObj*)*(char**)(off + base);  // src: GUESS (medium)
-    if (oldObj) {
-        // Release the previous entry; drop it when the count hits zero
-        if ((oldObj->unk0C)-- == 1)
+    char* old = ((char**)this->elements)[index];  // src: GUESS (medium)
+    if (old) {
+        // Release the previous entry; the last reference deletes it
+        Struct_140c63470_oldObj* oldObj = (Struct_140c63470_oldObj*)old;
+        if (--oldObj->unk0C == 0)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
-        base = (int64_t)this->elements;
     }
-    *(char**)(off + base) = newObj;
-    return base;  // src: GUESS (low)
+    ((char**)this->elements)[index] = newObj;
 }
 
 // sub_140c60940  name: PointerArrayImplementation::getClass  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of hkDataArrayImpl; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)

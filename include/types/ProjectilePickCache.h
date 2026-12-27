@@ -32,7 +32,7 @@ struct ProjectilePickCache : public NiRefObject {
     unsigned char _pad_1C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD ProjectilePickCache* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140804d10
+    SKD_METHOD ProjectilePickCache* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_140804d10
 };
 
 static_assert(sizeof(ProjectilePickCache) == 0x20, "ProjectilePickCache layout");

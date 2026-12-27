@@ -109,7 +109,7 @@ extern "C" char DAT_14331d820[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 struct BSStringPool__Entry;
 extern "C" void NiInterpolator_CopyMembers(char* self /* src: GUESS (low) */, char* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */);  // 140f6cba0
-extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
+extern "C" char** BSFixedString_assign_b11e0(char** self, char** other) throw(...);  // 140eb11e0
 extern "C" NiObject* NiObject_Clone_dc850(void** self /* src: GUESS (low) */);  // 140edc850
 namespace {
 struct TagGuard {
@@ -162,15 +162,15 @@ struct ReleaseGuard {
     }
 };
 }
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
-extern "C" void** NiInterpolator_dtor_6cc00(NiInterpolator* self);  // 140f6cc00
+extern "C" void BSFixedString_Release(clib::BSFixedString* str) throw(...);  // 140eb1100
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
+extern "C" void** NiInterpolator_dtor_6cc00(NiInterpolator* self) throw(...);  // 140f6cc00
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" float DAT_1417ed6a8;
 extern "C" float DAT_1417f4248;
 extern "C" char* NiInterpolator_GetSequenceInterpolator(NiInterpolator* p);  // 140f6cd10
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct NiInterpolator;
 namespace {
 // Struct_140f7fe50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -613,16 +613,38 @@ BSGeometry* NiLookAtInterpolator::GetSequenceInterpolator(float startTime /* src
     return base;  // src: GUESS (low)
 }
 
+namespace {
+// the interpolator base, the three child interpolators at +0x50 and the look-at name at +0x28
+struct InterpolatorBase_140f81120 {
+    void* vtbl;  // 00
+    char unk08[0x20];
+    ~InterpolatorBase_140f81120() { NiInterpolator_dtor_6cc00((NiInterpolator*)this); }
+};
+struct LookAtName_140f81120 {
+    clib::BSFixedString string;  // 00
+    ~LookAtName_140f81120() { BSFixedString_Release(&string); }
+};
+struct ChildInterpolators_140f81120 {
+    void* child[3];  // 00
+    ~ChildInterpolators_140f81120() { CRT_EHVectorDestructorIterator(child, 8, 3, RcSmartPtr_Release); }
+};
+struct LookAtMembers_140f81120 : InterpolatorBase_140f81120 {
+    LookAtName_140f81120 lookAtName;             // 28
+    char unk30[0x20];                            // 30
+    ChildInterpolators_140f81120 interpolators;  // 50
+    __forceinline ~LookAtMembers_140f81120() {
+        vtbl = NiLookAtInterpolator_vftable;
+        BSFixedString_assign_b11e0((char**)&lookAtName, (char**)g_EmptyFS);
+    }
+};
+}
+
 // sub_140f81120  name: NiLookAtInterpolator::`scalar deleting destructor'  // src: LE_MAP (??_GNiLookAtInterpolator@@UAEPAXI@Z, matched by vtable slot 0x0 of NiLookAtInterpolator; was: NiLookAtInterpolator::~NiLookAtInterpolator (src: FNV_XBOX_PDB))
 // NiLookAtInterpolator ctor (vtable, member ctors/dtors, array ctor, optional delete(0x68))
-NiLookAtInterpolator* NiLookAtInterpolator::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
+// body: MUDCRAB (gamebryo/nianimation/NiLookAtInterpolator_f81120.cpp)
+NiLookAtInterpolator* NiLookAtInterpolator::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) noexcept {
     SKD_FN(140f81120);
-    // reset the vtable to this class before tearing down members
-    (*(void**)this) = NiLookAtInterpolator_vftable;
-    BSFixedString_assign_b11e0((char**)&this->lookAtName, (char**)g_EmptyFS);
-    CRT_EHVectorDestructorIterator(&this->interpolators[0], 8, 3, RcSmartPtr_Release);
-    BSFixedString_Release(&this->lookAtName);
-    NiInterpolator_dtor_6cc00(this);
+    ((LookAtMembers_140f81120*)this)->~LookAtMembers_140f81120();
     if (deleteFlag & 1)
         operator_delete_sized(this, 0x68);
     return this;

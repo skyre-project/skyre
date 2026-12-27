@@ -301,6 +301,7 @@ struct Rec_140669770 {
     void* p2;
     void* p3;
     int v;
+    char rest[0x5c];  // the record is 0x80 bytes; the tail is not used here
 };
 }
 
@@ -893,6 +894,7 @@ void TaskQueueInterface::QueueRefTask_140669730(BSGeometry* refObj /* src: GUESS
     TaskQueueInterface_TryQueueTask(self, &rec);
 }
 
+// body: MUDCRAB (unmapped/support/Obj669770.cpp)
 // sub_140669770  name: TaskQueueInterface::SubmitTask  // src: GUESS (confidence: low) (record tag 0x62, interlocked refs at +0x28)
 void TaskQueueInterface::SubmitTask(Actor* ownerA /* src: GUESS (low) */, Actor* ownerB /* src: GUESS (low) */, void* extra__p, int value /* src: GUESS (low) */) {
     SKD_FN(140669770);

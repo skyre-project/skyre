@@ -272,7 +272,7 @@ extern "C" Pathing* DAT_1431df208;
 extern "C" char* BSPathing_dtor_b90c0(char* a) throw(...);  // 1411b90c0
 extern "C" void BSPathingRequest_KillSDM();  // 1411cba80
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
-extern "C" long long BSTArray_dtor_de820(clib::BSTArray<void>* arr) throw(...);  // 1404de820
+extern "C" void BSTArray_dtor_de820(clib::BSTArray<void>* arr) throw(...);  // 1404de820
 extern "C" void Pathing_ClearEntries(void* self) throw(...);  // 1404de970
 extern "C" void MovementManager_dtor(void* self) throw(...);  // 1411fd7a0
 extern "C" bool BSNavmesh_ComputeTriangleZForLocation(long long p1, unsigned short p2, float* p3, float* p4);  // 1411e3a50

@@ -399,6 +399,7 @@ unsigned int SkyrimScript__HandlePolicy::IsHandleValid(unsigned long long handle
 
 // sub_1409b9610  name: SkyrimScript::HandlePolicy::GetHandleForObject  // src: LE_MAP (?GetHandleForObject@HandlePolicy@SkyrimScript@@UBE_KIPBX@Z, matched by vtable slot 0x4 of SkyrimScript::HandlePolicy)
 // sub_1409b9610: computes a 64-bit VM handle for an object of a given type ID.
+// body: MUDCRAB (bsscript/HandlePolicy_9b9610.cpp)
 unsigned __int64 SkyrimScript__HandlePolicy::CreateObjectHandle(unsigned int typeId /* src: GUESS (medium) */, char* object /* src: GUESS (medium) */) {
     SKD_FN(1409b9610);
     unsigned __int64 handle = this->EmptyHandle();  // src: GUESS (medium)
@@ -410,22 +411,12 @@ unsigned __int64 SkyrimScript__HandlePolicy::CreateObjectHandle(unsigned int typ
         return handle;
     }
 
-    if (typeId == 0x8E) {
-        if (object) {
-            Obj* target = (Obj*)((Struct_1409b9610_object*)object)->unk50;  // src: GUESS (low)
-            if (target && ((Struct_1409b9610_object*)object)->unk84 != 0) {
-                Actor* form = MagicTarget_GetTargetAsActor(target);  // src: GUESS (medium)
-                if (form) {
-                    return (unsigned int)(form->formID) | ((unsigned __int64)(((Struct_1409b9610_object*)object)->unk84) << 32) | 0x2000000000000ULL;
-                }
-            }
-        }
-        return handle;
-    }
-
-    if (object) {
+    if (typeId != 0x8E) {
+        TESForm* form = (TESForm*)object;
+        if (form == nullptr)
+            goto done;
         // Virtual slot 0x2B resolves the object's base pointer; its +0x70 holds the handle data.
-        Struct_1409b9610_base* base = (Struct_1409b9610_base*)((TESForm*)object)->AsReference1();  // src: GUESS (low)
+        Struct_1409b9610_base* base = (Struct_1409b9610_base*)form->AsReference1();  // src: GUESS (low)
         if (base) {
             unsigned short handleHi = 0;  // src: GUESS (medium)
             unsigned int handleLo = 0;  // src: GUESS (medium)
@@ -435,9 +426,20 @@ unsigned __int64 SkyrimScript__HandlePolicy::CreateObjectHandle(unsigned int typ
             }
         }
         if (handle == (unsigned __int64)this->EmptyHandle()) {
-            return (unsigned int)(((TESForm*)object)->formID) | 0xFFFF00000000ULL;
+            handle = (unsigned int)(form->formID) | 0xFFFF00000000ULL;
+        }
+    } else {
+        if (object) {
+            Obj* target = (Obj*)((Struct_1409b9610_object*)object)->unk50;  // src: GUESS (low)
+            if (target && ((Struct_1409b9610_object*)object)->unk84 != 0) {
+                Actor* actor = MagicTarget_GetTargetAsActor(target);  // src: GUESS (medium)
+                if (actor) {
+                    handle = (unsigned int)(actor->formID) | ((unsigned __int64)(((Struct_1409b9610_object*)object)->unk84) << 32) | 0x2000000000000ULL;
+                }
+            }
         }
     }
+done:
     return handle;
 }
 
@@ -844,7 +846,7 @@ void** SkyrimScript__HandlePolicy::HandlePolicy() {
 
 // sub_1409f0760  name: SkyrimScript::HandlePolicy::~HandlePolicy  // src: EXE (RTTI SkyrimScript::HandlePolicy; scalar deleting destructor slot 0 of vtbl_141990f30)
 // SkyrimScript::HandlePolicy scalar deleting dtor (size 0x70 free when flags&1)
-SkyrimScript__HandlePolicy* SkyrimScript__HandlePolicy::Destruct_1409f0760(char flags /* src: GUESS (medium) */) {
+SkyrimScript__HandlePolicy* SkyrimScript__HandlePolicy::Destruct_1409f0760(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409f0760);
     *(char**)this = SkyrimScript_HandlePolicy_vftable;
     sub_1409bb380((char*)SCATTER_BODY(&this->pendingPersistChanges));  // ClearCountedArray on pendingPersistChanges (src: GUESS (low))

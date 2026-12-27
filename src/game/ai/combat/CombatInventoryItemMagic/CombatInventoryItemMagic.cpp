@@ -111,7 +111,7 @@ struct Guard {
     }
 };
 }
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* dst /* src: GUESS (medium) */, const void* src /* src: GUESS (medium) */, unsigned n /* src: GUESS (medium) */);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* dst /* src: GUESS (medium) */, const void* src /* src: GUESS (medium) */, unsigned n /* src: GUESS (medium) */, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" int MagicItem_GetEffectItemIndex(MagicItem* lhs /* src: GUESS (low) */, void* rhs /* src: GUESS (low) */);  // 140151c60
 namespace {
 typedef void (*Copy5Fn)(char*, const void*, unsigned, unsigned, unsigned);

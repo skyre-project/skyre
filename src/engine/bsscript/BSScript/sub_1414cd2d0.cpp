@@ -10,7 +10,7 @@ struct Struct_1414cd2d0_outIter {
 static_assert(sizeof(Struct_1414cd2d0_outIter) == 0x8, "Struct_1414cd2d0_outIter layout");
 }
 
-extern "C" long long sub_1414c7a60(void* p);
+extern "C" void sub_1414c7a60(void* p);
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" void** sub_1414cd2d0(clib::BSTArray<void>* self /* src: GUESS (medium) */, Struct_1414cd2d0_outIter* outIter /* src: GUESS (medium) */, Struct_1414cd2d0_outIter* pos /* src: GUESS (medium) */) {

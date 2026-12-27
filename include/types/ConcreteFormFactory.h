@@ -43,7 +43,7 @@ struct ConcreteFormFactory : public IFormFactory {
     SKD_METHOD void** Destruct_SpellItem();             // sub_140155b90
     SKD_METHOD TESForm* CreateImpl_TESRegion();         // sub_14024edc0
     SKD_METHOD ConcreteFormFactory* DeletingDtor_TESRegion(unsigned int flags /* src: GUESS (medium) */); // sub_14024ef20
-    SKD_METHOD TESForm* CreateImpl_BGSAddonNode();      // sub_14025b540
+    __declspec(noinline) TESForm* CreateImpl_BGSAddonNode() throw(...);      // sub_14025b540
     SKD_METHOD ConcreteFormFactory* DeletingDtor_BGSAddonNode(unsigned int flag /* src: GUESS (low) (bit0 tested as a flags byte) */); // sub_14025b620
     SKD_METHOD void ** Destruct_BGSAddonNode();               // sub_14025c0a0
     SKD_METHOD TESForm* CreateImpl_BGSApparatus();      // sub_14025c1e0

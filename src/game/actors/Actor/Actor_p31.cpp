@@ -179,7 +179,7 @@ void BGSDefaultObjectManager_ctor(void*);
 void ActionInput_ctor(void*, int, void*, void*, void*);
 void BSFixedString_ctor_f3330(void*);
 void ActionInput_dtor_f3900(void*);
-extern "C" unsigned long long BGSActionData_ValidateAnimEvent(void*, void*);  // 14066f700
+extern "C" bool BGSActionData_ValidateAnimEvent(void*, void*);  // 14066f700
 void BSFixedString_assign_b11e0(void*, void*);
 void BSFixedString_Release(void*);
 }

@@ -194,7 +194,7 @@ struct TempStripsArray {
 };
 
 }
-extern "C" void* bhkShapeCollection_dtor_c9b50(bhkShape* self);  // 1410c9b50
+extern "C" void* bhkShapeCollection_dtor_c9b50(bhkShape* self) throw(...);  // 1410c9b50
 extern "C" char DAT_141a84be8[];
 extern "C" int DAT_1433379a8;
 extern "C" MemoryManager DAT_14369a810;
@@ -268,7 +268,7 @@ __forceinline void wa(char* stArg, void* buf, int n, int* cnt) {
     st->_absoluteCurrentPos += (*(FunctionPointer<int(void*, void*, int, int*, int)>*)(&st->_readFn))(st, buf, n, cnt, 1);
 }
 }
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
 // Struct_14108b2e0_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14108b2e0_table {
@@ -503,23 +503,17 @@ void bhkNiTriStripsShape::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
 
 // sub_14108aa80  name: bhkNiTriStripsShape::IsEqual  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1c of NiObject; 169 of 171 other sourced functions in this slot have the name)
 // sub_14108aa80: if sub_141082df0((bhkShape*)a1, a2) succeeds, returns whether the +0x10 sub-objects' +0xBC fields match (0 if null).
+// body: MUDCRAB (bshavok/bhkNiTriStripsShape_108aa80.cpp)
 bool bhkNiTriStripsShape::IsEqual(NiObject* other /* src: GUESS (medium) */) {
     SKD_FN(14108aa80);
-    bool baseEqual = this->bhkShape::IsEqual(other);  // src: GUESS (high)
-    if (baseEqual) {
-        hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (low)
-        int otherField = 0;  // src: GUESS (low)
-        int selfField;  // src: GUESS (medium)
-        if (refObj)
-            selfField = ((Struct_14108a6d0_refObj*)refObj)->unkBC;
-        else
-            selfField = 0;
-        hkReferencedObject* otherRef = ((bhkShape*)other)->referencedObject;  // src: GUESS (low)
-        if (otherRef)
-            otherField = ((Struct_14108a6d0_refObj*)otherRef)->unkBC;
-        return selfField == otherField;  // src: GUESS (low)
+    bool equal = this->bhkShape::IsEqual(other);  // src: GUESS (high)
+    if (equal) {
+        const bhkNiTriStripsShape* otherShape = (const bhkNiTriStripsShape*)other;
+        int selfField = this->referencedObject ? ((Struct_14108a6d0_refObj*)this->referencedObject)->unkBC : 0;  // src: GUESS (medium)
+        int otherField = otherShape->referencedObject ? ((Struct_14108a6d0_refObj*)otherShape->referencedObject)->unkBC : 0;  // src: GUESS (low)
+        equal = selfField == otherField;  // src: GUESS (low)
     }
-    return baseEqual;  // src: GUESS (low)
+    return equal;
 }
 
 // sub_14108aae0  name: bhkNiTriStripsShape::~bhkNiTriStripsShape  // src: GUESS (confidence: high) (sets vtable, calls base dtor, decrements instance counter, then tail-calls free)
@@ -643,16 +637,31 @@ int bhkNiTriStripsShape::SaveBinary_14108afc0(NiStream* stream /* src: GUESS (me
     return written;  // src: GUESS (low)
 }
 
+namespace {
+// the destructor of the base class, inlined into the deleting destructor
+struct DtorBase14108bb50 {
+    ~DtorBase14108bb50() {
+        bhkShapeCollection_dtor_c9b50((bhkShape*)this);
+    }
+};
+// the destructor of the class: vptr reset, Kill, instance count, then the base destructor
+struct DtorBody14108bb50 : DtorBase14108bb50 {
+    ~DtorBody14108bb50() {
+        *(void**)this = bhkNiTriStripsShape_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --g_bhkNiTriStripsShape_count;
+    }
+};
+}
+
 // sub_14108bb50  name: bhkNiTriStripsShape::~bhkNiTriStripsShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkNiTriStripsShape, by order between named slots)
-// bhkNiTriStripsShape scalar deleting destructor: reset vtable, base dtor, counter--, member dtor, optional free.
-bhkNiTriStripsShape* bhkNiTriStripsShape::DeletingDtor_14108bb50(unsigned int flags /* src: GUESS (high) */) {
+// bhkNiTriStripsShape scalar deleting destructor: class destructor, optional sized free.
+// body: MUDCRAB (unmapped/support/BhkNiTriStripsShape_108bb50.cpp)
+bhkNiTriStripsShape* bhkNiTriStripsShape::DeletingDtor_14108bb50(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(14108bb50);
-    unsigned char freeMemory = flags;  // src: GUESS (medium) low bit = free the object
-    (*(void**)this) = bhkNiTriStripsShape_vftable;
-    this->bhkSerializable::Kill();
-    --g_bhkNiTriStripsShape_count;
-    bhkShapeCollection_dtor_c9b50(this);
-    if ((freeMemory & 1) != 0)
+    ((DtorBody14108bb50*)this)->~DtorBody14108bb50();
+    // bit 0 of flags: free the block (size 0x28)
+    if (flags & 1)
         operator_delete_sized(this, 0x28);
     return this;
 }

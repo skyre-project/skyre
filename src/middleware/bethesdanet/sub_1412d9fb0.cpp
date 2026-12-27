@@ -12,7 +12,7 @@ struct Struct_1412d9fb0_p {
 static_assert(sizeof(Struct_1412d9fb0_p) == 0xC, "Struct_1412d9fb0_p layout");
 }
 
-extern "C" __declspec(dllimport) void* iat_143356368(unsigned int);
+extern "C" void* (*iat_143356368)(unsigned int);
 extern "C" __int64 bnet_Mods_UpdateCollectionPreferenceRequest_ctor(void*, void*, __int64, __int64);  // 14136ef70
 
 namespace {

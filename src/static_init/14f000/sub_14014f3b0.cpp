@@ -11,11 +11,11 @@ struct Struct_14014f3b0_apSaveGameBuffer {
 };
 static_assert(sizeof(Struct_14014f3b0_apSaveGameBuffer) == 0x20, "Struct_14014f3b0_apSaveGameBuffer layout");
 }
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 
 extern "C" void sub_14014f3b0(IngredientItem* self, Struct_14014f3b0_apSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */) {
   self->TESForm::SaveGame((BGSSaveFormBuffer*)apSaveGameBuffer);
   if (*(int*)apSaveGameBuffer->unk1B < 0) {
-    BGSSaveGameBuffer_SaveDataEndian((char*)apSaveGameBuffer, (char*)&self->gamedata, 4);
+    BGSSaveGameBuffer_SaveDataEndian((char*)apSaveGameBuffer, (char*)&self->gamedata, 4, 4, 0);
   }
 }

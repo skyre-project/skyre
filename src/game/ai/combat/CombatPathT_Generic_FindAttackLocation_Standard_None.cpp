@@ -123,7 +123,7 @@ struct Struct_140890ac0_src {
 };
 static_assert(sizeof(Struct_140890ac0_src) == 0x160, "Struct_140890ac0_src layout");
 }
-extern "C" void CombatPath_dtor_d8c20(unsigned long long* p1, void* p2, void* p3, void* p4);  // 1408d8c20
+extern "C" void CombatPath_dtor_d8c20(void* self);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -374,19 +374,32 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::CloneRequest() {
     }
 }
 // sub_140890c50  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindAttackLocation@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
-// sub_140890c50: scalar deleting destructor (vptr, base/member dtors, optional sized delete 0xA0)
-unsigned long long* CombatPathT_Generic_FindAttackLocation_Standard_None::Destruct_140890c50(char flags /* src: GUESS (medium) */) {
-    SKD_FN(140890c50);
-    try {
-        // Reset the vtable pointer before running the member and base destructors.
-        *(void**)this = CombatPathT_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolic_vftable;
+namespace {
+// the base (CombatPath's destructor), the member at +0x38, and the class's own destructor body
+struct PathBase_140890c50 {
+    void* vtbl;          // 00
+    char unk08[0x30];
+    ~PathBase_140890c50() { CombatPath_dtor_d8c20(this); }
+};
+struct PathMember_140890c50 {
+    char unk00[8];
+    ~PathMember_140890c50() { sub_140891df0(this); }
+};
+struct PathDtor_140890c50 : PathBase_140890c50 {
+    PathMember_140890c50 member;  // 38
+    __forceinline ~PathDtor_140890c50() {
+        vtbl = CombatPathT_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolic_vftable;
         ((CombatPath*)this)->Stop();
-        sub_140891df0((unsigned long long*)this + 7);
-        ((void (*)(void*))CombatPath_dtor_d8c20)(this);
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0xa0);
-    } catch (...) {
-        throw;
     }
-    return ((unsigned long long*)this);
+};
+}
+
+// sub_140890c50: scalar deleting destructor (vptr, base/member dtors, optional sized delete 0xA0)
+// body: MUDCRAB (unmapped/support/Obj890c50.cpp)
+unsigned long long* CombatPathT_Generic_FindAttackLocation_Standard_None::Destruct_140890c50(unsigned int flags /* src: GUESS (medium) */) noexcept {
+    SKD_FN(140890c50);
+    ((PathDtor_140890c50*)this)->~PathDtor_140890c50();
+    if (flags & 1)
+        operator_delete_sized(this, 0xa0);
+    return (unsigned long long*)this;
 }

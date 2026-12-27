@@ -145,32 +145,39 @@ void CachedValues::Destruct() {
     GUARD(BSTArrayHeapAllocator_dtor(arr30));
 }
 
+namespace {
+// clears one cache array: the storage is freed only if it is owned, then the size is reset
+inline void ClearCacheArray_140738870(clib::BSTArray<void>* arr) {
+    if ((long long)arr->data != 0) {
+        BSTArrayHeapAllocator_Deallocate(arr);
+        arr->size = 0;
+    }
+}
+}
+
 // sub_140738870  name: CachedValues::Revert  // src: FO4_PDB (CachedValues::Revert, Diaphora partial match (Same rare KOKA hash, ratio 0.855), agrees with candidate rank 1)
 // sub_140738870: init 0x58-byte object (-1.0f fields, zeroed ptrs), release optional subobjects at +0x30/+0x48
+// body: MUDCRAB (unmapped/support/CachedValues_738870.cpp)
 void CachedValues::Revert() {
     SKD_FN(140738870);
-    Struct_140738870_self* self /* src: GUESS (medium) */ = (Struct_140738870_self*)this;
-    self->unk00 = 0xBF800000;
-    self->unk28 = 0;
-    self->unk18 = 0;
-    self->unk20 = 0;
-    self->unk04 = 0xBF800000;
-    self->unk08 = 0xBF800000;
-    self->unk0C = 0xBF800000;
-    self->unk10 = 0xBF800000;
-    self->unk14 = 0xBF800000;
-    // release the optional subobject at +0x30 before re-seeding it
-    if (self->unk30) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk30);
-        self->unk40 = 0;
-    }
-    BSTArray_CachedValueData_BSTArrayHeapAllocator_SetSize(&self->unk30, ActorValue_iFullCacheIndexCounter);
-    // same release pattern for the optional subobject at +0x48
-    if (self->unk48) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk48);
-        self->unk58 = 0;
-    }
-    BSTArray_CachedValueData_BSTArrayHeapAllocator_SetSize(&self->unk48, ActorValue_iPermanentCacheIndexCounter);
+    booleanValues = 0;
+    flags = 0;
+    cachedRadius = -1.0f;
+    cachedWidth = -1.0f;
+    cachedLength = -1.0f;
+    cachedForwardLength = -1.0f;
+    cachedDPS = -1.0f;
+    cachedEyeLevel = -1.0f;
+    cachedWalkSpeed = 0.0f;
+    cachedRunSpeed = 0.0f;
+    cachedJogSpeed = 0.0f;
+    cachedFastWalkSpeed = 0.0f;
+
+    ClearCacheArray_140738870((clib::BSTArray<void>*)&actorValueCache);
+    BSTArray_CachedValueData_BSTArrayHeapAllocator_SetSize(&actorValueCache, ActorValue_iFullCacheIndexCounter);
+
+    ClearCacheArray_140738870((clib::BSTArray<void>*)&maxActorValueCache);
+    BSTArray_CachedValueData_BSTArrayHeapAllocator_SetSize(&maxActorValueCache, ActorValue_iPermanentCacheIndexCounter);
 }
 
 // sub_140738910  name: CachedValues::SaveGame  // src: LE_MAP (?SaveGame@CachedValues@@QAEXPAVBGSSaveFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

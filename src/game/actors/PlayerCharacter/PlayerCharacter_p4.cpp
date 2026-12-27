@@ -1918,8 +1918,20 @@ void PlayerCharacter::Sleep_140741370(int hour /* src: GUESS (medium) */) {
     }
 }
 
+namespace {
+// clears the greeting bit (0xFB keeps every other bit) before the wait time is stored
+void ClearGreetingFlag_1407414c0(void* flags) {
+    *(unsigned char*)flags &= 0xFB;
+}
+// sets the greeting bit (4 or 0) after the wait time is stored
+void SetGreetingFlag_1407414c0(void* flags, char value) {
+    *(unsigned char*)flags |= (unsigned char)value;
+}
+}
+
 // sub_1407414c0  name: PlayerCharacter::Wait  // src: LE_MAP (?Wait@PlayerCharacter@@QAEXH@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1407414c0: per-frame update; sets a float timer pair and a clamped int at a1+0x8F4, flags byte a1+0xBE9.
+// body: MUDCRAB (unmapped/support/PlayerCharacter_7414c0.cpp)
 char PlayerCharacter::Wait(int hoursPassed /* src: GUESS (low) */) {
     SKD_FN(1407414c0);
     float timerPair[2];  // src: GUESS (medium)
@@ -1931,15 +1943,14 @@ char PlayerCharacter::Wait(int hoursPassed /* src: GUESS (low) */) {
     // 0.041666668 = 1/24: converts hours to game days for the second timer entry
     timerPair[1] = (float)hoursPassed * 0.041666668f + currentTime;
     BSTEventSource_Event_SendEvent_6e430(&holder->__vftable_BSTEventSource__1130, timerPair);
-    int seconds = hoursPassed * 0xE10;  // src: GUESS (medium) 0xE10 = 3600 s per hour
+    const int seconds = hoursPassed * 0xE10;  // src: GUESS (medium) 0xE10 = 3600 s per hour
     g_PlayerCharacter_flag_8 = 0;
     g_PlayerCharacter_flag = 0;
-    if (seconds < 0)
-        seconds = 0;
-    *(unsigned char*)&this->playerFlags.greetingPlayer &= 0xfb;
-    this->sleepSeconds = seconds;
-    char flags = seconds != 0 ? 4 : 0;  // src: GUESS (low)
-    *(unsigned char*)&this->playerFlags.greetingPlayer |= (unsigned char)flags;
+    const int waitSeconds = seconds < 0 ? 0 : seconds;
+    ClearGreetingFlag_1407414c0(&this->playerFlags.greetingPlayer);
+    this->sleepSeconds = waitSeconds;
+    char flags = waitSeconds != 0 ? 4 : 0;  // src: GUESS (low)
+    SetGreetingFlag_1407414c0(&this->playerFlags.greetingPlayer, flags);
     return flags;  // src: GUESS (low)
 }
 

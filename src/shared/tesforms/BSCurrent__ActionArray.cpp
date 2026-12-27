@@ -38,15 +38,25 @@ void* BSCurrent__ActionArray::ActionArray(int index /* src: GUESS (medium) */) {
     return rec;  // src: GUESS (low)
 }
 
+namespace {
+// the destructor of the block holder: a present block goes back to the memory manager (one-time init first)
+struct ActionArrayHolder_140fcc500 {
+    void* stored;
+    ~ActionArrayHolder_140fcc500() {
+        if (void* item = stored) {
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            MemoryManager_Instance_cbuffer.Deallocate(item, true);
+        }
+    }
+};
+}
+
 // sub_140fcc500  name: BSCurrent::ActionArray::~ActionArray  // src: FO4_PDB (??1ActionArray@BSCurrent@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.0, 8.0 above the next one)
 // sub_140fcc500 -- free the aligned MemoryManager block held at *p (alignment flag 1).
-void BSCurrent__ActionArray::Destruct_140fcc500() {
+// body: MUDCRAB (unmapped/support/FreeFunction_fcc500.cpp)
+void BSCurrent__ActionArray::Destruct_140fcc500() noexcept {
     SKD_FN(140fcc500);
-    BSCurrent__ActionArray* slot /* src: GUESS (medium) */ = this;
-    Opaque_140fcc500_block* block = (Opaque_140fcc500_block*)slot->buffer;  // src: GUESS (medium) the aligned block pointer stored in the slot
-    if (block != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        // sub_140cde6a0 is MemoryManager::Deallocate; flag 1 requests aligned free
-        MemoryManager_Deallocate_de6a0(&MemoryManager_Instance_cbuffer, block, 1);
-    }
+    // the stored block is released through the holder's destructor, which this method runs on the same object
+    ((ActionArrayHolder_140fcc500*)this)->~ActionArrayHolder_140fcc500();
 }

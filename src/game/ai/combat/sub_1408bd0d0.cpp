@@ -28,5 +28,5 @@ extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140
 extern "C" void* sub_1408bd0d0(Struct_1408bd0d0_rec* rec /* src: GUESS (low) */, BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     // Pass the object at +0x20 to the first helper, then copy the 12-byte payload at +0x28.
     CombatObject_Save(stream, rec->unk20);
-    return ((void* (*)(char*, const void*, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)stream, ((Struct_1408bd0d0_rec_2*)rec)->unk28, 0xCu);
+    return ((void* (*)(char*, const void*, unsigned, unsigned, unsigned))BGSSaveGameBuffer_SaveDataEndian)((char*)stream, ((Struct_1408bd0d0_rec_2*)rec)->unk28, 0xCu, 4, 0);
 }

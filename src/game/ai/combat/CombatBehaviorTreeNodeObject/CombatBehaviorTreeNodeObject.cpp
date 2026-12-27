@@ -1845,14 +1845,22 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorOrbit(void* apThread /* n
 
 // sub_1408b0680  name: CombatBehaviorTreeNodeObject<CombatBehaviorOrbitDistant>::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject@VCombatBehaviorOrbitDistant@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject@VCombatBehaviorOrbitDistant@@)
 // sub_1408b0680: fill 8-byte out-slot via sub_14055f110, zero qword at *(a2)+off, tail-call sub_1408ace00
-void* CombatBehaviorTreeNodeObject::Enter_CombatBehaviorOrbitDistant(char* apThread /* name src: FO4_PDB */) {
+// body: MUDCRAB (unmapped/support/Function_8b0680.cpp)
+void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorOrbitDistant(char* apThread /* name src: FO4_PDB */) {
     SKD_FN(1408b0680);
-    unsigned char outSlot[16];  // src: GUESS (medium) scratch buffer filled by sub_14055f110
-    ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)outSlot, 8);
-    unsigned offset = ((Struct_14055f460_out*)outSlot)->unk08;  // src: GUESS (medium) offset read from out-slot
+    unsigned int offset;
+    {
+        struct {
+            unsigned long long unk00;  // 00
+            unsigned int offset08;     // 08
+            unsigned int unk0C;        // 0C
+        } entry;  // src: GUESS (medium) 16-byte out-slot filled by sub_14055f110
+        ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)&entry, 8);
+        offset = entry.offset08;
+    }
     *(unsigned long long*)(*(char**)apThread + offset) = 0;
-    // tail-call: pass the pointer stored at self+0x120 (relative to the base) to CombatPath::CreateAndStart
-    return CombatBehaviorOrbitDistant_Enter(*(char**)apThread + ((Struct_14055f420_apThread*)apThread)->unk120);
+    // tail-call CombatBehaviorOrbitDistant_Enter (sub_1408ace00) on the pointer at apThread+0x120
+    CombatBehaviorOrbitDistant_Enter(*(char**)apThread + ((Struct_14055f420_apThread*)apThread)->unk120);
 }
 
 // sub_1408b06c0  name: CombatBehaviorTreeNodeObject<CombatBehaviorPerchAttack>::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject@VCombatBehaviorPerchAttack@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject@VCombatBehaviorPerchAttack@@)

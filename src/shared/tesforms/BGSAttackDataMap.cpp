@@ -175,8 +175,8 @@ extern "C" char vtbl_1418c42f8[];
 extern "C" char DAT_1420b0f0c[];
 extern "C" volatile long DAT_14331c620;
 struct BSStringPool__Entry;
-extern "C" void BGSAttackDataMap_Clear(BGSAttackDataMap*);  // 14044a110
-extern "C" __int64 BGSAttackDataMap_ReleaseEntries(void* self, void (*releaseEntry)(void*, void*), char bulkFree);  // 14044aca0
+extern "C" void BGSAttackDataMap_Clear(BGSAttackDataMap*) throw(...);  // 14044a110
+extern "C" __int64 BGSAttackDataMap_ReleaseEntries(void* self, void (*releaseEntry)(void*, void*), char bulkFree) throw(...);  // 14044aca0
 extern "C" void EmptyFunction_4b170(void*);  // 14044b170
 extern "C" char DAT_1418c42f8[];
 extern "C" char DAT_1417fffb8[];
@@ -714,19 +714,42 @@ bool BGSAttackDataMap::GetBestAttackData(void** slot /* src: GUESS (high) */) {
     return (*slot) != nullptr;
 }
 
-// sub_14044b030  name: BGSAttackDataMap::~BGSAttackDataMap  // src: COMMONLIB (vtable slot 0x0: ~BGSAttackDataMap() override)
-BGSAttackDataMap* BGSAttackDataMap::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
-    SKD_FN(14044b030);
-    try {
-        (*(void**)this) = BGSAttackDataMap_vftable;
-        BGSAttackDataMap_Clear(this);
-        BGSAttackDataMap_ReleaseEntries((char*)SCATTER_BODY(&this->attackDataMap), (void (*)(void*, void*))(void (*)())EmptyFunction_4b170, true);
+namespace {
+// the scatter member of the map: its destructor releases the entries of the table body when the scope ends
+struct ScatterOwner_14044b030 {
+    BGSAttackDataMap* owner;
+    ~ScatterOwner_14044b030() {
+        BGSAttackDataMap_ReleaseEntries((char*)SCATTER_BODY(&owner->attackDataMap), (void (*)(void*, void*))(void (*)())EmptyFunction_4b170, true);
+    }
+};
+}
+
+namespace {
+// the base part of the destructor: the NiRefObject part is dropped last, with the reference count
+struct DtorBase_14044b030 {
+    ~DtorBase_14044b030() {
         (*(void**)this) = NiRefObject_vftable;
         _InterlockedDecrement(&(*(long*)&NiRefObject_ms_uiObjects));
-        if (flags & 1)
-            operator_delete_sized(this, 0x48);
-        return this;
-    } catch (...) {
-        throw;
     }
+};
+// the class part: the vptr, then Clear, then the scatter table is released when its scope ends, then the base part
+struct DtorBody_14044b030 : DtorBase_14044b030 {
+    ~DtorBody_14044b030() {
+        (*(void**)this) = BGSAttackDataMap_vftable;
+        BGSAttackDataMap* self = (BGSAttackDataMap*)this;
+        BGSAttackDataMap_Clear(self);
+        // the scatter table is released when this scope ends, after the clear
+        ScatterOwner_14044b030 scatter{self};
+    }
+};
+}
+
+// sub_14044b030  name: BGSAttackDataMap::~BGSAttackDataMap  // src: COMMONLIB (vtable slot 0x0: ~BGSAttackDataMap() override)
+// body: MUDCRAB (skyrim/ai/combat/BGSAttackDataMap_44b030.cpp)
+BGSAttackDataMap* BGSAttackDataMap::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
+    SKD_FN(14044b030);
+    ((DtorBody_14044b030*)this)->~DtorBody_14044b030();
+    if (flags & 1)
+        operator_delete_sized(this, 0x48);
+    return this;
 }

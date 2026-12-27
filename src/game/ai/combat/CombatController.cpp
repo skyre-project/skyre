@@ -26,7 +26,7 @@
 #include "placeholder_slots.h"
 extern "C" bool CombatGroup_IsTarget_18c50(char* self, void* key);  // 140818c50
 extern "C" void sub_1408ddef0(void* self, BGSSaveGameBuffer*);
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" long long sub_1408562e0(void*);
 extern "C" float sub_140856110(void*);
 extern "C" float sub_140856140(void*);

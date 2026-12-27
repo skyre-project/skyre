@@ -20,7 +20,7 @@ extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a9
 extern "C" __int64 sub_1403ae7d0(void*, void*);
 extern "C" char desc_1420ee670[];
 extern "C" char desc_1420eebd8[];
-extern "C" char BGSTopicOrSubtype_differs(void*, void*);  // 1403ae800
+extern "C" bool BGSTopicOrSubtype_differs(void*, void*);  // 1403ae800
 extern "C" char DAT_1420ee670[];
 extern "C" char DAT_1420ed808[];
 extern "C" char DAT_1420eebd8[];
@@ -74,17 +74,21 @@ BGSPackageDataTopic* BGSPackageDataTopic::Copy(BGSPackageDataTopic* apSource /* 
 }
 
 // sub_140454450  name: BGSPackageDataTopic::Compare  // src: LE_MAP (?Compare@BGSPackageDataTopic@@UBE_NPBVIPackageData@@@Z, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BGSPackageDataTopic::IsNotEqual)
-// sub_140454450: IPackageData type/flag check; tail-calls sub_1403ae800 on BGSPackageDataTopic match, else returns 1.
-char BGSPackageDataTopic::Compare(BGSPackageDataTopic* apCompare /* name src: FO4_PDB */) {
+// sub_140454450: IPackageData type/flag check; tail-calls sub_1403ae800 on BGSPackageDataTopic match, else returns true.
+// body: MUDCRAB (unmapped/support/BGSPackageDataTopic_454450.cpp)
+bool BGSPackageDataTopic::Compare(BGSPackageDataTopic* apCompare /* name src: FO4_PDB */) {
     SKD_FN(140454450);
     Struct_140454450_topicData* topicData = (Struct_140454450_topicData*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IPackageData, 0);  // src: GUESS (medium)
-    if (!topicData || ((*(uint64_t*)&this->nameAndFlags ^ topicData->unk08) & ~3ull) != 0)
-        return 1;
-    // second RTTI lookup selects the delegate target when the first match succeeds
-    BGSPackageDataTopic* otherData = (BGSPackageDataTopic*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, BGSPackageDataTopic_TypeDescriptor, 0);  // src: GUESS (medium)
-    if (otherData)
-        return BGSTopicOrSubtype_differs(&this->data[0], &otherData->data[0]);
-    return 1;
+    // base check: a missing type or a different name/flag word means the objects differ
+    bool notEqual = (topicData == nullptr) || ((*(uint64_t*)&this->nameAndFlags ^ topicData->unk08) & ~3ull) != 0;
+    if (!notEqual) {
+        // second RTTI lookup: a null result means the other object is not a BGSPackageDataTopic, so they differ
+        BGSPackageDataTopic* otherData = (BGSPackageDataTopic*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, BGSPackageDataTopic_TypeDescriptor, 0);  // src: GUESS (medium)
+        notEqual = (otherData == nullptr);
+        if (!notEqual)
+            notEqual = BGSTopicOrSubtype_differs(&this->data[0], &otherData->data[0]);
+    }
+    return notEqual;
 }
 
 // sub_140454500  name: BGSPackageDataTopic::Validate  // src: LE_MAP (?Validate@BGSPackageDataTopic@@UBE_NAAVBGSPackageDataValidationContext@@@Z, matched by vtable slot 0x5 of BGSPackageDataTopic)

@@ -38,8 +38,8 @@ struct Struct_14073e7b0_effectList {
 static_assert(sizeof(Struct_14073e7b0_effectList) == 0x30, "Struct_14073e7b0_effectList layout");
 }
 extern "C" unsigned int sub_1403afeb0(unsigned long long a);
-extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* s, unsigned long long other);
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);
+extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* s, unsigned long long other, unsigned flags);
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);
 extern "C" void Actor_GetSex(char* a);
 extern "C" unsigned long long Actor_GetActorBase(char* a);
 // 14069dcd0

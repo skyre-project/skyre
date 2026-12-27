@@ -29,27 +29,30 @@ void BSTArrayHeapAllocator_Deallocate(void* arrayslot /* src: GUESS (medium) */)
 extern "C" long long GetGlobal_4d670();  // 14014d670
 extern "C" char vtbl_1417e34f8[];
 
+namespace {
+// the flags byte of an effect's setting: bit 0 set means the effect does not count
+struct SettingFlags_140151510 {
+    unsigned char _pad_0[0x6b];
+    unsigned char bits;  // 6b
+};
+static_assert(sizeof(SettingFlags_140151510) == 0x6c, "SettingFlags_140151510 layout");
+}
+
 // sub_140151510  name: MagicItem::HasScript  // src: FO4_PDB (MagicItem::HasScript, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.855), agrees with candidate rank 1)
 // Scan a pointer array at this+0x58 (count at this+0x68) for an element whose sub_140148a20 result equals a2 and whose +0x10 object has byte +0x6b bit0 clear.
+// body: MUDCRAB (unmapped/support/FreeFunction_151510.cpp)
 char MagicItem::HasScript(unsigned long long apScript /* name src: FO4_PDB */) {
     SKD_FN(140151510);
     unsigned int index = 0;  // src: GUESS (medium)
-    if (this->effects.size == 0)
+    if (index >= this->effects.size)
         return 0;
-    for (;;) {
-        Effect* effect = *(Effect**)((char*)this->effects.data + index * 8);  // src: GUESS (medium)
-        if (effect) {
-            if (EffectItem_GetScript(effect) == apScript &&
-                (*(unsigned char*)(*(char**)((char*)this->effects.data + index * 8) + 0x10) == 0
-                     ? 1
-                     : ((*(unsigned char*)(*(char**)((char*)this->effects.data + index * 8) + 0x10) + 0x6b) & 1)) == 0) {
-                return 1;
-            }
-        }
-        index = index + 1;
-        if (index >= this->effects.size)
-            return 0;
-    }
+    do {
+        Effect* effect = ((Effect**)this->effects.data)[index];  // src: GUESS (medium)
+        if (effect && EffectItem_GetScript(effect) == apScript &&
+            !(((SettingFlags_140151510*)((Effect**)this->effects.data)[index]->baseEffect)->bits & 1))
+            return 1;
+    } while (++index < this->effects.size);
+    return 0;
 }
 
 // sub_140151700  name: EnchantmentItem::ClearData  // src: LE_MAP (?ClearData@EnchantmentItem@@UAEXXZ, API3 amb_w1 Haiku 5.5 pick c2 (vttail_head, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))

@@ -181,7 +181,7 @@ extern "C" void bhkShape_LinkObject();  // 141082d50
 extern "C" void bhkShape_RegisterStreamables();  // 141082d60
 extern "C" char DAT_141a8c278[];
 extern "C" int DAT_143338878;
-extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self);  // 141083bd0
+extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self) throw(...);  // 141083bd0
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -286,7 +286,7 @@ struct TagScope_1410adf30 {
     __forceinline ~TagScope_1410adf30() { *slot = old; }
 };
 }
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 
 // sub_1410ad640  name: bhkConvexTranslateShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
 // Reconstructs sub_1410ad640: fills a 16-byte record via vtable slot 0x178, optional BE dword swap, optional mulps scale.
@@ -582,14 +582,29 @@ void bhkConvexTranslateShape::UpdateChildRefCount(char acquire /* src: GUESS (hi
     bhkShape_AdjustRefCount((char*)this, (char*)(unsigned char)acquire);
 }
 
+namespace {
+// the out-of-line bhkConvexShape destructor, run last
+struct DtorBase1410ae150 {
+    ~DtorBase1410ae150() {
+        bhkConvexShape_dtor_83bd0((bhkConvexShape*)this);
+    }
+};
+// the destructor body of bhkConvexTranslateShape: vptr, Kill, instance count; the base destructor follows it
+struct DtorBody1410ae150 : DtorBase1410ae150 {
+    ~DtorBody1410ae150() {
+        (*(void**)this) = bhkConvexTranslateShape_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();  // bhkSerializable::Unk_30
+        --g_bhkConvexTranslateShape_count;
+    }
+};
+}
+
 // sub_1410ae150  name: bhkConvexTranslateShape::~bhkConvexTranslateShape  // src: GUESS (confidence: high) (scalar deleting dtor; resets vtable, calls base dtor, frees object when flags bit 0 set)
 // bhkConvexTranslateShape scalar deleting destructor (sub_1410ae150)
-bhkConvexTranslateShape* bhkConvexTranslateShape::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/BhkConvexTranslateShape_10ae150.cpp)
+bhkConvexTranslateShape* bhkConvexTranslateShape::DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(1410ae150);
-    (*(void**)this) = bhkConvexTranslateShape_vftable;
-    this->bhkSerializable::Kill();  // bhkSerializable::Unk_30
-    --g_bhkConvexTranslateShape_count;
-    bhkConvexShape_dtor_83bd0(this);
+    ((DtorBody1410ae150*)this)->~DtorBody1410ae150();
     if (flags & 1)  // bit 0 set: free the object after destruction
         operator_delete_sized(this, 0x28);
     return this;

@@ -578,23 +578,21 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(float* dt /* src: GUES
 
 // sub_14122dc90  name: MovementPlannerAgentNavmeshBounds::ClearPath  // src: FO4_PDB (MovementPlannerAgentNavmeshBounds::ClearPath, vtable sim 0.73)
 // Releases the refcounted object at self+0x2E8; on last ref, destroys it and frees 0xB0 bytes.
-__int64 MovementPlannerAgentNavmeshBounds::ClearPath() {
+// body: MUDCRAB (unmapped/support/FreeFunction_122dc90.cpp)
+void MovementPlannerAgentNavmeshBounds::ClearPath() {
     SKD_FN(14122dc90);
     // `this` is the IMovementPathManagerAgent sub-object at +0x20 (retail: MovementPlannerAgentNavmeshBounds's vtable for IMovementPathManagerAgent, slot 0x6); the object is `outer`
     MovementPlannerAgentNavmeshBounds* outer = reinterpret_cast<MovementPlannerAgentNavmeshBounds*>(reinterpret_cast<char*>(this) - 0x20);
     // 0x2E8 is not a typed member in the header, so the access stays as a raw offset.
     volatile long* refObj = *(volatile long**)&outer->path;  // src: GUESS (medium)
-    unsigned refCount;  // src: GUESS (medium)
     if (refObj) {
         outer->path = 0;
-        refCount = _InterlockedExchangeAdd(refObj, -1);
-        if (refCount == 1) {
+        if (_InterlockedExchangeAdd(refObj, -1) == 1) {
             // last reference: sub_1411d7300 is PathingTaskData::Clear, then the block is freed
             BSPathingSolution_dtor((char*)refObj);
-            return ((__int64(*)(char*, unsigned))operator_delete_sized)((char*)refObj, 0xB0);
+            operator_delete_sized((char*)refObj, 0xB0);
         }
     }
-    return refCount;  // src: GUESS (low)
 }
 
 // sub_14122dcf0  name: MovementPlannerAgentNavmeshBounds::SaveGame  // src: FO4_PDB (MovementPlannerAgentNavmeshBounds::SaveGame, grow rv6 G2)
@@ -642,7 +640,7 @@ __int64 MovementPlannerAgentNavmeshBounds::LoadGame(PathingStreamLoadGame* obj) 
 
 // sub_14122eca0  name: MovementPlannerAgentNavmeshBounds::~MovementPlannerAgentNavmeshBounds  // src: GUESS (confidence: high) (resets vtable slots, releases refcounted members, frees self with 0x318 size when flag bit 0 set)
 // sub_14122eca0: MovementPlannerAgentNavmeshBounds dtor body with optional delete (size 0x318)
-MovementPlannerAgentNavmeshBounds* MovementPlannerAgentNavmeshBounds::Destruct_14122eca0(char deleteFlag /* src: GUESS (medium) */) {
+MovementPlannerAgentNavmeshBounds* MovementPlannerAgentNavmeshBounds::Destruct_14122eca0(unsigned int deleteFlag /* src: GUESS (medium) */) {
     SKD_FN(14122eca0);
     // the 8 bytes at 0x30 are read and cleared as one raw 64-bit value
     bool hadExtra /* src: GUESS (low) */ = this->registerInterface == nullptr;

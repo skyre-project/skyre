@@ -143,8 +143,8 @@ extern "C" char vtbl_1418c5bf8[];
 extern "C" char vtbl_1418c5c68[];
 extern "C" uint32_t DAT_14219e55c;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* s, unsigned long long other);  // 140639b00
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n);  // 140639f00
+extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* s, unsigned long long other, unsigned flags);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 namespace {
 struct RefGuard {
     char* p;
@@ -306,14 +306,14 @@ void ObjectListItem::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) 
         RefGuard guard{nullptr};  // src: GUESS (high)
         BSPointerHandleManagerInterface_GetSmartPointer(&handle, &refPtr);
         guard.p = refPtr;
-        BGSSaveGameBuffer_SaveFormID_39b00(buf, (unsigned long long)refPtr);
+        BGSSaveGameBuffer_SaveFormID_39b00(buf, (unsigned long long)refPtr, 0);
     }
-    BGSSaveGameBuffer_SaveFormID_39b00(buf, self->unk10);
+    BGSSaveGameBuffer_SaveFormID_39b00(buf, self->unk10, 0);
     // four 32-bit fields at +0x18, +0x1C, +0x20, +0x24
-    BGSSaveGameBuffer_SaveDataEndian(buf, &self->unk18, 4);
-    BGSSaveGameBuffer_SaveDataEndian(buf, &self->unk1C, 4);
-    BGSSaveGameBuffer_SaveDataEndian(buf, &self->unk20, 4);
-    BGSSaveGameBuffer_SaveDataEndian(buf, &self->unk24, 4);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &self->unk18, 4, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &self->unk1C, 4, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &self->unk20, 4, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &self->unk24, 4, 4, 0);
 }
 
 // sub_140451520  name: ObjectListItem::LoadBuffer  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x8 of IPackageData; the name our header has for it from CommonLib; LE: LoadGame)

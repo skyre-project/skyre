@@ -226,7 +226,7 @@ struct ScrapArray {
     }
 };
 }
-extern "C" void BSPathingNode_dtor(void*);
+extern "C" void BSPathingNode_dtor(void*) throw(...);
 namespace {
 // Struct_1411de8a0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411de8a0_self {
@@ -235,7 +235,7 @@ struct Struct_1411de8a0_self {
 };
 static_assert(sizeof(Struct_1411de8a0_self) == 0x18, "Struct_1411de8a0_self layout");
 }
-extern "C" long long ReleaseRefCounted_cca40(void* p);
+extern "C" void ReleaseRefCounted_cca40(void* p);
 
 // sub_1401c64b0  name: BSTArray::~BSTArray  // src: GUESS (confidence: high) (sets the size to 0 and frees the block; TESDataHandler's constructor and destructor call it for the 0x8a form arrays)
 // sub_1401c64b0 -- array container destructor body: if the data pointer (+0) is set, free it (sub_140ce0ed0) and zero the
@@ -350,29 +350,45 @@ void BSTArray::Destruct_14046cf60() {
   try { BSTArrayHeapAllocator_dtor(self); } catch (...) { throw; }
 }
 
-// sub_1404de820  name: BSTArray::~BSTArray  // src: GUESS (confidence: medium) (releases refcounted entries, zeroes count, frees buffer, then tail-calls a delete path on `this`; ca)
-long long BSTArray::Destruct_1404de820() {
-    SKD_FN(1404de820);
-    clib::BSTArray<void>* arr /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
-  unsigned* cnt = &arr->size;  // src: GUESS (high) count at +0x10
-  if (arr->data) {
-    if (*cnt) {
-      char** entry = &((Struct_1404de820_data*)arr->data)->unk08;  // src: GUESS (medium) 16-byte stride, refcounted ptr at +8
-      unsigned long long remaining = *cnt;  // src: GUESS (medium)
-      do {
-        Struct_1404de820_obj* obj = (Struct_1404de820_obj*)*entry;  // src: GUESS (medium)
-        // release one reference; call the object's vfunc 0 when it hits zero
-        if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1)
-          ((PolymorphicObject*)obj)->DeletingDtor(1);
-        entry += 2;
-        --remaining;
-      } while (remaining);
+namespace {
+// the BSTArray of 16-byte entries with a counted pointer at +8: heap allocator at +0x00, size at +0x10
+struct ArrayAllocator_1404de820 {
+    Struct_1404de820_data* data;  // 00
+    unsigned long long capacity;  // 08
+    void Deallocate() { BSTArrayHeapAllocator_Deallocate(this); }
+    ~ArrayAllocator_1404de820() { BSTArrayHeapAllocator_dtor(this); }
+};
+struct ArraySize_1404de820 {
+    unsigned int size;  // 00
+    ~ArraySize_1404de820() { BSTArrayBase_dtor_e0ca0(this); }
+};
+struct Array_1404de820 : ArrayAllocator_1404de820, ArraySize_1404de820 {
+    ~Array_1404de820() noexcept(false) {
+        if (data) {
+            if (size) {
+                char** entry = &data->unk08;  // src: GUESS (medium) 16-byte stride, refcounted ptr at +8
+                unsigned long long remaining = size;
+                do {
+                    Struct_1404de820_obj* obj = (Struct_1404de820_obj*)*entry;  // src: GUESS (medium)
+                    // release one reference; call the object's vfunc 0 when it hits zero
+                    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1)
+                        ((PolymorphicObject*)obj)->DeletingDtor(1);
+                    entry += 2;
+                    --remaining;
+                } while (remaining);
+            }
+            Deallocate();
+            size = 0;
+        }
     }
-    BSTArrayHeapAllocator_Deallocate(arr);
-    *cnt = 0;
-  }
-  BSTArrayBase_dtor_e0ca0(cnt);
-  return ((long long (*)(void*))BSTArrayHeapAllocator_dtor)(arr);
+};
+}
+
+// sub_1404de820  name: BSTArray::~BSTArray  // src: GUESS (confidence: medium) (releases refcounted entries, zeroes count, frees buffer, then tail-calls a delete path on `this`; ca)
+// body: MUDCRAB (unmapped/support/Function_4de820.cpp)
+void BSTArray::Destruct_1404de820() noexcept {
+    SKD_FN(1404de820);
+    ((Array_1404de820*)this)->~Array_1404de820();
 }
 
 // sub_140540f60  name: BSTArray::~BSTArray  // src: GUESS (confidence: high) (frees the two blocks of each item of 0x28 bytes, sets the size to 0 and frees the block)
@@ -681,29 +697,62 @@ void BSTArray::Destruct_140ceb420() {
   BSTArrayHeapAllocator_dtor(self);
 }
 
+namespace {
+struct ArrayElement_1411dc6f0 {
+    uint8_t unk00[0x48];
+    ~ArrayElement_1411dc6f0() {
+        BSPathingNode_dtor(this);
+    }
+};
+
+struct ArrayAllocator_1411dc6f0 {
+    ArrayElement_1411dc6f0* entries;
+    uint64_t capacity;
+
+    void Deallocate() {
+        BSTArrayHeapAllocator_Deallocate(this);
+    }
+    ~ArrayAllocator_1411dc6f0() {
+        BSTArrayHeapAllocator_dtor(this);
+    }
+};
+
+struct ArrayBase_1411dc6f0 {
+    uint32_t size;
+    ~ArrayBase_1411dc6f0() {
+        BSTArrayBase_dtor_e0ca0(this);
+    }
+};
+
+struct Array_1411dc6f0 : ArrayAllocator_1411dc6f0, ArrayBase_1411dc6f0 {
+    ~Array_1411dc6f0() {
+        ArrayElement_1411dc6f0* pData = entries;
+        if (pData) {
+            uint32_t uiCount = size;
+            if (uiCount) {
+                uint64_t n = uiCount;
+                do {
+                    pData->~ArrayElement_1411dc6f0();
+                    ++pData;
+                    --n;
+                } while (n);
+            }
+            Deallocate();
+            size = 0;
+        }
+    }
+};
+}
+
 // sub_1411dc6f0  name: BSTArray::~BSTArray  // src: GUESS (confidence: medium) (runs element dtor over each 0x48 entry, frees storage, zeroes size, then allocator teardown)
 // sub_1411dc6f0 -- destructor of a BSTArray of 0x48-byte elements {data@+0, size@+0x10}: run the element dtor
 // sub_141203e30 (AIProcess::Reset) over each, free the storage (BSTArrayBase::FreeBuffer = sub_140ce0ed0), zero the size, then tear down the allocator
 // bookkeeping (sub_140ce0ca0 on the size field, sub_140ce0f30 on the array).
-void BSTArray::Destruct_1411dc6f0() {
+// body: MUDCRAB (unmapped/support/BSTArray_11dc6f0.cpp)
+void BSTArray::Destruct_1411dc6f0() noexcept {
     SKD_FN(1411dc6f0);
-    clib::BSTArray<void>* arr /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
-  long long elem = (long long)arr->data;  // src: GUESS (high) first element, walked in 0x48 steps
-  unsigned* cnt = &arr->size;  // src: GUESS (high) size field at +0x10
-  if (elem != 0) {
-    if (*cnt != 0) {
-      unsigned long long remaining = *cnt;  // src: GUESS (medium) loop counter
-      do {
-        BSPathingNode_dtor((void*)elem);
-        elem = elem + 0x48;
-        remaining = remaining - 1;
-      } while (remaining != 0);
-    }
-    BSTArrayHeapAllocator_Deallocate(arr);
-    *cnt = 0;
-  }
-  BSTArrayBase_dtor_e0ca0(cnt);
-  BSTArrayHeapAllocator_dtor(arr);
+    Array_1411dc6f0* arr /* src: GUESS (medium) */ = (Array_1411dc6f0*)this;
+    arr->~Array_1411dc6f0();
 }
 
 // sub_1411de8a0  name: BSTArray::~BSTArray  // src: GUESS (confidence: high) (sets the size to 0 and frees the block of an array whose items need no destructor; the array destructors call it for items of 0x18 bytes)

@@ -172,8 +172,8 @@ extern "C" bool PlayerControls_IsPOVSwitchAllowed(void* p);  // 1407ae030
 struct PlayerCamera;
 extern "C" bool Actor_IsOnFlyingMount(Actor* self);  // 1406abb10
 extern "C" void PlayerCamera_ForceFirstPerson(PlayerCamera* self);  // 1408f8de0
-extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s);  // 140639b90
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s, unsigned flags);  // 140639b90
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" char DAT_1420cf010[];
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0

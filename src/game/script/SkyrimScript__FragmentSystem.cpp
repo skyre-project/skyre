@@ -196,45 +196,29 @@ struct InnerPtr {
 
 }
 namespace {
-// Struct_1409b2a80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1409b2a80_self {
+// Struct_1409b2a80_slot: one 0x38-byte table entry as its constructor fills it; src: SHAPE (a view, class not known)
+struct Struct_1409b2a80_slot {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    unsigned int unk0C;        // 0C  two 32-bit counters, start empty
+    unsigned int unk10;        // 10
+    unsigned int unk14;        // 14
+    void* unk18;               // 18  the entry's name
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned char _pad_38[0xC];
-    unsigned char unk44[0x8];           // 44
-    unsigned int unk4C;                 // 4C
-    void* unk50;                        // 50
-    unsigned char _pad_58[0x8];
-    unsigned long long unk60;           // 60
-    unsigned long long unk68;           // 68
-    unsigned char _pad_70[0xC];
-    unsigned char unk7C[0x8];           // 7C
-    unsigned int unk84;                 // 84
-    void* unk88;                        // 88
-    unsigned char _pad_90[0x8];
-    unsigned long long unk98;           // 98
-    unsigned long long unkA0;           // A0
-    unsigned char _pad_A8[0xC];
-    unsigned char unkB4[0x8];           // B4
-    unsigned int unkBC;                 // BC
-    void* unkC0;                        // C0
-    unsigned char _pad_C8[0x8];
-    unsigned long long unkD0;           // D0
-    unsigned long long unkD8;           // D8
-    unsigned char _pad_E0[0xC];
-    unsigned char unkEC[0x8];           // EC
-    unsigned int unkF4;                 // F4
-    void* unkF8;                        // F8
-    unsigned char _pad_100[0x8];
-    unsigned long long unk108;          // 108
-    unsigned long long unk110;          // 110
+    unsigned long long unk28;  // 28
+    unsigned long long unk30;  // 30
 };
-static_assert(sizeof(Struct_1409b2a80_self) == 0x118, "Struct_1409b2a80_self layout");
+static_assert(sizeof(Struct_1409b2a80_slot) == 0x38, "Struct_1409b2a80_slot layout");
+
+// sub_1409b2a80: one entry: the name is set first, then the counters and links start empty
+__forceinline void InitSlot_1409b2a80(char* base, void* name) {
+    Struct_1409b2a80_slot* slot = (Struct_1409b2a80_slot*)base;
+    slot->unk18 = name;
+    slot->unk0C = 0;
+    slot->unk10 = 0;
+    slot->unk14 = 0;
+    slot->unk28 = 0;
+    slot->unk30 = 0;
+}
 }
 extern "C" char DAT_1420bc9f4[];
 extern "C" char DAT_1420bc9f0[];
@@ -336,39 +320,15 @@ bool SkyrimScript__FragmentSystem::GetPerkEntryFragment(int key /* src: GUESS (m
 
 // sub_1409b2a80  name: SkyrimScript::FragmentSystem::SkyrimScriptContext  // src: GUESS (confidence: low) (writes five 0x38-stride vtable-style pointers and zeroes fields, returns self; looks like a construc)
 // sub_1409b2a80: initializes five 0x38-byte sub-entries on the object at rcx
+// body: MUDCRAB (unmapped/support/Owner9b2a80_9b2a80.cpp)
 void* SkyrimScript__FragmentSystem::SkyrimScriptContext() {
     SKD_FN(1409b2a80);
-    Struct_1409b2a80_self* self /* src: GUESS (high) */ = (Struct_1409b2a80_self*)this;
-    // Each sub-entry: vtable-like pointer at +0x00, then zeroed fields.
-    self->unk18 = g_SkyrimScriptContext_ctor_data_5;
-    (*(uint64_t*)&self->unk0C) = 0;
-    self->unk14 = 0;
-    self->unk28 = 0;
-    self->unk30 = 0;
-
-    self->unk50 = g_SkyrimScriptContext_ctor_data_4;
-    (*(uint64_t*)&self->unk44) = 0;
-    self->unk4C = 0;
-    self->unk60 = 0;
-    self->unk68 = 0;
-
-    self->unk88 = g_SkyrimScriptContext_ctor_data_3;
-    (*(uint64_t*)&self->unk7C) = 0;
-    self->unk84 = 0;
-    self->unk98 = 0;
-    self->unkA0 = 0;
-
-    self->unkC0 = g_SkyrimScriptContext_ctor_data_2;
-    (*(uint64_t*)&self->unkB4) = 0;
-    self->unkBC = 0;
-    self->unkD0 = 0;
-    self->unkD8 = 0;
-
-    self->unkF8 = g_SkyrimScriptContext_ctor_data;
-    (*(uint64_t*)&self->unkEC) = 0;
-    self->unkF4 = 0;
-    self->unk108 = 0;
-    self->unk110 = 0;
-
-    return self;  // src: GUESS (low)
+    char* base = (char*)this;
+    // five table entries of 0x38 bytes each, one after another
+    InitSlot_1409b2a80(base + 0x00, g_SkyrimScriptContext_ctor_data_5);
+    InitSlot_1409b2a80(base + 0x38, g_SkyrimScriptContext_ctor_data_4);
+    InitSlot_1409b2a80(base + 0x70, g_SkyrimScriptContext_ctor_data_3);
+    InitSlot_1409b2a80(base + 0xA8, g_SkyrimScriptContext_ctor_data_2);
+    InitSlot_1409b2a80(base + 0xE0, g_SkyrimScriptContext_ctor_data);
+    return this;
 }

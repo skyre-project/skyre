@@ -714,7 +714,7 @@ struct TempVar_140a2bb40 {
 }
 namespace {
 struct Guard_140a2bc50 {
-    unsigned long long d[4];
+    unsigned long long d[2];
     ~Guard_140a2bc50() { BSScript_Variable_Cleanup(reinterpret_cast<Variant*>(this)); }
 };
 }
@@ -2610,28 +2610,48 @@ char NativeFunction1::MarshallAndDispatch_BGSLocation_BGSLocation_ToBool(unsigne
     return 0;
 }
 
+namespace {
+// the script type tag: the raw word is cleared, then the type is set
+struct TypeTag_140a19080 {
+    union {
+        unsigned int type;
+        unsigned long long raw;
+    };
+    explicit TypeTag_140a19080(unsigned int a_type) {
+        raw = 0;
+        type = a_type;
+    }
+};
+// the Variant the result is built in; its destructor releases the copy
+struct Value_140a19080 {
+    TypeTag_140a19080 type;
+    unsigned long long value;
+    explicit Value_140a19080(TypeTag_140a19080 t) : type(t), value(0) {}
+    ~Value_140a19080() { BSScript_Variable_Cleanup((Variant*)this); }
+};
+}
+
 // sub_140a19080  name: BSScript::NativeFunction1<BGSLocation,bool,BGSLocationRefType *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_140a19080: resolves a virtual-dispatch result into a Variant via a1+0x50 callback (size 207)
+// body: MUDCRAB (bsscript/NativeFunction1_a19080.cpp)
 char NativeFunction1::InvokeBoolCallback(void* target /* src: GUESS (medium) */, void* context /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */, unsigned long long* dst /* src: GUESS (medium) */, unsigned long long* receiver__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* receiver = (BSScript__StackFrame*)receiver__p;
     SKD_FN(140a19080);
     typedef unsigned char (*Fn)(void*, unsigned int, void*, void*);
-    unsigned long long result[2];  // src: GUESS (low)
     unsigned int slotIndex = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)receiver->parent, (unsigned long long)(receiver));  // src: GUESS (low)
     void* callbackArg = ((void* (*)(void* a, unsigned int z, unsigned int v, void* b))BSScript_TypeTraits_BGSLocationRefType_GetFromStackFrame)(receiver, 0, slotIndex, context);  // src: GUESS (low)
     // callback pointer at +0x50 lies past the header's known layout
     Fn callback = (Fn)this->stub;  // src: GUESS (medium)
     BGSLocation* found = (BGSLocation*)((void* (*)(void* a, void* b))BSScript_TypeTraits_BGSLocation_ExtractFromVariable)(target, context);  // src: GUESS (low)
-    char handled = 0;  // src: GUESS (low)
-    if (found) {
-        result[0] = 5;
-        result[1] = callback(context, flags, found, callbackArg) != 0;
-        BSScript_Variable_Assign(dst, result);
-        // release the temporary Variant after copying it out
-        BSScript_Variable_Cleanup((Variant*)result);
-        handled = 1;
+    if (!found) {
+        return 0;
     }
-    return handled;  // src: GUESS (low)
+    unsigned char r = callback(context, flags, found, callbackArg);
+    TypeTag_140a19080 kind(5);
+    Value_140a19080 result(kind);
+    result.value = r != 0;
+    BSScript_Variable_Assign(dst, (unsigned long long*)&result);
+    return 1;
 }
 
 // sub_140a1a500  name: BSScript::NativeFunction1<BSScript::StaticFunctionTag,void,BSFixedString const & __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction1<BSScript::StaticFunctionTag,void,BSFixedString const & __ptr64>::`scalar deleting destructor', vtable sim 0.74)
@@ -2881,30 +2901,60 @@ NativeFunction1* NativeFunction1::DeletingDtor_BGSScene(unsigned int flags) {
     return this;
 }
 
+namespace {
+// TypeInfo::GetUnmangledRawType on the type word of a script value: builtin types as they are; a script class
+// counts as an object, or as an object array when its low bit is set.
+unsigned GetUnmangledRawType_140a1de20(const Variant_140a1de20* var) {
+    unsigned type = *(const unsigned*)&var->type;
+    if (type < 16)  // kArraysEnd
+        return type;
+    bool isArray = (type - 11u) <= 4u || (type & 1u) != 0;
+    return isArray ? 11u : 1u;  // kObjectArray, kObject
+}
+
+// UnpackArgument<std::uint32_t> for argument 0: the frame's first argument when it is an int, clamped at zero
+unsigned UnpackUInt_140a1de20(char** arStackFrame, unsigned page) {
+    if (((Struct_140a0f880_arStackFrame*)arStackFrame)->unk38 > 0) {
+        Variant_140a1de20* var = (Variant_140a1de20*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*arStackFrame, arStackFrame, nullptr, page);
+        int value = GetUnmangledRawType_140a1de20(var) == 3 ? *(int*)&var->val : 0;  // kInt
+        return value >= 0 ? (unsigned)value : 0u;
+    }
+    return 0u;
+}
+
+// a TypeInfo: the raw word is zero and only the type id is set
+struct TypeWord_140a1de20 {
+    unsigned long long raw;
+    explicit TypeWord_140a1de20(unsigned type) : raw(0) { *(unsigned*)&raw = type; }
+};
+
+// a bool script value: its type word is copied from a TypeWord, the value is set after
+struct BoolValue_140a1de20 {
+    TypeWord_140a1de20 type;
+    unsigned long long value;
+    explicit BoolValue_140a1de20(const TypeWord_140a1de20& t) : type(t), value(0) {}
+    __forceinline ~BoolValue_140a1de20() { BSScript_Variable_Cleanup((Variant*)this); }
+};
+}
+
 // sub_140a1de20  name: BSScript::NativeFunction1<BGSScene,bool,unsigned int>::MarshallAndDispatch  // src: COMMONLIB (NativeFunctionBase vtable slot 0x16: bool MarshallAndDispatch(Variable& a_baseValue, VirtualMachine& a_vm, VMStackID a_stackID, Variable& a_resultValue, const StackFrame& a_frame) const; class from the RTTI of vtbl_14199cb40)
 // Unpacks argument 0 as a UInt32, resolves the BGSScene base (sub_140a1da80), calls the native at +0x50 and packs
 // its bool result. Returns false when the base does not resolve.
+// body: MUDCRAB (bsscript/NativeFunction1_a1de20.cpp)
 bool NativeFunction1::MarshallAndDispatch_BGSScene(unsigned* arSelf /* name src: FO4_PDB */, char* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, char** arStackFrame /* name src: FO4_PDB */) {
     SKD_FN(140a1de20);
     unsigned first = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*arStackFrame, (unsigned long long)arStackFrame);  // src: GUESS (medium)
-    unsigned arg0;  // src: GUESS (medium)
-    if (((Struct_140a0f880_arStackFrame*)arStackFrame)->unk38 > 0)
-        arg0 = VarUInt_140a1de20((Variant_140a1de20*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*arStackFrame, arStackFrame, nullptr, first));
-    else
-        arg0 = 0;
+    unsigned arg0 = UnpackUInt_140a1de20(arStackFrame, first);  // src: GUESS (medium)
     typedef bool (*Callback)(char*, unsigned, long long, unsigned);  // src: GUESS (medium)
     Callback cb = (Callback)this->stub;  // src: GUESS (medium)
     long long obj = BSScript_TypeTraits_BGSScene_ExtractFromVariable(arSelf, arVM);  // src: GUESS (medium)
     if (!obj)
         return false;
     bool r = cb(arVM, auiStackID, obj, arg0);  // src: GUESS (medium)
-    {
-        TempVar_140a1de20 tmp;  // src: GUESS (medium)
-        tmp.v.type = 0;
-        *(unsigned*)&tmp.v.type = 5;
-        tmp.v.val = r != 0;
-        BSScript_Variable_Assign(arRetVal, &tmp.v.type);
-    }
+    TypeWord_140a1de20 kind(5);  // kBool
+    BoolValue_140a1de20 result(kind);
+    result.value = r ? 1u : 0u;
+    BSScript_Variable_Assign(arRetVal, &result.type.raw);
     return true;
 }
 
@@ -3325,24 +3375,39 @@ bool NativeFunction1::MarshallAndDispatch_Global_UInt_ToUInt(unsigned* arSelf /*
     return true;
 }
 
+namespace {
+// the 8-byte word of a script value: the low dword is the type id, or the bits of a float result
+union Word_140a2bc50 {
+    unsigned long long q;
+    unsigned d;
+    float f;
+};
+}
+
 // sub_140a2bc50  name: BSScript::NativeFunction1<BSScript::StaticFunctionTag,float,BSFixedString const &>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_140a2bc50: evaluates a float-returning vfunc on a1 with a derived object, packs the float into a Variant and forwards it to sub_141491b00; returns true.
+// body: MUDCRAB (bsscript/NativeFunction1_a2bc50.cpp)
 char NativeFunction1::MarshallAndDispatch_140a2bc50(void* unusedA2 /* src: GUESS (low) */, void* target /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, void* dst /* src: GUESS (high) */, void* src__p /* src: GUESS (medium) */) {
+    typedef float (*Callback)(void*, unsigned, int, void*);
     BSScript__StackFrame* src = (BSScript__StackFrame*)src__p;
     SKD_FN(140a2bc50);
     Guard_140a2bc50 g;  // src: GUESS (low) -- scratch Variant, cleared on scope exit
     unsigned slot = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)src->parent, (unsigned long long)src);  // src: GUESS (low)
     void* value;  // src: GUESS (medium)
-    if (src->size) {
+    if (src->size > 0) {
         Variant* handle = reinterpret_cast<Variant*>(BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)src->parent, src, 0, slot));  // src: GUESS (low) [retyped handle -> Variant: GUESS (confidence: low), read off the code]
         value = sub_141490600(handle);
     } else {
         value = InputEvent_QUserEvent_7eed0();
     }
-    float result = (*(FunctionPointer<float(void*, unsigned, int, void*)>*)(&this->stub))(target, index, 0, value);  // src: GUESS (medium)
-    unsigned resultBits = *(unsigned*)&result;  // src: GUESS (medium)
-    g.d[0] = 4;
-    g.d[1] = resultBits;
+    Callback callback = (Callback)this->stub;
+    float result = callback(target, index, 0, value);  // src: GUESS (medium)
+    Word_140a2bc50 word;
+    word.q = 0;
+    word.d = 4;
+    g.d[0] = word.q;
+    word.f = result;
+    g.d[1] = word.d;
     BSScript_Variable_Assign((unsigned long long*)dst, g.d);
     return 1;
 }

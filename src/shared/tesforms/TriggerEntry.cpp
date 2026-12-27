@@ -34,7 +34,7 @@ extern "C" void TESObjectREFR_SetExtraValueType0D_ExtraList(char* a, char* b);  
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" char TriggerEntry_HandleCollidableInTrigger(char* a1, char* a2, char** a3);  // 140406d80
 extern "C" __int64 sub_1404072e0(Struct_1404066c0* a1);
-extern "C" void** BSTArrayBase_dtor_086e0(void* a1);  // 1404086e0
+extern "C" void BSTArrayBase_dtor_086e0(void* a1);  // 1404086e0
 extern "C" void BSTEventSource_SendEvent_09240(void* a1, void* a2);  // 140409240
 extern "C" void sub_140409900(void* a1, char** a2, char** a3);
 extern "C" __int64 Actor_HandleMustStopTrigger(__int64 a1);  // 1406d70b0

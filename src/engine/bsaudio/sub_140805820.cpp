@@ -7,17 +7,14 @@ struct BSISoundDescriptor;
 extern "C" bool BSSoundHandle_IsValid(void* self);  // 140cc9730
 struct Obj140ccb320;
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
-extern "C" bool BSAudioManager_GetSoundHandle(BSAudioManager* self, void* out, const BSISoundDescriptor* obj, unsigned int flags);
+extern "C" void BSAudioManager_GetSoundHandle(BSAudioManager* self, void* out, const BSISoundDescriptor* obj, unsigned int flags);
 
-extern "C" bool sub_140805820(int* handle /* src: GUESS (medium) */, BGSSoundDescriptorForm* request /* src: GUESS (medium) */) {
-    bool result;  // src: GUESS (low)
+// body: MUDCRAB (unmapped/support/Obj805820.cpp)
+extern "C" void sub_140805820(int* handle /* src: GUESS (medium) */, BGSSoundDescriptorForm* request /* src: GUESS (medium) */) {
     if (request) {
         if (!BSSoundHandle_IsValid(handle)) {
-            BSAudio* audioManager = (BSAudio*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
-            // request + 0x20 is the sub-object passed on to the manager
-            result = BSAudioManager_GetSoundHandle((BSAudioManager*)audioManager, handle, &static_cast<BSISoundDescriptor&>(*request), 0);
-            return result;
+            // the manager is fetched first and passed as the first argument; request + 0x20 is the sub-object passed on
+            BSAudioManager_GetSoundHandle((BSAudioManager*)BSAudioManager_GetSingleton_ca610(), handle, &static_cast<BSISoundDescriptor&>(*request), 0);  // src: GUESS (medium)
         }
     }
-    return result;
 }

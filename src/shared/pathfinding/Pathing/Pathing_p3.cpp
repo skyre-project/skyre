@@ -811,7 +811,7 @@ namespace {
 }
 extern "C" char* BSPathing_dtor_b90c0(void* a);
 extern "C" void BSPathingRequest_KillSDM();
-extern "C" long long BSTArray_dtor_de820(void* a);
+extern "C" void BSTArray_dtor_de820(void* a);
 extern "C" void Pathing_ClearEntries(void* a);
 extern "C" void MovementManager_dtor(void* a);
 extern "C" char DAT_1418dbc10[];

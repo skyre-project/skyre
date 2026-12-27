@@ -9,6 +9,13 @@ struct Struct_141294730_owned {
     void* unk10;  // 10
 };
 static_assert(sizeof(Struct_141294730_owned) == 0x18, "Struct_141294730_owned layout");
+
+// Callable_141294730: the function object at completionCallback; its target pointer sits after 7 storage words
+struct Callable_141294730 {
+    void* storage[7];  // 00
+    void** target;     // 38
+};
+static_assert(sizeof(Callable_141294730) == 0x40, "Callable_141294730 layout");
 }
 
 // Opaque_141294730_owned: an object the code only passes on; src: SHAPE (class not known)
@@ -19,6 +26,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" long long BSPlatform_BSAsyncRequestBase_dtor_b2090(void* p);  // 1412b2090
 
 // Teardown of marketplaceStreamRequest: vtable reset, release owned objects, optional free.
+// body: MUDCRAB (unmapped/support/BSBNETFile_1294730.cpp)
 extern "C" BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest* sub_141294730(BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest* self /* src: GUESS (high) */, unsigned flags /* src: GUESS (medium) */) {
     Opaque_141294730_owned* owned = (Opaque_141294730_owned*)((void**)self)[0x11];  // src: GUESS (medium)
     *((void**)self) = BSPlatform_marketplaceDownload_marketplaceModStream_marketplaceStreamRequest_vftable;
@@ -27,11 +35,13 @@ extern "C" BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__ma
         FreeBlockAndNull(&((Struct_141294730_owned*)owned)->unk10);
         operator_delete_sized(owned, 0x28);
     }
-    void** child = (void**)((void**)self)[0x10];  // src: GUESS (medium)
+    // the function object in completionCallback: its target is released in place, then cleared
+    Callable_141294730* callable = (Callable_141294730*)self->completionCallback;  // src: GUESS (medium)
+    void** child = callable->target;
     if (child) {
-        bool keepChild = child != (void**)self + 9;  // src: GUESS (low)
+        bool keepChild = child != (void**)callable;  // src: GUESS (low)
         (*(void (**)(void*, bool))(*(char**)child + 0x20))(child, keepChild);
-        ((void**)self)[0x10] = 0;
+        callable->target = 0;
     }
     BSPlatform_BSAsyncRequestBase_dtor_b2090(self);  // base-class dtor runs last, after members are released
     if (freeSelf & 1)

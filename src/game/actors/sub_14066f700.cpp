@@ -7,11 +7,17 @@
 struct Opaque_14066f700_ctx;
 extern "C" long long TESIdleManager_GetIdleToPlay_b9040(void*, BGSActionData*);  // 1403b9040
 extern "C" void* DAT_1421a05f0;
-extern "C" unsigned long long sub_14066f700(Opaque_14066f700_ctx* ctx /* src: GUESS (low) */, BGSActionData* self /* src: GUESS (high) */) {
-    char* eventName = self->animEvent.data;  // src: GUESS (medium)
-    if (eventName != 0 && *eventName != 0) return 1;
-    // Fallback lookup; a miss marks the result as -1 for the caller.
-    long long lookupResult = TESIdleManager_GetIdleToPlay_b9040(TESIdleManager_pInstance, self);  // src: GUESS (medium)
-    if (lookupResult == 0) self->result = -1;
-    return lookupResult != 0;
+// body: MUDCRAB (unmapped/support/Finder_66f700.cpp)
+extern "C" bool sub_14066f700(Opaque_14066f700_ctx* ctx /* src: GUESS (low) */, BGSActionData* self /* src: GUESS (high) */) {
+    // a non-empty animEvent always validates
+    bool found = self->animEvent.data && *self->animEvent.data;
+    if (!found) {
+        // Fallback lookup; a miss marks the result as -1 for the caller.
+        long long entry = TESIdleManager_GetIdleToPlay_b9040(TESIdleManager_pInstance, self);  // src: GUESS (medium)
+        found = entry != 0;
+        if (!entry) {
+            self->result = -1;
+        }
+    }
+    return found;
 }

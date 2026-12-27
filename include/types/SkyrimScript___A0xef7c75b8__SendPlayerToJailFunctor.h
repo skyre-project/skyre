@@ -26,7 +26,7 @@ struct SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor {
     SKD_METHOD unsigned long long* Faction_SendPlayerToJail(unsigned long long* dst /* src: GUESS (medium) */); // sub_140a347b0
     SKD_METHOD char sub_140a34870(BSMemStorage* sink /* src: GUESS (low) */); // sub_140a34870
     SKD_METHOD char sub_140a34920(BSMemStorage* other /* src: GUESS (low) */); // sub_140a34920
-    SKD_METHOD SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor* Destruct_140a35ee0(char flags /* src: GUESS (medium) */); // sub_140a35ee0
+    SKD_METHOD SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor* Destruct_140a35ee0(unsigned int flags /* src: GUESS (medium) */); // sub_140a35ee0
 };
 
 static_assert(sizeof(SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor) == 0x20, "SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor layout");

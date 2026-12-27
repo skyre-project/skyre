@@ -51,8 +51,8 @@ extern "C" char DAT_1418cdf28[];
 extern "C" char DAT_1418c6910[];
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-extern "C" void* sub_140449860(void);
-extern "C" unsigned long long sub_140461a70(char* self, u64* keyPtr);
+extern "C" void* sub_140449860(void) throw(...);
+extern "C" unsigned long long sub_140461a70(char* self, u64* keyPtr) throw(...);
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 namespace {
@@ -176,21 +176,35 @@ void BGSProcedureLockUnlockExecState::LoadGame(BGSLoadGameBuffer* stream /* src:
     stream->LoadDataEndian(&this->done, 1);
 }
 
+namespace {
+// the base part of the destructor, run when the scope of the held state ends: the held pointer is cleared and the vtable becomes the base's
+struct HeldStateScope_140477940 {
+    BGSProcedureLockUnlockExecState* owner;
+    explicit HeldStateScope_140477940(BGSProcedureLockUnlockExecState* o) : owner(o) {}
+    ~HeldStateScope_140477940() {
+        owner->location = nullptr;
+        *(char**)owner = IProcedureTreeExecState_vftable;
+    }
+};
+}
+
 // sub_140477940  name: BGSProcedureLockUnlockExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureLockUnlockExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureLockUnlockExecState)
 // sub_140477940: BGSProcedureLockUnlockExecState dtor (vtable reset, optional sized free when a2&1)
-unsigned long long* BGSProcedureLockUnlockExecState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim/ai/BGSProcedureLockUnlockExecState_477940.cpp)
+unsigned long long* BGSProcedureLockUnlockExecState::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140477940);
     *(char**)this = BGSProcedureLockUnlockExecState_vftable;
-    IAIWorldLocation* held = (IAIWorldLocation*)(unsigned long long)this->location;  // src: GUESS (medium) pointer at +8, released below
-    if (held) {
-        Opaque_140477940_key* key = (Opaque_140477940_key*)((unsigned long long (*)(void*))(*(IAIWorldLocation_vtbl**)held)->QType)(held);  // src: GUESS (low) vtable slot 0x98 result
-        Opaque_140477940_mgr* mgr = (Opaque_140477940_mgr*)sub_140449860();  // src: GUESS (low) manager lookup
-        BSTDerivedCreator* entry = (BSTDerivedCreator*)sub_140461a70((char*)mgr, (unsigned long long*)key);  // src: GUESS (low) lookup by key
-        if (entry)
-            entry->Destroy(held);
+    {
+        // the held state is given back while this scope is open; its end clears the pointer and sets the base vtable
+        HeldStateScope_140477940 scope(this);
+        IAIWorldLocation* held = (IAIWorldLocation*)this->location;  // src: GUESS (medium) pointer at +8
+        if (held) {
+            Opaque_140477940_key* key = (Opaque_140477940_key*)((unsigned long long (*)(void*))(*(IAIWorldLocation_vtbl**)held)->QType)(held);  // src: GUESS (low) vtable slot 0x98 result
+            BSTDerivedCreator* entry = (BSTDerivedCreator*)sub_140461a70((char*)(Opaque_140477940_mgr*)sub_140449860(), (unsigned long long*)key);  // src: GUESS (low) manager lookup, then lookup by key
+            if (entry)
+                entry->Destroy(held);
+        }
     }
-    this->location = nullptr;
-    *(char**)this = IProcedureTreeExecState_vftable;
     if (flags & 1)
         operator_delete_sized(this, 0x18u);
     return ((unsigned long long*)this);

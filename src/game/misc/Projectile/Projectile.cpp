@@ -1724,7 +1724,7 @@ extern "C" bool Actor_IsKnockedDown(char* a);  // 140687a20
 extern "C" bool sub_1406c8a60(Actor* a);
 extern "C" void AIProcess_UpdateMuzzleFlash(TESForm* param_1, long long param_2);  // 1407f6360
 extern "C" void Projectile_AimProjectile(char* self);  // 1407ffec0
-extern "C" bool SetupActiveSound(int* a1, char* a2);  // 140805820
+extern "C" void SetupActiveSound(int* a1, char* a2);  // 140805820
 extern "C" void CombatThreatMap_AddThreat_64600(char* self, char* obj);  // 140864600
 extern "C" bool BSSoundHandle_Play(int* self);  // 140cc95d0
 extern "C" void BSSoundHandle_SetObjectToFollow(int* p, void* q);  // 140cc9bb0

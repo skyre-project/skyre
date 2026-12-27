@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1410bb9c0_prism) == 0x28, "Struct_1410bb9c0_prism la
 }
 extern "C" char DAT_141a8fcb8[];
 extern "C" int DAT_143338a10;
-extern "C" void* bhkConstraint_dtor_91830(bhkConstraint* self);  // 141091830
+extern "C" void* bhkConstraint_dtor_91830(bhkConstraint* self) throw(...);  // 141091830
 extern "C" unsigned DAT_14369a278;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -76,7 +76,7 @@ struct TagScope_1410bbab0 {
     ~TagScope_1410bbab0() { *slot = old; }
 };
 }
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 namespace {
 struct TagScope_1410bb7f0 {
@@ -184,15 +184,28 @@ void bhkWheelConstraint::KillCinfo(bool releaseRef /* src: GUESS (medium) */) {
     }
 }
 
+namespace {
+// the destructor of bhkWheelConstraint, inlined into the deleting destructor: vptr, Kill, count; the base destructor runs after it
+struct DtorBase1410bbca0 {
+    ~DtorBase1410bbca0() {
+        bhkConstraint_dtor_91830((bhkConstraint*)this);
+    }
+};
+struct DtorBody1410bbca0 : DtorBase1410bbca0 {
+    ~DtorBody1410bbca0() {
+        (*(void**)this) = bhkWheelConstraint_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --g_bhkWheelConstraint_count;
+    }
+};
+}
+
 // sub_1410bbca0  name: bhkWheelConstraint::~bhkWheelConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkWheelConstraint, by order between named slots)
-bhkWheelConstraint* bhkWheelConstraint::DeletingDtor(int deleteFlags /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/BhkWheelConstraint_10bbca0.cpp)
+bhkWheelConstraint* bhkWheelConstraint::DeletingDtor(int deleteFlags /* src: GUESS (high) */) noexcept {
     SKD_FN(1410bbca0);
-    char freeMemFlag = deleteFlags;  // src: GUESS (medium) bit 0 = free storage
-    (*(void**)this) = bhkWheelConstraint_vftable;
-    this->bhkSerializable::Kill();
-    --g_bhkWheelConstraint_count;
-    bhkConstraint_dtor_91830(this);
-    if ((freeMemFlag & 1) != 0)
+    ((DtorBody1410bbca0*)this)->~DtorBody1410bbca0();
+    if ((deleteFlags & 1) != 0)
         operator_delete_sized(this, 0x20);
     return this;
 }

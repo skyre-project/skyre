@@ -10,39 +10,30 @@ extern "C" __declspec(thread) int boot_tls2a08;  // _Init_thread_epoch
 extern "C" char DAT_141954448[];
 extern "C" char DAT_1419549a8[];
 
-extern "C" unsigned GetCombatPathDestinationNoneID(void);  // 1408a7cc0
-extern "C" unsigned CombatPathingGoalPolicySearch_GetClassType(void);  // 1408cfa70
-extern "C" unsigned BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" unsigned CombatNavmeshSearch_GetSearchPolicy(void);  // 140861130
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
+extern "C" unsigned GetCombatPathDestinationNoneID(void) throw(...);  // 1408a7cc0
+extern "C" unsigned CombatPathingGoalPolicySearch_GetClassType(void) throw(...);  // 1408cfa70
+extern "C" unsigned BSCRC32_Hash(const char* s) throw(...);  // 140854f50
+extern "C" unsigned CombatNavmeshSearch_GetSearchPolicy(void) throw(...);  // 140861130
+extern "C" void crt_Init_thread_footer(int* guard) throw(...);  // 1415a7cac
+extern "C" void crt_Init_thread_header(int* guard) throw(...);  // 1415a7d0c
 
-extern "C" unsigned sub_1408cf710(void) {
-    try {
-        int* epoch = &boot_tls2a08;  // src: GUESS (medium) thread-local init epoch pointer
-        // Fast path: static already initialised for this epoch.
-        if (CombatPathT_GetObjectType_cf710_guard <= *epoch)
-            return (unsigned)g_CombatPathT_GetObjectType_cf710_int;
-        crt_Init_thread_header(&CombatPathT_GetObjectType_cf710_guard);
-        if (CombatPathT_GetObjectType_cf710_guard != -1)
-            return (unsigned)g_CombatPathT_GetObjectType_cf710_int;
-        // Nested function-local static providing the inner term.
-        if (CombatPathT_GetObjectType_cf710_guard_2 > *epoch) {
-            crt_Init_thread_header(&CombatPathT_GetObjectType_cf710_guard_2);
-            if (CombatPathT_GetObjectType_cf710_guard_2 == -1) {
-                unsigned innerHash = BSCRC32_Hash(str_CombatPathRequestHover);  // src: GUESS (medium) hash of "CombatPathRequestHover"
-                innerHash ^= CombatPathingGoalPolicySearch_GetClassType();
-                CombatPathT_GetObjectType_cf710_static_int = (int)(innerHash ^ CombatNavmeshSearch_GetSearchPolicy());
-                crt_Init_thread_footer(&CombatPathT_GetObjectType_cf710_guard_2);
-            }
-        }
-        unsigned inner = (unsigned)CombatPathT_GetObjectType_cf710_static_int;  // src: GUESS (medium) cached inner term
-        unsigned pathHash = BSCRC32_Hash(str_CombatPathT);  // src: GUESS (medium) hash of "CombatPathT"
-        pathHash ^= GetCombatPathDestinationNoneID();
-        g_CombatPathT_GetObjectType_cf710_int = (int)(pathHash ^ inner);
-        crt_Init_thread_footer(&CombatPathT_GetObjectType_cf710_guard);
-        return (unsigned)g_CombatPathT_GetObjectType_cf710_int;
-    } catch (...) {
-        throw;
-    }
+namespace {
+// the inner term, computed once from the hover type name, the class id and the search policy id
+unsigned ParentNameHash_1408cf710() {
+    static const unsigned hash = BSCRC32_Hash(str_CombatPathRequestHover) ^ CombatPathingGoalPolicySearch_GetClassType() ^ CombatNavmeshSearch_GetSearchPolicy();  // src: GUESS (medium) hash of "CombatPathRequestHover"
+    return hash;
+}
+// mixes the shared name, the destination id and the inner term
+inline unsigned CombatTypeId_1408cf710(unsigned nameHash) {
+    unsigned id = BSCRC32_Hash(str_CombatPathT);  // src: GUESS (medium) hash of "CombatPathT"
+    id ^= GetCombatPathDestinationNoneID();
+    return id ^ nameHash;
+}
+}
+
+// body: MUDCRAB (skyrim/ai/combat/FreeFunction_8a7a60.cpp)
+extern "C" unsigned sub_1408cf710(void) throw(...) {
+    // the id, computed once; the inner term is evaluated first as the argument
+    static const unsigned id = CombatTypeId_1408cf710(ParentNameHash_1408cf710());
+    return id;
 }

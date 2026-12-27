@@ -40,8 +40,8 @@ extern "C" void PackageTarget_InitItem(void* a, TESForm* b);  // 1404a5ec0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420df648[];
-extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other);  // 140639b00
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" void PackageTarget_SaveGame(void* p, BGSSaveGameBuffer* s);  // 1404a6380
 typedef long long (*F00)(char*, const void*, unsigned, int);
 typedef void (*F0B)(char*, unsigned long long, int);

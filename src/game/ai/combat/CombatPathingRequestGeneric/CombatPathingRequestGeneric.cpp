@@ -533,7 +533,7 @@ extern "C" void CombatPathingGoalPolicyRetreat_LoadGame(void* a1, BGSLoadGameBuf
 extern "C" void CombatPathingGoalPolicyRetreat_SaveGame(void* sub, BGSSaveGameBuffer* a2);  // 1408ee6e0
 extern "C" unsigned CombatPathingGoalPolicyFindAttackLocation_GetClassType(void);  // 1408928e0
 extern "C" void CombatNavmeshSearch_GetGoalPolicy(void* a, void* b);  // 14088f1d0
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 typedef void (*Put5)(void*, const void*, unsigned, unsigned, unsigned);
 extern "C" void sub_14088f140(void* p, BGSLoadGameBuffer* q);
 extern "C" void CombatPathingGoalPolicyFindAttackLocation_dtor(void* p);  // 140891cd0

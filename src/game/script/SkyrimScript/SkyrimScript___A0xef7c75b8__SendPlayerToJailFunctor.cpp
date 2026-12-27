@@ -103,7 +103,7 @@ char SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor::sub_140a34920(BSMemSto
 }
 
 // sub_140a35ee0  name: SkyrimScript::`anonymous namespace'::SendPlayerToJailFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
-SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor* SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor::Destruct_140a35ee0(char flags /* src: GUESS (medium) */) {
+SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor* SkyrimScript___A0xef7c75b8__SendPlayerToJailFunctor::Destruct_140a35ee0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a35ee0);
     Struct_140a35ee0_refObj* refObj = (Struct_140a35ee0_refObj*)this->vm;  // src: GUESS (medium)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)

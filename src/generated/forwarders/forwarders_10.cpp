@@ -182,7 +182,7 @@ extern "C" char sub_1405082e0(void*);
 extern "C" void sub_14050b050(void*);
 extern "C" char sub_14050e440(void*);
 extern "C" char sub_140513df0(void*);
-extern "C" char sub_14051f400(void*);
+extern "C" void sub_14051f400(void*);
 extern "C" void sub_1405278b0(void*);
 extern "C" void sub_1405350d0();
 extern "C" char sub_140536120(void*);
@@ -582,7 +582,7 @@ extern "C" char sub_140508540(char* a) { return sub_1405082e0(a + 0xd0); }
 extern "C" void sub_14050b540(void* a) { sub_14050b050(a); }
 extern "C" char sub_14050e6a0(char* a) { return sub_14050e440(a + 0xd0); }
 extern "C" char sub_140514050(char* a) { return sub_140513df0(a + 0xd0); }
-extern "C" char sub_14051f650(char* a) { return sub_14051f400(a + 0xd0); }
+extern "C" void sub_14051f650(char* a) { return sub_14051f400(a + 0xd0); }
 extern "C" void sub_140527960(void* a) { sub_1405278b0(a); }
 extern "C" long long sub_140533b50(char* a) { return sub_140293b10(a + 0x8); }
 extern "C" void sub_140533b60(char* a) { ((void(*)(char*))sub_14010d6a0)(a + 0x10); }

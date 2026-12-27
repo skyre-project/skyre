@@ -27,7 +27,7 @@ struct SkyrimScript___A0xa72c052e__EnableFunctor {
     SKD_METHOD unsigned long long* LatentEnableWhenReady(unsigned long long* out /* src: GUESS (medium) */); // sub_140a427a0
     SKD_METHOD char sub_140a42900(BSMemStorage* writer /* src: GUESS (low) */); // sub_140a42900
     SKD_METHOD unsigned int sub_140a429b0(BSMemStorage* stream /* src: GUESS (medium) */, unsigned int mode /* src: GUESS (low) */); // sub_140a429b0
-    SKD_METHOD SkyrimScript___A0xa72c052e__EnableFunctor* Destruct_140a50330(char flags /* src: GUESS (medium) */); // sub_140a50330
+    SKD_METHOD SkyrimScript___A0xa72c052e__EnableFunctor* Destruct_140a50330(unsigned int flags /* src: GUESS (medium) */); // sub_140a50330
 };
 
 static_assert(sizeof(SkyrimScript___A0xa72c052e__EnableFunctor) == 0x28, "SkyrimScript___A0xa72c052e__EnableFunctor layout");

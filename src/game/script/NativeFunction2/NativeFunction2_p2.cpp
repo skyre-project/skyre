@@ -26,7 +26,7 @@ extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long 
 struct Struct_14149c7d0;
 extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, void* b, unsigned idx) throw(...);  // 14149e860
 extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr) throw(...);  // 14149e7f0
-extern "C" long long BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(int* a, void* b);  // 1409fdef0
+extern "C" long long BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(int* a, void* b) throw(...);  // 1409fdef0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -144,17 +144,17 @@ unsigned int NativeFunction2::MarshallAndDispatch_ActiveEffect_TESObjectREFRStri
 
 // sub_1409feb00  name: BSScript::NativeFunction2<ActiveEffect,bool,TESObjectREFR *,BSFixedString const &>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_1409feb00: dispatches a callback via obj+0x50 with a guarded Variant result; returns 1 if the lookup succeeded.
-char NativeFunction2::MarshallAndDispatch_ActiveEffect_TESObjectREFRString_ToBool(int* lookupKey /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, unsigned long long* outResult /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
+char NativeFunction2::MarshallAndDispatch_ActiveEffect_TESObjectREFRString_ToBool(int* lookupKey /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, unsigned long long* outResult /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) throw(...) {
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(1409feb00);
     unsigned int slot = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)(frame));  // src: GUESS (low)
     unsigned long long frameValue = ((unsigned long long (*)(void*, unsigned int, unsigned int, void*))sub_1409fdfd0)(frame, 0, slot, ctx);  // src: GUESS (low)
     void* callArg;  // src: GUESS (low)
-    if (frame->size <= 1u) {
-        callArg = InputEvent_QUserEvent_7eed0();
-    } else {
+    if (frame->size > 1u) {
         Variant* var = (Variant*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, (void*)1, slot);  // src: GUESS (low) [retyped var -> Variant: GUESS (confidence: low), read off the code]
         callArg = sub_141490600(var);
+    } else {
+        callArg = InputEvent_QUserEvent_7eed0();
     }
     CbFn callback = (CbFn)this->stub;  // src: GUESS (medium)
     unsigned long long found = ((unsigned long long (*)(void* a, void* b))BSScript_TypeTraits_ActiveEffect_ExtractFromVariable)(lookupKey, ctx);  // src: GUESS (low)
@@ -162,7 +162,9 @@ char NativeFunction2::MarshallAndDispatch_ActiveEffect_TESObjectREFRString_ToBoo
     if (found) {
         Guard g;  // src: GUESS (low) RAII guard; clears the Variant on scope exit
         unsigned char cbResult = callback(ctx, flags, found, frameValue, callArg);  // src: GUESS (low)
-        g.d[0] = 5;
+        unsigned long long type = 0;  // the variable's type word: 5 is bool
+        *(unsigned*)&type = 5;
+        g.d[0] = type;
         g.d[1] = (cbResult != 0);
         BSScript_Variable_Assign(outResult, g.d);
         ok = 1;

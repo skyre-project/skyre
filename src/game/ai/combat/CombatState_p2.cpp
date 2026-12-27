@@ -222,7 +222,7 @@ struct Obj {
 }
 // sub_140855b10 -- destructor body: free the BSTArray at +0x80 (count at +0x90), then tail into the
 // base-part destructor at +0x50.
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* buffer /* src: GUESS (medium) */);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* buffer /* src: GUESS (medium) */) throw(...);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* count /* src: GUESS (low) */);  // 140ce0ca0
 namespace {
 // Struct_140855b90_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -887,19 +887,50 @@ void* CombatState::Construct_140855990(void* parent__p) {
     return self;
 }
 
+namespace {
+// the count part of the array at +0x90: destroyed through the array-count base destructor
+struct CountPart140855b10 {
+    unsigned int value;
+    ~CountPart140855b10() { BSTArrayBase_dtor_e0ca0(this); }
+};
+// the storage part of the array at +0x80: destroyed through the heap allocator destructor
+struct StoragePart140855b10 {
+    void* entries;
+    unsigned long long reserved;
+    ~StoragePart140855b10() { BSTArrayHeapAllocator_dtor(this); }
+};
+// the array at +0x80: a held block is freed and the count reset, then the count part and the storage part are destroyed in that order
+struct ArrayPart140855b10 {
+    StoragePart140855b10 storage;
+    CountPart140855b10 count;
+    ~ArrayPart140855b10() throw(...) {
+        if (storage.entries) {
+            BSTArrayHeapAllocator_Deallocate(this);
+            count.value = 0;
+        }
+    }
+};
+// the base part at +0x50: destroyed through the release of its ref-counted entries
+struct BaseRelease140855b10 {
+    unsigned char reserved[0x30];
+    ~BaseRelease140855b10() { ReleaseRefCountedEntries_57e10(this); }
+};
+// the whole object: members are destroyed in reverse order, so the array goes first, then the base part
+struct State140855b10 {
+    unsigned char prefix[0x50];
+    BaseRelease140855b10 base;
+    ArrayPart140855b10 array;
+    ~State140855b10() throw(...) {}
+};
+}
+
 // sub_140855b10  name: CombatState::~CombatState  // src: FO4_PDB (??1CombatState@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.1, gap 3.5)
 // sub_140855b10 -- destructor body: free the BSTArray at +0x80 (count at +0x90), then tail into the
 // base-part destructor at +0x50.
-void CombatState::Destruct_140855b10() {
+// body: MUDCRAB (unmapped/support/FreeFunction_855b10.cpp)
+void CombatState::Destruct_140855b10() noexcept {
     SKD_FN(140855b10);
-    CombatState* self = (CombatState*)this;
-    if ((*(long long*)&self->unreachableLocations.data) != 0) {
-        BSTArrayHeapAllocator_Deallocate(&(*(long long*)&self->unreachableLocations.data));
-        self->unreachableLocations.size = 0;
-    }
-    BSTArrayBase_dtor_e0ca0(&self->unreachableLocations.size);
-    ((void (*)(void* array /* src: GUESS (low) */))BSTArrayHeapAllocator_dtor)(&(*(long long*)&self->unreachableLocations.data));
-    ((void (*)(void* base /* src: GUESS (low) */))ReleaseRefCountedEntries_57e10)(&self->anticipatedThreatArray);
+    ((State140855b10*)this)->~State140855b10();
 }
 
 // sub_140855b90  name: CombatState::DoInitialUpdate  // src: FO4_PDB (?DoInitialUpdate@CombatState@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.7, 9.7 above the next one)

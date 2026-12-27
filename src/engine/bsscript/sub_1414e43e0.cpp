@@ -1,105 +1,96 @@
 // name: BSTScrapHashTable::Resize  // src: GUESS (confidence: medium) (grows capacity by doubling, reallocs via ScrapHeap, reinserts old entries with free-list chaining)
 // Rebuilds/rehashes a 24-byte-entry hash table (key, value, next) into a freshly allocated bucket array.
 #include "types/_nested.h"
+#include <cstring>
 struct ScrapHeap;
 typedef unsigned long long u64;
 // sub_140cdf660 = ScrapHeap::Allocate, sub_140cdfc60 = ScrapHeap::Deallocate, sub_140ce25f0 = CRC32Calculator::SizeOf64
 extern "C" unsigned long long* ScrapHeap_Allocate(ScrapHeap* heap /* src: GUESS (high) */, unsigned long long size /* src: GUESS (high) */, unsigned long long align /* src: GUESS (high) */);  // 140cdf660
 extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap /* src: GUESS (high) */, void* p /* src: GUESS (high) */);  // 140cdfc60
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out /* src: GUESS (high) */, unsigned long long key /* src: GUESS (high) */);  // 140ce25f0
-extern "C" int* _errno(void);
-extern "C" void _invalid_parameter_noinfo(void);
 
+
+namespace {
+// one bucket of the table: key, value and the link to the next entry of its chain
+struct Entry_1414e43e0 {
+    u64 key;
+    u64 value;
+    Entry_1414e43e0* next;
+};
+
+// hands out a free bucket by walking down from the last one given out; null when none is left
+Entry_1414e43e0* GetNewEntry_1414e43e0(clib::BSTScatterTableBody* self, Entry_1414e43e0* table) {
+    Entry_1414e43e0* entry = nullptr;
+    unsigned freeCount = self->free;
+    if (freeCount) {
+        unsigned mask = self->capacity - 1;
+        do {
+            self->good = (self->good - 1) & mask;
+            Entry_1414e43e0* candidate = &table[self->good];
+            if (!candidate->next)
+                entry = candidate;
+        } while (!entry);
+        self->free = freeCount - 1;
+    }
+    return entry;
+}
+}
+
+// body: MUDCRAB (unmapped/support/FreeFunction_14e43e0.cpp)
 extern "C" void sub_1414e43e0(clib::BSTScatterTableBody* self) {
     unsigned oldCap = self->capacity;  // src: GUESS (medium)
-    u64* oldBuckets = (u64*)self->entries;  // src: GUESS (medium)
-    unsigned newCap = 2 * oldCap;  // src: GUESS (medium)
-    if (!oldCap)
-        newCap = 8;
-    u64* newBuckets = ScrapHeap_Allocate((ScrapHeap*)self->allocPad, 0x18ULL * newCap, 8);  // src: GUESS (medium)
+    Entry_1414e43e0* oldBuckets = (Entry_1414e43e0*)self->entries;  // src: GUESS (medium)
+    unsigned newCap = oldCap ? oldCap * 2 : 8;  // src: GUESS (medium)
+    u64* newBuckets = ScrapHeap_Allocate((ScrapHeap*)self->allocPad, sizeof(Entry_1414e43e0) * newCap, 8);  // src: GUESS (medium)
     self->entries = newBuckets;
     self->capacity = newCap;
     self->free = newCap;
     self->good = newCap;
-    if (newBuckets && newCap) {
-        // clear the key/hash slot of every new bucket
-        u64* cursor = newBuckets + 2;  // src: GUESS (low)
-        do {
-            *cursor = 0;
-            cursor += 3;
-            --newCap;
-        } while (newCap);
+    if (newBuckets) {
+        // clear the next link of every new bucket
+        Entry_1414e43e0* init = (Entry_1414e43e0*)newBuckets;
+        for (unsigned i = newCap; i != 0; --i) {
+            init->next = nullptr;
+            ++init;
+        }
     }
     if (oldBuckets) {
-        u64* src = oldBuckets;  // src: GUESS (medium)
-        for (; oldCap; src += 3) {
-            --oldCap;
-            if (src[2]) {
+        Entry_1414e43e0* src = oldBuckets;  // src: GUESS (medium)
+        while (oldCap--) {
+            if (src->next) {
                 unsigned srcHash;  // src: GUESS (medium)
-                BSCRC32_CRC_8Bytes(&srcHash, *src);
-                u64* buckets = (u64*)self->entries;  // src: GUESS (medium)
+                BSCRC32_CRC_8Bytes(&srcHash, src->key);
+                Entry_1414e43e0* buckets = (Entry_1414e43e0*)self->entries;  // src: GUESS (medium)
                 if (buckets) {
-                    unsigned mask = self->capacity - 1;  // src: GUESS (medium)
-                    u64* dst = buckets + 3 * (srcHash & mask);  // src: GUESS (medium)
-                    if (dst[2]) {
-                        unsigned freeCount = self->free;  // src: GUESS (low)
-                        u64* freeSlot = 0;  // src: GUESS (low)
-                        if (freeCount) {
-                            unsigned freeIdx = self->good;  // src: GUESS (low)
-                            u64* cand;  // src: GUESS (low)
-                            do {
-                                freeIdx = mask & (freeIdx - 1);
-                                self->good = freeIdx;
-                                cand = buckets + 3 * freeIdx;
-                                if (cand[2])
-                                    cand = freeSlot;
-                                freeSlot = cand;
-                            } while (!cand);
-                            self->free = freeCount - 1;
-                        }
-                        unsigned dstHash;  // src: GUESS (medium)
-                        BSCRC32_CRC_8Bytes(&dstHash, dst[0]);
-                        u64* home = buckets + 3 * (dstHash & (unsigned)(self->capacity - 1));  // src: GUESS (medium)
-                        if (dst == home) {
-                            // occupant already belongs in its home bucket: new entry goes to a free slot
-                            if (freeSlot) {
-                                ((u64*)freeSlot)[0] = src[0];
-                                ((u64*)freeSlot)[1] = src[1];
-                                freeSlot[2] = dst[2];
-                                dst[2] = (u64)freeSlot;
-                            } else {
-                                *_errno() = 0x16;
-                                _invalid_parameter_noinfo();
-                                u64* nullSlot = 0;  // src: GUESS (low)
-                                nullSlot[2] = dst[2];
-                                dst[2] = 0;
-                            }
-                        } else {
-                            // occupant is in a foreign chain: move it to a free slot and relink its predecessor
-                            u64* chain;  // src: GUESS (low)
-                            for (chain = (u64*)home[2]; chain != dst; chain = (u64*)chain[2])
-                                home = chain;
-                            if (freeSlot) {
-                                freeSlot[0] = dst[0];
-                                freeSlot[1] = dst[1];
-                                freeSlot[2] = dst[2];
-                            } else {
-                                *_errno() = 0x16;
-                                _invalid_parameter_noinfo();
-                            }
-                            home[2] = (u64)freeSlot;
-                            dst[0] = src[0];
-                            dst[1] = src[1];
-                            dst[2] = (u64)self->sentinel;
-                        }
-                    } else {
-                        dst[0] = src[0];
-                        dst[1] = src[1];
-                        dst[2] = (u64)self->sentinel;
+                    Entry_1414e43e0* dst = &buckets[srcHash & (self->capacity - 1)];  // src: GUESS (medium)
+                    if (!dst->next) {
+                        memcpy_s(dst, sizeof(Entry_1414e43e0), src, sizeof(Entry_1414e43e0));
+                        dst->next = (Entry_1414e43e0*)self->sentinel;
                         --self->free;
+                    } else {
+                        Entry_1414e43e0* fresh = GetNewEntry_1414e43e0(self, buckets);  // src: GUESS (low)
+                        unsigned destHash;  // src: GUESS (medium)
+                        BSCRC32_CRC_8Bytes(&destHash, dst->key);
+                        Entry_1414e43e0* home = &buckets[destHash & (self->capacity - 1)];  // src: GUESS (medium)
+                        if (dst == home) {
+                            // occupant already belongs in its home bucket: the new entry goes to the fresh slot, chained after it
+                            memcpy_s(fresh, sizeof(Entry_1414e43e0), src, sizeof(Entry_1414e43e0));
+                            fresh->next = dst->next;
+                            dst->next = fresh;
+                        } else {
+                            // occupant is in a foreign chain: move it to the fresh slot and relink its predecessor
+                            Entry_1414e43e0* prev = home;
+                            while (prev->next != dst)
+                                prev = prev->next;
+                            memcpy_s(fresh, sizeof(Entry_1414e43e0), dst, sizeof(Entry_1414e43e0));
+                            prev->next = fresh;
+                            memcpy_s(dst, sizeof(Entry_1414e43e0), src, sizeof(Entry_1414e43e0));
+                            dst->next = (Entry_1414e43e0*)self->sentinel;
+                        }
                     }
                 }
             }
+            ++src;
         }
         ScrapHeap_Deallocate((ScrapHeap*)self->allocPad, oldBuckets);
     }

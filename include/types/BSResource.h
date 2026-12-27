@@ -103,7 +103,7 @@ struct BSResource {
     static SKD_METHOD unsigned long long WaitForEntryState(void* self__p, Struct_140427d10* ppState /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */); // sub_1404306a0
     static SKD_METHOD char DrainStripedQueue(char *self); // sub_14050e440
     static SKD_METHOD long long ReleaseQueueEntryRef(void* queue__p, Struct_140514060* entry /* src: GUESS (medium) */); // sub_140514a30
-    static SKD_METHOD char ProcessStripedQueue(char *self /* src: GUESS (medium) queue object */); // sub_14051f400
+    static SKD_METHOD void ProcessStripedQueue(char *self /* src: GUESS (medium) queue object */); // sub_14051f400
     static SKD_METHOD void CacheArchiveOp_Create(char* handle /* src: GUESS (high) */, void* slot__p, const char* name /* src: GUESS (medium) */); // sub_140ec63e0
     static SKD_METHOD void InitEntryDB();               // sub_140ec7f70
     static SKD_METHOD bool FindRecordAndBuildStream(BPlusTreeCursorState* cursor /* src: GUESS (medium) */, Struct_140ec9c20* key /* src: GUESS (low) */, void** stream /* src: GUESS (low) */); // sub_140ec89c0

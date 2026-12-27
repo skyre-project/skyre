@@ -51,7 +51,7 @@ struct BSTextureDB__QueuedHandles : public BSQueuedResourceCollection {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSTextureDB__QueuedHandles* QueuedHandles(void* arg2 /* src: GUESS (low) passed through to base ctor */, QueuedFile* queuedFile /* src: GUESS (low) passed through to base ctor */); // sub_140fd6790
     SKD_METHOD void** QueuedHandles_140fd6800();        // sub_140fd6800
-    SKD_METHOD BSTextureDB__QueuedHandles* Destruct_140fd78e0(char flags /* src: GUESS (medium) */); // sub_140fd78e0
+    SKD_METHOD BSTextureDB__QueuedHandles* Destruct_140fd78e0(unsigned int flags /* src: GUESS (medium) */); // sub_140fd78e0
     SKD_METHOD void AddRequest(unsigned int* key /* src: GUESS (medium) */, bool locked /* src: GUESS (medium) */, char flagA /* src: GUESS (low) */, int keyHigh /* src: GUESS (low) */, char flagB /* src: GUESS (low) */); // sub_140fd6850
     SKD_METHOD void AddRequest_140fd6990(const char* name /* src: GUESS (high) */, bool flag /* src: GUESS (low) */, char mode /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned char flagByte /* src: GUESS (low) */); // sub_140fd6990
     SKD_METHOD void AddRequest_140fd6a60(long long* keyPtr /* src: GUESS (medium) */, char flagA /* src: GUESS (low) */, int status /* src: GUESS (low) */, char flagB /* src: GUESS (low) */); // sub_140fd6a60

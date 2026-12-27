@@ -33,7 +33,7 @@ struct CraftingSubMenus__AlchemyMenu__CraftItemCallback : public IMessageBoxCall
     unsigned char _pad_1C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CraftingSubMenus__AlchemyMenu__CraftItemCallback* Destruct_14091d2f0(char freeSelf /* src: GUESS (low) */); // sub_14091d2f0
+    SKD_METHOD CraftingSubMenus__AlchemyMenu__CraftItemCallback* Destruct_14091d2f0(unsigned int freeSelf /* src: GUESS (low) */) noexcept; // sub_14091d2f0
 };
 
 static_assert(sizeof(CraftingSubMenus__AlchemyMenu__CraftItemCallback) == 0x20, "CraftingSubMenus__AlchemyMenu__CraftItemCallback layout");

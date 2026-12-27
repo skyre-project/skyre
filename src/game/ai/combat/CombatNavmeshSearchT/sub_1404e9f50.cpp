@@ -7,42 +7,38 @@ namespace {
 // Struct_1404e9f50_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e9f50_node {
     unsigned char _pad_0[0x50];
-    long long unk50;                    // 50
-    long long unk58;                    // 58
+    Struct_1404e9f50_node** prev;       // 50
+    Struct_1404e9f50_node* next;        // 58
 };
 static_assert(sizeof(Struct_1404e9f50_node) == 0x60, "Struct_1404e9f50_node layout");
 }
 
 extern "C" bool CombatNavmeshSearchT_AdvanceSearch(void* self);  // 1404ea080
 
+// body: MUDCRAB (unmapped/support/Function_4e9f50.cpp)
 extern "C" long long sub_1404e9f50(CombatNavmeshSearch* self /* src: GUESS (medium) */) {
-    Struct_1404e9f50_node* node = 0;  // src: GUESS (medium)
-    unsigned int slotIndex = 0;  // src: GUESS (medium)
-    long long* slot = (long long*)&self->openNodeBuckets;  // src: GUESS (medium)
-    unsigned long long next;  // src: GUESS (medium)
-    int spinCount;  // src: GUESS (medium)
+    Struct_1404e9f50_node* popped = 0;  // src: GUESS (medium)
+    Struct_1404e9f50_node** buckets = (Struct_1404e9f50_node**)&self->openNodeBuckets;  // src: GUESS (medium)
+    for (unsigned int i = 0; i < 0x14; ++i) {
+        Struct_1404e9f50_node** slot = &buckets[i];
+        if (*slot) {
+            popped = *slot;
+            // Unlink the head node and relink its successor at the list head.
+            if (popped->next) {
+                popped->next->prev = slot;
+                *slot = (*slot)->next;
+            } else {
+                *slot = 0;
+            }
+            popped->prev = 0;
+            popped->next = 0;
+            break;
+        }
+    }
+    self->lastSearchedNode = (long long)popped;
+    unsigned int spinCount = 0;  // src: GUESS (medium)
+    self->bestNodeSoFar = (long long)popped;
     bool searchDone;  // src: GUESS (medium)
-    while (!*slot) {
-        ++slotIndex;
-        ++slot;
-        if (slotIndex >= 0x14)
-            goto LABEL_9;
-    }
-    node = (Struct_1404e9f50_node*)*slot;
-    // Unlink the head node and relink its successor at the list head.
-    if (*(long long*)(*slot + 0x58)) {
-        *(long long*)(*(long long*)(*slot + 0x58) + 0x50) = (long long)slot;
-        next = *(unsigned long long*)(*slot + 0x58);
-    } else {
-        next = 0;
-    }
-    *slot = next;
-    node->unk50 = 0;
-    node->unk58 = 0;
-LABEL_9:
-    self->lastSearchedNode = (long long)node;
-    spinCount = 0;
-    self->bestNodeSoFar = (long long)node;
     do {
         searchDone = CombatNavmeshSearchT_AdvanceSearch(self);
         if (self->isRunningInTasklet_158) {

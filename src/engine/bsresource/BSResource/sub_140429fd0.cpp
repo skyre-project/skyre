@@ -5,121 +5,98 @@
 #include "skd_ints.h"
 
 namespace {
-// Struct_140429fd0_node: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
+// Struct_140429fd0_node: a queued entry; the link to the next entry is at 18; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_140429fd0_node {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    Struct_140429fd0_node* pNext;  // 18
 };
 }
 
 namespace {
-// Struct_140429fd0_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140429fd0_slot: one of the eight queue slots: spin lock word, list head and tail link; a record only this function uses
+struct Struct_140429fd0_slot {
+    volatile long uiLock;  // 00
+    unsigned char _pad_4[0x4];
+    Struct_140429fd0_node* pHead;  // 08
+    Struct_140429fd0_node** ppTail;  // 10
+};
+static_assert(sizeof(Struct_140429fd0_slot) == 0x18, "Struct_140429fd0_slot layout");
+}
+
+namespace {
+// Struct_140429fd0_container: the pool of eight queue slots and the round-robin index at C0; src: SHAPE (class not known)
 struct Struct_140429fd0_container {
-    unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
+    Struct_140429fd0_slot queues[8];  // 00
+    unsigned int uiIndex;  // C0
+    unsigned char _pad_c4[0x4];
 };
 static_assert(sizeof(Struct_140429fd0_container) == 0xC8, "Struct_140429fd0_container layout");
 }
 
 namespace {
-// Struct_140429fd0_sinkCopy: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// Struct_140429fd0_sinkCopy: the dispatcher the entries are handed to: object, notified sub-object and call counter
 struct Struct_140429fd0_sinkCopy {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* pObj;  // 00
+    BSResource__IEntryDB__NotifyLoadDone* pSub;  // 08
+    unsigned int uiCount;  // 10
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140429fd0_sinkCopy) == 0x18, "Struct_140429fd0_sinkCopy layout");
 }
 
+extern "C" void MergeSortLinkedListByKey_29ce0(void* slot, void* list, void* arg);  // 140429ce0
+extern "C" void BSResource_ReleaseEntry_2eb70(void* obj, void* node);  // 14042eb70
+
 namespace {
-// Struct_140429fd0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140429fd0_bucket {
-    unsigned int unk00;  // 00
-    unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
-    void* unk10;                        // 10
-};
-static_assert(sizeof(Struct_140429fd0_bucket) == 0x18, "Struct_140429fd0_bucket layout");
+// PopAll of one slot: takes the whole list under the slot's spin lock; false when the list was empty
+inline bool PopAll_140429fd0(Struct_140429fd0_slot* slot, Struct_140429fd0_node*& head, Struct_140429fd0_node**& tail) {
+    bool popped = false;
+    while (_InterlockedCompareExchange(&slot->uiLock, 1, 0) != 0)
+        Sleep(0);
+    _mm_mfence();
+    Struct_140429fd0_node* first = slot->pHead;
+    if (first) {
+        tail = slot->ppTail;
+        slot->ppTail = &slot->pHead;
+        head = first;
+        slot->pHead = nullptr;
+        popped = true;
+    }
+    slot->uiLock = 0;
+    _mm_mfence();
+    return popped;
+}
 }
 
-extern "C" void MergeSortLinkedListByKey_29ce0(void*, void*, char);  // 140429ce0
-extern "C" void BSResource_ReleaseEntry_2eb70(void* a1, void* a2);  // 14042eb70
-
-extern "C" long long sub_140429fd0(Struct_140429fd0_container* container /* src: GUESS (medium) */, Struct_140429fd0_sinkCopy* sink /* src: GUESS (medium) */, long long arg /* src: GUESS (low) */) {
-    Struct_140429fd0_sinkCopy* sinkCopy = sink;  // src: GUESS (medium)
-    Struct_140429fd0_sinkCopy* sinkSaved = sink;  // src: GUESS (medium)
-    _m_prefetchw(&container->unkC0);
-    unsigned slot;  // src: GUESS (medium)
-    long expected;  // src: GUESS (medium)
+// body: MUDCRAB (unmapped/support/FreeFunction_429fd0.cpp)
+extern "C" void sub_140429fd0(Struct_140429fd0_container* container /* src: GUESS (medium) */, Struct_140429fd0_sinkCopy* sink /* src: GUESS (medium) */, void* arg /* src: GUESS (low) */) {
+    unsigned int slotIndex;
+    unsigned int next;
     do {
-        slot = *(volatile unsigned int*)&container->unkC0;
-        expected = slot;
-    } while (expected != _InterlockedCompareExchange((volatile long*)&container->unkC0, (slot + 1) & 7, expected));
-    char hadItems = 0;  // src: GUESS (medium)
-    long long detached = 0;  // src: GUESS (medium)
-    Struct_140429fd0_bucket* bucket = &((Struct_140429fd0_bucket*)container)[(unsigned long long)slot];  // src: GUESS (medium)
-    long long* prevTail = nullptr;  // src: GUESS (medium)
-    // spin-lock the bucket
-    if (_InterlockedCompareExchange((volatile long*)bucket, 1, 0)) {
-        do
-            Sleep(0);
-        while (_InterlockedCompareExchange((volatile long*)bucket, 1, 0));
-        sinkCopy = sinkSaved;
-    }
-    _mm_mfence();
-    long long head = bucket->unk08;  // src: GUESS (medium)
-    long long* headLink = &bucket->unk08;  // src: GUESS (medium)
-    if (head) {
-        prevTail = (long long*)bucket->unk10;
-        hadItems = 1;
-        bucket->unk10 = headLink;
-        detached = head;
-        *headLink = 0;
-    }
-    bucket->unk00 = 0;
-    _mm_mfence();
-    if (hadItems) {
-        s64 nextVal = 0;  // src: GUESS (low)
-        long long* cur = nullptr;  // src: GUESS (low)
-        // drain remaining nodes from the bucket under the lock
-        for (cur = nullptr;; prevTail = cur) {
-            char popped = 0;  // src: GUESS (low)
-            if (_InterlockedCompareExchange((volatile long*)bucket, 1, 0)) {
-                do
-                    Sleep(0);
-                while (_InterlockedCompareExchange((volatile long*)bucket, 1, 0));
-                headLink = &bucket->unk08;
-            }
-            _mm_mfence();
-            if (*headLink) {
-                cur = (long long*)bucket->unk10;
-                nextVal = *headLink;
-                bucket->unk10 = headLink;
-                popped = 1;
-                *headLink = 0;
-            }
-            bucket->unk00 = 0;
-            _mm_mfence();
-            if (!popped)
-                break;
-            *prevTail = nextVal;
+        slotIndex = container->uiIndex;
+        next = (slotIndex + 1) & 7;
+    } while ((unsigned int)_InterlockedCompareExchange((volatile long*)&container->uiIndex, next, slotIndex) != slotIndex);
+    Struct_140429fd0_slot* slot = &container->queues[slotIndex];
+    Struct_140429fd0_node* list = nullptr;
+    Struct_140429fd0_node** tail = nullptr;
+    if (PopAll_140429fd0(slot, list, tail)) {
+        Struct_140429fd0_node* moreHead = nullptr;
+        Struct_140429fd0_node** moreTail = nullptr;
+        while (PopAll_140429fd0(slot, moreHead, moreTail)) {
+            *tail = moreHead;
+            tail = moreTail;
         }
-        ((void (*)(void*, long long*, long long))MergeSortLinkedListByKey_29ce0)(bucket, &detached, arg);
-        long long* node = (long long*)detached;  // src: GUESS (medium)
-        if (detached) {
-            long long nextNode;  // src: GUESS (medium)
-            do {
-                nextNode = ((Struct_140429fd0_node*)node)->unk18;
-                ((Struct_140429fd0_node*)node)->unk18 = 0;
-                BSResource_ReleaseEntry_2eb70(sinkCopy->unk00, node);
-                BSResource__IEntryDB__NotifyLoadDone* ref = (BSResource__IEntryDB__NotifyLoadDone*)sinkCopy->unk08;  // src: GUESS (low)
-                if (ref)
-                    ref->operator_();
-                ++sinkCopy->unk10;
-                node = (long long*)nextNode;
-            } while (nextNode);
+        MergeSortLinkedListByKey_29ce0(slot, &list, arg);
+        Struct_140429fd0_node* node = list;
+        while (node) {
+            Struct_140429fd0_node* nextNode = node->pNext;
+            node->pNext = nullptr;
+            BSResource_ReleaseEntry_2eb70(sink->pObj, node);
+            BSResource__IEntryDB__NotifyLoadDone* pSub = sink->pSub;  // src: GUESS (low)
+            if (pSub)
+                pSub->operator_();
+            ++sink->uiCount;
+            node = nextNode;
         }
     }
-    return head;  // src: GUESS (low)
 }

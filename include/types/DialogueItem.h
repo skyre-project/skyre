@@ -39,7 +39,7 @@ struct DialogueItem {
     SKD_METHOD bool FirstResponse();                    // sub_1405ec750
     SKD_METHOD bool NextResponse();                     // sub_1405ec770
     SKD_METHOD Struct_14068ddc0* GetCurrentResponse();  // sub_1405ec790
-    SKD_METHOD unsigned long long SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */, __int64 a3 /* src: GUESS (low) unused by this function */, __int64 aw4 /* src: GUESS (low) passed through to the buffer call */); // sub_1405eca60
+    SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_1405eca60
     SKD_METHOD TESObjectREFR* LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1405ecb90
     SKD_METHOD void RunResult(unsigned tag /* src: GUESS (low) */, bool notify /* src: GUESS (low) */); // sub_1405ec7b0
     SKD_METHOD void SetExtraData();                     // sub_1405ece70

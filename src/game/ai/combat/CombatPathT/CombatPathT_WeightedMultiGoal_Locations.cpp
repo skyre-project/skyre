@@ -77,16 +77,16 @@ void* CombatPathT_WeightedMultiGoal_Locations::SaveGame_1408eb120(BGSSaveGameBuf
 // sub_1408eb160  name: CombatPathT<CombatPathRequestWeightedMultiGoal,CombatPathDestinationLocations>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathT@VCombatPathRequestWeightedMultiGoal@@VCombatPathDestinationLocations@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of ?$CombatPathT@VCombatPathRequestWeightedMultiGoal@@VCombatPathDestinationLocations@@)
 // sub_1408eb160: dispatch three sub-objects; if state at +0x14 == 6, run sub_1408d8fd0 on self.
 // sub_1408d9df0 is CombatPath::LoadGame (known name, comment only).
-void* CombatPathT_WeightedMultiGoal_Locations::LoadGame_1408eb160(BGSLoadGameBuffer* buf /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Function_8eb160.cpp)
+void CombatPathT_WeightedMultiGoal_Locations::LoadGame_1408eb160(BGSLoadGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1408eb160);
     ((CombatPath*)this)->CombatPath::LoadGame(buf);
     sub_1408da930(&this->request, buf);
-    Opaque_1408eb160_subResult* subResult = (Opaque_1408eb160_subResult*)(((void* (*)(void* self, BGSLoadGameBuffer* buf /* src: GUESS (medium) */))CombatPathDestinationLocations_LoadGame)(&this->destination, buf));  // src: GUESS (low)
+    CombatPathDestinationLocations_LoadGame(&this->destination, buf);
     // state 6 needs an extra hook on the owner
-    if ((int)this->state == 6) {
+    if (this->state == 6) {
         CombatPath_Queue((CombatPath*)this);
     }
-    return subResult;  // src: GUESS (low)
 }
 // sub_1408eb1f0  name: CombatPathT<CombatPathRequestWeightedMultiGoal,CombatPathDestinationLocations>::QueueRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0xa of CombatPath; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_1408eb1f0: forwards a1 and a refcounted ref from a1+0x38 to sub_1408dc9d0, then releases the ref.

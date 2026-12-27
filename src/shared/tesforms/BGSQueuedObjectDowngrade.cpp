@@ -27,11 +27,17 @@ static_assert(sizeof(Struct_14051b320_newBlock) == 0x30, "Struct_14051b320_newBl
 }
 
 namespace {
+// Struct_14051c1a0_queue: the embedded queue object at 1F8; its counter is at +0x30; src: SHAPE (class not known)
+struct Struct_14051c1a0_queue {
+    unsigned char unk00[0x30];  // 00
+    unsigned int count;         // 30
+    // queues the entry behind the ones already counted
+    void Enqueue(Struct_14051b2f0* entry);
+};
 // Struct_14051c1a0_globals: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051c1a0_globals {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    unsigned int unk228;                // 228
+    Struct_14051c1a0_queue queue;  // 1F8  src: SHAPE (embedded object)
 };
 static_assert(sizeof(Struct_14051c1a0_globals) == 0x22C, "Struct_14051c1a0_globals layout");
 }
@@ -100,27 +106,47 @@ void BGSQueuedObjectDowngrade::Cancel_14051b3b0() {
     this->cancelled = 1;
 }
 
+namespace {
+// the queue's own order: the entry gets the count + 1 position
+void Struct_14051c1a0_queue::Enqueue(Struct_14051b2f0* entry) {
+    sub_140509820(this, entry, count + 1);
+}
+
+// the task handle at +0x18: letting go of the last holder queues the record for release
+struct TaskHandle_14051c1a0 {
+    Struct_14051b2f0* entry;  // 00
+    ~TaskHandle_14051c1a0() noexcept {
+        Struct_14051b2f0* const refObj = entry;
+        if (!refObj)
+            return;
+        Struct_14051c1a0_globals* globals = (Struct_14051c1a0_globals*)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (low)
+        // the state word counts its holders: 0x30000001 = one holder, unlocked; the last holder takes the lock and queues the record
+        long current = (long)refObj->unk0C;
+        bool done;
+        do {
+            const long expected = current;
+            if (expected == 0x30000001) {
+                current = _InterlockedCompareExchange((volatile long*)&refObj->unk0C, 0x40000000, expected);
+                if (current == expected) {
+                    globals->queue.Enqueue(refObj);
+                    return;
+                }
+                done = false;
+            } else {
+                current = _InterlockedCompareExchange((volatile long*)&refObj->unk0C, expected - 1, expected);
+                done = current == expected;
+            }
+        } while (!done);
+    }
+};
+}
+
 // sub_14051c1a0  name: BGSQueuedObjectDowngrade::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BGSQueuedTerrainUpdate; 3 of 3 other functions with a known name in this slot have it; the LE vtable of the class too)
+// body: MUDCRAB (skyrim_shared/world/BGSQueuedObjectDowngrade_51c1a0.cpp)
 BGSQueuedObjectDowngrade* BGSQueuedObjectDowngrade::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14051c1a0);
-    Struct_14051b2f0* refObj = this->newBlock;  // src: GUESS (medium)
-    if (refObj) {
-        Struct_14051c1a0_globals* globals = (Struct_14051c1a0_globals*)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (low)
-        // refcount word: 0x30000001 = one ref, unlocked; CAS down until the lock can be taken
-        long refCount = refObj->unk0C;  // src: GUESS (medium)
-        long observed;  // src: GUESS (medium)
-        do {
-            for (;;) {
-                observed = refCount;
-                if (refCount == 0x30000001) break;
-                refCount = _InterlockedCompareExchange((volatile long*)&refObj->unk0C, refCount - 1, refCount);
-                if (refCount == observed) goto done;
-            }
-            refCount = _InterlockedCompareExchange((volatile long*)&refObj->unk0C, 0x40000000, 0x30000001);
-        } while (refCount != 0x30000001);
-        sub_140509820(&globals->unk1F8, refObj, (unsigned int)(globals->unk228) + 1);
-    }
-done:
+    // the task handle at +0x18 is released first, then the vtable is set, then the block is freed
+    ((TaskHandle_14051c1a0*)&this->newBlock)->~TaskHandle_14051c1a0();
     (*(void**)this) = BGSQueuedTerrainUpdate_vftable;
     if (flags & 1)
         operator_delete_sized(this, 0x20);

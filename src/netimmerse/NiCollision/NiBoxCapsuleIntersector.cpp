@@ -31,17 +31,23 @@ extern "C" NiIntersector* NiIntersector_ctor(NiIntersector* self, float a2, floa
 extern "C" char DAT_141a514f0[];
 extern "C" float DAT_141b5be28;
 namespace {
+// a point or a direction, copied member by member
+struct LocalPoint {
+    float x;  // src: GUESS (low)
+    float y;  // src: GUESS (low)
+    float z;  // src: GUESS (low)
+    LocalPoint(const LocalPoint& other) : x(other.x), y(other.y), z(other.z) {}
+};
+
 struct LocalSeg {
-    float p[3];  // src: GUESS (low)
-    float d[3];  // src: GUESS (low)
+    LocalPoint origin;  // src: GUESS (low)
+    LocalPoint direction;  // src: GUESS (low)
 };
 
 struct LocalBox {
-    float c[3];  // src: GUESS (low)
-    float u0[3];  // src: GUESS (low)
-    float u1[3];  // src: GUESS (low)
-    float u2[3];  // src: GUESS (low)
-    float e[3];  // src: GUESS (low)
+    LocalPoint center;  // src: GUESS (low)
+    LocalPoint axis[3];  // src: GUESS (low)
+    float extent[3];  // src: GUESS (low)
 };
 }
 extern "C" float NiSqrDistance_Compute_44490(const void* seg /* src: GUESS (high) */, void* box /* src: GUESS (high) */, void* outParam /* src: GUESS (low) */, void* outA /* src: GUESS (low) */, void* outB /* src: GUESS (low) */, void* outC /* src: GUESS (low) */);
@@ -75,43 +81,29 @@ NiBoxCapsuleIntersector* NiBoxCapsuleIntersector::Construct(NiBoxBV* box /* src:
     return this;
 }
 
+namespace {
+// moves a point along its velocity for the time dt
+__forceinline void MoveAlong_140f455b0(LocalPoint& point, const float* velocity, float dt) {
+    point.x += dt * velocity[0];
+    point.y += dt * velocity[1];
+    point.z += dt * velocity[2];
+}
+}
+
 // sub_140f455b0  name: NiBoxCapsuleIntersector::Pseudodistance  // src: FO4_PDB (NiBoxCapsuleIntersector::Pseudodistance, vtable sim 0.77)
 // sub_140f455b0: offset local primitives by velocity*dt and query distance
+// body: MUDCRAB (unmapped/support/Query_f455b0.cpp)
 float NiBoxCapsuleIntersector::Pseudodistance(const float* boxVel /* src: GUESS (medium) */, const float* segVel /* src: GUESS (medium) */, float dt /* src: GUESS (medium) */) {
     SKD_FN(140f455b0);
     const NiBoxBV* boxBV = this->box;  // src: GUESS (medium)
-    LocalBox box;  // src: GUESS (medium)
-    box.c[0] = boxBV->boxCenterX;
-    box.c[1] = *(const float*)&boxBV->boxCenterY;
-    box.c[2] = *(const float*)&boxBV->boxCenterZ;
-    box.u0[0] = *(const float*)&boxBV->boxAxis0X;
-    box.u0[1] = *(const float*)&boxBV->boxAxis0Y;
-    box.u0[2] = *(const float*)&boxBV->boxAxis0Z;
-    box.u1[0] = *(const float*)&boxBV->boxAxis1X;
-    box.u1[1] = *(const float*)&boxBV->boxAxis1Y;
-    box.u1[2] = *(const float*)&boxBV->boxAxis1Z;
-    box.u2[0] = *(const float*)&boxBV->boxAxis2X;
-    box.u2[1] = *(const float*)&boxBV->boxAxis2Y;
-    box.u2[2] = *(const float*)&boxBV->boxAxis2Z;
-    *reinterpret_cast<uint64_t*>(&box.e[0]) = *(const uint64_t*)&boxBV->boxExtent0;
-    *reinterpret_cast<uint32_t*>(&box.e[2]) = boxBV->boxExtent2;
-
-    box.c[0] += dt * boxVel[0];
-    box.c[1] += dt * boxVel[1];
-    box.c[2] += dt * boxVel[2];
+    // the box as it lies in the box object, copied member by member
+    LocalBox box = *reinterpret_cast<const LocalBox*>(&boxBV->boxCenterX);  // src: GUESS (medium)
+    MoveAlong_140f455b0(box.center, boxVel, dt);
 
     const NiCapsuleBV* capsuleBV = this->capsule;  // src: GUESS (medium)
-    LocalSeg seg;  // src: GUESS (medium)
-    seg.p[0] = capsuleBV->capsuleOrigin.x;
-    seg.p[1] = capsuleBV->capsuleOrigin.y;
-    seg.p[2] = capsuleBV->capsuleOrigin.z;
-    seg.d[0] = capsuleBV->capsuleDirection.x;
-    seg.d[1] = capsuleBV->capsuleDirection.y;
-    seg.d[2] = capsuleBV->capsuleDirection.z;
-
-    seg.p[0] += dt * segVel[0];
-    seg.p[1] += dt * segVel[1];
-    seg.p[2] += dt * segVel[2];
+    // the capsule segment as it lies in the capsule object
+    LocalSeg seg = *reinterpret_cast<const LocalSeg*>(&capsuleBV->capsuleOrigin);  // src: GUESS (medium)
+    MoveAlong_140f455b0(seg.origin, segVel, dt);
 
     float outParam;  // src: GUESS (low)
     float dist = NiSqrDistance_Compute_44490(  // src: GUESS (medium)

@@ -108,13 +108,10 @@ void NiParticlesData::SetTextureIndices(void* newTextureIndices /* src: GUESS (m
 
 // sub_140f14df0  name: NiParticlesData::ReplaceSubTextureOffsets  // src: FO4_PDB (order: between 140f14d10 and 140f151d0; same size, bytes alike, no other candidate close; FO4 size 66, here 66)
 // Sets the object's pointer at +0x60 (after releasing the old one) and a clamped count at +0x68.
-unsigned int NiParticlesData::ReplaceSubTextureOffsets(NiColorA* subtextureOffsets /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
+// body: MUDCRAB (gamebryo/niparticle/NiPSysData_f14df0.cpp)
+void NiParticlesData::ReplaceSubTextureOffsets(NiColorA* subtextureOffsets /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f14df0);
     crt_NiFree((char*)this->subtextureOffsets);
     this->subtextureOffsets = subtextureOffsets;
-    unsigned int clamped = 0x100;  // src: GUESS (medium)
-    if (count < 0x100)
-        clamped = count;
-    this->subTextureOffsetsCount = clamped;
-    return clamped;  // src: GUESS (low)
+    this->subTextureOffsetsCount = count < 0x100u ? count : 0x100u;
 }

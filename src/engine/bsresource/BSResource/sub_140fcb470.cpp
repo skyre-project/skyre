@@ -14,11 +14,11 @@ struct Struct_140fcb470_entry {
 static_assert(sizeof(Struct_140fcb470_entry) == 0x8, "Struct_140fcb470_entry layout");
 }
 
-extern "C" void BSResource_Table_FindOrCreateRecord(void* a1, void* a2, void* a3);  // 140ec83d0
-extern "C" char* sub_140ec7e70(void* self);
+extern "C" void BSResource_Table_FindOrCreateRecord(void* a1, void* a2, void* a3) throw(...);  // 140ec83d0
+extern "C" void sub_140ec7e70(void* self) throw(...);
 extern "C" void sub_140ec7ee0(void*);
-extern "C" long long BSScatterTable_FindKeyOrFreeSlot(void* t, void* key, void* sentinel);  // 14020cde0
-extern "C" void BSTHashMap_Rehash_0c710(void* a1);  // 14020c710
+extern "C" long long BSScatterTable_FindKeyOrFreeSlot(void* t, void* key, void* sentinel) throw(...);  // 14020cde0
+extern "C" void BSTHashMap_Rehash_0c710(void* a1) throw(...);  // 14020c710
 extern "C" char DAT_142077698[];
 
 namespace {
@@ -27,33 +27,40 @@ struct Scrap {
     Scrap() { sub_140ec7e70(buf); }
     ~Scrap() { sub_140ec7ee0(buf); }
 };
+// Takes the table lock word: waits without a pause at first, and for a millisecond at a time after 10000 attempts.
+void AcquireLock_140fcb470(volatile long* state) {
+    unsigned attempts = 0;
+    bool acquired = false;
+    while (!acquired) {
+        // the lock word is shared between threads
+        if (_InterlockedCompareExchange(state, 0x80000000, 0) == 0) {
+            acquired = true;
+        } else if (attempts < 10000) {
+            ++attempts;
+            Sleep(0);
+        } else {
+            Sleep(1);
+        }
+    }
+}
 }
 
 // sub_140ec83d0 = BSResource::Table::FindOrCreateRecord; sub_14020cde0 = BSScatterTable_FindKeyOrFreeSlot
-extern "C" long long sub_140fcb470(long long owner /* src: GUESS (medium) */, Struct_140ec9c20* key /* src: GUESS (medium) key pointer passed to hash lookup */, void** record /* src: GUESS (low) third arg to FindOrCreateRecord */) {
+// body: MUDCRAB (bssystem/DBTraits_246ef0.cpp)
+extern "C" long long sub_140fcb470(long long owner /* src: GUESS (medium) */, Struct_140ec9c20* key /* src: GUESS (medium) key pointer passed to hash lookup */, void** record /* src: GUESS (low) third arg to FindOrCreateRecord */) throw(...) {
     Scrap g;  // src: GUESS (medium) scratch buffer for the call below
     BSResource_Table_FindOrCreateRecord(g.buf, key, record);
     Struct_14020b450* table = (Struct_14020b450*)(owner + 0x110);  // src: GUESS (medium) table block inside owner
-    unsigned spins = 0;  // src: GUESS (high) spin counter for the lock
-    // spin-lock on table+0x1C; back off with Sleep after many attempts
-    while (_InterlockedCompareExchange((volatile long*)&table->unk1C, 0x80000000, 0)) {
-        if (spins >= 0x2710) {
-            Sleep(1u);
-        } else {
-            ++spins;
-            Sleep(0);
-        }
-    }
+    // the table lock at +0x1C; waits as AcquireLock_140fcb470 describes
+    AcquireLock_140fcb470((volatile long*)&table->unk1C);
     char* sentinel = g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry;
     Struct_140fcb470_entry* entry = (Struct_140fcb470_entry*)BSScatterTable_FindKeyOrFreeSlot(table, key, sentinel);  // src: GUESS (medium) hash slot for key
     if (entry && sentinel != (char*)entry->unk00) {
         entry->unk00 = sentinel;
-        unsigned count = table->unk0C + 1;  // src: GUESS (medium) live entry count
-        table->unk0C = count;
-        --table->unk10;
-        unsigned cap = table->unk08;  // src: GUESS (low) table capacity
-        // grow/rehash once more than half of a large table is in use
-        if (cap > 0x20 && count > (cap >> 1))
+        ++table->unk0C;  // removed-entry count (tombstones)
+        --table->unk10;  // live entry count
+        // rehash once more than half of a large table is tombstones
+        if (table->unk08 > 0x20 && table->unk0C > (table->unk08 >> 1))
             BSTHashMap_Rehash_0c710(table);
         _mm_mfence();
     }

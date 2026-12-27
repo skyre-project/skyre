@@ -266,7 +266,7 @@ struct FixedStr {
     __forceinline ~FixedStr() { BSFixedString_Release((clib::BSFixedString*)this); }
 };
 }
-extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s);  // 140639b90
+extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s, unsigned flags);  // 140639b90
 extern "C" char* BGSLoadGameBuffer_LoadStringA_37b30(char* self, char* out);  // 140637b30
 extern "C" __int64 UpdateTaggedString(char* self, char* p2);  // 14020d150
 namespace {

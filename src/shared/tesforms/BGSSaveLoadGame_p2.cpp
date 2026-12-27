@@ -295,8 +295,8 @@ struct NiBinaryStream;
 // Opaque_140619670_unusedA1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140619670_unusedA1;
 extern "C" BGSSaveGameBuffer* BGSSaveGameBuffer_ctor(BGSSaveGameBuffer* a);  // 140639900
-extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s);  // 140639b90
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s, unsigned flags);  // 140639b90
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" long long BGSSaveGameBuffer_Save_39990(BGSSaveGameBuffer* buf, NiBinaryStream* a);  // 140639990
 // 140639990
 namespace {
@@ -883,20 +883,20 @@ void BGSSaveLoadGame::SavePluginList(NiBinaryStream* record /* src: GUESS (mediu
     Buf buf;  // src: GUESS (medium)
     TESDataHandler* globals = (*(TESDataHandler**)&g_pTESDataHandler);  // src: GUESS (medium)
     count8 = globals->compiledFileCollection.files.size;
-    BGSSaveGameBuffer_SaveDataEndian(buf.d, &count8, 1);
+    BGSSaveGameBuffer_SaveDataEndian(buf.d, &count8, 1, 1, 0);
     for (unsigned int i = 0; i < count8; ++i) {
         char* entry = 0;  // src: GUESS (medium)
         if (i < globals->compiledFileCollection.files.size)
             entry = *(char**)((char*)globals->compiledFileCollection.files.data + 8 * i);
-        BGSSaveGameBuffer_SaveString(buf.d, entry + 0x58);
+        BGSSaveGameBuffer_SaveString(buf.d, entry + 0x58, 0);
     }
     count16 = globals->compiledFileCollection.smallFiles.size;
-    BGSSaveGameBuffer_SaveDataEndian(buf.d, &count16, 2);
+    BGSSaveGameBuffer_SaveDataEndian(buf.d, &count16, 2, 2, 0);
     for (unsigned int j = 0; j < count16; ++j) {
         char* entry = 0;  // src: GUESS (medium)
         if (j < globals->compiledFileCollection.smallFiles.size)
             entry = *(char**)((char*)globals->compiledFileCollection.smallFiles.data + 8 * j);
-        BGSSaveGameBuffer_SaveString(buf.d, entry + 0x58);
+        BGSSaveGameBuffer_SaveString(buf.d, entry + 0x58, 0);
     }
     BGSSaveGameBuffer_Save_39990((BGSSaveGameBuffer*)buf.d, record);
 }

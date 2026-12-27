@@ -78,8 +78,8 @@ struct Struct_1408bfef0_source {
 };
 static_assert(sizeof(Struct_1408bfef0_source) == 0x138, "Struct_1408bfef0_source layout");
 }
-extern "C" void CombatPath_dtor_d8c20(unsigned long long* p1, void* p2, void* p3, void* p4);  // 1408d8c20
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void CombatPath_dtor_d8c20(void* self) throw(...);  // 1408d8c20
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -296,19 +296,50 @@ void* CombatPathT_Generic_ExitWater_Standard_None::CopyCombatPathingRequest() {
         ((PolymorphicObject*)prev)->DeletingDtor(1);
     return this->request;
 }
+namespace {
+// Guard_1408c0020: scope object of the deleting destructor; its end releases the reference held in this->request
+struct Guard_1408c0020 {
+    CombatPathT_Generic_ExitWater_Standard_None* owner;
+    explicit Guard_1408c0020(CombatPathT_Generic_ExitWater_Standard_None* self) : owner(self) {}
+    ~Guard_1408c0020() {
+        char* refObj = (char*)owner->request;  // src: GUESS (medium) refcounted member at +0x38
+        if (refObj && _InterlockedExchangeAdd((volatile long*)(refObj + 8), -1) == 1)
+            ((PolymorphicObject*)refObj)->DeletingDtor(1);
+    }
+};
+}
+namespace {
+// BaseDtor_1408c0020: runs the destructor of CombatPath (the base part) when its scope ends
+struct BaseDtor_1408c0020 {
+    void* self;
+    explicit BaseDtor_1408c0020(void* p) : self(p) {}
+    ~BaseDtor_1408c0020() { CombatPath_dtor_d8c20(self); }
+};
+// FreeOnExit_1408c0020: frees the 0x70-byte object block when its scope ends
+struct FreeOnExit_1408c0020 {
+    void* block;
+    explicit FreeOnExit_1408c0020(void* p) : block(p) {}
+    ~FreeOnExit_1408c0020() { operator_delete_sized(block, 0x70); }
+};
+}
+
 // sub_1408c0020  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyExitWater,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyExitWater@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyExitWater@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
-CombatPathT* CombatPathT_Generic_ExitWater_Standard_None::Destruct_1408c0020(char flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/RefPathDeletingDtor.cpp)
+CombatPathT* CombatPathT_Generic_ExitWater_Standard_None::Destruct_1408c0020(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408c0020);
     (*(void**)this) = CombatPathT_CombatPathingGoalPolicyExitWater_CombatPathingSearchPolicyStandard_vftable;
-    ((CombatPath*)this)->Stop();
-    // +0x38 is not in the CombatPathT header; left as a raw offset
-    Struct_1408bfd80_ref* refObj = (Struct_1408bfd80_ref*)this->request;  // src: GUESS (medium) refcounted member at +0x38
-    // release the refcounted member when this is the last reference
-    if (refObj && _InterlockedExchangeAdd((volatile long*)refObj->unk08, -1) == 1)
-        ((PolymorphicObject*)refObj)->DeletingDtor(1);
-    ((void (*)(void*))CombatPath_dtor_d8c20)(this);
-    // bit 0 requests freeing the object (deleting destructor)
-    if (flags & 1)
-        operator_delete_sized(this, 0x70);
+    {
+        // the reference held in this->request is released after Stop, when the scope ends
+        Guard_1408c0020 release(this);
+        ((CombatPath*)this)->Stop();
+    }
+    {
+        // the base destructor runs when this scope ends
+        BaseDtor_1408c0020 base(this);
+    }
+    // bit 0 requests freeing the object (deleting destructor): the block is freed when this scope ends
+    if (flags & 1) {
+        FreeOnExit_1408c0020 block(this);
+    }
     return this;
 }

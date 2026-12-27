@@ -29,8 +29,8 @@ struct NiBinaryStream;
 extern "C" BGSSaveGameBuffer* BGSSaveGameBuffer_ctor(BGSSaveGameBuffer* a);  // 140639900
 extern "C" void BGSSaveGameBuffer_dtor(BGSSaveGameBuffer* self);  // 140639920
 extern "C" long long BGSSaveGameBuffer_Save_39990(BGSSaveGameBuffer* a1, NiBinaryStream* a2);  // 140639990
-extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s);  // 140639b90
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s, unsigned flags);  // 140639b90
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 // 140639f00
 namespace {
 struct StrArray {
@@ -168,10 +168,10 @@ void BGSSaveLoadHistory::Save(char* target /* src: GUESS (medium) */) {
     StreamBuf buf;
     unsigned int count = strArray->size;
     unsigned int i = 0;
-    BGSSaveGameBuffer_SaveDataEndian((char*)buf.data, &count, 4);
+    BGSSaveGameBuffer_SaveDataEndian((char*)buf.data, &count, 4, 4, 0);
     if (count > 0) {
         do {
-            BGSSaveGameBuffer_SaveString((char*)buf.data, strArray->data[i]);
+            BGSSaveGameBuffer_SaveString((char*)buf.data, strArray->data[i], 0);
             ++i;
         } while (i < count);
     }

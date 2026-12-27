@@ -42,7 +42,7 @@ struct TESBipedModelForm : public BaseFormComponent {
     clib::BV_TESBipedModelForm_constraintTemplate constraintTemplate; // C8  TESModelRDT (view: our accesses)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** Destruct();                       // sub_1401df2e0
+    __declspec(noinline) void** Destruct() noexcept;                       // sub_1401df2e0
     SKD_METHOD char* GetWorldTESModel(int index /* src: GUESS (medium) */); // sub_1401df8d0
     __declspec(noinline) TESBipedModelForm* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_1401dfc30
     SKD_METHOD long long InitComponent(TESObjectARMO* apOwner /* name src: FO4_PDB */); // sub_1401df480

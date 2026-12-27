@@ -64,7 +64,7 @@ extern "C" void BSJobs_JobList_AddJob(char** self, void* a, void* b);  // 140ebb
 extern "C" void EmptyFunction_a6bb0(const char* file, int line);  // 1415a6bb0
 extern "C" unsigned BSTArray_Add_8ba50(char* self);  // 14078ba50
 extern "C" long long sub_140789380(unsigned);
-extern "C" long long sub_140789320(unsigned);
+extern "C" void sub_140789320(unsigned);
 extern "C" char* DAT_143245540;
 extern "C" unsigned DAT_143245550;
 extern "C" unsigned DAT_143245548;

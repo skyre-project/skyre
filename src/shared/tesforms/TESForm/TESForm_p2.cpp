@@ -1446,34 +1446,31 @@ long long TESForm::AddChangeRecord(int slot /* src: GUESS (low) */, long long va
     return ((long long (*)(char*, long long))(*(const TESForm_vtbl**)(this))->AddChange)((char*)this, 0x20000);
 }
 
+namespace {
+// the entry whose masked form ID is the wanted one, or null
+inline Struct_1403aca50_entry** FindEntry_1403aca50(Struct_1403aca50_result* result, unsigned int wanted) {
+    const unsigned int count = result->unk90;  // src: GUESS (medium) container entry count
+    for (unsigned int index = 0; index < count; ++index) {
+        Struct_1403aca50_entry** entry = (Struct_1403aca50_entry**)result->unk80 + index;
+        if (((*entry)->unk18 & 0x3fffffff) == wanted)
+            return entry;
+    }
+    return nullptr;
+}
+}
+
 // sub_1403aca50  name: `anonymous namespace'::SceneActionResultsCallBack::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of REFREventCallbacks::IEventCallback; the LE vtable of the same class and base has the same number of slots (5) and this function there)
 // sub_1403aca50: find entry in result->array(+0x80, count +0x90) whose (dword +0x18 & 0x3fffffff) == a1->+0x14; set its +0x29 byte.
-long long TESForm::MarkMatchingEntryFlag() {
+// body: MUDCRAB (skyrim_shared/quest/SceneActionResultsCallBack_3aca50.cpp)
+void TESForm::MarkMatchingEntryFlag() {
     SKD_FN(1403aca50);
-    unsigned formID = this->formID;
-    // TESForm::LookupByID keyed by formFlags
-    Struct_1403aca50_result* result = (Struct_1403aca50_result*)TESForm_GetFormByNumericID(this->formFlags);  // src: GUESS (low) container, later reused for masked entry ID
+    const unsigned int wanted = this->formID;
+    Struct_1403aca50_result* result = (Struct_1403aca50_result*)TESForm_GetFormByNumericID(this->formFlags);
     if (result) {
-        unsigned count = result->unk90;  // src: GUESS (medium) container entry count
-        unsigned index = 0;  // src: GUESS (medium) loop index
-        if (count) {
-            long long entries = result->unk80;  // src: GUESS (medium) entry array
-            Struct_1403aca50_entry* entry;  // src: GUESS (medium) matching entry
-            while (1) {
-                entry = (Struct_1403aca50_entry*)*ARRAY_ELEMENT(char*, entries, index);
-                result = (Struct_1403aca50_result*)(entry->unk18 & 0x3fffffff);
-                if ((unsigned)(long long)result == formID)
-                    break;
-                index = index + 1;
-                if (index >= count)
-                    return (long long)result;
-            }
-            // mark the matched entry (flag byte at +0x29)
-            if (entry)
-                entry->unk29 = 1;
-        }
+        Struct_1403aca50_entry** found = FindEntry_1403aca50(result, wanted);
+        if (found && *found)
+            (*found)->unk29 = 1;
     }
-    return (long long)result;
 }
 
 // sub_1403ad770  name: `anonymous namespace'::ScenePhaseResultsCallBack::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of REFREventCallbacks::IEventCallback; the LE vtable of the same class and base has the same number of slots (5) and this function there)

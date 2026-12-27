@@ -53,7 +53,7 @@ struct BGSTypedItem {
     SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeRandom(unsigned int flags /* src: GUESS (medium) */); // sub_140458230
     __declspec(noinline) BGSTypedItem* DeletingDtor_BGSProcedureTreeRandomExecState(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140458270
     SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeSequence(unsigned int flags /* src: GUESS (medium) */); // sub_1404582d0
-    SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeSequenceExecState(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_140458310
+    __declspec(noinline) BGSTypedItem* DeletingDtor_BGSProcedureTreeSequenceExecState(unsigned int deleteFlag /* src: GUESS (medium) */) noexcept; // sub_140458310
     SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeSimultaneous(unsigned int flags /* src: GUESS (medium) */); // sub_140458370
     SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeSimultaneousExecState(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1404583b0
     SKD_METHOD BGSTypedItem* DeletingDtor_BGSProcedureTreeStacked(unsigned int deleteFlags /* src: GUESS (high) */); // sub_1404583e0

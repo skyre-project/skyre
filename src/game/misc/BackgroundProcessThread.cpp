@@ -196,18 +196,28 @@ unsigned long long BackgroundProcessThread::ThreadProc_140194e00() {
     return 0;
 }
 
+namespace {
+// the module's allocation tag for the length of a scope; the destructor puts the previous tag back
+struct AllocTagScope14019be90 {
+    unsigned int saved;
+    explicit AllocTagScope14019be90(unsigned int value) : saved(h9_tlsAllocTag) {
+        h9_tlsAllocTag = value;
+    }
+    ~AllocTagScope14019be90() noexcept { h9_tlsAllocTag = saved; }
+};
+}
+
 // sub_14019be90  name: BackgroundProcessThread::~BackgroundProcessThread  // src: GUESS (confidence: high) (sets vtable, releases owned member, calls base dtor, then conditionally frees self via deleteFlag)
+// body: MUDCRAB (bscore/BackgroundProcessThread.cpp)
 BackgroundProcessThread* BackgroundProcessThread::DeletingDtor(unsigned int deleteFlag /* src: GUESS (high) */) {
     SKD_FN(14019be90);
     (*(void**)this) = BackgroundProcessThread_vftable;
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    int* tag = (int*)&tls->allocTag;  // src: GUESS (medium)
-    int oldTag = *tag;  // src: GUESS (medium)
-    *tag = 0x59;
-    SynchronizedPriorityQueue* ownedObj = this->taskQueue;  // src: GUESS (medium)
-    if (ownedObj)
-        ((PolymorphicObject*)ownedObj)->DeletingDtor(1);
-    *tag = oldTag;
+    {
+        AllocTagScope14019be90 scope(0x59u);
+        SynchronizedPriorityQueue* ownedObj = this->taskQueue;  // src: GUESS (medium)
+        if (ownedObj)
+            ((PolymorphicObject*)ownedObj)->DeletingDtor(1);
+    }
     ((BSTaskThread*)this)->Destruct();
     if (deleteFlag & 1)
         operator_delete_sized(this, 0x78);

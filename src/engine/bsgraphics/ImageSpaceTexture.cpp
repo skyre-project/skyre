@@ -121,22 +121,18 @@ void ImageSpaceTexture::GetDimensions(int* outFirst /* src: GUESS (medium) */, i
 }
 
 // sub_1415550d0  name: ImageSpaceTexture::ClearTexture  // src: LE_MAP (matched by hand, confidence: medium: body, callers; ImageSpaceTexture::ClearTexture: releases the texture; ReturnTextures calls it for the textures that the effect borrowed)
-// Release refcounted handle: drop ref at [a1], call vtbl[1] on last ref, reset [a1+8]/[a1+0x10].
-__int64 ImageSpaceTexture::ClearTexture() {
+// Release refcounted handle: drop ref at [a1], call DeleteThis on last ref, reset [a1+8]/[a1+0x10].
+// body: MUDCRAB (unmapped/leaves/Unk15550d0_15550d0.cpp)
+void ImageSpaceTexture::ClearTexture() {
     SKD_FN(1415550d0);
-    Struct_1415550d0_self* handle /* src: GUESS (high) */ = (Struct_1415550d0_self*)this;
-    Struct_1415550d0_self* self = handle;  // src: GUESS (high)
+    Struct_1415550d0_self* self = (Struct_1415550d0_self*)this;  // src: GUESS (high)
     volatile long* refObj = (volatile long*)self->unk00;  // src: GUESS (high)
-    __int64 returnValue;  // src: GUESS (medium)
     if (refObj) {
         self->unk00 = 0;
-        // Atomic decrement of the refcount stored at refObj + 8 bytes.
-        returnValue = (unsigned)_InterlockedExchangeAdd(refObj + 2, -1);
-        if ((int)returnValue == 1)
-            // Last reference dropped: invoke vtable slot 1 (destructor-like) on the object.
-            returnValue = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);
+        // Atomic decrement of the refcount at refObj + 8 bytes; the last release calls the object's slot-1 destructor.
+        if (_InterlockedExchangeAdd(refObj + 2, -1) == 1)
+            ((NiRefObject*)refObj)->DeleteThis();
     }
     self->unk08 = -1;
     self->unk10 = 0;
-    return returnValue;  // src: GUESS (low)
 }

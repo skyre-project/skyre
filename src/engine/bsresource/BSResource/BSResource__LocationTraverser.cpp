@@ -24,7 +24,8 @@ void** BSResource__LocationTraverser::LocationTraverser() {
 // sub_140ed0d70 -- scalar deleting destructor of the RegisterPrefix Traverser (BSResource::LocationTraverser
 // derived): install the derived vtable, tear down the embedded sub-object at +8 (sub_140ec7ee0), restore the
 // LocationTraverser base vtable, and free the 0xf0-byte object when bit 0 of the delete flag is set.
-BSResource__LocationTraverser* BSResource__LocationTraverser::Destruct_140ed0d70(char flags /* src: GUESS (medium) (delete flag, bit 0 frees) */) {
+// body: MUDCRAB (unmapped/support/Objed0d70.cpp)
+BSResource__LocationTraverser* BSResource__LocationTraverser::Destruct_140ed0d70(unsigned int flags /* src: GUESS (medium) (delete flag, bit 0 frees) */) {
     SKD_FN(140ed0d70);
     void** self = (void**)this;
     *self = vtbl_141a44e48;

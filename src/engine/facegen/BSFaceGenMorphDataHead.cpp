@@ -75,7 +75,7 @@ extern "C" bool sub_140eb1300(const char* a, const char** b);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void* CompactingStore_Accessor_dtor(void** slot);  // 140ce48c0
 struct Struct_140437ed0;
-extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
+extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec) throw(...);  // 140ce2900
 extern "C" char* FffTriFileDataS_GetDiffMorph(Struct_140437ed0* array, void* unused, unsigned index);  // 1415a4eb0
 extern "C" char* FffTriFileDataS_GetStatMorph(Struct_140437ed0* self, void* unused, unsigned idx);  // 1415a5140
 extern "C" const char* BSFaceGenKeyframeMultiple_GetExpressionName(unsigned i);  // 14043aca0
@@ -128,8 +128,8 @@ inline void PushByte(char* smallArrArg /* src: GUESS (medium) */, unsigned char 
     data[idx] = val;
 }
 }
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct BSDynamicTriShape;
 struct BSFaceGenMorphDataHead;
 extern "C" long long* BSFaceGenMorphDataHead_GetDynamicMorph(BSFaceGenMorphDataHead*, void*, void*);
@@ -275,26 +275,57 @@ long long* BSFaceGenMorphDataHead::GetDynamicMorph(long long key /* src: GUESS (
     return 0;
 }
 
+namespace {
+// the morph array member (at +0x50): storage word and data pointer, then the count at +0x60
+struct SmallArrayStorage_140438fc0 {
+    int capacity;        // 00  negative: the data is stored inline
+    unsigned int unk04;  // 04
+    void* dataOrLocal;   // 08
+    void* Data() { return capacity < 0 ? (void*)&dataOrLocal : dataOrLocal; }
+};
+struct SmallArrayCount_140438fc0 {
+    unsigned int count;  // 00
+    unsigned int unk04;  // 04
+};
+struct SmallArray_140438fc0 : SmallArrayStorage_140438fc0, SmallArrayCount_140438fc0 {};
+static_assert(sizeof(SmallArray_140438fc0) == 0x18, "SmallArray_140438fc0 layout");
+
+// the block release of the array: the heap deallocation ends this scope
+struct BlockRelease_140438fc0 {
+    SmallArray_140438fc0* arr;
+    ~BlockRelease_140438fc0() { BSTSmallArrayHeapAllocatorCore_Deallocate((int*)arr); }
+};
+// the count part of the array: its base destructor ends this scope
+struct CountBaseDtor_140438fc0 {
+    SmallArrayCount_140438fc0* countBase;
+    ~CountBaseDtor_140438fc0() { BSTArrayBase_dtor_e0ca0(countBase); }
+};
+// the sized free of the deleting destructor ends this scope
+struct ObjectFree_140438fc0 {
+    BSFaceGenMorphDataHead* obj;
+    ~ObjectFree_140438fc0() { operator_delete_sized(obj, 0x68); }
+};
+}
+
 // sub_140438fc0  name: BSFaceGenMorphDataHead::`scalar deleting destructor'  // src: LE_MAP (??_GBSFaceGenMorphDataHead@@UAEPAXI@Z, matched by vtable slot 0x0 of BSFaceGenMorphDataHead; was: BSFaceGenMorphDataHead::~BSFaceGenMorphDataHead (src: FNV_XBOX_PDB))
+// body: MUDCRAB (unmapped/support/BSFaceGenMorphDataHead_438fc0.cpp)
 BSFaceGenMorphDataHead* BSFaceGenMorphDataHead::DeletingDtor(unsigned int flags /* src: GUESS (medium) free-memory bit of the deleting dtor */) {
     SKD_FN(140438fc0);
     try {
         *(void**)this = BSFaceGenMorphDataHead_vftable;
-        char* ownedBuf = (char*)&this->dynamicMorphs.capacity;  // src: GUESS (low) pointer to owned buffer, inline or heap
-        if (*(int*)&this->dynamicMorphs.data >= 0)  // src: GUESS (confidence: medium) (read off the code: member none)
-            ownedBuf = *(char**)&this->dynamicMorphs.capacity;
-        char* releasePtr = (char*)&this->dynamicMorphs.size;  // src: GUESS (low) embedded object released below
-        if (ownedBuf) {
-            // release the owned buffer record, then clear its slot
-            BSTSmallArrayHeapAllocatorCore_Deallocate((int*)&this->dynamicMorphs);
-            releasePtr = (char*)&this->dynamicMorphs.size;
-            *(int*)releasePtr = 0;
+        // the morph array member goes first: its block is released, then the count is cleared
+        SmallArray_140438fc0* arr = (SmallArray_140438fc0*)&this->dynamicMorphs;
+        if (arr->Data() != nullptr) {
+            { BlockRelease_140438fc0 release{arr}; }
+            arr->count = 0;
         }
-        BSTArrayBase_dtor_e0ca0(releasePtr);
+        // then the count part is destroyed by its base destructor
+        { CountBaseDtor_140438fc0 countBase{arr}; }
         *(void**)this = NiRefObject_vftable;
         _InterlockedDecrement(&(*(long*)&NiRefObject_ms_uiObjects));
-        if (flags & 1)
-            operator_delete_sized(this, 0x68);
+        if (flags & 1) {
+            ObjectFree_140438fc0 objectFree{this};
+        }
         return this;
     } catch (...) {
         throw;

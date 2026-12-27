@@ -12,36 +12,39 @@ static_assert(sizeof(Struct_1410ab780_ref) == 0x10, "Struct_1410ab780_ref layout
 }
 
 namespace {
-// Struct_1410ab780_ref2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410ab780_ref2 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1410ab780_ref2) == 0x10, "Struct_1410ab780_ref2 layout");
+// drops one reference; the last release calls vtbl slot 1 (DeleteThis)
+void Drop_1410ab780(Struct_1410ab780_ref* ref) {
+    long remaining = _InterlockedDecrement((volatile long*)&ref->unk08);
+    if (remaining == 0)
+        ((long long (*)(char*))(*(const NiRefObject_vtbl**)ref)->DeleteThis)((char*)ref);
 }
-
-namespace {
-// Struct_1410ab780_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1410ab780_self {
-    unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+// holds the reference at +8 of its owner: Reset clears it and drops it, the destructor drops whatever it still holds
+struct Holder_1410ab780 {
+    Struct_1410ab780_ref* object;
+    ~Holder_1410ab780() {
+        if (object)
+            Drop_1410ab780(object);
+    }
+    void Reset() {
+        Struct_1410ab780_ref* old = object;
+        if (old) {
+            object = nullptr;
+            Drop_1410ab780(old);
+        }
+    }
 };
-static_assert(sizeof(Struct_1410ab780_self) == 0x10, "Struct_1410ab780_self layout");
+// the owner record: the holder sits at +8 and is destroyed in place
+struct Owner_1410ab780 {
+    unsigned char _pad_0[0x8];
+    Holder_1410ab780 held;  // 08
+    ~Owner_1410ab780() {
+        held.Reset();
+    }
+};
+static_assert(sizeof(Owner_1410ab780) == 0x10, "Owner_1410ab780 layout");
 }
-// sub_1410ab780: release refcounted pointer at +8 (clear slot, drop ref, dispatch vtbl[1] on last ref), then release again if still set.
-extern "C" __int64 sub_1410ab780(Struct_1410ab780_self* self /* src: GUESS (medium) */) {
-    Struct_1410ab780_ref* ref = (Struct_1410ab780_ref*)self->unk08;  // src: GUESS (medium) refcounted object held at +8
-    __int64 result = 0;  // src: GUESS (low) return value of the last release
-    if (ref) {
-        self->unk08 = 0;  // clear the slot before dropping the reference
-        result = (unsigned)_InterlockedExchangeAdd((volatile long*)&ref->unk08, -1);
-        if ((int)result == 1)
-            result = ((long long (*)(char*))(*(const NiRefObject_vtbl**)ref)->DeleteThis)((char*)ref);  // last ref: vtbl[1] (DeleteThis)
-    }
-    Struct_1410ab780_ref2* ref2 = (Struct_1410ab780_ref2*)self->unk08;  // src: GUESS (low) slot re-read in case it was repopulated
-    if (ref2) {
-        if (_InterlockedExchangeAdd((volatile long*)&ref2->unk08, -1) == 1)
-            return ((long long (*)(char*))(*(const NiRefObject_vtbl**)ref2)->DeleteThis)((char*)ref2);
-    }
-    return result;
+// sub_1410ab780: the holder at +8 is reset and then destroyed in place: the slot is cleared, the reference dropped, and the destructor drops what the holder still holds.
+// body: MUDCRAB (unmapped/support/Owner10ab780_10ab780.cpp)
+extern "C" void sub_1410ab780(Owner_1410ab780* self /* src: GUESS (medium) */) throw(...) {
+    self->~Owner_1410ab780();
 }

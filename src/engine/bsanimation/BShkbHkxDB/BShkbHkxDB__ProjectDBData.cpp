@@ -193,27 +193,43 @@ __int64 BShkbHkxDB__ProjectDBData::Destruct_140bc4b50() {
     return hkLoader_dtor_3c300(self);
 }
 
+namespace {
+// state values of the claim word: free, claimed by a caller, ready for waiting callers
+constexpr unsigned int kStateFreebc4cd0 = 0;
+constexpr unsigned int kStateClaimedbc4cd0 = 1;
+constexpr unsigned int kStateReadybc4cd0 = 2;
+// spin counter of the wait in BeginPopulateHandles: yields for the first 10000 rounds, then sleeps 1 ms per round
+struct SpinBackoff_140bc4cd0 {
+    unsigned int spins;
+    SpinBackoff_140bc4cd0() : spins(0) {}
+    void Pause() {
+        if (spins < 10000) {
+            ++spins;
+            Sleep(0);
+        } else {
+            Sleep(1);
+        }
+    }
+};
+}
+
 // sub_140bc4cd0  name: BShkbHkxDB::ProjectDBData::BeginPopulateHandles  // src: FO4_PDB (BShkbHkxDB::ProjectDBData::BeginPopulateHandles, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.944), agrees with candidate rank 1)
 // sub_140bc4cd0 -- try-acquire a state word (0->1); on contention, spin/sleep until state >= 2 and return false.
+// body: MUDCRAB (unmapped/support/Ownerbc4cd0_bc4cd0.cpp)
 bool BShkbHkxDB__ProjectDBData::BeginPopulateHandles(void* arpHandleA__p) {
     SKD_FN(140bc4cd0);
     Struct_140bc4cd0_arpHandleA* arpHandleA /* name src: FO4_PDB */ = (Struct_140bc4cd0_arpHandleA*)arpHandleA__p;
-  bool acquired = _InterlockedCompareExchange((volatile long*)&this->loadedState, 1, 0) == 0;  // src: GUESS (high)
-  if (acquired) {
-    arpHandleA->unk00 = &this->handles;
-    return acquired;  // src: GUESS (low)
-  }
-  unsigned spinCount = 0;  // src: GUESS (medium)
-  arpHandleA->unk00 = 0;
-  unsigned state = *(volatile unsigned*)&this->loadedState;  // src: GUESS (high)
-  // Wait until the holder publishes state >= 2; back off to longer sleeps after many spins.
-  while (state < 2) {
-    bool longWait = spinCount > 9999;  // src: GUESS (medium)
-    if (!longWait) spinCount++;
-    Sleep(longWait);
-    state = *(volatile unsigned*)&this->loadedState;
-  }
-  return acquired;  // src: GUESS (low)
+    bool claimed = _InterlockedCompareExchange((volatile long*)&this->loadedState, kStateClaimedbc4cd0, kStateFreebc4cd0) == kStateFreebc4cd0;  // src: GUESS (high)
+    if (claimed) {
+        arpHandleA->unk00 = &this->handles;
+    } else {
+        arpHandleA->unk00 = 0;
+        // Wait until the holder publishes state >= 2; back off to longer sleeps after many spins.
+        SpinBackoff_140bc4cd0 backoff;
+        while (*(volatile unsigned*)&this->loadedState < kStateReadybc4cd0)
+            backoff.Pause();
+    }
+    return claimed;
 }
 
 // sub_140bc4d70  name: BShkbHkxDB::ProjectDBData::EndPopulateHandles  // src: FO4_PDB (order: between 140bc4cd0 and 140bc4d90; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 26, here 25)

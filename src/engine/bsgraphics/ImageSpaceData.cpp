@@ -15,6 +15,28 @@ namespace {
 struct Block50 {
     unsigned long long q[10];
 };
+// the colour triple at +0x34 of the settings block
+struct Color_141536f80 {
+    float red;
+    float green;
+    float blue;
+};
+// the object as this function sees it: the 0x50-byte settings block, and the factor copy at +0x98
+struct Settings_141536f80 {
+    unsigned char head[0x30];  // 00..30
+    float amount;              // 30
+    Color_141536f80 color;     // 34..40
+    unsigned char tail[0x10];  // 40..50
+    unsigned char gap[0x48];   // 50..98
+    float scale;               // 98
+};
+static_assert(offsetof(Settings_141536f80, scale) == 0x98, "Settings_141536f80 layout");
+// scales a colour by a factor kept in the object; the factor is taken by reference, so it is read from +0x98 again
+inline void ScaleColor_141536f80(Color_141536f80& color, const float& scale) {
+    color.red *= scale;
+    color.green *= scale;
+    color.blue *= scale;
+}
 }
 
 // sub_141536ff0  name: ImageSpaceData::NormalizeColors  // src: FO4_PDB (?NormalizeColors@ImageSpaceData@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.4, 2.3 above the next one)
@@ -90,18 +112,16 @@ void ImageSpaceData::ApplyBaseModifier(const float* multiplier /* src: GUESS (me
 // sub_141536f80  name: ImageSpaceData::CopyAndScaleSettings  // src: GUESS (confidence: low) (copies a 0x50-byte block, then scales +0x34/+0x38/+0x3c by the +0x30 factor; caller is image-space i)
 // sub_141536f80: copy the 0x50-byte settings block from src into dst, then keep the value at +0x30 in +0x98 and
 // scale the three floats at +0x34/+0x38/+0x3c by it (called by the image-space manager init sub_1414ed620).
+// body: MUDCRAB (unmapped/support/FreeFunction_1536f80.cpp)
 void ImageSpaceData::CopyAndScaleSettings(void* source__p) {
     SKD_FN(141536f80);
-    float* settings /* src: GUESS (medium) */ = (float*)this;
+    Settings_141536f80* settings /* src: GUESS (medium) */ = (Settings_141536f80*)this;
     const Block50* source /* src: GUESS (medium) */ = (const Block50*)source__p;
     // copy the whole 0x50-byte block first
     *(Block50*)settings = *source;
-    // float index 0x26 is byte offset +0x98; index 0xc is +0x30 (scale factor)
-    settings[0x26] = settings[0xc];
-    // scale +0x34, +0x38, +0x3c by the factor
-    settings[0xd] = settings[0xc] * settings[0xd];
-    settings[0xe] = settings[0xe] * settings[0x26];
-    settings[0xf] = settings[0x26] * settings[0xf];
+    // keep the factor at +0x98 and scale the colour triple by it
+    settings->scale = settings->amount;
+    ScaleColor_141536f80(settings->color, settings->scale);
 }
 
 // sub_141537310  name: ImageSpaceData::AccumulateStatsRecord  // src: GUESS (confidence: low) (running maxima, weight-by-field sums, and keyed block copies into one aggregate; owning class unclea)

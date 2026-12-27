@@ -23,7 +23,7 @@ struct RefRel {
     ~RefRel() { _InterlockedDecrement(rc); }
 };
 }
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
 // sub_14053e250  name: BGSLOSData::~BGSLOSData  // src: GUESS (confidence: medium) (resets vtable twice, frees two owned pointers via MemoryManager::Deallocate, decrements a refcount o)
 // BGSLOSData dtor: vtable reset, two MM frees, refcount decrement (sub_14053e250)
@@ -45,23 +45,37 @@ void** BGSLOSData::Destruct() {
     return (void**)NiRefObject_vftable;
 }
 
+namespace {
+// the NiRefObject part of the destruction: reset to its vtable, then drop the live object count
+struct DtorBase14053e630 {
+    ~DtorBase14053e630() {
+        *(void**)this = NiRefObject_vftable;
+        _InterlockedDecrement(&NiRefObject_ms_uiObjects);
+    }
+};
+// the BGSLOSData part: its vtable, then release the two MM-owned members; the base part runs after it
+struct DtorBody14053e630 : DtorBase14053e630 {
+    ~DtorBody14053e630() {
+        *(void**)this = BGSLOSData_vftable;
+        Opaque_14053e630_member* member = (Opaque_14053e630_member*)((BGSLOSData*)this)->unk10;  // src: GUESS (medium)
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(member, false);
+        member = (Opaque_14053e630_member*)((BGSLOSData*)this)->unk18;
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(member, false);
+    }
+};
+}
+
 // sub_14053e630  name: BGSLOSData::~BGSLOSData  // src: GUESS (confidence: high) (scalar deleting dtor, comment above)
 // BGSLOSData scalar deleting dtor: release two MM-owned members, reset to NiRefObject vtbl, optional free(0x28).
-BGSLOSData* BGSLOSData::DeletingDtor(unsigned int flags) {
+// body: MUDCRAB (unmapped/support/BGSLOSData_53e630.cpp)
+BGSLOSData* BGSLOSData::DeletingDtor(unsigned int flags) noexcept {
     SKD_FN(14053e630);
-    // set vtbl to the BGSLOSData vtable while releasing members
-    (*(void**)this) = BGSLOSData_vftable;
-    Opaque_14053e630_member* member = (Opaque_14053e630_member*)(this->unk10);  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(member, false);
-    member = (Opaque_14053e630_member*)(this->unk18);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(member, false);
-    // reset to the NiRefObject base vtable before dropping the ref
-    (*(void**)this) = NiRefObject_vftable;
-    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
+    // the members are released, then the ref is dropped, both inside the body's destructor
+    ((DtorBody14053e630*)this)->~DtorBody14053e630();
     if (flags & 1)
         operator_delete_sized(this, 0x28);
     return this;

@@ -6,12 +6,11 @@ extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" ImageSpaceManager* DAT_1433d40a0;  // class: ImageSpaceManager (te: EVID1: alloc 0x220 + ctor 0x1414ed370 stored here; COMMONLIB ImageSpaceManager::GetSingleton, sizeof 0x220)
 extern "C" void* DAT_1431dfb70;
 
+// body: MUDCRAB (leaves/GlobalToggleHandler.cpp)
 extern "C" char sub_14037db50() {
-    const char* stateText = "OFF";  // src: GUESS (high) (string shown as ON/OFF in the comment)
     *(char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISSimpleColor) + 0x10) =
         (*(char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISSimpleColor) + 0x10) == 0);
-    if (*(char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISSimpleColor) + 0x10))
-        stateText = "ON";
-    ConsoleLog_PrintLine(g_pConsoleLog, " SimpleColor is now %s", stateText);
+    ConsoleLog_PrintLine(g_pConsoleLog, " SimpleColor is now %s",
+        *(char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISSimpleColor) + 0x10) ? "ON" : "OFF");
     return 1;
 }

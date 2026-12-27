@@ -306,45 +306,28 @@ void BSPSysSimpleColorModifier::LoadBinary(NiStream* kStream /* name src: FO4_PD
     return (void)(NiColorA_LoadBinary_f31c0(&this->color3, kStream));
 }
 
+namespace {
+// one float through the stream's write function; the byte count it returns goes into the stream's counter at +8
+void WriteScalar_14157d040(NiBinaryStream* stream, float* value) {
+    int size = sizeof(*value);
+    stream->_absoluteCurrentPos += ((XferFn)stream->_writeFn)(stream, value, size, &size, 1);
+}
+}
+
 // sub_14157d040  name: BSPSysSimpleColorModifier::SaveBinary  // src: FO4_PDB (BSPSysSimpleColorModifier::SaveBinary, Diaphora partial match (Local affinity, ratio 0.703), agrees with candidate rank 1)
 // sub_14157d040: init sub_140fa1090, six vfunc writes accumulated into *(a2+0x2a0)+8, then three sub_140ef32b0 calls (tail).
+// body: MUDCRAB (unmapped/support/BSPSysSimpleColorModifier_157d040.cpp)
 void BSPSysSimpleColorModifier::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) {
     SKD_FN(14157d040);
     this->NiPSysModifier::SaveBinary(kStream);
-    NiBinaryStream* oStream;  // src: GUESS (medium)
-    int len;  // src: GUESS (low)
-    int written;  // src: GUESS (medium)
 
-    // each field is written through the stream's oStr vfunc at +0x18; the byte count goes into the stream's counter at +8
-    oStream = kStream->oStr;
-    len = 4;
-    written = (((int (*)(char*, char*, unsigned int, int*, int))oStream->_writeFn))((char*)oStream, (char*)&this->fadeInPct, 4, &len, 1);
-    len = 4;
-    *(int*)&oStream->_absoluteCurrentPos += written;
-
-    oStream = kStream->oStr;
-    written = (((int (*)(char*, char*, unsigned int, int*, int))oStream->_writeFn))((char*)oStream, (char*)&this->fadeOutPct, 4, &len, 1);
-    len = 4;
-    *(int*)&oStream->_absoluteCurrentPos += written;
-
-    oStream = kStream->oStr;
-    written = (((int (*)(char*, char*, unsigned int, int*, int))oStream->_writeFn))((char*)oStream, (char*)&this->color1EndPct, 4, &len, 1);
-    len = 4;
-    *(int*)&oStream->_absoluteCurrentPos += written;
-
-    oStream = kStream->oStr;
-    written = (((int (*)(char*, char*, unsigned int, int*, int))oStream->_writeFn))((char*)oStream, (char*)&this->color2StartPct, 4, &len, 1);
-    len = 4;
-    *(int*)&oStream->_absoluteCurrentPos += written;
-
-    oStream = kStream->oStr;
-    written = (((int (*)(char*, char*, unsigned int, int*, int))oStream->_writeFn))((char*)oStream, (char*)&this->color2EndPct, 4, &len, 1);
-    len = 4;
-    *(int*)&oStream->_absoluteCurrentPos += written;
-
-    oStream = kStream->oStr;
-    written = (((int (*)(char*, char*, unsigned int, int*, int))oStream->_writeFn))((char*)oStream, (char*)&this->color3StartPct, 4, &len, 1);
-    *(int*)&oStream->_absoluteCurrentPos += written;
+    // each field is written through the stream's write function
+    WriteScalar_14157d040(kStream->oStr, &this->fadeInPct);
+    WriteScalar_14157d040(kStream->oStr, &this->fadeOutPct);
+    WriteScalar_14157d040(kStream->oStr, &this->color1EndPct);
+    WriteScalar_14157d040(kStream->oStr, &this->color2StartPct);
+    WriteScalar_14157d040(kStream->oStr, &this->color2EndPct);
+    WriteScalar_14157d040(kStream->oStr, &this->color3StartPct);
 
     // three sub-objects serialized in turn (the color1, color2 and color3 blocks)
     NiColorA_SaveBinary_f32b0(&this->color1, kStream);

@@ -17,20 +17,17 @@ struct Opaque_1414cca40_self;
 #include "types/_nested.h"
 extern "C" void BSTArray_dtor_c6d50(void* p);  // 1414c6d50
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" long long sub_1414cca40(Opaque_1414cca40_self* self /* src: GUESS (medium) */) {
-    unsigned int prevRefs;  // src: GUESS (high)
+// body: MUDCRAB (unmapped/support/Obj14cca40.cpp)
+extern "C" void sub_1414cca40(Opaque_1414cca40_self* self /* src: GUESS (medium) */) {
     if (self) {
+        Struct_1414cca40_self* obj = (Struct_1414cca40_self*)self;
         // Atomic decrement; the old value of 1 means this release dropped the last reference.
-        prevRefs = _InterlockedExchangeAdd((volatile long*)self, -1);
-        if (prevRefs == 1) {
-            BSTArray_dtor_c6d50(((Struct_1414cca40_self*)self)->unk10);
-            BSFixedString_Release(((Struct_1414cca40_self*)self)->unk08);
-            return ((long long (*)(void*, int))operator_delete_sized)(self, 0x28);
+        if (_InterlockedExchangeAdd((volatile long*)obj, -1) == 1) {
+            BSTArray_dtor_c6d50(obj->unk10);
+            BSFixedString_Release(obj->unk08);
+            operator_delete_sized(obj, 0x28);
         }
-    } else {
-        return (long long)self;
     }
-    return prevRefs;
 }

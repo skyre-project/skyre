@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct std__ostringstream {
-    SKD_METHOD char* Destruct_140a749f0(char deleteFlags /* src: GUESS (medium) */); // sub_140a749f0
+    SKD_METHOD char* Destruct_140a749f0(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140a749f0
 };

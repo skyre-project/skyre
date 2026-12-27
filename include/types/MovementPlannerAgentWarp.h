@@ -78,7 +78,7 @@ struct MovementPlannerAgentWarp : public MovementPlannerAgent, public IMovementS
     SKD_METHOD void SaveGame(PathingStreamSaveGame* arStream /* name src: FO4_PDB */); // sub_1407a9dd0
     SKD_METHOD long long LoadGame(PathingStreamLoadGame* pathingStreamLoadGame /* src: GUESS (medium) */); // sub_1407a9e60
     SKD_METHOD bool BuildBackwardRequest(char** outRecord /* src: GUESS (medium) */, PathingRequest* actor /* src: GUESS (medium) */, char** pathHolder /* src: GUESS (medium) */); // sub_1407a9f20
-    SKD_METHOD void** DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1407aa870
+    __declspec(noinline) void** DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept;       // sub_1407aa870
     SKD_METHOD bool BuildForwardRequest(void** outRef /* src: GUESS (medium) */, PathingRequest* source /* src: GUESS (medium) */);  // sub_1407aa3f0
     SKD_METHOD void ResetStateToIdle();                 // sub_1407aa5f0
     SKD_METHOD MovementPlannerAgentWarp* Construct_1407aa7a0(); // sub_1407aa7a0

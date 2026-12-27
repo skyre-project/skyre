@@ -169,7 +169,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     SKD_METHOD unsigned long long SetCellNodeFlag0(unsigned char setFlag /* src: GUESS (medium) */); // sub_1401b56c0
     SKD_METHOD void UpdatePhysicsTransforms(TESObjectCELL* visitRoot /* src: GUESS (medium) */, GridCellArray* cellGrid /* src: GUESS (medium) */); // sub_1401b5930
     SKD_METHOD void UpdateReferences();                 // sub_1402b79e0
-    SKD_METHOD void ProcessPendingObject();             // sub_1402b7bc0
+    __declspec(noinline) void ProcessPendingObject();   // sub_1402b7bc0
     SKD_METHOD TESObjectCELL* Construct();              // sub_1402b7ce0
     SKD_METHOD void* ReleaseMembers();                  // sub_1402b7f10
     SKD_METHOD int ClearData_1402b8200();               // sub_1402b8200
@@ -189,7 +189,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     SKD_METHOD void AttachToPortalGraph();              // sub_1402bd290
     SKD_METHOD NiNode* Load3D();                        // sub_1402bd4b0
     SKD_METHOD void Clear3D();                          // sub_1402be420
-    SKD_METHOD long long SetDetachTime(int enable /* src: GUESS (low) */, char force /* src: GUESS (low) */); // sub_1402be610
+    SKD_METHOD long long SetDetachTime(unsigned int enable /* src: GUESS (low) */, char force /* src: GUESS (low) */); // sub_1402be610
     SKD_METHOD void SetCellOwnership(TESForm* extraPtr /* src: GUESS (medium) */);           // sub_1402be6d0
     SKD_METHOD void SetDefaultFormID();                 // sub_1402be980
     SKD_METHOD char* QueryCellCenterSpatial();          // sub_1402be9d0
