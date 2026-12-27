@@ -127,7 +127,7 @@ struct bhkTransformShape : public bhkShape {
     SKD_METHOD void** Destruct();                       // sub_1410b3b20
     SKD_METHOD void* Create(void* initArg /* src: GUESS (low) */); // sub_1410b3b60
     SKD_METHOD long long GetOrCreateSerializable(bool* outWasNull /* src: GUESS (medium) */); // sub_1410b3c60
-    SKD_METHOD void ReleaseSerializable(char release /* src: GUESS (medium) */); // sub_1410b3d70
+    __declspec(noinline) void ReleaseSerializable(char release /* src: GUESS (medium) */); // sub_1410b3d70
     SKD_METHOD void Init_1410b3e20(char* transform /* src: GUESS (medium) (matrix source read at +0x10..+0x4c) */); // sub_1410b3e20
     SKD_METHOD long long CopyMembers(bhkTransformShape* extra /* src: GUESS (low) */, char* scaleSource /* src: GUESS (medium) */); // sub_1410b3fa0
     SKD_METHOD char ForwardQueryToChildShape(float* query /* src: GUESS (low) */); // sub_1410b4050

@@ -551,85 +551,62 @@ void bhkConstraint::SetEntityB_141091a10(hkReferencedObject* obj) {
     }
 }
 
+namespace {
+// the clone map's bucket chain for key: the entry holding it, or null when the chain has no such key
+Struct_141091ca0_entry1* CloneMapFind_141091ca0(NiCloningProcess* cache, unsigned long long key, unsigned hash) {
+    Struct_141091ca0_entry1* entry = (Struct_141091ca0_entry1*)cache->cloneMap.entries;
+    if (!entry)
+        return 0;
+    entry += (cache->cloneMap.capacity - 1) & hash;
+    if (!entry->unk10)
+        return 0;
+    do {
+        if (entry->unk00 == key)
+            return entry;
+        entry = (Struct_141091ca0_entry1*)entry->unk10;
+    } while ((char*)entry != (char*)cache->cloneMap.sentinel);
+    return 0;
+}
+}
+
 // sub_141091ca0  name: bhkConstraint::CopyMembers  // src: LE_MAP (matched by hand, confidence: medium: body, callers; bhkConstraint::CopyMembers: gets the clones of the two entities from the cloning process and links the new constraint to them, as in the LE signature)
 // sub_141091ca0: refresh cached node links on a1 (via vcall +0x178), then tail-call sub_141082860.
-long long bhkConstraint::CopyMembers_141091ca0(bhkConstraint* ctx /* src: GUESS (low) */, NiCloningProcess* cache /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/bhkConstraint_1091ca0.cpp)
+void bhkConstraint::CopyMembers_141091ca0(bhkConstraint* ctx /* src: GUESS (low) */, NiCloningProcess* cache /* src: GUESS (low) */) {
     SKD_FN(141091ca0);
     bhkSerializable* self = (bhkSerializable*)this;
-    unsigned hash1 = 0;  // src: GUESS (medium) hash of key1
-    unsigned hash2 = 0;  // src: GUESS (medium) hash of key2
-    unsigned long long link2Result = 0;  // src: GUESS (medium) second cached node
-    unsigned long long key1 = 0;  // src: GUESS (medium) first node key
-    NiObject* key2 = 0;  // src: GUESS (medium) second node key
-    unsigned long long bucket = 0;  // src: GUESS (medium) bucket index
-    u64 unusedKey = 0;  // src: GUESS (low) never read
-    long long linkResult;  // src: GUESS (medium) result of Unk_2F
-    hkpWorldObject* firstLink;  // src: GUESS (medium) link at node+0x18
-    hkpWorldObject* secondLink;  // src: GUESS (medium) link at node+0x20
-    long long entryData;  // src: GUESS (low) entry value
-    s64 entryLink;  // src: GUESS (low) entry chain link
-    bhkRefObject* found1;  // src: GUESS (low) matched entry value
-    long long found2;  // src: GUESS (low) matched entry value
-    long long table1;  // src: GUESS (low) bucket table
-    long long table2;  // src: GUESS (low) bucket table
-    Struct_141091ca0_linkedNode* linkedNode;  // src: GUESS (medium) object base (result - 8)
-    Struct_141091ca0_entry1* entry1;  // src: GUESS (low) bucket entry
-    Struct_141091ca0_entry1* entry2;  // src: GUESS (low) bucket entry
-
-    linkResult = self->CreateCinfo((bool*)&hash2);
-    linkedNode = (Struct_141091ca0_linkedNode*)(linkResult ? (char*)(linkResult - 8) : 0);
+    {
+    unsigned hash1;  // src: GUESS (medium) hash of key1
+    unsigned hash2;  // src: GUESS (medium) hash of key2
+    long long linkResult = self->CreateCinfo((bool*)&hash2);  // src: GUESS (medium) result of Unk_2F
+    Struct_141091ca0_linkedNode* linkedNode = (Struct_141091ca0_linkedNode*)(linkResult ? (char*)(linkResult - 8) : 0);  // src: GUESS (medium) object base (result - 8)
     if (cache->scale.x != 1.0f)
         ((hkConstraintCinfo*)linkedNode)->CloneData(nullptr, cache);
 
-    firstLink = (hkpWorldObject*)linkedNode->unk18;
-    key1 = firstLink ? firstLink->userData : 0;
-    secondLink = (hkpWorldObject*)linkedNode->unk20;
-    key2 = (NiObject*)(secondLink ? secondLink->userData : 0);
+    hkpWorldObject* firstLink = (hkpWorldObject*)linkedNode->unk18;  // src: GUESS (medium) link at node+0x18
+    unsigned long long key1 = firstLink ? firstLink->userData : 0;  // src: GUESS (medium) first node key
+    hkpWorldObject* secondLink = (hkpWorldObject*)linkedNode->unk20;  // src: GUESS (medium) link at node+0x20
+    NiObject* key2 = (NiObject*)(secondLink ? secondLink->userData : 0);  // src: GUESS (medium) second node key
     linkedNode->unk18 = 0;
     linkedNode->unk20 = 0;
 
-    // First key: probe the bucket chain for a cached entry.
+    // first key: its clone is the cached entry, if the map has one
     if (key1) {
         BSCRC32_CRC_8Bytes(&hash1, key1);
-        table1 = (long long)cache->cloneMap.entries;
-        if (table1) {
-            bucket = (unsigned long long)(cache->cloneMap.capacity - 1) & (unsigned long long)hash1;
-            entry1 = &((Struct_141091ca0_entry1*)table1)[bucket];
-            if (entry1->unk10) {
-                while (entry1->unk00 != key1) {
-                    entry1 = (Struct_141091ca0_entry1*)entry1->unk10;
-                    if ((char*)entry1 == (char*)cache->cloneMap.sentinel)
-                        goto LABEL_21;
-                }
-                found1 = (bhkRefObject*)entry1->unk08;
-                entryData = found1 ? (long long)found1->referencedObject : 0;
-                linkedNode->unk18 = entryData;
-            }
+        Struct_141091ca0_entry1* entry1 = CloneMapFind_141091ca0(cache, key1, hash1);
+        if (entry1) {
+            bhkRefObject* found1 = (bhkRefObject*)entry1->unk08;
+            linkedNode->unk18 = found1 ? (long long)found1->referencedObject : 0;
+        }
+
+        // second key: the same lookup, falling back to a fresh clone of the object
+        if (key2) {
+            BSCRC32_CRC_8Bytes(&hash2, (unsigned long long)key2);
+            Struct_141091ca0_entry1* entry2 = CloneMapFind_141091ca0(cache, (unsigned long long)key2, hash2);
+            long long found2 = entry2 ? entry2->unk08 : (long long)key2->CreateClone(cache);
+            linkedNode->unk20 = found2 ? (unsigned long long)((bhkRefObject*)found2)->referencedObject : 0;
         }
     }
-LABEL_21:
-    // Second key: same probe; on a miss, fall back to a virtual lookup on key2.
-    if (key1 && key2) {
-        BSCRC32_CRC_8Bytes(&hash2, (unsigned long long)key2);
-        table2 = (long long)cache->cloneMap.entries;
-        entry2 = 0;
-        if (table2) {
-            bucket = (unsigned long long)(cache->cloneMap.capacity - 1) & (unsigned long long)hash2;
-            entry2 = &((Struct_141091ca0_entry1*)table2)[bucket];
-        }
-        if (table2 && entry2->unk10) {
-            while (entry2->unk00 != (unsigned long long)key2) {
-                entry2 = (Struct_141091ca0_entry1*)entry2->unk10;
-                if ((char*)entry2 == (char*)cache->cloneMap.sentinel)
-                    goto LABEL_26;
-            }
-            found2 = entry2->unk08;
-        } else {
-        LABEL_26:
-            found2 = (long long)key2->CreateClone(cache);
-        }
-        link2Result = found2 ? (unsigned long long)((bhkRefObject*)found2)->referencedObject : 0;
-        linkedNode->unk20 = link2Result;
     }
-    return bhkSerializable_CopyMembers(self, ctx, cache);
+    bhkSerializable_CopyMembers(self, ctx, cache);
 }

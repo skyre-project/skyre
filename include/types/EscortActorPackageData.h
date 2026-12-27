@@ -49,7 +49,7 @@ struct EscortActorPackageData : public ActorPackageData {
     SKD_METHOD void Destruct();                         // sub_1407b94a0
     SKD_METHOD unsigned long long LoadGame(BGSLoadGameBuffer* apCustomLoadGameBuffer /* name src: FO4_PDB */);       // sub_1407b9740
     SKD_METHOD __int64 Init(int* ahActor /* name src: FO4_PDB */, TESPackage* package /* src: GUESS (medium) */); // sub_1407b9550
-    SKD_METHOD EscortActorPackageData* DeletingDtor(unsigned int flags);  // sub_1407b9a00
+    SKD_METHOD EscortActorPackageData* DeletingDtor(unsigned int flags) noexcept;  // sub_1407b9a00
     SKD_METHOD void AddEscortedActor(int* ahActor /* name src: FO4_PDB */); // sub_1407b9580
     SKD_METHOD unsigned GetNumEscortedActorsOfType(Actor* key /* src: GUESS (medium) */, long long param /* src: GUESS (medium) */); // sub_1407b9800
 };

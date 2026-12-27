@@ -17,63 +17,72 @@ struct Entry {
     u64 value;
     Entry* next;
 };
+
+// CRC32 of a key; its low bits pick the home slot
+struct KeyHash_1404eb7d0 {
+    u32 hashValue;
+    explicit KeyHash_1404eb7d0(const u64& key) { BSCRC32_CRC_8Bytes(&hashValue, key); }
+};
+
+// writes key, value and chain link into a slot
+void SetEntry_1404eb7d0(Entry* slot, u64 const& key, u64 const& value, Entry* next) {
+    slot->key = key;
+    slot->value = value;
+    slot->next = next;
 }
 
-extern "C" bool sub_1404eb7d0(clib::BSTScatterTableBody* table /* src: GUESS (medium) */, u64* key, u64* value) {
-    u32 hash32;  // src: GUESS (high)
-    BSCRC32_CRC_8Bytes(&hash32, *key);
-    u64 hash64 = hash32;  // src: GUESS (high)
+// takes a free slot, scanning down from the last free index; charges one free slot when any was found
+Entry* GetNewEntry_1404eb7d0(clib::BSTScatterTableBody* table, Entry* entries) {
+    Entry* result = 0;
+    const u32 available = table->free;
+    if (available) {
+        const u32 mask = table->capacity - 1;
+        do {
+            table->good = (table->good - 1) & mask;
+            Entry* candidate = entries + table->good;
+            if (!candidate->next) result = candidate;
+        } while (!result);
+        table->free = available - 1;
+    }
+    return result;
+}
+}
+
+// body: MUDCRAB (gamebryo/nimain/Owner4eb7d0.cpp)
+extern "C" bool sub_1404eb7d0(clib::BSTScatterTableBody* table /* src: GUESS (medium) */, u64* key, u64* value, bool* replaced /* src: GUESS (low) */) {
+    KeyHash_1404eb7d0 keyHash(*key);
+    const u32 hash = keyHash.hashValue;
     for (;;) {
-        Entry* entries = ((Entry*)table->entries);  // src: GUESS (high)
+        Entry* entries = (Entry*)table->entries;  // src: GUESS (high)
         if (entries) {
-            u32 capMask = table->capacity - 1;  // src: GUESS (high)
-            Entry* homeEntry = entries + (hash64 & capMask);  // src: GUESS (medium)
-            if (!homeEntry->next) {
-                homeEntry->key = *key;
-                homeEntry->value = *value;
-                homeEntry->next = ((Entry*)table->sentinel);
+            Entry* bucket = entries + (hash & (table->capacity - 1));  // src: GUESS (medium)
+            if (!bucket->next) {
+                SetEntry_1404eb7d0(bucket, *key, *value, (Entry*)table->sentinel);
                 --table->free;
                 return true;
             }
-            Entry* chainIt = homeEntry;  // src: GUESS (medium)
+            Entry* cursor = bucket;  // src: GUESS (medium)
             do {
-                if (chainIt->key == *key) {
-                    chainIt->value = *value;
+                if (cursor->key == *key) {
+                    cursor->value = *value;
                     return true;
                 }
-                chainIt = chainIt->next;
-            } while (chainIt != ((Entry*)table->sentinel));
-            Entry* freeSlot = 0;  // src: GUESS (medium)
-            u32 freeCount = table->free;
-            if (freeCount) {
-                u32 freeIdx = table->good;  // src: GUESS (medium)
-                do {
-                    freeIdx = (freeIdx - 1) & capMask;
-                    Entry* candidate = entries + freeIdx;  // src: GUESS (medium)
-                    table->good = freeIdx;
-                    if (candidate->next) candidate = freeSlot;
-                    freeSlot = candidate;
-                } while (!freeSlot);
-                table->free = freeCount - 1;
-            }
+                cursor = cursor->next;
+            } while (cursor != (Entry*)table->sentinel);
+            Entry* freeSlot = GetNewEntry_1404eb7d0(table, entries);  // src: GUESS (medium)
             if (freeSlot) {
-                u32 occHash;  // src: GUESS (medium)
-                BSCRC32_CRC_8Bytes(&occHash, homeEntry->key);
-                Entry* occHome = entries + ((table->capacity - 1) & occHash);  // src: GUESS (medium)
-                if (homeEntry == occHome) {
-                    Entry* oldNext = homeEntry->next;  // src: GUESS (medium)
-                    freeSlot->key = *key;
-                    freeSlot->value = *value;
-                    freeSlot->next = oldNext;
-                    homeEntry->next = freeSlot;
+                KeyHash_1404eb7d0 bucketHash(bucket->key);
+                const u32 existingHash = bucketHash.hashValue;
+                Entry* home = entries + (existingHash & (table->capacity - 1));  // src: GUESS (medium)
+                if (bucket == home) {
+                    SetEntry_1404eb7d0(freeSlot, *key, *value, bucket->next);
+                    bucket->next = freeSlot;
                 } else {
-                    Entry* prev = occHome;  // src: GUESS (medium)
-                    while (prev->next != homeEntry) prev = prev->next;
-                    *freeSlot = *homeEntry;
+                    Entry* prev = home;  // src: GUESS (medium)
+                    while (prev->next != bucket) prev = prev->next;
+                    *freeSlot = *bucket;
                     prev->next = freeSlot;
-                    homeEntry->key = *key;
-                    homeEntry->value = *value;
-                    homeEntry->next = ((Entry*)table->sentinel);
+                    SetEntry_1404eb7d0(bucket, *key, *value, (Entry*)table->sentinel);
                 }
                 return true;
             }

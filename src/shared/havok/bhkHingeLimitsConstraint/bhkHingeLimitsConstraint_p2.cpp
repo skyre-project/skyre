@@ -22,7 +22,7 @@ extern "C" char DAT_143338998[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" long long sub_141091ca0(bhkSerializable* a, bhkConstraint* b, NiCloningProcess* c);
+extern "C" void sub_141091ca0(bhkSerializable* a, bhkConstraint* b, NiCloningProcess* c);
 namespace {
 struct TagScope {
     int* slot;

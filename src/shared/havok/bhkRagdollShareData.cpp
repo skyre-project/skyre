@@ -25,7 +25,7 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" long DAT_14331c620;
-extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
+extern "C" void hkReferencedObject_RemoveReference(RefObj* obj) throw(...);  // 140aa2770
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 // module TLS +0x768
 namespace {
@@ -37,13 +37,47 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
+extern "C" void operator_delete_sized(void**, unsigned long long) throw(...);  // 1415a743c
 // module TLS +0x768
 namespace {
 struct TagScope_14107b1a0 {
     unsigned old;
     TagScope_14107b1a0() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x36; }
     ~TagScope_14107b1a0() { core1_tlsAllocTag = old; }
+};
+
+// one reference slot of the ragdoll data: released when its scope ends, the slot is read only then
+struct RefRelease_14107b1a0 {
+    void** slot;
+    explicit RefRelease_14107b1a0(void** s) : slot(s) {}
+    ~RefRelease_14107b1a0() throw(...) {
+        if (*slot)
+            hkReferencedObject_RemoveReference((RefObj*)*slot);
+    }
+};
+
+// one owned object slot: its deleting destructor runs when its scope ends
+struct PolyRelease_14107b1a0 {
+    void** slot;
+    explicit PolyRelease_14107b1a0(void** s) : slot(s) {}
+    ~PolyRelease_14107b1a0() throw(...) {
+        if (*slot)
+            ((PolymorphicObject*)*slot)->DeletingDtor(1);
+    }
+};
+
+// the block at +0x38: its destructor releases the owned object under tag 0x36; delete frees the block
+struct Sub38Block_14107b1a0 {
+    PolymorphicObject* owned;
+    ~Sub38Block_14107b1a0() {
+        TagScope_14107b1a0 tag;
+        PolyRelease_14107b1a0 ownedRef((void**)&owned);
+    }
+    static void operator delete(void* block) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(block, true);
+    }
 };
 }
 
@@ -100,35 +134,23 @@ void** bhkRagdollShareData::Destruct() {
 
 // sub_14107b1a0  name: bhkRagdollShareData::~bhkRagdollShareData  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkRagdollShareData, by order between named slots)
 // bhkRagdollShareData dtor: vptr reset, release refs at +0x10..+0x28, tagged teardown of +0x38, optional free.
-bhkRagdollShareData* bhkRagdollShareData::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/bhkRagdollShareData_107b1a0.cpp)
+bhkRagdollShareData* bhkRagdollShareData::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) noexcept {
     SKD_FN(14107b1a0);
-    (*(void**)(this)) = bhkRagdollShareData_vftable;
+    *(void**)this = bhkRagdollShareData_vftable;
     {
-        TagScope_14107b1a0 tg;
-        if (((void**)this)[2])
-            hkReferencedObject_RemoveReference((RefObj*)((void**)this)[2]);  // src: GUESS (low)
-        void* ref3 = ((void**)this)[3];  // src: GUESS (low)
-        if (ref3)
-            ((PolymorphicObject*)ref3)->DeletingDtor(1);
-        if (((void**)this)[4])
-            hkReferencedObject_RemoveReference((RefObj*)((void**)this)[4]);  // src: GUESS (low)
-        if (((void**)this)[5])
-            hkReferencedObject_RemoveReference((RefObj*)((void**)this)[5]);  // src: GUESS (low)
-        void** shareSlot = (void**)((void**)this)[7];  // src: GUESS (medium)
-        if (shareSlot) {
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
-            core1_tlsAllocTag = 0x36;
-            void* obj = *shareSlot;  // src: GUESS (medium)
-            if (obj)
-                ((PolymorphicObject*)obj)->DeletingDtor(1);
-            core1_tlsAllocTag = savedTag;
-            if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-            MemoryManager_Instance_cbuffer.Deallocate(shareSlot, true);
-        }
+        TagScope_14107b1a0 tag;
+        // released in the order low, high, sgToRagdoll, ragdollToSG; each release ends its own scope
+        { RefRelease_14107b1a0 lowRef(&lowSkel); }        // src: GUESS (low)
+        { PolyRelease_14107b1a0 highRef(&highSkel); }     // src: GUESS (low)
+        { RefRelease_14107b1a0 sgRef(&sgToRagdoll); }     // src: GUESS (low)
+        { RefRelease_14107b1a0 ragdollRef(&ragdollToSG); }  // src: GUESS (low)
+        Sub38Block_14107b1a0* sub38 = (Sub38Block_14107b1a0*)sharedLookData;  // src: GUESS (medium)
+        if (sub38)
+            delete sub38;
     }
-    (*(void**)(this)) = NiRefObject_vftable;
-    _InterlockedDecrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
+    *(void**)this = NiRefObject_vftable;
+    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (freeSelf & 1)
         operator_delete_sized((void**)this, 0x40);  // src: GUESS (low)
     return this;  // src: GUESS (low)

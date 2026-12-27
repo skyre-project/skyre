@@ -118,7 +118,7 @@ extern "C" void* sub_1403ae570(void*, void*, void*, void*);
 extern "C" int sub_1403ae630(void*, void*);
 extern "C" void sub_1403ae6c0(void*, void*);
 extern "C" void sub_1403b4b40();
-extern "C" void* sub_1403ba7f0(void*);
+extern "C" void sub_1403ba7f0(void*);
 extern "C" void sub_1403ba870(void*);
 extern "C" void sub_1403ba920();
 extern "C" void* sub_1403eb1e0(void*);
@@ -498,7 +498,7 @@ extern "C" void sub_1403b2b90(void* a, void* b) { sub_1401e5700(a, b); }
 extern "C" void sub_1403b2ba0() { sub_1401e5770(); }
 extern "C" void sub_1403b2bb0() { sub_1401e5850(); }
 extern "C" unsigned int sub_1403b4f50(char* a, void* b) { return sub_1401f00f0(a + 0x30, b); }
-extern "C" void* sub_1403ba7d0(void* a) { return sub_1403ba7f0(a); }
+extern "C" void sub_1403ba7d0(void* a) { return sub_1403ba7f0(a); }
 extern "C" void sub_1403ba7e0(void* a) { sub_1403ba870(a); }
 extern "C" void sub_1403ba910(char* a) { ((void(*)(char*))sub_1403ba920)(a + 0x8); }
 extern "C" void sub_1403de560(char* a) { ((void(*)(char*))sub_140297aa0)(a + 0x8); }

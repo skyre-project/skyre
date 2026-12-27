@@ -45,7 +45,7 @@ extern "C" void ActionInput_dtor_f3900(void* self);  // 1401f3900
 extern "C" char* BSTArrayBase_ctor(void* self);  // 140ce0970
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void ActionInput_ctor(void* self, int idx, char* a1, int z0, void* z1);  // 1401f3a20
-extern "C" void* sub_1403ba7f0(void* arr);
+extern "C" void sub_1403ba7f0(void* arr);
 extern "C" char DAT_1418058f8[];
 extern "C" char DAT_1418058c0[];
 extern "C" int DAT_1420b96b8[];

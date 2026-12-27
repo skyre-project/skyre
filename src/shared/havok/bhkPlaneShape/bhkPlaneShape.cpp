@@ -45,7 +45,7 @@ extern "C" char DAT_141a8d290[];
 extern "C" int DAT_1433388d8;
 extern "C" long long bhkShape_CopyMembers(bhkShape* shape /* src: GUESS (medium) */, bhkShape* ctx /* src: GUESS (low) */, void* scaleSource /* src: GUESS (low) */);  // 141082e70
 typedef unsigned long long u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
+extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name) throw(...);  // 140cdd7e0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
@@ -244,6 +244,7 @@ bhkSerializable* bhkPlaneShape::GetOrCreateSerializable(bool* wasNull /* src: GU
 // sub_1410b1540  name: bhkPlaneShape::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 // sub_1410b1540: cloned from sub_1410acfd0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410b1540: TLS-tagged teardown of a1->+0x18 via the 0x14369a810 manager (sets tag 0x35 for the duration).
+// body: MUDCRAB (leaves/ScopedScrapFree.cpp)
 void bhkPlaneShape::KillCinfo(bool freeSerializable /* src: GUESS (medium) */) {
     SKD_FN(1410b1540);
     TagScope_1410b1540 ts;
@@ -252,8 +253,7 @@ void bhkPlaneShape::KillCinfo(bool freeSerializable /* src: GUESS (medium) */) {
         if (block) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
-            heap->Deallocate((unsigned long long)block);
+            MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr)->Deallocate((unsigned long long)block);
             this->serializable = nullptr;
         }
     }

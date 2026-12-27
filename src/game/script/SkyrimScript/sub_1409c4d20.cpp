@@ -7,14 +7,20 @@
 
 namespace {
 // Struct_1409c4d20_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Node;
 struct Struct_1409c4d20_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;   // 04
+    unsigned int freeCount;  // 08
+    unsigned int lastFree;   // 0C
+    Node* sentinel;          // 10
+    unsigned char _pad_18[0x8];
+    Node* entries;           // 20
 };
-static_assert(sizeof(Struct_1409c4d20_self) == 0x8, "Struct_1409c4d20_self layout");
+static_assert(sizeof(Struct_1409c4d20_self) == 0x28, "Struct_1409c4d20_self layout");
 }
 
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
+extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);  // 140ce2570
 extern "C" void BSTScatterTable_Resize_c58c0(void* self);  // 1409c58c0
 
 namespace {
@@ -26,94 +32,86 @@ struct Node {
 };
 }
 
-extern "C" char sub_1409c4d20(SkyrimScript__Profiler* self /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, u64* value /* src: GUESS (medium) */) {
-    unsigned hashKey;  // src: GUESS (medium)
-    unsigned homeHash;  // src: GUESS (medium)
-    unsigned hash;  // src: GUESS (medium)
-    unsigned probe;  // src: GUESS (low)
-    unsigned mask;  // src: GUESS (medium)
-    int owner;  // src: GUESS (medium)
-    Node* buckets;  // src: GUESS (medium)
-    Node* bucket;  // src: GUESS (medium)
-    Node* cur;  // src: GUESS (medium)
-    Node* freeNode;  // src: GUESS (medium)
-    Node* cand;  // src: GUESS (low)
-    Node* home;  // src: GUESS (medium)
-    Node* nextNode;  // src: GUESS (low)
-    Node* it;  // src: GUESS (medium)
-    Node* head;  // src: GUESS (low)
-    Node* head2;  // src: GUESS (low)
+namespace {
+// writes one entry; the chain link is given by the caller
+void SetEntry_1409c4d20(Node* slot, const unsigned int& key, const unsigned long long& value, Node* next) {
+    slot->key = key;
+    slot->val = value;
+    slot->next = next;
+}
 
-    BSCRC32_CRC_4Bytes(&hashKey, *key);
-    hash = hashKey;
+// CRC of a key: the constructor stores the hash in the object, and the caller reads the member
+struct CrcHash_1409c4d20 {
+    unsigned int hashValue;
+    explicit CrcHash_1409c4d20(const unsigned int& key) { BSCRC32_CRC_4Bytes(&hashValue, key); }
+};
 
-top:
-    // no bucket array yet: let the helper allocate/grow it, then retry
-    buckets = *(Node**)&self->stackLogs.free;
-    if (!buckets) {
-        BSTScatterTable_Resize_c58c0(self);
-        goto top;
-    }
-    mask = ((Struct_1409c4d20_self*)self)->unk04 - 1;
-    bucket = buckets + (hash & mask);
-    if (bucket->next) {
-        // home bucket is occupied: scan the chain for an existing key first
-        cur = buckets + (hash & mask);
+// takes a free entry by walking backwards from the cursor; returns null when none is free
+Node* GetNewEntry_1409c4d20(Struct_1409c4d20_self* table, Node* entries) {
+    Node* result = nullptr;
+    const unsigned int available = table->freeCount;
+    if (available != 0) {
+        const unsigned int mask = table->capacity - 1;
         do {
-            if (cur->key == *key) {
-                cur->val = *value;
+            table->lastFree = (table->lastFree - 1) & mask;
+            Node* candidate = &entries[table->lastFree];
+            if (candidate->next == nullptr)
+                result = candidate;
+        } while (result == nullptr);
+        table->freeCount = available - 1;
+    }
+    return result;
+}
+}
+
+// body: MUDCRAB (unmapped/support/Function_9c4d20.cpp)
+extern "C" char sub_1409c4d20(SkyrimScript__Profiler* self /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, u64* value /* src: GUESS (medium) */, bool*) {
+    Struct_1409c4d20_self* table = (Struct_1409c4d20_self*)self;
+    CrcHash_1409c4d20 keyHash(*key);
+    const unsigned int hash = keyHash.hashValue;  // src: GUESS (medium)
+
+    for (;;) {
+        Node* entries = table->entries;
+        if (entries) {
+            Node* bucket = &entries[hash & (table->capacity - 1)];
+            if (!bucket->next) {
+                // empty home bucket: insert directly
+                SetEntry_1409c4d20(bucket, *key, *value, table->sentinel);
+                --table->freeCount;
                 return 1;
             }
-            cur = cur->next;
-        } while (cur != (Node*)self->stackLogs.pad00);
-        owner = self->lock.owningThread;
-        freeNode = 0;
-        if (!owner) {
-            BSTScatterTable_Resize_c58c0(self);
-            goto top;
+
+            // home bucket is occupied: an existing key is updated in place
+            Node* cursor = bucket;
+            do {
+                if (cursor->key == *key) {
+                    cursor->val = *value;
+                    return 1;
+                }
+                cursor = cursor->next;
+            } while (cursor != table->sentinel);
+
+            Node* freeSlot = GetNewEntry_1409c4d20(table, entries);
+            if (freeSlot) {
+                CrcHash_1409c4d20 bucketHash(bucket->key);
+                const unsigned int homeHash = bucketHash.hashValue;  // src: GUESS (medium)
+                Node* home = &entries[homeHash & (table->capacity - 1)];
+                if (bucket == home) {
+                    // occupant belongs in its home bucket: link the new node right after it
+                    SetEntry_1409c4d20(freeSlot, *key, *value, bucket->next);
+                    bucket->next = freeSlot;
+                } else {
+                    // occupant is out of place: move it to the free slot and take over the bucket
+                    Node* prev = home;
+                    while (prev->next != bucket)
+                        prev = prev->next;
+                    *freeSlot = *bucket;
+                    prev->next = freeSlot;
+                    SetEntry_1409c4d20(bucket, *key, *value, table->sentinel);
+                }
+                return 1;
+            }
         }
-        // search backwards for a free slot to hold the new node
-        probe = self->lock.lockCount;
-        do {
-            probe = mask & (probe - 1);
-            self->lock.lockCount = probe;
-            cand = buckets + probe;
-            if (cand->next)
-                cand = freeNode;
-            freeNode = cand;
-        } while (!cand);
-        self->lock.owningThread = owner - 1;
-        if (!freeNode) {
-            BSTScatterTable_Resize_c58c0(self);
-            goto top;
-        }
-        BSCRC32_CRC_4Bytes(&homeHash, bucket->key);
-        home = buckets + (homeHash & (unsigned)(((Struct_1409c4d20_self*)self)->unk04 - 1));
-        if (bucket == home) {
-            // occupant belongs in its home bucket: link the new node right after it
-            nextNode = bucket->next;
-            freeNode->key = *key;
-            freeNode->val = *value;
-            freeNode->next = nextNode;
-            bucket->next = freeNode;
-        } else {
-            // occupant is out of place: move it to the free slot and take over the bucket
-            for (it = home->next; it != bucket; it = it->next)
-                home = it;
-            *freeNode = *bucket;
-            home->next = freeNode;
-            head = (Node*)self->stackLogs.pad00;
-            bucket->key = *key;
-            bucket->val = *value;
-            bucket->next = head;
-        }
-    } else {
-        // empty home bucket: insert directly
-        head2 = (Node*)self->stackLogs.pad00;
-        bucket->key = *key;
-        bucket->val = *value;
-        bucket->next = head2;
-        --*(int*)&self->lock.owningThread;
+        BSTScatterTable_Resize_c58c0(table);
     }
-    return 1;
 }

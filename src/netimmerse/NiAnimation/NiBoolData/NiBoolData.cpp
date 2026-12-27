@@ -44,9 +44,9 @@ extern "C" char DAT_141a56de8[];
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
 extern "C" void EmptyFunction_75580(void* p);  // 140f75580
-extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
-extern "C" void operator_delete_array_sized();  // 1415a7f50
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
+extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiObject* NiObject_ctor(NiObject* self);
@@ -140,24 +140,54 @@ bool NiBoolData::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
     return 0;
 }
 
+namespace {
+// the key array block: keys points past an 8-byte count header; the block is freed when this object dies
+struct KeyArrayBlock_140f75590 {
+    char* allocHeader;
+    explicit KeyArrayBlock_140f75590(char* keys) : allocHeader(keys - 8) {}  // src: GUESS (medium) (allocation base of keys array)
+    ~KeyArrayBlock_140f75590() {
+        operator_delete_array_sized(allocHeader, 8ULL * *(unsigned long long*)allocHeader + 8);
+    }
+};
+
+// the key elements: sub_1415a7e5c is CRT_EHVectorDestructorIterator, it runs sub_140f75580 over each element
+struct KeyArrayElements_140f75590 {
+    char* keys;
+    explicit KeyArrayElements_140f75590(char* k) : keys(k) {}
+    ~KeyArrayElements_140f75590() {
+        CRT_EHVectorDestructorIterator(keys, 8, ((Struct_140f75590_keys*)keys)[-1].unk00, EmptyFunction_75580);
+    }
+};
+
+// the NiBoolData teardown as a local object: the constructor sets the NiBoolData vtable, the destructor
+// destroys the key array first and then tears down the NiRefObject part
+struct NiBoolDataTeardown_140f75590 {
+    NiBoolData* obj;
+    explicit NiBoolDataTeardown_140f75590(NiBoolData* o) : obj(o) { *(void**)obj = NiBoolData_vftable; }
+    ~NiBoolDataTeardown_140f75590() {
+        char* keys = (char*)obj->pkKeys;  // src: GUESS (medium) (pkKeys array, element dtor loop)
+        if (keys) {
+            // constructed first, so destroyed last: the block goes after the elements
+            KeyArrayBlock_140f75590 block(keys);
+            KeyArrayElements_140f75590 elements(keys);
+        }
+        *(void**)obj = NiRefObject_vftable;
+        _InterlockedDecrement(&NiRefObject_ms_uiObjects);
+    }
+};
+}
+
 // sub_140f75590  name: NiBoolData::`scalar deleting destructor'  // src: LE_MAP (??_GNiBoolData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiBoolData; was: NiBoolData::~NiBoolData (src: FNV_XBOX_PDB))
 // NiBoolData scalar/vector deleting destructor (sub_140f75590).
-NiBoolData* NiBoolData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
+// body: MUDCRAB (gamebryo/nimain/NiBoolData_f75590.cpp)
+NiBoolData* NiBoolData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140f75590);
-    (*(void**)this) = NiBoolData_vftable;
-    char* keys = (char*)this->pkKeys;  // src: GUESS (medium) (pkKeys array, element dtor loop)
-    if (keys) {
-        // keys points past an 8-byte count header; the allocation starts at keys - 8
-        char* allocHeader = keys - 8;  // src: GUESS (medium) (allocation base of keys array)
-        // sub_1415a7e5c is CRT_EHVectorDestructorIterator: runs sub_140f75580 over each element
-        CRT_EHVectorDestructorIterator(keys, 8, ((Struct_140f75590_keys*)keys)[-1].unk00, EmptyFunction_75580);
-        ((void (*)(void*, unsigned long long))(void*)&operator_delete_array_sized)(allocHeader, 8ULL * *(unsigned long long*)allocHeader + 8);
+    {
+        NiBoolDataTeardown_140f75590 teardown(this);
     }
-    (*(void**)this) = NiRefObject_vftable;
-    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     // bit 0 of deleteFlags requests freeing the object itself (sizeof 0x28)
     if ((deleteFlags & 1) != 0)
-        ((void (*)(void*, unsigned int))(void*)&operator_delete_sized)(this, 0x28);
+        operator_delete_sized(this, 0x28);
     return this;  // src: GUESS (low)
 }
 

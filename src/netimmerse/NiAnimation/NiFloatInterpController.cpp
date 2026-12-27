@@ -29,7 +29,8 @@ extern "C" int DAT_14369ac98;
 extern "C" char DAT_14331ebb8[];
 extern "C" void NiFloatInterpolator_SetPoseValue(NiFloatInterpolator* p, float f);  // 140f61770
 extern "C" char DAT_141a5e620[];
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
+extern "C" void NiTimeController_dtor_f82c0(NiFloatInterpController* self) throw(...);  // 140ef82c0
 extern "C" long long sub_140f62de0(void*, void*, void*);
 
 // sub_140f97f30  name: NiFloatInterpController::CreatePoseInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x37 of NiFloatInterpController, by order between named slots)
@@ -109,15 +110,44 @@ NiFloatInterpController* NiFloatInterpController::Construct() {
     return this;
 }
 
+namespace {
+// the member the destructor releases first: the interpolator reference at +0x48, dropped before the base destructor runs
+struct Guard_140f98100 {
+    NiInterpolator* interpolator;
+    ~Guard_140f98100() {
+        if (interpolator && _InterlockedExchangeAdd((volatile long*)&interpolator->_refCount, -1) == 1)
+            ((NiRefObject*)interpolator)->DeleteThis();
+    }
+};
+// the base part: the base class destructor runs when this scope ends, after the members declared later in it are released
+struct BaseScope140f98100 {
+    NiFloatInterpController* self;
+    ~BaseScope140f98100() {
+        NiTimeController_dtor_f82c0(self);
+    }
+};
+// the block is returned to the memory manager when this scope ends
+struct FreeBlock140f98100 {
+    void* block;
+    ~FreeBlock140f98100() {
+        operator_delete_sized(block, 0x50);
+    }
+};
+}
+
 // sub_140f98100  name: NiFloatInterpController::~NiFloatInterpController  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiFloatInterpController, by order between named slots)
+// body: MUDCRAB (leaves/BaseRefPtrDeletingDtor.cpp)
 NiFloatInterpController* NiFloatInterpController::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140f98100);
-    NiInterpolator* refObj = this->interpolator;  // src: GUESS (medium) NiInterpolator refcounted at +0x48
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
-        ((NiRefObject*)refObj)->DeleteThis();
-    this->dtor();
-    if ((freeFlag & 1) != 0)
-        operator_delete_sized(this, 0x50);
+    {
+        Guard_140f98100 member{interpolator};
+    }
+    {
+        BaseScope140f98100 base{this};
+    }
+    if ((freeFlag & 1) != 0) {
+        FreeBlock140f98100 block{this};
+    }
     return this;
 }
 

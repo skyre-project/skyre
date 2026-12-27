@@ -106,7 +106,7 @@ void* OwnedController::GetTargetObject() {
 
 // sub_1405dc230  name: OwnedController::SaveGame  // src: LE_MAP (?SaveGame@OwnedController@@MAEXPAVBGSSaveGameBuffer@@@Z, matched by vtable slot 0x21 of OwnedController)
 // sub_1405dc230: copies a1+8 and a1+0x20 dwords via sub_14017ad80 and forwards a1+0x10/+0x18 qwords to sub_140639b00 on a2.
-long long OwnedController::Save(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */) {
+void OwnedController::Save(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1405dc230);
     int32_t value;  // src: GUESS (medium) reused temp for the two dword fields
     value = this->targetHandle;
@@ -114,7 +114,7 @@ long long OwnedController::Save(BGSSaveGameBuffer* apSaveGameBuffer /* name src:
     apSaveGameBuffer->WriteTag3((unsigned long long)this->shader);
     apSaveGameBuffer->WriteTag3((unsigned long long)this->art);
     value = this->facingTargetHandle;
-    return BGSSaveGameBuffer_WriteRefHandle(apSaveGameBuffer, &value, 0);
+    BGSSaveGameBuffer_WriteRefHandle(apSaveGameBuffer, &value, 0);
 }
 
 // sub_1405dc2a0  name: OwnedController::LoadGame  // src: LE_MAP (?LoadGame@OwnedController@@MAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x22 of OwnedController)

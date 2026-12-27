@@ -130,7 +130,7 @@ struct bhkConstraintChain : public bhkConstraint {
     SKD_METHOD unsigned int MoveToWorld(bhkSerializable* obj /* src: GUESS (high) */);                   // sub_1410ed2c0
     SKD_METHOD unsigned int RemoveFromWorld();          // sub_1410ed3a0
     SKD_METHOD unsigned int ProcessEntities(char* world /* src: GUESS (low) */, bool addMode /* src: GUESS (low) */);       // sub_1410ed450
-    SKD_METHOD long long CloneWithPointerMap(bhkConstraint* cloning /* src: GUESS (medium) */, clib::BSTScatterTable* cloneMap /* src: GUESS (medium) */); // sub_1410ed080
+    SKD_METHOD void CloneWithPointerMap(bhkConstraint* cloning /* src: GUESS (medium) */, clib::BSTScatterTable* cloneMap /* src: GUESS (medium) */); // sub_1410ed080
 };
 
 static_assert(sizeof(bhkConstraintChain) == 0x20, "bhkConstraintChain layout");

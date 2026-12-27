@@ -9,122 +9,92 @@
 #include "skd_ints.h"
 
 namespace {
-// Struct_1404f34a0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404f34a0_prev {
-    int unk00;  // 00
-    unsigned char _pad_4[0xC];
-    void* unk10;  // 10
+// Entry_1404f34a0: one slot of the table, 0x18 bytes; src: SHAPE (class not known)
+struct Entry_1404f34a0 {
+    int key;                 // 00
+    unsigned int unk04;      // 04
+    u64 value;               // 08
+    Entry_1404f34a0* next;   // 10
 };
-static_assert(sizeof(Struct_1404f34a0_prev) == 0x18, "Struct_1404f34a0_prev layout");
+static_assert(sizeof(Entry_1404f34a0) == 0x18, "Entry_1404f34a0 size");
+
+// writes key, value and next of a slot
+inline void SetEntry_1404f34a0(Entry_1404f34a0* slot, const int& key, const u64& value, Entry_1404f34a0* next) {
+    slot->key = key;
+    slot->value = value;
+    slot->next = next;
 }
 
-namespace {
-// Struct_1404f34a0_squatterHome: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404f34a0_squatterHome {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-};
-static_assert(sizeof(Struct_1404f34a0_squatterHome) == 0x18, "Struct_1404f34a0_squatterHome layout");
+// next empty slot, found by probing backwards from the lastFree cursor; takes one from freeCount
+Entry_1404f34a0* GetNewEntry_1404f34a0(Struct_1404f34a0* self, Entry_1404f34a0* table) {
+    Entry_1404f34a0* result = 0;
+    const unsigned int available = self->unk08;
+    if (available != 0) {
+        const unsigned int mask = self->unk04 - 1;
+        do {
+            self->unk0C = (self->unk0C - 1) & mask;
+            Entry_1404f34a0* candidate = &table[self->unk0C];
+            if (candidate->next == 0)
+                result = candidate;
+        } while (result == 0);
+        self->unk08 = available - 1;
+    }
+    return result;
+}
 }
 
-namespace {
-// Struct_1404f34a0_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404f34a0_freeSlot {
-    int unk00;  // 00
-    unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    unsigned long long unk10;           // 10
-};
-static_assert(sizeof(Struct_1404f34a0_freeSlot) == 0x18, "Struct_1404f34a0_freeSlot layout");
-}
-
-namespace {
-// Struct_1404f34a0_walk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404f34a0_walk {
-    int unk00;  // 00
-    unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
-    void* unk10;                        // 10
-};
-static_assert(sizeof(Struct_1404f34a0_walk) == 0x18, "Struct_1404f34a0_walk layout");
-}
 extern "C" void BSCRC32_CRC_4Bytes(void*, int);  // 140ce2570
 extern "C" void BSTScatterTable_Grow_f3bd0(long long);  // 1404f3bd0
 
-extern "C" unsigned long long sub_1404f34a0(Struct_1404f34a0* self /* src: GUESS (medium) */,
-                                            int* keyPtr /* src: GUESS (high) */,
-                                            u64* valuePtr /* src: GUESS (high) */) {
-    unsigned hashOut[2];  // src: GUESS (medium) -- hash of key
-    unsigned hashOut2[4];  // src: GUESS (medium) -- hash of squatter key
-    BSCRC32_CRC_4Bytes(hashOut, *keyPtr);
+namespace {
+}
+
+// body: MUDCRAB (unmapped/support/Function_4f34a0.cpp)
+extern "C" bool sub_1404f34a0(Struct_1404f34a0* self /* src: GUESS (medium) */,
+                              int* keyPtr /* src: GUESS (high) */,
+                              u64* valuePtr /* src: GUESS (high) */, bool* /* unused */) {
+    unsigned keyHash;
+    BSCRC32_CRC_4Bytes(&keyHash, *keyPtr);
+    const unsigned hash = keyHash;  // src: GUESS (medium) -- hash of key
     for (;;) {
-        long long buckets = self->unk318;  // src: GUESS (medium) -- bucket array
-        if (buckets != 0) {
-            unsigned mask = self->unk04 - 1;  // src: GUESS (high) -- capacity - 1
-            unsigned long long homeIdx = mask & hashOut[0];  // src: GUESS (medium)
-            Struct_1404f34a0_freeSlot* homeSlot = (Struct_1404f34a0_freeSlot*)(buckets + homeIdx * 0x18);  // src: GUESS (medium)
-            if (*(long long*)(buckets + 0x10 + homeIdx * 0x18) == 0) {
+        Entry_1404f34a0* table = (Entry_1404f34a0*)self->unk318;  // src: GUESS (medium)
+        if (table != 0) {
+            Entry_1404f34a0* bucket = &table[hash & (self->unk04 - 1)];  // src: GUESS (medium)
+            if (bucket->next == 0) {
                 // Home slot empty: store {key, value, next = sentinel end}.
-                unsigned long long endSlot = self->unk10;  // src: GUESS (medium) -- sentinel
-                homeSlot->unk00 = *keyPtr;
-                int* oldValue = (int*)(*valuePtr);  // src: GUESS (low)
-                homeSlot->unk08 = oldValue;
-                homeSlot->unk10 = endSlot;
-                self->unk08 = self->unk08 - 1;  // src: GUESS (medium) -- free count
-                return (unsigned long long)((unsigned long long)oldValue & 0xffffffffffffff00ULL) | 1;
+                SetEntry_1404f34a0(bucket, *keyPtr, *valuePtr, (Entry_1404f34a0*)self->unk10);
+                --self->unk08;  // src: GUESS (medium) -- free count
+                return true;
             }
-            // Walk the chain from the home slot looking for the key.
-            Struct_1404f34a0_walk* walk = (Struct_1404f34a0_walk*)&homeSlot->unk00;  // src: GUESS (medium)
+
+            Entry_1404f34a0* cursor = bucket;
             do {
-                if (walk->unk00 == *keyPtr) {
-                    walk->unk08 = *valuePtr;
-                    return (unsigned long long)((unsigned long long)walk & 0xffffffffffffff00ULL) | 1;
+                if (cursor->key == *keyPtr) {
+                    cursor->value = *valuePtr;
+                    return true;
                 }
-                walk = (Struct_1404f34a0_walk*)walk->unk10;
-            } while (&walk->unk00 != (int*)self->unk10);
-            if (self->unk08 != 0) {
-                // Backward probe from the cursor at self+0xc for a free slot.
-                unsigned cursor = self->unk0C;  // src: GUESS (medium)
-                Struct_1404f34a0_freeSlot* freeSlot = 0;  // src: GUESS (medium)
-                do {
-                    cursor = (cursor - 1) & mask;
-                    self->unk0C = cursor;
-                    int* cand = (int*)(buckets + (unsigned long long)cursor * 0x18);  // src: GUESS (low)
-                    if (*(long long*)(buckets + 0x10 + (unsigned long long)cursor * 0x18) != 0)
-                        cand = &freeSlot->unk00;
-                    freeSlot = (Struct_1404f34a0_freeSlot*)cand;
-                } while (freeSlot == 0);
-                self->unk08 = self->unk08 - 1;
-                if (freeSlot != 0) {
-                    BSCRC32_CRC_4Bytes(hashOut2, homeSlot->unk00);
-                    Struct_1404f34a0_squatterHome* squatterHome = (Struct_1404f34a0_squatterHome*)(buckets + (unsigned long long)(self->unk04 - 1U & hashOut2[0]) * 0x18);  // src: GUESS (medium)
-                    int* retVal;  // src: GUESS (medium)
-                    if (&homeSlot->unk00 == (int*)squatterHome) {
-                        // Squatter belongs here: move the chain head to the free slot.
-                        unsigned long long next = homeSlot->unk10;  // src: GUESS (medium)
-                        freeSlot->unk00 = *keyPtr;
-                        retVal = (int*)(*valuePtr);
-                        freeSlot->unk08 = retVal;
-                        freeSlot->unk10 = next;
-                        *(int**)&homeSlot->unk10 = &freeSlot->unk00;
-                    } else {
-                        // Squatter is foreign: relocate it, then take the home slot.
-                        Struct_1404f34a0_prev* prev;  // src: GUESS (medium)
-                        for (prev = (Struct_1404f34a0_prev*)squatterHome->unk10; &prev->unk00 != &homeSlot->unk00; prev = (Struct_1404f34a0_prev*)prev->unk10)
-                            squatterHome = (Struct_1404f34a0_squatterHome*)&prev->unk00;
-                        unsigned long long tmp = (unsigned long long)homeSlot->unk08;  // src: GUESS (low)
-                        *(unsigned long long*)freeSlot = *(unsigned long long*)homeSlot;
-                        *(unsigned long long*)&freeSlot->unk08 = tmp;
-                        freeSlot->unk10 = homeSlot->unk10;
-                        squatterHome->unk10 = &freeSlot->unk00;
-                        unsigned long long endSlot = self->unk10;  // src: GUESS (medium)
-                        homeSlot->unk00 = *keyPtr;
-                        retVal = (int*)(*valuePtr);
-                        homeSlot->unk08 = retVal;
-                        homeSlot->unk10 = endSlot;
-                    }
-                    return (unsigned long long)((unsigned long long)retVal & 0xffffffffffffff00ULL) | 1;
+                cursor = cursor->next;
+            } while (cursor != (Entry_1404f34a0*)self->unk10);
+
+            Entry_1404f34a0* freeSlot = GetNewEntry_1404f34a0(self, table);
+            if (freeSlot != 0) {
+                unsigned int existingHash;  // src: GUESS (medium) -- hash of the squatter's key
+                BSCRC32_CRC_4Bytes(&existingHash, bucket->key);
+                Entry_1404f34a0* home = &table[existingHash & (self->unk04 - 1)];  // src: GUESS (medium)
+                if (bucket == home) {
+                    // Squatter belongs here: the new entry goes into the free slot at the chain head.
+                    SetEntry_1404f34a0(freeSlot, *keyPtr, *valuePtr, bucket->next);
+                    bucket->next = freeSlot;
+                } else {
+                    // Squatter is foreign: relocate it, then take the home slot.
+                    Entry_1404f34a0* prev = home;
+                    while (prev->next != bucket)
+                        prev = prev->next;
+                    *freeSlot = *bucket;
+                    prev->next = freeSlot;
+                    SetEntry_1404f34a0(bucket, *keyPtr, *valuePtr, (Entry_1404f34a0*)self->unk10);
                 }
+                return true;
             }
         }
         BSTScatterTable_Grow_f3bd0((long long)self);  // grow table, then retry

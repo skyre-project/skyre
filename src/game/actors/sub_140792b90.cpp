@@ -16,81 +16,81 @@ struct Node {
 };
 }
 
-extern "C" char sub_140792b90(Struct_140792b90* self /* src: GUESS (high) */, unsigned* key /* src: GUESS (high) */, u64* value /* src: GUESS (high) */) {
-    unsigned hashOut;  // src: GUESS (low)
-    unsigned hashAlt;  // src: GUESS (low)
-    int hash;  // src: GUESS (medium)
-    Node* buckets;  // src: GUESS (medium)
-    int mask;  // src: GUESS (medium)
-    Node* bucket;  // src: GUESS (medium)
-    Node* cur;  // src: GUESS (medium)
-    int freeCount;  // src: GUESS (medium)
-    Node* freeSlot;  // src: GUESS (medium)
-    unsigned freeCursor;  // src: GUESS (medium)
-    Node* cand;  // src: GUESS (medium)
-    Node* home;  // src: GUESS (medium)
-    Node* it;  // src: GUESS (low)
-    Node* oldHead;  // src: GUESS (low)
-    Node* oldNext;  // src: GUESS (low)
+namespace {
+// stores a new entry in place: the three stores of the original
+inline void SetNode_140792b90(Node* slot, const unsigned& key, const unsigned long long& value, Node* next) {
+    slot->key = key;
+    slot->val = value;
+    slot->next = next;
+}
 
-    BSCRC32_CRC_4Bytes(&hashOut, *key);
-    hash = hashOut;
-    while (1) {
-        buckets = (Node*)self->unk618;
-        if (buckets)
-            break;
-    retry:
-        HashTable_Rehash_92f10(self);
-    }
-    mask = self->unk04 - 1;
-    bucket = buckets + (hash & (unsigned)mask);
-    if (bucket->next) {
-        cur = bucket;
+// the CRC32 of a key as a local object
+struct CRC32Hash_140792b90 {
+    unsigned hashValue;
+    // out of line: the original calls a constructor for this (0x140ce2570)
+    __declspec(noinline) explicit CRC32Hash_140792b90(unsigned key) { BSCRC32_CRC_4Bytes(&hashValue, key); }
+};
+
+// moves the free cursor down until it finds an entry with an empty chain; null when none is free
+Node* GetNewNode_140792b90(Struct_140792b90* self, Node* table) {
+    Node* result = nullptr;
+    const unsigned available = self->unk08;
+    if (available != 0) {
+        const unsigned mask = self->unk04 - 1;
         do {
-            if (cur->key == *key) {
-                cur->val = *value;
+            self->unk0C = (self->unk0C - 1) & mask;
+            Node* candidate = &table[self->unk0C];
+            if (candidate->next == nullptr)
+                result = candidate;
+        } while (result == nullptr);
+        self->unk08 = available - 1;
+    }
+    return result;
+}
+}
+
+// body: MUDCRAB (unmapped/support/Function_792b90.cpp)
+extern "C" bool sub_140792b90(Struct_140792b90* self /* src: GUESS (high) */, unsigned* key /* src: GUESS (high) */, u64* value /* src: GUESS (high) */, bool* replaced /* unused by the body, present in the original signature */) {
+    CRC32Hash_140792b90 keyHash(*key);
+    const unsigned hash = keyHash.hashValue;  // src: GUESS (medium)
+    for (;;) {
+        Node* table = (Node*)self->unk618;
+        if (table != nullptr) {
+            Node* bucket = &table[hash & (self->unk04 - 1)];
+            if (bucket->next == nullptr) {
+                SetNode_140792b90(bucket, *key, *value, (Node*)self->unk10);
+                --self->unk08;
                 return 1;
             }
-            cur = cur->next;
-        } while (cur != (Node*)self->unk10);
-        freeCount = self->unk08;
-        freeSlot = nullptr;
-        if (!freeCount)
-            goto retry;  // src: GUESS (low)
-        freeCursor = self->unk0C;
-        do {
-            freeCursor = mask & (freeCursor - 1);
-            self->unk0C = freeCursor;
-            cand = buckets + freeCursor;
-            if (cand->next)
-                cand = freeSlot;
-            freeSlot = cand;
-        } while (!cand);
-        self->unk08 = freeCount - 1;
-        BSCRC32_CRC_4Bytes(&hashAlt, bucket->key);
-        home = buckets + (hashAlt & (unsigned)(self->unk04 - 1));
-        if (bucket == home) {
-            oldNext = bucket->next;
-            freeSlot->key = *key;
-            freeSlot->val = *value;
-            freeSlot->next = oldNext;
-            bucket->next = freeSlot;
-        } else {
-            for (it = home->next; it != bucket; it = it->next)
-                home = it;
-            *freeSlot = *bucket;
-            home->next = freeSlot;
-            oldHead = (Node*)self->unk10;
-            bucket->key = *key;
-            bucket->val = *value;
-            bucket->next = oldHead;
+
+            Node* cursor = bucket;
+            do {
+                if (cursor->key == *key) {
+                    cursor->val = *value;
+                    return 1;
+                }
+                cursor = cursor->next;
+            } while (cursor != (Node*)self->unk10);
+
+            Node* freeSlot = GetNewNode_140792b90(self, table);
+            if (freeSlot != nullptr) {
+                CRC32Hash_140792b90 bucketHash(bucket->key);
+                const unsigned existingHash = bucketHash.hashValue;  // src: GUESS (low)
+                Node* home = &table[existingHash & (self->unk04 - 1)];
+                if (bucket == home) {
+                    SetNode_140792b90(freeSlot, *key, *value, bucket->next);
+                    bucket->next = freeSlot;
+                } else {
+                    Node* prev = home;
+                    while (prev->next != bucket)
+                        prev = prev->next;
+                    *freeSlot = *bucket;
+                    prev->next = freeSlot;
+                    SetNode_140792b90(bucket, *key, *value, (Node*)self->unk10);
+                }
+                return 1;
+            }
         }
-    } else {
-        oldNext = (Node*)self->unk10;
-        bucket->key = *key;
-        bucket->val = *value;
-        bucket->next = oldNext;
-        --*(int*)&self->unk08;
+        HashTable_Rehash_92f10(self);
     }
-    return 1;
 }

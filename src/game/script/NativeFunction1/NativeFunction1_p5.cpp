@@ -235,7 +235,7 @@ struct BSScript__StackFrame;
 struct Struct_14149c7d0;
 struct Variant;
 struct BSScript__Stack;
-extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
+extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr) throw(...);  // 14149e7f0
 extern "C" long long BSScript_Stack_GetStackFrameVariable(BSScript__Stack* self, void* argA, void* argB, unsigned idx);  // 14149e860
 extern "C" void* BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(int* a, void* b);  // 1409fdef0
 extern "C" void BSScript_Variable_Cleanup(Variant* variant) throw(...);  // 141491a00
@@ -405,7 +405,7 @@ struct Guard_140a10850 {
     ~Guard_140a10850() { BSScript_Variable_Cleanup(reinterpret_cast<Variant*>(v)); }
 };
 }
-extern "C" long long BSScript_TypeTraits_SpellItem_GetFromStackFrame(unsigned long long* self, int zero, unsigned id, void* a3);  // 140a0dce0
+extern "C" long long BSScript_TypeTraits_SpellItem_GetFromStackFrame(unsigned long long* self, int zero, unsigned id, void* a3) throw(...);  // 140a0dce0
 extern "C" void* BSScript_TypeTraits_TESIdleForm_GetFromStackFrame(void* self, unsigned edx, unsigned r8d);  // 140a0dfd0
 typedef unsigned char (*PredFn)(long long, unsigned, long long, long long);
 // BSScript::Variant::operator=
@@ -2253,24 +2253,49 @@ char NativeFunction1::MarshallAndDispatch_Actor_EffectSetting_ToBool(unsigned* r
     return resolved;
 }
 
+namespace {
+// the script type of a value: a small number for a built-in one, the rest of the 8 bytes zero
+struct ScriptType_NF {
+    union {
+        unsigned int type;
+        unsigned long long raw;
+    };
+    ScriptType_NF(unsigned int a_type) {
+        raw = 0;
+        type = a_type;
+    }
+    ScriptType_NF& operator=(const ScriptType_NF& a_rhs) {
+        raw = a_rhs.raw;
+        return *this;
+    }
+};
+// the result variant; its destructor releases whatever it holds when it leaves scope
+struct Guard_140a10a00 {
+    unsigned long long v[2];
+    ~Guard_140a10a00() { BSScript_Variable_Cleanup(reinterpret_cast<Variant*>(v)); }
+};
+}
+
 // sub_140a10a00  name: BSScript::NativeFunction1<Actor,bool,SpellItem *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
 // sub_140a10a00: resolve callee via a1+0x50, invoke it, and store a 5-tagged variant result.
+// body: MUDCRAB (bsscript/NativeFunction1_a10a00.cpp)
 char NativeFunction1::MarshallAndDispatch_Actor_SpellItem_ToBool(int* target /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned long long* dst /* src: GUESS (medium) */, unsigned long long* handle__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* handle = (BSScript__StackFrame*)handle__p;
     SKD_FN(140a10a00);
     unsigned calleeId = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)handle->parent, (unsigned long long)(handle));  // src: GUESS (medium)
     long long calleeObj = BSScript_TypeTraits_SpellItem_GetFromStackFrame((unsigned long long*)handle, 0, calleeId, ctx);  // src: GUESS (medium)
-    // callback pointer stored at +0x50; no header member covers this offset yet
-    unsigned char (*invoke)(void*, unsigned, long long, long long, unsigned long long) =  // src: GUESS (medium)
-        *(unsigned char (**)(void*, unsigned, long long, long long, unsigned long long))(&this->stub);
+    // callback stored in the stub member (+0x50)
+    unsigned char (*invoke)(void*, unsigned, long long, long long) =  // src: GUESS (medium)
+        *(unsigned char (**)(void*, unsigned, long long, long long))(&this->stub);
     long long resolved = ((long long (*)(unsigned* self, void* a3))BSScript_TypeTraits_Actor_ExtractFromVariable)((unsigned*)target, ctx);  // src: GUESS (medium)
     if (!resolved)
         return 0;
-    unsigned long long result[4];  // src: GUESS (medium)
-    result[0] = 5;
-    result[1] = invoke(ctx, flags, resolved, calleeObj, 0xFFFFFFFFFFFFFFFEull) != 0;
-    BSScript_Variable_Assign(dst, result);
-    BSScript_Variable_Cleanup((Variant*)result);
+    bool success = invoke(ctx, flags, resolved, calleeObj) != 0;
+    // the result variant lives from here on; its destructor releases it when the function returns
+    Guard_140a10a00 result;
+    *(ScriptType_NF*)result.v = ScriptType_NF(5);
+    result.v[1] = success;
+    BSScript_Variable_Assign(dst, result.v);
     return 1;
 }
 

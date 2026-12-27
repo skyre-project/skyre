@@ -109,16 +109,16 @@ struct Functor {
     ~Functor() { vt = BSTArrayBase_IAllocatorFunctor_vftable; }
 };
 }
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" void BSLeafAnimNode_dtor(void** a);  // 1414e89b0
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw(...);  // 140ce0f30
+extern "C" void BSLeafAnimNode_dtor(void** a) throw(...);  // 1414e89b0
 typedef void (*fn1_t)(void*);
 extern "C" char DAT_1420d67f8;
 extern "C" float DAT_1433d3cf0;
 extern "C" float DAT_1420d67e0;
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 struct NiRefObject;
 namespace {
@@ -531,28 +531,54 @@ void BSTreeNode::ProcessClone(NiCloningProcess* arCloneData /* name src: FO4_PDB
         target->switchNode = (NiSwitchNode*)primaryLink;
 }
 
+namespace {
+// the heap allocator part of one child array; its destructor is BSTArrayHeapAllocator_dtor
+struct ArrayAlloc_1414e9d20 {
+    void* data;
+    unsigned long long capacity;
+    ~ArrayAlloc_1414e9d20() { BSTArrayHeapAllocator_dtor(this); }
+};
+// the element count part, destroyed by BSTArrayBase_dtor_e0ca0
+struct ArraySize_1414e9d20 {
+    unsigned int size;
+    unsigned int unk04;
+    ~ArraySize_1414e9d20() { BSTArrayBase_dtor_e0ca0(this); }
+};
+// gives the element block back when its scope ends
+struct BlockRelease_1414e9d20 {
+    ArrayAlloc_1414e9d20* alloc;
+    ~BlockRelease_1414e9d20() { BSTArrayHeapAllocator_Deallocate((void**)alloc); }
+};
+// one child array
+struct ArrayRelease_1414e9d20 {
+    ArrayAlloc_1414e9d20 alloc;
+    ArraySize_1414e9d20 count;
+    ~ArrayRelease_1414e9d20() {
+        if (alloc.data) {
+            { BlockRelease_1414e9d20 release{&alloc}; }
+            count.size = 0;
+        }
+    }
+};
+// scope guard: the base class is released when the scope ends, after the child arrays
+struct Guard_1414e9d20 {
+    void** node;
+    explicit Guard_1414e9d20(void** n) : node(n) {}
+    ~Guard_1414e9d20() throw(...) { BSLeafAnimNode_dtor(node); }
+};
+}
+
 // sub_1414e9d20  name: BSTreeNode::~BSTreeNode  // src: FNV_XBOX_PDB (vtable slot 0x0 of BSTreeNode, by order between named slots)
-// BSTreeNode-like teardown: set vtable, release two member pairs, optional sized delete.
-BSTreeNode* BSTreeNode::DeletingDtor(unsigned int flag) {
+// body: MUDCRAB (gamebryo/nimain/BSTreeNode_14e9d20.cpp)
+BSTreeNode* BSTreeNode::DeletingDtor(unsigned int flag) noexcept {
     SKD_FN(1414e9d20);
     (*(void**)this) = BSTreeNode_vftable;
-    // release the 0x1A0/0x1B0 pair
-    if (*(void**)&this->branchBones) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->branchBones);
-        this->branchBones.size = 0;
-    } else {
-        BSTArrayBase_dtor_e0ca0(&this->branchBones.size);
+    {
+        Guard_1414e9d20 base((void**)this);
+        // branch array (0x1A0) first, then trunk array (0x188)
+        ((ArrayRelease_1414e9d20*)&this->branchBones)->~ArrayRelease_1414e9d20();
+        ((ArrayRelease_1414e9d20*)&this->trunkBones)->~ArrayRelease_1414e9d20();
     }
-    BSTArrayHeapAllocator_dtor(&this->branchBones);
-    // release the 0x188/0x198 pair
-    if (*(void**)&this->trunkBones) {
-        BSTArrayHeapAllocator_Deallocate((void**)&this->trunkBones);
-        this->trunkBones.size = 0;
-    } else {
-        BSTArrayBase_dtor_e0ca0(&this->trunkBones.size);
-    }
-    BSTArrayHeapAllocator_dtor(&this->trunkBones);
-    BSLeafAnimNode_dtor((void**)this);
     if (flag & 1)
         operator_delete_sized(this, 0x1b8);
     return this;

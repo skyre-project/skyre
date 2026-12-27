@@ -136,8 +136,8 @@ struct StatsMenu : public IMenu {
     SKD_METHOD void UpdatePerkText(char perkOnly /* src: GUESS (low) */); // sub_14097fa20
     SKD_METHOD void InitOrderedSkills();                // sub_14097ff20
     SKD_METHOD void StartCameraAnimating(Opaque_140980280_a2* self /* src: GUESS (medium) */, unsigned int* blendColor /* src: GUESS (medium) */, float unk27C); // sub_140980280
-    SKD_METHOD StatsMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140983800
-    SKD_METHOD void Destruct();                         // sub_1409765b0
+    __declspec(noinline) StatsMenu* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140983800
+    __declspec(noinline) void Destruct();               // sub_1409765b0
     SKD_METHOD void InterpolateCamera(float factor /* src: GUESS (medium) */); // sub_1409781d0
     SKD_METHOD void GetNodeInfo(long long* outSlot /* src: GUESS (medium) */, long long* outValue /* src: GUESS (medium) */, Struct_1409794f0* recRef /* src: GUESS (medium) */);                 // sub_1409794f0
     SKD_METHOD float GetCameraTreeAngle();              // sub_14097d150

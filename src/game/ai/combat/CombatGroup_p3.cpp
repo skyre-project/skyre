@@ -178,7 +178,7 @@ struct Struct_14081f240_self {
 };
 static_assert(sizeof(Struct_14081f240_self) == 0x150, "Struct_14081f240_self layout");
 }
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void*, void*);  // 14017ebe0
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void*, void*) throw(...);  // 14017ebe0
 namespace {
 // Struct_14081bc10_unk20_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14081bc10_unk20_el {
@@ -398,20 +398,30 @@ void CombatGroup::AddSearchLocation(void* pos__p, float dur /* src: GUESS (mediu
     for (u32 k = 0; k < hits.size; ++k) (*arr)[hits.data[k]].duration = -1.0f;  // src: GUESS (high)  loop index
 }
 
+namespace {
+// one scoped reference to the object a handle names; the reference is released when the guard ends
+struct HandleGuard_14081f240 {
+    HRef ref;
+    explicit HandleGuard_14081f240(void* handle) { BSPointerHandleManagerInterface_GetSmartPointer(handle, &ref); }
+    // the reference is released by the destructor of `ref` when the guard ends
+    ~HandleGuard_14081f240() {}
+};
+}
+
 // sub_14081f240  name: CombatGroup::GetCombatSearchDoor  // src: FO4_PDB (order: between 14081ea00 and 14081f470; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 308, here 328)
 // sub_14081f240 -- find the 12-byte handle-pair record (array at +0x138, count +0x148) whose first or
 // second ref handle resolves (BSPointerHandle::GetAndInvalidate sub_14017ebe0) to `ref`; returns the record or null.
 // Both lookups go into scoped NiPointers released every iteration.
+// body: MUDCRAB (unmapped/support/FreeFunction_81f240.cpp)
 Struct_14081f450* CombatGroup::GetCombatSearchDoor(TESObjectREFR* ref /* src: GUESS (high) */) {
     SKD_FN(14081f240);
     Struct_14081f240_self* self = (Struct_14081f240_self*)this;
     for (u32 idx = 0; idx < (u32)self->unk148; ++idx) {  // src: GUESS (medium)
-        Struct_14081f240_record* record = (Struct_14081f240_record*)(self->unk138)[(u64)idx].unk00;  // src: GUESS (medium)
-        HRef handleA;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer(record, &handleA);
-        HRef handleB;  // src: GUESS (medium)
-        BSPointerHandleManagerInterface_GetSmartPointer(&record->unk04, &handleB);
-        if (handleA.p == ((char*)ref) || handleB.p == (char*)ref) return (Struct_14081f450*)record;
+        Struct_14081f240_unk138_el* entries = self->unk138;
+        Struct_14081f240_record* record = (Struct_14081f240_record*)entries[idx].unk00;  // src: GUESS (medium)
+        HandleGuard_14081f240 handleA(record);  // src: GUESS (medium)
+        HandleGuard_14081f240 handleB(&record->unk04);  // src: GUESS (medium)
+        if (handleA.ref.p == ((char*)ref) || handleB.ref.p == (char*)ref) return (Struct_14081f450*)record;
     }
     return nullptr;
 }

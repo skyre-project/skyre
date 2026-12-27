@@ -101,6 +101,13 @@ static_assert(sizeof(Struct_140466c20_v33) == 0x10, "Struct_140466c20_v33 layout
 
 namespace {
 // Struct_1404655e0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+namespace {
+// the object's own slot 9 (InitExecState), called through its vtable with the exec context
+long long CallInitExecState_1404655e0(BGSProcedureEscort* self, void* arContext) {
+    return ((long long (*)(void*, void*))((const BGSProcedureEscort_vtbl*)*(void**)self)->InitExecState)(self, arContext);
+}
+}  // namespace
+
 struct Struct_1404655e0_ctx {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
@@ -506,21 +513,15 @@ long long* BGSProcedureEscort::InitExecState(long long** arContext /* name src: 
 }
 
 // sub_1404655e0  name: BGSProcedureEscort::InitActorLocation  // src: LE_MAP (by vtable slot, confidence: high: slot 0xa of IProcedure; the LE vtable of the class has the same number of slots and this function there; 18 of 18 other sourced functions in this slot have the name)
-long long BGSProcedureEscort::InitActorLocation(Struct_1404655e0* arContext /* name src: FO4_PDB */, void* arVisitor /* name src: FO4_PDB */) {
+// body: MUDCRAB (unmapped/support/Function_4655e0.cpp)
+void BGSProcedureEscort::InitActorLocation(Struct_1404655e0* arContext /* name src: FO4_PDB */, void* arVisitor /* name src: FO4_PDB */) {
     SKD_FN(1404655e0);
     Struct_1404655e0_ctx* ctx = (Struct_1404655e0_ctx*)arContext->execState;  // src: GUESS (low)
-    void* target = ctx->unk08;  // src: GUESS (low)
-    long long handled;  // src: GUESS (low)
     // Fall back to the class's own vf9 handler when there is no target or it declines.
-    if (!target || !(char)(handled = (*(long long (**)(void*))(*(char**)target + 0x90))(target)))
-        handled = ((long long (*)(void*, void*))(*(const BGSProcedureEscort_vtbl**)this)->InitExecState)(this, arContext);
-    void* target2 = ctx->unk08;  // src: GUESS (low)
-    if (target2) {
-        handled = (*(long long (**)(void*))(*(char**)target2 + 0x90))(target2);
-        if ((char)handled)
-            return BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, ctx->unk08);
-    }
-    return handled;  // src: GUESS (low)
+    if (!ctx->unk08 || !(*(char (**)(void*))(*(char**)ctx->unk08 + 0x90))(ctx->unk08))
+        (*(void (**)(void*, void*))(*(char**)this + 0x48))(this, arContext);  // vf9: InitExecState
+    if (ctx->unk08 && (*(char (**)(void*))(*(char**)ctx->unk08 + 0x90))(ctx->unk08))
+        BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, ctx->unk08);
 }
 
 namespace {

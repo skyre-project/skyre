@@ -192,23 +192,51 @@ CombatMagicCasterArmor* CombatMagicCasterArmor::DeletingDtor(unsigned int flags 
     return this;
 }
 
-// sub_14084c7d0  name: CombatMagicCasterArmor::CombatMagicCasterArmor  // src: GUESS (confidence: high) (constructor swapping vtables, storing refcounted arg at +0x10, calling vfn 0xB0 into +0x18)
-CombatMagicCasterArmor* CombatMagicCasterArmor::Construct(volatile long* refObj /* src: GUESS (medium) refcounted object held by the armor */) {
-    SKD_FN(14084c7d0);
-    // vtable pointers are swapped as each base constructor finishes
-    *(char**)this = NiRefObject_vftable;
-    this->_refCount = 0;
-    _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    *(char**)this = CombatMagicCaster_vftable;
-    *(volatile long**)&this->inventoryItem = refObj;
-    if (refObj) {
-        // take a reference on the held object (refcount at +8)
-        _InterlockedIncrement((volatile long*)((Struct_14084c7d0_refObj*)refObj)->unk08);
-        refObj = (volatile long*)this->inventoryItem;
+extern "C" __int64 ReleaseSmartPointerRef(volatile long** refHolder);  // 14084d8d0
+namespace {
+// Stand-ins for the constructor chain of a combat magic caster: NiRefObject, then CombatMagicCaster, then the part
+// that holds a counted reference to the inventory item and caches its magic item.
+struct CasterRoot_14084c7d0 {
+    void* vtbl;
+    int refCount;
+    CasterRoot_14084c7d0() {
+        vtbl = NiRefObject_vftable;
+        refCount = 0;
+        _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     }
-    this->magicItem = ((CombatInventoryItemMagic*)refObj)->GetMagic();
-    *(char**)this = CombatMagicCasterArmor_vftable;
-    return this;
+    ~CasterRoot_14084c7d0() { NiRefObject_dtor_54f30((NiRefObject*)this); }  // NiRefObject::~NiRefObject, reached on unwinding
+};
+struct CasterBase_14084c7d0 : CasterRoot_14084c7d0 {
+    CasterBase_14084c7d0() { vtbl = CombatMagicCaster_vftable; }
+};
+struct CasterItemRef_14084c7d0 {
+    CombatInventoryItemMagic* ptr;
+    CasterItemRef_14084c7d0(CombatInventoryItemMagic* p) : ptr(p) {
+        if (ptr) _InterlockedIncrement((volatile long*)ptr + 2);  // reference count at +8
+    }
+    ~CasterItemRef_14084c7d0() { ReleaseSmartPointerRef((volatile long**)&ptr); }  // drops the reference, reached on unwinding
+};
+struct CasterOfItem_14084c7d0 : CasterBase_14084c7d0 {
+    CasterItemRef_14084c7d0 item;  // 10
+    decltype(((CombatInventoryItemMagic*)0)->GetMagic()) magicItem;  // 18
+    CasterOfItem_14084c7d0(CombatInventoryItemMagic* p) : item(p) { magicItem = item.ptr->GetMagic(); }
+};
+}
+
+// sub_14084c7d0  name: CombatMagicCasterArmor::CombatMagicCasterArmor  // src: GUESS (confidence: high) (constructor swapping vtables, storing refcounted arg at +0x10, calling vfn 0xB0 into +0x18)
+struct CombatMagicCasterArmor_14084c7d0 : CasterOfItem_14084c7d0 {
+    __declspec(noinline) CombatMagicCasterArmor_14084c7d0(CombatInventoryItemMagic* p);
+};
+
+// body: MUDCRAB (leaves/RefCasterCtor.cpp)
+CombatMagicCasterArmor_14084c7d0::CombatMagicCasterArmor_14084c7d0(CombatInventoryItemMagic* p) : CasterOfItem_14084c7d0(p) {
+    SKD_FN(14084c7d0);
+    vtbl = CombatMagicCasterArmor_vftable;
+}
+
+// the class method the callers use
+CombatMagicCasterArmor* CombatMagicCasterArmor::Construct(volatile long* refObj /* src: GUESS (medium) refcounted object held by the armor */) {
+    return (CombatMagicCasterArmor*)new (this) CombatMagicCasterArmor_14084c7d0((CombatInventoryItemMagic*)refObj);
 }
 
 // sub_140837350  name: CombatMagicCasterArmor::CalculatePhysicalAttackRange  // src: LE_MAP (?CalculatePhysicalAttackRange@CombatMagicCasterArmor@@KAMPAVActor@@0@Z, matched within its source file (tools: small pool), confidence: medium: score 13.5, gap 11.2)

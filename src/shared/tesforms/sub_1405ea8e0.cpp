@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "skd_ints.h"
 
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
+extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);  // 140ce2570
 extern "C" void BSTScatterTable_Resize_eb600(void* self);  // 1405eb600
 
 namespace {
@@ -17,89 +17,80 @@ struct Node {
 };
 }
 
-extern "C" char sub_1405ea8e0(clib::BSTScatterTableBody* self /* src: GUESS (medium) */, unsigned* keyPtr /* src: GUESS (high) */, u64* valPtr /* src: GUESS (high) */) {
-    unsigned hashOut;  // src: GUESS (medium)
-    unsigned oldHash;  // src: GUESS (medium)
-    unsigned hash;  // src: GUESS (medium)
-    unsigned probeIdx;  // src: GUESS (low)
-    unsigned mask;  // src: GUESS (medium)
-    int freeCount;  // src: GUESS (low)
-    Node* buckets;  // src: GUESS (medium)
-    Node* head;  // src: GUESS (medium)
-    Node* cur;  // src: GUESS (medium)
-    Node* freeNode;  // src: GUESS (medium)
-    Node* candidate;  // src: GUESS (low)
-    Node* homeBucket;  // src: GUESS (medium)
-    Node* headNext;  // src: GUESS (low)
-    Node* walk;  // src: GUESS (low)
-    Node* endSentinel;  // src: GUESS (medium)
+namespace {
+// the CRC of a key: the constructor hashes the key into hashValue
+struct CrcHash_1405ea8e0 {
+    unsigned hashValue;
+    explicit CrcHash_1405ea8e0(const unsigned& key) { BSCRC32_CRC_4Bytes(&hashValue, key); }
+};
 
-    BSCRC32_CRC_4Bytes(&hashOut, *keyPtr);
-    hash = hashOut;
+// writes a key/value pair into a slot and links it to next
+void SetNode_1405ea8e0(Node* slot, const unsigned& key, const u64& value, Node* next) {
+    slot->key = key;
+    slot->val = value;
+    slot->next = next;
+}
 
-top:
-    // retry point: grow the table whenever the bucket array or free slots are missing
-    buckets = (Node*)self->entries;
-    if (!buckets) {
-        BSTScatterTable_Resize_eb600(self);
-        goto top;
-    }
-    mask = self->capacity - 1;
-    head = buckets + (hash & mask);
-    if (head->next) {
-        cur = buckets + (hash & mask);
+// takes a free slot from the table, walking lastFree downward; null when no slot is free
+Node* GetFreeNode_1405ea8e0(clib::BSTScatterTableBody* self, Node* table) {
+    Node* result = nullptr;
+    const int available = self->free;
+    if (available != 0) {
+        const unsigned mask = (unsigned)(self->capacity - 1);
         do {
-            if (cur->key == *keyPtr) {
-                cur->val = *valPtr;
+            self->good = (self->good - 1) & mask;
+            Node* candidate = &table[self->good];
+            if (!candidate->next)
+                result = candidate;
+        } while (!result);
+        self->free = available - 1;
+    }
+    return result;
+}
+}
+
+// body: MUDCRAB (unmapped/support/Function_5ea8e0.cpp)
+extern "C" char sub_1405ea8e0(clib::BSTScatterTableBody* self /* src: GUESS (medium) */, unsigned* keyPtr /* src: GUESS (high) */, u64* valPtr /* src: GUESS (high) */, bool*) {
+    CrcHash_1405ea8e0 keyHash(*keyPtr);
+    const unsigned hash = keyHash.hashValue;
+    for (;;) {
+        Node* table = (Node*)self->entries;
+        if (table) {
+            Node* bucket = &table[hash & (self->capacity - 1)];
+            if (!bucket->next) {
+                SetNode_1405ea8e0(bucket, *keyPtr, *valPtr, (Node*)self->sentinel);
+                --self->free;
                 return 1;
             }
-            cur = cur->next;
-        } while (cur != (Node*)self->sentinel);
-        freeCount = self->free;
-        freeNode = 0;
-        if (!freeCount) {
-            BSTScatterTable_Resize_eb600(self);
-            goto top;
+
+            Node* cursor = bucket;
+            do {
+                if (cursor->key == *keyPtr) {
+                    cursor->val = *valPtr;
+                    return 1;
+                }
+                cursor = cursor->next;
+            } while (cursor != (Node*)self->sentinel);
+
+            Node* freeSlot = GetFreeNode_1405ea8e0(self, table);
+            if (freeSlot) {
+                CrcHash_1405ea8e0 bucketHash(bucket->key);
+                const unsigned existingHash = bucketHash.hashValue;
+                Node* home = &table[existingHash & (unsigned)(self->capacity - 1)];
+                if (bucket == home) {
+                    SetNode_1405ea8e0(freeSlot, *keyPtr, *valPtr, bucket->next);
+                    bucket->next = freeSlot;
+                } else {
+                    Node* prev = home;
+                    while (prev->next != bucket)
+                        prev = prev->next;
+                    *freeSlot = *bucket;
+                    prev->next = freeSlot;
+                    SetNode_1405ea8e0(bucket, *keyPtr, *valPtr, (Node*)self->sentinel);
+                }
+                return 1;
+            }
         }
-        probeIdx = self->good;
-        // scan downward for a free slot, wrapping with the mask
-        do {
-            probeIdx = mask & (probeIdx - 1);
-            self->good = probeIdx;
-            candidate = buckets + probeIdx;
-            if (candidate->next)
-                candidate = freeNode;
-            freeNode = candidate;
-        } while (!candidate);
-        self->free = freeCount - 1;
-        if (!freeNode) {
-            BSTScatterTable_Resize_eb600(self);
-            goto top;
-        }
-        BSCRC32_CRC_4Bytes(&oldHash, head->key);
-        homeBucket = buckets + (oldHash & (unsigned)(self->capacity - 1));
-        if (head == homeBucket) {
-            headNext = head->next;
-            freeNode->key = *keyPtr;
-            freeNode->val = *valPtr;
-            freeNode->next = headNext;
-            head->next = freeNode;
-        } else {
-            for (walk = homeBucket->next; walk != head; walk = walk->next)
-                homeBucket = walk;
-            *freeNode = *head;
-            homeBucket->next = freeNode;
-            endSentinel = (Node*)self->sentinel;
-            head->key = *keyPtr;
-            head->val = *valPtr;
-            head->next = endSentinel;
-        }
-    } else {
-        endSentinel = (Node*)self->sentinel;
-        head->key = *keyPtr;
-        head->val = *valPtr;
-        head->next = endSentinel;
-        --*(int*)&self->free;
+        BSTScatterTable_Resize_eb600(self);
     }
-    return 1;
 }

@@ -26,9 +26,9 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 struct Node;
-extern "C" void BSGameSound_ReleaseNodeList(Node** list);  // 140cd4c50
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
+extern "C" void BSGameSound_ReleaseNodeList(Node** list) throw(...);  // 140cd4c50
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec) throw(...);  // 140ce2900
 extern "C" char BSGameSound_Update(BSXAudio2GameSound*);  // 140cd5af0
 namespace {
 inline void** VT(void* o) { return *(void***)o; }
@@ -95,24 +95,51 @@ char* BSGameSound::Construct(unsigned int* resourceID /* src: GUESS (high) */) {
     return reinterpret_cast<char*>(this);
 }
 
+namespace {
+// the length base of the request list: its destructor is the array base destructor
+struct RequestLength_140cd57b0 {
+    unsigned int length;
+    ~RequestLength_140cd57b0() { BSTArrayBase_dtor_e0ca0(this); }
+};
+// gives the heap block back when its scope ends
+struct RequestRelease_140cd57b0 {
+    int* list;
+    ~RequestRelease_140cd57b0() { BSTSmallArrayHeapAllocatorCore_Deallocate(list); }
+};
+// the request list: the room word (sign bit: stored in place), the storage word, then the length base
+struct RequestList_140cd57b0 {
+    int room;
+    int unk04;
+    void* storage;  // src: GUESS (low)
+    RequestLength_140cd57b0 count;
+    // stored in place: the data is the inline storage itself
+    void* Data() { return room < 0 ? (void*)&storage : storage; }
+    ~RequestList_140cd57b0() {
+        if (Data()) {
+            { RequestRelease_140cd57b0 release{(int*)this}; }
+            count.length = 0;
+        }
+    }
+};
+// the sound message list: its destructor releases the node list
+struct MessageListGuard_140cd57b0 {
+    Node** list;
+    ~MessageListGuard_140cd57b0() { BSGameSound_ReleaseNodeList(list); }
+};
+}
+
 // sub_140cd57b0  name: BSGameSound::~BSGameSound  // src: FO4_PDB (??1BSGameSound@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 5.7)
 // sub_140cd57b0: BSGameSound init; sets vptr, builds +0x30 member, releases +8 record, tail-calls helper on +0x18
+// body: MUDCRAB (bsaudio/BSGameSound_cd57b0.cpp)
 void BSGameSound::Destruct() {
     SKD_FN(140cd57b0);
-    try {
-        (*(void**)this) = BSGameSound_vftable;
-        BSGameSound_ReleaseNodeList((Node**)&this->soundMessageList);
-        void* buf = &this->requests.unk08;  // src: GUESS (low)
-        if (this->requests.unk00 >= 0)
-            buf = this->requests.unk08;
-        if (buf) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate((int*)&this->requests);
-            this->requests.unk10 = 0;
-        }
-        BSTArrayBase_dtor_e0ca0(&this->requests.unk10);
-    } catch (...) {
-        throw;
-    }
+    (*(void**)this) = BSGameSound_vftable;
+    // destroyed in reverse order: message list, then the request list and its length base
+    struct ListScope_140cd57b0 {
+        RequestList_140cd57b0* list;
+        ~ListScope_140cd57b0() { list->~RequestList_140cd57b0(); }
+    } listScope{(RequestList_140cd57b0*)&this->requests};
+    MessageListGuard_140cd57b0 messageGuard{(Node**)&this->soundMessageList};
 }
 
 // sub_140cd5af0  name: BSGameSound::Update  // src: COMMONLIB (vtable slot 0xe: virtual bool Update())

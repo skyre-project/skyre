@@ -152,8 +152,8 @@ extern "C" void NiTMapBase_RemoveAll(char* map /* src: GUESS (medium) (callee is
 extern "C" char DAT_141a47250[];
 extern "C" void NiTMapBase_RemoveAll_e9d50(char* a) throw(...);  // 140ee9d50
 extern "C" char vtbl_141a47108[];
-extern "C" void NiTMapBase_RemoveAll_e9e00(void*);  // 140ee9e00
-extern "C" void sub_140f02af0(void* a);
+extern "C" void NiTMapBase_RemoveAll_e9e00(void*) throw(...);  // 140ee9e00
+extern "C" void sub_140f02af0(void* a) throw(...);
 extern "C" char DAT_141a4ada8[];
 extern "C" char DAT_141a59770[];
 extern "C" void NiTMapBase_RemoveAll_7e130(void* a) throw(...);  // 140f7e130
@@ -429,36 +429,77 @@ NiTMapBase* NiTMapBase::DeletingDtor_UInt64_Char_NiObject__cdeclvoid(unsigned in
     return (NiTMapBase*)self;  // src: GUESS (low)
 }
 
+namespace {
+// the three steps of a hash map's deleting destructor, each run when its scope ends
+extern "C" void sub_140eaca30(void* block) throw(...);                      // NiFree
+extern "C" void sub_1415a743c(void* block, unsigned long long size) throw(...);  // sized delete
+struct MapClear_140ee9210 {
+    void* map;
+    ~MapClear_140ee9210() { NiTMapBase_RemoveAll_e9e00(map); }
+};
+struct MapBuckets_140ee9210 {
+    char* buckets;  // +0x10
+    ~MapBuckets_140ee9210() { sub_140eaca30(buckets); }
+};
+struct MapFree_140ee9210 {
+    void* map;
+    ~MapFree_140ee9210() { sub_1415a743c(map, 0x20); }
+};
+}
+
 // sub_140ee9210  name: NiTMapBase<NiTPointerAllocator<unsigned __int64>,NiObject const * __ptr64,unsigned int>::`scalar deleting destructor'  // src: FO4_PDB (NiTMapBase<NiTPointerAllocator<unsigned __int64>,NiObject const * __ptr64,unsigned int>::`scalar deleting destructor', vtable sim 0.68)
 // sub_140ee9210 -- scalar deleting destructor of NiTMapBase<..., NiObject const*, unsigned>: clear the map,
 // free the bucket array (+0x10), delete self (0x20).
+// body: MUDCRAB (leaves/HashMapDeletingDtor.cpp)
 NiTMapBase* NiTMapBase::DeletingDtor_UInt64_NiObject(int flags /* src: GUESS (medium) (bit 0 = delete this) */) {
     SKD_FN(140ee9210);
-    void** self = (void**)this;
-    self[0] = vtbl_141a47108;
-    TC(NiTMapBase_RemoveAll_e9e00(self));
-    TC(crt_NiFree(self[2]));
-    if (flags & 1) TC(operator_delete_sized(self, 0x20));
-    return (NiTMapBase*)self;
+    *(char**)this = (char*)vtbl_141a47108;
+    {
+        MapClear_140ee9210 clear{this};
+    }
+    {
+        MapBuckets_140ee9210 buckets{((char**)this)[2]};
+    }
+    if (flags & 1) {
+        MapFree_140ee9210 block{this};
+    }
+    return this;
+}
+
+namespace {
+// the three steps of a hash map's deleting destructor, each run when its scope ends
+extern "C" void sub_140eaca30(void* block) throw(...);                      // NiFree
+extern "C" void sub_1415a743c(void* block, unsigned long long size) throw(...);  // sized delete
+struct MapClear_140f02a00 {
+    void* map;
+    ~MapClear_140f02a00() { sub_140f02af0(map); }
+};
+struct MapBuckets_140f02a00 {
+    char* buckets;  // +0x10
+    ~MapBuckets_140f02a00() { sub_140eaca30(buckets); }
+};
+struct MapFree_140f02a00 {
+    void* map;
+    ~MapFree_140f02a00() { sub_1415a743c(map, 0x20); }
+};
 }
 
 // sub_140f02a00  name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: high) (sets NiTMapBase vtable, calls base dtor, frees buffer at +0x10, optionally frees object flags&1)
 // sub_140f02a00: NiTMapBase scalar deleting dtor (vtable set, base dtor, free buffer, optional free(this,0x20)); returns this.
-NiTMapBase* NiTMapBase::DeletingDtor_unsignedlong(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/HashMapDeletingDtor.cpp)
+NiTMapBase* NiTMapBase::DeletingDtor_unsignedlong(unsigned int flags /* src: GUESS (medium) (bit 0 = delete this) */) {
     SKD_FN(140f02a00);
-    Struct_140f02a00_self* self = (Struct_140f02a00_self*)this;  // src: GUESS (high)
-    try {
-        self->unk00 = NiTMapBase_long_BSNiUpdateTracker_Ptr_vftable;
-        sub_140f02af0(self);
-        // +0x10 holds the owned buffer; freed by sub_140eaca30
-        crt_NiFree(self->unk10);
-        // bit 0 set: also free the object itself (size 0x20)
-        if ((flags & 1) != 0)
-            operator_delete_sized(self, 0x20);
-    } catch (...) {
-        throw;
+    *(char**)this = (char*)NiTMapBase_long_BSNiUpdateTracker_Ptr_vftable;
+    {
+        MapClear_140f02a00 clear{this};
     }
-    return (NiTMapBase*)self;
+    {
+        MapBuckets_140f02a00 buckets{((char**)this)[2]};
+    }
+    if (flags & 1) {
+        MapFree_140f02a00 block{this};
+    }
+    return this;
 }
 
 namespace {

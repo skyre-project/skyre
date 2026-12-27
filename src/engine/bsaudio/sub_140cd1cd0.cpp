@@ -27,71 +27,75 @@ struct Map {
 };
 }
 
-extern "C" bool sub_140cd1cd0(Map* self /* src: GUESS (high) */, unsigned* key /* src: GUESS (high) */, u64* value /* src: GUESS (high) */) {
-    unsigned h;  // src: GUESS (medium) hash of key
-    BSCRC32_CRC_4Bytes(&h, *key);
+namespace {
+// the bucket's entry is filled and linked to next
+void SetEntry_140cd1cd0(Entry* slot, const unsigned& key, const unsigned long long& value, Entry* next) {
+    slot->key = key;
+    slot->value = value;
+    slot->next = next;
+}
+
+// walks the free cursor backwards for a slot with no chain link; 0 when the table has none free
+Entry* GetNewEntry_140cd1cd0(Map* self, Entry* table) {
+    Entry* result = 0;
+    const unsigned available = self->freeCount;
+    if (available != 0) {
+        const unsigned mask = self->cap - 1;
+        do {
+            self->freeIdx = (self->freeIdx - 1) & mask;
+            Entry* candidate = &table[self->freeIdx];
+            if (candidate->next == 0) result = candidate;
+        } while (result == 0);
+        self->freeCount = available - 1;
+    }
+    return result;
+}
+}
+
+// body: MUDCRAB (unmapped/support/Function_cd1cd0.cpp)
+extern "C" bool sub_140cd1cd0(Map* self /* src: GUESS (high) */, unsigned* key /* src: GUESS (high) */, u64* value /* src: GUESS (high) */, bool* /* unused */) {
+    unsigned keyHash;
+    BSCRC32_CRC_4Bytes(&keyHash, *key);
+    const unsigned hash = keyHash;  // src: GUESS (medium) hash of key
     for (;;) {
-        Entry* base;  // src: GUESS (medium) bucket array
-        for (;;) {
-            base = self->entries;
-            if (base) break;
-        grow:
-            BSTScatterTable_Grow_d3a50(self);
-        }
-        unsigned mask = self->cap - 1;  // src: GUESS (medium) bucket index mask
-        Entry* slot = &base[(unsigned long long)h & mask];  // src: GUESS (medium) home bucket
-        if (slot->next) {
-            Entry* p = slot;  // src: GUESS (medium) chain walker
+        Entry* table = self->entries;
+        if (table) {
+            Entry* bucket = &table[hash & (self->cap - 1)];  // src: GUESS (medium) home bucket
+            if (!bucket->next) {
+                SetEntry_140cd1cd0(bucket, *key, *value, self->sentinel);
+                --self->freeCount;
+                return true;
+            }
+
+            Entry* cursor = bucket;  // src: GUESS (medium) chain walker
             do {
-                if (p->key == *key) {
-                    p->value = *value;
+                if (cursor->key == *key) {
+                    cursor->value = *value;
                     return true;
                 }
-                p = p->next;
-            } while (p != self->sentinel);
-            unsigned fc = self->freeCount;  // src: GUESS (medium) free slot count
-            Entry* freeE = 0;  // src: GUESS (medium) free slot found by cursor scan
-            if (!fc) {
-                goto grow;
+                cursor = cursor->next;
+            } while (cursor != self->sentinel);
+
+            Entry* freeSlot = GetNewEntry_140cd1cd0(self, table);  // src: GUESS (medium) free slot found by cursor scan
+            if (freeSlot) {
+                unsigned bucketHash;  // src: GUESS (medium) hash of colliding head key
+                BSCRC32_CRC_4Bytes(&bucketHash, bucket->key);
+                Entry* home = &table[bucketHash & (self->cap - 1)];  // src: GUESS (medium) home bucket of colliding entry
+                if (bucket == home) {
+                    SetEntry_140cd1cd0(freeSlot, *key, *value, bucket->next);
+                    bucket->next = freeSlot;
+                } else {
+                    Entry* prev = home;  // src: GUESS (medium) predecessor of bucket in its chain
+                    while (prev->next != bucket) {
+                        prev = prev->next;
+                    }
+                    *freeSlot = *bucket;
+                    prev->next = freeSlot;
+                    SetEntry_140cd1cd0(bucket, *key, *value, self->sentinel);
+                }
+                return true;
             }
-            unsigned idx = self->freeIdx;  // src: GUESS (medium) free cursor
-            Entry* c;  // src: GUESS (medium) scan candidate
-            do {
-                idx = mask & (idx - 1);
-                self->freeIdx = idx;
-                c = &base[idx];
-                if (c->next) c = freeE;
-                freeE = c;
-            } while (!c);
-            self->freeCount = fc - 1;
-            unsigned h2;  // src: GUESS (medium) hash of colliding head key
-            BSCRC32_CRC_4Bytes(&h2, slot->key);
-            Entry* head = &base[h2 & (self->cap - 1)];  // src: GUESS (medium) home bucket of colliding entry
-            if (slot == head) {
-                Entry* nx = slot->next;  // src: GUESS (medium) saved chain link
-                freeE->key = *key;
-                freeE->value = *value;
-                freeE->next = nx;
-                slot->next = freeE;
-            } else {
-                Entry* prev = head;  // src: GUESS (medium) predecessor of slot in its chain
-                for (Entry* i = head->next; i != slot; i = i->next) prev = i;  // src: GUESS (low) chain iterator
-                *(__m128*)freeE = *(__m128*)slot;
-                freeE->next = slot->next;
-                prev->next = freeE;
-                Entry* sent = self->sentinel;  // src: GUESS (medium) sentinel
-                slot->key = *key;
-                slot->value = *value;
-                slot->next = sent;
-            }
-            return true;
-        } else {
-            Entry* sent = self->sentinel;  // src: GUESS (medium) sentinel
-            slot->key = *key;
-            slot->value = *value;
-            slot->next = sent;
-            --self->freeCount;
-            return true;
         }
+        BSTScatterTable_Grow_d3a50(self);
     }
 }

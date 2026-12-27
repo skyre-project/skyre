@@ -38,10 +38,9 @@ struct Struct_1408ec400_oldObj {
 static_assert(sizeof(Struct_1408ec400_oldObj) == 0x10, "Struct_1408ec400_oldObj layout");
 }
 
-// Opaque_1408ec510_u: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1408ec510_u;
 extern "C" void CombatPath_Queue(CombatPath* self);  // 1408d8fd0
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void sub_1408d8c20(CombatPath* self);  // CombatPath::Destruct
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct Struct_1408dc9d0;
 extern "C" void* DAT_143254a80;
 extern "C" unsigned char CombatPathManager_QueueRequest(long long owner, long long payload, Struct_1408dc9d0* keyPtr);
@@ -134,21 +133,57 @@ CombatPathingRequestAdapter* CombatPathT_FlyingAttack_None::InitPathingRequestAd
     }
     return built;  // src: GUESS (low)
 }
-// sub_1408ec510  name: CombatPathT<CombatPathRequestFlyingAttack,CombatPathDestinationNone>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@VCombatPathRequestFlyingAttack@@VCombatPathDestinationNone@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@VCombatPathRequestFlyingAttack@@VCombatPathDestinationNone@@)
-long long CombatPathT_FlyingAttack_None::Destruct_1408ec510(char freeSelf /* src: GUESS (low) */) {
-    SKD_FN(1408ec510);
-    try {
-        *(void**)this = CombatPathT_CombatPathRequestFlyingAttack_CombatPathDestinationNone_vftable;
-        ((CombatPath*)this)->Stop();
-        long long sharedRef = *(long long*)((long long)this + 0x38);  // src: GUESS (medium) (ref-counted member at +0x38)
-        if (sharedRef && _InterlockedExchangeAdd((volatile long*)(sharedRef + 8), -1) == 1)
-            ((PolymorphicObject*)sharedRef)->DeletingDtor(1);
-        Opaque_1408ec510_u* u;
-        ((CombatPath*)this)->Destruct(u, u, u);
-        if ((freeSelf & 1) != 0)
-            operator_delete_sized(this, 0x48);
-        return ((long long)this);
-    } catch (...) {
-        throw;
+namespace {
+// the reference this object holds at +0x38: its destructor drops that reference and destroys the object on the last one
+struct Guard_1408ec510 {
+    PolymorphicObject* p;  // src: GUESS (high)
+    explicit Guard_1408ec510(void* q /* src: GUESS (high) */) : p((PolymorphicObject*)q) {}
+    ~Guard_1408ec510() {
+        if (p && _InterlockedExchangeAdd((volatile long*)((char*)p + 8), -1) == 1)
+            p->DeletingDtor(1);
     }
+};
+// the base part: CombatPath's destructor finishes the object
+struct DtorBase_1408ec510 {
+    ~DtorBase_1408ec510() {
+        sub_1408d8c20((CombatPath*)this);  // CombatPath::Destruct
+    }
+};
+// calls Stop on the object when its scope ends
+struct StopScope_1408ec510 {
+    CombatPath* self;
+    explicit StopScope_1408ec510(void* s) : self((CombatPath*)s) {}
+    ~StopScope_1408ec510() { self->Stop(); }
+};
+// frees the block when bit 0 of flags is set, when its scope ends
+struct FreeScope_1408ec510 {
+    void* block;
+    unsigned int flags;
+    FreeScope_1408ec510(void* b, unsigned int f) : block(b), flags(f) {}
+    ~FreeScope_1408ec510() {
+        if ((flags & 1) != 0)
+            operator_delete_sized(block, 0x48);
+    }
+};
+// the object's own destructor: vptr, Stop, drop the request reference; then the base part runs
+struct DtorBody_1408ec510 : DtorBase_1408ec510 {
+    ~DtorBody_1408ec510() {
+        *(void**)this = CombatPathT_CombatPathRequestFlyingAttack_CombatPathDestinationNone_vftable;
+        {
+            StopScope_1408ec510 stop(this);
+        }
+        {
+            Guard_1408ec510 request(((CombatPathT*)this)->request);
+        }
+    }
+};
+}
+
+// sub_1408ec510  name: CombatPathT<CombatPathRequestFlyingAttack,CombatPathDestinationNone>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@VCombatPathRequestFlyingAttack@@VCombatPathDestinationNone@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@VCombatPathRequestFlyingAttack@@VCombatPathDestinationNone@@)
+// body: MUDCRAB (leaves/RefPathDeletingDtor.cpp)
+CombatPathT_FlyingAttack_None* CombatPathT_FlyingAttack_None::Destruct_1408ec510(unsigned int flags /* src: GUESS (low) */) {
+    SKD_FN(1408ec510);
+    ((DtorBody_1408ec510*)this)->~DtorBody_1408ec510();
+    FreeScope_1408ec510 release(this, flags);
+    return this;
 }

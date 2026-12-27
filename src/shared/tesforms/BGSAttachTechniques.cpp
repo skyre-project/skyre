@@ -24,9 +24,19 @@ struct Struct_1401f6170_attachedInfo {
 };
 static_assert(sizeof(Struct_1401f6170_attachedInfo) == 0x128, "Struct_1401f6170_attachedInfo layout");
 }
+// the thread's current memory tag; the variable sits at TLS offset 0x768
+extern "C" __declspec(thread) unsigned int g_tlsAllocTag;
+namespace {
+// sets the thread's memory tag for a scope and restores the saved tag on exit
+struct TagScope1401f6170 {
+    unsigned int savedTag;
+    explicit TagScope1401f6170(unsigned int tag) : savedTag(g_tlsAllocTag) { g_tlsAllocTag = tag; }
+    ~TagScope1401f6170() { g_tlsAllocTag = savedTag; }
+};
+}
 typedef long long (*VFq)(void*);
 typedef void (*VFx)(void*, void*, int);
-extern "C" bool BGSAttachTechniquesUtil_ProcessAttachTechniques(RefAttachTechniqueInput*, void*);
+extern "C" bool BGSAttachTechniquesUtil_ProcessAttachTechniques(RefAttachTechniqueInput*, void*) throw(...);
 extern "C" BSFadeNode* BSFadeNode_FindParentFadeNode(void*);
 extern "C" void BSShaderProperty_SetFadeNodeRecurse(void*, BSFadeNode*);
 extern "C" char vtbl_1417fc950[];
@@ -49,10 +59,11 @@ static __forceinline void Notify(void* p, bool v) { ShadowSceneNode_RemoveObject
 
 // sub_1401f6170  name: BGSAttachTechniques::AttachItem  // src: LE_MAP (?AttachItem@BGSAttachTechniques@@SA_NAAURefAttachTechniqueInput@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // static
+// body: MUDCRAB (unmapped/support/RefAttachTechniqueInput_1f6170.cpp)
 unsigned char BGSAttachTechniques::AttachItem(BSAttachTechniques__AttachTechniqueInput* self) {
     SKD_FN(1401f6170);
     if (self->attachedArt != nullptr) {
-        TagScope tag(0x5f);
+        TagScope1401f6170 tag(0x5f);
         Fn23 fn;  // src: GUESS (low) scope object with a vtable override
         fn.vt = vtbl_1417fc950;
         BGSAttachTechniquesUtil_ProcessAttachTechniques((RefAttachTechniqueInput*)self, &fn);
@@ -62,7 +73,7 @@ unsigned char BGSAttachTechniques::AttachItem(BSAttachTechniques__AttachTechniqu
             if (attachedInfo->unk124 != 0) {
                 long long* root = (long long*)self->current3DRoot;  // src: GUESS (medium) current 3D root
                 if (root != 0) {
-                    ((void (*)(void*, void*, int))(*(const NiNode_vtbl**)root)->AttachChild)(root, self->attachedArt, 1);  // class: RECORDED (receiver seen in the original game)
+                    ((void (*)(void*, void*, bool))(*(const NiNode_vtbl**)root)->AttachChild)(root, self->attachedArt, true);  // class: RECORDED (receiver seen in the original game)
                     BSFadeNode* attachTarget = BSFadeNode_FindParentFadeNode(self->current3DRoot);  // src: GUESS (low) lookup result for attach
                     if (attachTarget != 0) BSShaderProperty_SetFadeNodeRecurse(self->attachedArt, attachTarget);
                 }

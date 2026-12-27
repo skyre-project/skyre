@@ -199,9 +199,9 @@ struct Obj : Mid {
 };
 
 }
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
-extern "C" void BSPathingLocation_dtor_b6ab0(void*);  // 1411b6ab0
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
+extern "C" void BSPathingLocation_dtor_b6ab0(void*) throw(...);  // 1411b6ab0
 struct CombatPathBuilderT;
 extern "C" void CombatPathBuilderStandard_BuildHighLevelPath(CombatPathBuilderT* a1);  // 1408e0290
 extern "C" void CombatPathBuilderStandard_BuildStraightRaycastPath(CombatPathBuilderT* a1);  // 1408e0760
@@ -791,19 +791,52 @@ CombatPathBuilderStandard* CombatPathBuilderStandard::Construct(void* arspReques
     return this;
 }
 
+namespace {
+// the base part of the destruction: the builder's own destructor, which runs last
+struct DtorBase_1408e3910 {
+    CombatPathBuilderStandard* self;
+    ~DtorBase_1408e3910() { ((CombatPathBuilder*)self)->Destruct(); }  // src: GUESS (low)
+};
+
+// the array at +0x90, destroyed on its own
+struct DtorArray_1408e3910 {
+    CombatPathBuilderStandard* self;
+    ~DtorArray_1408e3910() {
+        CRT_EHVectorDestructorIterator((unsigned long long*)self + 0x12, 0x88, 2, (void (*)(void*))CombatRayCastPath_dtor);  // src: GUESS (low)
+    }
+};
+
+// the location at +0x50
+struct DtorLocation_1408e3910 {
+    CombatPathBuilderStandard* self;
+    ~DtorLocation_1408e3910() {
+        BSPathingLocation_dtor_b6ab0((char*)self + 0x50);  // src: GUESS (low)
+    }
+};
+
+// the scalar delete of the 0x1a0-byte object, run when bit 0 of the flags is set
+struct DeleteBlock_1408e3910 {
+    CombatPathBuilderStandard* self;
+    ~DeleteBlock_1408e3910() { operator_delete_sized(self, 0x1a0); }
+};
+}
+
 // sub_1408e3910  name: CombatPathBuilderStandard::`scalar deleting destructor'  // src: LE_MAP (??_GCombatPathBuilderStandard@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatPathBuilderStandard)
 // sub_1408e3910: ctor-style init of object (vec array at +0x90, member at +0x50); optional scalar delete (size 0x1a0) when a2 bit0 set.
+// body: MUDCRAB (skyrim/ai/combat/CombatPathBuilderStandard_8588c0.cpp)
 unsigned long long* CombatPathBuilderStandard::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408e3910);
-    try {
-        CRT_EHVectorDestructorIterator((unsigned long long*)this + 0x12, 0x88, 2, (void (*)(void*))CombatRayCastPath_dtor);  // src: GUESS (low)
-        BSPathingLocation_dtor_b6ab0((char*)this + 0x50);  // src: GUESS (low)
-        this->Destruct();  // src: GUESS (low)
-        // Bit 0 requests a scalar delete of the 0x1a0-byte object.
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x1a0);
-    } catch (...) {
-        throw;
+    {
+        // the base destructor runs last; the array is destroyed first, in its own scope
+        DtorBase_1408e3910 base{this};
+        {
+            DtorArray_1408e3910 array{this};
+        }
+        DtorLocation_1408e3910 location{this};
+    }
+    // Bit 0 requests a scalar delete of the 0x1a0-byte object.
+    if ((flags & 1) != 0) {
+        DeleteBlock_1408e3910 block{this};
     }
     return ((unsigned long long*)this);  // src: GUESS (low)
 }

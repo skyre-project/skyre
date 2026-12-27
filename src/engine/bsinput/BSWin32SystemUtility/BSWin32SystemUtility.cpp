@@ -65,8 +65,8 @@ extern "C" char vtbl_141b52588[];
 extern "C" char vtbl_141b51828[];
 extern "C" char DAT_143699ee0[];
 extern "C" void sub_14159e470(char* self, const unsigned char* flag);
-extern "C" void* BSInputDevice_PollDeviceState_Forward(Opaque_14159e490_self* self, Opaque_14159e490_flag* flag);
-extern "C" void* sub_14159e4a0(char* self /* src: GUESS (low) */, unsigned char* flag /* src: GUESS (low) */);
+extern "C" void BSInputDevice_PollDeviceState_Forward(Opaque_14159e490_self* self, Opaque_14159e490_flag* flag);
+extern "C" void sub_14159e4a0(char* self /* src: GUESS (low) */, unsigned char* flag /* src: GUESS (low) */);
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
 extern "C" __declspec(dllimport) void SteamAPI_RegisterCallback(void* cb, int id);
 namespace {

@@ -33,7 +33,7 @@ struct Struct_1414c4f10_self {
 };
 static_assert(sizeof(Struct_1414c4f10_self) == 0x28, "Struct_1414c4f10_self layout");
 }
-extern "C" long long BSScript_RefCountedRelease(void* p);  // 1409c00e0
+extern "C" void BSScript_RefCountedRelease(void* p);  // 1409c00e0
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 

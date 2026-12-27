@@ -6,143 +6,95 @@
 #include <intrin.h>
 
 namespace {
-// Struct_TES_interiorCell_el_2: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_TES_interiorCell_el_2 {
-    unsigned char unk00[0x10];  // 00
+// one node of a scatter table: the key, its value and the next node of the chain; the bucket array is an array of these
+struct Entry_1403f6640 {
+    unsigned int key;       // 00
+    unsigned int value;     // 04
+    Entry_1403f6640* next;  // 08
 };
+static_assert(sizeof(Entry_1403f6640) == 0x10, "Entry_1403f6640 size");
 }
 
-namespace {
-// Struct_1403f6640_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f6640_candidate {
-    unsigned char _pad_0[0x8];
-    char* unk08;  // 08
-};
-static_assert(sizeof(Struct_1403f6640_candidate) == 0x10, "Struct_1403f6640_candidate layout");
-}
-
-namespace {
-// Struct_1403f6640_displacedBucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f6640_displacedBucket {
-    unsigned char _pad_0[0x8];
-    char* unk08;  // 08
-};
-static_assert(sizeof(Struct_1403f6640_displacedBucket) == 0x10, "Struct_1403f6640_displacedBucket layout");
-}
-
-namespace {
-// Struct_1403f6640_freeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f6640_freeNode {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    char* unk08;                        // 08
-};
-static_assert(sizeof(Struct_1403f6640_freeNode) == 0x10, "Struct_1403f6640_freeNode layout");
-}
-
-namespace {
-// Struct_1403f6640_iter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f6640_iter {
-    unsigned char _pad_0[0x8];
-    char* unk08;  // 08
-};
-static_assert(sizeof(Struct_1403f6640_iter) == 0x10, "Struct_1403f6640_iter layout");
-}
-
-namespace {
-struct Struct_1403f6640_bucket;
-}
-
-namespace {
-// Struct_1403f6640_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403f6640_bucket {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    Struct_1403f6640_bucket* unk08;     // 08
-};
-static_assert(sizeof(Struct_1403f6640_bucket) == 0x10, "Struct_1403f6640_bucket layout");
-}
-
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
+extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);  // 140ce2570
 extern "C" void BSTScatterTable_Grow_f6a30(void* self);  // 1403f6a30
 
-extern "C" char sub_1403f6640(clib::BSTScatterTableBody* map /* src: GUESS (medium) */, unsigned* key /* src: GUESS (high) */, unsigned* value /* src: GUESS (high) */) {
-    unsigned keyHash = 0;  // src: GUESS (medium) hash of the key being inserted
-    unsigned occupantHash = 0;  // src: GUESS (medium) hash of the key already in the bucket
-    unsigned hash;  // src: GUESS (medium) hash of the key
-    char* buckets;  // src: GUESS (medium) bucket array at map+0x20
-    Struct_1403f6640_bucket* bucket;  // src: GUESS (medium) bucket selected by hash & mask
-    Struct_1403f6640_freeNode* freeNode = 0;  // src: GUESS (medium) free node found for chained insert
-    Struct_1403f6640_candidate* candidate;  // src: GUESS (low) scan result while searching for a free node
-    Struct_1403f6640_displacedBucket* displacedBucket;  // src: GUESS (low) bucket of the node that was in the way
-    Struct_1403f6640_iter* iter;  // src: GUESS (low) chain walker
-    char* next;  // src: GUESS (low) saved chain link
-    int freeCount;  // src: GUESS (low) map+0x8 counter of free nodes
-    unsigned freeIndex;  // src: GUESS (low) map+0xC cursor for the free-node scan
-    int mask;  // src: GUESS (medium) bucket count minus one
+namespace {
+// the CRC32 hash of one key: the constructor runs the CRC into hashValue
+struct CRC32Hash_1403f6640 {
+    unsigned int hashValue;  // 00
+    explicit CRC32Hash_1403f6640(const unsigned int& key) { BSCRC32_CRC_4Bytes(&hashValue, key); }
+};
+}
 
+namespace {
+// stores a key, its value and the chain link into one node
+void SetEntry_1403f6640(Entry_1403f6640* slot, const unsigned int& key, const unsigned int& value, Entry_1403f6640* next) {
+    slot->key = key;
+    slot->value = value;
+    slot->next = next;
+}
+
+// the free node handed out next: scans down from map->good for a node without a chain link; null when the table has no free node
+Entry_1403f6640* GetNewEntry_1403f6640(clib::BSTScatterTableBody* map, Entry_1403f6640* table) {
+    Entry_1403f6640* result = nullptr;
+    const int available = map->free;
+    if (available != 0) {
+        const unsigned int mask = map->capacity - 1;
+        do {
+            map->good = (map->good - 1) & mask;
+            Entry_1403f6640* candidate = &table[map->good];
+            if (candidate->next == nullptr)
+                result = candidate;
+        } while (result == nullptr);
+        *(int*)&map->free = available - 1;
+    }
+    return result;
+}
+}
+
+// body: MUDCRAB (skyrim_shared/audio/BGSAcousticSpaceListener_3f6640.cpp)
+extern "C" char sub_1403f6640(clib::BSTScatterTableBody* map /* src: GUESS (medium) */, unsigned* key /* src: GUESS (high) */, unsigned* value /* src: GUESS (high) */, bool*) {
     // hash is CRC32CalculatorHash32 (sub_140ce2570)
-    BSCRC32_CRC_4Bytes(&keyHash, *key);
-    hash = keyHash;
+    CRC32Hash_1403f6640 keyHash(*key);  // src: GUESS (medium) hash of the key being inserted
+    const unsigned int hash = keyHash.hashValue;  // src: GUESS (medium) hash of the key
     for (;;) {
-        buckets = (char*)map->entries;
-        if (!buckets) {
-            BSTScatterTable_Grow_f6a30(map);
-            continue;
-        }
-        mask = map->capacity - 1;
-        bucket = (Struct_1403f6640_bucket*)ARRAY_ELEMENT(Struct_TES_interiorCell_el_2, buckets, (hash & (unsigned)mask));
-        if (bucket->unk08) {
-            Struct_1403f6640_bucket* node = bucket;  // src: GUESS (medium) walks the bucket chain
+        Entry_1403f6640* table = (Entry_1403f6640*)map->entries;  // src: GUESS (medium) bucket array at map+0x20
+        if (table != nullptr) {
+            Entry_1403f6640* bucket = &table[hash & (map->capacity - 1)];  // src: GUESS (medium) bucket selected by hash & mask
+            if (bucket->next == nullptr) {
+                SetEntry_1403f6640(bucket, *key, *value, (Entry_1403f6640*)map->sentinel);
+                --*(int*)&map->free;
+                return 1;
+            }
+
+            Entry_1403f6640* cursor = bucket;  // src: GUESS (medium) walks the bucket chain
             do {
-                if (node->unk00 == *key) {
-                    node->unk04 = *value;
+                if (cursor->key == *key) {
+                    cursor->value = *value;
                     return 1;
                 }
-                node = node->unk08;
-            } while ((char*)node != (char*)map->sentinel);
-            freeCount = map->free;
-            freeNode = 0;
-            if (!freeCount) {
-                BSTScatterTable_Grow_f6a30(map);
-                continue;
+                cursor = cursor->next;
+            } while (cursor != (Entry_1403f6640*)map->sentinel);
+
+            Entry_1403f6640* freeSlot = GetNewEntry_1403f6640(map, table);  // src: GUESS (medium) free node found for chained insert
+            if (freeSlot != nullptr) {
+                CRC32Hash_1403f6640 bucketHash(bucket->key);  // src: GUESS (medium) hash of the key already in the bucket
+                const unsigned int existingHash = bucketHash.hashValue;  // src: GUESS (medium) hash of the key already in the bucket
+                Entry_1403f6640* home = &table[existingHash & (map->capacity - 1)];
+                if (bucket == home) {
+                    SetEntry_1403f6640(freeSlot, *key, *value, bucket->next);
+                    bucket->next = freeSlot;
+                } else {
+                    Entry_1403f6640* prev = home;
+                    while (prev->next != bucket)
+                        prev = prev->next;
+                    *freeSlot = *bucket;
+                    prev->next = freeSlot;
+                    SetEntry_1403f6640(bucket, *key, *value, (Entry_1403f6640*)map->sentinel);
+                }
+                return 1;
             }
-            freeIndex = map->good;
-            do {
-                candidate = (Struct_1403f6640_candidate*)ARRAY_ELEMENT(Struct_TES_interiorCell_el_2, buckets, (unsigned)(mask & (int)(freeIndex - 1)));
-                freeIndex = (unsigned)mask & (freeIndex - 1);
-                map->good = freeIndex;
-                if (candidate->unk08)
-                    candidate = (Struct_1403f6640_candidate*)freeNode;
-                freeNode = (Struct_1403f6640_freeNode*)candidate;
-            } while (!candidate);
-            map->free = freeCount - 1;
-            BSCRC32_CRC_4Bytes(&occupantHash, bucket->unk00);
-            displacedBucket = (Struct_1403f6640_displacedBucket*)ARRAY_ELEMENT(Struct_TES_interiorCell_el_2, buckets, (unsigned)(occupantHash & (unsigned)(map->capacity - 1)));
-            if ((char*)bucket == (char*)displacedBucket) {
-                next = (char*)bucket->unk08;
-                freeNode->unk00 = *key;
-                freeNode->unk04 = *value;
-                freeNode->unk08 = next;
-                *(char**)&bucket->unk08 = (char*)freeNode;
-            } else {
-                for (iter = (Struct_1403f6640_iter*)displacedBucket->unk08; (char*)iter != (char*)bucket; iter = (Struct_1403f6640_iter*)iter->unk08)
-                    displacedBucket = (Struct_1403f6640_displacedBucket*)iter;
-                _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)bucket));
-                displacedBucket->unk08 = (char*)freeNode;
-                next = (char*)map->sentinel;
-                bucket->unk00 = *key;
-                bucket->unk04 = *value;
-                *(char**)&bucket->unk08 = next;
-            }
-            return 1;
-        } else {
-            next = (char*)map->sentinel;
-            bucket->unk00 = *key;
-            bucket->unk04 = *value;
-            *(char**)&bucket->unk08 = next;
-            --*(int*)&map->free;
-            return 1;
         }
+        BSTScatterTable_Grow_f6a30(map);
     }
 }

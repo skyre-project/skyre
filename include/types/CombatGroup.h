@@ -81,7 +81,7 @@ struct CombatGroup {
     SKD_METHOD void AddSearchDoor(TESObjectREFR* key /* src: GUESS (medium) */); // sub_14081f390
     SKD_METHOD void RemoveMember(Actor* ref /* src: GUESS (medium) reference being removed */); // sub_140819190
     SKD_METHOD void AddSearchLocation(void* pos__p, float dur /* src: GUESS (medium) */, float start /* src: GUESS (medium) */); // sub_14081ec40
-    SKD_METHOD Struct_14081f450* GetCombatSearchDoor(TESObjectREFR* ref /* src: GUESS (high) */); // sub_14081f240
+    __declspec(noinline) Struct_14081f450* GetCombatSearchDoor(TESObjectREFR* ref /* src: GUESS (high) */); // sub_14081f240
     SKD_METHOD unsigned long long AddMember(TESObjectREFR* newObj /* src: GUESS (medium) */); // sub_140818f00
     SKD_METHOD void Destruct_1408227f0();               // sub_1408227f0
     SKD_METHOD void Destruct_1408228b0();               // sub_1408228b0

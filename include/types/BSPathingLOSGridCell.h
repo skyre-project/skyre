@@ -36,7 +36,7 @@ struct BSPathingLOSGridCell {
     unsigned char _pad_34[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD __int64 Read(void** visitor /* src: GUESS (low) */);      // sub_141202150
+    SKD_METHOD void Read(void** visitor /* src: GUESS (low) */);      // sub_141202150
     SKD_METHOD __int64 Write(BSPathingStreamWrite* writer /* src: FO4_PDB */ /* src: GUESS (medium) */); // sub_141202210
     SKD_METHOD void Destruct();                         // sub_141202610
     SKD_METHOD BSPathingLOSGridCell* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_141202720

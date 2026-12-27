@@ -147,8 +147,8 @@ struct Obj : Base {
     __forceinline Obj() { BSPlatform_BSUserContent_Reset_5e550(this); }
 };
 }
-extern "C" void BSPlatform_BSUserContent_ctor_5cd20(void* self);  // 14125cd20
-extern "C" void sub_14125e910(void* self, long long a2);
+extern "C" void BSPlatform_BSUserContent_ctor_5cd20(void* self) throw(...);  // 14125cd20
+extern "C" void sub_14125e910(void* self, long long a2) throw(...);
 namespace {
 struct UCBase {
     __forceinline UCBase(void* p) { BSPlatform_BSUserContent_ctor_5cd20(p); }
@@ -359,15 +359,28 @@ BSPlatform__BSUserContent* BSPlatform__BSUserContent::BSUserContent() {
     return this;
 }
 
+namespace {
+// the user-content base, built and destroyed by its own functions
+struct UCBase_14125cf40 {
+    UCBase_14125cf40() { BSPlatform_BSUserContent_ctor_5cd20(this); }
+    ~UCBase_14125cf40() { BSPlatform_BSUserContent_dtor_5d0f0((UserContent*)this); }
+};
+// the collection: base, then its vtable, then the setup call
+struct UCCollection_14125cf40 : UCBase_14125cf40 {
+    void* vfptr;
+    __declspec(noinline) UCCollection_14125cf40(long long a2) {
+        SKD_FN(14125cf40);
+        *(void**)this = BSPlatform_BSUserContent_vftable;
+        sub_14125e910(this, a2);
+    }
+};
+}
+
 // sub_14125cf40  name: BSUserContentCollection::BSUserContentCollection  // src: GUESS (confidence: medium) (placement-new constructor; stores vtable at this, calls base init and sub_14125e910; header comment )
-// sub_14125cf40: cloned from sub_141275120 (same instruction shape; address references re-pointed by shapeclone.py)
-// CMFCRibbonTabsGroup-family ctor: BSUserContentCollection::BSUserContentCollection(arg) -> this
+// sub_14125cf40: base init and vtable under a guard, then the collection setup call; returns this.
+// body: MUDCRAB (unmapped/support/Obj125cf40.cpp)
 BSPlatform__BSUserContent* BSPlatform__BSUserContent::BSUserContentCollection(long long a2) {
-    SKD_FN(14125cf40);
-    BSPlatform__BSUserContent* self = this;
-    __assume(self != 0);
-    new (self) UCObj(self, a2);
-    return self;
+    return (BSPlatform__BSUserContent*)new (this) UCCollection_14125cf40(a2);
 }
 
 // sub_14125cf90  name: BSPlatform::BSUserContent::BSUserContent  // src: EXE (RTTI BSPlatform::BSUserContent; constructor stores vtbl_1418f0928)

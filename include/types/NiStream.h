@@ -119,7 +119,7 @@ struct NiStream {
     SKD_METHOD void InsertObject(NiSkinPartition* val /* src: GUESS (medium) */);  // sub_140ee3de0
     SKD_METHOD void RemoveAllObjects();                 // sub_140ee3f50
     SKD_METHOD void SaveCString(const char* str /* src: GUESS (medium) */); // sub_140ee48e0
-    SKD_METHOD long long* LoadFixedString(long long* out /* src: GUESS (medium) */); // sub_140ee4990
+    __declspec(noinline) long long* LoadFixedString(long long* out /* src: GUESS (medium) */); // sub_140ee4990
     SKD_METHOD long long SaveFixedString(long long* keyPtr /* src: GUESS (low) */); // sub_140ee4a50
     SKD_METHOD void LoadCStringAsFixedString(void* fixedStrOut /* src: GUESS (medium) */); // sub_140ee4af0
     SKD_METHOD void UpdateObjectGroups();               // sub_140ee8110

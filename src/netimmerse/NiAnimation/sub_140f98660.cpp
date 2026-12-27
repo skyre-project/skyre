@@ -15,9 +15,14 @@ static_assert(sizeof(Struct_140f98660_owner) == 0x10, "Struct_140f98660_owner la
 // Opaque_140f98660_owner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f98660_owner;
 
-extern "C" void* sub_140f98660(Opaque_140f98660_owner* owner /* src: GUESS (low) */, NiStream* a2) {
-    NiBinaryStream* stream = a2->iStr;  // src: GUESS (medium) -- input stream taken from NiStream::iStr
+static __forceinline void ReadValue_140f98660(NiBinaryStream* stream, void* value) {
     int readValue = 4;  // src: GUESS (low) -- passed by address as an out value
-    *(int*)&stream->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))stream->_readFn)(stream, owner, 4, &readValue, 1);
+    *(int*)&stream->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))stream->_readFn)(stream, value, 4, &readValue, 1);
+}
+
+// body: MUDCRAB (unmapped/support/FreeFunction_f98660.cpp)
+extern "C" long long* sub_140f98660(Opaque_140f98660_owner* owner /* src: GUESS (low) */, NiStream* a2) {
+    NiBinaryStream* stream = a2->iStr;  // src: GUESS (medium) -- input stream taken from NiStream::iStr
+    ReadValue_140f98660(stream, owner);
     return a2->LoadFixedString((long long*)((Struct_140f98660_owner*)owner)->unk08);
 }

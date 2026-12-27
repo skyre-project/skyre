@@ -56,7 +56,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
-extern "C" long long sub_141091ca0(bhkSerializable* a1, bhkConstraint* a2, NiCloningProcess* a3);
+extern "C" void sub_141091ca0(bhkSerializable* a1, bhkConstraint* a2, NiCloningProcess* a3);
 namespace {
 struct TagScope {
     unsigned old;
@@ -88,7 +88,7 @@ struct LocalArray : ArrData {
 
 // sub_1410ed080  name: bhkConstraintChain::CloneWithPointerMap  // src: GUESS (confidence: low) (remaps hkArray entries via cloneMap hash lookup, clones misses through vtable, then tail-calls base )
 // sub_1410ed080: Remap or clone object references in hkArray via pointer map
-long long bhkConstraintChain::CloneWithPointerMap(bhkConstraint* cloning /* src: GUESS (medium) */, clib::BSTScatterTable* cloneMap /* src: GUESS (medium) */) {
+void bhkConstraintChain::CloneWithPointerMap(bhkConstraint* cloning /* src: GUESS (medium) */, clib::BSTScatterTable* cloneMap /* src: GUESS (medium) */) {
     SKD_FN(1410ed080);
     bhkSerializable* self = (bhkSerializable*)this;
     TagScope scope(0x32);  // src: GUESS (low) restores the alloc tag on exit
@@ -153,5 +153,5 @@ long long bhkConstraintChain::CloneWithPointerMap(bhkConstraint* cloning /* src:
         objArr->data[i] = found->unk10;
     }
 
-    return sub_141091ca0(self, cloning, (NiCloningProcess*)cloneMap);
+    sub_141091ca0(self, cloning, (NiCloningProcess*)cloneMap);
 }

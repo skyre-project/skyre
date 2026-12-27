@@ -6,32 +6,45 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_1418bc758[];
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 namespace {
-struct RelHold {
+// releases the target reference (+0x10) when the scope ends
+struct Release_140422800 {
     void* p;
-    __forceinline ~RelHold() {
+    __forceinline ~Release_140422800() {
         char* o = (char*)p;
         if (o && _InterlockedExchangeAdd((volatile long*)(o + 8), -1) == 1)
             ((NiRefObject*)o)->DeleteThis();
     }
 };
-struct Ctl {
-    void* vt;
-    char pad[8];
-    RelHold r;
+// sets the vptr on entry (before the target is read) and releases the target at the end of the scope
+struct Guard_140422800 {
+    Release_140422800 r;
+    explicit Guard_140422800(BShkFloatController* self) : r{nullptr} {
+        *(void**)self = BShkNonTransformController_vftable;
+        r.p = ((void**)self)[2];
+    }
+};
+// frees the 0x18-byte block when the scope ends, if bit 0 of flags is set
+struct FreeBlock_140422800 {
+    BShkFloatController* self;
+    unsigned int flags;
+    FreeBlock_140422800(BShkFloatController* s, unsigned int f) : self(s), flags(f) {}
+    ~FreeBlock_140422800() {
+        if ((flags & 1) != 0)
+            operator_delete_sized(self, 0x18);
+    }
 };
 }
 
 // sub_140422800  name: BShkFloatController::`scalar deleting destructor'  // src: LE_MAP (??_GBShkFloatController@@UAEPAXI@Z, matched by vtable slot 0x0 of BShkFloatController)
 // sub_140422800: BShkNonTransformController scalar deleting destructor (release +0x10 ref, optional free 0x18 bytes)
+// body: MUDCRAB (gamebryo/nianimation/BShkFloatController_422800.cpp)
 void* BShkFloatController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140422800);
-    Ctl* ctl = (Ctl*)this;  // src: GUESS (medium) same object viewed as the control block
-    *(void**)ctl = BShkNonTransformController_vftable;
-    ctl->~Ctl();
-    // bit 0 set: free the 0x18-byte block after the release
-    if ((flags & 1) != 0)
-        operator_delete_sized(ctl, 0x18);
-    return ctl;  // src: GUESS (low)
+    // declared first so it is freed last: bit 0 set frees the 0x18-byte block after the release
+    FreeBlock_140422800 block(this, flags);
+    // the guard sets the vptr on entry and releases the target when the function ends
+    Guard_140422800 guard(this);  // src: GUESS (medium) same object viewed as the control block
+    return this;  // src: GUESS (low)
 }

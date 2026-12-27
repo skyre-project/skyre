@@ -13,6 +13,16 @@ struct Struct_1404ea810_page {
     unsigned char unkC000[0x8];         // C000  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1404ea810_page) == 0xC008, "Struct_1404ea810_page layout");
+// the list of pages at the start of the queue: first page, and where the next one is linked
+struct BlockList_1404ea810 {
+    Struct_1404ea810_page* head;
+    Struct_1404ea810_page** tailLink;
+    void Append(Struct_1404ea810_page* page) {
+        *(Struct_1404ea810_page**)page->unkC000 = nullptr;
+        *tailLink = page;
+        tailLink = (Struct_1404ea810_page**)page->unkC000;
+    }
+};
 }
 
 namespace {
@@ -40,22 +50,22 @@ static_assert(sizeof(Struct_1404ea810_self) == 0x38, "Struct_1404ea810_self layo
 }
 extern "C" void* DefaultAllocator_Allocate(void*, unsigned long long);  // 140ce3e60
 
+// body: MUDCRAB (unmapped/support/FreeFunction_4ea810.cpp)
 extern "C" NavSearchNodePage* sub_1404ea810(Struct_14021fd70* self) {
-    Struct_1404ea810_page* page = (Struct_1404ea810_page*)self->unk20;  // src: GUESS (medium) (current slot pointer)
-    if (self->unk10 == 0 || self->unk20 == (char*)((Struct_1404ea810_unk10*)self->unk10)->unkC000) {
-        page = (Struct_1404ea810_page*)self->unk18;
-        if (!page) {
-            page = (Struct_1404ea810_page*)DefaultAllocator_Allocate(self, 0xc008);
+    if (!self->unk10 || self->unk20 == (char*)((Struct_1404ea810_unk10*)self->unk10)->unkC000) {
+        // the current page is full or missing: reuse a recycled page or allocate one, then append it to the page list
+        Struct_1404ea810_page* block = (Struct_1404ea810_page*)self->unk18;
+        if (block) {
+            self->unk18 = *(void**)&block->unkC000;
         } else {
-            self->unk18 = *(void**)&page->unkC000;
+            block = (Struct_1404ea810_page*)DefaultAllocator_Allocate(self, 0xc008);
         }
-        *(void**)&page->unkC000 = 0;
-        *(void**)self->unk08 = page;
-        *(void**)&self->unk08 = &page->unkC000;
-        self->unk10 = page;
-        self->unk20 = page;
-        if (self->unk28 == 0) self->unk28 = page;
+        ((BlockList_1404ea810*)&self->unk00)->Append(block);
+        self->unk10 = block;
+        self->unk20 = block;
+        if (self->unk28 == 0) self->unk28 = block;
     }
+    Struct_1404ea810_page* page = (Struct_1404ea810_page*)self->unk20;  // src: GUESS (medium) (current slot pointer)
     self->unk30 = self->unk30 + 1;  // allocation count
     self->unk20 = &page->unk60;
     return (NavSearchNodePage*)page;

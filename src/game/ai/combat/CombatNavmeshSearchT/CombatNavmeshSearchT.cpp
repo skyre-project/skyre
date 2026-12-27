@@ -4932,23 +4932,47 @@ unsigned int CombatNavmeshSearchT::IsGoalNode(Struct_1408bf7a0* query /* src: GU
     return 0;
 }
 
+namespace {
+// the reference held at +0x208: dropping it deletes the object when it was the last one
+struct SharedRef_1408bf860 {
+    NiRefObject* obj;
+    ~SharedRef_1408bf860() {
+        if (obj && _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)
+            obj->DeleteThis();
+    }
+};
+// the base-class part of the destructor
+struct BaseChain_1408bf860 {
+    CombatNavmeshSearchT* self;
+    ~BaseChain_1408bf860() { CombatNavmeshSearchT_dtor((CombatNavmeshSearch*)self); }
+};
+// bit 0 of flags frees the 0x230-byte object once the base-class part has run
+struct FreeAfterBase_1408bf860 {
+    CombatNavmeshSearchT* self;
+    unsigned int flags;
+    ~FreeAfterBase_1408bf860() {
+        if (flags & 1)
+            operator_delete_sized(self, 0x230);
+    }
+};
+}
+
 // sub_1408bf860  name: CombatNavmeshSearchT<CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: FO4_PDB (CombatNavmeshSearchT<CombatPathingGoalPolicyReturnToCombatArea,CombatPathingSearchPolicyStandard>::`scalar deleting destructor', vtinherit sim 0.67)
+// body: MUDCRAB (leaves/BaseRefPtrDeletingDtor.cpp)
 CombatNavmeshSearchT* CombatNavmeshSearchT::DeletingDtor_CombatPathingGoalPolicyReturnToCombatArea(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408bf860);
-    try {
-        // Shared object at +0x208 is released here (refcount at +8, release slot at vtable +8).
-        NiRefObject* sharedObj = (NiRefObject*)*(volatile long**)&((Struct_140888a90_self*)this)->unk208;  // src: GUESS (medium)
-        if (sharedObj && _InterlockedExchangeAdd((volatile long*)&sharedObj->_refCount, -1) == 1)
-            sharedObj->DeleteThis();
-        // Base-class cleanup.
-        CombatNavmeshSearchT_dtor((CombatNavmeshSearch*)this);
-        // Bit 0 of flags requests freeing the 0x230-byte object.
-        if (flags & 1)
-            operator_delete_sized(this, 0x230);
-        return this;
-    } catch (...) {
-        throw;
+    {
+        // the shared object at +0x208 is released first
+        SharedRef_1408bf860 shared{ (NiRefObject*)((Struct_1408bf7a0_this*)this)->unk208 };  // src: GUESS (medium)
     }
+    // the base part runs first, then the optional free; each guard ends its own scope
+    {
+        FreeAfterBase_1408bf860 freeing{ this, flags };
+        {
+            BaseChain_1408bf860 base{ this };
+        }
+    }
+    return this;
 }
 
 // sub_1408c15b0  name: CombatNavmeshSearchT::CombatNavmeshSearchT  // src: GUESS (confidence: medium) (Calls base ctor CombatNavmeshSearch::CombatNavmeshSearch, sets fields and vtable, returns this)
@@ -5090,13 +5114,20 @@ char* CombatNavmeshSearchT::GetGoalPolicy_CombatPathingGoalPolicySearchWander(in
     return this ? (char*)((Struct_140889b60_this*)this)->unk1E8 : 0;
 }
 
+namespace {
+// the search policy is a second base of the search object, so the cast keeps a null object null
+struct NavSearchPolicyBase { void* vtbl; };
+struct NavSearchPrefix_220 { unsigned char unk00[0x220]; };
+struct NavSearchWithPolicy_220 : NavSearchPrefix_220, NavSearchPolicyBase {};
+}
+
 // sub_1408ca440  name: CombatNavmeshSearchT<CombatPathingGoalPolicySearchWander,CombatPathingSearchPolicyStandard>::GetSearchPolicy  // src: LE_MAP (?GetSearchPolicy@?$CombatNavmeshSearchT@VCombatPathingGoalPolicySearchWander@@VCombatPathingSearchPolicyStandard@@@@UAEPAVCombatPathingSearchPolicy@@I@Z, matched by vtable slot 0x7 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicySearchWander@@VCombatPathingSearchPolicyStandard@@)
 // sub_1408ca440: if sub_140861130() == a2 return a1 ? a1+0x220 : 0; else return 0
+// body: MUDCRAB (leaves/TypeCheckedCast.cpp)
 void* CombatNavmeshSearchT::GetSearchPolicy(unsigned int expected /* src: GUESS (medium) */) {
     SKD_FN(1408ca440);
-    if (CombatNavmeshSearch_GetSearchPolicy() != expected)
-        return 0;
-    return this ? (char*)((Struct_140896390_this*)this)->unk220 : 0;  // sub-object at +0x220 of base, null-safe
+    return (CombatNavmeshSearch_GetSearchPolicy() == (unsigned)expected)
+        ? (void*)static_cast<NavSearchPolicyBase*>((NavSearchWithPolicy_220*)this) : 0;
 }
 
 // sub_1408cac20  name: CombatNavmeshSearchT<CombatPathingGoalPolicySearchWander,CombatPathingSearchPolicyStandard>::IsGoalNode  // src: LE_MAP (?IsGoalNode@?$CombatNavmeshSearchT@VCombatPathingGoalPolicySearchWander@@VCombatPathingSearchPolicyStandard@@@@MAE_NPBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@@Z, matched by vtable slot 0x2 of ?$CombatNavmeshSearchT@VCombatPathingGoalPolicySearchWander@@VCombatPathingSearchPolicyStandard@@)
@@ -5741,30 +5772,56 @@ __int64 CombatNavmeshSearchT::GetGoalPolicy_CombatPathingGoalPolicyFindCover(int
     return (__int64)subobject;
 }
 
+namespace {
+struct NavSearchPrefix_1f0 { unsigned char unk00[0x1F0]; };
+struct NavSearchWithPolicy_1f0 : NavSearchPrefix_1f0, NavSearchPolicyBase {};
+}
+
 // sub_1408d2770  name: CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>::GetSearchPolicy  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatNavmeshSearch; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
+// body: MUDCRAB (leaves/TypeCheckedCast.cpp)
 __int64 CombatNavmeshSearchT::GetSearchPolicy_CombatPathingGoalPolicyFindCover(int typeId /* src: GUESS (low) */) {
     SKD_FN(1408d2770);
-    // type id must match the standard search policy before handing out the subobject
-    if (CombatNavmeshSearch_GetSearchPolicy() != (unsigned)typeId)
-        return 0;
-    s64 subobject = (unsigned long long)&this->unk1F0;  // src: GUESS (medium)
-    if (!this)
-        return 0;
-    return subobject;  // src: GUESS (low)
+    return (CombatNavmeshSearch_GetSearchPolicy() == (unsigned)typeId)
+        ? (__int64)static_cast<NavSearchPolicyBase*>((NavSearchWithPolicy_1f0*)this) : 0;
+}
+
+namespace {
+// the destructor of the class and its base, inlined into the deleting destructor
+struct DtorBase1408d2f90 {
+    ~DtorBase1408d2f90() {
+        CombatNavmeshSearchT_dtor((CombatNavmeshSearch*)this);
+    }
+};
+struct FreeAfterDtor_1408d2f90 {
+    CombatNavmeshSearchT* self;
+    unsigned int flags;
+    ~FreeAfterDtor_1408d2f90() {
+        if (flags & 1)
+            operator_delete_sized(self, 0x200);
+    }
+};
+// the members are released first, then the base destructor runs
+struct DtorBody1408d2f90 : DtorBase1408d2f90 {
+    unsigned char _pad_0[0x1E8];
+    NiRefObject* ref;  // 1E8  src: GUESS (medium)
+    ~DtorBody1408d2f90() {
+        // the reference at +0x1E8 is dropped before the base destructor runs
+        NiRefObject* p = ref;
+        if (p && _InterlockedExchangeAdd((volatile long*)&p->_refCount, -1) == 1)
+            p->DeleteThis();
+    }
+};
 }
 
 // sub_1408d2f90  name: CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: FO4_PDB (CombatNavmeshSearchT<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>::`scalar deleting destructor', vtinherit sim 0.67)
+// body: MUDCRAB (leaves/BaseRefPtrDeletingDtor.cpp)
 CombatNavmeshSearchT* CombatNavmeshSearchT::DeletingDtor_CombatPathingGoalPolicyFindCover(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1408d2f90);
-    // member at +0x1E8 is not in the shared header yet; accessed by raw offset
-    NiRefObject* refcounted = (NiRefObject*)*(volatile long**)&((Struct_1408a3160_this*)this)->unk1E8;  // src: GUESS (medium)
-    // refcount lives at +8; drop our reference and destroy via vtable slot 1 when it hits zero
-    if (refcounted && _InterlockedExchangeAdd((volatile long*)&refcounted->_refCount, -1) == 1)
-        refcounted->DeleteThis();
-    CombatNavmeshSearchT_dtor((CombatNavmeshSearch*)this);
-    // bit 0 requests the extra call with flag 0x200
-    if (flags & 1)
-        operator_delete_sized(this, 0x200);
+    {
+        // bit 0 of flags frees the 0x200-byte object once the destructor has run
+        FreeAfterDtor_1408d2f90 freeing{ this, flags };
+        ((DtorBody1408d2f90*)this)->~DtorBody1408d2f90();
+    }
     return this;
 }
 
@@ -5876,17 +5933,18 @@ void* CombatNavmeshSearchT::GetGoalPolicy_CombatPathingGoalPolicyLocation(int ex
     return field;  // src: GUESS (low)
 }
 
+namespace {
+struct NavSearchPrefix_208 { unsigned char unk00[0x208]; };
+struct NavSearchWithPolicy_208 : NavSearchPrefix_208, NavSearchPolicyBase {};
+}
+
 // sub_1408e8560  name: CombatNavmeshSearchT<CombatPathingGoalPolicyLocation,CombatPathingSearchPolicyStandard>::GetSearchPolicy  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatNavmeshSearch; the LE vtable of the class has the same number of slots and this function there; 6 of 6 other sourced functions in this slot have the name)
 // sub_1408e8560: if sub_140861130() == a2 and a1 != NULL, return a1 + 0x208; else NULL.
+// body: MUDCRAB (leaves/TypeCheckedCast.cpp)
 char* CombatNavmeshSearchT::GetSearchPolicy_CombatPathingGoalPolicyLocation(int expected /* src: GUESS (medium) */) {
     SKD_FN(1408e8560);
-    // Gate on the global query first; the null check on this comes after the field address is formed.
-    if (CombatNavmeshSearch_GetSearchPolicy() != (unsigned)expected)
-        return 0;
-    char* field = (char*)((Struct_14088ad10_this*)this)->unk208;  // src: GUESS (low)
-    if (!this)
-        return 0;
-    return field;  // src: GUESS (low)
+    return (CombatNavmeshSearch_GetSearchPolicy() == (unsigned)expected)
+        ? (char*)static_cast<NavSearchPolicyBase*>((NavSearchWithPolicy_208*)this) : 0;
 }
 
 // sub_1408e85d0  name: CombatNavmeshSearchT<CombatPathingGoalPolicyLocation,CombatPathingSearchPolicyStandard>::Search  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of CombatNavmeshSearch; the LE vtable of the class has the same number of slots and this function there; 10 of 10 other sourced functions in this slot have the name)

@@ -7,16 +7,16 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 extern "C" __int64 TESPackage_GetEscortPackageData(TESPackage* p);  // 14049b3c0
-extern "C" void ActorPackageData_dtor(void** a);  // 1406e0fe0
-extern "C" void EscortActorPackageData_ClearNodeList(char* a1);  // 14078b620
-extern "C" void operator_delete_sized(__int64 aw1, size_t size) noexcept;  // 1415a743c
+extern "C" void ActorPackageData_dtor(void** a) throw(...);  // 1406e0fe0
+extern "C" void EscortActorPackageData_ClearNodeList(char* a1) throw(...);  // 14078b620
+extern "C" void operator_delete_sized(__int64 aw1, size_t size) throw(...);  // 1415a743c
 extern "C" char DAT_141935ed0[];
 namespace {
 
 struct Base {
     void* vftable;
     char pad[0x18];
-    ~Base() {
+    ~Base() throw(...) {
         ActorPackageData_dtor(&vftable);
     }
 };
@@ -26,11 +26,11 @@ struct Node {
     unsigned int pad;
     Node* next;
 
-    ~Node() {
+    ~Node() throw(...) {
         EscortActorPackageData_ClearNodeList((char*)this);
     }
 
-    static void operator delete(void* p, size_t s) noexcept {
+    static void operator delete(void* p, size_t s) {
         operator_delete_sized((__int64)p, s);
     }
 };
@@ -38,27 +38,28 @@ struct Node {
 struct List {
     Node head;
 
-    ~List() {
+    ~List() throw(...) {
         Node* cur = head.next;
         while (cur) {
-            Node** pNext = &cur->next;
-            cur = *pNext;
-            *pNext = nullptr;
+            Node* next = cur->next;
+            cur->next = nullptr;
             delete head.next;
-            head.next = cur;
+            head.next = next;
+            cur = next;
         }
         head.item = 0;
     }
 };
 
+// The object's destructor: the vtable is set, then the members (the node list) and the base are torn down in turn.
 struct EscortActorPackageData_1407b9a00 : Base {
     List list;
 
-    __forceinline ~EscortActorPackageData_1407b9a00() {
+    ~EscortActorPackageData_1407b9a00() throw(...) {
         vftable = EscortActorPackageData_vftable;
     }
 
-    static void operator delete(void* p, size_t s) noexcept {
+    static void operator delete(void* p, size_t s) {
         operator_delete_sized((__int64)p, s);
     }
 };
@@ -80,10 +81,11 @@ __int64 EscortActorPackageData::Init(int* ahActor /* name src: FO4_PDB */, TESPa
 // sub_1407b9a00  name: EscortActorPackageData::`scalar deleting destructor'  // src: LE_MAP (??_GEscortActorPackageData@@UAEPAXI@Z, matched by vtable slot 0x0 of EscortActorPackageData)
 // sub_1407b9a00: EscortActorPackageData scalar deleting destructor
 // Draft fk04 checked line by line against the retail asm (2026-11-25); it was a trap stub.
-EscortActorPackageData* EscortActorPackageData::DeletingDtor(unsigned int flags) {
+// body: MUDCRAB (unmapped/support/EscortActorPackageData_7b94a0.cpp)
+EscortActorPackageData* EscortActorPackageData::DeletingDtor(unsigned int flags) noexcept {
     SKD_FN(1407b9a00);
     EscortActorPackageData_1407b9a00* self = (EscortActorPackageData_1407b9a00*)this;
-    self->EscortActorPackageData_1407b9a00::~EscortActorPackageData_1407b9a00();
+    self->~EscortActorPackageData_1407b9a00();
     if (flags & 1) {
         EscortActorPackageData_1407b9a00::operator delete(self, sizeof(EscortActorPackageData_1407b9a00));
     }

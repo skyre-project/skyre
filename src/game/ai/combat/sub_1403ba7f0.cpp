@@ -1,3 +1,4 @@
+#include <stddef.h>
 // name: CombatAnimation_ClearElementArray  // src: GUESS (confidence: low) (loops over count elements calling a per-element destructor, then frees the array via a scope guard)
 // Clears a 0x20-element array at a1+8 (count at +0x18) via a scope guard, then tail-calls sub_140ce0ca0(&count).
 
@@ -13,9 +14,9 @@ struct Struct_1403ba7f0_arr {
 static_assert(sizeof(Struct_1403ba7f0_arr) == 0x20, "Struct_1403ba7f0_arr layout");
 }
 struct ScrapArray;
-extern "C" unsigned int AnimationSystemUtils_UtilsClipData_dtor(void*);  // 140547760
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0: BSScrapArray::Clear
+extern "C" unsigned int AnimationSystemUtils_UtilsClipData_dtor(void*) throw(...);  // 140547760
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr) throw(...);  // 140ce11f0: BSScrapArray::Clear
 
 namespace {
 struct ArrGuard {
@@ -28,19 +29,45 @@ struct ArrGuard {
 };
 }
 
-extern "C" void* sub_1403ba7f0(ScrapArray* arr /* src: GUESS (medium) */) {
-    char* elems = ((Struct_1403ba7f0_arr*)arr)->unk08;  // src: GUESS (medium) element base at +0x8
-    unsigned* count = &((Struct_1403ba7f0_arr*)arr)->unk18;  // src: GUESS (medium) count at +0x18
-    if (elems) {
-        ArrGuard guard{arr, count};  // src: GUESS (medium) clears array and count on scope exit
-        if (*count) {
-            unsigned long long remaining = *count;  // src: GUESS (medium) loop counter
-            do {
-                AnimationSystemUtils_UtilsClipData_dtor(elems);
-                elems += 0x20;
-                --remaining;
-            } while (remaining);
+namespace {
+// one 0x20-byte element of the scrap array; its destructor is AnimationSystemUtils_UtilsClipData_dtor
+struct ScrapElement_1403ba7f0 {
+    unsigned char bytes[0x20];
+    ~ScrapElement_1403ba7f0() { AnimationSystemUtils_UtilsClipData_dtor(this); }
+};
+// the count part of the array, destroyed after the elements are gone
+struct ScrapCount_1403ba7f0 {
+    unsigned int size;
+    ~ScrapCount_1403ba7f0() noexcept(false) { BSTArrayBase_dtor_e0ca0(this); }
+};
+// gives the element block back to the scrap heap when its scope ends
+struct ScrapRelease_1403ba7f0 {
+    void* array;
+    ~ScrapRelease_1403ba7f0() { BSScrapArrayAllocator_Deallocate(array); }
+};
+struct ScrapArrayOf_1403ba7f0 {
+    void* allocator;
+    ScrapElement_1403ba7f0* data;
+    unsigned long long capacity;
+    ScrapCount_1403ba7f0 count;
+    ~ScrapArrayOf_1403ba7f0() noexcept(false) {
+        if (data) {
+            ScrapElement_1403ba7f0* element = data;
+            if (count.size) {
+                size_t left = count.size;
+                do {
+                    element->~ScrapElement_1403ba7f0();
+                    ++element;
+                } while (--left);
+            }
+            { ScrapRelease_1403ba7f0 release{this}; }
+            count.size = 0;
         }
     }
-    return ((void* (*)(void*))BSTArrayBase_dtor_e0ca0)(count);
+};
+}
+
+// body: MUDCRAB (leaves/BSScrapArrayDtor.cpp)
+extern "C" void sub_1403ba7f0(ScrapArray* arr /* src: GUESS (medium) */) {
+    ((ScrapArrayOf_1403ba7f0*)arr)->~ScrapArrayOf_1403ba7f0();
 }

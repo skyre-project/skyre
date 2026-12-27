@@ -22,75 +22,89 @@ struct Map {
 };
 }
 
+namespace {
+// the CRC32 key hash, computed by its constructor
+struct KeyHash_140632170 {
+    unsigned hashValue;
+    explicit KeyHash_140632170(const unsigned& key) { BSCRC32_CRC_4Bytes(&hashValue, key); }
+};
+
+// writes key, value and chain link into a slot
+void SetEntry_140632170(Ent* slot, const unsigned& key, const u64& value, Ent* next) {
+    slot->key = key;
+    slot->val = value;
+    slot->next = next;
+}
+
+// returns a free slot found by scanning down from the cursor, or null when none is free
+Ent* GetNewEntry_140632170(Map* m, Ent* table) {
+    Ent* result = 0;
+    const unsigned available = m->freeCount;
+    if (available != 0) {
+        const unsigned mask = m->cap - 1;
+        do {
+            m->freeIdx = (m->freeIdx - 1) & mask;
+            Ent* candidate = &table[m->freeIdx];
+            if (candidate->next == 0)
+                result = candidate;
+        } while (result == 0);
+        m->freeCount = available - 1;
+    }
+    return result;
+}
+}
+
+// body: MUDCRAB (unmapped/support/Function_632170.cpp)
 extern "C" char sub_140632170(Map* m /* src: GUESS (medium) hash table being written */,
                               unsigned* key /* src: GUESS (medium) key pointer */,
-                              u64* val /* src: GUESS (medium) value pointer */) {
-    unsigned h;  // src: GUESS (medium) raw hash output of CRC32
-    BSCRC32_CRC_4Bytes(&h, *key);
-    unsigned hash = h;  // src: GUESS (medium) hash of the key
-    Ent* base;  // src: GUESS (medium) entry array base
+                              u64* val /* src: GUESS (medium) value pointer */, bool*) {
+    // one hash of the key, outside the retry loop
+    KeyHash_140632170 keyHash(*key);
+    const unsigned hash = keyHash.hashValue;
     for (;;) {
-        base = m->entries;
-        if (base) break;
-    grow:
-        BSTScatterTable_unsigned_unsigned_long_long_Grow(m);
-    }
-    unsigned mask = m->cap - 1;  // src: GUESS (high) capacity mask
-    Ent* bucket = base + (hash & mask);  // src: GUESS (medium) home slot for hash
-    if (bucket->next) {
-        // Collision: walk the chain looking for an existing key.
-        Ent* p = bucket;  // src: GUESS (medium) chain walker
-        do {
-            if (p->key == *key) {
-                p->val = *val;
+        Ent* table = m->entries;  // src: GUESS (medium) entry array base
+        if (table != 0) {
+            Ent* bucket = &table[hash & (m->cap - 1)];  // src: GUESS (medium) home slot for hash
+            if (bucket->next == 0) {
+                // Empty home slot: fill it directly.
+                SetEntry_140632170(bucket, *key, *val, m->sentinel);
+                --m->freeCount;
                 return 1;
             }
-            p = p->next;
-        } while (p != m->sentinel);
-        unsigned fc = m->freeCount;  // src: GUESS (medium) free entry count
-        Ent* freeSlot = 0;  // src: GUESS (medium) free entry found by scanning down
-        if (!fc) goto grow;
-        unsigned idx = m->freeIdx;  // src: GUESS (medium) free-scan cursor
-        do {
-            idx = mask & (idx - 1);
-            m->freeIdx = idx;
-            Ent* c = base + idx;  // src: GUESS (medium) scan candidate
-            if (c->next) c = freeSlot;
-            freeSlot = c;
-        } while (!freeSlot);
-        m->freeCount = fc - 1;
-        unsigned h2;  // src: GUESS (medium) hash of the occupant's key
-        BSCRC32_CRC_4Bytes(&h2, bucket->key);
-        Ent* home = base + (h2 & (m->cap - 1));  // src: GUESS (medium) occupant's home slot
-        if (bucket == home) {
-            // Occupant belongs here: new entry goes into the free slot, chained after bucket.
-            Ent* nx = bucket->next;  // src: GUESS (medium) old chain link
-            freeSlot->key = *key;
-            freeSlot->val = *val;
-            freeSlot->next = nx;
-            bucket->next = freeSlot;
-        } else {
-            // Occupant is out of its home chain: move it to the free slot and take its place.
-            Ent* q = home->next;  // src: GUESS (medium) chain walker from home
-            while (q != bucket) {
-                home = q;
-                q = q->next;
+
+            // Collision: walk the chain looking for an existing key.
+            Ent* cursor = bucket;  // src: GUESS (medium) chain walker
+            do {
+                if (cursor->key == *key) {
+                    cursor->val = *val;
+                    return 1;
+                }
+                cursor = cursor->next;
+            } while (cursor != m->sentinel);
+
+            Ent* freeSlot = GetNewEntry_140632170(m, table);  // src: GUESS (medium) free entry found by scanning down
+            if (freeSlot != 0) {
+                // hash of the occupant's key decides whether it belongs in this chain
+                const unsigned occupantKey = bucket->key;
+                KeyHash_140632170 bucketHash(occupantKey);
+                const unsigned existingHash = bucketHash.hashValue;
+                Ent* home = &table[existingHash & (m->cap - 1)];  // src: GUESS (medium) occupant's home slot
+                if (bucket == home) {
+                    // Occupant belongs here: new entry goes into the free slot, chained after bucket.
+                    SetEntry_140632170(freeSlot, *key, *val, bucket->next);
+                    bucket->next = freeSlot;
+                } else {
+                    // Occupant is out of its home chain: move it to the free slot and take its place.
+                    Ent* prev = home;
+                    while (prev->next != bucket)
+                        prev = prev->next;
+                    *freeSlot = *bucket;
+                    prev->next = freeSlot;
+                    SetEntry_140632170(bucket, *key, *val, m->sentinel);
+                }
+                return 1;
             }
-            *freeSlot = *bucket;
-            home->next = freeSlot;
-            Ent* s = m->sentinel;  // src: GUESS (medium) chain terminator
-            bucket->key = *key;
-            bucket->val = *val;
-            bucket->next = s;
         }
-        return 1;
-    } else {
-        // Empty home slot: fill it directly.
-        Ent* s = m->sentinel;  // src: GUESS (medium) chain terminator
-        bucket->key = *key;
-        bucket->val = *val;
-        bucket->next = s;
-        --m->freeCount;
-        return 1;
+        BSTScatterTable_unsigned_unsigned_long_long_Grow(m);
     }
 }

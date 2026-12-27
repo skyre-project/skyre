@@ -858,7 +858,7 @@ __forceinline void unlock(unsigned* lock) {
 }
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" unsigned char sub_1414bc360(char* slot);
-extern "C" long long BSScript_RefCountedRelease(char* slot);  // 1409c00e0
+extern "C" void BSScript_RefCountedRelease(char* slot);  // 1409c00e0
 namespace {
 struct TagScope_1414bbf00 {
     unsigned old;

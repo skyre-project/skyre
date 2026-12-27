@@ -28,7 +28,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char DAT_141988810[];
 extern "C" char DAT_141987ef0[];
 extern "C" char DAT_141973850[];
-extern "C" void GRefCountImplCore_dtor_f3100(void* a);  // 140cf3100
+extern "C" void GRefCountImplCore_dtor_f3100(void* a) throw(...);  // 140cf3100
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);
 extern "C" unsigned DAT_1420bc6b0;
@@ -70,22 +70,64 @@ long long Journal_StatsTab::Accept_1409a3930(FxDelegateHandler__CallbackProcesso
     return (long long)(unsigned long)refOld;
 }
 
+namespace {
+// the class part of the destructor: its vtable is set on entry, and when the scope ends the base chain runs
+// (FxDelegateHandler's vtable, then GRefCountImplCore's destructor)
+struct JournalTabDtorScope1409ad510 {
+    char* obj;
+    explicit JournalTabDtorScope1409ad510(void* o) : obj((char*)o) {
+        *(void**)obj = JournalTab_vftable;
+    }
+    ~JournalTabDtorScope1409ad510() {
+        *(void**)obj = FxDelegateHandler_vftable;
+        GRefCountImplCore_dtor_f3100(obj);
+    }
+};
+
+// frees the object through the global heap (vslot 0x60) when its scope ends
+struct HeapFreeOnScopeEnd1409ad510 {
+    void* obj;
+    explicit HeapFreeOnScopeEnd1409ad510(void* o) : obj(o) {}
+    ~HeapFreeOnScopeEnd1409ad510() {
+        GMemoryHeap* mgr = GMemory_pGlobalHeap;  // src: GUESS (low) (global whose vslot 0x60 receives this)
+        mgr->vtbl->Free(mgr, obj);
+    }
+};
+
+// sized delete of the object (0x18 bytes) when its scope ends
+struct SizedDeleteOnScopeEnd1409ad510 {
+    void* obj;
+    explicit SizedDeleteOnScopeEnd1409ad510(void* o) : obj(o) {}
+    ~SizedDeleteOnScopeEnd1409ad510() {
+        crt_global_delete(obj, 0x18);
+    }
+};
+
+// the view at +0x10: its OnTabDestroyed (vslot 0x45, 0x228) runs when this guard ends, before the base chain
+struct JournalViewRelease1409ad510 {
+    void* view;
+    explicit JournalViewRelease1409ad510(void* v) : view(v) {}
+    ~JournalViewRelease1409ad510() {
+        if (view)
+            (*(void (**)(void*))(*(char**)view + 0x228))(view);
+    }
+};
+}
+
 // sub_1409ad510  name: Journal_StatsTab::~Journal_StatsTab  // src: COMMONLIB (vtable slot 0x0: ~Journal_StatsTab() override)
-Journal_StatsTab* Journal_StatsTab::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim/interface/Owner9ad510.cpp)
+Journal_StatsTab* Journal_StatsTab::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1409ad510);
-    *(void**)this = JournalTab_vftable;
-    void* child = this->view;  // src: GUESS (low) (owned sub-object at +0x10)
-    if (child)
-        (*(void (**)(void*))(*(char**)child + 0x228))(child);
-    *(void**)this = FxDelegateHandler_vftable;
-    GRefCountImplCore_dtor_f3100(this);  // src: GUESS (low)
+    {
+        JournalTabDtorScope1409ad510 scope(this);
+        JournalViewRelease1409ad510 viewRelease(this->view);  // src: GUESS (low) (owned sub-object at +0x10)
+    }
     if (flags & 1) {
         if (!(flags & 4)) {
-            GMemoryHeap* mgr = GMemory_pGlobalHeap;  // src: GUESS (low) (global whose vslot 0x60 receives this)
-            mgr->vtbl->Free(mgr, this);
-            return this;  // src: GUESS (low)
+            HeapFreeOnScopeEnd1409ad510 release(this);
+        } else {
+            SizedDeleteOnScopeEnd1409ad510 release(this);
         }
-        crt_global_delete(this, 0x18);  // sized delete, 0x18 bytes
     }
     return this;  // src: GUESS (low)
 }

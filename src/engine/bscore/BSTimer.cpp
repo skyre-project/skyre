@@ -17,7 +17,7 @@ struct Struct_140ce3a50_self {
 };
 static_assert(sizeof(Struct_140ce3a50_self) == 0x10, "Struct_140ce3a50_self layout");
 }
-extern "C" long long BSTimer_GetHighPrecisionTime(void*, long long c);
+extern "C" long long BSTimer_GetHighPrecisionTime(void* timer);
 extern "C" float DAT_1432755e0;
 struct Opaque_140ce8430_unusedArg;
 
@@ -70,8 +70,7 @@ long long BSTimer::Enable() {
         fields[0xD] = remaining;
         if (!remaining) {
             // counter hit zero: recompute the scaled delta fields
-            long long ctx;  // src: GUESS (low) (uninitialised argument passed through to sub_140ce8430)
-            double scaled = (double)(long long)(BSTimer_GetHighPrecisionTime(self, ctx) - self->unk08)  // src: GUESS (low)
+            double scaled = (double)(long long)(BSTimer_GetHighPrecisionTime(self) - self->unk08)  // src: GUESS (low)
                             / (double)g_fTimerTicksPerMs;  // src: GUESS (low) (scaled delta value)
             int delta = (int)(long long)scaled;  // src: GUESS (low) (truncated scaled delta)
             remaining = delta - fields[0xB];
@@ -85,22 +84,20 @@ long long BSTimer::Enable() {
 
 // sub_140ce3ab0  name: BSTimer::Disable  // src: LE_MAP (?Disable@BSTimer@@QAEXXZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_140ce3ab0: increments counter at +0x34; on first entry recomputes scaled deltas at +0x2c/+0x30.
-long long BSTimer::Disable() {
+// body: MUDCRAB (unmapped/support/TimeManager_ce3ab0.cpp)
+void BSTimer::Disable() {
     SKD_FN(140ce3ab0);
     Struct_140ce36b0* self /* src: GUESS (high) */ = (Struct_140ce36b0*)this;
     unsigned int callCount = self->disableCounter;  // src: GUESS (medium)
-    u64 delta = (unsigned int)(callCount + 1);  // src: GUESS (medium)
-    self->disableCounter = delta;
+    self->disableCounter = callCount + 1;
     if (!callCount) {
         // First call: rebuild the scaled deltas from the current tick count.
-        long long ticks = BSTimer_GetHighPrecisionTime(self, callCount);  // src: GUESS (low)
+        long long ticks = BSTimer_GetHighPrecisionTime(this);  // src: GUESS (low)
         double scaled = (double)(ticks - *(long long*)&self->unk08) / (double)g_fTimerTicksPerMs;  // src: GUESS (low)
         int scaledInt = (int)(long long)scaled;  // src: GUESS (low)
-        delta = (unsigned int)(scaledInt - self->unk20);
-        self->unk2C = delta;
+        self->unk2C = (unsigned int)(scaledInt - self->unk20);
         self->unk30 = scaledInt - self->unk28;
     }
-    return delta;
 }
 
 // sub_140ce8430  name: BSTimer::GetHighPrecisionTime  // src: FO4_PDB (BSTimer::GetHighPrecisionTime, exact hash of the masked bytes, unique on both sides)

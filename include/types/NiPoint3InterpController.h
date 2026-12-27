@@ -126,7 +126,7 @@ struct NiPoint3InterpController : public NiSingleInterpController {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiPoint3InterpController* Construct();                        // sub_140f97e10
-    SKD_METHOD NiPoint3InterpController* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f97e50
+    SKD_METHOD NiPoint3InterpController* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_140f97e50
     SKD_METHOD long long CopyMembers_140f97bc0(void* b, void* c); // sub_140f97bc0
 };
 

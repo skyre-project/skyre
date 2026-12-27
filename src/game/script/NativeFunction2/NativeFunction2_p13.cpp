@@ -31,8 +31,8 @@ struct Struct_14149c7d0;
 namespace {
 struct Variant_1409fe750;
 }
-extern "C" void BSScript_Variable_Cleanup(Variant_1409fe750* variant);  // 141491a00
-extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
+extern "C" void BSScript_Variable_Cleanup(Variant_1409fe750* variant) throw(...);  // 141491a00
+extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src) throw(...);  // 141491b00
 extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
 extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, void* b, unsigned idx);  // 14149e860
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -220,24 +220,50 @@ unsigned int NativeFunction2::MarshallAndDispatch_Actor_SpellItemTESObjectREFR(i
     return (unsigned int)(bool)(found);
 }
 
+namespace {
+// the bool result handed back to the script: tag 5 (bool) with the value in the second quadword; the destructor releases it
+// the script type of a value: a small number for a built-in one, the rest of the 8 bytes zero
+struct ScriptType_NF {
+    union {
+        unsigned int type;
+        unsigned long long raw;
+    };
+    ScriptType_NF(unsigned int a_type) {
+        raw = 0;
+        type = a_type;
+    }
+    ScriptType_NF& operator=(const ScriptType_NF& a_rhs) {
+        raw = a_rhs.raw;
+        return *this;
+    }
+};
+// the result variant; its destructor releases whatever it holds when it leaves scope
+struct Guard_140a120e0 {
+    unsigned long long v[2];
+    ~Guard_140a120e0() { BSScript_Variable_Cleanup((Variant_1409fe750*)v); }
+};
+}
+
 // sub_140a120e0  name: BSScript::NativeFunction2<Actor,bool,TESIdleForm *,TESObjectREFR *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_140a120e0: resolve tag/index pair via callees, call vfunc at this+0x50 when lookup succeeds, store result variant and finalize.
+// body: MUDCRAB (bsscript/NativeFunction2_a120e0.cpp)
 char NativeFunction2::MarshallAndDispatch_Actor_TESIdleFormTESObjectREFR_ToBool(int* handle /* src: GUESS (low) */, long long ctx /* src: GUESS (low) */, unsigned arg /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* lookup__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* lookup = (BSScript__StackFrame*)lookup__p;
     SKD_FN(140a120e0);
     unsigned tag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)lookup->parent, (unsigned long long)(lookup));  // src: GUESS (medium)
-    unsigned long long addr0 = BSScript_TypeTraits_TESIdleForm_GetFromStackFrame((unsigned long long*)lookup, 0, tag);  // src: GUESS (medium)
-    unsigned long long addr1 = sub_1409fdfd0((unsigned long long*)lookup, 1u, tag);  // src: GUESS (medium)
+    unsigned long long addr0 = ((unsigned long long (*)(void*, unsigned, unsigned, long long))BSScript_TypeTraits_TESIdleForm_GetFromStackFrame)(lookup, 0, tag, ctx);  // src: GUESS (medium)
+    unsigned long long addr1 = ((unsigned long long (*)(void*, unsigned, unsigned, long long))sub_1409fdfd0)(lookup, 1u, tag, ctx);  // src: GUESS (medium)
     // vfunc stored at this+0x50 of the object (past the last header member, so no named field)
     unsigned char (*vfunc)(long long, unsigned, long long, long long, long long) =  // src: GUESS (medium)
         *(unsigned char (**)(long long, unsigned, long long, long long, long long))(&this->stub);
-    long long found = BSScript_TypeTraits_Actor_ExtractFromVariable((unsigned*)handle);  // src: GUESS (medium)
+    long long found = ((long long (*)(unsigned*, long long))BSScript_TypeTraits_Actor_ExtractFromVariable)((unsigned*)handle, ctx);  // src: GUESS (medium)
     if (found) {
-        unsigned long long variant[3];  // src: GUESS (medium)
-        variant[0] = 5;  // result variant carries a bool-typed tag
-        variant[1] = vfunc(ctx, arg, found, addr0, addr1) != 0;
-        BSScript_Variable_Assign(result, variant);
-        BSScript_Variable_Cleanup((Variant_1409fe750*)variant);
+        bool success = vfunc(ctx, arg, found, addr0, addr1) != 0;
+        // the result variant lives from here on; its destructor releases it when the function returns
+        Guard_140a120e0 variant;
+        *(ScriptType_NF*)variant.v = ScriptType_NF(5);
+        variant.v[1] = success;
+        BSScript_Variable_Assign(result, variant.v);
         return 1;
     }
     return 0;

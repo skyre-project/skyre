@@ -17,90 +17,85 @@ struct Node {
 };
 }
 
-extern "C" char sub_140812900(clib::BSTScatterTableBody* self /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, u64* value /* src: GUESS (medium) */) {
-    unsigned hashOut;  // src: GUESS (medium)
-    unsigned oldHash;  // src: GUESS (low)
-    unsigned hash;  // src: GUESS (medium)
-    unsigned freeIdx;  // src: GUESS (low)
-    unsigned mask;  // src: GUESS (medium)
-    int freeCount;  // src: GUESS (medium)
-    Node* buckets;  // src: GUESS (medium)
-    Node* bucket;  // src: GUESS (medium)
-    Node* probe;  // src: GUESS (medium)
-    Node* freeSlot;  // src: GUESS (medium)
-    Node* candidate;  // src: GUESS (low)
-    Node* homeBucket;  // src: GUESS (low)
-    Node* nextOld;  // src: GUESS (low)
-    Node* cur;  // src: GUESS (low)
-    Node* sentinel;  // src: GUESS (medium)
+namespace {
+// stores key, value and chain link into a slot
+void SetEntry_140812900(Node* slot, const unsigned& key, const unsigned long long& value, Node* next) {
+    slot->key = key;
+    slot->val = value;
+    slot->next = next;
+}
 
-    BSCRC32_CRC_4Bytes(&hashOut, *key);
-    hash = hashOut;
-
-top:
-    // empty bucket array: sub_140812d50 sets it up, then retry
-    buckets = (Node*)self->entries;
-    if (!buckets) {
-        BSTScatterTable_Resize_12d50(self);
-        goto top;
-    }
-    mask = self->capacity - 1;
-    bucket = buckets + (hash & mask);
-    if (bucket->next) {
-        // occupied home bucket: walk its chain looking for the key first
-        probe = buckets + (hash & mask);
+// next free slot from the free cursor (or null); consumes one free count when any are left
+Node* GetNewEntry_140812900(clib::BSTScatterTableBody* self, Node* table) {
+    Node* result = 0;
+    const unsigned available = self->free;
+    if (available != 0) {
+        const unsigned mask = self->capacity - 1;
         do {
-            if (probe->key == *key) {
-                probe->val = *value;
+            self->good = (self->good - 1) & mask;
+            Node* candidate = table + self->good;
+            if (candidate->next == nullptr)
+                result = candidate;
+        } while (result == nullptr);
+        self->free = available - 1;
+    }
+    return result;
+}
+}
+
+namespace {
+// CRC32 of a key, computed by the constructor like the original's BSCRC32 temporaries
+struct CrcKey_140812900 {
+    unsigned hashValue;
+    // out of line: the original calls a constructor for this (0x140ce2570)
+    __declspec(noinline) explicit CrcKey_140812900(unsigned key) {
+        BSCRC32_CRC_4Bytes(this, key);
+    }
+};
+}
+
+// body: MUDCRAB (unmapped/support/Function_812900.cpp)
+extern "C" char sub_140812900(clib::BSTScatterTableBody* self /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, u64* value /* src: GUESS (medium) */, char* replaced /* src: GUESS (low) */) {
+    CrcKey_140812900 keyHash(*key);
+    const unsigned hash = keyHash.hashValue;
+    for (;;) {
+        Node* table = (Node*)self->entries;
+        if (table != nullptr) {
+            Node* bucket = &table[hash & (self->capacity - 1)];
+            if (bucket->next == nullptr) {
+                SetEntry_140812900(bucket, *key, *value, (Node*)self->sentinel);
+                --*(int*)&self->free;
                 return 1;
             }
-            probe = probe->next;
-        } while (probe != (Node*)self->sentinel);
-        freeCount = self->free;
-        freeSlot = 0;
-        if (!freeCount) {
-            BSTScatterTable_Resize_12d50(self);
-            goto top;
+
+            Node* cursor = bucket;
+            do {
+                if (cursor->key == *key) {
+                    cursor->val = *value;
+                    return 1;
+                }
+                cursor = cursor->next;
+            } while (cursor != (Node*)self->sentinel);
+
+            Node* freeSlot = GetNewEntry_140812900(self, table);
+            if (freeSlot != nullptr) {
+                CrcKey_140812900 bucketHash(bucket->key);
+                Node* home = &table[bucketHash.hashValue & (unsigned)(self->capacity - 1)];
+                if (bucket == home) {
+                    SetEntry_140812900(freeSlot, *key, *value, bucket->next);
+                    bucket->next = freeSlot;
+                } else {
+                    // occupant belongs to another chain: move it out to the free slot and take its place
+                    Node* prev = home;
+                    while (prev->next != bucket)
+                        prev = prev->next;
+                    *freeSlot = *bucket;
+                    prev->next = freeSlot;
+                    SetEntry_140812900(bucket, *key, *value, (Node*)self->sentinel);
+                }
+                return 1;
+            }
         }
-        freeIdx = self->good;
-        do {
-            freeIdx = mask & (freeIdx - 1);
-            self->good = freeIdx;
-            candidate = buckets + freeIdx;
-            if (candidate->next)
-                candidate = freeSlot;
-            freeSlot = candidate;
-        } while (!candidate);
-        self->free = freeCount - 1;
-        if (!freeSlot) {
-            BSTScatterTable_Resize_12d50(self);
-            goto top;
-        }
-        BSCRC32_CRC_4Bytes(&oldHash, bucket->key);
-        homeBucket = buckets + (oldHash & (unsigned)(self->capacity - 1));
-        if (bucket == homeBucket) {
-            nextOld = bucket->next;
-            freeSlot->key = *key;
-            freeSlot->val = *value;
-            freeSlot->next = nextOld;
-            bucket->next = freeSlot;
-        } else {
-            // occupant belongs to another chain: move it out to the free slot and take its place
-            for (cur = homeBucket->next; cur != bucket; cur = cur->next)
-                homeBucket = cur;
-            *freeSlot = *bucket;
-            homeBucket->next = freeSlot;
-            sentinel = (Node*)self->sentinel;
-            bucket->key = *key;
-            bucket->val = *value;
-            bucket->next = sentinel;
-        }
-    } else {
-        sentinel = (Node*)self->sentinel;
-        bucket->key = *key;
-        bucket->val = *value;
-        bucket->next = sentinel;
-        --*(int*)&self->free;
+        BSTScatterTable_Resize_12d50(self);
     }
-    return 1;
 }

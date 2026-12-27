@@ -199,7 +199,7 @@ struct CombatNavmeshSearchT {
     SKD_METHOD __int64 GetGoalPolicy_CombatPathingGoalPolicyReturnToCombatArea(int expectedState /* src: GUESS (low) */); // sub_1408bef40
     SKD_METHOD void* GetSearchPolicy_CombatPathingGoalPolicyReturnToCombatArea(unsigned expected /* src: GUESS (low) */); // sub_1408bef90
     SKD_METHOD unsigned int IsGoalNode(Struct_1408bf7a0* query /* src: GUESS (medium) query record */);               // sub_1408bf7a0
-    SKD_METHOD CombatNavmeshSearchT* DeletingDtor_CombatPathingGoalPolicyReturnToCombatArea(unsigned int flags /* src: GUESS (medium) */); // sub_1408bf860
+    __declspec(noinline) CombatNavmeshSearchT* DeletingDtor_CombatPathingGoalPolicyReturnToCombatArea(unsigned int flags /* src: GUESS (medium) */); // sub_1408bf860
     SKD_METHOD CombatNavmeshSearchT* Construct_1408c15b0(void* baseCtorArg2 /* src: GUESS (low) */, void* baseCtorArg3 /* src: GUESS (low) */); // sub_1408c15b0
     SKD_METHOD CombatNavmeshSearchT* Construct_1408c1670(void* initData /* src: GUESS (low) (passed through to base ctor) */, long long* initOut /* src: GUESS (low) (passed through to base ctor) */);           // sub_1408c1670
     SKD_METHOD void* AddStartNode_CombatPathingGoalPolicySearchWander(float* arStartNode /* name src: FO4_PDB */, float afCost /* name src: FO4_PDB */); // sub_1408ca150
@@ -223,7 +223,7 @@ struct CombatNavmeshSearchT {
     SKD_METHOD bool Search_CombatPathingGoalPolicyFindCover(); // sub_1408d2530
     SKD_METHOD __int64 GetGoalPolicy_CombatPathingGoalPolicyFindCover(int expectedId /* src: GUESS (medium) */); // sub_1408d2720
     SKD_METHOD __int64 GetSearchPolicy_CombatPathingGoalPolicyFindCover(int typeId /* src: GUESS (low) */); // sub_1408d2770
-    SKD_METHOD CombatNavmeshSearchT* DeletingDtor_CombatPathingGoalPolicyFindCover(unsigned int flags /* src: GUESS (medium) */); // sub_1408d2f90
+    __declspec(noinline) CombatNavmeshSearchT* DeletingDtor_CombatPathingGoalPolicyFindCover(unsigned int flags /* src: GUESS (medium) */); // sub_1408d2f90
     SKD_METHOD CombatNavmeshSearchT* Construct_1408d6610(void* arg2 /* src: GUESS (low) */, long long* arg3 /* src: GUESS (low) */); // sub_1408d6610
     SKD_METHOD CombatNavmeshSearchT* Construct_1408e7270(void* arg2 /* src: GUESS (low) */, long long* arg3 /* src: GUESS (low) */); // sub_1408e7270
     SKD_METHOD CombatNavmeshSearchT* DeletingDtor_CombatPathingGoalPolicyLocation(unsigned int flags /* src: GUESS (low) */); // sub_1408e7550

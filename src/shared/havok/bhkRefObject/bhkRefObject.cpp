@@ -367,6 +367,10 @@ struct Struct_1405266e0_subObj_2 {
     unsigned char _pad_0[0x130];
     unsigned char unk130[0x8];  // 130  src: SHAPE (embedded object: address only)
 };
+// the object embedded at +0x130: its vtable pointer is at 00, slot 5 is called on it
+struct Struct_1405266e0_part {
+    const CollisionSwitch_vtbl* vtbl;  // 00
+};
 static_assert(sizeof(Struct_1405266e0_subObj_2) == 0x138, "Struct_1405266e0_subObj_2 layout");
 }
 namespace {
@@ -821,19 +825,29 @@ void bhkRefObject::CopyCachedCinfo(char* dst /* src: GUESS (high) */) {
     }
 }
 
+namespace {
+// the collision filter part of the Havok object: its own vtable, flags at +8
+struct FilterPart_1405266e0 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void Update();
+    unsigned flags;  // 08
+    __forceinline void SetEnabled(char set) {
+        if (set) {
+            flags |= 1;
+            Update();
+        } else {
+            flags &= 0xFFFFFFFEu;
+        }
+    }
+};
+}
+
 // sub_1405266e0  name: bhkRefObject::SetCollisionEnabled  // src: GUESS (confidence: low) (toggles bit 0 of a sub-object flags word and calls vtable slot 5 on set; Disable caller suggests phy)
 // sub_1405266e0: same as sub_140525010 applied to the sub-object at [self+0x10]+0x130 (flags at +8 of it).
+// body: MUDCRAB (unmapped/support/Obj5266e0.cpp)
 void bhkRefObject::SetCollisionEnabled(char set) {
     SKD_FN(1405266e0);
-    Struct_1405266e0_subObj* subObj = (Struct_1405266e0_subObj*)this->referencedObject;  // src: GUESS (medium) base of the sub-object, offsets applied below
-    unsigned flags = subObj->unk138;  // src: GUESS (medium) flags word at +8 of the sub-object
-    if (set) {
-        subObj->unk138 = flags | 1;
-        char* inner = (char*)((Struct_1405266e0_subObj_2*)subObj)->unk130;  // src: GUESS (medium) nested object whose vtable slot 5 is called
-        ((void (*)(char*))(*(const CollisionSwitch_vtbl**)inner)->Slot_05)(inner);  // class: GUESS (confidence: low) (placeholder: class not known)
-    } else {
-        subObj->unk138 = flags & 0xFFFFFFFEu;
-    }
+    ((FilterPart_1405266e0*)((char*)this->referencedObject + 0x130))->SetEnabled(set);
 }
 
 // sub_140805070  name: bhkRefObject::ExportTransformToWorld  // src: GUESS (confidence: medium) (reads rotation rows and translation from referencedObject, writes column-major 3x3 plus translation )

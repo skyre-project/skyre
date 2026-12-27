@@ -150,8 +150,8 @@ extern "C" char* DAT_1431eeb80;
 extern "C" void BGSDistantObjectBlock_Attach(char* a1);  // 140505710
 extern "C" void sub_140509820(char* base, char* val, unsigned int param3);
 extern "C" void BGSTerrainNode_UnloadData(char* a1, unsigned int a2);  // 1405186a0
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
 extern "C" char DAT_1418e3018[];
 namespace {
 // Struct_14051afa0_a1: the fields this code uses; src: SHAPE (8 accesses, class not known)
@@ -289,22 +289,42 @@ void BGSQueuedObjectUpgrade::ReleaseReferences() {
     this->cancelled = 1;
 }
 
+namespace {
+// the 4-element array at +0x18: its element destructors run when the scope of the local ends
+struct SlotArray_14051c2e0 {
+    BGSQueuedObjectUpgrade* owner;
+    ~SlotArray_14051c2e0() {
+        CRT_EHVectorDestructorIterator(&owner->newBlocks[0], 8, 4, sub_140506dd0);  // src: GUESS (low)
+    }
+};
+
+// the block is freed when this object goes out of scope, if bit 0 of the flags asks for it
+struct FreeIfFlagged_14051c2e0 {
+    BGSQueuedObjectUpgrade* owner;
+    unsigned int flags;
+    ~FreeIfFlagged_14051c2e0() throw(...) {
+        if ((flags & 1) != 0)
+            operator_delete_sized(owner, 0x40);
+    }
+};
+}
+
 // sub_14051c2e0  name: BGSQueuedObjectUpgrade::`scalar deleting destructor'  // src: LE_MAP (??_GBGSQueuedObjectUpgrade@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSQueuedObjectUpgrade)
 // BGSQueuedTerrainUpdate scalar deleting dtor: destroy 4-elem array at +0x18, set vptr, optional free(this, 0x40).
-BGSQueuedObjectUpgrade* BGSQueuedObjectUpgrade::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim_shared/world/BGSQueuedObjectUpgrade_51c2e0.cpp)
+BGSQueuedObjectUpgrade* BGSQueuedObjectUpgrade::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14051c2e0);
-    try {
-        // destroy the 4-element array embedded at +0x18
-        CRT_EHVectorDestructorIterator(&this->newBlocks[0], 8, 4, sub_140506dd0);  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    {
+        // the array is destroyed when this scope ends
+        SlotArray_14051c2e0 slots{this};
     }
     // reset vtable pointer to this class
     (*(void**)(this)) = BGSQueuedTerrainUpdate_vftable;
-    // bit 0 requests freeing the object itself (deleting dtor)
-    if ((flags & 1) != 0)
-        operator_delete_sized(this, 0x40);
-    return this;  // src: GUESS (low)
+    {
+        // the block is freed when this scope ends, if bit 0 of flags asks for it
+        FreeIfFlagged_14051c2e0 freeBlock{this, flags};
+    }
+    return this;
 }
 
 // sub_14051afa0  name: BGSQueuedObjectUpgrade::QReady  // src: LE_MAP (?QReady@BGSQueuedObjectUpgrade@@UAE_NXZ, matched by vtable slot 0x1 of BGSQueuedObjectUpgrade)

@@ -43,7 +43,7 @@ struct CombatPathT_Flight_Location : public CombatPathT {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* SaveGame_1408ea4e0(BGSSaveGameBuffer* buf /* src: GUESS (high) */); // sub_1408ea4e0
     SKD_METHOD void* LoadGame_1408ea520(BGSLoadGameBuffer* buf /* src: GUESS (medium) */); // sub_1408ea520
-    SKD_METHOD long long Destruct_1408ea5f0(char freeAfterDtor /* src: GUESS (medium) */); // sub_1408ea5f0
+    SKD_METHOD long long Destruct_1408ea5f0(unsigned int freeAfterDtor /* src: GUESS (medium) */) noexcept; // sub_1408ea5f0
 };
 
 static_assert(sizeof(CombatPathT_Flight_Location) == 0x48, "CombatPathT_Flight_Location layout");

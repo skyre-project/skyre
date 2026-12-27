@@ -90,7 +90,7 @@ struct OwnedController : public ReferenceEffectController {
     SKD_METHOD __int64 GetHandleTarget();               // sub_1405dc0c0
     SKD_METHOD __int64 GetFacingTarget_1405dc170();     // sub_1405dc170
     SKD_METHOD void* GetTargetObject();                 // sub_1405dc1f0
-    SKD_METHOD long long Save(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */); // sub_1405dc230
+    SKD_METHOD void Save(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */); // sub_1405dc230
     SKD_METHOD long long Load(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */); // sub_1405dc2a0
     SKD_METHOD void SetTargetReference(TESObjectREFR* obj /* src: GUESS (medium) */); // sub_1405dc360
     SKD_METHOD void* GetHitEffectArt_1405dc130();       // sub_1405dc130

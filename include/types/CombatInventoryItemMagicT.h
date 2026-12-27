@@ -366,9 +366,7 @@ struct CombatInventoryItemMagicT {
     __declspec(noinline) CombatInventoryItemMagicT* Clone_CombatInventoryItemPotion_CombatMagicCasterSummon(); // sub_140846490
     __declspec(noinline) void* Clone_CombatInventoryItemMagic_CombatMagicCasterWard(); // sub_140848900
     SKD_METHOD CombatInventoryItemMagicT* DeletingDtor_CombatInventoryItemMagic_CombatMagicCasterWard(unsigned int deleteFlag /* src: GUESS (high) */); // sub_140848b10
-    SKD_METHOD CombatInventoryItemMagicT* Construct_14084c8b0(volatile long* refObj /* src: GUESS (medium) */); // sub_14084c8b0
     SKD_METHOD CombatInventoryItemMagicT* Construct_14084ca00(volatile long* sharedRef /* src: GUESS (medium) */); // sub_14084ca00
-    SKD_METHOD CombatInventoryItemMagicT* Construct_14084cc40(volatile long* holder /* src: GUESS (medium) */); // sub_14084cc40
 };
 
 static_assert(sizeof(CombatInventoryItemMagicT) == 0x50, "CombatInventoryItemMagicT layout");

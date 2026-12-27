@@ -136,16 +136,41 @@ NiPoint3InterpController* NiPoint3InterpController::Construct() {
     return this;
 }
 
+namespace {
+// calls the base-class destructor when this guard leaves scope
+struct BaseDtorCall140f97e50 {
+    NiPoint3InterpController* self;
+    ~BaseDtorCall140f97e50() {
+        self->dtor();
+    }
+};
+// frees the block when this object leaves scope, but only if flags bit 0 is set
+struct SizedFreeOnExit140f97e50 {
+    void* block;
+    unsigned int flags;
+    ~SizedFreeOnExit140f97e50() {
+        if ((flags & 1) != 0)
+            operator_delete_sized(block, 0x50);
+    }
+};
+}
+
 // sub_140f97e50  name: NiPoint3InterpController::~NiPoint3InterpController  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiPoint3InterpController, by order between named slots)
-NiPoint3InterpController* NiPoint3InterpController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/BaseRefPtrDeletingDtor.cpp)
+NiPoint3InterpController* NiPoint3InterpController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140f97e50);
     {
         // unk48 holds a refcounted interpolator; drop our reference before the base dtor
         ReleaseRef g{(void*)this->interpolator};
     }
-    this->dtor();
-    if ((flags & 1) != 0)
-        operator_delete_sized(this, 0x50);
+    {
+        // the base-class destructor runs when this guard leaves scope
+        BaseDtorCall140f97e50 base{this};
+    }
+    {
+        // the block is freed when this guard leaves scope, before the result is returned
+        SizedFreeOnExit140f97e50 freeing{this, flags};
+    }
     return this;
 }
 
