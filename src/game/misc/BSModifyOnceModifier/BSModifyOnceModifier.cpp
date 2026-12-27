@@ -166,16 +166,15 @@ void BSModifyOnceModifier::Activate(long long arContext /* name src: FO4_PDB */)
 }
 
 // sub_140bbaf10  name: BSModifyOnceModifier::Deactivate  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x7 of hkbNode; the name our header has for it from CommonLib; LE: deactivate)
-// sub_140bbaf10: if this->m60 non-null, vcall +0x20, vcall +0x28(a2, 0.0f), return vcall +0x38(a2)
-long long BSModifyOnceModifier::Deactivate(long long arContext /* name src: FO4_PDB */) {
+// sub_140bbaf10: if this->m60 non-null, vcall +0x20, vcall +0x28(a2, 0.0f), vcall +0x38(a2)
+// body: MUDCRAB (unmapped/support/Objbbaf10.cpp)
+void BSModifyOnceModifier::Deactivate(long long arContext /* name src: FO4_PDB */) {
     SKD_FN(140bbaf10);
-    void* target = this->onDeactivateModifier;  // src: GUESS (medium)
-    if (target) {
-        ((hkbNode*)target)->Activate((void*)arContext);
+    if (this->onDeactivateModifier) {
+        ((hkbNode*)this->onDeactivateModifier)->Activate((void*)arContext);
         ((hkbNode*)this->onDeactivateModifier)->Update((void*)arContext, 0.0f);
-        return ((long long (*)(void*, long long))(*(const hkbNode_vtbl**)this->onDeactivateModifier)->Deactivate)(this->onDeactivateModifier, arContext);
+        ((hkbNode*)this->onDeactivateModifier)->Deactivate((void*)arContext);
     }
-    return 0;
 }
 
 // sub_140bbaf60  name: BSModifyOnceModifier::precompute  // src: LE_MAP (?precompute@BSModifyOnceModifier@@UAEXABVhkbContext@@@Z, matched by vtable slot 0xb of BSModifyOnceModifier)

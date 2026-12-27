@@ -33,11 +33,19 @@ static_assert(sizeof(Struct_14051c670_unk38) == 0x48, "Struct_14051c670_unk38 la
 }
 
 namespace {
+// Struct_14051c3e0_queue: the queue embedded in the manager; its entry count sits at +0x30; src: SHAPE (class not known)
+struct Struct_14051c3e0_queue {
+    unsigned char _pad_0[0x30];
+    int count;                          // 30
+};
+static_assert(sizeof(Struct_14051c3e0_queue) == 0x34, "Struct_14051c3e0_queue layout");
+}
+
+namespace {
 // Struct_14051c3e0_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051c3e0_manager {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    int unk228;                         // 228
+    Struct_14051c3e0_queue unk1F8;      // 1F8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14051c3e0_manager) == 0x22C, "Struct_14051c3e0_manager layout");
 }
@@ -114,29 +122,45 @@ void BGSQueuedTerrainInitialLoad::Complete() {
     }
 }
 
+namespace {
+// the holder's release: the last holder moves the record to the 0x40000000 sentinel and queues it on the manager; other holders just decrement
+struct RefHandle_14051c3e0 {
+    Struct_14051ad70* entry;
+    ~RefHandle_14051c3e0() {
+        Struct_14051ad70* const held = entry;
+        if (!held)
+            return;
+        Struct_14051c3e0_manager* const manager = (Struct_14051c3e0_manager*)BSResource_EntryDB_BGSBtrDB_DB_pInstance;  // src: GUESS (low)
+        long current = (long)held->unk0C;  // src: GUESS (medium)
+        bool done;
+        do {
+            const long expected = current;
+            if (expected == 0x30000001) {
+                current = _InterlockedCompareExchange((volatile long*)&held->unk0C, 0x40000000, expected);
+                if (current == expected) {
+                    Struct_14051c3e0_queue* queue = &manager->unk1F8;
+                    sub_140514ca0((char*)queue, (char*)held, queue->count + 1);
+                    return;
+                }
+                done = false;
+            } else {
+                current = _InterlockedCompareExchange((volatile long*)&held->unk0C, expected - 1, expected);
+                done = current == expected;
+            }
+        } while (!done);
+    }
+};
+}
+
 // sub_14051c3e0  name: BGSQueuedTerrainInitialLoad::~BGSQueuedTerrainInitialLoad  // src: GUESS (confidence: medium) (sets vtable at entry, optional sized delete via freeSelf flag, releases refcounted member at +0x18)
 // BGSQueuedTerrainUpdate release: CAS-decrement refcount at +0xC, free on last ref, set vtable, optional delete.
+// body: MUDCRAB (skyrim_shared/world/BGSQueuedTerrainInitialLoad_51c3e0.cpp)
 BGSQueuedTerrainInitialLoad* BGSQueuedTerrainInitialLoad::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14051c3e0);
-    Struct_14051ad70* refObj = this->newChunk;  // src: GUESS (medium)
-    long refCount;  // src: GUESS (medium)
-    long expected;  // src: GUESS (medium)
-    if (refObj) {
-        Struct_14051c3e0_manager* manager = (Struct_14051c3e0_manager*)BSResource_EntryDB_BGSBtrDB_DB_pInstance;  // src: GUESS (low)
-        // CAS loop: decrement the refcount; on the last ref, move it to the 0x40000000 sentinel.
-        refCount = refObj->unk0C;
-        do {
-            for (;;) {
-                expected = refCount;
-                if (refCount == 0x30000001) break;
-                refCount = _InterlockedCompareExchange((volatile long*)&refObj->unk0C, refCount - 1, refCount);
-                if (refCount == expected) goto L6;
-            }
-            refCount = _InterlockedCompareExchange((volatile long*)&refObj->unk0C, 0x40000000, 0x30000001);
-        } while (refCount != 0x30000001);
-        sub_140514ca0((char*)&manager->unk1F8, (char*)refObj, (long)manager->unk228 + 1);
+    {
+        // the held reference is released before the vtable is written
+        RefHandle_14051c3e0 task = {this->newChunk};
     }
-L6:
     (*(void**)this) = BGSQueuedTerrainUpdate_vftable;
     if (freeSelf & 1)
         operator_delete_sized(this, 0x20);

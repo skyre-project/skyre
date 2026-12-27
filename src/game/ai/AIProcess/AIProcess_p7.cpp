@@ -1584,14 +1584,15 @@ long long AIProcess::GetGraphVariableOwner() {
 
 // sub_140721a30  name: AIProcess::ClearDefaultAndWeaponAnimationSets  // src: LE_MAP (?ClearDefaultAndWeaponAnimationSets@AIProcess@@QAEXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.8, 2.5 above the next one)
 // sub_140721a30: recursive lock release (owner check, decrement or final CAS-release of count 1->0).
+// body: MUDCRAB (skyrim/ai/ActorProcess_721a30.cpp)
 void AIProcess::ClearDefaultAndWeaponAnimationSets() {
     SKD_FN(140721a30);
     MiddleHighProcessData* owner = this->middleHigh;  // src: GUESS (medium)
     if (owner) {
         _mm_lfence();
         // owner thread id at +0x1E8, recursion count at +0x1EC
-        if (*(volatile long*)&owner->lock.owningThread == (long)GetCurrentThreadId()) {
-            if (*(volatile long*)&owner->lock.lockCount == 1) {
+        if (owner->lock.owningThread == GetCurrentThreadId()) {
+            if (owner->lock.lockCount == 1) {
                 // final release: clear owner before dropping the count
                 owner->lock.owningThread = 0;
                 _mm_mfence();
@@ -1655,15 +1656,14 @@ bool AIProcess::IsRunningRunOnce() {
 
 // sub_140725e80  name: AIProcess::UpdateSleepTimer  // src: FO4_PDB (?UpdateSleepTimer@AIProcess@@QEAAXPEAVActor@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.8, 6.1 above the next one)
 // sub_140725e80: tick down the timer at +0x2d0 and flip flags on the target when it expires
+// body: MUDCRAB (unmapped/support/Obj725e80.cpp)
 void AIProcess::UpdateSleepTimer(Actor* target) {
     SKD_FN(140725e80);
-    MiddleHighProcessData* timerOwner = this->middleHigh;  // src: GUESS (low) (pointer at this+8 holding the +0x2d0 timer)
-    if (!timerOwner) return;
+    if (!this->middleHigh) return;
     if ((*(unsigned*)&target->actorState1 & 0x3c000) != 0x1c000) return;
-    float timer = timerOwner->sleepingTimer;  // src: GUESS (high) (local timer value)
     // negated compare: stop ticking at or below zero (also NaN)
-    if (!(timer > 0.0f)) return;
-    timerOwner->sleepingTimer = timer - appTimer_2;
+    if (!(this->middleHigh->sleepingTimer > 0.0f)) return;
+    this->middleHigh->sleepingTimer = this->middleHigh->sleepingTimer - appTimer_2;
     if (0.0f < this->middleHigh->sleepingTimer) return;
     target->boolFlags &= 0xfffffeffu;
     target->boolFlags |= 0x20000u;

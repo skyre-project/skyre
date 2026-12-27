@@ -115,7 +115,7 @@ struct hkbBehaviorGraph : public hkbGenerator {
     SKD_METHOD void calcContentStatistics(char* ar /* src: GUESS (high) */);           // sub_140acc5e0
     SKD_METHOD void Update(uint64_t* ctx /* src: GUESS (medium) */, float dtime /* src: GUESS (high) */);           // sub_140acbc60
     SKD_METHOD void Destruct_140acb5a0();               // sub_140acb5a0
-    SKD_METHOD long long handleEvent_140acc300(Struct_140acfc70* context /* name src: FO4_PDB */, void* e__p); // sub_140acc300
+    SKD_METHOD void handleEvent_140acc300(Struct_140acfc70* context /* name src: FO4_PDB */, void* e__p); // sub_140acc300
     SKD_METHOD void UpdateSync_140acc590(char*** graphHolder /* src: GUESS (medium) */, void* self__p); // sub_140acc590
     SKD_METHOD int getMirroredExternalEventId(int a2);  // sub_140acd8d0
     SKD_METHOD void* getGlobalTransitionData();         // sub_140ace8d0

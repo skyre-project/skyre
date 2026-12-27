@@ -42,8 +42,8 @@ struct TagScope {
 extern "C" void NiBoolInterpolator_ctor_75ae0(NiBoolInterpolator* self, char initFlag /* src: GUESS (low) */);  // 140f75ae0
 extern "C" unsigned long long NiBoolKey_GenInterp(float a1, char* a2, int a3, unsigned int a4, int* a5, unsigned char a6);  // 140f8fe00
 extern "C" unsigned char DAT_141a55908;
-extern "C" void NiKeyBasedInterpolator_dtor_6e600(void** a);  // 140f6e600
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void NiKeyBasedInterpolator_dtor_6e600(void** a) throw(...);  // 140f6e600
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 namespace {
 // Struct_140f761f0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -196,14 +196,34 @@ CHECK_VALID:
     return true;
 }
 
+namespace {
+// the refcounted member at +0x20: its destructor is the release that the last reference performs
+struct BoolDataRef_140f765a0 {
+    NiBoolData* data;
+    ~BoolDataRef_140f765a0() {
+        NiBoolData* p = data;
+        if (p && _InterlockedExchangeAdd((volatile long*)p + 2, -1) == 1)  // release refcount at +0x08
+            p->DeleteThis();
+    }
+};
+// the base teardown, run after the member is released
+struct DtorBase_140f765a0 {
+    ~DtorBase_140f765a0() {
+        NiKeyBasedInterpolator_dtor_6e600((void**)this);
+    }
+};
+struct DtorBody_140f765a0 : DtorBase_140f765a0 {
+    unsigned char _pad_0[0x20];
+    BoolDataRef_140f765a0 ref;  // +0x20
+};
+}
+
 // sub_140f765a0  name: NiBoolTimelineInterpolator::~NiBoolTimelineInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiBoolTimelineInterpolator, by order between named slots)
 // sub_140f765a0: release refcounted member at +0x20, run base teardown, optional sized delete (flag bit 0), return self.
-NiBoolTimelineInterpolator* NiBoolTimelineInterpolator::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/BaseRefPtrDeletingDtor.cpp)
+NiBoolTimelineInterpolator* NiBoolTimelineInterpolator::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140f765a0);
-    NiBoolData* boolData = this->boolData;
-    if (boolData && _InterlockedExchangeAdd((volatile long*)boolData + 2, -1) == 1)  // release refcount at +0x08
-        boolData->DeleteThis();
-    NiKeyBasedInterpolator_dtor_6e600((void**)this);
+    ((DtorBody_140f765a0*)this)->~DtorBody_140f765a0();
     if ((flags & 1) != 0)  // bit 0: sized delete of the object
         operator_delete_sized(this, 0x38);
     return this;

@@ -169,23 +169,31 @@ __int64 BGSProcedureWander::Process(Struct_140494aa0* arContext /* name src: FO4
     return ret;  // src: GUESS (low)
 }
 
+namespace {
+// IsReady_140494b80: vtable slot 0x12 of a target object, true when the target is ready
+bool IsReady_140494b80(void* target) {
+    return (*(bool (**)(void*))(*(char**)target + 0x90))(target);
+}
+}
+
+namespace {
+// InitExecState_140494b80: the procedure's vtable slot 0x9 (InitExecState), called with the context
+void InitExecState_140494b80(BGSProcedureWander* self, void* arContext) {
+    ((void (*)(void*, void*))(*(const BGSProcedureWander_vtbl**)self)->InitExecState)(self, arContext);
+}
+}
+
 // sub_140494b80  name: BGSProcedureWander::InitActorLocation  // src: LE_MAP (by vtable slot, confidence: high: slot 0xa of IProcedure; the LE vtable of the class has the same number of slots and this function there; 18 of 18 other sourced functions in this slot have the name)
 // sub_140494b80: dispatch via vtable on a1 (+0x48) or sub_1404964b0 when the inner object's +0x8 pointer reports true at vtbl+0x90.
-long long BGSProcedureWander::InitActorLocation(Struct_140494b80* arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */) {
+// body: MUDCRAB (unmapped/support/Function_494b80.cpp)
+void BGSProcedureWander::InitActorLocation(Struct_140494b80* arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */) {
     SKD_FN(140494b80);
-    Struct_140494b80_inner* inner = (Struct_140494b80_inner*)arContext->execState;  // src: GUESS (medium) sub-object at +0x8 of target
-    char* innerRef = (char*)inner->unk08;  // src: GUESS (medium) reference held by inner
-    long long result;  // src: GUESS (high) return value
-    if (!innerRef || (result = (*(long long (**)(void*))(*(char**)innerRef + 0x90))(innerRef), !(unsigned char)result)) {
-        result = ((long long (*)(void*, void*))(*(const BGSProcedureWander_vtbl**)this)->InitExecState)(this, arContext);
-    }
-    char* checkRef = (char*)inner->unk08;  // src: GUESS (medium) reference re-read after dispatch
-    if (checkRef) {
-        result = (*(long long (**)(void*))(*(char**)checkRef + 0x90))(checkRef);
-        if ((unsigned char)result)
-            return BGSVisitProceduresInitActorLocation_SetInitialLocation((long long)arVisitor, (long long)inner->unk08);
-    }
-    return result;
+    Struct_140494b80_inner* sub = (Struct_140494b80_inner*)arContext->execState;  // src: GUESS (medium) sub-object at +0x8 of target
+    // the target gates both branches; it is read again after the slot-9 call
+    if (!sub->unk08 || !IsReady_140494b80(sub->unk08))
+        InitExecState_140494b80(this, arContext);
+    if (sub->unk08 && IsReady_140494b80(sub->unk08))
+        BGSVisitProceduresInitActorLocation_SetInitialLocation((long long)arVisitor, (long long)sub->unk08);
 }
 
 // sub_140494c00  name: BGSProcedureWander::InitExecState  // src: LE_MAP (?InitExecState@BGSProcedureWander@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0x9 of BGSProcedureWander)

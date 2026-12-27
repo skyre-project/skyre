@@ -29,7 +29,7 @@ extern "C" bool Actor_IsOnFlyingMount(Actor* self);  // 1406abb10
 extern "C" bool sub_140285a30(Actor* self);
 extern "C" long long PlayerControls_DoAction(long long param_1, int param_2, unsigned param_3);  // 1407ae440
 extern "C" void AttackBlockHandler_HandleMagicEvent(AttackBlockHandler* self, ButtonEvent* p, int flag);  // 1407b3fe0
-extern "C" char AttackBlockHandler_HandlePowerAttacks(AttackBlockHandler* self, float heldDownSecs);  // 1407b41f0
+extern "C" void AttackBlockHandler_HandlePowerAttacks(AttackBlockHandler* self, float heldDownSecs);  // 1407b41f0
 extern "C" char DAT_1420b8940;
 extern "C" char DAT_1420b8988;
 extern "C" char DAT_1420b8970;
@@ -46,12 +46,12 @@ extern "C" void MagicCaster_StartCast(MagicCaster* s);  // 1405cdc00
 extern "C" void PlayerCharacter_AddPlayerAction(PlayerCharacter* self, int idx, TESObjectREFR* obj);  // 140756d20
 extern "C" void MagicCaster_InterruptCast(MagicCaster* self, bool depleteEnergy);  // 1405caae0
 namespace {
-// Struct_1407b41f0_stepEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407b41f0_stepEntry {
+// FloatSetting_1407b41f0: a float setting as this function reads it, the value at +08; src: SHAPE (class not known)
+struct FloatSetting_1407b41f0 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float value;  // 08
 };
-static_assert(sizeof(Struct_1407b41f0_stepEntry) == 0xC, "Struct_1407b41f0_stepEntry layout");
+static_assert(sizeof(FloatSetting_1407b41f0) == 0xC, "FloatSetting_1407b41f0 layout");
 }
 
 // sub_1407b3c80  name: AttackBlockHandler::ProcessButtonEvent  // src: GUESS (confidence: medium) (takes a ButtonEvent, drives a state at self+0x9c, sends action 0x2d/0x2f to PlayerControls, caller i)
@@ -89,7 +89,7 @@ char AttackBlockHandler::ProcessButtonEvent_1407b3c80(ButtonEvent* p /* src: GUE
     }
     if (*(int*)&this->unk7C[32] == 1 && eventValue != 0.0f) {
         if (event->heldDownSecs >= 0.0f)
-            return AttackBlockHandler_HandlePowerAttacks(this, event->heldDownSecs);
+            AttackBlockHandler_HandlePowerAttacks(this, event->heldDownSecs);
         return result;
     }
     if (eventValue != 0.0f)
@@ -223,39 +223,44 @@ void AttackBlockHandler::HandleMagicEvent(ButtonEvent* buttonEvent /* src: GUESS
     }
 }
 
+namespace {
+// the power attack delay settings: the first one is at +A8, the later ones at +B0
+FloatSetting_1407b41f0* FirstDelay_1407b41f0(AttackBlockHandler* self) {
+    return *(FloatSetting_1407b41f0**)&self->unk7C[44];
+}
+FloatSetting_1407b41f0* NextDelay_1407b41f0(AttackBlockHandler* self) {
+    return *(FloatSetting_1407b41f0**)&self->unk7C[52];
+}
+unsigned PowerAttackCount_1407b41f0(AttackBlockHandler* self) {
+    return *(unsigned int*)&self->unk7C[36];
+}
+}
+
 // sub_1407b41f0  name: AttackBlockHandler::HandlePowerAttacks  // src: LE_MAP (?HandlePowerAttacks@AttackBlockHandler@@IAEXM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1407b41f0: float range check against stepped bounds; on miss, dispatch via sub_1407ae440 and bump counter at +0xa0.
-long long AttackBlockHandler::HandlePowerAttacks(float value /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim/controls/AttackBlockHandler_7b41f0.cpp)
+void AttackBlockHandler::HandlePowerAttacks(float value /* src: GUESS (medium) */) {
     SKD_FN(1407b41f0);
-    unsigned count = *(unsigned int*)&this->unk7C[36];  // src: GUESS (medium)
-    if (count)
-        value = value - ((Struct_AttackBlockHandler_unk7C*)(*(char**)&this->unk7C[44]))->unk08;
-    if (count > 1)
-        value = value - (float)(long long)(count - 1) * ((Struct_AttackBlockHandler_unk7C*)(*(char**)&this->unk7C[52]))->unk08;
-    Struct_1407b41f0_stepEntry* stepEntry;  // src: GUESS (medium)
-    if (count) {
-        stepEntry = (Struct_1407b41f0_stepEntry*)*(long long*)&this->unk7C[52];
-        if (value <= stepEntry->unk08)
-            return (long long)stepEntry;  // src: GUESS (low)
-    } else {
-        stepEntry = (Struct_1407b41f0_stepEntry*)*(long long*)&this->unk7C[44];
-        if (value <= stepEntry->unk08)
-            return (long long)stepEntry;  // src: GUESS (low)
-    }
-    int eventId = 0x174;  // src: GUESS (medium)
-    int prevType = *(int*)&this->unk7C[32] - 1;  // src: GUESS (low)
-    if (*(int*)&this->unk7C[32] == 1) {
-        eventId = 0x45;
-    } else {
-        int typeStep = prevType - 1;  // src: GUESS (low)
-        if (typeStep) {
-            if (typeStep == 1)
-                eventId = 0x47;
-        } else {
+    float time = value;  // src: GUESS (medium)
+    if (PowerAttackCount_1407b41f0(this) != 0)
+        time -= FirstDelay_1407b41f0(this)->value;
+    if (PowerAttackCount_1407b41f0(this) > 1)
+        time -= static_cast<float>(PowerAttackCount_1407b41f0(this) - 1) * NextDelay_1407b41f0(this)->value;
+    if ((PowerAttackCount_1407b41f0(this) == 0 && time > FirstDelay_1407b41f0(this)->value) ||
+        (PowerAttackCount_1407b41f0(this) != 0 && time > NextDelay_1407b41f0(this)->value)) {
+        int eventId = 0x174;  // src: GUESS (medium)
+        switch (*(int*)&this->unk7C[32]) {
+        case 1:
+            eventId = 0x45;
+            break;
+        case 2:
             eventId = 0x46;
+            break;
+        case 3:
+            eventId = 0x47;
+            break;
         }
+        PlayerControls_DoAction((long long)PlayerControls_pInstance, eventId, 2);
+        ++*(unsigned int*)&this->unk7C[36];
     }
-    stepEntry = (Struct_1407b41f0_stepEntry*)((long long (*)(PlayerControls* self, int param_2, unsigned param_3))PlayerControls_DoAction)(PlayerControls_pInstance, eventId, 2);  // src: GUESS (low)
-    ++*(int*)&this->unk7C[36];
-    return (long long)stepEntry;  // src: GUESS (low)
 }

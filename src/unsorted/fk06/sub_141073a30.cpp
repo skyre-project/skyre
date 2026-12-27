@@ -99,7 +99,7 @@ struct IAllocatorFunctor {
 
 typedef unsigned long long u64;
 
-extern "C" unsigned int* hkaPose_setToReferencePose(Struct_14106fbe0* a1);  // 140aa0150
+extern "C" void hkaPose_setToReferencePose(Struct_14106fbe0* a1);  // 140aa0150
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void* hkString_strDup_a5e80(void* self);  // 140aa5e80
 extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0

@@ -46,7 +46,7 @@ struct NavMeshSearchMultipleGoals : public BSNavmeshSearch {
     SKD_METHOD void Destruct();                         // sub_1404f0b60
     SKD_METHOD NavMeshSearchMultipleGoals* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_1404f10e0
     SKD_METHOD unsigned int BuildNodePath_1404f0bd0(void* startRef__p, clib::BSScrapArray<void>* goalList /* src: GUESS (medium) */, NavmeshPathResult* outA /* src: GUESS (low) */, Struct_1404f01e0* outB /* src: GUESS (low) */, long long userData /* src: GUESS (low) */); // sub_1404f0bd0
-    SKD_METHOD unsigned int IsGoalNode_1404f1090(void* query__p); // sub_1404f1090
+    SKD_METHOD bool IsGoalNode_1404f1090(void* query__p); // sub_1404f1090
 };
 
 static_assert(sizeof(NavMeshSearchMultipleGoals) == 0x1D8, "NavMeshSearchMultipleGoals layout");

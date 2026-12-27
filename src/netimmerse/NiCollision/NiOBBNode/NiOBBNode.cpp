@@ -151,18 +151,28 @@ static_assert(sizeof(Struct_140f40580_a2_unk18) == 0x48, "Struct_140f40580_a2_un
 }
 namespace {
 // Struct_140f40580_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// A point of the record, copied member by member.
+struct Point3_140f40580 {
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+    Point3_140f40580(const Point3_140f40580& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
+    Point3_140f40580& operator=(const Point3_140f40580& a_rhs) {
+        x = a_rhs.x;
+        y = a_rhs.y;
+        z = a_rhs.z;
+        return *this;
+    }
+};
+
 struct Struct_140f40580_a2 {
     void* unk00;                        // 00
     void* unk08;                        // 08
     Struct_140f40580_a2_unk10* unk10;   // 10
     Struct_140f40580_a2_unk18* unk18;   // 18
     unsigned char _pad_20[0x10];
-    float unk30;                        // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
-    float unk3C;                        // 3C
-    float unk40;                        // 40
-    float unk44;                        // 44
+    Point3_140f40580 pointA;            // 30
+    Point3_140f40580 pointB;            // 3C
 };
 static_assert(sizeof(Struct_140f40580_a2) == 0x48, "Struct_140f40580_a2 layout");
 }
@@ -642,57 +652,45 @@ void NiOBBNode::CreateRecursive(void* root, const unsigned short* triangles, con
     self->right = nullptr;
 }
 
+namespace {
+// Callback of an object slot; it gets the record and returns 0 (none), 1 (continue) or 2 (stop).
+typedef int (*Callback_140f40580)(void* record);
+
+// Gives the callback of the owner of an object slot, or of the owner of the root when the slot has none; null when
+// neither has an owner or the owner has no callback.
+Callback_140f40580 FindCallback_140f40580(Struct_140f40580_slotA* slot, void* root) {
+    Struct_140f40580_ownerA* owner = (Struct_140f40580_ownerA*)slot->unk40;
+    if (!owner) owner = (Struct_140f40580_ownerA*)((Struct_140f40580_a2_unk10*)root)->unk40;
+    return owner ? *(Callback_140f40580*)&owner->unk50 : nullptr;
+}
+}
+
 // sub_140f40580  name: NiOBBNode::CollisionCallback  // src: FO4_PDB (NiOBBNode::CollisionCallback, Diaphora partial match (Same rare MD Index, ratio 0.875), agrees with candidate rank 1)
-// Dispatches two object-slot callbacks on a2 (vfn +0x50), swaps the a2 slots and 0x30..0x44 floats, and folds the results into 0/1/2.
+// Runs the callback of each side that has one, the second time with the two sides swapped; folds the results into 0 (none), 1 (continue) or 2 (stop).
+// body: MUDCRAB (unmapped/support/Ownerf40580_f40580.cpp)
 int NiOBBNode::CollisionCallback(void* intr__p) {
     SKD_FN(140f40580);
-    long long a1 = (long long)this;
     Struct_140f40580_a2* intr /* name src: FO4_PDB */ = (Struct_140f40580_a2*)intr__p;
-    typedef int (*Fn)(void*);
     int firstResult = 0;  // src: GUESS (low) return of first callback
     int secondResult = 0;  // src: GUESS (low) return of second callback
-    Struct_140f40580_slotA* slotA = (Struct_140f40580_slotA*)intr->unk00;  // src: GUESS (low) first object slot
-    if (slotA) {
-        Struct_140f40580_ownerA* ownerA = (Struct_140f40580_ownerA*)slotA->unk40;  // src: GUESS (low) owner of slotA
-        if (!ownerA) ownerA = (Struct_140f40580_ownerA*)intr->unk10->unk40;
-        if (ownerA) {
-            Fn callbackA = *(Fn*)&ownerA->unk50;  // src: GUESS (medium) vfn +0x50
-            if (callbackA) firstResult = callbackA(intr);
+    if (intr->unk00) {
+        Callback_140f40580 callbackA = FindCallback_140f40580((Struct_140f40580_slotA*)intr->unk00, intr->unk10);
+        if (callbackA) firstResult = callbackA(intr);
+    }
+    if (intr->unk08) {
+        Callback_140f40580 callbackB = FindCallback_140f40580((Struct_140f40580_slotA*)intr->unk08, intr->unk18);
+        if (callbackB) {
+            // The two object slots swap before the second callback runs; the points swap as well.
+            intr->unk00 = std::exchange(intr->unk08, intr->unk00);
+            const Point3_140f40580 point = intr->pointA;
+            intr->pointA = intr->pointB;
+            intr->pointB = point;
+            secondResult = callbackB(intr);
         }
     }
-    Struct_140f40580_slotA* slotB = (Struct_140f40580_slotA*)intr->unk08;  // src: GUESS (low) second object slot
-    if (slotB) {
-        Struct_140f40580_ownerB* ownerB = (Struct_140f40580_ownerB*)slotB->unk40;  // src: GUESS (low) owner of slotB
-        if (!ownerB) ownerB = (Struct_140f40580_ownerB*)intr->unk18->unk40;
-        if (ownerB) {
-            Fn callbackB = *(Fn*)&ownerB->unk50;  // src: GUESS (medium) vfn +0x50
-            if (callbackB) {
-                // Swap the two object slots before the second callback runs.
-                intr->unk08 = intr->unk00;
-                intr->unk00 = slotB;
-                float savedX0 = intr->unk30;  // src: GUESS (low) swapped float block
-                float savedX1 = intr->unk34;  // src: GUESS (low) swapped float block
-                float savedX2 = intr->unk38;  // src: GUESS (low) swapped float block
-                intr->unk30 = intr->unk3C;
-                intr->unk34 = intr->unk40;
-                intr->unk38 = intr->unk44;
-                intr->unk3C = savedX0;
-                intr->unk40 = savedX1;
-                intr->unk44 = savedX2;
-                secondResult = callbackB(intr);
-            }
-        }
-    }
-    if (!firstResult) {
-        if (!secondResult) return 0;
-        if (secondResult != 2) return 1;
-        return 2;
-    }
-    if (firstResult != 2) {
-        if (secondResult != 2) return 1;
-        return 2;
-    }
-    return 2;
+    if (firstResult == 0 && secondResult == 0) return 0;
+    if (firstResult == 2 || secondResult == 2) return 2;
+    return 1;
 }
 
 // sub_140f40680  name: NiOBBNode::BoxBoxCollision  // src: FO4_PDB (?BoxBoxCollision@NiOBBNode@@IEAAHPEAV1@PEAVNiAVObject@@111AEA_N@Z)

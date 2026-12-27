@@ -58,7 +58,7 @@ struct NiFile : public NiBinaryStream {
     SKD_METHOD unsigned int ReadBufferedEndianSwap(char* dst /* src: GUESS (medium) */, unsigned int n /* src: GUESS (high) */, unsigned int* sizes /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_140eaf2b0
     SKD_METHOD unsigned WriteAndSwap(const void* src /* src: GUESS (medium) */, unsigned size /* src: GUESS (medium) */, unsigned* sizes /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */);       // sub_140eaf320
     SKD_METHOD NiFile* Construct_140eadb20(const char* path /* src: GUESS (medium) */, int mode /* src: GUESS (medium) */, unsigned int id /* src: GUESS (medium) */); // sub_140eadb20
-    SKD_METHOD void Destruct();                         // sub_140eadbf0
+    SKD_METHOD void Destruct() noexcept;                // sub_140eadbf0
     SKD_METHOD unsigned DiskRead(void* buf /* src: GUESS (high) */, unsigned n /* src: GUESS (high) */); // sub_140eadda0
     __declspec(noinline) bool Flush();                            // sub_140eade30
     SKD_METHOD unsigned int FileRead(char* dst /* src: GUESS (medium) */, unsigned int n /* src: GUESS (medium) */);     // sub_140eadf00

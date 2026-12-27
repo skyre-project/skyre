@@ -64,84 +64,73 @@ float TESRegionPoint::GetDistanceSquared(const float* point /* src: GUESS (mediu
 // sub_140259680  name: TESRegionPoint::LineSegmentsIntersect  // src: FO4_PDB (TESRegionPoint::LineSegmentsIntersect, Diaphora partial match (Local affinity, ratio 0.947), agrees with candidate rank 1)
 // sub_140259680: 2D segment/box overlap test on four float[2] points; returns 1 if overlapping, else 0.
 // static
+// body: MUDCRAB (skyrim_shared/forms/FreeFunction_259680.cpp)
 char TESRegionPoint::LineSegmentsIntersect(float* apP1 /* name src: FO4_PDB */, float* apP2 /* name src: FO4_PDB */, float* apR1 /* name src: FO4_PDB */, float* apR2 /* name src: FO4_PDB */) {
     SKD_FN(140259680);
-    float minX1;  // src: GUESS (medium)
-    float maxX1;  // src: GUESS (medium)
-    float xC;  // src: GUESS (medium)
-    float xD;  // src: GUESS (medium)
-    float dxAB;  // src: GUESS (medium)
-    float dxCD;  // src: GUESS (medium)
-    float minY1;  // src: GUESS (medium)
-    float yA;  // src: GUESS (medium)
-    float yB;  // src: GUESS (medium)
-    float yC;  // src: GUESS (medium)
-    float yD;  // src: GUESS (medium)
-    float dyAB;  // src: GUESS (medium)
-    float dyCD;  // src: GUESS (medium)
-    float maxY1;  // src: GUESS (medium)
-    float dyAC;  // src: GUESS (medium)
-    float dxAC;  // src: GUESS (medium)
-    float denom;  // src: GUESS (medium)
-    float crossU;  // src: GUESS (low)
-    float crossV;  // src: GUESS (low)
-
     if (!apP1 || !apP2 || !apR1 || !apR2)
         return 0;
-    minX1 = *apP2;
-    xC = *apR1;
-    dxAB = *apP2 - *apP1;
-    xD = *apR2;
-    dxCD = *apR1 - *apR2;
+
+    float low;  // src: GUESS (medium)
+    float high;  // src: GUESS (medium)
+
+    // Rejects segments whose extents do not overlap, then checks where the two lines cross.
+    const float dxAB = apP2[0] - apP1[0];  // src: GUESS (medium)
+    const float dxCD = apR1[0] - apR2[0];  // src: GUESS (medium)
     if (dxAB < 0.0f) {
-        maxX1 = *apP1;
+        low = apP2[0];
+        high = apP1[0];
     } else {
-        maxX1 = *apP2;
-        minX1 = *apP1;
+        high = apP2[0];
+        low = apP1[0];
     }
     // Reject on x-axis separation (test depends on sign of dxCD).
     if (dxCD > 0.0f) {
-        if (maxX1 < xD || xC < minX1)
+        if (high < apR2[0] || apR1[0] < low)
             return 0;
     } else {
-        if (maxX1 < xC || xD < minX1)
+        if (high < apR1[0] || apR2[0] < low)
             return 0;
     }
-    yB = apP2[1];
-    yA = apP1[1];
-    yC = apR1[1];
-    dyAB = yB - yA;
-    yD = apR2[1];
-    dyCD = yC - yD;
+
+    const float dyAB = apP2[1] - apP1[1];  // src: GUESS (medium)
+    const float dyCD = apR1[1] - apR2[1];  // src: GUESS (medium)
     if (dyAB < 0.0f) {
-        maxY1 = apP1[1];
+        low = apP2[1];
+        high = apP1[1];
     } else {
-        maxY1 = apP2[1];
-        yB = apP1[1];
+        high = apP2[1];
+        low = apP1[1];
     }
-    minY1 = yB;
     // Reject on y-axis separation (test depends on sign of dyCD).
     if (dyCD > 0.0f) {
-        if (maxY1 < yD || yC < minY1)
+        if (high < apR2[1] || apR1[1] < low)
             return 0;
     } else {
-        if (maxY1 < yC || yD < minY1)
+        if (high < apR1[1] || apR2[1] < low)
             return 0;
     }
-    dyAC = yA - yC;
-    dxAC = *apP1 - xC;
-    denom = (dyAB * dxCD) - (dyCD * dxAB);
-    crossV = (dyAC * dxAB) - (dxAC * dyAB);
-    crossU = (dxAC * dyCD) - (dyAC * dxCD);
+
+    // Both positions along the segments, scaled by the denominator so that no division is needed.
+    const float dxAC = apP1[0] - apR1[0];  // src: GUESS (medium)
+    const float dyAC = apP1[1] - apR1[1];  // src: GUESS (medium)
+    const float denom = dyAB * dxCD - dxAB * dyCD;  // src: GUESS (medium)
+    const float crossV = dxAB * dyAC - dyAB * dxAC;  // src: GUESS (low)
+    const float crossU = dyCD * dxAC - dxCD * dyAC;  // src: GUESS (low)
+    // Original quirk: parallel segments with overlapping extents count as crossing.
     if (denom == 0.0f)
         return 1;
-    if (denom <= 0.0f) {
-        if (crossU <= 0.0f && crossU >= denom && crossV <= 0.0f && crossV >= denom)
-            return 1;
-    } else if (crossU >= 0.0f && crossU <= denom && crossV >= 0.0f && crossV <= denom) {
-        return 1;
+    if (denom > 0.0f) {
+        if (crossU < 0.0f || crossU > denom)
+            return 0;
+        if (crossV < 0.0f || crossV > denom)
+            return 0;
+    } else {
+        if (crossU > 0.0f || crossU < denom)
+            return 0;
+        if (crossV > 0.0f || crossV < denom)
+            return 0;
     }
-    return 0;
+    return 1;
 }
 
 // sub_140259830  name: TESRegionPoint::PointLiesOnLine  // src: FO4_PDB (TESRegionPoint::PointLiesOnLine, Diaphora partial match (Local affinity, ratio 0.879), agrees with candidate rank 1)

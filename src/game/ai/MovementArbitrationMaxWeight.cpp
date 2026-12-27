@@ -107,25 +107,44 @@ bool MovementArbitrationMaxWeight::Arbitrate(VisitReturnData* visitor /* src: GU
     return result;
 }
 
+namespace {
+// a sampled point: the three coordinates, in the order the sampler writes them
+struct Point3_1411fdea0 {
+    float x;
+    float y;
+    float z;
+};
+// a scored point as the sampler fills it: the score, then the point
+struct ScoredPoint_1411fdea0 {
+    // starts with a zero score at the origin
+    ScoredPoint_1411fdea0() : score(0.0f), point() {}
+
+    float score;          // 00
+    Point3_1411fdea0 point;  // 04
+};
+}
+
 // sub_1411fdea0  name: MovementArbitrationMaxWeight<NiPoint3>::Arbitrate  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of MovementArbitrationScheme<NiPoint3>; the LE vtable of the class has the same number of slots and this function there)
 // Iterates a vfunc+0x10 sampler keeping the max-first-float sample; writes its 3 trailing floats to out, returns best>0.
+// body: MUDCRAB (unmapped/support/Obj11fdea0.cpp)
 bool MovementArbitrationMaxWeight::Arbitrate(void** sampler /* src: GUESS (medium) */, float* outTrail /* src: GUESS (medium) */) {
     SKD_FN(1411fdea0);
-    typedef unsigned char (*VF)(void*, float*);
-    float sample[4] = {0.0f, 0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
-    if (!((unsigned char (*)(void*, float*))(*(WeightedModifierVisitor_vtbl**)sampler)->GetFirst)(sampler, sample))  // class: GUESS (confidence: medium) (read, not recorded)
-        return false;
-    outTrail[0] = sample[1];
-    outTrail[1] = sample[2];
-    outTrail[2] = sample[3];
-    float bestFirst = sample[0];  // src: GUESS (medium)
-    while (((unsigned char (*)(void*, float*))(*(WeightedModifierVisitor_vtbl**)sampler)->GetNext)(sampler, sample)) {
-        if (sample[0] > bestFirst) {
-            bestFirst = sample[0];
-            outTrail[0] = sample[1];
-            outTrail[1] = sample[2];
-            outTrail[2] = sample[3];
+    ScoredPoint_1411fdea0 item;
+    // class: GUESS (confidence: medium) (read, not recorded)
+    if (((bool (*)(void*, ScoredPoint_1411fdea0*))(*(WeightedModifierVisitor_vtbl**)sampler)->GetFirst)(sampler, &item)) {
+        float best = item.score;  // src: GUESS (medium)
+        outTrail[0] = item.point.x;
+        outTrail[1] = item.point.y;
+        outTrail[2] = item.point.z;
+        while (((bool (*)(void*, ScoredPoint_1411fdea0*))(*(WeightedModifierVisitor_vtbl**)sampler)->GetNext)(sampler, &item)) {
+            if (item.score > best) {
+                best = item.score;
+                outTrail[0] = item.point.x;
+                outTrail[1] = item.point.y;
+                outTrail[2] = item.point.z;
+            }
         }
+        return best > 0.0f;
     }
-    return bestFirst > 0.0f;
+    return false;
 }

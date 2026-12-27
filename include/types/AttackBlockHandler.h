@@ -85,7 +85,7 @@ struct AttackBlockHandler : public HeldStateHandler {
     SKD_METHOD char ProcessButtonEvent_1407b3c80(ButtonEvent* p /* src: GUESS (medium) */); // sub_1407b3c80
     SKD_METHOD char ProcessAttackRequest(float* request /* src: GUESS (low) */); // sub_1407b3e20
     SKD_METHOD void HandleMagicEvent(ButtonEvent* buttonEvent /* src: GUESS (high) */, int slot /* src: GUESS (low) */);  // sub_1407b3fe0
-    SKD_METHOD long long HandlePowerAttacks(float value /* src: GUESS (medium) */);            // sub_1407b41f0
+    SKD_METHOD void HandlePowerAttacks(float value /* src: GUESS (medium) */);            // sub_1407b41f0
     SKD_METHOD void SetHeldStateActive(bool enable); // sub_1407b4e20
     SKD_METHOD long long CastSpell(MagicCaster* caster /* src: GUESS (high) */, char isDirectCast /* src: GUESS (low) */); // sub_1407b1fb0
     SKD_METHOD void CheckForDualAttackInput(void* a2__p, void* a3__p); // sub_1407b20d0

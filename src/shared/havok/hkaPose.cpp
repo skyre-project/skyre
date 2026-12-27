@@ -710,39 +710,36 @@ char* hkaPose::accessUnsyncedPoseModelSpace() {
 }
 
 // sub_140aa0150  name: hkaPose::setToReferencePose  // src: FO4_PDB (order: between 140aa00d0 and 140aa01e0; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 144, here 132)
+namespace {
+// the two dirty bytes of the pose: local at +0x38, model at +0x39
+struct PoseDirtyFlags_140aa0150 {
+    unsigned char localDirty;  // 00
+    unsigned char modelDirty;  // 01
+};
+}
+
 // sub_140aa0150: init helper; calls sub_140aa5f70, fills dword array at +0x28 with 2 and zeroes array at +0x40.
-unsigned int* hkaPose::setToReferencePose() {
+// body: MUDCRAB (bshavok/hkaPose_aa0150.cpp)
+void hkaPose::setToReferencePose() {
     SKD_FN(140aa0150);
     Struct_14106fbe0* self /* src: GUESS (medium) */ = (Struct_14106fbe0*)this;
-    unsigned int* cursor;  // src: GUESS (low)
-    unsigned int idx;  // src: GUESS (medium)
-    unsigned int byteOff;  // src: GUESS (medium)
-    int zeroIdx;  // src: GUESS (medium)
-    hkaSkeleton* data;  // src: GUESS (medium)
     hkString_memCpy((char*)self->unk08, (char*)((hkaSkeleton*)self->unk00)->referencePose.data,
-                    (char*)(unsigned long long)((((Struct_140aa0150_unk00*)self->unk00)->unk30 * 3) << 4));
-    cursor = (unsigned int*)self->unk00;
-    idx = 0;
-    // fill the dword array at +0x28 with 2, one entry per count
-    if (((hkaSkeleton*)self->unk00)->bones.size > 0) {
-        byteOff = 0;
-        do {
-            byteOff += 4;
-            ++idx;
-            ((Struct_140aa0150_unk28*)((char*)self->unk28 + byteOff))[-1].unk04 = 2;
-            cursor = (unsigned int*)self->unk00;
-        } while (idx < (unsigned int)((hkaSkeleton*)self->unk00)->bones.size);
+                    (char*)(unsigned int)((((Struct_140aa0150_unk00*)self->unk00)->unk30 * 3) << 4));
+    // fill the dword array at +0x28 with 2, one entry per bone
+    for (int i = 0; i < ((hkaSkeleton*)self->unk00)->bones.size; ++i) {
+        ((int*)self->unk28)[i] = 2;
     }
-    self->unk38 = 0x100;
-    zeroIdx = 0;
-    data = (hkaSkeleton*)self->unk00;
-    // zero the array at +0x40
-    if (data->floatSlots.size > 0) {
-        cursor = (unsigned int*)self->unk40;
+    PoseDirtyFlags_140aa0150* flags = (PoseDirtyFlags_140aa0150*)&self->unk38;
+    flags->localDirty = 0;
+    flags->modelDirty = 1;
+    // zero the array at +0x40, one entry per float slot
+    const hkaSkeleton* source = (hkaSkeleton*)self->unk00;
+    int zeroIdx = 0;  // src: GUESS (medium)
+    if (source->floatSlots.size > 0) {
+        unsigned int* cursor = (unsigned int*)self->unk40;  // src: GUESS (low)
         do {
             *cursor++ = 0;
             ++zeroIdx;
-        } while (zeroIdx < data->floatSlots.size);
+        } while (zeroIdx < source->floatSlots.size);
     }
-    return cursor;  // src: GUESS (low)
 }

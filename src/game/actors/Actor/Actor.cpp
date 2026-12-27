@@ -2876,7 +2876,7 @@ struct Param84 {
 
 }
 extern "C" char* sub_1406eb550(char* process /* src: GUESS (low) */);
-extern "C" void* sub_1406b77a0(void* queue /* src: GUESS (low) */, void* arg /* src: GUESS (low) */);
+extern "C" void sub_1406b77a0(void* queue /* src: GUESS (low) */, void* arg /* src: GUESS (low) */);
 extern "C" void NiPointer_Release_9adc0(void* slot /* src: GUESS (low) */);  // 14019adc0
 extern "C" void Free_e3eb0(void* unused, void* block /* src: GUESS (low) */);  // 140ce3eb0
 namespace {

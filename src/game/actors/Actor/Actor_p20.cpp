@@ -63,11 +63,12 @@ bool Actor::IsInActiveCombat() {
 // sub_1406d6d40  name: Actor::SetSelectedSpell  // src: LE_MAP (?SetSelectedSpell@Actor@@QAEXW4CastingSource@MagicSystem@@PAVMagicItem@@@Z, matched by call graph: the one unmatched callee of a matched caller)
 // sub_1406d6d40 -- q = p ? p : this->slots[idx] (+0x1c8); o = sub_1401d7310(q); if (o && (x = o->vf[4]()) && (x->+0x38 & 1)) { sub_1406d9fa0(this, 0, p);
 // idx = 1 }; tail sub_1406d9fa0(this, idx, p).
+// body: MUDCRAB (skyrim_shared/actors/Actor_6d6d40.cpp)
 void Actor::SetSelectedSpell(int aeWhichHand /* name src: FO4_PDB */, SpellItem* apSelectedSpell /* name src: FO4_PDB */) {
     SKD_FN(1406d6d40);
     s64 slotIdx = aeWhichHand;  // src: GUESS (low) [retyped slotIdx -> s64: GUESS (confidence: low), read off the code]
-    TESBoundObject* target = apSelectedSpell;  // src: GUESS (medium)
-    if (apSelectedSpell == 0) target = (TESBoundObject*)(F_(void*, this, 0x1c8 + slotIdx * 8));
+    // a passed spell wins; otherwise the spell in the slot
+    TESBoundObject* target = apSelectedSpell ? apSelectedSpell : (TESBoundObject*)(F_(void*, this, 0x1c8 + slotIdx * 8));  // src: GUESS (medium)
     BGSEquipType* obj = BGSEquipType_GetFormAsEquipType(target);  // src: GUESS (low)
     if (obj != 0) {
         Struct_1406d6d40_info* info = (Struct_1406d6d40_info*)(char*)obj->GetEquipSlot();  // src: GUESS (low)

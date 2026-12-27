@@ -12,8 +12,8 @@
 // Opaque_141554740_params: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141554740_params;
 
-extern "C" void crt_NiFree(const char* a);  // 140eaca30
-extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
+extern "C" void crt_NiFree(const char* a) throw(...);  // 140eaca30
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" char DAT_141b47fa0[];
 extern "C" void sub_141555120(void* a, unsigned int b);
 namespace {
@@ -25,19 +25,30 @@ struct Struct_14052f6a0_data {
 static_assert(sizeof(Struct_14052f6a0_data) == 0x8, "Struct_14052f6a0_data layout");
 }
 
+namespace {
+// the array teardown of the destructor: the vtable is set on construction; on scope exit the array buffer is freed, then the base teardown runs
+struct OptionTeardown_141552080 {
+    ImageSpaceEffectOption* self;
+    explicit OptionTeardown_141552080(ImageSpaceEffectOption* o) : self(o) {
+        *(void**)(&self->options) = NiTArray_bool_NiTMallocInterface_bool_vftable;
+    }
+    ~OptionTeardown_141552080() {
+        crt_NiFree((const char*)self->options.data);
+        self->Destruct();
+    }
+};
+}
+
 // sub_141552080  name: ImageSpaceEffectOption::~ImageSpaceEffectOption  // src: COMMONLIB (vtable slot 0x0: ~ImageSpaceEffectOption() override)
 // sub_141552080: reset NiTArray<bool> vtable at +0x90, release +0x98 array, teardown; optional free (size 0xA8) on bit0.
-ImageSpaceEffectOption* ImageSpaceEffectOption::DeletingDtor(unsigned int a2) {
+// body: MUDCRAB (bsshader/ImageSpaceEffectOption_1552080.cpp)
+ImageSpaceEffectOption* ImageSpaceEffectOption::DeletingDtor(unsigned int a2) noexcept {
     SKD_FN(141552080);
-    try {
-        *(void**)(&this->options) = NiTArray_bool_NiTMallocInterface_bool_vftable;
-        crt_NiFree(*(char**)((char*)this + 0x98));
-        this->Destruct();
-        if (a2 & 1)
-            reinterpret_cast<void (*)(void*, unsigned)>(operator_delete_sized)(this, 0xa8);
-    } catch (...) {
-        throw;
+    {
+        OptionTeardown_141552080 teardown(this);
     }
+    if (a2 & 1)
+        operator_delete_sized(this, 0xa8);
     return this;
 }
 

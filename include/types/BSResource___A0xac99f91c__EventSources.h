@@ -43,7 +43,7 @@ struct BSResource___A0xac99f91c__EventSources {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSResource___A0xac99f91c__EventSources* ArchiveRegistry(); // sub_140ed0130
-    SKD_METHOD BSResource___A0xac99f91c__EventSources* Destruct_140ed0b00(char flags /* src: GUESS (medium) */); // sub_140ed0b00
+    SKD_METHOD BSResource___A0xac99f91c__EventSources* Destruct_140ed0b00(unsigned int flags /* src: GUESS (medium) */); // sub_140ed0b00
 };
 
 static_assert(sizeof(BSResource___A0xac99f91c__EventSources) == 0x118, "BSResource___A0xac99f91c__EventSources layout");

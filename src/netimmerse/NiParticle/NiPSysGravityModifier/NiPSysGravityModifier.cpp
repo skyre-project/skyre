@@ -220,6 +220,7 @@ void NiPSysGravityModifier::SaveBinary(NiStream* kStream /* name src: FO4_PDB */
 
 // sub_140f9c5c0  name: NiPSysGravityModifier::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)
 // sub_140f9c5c0: structural equality test of two objects (gate call, optional vfunc +0xE0 check, then field compares)
+// body: MUDCRAB (unmapped/support/FreeFunction_f9c5c0.cpp)
 bool NiPSysGravityModifier::IsEqual(NiObject* object) {
     SKD_FN(140f9c5c0);
     if (!this->NiPSysModifier::IsEqual(object))
@@ -235,7 +236,7 @@ bool NiPSysGravityModifier::IsEqual(NiObject* object) {
     } else if (otherObj) {
         return false;
     }
-    return this->gravityAxis.x == other->gravityAxis.x && this->gravityAxis.y == other->gravityAxis.y && this->gravityAxis.z == other->gravityAxis.z && this->decay == other->decay && this->strength == other->strength && (int)other->forceType == (int)this->forceType && this->turbulence == other->turbulence && this->scale == other->scale && *(unsigned char*)&other->worldAligned == *(unsigned char*)&this->worldAligned;
+    return other->gravityAxis.x == this->gravityAxis.x && other->gravityAxis.y == this->gravityAxis.y && other->gravityAxis.z == this->gravityAxis.z && other->decay == this->decay && other->strength == this->strength && (int)other->forceType == (int)this->forceType && other->turbulence == this->turbulence && other->scale == this->scale && *(unsigned char*)&other->worldAligned == *(unsigned char*)&this->worldAligned;
 }
 
 // sub_140f9c720  name: NiPSysGravityModifier::NiPSysGravityModifier  // src: GUESS (confidence: high) (Calls base NiPSysModifier ctor, then sets the vtable and gravity fields object, axis, decay, strengt)

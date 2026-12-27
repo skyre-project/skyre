@@ -139,7 +139,7 @@ struct NiStream;
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" void bhkShape_LinkObject(void*);  // 141082d50
 extern "C" void bhkShape_RegisterStreamables();  // 141082d60
-extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self);  // 141083bd0
+extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self) throw(...);  // 141083bd0
 extern "C" char DAT_141a8bf08[];
 extern "C" int DAT_143338860;
 extern "C" unsigned int DAT_14369a278;
@@ -224,7 +224,7 @@ struct TagScope_1410ad3a0 {
     ~TagScope_1410ad3a0() { *slot = saved; }
 };
 }
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 // 140cde250
 namespace {
@@ -527,14 +527,27 @@ void bhkConvexTransformShape::AdjustRefCount(char increment /* src: GUESS (high)
     bhkShape_AdjustRefCount((char*)this, increment);  // the flag itself (retail), not its address
 }
 
+namespace {
+// the destructor of the class and its base, inlined into the deleting destructor
+struct DtorBase1410ad5c0 {
+    ~DtorBase1410ad5c0() throw(...) {
+        bhkConvexShape_dtor_83bd0((bhkConvexShape*)this);
+    }
+};
+struct DtorBody1410ad5c0 : DtorBase1410ad5c0 {
+    ~DtorBody1410ad5c0() throw(...) {
+        *(void**)this = bhkConvexTransformShape_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --g_bhkConvexTransformShape_count;
+    }
+};
+}
+
 // sub_1410ad5c0  name: bhkConvexTransformShape::~bhkConvexTransformShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkConvexTransformShape, by order between named slots)
-bhkConvexTransformShape* bhkConvexTransformShape::DeletingDtor(int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/BhkConvexTransformShape_10ad5c0.cpp)
+bhkConvexTransformShape* bhkConvexTransformShape::DeletingDtor(int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410ad5c0);
-    // reset vtable to the base class before tearing down members
-    (*(void**)this) = bhkConvexTransformShape_vftable;
-    this->bhkSerializable::Kill();
-    --g_bhkConvexTransformShape_count;
-    bhkConvexShape_dtor_83bd0(this);
+    ((DtorBody1410ad5c0*)this)->~DtorBody1410ad5c0();
     // bit 0 of flags: free the 0x28-byte object after destruction
     if (flags & 1)
         operator_delete_sized(this, 0x28u);

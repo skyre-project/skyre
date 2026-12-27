@@ -17,23 +17,25 @@ extern "C" void* DAT_1431df300;
 extern "C" PlayerCharacter* DAT_143230778;  // class: PlayerCharacter (te: singleton (methods retail calls on it + heap scan))
 extern "C" int DAT_1420b48e8;
 
+// body: MUDCRAB (unmapped/support/FreeFunction_5c7720.cpp)
 extern "C" char sub_1405c7720(float* self /* src: GUESS (medium) */, Opaque_1405c7720_param2* param2 /* src: GUESS (low) */, Opaque_1405c7720_param3* param3 /* src: GUESS (low) */, int* outId /* src: GUESS (medium) */) {
+    bool waits = false;
     if (self) {
-        if (self[0x10] != 0.0f)
-            return 1;
-        // virtual slot 0x60 / 8 = 12
-        Opaque_1405c7720_queried* queried = (Opaque_1405c7720_queried*)(*(void* (**)(void*))(*(char**)self + 0x60))(self);  // src: GUESS (medium)
-        if (queried) {
-            if (queried == TESObjectREFR_pPlayerRefr && !g_pPlayer->grabSpringsSize)
-                return 1;
-            // lazily resolve and cache the id once
-            int cachedId = g_ActiveEffect_IsTargetExemptAndCacheId_int;  // src: GUESS (medium)
-            if (cachedId == -1) {
-                cachedId = MagicSystem_RegisterNoCastReason((void*)GetSetting_sMagicTelekinesisNoRecast_c79c0);
-                g_ActiveEffect_IsTargetExemptAndCacheId_int = cachedId;
+        waits = self[0x10] != 0.0f;
+        if (!waits) {
+            // virtual slot 0x60 / 8 = 12
+            Opaque_1405c7720_queried* queried = (Opaque_1405c7720_queried*)(*(void* (**)(void*))(*(char**)self + 0x60))(self);  // src: GUESS (medium)
+            if (queried) {
+                waits = queried == TESObjectREFR_pPlayerRefr && !g_pPlayer->grabSpringsSize;
+                if (!waits) {
+                    // lazily resolve and cache the id once
+                    if (g_ActiveEffect_IsTargetExemptAndCacheId_int == -1) {
+                        g_ActiveEffect_IsTargetExemptAndCacheId_int = MagicSystem_RegisterNoCastReason((void*)GetSetting_sMagicTelekinesisNoRecast_c79c0);
+                    }
+                    *outId = g_ActiveEffect_IsTargetExemptAndCacheId_int;
+                }
             }
-            *outId = cachedId;
         }
     }
-    return 0;
+    return waits;
 }

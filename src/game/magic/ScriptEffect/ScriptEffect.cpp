@@ -21,7 +21,7 @@
 #include "global_names.h"  // global names
 extern "C" void* ActiveEffect_ctor(void* baseSelf /* src: GUESS (low) */, long long baseArg /* src: GUESS (low) */, char* name /* src: GUESS (low) */, void* owner /* src: GUESS (low) */);  // 1405baa30
 extern "C" void* EffectItem_GetScript(void* owner /* src: GUESS (low) */);  // 140148a20
-extern "C" void ActiveEffect_dtor_bccd0(void* baseSelf /* src: GUESS (low) */);  // 1405bccd0
+extern "C" void ActiveEffect_dtor_bccd0(void* baseSelf /* src: GUESS (low) */) throw(...);  // 1405bccd0
 extern "C" char vtbl_1418fadd0[];
 namespace {
 struct BaseEffect {
@@ -200,20 +200,31 @@ void ScriptEffect::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (medium) */) {
     }
 }
 
+namespace {
+// the ActiveEffect destructor, the last part of the chain
+struct DtorBase_1405dda80 {
+    ~DtorBase_1405dda80() {
+        ActiveEffect_dtor_bccd0(this);
+    }
+};
+// the ScriptEffect part: vtable reset, then ClearTarget; the base part runs when this ends
+struct DtorBody_1405dda80 : DtorBase_1405dda80 {
+    ~DtorBody_1405dda80() {
+        *(void**)this = ScriptEffect_vftable;
+        ((ScriptEffect*)this)->ClearTarget();
+    }
+};
+}
+
 // sub_1405dda80  name: ScriptEffect::~ScriptEffect  // src: COMMONLIB (vtable slot 0x13: virtual ~ScriptEffect())
 // sub_1405dda80: ScriptEffect scalar deleting dtor (vtbl store, base dtors, optional sized delete 0xa0)
-ScriptEffect* ScriptEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 1 = free memory) */) {
+// body: MUDCRAB (leaves/EventFactoryDeletingDtor.cpp)
+ScriptEffect* ScriptEffect::DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 1 = free memory) */) noexcept {
     SKD_FN(1405dda80);
-    try {
-        (*(void**)this) = ScriptEffect_vftable;  // reset vtable to ScriptEffect before base dtors
-        this->ClearTarget();
-        this->Destruct_1405bccd0();
-        if (flags & 1)
-            operator_delete_sized(this, 0xa0);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    ((DtorBody_1405dda80*)this)->~DtorBody_1405dda80();
+    if (flags & 1)
+        operator_delete_sized(this, 0xa0);
+    return this;
 }
 
 // sub_1405dd3b0  name: ScriptEffect::Instantiate  // src: FO4_PDB (ScriptEffect::Instantiate, obj order: same position between paired neighbours, sim 0.70)

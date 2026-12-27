@@ -14,25 +14,27 @@ struct Struct_1414e3fe0_bucket {
 };
 static_assert(sizeof(Struct_1414e3fe0_bucket) == 0x18, "Struct_1414e3fe0_bucket layout");
 }
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
+extern "C" void BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 
+// body: MUDCRAB (bssystem/UIntMap1f5830.cpp)
 extern "C" unsigned char sub_1414e3fe0(clib::BSTScatterTable* self, void** key /* src: GUESS (medium) */, u64* outp /* src: GUESS (medium) */) {
     unsigned keyHash;  // src: GUESS (high)
     BSCRC32_CRC_8Bytes(&keyHash, (unsigned long long)*key);
-    unsigned char found = 0;  // src: GUESS (medium)
+    bool found = false;  // src: GUESS (medium)
     Opaque_1414e3fe0_buckets* buckets = (Opaque_1414e3fe0_buckets*)*(unsigned long long**)&self->entries;
     if (buckets) {
-        size_t bucketIdx = (size_t)(self->capacity - 1) & keyHash;  // mask by bucket count - 1 (src: GUESS (low))
+        unsigned int bucketIdx = keyHash & (self->capacity - 1);  // mask by bucket count - 1 (src: GUESS (low))
         Struct_1414e3fe0_bucket* bucket = &((Struct_1414e3fe0_bucket*)buckets)[bucketIdx];  // 0x18-byte bucket entries  // src: GUESS (medium)
         if (bucket->unk10) {
             unsigned long long k = (unsigned long long)*key;  // src: GUESS (medium)
-            while (bucket->unk00 != k) {
-                bucket = (Struct_1414e3fe0_bucket*)bucket->unk10;  // follow chain link
-                if ((unsigned long long*)bucket == (unsigned long long*)self->sentinel)  // sentinel end of chain
-                    return 0;
-            }
-            found = 1;
-            *outp = bucket->unk08;
+            do {
+                if (bucket->unk00 == k) {
+                    *outp = bucket->unk08;
+                    found = true;
+                } else {
+                    bucket = (Struct_1414e3fe0_bucket*)bucket->unk10;  // follow chain link
+                }
+            } while (!found && (unsigned long long*)bucket != (unsigned long long*)self->sentinel);  // sentinel end of chain
         }
     }
     return found;

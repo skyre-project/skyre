@@ -11,7 +11,7 @@ struct NiStream;
 namespace {
 }
 extern "C" void ReadNiPoint3(void* dst, NiStream* ctx);
-extern "C" unsigned int NiMatrix3_LoadBinary(void* m, NiStream* owner);
+extern "C" void NiMatrix3_LoadBinary(void* m, NiStream* owner);
 namespace {
 }
 extern "C" unsigned int NiMatrix3_SaveBinary(void* m, NiStream* owner);

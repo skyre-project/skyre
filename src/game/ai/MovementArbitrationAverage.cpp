@@ -14,35 +14,57 @@ MovementArbitrationAverage* MovementArbitrationAverage::DeletingDtor(unsigned in
     return this;  // src: GUESS (low)
 }
 
+namespace {
+// one weighted value as the source hands it out
+struct WeightedValue_1411fdc50 {
+    float weight;  // 00
+    float value;   // 04
+};
+
+// the source's virtual GetFirst (slot 01, vtable +8)
+bool GetFirst_1411fdc50(void* source, WeightedValue_1411fdc50* entry) {
+    return (*(bool (**)(void*, WeightedValue_1411fdc50*))(*(char**)source + 0x8))(source, entry);
+}
+
+// the source's virtual GetNext (slot 02, vtable +0x10)
+bool GetNext_1411fdc50(void* source, WeightedValue_1411fdc50* entry) {
+    return (*(bool (**)(void*, WeightedValue_1411fdc50*))(*(char**)source + 0x10))(source, entry);
+}
+}
+
 // sub_1411fdc50  name: MovementArbitrationAverage<float>::Arbitrate  // src: FO4_PDB (MovementArbitrationAverage<float>::Arbitrate, vtable sim 0.79)
-// sub_1411fdc50: iterates obj via vtable (+8 first, then +0x10); accumulates weighted float average into *out
+// sub_1411fdc50: averages the values of the source that have a non-zero weight into *out; false when there are none or the weights sum to zero
+// body: MUDCRAB (skyrim/ai/movement/MovementArbitrationAverage_11fdc50.cpp)
 char MovementArbitrationAverage::Arbitrate(void* iter /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */) {
     SKD_FN(1411fdc50);
-    float sample[2];  // src: GUESS (medium) {weight, value} pair filled by the iterator
-    float weightSum;  // src: GUESS (medium) running total of weights
-    sample[0] = 0.0f;
-    if (!(*(char (**)(void*, float*))(*(char**)iter + 0x8))(iter, sample))
-        return 0;
-    weightSum = sample[0];
-    if (weightSum == 0.0f) {
-        // skip leading zero-weight samples until a non-zero weight is found
-        while ((*(char (**)(void*, float*))(*(char**)iter + 0x10))(iter, sample)) {
-            weightSum = sample[0];
-            if (weightSum != 0.0f)
-                goto LABEL_5;
+    bool averaged = false;
+    WeightedValue_1411fdc50 entry;
+    entry.weight = 0.0f;
+    if (GetFirst_1411fdc50(iter, &entry)) {
+        // the first value with a weight starts the sum
+        float totalWeight = entry.weight;
+        bool found = true;
+        while (totalWeight == 0.0f) {
+            if (!GetNext_1411fdc50(iter, &entry)) {
+                found = false;
+                break;
+            }
+            totalWeight = entry.weight;
         }
-        return 0;
-    }
-LABEL_5:
-    *out = sample[1];
-    while ((*(char (**)(void*, float*))(*(char**)iter + 0x10))(iter, sample)) {
-        if (sample[0] != 0.0f) {
-            weightSum = weightSum + sample[0];
-            *out = sample[1] + *out;
+        if (found) {
+            *out = entry.value;
+            while (GetNext_1411fdc50(iter, &entry)) {
+                const float weight = entry.weight;
+                if (weight != 0.0f) {
+                    *out += entry.value;
+                    totalWeight += weight;
+                }
+            }
+            if (totalWeight != 0.0f) {
+                *out /= totalWeight;
+                averaged = true;
+            }
         }
     }
-    if (weightSum == 0.0f)
-        return 0;
-    *out = *out / weightSum;
-    return 1;
+    return averaged;
 }

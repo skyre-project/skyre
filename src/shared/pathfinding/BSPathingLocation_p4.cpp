@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_1411b81a0_fromPos) == 0x28, "Struct_1411b81a0_fromPo
 // Opaque_1411b81a0_fromPos: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411b81a0_fromPos;
 extern "C" void* DAT_1431eccb8;
-typedef long long (*sub_1411b81a0_fn)(void*, void*, void*, void*, void*, unsigned int);
+typedef long long (*sub_1411b81a0_fn)(void*, void*, void*, void*, void*, float);
 namespace {
 // Struct_1411b84b0_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411b84b0_a0 {
@@ -208,11 +208,12 @@ bool BSPathingLocation::GetFastNavMeshTriLocation(void* out__p) {
 
 // sub_1411b81a0  name: BSPathingLocation::IsCloseTo  // src: FO4_PDB (BSPathingLocation::IsCloseTo, Diaphora partial match (Local affinity, ratio 0.925), agrees with candidate rank 1)
 // sub_1411b81a0: forwards (a1, a1+0x20, a2, a2+0x20, float bits) to vtable slot +0x10 of the global object.
+// body: MUDCRAB (unmapped/support/Obj11b81a0.cpp)
 long long BSPathingLocation::IsCloseTo(Struct_141207fd0* aOtherLoc /* name src: FO4_PDB */, float afTolerance /* name src: FO4_PDB */) {
     SKD_FN(1411b81a0);
     Opaque_1411b81a0_fromPos* fromPos /* src: GUESS (medium) */ = (Opaque_1411b81a0_fromPos*)this;
     BSPathingCellManager* obj = (BSPathingCellManager*)BSPathingCellManager_pInstance;  // src: GUESS (high) global agent object
-    return ((sub_1411b81a0_fn)(*(const BSPathingCellManager_vtbl**)obj)->IsCloseTo)(obj, fromPos, ((Struct_1411b81a0_fromPos*)fromPos)->unk20, aOtherLoc, ((Struct_1411b81a0_fromPos*)aOtherLoc)->unk20, *(unsigned int*)&afTolerance);  // class: RECORDED (receiver seen in the original game)
+    return ((sub_1411b81a0_fn)(*(const BSPathingCellManager_vtbl**)obj)->IsCloseTo)(obj, fromPos, ((Struct_1411b81a0_fromPos*)fromPos)->unk20, aOtherLoc, ((Struct_1411b81a0_fromPos*)aOtherLoc)->unk20, afTolerance);  // class: RECORDED (receiver seen in the original game)
 }
 
 // sub_1411b84b0  name: BSPathingLocation::AreAllMeshesReachable  // src: FO4_PDB (order: between 1411b83e0 and 1411b8c70; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 993, here 898)

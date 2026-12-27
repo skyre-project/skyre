@@ -33,78 +33,84 @@ struct Table {
     Entry* entries;
 };
 
-__forceinline void Insert(Table* t /* src: GUESS (medium) */, const Entry* src /* src: GUESS (medium) */) {
-    unsigned h;  // src: GUESS (medium) hash of src->key
-    BSCRC32_CRC_8Bytes(&h, src->key);
-    Entry* entries = t->entries;
-    if (!entries)
-        return;
-    unsigned mask = t->capacity - 1;  // src: GUESS (medium) capacity - 1, bucket index mask
-    Entry* bucket = &entries[h & (unsigned long long)mask];
-    if (!bucket->next) {
-        *bucket = *src;
-        bucket->next = t->sentinel;
-        --t->freeCount;
-        return;
-    }
-    Entry* fe = 0;  // src: GUESS (medium) free slot for a displaced entry
+// MemoryManager::Instance(): the one-time setup runs first while the state word is not yet 2
+inline MemoryManager* MemoryManagerInstance_140639310() {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    return &MemoryManager_Instance_cbuffer;
+}
+
+// the free cursor walks down from lastFree to the next empty slot; null when the block has none left
+inline Entry* GetNewEntry_140639310(Table* t /* src: GUESS (medium) */, Entry* block /* src: GUESS (medium) */) {
+    Entry* entry = nullptr;  // src: GUESS (medium) free slot for a displaced entry
     unsigned freeCount = t->freeCount;
     if (freeCount) {
-        unsigned last = t->lastFree;
+        unsigned mask = t->capacity - 1;  // src: GUESS (medium) capacity - 1, bucket index mask
         do {
-            last = (last - 1) & mask;
-            t->lastFree = last;
-            Entry* c = &entries[last];  // src: GUESS (low) candidate slot
-            fe = c->next ? 0 : c;
-        } while (!fe);
+            t->lastFree = (t->lastFree - 1) & mask;
+            Entry* candidate = &block[t->lastFree];  // src: GUESS (low) candidate slot
+            if (!candidate->next)
+                entry = candidate;
+        } while (!entry);
         t->freeCount = freeCount - 1;
     }
-    unsigned hb;  // src: GUESS (medium) hash of the resident entry's key
-    BSCRC32_CRC_8Bytes(&hb, bucket->key);
-    Entry* home = &entries[hb & (unsigned long long)(t->capacity - 1)];  // src: GUESS (medium) resident entry's home bucket
-    if (bucket == home) {
-        memcpy_s(fe, sizeof(Entry), src, sizeof(Entry));
-        fe->next = bucket->next;
-        bucket->next = fe;
-    } else {
-        Entry* prev = home;  // src: GUESS (medium) walks the chain from home to find predecessor
-        while (prev->next != bucket)
-            prev = prev->next;
-        memcpy_s(fe, sizeof(Entry), bucket, sizeof(Entry));
-        prev->next = fe;
-        *bucket = *src;
-        bucket->next = t->sentinel;
-    }
+    return entry;
 }
 }
 
+// body: MUDCRAB (unmapped/support/FreeFunction_639310.cpp)
 extern "C" void sub_140639310(Table* t /* src: GUESS (medium) */) {
     unsigned oldCap = t->capacity;
     Entry* old = t->entries;
-    unsigned newCap = oldCap * 2;  // src: GUESS (medium) doubled capacity, min 8
-    if (!oldCap)
-        newCap = 8;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Entry* entries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)newCap * sizeof(Entry), 0, 0);
+    unsigned newCap = oldCap ? oldCap * 2 : 8;  // src: GUESS (medium) doubled capacity, min 8
+    Entry* entries = (Entry*)MemoryManager_Allocate_size_align_aligned(MemoryManagerInstance_140639310(), sizeof(Entry) * newCap, 0, false);
     t->entries = entries;
     t->capacity = newCap;
     t->freeCount = newCap;
     t->lastFree = newCap;
     if (entries) {
-        for (unsigned n = newCap; n; --n, ++entries)  // src: GUESS (high) clears next links of the new block
-            entries->next = 0;
+        Entry* init = entries;  // src: GUESS (high) clears next links of the new block
+        for (unsigned n = newCap; n != 0; --n) {
+            init->next = 0;
+            ++init;
+        }
     }
     if (old) {
         Entry* src = old;  // src: GUESS (medium) cursor over the old block
-        while (oldCap) {
-            --oldCap;
-            if (src->next)
-                Insert(t, src);
+        while (oldCap--) {
+            if (src->next) {
+                unsigned h;  // src: GUESS (medium) hash of src->key
+                BSCRC32_CRC_8Bytes(&h, src->key);
+                Entry* table = t->entries;
+                if (table) {
+                    Entry* dest = &table[h & (t->capacity - 1)];
+                    if (!dest->next) {
+                        memcpy_s(dest, sizeof(Entry), src, sizeof(Entry));
+                        dest->next = t->sentinel;
+                        --t->freeCount;
+                    } else {
+                        Entry* fresh = GetNewEntry_140639310(t, table);
+                        unsigned destHash;  // src: GUESS (medium) hash of the resident entry's key
+                        BSCRC32_CRC_8Bytes(&destHash, dest->key);
+                        Entry* home = &table[destHash & (t->capacity - 1)];  // src: GUESS (medium) resident entry's home bucket
+                        if (dest == home) {
+                            memcpy_s(fresh, sizeof(Entry), src, sizeof(Entry));
+                            fresh->next = dest->next;
+                            dest->next = fresh;
+                        } else {
+                            Entry* prev = home;  // src: GUESS (medium) walks the chain from home to find predecessor
+                            while (prev->next != dest)
+                                prev = prev->next;
+                            memcpy_s(fresh, sizeof(Entry), dest, sizeof(Entry));
+                            prev->next = fresh;
+                            memcpy_s(dest, sizeof(Entry), src, sizeof(Entry));
+                            dest->next = t->sentinel;
+                        }
+                    }
+                }
+            }
             ++src;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(old, 0);
+        MemoryManagerInstance_140639310()->Deallocate(old, false);
     }
 }

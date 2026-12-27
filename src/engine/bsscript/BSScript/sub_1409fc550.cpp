@@ -91,7 +91,7 @@ extern "C" unsigned int sub_1409fbbc0(char* a, char* b, char* c);
 extern "C" char Papyrus_ActiveMagicEffect_RegisterForAnimationEvent(BSScript__Internal__VirtualMachine* a1, unsigned a2, ActiveEffect* a3, TESObjectREFR* a4, void* const* a5);  // 1409fbbe0
 extern "C" char Papyrus_ActiveMagicEffect_RegisterForLOS(BSScript__Internal__VirtualMachine* a1, unsigned int a2, ActiveEffect* a3, Actor* a4, TESObjectREFR* a5);  // 1409fbcc0
 extern "C" char Papyrus_ActiveMagicEffect_RegisterForSingleLOSGain(BSScript__Internal__VirtualMachine* a1, unsigned int a2, ActiveEffect* a3, Actor* a4, TESObjectREFR* a5);  // 1409fbd50
-extern "C" char Papyrus_ActiveMagicEffect_RegisterForSingleLOSLost(BSScript__Internal__VirtualMachine* a1, unsigned int a2, ActiveEffect* a3, Actor* a4, TESObjectREFR* a5);  // 1409fbde0
+extern "C" void Papyrus_ActiveMagicEffect_RegisterForSingleLOSLost(BSScript__Internal__VirtualMachine* a1, unsigned int a2, ActiveEffect* a3, Actor* a4, TESObjectREFR* a5);  // 1409fbde0
 extern "C" __int64 Papyrus_ActiveMagicEffect_RegisterForSingleUpdate(BSScript__Internal__VirtualMachine* a1, __int64 a2, ActiveEffect* a3, float a4);  // 1409fbe70
 extern "C" __int64 Papyrus_ActiveMagicEffect_RegisterForSingleUpdateGameTime(BSScript__Internal__VirtualMachine* a1, Opaque_1409fbed0_unusedArg* a2, ActiveEffect* a3, float a4);
 extern "C" void* Papyrus_ActiveMagicEffect_RegisterForSleep(BSScript__Internal__VirtualMachine* a1, Opaque_1409fbf30_unusedArg2* a2, ActiveEffect* a3);

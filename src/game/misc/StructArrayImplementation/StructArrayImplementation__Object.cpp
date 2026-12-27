@@ -200,37 +200,36 @@ __int64 StructArrayImplementation__Object::GetEntryField(__int64 handle /* name 
 
 // sub_140c5fab0  name: StructArrayImplementation::Object::asString  // src: LE_MAP (?asString@Object@StructArrayImplementation@@UAEPBDPBD@Z, matched by vtable slot 0xb of StructArrayImplementation::Object)
 // sub_140c5fab0: indexed table lookup on this->+0x10, then tail-call vfunc +0x58 with this->+0x18 (u32).
+// body: MUDCRAB (unmapped/support/StructArrayImplementation__Object_c5fab0.cpp)
 __int64 StructArrayImplementation__Object::GetEntryValue(void* handle /* name src: FO4_PDB */) {
     SKD_FN(140c5fab0);
     int idx = this->impl->_findOrAdd(handle);  // src: GUESS (medium) (index returned by lookup)
-    char* table = (char*)this->impl->memberDataData;  // src: GUESS (medium) (array base at impl+0x10)
-    hkDataArrayImpl* entry = *(hkDataArrayImpl**)&((Struct_StructArrayImplementation_unk10_el*)table)[(__int64)idx].unk08;  // src: GUESS (medium) (16-byte entries, object ptr at +8)
-    unsigned objIndex = this->index;  // src: GUESS (medium) (u32 index passed to vfunc)
-    // Tail call: the entry's object handles the lookup with the stored index.
-    return (__int64)entry->asString(objIndex);
+    // the entry's object handles the lookup with the stored index
+    hkDataArrayImpl* entry = *(hkDataArrayImpl**)&((Struct_StructArrayImplementation_unk10_el*)this->impl->memberDataData)[(__int64)idx].unk08;  // src: GUESS (medium) (16-byte entries, object ptr at +8)
+    return (__int64)entry->asString(this->index);
 }
 
 // sub_140c5fb60  name: StructArrayImplementation::Object::asVec  // src: LE_MAP (?asVec@Object@StructArrayImplementation@@UAEPBMPBDH@Z, matched by vtable slot 0xe of StructArrayImplementation::Object)
 // Tail-dispatches a virtual call (vtable +0x48) on the record selected by sub_140c5ec50.
+// body: MUDCRAB (unmapped/support/StructArrayImplementation__Object_c5fb60.cpp)
 long long StructArrayImplementation__Object::GetRecordValue(long long key /* src: GUESS (low) */) {
     SKD_FN(140c5fb60);
-    int idx = this->impl->_findOrAdd((void*)key);  // src: GUESS (medium)
-    StructArrayImplementation* impl = this->impl;  // src: GUESS (medium)
-    char* records = (char*)impl->memberDataData;  // src: GUESS (low)
-    Struct_140c5f8d0_obj* record = (Struct_140c5f8d0_obj*)*(void**)(records + (long long)idx * 2 * 8 + 8);  // src: GUESS (medium)
-    unsigned int recordIndex = this->index;  // src: GUESS (medium)
-    void** vt = (void**)record->unk00;  // src: GUESS (medium)
+    int slot = this->impl->_findOrAdd((void*)key);  // src: GUESS (medium)
+    Struct_StructArrayImplementation_unk10_el* entries = (Struct_StructArrayImplementation_unk10_el*)this->impl->memberDataData;  // src: GUESS (low)
+    Struct_140c5f8d0_obj* record = (Struct_140c5f8d0_obj*)entries[slot].unk08;  // src: GUESS (medium)
     // vt[9] is vtable slot +0x48
-    return ((long long (*)(void*, unsigned int))vt[9])(record, recordIndex);
+    void** vt = (void**)record->unk00;  // src: GUESS (medium)
+    return ((long long (*)(void*, unsigned int))vt[9])(record, this->index);
 }
 
 // sub_140c5fc30  name: StructArrayImplementation::Object::assign  // src: LE_MAP (?assign@Object@StructArrayImplementation@@UAEXPBD0@Z, matched by vtable slot 0x15 of StructArrayImplementation::Object)
 // sub_140c5fc30: index-table lookup via sub_140c5ec50, then tail virtual call at vtbl+0x60
+// body: MUDCRAB (unmapped/support/Ownerc5fc30_c5fc30.cpp)
 long long StructArrayImplementation__Object::InvokeEntry(void* key /* src: GUESS (low) */, Opaque_140c5fc30_arg* arg /* src: GUESS (low) */) {
     SKD_FN(140c5fc30);
-    StructArrayImplementation* table = this->impl;  // src: GUESS (low)
-    char* entries = (char*)table->memberDataData;  // base of the 0x10-byte entry array (src: GUESS (low))
     int slot = this->impl->_findOrAdd(key);  // src: GUESS (low)
+    // base of the 0x10-byte entry array, read after the lookup call
+    char* entries = (char*)this->impl->memberDataData;  // src: GUESS (low)
     char* elem = *(char**)(entries + (long long)slot * 0x10 + 8);  // src: GUESS (low)
     // vtbl slot 0x60 / 8 = 0x0C (vfC): the entry's virtual handler, called with this->index
     return (*(long long (**)(void*, unsigned int, void*))(*(char**)elem + 0x60))(elem, this->index, arg);
@@ -238,10 +237,11 @@ long long StructArrayImplementation__Object::InvokeEntry(void* key /* src: GUESS
 
 // sub_140c5fc80  name: StructArrayImplementation::Object::assign  // src: LE_MAP (?assign@Object@StructArrayImplementation@@UAEXPBDABVValue@hkDataObject@@@Z, matched by vtable slot 0x18 of StructArrayImplementation::Object)
 // sub_140c5fc80: index lookup via sub_140c5ec50 (FindKeyIndex), copy 16-byte arg to stack, dispatch to sub_140c62bd0 (DispatchValue) through table entry.
+// body: MUDCRAB (bshavok/StructArrayImplementation_c5fc80.cpp)
 long long StructArrayImplementation__Object::SetValueByKey(long long key /* src: GUESS (low) */, Opaque_140c5fc80_value* value /* src: GUESS (low) */) {
     SKD_FN(140c5fc80);
     int idx = this->impl->_findOrAdd((void*)key);  // src: GUESS (low)
-    __m128i v = _mm_loadu_si128((const __m128i*)value);  // src: GUESS (medium)  16-byte copy of the argument, passed by address below
+    __m128 v = _mm_loadu_ps((const float*)value);  // src: GUESS (medium)  16-byte copy of the argument, passed by address below
     unsigned int n = this->index;  // src: GUESS (medium)
     StructArrayImplementation* o = this->impl;  // src: GUESS (medium)
     long long i = idx;  // src: GUESS (medium)

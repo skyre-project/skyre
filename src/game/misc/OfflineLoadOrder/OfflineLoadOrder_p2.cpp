@@ -151,6 +151,7 @@ void OfflineLoadOrder::ToggleSelectedModEnabled() {
 
 // sub_1415df6a0  name: OfflineLoadOrder::ToggleSelectedMod  // src: GUESS (confidence: medium) (picks "EnableMod"/"DisableMod" from the entry's flag, interns it, then fires menu/UI handler calls a)
 // sub_1415df6a0: enable/disable mod dispatch with tail vfunc call at vtbl+0xb0.
+// body: MUDCRAB (skyrim/interface/OfflineLoadOrder.cpp)
 unsigned long long OfflineLoadOrder::ToggleSelectedMod() {
     SKD_FN(1415df6a0);
     LoadOrderBox* owner = this->loadOrderBox;  // src: GUESS (low)
@@ -158,9 +159,7 @@ unsigned long long OfflineLoadOrder::ToggleSelectedMod() {
     Struct_1415df6a0* entry = (Struct_1415df6a0*)*(char**)((char*)owner->entries.data + 8 * (unsigned long long)index);  // src: GUESS (medium)
     if (entry) {
         if (index) {
-            const char* modAction = "DisableMod";  // src: GUESS (medium)
-            if (!((Struct_1415df6a0_unkA0*)entry->unkA0)->unkE1)
-                modAction = "EnableMod";
+            const char* modAction = !((Struct_1415df6a0_unkA0*)entry->unkA0)->unkE1 ? "EnableMod" : "DisableMod";  // src: GUESS (medium)
             unsigned long long* strKey = StringInternMap_GetOrInsert(modAction);  // src: GUESS (medium)
             sub_1415e5c60((Struct_1415e56b0*)this->unk58, 3, (const char*)strKey);  // LoadOrder::SetModEntryText
             sub_1415e5b00((char*)this->unk58, 2);  // MenuLayout_ClearChildFlag0x800

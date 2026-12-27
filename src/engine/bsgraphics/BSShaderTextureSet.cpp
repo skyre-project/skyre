@@ -118,15 +118,13 @@ void BSShaderTextureSet::SaveBinary(NiStream* stream) {
     // notify the output stream's counter with the (count, stride) pair
     *(int*)&binStream->_absoluteCurrentPos += ((int (*)(void*, int*, int, int*, int))(binStream->_writeFn))(binStream, &elemCount, 4, &stride, 1);
     char* entry = (char*)this + 0x10;  // src: GUESS (medium)
-    long long lastResult;  // src: GUESS (low)
     int remaining = 9;  // src: GUESS (medium)
     // NiStream::SaveCString for each of the 9 stored entries
     do {
-        lastResult = stream->SaveCString((const char*)*(void**)entry);  // src: GUESS (low)
+        stream->SaveCString((const char*)*(void**)entry);
         entry += 8;
         --remaining;
     } while (remaining);
-    return;  // src: GUESS (low)
 }
 
 // sub_14153b3d0  name: BSShaderTextureSet::SetTexture  // src: COMMONLIB (vtable slot 0x26: void SetTexture(Texture a_texture, NiSourceTexture* a_srcTexture) override)

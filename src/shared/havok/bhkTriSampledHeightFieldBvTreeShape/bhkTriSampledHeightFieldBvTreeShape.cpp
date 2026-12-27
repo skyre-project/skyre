@@ -398,13 +398,19 @@ void** bhkTriSampledHeightFieldBvTreeShape::Init(void* src /* src: GUESS (medium
     return 0;
 }
 
+namespace {
+// the out-parameter that CreateCinfo takes by address; only its address is used
+struct CinfoFlag_1410939e0 {};
+}
+
 // sub_1410939e0  name: bhkTriSampledHeightFieldBvTreeShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-long long bhkTriSampledHeightFieldBvTreeShape::LoadBinary(BSStream* inRecord /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Obj10939e0.cpp)
+unsigned int bhkTriSampledHeightFieldBvTreeShape::LoadBinary(BSStream* inRecord /* src: GUESS (low) */) {
     SKD_FN(1410939e0);
-    char buf[0x10];  // src: GUESS (medium) scratch buffer passed to the vtable getter
-    long long ret = bhkBvTreeShape_LoadBinary(this, inRecord);  // src: GUESS (low)
+    CinfoFlag_1410939e0 flag;
+    unsigned int ret = (unsigned int)bhkBvTreeShape_LoadBinary(this, inRecord);  // src: GUESS (low)
     if (((char*)inRecord)[0x20d] != 1) {
-        Struct_1410939e0_record* record = (Struct_1410939e0_record*)this->CreateCinfo((bool*)buf);  // src: GUESS (medium)
+        Struct_1410939e0_record* record = (Struct_1410939e0_record*)this->CreateCinfo((bool*)&flag);  // src: GUESS (medium)
         record->unk10 = _byteswap_ulong(record->unk10);
         record->unk14 = _byteswap_ulong(record->unk14);
         record->unk18 = _byteswap_ulong(record->unk18);
@@ -421,12 +427,11 @@ long long bhkTriSampledHeightFieldBvTreeShape::LoadBinary(BSStream* inRecord /* 
 
 // sub_141093a70  name: bhkTriSampledHeightFieldBvTreeShape::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
 // sub_141093a70: vtable +0x178 fetch, optional BE->LE dword swap of 8 fields, call sub_14108a040, swap again.
-__int64 bhkTriSampledHeightFieldBvTreeShape::LoadWithEndianSwap(NiStream* streamInfo /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Obj1093a70.cpp)
+void bhkTriSampledHeightFieldBvTreeShape::LoadWithEndianSwap(NiStream* streamInfo /* src: GUESS (low) */) {
     SKD_FN(141093a70);
     char scratch;  // src: GUESS (low) -- out-buffer passed to the slot-0x2F getter
     Struct_1410939e0_record* fieldBlock = (Struct_1410939e0_record*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (medium)
-    Struct_1410939e0_record* fieldBlockSaved = fieldBlock;  // src: GUESS (medium) -- kept for the second swap pass
-    __int64 calleeResult;  // src: GUESS (medium) -- return value of the base-class call
     // flag byte at +0x20C == 1 means no swap is needed (same endianness)
     if (streamInfo->saveLittleEndian != 1) {
         fieldBlock->unk10 = _byteswap_ulong(fieldBlock->unk10);
@@ -439,20 +444,18 @@ __int64 bhkTriSampledHeightFieldBvTreeShape::LoadWithEndianSwap(NiStream* stream
         fieldBlock->unk2C = _byteswap_ulong(fieldBlock->unk2C);
         fieldBlock->unk40 = 0;
     }
-    calleeResult = bhkBvTreeShape_SaveBinary(this, streamInfo);  // src: GUESS (low)
+    bhkBvTreeShape_SaveBinary(this, streamInfo);  // src: GUESS (low)
     if (streamInfo->saveLittleEndian != 1) {
-        fieldBlockSaved->unk10 = _byteswap_ulong(fieldBlockSaved->unk10);
-        fieldBlockSaved->unk14 = _byteswap_ulong(fieldBlockSaved->unk14);
-        fieldBlockSaved->unk18 = _byteswap_ulong(fieldBlockSaved->unk18);
-        fieldBlockSaved->unk1C = _byteswap_ulong(fieldBlockSaved->unk1C);
-        fieldBlockSaved->unk20 = _byteswap_ulong(fieldBlockSaved->unk20);
-        fieldBlockSaved->unk24 = _byteswap_ulong(fieldBlockSaved->unk24);
-        fieldBlockSaved->unk28 = _byteswap_ulong(fieldBlockSaved->unk28);
-        calleeResult = _byteswap_ulong(fieldBlockSaved->unk2C);
-        fieldBlockSaved->unk2C = calleeResult;
-        fieldBlockSaved->unk40 = 0;
+        fieldBlock->unk10 = _byteswap_ulong(fieldBlock->unk10);
+        fieldBlock->unk14 = _byteswap_ulong(fieldBlock->unk14);
+        fieldBlock->unk18 = _byteswap_ulong(fieldBlock->unk18);
+        fieldBlock->unk1C = _byteswap_ulong(fieldBlock->unk1C);
+        fieldBlock->unk20 = _byteswap_ulong(fieldBlock->unk20);
+        fieldBlock->unk24 = _byteswap_ulong(fieldBlock->unk24);
+        fieldBlock->unk28 = _byteswap_ulong(fieldBlock->unk28);
+        fieldBlock->unk2C = _byteswap_ulong(fieldBlock->unk2C);
+        fieldBlock->unk40 = 0;
     }
-    return calleeResult;  // src: GUESS (low)
 }
 
 // sub_141093470  name: bhkTriSampledHeightFieldBvTreeShape::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)

@@ -213,7 +213,7 @@ extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6
 extern "C" void* BGSAudio_GetSoundDescriptor_59a10(unsigned key);  // 140559a10
 extern "C" void* RTDynamicCast_a97da(void* obj, long a2, void* from, void* to, int a5);  // 1415a97da
 extern "C" long long BSTHashMap_u32_u64_insert_or_assign_7a850(void* tbl, int* key, long long* val, int* out);  // 14027a850
-extern "C" long long BSTScatterTable_Remove_7b300(void* tbl, int* key, long long* val);  // 14027b300
+extern "C" bool BSTScatterTable_Remove_7b300(void* tbl, int* key, long long* val);  // 14027b300
 extern "C" void* DAT_14207af18;
 extern "C" unsigned DAT_14207aefc;
 extern "C" void* DAT_14207af08;

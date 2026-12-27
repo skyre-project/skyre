@@ -205,7 +205,7 @@ extern "C" Struct_14084cb60* CombatMagicCasterScript_ctor(Struct_14084cb60* mem,
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 struct CII;
-extern "C" void* CombatInventoryItem_ctor_2cc90(CombatInventoryItem* self, void* src__p);  // 14082cc90
+extern "C" void* CombatInventoryItem_ctor_2cc90(CombatInventoryItem* self, void* src__p) throw(...);  // 14082cc90
 extern "C" char DAT_141948200[];
 extern "C" char DAT_14194a400[];
 extern "C" bool CombatInventoryItemMagic_CheckShouldEquip();  // 14082e880
@@ -1085,27 +1085,47 @@ long long CombatInventoryItemMagicT::CreateCaster_CombatInventoryItemMagic_Comba
     return 0;
 }
 
+namespace {
+// the 0x50-byte item copy Clone makes: base copy, Magic vtable, the item's fields, then the final vtable
+struct CopyItem14083edb0 {
+    void* vftable;                  // 00
+    unsigned char _pad_08[0x28];
+    unsigned int minRange;          // 30
+    unsigned int maxRange;          // 34
+    unsigned int tacticalDuration;  // 38
+    unsigned int power;             // 3C
+    unsigned int currentAV;         // 40
+    unsigned char _pad_44[0x4];
+    unsigned long long effect;      // 48
+
+    // storage comes from the process allocator, after its one-time setup
+    static void* operator new(size_t size) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+
+    explicit CopyItem14083edb0(CII* src) {
+        Struct_14083ca40_srcBytes* srcBytes = (Struct_14083ca40_srcBytes*)src;  // byte view of the source item for field copies
+        CombatInventoryItem_ctor_2cc90((CombatInventoryItem*)this, src);
+        *(void**)this = CombatInventoryItemMagic_vftable;
+        minRange = srcBytes->unk30;
+        maxRange = srcBytes->unk34;
+        tacticalDuration = srcBytes->unk38;
+        power = srcBytes->unk3C;
+        currentAV = srcBytes->unk40;
+        effect = srcBytes->unk48;
+        *(void**)this = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterReanimate_vftable;
+    }
+};
+}
+
 // sub_14083edb0  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterReanimate>::Clone  // src: LE_MAP (?Clone@?$CombatInventoryItemMagicT@VCombatInventoryItemMagic@@VCombatMagicCasterReanimate@@@@UBEPAV1@XZ, matched by vtable slot 0xd of ?$CombatInventoryItemMagicT@VCombatInventoryItemMagic@@VCombatMagicCasterReanimate@@)
 // Allocates a 0x50-byte CombatInventoryItemMagicT copy of a CII source item (returns null on failure).
+// body: MUDCRAB (leaves/EhCreateCopyDerived1.cpp)
 CombatInventoryItemMagicT* CombatInventoryItemMagicT::Clone_CombatInventoryItemMagic_CombatMagicCasterReanimate() {
     SKD_FN(14083edb0);
-    CII* src /* src: GUESS (medium) */ = (CII*)this;
-    Struct_14083ca40_srcBytes* srcBytes = (Struct_14083ca40_srcBytes*)src;  // src: GUESS (medium) byte view of the source item for field copies
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    CombatInventoryItemMagicT* copy = (CombatInventoryItemMagicT*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (medium) new item storage
-    if (!copy)
-        return nullptr;
-    CombatInventoryItem_ctor_2cc90((CombatInventoryItem*)copy, src);  // src: GUESS (low)
-    (*(void**)(copy)) = CombatInventoryItemMagic_vftable;
-    *(unsigned int*)&copy->minRange = srcBytes->unk30;
-    *(unsigned int*)&copy->maxRange = srcBytes->unk34;
-    *(unsigned int*)&copy->tacticalDuration = srcBytes->unk38;
-    *(unsigned int*)&copy->power = srcBytes->unk3C;
-    *(unsigned int*)&copy->currentAV = srcBytes->unk40;
-    *(unsigned long long*)&copy->effect = srcBytes->unk48;
-    (*(void**)(copy)) = CombatInventoryItemMagicT_CombatInventoryItemMagic_CombatMagicCasterReanimate_vftable;  // final vtable set after field copy
-    return copy;  // src: GUESS (low)
+    return (CombatInventoryItemMagicT*)new CopyItem14083edb0((CII*)this);
 }
 
 // sub_14083ee70  name: CombatInventoryItemMagicT<CombatInventoryItemMagic,CombatMagicCasterReanimate>::CheckShouldEquip  // src: LE_MAP (by vtable slot, confidence: high: slot 0xf of CombatInventoryItem; 18 of 18 other functions with a known name in this slot have it; the LE vtable of the class too)

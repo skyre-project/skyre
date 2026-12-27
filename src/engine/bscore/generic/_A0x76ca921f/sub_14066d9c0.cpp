@@ -6,7 +6,8 @@ extern "C" void BSTHashMap_dtor_2bf20(void*);  // 14062bf20
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141915850[];
 
-extern "C" _A0x76ca921f__BountyToMiscStatHandler* sub_14066d9c0(_A0x76ca921f__BountyToMiscStatHandler* self /* src: GUESS (high) */, unsigned char flags /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/Obj66d9c0.cpp)
+extern "C" _A0x76ca921f__BountyToMiscStatHandler* sub_14066d9c0(_A0x76ca921f__BountyToMiscStatHandler* self /* src: GUESS (high) */, unsigned int flags /* src: GUESS (high) */) {
     BSTHashMap_dtor_2bf20(&self->unk10);
     *(void**)self = BSTEventSink_Bounty_Event_vftable;
     // bit0 of the deleting-dtor flags means free the 0x38-byte block

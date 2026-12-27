@@ -115,7 +115,7 @@ static_assert(sizeof(Struct_140ff7790_stateEntry) == 0x68, "Struct_140ff7790_sta
 extern "C" void BSTArray_SetSize_f99b0(void*, int);  // 140ff99b0
 extern "C" char* BSTArrayHeapAllocator_ctor(void*);
 extern "C" char* BSTArrayBase_ctor(void*);
-extern "C" void BSTArrayHeapAllocator_dtor(void*);
+extern "C" void BSTArrayHeapAllocator_dtor(void*) throw(...);
 extern "C" void sub_140ff98d0(void*);
 extern "C" void sub_140ff9870(void*);
 extern "C" void* NiPlane_ctor_f7430(void*);
@@ -205,8 +205,8 @@ struct Obj {
     }
 };
 }
-extern "C" void BSTArrayHeapAllocator_Deallocate(void*);
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);
+extern "C" void BSTArrayHeapAllocator_Deallocate(void*) throw(...);
+extern "C" void BSTArrayBase_dtor_e0ca0(void*) throw(...);
 // 140ce0f30
 namespace {
 struct Arr19 {
@@ -688,11 +688,14 @@ void* BSCompoundFrustum::Construct_140ff70f0() {
     return new (self) Obj();
 }
 
+
+
 // sub_140ff72a0  name: BSCompoundFrustum::~BSCompoundFrustum  // src: FO4_PDB (order: between 140ff70f0 and 140ff74e0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 135, here 166)
 // sub_140ff72a0 -- dtor of a pair of BSTArrays (@0 and @0x18, element count dword at +0x10 of each): the body clears both
 // (sub_140ce0ed0 frees the storage), then the members are destroyed in reverse order (clear, count dtor sub_140ce0ca0,
 // base dtor sub_140ce0f30).
-void BSCompoundFrustum::Destruct_140ff72a0() {
+// body: MUDCRAB (gamebryo/nimain/BSCompoundFrustum_ff72a0.cpp)
+void BSCompoundFrustum::Destruct_140ff72a0() noexcept {
     SKD_FN(140ff72a0);
     Pair19* pair /* src: GUESS (high) */ = (Pair19*)this;
     pair->~Pair19();

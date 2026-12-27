@@ -1140,11 +1140,26 @@ void TaskQueueInterface::QueueAddRipple(float ripple /* src: GUESS (low) */, flo
     TaskQueueInterface_TryQueueTask(taskQueue, event);
 }
 
+namespace {
+// the task record for clearing a shader reference effect: 0x78 bytes on the stack, like the original's record
+struct ClearEffectArgs_1406690a0 {
+    int a;                        // 00
+    unsigned char _pad_4[0x4];    // 04
+    int c;                        // 08
+    unsigned char _pad_C[0x4];    // 0C
+    long long e;                  // 10
+    long long f;                  // 18
+    void* root;                   // 20: the AddRef'd attach root
+    unsigned char _pad_28[0x50];  // 28
+};
+}
+
 // sub_1406690a0  name: TaskQueueInterface::QueueClearShaderReferenceEffect  // src: LE_MAP (?QueueClearShaderReferenceEffect@TaskQueueInterface@@QAEXPAVShaderReferenceEffect@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 5.3)
+// body: MUDCRAB (unmapped/support/Obj6690a0.cpp)
 void TaskQueueInterface::QueueClearShaderReferenceEffect(ShaderReferenceEffect* effect /* src: GUESS (high) */) {
     SKD_FN(1406690a0);
     char* task /* src: GUESS (low) */ = (char*)this;
-    Args args;  // src: GUESS (medium)
+    ClearEffectArgs_1406690a0 args;  // src: GUESS (medium)
     args.c = effect->target;
     args.e = (long long)effect->effectShaderData;
     args.f = (long long)effect->effectData;

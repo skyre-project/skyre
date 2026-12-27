@@ -888,6 +888,7 @@ unsigned int MovementAgentActorAvoider::LoadGame(PathingStreamLoadGame* other /*
 
 // sub_14121ef10  name: MovementAgentActorAvoider::IsActorOverlappingPath  // src: FO4_PDB (order: between 14121e500 and 14121f030; position, no other candidate close, 2 direct neighbours paired; FO4 size 439, here 272)
 // sub_14121ef10: queries a1+0x38 vtable for a hit; compares squared distance to a2 against a threshold from a1+0x10.
+// body: MUDCRAB (unmapped/support/MovementAgentActorAvoider_121ef10.cpp)
 bool MovementAgentActorAvoider::IsActorOverlappingPath(float* point /* src: GUESS (medium) */) {
     SKD_FN(14121ef10);
     float pos[3];  // src: GUESS (low) copy of point
@@ -908,16 +909,14 @@ bool MovementAgentActorAvoider::IsActorOverlappingPath(float* point /* src: GUES
             char* hitVtbl = (char*)hitObj->unk00;  // src: GUESS (low) vtable of hit object
             hitDist = 0.0f;
             if (((unsigned char (*)(void*, float*, float*, float*, void*))((const IMovementQueryPathFollowing_vtbl*)hitVtbl)->FindClosestPointOnPath)(hitObj, point, &hitDist, pos, offset)) {
-                float dy = pos[1] - point[1];  // src: GUESS (medium) delta y
                 float dx = pos[0] - point[0];  // src: GUESS (medium) delta x
+                float dy = pos[1] - point[1];  // src: GUESS (medium) delta y
                 float dz = pos[2] - point[2];  // src: GUESS (medium) delta z
                 distSqLimit = ((dy * dy) + (dx * dx)) + (dz * dz);
             }
         }
     }
-    void* subObj = (void*)this->movementState;  // src: GUESS (low) sub-object at unk10
-    float speed = ((IMovementState*)subObj)->DoGetMovementWidth();  // src: GUESS (low) value from subObj query
-    float reach = (speed * kFloat_0p5_copy3) + point[0xC];  // src: GUESS (low) scaled reach plus point offset
+    float reach = ((IMovementState*)this->movementState)->DoGetMovementWidth() * kFloat_0p5_copy3 + point[0xC];  // src: GUESS (low) scaled reach plus point offset
     return (reach * reach) > distSqLimit;
 }
 

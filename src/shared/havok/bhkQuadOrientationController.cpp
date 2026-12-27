@@ -271,8 +271,8 @@ extern "C" char vtbl_141a92d68[];
 extern "C" char DAT_1419ba670[];
 extern "C" char DAT_141b5be28[];
 extern "C" char DAT_141b5be50[];
-extern "C" void bhkICharOrientationController_dtor(void** a);  // 1410687d0
-extern "C" void crt_global_delete(void* p, unsigned long long size);  // 141177a80
+extern "C" void bhkICharOrientationController_dtor(void** a) throw(...);  // 1410687d0
+extern "C" void crt_global_delete(void* p, unsigned long long size) throw(...);  // 141177a80
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void bhkQuadOrientationController_FindSupportPoint(bhkQuadOrientationController* a1, bhkCharacterController* a2, int idx, void* out);
@@ -480,18 +480,21 @@ void bhkQuadOrientationController::ApplyRotationForBumpedCharacterImpl(char* axi
 // sub_1410ca420  name: bhkQuadOrientationController::IsContactPointTooHighImpl  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of bhkICharOrientationController; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_1410ca420: a5 indexes 16-byte entries at a1 (float at +0x18); d = a4 - entry + *(float*)(a2+0x30c).
 // d <= 0 -> 0; d > a3 -> 1; otherwise *a6 = 1 and 0.
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
-// virtual: its callers may test eax). The value in al is unchanged.
-unsigned int bhkQuadOrientationController::IsContactPointTooHighImpl(bhkCharRigidBodyController* self /* src: GUESS (medium) */, float threshold /* src: GUESS (medium) */, float value /* src: GUESS (medium) */, int index /* src: GUESS (high) */, unsigned char* outFlag /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/FreeFunction_10ca420.cpp)
+bool bhkQuadOrientationController::IsContactPointTooHighImpl(bhkCharRigidBodyController* self /* src: GUESS (medium) */, float threshold /* src: GUESS (medium) */, float value /* src: GUESS (medium) */, int index /* src: GUESS (high) */, unsigned char* outFlag /* src: GUESS (medium) */) {
     SKD_FN(1410ca420);
-    // +0x30C is not a member of the inferred layout, so it stays a raw float read.
-    float d = (value - ((Struct_1410ca420_this_el*)((Struct_1410ca420_this_h*)this)->unk18)[(long long)index].unk00) + self->stepHeight;  // src: GUESS (medium)
+    // byte offset: the entry stride is 16 and the array starts at this+0x18
+    unsigned char* entries = ((Struct_1410ca420_this_h*)this)->unk18;
+    float entry = ((Struct_1410ca420_this_el*)(entries + (long long)index * sizeof(Struct_1410ca420_this_el)))->unk00;
+    float d = (value - entry) + self->stepHeight;  // src: GUESS (medium)
+    bool result = false;
     if (d > 0.0f) {
         if (d > threshold)
-            return 1;
-        *outFlag = 1;
+            result = true;
+        else
+            *outFlag = 1;
     }
-    return 0;
+    return result;
 }
 
 // sub_1410ca460  name: bhkQuadOrientationController::CalculatePitchAndRollImpl  // src: LE_MAP (?CalculatePitchAndRollImpl@bhkQuadOrientationController@@EAEXAAVbhkCharacterController@@@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
@@ -615,26 +618,41 @@ char bhkQuadOrientationController::FindSupportPoint(bhkCharacterController* cont
     return result;
 }
 
+namespace {
+// the vptr is reset when the destructor chain starts; leaving the scope runs the base destructor
+struct QuadOrientationDtor1410ca9c0 {
+    void** self;
+    explicit QuadOrientationDtor1410ca9c0(void** obj) : self(obj) {
+        *self = vtbl_141a92d08;
+    }
+    ~QuadOrientationDtor1410ca9c0() throw(...) {
+        bhkICharOrientationController_dtor(self);
+    }
+};
+}
+
 // sub_1410ca9c0  name: bhkQuadOrientationController::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of bhkICharOrientationController; 2 of 2 other functions with a known name in this slot have it; the LE vtable of the class too)
 // sub_1410ca9c0: scalar deleting destructor of the 0x60-byte object (vptr vtbl_141a92d08):
 // reset vptr, run base dtor sub_1410687d0, then if (flags & 1) free: flags & 4 -> sized delete (sub_141177a80(p, 0x60)),
 // else MemoryManager::Free (sub_140cde6a0(mm, p, true)).
-bhkQuadOrientationController* bhkQuadOrientationController::DeletingDtor(unsigned flags /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/Obj10ca9c0.cpp)
+bhkQuadOrientationController* bhkQuadOrientationController::DeletingDtor(unsigned flags /* src: GUESS (high) */) noexcept {
     SKD_FN(1410ca9c0);
-    // the vptr is reset before the base destructor runs
-    *((void**)this) = vtbl_141a92d08;
-    bhkICharOrientationController_dtor((void**)this);  // src: GUESS (low)
+    {
+        // the base destructor runs when this scope ends, after the vptr is reset
+        QuadOrientationDtor1410ca9c0 dtor((void**)this);
+    }
     if ((flags & 1) == 0)
         return this;  // src: GUESS (low)
     // bit 2 selects the sized delete path for the fixed 0x60-byte size
-    if ((flags & 4) != 0) {
-        crt_global_delete(this, 0x60);  // src: GUESS (low)
+    if ((flags & 4) == 0) {
+        // lazily initialise the memory manager's once-guard before freeing
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(this, true);  // src: GUESS (low)
         return this;  // src: GUESS (low)
     }
-    // lazily initialise the memory manager's once-guard before freeing
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(this, true);  // src: GUESS (low)
+    crt_global_delete(this, 0x60);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }
 

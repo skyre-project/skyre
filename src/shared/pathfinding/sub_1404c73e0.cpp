@@ -27,7 +27,8 @@ struct Map {
 };
 }
 extern "C" void BSTScatterTable_Resize_c7e30(void*);  // 1404c7e30
-extern "C" unsigned int sub_1404c73e0(
+// body: MUDCRAB (gamebryo/nimain/Owner4c73e0.cpp)
+extern "C" bool sub_1404c73e0(
     Map* map /* src: GUESS (medium) */,
     const u64* key /* src: GUESS (medium) */,
     const Val* val /* src: GUESS (medium) */) {
@@ -42,13 +43,13 @@ extern "C" unsigned int sub_1404c73e0(
             if (!bucket->next) {
                 new (bucket) Entry(*key, *val, map->sentinel);
                 --map->free;
-                return (bool)(true);
+                return true;
             }
             Entry* cur = bucket;  // src: GUESS (medium)
             do {
-                if (cur->key == (const unsigned long long)(*key)) {
+                if (cur->key == *key) {
                     cur->val = *val;
-                    return (bool)(true);
+                    return true;
                 }
                 cur = cur->next;
             } while (cur != map->sentinel);
@@ -75,7 +76,7 @@ extern "C" unsigned int sub_1404c73e0(
                     prev->next = freeSlot;
                     new (bucket) Entry(*key, *val, map->sentinel);
                 }
-                return (bool)(true);
+                return true;
             }
         }
         BSTScatterTable_Resize_c7e30(map);

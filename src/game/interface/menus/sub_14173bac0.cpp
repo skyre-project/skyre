@@ -18,6 +18,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
+// body: MUDCRAB (bscore/PairArray_173b9d0.cpp)
 extern "C" void sub_14173bac0() {
     try {
         if (g_EventRegistry_Reinit_BSTArrayHeapAllocator) {
@@ -25,7 +26,7 @@ extern "C" void sub_14173bac0() {
             if (entryCount) {
                 // Each entry is 0x10 bytes; the object pointer sits at offset 8.
                 char* entry = (char*)((Struct_14173bac0_DAT_14369ad58*)g_EventRegistry_Reinit_BSTArrayHeapAllocator)->unk08;  // src: GUESS (medium)
-                unsigned remaining = entryCount;  // src: GUESS (high)
+                unsigned long long remaining = entryCount;  // src: GUESS (high)
                 do {
                     if (*(void**)entry)
                         SharedPtrControlBlock_Decref(*(void**)entry);

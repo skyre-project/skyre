@@ -29,7 +29,7 @@ struct bhkOnExitCallback : public bhkTaskletManagerCallback {
     // flat union member was: const bhkOnExitCallback_vtbl* vtbl;           // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void operator()();                       // sub_1410487f0
+    __declspec(noinline) void operator()();             // sub_1410487f0
     SKD_METHOD bhkOnExitCallback* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1410488a0
 };
 

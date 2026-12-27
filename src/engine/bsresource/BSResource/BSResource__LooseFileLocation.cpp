@@ -170,6 +170,7 @@ long long BSResource__LooseFileLocation::OpenStreamFromPath(const char* path, lo
 // sub_140ed4bb0 -- BSResource path-prefix resolve: when the object is enabled (+0x1c), split `path` with
 // sub_140ed7070 into a leading part (copied NUL-terminated into a 260-char buffer) and the remainder, then
 // forward both strings plus (ctxA, ctxB, flagC) to sub_140ed44c0. Returns 8 when the object is disabled.
+// body: MUDCRAB (unmapped/support/LooseFileLocation_ed4bb0.cpp)
 int BSResource__LooseFileLocation::ResolvePathPrefix(char* path /* src: GUESS (medium) */, void* ctxA /* src: GUESS (low) */, void* ctxB /* src: GUESS (low) */, bool flagC /* src: GUESS (low) */) {
     SKD_FN(140ed4bb0);
     struct {
@@ -183,18 +184,17 @@ int BSResource__LooseFileLocation::ResolvePathPrefix(char* path /* src: GUESS (m
         l.prefixEnd = path;
         l.remainderStart = path;
         BSResource_TranslatedPath_TranslatePath(path, l.Source, (const char**)&l.prefixEnd, (const char**)&l.remainderStart);
-        char* cursor = l.prefixEnd;  // src: GUESS (low) working copy of the prefix end
-        if (l.prefixEnd != path) {
-            l.Source[l.prefixEnd - path] = 0;
+        const size_t dirLen = (size_t)(l.prefixEnd - path);
+        if (dirLen != 0) {
+            l.Source[dirLen] = 0;
             strcpy_s(l.Destination, 0x104, l.Source);
-            cursor = l.prefixEnd;
         } else {
             l.Destination[0] = 0;
         }
-        if (l.remainderStart == cursor)
-            l.Remainder[0] = 0;
+        if (l.remainderStart != l.prefixEnd)
+            strcpy_s(l.Remainder, 0x104, l.prefixEnd);
         else
-            strcpy_s(l.Remainder, 0x104, cursor);
+            l.Remainder[0] = 0;
         return this->OpenAsyncStream(l.Destination, l.Remainder, ctxA, (void**)ctxB, flagC);
     }
     return 8;

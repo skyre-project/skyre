@@ -101,7 +101,7 @@ struct NiFloatData : public NiObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiFloatData* Construct();                // sub_1402a8ab0
     SKD_METHOD NiFloatData* DeletingDtor(unsigned int a2);       // sub_1402a8db0
-    SKD_METHOD long long SaveBinary_140f60a80(NiStream* stream); // sub_140f60a80
+    SKD_METHOD void SaveBinary_140f60a80(NiStream& stream); // sub_140f60a80
     SKD_METHOD void Destruct();                         // sub_140f60ca0
     SKD_METHOD void ReplaceAnim(NiFloatKey* pkKeys /* name src: FO4_PDB */, int uiNumKeys /* name src: FO4_PDB */, int eType /* name src: FO4_PDB */); // sub_140f60d00
     static SKD_METHOD NiFloatData* CreateObject();      // sub_140f60be0

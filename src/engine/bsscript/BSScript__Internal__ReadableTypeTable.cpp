@@ -9,26 +9,12 @@
 #include <new>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1414ab970_block_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
-struct Struct_1414ab970_block_b {
-    char* unk00;  // 00
-};
-}
 struct ScrapHeap;
-namespace {
-// Struct_1414ab970_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414ab970_block {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1414ab970_block) == 0x10, "Struct_1414ab970_block layout");
-}
 namespace {
 }
 typedef unsigned long long u64;
-extern "C" void BSScrapHashMap_Clear_ae460(void* p);
-extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p);
+extern "C" void BSScrapHashMap_Clear_ae460(void* p) throw(...);
+extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p) throw(...);
 namespace {
 // Struct_1414ac250_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414ac250_unk00 {
@@ -178,21 +164,28 @@ struct Struct_1414ac200_slot {
 static_assert(sizeof(Struct_1414ac200_slot) == 0x8, "Struct_1414ac200_slot layout");
 }
 
+// A heap block whose destructor clears the embedded part and whose delete gives the block back to the heap named in front of it.
+struct Object_1414ab970 {
+    unsigned long long unk00;  // 00
+    unsigned char part[0x8];   // 08  src: SHAPE (embedded object: address only)
+    ~Object_1414ab970() throw(...) { BSScrapHashMap_Clear_ae460(&part); }
+    static void operator delete(void* block) {
+        void* head = (char*)block - 8;
+        ScrapHeap* heap = *(ScrapHeap**)head;
+        ScrapHeap_Deallocate(heap, head);
+    }
+};
+static_assert(sizeof(Object_1414ab970) == 0x10, "Object_1414ab970 layout");
+
 // sub_1414ab970  name: BSScript::Internal::ReadableTypeTable::~ReadableTypeTable  // src: FO4_PDB (order: between 1414ab950 and 1414ab9c0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 71, here 72)
 // sub_1414ab970: if *a1 is non-null, run the two release callees on its heap block, then clear *a1.
+// body: MUDCRAB (unmapped/support/Owner14ab970_14ab970.cpp)
 void BSScript__Internal__ReadableTypeTable::Destruct_1414ab970() {
     SKD_FN(1414ab970);
-    BSScript__Internal__ReadableTypeTable* slot /* src: GUESS (medium) */ = this;
-    try {
-        Struct_1414ab970_block* block = (Struct_1414ab970_block*)slot->saveTypeInfo;  // src: GUESS (medium) // non-null block pointer, payload at +8
-        if (block) {
-            BSScrapHashMap_Clear_ae460(&block->unk08);
-            // block-8 holds the heap pointer; the block header is passed as the free key
-            ScrapHeap_Deallocate((ScrapHeap*)((Struct_1414ab970_block_b*)block)[-1].unk00, (char*)&((Struct_1414ab970_block_b*)block)[-1].unk00);
-            slot->saveTypeInfo = 0;
-        }
-    } catch (...) {
-        throw;
+    Object_1414ab970* object = (Object_1414ab970*)saveTypeInfo;  // src: GUESS (medium) // non-null block pointer, payload at +8
+    if (object) {
+        delete object;
+        saveTypeInfo = 0;
     }
 }
 

@@ -291,21 +291,31 @@ unsigned int BSTCommonStaticMessageQueue::PushInternal(void** src /* src: GUESS 
     return (unsigned int)(unsigned char)((char)hasRoom);
 }
 
+namespace {
+// Counts the new entry and returns the next free slot of the kCapacity ring.
+__forceinline unsigned int AdvanceTail_140bc3ea0(unsigned int& count, unsigned int tail) {
+    unsigned int next = (tail + 1) % kCapacity;
+    ++count;
+    return next;
+}
+}
+
 // sub_140bc3ea0  name: BSTCommonStaticMessageQueue::PushInternal  // src: COMMONLIB (BSTCommonMessageQueue slot 5 PushInternal; class from RTTI BSTCommonStaticMessageQueue<BSTSmartPointer<BSAnimationGraphManager>,128>)
 // sub_140bc3ea0: appends a smart pointer to the 128-entry ring buffer (taking a reference); false when the queue is full.
 // Virtual (slot 5 of BSTCommonStaticMessageQueue<BSTSmartPointer<BSAnimationGraphManager>,128>, vtable 141a05820, and of
 // `anonymous namespace'::DeferredUpdate, vtable 141a05860); queues animation graph managers for the deferred animation update (actors every frame).
+// body: MUDCRAB (leaves/DataOperations.cpp)
 bool BSTCommonStaticMessageQueue::PushInternal_140bc3ea0(void* item__p) {
     SKD_FN(140bc3ea0);
     AnimationGraphQueue* self = (AnimationGraphQueue*)this;
     RefCounted* const* item = (RefCounted* const*)item__p;
-    bool hasRoom = self->count < kCapacity;
-    if (!hasRoom)
-        return false;
-    self->items[self->tail] = *item;
-    if (*item != nullptr)
-        _InterlockedIncrement(&(*item)->refCount);
-    ++self->count;
-    self->tail = (self->tail + 1) % kCapacity;
-    return hasRoom;
+    bool fits = self->count < kCapacity;
+    if (fits) {
+        self->items[self->tail] = *item;
+        if (*item != nullptr)
+            _InterlockedIncrement(&(*item)->refCount);
+        self->tail = AdvanceTail_140bc3ea0(self->count, self->tail);
+        return fits;
+    }
+    return false;
 }

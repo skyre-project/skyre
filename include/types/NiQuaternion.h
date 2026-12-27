@@ -34,7 +34,7 @@ struct NiQuaternion {
     SKD_METHOD int SaveBinary(NiStream* stream /* src: GUESS (medium) */); // sub_140ef9580
     SKD_METHOD void* sub_140ef96e0(void* out__p, float* rhs /* src: GUESS (medium) */); // sub_140ef96e0
     static SKD_METHOD char* Exp(char* q /* src: GUESS (high) */, const float* v /* src: GUESS (high) */); // sub_140f0a820
-    SKD_METHOD float* sub_140549fa0(float* rhs /* src: GUESS (high) */); // sub_140549fa0
+    SKD_METHOD float* sub_140549fa0(const NiQuaternion& rhs /* src: GUESS (high) */); // sub_140549fa0
 };
 
 static_assert(sizeof(NiQuaternion) == 0x10, "NiQuaternion layout");

@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <stddef.h>
+#include <memory>
 #include <new>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -56,7 +57,7 @@ struct Opaque_140590930_guardData;
 struct Opaque_140590c60_entry;
 extern "C" void MarketplaceContent_ctor_865d0(void* self, long long a2);  // 1405865d0
 extern "C" char DAT_1418f17f0[];
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
 namespace {
 // Drops one reference; runs the vtable destructor and then frees on last release.
 __forceinline void relRef(void* obj /* src: GUESS (high) */) {
@@ -102,7 +103,7 @@ struct PtrVec {
     void** end;
 };
 extern "C" long long vector_void_ptr_Emplace_reallocate(PtrVec* v, void* where, unsigned long long* val);  // 14011a950
-extern "C" void operator_delete_sized();  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" void sub_1415bb460(unsigned code, void* arg2, unsigned arg3);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn(void);
 namespace {
@@ -480,38 +481,45 @@ void MarketplaceContentCollection::DispatchContentEvent(char flag /* src: GUESS 
     }
 }
 
+namespace {
+// the shared pointer array at C8 (16-byte elements, element count at D8): clearing releases every element, then frees the block
+struct SharedArray_140590c60 {
+    std::shared_ptr<void>* data00;  // 00
+    unsigned int cap08;             // 08
+    unsigned int unk0C;             // 0C
+    unsigned int size10;            // 10
+    unsigned int unk14;             // 14
+
+    void Clear() {
+        if (auto* elem = data00) {
+            const unsigned int count = size10;
+            for (unsigned int i = 0; i < count; ++i)
+                elem[i].~shared_ptr<void>();
+            BSTArrayHeapAllocator_Deallocate((void**)this);
+            size10 = 0;
+        }
+    }
+};
+
+// the two shared pointers at A8 and B8
+struct SharedPtrPair_140590c60 {
+    std::shared_ptr<void> ptrA8;  // A8
+    std::shared_ptr<void> ptrB8;  // B8
+};
+}
+
 // sub_140590c60  name: MarketplaceContentCollection::~MarketplaceContentCollection  // src: GUESS (confidence: high) (resets vtable, releases refcounted entry array, calls base dtor sub_140586790, frees self when flag )
-MarketplaceContentCollection* MarketplaceContentCollection::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Derived_590c60.cpp)
+MarketplaceContentCollection* MarketplaceContentCollection::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) noexcept {
     SKD_FN(140590c60);
     (*(void**)this) = MarketplaceContentCollection_vftable;
-    Struct_140590c60_entries* entries = (Struct_140590c60_entries*)(*(uint64_t*)this->unkC8);  // src: GUESS (low)
-    if (entries) {
-        unsigned count = this->unkD8;  // src: GUESS (medium)
-        if (count) {
-            char** cursor = (char**)&entries->unk08;  // src: GUESS (low)
-            do {
-                Opaque_140590c60_entry* entry = (Opaque_140590c60_entry*)*cursor;  // src: GUESS (low)
-                if (entry)
-                    relRef_140590c60((char*)entry);
-                cursor += 2;
-            } while (--count);
-        }
-        BSTArrayHeapAllocator_Deallocate((void**)this->unkC8);
-        this->unkD8 = 0;
-    }
-    this->unkA8 = 0;
-    Opaque_1405900b0_oldB0* refB0 = (Opaque_1405900b0_oldB0*)this->unkB0;  // src: GUESS (low)
-    this->unkB0 = 0;
-    if (refB0)
-        relRef_140590c60((char*)refB0);
-    this->unkB8 = 0;
-    Opaque_1405900b0_oldC0* refC0 = (Opaque_1405900b0_oldC0*)this->unkC0;  // src: GUESS (low)
-    this->unkC0 = 0;
-    if (refC0)
-        relRef_140590c60((char*)refC0);
+    ((SharedArray_140590c60*)&this->unkC8)->Clear();
+    SharedPtrPair_140590c60* ptrs = (SharedPtrPair_140590c60*)&this->unkA8;
+    ptrs->ptrA8.reset();
+    ptrs->ptrB8.reset();
     ((MarketplaceContent*)this)->Destruct();
     if ((freeMemory & 1) != 0)
-        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0xf8);
+        operator_delete_sized(this, 0xf8);
     return this;
 }
 

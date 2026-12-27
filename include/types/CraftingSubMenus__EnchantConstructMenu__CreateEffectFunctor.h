@@ -43,7 +43,7 @@ struct CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor : public Magi
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** UIMenu();                         // sub_14091c470
     SKD_METHOD int Visit(Effect* effect /* src: GUESS (medium) */); // sub_14091c9f0
-    SKD_METHOD CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor* Destruct_14091d490(char flags /* src: GUESS (high) */); // sub_14091d490
+    SKD_METHOD CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor* Destruct_14091d490(unsigned int flags /* src: GUESS (high) */) noexcept; // sub_14091d490
 };
 
 static_assert(sizeof(CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor) == 0x58, "CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor layout");

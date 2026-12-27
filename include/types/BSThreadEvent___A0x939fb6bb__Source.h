@@ -17,7 +17,7 @@ struct BSThreadEvent___A0x939fb6bb__Source {
     clib::BSTArray<void> unk08;               // 08  BSTArray<void>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BSThreadEvent___A0x939fb6bb__Source* sub_140ceb620(char flags /* src: GUESS (high) */); // sub_140ceb620
+    SKD_METHOD BSThreadEvent___A0x939fb6bb__Source* sub_140ceb620(unsigned int flags /* src: GUESS (high) */); // sub_140ceb620
 };
 
 static_assert(sizeof(BSThreadEvent___A0x939fb6bb__Source) == 0x20, "BSThreadEvent___A0x939fb6bb__Source layout");

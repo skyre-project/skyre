@@ -357,18 +357,42 @@ float NiTCBPosKey::ComputeMaxCurvature(const char* keys /* src: GUESS (medium) *
     return maxCurvature;
 }
 
+namespace {
+// three floats of one vector inside a key
+struct Vec3_140f953c0 {
+    float x, y, z;
+};
+// key layout read by sub_140f953c0 (byte offsets from the key start)
+struct Key_140f953c0 {
+    float time;                // 00
+    Vec3_140f953c0 origin;     // 04
+    Vec3_140f953c0 incoming;   // 10
+    Vec3_140f953c0 outgoing;   // 1C
+    Vec3_140f953c0 linear;     // 28
+    Vec3_140f953c0 quadratic;  // 34
+    Vec3_140f953c0 cubic;      // 40
+};
+static_assert(sizeof(Key_140f953c0) == 0x4C, "Key_140f953c0 size");
+}
+
 // sub_140f953c0  name: NiTCBPosKey::Interpolate  // src: FO4_PDB (?Interpolate@NiTCBPosKey@@KAXMPEBVNiAnimationKey@@0PEAX@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 8.7 above the next one)
 // sub_140f953c0: NiTCBPosKey interpolate (key table DAT_14331e040[pos * 6 + TCB]): cubic from the first key
-// (A +0x34, B +0x40, DD +0x28, position +4). Retail: xmm0 = t, rdx = key0, r8 = key1 (unused), r9 = out.
+// (cubic +0x40, quadratic +0x34, linear +0x28, origin +4). Retail: xmm0 = t, rdx = key0, r8 = key1 (unused), r9 = out.
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_f953c0.cpp)
 void NiTCBPosKey::Interpolate(float t, const float* k0, const float* /*k1*/, float* out) {
     SKD_FN(140f953c0);
-    float x = ((t * k0[0x10] + k0[0xd]) * t + k0[0xa]) * t + k0[1];
-    float y = ((t * k0[0x11] + k0[0xe]) * t + k0[0xb]) * t + k0[2];
-    float z = ((t * k0[0x12] + k0[0xf]) * t + k0[0xc]) * t + k0[3];
+    const Key_140f953c0* key = (const Key_140f953c0*)k0;
+    const Vec3_140f953c0& a = key->cubic;
+    const Vec3_140f953c0& b = key->quadratic;
+    const Vec3_140f953c0& c = key->linear;
+    const Vec3_140f953c0& d = key->origin;
+    const float x = ((t * a.x + b.x) * t + c.x) * t + d.x;
+    const float y = ((t * a.y + b.y) * t + c.y) * t + d.y;
+    const float z = ((t * a.z + b.z) * t + c.z) * t + d.z;
+    out[2] = z;
     out[0] = x;
     out[1] = y;
-    out[2] = z;
 }
 
 // sub_140f95440  name: NiTCBPosKey::InterpolateD1  // src: LE_MAP (?InterpolateD1@NiTCBPosKey@@KAXMPBVNiAnimationKey@@0PAX@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

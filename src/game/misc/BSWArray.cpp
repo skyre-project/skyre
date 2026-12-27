@@ -11,8 +11,8 @@ extern "C" void NiIntegersExtraData_RegisterStreamables();  // 140f12660
 extern "C" void NiExtraData_SetName(char* a);  // 140ef9b50
 extern "C" char DAT_141a72bd0[];
 extern "C" char DAT_14332fee0[];
-extern "C" void crt_NiFree(char* a);  // 140eaca30
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void crt_NiFree(char* a) throw(...);  // 140eaca30
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" char DAT_141a4dc10[];
 struct NiExtraData;
 struct NiObjectNET;
@@ -70,21 +70,33 @@ BSWArray* BSWArray::Construct_141002110(unsigned int capacity /* src: GUESS (low
     return this;  // src: GUESS (low)
 }
 
+namespace {
+// the base-class destructor, run last: releases the base part of the object
+struct DtorBase_141002330 {
+    ~DtorBase_141002330() {
+        ((BSWArray*)this)->Destruct_140ef9b00();
+    }
+};
+// the body of the destructor: vtable set, free the float buffer, clear it, then the base destructor runs
+struct DtorBody_141002330 : DtorBase_141002330 {
+    ~DtorBody_141002330() {
+        BSWArray* self = (BSWArray*)this;
+        *((void**)self) = NiIntegersExtraData_vftable;
+        crt_NiFree((char*)self->value);
+        self->value = 0;
+    }
+};
+}
+
 // sub_141002330  name: BSWArray::`scalar deleting destructor'  // src: LE_MAP (??_GBSWArray@@UAEPAXI@Z, matched by vtable slot 0x0 of BSWArray; was: BSWArray::~BSWArray (src: FNV_XBOX_PDB))
 // NiIntegersExtraData scalar deleting destructor: vtable set, member release, base dtor, optional free(0x28).
-BSWArray* BSWArray::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (gamebryo/nimain/Owner1002330.cpp)
+BSWArray* BSWArray::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(141002330);
-    try {
-        *((void**)this) = NiIntegersExtraData_vftable;
-        crt_NiFree((char*)((void**)this)[4]);
-        ((void**)this)[4] = 0;
-        this->Destruct_140ef9b00();
-        // bit 0 of flags: deleting variant, free the 0x28-byte object
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x28);
-    } catch (...) {
-        throw;
-    }
+    ((DtorBody_141002330*)this)->~DtorBody_141002330();
+    // bit 0 of flags: deleting variant, free the 0x28-byte object
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x28);
     return this;
 }
 

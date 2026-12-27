@@ -520,7 +520,7 @@ extern "C" void CombatObject_Save(void* stream, VObj* obj);  // 140854fa0
 extern "C" void CombatPathingSearchPolicyStandard_SaveGame(Struct_14089b3c0* src, BGSSaveGameBuffer* buf);  // 1408e44b0
 extern "C" CombatProjectileAimController* sub_140855090(void* stream);
 extern "C" long long CombatPathingSearchPolicyStandard_LoadGame(void* self, BGSLoadGameBuffer* a2);  // 1408e45b0
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" int DAT_143254fd0;
 extern "C" int DAT_143254fcc;
 extern "C" unsigned DAT_14369a278;
@@ -857,21 +857,31 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyFla
 }
 
 // sub_1408945e0  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>::CopyTo  // src: LE_MAP (?CopyTo@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@@@UBEXPAVBSPathingRequest@@@Z, matched by vtable slot 0x2 of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@)
+namespace {
+// the 16-byte block at +0x138 is four floats, copied as one struct
+struct Value16_1408945e0 {
+    float x;
+    float y;
+    float z;
+    float w;
+};
+}
+
 // sub_1408945e0: calls sub_1408e4ee0(a1,a2), then copies fields +0x118..+0x13C from a1 to a2; returns the +0x130 dword.
+// body: MUDCRAB (unmapped/support/Obj8945e0.cpp)
 unsigned int CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicyFlankDistant(char* dst /* src: GUESS (medium) */) {
     SKD_FN(1408945e0);
     this->CombatPathingRequest::CopyTo((CombatPathingRequest*)dst);
-    ((Struct_1408945e0_dst*)dst)->unk118 = this->unk118;
-    ((Struct_1408945e0_dst*)dst)->unk11C = this->unk11C;
-    ((Struct_1408945e0_dst*)dst)->unk120 = this->unk120;
-    ((Struct_1408945e0_dst*)dst)->unk124 = this->unk124;
-    ((Struct_1408945e0_dst*)dst)->unk128 = this->unk128;
-    ((Struct_1408945e0_dst*)dst)->unk12C = this->unk12C;
+    Struct_1408945e0_dst* out = (Struct_1408945e0_dst*)dst;
+    out->unk118 = this->unk118;
+    out->unk11C = this->unk11C;
+    out->unk120 = this->unk120;
+    out->unk124 = this->unk124;
+    out->unk128 = this->unk128;
+    out->unk12C = this->unk12C;
     unsigned int value130 = ((Struct_140894510_this*)this)->unk130;  // src: GUESS (medium)
-    ((Struct_1408945e0_dst*)dst)->unk130 = value130;
-    // 16-byte copy of the +0x138 block
-    __m128i block = _mm_loadu_si128((__m128i*)((Struct_140894510_this*)this)->unk138);  // src: GUESS (medium)
-    _mm_storeu_si128((__m128i*)(dst + 0x138), block);
+    out->unk130 = value130;
+    *(Value16_1408945e0*)(dst + 0x138) = *(Value16_1408945e0*)((Struct_140894510_this*)this)->unk138;  // src: GUESS (medium)
     return value130;  // src: GUESS (low)
 }
 
@@ -1497,20 +1507,40 @@ long long CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyFindCover
     return CombatPathingSearchPolicyStandard_LoadGame(&this->unk120, stream);
 }
 
-// sub_1408d5d80  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSPathingRequest; the LE vtable of the class has the same number of slots and this function there; 18 of 18 other sourced functions in this slot have the name)
-// sub_1408d5d80: release refcounted member at +0x118, call sub_1408e4de0, optional sized free (0x130) if a2&1.
-CombatPathingRequestGeneric* CombatPathingRequestGeneric::DeletingDtor_CombatPathingGoalPolicyFindCover(unsigned int flags /* src: GUESS (medium) */) {
-    SKD_FN(1408d5d80);
-    try {
-        RcObj* refObj = (RcObj*)((Struct_1408a5120_this*)this)->unk118;  // src: GUESS (medium)
+extern "C" void CombatPathingRequest_dtor(void* self) throw(...);  // 1408e4de0, base-class destructor
+namespace {
+// the last reference to the object at +0x118 frees it; runs first, before the base destructor
+struct RefRelease_1408d5d80 {
+    RcObj* refObj;
+    ~RefRelease_1408d5d80() {
         if (refObj && _InterlockedExchangeAdd(&refObj->rc, -1) == 1)
             ((NiRefObject*)refObj)->DeleteThis();
-        this->CombatPathingRequest::Destruct();
-        // bit 0 of flags requests a sized free of the object
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x130);
-        return this;
-    } catch (...) {
-        throw;
     }
+};
+// base-class destructor chain of CombatPathingRequest
+struct BaseDtor_1408d5d80 {
+    CombatPathingRequestGeneric* self;
+    ~BaseDtor_1408d5d80() { CombatPathingRequest_dtor(self); }
+};
+// bit 0 of flags requests a sized free of the object (0x130 bytes); runs last
+struct SizedFree_1408d5d80 {
+    CombatPathingRequestGeneric* self;
+    unsigned int flags;
+    ~SizedFree_1408d5d80() {
+        if ((flags & 1) != 0)
+            operator_delete_sized(self, 0x130);
+    }
+};
+}
+
+// sub_1408d5d80  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover,CombatPathingSearchPolicyStandard>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSPathingRequest; the LE vtable of the class has the same number of slots and this function there; 18 of 18 other sourced functions in this slot have the name)
+// sub_1408d5d80: release refcounted member at +0x118, call sub_1408e4de0, optional sized free (0x130) if a2&1.
+// body: MUDCRAB (leaves/BaseRefPtrDeletingDtor.cpp)
+CombatPathingRequestGeneric* CombatPathingRequestGeneric::DeletingDtor_CombatPathingGoalPolicyFindCover(unsigned int flags /* src: GUESS (medium) */) {
+    SKD_FN(1408d5d80);
+    // destructors run in reverse order: reference release, base destructor, then the optional free
+    SizedFree_1408d5d80 sized{this, flags};
+    BaseDtor_1408d5d80 base{this};
+    RefRelease_1408d5d80 held{(RcObj*)((Struct_1408a5120_this*)this)->unk118};  // src: GUESS (medium)
+    return this;
 }

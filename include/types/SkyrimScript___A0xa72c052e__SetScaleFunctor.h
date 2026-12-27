@@ -24,7 +24,7 @@ struct SkyrimScript___A0xa72c052e__SetScaleFunctor {
     SKD_METHOD bool IsTargetValidInRange(void* other /* src: GUESS (medium) */); // sub_140a49ad0
     SKD_METHOD unsigned int LoadFloatValue(void** reader /* src: GUESS (medium) */); // sub_140a49b30
     SKD_METHOD unsigned long long* sub_140a51b00(unsigned long long* result /* src: GUESS (medium) */); // sub_140a51b00
-    SKD_METHOD SkyrimScript___A0xa72c052e__SetScaleFunctor* Destruct_140a51bf0(char flags /* src: GUESS (low) */); // sub_140a51bf0
+    SKD_METHOD SkyrimScript___A0xa72c052e__SetScaleFunctor* Destruct_140a51bf0(unsigned int flags /* src: GUESS (low) */); // sub_140a51bf0
 };
 
 static_assert(sizeof(SkyrimScript___A0xa72c052e__SetScaleFunctor) == 0x20, "SkyrimScript___A0xa72c052e__SetScaleFunctor layout");

@@ -26,7 +26,7 @@ struct SkyrimScript___A0xa72c052e__SetMotionTypeFunctor {
     SKD_METHOD char sub_140a48fd0(void* stream /* src: GUESS (low) */); // sub_140a48fd0
     SKD_METHOD long long RefreshDebugInterface(void** target /* src: GUESS (low) */); // sub_140a490e0
     SKD_METHOD unsigned long long* SetMotionType(unsigned long long* outResult /* src: GUESS (medium) */); // sub_140a517d0
-    SKD_METHOD SkyrimScript___A0xa72c052e__SetMotionTypeFunctor* Destruct_140a51950(char freeSelf /* src: GUESS (medium) */); // sub_140a51950
+    SKD_METHOD SkyrimScript___A0xa72c052e__SetMotionTypeFunctor* Destruct_140a51950(unsigned int freeSelf /* src: GUESS (medium) */); // sub_140a51950
 };
 
 static_assert(sizeof(SkyrimScript___A0xa72c052e__SetMotionTypeFunctor) == 0x28, "SkyrimScript___A0xa72c052e__SetMotionTypeFunctor layout");

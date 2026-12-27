@@ -147,8 +147,8 @@ extern "C" void sub_140514ca0(char* base, char* val, unsigned int param3);
 extern "C" void BGSTerrainChunk_Attach(void* p);  // 1405111e0
 extern "C" void BGSTerrainNode_UnloadData(void* p, int v);  // 1405186a0
 extern "C" char* DAT_1431fd0e8;
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
 extern "C" char DAT_1418e3018[];
 namespace {
 struct SubObj {
@@ -297,28 +297,37 @@ void BGSQueuedTerrainUpgrade::ReleaseSlots() {
     this->isCancelled = 1;
 }
 
+namespace {
+// the base-class part of the destructor: its destructor installs the base vtable when the scope ends
+struct BaseDtor_14051c4b0 {
+    Struct_14051c4b0_self* self;
+    ~BaseDtor_14051c4b0() noexcept { self->unk00 = BGSQueuedTerrainUpdate_vftable; }
+};
+}
+
 // sub_14051c4b0  name: BGSQueuedTerrainUpgrade::`scalar deleting destructor'  // src: LE_MAP (??_GBGSQueuedTerrainUpgrade@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSQueuedTerrainUpgrade)
-// sub_14051c4b0: BGSQueuedTerrainUpdate ctor (array at +0x18, vtable store, optional sized delete)
-BGSQueuedTerrainUpgrade* BGSQueuedTerrainUpgrade::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
+// sub_14051c4b0: scalar deleting destructor (member array destroyed, vtable store, optional sized delete)
+// body: MUDCRAB (leaves/MemberArrayDeletingDtor.cpp)
+BGSQueuedTerrainUpgrade* BGSQueuedTerrainUpgrade::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(14051c4b0);
     Struct_14051c4b0_self* self = (Struct_14051c4b0_self*)this;  // byte view: array sits at +0x18, struct size is not fully known
-    try {
+    {
+        // the member array is destroyed while this object is alive; its destructor stores the vtable afterwards
+        BaseDtor_14051c4b0 base = {self};
         CRT_EHVectorDestructorIterator(&self->unk18, 8, 4, BSResource_ReleaseEntryRef_12840);
-        self->unk00 = BGSQueuedTerrainUpdate_vftable;  // install vtable
-        if (deleteFlags & 1)  // bit 0 requests sized delete of this object
-            operator_delete_sized(self, 0x38);
-    } catch (...) {
-        throw;
     }
+    if (deleteFlags & 1)  // bit 0 requests sized delete of this object
+        operator_delete_sized(self, 0x38);
     return (BGSQueuedTerrainUpgrade*)self;
 }
 
 // sub_14051a930  name: BGSQueuedTerrainUpgrade::QReady  // src: LE_MAP (?QReady@BGSQueuedTerrainUpgrade@@UAE_NXZ, matched by vtable slot 0x1 of BGSQueuedTerrainUpgrade)
 // sub_14051a930: check four sub-object type fields at +0x18..+0x30
-unsigned int BGSQueuedTerrainUpgrade::QReady_14051a930() {
+// body: MUDCRAB (leaves/ItemQueries.cpp)
+bool BGSQueuedTerrainUpgrade::QReady_14051a930() {
     SKD_FN(14051a930);
     Obj* a1 = (Obj*)this;
-    return (unsigned int)(bool)(check(a1->s0) && check(a1->s1) && check(a1->s2) && check(a1->s3));
+    return check(a1->s0) && check(a1->s1) && check(a1->s2) && check(a1->s3);
 }
 
 // sub_14051c6c0  name: BGSQueuedTerrainUpgrade::CheckValid  // src: LE_MAP (?CheckValid@BGSQueuedTerrainUpgrade@@UAE_NXZ, matched by vtable slot 0x3 of BGSQueuedTerrainUpgrade)

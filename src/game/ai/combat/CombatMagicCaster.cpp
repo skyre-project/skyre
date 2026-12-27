@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_140833780_this) == 0xD8, "Struct_140833780_this layo
 // Opaque_1408335f0_cachedResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408335f0_cachedResult;
 extern "C" char DAT_141953718[];
-extern "C" __int64 NiRefObject_dtor_54f30(NiRefObject* self);  // 140854f30
+extern "C" __int64 NiRefObject_dtor_54f30(NiRefObject* self) throw(...);  // 140854f30
 struct VObj;
 extern "C" void CombatObject_SaveGame();  // 140854f80
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, VObj* obj);  // 140854fa0
@@ -99,7 +99,7 @@ struct RelGuard {
     }
 };
 }
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MagicItem;
 namespace {
 struct Rel_140833660 {
@@ -385,19 +385,38 @@ bool CombatMagicCaster::CheckTargetValid(void* combatController /* src: GUESS (m
     return valid;  // src: GUESS (low)
 }
 
+namespace {
+// the caster's reference on its inventory item; the last reference deletes the item
+struct ItemRef_14084d930 {
+    CombatInventoryItemMagic* item;
+    ~ItemRef_14084d930() {
+        if (item && _InterlockedExchangeAdd((volatile long*)&item->_refCount, -1) == 1)
+            ((NiRefObject*)item)->DeleteThis();
+    }
+};
+// frees the block once the base destructor has run, when bit 0 of the flag is set
+struct FreeOnExit_14084d930 {
+    CombatMagicCaster* self;
+    unsigned int freeFlag;
+    ~FreeOnExit_14084d930() {
+        if ((freeFlag & 1) != 0)
+            operator_delete_sized(self, 0x20);
+    }
+};
+}
+
 // sub_14084d930  name: CombatMagicCaster::~CombatMagicCaster  // src: COMMONLIB (vtable slot 0x0: ~CombatMagicCaster() override)
+// body: MUDCRAB (skyrim/ai/combat/CombatMagicCaster_84d930.cpp)
 CombatMagicCaster* CombatMagicCaster::DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(14084d930);
-    CombatMagicCaster* self /* src: GUESS (high) */ = this;
-    *(void**)self = CombatMagicCaster_vftable;
-    // member at +0x10 is a refcounted object; drop one reference
-    CombatInventoryItemMagic* refCount = self->inventoryItem;  // src: GUESS (medium)
-    if (refCount && _InterlockedExchangeAdd((volatile long*)&refCount->_refCount, -1) == 1)
-        ((NiRefObject*)refCount)->DeleteThis();
-    NiRefObject_dtor_54f30(self);  // src: GUESS (low)
-    if ((freeFlag & 1) != 0)
-        operator_delete_sized(self, 0x20);
-    return self;  // src: GUESS (low)
+    *(void**)this = CombatMagicCaster_vftable;
+    FreeOnExit_14084d930 freeOnExit{this, freeFlag};
+    {
+        // member at +0x10 is a refcounted object; drop one reference before the base destructor
+        ItemRef_14084d930 item{inventoryItem};
+    }
+    NiRefObject_dtor_54f30(this);  // src: GUESS (low)
+    return this;  // src: GUESS (low)
 }
 
 // sub_140833660  name: CombatMagicCaster::CheckCost  // src: LE_MAP (?CheckCost@CombatMagicCaster@@KA_NPBVCombatController@@PBVCombatInventoryItemMagic@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

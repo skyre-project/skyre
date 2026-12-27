@@ -32,7 +32,7 @@ struct BSScript {
     static SKD_METHOD __int64 RefCountedRelease(volatile signed __int32** handle /* src: GUESS (medium) */); // sub_1409c00e0
     static SKD_METHOD volatile long* CopyTaggedValue(Struct_1409bfad0* dst /* src: GUESS (medium) */, long long tail /* src: GUESS (low) */, unsigned long long* srcKey /* src: GUESS (medium) */, void* src__p); // sub_1409c0d30
     static SKD_METHOD uint64_t* LoadVariant(uint64_t* out /* src: GUESS (medium) */, BGSKeyword* handle /* src: GUESS (low) */, BSScript__IVirtualMachine* stream /* src: GUESS (low) */); // sub_1409d1c20
-    static SKD_METHOD __int64 DecRefAndFree(volatile long* refCount /* src: GUESS (medium) */); // sub_140a13500
+    static SKD_METHOD void DecRefAndFree(volatile long* refCount /* src: GUESS (medium) */); // sub_140a13500
     static SKD_METHOD long long ClearEntries(void* self__p); // sub_140a18520
     static SKD_METHOD void SwapEntries(void** lhs /* src: GUESS (high) */, void** rhs /* src: GUESS (high) */); // sub_141495340
     static SKD_METHOD void* FindEntryByName(Struct_141492010* self /* src: GUESS (low) */, void** entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */); // sub_141495500

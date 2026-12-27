@@ -340,39 +340,37 @@ bool BGSLocAlias::Load(TESFile* mod /* src: GUESS (medium) */) {
 }
 
 // sub_140392950  name: BGSLocAlias::InitItem  // src: COMMONLIB (vtable slot 0x2: virtual void InitItem(TESForm* a_form) = 0)
+// body: MUDCRAB (unmapped/support/BGSLocAlias_392950.cpp)
 void BGSLocAlias::InitItem(TESForm* form /* src: GUESS (medium) */) {
     SKD_FN(140392950);
+    // track concurrent initialization across aliases
     _InterlockedIncrement(&g_TESDataHandler_CompileFiles_int);
-    long refGuard = g_TESDataHandler_CompileFiles_int;  // src: GUESS (low) refcount snapshot, clamped below
-    if (refGuard < 0)
-        refGuard = 0;
-    g_TESDataHandler_CompileFiles_int = refGuard;
+    long depth = g_TESDataHandler_CompileFiles_int;  // src: GUESS (low) refcount snapshot, clamped below
+    g_TESDataHandler_CompileFiles_int = depth < 0 ? 0 : depth;
+
     this->conditions->InitItem(form);
-    unsigned uitempint /* name src: FO4_PDB */ = *(unsigned*)&this->forcedLoc;  // name was: slotA (GUESS low) handle read from +0x28
-    if (uitempint && form) {
-        TESFile* formCtxA = TESForm_GetFile(form, -1);  // src: GUESS (low) RTTI context
-        TESForm_AddCompileIndex(&uitempint, formCtxA);
-        TESForm* resolvedA = TESForm_GetFormByNumericID(uitempint);  // src: GUESS (low) resolved form object
-        *(void**)&this->forcedLoc = RTDynamicCast_a97da(resolvedA, 0, (void*)TESForm_TypeDescriptor, (void*)BGSLocation_TypeDescriptor, 0);
+
+    // each linked slot starts as a file-relative ID and holds a pointer after resolution
+    unsigned id = *(unsigned*)&this->forcedLoc;  // src: FO4_PDB handle read from +0x28
+    if (id && form) {
+        TESForm_AddCompileIndex(&id, TESForm_GetFile(form, -1));  // src: GUESS (low) RTTI context
+        *(void**)&this->forcedLoc = RTDynamicCast_a97da(TESForm_GetFormByNumericID(id), 0, (void*)TESForm_TypeDescriptor, (void*)BGSLocation_TypeDescriptor, 0);
     }
-    uitempint = *(unsigned*)&this->forcedFromAliasFilter;
-    if (uitempint && form) {
-        TESFile* formCtxB = TESForm_GetFile(form, -1);  // src: GUESS (low) RTTI context
-        TESForm_AddCompileIndex(&uitempint, formCtxB);
-        TESForm* resolvedB = TESForm_GetFormByNumericID(uitempint);  // src: GUESS (low) resolved form object
-        *(void**)&this->forcedFromAliasFilter = RTDynamicCast_a97da(resolvedB, 0, (void*)TESForm_TypeDescriptor, (void*)BGSKeyword_TypeDescriptor, 0);
+
+    id = *(unsigned*)&this->forcedFromAliasFilter;
+    if (id && form) {
+        TESForm_AddCompileIndex(&id, TESForm_GetFile(form, -1));  // src: GUESS (low) RTTI context
+        *(void**)&this->forcedFromAliasFilter = RTDynamicCast_a97da(TESForm_GetFormByNumericID(id), 0, (void*)TESForm_TypeDescriptor, (void*)BGSKeyword_TypeDescriptor, 0);
     }
-    uitempint = *(unsigned*)&this->externalQuest;
-    if (uitempint && form) {
-        TESFile* formCtxC = TESForm_GetFile(form, -1);  // src: GUESS (low) RTTI context
-        TESForm_AddCompileIndex(&uitempint, formCtxC);
-        TESForm* resolvedC = TESForm_GetFormByNumericID(uitempint);  // src: GUESS (low) resolved form object
-        *(void**)&this->externalQuest = RTDynamicCast_a97da(resolvedC, 0, (void*)TESForm_TypeDescriptor, (void*)TESQuest_TypeDescriptor, 0);
+
+    id = *(unsigned*)&this->externalQuest;
+    if (id && form) {
+        TESForm_AddCompileIndex(&id, TESForm_GetFile(form, -1));  // src: GUESS (low) RTTI context
+        *(void**)&this->externalQuest = RTDynamicCast_a97da(TESForm_GetFormByNumericID(id), 0, (void*)TESForm_TypeDescriptor, (void*)TESQuest_TypeDescriptor, 0);
     }
-    long remaining = _InterlockedDecrement(&g_TESDataHandler_CompileFiles_int);  // src: GUESS (low) post-decrement count
-    unsigned int retVal = g_TESDataHandler_CompileFiles_int;  // src: GUESS (low) clamped return value
-    if (remaining < 0)
-        retVal = 0;
-    g_TESDataHandler_CompileFiles_int = retVal;
-    return;  // src: GUESS (low)
+
+    // release this alias's initialization count
+    _InterlockedDecrement(&g_TESDataHandler_CompileFiles_int);
+    depth = g_TESDataHandler_CompileFiles_int;  // src: GUESS (low) post-decrement count
+    g_TESDataHandler_CompileFiles_int = depth < 0 ? 0 : depth;
 }

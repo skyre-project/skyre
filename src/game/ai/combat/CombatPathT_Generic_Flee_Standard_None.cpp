@@ -79,7 +79,7 @@ struct Struct_1408a4710_oldObj {
 };
 static_assert(sizeof(Struct_1408a4710_oldObj) == 0x138, "Struct_1408a4710_oldObj layout");
 }
-extern "C" void CombatPath_dtor_d8c20(unsigned long long* p1, void* p2, void* p3, void* p4);  // 1408d8c20
+extern "C" void CombatPath_dtor_d8c20(void* self);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -299,18 +299,31 @@ void* CombatPathT_Generic_Flee_Standard_None::DetachRequest() {
         ((PolymorphicObject*)prev)->DeletingDtor(1);
     return this->request;
 }
+namespace {
+// drops the request reference of a Flee path when its scope ends; the last reference deletes the request
+struct RequestRelease_1408a4850 {
+    CombatPathT_Generic_Flee_Standard_None* owner;
+    ~RequestRelease_1408a4850() {
+        char* obj = (char*)owner->request;  // src: GUESS (medium) object at +0x38
+        if (obj && _InterlockedExchangeAdd((volatile long*)(obj + 8), -1) == 1)
+            ((PolymorphicObject*)obj)->DeletingDtor(1);
+    }
+};
+}
+
 // sub_1408a4850  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlee,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlee@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
 // sub_1408a4850: vptr set, base dtors, refcount release at +0x38, optional sized free (0x70) on bit0 of a2
-CombatPathT_Generic_Flee_Standard_None* CombatPathT_Generic_Flee_Standard_None::Destruct_1408a4850(char flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/RefPathDeletingDtor.cpp)
+CombatPathT_Generic_Flee_Standard_None* CombatPathT_Generic_Flee_Standard_None::Destruct_1408a4850(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1408a4850);
     // Install this class's vtable before running base destructors.
     *(void**)this = CombatPathT_CombatPathingGoalPolicyFlee_CombatPathingSearchPolicyStandard_Comb_vftable;
-    ((CombatPath*)this)->Stop();
-    // Slot +0x38 holds a refcounted object; drop one reference.
-    long long refObj = *((long long*)this + 7);  // src: GUESS (medium)
-    if (refObj && _InterlockedExchangeAdd((volatile long*)(refObj + 8), -1) == 1)
-        ((PolymorphicObject*)refObj)->DeletingDtor(1);
-    ((void (*)(void*))CombatPath_dtor_d8c20)(this);
+    {
+        // the request reference is dropped when this scope ends, i.e. after Stop
+        RequestRelease_1408a4850 release{this};
+        ((CombatPath*)this)->Stop();
+    }
+    CombatPath_dtor_d8c20(this);
     // Bit 0 requests a sized delete of the 0x70-byte object.
     if (flags & 1)
         operator_delete_sized(this, 0x70);

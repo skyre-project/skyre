@@ -154,7 +154,7 @@ struct HkCylShape {
 extern "C" void* bhkConvexShape_LoadBinary(bhkConvexShape* a1, BSStream* a2);  // 141083c10
 extern "C" char DAT_141867590[];
 extern "C" char DAT_141b5bde4[];
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 // 140cde250
 namespace {
@@ -354,20 +354,30 @@ void bhkCylinderShape::SaveBinary_1410afda0(NiStream* stream /* src: GUESS (low)
     }
 }
 
+namespace {
+// the destructor of the class and its base, inlined into the deleting destructor
+struct DtorBase1410b05a0 {
+    ~DtorBase1410b05a0() {
+        bhkConvexShape_dtor_83bd0((bhkConvexShape*)this);
+    }
+};
+struct DtorBody1410b05a0 : DtorBase1410b05a0 {
+    ~DtorBody1410b05a0() {
+        *(void**)this = bhkCylinderShape_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --g_bhkCylinderShape_count;
+    }
+};
+}
+
 // sub_1410b05a0  name: bhkCylinderShape::~bhkCylinderShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkCylinderShape, by order between named slots)
 // bhkCylinderShape scalar deleting destructor: vtable set, base dtor, counter--, optional free(0x28).
-bhkCylinderShape* bhkCylinderShape::DeletingDtor_1410b05a0(unsigned int flags) {
+// body: MUDCRAB (unmapped/support/BhkCylinderShape_10b05a0.cpp)
+bhkCylinderShape* bhkCylinderShape::DeletingDtor_1410b05a0(unsigned int flags) noexcept {
     SKD_FN(1410b05a0);
-    try {
-        (*(void**)this) = bhkCylinderShape_vftable;  // reset vtable to this class before base dtor
-        this->bhkSerializable::Kill();
-        --g_bhkCylinderShape_count;  // live instance counter
-        bhkConvexShape_dtor_83bd0(this);
-        if (flags & 1)
-            operator_delete_sized(this, 0x28);
-    } catch (...) {
-        throw;
-    }
+    ((DtorBody1410b05a0*)this)->~DtorBody1410b05a0();
+    if (flags & 1)
+        operator_delete_sized(this, 0x28);
     return this;
 }
 

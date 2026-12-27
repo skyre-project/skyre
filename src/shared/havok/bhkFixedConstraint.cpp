@@ -16,7 +16,7 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_141a8f298[];
 extern "C" int DAT_1433389b0;
-extern "C" void* sub_1410c3770(bhkGenericConstraint* self);
+extern "C" void* sub_1410c3770(bhkGenericConstraint* self) throw(...);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
@@ -68,7 +68,7 @@ struct TagScope_1410b8a30 {
     ~TagScope_1410b8a30() { *slot = old; }
 };
 }
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self /* src: GUESS (medium) */);
 // 141082510
@@ -173,20 +173,31 @@ void bhkFixedConstraint::KillCinfo(bool doRelease /* src: GUESS (medium) */) {
     }
 }
 
+namespace {
+// the destructor of the base class, run after the body of the class's destructor
+struct DtorBase_1410b8c60 {
+    ~DtorBase_1410b8c60() {
+        sub_1410c3770((bhkGenericConstraint*)this);
+    }
+};
+// the class's own destructor body: vptr, the base-class Kill, the instance count
+struct DtorBody_1410b8c60 : DtorBase_1410b8c60 {
+    ~DtorBody_1410b8c60() {
+        *(void**)this = bhkFixedConstraint_vftable;
+        ((bhkFixedConstraint*)this)->bhkSerializable::Kill();
+        --g_bhkFixedConstraint_count;
+    }
+};
+}
+
 // sub_1410b8c60  name: bhkFixedConstraint::~bhkFixedConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkFixedConstraint, by order between named slots)
 // bhkFixedConstraint scalar deleting dtor: set vptr, base dtor, --counter, member dtor, free if flag&1.
-bhkFixedConstraint* bhkFixedConstraint::DeletingDtor(int flags /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/BhkFixedConstraint_10b8c60.cpp)
+bhkFixedConstraint* bhkFixedConstraint::DeletingDtor(int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(1410b8c60);
-    try {
-        *((void**)this) = bhkFixedConstraint_vftable;
-        this->bhkSerializable::Kill();
-        --g_bhkFixedConstraint_count;
-        sub_1410c3770(this);
-        if (flags & 1)
-            operator_delete_sized(this, 0x20);
-    } catch (...) {
-        throw;
-    }
+    ((DtorBody_1410b8c60*)this)->~DtorBody_1410b8c60();
+    if (flags & 1)
+        operator_delete_sized(this, 0x20);
     return this;
 }
 

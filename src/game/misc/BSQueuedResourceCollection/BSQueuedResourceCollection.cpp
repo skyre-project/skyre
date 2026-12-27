@@ -260,9 +260,10 @@ struct RefPtr {
 }
 namespace {
 // ModelEntry: a BSModelDB entry; only its flags (state in bits 28..30); src: SHAPE
+// volatile: the loading threads change the state while the collection reads it
 struct ModelEntry {
     unsigned char _pad_00[0xC];
-    unsigned int flags;  // 0C
+    volatile unsigned int flags;  // 0C
 };
 // ModelHandle: one handle of the collection (entry + key); src: SHAPE
 struct ModelHandle {
@@ -782,21 +783,34 @@ void BSQueuedResourceCollection::AppendRefNameEntry(Struct_140bc6940** refHandle
 }
 
 // sub_14019c9a0  name: BSQueuedResourceCollection::DoGetBusyHandleCount  // src: LE_MAP (BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,41>::DoGetBusyHandleCount, matching code, ; SE has 42)
+namespace {
+// the entry of the handle at index i: kept in place when the capacity is negative, else on the heap
+ModelEntry* EntryAt_14019c9a0(QueuedModelCollection* self, unsigned int i) {
+    ModelHandle* items = self->capacity < 0 ? self->handles.local : self->handles.heap;
+    return items[i].entry;
+}
+// true while the entry is queued or loading (state 1 or 2)
+bool IsBusy_14019c9a0(const ModelEntry* entry) {
+    const unsigned int state = entry->flags & kStateMask;
+    return state == kStateQueued || state == kStateLoading;
+}
+}
+
 // sub_14019c9a0: how many of the collection's model handles are still being loaded (entry state 1 or 2).
 // Virtual (slot 17 of BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,42>, vtable 1417ef048, and of QueuedHelmet,
 // vtable 1417ef108); polled while queued model sets (armour / helmet models of actors) load.
+// body: MUDCRAB (bssystem/BSQueuedResourceCollection_152ad0.cpp)
 unsigned int BSQueuedResourceCollection::DoGetBusyHandleCount_14019c9a0() {
     SKD_FN(14019c9a0);
-    const QueuedModelCollection* self = (const QueuedModelCollection*)this;
+    QueuedModelCollection* self = (QueuedModelCollection*)this;
     unsigned int busy = 0;
-    for (unsigned int i = 0; i < self->count; ++i) {
-        const ModelHandle* handles = self->capacity < 0 ? self->handles.local : self->handles.heap;
-        const ModelEntry* entry = handles[i].entry;
-        if (entry == nullptr)
-            continue;
-        unsigned int state = entry->flags & kStateMask;
-        if (state == kStateQueued || state == kStateLoading)
-            ++busy;
+    const unsigned int handleCount = self->count;
+    for (unsigned int i = 0; i < handleCount; ++i) {
+        const ModelEntry* entry = EntryAt_14019c9a0(self, i);
+        bool counted = false;
+        if (entry)
+            counted = IsBusy_14019c9a0(entry);
+        busy += counted;
     }
     return busy;
 }

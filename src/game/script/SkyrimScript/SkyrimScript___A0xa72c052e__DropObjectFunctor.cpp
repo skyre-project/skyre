@@ -140,7 +140,7 @@ unsigned int SkyrimScript___A0xa72c052e__DropObjectFunctor::Load(BSMemStorage* s
 }
 
 // sub_140a50e00  name: SkyrimScript::`anonymous namespace'::DropObjectFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
-SkyrimScript___A0xa72c052e__DropObjectFunctor* SkyrimScript___A0xa72c052e__DropObjectFunctor::Destruct_140a50e00(char flags /* src: GUESS (medium) */) {
+SkyrimScript___A0xa72c052e__DropObjectFunctor* SkyrimScript___A0xa72c052e__DropObjectFunctor::Destruct_140a50e00(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a50e00);
     BSScript__IVirtualMachine* refObj = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (high) (member at +0x20, refcounted)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)

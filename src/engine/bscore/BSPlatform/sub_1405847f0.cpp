@@ -62,8 +62,13 @@ extern "C" long long sub_1405847f0(long long* v /* src: GUESS (medium) */, Opaqu
         std::uninitialized_copy(myFirst, at, newVec);
         std::uninitialized_copy(at, myLast, newVec + whereOff + 1);
     }
-    if (myFirst)
-        std::allocator<void*>().deallocate(myFirst, static_cast<size_t>(myEnd - myFirst));
+    if (myFirst) {
+        void* block = myFirst;
+        unsigned long long blockBytes = static_cast<size_t>(myEnd - myFirst) * sizeof(void*);
+        if (blockBytes >= 0x1000)
+            AdjustAligned(block, blockBytes);
+        operator_delete_sized(block, blockBytes);
+    }
     myFirst = newVec;
     myLast = newVec + newSize;
     myEnd = newVec + newCapacity;

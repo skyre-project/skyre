@@ -43,7 +43,7 @@ struct CombatPathT_Landing_Location : public CombatPathT {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* SaveGame_1408ebc10(BGSSaveGameBuffer* writer /* src: GUESS (low) */); // sub_1408ebc10
-    SKD_METHOD void* LoadGame_1408ebc50(BGSLoadGameBuffer* r /* src: GUESS (medium) */); // sub_1408ebc50
+    SKD_METHOD void LoadGame_1408ebc50(BGSLoadGameBuffer* r /* src: GUESS (medium) */); // sub_1408ebc50
     SKD_METHOD unsigned int SubmitPathRequest();        // sub_1408ebce0
     SKD_METHOD CombatPathingRequestAdapter* RebuildPathingRequest(); // sub_1408ebdb0
     SKD_METHOD long long Destruct_1408ebec0(char deleteFlags /* src: GUESS (medium) */); // sub_1408ebec0

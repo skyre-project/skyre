@@ -32,7 +32,7 @@ struct StreamReader {
     int(__fastcall* read)(StreamReader*, void*, unsigned int, int*, unsigned int);
 };
 }
-extern "C" void NiObject_SaveBinary();  // 140edc7d0
+extern "C" void NiObject_SaveBinary(void* self, NiStream* stream);  // 140edc7d0
 extern "C" char DAT_14331e940[];
 extern "C" char DAT_14331e3a0[];
 extern "C" char DAT_1417fffb8[];
@@ -138,20 +138,21 @@ void NiFloatData::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
 
 // sub_140f60a80  name: NiFloatData::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
 // sub_140f60a80: two counted reads via obj+0x18 fn-ptr, then table dispatch on a1->+0x20.
-long long NiFloatData::SaveBinary_140f60a80(NiStream* stream) {
+// body: MUDCRAB (unmapped/support/Function_f60a80.cpp)
+void NiFloatData::SaveBinary_140f60a80(NiStream& stream) {
     SKD_FN(140f60a80);
-    NiObject_SaveBinary();
-    NiBinaryStream* binStream = stream->oStr;  // src: GUESS (medium) output stream from NiStream::oStr
+    NiObject_SaveBinary(this, &stream);
+    NiBinaryStream* binStream = stream.oStr;  // src: GUESS (medium) output stream from NiStream::oStr
     int count = 4;  // src: GUESS (medium) byte count passed by pointer to the write callback
     int bytesWritten = ((int (*)(void*, void*, unsigned, int*, int))(binStream->_writeFn))(binStream, &this->numKeys, 4, &count, 1);  // src: GUESS (medium) writes numKeys
     *(int*)&binStream->_absoluteCurrentPos += bytesWritten;
-    if (this->numKeys) {
-        NiBinaryStream* keyBinStream = stream->oStr;  // src: GUESS (low) re-read of the output stream
+    if (this->numKeys > 0) {
+        // the output stream is read again after the calls above
+        NiBinaryStream* keyBinStream = stream.oStr;  // src: GUESS (low) re-read of the output stream
         count = 4;
         *(int*)&keyBinStream->_absoluteCurrentPos += ((int (*)(void*, void*, unsigned, int*, int))(keyBinStream->_writeFn))(keyBinStream, &this->type, 4, &count, 1);  // src: GUESS (medium) writes key type
-        return ((long long (*)(void*, long long, unsigned))(((void**)NiAnimationKey_ms_saves)[*(int*)&this->type]))(stream, (long long)this->keys, this->numKeys);
+        ((void (*)(NiStream*, void*, unsigned int))((void**)NiAnimationKey_ms_saves)[(int)this->type])(&stream, this->keys, this->numKeys);
     }
-    return bytesWritten;  // src: GUESS (low)
 }
 
 // sub_140f60b40  name: NiFloatData::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)

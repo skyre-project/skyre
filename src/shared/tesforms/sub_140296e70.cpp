@@ -15,23 +15,22 @@ struct Opaque_140296e70_f;
 struct Opaque_140296e70_g;
 extern "C" unsigned int RefSet_HasMatchingRef(void*, void*);  // 140297570
 namespace {
-struct Rec {
-    void* b;
-    float c;
-    void* d;
-    float e;
-    void* f;
-    void* g;
+// a source pointer with its weight, as the callee reads it
+struct Pair_140296e70 {
+    void* source;
+    float weight;
+};
+// the record the callee reads: two weighted sources, then context and payload
+struct Rec_140296e70 {
+    Pair_140296e70 first;
+    Pair_140296e70 second;
+    void* context;
+    void* payload;
 };
 }
+// body: MUDCRAB (unmapped/support/FreeFunction_296e70.cpp)
 extern "C" void sub_140296e70(Struct_140745200* self, Opaque_140296e70_b* b, float c, Opaque_140296e70_d* d, float e, Opaque_140296e70_f* f, Opaque_140296e70_g* g) {
-    // Fill the record in reverse order, then pass its address to the callee.
-    Rec r;
-    r.g = g;
-    r.e = e;
-    r.f = f;
-    r.b = b;
-    r.c = c;
-    r.d = d;
+    // send the two weighted sources and their context through the object's channel
+    Rec_140296e70 r{{b, c}, {d, e}, f, g};
     RefSet_HasMatchingRef(&self->unk188, &r);
 }

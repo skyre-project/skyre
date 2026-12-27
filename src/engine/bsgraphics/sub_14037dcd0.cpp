@@ -15,14 +15,12 @@ extern "C" ImageSpaceManager* DAT_1433d40a0;  // class: ImageSpaceManager (te: E
 extern "C" void* DAT_1431dfb70;
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 
+// body: MUDCRAB (leaves/GlobalToggleHandler.cpp)
 extern "C" char sub_14037dcd0() {
-    const char* stateText = "OFF";  // src: GUESS (medium)
     Struct_14037dcd0_waterBlend* waterBlend = (Struct_14037dcd0_waterBlend*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderISWaterBlend);  // src: GUESS (medium)
     // Flip the enable byte at +8 of the WaterBlend object.
     waterBlend->unk08 = (waterBlend->unk08 == 0);
     waterBlend = (Struct_14037dcd0_waterBlend*)(*(char**)&ImageSpaceManager_pInstance->BSImagespaceShaderISWaterBlend);
-    if (waterBlend->unk08)
-        stateText = "ON";
-    ConsoleLog_PrintLine(g_pConsoleLog, " WaterBlend is now %s", stateText);
+    ConsoleLog_PrintLine(g_pConsoleLog, " WaterBlend is now %s", waterBlend->unk08 ? "ON" : "OFF");
     return 1;
 }

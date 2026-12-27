@@ -88,7 +88,7 @@ struct BSScript__NF_util__NativeFunctionBase : public BSScript__IFunction {
     SKD_METHOD unsigned int GetVarName(unsigned int auiIndex /* name src: FO4_PDB */, char** arsVariableName /* name src: FO4_PDB */); // sub_1414a9b10
     SKD_METHOD BSScript__NF_util__NativeFunctionBase* NativeFunctionBase(const char* name /* src: GUESS (medium) */, const char* objName /* src: GUESS (medium) */, const char* stateName /* src: GUESS (medium) */, char isStatic /* src: GUESS (low) */, unsigned int flags /* src: GUESS (medium) */); // sub_1414a9fc0
     SKD_METHOD void* NativeFunctionBase_1414aa0f0(const char* name /* src: GUESS (high) */, const char* cls /* src: GUESS (medium) */, unsigned char isStatic /* src: GUESS (medium) */, unsigned np /* src: GUESS (high) */); // sub_1414aa0f0
-    SKD_METHOD BSScript__NF_util__NativeFunctionBase* Destruct_1414aa3d0(char deleteFlags /* src: GUESS (medium) */); // sub_1414aa3d0
+    SKD_METHOD BSScript__NF_util__NativeFunctionBase* Destruct_1414aa3d0(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1414aa3d0
     SKD_METHOD char** InitParamNames(unsigned int n);   // sub_1414aa200
     SKD_METHOD unsigned int GetIsStatic_1414a9a90();    // sub_1414a9a90
     SKD_METHOD unsigned int CanBeCalledFromTasklets_1414a9bf0(); // sub_1414a9bf0

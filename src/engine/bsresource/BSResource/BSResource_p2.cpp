@@ -660,6 +660,25 @@ struct Struct_140506a30_bucket {
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
     void* unk10;                        // 10
+
+    // takes the spinlock (unk00), moves the whole list (head unk08, tail unk10) out into head/tail and releases the lock
+    bool PopAll_140506a30(void*& head, void**& tail) {
+        bool popped = false;
+        while (_InterlockedCompareExchange((volatile long*)&unk00, 1, 0) != 0)
+            Sleep(0);
+        _mm_mfence();
+        void* first = unk08;
+        if (first) {
+            tail = (void**)unk10;
+            unk10 = &unk08;
+            head = first;
+            unk08 = 0;
+            popped = true;
+        }
+        *(volatile long*)&unk00 = 0;
+        _mm_mfence();
+        return popped;
+    }
 };
 static_assert(sizeof(Struct_140506a30_bucket) == 0x18, "Struct_140506a30_bucket layout");
 }
@@ -1230,15 +1249,16 @@ namespace {
 struct Struct_14051e0f0_self {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
-    unsigned char _pad_8[0x4];
+    unsigned int unk08;  // 08
     unsigned int unk0C;  // 0C
-    unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    unsigned char unk10[0x10];  // 10
+    Struct_14051e0f0_entry* unk20;  // 20
+    ~Struct_14051e0f0_self() noexcept;
 };
 static_assert(sizeof(Struct_14051e0f0_self) == 0x28, "Struct_14051e0f0_self layout");
 }
 extern "C" void EmptyFunction_1fe60(void*, void*);  // 14051fe60
-extern "C" void FreeTaggedBlock(void* block /* src: GUESS (medium) */);  // 14051ed80
+extern "C" void FreeTaggedBlock(void* block /* src: GUESS (medium) */) throw(...);  // 14051ed80
 namespace {
 // Struct_14051e180_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051e180_entries {
@@ -2178,32 +2198,39 @@ void BSResource::QueueEntryForDeferredRelease(long long slots /* src: GUESS (med
     _mm_mfence();
 }
 
+namespace {
+// hands an entry to the manager's queue, numbered behind everything already counted (count at +0x30 of the queue)
+static __forceinline void Enqueue_140246fe0(Struct_140246fe0_unk1F8* queue, Struct_1404231a0* entry) {
+    BSResource::QueueEntryForDeferredRelease((long long)queue, (long long)entry, queue->unk30 + 1);
+}
+}
+
 // sub_140246fe0  name: BSResource::EntryRelease  // src: GUESS (confidence: medium) (refcount drop plus owner queue hand-off)
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_246fe0.cpp)
 void BSResource::EntryRelease(Struct_1404231a0* entry /* src: GUESS (high) */) {
     SKD_FN(140246fe0);
     if (!entry)
         return;
     Struct_140246fe0_mgr* mgr = (Struct_140246fe0_mgr*)BSResource_EntryDB_LipSynchAnim_pInstance;  // src: GUESS (medium) (global manager whose queue at +0x1f8 receives the entry)
     volatile long* rc = (volatile long*)&entry->unk0C;  // src: GUESS (high) (refcount field at +0xc)
-    long cur = *rc;  // src: GUESS (medium) (last observed refcount value)
-    for (;;) {
-        long seen = cur;  // src: GUESS (medium) (value to compare the exchange result against)
-        if (cur == 0x30000001) {
+    long current = *rc;  // src: GUESS (medium) (last observed refcount value)
+    bool done;
+    do {
+        const long expected = current;
+        if (expected == 0x30000001) {
             // Final-release state: claim the entry for the queue before handing it off.
-            long old = _InterlockedCompareExchange(rc, 0x40000000L, cur);  // src: GUESS (medium) (value read back by the exchange)
-            if (old != cur) {
-                cur = old;
-                continue;
+            current = _InterlockedCompareExchange(rc, 0x40000000L, expected);  // src: GUESS (medium) (value read back by the exchange)
+            if (current == expected) {
+                Enqueue_140246fe0((Struct_140246fe0_unk1F8*)&mgr->unk1F8, entry);
+                return;
             }
-            BSResource_QueueEntryForDeferredRelease(&mgr->unk1F8, entry, ((Struct_140246fe0_unk1F8*)(((Struct_140246fe0_mgr_2*)mgr)->unk1F8))->unk30 + 1);
-            return;
+            done = false;
+        } else {
+            current = _InterlockedCompareExchange(rc, expected - 1, expected);  // src: GUESS (medium) (value read back by the exchange)
+            done = current == expected;
         }
-        long old = _InterlockedCompareExchange(rc, cur - 1, cur);  // src: GUESS (medium) (value read back by the exchange)
-        cur = old;
-        if (old == seen)
-            return;
-    }
+    } while (!done);
 }
 
 // sub_140428d00  name: BSResource::RegisterEntryDBs  // src: GUESS (confidence: medium) (publishes two EntryDB singletons into static storage, sets location, and registers by id)
@@ -2427,83 +2454,44 @@ void BSResource::ShutdownRetireQueue_Forced(long long) {
     BSFaceGenDB_FlushReleases(true);
 }
 
+
+
 // sub_140506a30  name: BSResource::FlushDeferredEntries  // src: GUESS (confidence: medium) (cycles an 8-slot ring index, swaps out per-bucket lists under spinlock, releases each entry via BSRe)
 // static
-void* BSResource::FlushDeferredEntries(void* queue__p, void* ctx__p, void* flushArg__p) {
+// body: MUDCRAB (unmapped/support/FreeFunction_506a30.cpp)
+void BSResource::FlushDeferredEntries(void* queue__p, void* ctx__p, void* flushArg__p) {
     SKD_FN(140506a30);
-    Struct_140506a30_queue* queue /* src: GUESS (low) */ = (Struct_140506a30_queue*)queue__p;
-    Struct_140506a30_ctxPtr* ctx /* src: GUESS (low) */ = (Struct_140506a30_ctxPtr*)ctx__p;
-    Opaque_140506a30_flushArg* flushArg /* src: GUESS (low) */ = (Opaque_140506a30_flushArg*)flushArg__p;
-    Struct_140506a30_ctxPtr* ctxPtr = ctx;  // src: GUESS (low)
-    unsigned index;  // src: GUESS (low)
-    long expected;  // src: GUESS (low)
-    _m_prefetchw(&queue->unkC0);
+    Struct_140506a30_queue* queue = (Struct_140506a30_queue*)queue__p;
+    Struct_140506a30_ctxPtr* ctx = (Struct_140506a30_ctxPtr*)ctx__p;
+    unsigned int slot;
+    unsigned int next;
     do {
-        index = queue->unkC0;
-        expected = index;
-    } while (expected != _InterlockedCompareExchange((volatile long*)&queue->unkC0, ((unsigned char)index + 1) & 7, expected));
-    char haveHead = 0;  // src: GUESS (low)
-    Opaque_140506a30_chain* chain = 0;  // src: GUESS (low)
-    Struct_140506a30_bucket* bucket = &((Struct_140506a30_bucket*)queue)[(size_t)index];  // src: GUESS (low)
-    void** tail = 0;  // src: GUESS (low)
-    if (_InterlockedCompareExchange((volatile long*)bucket, 1, 0)) {
-        do Sleep(0);
-        while (_InterlockedCompareExchange((volatile long*)bucket, 1, 0));
-        ctxPtr = ctx;
-    }
-    _mm_mfence();
-    void* ret = bucket->unk08;  // src: GUESS (low)
-    void** headSlot = &bucket->unk08;  // src: GUESS (low)
-    if (ret) {
-        tail = (void**)bucket->unk10;
-        haveHead = 1;
-        bucket->unk10 = headSlot;
-        chain = (Opaque_140506a30_chain*)ret;
-        *headSlot = 0;
-    }
-    *(volatile long*)&bucket->unk00 = 0;
-    _mm_mfence();
-    if (haveHead) {
-        Opaque_140506a30_grabbed* grabbed = 0;  // src: GUESS (low)
-        void** next = 0;  // src: GUESS (low)
-        for (;; tail = next) {
-            char grabbedAny = 0;  // src: GUESS (low)
-            if (_InterlockedCompareExchange((volatile long*)bucket, 1, 0)) {
-                do Sleep(0);
-                while (_InterlockedCompareExchange((volatile long*)bucket, 1, 0));
-                headSlot = &bucket->unk08;
-            }
-            _mm_mfence();
-            if (*headSlot) {
-                next = (void**)bucket->unk10;
-                grabbed = (Opaque_140506a30_grabbed*)*headSlot;
-                bucket->unk10 = headSlot;
-                grabbedAny = 1;
-                *headSlot = 0;
-            }
-            *(volatile long*)&bucket->unk00 = 0;
-            _mm_mfence();
-            if (!grabbedAny)
-                break;
-            *tail = grabbed;
+        slot = queue->unkC0;
+        next = (slot + 1) & 7;
+    } while ((unsigned int)_InterlockedCompareExchange((volatile long*)&queue->unkC0, next, slot) != slot);
+    Struct_140506a30_bucket* bucket = &((Struct_140506a30_bucket*)queue)[slot];
+    void* list = 0;
+    void** tail = 0;
+    if (bucket->PopAll_140506a30(list, tail)) {
+        void* more = 0;
+        void** moreTail = 0;
+        while (bucket->PopAll_140506a30(more, moreTail)) {
+            *tail = more;
+            tail = moreTail;
         }
-        ret = MergeSortLinkedList_068c0(bucket, &chain, flushArg);  // src: GUESS (low)
-        void** entry = (void**)chain;  // src: GUESS (low)
-        if (entry) {
-            void** nextEntry = 0;  // src: GUESS (low)
-            do {
-                nextEntry = (void**)((Struct_1405068c0_a0*)entry)->unk18;
-                ((Struct_1405068c0_a0*)entry)->unk18 = 0;
-                ret = BSResourceEntry_Release(ctxPtr->unk00, entry);  // was without the entry (rdx garbage) (src: GUESS (low))
-                BSResource__IEntryDB__NotifyLoadDone* cb = (BSResource__IEntryDB__NotifyLoadDone*)ctxPtr->unk08;  // src: GUESS (low) [retyped cb -> BSResource__IEntryDB__NotifyLoadDone: GUESS (confidence: medium), read off the code]
-                if (cb)
-                    ret = ((void* (*)(void*))(*(BSResource__IEntryDB__NotifyLoadDone_vtbl**)cb)->operator_)(cb);
-                ++ctxPtr->unk10;
-                entry = nextEntry;
-            } while (nextEntry);
+        MergeSortLinkedList_068c0(bucket, &list, flushArg__p);
+        Struct_1405068c0_a0* node = (Struct_1405068c0_a0*)list;
+        while (node) {
+            Struct_1405068c0_a0* nextNode = (Struct_1405068c0_a0*)node->unk18;
+            node->unk18 = 0;
+            BSResourceEntry_Release(ctx->unk00, (void**)node);
+            BSResource__IEntryDB__NotifyLoadDone* sub = (BSResource__IEntryDB__NotifyLoadDone*)ctx->unk08;
+            if (sub)
+                sub->operator_();
+            ++ctx->unk10;
+            node = nextNode;
         }
     }
-    return ret;  // src: GUESS (low)
 }
 
 // sub_140506d40  name: BSResource::ClearEntries  // src: GUESS (confidence: medium) (loops 0x18-stride entries calling a per-entry release callback, frees head buffer, zeroes count and )
@@ -2869,12 +2857,21 @@ void BSResource::PushDeferredRelease(char* buckets /* src: GUESS (medium) */, vo
     }
 }
 
+namespace {
+// the slot embedded in the cache at +0x1f8; its stamp counter is at +0x30 of the slot (cache +0x228)
+struct Slot_140512840 {
+    unsigned char _pad_0[0x30];
+    unsigned int stamp;  // 30
+};
+}
+
 // sub_140512840  name: BSResource::ReleaseEntryRef  // src: GUESS (confidence: medium) (decrements entry refcount at +0xc via CAS loop; last ref returns entry to cache via sub_140514ca0)
 // sub_140512840 -- release one reference to a pooled resource entry (*handle). The entry's state word at +0xc is a
 // count; the value 0x30000001 is "last reference, cached": instead of dropping to 0x30000000 it is claimed with
 // 0x40000000 and the entry is handed back to the cache at DAT_1431fd0e8 + 0x1f8 with the cache's next stamp
 // (+0x228 + 1, tail call). Any other value is decremented with a compare-exchange loop.
 // static
+// body: MUDCRAB (unmapped/support/Handle512840.cpp)
 void BSResource::ReleaseEntryRef(void* handle__p) {
     SKD_FN(140512840);
     Struct_140512840_handle* handle /* src: GUESS (medium) */ = (Struct_140512840_handle*)handle__p;
@@ -2883,19 +2880,24 @@ void BSResource::ReleaseEntryRef(void* handle__p) {
         return;
     Struct_140512840_cache_2* cache = (Struct_140512840_cache_2*)BSResource_EntryDB_BGSBtrDB_DB_pInstance;  // src: GUESS (medium)
     volatile long* state = (volatile long*)(entry + 0xc);  // src: GUESS (high)
-    long cur = *state;  // src: GUESS (medium)
-    for (;;) {
-        while (cur != 0x30000001) {
-            long seen = _InterlockedCompareExchange(state, cur - 1, cur);  // src: GUESS (medium)
-            if (seen == cur)
+    long current = *state;  // src: GUESS (medium)
+    bool done;
+    do {
+        const long expected = current;
+        if (expected == 0x30000001) {
+            // last reference, cached: claim it and hand it back to the cache
+            current = _InterlockedCompareExchange(state, 0x40000000, expected);
+            if (current == expected) {
+                Slot_140512840* slot = (Slot_140512840*)&cache->unk1F8;
+                sub_140514ca0(slot, entry, slot->stamp + 1);
                 return;
-            cur = seen;
+            }
+            done = false;
+        } else {
+            current = _InterlockedCompareExchange(state, expected - 1, expected);  // src: GUESS (medium)
+            done = current == expected;
         }
-        cur = _InterlockedCompareExchange(state, 0x40000000, 0x30000001);
-        if (cur == 0x30000001)
-            break;
-    }
-    sub_140514ca0(cache->unk1F8, entry, (((Struct_140512840_cache_3*)cache)->unk228) + 1);
+    } while (!done);
 }
 
 // sub_140514060  name: BSResource::ProcessPendingRequest  // src: GUESS (confidence: medium) (state-machine loop on request flags, calls AcquireSlot, dispatches completion callback, recycles nod)
@@ -3067,30 +3069,31 @@ unsigned int BSResource::AcquireAndProcessHeldObject(Struct_1405137e0* ctx /* sr
 }
 
 // sub_140514e00  name: BSResource::ReleaseEntryRef  // src: GUESS (confidence: medium) (refcount decrement with queue handoff at +0x1f8)
-// static
+// body: MUDCRAB (unmapped/support/FreeFunction_514e00.cpp)
 void BSResource::ReleaseEntryRef_140514e00(QueuedTerrainDowngradeLink* entry /* src: GUESS (high) */) {
     SKD_FN(140514e00);
     if (!entry)
         return;
     Struct_140514e00_mgr* mgr = (Struct_140514e00_mgr*)BSResource_EntryDB_BGSBtrDB_DB_pInstance;  // src: GUESS (medium) (owner object whose queue is at +0x1f8)
     volatile long* rc = (volatile long*)&entry->state;  // src: GUESS (high) (refcount field)
-    long cur = *rc;  // src: GUESS (high) (last observed refcount value)
-    for (;;) {
-        long seen = cur;  // src: GUESS (high) (value to compare against on the decrement path)
-        if (cur == 0x30000001) {
-            long old = _InterlockedCompareExchange(rc, 0x40000000L, cur);  // src: GUESS (medium) (value read back by CAS)
-            if (old != cur) {
-                cur = old;
-                continue;
+    long current = *rc;  // src: GUESS (high) (last observed refcount value)
+    bool done;
+    do {
+        const long expected = current;  // src: GUESS (high) (value to compare against on the decrement path)
+        if (expected == 0x30000001) {
+            current = _InterlockedCompareExchange(rc, 0x40000000L, expected);  // src: GUESS (medium) (value read back by CAS)
+            if (current == expected) {
+                // queue the entry behind everything already counted
+                void* queue = &mgr->unk1F8;
+                ((void (*)(void* base /* src: GUESS (low) */, void* val /* src: GUESS (low) */, unsigned int count /* src: GUESS (low) */))sub_140514ca0)(queue, entry, ((Struct_140514e00_unk1F8*)queue)->unk30 + 1);
+                return;
             }
-            ((void (*)(void* base /* src: GUESS (low) */, void* val /* src: GUESS (low) */, unsigned int count /* src: GUESS (low) */))sub_140514ca0)(&mgr->unk1F8, entry, ((Struct_140514e00_unk1F8*)(((Struct_140514e00_mgr_2*)mgr)->unk1F8))->unk30 + 1);
-            return;
+            done = false;
+        } else {
+            current = _InterlockedCompareExchange(rc, expected - 1, expected);  // src: GUESS (medium) (value read back by CAS)
+            done = current == expected;
         }
-        long old = _InterlockedCompareExchange(rc, cur - 1, cur);  // src: GUESS (medium) (value read back by CAS)
-        cur = old;
-        if (old == seen)
-            return;
-    }
+    } while (!done);
 }
 
 // sub_14051d820  name: BSResource::LoadVisData  // src: GUESS (confidence: medium) (builds "vis\" prefixed path, looks up entry in global table, dispatches to loader on hit)
@@ -3112,36 +3115,38 @@ long long BSResource::LoadVisData(char* Source /* src: GUESS (high) */, long lon
 
 // sub_14051e0f0  name: BSResource::ClearEntries  // src: GUESS (confidence: medium) (iterates 0x18-stride entries releasing non-null handles at +0x10, frees array, zeroes count and capa)
 // Tears down a 0x18-stride entry array at self+0x20 (count at self+4), then frees it via sub_14051ed80.
-// static
-void BSResource::ClearEntries_14051e0f0(void* self__p) {
-    SKD_FN(14051e0f0);
-    Struct_14051e0f0_self* self /* src: GUESS (medium) */ = (Struct_14051e0f0_self*)self__p;
-    try {
-        Struct_14051e0f0_entry* entry = (Struct_14051e0f0_entry*)self->unk20;  // src: GUESS (medium)
-        if (entry) {
-            unsigned remaining = self->unk04;  // src: GUESS (medium)
-            if (remaining) {
-                do {
-                    --remaining;
-                    if (entry->unk10) {
-                        EmptyFunction_1fe60(entry, ((Struct_14051e0f0_entry_2*)entry)->unk08);
-                        entry->unk10 = 0;
-                    }
-                    ++entry;
-                } while (remaining);
-                entry = (Struct_14051e0f0_entry*)self->unk20;
-            }
-            FreeTaggedBlock(entry);
-            *(long long*)&self->unk04 = 0;
-            self->unk20 = 0;
-            self->unk0C = 0;
-        } else {
-            *(long long*)&self->unk04 = 0;
-            self->unk0C = 0;
+// the owner's destructor: frees the entry array, then zeroes the counts
+Struct_14051e0f0_self::~Struct_14051e0f0_self() noexcept {
+    if (unk20) {
+        unsigned count = unk04;  // src: GUESS (medium)
+        if (count) {
+            Struct_14051e0f0_entry* it = unk20;  // src: GUESS (medium)
+            do {
+                --count;
+                if (it->unk10) {
+                    EmptyFunction_1fe60(it, ((Struct_14051e0f0_entry_2*)it)->unk08);
+                    it->unk10 = 0;
+                }
+                ++it;
+            } while (count);
         }
-    } catch (...) {
-        throw;
+        FreeTaggedBlock(unk20);
+        unk04 = 0;
+        unk08 = 0;
+        unk20 = nullptr;
+        unk0C = 0;
+    } else {
+        unk04 = 0;
+        unk08 = 0;
+        unk0C = 0;
     }
+}
+
+// static
+// body: MUDCRAB (unmapped/support/Owner_51e0f0.cpp)
+void BSResource::ClearEntries_14051e0f0(void* self__p) noexcept {
+    SKD_FN(14051e0f0);
+    ((Struct_14051e0f0_self*)self__p)->~Struct_14051e0f0_self();
 }
 
 // sub_14051e180  name: BSResource::ClearEntryArray  // src: GUESS (confidence: medium) (loops 0x18-stride entries at +0x28 freeing 0x38 objects, zeroes counts, then tail-calls a sibling re)

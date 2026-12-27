@@ -173,25 +173,25 @@ __int64 MovementPostUpdateArbiter::SaveGame(PathingStreamSaveGame* arStream /* n
     return ((long long (*)(void*, float))(*(const PathingStreamSaveGame_vtbl**)arStream)->DoWrite_1)(arStream, this->stateLastFrameDelta);
 }
 
+namespace {
+// reads a three-float vector (x, y, z in ascending address order) from the stream
+void ReadVec3_14121bd00(PathingStreamLoadGame* arStream, float* v) {
+    arStream->DoRead_1(&v[0]);
+    arStream->DoRead_1(&v[1]);
+    arStream->DoRead_1(&v[2]);
+}
+}
+
 // sub_14121bd00  name: MovementPostUpdateArbiter::LoadGame  // src: FO4_PDB (MovementPostUpdateArbiter::LoadGame, vtable sim 0.79)
-// sub_14121bd00: processes 14 consecutive 32-bit fields (+0x20..+0x54) through visitor vfunc +0x8
+// sub_14121bd00: reads four vectors (+0x20, +0x30, +0x3C, +0x48) and the two single floats at +0x2C and +0x54, in offset order
+// body: MUDCRAB (unmapped/support/MovementPostUpdateArbiter_121bd00.cpp)
 void MovementPostUpdateArbiter::LoadGame(PathingStreamLoadGame* arStream /* name src: FO4_PDB */) {
     SKD_FN(14121bd00);
-    typedef void (*Fn)(void*, void*);
-    // Visitor's slot +0x8 is called once per field, in ascending offset order.
-    arStream->DoRead_1((void*)&this->stateMovementRotationX);
-    arStream->DoRead_1((void*)&this->unk24);
-    arStream->DoRead_1((void*)&this->unk28);
+    ReadVec3_14121bd00(arStream, &this->stateMovementRotationX);
     arStream->DoRead_1((void*)&this->unk2C);
-    arStream->DoRead_1((void*)&this->stateRotationSpeedX);
-    arStream->DoRead_1((void*)&this->stateRotationSpeedY);
-    arStream->DoRead_1((void*)&this->unk38);
-    arStream->DoRead_1((void*)&this->unk3C);
-    arStream->DoRead_1((void*)&this->stateLastLocationY);
-    arStream->DoRead_1((void*)&this->stateLastLocationZ);
-    arStream->DoRead_1((void*)&this->stateLastOrientation);
-    arStream->DoRead_1((void*)&this->stateLastOrientation.y);
-    arStream->DoRead_1((void*)&this->stateLastOrientation.z);
+    ReadVec3_14121bd00(arStream, &this->stateRotationSpeedX);
+    ReadVec3_14121bd00(arStream, &this->unk3C);
+    ReadVec3_14121bd00(arStream, &this->stateLastOrientation.x);
     arStream->DoRead_1((void*)&this->stateLastFrameDelta);
 }
 

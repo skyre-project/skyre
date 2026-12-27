@@ -80,7 +80,8 @@ BSResource___A0xac99f91c__EventSources* BSResource___A0xac99f91c__EventSources::
 // sub_140ed0b00  name: BSResource::`anonymous namespace'::EventSources::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSResource::`anonymous namespace'::EventSources; the LE vtable of the class has the same number of slots and this function there)
 // sub_140ed0b00 -- BSResource archive registry scalar-deleting dtor: vtable, tears down the three groups (+0xC0, +0x68,
 // +0x10) in reverse order, clears the global registry pointer DAT_14331b538, frees 0x118 bytes when bit 0 of flags.
-BSResource___A0xac99f91c__EventSources* BSResource___A0xac99f91c__EventSources::Destruct_140ed0b00(char flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Objed0b00.cpp)
+BSResource___A0xac99f91c__EventSources* BSResource___A0xac99f91c__EventSources::Destruct_140ed0b00(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140ed0b00);
     *(void**)this = vtbl_141a44e10;
     sub_140ed04f0((BSTEventSource*)&this->unkC0);

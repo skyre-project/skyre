@@ -164,7 +164,7 @@ struct CombatNavmeshSearchT {
     SKD_METHOD __int64 GetGoalPolicy_CombatPathingGoalPolicyFlank(int expected /* src: GUESS (medium) */); // sub_140896340
     SKD_METHOD void* GetSearchPolicy_CombatPathingGoalPolicyFlank(int flankPolicy /* src: GUESS (low) */); // sub_140896390
     SKD_METHOD char GetNodeConnections_CombatPathingGoalPolicyFlank(char* curNode /* src: GUESS (low) */, unsigned int* openSet /* src: GUESS (low) */); // sub_1408963e0
-    SKD_METHOD unsigned int IsGoalNode(Opaque_140896bd0_request* request /* src: GUESS (low) */);           // sub_140896bd0
+    SKD_METHOD bool IsGoalNode(Opaque_140896bd0_request* request /* src: GUESS (low) */);           // sub_140896bd0
     SKD_METHOD CombatNavmeshSearchT* DeletingDtor_CombatPathingGoalPolicyFlank(unsigned int flags /* src: GUESS (medium) */); // sub_140896c40
     SKD_METHOD void* Construct_CombatPathingGoalPolicyFlank(void* query /* src: GUESS (low) */, long long* queryCtx /* src: GUESS (low) */); // sub_14089c2f0
     SKD_METHOD CombatNavmeshSearchT* Construct_14089c3c0(void* owner /* src: GUESS (low) */, long long* initData /* src: GUESS (low) */); // sub_14089c3c0

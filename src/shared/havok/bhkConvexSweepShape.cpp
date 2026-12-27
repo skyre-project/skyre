@@ -28,7 +28,7 @@ extern "C" long long NiStream_ResolveLinkID(NiStream*);  // 140ee5310
 extern "C" unsigned int* bhkConvexShape_LoadBinary(bhkConvexShape*, NiStream*);  // 141083c10
 extern "C" char DAT_141a8bb98[];
 extern "C" void bhkSerializable_Kill(bhkSerializable* self);  // 141082b90
-extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self);  // 141083bd0
+extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self) throw(...);  // 141083bd0
 extern "C" unsigned int DAT_14369a278;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -63,7 +63,7 @@ struct TagScope_1410ac720 {
     ~TagScope_1410ac720() { *p = old; }
 };
 }
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 extern "C" int DAT_143337858;
 extern "C" int DAT_1433378c8;
@@ -151,22 +151,31 @@ void bhkConvexSweepShape::KillCinfo(bool a2) {
     }
 }
 
+namespace {
+// the destructor of the class and its base, inlined into the deleting destructor
+struct DtorBase1410ac8d0 {
+    ~DtorBase1410ac8d0() {
+        bhkConvexShape_dtor_83bd0((bhkConvexShape*)this);
+    }
+};
+struct DtorBody1410ac8d0 : DtorBase1410ac8d0 {
+    ~DtorBody1410ac8d0() {
+        *(void**)this = bhkConvexSweepShape_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+    }
+};
+}
+
 // sub_1410ac8d0  name: bhkConvexSweepShape::~bhkConvexSweepShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkConvexSweepShape, by order between named slots)
 // bhkConvexSweepShape scalar deleting destructor (sub_1410ac8d0).
-bhkConvexSweepShape* bhkConvexSweepShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/BhkConvexSweepShape_10ac8d0.cpp)
+bhkConvexSweepShape* bhkConvexSweepShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410ac8d0);
-    try {
-        // install bhkConvexSweepShape vtable first, then run base destructor (bhkSerializable::Unk_30)
-        *((void**)this) = bhkConvexSweepShape_vftable;
-        ((void (*)(void**, unsigned int))bhkSerializable_Kill)((void**)this, flags);
-        bhkConvexShape_dtor_83bd0(this);
-        // bit 0 set: deleting variant, free the 0x28-byte block
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x28);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    ((DtorBody1410ac8d0*)this)->~DtorBody1410ac8d0();
+    // bit 0 set: deleting variant, free the 0x28-byte block
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x28);
+    return this;
 }
 
 // sub_1410ac550  name: bhkConvexSweepShape::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes, runs bhkRefObject ctor, stamps a vtable chain, returns object or null)

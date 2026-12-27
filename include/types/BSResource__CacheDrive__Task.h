@@ -50,7 +50,7 @@ struct BSResource__CacheDrive__Task : public BSIntrusiveRefCounted {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long WaitForFlag();        // sub_140ed93a0
-    SKD_METHOD BSResource__CacheDrive__Task* Destruct_140edabc0(char flags /* src: GUESS (high) */); // sub_140edabc0
+    SKD_METHOD BSResource__CacheDrive__Task* Destruct_140edabc0(unsigned int flags /* src: GUESS (high) */); // sub_140edabc0
     SKD_METHOD __int64 AccumulateTotals(unsigned long long* totalSize /* src: GUESS (medium) */); // sub_140ed8530
     SKD_METHOD __int64 CleanFilesFromDrive(void* other__p); // sub_140ed8610
     SKD_METHOD void AddOp(void* entry__p, int index /* src: GUESS (medium) */); // sub_140ed9300

@@ -294,29 +294,33 @@ BSTableCurve* BSTableCurve::Construct_141007630() {
     return this;
 }
 
+namespace {
+// Limits a value to a range.
+__forceinline float ClampTo_141007700(float value, float low, float high) {
+    float raised = value > low ? value : low;
+    return raised < high ? raised : high;
+}
+
+// Rounds a value down to a whole number.
+__forceinline float FloorOf_141007700(float value) {
+    float whole = (float)(int32_t)value;
+    return value - whole < 0.0f ? whole - 1.0f : whole;
+}
+}
+
 // sub_141007700  name: BSTableCurve::GetSample  // src: FO4_PDB (?GetSample@BSTableCurve@@QEBAMM@Z, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 12.4)
 // sub_141007700: Clamps t to [0, 1] and linearly interpolates a float array at (this + 0x10) of count (this + 0x18).
+// body: MUDCRAB (bscore/BSTableCurve_1007700.cpp)
 float BSTableCurve::GetSample(float t) {
     SKD_FN(141007700);
+    float clamped = ClampTo_141007700(t, 0.0f, 1.0f);  // src: GUESS (medium)
     uint32_t lastIdx = (uint32_t)this->tableSize - 1;  // src: GUESS (medium)
-    float clamped = (t <= 0.0f) ? 0.0f : t;  // src: GUESS (medium)
-    if (clamped >= 1.0f)
-        clamped = 1.0f;
-
-    float* data = (float*)this->pfTableA;  // src: GUESS (medium)
     if (clamped == 1.0f)
-        return data[lastIdx];
-
+        return ((float*)this->pfTableA)[lastIdx];
     float pos = (float)lastIdx * clamped;  // src: GUESS (low)
-    float flr = (float)(int32_t)pos;  // src: GUESS (low)
-    if (pos - flr < 0.0f)
-        flr -= 1.0f;
-
-    uint32_t idx = pos;  // src: GUESS (low)
-    float frac = pos - flr;  // src: GUESS (low)
-    float v0 = data[idx];  // src: GUESS (medium)
-    float v1 = data[idx + 1];  // src: GUESS (medium)
-    return (v1 - v0) * frac + v0;
+    float frac = pos - FloorOf_141007700(pos);  // src: GUESS (low)
+    uint32_t idx = (uint32_t)pos;  // src: GUESS (low)
+    return (((float*)this->pfTableA)[idx + 1] - ((float*)this->pfTableA)[idx]) * frac + ((float*)this->pfTableA)[idx];
 }
 
 // sub_141007880  name: BSTableCurve::SaveBinary  // src: FO4_PDB (?SaveBinary@BSTableCurve@@QEAAXAEAVNiStream@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 8.5 above the next one)

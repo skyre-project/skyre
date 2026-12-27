@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140ce72b0_owner) == 0x2A0, "Struct_140ce72b0_owner l
 namespace {
 }
 extern "C" void sub_140ce7470(void* pool /* src: GUESS (low) */, unsigned char release /* src: GUESS (low) */);
-extern "C" void ScrapHeapAllocator_Dtor(void* self);
+extern "C" void ScrapHeapAllocator_Dtor(void* self) throw(...);
 extern "C" void CompactingStore_Store_ProcessBatchDeallocate(void* owner /* src: GUESS (low) */, void* store /* src: GUESS (low) */);
 namespace {
 // Struct_140ce7470_link: the fields this code uses; src: SHAPE (class not known)
@@ -57,22 +57,38 @@ void* CompactingStore__BatchDeallocateOperation::BatchDeallocateOperation() {
     return self;  // src: GUESS (low)
 }
 
+namespace {
+// the owner's TLS slot is cleared when this scope ends, after the batch has been handed back
+struct OwnerTlsRelease_140ce72b0 {
+    Struct_140ce72b0_owner* owner;
+    ~OwnerTlsRelease_140ce72b0() { TlsSetValue(owner->batchDeallocateTlsSlot, nullptr); }
+};
+// base-class part of the teardown, run second: reset the chunk pool
+struct BatchChunksReset_140ce72b0 {
+    CompactingStore__BatchDeallocateOperation* self;
+    ~BatchChunksReset_140ce72b0() { self->Reset(true); }
+};
+// base-class part of the teardown, run last: destroy the scrap heap allocator
+struct BatchScrapHeap_140ce72b0 {
+    CompactingStore__BatchDeallocateOperation* self;
+    ~BatchScrapHeap_140ce72b0() { ScrapHeapAllocator_Dtor(self); }
+};
+}
+
 // sub_140ce72b0  name: CompactingStore::BatchDeallocateOperation::~BatchDeallocateOperation  // src: FO4_PDB (CompactingStore::BatchDeallocateOperation::~BatchDeallocateOperation, Diaphora partial match (Local affinity, ratio 0.784), agrees with candidate rank 1)
 // sub_140ce72b0: release TLS slot of object at +0x40, then run sub_140ce7470(self,true) and sub_140ce3f60(self).
-void CompactingStore__BatchDeallocateOperation::Destruct_140ce72b0() {
+// body: MUDCRAB (unmapped/support/Ownerce72b0.cpp)
+void CompactingStore__BatchDeallocateOperation::Destruct_140ce72b0() noexcept {
     SKD_FN(140ce72b0);
     CompactingStore__BatchDeallocateOperation* self /* src: GUESS (medium) */ = this;
-    try {
-        Struct_140ce72b0_owner* owner = (Struct_140ce72b0_owner*)self->store;  // src: GUESS (medium)
-        if (owner) {
-            CompactingStore_Store_ProcessBatchDeallocate(owner, self);
-            // Clear this object's TLS slot before the teardown calls below.
-            TlsSetValue(owner->batchDeallocateTlsSlot, nullptr);
-        }
-        sub_140ce7470(self, true);
-        ScrapHeapAllocator_Dtor(self);
-    } catch (...) {
-        throw;
+    // destroyed last: the scrap heap allocator; destroyed second: the chunk pool reset
+    BatchScrapHeap_140ce72b0 scrapHeap{self};
+    BatchChunksReset_140ce72b0 chunks{self};
+    Struct_140ce72b0_owner* owner = (Struct_140ce72b0_owner*)self->store;  // src: GUESS (medium)
+    if (owner) {
+        // the owner's TLS slot is cleared when this block ends, after the batch has been handed back
+        OwnerTlsRelease_140ce72b0 release{owner};
+        CompactingStore_Store_ProcessBatchDeallocate(owner, self);
     }
 }
 

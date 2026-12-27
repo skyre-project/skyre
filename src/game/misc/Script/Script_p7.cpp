@@ -189,7 +189,7 @@ struct Opaque_140339a80_unusedArg;
 extern "C" unsigned char Actor_IsInCombatWithActor(Actor* self, Actor* x);  // 1406c9f60
 // Opaque_140339b10_unk3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140339b10_unk3;
-extern "C" float Actor_GetVATSAreaFree(void*, unsigned long long, float);  // 1406a0470
+extern "C" float Actor_GetVATSAreaFree(void*, void*, float);  // 1406a0470
 // Opaque_140339b90_arg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140339b90_arg3;
 // Opaque_140339d10_arg3: an object the code only passes on; src: SHAPE (class not known)
@@ -1293,46 +1293,42 @@ char Script::IsCombatTargetConditionFunction(TESObjectREFR* self /* src: GUESS (
 
 // sub_140339b10  name: Script::GetVATSRightAreaFreeConditionFunction  // src: LE_MAP (?GetVATSRightAreaFreeConditionFunction@Script@@SA_NPAVTESObjectREFR@@PAX1AAN@Z, matched by unique string "VATSRightAreaFree >> %.2f"; was: Script_GetVATSRightAreaFreeConditionFunction (src: FNV_XBOX_PDB))
 // static
+// body: MUDCRAB (unmapped/support/Function_339b10.cpp)
 char Script::GetVATSRightAreaFreeConditionFunction(TESObjectREFR* self /* src: GUESS (medium) */, TESObjectREFR* unk2 /* src: GUESS (low) */, void* unk3__p, double* outValue /* src: GUESS (medium) */) {
     SKD_FN(140339b10);
-    Opaque_140339b10_unk3* unk3 /* src: GUESS (low) */ = (Opaque_140339b10_unk3*)unk3__p;
-    TESObjectREFR* target = 0;  // src: GUESS (medium) (set only when byte 0x1a of ref == 0x3e)
     *outValue = 0.0;
     double freeValue = 0.0;  // src: GUESS (medium) (value written to outValue and logged)
     if (self) {
-        if (self->formType == 0x3e)
-            target = self;
+        TESObjectREFR* target = (self->formType == 0x3e) ? self : nullptr;  // src: GUESS (medium) (set only when byte 0x1a of ref == 0x3e)
         if (target) {
-            freeValue = Actor_GetVATSAreaFree(self, 0, 1.57079637f);
+            freeValue = Actor_GetVATSAreaFree(self, unk2, 1.57079637f);
             *outValue = freeValue;
         }
     }
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (per-thread TLS block)
     // debug log gated by a per-thread flag
-    if (tls->unk600)
+    if (tls_byte_600)
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "VATSRightAreaFree >> %.2f", freeValue);
     return 1;
 }
 
 // sub_140339b90  name: Script::GetVATSLeftAreaFreeConditionFunction  // src: LE_MAP (?GetVATSLeftAreaFreeConditionFunction@Script@@SA_NPAVTESObjectREFR@@PAX1AAN@Z, matched by unique string "VATSLeftAreaFree >> %.2f"; was: Script_GetVATSLeftAreaFreeConditionFunction (src: FNV_XBOX_PDB))
 // static
+// body: MUDCRAB (unmapped/support/Function_339b90.cpp)
 char Script::GetVATSLeftAreaFreeConditionFunction(TESObjectREFR* self /* src: GUESS (medium) */, TESObjectREFR* arg2 /* src: GUESS (low) */, void* arg3__p, double* outAreaFree /* src: GUESS (medium) */) {
     SKD_FN(140339b90);
     Opaque_140339b90_arg3* arg3 /* src: GUESS (low) */ = (Opaque_140339b90_arg3*)arg3__p;
-    TESObjectREFR* validRef = 0;  // src: GUESS (medium) ref is kept only if its type byte at 0x1a is 0x3e
-    double areaFree = 0.0;  // src: GUESS (medium) value returned by sub_1406a0470
     *outAreaFree = 0.0;
+    double areaFree = 0.0;  // src: GUESS (medium) value returned by sub_1406a0470
     if (self) {
-        if (self->formType == 0x3e)
-            validRef = self;
+        TESObjectREFR* validRef = (self->formType == 0x3e) ? self : nullptr;  // src: GUESS (medium) ref is kept only if its type byte at 0x1a is 0x3e
         if (validRef) {
             // sub_1406a0470 is Actor::GetVATSAreaFree (comment only)
-            areaFree = Actor_GetVATSAreaFree(self, 0, 4.71238899f);
+            areaFree = Actor_GetVATSAreaFree(self, arg2, 4.71238899f);
             *outAreaFree = areaFree;
         }
     }
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread block
-    if (tlsBlock->unk600)
+    // debug log gated by a per-thread flag
+    if (tls_byte_600)
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "VATSLeftAreaFree >> %.2f", areaFree);
     return 1;
 }
@@ -1340,49 +1336,42 @@ char Script::GetVATSLeftAreaFreeConditionFunction(TESObjectREFR* self /* src: GU
 // sub_140339d10  name: Script::GetVATSRightTargetVisibleConditionFunction  // src: LE_MAP (?GetVATSRightTargetVisibleConditionFunction@Script@@SA_NPAVTESObjectREFR@@PAX1AAN@Z, matched by unique string "VATSRightTargetVisible >> %.2f"; was: Script_GetVATSRightTargetVisibleConditionFunction (src: FNV_XBOX_PDB))
 // sub_140339d10: VATS right-target visibility probe; stores distance as double, logs if TLS debug flag set, returns 1
 // static
+// body: MUDCRAB (unmapped/support/Function_339d10.cpp)
 char Script::GetVATSRightTargetVisibleConditionFunction(TESObjectREFR* self /* src: GUESS (medium) */, TESObjectREFR* arg2 /* src: GUESS (low) */, void* arg3__p, double* outDistance /* src: GUESS (medium) */) {
     SKD_FN(140339d10);
     Opaque_140339d10_arg3* arg3 /* src: GUESS (low) */ = (Opaque_140339d10_arg3*)arg3__p;
-    TESObjectREFR* target = 0;  // src: GUESS (medium) set only when self has type byte 0x3e
     double distance = 0.0;  // src: GUESS (medium) value written to outDistance
     *outDistance = 0.0;
     if (self) {
-        if (self->formType == 0x3e)
-            target = self;
+        TESObjectREFR* target = (self->formType == 0x3e) ? self : 0;  // src: GUESS (medium) set only when self has type byte 0x3e
         if (target) {
-            float angle = Actor_GetVATSTargetVisible(self, arg2, 1.57079637f);  // src: GUESS (low) pi/2 passed as float
-            distance = angle;
+            distance = Actor_GetVATSTargetVisible(self, arg2, 1.57079637f);  // src: GUESS (low) pi/2 passed as float
             *outDistance = distance;
         }
     }
-    ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) thread-local slot lookup
-    if (tlsData->unk600)
+    if (tls_byte_600)
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "VATSRightTargetVisible >> %.2f", distance);
     return 1;
 }
 
 // sub_140339e10  name: Script::GetVATSBackTargetVisibleConditionFunction  // src: LE_MAP (?GetVATSBackTargetVisibleConditionFunction@Script@@SA_NPAVTESObjectREFR@@PAX1AAN@Z, matched by unique string "VATSBackTargetVisible >> %.2f"; was: Script_GetVATSBackTargetVisibleConditionFunction (src: FNV_XBOX_PDB))
 // static
+// body: MUDCRAB (unmapped/support/Function_339e10.cpp)
 char Script::GetVATSBackTargetVisibleConditionFunction(TESObjectREFR* self /* src: GUESS (medium) */, TESObjectREFR* probeCtx /* src: GUESS (low) */, void* unusedArg3__p, double* outVisibility /* src: GUESS (medium) */) {
     SKD_FN(140339e10);
-    Opaque_140339e10_unusedArg3* unusedArg3 /* src: GUESS (low) */ = (Opaque_140339e10_unusedArg3*)unusedArg3__p;
-    TESObjectREFR* targetRef = 0;  // src: GUESS (medium)
     *outVisibility = 0.0;
     double visibility = 0.0;  // src: GUESS (medium)
     if (self) {
         // only refs with type byte 0x3e (at +0x1a) are probed
-        if (self->formType == 0x3e)
-            targetRef = self;
+        TESObjectREFR* targetRef = (self->formType == 0x3e) ? self : nullptr;
         if (targetRef) {
             // 3.14159274f is pi, passed as the probe's float argument
             visibility = Actor_GetVATSTargetVisible(self, probeCtx, 3.14159274f);
             *outVisibility = visibility;
         }
     }
-    // TLS block lookup via gs:[0x58] indexed by a global slot
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(unsigned long long)g_tls_index];  // src: GUESS (medium)
     // debug log gated by per-thread flag at +0x600
-    if (tlsBlock->unk600)
+    if (tls_byte_600)
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "VATSBackTargetVisible >> %.2f", visibility);
     return 1;
 }
@@ -1414,15 +1403,14 @@ char Script::GetVATSFrontTargetVisibleConditionFunction(TESObjectREFR* self /* s
 
 // sub_140342b90  name: Script::InitializeData  // src: COMMONLIB (vtable slot 0x4: void InitializeData() override)
 // sub_140342b90 — initializes object fields and clears TLS byte at +0x600
+// body: MUDCRAB (bsscript/Script_342b90.cpp)
 void Script::InitializeData() {
     SKD_FN(140342b90);
     Script* self = (Script*)this;
-    (*(unsigned long long*)&self->header.variableCount) = 0;
-    (*(unsigned long long*)&self->header.dataSize) = 0;
-    (*(unsigned int*)&self->header.isQuestScript) = 0;
+    memset(&self->header, 0, sizeof(self->header));
     (*(unsigned long long*)&self->data) = 0;
     (*(unsigned long long*)&self->text) = 0;
-    flag_tls600 = 0;
+    tls_byte_600 = 0;
     (*(unsigned long long*)&self->parentQuest) = 0;
     (*(unsigned long long*)&self->profilerTimer) = 0;
     (*(unsigned int*)&self->questScriptGetSecondsBuffer) = 0;
@@ -2055,12 +2043,12 @@ char Script::GetHitLocationFunction(SCRIPT_PARAMETER* self /* src: GUESS (low) *
 // sub_140361190  name: Script::GetIsMovingFunction  // src: LE_MAP (?GetIsMovingFunction@Script@@SA_NPBUSCRIPT_PARAMETER@@PBDPAVTESObjectREFR@@2PAV1@PAVScriptLocals@@AANAAI@Z, matched by unique string "IsMoving >> %0.0f"; was: Cmd_IsMoving_Execute (src: FNV_DECOMP))
 // sub_140361190: call sub_140338e30(a3,0,0,a7); if TLS flag +0x600 set, debug-print "IsMoving" with *a7; return 1.
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_361190.cpp)
 char Script::GetIsMovingFunction(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* unusedArg2 /* src: GUESS (low) */, TESObjectREFR* target /* src: GUESS (low) */, TESObjectREFR* unusedArg4 /* src: GUESS (low) */, Script* unusedArg5 /* src: GUESS (low) */, ScriptLocals* unusedArg6 /* src: GUESS (low) */, double* speed /* src: GUESS (low) */) {
     SKD_FN(140361190);
     IsMoving_Condition((Actor*)target, 0, 0, speed);
-    ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    // debug print gated by a per-thread flag at +0x600
-    if (tlsData->unk600)
+    // debug print gated by the per-thread flag at +0x600
+    if (tls_byte_600)
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "IsMoving >> %0.0f", *speed);
     return 1;
 }
@@ -2068,13 +2056,12 @@ char Script::GetIsMovingFunction(SCRIPT_PARAMETER* self /* src: GUESS (low) */, 
 // sub_140361200  name: Script::GetIsTurningFunction  // src: LE_MAP (?GetIsTurningFunction@Script@@SA_NPBUSCRIPT_PARAMETER@@PBDPAVTESObjectREFR@@2PAV1@PAVScriptLocals@@AANAAI@Z, matched by unique string "IsTurning >> %0.0f"; was: Cmd_IsTurning_Execute (src: FNV_DECOMP))
 // sub_140361200: calls sub_140338fc0(a3,0,0,a7); if TLS flag +0x600 is set, logs "IsTurning >> %0.0f" with *a7; returns 1.
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_361200.cpp)
 char Script::GetIsTurningFunction(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* unusedArg1 /* src: GUESS (low) */, TESObjectREFR* target /* src: GUESS (medium) */, TESObjectREFR* unusedArg2 /* src: GUESS (low) */, Script* unusedArg3 /* src: GUESS (low) */, ScriptLocals* unusedArg4 /* src: GUESS (low) */, double* outValue /* src: GUESS (medium) */) {
     SKD_FN(140361200);
     IsTurning_Condition(target, 0, 0, outValue);
-    char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-    char* tlsBlock = *(char**)(tlsBase + (unsigned)(*(int*)&g_tls_index) * 8);  // src: GUESS (medium)
-    // Debug flag at +0x600 gates the trace output.
-    if (*(tlsBlock + 0x600)) {
+    // debug flag: thread-local byte at TLS offset 0x600
+    if (tls_byte_600) {
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "IsTurning >> %0.0f", *outValue);
     }
     return 1;

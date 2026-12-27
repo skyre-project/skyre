@@ -234,8 +234,16 @@ void FilterSideBar::OnEntryFocusChanged(Struct_14161c500* evt /* src: GUESS (low
     }
 }
 
+namespace {
+// number of child pointers; read again on every pass of the scan
+inline unsigned long long ChildCount_14161c5f0(FilterSideBar* self) {
+    return (unsigned long long)(((char*)self->unk70 - (char*)self->unk68) >> 3);
+}
+}
+
 // sub_14161c5f0  name: FilterSideBar::ContainsPoint  // src: GUESS (confidence: medium) (point-in-region query, out-record fill)
 // Point-in-region query: vtable probes, bounds check on (x,y), child-vector scan, fills out-record.
+// body: MUDCRAB (skyrim/interface/FilterSideBar.cpp)
 char FilterSideBar::ContainsPoint(float* pos /* src: GUESS (medium) */, Struct_14161c5f0* outRecord /* src: GUESS (medium) */) {
     SKD_FN(14161c5f0);
     // First probe: an excluded object short-circuits the query as a hit.
@@ -251,18 +259,14 @@ char FilterSideBar::ContainsPoint(float* pos /* src: GUESS (medium) */, Struct_1
                 char* regionB = (char*)this->unkD8;  // src: GUESS (low)
                 if (!(*(unsigned char (**)(void*, float*, char*))(*(char**)regionB + 0x20))(regionB, pos, (char*)outRecord)) {
                     // Scan the child list; the first child that accepts the point fills the record.
-                    char* children = (char*)this->unk68;  // src: GUESS (medium)
-                    unsigned long long index = 0;  // src: GUESS (medium)
-                    if ((((char*)this->unk70 - children) >> 3)) {
-                        while (!(*(unsigned char (**)(void*, float*, char*))(*(char**)**(char***)(children + 8 * index) + 0x20))(**(char***)(children + 8 * index), pos, (char*)outRecord)) {
-                            children = (char*)this->unk68;
-                            if (++index >= (unsigned long long)(((char*)this->unk70 - children) >> 3))
-                                goto L11;
+                    for (unsigned long long index = 0; index < ChildCount_14161c5f0(this); ++index) {
+                        char** item = *(char***)((char*)this->unk68 + 8 * index);  // src: GUESS (medium)
+                        char* child = *item;
+                        if ((*(unsigned char (**)(void*, float*, char*))(*(char**)child + 0x20))(child, pos, (char*)outRecord)) {
+                            outRecord->unk0C = index;
+                            return 1;
                         }
-                        outRecord->unk0C = index;
-                        return 1;
                     }
-                L11:
                     // No child matched: record this object and its stored id.
                     outRecord->unk00 = this;
                     outRecord->unk14 = this->unk50;

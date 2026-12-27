@@ -1,5 +1,5 @@
 // name: Actor_TransferChunkedQueue  // src: GUESS (confidence: low) (drains chunk list src into dst, allocates 0x88-byte chunks via sub_140ce3e60, returns cursor)
-// sub_1406b77a0: drain chunked list a1 into list a2 (allocating 0x88-byte chunks as needed); returns final cursor.
+// sub_1406b77a0: drain chunked list a1 into list a2 (allocating 0x88-byte chunks as needed).
 #include "types/Struct_14021fd70.h"
 
 namespace {
@@ -29,82 +29,109 @@ struct Struct_1406b77a0_src {
 };
 static_assert(sizeof(Struct_1406b77a0_src) == 0x30, "Struct_1406b77a0_src layout");
 }
-typedef unsigned long long ull;
-#define Q(p, o) (*(ull*)((char*)(p) + (o)))
+namespace {
+// a pointer-entry chunk: 16 slots, the link to the next chunk at +0x80
+struct Chunk_1406b77a0 {
+    void* items[16];
+    Chunk_1406b77a0* next;
+};
+static_assert(sizeof(Chunk_1406b77a0) == 0x88, "Chunk_1406b77a0 layout");
+
+// the chain of chunks: the head chunk and the next-pointer slot of the tail chunk
+struct BlockList_1406b77a0 {
+    void Append(Chunk_1406b77a0* chunk) {
+        chunk->next = nullptr;
+        *tailNextPtr = chunk;
+        tailNextPtr = &chunk->next;
+    }
+
+    Chunk_1406b77a0* headChunk;     // 00
+    Chunk_1406b77a0** tailNextPtr;  // 08
+};
+static_assert(sizeof(BlockList_1406b77a0) == 0x10, "BlockList_1406b77a0 layout");
+
+// the chunked list on both sides; same field offsets as Struct_1406b77a0_src and Struct_14021fd70
+struct ChunkQueue_1406b77a0 {
+    BlockList_1406b77a0 blocks;      // 00
+    Chunk_1406b77a0* writeChunk;     // 10
+    Chunk_1406b77a0* freeChunks;     // 18
+    void** writePtr;                 // 20
+    void** readPtr;                  // 28
+    unsigned int count;              // 30
+};
+static_assert(offsetof(ChunkQueue_1406b77a0, count) == 0x30, "ChunkQueue_1406b77a0 layout");
+
+// a read position in a chunked list
+struct ChunkIterator_1406b77a0 {
+    Chunk_1406b77a0* chunk;
+    void** ptr;
+
+    void Advance() {
+        ++ptr;
+        if (ptr >= &chunk->items[16]) {
+            chunk = chunk->next;
+            if (chunk)
+                ptr = &chunk->items[0];
+        }
+    }
+};
+}
 
 extern "C" void* DefaultAllocator_Allocate(void* self, unsigned long long size);  // 140ce3e60
 
-extern "C" void* sub_1406b77a0(Struct_1406b77a0_src* srcListPtr /* src: GUESS (medium) */, Struct_14021fd70* dstListPtr /* src: GUESS (medium) */) {
-    Struct_1406b77a0_src* src = srcListPtr;  // src: GUESS (medium)
-    Struct_14021fd70* dst = dstListPtr;  // src: GUESS (medium)
-    ull cursor;  // src: GUESS (low)
-    ull srcEnd;  // src: GUESS (medium)
-    ull srcHead;  // src: GUESS (medium)
-    ull drainPos;  // src: GUESS (low)
-    ull srcChunk;  // src: GUESS (low)
-    ull dstHead;  // src: GUESS (medium)
-    ull dstChunk;  // src: GUESS (low)
+namespace {
+// a slot pointer at the end of its chunk moves to the start of the next chunk
+void** Normalize_1406b77a0(Chunk_1406b77a0* chunk, void** ptr) {
+    void** result = ptr;
+    if (chunk && ptr >= &chunk->items[16]) {
+        if (chunk->next)
+            result = &chunk->next->items[0];
+    }
+    return result;
+}
 
-    cursor = src->unk28;
-    srcEnd = src->unk20;
-    srcHead = src->unk10;
-    if (cursor == srcEnd) {
-        drainPos = srcEnd;
-        if (srcHead) {
-            // chunk link pointer lives at +0x80 inside each 0x88-byte chunk
-            cursor = srcHead + 0x80;
-            if (srcEnd >= cursor) {
-                cursor = *(ull*)cursor;
-                if (cursor)
-                    drainPos = cursor;
-            }
-        }
-        srcChunk = 0;
+// returns a free slot at the back of the list, taking a free chunk or allocating one when the tail chunk is full
+void** ReserveBack_1406b77a0(ChunkQueue_1406b77a0* q) {
+    if (!q->writeChunk || q->writePtr == &q->writeChunk->items[16]) {
+        Chunk_1406b77a0* chunk = q->freeChunks;
+        if (chunk)
+            q->freeChunks = chunk->next;
+        else
+            chunk = (Chunk_1406b77a0*)DefaultAllocator_Allocate(q, sizeof(Chunk_1406b77a0));
+        q->blocks.Append(chunk);
+        q->writeChunk = chunk;
+        q->writePtr = chunk->items;
+        if (!q->readPtr)
+            q->readPtr = chunk->items;
+    }
+    void** slot = q->writePtr;
+    ++q->count;
+    q->writePtr = slot + 1;
+    return slot;
+}
+}
+
+// body: MUDCRAB (unmapped/support/FreeFunction_6b77a0.cpp)
+extern "C" void sub_1406b77a0(Struct_1406b77a0_src* srcListPtr /* src: GUESS (medium) */, Struct_14021fd70* dstListPtr /* src: GUESS (medium) */) {
+    ChunkQueue_1406b77a0* src = (ChunkQueue_1406b77a0*)srcListPtr;  // src: GUESS (medium)
+    ChunkQueue_1406b77a0* dst = (ChunkQueue_1406b77a0*)dstListPtr;  // src: GUESS (medium)
+    void** const origRead = src->readPtr;
+    void** endPtr = src->writePtr;
+    Chunk_1406b77a0* const endChunk = src->writeChunk;
+
+    ChunkIterator_1406b77a0 it;
+    if (origRead == endPtr) {
+        it.ptr = Normalize_1406b77a0(endChunk, endPtr);
+        it.chunk = nullptr;
     } else {
-        srcChunk = src->unk00;
-        drainPos = 0;
-        if (srcChunk)
-            drainPos = src->unk28;
+        it.chunk = src->blocks.headChunk;
+        it.ptr = it.chunk ? origRead : nullptr;
     }
-    if (srcHead) {
-        cursor = srcHead + 0x80;
-        if (srcEnd >= cursor) {
-            cursor = *(ull*)cursor;
-            if (cursor)
-                srcEnd = cursor;
-        }
+
+    endPtr = Normalize_1406b77a0(endChunk, endPtr);
+    while (it.ptr != endPtr) {
+        *ReserveBack_1406b77a0(dst) = *it.ptr;
+        *it.ptr = nullptr;
+        it.Advance();
     }
-    while (drainPos != srcEnd) {
-        dstHead = (ull)dst->unk10;
-        if (!dstHead || (dstChunk = (ull)dst->unk20) == dstHead + 0x80) {
-            // destination tail chunk is full: reuse a free chunk or allocate a new one
-            dstChunk = (ull)dst->unk18;
-            if (dstChunk)
-                *(unsigned long long*)&dst->unk18 = Q(dstChunk, 0x80);
-            else
-                dstChunk = (ull)DefaultAllocator_Allocate(dstListPtr, 0x88);
-            Q(dstChunk, 0x80) = 0;
-            *(ull*)dst->unk08 = dstChunk;
-            *(unsigned long long*)&dst->unk08 = dstChunk + 0x80;
-            {
-                bool zf = (dst->unk28 == nullptr);
-                *(unsigned long long*)&dst->unk10 = dstChunk;
-                if (zf)
-                    *(unsigned long long*)&dst->unk28 = dstChunk;
-            }
-        }
-        ++dst->unk30;
-        *(unsigned long long*)&dst->unk20 = dstChunk + 8;
-        *(ull*)dstChunk = *(ull*)drainPos;
-        cursor = srcChunk + 0x80;
-        *(ull*)drainPos = 0;
-        drainPos += 8;
-        if (drainPos >= srcChunk + 0x80) {
-            // source chunk exhausted: advance to its successor
-            srcChunk = *(ull*)cursor;
-            if (srcChunk)
-                drainPos = srcChunk;
-        }
-    }
-    return (void*)cursor;
 }

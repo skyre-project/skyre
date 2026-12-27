@@ -74,10 +74,10 @@ extern "C" char DAT_1418631c0[];
 extern "C" char DAT_1417df548[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" void TESForm_ClearData(void* self);  // 1401e36b0
+extern "C" void TESForm_ClearData(void* self) throw(...);  // 1401e36b0
 struct BSStringPool__Entry;
-extern "C" void TESTopicInfo_SetInfoIndex(char* obj /* src: GUESS (low) */, unsigned short flags /* src: GUESS (low) */);  // 1403f2620
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
+extern "C" void TESTopicInfo_SetInfoIndex(char* obj /* src: GUESS (low) */, unsigned short flags /* src: GUESS (low) */) throw(...);  // 1403f2620
+extern "C" void BSFixedString_Release(clib::BSFixedString* str) throw(...);  // 140eb1100
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 14010ba30
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
@@ -162,7 +162,7 @@ struct ScrapGuard {
     ~ScrapGuard() { BSTArrayBase_dtor_e0ca0(p); }
 };
 }
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 
 // sub_1403ed7e0  name: TESTopic::TESTopic  // src: EXE (RTTI TESTopic; constructor stores vtbl_141862fe0)
 // TESTopic::TESTopic(this, flag) -- base ctor, sub-object init, vtable and field setup
@@ -556,32 +556,75 @@ void TESTopic::Compact() {
     }
 }
 
+namespace {
+// releases the topic's form editor id when its scope ends
+struct FormEditorIdRelease_1403f0910 {
+    clib::BSFixedString* str;
+    explicit FormEditorIdRelease_1403f0910(clib::BSFixedString* a_str) : str(a_str) {}
+    ~FormEditorIdRelease_1403f0910() { BSFixedString_Release(str); }
+};
+
+// releases the topic's full name when its scope ends; the TESFullName view is set on entry and the base form view on exit
+struct FullNameRelease_1403f0910 {
+    TESTopic* topic;
+    explicit FullNameRelease_1403f0910(TESTopic* a_topic) : topic(a_topic) {
+        (*(void**)&static_cast<TESFullName&>(*topic)) = TESFullName_vftable;
+    }
+    ~FullNameRelease_1403f0910() {
+        BSFixedString_Release(&topic->fullName);
+        (*(void**)&static_cast<TESFullName&>(*topic)) = BaseFormComponent_vftable;
+    }
+};
+
+// The teardown of a topic. It runs in this object's destructor, so the members it releases stay alive across its calls.
+struct TopicDtorBody_1403f0910 {
+    TESTopic* topic;
+
+    // The topic starts out with its own vtables; the TESFullName view is set as well.
+    explicit TopicDtorBody_1403f0910(TESTopic* a_topic) :
+        topic(a_topic)
+    {
+        (*(void**)topic) = TESTopic_vftable;
+        (*(void**)&static_cast<TESFullName&>(*topic)) = TESTopic_vftable_TESFullName;
+    }
+
+    // Releases each line and the array of lines, clears the form's data and names, then runs the base teardown.
+    ~TopicDtorBody_1403f0910() {
+        // release each owned TESTopicInfo before freeing the array
+        for (unsigned int i = 0; i < topic->numTopicInfos; i++) {  // src: GUESS (medium)
+            TESTopicInfo* info = topic->topicInfos[i];  // src: GUESS (medium)
+            if (info) {
+                TESTopicInfo_SetInfoIndex((char*)info, 0xFFFF);
+                ((void (*)(void*, int))(*(const TESTopicInfo_vtbl**)(info))->__vecDelDtor)(info, 1);
+            }
+        }
+        TESTopicInfo** oldInfos = topic->topicInfos;  // src: GUESS (medium)
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(oldInfos, false);
+        topic->topicInfos = nullptr;
+        topic->numTopicInfos = 0;
+        TESForm_ClearData(topic);
+        {
+            FormEditorIdRelease_1403f0910 editorId(&topic->formEditorID);
+        }
+        {
+            FullNameRelease_1403f0910 fullName(topic);
+        }
+        topic->TESForm::Destruct();
+    }
+};
+}
+
 // sub_1403f0910  name: TESTopic::~TESTopic  // src: COMMONLIB (vtable slot 0x0: ~TESTopic() override)
 // TESTopic dtor body (sub_1403f0910): reset vtables, release entries, base dtors, optional delete(size 0x60).
-TESTopic* TESTopic::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/TESTopic_3f0910.cpp)
+TESTopic* TESTopic::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1403f0910);
-    (*(void**)this) = TESTopic_vftable;
-    (*(void**)&static_cast<TESFullName&>(*this)) = TESTopic_vftable_TESFullName;
-    // release each owned TESTopicInfo before freeing the array
-    for (unsigned i = 0; i < this->numTopicInfos; i++) {  // src: GUESS (medium)
-        TESTopicInfo* info = this->topicInfos[i];  // src: GUESS (medium)
-        if (info) {
-            TESTopicInfo_SetInfoIndex((char*)info, 0xFFFF);
-            ((void (*)(void*, int))(*(const TESTopicInfo_vtbl**)(info))->__vecDelDtor)(info, 1);
-        }
+    {
+        // the teardown runs when this scope ends, before the block is freed
+        TopicDtorBody_1403f0910 teardown(this);
     }
-    TESTopicInfo** oldInfos = this->topicInfos;  // src: GUESS (medium)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(oldInfos, false);
-    this->topicInfos = nullptr;
-    this->numTopicInfos = 0;
-    TESForm_ClearData(this);
-    BSFixedString_Release(&this->formEditorID);
-    (*(void**)&static_cast<TESFullName&>(*this)) = TESFullName_vftable;
-    BSFixedString_Release(&this->fullName);
-    (*(void**)&static_cast<TESFullName&>(*this)) = BaseFormComponent_vftable;
-    this->TESForm::Destruct();
     if (deleteFlags & 1)
         operator_delete_sized(this, 0x60);
     return this;

@@ -11,12 +11,11 @@ extern "C" char DAT_141843138[];
 extern "C" char DAT_14184089c[];
 extern "C" char DAT_141840898[];
 
-extern "C" char sub_14037d9d0() {
-    const char* statusText = str_OFF;  // src: GUESS (medium) ON/OFF label chosen below
+// body: MUDCRAB (leaves/GlobalToggleHandler.cpp)
+extern "C" bool sub_14037d9d0() {
     *(unsigned char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderReflectionsRayTracing) + 0x10) =
         *(unsigned char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderReflectionsRayTracing) + 0x10) == 0;
-    if (*(unsigned char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderReflectionsRayTracing) + 0x10))
-        statusText = str_ON;
-    ConsoleLog_PrintLine(g_pConsoleLog, str_ReflectionsIsNowS, statusText);
-    return 1;
+    ConsoleLog_PrintLine(g_pConsoleLog, str_ReflectionsIsNowS,
+        *(unsigned char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderReflectionsRayTracing) + 0x10) ? str_ON : str_OFF);
+    return true;
 }

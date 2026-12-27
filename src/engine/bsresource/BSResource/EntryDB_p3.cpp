@@ -133,16 +133,17 @@ extern "C" void BSResourceDeferredQueue_Flush(void* self, char flag);  // 14050e
 extern "C" void DerivedObj_dtor(void* self);  // 14050d5f0
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 extern "C" char* sub_140ec7e70(char* self);
-extern "C" void sub_140ec7ee0();
-extern "C" void BSResource_Table_FindOrCreateRecord(char* record /* src: GUESS (low) */, void* recordKey /* src: GUESS (low) */, void* recordData /* src: GUESS (low) */);  // 140ec83d0
-extern "C" void** sub_140515810(char* table /* src: GUESS (low) */, void* recordKey /* src: GUESS (low) */, void* recordData /* src: GUESS (low) */);
-extern "C" void BSTScatterTable_Compact(char* table /* src: GUESS (low) */);  // 140514fd0
+extern "C" void sub_140ec7ee0(char* self);
+extern "C" void BSResource_Table_FindOrCreateRecord(char* record /* src: GUESS (low) */, void* recordKey /* src: GUESS (low) */, void* recordData /* src: GUESS (low) */) throw(...);  // 140ec83d0
+extern "C" void** sub_140515810(char* table /* src: GUESS (low) */, void* recordKey /* src: GUESS (low) */, void* recordData /* src: GUESS (low) */) throw(...);
+extern "C" void BSTScatterTable_Compact(char* table /* src: GUESS (low) */) throw(...);  // 140514fd0
 extern "C" char DAT_1420b3360[];
 namespace {
-struct Guard {
+// the 192-byte lookup buffer of AddEntryLocked; its constructor and destructor bracket the calls that use it
+struct Guard_140514d10 {
     char buf[192];
-    Guard() { sub_140ec7e70(buf); }
-    ~Guard() { ((void (*)(char*))sub_140ec7ee0)(buf); }
+    Guard_140514d10() { sub_140ec7e70(buf); }
+    ~Guard_140514d10() { sub_140ec7ee0(buf); }
 };
 }
 extern "C" char DAT_141a05ff0[];
@@ -225,38 +226,52 @@ void* EntryDB::DeletingDtor_14050d9c0(unsigned int a2 /* src: GUESS (low) */) {
     return base;  // src: GUESS (low)
 }
 
-// sub_140514d10  name: BSResource::EntryDB::AddEntryLocked  // src: GUESS (confidence: low) (spin-lock on self+0x110, inserts a table entry, compacts when over half full)
-// Spin-lock guarded slot update on a 192-byte scoped guard object; returns 0.
-long long EntryDB::AddEntryLocked(void* recordKey /* src: GUESS (low) */, void* recordData /* src: GUESS (low) */) {
-    SKD_FN(140514d10);
-    Guard guard;  // src: GUESS (low)
-    BSResource_Table_FindOrCreateRecord(guard.buf, recordKey, recordData);  // src: GUESS (low)
-    Struct_140514d10_slot* slot = (Struct_140514d10_slot*)((Struct_140514d10_this*)this)->unk110;  // src: GUESS (low)
-    // lock word lives at slot + 0x1C
-    unsigned int spinCount = 0;  // src: GUESS (low)
-    // spin lock: wait until the lock word is acquired (0 -> 0x80000000)
-    while (_InterlockedCompareExchange((volatile long*)&slot->unk1C, 0x80000000, 0)) {
-        if (spinCount >= 0x2710) {
-            Sleep(1);
-        } else {
-            ++spinCount;
-            Sleep(0);
+namespace {
+// the writer lock of an entry table; the lock word is shared between threads
+struct EntryLock_140514d10 {
+    volatile long* state;
+    // waits without a pause at first, then sleeps a millisecond at a time
+    void Acquire() {
+        unsigned int attempts = 0;
+        bool acquired = false;
+        while (!acquired) {
+            if (_InterlockedCompareExchange(state, 0x80000000, 0) == 0) {
+                acquired = true;
+            } else if (attempts < 0x2710) {
+                ++attempts;
+                Sleep(0);
+            } else {
+                Sleep(1);
+            }
         }
     }
+    // gives the lock back
+    void Release() { *state = 0; }
+};
+}
+
+// sub_140514d10  name: BSResource::EntryDB::AddEntryLocked  // src: GUESS (confidence: low) (spin-lock on self+0x110, inserts a table entry, compacts when over half full)
+// Spin-lock guarded slot update on a 192-byte scoped guard object; returns 0.
+// body: MUDCRAB (bssystem/EntryDB_42eed0.cpp)
+long long EntryDB::AddEntryLocked(void* recordKey /* src: GUESS (low) */, void* recordData /* src: GUESS (low) */) {
+    SKD_FN(140514d10);
+    Guard_140514d10 guard;  // src: GUESS (low)
+    BSResource_Table_FindOrCreateRecord(guard.buf, recordKey, recordData);  // src: GUESS (low)
+    Struct_140514d10_slot* slot = (Struct_140514d10_slot*)((Struct_140514d10_this*)this)->unk110;  // src: GUESS (low)
+    // the lock word lives at slot + 0x1C
+    EntryLock_140514d10 lock{(volatile long*)&slot->unk1C};
+    lock.Acquire();
     void** entry = sub_140515810((char*)slot, recordKey, g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry);  // src: GUESS (low)
     if (entry && (void*)g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry != *entry) {
         *entry = g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry;
-        unsigned int newCount = slot->unk0C + 1;  // src: GUESS (low)
-        slot->unk0C = newCount;
+        ++slot->unk0C;
         --slot->unk10;
-        unsigned int capacity = slot->unk08;  // src: GUESS (low)
         // compact when the table is large and more than half of it is in use
-        if (capacity > 0x20 && newCount > (capacity >> 1))
+        if (slot->unk08 > 0x20 && slot->unk0C > slot->unk08 / 2)
             BSTScatterTable_Compact((char*)slot);
         _mm_mfence();
     }
-    // release the lock
-    slot->unk1C = 0;
+    lock.Release();
     return 0;
 }
 

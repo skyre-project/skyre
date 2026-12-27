@@ -10,10 +10,14 @@ struct Opaque_140a30790_unused;
 extern "C" float asinf_a9900(float);  // 1415a9900
 extern "C" char str_1419a2690[];
 
+// body: MUDCRAB (unmapped/support/FreeFunction_a30790.cpp)
 extern "C" float sub_140a30790(BSScript__Internal__VirtualMachine* apVM /* name src: FO4_PDB */, unsigned int auiStackID /* name src: FO4_PDB */, Opaque_140a30790_unused* unused /* src: GUESS (low) */, float x /* src: GUESS (high) */) {
-    // asin is only defined on [-1, 1]; out-of-range input takes the error path
-    if (fabsf(x) <= 1.0f)
-        return asinf_a9900(x) * 57.295776f;  // radians -> degrees
-    apVM->PostErrorToLogger_2(str_ArgumentForAsinOutOfRangeMustBeBetween1And1, auiStackID, 2);
-    return 0.0f;
+    // asin is only defined on [-1, 1]; out-of-range input is reported and gives 0
+    float degrees = 0.0f;
+    if (fabsf(x) > 1.0f) {
+        apVM->PostErrorToLogger_2(str_ArgumentForAsinOutOfRangeMustBeBetween1And1, auiStackID, 2);
+    } else {
+        degrees = asinf_a9900(x) * 57.295776f;  // radians -> degrees
+    }
+    return degrees;
 }

@@ -544,21 +544,17 @@ bool NiMatrix3::ToEulerAnglesZXY(float* a, float* b, float* rfYAngle /* name src
 
 // sub_140edfae0  name: NiMatrix3::LoadBinary  // src: LE_MAP (?LoadBinary@NiMatrix3@@QAEXAAVNiStream@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140edfae0 -- read a 3x3 float matrix (9 consecutive 32-bit values) from the owner's input stream (+0x298).
-unsigned NiMatrix3::LoadBinary(NiStream* owner /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/Owneredfae0_edfae0.cpp)
+void NiMatrix3::LoadBinary(NiStream& owner /* src: GUESS (high) */) {
     SKD_FN(140edfae0);
-    float* matrix /* src: GUESS (medium) */ = (float*)this;
-    unsigned readCount = 0;  // src: GUESS (medium) last read() return value
     for (int row = 0; row < 3; ++row) {  // src: GUESS (high)
-        for (int col = 0; col < 3; ++col) {  // src: GUESS (high)
+        for (int column = 0; column < 3; ++column) {  // src: GUESS (high)
             // iStr is read as the raw Stream interface, not as NiBinaryStream
-            Stream* stream = (Stream*)owner->iStr;  // src: GUESS (medium)
+            Stream* reader = (Stream*)owner.iStr;  // src: GUESS (medium)
             unsigned elemSize = 4;  // src: GUESS (low) element size passed by pointer
-            readCount = stream->read(stream, matrix, 4, &elemSize, 1);
-            stream->pos += readCount;
-            matrix += 1;
+            reader->pos += reader->read(reader, &((float (*)[3])this)[row][column], 4, &elemSize, 1);
         }
     }
-    return readCount;  // src: GUESS (low)
 }
 
 // sub_140edfb70  name: NiMatrix3::SaveBinary  // src: FO4_PDB (NiMatrix3::SaveBinary, grow rv6 G1)

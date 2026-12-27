@@ -5,11 +5,9 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-// Opaque_14091d7d0_child: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_14091d7d0_child;
 extern "C" char DAT_1418eec28[];
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
+extern "C" void RefCountImpl_Release(void* p) throw(...);  // 140cf3250
 struct CraftingSubMenus__EnchantConstructMenu;
 namespace {
 // Struct_14091ce80_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -35,21 +33,28 @@ static_assert(sizeof(Struct_14091ce80_v2) == 0x210, "Struct_14091ce80_v2 layout"
 extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(CraftingSubMenus__EnchantConstructMenu* a1, void* a2, char a3);
 extern "C" long long CraftingSubMenus_EnchantConstructMenu_DisenchantSelectedItem(CraftingSubMenus__EnchantConstructMenu* a1);
 
-// sub_14091d7d0  name: CraftingSubMenus::EnchantConstructMenu::EnchantMenuDisenchantCallback::`scalar deleting destructor'  // src: LE_MAP (??_GEnchantMenuDisenchantCallback@EnchantConstructMenu@CraftingSubMenus@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
-CraftingSubMenus__EnchantConstructMenu__EnchantMenuDisenchantCallback* CraftingSubMenus__EnchantConstructMenu__EnchantMenuDisenchantCallback::Destruct_14091d7d0(char flags /* src: GUESS (medium) */) {
-    SKD_FN(14091d7d0);
-    CraftingSubMenus__EnchantConstructMenu__EnchantMenuDisenchantCallback* self /* src: GUESS (high) */ = this;
-    try {
-        Opaque_14091d7d0_child* child = (Opaque_14091d7d0_child*)self->subMenu;  // src: GUESS (medium)
-        if (child)
-            RefCountImpl_Release(child);
-        *(void**)self = IMessageBoxCallback_vftable;
-        if ((flags & 1) != 0)
-            operator_delete_sized(self, 0x18);
-        return self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+// releases the child object of the destructor when this helper goes out of scope (nullable)
+namespace {
+struct ChildRef_14091d7d0 {
+    void* ptr;
+    ~ChildRef_14091d7d0() {
+        if (ptr)
+            RefCountImpl_Release(ptr);
     }
+};
+}
+
+// sub_14091d7d0  name: CraftingSubMenus::EnchantConstructMenu::EnchantMenuDisenchantCallback::`scalar deleting destructor'  // src: LE_MAP (??_GEnchantMenuDisenchantCallback@EnchantConstructMenu@CraftingSubMenus@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
+// body: MUDCRAB (leaves/PtrWrapDeletingDtor.cpp)
+CraftingSubMenus__EnchantConstructMenu__EnchantMenuDisenchantCallback* CraftingSubMenus__EnchantConstructMenu__EnchantMenuDisenchantCallback::Destruct_14091d7d0(unsigned int flags) noexcept {
+    SKD_FN(14091d7d0);
+    {
+        ChildRef_14091d7d0 child{ (void*)this->subMenu };  // src: GUESS (medium)
+    }
+    *(void**)this = IMessageBoxCallback_vftable;
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x18);
+    return this;  // src: GUESS (low)
 }
 
 // sub_14091ce80  name: CraftingSubMenus::EnchantConstructMenu::EnchantMenuDisenchantCallback::Run  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IMessageBoxCallback; the name our header has for it from CommonLib; LE: operator())

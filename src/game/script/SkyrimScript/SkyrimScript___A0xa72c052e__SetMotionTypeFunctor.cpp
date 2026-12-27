@@ -178,7 +178,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__SetMotionTypeFunctor::SetMotionT
 }
 
 // sub_140a51950  name: SkyrimScript::`anonymous namespace'::SetMotionTypeFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; 1 of 1 other functions with a known name in this slot have it; the LE vtable of the class too)
-SkyrimScript___A0xa72c052e__SetMotionTypeFunctor* SkyrimScript___A0xa72c052e__SetMotionTypeFunctor::Destruct_140a51950(char freeSelf /* src: GUESS (medium) */) {
+SkyrimScript___A0xa72c052e__SetMotionTypeFunctor* SkyrimScript___A0xa72c052e__SetMotionTypeFunctor::Destruct_140a51950(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140a51950);
     BSScript__IVirtualMachine* refObj = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium) member at +0x18, refcounted
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)

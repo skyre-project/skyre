@@ -105,7 +105,7 @@ extern "C" int TESPackage_GetObjectTypeFromForm(char* a);  // 14049e030
 extern "C" void* sub_14045adc0(void);
 extern "C" char* BSTScatterTable_Lookup_5d070(void* self, void* key);  // 14045d070
 extern "C" long long BGSProcedureTravelExecState_Init(void* a1, void* a2);  // 1404884f0
-extern "C" long long BGSProcedureTravelExecState_Process(char* a1, char* a2, unsigned char a3);  // 140488530
+extern "C" void BGSProcedureTravelExecState_Process(char* a1, char* a2, unsigned char a3);  // 140488530
 extern "C" char* BGSEquipSlot_GetRightHandSlot(void);  // 14038fa40
 extern "C" char* BGSEquipSlot_GetLeftHandSlot(void);  // 14038fa30
 extern "C" char* BGSEquipSlot_GetEitherHandSlot(void);  // 14038fa50

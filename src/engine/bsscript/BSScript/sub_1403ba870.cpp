@@ -4,40 +4,42 @@
 #include "field_vcall_fixed_strings_ref.h"
 #include "skd_ints.h"
 
+extern "C" void BSFixedString_Release(void*) throw(...);  // 140eb1100
+extern "C" void BSScrapArrayAllocator_Deallocate(void*) throw(...);  // 140ce11f0
+extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 namespace {
+// the record at +0x18: the element count; its destructor is the call the original ends with
+struct Struct_1403ba870_base {
+    unsigned int unk00;  // +18 element count
+    ~Struct_1403ba870_base() noexcept { BSTArrayBase_dtor_e0ca0(this); }
+};
 // Struct_1403ba870_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403ba870_self {
     unsigned char _pad_0[0x8];
     char* unk08;  // +08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    Struct_1403ba870_base unk18;  // +18
 };
 static_assert(sizeof(Struct_1403ba870_self) == 0x20, "Struct_1403ba870_self layout");
 }
-extern "C" void BSFixedString_Release(void*);  // 140eb1100
-extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // 140ce11f0
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
-extern "C" void sub_1403ba870(Struct_1403ba870_self* self) {
+// body: MUDCRAB (unmapped/support/BSTArray_3ba870.cpp)
+extern "C" void sub_1403ba870(Struct_1403ba870_self* self) noexcept {
     char* elem = self->unk08;  // src: GUESS (medium) element buffer at +8
-    unsigned* count = &self->unk18;  // src: GUESS (medium) element count at +0x18
     if (elem) {
-        unsigned remaining = *count;  // src: GUESS (medium) loop counter seeded from count
+        unsigned remaining = self->unk18.unk00;  // src: GUESS (medium) loop counter seeded from count
         if (remaining) {
             u64 n = remaining;  // src: GUESS (low) widened loop counter
             do {
                 // destroy each element in place
-                try {
-                    BSFixedString_Release(elem);
-                } catch (...) { throw; }
+                BSFixedString_Release(elem);
                 elem += 8;
                 n -= 1;
             } while (n);
         }
         // free the element buffer, then reset the count
-        try {
-            BSScrapArrayAllocator_Deallocate(self);
-        } catch (...) { throw; }
-        *count = 0;
+        BSScrapArrayAllocator_Deallocate(self);
+        self->unk18.unk00 = 0;
     }
-    BSTArrayBase_dtor_e0ca0(count);
+    // the base record's destructor runs last, as the original's tail call
+    self->unk18.~Struct_1403ba870_base();
 }

@@ -28,7 +28,7 @@ struct SkyrimScript___A0xa72c052e__DropObjectFunctor {
     SKD_METHOD long long Drop(long long returnValue /* src: GUESS (low) */); // sub_140a434a0
     SKD_METHOD bool Compile(SaveStorageWrapper* ctx /* src: GUESS (low) */); // sub_140a43640
     SKD_METHOD unsigned int Load(BSMemStorage* stream /* src: GUESS (medium) */); // sub_140a436b0
-    SKD_METHOD SkyrimScript___A0xa72c052e__DropObjectFunctor* Destruct_140a50e00(char flags /* src: GUESS (medium) */); // sub_140a50e00
+    SKD_METHOD SkyrimScript___A0xa72c052e__DropObjectFunctor* Destruct_140a50e00(unsigned int flags /* src: GUESS (medium) */); // sub_140a50e00
 };
 
 static_assert(sizeof(SkyrimScript___A0xa72c052e__DropObjectFunctor) == 0x28, "SkyrimScript___A0xa72c052e__DropObjectFunctor layout");

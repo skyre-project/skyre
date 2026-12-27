@@ -80,6 +80,16 @@ struct Struct_140823470_self {
 static_assert(sizeof(Struct_140823470_self) == 0x20, "Struct_140823470_self layout");
 }
 namespace {
+// ItemPlace_823510: a position in the item pointer array of a list
+struct ItemPlace_823510 {
+    void** at;
+    ItemPlace_823510& operator++() {
+        ++at;
+        return *this;
+    }
+    bool operator!=(const ItemPlace_823510& other) const { return at != other.at; }
+    CombatInventoryItem* operator*() const { return (CombatInventoryItem*)*at; }
+};
 // Struct_140823510_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140823510_list {
     void* unk00;  // 00
@@ -88,6 +98,18 @@ struct Struct_140823510_list {
     unsigned char _pad_14[0x4];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
+    // the first item, or the empty place when the list has no items
+    ItemPlace_823510 begin() const {
+        if (unk10 == 0)
+            return ItemPlace_823510{nullptr};
+        return ItemPlace_823510{(void**)unk00};
+    }
+    // one past the last item, or the empty place when the list has no items
+    ItemPlace_823510 end() const {
+        if (unk10 == 0)
+            return ItemPlace_823510{nullptr};
+        return ItemPlace_823510{(void**)unk00 + unk10};
+    }
 };
 static_assert(sizeof(Struct_140823510_list) == 0x20, "Struct_140823510_list layout");
 }
@@ -238,19 +260,16 @@ void CombatEquipment::RemoveItems(int flagMask /* src: GUESS (medium) */) {
 // sub_140823510 -- first item of the list a1 (BSTArray of item pointers: data +0, size +0x10; union of the items'
 // flags at +0x18) whose flags (+0x28) share a bit with `mask`, or null (also when no item has any of those bits).
 // An unwritten trap stub until 2026-11-12 (melee fight, attacknpc.txt).
+// body: MUDCRAB (unmapped/support/FlaggedList_823510.cpp)
 CombatInventoryItem* CombatEquipment::GetItem(unsigned mask /* src: GUESS (high) */) {
     SKD_FN(140823510);
     Struct_140823510_list* list /* src: GUESS (high) */ = (Struct_140823510_list*)this;
     if (!(list->unk18 & mask))
         return nullptr;
-    unsigned count = list->unk10;  // src: GUESS (medium) BSTArray size at +0x10
-    char** cursor = count ? (char**)list->unk00 : 0;  // src: GUESS (medium) iterator over the data array
-    for (;;) {
-        char** endPtr = count ? (char**)list->unk00 + count : 0;  // src: GUESS (medium) one past the last item
-        if (cursor == endPtr)
-            return nullptr;
-        if (((CombatInventoryItem*)(*cursor))->itemSlot.unk08 & mask)
-            return (CombatInventoryItem*)(*cursor);  // src: GUESS (low)
-        ++cursor;
+    for (ItemPlace_823510 place = list->begin(); place != list->end(); ++place) {
+        CombatInventoryItem* item = *place;
+        if (item->itemSlot.unk08 & mask)
+            return item;
     }
+    return nullptr;
 }

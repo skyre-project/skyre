@@ -224,27 +224,21 @@ void WorldCameraMode::DoImmediateTransition() {
 // sub_1409a08d0  name: WorldCameraMode::DetermineMapWorld  // src: FO4_PDB (WorldCameraMode::DetermineMapWorld, confidence: high; stands at the same place in 1 paired function; 4 neighbours of the same source file paired; size 1.02; callees same 3, other 0)
 // sub_1409a08d0: resolve a cached object via chain walk, flag 0x40 check, and +0x36 validity test.
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_9a08d0.cpp)
 TESWorldSpace* WorldCameraMode::DetermineMapWorld() {
     SKD_FN(1409a08d0);
     // first lookup, then fallback to the cached pointer at +0x638
     TESWorldSpace* cached = ((TESWorldSpace * (*)(TES * a)) TES_GetWorldSpace)((TES*)g_tes);  // src: GUESS (medium) [retyped cached -> TESWorldSpace: GUESS (confidence: medium), read off the code]
-    if (!cached) {
+    if (!cached)
         cached = (TESWorldSpace*)(*(char**)&g_pPlayer->cachedWorldSpace);
-        if (!cached) goto L7;
-    }
-    // walk the chain until it ends
-    while (TESWorldSpace_GetParentWorldSimple(cached)) {
+    // walk up the parent chain to its root
+    while (cached && TESWorldSpace_GetParentWorldSimple(cached))
         cached = TESWorldSpace_GetParentWorldSimple(cached);
-        if (!cached) goto L7;
-    }
-    if (!cached) goto L7;
-    // flag 0x40 set means the object is unusable, so re-resolve
-    if (!(cached->flags & 0x40)) goto L8;
-L7:
-    cached = (TESWorldSpace*)TESForm_GetFormByEditorID((const char*)sMapWorldDefaultWorldSpace_MapMenu);
-L8:
-    if (!cached) return cached;
-    // +0x36 byte of the bound object gates validity
-    if (((Struct_1409a08d0_cached*)(TESWorldSpace_GetTerrainManager(cached)))->unk36) return cached;
-    return (TESWorldSpace*)TESForm_GetFormByEditorID((const char*)sMapWorldDefaultWorldSpace_MapMenu);
+    // nothing found, or flag 0x40 set: use the default world
+    if (!cached || (cached->flags & 0x40))
+        cached = (TESWorldSpace*)TESForm_GetFormByEditorID((const char*)sMapWorldDefaultWorldSpace_MapMenu);
+    // +0x36 byte of the bound object is zero: the object is unusable, use the default world
+    if (cached && !((Struct_1409a08d0_cached*)(TESWorldSpace_GetTerrainManager(cached)))->unk36)
+        return (TESWorldSpace*)TESForm_GetFormByEditorID((const char*)sMapWorldDefaultWorldSpace_MapMenu);
+    return cached;
 }

@@ -16,7 +16,7 @@ struct ObjectType {
     __forceinline void Release() {
         if (_InterlockedExchangeAdd(&refCount, -1) == 1) {
             BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)this);
-            ::operator delete(this, (size_t)0x38);
+            operator_delete_sized(this, 0x38);
         }
     }
 };

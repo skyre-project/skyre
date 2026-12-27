@@ -59,7 +59,7 @@ struct BSResource {
     static SKD_METHOD void Destruct_14042a700(clib::BSTArray<void>* self); // sub_14042a700
     static SKD_METHOD void AssignResourceRef(void* a1 /* src: GUESS (low) unused */, void* resourceMgr__p, const char* resourceName /* src: GUESS (medium) lookup name */, void* a4 /* src: GUESS (low) unused */, void* outSlot__p); // sub_14042c0e0
     static SKD_METHOD void ShutdownRetireQueue_Forced(long long); // sub_140432810
-    static SKD_METHOD void* FlushDeferredEntries(void* queue__p, void* ctx__p, void* flushArg__p); // sub_140506a30
+    static SKD_METHOD void FlushDeferredEntries(void* queue__p, void* ctx__p, void* flushArg__p); // sub_140506a30
     static SKD_METHOD long long ClearEntries(void* self__p); // sub_140506d40
     static SKD_METHOD char DrainDeferredQueue(void* obj__p, char drain /* src: GUESS (medium) */); // sub_1405083f0
     static SKD_METHOD unsigned int ResolveEntryRef(Struct_140507d00* ctx /* src: GUESS (low) */, void* entry__p, void* loadArg /* src: GUESS (medium) */, void* loader__p, void* outRef__p); // sub_140508cc0
@@ -73,7 +73,7 @@ struct BSResource {
     static SKD_METHOD unsigned int AcquireAndProcessHeldObject(Struct_1405137e0* ctx /* src: GUESS (low) */, Struct_140514060* holder /* src: GUESS (low) */, long long extra /* src: GUESS (low) */, BSResourceCacheSlot* param4 /* src: GUESS (low) */, int flags /* src: GUESS (low) */); // sub_1405148a0
     static SKD_METHOD void ReleaseEntryRef_140514e00(QueuedTerrainDowngradeLink* entry /* src: GUESS (high) */); // sub_140514e00
     static SKD_METHOD long long LoadVisData(char* Source /* src: GUESS (high) */, long long outList /* src: GUESS (low) */, long long extra /* src: GUESS (low) */); // sub_14051d820
-    static SKD_METHOD void ClearEntries_14051e0f0(void* self__p); // sub_14051e0f0
+    static SKD_METHOD void ClearEntries_14051e0f0(void* self__p) noexcept; // sub_14051e0f0
     static SKD_METHOD void ClearEntryArray_14051e180(Struct_14051e180* self /* src: GUESS (medium) */); // sub_14051e180
     static SKD_METHOD void* GetOrCreateEntry(void* table__p, const uint32_t* key); // sub_14051e8a0
     static SKD_METHOD void FlushDeferredBuckets(void* self__p, unsigned char flag /* src: GUESS (medium) */); // sub_14051f510

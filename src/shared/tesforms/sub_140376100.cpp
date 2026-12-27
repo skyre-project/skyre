@@ -35,7 +35,7 @@ extern "C" int ReturnZero_851a0();  // 1403851a0
 extern "C" unsigned int OutputInfoStream_DoWrite(char* self, const char* src, unsigned int n);  // 1403856b0
 extern "C" long long BSFaceGenDB_OutputCaches(long long a1);  // 140429170
 extern "C" __int64 sub_140504d50(__int64 a1, int a2);
-extern "C" __int64 BGSBtrDB_OutputCache(void* a1, int a2);  // 140510660
+extern "C" void BGSBtrDB_OutputCache(void* a1, int a2);  // 140510660
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" char* NiBinaryStream_ctor(char* a);  // 140eae130

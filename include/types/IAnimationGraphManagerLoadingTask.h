@@ -69,7 +69,7 @@ struct IAnimationGraphManagerLoadingTask : public BShkbHkxDB__QueuedHandles {
     SKD_METHOD IAnimationGraphManagerLoadingTask* Construct_140554c40(char* loadList__p /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */); // sub_140554c40
     SKD_METHOD void DoRequestHandles(Opaque_140554f00_ctx* ctx /* src: GUESS (low) */, Opaque_140554f00_param3* param3 /* src: GUESS (low) */, Opaque_140554f00_param4* param4 /* src: GUESS (low) */); // sub_140554f00
     SKD_METHOD void TryQueue();                         // sub_140554fe0
-    SKD_METHOD IAnimationGraphManagerLoadingTask* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140555dc0
+    SKD_METHOD IAnimationGraphManagerLoadingTask* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) noexcept;       // sub_140555dc0
     SKD_METHOD IAnimationGraphManagerLoadingTask* Construct_140554d30(char* src /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */, unsigned int id /* src: GUESS (medium) */); // sub_140554d30
     SKD_METHOD void CancelLoadingTask();                // sub_140554b40
 };

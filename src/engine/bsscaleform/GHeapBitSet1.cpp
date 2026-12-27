@@ -7,7 +7,8 @@ extern "C" unsigned int DAT_141ab7cd0[];
 extern "C" unsigned int DAT_141ab7d50[];
 
 // sub_1411854f0  name: GHeapBitSet1::SetUsed  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.701; declared void GHeapBitSet1::SetUsed(unsigned long *,unsigned __int64,unsigned __int64))
-unsigned long long GHeapBitSet1::SetUsed(u64 start /* src: GUESS (medium) */, size_t count /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Owner11854f0_11854f0.cpp)
+void GHeapBitSet1::SetUsed(u64 start /* src: GUESS (medium) */, size_t count /* src: GUESS (medium) */) {
     SKD_FN(1411854f0);
     unsigned int* bits /* src: GUESS (medium) */ = (unsigned int*)this;
     u64 end = start + count - 1;  // src: GUESS (medium) last bit index
@@ -15,24 +16,14 @@ unsigned long long GHeapBitSet1::SetUsed(u64 start /* src: GUESS (medium) */, si
     u64 endBit = end & 0x1F;  // src: GUESS (high) end % 32
     u64 startWord = start >> 5;  // src: GUESS (high) start / 32
     u64 startBit = start & 0x1F;  // src: GUESS (high) start % 32
-    unsigned long long result;  // src: GUESS (medium) last mask applied
-    if (endWord <= startWord) {
-        // range lies inside a single word
-        result = ByteTable_FFFFFFFF[startBit] & ByteTable_01000000[endBit];
-        bits[startWord] |= (unsigned int)result;
-    } else {
+    if (endWord > startWord) {
         bits[startWord] |= ByteTable_FFFFFFFF[startBit];
-        u64 nextWord = startWord + 1;  // src: GUESS (high) first full word
-        if (nextWord < endWord) {
-            u64 wordCount = endWord - nextWord;  // src: GUESS (high) full words to fill
-            unsigned int* cursor = bits + nextWord;  // src: GUESS (medium) fill pointer
-            while (wordCount) {
-                *cursor++ = 0xFFFFFFFF;
-                --wordCount;
-            }
+        for (u64 word = startWord + 1; word < endWord; ++word) {
+            bits[word] = 0xFFFFFFFF;
         }
-        result = ByteTable_01000000[endBit];
-        bits[endWord] |= (unsigned int)result;
+        bits[endWord] |= ByteTable_01000000[endBit];
+    } else {
+        // range lies inside a single word
+        bits[startWord] |= ByteTable_FFFFFFFF[startBit] & ByteTable_01000000[endBit];
     }
-    return result;
 }

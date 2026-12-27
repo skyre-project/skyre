@@ -14,6 +14,17 @@ struct Struct_14091cf10_DAT_143230778 {
     void* unkBA0;                       // BA0
 };
 static_assert(sizeof(Struct_14091cf10_DAT_143230778) == 0xBA8, "Struct_14091cf10_DAT_143230778 layout");
+
+// the bit test on a flags word, as the original does it
+inline bool TestBit_14091cf10(unsigned int flags, unsigned int bit) {
+    return ((flags >> bit) & 1u) != 0;
+}
+
+// rounds to the nearest integer, kept as a float
+inline float RoundFloat_14091cf10(float v) {
+    const int trunc = (int)v;
+    return (float)(trunc + ((v - (float)trunc) >= 0.5f ? 1 : 0));
+}
 }
 struct Obj;
 extern "C" float EffectItem_GetMagnitude(void* p);  // 1401488a0
@@ -28,35 +39,24 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_14091cf10  name: CraftingSubMenus::AlchemyMenu::ModEffectivenessFunctor::operator()  // src: LE_MAP (??RModEffectivenessFunctor@AlchemyMenu@CraftingSubMenus@@UAE?AW4ForEachResult@BSContainer@@AAVEffectItem@@@Z, matched by vtable slot 0x1 of CraftingSubMenus::AlchemyMenu::ModEffectivenessFunctor)
 // sub_14091cf10: rounds two float fields via the global vtable helper, stores them through the object, returns 1
-long long CraftingSubMenus__AlchemyMenu__ModEffectivenessFunctor::ApplyEffectScaling(void** effect /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/FreeFunction_91cf10.cpp)
+unsigned int CraftingSubMenus__AlchemyMenu__ModEffectivenessFunctor::ApplyEffectScaling(void** effect /* src: GUESS (medium) */) {
     SKD_FN(14091cf10);
     float magnitude = EffectItem_GetMagnitude(effect);  // src: GUESS (medium)
     int duration = EffectItem_GetDuration((Effect*)effect);  // src: GUESS (medium)
     ((Struct_14091cf10_DAT_143230778*)g_pPlayer)->unkBA0 = effect[2];
-    Struct_14033ed80* magicItem = (Struct_14033ed80*)effect[2];  // src: GUESS (low)
-    if (magicItem->unk68 & 0x200000) {
-        float v11_unused = 0.0f;  // src: GUESS (low)
-        (void)v11_unused;
+    if (TestBit_14091cf10(((Struct_14033ed80*)effect[2])->unk68, 21)) {
         BGSEntryPoint_HandleEntryPoint(0x42, (Obj*)g_pPlayer, &magnitude);
-        float scale = ((ActorValueOwner*)((Struct_14091cf10_DAT_143230778*)g_pPlayer)->unkB8)->GetActorValue(0x10);  // src: GUESS (low)
-        float scaleAdj = GamePlayFormulas_CalculateAlchemyPower(scale);  // src: GUESS (low)
-        magicItem = (Struct_14033ed80*)effect[2];
-        float product = scaleAdj * magnitude;  // src: GUESS (low)
-        int truncated = product;  // src: GUESS (low)
-        int rounded = truncated + ((product - (float)truncated) >= 0.5f);  // src: GUESS (medium)
-        magnitude = rounded;
+        float skill = ((ActorValueOwner*)((Struct_14091cf10_DAT_143230778*)g_pPlayer)->unkB8)->GetActorValue(0x10);  // src: GUESS (low)
+        magnitude = RoundFloat_14091cf10(GamePlayFormulas_CalculateAlchemyPower(skill) * magnitude);
     }
-    if (magicItem->unk68 & 0x400000) {
-        float durationF = duration;  // src: GUESS (medium)
+    if (TestBit_14091cf10(((Struct_14033ed80*)effect[2])->unk68, 22)) {
+        float durationF = (float)duration;  // src: GUESS (medium)
         BGSEntryPoint_HandleEntryPoint(0x42, (Obj*)g_pPlayer, &durationF);
-        float scale2 = ((ActorValueOwner*)((Struct_14091cf10_DAT_143230778*)g_pPlayer)->unkB8)->GetActorValue(0x10);  // src: GUESS (low)
-        float scaleAdj2 = GamePlayFormulas_CalculateAlchemyPower(scale2);  // src: GUESS (low)
-        float product2 = scaleAdj2 * durationF;  // src: GUESS (low)
-        int truncated2 = product2;  // src: GUESS (low)
-        int rounded2 = truncated2 + ((product2 - (float)truncated2) >= 0.5f);  // src: GUESS (medium)
-        duration = (int)(float)rounded2;
+        float skill2 = ((ActorValueOwner*)((Struct_14091cf10_DAT_143230778*)g_pPlayer)->unkB8)->GetActorValue(0x10);  // src: GUESS (low)
+        duration = (int)RoundFloat_14091cf10(GamePlayFormulas_CalculateAlchemyPower(skill2) * durationF);
     }
-    g_pPlayer->currentAlchemyEffect = 0;
+    ((Struct_14091cf10_DAT_143230778*)g_pPlayer)->unkBA0 = nullptr;
     Effect_SetMagnitude(effect, magnitude);  // Effect::SetMagnitude
     Effect_SetDuration(effect, duration);  // Effect::SetDuration
     return 1;

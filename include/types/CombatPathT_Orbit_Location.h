@@ -44,10 +44,10 @@ struct CombatPathT_Orbit_Location : public CombatPathT {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* SaveGame_1408eb8d0(BGSSaveGameBuffer* writer /* src: GUESS (medium) */); // sub_1408eb8d0
-    SKD_METHOD void* LoadGame_1408eb910(BGSLoadGameBuffer* buf /* src: GUESS (medium) — load buffer passed to each sub-object LoadGame */); // sub_1408eb910
+    SKD_METHOD void LoadGame_1408eb910(BGSLoadGameBuffer* buf /* src: GUESS (medium) — load buffer passed to each sub-object LoadGame */); // sub_1408eb910
     SKD_METHOD unsigned int UpdatePathRequest();        // sub_1408eb9a0
     SKD_METHOD CombatPathingRequestAdapter* SetPathingRequestAdapter(); // sub_1408eba70
-    SKD_METHOD CombatPathT* Destruct_1408ebb80(char flags /* src: GUESS (medium) */); // sub_1408ebb80
+    SKD_METHOD CombatPathT* Destruct_1408ebb80(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_1408ebb80
 };
 
 static_assert(sizeof(CombatPathT_Orbit_Location) == 0x48, "CombatPathT_Orbit_Location layout");

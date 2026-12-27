@@ -129,7 +129,7 @@ unsigned int SkyrimScript___A0xa72c052e__DamageObjectFunctor::Load(void* reader_
 }
 
 // sub_140a50160  name: SkyrimScript::`anonymous namespace'::DamageObjectFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
-SkyrimScript___A0xa72c052e__DamageObjectFunctor* SkyrimScript___A0xa72c052e__DamageObjectFunctor::Destruct_140a50160(char flags /* src: GUESS (low) */) {
+SkyrimScript___A0xa72c052e__DamageObjectFunctor* SkyrimScript___A0xa72c052e__DamageObjectFunctor::Destruct_140a50160(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140a50160);
     BSScript__IVirtualMachine* held = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium) held object at +0x18
     // Drop the reference; release the object's vtable slot 0 when this was the last one.

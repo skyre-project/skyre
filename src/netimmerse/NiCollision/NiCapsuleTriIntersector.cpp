@@ -57,25 +57,7 @@ static_assert(sizeof(Struct_140f46890_self) == 0x78, "Struct_140f46890_self layo
 }
 extern "C" float NiSqrDistance_Compute_47490(const void* a1, const void* a2, void* outParam, void* a4, void* a5);
 // 140f47490
-namespace {
-struct Vec3 {
-    float x, y, z;
-};
 
-struct SixFloats {
-    float f[6];
-};
-
-struct BoundA {
-    Vec3 pos;
-    float ext[3];
-};
-
-struct BoundB {
-    Vec3 pos;
-    SixFloats tail;
-};
-}
 
 // sub_140f466d0  name: NiCapsuleTriIntersector::NiCapsuleTriIntersector  // src: FO4_PDB (NiCapsuleTriIntersector::NiCapsuleTriIntersector, vtref sim 0.76)
 // Constructs NiCapsuleTriIntersector-like object: base init, vtable, vector copies/offsets, inverse-length^2 at +0x6C.
@@ -130,31 +112,46 @@ NiCapsuleTriIntersector* NiCapsuleTriIntersector::DeletingDtor(unsigned int flag
 }
 
 // sub_140f46890  name: NiCapsuleTriIntersector::Pseudodistance  // src: FO4_PDB (NiCapsuleTriIntersector::Pseudodistance, grow rv6 G2)
+namespace {
+// Point3_140f46890: a point whose copy is member by member through a user-written copy constructor
+struct Point3_140f46890 {
+    float x, y, z;
+    Point3_140f46890(const Point3_140f46890& o) : x(o.x), y(o.y), z(o.z) {}
+};
+
+// Segment_140f46890: the capsule's segment (origin, direction), copied as one piece
+struct Segment_140f46890 {
+    Point3_140f46890 origin;
+    Point3_140f46890 direction;
+};
+
+// Trigon_140f46890: a triangle as one corner and two edges, copied member by member
+struct Trigon_140f46890 {
+    Point3_140f46890 origin;
+    Point3_140f46890 edge0;
+    Point3_140f46890 edge1;
+};
+}
+
 // Reconstruct sub_140f46890: swept bound distance evaluation wrapper around sub_140f47490.
+// body: MUDCRAB (gamebryo/nimain/NiCapsuleTriIntersector_f46890.cpp)
 float NiCapsuleTriIntersector::Pseudodistance_140f46890(void* a2__p, void* a3__p, float a4) {
     SKD_FN(140f46890);
-    const Vec3* a2 = (const Vec3*)a2__p;
-    const Vec3* a3 = (const Vec3*)a3__p;
+    const Point3_140f46890* a2 = (const Point3_140f46890*)a2__p;
+    const Point3_140f46890* a3 = (const Point3_140f46890*)a3__p;
     const NiCapsuleBV* src = this->capsule;
-    BoundA b1;
-    b1.pos.x = src->capsuleOrigin.x;
-    b1.pos.y = src->capsuleOrigin.y;
-    b1.pos.z = src->capsuleOrigin.z;
-    b1.ext[0] = src->capsuleDirection.x;
-    b1.ext[1] = src->capsuleDirection.y;
-    b1.ext[2] = src->capsuleDirection.z;
 
-    b1.pos.x += a4 * a2->x;
-    b1.pos.y += a4 * a2->y;
-    b1.pos.z += a4 * a2->z;
+    Segment_140f46890 movedSegment = *(const Segment_140f46890*)&src->capsuleOrigin;
+    movedSegment.origin.x += a4 * a2->x;
+    movedSegment.origin.y += a4 * a2->y;
+    movedSegment.origin.z += a4 * a2->z;
 
-    BoundB b2;
-    b2.tail = *(const SixFloats*)&this->tri.unk0C;
-    const Vec3* basePos = (const Vec3*)&this->tri.unk00;
-    b2.pos.x = a4 * a3->x + basePos->x;
-    b2.pos.y = a4 * a3->y + basePos->y;
-    b2.pos.z = a4 * a3->z + basePos->z;
+    Trigon_140f46890 movedTriangle = *(const Trigon_140f46890*)&this->tri;
+    movedTriangle.origin.x += a4 * a3->x;
+    movedTriangle.origin.y += a4 * a3->y;
+    movedTriangle.origin.z += a4 * a3->z;
 
-    float d = NiSqrDistance_Compute_47490(&b1, &b2, &a4, ((Struct_140f46890_self*)this)->unk70, ((Struct_140f46890_self*)this)->unk74);
-    return d * (*(const float*)&this->invRadiusSqr) - 1.0f;
+    float segmentParameter;
+    float d = NiSqrDistance_Compute_47490(&movedSegment, &movedTriangle, &segmentParameter, ((Struct_140f46890_self*)this)->unk70, ((Struct_140f46890_self*)this)->unk74);
+    return d * this->invRadiusSqr - 1.0f;
 }

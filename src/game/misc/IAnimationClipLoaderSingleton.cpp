@@ -53,7 +53,7 @@ struct Fn {
 };
 }
 extern "C" void sub_140bc8620(char* base, long long p2, unsigned int p3);
-extern "C" long long sub_140beae10(char* a1);
+extern "C" void sub_140beae10(char* a1);
 extern "C" long long AnimationFileManagerSingleton_ReleaseAllEntries(char* a1);  // 140beaf00
 extern "C" long long sub_140beafd0(void** a1);
 extern "C" void sub_140bebc80(char* p);

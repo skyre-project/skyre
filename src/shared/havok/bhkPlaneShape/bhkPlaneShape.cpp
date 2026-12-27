@@ -71,7 +71,7 @@ struct TagScope_1410b1540 {
 extern "C" void* bhkShape_LoadBinary(void* a1, NiStream* a2);  // 141082cf0
 extern "C" char DAT_141867590[];
 extern "C" __int64 bhkShape_SaveBinary(bhkShape* self /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */);  // 141082d70
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 struct bhkRefObject;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
@@ -295,11 +295,11 @@ void* bhkPlaneShape::LoadBinary_1410b1730(NiStream* record /* src: GUESS (low) *
 
 // sub_1410b1820  name: bhkPlaneShape::SaveBinary  // src: FNV_XBOX_PDB (vtable slot 0x1b of bhkPlaneShape, by order between named slots)
 // sub_1410b1820: vfunc+0x178 fetch, conditional BSWAP of 12 dwords, call sub_141082d70, conditional BSWAP again.
-__int64 bhkPlaneShape::SaveBinary_1410b1820(NiStream* stream /* src: GUESS (medium) */) {
+// body: MUDCRAB (bshavok/bhkPlaneShape_10b1820.cpp)
+void bhkPlaneShape::SaveBinary_1410b1820(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(1410b1820);
     unsigned int* data;  // src: GUESS (low)  buffer returned by vfunc slot 0x2F
     unsigned int* savedData;  // src: GUESS (medium)  same buffer, kept for the second swap pass
-    __int64 saveResult;  // src: GUESS (medium)  return value of the base SaveBinary
     char fetchFlag;  // src: GUESS (low)  out-parameter of the vfunc, unused here
     data = (unsigned int*)this->CreateCinfo((bool*)&fetchFlag);
     savedData = data;
@@ -318,7 +318,7 @@ __int64 bhkPlaneShape::SaveBinary_1410b1820(NiStream* stream /* src: GUESS (medi
         data[14] = _byteswap_ulong(data[14]);
         data[15] = _byteswap_ulong(data[15]);
     }
-    saveResult = bhkShape_SaveBinary(this, stream);  // src: GUESS (low)
+    bhkShape_SaveBinary(this, stream);  // src: GUESS (low)
     // swap back so the in-memory data is left in its original byte order
     if (*((char*)stream + 0x20C) != 1) {
         savedData[4] = _byteswap_ulong(savedData[4]);
@@ -332,19 +332,29 @@ __int64 bhkPlaneShape::SaveBinary_1410b1820(NiStream* stream /* src: GUESS (medi
         savedData[12] = _byteswap_ulong(savedData[12]);
         savedData[13] = _byteswap_ulong(savedData[13]);
         savedData[14] = _byteswap_ulong(savedData[14]);
-        saveResult = _byteswap_ulong(savedData[15]);
-        savedData[15] = saveResult;
+        savedData[15] = _byteswap_ulong(savedData[15]);
     }
-    return saveResult;  // src: GUESS (low)
+}
+
+namespace {
+// the destructor of the class, inlined into the deleting destructor: the class part runs first, then the base destructor
+struct DtorBase1410b1b70 {
+    ~DtorBase1410b1b70() { ((bhkPlaneShape*)this)->Destruct_1410ec530(); }
+};
+struct DtorBody1410b1b70 : DtorBase1410b1b70 {
+    ~DtorBody1410b1b70() {
+        *(void**)this = bhkPlaneShape_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --g_bhkPlaneShape_count;
+    }
+};
 }
 
 // sub_1410b1b70  name: bhkPlaneShape::~bhkPlaneShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkPlaneShape, by order between named slots)
-bhkPlaneShape* bhkPlaneShape::DeletingDtor_1410b1b70(int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/BhkPlaneShape_10b1b70.cpp)
+bhkPlaneShape* bhkPlaneShape::DeletingDtor_1410b1b70(int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410b1b70);
-    (*(void**)this) = bhkPlaneShape_vftable;
-    this->bhkSerializable::Kill();
-    --g_bhkPlaneShape_count;
-    this->Destruct_1410ec530();
+    ((DtorBody1410b1b70*)this)->~DtorBody1410b1b70();
     if (flags & 1)
         operator_delete_sized(this, 0x28);
     return this;

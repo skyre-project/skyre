@@ -435,7 +435,7 @@ static_assert(sizeof(Struct_1410bddf0_node) == 0x18, "Struct_1410bddf0_node layo
 }
 struct MemoryManager;
 typedef unsigned long long QW;
-extern "C" void* BSTScatterTable_Insert_beea0(void* table, void* key, void* slot, void* out);
+extern "C" bool BSTScatterTable_Insert_beea0(void* table, void* key, void* slot, void* out);
 extern "C" char DAT_1420d2518[];
 namespace {
 struct TagScope_1410bddf0 {

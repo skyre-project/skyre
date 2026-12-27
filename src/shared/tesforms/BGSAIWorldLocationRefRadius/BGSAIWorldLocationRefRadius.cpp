@@ -547,22 +547,31 @@ unsigned int BGSAIWorldLocationRefRadius::GetWorldLocation(Struct_1404485f0* out
 
 // sub_1404486d0  name: BGSAIWorldLocationRefRadius::IsValid  // src: LE_MAP (?IsValid@BGSAIWorldLocationRefRadius@@UBE_NXZ, matched by vtable slot 0x12 of BGSAIWorldLocationRefRadius)
 // sub_1404486d0: table-entry validity check, then vfunc +0x48 with +0x40 fallback; returns bool.
+namespace {
+// the handle is alive when its table entry is in use, has the same age bits and points back at the handle's index
+bool HandleAlive_1404486d0(unsigned int handle /* src: GUESS (medium) packed id word */) {
+    unsigned int index = handle & 0xFFFFF;  // src: GUESS (high) low 20 bits index the table
+    const Struct_1404486d0_entry& entry = ((Struct_1404486d0_entry*)BSPointerHandleManager_5_HandleEntries)[index];  // src: GUESS (medium) 16-byte table entry
+    if (!(entry.unk00 & 0x4000000))
+        return false;
+    if (((handle ^ entry.unk00) & 0x3F00000) != 0)
+        return false;
+    Struct_1404486d0_linked* linked = entry.unk08;  // src: GUESS (low) pointer stored in entry
+    return (linked->unk08 >> 0xB) == index;
+}
+}
+
+// body: MUDCRAB (unmapped/support/Obj4486d0_4486d0.cpp)
 bool BGSAIWorldLocationRefRadius::IsValid() {
     SKD_FN(1404486d0);
-    unsigned value = this->ref;  // src: GUESS (medium) packed id word
-    unsigned index = value & 0xFFFFF;  // src: GUESS (high) low 20 bits index the table
-    Struct_1404486d0_entry* entry = &((Struct_1404486d0_entry*)BSPointerHandleManager_5_HandleEntries)[(size_t)index];  // src: GUESS (medium) 16-byte table entry
-    if (!(entry->unk00 & 0x4000000))
-        return false;
-    if (((value ^ entry->unk00) & 0x3F00000) != 0)
-        return false;
-    Struct_1404486d0_linked* linked = entry->unk08;  // src: GUESS (low) pointer stored in entry
-    if ((linked->unk08 >> 0xB) != index)
+    if (!HandleAlive_1404486d0(this->ref))
         return false;
     // vf9 is tried first; vf8 is the fallback when it returns null
     if (((void* (*)(void*))(*(const BGSAIWorldLocationRefRadius_vtbl**)this)->GetWorldSpace)(this) != 0)  // class: RECORDED (receiver seen in the original game)
         return true;
-    return ((void* (*)(void*))(*(const BGSAIWorldLocationRefRadius_vtbl**)this)->vf8)(this) != 0;
+    if (((void* (*)(void*))(*(const BGSAIWorldLocationRefRadius_vtbl**)this)->vf8)(this) != 0)
+        return true;
+    return false;
 }
 
 // sub_140448760  name: BGSAIWorldLocationRefRadius::SaveGame  // src: LE_MAP (?SaveGame@BGSAIWorldLocationRefRadius@@UBEXPAVBGSSaveFormBuffer@@@Z, matched by vtable slot 0x14 of BGSAIWorldLocationRefRadius)

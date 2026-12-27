@@ -23,53 +23,51 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" BSCoreMessage* BSCoreMessage_ctor(void* a);  // 140ce1bb0
 extern "C" char vtbl_141a6bdc8[];
 extern "C" void* DAT_143275140;
-extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor(void* p);  // 140ce0f30
-extern "C" void BSCoreMessage_dtor_e16e0(void* a);  // 140ce16e0
-extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
+extern "C" void BSTArrayBase_dtor_e0ca0(void* p) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* p) throw(...);  // 140ce0f30
+extern "C" void BSCoreMessage_dtor_e16e0(void* a) throw(...);  // 140ce16e0
+extern "C" void operator_delete_sized(void* p, unsigned long long size) throw(...);  // 1415a743c
 namespace {
 
 struct Base {
     void* vftable;
-    __forceinline ~Base() {
+    __forceinline ~Base() throw(...) {
         BSCoreMessage_dtor_e16e0(&vftable);
     }
 };
 
+// +0x18: the array count, destroyed first (members are destroyed in reverse order)
 struct Sub18 {
     int count;
     int pad;
     void* unk;
-    __forceinline ~Sub18() {
+    __forceinline ~Sub18() throw(...) {
         BSTArrayBase_dtor_e0ca0(this);
     }
 };
 
+// +0x08: the array holder that Deallocate frees
 struct Sub08 {
     void* ptr;
     void* unk;
-    Sub18 sub18;
-    __forceinline ~Sub08() {
+    __forceinline ~Sub08() throw(...) {
         BSTArrayHeapAllocator_dtor(this);
     }
 };
 
 struct MessageHandler_140fdd250 : Base {
     Sub08 m08;
+    Sub18 m18;
     __forceinline ~MessageHandler_140fdd250() {
         vftable = vtbl_141a6bdc8;
-        void* p1 = g_pCondDelObj;
-        if (p1 == this)
-            p1 = nullptr;
-        (*(void**)&g_pCondDelObj) = p1;
-        void* p2 = g_pMessageHandler;
-        if (p2 == this)
-            p2 = nullptr;
-        g_pMessageHandler = p2;
+        if (g_pCondDelObj == (void*)this)
+            g_pCondDelObj = nullptr;
+        if (g_pMessageHandler == (void*)this)
+            g_pMessageHandler = nullptr;
         if (m08.ptr) {
             BSTArrayHeapAllocator_Deallocate(&m08.ptr);
-            m08.sub18.count = 0;
+            m18.count = 0;
         }
     }
 };
@@ -122,7 +120,8 @@ void MessageHandler::Destruct() {
 
 // sub_140fdd250  name: MessageHandler::~MessageHandler  // src: GUESS (confidence: high) (scalar deleting wrapper; runs the dtor body, then frees 0x28 bytes when flags&1)
 // sub_140fdd250: MessageHandler scalar deleting destructor (size 0x28).
-MessageHandler* MessageHandler::DeletingDtor(unsigned int flags) {
+// body: MUDCRAB (unmapped/support/MessageHandler_fdd250.cpp)
+MessageHandler* MessageHandler::DeletingDtor(unsigned int flags) noexcept {
     SKD_FN(140fdd250);
     MessageHandler_140fdd250* self = (MessageHandler_140fdd250*)this;
     self->MessageHandler_140fdd250::~MessageHandler_140fdd250();

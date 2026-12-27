@@ -11,7 +11,7 @@ extern "C" char DAT_142079620[];
 extern "C" void* DAT_1420ce598;
 extern "C" char DAT_141a24190[];
 extern "C" char DAT_141a24140[];
-extern "C" void* BSInputDevice_FreeEntryTable(void*) throw(...);  // 14020eb30
+extern "C" void BSInputDevice_FreeEntryTable(void*) throw(...);  // 14020eb30
 extern "C" void BSTHashMap_dtor_fbf10(void*) throw(...);  // 140cfbf10
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 

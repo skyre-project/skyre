@@ -172,7 +172,7 @@ done: {
 
 // sub_140a50c30  name: SkyrimScript::`anonymous namespace'::SetAngleFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
 // sub_140a50c30: release refcounted member at +0x20, run base teardown, optionally free (size 0x28), return this.
-SkyrimScript___A0xa72c052e__SetAngleFunctor* SkyrimScript___A0xa72c052e__SetAngleFunctor::Destruct_140a50c30(char freeFlag /* src: GUESS (medium) */) {
+SkyrimScript___A0xa72c052e__SetAngleFunctor* SkyrimScript___A0xa72c052e__SetAngleFunctor::Destruct_140a50c30(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(140a50c30);
     BSScript__IVirtualMachine* refObj = (BSScript__IVirtualMachine*)this->virtualMachine;  // src: GUESS (medium) member at +0x20, refcounted
     // Drop one reference; the last owner releases the object through its vtable.

@@ -362,29 +362,28 @@ unsigned BGSStoryEventManager::GetEventIndex(unsigned long long key /* src: GUES
     return node->unk04;
 }
 
+namespace {
+// the six 260-byte display strings filled by sub_140533310
+struct Parts_140533630 {
+    char text[6][260];
+};
+}
+
 // sub_140533630  name: BGSStoryEventManager::BuildDisplayStringForEvent  // src: LE_MAP (?BuildDisplayStringForEvent@BGSStoryEventManager@@QAEXPADIABVBGSStoryEvent@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Clears *out, fills a 6x260-byte string table via sub_140533310, then concatenates non-empty entries into out with strcat_s.
-int BGSStoryEventManager::BuildDisplayStringForEvent(char* out /* src: GUESS (medium) */, unsigned int outSize /* src: GUESS (medium) */, long long tableArg /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/FreeFunction_533630.cpp)
+void BGSStoryEventManager::BuildDisplayStringForEvent(char* out /* src: GUESS (medium) */, unsigned int outSize /* src: GUESS (medium) */, long long tableArg /* src: GUESS (low) */) {
     SKD_FN(140533630);
-    u64 capacity = outSize;  // src: GUESS (medium)
-    int result;  // src: GUESS (medium)
-    unsigned int i;  // src: GUESS (high)
-    char* entry;  // src: GUESS (high)
-    char strings[1568];  // src: GUESS (medium)
-    *out = 0;
-    BGSStoryEventManager_BuildDisplayStringsForEvent(this, strings, tableArg);
-    i = 0;
-    entry = strings;
-    do {
-        if (*entry) {
+    Parts_140533630 parts;
+    *out = '\0';
+    BGSStoryEventManager_BuildDisplayStringsForEvent(this, (char*)&parts, tableArg);
+    for (unsigned int i = 0; i < 6; ++i) {
+        if (parts.text[i][0]) {
             if (i)
-                strcat_s(out, capacity, ",");
-            result = strcat_s(out, capacity, &strings[0x104 * i]);
+                strcat_s(out, outSize, ",");
+            strcat_s(out, outSize, parts.text[i]);
         }
-        ++i;
-        entry += 0x104;
-    } while (i < 6);
-    return result;
+    }
 }
 
 // sub_140533880  name: BGSStoryEventManager::LoadGame  // src: LE_MAP (?LoadGame@BGSStoryEventManager@@QAEXPAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

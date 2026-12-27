@@ -297,7 +297,7 @@ extern "C" void* NiStream_GetObjectFromLinkID(void* s);  // 140ee5390
 extern "C" void bhkShape_LinkObject();  // 141082d50
 extern "C" void bhkShape_RegisterStreamables();  // 141082d60
 extern "C" __int64 bhkShape_SaveBinary(bhkShape* base /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */);  // 141082d70
-extern "C" void** bhkShape_dtor_82e30(bhkShape* self);  // 141082e30
+extern "C" void** bhkShape_dtor_82e30(bhkShape* self) throw(...);  // 141082e30
 extern "C" char DAT_141a8dd58[];
 extern "C" int DAT_143338920;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
@@ -388,7 +388,7 @@ struct TagScope_1410b4160 {
     ~TagScope_1410b4160() { *slot = old; }
 };
 }
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 namespace {
 struct TagScope_1410b4330 {
@@ -809,21 +809,32 @@ void bhkTransformShape::UpdateReferencedObjectRef(bool acquire /* src: GUESS (me
     bhkShape_AdjustRefCount((char*)this, (char*)(uintptr_t)(unsigned char)acquire);
 }
 
+namespace {
+// the out-of-line base destructor chain of bhkTransformShape
+struct DtorBase1410b4460 {
+    ~DtorBase1410b4460() throw(...) {
+        bhkShape_dtor_82e30((bhkShape*)this);
+    }
+};
+// the inline body of bhkTransformShape's destructor: vptr, Havok kill, instance count
+struct DtorBody1410b4460 : DtorBase1410b4460 {
+    ~DtorBody1410b4460() {
+        *(void**)this = bhkTransformShape_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --g_bhkTransformShape_count;
+    }
+};
+}
+
 // sub_1410b4460  name: bhkTransformShape::~bhkTransformShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkTransformShape, by order between named slots)
 // bhkTransformShape scalar deleting dtor (sub_1410b4460)
-bhkTransformShape* bhkTransformShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/BhkTransformShape_10b4460.cpp)
+bhkTransformShape* bhkTransformShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410b4460);
-    try {
-        *(void**)this = bhkTransformShape_vftable;
-        this->bhkSerializable::Kill();
-        --g_bhkTransformShape_count;
-        bhkShape_dtor_82e30(this);
-        if ((flags & 1) != 0)
-            operator_delete_sized(this, 0x28);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    ((DtorBody1410b4460*)this)->~DtorBody1410b4460();
+    if ((flags & 1) != 0)
+        operator_delete_sized(this, 0x28);
+    return this;
 }
 
 // sub_1410b4330  name: bhkTransformShape::Create  // src: GUESS (confidence: medium) (allocates 0x28-byte object, runs bhkRefObject ctor, sets vtables, returns it or null)

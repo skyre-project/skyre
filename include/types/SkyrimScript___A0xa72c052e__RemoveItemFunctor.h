@@ -29,7 +29,7 @@ struct SkyrimScript___A0xa72c052e__RemoveItemFunctor {
     SKD_METHOD unsigned long long* RemoveItemLatentTask(unsigned long long* outVar /* src: GUESS (medium) */); // sub_140a418e0
     SKD_METHOD char Save(BSMemStorage* stream /* src: GUESS (medium) */); // sub_140a41b80
     SKD_METHOD unsigned int Load(BSMemStorage* stream /* src: GUESS (medium) */); // sub_140a41c60
-    SKD_METHOD SkyrimScript___A0xa72c052e__RemoveItemFunctor* Destruct_140a4fc00(char deleteFlags /* src: GUESS (medium) */); // sub_140a4fc00
+    SKD_METHOD SkyrimScript___A0xa72c052e__RemoveItemFunctor* Destruct_140a4fc00(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140a4fc00
 };
 
 static_assert(sizeof(SkyrimScript___A0xa72c052e__RemoveItemFunctor) == 0x30, "SkyrimScript___A0xa72c052e__RemoveItemFunctor layout");

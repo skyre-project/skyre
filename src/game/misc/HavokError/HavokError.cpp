@@ -274,52 +274,47 @@ long long HavokError::disableReport(const char* path /* src: GUESS (high) */, in
     return newCount;
 }
 
+namespace {
+// the record at index i of the disabled-report array; src: SHAPE (16-byte element)
+Elem& ReportAt_1403fedb0(HavokError* self, int i) {
+    return ((Elem*)self->disabledReports)[i];
+}
+
+// removes record i: the last record is copied over it, qword by qword
+void RemoveReport_1403fedb0(HavokError* self, int i) {
+    --self->disabledReportCount;
+    if (self->disabledReportCount != i) {
+        const unsigned long long* src = (const unsigned long long*)((const char*)self->disabledReports + (size_t)self->disabledReportCount * sizeof(Elem));
+        unsigned long long* dst = (unsigned long long*)((char*)self->disabledReports + (size_t)i * sizeof(Elem));
+        size_t n = sizeof(Elem) / 8;
+        size_t k = 0;
+        do {
+            dst[k] = src[k];
+            ++k;
+        } while (k < n);
+    }
+}
+}
+
 // sub_1403fedb0  name: HavokError::enableReport  // src: FNV_XBOX_PDB (vtable slot 0xa of HavokError, by order between named slots)
 // Finds a 16-byte entry matching (path-derived name, key), releases it via TLS, and compacts the array.
-int HavokError::enableReport(const char* path /* src: GUESS (high) */, int key /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/HavokError_3fedb0.cpp)
+void HavokError::enableReport(const char* path /* src: GUESS (high) */, int key /* src: GUESS (medium) */) {
     SKD_FN(1403fedb0);
     char pext[0x20] /* name src: FO4_PDB */;  // name was: ext (GUESS high) file extension from path
     char pfile[0x80] /* name src: FO4_PDB */;  // name was: fname (GUESS high) file name from path
-    int ret;  // src: GUESS (medium) return value / last compare result
-    int idx = 0;  // src: GUESS (medium) index of matching entry
-    unsigned long long* d;  // src: GUESS (low) write cursor for compaction
-    Opaque_1403fedb0_p* p = nullptr;  // src: GUESS (medium) matched entry pointer
 
     _splitpath_s(path, nullptr, 0, nullptr, 0, pfile, 0x80, pext, 0x20);
-    ret = strcat_s(pfile, 0x80, pext);
-    if (this->disabledReportCount > 0) {
-        long long off = 0;  // src: GUESS (medium) byte offset into entry array
-        for (;;) {
-            char* base = (char*)this->disabledReports;  // src: GUESS (medium) entry array base
-            Elem v = *(Elem*)(base + off);  // src: GUESS (medium) current entry
-            p = (Opaque_1403fedb0_p*)v.p;
-            ret = hkString_strCasecmp((long long)pfile, (unsigned char*)p);
-            if (ret == 0 && key == (int)v.d)
-                break;
-            if (++idx >= this->disabledReportCount)
-                return ret;
-            off += 0x10;
-        }
-        hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));  // src: GUESS (medium) per-thread data
-        hkMemoryAllocator_SizedHeaderFree(tls->heap, p);
-        int n = this->disabledReportCount;  // src: GUESS (medium) entry count before removal
-        ret = n - 1;
-        this->disabledReportCount = n - 1;
-        if (n - 1 != idx) {
-            char* b = (char*)this->disabledReports;  // src: GUESS (medium) entry array base
-            d = (unsigned long long*)(b + (long long)idx * 16);
-            unsigned long long* s = (unsigned long long*)(b + (long long)n * 16 - 16);  // src: GUESS (medium) last entry
-            int k = 2;  // src: GUESS (medium) two qwords per entry
-            do {
-                *d = *s;
-                ++d;
-                ++s;
-                --k;
-            } while (k);
-            return (int)(long long)d;
+    strcat_s(pfile, 0x80, pext);
+    for (int idx = 0; idx < this->disabledReportCount; ++idx) {
+        Elem entry = ReportAt_1403fedb0(this, idx);  // src: GUESS (medium) current entry, copied before the compare
+        if (hkString_strCasecmp((long long)pfile, (unsigned char*)entry.p) == 0 && key == (int)entry.d) {
+            hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) per-thread data
+            hkMemoryAllocator_SizedHeaderFree(tls->heap, (void*)entry.p);
+            RemoveReport_1403fedb0(this, idx);
+            break;
         }
     }
-    return ret;
 }
 
 // sub_1403fef10  name: HavokError::errorMessage  // src: FNV_XBOX_PDB (vtable slot 0xc of HavokError, by order between named slots)

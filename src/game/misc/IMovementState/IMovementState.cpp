@@ -447,6 +447,7 @@ float* IMovementState::ComputeMovementSpeedLimit(MovementParameters* speedSrc /*
 }
 
 // sub_1411d5f80  name: IMovementState::GetDirectionVector  // src: FO4_PDB (IMovementState::GetDirectionVector, callgraph sim 0.81)
+// body: MUDCRAB (skyrim_shared/actors/ActorState_11d5f80.cpp)
 long long IMovementState::GetDirectionVector(long long ctx /* src: GUESS (low) */, unsigned char flags /* src: GUESS (low) */) {
     SKD_FN(1411d5f80);
     IMovementInterface* self_1411d5f80 = (IMovementInterface*)this;
@@ -455,13 +456,13 @@ long long IMovementState::GetDirectionVector(long long ctx /* src: GUESS (low) *
     Vec3 second;  // src: GUESS (low)
     Struct_1411d5f80_vtbl* vtbl = (Struct_1411d5f80_vtbl*)*(void**)self;  // src: GUESS (medium)
     first.x = (*(const float*)&NiPoint3_ZERO);
-    first.z = g_HighProcessData_ctor_float_2;
     first.y = g_HighProcessData_ctor_float;
+    first.z = g_HighProcessData_ctor_float_2;
     ((void (*)(void*, Vec3*))(*(const IMovementState_vtbl**)self)->DoGetEulerAngles)(self, &first);
     vtbl = (Struct_1411d5f80_vtbl*)*(void**)self;
     second.x = (*(const float*)&NiPoint3_ZERO);
-    second.z = g_HighProcessData_ctor_float_2;
     second.y = g_HighProcessData_ctor_float;
+    second.z = g_HighProcessData_ctor_float_2;
     ((void (*)(void*, Vec3*))(*(const IMovementState_vtbl**)self)->DoGetMovementRotation)(self, &second);
     return MovementUtils_ComputeDirectionVector(&first, &second, ctx, flags);
 }

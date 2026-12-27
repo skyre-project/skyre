@@ -160,7 +160,7 @@ struct Obj;
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned long DAT_14325a844;
 extern "C" void hkReferencedObject_RemoveReference(char* obj);  // 140aa2770
-extern "C" void hkMapBase_dtor();  // 140aa6510
+extern "C" void hkMapBase_dtor(unsigned long long* map);  // 140aa6510
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
 extern "C" void hkStringPtr_dtor(void* self);  // 140aa77d0
 extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
@@ -287,7 +287,17 @@ BSSynchronizedClipGenerator* BSSynchronizedClipGenerator::CopyFrom(BSSynchronize
 }
 
 // sub_140bb0810  name: BSSynchronizedClipGenerator::~BSSynchronizedClipGenerator  // src: LE_MAP (??1BSSynchronizedClipGenerator@@UAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 14.8, gap 14.8)
+namespace {
+// drops the reference the sync scene field holds: the object is released first, then the field is cleared
+void ClearSyncScene_140bb0810(BGSSynchronizedAnimationInstance** field) {
+    if (*field)
+        hkReferencedObject_RemoveReference((char*)*field);
+    *field = 0;
+}
+}
+
 // BSSynchronizedClipGenerator-style teardown: clear vptr, release held refs/objects, then tail-call base cleanup.
+// body: MUDCRAB (bshavok/BSSynchronizedClipGenerator_bb04f0.cpp)
 void BSSynchronizedClipGenerator::Destruct() {
     SKD_FN(140bb0810);
     (*(void**)this) = BSSynchronizedClipGenerator_vftable;
@@ -298,24 +308,18 @@ void BSSynchronizedClipGenerator::Destruct() {
     this->localSyncBinding = 0;
     if (ownedBuf) {
         hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)ownedBuf, (Alloc140aa66b0*)hkContainerHeapAllocator_s_alloc);
-        hkMapBase_dtor();
+        hkMapBase_dtor((unsigned long long*)ownedBuf);
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) (per-thread context block)
         hkMemoryAllocator* tlsObj = tls->heap;  // src: GUESS (low) (object from TLS context)
         tlsObj->blockFree(ownedBuf, 0x10);
     }
     this->eventMap = 0;
-    BGSSynchronizedAnimationInstance* ref70 = this->syncScene;  // src: GUESS (medium) (ref-counted object)
-    if (ref70)
-        hkReferencedObject_RemoveReference((char*)ref70);
-    this->syncScene = 0;
+    ClearSyncScene_140bb0810(&this->syncScene);
     hkbClipGenerator* ref50 = this->clipGenerator;  // src: GUESS (medium) (ref-counted clip generator)
     if (ref50 && ref50->cloneState == 2)
         hkReferencedObject_RemoveReference((char*)ref50);
     this->clipGenerator = 0;
-    BGSSynchronizedAnimationInstance* ref70b = this->syncScene;  // src: GUESS (medium) (ref re-read after clearing)
-    if (ref70b)
-        hkReferencedObject_RemoveReference((char*)ref70b);
-    this->syncScene = 0;
+    ClearSyncScene_140bb0810(&this->syncScene);
     hkStringPtr_dtor(&this->name);
     hkbNode_dtor_d1a70((Obj*)this);
 }

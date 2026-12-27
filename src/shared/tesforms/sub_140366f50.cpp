@@ -10,12 +10,10 @@ struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0: Script::ParseParameters
 extern "C" char GetLocationCleared_Condition(TESObjectREFR* a1, BGSLocation* a2, void* a3, void* a4);  // 14033bd30: TESForm_GetFlagAsDoubleBits
 
+// body: MUDCRAB (unmapped/support/FreeFunction_366f50.cpp)
 extern "C" char sub_140366f50(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */ /* src: GUESS (low) */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {
-    long long parsed[3];  // src: GUESS (low) out-slot filled by ParseParameters
-    parsed[0] = 0;
-    // parsed[0] receives the parsed value; only forwarded when parsing succeeds
-    if (Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, parsed))
-        return GetLocationCleared_Condition(apRefObject, (BGSLocation*)parsed[0], 0, afReturnValue);
-    else
-        return 0;
+    void* out = nullptr;  // src: GUESS (low) out-slot filled by ParseParameters
+    if (Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &out))
+        return GetLocationCleared_Condition(apRefObject, (BGSLocation*)out, 0, afReturnValue);
+    return 0;
 }

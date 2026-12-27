@@ -10,15 +10,18 @@ extern "C" void TaskQueueInterface_QueueActorSetFlyState(void* p1, Actor* p2, in
 extern "C" void* DAT_143242650;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141937e30[];
+extern "C" void sub_1406ae9c0(Actor* actor, int flag);  // 1406ae9c0
 
 // sub_1407cd5d0  name: FlightTakeOffHandler::executeHandler  // src: LE_MAP (?executeHandler@FlightTakeOffHandler@@MAE_NAAVActor@@ABVBSFixedStringCI@@@Z, matched by vtable slot 0x1 of FlightTakeOffHandler)
 // sub_1407cd5d0: dispatch on sub_1406e49e0(); call one of two helpers with a2 and 1, return 1.
+// body: MUDCRAB (unmapped/support/Obj7cd5d0.cpp)
 char FlightTakeOffHandler::executeHandler(Actor* takeOffParam /* src: GUESS (low) */) {
     SKD_FN(1407cd5d0);
-    if (TaskQueueInterface_ShouldUseTaskQueue())
+    if (TaskQueueInterface_ShouldUseTaskQueue()) {
         TaskQueueInterface_QueueActorSetFlyState(TaskQueueInterface_pInstance, takeOffParam, 1);
-    else
-        takeOffParam->SetFlyState(1, 0, 0);
+        return 1;
+    }
+    sub_1406ae9c0(takeOffParam, 1);
     return 1;
 }
 

@@ -119,7 +119,7 @@ struct bhkConvexSweepShape : public bhkConvexShape {
     SKD_METHOD void** Construct_1410ac510();            // sub_1410ac510
     SKD_METHOD void* GetOrCreateSerializable(bool* a2); // sub_1410ac640
     SKD_METHOD void KillCinfo(bool a2);                 // sub_1410ac720
-    SKD_METHOD bhkConvexSweepShape* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1410ac8d0
+    SKD_METHOD bhkConvexSweepShape* DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept;       // sub_1410ac8d0
     static SKD_METHOD bhkConvexSweepShape* Create_1410ac550(); // sub_1410ac550
 };
 

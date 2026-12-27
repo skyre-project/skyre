@@ -55,7 +55,7 @@ struct ObstacleTaskData : public BSWin32TaskletData {
     SKD_METHOD char AssignRefCountedPtr(void** dst /* src: GUESS (medium) */); // sub_1404d6320
     SKD_METHOD long long PrintDebugText(unsigned int channel /* src: GUESS (low) */, void* printer /* src: GUESS (medium) */); // sub_1404d6370
     SKD_METHOD long long Destruct_1404d6730();          // sub_1404d6730
-    SKD_METHOD long long ReleaseMembers();              // sub_1404d67d0
+    SKD_METHOD void ReleaseMembers() noexcept;     // sub_1404d67d0
     static SKD_METHOD int SortOperationsFunction(void* lhs__p, void* rhs__p); // sub_1404d5a30
 };
 

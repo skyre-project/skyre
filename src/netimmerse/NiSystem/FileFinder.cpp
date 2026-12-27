@@ -425,36 +425,30 @@ int FileFinder::CombineFileNames(const char* apBase /* name src: FO4_PDB */, con
 
 // sub_140eb3e80  name: FileFinder::LookForFile  // src: FO4_PDB (FileFinder::LookForFile, exact hash of the masked bytes, unique on both sides)
 // sub_140eb3e80 -- resolve a data file path: return 2 if directly valid, 1 if exists as-is (flags permitting), else try each search prefix from the table (skipping ones the path already starts with); on success rewrite path. Returns 0 on failure.
+// body: MUDCRAB (bssystem/FileFinder_eb3e80.cpp)
 int FileFinder::LookForFile(char* filePath /* src: GUESS (high) */, unsigned flags /* src: GUESS (medium) */, unsigned x /* src: GUESS (low) */) {
     SKD_FN(140eb3e80);
-    FileFinder* searchTable /* src: GUESS (medium) */ = this;
-    if (!(flags & 1) && ((char (*)(char*, unsigned))ArchiveManager_FindFile)(filePath, x)) return 2;
-    unsigned effectiveFlags = flags;  // src: GUESS (medium) -- zeroed when (*(char*)&DAT_1420ce981) is clear or (*(char*)&DAT_1420ce980) is set
-    if (!(*(char*)&ArchiveManager_bUseArchives) || (*(char*)&ArchiveManager_bInvalidateOlderFiles)) effectiveFlags = 0;
-    if (FileFinder_SearchCWD(searchTable, effectiveFlags, x) && _access(filePath, 0) != -1) return 1;
-    if (FileFinder_SearchAlternateSubdirectories(searchTable, effectiveFlags, x)) {
-        unsigned prefixCount = searchTable->searchPrefixCount;  // src: GUESS (medium)
-        if (prefixCount != 0) {
-            unsigned idx = 0;  // src: GUESS (medium)
-            char** prefixes = (char**)searchTable->paths;  // src: GUESS (medium)
-            char candidate[272];  // src: GUESS (medium) -- prefix + path buffer, MAX_PATH sized
-            do {
-                char* prefix = ((char**)prefixes)[(unsigned long long)idx];  // src: GUESS (medium)
-                if (prefix) {
-                    u64 prefixLen = 0;  // src: GUESS (medium)
-                    while (prefix[prefixLen]) ++prefixLen;
-                    // skip prefixes the path already starts with
-                    if (_strnicmp(filePath, prefix, prefixLen) != 0) {
-                        strcpy_s(candidate, 0x104, prefix);
-                        strcat_s(candidate, 0x104, filePath);
-                        if (_access(candidate, 0) != -1) {
-                            strcpy_s(filePath, 0x104, candidate);
-                            return 1;
-                        }
-                    }
+    if (!(flags & 1) && ArchiveManager_FindFile(filePath, x))
+        return 2;
+    // src: GUESS (medium) -- zeroed when (*(char*)&DAT_1420ce981) is clear or (*(char*)&DAT_1420ce980) is set
+    if (!(*(char*)&ArchiveManager_bUseArchives) || (*(char*)&ArchiveManager_bInvalidateOlderFiles))
+        flags = 0;
+    if (FileFinder_SearchCWD(this, flags, x) && _access(filePath, 0) != -1)
+        return 1;
+    if (FileFinder_SearchAlternateSubdirectories(this, flags, x)) {
+        unsigned count = searchPrefixCount;
+        for (unsigned i = 0; i < count; ++i) {
+            const char* name = ((const char**)paths)[i];
+            if (name && _strnicmp(filePath, name, strlen(name))) {
+                char fullPath[0x104];
+                strcpy_s(fullPath, sizeof(fullPath), name);
+                strcat_s(fullPath, sizeof(fullPath), filePath);
+                if (_access(fullPath, 0) != -1) {
+                    // the size given is the local buffer's, as in the original
+                    strcpy_s(filePath, sizeof(fullPath), fullPath);
+                    return 1;
                 }
-                ++idx;
-            } while (idx < prefixCount);
+            }
         }
     }
     return 0;

@@ -58,7 +58,7 @@ extern "C" void* crt_memmove(void*, const void*, unsigned long long);  // 1415a9
 extern "C" unsigned int DAT_141ab7dd0[];
 extern "C" unsigned int DAT_141ab7e50[];
 extern "C" unsigned long long FindNextSetBitOffset(const unsigned int* bits, unsigned long long start);  // 141185020
-extern "C" unsigned long long GHeapBitSet1_SetUsed(unsigned int* bits, unsigned long long start, unsigned long long count);  // 1411854f0
+extern "C" void GHeapBitSet1_SetUsed(unsigned int* bits, unsigned long long start, unsigned long long count);  // 1411854f0
 // 1411854f0: GHeapBitSet1::SetUsed
 namespace {
 typedef unsigned long long Size;

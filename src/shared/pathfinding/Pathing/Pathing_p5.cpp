@@ -1034,47 +1034,63 @@ DONE:
     return count;
 }
 
+namespace {
+// box corner or position: x, y, z
+struct Vec3_1404da740 {
+    float x;
+    float y;
+    float z;
+};
+}
+
 // sub_1404da740  name: Pathing::FindConnectedNavmeshesForLocation  // src: LE_MAP (?FindConnectedNavmeshesForLocation@Pathing@@UBEXAAVBSPathingLocation@@MAAV?$BSTArray@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@@Z, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: Pathing::FindConnectedNavmeshesForLocation6)
 // sub_1404da740: build a +/-radius float AABB around (x,y) and forward to sub_1404dd510 if sub_1411b70b0 succeeds
-long long Pathing::FindConnectedNavmeshesForLocation(void* location__p, float radius /* src: GUESS (high) */, long long navMeshesOut /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Function_4da740.cpp)
+void Pathing::FindConnectedNavmeshesForLocation(void* location__p, float radius /* src: GUESS (high) */, void* navMeshesOut /* src: GUESS (medium) */) {
     SKD_FN(1404da740);
-    BSPathingCellManager* pathing /* src: GUESS (low) */ = (BSPathingCellManager*)this;
     Struct_1404da740_location* location /* src: GUESS (medium) */ = (Struct_1404da740_location*)location__p;
-    float maxCorner[3];  // src: GUESS (high)
-    float minCorner[3];  // src: GUESS (high)
-    // AABB min/max: x,y offset by radius, z taken from globals
-    minCorner[0] = location->unk00 - radius;
-    minCorner[2] = kFloat_NegMax;
-    maxCorner[2] = kFloat_Max;
-    minCorner[1] = location->unk04 - radius;
-    maxCorner[0] = location->unk00 + radius;
-    maxCorner[1] = location->unk04 + radius;
-    char ok = ((char (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)location);  // src: GUESS (medium)
-    if (ok)
-        return ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshPtrFunctor_BSTArray(location->unk10, minCorner, maxCorner, &navMeshesOut);
-    return ok;
+    void* val = navMeshesOut;
+    Vec3_1404da740 minPos;  // src: GUESS (high)
+    minPos.x = location->unk00 - radius;
+    minPos.y = location->unk04 - radius;
+    minPos.z = kFloat_NegMax;
+
+    Vec3_1404da740 maxPos;  // src: GUESS (high)
+    maxPos.x = location->unk00 + radius;
+    maxPos.y = location->unk04 + radius;
+    maxPos.z = kFloat_Max;
+
+    if (BSPathingLocation_ResolveNavMeshInfo_b70b0(location)) {  // src: GUESS (medium)
+        ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshPtrFunctor_BSTArray(location->unk10, &minPos, &maxPos, &val);
+    }
+}
+
+namespace {
+// the AABB corner as the original lays it out: x, y, z of the min and max corners
+struct Vec3_1404da860 {
+    float x;
+    float y;
+    float z;
+};
 }
 
 // sub_1404da860  name: Pathing::FindConnectedNavmeshesForLocation  // src: LE_MAP (?FindConnectedNavmeshesForLocation@Pathing@@UBEXAAVBSPathingLocation@@MAAV?$BSTArray@PBVBSNavmeshInfo@@VBSTArrayHeapAllocator@@@@@Z, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: Pathing::FindConnectedNavmeshesForLocation4)
-// sub_1404da860: cloned from sub_1404da740 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1404da860: build a +/-radius float AABB around (x,y) and forward to sub_1404dd910 if sub_1411b70b0 succeeds
-long long Pathing::FindConnectedNavmeshesForLocation_1404da860(void* location__p, float radius /* src: GUESS (high) */, long long a4) {
+// body: MUDCRAB (unmapped/support/Function_4da860.cpp)
+void Pathing::FindConnectedNavmeshesForLocation_1404da860(void* location__p, float radius /* src: GUESS (high) */, long long a4) {
     SKD_FN(1404da860);
-    BSPathingCellManager* a1 = (BSPathingCellManager*)this;
     Struct_1404da860_location* location /* src: GUESS (high) */ = (Struct_1404da860_location*)location__p;
-    float maxCorner[3];  // src: GUESS (medium)
-    float minCorner[3];  // src: GUESS (medium)
-    // AABB corners: x/y offset by radius, z taken from globals
-    minCorner[0] = location->unk00 - radius;
-    minCorner[2] = kFloat_NegMax;
-    maxCorner[2] = kFloat_Max;
-    minCorner[1] = location->unk04 - radius;
-    maxCorner[0] = location->unk00 + radius;
-    maxCorner[1] = location->unk04 + radius;
-    char ok = ((char (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)location);  // src: GUESS (medium)
-    if (ok)
-        return ForEachConnectedNavmeshWithinRadiusRecursive_dd910(location->unk10, minCorner, maxCorner, &a4);
-    return ok;
+    Vec3_1404da860 minCorner;
+    minCorner.x = location->unk00 - radius;
+    minCorner.y = location->unk04 - radius;
+    minCorner.z = kFloat_NegMax;
+    Vec3_1404da860 maxCorner;
+    maxCorner.x = location->unk00 + radius;
+    maxCorner.y = location->unk04 + radius;
+    maxCorner.z = kFloat_Max;
+    void* navMeshes = (void*)a4;
+    if (BSPathingLocation_ResolveNavMeshInfo_b70b0(location))
+        ForEachConnectedNavmeshWithinRadiusRecursive_dd910(location->unk10, &minCorner, &maxCorner, &navMeshes);
 }
 
 // sub_1404daa70  name: Pathing::FindConnectedNavmeshes  // src: FO4_PDB (?FindConnectedNavmeshes@Pathing@@QEBAXPEBVBSNavmeshInfo@@AEAV?$BSTArray@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.5, 6.6 above the next one)

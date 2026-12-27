@@ -53,7 +53,7 @@ typedef void (*Fn2)(void*, unsigned int);
 __forceinline void callCtor(void* p) { ((Fn1)BSFixedString_Release)(p); }
 }
 extern "C" char AttackBlockHandler_HandleMagicEvent(AttackBlockHandler* a1, ButtonEvent* a2, unsigned int z);  // 1407b3fe0
-extern "C" long long AttackBlockHandler_HandlePowerAttacks(AttackBlockHandler* self, float value);  // 1407b41f0
+extern "C" void AttackBlockHandler_HandlePowerAttacks(AttackBlockHandler* self, float value);  // 1407b41f0
 extern "C" long long AttackBlockHandler_CastSpell(AttackBlockHandler* a1, MagicCaster* p, bool b);  // 1407b1fb0
 extern "C" long long PlayerControls_DoAction(PlayerControls* self, int param_2, unsigned param_3);  // 1407ae440
 extern "C" PlayerCharacter* DAT_143230778;  // class: PlayerCharacter (te: singleton (methods retail calls on it + heap scan))
@@ -230,7 +230,7 @@ char AttackBlockHandler::HandleDualAttackEvent(ButtonEvent* a2 /* src: GUESS (lo
     if (inputX != 0.0f) {
         float inputY = a2c->heldDownSecs;  // src: GUESS (medium)
         if (*(int*)&this->unk7C[32] == 3 && inputY >= 0.0f)
-            return AttackBlockHandler_HandlePowerAttacks(this, inputY);
+            AttackBlockHandler_HandlePowerAttacks(this, inputY);
         return result;
     }
     if (a2c->heldDownSecs >= 0.0f) {

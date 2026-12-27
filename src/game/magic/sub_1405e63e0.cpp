@@ -8,30 +8,28 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-extern "C" void* sub_1405e69c0_dummy_unused;
 extern "C" void GetSetting_sMagicTelekinesisNoRecast_e69c0();  // 1405e69c0
 extern "C" unsigned int MagicSystem_RegisterNoCastReason(void* fn);  // 140153890
 extern "C" void* DAT_1431df300;
 extern "C" PlayerCharacter* DAT_143230778;  // class: PlayerCharacter (te: singleton (methods retail calls on it + heap scan))
 extern "C" int DAT_1420b49e8;
 
-extern "C" char sub_1405e63e0(ActorMagicCaster* self /* src: GUESS (medium) */, SpellItem* a2, s64 a3, int* outId /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/FreeFunction_5c7720.cpp)
+extern "C" bool sub_1405e63e0(ActorMagicCaster* self /* src: GUESS (medium) */, SpellItem* a2, s64 a3, int* outId /* src: GUESS (medium) */) {
+    bool waits = false;
     if (self) {
-        // Early-out when the float at +0x40 is nonzero.
-        if (self->nextTargetUpdate != 0.0f)
-            return 1;
-        Actor* candidate = self->GetCasterAsActor();  // src: GUESS (medium)
-        if (candidate) {
-            if (((void*)candidate) == TESObjectREFR_pPlayerRefr && g_pPlayer->grabSpringsSize == 0)
-                return 1;
-            int cachedId = g_MagicTarget_TryGetCachedId_int;  // src: GUESS (medium)
-            if (g_MagicTarget_TryGetCachedId_int == -1) {
-                // Id not yet resolved; look it up once and cache it.
-                cachedId = MagicSystem_RegisterNoCastReason((void*)GetSetting_sMagicTelekinesisNoRecast_e69c0);
-                g_MagicTarget_TryGetCachedId_int = cachedId;
+        waits = self->nextTargetUpdate != 0.0f;
+        if (!waits) {
+            Actor* candidate = self->GetCasterAsActor();  // src: GUESS (medium)
+            if (candidate) {
+                waits = ((void*)candidate) == TESObjectREFR_pPlayerRefr && g_pPlayer->grabSpringsSize == 0;
+                if (!waits) {
+                    if (g_MagicTarget_TryGetCachedId_int == -1)
+                        g_MagicTarget_TryGetCachedId_int = MagicSystem_RegisterNoCastReason((void*)GetSetting_sMagicTelekinesisNoRecast_e69c0);
+                    *outId = g_MagicTarget_TryGetCachedId_int;
+                }
             }
-            *outId = cachedId;
         }
     }
-    return 0;
+    return waits;
 }

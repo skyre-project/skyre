@@ -27,7 +27,7 @@ struct Struct_141103cd0_blockBase {
 };
 static_assert(sizeof(Struct_141103cd0_blockBase) == 0x28, "Struct_141103cd0_blockBase layout");
 }
-extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* self);  // 141091830
+extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* self) throw(...);  // 141091830
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
@@ -67,7 +67,7 @@ struct TagScope_141103dc0 {
     ~TagScope_141103dc0() { *slot = old; }
 };
 }
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 namespace {
 struct TagScope_141103b00 {
@@ -168,13 +168,23 @@ void bhkPointToPathConstraint::ReleaseSerializable(char release /* src: GUESS (m
     }
 }
 
+namespace {
+// the inlined destructor of bhkPointToPathConstraint: sets the vtable, releases the serializable, drops the instance count
+struct DtorBody_141103fd0 {
+    ~DtorBody_141103fd0() {
+        *(void**)this = bhkPointToPathConstraint_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --g_bhkPointToPathConstraint_count;
+    }
+};
+}
+
 // sub_141103fd0  name: bhkPointToPathConstraint::~bhkPointToPathConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkPointToPathConstraint, by order between named slots)
-bhkPointToPathConstraint* bhkPointToPathConstraint::DeletingDtor(int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/BhkPointToPathConstraint_1103fd0.cpp)
+bhkPointToPathConstraint* bhkPointToPathConstraint::DeletingDtor(int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(141103fd0);
     unsigned char freeMemory = flags;  // src: GUESS (medium) bit 0 of the deleting-dtor flags selects free
-    (*(void**)this) = bhkPointToPathConstraint_vftable;
-    this->bhkSerializable::Kill();
-    --g_bhkPointToPathConstraint_count;
+    ((DtorBody_141103fd0*)this)->~DtorBody_141103fd0();
     bhkConstraint_dtor_91830(this);
     if (freeMemory & 1)
         operator_delete_sized(this, 0x20);

@@ -29,7 +29,7 @@ struct CraftingSubMenus__EnchantConstructMenu__EnchantMenuDisenchantCallback : p
     // flat union member was: const CraftingSubMenus__EnchantConstructMenu__EnchantMenuDisenchantCallback_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CraftingSubMenus__EnchantConstructMenu__EnchantMenuDisenchantCallback* Destruct_14091d7d0(char flags /* src: GUESS (medium) */); // sub_14091d7d0
+    SKD_METHOD CraftingSubMenus__EnchantConstructMenu__EnchantMenuDisenchantCallback* Destruct_14091d7d0(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_14091d7d0
     SKD_METHOD void Run_14091ce80(bool a2);             // sub_14091ce80
 };
 

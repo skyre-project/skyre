@@ -44,6 +44,7 @@ bhkCollisionBox* bhkCollisionBox::DeletingDtor(unsigned int flags) {
 
 // sub_1410c92d0  name: bhkCollisionBox::InitCharController  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x33 of bhkCollisionBox; the LE vtable of the class has another number of slots; between two known ones equally many are open, and this is the function there)
 // sub_1410c92d0: clear flag, store target at +0x30, resolve via vtable slot 0x80 and dispatch.
+// body: MUDCRAB (bshavok/bhkCollisionBox_10c92d0.cpp)
 void bhkCollisionBox::InitCharController(char* outFlags /* src: GUESS (low) */, char* controller /* src: GUESS (medium) */) {
     SKD_FN(1410c92d0);
     this->disabled = false;
@@ -51,9 +52,7 @@ void bhkCollisionBox::InitCharController(char* outFlags /* src: GUESS (low) */, 
     this->charController = (bhkCharacterController*)controller;
     if (controller) {
         // slot 0x80 of the controller's vtable resolves the target node
-        Opaque_1410c92d0_resolved* resolved /* src: GUESS (low) */ = (Opaque_1410c92d0_resolved*)(char*)((bhkCharacterController*)controller)->GetBodyImpl();
-        char* refTarget /* src: GUESS (low) */ = (char*)sub_141048140(resolved, 0);
-        sub_141047f70(this, (NiAVObject*)refTarget, 0);
+        sub_141047f70(this, sub_141048140(((bhkCharacterController*)controller)->GetBodyImpl(), 0), 0);
     }
 }
 

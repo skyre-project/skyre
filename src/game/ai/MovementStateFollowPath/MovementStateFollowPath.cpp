@@ -271,6 +271,7 @@ long long MovementStateFollowPath::DoGetPathingLocation(char* out /* src: GUESS 
 
 // sub_1412342b0  name: MovementStateFollowPath::DoGetLocation  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of IMovementState; 2 of 2 other functions with a known name in this slot have it)
 // sub_1412342b0: gets position vector via vfunc +0x18 and transforms via interface DAT_143350950 vfunc +0x70.
+// body: MUDCRAB (skyrim/ai/movement/MovementStateFollowPath_1234020.cpp)
 void MovementStateFollowPath::DoGetLocation(Opaque_1412342b0_out__p* out__p) {
     SKD_FN(1412342b0);
     Struct_1412342b0_ifaceThis* ifaceThis /* src: GUESS (low) */ = (Struct_1412342b0_ifaceThis*)this;
@@ -291,7 +292,9 @@ void MovementStateFollowPath::DoGetLocation(Opaque_1412342b0_out__p* out__p) {
             }
         }
     }
-    *out = pos;
+    out->x = pos.x;
+    out->y = pos.y;
+    out->z = pos.z;
 }
 
 // sub_141234370  name: MovementStateFollowPath::DoGetEulerAngles  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of IMovementState; 2 of 2 other sourced functions in this slot have the name)
@@ -389,23 +392,30 @@ float MovementStateFollowPath::GetDistanceToPathTarget() {
 }
 
 // sub_141234700  name: MovementStateFollowPath::DoGetRotationSpeed  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x6 of IMovementState; 1 of 1 other functions with a known name in this slot have it)
+namespace {
+// asks the child query object for its tweener interface; null when it has none
+void* Query_141234700(char* child) {
+    return ((void* (*)(void*, void*))(*(IMovementControllerRegisterInterface_vtbl**)child)->GetInterface_3)(child, IMovementQueryTweener_TypeString);
+}
+}
+
 // sub_141234700: virtual-dispatch helper returning float (obj->vt[0x30]() minus a zero-seeded out-value when the +8 child resolves).
+// body: MUDCRAB (skyrim/ai/movement/MovementStateFollowPath_1234020.cpp)
 float MovementStateFollowPath::GetTargetHeightOffset() {
     SKD_FN(141234700);
     Struct_141234700_self* self /* src: GUESS (low) */ = (Struct_141234700_self*)this;
     // self+8 holds a child query object; self-8 holds the target whose height is read
     char* child = self->unk08;  // src: GUESS (medium)
-    if (child)
-        child = (char*)((void* (*)(void*, void*))(*(IMovementControllerRegisterInterface_vtbl**)child)->GetInterface_3)(child, IMovementQueryTweener_TypeString);
-    if (child) {
+    char* iface = child ? (char*)Query_141234700(child) : nullptr;
+    if (iface) {
         float pos[3];  // src: GUESS (low)
         float outOffset;  // src: GUESS (low)
         pos[0] = NiPoint3_ZERO;
         pos[1] = g_HighProcessData_ctor_float;
         pos[2] = g_HighProcessData_ctor_float_2;
         outOffset = 0.0f;
-        // child query fills outOffset; it is subtracted from the target height below
-        ((void (*)(void*, float*, float*))(*(IMovementControllerRegisterInterface_vtbl**)child)->GetInterface)(child, pos, &outOffset);
+        // the child's interface fills outOffset; it is subtracted from the target height below
+        ((void (*)(void*, float*, float*))(*(IMovementControllerRegisterInterface_vtbl**)iface)->GetInterface)(iface, pos, &outOffset);
         ActorState* target = (ActorState*)((Struct_141234700_self_b*)self)[-1].unk00;  // src: GUESS (medium) [retyped target -> ActorState: GUESS (confidence: medium), read off the code]
         return target->DoGetRotationSpeed() - outOffset;
     }

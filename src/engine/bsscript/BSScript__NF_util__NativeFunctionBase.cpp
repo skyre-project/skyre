@@ -330,7 +330,7 @@ void* BSScript__NF_util__NativeFunctionBase::NativeFunctionBase_1414aa0f0(const 
 
 // sub_1414aa3d0  name: BSScript::NF_util::NativeFunctionBase::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NF_util::NativeFunctionBase::`scalar deleting destructor', vtable sim 0.81)
 // sub_1414aa3d0: scalar deleting dtor for NativeFunctionBase-derived IFunction (frees 0x50 bytes when flag bit 0 set)
-BSScript__NF_util__NativeFunctionBase* BSScript__NF_util__NativeFunctionBase::Destruct_1414aa3d0(char deleteFlags /* src: GUESS (medium) */) {
+BSScript__NF_util__NativeFunctionBase* BSScript__NF_util__NativeFunctionBase::Destruct_1414aa3d0(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1414aa3d0);
     void** vftable = (void**)this;  // src: GUESS (medium) vtable slot written at entry and exit
     // set the derived vtable first so nothing reenters through the subclass overrides

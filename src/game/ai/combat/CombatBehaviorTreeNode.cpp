@@ -32,13 +32,6 @@ struct Container {
 };
 }
 struct CombatBehaviorTreeNode;
-namespace {
-// Struct_1408a5ed0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408a5ed0_node {
-    long long unk00;  // 00
-};
-static_assert(sizeof(Struct_1408a5ed0_node) == 0x8, "Struct_1408a5ed0_node layout");
-}
 extern "C" char DAT_14195f468[];
 extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* a) throw(...);
 namespace {
@@ -161,29 +154,30 @@ bool CombatBehaviorTreeNode::TestChildCount() {
     return this->childCount > 0;
 }
 
-// sub_1408a5ed0  name: CombatBehaviorTreeNode::Create  // src: GUESS (confidence: medium) (allocates 0x28 block, zeroes it, calls CombatBehaviorTreeNode::Ctor)
-// static
-CombatBehaviorTreeNodeObject* CombatBehaviorTreeNode::Create() {
-    SKD_FN(1408a5ed0);
-    // one-time init of the memory manager before first allocation
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    // MemoryManager::GetThreadScrapHeap allocates the 0x28-byte node
-    CombatBehaviorTreeNodeObject* node = (CombatBehaviorTreeNodeObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
-    if (!node)
-        return nullptr;
-    ((Struct_1408a5ed0_node*)node)->unk00 = 0;
-    node->name.data = 0;
-    node->parent = 0;
-    node->children = 0;
-    *(long long*)&node->childCount = 0;
-    CombatBehaviorTreeNode_ctor(node);  // src: GUESS (low)
-    // vtable pointer is written after the base ctor runs
-    *(void**)node = CombatBehaviorTreeNodeObject_CombatBehaviorFlee_vftable;
-    return node;  // src: GUESS (low)
+#include "game_heap_new.h"
+namespace {
+// the flee node: 0x28 bytes, zeroed by `new` before the base constructor runs, then its own vtable
+struct FleeNodeBase_1408a5ed0 : GameHeapObject {
+    void* vtable;
+    u64 name, parent, children, childCount;
+    static void operator delete(void* node, size_t size) { operator_delete_sized(node, size); }
+    FleeNodeBase_1408a5ed0() {
+        CombatBehaviorTreeNode_ctor((CombatBehaviorTreeNode*)this);
+        vtable = CombatBehaviorTreeNodeObject_CombatBehaviorFlee_vftable;
+    }
+};
+// no constructor of its own, so that `new` zeroes the storage first
+struct FleeNode_1408a5ed0 : FleeNodeBase_1408a5ed0 {};
 }
 
-#include "game_heap_new.h"
+// sub_1408a5ed0  name: CombatBehaviorTreeNode::Create  // src: GUESS (confidence: medium) (allocates 0x28 block, zeroes it, calls CombatBehaviorTreeNode::Ctor)
+// static
+// body: MUDCRAB (leaves/ZeroInitFactory.cpp)
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNode::Create() {
+    SKD_FN(1408a5ed0);
+    return (CombatBehaviorTreeNodeObject*)new FleeNode_1408a5ed0();
+}
+
 namespace {
 // the base class state, then the node's own vtable
 struct HideNodeBase : GameHeapObject {

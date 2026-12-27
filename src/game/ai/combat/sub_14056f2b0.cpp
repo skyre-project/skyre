@@ -10,7 +10,7 @@ struct Struct_14056f2b0_obj {
     float unk08;                        // 08
     float unk0C;                        // 0C
     float unk10;                        // 10
-    int unk14;                          // 14
+    float unk14;                        // 14
     float unk18;                        // 18
     float unk1C;                        // 1C
     float unk20;                        // 20
@@ -23,40 +23,36 @@ extern "C" unsigned DAT_1432049a4;
 extern "C" bool TestConvexShapesOverlap(void* rec, float* p);  // 14056c160
 
 namespace {
+// the record handed to the overlap test: id, three copied floats, the difference vector, its squared length and an int
 struct Rec {
-    unsigned tag;
-    float f1;
-    float f2;
-    float f3;
+    unsigned id;
+    float v04;
+    float v08;
+    float v0C;
     float dx;
     float dy;
     float dz;
     float dist;
-    int i;
+    float v20;
 };
+static_assert(sizeof(Rec) == 0x24, "Rec layout");
 }
 
-// retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
-// address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_14056f2b0(Struct_14056f2b0_obj* objPtr /* src: GUESS (low) */, float* target /* src: GUESS (medium) */) {
-    Struct_14056f2b0_obj* obj = objPtr;  // src: GUESS (low)
+// body: MUDCRAB (unmapped/support/Mover56f2b0.cpp)
+extern "C" void sub_14056f2b0(Struct_14056f2b0_obj* objPtr /* src: GUESS (low) */, float* target /* src: GUESS (medium) */) {
+    float dx = objPtr->unk18 - target[0xA];  // src: GUESS (medium)
+    float dy = objPtr->unk1C - target[0xB];  // src: GUESS (medium)
+    float dz = objPtr->unk20 - target[0xC];  // src: GUESS (medium)
     Rec rec;  // src: GUESS (medium)
-    float f1v = obj->unk08;  // src: GUESS (medium)
-    float dx = obj->unk18 - target[0xA];  // src: GUESS (medium)
-    float dy = obj->unk1C - target[0xB];  // src: GUESS (medium)
-    float dz = obj->unk20 - target[0xC];  // src: GUESS (medium)
-    float f2v = obj->unk0C;  // src: GUESS (medium)
-    float f3v = obj->unk10;  // src: GUESS (medium)
-    int iv = obj->unk14;  // src: GUESS (medium)
-    rec.tag = g_InitCollisionPairDispatchTable_index_2;
-    rec.f1 = f1v;
+    rec.id = g_InitCollisionPairDispatchTable_index_2;
+    rec.v04 = objPtr->unk08;
+    rec.v08 = objPtr->unk0C;
+    rec.v0C = objPtr->unk10;
     rec.dx = dx;
     rec.dy = dy;
     rec.dz = dz;
-    rec.f2 = f2v;
-    rec.f3 = f3v;
-    rec.i = iv;
     // squared distance from obj position to target position
-    rec.dist = (float)((float)(dy * dy) + (float)(dx * dx)) + (float)(dz * dz);
-    return (unsigned int)(bool)(TestConvexShapesOverlap(&rec, target + 1));
+    rec.dist = dy * dy + dx * dx + dz * dz;
+    rec.v20 = objPtr->unk14;
+    TestConvexShapesOverlap(&rec, target + 1);
 }

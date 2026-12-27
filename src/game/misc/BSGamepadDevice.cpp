@@ -99,7 +99,7 @@ static_assert(sizeof(InputDevice) == 0x70, "input device size");
 }
 extern "C" void BSGamepadDevice_ReleaseHandles(void* p /* src: GUESS (low) */);  // 140cfbe50
 extern "C" void BSTHashMap_dtor_fbf10(void* self);  // 140cfbf10
-extern "C" void* BSInputDevice_FreeEntryTable(void* table);  // 14020eb30
+extern "C" void BSInputDevice_FreeEntryTable(void* table);  // 14020eb30
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141a24190[];
 extern "C" char DAT_141a24140[];

@@ -52,7 +52,7 @@ extern "C" __declspec(thread) float boot_tls9dc;
 extern "C" long long NiObject_ProcessClone(NiObject* obj /* src: GUESS (medium) */, long long cloning /* src: GUESS (medium) */);  // 140edca00
 extern "C" char DAT_141a49ab0[];
 extern "C" char DAT_1417fffb8[];
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" float DAT_14331c458;
@@ -454,14 +454,27 @@ void NiTimeController::ProcessClone(long long kCloning /* name src: FO4_PDB */) 
     return;  // src: GUESS (low)
 }
 
+namespace {
+// the `next` NiPointer member: drops its reference when it is destroyed
+struct NextRef_140ef8940 {
+    NiTimeController* ptr;
+    explicit NextRef_140ef8940(NiTimeController* p) : ptr(p) {}
+    ~NextRef_140ef8940() noexcept {
+        if (ptr && _InterlockedExchangeAdd((volatile long*)&ptr->_refCount, -1) == 1)
+            ptr->DeleteThis();
+    }
+};
+}
+
 // sub_140ef8940  name: NiTimeController::~NiTimeController  // src: COMMONLIB (vtable slot 0x0: ~NiObject() override = default)
-NiTimeController* NiTimeController::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
+// body: MUDCRAB (gamebryo/nianimation/NiTimeController_ef8940.cpp)
+NiTimeController* NiTimeController::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140ef8940);
     (*(void**)(this)) = NiTimeController_vftable;
-    // next is a ref-counted NiPointer; release it and destroy it when the last reference goes
-    NiTimeController* next = this->next;
-    if (next && _InterlockedExchangeAdd((volatile long*)&next->_refCount, -1) == 1)
-        next->DeleteThis();
+    {
+        // the next link is released here, after the vtable is switched and before the base vtable is restored
+        NextRef_140ef8940 link(this->next);
+    }
     (*(void**)(this)) = NiRefObject_vftable;
     _InterlockedDecrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
     // bit 0 of the flags requests freeing the object memory

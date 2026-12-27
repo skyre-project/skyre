@@ -124,7 +124,7 @@ struct bhkConvexVerticesShape : public bhkConvexShape {
     SKD_METHOD __int64 InitFromGeometryCache(char* geomCache /* src: GUESS (low) */); // sub_1410ae700
     SKD_METHOD int Load(NiStream* stream /* src: GUESS (medium) */); // sub_1410ae7f0
     SKD_METHOD bhkConvexVerticesShape* Construct_1410af580(); // sub_1410af580
-    SKD_METHOD bhkConvexVerticesShape* DeletingDtor(int flags /* src: GUESS (high) */);       // sub_1410af6e0
+    SKD_METHOD bhkConvexVerticesShape* DeletingDtor(int flags /* src: GUESS (high) */) noexcept;       // sub_1410af6e0
     SKD_METHOD bhkConvexVerticesShape* Construct_1410af440(char* shapeInfo /* src: GUESS (medium) */); // sub_1410af440
     static SKD_METHOD bhkConvexVerticesShape* Create(); // sub_1410ae290
     static SKD_METHOD bhkConvexVerticesShape* Create_1410af300(); // sub_1410af300

@@ -312,7 +312,7 @@ L_tail:
 }
 
 // sub_140a51190  name: SkyrimScript::`anonymous namespace'::ApplyHavokImpulseFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; 1 of 1 other functions with a known name in this slot have it; the LE vtable of the class too)
-SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor* SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor::Destruct_140a51190(char freeSelf /* src: GUESS (medium) */) {
+SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor* SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor::Destruct_140a51190(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140a51190);
     BSScript__IVirtualMachine* sharedObj = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium)
     if (sharedObj && _InterlockedExchangeAdd((volatile long*)&sharedObj->_refCount, -1) == 1)

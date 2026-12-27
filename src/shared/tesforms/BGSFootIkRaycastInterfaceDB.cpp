@@ -296,13 +296,14 @@ char* BGSFootIkRaycastInterfaceDB::RequestImpl(uint64_t apCharacterC /* name src
 
 // sub_14054c250  name: BGSFootIkRaycastInterfaceDB::`scalar deleting destructor'  // src: LE_MAP (??_GBGSFootIkRaycastInterfaceDB@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSFootIkRaycastInterfaceDB)
 // BSIFootIkRaycastInterfaceDB ctor: init subobjects, set vtable, optional delete (flag bit0).
-BGSFootIkRaycastInterfaceDB* BGSFootIkRaycastInterfaceDB::DeletingDtor(bool freeSelf /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj54c250.cpp)
+BGSFootIkRaycastInterfaceDB* BGSFootIkRaycastInterfaceDB::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14054c250);
     sub_14054c0c0(&this->cachedRaycasts);  // src: GUESS (low)
     sub_14054c160(((Struct_14054ac90_this*)this)->unk18);  // src: GUESS (low)
     BGSFootIkRaycastInterfaceDB_pInstance = 0;
     (*(void**)this) = BSIFootIkRaycastInterfaceDB_vftable;
-    if (freeSelf)
+    if (flags & 1)
         operator_delete_sized(this, 0x58);  // src: GUESS (low)
     return this;  // src: GUESS (low)
 }

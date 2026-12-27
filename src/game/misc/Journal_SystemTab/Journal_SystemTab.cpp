@@ -50,7 +50,7 @@ extern "C" void* DAT_143258da0;
 extern "C" BGSSaveLoadManager* DAT_143223e60;  // class: BGSSaveLoadManager (te: singleton (methods retail calls on it + heap scan))
 extern "C" void* DAT_143204b30;
 extern "C" void sub_14062f900(void*, void*);
-extern "C" void* BSWin32GamerProfile_GetSingleton(void);  // 140cfac80
+extern "C" void* BSWin32GamerProfile_GetSingleton(void) throw(...);  // 140cfac80
 extern "C" void sub_1405b9800(void*, void*);
 extern "C" void sub_1405b9680(void*, void*);
 extern "C" void sub_14093c990(void*, void*);
@@ -66,11 +66,11 @@ extern "C" char DAT_141987ef0[];
 extern "C" char DAT_141973850[];
 extern "C" UISaveLoadManager* DAT_1431e0140;
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
-extern "C" void sub_14093d020(void* a, void* b);
-extern "C" void sub_1405b9a40(void* a, void* b);
-extern "C" void sub_1405b9bd0(void* a, void* b);
-extern "C" void sub_1406309a0(void* a, void* b);
-extern "C" void sub_14098f390(void* a);
+extern "C" void sub_14093d020(void* a, void* b) throw(...);
+extern "C" void sub_1405b9a40(void* a, void* b) throw(...);
+extern "C" void sub_1405b9bd0(void* a, void* b) throw(...);
+extern "C" void sub_1406309a0(void* a, void* b) throw(...);
+extern "C" void sub_14098f390(void* a) throw(...);
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char str_141988b80[];
 extern "C" char str_141988b90[];
@@ -244,31 +244,45 @@ Journal_SystemTab* Journal_SystemTab::Construct() {
     return this;  // src: GUESS (low)
 }
 
+namespace {
+// releases the tab's view when the guard's scope ends; the view is read only at that point
+struct Guard_1409a5e10 {
+    Journal_SystemTab* owner;
+    explicit Guard_1409a5e10(Journal_SystemTab* tab) : owner(tab) {}
+    ~Guard_1409a5e10() {
+        void* subObj = owner->view;  // src: GUESS (low)
+        if (subObj) {
+            ((GFxMovieView*)subObj)->vtbl->Release((GFxMovieView*)subObj);
+        }
+    }
+};
+}
+
 // sub_1409a5e10  name: Journal_SystemTab::~Journal_SystemTab  // src: EXE (stores the vtables Journal_SystemTab -> JournalTab -> FxDelegateHandler into its object in this order (RTTI))
 // sub_1409a5e10: Journal_SystemTab-style ctor; installs sub-object vtables, registers event sinks, tail-calls base dtor.
-void Journal_SystemTab::Destruct() {
+// body: MUDCRAB (unmapped/support/Journal_SystemTab_9a5e10.cpp)
+void Journal_SystemTab::Destruct() noexcept {
     SKD_FN(1409a5e10);
-    (*(void**)this) = Journal_SystemTab_vftable;
-    (*(void**)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*this)) = Journal_SystemTab_vftable_BSTEventSink;
-    (*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)) = Journal_SystemTab_vftable_BSTEventSink_2;
-    (*(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this)) = Journal_SystemTab_vftable_BSTEventSink_3;
-    (*(void**)&static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this)) = Journal_SystemTab_vftable_BSTEventSink_4;
-    ::sub_14093d020(((char*)g_Main_ctor_ptr) + 0x98, &(*(void**)&static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this)));
-    ::sub_1405b9a40((char*)&pSaveLoadManager->sinks.data, &(*(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this)));
-    BSGamerProfile* sinkOwner = (BSGamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low)
-    ::sub_1405b9bd0(&sinkOwner->profileEventSource, &(*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)));
-    BSWin32SaveDataSystemUtility* utility = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
-    ::sub_1406309a0(&utility->sinks, &(*(void**)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*this)));  // +8 is the sinks array
-    sub_14098f390(UISaveLoadManager_pInstance);
-    g_Journal_SystemTab_ptr = 0;
-    (*(void**)&static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this)) = BSTEventSink_BSRemoteGamepadEvent_vftable;
-    (*(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this)) = BSTEventSink_BGSSaveLoadManagerEvent_vftable;
-    (*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)) = BSTEventSink_BSGamerProfileEvent_vftable;
-    (*(void**)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*this)) = BSTEventSink_BSSaveDataEvent_vftable;
-    (*(void**)this) = JournalTab_vftable;
-    void* subObj = this->view;  // src: GUESS (low)
-    if (subObj) {
-        ((GFxMovieView*)subObj)->vtbl->Release((GFxMovieView*)subObj);
+    {
+        Guard_1409a5e10 viewGuard(this);  // the view is released when this block ends
+        (*(void**)this) = Journal_SystemTab_vftable;
+        (*(void**)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*this)) = Journal_SystemTab_vftable_BSTEventSink;
+        (*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)) = Journal_SystemTab_vftable_BSTEventSink_2;
+        (*(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this)) = Journal_SystemTab_vftable_BSTEventSink_3;
+        (*(void**)&static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this)) = Journal_SystemTab_vftable_BSTEventSink_4;
+        ::sub_14093d020(((char*)g_Main_ctor_ptr) + 0x98, &(*(void**)&static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this)));
+        ::sub_1405b9a40((char*)&pSaveLoadManager->sinks.data, &(*(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this)));
+        BSGamerProfile* sinkOwner = (BSGamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low)
+        ::sub_1405b9bd0(&sinkOwner->profileEventSource, &(*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)));
+        BSWin32SaveDataSystemUtility* utility = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
+        ::sub_1406309a0(&utility->sinks, &(*(void**)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*this)));  // +8 is the sinks array
+        sub_14098f390(UISaveLoadManager_pInstance);
+        g_Journal_SystemTab_ptr = 0;
+        (*(void**)&static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this)) = BSTEventSink_BSRemoteGamepadEvent_vftable;
+        (*(void**)&static_cast<BSTEventSinkT<BGSSaveLoadManagerEvent>&>(*this)) = BSTEventSink_BGSSaveLoadManagerEvent_vftable;
+        (*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)) = BSTEventSink_BSGamerProfileEvent_vftable;
+        (*(void**)&static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*this)) = BSTEventSink_BSSaveDataEvent_vftable;
+        (*(void**)this) = JournalTab_vftable;
     }
     (*(void**)this) = FxDelegateHandler_vftable;
     GRefCountImplCore_dtor_f3100((void**)this);

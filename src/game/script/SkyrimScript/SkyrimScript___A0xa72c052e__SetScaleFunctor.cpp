@@ -61,13 +61,16 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 
 // sub_140a49ad0  name: SkyrimScript::`anonymous namespace'::SetScaleFunctor::Save  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 7 of 13 other sourced functions in this slot have the name)
 // sub_140a49ad0: validates a1 (object at +0x10 / float +0x14) against a2 via three helper checks
+// body: MUDCRAB (unmapped/support/Obja49ad0.cpp)
 bool SkyrimScript___A0xa72c052e__SetScaleFunctor::IsTargetValidInRange(void* other /* src: GUESS (medium) */) {
     SKD_FN(140a49ad0);
     if (!((SkyrimScript__DelayFunctor*)this)->Save(other))
         return false;
     if (!sub_1409d1ad0(other, &this->objectToChangeHandle[0]))  // src: GUESS (low)
         return false;
-    return BinaryWriter_WriteFloat(other, this->scale) == 0;  // src: GUESS (low)
+    if (BinaryWriter_WriteFloat(other, this->scale) == 0)  // src: GUESS (low)
+        return true;
+    return false;
 }
 
 // sub_140a49b30  name: SkyrimScript::`anonymous namespace'::SetScaleFunctor::Load  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 6 of 14 other sourced functions in this slot have the name)
@@ -123,7 +126,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__SetScaleFunctor::sub_140a51b00(u
 }
 
 // sub_140a51bf0  name: SkyrimScript::`anonymous namespace'::SetScaleFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; 1 of 1 other functions with a known name in this slot have it; the LE vtable of the class too)
-SkyrimScript___A0xa72c052e__SetScaleFunctor* SkyrimScript___A0xa72c052e__SetScaleFunctor::Destruct_140a51bf0(char flags /* src: GUESS (low) */) {
+SkyrimScript___A0xa72c052e__SetScaleFunctor* SkyrimScript___A0xa72c052e__SetScaleFunctor::Destruct_140a51bf0(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140a51bf0);
     BSScript__IVirtualMachine* refCounted = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium)
     // refcount at +0x8; the object is destroyed when this decrement returns the old value 1

@@ -100,11 +100,18 @@ struct Ctx {
 };
 }
 
+namespace {
+// the virtual TestCollision (slot 002) of a leaf against one child of the other tree
+bool TestChild_140f41210(NiOBBLeaf* leaf, NiOBBNode* child, char* selfBounds, char* otherBounds, int flags, int depth, int stampSelf, int stampOther) {
+    return ((bool (*)(void*, void*, void*, void*, int, int, int, int))(*(const NiOBBLeaf_vtbl**)(leaf))->TestCollision)(
+        leaf, child, selfBounds, otherBounds, flags, depth, stampSelf, stampOther);
+}
+}
+
 // sub_140f41210  name: NiOBBLeaf::TestCollision  // src: FO4_PDB (NiOBBLeaf::TestCollision, vtable sim 0.68)
+// body: MUDCRAB (gamebryo/nimain/NiOBBNode_f3f2d0.cpp)
 bool NiOBBLeaf::TestCollision(NiOBBLeaf* other /* src: GUESS (medium) */, char* selfBounds /* src: GUESS (low) */, char* otherBounds /* src: GUESS (low) */, int flags /* src: GUESS (low) */, int depth /* src: GUESS (medium) */, int stampSelf /* src: GUESS (medium) */, int stampOther /* src: GUESS (medium) */) {
     SKD_FN(140f41210);
-    bool overlapped;  // src: GUESS (medium)
-    NiOBBNode* leftChild;  // src: GUESS (medium)
     // Refresh cached box copies when a stamp has changed (sub_140f4a610 = NiCollision_ConcatenateTransforms)
     if (stampSelf != (int)this->changeStamp) {
         NiOBBox_Transform((float*)&this->box, (float*)(selfBounds + 0x7c));
@@ -114,24 +121,15 @@ bool NiOBBLeaf::TestCollision(NiOBBLeaf* other /* src: GUESS (medium) */, char* 
         NiOBBox_Transform((float*)&other->box, (float*)(otherBounds + 0x7c));
         other->changeStamp = stampOther;
     }
-    overlapped = false;
-    if (NiOBBox_TestIntersection_4a850(&this->box, &other->box)) {
-        if (((bool (*)(void*))(*(const NiOBBLeaf_vtbl**)(other))->IsLeaf)(other))
-            return true;
-        if (!depth)
-            return true;
-        leftChild = other->left;
-        if (!leftChild && !other->right)
-            return true;
-        // Recurse into both children of the other node
-        if (((bool (*)(void*, void*, void*, void*, int, int, int, int))(*(const NiOBBLeaf_vtbl**)(this))->TestCollision)(
-                this, leftChild, selfBounds, otherBounds, flags, depth - 1, stampSelf, stampOther) ||
-            ((bool (*)(void*, void*, void*, void*, int, int, int, int))(*(const NiOBBLeaf_vtbl**)(this))->TestCollision)(
-                this, other->right, selfBounds, otherBounds, flags, depth - 1, stampSelf, stampOther)) {
-            return true;
-        }
-    }
-    return overlapped;  // src: GUESS (low)
+    if (!NiOBBox_TestIntersection_4a850(&this->box, &other->box))
+        return false;
+    if (((bool (*)(void*))(*(const NiOBBLeaf_vtbl**)(other))->IsLeaf)(other))
+        return true;
+    if (!depth || (!other->left && !other->right))
+        return true;
+    // Recurse into both children of the other node
+    return TestChild_140f41210(this, other->left, selfBounds, otherBounds, flags, depth - 1, stampSelf, stampOther) ||
+           TestChild_140f41210(this, other->right, selfBounds, otherBounds, flags, depth - 1, stampSelf, stampOther);
 }
 
 // sub_140f41600  name: NiOBBLeaf::FindIntersections  // src: FO4_PDB (?FindIntersections@NiOBBLeaf@@UEAAHAEBVNiPoint3@@0AEAVNiPick@@AEA_NPEAVNiAVObject@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.0, 9.0 above the next one)

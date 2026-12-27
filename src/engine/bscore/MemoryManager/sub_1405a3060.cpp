@@ -2,46 +2,38 @@
 // sub_1405a3060: read a big-endian 16-bit value from a buffered reader (cur @+0xB8, end @+0xC0, refill flag @+0x30).
 #include "types/MemoryManager.h"
 
-namespace {
-// Struct_1405a3060_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1405a3060_self {
-    unsigned char _pad_0[0x30];
-    int unk30;  // 30
-};
-static_assert(sizeof(Struct_1405a3060_self) == 0x34, "Struct_1405a3060_self layout");
-}
-extern "C" long long sub_1405a7260(void*);
+extern "C" void sub_1405a7260(void* self);
 
-extern "C" unsigned int sub_1405a3060(MemoryManager* self /* src: GUESS (medium) */) {
-    unsigned char* cur = ((unsigned char*)self->heapsByContext[20]);  // src: GUESS (high) read cursor
-    unsigned char* end = ((unsigned char*)self->heapsByContext[21]);  // src: GUESS (high) buffer end
-    unsigned char hiByte;  // src: GUESS (medium) first byte read
-    if ((unsigned long long)cur >= (unsigned long long)end) {
-        // buffer exhausted: refill if the reader allows it, otherwise yield 0
-        if (((Struct_1405a3060_self*)self)->unk30) {
-            sub_1405a7260(self);
-            unsigned char* refilled = ((unsigned char*)self->heapsByContext[20]);  // src: GUESS (medium) cursor after refill
-            end = ((unsigned char*)self->heapsByContext[21]);
-            hiByte = *refilled;
-            cur = refilled + 1;
-            (*(unsigned char**)&self->heapsByContext[20]) = cur;
-        } else {
-            hiByte = 0;
-        }
-    } else {
-        hiByte = *cur++;
-        (*(unsigned char**)&self->heapsByContext[20]) = cur;
-    }
-    unsigned int hi16 = hiByte;  // src: GUESS (medium) first byte widened
-    if ((unsigned long long)cur < (unsigned long long)end)
-        goto LABEL_9;
-    if (((Struct_1405a3060_self*)self)->unk30) {
+namespace {
+// Reader_1405a3060: the part of the object this reader uses; src: SHAPE (a view, class not known)
+struct Reader_1405a3060 {
+    unsigned char _pad_0[0x30];
+    unsigned int refillEnabled;  // 30
+    unsigned char _pad_34[0x84];
+    unsigned char* cursor;       // B8
+    unsigned char* end;          // C0
+};
+static_assert(offsetof(Reader_1405a3060, refillEnabled) == 0x30, "Reader_1405a3060 layout");
+static_assert(offsetof(Reader_1405a3060, cursor) == 0xB8, "Reader_1405a3060 layout");
+static_assert(offsetof(Reader_1405a3060, end) == 0xC0, "Reader_1405a3060 layout");
+
+// ReadByte of the reader, named after the function address: the next byte; when the buffer is used up it is refilled first if refilling is enabled, otherwise 0.
+unsigned char ReadByte_1405a3060(MemoryManager* self) {
+    Reader_1405a3060* reader = (Reader_1405a3060*)self;
+    if (reader->cursor < reader->end)
+        return *reader->cursor++;
+    if (reader->refillEnabled != 0) {
         sub_1405a7260(self);
-        cur = ((unsigned char*)self->heapsByContext[20]);
-    LABEL_9:
-        unsigned char loByte = *cur;  // src: GUESS (medium) second byte
-        (*(unsigned char**)&self->heapsByContext[20]) = cur + 1;
-        return (hi16 << 8) + (unsigned int)loByte;
+        return *reader->cursor++;
     }
-    return hiByte << 8;
+    return 0;
+}
+}
+
+// body: MUDCRAB (unmapped/support/Owner5a3060_5a3060.cpp)
+extern "C" int sub_1405a3060(MemoryManager* self /* src: GUESS (medium) */) {
+    // the high byte first, then the low byte
+    const int high = ReadByte_1405a3060(self);
+    const int low = ReadByte_1405a3060(self);
+    return (high << 8) + low;
 }

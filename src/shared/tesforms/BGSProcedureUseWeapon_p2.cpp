@@ -293,7 +293,7 @@ extern "C" int TESPackage_GetObjectTypeFromForm(long long* param_1);  // 14049e0
 extern "C" void BGSProcedureTreeExecStateFactory_DestroySafe(void* p);  // 14045ab50
 extern "C" void* sub_14045adc0(void);
 extern "C" unsigned long long BSTScatterTable_Lookup_5d070(char* self, unsigned long long* keyPtr);  // 14045d070
-extern "C" long long BGSProcedureTravelExecState_Process(BGSProcedureTravelExecState* a1, long long* a2, unsigned char a3);  // 140488530
+extern "C" void BGSProcedureTravelExecState_Process(BGSProcedureTravelExecState* a1, long long* a2, unsigned char a3);  // 140488530
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" void BGSProcessContext_SetNodeSucceeded(void* a1);  // 1404965e0
 extern "C" void AIProcess_SetScriptHeadtrackTarget(char* self, char* ref);  // 1406fe730

@@ -165,25 +165,20 @@ int BSResource___A0xac99f91c__GlobalPaths::OpenResource(const char* name /* src:
 // with vtable). Prepends each prefix to `name` in a 260-byte buffer (strcpy_s + strcat_s) and calls target vslot 5
 // with it; stops at the first failure. With no prefixes (or after the last one succeeded) calls the target once more
 // with `name` unchanged. Returns the last call's result.
+// body: MUDCRAB (unmapped/support/FreeFunction_ed1e70.cpp)
 int BSResource___A0xac99f91c__GlobalPaths::OpenFile(const char* name, long long extra /* src: GUESS (low) */) {
     SKD_FN(140ed1e70);
-    unsigned prefixIndex = 0;  // src: GUESS (high) (loop index over prefix array)
     int callResult = 1;  // src: GUESS (high) (holds last vslot 5 return value)
-    if (this->names.size) {
-        char fullName[260];  // src: GUESS (medium) (prefix + name buffer)
-        while (callResult) {
-            strcpy_s(fullName, 0x104u, ((const char**)(*(void**)&this->names))[prefixIndex]);
-            strcat_s(fullName, 0x104u, name);
-            Tgt* t = (Tgt*)this->rootLocation;
-            callResult = ((int (*)(Tgt*, const char*, long long))(*(const BSResource__Location_vtbl**)t)->DoTraversePrefix)(t, fullName, extra);  // class: GUESS (confidence: medium) (read, not recorded)
-            prefixIndex++;
-            if (prefixIndex >= this->names.size) {
-                if (!callResult) return callResult;
-                break;
-            }
-        }
-        if (!callResult) return callResult;
+    char fullName[260];  // src: GUESS (medium) (prefix + name buffer)
+    for (unsigned prefixIndex = 0; prefixIndex < this->names.size && callResult != 0; prefixIndex++) {  // src: GUESS (high) (loop index over prefix array)
+        strcpy_s(fullName, 0x104u, ((const char**)(*(void**)&this->names))[prefixIndex]);
+        strcat_s(fullName, 0x104u, name);
+        Tgt* t = (Tgt*)this->rootLocation;
+        callResult = ((int (*)(Tgt*, const char*, long long))(*(const BSResource__Location_vtbl**)t)->DoTraversePrefix)(t, fullName, extra);  // class: GUESS (confidence: medium) (read, not recorded)
     }
-    Tgt* t = (Tgt*)this->rootLocation;
-    return ((int (*)(Tgt*, const char*, long long))(*(const BSResource__Location_vtbl**)t)->DoTraversePrefix)(t, name, extra);  // class: GUESS (confidence: medium) (read, not recorded)
+    if (callResult != 0) {
+        Tgt* t = (Tgt*)this->rootLocation;
+        callResult = ((int (*)(Tgt*, const char*, long long))(*(const BSResource__Location_vtbl**)t)->DoTraversePrefix)(t, name, extra);  // class: GUESS (confidence: medium) (read, not recorded)
+    }
+    return callResult;
 }

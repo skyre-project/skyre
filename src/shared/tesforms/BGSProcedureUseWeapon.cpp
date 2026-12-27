@@ -48,7 +48,7 @@ typedef uint64_t u64;
 extern "C" void* sub_14045adc0(void);
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" long long BGSProcedureTravelExecState_Init(void* a1, BGSAIWorldLocationRefRadius* a2);  // 1404884f0
-extern "C" long long BGSProcedureTravelExecState_Process(long long a1, long long* a2, unsigned char a3);  // 140488530
+extern "C" void BGSProcedureTravelExecState_Process(long long a1, long long* a2, unsigned char a3);  // 140488530
 extern "C" void sub_140491990(void* a1, long long* a2);
 extern "C" u64 DAT_1431ec978;
 extern "C" char DAT_1418d2420[];

@@ -126,7 +126,7 @@ extern "C" float DAT_141a53380;
 extern "C" float NiFloatKey_GenInterp(float f, void* b, int c, int d, void* r, unsigned char e);  // 140f6ecb0
 extern "C" void* NiRotKey_GenInterp(void* out, float f, void* b, int c, int d, void* r, unsigned char e);  // 140f6f860
 extern "C" void* NiPosKey_GenInterp(void* out, float a, void* b, int c, int d, void* e, unsigned char f);  // 140f6fdb0
-extern "C" long long NiTransformData_ReplaceScaleAnim(char* self, void* a2, int a3, int a4);  // 140f70ed0
+extern "C" void NiTransformData_ReplaceScaleAnim(char* self, void* a2, int a3, int a4);  // 140f70ed0
 namespace {
 // ucomiss a, b ; jnz -> "differs" only when ordered and unequal
 __forceinline bool Differs(float a, float b) {

@@ -58,7 +58,7 @@ extern "C" int DAT_14369ac98;
 extern "C" char DAT_1418d6978[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" char DAT_1431eca74[];
 extern "C" char DAT_1431ecac0[];
 extern "C" long long DAT_1431ecad8;
@@ -66,7 +66,7 @@ struct TESObjectCELL;
 extern "C" char DAT_1418d6780[];
 extern "C" char DAT_1418d7db0[];
 extern "C" char DAT_1418d7c30[];
-extern "C" void* ITempEffectFactory_UnregisterFactory(unsigned char slot);  // 1404a97c0
+extern "C" void* ITempEffectFactory_UnregisterFactory(unsigned char slot) throw(...);  // 1404a97c0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void sub_1404b8a50(char* self, void* obj);
@@ -429,19 +429,37 @@ BSTerrainEffect* ConcreteTempEffectFactory::Create_BSTerrainEffect() {
 }
 
 // sub_1404b6a90  name: ConcreteTempEffectFactory<BSTerrainEffect,0>::~ConcreteTempEffectFactory  // src: EXE (stores the vtables ConcreteTempEffectFactory<BSTerrainEffect,0> -> ITempEffectFactory into its object in this order (RTTI))
-// ConcreteTempEffectFactory<BSTerrainEffect,0> ctor: set vtables, call base init, optional delete(this,8).
+// sub_1404b6a90: vptr of the derived class, then the base part (unregister, base vptr), optional delete(this, 8).
+namespace {
+// base part of the destructor: unregisters the factory when the guard goes out of scope
+struct DtorBase_1404b6a90 {
+    ~DtorBase_1404b6a90() {
+        ITempEffectFactory_UnregisterFactory(0);
+    }
+};
+// frees the block when the guard goes out of scope
+struct DtorFree_1404b6a90 {
+    void* block;
+    unsigned int size;
+    DtorFree_1404b6a90(void* b, unsigned int s) : block(b), size(s) {}
+    ~DtorFree_1404b6a90() {
+        operator_delete_sized(block, size);
+    }
+};
+}
+
+// body: MUDCRAB (unmapped/support/Obj4b6a90.cpp)
 ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_BSTerrainEffect(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1404b6a90);
-    try {
-        *(void**)this = ConcreteTempEffectFactory_BSTerrainEffect_0_vftable;
-        ITempEffectFactory_UnregisterFactory(0);
-        *(void**)this = ITempEffectFactory_vftable;
-        if (freeFlag & 1)
-            reinterpret_cast<void (*)(void*, int)>(operator_delete_sized)(this, 8);
-        return this;  // src: GUESS (low)
-    } catch (...) {
-        throw;
+    *(void**)this = ConcreteTempEffectFactory_BSTerrainEffect_0_vftable;
+    {
+        DtorBase_1404b6a90 base;  // unregisters the factory when it goes out of scope
     }
+    *(void**)this = ITempEffectFactory_vftable;
+    if (freeFlag & 1) {
+        DtorFree_1404b6a90 freeBlock(this, 8);  // frees the block when it goes out of scope
+    }
+    return this;
 }
 
 // sub_1405d6660  name: ConcreteTempEffectFactory<ModelReferenceEffect,9>::Create  // src: LE_MAP (?Create@?$ConcreteTempEffectFactory@VModelReferenceEffect@@$08@@UAEPAVBSTempEffect@@XZ, matched by vtable slot 0x1 of ?$ConcreteTempEffectFactory@VModelReferenceEffect@@$08)
@@ -477,13 +495,29 @@ ReferenceEffect* ConcreteTempEffectFactory::Create_ModelReferenceEffect() {
     return effect;  // src: GUESS (low)
 }
 
+namespace {
+// the destructor of ConcreteTempEffectFactory<ModelReferenceEffect,9>: the derived vptr is set on entry,
+// the factory is unregistered inside the object's lifetime, and the base vptr is written when the scope ends
+struct DtorScope_1405d6770 {
+    ConcreteTempEffectFactory* self;
+    explicit DtorScope_1405d6770(ConcreteTempEffectFactory* p) : self(p) {
+        *(void**)p = ConcreteTempEffectFactory_ModelReferenceEffect_9_vftable;
+    }
+    ~DtorScope_1405d6770() noexcept {
+        *(void**)self = ITempEffectFactory_vftable;
+    }
+};
+}
+
 // sub_1405d6770  name: ConcreteTempEffectFactory<ModelReferenceEffect,9>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteTempEffectFactory@VModelReferenceEffect@@$08@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteTempEffectFactory@VModelReferenceEffect@@$08)
 // sub_1405d6770: ConcreteTempEffectFactory<ModelReferenceEffect,9> scalar deleting dtor (flag bit0 = delete)
-ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_ModelReferenceEffect(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim_shared/refs/FormFactory5d6770_5d6770.cpp)
+ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_ModelReferenceEffect(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1405d6770);
-    *(void**)this = ConcreteTempEffectFactory_ModelReferenceEffect_9_vftable;
-    ITempEffectFactory_UnregisterFactory(9);
-    *(void**)this = ITempEffectFactory_vftable;
+    {
+        DtorScope_1405d6770 scope(this);
+        ITempEffectFactory_UnregisterFactory(9);
+    }
     // bit0 of flags requests freeing the object
     if ((flags & 1) != 0)
         operator_delete_sized(this, 8);
@@ -569,13 +603,28 @@ void* ConcreteTempEffectFactory::Destruct_ShaderReferenceEffect() {
     return ITempEffectFactory_vftable;
 }
 
+namespace {
+// keeps the derived vtable while the unregister call runs; the destructor puts the base vtable back
+struct FactoryVtableScope1405e2e80 {
+    void** self;
+    explicit FactoryVtableScope1405e2e80(void* factory) noexcept : self((void**)factory) {
+        *self = ConcreteTempEffectFactory_SummonPlacementEffect_11_vftable;
+    }
+    ~FactoryVtableScope1405e2e80() noexcept {
+        *self = ITempEffectFactory_vftable;
+    }
+};
+}
+
 // sub_1405e2e80  name: ConcreteTempEffectFactory<SummonPlacementEffect,11>::`scalar deleting destructor'  // src: LE_MAP (??_G?$ConcreteTempEffectFactory@VSummonPlacementEffect@@$0L@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$ConcreteTempEffectFactory@VSummonPlacementEffect@@$0L@)
 // sub_1405e2e80: ConcreteTempEffectFactory<SummonPlacementEffect,11> scalar deleting dtor (vtable swap, base call, optional free)
-ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_SummonPlacementEffect(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim_shared/refs/FormFactory5e2e80_5e2e80.cpp)
+ConcreteTempEffectFactory* ConcreteTempEffectFactory::DeletingDtor_SummonPlacementEffect(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1405e2e80);
-    *(void**)this = ConcreteTempEffectFactory_SummonPlacementEffect_11_vftable;
-    ITempEffectFactory_UnregisterFactory(0xB);
-    *(void**)this = ITempEffectFactory_vftable;
+    {
+        FactoryVtableScope1405e2e80 scope(this);
+        ITempEffectFactory_UnregisterFactory(0xB);
+    }
     if (flags & 1)
         operator_delete_sized(this, 8);
     return this;  // src: GUESS (low)

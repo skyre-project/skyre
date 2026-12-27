@@ -7,7 +7,7 @@
 #include "types/MarketplaceMenu.h"
 #include "types/UIMessage.h"
 #include "global_names.h"  // global names
-extern "C" long long sub_1415bb830(GViewport* viewport);
+extern "C" void sub_1415bb830(GViewport* viewport);
 extern "C" int DAT_1433363c4;
 extern "C" int DAT_1433363c8;
 // height of the screen

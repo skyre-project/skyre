@@ -102,27 +102,33 @@ void BGSQueuedObjectInitialLoad::Perform() {
 }
 
 // sub_14051c240  name: BGSQueuedObjectInitialLoad::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BGSQueuedTerrainUpdate; 3 of 3 other functions with a known name in this slot have it; the LE vtable of the class too)
+// body: MUDCRAB (skyrim_shared/world/BGSQueuedObjectInitialLoad_51c240.cpp)
 BGSQueuedObjectInitialLoad* BGSQueuedObjectInitialLoad::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14051c240);
     Struct_14051b430* refHolder = this->newBlock;  // src: GUESS (medium) (refcounted member at +0x18)
     if (refHolder) {
         Struct_14051c240_manager* manager = (Struct_14051c240_manager*)*(char**)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (medium) (global manager pointer)
-        long refCount = refHolder->unk0C;  // src: GUESS (medium) (refcount field at +0xC)
-        long expected;  // src: GUESS (low) (CAS comparison value)
+        long current = refHolder->unk0C;  // src: GUESS (medium) (refcount field at +0xC)
+        bool done;
         do {
-            for (;;) {
-                expected = refCount;
-                if (refCount == 0x30000001)
+            const long expected = current;
+            if (expected == 0x30000001) {
+                // the last holder takes the record over to the queue with a locked compare-exchange
+                current = _InterlockedCompareExchange((volatile long*)&refHolder->unk0C, 0x40000000, expected);
+                if (current == expected) {
+                    char* queue = (char*)&manager->unk1F8;
+                    unsigned int order = *(unsigned int*)(queue + 0x30);
+                    sub_140509820(queue, (char*)refHolder, order + 1);
                     break;
-                refCount = _InterlockedCompareExchange((volatile long*)&refHolder->unk0C, refCount - 1, refCount);
-                if (refCount == expected)
-                    goto LABEL_6;
+                }
+                done = false;
+            } else {
+                // drop one holder with a locked compare-exchange shared across threads
+                current = _InterlockedCompareExchange((volatile long*)&refHolder->unk0C, expected - 1, expected);
+                done = current == expected;
             }
-            refCount = _InterlockedCompareExchange((volatile long*)&refHolder->unk0C, 0x40000000, 0x30000001);
-        } while (refCount != 0x30000001);
-        sub_140509820((char*)&manager->unk1F8, (char*)refHolder, manager->unk228 + 1);
+        } while (!done);
     }
-LABEL_6:
     (*(void**)this) = BGSQueuedTerrainUpdate_vftable;  // vtable reset, same 8-byte store
     if (freeSelf & 1)
         operator_delete_sized(this, 0x20);

@@ -254,17 +254,15 @@ long long MovementAgentActorState::RegisterWithController(MovementControllerAI* 
 
 // sub_1411ca770  name: MovementAgentActorState::UnregisterWithController  // src: FO4_PDB (MovementAgentActorState::UnregisterWithController, exact hash of the masked bytes, unique on both sides)
 // sub_1411ca770: if this->+0x50 non-null, call its vslot4 with two globals, then clear +0x50.
-__int64 MovementAgentActorState::ReleaseMovementController() {
+// body: MUDCRAB (unmapped/support/Obj11ca770.cpp)
+void MovementAgentActorState::ReleaseMovementController() {
     SKD_FN(1411ca770);
-    s64 lastResult;  // src: GUESS (medium) holds the return of the second vslot4 call
     MovementControllerNPC* controller = this->registerInterface;  // src: GUESS (medium) controller pointer at +0x50
     if (controller) {
         ((void (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(controller))->UnregisterInterface)(controller, IMovementSetState_TypeString);
-        lastResult = ((__int64 (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(this->registerInterface))->UnregisterInterface)(
-            this->registerInterface, IMovementQueryState_TypeString);
+        ((void (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(this->registerInterface))->UnregisterInterface)(this->registerInterface, IMovementQueryState_TypeString);
         this->registerInterface = 0;
     }
-    return lastResult;  // src: GUESS (low)
 }
 
 // sub_1411ca7c0  name: MovementAgentActorState::Activate  // src: FO4_PDB (MovementAgentActorState::Activate, Diaphora partial match (Local affinity, ratio 0.901), agrees with candidate rank 1)

@@ -114,33 +114,29 @@ __forceinline void** Data_140ee7e50(Struct_140ee7e50_Data_arr* arr /* src: GUESS
 }
 }
 
+namespace {
+// writes through the stream's write callback (stream+0x18) and advances the byte position by the result
+__forceinline void Write_140ee48e0(NiBinaryStream* s, const void* buf, unsigned bytes, unsigned* sizes, unsigned count) {
+    s->_absoluteCurrentPos += ((unsigned (*)(void*, const void*, unsigned, unsigned*, unsigned))s->_writeFn)(s, buf, bytes, sizes, count);
+}
+// writes one 32-bit value as a single element of its own size
+__forceinline void SaveValue_140ee48e0(NiBinaryStream* s, const unsigned& value) {
+    unsigned size = sizeof(unsigned);
+    Write_140ee48e0(s, &value, sizeof(unsigned), &size, 1);
+}
+}
+
 // sub_140ee48e0  name: NiStream::SaveCString  // src: FO4_PDB (NiStream::SaveCString, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.806), agrees with candidate rank 1)
-int NiStream::SaveCString(const char* str /* src: GUESS (medium) */) {
+// body: MUDCRAB (bssystem/NiStreamStrings_ee48e0.cpp)
+void NiStream::SaveCString(const char* str /* src: GUESS (medium) */) {
     SKD_FN(140ee48e0);
-    u64 len;  // src: GUESS (medium)
-    unsigned lenPrefix;  // src: GUESS (medium)
-    int elemSize;  // src: GUESS (low)
-    int written;  // src: GUESS (medium)
-    if (str) {
-        len = ~0ull;
-        do ++len;
-        while (str[len]);
-    } else {
-        len = 0;
+    // writes the length of the string, then its characters; a null string is written as length zero
+    unsigned length = str ? (unsigned)strlen(str) : 0;  // src: GUESS (medium)
+    SaveValue_140ee48e0(this->oStr, length);
+    if (length) {
+        unsigned size = 1;  // src: GUESS (low)
+        Write_140ee48e0(this->oStr, str, length, &size, 1);
     }
-    NiBinaryStream* oStr = this->oStr;
-    lenPrefix = len;
-    elemSize = 4;
-    // write callback lives at stream+0x18 (_writeFn), not in the vtable
-    written = ((int (*)(void*, void*, unsigned, int*, int))oStr->_writeFn)(oStr, &lenPrefix, 4, &elemSize, 1);
-    *(int*)&oStr->_absoluteCurrentPos += written;
-    if (lenPrefix) {
-        NiBinaryStream* bodyStream = this->oStr;  // src: GUESS (medium)
-        elemSize = 1;
-        written = ((int (*)(void*, const char*, unsigned, int*, int))bodyStream->_writeFn)(bodyStream, str, lenPrefix, &elemSize, 1);
-        *(int*)&bodyStream->_absoluteCurrentPos += written;
-    }
-    return written;  // src: GUESS (low)
 }
 
 // sub_140ee4990  name: NiStream::LoadFixedString  // src: FO4_PDB (order: between 140ee48e0 and 140ee4a50; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 148, here 172)
@@ -304,11 +300,15 @@ void NiStream::UpdateObjectGroups() {
 // sub_140ee86b0  name: NiStream::ReadBytes  // src: GUESS (confidence: medium) (reads n raw bytes via the input stream at self+0x298 and accumulates the position; called from LoadH)
 // sub_140ee86b0 -- NiStream: read `n` raw bytes into dst through the input stream (self+0x298),
 // accumulating the byte position (stream +8) from the reader's return value.
-void NiStream::ReadBytes(void* dst /* src: GUESS (medium) */, size_t n /* src: GUESS (medium) */) {
+// body: MUDCRAB (gamebryo/nimain/Owneree86b0.cpp)
+unsigned int NiStream::ReadBytes(void* dst /* src: GUESS (medium) */, unsigned int n /* src: GUESS (medium) */) {
     SKD_FN(140ee86b0);
+    const unsigned int total = n;
+    unsigned int completed = 1;  // src: GUESS (low) flag passed by pointer to the reader
     NiBinaryStream* s = this->iStr;  // src: GUESS (medium) input stream at NiStream::iStr
-    unsigned comp = 1;  // src: GUESS (low) flag passed by pointer to the reader
-    s->_absoluteCurrentPos += ((IOFn)s->_readFn)((Stream*)s, dst, n, &comp, 1);
+    const unsigned int read = ((unsigned int (*)(NiBinaryStream*, void*, unsigned int, unsigned int*, unsigned int))s->_readFn)(s, dst, total, &completed, 1);
+    s->_absoluteCurrentPos += read;
+    return read;
 }
 
 // sub_140edcbf0  name: NiStream::ReadUInt32  // src: GUESS (confidence: medium) (fixed 4-byte read from iStr into dst, advances position, called from NiStream::LoadHeader)

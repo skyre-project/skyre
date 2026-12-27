@@ -59,7 +59,7 @@ struct BSWin32SaveDataSystemUtility : public BSSaveDataSystemUtility {
     // flat union member was: const BSWin32SaveDataSystemUtility_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    static SKD_METHOD BSWin32SaveDataSystemUtility* GetSingleton(); // sub_14159a8d0
+    static __declspec(noinline) BSWin32SaveDataSystemUtility* GetSingleton(); // sub_14159a8d0
     SKD_METHOD BSWin32SaveDataSystemUtility* DeletingDtor(unsigned int a2);       // sub_14159a970
     SKD_METHOD void WriteSaveFileAndNotify(long long* objRef /* src: GUESS (medium) */, void* source /* src: GUESS (low) */); // sub_14159c460
     SKD_METHOD int CreateSaveDirectory_14159ca60(char* pathBuf /* src: GUESS (medium) */, bool ignoreINI /* src: GUESS (high) */);                     // sub_14159ca60

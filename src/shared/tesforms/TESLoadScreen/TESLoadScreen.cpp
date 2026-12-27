@@ -45,16 +45,16 @@ extern "C" char* TESCondition_ctor(char* a);  // 1404a67f0
 extern "C" char DAT_14183a4c8[];
 struct BSStringPool__Entry;
 struct Node;
-extern "C" void TESCondition_ClearAllConditionItems(void** listHead);  // 1404a6d90
-extern "C" void TESForm_ClearData(void* self);  // 1401e36b0
-extern "C" void TESCondition_dtor(Node** list);  // 1404a6810
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
+extern "C" void TESCondition_ClearAllConditionItems(void** listHead) throw(...);  // 1404a6d90
+extern "C" void TESForm_ClearData(void* self) throw(...);  // 1401e36b0
+extern "C" void TESCondition_dtor(Node** list) throw(...);  // 1404a6810
+extern "C" void BSFixedString_Release(clib::BSFixedString* str) throw(...);  // 140eb1100
 extern "C" void TESCondition_InitItem(char* a, TESForm* b);  // 1404a6940
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
 extern "C" void TESModel_dtor_ea9e0(void** self);  // 1401ea9e0
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" void* RTDynamicCast_a97da(void* obj, long zero, void* from, void* to, int flags);  // 1415a97da
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420df6e0[];
@@ -184,22 +184,37 @@ char* TESLoadScreen::GetLoadNIF() {
     return nifRecord ? (char*)&nifRecord->unk30 : 0;
 }
 
+namespace {
+// the base-class part of the teardown: TESForm's destructor, run after the members are released
+struct DtorBase1403417e0 {
+    ~DtorBase1403417e0() { ((TESForm*)this)->TESForm::Destruct(); }
+};
+// the body of TESLoadScreen's destructor: vptr, member release; the base part follows it
+struct DtorBody1403417e0 : DtorBase1403417e0 {
+    ~DtorBody1403417e0() {
+        *(void**)this = TESLoadScreen_vftable;
+        TESLoadScreen* self = (TESLoadScreen*)this;
+        TESCondition_ClearAllConditionItems((void**)&self->conditions);
+        TESLoadScreenNIFData* loadData = self->loadNIFData;  // src: GUESS (medium) loadNIFData holder
+        if (loadData) {
+            void* o = &loadData->nifLink;
+            (*(void (**)(void*))(*(char**)o + 0x10))(o);
+        }
+        TESForm_ClearData(self);
+        BSFixedString_Release(&self->loadingText);
+        TESCondition_dtor((Node**)&self->conditions);
+    }
+};
+}
+
 // sub_1403417e0  name: TESLoadScreen::~TESLoadScreen  // src: COMMONLIB (vtable slot 0x0: ~TESLoadScreen() override)
 // TESLoadScreen scalar deleting teardown (vtable set, member cleanup, optional sized delete 0x38).
-TESLoadScreen* TESLoadScreen::DeletingDtor(unsigned int destroyFlags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj3417e0.cpp)
+TESLoadScreen* TESLoadScreen::DeletingDtor(unsigned int destroyFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1403417e0);
-    TESLoadScreen* base = this;  // src: GUESS (high) byte view of this for raw member offsets
-    *(void**)base = TESLoadScreen_vftable;
-    TESCondition_ClearAllConditionItems((void**)(&base->conditions));
-    TESLoadScreenNIFData* loadData = this->loadNIFData;  // src: GUESS (medium) loadNIFData holder
-    if (loadData)
-        ((BaseFormComponent*)&loadData->nifLink)->ClearDataComponent();
-    TESForm_ClearData(base);
-    BSFixedString_Release((&base->loadingText));
-    TESCondition_dtor((Node**)&*(void**)&base->conditions.head);
-    base->TESForm::Destruct();
+    ((DtorBody1403417e0*)this)->~DtorBody1403417e0();
     if (destroyFlags & 1)
-        operator_delete_sized(base, 0x38);
+        operator_delete_sized(this, 0x38);
     return this;
 }
 

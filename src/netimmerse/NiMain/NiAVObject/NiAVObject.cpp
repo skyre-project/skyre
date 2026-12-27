@@ -1382,23 +1382,29 @@ bool NiAVObject::RegisterStreamables(NiStream* stream) {
   return true;
 }
 
+namespace {
+// writes one value through the stream's write callback and advances the stream position
+template <class T>
+void WriteValue_140ee0750(NiBinaryStream* out, const T& value) {
+    unsigned int componentSize = sizeof(T);
+    unsigned int written = ((unsigned int (*)(NiBinaryStream*, const void*, unsigned int, unsigned int*, unsigned int))out->_writeFn)(out, &value, sizeof(T), &componentSize, 1);
+    out->_absoluteCurrentPos += written;
+}
+}
+
 // sub_140ee0750  name: NiAVObject::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
 // sub_140ee0750 -- serialise (save): base step sub_140eea880, then write the dword at +0xf4 through the
 // stream's write callback (stream->+0x2a0 object, fn ptr at +0x18, accumulates bytes into its +8), the
 // sub-objects at +0x6c / +0x48, the dword at +0x78, and finally tail-calls stream->vtbl[0x60](stream, self->+0x40).
+// body: MUDCRAB (unmapped/support/NiAVObject_ee0750.cpp)
 void NiAVObject::SaveBinary(NiStream* stream) {
     SKD_FN(140ee0750);
-  int size;  // src: GUESS (medium) byte count passed by pointer to the write callback
   this->NiObjectNET::SaveBinary(stream);
-  NiBinaryStream* writer = stream->oStr;  // src: GUESS (medium) write-stream object from +0x2a0
-  size = 4;
-  *(int*)&writer->_absoluteCurrentPos += (((int (*)(char*, void*, int, int*, int))writer->_writeFn))((char*)writer, &this->flags, 4, &size, 1);
+  WriteValue_140ee0750(stream->oStr, this->flags);  // src: GUESS (medium) write-stream object from +0x2a0
   NiPoint3_SaveBinary(&this->local.translate, stream);
   NiMatrix3_SaveBinary(&this->local, stream);
-  writer = stream->oStr;
-  size = 4;
-  *(int*)&writer->_absoluteCurrentPos += (((int (*)(char*, void*, int, int*, int))writer->_writeFn))((char*)writer, &this->local.scale, 4, &size, 1);
-  return (void)(stream->SaveLinkID(this->collisionObject));
+  WriteValue_140ee0750(stream->oStr, this->local.scale);
+  stream->SaveLinkID(this->collisionObject);
 }
 
 // sub_140ee0890  name: NiAVObject::~NiAVObject  // src: GUESS (confidence: high) (all callers are subclass destructors NiNode, NiGeometry, NiCamera, chains to NiObjectNET::~NiObjectN)

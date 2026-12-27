@@ -194,46 +194,47 @@ unsigned int BSDistantTreeShader::SetupTechnique(int techniqueID) {
 
 // sub_141559470  name: BSDistantTreeShader::SetupGeometry  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of BSShader; 2 of 2 other sourced functions in this slot have the name)
 // sub_141559470: builds transposed matrices into the cached buffer, swaps 3 float globals around a transpose, restores them, then vtable calls.
+// body: MUDCRAB (unmapped/support/BSDistantTreeShader_1559470.cpp)
 long long BSDistantTreeShader::SetupGeometry(Struct_141559470* treeData /* src: GUESS (low) tree instance record passed by caller */) {
     SKD_FN(141559470);
     Struct_141559470_geom* geom = (Struct_141559470_geom*)treeData->unk10;  // src: GUESS (low) pointer read from treeData+0x10
     char matA[64];  // src: GUESS (medium) first transposed matrix
-    char matB[112];  // src: GUESS (medium) second transposed matrix
+    char matB[64];  // src: GUESS (medium) second transposed matrix
     // Map's out is a 16-byte D3D11_MAPPED_SUBRESOURCE {pData, RowPitch, DepthPitch}: as an 8-byte local the two pitches
     // overwrote the next stack slot (Riverwood crash: rbp = 0x0040000000400000 in sub_141560340)
     struct {
         long long pData;
         unsigned rowPitch, depthPitch;
     } mapped;  // src: GUESS (high) D3D11_MAPPED_SUBRESOURCE layout
-    BSShaderProgramData* globals = (BSShaderProgramData*)BSGraphics_pDefaultContext;  // src: GUESS (low) global state block
-    Struct_141558fd0_psBufSlot* cache = (Struct_141558fd0_psBufSlot*)&globals->perGeometryBuffer;  // src: GUESS (medium) cache slot inside globals
-    Opaque_141522870_res1* cachedBuf = (Opaque_141522870_res1*)globals->perGeometryBuffer;  // src: GUESS (medium) cached buffer pointer
     NiTransform_ToCameraRelativeMatrix(matA, &geom->unk7C);
-    if (cachedBuf) {
+    BSShaderProgramData* globals = (BSShaderProgramData*)BSGraphics_pDefaultContext;  // src: GUESS (low) global state block
+    // the cache slot inside globals, kept as a reference: unk00 is the buffer, unk08 the mapped data
+    Struct_141558fd0_psBufSlot& cache = *(Struct_141558fd0_psBufSlot*)&globals->perGeometryBuffer;  // src: GUESS (medium) cache slot inside globals
+    if (cache.unk00) {
         void* ctx = BSGraphics_pContext;  // src: GUESS (low) interface object for Map call
-        ((void (*)(void*, void*, unsigned int, unsigned int, int, void*))(*(ID3D11DeviceContext_vtbl**)ctx)->Map)(ctx, cachedBuf, 0, 4, 0, &mapped);
-        *(long long*)&cache->unk08 = mapped.pData;
+        ((void (*)(void*, void*, unsigned int, unsigned int, int, void*))(*(ID3D11DeviceContext_vtbl**)ctx)->Map)(ctx, cache.unk00, 0, 4, 0, &mapped);
+        *(long long*)&cache.unk08 = mapped.pData;
     }
-    D3DXMatrixMultiplyTranspose(&((unsigned int*)cache->unk08)[(unsigned int)(unsigned char)(char)globals->unk51], matA, g_BSGraphics_UpdatePerFrameConstants_vector_4);
-    D3DXMatrixTranspose_a9c78(&((unsigned int*)cache->unk08)[(unsigned int)(unsigned char)(char)globals->unk52], matA);
+    D3DXMatrixMultiplyTranspose(&((unsigned int*)cache.unk08)[globals->unk51], matA, g_BSGraphics_UpdatePerFrameConstants_vector_4);
+    D3DXMatrixTranspose_a9c78(&((unsigned int*)cache.unk08)[globals->unk52], matA);
     float savedX = g_BSGraphics_UpdateCameraState_float;  // src: GUESS (medium) saved global, restored after transpose
     float savedY = g_BSGraphics_UpdateCameraState_float_2;  // src: GUESS (medium) saved global, restored after transpose
     float savedZ = g_BSGraphics_UpdateCameraState_float_3;  // src: GUESS (medium) saved global, restored after transpose
     g_BSGraphics_UpdateCameraState_float = g_BSGraphics_State_UpdateCameraState_float;
     g_BSGraphics_UpdateCameraState_float_3 = g_BSGraphics_State_UpdateCameraState_float_3;
     g_BSGraphics_UpdateCameraState_float_2 = g_BSGraphics_State_UpdateCameraState_float_2;
-    char* rowDst = (char*)&((unsigned int*)cache->unk08)[(unsigned int)(unsigned char)(char)globals->unk53];  // src: GUESS (medium) destination row in cached buffer
+    char* rowDst = (char*)&((unsigned int*)cache.unk08)[globals->unk53];  // src: GUESS (medium) destination row in cached buffer
     NiTransform_ToCameraRelativeMatrix(matB, &geom->unk7C);
     D3DXMatrixTranspose_a9c78(rowDst, matB);
     g_BSGraphics_UpdateCameraState_float = savedX;
     g_BSGraphics_UpdateCameraState_float_2 = savedY;
     g_BSGraphics_UpdateCameraState_float_3 = savedZ;
-    if (cache->unk00) {
+    if (cache.unk00) {
         void* ctx = BSGraphics_pContext;  // src: GUESS (low) interface object for Unmap-style call
-        ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->Unmap)(ctx, cache->unk00, 0);
+        ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->Unmap)(ctx, cache.unk00, 0);
     }
     void* ctx2 = BSGraphics_pContext;  // src: GUESS (low) interface object for final call
-    return ((long long (*)(void*, unsigned int, unsigned int, void*))(*(ID3D11DeviceContext_vtbl**)ctx2)->VSSetConstantBuffers)(ctx2, 2, 1, cache);
+    return ((long long (*)(void*, unsigned int, unsigned int, void*))(*(ID3D11DeviceContext_vtbl**)ctx2)->VSSetConstantBuffers)(ctx2, 2, 1, &cache);
 }
 
 // sub_1415596b0  name: BSDistantTreeShader::~BSDistantTreeShader  // src: FNV_XBOX_PDB (vtable slot 0x0 of BSDistantTreeShader, by order between named slots)

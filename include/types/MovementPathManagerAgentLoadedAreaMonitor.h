@@ -54,7 +54,7 @@ struct MovementPathManagerAgentLoadedAreaMonitor : public MovementPathManagerAge
     SKD_METHOD MovementPathManagerAgentLoadedAreaMonitor* Construct();           // sub_141227560
     SKD_METHOD void Destruct();                         // sub_1412275a0
     SKD_METHOD int RefreshCachedState();                // sub_141227610
-    SKD_METHOD long long SetNewPath(long long aspRequest /* name src: FO4_PDB */ /* src: GUESS (low) */, long long* refSlot /* src: GUESS (medium) */); // sub_141227710
+    SKD_METHOD void SetNewPath(long long aspRequest /* name src: FO4_PDB */ /* src: GUESS (low) */, long long* refSlot /* src: GUESS (medium) */); // sub_141227710
     SKD_METHOD long long AddRestrictionsForRepath(void** outPtr /* src: GUESS (low) */); // sub_141227770
     SKD_METHOD void PathManagerUpdate(Opaque_1412277d0_a2* a2, int* outClass /* src: GUESS (medium) */); // sub_1412277d0
     SKD_METHOD long long ClearPath();                   // sub_1412279b0

@@ -31,7 +31,7 @@ struct DetectSignOut : public BSTEventSinkT<BSSystemEvent> {
     // flat union member was: const DetectSignOut_vtbl* vtbl;               // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD DetectSignOut* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140661c80
+    SKD_METHOD DetectSignOut* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) noexcept;       // sub_140661c80
     SKD_METHOD void** Destruct_140660a00();             // sub_140660a00
 };
 

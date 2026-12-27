@@ -124,7 +124,7 @@ struct bhkBoxShape : public bhkConvexShape {
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* isNull /* src: GUESS (medium) */); // sub_1410893f0
     __declspec(noinline) void KillCinfo_141089540(char release /* src: GUESS (medium) */); // sub_141089540
     SKD_METHOD void* LoadBinary(BSStream* stream /* src: GUESS (low) */);           // sub_1410896e0
-    SKD_METHOD __int64 SaveBinary_141089770(NiStream* a2); // sub_141089770
+    SKD_METHOD void SaveBinary_141089770(NiStream* a2); // sub_141089770
     SKD_METHOD bhkBoxShape* Construct_141089910();      // sub_141089910
     SKD_METHOD uint64_t Init_1410895f0(char* desc /* src: GUESS (medium) */); // sub_1410895f0
 };

@@ -36,7 +36,7 @@ extern "C" char DAT_14331ea60[];
 namespace {
 typedef int (*StreamRead)(void* stream, void* buf, int size, int* io, int flag);
 }
-extern "C" void NiObject_SaveBinary();  // 140edc7d0
+extern "C" void NiObject_SaveBinary(void* self, NiStream* stream);  // 140edc7d0
 extern "C" char DAT_14331ea30[];
 extern "C" char DAT_14331e490[];
 typedef char (*cmp_fn_t)(void*, void*);
@@ -90,23 +90,25 @@ long long NiBoolData::LoadBinary_140f74e40(NiStream* stream /* src: GUESS (high)
     return result;
 }
 
+namespace {
+// one counted write through the stream's write function; the byte count goes into the stream position
+template <class T>
+void BinaryWrite_140f74f60(NiBinaryStream* writer, const T* value) {
+    unsigned int size = sizeof(T);
+    writer->_absoluteCurrentPos += ((unsigned int (*)(NiBinaryStream*, const void*, unsigned int, unsigned int*, int))writer->_writeFn)(writer, value, size, &size, 1);
+}
+}
+
 // sub_140f74f60  name: NiBoolData::SaveBinary  // src: FO4_PDB (NiBoolData::SaveBinary, Diaphora partial match (Local affinity, ratio 0.743), agrees with candidate rank 1)
-// sub_140f74f60: two counted stream reads via obj+0x2a0 ->+0x18, then dispatch through table DAT_14331ea30[a1->+0x20].
-long long NiBoolData::LoadBinary_140f74f60(char* kStream /* name src: FO4_PDB */) {
-    NiStream* ctx = (NiStream*)kStream;
+// body: MUDCRAB (unmapped/support/Function_f74f60.cpp)
+void NiBoolData::LoadBinary_140f74f60(NiStream* stream /* name src: FO4_PDB */) {
     SKD_FN(140f74f60);
-    NiObject_SaveBinary();
-    NiBinaryStream* reader = ctx->oStr;  // stream object stored at ctx+0x2a0 (src: GUESS (low))
-    int size = 4;  // src: GUESS (medium)
-    long long bytesRead = (((long long (*)(void*, void*, long long, int*, int))reader->_writeFn))(reader, &this->numKeys, 4, &size, 1);  // src: GUESS (medium)
-    *(int*)&reader->_absoluteCurrentPos += (int)bytesRead;
-    if (this->numKeys) {
-        NiBinaryStream* keyReader = ctx->oStr;  // src: GUESS (medium)
-        size = 4;
-        *(int*)&keyReader->_absoluteCurrentPos += (int)(((long long (*)(void*, void*, long long, int*, int))keyReader->_writeFn))(keyReader, &this->type, 4, &size, 1);
-        return ((long long (*)(void*, long long, unsigned int))((void**)g_NiBoolData_SaveBinary_data)[this->type])(ctx, (long long)this->pkKeys, this->numKeys);
+    NiObject_SaveBinary(this, stream);
+    BinaryWrite_140f74f60(stream->oStr, &this->numKeys);
+    if (this->numKeys > 0) {
+        BinaryWrite_140f74f60(stream->oStr, &this->type);
+        ((void (*)(NiStream*, void*, unsigned int))((void**)g_NiBoolData_SaveBinary_data)[this->type])(stream, this->pkKeys, this->numKeys);
     }
-    return bytesRead;  // src: GUESS (low)
 }
 
 // sub_140f75020  name: NiBoolData::IsEqual  // src: FO4_PDB (NiBoolData::IsEqual, Diaphora partial match (Local affinity, ratio 0.829), agrees with candidate rank 1)

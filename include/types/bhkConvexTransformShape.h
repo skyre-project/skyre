@@ -129,7 +129,7 @@ struct bhkConvexTransformShape : public bhkConvexShape {
     SKD_METHOD void KillCinfo(bool freeSerializable /* src: GUESS (low) */);        // sub_1410acfd0
     SKD_METHOD long long CopyMembers(bhkConvexTransformShape* extra /* src: GUESS (low) */, char* ctx /* src: GUESS (low) */); // sub_1410ad170
     SKD_METHOD char ForwardQueryToChildShape(float* query /* src: GUESS (low) */); // sub_1410ad220
-    SKD_METHOD bhkConvexTransformShape* DeletingDtor(int flags /* src: GUESS (medium) */);       // sub_1410ad5c0
+    SKD_METHOD bhkConvexTransformShape* DeletingDtor(int flags /* src: GUESS (medium) */) noexcept;       // sub_1410ad5c0
     SKD_METHOD void CreateHavokShape(char* initData /* src: GUESS (low) */); // sub_1410ad080
     SKD_METHOD bhkConvexTransformShape* Construct();           // sub_1410ad500
     static SKD_METHOD bhkConvexTransformShape* Create_1410ad470(); // sub_1410ad470

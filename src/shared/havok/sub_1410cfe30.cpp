@@ -19,30 +19,21 @@ static_assert(sizeof(Struct_1410cfe30_self) == 0x30, "Struct_1410cfe30_self layo
 
 extern "C" int sub_1411040e0(HavokSerializeContext* target /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */);
 
+namespace {
+// reads one 4-byte value through the stream's read slot and adds the byte count to the stream counter
+inline int ReadValue_1410cfe30(Struct_1410cfe30* stream, void* value) {
+    int readSize = 4;
+    int read = ((int (*)(char*, char*, uint32_t, int*, int))stream->unk18)((char*)stream, (char*)value, 4, &readSize, 1);
+    stream->unk08 += read;
+    return read;
+}
+}
+
+// body: MUDCRAB (unmapped/support/Record10d0240.cpp)
 extern "C" int sub_1410cfe30(Struct_1410cfe30_self* self /* src: GUESS (medium) */, HavokSerializeContext* archive /* src: GUESS (medium) */) {
     sub_1411040e0(archive, self);
-
-    int readSize;  // src: GUESS (low)
-    Struct_1410cfe30* stream = archive->stream;  // src: GUESS (medium) stream from archive+0x2a0
-    // Each read goes through the stream's vtable slot 0x18, then bumps the stream counter at +8 by the result.
-    readSize = 4;
-    int r1 = (((int (*)(char*, char*, uint32_t, int*, int))stream->unk18))((char*)stream, (char*)&self->unk20, 4, &readSize, 1);  // src: GUESS (low)
-    readSize = 4;
-    stream->unk08 += r1;
-
-    stream = archive->stream;
-    int r2 = (((int (*)(char*, char*, uint32_t, int*, int))stream->unk18))((char*)stream, (char*)&self->unk24, 4, &readSize, 1);  // src: GUESS (low)
-    readSize = 4;
-    stream->unk08 += r2;
-
-    stream = archive->stream;
-    int r3 = (((int (*)(char*, char*, uint32_t, int*, int))stream->unk18))((char*)stream, (char*)&self->unk28, 4, &readSize, 1);  // src: GUESS (low)
-    readSize = 4;
-    stream->unk08 += r3;
-
-    stream = archive->stream;
-    int r4 = (((int (*)(char*, char*, uint32_t, int*, int))stream->unk18))((char*)stream, (char*)&self->unk2C, 4, &readSize, 1);  // src: GUESS (low)
-    stream->unk08 += r4;
-
-    return r4;
+    ReadValue_1410cfe30(archive->stream, &self->unk20);
+    ReadValue_1410cfe30(archive->stream, &self->unk24);
+    ReadValue_1410cfe30(archive->stream, &self->unk28);
+    return ReadValue_1410cfe30(archive->stream, &self->unk2C);
 }

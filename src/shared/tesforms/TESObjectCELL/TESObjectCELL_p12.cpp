@@ -1411,21 +1411,19 @@ bool TESObjectCELL::GetCantWaitHere() {
 
 // sub_1402bf7b0  name: TESObjectCELL::CantTravelFrom  // src: FO4_PDB (?CantTravelFrom@TESObjectCELL@@QEAA_NXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.9, 3.3 above the next one)
 // sub_1402bf7b0: checks flag bits at +0x40, tail-calling sub_14030dba0 on +0x128 when neither bit is set.
+// body: MUDCRAB (unmapped/support/TESObjectCELL_2bf7b0.cpp)
 bool TESObjectCELL::CantTravelFrom() {
     SKD_FN(1402bf7b0);
-    uint16_t flags = this->cellFlags;
-    uint16_t bit2 = flags & 4;
-    bool res = bit2 != 0;
-    bool bit0 = (flags & 1) != 0;
-    if (bit0)
-        res = bit2 == 0;
-    if (res)
+    // bit 0: interior cell; bit 2: travel exception (the 16-bit mask stays in a 16-bit register)
+    const uint16_t exception = this->cellFlags & 4;
+    const bool interior = (this->cellFlags & 1) != 0;
+    bool cantTravel = exception != 0;
+    if (interior)
+        cantTravel = exception == 0;
+    if (cantTravel)
         return true;
-    if (!bit0) {
-        TESWorldSpace* p = this->worldSpace;
-        if (p)
-            return TESWorldSpace_CantTravelFrom(p);
-    }
+    if (!interior && this->worldSpace)
+        return TESWorldSpace_CantTravelFrom(this->worldSpace);
     return false;
 }
 

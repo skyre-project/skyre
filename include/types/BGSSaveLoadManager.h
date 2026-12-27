@@ -166,7 +166,7 @@ struct BGSSaveLoadManager : public BSTEventSinkT<BSSaveDataEvent>, public BSTEve
     SKD_METHOD BSEventNotifyControl ProcessSaveLoadRequest(void** request /* src: GUESS (high) */); // sub_140626380
     SKD_METHOD void RefreshSaveFileStates(Opaque_140623590_context* a2__p /* src: GUESS (medium) list */, int32_t* a3 /* src: GUESS (medium) wantId */); // sub_1406297f0
     SKD_METHOD bool IsSaveFileNameQuicksave();          // sub_14159abe0
-    SKD_METHOD char Autosave();                         // sub_140623160
+    SKD_METHOD void Autosave();                         // sub_140623160
     SKD_METHOD bool IsAutosaveTimerUp();                // sub_1406233c0
     SKD_METHOD long long SaveGame(int* saveParams /* src: GUESS (low) */, void* context /* src: GUESS (low) */); // sub_140623590
     SKD_METHOD __int64 WriteSaveFile(int* params /* src: GUESS (low) */); // sub_1406236e0

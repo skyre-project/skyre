@@ -26,7 +26,7 @@ struct Map {
     Entry* entries;
 };
 }
-extern "C" void* ScatterTable_Grow_e01c0(void*);  // 1403e01c0
+extern "C" void ScatterTable_Grow_e01c0(void*);  // 1403e01c0
 extern "C" bool sub_1403dd510(Map* m /* src: GUESS (high) */, const u64* key /* src: GUESS (high) */, const Val* val /* src: GUESS (high) */) {
     unsigned h;  // src: GUESS (medium) (hash of key)
     BSCRC32_CRC_8Bytes(&h, *key);

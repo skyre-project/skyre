@@ -125,7 +125,7 @@ struct bhkCylinderShape : public bhkConvexShape {
     SKD_METHOD int Init(float* shapeData /* src: GUESS (low) */); // sub_1410afb80
     SKD_METHOD void* LoadBinary(BSStream* buffer /* src: GUESS (medium) */);    // sub_1410afcc0
     SKD_METHOD void SaveBinary_1410afda0(NiStream* stream /* src: GUESS (low) */); // sub_1410afda0
-    SKD_METHOD bhkCylinderShape* DeletingDtor_1410b05a0(unsigned int flags); // sub_1410b05a0
+    SKD_METHOD bhkCylinderShape* DeletingDtor_1410b05a0(unsigned int flags) noexcept; // sub_1410b05a0
     SKD_METHOD void Init(void* dataA /* src: GUESS (low) */, void* dataB /* src: GUESS (low) */, float scale /* src: GUESS (low) */);           // sub_1410b0020
     SKD_METHOD bhkCylinderShape* Construct();           // sub_1410b04e0
     static SKD_METHOD bhkCylinderShape* Create_1410af7d0(); // sub_1410af7d0

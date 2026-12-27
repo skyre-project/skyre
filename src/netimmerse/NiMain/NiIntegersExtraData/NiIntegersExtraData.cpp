@@ -17,9 +17,9 @@ struct Opaque_140f12590_buffer;
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 typedef int (*Fn)(void*, void*, unsigned, int*, int);
 extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self);  // 140ef9a70
-extern "C" void crt_NiFree(const char* a);  // 140eaca30
+extern "C" void crt_NiFree(const char* a) throw(...);  // 140eaca30
 extern "C" char DAT_141a4dc10[];
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" MemoryManager DAT_14369a810;
@@ -79,20 +79,31 @@ void NiIntegersExtraData::SaveBinary(NiStream* kStream /* name src: FO4_PDB */) 
     return;  // src: GUESS (low)
 }
 
+namespace {
+// the body of the destructor: the vptr is set on entry, the base destructor runs when the scope ends
+struct DtorBody140f12af0 {
+    NiIntegersExtraData* self;
+    explicit DtorBody140f12af0(NiIntegersExtraData* obj) : self(obj) {
+        *(void**)self = NiIntegersExtraData_vftable;
+    }
+    ~DtorBody140f12af0() {
+        self->Destruct_140ef9b00();
+    }
+};
+}
+
 // sub_140f12af0  name: NiIntegersExtraData::~NiIntegersExtraData  // src: COMMONLIB (vtable slot 0x0: ~NiIntegersExtraData() override)
 // NiIntegersExtraData scalar deleting dtor: vtbl set, release +0x20, base dtor, optional free(this, 0x28).
-NiIntegersExtraData* NiIntegersExtraData::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
+// body: MUDCRAB (gamebryo/nimain/NiIntegersExtraData_f12af0.cpp)
+NiIntegersExtraData* NiIntegersExtraData::DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(140f12af0);
-    try {
-        (*(void**)this) = NiIntegersExtraData_vftable;
+    {
+        DtorBody140f12af0 body(this);
         crt_NiFree((char*)this->value);
         this->value = 0;
-        this->Destruct_140ef9b00();
-        if (flags & 1)
-            operator_delete_sized(this, 0x28);
-    } catch (...) {
-        throw;
     }
+    if (flags & 1)
+        operator_delete_sized(this, 0x28);
     return this;
 }
 

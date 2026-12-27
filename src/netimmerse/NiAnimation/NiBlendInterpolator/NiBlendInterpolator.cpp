@@ -314,36 +314,78 @@ char NiBlendInterpolator::UpdateInterpolatorItems(NiStream* updateArg /* src: GU
     return gateResult;  // src: GUESS (low)
 }
 
+namespace {
+// one 0x20-byte entry of interpArray: the interpolator link, then the weights and priority of the entry
+struct BlendEntry_140f5be50 {
+    void* interpolator;               // 00
+    float weight;                     // 08
+    float normalizedWeight;           // 0C
+    signed char priority;             // 10
+    unsigned char unk11[0x3];         // 11
+    float updateTime;                 // 14
+    unsigned char unk18[0x8];         // 18
+};
+static_assert(sizeof(BlendEntry_140f5be50) == 0x20, "NiBlendInterpolator entry stride");
+
+struct SaveStream_140f5be50;
+// the output sink: a running byte count and the write callback
+struct SaveSink_140f5be50 {
+    unsigned char unknown00[8];   // 00
+    unsigned int position;        // 08
+    unsigned char unknown0C[12];  // 0C
+    unsigned int (*write)(SaveSink_140f5be50* sink, const void* data, unsigned int size, unsigned int* count, unsigned int mode);  // 18
+
+    template <class T>
+    void WriteScalar(const T& value) {
+        unsigned int size = sizeof(T);
+        position += write(this, &value, sizeof(T), &size, 1);
+    }
+};
+// the link callbacks: 12 slots, then the link writer at 60
+struct SaveStreamOps_140f5be50 {
+    void (*preceding[12])();                                        // 00
+    void (*writeLink)(SaveStream_140f5be50* stream, void* object);  // 60
+};
+// the save stream: the callback table at 00, the output sink at 2A0
+struct SaveStream_140f5be50 {
+    SaveStreamOps_140f5be50* ops;     // 00
+    unsigned char unknown08[0x298];   // 08
+    SaveSink_140f5be50* output;       // 2A0
+};
+}
+
 // sub_140f5be50  name: NiBlendInterpolator::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
 // NiAnimation: save-to-stream routine. After the (empty) base SaveBinary, writes the header bytes
 // (+0x18/+0x19/+0x30), and, unless flag bit 0 of +0x18 is set, the per-field bytes and ints plus
 // an array of 0x20-byte entries (count at +0x19) each preceded by a stream link-id (vtbl +0x60).
-long long NiBlendInterpolator::SaveBinary(char* stream) {
+// body: MUDCRAB (unmapped/support/NiBlendInterpolator_f5be50.cpp)
+void NiBlendInterpolator::SaveBinary(char* stream) {
     SKD_FN(140f5be50);
     NiInterpolator_SaveBinary(this, stream);
-    Put(stream, &this->flags, 1);
-    Put(stream, &this->arraySize, 1);
-    Put(stream, &this->weightThreshold, 4);
+    SaveStream_140f5be50* out = (SaveStream_140f5be50*)stream;
+    out->output->WriteScalar(this->flags);
+    out->output->WriteScalar(this->arraySize);
+    out->output->WriteScalar(this->weightThreshold);
     if (this->flags & 1)
-        return 0;
-    Put(stream, &this->interpCount, 1);
-    Put(stream, &this->singleIdx, 1);
-    Put(stream, &this->highPriority, 1);
-    Put(stream, &this->nextHighPriority, 1);
-    Put(stream, &this->singleTime, 4);
-    Put(stream, &this->highSumOfWeights, 4);
-    Put(stream, &this->nextHighSumOfWeights, 4);
-    Put(stream, &this->highEaseSpinner, 4);
-    // unk19 is the entry count for the 0x20-byte array at unk20
+        return;
+    out->output->WriteScalar(this->interpCount);
+    out->output->WriteScalar(this->singleIdx);
+    out->output->WriteScalar(this->highPriority);
+    out->output->WriteScalar(this->nextHighPriority);
+    out->output->WriteScalar(this->singleTime);
+    out->output->WriteScalar(this->highSumOfWeights);
+    out->output->WriteScalar(this->nextHighSumOfWeights);
+    out->output->WriteScalar(this->highEaseSpinner);
+    // arraySize is the entry count for the 0x20-byte array at interpArray; the array pointer is read again on each pass
     for (unsigned char i = 0; i < this->arraySize; i++) {
-        Struct_140f5be50_e* e = (Struct_140f5be50_e*)((Struct_140f5be50_interpArray_el*)this->interpArray)[(unsigned long long)i].unk00;
-        (*(void (**)(char*, long long))(*(char**)stream + 0x60))(stream, e->unk00);
-        Put(stream, &e->unk08, 4);
-        Put(stream, &e->unk0C, 4);
-        Put(stream, &e->unk10, 1);
-        Put(stream, &e->unk14, 4);
+        BlendEntry_140f5be50& entry = ((BlendEntry_140f5be50*)this->interpArray)[i];
+        out->ops->writeLink(out, entry.interpolator);
+        out->output->WriteScalar(entry.weight);
+        out->output->WriteScalar(entry.normalizedWeight);
+        out->output->WriteScalar(entry.priority);
+        out->output->WriteScalar(entry.updateTime);
     }
-    return (*(long long (**)(char*, long long))(*(char**)stream + 0x60))(stream, (long long)this->singleInterpolator);
+    out->ops->writeLink(out, this->singleInterpolator);
 }
 
 // sub_140f5c190  name: NiBlendInterpolator::IsEqual  // src: LE_MAP (?IsEqual@NiBlendInterpolator@@UAE_NPAVNiObject@@@Z, grow rv6 G1 (name deferred to rv8: file was claimed by another lane))

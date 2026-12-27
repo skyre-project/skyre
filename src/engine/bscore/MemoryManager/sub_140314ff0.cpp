@@ -37,12 +37,45 @@ struct Table {
 
 }  // namespace
 
+namespace {
+
+// the next free bucket, searched down from the last one handed out (BSTScatterTable GetNewEntry)
+Entry* GetNewEntry_140314ff0(Table* self, Entry* tbl) {
+    Entry* entry = nullptr;
+    uint32_t freeCount = self->freeCount;
+    if (freeCount) {
+        uint32_t mask = self->capacity - 1;
+        do {
+            self->lastFree = (self->lastFree - 1) & mask;
+            Entry* candidate = &tbl[self->lastFree];
+            if (!candidate->next) {
+                entry = candidate;
+            }
+        } while (!entry);
+        self->freeCount = freeCount - 1;
+    }
+    return entry;
+}
+
+// memcpy_s onto a null destination reports EINVAL and calls the invalid-parameter handler
+void CopyEntry_140314ff0(Entry* dst, const Entry* src) {
+    if (!dst) {
+        *_errno() = 0x16;
+        _invalid_parameter_noinfo();
+        return;
+    }
+    *dst = *src;
+}
+
+}  // namespace
+
+// body: MUDCRAB (unmapped/support/FreeFunction_314ff0.cpp)
 extern "C" void sub_140314ff0(Table* self) {
     uint32_t oldCap = self->capacity;  // src: GUESS (medium) old bucket count
     Entry* oldTable = self->table;  // src: GUESS (medium) old bucket array
     uint32_t newCap = oldCap ? (oldCap * 2) : 8;  // src: GUESS (medium) grow by 2x, min 8
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
+    if (*(int*)&MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     }
     Entry* newTable = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry) * (size_t)newCap, 0, false);  // src: GUESS (medium) new bucket array
@@ -80,43 +113,20 @@ extern "C" void sub_140314ff0(Table* self) {
                         slot->next = self->sentinel;
                         --self->freeCount;
                     } else {
-                        uint32_t fc = self->freeCount;
-                        Entry* freeSlot = nullptr;
-                        if (fc) {
-                            uint32_t lf = self->lastFree;
-                            do {
-                                lf = (lf - 1) & mask;
-                                self->lastFree = lf;
-                                Entry* cand = &tbl[lf];
-                                if (!cand->next) {
-                                    freeSlot = cand;
-                                }
-                            } while (!freeSlot);
-                            self->freeCount = fc - 1;
-                        }
+                        Entry* freeSlot = GetNewEntry_140314ff0(self, tbl);
                         unsigned int h2;
                         BSCRC32_CRC_4Bytes(&h2, slot->key);
                         Entry* head = &tbl[h2 & (self->capacity - 1)];
                         if (slot == head) {
-                            if (freeSlot) {
-                                *freeSlot = *cur;
-                            } else {
-                                *_errno() = 0x16;
-                                _invalid_parameter_noinfo();
-                            }
+                            CopyEntry_140314ff0(freeSlot, cur);
                             freeSlot->next = slot->next;
                             slot->next = freeSlot;
                         } else {
                             Entry* prev = head;
-                            for (Entry* j = head->next; j != slot; j = j->next) {
-                                prev = j;
+                            while (prev->next != slot) {
+                                prev = prev->next;
                             }
-                            if (freeSlot) {
-                                *freeSlot = *slot;
-                            } else {
-                                *_errno() = 0x16;
-                                _invalid_parameter_noinfo();
-                            }
+                            CopyEntry_140314ff0(freeSlot, slot);
                             prev->next = freeSlot;
                             *slot = *cur;
                             slot->next = self->sentinel;
@@ -126,7 +136,7 @@ extern "C" void sub_140314ff0(Table* self) {
             }
             ++cur;
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(oldTable, false);

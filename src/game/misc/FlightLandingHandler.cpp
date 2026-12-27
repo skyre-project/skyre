@@ -7,18 +7,19 @@ struct Actor;
 extern "C" long long DAT_143242650;
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void TaskQueueInterface_QueueActorSetFlyState(void* param_1, Actor* param_2, int param_3);  // 1406691b0
+extern "C" void sub_1406ae9c0(Actor* self, int flag);  // 1406ae9c0
 extern "C" char DAT_141937e30[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_1407cd6c0  name: FlightLandingHandler::executeHandler  // src: LE_MAP (?executeHandler@FlightLandingHandler@@MAE_NAAVActor@@ABVBSFixedStringCI@@@Z, matched by vtable slot 0x1 of FlightLandingHandler)
 // sub_1407cd6c0: if sub_1406e49e0() then sub_1406691b0(DAT_143242650, a2, 4) else sub_1406ae9c0(a2, 4); returns 1.
+// body: MUDCRAB (unmapped/support/Obj7cd6c0.cpp)
 char FlightLandingHandler::executeHandler(Actor* queueArg /* src: GUESS (low) */) {
     SKD_FN(1407cd6c0);
-    // Route the argument through the task queue when it is in use, otherwise call the direct path.
     if (TaskQueueInterface_ShouldUseTaskQueue())
         TaskQueueInterface_QueueActorSetFlyState((void*)TaskQueueInterface_pInstance, queueArg, 4);
     else
-        queueArg->SetFlyState(4, 0, 0);
+        sub_1406ae9c0(queueArg, 4);
     return 1;
 }
 

@@ -10,10 +10,13 @@ struct Struct_140edbb40_self {
 static_assert(sizeof(Struct_140edbb40_self) == 0x18, "Struct_140edbb40_self layout");
 }
 // Queries free bytes available for the path at this->+0x10; stores to *out on success.
+// body: MUDCRAB (unmapped/support/Objedbb40.cpp)
 extern "C" bool sub_140edbb40(Struct_140edbb40_self* self, ULARGE_INTEGER* out /* src: GUESS (medium) */) {
     ULARGE_INTEGER freeBytes;  // src: GUESS (medium)
-    if (!GetDiskFreeSpaceExA((LPCSTR)self->unk10, &freeBytes, nullptr, nullptr))
-        return false;
-    *out = freeBytes;
-    return true;
+    const BOOL result = GetDiskFreeSpaceExA((LPCSTR)self->unk10, &freeBytes, nullptr, nullptr);
+    if (result != 0) {
+        *out = freeBytes;
+        return true;
+    }
+    return false;
 }

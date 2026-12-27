@@ -144,8 +144,7 @@ void NiStringsExtraData::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     int bytesWritten = ((int (*)(void*, void*, unsigned, int*, int))oStr->_writeFn)(oStr, &this->size, 4, &recordSize, 1);  // src: GUESS (medium) (return value added to stream counter)
     *(int*)&oStr->_absoluteCurrentPos += bytesWritten;
     for (unsigned i = 0; i < this->size; i = i + 1)  // src: GUESS (high) (loop index over entries)
-        bytesWritten = stream->SaveCString((const char*)*(void**)((char*)this->value + 8 * i));  // src: GUESS (low)
-    return;  // src: GUESS (low)
+        stream->SaveCString((const char*)*(void**)((char*)this->value + 8 * i));
 }
 
 // sub_140eee910  name: NiStringsExtraData::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)

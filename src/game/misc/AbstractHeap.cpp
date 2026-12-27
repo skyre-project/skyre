@@ -223,60 +223,84 @@ AbstractHeap* AbstractHeap::DeletingDtor(unsigned int flags) {
     return this;
 }
 
+namespace {
+// one free block as the heap lays it out: the size/state word, then the links of its size-class list
+struct FreeBlock_140cec1c0 {
+    unsigned long long flags;   // 00
+    unsigned long long unk08;   // 08
+    FreeBlock_140cec1c0* prev;  // 10
+    FreeBlock_140cec1c0* next;  // 18
+};
+
+// head of one size class in the small-size table, addressed from the heap
+FreeBlock_140cec1c0*& SmallListHead_140cec1c0(MemoryHeap* heap, u64 idx) {
+    return ((FreeBlock_140cec1c0**)heap->smallFreeLists)[idx];
+}
+}
+
 // sub_140cec1c0  name: AbstractHeap::DeleteHeap  // src: FO4_PDB (AbstractHeap::DeleteHeap, tufill sim 0.95)
+// body: MUDCRAB (unmapped/support/MemoryHeap_cec1c0.cpp)
 unsigned long long AbstractHeap::DeleteHeap() {
     SKD_FN(140cec1c0);
     MemoryHeap* self = (MemoryHeap*)this;
-    u64** head = (u64**)&self->smallFreeLists[0];  // src: GUESS (medium)
-    u64 n = 0x20;  // src: GUESS (low) bucket count of the small table
-    u64 n2 = 0x20;  // src: GUESS (low) bucket count of the large table
-    do {
-        u64* b;  // src: GUESS (medium) current free block
-        for (b = *head; *head; b = *head) {
-            u64 cls = 1;  // src: GUESS (medium) size class index
-            if (((*b & 0x1FFFFFFFFFFFFFFFull) + 0xF) >> 4 > 1) cls = ((*b & 0x1FFFFFFFFFFFFFFFull) + 0xF) >> 4;
-            cls -= 1;
-            if (cls >= 0x20) {
-                HeapBlockFreeHead_TreeRemove(b);
+    const u64 mask = 0x1FFFFFFFFFFFFFFFull;
+    const u64 clearMask = ~FREE;
+    // both loops unlink into the small-size table; the first walks it, the second walks the large trees
+    FreeBlock_140cec1c0** bucket = (FreeBlock_140cec1c0**)self->smallFreeLists;
+    for (unsigned int i = 0; i < 0x20; ++i) {
+        FreeBlock_140cec1c0* node = *bucket;
+        while (node != nullptr) {
+            u64 v = ((node->flags & mask) + 0xF) >> 4;
+            u64 idx = v > 1 ? v : 1;
+            --idx;
+            if (idx < 0x20) {
+                if (SmallListHead_140cec1c0(self, idx) == node)
+                    SmallListHead_140cec1c0(self, idx) = node->next;
+                FreeBlock_140cec1c0* prev = node->prev;
+                FreeBlock_140cec1c0* next = node->next;
+                if (prev != nullptr)
+                    prev->next = next;
+                if (next != nullptr)
+                    next->prev = prev;
+                node->prev = nullptr;
+                node->next = nullptr;
             } else {
-                if (*(u64**)((char*)self + 8 * cls + 0xA8) == b) *(u64*)((char*)self + 8 * cls + 0xA8) = b[3];
-                u64 prev = b[2];  // src: GUESS (medium) previous link in class list
-                u64 next = b[3];  // src: GUESS (medium) next link in class list
-                if (prev) ((Struct_140cec1c0_prev*)prev)->unk18 = next;
-                if (next) ((Struct_140cec1c0_next*)next)->unk10 = prev;
-                b[2] = 0;
-                b[3] = 0;
+                HeapBlockFreeHead_TreeRemove(node);
             }
-            *b &= ~0x4000000000000000ull;
-            --*(unsigned int*)&self->numFreeBlocks;
+            node->flags &= clearMask;
+            --self->numFreeBlocks;
+            node = *bucket;
         }
-        ++head;
-        --n;
-    } while (n);
-    head = (u64**)&self->largeFreeTrees[0];
-    do {
-        u64* b;  // src: GUESS (medium) current free block
-        for (b = *head; *head; b = *head) {
-            u64 cls = 1;  // src: GUESS (medium) size class index
-            if (((*b & 0x1FFFFFFFFFFFFFFFull) + 0xF) >> 4 > 1) cls = ((*b & 0x1FFFFFFFFFFFFFFFull) + 0xF) >> 4;
-            cls -= 1;
-            if (cls >= 0x20) {
-                HeapBlockFreeHead_TreeRemove(b);
+        ++bucket;
+    }
+
+    FreeBlock_140cec1c0** bucket2 = (FreeBlock_140cec1c0**)self->largeFreeTrees;
+    for (unsigned int i = 0; i < 0x20; ++i) {
+        FreeBlock_140cec1c0* node = *bucket2;
+        while (node != nullptr) {
+            u64 v = ((node->flags & mask) + 0xF) >> 4;
+            u64 idx = v > 1 ? v : 1;
+            --idx;
+            if (idx < 0x20) {
+                if (SmallListHead_140cec1c0(self, idx) == node)
+                    SmallListHead_140cec1c0(self, idx) = node->next;
+                FreeBlock_140cec1c0* prev = node->prev;
+                FreeBlock_140cec1c0* next = node->next;
+                if (prev != nullptr)
+                    prev->next = next;
+                if (next != nullptr)
+                    next->prev = prev;
+                node->prev = nullptr;
+                node->next = nullptr;
             } else {
-                if (*(u64**)((char*)self + 8 * cls + 0xA8) == b) *(u64*)((char*)self + 8 * cls + 0xA8) = b[3];
-                u64 prev = b[2];  // src: GUESS (medium) previous link in class list
-                u64 next = b[3];  // src: GUESS (medium) next link in class list
-                if (prev) ((Struct_140cec1c0_prev*)prev)->unk18 = next;
-                if (next) ((Struct_140cec1c0_next*)next)->unk10 = prev;
-                b[2] = 0;
-                b[3] = 0;
+                HeapBlockFreeHead_TreeRemove(node);
             }
-            *b &= ~0x4000000000000000ull;
-            --*(unsigned int*)&self->numFreeBlocks;
+            node->flags &= clearMask;
+            --self->numFreeBlocks;
+            node = *bucket2;
         }
-        ++head;
-        --n2;
-    } while (n2);
+        ++bucket2;
+    }
     u64 r = ((u64(*)(void*, u64))(*(MemoryHeap_vtbl**)self)->DoHeapFree)(self, (u64)self->memHeap);  // src: GUESS (medium) result of backing-store release
     self->memHeap = 0;
     self->memHeapSize = 0;

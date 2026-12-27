@@ -493,6 +493,7 @@ void MovementPathManagerAgentAvoidBox::ClearPath() {
 
 // sub_14122f9e0  name: MovementPathManagerAgentAvoidBox::SaveGame  // src: FO4_PDB (MovementPathManagerAgentAvoidBox::SaveGame, grow rv6 G2)
 // sub_14122f9e0: visitor-style dispatch over a1 fields (+0x30, +0x38, +0xA8, +0x98, +0xA0) through vtable of a2.
+// body: MUDCRAB (unmapped/support/Obj122f9e0.cpp)
 __int64 MovementPathManagerAgentAvoidBox::SaveGame(PathingStreamSaveGame* visitor /* src: GUESS (medium) */) {
     SKD_FN(14122f9e0);
     // visitor vtable slot 0x20 takes the unsigned value at +0x30
@@ -511,11 +512,13 @@ __int64 MovementPathManagerAgentAvoidBox::SaveGame(PathingStreamSaveGame* visito
         visitor->DoWrite_4(0u);
     }
     PathingLockData* lockData = this->lockData;  // src: GUESS (medium)
-    if (!lockData)
-        return visitor->DoWrite_4(0u);
-    unsigned int lockValue = ((unsigned int (*)(void*))(*(const PathingLockData_vtbl**)(lockData))->GetType)(lockData);  // src: GUESS (low)
-    visitor->DoWrite_4(lockValue);
-    return ((__int64 (*)(void*, void*))(*(const PathingLockData_vtbl**)(this->lockData))->Write)(this->lockData, visitor);
+    if (lockData) {
+        unsigned int lockValue = ((unsigned int (*)(void*))(*(const PathingLockData_vtbl**)(lockData))->GetType)(lockData);  // src: GUESS (low)
+        visitor->DoWrite_4(lockValue);
+        return ((__int64 (*)(void*, void*))(*(const PathingLockData_vtbl**)(this->lockData))->Write)(this->lockData, visitor);
+    }
+    // no lock data: write a zero value in its place
+    return visitor->DoWrite_4(0u);
 }
 
 // sub_14122fac0  name: MovementPathManagerAgentAvoidBox::LoadGame  // src: FO4_PDB (MovementPathManagerAgentAvoidBox::LoadGame, Diaphora partial match (Same KOKA hash and MD-Index, ratio 0.824), agrees with candidate rank 1)

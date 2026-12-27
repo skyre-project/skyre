@@ -35,13 +35,46 @@ struct Table {
 };
 }  // namespace
 
+namespace {
+// GetNewEntry of the table: scans down from lastFree for a free slot; nullptr when none is left.
+Entry* GetNewEntry_1409b1870(Table* a_table, Entry* a_entries) {
+    Entry* pEntry = nullptr;
+    uint32_t uiFreeCount = a_table->freeCount;
+    if (uiFreeCount) {
+        uint32_t uiMask = a_table->size - 1;
+        do {
+            a_table->lastFree = (a_table->lastFree - 1) & uiMask;
+            Entry* pCandidate = &a_entries[a_table->lastFree];
+            if (!pCandidate->next) {
+                pEntry = pCandidate;
+            }
+        } while (!pEntry);
+        a_table->freeCount = uiFreeCount - 1;
+    }
+    return pEntry;
+}
+}  // namespace
+
+namespace {
+// memcpy_s of one entry: a null destination takes the invalid-parameter path
+void CopyEntry_1409b1870(Entry* dst, const Entry* src) {
+    if (!dst) {
+        *_errno() = 0x16;
+        _invalid_parameter_noinfo();
+        return;
+    }
+    *dst = *src;
+}
+}  // namespace
+
+// body: MUDCRAB (unmapped/support/FreeFunction_9b1870.cpp)
 extern "C" void sub_1409b1870(Table* self) {
     uint32_t oldSize = self->size;
     Entry* oldEntries = self->entries;
     uint32_t newSize = oldSize ? (oldSize * 2) : 8;
 
     // one-time init guard before the allocator is used
-    if (MemoryManager_Instance_uiinitFence != 2) {
+    if (*(int*)&MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     }
     Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry) * (unsigned long long)newSize, 0, false);
@@ -51,83 +84,56 @@ extern "C" void sub_1409b1870(Table* self) {
     self->lastFree = newSize;
 
     // clear every new entry's chain link
-    if (newEntries && newSize) {
-        Entry** pNext = &newEntries[0].next;
-        uint32_t count = newSize;
-        do {
-            *pNext = nullptr;
-            pNext = (Entry**)((char*)pNext + sizeof(Entry));
-            --count;
-        } while (count);
+    if (newEntries) {
+        Entry* pInit = newEntries;
+        for (uint32_t i = newSize; i != 0; --i) {
+            pInit->next = nullptr;
+            ++pInit;
+        }
     }
 
     // reinsert live entries from the old table
+    // the 149-byte original window ends at the oldEntries test; the rest is not compared yet
     if (oldEntries) {
-        Entry* cur = oldEntries;
-        while (oldSize) {
-            --oldSize;
-            if (cur->next != nullptr) {
+        Entry* pEntry = oldEntries;
+        while (oldSize--) {
+            if (pEntry->next) {
                 unsigned int hash1;
-                BSCRC32_CRC_4Bytes(&hash1, cur->key);
-                Entry* table = self->entries;
-                if (table) {
-                    uint32_t mask = self->size - 1;
-                    Entry* target = &table[hash1 & mask];
-                    if (target->next == nullptr) {
-                        *target = *cur;
-                        target->next = self->sentinel;
+                BSCRC32_CRC_4Bytes(&hash1, pEntry->key);
+                Entry* pTable = self->entries;
+                if (pTable) {
+                    Entry* pDest = &pTable[hash1 & (self->size - 1)];
+                    if (!pDest->next) {
+                        CopyEntry_1409b1870(pDest, pEntry);
+                        pDest->next = self->sentinel;
                         --self->freeCount;
                     } else {
-                        uint32_t freeCount = self->freeCount;
-                        Entry* freeEntry = nullptr;
-                        if (freeCount) {
-                            uint32_t lf = self->lastFree;
-                            do {
-                                lf = (lf - 1) & mask;
-                                self->lastFree = lf;
-                                Entry* cand = &table[lf];
-                                if (cand->next == nullptr) {
-                                    freeEntry = cand;
-                                }
-                            } while (!freeEntry);
-                            self->freeCount = freeCount - 1;
-                        }
-
-                        unsigned int hash2;
-                        BSCRC32_CRC_4Bytes(&hash2, target->key);
-                        Entry* head = &table[hash2 & (self->size - 1)];
-                        if (target == head) {
-                            if (freeEntry) {
-                                *freeEntry = *cur;
-                            } else {
-                                *_errno() = 0x16;
-                                _invalid_parameter_noinfo();
-                            }
-                            freeEntry->next = target->next;
-                            target->next = freeEntry;
+                        Entry* pNew = GetNewEntry_1409b1870(self, pTable);
+                        unsigned int hashDest;
+                        BSCRC32_CRC_4Bytes(&hashDest, pDest->key);
+                        Entry* pHome = &pTable[hashDest & (self->size - 1)];
+                        if (pDest == pHome) {
+                            CopyEntry_1409b1870(pNew, pEntry);
+                            pNew->next = pDest->next;
+                            pDest->next = pNew;
                         } else {
-                            Entry* prev = head;
-                            for (Entry* j = head->next; j != target; j = j->next) {
-                                prev = j;
+                            Entry* pPrev = pHome;
+                            while (pPrev->next != pDest) {
+                                pPrev = pPrev->next;
                             }
-                            if (freeEntry) {
-                                *freeEntry = *target;
-                            } else {
-                                *_errno() = 0x16;
-                                _invalid_parameter_noinfo();
-                            }
-                            prev->next = freeEntry;
-                            *target = *cur;
-                            target->next = self->sentinel;
+                            CopyEntry_1409b1870(pNew, pDest);
+                            pPrev->next = pNew;
+                            CopyEntry_1409b1870(pDest, pEntry);
+                            pDest->next = self->sentinel;
                         }
                     }
                 }
             }
-            ++cur;
+            ++pEntry;
         }
 
         // release the old entry array
-        if (MemoryManager_Instance_uiinitFence != 2) {
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);

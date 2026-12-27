@@ -68,7 +68,7 @@ struct BGSProcedureTravelExecState : public BGSTypedItem {
     SKD_METHOD Struct_140488390* Construct();           // sub_140488390
     SKD_METHOD void ProcessMiddleHigh(char*** a2, char a3); // sub_1404893d0
     SKD_METHOD long long Init(BGSAIWorldLocationRefRadius* apDestination /* name src: FO4_PDB */);          // sub_1404884f0
-    SKD_METHOD long long Process(Struct_1404696e0* arContext /* name src: FO4_PDB */, unsigned char abRideHorse /* name src: FO4_PDB */);       // sub_140488530
+    SKD_METHOD void Process(Struct_1404696e0* arContext /* name src: FO4_PDB */, unsigned char abRideHorse /* name src: FO4_PDB */);       // sub_140488530
 };
 
 static_assert(sizeof(BGSProcedureTravelExecState) == 0x28, "BGSProcedureTravelExecState layout");

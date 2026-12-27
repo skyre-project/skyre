@@ -4,27 +4,54 @@
 #include <intrin.h>
 struct BSScript__ObjectTypeInfo;
 
-extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self) throw(...);  // 141491e00
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 
-extern "C" long long* sub_140a12f00(long long* out /* src: GUESS (medium) */, BSScript__IVirtualMachine* owner /* src: GUESS (low) */) {
-    volatile long* ref = 0;  // src: GUESS (medium) refcounted out-pointer filled by vtable call
-    char ok = owner->GetScriptObjectType2(0x5C, &ref);  // src: GUESS (medium) success flag returned by vtable call
-    volatile long* heldRef = ref;  // src: GUESS (medium) kept for release below
-    long long result;  // src: GUESS (medium) value stored to *out
-    if (ok) {
-        if (ref)
-            result = (long long)ref;
+namespace {
+// holds the reference the vtable call hands out and drops it when the scope ends;
+// the last reference destroys the object and frees its block
+struct HeldRef_140a12f00 {
+    volatile long* ptr;
+    explicit HeldRef_140a12f00(volatile long* p) : ptr(p) {}
+    ~HeldRef_140a12f00() throw(...) {
+        // the pointer is read once and kept across the destructor call, which the delete needs
+        volatile long* const refPtr = ptr;
+        if (refPtr && _InterlockedExchangeAdd(refPtr, -1) == 1) {
+            BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)refPtr);
+            operator_delete_sized((void*)refPtr, 0x38);
+        }
+    }
+};
+}
+
+namespace {
+// the object found (a plain pointer, the source owns it) or error code 1
+union Result_140a12f00 {
+    long long ref;
+    unsigned int error;
+    Result_140a12f00() : ref(0) {}
+    static Result_140a12f00 Of(long long a_ref) {
+        Result_140a12f00 result;
+        if (a_ref)
+            result.ref = a_ref;
         else
-            result = 1;
-    } else {
-        result = 1;
+            result.error = 1;
+        return result;
     }
-    *out = result;
-    // Drop our reference; free the object when the count reaches zero.
-    if (heldRef && _InterlockedExchangeAdd(heldRef, -1) == 1) {
-        BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)heldRef);
-        operator_delete_sized((void*)heldRef, 0x38);
+    static Result_140a12f00 Error(unsigned int a_error) {
+        Result_140a12f00 result;
+        result.error = a_error;
+        return result;
     }
+};
+}
+
+// body: MUDCRAB (unmapped/support/Obja12f00.cpp)
+extern "C" long long* sub_140a12f00(long long* out /* src: GUESS (medium) */, BSScript__IVirtualMachine* owner /* src: GUESS (low) */) throw(...) {
+    HeldRef_140a12f00 held(nullptr);  // src: GUESS (medium) refcounted out-pointer filled by vtable call
+    const bool ok = owner->GetScriptObjectType2(0x5C, &held.ptr);  // src: GUESS (medium) success flag returned by vtable call
+    // the found object is returned as is; a missing one is error code 1
+    const Result_140a12f00 result = ok ? Result_140a12f00::Of((long long)held.ptr) : Result_140a12f00::Error(1);  // src: GUESS (medium) value stored to *out
+    *out = result.ref;
     return out;  // src: GUESS (low)
 }

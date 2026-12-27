@@ -603,18 +603,18 @@ float bhkRefObject::GetReferencedObjectFloat() {
 
 // sub_14105ca20  name: bhkRefObject::GetMaterialFriction  // src: GUESS (confidence: low) (returns a float table entry indexed by a byte from the wrapped Havok object, 0.0f when null)
 // Returns float table lookup keyed by byte from self->referencedObject (0.0f if null).
+// body: MUDCRAB (unmapped/support/FreeFunction_105ca20.cpp)
 float bhkRefObject::GetMaterialFriction() {
     SKD_FN(14105ca20);
     hkReferencedObject* referenced = this->referencedObject;
-    if (!referenced)
-        return 0.0f;
-    Struct_14105ca20_alt* alt = (Struct_14105ca20_alt*)sub_140b4d460((char*)referenced);  // src: GUESS (low) (result only null-checked)
-    unsigned char tableIdx;  // src: GUESS (medium) (index into DAT table)
-    if (alt)
-        tableIdx = *(unsigned char*)&alt->unkCB;
-    else
-        tableIdx = *((unsigned char*)((Struct_14105ca20_referenced*)referenced)->unk21B);
-    return str_Empty_11[tableIdx];
+    if (referenced) {
+        // index into the DAT table; each branch reads its own byte directly
+        Struct_14105ca20_alt* alt = (Struct_14105ca20_alt*)sub_140b4d460((char*)referenced);  // src: GUESS (low) (result only null-checked)
+        if (alt)
+            return str_Empty_11[*(unsigned char*)&alt->unkCB];
+        return str_Empty_11[*(unsigned char*)((Struct_14105ca20_referenced*)referenced)->unk21B];
+    }
+    return 0.0f;
 }
 
 // sub_14105ca70  name: bhkRefObject::GetMaterialScalar  // src: GUESS (confidence: low) (reads referencedObject, indexes a global float table by a material byte, returns 0 if null)

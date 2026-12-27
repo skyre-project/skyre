@@ -61,18 +61,17 @@ void BSShaderSDM::InitSDM() {
 }
 
 // sub_1415623d0  name: BSShaderSDM::KillSDM  // src: FO4_PDB (?KillSDM@BSShaderSDM@@YAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.1, 8.1 above the next one)
+// body: MUDCRAB (unmapped/support/Obj15623d0.cpp)
 // static
-__int64 BSShaderSDM::KillSDM() {
+void BSShaderSDM::KillSDM() {
     SKD_FN(1415623d0);
-    s64 returnValue;  // src: GUESS (low) (only returned on the flag-clear path, left uninitialised)
     // The flag makes teardown run once; a second call falls through.
-    if ((*(unsigned char*)&bShaderInitialized)) {
+    if (*(unsigned char*)&bShaderInitialized) {
         BSFadeNode_KillSDM();
         ReleaseCachedGlobals();
         (*(unsigned char*)&bShaderInitialized) = 0;
         sub_1415758c0();
         sub_141556600();
-        return BSLightingShaderMaterial_DestroyDefault();
+        BSLightingShaderMaterial_DestroyDefault();
     }
-    return returnValue;  // src: GUESS (low)
 }

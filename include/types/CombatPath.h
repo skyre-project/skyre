@@ -78,7 +78,7 @@ struct CombatPath : public CombatObject {
     SKD_METHOD void* SetSearchRadius(float value /* src: GUESS (medium) */); // sub_1408d9ca0
     SKD_METHOD unsigned UpdateTargetState_1408dc4d0(unsigned* other /* src: GUESS (medium) */); // sub_1408dc4d0
     SKD_METHOD CombatPathingRequest* ResolveCombatOwner(); // sub_1408ede90
-    SKD_METHOD void Stop();                             // sub_1408d91d0
+    __declspec(noinline) void Stop();                   // sub_1408d91d0
     static SKD_METHOD float CalculateSpeed(Actor* self /* src: GUESS (medium) */, int index /* src: GUESS (low) */, int mode /* src: GUESS (low) */); // sub_1408d9bb0
     SKD_METHOD void GetSpeedName(char* outBuf /* src: GUESS (medium) */, unsigned int bufSize /* src: GUESS (high) */); // sub_1408d9f10
     SKD_METHOD void SetSpeed_1408d95e0(int a2);         // sub_1408d95e0

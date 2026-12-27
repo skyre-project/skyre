@@ -148,7 +148,8 @@ unsigned int SkyrimScript___A0x0d8d4b7e__ResurrectFunctor::LoadFormReference(BSM
 }
 
 // sub_140a09200  name: SkyrimScript::`anonymous namespace'::ResurrectFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
-SkyrimScript___A0x0d8d4b7e__ResurrectFunctor* SkyrimScript___A0x0d8d4b7e__ResurrectFunctor::Destruct_140a09200(char freeSelf /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/BaseSmartPtrDeletingDtor.cpp)
+SkyrimScript___A0x0d8d4b7e__ResurrectFunctor* SkyrimScript___A0x0d8d4b7e__ResurrectFunctor::Destruct_140a09200(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140a09200);
     BSScript__IVirtualMachine* refCounted = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium) member at +0x18
     if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1) {

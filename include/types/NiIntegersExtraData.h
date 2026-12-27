@@ -99,7 +99,7 @@ struct NiIntegersExtraData : public NiExtraData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD int LoadBinary_140f12590(NiStream* stream); // sub_140f12590
-    SKD_METHOD NiIntegersExtraData* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140f12af0
+    SKD_METHOD NiIntegersExtraData* DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept;       // sub_140f12af0
     SKD_METHOD void Destruct_141002160();               // sub_141002160
     SKD_METHOD void Destruct_1410022f0();               // sub_1410022f0
     SKD_METHOD NiIntegersExtraData* Construct(unsigned int count /* src: GUESS (high) */, void* src /* src: GUESS (high) */);           // sub_140f12830

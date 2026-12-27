@@ -764,14 +764,15 @@ void** MovementAgentPathFollowerFlight::Destruct_141227d80() {
 
 // sub_141227ed0  name: MovementAgentPathFollowerFlight::GetPipelineStageInterface  // src: FO4_PDB (order: between 141227cd0 and 141227f10; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 63, here 52)
 // sub_141227ed0: resolves sub-object pointer at +0x20 or +0x18 by matching type key
+// body: MUDCRAB (skyrim/ai/movement/MovementAgentPathFollowerFlight_1227ed0.cpp)
 void* MovementAgentPathFollowerFlight::GetPipelineStageInterface_141227ed0(const u64* key) {
     SKD_FN(141227ed0);
-    size_t k = *key;
-    if (k == IMovementPathManagerAgent_StageString)
-        return this ? ((char*)((Struct_141227ed0_self*)this)->unk20) : nullptr;
-    if (k == IMovementPlannerAgent_StageString)
-        return this ? ((char*)((Struct_141227ed0_self*)this)->unk18) : nullptr;
-    return nullptr;
+    void* result = nullptr;
+    if (*key == IMovementPathManagerAgent_StageString)
+        result = this ? (void*)&this->__vftable_IMovementPathManagerAgent_ : nullptr;
+    else if (*key == IMovementPlannerAgent_StageString)
+        result = this ? (void*)&this->__vftable_IMovementPlannerAgent_ : nullptr;
+    return result;
 }
 
 // sub_141228840  name: MovementAgentPathFollowerFlight::GetDistanceToCurrentGoal  // src: FO4_PDB (MovementAgentPathFollowerFlight::GetDistanceToCurrentGoal, Diaphora partial match (Same KOKA hash and MD-Index, ratio 0.726), agrees with candidate rank 1)

@@ -47,7 +47,7 @@ extern "C" void* sub_14017eed0();
 extern "C" void sub_1401c6510();
 extern "C" void sub_1401c6630();
 extern "C" void sub_1401f7890();
-extern "C" void* sub_14020eb30(void*);
+extern "C" void sub_14020eb30(void*);
 extern "C" void sub_14020ebf0();
 extern "C" void* sub_140216040(void*);
 extern "C" void sub_14027ab80();
@@ -783,7 +783,7 @@ extern "C" void sub_14173c810() { ((void(*)(void*))sub_14014fa20)(DAT_1420766c8)
 extern "C" void sub_1417416e0() { ((void(*)(void*))sub_1401f7890)(DAT_142079158); }
 extern "C" void sub_141742230() { ((void(*)(void*))sub_14020ebf0)(DAT_142079550); }
 extern "C" void sub_141742250() { ((void(*)(void*))sub_14020ebf0)(DAT_142079580); }
-extern "C" void* sub_141742260() { return sub_14020eb30((void*)(DAT_1420795f8)); }
+extern "C" void sub_141742260() { return sub_14020eb30((void*)(DAT_1420795f8)); }
 extern "C" void* sub_141742440() { return sub_140216040((void*)(DAT_1421a3ee8)); }
 extern "C" void* sub_141742450() { return sub_140216040((void*)(DAT_1421a3ed8)); }
 extern "C" void sub_141743a70() { ((void(*)(void*))sub_140eb1100)(DAT_1431a4fd0); }

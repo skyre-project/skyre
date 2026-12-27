@@ -86,7 +86,7 @@ extern "C" void BSScript_PropertyTypeInfo_dtor(void* p);  // 140383dd0
 extern "C" void* InputEvent_QUserEvent_7eed0();  // 14017eed0
 extern "C" void* BSFixedString_assign_b11e0(void* dst, void* src);  // 140eb11e0
 extern "C" void* GetEmptyUserEvent();  // 140545380
-extern "C" long long BSScript_DecRefAndFree(void* p);  // 140a13500
+extern "C" void BSScript_DecRefAndFree(void* p);  // 140a13500
 extern "C" void operator_delete_sized(void* p, unsigned long long n);  // 1415a743c
 namespace {
 typedef unsigned long long U64;
@@ -859,33 +859,34 @@ long long BSScript__ObjectTypeInfo::FindLinkedEmptyStateMemberFunction(const cha
 
 // sub_1414966d0  name: BSScript::ObjectTypeInfo::FindLinkedState  // src: LE_MAP (?FindLinkedState@ObjectTypeInfo@BSScript@@ABEPBUNamedStateInfo@12@PBD@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Hash-bucket lookup by case-insensitive string key (_stricmp); returns matching 16-byte entry or 0.
+// body: MUDCRAB (bsscript/ObjectTypeInfo_14966d0.cpp)
 ScriptObjectTypeEntry* BSScript__ObjectTypeInfo::FindLinkedState(const char* key /* src: GUESS (high) */) {
     SKD_FN(1414966d0);
     Struct_141492010* self /* src: GUESS (high) */ = (Struct_141492010*)this;
     u64 hashWordA = self->unk20;  // src: GUESS (medium)
     u64 hashWordB = self->unk24;  // src: GUESS (medium)
     unsigned int hashWordC = self->unk28;  // src: GUESS (medium)
-    ScriptObjectTypeEntry* result = 0;  // src: GUESS (high)
     // Bucket base address computed from packed hash fields at +0x30.
     ScriptObjectTypeEntry* bucket = (ScriptObjectTypeEntry*)&((Struct_141492010_unk30_el*)self->unk30)[(s64)(((hashWordA >> 2) & 0x3F) + ((hashWordB >> 0x14) & 0x1FF) + (hashWordC & 0x7FF) + 3 * ((hashWordB & 0x3FF) + 3 * ((hashWordB >> 0xA) & 0x3FF)) + 2 * ((hashWordA >> 8) & 0x3FF))];
-    unsigned int count = (hashWordC >> 0xB) & 0x7F;  // src: GUESS (medium)
-    if (count) {
-        unsigned int lo = 0;  // src: GUESS (medium)
-        // Binary search over sorted 16-byte entries (key pointer at offset 0).
+    // Entry count of the bucket, packed in the top bits of the third word.
+    unsigned int high = (hashWordC >> 0xB) & 0x7F;  // src: GUESS (medium)
+    ScriptObjectTypeEntry* found = 0;  // src: GUESS (high)
+    if (high) {
+        unsigned int low = 0;  // src: GUESS (medium)
+        // Binary search over sorted 16-byte entries (name pointer at offset 0).
         do {
-            unsigned int mid = (lo + count) >> 1;  // src: GUESS (medium)
-            int cmp = _stricmp(key, *(const char**)&bucket[mid]);  // src: GUESS (medium) (the entry's name pointer at +0)
-            if (cmp >= 0) {
-                if (cmp <= 0)
-                    result = &bucket[mid];
-                else
-                    lo = mid + 1;
-            } else {
-                count = mid;
-            }
-        } while (lo < count && !result);
+            const unsigned int middle = (low + high) / 2;
+            ScriptObjectTypeEntry* entry = &bucket[middle];
+            const int order = _stricmp(key, *(const char**)entry);  // src: GUESS (medium)
+            if (order < 0)
+                high = middle;
+            else if (order > 0)
+                low = middle + 1;
+            else
+                found = entry;
+        } while (low < high && !found);
     }
-    return result;
+    return found;
 }
 
 // sub_1414967d0  name: BSScript::ObjectTypeInfo::FindLinkedStaticFunction  // src: LE_MAP (?FindLinkedStaticFunction@ObjectTypeInfo@BSScript@@AAEPAV?$BSTSmartPointer@VIFunction@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@PBD@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -1396,12 +1397,23 @@ __int64 BSScript__ObjectTypeInfo::FindEntryByName(const char* name /* src: GUESS
 
 // sub_141492230  name: BSScript::ObjectTypeInfo::HasResolvedHandle  // src: GUESS (confidence: low) (masks self+0x20 flags to 2 or 3, then tests a handle lookup against non-null)
 // sub_141492230: returns true if (flags&3)==3, or (flags&3)==2 and !a3, and sub_141496600(a1,*a2) is non-null.
+// body: MUDCRAB (unmapped/support/Obj1492230.cpp)
 bool BSScript__ObjectTypeInfo::HasResolvedHandle(void* handle__p, bool noPartial /* src: GUESS (low) */) {
     SKD_FN(141492230);
     Struct_141492230* self /* src: GUESS (medium) */ = (Struct_141492230*)this;
     Struct_141492230_handle* handle /* src: GUESS (low) */ = (Struct_141492230_handle*)handle__p;
-    unsigned flags = self->unk20 & 3;  // src: GUESS (medium)
-    if (flags == 3 || (!noPartial && flags == 2))
-        return ((void* (*)(const Struct_141492230* a, void* b))sub_141496600)(self, handle->unk00) != 0;
+    if ((self->unk20 & 3) != 3) {
+        // a partial match counts only when the caller allows it
+        if (!noPartial && (self->unk20 & 3) == 2) {
+            const char* entry = sub_141496600(self, (const char*)handle->unk00);
+            if (entry != 0)
+                return true;
+            return false;
+        }
+        return false;
+    }
+    const char* entry = sub_141496600(self, (const char*)handle->unk00);
+    if (entry != 0)
+        return true;
     return false;
 }
