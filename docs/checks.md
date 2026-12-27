@@ -67,8 +67,8 @@ function is that does not match yet.
 
 ## Branches
 
-Pull requests go to `develop`. `main` moves on to a state of `develop` after a maintainer has built it with skyre-exe
-and tested it in the game.
+Pull requests go to `develop`. Each state of `develop` is built with skyre-exe and has to pass an automatic
+start test. `main` moves on to such a state only after a maintainer has played it.
 
 ## Behaviour (the game)
 
