@@ -66,9 +66,9 @@ struct CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorSequence(unsigned int flags /* src: GUESS (medium) */); // sub_140878d00
     SKD_METHOD long long Exit_CombatBehaviorAcquireItem(CombatBehaviorThread* container /* src: GUESS (medium) */); // sub_1408794e0
     SKD_METHOD long long Exit_CombatBehaviorAcquireResource(CombatBehaviorThread* self /* src: GUESS (medium) */); // sub_140879530
-    SKD_METHOD __int64 Exit_CombatBehaviorDisableAim(CombatBehaviorThread* stack /* src: GUESS (medium) */); // sub_140879560
+    SKD_METHOD void Exit_CombatBehaviorDisableAim(CombatBehaviorThread* stack /* src: GUESS (medium) */); // sub_140879560
     SKD_METHOD void Exit_CombatBehaviorFindWeapon(CombatBehaviorThread* array /* src: GUESS (medium) buffer container */); // sub_140879590
-    SKD_METHOD __int64 Exit_CombatBehaviorFollowPath(CombatBehaviorThread* buffer /* src: GUESS (medium) */); // sub_140879610
+    SKD_METHOD void Exit_CombatBehaviorFollowPath(CombatBehaviorThread* buffer /* src: GUESS (medium) */); // sub_140879610
     SKD_METHOD void* GetType_CombatBehaviorAcquireResource(); // sub_140879800
     SKD_METHOD void* GetType_1408799b0();               // sub_1408799b0
     SKD_METHOD void* LoadGame_CombatBehaviorAcquireItem(CombatBehaviorThread* owner /* src: GUESS (low) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_140879be0
@@ -213,7 +213,7 @@ struct CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorHide(unsigned int flags /* src: GUESS (medium) */); // sub_1408a6db0
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorTrackTarget(unsigned int freeFlags /* src: GUESS (medium) */); // sub_1408a6df0
     SKD_METHOD long long Exit_CombatBehaviorEnableBlackboardFlag(CombatBehaviorThread* apThread /* name src: FO4_PDB */); // sub_1408a76f0
-    SKD_METHOD long long Exit_CombatBehaviorFaceAngle(CombatBehaviorThread* apThread /* name src: FO4_PDB */ /* src: GUESS (low) buffer-like struct */); // sub_1408a7720
+    SKD_METHOD void Exit_CombatBehaviorFaceAngle(CombatBehaviorThread* apThread /* name src: FO4_PDB */ /* src: GUESS (low) buffer-like struct */); // sub_1408a7720
     SKD_METHOD long long Exit_CombatBehaviorFlee(CombatBehaviorThread* array /* src: GUESS (medium) */); // sub_1408a7750
     SKD_METHOD __int64 Exit_CombatBehaviorFleeThroughDoor(CombatBehaviorThread* strHolder /* src: GUESS (medium) */); // sub_1408a77a0
     SKD_METHOD void Exit_CombatBehaviorFleeToAlly(CombatBehaviorThread* arrayObj /* src: GUESS (medium) */); // sub_1408a77f0

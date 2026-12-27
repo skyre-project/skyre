@@ -1752,7 +1752,7 @@ struct CountGuard {
 }
 extern "C" void CombatBehaviorTreeNodeObjectBase_RemoveCurrentContext(void* p, void* self);  // 1408721e0
 extern "C" long long CombatBehaviorAcquireResource_dtor(void* p);  // 140871fb0
-extern "C" __int64 RefCountPtr_Release_bb800(__int64);  // 1408bb800
+extern "C" void RefCountPtr_Release_bb800(__int64);  // 1408bb800
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
@@ -1766,7 +1766,7 @@ struct PopGuard {
     }
 };
 }
-extern "C" __int64 ReleaseRefCountedSlot_bc1d0(__int64);  // 1408bc1d0
+extern "C" void ReleaseRefCountedSlot_bc1d0(__int64);  // 1408bc1d0
 extern "C" unsigned int _tls_index;
 extern "C" int DAT_143254cf0;
 extern "C" char DAT_143254ce8[];
@@ -2141,7 +2141,7 @@ __forceinline char* tls6a0() {
 }
 }
 extern "C" long long CombatBehaviorEnableBlackboardFlag_Exit(long long p);  // 1408bb920
-extern "C" long long ReleaseSmartPointerRef_bb4d0(unsigned long long);  // 1408bb4d0
+extern "C" void ReleaseSmartPointerRef_bb4d0(unsigned long long);  // 1408bb4d0
 extern "C" void CombatController_ForceStance(char* target /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */);  // 140561bf0
 extern "C" void* sub_1408bb9a0(char* p, BGSLoadGameBuffer* a);
 extern "C" void CombatBehaviorFaceAngle_ctor(void* p, float f, unsigned r8);  // 1408bb330
@@ -2714,12 +2714,11 @@ long long CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorAcquireResource(C
 
 // sub_140879560  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorDisableAim>::Exit  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 74 of 74 other sourced functions in this slot have the name)
 // sub_140879560: pop 8 bytes from a2 (base qword at +0, 32-bit offset at +0xC), calling sub_1408bb800 on the new top.
-__int64 CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorDisableAim(CombatBehaviorThread* stack /* src: GUESS (medium) */) {
+void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorDisableAim(CombatBehaviorThread* stack /* src: GUESS (medium) */) {
     SKD_FN(140879560);
     // Base qword at +0 plus the 32-bit offset at +0xC, after backing off by 8.
-    s64 poppedTop = RefCountPtr_Release_bb800(*(__int64*)stack + (uint32_t)(stack->stack.size - 8));  // src: GUESS (medium)
+    RefCountPtr_Release_bb800(*(__int64*)stack + (uint32_t)(stack->stack.size - 8));  // src: GUESS (medium)
     stack->stack.size -= 8;
-    return poppedTop;  // src: GUESS (low)
 }
 
 // sub_140879590  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindWeapon>::Exit  // src: LE_MAP (?Exit@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFindWeapon@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x3 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFindWeapon@@ +1 more)
@@ -2741,12 +2740,11 @@ void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorFindWeapon(CombatBehav
 }
 
 // sub_140879610  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFollowPath>::Exit  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 74 of 74 other sourced functions in this slot have the name)
-// sub_140879610: pops 8 from the buffer at a2 (base +0x0, count +0xC) and returns sub_1408bc1d0(base + count - 8).
-__int64 CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorFollowPath(CombatBehaviorThread* buffer /* src: GUESS (medium) */) {
+// sub_140879610: pops 8 from the buffer at a2 (base +0x0, count +0xC) after sub_1408bc1d0(base + count - 8).
+void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorFollowPath(CombatBehaviorThread* buffer /* src: GUESS (medium) */) {
     SKD_FN(140879610);
-    s64 popped = ReleaseRefCountedSlot_bc1d0(*(__int64*)buffer + (unsigned int)(buffer->stack.size - 8));  // src: GUESS (medium)
+    ReleaseRefCountedSlot_bc1d0(*(__int64*)buffer + (unsigned int)(buffer->stack.size - 8));  // src: GUESS (medium)
     buffer->stack.size -= 8;
-    return popped;  // src: GUESS (low)
 }
 
 // sub_140879800  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorAcquireResource>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorAcquireResource@@@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x9 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorAcquireResource@@ +2 more)
@@ -5194,15 +5192,14 @@ long long CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorEnableBlackboardF
 
 // sub_1408a7720  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFaceAngle>::Exit  // src: FO4_PDB (CombatBehaviorTreeNodeObjectBase<CombatBehaviorFaceAngle>::Exit, vtable sim 1.00)
 // Computes ptr = *(u64*)a2 + (u32)(*(u32*)(a2+0xc) - 0x10), calls sub_1408bb4d0(ptr), then decrements *(u32*)(a2+0xc) by 0x10.
-long long CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorFaceAngle(CombatBehaviorThread* apThread /* name src: FO4_PDB */ /* src: GUESS (low) buffer-like struct */) {
+void CombatBehaviorTreeNodeObjectBase::Exit_CombatBehaviorFaceAngle(CombatBehaviorThread* apThread /* name src: FO4_PDB */ /* src: GUESS (low) buffer-like struct */) {
     SKD_FN(1408a7720);
     (void)((void*)this);
     CombatBehaviorThread* buf = apThread;  // src: GUESS (medium) pointer-plus-size buffer
     unsigned int used = buf->stack.size - 0x10u;  // src: GUESS (medium) size field at +0xC, last 16-byte entry
     unsigned long long entry = (unsigned long long)buf->stack.buffer + used;  // src: GUESS (medium) address of the entry
-    long long result = ReleaseSmartPointerRef_bb4d0(entry);
+    ReleaseSmartPointerRef_bb4d0(entry);
     buf->stack.size += 0xFFFFFFF0u;  // pop the 16-byte entry
-    return result;
 }
 
 // sub_1408a7750  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlee>::Exit  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 74 of 74 other sourced functions in this slot have the name)
