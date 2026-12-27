@@ -15,7 +15,7 @@ code that matches. The rules behind this are in [CONTRIBUTING.md](CONTRIBUTING.m
 ## Progress
 
 <!-- numbers: written by skyre-exe tools/progress.py -->
-**38.5 %** of the 126,744 functions with source are byte-identical, **10.4 %** of the code by size (build of 26 December 2026).
+**41.0 %** of the 126,744 functions with source are byte-identical, **11.6 %** of the code by size (build of 27 December 2026).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="units/progress-dark.svg">
@@ -25,7 +25,8 @@ code that matches. The rules behind this are in [CONTRIBUTING.md](CONTRIBUTING.m
 [Open the full map](units/progress_grid.svg): one square per function.
 
 - **Byte-identical:** compiles to the same instructions as the original. Only addresses may differ, because the
-  linker, not the source, decides where things sit in memory.
+  linker, not the source, decides where things sit in memory. Blue means the same; the body was ported from Mudcrab's
+  skyrim_decomp.
 - **Close:** at least 90 % of the instructions are the same. **Far:** less than that.
 - **Not in the build:** has source, but the build leaves it out because nothing in the game uses it.
 
