@@ -63,7 +63,7 @@ static_assert(sizeof(Struct_140cd1e60_valIn) == 0x8, "Struct_140cd1e60_valIn lay
 }
 
 extern "C" void BSCRC32_CRC_4Bytes(int* out, unsigned key);  // 140ce2570
-extern "C" void* BSTHashMap_u32_u64_Grow(void* map);  // 140cd3cd0
+extern "C" void BSTHashMap_u32_u64_Grow(void* map);  // 140cd3cd0
 
 namespace {
 struct Entry {

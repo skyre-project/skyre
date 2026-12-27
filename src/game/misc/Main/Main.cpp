@@ -577,7 +577,7 @@ extern "C" bool TESDataHandler_CompileFiles(longlong param_1, char param_2);  //
 extern "C" undefined1 TESDataHandler_SortAndLoadPluginsFromPluginsFile(longlong param_1, char param_2);  // 1401bfa80
 extern "C" unsigned int TESFile_SetChecked(char* a, char* b);  // 1401ce4e0
 extern "C" char* BGSDecalManager_ctor(char* a1);  // 1401feba0
-extern "C" long long BGSDynamicPersistenceManager_Create();  // 1402043d0
+extern "C" void BGSDynamicPersistenceManager_Create();  // 1402043d0
 extern "C" void EmptyFunction_0dfa0();  // 14020dfa0
 extern "C" void* sub_1402963c0();
 extern "C" char* sub_14043e330(char* a1);

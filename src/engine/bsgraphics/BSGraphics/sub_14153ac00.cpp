@@ -66,7 +66,7 @@ extern "C" void BSGraphics_ExecuteImagespacePass(long long self, unsigned a, uns
 struct NiCamera;
 extern "C" void sub_1415403f0(long long self, unsigned a, unsigned b, unsigned c, char flush);
 extern "C" void BSGraphics_ProcessImageSpaceShaderQueue(NiCamera* self);  // 14152ea20
-extern "C" long long sub_1414edfd0(ImageSpaceManager* self, long long a, int b);
+extern "C" void sub_1414edfd0(ImageSpaceManager* self, long long a, int b);
 extern "C" void ImageSpaceManager_RenderEffectPasses(ImageSpaceManager* self, unsigned a, unsigned b, char c);  // 1414edbf0
 
 namespace {

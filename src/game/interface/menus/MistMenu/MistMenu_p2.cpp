@@ -55,7 +55,7 @@ extern "C" void* GetEmptyUserEvent(void);  // 140545380
 extern "C" void SimpleAnimationGraphManagerHolder_dtor_56240(void** a1);  // 140556240
 extern "C" void SimpleAnimationGraphManagerHolder_WaitForLoadingTask(void* a1);  // 140556560
 extern "C" void MenuControls_UnregisterHandler(char* a1, char* a2);  // 14095f580
-extern "C" DWORD UI3DSceneManager_DetachChild_8ac60(char* a1, char* a2, int a3);  // 14098ac60
+extern "C" void UI3DSceneManager_DetachChild_8ac60(char* a1, char* a2, int a3);  // 14098ac60
 extern "C" long long UI3DSceneManager_PopLightScheme_8adc0(char* a1, int a2);  // 14098adc0
 extern "C" void UI3DSceneManager_RestoreCamera(char* a1);  // 14098afe0
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0

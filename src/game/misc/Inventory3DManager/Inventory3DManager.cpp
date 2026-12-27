@@ -315,7 +315,7 @@ struct Struct_14093eb20_req {
 static_assert(sizeof(Struct_14093eb20_req) == 0x20, "Struct_14093eb20_req layout");
 }
 extern "C" BGSMenuDisplayObject* BGSMenuDisplayObject_GetFormAsMenuDisplayObject(TESForm* p);
-extern "C" unsigned long UI3DSceneManager_DetachChild_8ac60(UI3DSceneManager* rcx, NiNode* rdx, int r8);
+extern "C" void UI3DSceneManager_DetachChild_8ac60(UI3DSceneManager* rcx, NiNode* rdx, int r8);
 extern "C" unsigned long sub_140eec430(void* p);
 extern "C" void ExtraDataList_LockedReset(void* self, unsigned char b);
 namespace {

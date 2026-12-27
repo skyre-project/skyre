@@ -40,7 +40,7 @@ extern "C" void SimpleAnimationGraphManagerHolder_dtor_56240(void** a1);  // 140
 extern "C" void SimpleAnimationGraphManagerHolder_WaitForLoadingTask(void* a1);  // 140556560
 extern "C" long long sub_1409088e0(void** a1);
 extern "C" void SendHUDMessage_PopHUDMode(char* a);  // 1409350a0
-extern "C" DWORD UI3DSceneManager_DetachChild_8ac60(char* a1, char* a2, int a3);  // 14098ac60
+extern "C" void UI3DSceneManager_DetachChild_8ac60(char* a1, char* a2, int a3);  // 14098ac60
 extern "C" long long UI3DSceneManager_PopLightScheme_8adc0(char* a1, int a2);  // 14098adc0
 extern "C" void UIBlurManager_DecrementBlurCount(char* a);  // 14098caa0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250

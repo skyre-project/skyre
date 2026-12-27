@@ -8,7 +8,7 @@
 #include "global_names.h"  // global names
 extern "C" __int64 TESPackage_GetEscortPackageData(TESPackage* p);  // 14049b3c0
 extern "C" void ActorPackageData_dtor(void** a);  // 1406e0fe0
-extern "C" void* EscortActorPackageData_ClearNodeList(char* a1);  // 14078b620
+extern "C" void EscortActorPackageData_ClearNodeList(char* a1);  // 14078b620
 extern "C" void operator_delete_sized(__int64 aw1, size_t size) noexcept;  // 1415a743c
 extern "C" char DAT_141935ed0[];
 namespace {

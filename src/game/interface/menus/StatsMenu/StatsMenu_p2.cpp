@@ -103,7 +103,7 @@ struct MenuEventHandler;
 struct UI3DSceneManager;
 extern "C" void sub_14093b930(void** a1);
 extern "C" void sub_140981bb0(void* self);
-extern "C" DWORD UI3DSceneManager_DetachChild_8ac60(UI3DSceneManager* mgr, NiNode* node, int slot);  // 14098ac60
+extern "C" void UI3DSceneManager_DetachChild_8ac60(UI3DSceneManager* mgr, NiNode* node, int slot);  // 14098ac60
 extern "C" void UI3DSceneManager_PopLightScheme_8b3f0(UI3DSceneManager* self, void* itemHandle);  // 14098b3f0
 extern "C" char* InitPointerHolder(char* a, char* b);  // 140cd48e0
 extern "C" void BSSoundCategoryHandle_UnPause(void** a1, unsigned short a2);  // 140cd4940
