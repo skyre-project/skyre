@@ -22,8 +22,8 @@ extern "C" void crt_Init_thread_footer(void* guard);
 extern "C" void crt_Init_thread_header(void* guard);
 extern "C" void BSReadWriteLock_LockForRead(void* lock);
 extern "C" void BSReadWriteLock_UnlockForRead(void* lock);
-extern "C" void BSReadWriteLock_LockForWrite(void* lock);
-extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);
+extern "C" void BSReadWriteLock_LockForWrite(void* lock) throw(...);
+extern "C" void BSReadWriteLock_UnlockForWrite(void* lock) throw(...);
 namespace {
 // Struct_1407a7b90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a7b90_self {
@@ -148,33 +148,37 @@ void MovementPlannerAgentDirectControl::UpdateSmallDelta(void* /*unused*/, float
     out[8] = in[6];
 }
 
-// sub_1407a7b30  name: MovementPlannerAgentDirectControl::SetTargetDirection  // src: LE_MAP (?SetTargetDirection@MovementPlannerAgentDirectControl@@QAEXABVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-// sub_1407a7b30: lock at +0x28, copy 3 dwords from arg2 to +0x30..+0x38, unlock at +0x28.
-void MovementPlannerAgentDirectControl::SetTargetDirection(unsigned int* src /* src: GUESS (medium) */) {
-    SKD_FN(1407a7b30);
-    try {
-        // +0x28 is padding in the header; it holds the lock object
-        unsigned int* lock = (unsigned int*)this + 0xA;  // src: GUESS (medium)
-        BSReadWriteLock_LockForWrite(lock);
-        // copies the three dwords into targetVectorEulerAnglesX, targetVectorEulerAnglesY, targetDirectionZ
-        MovementPlannerAgentDirectControl* fields = this;  // src: GUESS (medium)
-        *(unsigned int*)&fields->targetVectorEulerAnglesX = src[0];
-        *(unsigned int*)&fields->targetVectorEulerAnglesY = src[1];
-        *(unsigned int*)&fields->targetDirectionZ = src[2];
+namespace {
+// Holds the planner's write lock for the length of a scope.
+struct PlannerWriteGuard {
+    void* lock;
+    __forceinline explicit PlannerWriteGuard(void* target) : lock(target) { BSReadWriteLock_LockForWrite(lock); }
+    __forceinline ~PlannerWriteGuard() {
         if (lock)
             BSReadWriteLock_UnlockForWrite(lock);
-    } catch (...) {
-        throw;
     }
+};
+}
+
+// sub_1407a7b30  name: MovementPlannerAgentDirectControl::SetTargetDirection  // src: LE_MAP (?SetTargetDirection@MovementPlannerAgentDirectControl@@QAEXABVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// sub_1407a7b30: lock at +0x28, copy 3 dwords from arg2 to +0x30..+0x38, unlock at +0x28.
+// body: MUDCRAB (unmapped/support/FreeFunction_7a7b30.cpp)
+void MovementPlannerAgentDirectControl::SetTargetDirection(unsigned int* src /* src: GUESS (medium) */) {
+    SKD_FN(1407a7b30);
+    // +0x28 is padding in the header; it holds the lock object
+    PlannerWriteGuard guard((unsigned int*)this + 0xA);
+    // copies the three dwords into targetVectorEulerAnglesX, targetVectorEulerAnglesY, targetDirectionZ
+    *(unsigned int*)&this->targetVectorEulerAnglesX = src[0];
+    *(unsigned int*)&this->targetVectorEulerAnglesY = src[1];
+    *(unsigned int*)&this->targetDirectionZ = src[2];
 }
 
 // sub_1407a7b90  name: MovementPlannerAgentDirectControl::SetTargetSpeed  // src: LE_MAP (?SetTargetSpeed@MovementPlannerAgentDirectControl@@QAEXM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// body: MUDCRAB (unmapped/support/FreeFunction_7a7b90.cpp)
 void MovementPlannerAgentDirectControl::SetTargetSpeed(float value /* src: GUESS (high) */) {
     SKD_FN(1407a7b90);
     Struct_1407a7b90_self* self = (Struct_1407a7b90_self*)this;
-    char* lock = (char*)&self->unk28;  // src: GUESS (medium)
-    BSReadWriteLock_LockForWrite(lock);
-    Guard g = {lock};  // src: GUESS (medium)
+    PlannerWriteGuard guard(&self->unk28);
     self->unk3C = value;
 }
 

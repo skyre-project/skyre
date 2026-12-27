@@ -26,38 +26,70 @@ struct Struct_14091be00_self {
 static_assert(sizeof(Struct_14091be00_self) == 0x28, "Struct_14091be00_self layout");
 }
 
-extern "C" void EmptyFunction_242c0();  // 1409242c0
+extern "C" void EmptyFunction_242c0(void* map, void* value) throw(...);  // 1409242c0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-extern "C" void sub_14091be00(Struct_14091be00_self* self /* src: GUESS (medium) */) {
-    try {
-        Struct_14091be00_array* array = (Struct_14091be00_array*)self->unk20;  // src: GUESS (medium) array base at +0x20
-        if (array) {
-            int count = self->unk04;  // src: GUESS (medium) element count at +0x4
-            if (count) {
-                do {
-                    --count;
-                    if (array->unk10) {
-                        EmptyFunction_242c0();
-                        array->unk10 = 0;
-                    }
-                    ++array;
-                } while (count);
-                array = (Struct_14091be00_array*)self->unk20;
-            }
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            // MemoryManager::Deallocate(mm, array, false)
-            MemoryManager_Instance_cbuffer.Deallocate(array, false);
-            *(long long*)&self->unk04 = 0;
-            self->unk20 = 0;
-            self->unk0C = 0;
-        } else {
-            *(long long*)&self->unk04 = 0;
-            self->unk0C = 0;
+namespace {
+// One slot of the map: in use when it has a next entry.
+struct MapEntry_14091be00 {
+    void* key;
+    void* value;
+    MapEntry_14091be00* next;
+    __forceinline void Destroy() {
+        if (next) {
+            ((void (*)(void*, void*))EmptyFunction_242c0)(this, &value);
+            next = 0;
         }
-    } catch (...) {
-        throw;
     }
+};
+}
+
+namespace {
+struct Map_14091be00 {
+    unsigned int pad00;
+    unsigned int capacity;    // 04
+    unsigned int freeCount;   // 08
+    unsigned int freeCursor;  // 0C
+    void* sentinel;           // 10
+    void* unk18;              // 18
+    MapEntry_14091be00* entries;  // 20
+    __forceinline void Release() {
+        MapEntry_14091be00* storage = entries;
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(storage, false);
+    }
+    template <class Visitor>
+    __forceinline void Kill(Visitor& visit, bool releaseStorage) {
+        MapEntry_14091be00* entry = entries;
+        if (entry) {
+            unsigned int count = capacity;
+            while (count--) {
+                if (entry->next) {
+                    visit(entry, &entry->value);
+                    entry->next = 0;
+                }
+                ++entry;
+            }
+            if (releaseStorage) {
+                Release();
+                capacity = 0;
+                freeCount = 0;
+                entries = 0;
+                freeCursor = 0;
+                return;
+            }
+        } else {
+            capacity = 0;
+        }
+        freeCount = capacity;
+        freeCursor = capacity;
+    }
+};
+}
+
+// body: MUDCRAB (unmapped/support/Key91be00.cpp)
+extern "C" void sub_14091be00(Struct_14091be00_self* self /* src: GUESS (medium) */) noexcept {
+    ((Map_14091be00*)self)->Kill(EmptyFunction_242c0, true);
 }

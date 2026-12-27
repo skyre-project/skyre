@@ -311,6 +311,7 @@ char BGSProcedureSandboxExecState::IsActivityFinished(char* outFlag /* src: GUES
 
 // sub_14047f820  name: BGSProcedureSandboxExecState::IsActivityActive  // src: FO4_PDB (order: between 14047e1a0 and 14047fff0; same size, bytes alike, no other candidate close; FO4 size 162, here 162)
 // sub_14047f820: range/wrap test of current value (sub_1406460a0/sub_140645fe0) against object window at +0x8C..+0xA0
+// body: MUDCRAB (unmapped/support/FreeFunction_47f820.cpp)
 bool BGSProcedureSandboxExecState::IsActivityActive() {
     SKD_FN(14047f820);
     unsigned int currentWhole = Calendar_GetMidnightsPassed(Calendar_pInstance);  // src: GUESS (medium)
@@ -324,7 +325,11 @@ bool BGSProcedureSandboxExecState::IsActivityActive() {
         windowSpan = windowSpan + -24.0f;
         ++windowEnd;
     }
-    return currentWhole >= windowStart && currentWhole <= windowEnd && (currentWhole != windowStart || currentFrac >= this->activityStartHour) && (currentWhole != windowEnd || currentFrac < windowSpan);
+    if (currentWhole < windowStart || currentWhole > windowEnd)
+        return false;
+    if (currentWhole == windowStart && !(currentFrac >= this->activityStartHour))
+        return false;
+    return currentWhole != windowEnd || !(currentFrac >= windowSpan);
 }
 
 // sub_14047ff10  name: BGSProcedureSandboxExecState::ForgetTargetAndPickProcedure  // src: FO4_PDB (order: between 14047e1a0 and 14047fff0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 208, here 204)

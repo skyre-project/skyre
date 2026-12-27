@@ -1,5 +1,6 @@
 // FxDelegate: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/FxDelegate.h
+#include <string.h>
 #include "types/IMenu.h"
 #include <windows.h>
 #include "types/FxDelegate.h"
@@ -78,8 +79,8 @@ struct RemoveCbVis {
 };
 }
 extern "C" unsigned long long Scaleform_String_BernsteinHashFunction(const char* s, unsigned long long n, unsigned long long seed);  // 140cfe210
-extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* unused, char* tag, int* obj);  // 140cf6830
-extern "C" long long GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
+extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* unused, char* tag, int* obj) throw(...);  // 140cf6830
+extern "C" long long GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p) throw(...);  // 140cf6890
 namespace {
 struct Val {  // 24-byte GFx value: object ptr, type/flags (0x40 = ref-counted), data
     long long ptr;
@@ -121,80 +122,94 @@ __int64 FxDelegate::UnregisterHandler(IMenu* menu /* src: GUESS (medium) */) {
 // self+0x18 (0x28-byte entries: next@+0, home@+8, key@+0x10, {obj@+0x18, fn@+0x20}); if found, builds a call
 // record (copy of the 'this' value thisValue with ref-counted copies via sub_140cf6830/sub_140cf6890, obj, a2, args =
 // thisValue+0x18, argc = argCount-1) on the stack and calls fn(&record).
-unsigned long long FxDelegate::Callback(GFxMovieView* a2, const char* methodName /* src: GUESS (high) */, char* thisValue /* src: GUESS (medium) */, int argCount /* src: GUESS (medium) */) {
-    SKD_FN(14117aad0);
-    unsigned long long ret = 0;  // src: GUESS (medium)
-    Struct_14117aad0_entry* entry = 0;  // src: GUESS (medium)
-    if (this->callbacks.unk00) {
-        unsigned long long len = -1;  // src: GUESS (medium)
-        do
-            ++len;
-        while (methodName[len]);
-        ret = Scaleform_String_BernsteinHashFunction(methodName, len, 0x1505);  // src: GUESS (low)
-        Struct_14117aad0_tbl* tbl = (Struct_14117aad0_tbl*)this->callbacks.unk00;  // src: GUESS (medium)
-        // home = the hashed slot; every entry of its chain stores it at +8. Retail (+0x5e..+0xa6) keeps comparing
-        // e[1] with the HOME index (r11) while it follows the chain (r9 = the entry's own index); comparing with the
-        // entry's own index never matched a chained entry ("TopicClicked" was not dispatched, 2026-11-15)
-        const unsigned long long home = ret & tbl->unk08;  // src: GUESS (medium)
-        Struct_14117aad0_e* e = (Struct_14117aad0_e*)&((Struct_14117aad0_unk10_el*)(((Struct_14117aad0_tbl_2*)tbl)->unk10))[home];  // src: GUESS (medium)
-        if (!(e->unk00 == -2 || (unsigned long long)e->unk08 != home)) {
-            bool found = false;  // src: GUESS (medium)
-            for (;;) {
-                if ((unsigned long long)e->unk08 == home) {
-                    const unsigned char* p = (const unsigned char*)(((unsigned long long)e->unk10 & ~3ull) + 0xC);  // src: GUESS (medium)
-                    long long diff;  // src: GUESS (medium)
-                    unsigned i = 0;  // src: GUESS (medium)
-                    unsigned c;  // src: GUESS (medium)
-                    do {
-                        c = (unsigned char)methodName[i];
-                        diff = (long long)(int)((unsigned)p[i] - c);
-                        if (diff) break;
-                        ++i;
-                    } while (c);
-                    if (!diff) {
-                        found = true;
-                        break;
-                    }
-                }
-                long long nx = e->unk00;  // src: GUESS (medium)
-                if (nx == -1) break;
-                e = (Struct_14117aad0_e*)&((Struct_14117aad0_unk10_el*)(((Struct_14117aad0_tbl_2*)tbl)->unk10))[(unsigned long long)nx];
+namespace {
+// a GFx value: a managed one holds a reference on its object
+struct HeldValue_14117aad0 {
+    void* objects;
+    unsigned type;
+    void* data;
+    __forceinline bool IsManaged() const { return (type >> 6) & 1; }
+    __forceinline HeldValue_14117aad0(const HeldValue_14117aad0& other) : objects(0), type(other.type), data(other.data) {
+        if (other.IsManaged()) {
+            objects = other.objects;
+            GFxValue_ObjectInterface_ObjectAddRef(objects, (char*)this, (int*)data);
+        }
+    }
+    __forceinline ~HeldValue_14117aad0() {
+        if (IsManaged()) {
+            GFxValue_ObjectInterface_ObjectRelease(objects, (char*)this, (int*)data);
+            objects = 0;
+        }
+    }
+};
+struct CallArgs_14117aad0 {
+    HeldValue_14117aad0 self;
+    void* handler;
+    void* movie;
+    const HeldValue_14117aad0* values;
+    unsigned count;
+    __forceinline CallArgs_14117aad0(HeldValue_14117aad0 value, void* receiver, void* view, const HeldValue_14117aad0* args, unsigned size)
+        : self(value), handler(receiver), movie(view), values(args), count(size) {}
+};
+struct Callback_14117aad0 {
+    void* handler;
+    void (*invoke)(const CallArgs_14117aad0&);
+};
+struct Record_14117aad0 {
+    unsigned long long key;  // string pointer, low bits used as flags
+    Callback_14117aad0 callback;
+};
+struct Entry_14117aad0 {
+    long long next;
+    unsigned long long bucket;
+    Record_14117aad0 record;
+};
+struct Table_14117aad0 {
+    unsigned long long size;
+    unsigned long long mask;
+    Entry_14117aad0 entries[1];
+    // Retail keeps comparing each entry's home index with the HOME index while it follows the chain;
+    // comparing with the entry's own index never matched a chained entry ("TopicClicked" was not dispatched, 2026-11-15)
+    __forceinline long long Find(const char* name, unsigned long long hash) const {
+        const unsigned long long home = hash & mask;
+        long long index = home;
+        const Entry_14117aad0* entry = &entries[index];
+        if (entry->next == -2 || entry->bucket != home)
+            return -1;
+        for (;;) {
+            if (entry->bucket == home) {
+                if (!strcmp((const char*)((entry->record.key & ~3ull) + 0xC), name))
+                    return index;
             }
-            if (found) entry = (Struct_14117aad0_entry*)&e->unk10;
+            index = entry->next;
+            if (index == -1)
+                return -1;
+            entry = &entries[index];
         }
     }
-    Struct_14117aad0_method* method = (Struct_14117aad0_method*)(entry ? (long long*)&entry->unk08 : (long long*)0);  // src: GUESS (medium)
-    if (method) {
-        Val thisCopy;  // src: GUESS (medium)
-        CallRec record;  // src: GUESS (medium)
-        thisCopy.ptr = 0;
-        thisCopy.flags = ((Struct_14117aad0_thisValue*)thisValue)->unk08;
-        thisCopy.data = (int*)((Struct_14117aad0_thisValue*)thisValue)->unk10;
-        if (thisCopy.flags & 0x40) {
-            thisCopy.ptr = *(long long*)thisValue;
-            GFxValue_ObjectInterface_ObjectAddRef((void*)thisCopy.ptr, (char*)&thisCopy, thisCopy.data);
-        }
-        long long methodObj = method->unk00;  // src: GUESS (medium)
-        record.self.ptr = 0;
-        record.self.flags = thisCopy.flags;
-        record.self.data = thisCopy.data;
-        if (thisCopy.flags & 0x40) {
-            record.self.ptr = thisCopy.ptr;
-            GFxValue_ObjectInterface_ObjectAddRef((void*)thisCopy.ptr, (char*)&record.self, thisCopy.data);
-        }
-        record.obj = methodObj;
-        record.a2 = (long long)a2;
-        record.args = (long long)((char*)&((Struct_14117aad0_thisValue*)thisValue)->unk18[0]);
-        record.argc = argCount - 1;
-        if (thisCopy.flags & 0x40) {
-            GFxValue_ObjectInterface_ObjectRelease((void*)thisCopy.ptr, (char*)&thisCopy, thisCopy.data);
-            thisCopy.ptr = 0;
-        }
-        ((void (*)(CallRec*))method->unk08)(&record);
-        ret = record.self.flags >> 6;
-        if (record.self.flags & 0x40) return GFxValue_ObjectInterface_ObjectRelease((void*)record.self.ptr, (char*)&record.self, record.self.data);
+};
+__forceinline Record_14117aad0* Lookup_14117aad0(Table_14117aad0* const* slot, const char* name) {
+    if (*slot) {
+        const unsigned long long hash = Scaleform_String_BernsteinHashFunction(name, strlen(name), 0x1505);
+        const Table_14117aad0* table = *slot;
+        const long long index = table->Find(name, hash);
+        if (index >= 0)
+            return (Record_14117aad0*)&(*slot)->entries[index].record;
     }
-    return ret;  // src: GUESS (low)
+    return 0;
+}
+}
+
+// body: MUDCRAB (skyrim/ui/FxDelegate_117aad0.cpp)
+void FxDelegate::Callback(GFxMovieView* a2, const char* methodName /* src: GUESS (high) */, char* thisValue /* src: GUESS (medium) */, int argCount /* src: GUESS (medium) */) {
+    SKD_FN(14117aad0);
+    Record_14117aad0* record = Lookup_14117aad0((Table_14117aad0* const*)&this->callbacks.unk00, methodName);
+    Callback_14117aad0* callback = record ? &record->callback : 0;
+    if (callback) {
+        const HeldValue_14117aad0* values = (const HeldValue_14117aad0*)thisValue;
+        CallArgs_14117aad0 args(values[0], callback->handler, a2, values + 1, argCount - 1);
+        callback->invoke(args);
+    }
 }
 
 // sub_14117b270  name: FxDelegate::~FxDelegate  // src: COMMONLIB (vtable slot 0x0: virtual ~FxDelegate() = default)

@@ -9,7 +9,7 @@ extern "C" char DAT_141a057b0[];
 extern "C" void* DAT_143267470;
 
 // Closes the queue's handle, resets the global, and frees the object when bit 0 of freeSelf is set.
-extern "C" _A0x8b4a4c54__DeferredUpdate* sub_140bc3c70(_A0x8b4a4c54__DeferredUpdate* self /* src: GUESS (high) */, char freeSelf /* src: GUESS (medium) */) {
+extern "C" _A0x8b4a4c54__DeferredUpdate* sub_140bc3c70(_A0x8b4a4c54__DeferredUpdate* self /* src: GUESS (high) */, unsigned int freeSelf /* src: GUESS (medium) */) {
     CloseHandle(self->unk428);
     g_pDeferredUpdate = 0;
     *(char**)self = BSTMessageQueue_BSTSmartPointer_BSAnimationGraphManager_BSTSmartPointerIntrusiveRe_vftable;

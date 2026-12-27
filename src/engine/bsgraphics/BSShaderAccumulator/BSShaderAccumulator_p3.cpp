@@ -412,65 +412,78 @@ long long BSShaderAccumulator::RenderPostComposite(unsigned passFlags /* src: GU
     return result;
 }
 
+// The render state setters of the shadow state: each marks its bit of the update flags on a change.
+static __forceinline void SetDepthState(int mode) {
+    if (g_BSGraphics_RenderLocalMap_index != mode) {
+        g_BSGraphics_RenderLocalMap_index = mode;
+        if (g_BSWaterShader_SetupGeometry_int != mode)
+            g_BSGraphics_RenderLocalMap_pStateCache |= 4u;
+        else
+            g_BSGraphics_RenderLocalMap_pStateCache &= ~4u;
+    }
+}
+static __forceinline void SetDepthWriteState(int mode) {
+    if (g_BSGraphics_Renderer_Init_07b70_int_2 != mode) {
+        g_BSGraphics_Renderer_Init_07b70_int_2 = mode;
+        g_BSGraphics_RenderLocalMap_pStateCache |= 0x20u;
+    }
+}
+static __forceinline void SetDepthBiasState(int mode) {
+    if (g_BSGraphics_Renderer_Init_07b70_index_2 != mode) {
+        g_BSGraphics_Renderer_Init_07b70_index_2 = mode;
+        g_BSGraphics_RenderLocalMap_pStateCache |= 0x40u;
+    }
+}
+static __forceinline void SetAlphaBlendState(int mode) {
+    if (g_BSGraphics_Renderer_Init_07b70_index_3 != mode) {
+        g_BSGraphics_Renderer_Init_07b70_index_3 = mode;
+        g_BSGraphics_RenderLocalMap_pStateCache |= 0x80u;
+    }
+}
+
 // sub_14151fb80  name: BSShaderAccumulator::RenderBatches  // src: GUESS (confidence: medium) (Called from RenderBatchPass; sets render-state flags, loops over batch renderer using camera positio)
 // Flag-word sync around a float-triple update loop over a1->0x130 (sub_14151fb80).
-__int64 BSShaderAccumulator::RenderBatches_14151fb80(int renderFlags /* src: GUESS (low) */) {
+// body: MUDCRAB (bsshader/BSShaderAccumulator_151fb80.cpp)
+void BSShaderAccumulator::RenderBatches_14151fb80(int renderFlags /* src: GUESS (low) */) {
     SKD_FN(14151fb80);
-    int maskedFlags = renderFlags & 0x108;  // src: GUESS (low)
+    const bool skipDepthWrite = (renderFlags & 0x108) != 0;
     BSBatchRenderer_EndPass(0);
-    int flagWord = (g_BSGraphics_RenderLocalMap_pStateCache);  // src: GUESS (low)
-    if (g_BSGraphics_Renderer_Init_07b70_index_2) {
-        flagWord |= 0x40;
-        g_BSGraphics_Renderer_Init_07b70_index_2 = 0;
-        g_BSGraphics_RenderLocalMap_pStateCache = flagWord;
-    }
-    if (!maskedFlags && g_BSGraphics_Renderer_Init_07b70_int_2 != 1) {
-        flagWord |= 0x20;
-        g_BSGraphics_Renderer_Init_07b70_int_2 = 1;
-        g_BSGraphics_RenderLocalMap_pStateCache = flagWord;
-    }
-    if ((g_BSGraphics_Renderer_Init_07b70_index_3)) {
-        flagWord |= 0x80;
-        g_BSGraphics_Renderer_Init_07b70_index_3 = 0;
-        g_BSGraphics_RenderLocalMap_pStateCache = flagWord;
-    }
-    if ((g_BSGraphics_RenderLocalMap_index) != 3) {
-        g_BSGraphics_RenderLocalMap_index = 3;
-        if ((g_BSWaterShader_SetupGeometry_int) == 3)
-            flagWord &= ~4;
-        else
-            flagWord |= 4;
-        g_BSGraphics_RenderLocalMap_pStateCache = flagWord;
-    }
+
+    SetDepthBiasState(0);
+    if (!skipDepthWrite)
+        SetDepthWriteState(1);
+    SetAlphaBlendState(0);
+    SetDepthState(3);
+
     sub_1415606f0();
-    NiCamera* camera = this->camera;
-    float camPos[3];  // src: GUESS (low)
-    camPos[0] = camera->world.rotate.entry[0][0];
-    camPos[1] = camera->world.rotate.entry[1][0];
-    camPos[2] = camera->world.rotate.entry[2][0];
-    float closestPointBias = *(char*)&this->sortByClosestPoint ? kFloat_1_copy10 : 0.0f;  // src: GUESS (low)
-    float remaining = BSBatchRenderer_GetNextAlphaDepth(this->batchRenderer, camPos, closestPointBias);  // src: GUESS (low)
-    while (remaining > kFloat_NegMax) {
-        this->batchRenderer->RenderAlphaGroup(camPos, closestPointBias, kFloat_NegMax, renderFlags);
-        remaining = BSBatchRenderer_GetNextAlphaDepth(this->batchRenderer, camPos, closestPointBias);
+
+    {
+        float direction[3] = {
+            this->camera->world.rotate.entry[0][0],
+            this->camera->world.rotate.entry[1][0],
+            this->camera->world.rotate.entry[2][0],
+        };
+        const float closestPointBias = *(bool*)&this->sortByClosestPoint ? 1.0f : 0.0f;
+        float depth = BSBatchRenderer_GetNextAlphaDepth(this->batchRenderer, direction, closestPointBias);
+        const float minDepth = -3.402823466e+38f;
+        bool done = false;
+        while (!done) {
+            if (depth > minDepth) {
+                this->batchRenderer->RenderAlphaGroup(direction, closestPointBias, minDepth, renderFlags);
+                depth = BSBatchRenderer_GetNextAlphaDepth(this->batchRenderer, direction, closestPointBias);
+            } else {
+                sub_14155dec0((Struct_14155dec0*)this->batchRenderer->alphaGroup);
+                done = true;
+            }
+        }
     }
-    sub_14155dec0((Struct_14155dec0*)this->batchRenderer->alphaGroup);
-    int flagWord2 = (g_BSGraphics_RenderLocalMap_pStateCache);  // src: GUESS (low)
-    if (g_BSGraphics_Renderer_Init_07b70_index_2) {
-        flagWord2 |= 0x40;
-        g_BSGraphics_Renderer_Init_07b70_index_2 = 0;
-        g_BSGraphics_RenderLocalMap_pStateCache = flagWord2;
-    }
-    if (!maskedFlags && g_BSGraphics_Renderer_Init_07b70_int_2 != 1) {
-        flagWord2 |= 0x20;
-        g_BSGraphics_Renderer_Init_07b70_int_2 = 1;
-        g_BSGraphics_RenderLocalMap_pStateCache = flagWord2;
-    }
-    if ((g_BSGraphics_Renderer_Init_07b70_index_3)) {
-        g_BSGraphics_Renderer_Init_07b70_index_3 = 0;
-        g_BSGraphics_RenderLocalMap_pStateCache = flagWord2 | 0x80;
-    }
-    return BSBatchRenderer_EndPass(0);
+
+    SetDepthBiasState(0);
+    if (!skipDepthWrite)
+        SetDepthWriteState(1);
+    SetAlphaBlendState(0);
+
+    BSBatchRenderer_EndPass(0);
 }
 
 // sub_14151fd60  name: BSShaderAccumulator::RenderDecalGroups  // src: GUESS (confidence: medium) (gated on drawDecals; dispatches geometryGroups[3] and [2] children, called from RenderBatchPass)

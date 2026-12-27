@@ -49,7 +49,7 @@ struct CombatPathBuilder : public IPathBuilder {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CombatPathBuilder* Construct(void** srcRef /* src: GUESS (medium) */, volatile long** counter /* src: GUESS (medium) */);           // sub_1408dec00
-    SKD_METHOD void Destruct();                         // sub_1408decc0
+    __declspec(noinline) void Destruct() throw(...);  // sub_1408decc0
     SKD_METHOD bool UpdatePathState();                  // sub_1408ded50
     SKD_METHOD unsigned char FindCloseEdges(void* query /* src: GUESS (low) */, float scale /* src: GUESS (low) */, Opaque_1408def00_out__p* out__p /* src: GUESS (medium) */); // sub_1408def00
     SKD_METHOD bool HasReachableNavmeshPath(long long startPos /* src: GUESS (low) */, Struct_1408df670* goal /* src: GUESS (low) */); // sub_1408df670

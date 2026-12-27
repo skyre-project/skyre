@@ -47,7 +47,8 @@ extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140
 extern "C" unsigned int* Actor_PlayASound(Actor*, void*, unsigned int, void*, unsigned int, int);  // 1406a1be0
 extern "C" int TelekinesisEffect_ThrowObject(const void* ctx, void* item);  // 1405e6120
 extern "C" void PlayerCharacter_DestroyMouseSprings(void* p);  // 140754110
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
+extern "C" void ActiveEffect_dtor_bccd0(void*) throw(...);  // 1405bccd0
 
 // sub_1405e5c30  name: TelekinesisEffect::Start  // src: COMMONLIB (vtable slot 0x14: void Start() override)
 // sub_1405e5c30: sets self+0xa0 from global config, and if sub_1405e6450() passes, calls sub_1406a1be0 with record 0xb7 and clears self+0xa9.
@@ -94,14 +95,31 @@ void TelekinesisEffect::Finish() {
     return PlayerCharacter_DestroyMouseSprings(g_pPlayer);
 }
 
+namespace {
+struct EffectBase_1405e6050 {
+    unsigned char bytes[0x90];
+    __forceinline ~EffectBase_1405e6050() { ActiveEffect_dtor_bccd0(this); }
+};
+struct HeldRef_1405e6050 {
+    NiRefObject* object;
+    __forceinline ~HeldRef_1405e6050() {
+        NiRefObject* held = object;
+        if (held && _InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)
+            held->DeleteThis();
+    }
+};
+struct Effect_1405e6050 : EffectBase_1405e6050 {
+    HeldRef_1405e6050 target;  // 90
+    static __forceinline void operator delete(void* block) { operator_delete_sized(block, 0xb0); }  // 0xB0 = sizeof(TelekinesisEffect)
+};
+}
+
+// body: MUDCRAB (leaves/BaseRefPtrDeletingDtor.cpp)
 // sub_1405e6050  name: TelekinesisEffect::~TelekinesisEffect  // src: COMMONLIB (vtable slot 0x13: ~TelekinesisEffect() override)
 TelekinesisEffect* TelekinesisEffect::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1405e6050);
-    NiRefObject* refCount = (NiRefObject*)this->unk90;  // src: GUESS (medium) refcounted object in unk90
-    if (refCount && _InterlockedExchangeAdd((volatile long*)&refCount->_refCount, -1) == 1)
-        refCount->DeleteThis();
-    this->Destruct_1405bccd0();
+    ((Effect_1405e6050*)this)->~Effect_1405e6050();
     if (deleteFlags & 1)
-        operator_delete_sized(this, 0xb0);  // 0xB0 = sizeof(TelekinesisEffect), freed on delete
+        Effect_1405e6050::operator delete(this);
     return this;
 }

@@ -255,24 +255,40 @@ struct Struct_140ceafb0_chunk {
 static_assert(sizeof(Struct_140ceafb0_chunk) == 0x20, "Struct_140ceafb0_chunk layout");
 }
 
+namespace {
+// One size class of the allocator (the pools start at +08, 0x48 apart).
+struct SmallBlockPool {
+    void* lists[3];
+    unsigned int blockSize;
+    CRITICAL_SECTION lock;  // 20
+};
+static_assert(sizeof(SmallBlockPool) == 0x48, "SmallBlockPool layout");
+struct SmallBlockPoolLock {
+    CRITICAL_SECTION* section;
+    explicit SmallBlockPoolLock(CRITICAL_SECTION* s) : section(s) { EnterCriticalSection(section); }
+    ~SmallBlockPoolLock() {
+        if (section)
+            LeaveCriticalSection(section);
+    }
+};
+}
+
 // sub_140cea730  name: BSSmallBlockAllocator::BaseAllocate  // src: FO4_PDB (BSSmallBlockAllocator::BaseAllocate, Diaphora partial match (Local affinity, ratio 0.835), agrees with candidate rank 1)
 // sub_140cea730 -- BSSmallBlockAllocator::BaseAllocate(size, alignment, flag): round the request
 // up to a size class (8-byte granularity, <=0x200), lock that bucket's critical section
 // (bucket stride 0x48, CS at bucket-0x20) and allocate from the bucket. 0 for large requests.
 char* BSSmallBlockAllocator::BaseAllocate(size_t size /* src: GUESS (high) */, unsigned align /* src: GUESS (high) */, unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(140cea730);
-    u64 minAlign = 8;  // src: GUESS (medium) (default 8-byte granularity, raised by align)
-    if (align > 8) minAlign = align;
-    unsigned long long cls = (size + minAlign - 1) & (0 - minAlign);  // src: GUESS (medium) (rounded size class)
-    if (cls <= 8) cls = 8;
-    if (cls > 0x200) return 0;
-    char* bucket = (char*)((Struct_140cea730_this_el*)this)[cls >> 3].unk00;  // src: GUESS (medium) (per-size-class bucket)
-    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)(bucket - 0x20);  // src: GUESS (medium) (bucket lock)
-    EnterCriticalSection(cs);
-    char* result = (char*)this->AllocateFromPool((unsigned long long*)(bucket - 0x40), flag);  // src: GUESS (medium) (allocation result)
-    if (cs) {
-        LeaveCriticalSection(cs);
-        return result;
+    const unsigned long long kMinBlock = 8;
+    unsigned long long requested = align;
+    unsigned long long alignment = requested > kMinBlock ? requested : kMinBlock;
+    unsigned long long cls = (size + alignment - 1) & (0 - alignment);  // src: GUESS (medium) (rounded size class)
+    cls = cls <= kMinBlock ? kMinBlock : cls;
+    char* result = 0;
+    if (cls <= 0x200) {
+        SmallBlockPool& pool = ((SmallBlockPool*)pools)[(cls >> 3) - 1];
+        SmallBlockPoolLock guard(&pool.lock);
+        result = (char*)this->AllocateFromPool((unsigned long long*)&pool, flag);
     }
     return result;
 }

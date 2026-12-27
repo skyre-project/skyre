@@ -64,14 +64,17 @@ void* CombatPathRequestOrbit::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (med
         (char*)buf, (const char*)self + 8, 4u, 4u, 0u);
 }
 
+// sub_140637e70 is also given the element size; its body does not read it
+extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* stream, void* dst, unsigned int size, unsigned int elementSize);
+
+// body: MUDCRAB (unmapped/support/Obj8db020.cpp)
 // sub_1408db020  name: CombatPathRequestOrbit::LoadGame  // src: LE_MAP (?LoadGame@CombatPathRequestOrbit@@QAEXPAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1408db020: calls sub_1408ddb60(), then tail-calls sub_140637e70(a2, a1+8, 4).
 void CombatPathRequestOrbit::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (medium) */) {
     SKD_FN(1408db020);
-    CombatPathRequestOrbit* self /* src: GUESS (medium) */ = this;
-    CombatPathRequest_CombatPathingRequestAdapter_LoadGame(self, buffer);
+    CombatPathRequest_CombatPathingRequestAdapter_LoadGame(this, buffer);
     // Reads 4 bytes from the buffer into self+8.
-    buffer->LoadDataEndian(&self->orbitRadius, 4u);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &this->orbitRadius, 4, 4);
 }
 
 // sub_1408daf80  name: CombatPathRequestOrbit::SetupRequest  // src: FO4_PDB (order: between 1408da800 and 1408db060; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 60, here 68)

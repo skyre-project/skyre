@@ -139,7 +139,7 @@ struct bhkListShape : public bhkShapeCollection {
     SKD_METHOD unsigned int ReleaseChildren();          // sub_1410b53c0
     static SKD_METHOD void* Create();                   // sub_1410b49d0
     SKD_METHOD void BuildChildArrays(Struct_1410b5490* out /* src: GUESS (medium) */); // sub_1410b5490
-    static SKD_METHOD bhkListShape* Create_1410b5730(); // sub_1410b5730
+    static __declspec(noinline) bhkListShape* Create_1410b5730() throw(...); // sub_1410b5730
 };
 
 static_assert(sizeof(bhkListShape) == 0x30, "bhkListShape layout");

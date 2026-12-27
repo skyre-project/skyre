@@ -4,12 +4,14 @@
 // to the slot that points at the node); the list is ordered ascending by key, new node goes before the first node with key >= its own.
 
 namespace {
-// Struct_1404e97f0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404e97f0_cur {
-    unsigned char _pad_0[0x50];
-    long long unk50;  // 50
+// Struct_1404e97f0_table: the bucket table; range, pad, then 20 head pointers from +8; src: GUESS (high) layout
+struct Struct_1404e97f0_scan;
+struct Struct_1404e97f0_table {
+    float range;                        // 00
+    unsigned char _pad_4[4];            // 04
+    Struct_1404e97f0_scan* heads[20];   // 08
 };
-static_assert(sizeof(Struct_1404e97f0_cur) == 0x58, "Struct_1404e97f0_cur layout");
+static_assert(sizeof(Struct_1404e97f0_table) == 0xA8, "Struct_1404e97f0_table layout");
 }
 
 namespace {
@@ -18,36 +20,32 @@ struct Struct_1404e97f0_scan {
     float unk00;                        // 00
     float unk04;                        // 04
     unsigned char _pad_8[0x48];
-    long long unk50;                    // 50
-    long long unk58;                    // 58
+    Struct_1404e97f0_scan** unk50;      // 50 back-link to the slot that points at this node
+    Struct_1404e97f0_scan* unk58;       // 58
 };
 static_assert(sizeof(Struct_1404e97f0_scan) == 0x60, "Struct_1404e97f0_scan layout");
 }
-extern "C" void sub_1404e97f0(float* bucketTable /* src: GUESS (medium) */, Struct_1404e97f0_scan* node /* src: GUESS (high) */) {
-    float sortKey = node->unk04 + node->unk00;  // src: GUESS (high) key = node[0] + node[1]
+namespace {
+// GetEnd_1404e97f0: the value the bucket list is ordered by (node[0] + node[1])
+inline float GetEnd_1404e97f0(const Struct_1404e97f0_scan* a_node) { return a_node->unk00 + a_node->unk04; }
+}
+// body: MUDCRAB (unmapped/support/Obj4e97f0_4e97f0.cpp)
+extern "C" void sub_1404e97f0(Struct_1404e97f0_table* table /* src: GUESS (high) */, Struct_1404e97f0_scan* node /* src: GUESS (high) */) {
+    float sortKey = GetEnd_1404e97f0(node);  // src: GUESS (high) key = node[0] + node[1]
     unsigned bucketIdx;  // src: GUESS (high) bucket index in 0..19
-    if (!(sortKey >= *bucketTable))
-        bucketIdx = (unsigned)(long long)((sortKey * 19.0f) / *bucketTable);
-    else
+    if (sortKey >= table->range)
         bucketIdx = 0x13;
-    long long* insertSlot = (long long*)&bucketTable[2 * bucketIdx + 2];  // src: GUESS (medium) slot pointing at the insert position
-    Struct_1404e97f0_cur* cur = (Struct_1404e97f0_cur*)*insertSlot;  // src: GUESS (medium) first node in bucket
-    if (cur) {
-        Struct_1404e97f0_scan* scan = (Struct_1404e97f0_scan*)cur;  // src: GUESS (medium) walking pointer
-        do {
-            cur = (Struct_1404e97f0_cur*)scan;
-            if (scan->unk04 + scan->unk00 >= sortKey)
-                break;
-            cur = (Struct_1404e97f0_cur*)scan->unk58;
-            insertSlot = &scan->unk58;
-            scan = (Struct_1404e97f0_scan*)cur;
-        } while (cur);
-        if (cur) {
-            cur->unk50 = (long long)&node->unk58;
-            cur = (Struct_1404e97f0_cur*)*insertSlot;
-        }
+    else
+        bucketIdx = (unsigned)(long long)((sortKey * 19.0f) / table->range);
+    Struct_1404e97f0_scan** link = &table->heads[bucketIdx];  // src: GUESS (medium) slot pointing at the insert position
+    while (*link) {
+        if (GetEnd_1404e97f0(*link) >= sortKey)
+            break;
+        link = &(*link)->unk58;
     }
-    node->unk58 = (long long)cur;
-    node->unk50 = (long long)insertSlot;
-    *insertSlot = (long long)node;
+    if (*link)
+        (*link)->unk50 = &node->unk58;
+    node->unk58 = *link;
+    node->unk50 = link;
+    *link = node;
 }

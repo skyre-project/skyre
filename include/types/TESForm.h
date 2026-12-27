@@ -270,7 +270,7 @@ struct TESForm : public BaseFormComponent {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long GetGenderedBipedModel(TESObjectREFR* source /* src: GUESS (low) */); // sub_1401df750
-    SKD_METHOD long long* Construct();                  // sub_1401e3020
+    __declspec(noinline) long long* Construct() throw(...);                  // sub_1401e3020
     SKD_METHOD void ForceChange(unsigned flags /* src: GUESS (low) */);                // sub_1401e5680
     SKD_METHOD void* SetFile(TESFile* apFile /* name src: FO4_PDB */); // sub_1401e5b30
     SKD_METHOD void LoadVMData(TESFile* form);          // sub_1401e6640

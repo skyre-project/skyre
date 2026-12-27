@@ -18,14 +18,14 @@ struct Opaque_140a15db0_value;
 extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(BSScript__NF_util__NativeFunctionBase* self);  // 1414aa340
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct Variant;
-extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" unsigned long long sub_1409fdfd0(unsigned long long* self, unsigned int idx, unsigned int tag);
-extern "C" void* sub_141490600(Variant* v);
-extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
-extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
+extern "C" void* InputEvent_QUserEvent_7eed0(void) throw(...);  // 14017eed0
+extern "C" unsigned long long sub_1409fdfd0(unsigned long long* self, unsigned int idx, unsigned int tag) throw(...);
+extern "C" void* sub_141490600(Variant* v) throw(...);
+extern "C" void BSScript_Variable_Cleanup(Variant* v) throw(...);  // 141491a00
+extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src) throw(...);  // 141491b00
 struct Struct_14149c7d0;
-extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, void* b, unsigned idx);  // 14149e860
-extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
+extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, void* b, unsigned idx) throw(...);  // 14149e860
+extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr) throw(...);  // 14149e7f0
 extern "C" long long BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(int* a, void* b);  // 1409fdef0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -49,7 +49,7 @@ struct Guard {
     ~Guard() { BSScript_Variable_Cleanup(reinterpret_cast<Variant*>(this)); }
 };
 }
-extern "C" void* BSScript_TypeTraits_BGSBaseAlias_ExtractFromVariable(void* a, long long b);  // 140a15560
+extern "C" void* BSScript_TypeTraits_BGSBaseAlias_ExtractFromVariable(void* a, long long b) throw(...);  // 140a15560
 extern "C" void dtor_1417ad9c0(void);
 namespace {
 struct Guard_140a15c30 {
@@ -71,9 +71,9 @@ struct Guard_140a15db0 {
     ~Guard_140a15db0() { BSScript_Variable_Cleanup((Variant*)d); }
 };
 }
-extern "C" void* BSScript_TypeTraits_TESForm_ExtractFromVariable(void* a, unsigned long long b);  // 140a391c0
+extern "C" void* BSScript_TypeTraits_TESForm_ExtractFromVariable(void* a, unsigned long long b) throw(...);  // 140a391c0
 typedef unsigned char (*sub_140a5a700_fn)(void*, unsigned, long long, long long, void*);
-extern "C" long long BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(unsigned* self);  // 140a56b20
+extern "C" long long BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(unsigned* self) throw(...);  // 140a56b20
 namespace {
 struct VarTmp {
     unsigned long long d[3];
@@ -238,20 +238,32 @@ static_assert(sizeof(Struct_140a15db0_chain) == 0x3C, "Struct_140a15db0_chain la
 }
 // Opaque_140a15db0_found: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a15db0_found;
+namespace {
+// type word of a script variable: a zeroed qword with the type in the low dword
+struct TypeWord140a15db0 {
+    unsigned long long raw;
+    __forceinline TypeWord140a15db0(unsigned type) {
+        raw = 0;
+        *(unsigned*)&raw = type;
+    }
+};
+}
+
 // sub_140a15db0  name: BSScript::NativeFunction2<BGSBaseAlias,bool,TESObjectREFR *,BSFixedString const &>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
 // sub_140a15db0: resolve a callee chain, invoke fn ptr at a1+0x50, store {5,bool} result via sub_141491b00.
-char NativeFunction2::MarshallAndDispatch_BGSBaseAlias_TESObjectREFRString_ToBool(int* lhs /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, void* outValue /* src: GUESS (medium) */, unsigned long long* chain__p /* src: GUESS (medium) */) {
+// body: MUDCRAB (bsscript/NativeFunction2_a15db0.cpp)
+char NativeFunction2::MarshallAndDispatch_BGSBaseAlias_TESObjectREFRString_ToBool(int* lhs /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, void* outValue /* src: GUESS (medium) */, unsigned long long* chain__p /* src: GUESS (medium) */) throw(...) {
     BSScript__StackFrame* chain = (BSScript__StackFrame*)chain__p;
     SKD_FN(140a15db0);
     unsigned int slot = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)chain->parent, (unsigned long long)(chain));  // src: GUESS (medium)
-    unsigned long long invokeArg = sub_1409fdfd0((unsigned long long*)chain, 0, slot);  // src: GUESS (medium)
+    unsigned long long invokeArg = ((unsigned long long (*)(unsigned long long*, unsigned int, unsigned int, unsigned long long))sub_1409fdfd0)((unsigned long long*)chain, 0, slot, (unsigned long long)ctx);  // src: GUESS (medium)
     Opaque_140a15db0_value* valueRaw;  // src: GUESS (low)
     const BSScript__StackFrame* frame = chain;  // src: SHAPE
-    if ((const unsigned int)frame->size <= 1u) {
-        valueRaw = (Opaque_140a15db0_value*)InputEvent_QUserEvent_7eed0();
-    } else {
+    if ((const unsigned int)frame->size > 1u) {
         Variant* callResult = (Variant*)BSScript_Stack_GetStackFrameVariable((char*)chain->parent, chain, (void*)1, slot);  // src: GUESS (low)
         valueRaw = (Opaque_140a15db0_value*)sub_141490600(callResult);
+    } else {
+        valueRaw = (Opaque_140a15db0_value*)InputEvent_QUserEvent_7eed0();
     }
     Opaque_140a15db0_value* value = valueRaw;  // src: GUESS (low)
     InvokeFn invoke = (InvokeFn)this->stub;  // src: GUESS (medium)
@@ -259,8 +271,9 @@ char NativeFunction2::MarshallAndDispatch_BGSBaseAlias_TESObjectREFRString_ToBoo
     char handled = 0;  // src: GUESS (low)
     if (found) {
         Guard_140a15db0 g;  // src: GUESS (low)
-        g.d[0] = 5;
-        g.d[1] = invoke(ctx, flags, found, invokeArg, value) != 0;
+        bool result = invoke(ctx, flags, found, invokeArg, value) != 0;
+        g.d[0] = TypeWord140a15db0(5).raw;
+        g.d[1] = result;
         BSScript_Variable_Assign((unsigned long long*)outValue, g.d);
         handled = 1;
     }
@@ -298,30 +311,46 @@ NativeFunction2* NativeFunction2::DeletingDtor_TESForm_TESObjectREFRString_ToBoo
     return this;
 }
 
+namespace {
+// type word of a script variable: a zeroed qword with the type in the low dword
+struct ResultPair140a39d80 {
+    unsigned long long d[3];
+    ~ResultPair140a39d80() { BSScript_Variable_Cleanup((Variant*)d); }
+};
+struct TypeWord140a39d80 {
+    unsigned long long raw;
+    __forceinline TypeWord140a39d80(unsigned type) {
+        raw = 0;
+        *(unsigned*)&raw = type;
+    }
+};
+}
+
 // sub_140a39d80  name: BSScript::NativeFunction2<TESForm,bool,TESObjectREFR *,BSFixedString const &>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 123 of 123 other functions with a known name in this slot have it)
 // sub_140a39d80: dispatch via a1+0x50 callback, store {5, result!=0} into a5 via sub_141491b00 / sub_141491a00.
-char NativeFunction2::MarshallAndDispatch_140a39d80(int* key /* src: GUESS (low) */, unsigned long long target /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, unsigned long long outResult /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
+// body: MUDCRAB (bsscript/NativeFunction2_a39d80.cpp)
+char NativeFunction2::MarshallAndDispatch_140a39d80(int* key /* src: GUESS (low) */, unsigned long long target /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, unsigned long long outResult /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) throw(...) {
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a39d80);
     unsigned int slot = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)(frame));  // src: GUESS (medium)
     unsigned long long value = ((unsigned long long (*)(unsigned long long*, unsigned int, unsigned int, unsigned long long))sub_1409fdfd0)((unsigned long long*)frame, 0, slot, target);  // src: GUESS (medium)
     void* extra;  // src: GUESS (low)
-    if (frame->size <= 1u) {
-        extra = InputEvent_QUserEvent_7eed0();
-    } else {
+    if (frame->size > 1u) {
         Variant* frameVar = (Variant*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, (void*)1, slot);  // src: GUESS (low) [retyped frameVar -> Variant: GUESS (confidence: low), read off the code]
         extra = sub_141490600(frameVar);
+    } else {
+        extra = InputEvent_QUserEvent_7eed0();
     }
     // callback lives at (char*)&this->unk50
     unsigned char (*callback)(unsigned long long, unsigned int, void*, unsigned long long, void*) =  // src: GUESS (medium)
         *(unsigned char (**)(unsigned long long, unsigned int, void*, unsigned long long, void*))(&this->stub);
     TESForm* found = (TESForm*)BSScript_TypeTraits_TESForm_ExtractFromVariable(key, target);  // src: GUESS (medium)
     if (found) {
-        unsigned long long resultPair[3];  // src: GUESS (medium)
-        resultPair[0] = 5;
-        resultPair[1] = callback(target, flags, found, value, extra) != 0;
-        BSScript_Variable_Assign((unsigned long long*)outResult, resultPair);
-        BSScript_Variable_Cleanup((Variant*)resultPair);
+        ResultPair140a39d80 pair;  // src: GUESS (medium)
+        bool result = callback(target, flags, found, value, extra) != 0;
+        pair.d[0] = TypeWord140a39d80(5).raw;
+        pair.d[1] = result;
+        BSScript_Variable_Assign((unsigned long long*)outResult, pair.d);
         return 1;
     }
     return 0;
@@ -338,36 +367,45 @@ NativeFunction2* NativeFunction2::DeletingDtor_TESObjectREFR_TESObjectREFRString
     return this;
 }
 
+namespace {
+// type word of a script variable: a zeroed qword with the type in the low dword
+struct TypeWord140a5a700 {
+    unsigned long long raw;
+    __forceinline TypeWord140a5a700(unsigned type) {
+        raw = 0;
+        *(unsigned*)&raw = type;
+    }
+};
+}
+
 // sub_140a5a700  name: BSScript::NativeFunction2<TESObjectREFR,bool,TESObjectREFR *,BSFixedString const &>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_140a5a700: dispatches a[0x38]-indexed variant lookup, invokes a1->0x50 callback, stores result into a5 via Variant copy.
-char NativeFunction2::MarshallAndDispatch_TESObjectREFR_TESObjectREFRString_ToBool(int* srcHandle /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) {
+// body: MUDCRAB (bsscript/NativeFunction2_a5a700.cpp)
+char NativeFunction2::MarshallAndDispatch_TESObjectREFR_TESObjectREFRString_ToBool(int* srcHandle /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned long long* result /* src: GUESS (medium) */, unsigned long long* frame__p /* src: GUESS (medium) */) throw(...) {
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a5a700);
     unsigned varIndex = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);  // src: GUESS (medium)
-    unsigned argCount = frame->size;  // src: GUESS (medium)
-    unsigned long long callResult = 0;  // src: GUESS (low)
     long long selfObj;  // src: GUESS (low)
-    if (argCount) {
+    if (frame->size > 0u) {
         long long slotVar = BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, nullptr, varIndex);  // src: GUESS (low)
-        selfObj = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable((unsigned*)slotVar);
-        argCount = frame->size;
+        selfObj = ((long long (*)(unsigned*, void*))BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable)((unsigned*)slotVar, ctx);
     } else {
         selfObj = 0;
     }
     void* argVar;  // src: GUESS (low)
-    if (argCount <= 1) {
-        argVar = InputEvent_QUserEvent_7eed0();
-    } else {
+    if (frame->size > 1u) {
         Variant* slotVar2 = (Variant*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, (void*)1, varIndex);  // src: GUESS (low) [retyped slotVar2 -> Variant: GUESS (confidence: low), read off the code]
         argVar = sub_141490600(slotVar2);
+    } else {
+        argVar = InputEvent_QUserEvent_7eed0();
     }
     sub_140a5a700_fn callback = (sub_140a5a700_fn)this->stub;  // src: GUESS (medium)
-    long long targetObj = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable((unsigned*)srcHandle);  // src: GUESS (low)
+    long long targetObj = ((long long (*)(unsigned*, void*))BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable)((unsigned*)srcHandle, ctx);  // src: GUESS (low)
     if (targetObj) {
         VarTmp tmp;  // src: GUESS (low)
-        tmp.d[0] = 5;
-        callResult = (unsigned char)(callback(ctx, flags, targetObj, selfObj, argVar) != 0);
-        tmp.d[1] = callResult;
+        bool isSet = callback(ctx, flags, targetObj, selfObj, argVar) != 0;
+        tmp.d[0] = TypeWord140a5a700(5).raw;
+        tmp.d[1] = isSet;
         BSScript_Variable_Assign(result, tmp.d);
         return 1;
     }

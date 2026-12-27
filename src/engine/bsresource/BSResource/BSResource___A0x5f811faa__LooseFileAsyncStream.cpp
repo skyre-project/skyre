@@ -71,14 +71,14 @@ struct Child {
 extern "C" void BSSystemFile_dtor(void* tmp);  // 140ebfdc0
 namespace {
 struct Tmp {
-    char d[32];
+    char d[16];
     Tmp() {}
     ~Tmp() { BSSystemFile_dtor(d); }
 };
 }
 #pragma warning(disable : 4190)
-extern "C" Tmp BSSystemFile_ctor_c0190();  // 140ec0190
-extern "C" void BSSystemFile_assign(void* target, const Tmp& tmp);  // 140ec01e0
+extern "C" Tmp BSSystemFile_ctor_c0190() throw(...);  // 140ec0190
+extern "C" void BSSystemFile_assign(void* target, const Tmp& tmp) throw(...);  // 140ec01e0
 extern "C" int BSResource_LooseFileStreamBase_OpenFile(void* self /* src: GUESS (medium) */, unsigned char flags /* src: GUESS (medium) */, unsigned char begin /* src: GUESS (medium) */);  // 140ed6b20
 extern "C" long long LooseFileStream_ReadCacheBlock(void* sub, unsigned long long a2, unsigned long long a3,
                                                     unsigned long long a4, void* primary, int field18);
@@ -130,6 +130,7 @@ long long* BSResource___A0x5f811faa__LooseFileAsyncStream::CreateAsyncChild(void
 // sub_140ed5c80 -- (secondary-vtable method; this = object base) Release: drop the intrusive refcount at +0x60
 // (xadd -1); when it reaches zero, build a temporary object via sub_140ec0190 (returned by value, destroyed with
 // sub_140ebfdc0 at the end of the full expression) and hand it to sub_140ec01e0(this-0x10, tmp).
+// body: MUDCRAB (bssystem/LooseFileAsyncStream_ed5c80.cpp)
 void BSResource___A0x5f811faa__LooseFileAsyncStream::ReleaseSecondary() {
     SKD_FN(140ed5c80);
     // Atomic decrement of the refcount at +0x60; only the thread that sees 1 -> 0 proceeds.

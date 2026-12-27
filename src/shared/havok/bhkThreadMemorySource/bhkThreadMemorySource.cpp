@@ -50,10 +50,10 @@ struct Opaque_1410e2160_ptr;
 
 // Opaque_1410e2160_rowBase: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410e2160_rowBase;
-extern "C" void hkMemoryAllocator_dtor_aa700(void** a);  // 140aaa700
-extern "C" void MemoryManager_SetExternalHavokAllocator(char* a, unsigned long long b);  // 140cdd660
-extern "C" unsigned long long MemoryManager_QExternalHavokAllocator(char* a);  // 140cdd6a0
-extern "C" void IMemoryHeap_dtor_ebe10(void** a);  // 140cebe10
+extern "C" void hkMemoryAllocator_dtor_aa700(void** a) noexcept;  // 140aaa700
+extern "C" void MemoryManager_SetExternalHavokAllocator(char* a, unsigned long long b) throw(...);  // 140cdd660
+extern "C" unsigned long long MemoryManager_QExternalHavokAllocator(char* a) throw(...);  // 140cdd6a0
+extern "C" void IMemoryHeap_dtor_ebe10(void** a) throw(...);  // 140cebe10
 extern "C" char DAT_141a96e60[];
 extern "C" char DAT_141a96ec0[];
 extern "C" int DAT_14369ac98;
@@ -116,7 +116,7 @@ struct ScopeGuard {
 
 // sub_1410e1a10  name: bhkThreadMemorySource::~bhkThreadMemorySource  // src: GUESS (confidence: high) (resets vptrs, releases MM slot, VirtualFree, DeleteCriticalSection, then base-class tail call)
 // sub_1410e1a10: bhkThreadMemorySource dtor body (vptr setup, MM slot release, VirtualFree, DeleteCriticalSection, base tail-call)
-void bhkThreadMemorySource::Destruct() {
+void bhkThreadMemorySource::Destruct() noexcept {
     SKD_FN(1410e1a10);
     (*(void**)this) = bhkThreadMemorySource_vftable;
     void** memoryHeapVptr = &(*(void**)&static_cast<IMemoryHeap&>(*this));  // src: GUESS (medium) address of the IMemoryHeap vptr slot

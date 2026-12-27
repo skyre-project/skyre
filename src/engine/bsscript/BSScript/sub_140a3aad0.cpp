@@ -1,38 +1,42 @@
 // name: BSScript::TypeTraits<TESImageSpaceModifier *>::ExtractFromVariable  // src: LE_MAP (matched by hand, confidence: high: body, callers, RTTI of the calling NativeFunction classes; BSScript::TypeTraits<TESImageSpaceModifier *>::ExtractFromVariable: gets the object behind a script variable with the form type 0x5a; the native functions with this type use it)
-#include "types/BSScript__Object.h"
+#include "types/BSScript__IObjectHandlePolicy.h"
 #include "types/SkyrimScript__HandlePolicy.h"
-#include <windows.h>
+#include "types/TESImageSpaceModifier.h"
+#include "types/BSScript__Object.h"
 #include "global_names.h"  // global names
-struct Opaque_140a3aad0_firstHandle;
-struct Opaque_140a3aad0_secondHandle;
-
 extern "C" unsigned int* sub_141490780(void* p);
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
 
-// sub_140a3aad0: classify *a1, resolve two handles, dispatch via global object vtable
-extern "C" long long sub_140a3aad0(int* a1) {
-    int typeTag = *a1;  // src: GUESS (medium)
-    if ((unsigned)typeTag >= 0x10) {
-        bool needsHandle = (unsigned)(typeTag - 0xB) <= 4 || (*(char*)a1 & 1) != 0;  // src: GUESS (low)
-        typeTag = 1;
-        if (needsHandle)
-            typeTag = 0xB;
+// the type word of a script value: a raw type below 0x10, else a class pointer (low bit set: an array of that class)
+struct ScriptTypeInfo {
+    union {
+        unsigned int type;
+        unsigned __int64 raw;
+    };
+    bool IsBuiltinArray() const { return type - 0xB <= 4; }
+    bool IsObjectArray() const { return type >= 0x10 && (raw & 1) != 0; }
+    bool IsArray() const { return IsBuiltinArray() || IsObjectArray(); }
+    unsigned int GetRawType() const {
+        if (type < 0x10)
+            return type;
+        return IsArray() ? 0xB : 1;
     }
-    if (typeTag != 1)
-        return 0;
-    BSScript__Object* firstObj = (BSScript__Object*)*(char**)sub_141490780(a1);  // src: GUESS (medium)
-    if (!firstObj)
-        return 0;
-    SkyrimScript__HandlePolicy* vm = BSScript_Object_pHandlePolicy;  // src: GUESS (medium)
-    Opaque_140a3aad0_firstHandle* firstHandle = (Opaque_140a3aad0_firstHandle*)(firstObj->GetHandle());  // src: GUESS (medium)
-    if (vm->HandleIsType(0x5a, (uint64_t)firstHandle)) {
-        BSScript__Object* secondObj = (BSScript__Object*)*(char**)sub_141490780(a1);  // src: GUESS (medium)
-        if (secondObj) {
-            Opaque_140a3aad0_secondHandle* secondHandle = (Opaque_140a3aad0_secondHandle*)(secondObj->GetHandle());  // src: GUESS (medium)
-            if (BSScript_Object_pHandlePolicy->IsHandleLoaded((uint64_t)secondHandle)) {
-                return (long long)BSScript_Object_pHandlePolicy->GetObjectForHandle(0x5a, (uint64_t)secondHandle);
+};
+
+// body: MUDCRAB (bsscript/TESImageSpaceModifier_a3aad0.cpp)
+extern "C" TESImageSpaceModifier* sub_140a3aad0(int* variant /* src: GUESS (medium) */) {
+    BSScript__IObjectHandlePolicy*& policy = *(BSScript__IObjectHandlePolicy**)&BSScript_Object_pHandlePolicy;
+    TESImageSpaceModifier* result = 0;
+    if (((ScriptTypeInfo*)variant)->GetRawType() == 1) {
+        BSScript__Object* object = *(BSScript__Object**)sub_141490780(variant);  // src: GUESS (medium)
+        if (object && policy->HandleIsType(0x5a, (uint64_t)object->GetHandle())) {
+            BSScript__Object* held = *(BSScript__Object**)sub_141490780(variant);  // src: GUESS (medium)
+            if (held) {
+                uint64_t handle = (uint64_t)held->GetHandle();
+                if (policy->IsHandleLoaded(handle))
+                    result = (TESImageSpaceModifier*)policy->GetObjectForHandle(0x5a, handle);
             }
         }
     }
-    return 0;
+    return result;
 }

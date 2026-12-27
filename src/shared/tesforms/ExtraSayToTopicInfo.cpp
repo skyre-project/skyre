@@ -11,7 +11,7 @@ extern "C" unsigned DAT_1420cc2f0;
 extern "C" unsigned char DAT_1420cc2f4;
 extern "C" unsigned DAT_1420cc2f8;
 extern "C" void sub_1405ece60(void* a, void* b);
-extern "C" void DialogueItem_SetExtraData(DialogueItem* a);  // 1405ece70
+extern "C" void DialogueItem_SetExtraData(DialogueItem* a) throw(...);  // 1405ece70
 extern "C" char DAT_1417ed570[];
 extern "C" char DAT_1417e5f20[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -72,17 +72,30 @@ void** ExtraSayToTopicInfo::Destruct() {
     return (void**)BSExtraData_vftable;
 }
 
+namespace {
+struct ExtraDataBase14018fa50 {
+    void* vtbl;
+    ~ExtraDataBase14018fa50() { vtbl = BSExtraData_vftable; }
+};
+struct SayToTopicInfo14018fa50 : ExtraDataBase14018fa50 {
+    unsigned char unk08[0x30];
+    DialogueItem* item;
+    ~SayToTopicInfo14018fa50() {
+        vtbl = ExtraSayToTopicInfo_vftable;
+        // release the owned item before the vtable is reset
+        if (item)
+            ((void (*)(DialogueItem*, void*))DialogueItem_SetExtraData)(item, this);
+        item = 0;
+    }
+};
+}
+
 // sub_14018fa50  name: ExtraSayToTopicInfo::~ExtraSayToTopicInfo  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraSayToTopicInfo())
 // sub_14018fa50: scalar deleting dtor for ExtraSayToTopicInfo (size 0x40); frees when flag&1.
-ExtraSayToTopicInfo* ExtraSayToTopicInfo::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj18fa50.cpp)
+ExtraSayToTopicInfo* ExtraSayToTopicInfo::DeletingDtor(unsigned int flag /* src: GUESS (medium) */) noexcept {
     SKD_FN(14018fa50);
-    (*(void**)this) = ExtraSayToTopicInfo_vftable;
-    DialogueItem* item = this->item;
-    // release the owned item before the vtable is reset
-    if (item)
-        ((void (*)(DialogueItem*, ExtraSayToTopicInfo*))DialogueItem_SetExtraData)(item, this);
-    this->item = 0;
-    (*(void**)this) = BSExtraData_vftable;
+    ((SayToTopicInfo14018fa50*)this)->~SayToTopicInfo14018fa50();
     if ((flag & 1) != 0)
         operator_delete_sized(this, 0x40);
     return this;

@@ -151,29 +151,28 @@ void BGSProcedureBase__ParameterArray::SetIndexMode(Struct_14044bcd0* ctx /* src
 }
 
 // sub_14045c5b0  name: BGSProcedureBase::ParameterArray::SetParam  // src: FO4_PDB (BGSProcedureBase::ParameterArray::SetParam, exact hash of the masked bytes, unique on both sides)
+// body: MUDCRAB (unmapped/support/Obj45c5b0.cpp)
 long long BGSProcedureBase__ParameterArray::SetParam(unsigned int index /* src: GUESS (medium) */, long long value /* src: GUESS (medium) */) {
     SKD_FN(14045c5b0);
     Struct_14045c5b0_self* self /* src: GUESS (medium) */ = (Struct_14045c5b0_self*)this;
-    s64 index64 = index;  // src: GUESS (medium)
     // dword at +0x10 is the element count; grow when index is not below it
     if (self->unk10 <= index)
-        ((bool (*)(void* self, unsigned int newCount))BSTArray_SetSize)(self, index + 1);
+        BSTArray_SetSize(self, index + 1);
     long long data = self->unk00;  // src: GUESS (medium)
-    *(long long*)(self->unk00 + 8 * index64) = value;
+    ((long long*)self->unk00)[index] = value;
     return data;  // src: GUESS (low)
 }
 
 // sub_14045c600  name: BGSProcedureBase::ParameterArray::SetParamByUID  // src: FO4_PDB (BGSProcedureBase::ParameterArray::SetParamByUID, exact hash of the masked bytes, unique on both sides)
-long long BGSProcedureBase__ParameterArray::SetParamByUID(unsigned int index /* src: GUESS (medium) */, char value /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj45c600.cpp)
+long long BGSProcedureBase__ParameterArray::SetParamByUID(unsigned int index /* src: GUESS (medium) */, unsigned char value /* src: GUESS (medium) */) {
     SKD_FN(14045c600);
     Struct_14045c600_buffer* buffer /* src: GUESS (medium) */ = (Struct_14045c600_buffer*)this;
-    u64 slot = index;  // src: GUESS (medium)
-    long long base;  // src: GUESS (medium)
     // grow the array when the index is at or past the stored count (uint at +16)
     if (buffer->unk10 <= index)
-        ((bool (*)(void*, unsigned int))BSTArray_SetSize)(buffer, index + 1);
-    base = buffer->unk00;
-    *(char*)(base + slot * 8) = value;
+        BSTArray_SetSize(buffer, index + 1);
+    long long base = buffer->unk00;  // src: GUESS (low)
+    ((unsigned char*)base)[8ull * index] = value;
     return base;  // src: GUESS (low)
 }
 

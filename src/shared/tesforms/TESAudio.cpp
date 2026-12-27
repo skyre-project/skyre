@@ -567,7 +567,7 @@ static_assert(sizeof(Struct_1405e9e30_item) == 0x28, "Struct_1405e9e30_item layo
 struct Opaque_1405e9e30_item;
 extern "C" BSMusicManager* DAT_1431a57a0;
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
-extern "C" long long BGSPlayerMusicChanger_Revert(BGSPlayerMusicChanger*);  // 1407375e0
+extern "C" void BGSPlayerMusicChanger_Revert(BGSPlayerMusicChanger*);  // 1407375e0
 
 // sub_1405e8840  name: TESAudio::CategorizeVoice  // src: FO4_PDB (?CategorizeVoice@TESAudio@@YAXAEAVTESObjectREFR@@AEAVBSSoundHandle@@PEAVBGSScene@@PEAVTESTopic@@PEBVBGSSoundOutput@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // static
@@ -1144,7 +1144,7 @@ long long TESAudio::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (high) 
 // sub_1405e9e30  name: TESAudio::Revert  // src: FO4_PDB (?Revert@TESAudio@@YAXPEAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 11.1)
 // Clears/releases two global tables (per-entry callbacks and a vtable-dispatched list), then tail-calls sub_1407375e0.
 // static
-long long TESAudio::Revert() {
+void TESAudio::Revert() {
     SKD_FN(1405e9e30);
     int remaining;  // src: GUESS (low) loop counter over entries
     char* entry;  // src: GUESS (medium) current 0x18-byte table entry
@@ -1204,5 +1204,5 @@ long long TESAudio::Revert() {
         table->currentTypesSize = 0;
     }
     BGSPlayerMusicChanger* musicChanger = (BGSPlayerMusicChanger*)BGSPlayerMusicChanger::GetSingleton();  // src: GUESS (medium) BGSPlayerMusicChanger singleton, passed to StopCurrentTrack
-    return BGSPlayerMusicChanger_Revert(musicChanger);
+    BGSPlayerMusicChanger_Revert(musicChanger);
 }

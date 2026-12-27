@@ -32,7 +32,7 @@ struct Struct_1414a3170_dstBytes {
 };
 static_assert(sizeof(Struct_1414a3170_dstBytes) == 0x10, "Struct_1414a3170_dstBytes layout");
 }
-extern "C" __int64 BSScript_ByteCode_Argument_ReleaseBitStream(__int64* cursorState /* src: GUESS (low) */, unsigned int lo /* src: GUESS (low) */, unsigned int hi /* src: GUESS (low) */);  // 1414a2730
+extern "C" void BSScript_ByteCode_Argument_ReleaseBitStream(__int64* cursorState /* src: GUESS (low) */, unsigned int lo /* src: GUESS (low) */, unsigned int hi /* src: GUESS (low) */);  // 1414a2730
 extern "C" bool BSScript_ByteCode_PackedInstructionStream_ScanInstruction(BSScript__ByteCode__PackedInstructionStream* self, long long* st, void* fn);  // 1414a37d0
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;

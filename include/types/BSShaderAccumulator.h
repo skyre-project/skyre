@@ -166,7 +166,7 @@ struct BSShaderAccumulator : public NiAlphaAccumulator {
     SKD_METHOD long long sub_14151ee60(unsigned int value /* src: GUESS (low) */); // sub_14151ee60
     SKD_METHOD void RenderBatches(unsigned int renderFlags /* src: GUESS (medium) */); // sub_14151ef40
     SKD_METHOD long long RenderPostComposite(unsigned passFlags /* src: GUESS (medium) */); // sub_14151f540
-    SKD_METHOD __int64 RenderBatches_14151fb80(int renderFlags /* src: GUESS (low) */); // sub_14151fb80
+    SKD_METHOD void RenderBatches_14151fb80(int renderFlags /* src: GUESS (low) */); // sub_14151fb80
     SKD_METHOD void RenderDecalGroups(unsigned int flags /* src: GUESS (low) */); // sub_14151fd60
     SKD_METHOD void RenderDecalPass(unsigned int flags /* src: GUESS (medium) */); // sub_14151ff00
     SKD_METHOD void RenderBatchPass(unsigned renderFlags /* src: GUESS (medium) */); // sub_1415200d0

@@ -138,7 +138,7 @@ struct NiBSplineCompFloatInterpolator : public NiBSplineFloatInterpolator {
     SKD_METHOD bool ResolveSplineChannel(NiStream* value /* src: GUESS (low) (forwarded unchanged to sub_140f7a500) */); // sub_140f78d70
     SKD_METHOD NiBSplineCompFloatInterpolator* Construct_140f78f20(NiObject* pkData /* name src: FO4_PDB */, int kFloatCPHandle /* name src: FO4_PDB */, NiObject* pkBasisData /* name src: FO4_PDB */); // sub_140f78f20
     SKD_METHOD NiBSplineCompFloatInterpolator* Construct_140f78f60(float baseArg /* src: GUESS (low) */); // sub_140f78f60
-    SKD_METHOD unsigned int Update(float time /* src: GUESS (high) */, void* unkArg3 /* src: GUESS (low) */, int* outValue /* src: GUESS (medium) */); // sub_140f78fa0
+    SKD_METHOD bool Update(float time /* src: GUESS (high) */, void* unkArg3 /* src: GUESS (low) */, int* outValue /* src: GUESS (medium) */); // sub_140f78fa0
     SKD_METHOD NiBSplineCompFloatInterpolator* DeletingDtor(unsigned int a2);       // sub_140f791a0
     SKD_METHOD unsigned int CopyMembers(NiBSplineCompFloatInterpolator* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */); // sub_140f78cc0
     static SKD_METHOD NiBSplineCompFloatInterpolator* CreateObject(); // sub_140f78e50

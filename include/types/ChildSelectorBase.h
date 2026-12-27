@@ -8,5 +8,5 @@
 
 struct CombatBehaviorTreeNodeObjectBase;  // classhdr: method type
 struct ChildSelectorBase {
-    static SKD_METHOD unsigned int ValidateChildren(CombatBehaviorTreeNodeObjectBase* list /* src: GUESS (low) */, unsigned long long* expected /* src: GUESS (medium) */); // sub_14086fa60
+    static SKD_METHOD bool ValidateChildren(CombatBehaviorTreeNodeObjectBase* list /* src: GUESS (low) */, unsigned long long* expected /* src: GUESS (medium) */); // sub_14086fa60
 };

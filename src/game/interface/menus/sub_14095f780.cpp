@@ -9,20 +9,20 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 
+extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+
 namespace {
+// holds the previous memory context tag for the scope
 struct TagScope {
-    unsigned* p;
-    unsigned old;
-    TagScope(unsigned* p_, unsigned v) : p(p_), old(*p_) { *p = v; }
-    ~TagScope() { *p = old; }
+    unsigned int old;
+    __forceinline explicit TagScope(unsigned int tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
 };
 }
 
-extern "C" void sub_14095f780() {
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) index into the per-thread block table
-    char** tlsBlocks = (char**)__readgsqword(0x58);  // src: GUESS (medium) TEB ThreadLocalStoragePointer
-    char* tlsBlock = tlsBlocks[tlsIndex];  // src: GUESS (medium) this thread's block
-    TagScope scope((unsigned*)(tlsBlock + 0x768), 0x46);
+// body: MUDCRAB (unmapped/support/FreeFunction_95f780.cpp)
+extern "C" void sub_14095f780(void* /*unused*/) throw(...) {
+    TagScope scope(0x46);
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->bookMenu, 3, 0);
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->inventoryMenu, 3, 0);
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->magicMenu, 3, 0);

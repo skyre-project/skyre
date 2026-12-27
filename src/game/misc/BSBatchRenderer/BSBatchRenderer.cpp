@@ -664,7 +664,7 @@ extern "C" void BSBatchRenderer_Draw(BSRenderPass* a);  // 14155f050
 namespace {
 typedef void* (*FnCallback)(void*, void*);
 }
-extern "C" void* BSSimpleList_ClearWithCallback(char* a1, FnCallback a2, void* a3);  // 1402166e0
+extern "C" void* BSSimpleList_ClearWithCallback(char* a1, FnCallback a2, void* a3) throw(...);  // 1402166e0
 namespace {
 struct ListNode_141561200 {
     void* data;
@@ -1633,7 +1633,7 @@ long long BSBatchRenderer::RenderPassImmediately_Skinned(BSRenderPass* ctx /* sr
 
 // sub_141561200  name: BSBatchRenderer::KillSDM  // src: FO4_PDB (?KillSDM@BSBatchRenderer@@SAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.4, gap 9.2)
 // static
-void BSBatchRenderer::KillSDM() {
+void BSBatchRenderer::KillSDM() throw(...) {
     SKD_FN(141561200);
     ListHeader* list = (ListHeader*)(*(void**)&g_BSBatchRenderer_GeometryGroup_Render_data);  // src: GUESS (medium) global list header
     if (list) {

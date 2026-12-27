@@ -116,9 +116,9 @@ struct bhkRagdollConstraint : public bhkConstraint {
     SKD_METHOD void** Destruct();                       // sub_1410b9800
     SKD_METHOD bhkRagdollConstraint* Create(void* arg /* src: GUESS (medium) */); // sub_1410b9910
     SKD_METHOD __int64 GetOrCreateCinfo(bool* outWasNull /* src: GUESS (medium) */); // sub_1410b9a10
-    SKD_METHOD void ReleaseSerializable(char flag /* src: GUESS (medium) */); // sub_1410b9b00
+    __declspec(noinline) void ReleaseSerializable(char flag /* src: GUESS (medium) */) throw(...); // sub_1410b9b00
     static SKD_METHOD bhkRagdollConstraint* Create_1410b9840(); // sub_1410b9840
-    static SKD_METHOD bhkRagdollConstraint* Create_1410b9bc0(); // sub_1410b9bc0
+    static __declspec(noinline) bhkRagdollConstraint* Create_1410b9bc0() throw(...); // sub_1410b9bc0
 };
 
 static_assert(sizeof(bhkRagdollConstraint) == 0x20, "bhkRagdollConstraint layout");

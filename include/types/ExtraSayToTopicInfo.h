@@ -47,7 +47,7 @@ struct ExtraSayToTopicInfo : public BSExtraData {
     SKD_METHOD ExtraSayToTopicInfo* Construct_140186e30(); // sub_140186e30
     SKD_METHOD void* Construct_140186e70(long long owner /* src: GUESS (low) */);   // sub_140186e70
     SKD_METHOD void** Destruct();                       // sub_140186f00
-    SKD_METHOD ExtraSayToTopicInfo* DeletingDtor(unsigned int flag /* src: GUESS (medium) */);       // sub_14018fa50
+    __declspec(noinline) ExtraSayToTopicInfo* DeletingDtor(unsigned int flag /* src: GUESS (medium) */) noexcept;       // sub_14018fa50
 };
 
 static_assert(sizeof(ExtraSayToTopicInfo) == 0x40, "ExtraSayToTopicInfo layout");

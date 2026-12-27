@@ -28,7 +28,7 @@ struct SkyrimScript___A0xc56ccd02__CastFunctor {
     SKD_METHOD unsigned long long* Execute(unsigned long long* result /* src: GUESS (medium) out value written back to caller */); // sub_140a329d0
     SKD_METHOD unsigned int IsValidFor(SaveStorageWrapper* target /* src: GUESS (medium) */); // sub_140a32c80
     SKD_METHOD unsigned int Load(void** stream /* src: GUESS (low) */); // sub_140a32d70
-    SKD_METHOD SkyrimScript___A0xc56ccd02__CastFunctor* Destruct_140a33630(char flags /* src: GUESS (medium) */); // sub_140a33630
+    SKD_METHOD SkyrimScript___A0xc56ccd02__CastFunctor* Destruct_140a33630(unsigned int flags /* src: GUESS (medium) */); // sub_140a33630
 };
 
 static_assert(sizeof(SkyrimScript___A0xc56ccd02__CastFunctor) == 0x30, "SkyrimScript___A0xc56ccd02__CastFunctor layout");

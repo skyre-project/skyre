@@ -21,6 +21,14 @@ __forceinline bool TryAcq(volatile long* l) {
 extern "C" char DAT_141b29888[];
 extern "C" char DAT_141b29938[];
 
+// The lock word at +0x08 lets one thread at a time into the virtual call.
+static __forceinline bool TryLockQueue(BSTCommonMessageQueue* queue) {
+    return _InterlockedCompareExchange((volatile long*)&queue->lock, 1, 0) == 0;
+}
+static __forceinline void UnlockQueue(BSTCommonMessageQueue* queue) {
+    _InterlockedCompareExchange((volatile long*)&queue->lock, 0, 1);
+}
+
 // sub_14062dca0  name: BSTCommonMessageQueue::~BSTCommonMessageQueue  // src: GUESS (confidence: medium) (sets vtable, then frees 0x10-byte object when flags bit 0 set; deleting-dtor pattern)
 BSTCommonMessageQueue* BSTCommonMessageQueue::DeletingDtor_Request(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14062dca0);
@@ -31,58 +39,79 @@ BSTCommonMessageQueue* BSTCommonMessageQueue::DeletingDtor_Request(unsigned int 
 }
 
 // sub_14062f770  name: BSTCommonMessageQueue<BSTSmartPointer<bgs::saveload::Request,BSTSmartPointerIntrusiveRefCount> >::Pop  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x3 of BSTMessageQueue<BSTSmartPointer<bgs::saveload::Request,BSTSmartPointerIntrusiveRefCount> >; the name our header has for it from CommonLib)
-unsigned __int64 BSTCommonMessageQueue::Pop_Request(void* out) {
+// body: MUDCRAB (unmapped/support/Guarded62f770.cpp)
+bool BSTCommonMessageQueue::Pop_Request(void* out) {
     SKD_FN(14062f770);  // out (rdx) passes through to PopInternal: retail never loads rdx
-    volatile long* lock = (volatile long*)&this->lock;  // src: GUESS (high) (spin lock word at +8)
-    while (_InterlockedCompareExchange(lock, 1, 0)) {
-    }
+    bool locked = false;
+    while (!locked)
+        locked = TryLockQueue(this);
     _mm_mfence();
-    bool r = this->PopInternal(out);  // src: GUESS (high) (slot 006 via vtable +0x30)
+    bool result = this->PopInternal(out);
     _mm_mfence();
-    _InterlockedCompareExchange(lock, 0, 1);
-    return r;
+    UnlockQueue(this);
+    return result;
 }
 
 // sub_14062f7c0  name: BSTCommonMessageQueue<BSTSmartPointer<bgs::saveload::Request,BSTSmartPointerIntrusiveRefCount> >::Push  // src: GUESS (confidence: medium) (by vtable slot: slot 0x1 of BSTMessageQueue<BSTSmartPointer<bgs::saveload::Request,BSTSmartPointerIntrusiveRefCount> >; the other instances of BSTCommonMessageQueue have it in this slot in LE, all with 7 slots)
 // sub_14062f7c0: spin-lock acquire on this+8, call vtable[+0x28](this) under mfence, release, return its bool result.
-unsigned int BSTCommonMessageQueue::ProcessMessage(void* msg /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Guarded62f7c0.cpp)
+bool BSTCommonMessageQueue::ProcessMessage(void* msg /* src: GUESS (medium) */) {
     SKD_FN(14062f7c0);  // the message (rdx) passes through to the vfunc: retail never loads rdx
-    volatile long* lk = (volatile long*)&this->lock;  // src: GUESS (high) spin-lock word at this+8
-    while (_InterlockedCompareExchange(lk, 1, 0)) {
-    }
+    bool locked = false;
+    while (!locked)
+        locked = TryLockQueue(this);
     _mm_mfence();
-    bool r = this->PushInternal(msg);  // src: GUESS (low) vfunc result
+    bool result = this->PushInternal(msg);
     _mm_mfence();
-    _InterlockedCompareExchange(lk, 0, 1);
-    return (unsigned int)(bool)(r);
+    UnlockQueue(this);
+    return result;
 }
 
 // sub_1406308e0  name: BSTCommonMessageQueue<BSTSmartPointer<bgs::saveload::Request,BSTSmartPointerIntrusiveRefCount> >::TryPop  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x4 of BSTMessageQueue<BSTSmartPointer<bgs::saveload::Request,BSTSmartPointerIntrusiveRefCount> >; the name our header has for it from CommonLib)
-unsigned int BSTCommonMessageQueue::TryPop_Request(void* msg /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Guarded6308e0.cpp)
+bool BSTCommonMessageQueue::TryPop_Request(void* msg /* src: GUESS (medium) */) {
     SKD_FN(1406308e0);  // msg (rdx) passes through to the vfunc: retail never loads rdx
-    bool handlerResult;  // src: GUESS (low)
-    if (_InterlockedCompareExchange((volatile long*)&this->lock, 1, 0))
-        return 0;
-    _mm_mfence();
-    handlerResult = this->PopInternal(msg);
-    _mm_mfence();
-    _InterlockedCompareExchange((volatile long*)&this->lock, 0, 1);
-    return (unsigned int)(unsigned char)(handlerResult);
+    bool result = false;
+    bool locked = TryLockQueue(this);
+    if (locked) {
+        _mm_mfence();
+        result = this->PopInternal(msg);
+        _mm_mfence();
+        UnlockQueue(this);
+    }
+    return result;
 }
 
 // sub_140630940  name: BSTCommonMessageQueue<BSTSmartPointer<bgs::saveload::Request,BSTSmartPointerIntrusiveRefCount> >::TryPush  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x2 of BSTMessageQueue<BSTSmartPointer<bgs::saveload::Request,BSTSmartPointerIntrusiveRefCount> >; the name our header has for it from CommonLib)
 // sub_140630940: CAS-guarded reentrancy flag around virtual call vtbl[0x28]; returns its char result or 0 if already held.
-unsigned int BSTCommonMessageQueue::TryPush_Request(void* msg) {
+namespace {
+
+// Takes the queue's lock word (this+8) when it is free; false if it is already held.
+inline bool TryLock_140630940(BSTCommonMessageQueue* queue) {
+    return _InterlockedCompareExchange((volatile long*)&queue->lock, 1, 0) == 0;
+}
+
+// Frees the lock word again, only if it is still held.
+inline void Unlock_140630940(BSTCommonMessageQueue* queue) {
+    _InterlockedCompareExchange((volatile long*)&queue->lock, 0, 1);
+}
+
+}  // namespace
+
+// body: MUDCRAB (unmapped/support/Guarded630940.cpp)
+bool BSTCommonMessageQueue::TryPush_Request(void* msg) {
     SKD_FN(140630940);  // msg (rdx) passes through to the vfunc: retail never loads rdx
-    char vfuncResult;  // src: GUESS (medium)
-    // lock is the uint32 at +0x08; the intrinsics want it as a volatile long*
-    if (_InterlockedCompareExchange((volatile long*)&this->lock, 1, 0))
-        return 0;
-    _mm_mfence();
-    vfuncResult = this->PushInternal(msg);
-    _mm_mfence();
-    _InterlockedCompareExchange((volatile long*)&this->lock, 0, 1);
-    return (unsigned int)(unsigned char)(vfuncResult);
+    bool result = false;  // src: GUESS (medium)
+    bool locked = TryLock_140630940(this);
+    if (locked) {
+        // full memory barrier: the call sees every write made before the lock was taken
+        _mm_mfence();
+        result = this->PushInternal(msg);
+        // full memory barrier: the call's writes are visible before the lock is released
+        _mm_mfence();
+        Unlock_140630940(this);
+    }
+    return result;
 }
 
 // sub_140661aa0  name: BSTCommonMessageQueue<BSPackedTask>::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTCommonMessageQueue@UBSPackedTask@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTCommonMessageQueue@UBSPackedTask@@)
@@ -98,57 +127,63 @@ BSTCommonMessageQueue* BSTCommonMessageQueue::DeletingDtor_BSPackedTask(unsigned
 
 // sub_140662c30  name: BSTCommonMessageQueue<BSPackedTask>::Pop  // src: FO4_PDB (BSTCommonMessageQueue<BSPackedTask>::Pop, vtable sim 0.96)
 // Spin-lock acquire, virtual call at vtbl+0x30 under mfence, release; returns byte result.
-__int64 BSTCommonMessageQueue::Pop_BSPackedTask(void* out /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Guarded662c30.cpp)
+bool BSTCommonMessageQueue::Pop_BSPackedTask(void* out /* src: GUESS (medium) */) {
     SKD_FN(140662c30);
-    while (_InterlockedCompareExchange((volatile long*)&this->lock, 1, 0)) {
-    }
+    bool locked = false;
+    while (!locked)
+        locked = TryLockQueue(this);
     _mm_mfence();
-    unsigned char result = this->PopInternal(out);  // src: GUESS (medium)
+    bool result = this->PopInternal(out);
     _mm_mfence();
-    _InterlockedCompareExchange((volatile long*)&this->lock, 0, 1);
+    UnlockQueue(this);
     return result;
 }
 
 // sub_140662d30  name: BSTCommonMessageQueue<BSPackedTask>::Push  // src: FO4_PDB (BSTCommonMessageQueue<BSPackedTask>::Push, vtable sim 0.96)
-unsigned int BSTCommonMessageQueue::Push_BSPackedTask(void* msg /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Guarded662d30.cpp)
+bool BSTCommonMessageQueue::Push_BSPackedTask(void* msg /* src: GUESS (medium) */) {
     SKD_FN(140662d30);  // the message (rdx) passes through to the vfunc: retail never loads rdx
-    volatile long* lock = (volatile long*)&this->lock;  // src: GUESS (medium)
-    while (_InterlockedCompareExchange(lock, 1, 0));
+    bool locked = false;
+    while (!locked)
+        locked = TryLockQueue(this);
     _mm_mfence();
-    unsigned char r = this->PushInternal(msg);  // src: GUESS (low)
+    bool result = this->PushInternal(msg);
     _mm_mfence();
-    _InterlockedCompareExchange(lock, 0, 1);
-    return (unsigned int)(unsigned char)(r);
+    UnlockQueue(this);
+    return result;
 }
 
 // sub_1406642b0  name: BSTCommonMessageQueue<BSPackedTask>::TryPop  // src: FO4_PDB (BSTCommonMessageQueue<BSPackedTask>::TryPop, vtable sim 0.96)
 // sub_1406642b0: acquire flag at +8 via CAS, call vtbl[+0x30] under mfence, release flag, return result
-unsigned int BSTCommonMessageQueue::TryPop_BSPackedTask(void* msg) {
+// body: MUDCRAB (unmapped/support/Guarded6642b0.cpp)
+bool BSTCommonMessageQueue::TryPop_BSPackedTask(void* msg) {
     SKD_FN(1406642b0);
-    BSTCommonMessageQueue* self = this;  // src: GUESS (medium) self is the object owning the flag at +8; msg (rdx) passes through to the vfunc: retail never loads rdx
-    if (_InterlockedCompareExchange((volatile long*)self + 2, 1, 0))
-        return 0;
-    _mm_mfence();
-    // full barriers bracket the virtual dispatch so the flag hold covers the whole call
-    char dispatchResult = self->PopInternal(msg);  // src: GUESS (medium) bool returned by the vtbl[+0x30] call
-    _mm_mfence();
-    _InterlockedCompareExchange((volatile long*)self + 2, 0, 1);
-    return (unsigned int)(unsigned char)(dispatchResult);
+    bool result = false;
+    bool locked = TryLockQueue(this);
+    if (locked) {
+        _mm_mfence();
+        result = this->PopInternal(msg);
+        _mm_mfence();
+        UnlockQueue(this);
+    }
+    return result;
 }
 
 // sub_140664310  name: BSTCommonMessageQueue<BSPackedTask>::TryPush  // src: FO4_PDB (BSTCommonMessageQueue<BSPackedTask>::TryPush, vtable sim 0.96)
 // Try-lock guarded virtual call at vtable slot 0x28; returns 0 if the lock at +8 is already held.
-unsigned int BSTCommonMessageQueue::TryPush_BSPackedTask(void* msg /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Guarded664310.cpp)
+bool BSTCommonMessageQueue::TryPush_BSPackedTask(void* msg /* src: GUESS (medium) */) {
     SKD_FN(140664310);  // msg (rdx) passes through to the vfunc: retail never loads rdx
-    char ret;  // src: GUESS (medium)
-    if (_InterlockedCompareExchange((volatile long*)&this->lock, 1, 0))
-        return 0;
-    _mm_mfence();
-    // vtable slot 5 (0x28) is PushInternal; used here as the guarded dispatch
-    ret = this->PushInternal(msg);
-    _mm_mfence();
-    _InterlockedCompareExchange((volatile long*)&this->lock, 0, 1);
-    return (unsigned int)(unsigned char)(ret);
+    bool result = false;
+    bool locked = TryLockQueue(this);
+    if (locked) {
+        _mm_mfence();
+        result = this->PushInternal(msg);
+        _mm_mfence();
+        UnlockQueue(this);
+    }
+    return result;
 }
 
 // sub_1409efa20  name: BSTCommonMessageQueue<BSTSmartPointer<SkyrimScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >::`scalar deleting destructor'  // src: LE_MAP (??_G?$BSTCommonMessageQueue@V?$BSTSmartPointer@VDelayFunctor@SkyrimScript@@UBSTSmartPointerIntrusiveRefCount@@@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$BSTCommonMessageQueue@V?$BSTSmartPointer@VDelayFunctor@SkyrimScript@@UBSTSmartPointerIntrusiveRefCount@@@@)
@@ -166,57 +201,84 @@ BSTCommonMessageQueue* BSTCommonMessageQueue::DeletingDtor_DelayFunctor(unsigned
 // sub_1409f1b90: spin-acquires the lock dword at +8 (CAS 0->1), calls vfunc +0x30 (PopInternal) under mfence, releases the
 // lock, returns its byte result. The second argument (rdx) reaches the vfunc untouched (retail never writes rdx before the
 // call; slot 3 of vtable 141991520, PopInternal 1409f12c0 reads rdx).
-unsigned int BSTCommonMessageQueue::Pop_DelayFunctor(void* obj /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Guarded9f1b90.cpp)
+bool BSTCommonMessageQueue::Pop_DelayFunctor(void* obj /* src: GUESS (medium) */) {
     SKD_FN(1409f1b90);
-    while (_InterlockedCompareExchange((volatile long*)&this->lock, 1, 0));
+    bool locked = false;
+    while (!locked)
+        locked = TryLockQueue(this);
     _mm_mfence();
-    unsigned char callResult = this->PopInternal(obj);  // src: GUESS (medium)
+    bool result = this->PopInternal(obj);
     _mm_mfence();
-    _InterlockedCompareExchange((volatile long*)&this->lock, 0, 1);
-    return callResult;
+    UnlockQueue(this);
+    return result;
 }
 
 // sub_1409f1be0  name: BSTCommonMessageQueue<BSTSmartPointer<SkyrimScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >::Push  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSTMessageQueue<BSTSmartPointer<SkyrimScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >; the LE vtable of the same class and base has the same number of slots (7) and this function there)
 // sub_1409f1be0: acquire spin lock at +8, call vtable[+0x28] on self under the lock, release, return byte.
-unsigned int BSTCommonMessageQueue::Push_DelayFunctor(void* msg /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Guarded9f1be0.cpp)
+bool BSTCommonMessageQueue::Push_DelayFunctor(void* msg /* src: GUESS (low) */) {
     SKD_FN(1409f1be0);  // msg (rdx) passes through to the vfunc: retail never loads rdx
-    volatile long* spinLock = (volatile long*)(&this->lock);  // src: GUESS (medium) spin lock at +8 of this
-    while (_InterlockedCompareExchange(spinLock, 1, 0) != 0) {
-    }
+    bool locked = false;
+    while (!locked)
+        locked = TryLockQueue(this);
     _mm_mfence();
-    unsigned char result = this->PushInternal(msg);  // src: GUESS (medium) vfunc result (slot 005, +0x28)
+    bool result = this->PushInternal(msg);
     _mm_mfence();
-    _InterlockedCompareExchange(spinLock, 0, 1);
-    return (unsigned int)(unsigned char)(result);
+    UnlockQueue(this);
+    return result;
+}
+
+namespace {
+// takes the queue's busy flag if it is free
+inline bool TryLock_1409f7670(volatile long* lock) {
+    return _InterlockedCompareExchange(lock, 1, 0) == 0;
+}
 }
 
 // sub_1409f7670  name: BSTCommonMessageQueue<BSTSmartPointer<SkyrimScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >::TryPop  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of BSTMessageQueue<BSTSmartPointer<SkyrimScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >; the LE vtable of the same class and base has the same number of slots (7) and this function there)
-unsigned int BSTCommonMessageQueue::TryPop_DelayFunctor(void* msg /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Guarded9f7670.cpp)
+bool BSTCommonMessageQueue::TryPop_DelayFunctor(void* msg /* src: GUESS (medium) */) {
     SKD_FN(1409f7670);  // msg (rdx) passes through to the vfunc: retail never loads rdx
-    // lock at +8 is the CAS flag; the cast only changes the pointer type, not the access
-    if (_InterlockedCompareExchange((volatile long*)&this->lock, 1, 0))
-        return 0;
-    _mm_mfence();
-    bool vfuncResult = this->PopInternal(msg);  // src: GUESS (medium)
-    _mm_mfence();
-    _InterlockedCompareExchange((volatile long*)&this->lock, 0, 1);
-    return (unsigned int)(unsigned char)(vfuncResult);
+    bool result = false;
+    bool locked = TryLock_1409f7670((volatile long*)&this->lock);
+    if (locked) {
+        // full memory barrier: the call sees every write made before the lock was taken
+        _mm_mfence();
+        result = this->PopInternal(msg);  // src: GUESS (medium)
+        // full memory barrier: the call's writes are visible before the lock is released
+        _mm_mfence();
+        _InterlockedCompareExchange((volatile long*)&this->lock, 0, 1);
+    }
+    return result;
 }
 
 // sub_1409f76d0  name: BSTCommonMessageQueue<BSTSmartPointer<SkyrimScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >::TryPush  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of BSTMessageQueue<BSTSmartPointer<SkyrimScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >; the LE vtable of the class has the same number of slots and this function there)
-unsigned int BSTCommonMessageQueue::TryPush_DelayFunctor(void* msg /* src: GUESS (medium) */) {
+namespace {
+// lock word at +8 of the queue: CAS 0 -> 1, true when this caller took it
+__forceinline bool TryLock_1409f76d0(BSTCommonMessageQueue* queue) {
+    return _InterlockedCompareExchange((volatile long*)&queue->lock, 1, 0) == 0;
+}
+// lock word at +8 of the queue: CAS 1 -> 0, frees it only if it is still set
+__forceinline void Unlock_1409f76d0(BSTCommonMessageQueue* queue) {
+    _InterlockedCompareExchange((volatile long*)&queue->lock, 0, 1);
+}
+}  // namespace
+
+// body: MUDCRAB (unmapped/support/Guarded9f76d0.cpp)
+bool BSTCommonMessageQueue::TryPush_DelayFunctor(void* msg /* src: GUESS (medium) */) {
     SKD_FN(1409f76d0);  // the message (rdx) passes through to the vfunc: retail never loads rdx
-    bool result;  // src: GUESS (high)
-    // this->lock (offset 8) is a busy flag: take it with a CAS so only one caller runs the vfunc at a time
-    if (_InterlockedCompareExchange((volatile long*)&this->lock, 1, 0))
-        return 0;
-    _mm_mfence();
-    // vtable slot 0x28 (PushInternal in the header) receives the message
-    result = this->PushInternal(msg);
-    _mm_mfence();
-    // release the busy flag
-    _InterlockedCompareExchange((volatile long*)&this->lock, 0, 1);
-    return (unsigned int)(unsigned char)(result);
+    bool result = false;  // src: GUESS (high)
+    bool locked = TryLock_1409f76d0(this);
+    if (locked) {
+        // full memory barrier: the call sees every write made before the lock was taken
+        _mm_mfence();
+        result = this->PushInternal(msg);
+        // full memory barrier: the call's writes are visible before the lock is released
+        _mm_mfence();
+        Unlock_1409f76d0(this);
+    }
+    return result;
 }
 
 // sub_140bc3ba0  name: BSTCommonMessageQueue<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> >::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSTMessageQueue<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount> >; the LE vtable of the class has the same number of slots and this function there)
@@ -447,14 +509,6 @@ BSTCommonMessageQueue* BSTCommonMessageQueue::DeletingDtor_SuspendedStack(unsign
     if ((flags & 1) != 0)
         operator_delete_sized(this, 0x10);
     return this;  // src: GUESS (low)
-}
-
-// The lock word at +0x08 lets one thread at a time into the virtual call.
-static __forceinline bool TryLockQueue(BSTCommonMessageQueue* queue) {
-    return _InterlockedCompareExchange((volatile long*)&queue->lock, 1, 0) == 0;
-}
-static __forceinline void UnlockQueue(BSTCommonMessageQueue* queue) {
-    _InterlockedCompareExchange((volatile long*)&queue->lock, 0, 1);
 }
 
 // sub_1414cabc0  name: BSTCommonMessageQueue<BSScript::Internal::FunctionMessage>::Pop  // src: FO4_PDB (BSTCommonMessageQueue<BSScript::Internal::FunctionMessage>::Pop, vtable sim 0.96)

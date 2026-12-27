@@ -24,35 +24,55 @@ struct Struct_140810ea0_self {
 };
 static_assert(sizeof(Struct_140810ea0_self) == 0x8, "Struct_140810ea0_self layout");
 }
-extern "C" void EmptyFunction_10fb0(void* e, void* p);  // 140810fb0
-extern "C" void BSFixedString_Release(void* e);  // 140eb1100
+extern "C" void EmptyFunction_10fb0(void* e, void* p) throw(...);  // 140810fb0
+extern "C" void BSFixedString_Release(void* e) throw(...);  // 140eb1100
 
-#define EH(x) try { x; } catch (...) { throw; }
-
-extern "C" void sub_140810ea0(clib::BSTScatterTableBody* self) {
-  char* elem = (char*)self->entries;  // src: GUESS (medium) first element of the array
-  if (elem != 0) {
-    int remaining = self->capacity;  // src: GUESS (medium) element count
-    if (remaining != 0) {
-      do {
-        remaining--;
-        if (((Struct_140810ea0_elem*)elem)->unk10 != 0) {
-          EH(EmptyFunction_10fb0(elem, (char*)&((Struct_140810ea0_elem*)elem)->unk08[0]));
-          ((Struct_140810ea0_elem*)elem)->unk10 = 0;
-          EH(BSFixedString_Release(elem));
+namespace {
+// One slot of the map: in use when it has a next entry.
+struct MapEntry_140810ea0 {
+    void* key;
+    void* value;
+    MapEntry_140810ea0* next;
+    __forceinline void Destroy() {
+        if (next) {
+            EmptyFunction_10fb0(this, &value);
+            next = 0;
+            BSFixedString_Release(this);
         }
-        elem += 0x18;
-      } while (remaining != 0);
-      elem = (char*)self->entries;
     }
-    if (MemoryManager_Instance_uiinitFence != 2) EH(MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence));
-    // frees the element storage (MemoryManager::Deallocate)
-    EH(MemoryManager_Instance_cbuffer.Deallocate(elem, 0));
-    *(long long*)((Struct_140810ea0_self*)self)->unk04 = 0;
-    self->entries = 0;
-    self->good = 0;
-  } else {
-    *(long long*)((Struct_140810ea0_self*)self)->unk04 = 0;
-    self->good = 0;
-  }
+};
+struct Map_140810ea0 {
+    unsigned int pad00;
+    unsigned int capacity;    // 04
+    unsigned int freeCount;   // 08
+    unsigned int freeCursor;  // 0C
+    void* sentinel;           // 10
+    void* unk18;              // 18
+    MapEntry_140810ea0* entries;  // 20
+};
+}
+
+// body: MUDCRAB (unmapped/support/ScatterTable_810ea0.cpp)
+extern "C" void sub_140810ea0(Map_140810ea0* self) noexcept {
+    MapEntry_140810ea0* entry = self->entries;
+    if (entry) {
+        unsigned int left = self->capacity;
+        while (left) {
+            --left;
+            entry->Destroy();
+            ++entry;
+        }
+        MapEntry_140810ea0* old = self->entries;
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(old, false);
+        self->capacity = 0;
+        self->freeCount = 0;
+        self->entries = 0;
+        self->freeCursor = 0;
+    } else {
+        self->capacity = 0;
+        self->freeCount = 0;
+        self->freeCursor = 0;
+    }
 }

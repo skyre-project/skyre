@@ -7,32 +7,24 @@ extern "C" unsigned DAT_1432559b8;
 extern "C" int DAT_143255994;
 extern "C" unsigned DAT_143255990;
 
-extern "C" unsigned BSCRC32_Hash(const char* s);  // 140854f50
-extern "C" unsigned GetCombatPathDestinationNoneID(void);  // 1408a7cc0
-extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
+extern "C" unsigned BSCRC32_Hash(const char* s) throw(...);  // 140854f50
+extern "C" unsigned GetCombatPathDestinationNoneID(void) throw(...);  // 1408a7cc0
 
-extern "C" unsigned sub_1408efef0(void) {
-    try {
-        int* tlsSlot = &boot_tls2a08;  // src: GUESS (low) (per-thread init epoch slot)
-        if (CombatPathT_GetObjectType_efef0_guard_2 <= *tlsSlot)
-            return g_CombatPathT_GetObjectType_efef0_int;
-        crt_Init_thread_header(&CombatPathT_GetObjectType_efef0_guard_2);
-        if (CombatPathT_GetObjectType_efef0_guard_2 != -1)
-            return g_CombatPathT_GetObjectType_efef0_int;
-        if (CombatPathT_GetObjectType_efef0_guard > *tlsSlot) {
-            crt_Init_thread_header(&CombatPathT_GetObjectType_efef0_guard);
-            if (CombatPathT_GetObjectType_efef0_guard == -1) {
-                CombatPathT_GetObjectType_efef0_static_int = BSCRC32_Hash("CombatPathRequestHover");
-                crt_Init_thread_footer(&CombatPathT_GetObjectType_efef0_guard);
-            }
-        }
-        unsigned requestHoverHash = CombatPathT_GetObjectType_efef0_static_int;  // src: GUESS (medium) (hash of "CombatPathRequestHover")
-        unsigned combatPathHash = BSCRC32_Hash("CombatPathT");  // src: GUESS (medium) (hash of "CombatPathT")
-        g_CombatPathT_GetObjectType_efef0_int = requestHoverHash ^ GetCombatPathDestinationNoneID() ^ combatPathHash;
-        crt_Init_thread_footer(&CombatPathT_GetObjectType_efef0_guard_2);
-        return g_CombatPathT_GetObjectType_efef0_int;
-    } catch (...) {
-        throw;
-    }
+namespace {
+__forceinline unsigned RequestHoverHash_1408efef0() {
+    static const unsigned hash = BSCRC32_Hash("CombatPathRequestHover");
+    return hash;
+}
+// The type id mixes the hash of the class template, the destination's id and the request's hash.
+__forceinline unsigned PathTypeId_1408efef0(unsigned (*destinationId)(void), unsigned requestHash) {
+    unsigned id = BSCRC32_Hash("CombatPathT");
+    id ^= destinationId();
+    return id ^ requestHash;
+}
+}
+
+// body: MUDCRAB (skyrim/ai/combat/FreeFunction_8efe00.cpp)
+extern "C" unsigned sub_1408efef0(void) throw(...) {
+    static const unsigned id = PathTypeId_1408efef0(GetCombatPathDestinationNoneID, RequestHoverHash_1408efef0());
+    return id;
 }

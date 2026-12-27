@@ -4,7 +4,7 @@
 struct CombatBehaviorTreeNode;
 struct CombatBehaviorTreeNodeObjectBase;
 extern "C" bool CombatBehaviorNode_Validate(CombatBehaviorTreeNode* a);  // 14086d900
-extern "C" long long sub_14086fd70(CombatBehaviorTreeNodeObjectBase* a1);
+extern "C" bool sub_14086fd70(CombatBehaviorTreeNodeObjectBase* a1);
 
 extern "C" bool sub_14088cad0(CombatBehaviorTreeNodeObjectBase* self /* src: GUESS (low) */) {
     bool innerResult = CombatBehaviorNode_Validate(self);  // src: GUESS (low)

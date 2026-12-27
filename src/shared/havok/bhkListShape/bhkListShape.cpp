@@ -327,7 +327,7 @@ extern "C" unsigned char bhkShape_CanShare(bhkShape* a1, float* a2);  // 141082e
 extern "C" void bhkShape_AdjustRefCount(char* a, char* b);  // 141082f90
 struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);
+extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self) throw(...);
 // module TLS +0x768
 namespace {
 
@@ -1006,20 +1006,28 @@ void bhkListShape::BuildChildArrays(Struct_1410b5490* out /* src: GUESS (medium)
     }
 }
 
-// sub_1410b5730  name: bhkListShape::Create  // src: GUESS (confidence: medium) (TLS-tagged allocation of 0x30 bytes, runs bhkRefObject init, then sets a vtable chain and class coun)
-// sub_1410b5730: TLS-tagged allocation of a bhkListShape-chain object (0x30 bytes); returns object or null.
-// static
-bhkListShape* bhkListShape::Create_1410b5730() {
-    SKD_FN(1410b5730);
-    unsigned idx = g_tls_index;  // src: GUESS (medium) TLS slot index
-    ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];  // src: GUESS (medium) thread-local block
-    TagScope_1410b5730 tag((int*)&base->allocTag, 0x35);  // src: GUESS (medium) scoped allocation tag
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    void** allocated = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) raw allocation
-    void** object = allocated;  // src: GUESS (medium) returned object
-    if (allocated) {
-        bhkRefObject_ctor((bhkRefObject*)allocated);
+namespace {
+struct AllocTag1410b5730 {
+    unsigned old;
+    AllocTag1410b5730(unsigned v) {
+        old = core1_tlsAllocTag;
+        core1_tlsAllocTag = v;
+    }
+    ~AllocTag1410b5730() { core1_tlsAllocTag = old; }
+};
+}
+namespace {
+struct FactoryBlock1410b5730 {
+    unsigned char bytes[0x30];
+    static __forceinline void* operator new(size_t size) {
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
+        return ((void* (*)(MemoryManager*, unsigned long long, unsigned int, bool))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* p) { MemoryManager_Instance_cbuffer.Deallocate(p, false); }
+    FactoryBlock1410b5730() {
+        void** object = (void**)this;
+        bhkRefObject_ctor((bhkRefObject*)this);
         *(void**)&((bhkSphereShape*)object)->serializable = 0;
         object[0] = bhkShape_vftable;
         *((int*)object + 8) = 0;
@@ -1029,8 +1037,16 @@ bhkListShape* bhkListShape::Create_1410b5730() {
         object[0] = bhkListShape_vftable;
         *((char*)((Struct_1410b5730_object*)object)->unk28) = 0;
         ++g_bhkListShape_count;
-    } else {
-        object = nullptr;
     }
-    return (bhkListShape*)object;  // src: GUESS (low)
+};
+}
+
+// sub_1410b5730  name: bhkListShape::Create  // src: GUESS (confidence: medium) (TLS-tagged allocation of 0x30 bytes, runs bhkRefObject init, then sets a vtable chain and class coun)
+// sub_1410b5730: TLS-tagged allocation of a bhkListShape-chain object (0x30 bytes); returns object or null.
+// static
+// body: MUDCRAB (leaves/EhContextCreateDerived5.cpp)
+bhkListShape* bhkListShape::Create_1410b5730() throw(...) {
+    SKD_FN(1410b5730);
+    AllocTag1410b5730 tag(0x35);  // thread-local allocation tag
+    return (bhkListShape*)new FactoryBlock1410b5730;
 }

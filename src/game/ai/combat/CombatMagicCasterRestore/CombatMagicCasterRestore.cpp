@@ -285,6 +285,10 @@ void CombatMagicCasterRestore::NotifyStopCast(CombatController* combatController
     }
 }
 
+// sub_140639f00 is also given the element size and a flag; its body does not read them
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* stream, const void* src, unsigned int size, unsigned int elementSize, int flag);
+
+// body: MUDCRAB (unmapped/support/Obj8353d0.cpp)
 // sub_1408353d0  name: CombatMagicCasterRestore::SaveGame  // src: COMMONLIB (vtable slot 0x3: void SaveGame(BGSSaveGameBuffer* a_buf) override)
 // sub_1408353d0: calls sub_140854f80, sub_140854fa0(stream, self->+0x10), sub_140736f90(self+0x20, stream), then two 4-byte sub_140639f00 copies from self+0x24 and self+0x28.
 void CombatMagicCasterRestore::SaveGame(BGSSaveGameBuffer* buf /* src: COMMONLIB (vtable slot 0x3 parameter a_buf) */) {
@@ -293,8 +297,8 @@ void CombatMagicCasterRestore::SaveGame(BGSSaveGameBuffer* buf /* src: COMMONLIB
     CombatObject_Save(buf, (VObj*)this->inventoryItem);
     // this+0x20 is concentrationCastTimeStamp (AITimeStamp, not defined in the shown headers)
     AITimeStamp_SaveGame(&this->concentrationCastTimeStamp, buf);
-    buf->SaveDataEndian(&this->totalMagnitude, 4);
-    buf->SaveDataEndian(this->primaryAV, 4);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &this->totalMagnitude, 4, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, this->primaryAV, 4, 4, 0);
 }
 
 // sub_140835450  name: CombatMagicCasterRestore::LoadGame  // src: COMMONLIB (vtable slot 0x4: void LoadGame(BGSLoadGameBuffer* a_buf) override)

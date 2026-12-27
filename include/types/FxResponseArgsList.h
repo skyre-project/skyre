@@ -34,7 +34,7 @@ struct FxResponseArgsList : public FxResponseArgsBase {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD FxResponseArgsList* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_140904ce0
-    SKD_METHOD FxResponseArgsList* Construct();           // sub_1409725e0
+    __declspec(noinline) FxResponseArgsList* Construct();           // sub_1409725e0
 };
 
 static_assert(sizeof(FxResponseArgsList) == 0x20, "FxResponseArgsList layout");

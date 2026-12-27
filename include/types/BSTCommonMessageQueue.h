@@ -39,20 +39,20 @@ struct BSTCommonMessageQueue : public BSTMessageQueue {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSTCommonMessageQueue* DeletingDtor_Request(unsigned int flags /* src: GUESS (medium) */);   // sub_14062dca0
-    SKD_METHOD unsigned __int64 Pop_Request(void* out);      // sub_14062f770
-    SKD_METHOD unsigned int ProcessMessage(void* msg /* src: GUESS (medium) */); // sub_14062f7c0
-    SKD_METHOD unsigned int TryPop_Request(void* msg /* src: GUESS (medium) */);    // sub_1406308e0
-    SKD_METHOD unsigned int TryPush_Request(void* msg);             // sub_140630940
+    SKD_METHOD bool Pop_Request(void* out);      // sub_14062f770
+    SKD_METHOD bool ProcessMessage(void* msg /* src: GUESS (medium) */); // sub_14062f7c0
+    SKD_METHOD bool TryPop_Request(void* msg /* src: GUESS (medium) */);    // sub_1406308e0
+    SKD_METHOD bool TryPush_Request(void* msg);             // sub_140630940
     SKD_METHOD BSTCommonMessageQueue* DeletingDtor_BSPackedTask(unsigned int flags /* src: GUESS (high) */); // sub_140661aa0
-    SKD_METHOD __int64 Pop_BSPackedTask(void* out /* src: GUESS (medium) */); // sub_140662c30
-    SKD_METHOD unsigned int Push_BSPackedTask(void* msg /* src: GUESS (medium) */);        // sub_140662d30
-    SKD_METHOD unsigned int TryPop_BSPackedTask(void* msg); // sub_1406642b0
-    SKD_METHOD unsigned int TryPush_BSPackedTask(void* msg /* src: GUESS (medium) */);        // sub_140664310
+    SKD_METHOD bool Pop_BSPackedTask(void* out /* src: GUESS (medium) */); // sub_140662c30
+    SKD_METHOD bool Push_BSPackedTask(void* msg /* src: GUESS (medium) */);        // sub_140662d30
+    SKD_METHOD bool TryPop_BSPackedTask(void* msg); // sub_1406642b0
+    SKD_METHOD bool TryPush_BSPackedTask(void* msg /* src: GUESS (medium) */);        // sub_140664310
     SKD_METHOD BSTCommonMessageQueue* DeletingDtor_DelayFunctor(unsigned int flags /* src: GUESS (medium) */); // sub_1409efa20
-    SKD_METHOD unsigned int Pop_DelayFunctor(void* obj /* src: GUESS (medium) */);      // sub_1409f1b90
-    SKD_METHOD unsigned int Push_DelayFunctor(void* msg /* src: GUESS (low) */);    // sub_1409f1be0
-    SKD_METHOD unsigned int TryPop_DelayFunctor(void* msg /* src: GUESS (medium) */);          // sub_1409f7670
-    SKD_METHOD unsigned int TryPush_DelayFunctor(void* msg /* src: GUESS (medium) */);        // sub_1409f76d0
+    SKD_METHOD bool Pop_DelayFunctor(void* obj /* src: GUESS (medium) */);      // sub_1409f1b90
+    SKD_METHOD bool Push_DelayFunctor(void* msg /* src: GUESS (low) */);    // sub_1409f1be0
+    SKD_METHOD bool TryPop_DelayFunctor(void* msg /* src: GUESS (medium) */);          // sub_1409f7670
+    SKD_METHOD bool TryPush_DelayFunctor(void* msg /* src: GUESS (medium) */);        // sub_1409f76d0
     SKD_METHOD BSTCommonMessageQueue* DeletingDtor_BSAnimationGraphManager(unsigned int flags /* src: GUESS (medium) */); // sub_140bc3ba0
     SKD_METHOD unsigned int Pop_BSAnimationGraphManager(void* msg /* src: GUESS (medium) */); // sub_140bc3f10
     SKD_METHOD unsigned int Push_BSAnimationGraphManager(void* msg); // sub_140bc3f60

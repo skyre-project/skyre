@@ -20,6 +20,7 @@ extern "C" void BSScript_ErrorLogger_PostError_99d90(BSScript__ErrorLogger* self
 extern "C" unsigned char DAT_1420bcbc8;
 extern "C" SkyrimVM* DAT_1421a36e0;  // class: SkyrimVM (te: singleton (methods retail calls on it + heap scan))
 
+// body: MUDCRAB (unmapped/support/Obja1fa00.cpp)
 extern "C" void sub_140a1fa00(
     BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */,
     unsigned int flags /* src: GUESS (low) */,
@@ -30,12 +31,12 @@ extern "C" void sub_140a1fa00(
     char buf[128];  // src: GUESS (medium)
     // Trace output is gated by a global enable flag.
     if (bEnableTrace_Papyrus) {
-        if (severity < 3) {
-            BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)&GameVM_pInstance->logger, messageArgs->unk00, severity);
-        } else {
+        if (severity >= 3) {
             // Out-of-range severity is reported as an error message instead.
-            crt_sprintf_s_18990(buf, 0x80, "Trace error severity is out of range: %u", severity);
+            crt_sprintf_s_18990(buf, sizeof(buf), "Trace error severity is out of range: %u", severity);
             self->PostErrorToLogger_2(buf, flags, 2);
+            return;
         }
+        BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)&GameVM_pInstance->logger, messageArgs->unk00, severity);
     }
 }

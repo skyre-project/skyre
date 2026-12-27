@@ -545,7 +545,7 @@ extern "C" bool UI_GetMenuOpen_69530(char* self, void* p2);  // 141169530
 extern "C" bool sub_140665fc0();
 extern "C" void sub_140665f80();
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
-extern "C" char sub_14159b440(void* a1, char a2);
+extern "C" void sub_14159b440(void* a1, char a2);
 extern "C" void BSSaveDataRequest_SetField8(void* a, unsigned int b);  // 14159b420
 extern "C" void MemoryManager_CleanCompactingStore(char* self, unsigned char a);  // 140cdd6d0
 extern "C" long long BGSSaveLoadFileEntry_LoadGame(void* a1);  // 140614660

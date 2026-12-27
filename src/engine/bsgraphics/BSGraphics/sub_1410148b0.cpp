@@ -37,31 +37,38 @@ extern "C" void EmptyFunction_14bf0(void*, void*);  // 141014bf0
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
-extern "C" void sub_1410148b0(Struct_1410148b0_self* self /* src: GUESS (high) */) {
-    Struct_1410148b0_entry* entry = (Struct_1410148b0_entry*)self->unk20;  // src: GUESS (medium)
+struct ScatterEntry18 { unsigned long long key; unsigned long long value; ScatterEntry18* next; };
+template <class Visit>
+__forceinline void ClearScatterBody18(clib::BSTScatterTableBody* self, Visit visit, bool releaseStorage) {
+    ScatterEntry18* entry = (ScatterEntry18*)self->entries;
     if (entry) {
-        int remaining = self->unk04;  // src: GUESS (medium)
-        if (remaining) {
-            // run the release callback on each entry whose handle at +0x10 is set
-            do {
-                --remaining;
-                if (entry->unk10) {
-                    EmptyFunction_14bf0(entry, ((Struct_1410148b0_entry_2*)entry)->unk08);
-                    entry->unk10 = 0;
-                }
-                ++entry;
-            } while (remaining);
-            entry = (Struct_1410148b0_entry*)self->unk20;
+        auto count = self->capacity;
+        while (count--) {
+            if (entry->next) {
+                visit(&entry->key, &entry->value);
+                entry->next = 0;
+            }
+            ++entry;
         }
-        // one-time init of the memory manager before freeing the array
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);  // MemoryManager::Deallocate
-        *(long long*)&self->unk04 = 0;
-        self->unk20 = 0;
-        self->unk0C = 0;
+        if (releaseStorage) {
+            void* storage = self->entries;
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+            MemoryManager_Instance_cbuffer.Deallocate(storage, false);
+            self->capacity = 0;
+            self->free = 0;
+            self->entries = 0;
+            self->good = 0;
+            return;
+        }
     } else {
-        *(long long*)&self->unk04 = 0;
-        self->unk0C = 0;
+        self->capacity = 0;
     }
+    self->free = self->capacity;
+    self->good = self->capacity;
+}
+
+// body: MUDCRAB (bsscript/Key10148b0.cpp)
+extern "C" void sub_1410148b0(clib::BSTScatterTableBody* self) noexcept {
+    ClearScatterBody18(self, [](unsigned long long* key, unsigned long long* value) { EmptyFunction_14bf0(key, value); }, true);
 }

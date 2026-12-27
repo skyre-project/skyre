@@ -22,7 +22,7 @@ static_assert(sizeof(FxDelegate_vtbl) == 0x10, "FxDelegate vtable");
 struct FxDelegate {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~FxDelegate();                       // slot 000
-    virtual SKD_METHOD unsigned long long Callback(GFxMovieView* a2, const char* methodName /* src: GUESS (high) */, char* thisValue /* src: GUESS (medium) */, int argCount /* src: GUESS (medium) */); // slot 001  sub_14117aad0
+    virtual __declspec(noinline) void Callback(GFxMovieView* a2, const char* methodName /* src: GUESS (high) */, char* thisValue /* src: GUESS (medium) */, int argCount /* src: GUESS (medium) */); // slot 001  sub_14117aad0
 
     // flat union member was: const FxDelegate_vtbl* vtbl;                  // classhdr: vtable access
 

@@ -139,7 +139,7 @@ struct NiBoolTimelineInterpolator : public NiBoolInterpolator {
     SKD_METHOD bool Update6(float fTime /* name src: FO4_PDB */, NiParticleSystem* pkInterpTarget /* name src: FO4_PDB */, bool* bValue /* name src: FO4_PDB */); // sub_140f76330
     SKD_METHOD NiBoolTimelineInterpolator* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140f765a0
     static SKD_METHOD NiBoolTimelineInterpolator* CreateObject(); // sub_140f761f0
-    static SKD_METHOD NiBoolTimelineInterpolator* Create_140f764e0(); // sub_140f764e0
+    static __declspec(noinline) NiBoolTimelineInterpolator* Create_140f764e0() throw(...); // sub_140f764e0
 };
 
 static_assert(sizeof(NiBoolTimelineInterpolator) == 0x38, "NiBoolTimelineInterpolator layout");

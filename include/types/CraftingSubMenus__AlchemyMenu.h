@@ -62,7 +62,7 @@ struct CraftingSubMenus__AlchemyMenu : public CraftingSubMenus__CraftingSubMenu 
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD CraftingSubMenus__AlchemyMenu* AlchemyMenu(long long* initArgs /* src: GUESS (low) */, long long extra /* src: GUESS (low) */); // sub_1409190e0
-    SKD_METHOD CraftingSubMenus__AlchemyMenu* Open(char flags /* src: GUESS (low) */); // sub_14091d180
+    SKD_METHOD CraftingSubMenus__AlchemyMenu* Open(unsigned int flags /* src: GUESS (low) */) noexcept; // sub_14091d180
     SKD_METHOD void RegisterCallbacks(Opaque_14091dba0_proc__p* proc__p); // sub_14091dba0
     SKD_METHOD void CraftItem();                        // sub_14091fab0
     SKD_METHOD void UpdatePotion();                     // sub_1409278f0

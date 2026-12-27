@@ -69,7 +69,7 @@ struct BGSProcedureShout : public BGSProcedureTyped {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* InitExecState(char** args /* src: GUESS (low) */); // sub_140483800
-    SKD_METHOD __int64 InitActorLocation(Struct_1404838c0* context /* src: GUESS (low) */, void* target /* src: GUESS (low) */);     // sub_1404838c0
+    SKD_METHOD void InitActorLocation(Struct_1404838c0* context /* src: GUESS (low) */, void* target /* src: GUESS (low) */);     // sub_1404838c0
     SKD_METHOD char Process(void** args /* src: GUESS (low) */);                // sub_140483950
     SKD_METHOD BGSProcedureShout* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404852f0
     SKD_METHOD void ProcessHigh(void* context__p);      // sub_140483b70

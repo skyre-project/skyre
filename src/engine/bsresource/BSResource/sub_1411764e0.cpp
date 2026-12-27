@@ -21,18 +21,19 @@ struct Struct_1411764e0_self {
 static_assert(sizeof(Struct_1411764e0_self) == 0xD8, "Struct_1411764e0_self layout");
 }
 extern "C" void sub_141174690(void*, void*, void*);
+// body: MUDCRAB (unmapped/support/Function_11764e0.cpp)
 extern "C" unsigned int sub_1411764e0(Struct_1411764e0_self* self /* src: GUESS (medium) */, s64 matchKey /* src: GUESS (low) */) {
+    unsigned long long unused;
     Struct_1411764e0_recordBase* recordBase = (Struct_1411764e0_recordBase*)&self->unkD0;  // src: GUESS (medium)
-    // ONE 0x18 object {p, q, count @+0x10}: sub_141174690 increments the count, which is returned
+    // sub_141174690 increments the count, which is returned
     struct {
-        __int64 p[2];
-        unsigned int n;
+        void* object;
+        s64 key;
+        unsigned int count;
     } record;  // src: GUESS (medium)
-    __int64(&recordPtrs)[2] = record.p;  // src: GUESS (medium)
-    volatile unsigned int& count = record.n;  // src: GUESS (medium)
-    count = 0;
-    recordPtrs[1] = matchKey;
-    recordPtrs[0] = (__int64)recordBase;
-    sub_141174690(&recordBase->unk60, &record, (char*)_AddressOfReturnAddress() + 8);
-    return count;  // src: GUESS (low)
+    record.object = recordBase;
+    record.key = matchKey;
+    record.count = 0;
+    sub_141174690(&recordBase->unk60, &record, &unused);
+    return record.count;
 }

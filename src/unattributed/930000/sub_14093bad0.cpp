@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_14093bad0_self) == 0x30, "Struct_14093bad0_self layo
 
 // Opaque_14093bad0_a1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14093bad0_a1;
-extern "C" long long BSTArray_dtor_3b810(void* p);  // 14093b810
+extern "C" void BSTArray_dtor_3b810(void* p);  // 14093b810
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 

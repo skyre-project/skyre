@@ -68,9 +68,9 @@ struct NiFloatsExtraData_140f11170 {
 };
 }
 typedef int (*Fn)(void*, void*, unsigned, int*, int);
-extern "C" void crt_NiFree(char* a);  // 140eaca30
+extern "C" void crt_NiFree(char* a) throw(...);  // 140eaca30
 extern "C" char DAT_141a4d648[];
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
 struct FloatArrayObj {
     char pad00[0x18];
@@ -251,7 +251,8 @@ NiFloatsExtraData* NiFloatsExtraData::Construct(unsigned int count /* src: GUESS
 
 // sub_140f11950  name: NiFloatsExtraData::~NiFloatsExtraData  // src: COMMONLIB (vtable slot 0x0: ~NiFloatsExtraData() override)
 // NiFloatsExtraData scalar deleting destructor: reset vptr, release member at +0x20, base dtor, optional sized free (0x28).
-NiFloatsExtraData* NiFloatsExtraData::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) {
+// body: MUDCRAB (gamebryo/nimain/NiFloatsExtraData_f11950.cpp)
+NiFloatsExtraData* NiFloatsExtraData::DeletingDtor(unsigned int deleteFlag /* src: GUESS (medium) */) noexcept {
     SKD_FN(140f11950);
     (*(void**)this) = NiFloatsExtraData_vftable;
     crt_NiFree((char*)this->value);
@@ -292,25 +293,43 @@ bool NiFloatsExtraData::IsEqual_140f114c0(void* a2__p) {
     return true;
 }
 
-// sub_140f11520  name: NiFloatsExtraData::CreateObject  // src: FO4_PDB (order: between 140f114c0 and 140f11850; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 180, here 185)
-// Allocates and initializes a NiFloatsExtraData (0x28 bytes) under a TLS tag scope; returns it or null.
-// static
-NiFloatsExtraData* NiFloatsExtraData::CreateObject_140f11520() {
-    SKD_FN(140f11520);
-    TagScope_140f11520 g;  // src: GUESS (medium)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    NiFloatsExtraData* obj = (NiFloatsExtraData*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (high)
-    NiFloatsExtraData* result = obj;  // src: GUESS (medium)
-    if (obj) {
+namespace {
+struct AllocTag140f11520 {
+    unsigned old;
+    AllocTag140f11520(unsigned v) {
+        old = core1_tlsAllocTag;
+        core1_tlsAllocTag = v;
+    }
+    ~AllocTag140f11520() { core1_tlsAllocTag = old; }
+};
+}
+namespace {
+struct FactoryBlock140f11520 {
+    unsigned char bytes[0x28];
+    static __forceinline void* operator new(size_t size) {
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
+        return ((void* (*)(MemoryManager*, unsigned long long, unsigned int, bool))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* p) { MemoryManager_Instance_cbuffer.Deallocate(p, false); }
+    FactoryBlock140f11520() {
+        NiFloatsExtraData* obj = (NiFloatsExtraData*)this;
         obj->Construct_140ef9a70();
         (*(void**)obj) = NiFloatsExtraData_vftable;
         obj->value = nullptr;
         obj->size = 0;
-    } else {
-        result = nullptr;
     }
-    return result;
+};
+}
+
+// sub_140f11520  name: NiFloatsExtraData::CreateObject  // src: FO4_PDB (order: between 140f114c0 and 140f11850; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 180, here 185)
+// Allocates and initializes a NiFloatsExtraData (0x28 bytes) under a TLS tag scope; returns it or null.
+// static
+// body: MUDCRAB (leaves/EhContextCreateDerived1.cpp)
+NiFloatsExtraData* NiFloatsExtraData::CreateObject_140f11520() throw(...) {
+    SKD_FN(140f11520);
+    AllocTag140f11520 tag(0x3e);  // thread-local allocation tag
+    return (NiFloatsExtraData*)new FactoryBlock140f11520;
 }
 
 // sub_140f11890  name: NiFloatsExtraData::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes via MemoryManager, runs ctor, sets vtable and fields, returns object)

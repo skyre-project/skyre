@@ -6,27 +6,28 @@
 #include "types/BaseExtraList.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 
-// Opaque_140242270_extra: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_140242270_extra;
-
 extern "C" void ExtraDataList_GetUniqueID(void* a, void* o16, void* o32);  // 140171e90
-extern "C" char sub_14023fc90(void* self, void* key, void* flag, void* extra);
+extern "C" char sub_14023fc90(void* self, const void* key, const void* flag, void* extra);
 
+namespace {
+// Map242270::Add, inlined: marks the id as used in the scatter table.
+inline void AddUsedUniqueID_140242270(void* table, const unsigned short& id, const bool& used) {
+    bool added;  // src: GUESS (low) out-param of sub_14023fc90, unused by Add
+    sub_14023fc90(table, &id, &used, &added);
+}
+}  // namespace
+
+// body: MUDCRAB (unmapped/support/FreeFunction_242270.cpp)
 extern "C" long long sub_140242270(_A0x3f954fdf__CollectUsedUniqueIDsVisitor* self, InventoryEntryData* list) {
-    Struct_140231280* entry = (Struct_140231280*)list->extraLists;  // src: GUESS (medium) list node cursor
     unsigned resultValue = 0;  // src: GUESS (medium) out-param of sub_140171e90
-    while (entry) {
-        BaseExtraList* key = (BaseExtraList*)(entry->unk00);  // src: GUESS (medium) list payload
-        if (!key)
-            break;
+    Struct_140231280* entry = (Struct_140231280*)list->extraLists;  // src: GUESS (medium) list node cursor
+    while (entry && entry->unk00) {
+        BaseExtraList* key = (BaseExtraList*)entry->unk00;  // src: GUESS (medium) list payload
         entry = entry->unk08;  // advance before resolving so the loop survives the call
         unsigned short resultKey = 0;  // src: GUESS (medium) out-param of sub_140171e90
         ExtraDataList_GetUniqueID(key, &resultKey, &resultValue);
-        if (resultKey) {
-            bool found = true;  // src: GUESS (low) flag passed to InsertOrUpdate
-            Opaque_140242270_extra* extra;  // src: GUESS (low) unused output of InsertOrUpdate
-            sub_14023fc90((char*)SCATTER_BODY(&self->usedUniqueIDs), &resultKey, &found, &extra);
-        }
+        if (resultKey != 0)
+            AddUsedUniqueID_140242270(SCATTER_BODY(&self->usedUniqueIDs), resultKey, true);
     }
     return 1;
 }

@@ -715,6 +715,7 @@ char Script::SetConsoleOutputFileFunction(SCRIPT_PARAMETER* apParameters /* name
 //   mov rax,[14219e5c0]; test rax,rax; je ONE; cmp dword [rax+0x160],0; jbe ONE; *[rsp+0x38] = 0.0; ret 1;
 //   ONE: *[rsp+0x38] = [141b5be38]; ret 1
 // static
+// body: MUDCRAB (unmapped/support/FreeFunction_352f10.cpp)
 bool Script::GameModeFunction(SCRIPT_PARAMETER* self /* src: GUESS (low) */, void* scriptData__p, TESObjectREFR* ref /* src: GUESS (low) */, TESObjectREFR* container /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* result /* src: GUESS (medium) */) {
     SKD_FN(140352f10);
     Opaque_140352f10_scriptData* scriptData /* src: GUESS (low) */ = (Opaque_140352f10_scriptData*)scriptData__p;
@@ -727,30 +728,27 @@ bool Script::GameModeFunction(SCRIPT_PARAMETER* self /* src: GUESS (low) */, voi
     (void)result;
     Struct_140352f10_manager* manager = (Struct_140352f10_manager*)UI_pInstance;  // src: GUESS (medium) global manager object
     // count at +0x160; zero or missing manager yields 1.0
-    if (manager && manager->unk160 != 0)
-        *result = 0.0;
-    else
-        *result = kDouble_1;
+    *result = manager && manager->unk160 > 0 ? 0.0 : kDouble_1;
     return true;
 }
 
 // sub_1403570f0  name: Script::ParseRefParameter  // src: GUESS (confidence: low) (wraps Script::ParseParameters, then zeroes the result and stores 1.0 only if an owner check passes)
 // sub_1403570f0: calls sub_140344ca0 with a local out-slot; on success zeroes *a7 and stores 1.0 if a3&&a6&&sub_140341cb0(a6,v10[0],1).
+// body: MUDCRAB (skyrim_shared/forms/Cmd_OnAdd_3570f0.cpp)
 char Script::ParseRefParameter(long long data /* src: GUESS (low) */, TESObjectREFR* flag /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* owner /* src: GUESS (medium) */, s64* outValue /* src: GUESS (medium) */, int* off /* src: GUESS (low) */) {
     SKD_FN(1403570f0);
     SCRIPT_PARAMETER* self /* src: GUESS (low) */ = (SCRIPT_PARAMETER*)this;
     char ok;  // src: GUESS (medium) (result of the parse call)
-    long long key[3];  // src: GUESS (medium) (out-slot passed to the parser)
+    long long key[2];  // src: GUESS (medium) (out-slot passed to the parser)
     key[0] = 0;
     ok = Script_ParseParameters(self, (char*)data, off, flag, a4, a5, owner, key);  // src: GUESS (low)
-    if (ok) {
-        // sub_140341cb0 is TestOrRegisterKeyFlags; 0x3FF0000000000000 is the bit pattern of 1.0
-        *outValue = 0;
-        if (flag && owner && ScriptLocals_CheckActionFlag(owner, (TESForm*)key[0], 1))
-            *outValue = 0x3FF0000000000000LL;
-        return 1;
-    }
-    return ok;  // src: GUESS (low)
+    if (!ok)
+        return 0;
+    // sub_140341cb0 is TestOrRegisterKeyFlags
+    *(double*)outValue = 0.0;
+    if (flag && owner && ScriptLocals_CheckActionFlag(owner, (TESForm*)key[0], 1))
+        *(double*)outValue = 1.0;
+    return 1;
 }
 
 // sub_1403571b0  name: Script::EvaluateFormCondition  // src: GUESS (confidence: low) (parses params via ParseParameters, then writes 0 or 1.0 by checking owner with a mask)

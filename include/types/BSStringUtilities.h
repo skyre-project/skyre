@@ -10,5 +10,5 @@
 // a namespace in the original
 struct BSStringUtilities {
     static SKD_METHOD bool IsNumericString(const char* str /* src: GUESS (high) */); // sub_140ce76d0
-    static SKD_METHOD char FindStrippedEnds(char* str /* src: GUESS (high) */, unsigned long long* firstIndex /* src: GUESS (medium) */, unsigned long long* lastIndex /* src: GUESS (medium) */); // sub_140ce7820
+    static SKD_METHOD bool FindStrippedEnds(char* str /* src: GUESS (high) */, unsigned long long* firstIndex /* src: GUESS (medium) */, unsigned long long* lastIndex /* src: GUESS (medium) */); // sub_140ce7820
 };

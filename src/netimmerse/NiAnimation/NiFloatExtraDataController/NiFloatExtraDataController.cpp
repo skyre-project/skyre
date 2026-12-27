@@ -82,32 +82,42 @@ NiFloatExtraDataController* NiFloatExtraDataController::Construct_140f69170(char
     return this;
 }
 
+namespace {
+__forceinline bool HasFlagBit140f691a0(uint16_t flags, unsigned int bit) {
+    return ((flags >> bit) & 1u) != 0;
+}
+// Decides from the flags and the time whether this update is skipped, and records the scaled time.
+__forceinline bool ShouldSkipUpdate140f691a0(NiFloatExtraDataController* self, const float* time) {
+    uint16_t flags = self->flags;
+    if (HasFlagBit140f691a0(flags, 5)) {
+        self->scaledTime = kFloat_NegMax_copy3;
+        return false;
+    }
+    if (!HasFlagBit140f691a0(flags, 3))
+        return true;
+    if (*time == self->lastTime && !HasFlagBit140f691a0(flags, 7))
+        return true;
+    if (HasFlagBit140f691a0(flags, 6)) {
+        float scaled = self->ComputeScaledTime(*time);
+        if (scaled == self->scaledTime && !HasFlagBit140f691a0(self->flags, 7))
+            return true;
+        self->scaledTime = scaled;
+        flags = self->flags;
+    }
+    self->flags = flags & 0xFF7F;
+    return false;
+}
+}
+
 // sub_140f691a0  name: NiFloatExtraDataController::Update  // src: FNV_XBOX_PDB (vtable slot 0x27 of NiFloatExtraDataController, by order between named slots)
 // sub_140f691a0: updates float interpolation state and invokes target virtuals
+// body: MUDCRAB (gamebryo/nianimation/NiFloatExtraDataController_f691a0.cpp)
 void NiFloatExtraDataController::Update(float* time /* src: GUESS (high) */) {
     SKD_FN(140f691a0);
-    uint16_t f = this->flags;
-    if (test_bit(f, 5)) {
-        this->scaledTime = kFloat_NegMax_copy3;
-    } else {
-        if (test_bit(f, 3) && (*time != this->lastTime || test_bit(f, 7))) {
-            if (test_bit(f, 6)) {
-                float scaled = this->ComputeScaledTime(*time);  // src: GUESS (medium)
-                if (scaled == this->scaledTime && !(((uint8_t)this->flags >> 7) & 1)) {
-                    goto check_interp;
-                }
-                f = this->flags;
-                this->scaledTime = scaled;
-            }
-            this->flags = f & 0xFF7F;
-        } else {
-        check_interp:
-            NiFloatInterpolator* interp = (NiFloatInterpolator*)(this->interpolator);  // src: GUESS (medium)
-            if (!interp)
-                return;
-            if (!interp->AlwaysUpdate())
-                return;
-        }
+    if (ShouldSkipUpdate140f691a0(this, time)) {
+        NiFloatInterpolator* interp = (NiFloatInterpolator*)(this->interpolator);  // src: GUESS (medium)
+        if (!interp || !interp->AlwaysUpdate())
+            return;
     }
 
     NiFloatInterpolator* interp = (NiFloatInterpolator*)(this->interpolator);  // src: GUESS (medium)

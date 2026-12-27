@@ -30,7 +30,7 @@ struct BSResource___A0x5f811faa__LooseFileAsyncStream {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSResource___A0x5f811faa__LooseFileAsyncStream* Destruct_140ed57d0(char flags /* src: GUESS (medium) bit 0 = free the object */); // sub_140ed57d0
     SKD_METHOD long long* CreateAsyncChild(void* out /* src: GUESS (medium) out-slot for the new child */); // sub_140ed5a00
-    SKD_METHOD void ReleaseSecondary();                 // sub_140ed5c80
+    __declspec(noinline) void ReleaseSecondary();                 // sub_140ed5c80
     SKD_METHOD unsigned BeginOpen();                    // sub_140ed5df0
     SKD_METHOD long long sub_140ed6330(size_t offset /* src: GUESS (low) */, size_t size /* src: GUESS (low) */, unsigned long long buffer /* src: GUESS (low) */); // sub_140ed6330
     SKD_METHOD int Read(void* buffer /* src: GUESS (medium) */, unsigned len /* src: GUESS (medium) */, long long out /* src: GUESS (medium) */); // sub_140ed6360

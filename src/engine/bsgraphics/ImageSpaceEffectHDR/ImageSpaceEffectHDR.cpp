@@ -483,34 +483,40 @@ bool ImageSpaceEffectHDR::UpdateParams() {
     return true;
 }
 
+namespace {
+// NiTArray::SetAt: keeps the end index and the count of used entries in step
+inline void SetSlot_14153dc30(clib::NiTArray<ImageSpaceEffectParam*>& array, unsigned int index, ImageSpaceEffectParam* param) {
+    if (index >= array.freeIdx) {
+        array.freeIdx = index + 1;
+        if (param)
+            ++array.size;
+    } else if (param) {
+        if (!array.data[index])
+            ++array.size;
+    } else if (array.data[index]) {
+        --array.size;
+    }
+    array.data[index] = param;
+}
+}
+
 // sub_14153dc30  name: ImageSpaceEffectHDR::~ImageSpaceEffectHDR  // src: FNV_XBOX_PDB (vtable slot 0x0 of ImageSpaceEffectHDR, by order between named slots)
 // ImageSpaceEffectHDR ctor: set vtable, clear 9 effect slots at +0x30 (deleting each), reset counters, call sub_141553a30, optional sub_1415a743c.
+// body: MUDCRAB (bsshader/ImageSpaceEffectHDR_153dc30.cpp)
 void* ImageSpaceEffectHDR::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14153dc30);
-    ImageSpaceEffectHDR* base = this;  // raw byte view: slot array and counters at offsets not in the header (src: GUESS (low))
-    (*(void**)this) = ImageSpaceEffectHDR_vftable;  // stores the vtable pointer at offset 0
-    unsigned int slotIndex = 0;  // src: GUESS (medium)
-    u64 slotOffset = 0;  // src: GUESS (medium)
-    do {
-        void** slotObj = *(void***)((char*)this->effectParams.data + slotOffset);  // src: GUESS (medium)
-        if (slotObj) {
-            ((PolymorphicObject*)slotObj)->DeletingDtor(1);
-            char* slots = (char*)this->effectParams.data;  // src: GUESS (medium)
-            if (slotIndex < this->effectParams.freeIdx) {
-                if (*(void**)(slots + slotOffset))
-                    this->effectParams.size += 0xffff;
-            } else {
-                this->effectParams.freeIdx = slotIndex + 1;
-            }
-            *(void**)((char*)this->effectParams.data + slotOffset) = 0;
+    *(void**)this = ImageSpaceEffectHDR_vftable;
+    for (unsigned int slotIndex = 0; slotIndex < 9; ++slotIndex) {
+        ImageSpaceEffectParam* param = this->effectParams.data[slotIndex];
+        if (param) {
+            ((PolymorphicObject*)param)->DeletingDtor(1);
+            SetSlot_14153dc30(this->effectParams, slotIndex, 0);
         }
-        ++slotIndex;
-        slotOffset += 8;
-    } while (slotIndex < 9);
-    base->ImageSpaceEffect::Destruct();  // ImageSpaceEffect::Destruct (src: GUESS (low))
+    }
+    this->ImageSpaceEffect::Destruct();
     if ((flags & 1) != 0)
-        operator_delete_sized(base, 0x90);
-    return base;  // src: GUESS (low)
+        operator_delete_sized(this, 0x90);
+    return this;  // src: GUESS (low)
 }
 
 // sub_14153dd00  name: ImageSpaceEffectHDR::ShutDown  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x3 of ImageSpaceEffect; the name our header has for it from CommonLib)

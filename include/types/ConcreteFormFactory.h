@@ -127,7 +127,7 @@ struct ConcreteFormFactory : public IFormFactory {
     SKD_METHOD ConcreteFormFactory* DeletingDtor_BGSLightingTemplate(unsigned int freeOnDestroy /* src: GUESS (medium) */); // sub_140295410
     SKD_METHOD TESForm* CreateImpl_BGSLocation();       // sub_140297de0
     SKD_METHOD ConcreteFormFactory* DeletingDtor_BGSLocation(unsigned int flags /* src: GUESS (medium) */); // sub_140297fa0
-    SKD_METHOD ConcreteFormFactory* DeletingDtor_BGSLocationRefType(unsigned int flags /* src: GUESS (high) */); // sub_14029e500
+    __declspec(noinline) ConcreteFormFactory* DeletingDtor_BGSLocationRefType(unsigned int flags /* src: GUESS (high) */) noexcept; // sub_14029e500
     SKD_METHOD TESForm* CreateImpl_BGSReferenceEffect(); // sub_14029e760
     SKD_METHOD ConcreteFormFactory* DeletingDtor_BGSReferenceEffect(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_14029e800
     SKD_METHOD TESForm* CreateImpl_BGSShaderParticleGeometryData(); // sub_14029edd0
@@ -188,7 +188,7 @@ struct ConcreteFormFactory : public IFormFactory {
     SKD_METHOD ConcreteFormFactory* DeletingDtor_BGSReverbParameters(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_140328a90
     SKD_METHOD TESForm* CreateImpl_BGSSoundCategory();  // sub_140329070
     SKD_METHOD ConcreteFormFactory* DeletingDtor_BGSSoundCategory(unsigned int flags /* src: GUESS (medium) */); // sub_140329170
-    SKD_METHOD TESForm* CreateImpl_BGSSoundDescriptorForm(); // sub_140329fe0
+    __declspec(noinline) TESForm* CreateImpl_BGSSoundDescriptorForm() throw(...); // sub_140329fe0
     SKD_METHOD ConcreteFormFactory* DeletingDtor_BGSSoundDescriptorForm(unsigned int flags /* src: GUESS (medium) */); // sub_14032a090
     SKD_METHOD TESForm* CreateImpl_BGSSoundOutput();    // sub_14032ad40
     SKD_METHOD ConcreteFormFactory* DeletingDtor_BGSSoundOutput(unsigned int flags /* src: GUESS (medium) (bit 0 gates the sized delete) */); // sub_14032adf0

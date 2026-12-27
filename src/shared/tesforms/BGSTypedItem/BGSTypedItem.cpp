@@ -21,7 +21,7 @@ struct BGSProcedureTreeBranch;
 extern "C" char DAT_1418c6910[];
 extern "C" void** BGSProcedureTreeBranch_dtor(BGSProcedureTreeBranch* self);  // 14048a880
 extern "C" char DAT_1418c6bb8[];
-extern "C" void BGSProcedureTreeExecStateFactory_DestroySafe(void*);  // 14045ab50
+extern "C" void BGSProcedureTreeExecStateFactory_DestroySafe(void*) throw(...);  // 14045ab50
 extern "C" void* sub_1415a743c_s(void*, unsigned int);
 #pragma comment(linker, "/alternatename:sub_1415a743c_s=sub_1415a743c")
 struct Node;
@@ -176,15 +176,29 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureTreeRandom(unsigned int fla
     return this;  // src: GUESS (low)
 }
 
+namespace {
+struct TreeExecStateBase140458270 {
+    void* vtbl;
+    ~TreeExecStateBase140458270() { vtbl = IProcedureTreeExecState_vftable; }
+};
+struct TreeExecState140458270 : TreeExecStateBase140458270 {
+    void* child;
+    ~TreeExecState140458270() {
+        vtbl = BGSProcedureTreeOneChildExecState_vftable;
+        BGSProcedureTreeExecStateFactory_DestroySafe(child);
+        child = 0;
+    }
+};
+}
+
 // sub_140458270  name: BGSTypedItem<BGSProcedureTreeRandomExecState,BGSProcedureTreeOneChildExecState>::`scalar deleting destructor'  // src: FO4_PDB (order: between 140458230 and 1404582d0; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 85, here 96)
-BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureTreeRandomExecState(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj458270.cpp)
+BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureTreeRandomExecState(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140458270);
-    (*(void**)this) = BGSProcedureTreeOneChildExecState_vftable;
-    BGSProcedureTreeExecStateFactory_DestroySafe(((Struct_140458270_this*)this)->unk08);
-    ((Struct_140458270_this*)this)->unk08 = 0;
-    (*(void**)this) = IProcedureTreeExecState_vftable;
+    ((TreeExecState140458270*)this)->~TreeExecState140458270();
+    // bit 0 of flags requests freeing the object (deleting dtor)
     if (flags & 1)
-        operator_delete_sized(this, 16);
+        operator_delete_sized(this, 0x10);
     return this;
 }
 
@@ -248,16 +262,14 @@ BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureTreeStacked(unsigned int de
 
 // sub_140458420  name: BGSTypedItem<BGSProcedureTreeStackedExecState,BGSProcedureTreeOneChildExecState>::`scalar deleting destructor'  // src: FO4_PDB (order: between 1404583e0 and 140458480; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 85, here 96)
 // BGSProcedureTreeOneChildExecState scalar deleting dtor: release child, optionally free (size 0x10), return this.
-BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureTreeStackedExecState(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj458420.cpp)
+BGSTypedItem* BGSTypedItem::DeletingDtor_BGSProcedureTreeStackedExecState(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140458420);
-    *((void**)this) = BGSProcedureTreeOneChildExecState_vftable;
-    BGSProcedureTreeExecStateFactory_DestroySafe(((void**)this)[1]);  // src: GUESS (low)
-    ((void**)this)[1] = 0;
-    *((void**)this) = IProcedureTreeExecState_vftable;
+    ((TreeExecState140458270*)this)->~TreeExecState140458270();
     // bit 0 of flags requests freeing the object (deleting dtor)
     if (flags & 1)
         operator_delete_sized(this, 0x10);
-    return this;  // src: GUESS (low)
+    return this;
 }
 
 // sub_140458480  name: BGSTypedItem<BGSProcedureWaitExecState,IProcedureTreeExecState>::`scalar deleting destructor'  // src: FO4_PDB (BGSTypedItem<BGSProcedureWaitExecState,IProcedureTreeExecState>::`scalar deleting destructor', vtable sim 0.73)

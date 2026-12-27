@@ -121,12 +121,12 @@ struct bhkSpringAction : public bhkBinaryAction {
     SKD_METHOD void* GetOrCreateSpringData(bool* wasNull /* src: GUESS (high) */); // sub_1410c0ce0
     __declspec(noinline) void KillCinfo(bool doFree /* src: GUESS (medium) */);  // sub_1410c0df0
     SKD_METHOD long long Init_1410c0ea0(char* data /* src: GUESS (low) */);       // sub_1410c0ea0
-    SKD_METHOD long long SwapDataEndian(NiStream* input /* src: GUESS (low) */); // sub_1410c0ff0
+    SKD_METHOD unsigned int SwapDataEndian(NiStream* input /* src: GUESS (low) */); // sub_1410c0ff0
     SKD_METHOD __int64 ByteSwapStreamData(NiStream* stream /* src: GUESS (medium) */); // sub_1410c1090
     SKD_METHOD bhkSpringAction* DeletingDtor_1410c1380(int flag /* src: GUESS (medium) */); // sub_1410c1380
     SKD_METHOD long long sub_1410c1320(unsigned int fallbackIndex /* src: GUESS (medium) */); // sub_1410c1320
     static SKD_METHOD bhkSpringAction* Create_1410c0aa0(); // sub_1410c0aa0
-    static SKD_METHOD bhkSpringAction* Create_1410c1240(); // sub_1410c1240
+    static __declspec(noinline) bhkSpringAction* Create_1410c1240() throw(...); // sub_1410c1240
 };
 
 static_assert(sizeof(bhkSpringAction) == 0x20, "bhkSpringAction layout");

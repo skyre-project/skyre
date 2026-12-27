@@ -65,10 +65,10 @@ __int64 BGSPlayerMusicChanger::SetPlayer(TESObjectREFR* apPlayer /* name src: FO
 }
 
 // sub_1407375e0  name: BGSPlayerMusicChanger::Revert  // src: FO4_PDB (BGSPlayerMusicChanger::Revert, Diaphora partial match (Local affinity, ratio 0.700), agrees with candidate rank 1)
-int BGSPlayerMusicChanger::Revert() {
+// body: MUDCRAB (unmapped/support/Obj7375e0.cpp)
+void BGSPlayerMusicChanger::Revert() {
     SKD_FN(1407375e0);
     long long handle = (long long)this->lastCellMusic;  // src: GUESS (low)
-    int result = 0;  // src: GUESS (medium)
     if (handle) {
         // request record: payload pointer at +0, kind at +8
         struct {
@@ -78,11 +78,10 @@ int BGSPlayerMusicChanger::Revert() {
         request.k = 2;
         request.p = handle + 0x20;
         // +0x10 is the BSTEventSource subobject that receives the request
-        result = BSTEventSource_SendEvent_44ca0(&this->musicEventSource, &request);
+        BSTEventSource_SendEvent_44ca0(&this->musicEventSource, &request);
         // clear the cached handle once the call has consumed it
         this->lastCellMusic = nullptr;
     }
-    return result;
 }
 
 // sub_140737650  name: BGSPlayerMusicChanger::LoadGame  // src: FO4_PDB (?LoadGame@BGSPlayerMusicChanger@@QEAAXPEAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.6, gap 11.6)

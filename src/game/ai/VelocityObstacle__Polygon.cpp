@@ -185,6 +185,41 @@ long long VelocityObstacle__Polygon::CheckRay(const float* src /* src: GUESS (lo
     return VelocityObstacle_Polygon_CheckRay_47310(target, src, dst, true, scratch);  // src: GUESS (low)
 }
 
+namespace {
+// The polygon's vertex array (+0x18): inline storage while the capacity word's top bit is set.
+struct PolyPoint_141247310 {
+    float x, y, z;
+};
+struct PolyStorage_141247310 {
+    unsigned int capacity : 31;
+    unsigned int inUse : 1;
+    union {
+        unsigned char local[120];
+        const void* heap;
+    };
+    __forceinline const void* Buffer() const { return inUse ? local : heap; }
+};
+struct PolyAllocator_141247310 {
+    union {
+        PolyStorage_141247310 core;
+        unsigned char extension[128];
+    };
+};
+struct PolySize_141247310 {
+    unsigned int count;
+};
+struct PolyVertices_141247310 : PolyAllocator_141247310, PolySize_141247310 {
+    __forceinline const PolyPoint_141247310& operator[](unsigned int index) const {
+        return static_cast<const PolyPoint_141247310*>(PolyAllocator_141247310::core.Buffer())[index];
+    }
+};
+struct PolyView_141247310 {
+    unsigned long long unk00[3];
+    PolyVertices_141247310 vertices;  // 18
+};
+}
+
+// body: MUDCRAB (unmapped/support/Polygon_1247310.cpp)
 // sub_141247310  name: VelocityObstacle::Polygon::CheckRay  // src: LE_MAP (?CheckRay@Polygon@VelocityObstacle@@QBEIABVNiPoint3@@0_NAAUCheckRayResult@12@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // 2D segment-vs-polygon-edge crossing scan: for the segment segStart -> segEnd (xy), intersects every polygon edge
 // (vertices are 12-byte records at poly+0x20, inline when the capacity word at +0x18 is negative, else a heap
@@ -192,42 +227,37 @@ long long VelocityObstacle__Polygon::CheckRay(const float* src /* src: GUESS (lo
 // crossing side. out = { tMin, tMax, idxMin, idxMax, sideMin(byte), sideMax(byte) }. Returns the crossing count.
 unsigned VelocityObstacle__Polygon::CheckRay_141247310(const float* segStart /* src: GUESS (high) */, const float* segEnd /* src: GUESS (high) */, char forwardOnly /* src: GUESS (medium) */, void* out__p) {
     SKD_FN(141247310);
-    Poly* poly /* src: GUESS (high) */ = (Poly*)this;
-    CrossResult* out /* src: GUESS (high) */ = (CrossResult*)out__p;
+    const PolyView_141247310* polygon = (const PolyView_141247310*)this;
+    CrossResult& out = *(CrossResult*)out__p;  // src: GUESS (high)
     unsigned hits = 0;  // src: GUESS (high)
-    unsigned i = 0;  // src: GUESS (high)
-    out->tMin = FLT_MAX;
-    out->sideMin = 1;
-    out->sideMax = 0;  // retail +0x33: mov word [r10+0x10], 1
-    out->tMax = -FLT_MAX;
-    if (poly->count != 1) {
-        do {
-            const Vtx* curVtx = verts(poly) + i;  // src: GUESS (high)
-            const Vtx* nextVtx = verts(poly) + (i + 1);  // src: GUESS (high)
-            float s1 = (segStart[0] - nextVtx->x) * (segEnd[1] - nextVtx->y) - (segEnd[0] - nextVtx->x) * (segStart[1] - nextVtx->y);  // src: GUESS (medium)
-            float s0 = (segStart[0] - curVtx->x) * (segEnd[1] - curVtx->y) - (segEnd[0] - curVtx->x) * (segStart[1] - curVtx->y);  // src: GUESS (medium)
-            if (s0 * s1 <= 0.0f) {
-                float c = (curVtx->x - segStart[0]) * (nextVtx->y - segStart[1]) - (curVtx->y - segStart[1]) * (nextVtx->x - segStart[0]);  // src: GUESS (medium)
-                float den = c - ((c + s0) - s1);  // src: GUESS (low)
-                if (fabsf(den) > 0.001f) {
-                    float t = c / den;  // src: GUESS (medium)
-                    if (!forwardOnly || t >= 0.0f) {
-                        if (t < out->tMin) {
-                            out->idxMin = i;
-                            out->tMin = t;
-                            out->sideMin = c >= 0.0f;
-                        }
-                        if (t > out->tMax) {
-                            out->idxMax = i;
-                            out->tMax = t;
-                            out->sideMax = c >= 0.0f;
-                        }
-                        ++hits;
+    out.tMin = FLT_MAX;
+    out.sideMin = 1;
+    out.sideMax = 0;  // retail +0x33: mov word [r10+0x10], 1
+    out.tMax = -FLT_MAX;
+    for (unsigned i = 0; i < polygon->vertices.count - 1; ++i) {
+        const PolyPoint_141247310& v0 = polygon->vertices[i];
+        const PolyPoint_141247310& v1 = polygon->vertices[i + 1];
+        float s1 = (segStart[0] - v1.x) * (segEnd[1] - v1.y) - (segEnd[0] - v1.x) * (segStart[1] - v1.y);  // src: GUESS (medium)
+        float s0 = (segStart[0] - v0.x) * (segEnd[1] - v0.y) - (segEnd[0] - v0.x) * (segStart[1] - v0.y);  // src: GUESS (medium)
+        if (s0 * s1 <= 0.0f) {
+            float c = (v0.x - segStart[0]) * (v1.y - segStart[1]) - (v1.x - segStart[0]) * (v0.y - segStart[1]);  // src: GUESS (medium)
+            if (fabsf(c - (c + s0 - s1)) > 0.001f) {
+                float t = c / (c - (c + s0 - s1));  // src: GUESS (medium)
+                if (!forwardOnly || t >= 0.0f) {
+                    if (t < out.tMin) {
+                        out.tMin = t;
+                        out.idxMin = i;
+                        out.sideMin = c >= 0.0f;
                     }
+                    if (t > out.tMax) {
+                        out.tMax = t;
+                        out.idxMax = i;
+                        out.sideMax = c >= 0.0f;
+                    }
+                    ++hits;
                 }
             }
-            ++i;
-        } while (i < poly->count - 1);
+        }
     }
     return hits;
 }

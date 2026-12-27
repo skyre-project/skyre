@@ -2174,19 +2174,26 @@ void Actor::InitiateFindWeaponorArrow(bool useAltFlag /* src: GUESS (low) */, un
     AIProcess_ResetSearchChatterTimer((char*)this->currentProcess);
 }
 
+namespace {
+__forceinline bool IsStale_1406b5b00(unsigned char flags) { return (flags & 1) == 0; }
+}
+
+// body: MUDCRAB (skyrim_shared/actors/Actor_6b5b00.cpp)
 // sub_1406b5b00  name: Actor::DoGetMovementRadius  // src: LE_MAP (LE table ??_7Actor@@6BActorState@@@; SE slot 0x9 of the base at +C0; CommonLib: DoGetMovementRotation)
 // sub_1406b5b00 -- secondary-base thunk (this = obj+0xc0): if (this+0x38)->+0x50 record has bit 0 set in flags (+0x2c)
 // return its float at +0; else tail-call sub_1406a7910(this-0xc0).
 float Actor::DoGetMovementRadius_1406b5b00() {
     SKD_FN(1406b5b00);
+    // this is the ActorState base at +0xC0; the fields are reached through it
     Struct_1406b5b00_self* self /* src: GUESS (medium) */ = (Struct_1406b5b00_self*)this;
+    char* actor = (char*)this - 0xc0;
     Struct_1406b5b00_holder* holder = (Struct_1406b5b00_holder*)self->unk38;  // src: GUESS (medium)
     if (holder) {
         Struct_1406b5b00_record* record = (Struct_1406b5b00_record*)holder->unk50;  // src: GUESS (medium)
-        if (record && (record->unk2C & 1)) return record->unk00;
+        if (record && !IsStale_1406b5b00(record->unk2C)) return record->unk00;
     }
     // Secondary base at Actor+0xC0: forward to the primary-base implementation.
-    return Actor_CalculateCachedRadius((char*)self - 0xc0);
+    return Actor_CalculateCachedRadius(actor);
 }
 
 // sub_1406b5b40  name: Actor::DoGetMovementWidth  // src: LE_MAP (LE table ??_7Actor@@6BActorState@@@; SE slot 0xA of the base at +C0; CommonLib: Unk_0A)

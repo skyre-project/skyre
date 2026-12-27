@@ -2222,15 +2222,36 @@ char BGSTerrainNode::CheckNodeVisible(TESObjectCELL* cell /* src: GUESS (medium)
 // sub_14051a070  name: BGSTerrainNode::CheckBoxOnPositiveSideOfLine  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BGSTerrainNode::CheckBoxOnPositiveSideOfLine: false if all four corners of a box are on the negative side of a line; the test of a node against the view calls it for the sides)
 // sub_14051a070: point-in-convex-quad style test: for the four edges (a4[0..1], a4[2..3], a4[4..5], a4[6..7]) the
 // 2D cross product against the vector from *a2 to *a3 must be <= 0 (NaN passes, like retail's comiss/ja).
-bool BGSTerrainNode::CheckBoxOnPositiveSideOfLine(float* point /* src: GUESS (medium) */, void* packedDir__p, float* edges /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/BoxSide_51a070.cpp)
+bool BGSTerrainNode::CheckBoxOnPositiveSideOfLine(const Point2_14051a070& point /* src: GUESS (medium) */, const Point2_14051a070& packedDir__p, const Point2_14051a070* edges /* src: GUESS (medium) */) {
     SKD_FN(14051a070);
-    BGSTerrainNode* unused /* src: GUESS (low) */ = this;
-    Opaque_14051a070_packedDir* packedDir /* src: GUESS (low) */ = (Opaque_14051a070_packedDir*)packedDir__p;
-    __m128 packed = _mm_castpd_ps(_mm_load_sd((const double*)packedDir));  // src: GUESS (medium)
-    float px = point[0];  // src: GUESS (medium)
-    float py = point[1];  // src: GUESS (medium)
-    return !((edges[1] - py) * (_mm_cvtss_f32(packed) - px) - (edges[0] - px) * (_mm_cvtss_f32(_mm_shuffle_ps(packed, packed, 0x55)) - py) > 0.0f) &&
-           !((edges[3] - py) * (_mm_cvtss_f32(packed) - px) - (edges[2] - px) * (_mm_cvtss_f32(_mm_shuffle_ps(packed, packed, 0x55)) - py) > 0.0f) &&
-           !((edges[5] - py) * (_mm_cvtss_f32(packed) - px) - (edges[4] - px) * (_mm_cvtss_f32(_mm_shuffle_ps(packed, packed, 0x55)) - py) > 0.0f) &&
-           !((edges[7] - py) * (_mm_cvtss_f32(packed) - px) - (edges[6] - px) * (_mm_cvtss_f32(_mm_shuffle_ps(packed, packed, 0x55)) - py) > 0.0f);
+    {
+        const Point2_14051a070 edge = packedDir__p - point;
+        const Point2_14051a070 offset = edges[0] - point;
+        if (edge.x * offset.y - offset.x * edge.y > 0.0f) {
+            return false;
+        }
+    }
+    {
+        const Point2_14051a070 edge = packedDir__p - point;
+        const Point2_14051a070 offset = edges[1] - point;
+        if (edge.x * offset.y - offset.x * edge.y > 0.0f) {
+            return false;
+        }
+    }
+    {
+        const Point2_14051a070 edge = packedDir__p - point;
+        const Point2_14051a070 offset = edges[2] - point;
+        if (edge.x * offset.y - offset.x * edge.y > 0.0f) {
+            return false;
+        }
+    }
+    {
+        const Point2_14051a070 edge = packedDir__p - point;
+        const Point2_14051a070 offset = edges[3] - point;
+        if (edge.x * offset.y - offset.x * edge.y > 0.0f) {
+            return false;
+        }
+    }
+    return true;
 }

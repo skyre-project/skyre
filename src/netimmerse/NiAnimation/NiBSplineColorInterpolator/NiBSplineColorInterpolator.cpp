@@ -180,10 +180,20 @@ NiBSplineColorInterpolator* NiBSplineColorInterpolator::Construct_140f781f0(cons
     return this;
 }
 
+namespace {
+// Color_140f78240: a colour as the spline evaluation writes it (four floats, 16 bytes); src: SHAPE
+struct Color_140f78240 {
+    float r;
+    float g;
+    float b;
+    float a;
+};
+}
 // sub_140f78240  name: NiBSplineColorInterpolator::Update  // src: LE_MAP (?Update@NiBSplineColorInterpolator@@UAE_NMPAVNiObjectNET@@AAVNiColorA@@@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: NiBSplineColorInterpolator::Update2)
+// body: MUDCRAB (gamebryo/nianimation/NiBSplineColorInterpolator_f78240.cpp)
 char NiBSplineColorInterpolator::Update(float x /* src: GUESS (medium) */, void* reserved /* src: GUESS (low) */, void* outValue /* src: GUESS (medium) */) {
     SKD_FN(140f78240);
-    __m128 posed;  // src: GUESS (medium)
+    Color_140f78240 posed;  // src: GUESS (medium)
     if (x == this->lastTime) {
         _mm_storeu_ps((float*)outValue, _mm_loadu_ps(&this->colorAValueR));
         return 1;
@@ -191,7 +201,7 @@ char NiBSplineColorInterpolator::Update(float x /* src: GUESS (medium) */, void*
     unsigned flags = this->colorACPHandle;  // src: GUESS (low)
     if (flags != 0xFFFF) {
         NiBSplineData_GetValueDegree3(this->splineData, (x - this->startTime) / (this->endTime - this->startTime), &posed, 4u, this->basisData, flags);
-        _mm_storeu_ps(&this->colorAValueR, posed);
+        *(Color_140f78240*)&this->colorAValueR = posed;
     }
     _mm_storeu_ps((float*)outValue, _mm_loadu_ps(&this->colorAValueR));
     this->lastTime = x;

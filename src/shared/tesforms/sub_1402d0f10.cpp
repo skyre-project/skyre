@@ -14,7 +14,7 @@ struct Struct_NavArr_navMesh {
 }
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* arr);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_dtor(void* arr);  // 140ce0f30
+extern "C" void BSTArrayHeapAllocator_dtor(void* arr) noexcept;  // 140ce0f30
 
 namespace {
 struct ArrBase {
@@ -28,7 +28,7 @@ struct ArrAlloc {
 };
 struct NavArr : ArrBase {
     ArrAlloc a;
-    ~NavArr() {
+    ~NavArr() throw(...) {
         void** elem = data;  // src: GUESS (high) (walks the element slots of the array)
         if (elem) {
             if (a.size) {
@@ -51,6 +51,6 @@ struct NavArr : ArrBase {
 };
 }
 
-extern "C" void sub_1402d0f10(NavArr* arr /* src: GUESS (high) (this of the array dtor) */) {
+extern "C" void sub_1402d0f10(NavArr* arr /* src: GUESS (high) (this of the array dtor) */) noexcept {
     arr->NavArr::~NavArr();
 }

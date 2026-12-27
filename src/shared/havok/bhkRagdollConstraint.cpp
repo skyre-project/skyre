@@ -49,7 +49,7 @@ struct TagScope {
 };
 }
 typedef unsigned long long u64;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
+extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name) throw(...);  // 140cdd7e0
 extern "C" void sub_141092320(bhkRefObject* self, char* p);
 extern "C" char DAT_141a8a4f8[];
 namespace {
@@ -74,7 +74,7 @@ struct TagScope_1410b9b00 {
 };
 }
 struct MemoryManager;
-extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self /* src: GUESS (medium) */);
+extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self /* src: GUESS (medium) */) throw(...);
 namespace {
 struct TagScope_1410b9840 {
     unsigned* slot;
@@ -165,23 +165,35 @@ __int64 bhkRagdollConstraint::GetOrCreateCinfo(bool* outWasNull /* src: GUESS (m
     return (long long)this->serializable;
 }
 
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+namespace {
+struct ScrapElem1410b9b00 {
+    virtual ~ScrapElem1410b9b00() noexcept(false);
+};
+struct AllocTag1410b9b00 {
+    unsigned old;
+    AllocTag1410b9b00(unsigned v) {
+        old = core1_tlsAllocTag;
+        core1_tlsAllocTag = v;
+    }
+    ~AllocTag1410b9b00() { core1_tlsAllocTag = old; }
+};
+}
+
 // sub_1410b9b00  name: bhkRagdollConstraint::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 // Scoped TLS tag (set 0x32 at +0x768, restore on exit), then conditional heap release of the serializable's base.
-void bhkRagdollConstraint::ReleaseSerializable(char flag /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/ScopedScrapDtor.cpp)
+void bhkRagdollConstraint::ReleaseSerializable(char flag /* src: GUESS (medium) */) throw(...) {
     SKD_FN(1410b9b00);
-    TagScope_1410b9b00 tag;  // src: GUESS (low)
-    if (flag) {
-        bhkSerializable* serializable = this->serializable;  // src: GUESS (high)
-        if (serializable) {
-            // object base sits 8 bytes before the serializable interface
-            char* obj = (char*)serializable - 8;  // src: GUESS (medium)
-            ((PolymorphicObject*)obj)->DeletingDtor(0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
-            heap->Deallocate((unsigned long long)obj);
-            this->serializable = nullptr;
-        }
+    AllocTag1410b9b00 tag(0x32);
+    if (flag && this->serializable) {
+        // object base sits 8 bytes before the serializable interface
+        char* obj = (char*)this->serializable - 8;  // src: GUESS (medium)
+        ((ScrapElem1410b9b00*)obj)->~ScrapElem1410b9b00();
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Deallocate((unsigned long long)obj);
+        this->serializable = nullptr;
     }
 }
 
@@ -210,27 +222,44 @@ bhkRagdollConstraint* bhkRagdollConstraint::Create_1410b9840() {
     return (bhkRagdollConstraint*)constraint;  // src: GUESS (low)
 }
 
-// sub_1410b9bc0  name: bhkRagdollConstraint::Create  // src: GUESS (confidence: medium) (TLS-tagged allocation of 0x20 bytes, then bhkRefObject init and vtable stores, returns object or nul)
-// sub_1410b9bc0: TLS-tagged allocate+construct of a bhkRagdollConstraint (0x20 bytes); returns object or null.
-// static
-bhkRagdollConstraint* bhkRagdollConstraint::Create_1410b9bc0() {
-    SKD_FN(1410b9bc0);
-    // scope-tag the thread-local slot with 0x32 for the duration of the allocation
-    TagScope_1410b9bc0 tag((int*)(*((char**)__readgsqword(0x58) + (unsigned)g_tls_index) + 0x768));  // src: GUESS (low)
-    void** obj;  // src: GUESS (medium)
-    // lazily initialise the allocator once
-    if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
-    obj = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (low)
-    if (obj) {
-        ((bhkRefObject * (*)(bhkRefObject * self)) bhkRefObject_ctor)((bhkRefObject*)obj);  // src: GUESS (low)
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+namespace {
+struct AllocTag1410b9bc0 {
+    unsigned old;
+    AllocTag1410b9bc0(unsigned v) {
+        old = core1_tlsAllocTag;
+        core1_tlsAllocTag = v;
+    }
+    ~AllocTag1410b9bc0() { core1_tlsAllocTag = old; }
+};
+}
+namespace {
+struct FactoryBlock1410b9bc0 {
+    unsigned char bytes[0x20];
+    static __forceinline void* operator new(size_t size) {
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
+        return ((void* (*)(MemoryManager*, unsigned long long, unsigned int, bool))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* p) { MemoryManager_Instance_cbuffer.Deallocate(p, false); }
+    FactoryBlock1410b9bc0() {
+        void** obj = (void**)this;
+        bhkRefObject_ctor((bhkRefObject*)obj);  // src: GUESS (low)
         ((Struct_bhkConstraint_vftable*)obj)->unk18 = 0;
         *obj = bhkConstraint_vftable;
         ++bhkConstraint_iCount;
         *obj = bhkRagdollConstraint_vftable;
         ++g_bhkRagdollConstraint_count;
-    } else {
-        obj = 0;
     }
-    return (bhkRagdollConstraint*)obj;  // src: GUESS (low)
+};
+}
+
+// sub_1410b9bc0  name: bhkRagdollConstraint::Create  // src: GUESS (confidence: medium) (TLS-tagged allocation of 0x20 bytes, then bhkRefObject init and vtable stores, returns object or nul)
+// sub_1410b9bc0: TLS-tagged allocate+construct of a bhkRagdollConstraint (0x20 bytes); returns object or null.
+// static
+// body: MUDCRAB (leaves/EhContextCreateDerived6.cpp)
+bhkRagdollConstraint* bhkRagdollConstraint::Create_1410b9bc0() throw(...) {
+    SKD_FN(1410b9bc0);
+    AllocTag1410b9bc0 tag(0x32);  // thread-local allocation tag
+    return (bhkRagdollConstraint*)new FactoryBlock1410b9bc0;
 }

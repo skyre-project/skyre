@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stddef.h>
+#include <string.h>
 struct ScrapHeap;
 
 typedef unsigned long long u64;
@@ -28,92 +29,79 @@ struct Tab {
     char* heap;
     Node* buckets;
 };
-__forceinline void cp24(Node* d, const Node* s) {
-    _mm_storeu_ps((float*)d, _mm_loadu_ps((const float*)s));
-    *(double*)&d->next = *(const double*)&s->next;
+__forceinline Node* FindFree_1414aed30(Tab* table, Node* buckets) {
+    Node* found = 0;
+    unsigned freeCount = table->used;  // src: GUESS (low)
+    if (freeCount) {
+        unsigned mask = table->count - 1;  // src: GUESS (medium)
+        do {
+            table->cursor = (table->cursor - 1) & mask;
+            Node* cand = &buckets[table->cursor];
+            if (!cand->next)
+                found = cand;
+        } while (!found);
+        table->used = freeCount - 1;
+    }
+    return found;
 }
 }
 
+// body: MUDCRAB (unmapped/support/FreeFunction_14aed30.cpp)
 extern "C" void sub_1414aed30(Tab* table /* src: GUESS (medium) */) {
     unsigned oldCount = table->count;  // src: GUESS (medium)
     Node* oldBuckets = table->buckets;  // src: GUESS (medium)
-    unsigned newCount = 2 * oldCount;  // src: GUESS (medium)
-    if (!oldCount)
-        newCount = 8;
-    Node* newBuckets = (Node*)ScrapHeap_Allocate((ScrapHeap*)table->heap, 0x18ULL * newCount, 8);  // src: GUESS (medium)
+    unsigned newCount = oldCount ? (oldCount * 2) : 8;  // src: GUESS (medium)
+
+    Node* newBuckets = (Node*)ScrapHeap_Allocate((ScrapHeap*)table->heap, sizeof(Node) * newCount, 8);  // src: GUESS (medium)
+
     table->buckets = newBuckets;
     table->count = newCount;
     table->used = newCount;
     table->cursor = newCount;
-    if (newBuckets && newCount) {
-        Node* fill = newBuckets;  // src: GUESS (high)
-        do {
-            fill->next = 0;
-            fill++;
-            --newCount;
-        } while (newCount);
+
+    if (newBuckets) {
+        Node* init = newBuckets;  // src: GUESS (high)
+        for (unsigned i = newCount; i != 0; --i) {
+            init->next = 0;
+            ++init;
+        }
     }
+
     if (oldBuckets) {
-        for (Node* src = oldBuckets; oldCount; src++) {  // src: GUESS (medium)
-            --oldCount;
-            if (src->next) {
+        Node* entry = oldBuckets;  // src: GUESS (medium)
+        while (oldCount--) {
+            if (entry->next) {
                 unsigned hash;  // src: GUESS (medium)
-                BSCRC32_CRC_8Bytes(&hash, src->k);
+                BSCRC32_CRC_8Bytes(&hash, entry->k);
                 Node* buckets = table->buckets;  // src: GUESS (medium)
                 if (buckets) {
-                    unsigned mask = table->count - 1;  // src: GUESS (medium)
-                    Node* slot = &buckets[hash & mask];  // src: GUESS (medium)
-                    if (slot->next) {
-                        unsigned freeCount = table->used;  // src: GUESS (low)
-                        Node* freeNode = 0;  // src: GUESS (medium)
-                        if (freeCount) {
-                            unsigned cursor = table->cursor;  // src: GUESS (low)
-                            Node* cand;  // src: GUESS (low)
-                            do {
-                                cursor = mask & (cursor - 1);
-                                table->cursor = cursor;
-                                cand = &buckets[cursor];
-                                if (cand->next)
-                                    cand = freeNode;
-                                freeNode = cand;
-                            } while (!cand);
-                            table->used = freeCount - 1;
-                        }
-                        unsigned hash2;  // src: GUESS (medium)
-                        BSCRC32_CRC_8Bytes(&hash2, slot->k);
-                        Node* targetSlot = &buckets[hash2 & (table->count - 1)];  // src: GUESS (medium)
-                        if (slot == targetSlot) {
-                            if (freeNode) {
-                                cp24(freeNode, src);
-                                freeNode->next = slot->next;
-                                slot->next = freeNode;
-                            } else {
-                                *_errno() = 0x16;
-                                _invalid_parameter_noinfo();
-                                freeNode->next = slot->next;
-                                slot->next = 0;
-                            }
-                        } else {
-                            for (Node* chain = targetSlot->next; chain != slot; chain = chain->next)  // src: GUESS (medium)
-                                targetSlot = chain;
-                            if (freeNode) {
-                                cp24(freeNode, slot);
-                                freeNode->next = slot->next;
-                            } else {
-                                *_errno() = 0x16;
-                                _invalid_parameter_noinfo();
-                            }
-                            targetSlot->next = freeNode;
-                            cp24(slot, src);
-                            slot->next = (Node*)table->f10;
-                        }
-                    } else {
-                        cp24(slot, src);
-                        slot->next = (Node*)table->f10;
+                    Node* dest = &buckets[hash & (table->count - 1)];  // src: GUESS (medium)
+                    if (!dest->next) {
+                        memcpy_s(dest, sizeof(Node), entry, sizeof(Node));
+                        dest->next = (Node*)table->f10;
                         table->used--;
+                    } else {
+                        Node* newEntry = FindFree_1414aed30(table, buckets);  // src: GUESS (medium)
+                        unsigned destHash;  // src: GUESS (medium)
+                        BSCRC32_CRC_8Bytes(&destHash, dest->k);
+                        Node* home = &buckets[destHash & (table->count - 1)];  // src: GUESS (medium)
+                        if (dest == home) {
+                            memcpy_s(newEntry, sizeof(Node), entry, sizeof(Node));
+                            newEntry->next = dest->next;
+                            dest->next = newEntry;
+                        } else {
+                            Node* prev = home;  // src: GUESS (medium)
+                            while (prev->next != dest)
+                                prev = prev->next;
+                            memcpy_s(newEntry, sizeof(Node), dest, sizeof(Node));
+                            prev->next = newEntry;
+                            memcpy_s(dest, sizeof(Node), entry, sizeof(Node));
+                            dest->next = (Node*)table->f10;
+                        }
                     }
                 }
             }
+            ++entry;
         }
         ScrapHeap_Deallocate((ScrapHeap*)table->heap, oldBuckets);
     }
