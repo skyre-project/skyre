@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "skd_ints.h"
 
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;

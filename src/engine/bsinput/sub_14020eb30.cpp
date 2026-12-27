@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_14020eb30_table) == 0x28, "Struct_14020eb30_table la
 extern "C" void EmptyFunction_10e80(void* entry, void* sub);  // 140210e80
 extern "C" void* MemoryManager_Deallocate_de6a0(char* mm, void* p, int aligned);  // 140cde6a0
 extern "C" void BSFixedString_Release(void* entry);  // 140eb1100
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void* sub_14020eb30(Struct_14020eb30_table* table /* src: GUESS (medium) */) {

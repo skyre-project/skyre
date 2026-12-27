@@ -147,7 +147,7 @@ extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void sub_141047be0(bhkSerializable* self, void* obj, __int64 arg);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_143337898;
 extern "C" int DAT_143337918;

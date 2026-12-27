@@ -10,7 +10,7 @@
 #include "types/NiFloatController.h"
 #include "skd_ints.h"
 extern "C" char DAT_14181fa18[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names

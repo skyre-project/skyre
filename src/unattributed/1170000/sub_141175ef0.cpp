@@ -10,7 +10,7 @@ struct Opaque_141175ef0_block;
 
 // sub_140cde6a0 = MemoryManager::Deallocate (known name, comment only)
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 
 extern "C" void sub_141175ef0(Opaque_141175ef0_block* block /* src: GUESS (medium) */) {

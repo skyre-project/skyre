@@ -127,7 +127,7 @@ extern "C" void std_shared_ptr_dtor_84e80(void* self);  // 141284e80
 extern "C" const char DAT_141b58020[];  // "" (empty default string)
 extern "C" const char DAT_141ad6210[];  // "bnet::Mods::Purchase"
 extern "C" char DAT_14369a810;  // the memory manager
-extern "C" volatile int DAT_14369ac98;  // its init-once flag
+extern "C" int DAT_14369ac98;  // its init-once flag
 extern "C" void* vtbl_141ad61c8[];  // CallbackImpl<1, UniquePtr<Wallet::PurchaseResult>, HttpResponseInfo>
 extern "C" void* vtbl_141ad62e0[];  // CallableBase<ICopyableCallable, lambda>
 extern "C" void* vtbl_141ad6308[];  // CopyableCallable<lambda>

@@ -91,7 +91,7 @@ static_assert(sizeof(Struct_141587bc0_shadowNode) == 0x78, "Struct_141587bc0_sha
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" uint64_t DAT_1420d68b0;
 extern "C" uint16_t DAT_1420d6838;
 extern "C" float DAT_1434869ac;

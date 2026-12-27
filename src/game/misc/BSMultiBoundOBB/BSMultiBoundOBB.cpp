@@ -67,7 +67,7 @@ static_assert(sizeof(Struct_140fd0410_planes) == 0x64, "Struct_140fd0410_planes 
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char vtbl_1417fffb8[];
 extern "C" volatile long DAT_14331c620;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141800260[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250

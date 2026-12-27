@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_1401f7340_self) == 0x28, "Struct_1401f7340_self layo
 }
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // Releases/clears a 0x18-stride entry array owned by self (+4 count, +0x20 array), optionally freeing the array.
 extern "C" long long sub_1401f7340(Struct_1401f7340_self* self /* src: GUESS (medium) */,

@@ -54,7 +54,7 @@ extern "C" __m128 DAT_141844d70;
 extern "C" __m128 DAT_141844d50;
 extern "C" float DAT_141b5be28;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

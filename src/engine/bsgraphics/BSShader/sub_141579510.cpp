@@ -18,7 +18,7 @@ struct Struct_141579510_self {
 static_assert(sizeof(Struct_141579510_self) == 0x28, "Struct_141579510_self layout");
 }
 extern "C" void EmptyFunction_797d0(void*, void*);  // 1415797d0
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_141579510(Struct_141579510_self* self /* src: GUESS (medium) */) {

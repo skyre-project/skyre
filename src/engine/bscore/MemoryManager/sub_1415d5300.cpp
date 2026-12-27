@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1415d5300_vecEnd) == 0x10, "Struct_1415d5300_vecEnd 
 // Opaque_1415d5300_slot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415d5300_slot;
 
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char* DAT_14369add0;
 extern "C" char* DAT_14369add8;

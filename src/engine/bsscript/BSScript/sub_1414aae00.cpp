@@ -19,7 +19,7 @@ struct Struct_1414aae00_node {
 };
 static_assert(sizeof(Struct_1414aae00_node) == 0x40, "Struct_1414aae00_node layout");
 }
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct CompiledScriptStringTable;

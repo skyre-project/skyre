@@ -8,7 +8,7 @@
 extern "C" __declspec(dllimport) void EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void* cs);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 struct MemoryManager;
 extern "C" void* DAT_1431e0138;

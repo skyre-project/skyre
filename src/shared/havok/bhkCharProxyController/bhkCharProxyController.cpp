@@ -362,7 +362,7 @@ extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
 extern "C" void* hkArrayBase_hkpConstraintChainInstance_pushBack(ahkpCharacterProxy* a1, bhkCharProxyController* a2);  // 140b9e410
 extern "C" char sub_141064b30(char* a1, unsigned a2, long long a3);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420bce08[];
 extern "C" char vtbl_1418272c0[];
 extern "C" char vtbl_1418286a8[];

@@ -8,7 +8,7 @@
 #include "global_names.h"  // global names
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a6c138[];
 extern "C" void BSNiNode_dtor_05370(void** a);  // 141005370
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c

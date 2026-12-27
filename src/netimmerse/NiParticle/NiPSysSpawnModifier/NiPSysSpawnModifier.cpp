@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140fb9820_owner) == 0x160, "Struct_140fb9820_owner l
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a66c20[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0

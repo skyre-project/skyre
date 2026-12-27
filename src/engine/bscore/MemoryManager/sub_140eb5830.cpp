@@ -20,7 +20,7 @@ extern "C" void* CompressedArchiveFile_ctor(char* t, void* a2, void* a3, void* a
 
 extern "C" Archive* DAT_1433017f0[18];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct ArchiveEntry {

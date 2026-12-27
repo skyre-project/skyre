@@ -58,7 +58,7 @@ extern "C" void BSTArray_dtor(clib::BSTArray<void>* array);  // 140262f20
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417e16e8;
 struct IAllocatorFunctor;

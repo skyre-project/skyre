@@ -11,7 +11,7 @@ extern "C" void ReadNiPoint3(char* dst, NiStream* ctx);  // 140edbfb0
 extern "C" void NiPlane_SaveBinary(char* dst /* src: GUESS (medium) */, NiStream* ctx /* src: GUESS (medium) */);  // 140ef76a0
 extern "C" void NiPoint3_SaveBinary(char* dst /* src: GUESS (medium) */, NiStream* ctx /* src: GUESS (medium) */);  // 140edc070
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141a51048[];

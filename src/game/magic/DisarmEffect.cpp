@@ -30,7 +30,7 @@ extern "C" void Actor_GetLevel(Actor* a);
 extern "C" bool Actor_IsAttacking_cb940(Actor* p);
 extern "C" bool ActiveEffectFactory_CheckTargetLevelMagnitude(int a1, MagicTargetRefHandle* a2);
 extern "C" unsigned DAT_14369a278;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 extern "C" char DAT_1418f6ef0[];

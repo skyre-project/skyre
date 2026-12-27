@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140a6c660_v2) == 0x10, "Struct_140a6c660_v2 layout")
 struct Rec;
 extern "C" char DAT_1419b36d8[];
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 

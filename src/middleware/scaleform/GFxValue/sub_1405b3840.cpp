@@ -95,7 +95,7 @@ extern "C" char* DAT_1420abc78;
 extern "C" char* DAT_1420ae900;
 extern "C" char* DAT_14219ded8;
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct ScopedStorage : Storage {

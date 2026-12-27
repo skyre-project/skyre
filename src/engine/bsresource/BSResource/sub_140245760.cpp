@@ -25,7 +25,7 @@ struct Table {
 
 extern "C" char DAT_142079f40[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void BSTScatterTable_Rehash_471b0(void* t);  // 1402471b0
 extern "C" long long sub_140247b40(void* a, void* k, void* c);

@@ -6,7 +6,7 @@
 // Opaque_1415de8f0_block: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415de8f0_block;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // Frees the block through the MemoryManager singleton, initialising it first if needed.
 extern "C" void sub_1415de8f0(Opaque_1415de8f0_block* block /* src: GUESS (medium) */) {

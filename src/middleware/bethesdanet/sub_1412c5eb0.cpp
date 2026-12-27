@@ -29,7 +29,7 @@ extern "C" void* sub_1412e4b70(void* a1, unsigned long long a2, void* a3, void* 
 extern "C" void* vtbl_141ad61e8[];
 extern "C" void* vtbl_141ae0570[];
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

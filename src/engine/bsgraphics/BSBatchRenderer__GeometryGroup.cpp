@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_14155dd70_self) == 0x28, "Struct_14155dd70_self layo
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" BSBatchRenderer* BSBatchRenderer_ctor(void* a1, int a2);
 // 14155e1c0

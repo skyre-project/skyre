@@ -99,7 +99,7 @@ struct PathingRequest;
 extern "C" void CombatPath_dtor_d8c20(unsigned long long* p1, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 struct Struct_14089b3c0;
 extern "C" CombatPathingRequest* CombatPathingRequest_ctor_e4d90(void** self);  // 1408e4d90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250

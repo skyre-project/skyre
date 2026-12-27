@@ -52,7 +52,7 @@ extern "C" char DAT_14219dde1;
 extern "C" int DAT_14219deb8;
 extern "C" __int64 DAT_1431df300;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) int boot_tls2a08;
 namespace trigger_update {
 

@@ -11,7 +11,7 @@
 struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_14158deb0(BSSubIndexLandTriShape* self /* src: GUESS (high) */, BSSubIndexLandTriShape* dst /* src: GUESS (high) */, NiCloningProcess* extra /* src: GUESS (low) */) {
     unsigned int count = 0;  // src: GUESS (medium) (loop index and return value)

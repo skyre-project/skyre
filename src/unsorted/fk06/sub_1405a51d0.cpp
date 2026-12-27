@@ -24,7 +24,7 @@ extern "C" const char* DAT_143211020;
 extern "C" int DAT_14321102c;
 extern "C" int DAT_143211170;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned char DAT_1420b4670[];
 extern "C" char DAT_1420b46a0;
 extern "C" char DAT_1420b46a1;

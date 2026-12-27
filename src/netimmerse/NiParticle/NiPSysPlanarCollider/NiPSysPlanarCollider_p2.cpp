@@ -10,7 +10,7 @@
 struct MemoryManager;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_1420ced48;
 extern "C" float DAT_1420ced4c;

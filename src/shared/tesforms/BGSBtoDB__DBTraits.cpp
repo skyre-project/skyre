@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1405048a0_owner) == 0x20, "Struct_1405048a0_owner la
 }
 extern "C" char DAT_1417eedc8[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_14331d7c0;
 struct Stream;

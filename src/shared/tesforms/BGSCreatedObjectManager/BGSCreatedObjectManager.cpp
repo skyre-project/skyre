@@ -108,7 +108,7 @@ extern "C" void* BSTSet_std_uint64_t_SetAt(void* table, const void* a2, const vo
 extern "C" void EmptyFunction_41120();  // 140641120
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct EntryVal {

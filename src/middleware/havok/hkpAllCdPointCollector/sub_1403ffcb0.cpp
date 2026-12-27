@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1403ffcb0(void* p) {
     try {

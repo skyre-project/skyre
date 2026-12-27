@@ -142,7 +142,7 @@ extern "C" char vtbl_141b59e38[];
 extern "C" __m128 DAT_141b5c180;
 extern "C" char DAT_1420db890[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 __forceinline void* mm_alloc(size_t size) {
     if (MemoryManager_Instance_uiinitFence != 2) {

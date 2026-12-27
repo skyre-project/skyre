@@ -42,7 +42,7 @@ extern "C" void BSScript_Stack_Dtor(BSScript__Stack* self);  // 14149e350: BSScr
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1414c4c30(Struct_1414c4c30_self* self /* src: GUESS (medium) */, void (*releaseSlot /* src: GUESS (medium) */)(char*, char*), bool freeStore /* src: GUESS (medium) */) {
     Struct_1414c4c30_slot_2* slot = (Struct_1414c4c30_slot_2*)self->unk20;  // src: GUESS (medium)

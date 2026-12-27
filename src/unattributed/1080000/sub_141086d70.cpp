@@ -17,7 +17,7 @@ extern "C" void sub_140cde330(char* mm, void* ptr, bool aligned);
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char vtbl_141a83ef0[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

@@ -29,7 +29,7 @@ extern "C" const char* DAT_1432049e0;
 extern "C" int DAT_1432049e8;
 extern "C" int DAT_1432049ec;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

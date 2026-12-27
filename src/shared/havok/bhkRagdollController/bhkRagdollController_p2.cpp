@@ -356,7 +356,7 @@ extern "C" char* DAT_1420d1f70;
 extern "C" DWORD DAT_14325a844;
 extern "C" char DAT_1433377f8[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" Node1402fa190* bhkCollisionObject_func(char* self);
 extern "C" float* NiTransform_times(float* A, float* out, float* B);  // 1403059a0
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0

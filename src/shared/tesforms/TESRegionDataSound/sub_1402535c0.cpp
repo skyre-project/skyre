@@ -56,7 +56,7 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, u
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417e16e8;
 

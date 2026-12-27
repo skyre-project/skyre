@@ -112,7 +112,7 @@ extern "C" float DAT_141b5be14;
 extern "C" float DAT_1420a1f18;
 extern "C" float DAT_1420a1f30;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(void* a, void* b);  // 14086a730
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0

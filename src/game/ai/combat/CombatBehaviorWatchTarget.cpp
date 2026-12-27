@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_1408bb120_tlsData) == 0x160, "Struct_1408bb120_tlsDa
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" float DAT_14324430c;
 struct BGSSaveGameBuffer;

@@ -68,7 +68,7 @@ struct Struct_14082b1e0_table {
 };
 static_assert(sizeof(Struct_14082b1e0_table) == 0x28, "Struct_14082b1e0_table layout");
 }
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSTScatterTable_Insert_2a650(char* table, void* key, void* value);  // 14082a650
 

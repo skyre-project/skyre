@@ -3,7 +3,7 @@
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14125ccd0(void** a1) {
     try {

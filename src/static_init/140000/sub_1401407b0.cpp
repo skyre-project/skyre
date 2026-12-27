@@ -7,7 +7,7 @@
 struct Opaque_1401407b0_v4;
 extern "C" char DAT_141b5b168[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void Sizing_mpSizer_DeleteAllChildren(char* self);  // 1415e6ae0
 

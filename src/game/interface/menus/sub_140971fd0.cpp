@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_140971fd0_payload) == 0x10, "Struct_140971fd0_payloa
 
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" UIMessageQueue* DAT_1421a05c0;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1432584e8[];
 

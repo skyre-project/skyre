@@ -152,7 +152,7 @@ extern "C" void BSOcclusionShape_ctor(BSOcclusionShape* p);  // 140fdb650
 extern "C" void NiPlane_ctor_f7430(void* p);  // 140ef7430
 extern "C" char DAT_141a6dda8[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;

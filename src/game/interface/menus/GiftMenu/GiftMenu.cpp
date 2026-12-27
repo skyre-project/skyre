@@ -182,7 +182,7 @@ extern "C" uint64_t DAT_143256680;
 extern "C" uint32_t DAT_143256688;
 extern "C" void* DAT_143256690;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
 extern "C" unsigned GFxValue_Release(char* a1);  // 140575960

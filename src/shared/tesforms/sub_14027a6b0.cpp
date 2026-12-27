@@ -32,7 +32,7 @@ extern "C" char DAT_14207aec8[];
 extern "C" char* DAT_14207af18;
 extern "C" long long DAT_14207aefc;
 extern "C" unsigned int DAT_14207af04;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void EmptyFunction_7adf0();  // 14027adf0
 extern "C" void EmptyFunction_7ade0(void*, void*);  // 14027ade0

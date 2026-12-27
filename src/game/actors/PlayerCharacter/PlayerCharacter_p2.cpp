@@ -753,7 +753,7 @@ extern "C" float DAT_1420ceda8[4];
 extern "C" unsigned int DAT_1420cedb8;
 extern "C" void* DAT_143244aa8;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char* BipedAnim_ctor(char* a1, long long owner, NiAVObject* root);  // 140217c10
 extern "C" void BipedAnim_dtor(char* self);  // 140217d30
 extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0

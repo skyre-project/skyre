@@ -167,7 +167,7 @@ extern char DAT_14219fe00[];
 extern int DAT_1421a0590;
 extern char* DAT_1431e0458;
 extern MemoryManager DAT_14369a810;
-extern volatile int DAT_14369ac98;
+extern int DAT_14369ac98;
 extern "C" __declspec(thread) int boot_tls2a08;
 
 Table* ScriptEventSourceHolder_ctor(Table* self);

@@ -32,7 +32,7 @@ struct Struct_140768410_self {
 static_assert(sizeof(Struct_140768410_self) == 0x8, "Struct_140768410_self layout");
 }
 extern "C" void EmptyFunction_6b160(void*, void*);  // 14076b160
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_140768410(clib::BSTScatterTableBody* self /* src: GUESS (medium) */) {

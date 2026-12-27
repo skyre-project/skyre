@@ -127,7 +127,7 @@ extern "C" void** CombatBehaviorThread_ctor(void** param_1, long long param_2, v
 extern "C" void CombatBehaviorThread_SetCurrentNode(char* a, char* b);  // 140873020
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 // Struct_140870f50_actual: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140870f50_actual {

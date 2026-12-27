@@ -6,7 +6,7 @@
 struct Opaque_141790fa0_p;
 
 extern "C" void* DAT_143204d50;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 

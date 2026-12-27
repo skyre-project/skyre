@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1401d25e0_item) == 0x28, "Struct_1401d25e0_item layo
 namespace {
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);
 
 // sub_1401d25e0  name: DestructibleObjectData::~DestructibleObjectData  // src: FO4_PDB (order: between 1401d2570 and 1401d26b0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 220, here 195)

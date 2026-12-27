@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140a34c40_functor) == 0x20, "Struct_140a34c40_functo
 }
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_1419a3be0[];
 #include <stdint.h>
 #include "global_names.h"  // global names

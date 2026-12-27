@@ -12,7 +12,7 @@ extern "C" void TESFormArray_Free(void* self);
 extern "C" void TESFormPtrArray_Clear(void* self);
 extern "C" void operator_delete_sized(__int64 aw1);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 struct InnerNode {
     char pad[0x38];

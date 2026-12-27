@@ -119,7 +119,7 @@ static_assert(sizeof(Struct_14072b3f0_p7) == 0x208, "Struct_14072b3f0_p7 layout"
 
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5be90;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(TESObjectREFR* self);  // 1402f3e00
 extern "C" bool Actor_CheckBreathTimer(char* t);  // 140673a50

@@ -35,7 +35,7 @@ struct TagScope {
 typedef long long (*fn_t)(void*, int, void*);
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" unsigned int DAT_14369a278;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void** TESObjectCELL_ctor(void** param_1);  // 1402b7ce0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250

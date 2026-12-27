@@ -46,7 +46,7 @@ extern "C" char* DAT_1431e0138;
 extern "C" char DAT_141adda78[];
 extern "C" char DAT_141adddb8[];
 extern "C" char DAT_141ad4928[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_14369a810[];
 extern "C" const char DAT_141addab8[];
 

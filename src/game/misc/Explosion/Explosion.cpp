@@ -465,7 +465,7 @@ extern "C" float DAT_1420aac88;
 extern "C" char DAT_1420ced98[];
 extern "C" unsigned DAT_14219e55c;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct ExplosionBase {

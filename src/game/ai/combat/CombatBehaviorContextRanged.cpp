@@ -105,7 +105,7 @@ extern "C" unsigned long long CombatInventoryItemRanged_QAmmo(char* a);  // 1408
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* Actor_GetFireNode_92260(Actor* a, TESObjectWEAP* b);  // 140692260
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" float DAT_1420a1c00;
 namespace {

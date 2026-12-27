@@ -75,7 +75,7 @@ extern "C" PlayerCharacter* DAT_143230778;
 extern "C" Inventory3DManager* DAT_1432309f8;
 extern "C" unsigned DAT_143256180;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" char TESDescription_GetDescription(char* a1, BSStr* a2, char* a3, int a4);  // 1401e1380
 extern "C" void ActorEquipManager_ToggleEquipItem(char* a1, long long a2, long long* a3, long long a4, bool a5);  // 1406dd100

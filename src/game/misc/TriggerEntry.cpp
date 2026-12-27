@@ -94,7 +94,7 @@ static_assert(sizeof(Struct_140406fb0_self) == 0x30, "Struct_140406fb0_self layo
 }
 extern "C" char DAT_141867ea0[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 
 // sub_140408a30  name: TriggerEntry::`scalar deleting destructor'  // src: LE_MAP (??_GTriggerEntry@@UAEPAXI@Z, matched by vtable slot 0x0 of TriggerEntry)

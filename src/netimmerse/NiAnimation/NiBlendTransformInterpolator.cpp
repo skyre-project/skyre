@@ -34,7 +34,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void** NiBlendInterpolator_ctor_5ccf0(void** self);  // 140f5ccf0
 extern "C" unsigned int DAT_14369a278;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a54ba0[];
 namespace {
 struct TagScope {

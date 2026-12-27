@@ -64,7 +64,7 @@ extern "C" __int64 BSPlatform_GetUserLanguage();  // 1412b4d00
 extern "C" void sub_1412b71c0();
 
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char str_141b58020[];
 
 namespace {

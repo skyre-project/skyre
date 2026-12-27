@@ -84,7 +84,7 @@ extern "C" char vtbl_1417e16e8[];
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" char DAT_1436991b8[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void BSTArray_NiPointer_NiAVObject_Add(long long* self, long long p);  // 140222820
 extern "C" void BSTArray_NiPointer_PushBack_5fba0(long long* arr, long long val);  // 14065fba0

@@ -6,7 +6,7 @@
 extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* ActorValueInfo_ctor(void* p /* src: GUESS (medium) */, int n /* src: GUESS (medium) */, void* extra /* src: GUESS (low) */);  // 140445700

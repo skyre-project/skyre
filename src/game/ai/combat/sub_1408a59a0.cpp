@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1408a59a0_refObj) == 0xC, "Struct_1408a59a0_refObj l
 struct Opaque_1408a59a0_initArg;
 // sub_1408a59a0: allocate 0xD8-byte CombatPathBuilderOpen, take refs on arg, construct in place, return ptr (or null).
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct CombatPathBuilderOpen;

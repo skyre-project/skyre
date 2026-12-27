@@ -123,7 +123,7 @@ extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" MemoryManager DAT_14369a810;
 struct Struct_141203070;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size /* src: GUESS (low) */, IAllocatorFunctor* alloc /* src: GUESS (low) */, unsigned cap /* src: GUESS (low) */, unsigned arg /* src: GUESS (low) */);  // 140ce0a20

@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1405a0f20_hdr) == 0xC0, "Struct_1405a0f20_hdr layout
 }
 
 extern "C" MemoryManager DAT_14369a810;  // MemoryManager singleton
-extern "C" volatile int DAT_14369ac98;  // one-time init state; 2 = initialised
+extern "C" int DAT_14369ac98;  // one-time init state; 2 = initialised
 
 // Calls MemoryManager::Deallocate (known name, see note above).
 extern "C" void* sub_1405a0f20(JPEGDecoder* owner /* src: GUESS (low) */) {

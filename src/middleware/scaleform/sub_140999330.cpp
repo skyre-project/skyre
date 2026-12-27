@@ -72,7 +72,7 @@ extern "C" char vtbl_141985ca0[];
 extern "C" char* DAT_143230778;
 extern "C" unsigned char DAT_143258d90;
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void BGSInstancedQuestObjective_GetDisplayText(void* a1, void* a2);  // 140391bf0
 extern "C" unsigned char PlayerCharacter_GetQuestTargetArray(char* a1, unsigned long long* a2, unsigned long long* a3);  // 14074ae00

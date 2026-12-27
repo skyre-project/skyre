@@ -28,7 +28,7 @@ extern "C" unsigned char DAT_1431e0dac;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 extern "C" unsigned int DAT_143275610;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 struct SoundNode {
     void* item;

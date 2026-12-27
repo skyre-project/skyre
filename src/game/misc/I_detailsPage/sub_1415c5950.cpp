@@ -113,7 +113,7 @@ extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 extern "C" char DAT_141b58020;
 extern "C" __m128i DAT_141b5c0d0;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void** DAT_14369ae78;
 extern "C" uint32_t DAT_14369ae88;
 

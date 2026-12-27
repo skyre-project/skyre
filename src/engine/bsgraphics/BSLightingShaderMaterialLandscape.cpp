@@ -48,7 +48,7 @@ __forceinline void rel_nostore(void** slot) {
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void BSLightingShaderMaterialBase_CopyMembers(long long param_1, long long param_2);  // 1415237e0
 extern "C" long long BSLightingShaderMaterialBase_ClearTextures(BSLightingShaderMaterialBase* material /* src: GUESS (high) */);  // 141523e50
 namespace {

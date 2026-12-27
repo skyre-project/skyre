@@ -27,7 +27,7 @@ extern "C" unsigned DAT_143230774;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" PlayerRegionState DAT_1432423f0;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* param_1, TESObjectREFR* param_2);  // 14017e4b0
 extern "C" long long TESForm_SetInGameFormFlags(TESForm* self, unsigned short mask, bool set);  // 1401e6b60

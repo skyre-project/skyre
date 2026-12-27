@@ -12,7 +12,7 @@ extern "C" char* sub_140f60860(void* a1);
 extern "C" void EmptyFunction_608c0(void* a1);  // 140f608c0
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned char DAT_14331eb80[];
 extern "C" void* (*DAT_14331de00[])(void*, unsigned int);
 

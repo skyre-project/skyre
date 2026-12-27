@@ -70,7 +70,7 @@ extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* DAT_1431a5490;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 
@@ -312,7 +312,7 @@ long long* TESLevSpell::GetLeveledSpells(char* owner /* src: GUESS (low) */) {
                         } while (probe);
                         if (probe) skip = true;
                     } else {
-                        // (*(int*)&DAT_14369ac98) is a one-time-init guard; 2 means ready
+                        // DAT_14369ac98 is a one-time-init guard; 2 means ready
                         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
                         Struct_140272cb0* allocated = (Struct_140272cb0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)

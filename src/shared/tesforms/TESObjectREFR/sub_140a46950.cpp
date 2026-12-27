@@ -37,7 +37,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 
 extern "C" void* DAT_1431df300;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_1419a8068[];
 extern "C" SkyrimVM* DAT_1421a36e0;
 

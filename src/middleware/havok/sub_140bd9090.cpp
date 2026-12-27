@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140bd9090_a1) == 0x10, "Struct_140bd9090_a1 layout")
 extern "C" void* MemoryManager_GetThreadScrapHeap_dd7e0(char* mgr, const char* name);  // 140cdd7e0
 
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140bd9090(Struct_140bd9090_a1* a1) {
     try {

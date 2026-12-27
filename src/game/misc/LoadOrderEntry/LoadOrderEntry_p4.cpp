@@ -99,7 +99,7 @@ __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 extern void* vtbl_141b5a690[];
 extern void* vtbl_141b59880[];
 extern MemoryManager DAT_14369a810;
-extern volatile int DAT_14369ac98;
+extern int DAT_14369ac98;
 extern void* DAT_14369aea8;
 
 extern __m128 DAT_141b5c180;

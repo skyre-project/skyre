@@ -9,7 +9,7 @@
 struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a72d88[];
 
 // sub_1410027b0  name: CreateNS_BSMultiBoundCapsule::Create  // src: FO4_PDB (order: between 141002760 and 141002830; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 97, here 125)

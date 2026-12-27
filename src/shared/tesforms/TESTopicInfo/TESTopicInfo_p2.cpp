@@ -53,7 +53,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char* DAT_1431e0a30;
 extern "C" char* DAT_1431e0a38;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(char* form, int n);  // 1401e5ae0

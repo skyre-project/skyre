@@ -12,7 +12,7 @@
 // Opaque_14158dfd0_block: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14158dfd0_block;
 extern "C" char DAT_141b50a30[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void* BSSubIndexTriShape_dtor_f6610(BSSubIndexLandTriShape* p);  // 140ff6610
 extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c

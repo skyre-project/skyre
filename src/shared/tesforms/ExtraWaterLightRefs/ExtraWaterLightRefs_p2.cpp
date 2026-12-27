@@ -74,7 +74,7 @@ static_assert(sizeof(Struct_140184030_insertedNode) == 0x10, "Struct_140184030_i
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 
 // sub_14017de70  name: ExtraWaterLightRefs::~ExtraWaterLightRefs  // src: COMMONLIB (vtable slot 0x0: virtual ~ExtraWaterLightRefs())

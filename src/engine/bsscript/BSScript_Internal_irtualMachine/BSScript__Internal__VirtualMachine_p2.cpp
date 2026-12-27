@@ -263,7 +263,7 @@ static_assert(sizeof(Locals) == 0x68, "rbp-0x59 .. rbp+0xf");
 }
 extern "C" char vtbl_141b29de8[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct Owner;

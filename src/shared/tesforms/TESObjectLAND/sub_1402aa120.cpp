@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_1402aa120_src) == 0x30, "Struct_1402aa120_src layout
 }
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;

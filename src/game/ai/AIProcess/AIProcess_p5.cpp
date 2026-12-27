@@ -336,7 +336,7 @@ struct RefGuard {
 }
 // Opaque_1406f0370_raw50: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406f0370_raw50;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" Struct_140732de0* MiddleHighProcessData_ctor(Struct_140732de0* p);

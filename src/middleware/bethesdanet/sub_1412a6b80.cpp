@@ -40,7 +40,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned lo
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" void bnet_SteamExternalAuthInfo_ctor(void* dst, void* src, unsigned long long n);  // 14131a960
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141ad8440[];
 
 extern "C" void** sub_1412a6b80(char* object /* src: GUESS (low) */, void** a2) {

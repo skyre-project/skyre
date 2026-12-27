@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1412ec3d0_castReq) == 0x88, "Struct_1412ec3d0_castRe
 extern "C" char desc_14217baf8[];
 extern "C" char desc_14218ecd0[];
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* BSPlatform_BSAsyncRequestMap_Find(unsigned long long key);  // 1412b2b60

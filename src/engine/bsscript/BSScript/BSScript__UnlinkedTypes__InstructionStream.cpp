@@ -48,7 +48,7 @@ static_assert(sizeof(Struct_1414d72d0_srcEntry) == 0x10, "Struct_1414d72d0_srcEn
 namespace {
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* BSScript_UnlinkedTypes_InstructionStream_AddArgument(void* self, void* value);  // 1414d8e40
 // sub_1414d7400 -- InstructionStream / temp-block list dtor. Runs with the TLS allocation tag set to 0x17: walks the
 // argument block list starting at +0x30 (block: +8 next, +0x10 u32 used, +0x18 Value array of 12-byte entries); every

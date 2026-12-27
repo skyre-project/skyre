@@ -48,7 +48,7 @@ extern "C" char DAT_14197ed90[];
 extern "C" unsigned long long DAT_143230778;
 extern "C" char* DAT_1420af260;
 extern "C" int DAT_1433363c4;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1418f02e0[];
 extern "C" char DAT_1432584f8[];

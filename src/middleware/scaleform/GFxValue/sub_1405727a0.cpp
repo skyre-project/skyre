@@ -98,7 +98,7 @@ void MessageBoxMenu_QueueMessage(long long messageBox);
 
 extern long long DAT_1432049c0;
 extern char DAT_14369a810[];
-extern volatile int DAT_14369ac98;
+extern int DAT_14369ac98;
 extern char DAT_1418eec40[];  // MessageBoxData vftable
 extern char DAT_1418eedd8[];  // ContentMenu::errorCallback vftable
 extern char DAT_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> vftable

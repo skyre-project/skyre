@@ -13,7 +13,7 @@ extern "C" void EmptyFunction_a2d60(void* entry, void* valuePtr);  // 1402a2d60
 extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

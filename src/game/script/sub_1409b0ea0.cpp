@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1409b0ea0_list) == 0x28, "Struct_1409b0ea0_list layo
 // sub_1409b0ea0: clear a fixed-stride array of ref-counted entries, free the buffer, reset the header.
 extern "C" void EmptyFunction_b1850(void*, void*);  // 1409b1850
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1409b0ea0(Struct_1409b0ea0_list* list /* src: GUESS (low) */) {

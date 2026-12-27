@@ -118,7 +118,7 @@ static_assert(sizeof(Struct_141616410_innerCtrl1) == 0x20, "Struct_141616410_inn
 }
 extern "C" {
 extern MemoryManager DAT_14369a810;
-extern volatile int DAT_14369ac98;
+extern int DAT_14369ac98;
 extern void* DAT_14369aea8;
 extern float DAT_1420db8b0[4];
 extern __m128 DAT_141b5c180;

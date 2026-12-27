@@ -36,7 +36,7 @@ struct Opaque_14032d1d0_subRecBuf;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadVMData(char* self, TESFile* form);  // 1401e6640

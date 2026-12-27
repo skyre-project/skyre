@@ -97,7 +97,7 @@ extern "C" void* BSPSysLODModifier_Create();
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
 extern "C" void* vtbl_1417e16e8;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned char DAT_1433d3d10;
 extern "C" void* DAT_1432309e0;
 extern "C" char DAT_1433d4070[];

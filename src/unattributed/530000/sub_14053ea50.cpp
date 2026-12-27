@@ -6,7 +6,7 @@
 // Opaque_14053ea50_bits: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14053ea50_bits;
 // Builds a bitmask of ceil((owner->+0x24 + 1) / 8) bytes for count indexed entries via vtable queries and helpers.
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;

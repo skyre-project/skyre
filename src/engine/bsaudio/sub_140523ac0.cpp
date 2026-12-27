@@ -54,7 +54,7 @@ extern "C" char* DAT_1420b3718;
 
 extern "C" volatile unsigned long DAT_143203fd0;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" bool BSTScatterTable_Insert_241c0(void* table, const void* key_ptr, const void* val_ptr, void* extra_ptr);  // 1405241c0

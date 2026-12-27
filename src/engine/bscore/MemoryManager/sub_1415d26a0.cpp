@@ -39,7 +39,7 @@ extern "C" unsigned long long sub_1415e2cc0(void* s);
 extern "C" void LoadOrder_RenameMod(void* mgr, void* p);  // 1415eeeb0
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_14369acb8;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1415d26a0(int mode /* src: GUESS (low) */, char**** ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {

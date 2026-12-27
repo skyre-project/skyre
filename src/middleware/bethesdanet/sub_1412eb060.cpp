@@ -23,7 +23,7 @@ struct Vec3 {
 };
 
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned long long DAT_141ae4400;
 
 extern "C" unsigned int BSPlatform_GetBNetResultFromError(__int64 a1);  // 1412b4840

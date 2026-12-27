@@ -85,7 +85,7 @@ struct Opaque_140ff2710_ctx;
 struct Opaque_140ff2710_parent;
 struct Node;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_14181aba0[];
 extern "C" char DAT_141921740[];
 struct MemoryManager;

@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_1405fce10_srcShared) == 0x10, "Struct_1405fce10_srcS
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" __int64 sub_1405fce10(Struct_1405fce10_srcShared* srcShared /* src: GUESS (medium) */, __int64* listHead /* src: GUESS (medium) */) {
     __int64 ret;  // src: GUESS (medium)

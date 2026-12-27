@@ -152,7 +152,7 @@ extern "C" float DAT_14331c65c;
 extern "C" char vtbl_1418e5ea0[];
 extern "C" char vtbl_1418e5ee0[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" TES* DAT_1432303b8;
 extern "C" unsigned int DAT_1420b3970;
 extern "C" unsigned int DAT_1420b3988;

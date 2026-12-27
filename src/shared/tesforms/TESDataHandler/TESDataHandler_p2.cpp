@@ -178,7 +178,7 @@ struct IAllocatorFunctor;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" TES* DAT_1432303b8;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dc078[];

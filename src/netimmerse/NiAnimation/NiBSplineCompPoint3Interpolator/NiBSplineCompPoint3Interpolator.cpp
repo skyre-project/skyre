@@ -28,7 +28,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void NiBSplinePoint3Interpolator_ctor(NiBSplinePoint3Interpolator* p, void*, unsigned b, void*, unsigned long long d);
 extern "C" char DAT_141a58030[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 namespace {
 struct TagScope {

@@ -38,7 +38,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420df648[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" void* ActorCause_GetActorCauseByID(int a1);  // 140441fb0
 extern "C" NonActorMagicCaster* NonActorMagicCaster_ctor_d8d90(NonActorMagicCaster* a1, TESObjectREFR* a2);  // 1405d8d90

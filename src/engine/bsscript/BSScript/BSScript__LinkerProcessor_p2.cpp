@@ -438,7 +438,7 @@ extern "C" int DAT_1433d3b80;
 extern "C" const char* DAT_1433d3b88;
 extern "C" int DAT_1433d3b90;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void BSTArray_Clear_ba870(char* self);
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 extern "C" void ScrapHeap_Deallocate(char* heap, u64 p);

@@ -94,7 +94,7 @@ extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dfd60[];
 extern "C" char desc_1420e7c70[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 struct FreeGuard {
     void* p;

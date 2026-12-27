@@ -601,7 +601,7 @@ extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 1
 extern "C" void BSTHashMap_Insert_644c0(char* self, void** key, unsigned* val, char* out);  // 1405644c0
 extern "C" char DAT_1420b9ff0[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 // Struct_140563540_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140563540_node {

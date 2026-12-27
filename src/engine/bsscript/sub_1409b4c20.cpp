@@ -56,7 +56,7 @@ extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 141
 extern "C" void sub_1409b9000(void* p);
 extern "C" long long sub_1409b5ed0(void* self, int a2, void* out);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 
 namespace {

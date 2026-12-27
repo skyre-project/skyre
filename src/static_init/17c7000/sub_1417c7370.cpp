@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 extern "C" void* DAT_143699be8;
 extern "C" unsigned int DAT_143699bf8;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0

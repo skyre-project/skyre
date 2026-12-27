@@ -105,7 +105,7 @@ extern "C" void MenuList_ShowNoContentPlaceholder(OfflineLoadOrder* self);  // 1
 extern "C" void sub_1415e6c50(void* self, MenuPageHost* arg);
 extern "C" void sub_141603c60(LoadOrderBox* s);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" float DAT_1420db8b8;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5c050;

@@ -272,7 +272,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void MarketplaceContent_PopulateScrapArray(MarketplaceContent* self, void* out);  // 1415bc7b0
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 struct BSStr_1415bcc00 {
     const char* data;

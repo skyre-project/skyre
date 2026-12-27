@@ -32,7 +32,7 @@ extern "C" long long sub_14133d920(char* a1);
 extern "C" void* vtbl_141ad18c8[];
 extern "C" void* vtbl_141aefd80[];
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct IncomingFuncGuard {

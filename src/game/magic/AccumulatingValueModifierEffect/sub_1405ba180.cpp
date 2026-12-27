@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1405ba180_caster) == 0xC0, "Struct_1405ba180_caster 
 
 extern "C" char DAT_1418f5420[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" int DAT_14369a278;
 
 extern "C" EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect* a);  // 1405bb090

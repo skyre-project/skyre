@@ -70,7 +70,7 @@ typedef unsigned long long u64;
 
 extern "C" char DAT_141b58020[];  // the shared empty string
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, u64 size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* MemoryManager_Deallocate_de6a0(char* mm, void* p, int flags);  // 140cde6a0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(u64 obj, void* slot, u64 data);  // 140cf6890

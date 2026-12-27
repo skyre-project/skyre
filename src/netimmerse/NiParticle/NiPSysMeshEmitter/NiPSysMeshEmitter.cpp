@@ -81,7 +81,7 @@ extern "C" unsigned int NiPSysEmitter_CopyMembers(char* src, char* dst, __int64 
 extern "C" long long NiTArray_NiPointer_NiTNewInterface_SetSize_b51c0(NiTObjectArray* self, unsigned int newCount);  // 140fb51c0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 struct TagScope {
     unsigned prev;

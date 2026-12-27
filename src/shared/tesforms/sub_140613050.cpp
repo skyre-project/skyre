@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140613050_self) == 0x38, "Struct_140613050_self layo
 // Opaque_140613050_ptr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140613050_ptr;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" __int64 TArrayBase_Destroy(char* p);  // 140613c00

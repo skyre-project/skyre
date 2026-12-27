@@ -50,7 +50,7 @@ extern "C" void BSPlatform_BNet_ContentQuery_AddRequest(void* a1, void* a2);  //
 
 extern "C" void* vtbl_141adec18;
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct FuncBase {

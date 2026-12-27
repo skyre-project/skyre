@@ -14,7 +14,7 @@ extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // sub_1404b0dc0  name: BSTempEffectSimpleDecal::CleanUpMemory  // src: LE_MAP (?CleanUpMemory@BSTempEffectSimpleDecal@@QAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 11.7, gap 5.0)
 // sub_1404b0dc0: gated teardown of slots 0x100..0x150, per-element release loop over array at 0x158, then holder reset.

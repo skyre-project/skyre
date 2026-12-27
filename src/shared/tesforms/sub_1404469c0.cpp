@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_1404469c0_records) == 0x18, "Struct_1404469c0_record
 typedef unsigned long long u64;
 
 extern "C" char DAT_1420b0ea0[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0

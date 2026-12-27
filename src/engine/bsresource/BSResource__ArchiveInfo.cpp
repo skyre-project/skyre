@@ -120,7 +120,7 @@ extern "C" u64* ScrapHeap_Allocate(char* heap, u64 size, u64 align);
 extern "C" char* sub_140ec47b0(char* a);
 extern "C" int BSBufferedStream_Read(long long* self, void* dst, void* arg, unsigned long long count, long long* outRead);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" int DAT_1420da470;
 extern "C" const __m128i DAT_141a43f30;
 namespace {

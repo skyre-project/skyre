@@ -147,7 +147,7 @@ extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, char** param_2);  //
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" float DAT_1418121c8;
 extern "C" float DAT_141b5be90;
 extern "C" float DAT_1420a0e68;

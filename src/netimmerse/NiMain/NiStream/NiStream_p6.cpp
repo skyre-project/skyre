@@ -33,7 +33,7 @@ struct Struct_140ee8320_self {
 static_assert(sizeof(Struct_140ee8320_self) == 0x308, "Struct_140ee8320_self layout");
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a47090[];
 struct MemoryManager;
 struct NiThread;

@@ -18,7 +18,7 @@ extern "C" unsigned int BSScript_Object_IncRef(BSScript__Object* self);  // 1414
 extern "C" void BSTScatterTable_Resize_cc760(void* self);  // 1414cc760
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

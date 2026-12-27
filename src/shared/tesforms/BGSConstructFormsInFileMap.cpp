@@ -70,7 +70,7 @@ struct Struct_1401fa3f0_map {
 static_assert(sizeof(Struct_1401fa3f0_map) == 0x10, "Struct_1401fa3f0_map layout");
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420791f0[];
 extern "C" char DAT_1420791f4[];
 extern "C" long long BGSConstructCellBlocksMap_AddCellForm(void* a1, TESObjectCELL* a2, Actor* a3, int a4, int a5);

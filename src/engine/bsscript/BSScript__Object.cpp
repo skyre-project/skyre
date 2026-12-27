@@ -471,7 +471,7 @@ extern "C" void* BSScript_Variable_FromArray(void* a1, void* a2);
 extern "C" void BSScript_Array_dtor(void* a1);
 extern "C" unsigned int BSScript_Array_CountReferencesToTarget(const void* a1, const void* a2, void* a3, int a4);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct PropVal {

@@ -79,7 +79,7 @@ extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src)
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 

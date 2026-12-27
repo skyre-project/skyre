@@ -52,7 +52,7 @@ extern "C" const char* DAT_1420abc78;
 extern "C" const char* DAT_1420abcc0;
 extern "C" const char* DAT_1420af0b0;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 __forceinline void* MMAlloc(size_t size) {

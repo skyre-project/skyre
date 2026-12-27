@@ -34,7 +34,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void sub_1415e7590(uint64_t* a1, uint64_t a2);
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void* vtbl_141b59a38[];
 extern "C" void* vtbl_141b5adc8[];

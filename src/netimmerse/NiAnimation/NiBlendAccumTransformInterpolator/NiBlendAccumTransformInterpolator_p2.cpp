@@ -82,7 +82,7 @@ extern "C" char DAT_1420ced98[];
 extern "C" char DAT_1420ceda8[];
 extern "C" unsigned int DAT_1420cedb8;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct SubElem {

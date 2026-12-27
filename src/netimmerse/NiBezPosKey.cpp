@@ -29,7 +29,7 @@ struct Struct_140f8e4e0_block {
 };
 static_assert(sizeof(Struct_140f8e4e0_block) == 0x10, "Struct_140f8e4e0_block layout");
 }
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void ReadNiPoint3(void* dst, NiStream* ctx);
 extern "C" void NiPosKey_LoadBinary(void* dst, NiStream* ctx);

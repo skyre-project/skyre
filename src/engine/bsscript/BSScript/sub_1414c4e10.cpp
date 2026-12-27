@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1414c4e10_self) == 0x8, "Struct_1414c4e10_self layou
 struct Opaque_1414c4e10_oldBuf;
 
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 // Destroys every live entry (key at +0, value slot at +8) and optionally frees the backing buffer.

@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140fac190_node) == 0x18, "Struct_140fac190_node layo
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a62ab0[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;

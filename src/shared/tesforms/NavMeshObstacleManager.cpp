@@ -253,7 +253,7 @@ extern "C" void NavMesh_CompactEdgeRecords(void* p);  // 1411e75a0
 extern "C" void BSScatterTable_Insert_d2180(char* self, unsigned* k, void** v, void** out, unsigned long long st);  // 1404d2180
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 struct HNode {
     unsigned key;

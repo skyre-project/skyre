@@ -74,7 +74,7 @@ extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" char* DAT_1421a3cb0;
 extern "C" int DAT_1421a3cb8;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

@@ -50,7 +50,7 @@ struct Struct_1406649c0_poolC_el {
 namespace {
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" int DAT_14369ac74;
 namespace {
 // Struct_1406649c0_poolC: a record only this function uses, as far as it is known; src: SHAPE (class not known)

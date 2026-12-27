@@ -78,7 +78,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" char* DAT_14209ded0;
 extern "C" unsigned DAT_14209deb4;
 extern "C" char* DAT_14209dec0;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct NameTmp {

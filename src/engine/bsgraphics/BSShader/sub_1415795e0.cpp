@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1415795e0_self) == 0x8, "Struct_1415795e0_self layou
 
 // sub_140cde6a0 = MemoryManager::Deallocate, sub_140cde810 = MemoryManager::OneTimeInit
 extern "C" void EmptyFunction_797e0(void*, void*);  // 1415797e0
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1415795e0(BSShader* self /* src: GUESS (high) */) {

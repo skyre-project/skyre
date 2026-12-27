@@ -155,7 +155,7 @@ extern "C" void* BSTaskletManager_QInstance(void);  // 140ec3870
 extern "C" char BSTaskletManager_CreateTaskGroup(BSWin32TaskletManager* self, void** out);  // 140ec39f0
 extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);  // 140ee1940
 extern "C" unsigned int DAT_14369a278;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a6f430[];
 namespace {

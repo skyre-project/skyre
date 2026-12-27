@@ -175,7 +175,7 @@ struct V4 {
     float v[4];
 };
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420db8b0[];
 extern "C" char DAT_141b5c6f0[];
 extern "C" char DAT_141b5c6a0[];

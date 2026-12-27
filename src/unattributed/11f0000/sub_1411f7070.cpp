@@ -26,7 +26,7 @@ extern "C" char BSActorPathingMessageQueue_Push(void* self, void* p);  // 1411f2
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

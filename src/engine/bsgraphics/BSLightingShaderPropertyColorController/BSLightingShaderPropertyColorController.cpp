@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_14157b890_slotPtr) == 0x10, "Struct_14157b890_slotPt
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char DAT_141b4d330[];

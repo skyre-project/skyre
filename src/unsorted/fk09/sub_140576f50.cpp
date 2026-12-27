@@ -23,7 +23,7 @@ struct IAllocatorFunctor {
 };
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_1418ef210[];
 extern "C" void* vtbl_1417e16e8[];
 

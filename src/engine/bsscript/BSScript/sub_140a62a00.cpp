@@ -45,7 +45,7 @@ extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* p);  // 141491e00
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" long long DAT_143259130;
 extern "C" long long SkyrimScript_SoundCallbackMgr_ctor(void* p);  // 1409cd2c0
 extern "C" char DAT_14325a3e0[];

@@ -18,7 +18,7 @@ extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
 extern "C" long long NiBSBoneLODController_ResizeBoneArray(NiBSBoneLODController* a1, unsigned int a2);  // 140fed580
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct SubArray {

@@ -73,7 +73,7 @@ static_assert(sizeof(Struct_1404d1ce0_self) == 0x28, "Struct_1404d1ce0_self layo
 extern "C" void sub_1411e6410(BSNavmesh* p);
 extern "C" bool BSNavmeshInfo_GetNavMesh(void* self, void* out);  // 1411eaa10
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_1404d1ce0(Struct_1404d1ce0_self* self /* src: GUESS (medium) */, long long unused /* src: GUESS (low) */, bool freeArray /* src: GUESS (medium) */) {
     try {

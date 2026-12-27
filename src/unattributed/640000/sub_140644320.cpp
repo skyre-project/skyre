@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140644320_node) == 0x10, "Struct_140644320_node layo
 }
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void** sub_140644320(Opaque_140644320_ctx* ctx /* src: GUESS (low) */, void** outNext /* src: GUESS (medium) */, void*** nodeRef /* src: GUESS (medium) */) {
     Struct_140644320_node* node = (Struct_140644320_node*)*nodeRef;  // src: GUESS (medium)

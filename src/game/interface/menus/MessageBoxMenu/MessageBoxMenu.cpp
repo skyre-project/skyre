@@ -69,7 +69,7 @@ extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" unsigned int DAT_143258418;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1432583d8[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" unsigned char MessageBoxMenu_QueueMessage(long long param_1);  // 140962a90
 extern "C" char* MessageBoxData_ctor_63f40(char* a1, const char** a2, char* a3, char** a4, bool a5, int a6, int a7);  // 140963f40

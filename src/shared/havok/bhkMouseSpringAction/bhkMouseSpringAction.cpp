@@ -59,7 +59,7 @@ extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void sub_141090d30(bhkSerializable* self, void** obj, void* a2);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" int DAT_14369a278;
 extern "C" char DAT_141865328[];
 extern "C" char DAT_1418654c8[];

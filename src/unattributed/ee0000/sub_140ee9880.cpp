@@ -21,7 +21,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void* sub_140ee9880(unsigned int count /* src: GUESS (medium) */) {
     u64 count64 = count;  // src: GUESS (medium) element count widened to 64 bits

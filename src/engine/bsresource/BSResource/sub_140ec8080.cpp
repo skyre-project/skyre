@@ -83,7 +83,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" char* DAT_14331b4c0;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 #define F_(T, p, off) (*(T*)((char*)(p) + (off)))

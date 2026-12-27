@@ -31,7 +31,7 @@ extern "C" char* bnet_StartRequest_0x23040_e5210(char* a1, unsigned long long a2
 extern "C" void* vtbl_141ad4928[];
 extern "C" void* vtbl_141ae01b0[];
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct FuncArgGuard {

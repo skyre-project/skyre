@@ -68,7 +68,7 @@ static_assert(sizeof(Struct_1404357a0_sub130) == 0x28, "Struct_1404357a0_sub130 
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];
 extern "C" unsigned int DAT_14331c600;

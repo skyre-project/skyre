@@ -126,7 +126,7 @@ extern "C" unsigned int DAT_1420d5024;
 extern "C" uint64_t DAT_143356368;
 extern "C" void (*DAT_143356370)(uint64_t);
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct EHGuard {

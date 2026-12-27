@@ -52,7 +52,7 @@ extern "C" unsigned char DAT_142079f70;
 extern "C" int DAT_1433363c4;
 extern "C" int DAT_1433363c8;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" float DAT_14331c458[];
 extern "C" float DAT_1420ced58[];
 extern "C" const char* DAT_1420a6de8;

@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140f00830_self) == 0x28, "Struct_140f00830_self layo
 extern "C" void BSFixedString_Release(void* slot);  // 140eb1100
 extern "C" void EmptyFunction_00b30(void* slot, void* sub);  // 140f00b30
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 #define EHCALL(x) try { x; } catch (...) { throw; }
 

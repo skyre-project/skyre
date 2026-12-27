@@ -6,7 +6,7 @@
 // Opaque_141499750_ptr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141499750_ptr;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_141499750(Opaque_141499750_ptr* ptr /* src: GUESS (high) */) {
     try {

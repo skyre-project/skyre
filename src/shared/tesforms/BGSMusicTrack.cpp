@@ -22,7 +22,7 @@ extern "C" char* TESCondition_ctor(void* a);  // 1404a67f0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long TESCondition_LoadCompact(void* a, TESFile* b);  // 1404a6980
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // sub_140326d00  name: BGSMusicTrack::TestCanPlay  // src: COMMONLIB (vtable slot 0x7: [[nodiscard]] bool TestCanPlay() const override)
 // sub_140326d00 -- true when this->0x10 is null; false when DAT_143230778 is null; else sub_1404a6e20(this->0x10, g, g).

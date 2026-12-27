@@ -90,7 +90,7 @@ extern "C" unsigned int DAT_143255340;
 extern "C" unsigned int DAT_143255344;
 extern "C" unsigned int _tls_index;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) char* tls_6a0;
 namespace {
 

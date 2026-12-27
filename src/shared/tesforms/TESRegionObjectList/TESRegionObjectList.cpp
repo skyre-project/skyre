@@ -34,7 +34,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" TESRegionObject* TESRegionObject_Copy(TESRegionObject* item, bool b, TESRegionObject* c);  // 140258110
 extern "C" char TESRegionObjectList_Add(void* self, void* item);  // 140258810
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_14180a4a8[];
 extern "C" char vtbl_14180a4a8[];
 namespace {

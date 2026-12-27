@@ -38,7 +38,7 @@ extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
 extern "C" void sub_140630200(void* self);
 extern "C" void EmptyFunction_f1910(void*, void*);  // 1409f1910
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1409ecbc0(Struct_1409ecbc0_self* self /* src: GUESS (high) */) {
     char* elementBase = (char*)self->unk20;  // src: GUESS (medium) (array base at +0x20)

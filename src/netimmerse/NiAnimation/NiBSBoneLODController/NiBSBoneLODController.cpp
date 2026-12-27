@@ -52,7 +52,7 @@ struct Struct_140fec690_entry {
 };
 static_assert(sizeof(Struct_140fec690_entry) == 0x18, "Struct_140fec690_entry layout");
 }
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790

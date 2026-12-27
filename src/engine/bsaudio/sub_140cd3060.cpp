@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140cd3060_head) == 0x10, "Struct_140cd3060_head layo
 }
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void* sub_140cd3060(Struct_140cd3060_listHead* listHead /* src: GUESS (high) (circular list head pointer, dereferenced as *a1) */) {
     Struct_140cd3060_head* head;  // src: GUESS (medium) (current list head node)

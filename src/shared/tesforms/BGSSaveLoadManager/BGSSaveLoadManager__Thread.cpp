@@ -74,7 +74,7 @@ struct Struct_14062a300_msg {
 static_assert(sizeof(Struct_14062a300_msg) == 0x150, "Struct_14062a300_msg layout");
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char str_14190ad78[];
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;

@@ -53,7 +53,7 @@ extern "C" const char* DAT_1420aebe8;
 extern "C" void* DAT_1420abca8;
 extern "C" void* DAT_1420abc90;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" float DAT_141b5bf14;
 extern "C" float DAT_1420aec00;

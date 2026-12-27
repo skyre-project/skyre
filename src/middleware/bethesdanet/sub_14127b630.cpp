@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_14127b630_fnDst) == 0x40, "Struct_14127b630_fnDst la
 
 extern "C" char* DAT_1431e0138;
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141ad16e8[];
 extern "C" void* vtbl_141ad1768[];
 extern "C" void* vtbl_141ad1b48[];

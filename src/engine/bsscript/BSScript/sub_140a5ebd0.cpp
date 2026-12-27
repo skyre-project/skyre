@@ -39,7 +39,7 @@ extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  /
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" unsigned long long* sub_140a5ebd0(unsigned long long* out /* src: GUESS (high) */, TESPackage* owner /* src: GUESS (low) */, BSScript__IVirtualMachine* vm /* src: GUESS (low) */) {
     out[0] = 0;

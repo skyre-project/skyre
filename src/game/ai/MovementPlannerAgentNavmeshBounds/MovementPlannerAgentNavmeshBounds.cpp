@@ -204,7 +204,7 @@ extern "C" char vtbl_141ac8ff0[];
 extern "C" char vtbl_141ac9060[];
 extern "C" char vtbl_141ac9088[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 #define CALL(x) do { try { x; } catch (...) { throw; } } while (0)
 extern "C" char DAT_141ac8ff0[];
 extern "C" char DAT_141ac9060[];

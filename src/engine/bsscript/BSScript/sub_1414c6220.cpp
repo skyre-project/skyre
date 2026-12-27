@@ -19,7 +19,7 @@ extern "C" long long BSScript_Variable_CopyFrom(void* a1, void* a2, void* a3, vo
 extern "C" void BSTScatterTable_Resize_cc250(void* a1);  // 1414cc250
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

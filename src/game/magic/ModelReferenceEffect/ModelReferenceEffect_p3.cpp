@@ -134,7 +134,7 @@ extern "C" float DAT_141b5be28;
 extern "C" unsigned int DAT_143275610;
 extern "C" char DAT_14331dd58[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1417f63c0[];
 extern "C" char vtbl_141829910[];
 namespace {

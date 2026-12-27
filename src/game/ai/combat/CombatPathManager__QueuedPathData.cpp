@@ -10,7 +10,7 @@ extern "C" void CombatPath_ReleaseMembers(void* a1);
 extern "C" void EmptyFunction_ddc40(void*, void*);
 extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct Entry {

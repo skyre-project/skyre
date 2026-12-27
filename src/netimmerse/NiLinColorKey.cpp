@@ -17,7 +17,7 @@ extern "C" void NiColorKey_LoadBinary(void* elem, NiStream* a1);
 extern "C" void EmptyFunction_a8ba0(void* p);
 extern "C" void sub_1402a8ae0(void* p);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __int64 NiColorKey_SaveBinary(__int64 a1, __int64 a2);
 extern "C" char NiAnimationKey_OkayToInsert(float a1, char* arr, unsigned count, unsigned* out, unsigned sz);
 extern "C" void NiColorKey_GenInterpDefault(void* out, float x, char* arr, int flag, unsigned n, unsigned char sz);

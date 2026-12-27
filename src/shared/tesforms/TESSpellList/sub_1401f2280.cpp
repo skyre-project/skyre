@@ -20,7 +20,7 @@ extern "C" char desc_1420dba18[];
 extern "C" char desc_1420e0570[];
 extern "C" char desc_1420e0598[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

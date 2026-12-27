@@ -15,7 +15,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" int* BSScript_BoundScript_ctor(void* self, void* a2, unsigned int a3, unsigned int a4, void* a5);  // 141498a40
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 namespace {

@@ -67,7 +67,7 @@ extern "C" void* DAT_14331d7c0;
 extern "C" char* DAT_14331f590;
 extern "C" unsigned int _tls_index;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 struct RCObj {
     Struct_140fc86e0_vtbl* vtbl;

@@ -29,7 +29,7 @@ extern "C" void CombatPath_SetSpeed_d95e0(void* self, int a2);
 extern "C" void CombatPath_BuildRequest(long long* param_1, void* param_2, void* param_3, void* param_4);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" float DAT_14331c458;
 extern "C" char vtbl_14195c7a8[];
 extern "C" char vtbl_141943fa8[];

@@ -65,7 +65,7 @@ static_assert(sizeof(Struct_1408c7430_ctrl) == 0xD8, "Struct_1408c7430_ctrl layo
 extern "C" unsigned int _tls_index;
 extern "C" char vtbl_141964b18[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" PathingLockData* PathingLockData_ctor_e2480(char* self, unsigned* idp, unsigned char flag);  // 1404e2480
 extern "C" void* CombatSearchLockData_delete(void* a1, char a2);  // 1408cbf60

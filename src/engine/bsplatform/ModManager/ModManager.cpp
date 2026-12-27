@@ -75,7 +75,7 @@ extern "C" int DAT_1432049d4;
 extern "C" const char* DAT_1432049e0;
 extern "C" char DAT_143331f40[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 __forceinline void MMFree(void* p) {

@@ -61,7 +61,7 @@ extern "C" bool sub_140ce0d50(void* arr, unsigned int want, unsigned int front, 
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" bool BSTArray_resize_9ed60(void* p, unsigned int n);  // 14039ed60
 extern "C" __declspec(dllimport) int strcpy_s(char*, unsigned long long, const char*);
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" unsigned long long sub_14039d500(Struct_14039d500_self* self /* src: GUESS (medium) */, Struct_14039d500_src* src /* src: GUESS (high) */) {

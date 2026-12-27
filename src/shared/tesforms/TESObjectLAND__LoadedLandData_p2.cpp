@@ -32,7 +32,7 @@ extern "C" void* DAT_1431deef8;
 extern "C" void* DAT_1431def00;
 extern "C" void* DAT_1431def08;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct RefCounted {

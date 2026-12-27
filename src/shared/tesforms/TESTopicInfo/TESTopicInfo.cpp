@@ -79,7 +79,7 @@ extern "C" void TESTopic_InsertInfo(void* a1, TESTopicInfo* a2, unsigned a3);  /
 extern "C" void BSTScatterTable_Insert_f38c0(char* a1, void* a2, void* a3, void* a4);  // 1403f38c0
 extern "C" void* DAT_1431e0a00;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_14209deb0[];
 extern "C" char DAT_14209df40[];
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;

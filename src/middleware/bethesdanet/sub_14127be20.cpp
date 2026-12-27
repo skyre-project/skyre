@@ -68,7 +68,7 @@ extern "C" void* bnet_Mods_StartContentSearchRequest(void* ret_storage, void* re
 
 extern "C" char* DAT_1431e0138;
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 extern "C" void* vtbl_141ad1848[];
 extern "C" void* vtbl_141ad18c8[];

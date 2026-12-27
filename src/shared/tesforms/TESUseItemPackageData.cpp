@@ -21,7 +21,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" char desc_1420f9430[];
 extern "C" char desc_1420f9608[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char PackageLocation_Compare(void*, void*);  // 1404a39f0
 extern "C" char DAT_1420f9430[];
 extern "C" char DAT_1420f9608[];

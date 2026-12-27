@@ -73,7 +73,7 @@ extern "C" char DAT_141862fe0[];
 extern "C" char DAT_1418631c0[];
 extern "C" char DAT_1417df548[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void TESForm_ClearData(void* self);  // 1401e36b0
 struct BSStringPool__Entry;
 extern "C" void TESTopicInfo_SetInfoIndex(char* obj /* src: GUESS (low) */, unsigned short flags /* src: GUESS (low) */);  // 1403f2620

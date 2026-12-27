@@ -34,7 +34,7 @@ struct Struct_140248b60_shared2 {
 static_assert(sizeof(Struct_140248b60_shared2) == 0xF8, "Struct_140248b60_shared2 layout");
 }
 struct Node;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 struct GridCellArray;
 struct MemoryManager;

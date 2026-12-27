@@ -16,7 +16,7 @@ extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" long long NiTArray_char_ptr64_NiTMallocInterface_char_ptr64_SetSize(void* a1, unsigned int a2);  // 140f87ec0
 extern "C" long long sub_140f87fc0(void* self, unsigned int n);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a5b798[];
 extern "C" char vtbl_141a4f908[];
 extern "C" char vtbl_141a5b788[];

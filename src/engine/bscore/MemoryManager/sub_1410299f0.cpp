@@ -10,7 +10,7 @@ struct MemoryManager;
 struct Opaque_1410299f0_ppResource;
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSGraphics_CalcSubresourceIndex(const void* metadata, unsigned long long mip, unsigned long long item, unsigned long long slice);  // 141020650

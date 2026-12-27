@@ -15,7 +15,7 @@ extern "C" char str_141b58be0[];
 extern "C" char str_141b589f0[];
 extern "C" void* DAT_1432049e0;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void* MemoryManager_func_de4a0(MemoryManager* self, void* oldPtr, unsigned long long newSize, unsigned int align, unsigned char aligned);  // 140cde4a0
 

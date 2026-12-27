@@ -42,7 +42,7 @@ extern "C" void ScrapArray_Clear_3ce60(char* self, char a2);  // 14123ce60
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void sub_14123e2a0(char* a1, unsigned long long a2);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" float DAT_14331c458[];
 namespace {
 // BSScrapArray {allocator +0, data +8, capacity +0x10, size +0x18}

@@ -81,7 +81,7 @@ struct BSStr {
     uint32_t pad;
 };
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char* DAT_143230778;
 extern "C" void* DAT_143257fb0;
 extern "C" void* DAT_143257fb8;

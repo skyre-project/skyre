@@ -81,7 +81,7 @@ extern "C" char vtbl_1418c5d70[];
 extern "C" char vtbl_1418c5de0[];
 extern "C" char vtbl_1418c5e50[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* PackageTarget_ctor(char* obj /* src: GUESS (low) */);  // 1404a5820

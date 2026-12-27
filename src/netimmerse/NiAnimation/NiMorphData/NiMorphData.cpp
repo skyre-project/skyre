@@ -49,7 +49,7 @@ extern "C" char* sub_140f81910(char* a);
 extern "C" long long NiMorphData_MorphTarget_dtor(char* a1);  // 140f81930
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct Stream {

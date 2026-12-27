@@ -38,7 +38,7 @@ extern "C" char DAT_141993cb8[];
 extern "C" void* DAT_1431df300;
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

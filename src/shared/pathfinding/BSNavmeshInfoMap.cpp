@@ -73,7 +73,7 @@ extern "C" unsigned long long BSPathingLocation_GetBestNavMeshInfo(char* a);
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);
 extern "C" void FreeTeleportLinkList(u64* a1);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" long _InterlockedIncrement(long volatile*);
 extern "C" long _InterlockedExchangeAdd(long volatile*, long);
 #pragma intrinsic(_InterlockedIncrement, _InterlockedExchangeAdd)

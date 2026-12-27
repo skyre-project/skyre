@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;  // 2 = the memory manager is ready
+extern "C" int DAT_14369ac98;  // 2 = the memory manager is ready
 
 namespace {
 struct Entry {

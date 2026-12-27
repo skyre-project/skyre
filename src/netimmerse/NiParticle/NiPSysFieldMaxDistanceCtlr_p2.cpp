@@ -13,7 +13,7 @@ struct NiPSysModifierFloatCtlr;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiPSysModifierFloatCtlr* sub_140fc0d30(NiPSysModifierFloatCtlr* self);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a646d0[];
 extern "C" __declspec(thread) unsigned cellaudit_tls768;
 // module TLS +0x768: the allocation-tag word

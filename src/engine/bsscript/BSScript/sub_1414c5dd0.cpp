@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1414c5dd0_bucket) == 0x18, "Struct_1414c5dd0_bucket 
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0: CRC32Calculator::SizeOf64
 extern "C" void BSScript_Array_dtor(void* p);  // 14149bce0
 extern "C" void BSTScatterTable_Resize_cc4e0(void* self);  // 1414cc4e0
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 // Hash-map find-or-insert of a key -> refcounted value (a3), with node swap/erase on collision.

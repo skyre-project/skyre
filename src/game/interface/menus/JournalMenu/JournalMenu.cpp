@@ -211,7 +211,7 @@ extern "C" int DAT_1420bc678;
 extern "C" int DAT_1420bc67c;
 extern "C" InterfaceStrings* DAT_1421a05c8;
 extern "C" char* DAT_1421a05c0;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void* DAT_1420ae738;
 extern "C" void* DAT_1420abc78;

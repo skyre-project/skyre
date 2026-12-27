@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140f119c0_clone) == 0x50, "Struct_140f119c0_clone la
 extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long NiCloningProcess_AddCloneMapping(long long a1, long long a2, char* a3);  // 140edc750
 extern "C" void NiProperty_CopyMembers();  // 140ef2650

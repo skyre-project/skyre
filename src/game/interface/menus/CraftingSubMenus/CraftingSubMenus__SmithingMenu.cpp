@@ -362,7 +362,7 @@ extern "C" char* InventoryEntryData_DeepCopy(InventoryEntryData* self, void* p);
 extern "C" void CraftingSubMenus_SmithingMenu_UpdateItemInfo(void* self);
 extern "C" void CraftingSubMenus_SmithingMenu_UpdateEntryList(void* self, void* arr, bool f);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct Helper {

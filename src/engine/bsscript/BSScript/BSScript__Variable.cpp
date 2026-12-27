@@ -131,7 +131,7 @@ struct CompiledScriptStringTable;
 struct MemoryManager;
 struct Rec;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" bool BSFixedString_EqualsNoCase(const void* a, const char* b);  // 140eb1280

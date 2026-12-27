@@ -21,7 +21,7 @@ extern "C" char vtbl_14190e828[];
 extern "C" char vtbl_14190e8c8[];
 extern "C" float DAT_1420aaf28;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void Explosion_ReleaseMembers(void*);  // 1407e4090
 extern "C" void sub_14064c650(void*);
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30

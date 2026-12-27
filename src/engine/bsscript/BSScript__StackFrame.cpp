@@ -294,7 +294,7 @@ extern "C" void* DAT_1433d38c8;
 extern "C" char* DAT_1433d3950;
 extern "C" int DAT_1433d3958;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void BSScript_PropertyTypeInfo_dtor(void* a1);  // 140383dd0
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0

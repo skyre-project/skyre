@@ -34,7 +34,7 @@ extern "C" float DAT_141b5be98;
 extern "C" UserEvents* DAT_1432048d0;  // class: UserEvents (qw1: typed_globals.csv)
 extern "C" void* DAT_143245338;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct BSStrGuard : BSStr {

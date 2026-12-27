@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_141863eb8[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 
 // sub_1403f7910  name: TargetEntry::`scalar deleting destructor'  // src: LE_MAP (??_GTargetEntry@@UAEPAXI@Z, matched by vtable slot 0x0 of TargetEntry)

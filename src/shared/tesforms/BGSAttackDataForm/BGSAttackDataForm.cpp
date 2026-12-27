@@ -79,7 +79,7 @@ static_assert(sizeof(Struct_1401d1cb0_vftable) == 0x10, "Struct_1401d1cb0_vftabl
 extern "C" BGSAttackDataMap* BGSAttackDataMap_ctor(void* self);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 struct RefObj {
     Struct_1401d1cb0_vftable* vftable;

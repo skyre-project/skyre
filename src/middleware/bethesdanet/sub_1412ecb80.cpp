@@ -76,7 +76,7 @@ extern "C" char DAT_143356568[];  // BSTArray<entry*> (data@0, cap@8, size@0x10 
 extern "C" unsigned DAT_143356570;
 extern "C" char DAT_143356578[];
 extern "C" const char* DAT_1420779f0;  // current language name
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_14369a810[];
 
 namespace {

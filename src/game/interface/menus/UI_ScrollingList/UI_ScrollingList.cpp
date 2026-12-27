@@ -38,7 +38,7 @@ extern "C" const float DAT_141b5c078;
 extern "C" const __m128 DAT_141b5c100;
 extern "C" const __m128 DAT_141b5c180;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 static __forceinline void* mm_alloc(size_t sz) {

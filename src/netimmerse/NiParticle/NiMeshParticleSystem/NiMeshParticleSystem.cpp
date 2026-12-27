@@ -98,7 +98,7 @@ static_assert(sizeof(Struct_140f9e970_srcData) == 0xF8, "Struct_140f9e970_srcDat
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a5f790[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" __int64 NiParticleSystem_CopyMembers(char* a1, char* a2, char* a3);  // 140f98d00

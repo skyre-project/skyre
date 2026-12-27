@@ -43,7 +43,7 @@ extern "C" int DAT_143337930;
 extern "C" int DAT_143337978;
 
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 namespace {

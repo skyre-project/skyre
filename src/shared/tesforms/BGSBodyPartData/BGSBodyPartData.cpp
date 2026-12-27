@@ -60,7 +60,7 @@ extern "C" void BGSBodyPartData_dtor_89de0(void* p);  // 140389de0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void* sub_140389c40(void* self);
 extern "C" bool BGSBodyPart_Load(void* self, TESFile* file);  // 140389ed0

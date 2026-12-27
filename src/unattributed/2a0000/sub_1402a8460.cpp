@@ -39,7 +39,7 @@ extern "C" unsigned int DAT_1431a5808;
 extern "C" char DAT_1431a5b20[];
 extern "C" char DAT_1431cf0e0[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

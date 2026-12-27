@@ -44,7 +44,7 @@ struct Struct_1408f1690_src {
 static_assert(sizeof(Struct_1408f1690_src) == 0x120, "Struct_1408f1690_src layout");
 }
 
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names

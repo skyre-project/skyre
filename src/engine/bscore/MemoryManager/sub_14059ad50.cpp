@@ -29,7 +29,7 @@ extern "C" void BSString_Clear(void* a);  // 14010c3b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" MemoryManager DAT_14369a810;  // MemoryManager singleton
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];  // default string
 
 extern "C" char* sub_14059ad50(Struct_14059ad50_str* str /* src: GUESS (medium) */) {

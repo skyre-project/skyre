@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_140f7b1c0_source) == 0x60, "Struct_140f7b1c0_source 
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a58a80[];
 extern "C" float DAT_1420cf250;
 extern "C" float DAT_1420cf254;

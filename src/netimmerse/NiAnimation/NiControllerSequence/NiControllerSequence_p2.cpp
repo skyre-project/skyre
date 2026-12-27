@@ -105,7 +105,7 @@ static_assert(sizeof(Struct_140f573e0_ent) == 0x20, "Struct_140f573e0_ent layout
 
 extern "C" char DAT_141a525c8[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void* NiObject_ctor(NiObject* self);  // 140edcbc0

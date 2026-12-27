@@ -66,7 +66,7 @@ extern "C" float DAT_141b5be68;
 extern "C" float DAT_1420a35b0;
 extern "C" float DAT_1420a35c8;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) char* tls_tls6a0;
 namespace {
 

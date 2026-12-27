@@ -67,7 +67,7 @@ static_assert(sizeof(Struct_140fa77f0_map) == 0x30, "Struct_140fa77f0_map layout
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a61d98[];
 extern "C" float DAT_1420ced48;
 extern "C" float DAT_1420ced4c;

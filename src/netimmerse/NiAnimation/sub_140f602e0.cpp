@@ -52,7 +52,7 @@ extern "C" void (*DAT_14331e4c0[])(void* dst, void* src);  // per-type element c
 extern "C" MemoryManager DAT_14369a810;  // memory manager
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" volatile int DAT_14369ac98;  // memory manager init flag
+extern "C" int DAT_14369ac98;  // memory manager init flag
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void EHVectorConstructorIterator(void* p, unsigned long long size, long long count, void (*ctor)(), void (*dtor)());  // 1415a7fc4

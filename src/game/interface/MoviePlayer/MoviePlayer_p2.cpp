@@ -39,7 +39,7 @@ struct BGSMoviePlayer;
 extern "C" __int64 Movie_OpenBink(void* a1, const char* a2, char a3, char a4, char a5);  // 1411b1dc0
 extern "C" long long MoviePlayer_Stop(BGSMoviePlayer* self);  // 1411b3e80
 extern "C" unsigned int DAT_14369a278;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct TagScope {

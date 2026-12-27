@@ -12,7 +12,7 @@
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" void* hkpAllCdPointCollector_dtor_ffbe0(bhkCharacterPointCollector* self);  // 1403ffbe0
 extern "C" unsigned int DAT_14369a278;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 namespace {

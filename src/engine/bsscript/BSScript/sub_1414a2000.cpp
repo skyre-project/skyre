@@ -28,7 +28,7 @@ struct Struct_1414a2000_self {
 static_assert(sizeof(Struct_1414a2000_self) == 0x40, "Struct_1414a2000_self layout");
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1414a2000(Struct_1414a2000_self* self /* src: GUESS (medium) */) {
     try {

@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140bc5e20_dataRec) == 0x18, "Struct_140bc5e20_dataRe
 }
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140bc5e20(Struct_140bc5e20_dataRec* self) {
     Struct_140bc5e20_dataRec* dataRec = self;  // src: GUESS (low)

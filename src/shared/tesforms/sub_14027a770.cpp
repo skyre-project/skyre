@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_14027a770_list) == 0x28, "Struct_14027a770_list layo
 }
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_14027a770(Struct_14027a770_list* list /* src: GUESS (low) */, void (*releaseElem)(char*, char*) /* src: GUESS (medium) */, bool flushPool /* src: GUESS (medium) */) {
     s64 retVal;  // src: GUESS (low)

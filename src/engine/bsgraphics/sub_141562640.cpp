@@ -9,7 +9,7 @@ struct Opaque_141562640_reserved;
 
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // Lazy-init the MM singleton once, fetch the heap from it, and forward block to sub_140cdfc60.
 extern "C" void sub_141562640(Opaque_141562640_reserved* reserved /* src: GUESS (low) */, uint64_t block /* src: GUESS (medium) */) {

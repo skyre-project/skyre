@@ -120,7 +120,7 @@ extern "C" char DAT_14219df30[];
 extern "C" char DAT_14219e048[];
 extern "C" int DAT_14219e520;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) int boot_tls2a08;
 namespace {
 

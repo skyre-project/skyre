@@ -110,7 +110,7 @@ extern "C" void* DAT_14322fff0;
 extern "C" unsigned int DAT_143230000;
 extern "C" char* DAT_143230530;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 struct DummyEH {
     ~DummyEH() {}

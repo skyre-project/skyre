@@ -147,7 +147,7 @@ extern "C" int DAT_1421a3ef8;
 extern "C" long long DAT_1421a3f00;
 extern "C" long long DAT_1432303b8;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_1418021f8[];
 
 namespace {

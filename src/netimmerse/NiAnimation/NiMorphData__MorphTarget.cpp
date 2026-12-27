@@ -23,7 +23,7 @@ namespace {
 // Opaque_140f81930_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f81930_buffer;
 extern "C" void BSFixedString_Release(void* str);
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 namespace {
 }

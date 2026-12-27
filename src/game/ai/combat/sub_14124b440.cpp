@@ -343,7 +343,7 @@ extern float DAT_1420d4d68;
 extern float DAT_1420d4d80;
 extern volatile long DAT_14331c620;
 extern MemoryManager DAT_14369a810;
-extern volatile int DAT_14369ac98;
+extern int DAT_14369ac98;
 struct MemoryManager;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 

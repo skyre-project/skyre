@@ -21,7 +21,7 @@ extern "C" NiObject* BSStream_GetObjectReference(void* a, void* b);  // 140fd2a7
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
 extern "C" long long NiStream_SaveCString(NiStream*, long long);  // 140ee48e0
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 struct MemoryManager;
 struct NiObject;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);

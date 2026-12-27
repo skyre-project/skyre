@@ -115,7 +115,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 extern char* DAT_14331f570;
 extern char* DAT_14369b060;
-extern volatile int DAT_14369ac98;
+extern int DAT_14369ac98;
 extern MemoryManager DAT_14369a810;
 
 extern char* DAT_143256718;

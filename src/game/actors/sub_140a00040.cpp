@@ -25,7 +25,7 @@ extern "C" const char* DAT_1420abeb8;
 extern "C" char DAT_14183e600[];
 extern "C" char DAT_141b58020[];
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);  // 140127190

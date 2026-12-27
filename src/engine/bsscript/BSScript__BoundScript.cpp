@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_141497ef0_packed) == 0x20, "Struct_141497ef0_packed 
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* BSScript_BoundScript_ctor(void* mem, void* name, int type, unsigned int count, void* items);
 extern "C" void sub_140630200(void* self);

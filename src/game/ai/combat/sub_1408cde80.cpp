@@ -19,7 +19,7 @@ extern "C" void CombatPath_BuildRequest(long long* obj /* src: GUESS (low) */, v
 extern "C" void CombatPath_SetSpeed_d95e0(void* self, unsigned flags /* src: GUESS (low) */);  // 1408d95e0
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141964e48[];
 
 namespace {

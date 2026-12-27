@@ -93,7 +93,7 @@ static_assert(sizeof(Struct_140ff6550_self) == 0x178, "Struct_140ff6550_self lay
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a70f88[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long BSTriShape_CopyMembers(char* a1, char* a2, void* a3);  // 140ef1ba0

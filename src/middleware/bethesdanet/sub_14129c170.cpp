@@ -21,7 +21,7 @@ extern "C" char vtbl_141ad1848[];
 extern "C" char vtbl_141ad5758[];
 extern "C" char vtbl_141ad5838[];
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

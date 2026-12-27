@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 struct Opaque_14174ce80_v0;
 extern "C" void* DAT_1431e0a20;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 

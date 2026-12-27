@@ -39,7 +39,7 @@ extern "C" int NiPSysEmitterCtlr_CopyMembers(char* a1, NiPSysEmitterCtlr* a2, vo
 extern "C" NiPSysEmitterCtlr* NiPSysEmitterCtlr_ctor_9ba70(void* a1);  // 140f9ba70
 extern "C" char vtbl_141a70b88[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 struct TagScope {

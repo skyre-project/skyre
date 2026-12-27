@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1415e2cc0_slot) == 0x8, "Struct_1415e2cc0_slot layou
 struct Opaque_1415e2cc0_ptr;
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" unsigned long long sub_1415e2970(const void* name);
 

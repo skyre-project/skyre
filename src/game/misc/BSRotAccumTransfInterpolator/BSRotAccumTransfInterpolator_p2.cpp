@@ -17,7 +17,7 @@ struct MemoryManager;
 struct NiCloningProcess;
 struct NiTransformData;
 struct NiTransformInterpolator;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiTransformInterpolator* NiTransformInterpolator_ctor_63730(NiTransformInterpolator* a1, NiTransformData* a2);
 // 140f63730

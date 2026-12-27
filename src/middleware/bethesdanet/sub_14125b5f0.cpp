@@ -5,7 +5,7 @@
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_141b5b7cc[];
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);  // 140127190
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80

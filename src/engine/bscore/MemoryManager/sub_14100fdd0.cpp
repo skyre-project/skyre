@@ -29,7 +29,7 @@ struct MemoryManager;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char* DAT_143330190;
 
 extern "C" void* sub_14100fdd0(void* unusedArg0 /* src: GUESS (low) */, const Opaque_14100fdd0_srcData* srcData /* src: GUESS (medium) */, unsigned long long dataSize /* src: GUESS (medium) */, void* unusedArg3 /* src: GUESS (low) */, Opaque_14100fdd0_tagPtr* tagPtr /* src: GUESS (medium) */) {

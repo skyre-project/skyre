@@ -34,7 +34,7 @@ struct Struct_1416107d0_vec {
 static_assert(sizeof(Struct_1416107d0_vec) == 0x18, "Struct_1416107d0_vec layout");
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b5aec8[];
 extern "C" char* DAT_14369ace0;
 #include <stdint.h>

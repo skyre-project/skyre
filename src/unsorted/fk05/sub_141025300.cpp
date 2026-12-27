@@ -13,7 +13,7 @@ struct Opaque_141025300_buf;
 struct MemoryManager;
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 14010ba30
 extern "C" void DirectX_ComputePitch(int a1, unsigned long long a2, unsigned long long a3, void* a4, void* a5, unsigned int a6);  // 1410203a0

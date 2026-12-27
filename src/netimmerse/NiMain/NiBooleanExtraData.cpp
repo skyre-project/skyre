@@ -19,7 +19,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self) throw(...);  // 140ef9a70
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess* a3);  // 140ef9840
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a4ce38[];
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c

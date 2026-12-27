@@ -16,7 +16,7 @@ extern "C" unsigned int BSScript_Object_IncRef(BSScript__Object* p);  // 14148ee
 extern "C" void ClearRefCountedEntryArray(void* a1);  // 1409c0c40
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 // The payload is only live when type == 1, so its members must not have destructors of their own: they did, and

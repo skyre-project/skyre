@@ -7,7 +7,7 @@
 #include "types/NiBoolInterpolator.h"
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a56fe0[];
 #include <stdint.h>

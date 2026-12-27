@@ -142,7 +142,7 @@ static_assert(sizeof(Struct_14050c6d0_input) == 0x28, "Struct_14050c6d0_input la
 }
 typedef uint64_t u64;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char* DAT_1431f4e10;
 extern "C" unsigned int DAT_1431f4e20;
 extern "C" float DAT_141b5bde4;

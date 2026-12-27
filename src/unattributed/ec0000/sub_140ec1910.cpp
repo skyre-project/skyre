@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140ec1910_holder) == 0x10, "Struct_140ec1910_holder 
 }
 typedef unsigned long long u64;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 
 // Lazily init the MM singleton, fetch its heap, allocate size=*(u32*)(a1+8) aligned 8, store to *a1.

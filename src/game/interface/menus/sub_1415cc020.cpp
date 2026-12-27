@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_1415cc020_self) == 0x98, "Struct_1415cc020_self layo
 extern "C" char DAT_1420db8a4[];
 extern "C" char DAT_1420db8b8[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;

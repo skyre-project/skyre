@@ -175,7 +175,7 @@ struct ResolvedRef {
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" volatile long DAT_14331c620;
 extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_141943e28[];

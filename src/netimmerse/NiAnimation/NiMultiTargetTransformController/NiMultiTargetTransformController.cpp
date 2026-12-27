@@ -116,7 +116,7 @@ static_assert(sizeof(Struct_140f5e350_node) == 0x18, "Struct_140f5e350_node layo
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a52718[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiInterpController_CopyMembers(char* src, char* dst, char* a3);  // 140f5f7e0
@@ -466,7 +466,7 @@ NiInterpolator* NiMultiTargetTransformController::CreatePoseInterpolator(unsigne
         float ty = record->local.translate.y;  // src: GUESS (low)
         float tz = record->local.translate.z;  // src: GUESS (low)
         __m128 rotVec = _mm_loadu_ps(rot);  // src: GUESS (medium)
-        // one-time init of the memory manager slot; (*(int*)&DAT_14369ac98) == 2 means already initialised
+        // one-time init of the memory manager slot; DAT_14369ac98 == 2 means already initialised
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         NiTransformInterpolator* block = (NiTransformInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium)

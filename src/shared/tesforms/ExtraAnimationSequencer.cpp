@@ -35,7 +35,7 @@ extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BGSAnimationSequencer_dtor(void* self);  // 1401f3ad0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c

@@ -27,7 +27,7 @@ extern "C" char DAT_141a423f0[];
 extern "C" char DAT_141a42490[];
 extern "C" char DAT_1417fffb8[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" volatile long DAT_14331c620;
 
 extern "C" void Archive_DeleteDirectoryStringArray(Archive* self);  // 140eb92d0

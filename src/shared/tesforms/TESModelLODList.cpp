@@ -28,7 +28,7 @@ extern "C" char DAT_1417df548[];
 extern "C" void* RTDynamicCast_a97da(void* self, long, void* from, void* to, int);  // 1415a97da
 extern "C" char DAT_1420db9a8[];
 extern "C" char DAT_1420e00f0[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names

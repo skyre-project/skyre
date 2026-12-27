@@ -38,7 +38,7 @@ extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97
 extern "C" void NiBlendTransformInterpolator_ctor_67ea0(void* p);  // 140f67ea0
 extern "C" void NiBlendInterpolator_dtor_5e730(void* p);  // 140f5e730
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // sub_140f5d710  name: NiMultiTargetTransformController::CopyMembers  // src: FO4_PDB (NiMultiTargetTransformController::CopyMembers, exact hash of the masked bytes, unique on both sides)
 // sub_140f5d710: call sub_140f5f7e0, sub_140f5e550, then sub_140f67e90 per element (stride 0x48) and return the last rax.

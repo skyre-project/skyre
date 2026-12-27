@@ -81,7 +81,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* DAT_143242650;
 extern "C" char DAT_14331c458[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char* TESObjectLAND_GetWorldOffsetForBlock(char* a1, char* a2);  // 1402b2960
 extern "C" float TESObjectCELL_GetExteriorWaterHeight(TESObjectCELL* cell);  // 1402bee00
 extern "C" void* TESObjectREFR_ctor(void* param_1, void* param_2, void* param_3, void* param_4);  // 1402dd7d0

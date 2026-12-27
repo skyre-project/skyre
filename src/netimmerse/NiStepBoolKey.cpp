@@ -8,7 +8,7 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" bool NiAnimationKey_OkayToInsert(float a1, void* a2, unsigned int a3, void* a4, unsigned char a5);
 extern "C" __int64 NiBoolKey_GenInterpDefault(float a1, __int64 a2, unsigned int a3, unsigned int a4, unsigned char a5);

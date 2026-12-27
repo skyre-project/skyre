@@ -79,7 +79,7 @@ extern "C" char DAT_141973968[];
 extern "C" char DAT_141973988[];
 extern "C" char DAT_141973998[];
 extern "C" char DAT_1419739a8[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char* DAT_1420abe70;
 extern "C" char* DAT_1420abe10;

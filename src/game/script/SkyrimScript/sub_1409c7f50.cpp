@@ -87,7 +87,7 @@ extern "C" void BSTHashMap_SetAt_caa60(char* a, int* b, volatile long** c, volat
 extern "C" void ScriptEventQueue_PushEntry(char* a, void* b);  // 1409cb240
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 namespace {

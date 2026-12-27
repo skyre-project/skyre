@@ -173,7 +173,7 @@ static_assert(sizeof(Struct_1406444f0_moviePlayer) == 0x60, "Struct_1406444f0_mo
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 struct TagScope {
     unsigned* slot;

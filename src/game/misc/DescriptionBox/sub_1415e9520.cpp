@@ -132,7 +132,7 @@ extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30
 extern "C" void* sub_14160fc70(char* self, void* a2, void* a3, void* a4, V4* a5);
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369aea8;
 
 extern "C" char str_141b58020[];

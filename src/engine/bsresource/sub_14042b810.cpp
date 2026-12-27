@@ -31,7 +31,7 @@ struct Hdr {
 
 extern "C" char DAT_1420b06a0[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" long long BSResource_FindEntrySlot(void* a1, void* a2, void* a3);  // 140430500
 extern "C" void BSScatterTable_Compact_2f3a0(void* a1);  // 14042f3a0

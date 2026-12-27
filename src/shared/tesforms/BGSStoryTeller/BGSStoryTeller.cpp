@@ -263,7 +263,7 @@ namespace {
 struct Arr;
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void TESQuest_LoadAllChildDataForAllQuests();  // 1403d9f50
 extern "C" void BGSStoryEvent_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 140532c50
 extern "C" bool BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_SetSize(Arr* a, unsigned n);  // 140533c30

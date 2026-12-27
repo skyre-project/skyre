@@ -40,7 +40,7 @@ extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct BSStringPool__Entry;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s /* src: GUESS (low) */);  // 140ee5390
 extern "C" void NiPSysModifierCtlr_LinkObject(char* self /* src: GUESS (low) */, char* stream /* src: GUESS (low) */);  // 140fa09e0

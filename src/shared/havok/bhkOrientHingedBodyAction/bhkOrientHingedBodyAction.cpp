@@ -64,7 +64,7 @@ struct TagScope {
 extern "C" void bhkUnaryAction_dtor_90bb0(bhkUnaryAction* self);  // 141090bb0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141865328;
 extern "C" void* vtbl_1418654c8;
 extern "C" void* vtbl_141a91230;

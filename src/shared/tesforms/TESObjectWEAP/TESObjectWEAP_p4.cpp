@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_14028c1c0_self) == 0x170, "Struct_14028c1c0_self lay
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" float DAT_1431a56a4;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);
 extern "C" unsigned int DAT_14369a278;

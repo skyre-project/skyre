@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1415d5f00_rcx) == 0x10, "Struct_1415d5f00_rcx layout
 struct Png;
 extern "C" int stbi_parse_png_file(void* z, int scan, int req_comp);  // 1415d6020
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_1415d5f00(MemoryManager* self, int* out /* src: GUESS (medium) */, int* a3, int* a4) {
     long long heap = 0;

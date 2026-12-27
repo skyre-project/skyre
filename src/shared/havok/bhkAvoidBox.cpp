@@ -58,7 +58,7 @@ struct TagScope {
 extern "C" unsigned int hkColor_rgbFromChars(void* a, void* b, void* c, void* d);  // 140aa53f0
 extern "C" void EmptyFunction_824a0(void*, unsigned int);  // 1410824a0
 extern "C" char DAT_141a85518[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 

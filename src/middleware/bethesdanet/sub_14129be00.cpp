@@ -19,7 +19,7 @@ extern "C" void* vtbl_141ad16e8[];
 extern "C" void* vtbl_141ad5758[];
 extern "C" void* vtbl_141ad5888[];
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

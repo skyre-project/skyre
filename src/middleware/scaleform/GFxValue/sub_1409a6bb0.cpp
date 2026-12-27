@@ -46,7 +46,7 @@ extern "C" bool sub_140cf9840(char* a1);
 
 extern "C" char* DAT_143204b30;
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 
 namespace {

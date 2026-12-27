@@ -57,7 +57,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void* TESRegionObjectList_ctor(void* p, bool b);  // 140258710
 extern "C" char DAT_141809b88[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char* TESRegionData_ctor_4fe90(char* a, char* b);  // 14024fe90
 extern "C" void TESRegionData_dtor_4fec0(void** a);  // 14024fec0
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 14010ba30

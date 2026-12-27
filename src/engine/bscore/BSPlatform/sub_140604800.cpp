@@ -40,7 +40,7 @@ extern "C" char DAT_143211be0[];  // 30 bytes behind the start of the list of do
 extern "C" unsigned int DAT_1432147a0;  // questions on their way
 extern "C" bool DAT_1432147a4;  // all are answered
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, Allocator* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 
 namespace {

@@ -21,7 +21,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void* NiExtraData_SetName(NiExtraData* self /* src: GUESS (medium) */, void* name /* src: GUESS (medium) */);
 extern "C" char DAT_14331d820[];
 extern "C" char DAT_14332ff48[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" float DAT_1420ced78;
 extern "C" float DAT_1420ced7c;

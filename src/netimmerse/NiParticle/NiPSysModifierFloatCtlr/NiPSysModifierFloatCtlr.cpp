@@ -47,7 +47,7 @@ extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiFloatInterpolator* NiFloatInterpolator_ctor_615f0(void* a, NiFloatData* b);  // 140f615f0
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a53190[];
 namespace {
 struct Flags {

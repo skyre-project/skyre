@@ -40,7 +40,7 @@ extern char DAT_1418064b0[];  // LocalMapCamera vftable
 extern char DAT_1418064d0[];  // LocalMapCamera::DefaultState vftable
 extern float DAT_14331c458, DAT_14331c45c, DAT_14331c460;
 extern MemoryManager DAT_14369a810;
-extern volatile int DAT_14369ac98;
+extern int DAT_14369ac98;
 }
 namespace {
 __forceinline char* mmAlloc(u64 size /* src: GUESS (medium) */) {

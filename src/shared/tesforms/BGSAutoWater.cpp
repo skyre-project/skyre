@@ -112,7 +112,7 @@ extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1418000e0[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" float DAT_1417f4248;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;

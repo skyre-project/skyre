@@ -121,7 +121,7 @@ extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" char DAT_141931dc8[];
 extern "C" char DAT_141931e38[];
 extern "C" char DAT_141931e60[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 namespace {
 // Allocates a 0x30-byte refcounted object with refcount 0; returns null on failure.

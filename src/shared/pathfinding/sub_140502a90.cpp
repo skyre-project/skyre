@@ -4,7 +4,7 @@
 #include "types/ScrapHeap.h"
 #include "global_names.h"  // global names
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 
 extern "C" void** sub_140502a90(void*** listHead /* src: GUESS (medium) */) {

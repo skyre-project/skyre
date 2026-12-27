@@ -69,7 +69,7 @@ extern "C" void BSTArrayHeapAllocator_ctor(void* self);  // 140ce0cb0
 extern "C" long long BSPlatform_BSBethesdaPlatform_CallFirstProvider(void* platform, const void* argument, void* callback);  // 141255fc0
 
 extern "C" char DAT_14369a810[];  // the heap memory manager
-extern "C" volatile int DAT_14369ac98;  // its init-once state (2 = ready)
+extern "C" int DAT_14369ac98;  // its init-once state (2 = ready)
 extern "C" int DAT_141acdecc;
 extern "C" unsigned int DAT_1420d4fe0;  // default count
 extern "C" void* DAT_1432049c0;  // the requester

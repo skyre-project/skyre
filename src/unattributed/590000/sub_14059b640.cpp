@@ -8,7 +8,7 @@
 extern "C" char DAT_143211178[];
 extern "C" char DAT_143210fe0[];
 extern "C" char DAT_143210fe8[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1418f2d78[];
 

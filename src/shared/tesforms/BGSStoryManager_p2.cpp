@@ -33,7 +33,7 @@ extern "C" void* PathConcat(void* p, const char* a, const char* b, bool f, int c
 extern "C" long long BSLog_WriteEntry(void* self, char* s, int flag);  // 140ffa1a0
 extern "C" char DAT_1420b3b10;
 extern "C" int DAT_1420b3b28;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1418e7590[];
 extern "C" char DAT_1418e7600[];

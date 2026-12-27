@@ -17,7 +17,7 @@ extern "C" char vtbl_1419547a0[];
 extern "C" char vtbl_141969c18[];
 extern "C" volatile long DAT_14331c620;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

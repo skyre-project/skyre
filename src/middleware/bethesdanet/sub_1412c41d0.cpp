@@ -45,7 +45,7 @@ extern "C" char DAT_141adfc10[];
 extern "C" char DAT_141ae0200[];
 extern "C" char DAT_141ad4928[];
 extern "C" char DAT_141adfc28[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_14369a810[];
 
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90

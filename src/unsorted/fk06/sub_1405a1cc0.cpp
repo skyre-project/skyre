@@ -12,7 +12,7 @@ extern "C" void* crt_memcpy(void* dst, const void* src, size_t size);  // 1415a9
 
 extern "C" const char* DAT_143211020;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned char DAT_1420b4414[];
 extern "C" unsigned char DAT_1420b4670[];
 

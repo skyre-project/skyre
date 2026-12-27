@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1401670e0_self) == 0x20, "Struct_1401670e0_self layo
 }
 extern "C" char DAT_1417ea5f8[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" BSExtraData* ExtraDataList_Add(void* self, BSExtraData* arg);
 extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* param_1, unsigned long long param_2);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);

@@ -58,7 +58,7 @@ namespace {
 typedef unsigned long long u64;
 extern "C" char* DAT_143223e18;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void SaveGameSizeToBuffer(void* dst, unsigned int val, int mode);
 extern "C" unsigned int LoadGameSizeFromFile(void* stream, void* outVal, int mode);
 extern "C" unsigned int BGSSaveLoadGame_GetCurrentMinorVersion(void* a);

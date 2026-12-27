@@ -11,7 +11,7 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long lon
 extern "C" char* sub_1402b5ed0(void* p);
 extern "C" long long NiPointerRelease_b5fc0(void* a1);  // 1402b5fc0
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct Elem {

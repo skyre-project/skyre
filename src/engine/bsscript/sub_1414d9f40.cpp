@@ -102,7 +102,7 @@ struct ScrapHeap;
 typedef unsigned long long u64;
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420d6610[];
 // vtables 0x141b2d260 / 0x141b2d280: initdata exports them as DAT_141b2d240 + 0x20 (inside the vtbl_141b2d240 block) and DAT_141b2d280
 extern "C" char DAT_141b2d240[];

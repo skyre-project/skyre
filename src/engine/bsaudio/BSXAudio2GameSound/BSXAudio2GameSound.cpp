@@ -229,7 +229,7 @@ extern "C" char DAT_141a211e0[];
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_143273b28;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* BSXAudio2Audio_ReleaseSourceVoice(BSXAudio2Audio* self, BSXAudio2GameSound* sound);  // 140cd7a60
 extern "C" unsigned BSXAudio2_FreeBlock(char* item);  // 140cdc470
 extern "C" void BSGameSound_dtor_d57b0(BSGameSound* self);  // 140cd57b0

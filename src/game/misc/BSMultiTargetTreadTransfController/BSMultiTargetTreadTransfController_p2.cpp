@@ -56,7 +56,7 @@ extern "C" void BSBlendTreadTransfInterpolator_dtor_6d040(void** a);  // 140f6d0
 extern "C" void BSBlendTreadTransfInterpolator_ctor(void* p);  // 140f6d010
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // sub_140f5ec90  name: BSMultiTargetTreadTransfController::AddInterpolatorTarget  // src: FO4_PDB (BSMultiTargetTreadTransfController::AddInterpolatorTarget, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.773), agrees with candidate rank 1)
 // sub_140f5ec90: find first free slot in table at a1+0x58 (count a1+0x60); fill it; set flag on a2

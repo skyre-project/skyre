@@ -16,7 +16,7 @@ extern "C" long long NiParticleSystem_CopyMembers(NiParticleSystem* a1, void* a2
 extern "C" NiParticleSystem* NiParticleSystem_ctor(NiParticleSystem* a1);  // 140f99cb0
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 namespace {

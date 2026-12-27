@@ -6,7 +6,7 @@
 // Opaque_1406bb070_block: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406bb070_block;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // Known as MemoryManager::Deallocate; the block is freed with the aligned flag set.
 extern "C" void sub_1406bb070(Opaque_1406bb070_block* block /* src: GUESS (medium) */) {

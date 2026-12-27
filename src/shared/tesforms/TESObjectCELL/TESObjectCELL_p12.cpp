@@ -359,7 +359,7 @@ extern "C" float DAT_1418121c8;
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420de160[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct TagScope {

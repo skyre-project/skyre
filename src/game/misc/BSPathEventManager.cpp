@@ -213,7 +213,7 @@ extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigne
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
 extern "C" void BSScatterTable_Insert_11bc0(char* self, void* key, void* val, void* hashp);
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1417e16e8[];
 namespace {

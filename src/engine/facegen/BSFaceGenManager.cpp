@@ -397,7 +397,7 @@ extern "C" char vtbl_1418bf7f8[];
 extern "C" char vtbl_1418bf818[];
 extern "C" char DAT_1420b07d0[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 }

@@ -27,7 +27,7 @@ extern "C" int DAT_143338998;
 extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* self) throw(...);  // 141091830
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void sub_141092320(bhkRefObject* self, void* p);
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a8ed08[];
 extern "C" unsigned int DAT_14369a278;

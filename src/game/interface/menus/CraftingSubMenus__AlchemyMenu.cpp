@@ -249,7 +249,7 @@ extern "C" unsigned int DAT_1420b3a84;
 extern "C" char* DAT_14219e588;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct EffectArray {

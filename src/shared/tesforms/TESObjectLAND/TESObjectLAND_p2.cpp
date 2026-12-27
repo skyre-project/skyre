@@ -48,7 +48,7 @@ extern "C" void QueuedFile_QueueMe(char* self);  // 140fc7a60
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned tls_5d4;
 namespace {
 struct Node {

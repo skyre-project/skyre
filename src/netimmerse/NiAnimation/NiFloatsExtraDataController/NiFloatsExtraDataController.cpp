@@ -29,7 +29,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void NiExtraDataController_CopyMembers(void* self /* src: GUESS (high) */, void* p /* src: GUESS (medium) */, void* arg /* src: GUESS (medium) */);  // 140f96db0
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a59090[];
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {

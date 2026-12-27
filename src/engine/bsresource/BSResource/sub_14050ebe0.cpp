@@ -52,7 +52,7 @@ extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* param_1);  // 140f014c
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420b3358[];
 extern "C" char DAT_1420b3354[];
 extern "C" int DAT_1431f4de0;

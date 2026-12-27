@@ -51,7 +51,7 @@ extern "C" __m128 DAT_141829440;
 extern "C" float DAT_141a838f0;
 extern "C" void** DAT_1420bce08;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0

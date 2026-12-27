@@ -18,7 +18,7 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" char DAT_141a6e4f0[];
 extern "C" char vtbl_141a6e4f0[];
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 struct NiExtraData;

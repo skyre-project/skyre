@@ -23,7 +23,7 @@ extern "C" char DAT_141b5ae48[];
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_14190b1c0[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 }  // namespace
 extern "C" void sub_140648b40(const char* name /* src: GUESS (medium) */, s64* out_path /* src: GUESS (low) */) {

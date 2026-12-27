@@ -16,7 +16,7 @@ extern "C" void* sub_141298720(void* a1, Rec* a2, void* a3);
 extern "C" int* std_shared_ptr_ctor_999e0(void** a1, void* a2);  // 1412999e0
 
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

@@ -94,7 +94,7 @@ extern "C" long long BGSConstructCellsMap_AddCellForm_f9440(void* a, TESWorldSpa
 extern "C" char DAT_142079200[];
 extern "C" char DAT_1420791f8[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_1401f9880(Struct_1401f9880_cache* cache /* src: GUESS (medium) */, TESWorldSpace* ctx /* src: GUESS (low) */, unsigned int keyLo /* src: GUESS (medium) */, unsigned int keyHi /* src: GUESS (medium) */, char* form /* src: GUESS (medium) */, int paramA /* src: GUESS (low) */, int paramB /* src: GUESS (low) */) {
     TESForm* formArg = (TESForm*)form;  // src: GUESS (medium) original a5, kept for later calls

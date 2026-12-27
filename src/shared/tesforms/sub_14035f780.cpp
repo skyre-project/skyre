@@ -65,7 +65,7 @@ struct MemoryManager;
 extern "C" void* DAT_1431dfb70;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100

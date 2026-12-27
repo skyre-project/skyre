@@ -251,7 +251,7 @@ static_assert(sizeof(Struct_14038bca0_list) == 0x10, "Struct_14038bca0_list layo
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void BGSBodyPart_TestHavokLayer(void* p);  // 14038aeb0
 namespace {
 // Struct_14038bf90_hold: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

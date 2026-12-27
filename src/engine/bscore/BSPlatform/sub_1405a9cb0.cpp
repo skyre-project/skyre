@@ -76,7 +76,7 @@ extern "C" void* vtbl_1418f3738[];
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_1431e0138;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 

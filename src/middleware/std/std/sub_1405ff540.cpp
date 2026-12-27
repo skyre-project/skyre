@@ -24,7 +24,7 @@ struct Storage;
 
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_143210eb0;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_14369a810[];
 
 extern "C" bool BSString_Assign_9ebc0(char* self, const char* src, unsigned want);  // 14019ebc0

@@ -38,7 +38,7 @@ struct VObj;
 
 extern "C" char DAT_1419a8368[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 extern "C" void SkyrimScript_LogFormError(const TESForm* item, const void* a2, BSScript__IVirtualMachine* obj, int a4, unsigned int a5);  // 1409cf6e0

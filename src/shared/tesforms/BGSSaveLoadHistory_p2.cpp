@@ -12,7 +12,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // sub_14061f7c0  name: BGSSaveLoadHistory::ReleasePointerArray  // src: GUESS (confidence: low) (frees each pointer element via MemoryManager::Deallocate, clears the array twice, then runs a finali)
 // Releases an array-backed object: per-element helper calls, two release passes, then finalizer.

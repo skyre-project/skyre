@@ -8,7 +8,7 @@
 struct Opaque_1401e7110_block;
 
 extern "C" void* DAT_1421a3c68;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 namespace {

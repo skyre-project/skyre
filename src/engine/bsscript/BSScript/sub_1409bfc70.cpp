@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_1409bfc70_map) == 0x28, "Struct_1409bfc70_map layout
 typedef unsigned long long u64;
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420bca24[];
 
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0

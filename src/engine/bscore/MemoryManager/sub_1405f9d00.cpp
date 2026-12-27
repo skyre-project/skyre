@@ -83,7 +83,7 @@ extern "C" void sub_1405f7ea0(void* self, void* pair);
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418fff60[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1405f9d00(Struct_1405f9d00_owner* owner /* src: GUESS (low) */, int kind /* src: GUESS (low) */, Struct_1405f9d00_desc* desc /* src: GUESS (low) */, Opaque_1405f9d00_payload* payload /* src: GUESS (low) */) {
     ReqRelease releaser;  // src: GUESS (medium) -- drops the local ref on exit

@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void BSTArray_BSFixedString_dtor(char** self);  // 1401c6510
 extern "C" void BSSystemFileStorage_dtor_c32f0(void** self);  // 140ec32f0

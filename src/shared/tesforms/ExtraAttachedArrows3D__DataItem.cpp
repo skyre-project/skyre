@@ -93,7 +93,7 @@ struct Opaque_14018ab60_proj;
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dbda8[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* RTDynamicCast_a97da(void* p, long offset, void* from, void* to, int isRef);

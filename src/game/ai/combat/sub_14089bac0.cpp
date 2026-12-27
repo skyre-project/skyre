@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_14089bac0_parentRef) == 0x10, "Struct_14089bac0_pare
 struct Opaque_14089bac0_ctx;
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct CombatPathBuilderOpen;

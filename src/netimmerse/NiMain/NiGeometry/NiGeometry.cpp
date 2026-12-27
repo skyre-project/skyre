@@ -168,7 +168,7 @@ extern "C" void NiBound_Update(float* dst, float* src, float* m);  // 140efcf20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" NiGeometry* NiGeometry_dtor_0cab0(NiGeometry* self /* src: GUESS (high) */, char freeFlags /* src: GUESS (medium) */);  // 140f0cab0
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" BSTriShape* BSTriShape_ctor_f2200(__int64 a1, __int64 a2, __int64 a3, short a4, short a5);  // 140ef2200
 extern "C" unsigned long long NiTriShapeData_GetTriList(char* a);  // 140f17860

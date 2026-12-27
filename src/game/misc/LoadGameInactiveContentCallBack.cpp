@@ -98,7 +98,7 @@ extern "C" BSTArr DAT_14322ffd8;
 extern "C" BSTArr DAT_14322fff0;
 extern "C" Main* DAT_143230530;  // class: Main (te: singleton (methods retail calls on it + heap scan))
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct BSStringHolder : BSStr {

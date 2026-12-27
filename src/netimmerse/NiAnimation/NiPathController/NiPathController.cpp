@@ -91,7 +91,7 @@ static_assert(sizeof(Struct_140f847a0_rtti) == 0x10, "Struct_140f847a0_rtti layo
 struct Opaque_140f82170_newBuffer;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a5a840[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiTimeController* NiTimeController_ctor(char* self);  // 140ef8230

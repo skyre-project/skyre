@@ -2814,7 +2814,7 @@ extern "C" unsigned char DAT_1420d19f8;
 extern "C" void* DAT_1431e0b60;
 extern "C" int DAT_14323042c;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct FixedStr {

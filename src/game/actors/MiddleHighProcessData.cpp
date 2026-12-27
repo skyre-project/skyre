@@ -272,7 +272,7 @@ __forceinline void DeleteHiddenLimbs(MiddleHighProcessData* process) {
 
 }  // namespace middle_high_end
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" clib::NiPoint3 DAT_14331c458;
 extern "C" unsigned int DAT_14219e55c;
 extern "C" char vtbl_1417e16e8[];

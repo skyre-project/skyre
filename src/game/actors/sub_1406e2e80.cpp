@@ -20,7 +20,7 @@ struct Struct_1406e2e80_table {
 static_assert(sizeof(Struct_1406e2e80_table) == 0x10, "Struct_1406e2e80_table layout");
 }
 extern "C" char DAT_143243f88[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0

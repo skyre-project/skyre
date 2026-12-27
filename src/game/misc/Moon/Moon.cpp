@@ -189,7 +189,7 @@ __forceinline void DropRef(void** slot /* src: GUESS (high) */) {
 }
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1417ff478[];
 extern "C" void* sub_140efb480(void** self, unsigned n, int a3);
 extern "C" void* NiGeometryData_AllocateColors(void** self, unsigned n, int a3);  // 140efb560

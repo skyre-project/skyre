@@ -12,7 +12,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* vtbl_141a83ef0[];
 extern "C" void* vtbl_1417fffb8[];
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" volatile long DAT_14331c620;
 
 namespace {

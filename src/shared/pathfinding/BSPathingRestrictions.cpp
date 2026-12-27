@@ -52,7 +52,7 @@ struct Struct_141244a20_arr {
 static_assert(sizeof(Struct_141244a20_arr) == 0x18, "Struct_141244a20_arr layout");
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void BSTArray_dtor_6cf60(void* self);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" char* BSTArrayBase_ctor(void* a);

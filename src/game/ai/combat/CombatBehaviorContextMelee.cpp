@@ -192,7 +192,7 @@ extern "C" float DAT_1420a1978;
 extern "C" float DAT_1420a1990;
 extern "C" float DAT_1420a57b0;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) char* ptr_tls6a0;
 namespace {
 struct HandleRec {       // retail [rsp+0x48]: {handle, pad, pointer}

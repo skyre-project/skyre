@@ -71,7 +71,7 @@ extern "C" void* DAT_1431e0138;
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct UploadChunkStream {

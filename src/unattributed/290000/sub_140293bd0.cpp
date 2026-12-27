@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_140293bd0_header) == 0x8, "Struct_140293bd0_header l
 // Opaque_140293bd0_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140293bd0_self;
 extern "C" void EmptyFunction_94260();  // 140294260
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 namespace {

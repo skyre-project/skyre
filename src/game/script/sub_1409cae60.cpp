@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_1409cae60_self) == 0x28, "Struct_1409cae60_self layo
 }
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void EmptyFunction_cb900(void* entry /* src: GUESS (low) */, void* sub /* src: GUESS (low) */);  // 1409cb900
 extern "C" void operator_delete_sized(void* p /* src: GUESS (low) */, unsigned long long size /* src: GUESS (low) */);  // 1415a743c

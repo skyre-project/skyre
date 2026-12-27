@@ -9,7 +9,7 @@ struct Opaque_140644180_impact;
 // Opaque_140644180_ptr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140644180_ptr;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140644180(Opaque_140644180_impact* impact /* src: GUESS (low) unused in body */, Opaque_140644180_ptr* ptr /* src: GUESS (medium) passed to MemoryManager::Deallocate */) {
     // Init the MM singleton once before freeing.

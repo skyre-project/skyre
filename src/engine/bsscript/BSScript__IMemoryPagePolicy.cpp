@@ -30,7 +30,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void* crt_memset(void* d, int c, unsigned long long n);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // sub_1414a3f50  name: BSScript::IMemoryPagePolicy::~IMemoryPagePolicy  // src: EXE (RTTI BSScript::IMemoryPagePolicy; scalar deleting destructor slot 0 of vtbl_141b257a0)
 BSScript__IMemoryPagePolicy* BSScript__IMemoryPagePolicy::Destruct_1414a3f50(char deleteFlags /* src: GUESS (medium) */) {

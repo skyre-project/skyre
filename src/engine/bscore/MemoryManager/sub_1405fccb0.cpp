@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1405fccb0_shared_ref) == 0x10, "Struct_1405fccb0_sha
 }
 
 // sub_1405fccb0: allocate 0x20-byte node {payload, ctrl-ref copy}, append to list at *list_head, release temp ref on shared_ref.
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;

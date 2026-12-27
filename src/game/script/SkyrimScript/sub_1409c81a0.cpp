@@ -86,7 +86,7 @@ static_assert(sizeof(Struct_1409c81a0_fresh) == 0x10, "Struct_1409c81a0_fresh la
 }
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0

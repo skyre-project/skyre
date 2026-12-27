@@ -12,7 +12,7 @@
 struct Opaque_1408a57a0_initData;
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_14195b1b0[];
 extern "C" char vtbl_14195dda0[];
 

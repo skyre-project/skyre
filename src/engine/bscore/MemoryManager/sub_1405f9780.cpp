@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_1405f9780_srcDesc) == 0x28, "Struct_1405f9780_srcDes
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418ffec0[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710: BSString::Set
 extern "C" char* BSTArray_ModListRecord_ctor(void* self, void* src);  // 1405fbd30

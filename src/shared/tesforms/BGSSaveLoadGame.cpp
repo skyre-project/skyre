@@ -156,7 +156,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" BGSSaveLoadGame* BGSSaveLoadGame_ctor(void* p);  // 140615280
 extern "C" void BGSSaveLoadFormInfo_InitSaveGameFormTypes(void);  // 140632e10
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* DAT_143223e18;
 namespace {
 // Struct_140615690_b: the part of an object this function uses; src: SHAPE (a view, class not known)

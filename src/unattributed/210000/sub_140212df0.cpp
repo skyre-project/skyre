@@ -11,7 +11,7 @@ struct Opaque_140212df0_owner;
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141800078;
 extern "C" float DAT_142079630;
 

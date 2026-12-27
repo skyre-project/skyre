@@ -498,7 +498,7 @@ struct Var {
 
 }
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char** DAT_1433d3750;
 extern "C" long long* BSScript_Variable_AsArrayReference(unsigned* variant);  // 1414909a0
 extern "C" char** sub_141490600(unsigned* variant);

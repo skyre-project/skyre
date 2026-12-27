@@ -15,7 +15,7 @@ extern "C" long long NiAccumulator_CopyMembers(void* aw1 /* src: GUESS (low) */,
 extern "C" NiAccumulator* NiAccumulator_ctor(NiAccumulator* self /* src: GUESS (low) */);  // 140f1eda0
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a501a8[];
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 

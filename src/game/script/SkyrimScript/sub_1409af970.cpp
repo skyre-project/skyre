@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_1409af970_okOut) == 0x8, "Struct_1409af970_okOut lay
 extern "C" char vtbl_14198a548[];
 extern "C" char DAT_1420bc9d8[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 

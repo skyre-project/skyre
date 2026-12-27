@@ -119,7 +119,7 @@ extern char DAT_141b58020[];
 extern char* DAT_14219ded8;
 extern char* DAT_1421a36f8;
 extern MemoryManager DAT_14369a810;
-extern volatile int DAT_14369ac98;
+extern int DAT_14369ac98;
 extern void* vtbl_1417e16e8[];
 
 void* sub_14010c5f0(void* a1, void* a2);

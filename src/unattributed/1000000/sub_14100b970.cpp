@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_14100b970_owner) == 0x50, "Struct_14100b970_owner la
 }
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" int DAT_14369a278;
 #include <stdint.h>
 #include "global_names.h"  // global names

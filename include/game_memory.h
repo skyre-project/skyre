@@ -5,7 +5,7 @@
 #include "types/MemoryManager.h"
 
 extern "C" MemoryManager DAT_14369a810;     // the memory manager
-extern "C" volatile int DAT_14369ac98;      // 2 once it is set up
+extern "C" int DAT_14369ac98;      // 2 once it is set up
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* manager, size_t bytes, unsigned int alignment, bool aligned);  // 140cde250: MemoryManager::Allocate
 extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;  // the allocation tag of this thread
 

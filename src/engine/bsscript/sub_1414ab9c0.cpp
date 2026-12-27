@@ -80,7 +80,7 @@ extern "C" void sub_1414af1d0(char* a1);
 extern "C" void operator_delete_sized(__int64 aw1, unsigned int size);  // 1415a743c
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420d65e0[];
 extern "C" char DAT_1420d6588[];
 extern "C" void* vtbl_1417efb40[];

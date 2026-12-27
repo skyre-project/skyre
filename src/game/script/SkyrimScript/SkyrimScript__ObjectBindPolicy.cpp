@@ -318,7 +318,7 @@ extern "C" long long sub_1409beb10(SkyrimScript__ObjectBindPolicy* a, unsigned b
 extern "C" long long sub_1409beea0(SkyrimScript__ObjectBindPolicy* a, unsigned b, BSMemStorage* c);
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" long long SkyrimScript_ObjectBindPolicy_ClearAttachedTable(void* p);  // 1409bffc0
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420bca24[];
 #pragma pack(push, 1)

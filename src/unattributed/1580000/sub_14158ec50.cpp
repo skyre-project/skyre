@@ -26,7 +26,7 @@ struct Opaque_14158ec50_ptr2;
 struct Opaque_14158ec50_ptr3;
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 // Slot array: slots[1..3] are freed through MM, slots[4] is a refcounted object.
 extern "C" void sub_14158ec50(Struct_141572340* slots /* src: GUESS (medium) */) {

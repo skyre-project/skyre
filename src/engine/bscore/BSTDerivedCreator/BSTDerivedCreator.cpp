@@ -912,7 +912,7 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long lon
 extern "C" void BGSMusicPaletteTrack_Init(void* p);  // 1403252b0
 extern "C" void BGSMusicPaletteTrack_dtor_25320(void* p);  // 140325320
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_141833750[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_141833568[];
@@ -3788,7 +3788,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSProcedureEscort(unsigned i
 // sub_140467f10: lazy-init MM allocate 0x38 bytes, construct BGSProcedureEscort (null on failure).
 void** BSTDerivedCreator::Create_BGSProcedureEscort() {
     SKD_FN(140467f10);
-    // one-time init of the memory manager, guarded by the (*(int*)&DAT_14369ac98) state word
+    // one-time init of the memory manager, guarded by the DAT_14369ac98 state word
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     BGSProcedureEscort* escort = (BGSProcedureEscort*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium)
@@ -5182,7 +5182,7 @@ struct Struct_14073c7e0_fn {
 RefrInteraction* BSTDerivedCreator::CreateImpl_MountInteraction() {
     SKD_FN(14073c7e0);
     try {
-        // One-time init of the memory manager, guarded by the (*(int*)&DAT_14369ac98) flag.
+        // One-time init of the memory manager, guarded by the DAT_14369ac98 flag.
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         MountInteraction* mountInteraction = (MountInteraction*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
@@ -5323,7 +5323,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentDirectCon
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementHandlerAgentPlayerControls() {
     SKD_FN(1407a39d0);
     try {
-        // one-time init of the memory manager, guarded by (*(int*)&DAT_14369ac98)
+        // one-time init of the memory manager, guarded by DAT_14369ac98
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         MovementHandlerAgentPlayerControls* agent = (MovementHandlerAgentPlayerControls*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
@@ -7007,7 +7007,7 @@ struct AttackWinStartHandlerObject : GameHeapObject {
 AttackWinStartHandler* BSTDerivedCreator::CreateImpl_AttackWinStartHandler() {
     SKD_FN(1407d4e40);
     // src: GUESS (medium) allocated AttackWinStartHandler instance
-    // Run the MM singleton init once ((*(int*)&DAT_14369ac98) == 2 means already initialised).
+    // Run the MM singleton init once (DAT_14369ac98 == 2 means already initialised).
     // src: GUESS (low)
     // src: GUESS (low)
     return (AttackWinStartHandler*)new AttackWinStartHandlerObject();
@@ -7662,7 +7662,7 @@ struct FlightTakeOffHandlerObject : GameHeapObject {
 FlightTakeOffHandler* BSTDerivedCreator::CreateImpl_FlightTakeOffHandler() {
     SKD_FN(1407d5b00);
     // src: GUESS (medium)
-    // (*(int*)&DAT_14369ac98) == 2 appears to mean the pool is already initialised.
+    // DAT_14369ac98 == 2 appears to mean the pool is already initialised.
     // src: GUESS (low)
     // +8 is cleared, then the vtable pointer goes in slot 0.
     // src: GUESS (low)
@@ -7947,7 +7947,7 @@ struct LeftHandSpellFireHandlerObject : GameHeapObject {
 LeftHandSpellFireHandler* BSTDerivedCreator::CreateImpl_LeftHandSpellFireHandler() {
     SKD_FN(1407d6040);
     // src: GUESS (medium) allocated LeftHandSpellFireHandler, returned to caller
-    // one-time init of the MM singleton, guarded by (*(int*)&DAT_14369ac98) == 2
+    // one-time init of the MM singleton, guarded by DAT_14369ac98 == 2
     // src: GUESS (low)
     // src: GUESS (low)
     return (LeftHandSpellFireHandler*)new LeftHandSpellFireHandlerObject();
@@ -10776,7 +10776,7 @@ void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentTranslationController()
     SKD_FN(141220ff0);
     Struct_141220ff0_creator* creator;  // src: GUESS (medium) (object returned to caller)
     try {
-        // One-time init of the memory manager, guarded by (*(int*)&DAT_14369ac98) == 2
+        // One-time init of the memory manager, guarded by DAT_14369ac98 == 2
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         void** rawMem = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);  // src: GUESS (high) (raw allocation result)
@@ -11466,7 +11466,7 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementMessageNewPath(unsign
 MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessagePathComplete() {
     SKD_FN(141237300);
     MovementMessagePathComplete* pathMsg;  // src: GUESS (medium) (object initialised below as MovementMessagePathComplete)
-    // Lazy-init the MemoryManager singleton on first use (once-flag is (*(int*)&DAT_14369ac98) == 2 when done).
+    // Lazy-init the MemoryManager singleton on first use (once-flag is DAT_14369ac98 == 2 when done).
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     pathMsg = (MovementMessagePathComplete*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (low)

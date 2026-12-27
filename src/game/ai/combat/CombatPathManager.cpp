@@ -74,7 +74,7 @@ extern "C" void BSTScatterTable_Insert_dd390(void* self, void* a, void* b, void*
 extern "C" void BSPathingSolution_dtor(MovementControllerAI* p);
 extern "C" void ReleaseRefCountedArrayElements(void* p);
 extern "C" void dtor_14178dcb0(void);
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" volatile int DAT_1431ecca8;
 extern "C" char DAT_1431ecc98[];

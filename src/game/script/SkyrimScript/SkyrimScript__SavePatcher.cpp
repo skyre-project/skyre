@@ -101,7 +101,7 @@ extern "C" char* DAT_143259100;
 extern "C" int DAT_143259108;
 extern "C" void* DAT_1433d3750;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 struct FixedStr {

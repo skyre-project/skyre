@@ -33,7 +33,7 @@ extern "C" void* bnet_Mods_StartSearchBundles(void* out, unsigned int a2, void* 
 extern "C" char vtbl_141aef698[];
 extern "C" char vtbl_141aefdd0[];
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

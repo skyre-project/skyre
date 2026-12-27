@@ -87,7 +87,7 @@ extern "C" void* vtbl_141b5bcc8[];
 extern "C" float DAT_141b5beb4;
 extern "C" __m128 DAT_141b5c180;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369aea8;
 namespace {
 

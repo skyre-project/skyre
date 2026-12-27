@@ -151,7 +151,7 @@ struct Node_1407deca0;
 }
 extern "C" Node_1407deca0* NiNode_Ctor(Node_1407deca0* self, unsigned short n);  // 140ee1940
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" float DAT_1420ab960;
 extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];

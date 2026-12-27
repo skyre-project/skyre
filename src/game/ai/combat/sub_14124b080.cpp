@@ -39,7 +39,7 @@ extern "C" void* MemoryManager_GetThreadScrapHeap_e3f00(void* out);  // 140ce3f0
 
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" Struct_14124b080* sub_14124b080(Struct_14124b080* self /* src: GUESS (medium) */) {

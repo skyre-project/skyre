@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_1409b3b60_tbl) == 0x78, "Struct_1409b3b60_tbl layout
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" long long sub_1409b5d90(char* a1, int a2, void** a3);

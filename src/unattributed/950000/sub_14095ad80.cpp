@@ -51,7 +51,7 @@ extern "C" BGSSaveLoadManager* DAT_143223e60;
 extern "C" char* DAT_143230530;
 extern "C" char* DAT_143258220;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 

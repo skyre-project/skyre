@@ -51,7 +51,7 @@ struct SkyrimScript__Internal__CallbackList;
 extern "C" long long SkyrimScript_Internal_CallbackList_AddEvent(SkyrimScript__Internal__CallbackList* obj, void* a3);  // 1409b1300
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 
 extern "C" bool sub_1409af400(Struct_1409af0d0* cache /* src: GUESS (low) */, unsigned int* keyPair /* src: GUESS (low) */, void* dispatchArg /* src: GUESS (low) */) {

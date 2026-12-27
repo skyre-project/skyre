@@ -697,7 +697,7 @@ extern "C" int DirectX_Generate3DMipsPointFilter(unsigned long long a2, unsigned
 extern "C" int DirectX_Generate3DMipsBoxFilter(unsigned long long a2, long long a3, long long* a4);  // 141032c00
 extern "C" unsigned long long CalculateMipLevelCount3D(unsigned long long a1, unsigned long long a2, unsigned long long a3);  // 141032a40
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 namespace {

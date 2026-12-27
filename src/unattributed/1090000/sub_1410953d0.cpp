@@ -18,7 +18,7 @@ extern "C" void HavokThread_dtor(void* self);  // 1410a0ea0
 extern "C" char sub_141095730(void* map, void* key, void* handle, void* out);
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char DAT_143337ae0[];
 extern "C" volatile long DAT_143337ae8;
 extern "C" char DAT_143337af8[];

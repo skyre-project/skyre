@@ -40,7 +40,7 @@ extern "C" char BSTScatterTable_Insert_5fd60(void* table, void* key, void* val, 
 extern "C" void CombatTargetReservation_ReserveArc(void* entry, CombatTargetLocation* arg, unsigned int idx);  // 14085b980
 
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 

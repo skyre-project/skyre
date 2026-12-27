@@ -23,7 +23,7 @@ extern "C" void SynchronizedQueue_TextureCreator_createTask_dtor(void* p, unsign
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" unsigned long long* TextureCreator_ConvertAndUpload(unsigned long long* a1, char* a2);  // 14059cc40
 extern "C" void* sub_14059e280(void* a1);

@@ -18,7 +18,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" const float DAT_141a5590c;
 extern "C" NiBlendInterpolator* NiBlendInterpolator_ctor_5ccf0(NiBlendInterpolator*);
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a54e08[];
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 #define F(T, o) (*(T*)(d + (o)))

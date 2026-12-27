@@ -102,7 +102,7 @@ extern "C" char vtbl_141a68ae8[];
 extern "C" char vtbl_141a68bb0[];
 extern "C" char str_141a68bf8[];
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 namespace {
 
 static __forceinline void* MMAlloc(size_t sz) {

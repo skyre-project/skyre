@@ -12,7 +12,7 @@ struct Struct_140577f40_a1 {
 static_assert(sizeof(Struct_140577f40_a1) == 0x18, "Struct_140577f40_a1 layout");
 }
 extern "C" char DAT_14369a810[];
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140577f40(Struct_140577f40_a1* a1) {
     void* p;

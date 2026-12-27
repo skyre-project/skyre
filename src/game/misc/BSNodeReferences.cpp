@@ -65,7 +65,7 @@ extern "C" unsigned int NiStream_GetNumberOfLinkIDs(NiStream* self);  // 140ee53
 extern "C" long long NiTArray_SetSize_007d0(void* self, unsigned int n);  // 1410007d0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 struct MemoryManager;
 extern "C" char DAT_1418d7560[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
