@@ -186,21 +186,47 @@ CombatTargetLocationSearchResult* CombatTargetLocationSearchResult::DeletingDtor
     return this;
 }
 
+#include <new>
+namespace {
+// CombatTargetLocationSearchResult as its constructor builds it: reference counted object, two references
+struct SearchResultRefObject {
+    void* vtbl;
+    volatile long refCount;
+    SearchResultRefObject() {
+        vtbl = vtbl_1417fffb8;
+        refCount = 0;
+        _InterlockedIncrement(&NiRefObject_ms_uiObjects);
+    }
+};
+struct SearchResultVtbl : SearchResultRefObject {
+    SearchResultVtbl() { vtbl = vtbl_141954728; }
+};
+struct SearchRef {
+    CombatTargetLocationSearch* search;
+    SearchRef(CombatTargetLocationSearch* source) : search(source) {
+        if (source)
+            _InterlockedIncrement((volatile long*)&source->_refCount);
+    }
+};
+struct LocationRef {
+    void* location;
+    LocationRef() : location(0) {}
+};
+struct SearchResultView : SearchResultVtbl {
+    SearchRef targetLocationSearch;
+    LocationRef targetLocation;
+    SearchResultView(CombatTargetLocationSearch* source) : targetLocationSearch(source) {
+        ((Struct_14085a770_targetLocationSearch*)targetLocationSearch.search)->unk10 = (char*)this;
+    }
+};
+}
+
 // sub_14085a770  name: CombatTargetLocationSearchResult::CombatTargetLocationSearchResult  // src: EXE (RTTI NiRefObject; stores vtbl_1417fffb8 as its own vptr)
 // CombatTargetLocationSearchResult::ctor (sub_14085a770)
+// body: MUDCRAB (skyrim/ai/combat/CombatTargetLocationSearchResult_85a770.cpp)
 CombatTargetLocationSearchResult* CombatTargetLocationSearchResult::Construct_14085a770(CombatTargetLocationSearch* search) {
     SKD_FN(14085a770);
-    *(void**)this = vtbl_1417fffb8;
-    this->_refCount = 0;
-    _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    *(void**)this = vtbl_141954728;
-    this->targetLocationSearch = search;
-    if (search) {
-        _InterlockedIncrement((volatile long*)&search->_refCount);
-    }
-    this->targetLocation = 0;
-    ((Struct_14085a770_targetLocationSearch*)this->targetLocationSearch)->unk10 = (char*)this;
-    return this;
+    return (CombatTargetLocationSearchResult*)new (this) SearchResultView(search);
 }
 
 // sub_1408612c0  name: CombatTargetLocationSearchResult::GetObjectType  // src: LE_MAP (?GetObjectType@CombatTargetLocationSearchResult@@UBEIXZ, LE matcher vtable pair, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 2)

@@ -159,21 +159,38 @@ bhkSerializable* bhkGenericConstraint::GetOrCreateCinfo(bool* wasNull /* src: GU
     return this->serializable;
 }
 
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope1410c3a70 {
+    unsigned int previous;
+    explicit AllocTagScope1410c3a70(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~AllocTagScope1410c3a70() { core1_tlsAllocTag = previous; }
+};
+// the polymorphic block that starts 8 bytes before the stored pointer
+struct ScrapElemTail1410c3a70 {
+    char unk00;
+};
+struct ScrapVtbl1410c3a70 {
+    virtual ~ScrapVtbl1410c3a70() throw(...);
+};
+struct ScrapElem1410c3a70 : ScrapVtbl1410c3a70, ScrapElemTail1410c3a70 {};
+}
+
 // sub_1410c3a70  name: bhkGenericConstraint::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 // sub_1410c3a70: TLS-tagged (0x32) release of a heap-owned object at this+0x18, with lazy-init heap teardown.
+// body: MUDCRAB (leaves/ScopedScrapDtor.cpp)
 void bhkGenericConstraint::ReleaseSerializable(char releaseFlag /* src: GUESS (low) */) {
     SKD_FN(1410c3a70);
-    int* tls = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
-    TlsTag_1410c3a70 tlsGuard(tls, 0x32);  // src: GUESS (medium) (restores the TLS tag on scope exit)
+    AllocTagScope1410c3a70 tag(0x32);
     if (releaseFlag) {
-        char* serial = (char*)this->serializable;  // src: GUESS (medium)
-        if (serial) {
-            char* heapObj = serial - 8;  // src: GUESS (medium)
-            ((PolymorphicObject*)heapObj)->DeletingDtor(0);
+        ScrapElemTail1410c3a70* serializable = (ScrapElemTail1410c3a70*)this->serializable;
+        if (serializable) {
+            ScrapElem1410c3a70* block = static_cast<ScrapElem1410c3a70*>(serializable);
+            block->~ScrapElem1410c3a70();
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
-            heap->Deallocate((unsigned long long)heapObj);
+            MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr)->Deallocate((unsigned long long)block);
             this->serializable = nullptr;
         }
     }

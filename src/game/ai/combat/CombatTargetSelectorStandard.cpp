@@ -75,9 +75,9 @@ extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 14
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420df628[];
 extern "C" unsigned DAT_14219e55c;
-extern "C" void sub_140561970(void*, void*);
-extern "C" void NiRefObject_dtor_54f30(NiRefObject*);  // 140854f30
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void sub_140561970(void*, void*) throw(...);
+extern "C" void NiRefObject_dtor_54f30(NiRefObject*) throw(...);  // 140854f30
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" char DAT_141955910[];
 extern "C" unsigned char CombatUtilities_CheckEncounterZoneBoundary(void* a, long long b);
 extern "C" char DAT_1420b9d80;
@@ -190,19 +190,34 @@ void CombatTargetSelectorStandard::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer 
     AITimer_LoadGame(&this->updateTimer.startTime, apLoadGameBuffer);
 }
 
+namespace {
+// CombatTargetSelector's destructor: leave the controller, then the reference counted base
+struct SelectorRefBase {
+    void* vtbl;
+    unsigned char unk08[0x8];
+    ~SelectorRefBase() { NiRefObject_dtor_54f30((NiRefObject*)this); }
+};
+struct SelectorDtor : SelectorRefBase {
+    Opaque_140861d50_ownedObj* controller;
+    ~SelectorDtor() {
+        vtbl = CombatTargetSelector_vftable;
+        if (controller)
+            sub_140561970(controller, this);
+    }
+};
+// the class's operator delete
+inline void DeleteSelectorStandard(void* object) noexcept { operator_delete_sized(object, 0x30); }
+}
+
 // sub_140862bd0  name: CombatTargetSelectorStandard::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // CombatTargetSelector scalar deleting dtor: reset vptr, unregister, base dtor, optional sized free.
-CombatTargetSelectorStandard* CombatTargetSelectorStandard::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim/ai/combat/CombatTargetSelectorStandard_862bd0.cpp)
+CombatTargetSelectorStandard* CombatTargetSelectorStandard::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) throw(...) {
     SKD_FN(140862bd0);
-    (*(void**)this) = CombatTargetSelector_vftable;
-    Opaque_140861d50_ownedObj* registration = (Opaque_140861d50_ownedObj*)this->combatController;  // src: GUESS (low)
-    // unregister from the combat target list before the base dtor runs
-    if (registration)
-        sub_140561970(registration, this);
-    NiRefObject_dtor_54f30(this);
-    // bit 0 requests the sized operator delete path
+    ((SelectorDtor*)this)->~SelectorDtor();
+    // bit 0 of flags: also free this object's memory
     if (flags & 1)
-        operator_delete_sized(this, 0x30);
+        DeleteSelectorStandard(this);
     return this;
 }
 

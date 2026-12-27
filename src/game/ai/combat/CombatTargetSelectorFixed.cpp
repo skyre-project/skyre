@@ -24,9 +24,9 @@ struct Opaque_140861d50_ownedObj;
 extern "C" bool sub_14018ff80(void* handle, void* out);
 extern "C" bool CombatGroup_CheckTargetValid(void* a, void* b);  // 14081cce0
 extern "C" char DAT_141955910[];
-extern "C" long long sub_140561970(void*, void*);
-extern "C" void NiRefObject_dtor_54f30(NiRefObject*);  // 140854f30
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" long long sub_140561970(void*, void*) throw(...);
+extern "C" void NiRefObject_dtor_54f30(NiRefObject*) throw(...);  // 140854f30
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 struct TESObjectREFR;
 extern "C" void* vtbl_1417fffb8[];
 extern "C" void* vtbl_141955910[];
@@ -104,18 +104,34 @@ int CombatTargetSelectorFixed::ResolveAndValidateTarget() {
     return status;  // src: GUESS (low)
 }
 
+namespace {
+// CombatTargetSelector's destructor: leave the controller, then the reference counted base
+struct SelectorRefBase {
+    void* vtbl;
+    unsigned char unk08[0x8];
+    ~SelectorRefBase() { NiRefObject_dtor_54f30((NiRefObject*)this); }
+};
+struct SelectorDtor : SelectorRefBase {
+    Opaque_140861d50_ownedObj* controller;
+    ~SelectorDtor() {
+        vtbl = CombatTargetSelector_vftable;
+        if (controller)
+            sub_140561970(controller, this);
+    }
+};
+// the class's operator delete
+inline void DeleteSelectorFixed(void* object) noexcept { operator_delete_sized(object, 0x28); }
+}
+
 // sub_140862c30  name: CombatTargetSelectorFixed::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiRefObject; the LE vtable of the class has the same number of slots and this function there; 480 of 480 other sourced functions in this slot have the name)
 // CombatTargetSelector scalar deleting destructor (sub_140862c30)
-CombatTargetSelectorFixed* CombatTargetSelectorFixed::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim/ai/combat/CombatTargetSelector_862c30.cpp)
+CombatTargetSelectorFixed* CombatTargetSelectorFixed::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) throw(...) {
     SKD_FN(140862c30);
-    // bit 0 of flags: also free this object's memory (0x28 bytes)
-    (*(void**)(this)) = CombatTargetSelector_vftable;
-    Opaque_140861d50_ownedObj* heldAt10 = (Opaque_140861d50_ownedObj*)this->combatController;  // src: GUESS (low)
-    if (heldAt10)
-        sub_140561970(heldAt10, this);
-    NiRefObject_dtor_54f30(this);
+    ((SelectorDtor*)this)->~SelectorDtor();
+    // bit 0 of flags: also free this object's memory
     if (flags & 1)
-        operator_delete_sized(this, 0x28);
+        DeleteSelectorFixed(this);
     return this;
 }
 

@@ -39,7 +39,7 @@ struct UI_listEntry__OnSale : public UI_element {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~UI_listEntry__OnSale();             // slot 000
     virtual int64_t vf2() override;                     // slot 002  retail: sub_141622710
-    virtual void vf3() override;                        // slot 003  retail: sub_141622990
+    virtual void vf3(float a2) override;                    // slot 003  retail: sub_141622990
 
     // flat union member was: const UI_listEntry__OnSale_vtbl* vtbl;        // classhdr: vtable access
 

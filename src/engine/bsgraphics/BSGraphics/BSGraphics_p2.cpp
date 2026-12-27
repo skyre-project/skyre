@@ -370,7 +370,7 @@ static_assert(sizeof(Struct_141010290_target) == 0x10, "Struct_141010290_target 
 struct Opaque_141010290_d3dShader;
 extern "C" char* DAT_1420cff50;
 extern "C" char DAT_1420d0218[];
-extern "C" long long BSTScatterTable_Insert_141013a40(char*, long long*, long long*, char*);
+extern "C" bool BSTScatterTable_Insert_141013a40(char*, long long*, long long*, char*);
 extern "C" char DAT_143331a88[];
 extern "C" char DAT_143331ab8[];
 extern "C" char DAT_143331b58[];
@@ -1277,7 +1277,7 @@ void BSGraphics::SetPixelShader(void* unused /* src: GUESS (high) */, void* targ
 
 // sub_141012020  name: BSGraphics::InsertThunk  // src: GUESS (confidence: medium) (thunk forwards to BSTScatterTable::Insert)
 // static
-long long BSGraphics::InsertThunk(s64 firstArg /* src: GUESS (low) */, s64 secondArg /* src: GUESS (low) */) {
+bool BSGraphics::InsertThunk(s64 firstArg /* src: GUESS (low) */, s64 secondArg /* src: GUESS (low) */) {
     SKD_FN(141012020);
     s64 secondCopy = firstArg;  // src: GUESS (medium) copy of firstArg, passed by address
     s64 firstCopy = secondArg;  // src: GUESS (medium) copy of secondArg, passed by address

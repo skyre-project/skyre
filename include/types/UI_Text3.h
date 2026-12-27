@@ -38,7 +38,7 @@ struct UI_Text3 : public UI_Text {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~UI_Text3();                         // slot 000
     virtual int64_t vf2() override;                     // slot 002  retail: sub_1415e8990
-    virtual void vf3() override;                        // slot 003  retail: sub_1415e8840
+    virtual void vf3(float a2) override;                    // slot 003  retail: sub_1415e8840
     virtual uint8_t vf4(void* a2, void* a3) override;   // slot 004  retail: sub_1415e87e0
     virtual void vf8(void* a2) override;                // slot 008  retail: sub_1415e8a00
     virtual void vfB() override;                        // slot 00B  retail: sub_1415e8680

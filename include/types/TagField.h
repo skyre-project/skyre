@@ -38,7 +38,7 @@ struct TagField : public UI_element {
     virtual ~TagField();                         // slot 000
     virtual void vf1() override;                        // slot 001  retail: sub_14160b5f0
     virtual int64_t vf2() override;                     // slot 002  retail: sub_14160b0e0
-    virtual void vf3() override;                        // slot 003  retail: sub_14160b0d0
+    virtual void vf3(float a2) override;                 // slot 003  retail: sub_14160b0d0
     virtual void vfA() override;                        // slot 00A  retail: sub_14160b310
 
     // flat union member was: const TagField_vtbl* vtbl;                    // classhdr: vtable access

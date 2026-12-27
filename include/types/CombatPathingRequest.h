@@ -66,7 +66,7 @@ struct CombatPathingRequest : public PathingRequest {
     SKD_METHOD CombatPathingRequest* Construct_140887c50(CombatPathingRequest* other /* src: GUESS (high) */); // sub_140887c50
     SKD_METHOD CombatPathingRequest* Construct();           // sub_1408e4d90
     SKD_METHOD void Destruct();                         // sub_1408e4de0
-    SKD_METHOD long long CopyTo(CombatPathingRequest* apRequest /* name src: FO4_PDB */);           // sub_1408e4ee0
+    SKD_METHOD void CopyTo(CombatPathingRequest* apRequest /* name src: FO4_PDB */);           // sub_1408e4ee0
     SKD_METHOD void Write(void** arStream /* name src: FO4_PDB */);           // sub_1408e4ff0
     SKD_METHOD long long Read(void** arStream /* name src: FO4_PDB */);          // sub_1408e5060
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */); // sub_1408e50d0

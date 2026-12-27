@@ -31,7 +31,7 @@ struct CraftingSubMenus__ConstructibleObjectMenu__CreationConfirmCallback : publ
     void* subMenu;                            // 10  ConstructibleObjectMenu*
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD CraftingSubMenus__ConstructibleObjectMenu__CreationConfirmCallback* scalar_deleting_dtor(unsigned int flags /* src: GUESS (medium) */); // sub_14091d4f0
+    __declspec(noinline) CraftingSubMenus__ConstructibleObjectMenu__CreationConfirmCallback* scalar_deleting_dtor(unsigned int flags /* src: GUESS (medium) */) throw(...); // sub_14091d4f0
 };
 
 static_assert(sizeof(CraftingSubMenus__ConstructibleObjectMenu__CreationConfirmCallback) == 0x18, "CraftingSubMenus__ConstructibleObjectMenu__CreationConfirmCallback layout");

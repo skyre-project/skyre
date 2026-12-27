@@ -15,21 +15,21 @@ extern "C" long long TaskQueueInterface_QueueWeaponFire(void* rcx, void* rdx, vo
 extern "C" void* DAT_143242650;
 
 // Fires a weapon: validates source/cell, then dispatches to the fire routine.
-extern "C" long long sub_140a5e190(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, unsigned reportFlags /* src: GUESS (low) */, TESObjectWEAP* weapon /* src: GUESS (medium) */, TESObjectREFR* source /* src: GUESS (high) */, TESAmmo* ammo /* src: GUESS (medium) */) {
-    // Reject a null source before any cell checks.
-    if (!source) {
-        return ((long long (*)(void*, const char*, unsigned, long long))(*(BSScript__Internal__VirtualMachine_vtbl**)self)->PostErrorToLogger_2)(
-            self, "Cannot fire a weapon from a None source", reportFlags, 2);
-    }
-    // Source must sit in a loaded cell.
-    if (!TESObjectREFR_IsCellLoaded(source)) {
-        return ((long long (*)(void*, const char*, unsigned, long long))(*(BSScript__Internal__VirtualMachine_vtbl**)self)->PostErrorToLogger_2)(
+// body: MUDCRAB (unmapped/support/Obja5e190.cpp)
+extern "C" void sub_140a5e190(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, unsigned reportFlags /* src: GUESS (low) */, TESObjectWEAP* weapon /* src: GUESS (medium) */, TESObjectREFR* source /* src: GUESS (high) */, TESAmmo* ammo /* src: GUESS (medium) */) {
+    if (source != nullptr) {
+        if (TESObjectREFR_IsCellLoaded(source)) {
+            if (TaskQueueInterface_ShouldUseTaskQueue()) {
+                TaskQueueInterface_QueueWeaponFire(TaskQueueInterface_pInstance, weapon, source, ammo);
+                return;
+            }
+            ((void (*)(char*, char*, char*, void*, void*))&TESObjectWEAP_Fire)((char*)weapon, (char*)source, (char*)ammo, 0, 0);
+            return;
+        }
+        ((void (*)(void*, const char*, unsigned, long long))(*(BSScript__Internal__VirtualMachine_vtbl**)self)->PostErrorToLogger_2)(
             self, "Cannot fire a weapon in an unloaded cell", reportFlags, 2);
+        return;
     }
-    // Task-queue path: hand off to the queued form event.
-    if (TaskQueueInterface_ShouldUseTaskQueue()) {
-        return TaskQueueInterface_QueueWeaponFire(TaskQueueInterface_pInstance, weapon, source, ammo);
-    }
-    // Direct path: TESObjectWEAP::Fire with no extra args.
-    return ((long long (*)(char*, char*, char*, void*, void*))&TESObjectWEAP_Fire)((char*)weapon, (char*)source, (char*)ammo, 0, 0);
+    ((void (*)(void*, const char*, unsigned, long long))(*(BSScript__Internal__VirtualMachine_vtbl**)self)->PostErrorToLogger_2)(
+        self, "Cannot fire a weapon from a None source", reportFlags, 2);
 }

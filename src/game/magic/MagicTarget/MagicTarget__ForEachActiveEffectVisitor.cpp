@@ -189,17 +189,42 @@ _A0x9a252de4__DispelBoundItemEffects* MagicTarget__ForEachActiveEffectVisitor::D
     return self;
 }
 
+namespace {
+// the visitor's destructor: the two tables and the description, then the base
+struct VisitorBase_9566e0 {
+    void* vtbl;
+    ~VisitorBase_9566e0() { vtbl = MagicTarget_ForEachActiveEffectVisitor_vftable; }
+};
+struct VisitorText_9566e0 {
+    void* text;
+    unsigned char unk08[0x18];
+    ~VisitorText_9566e0() { FreeBlockAndNull(&text); }
+};
+struct VisitorCards_9566e0 {
+    unsigned char unk00[0x30];
+    ~VisitorCards_9566e0() { sub_140955990(this); }
+};
+struct VisitorEffects_9566e0 {
+    unsigned char unk00[0x8];
+    ~VisitorEffects_9566e0() { sub_1409558d0(this); }
+};
+struct VisitorDtor_9566e0 : VisitorBase_9566e0 {
+    VisitorText_9566e0 effectDescription;  // 08
+    VisitorCards_9566e0 cardsBySpell;      // 28
+    VisitorEffects_9566e0 effectsByCard;   // 58
+};
+// the class's operator delete
+inline void DeleteAddEffectVisitor(void* object) noexcept { operator_delete_sized((void**)object, 0x88); }
+}
+
 // sub_1409566e0  name: MagicTarget::ForEachActiveEffectVisitor::~ForEachActiveEffectVisitor  // src: EXE (RTTI MagicTarget::ForEachActiveEffectVisitor; scalar deleting destructor stores vtbl_141840138)
 // MagicTarget::ForEachActiveEffectVisitor scalar-deleting dtor: member teardown, vtable store, optional sized free.
-MagicMenuAddActiveEffectVisitor* MagicTarget__ForEachActiveEffectVisitor::Destruct_1409566e0(char flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj9566e0.cpp)
+MagicMenuAddActiveEffectVisitor* MagicTarget__ForEachActiveEffectVisitor::Destruct_1409566e0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409566e0);
-    MagicMenuAddActiveEffectVisitor* self /* src: GUESS (high) */ = (MagicMenuAddActiveEffectVisitor*)this;
-    sub_1409558d0((void*)((char*)SCATTER_BODY(&self->effectsByCard)));  // BSTArray_ClearAndFree on the array at 0x58 // src: GUESS (low)
-    sub_140955990(&self->cardsBySpell);  // ClearAndFreeEntryArray on the array at 0x28 // src: GUESS (low)
-    ((void (*)(void* pp))FreeBlockAndNull)(&self->effectDescription);  // FreeBlockAndNull on the pointer slot at 0x08 // src: GUESS (low)
-    (*(void**)self) = MagicTarget_ForEachActiveEffectVisitor_vftable;
+    ((VisitorDtor_9566e0*)this)->~VisitorDtor_9566e0();
     // flags bit 0 = free the object after teardown (scalar deleting dtor)
     if (flags & 1)
-        ((void (*)(void* block, unsigned long long size))operator_delete_sized)(self, 0x88);
-    return self;  // src: GUESS (low)
+        DeleteAddEffectVisitor(this);
+    return (MagicMenuAddActiveEffectVisitor*)this;  // src: GUESS (low)
 }

@@ -12,7 +12,7 @@
 #include "types/Struct_1408b3f80.h"
 struct BGSSaveGameBuffer;
 struct TESForm;
-extern "C" void* CombatBehaviorContextMagic_SaveGame(void* self, BGSSaveGameBuffer* x);
+extern "C" void CombatBehaviorContextMagic_SaveGame(void* self, BGSSaveGameBuffer* x);
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);
 struct BGSLoadGameBuffer;
 extern "C" long long CombatBehaviorContextMagic_LoadGame(void* a, BGSLoadGameBuffer* b);

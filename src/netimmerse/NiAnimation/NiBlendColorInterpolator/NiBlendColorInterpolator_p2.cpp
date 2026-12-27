@@ -27,7 +27,7 @@ struct Struct_140f732e0_DAT_1420cf2d0 {
 };
 static_assert(sizeof(Struct_140f732e0_DAT_1420cf2d0) == 0x10, "Struct_140f732e0_DAT_1420cf2d0 layout");
 }
-extern "C" int NiColorA_LoadBinary_f31c0(void* a1, NiStream* a2);  // 140ef31c0
+extern "C" void NiColorA_LoadBinary_f31c0(void* a1, NiStream* a2);  // 140ef31c0
 extern "C" char DAT_1420cf2d0[];
 extern "C" char DAT_141a56638[];
 extern "C" void NiBlendInterpolator_ComputeNormalizedWeights(NiBlendInterpolator* self);  // 140f5c720
@@ -63,8 +63,8 @@ void NiBlendColorInterpolator::LoadBinary(NiStream* context__p /* src: GUESS (lo
     SKD_FN(140f732e0);
     BSStream* context = (BSStream*)context__p;
     this->NiBlendInterpolator::LoadBinary(context);
-    // Read the color quad at +0x48; the result is returned to the caller.
-    __int64 helperResult = NiColorA_LoadBinary_f31c0(&this->colorValueR, context);  // src: GUESS (medium)
+    // Read the color quad at +0x48.
+    NiColorA_LoadBinary_f31c0(&this->colorValueR, context);
     // Flag the object when its color differs from the default color table entry.
     if (((Struct_140f732e0_DAT_1420cf2d0*)g_NiBlendColorInterpolator_float)->unk00 != this->colorValueR || ((Struct_140f732e0_DAT_1420cf2d0*)g_NiBlendColorInterpolator_float)->unk04 != this->colorValueG || ((Struct_140f732e0_DAT_1420cf2d0*)g_NiBlendColorInterpolator_float)->unk08 != this->colorValueB || ((Struct_140f732e0_DAT_1420cf2d0*)g_NiBlendColorInterpolator_float)->unk0C != this->colorValueA) {
         this->validValue = 1;

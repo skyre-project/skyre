@@ -16,77 +16,71 @@ struct Bkt {
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0: CRC32Calculator::SizeOf64
 extern "C" void BSTScatterTable_Grow_14e80(void* self);  // 141014e80
 
-extern "C" unsigned int sub_141013a40(clib::BSTScatterTableBody* self /* src: GUESS (medium) */,
-                                      u64* key /* src: GUESS (medium) */,
-                                      u64* value /* src: GUESS (medium) */) {
-    unsigned keyHash;  // src: GUESS (medium)
-    BSCRC32_CRC_8Bytes(&keyHash, *key);
-    int bucketHash = keyHash;  // src: GUESS (medium)
-top:
-    Bkt* buckets = (Bkt*)self->entries;  // src: GUESS (medium)
-    if (!buckets) {
-        BSTScatterTable_Grow_14e80(self);
-        goto top;
-    }  // grow/rehash when storage is missing
-    int bucketMask = (int)self->capacity - 1;  // src: GUESS (medium)
-    Bkt* bucket = &buckets[(unsigned)bucketHash & (unsigned)bucketMask];  // src: GUESS (medium)
-    if (bucket->next) {
-        // Occupied bucket: look for an existing entry with this key first.
-        Bkt* probe = bucket;  // src: GUESS (medium)
+static __forceinline void SetEntry_141013a40(Bkt* slot, const u64& key, const u64& value, Bkt* next) {
+    slot->key = key;
+    slot->val = value;
+    slot->next = next;
+}
+static __forceinline Bkt* GetFreeEntry_141013a40(clib::BSTScatterTableBody* self, Bkt* table) {
+    Bkt* result = nullptr;
+    const unsigned int available = self->free;
+    if (available != 0) {
+        const unsigned int mask = (unsigned int)self->capacity - 1;
         do {
-            if (probe->key == *key) {
-                probe->val = *value;
-                return (bool)(true);
-            }
-            probe = probe->next;
-        } while (probe != (Bkt*)self->sentinel);
-        // No match: take a free slot, displacing the colliding entry if needed.
-        int freeCount = self->free;  // src: GUESS (medium)
-        if (!freeCount) {
-            BSTScatterTable_Grow_14e80(self);
-            goto top;
-        }
-        unsigned freeIndex = self->good;  // src: GUESS (medium)
-        Bkt* freeSlot = nullptr;  // src: GUESS (medium)
-        Bkt* candidate;  // src: GUESS (medium)
-        do {
-            freeIndex = (unsigned)bucketMask & (freeIndex - 1);
-            self->good = freeIndex;
-            candidate = &buckets[freeIndex];
-            if (candidate->next) candidate = freeSlot;
-            freeSlot = candidate;
-        } while (!candidate);
-        self->free = freeCount - 1;
-        unsigned occupantHash;  // src: GUESS (medium)
-        BSCRC32_CRC_8Bytes(&occupantHash, bucket->key);
-        Bkt* homeBucket = &buckets[occupantHash & (unsigned)((int)self->capacity - 1)];  // src: GUESS (medium)
-        if (bucket == homeBucket) {
-            // Occupant belongs here: chain the new entry in from the free slot.
-            freeSlot->key = *key;
-            freeSlot->val = *value;
-            freeSlot->next = bucket->next;
-            bucket->next = freeSlot;
-        } else {
-            // Occupant is out of its home bucket: move it to the free slot and take its place.
-            Bkt* walk = homeBucket->next;  // src: GUESS (medium)
-            while (walk != bucket) {
-                homeBucket = walk;
-                walk = walk->next;
-            }
-            *freeSlot = *bucket;
-            homeBucket->next = freeSlot;
-            Bkt* endPtr = (Bkt*)self->sentinel;  // src: GUESS (medium)
-            bucket->key = *key;
-            bucket->val = *value;
-            bucket->next = endPtr;
-        }
-        return (bool)(true);
+            self->good = (self->good - 1) & mask;
+            Bkt* candidate = &table[self->good];
+            if (candidate->next == nullptr)
+                result = candidate;
+        } while (result == nullptr);
+        self->free = available - 1;
     }
-    // Empty bucket: store the entry directly.
-    Bkt* endPtr = (Bkt*)self->sentinel;  // src: GUESS (medium)
-    bucket->key = *key;
-    bucket->val = *value;
-    bucket->next = endPtr;
-    --*(int*)&self->free;
-    return (bool)(true);
+    return result;
+}
+struct KeyHash_141013a40 {
+    unsigned int value;
+    __forceinline explicit KeyHash_141013a40(const u64& key) { BSCRC32_CRC_8Bytes(&value, key); }
+};
+
+// body: MUDCRAB (gamebryo/nimain/Owner1013a40.cpp)
+extern "C" bool sub_141013a40(clib::BSTScatterTableBody* self /* src: GUESS (medium) */,
+                              u64* key /* src: GUESS (medium) */,
+                              u64* value /* src: GUESS (medium) */, bool* /* unused */) {
+    const KeyHash_141013a40 keyHash(*key);
+    const unsigned int hash = keyHash.value;
+    for (;;) {
+        Bkt* const table = (Bkt*)self->entries;
+        if (table != nullptr) {
+            Bkt* const bucket = &table[hash & ((unsigned int)self->capacity - 1)];
+            if (bucket->next == nullptr) {
+                SetEntry_141013a40(bucket, *key, *value, (Bkt*)self->sentinel);
+                --*(int*)&self->free;
+                return true;
+            }
+            Bkt* cursor = bucket;
+            do {
+                if (cursor->key == *key) {
+                    cursor->val = *value;
+                    return true;
+                }
+                cursor = cursor->next;
+            } while (cursor != (Bkt*)self->sentinel);
+            Bkt* const freeSlot = GetFreeEntry_141013a40(self, table);
+            if (freeSlot != nullptr) {
+                const KeyHash_141013a40 bucketHash(bucket->key);
+                Bkt* home = &table[bucketHash.value & ((unsigned int)self->capacity - 1)];
+                if (bucket == home) {
+                    SetEntry_141013a40(freeSlot, *key, *value, bucket->next);
+                    bucket->next = freeSlot;
+                } else {
+                    while (home->next != bucket)
+                        home = home->next;
+                    *freeSlot = *bucket;
+                    home->next = freeSlot;
+                    SetEntry_141013a40(bucket, *key, *value, (Bkt*)self->sentinel);
+                }
+                return true;
+            }
+        }
+        BSTScatterTable_Grow_14e80(self);
+    }
 }

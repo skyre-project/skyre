@@ -163,20 +163,23 @@ struct TagScope {
 };
 }
 
+namespace {
+// one four-byte value read from a binary stream, the position moved by what the read function returns
+inline void BinaryRead_140fb5ae0(NiBinaryStream* stream, float* value) {
+    int size = 4;
+    *(int*)&stream->_absoluteCurrentPos += ((int (*)(NiBinaryStream*, void*, long long, int*, int))stream->_readFn)(stream, value, 4, &size, 1);
+}
+}
+
 // sub_140fb5ae0  name: NiPSysPlanarCollider::LoadBinary  // src: FO4_PDB (NiPSysPlanarCollider::LoadBinary, vttail_end sim 0.83)
 // Calls the NiPSysCollider base load, then reads width and height as 4-byte values from the stream and two sub-objects at +0x50 and +0x5C.
+// body: MUDCRAB (gamebryo/nimain/NiPSysPlanarCollider_fb5ae0.cpp)
 void NiPSysPlanarCollider::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140fb5ae0);
     this->NiPSysCollider::LoadBinary(stream);
     NiStream_ReadLinkID((char*)stream);
-    // Width and height are read through the stream's read function (_readFn at +0x10).
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (low)
-    int transferSize = 4;  // src: GUESS (medium)
-    int bytesRead = ((int (*)(char*, char*, int, int*, int))binStream->_readFn)((char*)binStream, (char*)&this->width, 4, &transferSize, 1);  // src: GUESS (medium)
-    transferSize = 4;
-    *(int*)&binStream->_absoluteCurrentPos += bytesRead;
-    NiBinaryStream* secondBinStream = stream->iStr;  // src: GUESS (low)
-    *(int*)&secondBinStream->_absoluteCurrentPos += ((int (*)(char*, char*, int, int*, int))secondBinStream->_readFn)((char*)secondBinStream, (char*)&this->height, 4, &transferSize, 1);
+    BinaryRead_140fb5ae0(stream->iStr, &this->width);
+    BinaryRead_140fb5ae0(stream->iStr, &this->height);
     ReadNiPoint3((char*)&this->xAxis, stream);
     ReadNiPoint3((char*)&this->yAxis, stream);
 }

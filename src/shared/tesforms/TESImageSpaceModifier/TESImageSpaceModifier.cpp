@@ -611,11 +611,14 @@ char TESImageSpaceModifier::RemoveKeyAtStep(void* ownerHolder__p) {
 // sub_1402a83e0 -- default-form block init used by sub_1401b72e0: zeroes 21 qwords at +0x28..+0xd0 and the fields
 // +0xd0/+0xd8/+0xe0/+0xf4/+0xfc/+0x104/+0x108/+0x110. Retail leaves the loop cursor (self + 0xd0) in rax.
 // Offsets fall inside the header's unsigned char data[] block (0x20..0x114), so they stay as raw byte offsets.
-char* TESImageSpaceModifier::SetupDefaultInterpolators() {
+// body: MUDCRAB (unmapped/support/TESImageSpaceModifier_2a83e0.cpp)
+void TESImageSpaceModifier::SetupDefaultInterpolators() {
     SKD_FN(1402a83e0);
-    unsigned long long* cursor = &((Struct_1402a83e0_self*)this)->unk28;  // src: GUESS (medium)
-    for (int i = 0; i < 0x15; ++i)  // src: GUESS (high)
-        *cursor++ = 0;
+    unsigned int (*keyCounts)[2] = (unsigned int (*)[2])&((Struct_1402a83e0_self*)this)->unk28;
+    for (unsigned int k = 0; k < 21; ++k) {
+        for (unsigned int n = 0; n < 2; ++n)
+            keyCounts[k][n] = 0;
+    }
     *(unsigned long long*)&this->data.tintColor = 0;
     *(unsigned long long*)&this->data.radialBlurDownStart = 0;
     *(unsigned long long*)&this->data.doubleVisionStrength = 0;
@@ -624,7 +627,6 @@ char* TESImageSpaceModifier::SetupDefaultInterpolators() {
     *(unsigned long long*)&this->data.dof.strength = 0;
     this->data.dof.range = 0;
     this->data.motionBlurStrength = 0;
-    return (char*)cursor;
 }
 
 // sub_1402a6fb0  name: TESImageSpaceModifier::Apply  // src: FO4_PDB (order: between 1402a6650 and 1402a7bc0; bytes alike, no other candidate close, callees or strings agree; FO4 size 1920, here 1648)

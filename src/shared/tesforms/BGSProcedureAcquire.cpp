@@ -138,14 +138,10 @@ extern "C" char DAT_1418c92c8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 // Opaque_14045da70_creatorSlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14045da70_creatorSlot;
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* fs);  // 140eb1100
-extern "C" void BSFixedString_MoveAssign(void* dst, void* src);  // 140eb1250
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" int crt_atexit(void (*fn)());  // 1415a7930
-extern "C" void* ProcedureFactory_GetSingleton();  // 14045d250
-extern "C" void BSTScatterTable_InsertOrAssign_5c9f0(void* mgr, void* key, void* creator);  // 14045c9f0
 extern "C" void dtor_14178b450();
 extern "C" char DAT_1431ec680[];
 extern "C" int DAT_1431ec690;
@@ -415,26 +411,43 @@ BGSProcedureAcquire* BGSProcedureAcquire::DeletingDtor(unsigned int flags /* src
     return this;
 }
 
+namespace {
+// a temporary BSFixedString; the constructor and the move assignment take it as a whole object
+struct ProcName14045da70 {
+    char* data;
+    ~ProcName14045da70() { BSFixedString_Release((void*)&data); }
+};
+}
+extern "C" char vtbl_1418c8e50[];
+extern "C" ProcName14045da70 BSFixedString_ctor_b0f90(const char* str) throw(...);  // 140eb0f90
+extern "C" void BSFixedString_MoveAssign(char* target, const ProcName14045da70& source) throw(...);  // 140eb1250
+extern "C" void BSTScatterTable_InsertOrAssign_5c9f0(void* table, void* key, void* creator, unsigned int* result) throw(...);  // 14045c9f0
+extern "C" void* ProcedureFactory_GetSingleton(void) throw(...);  // 14045d250
+namespace {
+// the static creator object of the procedure factory: one vtable pointer
+struct ProcCreatorRoot14045da70 {
+    const void* vtbl;
+    ~ProcCreatorRoot14045da70() { vtbl = vtbl_1418c8e50; }
+};
+struct ProcCreatorBase14045da70 : ProcCreatorRoot14045da70 {
+    ProcCreatorBase14045da70() {
+        void* self = this;
+        unsigned int result;
+        BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_BGSProcedureBase_kProcedureAcquireParamTypes_ProcedureTypeName, &self, &result);
+    }
+};
+struct ProcCreator14045da70 : ProcCreatorBase14045da70 {
+    ProcCreator14045da70() { vtbl = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_2; }
+};
+}
+
 // sub_14045da70  name: BGSProcedureAcquire::InitSDM  // src: LE_MAP (?InitSDM@BGSProcedureAcquire@@SAXXZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // static
+// body: MUDCRAB (leaves/StaticRegSingleton1.cpp)
 void BGSProcedureAcquire::InitSDM() {
     SKD_FN(14045da70);
-    {
-        FS tmp;  // src: GUESS (medium)  // scratch BSFixedString for the key
-        void* keyStr = BSFixedString_ctor_b0f90(&tmp, "Acquire");  // src: GUESS (medium)
-        BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureAcquireParamTypes_ProcedureTypeName, keyStr);
-    }
-    ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)  // per-thread slot block
-    if (BGSProcedureAcquire_InitSDM_guard > tls->initThreadEpoch) {
-        crt_Init_thread_header(&BGSProcedureAcquire_InitSDM_guard);
-        if (BGSProcedureAcquire_InitSDM_guard == -1) {
-            Opaque_14045da70_creatorSlot* creatorSlot = (Opaque_14045da70_creatorSlot*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_2;  // src: GUESS (medium)
-            BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_BGSProcedureBase_kProcedureAcquireParamTypes_ProcedureTypeName, &creatorSlot);
-            g_AutoRegisterFactory_BSFixedString_IProcedure_256_2 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_2;
-            crt_atexit(dtor_14178b450);  // atexit cleanup for the creator
-            crt_Init_thread_footer(&BGSProcedureAcquire_InitSDM_guard);
-        }
-    }
+    BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureAcquireParamTypes_ProcedureTypeName, BSFixedString_ctor_b0f90("Acquire"));
+    static ProcCreator14045da70 creator;
 }
 
 // sub_14045dd80  name: BGSProcedureAcquire::SubProcessActivate  // src: FO4_PDB (order: between 14045db50 and 14045e000; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 518, here 419)

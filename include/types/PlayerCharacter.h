@@ -490,7 +490,7 @@ struct PlayerCharacter : public Character {
     virtual int UpdateCombat() override;                // slot 0E4  retail: sub_140774cf0
     virtual void StopCombat() override;                 // slot 0E5  retail: sub_140773240
     virtual void WeaponSwingCallBack() override;        // slot 0EF  retail: sub_14075ac60
-    virtual long long SetActorStartingPosition() override; // slot 0F0  retail: sub_140743e40
+    virtual void SetActorStartingPosition() override; // slot 0F0  retail: sub_140743e40
     virtual bool HasBeenAttacked() override;            // slot 0F5  retail: sub_14074c520
     virtual void SetBeenAttacked(bool set) override;    // slot 0F6  retail: sub_14074c540
     virtual void UseSkill() override;                   // slot 0F7  retail: sub_1407499e0

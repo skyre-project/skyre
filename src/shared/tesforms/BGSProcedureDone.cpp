@@ -19,13 +19,9 @@ struct Struct_14045c6e0_tlsBlock {
 };
 static_assert(sizeof(Struct_14045c6e0_tlsBlock) == 0x2A10, "Struct_14045c6e0_tlsBlock layout");
 }
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(void* param_1, void* param_2, void* param_3);
-extern "C" void* ProcedureFactory_GetSingleton(void);
 // 14045d250
 struct BSStringPool__Entry;
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
 extern "C" void BSFixedString_Release(void* str);
-extern "C" char* BSFixedString_MoveAssign(void* a, void* b);
 extern "C" int crt_atexit(void (*func)(void));
 extern "C" void crt_Init_thread_footer(void* guard);
 extern "C" void crt_Init_thread_header(void* guard);
@@ -62,31 +58,42 @@ BGSProcedureDone* BGSProcedureDone::DeletingDtor(unsigned int deleteFlag /* src:
     return this;
 }
 
+namespace {
+// a temporary BSFixedString; the constructor and the move assignment take it as a whole object
+struct ProcName14045c6e0 {
+    char* data;
+    ~ProcName14045c6e0() { BSFixedString_Release((void*)&data); }
+};
+}
+extern "C" char vtbl_1418c8e50[];
+extern "C" ProcName14045c6e0 BSFixedString_ctor_b0f90(const char* str) throw(...);  // 140eb0f90
+extern "C" void BSFixedString_MoveAssign(char* target, const ProcName14045c6e0& source) throw(...);  // 140eb1250
+extern "C" void BSTScatterTable_InsertOrAssign_5c9f0(void* table, void* key, void* creator, unsigned int* result) throw(...);  // 14045c9f0
+extern "C" void* ProcedureFactory_GetSingleton(void) throw(...);  // 14045d250
+namespace {
+// the static creator object of the procedure factory: one vtable pointer
+struct ProcCreatorRoot14045c6e0 {
+    const void* vtbl;
+    ~ProcCreatorRoot14045c6e0() { vtbl = vtbl_1418c8e50; }
+};
+struct ProcCreatorBase14045c6e0 : ProcCreatorRoot14045c6e0 {
+    ProcCreatorBase14045c6e0() {
+        void* self = this;
+        unsigned int result;
+        BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_BGSProcedureBase_kProcedureDoneParamTypes_ProcedureTypeName, &self, &result);
+    }
+};
+struct ProcCreator14045c6e0 : ProcCreatorBase14045c6e0 {
+    ProcCreator14045c6e0() { vtbl = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable; }
+};
+}
+
 // sub_14045c6e0  name: BGSProcedureDone::InitSDM  // src: FO4_PDB (?InitSDM@BGSProcedureDone@@SAXXZ, matched within its source file (tools: small pool), confidence: medium: score 13.5, gap 11.5)
 // BGSProcedureDone AutoRegisterCreator one-time static init, gated by TLS check.
 // static
-long long BGSProcedureDone::InitSDM() {
+// body: MUDCRAB (leaves/StaticRegSingleton1.cpp)
+void BGSProcedureDone::InitSDM() {
     SKD_FN(14045c6e0);
-    DoneTmp doneTmp;  // src: GUESS (medium) temporary holding the "Done" string
-    void* vtblSlot;  // src: GUESS (low) pointer-to-pointer argument for the creator
-    char** doneStr = (char**)BSFixedString_ctor_b0f90(&doneTmp, "Done");  // src: GUESS (medium) "Done" string handle
-    BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureDoneParamTypes_ProcedureTypeName, doneStr);
-    long long result;  // src: GUESS (medium) per-thread guard counter value, returned as-is
-    // per-thread block; guard counter is stored at a per-thread offset
-    Struct_14045c6e0_tlsBlock* tlsBlock = (Struct_14045c6e0_tlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium) TLS block base
-    result = tlsBlock->unk2A08;
-    if (BGSProcedureDone_InitSDM_guard > (int)result) {
-        crt_Init_thread_header(&BGSProcedureDone_InitSDM_guard);
-        if (BGSProcedureDone_InitSDM_guard == -1) {
-            vtblSlot = &g_AutoRegisterFactory_BSFixedString_IProcedure_256;
-            char* registry = (char*)ProcedureFactory_GetSingleton() + 8;  // src: GUESS (low) registry inside returned object
-            ((unsigned long long (*)(void*, void*, void*, void*))BSTScatterTable_InsertOrAssign_5c9f0)(
-                registry, BGSProcedureTyped_BGSProcedureBase_kProcedureDoneParamTypes_ProcedureTypeName, &vtblSlot, &doneTmp);
-            g_AutoRegisterFactory_BSFixedString_IProcedure_256 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable;
-            crt_atexit(AtExit_AutoRegisterFactory_8b3e0);
-            crt_Init_thread_footer(&BGSProcedureDone_InitSDM_guard);
-            return result;
-        }
-    }
-    return result;
+    BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureDoneParamTypes_ProcedureTypeName, BSFixedString_ctor_b0f90("Done"));
+    static ProcCreator14045c6e0 creator;
 }

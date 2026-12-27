@@ -143,7 +143,7 @@ struct NiMultiTargetTransformController : public NiInterpController {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiMultiTargetTransformController* DeletingDtor(unsigned int flag);       // sub_140f5b520
-    SKD_METHOD long long SaveBinary_140f5d860(NiStream* stream); // sub_140f5d860
+    SKD_METHOD void SaveBinary_140f5d860(NiStream* stream); // sub_140f5d860
     SKD_METHOD void DestructImpl();                     // sub_140f5da60
     SKD_METHOD int Update(float* time /* src: GUESS (medium) */);           // sub_140f5db00
     SKD_METHOD char ResetTimeExtrema_140f5df30();       // sub_140f5df30

@@ -100,24 +100,33 @@ NiBoolInterpController* NiBoolInterpController::Construct() {
     return this;
 }
 
+namespace {
+// the controller's parts, destroyed in turn: the interpolator reference (+0x48), then the NiTimeController base
+struct ControllerBase140f98990 {
+    char base[0x48];
+    ~ControllerBase140f98990() { ((NiTimeController*)this)->dtor(); }
+};
+struct InterpolatorRef140f98990 {
+    NiRefObject* interpolator;
+    ~InterpolatorRef140f98990() {
+        NiRefObject* p = interpolator;
+        if (p && _InterlockedExchangeAdd((volatile long*)&p->_refCount, -1) == 1)
+            p->DeleteThis();
+    }
+};
+struct Controller140f98990 : ControllerBase140f98990 {
+    InterpolatorRef140f98990 ref;
+};
+}
+
 // sub_140f98990  name: NiBoolInterpController::~NiBoolInterpController  // src: FNV_XBOX_PDB (vtable slot 0x0 of NiBoolInterpController, by order between named slots)
 // Deleting-style teardown: release shared ptr at +0x48, base dtor sub_140ef82c0, optional sized free (0x50).
-NiBoolInterpController* NiBoolInterpController::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
+NiBoolInterpController* NiBoolInterpController::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) noexcept {
     SKD_FN(140f98990);
-    try {
-        // release the interpolator's shared reference count (+0x48); +8 inside it is the refcount
-        volatile NiInterpolator* refCount = this->interpolator;  // src: GUESS (high)
-        if (refCount && _InterlockedExchangeAdd((volatile long*)&refCount->_refCount, -1) == 1) {
-            void** vtable = *(void***)refCount;  // src: GUESS (high)
-            ((NiRefObject*)refCount)->DeleteThis();
-        }
-        this->dtor();
-        if ((freeMemory & 1) != 0)
-            operator_delete_sized(this, 0x50u);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    ((Controller140f98990*)this)->~Controller140f98990();
+    if ((freeMemory & 1) != 0)
+        operator_delete_sized(this, 0x50u);
+    return this;
 }
 
 // sub_140f98760  name: NiBoolInterpController::CopyMembers  // src: FO4_PDB (NiBoolInterpController::CopyMembers; confidence: medium; stands at the same place in 1 paired function; size 1.0)

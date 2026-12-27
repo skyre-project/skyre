@@ -5,7 +5,7 @@
 struct BGSSaveGameBuffer;
 struct TESForm;
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);  // 140639b00
-extern "C" void* CombatBehaviorContextMagic_SaveGame(void* self, BGSSaveGameBuffer* arg);
+extern "C" void CombatBehaviorContextMagic_SaveGame(void* self, BGSSaveGameBuffer* arg);
 
 extern "C" unsigned long long sub_1408d10a0(Struct_1408b4f40* self /* src: GUESS (medium) */, BGSSaveGameBuffer* target /* src: GUESS (low) */) {
     CombatBehaviorContextMagic_SaveGame(self, target);

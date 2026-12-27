@@ -16,20 +16,32 @@ struct Blk {
 };
 }
 
+namespace {
+// the block GJKOverlap takes: shape kind, a vector, the negated position and its squared length
+struct CollisionSupportData {
+    unsigned int tag;
+    float x, y, z;
+    float negX, negY, negZ;
+    float lengthSquared;
+    float unk20;
+};
+}
+
 // Returns zero-extended 32-bit value; the function is used as a callback, so the full eax is kept.
-extern "C" unsigned int sub_14056f130(float* src /* src: GUESS (low) */, float* entry /* src: GUESS (low) */) {
-    Blk b;  // src: GUESS (medium) collision block passed to GJKOverlap
-    float negX = -src[0xB];  // src: GUESS (medium) negated vector at +0x2C
-    float negY = -src[0xC];  // src: GUESS (medium) negated vector at +0x30
-    float negZ = -src[0xD];  // src: GUESS (medium) negated vector at +0x34
-    b.nx = negX;
-    b.ny = negY;
-    b.nz = negZ;
-    b.tag = g_InitCollisionPairDispatchTable_index_2;
-    b.x = entry[1];
-    b.y = entry[2];
-    b.z = entry[3];
-    b.len2 = ((negY * negY) + (negX * negX)) + (negZ * negZ);  // squared length of the negated vector
-    b.extra = *(unsigned*)&entry[4];
-    return (unsigned int)(bool)(GJKOverlap(src + 1, &b));
+// body: MUDCRAB (unmapped/support/Owner56f130_56f130.cpp)
+extern "C" bool sub_14056f130(float* src /* src: GUESS (low) */, float* entry /* src: GUESS (low) */) {
+    const float negX = -src[0xB];  // src: GUESS (medium) negated vector at +0x2C
+    const float negY = -src[0xC];
+    const float negZ = -src[0xD];
+    CollisionSupportData data;
+    data.tag = g_InitCollisionPairDispatchTable_index_2;
+    data.x = entry[1];
+    data.y = entry[2];
+    data.z = entry[3];
+    data.negX = negX;
+    data.negY = negY;
+    data.negZ = negZ;
+    data.lengthSquared = negY * negY + negX * negX + negZ * negZ;
+    data.unk20 = entry[4];
+    return GJKOverlap(src + 1, &data);
 }

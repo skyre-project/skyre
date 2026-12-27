@@ -53,11 +53,11 @@ extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 typedef void* (*VFn)(void*);
 typedef int (*VFive)(void*, void*, int, int*, int);
 extern "C" char DAT_141a4f0e8[];
-extern "C" void* NiObject_GetGroup(void*);  // 140edcb90
-extern "C" void sub_140f06bb0(char* self);
-extern "C" void operator_delete_sized(void*, unsigned int);  // 1415a743c
-extern "C" void crt_NiFree(char* str);  // 140eaca30
-extern "C" void NiTriBasedGeomData_dtor(void** owner /* src: GUESS (medium) */);  // 140f1ef80
+extern "C" void* NiObject_GetGroup(void*) throw(...);  // 140edcb90
+extern "C" void sub_140f06bb0(char* self) throw(...);
+extern "C" void operator_delete_sized(void*, unsigned int) throw(...);  // 1415a743c
+extern "C" void crt_NiFree(char* str) throw(...);  // 140eaca30
+extern "C" void NiTriBasedGeomData_dtor(void** owner /* src: GUESS (medium) */) throw(...);  // 140f1ef80
 extern "C" int NiObject_GetBlockAllocationSize();  // 140edcb80
 typedef char* (*GetFn)(char*);
 typedef void (*FreeFn)(char*, int);
@@ -188,40 +188,33 @@ int NiTriStripsData::SaveBinary_140f18700(NiStream* stream /* src: GUESS (low) *
     return result;
 }
 
+namespace {
+// the number of strip indices: each strip holds two more than its triangles
+inline unsigned short StripIndexCount140f18820(const NiTriStripsData* data) {
+    return (unsigned short)(data->triangles + 2 * data->strips);
+}
+}
+
 // sub_140f18820  name: NiTriStripsData::IsEqual  // src: FO4_PDB (NiTriStripsData::IsEqual, vttail_end sim 0.79)
+// body: MUDCRAB (gamebryo/nimain/NiTriStripsData_f18820.cpp)
 bool NiTriStripsData::IsEqual(NiObject* other__p /* src: GUESS (medium) */) {
     SKD_FN(140f18820);
-    NiTriStripsData* other = (NiTriStripsData*)other__p;
-    if (!this->NiTriBasedGeomData::IsEqual(other))
-        return 0;
-    unsigned short count = this->strips;  // src: GUESS (high) strip count
-    if (count != other->strips)
-        return 0;
-    unsigned int i = 0;  // src: GUESS (low)
-    if (count) {
-        char* otherLengths = (char*)other->pusStripLengths;  // src: GUESS (medium) strip length array
-        char* selfLengths = (char*)this->pusStripLengths;  // src: GUESS (medium) strip length array
-        do {
-            unsigned short c = *(unsigned short*)(otherLengths + 2 * i);  // src: GUESS (low)
-            if (*(unsigned short*)(selfLengths + 2 * i) != c)
-                return 0;
-            ++i;
-        } while (i < count);
+    if (!this->NiTriBasedGeomData::IsEqual((NiTriStripsData*)other__p))
+        return false;
+    const NiTriStripsData* other = (const NiTriStripsData*)other__p;
+    if (this->strips != other->strips)
+        return false;
+    unsigned int index;
+    for (index = 0; index < this->strips; ++index) {
+        if (((const unsigned short*)this->pusStripLengths)[index] != ((const unsigned short*)other->pusStripLengths)[index])
+            return false;
     }
-    unsigned short byteCount = 2 * count;  // src: GUESS (medium) bytes of strip lengths
-    unsigned short listBytes = this->triangles + byteCount;  // src: GUESS (medium) bytes of strip lists
-    if (!listBytes)
-        return 1;
-    char* otherLists = (char*)other->pusStripLists;  // src: GUESS (medium) strip list array
-    char* selfLists = (char*)this->pusStripLists;  // src: GUESS (medium) strip list array
-    unsigned int j = 0;  // src: GUESS (low)
-    do {
-        unsigned short c = *(unsigned short*)(otherLists + 2 * j);  // src: GUESS (low)
-        if (*(unsigned short*)(selfLists + 2 * j) != c)
-            return 0;
-        ++j;
-    } while (j < listBytes);
-    return 1;
+    const unsigned int indexCount = StripIndexCount140f18820(this);
+    for (index = 0; index < indexCount; ++index) {
+        if (((const unsigned short*)this->pusStripLists)[index] != ((const unsigned short*)other->pusStripLists)[index])
+            return false;
+    }
+    return true;
 }
 
 // sub_140f189d0  name: NiTriStripsData::NiTriStripsData  // src: LE_MAP (??0NiTriStripsData@@QAE@GV?$TPtrAllocation@VNiPoint3@@@NiGeometryData@@0V?$TPtrAllocation@VNiColorA@@@2@V?$TPtrAllocation@VNiPoint2@@@2@W4DataFlags@2@GGPAG4@Z, best candidate within its source file (tools: small pool), confidence: medium: score 10.9, 2.5 above the next one)
@@ -403,32 +396,44 @@ int NiTriStripsData::GetMemoryUsage() {
     return acc + (unsigned int)NiObject_GetBlockAllocationSize();
 }
 
+namespace {
+// the strip group shared by several data objects; the reference count is at +0x18
+struct StripGroup140f19280 {
+    char unk00[0x18];
+    unsigned int refCount;  // 18
+    void Release() {
+        if (--refCount == 0) {
+            sub_140f06bb0((char*)this);
+            operator_delete_sized(this, 0x20);
+        }
+    }
+};
+struct GeomDataBase140f19280 {
+    ~GeomDataBase140f19280() { NiTriBasedGeomData_dtor((void**)this); }
+};
+struct StripsData140f19280 : GeomDataBase140f19280 {
+    ~StripsData140f19280() {
+        NiTriStripsData* self = (NiTriStripsData*)this;
+        *(void**)self = NiTriStripsData_vftable;
+        if (NiObject_GetGroup(self)) {
+            ((StripGroup140f19280*)NiObject_GetGroup(self))->Release();
+            ((StripGroup140f19280*)NiObject_GetGroup(self))->Release();
+        } else {
+            crt_NiFree((char*)self->pusStripLengths);
+            crt_NiFree((char*)self->pusStripLists);
+        }
+    }
+};
+}
+
 // sub_140f19280  name: NiTriStripsData::`scalar deleting destructor'  // src: LE_MAP (??_GNiTriStripsData@@UAEPAXI@Z, matched by vtable slot 0x0 of NiTriStripsData; was: NiTriStripsData::~NiTriStripsData (src: FNV_XBOX_PDB))
 // NiTriStripsData scalar deleting destructor: vtable set, member release, base dtor, optional free(0x88).
-NiTriStripsData* NiTriStripsData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/NiTriStripsData_f19280.cpp)
+NiTriStripsData* NiTriStripsData::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140f19280);
-    (*(void**)this) = NiTriStripsData_vftable;
-    Opaque_140f19280_primary* primary = (Opaque_140f19280_primary*)((GetFn)NiObject_GetGroup)((char*)this);  // src: GUESS (low)
-    if (primary) {
-        Struct_140f18e50_firstSub* primaryRef = (Struct_140f18e50_firstSub*)((GetFn)NiObject_GetGroup)((char*)this);  // src: GUESS (low)
-        Struct_140f18e50_firstSub* rc = primaryRef;
-        // refcount at +0x18: release and free when it drops to zero
-        if (--primaryRef->unk18 == 0) {
-            sub_140f06bb0((char*)primaryRef);
-            ((FreeFn)operator_delete_sized)((char*)rc, 0x20);
-        }
-        Struct_140f18e50_firstSub* secondRef = (Struct_140f18e50_firstSub*)((GetFn)NiObject_GetGroup)((char*)this);  // src: GUESS (low)
-        if (--secondRef->unk18 == 0) {
-            sub_140f06bb0((char*)secondRef);
-            ((FreeFn)operator_delete_sized)((char*)secondRef, 0x20);
-        }
-    } else {
-        crt_NiFree((char*)this->pusStripLengths);
-        crt_NiFree((char*)this->pusStripLists);
-    }
-    NiTriBasedGeomData_dtor((void**)this);
+    ((StripsData140f19280*)this)->~StripsData140f19280();
     if (flags & 1)
-        ((FreeSzFn)operator_delete_sized)((char*)this, 0x88);
+        operator_delete_sized(this, 0x88);
     return this;
 }
 

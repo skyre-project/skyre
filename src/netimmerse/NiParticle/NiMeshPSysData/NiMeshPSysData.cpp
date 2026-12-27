@@ -574,7 +574,7 @@ void NiMeshPSysData::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
         }
         *(int*)&recordStream->_absoluteCurrentPos += (((StreamWriteFn)recordStream->_writeFn))(recordStream, dataPtr, 4, &sizeOrByte, 1);
     }
-    return (void)((__int64)streamBase->SaveLinkID((NiObject*)(*(__int64*)&this->particleMeshes)));
+    streamBase->SaveLinkID((NiObject*)(*(__int64*)&this->particleMeshes));
 }
 
 // sub_140fa3310  name: NiMeshPSysData::IsEqual  // src: LE_MAP (?IsEqual@NiMeshPSysData@@UAE_NPAVNiObject@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)

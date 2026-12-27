@@ -69,17 +69,20 @@ void ActiveEffectReferenceEffectController::SetTarget(TESObjectREFR* apTarget /*
     this->target = handle;
 }
 
+namespace {
+inline bool TestBit_5dc6e0(unsigned int bits, unsigned int bit) { return (bits >> bit) & 1; }
+}
+
 // sub_1405dc6e0  name: ActiveEffectReferenceEffectController::GetScale  // src: COMMONLIB (vtable slot 0x3: float GetScale() override)
 // sub_1405dc6e0: returns 1.0f unless flag bit 0x1000 is set on *(a1+8) and the helper check fails; then returns float at +0x110 of sub_1405bb090(*(a1+8)).
+// body: MUDCRAB (skyrim/magic/ActiveEffectReferenceEffectController_5dc6e0.cpp)
 float ActiveEffectReferenceEffectController::GetScale() {
     SKD_FN(1405dc6e0);
-    ActiveEffect* effect = this->effect;
-    if (((effect->flags >> 12) & 1) == 0)
-        return 1.0f;
-    Opaque_1405dc6e0_effectObj* effectObj = (Opaque_1405dc6e0_effectObj*)ActiveEffect_QEffectSetting((char*)effect);  // src: GUESS (low)
-    if (EffectSetting_IsHitEffectArtScaleOverridden((char*)effectObj))
-        return 1.0f;
-    return *(float*)(ActiveEffect_QEffectSetting((char*)this->effect) + 0x110);
+    if (TestBit_5dc6e0(this->effect->flags, 12)) {
+        if (!EffectSetting_IsHitEffectArtScaleOverridden(ActiveEffect_QEffectSetting((char*)this->effect)))
+            return *(float*)(ActiveEffect_QEffectSetting((char*)this->effect) + 0x110);
+    }
+    return 1.0f;
 }
 
 // sub_1405dc780  name: ActiveEffectReferenceEffectController::GetUseSourcePosition  // src: COMMONLIB (vtable slot 0x6: bool GetUseSourcePosition() override)
@@ -232,10 +235,10 @@ void ActiveEffectReferenceEffectController::SwitchAttachedRoot_1405dc740(void* b
 
 // sub_1405dc850  name: ActiveEffectReferenceEffectController::RemoveHitEffect  // src: COMMONLIB (vtable slot 0xa: void RemoveHitEffect(ReferenceEffect* a_refEffect) override)
 // sub_1405dc850: removes val from the BSSimpleList at *(*(self + 8) + 0x60)
+// body: MUDCRAB (skyrim/magic/ActiveEffectReferenceEffectController_5dc850.cpp)
 void ActiveEffectReferenceEffectController::RemoveHitEffect_1405dc850(ShaderReferenceEffect* val /* src: GUESS (medium) */) {
     SKD_FN(1405dc850);
-    ActiveEffect* inner = this->effect;  // src: GUESS (medium)
-    ListNode* head = (ListNode*)inner->hitEffects;  // src: GUESS (medium)
+    ListNode* head = (ListNode*)this->effect->hitEffects;  // src: GUESS (medium)
     if (!head || !val)
         return;
 
@@ -245,12 +248,12 @@ void ActiveEffectReferenceEffectController::RemoveHitEffect_1405dc850(ShaderRefe
 
     ListNode* cur = head;  // src: GUESS (medium)
     ListNode* prev = head;  // src: GUESS (medium)
-    while (cur->item != (void*)val) {
+    while (cur && cur->item != (void*)val) {
         prev = cur;
         cur = cur->next;
-        if (!cur)
-            return;
     }
+    if (!cur)
+        return;
 
     // head is stored inline in the list, so removing it copies the next node into head
     if (cur == head) {
@@ -262,9 +265,9 @@ void ActiveEffectReferenceEffectController::RemoveHitEffect_1405dc850(ShaderRefe
         } else {
             head->item = nullptr;
         }
-    } else {
-        prev->next = cur->next;
-        cur->next = nullptr;
-        sub_1405bea30(cur, 1);  // HitEffectNode deleting dtor
+        return;
     }
+    prev->next = cur->next;
+    cur->next = nullptr;
+    sub_1405bea30(cur, 1);  // HitEffectNode deleting dtor
 }

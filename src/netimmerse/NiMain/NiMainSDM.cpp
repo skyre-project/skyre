@@ -26,13 +26,11 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 // sub_140f062f0  name: NiMainSDM::NiMainSDM  // src: FO4_PDB (NiMainSDM::NiMainSDM, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.836), agrees with candidate rank 1)
+// body: MUDCRAB (unmapped/support/Ownerf062f0_f062f0.cpp)
 char* NiMainSDM::Construct_140f062f0() {
     SKD_FN(140f062f0);
     char* input /* src: GUESS (low) */ = (char*)this;
-    unsigned int callCount = NiMainSDM_NiMainSDM_siCounter;  // src: GUESS (medium)
-    NiMainSDM_NiMainSDM_siCounter = callCount + 1;
-    // one-time setup on the first call only
-    if (callCount == 0)
+    if (NiMainSDM_NiMainSDM_siCounter++ == 0)
         NiStaticDataManager_SetRootLibrary((char*)NiMainSDM_Init, (char*)NiMainSDM_Shutdown);
     return input;  // src: GUESS (low)
 }

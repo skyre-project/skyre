@@ -29,11 +29,11 @@ static_assert(sizeof(Struct_140246ef0_table) == 0x20, "Struct_140246ef0_table la
 
 struct Table;
 
-extern "C" void BSTScatterTable_Rehash_471b0(void* t);  // 1402471b0
-extern "C" long long sub_140247b40(void* a, void* k, void* c);
+extern "C" void BSTScatterTable_Rehash_471b0(void* t) throw(...);  // 1402471b0
+extern "C" long long sub_140247b40(void* a, void* k, void* c) throw(...);
 extern "C" char* sub_140ec7e70(void* self);
 extern "C" void sub_140ec7ee0(void*);
-extern "C" void BSResource_Table_FindOrCreateRecord(void* a1, void* a2, void* a3);  // 140ec83d0
+extern "C" void BSResource_Table_FindOrCreateRecord(void* a1, void* a2, void* a3) throw(...);  // 140ec83d0
 extern "C" char DAT_142079f40[];
 
 namespace {
@@ -44,30 +44,56 @@ struct Scratch {
 };
 }
 
-extern "C" __int64 sub_140246ef0(Struct_140246ef0_owner* owner /* src: GUESS (low) */, Struct_140ec9c20* key /* src: GUESS (low) */, void** value /* src: GUESS (low) */) {
-    Scratch scratch;  // src: GUESS (medium) scratch buffer for the call below
-    BSResource_Table_FindOrCreateRecord(scratch.buf, key, value);
-    Struct_140246ef0_table* table = (Struct_140246ef0_table*)&owner->unk110;  // src: GUESS (medium) spin-locked table at +0x110
-    unsigned spinCount = 0;  // src: GUESS (medium) backoff counter
-    while (_InterlockedCompareExchange((volatile long*)&table->unk1C, 0x80000000, 0)) {  // lock word at +0x1C
-        if (spinCount >= 0x2710) {
-            Sleep(1u);
-        } else {
-            ++spinCount;
-            Sleep(0);
+// the way from the resource tree's root down to one record
+struct RecordPath_140246ef0 {
+    char data[0xC0];
+    RecordPath_140246ef0() { ((void (*)(void*))sub_140ec7e70)(data); }
+    ~RecordPath_140246ef0() { ((void (*)(void*))sub_140ec7ee0)(data); }
+    void Refresh(void* key, void* source) { BSResource_Table_FindOrCreateRecord(data, key, source); }
+};
+// the hash table of the database's entries; a removed entry leaves a mark behind
+struct LockedEntryTable_140246ef0 {
+    void* entries;
+    unsigned int capacity;      // 08
+    unsigned int removedCount;  // 0C
+    unsigned int entryCount;    // 10
+    unsigned int unk14;
+    unsigned int unk18;
+    volatile long lock;         // 1C
+
+    void Acquire() {
+        unsigned int attempts = 0;
+        bool acquired = false;
+        while (!acquired) {
+            if (_InterlockedCompareExchange(&lock, 0x80000000, 0) == 0) {
+                acquired = true;
+            } else if (attempts < 10000) {
+                ++attempts;
+                Sleep(0);
+            } else {
+                Sleep(1);
+            }
         }
     }
-    void** entry = (void**)sub_140247b40(table, key, g_BSResource_EntryDB_FindOrCreateEntry_45760_pNode);  // src: GUESS (medium) slot lookup
-    if (entry && (void*)g_BSResource_EntryDB_FindOrCreateEntry_45760_pNode != *entry) {
-        *entry = g_BSResource_EntryDB_FindOrCreateEntry_45760_pNode;
-        unsigned count = table->unk0C + 1;  // src: GUESS (medium) live count
-        table->unk0C = count;
-        --table->unk10;
-        unsigned capacity = table->unk08;  // src: GUESS (low) bucket capacity
-        if (capacity > 0x20 && count > (capacity >> 1))  // rehash once over half full
-            BSTScatterTable_Rehash_471b0(table);
-        _mm_mfence();
+    void Remove(void* key, void* mark) {
+        Acquire();
+        void** slot = (void**)sub_140247b40(this, key, mark);
+        if (slot && mark != *slot) {
+            *slot = mark;
+            ++removedCount;
+            --entryCount;
+            if (capacity > 0x20 && removedCount > capacity / 2)
+                BSTScatterTable_Rehash_471b0(this);
+            _mm_mfence();
+        }
+        lock = 0;
     }
-    table->unk1C = 0;  // release lock
+};
+
+// body: MUDCRAB (bssystem/DBTraits_246ef0.cpp)
+extern "C" __int64 sub_140246ef0(Struct_140246ef0_owner* owner /* src: GUESS (low) */, Struct_140ec9c20* key /* src: GUESS (low) */, void** value /* src: GUESS (low) */) throw(...) {
+    RecordPath_140246ef0 path;
+    path.Refresh(key, value);
+    ((LockedEntryTable_140246ef0*)((char*)owner + 0x110))->Remove(key, (void*)g_BSResource_EntryDB_FindOrCreateEntry_45760_pNode);
     return 0;
 }

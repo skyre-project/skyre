@@ -113,7 +113,7 @@ unsigned int SkyrimScript___A0xa72c052e__DeleteFunctor::TryBindAndSwapRef(void* 
 }
 
 // sub_140a506e0  name: SkyrimScript::`anonymous namespace'::DeleteFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
-SkyrimScript___A0xa72c052e__DeleteFunctor* SkyrimScript___A0xa72c052e__DeleteFunctor::Destruct_140a506e0(char flags /* src: GUESS (medium) */) {
+SkyrimScript___A0xa72c052e__DeleteFunctor* SkyrimScript___A0xa72c052e__DeleteFunctor::Destruct_140a506e0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140a506e0);
     BSScript__IVirtualMachine* refObj = (BSScript__IVirtualMachine*)this->vm;  // src: GUESS (medium)
     // Drop one reference; the last owner destroys the object.

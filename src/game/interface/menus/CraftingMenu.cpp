@@ -191,8 +191,8 @@ struct Struct_1409161c0_v29 {
 };
 static_assert(sizeof(Struct_1409161c0_v29) == 0xCB0, "Struct_1409161c0_v29 layout");
 }
-extern "C" void SendHUDMessage_PushHUDMode(char* a);  // 140935090
-extern "C" void sub_140cefb30(char* a);
+extern "C" void SendHUDMessage_PushHUDMode(char* a) throw(...);  // 140935090
+extern "C" void sub_140cefb30(char* a) throw(...);
 extern "C" void ControlMap_SetUserEventEnabled(char* self, unsigned mask, bool set, bool mirror);  // 140cefaa0
 extern "C" char DAT_141973868[];
 extern "C" char DAT_14196f478[];
@@ -273,17 +273,6 @@ struct RelGuard {
 struct ControlMap;
 extern "C" unsigned int _tls_index;
 extern "C" char DAT_141974138[];
-namespace {
-struct TagScope_140921c80 {
-    char* blk;
-    unsigned old;
-    explicit TagScope_140921c80(char* b, unsigned v) : blk(b) {
-        old = *(unsigned*)(b + 0x768);
-        *(unsigned*)(b + 0x768) = v;
-    }
-    ~TagScope_140921c80() { *(unsigned*)(blk + 0x768) = old; }
-};
-}
 
 // sub_140916040  name: CraftingMenu::CraftingMenu  // src: LE_MAP (??0CraftingMenu@@QAE@XZ, matched within its source file (tools: small pool), confidence: medium: score 17.1, gap 6.7)
 // sub_140916040: CraftingMenu constructor (base init, vtable set, field init, registrations).
@@ -629,19 +618,26 @@ void CraftingMenu::QuitMenu() {
     }
 }
 
-// sub_140921c80  name: CraftingMenu::Create  // src: GUESS (confidence: medium) (allocates 0x38-byte object, sets vtable, loads movie via LoadMovie, returns instance or null)
-// sub_140921c80: allocate and init CraftingMenu (InventoryMode setup), TLS tag 0x46 scoped.
-// static
-void* CraftingMenu::Create() {
-    SKD_FN(140921c80);
-    ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) per-thread block
-    TagScope_140921c80 scope((char*)tlsBlock, 0x46);
-    CraftingMenu* result;  // src: GUESS (medium) return value, obj or null
-    GMemoryHeap* memMgr = (*(GMemoryHeap**)&GMemory_pGlobalHeap);  // src: GUESS (medium) memory manager, vtbl slot 0x50 allocates
-    CraftingMenu* rawAlloc = (CraftingMenu*)((void* (*)(void*, unsigned, int))(*(GMemoryHeap**)&GMemory_pGlobalHeap)->vtbl->Alloc_A)(memMgr, 0x38, 0);  // src: GUESS (medium) 0x38-byte alloc
-    CraftingMenu* menu = rawAlloc;  // src: GUESS (medium) new CraftingMenu instance
-    if (menu) {
-        menu->IMenu::Construct();
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+namespace {
+// the thread's memory tag for the length of the scope
+struct MemoryTag_921c80 {
+    const unsigned previous;
+    explicit MemoryTag_921c80(unsigned tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~MemoryTag_921c80() { core1_tlsAllocTag = previous; }
+};
+// the menu as built by Create
+struct MenuBase_921c80 {
+    unsigned char unk00[0x38];
+    MenuBase_921c80() { ((IMenu*)this)->Construct(); }
+    ~MenuBase_921c80() { ((IMenu*)this)->Destruct(); }
+};
+struct NewMenu_921c80 : MenuBase_921c80 {
+    static void* operator new(size_t size) {
+        return ((void* (*)(void*, unsigned, int))(*(GMemoryHeap**)&GMemory_pGlobalHeap)->vtbl->Alloc_A)(*(GMemoryHeap**)&GMemory_pGlobalHeap, (unsigned)size, 0);
+    }
+    NewMenu_921c80() {
+        CraftingMenu* menu = (CraftingMenu*)this;
         *(char**)menu = CraftingMenu_vftable;
         menu->subMenu = 0;
         menu->menuFlags = 0x6488;
@@ -656,9 +652,16 @@ void* CraftingMenu::Create() {
         (*(ControlMap**)&ControlMap_pInstance)->SetUserEventEnabled(0x20, false, false);
         (*(ControlMap**)&ControlMap_pInstance)->SetUserEventEnabled(0x200, false, false);
         (*(UIBlurManager**)&g_pUIBlurManager)->IncrementBlurCount();
-        result = menu;
-    } else {
-        result = 0;
     }
-    return result;
+};
+}
+
+// sub_140921c80  name: CraftingMenu::Create  // src: GUESS (confidence: medium) (allocates 0x38-byte object, sets vtable, loads movie via LoadMovie, returns instance or null)
+// sub_140921c80: allocate and init CraftingMenu (InventoryMode setup), TLS tag 0x46 scoped.
+// static
+// body: MUDCRAB (unmapped/support/CraftingMenu_921c80.cpp)
+void* CraftingMenu::Create() throw(...) {
+    SKD_FN(140921c80);
+    const MemoryTag_921c80 tag(0x46);
+    return new NewMenu_921c80();
 }

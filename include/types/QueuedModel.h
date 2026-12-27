@@ -60,7 +60,7 @@ struct QueuedModel : public TESModelDB__TESQueuedHandles {
     SKD_METHOD void Destruct_140152060();               // sub_140152060
     SKD_METHOD long long GenerateKey_140192f10();       // sub_140192f10
     SKD_METHOD void* Construct(void* p2);               // sub_140192f70
-    SKD_METHOD QueuedModel* Destruct_14019c220(char freeFlag /* src: GUESS (medium) */); // sub_14019c220
+    SKD_METHOD QueuedModel* Destruct_14019c220(unsigned int freeFlag /* src: GUESS (medium) */); // sub_14019c220
     SKD_METHOD long long RequestBaseModel(void* apTESModel__p, void* arArgs__p); // sub_140192ff0
     SKD_METHOD long long Destruct_14019a8a0();          // sub_14019a8a0
 };

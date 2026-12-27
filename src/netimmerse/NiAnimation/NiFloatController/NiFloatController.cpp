@@ -97,8 +97,7 @@ bool NiFloatController::RegisterStreamables(NiStream* stream /* src: GUESS (medi
 void NiFloatController::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140f982e0);
     this->NiTimeController::SaveBinary(stream);
-    // Slot 0x60 (SaveLinkID) is called through a cast because the code returns its __int64 result.
-    return (void)((__int64)stream->SaveLinkID((NiObject*)(*(__int64*)&this->floatData)));
+    stream->SaveLinkID((NiObject*)(*(__int64*)&this->floatData));
 }
 
 // sub_140f98320  name: NiFloatController::IsEqual  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1c of NiObject; 169 of 171 other sourced functions in this slot have the name)

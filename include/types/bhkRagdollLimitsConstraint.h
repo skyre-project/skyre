@@ -105,7 +105,7 @@ struct bhkRagdollLimitsConstraint : public bhkConstraint {
     virtual ~bhkRagdollLimitsConstraint();       // slot 000
     virtual void* GetRTTI() override;                   // slot 002  retail: sub_1410ba900
     virtual NiObject* CreateClone(void* cloning) override; // slot 017  retail: sub_1410ba470
-    virtual void KillCinfo(char releaseLink /* src: GUESS (high) */) override; // slot 02B  retail: sub_1410ba660
+    virtual __declspec(noinline) void KillCinfo(char releaseLink /* src: GUESS (high) */) override; // slot 02B  retail: sub_1410ba660
     virtual void QCinfoSize() override;                 // slot 02C  retail: sub_1410ba910
     virtual long long CreateCinfo(bool* isNull) override; // slot 02F  retail: sub_1410ba570
 
@@ -115,8 +115,8 @@ struct bhkRagdollLimitsConstraint : public bhkConstraint {
     SKD_METHOD void** Destruct();                       // sub_1410ba360
     SKD_METHOD void** CreateAndAttachRuntimeObject(void* context /* src: GUESS (low) */); // sub_1410ba470
     SKD_METHOD __int64 GetOrCreateCinfo(bool* wasNull /* src: GUESS (medium) */); // sub_1410ba570
-    SKD_METHOD void KillCinfo(bool releaseSerializable /* src: GUESS (low) */);           // sub_1410ba660
-    SKD_METHOD bhkRagdollLimitsConstraint* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_1410ba850
+    __declspec(noinline) void KillCinfo(bool releaseSerializable /* src: GUESS (low) */);           // sub_1410ba660
+    __declspec(noinline) bhkRagdollLimitsConstraint* DeletingDtor(unsigned int flags /* src: GUESS (high) */) noexcept;       // sub_1410ba850
     static SKD_METHOD bhkRagdollLimitsConstraint* Create_1410ba3a0(); // sub_1410ba3a0
     static __declspec(noinline) bhkRagdollLimitsConstraint* Create_1410ba720(); // sub_1410ba720
 };

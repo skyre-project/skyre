@@ -136,7 +136,7 @@ struct NiParticleSystem {
     virtual SKD_METHOD unsigned LoadBinary(NiStream* stream /* src: GUESS (medium) */); // slot 018  sub_140f98f50
     virtual SKD_METHOD unsigned long long LinkObject(NiStream* stream /* src: GUESS (high) */); // slot 019  sub_140f98fe0
     virtual SKD_METHOD char RegisterStreamables(NiStream* kStream /* name src: FO4_PDB */); // slot 01A  sub_140f99260
-    virtual SKD_METHOD long long SaveBinary(NiStream* stream /* src: GUESS (high) */); // slot 01B  sub_140f992c0
+    virtual SKD_METHOD void SaveBinary(NiStream* stream /* src: GUESS (high) */); // slot 01B  sub_140f992c0
     virtual SKD_METHOD char IsEqual(NiObject* pkObject /* name src: FO4_PDB */); // slot 01C  sub_140f99390
     virtual SKD_METHOD long long ProcessClone(clib::BSTScatterTable* kCloning /* name src: FO4_PDB */); // slot 01D  sub_140f99bf0
     virtual void PostLinkObject(NiStream* stream);      // slot 01E

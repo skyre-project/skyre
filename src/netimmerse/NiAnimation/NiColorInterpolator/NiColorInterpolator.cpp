@@ -136,8 +136,7 @@ void NiColorInterpolator::SaveBinary(NiStream* stream) {
     NiKeyBasedInterpolator_SaveBinary();
     // colorValue sits at +0x18; the callee takes it as a raw pointer
     NiColorA_SaveBinary_f32b0(&this->colorValue, stream);
-    // vtbl slot 0x0C is SaveLinkID; the call returns __int64 in this build, so it stays a cast
-    return (void)((__int64)stream->SaveLinkID((NiObject*)(*(__int64*)&this->colorData)));
+    stream->SaveLinkID((NiObject*)(*(__int64*)&this->colorData));
 }
 
 // sub_140f62580  name: NiColorInterpolator::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)

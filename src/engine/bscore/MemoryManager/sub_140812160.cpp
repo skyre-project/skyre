@@ -18,9 +18,9 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" __int64 sub_140812ac0(__int64 p);
+extern "C" void sub_140812ac0(__int64 p);
 
-extern "C" __int64 sub_140812160(clib::BSTScatterTable* self /* src: GUESS (medium) */) {
+extern "C" void sub_140812160(clib::BSTScatterTable* self /* src: GUESS (medium) */) {
     __int64 entryTable = (long long)self->entries;  // src: GUESS (medium)
     int count;  // src: GUESS (medium)
     if (entryTable) {
@@ -52,5 +52,5 @@ extern "C" __int64 sub_140812160(clib::BSTScatterTable* self /* src: GUESS (medi
     }
     self->free = count;
     self->good = count;
-    return sub_140812ac0((__int64)self + 8);
+    sub_140812ac0((__int64)self + 8);
 }

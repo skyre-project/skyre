@@ -8,28 +8,36 @@
 extern "C" unsigned int* sub_141490780(void* p);
 extern "C" SkyrimScript__HandlePolicy* DAT_1433d3750;
 
-extern "C" TESObjectCELL* sub_140a3ffc0(int* value /* src: GUESS (medium) */) {
-    int typeTag = *value;  // src: GUESS (medium)
-    if ((unsigned)typeTag >= 0x10) {
-        // Tags 0xb..0xf and flagged values are treated as the same kind.
-        bool isWrapped = (unsigned)(typeTag - 0xb) <= 4u || (*(unsigned char*)value & 1) != 0;  // src: GUESS (low)
-        typeTag = 1;
-        if (isWrapped) typeTag = 0xb;
+// the type word of a script value: a raw type below 0x10, else a class pointer (low bit set: an array of that class)
+struct ScriptTypeInfo {
+    union {
+        unsigned int type;
+        unsigned __int64 raw;
+    };
+    bool IsBuiltinArray() const { return type - 0xB <= 4; }
+    bool IsObjectArray() const { return type >= 0x10 && (raw & 1) != 0; }
+    bool IsArray() const { return IsBuiltinArray() || IsObjectArray(); }
+    unsigned int GetRawType() const {
+        if (type < 0x10)
+            return type;
+        return IsArray() ? 0xB : 1;
     }
-    if (typeTag != 1) return nullptr;
-    BSScript__Object* obj = (BSScript__Object*)(*(void**)sub_141490780(value));  // src: GUESS (medium)
-    if (!obj) return nullptr;
-    // Global VM vtable: slot +8 validates the handle, +0x10 checks the second handle, +0x40 returns the result.
-    char* vtbl = *(char**)BSScript_Object_pHandlePolicy;  // src: GUESS (medium)
-    void* handle = obj->GetHandle();  // src: GUESS (medium)
-    if (((unsigned char (*)(void*, int, void*))((const SkyrimScript__HandlePolicy_vtbl*)vtbl)->HandleIsType)(BSScript_Object_pHandlePolicy, 0x3C, handle)) {
-        BSScript__Object* obj2 = (BSScript__Object*)(*(void**)sub_141490780(value));  // src: GUESS (medium)
-        if (obj2) {
-            void* handle2 = obj2->GetHandle();  // src: GUESS (medium)
-            if (((BSScript__IObjectHandlePolicy*)BSScript_Object_pHandlePolicy)->IsHandleLoaded((uint64_t)handle2)) {
-                return (TESObjectCELL*)((BSScript__IObjectHandlePolicy*)BSScript_Object_pHandlePolicy)->GetObjectForHandle(0x3C, (uint64_t)handle2);
+};
+
+// body: MUDCRAB (bsscript/TESObjectCELL_a3ffc0.cpp)
+extern "C" TESObjectCELL* sub_140a3ffc0(int* value /* src: GUESS (medium) */) {
+    BSScript__IObjectHandlePolicy*& policy = *(BSScript__IObjectHandlePolicy**)&BSScript_Object_pHandlePolicy;
+    TESObjectCELL* result = 0;
+    if (((ScriptTypeInfo*)value)->GetRawType() == 1) {
+        BSScript__Object* object = *(BSScript__Object**)sub_141490780(value);  // src: GUESS (medium)
+        if (object && policy->HandleIsType(0x3C, (uint64_t)object->GetHandle())) {
+            BSScript__Object* held = *(BSScript__Object**)sub_141490780(value);  // src: GUESS (medium)
+            if (held) {
+                uint64_t handle = (uint64_t)held->GetHandle();
+                if (policy->IsHandleLoaded(handle))
+                    result = (TESObjectCELL*)policy->GetObjectForHandle(0x3C, handle);
             }
         }
     }
-    return nullptr;
+    return result;
 }

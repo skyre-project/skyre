@@ -93,7 +93,7 @@ struct DebugText : public IDebugText {
     SKD_METHOD void DeleteAllDebugText();               // sub_1411795a0
     static SKD_METHOD DebugText* Instance(char allocate /* src: GUESS (medium) */); // sub_1411784f0
     static SKD_METHOD long long Free();                 // sub_1411785a0
-    static SKD_METHOD float GetDebugTextFontHeight();   // sub_1411787e0
+    static float GetDebugTextFontHeight() throw(...);   // sub_1411787e0
     SKD_METHOD unsigned Print_141178fa0(const char* src /* src: GUESS (high) text to store */, unsigned id /* src: GUESS (high) record key */); // sub_141178fa0
     static SKD_METHOD uint64_t SetColor(void* self__p, void* color__p); // sub_141179a10
     static SKD_METHOD void ClearFloatingText(void* self__p, int key /* src: GUESS (low) */); // sub_141179b20

@@ -29,32 +29,54 @@ static_assert(sizeof(Struct_1403a2920_elements) == 0x20, "Struct_1403a2920_eleme
 }
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" void EmptyFunction_a2f70(void*, void*);  // 1403a2f70
-extern "C" void sub_1403a2920(clib::BSTScatterTableBody* self) noexcept {
-    Struct_1403a2920_elements* elements = (Struct_1403a2920_elements*)self->entries;  // src: GUESS (medium) counted element storage
-    s64 zero = 0;  // src: GUESS (medium) null/zero constant reused for stores
-    if (elements != 0) {
-        int remaining = self->capacity;  // src: GUESS (medium) element count
-        if (remaining != 0) {
-            do {
-                remaining = remaining - 1;
-                // element payload at +0x10 is live: destroy and null it
-                if (elements->unk10 != 0) {
-                    EmptyFunction_a2f70(elements, &elements->unk08);
-                    elements->unk10 = zero;
+extern "C" void EmptyFunction_a2f70(void*, void*) throw(...);  // 1403a2f70
+namespace {
+struct Entry1403a2920 {
+    unsigned long long key;  // 00
+    unsigned char value[8];  // 08
+    void* next;              // 10
+};
+struct Table1403a2920 {
+    unsigned int unk00;
+    unsigned int capacity;  // 04
+    unsigned int freeCount;  // 08
+    unsigned int lastFree;  // 0C
+    void* sentinel;  // 10
+    void* allocator;  // 18
+    Entry1403a2920* entries;  // 20
+    // destroy the occupied entries and optionally free the entry array
+    void ClearEach(bool releaseStorage) {
+        Entry1403a2920* entry = entries;
+        if (entry) {
+            unsigned int count = capacity;
+            while (count--) {
+                if (entry->next) {
+                    EmptyFunction_a2f70(entry, entry->value);
+                    entry->next = 0;
                 }
-                elements = (Struct_1403a2920_elements*)(&elements->unk18);
-            } while (remaining != 0);
-            elements = (Struct_1403a2920_elements*)self->entries;
+                ++entry;
+            }
+            if (releaseStorage) {
+                Entry1403a2920* storage = entries;
+                if (MemoryManager_Instance_uiinitFence != 2)
+                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+                MemoryManager_Instance_cbuffer.Deallocate(storage, false);
+                capacity = 0;
+                freeCount = 0;
+                entries = 0;
+                lastFree = 0;
+                return;
+            }
+        } else {
+            capacity = 0;
         }
-        // free the storage via the memory manager, then zero the header
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(elements, 0);
-        *(long long*)((Struct_1403a2920_self*)self)->unk04 = zero;
-        *(long long*)&self->entries = zero;
-        self->good = (int)zero;
-        return;
+        freeCount = capacity;
+        lastFree = capacity;
     }
-    *(long long*)((Struct_1403a2920_self*)self)->unk04 = zero;
-    self->good = (int)zero;
+};
+}
+
+// body: MUDCRAB (bsscript/Key3a2920.cpp)
+extern "C" void sub_1403a2920(clib::BSTScatterTableBody* self) noexcept {
+    ((Table1403a2920*)self)->ClearEach(true);
 }

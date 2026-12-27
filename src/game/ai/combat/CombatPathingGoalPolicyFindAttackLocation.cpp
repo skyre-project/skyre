@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140891cd0_elems) == 0x30, "Struct_140891cd0_elems la
 }
 namespace {
 }
-extern "C" void EmptyFunction_92e80(void*, void*);
+extern "C" void EmptyFunction_92e80(void*, void*) throw(...);
 extern "C" MemoryManager DAT_14369a810;
 extern "C" volatile int DAT_14369ac98;
 namespace {
@@ -44,37 +44,55 @@ extern "C" float DAT_1419379a0;
 extern "C" float DAT_1420a31f0;
 extern "C" float DAT_1420a3208;
 
-// sub_140891cd0  name: CombatPathingGoalPolicyFindAttackLocation::~CombatPathingGoalPolicyFindAttackLocation  // src: FO4_PDB (??1CombatPathingGoalPolicyFindAttackLocation@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.0, gap 3.8)
-void CombatPathingGoalPolicyFindAttackLocation::Destruct_140891cd0() {
-    SKD_FN(140891cd0);
-    CombatPathingGoalPolicyFindAttackLocation* self /* src: GUESS (high) */ = this;
-    Guard g{(char*)self};  // src: GUESS (low) scope guard that issues a compiler barrier on exit
-    long long zero = 0;  // src: GUESS (medium) value stored to clear fields
-    Struct_140891cd0_elems* elems = (Struct_140891cd0_elems*)self->unk20;  // src: GUESS (medium) element array base
-    if (elems) {
-        int count = self->unk04;  // src: GUESS (medium) element count
-        if (count) {
-            do {
-                --count;
-                if (elems->unk28 != zero) {
-                    EmptyFunction_92e80(elems, ((Struct_140891cd0_elems_2*)elems)->unk08);
-                    elems->unk28 = zero;
-                }
-                ++elems;
-            } while (count);
-            elems = (Struct_140891cd0_elems*)self->unk20;
-        }
-        // one-time init guard for the memory manager
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(elems, false);
-        *(long long*)&self->unk04 = zero;
-        *(long long*)&self->unk20 = zero;
-        self->unk0C = 0;
-    } else {
-        *(long long*)&self->unk04 = zero;
-        self->unk0C = 0;
+namespace {
+// a scatter table whose entries of 0x30 bytes hold the chain link at 0x28
+struct FindAttackScatterTable {
+    unsigned int unk00;
+    unsigned int capacity;
+    unsigned int freeCount;
+    unsigned int lastFree;
+    unsigned char unk10[0x10];
+    Struct_140891cd0_elems* entries;
+
+    __forceinline void ReleaseEntries() {
+        void* storage = entries;
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(storage, false);
     }
+    __forceinline void Kill(bool releaseStorage) {
+        Struct_140891cd0_elems* entry = entries;
+        if (entry) {
+            unsigned int count = capacity;
+            while (count--) {
+                if (entry->unk28) {
+                    EmptyFunction_92e80(entry, ((Struct_140891cd0_elems_2*)entry)->unk08);
+                    entry->unk28 = 0;
+                }
+                ++entry;
+            }
+            if (releaseStorage) {
+                ReleaseEntries();
+                capacity = 0;
+                freeCount = 0;
+                entries = 0;
+                lastFree = 0;
+                return;
+            }
+        } else {
+            capacity = 0;
+        }
+        freeCount = capacity;
+        lastFree = capacity;
+    }
+};
+}
+
+// sub_140891cd0  name: CombatPathingGoalPolicyFindAttackLocation::~CombatPathingGoalPolicyFindAttackLocation  // src: FO4_PDB (??1CombatPathingGoalPolicyFindAttackLocation@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.0, gap 3.8)
+// body: MUDCRAB (bsscript/Key891cd0.cpp)
+void CombatPathingGoalPolicyFindAttackLocation::Destruct_140891cd0() noexcept {
+    SKD_FN(140891cd0);
+    ((FindAttackScatterTable*)this)->Kill(true);
 }
 
 // sub_1408928e0  name: CombatPathingGoalPolicyFindAttackLocation::GetClassType  // src: LE_MAP (?GetClassType@CombatPathingGoalPolicyFindAttackLocation@@SAIXZ, LE matcher string_inl candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 3)

@@ -20,7 +20,7 @@ struct SkyrimScript___A0xa72c052e__NonLatentDeleteFunctor {
     void* vm;                                 // 18  // src: EXE +0x18 (old: unk18)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD SkyrimScript___A0xa72c052e__NonLatentDeleteFunctor* Destruct_140a508a0(char flags /* src: GUESS (medium) */); // sub_140a508a0
+    SKD_METHOD SkyrimScript___A0xa72c052e__NonLatentDeleteFunctor* Destruct_140a508a0(unsigned int flags /* src: GUESS (medium) */); // sub_140a508a0
 };
 
 static_assert(sizeof(SkyrimScript___A0xa72c052e__NonLatentDeleteFunctor) == 0x20, "SkyrimScript___A0xa72c052e__NonLatentDeleteFunctor layout");

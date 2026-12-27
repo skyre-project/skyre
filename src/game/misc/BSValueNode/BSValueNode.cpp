@@ -46,8 +46,8 @@ extern "C" char DAT_14331d828[];
 extern "C" char DAT_1420ced98[];
 extern "C" char DAT_1420ceda8[];
 extern "C" unsigned DAT_1420cedb8;
-extern "C" void BSNiNode_dtor_05370(void** a);  // 141005370
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void BSNiNode_dtor_05370(void** a) throw(...);  // 141005370
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct BSNiNode;
 struct MemoryManager;
 extern "C" __declspec(dllimport) int atoi(const char*);
@@ -235,16 +235,34 @@ void BSValueNode::UpdateWorldData(NiUpdateData* data /* src: GUESS (medium) */) 
     }
 }
 
+namespace {
+// BSValueNode's destructor: drop the reference on the associated object, then the NiNode base
+struct ValueNodeBase_fd37c0 {
+    unsigned char unk00[0x130];
+    ~ValueNodeBase_fd37c0() { BSNiNode_dtor_05370((void**)this); }
+};
+struct ValueObjectRef_fd37c0 {
+    BSMasterParticleSystem* object;
+    ~ValueObjectRef_fd37c0() {
+        BSMasterParticleSystem* held = object;
+        if (held && _InterlockedExchangeAdd((volatile long*)held + 2, -1) == 1)
+            held->DeleteThis();
+    }
+};
+struct ValueNodeDtor_fd37c0 : ValueNodeBase_fd37c0 {
+    ValueObjectRef_fd37c0 associated;
+};
+// the class's operator delete
+inline void DeleteValueNode(void* node) noexcept { operator_delete_sized(node, 0x138); }
+}
+
 // sub_140fd37c0  name: BSValueNode::~BSValueNode  // src: COMMONLIB (vtable slot 0x0: ~BSValueNode() override)
 // sub_140fd37c0: release refcounted member at +0x130, run base cleanup, optionally free 0x138-byte object.
-BSValueNode* BSValueNode::DeletingDtor(unsigned int flags) {
+BSValueNode* BSValueNode::DeletingDtor(unsigned int flags) throw(...) {
     SKD_FN(140fd37c0);
-    BSMasterParticleSystem* associatedObject = this->associatedObject;
-    if (associatedObject && _InterlockedExchangeAdd((volatile long*)associatedObject + 2, -1) == 1)
-        associatedObject->DeleteThis();
-    BSNiNode_dtor_05370((void**)this);
+    ((ValueNodeDtor_fd37c0*)this)->~ValueNodeDtor_fd37c0();
     if ((flags & 1) != 0)
-        operator_delete_sized(this, 0x138);
+        DeleteValueNode(this);
     return this;
 }
 

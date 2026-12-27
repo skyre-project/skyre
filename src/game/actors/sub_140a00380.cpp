@@ -22,14 +22,15 @@ static void TraceError(BSScript__IVirtualMachine* vm /* src: GUESS (medium) */, 
 }
 }
 
+// body: MUDCRAB (unmapped/support/FreeFunction_a00380.cpp)
 extern "C" void sub_140a00380(BSScript__Internal__VirtualMachine* vm /* src: GUESS (medium) */, unsigned stackId /* src: GUESS (medium) */, Actor* self /* src: GUESS (medium) */, SpellItem* spell /* src: GUESS (medium) */, unsigned source /* src: GUESS (medium) */) {
-    if (!spell) {
+    if (spell) {
+        if (source >= 3) {
+            TraceError(vm, str_CastingSourceIsInvalid, stackId);
+        } else {
+            ActorEquipManager_UnequipSpell_dcda0(ActorEquipManager_pInstance, self, spell, (int)source);
+        }
+    } else {
         TraceError(vm, str_CannotUnequipANoneSpell, stackId);
-        return;
     }
-    if (source >= 3) {
-        TraceError(vm, str_CastingSourceIsInvalid, stackId);
-        return;
-    }
-    ActorEquipManager_UnequipSpell_dcda0(ActorEquipManager_pInstance, self, spell, (int)source);
 }

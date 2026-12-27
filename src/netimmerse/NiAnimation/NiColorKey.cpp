@@ -16,7 +16,7 @@ struct Struct_NiColorData_keys {
 };
 }
 extern "C" __int64 NiAnimationKey_LoadBinary(__int64 a1, NiStream* a2);
-extern "C" __int64 NiColorA_LoadBinary_f31c0(__int64 a1, NiStream* a2);
+extern "C" void NiColorA_LoadBinary_f31c0(__int64 a1, NiStream* a2);
 extern "C" void NiAnimationKey_SaveBinary(__int64 a1, __int64 a2);
 extern "C" void NiColorA_SaveBinary_f32b0(__int64 a1, __int64 a2);
 extern "C" unsigned char FloatEqualsByPtr(float* a, float* b);
@@ -42,11 +42,11 @@ extern "C" char DAT_14331ece0[];
 
 // sub_140f6f050  name: NiColorKey::LoadBinary  // src: FO4_PDB (?LoadBinary@NiColorKey@@IEAAXAEAVNiStream@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.5, gap 7.4)
 // sub_140f6f050: calls sub_140f601e0(a1,a2), then tail-calls sub_140ef31c0(a1+4,a2).
-__int64 NiColorKey::LoadBinary(NiStream* arg /* src: GUESS (low) */) {
+void NiColorKey::LoadBinary(NiStream* arg /* src: GUESS (low) */) {
     SKD_FN(140f6f050);
     __int64 self /* src: GUESS (low) */ = (__int64)this;
     NiAnimationKey_LoadBinary(self, arg);
-    return NiColorA_LoadBinary_f31c0(self + 4, arg);
+    NiColorA_LoadBinary_f31c0(self + 4, arg);
 }
 
 // sub_140f6f0a0  name: NiColorKey::SaveBinary  // src: FO4_PDB (?SaveBinary@NiColorKey@@KAXAEAVNiStream@@PEAVNiAnimationKey@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.5, gap 7.4)

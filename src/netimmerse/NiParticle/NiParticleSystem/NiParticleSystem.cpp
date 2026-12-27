@@ -488,7 +488,7 @@ char NiParticleSystem::RegisterStreamables(NiStream* kStream /* name src: FO4_PD
 
 // sub_140f992c0  name: NiParticleSystem::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
 // sub_140f992c0: serialize header bytes/dword via a2->+0x2a0 writer, then walk a1+0x168 list calling a2 vslot 0x60
-long long NiParticleSystem::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
+void NiParticleSystem::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f992c0);
     NiParticles_SaveBinary((NiParticles*)this, stream);
     NiBinaryStream* oStream = stream->oStr;  // src: GUESS (medium)
@@ -502,12 +502,11 @@ long long NiParticleSystem::SaveBinary(NiStream* stream /* src: GUESS (high) */)
     s64 written = ((long long (*)(void*, int*, int, int*, int))oStreamDword->_writeFn)(oStreamDword, &dwordValue, 4, &elemSize, 1);  // src: GUESS (confidence: low) (read off the code: written -> s64)
     *(int*)&oStreamDword->_absoluteCurrentPos += (int)written;
     PSysModifierListNode* node = (PSysModifierListNode*)this->modifierList.head;  // src: GUESS (medium)
-    NiSkinPartition* linkObject;  // src: GUESS (medium)
-    for (; node; written = stream->SaveLinkID(linkObject)) {
-        linkObject = (NiSkinPartition*)node->modifier;
+    while (node) {
+        NiSkinPartition* linkObject = (NiSkinPartition*)node->modifier;  // src: GUESS (medium)
         node = node->next;
+        stream->SaveLinkID(linkObject);
     }
-    return written;  // src: GUESS (low)
 }
 
 // sub_140f99390  name: NiParticleSystem::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)

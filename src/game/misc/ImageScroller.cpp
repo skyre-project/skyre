@@ -177,6 +177,7 @@ void ImageScroller::Draw() {
 
 // sub_1415c4db0  name: ImageScroller::GetItemAtPoint  // src: GUESS (confidence: medium) (bounds-checks point against self rect, scans child array at +0x58, writes hit child and index to out)
 // sub_1415c4db0: bounds-check a2 against a1 rect, query sub-objects via vfunc +0x20, scan array at +0x58 (record idx to a3+0xc).
+// body: MUDCRAB (skyrim/interface/ImageScroller.cpp)
 char ImageScroller::GetItemAtPoint(float* point /* src: GUESS (medium) */, Struct_1415c4db0* out /* src: GUESS (low) */) {
     SKD_FN(1415c4db0);
     unsigned count = (unsigned)((int32_t)this->unk58.size);  // src: GUESS (medium)
@@ -195,25 +196,21 @@ char ImageScroller::GetItemAtPoint(float* point /* src: GUESS (medium) */, Struc
     Struct_1415c4db0_child* child = (Struct_1415c4db0_child*)*(char**)((char*)(*(void**)&this->unk58) + 8ull * this->unk90);  // src: GUESS (medium)
     if (this->unk9D) {
         out->unk00 = child->unk58;
-    LABEL_12:
         out->unk0C = this->unk90;
         return 1;
     }
-    if ((*(unsigned char (**)(void*, float*, void*))(child->unk00)->unk20)(child, point, out))
-        goto LABEL_12;
-    size_t index = 0;  // src: GUESS (medium)
-    if (!this->unk58.size)
-        return 0;
-    while (1) {
-        if (this->unk90 != (unsigned)index) {
-            char* entry = *(char**)((char*)(*(void**)&this->unk58) + 8 * index);  // src: GUESS (medium)
-            if ((*(unsigned char (**)(void*, float*, void*))(*(char**)entry + 0x20))(entry, point, out))
-                break;
-        }
-        index = (unsigned)(index + 1);
-        if ((unsigned)index >= (unsigned)((int32_t)this->unk58.size))
-            return 0;
+    if ((*(unsigned char (**)(void*, float*, void*))(child->unk00)->unk20)(child, point, out)) {
+        out->unk0C = this->unk90;
+        return 1;
     }
-    out->unk0C = index;
-    return 1;
+    for (unsigned index = 0; index < (unsigned)this->unk58.size; ++index) {
+        if ((unsigned)this->unk90 != index) {
+            char* entry = *(char**)((char*)(*(void**)&this->unk58) + 8ull * index);  // src: GUESS (medium)
+            if ((*(unsigned char (**)(void*, float*, void*))(*(char**)entry + 0x20))(entry, point, out)) {
+                out->unk0C = index;
+                return 1;
+            }
+        }
+    }
+    return 0;
 }

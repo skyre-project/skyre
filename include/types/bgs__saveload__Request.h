@@ -33,7 +33,7 @@ struct bgs__saveload__Request : public BSIntrusiveRefCounted {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bgs__saveload__Request* BGSSaveLoadRequest(int flags /* src: GUESS (medium) */, int id /* src: GUESS (medium) */); // sub_140632b30
     SKD_METHOD void** SaveOperationRequest();           // sub_140632b80
-    SKD_METHOD bgs__saveload__Request* Destruct_140632bc0(char deleteFlags /* src: GUESS (medium) */); // sub_140632bc0
+    __declspec(noinline) bgs__saveload__Request* Destruct_140632bc0(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept; // sub_140632bc0
 };
 
 static_assert(sizeof(bgs__saveload__Request) == 0x18, "bgs__saveload__Request layout");

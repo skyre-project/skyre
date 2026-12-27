@@ -57,7 +57,7 @@ struct Struct_1410b2030_tlsSlot {
 };
 static_assert(sizeof(Struct_1410b2030_tlsSlot) == 0x60, "Struct_1410b2030_tlsSlot layout");
 }
-extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self, __int64 flags);  // 141083bd0
+extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self, __int64 flags) throw(...);  // 141083bd0
 extern "C" char DAT_141a8d588[];
 extern "C" int DAT_1433388f0;
 extern "C" unsigned int DAT_14369a278;
@@ -214,19 +214,28 @@ __int64 bhkTriangleShape::GetScaledTransform(bhkShape* unusedArg /* src: GUESS (
     return bhkShape_CopyMembers(this, unusedArg, ctx);
 }
 
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope1410b1f80 {
+    unsigned int previous;
+    explicit AllocTagScope1410b1f80(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~AllocTagScope1410b1f80() { core1_tlsAllocTag = previous; }
+};
+}
+
 // sub_1410b1f80  name: bhkTriangleShape::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 // sub_1410b1f80: cloned from sub_1410acfd0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1410b1f80: TLS-tagged teardown of a1->+0x18 via the 0x14369a810 manager (sets tag 0x35 for the duration).
+// body: MUDCRAB (leaves/ScopedScrapFree.cpp)
 void bhkTriangleShape::KillCinfo(bool teardown /* src: GUESS (low) */) {
     SKD_FN(1410b1f80);
-    TagScope_1410b1f80 ts;
+    AllocTagScope1410b1f80 tag(0x35);
     if (teardown) {
-        bhkSerializable* serializable = this->serializable;
+        void* serializable = this->serializable;
         if (serializable) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // manager returns the scrap heap
-            heap->Deallocate((unsigned long long)serializable);
+            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
+                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
+            MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr)->Deallocate((unsigned long long)serializable);
             this->serializable = nullptr;
         }
     }
@@ -351,16 +360,30 @@ void bhkTriangleShape::SaveBinary_1410b22a0(NiStream* stream /* src: GUESS (medi
     }
 }
 
+namespace {
+// the base class part, destroyed after the class's own teardown
+struct Base10b2590 {
+    ~Base10b2590() { ((void (*)(bhkConvexShape* self))bhkConvexShape_dtor_83bd0)((bhkConvexShape*)this); }
+};
+struct Object10b2590 : Base10b2590 {
+    ~Object10b2590() {
+        // vptr is reset to this class's vtable before the base dtor runs
+        (*(void**)this) = bhkTriangleShape_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --g_bhkTriangleShape_count;
+    }
+};
+}
+
 // sub_1410b2590  name: bhkTriangleShape::~bhkTriangleShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkTriangleShape, by order between named slots)
 // bhkTriangleShape scalar deleting dtor: vtable reset, base dtors, counter dec, optional free(0x28).
-bhkTriangleShape* bhkTriangleShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/BhkTriangleShape_10b2590.cpp)
+bhkTriangleShape* bhkTriangleShape::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410b2590);
-    (*(void**)this) = bhkTriangleShape_vftable;
-    this->bhkSerializable::Kill();  // bhkSerializable base dtor step
-    --g_bhkTriangleShape_count;
-    ((void (*)(bhkConvexShape* self))bhkConvexShape_dtor_83bd0)(this);
+    ((Object10b2590*)this)->~Object10b2590();
+    // bit 0 of flags requests freeing the object (scalar deleting dtor)
     if (flags & 1)
-        operator_delete_sized(this, 0x28);  // scalar delete: free 0x28-byte block
+        operator_delete_sized(this, 0x28);
     return this;
 }
 

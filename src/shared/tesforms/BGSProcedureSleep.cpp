@@ -181,12 +181,8 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1420b1cf8;
 extern "C" char DAT_1418d0b08[];
 extern "C" void sub_14178ba30(void);
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(Struct_14045c9f0* param_1, clib::BSFixedString* param_2, long long* param_3);
-extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 struct BSStringPool__Entry;
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -377,37 +373,41 @@ BGSProcedureSleep* BGSProcedureSleep::DeletingDtor(unsigned int deleteFlags /* s
     return this;
 }
 
+namespace {
+// a temporary BSFixedString; the constructor and the move assignment take it as a whole object
+struct ProcName140486700 {
+    char* data;
+    ~ProcName140486700() { BSFixedString_Release((clib::BSFixedString*)&data); }
+};
+}
+extern "C" char vtbl_1418c8e50[];
+extern "C" ProcName140486700 BSFixedString_ctor_b0f90(const char* str) throw(...);  // 140eb0f90
+extern "C" void BSFixedString_MoveAssign(char* target, const ProcName140486700& source) throw(...);  // 140eb1250
+extern "C" void BSTScatterTable_InsertOrAssign_5c9f0(void* table, void* key, void* creator, unsigned int* result) throw(...);  // 14045c9f0
+extern "C" void* ProcedureFactory_GetSingleton(void) throw(...);  // 14045d250
+namespace {
+// the static creator object of the procedure factory: one vtable pointer
+struct ProcCreatorRoot140486700 {
+    const void* vtbl;
+    ~ProcCreatorRoot140486700() { vtbl = vtbl_1418c8e50; }
+};
+struct ProcCreatorBase140486700 : ProcCreatorRoot140486700 {
+    ProcCreatorBase140486700() {
+        void* self = this;
+        unsigned int result;
+        BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_BGSProcedureBase_kProcedureSleepParamTypes_ProcedureTypeName, &self, &result);
+    }
+};
+struct ProcCreator140486700 : ProcCreatorBase140486700 {
+    ProcCreator140486700() { vtbl = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_26; }
+};
+}
+
 // sub_140486700  name: BGSProcedureSleep::InitSDM  // src: LE_MAP (?InitSDM@BGSProcedureSleep@@SAXXZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // static
-long long BGSProcedureSleep::InitSDM() {
+// body: MUDCRAB (leaves/StaticRegSingleton1.cpp)
+void BGSProcedureSleep::InitSDM() {
     SKD_FN(140486700);
-    try {
-        char* fixedName;  // src: GUESS (medium)
-        Opaque_140486700_registrar* registrar;  // src: GUESS (low)
-        char* fixedStr;  // src: GUESS (medium)
-        unsigned int loadedGen;  // src: GUESS (low)
-        char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium)
-        fixedStr = (char*)BSFixedString_ctor_b0f90(&fixedName, str_Sleep);
-        BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureSleepParamTypes_ProcedureTypeName, fixedStr);
-        BSFixedString_Release((clib::BSFixedString*)&fixedName);
-        // Per-thread slot lookup; the 0x2A08 field is read as a generation counter.
-        loadedGen = ((Struct_140486700_tlsBase*)(*ARRAY_ELEMENT(char*, tlsBase, g_tls_index)))->unk2A08;
-        // Double-checked init: only the thread that flips the guard from -1 registers the creator.
-        if (BGSProcedureSleep_InitSDM_guard > (int)loadedGen) {
-            crt_Init_thread_header(&BGSProcedureSleep_InitSDM_guard);
-            if (BGSProcedureSleep_InitSDM_guard == -1) {
-                registrar = (Opaque_140486700_registrar*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_27;
-                Opaque_140486700_creatorBase* creatorBase = (Opaque_140486700_creatorBase*)((char*)ProcedureFactory_GetSingleton() + 8);  // src: GUESS (low)
-                ((unsigned long long (*)(long long, long long*, long long*, void*))BSTScatterTable_InsertOrAssign_5c9f0)(
-                    (long long)creatorBase, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureSleepParamTypes_ProcedureTypeName, (long long*)&registrar, &fixedName);
-                g_AutoRegisterFactory_BSFixedString_IProcedure_256_27 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_26;
-                crt_atexit(sub_14178ba30);
-                crt_Init_thread_footer(&BGSProcedureSleep_InitSDM_guard);
-                return loadedGen;
-            }
-        }
-        return loadedGen;
-    } catch (...) {
-        throw;
-    }
+    BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureSleepParamTypes_ProcedureTypeName, BSFixedString_ctor_b0f90(str_Sleep));
+    static ProcCreator140486700 creator;
 }

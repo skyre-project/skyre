@@ -34,32 +34,38 @@ static_assert(sizeof(Struct_1404ebfb0_node) == 0x50, "Struct_1404ebfb0_node layo
 }
 extern "C" char DAT_1418dddd0[];
 
+namespace {
+// an entry of a bucket list ordered by the end value
+struct Item1404ebfb0 {
+    float start;
+    float length;
+    unsigned char _pad_8[0x38];
+    Item1404ebfb0** prevLink;  // 40
+    Item1404ebfb0* next;       // 48
+    float GetEnd() const { return length + start; }
+};
+// 20 buckets by end value, the last one for everything past the range
+struct Buckets1404ebfb0 {
+    float range;            // 00
+    Item1404ebfb0* heads[1];  // 08
+};
+}
+
+// body: MUDCRAB (unmapped/support/Obj4e97f0_4e97f0.cpp)
 extern "C" void sub_1404ebfb0(Struct_1404ebfb0_table* table /* src: GUESS (medium) */, Struct_1404ebfb0_node* node /* src: GUESS (medium) */) {
-    float end = node->unk04 + node->unk00;  // src: GUESS (medium) start + length
-    unsigned bucket;  // src: GUESS (medium) index into the 20 heads
-    if (!(end >= ((float*)table)[0]))
-        bucket = (unsigned)(long long)((end * *(float*)kFloat_19) / ((float*)table)[0]);
-    else
-        bucket = 0x13;  // overflow bucket for ends past the scale
-    long long* link = (long long*)(&((unsigned long long*)table->unk08)[(unsigned long long)bucket]);  // src: GUESS (medium) link slot to write
-    Struct_1404ebfb0_cur* cur = (Struct_1404ebfb0_cur*)*link;  // src: GUESS (medium) first node in bucket
-    if (cur) {
-        Struct_1404ebfb0_node* n = (Struct_1404ebfb0_node*)cur;  // src: GUESS (low) walking node
-        do {
-            cur = (Struct_1404ebfb0_cur*)n;
-            // stop at the first node whose end is not before ours, keeping the bucket sorted
-            if (n->unk04 + n->unk00 >= end)
-                break;
-            cur = (Struct_1404ebfb0_cur*)n->unk48;
-            link = &n->unk48;
-            n = (Struct_1404ebfb0_node*)cur;
-        } while (cur);
-        if (cur) {
-            cur->unk40 = (long long)&node->unk48;
-            cur = (Struct_1404ebfb0_cur*)*link;
-        }
+    Buckets1404ebfb0* buckets = (Buckets1404ebfb0*)table;
+    Item1404ebfb0* item = (Item1404ebfb0*)node;
+    const float end = item->GetEnd();
+    const unsigned int index = end >= buckets->range ? 19 : (unsigned int)(end * 19.0f / buckets->range);
+    Item1404ebfb0** link = &buckets->heads[index];
+    while (*link) {
+        if ((*link)->GetEnd() >= end)
+            break;
+        link = &(*link)->next;
     }
-    node->unk48 = (long long)cur;
-    node->unk40 = (long long)link;
-    *link = (long long)node;
+    if (*link)
+        (*link)->prevLink = &item->next;
+    item->next = *link;
+    item->prevLink = link;
+    *link = item;
 }

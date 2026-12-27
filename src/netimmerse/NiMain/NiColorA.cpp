@@ -9,32 +9,24 @@ typedef int(__fastcall* StreamRW_t)(void*, void*, unsigned int, int*, int);
 // Opaque_140ef33a0_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ef33a0_buffer;
 
+namespace {
+// one four-byte value read from a binary stream, the position moved by what the read function returns
+inline void BinaryRead_140ef31c0(NiBinaryStream* stream, float* value) {
+    int size = 4;
+    *(int*)&stream->_absoluteCurrentPos += ((int (*)(NiBinaryStream*, void*, long long, int*, int))stream->_readFn)(stream, value, 4, &size, 1);
+}
+}
+
 // sub_140ef31c0  name: NiColorA::LoadBinary  // src: FO4_PDB (NiColorA::LoadBinary, grow rv6 G1)
 // Four indirect 4-byte transfers via obj->fn(+0x10) on a1+{0,4,8,0xC}; accumulate results into obj+8.
-int NiColorA::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Function_ef31c0.cpp)
+void NiColorA::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
     SKD_FN(140ef31c0);
-    char* buffer /* src: GUESS (low) */ = (char*)this;
-    int size;  // src: GUESS (medium)  // in/out size, reset to 4 before each call
-    NiBinaryStream* binStream = stream->iStr;  // src: GUESS (medium)  // the stream's iStr, called through its +0x10 slot
-    size = 4;
-    int transferred = (((sub_140ef31c0_fn)binStream->_readFn))((char*)binStream, buffer, 4, &size, 1);  // src: GUESS (medium)
-    size = 4;
-    *(int*)&binStream->_absoluteCurrentPos += transferred;
-    binStream = stream->iStr;
-    size = 4;
-    transferred = (((sub_140ef31c0_fn)binStream->_readFn))((char*)binStream, buffer + 4, 4, &size, 1);
-    size = 4;
-    *(int*)&binStream->_absoluteCurrentPos += transferred;
-    binStream = stream->iStr;
-    size = 4;
-    transferred = (((sub_140ef31c0_fn)binStream->_readFn))((char*)binStream, buffer + 8, 4, &size, 1);
-    size = 4;
-    *(int*)&binStream->_absoluteCurrentPos += transferred;
-    binStream = stream->iStr;
-    size = 4;
-    transferred = (((sub_140ef31c0_fn)binStream->_readFn))((char*)binStream, buffer + 0xC, 4, &size, 1);
-    *(int*)&binStream->_absoluteCurrentPos += transferred;
-    return transferred;  // src: GUESS (low)
+    float* values = (float*)this;
+    BinaryRead_140ef31c0(stream->iStr, &values[0]);
+    BinaryRead_140ef31c0(stream->iStr, &values[1]);
+    BinaryRead_140ef31c0(stream->iStr, &values[2]);
+    BinaryRead_140ef31c0(stream->iStr, &values[3]);
 }
 
 // sub_140ef32b0  name: NiColorA::SaveBinary  // src: LE_MAP (?SaveBinary@NiColorA@@QAEXAAVNiStream@@@Z, grow rv6 G1)

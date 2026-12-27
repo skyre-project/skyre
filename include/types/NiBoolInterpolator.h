@@ -147,7 +147,7 @@ struct NiBoolInterpolator : public NiKeyBasedInterpolator {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long LoadBinary_140f757d0(NiStream* kStream /* name src: FO4_PDB */); // sub_140f757d0
-    SKD_METHOD __int64 SaveBinary(void** kStream /* name src: FO4_PDB */);     // sub_140f758d0
+    SKD_METHOD void SaveBinary(void** kStream /* name src: FO4_PDB */);     // sub_140f758d0
     SKD_METHOD NiBoolInterpolator* Construct_140f75a80(NiBoolData* boolData /* src: GUESS (medium) */); // sub_140f75a80
     SKD_METHOD NiBoolInterpolator* Construct_140f75ae0(bool flag /* src: GUESS (medium) */); // sub_140f75ae0
     SKD_METHOD char Update6(float fTime /* name src: FO4_PDB */, NiAVObject* pkInterpTarget /* name src: FO4_PDB */, bool* bValue /* name src: FO4_PDB */); // sub_140f75b20

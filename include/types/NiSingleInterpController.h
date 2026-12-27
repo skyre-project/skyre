@@ -135,7 +135,7 @@ struct NiSingleInterpController : public NiInterpController {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 LoadBinary(BSStream* kStream /* name src: FO4_PDB */);                // sub_140f62e60
     SKD_METHOD char RegisterStreamables_140f62ed0(NiStream* kStream /* name src: FO4_PDB */); // sub_140f62ed0
-    SKD_METHOD long long SaveBinary(char** kStream /* name src: FO4_PDB */);          // sub_140f62f20
+    SKD_METHOD void SaveBinary(char** kStream /* name src: FO4_PDB */);          // sub_140f62f20
     SKD_METHOD char ResetTimeExtrema_140f63060();       // sub_140f63060
     SKD_METHOD NiSingleInterpController* Construct();           // sub_140f63110
     SKD_METHOD NiSingleInterpController* DeletingDtor(unsigned int flags /* src: GUESS (high) */);       // sub_140f63150

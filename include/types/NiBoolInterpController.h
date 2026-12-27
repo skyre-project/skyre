@@ -126,7 +126,7 @@ struct NiBoolInterpController : public NiSingleInterpController {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD NiBoolInterpController* Construct();           // sub_140f98950
-    SKD_METHOD NiBoolInterpController* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140f98990
+    __declspec(noinline) NiBoolInterpController* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) noexcept;       // sub_140f98990
     SKD_METHOD long long CopyMembers_140f98760(void* b, void* c); // sub_140f98760
 };
 

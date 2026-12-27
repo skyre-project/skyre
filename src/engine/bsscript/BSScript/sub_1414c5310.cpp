@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_1414c5310_node) == 0x18, "Struct_1414c5310_node layo
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void BSScript_Stack_Dtor(BSScript__Stack* self);  // 14149e350
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" unsigned long long* HashTable_Resize(void* self);  // 1414cb600
+extern "C" void HashTable_Resize(void* self);  // 1414cb600
 
 // Hash-map insert/update of (key -> refcounted value) with bucket-chain relinking.
 extern "C" char sub_1414c5310(clib::BSTScatterTableBody* self /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, volatile long** value /* src: GUESS (medium) */) {

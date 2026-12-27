@@ -55,7 +55,7 @@ struct CombatGroup {
     SKD_METHOD void UpdateSearchLocations();            // sub_14081dac0
     SKD_METHOD void ComputeSearchArea();                // sub_14081e070
     SKD_METHOD char UpdateSearchArea();                 // sub_14081e780
-    SKD_METHOD void BuildSearchTeleportDoorArray();     // sub_14081e850
+    __declspec(noinline) void BuildSearchTeleportDoorArray() throw(...);     // sub_14081e850
     SKD_METHOD void ClearSearch();                      // sub_14081e910
     SKD_METHOD unsigned int SetSearchingMember(TESObjectREFR* refr /* src: GUESS (medium) */); // sub_14081ea00
     SKD_METHOD Struct_1408c78c0* FindSearchLocation(Actor* other /* src: GUESS (medium) */, int minScore /* src: GUESS (low) */, float minKey /* src: GUESS (low) */); // sub_14081ea50

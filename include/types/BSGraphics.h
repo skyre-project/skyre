@@ -33,7 +33,7 @@ struct BSGraphics {
     static SKD_METHOD void* CreateGeometryBuffers(void* ctx__p, NiStream* stream /* src: GUESS (medium) */, size_t stride /* src: GUESS (low) */, int count /* src: GUESS (low) */, unsigned int dataCount /* src: GUESS (low) */); // sub_14100b530
     static SKD_METHOD BSGraphicsBufferPairRecord* CreateVertexIndexBuffers(void* owner__p, const void* vertexSrc /* src: GUESS (medium) */, unsigned int vertexBytes /* src: GUESS (medium) */, __int64 userData /* src: GUESS (low) */, const void* indexSrc /* src: GUESS (medium) */, unsigned int indexCount /* src: GUESS (medium) */); // sub_14100b770
     static SKD_METHOD void SetPixelShader(void* unused /* src: GUESS (high) */, void* target__p); // sub_141010290
-    static SKD_METHOD long long InsertThunk(long long firstArg /* src: GUESS (low) */, long long secondArg /* src: GUESS (low) */); // sub_141012020
+    static SKD_METHOD bool InsertThunk(long long firstArg /* src: GUESS (low) */, long long secondArg /* src: GUESS (low) */); // sub_141012020
     static SKD_METHOD __int64 Shutdown();               // sub_141012cb0
     static SKD_METHOD int CreateOcclusionQueries();     // sub_141012ed0
     static SKD_METHOD long long CreateRenderTarget(char* rtTable /* src: GUESS (medium) */, int idx /* src: GUESS (high) */, const int* desc /* src: GUESS (medium) */); // sub_141015420

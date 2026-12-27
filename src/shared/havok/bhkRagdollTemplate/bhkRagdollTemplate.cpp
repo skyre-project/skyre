@@ -185,7 +185,7 @@ unsigned int bhkRagdollTemplate::RegisterStreamables_14109da90(NiStream* context
 
 // sub_14109db20  name: bhkRagdollTemplate::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
 // Walks a1's pointer array, dispatching each entry through a2's vtable slot +0x60 (after a count update on a2->[0x2a0]).
-long long bhkRagdollTemplate::SaveBinary_14109db20(NiStream* stream /* src: GUESS (high) */) {
+void bhkRagdollTemplate::SaveBinary_14109db20(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(14109db20);
     uint32_t linkCount;  // src: GUESS (medium) loop count taken from this->unk28
     int elemSize;  // src: GUESS (low) element size written as 4 bytes
@@ -195,11 +195,9 @@ long long bhkRagdollTemplate::SaveBinary_14109db20(NiStream* stream /* src: GUES
     elemSize = 4;
     int bytesWritten = (*(int (**)(void*, unsigned*, int, int*, int))(&binStream->_writeFn))(binStream, &linkCount, 4, &elemSize, 1);  // src: GUESS (low)
     *(int*)&binStream->_absoluteCurrentPos += bytesWritten;
-    long long ret = bytesWritten;  // src: GUESS (low) return value of the save
     for (unsigned i = 0; i < linkCount; i++) {
-        ret = stream->SaveLinkID((NiObject*)(((void**)(*(void**)&this->ragdollTemplateA))[i]));
+        stream->SaveLinkID((NiObject*)(((void**)(*(void**)&this->ragdollTemplateA))[i]));
     }
-    return ret;  // src: GUESS (low)
 }
 
 // sub_14109dc90  name: bhkRagdollTemplate::bhkRagdollTemplate  // src: LE_MAP (??0bhkRagdollTemplate@@QAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.2, 3.6 above the next one)

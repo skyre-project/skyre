@@ -52,7 +52,7 @@ extern "C" void Pathing_GetFormByNumericID(char* a, char* b);  // 1404db7d0
 extern "C" int DAT_1431ed2ec;
 extern "C" char* DAT_1431df208;
 extern "C" char DAT_1418dd160[];
-extern "C" void Pathing_MakePathingSpace(void* mgr, unsigned int id, void* out);  // 1404db5d0
+extern "C" void Pathing_MakePathingSpace(void* mgr, unsigned int id, void* out) throw(...);  // 1404db5d0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1418dd0a8[];
 extern "C" char str_1418dd180[];
@@ -171,31 +171,46 @@ char* PathingCell::GetParentSpace() {
     return hit;  // src: GUESS (low)
 }
 
+namespace {
+// the reference counted pathing space: virtual destructor in slot 3, count at +0x08
+struct Space1404e03c0 {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual ~Space1404e03c0();
+    volatile long references;
+};
+// counted pointer to the pathing space made for a cell
+struct SpacePointer1404e03c0 {
+    Space1404e03c0* space;
+    SpacePointer1404e03c0() : space(nullptr) {}
+    ~SpacePointer1404e03c0() { Release(space); }
+    SpacePointer1404e03c0& operator=(const SpacePointer1404e03c0& other) {
+        Space1404e03c0* const old = space;
+        Space1404e03c0* const added = other.space;
+        if (added)
+            _InterlockedIncrement(&added->references);
+        space = added;
+        Release(old);
+        return *this;
+    }
+    static void Release(Space1404e03c0* p) {
+        if (p && _InterlockedDecrement(&p->references) == 0)
+            delete p;
+    }
+};
+}
+
 // sub_1404e03c0  name: PathingCell::GetSpace  // src: COMMONLIB (vtable slot 0x5: void GetSpace(BSTSmartPointer<BSPathingSpace>& a_out) override)
-long long PathingCell::GetSpace(void** a_out /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/PathingCell_4e03c0.cpp)
+void PathingCell::GetSpace(void** a_out /* src: GUESS (high) */) {
     SKD_FN(1404e03c0);
-    Struct_1404e03c0_handle* handle = nullptr;  // src: GUESS (medium)
-    unsigned int id = this->pathingCellInfo.unk00;  // src: GUESS (medium)
-    if (!id)
-        id = this->pathingCellInfo.unk04;  // fallback id when the first is zero
-    Pathing_MakePathingSpace(Pathing_pInstance, id, &handle);
-    volatile Struct_1404e03c0_localRef* oldRef = (Struct_1404e03c0_localRef*)*a_out;  // src: GUESS (medium)
-    long long result = (long long)handle;  // src: GUESS (low)
-    if (handle)
-        _InterlockedIncrement((volatile long*)&handle->unk08);
-    *a_out = (void*)result;
-    if (oldRef) {
-        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1);
-        if ((int)result == 1)
-            result = ((long long (*)(volatile long*, long long))(*(void***)oldRef)[3])(&oldRef->unk00, 1);
-    }
-    volatile Struct_1404e03c0_localRef* localRef = (Struct_1404e03c0_localRef*)handle;  // src: GUESS (medium)
-    if (localRef) {
-        unsigned int prevCount = _InterlockedExchangeAdd((volatile long*)&localRef->unk08, -1);  // src: GUESS (medium)
-        if (prevCount == 1)
-            return ((long long (*)(volatile long*, long long))(*(void***)localRef)[3])(&localRef->unk00, 1);
-    }
-    return result;
+    SpacePointer1404e03c0 made;
+    if (this->pathingCellInfo.unk00)
+        Pathing_MakePathingSpace(Pathing_pInstance, this->pathingCellInfo.unk00, (Struct_1404e03c0_handle**)&made);
+    else
+        Pathing_MakePathingSpace(Pathing_pInstance, this->pathingCellInfo.unk04, (Struct_1404e03c0_handle**)&made);
+    *(SpacePointer1404e03c0*)a_out = made;
 }
 
 // sub_1404e0460  name: PathingCell::GetBhkWorld  // src: COMMONLIB (vtable slot 0x6: bhkWorld* GetBhkWorld() override)

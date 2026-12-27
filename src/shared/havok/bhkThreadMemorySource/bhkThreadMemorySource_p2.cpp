@@ -14,7 +14,7 @@ void bhkThreadMemorySource::blockFree(void* p /* src: GUESS (high) */, int32_t n
     // Pointers outside [allocBase, addressSpaceEnd) were not allocated by this source; hand them to MemoryManager.
     if ((unsigned long long)p < (unsigned long long)this->allocBase ||
         (unsigned long long)p >= (unsigned long long)this->addressSpaceEnd) {
-        if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
+        if (*(int*)MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(p, true);
     } else {

@@ -33,17 +33,44 @@ struct Frame {
 };
 }
 
+namespace {
+struct CollisionBlock16 {
+    unsigned long long unk00;
+    unsigned long long unk08;
+};
+struct CollisionVector3 {
+    float x;
+    float y;
+    float z;
+};
+// the shape record these collision tests take: kind, one float, two blocks, one word and the position
+struct CollisionShapeRecord {
+    int type;
+    int unk04;
+    CollisionBlock16 unk08;
+    CollisionBlock16 unk18;
+    float unk28;
+    CollisionVector3 position;
+
+    // makes this a copy of `shape`, placed relative to `origin`
+    void PlaceRelative(const CollisionShapeRecord& shape, const CollisionVector3& origin) {
+        unk08 = shape.unk08;
+        type = g_InitCollisionPairDispatchTable_index_5;
+        unk18 = shape.unk18;
+        unk04 = shape.unk04;
+        unk28 = shape.unk28;
+        position.x = shape.position.x - origin.x;
+        position.y = shape.position.y - origin.y;
+        position.z = shape.position.z - origin.z;
+    }
+};
+}
+
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
 // address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_14056efa0(Struct_14056efa0_record* record /* src: GUESS (medium) */, float* offsets /* src: GUESS (low) */) {
-    Frame frame;  // src: GUESS (low) -- local record handed to sub_14056ba40
-    frame.e = record->unk2C - offsets[0xA];
-    memcpy(frame.pos, &record->unk08, 16);
-    frame.tag = g_InitCollisionPairDispatchTable_index_5;
-    memcpy(frame.rot, &record->unk18, 16);
-    frame.y = record->unk04;
-    frame.d = record->unk28;
-    frame.f = record->unk30 - offsets[0xB];
-    frame.g = record->unk34 - offsets[0xC];
-    return (unsigned int)(bool)(sub_14056ba40(&frame, offsets + 1));
+// body: MUDCRAB (unmapped/support/Shape56ef20.cpp)
+extern "C" bool sub_14056efa0(Struct_14056efa0_record* record /* src: GUESS (medium) */, float* offsets /* src: GUESS (low) */) {
+    CollisionShapeRecord relative;
+    relative.PlaceRelative(*(const CollisionShapeRecord*)record, *(const CollisionVector3*)(offsets + 0xA));
+    return sub_14056ba40(&relative, offsets + 1);
 }

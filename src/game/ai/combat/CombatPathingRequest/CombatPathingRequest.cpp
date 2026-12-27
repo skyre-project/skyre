@@ -113,30 +113,35 @@ void CombatPathingRequest::Destruct() {
     return PathingRequest_dtor((void**)this);
 }
 
+namespace {
+// reference to the path solution a request updates (BSPathingSolution, count at its start)
+struct PathingSolutionRef {
+    volatile long* solution;
+    __forceinline void operator=(const PathingSolutionRef& other) {
+        volatile long* taken = other.solution;
+        volatile long* held = solution;
+        if (taken != held) {
+            if (taken)
+                _InterlockedIncrement(taken);
+            solution = taken;
+            if (held && _InterlockedExchangeAdd(held, -1) == 1) {
+                BSPathingSolution_dtor((char*)held);
+                operator_delete_sized((void*)held, 0xb0u);
+            }
+        }
+    }
+};
+}
+
 // sub_1408e4ee0  name: CombatPathingRequest::CopyTo  // src: LE_MAP (?CopyTo@CombatPathingRequest@@UBEXPAVBSPathingRequest@@@Z, matched by vtable slot 0x2 of CombatPathingRequest +1 more)
-long long CombatPathingRequest::CopyTo(CombatPathingRequest* apRequest /* name src: FO4_PDB */) {
+// body: MUDCRAB (skyrim/ai/combat/CombatPathingRequest_8e4ee0.cpp)
+void CombatPathingRequest::CopyTo(CombatPathingRequest* apRequest /* name src: FO4_PDB */) {
     SKD_FN(1408e4ee0);
     this->BSPathingRequest::CopyTo(apRequest);
     apRequest->actorHandle = this->actorHandle;
     apRequest->flags = this->flags;
     apRequest->searchRadius = this->searchRadius;
-    long long retval = (long long)this->updatingPath;  // this: GUESS (medium) (value returned on exit)
-    volatile long* oldRef = *(volatile long**)&apRequest->updatingPath;  // this: GUESS (medium) (ref previously held by dst)
-    if ((volatile long*)retval != oldRef) {
-        if (retval)
-            _InterlockedIncrement((volatile long*)retval);
-        *(long long*)&apRequest->updatingPath = retval;
-        if (oldRef) {
-            // Last reference dropped: release the old object.
-            retval = (unsigned int)_InterlockedExchangeAdd(oldRef, -1);
-            if ((unsigned int)retval == 1) {
-                BSPathingSolution_dtor((char*)oldRef);
-                operator_delete_sized((void*)oldRef, 0xb0u);
-                return retval;  // this: GUESS (low)
-            }
-        }
-    }
-    return retval;  // this: GUESS (low)
+    *(PathingSolutionRef*)&apRequest->updatingPath = *(const PathingSolutionRef*)&this->updatingPath;
 }
 
 // sub_1408e4ff0  name: CombatPathingRequest::Write  // src: LE_MAP (?Write@CombatPathingRequest@@UBEXAAVBSPathingStreamWrite@@@Z, matched by vtable slot 0x3 of CombatPathingRequest +15 more)

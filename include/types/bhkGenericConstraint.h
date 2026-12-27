@@ -116,7 +116,7 @@ struct bhkGenericConstraint : public bhkConstraint {
     SKD_METHOD void* Destruct_1410c3770(void* unused /* src: GUESS (low) */); // sub_1410c3770
     SKD_METHOD void** CreateAndAttachRefObject(void* arg /* src: GUESS (low) */); // sub_1410c3880
     SKD_METHOD bhkSerializable* GetOrCreateCinfo(bool* wasNull /* src: GUESS (medium) */); // sub_1410c3980
-    SKD_METHOD void ReleaseSerializable(char releaseFlag /* src: GUESS (low) */); // sub_1410c3a70
+    __declspec(noinline) void ReleaseSerializable(char releaseFlag /* src: GUESS (low) */); // sub_1410c3a70
     static SKD_METHOD void** Create_1410c37b0();        // sub_1410c37b0
 };
 

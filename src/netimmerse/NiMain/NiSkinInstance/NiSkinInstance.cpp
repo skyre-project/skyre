@@ -393,7 +393,7 @@ void NiSkinInstance::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     *(int*)&binStream->_absoluteCurrentPos += (int)ret;
     unsigned int i = 0;  // src: GUESS (medium)
     for (; i < boneCount; i++) {
-        ret = stream->SaveLinkID((NiObject*)this->bones[i]);
+        stream->SaveLinkID((NiObject*)this->bones[i]);
     }
     return;  // src: GUESS (low)
 }

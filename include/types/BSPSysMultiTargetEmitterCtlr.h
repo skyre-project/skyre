@@ -135,7 +135,7 @@ struct BSPSysMultiTargetEmitterCtlr : public NiPSysEmitterCtlr {
     SKD_METHOD void* Clone(void* cloning /* src: GUESS (low) */); // sub_140ff4e50
     SKD_METHOD long long LoadBinary_140ff4f80(NiStream* stream /* src: GUESS (medium) */); // sub_140ff4f80
     SKD_METHOD bool RegisterStreamables_140ff5020(NiStream* kStream /* name src: FO4_PDB */); // sub_140ff5020
-    SKD_METHOD long long SaveBinary_140ff5040(NiStream* kStream /* name src: FO4_PDB */); // sub_140ff5040
+    SKD_METHOD void SaveBinary_140ff5040(NiStream* kStream /* name src: FO4_PDB */); // sub_140ff5040
     SKD_METHOD bool IsEqual(BSPSysMultiTargetEmitterCtlr* pkObject /* name src: FO4_PDB */);           // sub_140ff50c0
     SKD_METHOD BSPSysMultiTargetEmitterCtlr* Construct_140ff51f0(const char* name /* src: GUESS (low) */, BSMasterParticleSystem* masterSystem /* src: GUESS (medium) */, short value /* src: GUESS (low) */); // sub_140ff51f0
     SKD_METHOD void Destruct();                         // sub_140ff5240

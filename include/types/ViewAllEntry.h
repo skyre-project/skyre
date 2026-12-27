@@ -44,7 +44,7 @@ struct ViewAllEntry : public UI_listEntry {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~ViewAllEntry();                     // slot 000
     virtual int64_t vf2() override;                     // slot 002  retail: sub_141625bc0
-    virtual void vf3() override;                        // slot 003  retail: sub_141625dc0
+    virtual void vf3(float a2) override;                 // slot 003  retail: sub_141625dc0
     virtual void vfE() override;                        // slot 00E  retail: sub_141626380
     virtual void vfF() override;                        // slot 00F  retail: sub_1416261a0
     virtual void vf10() override;                       // slot 010  retail: sub_1416262c0

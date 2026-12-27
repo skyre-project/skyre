@@ -182,24 +182,32 @@ char NiLinColorKey::Insert(float key /* src: GUESS (medium) */, s64* arrRef /* s
     return 1;
 }
 
+namespace {
+// a colour of four floats with value arithmetic
+struct Color_140f90640 {
+    float r, g, b, a;
+    Color_140f90640 operator*(float f) const {
+        Color_140f90640 result(*this);
+        result.r *= f; result.g *= f; result.b *= f; result.a *= f;
+        return result;
+    }
+    Color_140f90640 operator+(const Color_140f90640& o) const {
+        Color_140f90640 result(*this);
+        result.r += o.r; result.g += o.g; result.b += o.b; result.a += o.a;
+        return result;
+    }
+};
+}
+
 // sub_140f90640  name: NiLinColorKey::Interpolate  // src: FO4_PDB (?Interpolate@NiLinColorKey@@KAXMPEBVNiAnimationKey@@0PEAX@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.2, 8.2 above the next one)
 // sub_140f90640 -- (t, a, b, out): component-wise lerp of the two float4s at a+4 and b+4,
 // out = a*(1-t) + b*t, stored unaligned (movups) to out. Retail computes each lane with scalar mulss/addss and
 // shuffles them back into x, y, z, w order.
 // static
+// body: MUDCRAB (unmapped/support/LinearColorKey_f90640.cpp)
 void NiLinColorKey::Interpolate(float t /* src: GUESS (medium) */, const char* a /* src: GUESS (medium) */, const char* b /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */) {
     SKD_FN(140f90640);
-    const float* vecA = (const float*)(a + 4);  // float4 at +4 of a  // src: GUESS (medium)
-    const float* vecB = (const float*)(b + 4);  // float4 at +4 of b  // src: GUESS (medium)
-    float weightA = 1.0f - t;  // complement of blend factor  // src: GUESS (high)
-    float lane0 = vecB[0] * t + vecA[0] * weightA;  // src: GUESS (medium)
-    float lane1 = vecB[1] * t + vecA[1] * weightA;  // src: GUESS (medium)
-    float lane2 = vecB[2] * t + weightA * vecA[2];  // src: GUESS (medium)
-    float lane3 = vecA[3] * weightA + vecB[3] * t;  // src: GUESS (medium)
-    out[0] = lane0;
-    out[1] = lane1;
-    out[2] = lane2;
-    out[3] = lane3;
+    *(Color_140f90640*)out = *(const Color_140f90640*)(b + 4) * t + *(const Color_140f90640*)(a + 4) * (1.0f - t);
 }
 
 // sub_1402a8ae0  name: NiLinColorKey::NiLinColorKey  // src: FO4_PDB (??0NiLinColorKey@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 6.1, 2.6 above the next one)

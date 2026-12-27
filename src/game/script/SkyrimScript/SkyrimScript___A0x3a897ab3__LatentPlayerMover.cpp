@@ -42,7 +42,7 @@ extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 
 // sub_140a21830  name: SkyrimScript::`anonymous namespace'::LatentPlayerMover::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSTEventSink<BGSActorCellEvent>; the LE vtable of the class has the same number of slots and this function there; 3 of 3 other sourced functions in this slot have the name)
-SkyrimScript___A0x3a897ab3__LatentPlayerMover* SkyrimScript___A0x3a897ab3__LatentPlayerMover::Destruct_140a21830(char flags /* src: GUESS (high) */) {
+SkyrimScript___A0x3a897ab3__LatentPlayerMover* SkyrimScript___A0x3a897ab3__LatentPlayerMover::Destruct_140a21830(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140a21830);
     *(char**)this = SkyrimScript_LatentPlayerMover_vftable;
     Struct_140a21830_ref* ref = (Struct_140a21830_ref*)this->vm;  // src: GUESS (medium) held object at +0x18

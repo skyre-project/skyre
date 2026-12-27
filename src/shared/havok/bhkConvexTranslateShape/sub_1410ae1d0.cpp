@@ -1,6 +1,6 @@
 // name: bhkConvexVerticesShape::ScaleVertices  // src: GUESS (confidence: medium) (scales hkArray<hkVector4> and hkArray<float> by one scalar; caller is bhkConvexVerticesShape)
 // sub_1410ae1d0: scales an hkArray<hkVector4> (data +8, count +0x10) by a broadcast scalar and an hkArray<float>
-// (data +0x18, count +0x20) by the same scalar. Scalar arrives in xmm1.
+// of 16-byte plane equations (data +0x18, count +0x20), only the constant of each, by the same scalar. Scalar arrives in xmm1.
 // The offsets do not match bhkConvexTranslateShape's layout, so self stays char*.
 #include <xmmintrin.h>
 
@@ -27,24 +27,25 @@ struct Struct_1410ae1d0_self {
 static_assert(sizeof(Struct_1410ae1d0_self) == 0x28, "Struct_1410ae1d0_self layout");
 }
 
+namespace {
+// the two arrays scaled here: 16-byte vectors at +0x08 and 16-byte plane equations at +0x18
+struct Vector1410ae1d0 {
+    __m128 value;
+};
+struct Plane1410ae1d0 {
+    float normal[3];
+    float constant;  // 0C
+};
+}
+
+// body: MUDCRAB (unmapped/support/Owner10ae1d0.cpp)
 extern "C" void sub_1410ae1d0(Struct_1410ae1d0_self* self, float scale) {
-    int vertexCount = self->unk10;  // src: GUESS (medium)
-    if (vertexCount > 0) {
-        __m128 scaleVec = _mm_shuffle_ps(_mm_set_ss(scale), _mm_set_ss(scale), 0);  // src: GUESS (medium)
-        int i = 0;  // src: GUESS (high)
-        do {
-            __m128* vertex = (__m128*)(self->unk08)[(long long)i].unk00;  // src: GUESS (medium)
-            _mm_storeu_ps((float*)vertex, _mm_mul_ps(_mm_loadu_ps((float*)vertex), scaleVec));
-            ++i;
-        } while (i < self->unk10);
+    for (int i = 0; i < self->unk10; ++i) {
+        Vector1410ae1d0* vertices = (Vector1410ae1d0*)self->unk08;
+        vertices[i].value = _mm_mul_ps(vertices[i].value, _mm_set1_ps(scale));
     }
-    int floatCount = self->unk20;  // src: GUESS (medium)
-    if (floatCount > 0) {
-        int j = 0;  // src: GUESS (high)
-        do {
-            float* element = (float*)(&((unsigned int*)self->unk18)[(long long)j]);  // src: GUESS (medium)
-            *element = scale * *element;
-            ++j;
-        } while (j < self->unk20);
+    for (int i = 0; i < self->unk20; ++i) {
+        Plane1410ae1d0* planes = (Plane1410ae1d0*)self->unk18;
+        planes[i].constant = scale * planes[i].constant;
     }
 }

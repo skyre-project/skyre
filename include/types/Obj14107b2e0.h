@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct Obj14107b2e0 {
-    SKD_METHOD void* Destruct_14107b2e0(unsigned int flags); // sub_14107b2e0
+    __declspec(noinline) void* Destruct_14107b2e0(unsigned int flags) noexcept; // sub_14107b2e0
 };

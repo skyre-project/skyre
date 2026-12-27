@@ -12,6 +12,6 @@ struct BSPathManager {
     SKD_METHOD bool BuildPath(Struct_1408dc9d0* src /* src: GUESS (medium) */, Struct_1411f30e0* dst /* src: GUESS (medium) */, bool immediate /* src: GUESS (medium) */); // sub_1411f30e0
     __declspec(noinline) void Update(void* pool__p);              // sub_1411f3950
     SKD_METHOD void RequestPause();                     // sub_1411f39b0
-    SKD_METHOD __int64 CancelCurrentPathsAndPause();    // sub_1411f3c60
+    __declspec(noinline) void CancelCurrentPathsAndPause();    // sub_1411f3c60
     SKD_METHOD __int64 Release();                       // sub_1411f3000
 };

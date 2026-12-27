@@ -21,7 +21,7 @@ struct SkyrimScript___A0x0b1d96e2__ScriptMessageBoxCallback {
     void* vm;                                 // 18  // src: EXE +0x18 (old: unk18)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void SetBoolVariable(char value /* src: GUESS (low) */); // sub_140a1a4a0
+    __declspec(noinline) void SetBoolVariable(char value /* src: GUESS (low) */) noexcept; // sub_140a1a4a0
     SKD_METHOD SkyrimScript___A0x0b1d96e2__ScriptMessageBoxCallback* Destruct_140a1a600(char flags /* src: GUESS (high) */); // sub_140a1a600
 };
 

@@ -16,17 +16,14 @@ struct Dst;
 extern "C" void hkbHandlePointer_assign(void* dst, void* src);  // 140be24f0
 extern "C" void BSResource_DecRefAndRelease(void* p);  // 140bc8780
 
+// body: MUDCRAB (unmapped/support/FreeFunction_be6f10.cpp)
 extern "C" bool sub_140be6f10(_A0x3d37f7d5__BSResourceAssetLoader* self /* src: GUESS (low) */, Struct_140be6f10_slot* slot /* src: GUESS (medium) */) {
-    Struct_140be6f10* child = (Struct_140be6f10*)*(char**)&self->lastLoadedAsset;  // src: GUESS (medium)
-    bool hasChild = child != 0;  // src: GUESS (medium)
-    if (child) {
-        hkbHandlePointer_assign(slot, &child->unk08);
-        return hasChild;  // src: GUESS (low)
-    }
-    Struct_140bc6940* old = (Struct_140bc6940*)(slot->entry);  // src: GUESS (medium)
-    if (old) {
+    const bool found = *(char**)&self->lastLoadedAsset != 0;
+    if (found) {
+        hkbHandlePointer_assign(slot, &((Struct_140be6f10*)*(char**)&self->lastLoadedAsset)->unk08);
+    } else if (Struct_140bc6940* const old = (Struct_140bc6940*)slot->entry) {
         slot->entry = 0;
         BSResource_DecRefAndRelease(old);
     }
-    return hasChild;  // src: GUESS (low)
+    return found;
 }

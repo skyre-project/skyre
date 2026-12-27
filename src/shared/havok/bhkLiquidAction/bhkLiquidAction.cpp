@@ -699,21 +699,28 @@ bhkSerializable* bhkLiquidAction::GetOrCreateSerializable(bool* outWasEmpty /* s
     return this->serializable;
 }
 
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope1410beb10 {
+    unsigned int previous;
+    explicit AllocTagScope1410beb10(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~AllocTagScope1410beb10() { core1_tlsAllocTag = previous; }
+};
+}
+
 // sub_1410beb10  name: bhkLiquidAction::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 // sub_1410beb10: cloned from sub_1410c0570 (same instruction shape; address references re-pointed by shapeclone.py)
 // Under alloc-tag 0x31 scope: if flag set, free the object at +0x18 via the MemoryManager heap and clear it.
+// body: MUDCRAB (leaves/ScopedScrapFree.cpp)
 void bhkLiquidAction::KillCinfo(bool doFree /* src: GUESS (high) */) {
     SKD_FN(1410beb10);
-    TagScope_1410beb10 scope;
+    AllocTagScope1410beb10 tag(0x31);
     if (doFree) {
-        // +0x18 is the serializable pointer; kept as a raw 64-bit value to match the release call
-        u64 serializable = (u64)this->serializable;  // src: GUESS (medium)
+        void* serializable = this->serializable;
         if (serializable) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            // MemoryManager's ScrapHeap, released via ScrapHeap::Deallocate
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
-            heap->Deallocate(serializable);
+            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
+                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
+            MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Deallocate((unsigned long long)serializable);
             this->serializable = nullptr;
         }
     }
@@ -721,6 +728,7 @@ void bhkLiquidAction::KillCinfo(bool doFree /* src: GUESS (high) */) {
 
 // sub_1410becd0  name: bhkLiquidAction::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
 // Reads the object from a file and turns its four float settings around if the file has the other byte order.
+// body: MUDCRAB (unmapped/support/Obj10becd0.cpp)
 unsigned int* bhkLiquidAction::LoadBinary_1410becd0(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(1410becd0);
     struct LiquidSettings {
@@ -734,8 +742,10 @@ unsigned int* bhkLiquidAction::LoadBinary_1410becd0(NiStream* ctx /* src: GUESS 
         return (unsigned int*)unused;
     bool isNull;
     LiquidSettings* settings = (LiquidSettings*)CreateCinfo(&isNull);
-    for (unsigned int& value : settings->values)
-        value = _byteswap_ulong(value);
+    settings->values[0] = _byteswap_ulong(settings->values[0]);
+    settings->values[1] = _byteswap_ulong(settings->values[1]);
+    settings->values[2] = _byteswap_ulong(settings->values[2]);
+    settings->values[3] = _byteswap_ulong(settings->values[3]);
     return settings->unk00;
 }
 

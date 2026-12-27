@@ -123,7 +123,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__TetherFunctor::BindCartAndHorse(
 }
 
 // sub_140a51630  name: SkyrimScript::`anonymous namespace'::TetherFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
-SkyrimScript___A0xa72c052e__TetherFunctor* SkyrimScript___A0xa72c052e__TetherFunctor::Destruct_140a51630(char flags /* src: GUESS (low) */) {
+SkyrimScript___A0xa72c052e__TetherFunctor* SkyrimScript___A0xa72c052e__TetherFunctor::Destruct_140a51630(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(140a51630);
     Struct_140a51630_heldObj* heldObj = (Struct_140a51630_heldObj*)this->virtualMachine;  // src: GUESS (medium) held object at +0x18
     if (heldObj && _InterlockedExchangeAdd((volatile long*)&heldObj->unk08, -1) == 1)  // src: GUESS (medium) refcount at +8, last reference releases it

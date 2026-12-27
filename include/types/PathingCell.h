@@ -58,7 +58,7 @@ struct PathingCell : public BSPathingCell {
     SKD_METHOD PathingCell* Construct(const unsigned* key /* src: GUESS (high) */);           // sub_1404dff90
     SKD_METHOD __int64 Read_1404e00b0(BSPathingStreamRead* stream /* src: GUESS (high) */); // sub_1404e00b0
     SKD_METHOD char* GetParentSpace();                  // sub_1404e0230
-    SKD_METHOD long long GetSpace(void** a_out /* src: GUESS (high) */);           // sub_1404e03c0
+    __declspec(noinline) void GetSpace(void** a_out /* src: GUESS (high) */);           // sub_1404e03c0
     SKD_METHOD unsigned int IsInSameSpace(void** aspOtherCell /* name src: FO4_PDB */);           // sub_1404e0520
     SKD_METHOD PathingCell* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1404e0890
     SKD_METHOD TESObjectCELL* GetCell();                // sub_1404e0340

@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_1408ea750_ref) == 0x10, "Struct_1408ea750_ref layout
 extern "C" void* CombatPathDestinationLocation_SaveGame(CombatPathT* self, BGSSaveGameBuffer* buffer);  // 1408db8f0
 extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
 extern "C" void CombatPathDestinationLocation_LoadGame(CombatPathT* self, BGSLoadGameBuffer* loadBuffer);  // 1408db940
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 extern "C" void sub_1408f0eb0(void* self, BGSSaveGameBuffer* w);
 extern "C" void sub_1408f0c90(void* self, BGSLoadGameBuffer* r);
 extern "C" void* DAT_143254a80;
@@ -117,17 +117,41 @@ unsigned int CombatPathT_Standard_Location::ValidateTargetRef() {
     g.p = ref;
     return (unsigned int)(bool)(result);
 }
+#include "types/NiRefObject.h"
+extern "C" void CombatPath_dtor_d8c20(void* path) throw(...);  // 1408d8c20
+namespace {
+// the parts of a CombatPathT that its destructor releases: the path base and the reference to the request at 0x38
+struct CombatPathDtorBase {
+    unsigned char unk00[0x38];
+    ~CombatPathDtorBase() { CombatPath_dtor_d8c20(this); }
+};
+struct CombatPathRequestRef {
+    NiRefObject* object;
+    ~CombatPathRequestRef() {
+        NiRefObject* held = object;
+        if (held && _InterlockedExchangeAdd((volatile long*)&held->_refCount, -1) == 1)
+            ((PolymorphicObject*)held)->DeletingDtor(1);
+    }
+};
+struct StandardPathDtor : CombatPathDtorBase {
+    CombatPathRequestRef request;
+    ~StandardPathDtor() {
+        *(void**)this = CombatPathT_CombatPathRequestStandard_CombatPathDestinationLocation_vftable;
+        ((CombatPath*)this)->Stop();
+    }
+};
+// the class's operator delete
+inline void DeleteStandardPath(void* object) noexcept { operator_delete_sized(object, 0x68); }
+}
+
 // sub_1408ea7e0  name: CombatPathT<CombatPathRequestStandard,CombatPathDestinationLocation>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathT@VCombatPathRequestStandard@@VCombatPathDestinationLocation@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathT@VCombatPathRequestStandard@@VCombatPathDestinationLocation@@)
 // Scalar deleting dtor for CombatPathT<CombatPathRequestStandard,CombatPathDestinationLocation>; releases +0x38 refcounted ptr, optionally frees (size 0x68).
-char* CombatPathT_Standard_Location::Destruct_1408ea7e0(char freeMemory /* src: GUESS (high) */) {
+// body: MUDCRAB (leaves/RefPathDeletingDtor.cpp)
+char* CombatPathT_Standard_Location::Destruct_1408ea7e0(unsigned int flags /* src: GUESS (high) */) throw(...) {
     SKD_FN(1408ea7e0);
-    *(void**)this = CombatPathT_CombatPathRequestStandard_CombatPathDestinationLocation_vftable;
-    ((CombatPath*)this)->Stop();
-    {
-        RefRelease refGuard((char*)this);  // src: GUESS (medium) (releases +0x38 on scope exit)
-    }
-    ((CombatPath*)this)->Destruct(0, 0, 0);
-    if (freeMemory & 1)
-        operator_delete_sized(this, 0x68);
+    ((StandardPathDtor*)this)->~StandardPathDtor();
+    // bit 0 requests freeing the object itself
+    if (flags & 1)
+        DeleteStandardPath(this);
     return (char*)this;
 }

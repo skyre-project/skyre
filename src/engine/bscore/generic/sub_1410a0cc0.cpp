@@ -6,7 +6,7 @@ extern "C" void hkMemoryAllocator_dtor_aa700(void* a);  // 140aaa700
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" char DAT_141a8aba0[];
 
-extern "C" _A0x3dffdcb0__bhkLifoAllocator* sub_1410a0cc0(_A0x3dffdcb0__bhkLifoAllocator* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+extern "C" _A0x3dffdcb0__bhkLifoAllocator* sub_1410a0cc0(_A0x3dffdcb0__bhkLifoAllocator* self /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (medium) */) {
     *((void**)self) = bhkLifoAllocator_vftable;
     hkMemoryAllocator_dtor_aa700(self);  // src: GUESS (low)
     // deleting-dtor path: free the 8-byte object when both low flag bits are set

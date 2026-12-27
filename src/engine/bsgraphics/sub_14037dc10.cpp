@@ -9,14 +9,12 @@ extern "C" char DAT_1418431e0[];
 extern "C" char DAT_14184089c[];
 extern "C" char DAT_141840898[];
 
+// body: MUDCRAB (leaves/GlobalToggleHandler.cpp)
 extern "C" char sub_14037dc10() {
-    const char* stateText;  // src: GUESS (medium) holds the "ON"/"OFF" string for the printed state
-    stateText = str_OFF;
-    // flip the flag byte, then pick the label matching its new value
-    *(char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISTemporalAA) + 0x18) =
-        (*(char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISTemporalAA) + 0x18) == 0);
-    if (*(char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISTemporalAA) + 0x18))
-        stateText = str_ON;
-    ConsoleLog_PrintLine(g_pConsoleLog, str_TemporalAAIsNowS, (void*)stateText);
+    // flip the flag byte, then print the label matching its new value
+    *(bool*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISTemporalAA) + 0x18) =
+        !*(bool*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISTemporalAA) + 0x18);
+    ConsoleLog_PrintLine(g_pConsoleLog, str_TemporalAAIsNowS,
+        (void*)(*(bool*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISTemporalAA) + 0x18) ? str_ON : str_OFF));
     return 1;
 }

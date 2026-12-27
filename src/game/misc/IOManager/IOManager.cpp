@@ -254,17 +254,16 @@ char IOManager::AddTask(char* request /* src: GUESS (low) */) {
     SKD_FN(140fc6b30);
     int ioPriority = this->loadingQueuedPriority;  // src: GUESS (medium) (copy of loadingQueuedPriority)
     // Priority 6 is a sentinel; otherwise clear the request flag when the level is at or below it.
-    if (ioPriority != 6 && (int)(unsigned char)(*(unsigned int*)((Struct_140fc6b30_request*)request)->unk10 >> 16) <= ioPriority)
+    if (ioPriority != 6 && (int)(unsigned char)(*(long long*)((Struct_140fc6b30_request*)request)->unk10 >> 16) <= ioPriority)
         ((Struct_140fc6b30_request*)request)->unk12 = 0;
     ((IOTask*)request)->GenerateKey();
     while (((Struct_140fc6b30_request*)request)->unk0C != 6) {
         if (this->BSTaskManager::AddTask(request))
             break;
         // Take a unique ticket from the global counter and store it in the low 16 bits of the request's id field.
-        long old = _InterlockedExchangeAdd(&IOTask_iStaticCounter, 1);  // src: GUESS (medium) (counter value before the increment)
-        unsigned short ticket = old + 1;  // src: GUESS (medium) (sequence ticket)
+        long long ticket = (unsigned short)_InterlockedIncrement(&IOTask_iStaticCounter);  // src: GUESS (medium) (sequence ticket)
         *(unsigned long long*)((Struct_140fc6b30_request*)request)->unk10 =
-            (*(unsigned long long*)((Struct_140fc6b30_request*)request)->unk10 & 0xFFFFFFFFFFFF0000ULL) + ticket;
+            ticket + (*(unsigned long long*)((Struct_140fc6b30_request*)request)->unk10 & 0xFFFFFFFFFFFF0000ULL);
     }
     return 1;
 }

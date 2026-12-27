@@ -304,7 +304,7 @@ void BSMasterParticleSystem::SaveBinary(NiStream* stream) {
     long long status = ((long long (*)(void*, unsigned*, int, int*, int))outStream2->_writeFn)(outStream2, &count, 4, &itemSize, 1);  // src: GUESS (low)
     *(int*)&outStream2->_absoluteCurrentPos += (int)status;
     for (unsigned i = 0; i < count; i++)  // src: GUESS (high)
-        status = stream->SaveLinkID((NiObject*)(*(void**)((char*)this->particles.data + 8 * i)));
+        stream->SaveLinkID((NiObject*)(*(void**)((char*)this->particles.data + 8 * i)));
     return;  // src: GUESS (low)
 }
 

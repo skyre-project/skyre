@@ -911,22 +911,22 @@ bool TESTopic::CompareTopics(char* objA /* src: GUESS (low) */, void* objB__p, b
 
 // sub_1403f0080  name: TESTopic::KillSDM  // src: FO4_PDB (?KillSDM@TESTopic@@SAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 5.6)
 // static
-long long TESTopic::KillSDM() {
+void TESTopic::KillSDM() {
     SKD_FN(1403f0080);
     char* table_cursor = g_TESTopic_data_2;  // src: GUESS (medium) walks the 0x28-byte table entries
     s64 remaining = 0x67;  // src: GUESS (medium) entry count
-    long long result;  // src: GUESS (medium) last return value of sub_1415a743c
+// src: GUESS (medium) last return value of sub_1415a743c
     do {
         long long entry = *(long long*)table_cursor;  // src: GUESS (medium) per-entry pointer, skipped when null
         if (entry) {
             BSFixedString_Release((clib::BSFixedString*)entry);
-            result = ((long long (*)(long long, int))operator_delete_sized)(entry, 8);
+            ((void (*)(long long, int))operator_delete_sized)(entry, 8);
         }
         table_cursor += 0x28;
         --remaining;
     } while (remaining);
-    return result;
 }
+
 
 // sub_1403f0420  name: TESTopic::InsertTopicInfosAt  // src: FO4_PDB (?InsertTopicInfosAt@TESTopic@@AEAAXIAEAV?$BSScrapArray@PEAVTESTopicInfo@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 15.1, gap 7.9)
 void TESTopic::InsertTopicInfosAt(unsigned int keepCount /* src: GUESS (low) */, void* src__p) {

@@ -239,21 +239,19 @@ void NiMultiTargetTransformController::LoadBinary(NiStream* stream) {
 
 // sub_140f5d860  name: NiMultiTargetTransformController::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
 // sub_140f5d860: init call, indirect dispatch on a2[0x54] with adjust of its +8 counter, then loop calling a2 vslot 0x60 per entry of a1[0x50].
-long long NiMultiTargetTransformController::SaveBinary_140f5d860(NiStream* stream) {
+void NiMultiTargetTransformController::SaveBinary_140f5d860(NiStream* stream) {
     SKD_FN(140f5d860);
-    long long result;
     int v7 = 2;  // src: GUESS (low) passed by pointer as a count/flags argument
     NiInterpController_SaveBinary((char*)this, (void**)stream);
     // stream->oStr (0x2A0) is the output stream object used for the dispatch below
     NiBinaryStream* outStream = stream->oStr;  // src: GUESS (medium) oStr at 0x2A0
-    result = ((long long (*)(void*, void*, int, int*, int))outStream->_writeFn)(outStream, &this->numInterps, 2, &v7, 1);
+    long long result = ((long long (*)(void*, void*, int, int*, int))outStream->_writeFn)(outStream, &this->numInterps, 2, &v7, 1);
     // bump the stream's +8 counter by the value returned above
     *(int*)&outStream->_absoluteCurrentPos += (int)result;
     for (unsigned short i = 0; i < this->numInterps; ++i) {
         void** arr = (void**)this->targets;
-        result = stream->SaveLinkID((NiObject*)(arr[i]));
+        stream->SaveLinkID((NiObject*)(arr[i]));
     }
-    return result;
 }
 
 // sub_140f5d900  name: NiMultiTargetTransformController::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)

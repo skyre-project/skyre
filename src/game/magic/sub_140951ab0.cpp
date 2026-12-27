@@ -3,36 +3,51 @@
 #include "types/_nested.h"
 #include "skd_ints.h"
 
-extern "C" bool sub_140951ab0(clib::BSTArray<void>* self /* src: GUESS (medium) */, u64* key /* src: GUESS (medium) */) {
-    int entryCount = self->size;  // src: GUESS (high)
-    unsigned char hit = 0;  // src: GUESS (medium)
-    int lowIdx = 0;  // src: GUESS (medium)
-    unsigned int matchIdx = 0xFFFFFFFFu;  // src: GUESS (medium)
-    int highIdx;  // src: GUESS (medium)
-    if (entryCount == 0) goto lbl11;
-    highIdx = entryCount - 1;
-    if (highIdx < 0) goto lbl11;
-    while (matchIdx == 0xFFFFFFFFu) {
-        unsigned int midIdx = lowIdx + ((highIdx - lowIdx) >> 1);  // src: GUESS (medium)
-        unsigned long long midKey = ((unsigned long long*)self->data)[(unsigned long long)midIdx];  // src: GUESS (medium)
-        if (*key > midKey) {
-            lowIdx = (int)midIdx + 1;
-        } else if (*key >= midKey) {
-            matchIdx = midIdx;
-            hit = 1;
-        } else {
-            highIdx = (int)midIdx - 1;
-        }
-        if (lowIdx > highIdx) {
-            if (matchIdx != 0xFFFFFFFFu) goto fin;
-            goto lbl11;
-        }
+namespace {
+// the array read as a sorted array of 8-byte keys
+struct SortedKeys_951ab0 {
+    const unsigned long long* items;
+    unsigned long long unk08;
+    unsigned int count;
+
+    static int Order(const unsigned long long& left, const unsigned long long& right) {
+        return left > right ? 1 : (left < right ? -1 : 0);
     }
-    goto fin;
-lbl11:
-    matchIdx = lowIdx;
-fin: {
-    unsigned int resultIdx = hit ? matchIdx : 0xFFFFFFFFu;  // src: GUESS (medium)
-    return resultIdx != 0xFFFFFFFFu;
+    // binary search; index is the match, or where the key would go
+    bool Find(const unsigned long long& key, unsigned int& index) const {
+        bool found = false;
+        int low = 0;
+        unsigned int at = 0xFFFFFFFF;
+        if (count == 0) {
+            at = low;
+        } else {
+            int high = (int)count - 1;
+            while (low <= high && at == 0xFFFFFFFF) {
+                const unsigned int middle = low + ((high - low) >> 1);
+                const int order = Order(key, items[middle]);
+                if (order < 0) {
+                    high = middle - 1;
+                } else if (order == 0) {
+                    at = middle;
+                    found = true;
+                } else {
+                    low = middle + 1;
+                }
+            }
+            if (at == 0xFFFFFFFF)
+                at = low;
+        }
+        index = at;
+        return found;
+    }
+    unsigned int IndexOf(const unsigned long long& key) const {
+        unsigned int index;
+        return Find(key, index) ? index : 0xFFFFFFFF;
+    }
+};
 }
+
+// body: MUDCRAB (unmapped/support/SortedPointerArray951ab0.cpp)
+extern "C" bool sub_140951ab0(clib::BSTArray<void>* self /* src: GUESS (medium) */, u64* key /* src: GUESS (medium) */) {
+    return ((const SortedKeys_951ab0*)self)->IndexOf(*key) != 0xFFFFFFFF;
 }

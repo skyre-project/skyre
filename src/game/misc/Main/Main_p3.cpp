@@ -428,7 +428,7 @@ extern "C" void sub_1402cb780(void);
 extern "C" void AttachMapManager_KillSDM(void);  // 1402dd510
 extern "C" void sub_1403969d0();
 extern "C" void BGSRefAlias_KillSDM();  // 14039f970
-extern "C" long long TESTopic_KillSDM();  // 1403f0080
+extern "C" void TESTopic_KillSDM();  // 1403f0080
 extern "C" void TESTopicInfo_KillSDM(void);  // 1403f1380
 extern "C" void sub_1403fd7e0();
 extern "C" void* sub_1403ff440();
@@ -1143,7 +1143,7 @@ extern "C" void BSCullingProcess_Reset(char* a1);  // 140fee050
 extern "C" void PostUIMessage(void* a1, int a2, int a3);  // 14116ec00
 extern "C" unsigned int sub_1411b4780(char* a1);
 extern "C" bool sub_1411f3b30(char** a1);
-extern "C" __int64 BSPathManager_CancelCurrentPathsAndPause(unsigned __int64* a1);  // 1411f3c60
+extern "C" void BSPathManager_CancelCurrentPathsAndPause(unsigned __int64* a1);  // 1411f3c60
 extern "C" unsigned MovementNavmeshBoundsManager_RemoveAllPendingOperations(char* a1);  // 141212860
 extern "C" bool BSSystemUtility_CallVirtualSlot8(void*** a);  // 1415993d0
 // 1415993d0

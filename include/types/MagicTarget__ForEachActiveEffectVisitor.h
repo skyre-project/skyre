@@ -36,7 +36,7 @@ struct MagicTarget__ForEachActiveEffectVisitor {
     SKD_METHOD void** Destruct_140955ba0();             // sub_140955ba0
     SKD_METHOD void** ForEachActiveEffectVisitor();     // sub_1409ecf30
     SKD_METHOD _A0x9a252de4__DispelBoundItemEffects* Destruct_1405d46c0(char flags /* src: GUESS (high) bit 0 selects delete */); // sub_1405d46c0
-    SKD_METHOD MagicMenuAddActiveEffectVisitor* Destruct_1409566e0(char flags /* src: GUESS (medium) */); // sub_1409566e0
+    __declspec(noinline) MagicMenuAddActiveEffectVisitor* Destruct_1409566e0(unsigned int flags /* src: GUESS (medium) */); // sub_1409566e0
 };
 
 static_assert(sizeof(MagicTarget__ForEachActiveEffectVisitor) == 0x8, "MagicTarget__ForEachActiveEffectVisitor layout");

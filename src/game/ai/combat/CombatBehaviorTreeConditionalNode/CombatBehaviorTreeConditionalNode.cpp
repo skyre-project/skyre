@@ -355,18 +355,40 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDt
     return this;
 }
 
+namespace {
+// the entry of the behaviour thread's data stack that holds the context a condition node reads
+struct BehaviorContextRef {
+    unsigned long long* base;
+    unsigned int offset;
+};
+struct BehaviorThreadData {
+    unsigned char unk00[0x128];
+    BehaviorContextRef context;
+};
+// conditional node: the condition and whether a false result marks the thread
+struct ConditionNodeFields {
+    unsigned char unk00[0x28];
+    bool (*condition)(unsigned long long context);
+    bool markOnFail;
+};
+}
+extern "C" __declspec(thread) BehaviorThreadData* g_tls6a0;
+
 // sub_140878f10  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireWeapon,bool (__cdecl CombatBehaviorContextAcquireWeapon::*)(void)const __ptr64> > >::Enter  // src: GUESS (confidence: high) (by vtable slot: slot 0x2 of CombatBehaviorTreeNode; 120 of 120 other sourced functions in this slot have the name)
+// body: MUDCRAB (unmapped/support/Function_878f10.cpp)
 void CombatBehaviorTreeConditionalNode::Update_140878f10(Struct_140878f10* thread /* src: GUESS (medium) */) {
     SKD_FN(140878f10);
-    char* teb = (char*)__readgsqword(0x58);  // src: GUESS (medium) (TEB from gs:[0x58])
-    Struct_140878f10_threadBlock* threadBlock = (Struct_140878f10_threadBlock*)*(char**)(teb + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (per-thread slot)
-    TV slot = *(TV*)((Struct_140878f10_unk6A0*)threadBlock->unk6A0)->unk128;  // src: GUESS (medium) (indirect slot record)
-    __int64 predArg = slot.p ? *(__int64*)slot.p + slot.off : 0;  // src: GUESS (low) (argument for predicate)
-    if ((*(FunctionPointer<unsigned char(__int64)>*)((Struct_140878f10_this*)this)->unk28)(predArg))
-        return CombatBehaviorThread_Descend((char*)thread, 0);  // predicate passed: handler result is returned
-    if (((char*)this)[0x30])
+    BehaviorContextRef ref = g_tls6a0->context;
+    unsigned long long context = ref.base ? (*ref.base + ref.offset) : 0;
+    ConditionNodeFields* node = (ConditionNodeFields*)this;
+    if (node->condition(context)) {
+        CombatBehaviorThread_Descend((char*)thread, 0);
+        return;
+    }
+    if (node->markOnFail) {
         thread->unk148 = 1;
-    return CombatBehaviorThread_Ascend((char*)thread);  // CombatBehaviorThread::Ascend
+    }
+    CombatBehaviorThread_Ascend((char*)thread);
 }
 
 // sub_140879650  name: CombatBehaviorTreeConditionalNode<...>::GetType  // src: COMMONLIB (vtable slot 0x9 of vtbl_1419582c8: const BSFixedString& GetType() override, CombatBehaviorTreeNode.h)
@@ -400,25 +422,23 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDt
     return this;
 }
 
+extern "C" __declspec(thread) BehaviorThreadData* g_tls6a0;
+
 // sub_14087c7e0  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,bool (__cdecl CombatBehaviorEquipContext::*)(void)const __ptr64> > >::Enter  // src: FO4_PDB (CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,bool (__cdecl CombatBehaviorEquipContext::*)(void)const __ptr64> > >::Enter, vtable sim 0.78)
 // sub_14087c7e0: TLS-keyed predicate dispatch; tail-calls sub_140872ff0 or sets flag and tail-calls sub_140872fa0 (CombatBehaviorThread::Ascend).
+// body: MUDCRAB (unmapped/support/Function_87c7e0.cpp)
 void CombatBehaviorTreeConditionalNode::Enter(Struct_14087c7e0* apThread /* name src: FO4_PDB */) {
     SKD_FN(14087c7e0);
-    char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium) TLS block pointer
-    unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium) TLS index
-    Struct_140878f10_threadBlock* threadBlock = (Struct_140878f10_threadBlock*)((char**)tlsBase)[(uint64_t)tlsSlot];  // src: GUESS (medium)
-    Struct_14087c7e0_owner* owner = (Struct_14087c7e0_owner*)threadBlock->unk6A0;  // src: GUESS (low)
-    Struct_14087c7e0_list* list = owner->unk128;  // src: GUESS (low)
-    unsigned int count = owner->unk130;  // src: GUESS (low)
-    Opaque_14087c7e0_subject* subject = (Opaque_14087c7e0_subject*)(list ? ((char*)list->unk00 + count) : 0);  // src: GUESS (low)
-    PredFn pred = *(PredFn*)((Struct_14087c7e0_this*)this)->unk28;  // src: GUESS (medium) predicate callback
-    if (pred((char*)subject)) {
+    BehaviorContextRef ref = g_tls6a0->context;
+    unsigned long long context = ref.base ? (*ref.base + ref.offset) : 0;
+    ConditionNodeFields* node = (ConditionNodeFields*)this;
+    if (node->condition(context)) {
         CombatBehaviorThread_Descend((char*)apThread, 0);
         return;
     }
-    // Flag set when the node's second field is nonzero; then fall through to Ascend.
-    if (*((char*)((Struct_14087c7e0_this*)this)->unk30))
+    if (node->markOnFail) {
         apThread->status = 1;
+    }
     CombatBehaviorThread_Ascend((char*)apThread);
 }
 
@@ -455,30 +475,23 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDt
     return this;
 }
 
+extern "C" __declspec(thread) BehaviorThreadData* g_tls6a0;
+
 // sub_14087f230  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextDodgeThreat,bool (__cdecl CombatBehaviorContextDodgeThreat::*)(void) __ptr64> > >::Enter  // src: GUESS (confidence: high) (by vtable slot: slot 0x2 of CombatBehaviorTreeNode; 120 of 120 other sourced functions in this slot have the name)
 // sub_14087f230: TLS-record-driven dispatch; calls vfunc predicate at a1+0x28, then tail-calls sub_140872ff0 or sub_140872fa0.
+// body: MUDCRAB (unmapped/support/Function_87f230.cpp)
 void CombatBehaviorTreeConditionalNode::Evaluate_14087f230(Struct_14087f230* combatData /* src: GUESS (low) */) {
     SKD_FN(14087f230);
-    union {
-        __m128i x;
-        struct {
-            char* base;
-            unsigned int offset;
-        } s;  // src: GUESS (medium) base pointer and byte offset
-    } slot;  // src: GUESS (medium) 16-byte TLS-record load
-    ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) per-thread data block
-    slot.x = _mm_loadu_si128((const __m128i*)&((Struct_14087f230_unk6A0*)tlsBlock[g_tls_index]->unk6A0)->unk128[0]);
-    char* predicateArg;  // src: GUESS (medium) resolved pointer passed to the predicate
-    if (slot.s.base)
-        predicateArg = (char*)((uintptr_t)slot.s.offset + *(uintptr_t*)slot.s.base);
-    else
-        predicateArg = 0;
-    if ((*(FunctionPointer<unsigned char(char*)>*)((Struct_140878f10_this*)this)->unk28)(predicateArg)) {
+    BehaviorContextRef ref = g_tls6a0->context;
+    unsigned long long context = ref.base ? (*ref.base + ref.offset) : 0;
+    ConditionNodeFields* node = (ConditionNodeFields*)this;
+    if (node->condition(context)) {
         CombatBehaviorThread_Descend((char*)combatData, 0);
         return;
     }
-    if (((Struct_14087f230_this*)this)->unk30)
+    if (node->markOnFail) {
         combatData->unk148 = 1;
+    }
     CombatBehaviorThread_Ascend((char*)combatData);
 }
 
@@ -538,29 +551,24 @@ void CombatBehaviorTreeConditionalNode::Enter(Struct_140889130* owner /* src: GU
     return CombatBehaviorThread_Ascend((char*)owner);
 }
 
+extern "C" __declspec(thread) BehaviorThreadData* g_tls6a0;
+
 // sub_140889180  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCloseMovement,bool (__cdecl CombatBehaviorContextCloseMovement::*)(void)const __ptr64> > >::Enter  // src: FO4_PDB (CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCloseMovement,bool (__cdecl CombatBehaviorContextCloseMovement::*)(void)const __ptr64> > >::Enter, vtable sim 0.78)
 // Dispatches on a TLS-held record predicate at a1+0x28: tail-calls sub_140872ff0 or flags a2 and tail-calls sub_140872fa0.
+// body: MUDCRAB (unmapped/support/Function_889180.cpp)
 void CombatBehaviorTreeConditionalNode::Enter(Struct_140889180* apThread /* name src: FO4_PDB */) {
     SKD_FN(140889180);
-    union {
-        __m128i x;
-        struct {
-            char* p;
-            unsigned int off;
-        } s;
-    } v;
-    // per-thread block, indexed by the TLS slot in DAT_14369a278
-    Struct_140878f10_threadBlock* tls_block /* src: GUESS (medium) */ = (Struct_140878f10_threadBlock*)((char**)__readgsqword(0x58))[g_tls_index];
-    v.x = _mm_loadu_si128((__m128i*)((Struct_140878f10_unk6A0*)tls_block->unk6A0)->unk128);
-    char* pred_arg /* src: GUESS (medium) */ = 0;
-    if (v.s.p)
-        pred_arg = *(char**)v.s.p + v.s.off;
-    if ((*(FunctionPointer<bool(char*)>*)((Struct_140878f10_this*)this)->unk28)(pred_arg))
-        return CombatBehaviorThread_Descend((char*)apThread, nullptr);
-    // node flag at +0x30 selects the flagged path on the thread
-    if (((Struct_14087f230_this*)this)->unk30)
+    BehaviorContextRef ref = g_tls6a0->context;
+    unsigned long long context = ref.base ? (*ref.base + ref.offset) : 0;
+    ConditionNodeFields* node = (ConditionNodeFields*)this;
+    if (node->condition(context)) {
+        CombatBehaviorThread_Descend((char*)apThread, 0);
+        return;
+    }
+    if (node->markOnFail) {
         apThread->status = 1;
-    return CombatBehaviorThread_Ascend((char*)apThread);
+    }
+    CombatBehaviorThread_Ascend((char*)apThread);
 }
 
 // sub_14088ad60  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (__cdecl*)(float),CombatBehaviorExpression<CombatBehaviorFunc<float (__cdecl*)(void)> > > > >::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6A_NM@ZV?$CombatBehaviorExpression@V?$CombatBehaviorFunc@P6AMXZ@@@@@@@@@@UBEABVBSFixedString@@XZ, pair by vtable; it stands only in the vtables of this class and of those that derive from it; CommonLib: CombatBehaviorTreeConditionalNode<...>::GetType)
@@ -615,21 +623,22 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDt
     return this;
 }
 
+extern "C" __declspec(thread) BehaviorThreadData* g_tls6a0;
+
 // sub_14089ce80  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextFlankingMovement,bool (__cdecl CombatBehaviorContextFlankingMovement::*)(void)const __ptr64> > >::Enter  // src: FO4_PDB (CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextFlankingMovement,bool (__cdecl CombatBehaviorContextFlankingMovement::*)(void)const __ptr64> > >::Enter, vtable sim 0.78)
+// body: MUDCRAB (unmapped/support/Function_89ce80.cpp)
 void CombatBehaviorTreeConditionalNode::Enter(Struct_14089ce80* apThread /* name src: FO4_PDB */) {
     SKD_FN(14089ce80);
-    Struct_140878f10_threadBlock* threadLocal = (Struct_140878f10_threadBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-    Struct_14089ce80_blk* blk = (Struct_14089ce80_blk*)threadLocal->unk6A0;  // src: GUESS (low)
-    __m128i v = _mm_loadu_si128((const __m128i*)&blk->unk128);  // src: GUESS (low)
-    Struct_14087c7e0_list* lo = (Struct_14087c7e0_list*)_mm_cvtsi128_si64(v);  // src: GUESS (low)
-    unsigned int hi = *((unsigned int*)&v + 2);  // src: GUESS (low)
-    char* arg = lo ? ((char*)lo->unk00 + hi) : (char*)0;  // src: GUESS (low)
-    if ((*(FunctionPointer<unsigned char(char*)>*)((Struct_14089ce80_this*)this)->unk28)(arg)) {
-        CombatBehaviorThread_Descend((char*)apThread, nullptr);
+    BehaviorContextRef ref = g_tls6a0->context;
+    unsigned long long context = ref.base ? (*ref.base + ref.offset) : 0;
+    ConditionNodeFields* node = (ConditionNodeFields*)this;
+    if (node->condition(context)) {
+        CombatBehaviorThread_Descend((char*)apThread, 0);
         return;
     }
-    if (((Struct_14089ce80_this*)this)->unk30)
+    if (node->markOnFail) {
         apThread->status = 1;
+    }
     CombatBehaviorThread_Ascend((char*)apThread);
 }
 
@@ -643,29 +652,23 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDt
     return this;
 }
 
+extern "C" __declspec(thread) BehaviorThreadData* g_tls6a0;
+
 // sub_1408a6fe0  name: CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextFlee,bool (__cdecl CombatBehaviorContextFlee::*)(void)const __ptr64> > >::Enter  // src: FO4_PDB (CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextFlee,bool (__cdecl CombatBehaviorContextFlee::*)(void)const __ptr64> > >::Enter, vtable sim 0.78)
 // sub_1408a6fe0: TLS-ref predicate dispatch; tail-calls sub_140872ff0 or sub_140872fa0 on a2.
+// body: MUDCRAB (unmapped/support/Function_8a6fe0.cpp)
 void CombatBehaviorTreeConditionalNode::Enter(Struct_1408a6fe0* apThread /* name src: FO4_PDB */) {
     SKD_FN(1408a6fe0);
-    unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium)
-    Opaque_1408a6fe0_tls* tls = (Opaque_1408a6fe0_tls*)__readgsqword(0x58);  // src: GUESS (medium) TLS block base
-    Struct_140878f10_threadBlock* tlsBlock = (Struct_140878f10_threadBlock*)((char**)tls)[tlsSlot];  // src: GUESS (medium)
-    Struct_140878f10_unk6A0* playerState = (Struct_140878f10_unk6A0*)tlsBlock->unk6A0;  // src: GUESS (low)
-    Ref16 ref = *(Ref16*)playerState->unk128;  // src: GUESS (low)
-    Opaque_1408a6fe0_refObj* refObj;  // src: GUESS (low)
-    if (ref.p)
-        refObj = (Opaque_1408a6fe0_refObj*)((*(char**)ref.p) + ref.off);
-    else
-        refObj = 0;
-    // this+0x28 is a predicate callback taking the ref object
-    if ((*(FunctionPointer<unsigned char(void*)>*)((Struct_140878f10_this*)this)->unk28)(refObj)) {
+    BehaviorContextRef ref = g_tls6a0->context;
+    unsigned long long context = ref.base ? (*ref.base + ref.offset) : 0;
+    ConditionNodeFields* node = (ConditionNodeFields*)this;
+    if (node->condition(context)) {
         CombatBehaviorThread_Descend((char*)apThread, 0);
         return;
     }
-    // this+0x30 flag selects the fallback state
-    if (((Struct_14087f230_this*)this)->unk30)
+    if (node->markOnFail) {
         apThread->status = 1;
-    // falls through to CombatBehaviorThread::Ascend
+    }
     CombatBehaviorThread_Ascend((char*)apThread);
 }
 

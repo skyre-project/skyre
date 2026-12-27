@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_1410bd440_record) == 0x48, "Struct_1410bd440_record 
 }
 extern "C" char DAT_141a90900[];
 extern "C" int DAT_143338a58;
-extern "C" __int64 bhkBinaryAction_dtor_eda80(bhkBinaryAction* p);  // 1410eda80
+extern "C" __int64 bhkBinaryAction_dtor_eda80(bhkBinaryAction* p) throw(...);  // 1410eda80
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" volatile int DAT_14369ac98;
@@ -293,9 +293,9 @@ void bhkDashpotAction::KillCinfo(bool flag /* src: GUESS (medium) */) {
 }
 
 // sub_1410bd6d0  name: bhkDashpotAction::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
-long long bhkDashpotAction::SwapEndian(NiStream* ctx /* src: GUESS (low) */) {
+void bhkDashpotAction::SwapEndian(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(1410bd6d0);
-    long long ret = bhkBinaryAction_LoadBinary(this, ctx);  // src: GUESS (medium)
+    bhkBinaryAction_LoadBinary(this, ctx);  // src: GUESS (medium)
     // ctx[0x20d] is a flag byte; the swap path runs only when it is not 1
     if (((char*)ctx)[0x20d] != 1) {
         char blockInfo;  // src: GUESS (low) out-param for Unk_2F
@@ -309,11 +309,8 @@ long long bhkDashpotAction::SwapEndian(NiStream* ctx /* src: GUESS (low) */) {
         block[14] = _byteswap_ulong(block[14]);
         block[15] = _byteswap_ulong(block[15]);
         block[16] = _byteswap_ulong(block[16]);
-        unsigned int lastWord = _byteswap_ulong(block[17]);  // src: GUESS (low)
-        block[17] = lastWord;
-        ret = lastWord;
+        block[17] = _byteswap_ulong(block[17]);  // src: GUESS (low)
     }
-    return ret;  // src: GUESS (low)
 }
 
 // sub_1410bd770  name: bhkDashpotAction::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
@@ -357,15 +354,27 @@ long long bhkDashpotAction::ConvertEndianness(NiStream* ctx /* src: GUESS (low) 
     return result;
 }
 
+namespace {
+// the base class part, destroyed after the class's own teardown
+struct Base10bda50 {
+    ~Base10bda50() { bhkBinaryAction_dtor_eda80((bhkBinaryAction*)this); }
+};
+struct Object10bda50 : Base10bda50 {
+    ~Object10bda50() {
+        // vptr is reset to this class's vtable before the base dtor runs
+        (*(void**)this) = bhkDashpotAction_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --g_bhkDashpotAction_count;
+    }
+};
+}
+
 // sub_1410bda50  name: bhkDashpotAction::~bhkDashpotAction  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkDashpotAction, by order between named slots)
 // sub_1410bda50: bhkDashpotAction scalar deleting destructor (vptr store, base dtor, instance count--, optional free of 0x20 bytes).
-bhkDashpotAction* bhkDashpotAction::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/BhkDashpotAction_10bda50.cpp)
+bhkDashpotAction* bhkDashpotAction::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410bda50);
-    // vptr is reset to this class's vtable before the base dtor runs
-    (*(void**)this) = bhkDashpotAction_vftable;
-    this->bhkSerializable::Kill();
-    --g_bhkDashpotAction_count;
-    bhkBinaryAction_dtor_eda80(this);
+    ((Object10bda50*)this)->~Object10bda50();
     // bit 0 of flags requests freeing the object (scalar deleting dtor)
     if (flags & 1)
         operator_delete_sized(this, 0x20);
@@ -426,29 +435,36 @@ bhkDashpotAction* bhkDashpotAction::Create_1410bd1d0() {
     return obj;
 }
 
+#include "game_heap_new.h"
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope1410bd910 {
+    unsigned int previous;
+    explicit AllocTagScope1410bd910(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~AllocTagScope1410bd910() { core1_tlsAllocTag = previous; }
+};
+struct New1410bd910 : GameHeapObject {
+    char bytes[0x20];
+    New1410bd910() {
+        bhkDashpotAction* self = (bhkDashpotAction*)this;
+        self->Construct();
+        self->serializable = 0;
+        *(void**)self = bhkAction_vftable;
+        ++bhkAction_iCount;
+        *(void**)self = bhkBinaryAction_vftable;
+        ++g_bhkAngularDashpotAction_ctor_count;
+        *(void**)self = bhkDashpotAction_vftable;
+        ++g_bhkDashpotAction_count;
+    }
+};
+}
+
 // sub_1410bd910  name: bhkDashpotAction::Create  // src: GUESS (confidence: medium) (allocates 0x20 bytes via MemoryManager, runs bhkRefObject ctor, sets vtable, returns object or null)
 // sub_1410bd910: allocate and construct bhkDashpotAction (0x20 bytes) under TLS tag 0x31; returns object or null.
 // static
+// body: MUDCRAB (leaves/EhContextCreateDerived6.cpp)
 bhkDashpotAction* bhkDashpotAction::Create_1410bd910() {
     SKD_FN(1410bd910);
-    unsigned tlsIndex = (*(int*)&g_tls_index);  // src: GUESS (medium) (TLS slot index global)
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium) (per-thread TLS block)
-    int* tagSlot = (int*)&tlsBase->allocTag;  // src: GUESS (medium) (thread tag field at +0x768)
-    TagScope_1410bd910 tagGuard(tagSlot);  // src: GUESS (medium) (restores previous tag on scope exit)
-    if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-    bhkDashpotAction* memory = (bhkDashpotAction*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) (raw 0x20-byte allocation)
-    bhkDashpotAction* obj = memory;  // src: GUESS (medium) (object constructed in place)
-    if (memory) {
-        obj->Construct();
-        obj->serializable = nullptr;
-        (*(void**)obj) = bhkAction_vftable;
-        ++bhkAction_iCount;
-        (*(void**)obj) = bhkBinaryAction_vftable;
-        ++g_bhkAngularDashpotAction_ctor_count;
-        (*(void**)obj) = bhkDashpotAction_vftable;
-        ++g_bhkDashpotAction_count;
-        return obj;
-    }
-    return nullptr;
+    AllocTagScope1410bd910 tag(0x31);
+    return (bhkDashpotAction*)(new New1410bd910);
 }

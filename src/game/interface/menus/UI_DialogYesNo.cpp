@@ -35,6 +35,7 @@ void UI_DialogYesNo::Destruct() {
 
 // sub_1415e85a0  name: UI_DialogYesNo::UI_DialogYesNo  // src: GUESS (confidence: high) (calls base ctor, sets vtable, zeroes fields, returns this; the constructor shape)
 // sub_1415e85a0: UI_DialogYesNo constructor; calls base ctor, sets vtable, zeroes fields, sets +0x50 = 7, returns this.
+// body: MUDCRAB (skyrim/interface/UI_DialogYesNo_15e85a0.cpp)
 UI_DialogYesNo* UI_DialogYesNo::Construct() {
     SKD_FN(1415e85a0);
     UI_DialogYesNo* self /* src: GUESS (high) */ = this;
@@ -45,7 +46,8 @@ UI_DialogYesNo* UI_DialogYesNo::Construct() {
     self->unkB8 = 0;
     self->unkC0 = 0;
     self->unk100 = 0;
-    self->unk140 = 0;
+    ((float*)&self->unk140)[0] = 0.0f;
+    ((float*)&self->unk140)[1] = 0.0f;
     self->unk50 = 7;
     return self;
 }

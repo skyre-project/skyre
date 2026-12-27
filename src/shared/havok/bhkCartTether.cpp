@@ -252,59 +252,69 @@ struct bhkCartTether_1403f83c0 : bhkCartTetherBase {
 
 }
 
-// sub_1403f7bf0  name: bhkCartTether::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
-// Allocates a bhkCartTether (0x38) into a hash-table slot of a1 and wires its shared-ptr pair from a1/a2; returns it.
-bhkCartTether* bhkCartTether::CreateClone(NiCloningProcess* table /* src: GUESS (medium) */) {
-    SKD_FN(1403f7bf0);
-    TagScope tag((int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768));
-
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-
-    bhkCartTether* alloc = (bhkCartTether*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
-    bhkCartTether* tether = alloc;  // src: GUESS (medium)
-    unsigned long long hashKey = (unsigned long long)alloc;  // src: GUESS (low)
-    if (alloc) {
-        alloc->Construct_14106add0();
+#include "game_heap_new.h"
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope1403f7bf0 {
+    unsigned int previous;
+    explicit AllocTagScope1403f7bf0(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~AllocTagScope1403f7bf0() { core1_tlsAllocTag = previous; }
+};
+struct New1403f7bf0 : GameHeapObject {
+    char bytes[0x38];
+    New1403f7bf0() {
+        bhkCartTether* tether = (bhkCartTether*)this;
+        tether->Construct_14106add0();
         *(void**)tether = bhkCartTether_vftable;
         tether->node = 0;
-    } else {
-        tether = 0;
     }
+};
+// finds the clone of an object in the cloning process' clone map
+inline bool FindClone1403f7bf0(NiCloningProcess* table, void* key, void*& result) {
+    unsigned int hash;
+    BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
+    char* entries = (char*)table->cloneMap.entries;
+    if (!entries)
+        return false;
+    Struct_1403f7bf0_node* entry = (Struct_1403f7bf0_node*)(entries + (unsigned long long)((table->cloneMap.capacity - 1) & hash) * 0x18);
+    if (entry->unk10) {
+        do {
+            if (entry->unk00 == (unsigned long long)key) {
+                result = (void*)entry->unk08;
+                return true;
+            }
+            entry = (Struct_1403f7bf0_node*)entry->unk10;
+        } while ((void*)entry != (void*)table->cloneMap.sentinel);
+    }
+    return false;
+}
+}
 
-    bhkNiCollisionObject_CloneBodyReference_Thunk_5cd50((char*)this, (char*)tether, (char*)table);  // src: GUESS (low)
-
-    char* sharedObj = (char*)this->node;  // src: GUESS (medium)
-    if (sharedObj) {
-        BSCRC32_CRC_8Bytes((unsigned*)&hashKey, (unsigned long long)sharedObj);
-        char* bucketArr = (char*)table->cloneMap.entries;  // src: GUESS (low)
-        if (bucketArr) {
-            unsigned bucketIdx = (table->cloneMap.capacity - 1) & (unsigned)hashKey;  // src: GUESS (low)
-            Struct_1403f7bf0_node* node = (Struct_1403f7bf0_node*)(bucketArr + (unsigned long long)bucketIdx * 0x18);  // src: GUESS (low)
-            for (bool atEnd = node->unk10 == 0; !atEnd; atEnd = ((unsigned long long*)node == (unsigned long long*)table->cloneMap.sentinel)) {
-                if (node->unk00 == (unsigned long long)sharedObj) {
-                    volatile int* ctrl = (volatile int*)node->unk08;  // src: GUESS (low)
-                    char* obj = (char*)this->node;
-                    long long rttiA = ((long long (*)(char*))(*(NiAVObject_vtbl**)obj)->GetRTTI)(obj);  // src: GUESS (low)
-                    if (rttiA == (*(long long (**)(volatile int*))(*(char**)ctrl + 0x10))(ctrl)) {
-                        NiRefObject* oldCtrl = (NiRefObject*)tether->node;  // src: GUESS (medium)
-                        if ((volatile int*)oldCtrl != ctrl) {
-                            _InterlockedIncrement((volatile long*)(ctrl + 2));
-                            tether->node = (void*)ctrl;
-                            if (oldCtrl) {
-                                if (_InterlockedExchangeAdd((volatile long*)&oldCtrl->_refCount, -1) == 1)
-                                    oldCtrl->DeleteThis();
-                            }
-                        }
-                    }
-                    break;
-                }
-                node = (Struct_1403f7bf0_node*)node->unk10;
+// sub_1403f7bf0  name: bhkCartTether::CreateClone  // src: LE_MAP (by vtable slot, confidence: high: slot 0x17 of NiObject; 214 of 214 other sourced functions in this slot have the name)
+// Allocates a bhkCartTether (0x38) into a hash-table slot of a1 and wires its shared-ptr pair from a1/a2; returns it.
+// body: MUDCRAB (unmapped/support/bhkCartTether_3f7bf0.cpp)
+bhkCartTether* bhkCartTether::CreateClone(NiCloningProcess* table /* src: GUESS (medium) */) {
+    SKD_FN(1403f7bf0);
+    AllocTagScope1403f7bf0 tag(0x45);
+    bhkCartTether* tether = (bhkCartTether*)(new New1403f7bf0);
+    bhkNiCollisionObject_CloneBodyReference_Thunk_5cd50((char*)this, (char*)tether, (char*)table);
+    void* replacement;
+    if (this->node && FindClone1403f7bf0(table, this->node, replacement)) {
+        char* obj = (char*)this->node;
+        long long originalType = ((long long (*)(char*))(*(NiAVObject_vtbl**)obj)->GetRTTI)(obj);
+        if (originalType != (*(long long (**)(void*))(*(char**)replacement + 0x10))(replacement))
+            return tether;
+        NiRefObject* old = (NiRefObject*)tether->node;
+        if ((void*)old != replacement) {
+            _InterlockedIncrement((volatile long*)((char*)replacement + 8));
+            tether->node = replacement;
+            if (old) {
+                if (_InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
+                    old->DeleteThis();
             }
         }
     }
-
-    return tether;  // src: GUESS (low)
+    return tether;
 }
 
 // sub_1403f7e60  name: bhkCartTether::bhkCartTether  // src: LE_MAP (??0bhkCartTether@@QAE@PAVNiAVObject@@0@Z, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 9.9)

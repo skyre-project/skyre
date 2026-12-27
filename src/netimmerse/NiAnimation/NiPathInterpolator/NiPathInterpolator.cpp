@@ -307,7 +307,7 @@ void NiPathInterpolator::SaveBinary(NiStream* a2__p) {
     NiBinaryStream* sink5 = a2->oStr;  // src: GUESS (low) (same sink object re-read)
     *(int*)&sink5->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))sink5->_writeFn))(sink5, &this->followAxis, 2, &elemSize, 1);
     a2__p->SaveLinkID(this->pathData);
-    return (void)((__int64)a2__p->SaveLinkID(this->pctData));
+    a2__p->SaveLinkID(this->pctData);
 }
 
 // sub_140f64f40  name: NiPathInterpolator::NiPathInterpolator  // src: FO4_PDB (order: between 140f64c70 and 140f657d0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 237, here 196)

@@ -59,7 +59,7 @@ struct PathingTaskData : public BSWin32TaskletData {
     SKD_METHOD void ComputeRayCasts();                  // sub_1411f49c0
     SKD_METHOD unsigned GetRayCastPath(Struct_141207fd0* key0 /* src: GUESS (medium) */, Struct_141207fd0* key1 /* src: GUESS (medium) */, Struct_1411f6c20* forwardArg /* src: GUESS (low) */); // sub_1411f4b40
     SKD_METHOD unsigned GetRayCastPathToNavmesh(void* outFirst /* src: GUESS (low) */, Struct_141207fd0* srcRec /* src: GUESS (medium) */, Struct_1411f6c20* payload /* src: GUESS (low) */, unsigned char flag /* src: GUESS (medium) */); // sub_1411f4e90
-    SKD_METHOD void** ProcessAndQueueTasklet();         // sub_1411f4940
+    __declspec(noinline) void ProcessAndQueueTasklet();         // sub_1411f4940
 };
 
 static_assert(sizeof(PathingTaskData) == 0x90, "PathingTaskData layout");

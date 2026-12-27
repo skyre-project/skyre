@@ -104,7 +104,7 @@ struct bhkLiquidAction : public bhkUnaryAction {
     virtual NiObject* CreateClone(void* cloning) override; // slot 017  retail: sub_1410be910
     virtual void LoadBinary(NiStream* stream) override; // slot 018  retail: sub_1410becd0
     virtual void SaveBinary(NiStream* stream /* src: GUESS (high) */) override; // slot 01B  retail: sub_1410bed30
-    virtual void KillCinfo(char releaseLink /* src: GUESS (high) */) override; // slot 02B  retail: sub_1410beb10
+    virtual __declspec(noinline) void KillCinfo(char releaseLink /* src: GUESS (high) */) override; // slot 02B  retail: sub_1410beb10
     virtual void QCinfoSize() override;                 // slot 02C  retail: sub_1410bf430
     virtual long long Init(char* shapeInfo) override;   // slot 02E  retail: sub_1410bebc0
     virtual long long CreateCinfo(bool* isNull) override; // slot 02F  retail: sub_1410be9e0
@@ -127,7 +127,7 @@ struct bhkLiquidAction : public bhkUnaryAction {
     SKD_METHOD void Update(float dt /* src: GUESS (medium) */);           // sub_1410bdfe0
     SKD_METHOD void* Clone(void* data /* src: GUESS (low) */); // sub_1410be910
     SKD_METHOD bhkSerializable* GetOrCreateSerializable(bool* outWasEmpty /* src: GUESS (medium) */); // sub_1410be9e0
-    SKD_METHOD void KillCinfo(bool doFree /* src: GUESS (high) */);           // sub_1410beb10
+    __declspec(noinline) void KillCinfo(bool doFree /* src: GUESS (high) */);           // sub_1410beb10
     SKD_METHOD unsigned int* LoadBinary_1410becd0(NiStream* ctx /* src: GUESS (low) */); // sub_1410becd0
     SKD_METHOD void SaveBinary_1410bed30(NiStream* stream /* src: GUESS (medium) */); // sub_1410bed30
     SKD_METHOD bhkLiquidAction* DeletingDtor(unsigned int a2);       // sub_1410bf2a0

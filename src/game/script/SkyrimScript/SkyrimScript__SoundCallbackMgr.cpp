@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1409ce300_this) == 0x28, "Struct_1409ce300_this layo
 extern "C" char DAT_14198cd18[];
 extern "C" char DAT_143259130[];
 extern "C" void EmptyFunction_ce440(void*, void*);  // 1409ce440
-extern "C" void sub_1409cdfd0(void* p, void* f, bool b);
+extern "C" void sub_1409cdfd0(void* p, void* f, bool b) throw(...);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {
 // Struct_1409cd360_nodeData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -240,19 +240,15 @@ struct SaveVisitor {
 
 // sub_1409ce300  name: SkyrimScript::SoundCallbackMgr::`scalar deleting destructor'  // src: LE_MAP (??_GSoundCallbackMgr@SkyrimScript@@UAEPAXI@Z, matched by vtable slot 0x0 of SkyrimScript::SoundCallbackMgr)
 // ctor for object with vptr 0x14198cd18 + base at +0x20; optional free (size 0x48) when flags&1
-SkyrimScript__SoundCallbackMgr* SkyrimScript__SoundCallbackMgr::Destruct_1409ce300(char flags /* src: GUESS (medium) (bit 0 selects the free path) */) {
+SkyrimScript__SoundCallbackMgr* SkyrimScript__SoundCallbackMgr::Destruct_1409ce300(unsigned int flags /* src: GUESS (medium) (bit 0 selects the free path) */) noexcept {
     SKD_FN(1409ce300);
-    try {
-        *(void**)this = SkyrimScript_SoundCallbackMgr_vftable;
-        // ReleaseSlotRefs: tears down the embedded base at +0x20
-        sub_1409cdfd0(((Struct_1409ce300_this*)this)->unk20, (void*)EmptyFunction_ce440, true);
-        *(void**)GameScript_SoundCallbackMgr_pInstance = 0;
-        if (flags & 1)
-            operator_delete_sized(this, 0x48);
-        return this;
-    } catch (...) {
-        throw;
-    }
+    *(void**)this = SkyrimScript_SoundCallbackMgr_vftable;
+    // ReleaseSlotRefs: tears down the embedded base at +0x20
+    sub_1409cdfd0(((Struct_1409ce300_this*)this)->unk20, (void*)EmptyFunction_ce440, true);
+    *(void**)GameScript_SoundCallbackMgr_pInstance = 0;
+    if (flags & 1)
+        operator_delete_sized(this, 0x48);
+    return this;
 }
 
 // sub_1409cd360  name: SkyrimScript::SoundCallbackMgr::WaitForSoundFinished  // src: LE_MAP (?WaitForSoundFinished@SoundCallbackMgr@SkyrimScript@@QAE_NIIPAVIVirtualMachine@BSScript@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 6.8)

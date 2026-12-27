@@ -122,14 +122,10 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct Opaque_140472ef0_creatorSlot;
 // Opaque_140472ef0_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140472ef0_key;
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* fs);  // 140eb1100
-extern "C" void BSFixedString_MoveAssign(void* dst, void* src);  // 140eb1250
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" int crt_atexit(void (*fn)());  // 1415a7930
-extern "C" void* ProcedureFactory_GetSingleton();  // 14045d250
-extern "C" void BSTScatterTable_InsertOrAssign_5c9f0(void* mgr, void* key, void* creator);  // 14045c9f0
 extern "C" void dtor_14178b710();
 extern "C" char DAT_1431ec818[];
 extern "C" int DAT_1431ec820;
@@ -246,24 +242,41 @@ BGSProcedureForceGreet* BGSProcedureForceGreet::DeletingDtor(unsigned int delete
     return this;
 }
 
+namespace {
+// a temporary BSFixedString; the constructor and the move assignment take it as a whole object
+struct ProcName140472ef0 {
+    char* data;
+    ~ProcName140472ef0() { BSFixedString_Release((void*)&data); }
+};
+}
+extern "C" char vtbl_1418c8e50[];
+extern "C" ProcName140472ef0 BSFixedString_ctor_b0f90(const char* str) throw(...);  // 140eb0f90
+extern "C" void BSFixedString_MoveAssign(char* target, const ProcName140472ef0& source) throw(...);  // 140eb1250
+extern "C" void BSTScatterTable_InsertOrAssign_5c9f0(void* table, void* key, void* creator, unsigned int* result) throw(...);  // 14045c9f0
+extern "C" void* ProcedureFactory_GetSingleton(void) throw(...);  // 14045d250
+namespace {
+// the static creator object of the procedure factory: one vtable pointer
+struct ProcCreatorRoot140472ef0 {
+    const void* vtbl;
+    ~ProcCreatorRoot140472ef0() { vtbl = vtbl_1418c8e50; }
+};
+struct ProcCreatorBase140472ef0 : ProcCreatorRoot140472ef0 {
+    ProcCreatorBase140472ef0() {
+        void* self = this;
+        unsigned int result;
+        BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_kProcedureForceGreetParamTypes_ProcedureTypeName, &self, &result);
+    }
+};
+struct ProcCreator140472ef0 : ProcCreatorBase140472ef0 {
+    ProcCreator140472ef0() { vtbl = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_13; }
+};
+}
+
 // sub_140472ef0  name: BGSProcedureForceGreet::InitSDM  // src: LE_MAP (?InitSDM@BGSProcedureForceGreet@@SAXXZ, matched by unique string "ForceGreet")
 // static
+// body: MUDCRAB (leaves/StaticRegSingleton1.cpp)
 void BGSProcedureForceGreet::InitSDM() {
     SKD_FN(140472ef0);
-    {
-        FS tmp;  // src: GUESS (medium)
-        Opaque_140472ef0_key* key = (Opaque_140472ef0_key*)BSFixedString_ctor_b0f90(&tmp, "ForceGreet");  // src: GUESS (medium)
-        BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureForceGreetParamTypes_ProcedureTypeName, key);
-    }
-    ModuleTlsBlock* threadLocal = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-    if (BGSProcedureForceGreet_InitSDM_guard > threadLocal->initThreadEpoch) {
-        crt_Init_thread_header(&BGSProcedureForceGreet_InitSDM_guard);
-        if (BGSProcedureForceGreet_InitSDM_guard == -1) {
-            Opaque_140472ef0_creatorSlot* creatorSlot = (Opaque_140472ef0_creatorSlot*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_13;  // src: GUESS (medium)
-            BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_kProcedureForceGreetParamTypes_ProcedureTypeName, &creatorSlot);
-            g_AutoRegisterFactory_BSFixedString_IProcedure_256_13 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_13;
-            crt_atexit(dtor_14178b710);  // register atexit cleanup
-            crt_Init_thread_footer(&BGSProcedureForceGreet_InitSDM_guard);
-        }
-    }
+    BSFixedString_MoveAssign(BGSProcedureTyped_kProcedureForceGreetParamTypes_ProcedureTypeName, BSFixedString_ctor_b0f90("ForceGreet"));
+    static ProcCreator140472ef0 creator;
 }

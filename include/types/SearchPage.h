@@ -46,7 +46,7 @@ struct SearchPage : public UI_page {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~SearchPage();                       // slot 000
     virtual int64_t vf2() override;                     // slot 002  retail: sub_141611410
-    virtual void vf3() override;                        // slot 003  retail: sub_141611640
+    virtual void vf3(float a2) override;                 // slot 003  retail: sub_141611640
     virtual uint8_t vf4(void* a2, void* a3) override;   // slot 004  retail: sub_141611be0
     virtual void vfE() override;                        // slot 00E  retail: sub_141611c60
     virtual void vf11() override;                       // slot 011  retail: sub_141611f30

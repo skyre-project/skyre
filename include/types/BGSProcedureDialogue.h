@@ -65,7 +65,7 @@ struct BGSProcedureDialogue : public BGSProcedureTyped {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Process(void** arContext /* name src: FO4_PDB */);                // sub_140461c00
     SKD_METHOD BGSProcedureDialogue* DeletingDtor(unsigned int flags /* src: GUESS (medium) */); // sub_1404625b0
-    static SKD_METHOD void InitSDM();                   // sub_140461d30
+    static __declspec(noinline) void InitSDM();                   // sub_140461d30
 };
 
 static_assert(sizeof(BGSProcedureDialogue) == 0x38, "BGSProcedureDialogue layout");

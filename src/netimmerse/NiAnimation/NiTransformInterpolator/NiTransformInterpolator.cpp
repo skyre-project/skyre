@@ -264,7 +264,7 @@ void NiTransformInterpolator::SaveBinary(NiStream* stream /* src: GUESS (medium)
     NiKeyBasedInterpolator_SaveBinary();
     NiQuatTransform_SaveBinary(&this->transformValueTranslate.x, stream);
     // The vtable slot is typed for void; the cast keeps the original __int64 return shape.
-    return (void)((__int64)stream->SaveLinkID((NiObject*)(*(__int64*)&this->data)));
+    stream->SaveLinkID((NiObject*)(*(__int64*)&this->data));
 }
 
 // sub_140f63560  name: NiTransformInterpolator::IsEqual  // src: FO4_PDB (order: between 140f63520 and 140f63620; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 118, here 175)

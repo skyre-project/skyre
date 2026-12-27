@@ -1,63 +1,51 @@
+extern "C" void EmptyFunction_255a0(void*, void*) throw(...);  // 1403255a0
+
+namespace {
+// a hash map that holds its own entries (8 of them, at +0x18); the pointer to them is at +0xD8
+struct Entry1403253b0 {
+    unsigned long long key;  // 00
+    unsigned char value[8];  // 08
+    void* next;              // 10
+};
+struct Map1403253b0 {
+    unsigned int unk00;
+    unsigned int capacity;   // 04
+    unsigned int freeCount;  // 08
+    unsigned int lastFree;   // 0C
+    unsigned char storage[0xC8];
+    Entry1403253b0* entries;  // D8
+    ~Map1403253b0() {
+        if (entries) {
+            Entry1403253b0* entry = entries;
+            unsigned int remaining = capacity;
+            while (remaining) {
+                --remaining;
+                // release only entries that are in use
+                if (entry->next) {
+                    EmptyFunction_255a0(entry, entry->value);
+                    entry->next = 0;
+                }
+                ++entry;
+            }
+            capacity = 0;
+            freeCount = 0;
+            entries = 0;
+            lastFree = 0;
+        } else {
+            capacity = 0;
+            freeCount = 0;
+            lastFree = 0;
+        }
+    }
+};
+static_assert(sizeof(Map1403253b0) == 0xE0, "Map1403253b0 layout");
+}
+
 // name: BGSMusicPaletteTrack::ClearEntryArray  // src: GUESS (confidence: medium) (walks 0x18-byte entries at self+0xD8, releases each via sub_1403255a0, then zeroes count and array p)
 // sub_1403253b0: cloned from sub_14073dce0 (same instruction shape; address references re-pointed by shapeclone.py)
 
-namespace {
-// Struct_1403253b0_entryArray_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403253b0_entryArray_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1403253b0_entryArray_2) == 0x10, "Struct_1403253b0_entryArray_2 layout");
-}
-
-namespace {
-// Struct_1403253b0_entryArray: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1403253b0_entryArray {
-    unsigned char _pad_0[0x10];
-    long long unk10;  // 10
-};
-static_assert(sizeof(Struct_1403253b0_entryArray) == 0x18, "Struct_1403253b0_entryArray layout");
-}
-
-namespace {
-// Struct_1403253b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1403253b0_self {
-    unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
-    unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
-    unsigned char _pad_10[0xC8];
-    void* unkD8;  // D8
-};
-static_assert(sizeof(Struct_1403253b0_self) == 0xE0, "Struct_1403253b0_self layout");
-}
-extern "C" void EmptyFunction_255a0(void*, void*);  // 1403255a0
-
 // Clears a 0x18-byte-entry array at self+0xD8 and resets its count at self+4.
-extern "C" void sub_1403253b0(Struct_1403253b0_self* self /* src: GUESS (medium) */) {
-    try {
-        Struct_1403253b0_entryArray* entryArray = (Struct_1403253b0_entryArray*)self->unkD8;  // src: GUESS (medium)
-        if (entryArray) {
-            unsigned int remaining = self->unk04;  // src: GUESS (medium)
-            if (remaining) {
-                do {
-                    --remaining;
-                    // Release only entries whose pointer slot at +0x10 is set.
-                    if (entryArray->unk10) {
-                        EmptyFunction_255a0(entryArray, ((Struct_1403253b0_entryArray_2*)entryArray)->unk08);
-                        entryArray->unk10 = 0;
-                    }
-                    ++entryArray;
-                } while (remaining);
-            }
-            *(long long*)&self->unk04 = 0;
-            self->unkD8 = 0;
-            self->unk0C = 0;
-        } else {
-            *(long long*)&self->unk04 = 0;
-            self->unk0C = 0;
-        }
-    } catch (...) {
-        throw;
-    }
+// body: MUDCRAB (bscore/StaticHashMap_3253b0.cpp)
+extern "C" void sub_1403253b0(void* self /* src: GUESS (medium) */) noexcept {
+    ((Map1403253b0*)self)->~Map1403253b0();
 }

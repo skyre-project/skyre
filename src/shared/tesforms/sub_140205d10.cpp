@@ -20,36 +20,53 @@ struct Struct_140205d10_self {
 };
 static_assert(sizeof(Struct_140205d10_self) == 0x8, "Struct_140205d10_self layout");
 }
-extern "C" void EmptyFunction_06290(void*, void*);  // 140206290
-extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p);  // 140cdfc60
+extern "C" void EmptyFunction_06290(void*, void*) throw(...);  // 140206290
+extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p) throw(...);  // 140cdfc60
 
-extern "C" void sub_140205d10(clib::BSTScatterTableBody* self /* src: GUESS (high) */) {
-    try {
-        char* slots = (char*)self->entries;  // src: GUESS (medium)
-        if (slots) {
-            int remaining = self->capacity;  // src: GUESS (medium)
-            if (remaining) {
-                do {
-                    --remaining;
-                    // Release only slots that hold a value.
-                    if (((Struct_140205d10_slots*)slots)->unk08) {
-                        EmptyFunction_06290(slots, slots + 4);
-                        ((Struct_140205d10_slots*)slots)->unk08 = 0;
-                    }
-                    slots += 0x10;
-                } while (remaining);
-                slots = (char*)self->entries;
+namespace {
+struct Entry140205d10 {
+    unsigned int key;        // 00
+    unsigned int value;      // 04
+    void* next;              // 08
+};
+struct Table140205d10 {
+    unsigned int unk00;
+    unsigned int capacity;  // 04
+    unsigned int freeCount;  // 08
+    unsigned int lastFree;  // 0C
+    void* sentinel;  // 10
+    void* allocator;  // 18
+    Entry140205d10* entries;  // 20
+    // destroy the occupied entries and optionally free the entry array
+    void ClearEach(bool releaseStorage) {
+        Entry140205d10* entry = entries;
+        if (entry) {
+            unsigned int count = capacity;
+            while (count--) {
+                if (entry->next) {
+                    EmptyFunction_06290(entry, &entry->value);
+                    entry->next = 0;
+                }
+                ++entry;
             }
-            // 0x18 holds the ScrapHeap that owns the slot array.
-            ScrapHeap_Deallocate((ScrapHeap*)self->allocPad, slots);
-            *(unsigned long long*)((Struct_140205d10_self*)self)->unk04 = 0;
-            self->entries = 0;
-            self->good = 0;
+            if (releaseStorage) {
+                ScrapHeap_Deallocate((ScrapHeap*)allocator, entries);
+                capacity = 0;
+                freeCount = 0;
+                entries = 0;
+                lastFree = 0;
+                return;
+            }
         } else {
-            *(unsigned long long*)((Struct_140205d10_self*)self)->unk04 = 0;
-            self->good = 0;
+            capacity = 0;
         }
-    } catch (...) {
-        throw;
+        freeCount = capacity;
+        lastFree = capacity;
     }
+};
+}
+
+// body: MUDCRAB (unmapped/support/ScatterTable_205d10.cpp)
+extern "C" void sub_140205d10(clib::BSTScatterTableBody* self /* src: GUESS (high) */) noexcept {
+    ((Table140205d10*)self)->ClearEach(true);
 }

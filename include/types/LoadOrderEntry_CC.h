@@ -41,7 +41,7 @@ struct LoadOrderEntry_CC : public LoadOrderEntry {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~LoadOrderEntry_CC();                // slot 000
     virtual int64_t vf2() override;                     // slot 002  retail: sub_14161ff40
-    virtual void vf3() override;                        // slot 003  retail: sub_14161feb0
+    virtual void vf3(float a2) override;                 // slot 003  retail: sub_14161feb0
     virtual uint8_t vf4(void* a2, void* a3) override;   // slot 004  retail: sub_141620110
     virtual void vf7() override;                        // slot 007  retail: sub_141620080
     virtual void vfE() override;                        // slot 00E  retail: sub_141620550

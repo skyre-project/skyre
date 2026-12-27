@@ -77,7 +77,7 @@ struct BGSProcedureForceGreet : public BGSProcedureTyped {
     SKD_METHOD long long InitActorLocation(Struct_140472dd0* arContext /* name src: FO4_PDB */ /* src: GUESS (low) */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */ /* src: GUESS (low) */);  // sub_140472dd0
     SKD_METHOD void Process(char*** arContext /* name src: FO4_PDB */ /* src: GUESS (low) */);      // sub_140472e20
     SKD_METHOD BGSProcedureForceGreet* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140473160
-    static SKD_METHOD void InitSDM();                   // sub_140472ef0
+    static __declspec(noinline) void InitSDM();                   // sub_140472ef0
 };
 
 static_assert(sizeof(BGSProcedureForceGreet) == 0x38, "BGSProcedureForceGreet layout");

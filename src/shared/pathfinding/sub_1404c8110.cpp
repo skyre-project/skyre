@@ -2,6 +2,7 @@
 // Hash-table find-and-remove keyed by *key; copies value to *outValue, returns found flag.
 #include "types/_nested.h"
 #include <intrin.h>
+#include <string.h>
 #include "skd_ints.h"
 
 namespace {
@@ -37,46 +38,47 @@ extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
+namespace {
+// one slot of the scatter table: key, value and the next slot of the chain (null in a free slot)
+struct Entry1404c8110 {
+    unsigned int key;
+    unsigned long long value;
+    Entry1404c8110* next;
+};
+}
+
+// body: MUDCRAB (unmapped/support/Function_4c8110.cpp)
 extern "C" bool sub_1404c8110(clib::BSTScatterTable* table /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, u64* outValue /* src: GUESS (medium) */) {
-    unsigned hash;  // src: GUESS (medium)
+    unsigned int hash;
     BSCRC32_CRC_4Bytes(&hash, *key);
-    char* buckets = (char*)table->entries;  // src: GUESS (medium)
-    bool found = false;  // src: GUESS (high)
-    if (buckets) {
-        unsigned long long index = hash & (unsigned)(table->capacity - 1);  // src: GUESS (medium)
-        Struct_1404c8110_node* node = (Struct_1404c8110_node*)(buckets + 0x18 * index);  // src: GUESS (medium)
-        if (node->unk10 != nullptr) {
-            Struct_1404c8110_prev* prev = 0;  // src: GUESS (medium)
-            while (node->unk00 != *key) {
-                prev = (Struct_1404c8110_prev*)node;
-                node = (Struct_1404c8110_node*)node->unk10;
-                if ((char*)node == (char*)table->sentinel)
-                    return found;  // src: GUESS (low)
-            }
-            found = true;
-            *outValue = node->unk08;
-            Struct_1404c8110_next* next = (Struct_1404c8110_next*)node->unk10;  // src: GUESS (medium)
-            char* sentinel = (char*)table->sentinel;  // src: GUESS (medium)
-            if ((char*)next == sentinel) {
-                if (prev)
-                    prev->unk10 = sentinel;
-                node->unk10 = 0;
-            } else {
-                node->unk10 = 0;
-                if (next) {
-                    _mm_storeu_si128((__m128i*)node, _mm_loadu_si128((__m128i*)next));
-                    *(double*)&node->unk10 = next->unk10;
+    bool found = false;
+    Entry1404c8110* entries = (Entry1404c8110*)table->entries;
+    if (entries) {
+        Entry1404c8110* cur = &entries[hash & (table->capacity - 1)];
+        if (cur->next != nullptr) {
+            Entry1404c8110* prev = nullptr;
+            const unsigned int wanted = *key;
+            do {
+                if (cur->key == wanted) {
+                    *outValue = cur->value;
+                    found = true;
+                    Entry1404c8110* next = cur->next;
+                    if (next == (Entry1404c8110*)table->sentinel) {
+                        if (prev)
+                            prev->next = (Entry1404c8110*)table->sentinel;
+                        cur->next = nullptr;
+                    } else {
+                        cur->next = nullptr;
+                        memcpy_s(cur, sizeof(Entry1404c8110), next, sizeof(Entry1404c8110));
+                        next->next = nullptr;
+                    }
+                    ++table->free;
                 } else {
-                    *(unsigned long long*)node = 0;
-                    node->unk08 = 0;
-                    node->unk10 = 0;
-                    *_errno() = 0x16;
-                    _invalid_parameter_noinfo();
+                    prev = cur;
+                    cur = cur->next;
                 }
-                *(char**)&next->unk10 = 0;
-            }
-            ++table->free;  // src: GUESS (low)
+            } while (!found && cur != (Entry1404c8110*)table->sentinel);
         }
     }
-    return found;  // src: GUESS (low)
+    return found;
 }

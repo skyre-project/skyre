@@ -40,13 +40,13 @@ struct Struct_140fff490_arr {
 };
 static_assert(sizeof(Struct_140fff490_arr) == 0x18, "Struct_140fff490_arr layout");
 }
-extern "C" void sub_140fffef0(void* arr, unsigned want, unsigned n);
-extern "C" void sub_140fffea0(void* arr, unsigned idx, unsigned n);
-extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
-extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
+extern "C" void sub_140fffef0(void* arr, unsigned want, unsigned n) throw(...);
+extern "C" void sub_140fffea0(void* arr, unsigned idx, unsigned n) throw(...);
+extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize) throw(...);  // 140ce0cd0
+extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz) throw(...);  // 140ce0d50
+extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str) throw(...);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
+extern "C" char** BSFixedString_assign_b11e0(char** self, char** other) throw(...);  // 140eb11e0
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_141a72468[];
 extern "C" void sub_140fffdb0(void* self);
@@ -234,78 +234,62 @@ static_assert(sizeof(Struct_140fffb50_data_el) == 0x10, "Struct_140fffb50_data_e
 // Opaque_140fffb50_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fffb50_unused;
 
+namespace {
+// reads one 4-byte value and counts the bytes on the stream
+inline void ReadWord_fff490(NiBinaryStream* binStream, void* value) {
+    int readSize = 4;
+    int bytesRead = (((int (*)(void*, void*, int, int*, int))binStream->_readFn))(binStream, value, 4, &readSize, 1);
+    *(int*)&binStream->_absoluteCurrentPos += bytesRead;
+}
+// the LOD table as an array of 0x10-byte entries: grows or shrinks it to the given size
+inline void Resize_fff490(Struct_140fff490_arr* arr, unsigned count) {
+    bool resized = true;
+    if (count == arr->unk10) {
+        resized = true;
+    } else if (count > arr->unk08) {
+        resized = arr->unk08 == 0 ? BSTArrayHeapAllocator_Allocate((void**)arr, count, 0x10)
+                                  : BSTArrayHeapAllocator_Reallocate((void**)arr, count, arr->unk10, 0, 0, 0x10);
+        if (resized)
+            sub_140fffea0(arr, arr->unk10, count - arr->unk10);
+    } else if (count < arr->unk10) {
+        sub_140fffef0(arr, count, arr->unk10 - count);
+    } else {
+        sub_140fffea0(arr, arr->unk10, count - arr->unk10);
+    }
+    if (resized)
+        arr->unk10 = count;
+}
+// one bone's level and name
+struct BoneEntry_fff490 {
+    int level;
+    const char* name;
+    BoneEntry_fff490(int a_level, const char* a_name) : level(a_level) { BSFixedString_ctor_b0f90((char**)&name, a_name); }
+    ~BoneEntry_fff490() { BSFixedString_Release((clib::BSFixedString*)&name); }
+};
+}
+
 // sub_140fff490  name: BSBoneLODExtraData::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
 // Reads a count from a2's stream, resizes array at a1+0x18, and fills each element from a2.
-void BSBoneLODExtraData::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
+// body: MUDCRAB (skyrim/graphics/BSBoneLODExtraData_fff490.cpp)
+void BSBoneLODExtraData::LoadBinary(NiStream* stream /* src: GUESS (high) */) throw(...) {
     SKD_FN(140fff490);
-    NiBinaryStream* binStream;  // src: GUESS (medium)
-    int bytesRead;  // src: GUESS (medium)
-    unsigned count;  // src: GUESS (medium)
-    unsigned arrCount;  // src: GUESS (medium)
-    unsigned index;  // src: GUESS (low)
-    unsigned arrCap;  // src: GUESS (low)
-    Struct_140fff490_arr* arr;  // src: GUESS (medium)
-    bool grew;  // src: GUESS (low)
-    NiBinaryStream* elemStream;  // src: GUESS (low)
-    Struct_140fff490_elem* elem;  // src: GUESS (medium)
-    int value;  // src: GUESS (medium)
-    clib::BSFixedString fixedStr[5];  // src: GUESS (medium) [retyped fixedStr -> clib::BSFixedString: GUESS (confidence: low), read off the code]
-    unsigned countRaw;  // src: GUESS (medium)
-    int readSize;  // src: GUESS (medium)
-
     // Base class loads first, then this class's own array.
     this->NiExtraData::LoadBinary(stream);
-    binStream = stream->iStr;
-    readSize = 4;
-    bytesRead = (((int (*)(void*, unsigned int*, int, int*, int))binStream->_readFn))(binStream, &countRaw, 4, &readSize, 1);
-    *(int*)&binStream->_absoluteCurrentPos += bytesRead;
-    count = countRaw;
-    if (!count)
-        return;  // src: GUESS (low)
-    // Array header sits at this+0x18: +0x8 capacity, +0x10 count.
-    arr = (Struct_140fff490_arr*)&this->boneLODA;
-    arrCount = arr->unk10;
-    index = 0;
-    if (countRaw == arrCount)
-        goto L10;
-    arrCap = arr->unk08;
-    if (countRaw <= arrCap) {
-        if (countRaw < arrCount) {
-            sub_140fffef0(arr, countRaw, arrCount - countRaw);
-            goto L10;
+    unsigned count;  // src: GUESS (medium)
+    ReadWord_fff490(stream->iStr, &count);
+    if (count) {
+        Struct_140fff490_arr* arr = (Struct_140fff490_arr*)&this->boneLODA;  // src: GUESS (medium)
+        Resize_fff490(arr, count);
+        // Each element: 4-byte int followed by a BSFixedString at +8.
+        BoneEntry_fff490 entry(0, str_Empty_19);
+        for (unsigned index = 0; index < count; ++index) {
+            ReadWord_fff490(stream->iStr, &entry.level);
+            stream->LoadFixedString((long long*)&entry.name);
+            Struct_140fff490_elem* elem = &((Struct_140fff490_elem*)arr->unk00)[(size_t)index];
+            elem->unk00 = entry.level;
+            BSFixedString_assign_b11e0((char**)&elem->unk08, (char**)&entry.name);
         }
-        goto L9;
     }
-    if (arrCap)
-        grew = BSTArrayHeapAllocator_Reallocate((void**)arr, countRaw, arrCount, 0, 0, 0x10);
-    else
-        grew = BSTArrayHeapAllocator_Allocate((void**)arr, countRaw, 0x10);
-    if (grew) {
-        arrCount = arr->unk10;
-        goto L9;
-    }
-    goto L11;
-L9:
-    sub_140fffea0(arr, arrCount, count - arrCount);
-L10:
-    arr->unk10 = count;
-L11:
-    // Each element: 4-byte int followed by a BSFixedString at +8.
-    value = 0;
-    BSFixedString_ctor_b0f90((char**)fixedStr, str_Empty_19);
-    if (countRaw) {
-        do {
-            elemStream = stream->iStr;
-            readSize = 4;
-            *(int*)&elemStream->_absoluteCurrentPos += (((int (*)(void*, int*, int, int*, int))elemStream->_readFn))(elemStream, &value, 4, &readSize, 1);
-            stream->LoadFixedString((long long*)fixedStr);
-            elem = &((Struct_140fff490_elem*)arr->unk00)[(size_t)index];
-            elem->unk00 = value;
-            BSFixedString_assign_b11e0((char**)&elem->unk08, (char**)fixedStr);
-            ++index;
-        } while (index < countRaw);
-    }
-    return (void)(BSFixedString_Release(fixedStr));
 }
 
 // sub_140fff640  name: BSBoneLODExtraData::SaveBinary  // src: FO4_PDB (BSBoneLODExtraData::SaveBinary, Diaphora partial match (Same KOKA hash and MD-Index, ratio 0.768), agrees with candidate rank 1)

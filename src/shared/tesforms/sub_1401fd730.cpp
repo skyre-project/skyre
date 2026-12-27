@@ -33,9 +33,9 @@ struct Struct_1401fd730_self {
 };
 static_assert(sizeof(Struct_1401fd730_self) == 0x28, "Struct_1401fd730_self layout");
 }
-extern "C" void EmptyFunction_fdc20(void*, void*);  // 1401fdc20
+extern "C" void EmptyFunction_fdc20(void*, void*) throw(...);  // 1401fdc20
 extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
+extern "C" int DAT_14369ac98;
 
 namespace {
 struct ArrGuard {
@@ -44,31 +44,53 @@ struct ArrGuard {
 };
 }
 
-extern "C" void sub_1401fd730(Struct_1401fd730_self* self /* src: GUESS (high) */) {
-    ArrGuard guard{(char*)self};  // src: GUESS (low)
-    Struct_1401fd730_entry* entry = (Struct_1401fd730_entry*)self->unk20;  // src: GUESS (medium)
-    if (entry) {
-        int remaining = self->unk04;  // src: GUESS (medium)
-        if (remaining) {
-            do {
-                --remaining;
-                if (entry->unk10) {
-                    EmptyFunction_fdc20(entry, ((Struct_1401fd730_entry_2*)entry)->unk08);
-                    entry->unk10 = 0;
+namespace {
+struct Entry1401fd730 {
+    unsigned long long key;  // 00
+    unsigned char value[8];  // 08
+    void* next;              // 10
+};
+struct Table1401fd730 {
+    unsigned int unk00;
+    unsigned int capacity;  // 04
+    unsigned int freeCount;  // 08
+    unsigned int lastFree;  // 0C
+    void* sentinel;  // 10
+    void* allocator;  // 18
+    Entry1401fd730* entries;  // 20
+    // destroy the occupied entries and optionally free the entry array
+    void ClearEach(bool releaseStorage) {
+        Entry1401fd730* entry = entries;
+        if (entry) {
+            unsigned int count = capacity;
+            while (count--) {
+                if (entry->next) {
+                    EmptyFunction_fdc20(entry, entry->value);
+                    entry->next = 0;
                 }
                 ++entry;
-            } while (remaining);
-            entry = (Struct_1401fd730_entry*)self->unk20;
+            }
+            if (releaseStorage) {
+                Entry1401fd730* storage = entries;
+                if (MemoryManager_Instance_uiinitFence != 2)
+                    MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+                MemoryManager_Instance_cbuffer.Deallocate(storage, false);
+                capacity = 0;
+                freeCount = 0;
+                entries = 0;
+                lastFree = 0;
+                return;
+            }
+        } else {
+            capacity = 0;
         }
-        // the allocator is initialised once; only call the init path if it is not yet ready
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(entry, false);
-        *(unsigned long long*)&self->unk04 = 0;
-        self->unk20 = 0;
-        self->unk0C = 0;
-    } else {
-        *(unsigned long long*)&self->unk04 = 0;
-        self->unk0C = 0;
+        freeCount = capacity;
+        lastFree = capacity;
     }
+};
+}
+
+// body: MUDCRAB (bsscript/Key1fd730.cpp)
+extern "C" void sub_1401fd730(Struct_1401fd730_self* self /* src: GUESS (high) */) noexcept {
+    ((Table1401fd730*)self)->ClearEach(true);
 }

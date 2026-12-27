@@ -4,9 +4,9 @@
 struct Opaque_140ec0370_owner;
 
 struct Struct_140ec01e0;
-extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool a5, void* a6);  // 140ebfd70
+extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool a5, void* a6) throw(...);  // 140ebfd70
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
-extern "C" long long BSTranslateFileError(int code);  // 140ec4de0
+extern "C" unsigned int BSTranslateFileError(int code) throw(...);  // 140ec4de0
 
 namespace {
 struct Scope {
@@ -17,7 +17,7 @@ struct Scope {
 };
 }
 
-extern "C" unsigned int sub_140ec0370(Opaque_140ec0370_owner* owner /* src: GUESS (low) */, const FILETIME* creationTime /* src: GUESS (medium) */, const FILETIME* lastAccessTime /* src: GUESS (medium) */, const FILETIME* lastWriteTime /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_140ec0370(Opaque_140ec0370_owner* owner /* src: GUESS (low) */, const FILETIME* creationTime /* src: GUESS (medium) */, const FILETIME* lastAccessTime /* src: GUESS (medium) */, const FILETIME* lastWriteTime /* src: GUESS (medium) */) throw(...) {
     Scope scope(owner);  // src: GUESS (medium)
     unsigned status = scope.flags & 0x5FFFFFFFu;  // src: GUESS (medium)
     // A failed SetFileTime is translated into a status code via the error table.

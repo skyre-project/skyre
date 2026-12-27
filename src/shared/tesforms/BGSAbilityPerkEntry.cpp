@@ -39,6 +39,7 @@ extern "C" char DAT_141857148[];
 
 // sub_140395e20  name: BGSAbilityPerkEntry::InitItem  // src: COMMONLIB (vtable slot 0x6: void InitItem(TESFile* a_owner) override)
 // Lazy SpellItem cast of a1->[0x10] (via form lookup); on null, re-entrancy-guarded vcall slot 0x190 on a2.
+// body: MUDCRAB (unmapped/support/Obj395e20.cpp)
 void BGSAbilityPerkEntry::InitItem(TESFile* owner) {
     SKD_FN(140395e20);
     __int64 ability = (long long)this->ability;  // src: GUESS (high) (cached SpellItem slot at +0x10)
@@ -46,8 +47,7 @@ void BGSAbilityPerkEntry::InitItem(TESFile* owner) {
         unsigned itempint /* name src: FO4_PDB */ = ability;  // name was: formId (GUESS medium) (form id key passed by address to AddCompileIndex)
         TESFile* fileCtx = TESForm_GetFile((TESForm*)owner, -1);  // src: GUESS (low) (file-side context for AddCompileIndex)
         TESForm_AddCompileIndex((TESForm*)&itempint, fileCtx);
-        TESForm* form = TESForm_GetFormByNumericID(itempint);  // src: GUESS (medium) (form lookup result)
-        ability = (__int64)RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, SpellItem_TypeDescriptor, 0);
+        ability = (__int64)RTDynamicCast_a97da(TESForm_GetFormByNumericID(itempint), 0, TESForm_TypeDescriptor, SpellItem_TypeDescriptor, 0);
         *(__int64*)&this->ability = ability;
         if (!ability && !g_BGSBipedModelList_ResolveListFormRef_flag) {
             // re-entrancy guard around the owner's vcall

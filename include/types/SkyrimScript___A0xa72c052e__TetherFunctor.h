@@ -24,7 +24,7 @@ struct SkyrimScript___A0xa72c052e__TetherFunctor {
     SKD_METHOD bool Load(void* stream /* src: GUESS (medium) */); // sub_140a44850
     SKD_METHOD unsigned int Load_140a448a0(long long* stream /* src: GUESS (low) */); // sub_140a448a0
     SKD_METHOD unsigned long long* BindCartAndHorse(unsigned long long* out /* src: GUESS (medium) */); // sub_140a51500
-    SKD_METHOD SkyrimScript___A0xa72c052e__TetherFunctor* Destruct_140a51630(char flags /* src: GUESS (low) */); // sub_140a51630
+    SKD_METHOD SkyrimScript___A0xa72c052e__TetherFunctor* Destruct_140a51630(unsigned int flags /* src: GUESS (low) */); // sub_140a51630
 };
 
 static_assert(sizeof(SkyrimScript___A0xa72c052e__TetherFunctor) == 0x20, "SkyrimScript___A0xa72c052e__TetherFunctor layout");

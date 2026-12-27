@@ -173,7 +173,7 @@ struct TagScope_1411f3950 {
 };
 }
 extern "C" void PathManagerImpl_RequestPause(void* p);
-extern "C" __int64 PathManagerImpl_CancelCurrentPathsAndPause(__int64 a);
+extern "C" __int64 PathManagerImpl_CancelCurrentPathsAndPause(__int64 a) throw(...);
 extern "C" __declspec(thread) unsigned cellaudit_tls768;
 // module TLS +0x768: the allocation-tag word
 namespace {
@@ -249,16 +249,21 @@ void BSPathManager::RequestPause() {
     *allocTagSlot = savedTag;
 }
 
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope1411f3c60 {
+    unsigned int previous;
+    explicit AllocTagScope1411f3c60(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~AllocTagScope1411f3c60() { core1_tlsAllocTag = previous; }
+};
+}
+
 // sub_1411f3c60  name: BSPathManager::CancelCurrentPathsAndPause  // src: FO4_PDB (?CancelCurrentPathsAndPause@BSPathManager@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 14.1, gap 3.3)
 // sub_1411f3c60: set TLS tag 0x4E around a call to sub_1411f6330(*a1), restore tag, return result.
-__int64 BSPathManager::CancelCurrentPathsAndPause() {
+// body: MUDCRAB (unmapped/support/Owner11f3c60_11f3c60.cpp)
+void BSPathManager::CancelCurrentPathsAndPause() {
     SKD_FN(1411f3c60);
-    Struct_1411f2e50* valuePtr /* src: GUESS (low) */ = (Struct_1411f2e50*)this;
-    __int64 result;  // src: GUESS (medium)
-    {
-        // Tag is held only for the duration of the callee; the scope restores it on return.
-        TagScope_1411f3c60 scope(0x4E);  // src: GUESS (medium)
-        result = PathManagerImpl_CancelCurrentPathsAndPause((__int64)(unsigned long long)valuePtr->impl);
-    }
-    return result;
+    AllocTagScope1411f3c60 tag(0x4E);
+    PathManagerImpl_CancelCurrentPathsAndPause((__int64)(unsigned long long)((Struct_1411f2e50*)this)->impl);
 }

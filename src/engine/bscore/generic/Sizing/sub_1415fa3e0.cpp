@@ -15,19 +15,27 @@ struct Struct_1415fa3e0_self {
 };
 static_assert(sizeof(Struct_1415fa3e0_self) == 0x20, "Struct_1415fa3e0_self layout");
 }
+struct EdgeFlags_1415fa3e0 {
+    unsigned int flags;
+    bool HasBothEdges() const { return (flags & 1u) != 0; }
+    bool HasLeadingEdge() const { return (flags & 2u) != 0; }
+    bool HasTrailingEdge() const { return (flags & 0x10u) != 0; }
+};
+
+// body: MUDCRAB (unmapped/support/FreeFunction_15fa3e0.cpp)
 extern "C" float sub_1415fa3e0(Struct_1415f9d60* self) {
     void* source = self->unk00;  // src: GUESS (medium)
     if (!source)
         return self->unk1C - self->unk14;
-    float baseValue = (*(float (**)(void*))(*(char**)source + 0x58))(source);  // src: GUESS (medium)
-    unsigned flags = self->unk08;  // src: GUESS (medium)
-    if (flags & 1) {
-        return baseValue + (float)self->unk10 * 2.0f;
+    float value = (*(float (**)(void*))(*(char**)source + 0x58))(source);
+    const EdgeFlags_1415fa3e0& edges = *(const EdgeFlags_1415fa3e0*)&self->unk08;
+    if (edges.HasBothEdges()) {
+        value += (float)self->unk10 * 2.0f;
+    } else {
+        if (edges.HasLeadingEdge())
+            value += (float)self->unk10;
+        if (edges.HasTrailingEdge())
+            value += (float)self->unk10;
     }
-    float result = baseValue;  // src: GUESS (medium)
-    if (flags & 2)
-        result = result + (float)self->unk10;
-    if (flags & 0x10)
-        result = result + (float)self->unk10;
-    return result;
+    return value;
 }

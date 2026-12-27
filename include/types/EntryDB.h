@@ -70,20 +70,20 @@ struct EntryDB {
     SKD_METHOD void PopBucketNode();            // sub_1405134d0
     SKD_METHOD int DoFlushLoads(long long value /* src: GUESS (low) */);                   // sub_140513c60
     SKD_METHOD unsigned long long* DeletingDtor_14051e710(unsigned int flags /* src: GUESS (low) */); // sub_14051e710
-    SKD_METHOD unsigned int ProcessPendingNodes();      // sub_14051ec40
+    SKD_METHOD void ProcessPendingNodes();      // sub_14051ec40
     SKD_METHOD unsigned int DoFlushLoads_14051f270(void* arg /* src: GUESS (low) */); // sub_14051f270
-    SKD_METHOD long long InsertEntry_14051fef0(void* key /* src: GUESS (low) */, void* value /* src: GUESS (low) */); // sub_14051fef0
+    __declspec(noinline) long long InsertEntry_14051fef0(void* key /* src: GUESS (low) */, void* value /* src: GUESS (low) */); // sub_14051fef0
     SKD_METHOD void ProcessBucketedReleaseQueue(); // sub_140bc7600
     SKD_METHOD unsigned int DoFlushLoads_140bc7ca0(void* ctx /* src: GUESS (low) */); // sub_140bc7ca0
     SKD_METHOD void TransferSlotNodes(unsigned int endIndex /* src: GUESS (low) */, unsigned int startIndex /* src: GUESS (low) */);            // sub_140bc7ce0
-    SKD_METHOD unsigned int DrainSlottedFreeLists();    // sub_140fcac80
+    SKD_METHOD void DrainSlottedFreeLists();    // sub_140fcac80
     SKD_METHOD unsigned int DoFlushLoads_140fcaf60(void* arg /* src: GUESS (low) */); // sub_140fcaf60
     SKD_METHOD void DrainSlots(unsigned int first /* src: GUESS (low) */, unsigned int last /* src: GUESS (low) */);                   // sub_140fcafa0
     SKD_METHOD unsigned long long* DeletingDtor_140fd76f0(unsigned int flags /* src: GUESS (medium) */); // sub_140fd76f0
-    SKD_METHOD unsigned int PopAndRelease();            // sub_140fd7b70
+    SKD_METHOD void PopAndRelease();            // sub_140fd7b70
     SKD_METHOD unsigned int DoFlushLoads_140fd7ea0(void* value /* src: GUESS (low) */);         // sub_140fd7ea0
     SKD_METHOD void DoMergeLoadsFromTo_140fd7f40(unsigned int endIndex /* src: GUESS (low) */, unsigned int startIndex /* src: GUESS (low) */); // sub_140fd7f40
-    SKD_METHOD long long InsertEntry_140fd8740(void* key /* src: GUESS (medium) */, void* extra /* src: GUESS (low) */); // sub_140fd8740
+    __declspec(noinline) long long InsertEntry_140fd8740(void* key /* src: GUESS (medium) */, void* extra /* src: GUESS (low) */); // sub_140fd8740
     SKD_METHOD void* DeletingDtor_14050d9c0(unsigned int a2 /* src: GUESS (low) */); // sub_14050d9c0
     SKD_METHOD long long AddEntryLocked(void* recordKey /* src: GUESS (low) */, void* recordData /* src: GUESS (low) */); // sub_140514d10
     SKD_METHOD void* DeletingDtor_140bc6b40(unsigned int runPostCleanup /* src: GUESS (low) */); // sub_140bc6b40

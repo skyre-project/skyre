@@ -528,13 +528,26 @@ void BSScript__LinkerProcessor::LinkType(unsigned long long* asName /* name src:
     }
 }
 
+struct ProcessorBase_1414e3e40 {
+    void* vtbl;
+    ~ProcessorBase_1414e3e40() { vtbl = BSScript_IObjectProcessor_vftable; }
+};
+struct ProcessorArray_1414e3e40 {
+    char data[0x20];
+    ~ProcessorArray_1414e3e40() { BSTArray_Clear_ba870(data); }
+};
+struct LinkerProcessorDtor_1414e3e40 : ProcessorBase_1414e3e40 {
+    char unk08[0x20];
+    ProcessorArray_1414e3e40 loadedParents;       // 28
+    ProcessorArray_1414e3e40 objectsToTypecheck;  // 48
+    ProcessorArray_1414e3e40 processQueue;        // 68
+};
+
 // sub_1414e3e40  name: BSScript::LinkerProcessor::`scalar deleting destructor'  // src: FO4_PDB (BSScript::LinkerProcessor::`scalar deleting destructor', vtable sim 0.67)
-BSScript__LinkerProcessor* BSScript__LinkerProcessor::Destruct_1414e3e40(char flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (bsscript/LinkerProcessor_14e3e40.cpp)
+BSScript__LinkerProcessor* BSScript__LinkerProcessor::Destruct_1414e3e40(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1414e3e40);
-    BSTArray_Clear_ba870((char*)this->processQueue);
-    BSTArray_Clear_ba870((char*)this->objectsToTypecheck);
-    BSTArray_Clear_ba870((char*)this->loadedParents);
-    (*(void**)this) = BSScript_IObjectProcessor_vftable;
+    ((LinkerProcessorDtor_1414e3e40*)this)->~LinkerProcessorDtor_1414e3e40();
     if (flags & 1)
         operator_delete_sized(this, 0x90);
     return this;

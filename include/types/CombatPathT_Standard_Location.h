@@ -44,7 +44,7 @@ struct CombatPathT_Standard_Location : public CombatPathT {
     SKD_METHOD void* SaveGame_1408ea680(BGSSaveGameBuffer* writer /* src: GUESS (medium) */); // sub_1408ea680
     SKD_METHOD void* LoadGame_1408ea6c0(BGSLoadGameBuffer* r /* src: GUESS (medium) */); // sub_1408ea6c0
     SKD_METHOD unsigned int ValidateTargetRef();        // sub_1408ea750
-    SKD_METHOD char* Destruct_1408ea7e0(char freeMemory /* src: GUESS (high) */); // sub_1408ea7e0
+    __declspec(noinline) char* Destruct_1408ea7e0(unsigned int flags /* src: GUESS (high) */) throw(...); // sub_1408ea7e0
 };
 
 static_assert(sizeof(CombatPathT_Standard_Location) == 0x48, "CombatPathT_Standard_Location layout");
