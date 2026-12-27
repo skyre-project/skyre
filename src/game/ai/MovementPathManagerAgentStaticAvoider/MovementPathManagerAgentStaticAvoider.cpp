@@ -74,6 +74,20 @@ static_assert(sizeof(Struct_14121c470_TellBlocked_DAT_143350a00) == 0x28, "Struc
 }
 
 namespace {
+// Struct_14121c810_self: the object as SetNewPath sees it. The method belongs to a base that probably starts 0x20 into the
+// class, so these offsets are not offsets of MovementPathManagerAgentStaticAvoider; src: SHAPE (class not known)
+struct Struct_14121c810_self {
+    unsigned char _pad_0[0x10];
+    char* unk10;  // 10
+    unsigned char _pad_18[0x78];
+    long long unk90;                    // 90
+    float unk98;                        // 98
+    unsigned int unk9C;                 // 9C
+};
+static_assert(sizeof(Struct_14121c810_self) == 0xA0, "Struct_14121c810_self layout");
+}
+
+namespace {
 // Struct_14121cd50_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14121cd50_owner {
     unsigned char _pad_0[0x98];
@@ -367,7 +381,7 @@ long long MovementPathManagerAgentStaticAvoider::Shutdown() {
 // sub_14121c810: swap refcounted ptr at +0x90, sample 3 virtuals into scratch buf, update float pair +0x98/+0x9c, tail virtual call on +0x10.
 long long MovementPathManagerAgentStaticAvoider::SetNewPath(long long* newRef /* src: GUESS (medium) */) {
     SKD_FN(14121c810);
-    MovementPathManagerAgentStaticAvoider* self /* src: GUESS (low) */ = (MovementPathManagerAgentStaticAvoider*)this;
+    Struct_14121c810_self* self /* src: GUESS (low) */ = (Struct_14121c810_self*)this;
     // Scratch buffer filled by the owner's virtual at +0x40 and read by the sampling calls below.
     struct Buf {
         unsigned long long q[5];
@@ -423,7 +437,7 @@ long long MovementPathManagerAgentStaticAvoider::SetNewPath(long long* newRef /*
             *(unsigned*)pairY = *(unsigned*)fTotalTimeThreshold_Pathfinding;
     }
     // Tail call through the interface subobject at +0x10.
-    return ((long long (*)(void*))(*(const IMovementSetStaticAvoider_vtbl**)&(*(char**)&self->movementState))->ResetErrorTracker)(&(*(char**)&self->movementState));
+    return ((long long (*)(void*))(*(const IMovementSetStaticAvoider_vtbl**)&self->unk10)->ResetErrorTracker)(&self->unk10);
 }
 
 namespace static_avoider {
