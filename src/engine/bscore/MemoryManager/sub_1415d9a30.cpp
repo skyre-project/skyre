@@ -84,8 +84,8 @@ __forceinline void* mm_alloc(unsigned long long size) {
 
 }  // namespace
 
-extern "C" unsigned char* sub_1415d9a30(StbiJpeg* z, unsigned int* out_x, unsigned int* out_y, int* comp, int req_comp) {
-    int out_n;  // src: GUESS (medium) output channel count after req_comp override
+extern "C" unsigned char* sub_1415d9a30(StbiJpeg* z, unsigned int* out_x, unsigned int* out_y, int* comp) {
+    int out_n;  // src: GUESS (medium) output channel count, always the picture's own
     int decode_n;  // src: GUESS (medium) channels actually decoded from the stream
     int k;
     unsigned int i, j;
@@ -100,8 +100,7 @@ extern "C" unsigned char* sub_1415d9a30(StbiJpeg* z, unsigned int* out_x, unsign
         return nullptr;
     }
 
-    out_n = req_comp ? req_comp : z->s->img_n >= 3 ? 3
-                                                   : 1;
+    out_n = z->s->img_n;
     decode_n = z->s->img_n;
 
     for (k = 0; k < decode_n; ++k) {
