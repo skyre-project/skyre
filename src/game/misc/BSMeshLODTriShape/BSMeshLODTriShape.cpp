@@ -16,18 +16,6 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14156f970_clone: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14156f970_clone {
-    unsigned char _pad_0[0x108];
-    unsigned char unk108;  // 108
-    unsigned char _pad_109[0x57];
-    unsigned int unk160;                // 160
-    unsigned int unk164;                // 164
-    unsigned int unk168;                // 168
-};
-static_assert(sizeof(Struct_14156f970_clone) == 0x16C, "Struct_14156f970_clone layout");
-}
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" volatile int DAT_14369ac98;
@@ -107,12 +95,12 @@ NiObject* BSMeshLODTriShape::CreateClone(void* cloningProcess /* src: GUESS (med
     SKD_FN(14156f970);
     BSMeshLODTriShape* self = this;
     TagScope scope(0x3D);  // src: GUESS (medium)
-    Struct_14156f970_clone* clone = (Struct_14156f970_clone*)new BSMeshLODTriShape_14156f970();  // src: GUESS (high)
+    BSMeshLODTriShape* clone = (BSMeshLODTriShape*)new BSMeshLODTriShape_14156f970();  // src: GUESS (high)
     BSTriShape_CopyMembers((char*)self, (char*)clone, cloningProcess);
-    clone->unk160 = this->lod0TriangleCount;
-    clone->unk164 = this->lod1TriangleCount;
-    clone->unk168 = this->lod2TriangleCount;
-    clone->unk108 = this->lodMode;
+    clone->lod0TriangleCount = this->lod0TriangleCount;
+    clone->lod1TriangleCount = this->lod1TriangleCount;
+    clone->lod2TriangleCount = this->lod2TriangleCount;
+    clone->lodMode = this->lodMode;
     return (NiObject*)(clone);
 }
 

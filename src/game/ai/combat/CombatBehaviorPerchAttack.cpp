@@ -137,14 +137,10 @@ struct TargetState {
     float dur1;
 };
 struct BGSSaveGameBuffer;
-namespace {
-}
 struct VObj;
 extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140736e90
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 struct BGSLoadGameBuffer;
-namespace {
-}
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
 namespace {
@@ -206,16 +202,6 @@ struct Rel {
         }
     }
 };
-}
-namespace {
-// Struct_1408ac630_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408ac630_ctx {
-    unsigned long long unk00;  // 00
-    unsigned char _pad_8[0x10];
-    float unk18;                        // 18
-    unsigned int unk1C;                 // 1C
-};
-static_assert(sizeof(Struct_1408ac630_ctx) == 0x20, "Struct_1408ac630_ctx layout");
 }
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);
 extern "C" float DAT_1420a2968;
@@ -442,7 +428,7 @@ void CombatBehaviorPerchAttack::Exit() {
 // sub_1408ac630: wrapped angular delta (heading vs a2[0x14]) compared against a deg->rad threshold
 bool CombatBehaviorPerchAttack::CheckTargetAngle(float* fromState /* src: GUESS (low) */, float* toState /* src: GUESS (low) */) {
     SKD_FN(1408ac630);
-    Struct_1408ac630_ctx* ctx /* src: GUESS (low) */ = (Struct_1408ac630_ctx*)this;
+    CombatBehaviorPerchAttack* ctx /* src: GUESS (low) */ = (CombatBehaviorPerchAttack*)this;
     float delta[3];  // src: GUESS (medium)
     delta[0] = toState[0x15] - fromState[0x15];
     delta[1] = toState[0x16] - fromState[0x16];

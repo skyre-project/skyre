@@ -17,6 +17,7 @@
 #include <string.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "types/NiParticleInfo.h"
 
 namespace {
 // Struct_NiParticlesData_color_el_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -34,22 +35,6 @@ struct Struct_140fa03b0_vertices_el {
 static_assert(sizeof(Struct_140fa03b0_vertices_el) == 0xC, "Struct_140fa03b0_vertices_el layout");
 }
 
-namespace {
-// Struct_140fa03b0_particle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fa03b0_particle {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    unsigned short unk18;               // 18
-    unsigned char _pad_1A[0x2];
-    unsigned short unk1C;  // 1C
-    unsigned char _pad_1E[0x2];
-};
-static_assert(sizeof(Struct_140fa03b0_particle) == 0x20, "Struct_140fa03b0_particle layout");
-}
 extern "C" void NiColorA_LoadBinary_f31c0(void* color /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */);  // 140ef31c0
 namespace {
 typedef int (*StreamFn)(void*, void*, int, int*, int);
@@ -270,7 +255,7 @@ void NiPSysEmitter::EmitParticles(float currentTime /* src: GUESS (medium) */, u
                     break;
 
                 uintptr_t uIdx = idx;  // src: GUESS (medium)
-                Struct_140fa03b0_particle* particle = &((Struct_140fa03b0_particle*)(((NiPSysData*)data)->particleInfo))[uIdx];  // src: GUESS (medium) (32-byte particle record)
+                NiParticleInfo* particle = &((NiParticleInfo*)(((NiPSysData*)data)->particleInfo))[uIdx];  // src: GUESS (medium) (32-byte particle record)
 
                 float speed = ((float)rand() * 0.000030518509f - 0.5f) * this->speedVar + this->speed;  // src: GUESS (medium)
                 float decl = ((float)rand() * 0.000061037019f - 1.0f) * this->declinationVar + this->declination;  // src: GUESS (low) (declination angle)

@@ -211,24 +211,6 @@ typedef void (*UpdateRotationFn)(ThirdPersonStateView*);
 typedef void (*GetRotationFn)(ThirdPersonStateView*, Quat*);
 
 }
-namespace {
-// Struct_1408fd920_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408fd920_p {
-    unsigned char _pad_0[0x5C];
-    unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
-    unsigned int unk6C;                 // 6C
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
-    float unk78;                        // 78
-    unsigned char _pad_7C[0x8];
-    float unk84;  // 84
-};
-static_assert(sizeof(Struct_1408fd920_p) == 0x88, "Struct_1408fd920_p layout");
-}
-
 // sub_14055d4e0  name: ThirdPersonState::~ThirdPersonState  // src: COMMONLIB (vtable slot 0x0: ~ThirdPersonState() override)
 // Scalar deleting destructor wrapper for a 0xE8-byte object: runs dtor, frees when flags&1, returns this.
 ThirdPersonState* ThirdPersonState::DeletingDtor(unsigned int flags) {
@@ -712,16 +694,16 @@ void ThirdPersonState::GetShoulderOffset(float* out /* src: GUESS (medium) */, b
 // Copies 3 dwords at +0x5C..+0x64 to +0x68..+0x70 and updates float fields at +0x74, +0x78, +0x84.
 void ThirdPersonState::InitTransition(bool save /* src: GUESS (medium) */, bool enable /* src: GUESS (medium) */) {
     SKD_FN(1408fd920);
-    Struct_1408fd920_p* p = (Struct_1408fd920_p*)this;
-    p->unk68 = p->unk5C;
-    p->unk6C = p->unk60;
-    p->unk70 = p->unk64;
+    ThirdPersonState* p = (ThirdPersonState*)this;
+    (*(unsigned int*)&p->posOffsetActual.x) = (*(unsigned int*)&p->posOffsetExpected.x);
+    (*(unsigned int*)&p->posOffsetActual.y) = (*(unsigned int*)&p->posOffsetExpected.y);
+    (*(unsigned int*)&p->posOffsetActual.z) = (*(unsigned int*)&p->posOffsetExpected.z);
     if (enable) {
-        p->unk84 = fMinCurrentZoom_Camera;
+        p->savedZoomOffset = fMinCurrentZoom_Camera;
     }
-    p->unk74 = *(uint32_t*)&p->unk84;
-    p->unk78 = fMinCurrentZoom_Camera;
+    (*(unsigned int*)&p->targetZoomOffset) = *(uint32_t*)&p->savedZoomOffset;
+    p->currentZoomOffset = fMinCurrentZoom_Camera;
     if (!save) {
-        p->unk74 = *(uint32_t*)&p->unk78;
+        (*(unsigned int*)&p->targetZoomOffset) = *(uint32_t*)&p->currentZoomOffset;
     }
 }

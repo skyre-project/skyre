@@ -14,6 +14,7 @@
 #include "types/BSMemStorage.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // Struct_1414bb2c0_result: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -28,17 +29,6 @@ struct Struct_1414bb2c0_result {
     unsigned long long unk28;           // 28
 };
 static_assert(sizeof(Struct_1414bb2c0_result) == 0x30, "Struct_1414bb2c0_result layout");
-}
-
-namespace {
-// Struct_1414c1870_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414c1870_arr {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1414c1870_arr) == 0x18, "Struct_1414c1870_arr layout");
 }
 
 namespace {
@@ -254,14 +244,14 @@ bool BSScript__Internal__VirtualMachine::LoadMessages(BSMemStorage* stream /* sr
         if (ok && valid) {
             BSTCommonLLMessageQueue* tbl = (BSTCommonLLMessageQueue*)&this->funcMsgQueue;  // src: GUESS (medium)
             if (!tbl->Push(&entry)) {
-                Struct_1414c1870_arr* arr = (Struct_1414c1870_arr*)&this->overflowFuncMsgs;  // src: GUESS (medium)
+                clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->overflowFuncMsgs;  // src: GUESS (medium)
                 uint32_t idx;  // src: GUESS (medium)
                 {
                     AllocFunc af(((char*)arr));
-                    idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&af, arr->unk08, 0x18);
+                    idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&af, arr->capacity, 0x18);
                 }
                 if (idx != 0xFFFFFFFFu) {
-                    char* data = arr->unk00;  // src: GUESS (medium)
+                    char* data = (*(char**)&arr->data);  // src: GUESS (medium)
                     Struct_1414c1870_slot* slot = (Struct_1414c1870_slot*)(data + (uintptr_t)idx * 0x18);  // src: GUESS (medium)
                     slot->unk00 = entry.type;
                     slot->unk08 = entry.obj1;

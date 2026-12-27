@@ -100,18 +100,6 @@ struct Struct_14090b9d0_selected {
 static_assert(sizeof(Struct_14090b9d0_selected) == 0x48, "Struct_14090b9d0_selected layout");
 }
 
-namespace {
-// Struct_1409091d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409091d0_self {
-    char* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned char unk10[0x20];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x1C];          // 30  src: SHAPE (embedded object: address only)
-    unsigned short unk4C;               // 4C
-    unsigned char _pad_4E[0x2];
-};
-static_assert(sizeof(Struct_1409091d0_self) == 0x50, "Struct_1409091d0_self layout");
-}
 struct ControlMap;
 
 // Opaque_1409092d0_pLock: an object the code only passes on; src: SHAPE (class not known)
@@ -648,16 +636,16 @@ struct TagRestore {
 // Console ctor (sub_1409091d0): base init, vtable, members, TLS-tagged registration, flags.
 Console* Console::Construct() {
     SKD_FN(1409091d0);
-    Struct_1409091d0_self* self /* src: GUESS (high) */ = (Struct_1409091d0_self*)this;
-    Struct_1409091d0_sub30* sub30 = (Struct_1409091d0_sub30*)&self->unk30;  // src: GUESS (low) embedded subobject at +0x30
+    Console* self /* src: GUESS (high) */ = (Console*)this;
+    Struct_1409091d0_sub30* sub30 = (Struct_1409091d0_sub30*)&self->pickRefHandles;  // src: GUESS (low) embedded subobject at +0x30
     IMenu_ctor((char*)self);
-    self->unk00 = Console_vftable;
+    (*(char**)self) = Console_vftable;
     BSTArrayHeapAllocator_ctor((char*)sub30);
     BSTArrayBase_ctor((char*)&sub30->unk10);
-    self->unk4C = 0x100;
+    (*(unsigned short*)&self->minimized) = 0x100;
     ((char*)self)[0x4E] = 0;
     TagScope tag;  // src: GUESS (medium) TLS-tagged scope for registration
-    BSScaleformManager_pInstance->LoadMovie((IMenu*)self, (void**)&self->unk10, str_141970d20, 0, 0.0f);
+    BSScaleformManager_pInstance->LoadMovie((IMenu*)self, (void**)&self->uiMovie, str_141970d20, 0, 0.0f);
     ((char*)self)[0x18] = 0xC;
     this->menuFlags = 0x807;
     this->inputContext = 2;

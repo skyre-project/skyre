@@ -15,17 +15,6 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141a73838[];
 struct NiCloningProcess;
 struct NiExtraData;
-namespace {
-// Struct_141004c10_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141004c10_dst {
-    unsigned char _pad_0[0x18];
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_141004c10_dst) == 0x28, "Struct_141004c10_dst layout");
-}
 extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess*);
 struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
@@ -86,14 +75,14 @@ BSNonUniformScaleExtraData* BSNonUniformScaleExtraData::DeletingDtor(unsigned in
 // sub_141004c10  name: BSNonUniformScaleExtraData::CopyMembers  // src: FO4_PDB (BSNonUniformScaleExtraData::CopyMembers, Diaphora partial match (Same low complexity and names, ratio 0.877), agrees with candidate rank 1)
 unsigned int BSNonUniformScaleExtraData::CopyMembers_141004c10(void* pDest__p, long long arCloneData /* name src: FO4_PDB */) {
     SKD_FN(141004c10);
-    Struct_141004c10_dst* src /* src: GUESS (medium) */ = (Struct_141004c10_dst*)this;
-    Struct_141004c10_dst* pDest /* name src: FO4_PDB */ = (Struct_141004c10_dst*)pDest__p;
+    BSNonUniformScaleExtraData* src /* src: GUESS (medium) */ = (BSNonUniformScaleExtraData*)this;
+    BSNonUniformScaleExtraData* pDest /* name src: FO4_PDB */ = (BSNonUniformScaleExtraData*)pDest__p;
     (void)arCloneData;
     NiExtraData_CopyMembers((NiExtraData*)src, (NiExtraData*)pDest, (NiCloningProcess*)arCloneData);
-    pDest->unk18 = src->unk18;
-    pDest->unk1C = src->unk1C;
-    unsigned int value = src->unk20;  // src: GUESS (medium)
-    pDest->unk20 = value;
+    (*(unsigned int*)&pDest->scale.x) = (*(unsigned int*)&src->scale.x);
+    (*(unsigned int*)&pDest->scale.y) = (*(unsigned int*)&src->scale.y);
+    unsigned int value = (*(unsigned int*)&src->scale.z);  // src: GUESS (medium)
+    (*(unsigned int*)&pDest->scale.z) = value;
     return value;  // src: GUESS (low)
 }
 

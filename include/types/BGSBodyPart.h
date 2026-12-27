@@ -17,7 +17,11 @@ struct BGSBodyPart {
     SKD_METHOD void TestHavokLayer();                   // sub_14038aeb0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0x28];
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x8];           // 08  src: SHAPE (its address only)
+    unsigned char unk10[0x8];           // 10  src: SHAPE (its address only)
+    char* unk18;                        // 18
+    unsigned char unk20[0x8];           // 20  src: SHAPE (its address only)
     void* explosionSpecialDebris;            // 28  // src: FO4_PDB (confidence: high) BGSBodyPart::ExplosionSpecialDebris (embedded model whose path is set, queued and child data loaded as in Load)
     unsigned char modelPath[0x58];           // 30  // src: GUESS (confidence: medium) (string whose length decides whether the model is queued for loading)
     void* explosionGenericDebris;            // 88  // src: FO4_PDB (confidence: high) BGSBodyPart::Data.pExplosionGenericDebris (first debris form, resolved and queued in the same order)

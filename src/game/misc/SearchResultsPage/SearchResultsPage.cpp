@@ -351,19 +351,6 @@ struct Struct_141614ee0_s {
 };
 static_assert(sizeof(Struct_141614ee0_s) == 0x20, "Struct_141614ee0_s layout");
 }
-namespace {
-// Struct_141614ee0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141614ee0_a1 {
-    unsigned char _pad_0[0x78];
-    Struct_141614ee0_unk78* unk78;  // 78
-    unsigned char _pad_80[0x28];
-    char* unkA8;  // A8
-    unsigned char _pad_B0[0x18];
-    unsigned int unkC8;                 // C8
-    unsigned int unkCC;                 // CC
-};
-static_assert(sizeof(Struct_141614ee0_a1) == 0xD0, "Struct_141614ee0_a1 layout");
-}
 extern "C" void sub_1415e4c80(int a, int b, void* c);
 extern "C" long long sub_1415c2260(unsigned int a, unsigned int b, void* c);
 extern "C" void sub_141615970(SearchResultsPage* self, const char* p, void* q);
@@ -957,22 +944,22 @@ void SearchResultsPage::UpdateLayout(float a2) {
 // Stores two ints into this, dispatches on this->+0x71 to release/rebuild a container, then tail-calls sub_141614e30.
 unsigned char* SearchResultsPage::SetSortCriteria(unsigned a2, unsigned a3) {
     SKD_FN(141614ee0);
-    Struct_141614ee0_a1* a1 = (Struct_141614ee0_a1*)this;
+    SearchResultsPage* a1 = (SearchResultsPage*)this;
     a1->unkC8 = a2;
     a1->unkCC = a3;
     if (((char*)a1)[0x71]) {
-        sub_1415e4c80(a2, a3, (a1->unk78)->unk20);
-        Struct_141614ee0_s* s = (Struct_141614ee0_s*)(a1->unkA8 + 0x58);
+        sub_1415e4c80(a2, a3, ((*(Struct_141614ee0_unk78**)&a1->unk78))->unk20);
+        Struct_141614ee0_s* s = (Struct_141614ee0_s*)((*(char**)&a1->unkA8) + 0x58);
         void* d = s;
         if (s->unk18 >= 0x10)
             d = *(void**)s;
-        sub_141615970((SearchResultsPage*)a1, (const char*)d, (a1->unk78)->unk20);
+        sub_141615970((SearchResultsPage*)a1, (const char*)d, ((*(Struct_141614ee0_unk78**)&a1->unk78))->unk20);
     } else {
         VecTmp v = {};
         sub_1415c2260(a2, a3, &v);
         ((char*)a1)[0x71] = 0;
         {
-            Struct_141614ee0_s* s = (Struct_141614ee0_s*)(a1->unkA8 + 0x58);
+            Struct_141614ee0_s* s = (Struct_141614ee0_s*)((*(char**)&a1->unkA8) + 0x58);
             void* d = s;
             if (s->unk18 >= 0x10)
                 d = *(void**)s;

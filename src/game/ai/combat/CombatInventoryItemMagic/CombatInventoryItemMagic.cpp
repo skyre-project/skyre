@@ -21,6 +21,7 @@
 #include "types/TESCombatStyle.h"
 #include "types/Struct_14041edd0.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
+#include "types/CombatMagicItemData.h"
 
 namespace {
 // Struct_release_ref_a0_7: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -147,18 +148,6 @@ static_assert(sizeof(Struct_14082e9f0_refCounted) == 0x30, "Struct_14082e9f0_ref
 }
 extern "C" void sub_14086aca0(TESObjectREFR* p, TESForm* a2, void* pa, void* pb, TESAmmo* pc);
 struct CombatMagicItemData;
-namespace {
-// Struct_14082eaf0_info: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14082eaf0_info {
-    unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    char* unk28;                        // 28
-    unsigned char _pad_30[0x18];
-    float unk48;  // 48
-    unsigned char _pad_4C[0x4];
-};
-static_assert(sizeof(Struct_14082eaf0_info) == 0x50, "Struct_14082eaf0_info layout");
-}
 extern "C" CombatMagicItemData* CombatMagicItemData_ctor(CombatMagicItemData* out, const MagicItem* a2, CombatController* a1);  // 140832a90
 extern "C" bool CombatMagicItemData_GatherData(CombatMagicItemData* out);  // 140832b20
 extern "C" float DAT_1417e2820;
@@ -428,10 +417,10 @@ float CombatInventoryItemMagic::CalculateScore_14082eaf0(CombatController* confi
             }
             if (threshold > fCombatRangedDistance)
                 result = result * fCombatInventoryRangedScoreMult;
-            result = result * ((Struct_14082eaf0_info*)info)->unk48;
+            result = result * ((CombatMagicItemData*)info)->totalScore;
         }
-        release_ref(((Struct_14082eaf0_info*)info)->unk28);
-        release_ref(((Struct_14082eaf0_info*)info)->unk20);
+        release_ref((*(char**)&((CombatMagicItemData*)info)->target));
+        release_ref((*(char**)&((CombatMagicItemData*)info)->attacker));
     }
     return result;
 }

@@ -1,18 +1,8 @@
 // ExtraFactionChanges: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/ExtraFactionChanges.h
 #include "types/ExtraFactionChanges.h"
+#include "types/_nested.h"
 
-namespace {
-// Struct_1401857d0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401857d0_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1401857d0_arr) == 0x18, "Struct_1401857d0_arr layout");
-}
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char vtbl_1417e16e8[];
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
@@ -38,13 +28,13 @@ void ExtraFactionChanges::sub_1401857d0(long long entryPtr /* src: GUESS (medium
     if (entryPtr) {
         *tag = 0x61;
         bool found = false;  // src: GUESS (high) (set when a matching entry is updated)
-        Struct_1401857d0_arr* arr = (Struct_1401857d0_arr*)&this->factionChanges;  // src: GUESS (medium) (the BSTArray at this+0x10)
-        Entry* it = arr->unk10 ? (Entry*)arr->unk00 : 0;  // src: GUESS (medium) (scan cursor)
+        clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->factionChanges;  // src: GUESS (medium) (the BSTArray at this+0x10)
+        Entry* it = arr->size ? (Entry*)arr->data : 0;  // src: GUESS (medium) (scan cursor)
         for (;;) {
             if (found)
                 break;
-            unsigned n = arr->unk10;  // src: GUESS (medium) (array size)
-            Entry* end = n ? (Entry*)arr->unk00 + n : 0;  // src: GUESS (medium) (one past the last entry)
+            unsigned n = arr->size;  // src: GUESS (medium) (array size)
+            Entry* end = n ? (Entry*)arr->data + n : 0;  // src: GUESS (medium) (one past the last entry)
             if (end == it)
                 break;
             found = it->ptr == entryPtr;
@@ -56,9 +46,9 @@ void ExtraFactionChanges::sub_1401857d0(long long entryPtr /* src: GUESS (medium
             Functor f;  // src: GUESS (medium) (allocator functor passed to the grow call)
             f.vtbl = vtbl_1417e16e8;
             f.array = arr;
-            unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 0x10);  // src: GUESS (medium) (index of the appended slot, or -1)
+            unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 0x10);  // src: GUESS (medium) (index of the appended slot, or -1)
             if (idx != 0xffffffff) {
-                Entry* e = (Entry*)arr->unk00 + idx;  // src: GUESS (medium) (newly appended entry)
+                Entry* e = (Entry*)arr->data + idx;  // src: GUESS (medium) (newly appended entry)
                 e->ptr = entryPtr;
                 e->state = 0xff;
             }

@@ -13,20 +13,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140f16000_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f16000_dst {
-    unsigned char _pad_0[0x150];
-    unsigned int unk150;                // 150
-    unsigned int unk154;                // 154
-    unsigned int unk158;                // 158
-    unsigned int unk15C;                // 15C
-    unsigned int unk160;                // 160
-    unsigned int unk164;                // 164
-};
-static_assert(sizeof(Struct_140f16000_dst) == 0x168, "Struct_140f16000_dst layout");
-}
-
-namespace {
 // Struct_140f16370_pObject: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f16370_pObject {
     unsigned char _pad_0[0x15C];
@@ -100,14 +86,14 @@ NiObject* NiSpotLight::CreateClone(void* cloningProcess /* src: GUESS (medium) *
     NiSpotLight* self /* src: GUESS (medium) */ = this;
     TagScope scope(0x3D);  // src: GUESS (medium)
     NiSpotLight_140f16000* clone = new NiSpotLight_140f16000();  // src: GUESS (medium)
-    Struct_140f16000_dst* dst = (Struct_140f16000_dst*)clone;  // src: GUESS (medium)
+    NiSpotLight* dst = (NiSpotLight*)clone;  // src: GUESS (medium)
     NiPointLight_CopyMembers(self, (char*)dst, cloningProcess);
-    dst->unk150 = self->worldDirX;
-    dst->unk154 = self->worldDirY;
-    dst->unk158 = self->worldDirZ;
-    dst->unk15C = *(uint32_t*)&self->outerSpotAngle;
-    dst->unk160 = *(uint32_t*)&self->innerSpotAngle;
-    dst->unk164 = *(uint32_t*)&self->spotExponent;
+    dst->worldDirX = self->worldDirX;
+    dst->worldDirY = self->worldDirY;
+    dst->worldDirZ = self->worldDirZ;
+    (*(unsigned int*)&dst->outerSpotAngle) = *(uint32_t*)&self->outerSpotAngle;
+    (*(unsigned int*)&dst->innerSpotAngle) = *(uint32_t*)&self->innerSpotAngle;
+    (*(unsigned int*)&dst->spotExponent) = *(uint32_t*)&self->spotExponent;
     return (NiObject*)(dst);
 }
 

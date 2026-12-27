@@ -11,6 +11,7 @@
 #include "types/BSStream.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // Struct_140ee48e0_Data_arr: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -105,18 +106,6 @@ static_assert(sizeof(Struct_140ee7e50_Data_arr) == 0x10, "Struct_140ee7e50_Data_
 }
 // Opaque_140ee7e50_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ee7e50_mem;
-namespace {
-// Struct_140ee7e50_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ee7e50_obj {
-    unsigned int unk00;  // 00
-    unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned int unk18;                 // 18
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140ee7e50_obj) == 0x20, "Struct_140ee7e50_obj layout");
-}
 extern "C" long long NiObjectGroup_ctor(void*, unsigned int);
 // 140f06b70
 namespace {
@@ -384,7 +373,7 @@ void NiStream::LoadObjectGroups() {
         comp = 4;
         in->_absoluteCurrentPos += ((IOFn)in->_readFn)((Stream*)in, &v, 4, (unsigned*)&comp, 1);
         Opaque_140ee7e50_mem* mem = (Opaque_140ee7e50_mem*)MMAlloc(0x20);  // src: GUESS (medium) -- 0x20-byte group object
-        Struct_140ee7e50_obj* obj = (Struct_140ee7e50_obj*)(mem ? NiObjectGroup_ctor(mem, v) : 0);
+        clib::NiObjectGroup* obj = (clib::NiObjectGroup*)(mem ? NiObjectGroup_ctor(mem, v) : 0);
         f.vtbl = vtbl_1417ff7a0;
         f.arr = arr;
         TC(idx = ((unsigned int (*)(void*, void*, unsigned int, unsigned int))BSTArrayBase_AddUninitialized)(arr + 0x28, &f, *(unsigned*)arr & 0x7fffffffu, 8));

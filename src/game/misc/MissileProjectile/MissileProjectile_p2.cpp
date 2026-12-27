@@ -376,17 +376,6 @@ struct Struct_1407f3080_cp {
 static_assert(sizeof(Struct_1407f3080_cp) == 0x78, "Struct_1407f3080_cp layout");
 }
 namespace {
-// Struct_1407f3080_k0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f3080_k0 {
-    unsigned char _pad_0[0x6C];
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
-    float unk78;                        // 78
-};
-static_assert(sizeof(Struct_1407f3080_k0) == 0x7C, "Struct_1407f3080_k0 layout");
-}
-namespace {
 // Struct_1407f3080_pk: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f3080_pk {
     unsigned char unk00[0x90];          // 00  src: SHAPE (embedded object: address only)
@@ -1072,14 +1061,14 @@ void MissileProjectile::ProcessImpale() {
                 cw[12] = rs;
                 ry = ry - MissileProjectile_ProcessImpale_static_float;
                 cw[10] = ry;
-                Struct_1407f3080_k0* k0 = (Struct_1407f3080_k0*)*(char**)cn->children.data;
-                k0->unk6C = rx;
-                k0->unk70 = ry;
-                k0->unk74 = rz;
-                k0 = (Struct_1407f3080_k0*)*(char**)cn->children.data;
+                NiAVObject* k0 = (NiAVObject*)*(char**)cn->children.data;
+                k0->local.translate.x = rx;
+                k0->local.translate.y = ry;
+                k0->local.translate.z = rz;
+                k0 = (NiAVObject*)*(char**)cn->children.data;
                 memcpy(((Struct_1407f3080_k0_2*)k0)->unk48, cw, 0x24);
-                k0 = (Struct_1407f3080_k0*)*(char**)cn->children.data;
-                k0->unk78 = fabsf(rs);
+                k0 = (NiAVObject*)*(char**)cn->children.data;
+                k0->local.scale = fabsf(rs);
             }
             node->AttachChild(clone, true);
             FixedStrings* gs = FixedStrings_GetSingleton();

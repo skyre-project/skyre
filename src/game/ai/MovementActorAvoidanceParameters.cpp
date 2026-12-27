@@ -8,6 +8,7 @@
 #include "types/PathingStreamSaveGame.h"
 #include "skd_ints.h"
 #include "types/PathingStreamLoadGame.h"
+#include "types/_nested.h"
 #include <stdint.h>
 // sub_141244d20: if record ptr (a1+8 or *(a1+8)) non-null, call sub_140ce2900(a1) and zero a1+0x10; then nullsub.
 namespace {
@@ -36,17 +37,6 @@ extern "C" unsigned int MovementAvoidancePriority_greater(MovementAgentActorAvoi
 // sub_141244f60: BSTSmallArray<int,4>::AddUnique: linear search for `val` in the dword array at this (capacity word
 // at +0, bit 31 set = inline storage at +8, else heap pointer at +8; size at +0x10); if absent, reserve a slot via
 // sub_140ce0a20 with the small-array functor (vtbl 0x1418c03e8) and store it.
-namespace {
-// Struct_141244f60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141244f60_self {
-    int unk00;  // 00
-    unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_141244f60_self) == 0x18, "Struct_141244f60_self layout");
-}
 struct IAllocatorFunctor;
 extern "C" char DAT_1418c03e8[];
 // Copies the base block via the small-array assign helper, then carries the +0x18 dword over separately.
@@ -72,17 +62,6 @@ struct Struct_1412450e0_list {
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1412450e0_list) == 0x20, "Struct_1412450e0_list layout");
-}
-namespace {
-// Struct_141245180_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141245180_a1 {
-    int unk00;  // 00
-    unsigned char _pad_4[0x4];
-    void* unk08;  // 08
-    unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141245180_a1) == 0x20, "Struct_141245180_a1 layout");
 }
 extern "C" char BSTSmallArrayBase_SetSize(void* a1, unsigned int a2);
 
@@ -171,20 +150,20 @@ void MovementActorAvoidanceParameters::SetActorAvoidanceType(unsigned int mode /
 // sub_140ce0a20 with the small-array functor (vtbl 0x1418c03e8) and store it.
 void MovementActorAvoidanceParameters::AddActor(int value /* src: GUESS (high) */) {
     SKD_FN(141244f60);
-    Struct_141244f60_self* self = (Struct_141244f60_self*)this;
-    unsigned count = self->unk10;  // src: GUESS (high) element count at +0x10
+    clib::MovementActorAvoidanceParameters* self = (clib::MovementActorAvoidanceParameters*)this;
+    unsigned count = self->actors.size;  // src: GUESS (high) element count at +0x10
     for (unsigned i = 0; i < count; ++i) {  // src: GUESS (high) loop index over elements
         // bit 31 of the capacity word selects inline storage (+8) over the heap pointer stored at +8
-        char* data = (self->unk00 >= 0) ? (char*)self->unk08 : (char*)&self->unk08;  // src: GUESS (medium) element base
+        char* data = ((*(int*)&self->actors.capacity) >= 0) ? (char*)self->actors.data : (char*)&self->actors.data;  // src: GUESS (medium) element base
         if (((int*)data)[i] == value)
             return;  // already present, nothing to add
     }
     void* allocFunctor[4];  // src: GUESS (medium) small-array allocator functor
     allocFunctor[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable;
     allocFunctor[1] = self;
-    unsigned newIndex = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&self->unk10, allocFunctor, (unsigned int)self->unk00 & 0x7FFFFFFFu, 4u);  // src: GUESS (medium) reserved slot index
+    unsigned newIndex = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&self->actors.size, allocFunctor, (unsigned int)(*(int*)&self->actors.capacity) & 0x7FFFFFFFu, 4u);  // src: GUESS (medium) reserved slot index
     if (newIndex != 0xFFFFFFFFu) {  // src: GUESS (medium) 0xFFFFFFFF signals failure
-        char* data = (self->unk00 >= 0) ? (char*)self->unk08 : (char*)&self->unk08;  // src: GUESS (medium) element base
+        char* data = ((*(int*)&self->actors.capacity) >= 0) ? (char*)self->actors.data : (char*)&self->actors.data;  // src: GUESS (medium) element base
         ((int*)data)[newIndex] = value;
     }
 }
@@ -227,13 +206,13 @@ __int64 MovementActorAvoidanceParameters::WriteUInt32Array(PathingStreamSaveGame
 // sub_141245180: deserializes a small-buffer array and trailing field from a stream
 int64_t MovementActorAvoidanceParameters::BSTSmallArray_uint32_Read(PathingStreamLoadGame* a2) {
     SKD_FN(141245180);
-    Struct_141245180_a1* a1 = (Struct_141245180_a1*)this;
+    clib::MovementActorAvoidanceParameters* a1 = (clib::MovementActorAvoidanceParameters*)this;
     unsigned int count;
     ((void (*)(void*, unsigned int*))(*(PathingStreamLoadGame_vtbl**)(a2))->DoRead_4)(a2, &count);
     BSTSmallArrayBase_SetSize(a1, count);
     for (unsigned int i = 0; i < count; ++i) {
-        char* data = a1->unk00 < 0 ? (char*)&a1->unk08 : (char*)a1->unk08;
+        char* data = (*(int*)&a1->actors.capacity) < 0 ? (char*)&a1->actors.data : (char*)a1->actors.data;
         ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(a2))->DoReadNumericID_C)(a2, data + (uint64_t)i * 4);
     }
-    return ((int64_t (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(a2))->DoRead_4)(a2, (char*)&a1->unk18);
+    return ((int64_t (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(a2))->DoRead_4)(a2, (char*)&a1->flags);
 }

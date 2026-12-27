@@ -73,18 +73,6 @@ __forceinline unsigned IndexOf(const clib::BSTArray<uint16_t>& list, uint16_t va
 }
 }
 // Written from the retail asm (gaps6, 2026-11-22); caller sub_1411e1040 (navmesh grid rebuild).
-namespace {
-// Struct_1411dd780_grid: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411dd780_grid {
-    unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    unsigned int unk14;                 // 14
-};
-static_assert(sizeof(Struct_1411dd780_grid) == 0x18, "Struct_1411dd780_grid layout");
-}
 struct MemoryManager;
 namespace {
 // Struct_1411dd7d0_grid: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -163,19 +151,6 @@ struct Struct_1411de020_cell {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1411de020_cell) == 0x18, "Struct_1411de020_cell layout");
-}
-namespace {
-// Struct_1411de020_grid: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411de020_grid {
-    unsigned int unk00;                 // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    unsigned char _pad_14[0x14];
-    Struct_1411de020_cell* unk28;  // 28
-};
-static_assert(sizeof(Struct_1411de020_grid) == 0x30, "Struct_1411de020_grid layout");
 }
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
 extern "C" char* BSTArrayBase_ctor(void* a);
@@ -279,10 +254,10 @@ bool BSNavmeshGrid::IsTriangleInGridCell(uint16_t triangle, unsigned cell) {
 // Written from the retail asm (gaps6, 2026-11-22); caller sub_1411e1040 (navmesh grid rebuild).
 float* BSNavmeshGrid::GetGridPosition(float* out /* src: GUESS (medium) */, unsigned x /* src: GUESS (medium) */, unsigned y /* src: GUESS (medium) */) {
     SKD_FN(1411dd780);
-    Struct_1411dd780_grid* grid /* src: GUESS (medium) */ = (Struct_1411dd780_grid*)this;
-    *(unsigned*)&out[2] = grid->unk14;
-    float fx = (float)x * grid->unk04 + grid->unk0C;  // src: GUESS (medium) corner x = origin + x * cell size
-    float fy = (float)y * grid->unk08 + grid->unk10;  // src: GUESS (medium) corner y = origin + y * cell size
+    clib::BSNavmeshGrid* grid /* src: GUESS (medium) */ = (clib::BSNavmeshGrid*)this;
+    *(unsigned*)&out[2] = (*(unsigned int*)&grid->gridBoundsMin.z);
+    float fx = (float)x * grid->columnSectionLen + grid->gridBoundsMin.x;  // src: GUESS (medium) corner x = origin + x * cell size
+    float fy = (float)y * grid->rowSectionLen + grid->gridBoundsMin.y;  // src: GUESS (medium) corner y = origin + y * cell size
     out[0] = fx;
     out[1] = fy;
     return out;
@@ -393,15 +368,15 @@ void* BSNavmeshGrid::Construct_1411dd1c0() {
 // grid = {u32 stride, f32 cellW, f32 cellH, f32 minX, f32 minY, ..., +0x28 cells (0x18 each: u16* ids, ..., u32 count at +0x10)}.
 void BSNavmeshGrid::BSGrid_QueryRectUniqueIds(float* p1 /* src: GUESS (medium) */, float* p2 /* src: GUESS (medium) */, BSGridIdArray* out /* src: GUESS (medium) */) {
     SKD_FN(1411de020);
-    float minX = ((Struct_1411de020_grid*)this)->unk0C;  // src: GUESS (medium)
-    float invW = *(float*)kFloat_1_copy10 / ((Struct_1411de020_grid*)this)->unk04;  // src: GUESS (medium)
+    float minX = ((clib::BSNavmeshGrid*)this)->gridBoundsMin.x;  // src: GUESS (medium)
+    float invW = *(float*)kFloat_1_copy10 / ((clib::BSNavmeshGrid*)this)->columnSectionLen;  // src: GUESS (medium)
     float fx1 = floorLike_1411de020((p1[0] - minX) * invW);  // src: GUESS (medium)
     int col1 = fx1;  // src: GUESS (medium)
-    float minY = ((Struct_1411de020_grid*)this)->unk10;  // src: GUESS (medium)
-    float invH = *(float*)kFloat_1_copy10 / ((Struct_1411de020_grid*)this)->unk08;  // src: GUESS (medium)
+    float minY = ((clib::BSNavmeshGrid*)this)->gridBoundsMin.y;  // src: GUESS (medium)
+    float invH = *(float*)kFloat_1_copy10 / ((clib::BSNavmeshGrid*)this)->rowSectionLen;  // src: GUESS (medium)
     float fy1 = floorLike_1411de020((p1[1] - minY) * invH);  // src: GUESS (medium)
     int row1 = fy1;  // src: GUESS (medium)
-    int maxIdx = (int)(((Struct_1411de020_grid*)this)->unk00) - 1;  // src: GUESS (medium)
+    int maxIdx = (int)(((clib::BSNavmeshGrid*)this)->gridSize) - 1;  // src: GUESS (medium)
     row1 = clampIdx(row1, maxIdx);
     col1 = clampIdx(col1, maxIdx);
     float dx2 = p2[0] - minX;  // src: GUESS (medium)
@@ -416,8 +391,8 @@ void BSNavmeshGrid::BSGrid_QueryRectUniqueIds(float* p1 /* src: GUESS (medium) *
     // Append the ids of every overlapped cell to the scrap array.
     for (int row = row1; row <= row2; ++row) {
         for (int col = col1; col <= col2; ++col) {
-            unsigned idx = ((Struct_1411de020_grid*)this)->unk00 * (unsigned)row + (unsigned)col;  // src: GUESS (medium)
-            Struct_1411de020_cell* cell = &((Struct_1411de020_grid*)this)->unk28[(unsigned long long)idx];  // src: GUESS (medium)
+            unsigned idx = ((clib::BSNavmeshGrid*)this)->gridSize * (unsigned)row + (unsigned)col;  // src: GUESS (medium)
+            Struct_1411de020_cell* cell = &(*(Struct_1411de020_cell**)&((clib::BSNavmeshGrid*)this)->gridData)[(unsigned long long)idx];  // src: GUESS (medium)
             if (cell->unk10 != 0) {
                 unsigned k = 0;  // src: GUESS (medium)
                 do {
@@ -439,7 +414,7 @@ void BSNavmeshGrid::BSGrid_QueryRectUniqueIds(float* p1 /* src: GUESS (medium) *
     unsigned total = out->count;  // src: GUESS (medium)
     if (total == 0) return;
     if (total > 1)
-        QuickSortUInt16Array(out, &((Struct_1411de020_grid*)this), 0, total - 1);
+        QuickSortUInt16Array(out, &((clib::BSNavmeshGrid*)this), 0, total - 1);
 
     Scrap dups;
     dups.alloc = 0;

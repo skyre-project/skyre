@@ -339,20 +339,6 @@ struct Struct_140204f00_item {
 };
 static_assert(sizeof(Struct_140204f00_item) == 0xC, "Struct_140204f00_item layout");
 }
-namespace {
-// Struct_140204f00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140204f00_self {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140204f00_self) == 0x28, "Struct_140204f00_self layout");
-}
 struct IAllocatorFunctor_140204f00;
 namespace {
 struct AllocFunctor {
@@ -809,34 +795,34 @@ void BGSDynamicPersistenceManager::Destroy() {
 // sub_140204f00: lock-guarded slot insert of a refcounted object, then release and optional vfunc dispatch.
 __int64 BGSDynamicPersistenceManager::QueueTask(void* item__p) {
     SKD_FN(140204f00);
-    Struct_140204f00_self* self /* src: GUESS (medium) */ = (Struct_140204f00_self*)this;
+    BGSDynamicPersistenceManager* self /* src: GUESS (medium) */ = (BGSDynamicPersistenceManager*)this;
     Struct_140204f00_item* item /* src: GUESS (medium) */ = (Struct_140204f00_item*)item__p;
     // BSRecursiveLock::Lock on the lock word at +0x18
-    ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(&self->unk18, 0);
+    ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(&self->taskArrayLock.owningThread, 0);
     AllocFunctor allocator;  // src: GUESS (medium) functor passed to ReserveSlot
     allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocator.owner = self;
     unsigned slot;  // src: GUESS (medium) index returned by the allocator call
     // BSTArrayBase::ReserveSlot on the array at +0x8/+0x10
-    slot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&self->unk10, &allocator, self->unk08, 8);
+    slot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&self->taskArray.size, &allocator, self->taskArray.capacity, 8);
     if (slot != 0xFFFFFFFFu) {
-        ((char**)self->unk00)[(__int64)slot] = (char*)item;
+        ((char**)self->taskArray.data)[(__int64)slot] = (char*)item;
         // the array holds a reference to item, so bump its refcount
         if (item)
             _InterlockedIncrement((volatile long*)&item->unk08);
     }
     _mm_lfence();
     // release the recursive lock if this thread owns it
-    if (self->unk18 == GetCurrentThreadId()) {
-        if (self->unk1C == 1) {
-            self->unk18 = 0;
+    if (self->taskArrayLock.owningThread == GetCurrentThreadId()) {
+        if (self->taskArrayLock.lockCount == 1) {
+            self->taskArrayLock.owningThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&self->unk1C, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&self->taskArrayLock.lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&self->unk1C);
+            _InterlockedDecrement((volatile long*)&self->taskArrayLock.lockCount);
         }
     }
-    unsigned state = self->unk20;  // src: GUESS (low) cached result; zero means dispatch below
+    unsigned state = (*(unsigned int*)&self->pauseCount);  // src: GUESS (low) cached result; zero means dispatch below
     if (!state)
         return ((long long (*)(void*, void*))(*(const IOManager_vtbl**)pIOManager)->AddTask)(pIOManager, item);  // class: GUESS (confidence: medium) (read, not recorded)
     return state;

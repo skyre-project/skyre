@@ -325,17 +325,6 @@ struct OutPair {
 };
 
 }
-namespace {
-// Struct_1414889d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414889d0_self {
-    unsigned char _pad_0[0x8];
-    char* unk08;  // 08
-    unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1414889d0_self) == 0x28, "Struct_1414889d0_self layout");
-}
 // Opaque_1414889d0_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414889d0_key;
 // 14148d460
@@ -429,8 +418,6 @@ struct TagScope_141489c10 {
     }
     ~TagScope_141489c10() { cellaudit_tls768 = old; }
 };
-}
-namespace {
 }
 // 14148d460
 namespace {
@@ -1286,20 +1273,20 @@ void* BSScript__ObjectBindPolicy::GetSingleBoundInfo(void* out__p, unsigned long
 // Checks an owner/lock pair against a vtable query, then releases the thread-owned lock on exit.
 bool BSScript__ObjectBindPolicy::HasBoundInfo(void* key__p) {
     SKD_FN(1414889d0);
-    Struct_1414889d0_self* self /* src: GUESS (medium) */ = (Struct_1414889d0_self*)this;
+    BSScript__ObjectBindPolicy* self /* src: GUESS (medium) */ = (BSScript__ObjectBindPolicy*)this;
     Opaque_1414889d0_key* key /* src: GUESS (medium) */ = (Opaque_1414889d0_key*)key__p;
     Opaque_1414889d0_key* keyCopy = key;  // src: GUESS (medium) copy of key whose address is taken
-    char* owner = self->unk08;  // src: GUESS (medium) object at +8
+    char* owner = (*(char**)&self->vm);  // src: GUESS (medium) object at +8
     void* ownerTarget = (*(void* (**)(void*))(*(char**)owner + 0x168))(owner);  // src: GUESS (low) virtual query result
     if (key == (*(void* (**)(void*))(*(char**)ownerTarget + 0x18))(ownerTarget))
         return 0;
     void* lockSlot;  // src: GUESS (medium) thread-owner slot
     LockRel relGuard;  // src: GUESS (high) RAII release of lockSlot
     relGuard.pv = &lockSlot;
-    ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockSlot, &self->unk18);
+    ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockSlot, &self->attachedScriptsLock);
     long long query[2];  // src: GUESS (medium) out-pair for sub_14148d460
     query[0] = 0;
-    bool result = BSTScrapHashMap_Find_8d460(&self->unk20, &keyCopy, query) && (int)query[0];  // src: GUESS (medium)
+    bool result = BSTScrapHashMap_Find_8d460(&self->attachedScripts, &keyCopy, query) && (int)query[0];  // src: GUESS (medium)
     if ((int)query[0] == 1)
         ((void (*)(void* self))sub_140630200)((int*)query[1]);
     return result;

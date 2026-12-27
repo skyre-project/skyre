@@ -24,6 +24,7 @@
 #include "types/IMovementState.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // Struct_141225d60_d_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -94,17 +95,6 @@ struct Struct_141225d60_el {
     char unk08;  // 08
 };
 static_assert(sizeof(Struct_141225d60_el) == 0x9, "Struct_141225d60_el layout");
-}
-
-namespace {
-// Struct_141224da0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141224da0_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141224da0_arr) == 0x18, "Struct_141224da0_arr layout");
 }
 
 namespace {
@@ -392,12 +382,12 @@ bool MovementPlannerArbiter::AddAgent(void** objPtr /* src: GUESS (medium) */) {
     char* appended = (char*)((MovementAgent*)obj)->GetPipelineStageInterface((void*)query);  // src: GUESS (medium) item to append; class: GUESS (confidence: medium) (read, not recorded)
     if (!appended)
         return false;
-    Struct_141224da0_arr* arr = (Struct_141224da0_arr*)&this->agentsA;  // src: GUESS (medium) pointer array {data, cap, size}
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->agentsA;  // src: GUESS (medium) pointer array {data, cap, size}
     ArrFunctor f(((char*)arr));  // src: GUESS (medium) guard object for the array growth call
-    unsigned appendIndex = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) append index
+    unsigned appendIndex = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) append index
     if (appendIndex == 0xFFFFFFFFu)
         return false;
-    ((char**)arr->unk00)[appendIndex] = appended;
+    ((char**)arr->data)[appendIndex] = appended;
     return true;
 }
 

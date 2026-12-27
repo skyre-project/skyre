@@ -18,6 +18,7 @@
 #include "types/BSTCommonLLMessageQueue.h"
 #include "types/BSTMessageQueue.h"
 #include "global_names.h"  // global names
+#include "types/BSStorage.h"
 
 namespace {
 // Struct_1409e7bb0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -35,19 +36,6 @@ struct Struct_1409e7bb0_node {
     char* unk08;  // 08
 };
 static_assert(sizeof(Struct_1409e7bb0_node) == 0x10, "Struct_1409e7bb0_node layout");
-}
-
-namespace {
-// Struct_1409e7bb0_streamBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409e7bb0_streamBase {
-    unsigned char _pad_0[0xC];
-    unsigned char unk0C;  // 0C
-    unsigned char _pad_D[0x3];
-    unsigned long long unk10;           // 10
-    unsigned char unk18;                // 18
-    unsigned char _pad_19[0x7];
-};
-static_assert(sizeof(Struct_1409e7bb0_streamBase) == 0x20, "Struct_1409e7bb0_streamBase layout");
 }
 
 namespace {
@@ -541,7 +529,7 @@ bool SkyrimVM::sub_1409e7bb0(void* stream__p, BSTCommonLLMessageQueue* list /* s
     SKD_FN(1409e7bb0);
     Stream* stream /* src: GUESS (medium) */ = (Stream*)stream__p;
     unsigned int nodeCount = 0;  // src: GUESS (medium)
-    Struct_1409e7bb0_streamBase* streamBase = (Struct_1409e7bb0_streamBase*)stream;  // src: GUESS (medium)
+    BSStorage* streamBase = (BSStorage*)stream;  // src: GUESS (medium)
     (void)((void*)this);
     // Spin lock on list+8 (0 -> 1) while counting nodes.
     while (_InterlockedCompareExchange((volatile long*)&list->lock, 1, 0));
@@ -552,16 +540,16 @@ bool SkyrimVM::sub_1409e7bb0(void* stream__p, BSTCommonLLMessageQueue* list /* s
     _mm_mfence();
     _InterlockedCompareExchange((volatile long*)&list->lock, 0, 1);
     unsigned int count = nodeCount;  // src: GUESS (medium)
-    if (streamBase->unk0C)
+    if ((*(unsigned char*)&streamBase->swapBytes))
         count = _byteswap_ulong(count);
     int result;  // src: GUESS (medium)
     bool ok;  // src: GUESS (medium)
-    if (streamBase->unk18 && streamBase->unk10) {
+    if (streamBase->useStreamBuffer && (*(unsigned long long*)&streamBase->streamBuffer)) {
         result = BSStorage_PrepareStreamBuffer(stream, 4u);
         ok = result == 0;
         if (result)
             return ok;  // src: GUESS (low)
-        Struct_1409e7bb0_writer* writer = (Struct_1409e7bb0_writer*)streamBase->unk10;  // src: GUESS (medium)
+        Struct_1409e7bb0_writer* writer = (Struct_1409e7bb0_writer*)(*(unsigned long long*)&streamBase->streamBuffer);  // src: GUESS (medium)
         *(unsigned int*)writer->unk10 = count;
         *(unsigned long long*)&writer->unk10 += 4;
     } else {

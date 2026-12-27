@@ -7,18 +7,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1410dd570_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410dd570_entries {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1410dd570_entries) == 0x18, "Struct_1410dd570_entries layout");
-}
+#include "types/_nested.h"
 
 namespace {
 // Struct_1410dd570_targetRoot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -116,10 +105,10 @@ void bhkCharacterPointCollector::addCdPoint(void* contact__p) {
         rootB = walk;
 
     hkpWorldObject* targetRoot = (hkpWorldObject*)((char*)rootB + rootB->off20);  // src: GUESS (medium)
-    Struct_1410dd570_entries* entries = (Struct_1410dd570_entries*)&this->collisions;  // src: GUESS (medium)
+    clib::BSTArray<void>* entries = (clib::BSTArray<void>*)&this->collisions;  // src: GUESS (medium)
 
     unsigned matchIdx = 0xFFFFFFFF;  // src: GUESS (medium)
-    unsigned count = entries->unk10;
+    unsigned count = entries->size;
     unsigned i = 0;
     if (count) {
         do {
@@ -165,7 +154,7 @@ void bhkCharacterPointCollector::addCdPoint(void* contact__p) {
         unsigned newIdx;  // src: GUESS (medium)
         {
             IAllocatorFunctor allocator(((char*)entries));  // src: GUESS (medium)
-            newIdx = BSTArrayBase_AddUninitialized(&entries->unk10, &allocator, entries->unk08, 0x50u);
+            newIdx = BSTArrayBase_AddUninitialized(&entries->size, &allocator, entries->capacity, 0x50u);
         }
         if (newIdx != 0xFFFFFFFF) {
             Elem50* elem = *(Elem50**)entries + newIdx;

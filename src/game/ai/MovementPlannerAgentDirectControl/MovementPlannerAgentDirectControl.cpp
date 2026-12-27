@@ -43,18 +43,6 @@ struct Guard {
 };
 }
 namespace {
-// Struct_1407a7bf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407a7bf0_self {
-    unsigned char _pad_0[0x28];
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    unsigned int unk40;                 // 40
-    unsigned int unk44;                 // 44
-    unsigned int unk48;                 // 48
-    unsigned char _pad_4C[0x4];
-};
-static_assert(sizeof(Struct_1407a7bf0_self) == 0x50, "Struct_1407a7bf0_self layout");
-}
-namespace {
 // Struct_1407a7a80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a7a80_a1 {
     unsigned char _pad_0[0x28];
@@ -194,13 +182,13 @@ void MovementPlannerAgentDirectControl::SetTargetSpeed(float value /* src: GUESS
 // sub_1407a7bf0: lock self+0x28, copy 3 dwords from src into self+0x40..0x48, unlock self+0x28.
 void MovementPlannerAgentDirectControl::SetTargetAngle(unsigned int* src) {
     SKD_FN(1407a7bf0);
-    Struct_1407a7bf0_self* self = (Struct_1407a7bf0_self*)this;
-    clib::BSReadWriteLock* lock = (clib::BSReadWriteLock*)&self->unk28;
+    MovementPlannerAgentDirectControl* self = (MovementPlannerAgentDirectControl*)this;
+    clib::BSReadWriteLock* lock = (clib::BSReadWriteLock*)&self->lock;
     try {
         BSReadWriteLock_LockForWrite(lock);
-        self->unk40 = src[0];
-        self->unk44 = src[1];
-        self->unk48 = src[2];
+        (*(unsigned int*)&self->targetAngle.x) = src[0];
+        (*(unsigned int*)&self->targetAngle.y) = src[1];
+        (*(unsigned int*)&self->targetAngle.z) = src[2];
         if (lock)
             BSReadWriteLock_UnlockForWrite(lock);
     } catch (...) {

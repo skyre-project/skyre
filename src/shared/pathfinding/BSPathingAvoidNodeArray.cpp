@@ -4,21 +4,8 @@
 #include "types/Struct_1404faa30.h"
 #include <math.h>
 #include "global_names.h"  // global names
+#include "types/BSPathingAvoidNode.h"
 
-namespace {
-// Struct_1411feb10_recBase: the fields this code uses; src: SHAPE (11 accesses, class not known)
-struct Struct_1411feb10_recBase {
-    unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    int unk20;                          // 20
-};
-}
 extern "C" float DAT_14331c458, DAT_14331c45c, DAT_14331c460;
 
 // sub_1411feb10  name: BSPathingAvoidNodeArray::ComputeCenter  // src: LE_MAP (?ComputeCenter@BSPathingAvoidNodeArray@@QBEMABVNiPoint3@@AAV2@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -46,15 +33,15 @@ float BSPathingAvoidNodeArray::ComputeCenter(float* query /* src: GUESS (medium)
         accZ = g_HighProcessData_ctor_float_2;
         do {
             char* recBase = (char*)recs->unk00;  // src: GUESS (medium)
-            float weight = ((Struct_1411feb10_recBase*)((char*)recBase + recOff))->unk1C;  // src: GUESS (medium)
+            float weight = ((BSPathingAvoidNode*)((char*)recBase + recOff))->cost;  // src: GUESS (medium)
             float px = *(float*)(recOff + recBase);  // src: GUESS (medium)
-            float py = ((Struct_1411feb10_recBase*)((char*)recBase + recOff))->unk04;  // src: GUESS (medium)
-            float pz = ((Struct_1411feb10_recBase*)((char*)recBase + recOff))->unk08;  // src: GUESS (medium)
-            if (((Struct_1411feb10_recBase*)((char*)recBase + recOff))->unk20 == 1) {
+            float py = ((BSPathingAvoidNode*)((char*)recBase + recOff))->point1.y;  // src: GUESS (medium)
+            float pz = ((BSPathingAvoidNode*)((char*)recBase + recOff))->point1.z;  // src: GUESS (medium)
+            if ((*(int*)&((BSPathingAvoidNode*)((char*)recBase + recOff))->type) == 1) {
                 // type 1: segment, clamp closest point to its endpoints
-                float segDx = ((Struct_1411feb10_recBase*)((char*)recBase + recOff))->unk0C - px;  // src: GUESS (medium)
-                float segDy = ((Struct_1411feb10_recBase*)((char*)recBase + recOff))->unk10 - py;  // src: GUESS (medium)
-                float segDz = ((Struct_1411feb10_recBase*)((char*)recBase + recOff))->unk14 - pz;  // src: GUESS (medium)
+                float segDx = ((BSPathingAvoidNode*)((char*)recBase + recOff))->end.x - px;  // src: GUESS (medium)
+                float segDy = ((BSPathingAvoidNode*)((char*)recBase + recOff))->end.y - py;  // src: GUESS (medium)
+                float segDz = ((BSPathingAvoidNode*)((char*)recBase + recOff))->end.z - pz;  // src: GUESS (medium)
                 float proj = (query[1] - py) * segDy + (query[0] - px) * segDx + (query[2] - pz) * segDz;  // src: GUESS (medium)
                 if (0.0f <= proj) {
                     float segLen2 = segDy * segDy + segDx * segDx + segDz * segDz;  // src: GUESS (medium)
@@ -76,9 +63,9 @@ float BSPathingAvoidNodeArray::ComputeCenter(float* query /* src: GUESS (medium)
                         py = segDy * proj * segLen + py;
                         pz = segDz * proj * segLen + pz;
                     } else {
-                        px = ((Struct_1411feb10_recBase*)((char*)recBase + recOff))->unk0C;
-                        py = ((Struct_1411feb10_recBase*)((char*)recBase + recOff))->unk10;
-                        pz = ((Struct_1411feb10_recBase*)((char*)recBase + recOff))->unk14;
+                        px = ((BSPathingAvoidNode*)((char*)recBase + recOff))->end.x;
+                        py = ((BSPathingAvoidNode*)((char*)recBase + recOff))->end.y;
+                        pz = ((BSPathingAvoidNode*)((char*)recBase + recOff))->end.z;
                     }
                 }
             }
@@ -89,7 +76,7 @@ float BSPathingAvoidNodeArray::ComputeCenter(float* query /* src: GUESS (medium)
             centroid[1] = accY;
             *centroid = accX;
             centroid[2] = accZ;
-            scalarSum = scalarSum + ((Struct_1411feb10_recBase*)((char*)recBase + recOff))->unk18;
+            scalarSum = scalarSum + ((BSPathingAvoidNode*)((char*)recBase + recOff))->radius;
             recOff = recOff + 0x24;
             remaining = remaining - 1;
         } while (remaining != 0);

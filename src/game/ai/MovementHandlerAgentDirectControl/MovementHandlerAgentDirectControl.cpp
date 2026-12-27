@@ -111,21 +111,6 @@ static_assert(sizeof(Struct_1407a2f40_self) == 0x68, "Struct_1407a2f40_self layo
 }
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);
-namespace {
-// Struct_1407a3020_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407a3020_a1 {
-    unsigned char _pad_0[0x20];
-    float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
-    unsigned char _pad_2C[0x10];
-    float unk3C;  // 3C
-    unsigned char _pad_40[0x10];
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407a3020_a1) == 0x60, "Struct_1407a3020_a1 layout");
-}
 extern "C" float crt_fmodf(float a0, float a1);
 // 1415a988e
 namespace {
@@ -179,24 +164,6 @@ struct UnlockGuard {
         if (p) BSReadWriteLock_UnlockForWrite(p);
     }
 };
-}
-namespace {
-// Struct_1407a3300_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407a3300_a1 {
-    unsigned char _pad_0[0x30];
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
-    unsigned int unk38;                 // 38
-    unsigned char _pad_3C[0x8];
-    float unk44;  // 44
-    unsigned char _pad_48[0x8];
-    unsigned char unk50[0x18];          // 50  src: SHAPE (embedded object: address only)
-    unsigned int unk68;                 // 68
-    unsigned int unk6C;                 // 6C
-    unsigned int unk70;                 // 70
-    unsigned char _pad_74[0x4];
-};
-static_assert(sizeof(Struct_1407a3300_a1) == 0x78, "Struct_1407a3300_a1 layout");
 }
 // 140ce3520
 namespace {
@@ -382,22 +349,22 @@ void MovementHandlerAgentDirectControl::SetMovementSpeed(float a2) {
 // Draft fk05 checked line by line against the retail asm (2026-11-26); it was a trap stub.
 void MovementHandlerAgentDirectControl::RampToMovementDirection(void* a2__p, float a3) {
     SKD_FN(1407a3020);
-    Struct_1407a3020_a1* a1 = (Struct_1407a3020_a1*)this;
+    MovementHandlerAgentDirectControl* a1 = (MovementHandlerAgentDirectControl*)this;
     const Vec3* a2 = (const Vec3*)a2__p;
-    SpinLockGuard guard((char*)&a1->unk50);
+    SpinLockGuard guard((char*)&a1->lock);
     if (!(a3 >= 0.0099999998f)) {
         SetImmediate((char*)a1, a2);
     } else {
-        float dx = WrapAngleDelta(a2->x - a1->unk20);
-        float dy = WrapAngleDelta(a2->y - a1->unk24);
+        float dx = WrapAngleDelta(a2->x - a1->stateMovementDirectionEulerX);
+        float dy = WrapAngleDelta(a2->y - a1->stateMovementDirectionEulerY);
         float dz = WrapAngleDelta(a2->z - a1->unk28);
 
-        Vec3* dst = (Vec3*)&a1->unk58;
-        *dst = *(const Vec3*)&a1->unk20;
+        Vec3* dst = (Vec3*)&a1->targetMovementDirectionEuler;
+        *dst = *(const Vec3*)&a1->stateMovementDirectionEulerX;
         dst->x += dx;
         dst->y += dy;
         dst->z += dz;
-        a1->unk3C = a3;
+        (*(float*)&a1->stateMovementDirectionEulerTimeLeft) = a3;
     }
 }
 
@@ -428,22 +395,22 @@ void MovementHandlerAgentDirectControl::RampToMovementSpeed(float value /* src: 
 // Set target 3D vector with lock guard
 void MovementHandlerAgentDirectControl::RampToRotationSpeed(const uint32_t* a2, float value /* src: GUESS (low) */) {
     SKD_FN(1407a3300);
-    Struct_1407a3300_a1* object /* src: GUESS (low) */ = (Struct_1407a3300_a1*)this;
-    ReadWriteLockGuard outerGuard(((char*)&object->unk50));
+    MovementHandlerAgentDirectControl* object /* src: GUESS (low) */ = (MovementHandlerAgentDirectControl*)this;
+    ReadWriteLockGuard outerGuard(((char*)&object->lock));
     if (value < 0.01f) {
-        ReadWriteLockGuard innerGuard(((char*)&object->unk50));
-        object->unk30 = a2[0];
-        object->unk34 = a2[1];
-        object->unk38 = a2[2];
-        object->unk68 = a2[0];
-        object->unk6C = a2[1];
-        object->unk70 = a2[2];
-        object->unk44 = 0.0f;
+        ReadWriteLockGuard innerGuard(((char*)&object->lock));
+        (*(unsigned int*)&object->stateMovementRotationSpeedMult.x) = a2[0];
+        (*(unsigned int*)&object->stateMovementRotationSpeedMult.y) = a2[1];
+        (*(unsigned int*)&object->stateMovementRotationSpeedMult.z) = a2[2];
+        (*(unsigned int*)&object->targetMovementRotationSpeedMult.x) = a2[0];
+        (*(unsigned int*)&object->targetMovementRotationSpeedMult.y) = a2[1];
+        (*(unsigned int*)&object->targetMovementRotationSpeedMult.z) = a2[2];
+        (*(float*)&object->stateMovementRotationSpeedMultTimeLeft) = 0.0f;
     } else {
-        object->unk68 = a2[0];
-        object->unk6C = a2[1];
-        object->unk70 = a2[2];
-        object->unk44 = value;
+        (*(unsigned int*)&object->targetMovementRotationSpeedMult.x) = a2[0];
+        (*(unsigned int*)&object->targetMovementRotationSpeedMult.y) = a2[1];
+        (*(unsigned int*)&object->targetMovementRotationSpeedMult.z) = a2[2];
+        (*(float*)&object->stateMovementRotationSpeedMultTimeLeft) = value;
     }
 }
 

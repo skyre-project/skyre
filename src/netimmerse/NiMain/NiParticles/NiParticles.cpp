@@ -81,19 +81,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct BSGeometry;
 struct MemoryManager;
 struct NiCloningProcess;
-namespace {
-// Struct_140f04cc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f04cc0_a1 {
-    unsigned char _pad_0[0x138];
-    void* unk138;  // 138
-    unsigned char _pad_140[0x20];
-    unsigned short unk160;              // 160
-    unsigned short unk162;              // 162
-    unsigned short unk164;              // 164
-    unsigned short unk166;              // 166
-};
-static_assert(sizeof(Struct_140f04cc0_a1) == 0x168, "Struct_140f04cc0_a1 layout");
-}
 // Opaque_140f04cc0_oldData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f04cc0_oldData;
 namespace {
@@ -357,16 +344,16 @@ NiParticles* NiParticles::DeletingDtor(unsigned int freeMemory /* src: GUESS (me
 // sub_140f04cc0: NiParticles::CreateClone
 void* NiParticles::CreateClone_140f04cc0(NiCloningProcess* a2) {
     SKD_FN(140f04cc0);
-    Struct_140f04cc0_a1* a1 = (Struct_140f04cc0_a1*)this;
+    NiParticles* a1 = (NiParticles*)this;
     TagScope tag(0x3D);
 
     Struct_140f04cc0_clone* clone = (Struct_140f04cc0_clone*)(new NiParticles_140f04cc0());
     BSGeometry_CopyMembers(a1, clone, a2);
 
-    clone->unk160 = a1->unk160;
-    clone->unk162 = a1->unk162;
-    clone->unk164 = a1->unk164;
-    clone->unk166 = a1->unk166;
+    clone->unk160 = a1->farFadeBegin;
+    clone->unk162 = a1->farFadeEnd;
+    clone->unk164 = a1->nearFadeBegin;
+    clone->unk166 = a1->nearFadeEnd;
 
     Opaque_140f04cc0_oldData* oldData = (Opaque_140f04cc0_oldData*)clone->unk138;
     if (oldData) {
@@ -374,11 +361,11 @@ void* NiParticles::CreateClone_140f04cc0(NiCloningProcess* a2) {
         (*(void (**)(void*, void*))(*(char**)mgr + 0x90))(mgr, oldData);
     }
 
-    void* srcData = a1->unk138;
+    void* srcData = (*(void**)&a1->rendererData);
     if (srcData) {
         void* mgr = IRendererResourceManager_pInstance;
         (*(void (**)(void*, void*))(*(char**)mgr + 0x88))(mgr, srcData);
-        clone->unk138 = a1->unk138;
+        clone->unk138 = (*(void**)&a1->rendererData);
     }
 
     return clone;

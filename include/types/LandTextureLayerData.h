@@ -12,7 +12,9 @@
 
 struct LandTextureLayerData {
     void* unk00;                              // 00
-    unsigned char _pad_8[0x18];
+    char* unk08;                        // 08
+    char* unk10;                        // 10
+    char* unk18;                        // 18
     void* unk20;                              // 20  // src: SHAPE (gap member: 3 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_28[0x1208];
     void* unk1230;                            // 1230  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)

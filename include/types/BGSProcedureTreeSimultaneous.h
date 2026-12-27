@@ -61,7 +61,8 @@ struct BGSProcedureTreeSimultaneous : public BGSTypedItem {
     uint32_t completionFlags;                 // 28  std::uint32_t  // src: GUESS (confidence: medium) (bit 2 makes the node wait for all children instead of one)
     unsigned char _pad_2C[0x4];
     void* flagOverrides;                      // 30  // src: FO4_PDB +0x30 (old: unk30)
-    unsigned char _pad_38[0x8];
+    signed char unk38;                  // 38
+    unsigned char _pad_39[0x7];
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSProcedureTreeSimultaneous* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_140459120

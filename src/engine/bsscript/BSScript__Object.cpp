@@ -111,17 +111,6 @@ extern "C" void sub_1414ab2b0(void* a, void* b);
 extern "C" long long BSScript_Internal_WritableTypeTable_AddToTypeTable(void* a, void* b, BSScript__IVMSaveLoadInterface* c);  // 1414ac720
 extern "C" long long BSScript_Variable_PreSave(void* a, void* b);  // 141490ac0
 namespace {
-// Struct_14148e360_saveRec: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14148e360_saveRec {
-    unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
-    unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-};
-static_assert(sizeof(Struct_14148e360_saveRec) == 0x28, "Struct_14148e360_saveRec layout");
-}
-namespace {
 // Struct_14148e360_r15_val: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14148e360_r15_val {
     unsigned char _pad_0[0x80];
@@ -223,18 +212,6 @@ struct Struct_14148e8a0_unk08 {
     char* unk08;  // 08
 };
 static_assert(sizeof(Struct_14148e8a0_unk08) == 0x10, "Struct_14148e8a0_unk08 layout");
-}
-namespace {
-// Struct_14148e8a0_scriptState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14148e8a0_scriptState {
-    unsigned int unk00;  // 00
-    unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    void* unk18;                        // 18
-    unsigned long long unk20;           // 20
-};
-static_assert(sizeof(Struct_14148e8a0_scriptState) == 0x28, "Struct_14148e8a0_scriptState layout");
 }
 // Opaque_14148e8a0_tbl: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14148e8a0_tbl;
@@ -755,8 +732,8 @@ long long BSScript__Object::PreSave(BSScript__IVMSaveLoadInterface* akSaveLoadIn
 // Reconstructed sub_14148e360 (BSScript::Internal::Object save game writer)
 bool BSScript__Object::SaveObject(BSMemStorage* storage /* src: GUESS (medium) */, BSScript__IVMSaveLoadInterface* obj /* src: GUESS (medium) */, BSScript__IVirtualMachine* writer /* src: GUESS (medium) */) {
     SKD_FN(14148e360);
-    Struct_14148e360_saveRec* saveRec /* src: GUESS (low) */ = (Struct_14148e360_saveRec*)this;
-    uint64_t rdi_val = saveRec->unk18;
+    BSScript__Object* saveRec /* src: GUESS (low) */ = (BSScript__Object*)this;
+    uint64_t rdi_val = (*(unsigned long long*)&saveRec->lockStructure);
     uint64_t r15_val = rdi_val;
     unsigned int ebx_val = *(unsigned int*)saveRec;
 
@@ -811,9 +788,9 @@ after_basic:
         TagScope scope(0x14);
         BSFixedString str29;
         void* mgr = (*(void**)&BSScript_Object_pHandlePolicy);
-        ((SkyrimScript__HandlePolicy*)mgr)->ConvertHandleToString(saveRec->unk20, &str29.data);  // class: GUESS (confidence: medium) (read, not recorded)
+        ((SkyrimScript__HandlePolicy*)mgr)->ConvertHandleToString(saveRec->handle, &str29.data);  // class: GUESS (confidence: medium) (read, not recorded)
         char buffer[1024];
-        Struct_14148e360_type_info* type_info = (Struct_14148e360_type_info*)saveRec->unk08;
+        Struct_14148e360_type_info* type_info = (Struct_14148e360_type_info*)(*(unsigned long long*)&saveRec->type);
         crt_sprintf_s_18990(
             buffer,
             0x400,
@@ -828,7 +805,7 @@ check_bit0:
         return ok && !BSStream_WriteUInt32((char*)storage, 0);
     }
 
-    unsigned int count = BSScript_ObjectTypeInfo_GetVariableCount((void*)saveRec->unk08);
+    unsigned int count = BSScript_ObjectTypeInfo_GetVariableCount((void*)(*(unsigned long long*)&saveRec->type));
     if (!ok || BSStream_WriteUInt32((char*)storage, count))
         return false;
 
@@ -843,11 +820,11 @@ check_bit0:
         if (!var_ok) {
             BSFixedString str29;
             void* mgr = (*(void**)&BSScript_Object_pHandlePolicy);
-            ((SkyrimScript__HandlePolicy*)mgr)->ConvertHandleToString(saveRec->unk20, &str29.data);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((SkyrimScript__HandlePolicy*)mgr)->ConvertHandleToString(saveRec->handle, &str29.data);  // class: GUESS (confidence: medium) (read, not recorded)
             BSFixedString str28("<unknown variable>");
-            BSScript_ObjectTypeInfo_GetNameForVariable((void*)saveRec->unk08, &str28.data, i);
+            BSScript_ObjectTypeInfo_GetNameForVariable((void*)(*(unsigned long long*)&saveRec->type), &str28.data, i);
             char buffer[1024];
-            Struct_14148e360_type_info* type_info = (Struct_14148e360_type_info*)saveRec->unk08;
+            Struct_14148e360_type_info* type_info = (Struct_14148e360_type_info*)(*(unsigned long long*)&saveRec->type);
             crt_sprintf_s_18990(
                 buffer,
                 0x400,
@@ -933,7 +910,7 @@ char BSScript__Object::SaveEmptyObject(BSMemStorage* arkStorage /* name src: FO4
 // static
 bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScript__IVMSaveLoadInterface* vm /* src: GUESS (low) */, BSScript__Internal__VirtualMachine* reporter /* src: GUESS (low) */, bool* okFlag /* src: GUESS (low) */, unsigned int* outHandle /* src: GUESS (low) */) {
     SKD_FN(14148e8a0);
-    Struct_14148e8a0_scriptState* scriptState /* src: GUESS (medium) */ = (Struct_14148e8a0_scriptState*)scriptState__p;
+    BSScript__Object* scriptState /* src: GUESS (medium) */ = (BSScript__Object*)scriptState__p;
     StreamReader* reader /* src: GUESS (medium) */ = (StreamReader*)reader__p;
     TagScope_14148e8a0 tagGuard(0x16);
 
@@ -943,8 +920,8 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
     bool ok0 = (readResult == 0);  // src: GUESS (low)
 
     if (scriptState) {
-        scriptState->unk00 &= 0xFFFFFFF8u;
-        scriptState->unk00 |= (flags & 1) | ((flags & 2) * 2) | ((flags >> 2) & 2);
+        scriptState->constructed &= 0xFFFFFFF8u;
+        scriptState->constructed |= (flags & 1) | ((flags & 2) * 2) | ((flags >> 2) & 2);
     }
 
     BSFixedString_14148e8a0 stateStr((void* const*)InputEvent_QUserEvent_7eed0());
@@ -967,8 +944,8 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
     }
 
     if (scriptState) {
-        BSFixedString_assign_b11e0((char**)&scriptState->unk10, (char**)&stateStr);
-        scriptState->unk00 = (scriptState->unk00 & 7u) | (val1 * 8);
+        BSFixedString_assign_b11e0((char**)&scriptState->currentState, (char**)&stateStr);
+        scriptState->constructed = (scriptState->constructed & 7u) | (val1 * 8);
     }
 
     bool bOk2 = true;
@@ -992,7 +969,7 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
             bOk2 = res;
             volatile long* refPtr = refObj;  // src: GUESS (medium)
             if (refPtr) {
-                *(volatile long**)&scriptState->unk18 = refPtr;
+                *(volatile long**)&scriptState->lockStructure = refPtr;
                 _InterlockedIncrement(refPtr);
                 refPtr = refObj;
             }
@@ -1008,29 +985,29 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
     }
 
     if ((flags & 0x10) && scriptState) {
-        _m_prefetchw(&scriptState->unk18);
+        _m_prefetchw(&scriptState->lockStructure);
         long oldVal;
         do {
-            oldVal = *(volatile long*)&scriptState->unk18;
-        } while (oldVal != _InterlockedCompareExchange((volatile long*)&scriptState->unk18, oldVal | 1, oldVal));
+            oldVal = *(volatile long*)&scriptState->lockStructure;
+        } while (oldVal != _InterlockedCompareExchange((volatile long*)&scriptState->lockStructure, oldVal | 1, oldVal));
     }
 
     if ((!ok || !bOk2) && scriptState) {
         BSFixedString_14148e8a0 errStr;
-        (*(SkyrimScript__HandlePolicy**)&BSScript_Object_pHandlePolicy)->ConvertHandleToString(scriptState->unk20, &errStr);
+        (*(SkyrimScript__HandlePolicy**)&BSScript_Object_pHandlePolicy)->ConvertHandleToString(scriptState->handle, &errStr);
         char buf1[1024];
         crt_sprintf_s_18990(
             buf1,
             0x400,
             "Failed to read basic script data for %s attached to %s",
-            (const char*)((Struct_14148e8a0_unk08*)scriptState->unk08)->unk08,
+            (const char*)((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->unk08,
             errStr.data);
         ((void (*)(void*, char*, uint64_t))(*(BSScript__Internal__VirtualMachine_vtbl**)reporter)->PostErrorToLogger_3)(reporter, buf1, 2);  // class: GUESS (confidence: medium) (read, not recorded)
     }
 
     *okFlag = (*okFlag && bOk2);
 
-    uint32_t varLimit = scriptState ? BSScript_ObjectTypeInfo_GetVariableCount((void*)scriptState->unk08) : 0;  // src: GUESS (low)
+    uint32_t varLimit = scriptState ? BSScript_ObjectTypeInfo_GetVariableCount((void*)(*(unsigned long long*)&scriptState->type)) : 0;  // src: GUESS (low)
 
     uint32_t rawCount;
     if (ok && ((BSStorage*)reader)->Read(4, &rawCount) == 0) {
@@ -1044,18 +1021,18 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
         ScrapArray idxArr;
         uint8_t foundType = 0;
         if (scriptState) {
-            Struct_14148e8a0_ti* ti = (Struct_14148e8a0_ti*)scriptState->unk08;
+            Struct_14148e8a0_ti* ti = (Struct_14148e8a0_ti*)(*(unsigned long long*)&scriptState->type);
             Opaque_14148e8a0_tbl* tbl = (Opaque_14148e8a0_tbl*)vm->GetReadableTypeTable();
             foundType = BSScript_Internal_ReadableTypeTable_GetTypeIndexArray((void**)tbl, &ti->unk08, &idxArr);
             if (!foundType) {
                 BSFixedString_14148e8a0 errStr;
-                (*(SkyrimScript__HandlePolicy**)&BSScript_Object_pHandlePolicy)->ConvertHandleToString(scriptState->unk20, &errStr);
+                (*(SkyrimScript__HandlePolicy**)&BSScript_Object_pHandlePolicy)->ConvertHandleToString(scriptState->handle, &errStr);
                 char buf2[1024];
                 crt_sprintf_s_18990(
                     buf2,
                     0x400,
                     "Could not find type %s in the type table in save",
-                    (const char*)((Struct_14148e8a0_unk08*)scriptState->unk08)->unk08);
+                    (const char*)((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->unk08);
                 ((void (*)(void*, char*, uint64_t))(*(BSScript__Internal__VirtualMachine_vtbl**)reporter)->PostErrorToLogger_3)(reporter, buf2, 1);  // class: GUESS (confidence: medium) (read, not recorded)
             }
         }
@@ -1079,21 +1056,21 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
                                     0x400,
                                     "Variable index %u from variable index table on script %s loaded from save is out of range. Variable NOT loaded.",
                                     idx,
-                                    (const char*)((Struct_14148e8a0_unk08*)scriptState->unk08)->unk08);
+                                    (const char*)((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->unk08);
                                 ((void (*)(void*, char*, uint64_t))(*(BSScript__Internal__VirtualMachine_vtbl**)reporter)->PostErrorToLogger_3)(reporter, buf3, 1);  // class: GUESS (confidence: medium) (read, not recorded)
                             }
                         }
                     }
                 } else {
                     BSFixedString_14148e8a0 errStr;
-                    (*(SkyrimScript__HandlePolicy**)&BSScript_Object_pHandlePolicy)->ConvertHandleToString(scriptState->unk20, &errStr);
+                    (*(SkyrimScript__HandlePolicy**)&BSScript_Object_pHandlePolicy)->ConvertHandleToString(scriptState->handle, &errStr);
                     char buf4[1024];
                     crt_sprintf_s_18990(
                         buf4,
                         0x400,
                         "Failed to read variable data for variable %u on script %s attached to %s from save",
                         i,
-                        (const char*)((Struct_14148e8a0_unk08*)scriptState->unk08)->unk08,
+                        (const char*)((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->unk08,
                         errStr.data);
                     ((void (*)(void*, char*, uint64_t))(*(BSScript__Internal__VirtualMachine_vtbl**)reporter)->PostErrorToLogger_3)(reporter, buf4, 2);  // class: GUESS (confidence: medium) (read, not recorded)
                 }
@@ -1107,13 +1084,13 @@ bool BSScript__Object::LoadObject(void* scriptState__p, void* reader__p, BSScrip
         ok = false;
         if (scriptState) {
             BSFixedString_14148e8a0 errStr;
-            (*(SkyrimScript__HandlePolicy**)&BSScript_Object_pHandlePolicy)->ConvertHandleToString(scriptState->unk20, &errStr);
+            (*(SkyrimScript__HandlePolicy**)&BSScript_Object_pHandlePolicy)->ConvertHandleToString(scriptState->handle, &errStr);
             char buf5[1024];
             crt_sprintf_s_18990(
                 buf5,
                 0x400,
                 "Failed to read variable count for script %s attached to %s from save",
-                (const char*)((Struct_14148e8a0_unk08*)scriptState->unk08)->unk08,
+                (const char*)((Struct_14148e8a0_unk08*)(*(unsigned long long*)&scriptState->type))->unk08,
                 errStr.data);
             ((void (*)(void*, char*, uint64_t))(*(BSScript__Internal__VirtualMachine_vtbl**)reporter)->PostErrorToLogger_3)(reporter, buf5, 2);  // class: GUESS (confidence: medium) (read, not recorded)
         }

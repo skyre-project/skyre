@@ -20,21 +20,6 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_14157cd10_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14157cd10_dst {
-    unsigned char _pad_0[0x30];
-    unsigned char unk30[0x30];          // 30  src: SHAPE (embedded object: address only)
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
-    unsigned int unk6C;                 // 6C
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
-};
-static_assert(sizeof(Struct_14157cd10_dst) == 0x78, "Struct_14157cd10_dst layout");
-}
-
-namespace {
 // Struct_14157d6e0_listNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14157d6e0_listNode {
     unsigned char _pad_0[0x8];
@@ -275,15 +260,15 @@ NiObject* BSPSysSimpleColorModifier::CreateClone(void* kCloning /* name src: FO4
     NiCloningProcess* cloning = (NiCloningProcess*)kCloning;
     TagScope scope(0x3D);  // src: GUESS (low) (allocation tag scope, restored on exit)
     BSPSysSimpleColorModifier_14157cd10* clone = new BSPSysSimpleColorModifier_14157cd10();  // src: GUESS (high) (returned as result)
-    Struct_14157cd10_dst* dst = (Struct_14157cd10_dst*)clone;  // src: GUESS (medium) (base address of clone for raw copies)
+    BSPSysSimpleColorModifier* dst = (BSPSysSimpleColorModifier*)clone;  // src: GUESS (medium) (base address of clone for raw copies)
     this->CopyMembers((NiPSysModifier*)dst, cloning);
-    *(ColorBlock*)dst->unk30 = *(const ColorBlock*)&this->color1;  // src: GUESS (confidence: medium) (read off the code: member none)
-    dst->unk60 = *(uint32_t*)&this->fadeInPct;
-    dst->unk64 = *(uint32_t*)&this->fadeOutPct;
-    dst->unk68 = *(uint32_t*)&this->color1EndPct;
-    dst->unk6C = *(uint32_t*)&this->color2StartPct;
-    dst->unk70 = *(uint32_t*)&this->color2EndPct;
-    dst->unk74 = *(uint32_t*)&this->color3StartPct;
+    *(ColorBlock*)&dst->color1 = *(const ColorBlock*)&this->color1;  // src: GUESS (confidence: medium) (read off the code: member none)
+    (*(unsigned int*)&dst->fadeInPct) = *(uint32_t*)&this->fadeInPct;
+    (*(unsigned int*)&dst->fadeOutPct) = *(uint32_t*)&this->fadeOutPct;
+    (*(unsigned int*)&dst->color1EndPct) = *(uint32_t*)&this->color1EndPct;
+    (*(unsigned int*)&dst->color2StartPct) = *(uint32_t*)&this->color2StartPct;
+    (*(unsigned int*)&dst->color2EndPct) = *(uint32_t*)&this->color2EndPct;
+    (*(unsigned int*)&dst->color3StartPct) = *(uint32_t*)&this->color3StartPct;
     return (NiObject*)(clone);
 }
 

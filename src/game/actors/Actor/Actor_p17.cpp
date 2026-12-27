@@ -548,18 +548,6 @@ extern "C" char DAT_143244368[];
 extern "C" float DAT_14219e5f0;
 extern "C" float DAT_1420a1048;
 extern "C" float DAT_1420a1060;
-namespace {
-// Struct_140679670_effect: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140679670_effect {
-    unsigned char _pad_0[0x1C];
-    float unk1C;  // 1C
-    unsigned char _pad_20[0x28];
-    unsigned int unk48;                 // 48
-    float unk4C;                        // 4C
-    float unk50;                        // 50
-};
-static_assert(sizeof(Struct_140679670_effect) == 0x54, "Struct_140679670_effect layout");
-}
 extern "C" char* DAT_14219ded8;
 extern "C" unsigned int TESDataHandler_GetClearingData(char* a);  // 1401c2280
 extern "C" unsigned char sub_1401de960(char* a);
@@ -1452,23 +1440,23 @@ void Actor::StartFurnitureScaleAnim(float magnitude /* src: GUESS (medium) */) {
     SKD_FN(140679670);
     NiAVObject* owner = this->Get3D2();  // src: GUESS (medium)
     if (owner) {
-        Struct_140679670_effect* effect = (Struct_140679670_effect*)owner->GetController(BSSimpleScaleController_ms_RTTI);  // src: GUESS (medium)
+        BSSimpleScaleController* effect = (BSSimpleScaleController*)owner->GetController(BSSimpleScaleController_ms_RTTI);  // src: GUESS (medium)
         if (effect == 0) {
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             BSSimpleScaleController* newObj = (BSSimpleScaleController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
             if (newObj == 0)
                 effect = 0;
             else
-                effect = (Struct_140679670_effect*)newObj->Construct();  // src: GUESS (low)
+                effect = (BSSimpleScaleController*)newObj->Construct();  // src: GUESS (low)
             ((void (*)(void*, void*))(*(const NiTimeController_vtbl**)effect)->SetTarget)(effect, owner);  // class: RECORDED (receiver seen in the original game)
         }
         NiAVObject* ownerAgain = this->Get3D2();  // src: GUESS (medium)
-        effect->unk48 = *(unsigned int*)&ownerAgain->local.scale;
-        effect->unk4C = magnitude;
-        effect->unk1C = fCellAppTime;
+        (*(unsigned int*)&effect->scale3D) = *(unsigned int*)&ownerAgain->local.scale;
+        effect->refScale = magnitude;
+        effect->loKeyTime = fCellAppTime;
         float baseValue = fFurnitureScaleAnimDurationNPC;  // src: GUESS (low)
         if (((void**)this) == ((void*)g_pPlayer)) baseValue = fFurnitureScaleAnimDurationPlayer;
-        effect->unk50 = baseValue + fCellAppTime;
+        effect->scaleAnimDuration = baseValue + fCellAppTime;
         ((void (*)(void*, float))(*(const NiTimeController_vtbl**)effect)->Start)(effect, fCellAppTime);  // class: RECORDED (receiver seen in the original game)
     }
 }

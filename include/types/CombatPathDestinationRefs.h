@@ -10,6 +10,13 @@ struct CombatPathT;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSLoadGameBuffer;  // classhdr: method type
 struct CombatPathDestinationRefs {
+    // known in part: the members the code of this repository uses
+    unsigned char _pad_0[0x8];
+    unsigned char unk08[0x18];          // 08  src: SHAPE (its address only)
+    unsigned char unk20[0x4];           // 20  src: SHAPE (its address only)
+    float unk24;                        // 24
+    unsigned char _pad_28[0x8];
+    unsigned char unk30[0x8];           // 30  src: SHAPE (its address only)
     SKD_METHOD char* SetupRequest(CombatPathT* owner /* src: GUESS (low) */); // sub_1408dc250
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_1408dc6a0
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408dc7e0

@@ -751,9 +751,6 @@ static_assert(sizeof(Struct_1406a8620_p) == 0x60, "Struct_1406a8620_p layout");
 }
 
 namespace {
-}
-
-namespace {
 // Struct_1406a9240_evt: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406a9240_evt {
     unsigned char _pad_0[0x18];
@@ -881,23 +878,6 @@ struct Struct_140693050_mount {
     unsigned int unkCC;  // CC
 };
 static_assert(sizeof(Struct_140693050_mount) == 0xD0, "Struct_140693050_mount layout");
-}
-
-namespace {
-// Struct_14069cf00_procAddr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14069cf00_procAddr {
-    unsigned char _pad_0[0x10];
-    long long unk10;  // 10
-    unsigned char _pad_18[0x18];
-    long long unk30;  // 30
-    unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
-    unsigned char _pad_44[0xB4];
-    long long unkF8;  // F8
-    unsigned char _pad_100[0x37];
-    char unk137;  // 137
-};
-static_assert(sizeof(Struct_14069cf00_procAddr) == 0x138, "Struct_14069cf00_procAddr layout");
 }
 
 namespace {
@@ -2336,8 +2316,6 @@ struct RefPtr_1406a8620 {
         }
     }
 };
-}
-namespace {
 }
 extern "C" bool sub_1402be800(char* self, TESObjectREFR* other);
 extern "C" unsigned char TESObjectCELL_IsLastLockListActorLeaving(TESObjectCELL* a1, Actor* a2);  // 1402be8b0
@@ -5012,12 +4990,12 @@ done:
 // the pathing worker (sub_1406f6f80). Lock-guarded iteration.
 void Actor::ClearCachedFactionFightReaction(char updateActors /* src: GUESS (medium) */, long long ctx3 /* src: GUESS (low) */, long long ctx4 /* src: GUESS (low) */) {
     SKD_FN(14069cf00);
-    Struct_14069cf00_procAddr* procAddr = (Struct_14069cf00_procAddr*)this->currentProcess;  // src: GUESS (medium)
+    AIProcess* procAddr = (AIProcess*)this->currentProcess;  // src: GUESS (medium)
     // bail if no process, or the process is flagged at +0x137
-    if (procAddr == 0 || procAddr->unk137 != '\0')
+    if (procAddr == 0 || (*(char*)&procAddr->processLevel) != '\0')
         return;
 
-    if (procAddr->unk10 != 0) {
+    if ((*(long long*)&procAddr->high) != 0) {
         long long lockObj = sub_140704c30((long long)procAddr);  // src: GUESS (medium)
         BSReadWriteLock_LockForRead((unsigned*)lockObj);
         Struct_14069cf00_nodeArray* nodeArray = (Struct_14069cf00_nodeArray*)AIProcess_QKnowledgeArray((long long)procAddr);  // src: GUESS (medium)
@@ -5034,7 +5012,7 @@ void Actor::ClearCachedFactionFightReaction(char updateActors /* src: GUESS (med
             BSReadWriteLock_UnlockForRead((void*)lockObj);
     }
 
-    procAddr = (Struct_14069cf00_procAddr*)(*(long long*)&ProcessLists_pInstance);
+    procAddr = (AIProcess*)(*(long long*)&ProcessLists_pInstance);
     if (updateActors != '\0') {
         unsigned long long index = 0;  // src: GUESS (medium)
         if (((ProcessLists*)ProcessLists_pInstance)->highActorHandles.size != 0) {
@@ -5042,7 +5020,7 @@ void Actor::ClearCachedFactionFightReaction(char updateActors /* src: GUESS (med
             do {
                 unsigned handleBuf[4];  // src: GUESS (low)
                 Struct_14069cf00_actorRef* smartPtr = 0;  // src: GUESS (medium)
-                handleBuf[0] = ((unsigned*)procAddr->unk30)[index];
+                handleBuf[0] = ((unsigned*)(*(long long*)&procAddr->currentPackage.target))[index];
                 sub_14018ff80(handleBuf, (long long*)&smartPtr, ctx3, ctx4);
                 Struct_14069cf00_actorRef* actorRef = smartPtr;  // src: GUESS (medium)
                 Struct_14069cf00_node* pathCache;  // src: GUESS (medium)
@@ -5059,15 +5037,15 @@ void Actor::ClearCachedFactionFightReaction(char updateActors /* src: GUESS (med
                 }
                 nextIndex = (int)index + 1;
                 index = nextIndex;
-            } while (nextIndex < procAddr->unk40);
+            } while (nextIndex < (*(unsigned int*)&procAddr->currentPackage.modifiedInterruptFlag));
         }
-        procAddr = (Struct_14069cf00_procAddr*)(*(long long*)&g_pPlayer);
+        procAddr = (AIProcess*)(*(long long*)&g_pPlayer);
         Struct_14069cf00_node* playerCache;  // src: GUESS (medium)
         if (*(long long*)&((Actor*)g_pPlayer)->currentProcess != 0 &&
             (playerCache = (Struct_14069cf00_node*)AIProcess_GetActorKnowledge(*(long long*)&((Actor*)g_pPlayer)->currentProcess, (long long)this), playerCache != 0)) {
             playerCache->unk18 = 4;
             playerCache->unk1C = 0xff7fffff;
-            AIProcess_ForceDetectionUpdate(procAddr->unkF8);
+            AIProcess_ForceDetectionUpdate((*(long long*)&procAddr->equippedObjects[1]));
         }
     }
     AIProcess_ForceDetectionUpdate((long long)this->currentProcess);

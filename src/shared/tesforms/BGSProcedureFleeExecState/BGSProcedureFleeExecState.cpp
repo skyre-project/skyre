@@ -354,8 +354,6 @@ struct RefGuard_14046b910 {
     }
 };
 }
-namespace {
-}
 extern "C" char vtbl_1417e16e8[];
 namespace {
 struct IAllocatorFunctor {
@@ -373,8 +371,6 @@ struct Arr {
 };
 }
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-namespace {
-}
 // Opaque_14046bbf0_base: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14046bbf0_base;
 // 140ce0980
@@ -389,21 +385,6 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" volatile int DAT_14369ac98;
 struct MemoryManager;
-namespace {
-// Struct_14046bdc0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14046bdc0_owner {
-    unsigned char _pad_0[0x38];
-    float unk38;  // 38
-    unsigned char _pad_3C[0xC];
-    void* unk48;  // 48
-    unsigned char _pad_50[0x8];
-    unsigned int unk58;  // 58
-    unsigned char _pad_5C[0x10];
-    unsigned char unk6C;  // 6C
-    unsigned char _pad_6D[0x3];
-};
-static_assert(sizeof(Struct_14046bdc0_owner) == 0x70, "Struct_14046bdc0_owner layout");
-}
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* size, void* functor, unsigned int cap, unsigned int needed, int elemSize);  // 140ce0c10
 // 14017ebe0
@@ -427,8 +408,6 @@ static_assert(sizeof(Struct_14046c500_self) == 0x40, "Struct_14046c500_self layo
 }
 // Opaque_1406f45c0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406f45c0_ctx;
-namespace {
-}
 extern "C" float GetRandomFloatInRange(float a, float b);  // 14041fa20
 extern "C" unsigned char AIProcess_ProcessGreet_f45c0(AIProcess* p1, Actor* p2, unsigned int p3, unsigned int p4, TESForm* p5, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
 extern "C" bool PlayerCharacter_IsImportantConversationRunning(PlayerCharacter* a);  // 140756930
@@ -1309,7 +1288,7 @@ void BGSProcedureFleeExecState::RemoveAvoidedRef(const uint32_t* value /* src: G
 // 0x73. Returns the new array. An unwritten trap stub until 2026-11-12 (npcs.txt).
 unsigned* BGSProcedureFleeExecState::CreateAvoidNodeArray() {
     SKD_FN(14046bdc0);
-    Struct_14046bdc0_owner* owner /* src: GUESS (medium) */ = (Struct_14046bdc0_owner*)this;
+    BGSProcedureFleeExecState* owner /* src: GUESS (medium) */ = (BGSProcedureFleeExecState*)this;
     unsigned* tag = &core1_tlsAllocTag;  // src: GUESS (high)
     unsigned saved = *tag;  // src: GUESS (high)
     *tag = 0x73;
@@ -1324,35 +1303,35 @@ unsigned* BGSProcedureFleeExecState::CreateAvoidNodeArray() {
         arr = 0;
     }
     Functor f = {vtbl_1417e16e8, arr};
-    BSTArrayBase_SetAllocSize(arr + 4, &f, arr[2], owner->unk58, 0x24);
-    unsigned n = owner->unk58;  // src: GUESS (high)
+    BSTArrayBase_SetAllocSize(arr + 4, &f, arr[2], owner->avoidRefsA.size, 0x24);
+    unsigned n = owner->avoidRefsA.size;  // src: GUESS (high)
     unsigned* cur = 0;  // src: GUESS (medium)
     unsigned* last = 0;  // src: GUESS (medium)
     if (n) {
-        cur = (unsigned int*)owner->unk48;
+        cur = (unsigned int*)owner->avoidRefsA.data;
         last = cur + n;
     }
     while (cur != last) {
         TESObjectREFR* refr = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(cur, &refr);
         if (!refr || (refr->formFlags & 0x800) ||
-            (owner->unk6C && refr->IsDead(false))) {
-            unsigned* data = (unsigned int*)owner->unk48;  // src: GUESS (high)
+            ((*(unsigned char*)&owner->unk6C) && refr->IsDead(false))) {
+            unsigned* data = (unsigned int*)owner->avoidRefsA.data;  // src: GUESS (high)
             unsigned idx = cur - data;  // src: GUESS (medium)
-            unsigned cnt = owner->unk58;  // src: GUESS (medium)
+            unsigned cnt = owner->avoidRefsA.size;  // src: GUESS (medium)
             unsigned left;  // src: GUESS (medium)
             if (cnt == 1) {
                 left = 1;
                 if (data) {
-                    owner->unk58 = 0;
+                    owner->avoidRefsA.size = 0;
                     left = 0;
                 }
             } else {
-                BSTArrayBase_MoveItems(&owner->unk58, data, idx, idx + 1, cnt - idx - 1, 4);
-                left = --owner->unk58;
+                BSTArrayBase_MoveItems(&owner->avoidRefsA.size, data, idx, idx + 1, cnt - idx - 1, 4);
+                left = --owner->avoidRefsA.size;
             }
             if (left) {
-                unsigned* d = (unsigned int*)owner->unk48;  // src: GUESS (medium)
+                unsigned* d = (unsigned int*)owner->avoidRefsA.data;  // src: GUESS (medium)
                 cur = d + idx;
                 last = d + left;
             } else {
@@ -1360,7 +1339,7 @@ unsigned* BGSProcedureFleeExecState::CreateAvoidNodeArray() {
                 last = 0;
             }
         } else {
-            float r = owner->unk38;  // src: GUESS (medium) radius
+            float r = (*(float*)&owner->avoidRadius);  // src: GUESS (medium) radius
             float r2 = r * r;  // src: GUESS (medium) radius squared
             r2 = r2 > 100.0f ? r2 : 100.0f;  // minimum sphere size of 100
             float x = refr->data.location.x;  // src: GUESS (high) position

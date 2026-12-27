@@ -15,6 +15,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/BSFaceGenKeyframeMultiple.h"
+#include "types/NiQuaternion.h"
 
 namespace {
 // Struct_1404251b0_DAT_14219e5e0: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -203,16 +204,6 @@ struct Blk {
 };
 }
 #pragma pack(pop)
-namespace {
-// Struct_1404240b0_DAT_1420cf010: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404240b0_DAT_1420cf010 {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-};
-static_assert(sizeof(Struct_1404240b0_DAT_1420cf010) == 0x10, "Struct_1404240b0_DAT_1420cf010 layout");
-}
 extern "C" void NiQuaternion_FromEulerAnglesXYZ(void* q, float a, float b, float c);
 extern "C" float DAT_1417ed6a8;
 extern "C" char DAT_1420cf010[];
@@ -964,10 +955,10 @@ bool BSFaceGenAnimationData::GetModifierValuesAsRotation(float* quat /* src: GUE
     NiQuaternion_FromEulerAnglesXYZ(quat, comp0, comp1, comp2);
 
     // Compare against the constant reference vector; any mismatch means changed.
-    if (((Struct_1404240b0_DAT_1420cf010*)NiQuaternion_IDENTITY)->unk00 != quat[0]) return true;
-    if (((Struct_1404240b0_DAT_1420cf010*)NiQuaternion_IDENTITY)->unk04 != quat[1]) return true;
-    if (((Struct_1404240b0_DAT_1420cf010*)NiQuaternion_IDENTITY)->unk08 != quat[2]) return true;
-    if (((Struct_1404240b0_DAT_1420cf010*)NiQuaternion_IDENTITY)->unk0C != quat[3]) return true;
+    if (((NiQuaternion*)NiQuaternion_IDENTITY)->w != quat[0]) return true;
+    if (((NiQuaternion*)NiQuaternion_IDENTITY)->x != quat[1]) return true;
+    if (((NiQuaternion*)NiQuaternion_IDENTITY)->y != quat[2]) return true;
+    if (((NiQuaternion*)NiQuaternion_IDENTITY)->z != quat[3]) return true;
     return false;
 }
 

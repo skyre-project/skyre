@@ -6,14 +6,13 @@
 #include <math.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/UI_Manager.h"
 // sub_141169070 -- UIManager singleton constructor. Publishes the instance
 //   (DAT_14219e5c0), default-inits its many BSTArray/lock members
 //   (sub_140ce0cb0/sub_140ce0970 pairs) and scalar fields, then under the TLS
 //   alloc-tag scope (0x46) lazily constructs the two global static queues:
 //   the UIMessage queue (DAT_1421a05c0, 0x40-entry ehvec array) and the fade
 //   params (DAT_143210e38, defaults 1.0/0.5/3.0). -2 EH frame.
-namespace {
-}
 extern "C" void BSTArrayHeapAllocator_ctor(long long);
 extern "C" void BSTArrayBase_ctor(long long);
 extern "C" void sub_140ce8350(unsigned long long*, int);
@@ -93,27 +92,6 @@ struct Struct_1415f02b0_child {
     char* unk60;                        // 60
 };
 static_assert(sizeof(Struct_1415f02b0_child) == 0x68, "Struct_1415f02b0_child layout");
-}
-namespace {
-// Struct_1415f02b0_ui_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1415f02b0_ui_mgr {
-    unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    char* unk30;                        // 30
-    void* unk38;                        // 38
-    void* unk40;                        // 40
-    void* unk48;                        // 48
-    void* unk50;                        // 50
-    void* unk58;                        // 58
-    void* unk60;                        // 60
-    void* unk68;                        // 68
-    unsigned char _pad_70[0x18];
-    int unk88;  // 88
-    unsigned char _pad_8C[0x4];
-};
-static_assert(sizeof(Struct_1415f02b0_ui_mgr) == 0x90, "Struct_1415f02b0_ui_mgr layout");
 }
 extern "C" long long Options_Build(void* a, unsigned b);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
@@ -226,22 +204,22 @@ long long UIManager::Construct_141169070() {
 // static
 long long UIManager::Refresh() {
     SKD_FN(1415f02b0);
-    Struct_1415f02b0_ui_mgr* ui_mgr = (Struct_1415f02b0_ui_mgr*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr;  // src: GUESS (medium) (global UI manager, DAT_14369acb8)
+    UI_Manager* ui_mgr = (UI_Manager*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr;  // src: GUESS (medium) (global UI manager, DAT_14369acb8)
     unsigned mode_arg;  // src: GUESS (low) (value passed to the final tail call)
     if (ui_mgr->unk88 == 2) {
-        OfflineLoadOrder_Init(ui_mgr->unk48, ui_mgr);
-        Options_InitWidgets(ui_mgr->unk60, ui_mgr);
+        OfflineLoadOrder_Init((*(void**)&ui_mgr->unk48), ui_mgr);
+        Options_InitWidgets((*(void**)&ui_mgr->unk60), ui_mgr);
         mode_arg = ui_mgr->unk88;
     } else {
-        UI_topBar_InitLayout(ui_mgr->unk68, ui_mgr);
-        SideBar_CreateChildElements(ui_mgr->unk38, ui_mgr);
-        LoadOrder_Initialize(ui_mgr->unk40, ui_mgr);
-        LoadOrderArchiveMenu_Initialize(ui_mgr->unk50, ui_mgr);
-        LoadOrderArchiveMenu_InitWidgets(ui_mgr->unk50);
-        SearchResultsPage_InitLayout(ui_mgr->unk20, ui_mgr);
-        SearchPage_InitComponents(ui_mgr->unk28, ui_mgr);
-        UI_homePage_Initialize(ui_mgr->unk18, ui_mgr);
-        Struct_1415f02b0_child* child = (Struct_1415f02b0_child*)ui_mgr->unk30;  // src: GUESS (medium) (sub-object at +0x30, gets back pointer)
+        UI_topBar_InitLayout((*(void**)&ui_mgr->unk68), ui_mgr);
+        SideBar_CreateChildElements((*(void**)&ui_mgr->unk38), ui_mgr);
+        LoadOrder_Initialize((*(void**)&ui_mgr->unk40), ui_mgr);
+        LoadOrderArchiveMenu_Initialize((*(void**)&ui_mgr->unk50), ui_mgr);
+        LoadOrderArchiveMenu_InitWidgets((*(void**)&ui_mgr->unk50));
+        SearchResultsPage_InitLayout((*(void**)&ui_mgr->unk20), ui_mgr);
+        SearchPage_InitComponents((*(void**)&ui_mgr->unk28), ui_mgr);
+        UI_homePage_Initialize((*(void**)&ui_mgr->unk18), ui_mgr);
+        Struct_1415f02b0_child* child = (Struct_1415f02b0_child*)(*(char**)&ui_mgr->unk30);  // src: GUESS (medium) (sub-object at +0x30, gets back pointer)
         child->unk60 = (char*)ui_mgr;
         float extent = ceilf((float)g_MenuManager_UpdateViewportLayout_int_3 / g_MenuManager_UpdateViewportLayout_float);  // src: GUESS (low) (ceil of int/float ratio)
         *(unsigned long long*)((Struct_1415f02b0_child_2*)child)->unk0C = 0;
@@ -256,9 +234,9 @@ long long UIManager::Refresh() {
             CreationsMenu_RebuildBottomBar(child);
         else
             ((void (*)(void*))((void**)child->unk00)[0x88 / 8])(child);
-        FilterSideBar_ctor_1eac0(ui_mgr->unk58, ui_mgr);
-        Options_InitWidgets(ui_mgr->unk60, ui_mgr);
+        FilterSideBar_ctor_1eac0((*(void**)&ui_mgr->unk58), ui_mgr);
+        Options_InitWidgets((*(void**)&ui_mgr->unk60), ui_mgr);
         mode_arg = 0;
     }
-    return Options_Build(ui_mgr->unk60, mode_arg);
+    return Options_Build((*(void**)&ui_mgr->unk60), mode_arg);
 }

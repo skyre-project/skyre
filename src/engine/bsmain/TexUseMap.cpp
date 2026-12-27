@@ -37,17 +37,6 @@ struct Struct_1402170e0_rtti {
 static_assert(sizeof(Struct_1402170e0_rtti) == 0x10, "Struct_1402170e0_rtti layout");
 }
 namespace {
-// Struct_1402170e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402170e0_self {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk10;                 // 10
-    unsigned char _pad_14[0x4];
-    void* unk18;  // 18
-};
-static_assert(sizeof(Struct_1402170e0_self) == 0x20, "Struct_1402170e0_self layout");
-}
-namespace {
 // Struct_1402170e0_val: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402170e0_val {
     unsigned char _pad_0[0x8];
@@ -108,7 +97,7 @@ struct MapEntry {
 // sub_1402170e0: dumps NiTexture / resource map usage statistics to a BSFile
 bool TexUseMap::BGSTextureUseMap_WriteToFile(const char* name /* src: GUESS (high) */) {
     SKD_FN(1402170e0);
-    Struct_1402170e0_self* self /* src: GUESS (medium) */ = (Struct_1402170e0_self*)this;
+    TexUseMap* self /* src: GUESS (medium) */ = (TexUseMap*)this;
     bool res = false;  // src: GUESS (medium)
     BSFile file(name);  // src: GUESS (medium)
     if (BSFile_Open(&file, nullptr, 0)) {

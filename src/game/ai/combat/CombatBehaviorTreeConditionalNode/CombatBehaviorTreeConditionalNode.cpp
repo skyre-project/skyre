@@ -26,6 +26,7 @@
 #include "skd_ints.h"
 #include "types/CombatBehaviorTree__CombatBehaviorAttacker.h"
 #include "global_names.h"  // global names
+#include "types/CombatController.h"
 
 namespace {
 // Struct_14087f230_unk6A0: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -77,18 +78,6 @@ struct Struct_1408b6b80_manager {
     unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1408b6b80_manager) == 0x130, "Struct_1408b6b80_manager layout");
-}
-
-namespace {
-// Struct_14055f290_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14055f290_this {
-    unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    char unk40;                         // 40
-};
-static_assert(sizeof(Struct_14055f290_this) == 0x41, "Struct_14055f290_this layout");
 }
 
 namespace {
@@ -324,11 +313,11 @@ CombatBehaviorTreeConditionalNode* CombatBehaviorTreeConditionalNode::DeletingDt
 // sub_14055f290  name: CombatController::RemoveAimController  // src: LE_MAP (?RemoveAimController@CombatController@@QAEXPAVCombatAimController@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.1, 2.3 above the next one)
 void CombatBehaviorTreeConditionalNode::Enter(Struct_14055f290* thread /* src: GUESS (medium) */) {
     SKD_FN(14055f290);
-    Opaque_14055f290_object* object = (Opaque_14055f290_object*)CombatBehaviorTree_GetAttacker((char*)((Struct_14055f290_this*)this)->unk38);  // src: GUESS (medium)
-    float value = (*(FunctionPointer<float(char*)>*)((Struct_14055f290_this*)this)->unk30)((char*)object);  // the inner function's result is the argument of the outer one (xmm0)
-    if ((*(FunctionPointer<bool(float)>*)((Struct_14055f290_this*)this)->unk28)(value))
+    Opaque_14055f290_object* object = (Opaque_14055f290_object*)CombatBehaviorTree_GetAttacker((char*)&((CombatController*)this)->combatStyle);  // src: GUESS (medium)
+    float value = (*(FunctionPointer<float(char*)>*)((unsigned char*)&((CombatController*)this)->previousTargetHandle))((char*)object);  // the inner function's result is the argument of the outer one (xmm0)
+    if ((*(FunctionPointer<bool(float)>*)((unsigned char*)&((CombatController*)this)->attackerHandle))(value))
         return CombatBehaviorThread_Descend((char*)thread, 0);
-    if (((Struct_14055f290_this*)this)->unk40)
+    if ((*(char*)&((CombatController*)this)->stoppedCombat))
         thread->unk148 = 1;
     return CombatBehaviorThread_Ascend((char*)thread);
 }

@@ -48,8 +48,6 @@ struct TmpStr {
 }
 // Opaque_14054fac0_v23: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14054fac0_v23;
-namespace {
-}
 extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
 extern "C" char BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(char* s, int* key);  // 1405503f0
 extern "C" void BGSSynchronizedAnimationManager_CreateInstance(char* self, long long* out, unsigned a3);  // 14054f7d0
@@ -79,8 +77,6 @@ inline void releaseRef(char* p) {
 }
 }
 struct BGSSynchronizedAnimationInstance;
-namespace {
-}
 extern "C" void BGSSynchronizedAnimationInstance_PrintDebugText(void* a, void* b);  // 14054d7a0
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418eaa40[];
@@ -92,8 +88,6 @@ struct LockGuard {
         if (p) BSReadWriteLock_UnlockForRead(p);
     }
 };
-}
-namespace {
 }
 // 14054d4c0
 namespace {
@@ -222,8 +216,6 @@ struct Struct_140550730_slot {
 };
 static_assert(sizeof(Struct_140550730_slot) == 0x8, "Struct_140550730_slot layout");
 }
-namespace {
-}
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* sizeSlot, void* functor, unsigned int cap, unsigned int elemSz);  // 140ce0a20
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
@@ -235,17 +227,6 @@ struct Struct_1405508b0_owner {
     unsigned char synchAnimALock[0x8];      // 20  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BGSSynchronizedAnimationManager::SynchAnimALock)
 };
 static_assert(sizeof(Struct_1405508b0_owner) == 0x28, "Struct_1405508b0_owner layout");
-}
-namespace {
-// Struct_1405508b0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405508b0_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1405508b0_arr) == 0x18, "Struct_1405508b0_arr layout");
 }
 namespace {
 // Struct_1405508b0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -323,8 +304,6 @@ struct FixedStr {
 struct BGSSaveGameBuffer;
 // Opaque_140550b60_elem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140550b60_elem;
-namespace {
-}
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned int n, int a4, int a5);  // 140639f00
 extern "C" void BGSSynchronizedAnimationInstance_SaveGame(char* obj, BGSSaveGameBuffer* a2);  // 14054dd10
 // 14054dd10
@@ -633,12 +612,12 @@ unsigned char BGSSynchronizedAnimationManager::GetScenesForReference(int* key /*
 void BGSSynchronizedAnimationManager::LoadGame(BGSLoadGameBuffer* reader /* src: GUESS (medium) */) {
     SKD_FN(1405508b0);
     Struct_1405508b0_owner* owner /* src: GUESS (medium) */ = (Struct_1405508b0_owner*)this;
-    Struct_1405508b0_arr* arr = (Struct_1405508b0_arr*)&owner->currentSynchAnimA;  // src: GUESS (medium) record table inside owner
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&owner->currentSynchAnimA;  // src: GUESS (medium) record table inside owner
     LockGuard_1405508b0 lock((char*)&owner->synchAnimALock);  // guards the table while it is rebuilt
 
-    RefObj** items = (RefObj**)arr->unk00;  // src: GUESS (medium) existing ref array
+    RefObj** items = (RefObj**)arr->data;  // src: GUESS (medium) existing ref array
     if (items) {
-        unsigned count = arr->unk10;  // src: GUESS (medium) element count
+        unsigned count = arr->size;  // src: GUESS (medium) element count
         if (count) {
             u64 rem = count;  // src: GUESS (low) remaining element count
             do {
@@ -649,7 +628,7 @@ void BGSSynchronizedAnimationManager::LoadGame(BGSLoadGameBuffer* reader /* src:
             } while (rem);
         }
         BSTArrayHeapAllocator_Deallocate((void**)arr);
-        arr->unk10 = 0;
+        arr->size = 0;
     }
 
     unsigned totalCount = 0;  // src: GUESS (medium) number of records in stream
@@ -657,7 +636,7 @@ void BGSSynchronizedAnimationManager::LoadGame(BGSLoadGameBuffer* reader /* src:
 
     {
         AllocFunctor func(((char*)arr));  // src: GUESS (low) allocator adaptor for growth
-        BSTArrayBase_SetAllocSize(&arr->unk10, (void***)&func, arr->unk08, totalCount, 8);
+        BSTArrayBase_SetAllocSize(&arr->size, (void***)&func, arr->capacity, totalCount, 8);
     }
 
     RefPtr recGuard;

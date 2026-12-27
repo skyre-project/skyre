@@ -35,18 +35,6 @@ struct Struct_141541f40_r15_base_h {
 }
 
 namespace {
-// Struct_141541f40_r15_base_hh: the fields this code uses; src: SHAPE (5 accesses, class not known)
-struct Struct_141541f40_r15_base_hh {
-    unsigned char _pad_0[0xA70];
-    unsigned char unkA70[0x8A0];        // A70
-    unsigned char unk1310[0x90];        // 1310
-    unsigned char unk13A0[0x270];       // 13A0
-    unsigned char unk1610[0xC0];        // 1610
-    unsigned char unk16D0[0x8];         // 16D0
-};
-}
-
-namespace {
 // Struct_141541f40_r15_base_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141541f40_r15_base_el {
     unsigned long long unk00;           // 00
@@ -255,6 +243,7 @@ extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
 #include "types/_nested.h"
 #include "types/ImageSpaceManager.h"
 #include "global_names.h"  // global names
+#include "types/BSGraphics__Renderer.h"
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" float BSGraphics_Renderer_UpdateViewPort(void* unused, int width, unsigned int height, char skipScale);  // 141009960
 extern "C" void BSGraphics_Renderer_ApplyState(long long self, char flag);  // 14100a050
@@ -714,7 +703,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
                 }
             }
 
-            uint64_t tex_i = *(uint64_t*)&((Struct_141541f40_r15_base_el_b*)((Struct_141541f40_r15_base_hh*)r15_base)->unk13A0)[(int64_t)(int)i].unk00;  // src: GUESS (low)
+            uint64_t tex_i = *(uint64_t*)&((Struct_141541f40_r15_base_el_b*)&((BSGraphics__Renderer*)r15_base)->unk13A0)[(int64_t)(int)i].unk00;  // src: GUESS (low)
             if (g_BSGraphics_Renderer_Init_07b70_ptr != tex_i) {
                 g_BSGraphics_Renderer_Init_07b70_ptr = tex_i;
                 g_BSGraphics_Renderer_Init_07b70_index |= 1u;
@@ -783,7 +772,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
             v57 |= 1u;
             g_BSGraphics_Renderer_Init_07b70_index = v57;
         }
-        uint64_t tex_1610 = *(uint64_t*)&((Struct_141541f40_r15_base_el_c*)((Struct_141541f40_r15_base_hh*)r15_base)->unk1610)[(int64_t)idx_sub].unk00;  // src: GUESS (low)
+        uint64_t tex_1610 = *(uint64_t*)&((Struct_141541f40_r15_base_el_c*)&((BSGraphics__Renderer*)r15_base)->unk1610)[(int64_t)idx_sub].unk00;  // src: GUESS (low)
         if (g_BSGraphics_Renderer_Init_07b70_ptr_3 != tex_1610) {
             g_BSGraphics_Renderer_Init_07b70_ptr_3 = tex_1610;
             v57 |= 4u;
@@ -809,7 +798,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
         }
 
         int idx_900 = ImageSpaceEffectTemporalAA_GetHistoryTarget();  // src: GUESS (low)
-        uint64_t tex_a70 = *(uint64_t*)&((Struct_141541f40_r15_base_el_d*)((Struct_141541f40_r15_base_hh*)r15_base)->unkA70)[(int64_t)idx_900].unk00;  // src: GUESS (low)
+        uint64_t tex_a70 = *(uint64_t*)&((Struct_141541f40_r15_base_el_d*)&((BSGraphics__Renderer*)r15_base)->unkA70)[(int64_t)idx_900].unk00;  // src: GUESS (low)
         if (g_BSGraphics_Renderer_Init_07b70_ptr_2 != tex_a70) {
             g_BSGraphics_Renderer_Init_07b70_ptr_2 = tex_a70;
             g_BSGraphics_Renderer_Init_07b70_index |= 2u;
@@ -889,7 +878,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
         sub_14158b880(((char**)this)[0], &b880_buf);
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, (int)g_ConfigureSAO_Execute_flag + 0x42, 3, 1);
 
-        uint64_t tex_56 = *(uint64_t*)&((Struct_141541f40_r15_base_el_c*)((Struct_141541f40_r15_base_hh*)r15_base)->unk1610)[(int64_t)v56].unk00;  // src: GUESS (low)
+        uint64_t tex_56 = *(uint64_t*)&((Struct_141541f40_r15_base_el_c*)&((BSGraphics__Renderer*)r15_base)->unk1610)[(int64_t)v56].unk00;  // src: GUESS (low)
         if (g_BSGraphics_Renderer_Init_07b70_ptr != tex_56) {
             g_BSGraphics_Renderer_Init_07b70_ptr = tex_56;
             g_BSGraphics_Renderer_Init_07b70_index |= 1u;
@@ -905,7 +894,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
         sub_14158b950(*(char**)&this->_refCount, &b950_buf);
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, (int)g_ConfigureSAO_Execute_flag + 0x2E, 3, 1);
 
-        uint64_t tex_16d0 = *(uint64_t*)&((Struct_141541f40_r15_base_el_e*)((Struct_141541f40_r15_base_hh*)r15_base)->unk16D0)[(int64_t)g_ConfigureSAO_Execute_flag].unk00;  // src: GUESS (low)
+        uint64_t tex_16d0 = *(uint64_t*)&((Struct_141541f40_r15_base_el_e*)&((BSGraphics__Renderer*)r15_base)->unk16D0)[(int64_t)g_ConfigureSAO_Execute_flag].unk00;  // src: GUESS (low)
         if (g_BSGraphics_Renderer_Init_07b70_ptr != tex_16d0) {
             g_BSGraphics_Renderer_Init_07b70_ptr = tex_16d0;
             g_BSGraphics_Renderer_Init_07b70_index |= 1u;
@@ -926,14 +915,14 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, a3, 3, 1);
 
     unsigned int v73 = g_BSGraphics_Renderer_Init_07b70_index;
-    uint64_t tex0 = *(uint64_t*)&((Struct_141541f40_r15_base_el_d*)((Struct_141541f40_r15_base_hh*)r15_base)->unkA70)[v4].unk00;  // src: GUESS (low)
+    uint64_t tex0 = *(uint64_t*)&((Struct_141541f40_r15_base_el_d*)&((BSGraphics__Renderer*)r15_base)->unkA70)[v4].unk00;  // src: GUESS (low)
     if (g_BSGraphics_Renderer_Init_07b70_ptr != tex0) {
         g_BSGraphics_Renderer_Init_07b70_ptr = tex0;
         v73 |= 1u;
         g_BSGraphics_Renderer_Init_07b70_index = v73;
     }
 
-    uint64_t tex1 = *(uint64_t*)&((Struct_141541f40_r15_base_el_f*)((Struct_141541f40_r15_base_hh*)r15_base)->unk1310)[(int64_t)g_ConfigureSAO_Execute_flag].unk00;  // src: GUESS (low)
+    uint64_t tex1 = *(uint64_t*)&((Struct_141541f40_r15_base_el_f*)&((BSGraphics__Renderer*)r15_base)->unk1310)[(int64_t)g_ConfigureSAO_Execute_flag].unk00;  // src: GUESS (low)
     if (g_BSGraphics_Renderer_Init_07b70_ptr_2 != tex1) {
         g_BSGraphics_Renderer_Init_07b70_ptr_2 = tex1;
         v73 |= 2u;
@@ -950,7 +939,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
     }
 
     int idx_900 = ImageSpaceEffectTemporalAA_GetHistoryTarget();  // src: GUESS (low)
-    uint64_t tex3 = *(uint64_t*)&((Struct_141541f40_r15_base_el_d*)((Struct_141541f40_r15_base_hh*)r15_base)->unkA70)[(int64_t)idx_900].unk00;  // src: GUESS (low)
+    uint64_t tex3 = *(uint64_t*)&((Struct_141541f40_r15_base_el_d*)&((BSGraphics__Renderer*)r15_base)->unkA70)[(int64_t)idx_900].unk00;  // src: GUESS (low)
     unsigned int v76 = g_BSGraphics_Renderer_Init_07b70_index;
     if (g_BSGraphics_Renderer_Init_07b70_ptr_4 != tex3) {
         g_BSGraphics_Renderer_Init_07b70_ptr_4 = tex3;

@@ -340,19 +340,6 @@ struct Struct_141178fa0_entry {
 static_assert(sizeof(Struct_141178fa0_entry) == 0x10, "Struct_141178fa0_entry layout");
 }
 namespace {
-// Struct_141178fa0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141178fa0_self {
-    unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    unsigned int unk28;                 // 28
-    unsigned char _pad_2C[0x4];
-    unsigned int unk30;  // 30
-    unsigned char _pad_34[0x4];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141178fa0_self) == 0x40, "Struct_141178fa0_self layout");
-}
-namespace {
 // Struct_141178fa0_lockRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141178fa0_lockRec {
     unsigned int unk00;                 // 00
@@ -926,18 +913,18 @@ float DebugText::GetDebugTextFontHeight() {
 // sub_141178fa0: under a TLS tag, find-or-insert keyed record in locked array, update string; returns id.
 unsigned DebugText::Print_141178fa0(const char* src /* src: GUESS (high) text to store */, unsigned id /* src: GUESS (high) record key */) {
     SKD_FN(141178fa0);
-    Struct_141178fa0_self* self = (Struct_141178fa0_self*)this;
+    DebugText* self = (DebugText*)this;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) TLS slot base
     TagScope_141178fa0 tagScope((int*)&tlsBase->allocTag, 6);  // src: GUESS (medium) re-entrancy tag, restored on exit
     Struct_141178fa0_lockRec* lockGuard;  // src: GUESS (medium) BSAutoLock storage
     bool found = false;  // src: GUESS (high) set when an existing record matched
-    ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockGuard, &self->unk38);
+    ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockGuard, &self->printLock);
     unsigned i = 0;  // src: GUESS (medium) search loop index
     while (i < self->unk30) {
-        Struct_141178fa0_entry* entry = (Struct_141178fa0_entry*)((char**)self->unk20)[(size_t)i];  // src: GUESS (medium) array element
+        Struct_141178fa0_entry* entry = (Struct_141178fa0_entry*)((char**)(*(void**)&self->printData))[(size_t)i];  // src: GUESS (medium) array element
         if (entry->unk0C == id) {
             ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&entry->unk00->unk18, src, 0);
-            *(unsigned*)(((char**)self->unk20)[(size_t)i] + 8) = 0;
+            *(unsigned*)(((char**)(*(void**)&self->printData))[(size_t)i] + 8) = 0;
             found = true;
         }
         ++i;
@@ -956,9 +943,9 @@ unsigned DebugText::Print_141178fa0(const char* src /* src: GUESS (high) text to
         newEntry[2] = 0;
         FnAlloc allocFunctor;  // src: GUESS (medium) growth allocator for the array
         allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocFunctor.p = (char*)&self->unk20;
-        unsigned slotIdx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&self->unk30, &allocFunctor, self->unk28, 8);  // src: GUESS (low) insert index
-        if (slotIdx != 0xFFFFFFFF) ((void**)self->unk20)[slotIdx] = newEntry;
+        allocFunctor.p = (char*)&(*(void**)&self->printData);
+        unsigned slotIdx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&self->unk30, &allocFunctor, (*(unsigned int*)&self->textEntryCount), 8);  // src: GUESS (low) insert index
+        if (slotIdx != 0xFFFFFFFF) ((void**)(*(void**)&self->printData))[slotIdx] = newEntry;
     }
     Struct_141178fa0_lockRec* lockRec = lockGuard;  // src: GUESS (medium) lock record
     if (lockRec) {

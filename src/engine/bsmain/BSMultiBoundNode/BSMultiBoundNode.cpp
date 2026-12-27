@@ -57,18 +57,6 @@ struct Struct_140ff2f50_sibling {
 static_assert(sizeof(Struct_140ff2f50_sibling) == 0xF4, "Struct_140ff2f50_sibling layout");
 }
 
-namespace {
-// Struct_140ff2f50_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ff2f50_child {
-    unsigned char _pad_0[0xE4];
-    int unkE4;                          // E4
-    int unkE8;                          // E8
-    int unkEC;                          // EC
-    float unkF0;                        // F0
-    unsigned char _pad_F4[0x4];
-};
-static_assert(sizeof(Struct_140ff2f50_child) == 0xF8, "Struct_140ff2f50_child layout");
-}
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 #include <stdint.h>
@@ -316,11 +304,11 @@ long long BSMultiBoundNode::UpdateWorldBound_140ff2f50() {
     unsigned int index = 0;  // src: GUESS (medium)
     *(int*)&this->worldBound.radius = 0;
     if (childCount) {
-        Struct_140ff2f50_child* child;  // src: GUESS (medium)
+        NiAVObject* child;  // src: GUESS (medium)
         for (;;) {
-            child = (Struct_140ff2f50_child*)((char**)this->children.data)[(long long)index];
+            child = (NiAVObject*)((char**)this->children.data)[(long long)index];
             if (child) {
-                if (*(int*)&child->unkF0)
+                if (*(int*)&child->worldBound.radius)
                     break;
             }
             index = index + 1;
@@ -328,10 +316,10 @@ long long BSMultiBoundNode::UpdateWorldBound_140ff2f50() {
                 return result;
         }
         unsigned int nextIndex = index + 1;  // src: GUESS (medium)
-        float radius = child->unkF0;  // src: GUESS (medium)
-        *(int*)&this->worldBound.center.x = child->unkE4;
-        *(int*)&this->worldBound.center.y = child->unkE8;
-        *(int*)&this->worldBound.center.z = child->unkEC;
+        float radius = child->worldBound.radius;  // src: GUESS (medium)
+        *(int*)&this->worldBound.center.x = (*(int*)&child->worldBound.center.x);
+        *(int*)&this->worldBound.center.y = (*(int*)&child->worldBound.center.y);
+        *(int*)&this->worldBound.center.z = (*(int*)&child->worldBound.center.z);
         this->worldBound.radius = radius;
         if (nextIndex < childCount) {
             s64 byteOffset = 8LL * nextIndex;  // src: GUESS (medium)

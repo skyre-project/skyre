@@ -215,35 +215,6 @@ struct Struct_140f408f0_p_2 {
 };
 static_assert(sizeof(Struct_140f408f0_p_2) == 0x78, "Struct_140f408f0_p_2 layout");
 }
-namespace {
-// Struct_140f408f0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f408f0_p {
-    unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    unsigned char _pad_14[0x20];
-    unsigned int unk34;                 // 34
-    unsigned long long unk38;           // 38
-    unsigned int unk40;                 // 40
-    float unk44;                        // 44
-    float unk48;                        // 48
-    float unk4C;                        // 4C
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
-    unsigned long long unk68;           // 68
-    unsigned int unk70;                 // 70
-    unsigned char _pad_74[0x8];
-    unsigned int unk7C;                 // 7C
-    unsigned long long unk80;           // 80
-    unsigned long long unk88;           // 88
-    unsigned long long unk90;           // 90
-    unsigned int unk98;                 // 98
-    unsigned char _pad_9C[0x4];
-};
-static_assert(sizeof(Struct_140f408f0_p) == 0xA0, "Struct_140f408f0_p layout");
-}
 // Opaque_140f408f0_a1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f408f0_a1;
 namespace {
@@ -747,43 +718,43 @@ int NiOBBNode::BoxBoxCollision(void* other__p, NiAVObject* root0 /* src: FO4_PDB
 void* NiOBBNode::Construct_140f408f0() {
     SKD_FN(140f408f0);
     Opaque_140f408f0_a1* a1 = (Opaque_140f408f0_a1*)this;
-    Struct_140f408f0_p* p = (Struct_140f408f0_p*)a1;
+    NiOBBNode* p = (NiOBBNode*)a1;
     *(void**)p = vtbl_141a513e0;
-    p->unk08 = (*(float*)&NiPoint3_ZERO);
-    p->unk0C = g_HighProcessData_ctor_float;
-    p->unk10 = g_HighProcessData_ctor_float_2;
+    p->box.unk00 = (*(float*)&NiPoint3_ZERO);
+    p->box.unk04 = g_HighProcessData_ctor_float;
+    p->box.unk08 = g_HighProcessData_ctor_float_2;
     *(uint64_t*)((Struct_140f408f0_p_2*)p)->unk14 = 0;
     *(uint64_t*)((Struct_140f408f0_p_2*)p)->unk1C = 0;
     *(uint64_t*)((Struct_140f408f0_p_2*)p)->unk24 = 0;
     *(uint64_t*)((Struct_140f408f0_p_2*)p)->unk2C = 0;
-    p->unk34 = 0;
+    p->box.unk2C = 0;
     _ReadWriteBarrier();
-    p->unk44 = (*(float*)&NiPoint3_ZERO);
-    p->unk48 = g_HighProcessData_ctor_float;
+    p->box.unk3C = (*(float*)&NiPoint3_ZERO);
+    p->box.unk40 = g_HighProcessData_ctor_float;
     float z2 = g_HighProcessData_ctor_float_2;
-    p->unk80 = 0;
+    p->box.unk78 = 0;
     _ReadWriteBarrier();
     *(uint64_t*)((Struct_140f408f0_p_2*)p)->unk14 = 0;
     *(uint64_t*)((Struct_140f408f0_p_2*)p)->unk1C = 0;
     *(uint64_t*)((Struct_140f408f0_p_2*)p)->unk24 = 0;
     *(uint64_t*)((Struct_140f408f0_p_2*)p)->unk2C = 0;
-    p->unk34 = 0;
-    p->unk38 = 0;
-    p->unk40 = 0;
-    p->unk50 = 0;
-    p->unk58 = 0;
-    p->unk60 = 0;
-    p->unk4C = z2;
-    p->unk68 = 0;
+    p->box.unk2C = 0;
+    p->box.unk30 = 0;
+    p->box.unk38 = 0;
+    p->box.unk48 = 0;
+    p->box.unk50 = 0;
+    p->box.unk58 = 0;
+    p->box.unk44 = z2;
+    p->box.unk60 = 0;
     *(uint64_t*)((Struct_140f408f0_p_2*)p)->unk54 = 0;
-    p->unk70 = 0;
+    p->box.unk68 = 0;
     *(uint64_t*)((Struct_140f408f0_p_2*)p)->unk5C = 0;
     *(uint64_t*)((Struct_140f408f0_p_2*)p)->unk74 = 0;
     *(uint64_t*)((Struct_140f408f0_p_2*)p)->unk64 = 0;
-    p->unk7C = 0;
+    p->box.unk74 = 0;
     *(uint64_t*)((Struct_140f408f0_p_2*)p)->unk6C = 0;
-    p->unk88 = 0;
-    p->unk90 = 0;
-    p->unk98 = 0;
+    (*(unsigned long long*)&p->left) = 0;
+    (*(unsigned long long*)&p->right) = 0;
+    p->changeStamp = 0;
     return a1;
 }

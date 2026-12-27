@@ -63,18 +63,6 @@ static_assert(sizeof(Struct_1410b4e40_shape) == 0x28, "Struct_1410b4e40_shape la
 }
 
 namespace {
-// Struct_141068c80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141068c80_self {
-    unsigned char _pad_0[0x18];
-    long long unk18;                    // 18
-    int unk20;                          // 20
-    unsigned char _pad_24[0x4];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141068c80_self) == 0x30, "Struct_141068c80_self layout");
-}
-
-namespace {
 // Struct_1410b4580_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b4580_unk00 {
     unsigned char _pad_0[0x20];
@@ -441,7 +429,7 @@ bhkRefObject* bhkListShape::Construct(void* initArg /* src: GUESS (low) */) {
         (*(void**)self) = bhkShapeCollection_vftable;
         ++g_bhkListShape_ctor_count;
         (*(void**)self) = bhkListShape_vftable;
-        *((char*)((Struct_141068c80_self*)self)->unk28) = 0;
+        *((char*)&((bhkListShape*)self)->hasContainerChild) = 0;
         self->Init_1410b4e40((char*)initArg);
         ++g_bhkListShape_count;
         return self;

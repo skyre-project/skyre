@@ -78,19 +78,6 @@ static_assert(sizeof(Struct_14151e9c0_extra) == 0x21, "Struct_14151e9c0_extra la
 }
 
 namespace {
-// Struct_141520f70_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_141520f70_this {
-    unsigned char _pad_0[0x78];
-    long long unk78;  // 78
-    unsigned char _pad_80[0x10];
-    long long unk90;  // 90
-    unsigned char _pad_98[0x10];
-    long long unkA8;  // A8
-};
-static_assert(sizeof(Struct_141520f70_this) == 0xB0, "Struct_141520f70_this layout");
-}
-
-namespace {
 // Struct_14151e4e0_lightData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14151e4e0_lightData {
     unsigned char _pad_0[0x20];
@@ -937,9 +924,9 @@ long long BSShaderAccumulator::sub_141520f70() {
         if (minValue < 0xa)
             *(int*)&this->percentSunOccludedStored = 0x3f800000;
         this->sunPixelCount = minValue;
-        ((Struct_141520f70_this*)this)->unk78 = 0;
-        ((Struct_141520f70_this*)this)->unk90 = 0;
-        ((Struct_141520f70_this*)this)->unkA8 = 0;
+        (*(long long*)&((BSShaderAccumulator*)this)->sunOcclusionTests[0].percentOccluded) = 0;
+        (*(long long*)&((BSShaderAccumulator*)this)->sunOcclusionTests[1].percentOccluded) = 0;
+        (*(long long*)&((BSShaderAccumulator*)this)->sunOcclusionTests[2].percentOccluded) = 0;
     }
     return retVal;
 }

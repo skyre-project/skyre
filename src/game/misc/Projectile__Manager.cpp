@@ -26,17 +26,6 @@ struct Struct_1407f7600_sub8 {
 };
 static_assert(sizeof(Struct_1407f7600_sub8) == 0x18, "Struct_1407f7600_sub8 layout");
 }
-namespace {
-// Struct_1407f7600_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f7600_self {
-    unsigned char _pad_0[0x38];
-    unsigned char unk38[0x10];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407f7600_self) == 0x70, "Struct_1407f7600_self layout");
-}
 // Opaque_140ebac00_arg9: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ebac00_arg9;
 // Opaque_1407f7600_createdObj: an object the code only passes on; src: SHAPE (class not known)
@@ -99,17 +88,17 @@ Projectile__Manager* Projectile__Manager::Manager() {
         ((char* (*)(void* a))BSTArrayBase_ctor)(&self->limited.size);
     } catch (...) { throw; }
     try {
-        ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(((Struct_1407f7600_self*)self)->unk38);
+        ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(((unsigned char*)&((Projectile__Manager*)self)->pending));
     } catch (...) { throw; }
     try {
-        ((char* (*)(void* a))BSTArrayBase_ctor)(((Struct_1407f7600_self*)self)->unk48);
+        ((char* (*)(void* a))BSTArrayBase_ctor)(((unsigned char*)&((Projectile__Manager*)self)->pending.size));
     } catch (...) { throw; }
     self->projectileLock = 0;
     try {
-        ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(((Struct_1407f7600_self*)self)->unk58);
+        ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(((unsigned char*)&((Projectile__Manager*)self)->wobble));
     } catch (...) { throw; }
     try {
-        ((char* (*)(void* a))BSTArrayBase_ctor)(((Struct_1407f7600_self*)self)->unk68);
+        ((char* (*)(void* a))BSTArrayBase_ctor)(((unsigned char*)&((Projectile__Manager*)self)->wobble.size));
     } catch (...) { throw; }
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
     int* threadFlag = (int*)(((char**)__readgsqword(0x58))[tlsIndex] + 0x768);  // src: GUESS (medium) per-thread flag

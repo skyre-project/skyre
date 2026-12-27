@@ -8,19 +8,6 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140e7bf80_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140e7bf80_this {
-    unsigned char _pad_0[0x16C];
-    unsigned char unk16C;               // 16C
-    unsigned char unk16D;               // 16D
-    unsigned char unk16E;               // 16E
-    unsigned char unk16F;               // 16F
-    unsigned char unk170;               // 170
-    unsigned char unk171;               // 171
-};
-static_assert(sizeof(Struct_140e7bf80_this) == 0x172, "Struct_140e7bf80_this layout");
-}
 struct ControlMap;
 
 namespace {
@@ -118,15 +105,15 @@ void BSPCOrbisGamepadDevice::Poll(float timeDelta /* src: GUESS (medium) */) {
             } while (count);
 
             // raw trigger values, then normalised into currentLT / currentRT
-            unsigned int rawLT = ((Struct_140e7bf80_this*)this)->unk170;  // src: GUESS (medium)
-            unsigned int rawRT = ((Struct_140e7bf80_this*)this)->unk171;  // src: GUESS (medium)
+            unsigned int rawLT = ((BSPCOrbisGamepadDevice*)this)->currentPadState.rawLeftTrigger;  // src: GUESS (medium)
+            unsigned int rawRT = ((BSPCOrbisGamepadDevice*)this)->currentPadState.rawRightTrigger;  // src: GUESS (medium)
             this->currentLT = BSGamepadDevice_NormalizeTriggerValue(this, rawLT, fTriggerDeadzone_Controls);
             this->currentRT = BSGamepadDevice_NormalizeTriggerValue(this, rawRT, fTriggerDeadzone_Controls);
 
             // left stick: values in the dead zone (0x6F..0x91) snap to centre
-            unsigned int ly = ((Struct_140e7bf80_this*)this)->unk16D;  // src: GUESS (medium)
+            unsigned int ly = ((BSPCOrbisGamepadDevice*)this)->currentPadState.rawLeftStickY;  // src: GUESS (medium)
             float* outLY = &this->currentLY;  // src: GUESS (high)
-            unsigned int lx = ((Struct_140e7bf80_this*)this)->unk16C;  // src: GUESS (medium)
+            unsigned int lx = ((BSPCOrbisGamepadDevice*)this)->currentPadState.rawLeftStickX;  // src: GUESS (medium)
             float* outLX = &this->currentLX;  // src: GUESS (high)
             if (ly - 0x6Fu <= 0x22u)
                 ly = 0x80;
@@ -135,9 +122,9 @@ void BSPCOrbisGamepadDevice::Poll(float timeDelta /* src: GUESS (medium) */) {
             this->ApplyThumbstickDeadzone(lx, ly, fLThumbDeadzone_Controls, fLThumbDeadzoneMax_Controls, outLX, outLY);
 
             // right stick, same dead-zone handling
-            unsigned int ry = ((Struct_140e7bf80_this*)this)->unk16F;  // src: GUESS (medium)
+            unsigned int ry = ((BSPCOrbisGamepadDevice*)this)->currentPadState.rawRightStickY;  // src: GUESS (medium)
             float* outRX = &this->currentRX;  // src: GUESS (high)
-            unsigned int rx = ((Struct_140e7bf80_this*)this)->unk16E;  // src: GUESS (medium)
+            unsigned int rx = ((BSPCOrbisGamepadDevice*)this)->currentPadState.rawRightStickX;  // src: GUESS (medium)
             if (ry - 0x6Fu <= 0x22u)
                 ry = 0x80;
             if (rx - 0x6Fu <= 0x22u)

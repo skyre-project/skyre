@@ -14,21 +14,6 @@ struct Struct_140eb07d0_freeList {
 };
 static_assert(sizeof(Struct_140eb07d0_freeList) == 0x10, "Struct_140eb07d0_freeList layout");
 }
-namespace {
-// Struct_140eb07d0_pool: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140eb07d0_pool {
-    long long unk00;                    // 00
-    unsigned char unk08;                // 08
-    unsigned char _pad_9[0x7];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    long long unk20;                    // 20
-    long long unk28;                    // 28
-    long long unk30;                    // 30
-    long long unk38;                    // 38
-};
-static_assert(sizeof(Struct_140eb07d0_pool) == 0x40, "Struct_140eb07d0_pool layout");
-}
 extern "C" __declspec(dllimport) void EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void*);
 extern "C" long long crt_NiExternalAlignedMalloc(long long a1, long long a2);
@@ -83,47 +68,47 @@ static_assert(sizeof(Struct_140eb0530_arr) == 0x28, "Struct_140eb0530_arr layout
 // Lock-guarded pool slot acquire: returns next free byte slot from block list, growing it as needed.
 void* NiFixedAllocator::Allocate() {
     SKD_FN(140eb07d0);
-    Struct_140eb07d0_pool* pool /* src: GUESS (medium) */ = (Struct_140eb07d0_pool*)this;
+    NiFixedAllocator* pool /* src: GUESS (medium) */ = (NiFixedAllocator*)this;
     EnterCriticalSection((long long*)pool + 0x10);
-    Struct_140eb07d0_freeList* head = (Struct_140eb07d0_freeList*)pool->unk28;  // src: GUESS (medium)
+    Struct_140eb07d0_freeList* head = (Struct_140eb07d0_freeList*)(*(long long*)&pool->allocChunk);  // src: GUESS (medium)
     SlotCell* result = 0;  // src: GUESS (medium)
     PoolEnt* ent = (PoolEnt*)head;  // src: GUESS (medium)
     if (head && !((PoolEnt*)head)->cnt) {
-        pool->unk28 = 0;
+        (*(long long*)&pool->allocChunk) = 0;
         ent = 0;
     }
-    PoolEnt* freeList = (PoolEnt*)pool->unk38;  // src: GUESS (medium)
+    PoolEnt* freeList = (PoolEnt*)(*(long long*)&pool->emptyChunk);  // src: GUESS (medium)
     if (freeList) {
-        pool->unk28 = (long long)freeList;
+        (*(long long*)&pool->allocChunk) = (long long)freeList;
         ent = freeList;
-        pool->unk38 = 0;
+        (*(long long*)&pool->emptyChunk) = 0;
     }
     if (!ent) {
-        u64 count = pool->unk18;  // src: GUESS (medium)
+        u64 count = (*(long long*)&pool->stNumChunks);  // src: GUESS (medium)
         u64 i = 0;  // src: GUESS (medium)
         ent = 0;
         if (count) {
-            ent = (PoolEnt*)pool->unk10;
+            ent = (PoolEnt*)(*(long long*)&pool->chunks);
             while (!ent->cnt) {
                 ++i;
                 ent = ent + 1;
                 if (i >= count) {
-                    ent = (PoolEnt*)pool->unk28;
+                    ent = (PoolEnt*)(*(long long*)&pool->allocChunk);
                     goto LABEL_13;
                 }
             }
-            pool->unk28 = (long long)ent;
+            (*(long long*)&pool->allocChunk) = (long long)ent;
         }
     LABEL_13:
         if (!ent) {
             u64 newCount = count + 1;  // src: GUESS (medium)
-            if (count + 1 > (unsigned long long)pool->unk20) {
-                pool->unk10 = (long long)crt_NiExternalRealloc((void*)pool->unk10, 0x10 * newCount);
-                pool->unk20 = newCount;
+            if (count + 1 > (unsigned long long)(*(long long*)&pool->stMaxNumChunks)) {
+                (*(long long*)&pool->chunks) = (long long)crt_NiExternalRealloc((void*)(*(long long*)&pool->chunks), 0x10 * newCount);
+                (*(long long*)&pool->stMaxNumChunks) = newCount;
             }
-            unsigned char perBlock = pool->unk08;  // src: GUESS (medium)
-            s64 stride = pool->unk00;  // src: GUESS (medium)
-            SlotCell* cursor = (SlotCell*)crt_NiExternalAlignedMalloc(pool->unk00 * perBlock, 4);  // src: GUESS (medium)
+            unsigned char perBlock = pool->numBlocks;  // src: GUESS (medium)
+            s64 stride = (*(long long*)&pool->stBlockSize);  // src: GUESS (medium)
+            SlotCell* cursor = (SlotCell*)crt_NiExternalAlignedMalloc((*(long long*)&pool->stBlockSize) * perBlock, 4);  // src: GUESS (medium)
             unsigned char k = 0;  // src: GUESS (low)
             PoolEnt newEnt;  // src: GUESS (medium)
             newEnt.base = (char*)cursor;
@@ -135,24 +120,24 @@ void* NiFixedAllocator::Allocate() {
                     cursor = (SlotCell*)((char*)cursor + stride);
                 } while (k != perBlock);
             }
-            s64 oldCount = pool->unk18;  // src: GUESS (medium)
+            s64 oldCount = (*(long long*)&pool->stNumChunks);  // src: GUESS (medium)
             u64 needed = (unsigned long long)oldCount + 1;  // src: GUESS (medium)
-            if (needed > (unsigned long long)pool->unk20) {
-                pool->unk10 = (long long)crt_NiExternalRealloc((void*)pool->unk10, 0x10 * needed);
-                pool->unk20 = needed;
+            if (needed > (unsigned long long)(*(long long*)&pool->stMaxNumChunks)) {
+                (*(long long*)&pool->chunks) = (long long)crt_NiExternalRealloc((void*)(*(long long*)&pool->chunks), 0x10 * needed);
+                (*(long long*)&pool->stMaxNumChunks) = needed;
             }
-            *(PoolEnt*)(pool->unk10 + 0x10 * oldCount) = newEnt;
-            ++pool->unk18;
-            PoolEnt* blocks = (PoolEnt*)pool->unk10;  // src: GUESS (medium)
-            s64 offset = 0x10 * pool->unk18 - 0x10;  // src: GUESS (medium)
-            pool->unk30 = (long long)blocks;
+            *(PoolEnt*)((*(long long*)&pool->chunks) + 0x10 * oldCount) = newEnt;
+            ++(*(long long*)&pool->stNumChunks);
+            PoolEnt* blocks = (PoolEnt*)(*(long long*)&pool->chunks);  // src: GUESS (medium)
+            s64 offset = 0x10 * (*(long long*)&pool->stNumChunks) - 0x10;  // src: GUESS (medium)
+            (*(long long*)&pool->deallocChunk) = (long long)blocks;
             ent = (PoolEnt*)((char*)blocks + offset);
-            pool->unk28 = (long long)ent;
+            (*(long long*)&pool->allocChunk) = (long long)ent;
         }
     }
     unsigned char remaining = ent->cnt;  // src: GUESS (medium)
     if (remaining) {
-        result = (SlotCell*)(ent->base + pool->unk00 * (unsigned char)ent->idx);
+        result = (SlotCell*)(ent->base + (*(long long*)&pool->stBlockSize) * (unsigned char)ent->idx);
         ent->idx = result->next;
         ent->cnt = remaining - 1;
     }

@@ -11,17 +11,6 @@
 struct MemoryManager;
 struct NiLight;
 
-namespace {
-// Struct_140f04570_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140f04570_self {
-    unsigned char _pad_0[0x140];
-    unsigned long long unk140;          // 140
-    unsigned int unk148;                // 148
-    unsigned char unk14C[0x8];          // 14C  src: SHAPE (embedded object: address only)
-    unsigned int unk154;                // 154
-};
-static_assert(sizeof(Struct_140f04570_self) == 0x158, "Struct_140f04570_self layout");
-}
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" volatile int DAT_14369ac98;
@@ -90,10 +79,10 @@ NiLight* NiDirectionalLight::Ctor() {
     // Base NiLight::NiLight constructor runs first.
     self->Construct();
     (*(void**)self) = NiDirectionalLight_vftable;
-    *(unsigned long long*)((Struct_140f04570_self*)self)->unk14C = 0;
-    ((Struct_140f04570_self*)self)->unk154 = 0;
-    ((Struct_140f04570_self*)self)->unk148 = 0;
-    ((Struct_140f04570_self*)self)->unk140 = 0x3F800000ULL;
+    *(unsigned long long*)&((NiDirectionalLight*)self)->effectColor = 0;
+    (*(unsigned int*)&((NiDirectionalLight*)self)->effectColor.blue) = 0;
+    (*(unsigned int*)&((NiDirectionalLight*)self)->worldDir.z) = 0;
+    (*(unsigned long long*)&((NiDirectionalLight*)self)->worldDir.x) = 0x3F800000ULL;
     return self;
 }
 

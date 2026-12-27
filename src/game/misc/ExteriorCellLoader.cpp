@@ -119,19 +119,6 @@ static_assert(sizeof(Struct_1402a16c0_entries) == 0x18, "Struct_1402a16c0_entrie
 }
 // Opaque_1402a16c0_entries: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402a16c0_entries;
-namespace {
-// Struct_1402a16c0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a16c0_table {
-    unsigned char _pad_0[0x14];
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    void* unk20;                        // 20
-    unsigned char _pad_28[0x8];
-    void* unk30;  // 30
-};
-static_assert(sizeof(Struct_1402a16c0_table) == 0x38, "Struct_1402a16c0_table layout");
-}
 extern "C" char DAT_14207b7a8[];
 extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
@@ -285,18 +272,6 @@ struct Struct_1402a19f0_node {
 };
 static_assert(sizeof(Struct_1402a19f0_node) == 0x18, "Struct_1402a19f0_node layout");
 }
-namespace {
-// Struct_1402a19f0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a19f0_table {
-    unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
-    unsigned char _pad_18[0x8];
-    void* unk20;  // 20
-    unsigned char _pad_28[0x8];
-    void* unk30;  // 30
-};
-static_assert(sizeof(Struct_1402a19f0_table) == 0x38, "Struct_1402a19f0_table layout");
-}
 // 140ce3510: BSReadWriteLock::UnlockForRead
 namespace {
 struct UnlockGuard {
@@ -443,7 +418,7 @@ void ExteriorCellLoader::QueueCellLoad(TESWorldSpace* worldSpace /* src: GUESS (
 // sub_1402a16c0: init table header at a1 (count=32 slots, 0x18-byte entries, zeroed), returns a1
 char* ExteriorCellLoader::Construct() {
     SKD_FN(1402a16c0);
-    Struct_1402a16c0_table* table /* src: GUESS (medium) */ = (Struct_1402a16c0_table*)this;
+    ExteriorCellLoader* table /* src: GUESS (medium) */ = (ExteriorCellLoader*)this;
     BSReadWriteLock_ctor(table);  // src: GUESS (low)
     unsigned int capacity = 1;  // src: GUESS (medium) slot count, doubled up to 32
     int shiftsLeft = 0x1f;  // src: GUESS (medium) loop guard
@@ -452,16 +427,16 @@ char* ExteriorCellLoader::Construct() {
             break;
         capacity *= 2;
     } while (capacity < 0x20);
-    table->unk14 = capacity;
-    table->unk20 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_4;
-    table->unk18 = capacity;
-    table->unk1C = capacity;
+    table->queuedCellMap.capacity = capacity;
+    table->queuedCellMap.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_4;
+    table->queuedCellMap.free = capacity;
+    table->queuedCellMap.good = capacity;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Opaque_1402a16c0_entries* entries = (Opaque_1402a16c0_entries*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * capacity, 0, false);  // src: GUESS (medium) entry array
-    table->unk30 = entries;
+    table->queuedCellMap.entries = entries;
     if (entries) {
-        int remaining = table->unk14;  // src: GUESS (medium) entries left to zero
+        int remaining = table->queuedCellMap.capacity;  // src: GUESS (medium) entries left to zero
         if (remaining) {
             char* cursor = (char*)((Struct_1402a16c0_entries*)entries)->unk10;  // src: GUESS (medium) walks each 0x18-byte entry
             do {
@@ -677,7 +652,7 @@ long long ExteriorCellLoader::RemoveCell(int mode /* src: GUESS (low) */) {
 // sub_1402a19f0: lock table, probe hash bucket chain for key (a2+0x14), unlock, return found flag.
 char ExteriorCellLoader::CellIsQueued_1402a19f0(void* entry__p) {
     SKD_FN(1402a19f0);
-    Struct_1402a19f0_table* table /* src: GUESS (medium) */ = (Struct_1402a19f0_table*)this;
+    ExteriorCellLoader* table /* src: GUESS (medium) */ = (ExteriorCellLoader*)this;
     Struct_1402a19f0_entry* entry /* src: GUESS (medium) */ = (Struct_1402a19f0_entry*)entry__p;
     if (!entry)
         return 0;
@@ -686,10 +661,10 @@ char ExteriorCellLoader::CellIsQueued_1402a19f0(void* entry__p) {
     unsigned key = entry->unk14;  // src: GUESS (medium) key read from entry+0x14
     unsigned hashValue;  // src: GUESS (medium) output of sub_140ce2570 hash of key
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hashValue, key);
-    char* buckets = (char*)table->unk30;  // src: GUESS (medium) bucket array base
+    char* buckets = (char*)table->queuedCellMap.entries;  // src: GUESS (medium) bucket array base
     char found = 0;  // src: GUESS (high) return flag
     if (buckets) {
-        u64 bucketIdx = (unsigned)(table->unk14 - 1);  // src: GUESS (low) bucket mask
+        u64 bucketIdx = (unsigned)(table->queuedCellMap.capacity - 1);  // src: GUESS (low) bucket mask
         bucketIdx &= hashValue;
         Struct_1402a19f0_node* node = (Struct_1402a19f0_node*)(buckets + 0x18 * bucketIdx);  // src: GUESS (medium) chain node, 0x18 stride
         bool atEnd = node->unk10 == nullptr;  // src: GUESS (medium) chain terminator check
@@ -699,7 +674,7 @@ char ExteriorCellLoader::CellIsQueued_1402a19f0(void* entry__p) {
                 break;
             }
             node = node->unk10;
-            atEnd = (char*)node == (char*)table->unk20;
+            atEnd = (char*)node == (char*)table->queuedCellMap.sentinel;
         }
     }
     return found;  // src: GUESS (low)

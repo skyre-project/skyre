@@ -18,19 +18,6 @@ struct Struct_140bb5a50_self {
 static_assert(sizeof(Struct_140bb5a50_self) == 0x40, "Struct_140bb5a50_self layout");
 }
 
-namespace {
-// Struct_140bb59b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb59b0_self {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x30];
-    unsigned char unk38[0x28];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140bb59b0_self) == 0x88, "Struct_140bb59b0_self layout");
-}
-
 // Opaque_140bb5ab0_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bb5ab0_context;
 
@@ -67,24 +54,24 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long idx);
 // sub_140bb59b0  name: BSComputeAddBoneAnimModifier::BSComputeAddBoneAnimModifier  // src: LE_MAP (??0BSComputeAddBoneAnimModifier@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 BSComputeAddBoneAnimModifier* BSComputeAddBoneAnimModifier::Construct_140bb59b0() {
     SKD_FN(140bb59b0);
-    Struct_140bb59b0_self* self /* src: GUESS (medium) */ = (Struct_140bb59b0_self*)this;
+    BSComputeAddBoneAnimModifier* self /* src: GUESS (medium) */ = (BSComputeAddBoneAnimModifier*)this;
     *(uint32_t*)&this->memSizeAndFlags = 0x1FFFF;
     this->variableBindingSet = 0;
     this->cachedBindables.data = 0;
     this->cachedBindables.size = 0;
     this->cachedBindables.capacityAndFlags = 0x80000000;
     this->areBindablesCached = 0;
-    self->unk00 = hkbNode_vftable;
+    (*(void**)self) = hkbNode_vftable;
     this->userData = 0;
-    hkStringPtr_ctor_a76c0((char*)&self->unk38);  // src: GUESS (low)
+    hkStringPtr_ctor_a76c0((char*)&self->name);  // src: GUESS (low)
     this->id = 0xFFFF;
     this->cloneState = 0;
     this->enable = 1;
-    self->unk00 = BSComputeAddBoneAnimModifier_vftable;
+    (*(void**)self) = BSComputeAddBoneAnimModifier_vftable;
     *(unsigned short*)&this->boneIndex = 0xFFFF;
-    (*(__m128*)&self->unk60) = _mm_setzero_ps();
-    (*(__m128*)&self->unk70) = *(const __m128*)kVec4_0_0_0_1;
-    *(__m128*)&self->unk80 = *(const __m128*)kVec4_1_1_1_0;
+    (*(__m128*)&self->translationLSOut) = _mm_setzero_ps();
+    (*(__m128*)&self->rotationLSOut) = *(const __m128*)kVec4_0_0_0_1;
+    *(__m128*)&self->scaleLSOut = *(const __m128*)kVec4_1_1_1_0;
     this->userData |= 1ULL;
     this->skeletonMemory = 0;
     return (BSComputeAddBoneAnimModifier*)self;  // src: GUESS (low)

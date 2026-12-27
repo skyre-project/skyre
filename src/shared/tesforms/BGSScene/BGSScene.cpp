@@ -600,21 +600,6 @@ struct Struct_1403a66c0_self {
 static_assert(sizeof(Struct_1403a66c0_self) == 0x38, "Struct_1403a66c0_self layout");
 }
 // Find key a2 in int array at this+0x38 (count this+0x48); if index < this+0x78, apply bit op (mode a4) to word at this+0x68[idx].
-namespace {
-// Struct_1403a7280_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403a7280_self {
-    unsigned char _pad_0[0x38];
-    void* unk38;  // 38
-    unsigned char _pad_40[0x8];
-    unsigned int unk48;  // 48
-    unsigned char _pad_4C[0x1C];
-    void* unk68;  // 68
-    unsigned char _pad_70[0x8];
-    unsigned int unk78;  // 78
-    unsigned char _pad_7C[0x4];
-};
-static_assert(sizeof(Struct_1403a7280_self) == 0x80, "Struct_1403a7280_self layout");
-}
 struct TESQuest;
 namespace {
 // Struct_1403a7c30_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -697,16 +682,6 @@ struct Struct_1403a94b0_action {
     unsigned long long unk20;  // 20
 };
 static_assert(sizeof(Struct_1403a94b0_action) == 0x28, "Struct_1403a94b0_action layout");
-}
-namespace {
-// Struct_1403a94b0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403a94b0_ctx {
-    Struct_1403a94b0_unk00* unk00;      // 00
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1403a94b0_ctx) == 0x18, "Struct_1403a94b0_ctx layout");
 }
 extern "C" unsigned long long Actor_GetEditorLocCoord(void* a);  // 1406ea7f0
 // 1406ea7f0
@@ -2088,21 +2063,21 @@ void BGSScene::RemovePhase(u64 item /* src: GUESS (medium) (pointer searched for
 // Find key a2 in int array at this+0x38 (count this+0x48); if index < this+0x78, apply bit op (mode a4) to word at this+0x68[idx].
 void BGSScene::SetSceneProgressionType(int key /* src: GUESS (medium) */, char bitSlot /* src: GUESS (low) */, int mode /* src: GUESS (medium) */) {
     SKD_FN(1403a7280);
-    Struct_1403a7280_self* self /* src: GUESS (medium) */ = (Struct_1403a7280_self*)this;
-    unsigned int entryCount = self->unk48;  // src: GUESS (medium)
+    BGSScene* self /* src: GUESS (medium) */ = (BGSScene*)this;
+    unsigned int entryCount = self->actors.size;  // src: GUESS (medium)
     unsigned int idx = 0;  // src: GUESS (medium)
     unsigned int matchIndex = 0xFFFFFFFF;  // src: GUESS (medium)
     while (idx < entryCount) {
         if (matchIndex != 0xFFFFFFFF)
             break;
         matchIndex = idx;
-        if (((int*)(self->unk38))[idx] != key)
+        if (((int*)(self->actors.data))[idx] != key)
             matchIndex = 0xFFFFFFFF;
         idx++;
     }
-    if (matchIndex < self->unk78) {
+    if (matchIndex < self->actorProgressionFlags.size) {
         // Each slot packs two bits per key; bitSlot selects the pair.
-        int* wordPtr = (int*)(self->unk68) + matchIndex;  // src: GUESS (medium)
+        int* wordPtr = (int*)(self->actorProgressionFlags.data) + matchIndex;  // src: GUESS (medium)
         int bitPos = bitSlot + bitSlot;  // src: GUESS (low)
         unsigned int bit0Mask = 1u << bitPos;  // src: GUESS (low)
         unsigned int bit1Mask = 1u << (bitPos + 1);  // src: GUESS (low)
@@ -2167,14 +2142,14 @@ TESForm* BGSScene::ScriptCallback(unsigned key /* src: GUESS (high) */) {
 // Visitor callback matching an entry against a resolved reference handle.
 unsigned int BGSScene::StopAllActions(void* action__p) {
     SKD_FN(1403a94b0);
-    Struct_1403a94b0_ctx* ctx /* src: GUESS (medium) */ = (Struct_1403a94b0_ctx*)this;
+    BGSScene* ctx /* src: GUESS (medium) */ = (BGSScene*)this;
     Struct_1403a94b0_action* action /* src: GUESS (medium) */ = (Struct_1403a94b0_action*)action__p;
     if (!action)
         return 1;
 
     // Resolve the alias handle for the scene's parent quest.
     unsigned int handle = 0;
-    unsigned int* aliasHandle = ((unsigned int* (*)(TESQuest* self, void* out, unsigned int key))TESQuest_GetAliasedRef)((TESQuest*)ctx->unk00->unk98, &handle, action->unk08);  // src: GUESS (low)
+    unsigned int* aliasHandle = ((unsigned int* (*)(TESQuest* self, void* out, unsigned int key))TESQuest_GetAliasedRef)((TESQuest*)(*(Struct_1403a94b0_unk00**)ctx)->unk98, &handle, action->unk08);  // src: GUESS (low)
 
     char* resolved = nullptr;
     ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(aliasHandle, &resolved);  // src: GUESS (low)
@@ -2183,15 +2158,15 @@ unsigned int BGSScene::StopAllActions(void* action__p) {
     unsigned int res = 1;
     char* refObj = resolved;  // src: GUESS (low)
 
-    if (refObj && refObj == (char*)ctx->unk08 && (action->unk14 & 1) != 0 &&
-        (*(unsigned int (**)(char*))(*(char**)action + 0x38))((char*)action) == ctx->unk10) {
+    if (refObj && refObj == (char*)ctx->sourceFiles.array && (action->unk14 & 1) != 0 &&
+        (*(unsigned int (**)(char*))(*(char**)action + 0x38))((char*)action) == ctx->formFlags) {
         if (!(*(bool (**)(char*))(*(char**)action + 0x28))((char*)action)) {
             Struct_1403a94b0_ch* ch = (Struct_1403a94b0_ch*)((refObj[0x1A] == 0x3E) ? refObj : nullptr);  // src: GUESS (low)
             if ((*(unsigned int (**)(char*))(*(char**)action + 0x38))((char*)action) != 0 ||
                 !ch ||
                 ch->unkF8 == nullptr ||
                 Actor_GetEditorLocCoord(ch->unkF8) == action->unk20) {
-                (*(void (**)(char*, char*))(*(char**)action + 0x88))((char*)action, (char*)ctx->unk00);
+                (*(void (**)(char*, char*))(*(char**)action + 0x88))((char*)action, (char*)(*(Struct_1403a94b0_unk00**)ctx));
             }
         }
         res = 0;

@@ -27,11 +27,13 @@ struct LOADED_CELL_DATA {
     uint32_t unk78;                           // 78  std::uint32_t
     unsigned char _pad_7C[0x4];
     void* unk80;                              // 80
-    unsigned char _pad_88[0x10];
+    int unk88;                          // 88
+    unsigned char _pad_8C[0xC];
     uint32_t unk98;                           // 98  std::uint32_t
     unsigned char _pad_9C[0x4];
     void* unkA0;                              // A0
-    unsigned char _pad_A8[0x8];
+    int unkA8;                          // A8
+    unsigned char _pad_AC[0x4];
     uint8_t multiboundRefMap[8];              // B0  std::uint8_t [0x8]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::MultiboundRefMap (hash map walked in AttachMultiBoundNodes and FreeLoadedData in both games)
     uint32_t multiboundRefMapSize;            // B8  std::uint32_t  // src: FO4_PDB (confidence: high) LOADED_CELL_DATA::MultiboundRefMap.uiSize (bucket count used in AttachMultiBoundNodes)
     unsigned char _pad_BC[0x4];

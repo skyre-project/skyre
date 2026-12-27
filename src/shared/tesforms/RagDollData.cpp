@@ -37,8 +37,6 @@ struct Struct_14024b180_cursor_b {
     unsigned long long unk00;  // 00
 };
 }
-namespace {
-}
 // Opaque_14024b110_ownedBuffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14024b110_ownedBuffer;
 extern "C" char DAT_14369ac98[];
@@ -146,8 +144,6 @@ struct Struct_14024b470_recB {
 static_assert(sizeof(Struct_14024b470_recB) == 0x20, "Struct_14024b470_recB layout");
 }
 extern "C" int crt_memcmp(const void* a, const void* b, unsigned long long n);
-namespace {
-}
 // Opaque_14024b4e0_chainHead: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14024b4e0_chainHead;
 // Opaque_14024b4e0_resultObj: an object the code only passes on; src: SHAPE (class not known)
@@ -197,8 +193,6 @@ struct Struct_14024b620_holder {
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14024b620_holder) == 0x128, "Struct_14024b620_holder layout");
-}
-namespace {
 }
 struct M3 {
     float f[9];
@@ -512,17 +506,6 @@ struct Struct_14024b0d0_self_2 {
     float unk14;                        // 14
 };
 static_assert(sizeof(Struct_14024b0d0_self_2) == 0x18, "Struct_14024b0d0_self_2 layout");
-}
-namespace {
-// Struct_14024b0d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14024b0d0_self {
-    unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    int unk18;                          // 18
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_14024b0d0_self) == 0x20, "Struct_14024b0d0_self layout");
 }
 extern "C" float DAT_14331c45c;
 
@@ -1023,13 +1006,13 @@ void RagDollData::UpdateRagDollDataFromBip01Node(TESObjectREFR* apRef /* name sr
 // Returns the record.
 void* RagDollData::Construct_14024b0d0() {
     SKD_FN(14024b0d0);
-    Struct_14024b0d0_self* self = (Struct_14024b0d0_self*)this;
-    self->unk10 = 0;
-    self->unk18 = 0;
+    RagDollData* self = (RagDollData*)this;
+    (*(long long*)&self->bip01Rot) = 0;
+    (*(int*)&self->bip01RotZ) = 0;
     *(char*)self = 0;
-    self->unk08 = 0;
+    (*(long long*)&self->boneArray) = 0;
     ((Struct_14024b0d0_self_2*)self)->unk10 = (*(float*)&NiPoint3_ZERO);
     ((Struct_14024b0d0_self_2*)self)->unk14 = g_HighProcessData_ctor_float;
-    *(float*)&self->unk18 = (*(float*)&g_HighProcessData_ctor_float_2);
+    *(float*)&(*(int*)&self->bip01RotZ) = (*(float*)&g_HighProcessData_ctor_float_2);
     return self;
 }

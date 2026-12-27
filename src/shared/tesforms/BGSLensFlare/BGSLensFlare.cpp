@@ -11,6 +11,7 @@
 #include <windows.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // Struct_1402629c0_fieldBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -38,18 +39,6 @@ struct Struct_140262b20_vt {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140262b20_vt) == 0x10, "Struct_140262b20_vt layout");
-}
-
-namespace {
-// Struct_140262b20_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140262b20_v9 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140262b20_v9) == 0x18, "Struct_140262b20_v9 layout");
 }
 
 namespace {
@@ -251,10 +240,10 @@ bool BGSLensFlare::Load(TESFile* mod) {
         spriteCount = _byteswap_ulong(spriteCount);
     mod->NextChunk();
 
-    Struct_140262b20_v9* sprites = (Struct_140262b20_v9*)&this->sprites;
-    RefItem** unk00 = (RefItem**)sprites->unk00;
+    clib::BSTArray<void>* sprites = (clib::BSTArray<void>*)&this->sprites;
+    RefItem** unk00 = (RefItem**)sprites->data;
     if (unk00) {
-        unsigned unk10 = sprites->unk10;
+        unsigned unk10 = sprites->size;
         if (unk10) {
             u64 remaining = unk10;
             do {
@@ -267,7 +256,7 @@ bool BGSLensFlare::Load(TESFile* mod) {
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate((void**)sprites);
-        sprites->unk10 = 0;
+        sprites->size = 0;
     }
 
     for (unsigned i = 0; i < spriteCount; ++i) {
@@ -276,10 +265,10 @@ bool BGSLensFlare::Load(TESFile* mod) {
         unsigned slotIndex;
         {
             AllocFunc fn(((char*)sprites));
-            slotIndex = BSTArrayBase_AddUninitialized(&sprites->unk10, (IAllocatorFunctor*)&fn, sprites->unk08, 8);
+            slotIndex = BSTArrayBase_AddUninitialized(&sprites->size, (IAllocatorFunctor*)&fn, sprites->capacity, 8);
         }
         if (slotIndex != 0xFFFFFFFF) {
-            ((RefItem**)sprites->unk00)[slotIndex] = sprite;
+            ((RefItem**)sprites->data)[slotIndex] = sprite;
             if (sprite)
                 _InterlockedIncrement(&sprite->rc);
         }

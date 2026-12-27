@@ -62,18 +62,6 @@ static_assert(sizeof(Struct_14101b640_triData) == 0x148, "Struct_14101b640_triDa
 }
 
 namespace {
-// Struct_140f0abb0_skinBytes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f0abb0_skinBytes {
-    unsigned char _pad_0[0x18];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    float unk24;                        // 24
-};
-static_assert(sizeof(Struct_140f0abb0_skinBytes) == 0x28, "Struct_140f0abb0_skinBytes layout");
-}
-
-namespace {
 // Struct_14101b640_geomData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14101b640_geomData {
     unsigned char _pad_0[0x10];
@@ -251,8 +239,6 @@ struct Struct_140f0a970_unk00 {
     unsigned char unk1B8[0x8];  // 1B8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140f0a970_unk00) == 0x1C0, "Struct_140f0a970_unk00 layout");
-}
-namespace {
 }
 namespace {
 // Struct_140f0a970_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -443,11 +429,11 @@ void NiGeometry::LinkObject(NiStream* stream /* src: GUESS (high) */) {
     SwapRef((char*)this, offsetof(NiGeometry, spModelData), newModelData);
     if (!NiPoint3_IsOk(&this->spModelData->bound)) {
         // an invalid bound becomes an empty one
-        Struct_140f0abb0_skinBytes* dataBytes = (Struct_140f0abb0_skinBytes*)this->spModelData;  // src: GUESS (low)
-        dataBytes->unk18 = NiPoint3_ZERO;
-        dataBytes->unk1C = g_HighProcessData_ctor_float;
-        dataBytes->unk20 = g_HighProcessData_ctor_float_2;
-        dataBytes->unk24 = 0.0f;
+        NiGeometryData* dataBytes = (NiGeometryData*)this->spModelData;  // src: GUESS (low)
+        dataBytes->bound.center.x = NiPoint3_ZERO;
+        dataBytes->bound.center.y = g_HighProcessData_ctor_float;
+        dataBytes->bound.center.z = g_HighProcessData_ctor_float_2;
+        dataBytes->bound.radius = 0.0f;
     }
     NiSkinInstance* newSkinInstance = (NiSkinInstance*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium) (stored at +0x128, spSkinInstance)
     SwapRef((char*)this, offsetof(NiGeometry, spSkinInstance), newSkinInstance);

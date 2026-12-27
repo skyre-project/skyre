@@ -163,23 +163,6 @@ static_assert(sizeof(Struct_140779270_this) == 0x60, "Struct_140779270_this layo
 }
 
 namespace {
-// Struct_140779350_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140779350_this {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-    unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
-    unsigned char _pad_24[0x4];
-    void* unk28;  // 28
-    unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
-    unsigned char _pad_3C[0x1C];
-    void* unk58;  // 58
-};
-static_assert(sizeof(Struct_140779350_this) == 0x60, "Struct_140779350_this layout");
-}
-
-namespace {
 // Struct_1407b59e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b59e0_this {
     unsigned char _pad_0[0x8];
@@ -310,6 +293,7 @@ extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned lon
 extern "C" void EmptyFunction_f58d0();  // 1401f58d0
 #include "types/_nested.h"
 #include "global_names.h"  // global names
+#include "types/PlayerRegionState.h"
 struct BGSStoryTeller;
 struct BSMusicManager;
 struct GarbageCollector;
@@ -1818,23 +1802,23 @@ void** BSTEventSink::Destruct_140779350() {
     SKD_FN(140779350);
     // install the derived vtable first so the callees see the sink's type
     *(char**)this = PlayerRegionState_vftable;
-    BSTEventSource* sink = (BSTEventSource*)(((Struct_140779350_this*)this)->unk58);  // src: GUESS (low)
+    BSTEventSource* sink = (BSTEventSource*)(((PlayerRegionState*)this)->eventSource);  // src: GUESS (low)
     if (sink)
         BSTEventSource_RemoveEventSink_eba40(sink, this);
     // release the buffer at +0x28 only if it was allocated, then reset its count
-    if (((Struct_140779350_this*)this)->unk28) {
-        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140779350_this*)this)->unk28));
-        ((Struct_140779350_this*)this)->unk38 = 0;
+    if (((PlayerRegionState*)this)->borderRegions.data) {
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((PlayerRegionState*)this)->borderRegions.data));
+        ((PlayerRegionState*)this)->borderRegions.size = 0;
     }
-    call_ca0_rcx(&((Struct_140779350_this*)this)->unk38);
-    call_f30_rcx(&((Struct_140779350_this*)this)->unk28);
+    call_ca0_rcx(&((PlayerRegionState*)this)->borderRegions.size);
+    call_f30_rcx(&((PlayerRegionState*)this)->borderRegions.data);
     // same release pattern for the second buffer at +0x10
-    if (((Struct_140779350_this*)this)->unk10) {
-        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140779350_this*)this)->unk10));
-        ((Struct_140779350_this*)this)->unk20 = 0;
+    if (((PlayerRegionState*)this)->regionSounds.data) {
+        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((PlayerRegionState*)this)->regionSounds.data));
+        ((PlayerRegionState*)this)->regionSounds.size = 0;
     }
-    call_ca0_rcx(&((Struct_140779350_this*)this)->unk20);
-    call_f30_rcx(&((Struct_140779350_this*)this)->unk10);
+    call_ca0_rcx(&((PlayerRegionState*)this)->regionSounds.size);
+    call_f30_rcx(&((PlayerRegionState*)this)->regionSounds.data);
     PlayerRegionState_pInstance = nullptr;
     // restore the base vtable before returning
     *(char**)this = BSTEventSink_BGSActorCellEvent_vftable;

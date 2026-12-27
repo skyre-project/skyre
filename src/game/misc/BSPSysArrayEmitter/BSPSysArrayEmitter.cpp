@@ -141,21 +141,6 @@ extern "C" char DAT_141a6ccb8[];
 extern "C" char DAT_141a6cca8[];
 struct MemoryManager;
 namespace {
-// Struct_140fe1440_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fe1440_self {
-    unsigned char _pad_0[0x70];
-    char* unk70;                        // 70
-    int unk78;                          // 78
-    unsigned char _pad_7C[0x4];
-    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
-    unsigned short unk90;               // 90
-    unsigned short unk92;               // 92
-    unsigned char _pad_94[0x2];
-    unsigned short unk96;  // 96
-};
-static_assert(sizeof(Struct_140fe1440_self) == 0x98, "Struct_140fe1440_self layout");
-}
-namespace {
 // Struct_140fe1440_parent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fe1440_parent {
     unsigned char _pad_0[0x118];
@@ -449,7 +434,7 @@ void* BSPSysArrayEmitter::Create() {
 // sub_140fe1440: conditional ref-held insert into a1+0x80 container, then recurse over child list of a2's sub-object.
 void BSPSysArrayEmitter::CollectHeldSceneChildren(NiObjectNET* child /* src: GUESS (medium) */) {
     SKD_FN(140fe1440);
-    Struct_140fe1440_self* self /* src: GUESS (medium) */ = (Struct_140fe1440_self*)this;
+    BSPSysArrayEmitter* self /* src: GUESS (medium) */ = (BSPSysArrayEmitter*)this;
     NiNode* parent;  // src: GUESS (low)
     int mode;  // src: GUESS (medium)
     bool needHold;  // src: GUESS (medium)
@@ -460,9 +445,9 @@ void BSPSysArrayEmitter::CollectHeldSceneChildren(NiObjectNET* child /* src: GUE
     if (!child)
         return;
     parent = child->AsNode();
-    if (((char*)child) == self->unk70)
+    if (((char*)child) == (*(char**)&self->emitterObj))
         return;
-    mode = self->unk78;
+    mode = (*(int*)&self->type);
     if (mode) {
         if (mode == 1)
             needHold = child->GetExtraData((long long*)g_strPAP) != 0;
@@ -477,10 +462,10 @@ void BSPSysArrayEmitter::CollectHeldSceneChildren(NiObjectNET* child /* src: GUE
     if (needHold) {
         NiObjectNET* item = child;  // src: GUESS (medium)
         HoldRef g((char*)child);
-        idx = self->unk92;
-        if (idx >= self->unk90)
-            ((long long (*)(void* self, unsigned int n))NiTPointerArray_Resize)(&self->unk80, idx + self->unk96);
-        NiTObjectArray_SetAtGrow(&self->unk80, idx, &item);
+        idx = self->objectsSize;
+        if (idx >= self->objectsMaxSize)
+            ((long long (*)(void* self, unsigned int n))NiTPointerArray_Resize)(&self->objects, idx + self->objectsGrowBy);
+        NiTObjectArray_SetAtGrow(&self->objects, idx, &item);
     }
     if (parent) {
         remaining = parent->children.freeIdx;
@@ -488,7 +473,7 @@ void BSPSysArrayEmitter::CollectHeldSceneChildren(NiObjectNET* child /* src: GUE
             byteOff = 8LL * parent->children.freeIdx;
             do {
                 byteOff -= 8;
-                ((void (*)(Struct_140fe1440_self* a1, NiObjectNET* a2))sub_140fe1440)(self, (NiObjectNET*)(*(char**)((char*)parent->children.data + byteOff)));
+                ((void (*)(BSPSysArrayEmitter* a1, NiObjectNET* a2))sub_140fe1440)(self, (NiObjectNET*)(*(char**)((char*)parent->children.data + byteOff)));
                 --remaining;
             } while (remaining);
         }

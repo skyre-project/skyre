@@ -31,8 +31,6 @@ struct Struct_140877130_pathObj {
 };
 static_assert(sizeof(Struct_140877130_pathObj) == 0x108, "Struct_140877130_pathObj layout");
 }
-namespace {
-}
 extern "C" __declspec(thread) void* tls_6a0;
 extern "C" float DAT_1420a4030;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
@@ -129,8 +127,6 @@ struct Struct_140877320_mgr2 {
     void* unk10;  // 10
 };
 static_assert(sizeof(Struct_140877320_mgr2) == 0x18, "Struct_140877320_mgr2 layout");
-}
-namespace {
 }
 namespace {
 struct ActionInput {};
@@ -249,18 +245,6 @@ extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* strea
 extern "C" void sub_140875cb0(void* self, BGSLoadGameBuffer* stream);
 struct BGSSaveGameBuffer;
 struct CombatTargetSaveRecord;
-namespace {
-// Struct_140877930_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140877930_self {
-    void* unk00;                        // 00
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    float unk20;                        // 20
-    unsigned char _pad_24[0x4];
-    float unk28;  // 28
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_140877930_self) == 0x30, "Struct_140877930_self layout");
-}
 struct VObj;
 extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);
@@ -550,9 +534,9 @@ void CombatBehaviorAcquireItem::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* 
 // sub_140877930: loads *(a1) and calls sub_140854fa0, sub_140875bf0 on a1+8, then sub_140736e90 on a1+0x28 and a1+0x20.
 void CombatBehaviorAcquireItem::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140877930);
-    Struct_140877930_self* self /* src: GUESS (medium) */ = (Struct_140877930_self*)this;
-    CombatObject_Save(stream, self->unk00);
-    CombatBehaviorContextAcquireWeapon_SaveGame((CombatTargetSaveRecord*)&self->unk08, stream);
-    AITimer_SaveGame(&self->unk28, stream);
-    AITimer_SaveGame(&self->unk20, stream);
+    CombatBehaviorAcquireItem* self /* src: GUESS (medium) */ = (CombatBehaviorAcquireItem*)this;
+    CombatObject_Save(stream, self->path);
+    CombatBehaviorContextAcquireWeapon_SaveGame((CombatTargetSaveRecord*)&self->itemRefHandle, stream);
+    AITimer_SaveGame(&self->waitTimer.startTime, stream);
+    AITimer_SaveGame(&self->pickupTimer.startTime, stream);
 }

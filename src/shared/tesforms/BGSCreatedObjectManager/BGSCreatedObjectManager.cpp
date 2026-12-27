@@ -402,16 +402,6 @@ struct Struct_14063fcd0_form_2 {
 static_assert(sizeof(Struct_14063fcd0_form_2) == 0x70, "Struct_14063fcd0_form_2 layout");
 }
 namespace {
-// Struct_14063fcd0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14063fcd0_a1 {
-    unsigned char _pad_0[0x40];
-    unsigned char unk40[0x30];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x28];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14063fcd0_a1) == 0xA0, "Struct_14063fcd0_a1 layout");
-}
-namespace {
 // Struct_14063fcd0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14063fcd0_form {
     unsigned char _pad_0[0x14];
@@ -1125,11 +1115,11 @@ void BGSCreatedObjectManager::LoadPotion(BGSLoadGameBuffer* a2, unsigned char a3
             }
 
             formHolder = (unsigned long long)form;
-            ((unsigned char (*)(char* self, unsigned long long* a2))BSTHashMap_Erase_41700)((char*)&((Struct_14063fcd0_a1*)this)->unk98, &formHolder);
+            ((unsigned char (*)(char* self, unsigned long long* a2))BSTHashMap_Erase_41700)((char*)&((BGSCreatedObjectManager*)this)->unk98, &formHolder);
             key = form->formID;
             val.ptr = form;
             val.val = unkVal;
-            Map* targetMap = (Map*)(a3 ? (char*)&((Struct_14063fcd0_a1*)this)->unk70 : (char*)&((Struct_14063fcd0_a1*)this)->unk40);
+            Map* targetMap = (Map*)(a3 ? (char*)&((BGSCreatedObjectManager*)this)->unk70 : (char*)&((BGSCreatedObjectManager*)this)->unk40);
             BSTHashMap_Insert_40b30(targetMap, &key, &val);
             return;
         }
@@ -1144,10 +1134,10 @@ void BGSCreatedObjectManager::LoadPotion(BGSLoadGameBuffer* a2, unsigned char a3
     if (a3) {
         key = created->formID;
         val.val = unkVal;
-        BSTHashMap_Insert_40b30((Map*)&((Struct_14063fcd0_a1*)this)->unk70, &key, &val);
+        BSTHashMap_Insert_40b30((Map*)&((BGSCreatedObjectManager*)this)->unk70, &key, &val);
     } else {
         key = created->formID;
         val.val = unkVal;
-        BSTHashMap_Insert_40b30((Map*)&((Struct_14063fcd0_a1*)this)->unk40, &key, &val);
+        BSTHashMap_Insert_40b30((Map*)&((BGSCreatedObjectManager*)this)->unk40, &key, &val);
     }
 }

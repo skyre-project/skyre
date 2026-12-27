@@ -8,6 +8,17 @@
 
 struct NiStream;  // classhdr: method type
 struct NiParticleInfo {
+    // known in part: the members the code of this repository uses
+    float unk00;                        // 00
+    float unk04;                        // 04
+    float unk08;                        // 08
+    float unk0C;                        // 0C
+    float unk10;                        // 10
+    float unk14;                        // 14
+    unsigned short unk18;               // 18
+    unsigned short unk1A;               // 1A
+    unsigned short unk1C;               // 1C
+    unsigned short unk1E;               // 1E
     SKD_METHOD void* Construct_140fc1330();             // sub_140fc1330
     SKD_METHOD int LoadBinary(NiStream* ctx /* src: GUESS (medium) */); // sub_140fc1370
     SKD_METHOD int SaveBinary(NiStream* niStream /* src: GUESS (medium) */); // sub_140fc14c0

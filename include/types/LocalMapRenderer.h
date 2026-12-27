@@ -11,7 +11,8 @@ struct LocalMapRenderer {
     SKD_METHOD char* SetTextureDimensions();            // sub_140992f30
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
-    unsigned char _pad_0[0x18];
+    unsigned char _pad_0[0x10];
+    unsigned char unk10[0x8];           // 10  src: SHAPE (its address only)
     void* unk18;                             // 18
     int32_t unk20;                           // 20
     unsigned char _pad_24[0xC];
@@ -28,7 +29,9 @@ struct LocalMapRenderer {
     float unk302AC;                          // 302AC
     unsigned char _pad_302B0[0xA8];
     char* fogOfWarOverlay;                   // 30358  // src: FO4_PDB (confidence: high) (LocalMapRenderer::spFogOfWarOverlay)
-    unsigned char _pad_30360[0x58];
+    unsigned char _pad_30360[0x40];
+    unsigned char unk303A0[0x8];        // 303A0  src: SHAPE (its address only)
+    unsigned char _pad_303A8[0x10];
     void* unk303B8;                          // 303B8
     int32_t unk303C0;                        // 303C0
     unsigned char _pad_303C4[0xC];

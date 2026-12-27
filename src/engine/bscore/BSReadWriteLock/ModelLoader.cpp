@@ -326,8 +326,6 @@ extern "C" void sub_14019b4c0(void*);
 extern "C" unsigned DAT_14219e55c;
 typedef unsigned long long u64;
 // Locks this+0x98, forwards (this+0x10, &a2) to sub_1401998c0, then unlocks this+0x98 if non-null.
-namespace {
-}
 // Opaque_1401966e0_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401966e0_arg;
 extern "C" unsigned long long sub_1401998c0(void* param_1, void* param_2);
@@ -343,8 +341,6 @@ struct Struct_140196cc0_tls {
     signed char unk5D0;  // 5D0
 };
 static_assert(sizeof(Struct_140196cc0_tls) == 0x5D1, "Struct_140196cc0_tls layout");
-}
-namespace {
 }
 extern "C" bool BSTHashMap_Remove_9dfa0(void* self /* src: GUESS (high) */, void* key /* src: GUESS (medium) */);  // 14019dfa0
 // Opaque_1401971c0_ctx: an object the code only passes on; src: SHAPE (class not known)
@@ -586,17 +582,6 @@ extern "C" char str_141b580c4[];
 struct Opaque_140197d10_key;
 extern "C" unsigned char BSTHashMap_Lookup_9cc20(void*, void*, void*);  // 14019cc20
 extern "C" unsigned char BSTHashMap_Lookup_9cb50(void*, void*, void*);  // 14019cb50
-namespace {
-// Struct_140197d10_mgr: the queue manager; its maps and locks are addressed by offset only; src: SHAPE (class not known)
-struct Struct_140197d10_mgr {
-    unsigned char _pad_0[8];
-    unsigned char unk08[0x30];          // 08 active map
-    unsigned char unk38[0x30];          // 38
-    unsigned char unk68[0x30];          // 68 pending map
-    unsigned char lockReferences[8];    // 98 spin lock  // src: FO4_PDB (confidence: medium) (ModelLoader::LockReferences)
-    unsigned char unkA0[8];             // A0 re-entrant lock
-};
-}
 struct BSSpinLock;
 namespace {
 // Struct_140195980_src: a record only this function uses (the refcounted object *srcRef points to: count at +0, model key at +0x2770); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
@@ -1573,19 +1558,19 @@ void ModelLoader::DebugMessage(const char* fmt /* src: GUESS (high) (printf-styl
 // then under the +0xa0 re-entrant lock process any pending-remove entry. Balances all refcounts.
 void ModelLoader::CancelReferenceHelper(TESObjectREFR* ref /* src: GUESS (medium) */, void* key__p, QueuedReference* item /* src: GUESS (medium) */) {
     SKD_FN(140197d10);
-    Struct_140197d10_mgr* manager /* src: GUESS (medium) */ = (Struct_140197d10_mgr*)this;
+    ModelLoader* manager /* src: GUESS (medium) */ = (ModelLoader*)this;
     Opaque_140197d10_key* key /* src: GUESS (low) */ = (Opaque_140197d10_key*)key__p;
     // Hold a reference on the incoming item while it is processed.
     if (item != 0)
         _InterlockedExchangeAdd((long*)&item->refCount, 1);
 
     bool submitted = false;  // src: GUESS (medium)
-    s64 activeLock = (s64)manager->lockReferences;  // src: GUESS (medium)
+    s64 activeLock = (s64)((unsigned char*)&manager->lockReferences);  // src: GUESS (medium)
     QueuedReference* resolved = item;  // src: GUESS (medium)
     ((void (*)(void*))BSReadWriteLock_LockForWrite)((void*)activeLock);
     if (item != 0 ||
-        (BSTHashMap_Lookup_9cc20(manager->unk08, key, &resolved), item = resolved, resolved != 0)) {
-        ((bool (*)(void*, void*))BSTHashMap_Remove_9dfa0)(manager->unk38, key);
+        (BSTHashMap_Lookup_9cc20(((unsigned char*)&manager->queuedReferences), key, &resolved), item = resolved, resolved != 0)) {
+        ((bool (*)(void*, void*))BSTHashMap_Remove_9dfa0)(((unsigned char*)&manager->unk38), key);
         submitted = true;
     }
     if (activeLock != 0)
@@ -1597,10 +1582,10 @@ void ModelLoader::CancelReferenceHelper(TESObjectREFR* ref /* src: GUESS (medium
             ref->modelState = 3;
     }
 
-    s64 pendingLock = (s64)manager->unkA0;  // src: GUESS (medium)
+    s64 pendingLock = (s64)((unsigned char*)&manager->unkA0);  // src: GUESS (medium)
     BSReadWriteLock_LockForRead((void*)pendingLock);
     NiRefObject* looked = 0;  // src: GUESS (medium)
-    char found = BSTHashMap_Lookup_9cb50(manager->unk68, key, &looked);  // src: GUESS (medium)
+    char found = BSTHashMap_Lookup_9cb50(((unsigned char*)&manager->unk68), key, &looked);  // src: GUESS (medium)
     NiRefObject* lookedRef = looked;  // src: GUESS (medium)
     if (found != 0)
         ((void (*)(long long, long long*, int))BSTaskManager_CancelTask)((*(long long*)&pIOManager), (long long*)looked, 0);

@@ -52,7 +52,13 @@ struct CombatPathT_Generic_FindTargetLocation_Standard_Ref : public CombatPathT 
     uint64_t unk68;                           // 68  std::uint64_t
     uint8_t searchPolicy[24];                 // 70  std::uint8_t [0x18]  // src: SHAPE (embedded object: its address taken at 3 sites in 3 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: high) (saved and loaded by CombatPathingSearchPolicyStandard functions)
     uint32_t destination;                     // 88  std::uint32_t  // src: GUESS (confidence: high) (saved, loaded and updated by CombatPathDestinationRef functions)
-    unsigned char _pad_8C[0x20];
+    unsigned char _pad_8C[0x4];
+    unsigned int unk90;                 // 90
+    unsigned int unk94;                 // 94
+    unsigned int unk98;                 // 98
+    unsigned char _pad_9C[0x4];
+    unsigned long long unkA0;           // A0
+    unsigned int unkA8;                 // A8
     float unkAC;                              // AC
     float unkB0;                              // B0
     unsigned char _pad_B4[0x4];

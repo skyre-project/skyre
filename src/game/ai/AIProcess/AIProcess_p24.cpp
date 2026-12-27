@@ -64,28 +64,6 @@ struct Struct_1406f72c0_unk230 {
 };
 }
 namespace {
-// Struct_1406f72c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406f72c0_self {
-    unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
-    unsigned char _pad_18[0x38];
-    char* unk50;  // 50
-    unsigned char _pad_58[0x48];
-    char* unkA0;  // A0
-    unsigned char _pad_A8[0x8];
-    unsigned int unkB0;  // B0
-    unsigned char _pad_B4[0x3C];
-    char* unkF0;                        // F0
-    char* unkF8;                        // F8
-    char* unk100;                       // 100
-    unsigned char _pad_108[0x18];
-    char* unk120;                       // 120
-    char* unk128;                       // 128
-};
-static_assert(sizeof(Struct_1406f72c0_self) == 0x130, "Struct_1406f72c0_self layout");
-}
-namespace {
 // Struct_1406f72c0_MID: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406f72c0_MID {
     unsigned char _pad_0[0x88];
@@ -120,47 +98,6 @@ struct Struct_1406f72c0_MID {
     char* unk280;  // 280
 };
 static_assert(sizeof(Struct_1406f72c0_MID) == 0x288, "Struct_1406f72c0_MID layout");
-}
-namespace {
-// Struct_1406f72c0_HIGH: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406f72c0_HIGH {
-    unsigned char _pad_0[0x8];
-    char* unk08;  // 08
-    unsigned char _pad_10[0xC8];
-    unsigned int unkD8;  // D8
-    unsigned char _pad_DC[0x5C];
-    char* unk138;  // 138
-    unsigned char _pad_140[0x38];
-    unsigned int unk178;                // 178
-    unsigned int unk17C;                // 17C
-    unsigned char _pad_180[0x88];
-    void* unk208;  // 208
-    unsigned char _pad_210[0x10];
-    char* unk220;  // 220
-    unsigned char _pad_228[0x18];
-    char* unk240;  // 240
-    unsigned char _pad_248[0x10];
-    char* unk258;  // 258
-    unsigned char _pad_260[0x10];
-    char* unk270;  // 270
-    unsigned char _pad_278[0x7C];
-    unsigned int unk2F4;  // 2F4
-    unsigned char _pad_2F8[0x50];
-    char* unk348;                       // 348
-    unsigned int unk350;                // 350
-    unsigned char _pad_354[0x4];
-    char* unk358;                       // 358
-    char* unk360;                       // 360
-    unsigned char _pad_368[0x4];
-    unsigned int unk36C;  // 36C
-    unsigned char _pad_370[0x48];
-    char* unk3B8;  // 3B8
-    unsigned char _pad_3C0[0x18];
-    char* unk3D8;  // 3D8
-    unsigned char _pad_3E0[0x50];
-    char* unk430;  // 430
-};
-static_assert(sizeof(Struct_1406f72c0_HIGH) == 0x438, "Struct_1406f72c0_HIGH layout");
 }
 namespace {
 // Struct_1406f72c0_j: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -322,20 +259,20 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
     char* self = (char*)this;
     W((char*)buf, (char*)&((AIProcess*)self)->hourLastProcessed, 4);
     W((char*)buf, (char*)&((AIProcess*)self)->dateLastProcessed, 4);
-    bool hasCached = ((Struct_1406f72c0_self*)self)->unk50 != nullptr;
+    bool hasCached = (*(char**)&((AIProcess*)self)->cachedValues) != nullptr;
     W((char*)buf, &hasCached, 1);
-    if (((Struct_1406f72c0_self*)self)->unk50) CachedValues_SaveGame(((Struct_1406f72c0_self*)self)->unk50, (char*)buf);
+    if ((*(char**)&((AIProcess*)self)->cachedValues)) CachedValues_SaveGame((*(char**)&((AIProcess*)self)->cachedValues), (char*)buf);
     ActorPackage_SaveGame((char*)&((AIProcess*)self)->currentPackage.packageLock.owningThread, (char*)buf);
     W((char*)buf, (char*)&((AIProcess*)self)->lowProcessFlags, 1);
     W((char*)buf, (char*)&((AIProcess*)self)->essentialDownTimer, 4);
-    F((char*)buf, ((Struct_1406f72c0_self*)self)->unk100);
+    F((char*)buf, (*(char**)&((AIProcess*)self)->itemBeingUsed));
     W((char*)buf, (char*)&((AIProcess*)self)->numberItemsActivate, 4);
     W((char*)buf, (char*)&((AIProcess*)self)->deathTime, 4);
     W((char*)buf, (char*)&((AIProcess*)self)->trackedDamage, 4);
     W((char*)buf, (char*)&((AIProcess*)self)->skippedTimeStampForPathing, 1);
     W((char*)buf, (char*)&((AIProcess*)self)->formListNumb, 2);
     AITimer_SaveGame((char*)&((AIProcess*)self)->combatDelayTimer, (char*)buf);
-    F((char*)buf, ((Struct_1406f72c0_self*)self)->unk120);
+    F((char*)buf, (*(char**)&((AIProcess*)self)->targetFormList));
 
     // BSSimpleList<TESForm*> at +0x70 {item, next}.
     unsigned count = 0;
@@ -348,25 +285,25 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
     }
     BGSSaveGameBuffer_WriteVariableSizedInt((char*)buf, count, pos, nullptr);
 
-    unsigned pairs = ((Struct_1406f72c0_self*)self)->unkB0;
+    unsigned pairs = ((AIProcess*)self)->equippedForms.size;
     W((char*)buf, &pairs, 4);
     for (unsigned i = 0; i < pairs; ++i) {
-        F((char*)buf, ((Struct_1406f72c0_unkA0_el*)(((Struct_1406f72c0_self*)self)->unkA0))[i].unk00);
-        F((char*)buf, ((Struct_1406f72c0_unkA0_el*)(((Struct_1406f72c0_self*)self)->unkA0))[i].unk08);
+        F((char*)buf, ((Struct_1406f72c0_unkA0_el*)((*(char**)&((AIProcess*)self)->equippedForms.data)))[i].unk00);
+        F((char*)buf, ((Struct_1406f72c0_unkA0_el*)((*(char**)&((AIProcess*)self)->equippedForms.data)))[i].unk08);
     }
-    F((char*)buf, ((Struct_1406f72c0_self*)self)->unkF0);
-    F((char*)buf, ((Struct_1406f72c0_self*)self)->unkF8);
+    F((char*)buf, (*(char**)&((AIProcess*)self)->equippedObjects[0]));
+    F((char*)buf, (*(char**)&((AIProcess*)self)->equippedObjects[1]));
     W((char*)buf, (char*)&((AIProcess*)self)->ignoringCombat, 1);
-    F((char*)buf, ((Struct_1406f72c0_self*)self)->unk128);
+    F((char*)buf, (*(char**)&((AIProcess*)self)->topicToSay));
 
     if (!*(char**)self) return;
     W((char*)buf, *(char**)self, 4);
 
-    MiddleHighProcessData* mid = (MiddleHighProcessData*)((Struct_1406f72c0_self*)self)->unk08;
+    MiddleHighProcessData* mid = (MiddleHighProcessData*)((AIProcess*)self)->middleHigh;
     if (!mid) return;
 
-#define MID (((Struct_1406f72c0_self*)self)->unk08)
-#define HIGH (((Struct_1406f72c0_self*)self)->unk10)
+#define MID ((*(char**)&((AIProcess*)self)->middleHigh))
+#define HIGH ((*(char**)&((AIProcess*)self)->high))
     W((char*)buf, MID + 0x2c8, 4);
     W((char*)buf, MID + 0x2cc, 4);
     W((char*)buf, MID + 0x300, 4);
@@ -494,28 +431,28 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
         W((char*)buf, HIGH + 0x29c, 4);
         unsigned char zero = 0;
         W((char*)buf, &zero, 1);
-        bool hasX3b8 = ((Struct_1406f72c0_HIGH*)HIGH)->unk3B8 != nullptr;
+        bool hasX3b8 = (*(char**)&((HighProcessData*)HIGH)->lipSynchAnimHandle) != nullptr;
         W((char*)buf, &hasX3b8, 1);
-        writeActor((char*)buf, ((Struct_1406f72c0_HIGH*)HIGH)->unk2F4);
+        writeActor((char*)buf, ((HighProcessData*)HIGH)->greetActor);
         writeActor((char*)buf, *(unsigned*)BSUntypedPointerHandle_16_10_hNull);
-        F((char*)buf, ((Struct_1406f72c0_HIGH*)HIGH)->unk138);
-        writeActor((char*)buf, ((Struct_1406f72c0_HIGH*)HIGH)->unk178);
-        writeRefr((char*)buf, ((Struct_1406f72c0_HIGH*)HIGH)->unk36C);
-        F((char*)buf, ((Struct_1406f72c0_HIGH*)HIGH)->unk348);
-        writeActor((char*)buf, ((Struct_1406f72c0_HIGH*)HIGH)->unk350);
-        writeActor((char*)buf, ((Struct_1406f72c0_HIGH*)HIGH)->unk17C);
+        F((char*)buf, (*(char**)&((HighProcessData*)HIGH)->fadeTrigger));
+        writeActor((char*)buf, ((HighProcessData*)HIGH)->lastTarget);
+        writeRefr((char*)buf, ((HighProcessData*)HIGH)->refHandle);
+        F((char*)buf, (*(char**)&((HighProcessData*)HIGH)->currentProcessIdle));
+        writeActor((char*)buf, ((HighProcessData*)HIGH)->currentIdleRefHandle);
+        writeActor((char*)buf, ((HighProcessData*)HIGH)->pathLookAtTarget);
         for (long long i = 0, off = 0x140; i < 6; ++i, off += 4) {
             writeActor((char*)buf, *(unsigned*)(off + HIGH));
             W((char*)buf, i + HIGH + 0x158, 1);
         }
 
-        bool hasX360 = ((Struct_1406f72c0_HIGH*)HIGH)->unk360 != nullptr;
+        bool hasX360 = (*(char**)&((HighProcessData*)HIGH)->greetTopic) != nullptr;
         W((char*)buf, &hasX360, 1);
-        if (hasX360) DialogueItem_SaveGame(((Struct_1406f72c0_HIGH*)HIGH)->unk360, (char*)buf);
+        if (hasX360) DialogueItem_SaveGame((*(char**)&((HighProcessData*)HIGH)->greetTopic), (char*)buf);
 
         {
             unsigned at = buf->StartVariableSizedValue();
-            for (Struct_1406f72c0* j = (Struct_1406f72c0*)*(char***)&((Struct_1406f72c0_HIGH*)HIGH)->unk208; j; j = j->unk30) {
+            for (Struct_1406f72c0* j = (Struct_1406f72c0*)*(char***)&((HighProcessData*)HIGH)->avoidAreas; j; j = j->unk30) {
                 char obj[0x10];
                 PathingStreamSaveGame_ctor(obj, (char*)buf);
                 BSPathingAvoidNode_Write((char*)j, obj);
@@ -526,10 +463,10 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
             BGSSaveGameBuffer_WriteVariableSizedInt((char*)buf, 0, at, nullptr);
         }
 
-        bool hasX3d8 = ((Struct_1406f72c0_HIGH*)HIGH)->unk3D8 != nullptr;
+        bool hasX3d8 = (*(char**)&((HighProcessData*)HIGH)->actorsGeneratedDetectionEvent) != nullptr;
         W((char*)buf, &hasX3d8, 1);
         if (hasX3d8) {
-            Struct_1406f72c0_d* d = (Struct_1406f72c0_d*)((Struct_1406f72c0_HIGH*)HIGH)->unk3D8;
+            Struct_1406f72c0_d* d = (Struct_1406f72c0_d*)((HighProcessData*)HIGH)->actorsGeneratedDetectionEvent;
             W((char*)buf, d, 4);
             W((char*)buf, &d->unk04, 0xc);
             AITimeStamp_SaveGame((char*)&d->unk10, (char*)buf);
@@ -549,7 +486,7 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
         unsigned n240 = arraySize((char*)&((HighProcessData*)(HIGH))->queueofGreetings);
         BGSSaveGameBuffer_SaveVariableSizedValue((char*)buf, n240, nullptr, nullptr);
         for (unsigned long long off = 0, n = n240; n; off += 8, --n) {
-            Struct_1406f72c0_e* e = (Struct_1406f72c0_e*)*(char**)(((Struct_1406f72c0_HIGH*)HIGH)->unk240 + off);
+            Struct_1406f72c0_e* e = (Struct_1406f72c0_e*)*(char**)((*(char**)&((HighProcessData*)HIGH)->queueofGreetings.data) + off);
             W((char*)buf, e, 4);
             W((char*)buf, &e->unk04, 4);
             F((char*)buf, (char*)e->unk08);
@@ -559,13 +496,13 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
         unsigned n220 = arraySize((char*)&((HighProcessData*)(HIGH))->knowledgeArray);
         BGSSaveGameBuffer_SaveVariableSizedValue((char*)buf, n220, nullptr, nullptr);
         for (unsigned long long off = 0, n = n220; n; off += 0x10, --n) {
-            char* arr = ((Struct_1406f72c0_HIGH*)HIGH)->unk220;
+            char* arr = (*(char**)&((HighProcessData*)HIGH)->knowledgeArray.data);
             BGSSaveGameBuffer_SaveFormID_39a80((char*)buf, *(unsigned*)(arr + off), 0);
             ActorKnowledge_SaveGame(((Struct_1406f72c0_arr*)((char*)arr + off))->unk08, (char*)buf);
         }
 
-        W((char*)buf, ((Struct_1406f72c0_self*)self)->unk10, 4);
-        F((char*)buf, ((Struct_1406f72c0_HIGH*)HIGH)->unk08);
+        W((char*)buf, (*(char**)&((AIProcess*)self)->high), 4);
+        F((char*)buf, (*(char**)&((HighProcessData*)HIGH)->currentShout));
         W((char*)buf, HIGH + 0x10, 4);
         W((char*)buf, HIGH + 0x14, 4);
         W((char*)buf, HIGH + 0x18, 4);
@@ -577,11 +514,11 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
         W((char*)buf, HIGH + 0x1fc, 4);
         AITimeStamp_SaveGame(HIGH + 0x1f4, (char*)buf);
         AITimeStamp_SaveGame(HIGH + 0x1f8, (char*)buf);
-        F((char*)buf, ((Struct_1406f72c0_HIGH*)HIGH)->unk358);
-        writeActor((char*)buf, ((Struct_1406f72c0_HIGH*)HIGH)->unkD8);
+        F((char*)buf, (*(char**)&((HighProcessData*)HIGH)->commandPackage));
+        writeActor((char*)buf, ((HighProcessData*)HIGH)->lastExtDoorActivated);
 
         {
-            BGSAttackData* p = (BGSAttackData*)((Struct_1406f72c0_HIGH*)HIGH)->unk258;
+            BGSAttackData* p = (BGSAttackData*)((HighProcessData*)HIGH)->attackData;
             char** name = p ? (char**)&p->event : GetEmptyUserEvent();
             BGSSaveGameBuffer_SaveString((char*)buf, *name, 0);
         }
@@ -598,13 +535,13 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
                 dropRefObject((char**)&((Struct_1406f72c0_MID*)MID)->unk1F0);
             }
             W((char*)buf, HIGH + 0x455, 1);
-            if (((Struct_1406f72c0_HIGH*)HIGH)->unk430 && ((Struct_1406f72c0_unk1B8*)(((Struct_1406f72c0_MID*)MID)->unk1B8))->unk60) {
+            if ((*(char**)&((HighProcessData*)HIGH)->animationSetCallbackFunctor) && ((Struct_1406f72c0_unk1B8*)(((Struct_1406f72c0_MID*)MID)->unk1B8))->unk60) {
                 W((char*)buf, &kTrue, 1);
-                BGSSaveGameBuffer_SaveString((char*)buf, ((Struct_1406f72c0_unk430*)(((Struct_1406f72c0_HIGH*)HIGH)->unk430))->unk28, 0);
-                W((char*)buf, ((Struct_1406f72c0_HIGH*)HIGH)->unk430 + 0x48, 4);
+                BGSSaveGameBuffer_SaveString((char*)buf, ((Struct_1406f72c0_unk430*)((*(char**)&((HighProcessData*)HIGH)->animationSetCallbackFunctor)))->unk28, 0);
+                W((char*)buf, (*(char**)&((HighProcessData*)HIGH)->animationSetCallbackFunctor) + 0x48, 4);
             } else {
                 W((char*)buf, &kFalse, 1);
-                dropRefObject((char**)&((Struct_1406f72c0_HIGH*)HIGH)->unk430);
+                dropRefObject((char**)&(*(char**)&((HighProcessData*)HIGH)->animationSetCallbackFunctor));
             }
             if (((Struct_1406f72c0_MID*)MID)->unk230 && ((Struct_1406f72c0_unk1B8*)(((Struct_1406f72c0_MID*)MID)->unk1B8))->unk80) {
                 W((char*)buf, &kTrue, 1);
@@ -648,7 +585,7 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
         AITimer_SaveGame(HIGH + 0x3e8, (char*)buf);
         W((char*)buf, HIGH + 0x471, 1);
         W((char*)buf, MID + 0x330, 1);
-        F((char*)buf, ((Struct_1406f72c0_HIGH*)HIGH)->unk270);
+        F((char*)buf, (*(char**)&((HighProcessData*)HIGH)->dialogueTopic));
         W((char*)buf, HIGH + 0x463, 1);
         W((char*)buf, HIGH + 0x464, 1);
         W((char*)buf, HIGH + 0x3a8, 4);

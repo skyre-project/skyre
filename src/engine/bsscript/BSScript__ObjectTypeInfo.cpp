@@ -188,19 +188,7 @@ struct Node {
     uint32_t flags;
 };
 }
-namespace {
-// Struct_141492e00_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141492e00_cursor {
-    unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
-    unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
-    unsigned char _pad_24[0xC];
-    unsigned long long unk30;  // 30
-};
-static_assert(sizeof(Struct_141492e00_cursor) == 0x38, "Struct_141492e00_cursor layout");
-}
-extern "C" bool sub_141492e00(Struct_141492e00_cursor* node /* src: GUESS (medium) */, char** out /* src: GUESS (low) */, unsigned int index /* src: GUESS (medium) */);
+extern "C" bool sub_141492e00(BSScript__ObjectTypeInfo* node /* src: GUESS (medium) */, char** out /* src: GUESS (low) */, unsigned int index /* src: GUESS (medium) */);
 namespace {
 struct TagScope_141492e00 {
     unsigned* ptr;
@@ -239,8 +227,6 @@ struct Struct_141492ef0_node {
 };
 static_assert(sizeof(Struct_141492ef0_node) == 0x38, "Struct_141492ef0_node layout");
 }
-namespace {
-}
 extern "C" unsigned int BSScript_ObjectTypeInfo_ForEachVariable(void* a1, void* a2, int a3);  // 141495590
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
@@ -265,8 +251,6 @@ struct Struct_141492bd0_table {
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141492bd0_table) == 0x18, "Struct_141492bd0_table layout");
-}
-namespace {
 }
 namespace {
 // Struct_141492bd0_walk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -296,8 +280,6 @@ static_assert(sizeof(Struct_141492bd0_target) == 0x30, "Struct_141492bd0_target 
 }
 extern "C" unsigned long long* ScrapHeap_Allocate(ScrapHeap* heap /* src: GUESS (medium) */, unsigned long long size /* src: GUESS (medium) */, unsigned long long align /* src: GUESS (medium) */);  // 140cdf660
 extern "C" __int64 sub_1414957e0(char* owner /* src: GUESS (medium) */, void* args /* src: GUESS (medium) */, unsigned mode /* src: GUESS (medium) */, char* cur /* src: GUESS (medium) */);
-namespace {
-}
 namespace {
 // Struct_141495210_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141495210_listNode {
@@ -779,19 +761,19 @@ unsigned int BSScript__ObjectTypeInfo::GetVariableCount() {
 // Reconstruct sub_141492e00: retrieves an indexed entry from a hierarchical descriptor chain.
 bool BSScript__ObjectTypeInfo::GetNameForVariable(char** out /* src: GUESS (low) */, unsigned int index /* src: GUESS (medium) */) {
     SKD_FN(141492e00);
-    Struct_141492e00_cursor* node /* src: GUESS (medium) */ = (Struct_141492e00_cursor*)this;
+    BSScript__ObjectTypeInfo* node /* src: GUESS (medium) */ = (BSScript__ObjectTypeInfo*)this;
     TagScope_141492e00 scope(0x14);  // src: GUESS (low) (RAII tag restore for the duration of the lookup)
 
-    Struct_141492e00_cursor* parentNode = (Struct_141492e00_cursor*)node->unk10;  // src: GUESS (medium)
+    BSScript__ObjectTypeInfo* parentNode = (BSScript__ObjectTypeInfo*)(*(unsigned long long*)&node->parentTypeInfo);  // src: GUESS (medium)
     unsigned int baseCount = 0;  // src: GUESS (medium)
     if (parentNode) {
-        Struct_141492e00_cursor* cursor = parentNode;  // src: GUESS (medium)
+        BSScript__ObjectTypeInfo* cursor = parentNode;  // src: GUESS (medium)
         do {
-            uint32_t flags = cursor->unk20;  // src: GUESS (medium)
+            uint32_t flags = cursor->linkedValid;  // src: GUESS (medium)
             if ((flags & 3) != 3)
                 break;
             baseCount += (flags >> 8) & 0x3FF;
-            cursor = (Struct_141492e00_cursor*)cursor->unk10;
+            cursor = (BSScript__ObjectTypeInfo*)(*(unsigned long long*)&cursor->parentTypeInfo);
         } while (cursor);
     }
 
@@ -799,10 +781,10 @@ bool BSScript__ObjectTypeInfo::GetNameForVariable(char** out /* src: GUESS (low)
     if (index < baseCount) {
         found = sub_141492e00(parentNode, out, index);  // src: GUESS (low)
     } else {
-        uint32_t flags = node->unk20;  // src: GUESS (medium)
+        uint32_t flags = node->linkedValid;  // src: GUESS (medium)
         unsigned int localCount = (flags >> 8) & 0x3FF;  // src: GUESS (medium)
         if (index < baseCount + localCount) {
-            uint64_t entries = node->unk30;  // src: GUESS (medium)
+            uint64_t entries = (*(unsigned long long*)&node->data);  // src: GUESS (medium)
             uint64_t entryOffset = ((uint64_t)(flags >> 2) & 0x3F) + (uint64_t)(index - baseCount) * 2;  // src: GUESS (low)
             ((void* (*)(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */))BSFixedString_assign_b11e0)(out, (char**)(entries + entryOffset * 8));  // BSFixedString::operator=
             found = true;

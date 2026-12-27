@@ -9,34 +9,11 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_1405821b0_a0: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1405821b0_a0 {
-    unsigned char _pad_0[0x8];
-    short unk08;  // 08
-    unsigned char _pad_A[0xE];
-    int unk18;  // 18
-    unsigned char _pad_1C[0x1C];
-    int unk38;  // 38
-};
-}
-
-namespace {
 // Struct_140963f40_sharedSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140963f40_sharedSlot {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];  // 08
 };
-}
-
-namespace {
-// Struct_140575b30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140575b30_self {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140575b30_self) == 0x28, "Struct_140575b30_self layout");
 }
 
 // Opaque_140962940_buttons: an object the code only passes on; src: SHAPE (class not known)
@@ -81,14 +58,14 @@ struct Functor {
 // IUIMessageData scalar deleting dtor: release +0x40 refcount, dtor +0x20/+0x10, set vtbl, optional free.
 MessageBoxData* MessageBoxData::DeletingDtor(unsigned int flags /* src: GUESS (medium) bit 0 = also free the block */) {
     SKD_FN(140575b30);
-    Struct_140575b30_self* self = (Struct_140575b30_self*)this;
+    MessageBoxData* self = (MessageBoxData*)this;
     IMessageBoxCallback* refHolder = this->callback;  // src: GUESS (medium) refcounted object at +0x40
     // Drop our reference; destroy the held object when the count hits zero.
     if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->_refCount, -1) == 1)
         ((PolymorphicObject*)refHolder)->DeletingDtor(1);
-    BSTArray_BSString_dtor((char*)&self->unk20);
-    FreeBlockAndNull((void**)&self->unk10);
-    self->unk00 = IUIMessageData_vftable;
+    BSTArray_BSString_dtor((char*)&self->buttonText);
+    FreeBlockAndNull((void**)&self->bodyText);
+    (*(void**)self) = IUIMessageData_vftable;
     if (flags & 1)
         operator_delete_sized(self, 0x50);
     return (MessageBoxData*)self;
@@ -102,13 +79,13 @@ MessageBoxData* MessageBoxData::DeletingDtor(unsigned int flags /* src: GUESS (m
 MessageBoxData* MessageBoxData::Construct_1405821b0() noexcept {
     SKD_FN(1405821b0);
     MessageBoxData* self = this;
-    ((Struct_1405821b0_a0*)((void**)self))->unk08 = 0;
+    (*(short*)&((MessageBoxData*)((void**)self))->unk08) = 0;
     ((void**)self)[0] = vtbl_1418eec40;
     *(void**)&self->bodyText.data = 0;
-    ((Struct_1405821b0_a0*)((void**)self))->unk18 = 0;
+    (*(int*)&((MessageBoxData*)((void**)self))->bodyText.size) = 0;
     BSTArrayHeapAllocator_ctor((char*)&((MessageBoxData*)((void**)self))->buttonText.data);
     BSTArrayBase_ctor((char*)&((MessageBoxData*)((void**)self))->buttonText.size);
-    ((Struct_1405821b0_a0*)((void**)self))->unk38 = 0;
+    ((MessageBoxData*)((void**)self))->warningType = 0;
     self->cancelButtonIndex = -1;
     *(void**)&self->callback = 0;
     *(void**)&self->menuDepth = (void*)10;

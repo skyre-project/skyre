@@ -54,19 +54,6 @@ struct Struct_1403b2890_self_2 {
 };
 static_assert(sizeof(Struct_1403b2890_self_2) == 0x70, "Struct_1403b2890_self_2 layout");
 }
-namespace {
-// Struct_1403b2890_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1403b2890_self {
-    unsigned char _pad_0[0x50];
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
-    unsigned long long unk68;           // 68
-    unsigned int unk70;                 // 70
-    unsigned char _pad_74[0x4];
-};
-static_assert(sizeof(Struct_1403b2890_self) == 0x78, "Struct_1403b2890_self layout");
-}
 extern "C" float DAT_1420a13a8;
 extern "C" uint32_t DAT_1420a12a0;
 
@@ -177,12 +164,12 @@ TESClass* TESClass::DeletingDtor(unsigned int freeFlag /* src: GUESS (high) */) 
 // sub_1403b2890: initializes fields at +0x50..+0x70 of an object
 void TESClass::InitializeData() {
     SKD_FN(1403b2890);
-    Struct_1403b2890_self* self = (Struct_1403b2890_self*)this;
-    self->unk50 = 0;
-    self->unk58 = 0;
-    self->unk60 = 0;
-    self->unk68 = 0;
-    self->unk70 = 0;
+    TESClass* self = (TESClass*)this;
+    (*(unsigned long long*)&self->data.unk00) = 0;
+    (*(unsigned long long*)&self->data.skillWeights.archery) = 0;
+    (*(unsigned long long*)&self->data.skillWeights.alchemy) = 0;
+    (*(unsigned long long*)&self->data.bleedoutDefault) = 0;
+    (*(unsigned int*)&self->data.attributeWeights.health) = 0;
     _ReadWriteBarrier();
     ((Struct_1403b2890_self_2*)self)->unk68 = fBleedoutDefault;
     ((Struct_1403b2890_self_2*)self)->unk6C = iVoicePointsDefault;

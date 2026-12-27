@@ -157,8 +157,6 @@ struct TagScope_1411d7300 {
 };
 }
 struct BSPathingStreamWrite;
-namespace {
-}
 // BSScrapArray as retail lays it out (rsp+0x28 head, +0x38 capacity, +0x40 size): ONE object -- sub_140ce11f0
 // reads the size at +0x18 of the head it is given
 struct ScrapArray { unsigned long long hdr; char* data; int count; unsigned pad14; unsigned size; };
@@ -169,20 +167,6 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);
 extern "C" int DAT_1433509d0;
-namespace {
-// Struct_1411d7930_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411d7930_self_2 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x70];          // 10  src: SHAPE (embedded object: address only)
-    unsigned int unk80;                 // 80
-    unsigned char _pad_84[0x4];
-    unsigned long long unk88;           // 88
-    unsigned char _pad_90[0x18];
-    unsigned short unkA8;               // A8
-    unsigned char _pad_AA[0x6];
-};
-static_assert(sizeof(Struct_1411d7930_self_2) == 0xB0, "Struct_1411d7930_self_2 layout");
-}
 // 141203e30
 namespace {
 
@@ -697,7 +681,7 @@ void BSPathingSolution::Clear() {
     TagScope_1411d7930 scope(0x4E);
 
     int cap = self->unk08;
-    char* inlineBuf = (char*)((Struct_1411d7930_self_2*)self)->unk10;
+    char* inlineBuf = (char*)&((BSPathingSolution*)self)->virtualNodes;
     char* data = (cap < 0) ? inlineBuf : *(char**)inlineBuf;
     if (data) {
         unsigned count = (self->unk80);
@@ -729,8 +713,8 @@ void BSPathingSolution::Clear() {
         self->unkA0 = 0;
     }
 
-    (((Struct_1411d7930_self_2*)self)->unk88) = 0xFFFFFFFFFFFFFFFFULL;
-    (((Struct_1411d7930_self_2*)self)->unkA8) = 0;
+    ((*(unsigned long long*)&((BSPathingSolution*)self)->firstLoadedVirtualNodeIndex)) = 0xFFFFFFFFFFFFFFFFULL;
+    ((*(unsigned short*)&((BSPathingSolution*)self)->incompletePath)) = 0;
 }
 
 // sub_1411d7c10  name: BSPathingSolution::ComputeVirtualPathLength  // src: LE_MAP (?ComputeVirtualPathLength@BSPathingSolution@@QBEMII@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

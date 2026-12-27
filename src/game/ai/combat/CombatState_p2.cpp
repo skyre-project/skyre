@@ -222,18 +222,6 @@ struct Obj {
 }
 // sub_140855b10 -- destructor body: free the BSTArray at +0x80 (count at +0x90), then tail into the
 // base-part destructor at +0x50.
-namespace {
-// Struct_140855b10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140855b10_self {
-    unsigned char _pad_0[0x50];
-    unsigned char unk50[0x30];          // 50  src: SHAPE (embedded object: address only)
-    long long unk80;                    // 80
-    unsigned char _pad_88[0x8];
-    unsigned int unk90;  // 90
-    unsigned char _pad_94[0x4];
-};
-static_assert(sizeof(Struct_140855b10_self) == 0x98, "Struct_140855b10_self layout");
-}
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* buffer /* src: GUESS (medium) */);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* count /* src: GUESS (low) */);  // 140ce0ca0
 namespace {
@@ -521,8 +509,6 @@ struct Struct_140856ce0_target {
 static_assert(sizeof(Struct_140856ce0_target) == 0xCC, "Struct_140856ce0_target layout");
 }
 namespace {
-}
-namespace {
 // Struct_140856ce0_subObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140856ce0_subObj {
     unsigned char _pad_0[0x28];
@@ -615,48 +601,6 @@ __forceinline uint32_t GetArraySize(const BSTArray<T>* arr) {
     return arr ? arr->size : 0;
 }
 
-}
-namespace {
-// Struct_140857470_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140857470_self_2 {
-    unsigned char _pad_0[0x4];
-    unsigned char unk04[0x1];           // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk05[0x1];           // 05  src: SHAPE (embedded object: address only)
-    unsigned char unk06[0x1];           // 06  src: SHAPE (embedded object: address only)
-    unsigned char unk07[0x1];           // 07  src: SHAPE (embedded object: address only)
-    unsigned char unk08[0x1];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk09[0x1];           // 09  src: SHAPE (embedded object: address only)
-    unsigned char unk0A[0x2];           // 0A  src: SHAPE (embedded object: address only)
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0xC];           // 10  src: SHAPE (embedded object: address only)
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
-    unsigned char _pad_30[0x4];
-    float unk34;  // 34
-    unsigned char _pad_38[0x4];
-    float unk3C;  // 3C
-    unsigned char _pad_40[0x4];
-    float unk44;  // 44
-    unsigned char _pad_48[0x4];
-    unsigned char unk4C[0x1C];          // 4C  src: SHAPE (embedded object: address only)
-    float unk68;                        // 68
-    unsigned char unk6C[0x1];           // 6C  src: SHAPE (embedded object: address only)
-    unsigned char unk6D[0x3];           // 6D  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x4];           // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk74[0x4];           // 74  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x20];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x4];           // A0  src: SHAPE (embedded object: address only)
-    float unkA4;                        // A4
-    unsigned char _pad_A8[0x4];
-    float unkAC;  // AC
-    unsigned char _pad_B0[0x4];
-    float unkB4;  // B4
-};
-static_assert(sizeof(Struct_140857470_self_2) == 0xB8, "Struct_140857470_self_2 layout");
 }
 namespace {
 // Struct_140857470_p: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -878,17 +822,6 @@ static_assert(sizeof(Struct_140856750_a1) == 0xA0, "Struct_140856750_a1 layout")
 extern "C" float DAT_1420a1648;
 extern "C" uint32_t DAT_143255840;
 namespace {
-// Struct_1408568a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408568a0_self {
-    unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
-    unsigned int unk88;                 // 88
-    unsigned char _pad_8C[0x4];
-    unsigned char unk90[0x8];  // 90  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408568a0_self) == 0x98, "Struct_1408568a0_self layout");
-}
-namespace {
 // Struct_1408568a0_srcRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408568a0_srcRecord {
     float unk00;                        // 00
@@ -959,14 +892,14 @@ void* CombatState::Construct_140855990(void* parent__p) {
 // base-part destructor at +0x50.
 void CombatState::Destruct_140855b10() {
     SKD_FN(140855b10);
-    Struct_140855b10_self* self = (Struct_140855b10_self*)this;
-    if (self->unk80 != 0) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk80);
-        self->unk90 = 0;
+    CombatState* self = (CombatState*)this;
+    if ((*(long long*)&self->unreachableLocations.data) != 0) {
+        BSTArrayHeapAllocator_Deallocate(&(*(long long*)&self->unreachableLocations.data));
+        self->unreachableLocations.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unk90);
-    ((void (*)(void* array /* src: GUESS (low) */))BSTArrayHeapAllocator_dtor)(&self->unk80);
-    ((void (*)(void* base /* src: GUESS (low) */))ReleaseRefCountedEntries_57e10)(&self->unk50);
+    BSTArrayBase_dtor_e0ca0(&self->unreachableLocations.size);
+    ((void (*)(void* array /* src: GUESS (low) */))BSTArrayHeapAllocator_dtor)(&(*(long long*)&self->unreachableLocations.data));
+    ((void (*)(void* base /* src: GUESS (low) */))ReleaseRefCountedEntries_57e10)(&self->anticipatedThreatArray);
 }
 
 // sub_140855b90  name: CombatState::DoInitialUpdate  // src: FO4_PDB (?DoInitialUpdate@CombatState@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.7, 9.7 above the next one)
@@ -1440,35 +1373,35 @@ void CombatState::SaveGame(BGSSaveGameBuffer* a2) {
 void CombatState::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140857470);
     Struct_140857470_self* self /* src: GUESS (medium) */ = (Struct_140857470_self*)this;
-    ReadBytes((char*)stream, ((Struct_140857470_self_2*)self)->unk05, 1, 1);
-    ReadBytes((char*)stream, ((Struct_140857470_self_2*)self)->unk06, 1, 1);
-    ReadBytes((char*)stream, ((Struct_140857470_self_2*)self)->unk07, 1, 1);
-    ReadBytes((char*)stream, ((Struct_140857470_self_2*)self)->unk08, 1, 1);
-    ReadBytes((char*)stream, ((Struct_140857470_self_2*)self)->unk09, 1, 1);
-    ReadBytes((char*)stream, ((Struct_140857470_self_2*)self)->unk0A, 1, 1);
-    ReadBytes((char*)stream, ((Struct_140857470_self_2*)self)->unk0C, 4, 4);
-    ReadBytes((char*)stream, ((Struct_140857470_self_2*)self)->unk10, 0xC, 4);
-    ReadBytes((char*)stream, ((Struct_140857470_self_2*)self)->unk4C, 4, 4);
-    ReadBytes((char*)stream, ((Struct_140857470_self_2*)self)->unk6C, 1, 1);
-    ReadBytes((char*)stream, ((Struct_140857470_self_2*)self)->unk6D, 1, 1);
-    ReadBytes((char*)stream, ((Struct_140857470_self_2*)self)->unk70, 4, 4);
-    ReadBytes((char*)stream, ((Struct_140857470_self_2*)self)->unk74, 4, 4);
-    ReadBytes((char*)stream, ((Struct_140857470_self_2*)self)->unk78, 4, 4);
+    ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->unk05), 1, 1);
+    ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->unk06), 1, 1);
+    ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->unk07), 1, 1);
+    ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->targetLOS), 1, 1);
+    ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->unk09), 1, 1);
+    ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->unk0A), 1, 1);
+    ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->unk0C), 4, 4);
+    ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->targetLastSeenLocationX), 0xC, 4);
+    ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->threatScore), 4, 4);
+    ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->startingConfidence), 1, 1);
+    ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->currentConfidence), 1, 1);
+    ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->threatRatio), 4, 4);
+    ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->confidenceModifier), 4, 4);
+    ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->continuousDamageTaken), 4, 4);
     ReadBytes((char*)stream, self, 4, 4);
-    ReadBytes((char*)stream, ((Struct_140857470_self_2*)self)->unk04, 1, 1);
+    ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->unk04), 1, 1);
 
-    AITimeStamp_LoadGame(&((Struct_140857470_self_2*)self)->unk1C, stream);
-    AITimeStamp_LoadGame(&((Struct_140857470_self_2*)self)->unk20, stream);
-    AITimeStamp_LoadGame(&((Struct_140857470_self_2*)self)->unk24, stream);
-    AITimeStamp_LoadGame(&((Struct_140857470_self_2*)self)->unk28, stream);
-    AITimer_LoadGame(&((Struct_140857470_self_2*)self)->unk2C, stream);
-    AITimer_LoadGame(&((Struct_140857470_self_2*)self)->unk34, stream);
-    AITimer_LoadGame(&((Struct_140857470_self_2*)self)->unk3C, stream);
-    AITimer_LoadGame(&((Struct_140857470_self_2*)self)->unk44, stream);
+    AITimeStamp_LoadGame(&((CombatState*)self)->unk1C, stream);
+    AITimeStamp_LoadGame(&((CombatState*)self)->targetLastDetectedTimeStamp, stream);
+    AITimeStamp_LoadGame(&((CombatState*)self)->lastAttackTimeStamp, stream);
+    AITimeStamp_LoadGame(&((CombatState*)self)->unk28, stream);
+    AITimer_LoadGame(&((CombatState*)self)->attackDialogueTimerStart, stream);
+    AITimer_LoadGame(&((CombatState*)self)->tauntDialogueTimerStart, stream);
+    AITimer_LoadGame(&((CombatState*)self)->bleedoutDialogueTimerStart, stream);
+    AITimer_LoadGame(&((CombatState*)self)->fleeDialogueTimerStart, stream);
 
     // First array (at +0x80): resize to the count read from the stream, then fill new elements.
     unsigned int count1 = stream->ReadVarCount();  // src: GUESS (medium)
-    Struct_140857470_arr1* arr1 = (Struct_140857470_arr1*)((Struct_140857470_self_2*)self)->unk80;  // src: GUESS (medium)
+    Struct_140857470_arr1* arr1 = (Struct_140857470_arr1*)&((CombatState*)self)->unreachableLocations;  // src: GUESS (medium)
     unsigned int zero = 0;  // src: GUESS (low)
 
     if (count1 != 0) {
@@ -1580,11 +1513,11 @@ void CombatState::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) 
     SmartPtr ehGuard;
     (void)ehGuard;
 
-    ReadBytes((char*)stream, ((Struct_140857470_self_2*)self)->unkA0, 1, 1);
-    AITimer_LoadGame(&((Struct_140857470_self_2*)self)->unkAC, stream);
-    AITimer_LoadGame(&((Struct_140857470_self_2*)self)->unkA4, stream);
-    AITimer_LoadGame(&((Struct_140857470_self_2*)self)->unkB4, stream);
-    AITimeStamp_LoadGame(&((Struct_140857470_self_2*)self)->unk68, stream);
+    ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->unkA0), 1, 1);
+    AITimer_LoadGame(&((CombatState*)self)->unkAC, stream);
+    AITimer_LoadGame(&((CombatState*)self)->unkA4, stream);
+    AITimer_LoadGame(&((CombatState*)self)->threatUpdateTimer.startTime, stream);
+    AITimeStamp_LoadGame(&((CombatState*)self)->unk68, stream);
 }
 
 // sub_140856190  name: CombatState::RegisterTrackedReference  // src: GUESS (confidence: low) (filters refs by form type 0x1D, hashes a static key into a table, stores ref with -FLT_MAX init)
@@ -1735,7 +1668,7 @@ bool CombatState::IsCastBlocked() {
 // sub_1408568a0: append 0x20-byte record {float x3, qword ptr, float} to BSTArray at a1+0x80 (cap +0x88, size +0x90)
 long long CombatState::AppendRecord(void* srcRecord__p) {
     SKD_FN(1408568a0);
-    Struct_1408568a0_self* self /* src: GUESS (low) */ = (Struct_1408568a0_self*)this;
+    CombatState* self /* src: GUESS (low) */ = (CombatState*)this;
     Struct_1408568a0_srcRecord* srcRecord /* src: GUESS (medium) */ = (Struct_1408568a0_srcRecord*)srcRecord__p;
     try {
         float tailValue = AITimer_fTimer;  // src: GUESS (low) constant loaded from global, stored at record +0x18
@@ -1743,12 +1676,12 @@ long long CombatState::AppendRecord(void* srcRecord__p) {
         float posY = srcRecord->unk04;  // src: GUESS (medium) second float of input record
         float posZ = srcRecord->unk08;  // src: GUESS (medium) third float of input record
         long long ptrValue = srcRecord->unk10;  // src: GUESS (medium) qword copied to record +0x10
-        char* arrayAddr = (char*)&self->unk80;  // src: GUESS (medium) address of BSTArray field
+        char* arrayAddr = (char*)&self->unreachableLocations;  // src: GUESS (medium) address of BSTArray field
         void* allocFunctor[3];  // src: GUESS (medium) allocator functor, vtable + array address
         allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocFunctor[1] = &self->unk80;
-        unsigned recIndex = BSTArrayBase_AddUninitialized(&self->unk90, allocFunctor,  // src: GUESS (low)
-                                                          self->unk88, 0x20);  // src: GUESS (medium) grow/append, returns index or -1
+        allocFunctor[1] = &self->unreachableLocations;
+        unsigned recIndex = BSTArrayBase_AddUninitialized(&self->unreachableLocations.size, allocFunctor,  // src: GUESS (low)
+                                                          self->unreachableLocations.capacity, 0x20);  // src: GUESS (medium) grow/append, returns index or -1
         long long ret = recIndex;  // src: GUESS (medium) return value: record pointer or index
         if (recIndex != 0xFFFFFFFFu) {  // -1 means append failed
             Struct_1408568a0_newRec* newRec = (Struct_1408568a0_newRec*)(*(char**)arrayAddr + 0x20LL * recIndex);  // src: GUESS (medium) new 0x20-byte element

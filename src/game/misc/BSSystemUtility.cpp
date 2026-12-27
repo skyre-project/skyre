@@ -16,17 +16,6 @@
 #include <intrin.h>
 #include "skd_ints.h"
 
-namespace {
-// Struct_141599550_this: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_141599550_this {
-    unsigned char _pad_0[0x58];
-    unsigned char unk58;  // 58
-    unsigned char _pad_59[0xB7];
-    unsigned int unk110;  // 110
-    unsigned char _pad_114[0x4];
-    unsigned int unk118;  // 118
-};
-}
 extern "C" char* BSTArrayHeapAllocator_ctor(void* p);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(void* p);  // 140ce0970
 extern "C" void* crt_memset(void* p, int c, unsigned long long n);  // 1415a97f8
@@ -146,7 +135,7 @@ void* BSSystemUtility::Destroy() {
     BSTArrayHeapAllocator_ctor((long long*)this + 7);  // src: GUESS (low)
     BSTArrayBase_ctor((long long*)this + 9);  // src: GUESS (low)
     *(long long*)&this->lock.owningThread = 0;
-    ((Struct_141599550_this*)((long long*)this))->unk58 = 0;
+    (*(unsigned char*)&((BSSystemUtility*)((long long*)this))->notifying) = 0;
     *((long long*)this) = (long long)vtbl_141b51900;
     *(long long*)&this->unk060[16] = 0;
     *(long long*)&this->unk060[17] = 0;
@@ -154,9 +143,9 @@ void* BSSystemUtility::Destroy() {
     *(long long*)&this->unk060[19] = 0;
     *(long long*)&this->unk060[20] = 0;
     *(long long*)&this->unk060[21] = 0;
-    ((Struct_141599550_this*)((long long*)this))->unk110 = 0;
+    (*(unsigned int*)&((BSSystemUtility*)((long long*)this))->unk060[22]) = 0;
     ((unsigned char*)&this->unk060[22])[4] = 0;
-    ((Struct_141599550_this*)((long long*)this))->unk118 = 0;
+    (*(unsigned int*)&((BSSystemUtility*)((long long*)this))->unk060[23]) = 0;
     ((unsigned*)&this->unk060[23])[1] = 0x1000000;
     *(unsigned char*)&this->isNonAsianRegion = 0;
     // zero the 0x80-byte block at +0x60

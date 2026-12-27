@@ -3,18 +3,8 @@
 #include "types/BSImagespaceShader.h"
 #include "types/BSImagespaceShaderISSAORawAOCS.h"
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
-namespace {
-// Struct_141500ae0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141500ae0_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_141500ae0_arr) == 0x18, "Struct_141500ae0_arr layout");
-}
 struct PtrArr16;
 struct IAllocatorFunctor;
 extern "C" char vtbl_141b3c3a8[];
@@ -51,7 +41,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // texture name slots appended to the arrays at +0x150 / +0x168, finally sub_141565200.
 BSImagespaceShaderISSAORawAOCS* BSImagespaceShaderISSAORawAOCS::Construct() {
     SKD_FN(141500ae0);
-    Struct_141500ae0_arr* arr = (Struct_141500ae0_arr*)&this->psConstantNames;  // src: GUESS (high)
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->psConstantNames;  // src: GUESS (high)
     this->Ctor(str_ISSAORawAOCS);
     (*(void**)(this)) = vtbl_141b3c3a8;
     (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = vtbl_141b3c428;
@@ -60,64 +50,64 @@ BSImagespaceShaderISSAORawAOCS* BSImagespaceShaderISSAORawAOCS::Construct() {
     NiTArray_SetSize(&this->effectTextures, 4);
     this->name = str_BSImagespaceShaderISSAORawAOCS;
     this->originalShaderName = str_ISSAORawAOCS;
-    arr = (Struct_141500ae0_arr*)&this->psConstantNames;
+    arr = (clib::BSTArray<void>*)&this->psConstantNames;
     {
         Functor f(((char*)arr) /* src: GUESS (medium) */);
-        unsigned cnt = arr->unk08;  // src: GUESS (medium)
-        unsigned req = arr->unk10 + 4;  // src: GUESS (low)
+        unsigned cnt = arr->capacity;  // src: GUESS (medium)
+        unsigned req = arr->size + 4;  // src: GUESS (low)
         if (cnt > req)
             req = cnt;
-        BSTArrayBase_SetAllocSize(&arr->unk10, &f, arr->unk08, req, 8);
+        BSTArrayBase_SetAllocSize(&arr->size, &f, arr->capacity, req, 8);
     }
     {
         Functor f(((char*)arr) /* src: GUESS (medium) */);
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (high)
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (high)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_GProjInfos;
+            ((char**)arr->data)[idx] = str_GProjInfos;
     }
     {
         Functor f(((char*)arr) /* src: GUESS (medium) */);
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (high)
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (high)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_GSSAOInfos;
+            ((char**)arr->data)[idx] = str_GSSAOInfos;
     }
     {
         Functor f(((char*)arr) /* src: GUESS (medium) */);
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (high)
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (high)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_GScreenInfos;
+            ((char**)arr->data)[idx] = str_GScreenInfos;
     }
     {
         Functor f(((char*)arr) /* src: GUESS (medium) */);
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (high)
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (high)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_gDynamicResolutionInfo;
+            ((char**)arr->data)[idx] = str_gDynamicResolutionInfo;
     }
-    arr = (Struct_141500ae0_arr*)&this->samplerNames;
+    arr = (clib::BSTArray<void>*)&this->samplerNames;
     {
         Functor f(((char*)arr) /* src: GUESS (medium) */);
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (high)
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (high)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_CSZBuffer;
-    }
-    {
-        Functor f(((char*)arr) /* src: GUESS (medium) */);
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (high)
-        if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_AccumAO;
+            ((char**)arr->data)[idx] = str_CSZBuffer;
     }
     {
         Functor f(((char*)arr) /* src: GUESS (medium) */);
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (high)
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (high)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_MotionVectors;
+            ((char**)arr->data)[idx] = str_AccumAO;
     }
-    arr = (Struct_141500ae0_arr*)&this->uavNames;
     {
         Functor f(((char*)arr) /* src: GUESS (medium) */);
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (high)
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (high)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_GOutputBuffer;
+            ((char**)arr->data)[idx] = str_MotionVectors;
+    }
+    arr = (clib::BSTArray<void>*)&this->uavNames;
+    {
+        Functor f(((char*)arr) /* src: GUESS (medium) */);
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (high)
+        if (idx != 0xFFFFFFFFu)
+            ((char**)arr->data)[idx] = str_GOutputBuffer;
     }
     *(unsigned short*)&this->skipsGeometrySetup = 0x101;
     this->BSImagespaceShader::LoadShaders();

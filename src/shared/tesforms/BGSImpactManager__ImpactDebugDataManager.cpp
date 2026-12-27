@@ -21,23 +21,8 @@ struct Struct_1406439b0_objB {
 };
 static_assert(sizeof(Struct_1406439b0_objB) == 0x30, "Struct_1406439b0_objB layout");
 }
-namespace {
-}
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);
 extern "C" void* DAT_1420b56e8;
-namespace {
-// Struct_1406437f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406437f0_a1 {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk28;                // 28
-    unsigned char _pad_29[0x7];
-};
-static_assert(sizeof(Struct_1406437f0_a1) == 0x30, "Struct_1406437f0_a1 layout");
-}
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
 // 140ce0ed0
@@ -144,14 +129,14 @@ unsigned long BGSImpactManager__ImpactDebugDataManager::TrackImpact(char* objA /
 // Frees the array buffer under lock and TLS tag 7 if initialized.
 void BGSImpactManager__ImpactDebugDataManager::Disable() {
     SKD_FN(1406437f0);
-    Struct_1406437f0_a1* a1 = (Struct_1406437f0_a1*)this;
-    LockGuard lockGuard((unsigned*)&a1->unk18);
-    if (a1->unk28 != 0) {
+    BGSImpactManager__ImpactDebugDataManager* a1 = (BGSImpactManager__ImpactDebugDataManager*)this;
+    LockGuard lockGuard((unsigned*)&a1->debugDataLock);
+    if ((*(unsigned char*)&a1->debugEnabled) != 0) {
         TagScope tagScope(7);
-        a1->unk28 = 0;
-        if (a1->unk00 != nullptr) {
+        (*(unsigned char*)&a1->debugEnabled) = 0;
+        if (a1->debugData.data != nullptr) {
             BSTArrayHeapAllocator_Deallocate(a1);
-            a1->unk10 = 0;
+            a1->debugData.size = 0;
         }
     }
 }

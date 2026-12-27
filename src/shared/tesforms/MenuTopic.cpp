@@ -129,8 +129,6 @@ struct Struct_1405edcd0_chainNode {
 };
 static_assert(sizeof(Struct_1405edcd0_chainNode) == 0x10, "Struct_1405edcd0_chainNode layout");
 }
-namespace {
-}
 struct MemoryManager;
 struct TESObjectREFR;
 struct TESTopic;
@@ -141,24 +139,6 @@ struct Guard {
     void* p;  // src: GUESS (low) (out-slot filled by sub_1403f2a60)
     ~Guard() { ((void (*)(void* p1))TESTopicInfo_ClearResponseList)(&p); }
 };
-}
-namespace {
-// Struct_1405edf30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405edf30_self {
-    char* unk00;  // 00
-    unsigned char _pad_8[0x8];
-    unsigned char unk10[0x1];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk11[0x1];           // 11  src: SHAPE (embedded object: address only)
-    unsigned char unk12[0x16];          // 12  src: SHAPE (embedded object: address only)
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    unsigned char _pad_40[0x8];
-    unsigned char unk48[0x1];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk49[0x7];           // 49  src: SHAPE (embedded object: address only)
-    unsigned long long unk50;           // 50
-};
-static_assert(sizeof(Struct_1405edf30_self) == 0x58, "Struct_1405edf30_self layout");
 }
 extern "C" char DAT_141b58020[];
 
@@ -323,7 +303,7 @@ void MenuTopic::FillResponseList(TESTopic* ctx /* src: GUESS (low) */, TESTopicI
 // sub_1405edf30: emits a name string (or default) plus flag/pointer fields into a2 via callee routines.
 void MenuTopic::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(1405edf30);
-    Struct_1405edf30_self* self /* src: GUESS (medium) */ = (Struct_1405edf30_self*)this;
+    MenuTopic* self /* src: GUESS (medium) */ = (MenuTopic*)this;
     char* name = self->unk00;  // src: GUESS (medium) name pointer at offset 0
     const char* text = name ? name : str_Empty_19;  // src: GUESS (low)
     // sub_140639b90 = BGSSaveGameBuffer::SaveString
@@ -338,5 +318,5 @@ void MenuTopic::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     buf->WriteTag3(self->unk28);
     buf->WriteTag3(self->unk50);
     buf->WriteTag3(self->unk38);
-    buf->WriteTag3(self->unk30);
+    buf->WriteTag3((*(unsigned long long*)&self->topicInfo));
 }

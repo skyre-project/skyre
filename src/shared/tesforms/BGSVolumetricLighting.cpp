@@ -7,26 +7,6 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1402638c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402638c0_self {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x4];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk24[0x4];           // 24  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x4];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk2C[0x4];           // 2C  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x4];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk34[0x4];           // 34  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x4];           // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk3C[0x4];           // 3C  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x4];           // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk44[0x4];           // 44  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x4];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk4C[0x4];           // 4C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1402638c0_self) == 0x50, "Struct_1402638c0_self layout");
-}
-
 // Opaque_1402638c0_edidBuf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402638c0_edidBuf;
 extern "C" void sub_1415308a0(void* memberAt /* src: GUESS (low) */);
@@ -117,40 +97,40 @@ bool BGSVolumetricLighting::Load(TESFile* mod) {
             self->LoadVMData(mod);
             break;
         case 0x4D414E43:  // 'CNAM'
-            ReadDwordField(mod, (char*)((Struct_1402638c0_self*)self)->unk20);
+            ReadDwordField(mod, (char*)&((BGSVolumetricLighting*)self)->intensity);
             break;
         case 0x4D414E44:  // 'DNAM'
-            ReadDwordField(mod, (char*)((Struct_1402638c0_self*)self)->unk24);
+            ReadDwordField(mod, (char*)&((BGSVolumetricLighting*)self)->customColor);
             break;
         case 0x4D414E45:  // 'ENAM'
-            ReadDwordField(mod, (char*)((Struct_1402638c0_self*)self)->unk28);
+            ReadDwordField(mod, (char*)&((BGSVolumetricLighting*)self)->red);
             break;
         case 0x4D414E46:  // 'FNAM'
-            ReadDwordField(mod, (char*)((Struct_1402638c0_self*)self)->unk2C);
+            ReadDwordField(mod, (char*)&((BGSVolumetricLighting*)self)->green);
             break;
         case 0x4D414E47:  // 'GNAM'
-            ReadDwordField(mod, (char*)((Struct_1402638c0_self*)self)->unk30);
+            ReadDwordField(mod, (char*)&((BGSVolumetricLighting*)self)->blue);
             break;
         case 0x4D414E48:  // 'HNAM'
-            ReadDwordField(mod, (char*)((Struct_1402638c0_self*)self)->unk34);
+            ReadDwordField(mod, (char*)&((BGSVolumetricLighting*)self)->density);
             break;
         case 0x4D414E49:  // 'INAM'
-            ReadDwordField(mod, (char*)((Struct_1402638c0_self*)self)->unk38);
+            ReadDwordField(mod, (char*)&((BGSVolumetricLighting*)self)->density[4]);
             break;
         case 0x4D414E4A:  // 'JNAM'
-            ReadDwordField(mod, (char*)((Struct_1402638c0_self*)self)->unk3C);
+            ReadDwordField(mod, (char*)&((BGSVolumetricLighting*)self)->density[8]);
             break;
         case 0x4D414E4B:  // 'KNAM'
-            ReadDwordField(mod, (char*)((Struct_1402638c0_self*)self)->unk40);
+            ReadDwordField(mod, (char*)&((BGSVolumetricLighting*)self)->density[12]);
             break;
         case 0x4D414E4C:  // 'LNAM'
-            ReadDwordField(mod, (char*)((Struct_1402638c0_self*)self)->unk44);
+            ReadDwordField(mod, (char*)&((BGSVolumetricLighting*)self)->phaseFunction);
             break;
         case 0x4D414E4D:  // 'MNAM'
-            ReadDwordField(mod, (char*)((Struct_1402638c0_self*)self)->unk48);
+            ReadDwordField(mod, (char*)&((BGSVolumetricLighting*)self)->phaseFunction[4]);
             break;
         case 0x4D414E4E:  // 'NNAM'
-            ReadDwordField(mod, (char*)((Struct_1402638c0_self*)self)->unk4C);
+            ReadDwordField(mod, (char*)&((BGSVolumetricLighting*)self)->samplingRepartition);
             break;
         default:
             break;

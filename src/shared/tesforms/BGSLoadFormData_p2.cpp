@@ -7,20 +7,6 @@
 #include "global_names.h"  // global names
 #include "types/NiFile.h"
 #include <stdint.h>
-namespace {
-// Struct_1406373a0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406373a0_dst {
-    int formID;                         // 00  // src: FO4_PDB (confidence: medium) (BGSLoadFormData::iFormID)
-    unsigned char dataSize[0x4];        // 04  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BGSLoadFormData::uiDataSize)
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    int unk18;                          // 18
-    unsigned char _pad_1C[0x6];
-    unsigned char unk22;                // 22
-    unsigned char unk23;                // 23
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_1406373a0_dst) == 0x28, "Struct_1406373a0_dst layout");
-}
 #pragma pack(push, 1)
 namespace {
 struct Rec9 {
@@ -49,7 +35,7 @@ extern "C" uint32_t DAT_141a41404;
 // sub_1406373a0: fills 9-byte record via a2 callback, decodes into a1 struct, conditionally calls 614290.
 unsigned int BGSLoadFormData::LoadHeader(NiBinaryStream* src /* src: GUESS (low) */) {
     SKD_FN(1406373a0);
-    Struct_1406373a0_dst* dst /* src: GUESS (low) */ = (Struct_1406373a0_dst*)this;
+    BGSLoadFormData* dst /* src: GUESS (low) */ = (BGSLoadFormData*)this;
     Rec9 rec;  // src: GUESS (medium)
     int one = 1;  // src: GUESS (medium)
     unsigned int shift;  // src: GUESS (medium)

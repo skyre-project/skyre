@@ -50,20 +50,6 @@ struct Struct_BSNavmesh_vertices_items_el {
 }
 
 namespace {
-// Struct_14086bbd0_mesh: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14086bbd0_mesh {
-    unsigned char _pad_0[0x28];
-    long long unk28;  // 28
-    unsigned char _pad_30[0x10];
-    long long unk40;  // 40
-    unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_14086bbd0_mesh) == 0x58, "Struct_14086bbd0_mesh layout");
-}
-
-namespace {
 // Struct_14086bbd0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086bbd0_out {
     unsigned char _pad_0[0x8];
@@ -112,7 +98,7 @@ extern "C" void BSNavmesh_ComputeTriangleZForLocation(long long mesh, short poly
 static __forceinline void toward(float* p /* src: GUESS (high) */, BSNavmesh* mesh /* src: GUESS (high) */,
                                  unsigned long long poly /* src: GUESS (high) */) {
     long long verts = (long long)mesh->vertices.data;  // src: GUESS (medium)
-    unsigned short* tri = (unsigned short*)&((Struct_14086bbd0_unk28_el*)(((Struct_14086bbd0_mesh*)mesh)->unk28))[poly];  // src: GUESS (medium)
+    unsigned short* tri = (unsigned short*)&((Struct_14086bbd0_unk28_el*)((*(long long*)&((BSNavmesh*)mesh)->triangles.data)))[poly];  // src: GUESS (medium)
     unsigned long long a = tri[0];  // src: GUESS (medium)
     unsigned long long b = tri[1];  // src: GUESS (medium)
     unsigned long long c = tri[2];  // src: GUESS (medium)
@@ -182,9 +168,9 @@ extern "C" char sub_14086bbd0(Struct_14086bbd0_in* in, void*, void*, Struct_1408
                 // portal = link record for a crossing edge flagged in the poly's edge mask
                 int* portal = 0;  // src: GUESS (medium)
                 if (edge < 3) {
-                    if ((((Struct_14086bbd0_unk28_el*)(((Struct_14086bbd0_mesh*)mesh)->unk28))[(unsigned long long)poly].unk0C >> (edge & 0x1f) & 1) != 0) {
-                        unsigned short link = ((unsigned short*)((Struct_14086bbd0_unk28_h*)(((Struct_14086bbd0_mesh*)mesh)->unk28))->unk06)[((long long)(int)edge + (unsigned long long)poly * 8)];  // src: GUESS (medium)
-                        if ((unsigned int)link < ((Struct_14086bbd0_mesh*)mesh)->unk50) portal = (int*)&((Struct_14086bbd0_unk40_el*)(((Struct_14086bbd0_mesh*)mesh)->unk40))[(unsigned long long)link];
+                    if ((((Struct_14086bbd0_unk28_el*)((*(long long*)&((BSNavmesh*)mesh)->triangles.data)))[(unsigned long long)poly].unk0C >> (edge & 0x1f) & 1) != 0) {
+                        unsigned short link = ((unsigned short*)((Struct_14086bbd0_unk28_h*)((*(long long*)&((BSNavmesh*)mesh)->triangles.data)))->unk06)[((long long)(int)edge + (unsigned long long)poly * 8)];  // src: GUESS (medium)
+                        if ((unsigned int)link < ((BSNavmesh*)mesh)->extraEdgeInfo.size) portal = (int*)&((Struct_14086bbd0_unk40_el*)((*(long long*)&((BSNavmesh*)mesh)->extraEdgeInfo.data)))[(unsigned long long)link];
                     }
                 }
                 ok = BSNavmesh_GetMatchingEdge_e0100(&cur.mesh, &next.mesh);

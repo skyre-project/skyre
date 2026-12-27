@@ -218,18 +218,6 @@ static_assert(sizeof(Struct_1408e0290_PathSolution_obj) == 0x10, "Struct_1408e02
 }
 
 namespace {
-// Struct_1408e0290_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408e0290_self {
-    unsigned char _pad_0[0x50];
-    unsigned char unk50[0x30];          // 50  src: SHAPE (embedded object: address only)
-    unsigned int unk80;                 // 80
-    unsigned int unk84;                 // 84
-    unsigned int unk88;                 // 88
-    float unk8C;                        // 8C
-};
-static_assert(sizeof(Struct_1408e0290_self) == 0x90, "Struct_1408e0290_self layout");
-}
-namespace {
 // Struct_1408e0290_p70: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e0290_p70 {
     void* unk00;  // 00
@@ -543,18 +531,6 @@ struct FunctorGuard {
     }
 };
 }
-namespace {
-// Struct_1408e0a50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408e0a50_self {
-    unsigned char _pad_0[0x50];
-    unsigned char unk50[0x30];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0xC];           // 80  src: SHAPE (embedded object: address only)
-    float unk8C;                        // 8C
-    unsigned char unk90[0x88];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char unk118[0x8];          // 118  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408e0a50_self) == 0x120, "Struct_1408e0a50_self layout");
-}
 extern "C" bool sub_1408de410(void* a, const void* b, void* c);
 extern "C" bool CombatRayCastPath_BuildPath_de640(void* a, void* b, const void* c);  // 1408de640
 extern "C" bool CombatRayCastPath_GetResult(void* a, void* b);  // 1408de880
@@ -863,8 +839,8 @@ void CombatPathBuilderStandard::BuildHighLevelPath() {
     CombatPathBuilderT* self /* src: GUESS (medium) */ = (CombatPathBuilderT*)this;
     Struct_1411b6f20* startPos = (Struct_1411b6f20*)&self->startLocation[0];  // src: GUESS (low) (point at self+0x18, passed as start to route solver)
     unsigned long long startKey = BSPathingLocation_GetBestNavMeshInfo((char*)&self->startLocation[0]);  // src: GUESS (low) (handle from start point)
-    char* goalPos = (char*)((Struct_1408e0290_self*)self)->unk50;  // src: GUESS (low) (point at self+0x50, passed as goal)
-    unsigned long long goalKey = BSPathingLocation_GetBestNavMeshInfo((char*)((Struct_1408e0290_self*)self)->unk50);  // src: GUESS (low) (handle from goal point)
+    char* goalPos = (char*)&((CombatPathBuilderStandard*)self)->goalLocation;  // src: GUESS (low) (point at self+0x50, passed as goal)
+    unsigned long long goalKey = BSPathingLocation_GetBestNavMeshInfo((char*)&((CombatPathBuilderStandard*)self)->goalLocation);  // src: GUESS (low) (handle from goal point)
     if (!startKey || !goalKey) {
         self->state = 4;
         return;
@@ -887,7 +863,7 @@ void CombatPathBuilderStandard::BuildHighLevelPath() {
                 found = true;
             } else {
                 CandidateArray candidates;  // src: GUESS (medium) (fallback candidate list)
-                float radius = (((Struct_1408e0290_self*)self)->unk8C);  // src: GUESS (medium) (search radius, falls back to config)
+                float radius = ((*(float*)&((CombatPathBuilderStandard*)self)->goalRadiusOverride));  // src: GUESS (medium) (search radius, falls back to config)
                 if (radius <= 0.0f) {
                     radius = self->request->unk8C;
                 }
@@ -944,7 +920,7 @@ void CombatPathBuilderStandard::BuildHighLevelPath() {
                     ((Rec * (*)(Rec * self, const Rec* src)) BSPathingLocation_assign)((Rec*)goalPos, (const Rec*)elem);
                     BSPathingLocation_ResolveNavMeshInfo_b70b0(goalPos);
                     if (BSVirtualPathingNode_IsVirtualTeleportDoorNode((char*)elem)) {
-                        *(uint32_t*)&(((Struct_1408e0290_self*)self)->unk8C) = 0x42A00000;
+                        *(uint32_t*)&((*(float*)&((CombatPathBuilderStandard*)self)->goalRadiusOverride)) = 0x42A00000;
                     }
                     break;
                 }
@@ -965,9 +941,9 @@ void CombatPathBuilderStandard::BuildHighLevelPath() {
             }
             outRec = (uint32_t*)&((Struct_1408e0290_base2_el*)base2)[(int64_t)idx];
         }
-        (((Struct_1408e0290_self*)self)->unk80) = outRec[0];
-        (((Struct_1408e0290_self*)self)->unk84) = outRec[1];
-        (((Struct_1408e0290_self*)self)->unk88) = outRec[2];
+        ((*(unsigned int*)&((CombatPathBuilderStandard*)self)->goalRadiusLocation.x)) = outRec[0];
+        ((*(unsigned int*)&((CombatPathBuilderStandard*)self)->goalRadiusLocation.y)) = outRec[1];
+        ((*(unsigned int*)&((CombatPathBuilderStandard*)self)->goalRadiusLocation.z)) = outRec[2];
     } else {
         self->state = 3;
     }
@@ -1051,8 +1027,8 @@ char CombatPathBuilderStandard::ValidateStartAndGoal() {
     CombatPathBuilder* self /* src: GUESS (medium) */ = (CombatPathBuilder*)this;
     char matched;  // src: GUESS (medium)
     if (self->state == 1) {
-        matched = CombatRayCastPath_GetResult(((Struct_1408e0a50_self*)self)->unk90, &self->startLocation[0]);  // src: GUESS (low)
-        if (!matched || (matched = CombatRayCastPath_GetResult(((Struct_1408e0a50_self*)self)->unk118, ((Struct_1408e0a50_self*)self)->unk50)) == 0)  // src: GUESS (low)
+        matched = CombatRayCastPath_GetResult(((unsigned char*)&((CombatPathBuilderStandard*)self)->unk90), &self->startLocation[0]);  // src: GUESS (low)
+        if (!matched || (matched = CombatRayCastPath_GetResult(((unsigned char*)&((CombatPathBuilderStandard*)self)->unk118), ((unsigned char*)&((CombatPathBuilderStandard*)self)->goalLocation))) == 0)  // src: GUESS (low)
             self->state = 4;
     } else {
         // one BSScrapArray (retail rsp+0x28): {lo, hi(data)}, cap at +0x10, size at +0x18
@@ -1068,20 +1044,20 @@ char CombatPathBuilderStandard::ValidateStartAndGoal() {
         ((char* (*)(void* a))BSTArrayBase_ctor)(&arrCount);
         if (!((unsigned char (*)(void* a))BSPathingLocation_HasNavMeshData)(&self->startLocation[0])) {
             if (((unsigned char (*)(void* self, void* obj, float thr, void* out))CombatPathBuilder_FindCloseEdges)(self, &self->startLocation[0], fCombatPathingStartRayCastPathDistance, &arrView))
-                self->state = 2 - sub_1408de410(((Struct_1408e0a50_self*)self)->unk90, &self->startLocation[0], &arrView);
+                self->state = 2 - sub_1408de410(((unsigned char*)&((CombatPathBuilderStandard*)self)->unk90), &self->startLocation[0], &arrView);
             else
                 self->state = 4;
         }
-        if (!((unsigned char (*)(void* a))BSPathingLocation_HasNavMeshData)(((Struct_1408e0a50_self*)self)->unk50) && self->state != 4) {
-            if (((unsigned char (*)(void* self, void* obj, float thr, void* out))CombatPathBuilder_FindCloseEdges)(self, ((Struct_1408e0a50_self*)self)->unk50, fCombatPathingGoalRayCastPathDistance, &arrView)) {
+        if (!((unsigned char (*)(void* a))BSPathingLocation_HasNavMeshData)(((unsigned char*)&((CombatPathBuilderStandard*)self)->goalLocation)) && self->state != 4) {
+            if (((unsigned char (*)(void* self, void* obj, float thr, void* out))CombatPathBuilder_FindCloseEdges)(self, ((unsigned char*)&((CombatPathBuilderStandard*)self)->goalLocation), fCombatPathingGoalRayCastPathDistance, &arrView)) {
                 unsigned int idx = 0;  // src: GUESS (medium)
                 if (arrCount) {
                     while (1) {
-                        float thr = ((Struct_1408e0a50_self*)self)->unk8C;  // src: GUESS (medium)
+                        float thr = (*(float*)&((CombatPathBuilderStandard*)self)->goalRadiusOverride);  // src: GUESS (medium)
                         CombatPathingRequest* owner = self->request;  // src: GUESS (low)
                         if (thr <= 0.0f)
                             thr = owner->goal.goalRadius;
-                        if (((bool (*)(const void* a, const void* b, float c, float d))CombatUtils_IsWithinCylinder)(((Struct_1408e0a50_self*)self)->unk80,
+                        if (((bool (*)(const void* a, const void* b, float c, float d))CombatUtils_IsWithinCylinder)(((unsigned char*)&((CombatPathBuilderStandard*)self)->goalRadiusLocation),
                                                                                                                      (char*)ARRAY_ELEMENT(Struct_1408e0a50_arrView_el, (*(char**)&arrView.hi), idx)->unk18,
                                                                                                                      owner->actorAttributes.height,
                                                                                                                      thr))
@@ -1096,11 +1072,11 @@ char CombatPathBuilderStandard::ValidateStartAndGoal() {
                                                                                                                                                             (char*)ARRAY_ELEMENT(Struct_1408e0a50_arrView_el, (*(char**)&arrView.hi), idx)->unk18,
                                                                                                                                                             ARRAY_ELEMENT(Struct_1408e0a50_arrView_el, (*(char**)&arrView.hi), idx)->unk00,
                                                                                                                                                             ARRAY_ELEMENT(Struct_1408e0a50_arrView_el, (*(char**)&arrView.hi), idx)->unk08);
-                        BSPathingLocation_assign(((Struct_1408e0a50_self*)self)->unk50, rec);  // src: GUESS (low)
+                        BSPathingLocation_assign(((unsigned char*)&((CombatPathBuilderStandard*)self)->goalLocation), rec);  // src: GUESS (low)
                     }
                 } else {
                 LABEL_14:
-                    if (CombatRayCastPath_BuildPath_de640(((Struct_1408e0a50_self*)self)->unk118, &arrView, ((Struct_1408e0a50_self*)self)->unk50)) {
+                    if (CombatRayCastPath_BuildPath_de640(((unsigned char*)&((CombatPathBuilderStandard*)self)->unk118), &arrView, ((unsigned char*)&((CombatPathBuilderStandard*)self)->goalLocation))) {
                         if (self->state != 2)
                             self->state = 1;
                     } else {

@@ -349,18 +349,6 @@ struct Desc {
 };
 }
 namespace {
-// Struct_1407f08a0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407f08a0_src {
-    unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
-};
-static_assert(sizeof(Struct_1407f08a0_src) == 0x50, "Struct_1407f08a0_src layout");
-}
-namespace {
 // Struct_1407f08a0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407f08a0_dst {
     unsigned int unk00;                 // 00
@@ -531,47 +519,6 @@ __forceinline void AddCritical(HitData* hit, Actor* aggressor, Actor* target) {
     *(SpellItem**)&hit->criticalEffect = after->criticalData.effect;
 }
 
-}
-namespace {
-// Struct_1407ef7d0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407ef7d0_self_2 {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    unsigned char _pad_18[0x64];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407ef7d0_self_2) == 0x80, "Struct_1407ef7d0_self_2 layout");
-}
-namespace {
-// Struct_1407ef7d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407ef7d0_self {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned int unk20;                 // 20
-    unsigned char _pad_24[0x4];
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
-    unsigned int unk68;                 // 68
-    unsigned int unk6C;                 // 6C
-    unsigned long long unk70;           // 70
-    unsigned int unk78;                 // 78
-    unsigned char _pad_7C[0x8];
-    unsigned int unk84;                 // 84
-    long long unk88;                    // 88
-};
-static_assert(sizeof(Struct_1407ef7d0_self) == 0x90, "Struct_1407ef7d0_self layout");
 }
 namespace {
 struct Pt {
@@ -1256,18 +1203,18 @@ void HitData::Copy(unsigned int* src /* src: GUESS (high) */) {
     dst->unk0C = src[3];
     dst->unk10 = src[4];
     dst->unk14 = src[5];
-    *(unsigned long long*)((unsigned int*)dst + 0xc) = ((Struct_1407f08a0_src*)src)->unk30;
+    *(unsigned long long*)((unsigned int*)dst + 0xc) = (*(unsigned long long*)&((HitData*)src)->weapon);
     dst->unk6C = src[0x1b];
-    *(unsigned long long*)((unsigned int*)dst + 0xe) = ((Struct_1407f08a0_src*)src)->unk38;
-    *(unsigned long long*)((unsigned int*)dst + 0x10) = ((Struct_1407f08a0_src*)src)->unk40;
-    *(unsigned long long*)((unsigned int*)dst + 0x12) = ((Struct_1407f08a0_src*)src)->unk48;
+    *(unsigned long long*)((unsigned int*)dst + 0xe) = (*(unsigned long long*)&((HitData*)src)->criticalEffect);
+    *(unsigned long long*)((unsigned int*)dst + 0x10) = (*(unsigned long long*)&((HitData*)src)->attackDataSpell);
+    *(unsigned long long*)((unsigned int*)dst + 0x12) = (*(unsigned long long*)&((HitData*)src)->VATSCommand);
     dst->unk84 = src[0x21];
     dst->unk80 = src[0x20];
     dst->unk74 = src[0x1d];
     dst->unk70 = src[0x1c];
     // Ref-counted pointer at +0x28: take a reference on the new one, release the old one.
     long long* oldp = *(long long**)((unsigned int*)dst + 10);  // src: GUESS (medium)
-    long long* newp = (long long*)((Struct_1407f08a0_src*)src)->unk28;  // src: GUESS (medium)
+    long long* newp = (long long*)(*(void**)&((HitData*)src)->attackData);  // src: GUESS (medium)
     if (oldp != newp) {
         if (newp) _InterlockedIncrement((long*)(newp + 1));
         *(long long**)((unsigned int*)dst + 10) = newp;
@@ -1305,37 +1252,37 @@ void HitData::AdjustAttackDamage() {
 // sub_1407ef7d0: constructs a 0x90-byte transform/bound entry and returns this
 void* HitData::Construct_1407ef7d0() {
     SKD_FN(1407ef7d0);
-    Struct_1407ef7d0_self* self = (Struct_1407ef7d0_self*)this;
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
-    self->unk20 = 0;
-    self->unk28 = 0;
-    self->unk50 = 0;
-    self->unk58 = 0;
-    self->unk60 = 0;
-    self->unk68 = 0;
-    self->unk88 = -1;
+    HitData* self = (HitData*)this;
+    (*(unsigned long long*)&self->hitPosition.x) = 0;
+    (*(unsigned long long*)&self->hitPosition.z) = 0;
+    (*(unsigned long long*)&self->hitDirection.y) = 0;
+    (*(unsigned long long*)&self->aggressor) = 0;
+    self->sourceRef = 0;
+    (*(unsigned long long*)&self->attackData) = 0;
+    (*(unsigned long long*)&self->totalDamage) = 0;
+    (*(unsigned long long*)&self->targetedLimbDamage) = 0;
+    (*(unsigned long long*)&self->resistedPhysicalDamage) = 0;
+    (*(unsigned int*)&self->stagger) = 0;
+    (*(long long*)&self->skill) = -1;
     _ReadWriteBarrier();
 
-    ((Struct_1407ef7d0_self_2*)self)->unk00 = (*(float*)&NiPoint3_ZERO);
-    ((Struct_1407ef7d0_self_2*)self)->unk04 = g_HighProcessData_ctor_float;
-    ((Struct_1407ef7d0_self_2*)self)->unk08 = g_HighProcessData_ctor_float_2;
-    ((Struct_1407ef7d0_self_2*)self)->unk0C = (*(float*)&NiPoint3_ZERO);
-    ((Struct_1407ef7d0_self_2*)self)->unk10 = g_HighProcessData_ctor_float;
-    ((Struct_1407ef7d0_self_2*)self)->unk14 = g_HighProcessData_ctor_float_2;
+    ((HitData*)self)->hitPosition.x = (*(float*)&NiPoint3_ZERO);
+    ((HitData*)self)->hitPosition.y = g_HighProcessData_ctor_float;
+    ((HitData*)self)->hitPosition.z = g_HighProcessData_ctor_float_2;
+    ((HitData*)self)->hitDirection.x = (*(float*)&NiPoint3_ZERO);
+    ((HitData*)self)->hitDirection.y = g_HighProcessData_ctor_float;
+    ((HitData*)self)->hitDirection.z = g_HighProcessData_ctor_float_2;
     _ReadWriteBarrier();
 
-    self->unk30 = 0;
-    self->unk38 = 0;
-    self->unk40 = 0;
-    self->unk48 = 0;
-    *(uint64_t*)((Struct_1407ef7d0_self_2*)self)->unk7C = 0;
-    self->unk78 = 0;
-    self->unk84 = 0;
-    self->unk6C = 0x3F800000u;
-    self->unk70 = 0x3F800000uLL;
+    (*(unsigned long long*)&self->weapon) = 0;
+    (*(unsigned long long*)&self->criticalEffect) = 0;
+    (*(unsigned long long*)&self->attackDataSpell) = 0;
+    (*(unsigned long long*)&self->VATSCommand) = 0;
+    *(uint64_t*)&((HitData*)self)->reflectedDamage = 0;
+    (*(unsigned int*)&self->pushBack) = 0;
+    self->equipIndex = 0;
+    (*(unsigned int*)&self->unk6C) = 0x3F800000u;
+    (*(unsigned long long*)&self->sneakAttackBonus) = 0x3F800000uLL;
     return self;
 }
 

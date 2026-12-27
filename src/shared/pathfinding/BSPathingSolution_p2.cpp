@@ -360,20 +360,6 @@ struct Ref {
 };
 }
 namespace {
-// Struct_1411d9f40_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411d9f40_src {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x80];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk88;                 // 88
-    unsigned int unk8C;                 // 8C
-    unsigned char unk90[0x18];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char unkA8;                // A8
-    unsigned char unkA9;                // A9
-    unsigned char _pad_AA[0x6];
-};
-static_assert(sizeof(Struct_1411d9f40_src) == 0xB0, "Struct_1411d9f40_src layout");
-}
-namespace {
 // Struct_1411d9f40_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411d9f40_dst {
     unsigned char _pad_0[0x8];
@@ -729,14 +715,14 @@ bool BSPathingSolution::FindPointOnVirtualPath(float segPos /* src: GUESS (mediu
 // Copies fields src->dst (0x88,0x8C,0xA8,0xA9) and delegates sub-copies, under TLS tag 0x4E scope.
 long long BSPathingSolution::CopyTo(void* dst__p) {
     SKD_FN(1411d9f40);
-    Struct_1411d9f40_src* src /* src: GUESS (medium) */ = (Struct_1411d9f40_src*)this;
+    BSPathingSolution* src /* src: GUESS (medium) */ = (BSPathingSolution*)this;
     Struct_1411d9f40_dst* dst /* src: GUESS (medium) */ = (Struct_1411d9f40_dst*)dst__p;
     TagScope_1411d9f40 tag(0x4E);
     // fields at 0x88..0xA9 are not covered by the inferred header yet, so access by raw offset
-    dst->unk88 = src->unk88;
-    dst->unk8C = src->unk8C;
-    dst->unkA8 = src->unkA8;
-    dst->unkA9 = src->unkA9;
-    BSTSmallArray_PathFollowerRecord_Assign(&src->unk08, &dst->unk08);
-    return MovementAgentPathFollowerStandard_CopyRecArray(&src->unk90, &dst->unk90);
+    dst->unk88 = src->firstLoadedVirtualNodeIndex;
+    dst->unk8C = src->lastLoadedVirtualNodeIndex;
+    dst->unkA8 = src->incompletePath;
+    dst->unkA9 = src->requestGoalUnused;
+    BSTSmallArray_PathFollowerRecord_Assign(&src->virtualNodeCapacity, &dst->unk08);
+    return MovementAgentPathFollowerStandard_CopyRecArray(&src->currentPathingNodes, &dst->unk90);
 }

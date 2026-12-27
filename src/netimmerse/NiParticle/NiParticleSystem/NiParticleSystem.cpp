@@ -27,17 +27,8 @@
 #include "types/BSGeometry.h"
 #include "types/NiMeshParticleSystem.h"
 #include "global_names.h"  // global names
+#include "types/NiTransform.h"
 
-namespace {
-// Struct_140f99f40_world: the fields this code uses; src: SHAPE (5 accesses, class not known)
-struct Struct_140f99f40_world {
-    unsigned char _pad_0[0x24];
-    float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
-    float unk30;                        // 30
-};
-}
 struct NiStream;
 extern "C" void NiParticles_LoadBinary(void* a, NiStream* b);  // 140f04ef0
 extern "C" unsigned int NiStream_ReadMultipleLinkIDs(NiStream* self);  // 140ee51a0
@@ -945,16 +936,16 @@ void NiParticleSystem::UpdateSystemTransform(NiUpdateData* data /* src: GUESS (l
     // +0x192 is the flag byte of NiParticleSystem::isWorldspace; not a member of NiAVObject
     if (((Struct_140f99f40_self*)self)->unk192) {
         // world transform starts at self->world; +0x24/+0x28/+0x2c is its translation, +0x2c-ish scale is at +0x30 of local
-        ((Struct_140f99f40_world*)(&self->world))->unk24 = NiPoint3_ZERO;
-        ((Struct_140f99f40_world*)(&self->world))->unk28 = g_HighProcessData_ctor_float;
-        ((Struct_140f99f40_world*)(&self->world))->unk2C = g_HighProcessData_ctor_float_2;
+        ((NiTransform*)(&self->world))->translate.x = NiPoint3_ZERO;
+        ((NiTransform*)(&self->world))->translate.y = g_HighProcessData_ctor_float;
+        ((NiTransform*)(&self->world))->translate.z = g_HighProcessData_ctor_float_2;
         *(Mat3*)&self->world = NiMatrix3_IDENTITY;
         NiNode* parent = self->parent;
         if (parent) {
             // scale inherited from parent's world scale, times own local scale
-            ((Struct_140f99f40_world*)(&self->world))->unk30 = parent->world.scale * self->local.scale;
+            ((NiTransform*)(&self->world))->scale = parent->world.scale * self->local.scale;
         } else {
-            ((Struct_140f99f40_world*)(&self->world))->unk30 = 1.0f * self->local.scale;
+            ((NiTransform*)(&self->world))->scale = 1.0f * self->local.scale;
         }
     } else {
         self->NiAVObject::UpdateWorldData(data);

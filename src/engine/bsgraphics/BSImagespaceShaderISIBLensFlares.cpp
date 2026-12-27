@@ -3,18 +3,8 @@
 #include "types/BSImagespaceShader.h"
 #include "types/BSImagespaceShaderISIBLensFlares.h"
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
-namespace {
-// Struct_1414fdae0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414fdae0_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1414fdae0_arr) == 0x18, "Struct_1414fdae0_arr layout");
-}
 struct PtrArr16;
 struct IAllocatorFunctor;
 extern "C" char vtbl_141b3a498[];
@@ -62,7 +52,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // texture name slots appended to the arrays at +0x150 / +0x168, finally sub_141565200.
 BSImagespaceShaderISIBLensFlares* BSImagespaceShaderISIBLensFlares::Construct() {
     SKD_FN(1414fdae0);
-    Struct_1414fdae0_arr* arr = (Struct_1414fdae0_arr*)&this->psConstantNames;  // src: GUESS (medium)
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->psConstantNames;  // src: GUESS (medium)
     this->Ctor(str_ISIBLensFlares);
     (*(void**)(this)) = vtbl_141b3a498;
     (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = vtbl_141b3a518;
@@ -71,123 +61,123 @@ BSImagespaceShaderISIBLensFlares* BSImagespaceShaderISIBLensFlares::Construct() 
     NiTArray_SetSize((PtrArr16*)&this->effectTextures, 4);
     this->name = str_BSImagespaceShaderISIBLensFlares;
     this->originalShaderName = str_ISIBLensFlare;
-    arr = (Struct_1414fdae0_arr*)&this->psConstantNames;
+    arr = (clib::BSTArray<void>*)&this->psConstantNames;
     {
         Functor f(((char*)arr));
-        unsigned cnt = arr->unk08;  // src: GUESS (medium)
-        unsigned req = arr->unk10 + 17;  // src: GUESS (medium)
+        unsigned cnt = arr->capacity;  // src: GUESS (medium)
+        unsigned req = arr->size + 17;  // src: GUESS (medium)
         if (cnt > req)
             req = cnt;
-        BSTArrayBase_SetAllocSize((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, req, 8);
+        BSTArrayBase_SetAllocSize((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, req, 8);
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_lensCount;
+            ((char**)arr->data)[idx] = str_lensCount;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_flareDispersal;
+            ((char**)arr->data)[idx] = str_flareDispersal;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_lightsRangeDownshift;
+            ((char**)arr->data)[idx] = str_lightsRangeDownshift;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_invLightsRangeDownshift;
+            ((char**)arr->data)[idx] = str_invLightsRangeDownshift;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_lateralRepeat;
+            ((char**)arr->data)[idx] = str_lateralRepeat;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_channelsDistortionRed;
+            ((char**)arr->data)[idx] = str_channelsDistortionRed;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_channelsDistortionGreen;
+            ((char**)arr->data)[idx] = str_channelsDistortionGreen;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_channelsDistortionBlue;
+            ((char**)arr->data)[idx] = str_channelsDistortionBlue;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_texelOffsetX;
+            ((char**)arr->data)[idx] = str_texelOffsetX;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_texelOffsetY;
+            ((char**)arr->data)[idx] = str_texelOffsetY;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_haloFetch;
+            ((char**)arr->data)[idx] = str_haloFetch;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_haloWidthPow;
+            ((char**)arr->data)[idx] = str_haloWidthPow;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_dynamicSource;
+            ((char**)arr->data)[idx] = str_dynamicSource;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_globalIntensity;
+            ((char**)arr->data)[idx] = str_globalIntensity;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_padding;
+            ((char**)arr->data)[idx] = str_padding;
     }
-    arr = (Struct_1414fdae0_arr*)&this->samplerNames;  // src: GUESS (medium)
+    arr = (clib::BSTArray<void>*)&this->samplerNames;  // src: GUESS (medium)
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_DownScaledBlurredHDR;
-    }
-    {
-        Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);  // src: GUESS (medium)
-        if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_Ramps;
+            ((char**)arr->data)[idx] = str_DownScaledBlurredHDR;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, (IAllocatorFunctor*)&f, arr->unk08, 8);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_Masks;
+            ((char**)arr->data)[idx] = str_Ramps;
+    }
+    {
+        Functor f(((char*)arr));
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 8);  // src: GUESS (medium)
+        if (idx != 0xFFFFFFFFu)
+            ((char**)arr->data)[idx] = str_Masks;
     }
     // 16-bit store covers skipsGeometrySetup and isComputeShader together
     *(unsigned short*)&this->skipsGeometrySetup = 0x1;

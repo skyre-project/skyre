@@ -284,8 +284,6 @@ struct Struct_140823df0_arraySlot {
 };
 static_assert(sizeof(Struct_140823df0_arraySlot) == 0x18, "Struct_140823df0_arraySlot layout");
 }
-namespace {
-}
 extern "C" void CombatEquipment_Clear(void* p);  // 1408235b0
 namespace {
 // Struct_140823ef0_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -563,8 +561,6 @@ extern "C" float CombatInventoryItemRanged_CalculateScore_2d7b0(CombatController
 extern "C" float CombatInventoryItemShield_CalculateScore_2ddd0(CombatController* a1, void* a2);  // 14082ddd0
 extern "C" float CombatInventoryItemTorch_CalculateScore_2e420(char* a1);  // 14082e420
 extern "C" float CombatInventoryItemMagic_CalculateScore_2e9f0(CombatController* a1, MagicItem* a2, unsigned int a3);  // 14082e9f0
-namespace {
-}
 // 1408235b0
 namespace {
 struct RcObj {
@@ -625,33 +621,6 @@ struct Holder {
 static_assert(offsetof(Holder, mask) == 0x160 && offsetof(Holder, entries) == 0x178 && offsetof(Holder, count) == 0x188, "retail layout");
 }
 namespace {
-// Struct_140825510_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140825510_a1_2 {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0xA8];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x18];          // B0  src: SHAPE (embedded object: address only)
-    unsigned char unkC8[0x50];          // C8  src: SHAPE (embedded object: address only)
-    unsigned char unk118[0x30];         // 118  src: SHAPE (embedded object: address only)
-    unsigned char unk148[0x30];         // 148  src: SHAPE (embedded object: address only)
-    unsigned char unk178[0x18];         // 178  src: SHAPE (embedded object: address only)
-    unsigned char unk190[0x4];          // 190  src: SHAPE (embedded object: address only)
-    float unk194;                       // 194
-    unsigned char _pad_198[0x4];
-    unsigned char unk19C[0x4];          // 19C  src: SHAPE (embedded object: address only)
-    unsigned char unk1A0[0x4];          // 1A0  src: SHAPE (embedded object: address only)
-    unsigned char unk1A4[0x4];          // 1A4  src: SHAPE (embedded object: address only)
-    unsigned char unk1A8[0x4];          // 1A8  src: SHAPE (embedded object: address only)
-    unsigned char unk1AC[0x4];          // 1AC  src: SHAPE (embedded object: address only)
-    unsigned char unk1B0[0x4];          // 1B0  src: SHAPE (embedded object: address only)
-    unsigned char unk1B4[0x4];          // 1B4  src: SHAPE (embedded object: address only)
-    unsigned char unk1B8[0x4];          // 1B8  src: SHAPE (embedded object: address only)
-    unsigned char unk1BC[0x4];          // 1BC  src: SHAPE (embedded object: address only)
-    unsigned char unk1C0[0x4];          // 1C0  src: SHAPE (embedded object: address only)
-    unsigned char unk1C4[0x4];          // 1C4  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140825510_a1_2) == 0x1C8, "Struct_140825510_a1_2 layout");
-}
-namespace {
 // Struct_140825510_arr: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140825510_arr {
     unsigned char _pad_0[0x10];
@@ -659,8 +628,6 @@ struct Struct_140825510_arr {
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140825510_arr) == 0x18, "Struct_140825510_arr layout");
-}
-namespace {
 }
 struct BGSSaveGameBuffer;
 struct VObj;
@@ -1027,8 +994,6 @@ struct Pair {
 }
 struct CombatInventory;
 struct Actor;
-namespace {
-}
 namespace {
 // Struct_140827300_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140827300_base {
@@ -2032,22 +1997,22 @@ bool CombatInventory::CanChangeEquipment() {
 // sub_140825510: serializes object fields, BSTArrays, and a BSTHashMap to BGSSaveGameBuffer
 void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
     SKD_FN(140825510);
-    a2->SaveDataEndian(((Struct_140825510_a1_2*)this)->unk19C, 4u);
-    a2->SaveDataEndian(((Struct_140825510_a1_2*)this)->unk1A0, 4u);
-    a2->SaveDataEndian(((Struct_140825510_a1_2*)this)->unk1A4, 4u);
-    a2->SaveDataEndian(((Struct_140825510_a1_2*)this)->unk1A8, 4u);
-    a2->SaveDataEndian(((Struct_140825510_a1_2*)this)->unk1AC, 4u);
-    a2->SaveDataEndian(((Struct_140825510_a1_2*)this)->unk1B0, 4u);
-    a2->SaveDataEndian(((Struct_140825510_a1_2*)this)->unk1B4, 4u);
-    a2->SaveDataEndian(((Struct_140825510_a1_2*)this)->unk1B8, 4u);
-    a2->SaveDataEndian(((Struct_140825510_a1_2*)this)->unk1BC, 4u);
-    a2->SaveDataEndian(((Struct_140825510_a1_2*)this)->unk1C0, 4u);
-    a2->SaveDataEndian(((Struct_140825510_a1_2*)this)->unk1C4, 1u);
-    a2->SaveDataEndian(((Struct_140825510_a1_2*)this)->unk190, 4u);
-    AITimer_SaveGame(&((Struct_140825510_a1_2*)this)->unk194, a2);
+    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->maxRange), 4u);
+    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->optimalMinRange), 4u);
+    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->optimalMaxRange), 4u);
+    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->actorExtents), 4u);
+    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->actorCollisionExtents), 4u);
+    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->effectiveDistanceMin), 4u);
+    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->effectiveDistanceMax), 4u);
+    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->maximumOffensiveRange), 4u);
+    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->maximumOptimalOffensiveRange), 4u);
+    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->minimumRange), 4u);
+    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->unk1C4), 1u);
+    a2->SaveDataEndian(((unsigned char*)&((CombatInventory*)this)->itemRestrictions), 4u);
+    AITimer_SaveGame(&((CombatInventory*)this)->updateTimer.startTime, a2);
 
-    Struct_140825510_arr* arr = (Struct_140825510_arr*)((Struct_140825510_a1_2*)this)->unk08;
-    char* arrCheck = (char*)((Struct_140825510_a1_2*)this)->unk08;
+    Struct_140825510_arr* arr = (Struct_140825510_arr*)&((CombatInventory*)this)->inventoryArray;
+    char* arrCheck = (char*)&((CombatInventory*)this)->inventoryArray;
     u64 count7 = 7;
     do {
         unsigned int n = arrCheck ? arr->unk10 : 0;
@@ -2067,10 +2032,10 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
         --count7;
     } while (count7);
 
-    CombatEquipment_SaveGame((char*)((Struct_140825510_a1_2*)this)->unk118, a2, 0, 0);
-    CombatEquipment_SaveGame((char*)((Struct_140825510_a1_2*)this)->unk148, a2, 0, 0);
+    CombatEquipment_SaveGame((char*)&((CombatInventory*)this)->desiredEquipment, a2, 0, 0);
+    CombatEquipment_SaveGame((char*)&((CombatInventory*)this)->currentEquipment, a2, 0, 0);
 
-    char* arr178 = (char*)((Struct_140825510_a1_2*)this)->unk178;
+    char* arr178 = (char*)&((CombatInventory*)this)->equippedItemArray;
     unsigned int n178 = arr178 ? this->equippedItemArray.size : 0;
     a2->SaveVariableSizedValue(n178, 0, 0);
     if (n178) {
@@ -2085,7 +2050,7 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
         } while (rem);
     }
 
-    char* arrB0 = (char*)((Struct_140825510_a1_2*)this)->unkB0;
+    char* arrB0 = (char*)&((CombatInventory*)this)->primaryItemArray;
     unsigned int nB0 = arrB0 ? this->primaryItemArray.size : 0;
     a2->SaveVariableSizedValue(nB0, 0, 0);
     if (nB0) {
@@ -2099,7 +2064,7 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* a2) {
         } while (rem);
     }
 
-    char* arrC8 = (char*)((Struct_140825510_a1_2*)this)->unkC8;
+    char* arrC8 = (char*)&((CombatInventory*)this)->secondaryItemArray;
     unsigned int nC8 = arrC8 ? this->secondaryItemArray.size : 0;
     a2->SaveVariableSizedValue(nC8, 0, 0);
     if (nC8) {

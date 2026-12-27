@@ -37,19 +37,6 @@ static_assert(sizeof(Struct_14124cd60_unk00_el) == 0xC, "Struct_14124cd60_unk00_
 }
 
 namespace {
-// Struct_14124cd60_nbTri: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14124cd60_nbTri {
-    unsigned char _pad_0[0x6];
-    unsigned short unk06;               // 06
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
-    unsigned char unk0C;                // 0C
-    unsigned char _pad_D[0x1];
-};
-static_assert(sizeof(Struct_14124cd60_nbTri) == 0xE, "Struct_14124cd60_nbTri layout");
-}
-
-namespace {
 // Struct_14124cd60_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124cd60_rec {
     unsigned short unk00;  // 00
@@ -87,7 +74,7 @@ extern "C" void sub_14124cd60(Struct_14124b080* self /* src: GUESS (medium) */, 
             if ((unsigned)nb >= mesh->triangles.size)
                 continue;
             BSNavmeshObstacleUndoData* list2 = (BSNavmeshObstacleUndoData*)self->unk50;  // src: GUESS (low) same triangle list as above
-            Struct_14124cd60_nbTri* nbTri = (Struct_14124cd60_nbTri*)((Struct_14124cd60_data_el*)mesh->triangles.data)[nb].unk00;  // src: GUESS (medium) neighbour triangle record
+            clib::BSNavmeshTriangle* nbTri = (clib::BSNavmeshTriangle*)((Struct_14124cd60_data_el*)mesh->triangles.data)[nb].unk00;  // src: GUESS (medium) neighbour triangle record
             bool found = false;  // src: GUESS (high) membership result
             unsigned cnt = list2->touchedTriangles.size;  // src: GUESS (medium) list length
             for (unsigned j = 0; j < cnt; ++j) {  // src: GUESS (high) search loop index
@@ -119,13 +106,13 @@ extern "C" void sub_14124cd60(Struct_14124b080* self /* src: GUESS (medium) */, 
                 out->unk10 = want;
             Struct_14124cd60_rec* rec = (Struct_14124cd60_rec*)(&((Struct_14124cd60_unk00_el*)out->unk00)[n].unk00);  // src: GUESS (medium) new output record
             rec->unk00 = nb;
-            *(unsigned*)&nbTri->unk0C |= 0x100;  // mark neighbour as queued
-            ((Struct_14124cd60_unk00_el*)out->unk00)[n].unk02 = (nbTri->unk0C & 1) != 0;
-            ((Struct_14124cd60_unk00_el*)out->unk00)[n].unk06 = nbTri->unk06;
-            ((Struct_14124cd60_unk00_el*)out->unk00)[n].unk03 = (nbTri->unk0C & 2) != 0;
-            ((Struct_14124cd60_unk00_el*)out->unk00)[n].unk08 = nbTri->unk08;
-            ((Struct_14124cd60_unk00_el*)out->unk00)[n].unk04 = (nbTri->unk0C & 4) != 0;
-            ((Struct_14124cd60_unk00_el*)out->unk00)[n].unk0A = nbTri->unk0A;
+            *(unsigned*)&(*(unsigned char*)&nbTri->triangleFlags) |= 0x100;  // mark neighbour as queued
+            ((Struct_14124cd60_unk00_el*)out->unk00)[n].unk02 = ((*(unsigned char*)&nbTri->triangleFlags) & 1) != 0;
+            ((Struct_14124cd60_unk00_el*)out->unk00)[n].unk06 = nbTri->triangles[0];
+            ((Struct_14124cd60_unk00_el*)out->unk00)[n].unk03 = ((*(unsigned char*)&nbTri->triangleFlags) & 2) != 0;
+            ((Struct_14124cd60_unk00_el*)out->unk00)[n].unk08 = nbTri->triangles[1];
+            ((Struct_14124cd60_unk00_el*)out->unk00)[n].unk04 = ((*(unsigned char*)&nbTri->triangleFlags) & 4) != 0;
+            ((Struct_14124cd60_unk00_el*)out->unk00)[n].unk0A = nbTri->triangles[2];
         }
     }
 }

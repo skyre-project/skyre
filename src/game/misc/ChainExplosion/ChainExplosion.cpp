@@ -20,17 +20,8 @@
 #include "global_names.h"  // global names
 #include "ni_point_copy.h"
 #include "types/BGSProjectile.h"
+#include "types/_nested.h"
 
-namespace {
-// Struct_14064be80_arrPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14064be80_arrPtr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14064be80_arrPtr) == 0x18, "Struct_14064be80_arrPtr layout");
-}
 struct ProcessLists;
 
 namespace {
@@ -730,12 +721,12 @@ bool ChainExplosion::FindNextTarget() {
     BSPointerHandleManager_GetHandle(&newHandle, 0);
     this->currentTarget = newHandle;
 
-    Struct_14064be80_arrPtr* arrPtr = (Struct_14064be80_arrPtr*)&this->pastTargets;  // src: GUESS (medium)
+    clib::BSTArray<void>* arrPtr = (clib::BSTArray<void>*)&this->pastTargets;  // src: GUESS (medium)
     {
         HeapAllocFunctor fn(((char*)arrPtr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arrPtr->unk10, &fn.f, arrPtr->unk08, 4);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arrPtr->size, &fn.f, arrPtr->capacity, 4);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFF) {
-            ((unsigned int*)arrPtr->unk00)[idx] = this->currentTarget;
+            ((unsigned int*)arrPtr->data)[idx] = this->currentTarget;
         }
     }
 

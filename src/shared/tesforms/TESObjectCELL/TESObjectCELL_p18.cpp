@@ -43,20 +43,6 @@ static_assert(sizeof(Struct_1402d94b0_owner_2) == 0x98, "Struct_1402d94b0_owner_
 }
 
 namespace {
-// Struct_1402d94b0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402d94b0_owner {
-    unsigned char _pad_0[0x80];
-    char* unk80;                        // 80
-    int unk88;                          // 88
-    unsigned char _pad_8C[0x14];
-    char* unkA0;                        // A0
-    int unkA8;                          // A8
-    unsigned char _pad_AC[0x4];
-};
-static_assert(sizeof(Struct_1402d94b0_owner) == 0xB0, "Struct_1402d94b0_owner layout");
-}
-
-namespace {
 // Struct_1402d94b0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402d94b0_node {
     unsigned char _pad_0[0x8];
@@ -263,7 +249,7 @@ void TESObjectCELL::AddEmittanceRef(unsigned* handle) {
         if (((TESBoundObject*)(((TESObjectREFR*)ref)->data.objectReference))->formType == 0x1f) {
             unsigned key = *handle;
             Opaque_1402d94b0_v7* object3D = (Opaque_1402d94b0_v7*)((TESObjectREFR*)ref)->Get3D2();  // class: RECORDED (receiver seen in the original game)  // src: GUESS (confidence: medium)
-            Struct_1402d94b0_owner* owner = (Struct_1402d94b0_owner*)(*(BGSLightingTemplate**)&this->loadedData);
+            LOADED_CELL_DATA* owner = (LOADED_CELL_DATA*)(*(BGSLightingTemplate**)&this->loadedData);
             char* map = (char*)((Struct_1402d94b0_owner_2*)owner)->unk90;
             unsigned k0 = key;
             unsigned idx = ((HashFn)((const NiTMapBase_vtbl*)(vt(map)))->KeyToHashIndex)(map, &k0);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -307,13 +293,13 @@ void TESObjectCELL::AddEmittanceRef(unsigned* handle) {
                 BSShaderManager_SetExternalEmittanceRecurse(r, (unsigned long long)dst);
                 if (addMap) {
                     unsigned key = *handle;
-                    Struct_1402d94b0_owner* owner = (Struct_1402d94b0_owner*)(*(BGSLightingTemplate**)&this->loadedData);
+                    LOADED_CELL_DATA* owner = (LOADED_CELL_DATA*)(*(BGSLightingTemplate**)&this->loadedData);
                     char* map = (char*)((Struct_1402d94b0_owner_2*)owner)->unk70;
                     typedef unsigned (*HashPFn)(char* map, char* key);
                     typedef char (*EqPFn)(char* map, char* a, void* b);
                     typedef void (*CtorPFn)(char* map, void* node, char* key, void* val);
                     unsigned idx = ((HashPFn)((const NiTMapBase_vtbl*)(vt(map)))->KeyToHashIndex)(map, (char*)parent);  // class: GUESS (confidence: medium) (read, not recorded)
-                    char* bucket = (char*)&((Struct_1402d94b0_unk80_el*)owner->unk80)[(unsigned long long)idx];
+                    char* bucket = (char*)&((Struct_1402d94b0_unk80_el*)(*(char**)&(*(char**)&owner->unk80)))[(unsigned long long)idx];
                     Struct_1402d94b0_node* node = (Struct_1402d94b0_node*)*(char***)bucket;
                     for (; node; node = (Struct_1402d94b0_node*)*(char**)node) {
                         if (((EqPFn)((const NiTMapBase_vtbl*)(vt(map)))->IsKeysEqual)(map, (char*)parent, ((Struct_1402d94b0_node_v*)node)->unk08)) {  // class: GUESS (confidence: medium) (read, not recorded)
@@ -325,8 +311,8 @@ void TESObjectCELL::AddEmittanceRef(unsigned* handle) {
                         char** n = (char**)((AllocFn)((const NiTMapBase_vtbl*)(vt(map)))->NewItem)(map);  // class: GUESS (confidence: medium) (read, not recorded)
                         unsigned k2 = key;
                         ((CtorPFn)((const NiTMapBase_vtbl*)(vt(map)))->SetValue)(map, n, (char*)parent, &k2);  // class: GUESS (confidence: medium) (read, not recorded)
-                        *n = ((Struct_1402d94b0_unk80_el*)owner->unk80)[(unsigned long long)idx].unk00;
-                        *(char***)&((Struct_1402d94b0_unk80_el*)owner->unk80)[(unsigned long long)idx].unk00 = n;
+                        *n = ((Struct_1402d94b0_unk80_el*)(*(char**)&(*(char**)&owner->unk80)))[(unsigned long long)idx].unk00;
+                        *(char***)&((Struct_1402d94b0_unk80_el*)(*(char**)&(*(char**)&owner->unk80)))[(unsigned long long)idx].unk00 = n;
                         ++owner->unk88;
                     }
                 }

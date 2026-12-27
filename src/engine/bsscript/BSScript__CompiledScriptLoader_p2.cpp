@@ -89,17 +89,6 @@ static __forceinline bool InTable(clib::BSTScatterTable* holder, unsigned h, con
 struct CompiledScriptStringTable;
 // Opaque_1414a44e0_initVal: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414a44e0_initVal;
-namespace {
-// Struct_1414a44e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414a44e0_self {
-    unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned char unk18[0x1A];          // 18  src: SHAPE (embedded object: address only)
-    char unk32;                         // 32
-    unsigned char _pad_33[0x5];
-};
-static_assert(sizeof(Struct_1414a44e0_self) == 0x38, "Struct_1414a44e0_self layout");
-}
 extern "C" bool CompiledScriptLoader_SkipDocString(CompiledScriptStringTable* strtab, void* store);
 extern "C" int crt_atexit(void (*func)(void));
 extern "C" void crt_Init_thread_footer(void* guard);
@@ -341,11 +330,11 @@ log2:
 // Thread-safe lazy init + store lookup (magic-static pattern) for sub_1414a44e0.
 bool BSScript__CompiledScriptLoader::LookupName(char** out /* src: GUESS (medium) */) {
     SKD_FN(1414a44e0);
-    Struct_1414a44e0_self* self /* src: GUESS (medium) */ = (Struct_1414a44e0_self*)this;
-    unsigned char flags = self->unk32 & 3;  // src: GUESS (medium)
+    BSScript__CompiledScriptLoader* self /* src: GUESS (medium) */ = (BSScript__CompiledScriptLoader*)this;
+    unsigned char flags = (*(char*)&self->loadDebugInfo) & 3;  // src: GUESS (medium)
     if (flags == 3)
-        return ((bool (*)(CompiledScriptStringTable* strtab, void* store, void* out))BSScript_Internal_ReadableStringTable_ReadString)((CompiledScriptStringTable*)&self->unk18, self->unk10, out);
-    bool found = CompiledScriptLoader_SkipDocString((CompiledScriptStringTable*)&self->unk18, self->unk10);  // src: GUESS (medium)
+        return ((bool (*)(CompiledScriptStringTable* strtab, void* store, void* out))BSScript_Internal_ReadableStringTable_ReadString)((CompiledScriptStringTable*)&self->readableStringTable, (*(void**)&self->scriptStore), out);
+    bool found = CompiledScriptLoader_SkipDocString((CompiledScriptStringTable*)&self->readableStringTable, (*(void**)&self->scriptStore));  // src: GUESS (medium)
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TEB thread-local storage pointer)
     int cur = tls[g_tls_index]->initThreadEpoch;  // src: GUESS (low)
     if (BSFixedString_QEmptyString_guard > cur) {

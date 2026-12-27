@@ -2,17 +2,7 @@
 // sub_1408eeeb0: init table object at a1 (BSTArray at a1+0x30) and copy src (a2) pairs into it; returns a1
 #include "types/CombatPathDesc.h"
 #include "global_names.h"  // global names
-
-namespace {
-// Struct_1408eeeb0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408eeeb0_table {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408eeeb0_table) == 0x18, "Struct_1408eeeb0_table layout");
-}
+#include "types/_nested.h"
 
 namespace {
 // Struct_1408eeeb0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -51,13 +41,13 @@ extern "C" char* sub_1408eeeb0(Struct_1408eeeb0_self* self /* src: GUESS (medium
     self->unk18 = 0;
     self->unk20 = kFloat_Neg1_copy2;
     *(unsigned long long*)&self->unk24 = 0;
-    Struct_1408eeeb0_table* table = (Struct_1408eeeb0_table*)&self->unk30;  // src: GUESS (medium) BSTArray at self+0x30
+    clib::BSTArray<void>* table = (clib::BSTArray<void>*)&self->unk30;  // src: GUESS (medium) BSTArray at self+0x30
     BSTArrayHeapAllocator_ctor(table);
-    BSTArrayBase_ctor(&table->unk10);
+    BSTArrayBase_ctor(&table->size);
     void* hdr[2];  // src: GUESS (medium) allocator functor + owner pair
     hdr[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     hdr[1] = table;
-    BSTArrayBase_InitialReserve(&table->unk10, hdr, src->goals.size, 8);
+    BSTArrayBase_InitialReserve(&table->size, hdr, src->goals.size, 8);
     hdr[0] = BSTArrayBase_IAllocatorFunctor_vftable;
     unsigned count = src->goals.size;  // src: GUESS (medium) pair count
     if (count) {
@@ -67,10 +57,10 @@ extern "C" char* sub_1408eeeb0(Struct_1408eeeb0_self* self /* src: GUESS (medium
             void* tmp[2];  // src: GUESS (medium) per-pair allocator functor
             tmp[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             tmp[1] = table;
-            unsigned index = BSTArrayBase_AddUninitialized(&table->unk10, tmp, table->unk08, 8);  // src: GUESS (medium) slot index
+            unsigned index = BSTArrayBase_AddUninitialized(&table->size, tmp, table->capacity, 8);  // src: GUESS (medium) slot index
             tmp[0] = BSTArrayBase_IAllocatorFunctor_vftable;
             if (index != 0xFFFFFFFFu) {
-                char* data = table->unk00;  // src: GUESS (medium) element storage
+                char* data = (*(char**)&table->data);  // src: GUESS (medium) element storage
                 *(unsigned*)(data + 8ULL * index) = it[0];
                 *(unsigned*)(data + 8ULL * index + 4) = it[1];
             }

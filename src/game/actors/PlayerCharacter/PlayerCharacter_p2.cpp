@@ -409,18 +409,6 @@ static_assert(sizeof(Struct_1407553e0_heldRef) == 0x30, "Struct_1407553e0_heldRe
 }
 
 namespace {
-// Struct_14075bb70_perkArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14075bb70_perkArray {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14075bb70_perkArray) == 0x18, "Struct_14075bb70_perkArray layout");
-}
-
-namespace {
 // Struct_140761050_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140761050_self {
     unsigned char _pad_0[0x8C8];
@@ -756,8 +744,6 @@ __forceinline void ReleaseRef20(char* p) {
     }
 }
 
-}
-namespace {
 }
 extern "C" void* DAT_1420a0388;
 extern "C" unsigned int DAT_1420a0418;
@@ -2926,16 +2912,16 @@ unsigned long long PlayerCharacter::GetNumberOfFollowers() {
 unsigned PlayerCharacter::AddPerk(BGSPerk* perk /* src: GUESS (high) */, unsigned long long rank /* src: GUESS (low) */) {
     SKD_FN(14075bb70);
     PlayerCharacter_AddPerkImpl(this, perk, rank);
-    Struct_14075bb70_perkArray* perkArray = (Struct_14075bb70_perkArray*)&this->perks;  // src: GUESS (medium) BSTArray<BGSPerk*> at +0x4D8
+    clib::BSTArray<void>* perkArray = (clib::BSTArray<void>*)&this->perks;  // src: GUESS (medium) BSTArray<BGSPerk*> at +0x4D8
     unsigned index = 0xFFFFFFFFu;  // src: GUESS (medium) index of perk, -1 if absent
     unsigned i = 0;
-    unsigned count = perkArray->unk10;  // src: GUESS (medium) array size
+    unsigned count = perkArray->size;  // src: GUESS (medium) array size
     if (count) {
         do {
             if (index != 0xFFFFFFFFu)
                 return index;  // src: GUESS (low)
             index = i;
-            if (((void**)perkArray->unk00)[i] != (void*)perk)
+            if (((void**)perkArray->data)[i] != (void*)perk)
                 index = 0xFFFFFFFFu;
             i++;
         } while (i < count);
@@ -2945,10 +2931,10 @@ unsigned PlayerCharacter::AddPerk(BGSPerk* perk /* src: GUESS (high) */, unsigne
     void* allocArgs[4];  // src: GUESS (low) allocator functor context
     allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocArgs[1] = perkArray;
-    index = BSTArrayBase_AddUninitialized(&perkArray->unk10, (IAllocatorFunctor*)allocArgs,  // src: GUESS (low)
-                                          perkArray->unk08, 8);
+    index = BSTArrayBase_AddUninitialized(&perkArray->size, (IAllocatorFunctor*)allocArgs,  // src: GUESS (low)
+                                          perkArray->capacity, 8);
     if (index != 0xFFFFFFFFu) {
-        ((void**)perkArray->unk00)[index] = perk;
+        ((void**)perkArray->data)[index] = perk;
     }
     return index;  // src: GUESS (low)
 }

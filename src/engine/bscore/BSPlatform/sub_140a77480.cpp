@@ -1,6 +1,7 @@
 // name: BSTArray_BSFixedString_Assign  // src: GUESS (confidence: medium) (clears self+0x30 BSFixedString array, then copy-assigns elements from srcArr via BSFixedString::oper)
 // sub_140a77480: clear and copy-assign BSFixedString array at self+0x30 from srcArr
 #include "types/Struct_140608660.h"
+#include "types/_nested.h"
 #include <stdint.h>
 
 namespace {
@@ -10,18 +11,6 @@ struct Struct_140a77480_self {
     unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140a77480_self) == 0x38, "Struct_140a77480_self layout");
-}
-
-namespace {
-// Struct_140a77480_bsArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a77480_bsArr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140a77480_bsArr) == 0x18, "Struct_140a77480_bsArr layout");
 }
 
 extern "C" void* vtbl_1417e16e8;
@@ -43,14 +32,14 @@ struct AllocFunctor {
 }  // namespace
 
 extern "C" void sub_140a77480(Struct_140a77480_self* self /* src: GUESS (high) */, Struct_140608660* srcArr /* src: GUESS (medium) */) {
-    Struct_140a77480_bsArr* bsArr = (Struct_140a77480_bsArr*)&self->unk30;  // src: GUESS (medium)
-    char** elems = (char**)bsArr->unk00;  // src: GUESS (medium)
+    clib::BSTArray<void>* bsArr = (clib::BSTArray<void>*)&self->unk30;  // src: GUESS (medium)
+    char** elems = (char**)bsArr->data;  // src: GUESS (medium)
     unsigned outIdx = 0;  // src: GUESS (medium)
     unsigned curSize;  // src: GUESS (medium)
 
     // Release existing elements and free the buffer when one is present.
     if (elems) {
-        unsigned n = bsArr->unk10;  // src: GUESS (medium)
+        unsigned n = bsArr->size;  // src: GUESS (medium)
         if (n) {
             size_t left = n;  // src: GUESS (medium)
             do {
@@ -60,10 +49,10 @@ extern "C" void sub_140a77480(Struct_140a77480_self* self /* src: GUESS (high) *
             } while (left);
         }
         BSTArrayHeapAllocator_Deallocate(bsArr);
-        bsArr->unk10 = 0;
+        bsArr->size = 0;
         curSize = 0;
     } else {
-        curSize = bsArr->unk10;
+        curSize = bsArr->size;
     }
 
     unsigned reqSize = srcArr->unk18;  // src: GUESS (medium)
@@ -74,7 +63,7 @@ extern "C" void sub_140a77480(Struct_140a77480_self* self /* src: GUESS (high) *
             char** end = src + reqSize;  // src: GUESS (medium)
             if (src != end) {
                 do {
-                    char** dst = (char**)bsArr->unk00 + outIdx;  // src: GUESS (medium)
+                    char** dst = (char**)bsArr->data + outIdx;  // src: GUESS (medium)
                     ++outIdx;
                     BSFixedString_assign_b11e0(dst, src);
                     ++src;
@@ -85,21 +74,21 @@ extern "C" void sub_140a77480(Struct_140a77480_self* self /* src: GUESS (high) *
         BSTArray_BSFixedString_Resize_82620(bsArr, reqSize);
     } else {
         // Grow capacity when needed, then copy; extra source elements are appended.
-        unsigned cap = bsArr->unk08;  // src: GUESS (medium)
+        unsigned cap = bsArr->capacity;  // src: GUESS (medium)
         bool ok = true;  // src: GUESS (medium)
         if (cap < reqSize) {
             AllocFunctor func(((char*)bsArr));  // src: GUESS (medium)
-            ok = BSTArrayBase_SetAllocSize(&bsArr->unk10, &func, cap, reqSize, 8) != 0;
+            ok = BSTArrayBase_SetAllocSize(&bsArr->size, &func, cap, reqSize, 8) != 0;
         }
         if (ok) {
-            unsigned lim = bsArr->unk10;  // src: GUESS (medium)
+            unsigned lim = bsArr->size;  // src: GUESS (medium)
             unsigned count = srcArr->unk18;  // src: GUESS (medium)
             if (count) {
                 char** src = (char**)srcArr->unk08;  // src: GUESS (medium)
                 char** end = src + count;  // src: GUESS (medium)
                 for (; src != end; ++src) {
                     if (outIdx < lim) {
-                        char** dst = (char**)bsArr->unk00 + outIdx;  // src: GUESS (medium)
+                        char** dst = (char**)bsArr->data + outIdx;  // src: GUESS (medium)
                         ++outIdx;
                         BSFixedString_assign_b11e0(dst, src);
                     } else {

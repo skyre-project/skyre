@@ -3,21 +3,8 @@
 #include "types/BSImagespaceShader.h"
 #include "types/BSImagespaceShaderDistantBlurMaskedFogged.h"
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
-namespace {
-}
-
-namespace {
-// Struct_1414f8e90_nameArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414f8e90_nameArr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1414f8e90_nameArr) == 0x18, "Struct_1414f8e90_nameArr layout");
-}
 struct PtrArr16;
 struct IAllocatorFunctor;
 extern "C" char vtbl_141b35558[];
@@ -69,7 +56,7 @@ struct ShaderMacro {
 // texture name slots appended to the arrays at +0x150 / +0x168, finally sub_141565200.
 BSImagespaceShaderDistantBlurMaskedFogged* BSImagespaceShaderDistantBlurMaskedFogged::Construct() {
     SKD_FN(1414f8e90);
-    Struct_1414f8e90_nameArr* nameArr = (Struct_1414f8e90_nameArr*)&this->psConstantNames;  // src: GUESS (low) (parameter-name array at +0x150)
+    clib::BSTArray<void>* nameArr = (clib::BSTArray<void>*)&this->psConstantNames;  // src: GUESS (low) (parameter-name array at +0x150)
     this->Ctor(str_ISDistantBlurMaskedFogged);
     (*(char**)this) = vtbl_141b35558;
     *(char**)&static_cast<NiBoneMatrixSetterI&>(*this) = vtbl_141b355d8;
@@ -79,93 +66,93 @@ BSImagespaceShaderDistantBlurMaskedFogged* BSImagespaceShaderDistantBlurMaskedFo
     this->name = str_BSImagespaceShaderDistantBlurMaskedFogged;
     this->originalShaderName = str_ISDepthOfField;
     this->fxpFilename = str_ISDistantBlurMaskedFogged;
-    nameArr = (Struct_1414f8e90_nameArr*)&this->psConstantNames;
+    nameArr = (clib::BSTArray<void>*)&this->psConstantNames;
     {
         Functor f(((char*)nameArr));
-        unsigned cnt = nameArr->unk08;
-        unsigned req = nameArr->unk10 + 8;
+        unsigned cnt = nameArr->capacity;
+        unsigned req = nameArr->size + 8;
         if (cnt > req)
             req = cnt;
-        BSTArrayBase_SetAllocSize((unsigned*)&nameArr->unk10, (IAllocatorFunctor*)&f, nameArr->unk08, req, 8);
+        BSTArrayBase_SetAllocSize((unsigned*)&nameArr->size, (IAllocatorFunctor*)&f, nameArr->capacity, req, 8);
     }
     {
         Functor f(((char*)nameArr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->unk10, (IAllocatorFunctor*)&f, nameArr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->size, (IAllocatorFunctor*)&f, nameArr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)nameArr->unk00)[idx] = str_invScreenRes;
+            ((char**)nameArr->data)[idx] = str_invScreenRes;
     }
     {
         Functor f(((char*)nameArr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->unk10, (IAllocatorFunctor*)&f, nameArr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->size, (IAllocatorFunctor*)&f, nameArr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)nameArr->unk00)[idx] = str_params;
+            ((char**)nameArr->data)[idx] = str_params;
     }
     {
         Functor f(((char*)nameArr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->unk10, (IAllocatorFunctor*)&f, nameArr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->size, (IAllocatorFunctor*)&f, nameArr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)nameArr->unk00)[idx] = str_params2;
+            ((char**)nameArr->data)[idx] = str_params2;
     }
     {
         Functor f(((char*)nameArr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->unk10, (IAllocatorFunctor*)&f, nameArr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->size, (IAllocatorFunctor*)&f, nameArr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)nameArr->unk00)[idx] = str_params3;
+            ((char**)nameArr->data)[idx] = str_params3;
     }
     {
         Functor f(((char*)nameArr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->unk10, (IAllocatorFunctor*)&f, nameArr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->size, (IAllocatorFunctor*)&f, nameArr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)nameArr->unk00)[idx] = str_params4;
+            ((char**)nameArr->data)[idx] = str_params4;
     }
     {
         Functor f(((char*)nameArr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->unk10, (IAllocatorFunctor*)&f, nameArr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->size, (IAllocatorFunctor*)&f, nameArr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)nameArr->unk00)[idx] = str_params5;
+            ((char**)nameArr->data)[idx] = str_params5;
     }
     {
         Functor f(((char*)nameArr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->unk10, (IAllocatorFunctor*)&f, nameArr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->size, (IAllocatorFunctor*)&f, nameArr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)nameArr->unk00)[idx] = str_params6;
+            ((char**)nameArr->data)[idx] = str_params6;
     }
     {
         Functor f(((char*)nameArr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->unk10, (IAllocatorFunctor*)&f, nameArr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->size, (IAllocatorFunctor*)&f, nameArr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)nameArr->unk00)[idx] = str_params7;
+            ((char**)nameArr->data)[idx] = str_params7;
     }
-    nameArr = (Struct_1414f8e90_nameArr*)&this->samplerNames;
+    nameArr = (clib::BSTArray<void>*)&this->samplerNames;
     {
         Functor f(((char*)nameArr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->unk10, (IAllocatorFunctor*)&f, nameArr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->size, (IAllocatorFunctor*)&f, nameArr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)nameArr->unk00)[idx] = str_Image;
-    }
-    {
-        Functor f(((char*)nameArr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->unk10, (IAllocatorFunctor*)&f, nameArr->unk08, 8);
-        if (idx != 0xFFFFFFFFu)
-            ((char**)nameArr->unk00)[idx] = str_Blurred;
+            ((char**)nameArr->data)[idx] = str_Image;
     }
     {
         Functor f(((char*)nameArr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->unk10, (IAllocatorFunctor*)&f, nameArr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->size, (IAllocatorFunctor*)&f, nameArr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)nameArr->unk00)[idx] = str_Depth;
+            ((char**)nameArr->data)[idx] = str_Blurred;
     }
     {
         Functor f(((char*)nameArr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->unk10, (IAllocatorFunctor*)&f, nameArr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->size, (IAllocatorFunctor*)&f, nameArr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)nameArr->unk00)[idx] = str_AvgDepth;
+            ((char**)nameArr->data)[idx] = str_Depth;
     }
     {
         Functor f(((char*)nameArr));
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->unk10, (IAllocatorFunctor*)&f, nameArr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->size, (IAllocatorFunctor*)&f, nameArr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)nameArr->unk00)[idx] = str_Mask;
+            ((char**)nameArr->data)[idx] = str_AvgDepth;
+    }
+    {
+        Functor f(((char*)nameArr));
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&nameArr->size, (IAllocatorFunctor*)&f, nameArr->capacity, 8);
+        if (idx != 0xFFFFFFFFu)
+            ((char**)nameArr->data)[idx] = str_Mask;
     }
     this->version = 0x2;
     this->BSImagespaceShader::LoadShaders();

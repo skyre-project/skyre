@@ -38,27 +38,6 @@ static_assert(sizeof(Struct_140bbc1b0_tlsCur) == 0xC, "Struct_140bbc1b0_tlsCur l
 }
 
 namespace {
-// Struct_140bbbfa0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bbbfa0_self {
-    char* unk00;  // 00
-    unsigned char _pad_8[0x30];
-    unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
-    unsigned short unk50;               // 50
-    unsigned char _pad_52[0xE];
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
-    unsigned int unk80;                 // 80
-    unsigned char _pad_84[0xC];
-    unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x10];          // B0  src: SHAPE (embedded object: address only)
-    unsigned int unkC0;                 // C0
-    unsigned char _pad_C4[0x4];
-};
-static_assert(sizeof(Struct_140bbbfa0_self) == 0xC8, "Struct_140bbbfa0_self layout");
-}
-
-namespace {
 // Struct_140bbc1b0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbc1b0_cur {
     void* unk00;                        // 00
@@ -130,30 +109,30 @@ static_assert(sizeof(Struct_140bbc170_a3) == 0x48, "Struct_140bbc170_a3 layout")
 // sub_140bbbfa0: BSTweenerModifier::BSTweenerModifier(this) — hkbNode base init, returns this
 BSTweenerModifier* BSTweenerModifier::Construct_140bbbfa0() {
     SKD_FN(140bbbfa0);
-    Struct_140bbbfa0_self* self /* src: GUESS (high) */ = (Struct_140bbbfa0_self*)this;
+    BSTweenerModifier* self /* src: GUESS (high) */ = (BSTweenerModifier*)this;
     *(uint32_t*)&this->memSizeAndFlags = 0x1ffff;
     this->variableBindingSet = 0;
     this->cachedBindables.data = 0;
     this->cachedBindables.size = 0;
     this->cachedBindables.capacityAndFlags = 0x80000000u;
     this->areBindablesCached = 0;
-    self->unk00 = hkbNode_vftable;
+    (*(char**)self) = hkbNode_vftable;
     this->userData = 0;
-    hkStringPtr_ctor_a76c0((char*)&self->unk38);  // src: GUESS (low)
+    hkStringPtr_ctor_a76c0((char*)&self->name);  // src: GUESS (low)
     this->id = 0xFFFF;
     this->cloneState = 0;
     this->enable = 1;
-    self->unk00 = BSTweenerModifier_vftable;
-    self->unk50 = 0x101;
+    (*(char**)self) = BSTweenerModifier_vftable;
+    (*(unsigned short*)&self->tweenPosition) = 0x101;
     this->useTweenDuration = 0;
     this->tweenDuration = 0;
-    _mm_store_ps((float*)&self->unk60, _mm_setzero_ps());
-    _mm_store_ps((float*)&self->unk70, _mm_load_ps((const float*)kVec4_0_0_0_1));
-    self->unk80 = 0;
-    _mm_store_ps((float*)&self->unk90, _mm_setzero_ps());
-    _mm_store_ps((float*)&self->unkA0, _mm_setzero_ps());
-    _mm_store_ps((float*)&self->unkB0, _mm_setzero_ps());
-    self->unkC0 = 0;
+    _mm_store_ps((float*)&self->targetPosition, _mm_setzero_ps());
+    _mm_store_ps((float*)&self->targetRotation, _mm_load_ps((const float*)kVec4_0_0_0_1));
+    (*(unsigned int*)&self->duration) = 0;
+    _mm_store_ps((float*)&self->startTransform, _mm_setzero_ps());
+    _mm_store_ps((float*)&self->startTransformRotation, _mm_setzero_ps());
+    _mm_store_ps((float*)&self->startTransformRotation[16], _mm_setzero_ps());
+    (*(unsigned int*)&self->time) = 0;
     return (BSTweenerModifier*)self;  // src: GUESS (low)
 }
 

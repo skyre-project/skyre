@@ -53,16 +53,6 @@ struct Struct_140883b10_inventory {
 static_assert(sizeof(Struct_140883b10_inventory) == 0x1A4, "Struct_140883b10_inventory layout");
 }
 namespace {
-// Struct_140883b10_actor2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140883b10_actor2 {
-    unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-};
-static_assert(sizeof(Struct_140883b10_actor2) == 0x60, "Struct_140883b10_actor2 layout");
-}
-namespace {
 // Struct_140883b10_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140883b10_ctx {
     unsigned char _pad_0[0x158];
@@ -88,11 +78,9 @@ struct Struct_140883b10_proc {
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
     void* unkD0;                        // D0
-    Struct_140883b10_actor2* unkD8;     // D8
+    Actor* unkD8;     // D8
 };
 static_assert(sizeof(Struct_140883b10_proc) == 0xE0, "Struct_140883b10_proc layout");
-}
-namespace {
 }
 extern "C" unsigned _tls_index;
 extern "C" __declspec(thread) char* tls_6a0;
@@ -221,8 +209,6 @@ struct Struct_140883e30_tls_base {
 };
 static_assert(sizeof(Struct_140883e30_tls_base) == 0x6A8, "Struct_140883e30_tls_base layout");
 }
-namespace {
-}
 extern "C" float DAT_1418121c8;
 extern "C" float DAT_141b5be2c;
 extern "C" float DAT_1420a15b8;
@@ -299,8 +285,6 @@ __forceinline void release_ref_obj(RefObj** slot) {
 
 }
 struct BGSLoadGameBuffer;
-namespace {
-}
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
 struct BGSSaveGameBuffer;
@@ -351,7 +335,7 @@ void CombatBehaviorFallback::Enter() {
 
     Struct_140883b10_proc* proc2 = (ctx->unk158)->unk20;
     HandlePair hp2;
-    Struct_140883b10_actor2* actor2;
+    Actor* actor2;
     unsigned h2;
     if (proc2->unkC8 != 0) {
         actor2 = proc2->unkD8;
@@ -366,7 +350,7 @@ void CombatBehaviorFallback::Enter() {
     RefGuard g2;
     if (h2 != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp2.handle, &g2.ref);
-        actor2 = (Struct_140883b10_actor2*)g2.ref;
+        actor2 = (Actor*)g2.ref;
         g2.ptr = (char*)actor2;
     } else {
         g2.ptr = (char*)actor2;
@@ -375,11 +359,11 @@ void CombatBehaviorFallback::Enter() {
     if (Actor_IsPointInViewCone((char*)actor2, (float*)&actor1->data.location, kFloat_2p094395) &&
         !CombatNavmeshSearchT_IsTargetBehindDirection((float*)actor2, (float*)&actor1->data.location) &&
         !actor1->IsMovementAnimationDriven() &&
-        actor1->IsPointInViewCone(&actor2->unk54, kFloat_1p047198)) {
+        actor1->IsPointInViewCone(&actor2->data.location.x, kFloat_1p047198)) {
         float diff[3];
-        float dz = actor1->data.location.z - actor2->unk5C;
-        float dy = actor1->data.location.y - actor2->unk58;
-        float dx = actor1->data.location.x - actor2->unk54;
+        float dz = actor1->data.location.z - actor2->data.location.z;
+        float dy = actor1->data.location.y - actor2->data.location.y;
+        float dx = actor1->data.location.x - actor2->data.location.x;
         diff[0] = dx;
         diff[1] = dy;
         diff[2] = dz;

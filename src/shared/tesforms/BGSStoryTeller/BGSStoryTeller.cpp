@@ -53,17 +53,6 @@ static_assert(sizeof(Struct_14053c260_obj) == 0xDE, "Struct_14053c260_obj layout
 }
 
 namespace {
-// Struct_14053aa50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14053aa50_self {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14053aa50_self) == 0x18, "Struct_14053aa50_self layout");
-}
-
-namespace {
 // Struct_14053c260_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14053c260_array {
     void* unk00;                        // 00
@@ -814,13 +803,13 @@ int BGSStoryTeller::BeginStartUpQuest(TESQuest* apQuest /* name src: FO4_PDB */)
     BSRecursiveLock_Lock((unsigned*)&QuestArrayLock, 0);
     apQuest->ResetQuest();
     apQuest->StartUp();
-    Struct_14053aa50_self* self = (Struct_14053aa50_self*)&this->queuedStopQuests;
+    clib::BSTArray<void>* self = (clib::BSTArray<void>*)&this->queuedStopQuests;
     Struct_14053aa50_fn allocCtx;  // src: GUESS (medium)
     allocCtx.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocCtx.owner = self;
-    unsigned arrayIndex = BSTArrayBase_AddUninitialized((unsigned*)&self->unk10, &allocCtx, self->unk08, 8);  // src: GUESS (medium)
+    unsigned arrayIndex = BSTArrayBase_AddUninitialized((unsigned*)&self->size, &allocCtx, self->capacity, 8);  // src: GUESS (medium)
     if (arrayIndex != 0xFFFFFFFFu)
-        ((void**)(self->unk00))[arrayIndex] = apQuest;
+        ((void**)((*(char**)&self->data)))[arrayIndex] = apQuest;
     _mm_lfence();
     unsigned threadId = GetCurrentThreadId();  // src: GUESS (high)
     if (QuestArrayLock == (long)threadId) {

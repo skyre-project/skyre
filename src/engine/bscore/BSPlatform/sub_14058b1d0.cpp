@@ -6,6 +6,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
+#include "types/BSPlatform__BSUserContent.h"
 
 namespace {
 // Struct_14058b1d0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -35,60 +36,6 @@ struct Struct_14058b1d0_data_el_2 {
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_14058b1d0_data_el_2) == 0x28, "Struct_14058b1d0_data_el_2 layout");
-}
-
-namespace {
-// Struct_14058b1d0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14058b1d0_self {
-    unsigned char _pad_0[0x8];
-    char* unk08;  // 08
-    unsigned char _pad_10[0x8];
-    char* unk18;  // 18
-    unsigned char _pad_20[0x18];
-    char* unk38;  // 38
-    unsigned char _pad_40[0xB8];
-    char* unkF8;  // F8
-    unsigned char _pad_100[0x1];
-    unsigned char unk101;  // 101
-    unsigned char _pad_102[0x2];
-    unsigned char unk104;               // 104
-    unsigned char unk105;               // 105
-    unsigned char unk106;               // 106
-    unsigned char unk107;               // 107
-    unsigned char unk108;               // 108
-    unsigned char _pad_109[0x2];
-    unsigned char unk10B;               // 10B
-    unsigned char unk10C;               // 10C
-    unsigned char _pad_10D[0x2];
-    unsigned char unk10F;  // 10F
-    unsigned char _pad_110[0x2];
-    char unk112;  // 112
-    unsigned char _pad_113[0x25];
-    unsigned long long unk138;  // 138
-    unsigned char _pad_140[0x14];
-    float unk154;                       // 154
-    unsigned long long unk158;          // 158
-    unsigned long long unk160;          // 160
-    unsigned char _pad_168[0x18];
-    unsigned long long unk180;          // 180
-    unsigned long long unk188;          // 188
-    unsigned char _pad_190[0x8];
-    void* unk198;  // 198
-    unsigned char _pad_1A0[0x8];
-    void* unk1A8;  // 1A8
-    unsigned char _pad_1B0[0x10];
-    unsigned int unk1C0;  // 1C0
-    unsigned char _pad_1C4[0x94];
-    unsigned char unk258;               // 258
-    unsigned char unk259;               // 259
-    unsigned char _pad_25A[0x26];
-    unsigned char unk280;  // 280
-    unsigned char _pad_281[0x17];
-    unsigned long long unk298;          // 298
-    unsigned int unk2A0;                // 2A0
-    unsigned char _pad_2A4[0x4];
-};
-static_assert(sizeof(Struct_14058b1d0_self) == 0x2A8, "Struct_14058b1d0_self layout");
 }
 
 namespace {
@@ -232,7 +179,7 @@ extern "C" void BSStringT_Assign(MarketplaceContentEntry* a, const void* b);  //
 extern "C" void DecodeXMLEntities(void* a, void* b);  // 1415c0520
 extern "C" void BSStringUtil_ReplaceBrTagsWithNewlines(void* a, void* b);  // 1415c0870
 
-extern "C" void sub_14058b1d0(Struct_14058b1d0_self* self /* src: GUESS (medium) */, MarketplaceContentEntry* out /* src: GUESS (medium) */) {
+extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (medium) */, MarketplaceContentEntry* out /* src: GUESS (medium) */) {
     __m128i def_str = _mm_load_si128(&kInt4_0_0_f_0);  // src: GUESS (low)
 
     Str s_b8;  // src: GUESS (low)
@@ -244,7 +191,7 @@ extern "C" void sub_14058b1d0(Struct_14058b1d0_self* self /* src: GUESS (medium)
     s_m50.buf[0] = 0;
 
     const char* empty_s = str_Empty_19;  // src: GUESS (medium)
-    const char* p8 = self->unk08;  // src: GUESS (low)
+    const char* p8 = self->unk08.data;  // src: GUESS (low)
     if (!p8) p8 = empty_s;
 
     Str s_98;  // src: GUESS (low)
@@ -265,15 +212,15 @@ extern "C" void sub_14058b1d0(Struct_14058b1d0_self* self /* src: GUESS (medium)
     if (s_m50.cap >= 0x10) p_m50 = s_m50.ptr;
     BSStringT_Assign(out, p_m50);
 
-    const char* p18 = self->unk18;  // src: GUESS (low)
+    const char* p18 = self->unk18.data;  // src: GUESS (low)
     if (!p18) p18 = empty_s;
     sub_1415bda30((char*)out, p18);
 
-    const char* p38 = self->unk38;  // src: GUESS (low)
+    const char* p38 = self->unk38.data;  // src: GUESS (low)
     if (!p38) p38 = empty_s;
     AssignCString((char*)out, p38);
 
-    sub_1415bd940((char*)out, self->unk154);
+    sub_1415bd940((char*)out, (*(float*)&self->unk154));
     sub_1415bd910((char*)out, self->unk158);
     sub_1415bd7b0((char*)out, self->unk180);
     sub_1415bd7a0((char*)out, self->unk188);
@@ -285,7 +232,7 @@ extern "C" void sub_14058b1d0(Struct_14058b1d0_self* self /* src: GUESS (medium)
     MarketplaceContent_SetFileRecord((char*)out, buf_100);
 
     sub_1415bd8b0((char*)out, self->unk10F);
-    sub_1415bd7d0(out, self->unk112);
+    sub_1415bd7d0(out, (*(char*)&self->unk112));
 
     Arr arr_m80;  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor((char*)&arr_m80.data);
@@ -308,7 +255,7 @@ extern "C" void sub_14058b1d0(Struct_14058b1d0_self* self /* src: GUESS (medium)
 
     if (self->unk258 != 0) {
         sub_1415bd9d0((char*)out, self->unk280);
-        sub_1415bd9c0((char*)out, self->unk2A0);
+        sub_1415bd9c0((char*)out, (*(unsigned int*)&self->unk2A0));
         sub_1415bd950((char*)out, *(uint32_t*)&self->unk298);
     }
 
@@ -328,7 +275,7 @@ extern "C" void sub_14058b1d0(Struct_14058b1d0_self* self /* src: GUESS (medium)
     s_loop.cap = 0xF;
     s_loop.buf[0] = 0;
 
-    uint32_t count_1c0 = self->unk1C0;  // src: GUESS (low)
+    uint32_t count_1c0 = self->unk1B0.size;  // src: GUESS (low)
     for (uint32_t j = 0; j < count_1c0; ++j) {  // src: GUESS (low)
         Rec tmp;  // src: GUESS (low)
         tmp.f0 = base_rec.f0;
@@ -389,7 +336,7 @@ extern "C" void sub_14058b1d0(Struct_14058b1d0_self* self /* src: GUESS (medium)
         sub_1415bd560(out, p_loop);
     }
 
-    if (self->unk259 == 0) {
+    if (self->isBundle == 0) {
         Rec tmp1;  // src: GUESS (low)
         BSPlatform_ContentId_ContentId_Copy(&tmp1, r13);
         if (InstalledContent_HasEntry(g_pInstalledContent, (char*)&tmp1)) {
@@ -464,7 +411,7 @@ extern "C" void sub_14058b1d0(Struct_14058b1d0_self* self /* src: GUESS (medium)
         BSTArrayHeapAllocator_dtor(&arr1.data);
     }
 
-    out->unkE8 = self->unk259;
+    out->unkE8 = self->isBundle;
 
     Rec tmp_198;  // src: GUESS (low)
     BSPlatform_ContentId_ContentId_Copy(&tmp_198, r13);
@@ -503,7 +450,7 @@ extern "C" void sub_14058b1d0(Struct_14058b1d0_self* self /* src: GUESS (medium)
         tmp_70.s2.data = nullptr;
         tmp_70.s2.len_cap = 0;
         BSString_Set_0d710(&tmp_70.s2, r13->s2.data ? r13->s2.data : empty_s, 0);
-        v108 = sub_140604670((char*)&tmp_70, self->unkF8);
+        v108 = sub_140604670((char*)&tmp_70, (*(char**)&self->unkF8));
         BSPlatform_ContentId_dtor((char*)&tmp_70);
     }
     out->unkE5 = v108;

@@ -18,6 +18,7 @@
 #include "types/CustomUtils__HasForceGreetVisitor.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // Struct_BGSProcedureTreeBranch_conditions_10_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -38,18 +39,6 @@ struct Struct_14048a990_apCopy {
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_14048a990_apCopy) == 0x30, "Struct_14048a990_apCopy layout");
-}
-
-namespace {
-// Struct_14048a990_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14048a990_arr {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;                 // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14048a990_arr) == 0x18, "Struct_14048a990_arr layout");
 }
 
 // Opaque_14048a990_created: an object the code only passes on; src: SHAPE (class not known)
@@ -292,12 +281,12 @@ unsigned char BGSProcedureTreeBranch::Copy(char* apCopy /* name src: FO4_PDB */,
     this->flags = ((Struct_14048a990_apCopy*)apCopy)->unk28;
 
     unsigned int count = ((Struct_14048a990_apCopy*)apCopy)->unk20;
-    Struct_14048a990_arr* arr = (Struct_14048a990_arr*)&this->conditions_10;
-    unsigned int req = arr->unk10 + count;
-    unsigned int cur = arr->unk08;
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->conditions_10;
+    unsigned int req = arr->size + count;
+    unsigned int cur = arr->capacity;
     if (req > cur) {
         ReserveFunctor fn(((char*)arr));
-        BSTArrayBase_SetAllocSize(&arr->unk10, &fn.vftable, cur, req, 8);
+        BSTArrayBase_SetAllocSize(&arr->size, &fn.vftable, cur, req, 8);
     }
 
     if (count) {
@@ -345,11 +334,11 @@ unsigned char BGSProcedureTreeBranch::Copy(char* apCopy /* name src: FO4_PDB */,
             unsigned int idx;
             {
                 PushFunctor fn(((char*)arr));
-                idx = BSTArrayBase_AddUninitialized(&arr->unk10, (IAllocatorFunctor*)&fn, arr->unk08, 8);
+                idx = BSTArrayBase_AddUninitialized(&arr->size, (IAllocatorFunctor*)&fn, arr->capacity, 8);
             }
-            ((void**)(arr->unk00))[idx] = created;
+            ((void**)((*(char**)&arr->data)))[idx] = created;
 
-            void* dstElem = *(void**)(arr->unk00 + offset);
+            void* dstElem = *(void**)((*(char**)&arr->data) + offset);
             Opaque_14048a990_srcElem2* srcElem2 = (Opaque_14048a990_srcElem2*)*(void**)(((Struct_14048a990_apCopy*)apCopy)->unk10 + offset);
             (*(void (**)(void*, void*, char*))(*(char**)dstElem + 0x8))(dstElem, srcElem2, apOwner);
 

@@ -19,24 +19,6 @@
 struct TESTopic;
 struct TESTopicInfo;
 namespace {
-// Struct_1405ed020_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405ed020_self {
-    long long unk00;                    // 00
-    int unk08;                          // 08
-    unsigned char _pad_C[0x4];
-    int unk10;                          // 10
-    int unk14;                          // 14
-    long long unk18;                    // 18
-    long long unk20;                    // 20
-    long long unk28;                    // 28
-    long long unk30;                    // 30
-    char unk38;                         // 38
-    char unk39;                         // 39
-    unsigned char _pad_3A[0x6];
-};
-static_assert(sizeof(Struct_1405ed020_self) == 0x40, "Struct_1405ed020_self layout");
-}
-namespace {
 // Struct_1405ed020_ownerObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ed020_ownerObj {
     void* unk00;  // 00
@@ -133,15 +115,15 @@ struct FreeGuard {
 // (+0x20/+0x28/+0x30/+0x38/+0x39); otherwise fills the defaults (flags word 1 at +0x38).
 char* DialogueResponse::Construct(TESTopic* ctx /* src: GUESS (low) */, TESTopicInfo* topicInfo /* src: GUESS (medium) */, TESObjectREFR* refr /* src: GUESS (medium) */, Struct_1403ec8a0* srcDesc /* src: GUESS (medium) */) {
     SKD_FN(1405ed020);
-    Struct_1405ed020_self* self = (Struct_1405ed020_self*)this;
+    DialogueResponse* self = (DialogueResponse*)this;
     TESForm* owner = nullptr;  // src: GUESS (medium)
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk18 = 0;
+    (*(long long*)&self->text.data) = 0;
+    (*(int*)&self->text.size) = 0;
+    (*(long long*)&self->voice.data) = 0;
     if (srcDesc) {
         BSString_Set_0d710(self, (const char*)sub_1403eccf0(srcDesc), 0);
-        self->unk10 = srcDesc->unk00;
-        self->unk14 = srcDesc->unk04;
+        (*(int*)&self->animFaceArchType) = srcDesc->unk00;
+        (*(int*)&self->percent) = srcDesc->unk04;
         Struct_1405ed020_ownerObj* ownerObj;  // src: GUESS (low)
         if (!topicInfo || !sub_1405ed570(topicInfo) || (ownerObj = (Struct_1405ed020_ownerObj*)sub_1405ed570(topicInfo), (owner = (TESForm*)((TESBoundObject*)ownerObj)->GetObjectVoiceType()) == nullptr)) {
             if (refr) {
@@ -152,18 +134,18 @@ char* DialogueResponse::Construct(TESTopic* ctx /* src: GUESS (low) */, TESTopic
         char buf[0x104];  // src: GUESS (medium)
         memset(buf, 0, sizeof(buf));
         TESResponse_GetAudioFullPath(srcDesc, buf, owner, ctx, topicInfo);
-        BSFixedString_write(&self->unk18, buf);
-        self->unk20 = (long long)srcDesc->unk30;
-        self->unk28 = (long long)srcDesc->unk38;
-        self->unk30 = (long long)srcDesc->unk18;
-        self->unk39 = (topicInfo->data.flags & 0x800) == 0;
-        self->unk38 = srcDesc->unk20;
+        BSFixedString_write(&(*(long long*)&self->voice.data), buf);
+        (*(long long*)&self->speakerIdle) = (long long)srcDesc->unk30;
+        (*(long long*)&self->listenIdle) = (long long)srcDesc->unk38;
+        (*(long long*)&self->voiceSound) = (long long)srcDesc->unk18;
+        (*(char*)&self->soundLip) = (topicInfo->data.flags & 0x800) == 0;
+        (*(char*)&self->useEmotion) = srcDesc->unk20;
     } else {
-        self->unk20 = 0;
-        self->unk28 = 0;
-        *(long long*)&self->unk10 = 0;
-        self->unk30 = 0;
-        *(unsigned short*)&self->unk38 = 1;
+        (*(long long*)&self->speakerIdle) = 0;
+        (*(long long*)&self->listenIdle) = 0;
+        *(long long*)&(*(int*)&self->animFaceArchType) = 0;
+        (*(long long*)&self->voiceSound) = 0;
+        *(unsigned short*)&(*(char*)&self->useEmotion) = 1;
     }
     return (char*)self;
 }

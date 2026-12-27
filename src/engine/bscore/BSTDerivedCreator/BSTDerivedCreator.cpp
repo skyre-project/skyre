@@ -260,6 +260,9 @@
 #include "types/IUIMessageData.h"
 #include "types/BSAudio.h"
 #include "global_names.h"  // global names
+#include "types/CombatPathingRequestAdapter.h"
+#include "types/BGSPackageDataRef.h"
+#include "types/BGSProcedureTreeSimultaneous.h"
 namespace {
 // Struct_BSTDerivedCreator_scaleformData: the fields this code uses; src: SHAPE (class not known)
 struct Struct_BSTDerivedCreator_scaleformData {
@@ -597,19 +600,6 @@ static_assert(sizeof(Struct_14083ef30_creator) == 0x18, "Struct_14083ef30_creato
 }
 
 namespace {
-// Struct_1408e4800_adapter: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408e4800_adapter {
-    unsigned char _pad_0[0x100];
-    unsigned long long unk100;          // 100
-    unsigned int unk108;                // 108
-    unsigned char _pad_10C[0x4];
-    unsigned long long unk110;          // 110
-    unsigned long long unk118;          // 118
-};
-static_assert(sizeof(Struct_1408e4800_adapter) == 0x120, "Struct_1408e4800_adapter layout");
-}
-
-namespace {
 // Struct_14098d600_stateData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14098d600_stateData {
     unsigned char _pad_0[0x18];
@@ -670,28 +660,6 @@ struct Struct_1412371b0_msg {
     long long unk10;  // 10
 };
 static_assert(sizeof(Struct_1412371b0_msg) == 0x18, "Struct_1412371b0_msg layout");
-}
-
-namespace {
-// Struct_1404541b0_pkgRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404541b0_pkgRef {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned char _pad_10[0x8];
-    char* unk18;  // 18
-};
-static_assert(sizeof(Struct_1404541b0_pkgRef) == 0x20, "Struct_1404541b0_pkgRef layout");
-}
-
-namespace {
-// Struct_14045a260_proc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14045a260_proc {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x28];
-    unsigned long long unk30;           // 30
-    signed char unk38;                  // 38
-};
-static_assert(sizeof(Struct_14045a260_proc) == 0x40, "Struct_14045a260_proc layout");
 }
 
 namespace {
@@ -2513,13 +2481,13 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_BGSPackageDataObjectList(unsi
 // sub_1404541b0  name: BSTDerivedCreator<BGSPackageDataRef,IPackageData>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<IPackageData>; the name our header has for it from CommonLib; LE: Create)
 IPackageData* BSTDerivedCreator::CreateImpl_BGSPackageDataRef() {
     SKD_FN(1404541b0);
-    Struct_1404541b0_pkgRef* pkgRef;  // src: GUESS (medium) (0x20 object returned to caller)
+    BGSPackageDataRef* pkgRef;  // src: GUESS (medium) (0x20 object returned to caller)
     try {
         char* alloc = nullptr;  // src: GUESS (medium) (raw 0x20 allocation)
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         alloc = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
-        pkgRef = (Struct_1404541b0_pkgRef*)alloc;
+        pkgRef = (BGSPackageDataRef*)alloc;
         if (alloc) {
             ((Struct_1404541b0_alloc*)alloc)->unk10 = 1;
             _ReadWriteBarrier();
@@ -2535,8 +2503,8 @@ IPackageData* BSTDerivedCreator::CreateImpl_BGSPackageDataRef() {
                 innerObj = ((char* (*)(char* rawBlock /* src: GUESS (medium) (raw block to wrap) */))PackageTarget_ctor)((char*)innerRaw);
             else
                 innerObj = 0;
-            pkgRef->unk18 = innerObj;
-            pkgRef->unk00 = BGSPackageDataRef_vftable;
+            (*(char**)&pkgRef->unk18) = innerObj;
+            (*(void**)pkgRef) = BGSPackageDataRef_vftable;
             pkgRef->unk08 = BGSPackageDataRef_vftable_IPackageData;
         } else {
             pkgRef = 0;
@@ -3497,12 +3465,12 @@ IProcedureTreeItem* BSTDerivedCreator::Create_BGSProcedureTreeSimultaneous() {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     try {
-        Struct_14045a260_proc* proc = (Struct_14045a260_proc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);  // src: GUESS (medium)
+        BGSProcedureTreeSimultaneous* proc = (BGSProcedureTreeSimultaneous*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);  // src: GUESS (medium)
         if (!proc)
             return 0;
         ((BGSProcedureTreeBranch*)proc)->Construct();  // src: GUESS (low)
-        proc->unk00 = BGSProcedureTreeSimultaneous_vftable;
-        proc->unk30 = 0;
+        (*(void**)proc) = BGSProcedureTreeSimultaneous_vftable;
+        (*(unsigned long long*)&proc->flagOverrides) = 0;
         proc->unk38 = 0;
         return (IProcedureTreeItem*)(proc);  // src: GUESS (low)
     } catch (...) {
@@ -9375,11 +9343,11 @@ BSPathingRequest* BSTDerivedCreator::Create_CombatPathingRequestAdapter() {
     BSPathingRequest* adapter = (BSPathingRequest*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x120, 0, false);  // src: GUESS (medium) (allocated object returned by MM)
     if (adapter) {
         ((PathingRequest*)adapter)->Construct_1404e3260();  // src: GUESS (low)
-        ((Struct_1408e4800_adapter*)adapter)->unk100 = 0;
-        ((Struct_1408e4800_adapter*)adapter)->unk108 = 0x7F7FFFFF;  // FLT_MAX as default float field
-        ((Struct_1408e4800_adapter*)adapter)->unk110 = 0;
+        (*(unsigned long long*)&((CombatPathingRequestAdapter*)adapter)->actorHandle) = 0;
+        ((CombatPathingRequestAdapter*)adapter)->searchRadius = 0x7F7FFFFF;  // FLT_MAX as default float field
+        (*(unsigned long long*)&((CombatPathingRequestAdapter*)adapter)->updatingPath) = 0;
         (*(void**)adapter) = CombatPathingRequestAdapter_vftable;  // vtable pointer
-        ((Struct_1408e4800_adapter*)adapter)->unk118 = 0;
+        (*(unsigned long long*)&((CombatPathingRequestAdapter*)adapter)->request) = 0;
         return adapter;  // src: GUESS (low)
     }
     return adapter;  // src: GUESS (low)

@@ -57,24 +57,12 @@ struct Struct_1408e3ed0_ctxEntry {
 static_assert(sizeof(Struct_1408e3ed0_ctxEntry) == 0x10, "Struct_1408e3ed0_ctxEntry layout");
 }
 namespace {
-// Struct_1408e3ed0_queryFlags_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408e3ed0_queryFlags::unk00; class not known)
+// Struct_1408e3ed0_queryFlags_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of CombatPathingSearchPolicyStandard::unk00; class not known)
 struct Struct_1408e3ed0_queryFlags_unk00 {
     unsigned char _pad_0[0xC8];
     unsigned char unkC8[0x8];  // C8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1408e3ed0_queryFlags_unk00) == 0xD0, "Struct_1408e3ed0_queryFlags_unk00 layout");
-}
-namespace {
-// Struct_1408e3ed0_queryFlags: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408e3ed0_queryFlags {
-    Struct_1408e3ed0_queryFlags_unk00* request;  // 00  // src: FO4_PDB (confidence: medium) (CombatPathingSearchPolicyStandard::pRequest)
-    char unk08;                                  // 08
-    char unk09;                                  // 09
-    char unk0A;                                  // 0A
-    char unk0B;                                  // 0B
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408e3ed0_queryFlags) == 0x10, "Struct_1408e3ed0_queryFlags layout");
 }
 namespace {
 // Struct_1408e3ed0_searchCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -198,7 +186,7 @@ extern "C" float DAT_1420d40c0;
 // sub_1408e3ed0: query-flag check on a table entry (early-out 0/1, else tail-dispatch to sub_1411b8e30)
 char CombatPathingSearchPolicyStandard::CanCrossEdge(void* nodeRef__p, void* searchCtx__p) {
     SKD_FN(1408e3ed0);
-    Struct_1408e3ed0_queryFlags* queryFlags /* src: GUESS (low) */ = (Struct_1408e3ed0_queryFlags*)this;
+    CombatPathingSearchPolicyStandard* queryFlags /* src: GUESS (low) */ = (CombatPathingSearchPolicyStandard*)this;
     Struct_1408e3ed0_nodeRef* nodeRef /* src: GUESS (low) */ = (Struct_1408e3ed0_nodeRef*)nodeRef__p;
     Struct_1408e3ed0_searchCtx* searchCtx /* src: GUESS (low) */ = (Struct_1408e3ed0_searchCtx*)searchCtx__p;
     int queryKind = nodeRef->unk10;  // src: GUESS (low)
@@ -230,7 +218,7 @@ char CombatPathingSearchPolicyStandard::CanCrossEdge(void* nodeRef__p, void* sea
     }
     if ((ctxEntry->unk0C & 0x1000) == 0)
         return 1;
-    Opaque_1408e3ed0_ctxFilter* ctxFilter = (Opaque_1408e3ed0_ctxFilter*)&queryFlags->request->unkC8;  // src: GUESS (low)
+    Opaque_1408e3ed0_ctxFilter* ctxFilter = (Opaque_1408e3ed0_ctxFilter*)&(*(Struct_1408e3ed0_queryFlags_unk00**)&queryFlags->request)->unkC8;  // src: GUESS (low)
     BSNavmesh* ctxObj = (BSNavmesh*)(searchCtx->navMesh);  // src: GUESS (low)
     float outScore = 0.0f;  // src: GUESS (low)
     return BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle(ctxObj, ctxIndex, ctxFilter, &outScore);

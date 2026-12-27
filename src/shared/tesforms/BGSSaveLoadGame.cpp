@@ -198,8 +198,6 @@ struct Struct_140615690_old {
 };
 static_assert(sizeof(Struct_140615690_old) == 0x30, "Struct_140615690_old layout");
 }
-namespace {
-}
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char vtbl_1417f63c0[];
 extern "C" char* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
@@ -623,18 +621,6 @@ struct Struct_1406170c0_entry {
     unsigned long long unk18;           // 18
 };
 static_assert(sizeof(Struct_1406170c0_entry) == 0x20, "Struct_1406170c0_entry layout");
-}
-namespace {
-// Struct_1406170c0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406170c0_form {
-    unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
-    unsigned char _pad_1B[0x25];
-    unsigned char unk40;  // 40
-    unsigned char _pad_41[0xE7];
-    char* unk128;  // 128
-};
-static_assert(sizeof(Struct_1406170c0_form) == 0x130, "Struct_1406170c0_form layout");
 }
 namespace {
 // Struct_1406170c0_n: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1763,7 +1749,7 @@ void BGSSaveLoadGame::CleanupExpiredData() {
                 TESForm* form = ((TESForm * (*)(unsigned key)) TESForm_GetFormByNumericID)(formId);
                 if (form && form->formType == 0x3C) {
                     detachTime = TESObjectCELL_GetDetachTime((char*)form);
-                    if ((((Struct_1406170c0_form*)form)->unk40 & 1) == 0) {
+                    if (((*(unsigned char*)&((TESObjectCELL*)form)->cellFlags) & 1) == 0) {
                         formId = *(unsigned int*)(((char*)((TESObjectCELL*)form)->worldSpace) + 0x14);
                         TESObjectCELL_GetDataXandY((char*)form, (char*)&coordX, (char*)&coordY);
                     }

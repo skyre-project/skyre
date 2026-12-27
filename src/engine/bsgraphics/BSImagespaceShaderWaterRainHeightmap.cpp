@@ -3,21 +3,8 @@
 #include "types/BSImagespaceShader.h"
 #include "types/BSImagespaceShaderWaterRainHeightmap.h"
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
-namespace {
-}
-
-namespace {
-// Struct_141506490_nameArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141506490_nameArray {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_141506490_nameArray) == 0x18, "Struct_141506490_nameArray layout");
-}
 struct PtrArr16;
 struct IAllocatorFunctor;
 extern "C" char vtbl_141b37ba8[];
@@ -54,7 +41,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // texture name slots appended to the arrays at +0x150 / +0x168, finally sub_141565200.
 BSImagespaceShaderWaterRainHeightmap* BSImagespaceShaderWaterRainHeightmap::Construct() {
     SKD_FN(141506490);
-    Struct_141506490_nameArray* nameArray = (Struct_141506490_nameArray*)&this->psConstantNames;  // src: GUESS (low)
+    clib::BSTArray<void>* nameArray = (clib::BSTArray<void>*)&this->psConstantNames;  // src: GUESS (low)
     this->Ctor(str_ISWaterRainHeightmap);
     (*(char**)this) = vtbl_141b37ba8;
     *(char**)&static_cast<NiBoneMatrixSetterI&>(*this) = vtbl_141b37c28;
@@ -63,57 +50,57 @@ BSImagespaceShaderWaterRainHeightmap* BSImagespaceShaderWaterRainHeightmap::Cons
     NiTArray_SetSize(&this->effectTextures, 2);
     this->name = str_BSISWaterRainHeightmap;
     this->originalShaderName = str_ISWaterDisplacement;
-    nameArray = (Struct_141506490_nameArray*)&this->psConstantNames;
+    nameArray = (clib::BSTArray<void>*)&this->psConstantNames;
     {
         Functor f(((char*)nameArray));  // src: GUESS (low)
-        unsigned cnt = nameArray->unk08;  // src: GUESS (low)
-        unsigned req = nameArray->unk10 + 6;  // src: GUESS (low)
+        unsigned cnt = nameArray->capacity;  // src: GUESS (low)
+        unsigned req = nameArray->size + 6;  // src: GUESS (low)
         if (cnt > req)
             req = cnt;
-        BSTArrayBase_SetAllocSize(&nameArray->unk10, &f, nameArray->unk08, req, 8);
+        BSTArrayBase_SetAllocSize(&nameArray->size, &f, nameArray->capacity, req, 8);
     }
     {
         Functor f(((char*)nameArray));  // src: GUESS (low)
-        unsigned idx = BSTArrayBase_AddUninitialized(&nameArray->unk10, &f, nameArray->unk08, 8);  // src: GUESS (low)
+        unsigned idx = BSTArrayBase_AddUninitialized(&nameArray->size, &f, nameArray->capacity, 8);  // src: GUESS (low)
         if (idx != 0xFFFFFFFFu)
-            ((char**)nameArray->unk00)[idx] = str_Time;
+            ((char**)nameArray->data)[idx] = str_Time;
     }
     {
         Functor f(((char*)nameArray));  // src: GUESS (low)
-        unsigned idx = BSTArrayBase_AddUninitialized(&nameArray->unk10, &f, nameArray->unk08, 8);  // src: GUESS (low)
+        unsigned idx = BSTArrayBase_AddUninitialized(&nameArray->size, &f, nameArray->capacity, 8);  // src: GUESS (low)
         if (idx != 0xFFFFFFFFu)
-            ((char**)nameArray->unk00)[idx] = str_BlendAmount;
+            ((char**)nameArray->data)[idx] = str_BlendAmount;
     }
     {
         Functor f(((char*)nameArray));  // src: GUESS (low)
-        unsigned idx = BSTArrayBase_AddUninitialized(&nameArray->unk10, &f, nameArray->unk08, 8);  // src: GUESS (low)
+        unsigned idx = BSTArrayBase_AddUninitialized(&nameArray->size, &f, nameArray->capacity, 8);  // src: GUESS (low)
         if (idx != 0xFFFFFFFFu)
-            ((char**)nameArray->unk00)[idx] = str_TextureOffset;
+            ((char**)nameArray->data)[idx] = str_TextureOffset;
     }
     {
         Functor f(((char*)nameArray));  // src: GUESS (low)
-        unsigned idx = BSTArrayBase_AddUninitialized(&nameArray->unk10, &f, nameArray->unk08, 8);  // src: GUESS (low)
+        unsigned idx = BSTArrayBase_AddUninitialized(&nameArray->size, &f, nameArray->capacity, 8);  // src: GUESS (low)
         if (idx != 0xFFFFFFFFu)
-            ((char**)nameArray->unk00)[idx] = str_fDamp;
+            ((char**)nameArray->data)[idx] = str_fDamp;
     }
     {
         Functor f(((char*)nameArray));  // src: GUESS (low)
-        unsigned idx = BSTArrayBase_AddUninitialized(&nameArray->unk10, &f, nameArray->unk08, 8);  // src: GUESS (low)
+        unsigned idx = BSTArrayBase_AddUninitialized(&nameArray->size, &f, nameArray->capacity, 8);  // src: GUESS (low)
         if (idx != 0xFFFFFFFFu)
-            ((char**)nameArray->unk00)[idx] = str_RainVars;
+            ((char**)nameArray->data)[idx] = str_RainVars;
     }
     {
         Functor f(((char*)nameArray));  // src: GUESS (low)
-        unsigned idx = BSTArrayBase_AddUninitialized(&nameArray->unk10, &f, nameArray->unk08, 8);  // src: GUESS (low)
+        unsigned idx = BSTArrayBase_AddUninitialized(&nameArray->size, &f, nameArray->capacity, 8);  // src: GUESS (low)
         if (idx != 0xFFFFFFFFu)
-            ((char**)nameArray->unk00)[idx] = str_WadingVars;
+            ((char**)nameArray->data)[idx] = str_WadingVars;
     }
-    nameArray = (Struct_141506490_nameArray*)&this->samplerNames;
+    nameArray = (clib::BSTArray<void>*)&this->samplerNames;
     {
         Functor f(((char*)nameArray));  // src: GUESS (low)
-        unsigned idx = BSTArrayBase_AddUninitialized(&nameArray->unk10, &f, nameArray->unk08, 8);  // src: GUESS (low)
+        unsigned idx = BSTArrayBase_AddUninitialized(&nameArray->size, &f, nameArray->capacity, 8);  // src: GUESS (low)
         if (idx != 0xFFFFFFFFu)
-            ((char**)nameArray->unk00)[idx] = str_HeightMap;
+            ((char**)nameArray->data)[idx] = str_HeightMap;
     }
     *(unsigned char*)&this->unk88 = 0x0;
     this->BSImagespaceShader::LoadShaders();

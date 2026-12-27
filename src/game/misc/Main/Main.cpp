@@ -268,18 +268,6 @@ static_assert(sizeof(Struct_140658870_DAT_143436048) == 0x20, "Struct_140658870_
 }
 
 namespace {
-// Struct_140659ea0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140659ea0_p {
-    unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    char* unk60;                        // 60
-};
-static_assert(sizeof(Struct_140659ea0_p) == 0x68, "Struct_140659ea0_p layout");
-}
-
-namespace {
 // Struct_14065c910_apRoom: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14065c910_apRoom {
     unsigned char _pad_0[0x140];
@@ -2180,12 +2168,12 @@ void Main::OnIdle_UpdatePlayer() {
             float r = VATS_GetPlayerUpdateMult(VATS_pInstance);
             ((void (*)(char*, float))((const Actor_vtbl*)vtbl)->Update)(p, r * f);
         }
-        Struct_140659ea0_p* p = (Struct_140659ea0_p*)g_pPlayer;
-        TESObjectCELL* cell = (TESObjectCELL*)p->unk60;  // src: GUESS (high) parentCell at 0x60
+        PlayerCharacter* p = (PlayerCharacter*)g_pPlayer;
+        TESObjectCELL* cell = (TESObjectCELL*)p->parentCell;  // src: GUESS (high) parentCell at 0x60
         float pos[3];  // src: GUESS (medium) player position copied from 0x54..0x5C
-        pos[0] = p->unk54;
-        pos[1] = p->unk58;
-        pos[2] = p->unk5C;
+        pos[0] = p->data.location.x;
+        pos[1] = p->data.location.y;
+        pos[2] = p->data.location.z;
         if (cell && (*(u8*)&cell->cellFlags & 1) == 0) {
             if (!cell->IsPointInCellExterior(pos)) {
                 TESWorldSpace* zone = (TESWorldSpace*)((*(u8*)&cell->cellFlags & 1) ? nullptr : (void*)cell->worldSpace);

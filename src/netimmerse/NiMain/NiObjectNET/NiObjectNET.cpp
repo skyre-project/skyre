@@ -104,19 +104,6 @@ static_assert(sizeof(Struct_140eea7b0_unk00) == 0x130, "Struct_140eea7b0_unk00 l
 }
 
 namespace {
-// Struct_140eea9a0_object: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140eea9a0_object {
-    unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    char* unk18;                        // 18
-    char* unk20;                        // 20
-    unsigned short unk28;               // 28
-    unsigned char _pad_2A[0x6];
-};
-static_assert(sizeof(Struct_140eea9a0_object) == 0x30, "Struct_140eea9a0_object layout");
-}
-
-namespace {
 // Struct_140eea9a0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eea9a0_unk00 {
     unsigned char _pad_0[0xE0];
@@ -641,7 +628,7 @@ void NiObjectNET::SaveBinary(NiStream* stream) {
 bool NiObjectNET::IsEqual(NiObject* object) {
     SKD_FN(140eea9a0);
     if (!this->NiObject::IsEqual(object)) return 0;
-    if ((long long)this->name.data != ((Struct_140eea9a0_object*)object)->unk10) return 0;
+    if ((long long)this->name.data != (*(long long*)&((NiObjectNET*)object)->name.data)) return 0;
     bool result;  // src: GUESS (medium)
     U16Arr selfSel;  // src: GUESS (low)
     U16Arr objSel;  // src: GUESS (low)
@@ -657,15 +644,15 @@ bool NiObjectNET::IsEqual(NiObject* object) {
         } while (childIdx < this->extraDataSize);
     }
     selIdx = 0;
-    if (((Struct_140eea9a0_object*)object)->unk28) {
+    if (((NiObjectNET*)object)->extraDataSize) {
         unsigned short childIdx = 0;  // src: GUESS (medium)
         do {
-            char* child = *(char**)(((Struct_140eea9a0_object*)object)->unk20 + 8ull * childIdx);  // src: GUESS (medium)
+            char* child = *(char**)((*(char**)&((NiObjectNET*)object)->extra) + 8ull * childIdx);  // src: GUESS (medium)
             if ((char)(*(VF*)(*(char**)child + 0x128))(child)) {
                 sub_140eebd60(&objSel, objSel.size, &selIdx);
             }
             selIdx = ++childIdx;
-        } while (childIdx < ((Struct_140eea9a0_object*)object)->unk28);
+        } while (childIdx < ((NiObjectNET*)object)->extraDataSize);
     }
     result = false;
     if (selfSel.size == objSel.size) {
@@ -673,7 +660,7 @@ bool NiObjectNET::IsEqual(NiObject* object) {
         bool allEqual = true;  // src: GUESS (medium)
         for (unsigned short pairIdx = 0; pairIdx < count; ++pairIdx) {  // src: GUESS (medium)
             Struct_140eea3e0_child* selfChild = (Struct_140eea3e0_child*)*(char**)((char*)this->extra + 8ull * selfSel.buf[pairIdx]);  // src: GUESS (medium)
-            Opaque_140eea9a0_objChild* objChild = (Opaque_140eea9a0_objChild*)*(char**)(((Struct_140eea9a0_object*)object)->unk20 + 8ull * objSel.buf[pairIdx]);  // src: GUESS (medium)
+            Opaque_140eea9a0_objChild* objChild = (Opaque_140eea9a0_objChild*)*(char**)((*(char**)&((NiObjectNET*)object)->extra) + 8ull * objSel.buf[pairIdx]);  // src: GUESS (medium)
             if (!(char)(*(VF*)((Struct_140eea9a0_unk00*)selfChild->unk00)->unkE0)((char*)selfChild, (char*)objChild)) {
                 allEqual = false;
                 break;
@@ -681,7 +668,7 @@ bool NiObjectNET::IsEqual(NiObject* object) {
         }
         if (allEqual) {
             NiTimeController* selfLink = this->controllers;  // src: GUESS (medium)
-            NiTimeController* objLink = (NiTimeController*)((Struct_140eea9a0_object*)object)->unk18;  // src: GUESS (medium)
+            NiTimeController* objLink = (NiTimeController*)((NiObjectNET*)object)->controllers;  // src: GUESS (medium)
             unsigned selfLen = selfLink ? NiTimeController_ItemsInList(selfLink) : 0;  // src: GUESS (medium)
             unsigned objLen = 0;  // src: GUESS (medium)
             if (objLink) objLen = NiTimeController_ItemsInList(objLink);

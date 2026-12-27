@@ -648,16 +648,6 @@ struct Struct_14021aaa0_mgr_2 {
 };
 static_assert(sizeof(Struct_14021aaa0_mgr_2) == 0x38, "Struct_14021aaa0_mgr_2 layout");
 }
-namespace {
-// Struct_14021aaa0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14021aaa0_mgr {
-    unsigned char _pad_0[0x30];
-    unsigned char unk30[0xF00];         // 30  src: SHAPE (embedded object: address only)
-    unsigned char unkF30[0x1840];       // F30  src: SHAPE (embedded object: address only)
-    unsigned char unk2770[0x8];         // 2770  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14021aaa0_mgr) == 0x2778, "Struct_14021aaa0_mgr layout");
-}
 // Opaque_14021aaa0_n: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14021aaa0_n;
 extern "C" float DAT_14331c458;
@@ -700,8 +690,6 @@ __forceinline void resetDefaults(char* n /* src: GUESS (medium) */) {
     *(int*)(n + 0x68) = g_Sun_Update_float_2;
 }
 }
-namespace {
-}
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* tbl, void** out);  // 14017ed00
 namespace {
 struct Ref {
@@ -739,8 +727,6 @@ struct Hdl {
         }
     }
 };
-}
-namespace {
 }
 // 1402e5ba0
 namespace {
@@ -2181,10 +2167,10 @@ void BipedAnim::RunBiped3DDetach(unsigned* id /* src: GUESS (medium) */, NiAVObj
 // sub_14021aaa0 -- reset the per-slot render state of all slots: for the slot found by the lookup helper (index <= 0x20) and for each of the 8 entries at +0xf30 (stride 0x78), flag the node's object (vslot 0x98 of +0x40) and call its vslot 0x170, then restore default color/transform constants.
 void BipedAnim::ClearDroppedWeapons() {
     SKD_FN(14021aaa0);
-    Struct_14021aaa0_mgr* mgr /* src: GUESS (medium) -- render manager */ = (Struct_14021aaa0_mgr*)this;
+    BipedAnim* mgr /* src: GUESS (medium) -- render manager */ = (BipedAnim*)this;
     Holder_14021aaa0 h;  // src: GUESS (medium) -- holds the looked-up object
     h.p = 0;
-    ((bool (*)(void*, void*))BSPointerHandleManagerInterface_GetSmartPointer)(&mgr->unk2770, &h.p);
+    ((bool (*)(void*, void*))BSPointerHandleManagerInterface_GetSmartPointer)(&mgr->actorRef, &h.p);
     if (h.p) {
         int idx = ((unsigned int (*)(void*))TESObjectREFR_GetRaceShieldBipedObject)(h.p);  // src: GUESS (medium) -- slot index
         if (idx != -1 && idx <= 0x20) {
@@ -2196,7 +2182,7 @@ void BipedAnim::ClearDroppedWeapons() {
             }
         }
     }
-    char** e = (char**)&mgr->unkF30;  // src: GUESS (medium) -- entry cursor
+    char** e = (char**)&mgr->objects[32].partClone;  // src: GUESS (medium) -- entry cursor
     s64 cnt = 8;  // src: GUESS (high) -- 8 entries
     do {
         if (*e) {

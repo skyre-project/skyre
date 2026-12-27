@@ -2,17 +2,7 @@
 // Response object constructor with BSTArray<uint32_t> copy
 #include <stdint.h>
 #include <new>
-
-namespace {
-// Struct_1405f2f00_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405f2f00_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405f2f00_arr) == 0x18, "Struct_1405f2f00_arr layout");
-}
+#include "types/_nested.h"
 
 namespace {
 // Struct_1405f2f00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -86,13 +76,13 @@ extern "C" char* sub_1405f2f00(Struct_1405f2f00_self* self /* src: GUESS (high) 
     self->unk28 = 0;
     self->unk30 = 0;
 
-    Struct_1405f2f00_arr* arr = (Struct_1405f2f00_arr*)&self->unk38;  // src: GUESS (medium) array block at +0x38
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&self->unk38;  // src: GUESS (medium) array block at +0x38
     BSTArrayHeapAllocator_ctor(arr);
-    BSTArrayBase_ctor(&arr->unk10);
+    BSTArrayBase_ctor(&arr->size);
 
     {
         FunctorGuard guard(((char*)arr));  // src: GUESS (medium) allocator for reset call
-        BSTArrayBase_InitialReserve(&arr->unk10, &guard.f, source->size, 4);
+        BSTArrayBase_InitialReserve(&arr->size, &guard.f, source->size, 4);
     }
 
     uint32_t count = source->size;  // src: GUESS (high) element count
@@ -104,10 +94,10 @@ extern "C" char* sub_1405f2f00(Struct_1405f2f00_self* self /* src: GUESS (high) 
                 unsigned idx;  // src: GUESS (medium) index found in array
                 {
                     FunctorGuard lookupGuard(((char*)arr));  // src: GUESS (medium) allocator for lookup
-                    idx = BSTArrayBase_AddUninitialized(&arr->unk10, &lookupGuard.f, arr->unk08, 4);
+                    idx = BSTArrayBase_AddUninitialized(&arr->size, &lookupGuard.f, arr->capacity, 4);
                 }
                 if (idx != 0xFFFFFFFFu) {  // sentinel: not found
-                    ((uint32_t*)arr->unk00)[idx] = *cursor;
+                    ((uint32_t*)arr->data)[idx] = *cursor;
                 }
                 ++cursor;
             } while (cursor != endPtr);

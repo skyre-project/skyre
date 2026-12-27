@@ -118,18 +118,6 @@ extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf 
 extern "C" void AITimer_SaveGame(float* self /* src: GUESS (low) */, BGSSaveGameBuffer* stream /* src: GUESS (low) */);  // 140736e90
 struct BGSLoadGameBuffer;
 struct TESForm;
-namespace {
-// Struct_1408dc7e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1408dc7e0_self {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x4];           // 20  src: SHAPE (embedded object: address only)
-    float unk24;                        // 24
-    unsigned char _pad_28[0x8];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1408dc7e0_self) == 0x38, "Struct_1408dc7e0_self layout");
-}
 extern "C" TESForm* BGSWorldLocation_LoadGame(void* a1, BGSLoadGameBuffer* a2);  // 1402a10c0
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
@@ -256,7 +244,7 @@ void CombatPathDestinationRefs::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS
 // sub_1408dc7e0: deserializes header fields and 8-byte element array at +0x30 from stream
 void CombatPathDestinationRefs::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408dc7e0);
-    Struct_1408dc7e0_self* self /* src: GUESS (medium) */ = (Struct_1408dc7e0_self*)this;
+    CombatPathDestinationRefs* self /* src: GUESS (medium) */ = (CombatPathDestinationRefs*)this;
     stream->LoadFormID_14017a940((unsigned*)self);
     BGSWorldLocation_LoadGame(&self->unk08, stream);
     stream->LoadDataEndian(&self->unk20, 4);

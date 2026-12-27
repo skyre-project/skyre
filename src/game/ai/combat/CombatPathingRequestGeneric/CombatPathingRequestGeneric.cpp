@@ -219,19 +219,6 @@ static_assert(sizeof(Struct_1408a48d0_this) == 0x138, "Struct_1408a48d0_this lay
 }
 
 namespace {
-// Struct_1408a4990_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408a4990_dst {
-    unsigned char _pad_0[0x118];
-    unsigned int unk118;                // 118
-    unsigned int unk11C;                // 11C
-    unsigned int unk120;                // 120
-    unsigned int unk124;                // 124
-    long long unk128;                   // 128
-};
-static_assert(sizeof(Struct_1408a4990_dst) == 0x130, "Struct_1408a4990_dst layout");
-}
-
-namespace {
 // Struct_1408a4990_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408a4990_this {
     unsigned char _pad_0[0x118];
@@ -1028,12 +1015,12 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyFle
 long long CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicyFlee(char* dst /* src: GUESS (high) */) {
     SKD_FN(1408a4990);
     this->CombatPathingRequest::CopyTo((CombatPathingRequest*)dst);
-    ((Struct_1408a4990_dst*)dst)->unk118 = this->unk118;
-    ((Struct_1408a4990_dst*)dst)->unk11C = this->unk11C;
-    ((Struct_1408a4990_dst*)dst)->unk120 = this->unk120;
-    ((Struct_1408a4990_dst*)dst)->unk124 = this->unk124;
+    ((CombatPathingRequestGeneric*)dst)->unk118 = this->unk118;
+    ((CombatPathingRequestGeneric*)dst)->unk11C = this->unk11C;
+    ((CombatPathingRequestGeneric*)dst)->unk120 = this->unk120;
+    ((CombatPathingRequestGeneric*)dst)->unk124 = this->unk124;
     long long tailQword = ((Struct_1408a4990_this*)this)->unk128;  // src: GUESS (medium) qword copied and returned
-    ((Struct_1408a4990_dst*)dst)->unk128 = tailQword;
+    (*(long long*)&((CombatPathingRequestGeneric*)dst)->unk128) = tailQword;
     _mm_storeu_ps((float*)(dst + 0x130), _mm_loadu_ps(&((Struct_1408a4990_this*)this)->unk130));
     return tailQword;  // src: GUESS (low)
 }

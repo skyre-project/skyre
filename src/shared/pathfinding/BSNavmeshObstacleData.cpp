@@ -51,20 +51,6 @@ static_assert(sizeof(Struct_1404cf4a0_this) == 0x9C, "Struct_1404cf4a0_this layo
 }
 
 namespace {
-// Struct_1411f2630_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411f2630_self_2 {
-    unsigned char _pad_0[0x64];
-    unsigned char unk64[0x8];           // 64  src: SHAPE (embedded object: address only)
-    unsigned char unk6C[0x8];           // 6C  src: SHAPE (embedded object: address only)
-    unsigned char unk74[0x8];           // 74  src: SHAPE (embedded object: address only)
-    unsigned char unk7C[0x8];           // 7C  src: SHAPE (embedded object: address only)
-    unsigned char unk84[0x8];           // 84  src: SHAPE (embedded object: address only)
-    unsigned char unk8C[0x4];           // 8C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1411f2630_self_2) == 0x90, "Struct_1411f2630_self_2 layout");
-}
-
-namespace {
 // Struct_1411f2630_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f2630_self {
     void* unk00;  // 00
@@ -120,12 +106,12 @@ BSNavmeshObstacleData* BSNavmeshObstacleData::Construct() {
         this->rigidBody = nullptr;
         this->centerX = 0;
         this->centerZ = 0;
-        *(unsigned long long*)((Struct_1411f2630_self_2*)self)->unk64 = 0;
-        *(unsigned long long*)((Struct_1411f2630_self_2*)self)->unk6C = 0;
-        *(unsigned long long*)((Struct_1411f2630_self_2*)self)->unk74 = 0;
-        *(unsigned long long*)((Struct_1411f2630_self_2*)self)->unk7C = 0;
-        *(unsigned long long*)((Struct_1411f2630_self_2*)self)->unk84 = 0;
-        *(unsigned long long*)((Struct_1411f2630_self_2*)self)->unk8C = 0;
+        *(unsigned long long*)&((BSNavmeshObstacleData*)self)->boxMinX = 0;
+        *(unsigned long long*)&((BSNavmeshObstacleData*)self)->boxMinZ = 0;
+        *(unsigned long long*)&((BSNavmeshObstacleData*)self)->boxMaxY = 0;
+        *(unsigned long long*)&((BSNavmeshObstacleData*)self)->aabbMinX = 0;
+        *(unsigned long long*)&((BSNavmeshObstacleData*)self)->aabbMinZ = 0;
+        *(unsigned long long*)&((BSNavmeshObstacleData*)self)->aabbMaxY = 0;
         this->lastUpdateTime = 0;
         this->unk98 = 0x101;
         // sub-object at +0xA0; its second member block lives at +0xB0

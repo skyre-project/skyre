@@ -48,18 +48,6 @@ struct Struct_GString_node {
 extern "C" float DAT_1420a9380;  // the setting fDisenchantSkillUse
 
 namespace {
-// Struct_140923350_msgBox_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140923350_msgBox_2 {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    long long unk20;                    // 20
-    unsigned char _pad_28[0x18];
-    void* unk40;  // 40
-};
-static_assert(sizeof(Struct_140923350_msgBox_2) == 0x48, "Struct_140923350_msgBox_2 layout");
-}
-
-namespace {
 // Struct_140926150_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140926150_target {
     unsigned char _pad_0[0x18];
@@ -621,11 +609,11 @@ bool CraftingSubMenus__EnchantConstructMenu::ProcessUserEvent(void* userEvent__p
     if (eventId == (void*)uiStrings->cancel.data && !this->exiting &&
         (this->selected.item || this->selected.soulGem || this->selected.effects.size)) {
         Struct_140923350_msgBox* msgBox = (Struct_140923350_msgBox*)new MsgBox();  // src: GUESS (medium)
-        BSString_Set_0d710((BSStr*)((Struct_140923350_msgBox_2*)msgBox)->unk10, sQuitEnchanting, 0);
-        BSTArray_AppendStringSlot(&((Struct_140923350_msgBox_2*)msgBox)->unk20, sYes);
-        BSTArray_AppendStringSlot(&((Struct_140923350_msgBox_2*)msgBox)->unk20, sNo);
+        BSString_Set_0d710((BSStr*)&((MessageBoxData*)msgBox)->bodyText, sQuitEnchanting, 0);
+        BSTArray_AppendStringSlot(&(*(long long*)&((MessageBoxData*)msgBox)->buttonText.data), sYes);
+        BSTArray_AppendStringSlot(&(*(long long*)&((MessageBoxData*)msgBox)->buttonText.data), sNo);
         ExitCallback* exitCb = new ExitCallback((char*)this);  // src: GUESS (medium)
-        BSTSmartPointer_IMessageBoxCallback_assign(&((Struct_140923350_msgBox_2*)msgBox)->unk40, exitCb);
+        BSTSmartPointer_IMessageBoxCallback_assign(&(*(void**)&((MessageBoxData*)msgBox)->callback), exitCb);
         msgBox->unk38 = 0x19;
         msgBox->unk48 = 4;
         MessageBoxMenu_QueueMessage((long long)msgBox);
@@ -637,11 +625,11 @@ bool CraftingSubMenus__EnchantConstructMenu::ProcessUserEvent(void* userEvent__p
     if (eventId == (void*)uiStrings->xButton.data && this->currentCategory) {
         if (this->selected.item && this->selected.soulGem && this->selected.effects.size) {
             Struct_140923350_msgBox* msgBox = (Struct_140923350_msgBox*)new MsgBox();  // src: GUESS (medium)
-            BSString_Set_0d710((BSStr*)((Struct_140923350_msgBox_2*)msgBox)->unk10, sEnchantItem, 0);
-            BSTArray_AppendStringSlot(&((Struct_140923350_msgBox_2*)msgBox)->unk20, sYes);
-            BSTArray_AppendStringSlot(&((Struct_140923350_msgBox_2*)msgBox)->unk20, sNo);
+            BSString_Set_0d710((BSStr*)&((MessageBoxData*)msgBox)->bodyText, sEnchantItem, 0);
+            BSTArray_AppendStringSlot(&(*(long long*)&((MessageBoxData*)msgBox)->buttonText.data), sYes);
+            BSTArray_AppendStringSlot(&(*(long long*)&((MessageBoxData*)msgBox)->buttonText.data), sNo);
             CraftCallback* craftCb = new CraftCallback((char*)this);  // src: GUESS (medium)
-            BSTSmartPointer_IMessageBoxCallback_assign(&((Struct_140923350_msgBox_2*)msgBox)->unk40, craftCb);
+            BSTSmartPointer_IMessageBoxCallback_assign(&(*(void**)&((MessageBoxData*)msgBox)->callback), craftCb);
             msgBox->unk38 = 0x19;
             msgBox->unk48 = 4;
             MessageBoxMenu_QueueMessage((long long)msgBox);

@@ -91,16 +91,6 @@ struct Struct_140462340_childD {
 };
 static_assert(sizeof(Struct_140462340_childD) == 0x30, "Struct_140462340_childD layout");
 }
-namespace {
-// Struct_140462340_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140462340_self {
-    unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char completed;            // 28  // src: FO4_PDB (confidence: medium) (BGSProcedureDialogueExecState::bCompleted)
-};
-static_assert(sizeof(Struct_140462340_self) == 0x29, "Struct_140462340_self layout");
-}
 extern "C" void Actor_EndInterruptPackage(Actor* self, char quick);  // 140687080
 
 // sub_140458cc0  name: BGSProcedureDialogueExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureDialogueExecState@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSProcedureDialogueExecState)
@@ -230,21 +220,21 @@ void BGSProcedureDialogueExecState::ProcessHigh(char*** procRef /* src: GUESS (m
 // Conditional double-release of two ref-counted children at this+0xC/+0x10 after a vtable-gated sub-call.
 void BGSProcedureDialogueExecState::ProcessLow(Struct_14045c070* ctx /* src: GUESS (low) */) {
     SKD_FN(140462340);
-    Struct_140462340_self* self /* src: GUESS (medium) */ = (Struct_140462340_self*)this;
+    BGSProcedureDialogueExecState* self /* src: GUESS (medium) */ = (BGSProcedureDialogueExecState*)this;
     Struct_14045c6b0* obj = ctx->params;  // src: GUESS (low)
     Struct_140462340_vtbl* vtbl = (Struct_140462340_vtbl*)obj->processingActor;  // src: GUESS (medium) vtable pointer
     if (vtbl->unkF8) {
         char* rawC = 0;  // src: GUESS (medium) out-param of GetSmartPointer for +0xC handle
-        sub_14018ff80(&self->unk0C, &rawC);
+        sub_14018ff80(&self->initiatingActorHandle, &rawC);
         Struct_140462340_childC* childC = (Struct_140462340_childC*)rawC;  // src: GUESS (medium)
         if (childC)
             Actor_EndInterruptPackage((Actor*)childC, 0);
         char* rawD = 0;  // src: GUESS (medium) out-param of GetSmartPointer for +0x10 handle
-        sub_14018ff80(&self->unk10, &rawD);
+        sub_14018ff80(&self->targetActorHandle, &rawD);
         Struct_140462340_childD* childD = (Struct_140462340_childD*)rawD;  // src: GUESS (medium)
         if (childD)
             Actor_EndInterruptPackage((Actor*)childD, 0);
-        self->completed = 1;
+        self->completed[0] = 1;
         BGSProcessContext_SetNodeSucceeded(ctx);
         if (childD) {
             long refsD = _InterlockedExchangeAdd((volatile long*)&childD->unk28, -1) - 1;  // src: GUESS (medium) remaining refcount

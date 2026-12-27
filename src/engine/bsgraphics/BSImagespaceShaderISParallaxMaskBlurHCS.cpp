@@ -3,18 +3,8 @@
 #include "types/BSImagespaceShader.h"
 #include "types/BSImagespaceShaderISParallaxMaskBlurHCS.h"
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
-namespace {
-// Struct_1414fee10_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414fee10_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1414fee10_arr) == 0x18, "Struct_1414fee10_arr layout");
-}
 struct PtrArr16;
 struct IAllocatorFunctor;
 extern "C" char vtbl_141b39130[];
@@ -49,7 +39,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // texture name slots appended to the arrays at +0x150 / +0x168, finally sub_141565200.
 BSImagespaceShaderISParallaxMaskBlurHCS* BSImagespaceShaderISParallaxMaskBlurHCS::Construct() {
     SKD_FN(1414fee10);
-    Struct_1414fee10_arr* arr = (Struct_1414fee10_arr*)&this->psConstantNames;  // src: GUESS (medium) -- param-name array at +0x150
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->psConstantNames;  // src: GUESS (medium) -- param-name array at +0x150
     this->Ctor(str_ISParallaxMaskBlurHCS);
     (*(void**)this) = vtbl_141b39130;
     (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = vtbl_141b391b0;
@@ -58,46 +48,46 @@ BSImagespaceShaderISParallaxMaskBlurHCS* BSImagespaceShaderISParallaxMaskBlurHCS
     NiTArray_SetSize(&this->effectTextures, 3);
     this->name = str_BSImagespaceShaderISParallaxMaskBlurHCS;
     this->originalShaderName = str_ISBlurCS;
-    arr = (Struct_1414fee10_arr*)&this->psConstantNames;
+    arr = (clib::BSTArray<void>*)&this->psConstantNames;
     {
         Functor f(((char*)arr));  // src: GUESS (low) -- allocator functor for the grow call
-        unsigned cnt = arr->unk08;  // src: GUESS (medium) -- current element count
-        unsigned req = arr->unk10 + 2;  // src: GUESS (medium) -- requested capacity
+        unsigned cnt = arr->capacity;  // src: GUESS (medium) -- current element count
+        unsigned req = arr->size + 2;  // src: GUESS (medium) -- requested capacity
         if (cnt > req)
             req = cnt;
-        BSTArrayBase_SetAllocSize(&arr->unk10, &f, arr->unk08, req, 8);
+        BSTArrayBase_SetAllocSize(&arr->size, &f, arr->capacity, req, 8);
     }
     {
         Functor f(((char*)arr));  // src: GUESS (low) -- allocator functor for the append
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) -- new slot index
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) -- new slot index
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_GOutputScreenInfos;
+            ((char**)arr->data)[idx] = str_GOutputScreenInfos;
     }
     {
         Functor f(((char*)arr));  // src: GUESS (low) -- allocator functor for the append
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) -- new slot index
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) -- new slot index
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_GDynamicResolutionRange;
+            ((char**)arr->data)[idx] = str_GDynamicResolutionRange;
     }
-    arr = (Struct_1414fee10_arr*)&this->samplerNames;  // src: GUESS (medium) -- second param-name array at +0x168
+    arr = (clib::BSTArray<void>*)&this->samplerNames;  // src: GUESS (medium) -- second param-name array at +0x168
     {
         Functor f(((char*)arr));  // src: GUESS (low) -- allocator functor for the append
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) -- new slot index
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) -- new slot index
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_Image;
+            ((char**)arr->data)[idx] = str_Image;
     }
     {
         Functor f(((char*)arr));  // src: GUESS (low) -- allocator functor for the append
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) -- new slot index
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) -- new slot index
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_Depth;
+            ((char**)arr->data)[idx] = str_Depth;
     }
-    arr = (Struct_1414fee10_arr*)&this->uavNames;  // src: GUESS (medium) -- UAV name array at +0x180
+    arr = (clib::BSTArray<void>*)&this->uavNames;  // src: GUESS (medium) -- UAV name array at +0x180
     {
         Functor f(((char*)arr));  // src: GUESS (low) -- allocator functor for the append
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) -- new slot index
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);  // src: GUESS (medium) -- new slot index
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_GOutputBuffer;
+            ((char**)arr->data)[idx] = str_GOutputBuffer;
     }
     *(unsigned short*)&this->skipsGeometrySetup = 0x101;  // skipsGeometrySetup and isComputeShader set together
     this->BSImagespaceShader::LoadShaders();

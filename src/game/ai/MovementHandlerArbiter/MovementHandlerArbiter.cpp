@@ -18,6 +18,7 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
 #include "array_element.h"
+#include "types/_nested.h"
 #include <xmmintrin.h>
 
 namespace {
@@ -27,17 +28,6 @@ struct Struct_141223b80_srcVec {
     float unk0C;                        // 0C
 };
 static_assert(sizeof(Struct_141223b80_srcVec) == 0x10, "Struct_141223b80_srcVec layout");
-}
-
-namespace {
-// Struct_141223be0_ptrArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141223be0_ptrArray {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141223be0_ptrArray) == 0x18, "Struct_141223be0_ptrArray layout");
 }
 
 // Opaque_141223960_scrapData: an object the code only passes on; src: SHAPE (class not known)
@@ -180,31 +170,6 @@ struct ArrFunctor {
 }
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 // Copies config from src into self, runs per-item virtual dispatch loop, then copies dst fields into self and returns dst[2].
-namespace {
-// Struct_141223dd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141223dd0_self {
-    unsigned char _pad_0[0x18];
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
-    unsigned int unk40;                 // 40
-    unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
-    unsigned char _pad_50[0x8];
-    unsigned int unk58;                 // 58
-    unsigned char _pad_5C[0x14];
-    void* unk70;                        // 70
-    void* unk78;                        // 78
-};
-static_assert(sizeof(Struct_141223dd0_self) == 0x80, "Struct_141223dd0_self layout");
-}
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_143350fd8;
 extern "C" char DAT_143350fd0[];
@@ -384,12 +349,12 @@ bool MovementHandlerArbiter::AddAgent(void** holder /* src: GUESS (high) */) {
     char* found = (char *)((MovementAgent*)obj)->GetPipelineStageInterface((void*)ctx);  // src: GUESS (medium) vfunc +0x18 result; class: GUESS (confidence: medium) (read, not recorded)
     if (!found)
         return false;
-    Struct_141223be0_ptrArray* ptrArray = (Struct_141223be0_ptrArray*)&this->agentsA;  // src: GUESS (medium) {data, cap, size} array at +0x48
+    clib::BSTArray<void>* ptrArray = (clib::BSTArray<void>*)&this->agentsA;  // src: GUESS (medium) {data, cap, size} array at +0x48
     ArrFunctor guard(((char*)ptrArray));  // src: GUESS (low)
-    unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)&ptrArray->unk10, &guard, ptrArray->unk08, 8);  // src: GUESS (medium) index returned by grow/append helper
+    unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)&ptrArray->size, &guard, ptrArray->capacity, 8);  // src: GUESS (medium) index returned by grow/append helper
     if (slot == 0xFFFFFFFFu)
         return false;
-    ((char**)ptrArray->unk00)[slot] = found;
+    ((char**)ptrArray->data)[slot] = found;
     return true;
 }
 
@@ -460,7 +425,7 @@ void MovementHandlerArbiter::RegisterWithController_141223900(unsigned long long
 // Copies config from src into self, runs per-item virtual dispatch loop, then copies dst fields into self and returns dst[2].
 unsigned int MovementHandlerArbiter::UpdateSmallDelta_141223dd0(unsigned int* src /* src: GUESS (medium) */, unsigned int* dst /* src: GUESS (medium) */) {
     SKD_FN(141223dd0);
-    Struct_141223dd0_self* self /* src: GUESS (medium) */ = (Struct_141223dd0_self*)this;
+    MovementHandlerArbiter* self /* src: GUESS (medium) */ = (MovementHandlerArbiter*)this;
     unsigned int index = 0;  // src: GUESS (medium)
     self->unk18 = src[0x13];
     self->unk1C = src[0x12];
@@ -469,16 +434,16 @@ unsigned int MovementHandlerArbiter::UpdateSmallDelta_141223dd0(unsigned int* sr
     unsigned int* cursor = src;  // src: GUESS (medium)
     unsigned int* out = dst;  // src: GUESS (medium)
     // Each item gets a virtual call, then is dispatched through the two handler objects at self+0x70 and self+0x78.
-    for (; index < self->unk58; index = index + 1) {
-        char* item = *(char**)((char*)self->unk48 + 8 * index);  // src: GUESS (medium)
+    for (; index < self->agentsA.size; index = index + 1) {
+        char* item = *(char**)((char*)self->agentsA.data + 8 * index);  // src: GUESS (medium)
         (*(void (**)(void*, void*))(*(char**)item + 0x10))(item, &cursor);
-        (*(void (**)(void*, void*, unsigned int*))(*(char**)(self->unk70) + 8))(
-            self->unk70,
-            *(void**)((char*)self->unk48 + 8 * index),
+        (*(void (**)(void*, void*, unsigned int*))(*(char**)(self->inDataTracker) + 8))(
+            self->inDataTracker,
+            *(void**)((char*)self->agentsA.data + 8 * index),
             cursor);
-        (*(void (**)(void*, void*, unsigned int*))(*(char**)(self->unk78) + 8))(
-            self->unk78,
-            *(void**)((char*)self->unk48 + 8 * index),
+        (*(void (**)(void*, void*, unsigned int*))(*(char**)(self->outDataTracker) + 8))(
+            self->outDataTracker,
+            *(void**)((char*)self->agentsA.data + 8 * index),
             out);
     }
     self->unk28 = dst[3];

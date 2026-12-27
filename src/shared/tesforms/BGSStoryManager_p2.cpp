@@ -90,21 +90,6 @@ static_assert(sizeof(CondParam) == 0x38, "retail ConditionCheckParams size");
 // Opaque_140534b50_value: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140534b50_value;
 namespace {
-// Struct_140534b50_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140534b50_base {
-    unsigned char _pad_0[0x10];
-    void* root;  // 10  // src: FO4_PDB (confidence: medium) (BGSStoryManager::pRoot)
-    unsigned char _pad_18[0xC];
-    int unk24;                          // 24
-    int unk28;                          // 28
-    unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
-    unsigned char _pad_38[0x8];
-    void* unk40;  // 40
-};
-static_assert(sizeof(Struct_140534b50_base) == 0x48, "Struct_140534b50_base layout");
-}
-namespace {
 // Struct_140534b50_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140534b50_cur {
     unsigned long long unk00;           // 00
@@ -131,8 +116,6 @@ struct Struct_140534d30_entry {
     void* unk10;  // 10
 };
 static_assert(sizeof(Struct_140534d30_entry) == 0x18, "Struct_140534d30_entry layout");
-}
-namespace {
 }
 extern "C" void EmptyFunction_353d0(void*, void*);
 
@@ -424,39 +407,39 @@ long long BGSStoryManager::Revert() {
 // Chained hash-table lookup + unlink of key into free-list sentinel; decrements count at +0x28.
 long long BGSStoryManager::RemoveEventNode(unsigned long long key) {
     SKD_FN(140534b50);
-    Struct_140534b50_base* self = (Struct_140534b50_base*)this;
-    Struct_140534b50_base* base = self;  // src: GUESS (medium) container object, fields at +0x10..+0x40
+    BGSStoryManager* self = (BGSStoryManager*)this;
+    BGSStoryManager* base = self;  // src: GUESS (medium) container object, fields at +0x10..+0x40
     unsigned hash;  // src: GUESS (medium) hash of key from sub_140ce25f0
     unsigned hash2;  // src: GUESS (medium) second hash of key for the unlink pass
     long long ret;  // src: GUESS (medium) return value, starts as bucket offset
     ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, key);
-    unsigned long long* buckets = (unsigned long long*)base->unk40;  // src: GUESS (medium) bucket array, 3 qwords per node
+    unsigned long long* buckets = (unsigned long long*)base->eventBranchMap.entries;  // src: GUESS (medium) bucket array, 3 qwords per node
     if (buckets) {
-        unsigned long long bucketIdx = (unsigned long long)hash & (unsigned)(base->unk24 - 1);  // src: GUESS (medium) power-of-two mask index
+        unsigned long long bucketIdx = (unsigned long long)hash & (unsigned)((*(int*)&base->eventBranchMap.capacity) - 1);  // src: GUESS (medium) power-of-two mask index
         ret = 3 * bucketIdx;
         Struct_140534b50_cur* cur = (Struct_140534b50_cur*)(buckets + 3 * bucketIdx);  // src: GUESS (medium) current chain node
         if (cur->unk10) {
             while (cur->unk00 != key) {
                 cur = (Struct_140534b50_cur*)cur->unk10;
-                if ((unsigned long long*)cur == (unsigned long long*)base->unk30)
+                if ((unsigned long long*)cur == (unsigned long long*)base->eventBranchMap.sentinel)
                     return ret;  // src: GUESS (low)
             }
             Opaque_140534b50_value* value = (Opaque_140534b50_value*)cur->unk08;  // src: GUESS (medium) payload of matched node
             if (value) {
                 ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash2, key);
-                buckets = (unsigned long long*)base->unk40;
+                buckets = (unsigned long long*)base->eventBranchMap.entries;
                 if (buckets) {
-                    Struct_140534b50_cur* cur2 = (Struct_140534b50_cur*)(buckets + 3 * ((unsigned long long)hash2 & (unsigned)(base->unk24 - 1)));  // src: GUESS (medium) node in second pass
+                    Struct_140534b50_cur* cur2 = (Struct_140534b50_cur*)(buckets + 3 * ((unsigned long long)hash2 & (unsigned)((*(int*)&base->eventBranchMap.capacity) - 1)));  // src: GUESS (medium) node in second pass
                     if (cur2->unk10) {
                         Struct_140534b50_cur* prevNode = 0;  // src: GUESS (medium) predecessor of cur2 in chain
                         while (cur2->unk00 != key) {
                             prevNode = cur2;
                             cur2 = (Struct_140534b50_cur*)cur2->unk10;
-                            if ((unsigned long long*)cur2 == (unsigned long long*)base->unk30)
-                                return BGSStoryManagerBranchNode_RemoveChild(base->root, value, 0);
+                            if ((unsigned long long*)cur2 == (unsigned long long*)base->eventBranchMap.sentinel)
+                                return BGSStoryManagerBranchNode_RemoveChild((*(void**)&base->root), value, 0);
                         }
                         Struct_140534b50_cur* nextNode = (Struct_140534b50_cur*)cur2->unk10;  // src: GUESS (medium) successor of unlinked node
-                        if ((unsigned long long*)nextNode == (unsigned long long*)base->unk30) {
+                        if ((unsigned long long*)nextNode == (unsigned long long*)base->eventBranchMap.sentinel) {
                             if (prevNode)
                                 prevNode->unk10 = (unsigned long long)nextNode;
                             cur2->unk10 = 0;
@@ -475,10 +458,10 @@ long long BGSStoryManager::RemoveEventNode(unsigned long long key) {
                             }
                             nextNode->unk10 = 0;
                         }
-                        ++base->unk28;  // bump element count at +0x28 (code increments)
+                        ++(*(int*)&base->eventBranchMap.free);  // bump element count at +0x28 (code increments)
                     }
                 }
-                return BGSStoryManagerBranchNode_RemoveChild(base->root, value, 0);
+                return BGSStoryManagerBranchNode_RemoveChild((*(void**)&base->root), value, 0);
             }
         }
     }

@@ -19,22 +19,6 @@ struct Struct_140f04740_p {
 static_assert(sizeof(Struct_140f04740_p) == 0x18, "Struct_140f04740_p layout");
 }
 
-namespace {
-// Struct_140f04740_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f04740_c {
-    unsigned char _pad_0[0x3C];
-    unsigned char unk3C[0x60];          // 3C  src: SHAPE (embedded object: address only)
-    int unk9C;                          // 9C
-    int unkA0;                          // A0
-    unsigned char _pad_A4[0x8];
-    unsigned char unkAC[0x60];          // AC  src: SHAPE (embedded object: address only)
-    int unk10C;                         // 10C
-    int unk110;                         // 110
-    unsigned char _pad_114[0x8];
-    int unk11C;  // 11C
-};
-static_assert(sizeof(Struct_140f04740_c) == 0x120, "Struct_140f04740_c layout");
-}
 extern "C" char vtbl_141a4b160[];
 extern "C" float* NiFrustum_ctor_f89f0(float* self, float left, float right, float top, float bottom, float nearZ, float farZ, bool ortho);  // 140ef89f0
 extern "C" void NiPlane_ctor_f7430(void*);  // 140ef7430
@@ -55,32 +39,32 @@ void NiCullingProcess::AppendVirtual() {
 // of 16-byte records (+0x3c, +0xac) each followed by a mask word, plus tail defaults.
 long long* NiCullingProcess::Construct_140f04740(long long owner) {
     SKD_FN(140f04740);
-    Struct_140f04740_c* c = (Struct_140f04740_c*)this;
+    NiCullingProcess* c = (NiCullingProcess*)this;
     *(char**)this = vtbl_141a4b160;
     ((NiCullingProcess*)c)->useVirtualAppend = false;
     *(long long*)&this->visibleSet = owner;
     this->camera = nullptr;
     NiFrustum_ctor_f89f0((float*)((long long*)this + 4), 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, false);
     s64 n = 6;
-    Struct_140f04740_p* p = (Struct_140f04740_p*)&c->unk3C;
+    Struct_140f04740_p* p = (Struct_140f04740_p*)&c->planes;
     s64 n2 = 6;
     do {
         NiPlane_ctor_f7430(p);
         p = (Struct_140f04740_p*)&p->unk10;
         n2 = n2 - 1;
     } while (n2 != 0);
-    c->unk9C = 0x3f;
-    p = (Struct_140f04740_p*)&c->unkAC;
-    c->unkA0 = 0x3f;
+    (*(int*)&c->planes.activePlanes) = 0x3f;
+    p = (Struct_140f04740_p*)&c->customCullPlanes;
+    (*(int*)&c->planes.basePlaneStates) = 0x3f;
     do {
         NiPlane_ctor_f7430(p);
         p = (Struct_140f04740_p*)&p->unk10;
         n = n - 1;
     } while (n != 0);
-    c->unk10C = 0x3f;
-    c->unk110 = 0x3f;
+    (*(int*)&c->customCullPlanes.activePlanes) = 0x3f;
+    (*(int*)&c->customCullPlanes.basePlaneStates) = 0x3f;
     ((NiCullingProcess*)c)->unk121 = 0;
-    c->unk11C = 1;
+    (*(int*)&c->cameraRelatedUpdates) = 1;
     return ((long long*)this);
 }
 

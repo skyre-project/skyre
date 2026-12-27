@@ -46,20 +46,6 @@ struct Struct_141064d20_a1 {
 }
 
 namespace {
-// Struct_MiddleHighProcessData_charController: the fields this code uses; src: SHAPE (6 accesses, class not known)
-struct Struct_MiddleHighProcessData_charController {
-    unsigned char _pad_0[0x22C];
-    float unk22C;  // 22C
-    unsigned char _pad_230[0x1C];
-    float unk24C;                       // 24C
-    float unk250;                       // 250
-    float unk254;                       // 254
-    unsigned char _pad_258[0xA8];
-    float unk300;  // 300
-};
-}
-
-namespace {
 // Struct_141064d20_vel: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141064d20_vel {
     unsigned char _pad_0[0x4];
@@ -1240,7 +1226,7 @@ int bhkCharacterController::Move(char* sd) {
                                 float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(l)));  // src: GUESS (medium) (length)
                                 if (len > 0.0f) {
                                     __m128 n = _mm_mul_ps(v, _mm_set1_ps(1.0f / len));  // src: GUESS (medium) (unit velocity)
-                                    if (onGround && ((c2 >> 9) & 1) && !(((Struct_MiddleHighProcessData_charController*)self)->unk300 > ((float*)self->unk110)[2])) {
+                                    if (onGround && ((c2 >> 9) & 1) && !((*(float*)&((bhkCharacterController*)self)->maxSlope) > ((float*)self->unk110)[2])) {
                                         float dd = dot3(_mm_mul_ps(_mm_loadu_ps((float*)&self->unk110), n));  // src: GUESS (low) (projection onto surface)
                                         if (!(dd > eps)) e &= ~(1u << 13);
                                     }
@@ -1274,9 +1260,9 @@ int bhkCharacterController::Move(char* sd) {
                 self->unk21C = 0xb;
             } while (steps != 0);
         }
-        if (!(0.0f >= ((Struct_MiddleHighProcessData_charController*)self)->unk22C) && ((Struct_141064d20_self_v*)self)->unk31F != 0) {
-            if ((this->flags & 0x6000000) || ne(0.0f, ((Struct_MiddleHighProcessData_charController*)self)->unk24C) || ne(0.0f, ((Struct_MiddleHighProcessData_charController*)self)->unk250)) {
-                float v = ((Struct_MiddleHighProcessData_charController*)self)->unk254;  // src: GUESS (low) (clamped value)
+        if (!(0.0f >= ((bhkCharacterController*)self)->calculatePitchTimer) && ((Struct_141064d20_self_v*)self)->unk31F != 0) {
+            if ((this->flags & 0x6000000) || ne(0.0f, ((bhkCharacterController*)self)->pitchAngle) || ne(0.0f, ((bhkCharacterController*)self)->rollAngle)) {
+                float v = ((bhkCharacterController*)self)->pitchMult;  // src: GUESS (low) (clamped value)
                 this->pitchMult = (v < 1.0f) ? v : 1.0f;
                 char* lst = (char*)this->orientationCtrl;  // src: GUESS (medium) (listener object)
                 ((void (*)(char*, char*))((const bhkICharOrientationController_vtbl*)(vt(lst)))->CalculatePitchAndRollImpl)(lst, (char*)self);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -1297,7 +1283,7 @@ int bhkCharacterController::Move(char* sd) {
                     _mm_storeu_ps((float*)&self->unkA0, _mm_setzero_ps());
                 }
             }
-            float u = ((Struct_MiddleHighProcessData_charController*)self)->unk22C;  // src: GUESS (medium) (countdown timer)
+            float u = ((bhkCharacterController*)self)->calculatePitchTimer;  // src: GUESS (medium) (countdown timer)
             if (u > 0.0f) this->calculatePitchTimer = u - dt0;
         }
         this->flags &= 0xffffefff;

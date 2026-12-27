@@ -34,6 +34,7 @@
 #include "global_names.h"  // global names
 #include "types/Struct_1409112b0.h"
 #include "types/ControlMap.h"
+#include "types/_nested.h"
 
 namespace {
 // Struct_14092ed20_evtData_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -79,18 +80,6 @@ struct Struct_14092ed20_evtData {
     unsigned long long unk10;  // 10
 };
 static_assert(sizeof(Struct_14092ed20_evtData) == 0x18, "Struct_14092ed20_evtData layout");
-}
-
-namespace {
-// Struct_14092ed20_keyArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14092ed20_keyArray {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14092ed20_keyArray) == 0x18, "Struct_14092ed20_keyArray layout");
 }
 
 // Opaque_14092ed20_heldIface: an object the code only passes on; src: SHAPE (class not known)
@@ -581,10 +570,10 @@ __int64 GiftMenu::ProcessMessage(UIMessage* a2 /* src: GUESS (medium) message pa
                 GiftMenu_UpdatePlayerInfo(this);
                 break;
             }
-            Struct_14092ed20_keyArray* keyArray = (Struct_14092ed20_keyArray*)&this->changedObjects;  // src: GUESS (medium) sorted key array
+            clib::BSTArray<void>* keyArray = (clib::BSTArray<void>*)&this->changedObjects;  // src: GUESS (medium) sorted key array
             bool found = false;
             uint32_t pos = 0xFFFFFFFF;  // src: GUESS (medium) binary search result
-            int count = keyArray->unk10;
+            int count = (*(int*)&keyArray->size);
             if (count) {
                 int lo = 0;
                 int hi = count - 1;
@@ -593,7 +582,7 @@ __int64 GiftMenu::ProcessMessage(UIMessage* a2 /* src: GUESS (medium) message pa
                 } else {
                     while (pos == 0xFFFFFFFF) {
                         int mid = lo + ((hi - lo) >> 1);
-                        uint64_t elem = ((uint64_t*)keyArray->unk00)[mid];
+                        uint64_t elem = ((uint64_t*)keyArray->data)[mid];
                         if (key > elem) {
                             lo = mid + 1;
                         } else if (key >= elem) {
@@ -625,7 +614,7 @@ __int64 GiftMenu::ProcessMessage(UIMessage* a2 /* src: GUESS (medium) message pa
                     } else {
                         while (ins == 0xFFFFFFFF) {
                             int mid = lo + ((hi - lo) >> 1);
-                            uint64_t elem = ((uint64_t*)keyArray->unk00)[mid];
+                            uint64_t elem = ((uint64_t*)keyArray->data)[mid];
                             if (key > elem) {
                                 lo = mid + 1;
                             } else if (key >= elem) {
@@ -649,8 +638,8 @@ __int64 GiftMenu::ProcessMessage(UIMessage* a2 /* src: GUESS (medium) message pa
                 void* functor[2];  // src: GUESS (low) grow-allocator callback pair
                 functor[0] = vtbl_1417e16e8;
                 functor[1] = keyArray;
-                if (BSTArrayBase_InsertUninitialized((unsigned*)&keyArray->unk10, functor, (char*)keyArray->unk00, keyArray->unk08, ins, 8))
-                    ((uint64_t*)keyArray->unk00)[ins] = key;
+                if (BSTArrayBase_InsertUninitialized((unsigned*)&(*(int*)&keyArray->size), functor, (char*)keyArray->data, keyArray->capacity, ins, 8))
+                    ((uint64_t*)keyArray->data)[ins] = key;
             }
         }
     done_case8:

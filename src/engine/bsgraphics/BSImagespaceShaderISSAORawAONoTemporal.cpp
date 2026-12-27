@@ -4,21 +4,8 @@
 #include "types/BSImagespaceShaderISSAORawAONoTemporal.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
-namespace {
-}
-
-namespace {
-// Struct_141500da0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141500da0_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_141500da0_arr) == 0x18, "Struct_141500da0_arr layout");
-}
 struct PtrArr16;
 struct IAllocatorFunctor;
 extern "C" char vtbl_141b3c268[];
@@ -60,7 +47,7 @@ extern "C" char str_141a219b4[];
 // texture name slots appended to the arrays at +0x150 / +0x168, finally sub_141565200.
 BSImagespaceShaderISSAORawAONoTemporal* BSImagespaceShaderISSAORawAONoTemporal::ctor() {
     SKD_FN(141500da0);
-    Struct_141500da0_arr* arr = (Struct_141500da0_arr*)&this->psConstantNames;  // src: GUESS (medium) (parameter-array slot at +0x150)
+    clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->psConstantNames;  // src: GUESS (medium) (parameter-array slot at +0x150)
     this->Ctor(str_ISSAORawAONoTemporal);
     (*(char**)this) = vtbl_141b3c268;
     *(char**)&static_cast<NiBoneMatrixSetterI&>(*this) = vtbl_141b3c2e8;
@@ -69,69 +56,69 @@ BSImagespaceShaderISSAORawAONoTemporal* BSImagespaceShaderISSAORawAONoTemporal::
     NiTArray_SetSize(&this->effectTextures, 6);
     this->name = str_BSImagespaceShaderISSAORawAONoTemporal;
     this->originalShaderName = str_ISSAORawAO;
-    arr = (Struct_141500da0_arr*)&this->psConstantNames;
+    arr = (clib::BSTArray<void>*)&this->psConstantNames;
     {
         Functor f(((char*)arr));
-        unsigned cnt = arr->unk08;
-        unsigned req = arr->unk10 + 4;
+        unsigned cnt = arr->capacity;
+        unsigned req = arr->size + 4;
         if (cnt > req)
             req = cnt;
-        BSTArrayBase_SetAllocSize(&arr->unk10, &f, arr->unk08, req, 8);
+        BSTArrayBase_SetAllocSize(&arr->size, &f, arr->capacity, req, 8);
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_GProjInfos;
+            ((char**)arr->data)[idx] = str_GProjInfos;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_GSSAOInfos;
+            ((char**)arr->data)[idx] = str_GSSAOInfos;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_GScreenInfos;
+            ((char**)arr->data)[idx] = str_GScreenInfos;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_GSSAOInfos2;
+            ((char**)arr->data)[idx] = str_GSSAOInfos2;
     }
-    arr = (Struct_141500da0_arr*)&this->samplerNames;  // src: GUESS (medium) (second parameter-array slot at +0x168)
+    arr = (clib::BSTArray<void>*)&this->samplerNames;  // src: GUESS (medium) (second parameter-array slot at +0x168)
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_CSZBuffer;
-    }
-    {
-        Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
-        if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_Normals;
+            ((char**)arr->data)[idx] = str_CSZBuffer;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_AccumAO;
+            ((char**)arr->data)[idx] = str_Normals;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_MotionVectors;
+            ((char**)arr->data)[idx] = str_AccumAO;
     }
     {
         Functor f(((char*)arr));
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
         if (idx != 0xFFFFFFFFu)
-            ((char**)arr->unk00)[idx] = str_CSZBufferMip0;
+            ((char**)arr->data)[idx] = str_MotionVectors;
+    }
+    {
+        Functor f(((char*)arr));
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, arr->capacity, 8);
+        if (idx != 0xFFFFFFFFu)
+            ((char**)arr->data)[idx] = str_CSZBufferMip0;
     }
     *(unsigned short*)&this->skipsGeometrySetup = 0x1;  // writes skipsGeometrySetup and isComputeShader together
     this->BSImagespaceShader::LoadShaders();

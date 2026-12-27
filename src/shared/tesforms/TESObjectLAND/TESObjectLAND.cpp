@@ -216,17 +216,6 @@ static_assert(sizeof(Struct_1402a8ff0_put_obj) == 0x10C, "Struct_1402a8ff0_put_o
 }
 
 namespace {
-// Struct_1402ad3a0_loadedData: the fields this code uses; src: SHAPE (3 accesses, class not known)
-struct Struct_1402ad3a0_loadedData {
-    unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
-    char* unk18;                        // 18
-};
-static_assert(sizeof(Struct_1402ad3a0_loadedData) == 0x20, "Struct_1402ad3a0_loadedData layout");
-}
-
-namespace {
 // Struct_1402a9170_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402a9170_entry {
     unsigned char _pad_0[0x4];
@@ -1265,9 +1254,9 @@ void TESObjectLAND::SetQuadrantFloat(float v) {
     SKD_FN(1402ad3a0);
     if (!this->loadedData) return;
     put((NiNode*)((char**)this->loadedData)[0], v);
-    put((NiNode*)((Struct_1402ad3a0_loadedData*)this->loadedData)->unk08, v);
-    put((NiNode*)((Struct_1402ad3a0_loadedData*)this->loadedData)->unk10, v);
-    put((NiNode*)((Struct_1402ad3a0_loadedData*)this->loadedData)->unk18, v);
+    put((NiNode*)((LandTextureLayerData*)this->loadedData)->unk08, v);
+    put((NiNode*)((LandTextureLayerData*)this->loadedData)->unk10, v);
+    put((NiNode*)((LandTextureLayerData*)this->loadedData)->unk18, v);
 }
 
 // sub_1402ad4b0  name: TESObjectLAND::LoadVertices  // src: COMMONLIB (CommonLibSSE-po3)

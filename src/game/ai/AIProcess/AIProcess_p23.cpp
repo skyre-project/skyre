@@ -25,6 +25,7 @@
 #include <stddef.h>
 #include "types/Struct_1406f5f90.h"
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
 namespace {
 // Struct_1406f9370_buf_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -217,18 +218,6 @@ struct Opaque_1406f9370_mgr;
 
 // Opaque_1406f9370_refObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406f9370_refObj;
-
-namespace {
-// Struct_1406f9370_arr1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1406f9370_arr1 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1406f9370_arr1) == 0x18, "Struct_1406f9370_arr1 layout");
-}
 
 namespace {
 // Struct_1406f9370_lockGuard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -546,12 +535,12 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
     a3->LoadDataEndian(&var48, 4u);
 
     unsigned arrCount1 = a3->ReadVarCount();
-    Struct_1406f9370_arr1* arr1 = (Struct_1406f9370_arr1*)&this->middleHigh->deadDetectList;
+    clib::BSTArray<void>* arr1 = (clib::BSTArray<void>*)&this->middleHigh->deadDetectList;
     bool allocOk1 = true;
     if (arrCount1) {
-        unsigned curSize = arr1->unk10;
+        unsigned curSize = arr1->size;
         if (arrCount1 != curSize) {
-            unsigned curCap = arr1->unk08;
+            unsigned curCap = arr1->capacity;
             if (arrCount1 > curCap) {
                 bool ok;
                 if (curCap == 0)
@@ -561,9 +550,9 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
                 if (!ok) {
                     allocOk1 = false;
                 } else {
-                    unsigned szNow = arr1->unk10;
+                    unsigned szNow = arr1->size;
                     unsigned diff = arrCount1 - szNow;
-                    uint32_t* dst = (uint32_t*)((char*)(arr1->unk00) + (uint64_t)szNow * 4);
+                    uint32_t* dst = (uint32_t*)((char*)(arr1->data) + (uint64_t)szNow * 4);
                     if (diff) {
                         for (unsigned j = 0; j < diff; ++j)
                             dst[j] = 0;
@@ -571,7 +560,7 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
                 }
             } else if (arrCount1 >= curSize) {
                 unsigned diff = arrCount1 - curSize;
-                uint32_t* dst = (uint32_t*)((char*)(arr1->unk00) + (uint64_t)curSize * 4);
+                uint32_t* dst = (uint32_t*)((char*)(arr1->data) + (uint64_t)curSize * 4);
                 if (diff) {
                     for (unsigned j = 0; j < diff; ++j)
                         dst[j] = 0;
@@ -580,7 +569,7 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
         }
     }
     if (allocOk1)
-        arr1->unk10 = arrCount1;
+        arr1->size = arrCount1;
 
     if (arrCount1) {
         uint64_t off = 0;

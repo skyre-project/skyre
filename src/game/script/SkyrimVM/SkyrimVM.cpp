@@ -382,29 +382,6 @@ static_assert(sizeof(Struct_1409dfa40_base_el) == 0x10, "Struct_1409dfa40_base_e
 }
 
 namespace {
-// Struct_1409d5760_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1409d5760_self_2 {
-    unsigned char _pad_0[0x694];
-    unsigned char unk694[0x18];         // 694  src: SHAPE (embedded object: address only)
-    unsigned char unk6AC[0x78];         // 6AC  src: SHAPE (embedded object: address only)
-    unsigned char unk724[0x40];         // 724  src: SHAPE (embedded object: address only)
-    unsigned char unk764[0x18];         // 764  src: SHAPE (embedded object: address only)
-    unsigned char unk77C[0x38];         // 77C  src: SHAPE (embedded object: address only)
-    unsigned char unk7B4[0x203C];       // 7B4  src: SHAPE (embedded object: address only)
-    unsigned char unk27F0[0x28];        // 27F0  src: SHAPE (embedded object: address only)
-    unsigned char unk2818[0x2018];      // 2818  src: SHAPE (embedded object: address only)
-    unsigned char unk4830[0x28];        // 4830  src: SHAPE (embedded object: address only)
-    unsigned char unk4858[0x2018];      // 4858  src: SHAPE (embedded object: address only)
-    unsigned char unk6870[0x28];        // 6870  src: SHAPE (embedded object: address only)
-    unsigned char unk6898[0x2018];      // 6898  src: SHAPE (embedded object: address only)
-    unsigned char unk88B0[0x6C];        // 88B0  src: SHAPE (embedded object: address only)
-    unsigned char unk891C[0x48];        // 891C  src: SHAPE (embedded object: address only)
-    unsigned char unk8964[0x4];         // 8964  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1409d5760_self_2) == 0x8968, "Struct_1409d5760_self_2 layout");
-}
-
-namespace {
 // Struct_1409d6580_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409d6580_this {
     unsigned char _pad_0[0x10];
@@ -2736,59 +2713,59 @@ char* SkyrimVM::Construct() {
     *(void**)v6 = vtbl_14198cae0;
     self->unk688 = 0;
     self->unk690 = 0;
-    *(uint64_t*)((Struct_1409d5760_self_2*)self)->unk694 = 0;
-    *(uint64_t*)((Struct_1409d5760_self_2*)self)->unk6AC = 0;
+    *(uint64_t*)&((SkyrimVM*)self)->currentVMTimeLock = 0;
+    *(uint64_t*)&((SkyrimVM*)self)->queuedWaitEventLock = 0;
     sub_1409ebf60((char*)&self->unk6B8, 0);
     sub_1409ebf60((char*)&self->unk6D0, 0);
     sub_1409ebf60((char*)&self->unk6E8, 0);
     self->unk700 = 0;
     BSTArrayHeapAllocator_ctor((char*)&self->unk708);
     BSTArrayBase_ctor((char*)&self->unk718);
-    *(uint64_t*)((Struct_1409d5760_self_2*)self)->unk724 = 0;
+    *(uint64_t*)&((SkyrimVM*)self)->queuedOnUpdateEventLock = 0;
     sub_1409ebfe0((char*)&self->unk730, 0);
     sub_1409ebfe0((char*)&self->unk748, 0);
     this->unk760 = 0;
-    *(uint64_t*)((Struct_1409d5760_self_2*)self)->unk764 = 0;
-    *(uint64_t*)((Struct_1409d5760_self_2*)self)->unk77C = 0;
+    *(uint64_t*)&((SkyrimVM*)self)->registeredSleepEventsLock = 0;
+    *(uint64_t*)&((SkyrimVM*)self)->registeredSleepEvents.capacity = 0;
     this->registeredSleepEvents.good = 0;
     (*(clib::BSTScatterTable*)&this->unk760).entries = g_SkyrimVM_ctor_data;
     (*(clib::BSTScatterTable*)&this->registeredSleepEvents.entries).pad00 = 0;
     self->unk7A0 = 0;
-    *(uint64_t*)((Struct_1409d5760_self_2*)self)->unk7B4 = 0;
+    *(uint64_t*)&((SkyrimVM*)self)->registeredStatsEvents.capacity = 0;
     this->registeredStatsEvents.good = 0;
     (*(clib::BSTScatterTable*)&this->registeredSleepEvents.entries).entries = g_SkyrimVM_ctor_data;
     this->registeredStatsEvents.entries = nullptr;
 
     BSTStaticFreeList* v7 = (BSTStaticFreeList*)&self->unk7D8;
     v7->Construct_1409ec060();
-    BSTCommonLLMessageQueue* v8 = (BSTCommonLLMessageQueue*)((Struct_1409d5760_self_2*)self)->unk27F0;
+    BSTCommonLLMessageQueue* v8 = (BSTCommonLLMessageQueue*)&((SkyrimVM*)self)->renderSafeFunctorQueue1;
     v8->lock = 0;
     (*(void**)v8) = vtbl_141991560;
     v8->freeList = v7;
     v8->head = 0;
     v8->tail = &v8->head;
 
-    BSTStaticFreeList* q2_pool = (BSTStaticFreeList*)((Struct_1409d5760_self_2*)self)->unk2818;
+    BSTStaticFreeList* q2_pool = (BSTStaticFreeList*)&((SkyrimVM*)self)->renderSafeFunctorPool2;
     q2_pool->Construct_1409ec060();
-    BSTCommonLLMessageQueue* q2 = (BSTCommonLLMessageQueue*)((Struct_1409d5760_self_2*)self)->unk4830;
+    BSTCommonLLMessageQueue* q2 = (BSTCommonLLMessageQueue*)&((SkyrimVM*)self)->renderSafeFunctorQueue2;
     q2->lock = 0;
     (*(void**)q2) = vtbl_141991560;
     q2->freeList = q2_pool;
     q2->head = 0;
     q2->tail = &q2->head;
 
-    BSTStaticFreeList* q3_pool = (BSTStaticFreeList*)((Struct_1409d5760_self_2*)self)->unk4858;
+    BSTStaticFreeList* q3_pool = (BSTStaticFreeList*)&((SkyrimVM*)self)->postRenderFunctorPool1;
     q3_pool->Construct_1409ec060();
-    BSTCommonLLMessageQueue* q3 = (BSTCommonLLMessageQueue*)((Struct_1409d5760_self_2*)self)->unk6870;
+    BSTCommonLLMessageQueue* q3 = (BSTCommonLLMessageQueue*)&((SkyrimVM*)self)->postRenderFunctorQueue1;
     q3->lock = 0;
     (*(void**)q3) = vtbl_141991560;
     q3->freeList = q3_pool;
     q3->head = 0;
     q3->tail = &q3->head;
 
-    BSTStaticFreeList* q4_pool = (BSTStaticFreeList*)((Struct_1409d5760_self_2*)self)->unk6898;
+    BSTStaticFreeList* q4_pool = (BSTStaticFreeList*)&((SkyrimVM*)self)->postRenderFunctorPool2;
     q4_pool->Construct_1409ec060();
-    BSTCommonLLMessageQueue* q4 = (BSTCommonLLMessageQueue*)((Struct_1409d5760_self_2*)self)->unk88B0;
+    BSTCommonLLMessageQueue* q4 = (BSTCommonLLMessageQueue*)&((SkyrimVM*)self)->postRenderFunctorQueue2;
     q4->lock = 0;
     (*(void**)q4) = vtbl_141991560;
     q4->freeList = q4_pool;
@@ -2802,14 +2779,14 @@ char* SkyrimVM::Construct() {
     this->postRenderQueueToReadFrom = q3;
     *(void**)&(*(clib::BSTScatterTable*)&this->postRenderQueueToWriteTo).pad00 = q4;
     self->unk8908 = 0;
-    *(uint64_t*)((Struct_1409d5760_self_2*)self)->unk891C = 0;
+    *(uint64_t*)&((SkyrimVM*)self)->userLogMap.capacity = 0;
     this->userLogMap.good = 0;
     (*(clib::BSTScatterTable*)&this->postRenderQueueToWriteTo).entries = g_SkyrimVM_ctor_data_3;
     this->userLogMap.entries = nullptr;
     self->unk8940 = 0;
     this->currentVMOverstressTime = 0;
     self->unk8950 = 0;
-    *(uint64_t*)((Struct_1409d5760_self_2*)self)->unk8964 = 0;
+    *(uint64_t*)&((SkyrimVM*)self)->InventoryEventFilterMap.capacity = 0;
     this->InventoryEventFilterMap.good = 0;
     (*(clib::BSTScatterTable*)&this->currentVMOverstressTime).entries = g_SkyrimVM_ctor_data_2;
     this->InventoryEventFilterMap.entries = nullptr;

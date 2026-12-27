@@ -87,18 +87,6 @@ struct Struct_140194180_spref {
 }
 
 namespace {
-// Struct_1401944d0_this: the fields this code uses; src: SHAPE (4 accesses, class not known)
-struct Struct_1401944d0_this {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x18C];
-    unsigned short unk1A0;  // 1A0
-    unsigned char _pad_1A2[0x136];
-    unsigned char unk2D8;  // 2D8
-};
-}
-
-namespace {
 // Struct_140194880_unk2D0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140194880_unk2D0 {
     unsigned char _pad_0[0x28];
@@ -895,11 +883,11 @@ void QueuedReference::QueueAnimationData(long long* owner /* src: GUESS (medium)
 
     Struct_1401944d0_modelPath* modelPath = (Struct_1401944d0_modelPath*)(((long long*)this) + 0x33);  // process BSString at +0x198  // src: GUESS (medium)
     unsigned long long pathLen;  // src: GUESS (medium)
-    if (((Struct_1401944d0_this*)((long long*)this))->unk1A0 == 0xffff) {
+    if (((QueuedReference*)((long long*)this))->animationProjectPathLength == 0xffff) {
         pathLen = -1;
         do { ++pathLen; } while (*(char*)(*(long long*)modelPath + pathLen) != 0);
     } else {
-        pathLen = ((Struct_1401944d0_this*)((long long*)this))->unk1A0;
+        pathLen = ((QueuedReference*)((long long*)this))->animationProjectPathLength;
     }
     if ((int)pathLen == 0)
         return;
@@ -908,7 +896,7 @@ void QueuedReference::QueueAnimationData(long long* owner /* src: GUESS (medium)
     ((Struct_1401944d0_collection*)collection)->unk00 = vtbl_1417ef648;
     ((Struct_1401944d0_collection*)collection)->unk08 = 0;
     ((Struct_1401944d0_collection*)collection)->unk10 = this;
-    ((Struct_1401944d0_collection*)collection)->unk18 = (((Struct_1401944d0_this*)((long long*)this))->unk10 >> 0x10) & 0xff;
+    ((Struct_1401944d0_collection*)collection)->unk18 = (((QueuedReference*)((long long*)this))->taskKey >> 0x10) & 0xff;
     ((Struct_1401944d0_collection*)collection)->unk160 = 0;
     ((Struct_1401944d0_collection*)collection)->unk168 = 0;
     ((Struct_1401944d0_collection*)collection)->unk280 = 0;
@@ -987,7 +975,7 @@ void QueuedReference::QueueAnimationData(long long* owner /* src: GUESS (medium)
             char ready = AnimationSystemUtils_QueueAnimationsForProject_466d0(((long long*)scrapArr.data)[(long long)resIdx], collection, &resource);  // src: GUESS (medium)
             if (ready != 0) {
                 ((void (*)(long long*, long long**, void*))(*(const QueuedReference_vtbl**)this)->QueueAdditionalAnimations)(((long long*)this), &resource, collection);
-                ((Struct_1401944d0_this*)((long long*)this))->unk2D8 = 1;
+                (*(unsigned char*)&((QueuedReference*)((long long*)this))->queuedAnimations) = 1;
             }
             BSFixedString_Release((clib::BSFixedString*)&resource);
             ++resIdx;

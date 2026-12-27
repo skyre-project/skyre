@@ -167,20 +167,6 @@ static_assert(sizeof(Struct_140414cf0_weatherBits) == 0x673, "Struct_140414cf0_w
 }
 
 namespace {
-// Struct_140411ec0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140411ec0_self {
-    unsigned char _pad_0[0x30];
-    unsigned char unk30[0x4];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk34[0x4];           // 34  src: SHAPE (embedded object: address only)
-    unsigned long long unk38;           // 38
-    unsigned char _pad_40[0x188];
-    unsigned int unk1C8;  // 1C8
-    unsigned char _pad_1CC[0x4];
-};
-static_assert(sizeof(Struct_140411ec0_self) == 0x1D0, "Struct_140411ec0_self layout");
-}
-
-namespace {
 // Struct_140414b00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140414b00_self {
     unsigned char _pad_0[0x108];
@@ -1240,7 +1226,7 @@ after_cleanup:
 // sub_140411ec0: Sky::Update
 void Sky::Update(float delta /* src: GUESS (medium) */) {
     SKD_FN(140411ec0);
-    Struct_140411ec0_self* self /* src: GUESS (medium) */ = (Struct_140411ec0_self*)this;
+    Sky* self /* src: GUESS (medium) */ = (Sky*)this;
     TagScope_140411ec0 tagScope(0x5D);
 
     if (!g_pPlayer->parentCell)
@@ -1270,11 +1256,11 @@ void Sky::Update(float delta /* src: GUESS (medium) */) {
 after_lookup:
     bool resetBlend = false;  // src: GUESS (low)
     unsigned int flags1DC = this->flags;  // src: GUESS (low)
-    unsigned int* idPtr = (unsigned int*)&self->unk30;  // src: GUESS (low)
+    unsigned int* idPtr = (unsigned int*)&self->currentRoom;  // src: GUESS (low)
     if ((flags1DC & 2) != 0) {
         this->previousRoom = (BSUntypedPointerHandle_16_10_hNull);
         *idPtr = resolvedId;
-        self->unk38 = 0;
+        (*(unsigned long long*)&self->lightingTransition) = 0;
     } else if ((flags1DC & 0x100) != 0) {
         this->previousRoom = resolvedId;
         *idPtr = resolvedId;
@@ -1286,7 +1272,7 @@ after_lookup:
         if (resolvedId != *idPtr && this->lightingTransition == 0.0f) {
             this->previousRoom = *idPtr;
             *idPtr = resolvedId;
-            *(unsigned int*)&self->unk38 = 0x3727C5ACu;
+            *(unsigned int*)&(*(unsigned long long*)&self->lightingTransition) = 0x3727C5ACu;
         }
         if (this->lightingTransition > 0.0f) {
             float blendTime = appTimer_2 + this->lightingTransitionTimer;  // src: GUESS (low)
@@ -1298,7 +1284,7 @@ after_lookup:
             this->lightingTransition = v13;
             if (v13 >= 1.0f) {
                 this->previousRoom = (BSUntypedPointerHandle_16_10_hNull);
-                self->unk38 = 0;
+                (*(unsigned long long*)&self->lightingTransition) = 0;
             }
         }
     }
@@ -1306,7 +1292,7 @@ after_lookup:
     long long blendA;  // src: GUESS (low)
     {
         RefGuard_140411ec0 g1;
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned int*)&self->unk34, &g1.p);
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned int*)&self->previousRoom, &g1.p);
         blendA = g1.p ? ExtraDataList_GetRoomImageSpace((long long)(g1.p + 0x70)) : 0;
     }
 
@@ -1463,7 +1449,7 @@ after_blend:
             this->flash = v55;
         }
         if (v55 < 0.0f)
-            self->unk1C8 = 0;
+            (*(unsigned int*)&self->flash) = 0;
 
         float x = this->skyColor[12].red * 0.83332998f;
         float y = this->skyColor[12].green * 0.83332998f;

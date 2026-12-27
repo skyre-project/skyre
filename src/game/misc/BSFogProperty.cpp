@@ -21,33 +21,6 @@ extern "C" float DAT_141844d48;
 struct Node;
 extern "C" void* NiObjectNET_dtor_eabc0(void* self);  // 140eeabc0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-namespace {
-// Struct_14155c300_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14155c300_self {
-    unsigned char _pad_0[0x30];
-    unsigned short unk30;  // 30
-    unsigned char _pad_32[0x2];
-    unsigned int unk34;                 // 34
-    unsigned long long unk38;           // 38
-    unsigned int unk40;                 // 40
-    unsigned char unk44[0x4];           // 44  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x4];           // 48  src: SHAPE (embedded object: address only)
-    unsigned int unk4C;                 // 4C
-    float unk50;                        // 50
-    unsigned int unk54;                 // 54
-    unsigned char _pad_58[0x8];
-    unsigned long long unk60;           // 60
-    unsigned long long unk68;           // 68
-    unsigned char _pad_70[0x8];
-    unsigned long long unk78;           // 78
-    unsigned int unk80;                 // 80
-    unsigned int unk84;                 // 84
-    unsigned int unk88;                 // 88
-    unsigned char _pad_8C[0x4];
-};
-static_assert(sizeof(Struct_14155c300_self) == 0x90, "Struct_14155c300_self layout");
-}
-
 // sub_14155c1a0  name: BSFogProperty::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 NiObject* BSFogProperty::CreateClone(NiCloningProcess* cloning /* src: GUESS (medium) */) {
     SKD_FN(14155c1a0);
@@ -105,25 +78,25 @@ NiObjectNET* BSFogProperty::Construct_14155c300() {
     NiObjectNET* self /* src: GUESS (medium) */ = (NiObjectNET*)this;
     self->Construct();
     (*(void**)self) = NiFogProperty_vftable;  // vtable at offset 0 (header union member)
-    ((Struct_14155c300_self*)self)->unk38 = 0;
-    *(unsigned long long*)&((Struct_14155c300_self*)self)->unk40 = 0;
-    *(unsigned long long*)((Struct_14155c300_self*)self)->unk48 = 0;
-    ((Struct_14155c300_self*)self)->unk34 = 0x3f800000u;
-    ((Struct_14155c300_self*)self)->unk30 = 0;
-    ((Struct_14155c300_self*)self)->unk38 = (*(unsigned long long*)&NiColor_BLACK);
-    ((Struct_14155c300_self*)self)->unk40 = (*(unsigned int*)&g_TESObjectLIGH_GenDynamic_float);
-    *(unsigned long long*)((Struct_14155c300_self*)self)->unk44 = (*(unsigned long long*)&NiColor_BLACK);
-    ((Struct_14155c300_self*)self)->unk4C = (*(unsigned int*)&g_TESObjectLIGH_GenDynamic_float);
+    (*(unsigned long long*)&((BSFogProperty*)self)->nearColor.red) = 0;
+    *(unsigned long long*)&(*(unsigned int*)&((BSFogProperty*)self)->nearColor.blue) = 0;
+    *(unsigned long long*)&((BSFogProperty*)self)->farColor.green = 0;
+    (*(unsigned int*)&((BSFogProperty*)self)->depth) = 0x3f800000u;
+    ((BSFogProperty*)self)->flags = 0;
+    (*(unsigned long long*)&((BSFogProperty*)self)->nearColor.red) = (*(unsigned long long*)&NiColor_BLACK);
+    (*(unsigned int*)&((BSFogProperty*)self)->nearColor.blue) = (*(unsigned int*)&g_TESObjectLIGH_GenDynamic_float);
+    *(unsigned long long*)&((BSFogProperty*)self)->farColor = (*(unsigned long long*)&NiColor_BLACK);
+    (*(unsigned int*)&((BSFogProperty*)self)->farColor.blue) = (*(unsigned int*)&g_TESObjectLIGH_GenDynamic_float);
     (*(void**)self) = BSFogProperty_vftable;  // second vtable set, same slot
-    NiPlane_ctor_f7430(&((Struct_14155c300_self*)self)->unk60);  // src: GUESS (low)
-    ((Struct_14155c300_self*)self)->unk78 = 0;
-    ((Struct_14155c300_self*)self)->unk80 = 0;
-    ((Struct_14155c300_self*)self)->unk50 = kFloat_163840 - (*(float*)&((Struct_14155c300_self*)self)->unk34 * kFloat_135987p2);
-    ((Struct_14155c300_self*)self)->unk54 = 0x48200000u;
-    ((Struct_14155c300_self*)self)->unk60 = 0;
-    ((Struct_14155c300_self*)self)->unk68 = 0;
-    ((Struct_14155c300_self*)self)->unk84 = 0x3f800000u;
-    ((Struct_14155c300_self*)self)->unk88 = 0x3f800000u;
+    NiPlane_ctor_f7430(&((BSFogProperty*)self)->unk60);  // src: GUESS (low)
+    ((BSFogProperty*)self)->waterColorR = 0;
+    (*(unsigned int*)&((BSFogProperty*)self)->waterColorB) = 0;
+    ((BSFogProperty*)self)->nearDistance = kFloat_163840 - (*(float*)&(*(unsigned int*)&((BSFogProperty*)self)->depth) * kFloat_135987p2);
+    (*(unsigned int*)&((BSFogProperty*)self)->farDistance) = 0x48200000u;
+    ((BSFogProperty*)self)->unk60 = 0;
+    ((BSFogProperty*)self)->unk68 = 0;
+    (*(unsigned int*)&((BSFogProperty*)self)->power) = 0x3f800000u;
+    (*(unsigned int*)&((BSFogProperty*)self)->clamp) = 0x3f800000u;
     return self;
 }
 

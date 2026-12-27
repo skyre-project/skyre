@@ -81,17 +81,6 @@ struct Struct_1407bb4b0_unk20 {
 static_assert(sizeof(Struct_1407bb4b0_unk20) == 0x10, "Struct_1407bb4b0_unk20 layout");
 }
 
-namespace {
-// Struct_1407bb690_self: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1407bb690_self {
-    unsigned char _pad_0[0x111];
-    unsigned char unk111[0x1];          // 111  src: SHAPE (embedded object: address only)
-    unsigned char unk112[0x1];          // 112  src: SHAPE (embedded object: address only)
-    unsigned char unk113[0x5];          // 113  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407bb690_self) == 0x118, "Struct_1407bb690_self layout");
-}
-
 // Opaque_1407b9ad0_arg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407b9ad0_arg3;
 
@@ -376,8 +365,6 @@ struct NiPoint3 {
 };
 }
 struct TESObjectREFR;
-namespace {
-}
 extern "C" void* DAT_143250798;
 extern "C" unsigned char FleePackage_EvaluateReferenceforGuardorFriend(TESForm* a1, Actor* a2);  // 1407bafd0
 
@@ -582,7 +569,7 @@ long long FleePackage::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */
 // sub_1407bb690: serialize-field sequence then resize/clear a dword array at this+0xe0 and emit each element.
 __int64 FleePackage::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1407bb690);
-    Struct_1407bb690_self* self /* src: GUESS (medium) */ = (Struct_1407bb690_self*)this;
+    FleePackage* self /* src: GUESS (medium) */ = (FleePackage*)this;
     __int64 ret;  // src: GUESS (medium)
     ptrdiff_t i;  // src: GUESS (medium)
     unsigned int count;  // src: GUESS (medium)
@@ -598,11 +585,11 @@ __int64 FleePackage::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: F
     // TESPackage::LoadGame, then the AIProcess fields in serialized order
     TESPackage_LoadGame(self, apLoadGameBuffer);
     apLoadGameBuffer->LoadDataEndian((unsigned int*)self + 0x44, 1u);  // BGSLoadGameBuffer::LoadDataEndian
-    apLoadGameBuffer->LoadDataEndian(self->unk111, 1u);
+    apLoadGameBuffer->LoadDataEndian(((unsigned char*)&self->combatMode), 1u);
     apLoadGameBuffer->LoadDataEndian((unsigned int*)self + 0x3E, 12u);
     apLoadGameBuffer->LoadDataEndian((unsigned int*)self + 0x41, 4u);
-    apLoadGameBuffer->LoadDataEndian(self->unk112, 1u);
-    apLoadGameBuffer->LoadDataEndian(self->unk113, 1u);
+    apLoadGameBuffer->LoadDataEndian(((unsigned char*)&self->fleeSucceeded), 1u);
+    apLoadGameBuffer->LoadDataEndian(((unsigned char*)&self->bknowstarget), 1u);
     apLoadGameBuffer->LoadDataEndian((unsigned int*)self + 0x45, 1u);
     apLoadGameBuffer->LoadFormID_14017a940((unsigned int*)self + 0x42);  // LoadGame_ReadRefHandle
     apLoadGameBuffer->LoadFormID_14017a940((unsigned int*)self + 0x43);

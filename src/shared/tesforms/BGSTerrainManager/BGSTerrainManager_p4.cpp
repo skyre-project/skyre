@@ -8,6 +8,7 @@
 #include "global_names.h"  // global names
 #include <stdint.h>
 #include "types/NiNode.h"
+#include "types/_nested.h"
 struct TESObjectCELL;
 
 namespace {
@@ -19,16 +20,6 @@ struct Struct_140516750_firstEntry {
 static_assert(sizeof(Struct_140516750_firstEntry) == 0x44, "Struct_140516750_firstEntry layout");
 }
 
-namespace {
-// Struct_140516750_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140516750_arr {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140516750_arr) == 0x18, "Struct_140516750_arr layout");
-}
 extern "C" void TESObjectCELL_GetWorldXandY(TESObjectCELL* obj, void* x, void* y);  // 1402bc6d0
 extern "C" unsigned int TESObjectCELL_GetDataXandY(TESObjectCELL* obj, void* gx, void* gy);  // 1402bc660
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int z);  // 1401b4d80
@@ -103,12 +94,12 @@ void BGSTerrainManager::RegisterCellGridEntries(TESObjectCELL* cellObj /* src: G
         } while (n);
     }
     if (!found) {
-        Struct_140516750_arr* arr = (Struct_140516750_arr*)&this->immediateUpdates;  // src: GUESS (medium) pointer array at +0x80
+        clib::BSTArray<void>* arr = (clib::BSTArray<void>*)&this->immediateUpdates;  // src: GUESS (medium) pointer array at +0x80
         ArrFunctor f;  // src: GUESS (low) functor passed to the array reserve call
         f.vt = vtbl_1417e16e8;
         f.arr = arr;
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);  // src: GUESS (medium) slot index returned by reserve
-        if (idx != 0xFFFFFFFFu) ((char**)arr->unk00)[idx] = (char*)secondEntry;
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, (*(int*)&arr->capacity), 8);  // src: GUESS (medium) slot index returned by reserve
+        if (idx != 0xFFFFFFFFu) ((char**)arr->data)[idx] = (char*)secondEntry;
         secondEntry->unk40 |= 0x1000;
     }
     _mm_lfence();

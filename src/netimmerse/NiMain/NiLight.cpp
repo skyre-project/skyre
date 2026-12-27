@@ -7,20 +7,6 @@
 #include "types/NiObject.h"
 #include "field_vcall_fixed_strings_ref.h"
 
-namespace {
-// Struct_140eece70_pDest: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140eece70_pDest {
-    unsigned char _pad_0[0x110];
-    double unk110;                      // 110
-    unsigned int unk118;                // 118
-    unsigned char unk11C[0x8];          // 11C  src: SHAPE (embedded object: address only)
-    unsigned int unk124;                // 124
-    double unk128;                      // 128
-    unsigned int unk130;                // 130
-    unsigned int unk134;                // 134
-};
-static_assert(sizeof(Struct_140eece70_pDest) == 0x138, "Struct_140eece70_pDest layout");
-}
 extern "C" long long NiColor_LoadBinary(void*, NiStream*);  // 140ef2f10
 extern "C" void NiColor_SaveBinary(void*, NiStream*);  // 140ef2fd0
 extern "C" char NiAVObject_IsEqual(NiAVObject*, NiObject*);  // 140ee0810
@@ -32,14 +18,14 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 unsigned int NiLight::CopyMembers(char* pDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140eece70);
     this->NiAVObject::CopyMembers((NiAVObject*)pDest, kCloning);
-    ((Struct_140eece70_pDest*)pDest)->unk134 = *(unsigned int*)&this->fade;
-    ((Struct_140eece70_pDest*)pDest)->unk110 = *(double*)&this->ambient.red;
-    ((Struct_140eece70_pDest*)pDest)->unk118 = *(unsigned int*)&this->ambient.blue;
-    *(double*)((Struct_140eece70_pDest*)pDest)->unk11C = *(double*)&this->diffuse.red;
-    ((Struct_140eece70_pDest*)pDest)->unk124 = *(unsigned int*)&this->diffuse.blue;
-    ((Struct_140eece70_pDest*)pDest)->unk128 = *(double*)&this->radius.x;
+    (*(unsigned int*)&((NiLight*)pDest)->fade) = *(unsigned int*)&this->fade;
+    (*(double*)&((NiLight*)pDest)->ambient.red) = *(double*)&this->ambient.red;
+    (*(unsigned int*)&((NiLight*)pDest)->ambient.blue) = *(unsigned int*)&this->ambient.blue;
+    *(double*)&((NiLight*)pDest)->diffuse = *(double*)&this->diffuse.red;
+    (*(unsigned int*)&((NiLight*)pDest)->diffuse.blue) = *(unsigned int*)&this->diffuse.blue;
+    (*(double*)&((NiLight*)pDest)->radius.x) = *(double*)&this->radius.x;
     unsigned int copied130 = *(unsigned int*)&this->radius.z;  // src: GUESS (low)
-    ((Struct_140eece70_pDest*)pDest)->unk130 = copied130;
+    (*(unsigned int*)&((NiLight*)pDest)->radius.z) = copied130;
     return copied130;  // src: GUESS (low)
 }
 

@@ -11,19 +11,6 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-namespace {
-// Struct_1406064d0_DAT_1432207b0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406064d0_DAT_1432207b0 {
-    unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
-    unsigned char _pad_3C[0x4];
-    char* unk40;                        // 40
-    unsigned int unk48;                 // 48
-    unsigned char _pad_4C[0x4];
-};
-static_assert(sizeof(Struct_1406064d0_DAT_1432207b0) == 0x50, "Struct_1406064d0_DAT_1432207b0 layout");
-}
-
 extern "C" volatile int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1418eed58[];
@@ -117,7 +104,7 @@ LABEL_25:
     }
 
 LABEL_30:
-    ((Struct_1406064d0_DAT_1432207b0*)g_ShowDownloadWaitingMessageBox_pMessageBoxData)->unk38 = 0x19;
+    (*(unsigned int*)&((MessageBoxData*)g_ShowDownloadWaitingMessageBox_pMessageBoxData)->warningType) = 0x19;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     cbObj = (IMessageBoxCallback*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
@@ -128,7 +115,7 @@ LABEL_30:
         cbObj = 0;
     }
     rec = (MessageBoxData*)g_ShowDownloadWaitingMessageBox_pMessageBoxData;
-    oldCb = (IMessageBoxCallback*)((Struct_1406064d0_DAT_1432207b0*)g_ShowDownloadWaitingMessageBox_pMessageBoxData)->unk40;
+    oldCb = (IMessageBoxCallback*)((MessageBoxData*)g_ShowDownloadWaitingMessageBox_pMessageBoxData)->callback;
     if (cbObj != oldCb) {
         // Swap the callback object, keeping refcounts balanced (+1 new, -1 old with destroy on last release).
         if (cbObj)
@@ -137,6 +124,6 @@ LABEL_30:
         if (oldCb && _InterlockedExchangeAdd((volatile long*)&oldCb->_refCount, -1) == 1)
             ((PolymorphicObject*)oldCb)->DeletingDtor(1);
     }
-    ((Struct_1406064d0_DAT_1432207b0*)g_ShowDownloadWaitingMessageBox_pMessageBoxData)->unk48 = 0xA;
+    (*(unsigned int*)&((MessageBoxData*)g_ShowDownloadWaitingMessageBox_pMessageBoxData)->menuDepth) = 0xA;
     return MessageBoxMenu_QueueMessage(g_ShowDownloadWaitingMessageBox_pMessageBoxData);
 }

@@ -92,29 +92,6 @@ static_assert(sizeof(Struct_140fe5e90_entry) == 0x70, "Struct_140fe5e90_entry la
 }
 
 namespace {
-// Struct_140fe5e90_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140fe5e90_self_2 {
-    unsigned char _pad_0[0x134];
-    unsigned char unk134[0x8];          // 134  src: SHAPE (embedded object: address only)
-    unsigned char unk13C[0x8];          // 13C  src: SHAPE (embedded object: address only)
-    unsigned char unk144[0x8];          // 144  src: SHAPE (embedded object: address only)
-    unsigned char unk14C[0x8];          // 14C  src: SHAPE (embedded object: address only)
-    unsigned char unk154[0x8];          // 154  src: SHAPE (embedded object: address only)
-    unsigned char unk15C[0x8];          // 15C  src: SHAPE (embedded object: address only)
-    unsigned char unk164[0x8];          // 164  src: SHAPE (embedded object: address only)
-    unsigned char unk16C[0x8];          // 16C  src: SHAPE (embedded object: address only)
-    unsigned char unk174[0x8];          // 174  src: SHAPE (embedded object: address only)
-    unsigned char unk17C[0x8];          // 17C  src: SHAPE (embedded object: address only)
-    unsigned char unk184[0x8];          // 184  src: SHAPE (embedded object: address only)
-    unsigned char unk18C[0x20];         // 18C  src: SHAPE (embedded object: address only)
-    unsigned char unk1AC[0x8];          // 1AC  src: SHAPE (embedded object: address only)
-    unsigned char unk1B4[0x8];          // 1B4  src: SHAPE (embedded object: address only)
-    unsigned char unk1BC[0x4];          // 1BC  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140fe5e90_self_2) == 0x1C0, "Struct_140fe5e90_self_2 layout");
-}
-
-namespace {
 // Struct_140fe6d90_fr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fe6d90_fr {
     unsigned char _pad_0[0x60];
@@ -355,31 +332,6 @@ struct Struct_140fe7790_record {
 static_assert(sizeof(Struct_140fe7790_record) == 0x64, "Struct_140fe7790_record layout");
 }
 // sub_140fe5cb0: calls sub_140fdb610(a,b), copies a+0x48..0x50 dwords to b, sets b+0x44=1
-namespace {
-// Struct_140fe5cb0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fe5cb0_dst {
-    unsigned char _pad_0[0x44];
-    unsigned char unk44;  // 44
-    unsigned char _pad_45[0x3];
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_140fe5cb0_dst) == 0x58, "Struct_140fe5cb0_dst layout");
-}
-namespace {
-// Struct_140fe5cb0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140fe5cb0_src {
-    unsigned char _pad_0[0x48];
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
-    unsigned char _pad_54[0x4];
-};
-static_assert(sizeof(Struct_140fe5cb0_src) == 0x58, "Struct_140fe5cb0_src layout");
-}
-
 // sub_140fe5aa0  name: BSOcclusionBox::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 // sub_140fe5aa0: allocate and initialise a 0x1E8-byte BSOcclusionBox-style object, copy state from a1, return it.
 BSOcclusionBox* BSOcclusionBox::CreateClone(void* cloning__p /* src: GUESS (medium) */) {
@@ -481,24 +433,24 @@ void* BSOcclusionBox::Construct_140fe5e90(int* posA /* src: GUESS (low) */, int*
         entry->unk64 = 0x3F;
         ++entry;
     } while (outer);
-    *(long long*)((Struct_140fe5e90_self_2*)self)->unk134 = 0;  // reset runtime state
-    *(long long*)((Struct_140fe5e90_self_2*)self)->unk13C = 0;
-    *(long long*)((Struct_140fe5e90_self_2*)self)->unk144 = 0;
-    *(long long*)((Struct_140fe5e90_self_2*)self)->unk14C = 0;
-    *(long long*)((Struct_140fe5e90_self_2*)self)->unk154 = 0;
-    *(long long*)((Struct_140fe5e90_self_2*)self)->unk15C = 0;
-    *(long long*)((Struct_140fe5e90_self_2*)self)->unk164 = 0;
-    *(long long*)((Struct_140fe5e90_self_2*)self)->unk16C = 0;
-    *(long long*)((Struct_140fe5e90_self_2*)self)->unk174 = 0;
-    *(long long*)((Struct_140fe5e90_self_2*)self)->unk17C = 0;
-    *(long long*)((Struct_140fe5e90_self_2*)self)->unk184 = 0;
-    *(long long*)((Struct_140fe5e90_self_2*)self)->unk18C = 0;
+    *(long long*)&((BSOcclusionBox*)self)->cachedVertices = 0;  // reset runtime state
+    *(long long*)&((BSOcclusionBox*)self)->cachedVertices[0].z = 0;
+    *(long long*)&((BSOcclusionBox*)self)->cachedVertices[1].y = 0;
+    *(long long*)&((BSOcclusionBox*)self)->cachedVertices[2].x = 0;
+    *(long long*)&((BSOcclusionBox*)self)->cachedVertices[2].z = 0;
+    *(long long*)&((BSOcclusionBox*)self)->cachedVertices[3].y = 0;
+    *(long long*)&((BSOcclusionBox*)self)->cachedVertices[4].x = 0;
+    *(long long*)&((BSOcclusionBox*)self)->cachedVertices[4].z = 0;
+    *(long long*)&((BSOcclusionBox*)self)->cachedVertices[5].y = 0;
+    *(long long*)&((BSOcclusionBox*)self)->cachedVertices[6].x = 0;
+    *(long long*)&((BSOcclusionBox*)self)->cachedVertices[6].z = 0;
+    *(long long*)&((BSOcclusionBox*)self)->cachedVertices[7].y = 0;
     self->unk40 = 0;
     self->unk198 = 0;
     self->unk1E4 = 0;
-    *(long long*)((Struct_140fe5e90_self_2*)self)->unk1AC = -1;  // -1 marks the three slots as unset
-    *(long long*)((Struct_140fe5e90_self_2*)self)->unk1B4 = -1;
-    *(long long*)((Struct_140fe5e90_self_2*)self)->unk1BC = -1;
+    *(long long*)&((BSOcclusionBox*)self)->secondaryFacePlanes = -1;  // -1 marks the three slots as unset
+    *(long long*)&((BSOcclusionBox*)self)->secondaryFacePlanes[2] = -1;
+    *(long long*)&((BSOcclusionBox*)self)->secondaryFacePlanes[4] = -1;
     return occlusion;  // src: GUESS (low)
 }
 
@@ -835,13 +787,13 @@ char BSOcclusionBox::CompletelyWithinFrustum(void* record__p) {
 // sub_140fe5cb0: calls sub_140fdb610(a,b), copies a+0x48..0x50 dwords to b, sets b+0x44=1
 unsigned int BSOcclusionBox::CopyMembers(void* dst__p) {
     SKD_FN(140fe5cb0);
-    Struct_140fe5cb0_src* src /* src: GUESS (medium) */ = (Struct_140fe5cb0_src*)this;
-    Struct_140fe5cb0_dst* dst /* src: GUESS (medium) */ = (Struct_140fe5cb0_dst*)dst__p;
+    BSOcclusionBox* src /* src: GUESS (medium) */ = (BSOcclusionBox*)this;
+    BSOcclusionBox* dst /* src: GUESS (medium) */ = (BSOcclusionBox*)dst__p;
     ((unsigned int (*)(void* a, void* b))sub_140fdb610)(src, dst);
-    dst->unk48 = src->unk48;
-    dst->unk4C = src->unk4C;
-    unsigned int value = src->unk50;  // src: GUESS (medium)
-    dst->unk50 = value;
-    dst->unk44 = 1;  // flag set after the copy
+    (*(unsigned int*)&dst->size.x) = (*(unsigned int*)&src->size.x);
+    (*(unsigned int*)&dst->size.y) = (*(unsigned int*)&src->size.y);
+    unsigned int value = (*(unsigned int*)&src->size.z);  // src: GUESS (medium)
+    (*(unsigned int*)&dst->size.z) = value;
+    (*(unsigned char*)&dst->updateFacesOrVertices) = 1;  // flag set after the copy
     return value;  // src: GUESS (low)
 }

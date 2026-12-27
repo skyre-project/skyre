@@ -6,15 +6,6 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1405d4750_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405d4750_self {
-    void* unk00;                        // 00
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405d4750_self) == 0x20, "Struct_1405d4750_self layout");
-}
 struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
@@ -58,19 +49,19 @@ int32_t StartSpellHelpers__DoneEffectGatherFunctor::Accept(ActiveEffect* obj__p)
 StartSpellHelpers__DoneEffectGatherFunctor* StartSpellHelpers__DoneEffectGatherFunctor::Destruct_1405d4750(char flags /* src: GUESS (medium) */) {
     SKD_FN(1405d4750);
     try {
-        Struct_1405d4750_self* self = (Struct_1405d4750_self*)this;  // src: GUESS (high) -- byte view of this for the raw slot addresses
+        StartSpellHelpers__DoneEffectGatherFunctor* self = (StartSpellHelpers__DoneEffectGatherFunctor*)this;  // src: GUESS (high) -- byte view of this for the raw slot addresses
         char* slot;  // src: GUESS (medium) -- points at the 0x18 field, passed to sub_140ce0ca0
         if (*(void**)&this->results) {
             BSTArrayHeapAllocator_Deallocate(&this->results);
-            slot = (char*)&self->unk18;
+            slot = (char*)&self->results.size;
             this->results.size = 0;
         } else {
-            slot = (char*)&self->unk18;
+            slot = (char*)&self->results.size;
         }
         BSTArrayBase_dtor_e0ca0(slot);
-        BSTArrayHeapAllocator_dtor(&self->unk08);
+        BSTArrayHeapAllocator_dtor(&self->results);
         // reset vptr to the teardown vtable before the optional free
-        self->unk00 = MagicTarget_ForEachActiveEffectVisitor_vftable;
+        (*(void**)self) = MagicTarget_ForEachActiveEffectVisitor_vftable;
         if ((flags & 1) != 0)
             operator_delete_sized(self, 0x20);
         return (StartSpellHelpers__DoneEffectGatherFunctor*)self;

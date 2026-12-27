@@ -226,22 +226,6 @@ struct DepthStencilDesc {
     StencilOpDesc back;
 };
 }
-namespace {
-// Struct_141008ba0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141008ba0_self {
-    unsigned char _pad_0[0x30];
-    char unk30;  // 30
-    unsigned char _pad_31[0x3];
-    char unk34;  // 34
-    unsigned char _pad_35[0x3];
-    int unk38;                          // 38
-    int unk3C;                          // 3C
-    unsigned char _pad_40[0x28];
-    int unk68;                          // 68
-    int unk6C;                          // 6C
-};
-static_assert(sizeof(Struct_141008ba0_self) == 0x70, "Struct_141008ba0_self layout");
-}
 extern "C" char DAT_1420cfbf0;
 namespace {
 // Struct_14100a3f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -910,9 +894,9 @@ void BSGraphics__Renderer::CreateDepthStencilStates() {
 // sub_141008ba0: request a new client size (w,h) when it differs from the current one at +0x68/+0x6c.
 void BSGraphics__Renderer::RequestWindowResize(int w /* src: GUESS (high) */, int h /* src: GUESS (high) */) {
     SKD_FN(141008ba0);
-    Struct_141008ba0_self* self = (Struct_141008ba0_self*)this;
+    BSGraphics__Renderer* self = (BSGraphics__Renderer*)this;
     // Store the pending size only when it differs from the current size, under either flag condition.
-    if ((!g_BSGraphics_Renderer_flag && (w != self->unk68 || h != self->unk6C)) || (!self->unk30 && (w != self->unk68 || h != self->unk6C))) {
+    if ((!g_BSGraphics_Renderer_flag && (w != self->unk68 || h != self->unk6C)) || (!self->appFullScreen && (w != self->unk68 || h != self->unk6C))) {
         self->unk34 = 1;
         self->unk38 = w;
         self->unk3C = h;

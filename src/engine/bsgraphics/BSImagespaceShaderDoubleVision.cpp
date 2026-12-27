@@ -3,28 +3,8 @@
 #include "types/BSImagespaceShader.h"
 #include "types/BSImagespaceShaderDoubleVision.h"
 #include "global_names.h"  // global names
+#include "types/_nested.h"
 
-namespace {
-// Struct_1414f9260_listA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414f9260_listA {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1414f9260_listA) == 0x18, "Struct_1414f9260_listA layout");
-}
-
-namespace {
-// Struct_1414f9260_listB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1414f9260_listB {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1414f9260_listB) == 0x18, "Struct_1414f9260_listB layout");
-}
 extern "C" char DAT_141b356a8[];
 extern "C" char DAT_141b35728[];
 extern "C" char DAT_141b35740[];
@@ -60,40 +40,40 @@ BSImagespaceShaderDoubleVision* BSImagespaceShaderDoubleVision::Construct() {
         // first sub-object: array capacity is max(a, b + 2)
         unsigned countA = this->psConstantNames.capacity;  // src: GUESS (low)
         unsigned capA = this->psConstantNames.size + 2;  // src: GUESS (low)
-        Struct_1414f9260_listA* listA = (Struct_1414f9260_listA*)&this->psConstantNames;  // src: GUESS (low)
+        clib::BSTArray<void>* listA = (clib::BSTArray<void>*)&this->psConstantNames;  // src: GUESS (low)
         if (countA > capA)
             capA = countA;
 
         void* allocArgs[2];  // src: GUESS (medium)
         allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocArgs[1] = listA;
-        BSTArrayBase_SetAllocSize(&listA->unk10, allocArgs, listA->unk08, capA, 8);
+        BSTArrayBase_SetAllocSize(&listA->size, allocArgs, listA->capacity, capA, 8);
 
         allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocArgs[1] = listA;
-        unsigned idxA = BSTArrayBase_AddUninitialized(&listA->unk10, allocArgs, listA->unk08, 8);  // src: GUESS (low)
+        unsigned idxA = BSTArrayBase_AddUninitialized(&listA->size, allocArgs, listA->capacity, 8);  // src: GUESS (low)
         if (idxA != 0xFFFFFFFFu)
-            ((void**)listA->unk00)[idxA] = str_blurParams;
+            ((void**)listA->data)[idxA] = str_blurParams;
 
         allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocArgs[1] = listA;
-        unsigned idxB = BSTArrayBase_AddUninitialized(&listA->unk10, allocArgs, listA->unk08, 8);  // src: GUESS (low)
+        unsigned idxB = BSTArrayBase_AddUninitialized(&listA->size, allocArgs, listA->capacity, 8);  // src: GUESS (low)
         if (idxB != 0xFFFFFFFFu)
-            ((void**)listA->unk00)[idxB] = str_doubleVisParams;
+            ((void**)listA->data)[idxB] = str_doubleVisParams;
 
         // second sub-object at +0x168
-        Struct_1414f9260_listB* listB = (Struct_1414f9260_listB*)&this->samplerNames;  // src: GUESS (low)
+        clib::BSTArray<void>* listB = (clib::BSTArray<void>*)&this->samplerNames;  // src: GUESS (low)
         allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocArgs[1] = listB;
-        unsigned idxC = BSTArrayBase_AddUninitialized(&listB->unk10, allocArgs, listB->unk08, 8);  // src: GUESS (low)
+        unsigned idxC = BSTArrayBase_AddUninitialized(&listB->size, allocArgs, listB->capacity, 8);  // src: GUESS (low)
         if (idxC != 0xFFFFFFFFu)
-            ((void**)listB->unk00)[idxC] = str_Src0;
+            ((void**)listB->data)[idxC] = str_Src0;
 
         allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocArgs[1] = listB;
-        unsigned idxD = BSTArrayBase_AddUninitialized(&listB->unk10, allocArgs, listB->unk08, 8);  // src: GUESS (low)
+        unsigned idxD = BSTArrayBase_AddUninitialized(&listB->size, allocArgs, listB->capacity, 8);  // src: GUESS (low)
         if (idxD != 0xFFFFFFFFu)
-            ((void**)listB->unk00)[idxD] = str_Src1;
+            ((void**)listB->data)[idxD] = str_Src1;
 
         this->BSImagespaceShader::LoadShaders();
     } catch (...) {

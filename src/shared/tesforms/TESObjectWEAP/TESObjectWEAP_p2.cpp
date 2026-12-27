@@ -28,6 +28,7 @@
 #include <math.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
+#include "types/VATS.h"
 
 namespace {
 // Struct_refAddRef_a0_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -72,20 +73,6 @@ struct Struct_14028c450_DAT_14219e5c0 {
     int unk160;  // 160
 };
 static_assert(sizeof(Struct_14028c450_DAT_14219e5c0) == 0x164, "Struct_14028c450_DAT_14219e5c0 layout");
-}
-
-namespace {
-// Struct_14028c450_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14028c450_DAT_1431a5720 {
-    unsigned char _pad_0[0x20];
-    int unk20;  // 20
-    unsigned char _pad_24[0x24];
-    void* unk48;  // 48
-    unsigned char _pad_50[0x58];
-    char* unkA8;                        // A8
-    char* unkB0;                        // B0
-};
-static_assert(sizeof(Struct_14028c450_DAT_1431a5720) == 0xB8, "Struct_14028c450_DAT_1431a5720 layout");
 }
 
 namespace {
@@ -817,7 +804,7 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
     unsigned char perShot = this->weaponData.rangedData ? ((Struct_14028c450_weaponData_rangedData*)this->weaponData.rangedData)->unk18 : g_BGSProjectile_GetPreCloneCount_flag;  // src: GUESS (low)
     int fired = 0;  // src: GUESS (medium)
     Struct_14032f6c0* vats = nullptr;  // src: GUESS (medium)
-    if (((Struct_14028c450_DAT_1431a5720*)VATS_pInstance)->unk20 == 4 && ((char*)actor) == ((Struct_14028c450_DAT_1431a5720*)VATS_pInstance)->unkA8) vats = (Struct_14032f6c0*)VATS_GetFirstQueuedCommand(VATS_pInstance);  // retail 0x14028cd41: rcx = DAT_1431a5720
+    if ((*(int*)&((VATS*)VATS_pInstance)->mode) == 4 && ((char*)actor) == (*(char**)&((VATS*)VATS_pInstance)->attacker)) vats = (Struct_14032f6c0*)VATS_GetFirstQueuedCommand(VATS_pInstance);  // retail 0x14028cd41: rcx = DAT_1431a5720
     bool alwaysHit = false;  // src: GUESS (medium)
     bool noDamage = false;  // src: GUESS (medium)
     if (ai && !actor->IsInActiveCombat()) {
@@ -832,7 +819,7 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
     RefPtr target;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h, &target);
     RefPtr desired;  // src: GUESS (medium)
-    if (vats && actor && ((char*)actor) == ((Struct_14028c450_DAT_1431a5720*)VATS_pInstance)->unkB0) {
+    if (vats && actor && ((char*)actor) == (*(char**)&((VATS*)VATS_pInstance)->stranger)) {
         alwaysHit = true;
         {
             RefPtr t;  // src: GUESS (low)
@@ -933,7 +920,7 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
                     proj.assign(nullptr);
                 }
                 if (vats && (vats->unk08 || vats->unk09) && ActionPoints_IsAttackAction(vats->unk00) && !vatsFree &&
-                    (!(this->weaponData.flags & 2) || !((Struct_14028c450_DAT_1431a5720*)VATS_pInstance)->unk48))
+                    (!(this->weaponData.flags & 2) || !(*(void**)&((VATS*)VATS_pInstance)->firstProjectile)))
                     VATS_SetFirstProjectile(VATS_pInstance, proj.p);
                 if (!first) ((Struct_14028c450_p_3*)proj.p)->unk148 = nullptr;
                 first = false;

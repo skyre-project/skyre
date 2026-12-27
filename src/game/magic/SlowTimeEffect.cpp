@@ -46,18 +46,6 @@ struct Struct_1405e2500_threadCtx {
 };
 static_assert(sizeof(Struct_1405e2500_threadCtx) == 0x76C, "Struct_1405e2500_threadCtx layout");
 }
-namespace {
-// Struct_1405e2500_effect: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405e2500_effect {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x98];
-    int unkA0;  // A0
-    unsigned char _pad_A4[0x4];
-    int unkA8;  // A8
-    unsigned char _pad_AC[0x4];
-};
-static_assert(sizeof(Struct_1405e2500_effect) == 0xB0, "Struct_1405e2500_effect layout");
-}
 // Opaque_1405e2500_initA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405e2500_initA;
 // Opaque_1405e2500_initB: an object the code only passes on; src: SHAPE (class not known)
@@ -167,13 +155,13 @@ SlowTimeEffect* SlowTimeEffect::Instantiate_1405e2500(void* initA__p, void* init
     TagScope g((volatile int*)&threadCtx->unk768);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Struct_1405e2500_effect* effect = (Struct_1405e2500_effect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, false);  // src: GUESS (medium) newly allocated 0xB0 object
+    SlowTimeEffect* effect = (SlowTimeEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, false);  // src: GUESS (medium) newly allocated 0xB0 object
     if (effect) {
         ScriptEffect_ctor(effect, initA, initB, initC);  // src: GUESS (low)
-        effect->unk00 = SlowTimeEffect_vftable;
-        effect->unkA0 = -1;
+        (*(void**)effect) = SlowTimeEffect_vftable;
+        (*(int*)&effect->activeSound.soundID) = -1;
         ((char*)effect)[0xA4] = 0;
-        effect->unkA8 = 0;
+        (*(int*)&effect->activeSound.state) = 0;
         return (SlowTimeEffect*)effect;  // src: GUESS (low)
     }
     return nullptr;

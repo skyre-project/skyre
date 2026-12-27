@@ -1,33 +1,9 @@
 // name: ResetToDefaults  // src: GUESS (confidence: low) (writes 1.0f, 0xFFFFFF and zero defaults across a 0x1A0-byte struct; owner class unknown)
 // sub_14026ab40: initializes default fields of a 0x1A0-byte structure
 #include "types/Struct_14026ab00.h"
+#include "types/_nested.h"
 #include <stdint.h>
 #include <intrin.h>
-
-namespace {
-// Struct_14026ab40_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14026ab40_self_2 {
-    unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unk14[0x8];           // 14  src: SHAPE (embedded object: address only)
-    unsigned char unk1C[0x18];          // 1C  src: SHAPE (embedded object: address only)
-    unsigned char unk34[0x8];           // 34  src: SHAPE (embedded object: address only)
-    unsigned char unk3C[0x8];           // 3C  src: SHAPE (embedded object: address only)
-    unsigned char unk44[0x40];          // 44  src: SHAPE (embedded object: address only)
-    unsigned char unk84[0x8];           // 84  src: SHAPE (embedded object: address only)
-    unsigned char unk8C[0x50];          // 8C  src: SHAPE (embedded object: address only)
-    unsigned char unkDC[0x8];           // DC  src: SHAPE (embedded object: address only)
-    unsigned char unkE4[0x8];           // E4  src: SHAPE (embedded object: address only)
-    unsigned char unkEC[0x70];          // EC  src: SHAPE (embedded object: address only)
-    unsigned char unk15C[0x10];         // 15C  src: SHAPE (embedded object: address only)
-    unsigned char unk16C[0x8];          // 16C  src: SHAPE (embedded object: address only)
-    unsigned char unk174[0x8];          // 174  src: SHAPE (embedded object: address only)
-    unsigned char unk17C[0x8];          // 17C  src: SHAPE (embedded object: address only)
-    unsigned char unk184[0x8];          // 184  src: SHAPE (embedded object: address only)
-    unsigned char unk18C[0x4];          // 18C  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14026ab40_self_2) == 0x190, "Struct_14026ab40_self_2 layout");
-}
 
 namespace {
 // Struct_14026ab40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -104,26 +80,26 @@ extern "C" void sub_14026ab40(Struct_14026ab00* self /* src: GUESS (medium) */) 
     self->unk148 = 0;
     self->unk04 = 5;
     self->unk08 = 1;
-    *(uint64_t*)((Struct_14026ab40_self_2*)self)->unk0C = 3;
+    *(uint64_t*)&((clib::EffectShaderData*)self)->membraneShaderZTestFunction = 3;
     self->unk158 = 0x3F800000;
     self->unk154 = 0x3F800000;
     self->unk150 = 0x3F800000;
-    *(uint64_t*)((Struct_14026ab40_self_2*)self)->unk15C = 0;
+    *(uint64_t*)&((clib::EffectShaderData*)self)->fillTextureEffectColorKeyScaleTimeColorKey1Time = 0;
     self->unk164 = 0;
     _ReadWriteBarrier();
-    *(uint64_t*)((Struct_14026ab40_self_2*)self)->unk14 = 0;
+    *(uint64_t*)&((clib::EffectShaderData*)self)->fillTextureEffectAlphaFadeInTime = 0;
     _ReadWriteBarrier();
-    *(uint64_t*)((Struct_14026ab40_self_2*)self)->unk1C = 0;
+    *(uint64_t*)&((clib::EffectShaderData*)self)->fillTextureEffectAlphaFadeOutTime = 0;
     _ReadWriteBarrier();
     self->unk24 = 0;
     self->unk28 = 0x3F800000;
     self->unk30 = 0;
     self->unk194 = 0x3F800000;
     self->unk198 = 0x3F800000;
-    *(uint64_t*)((Struct_14026ab40_self_2*)self)->unk34 = 0x3F800000;
-    *(uint64_t*)((Struct_14026ab40_self_2*)self)->unk3C = 0;
+    *(uint64_t*)&((clib::EffectShaderData*)self)->edgeEffectFallOff = 0x3F800000;
+    *(uint64_t*)&((clib::EffectShaderData*)self)->edgeEffectAlphaFadeInTime = 0;
     _ReadWriteBarrier();
-    *(uint64_t*)((Struct_14026ab40_self_2*)self)->unk44 = 0;
+    *(uint64_t*)&((clib::EffectShaderData*)self)->edgeEffectAlphaFadeOutTime = 0;
     _ReadWriteBarrier();
     self->unk4C = 0;
     self->unk50 = 0x3F800000;
@@ -139,9 +115,9 @@ extern "C" void sub_14026ab40(Struct_14026ab00* self /* src: GUESS (medium) */) 
     self->unk78 = 0;
     self->unk7C = 0x3F800000;
     self->unk80 = 0x3F800000;
-    *(uint64_t*)((Struct_14026ab40_self_2*)self)->unk84 = 0x3F800000;
-    *(uint64_t*)((Struct_14026ab40_self_2*)self)->unk16C = 0;
-    *(uint64_t*)((Struct_14026ab40_self_2*)self)->unk8C = 0;
+    *(uint64_t*)&((clib::EffectShaderData*)self)->particleShaderParticleLifetime = 0x3F800000;
+    *(uint64_t*)&((clib::EffectShaderData*)self)->birthPositionOffset = 0;
+    *(uint64_t*)&((clib::EffectShaderData*)self)->particleShaderInitialSpeedAlongNormal = 0;
     _ReadWriteBarrier();
     *(uint64_t*)&self->unk94 = 0;
     _ReadWriteBarrier();
@@ -159,18 +135,18 @@ extern "C" void sub_14026ab40(Struct_14026ab00* self /* src: GUESS (medium) */) 
     self->unkCC = 0x3F800000;
     self->unkD0 = 0x3F800000;
     self->unkD8 = 0x3F000000;
-    *(uint64_t*)((Struct_14026ab40_self_2*)self)->unkDC = 0x3F800000;
-    *(uint64_t*)((Struct_14026ab40_self_2*)self)->unkE4 = 0;
+    *(uint64_t*)&((clib::EffectShaderData*)self)->colorKey3ColorKeyTime = 0x3F800000;
+    *(uint64_t*)&((clib::EffectShaderData*)self)->particleShaderInitialRotation = 0;
     _ReadWriteBarrier();
-    *(uint64_t*)((Struct_14026ab40_self_2*)self)->unkEC = 0;
+    *(uint64_t*)&((clib::EffectShaderData*)self)->particleShaderRotationSpeed = 0;
     _ReadWriteBarrier();
-    *(uint64_t*)((Struct_14026ab40_self_2*)self)->unk174 = 0;
+    *(uint64_t*)&((clib::EffectShaderData*)self)->particleShaderAnimatedStartFrame = 0;
     _ReadWriteBarrier();
-    *(uint64_t*)((Struct_14026ab40_self_2*)self)->unk17C = 0;
+    *(uint64_t*)&((clib::EffectShaderData*)self)->particleShaderAnimatedEndFrame = 0;
     _ReadWriteBarrier();
-    *(uint64_t*)((Struct_14026ab40_self_2*)self)->unk184 = 0;
+    *(uint64_t*)&((clib::EffectShaderData*)self)->particleShaderAnimatedLoopStartVariance = 0;
     _ReadWriteBarrier();
-    *(uint64_t*)((Struct_14026ab40_self_2*)self)->unk18C = 0;
+    *(uint64_t*)&((clib::EffectShaderData*)self)->particleShaderAnimatedFrameCountVariance = 0;
     self->unk100 = 0;
     self->unk104 = 0x41200000;
     self->unk108 = 0x437F0000;

@@ -35,18 +35,6 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void BSScript_Internal_VDescTable_RemoveTable(void*);  // 1414dd0d0
 extern "C" char DAT_141b26c08[];
-namespace {
-// Struct_1414e36c0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1414e36c0_this {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-};
-}
-
 // sub_1414acc90  name: BSScript::Internal::NativeFunctionStub::GetParam  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of BSScript::IFunction; 1 of 1 other functions with a known name in this slot have it; the LE vtable of the class too)
 long long BSScript__Internal__NativeFunctionStub::GetParamInfo(unsigned int index /* src: GUESS (medium) */, char** dest /* src: GUESS (low) */, long long* resultOut /* src: GUESS (low) */) {
     SKD_FN(1414acc90);
@@ -146,11 +134,11 @@ BSScript__Internal__NativeFunctionStub* BSScript__Internal__NativeFunctionStub::
 void** BSScript__Internal__NativeFunctionStub::Destruct_1414e36c0_1414e36c0() {
     SKD_FN(1414e36c0);
     BSScript__IFunction* self = (BSScript__IFunction*)this;
-    BSFixedString_Release(((Struct_1414e36c0_this*)self)->unk48);
-    BSScript_Internal_VDescTable_RemoveTable(((Struct_1414e36c0_this*)self)->unk30);
-    BSFixedString_Release(((Struct_1414e36c0_this*)self)->unk20);
-    BSFixedString_Release(((Struct_1414e36c0_this*)self)->unk18);
-    BSFixedString_Release(((Struct_1414e36c0_this*)self)->unk10);
+    BSFixedString_Release(((unsigned char*)&((BSScript__Internal__NativeFunctionStub*)self)->docString));
+    BSScript_Internal_VDescTable_RemoveTable(((unsigned char*)&((BSScript__Internal__NativeFunctionStub*)self)->descTable));
+    BSFixedString_Release(((unsigned char*)&((BSScript__Internal__NativeFunctionStub*)self)->stateName));
+    BSFixedString_Release(((unsigned char*)&((BSScript__Internal__NativeFunctionStub*)self)->objName));
+    BSFixedString_Release(((unsigned char*)&((BSScript__Internal__NativeFunctionStub*)self)->name));
     *(void**)self = BSScript_IFunction_vftable;
     return (void**)BSScript_IFunction_vftable;
 }
