@@ -121,9 +121,9 @@ void ConcreteEventCallbackFactory::Create_SceneResultsCallBack(void** slot /* sr
 // Conditionally invokes obj->vfunc[+0x20] when self->slot58 is set, then stores obj into self->slot58.
 void ConcreteEventCallbackFactory::SetNext_SceneResultsCallBack(void* obj /* src: GUESS (medium) */) {
     SKD_FN(1403a5f30);
-    if (this->next) {
-        (*(void (**)(void*))(*(char**)obj + 0x20))(obj);
-    }
+    void* previous = this->next;
+    if (previous)
+        (*(void (**)(void*, void*))(*(char**)obj + 0x20))(obj, previous);
     this->next = obj;
 }
 
@@ -190,12 +190,10 @@ long long ConcreteEventCallbackFactory::SetNext(char* obj /* src: GUESS (low) */
     SKD_FN(1403acd90);
     long long vfuncResult;  // src: GUESS (medium) return of the virtual call, only set when the old slot was non-null
     // +0x58 holds the current callback target; the old one is notified before being replaced
-    if (this->next) {
-        vfuncResult = (*(long long (**)(void*))(*(char**)obj + 0x20))(obj);
-        this->next = obj;
-    } else {
-        this->next = obj;
-    }
+    void* previous = this->next;
+    if (previous)
+        vfuncResult = (*(long long (**)(void*, void*))(*(char**)obj + 0x20))(obj, previous);
+    this->next = obj;
     return vfuncResult;  // src: GUESS (low)
 }
 
@@ -261,12 +259,10 @@ long long ConcreteEventCallbackFactory::Create(long long* out /* src: GUESS (med
 void ConcreteEventCallbackFactory::SetNext_SceneActionResultsCallBack(void* obj /* src: GUESS (low) */) {
     SKD_FN(1403ada90);
     // Previous value at +0x58 is non-null: call the vfunc on obj before replacing the slot.
-    if (this->next) {
-        (*(void (**)(void*))(*(char**)obj + 0x20))(obj);
-        this->next = obj;
-    } else {
-        this->next = obj;
-    }
+    void* previous = this->next;
+    if (previous)
+        (*(void (**)(void*, void*))(*(char**)obj + 0x20))(obj, previous);
+    this->next = obj;
 }
 
 // sub_1403adad0  name: REFREventCallbacks::ConcreteEventCallbackFactory<`anonymous namespace'::ScenePhaseResultsCallBack>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of REFREventCallbacks::IEventCallbackFactory; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
@@ -326,13 +322,10 @@ void ConcreteEventCallbackFactory::Create_StageItemFinishedCallback(void** slot 
 void* ConcreteEventCallbackFactory::SetNext_StageItemFinishedCallback(void* obj /* src: GUESS (medium) */) {
     SKD_FN(1403e14a0);
     Opaque_1403e14a0_result* result;  // src: GUESS (medium)
-    if (this->next) {
-        // old callback object present: let it run its slot-0x20 hook before replacing it
-        result = (Opaque_1403e14a0_result*)(*(void* (**)(void*))(*(char**)obj + 0x20))(obj);
-        this->next = obj;
-    } else {
-        this->next = obj;
-    }
+    void* previous = this->next;
+    if (previous)
+        result = (Opaque_1403e14a0_result*)(*(void* (**)(void*, void*))(*(char**)obj + 0x20))(obj, previous);
+    this->next = obj;
     return result;
 }
 
@@ -394,12 +387,10 @@ long long ConcreteEventCallbackFactory::SetNext_TopicResultCallBack(void* replac
     SKD_FN(1403f0f70);
     long long result;  // src: GUESS (low)
     // 0x58: callback object slot; the header has no member for it yet
-    if (this->next) {
-        result = (*(long long (**)(void*))(*(char**)replacement + 0x20))(replacement);
-        this->next = replacement;
-    } else {
-        this->next = replacement;
-    }
+    void* previous = this->next;
+    if (previous)
+        result = (*(long long (**)(void*, void*))(*(char**)replacement + 0x20))(replacement, previous);
+    this->next = replacement;
     return result;
 }
 

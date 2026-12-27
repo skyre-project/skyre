@@ -17,7 +17,7 @@ extern "C" char sub_140366ed0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     unsigned parsed[6];  // src: GUESS (medium) out-param array filled by the parser
     parsed[0] = 0xFFFFFFFFu;
     // Script::ParseParameters (sub_140344ca0) fills parsed[] with the parsed arguments
-    if (Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScriptLocals, apScript /* ctx */, parsed))
+    if (Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals /* ctx */, parsed))
         // GetLocationIsLoaded (sub_14033bca0) resolves the first parsed value
         return IsLocAliasLoaded_Condition(apRefObject, parsed[0], 0, afReturnValue);
     else

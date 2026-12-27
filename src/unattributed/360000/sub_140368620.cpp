@@ -12,7 +12,7 @@ extern "C" char GetPathingCurrentSpeedAngle_Condition(TESObjectREFR*, long long,
 
 extern "C" char sub_140368620(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */ /* src: GUESS (low) */, Script* apScript /* name src: FO4_PDB */ /* src: GUESS (low) */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, int* auiOffset /* name src: FO4_PDB */) {
     char resultBuf[16];  // src: GUESS (medium) (out buffer filled by ParseParameters; first byte is the command arg)
-    if (Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScriptLocals, apScript, resultBuf))
+    if (Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, resultBuf))
         return GetPathingCurrentSpeedAngle_Condition(apRefObject, resultBuf[0], 0, afReturnValue);
     return 0;
 }

@@ -13,7 +13,7 @@ extern "C" char sub_14036b090(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     long long outValue[3];  // src: GUESS (low)
     outValue[0] = 0;
     // Parse first; the parsed value is only used when parsing succeeds.
-    char result = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScriptLocals, apScript, outValue);
+    char result = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, outValue);
     if (result)
         return Script_LocationHasRefTypeConditionFunction(apRefObject, outValue[0], 0, (long long*)afReturnValue);
     return result;
