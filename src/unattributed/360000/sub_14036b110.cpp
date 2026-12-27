@@ -14,7 +14,7 @@ extern "C" char sub_14036b110(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     long long outSlot[3];  // src: GUESS (medium) out-parameter for ParseParameters
     outSlot[0] = 0;
     // Parse first; the dispatch below only runs when parsing succeeded.
-    char parsed = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScriptLocals, apScript, outSlot);  // src: GUESS (low)
+    char parsed = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, outSlot);  // src: GUESS (low)
     if (parsed)
         return GetIsEditorLocation_Condition((Actor*)apRefObject, outSlot[0], 0, (long long*)afReturnValue);
     return parsed;  // src: GUESS (low)

@@ -12,7 +12,7 @@ extern "C" char GetInCurrentLocFormList_Condition(TESObjectREFR* a3, long long v
 extern "C" char sub_14036b210(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, int* auiOffset /* name src: FO4_PDB */) {
     long long parsedValue = 0;  // src: GUESS (medium)
     // ParseParameters writes the parsed value into parsedValue
-    char ok = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScriptLocals, apScript, &parsedValue);  // src: GUESS (medium)
+    char ok = Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &parsedValue);  // src: GUESS (medium)
     if (ok)
         return GetInCurrentLocFormList_Condition(apRefObject, parsedValue, 0, (long long*)afReturnValue);
     return ok;  // src: GUESS (low)
