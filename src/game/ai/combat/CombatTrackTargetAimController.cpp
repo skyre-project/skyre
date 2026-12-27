@@ -231,11 +231,10 @@ void CombatTrackTargetAimController::Load(BGSLoadGameBuffer* apLoadGameBuffer /*
 // body: MUDCRAB (skyrim/ai/combat/CombatTrackTargetAimController_80d500.cpp)
 CombatTrackTargetAimController* CombatTrackTargetAimController::sub_14080d500(unsigned int flags /* src: GUESS (high) */) noexcept {
     SKD_FN(14080d500);
-    (*(void**)this) = CombatTrackTargetAimController_vftable;
+    (*(void**)this) = CombatAimController_vftable;
     CombatController* owned = this->combatController;  // src: GUESS (medium) member released before the base vtables are reset
     if (owned)
         owned->RemoveAimController(this);
-    (*(void**)this) = CombatAimController_vftable;
     (*(void**)this) = CombatAimControllerBase_vftable;
     NiRefObject_dtor_54f30(this);
     // bit 0 requests freeing the object (size 0x50)
