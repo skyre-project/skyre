@@ -55,7 +55,7 @@ struct MapCameraStates__World : public TESCameraState {
     SKD_METHOD void ComputeLookAtQuaternion(float* out_quat /* src: GUESS (medium) */); // sub_140997890
     SKD_METHOD void Update_140997a50();                 // sub_140997a50
     SKD_METHOD void UpdateCameraAngles();               // sub_140997f50
-    SKD_METHOD MapCameraStates__World* Destruct_1409989f0(char flags /* src: GUESS (medium) */); // sub_1409989f0
+    SKD_METHOD MapCameraStates__World* Destruct_1409989f0(unsigned int flags /* src: GUESS (medium) */); // sub_1409989f0
     SKD_METHOD void GetClosestBoundaryDisplacement(float* out /* src: GUESS (medium) */, const float* pt /* src: GUESS (medium) */); // sub_140998580
     static SKD_METHOD unsigned char PickLand(TESWorldSpace* self, float x /* src: GUESS (low) */, float y /* src: GUESS (low) */, float* outDist /* src: GUESS (medium) */); // sub_1409976d0
     SKD_METHOD unsigned char Init(void* viewParams__p); // sub_140998060

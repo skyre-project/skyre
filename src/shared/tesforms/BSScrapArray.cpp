@@ -45,8 +45,8 @@ static_assert(sizeof(Struct_140205860_slot) == 0x8, "Struct_140205860_slot layou
 struct IAllocatorFunctor;
 extern "C" void* vtbl_1417efb40[];
 extern "C" void* vtbl_1417e1408[];
-extern "C" char* BSTArrayBase_ctor(void* a /* src: GUESS (low) */);
-extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj /* src: GUESS (low) */, unsigned int n /* src: GUESS (low) */, unsigned int a /* src: GUESS (low) */);
+extern "C" char* BSTArrayBase_ctor(void* a /* src: GUESS (low) */) throw(...);
+extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj /* src: GUESS (low) */, unsigned int n /* src: GUESS (low) */, unsigned int a /* src: GUESS (low) */) throw(...);
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size /* src: GUESS (low) */, void* alloc /* src: GUESS (low) */, unsigned int cap /* src: GUESS (low) */, unsigned int arg /* src: GUESS (low) */);
 // 140ce0a20
 namespace {
@@ -206,25 +206,40 @@ void* BSScrapArray::Construct_140527820(unsigned int count, bool flag) {
     return new (self) ScrapArray(count, flag);
 }
 
+namespace {
+// the constructor's parts: the block header of the scrap allocator, the element count, the reserve functor
+struct ScrapHeader1408e3260 {
+    void* allocator;                  // 00
+    void* data;                       // 08
+    unsigned int capacity;            // 10
+    ScrapHeader1408e3260() : allocator(0), data(0), capacity(0) {}
+    __declspec(noinline) ~ScrapHeader1408e3260() {}
+};
+struct ScrapSize1408e3260 {
+    unsigned int count;
+    ScrapSize1408e3260() { BSTArrayBase_ctor(this); }
+    ~ScrapSize1408e3260() { BSTArrayBase_dtor_e0ca0(this); }
+};
+struct ScrapReserve1408e3260 {
+    void* vtbl;
+    void* owner;
+};
+struct ScrapBody1408e3260 : ScrapHeader1408e3260 {
+    ScrapSize1408e3260 size;                // 18
+    ScrapBody1408e3260(unsigned int reserve) {
+        ScrapReserve1408e3260 functor = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, this };
+        ((char (*)(void*, void*, unsigned int, unsigned int))BSTArrayBase_InitialReserve)(&size, &functor, reserve, 0x20);
+    }
+};
+}
+
 // sub_1408e3260  name: BSScrapArray::BSScrapArray  // src: GUESS (confidence: medium) (zeroes header, runs inner ctor at +0x18, allocates count elements of size 0x20; caller is a ctor)
 // sub_1408e3260: init a BSScrapArray-style container at a1 (zero header, ctor +0x18, allocate with functor, elem size 0x20), returns a1.
+// body: MUDCRAB (bscore/ReservedArray_8e31e0.cpp)
 char* BSScrapArray::Construct_1408e3260(unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(1408e3260);
-    clib::BSScrapArray<void>* self /* src: GUESS (high) */ = (clib::BSScrapArray<void>*)this;
-    try {
-        // zero the header: data pointer and size/capacity
-        self->allocator = 0;
-        self->data = 0;
-        self->capacity = 0;
-        ((char* (*)(void* a))BSTArrayBase_ctor)(&self->size);
-        AllocFunctor allocator;  // src: GUESS (medium) (allocation functor passed to sub_140ce09f0)
-        allocator.vt = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        allocator.self = (char*)self;
-        ((char (*)(void* /*unused*/, void* obj, unsigned int n, unsigned int a))BSTArrayBase_InitialReserve)(&self->size, &allocator, count, 0x20);
-    } catch (...) {
-        throw;
-    }
-    return (char*)self;
+    ((ScrapBody1408e3260*)this)->ScrapBody1408e3260::ScrapBody1408e3260(count);
+    return (char*)this;
 }
 
 // sub_140bc3680  name: BSScrapArray::BSScrapArray  // src: GUESS (confidence: medium) (zeroes header fields, reserves maxa,b 0x20-byte slots via allocator functor, then constructs count e)
@@ -293,22 +308,38 @@ char* BSScrapArray::Construct_1411c4740(unsigned int capacity /* src: GUESS (med
     return (char*)arr;  // src: GUESS (low)
 }
 
+namespace {
+// the constructor's parts: the block header of the scrap allocator, the element count, the reserve functor
+struct ScrapHeader1412436f0 {
+    void* allocator;                  // 00
+    void* data;                       // 08
+    unsigned int capacity;            // 10
+    ScrapHeader1412436f0() : allocator(0), data(0), capacity(0) {}
+    __declspec(noinline) ~ScrapHeader1412436f0() {}
+};
+struct ScrapSize1412436f0 {
+    unsigned int count;
+    ScrapSize1412436f0() { BSTArrayBase_ctor(this); }
+    ~ScrapSize1412436f0() { BSTArrayBase_dtor_e0ca0(this); }
+};
+struct ScrapReserve1412436f0 {
+    void* vtbl;
+    void* owner;
+};
+struct ScrapBody1412436f0 : ScrapHeader1412436f0 {
+    ScrapSize1412436f0 size;                // 18
+    ScrapBody1412436f0(unsigned int reserve) {
+        ScrapReserve1412436f0 functor = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, this };
+        ((char (*)(void*, void*, unsigned int, unsigned int))BSTArrayBase_InitialReserve)(&size, &functor, reserve, 0x28);
+    }
+};
+}
+
 // sub_1412436f0  name: BSScrapArray::BSScrapArray  // src: GUESS (confidence: medium) (zeroes header fields, inits array at +0x18, grows it with BSScrapArrayAllocator functor and 0x28 ele)
 // Ctor: zero header, init scrap array at +0x18, grow via BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, return this.
+// body: MUDCRAB (bscore/ReservedArray_8e31e0.cpp)
 char* BSScrapArray::Construct_1412436f0(unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(1412436f0);
-    clib::BSScrapArray<void>* self /* src: GUESS (high) */ = (clib::BSScrapArray<void>*)this;
-    try {
-        self->allocator = 0;
-        self->data = 0;
-        self->capacity = 0;
-        ((char* (*)(void* a))BSTArrayBase_ctor)(&self->size);
-        AllocFunctor_1412436f0 allocator;  // src: GUESS (medium) (functor passed to array grow)
-        allocator.vt = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        allocator.self = (char*)self;
-        ((char (*)(void* /*unused*/, void* obj, unsigned int n, unsigned int a))BSTArrayBase_InitialReserve)(&self->size, &allocator, count, 0x28);
-    } catch (...) {
-        throw;
-    }
-    return (char*)self;
+    ((ScrapBody1412436f0*)this)->ScrapBody1412436f0::ScrapBody1412436f0(count);
+    return (char*)this;
 }

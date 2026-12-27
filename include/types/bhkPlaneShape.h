@@ -127,7 +127,7 @@ struct bhkPlaneShape : public bhkHeightFieldShape {
     SKD_METHOD void* CreateClone_1410b12c0(NiCloningProcess* cloningProcess); // sub_1410b12c0
     SKD_METHOD int64_t Init_1410b15f0(float* a2);       // sub_1410b15f0
     static SKD_METHOD bhkPlaneShape* Create_1410b11d0(); // sub_1410b11d0
-    static SKD_METHOD bhkPlaneShape* Create_1410b19f0(); // sub_1410b19f0
+    static __declspec(noinline) bhkPlaneShape* Create_1410b19f0(); // sub_1410b19f0
 };
 
 static_assert(sizeof(bhkPlaneShape) == 0x28, "bhkPlaneShape layout");

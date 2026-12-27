@@ -39,6 +39,7 @@ void TESRaceForm::CopyComponent(BaseFormComponent* apCopyFC /* name src: FO4_PDB
 
 // sub_1401ef7a0  name: TESRaceForm::InitComponent  // src: FO4_PDB (order: between 1401ef750 and 1401ef880; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 132, here 155)
 // sub_1401ef7a0: cache dynamic-cast of a1->field8 to TESRace via TESForm lookup; if null and a2 set, call vfunc +0x190 under guard flag.
+// body: MUDCRAB (unmapped/support/Obj1ef7a0.cpp)
 TESRace* TESRaceForm::InitComponent(TESForm* form /* src: GUESS (medium) */) {
     SKD_FN(1401ef7a0);
     TESRace* cachedRace = this->race;  // src: GUESS (medium)
@@ -47,8 +48,7 @@ TESRace* TESRaceForm::InitComponent(TESForm* form /* src: GUESS (medium) */) {
         TESFile* ctxFile = TESForm_GetFile(form, -1);  // src: GUESS (low)
         TESForm_AddCompileIndex((TESForm*)&key, ctxFile);
         // TESForm::LookupByID(key) resolves the form to cast
-        TESForm* lookupForm = TESForm_GetFormByNumericID(key);  // src: GUESS (low)
-        cachedRace = (TESRace*)RTDynamicCast_a97da(lookupForm, 0, (void*)TESForm_TypeDescriptor, (void*)TESRace_TypeDescriptor, 0);  // src: GUESS (low)
+        cachedRace = (TESRace*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(key), 0, (void*)TESForm_TypeDescriptor, (void*)TESRace_TypeDescriptor, 0);  // src: GUESS (low)
         this->race = cachedRace;
         if (!cachedRace) {
             if (form) {

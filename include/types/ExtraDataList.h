@@ -118,13 +118,13 @@ struct ExtraDataList {
     SKD_METHOD void SetSceneExtra(BGSScene* value /* src: GUESS (low) */);     // sub_140169940
     SKD_METHOD void AddBadPositionExtra();              // sub_140169a90
     SKD_METHOD void UpdateHighProcessData();            // sub_140169b80
-    SKD_METHOD void sub_14016db40();                    // sub_14016db40
+    __declspec(noinline) void sub_14016db40();                    // sub_14016db40
     SKD_METHOD void SetExtraSayToTopicOnExtra(void* extraData /* src: GUESS (medium) */); // sub_14016df80
     SKD_METHOD void SetPatrolRefInUse(Actor* arg);      // sub_14016e140
     SKD_METHOD bool GetPatrolRefCanBeUsedBy(Actor* filter /* src: GUESS (low) */); // sub_14016e240
     SKD_METHOD char* GetOrCreateExtraFollowerSwimBreadcrumbs(); // sub_14016e2d0
     SKD_METHOD void SetNorthRotation(float rotation /* src: GUESS (high) */); // sub_14016e470
-    SKD_METHOD void RemoveExtraDataByType();            // sub_14016e9f0
+    __declspec(noinline) void RemoveExtraDataByType();            // sub_14016e9f0
     SKD_METHOD void SetCellHfCollision(long long* payload /* src: GUESS (medium) (new value stored into node+0x18) */); // sub_14016f200
     SKD_METHOD void SetCanTalkToPlayer(char a2);        // sub_1401701c0
     SKD_METHOD long long AddFactionChangesExtra();      // sub_140170f10
@@ -134,14 +134,14 @@ struct ExtraDataList {
     SKD_METHOD void SetItemDropper(TESObjectREFR* refr /* src: GUESS (medium) */); // sub_140166140
     SKD_METHOD void SetForcedTarget(int* ahRef /* name src: FO4_PDB */); // sub_1401722f0
     SKD_METHOD void* SetWaterData(BGSWaterCollisionManager__bhkWaterfall* extraData /* src: GUESS (medium) */); // sub_140173db0
-    SKD_METHOD void* SetWaterCurrentLinearVelocity(float* pos /* src: GUESS (medium) */); // sub_140174070
+    SKD_METHOD void SetWaterCurrentLinearVelocity(float* pos /* src: GUESS (medium) */); // sub_140174070
     SKD_METHOD long long GetWaterCurrentActionArray(char createIfMissing /* src: GUESS (medium) (gates allocation) */, unsigned int initValue /* src: GUESS (low) (forwarded to sub_140fcc280) */);    // sub_140174330
     SKD_METHOD void GetWaterfallPhantomOffset(unsigned int* out /* src: GUESS (high) */); // sub_1401746c0
-    SKD_METHOD void GetWaterfallPhantomVector(unsigned* outVals /* src: GUESS (medium) */); // sub_140174760
+    __declspec(noinline) void GetWaterfallPhantomVector(unsigned* outVals /* src: GUESS (medium) */); // sub_140174760
     SKD_METHOD void RevertUnsavedExtra(long long settings /* src: GUESS (low) */); // sub_140179a70
     SKD_METHOD int GetCount_14017ee40();                // sub_14017ee40
     SKD_METHOD char HasExtra(unsigned query /* src: GUESS (low) */);     // sub_1402410c0
-    SKD_METHOD void LockedReset(unsigned char flag /* src: GUESS (medium) */); // sub_140242020
+    __declspec(noinline) void LockedReset(unsigned char flag /* src: GUESS (medium) */); // sub_140242020
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_1401749e0
     __declspec(noinline) void RemoveExtraLocked(ExtraPersistentCell* extra /* src: GUESS (low) */, bool flag /* src: GUESS (low) */); // sub_14017fa30
     SKD_METHOD void* GetOrAddExtra(TESObjectREFR* src /* src: GUESS (low) */); // sub_14015f490

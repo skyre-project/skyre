@@ -135,9 +135,9 @@ extern "C" unsigned long long sub_140461a70(char* self, unsigned long long* pkey
 extern "C" char DAT_1418cc488[];
 extern "C" char DAT_1418c6910[];
 extern "C" int DAT_14219e55c;
-extern "C" char* Actor_QMovementControllerNPC(char* a);  // 1406a51b0
-extern "C" unsigned int AIProcess_SetFollowTarget(char* a, char* b);  // 1406e9790
-extern "C" void TESObjectCELL_SetWarnToLeave(TESObjectCELL* a, int b);  // 1402bf630
+extern "C" char* Actor_QMovementControllerNPC(char* a) throw(...);  // 1406a51b0
+extern "C" unsigned int AIProcess_SetFollowTarget(char* a, char* b) throw(...);  // 1406e9790
+extern "C" void TESObjectCELL_SetWarnToLeave(TESObjectCELL* a, int b) throw(...);  // 1402bf630
 namespace {
 __forceinline void notifySlot(char* off /* src: GUESS (medium) */) {
     char* obj = *(char**)(off);  // src: GUESS (medium) slot object
@@ -446,56 +446,60 @@ void** BGSProcedureFollowExecState::Destruct() {
     return (void**)IProcedureTreeExecState_vftable;
 }
 
+namespace {
+// counted pointer to the mount (the count is in the low bits of the reference object at +0x20)
+struct MountRef14046f970 {
+    char* object;
+    MountRef14046f970() : object(0) {}
+    __forceinline ~MountRef14046f970() {
+        if (object) {
+            NiRefObject* refObj = (NiRefObject*)(object + 0x20);
+            if (((_InterlockedExchangeAdd((volatile long*)((char*)refObj + 8), -1) - 1) & 0x3FF) == 0)
+                ((long long (*)(char*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)((char*)refObj);
+        }
+    }
+};
+// counted pointer to a movement controller
+struct ControllerRef14046f970 {
+    volatile long* object;
+    __forceinline ControllerRef14046f970(const ControllerRef14046f970& other) : object(other.object) {
+        if (object)
+            _InterlockedIncrement(object + 2);
+    }
+    __forceinline ~ControllerRef14046f970() {
+        if (object && _InterlockedExchangeAdd(object + 2, -1) == 1)
+            ((PolymorphicObject*)object)->DeletingDtor(1);
+    }
+};
+__forceinline ControllerRef14046f970 MovementController14046f970(char* actor) {
+    return *(const ControllerRef14046f970*)Actor_QMovementControllerNPC(actor);
+}
+}
+
 // sub_14046f970  name: BGSProcedureFollowExecState::CleanUp  // src: LE_MAP (?CleanUp@BGSProcedureFollowExecState@@UAEXAAVBGSProcedureCleanUpContext@@@Z, matched by vtable slot 0x1 of BGSProcedureFollowExecState)
 // Refcount-guarded dispatch over two held objects (sub_14046f970).
 // Known callee: sub_1406d32c0 = Actor::GetMount (fills the mount out-param).
-__int64 BGSProcedureFollowExecState::CleanUp(Actor** actorSlot /* src: GUESS (low) (slot holding the actor pointer) */) {
+// body: MUDCRAB (unmapped/support/BGSProcedureFollowExecState_46f970.cpp)
+void BGSProcedureFollowExecState::CleanUp(Actor** actorSlot /* src: GUESS (low) (slot holding the actor pointer) */) {
     SKD_FN(14046f970);
-    Actor* actor = *actorSlot;  // src: GUESS (medium) (target actor taken from first argument slot)
-    char* spmount /* name src: FO4_PDB */ = 0;  // name was: mount (GUESS medium) (out-param of Actor::GetMount)
-    actor->GetMount(&spmount);
-    volatile long* heldRef = *(volatile long**)Actor_QMovementControllerNPC((char*)actor);  // src: GUESS (low) (refcounted object of actor)
-    volatile long* heldRefSaved = heldRef;  // src: GUESS (low) (copy kept across the mount branch)
-    if (heldRef) {
-        _InterlockedIncrement(heldRef + 2);
-        heldRef = heldRefSaved;
+    Actor* const actor = *actorSlot;  // src: GUESS (medium)
+    MountRef14046f970 mount;
+    actor->GetMount(&mount.object);
+    // the actor's own controller stays held until the end
+    const ControllerRef14046f970 controller = MovementController14046f970((char*)actor);
+    if (controller.object)
+        ((MovementControllerNPC*)controller.object)->SetSprinting(0);
+    if (mount.object) {
+        const ControllerRef14046f970 mountController = MovementController14046f970(mount.object);
+        if (mountController.object)
+            ((MovementControllerNPC*)mountController.object)->SetSprinting(0);
     }
-    if (heldRef)
-        ((MovementControllerNPC*)heldRef)->SetSprinting(0);
-    if (spmount) {
-        volatile long* mountHeld = *(volatile long**)Actor_QMovementControllerNPC(spmount);  // src: GUESS (low) (refcounted object of mount)
-        volatile long* mountHeldSaved = mountHeld;  // src: GUESS (low) (copy kept across the release)
-        if (mountHeld) {
-            _InterlockedIncrement(mountHeld + 2);
-            heldRef = heldRefSaved;
-            mountHeld = mountHeldSaved;
-        }
-        if (mountHeld) {
-            ((MovementControllerNPC*)mountHeld)->SetSprinting(0);
-            if (_InterlockedExchangeAdd(mountHeld + 2, -1) == 1)
-                ((PolymorphicObject*)mountHeld)->DeletingDtor(1);
-            heldRef = heldRefSaved;
-        }
+    if (this->warnToLeave && actor->parentCell)
+        TESObjectCELL_SetWarnToLeave(actor->parentCell, 0);
+    if (actor->currentProcess) {
+        int none = BSUntypedPointerHandle_16_10_hNull;  // a handle that names no object
+        AIProcess_SetFollowTarget((char*)actor->currentProcess, (char*)&none);
     }
-    if (this->warnToLeave) {
-        TESObjectCELL* cell = actor->parentCell;  // src: GUESS (medium) (parent cell of actor)
-        if (cell)
-            TESObjectCELL_SetWarnToLeave(cell, 0);
-    }
-    AIProcess* process = actor->currentProcess;  // src: GUESS (medium) (current AI process of actor)
-    if (process) {
-        int stamp = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low) (temporary passed by address)
-        AIProcess_SetFollowTarget((char*)process, (char*)&stamp);
-    }
-    if (heldRef && _InterlockedExchangeAdd(heldRef + 2, -1) == 1)
-        ((PolymorphicObject*)heldRef)->DeletingDtor(1);
-    __int64 result = (__int64)spmount;  // src: GUESS (medium) (return value starts as the mount pointer)
-    if (spmount) {
-        NiRefObject* refObj = (NiRefObject*)(spmount + 0x20);  // src: GUESS (medium) (embedded object at +0x20 of mount)
-        if (((_InterlockedExchangeAdd((volatile long*)&((Actor*)spmount)->_refCount, -1) - 1) & 0x3FF) == 0)
-            return ((long long (*)(char*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)((char*)refObj);
-    }
-    return result;
 }
 
 // sub_14046fad0  name: BGSProcedureFollowExecState::RecycleChildren  // src: LE_MAP (?RecycleChildren@BGSProcedureFollowExecState@@UAEXXZ, matched by vtable slot 0x2 of BGSProcedureFollowExecState)

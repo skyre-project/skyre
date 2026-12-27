@@ -58,7 +58,7 @@ struct BGSProcedureDialogueActivateExecState : public BGSTypedItem {
     unsigned char _pad_43[0x5];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD BGSProcedureDialogueActivateExecState* Construct();           // sub_140462e00
+    __declspec(noinline) BGSProcedureDialogueActivateExecState* Construct();           // sub_140462e00
     SKD_METHOD int RecycleChildren();                   // sub_140462fe0
     SKD_METHOD int ExecuteState(char*** handleSlot /* src: GUESS (medium) */); // sub_140463150
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */, CustomActorPackageData* extra /* src: GUESS (low) */); // sub_1404632c0

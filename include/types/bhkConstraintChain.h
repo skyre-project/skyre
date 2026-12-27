@@ -124,7 +124,7 @@ struct bhkConstraintChain : public bhkConstraint {
     SKD_METHOD bhkConstraintChain* DeletingDtor(unsigned int a2);       // sub_1410b6f30
     SKD_METHOD __int64 Update(NiStream* a2 /* src: GUESS (low) */); // sub_1410ecd50
     SKD_METHOD char IsEqual(bhkConstraintChain* other /* src: GUESS (medium) */);           // sub_1410ecdf0
-    SKD_METHOD void** Destruct();                       // sub_1410ece70
+    __declspec(noinline) void** Destruct(); // sub_1410ece70
     SKD_METHOD char* ReleaseSerializable(char releaseSerializable /* src: GUESS (medium) */); // sub_1410eceb0
     SKD_METHOD __int64 BuildInstanceFromData(char* src /* src: GUESS (low) */); // sub_1410ecf30
     SKD_METHOD unsigned int MoveToWorld(bhkSerializable* obj /* src: GUESS (high) */);                   // sub_1410ed2c0

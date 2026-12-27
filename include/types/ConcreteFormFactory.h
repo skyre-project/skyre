@@ -269,7 +269,7 @@ struct ConcreteFormFactory : public IFormFactory {
     SKD_METHOD TESForm* CreateImpl_BGSListForm();       // sub_14031f9f0
     SKD_METHOD TESForm* CreateImpl_BGSMaterialType();   // sub_140321f10
     SKD_METHOD TESForm* CreateImpl_BGSMusicType();      // sub_1403277a0
-    SKD_METHOD TESForm* CreateImpl_BGSReverbParameters(); // sub_1403289d0
+    __declspec(noinline) TESForm* CreateImpl_BGSReverbParameters(); // sub_1403289d0
     SKD_METHOD TESForm* CreateImpl_TESGlobal();         // sub_140340780
     SKD_METHOD TESForm* CreateImpl_BGSHazard();         // sub_140261b00
     __declspec(noinline) TESForm* CreateImpl_TESSound();          // sub_140388430

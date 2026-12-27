@@ -26,17 +26,20 @@ extern "C" void CombatBehaviorThread_Ascend(void* thread /* src: GUESS (medium) 
 extern "C" void CombatBehaviorThread_SetStatus(void* thread /* src: GUESS (medium) */, void* flag /* src: GUESS (low) */);  // 1408732d0
 extern "C" void CombatPath_Update(void* obj /* src: GUESS (medium) */);  // 1408d8da0
 // Dispatch on object type at +0x14: type 5 notifies the combat thread, otherwise the thread is notified only when the type is outside 1..3.
+extern "C" __declspec(thread) void* combat_tls6a0;  // the CombatBehaviorThread that runs on this thread
+
+// body: MUDCRAB (unmapped/support/FreeFunction_8bc220.cpp)
 extern "C" void sub_1408bc220(Struct_1408bc220_owner* owner /* src: GUESS (low) */) {
     CombatPath_Update(owner->unk00);
     int objType = owner->unk00->unk14;  // src: GUESS (medium)
     if (objType == 5) {
         // Thread-local slot holds the combat behaviour thread at +0x6a0.
-        Opaque_1408bc220_thread* thread = (Opaque_1408bc220_thread*)*(char**)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6a0);  // src: GUESS (medium)
-        CombatBehaviorThread_SetStatus(thread, (char*)1);
+        Opaque_1408bc220_thread* thread = (Opaque_1408bc220_thread*)(char*)combat_tls6a0;  // src: GUESS (medium)
+        ((void (*)(void*, bool))CombatBehaviorThread_SetStatus)(thread, true);
         CombatBehaviorThread_Ascend(thread);
         return;
     }
     unsigned int rangeIdx = objType - 1;  // src: GUESS (low)
     if (rangeIdx > 2)
-        CombatBehaviorThread_Ascend(*(char**)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6a0));
+        CombatBehaviorThread_Ascend((char*)combat_tls6a0);
 }

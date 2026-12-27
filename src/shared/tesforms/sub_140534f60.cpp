@@ -7,56 +7,60 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140534f60_elements: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140534f60_elements {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140534f60_elements) == 0x20, "Struct_140534f60_elements layout");
-}
-
-namespace {
-// Struct_140534f60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140534f60_self {
-    unsigned char _pad_0[0x4];
-    int unk04;  // 04
-    unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
-    unsigned char _pad_10[0x10];
-    long long unk20;  // 20
-};
-static_assert(sizeof(Struct_140534f60_self) == 0x28, "Struct_140534f60_self layout");
-}
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" void EmptyFunction_353b0(void*, void*);  // 1405353b0
-extern "C" void sub_140534f60(Struct_140534f60_self* self) noexcept {
-    Struct_140534f60_elements* elements = (Struct_140534f60_elements*)self->unk20;  // src: GUESS (medium) element storage pointer
-    s64 nullValue = 0;  // src: GUESS (medium) null value used to clear fields
-    if (elements != 0) {
-        int remaining = self->unk04;  // src: GUESS (medium) element count
-        if (remaining != 0) {
-            do {
-                remaining = remaining - 1;
-                // destroy only elements that still hold a payload
-                if (elements->unk10 != 0) {
-                    EmptyFunction_353b0(elements, &elements->unk08);
-                    elements->unk10 = nullValue;
-                }
-                elements = (Struct_140534f60_elements*)(&elements->unk18);
-            } while (remaining != 0);
-            elements = (Struct_140534f60_elements*)self->unk20;
-        }
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(elements, 0);  // MemoryManager::Deallocate
-        *(long long*)&self->unk04 = nullValue;
-        self->unk20 = nullValue;
-        self->unk0C = nullValue;
-        return;
+extern "C" void EmptyFunction_353b0(void*, void*) throw(...);  // 1405353b0
+namespace {
+struct ScatterEntry140534f60 {
+    unsigned int key;
+    void* value;
+    ScatterEntry140534f60* next;
+};
+struct ScatterTable140534f60 {
+    unsigned int unk00;
+    unsigned int capacity;
+    unsigned int freeCount;
+    unsigned int lastFree;
+    void* sentinel;
+    void* unk18;
+    ScatterEntry140534f60* entries;
+
+    void ReleaseEntries() {
+        ScatterEntry140534f60* storage = entries;
+        // one-time init of the allocator before freeing the array
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(storage, false);
     }
-    *(long long*)&self->unk04 = nullValue;
-    self->unk0C = nullValue;
+    // destroy the occupied entries and optionally free the entry array
+    void ClearEach(bool releaseStorage) {
+        ScatterEntry140534f60* entry = entries;
+        if (entry) {
+            unsigned int count = capacity;
+            while (count--) {
+                if (entry->next) {
+                    EmptyFunction_353b0(entry, &entry->value);
+                    entry->next = 0;
+                }
+                ++entry;
+            }
+            if (releaseStorage) {
+                ReleaseEntries();
+                capacity = 0;
+                freeCount = 0;
+                entries = 0;
+                lastFree = 0;
+                return;
+            }
+        } else {
+            capacity = 0;
+        }
+        freeCount = capacity;
+        lastFree = capacity;
+    }
+};
+}
+// body: MUDCRAB (bsscript/Key534f60.cpp)
+extern "C" void sub_140534f60(ScatterTable140534f60* self) noexcept {
+    self->ClearEach(true);
 }

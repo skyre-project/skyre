@@ -12,7 +12,7 @@ struct LipSynchAnim {
     SKD_METHOD unsigned* Construct_140242e90(unsigned rowCount /* src: GUESS (medium) */, unsigned extra /* src: GUESS (low) */, unsigned colCount /* src: GUESS (medium) */, char hasSecond /* src: GUESS (medium) */); // sub_140242e90
     static SKD_METHOD long long LoadFromFile(long long openArg /* src: GUESS (low) */); // sub_140243170
     static SKD_METHOD bool Decompress(char* stream /* src: GUESS (low) */, char* out /* src: GUESS (medium) */, int remaining /* src: GUESS (medium) */); // sub_140244430
-    SKD_METHOD long long Compress(void* ctx__p, long long extra /* src: GUESS (low) */); // sub_1402447f0
+    __declspec(noinline) void Compress(void* ctx__p, long long extra /* src: GUESS (low) */); // sub_1402447f0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x10];

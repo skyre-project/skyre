@@ -36,6 +36,7 @@ char BGSEntryPointFunctionDataLeveledList::LoadField(TESFile* file /* src: GUESS
 
 // sub_14038e430  name: BGSEntryPointFunctionDataLeveledList::InitItem  // src: LE_MAP (?InitItem@BGSEntryPointFunctionDataLeveledList@@UAEXPAVTESForm@@@Z, matched by vtable slot 0x3 of BGSEntryPointFunctionDataLeveledList)
 // sub_14038e430: resolve a cached TESLevItem-cast form pointer at self+8; on miss, invoke vtable slot 0x190 on ctx under a reentrancy guard.
+// body: MUDCRAB (unmapped/support/Obj38e430.cpp)
 TESLevItem* BGSEntryPointFunctionDataLeveledList::ResolveLeveledList(TESForm* ctx) {
     SKD_FN(14038e430);
     TESLevItem* resolved = this->leveledList;  // src: GUESS (medium) cached form pointer from this+8
@@ -43,8 +44,7 @@ TESLevItem* BGSEntryPointFunctionDataLeveledList::ResolveLeveledList(TESForm* ct
         unsigned itempint /* name src: FO4_PDB */ = (unsigned)(unsigned long long)resolved;  // name was: cachedFormID (GUESS medium) low 32 bits of cached pointer
         TESFile* ctxFile = TESForm_GetFile(ctx, -1);  // src: GUESS (low) file derived from ctx
         TESForm_AddCompileIndex((TESForm*)&itempint, ctxFile);
-        TESForm* form = TESForm_GetFormByNumericID(itempint);  // src: GUESS (medium) form looked up by ID
-        resolved = (TESLevItem*)RTDynamicCast_a97da(form, 0, (void*)TESForm_TypeDescriptor, (void*)TESLevItem_TypeDescriptor, 0);  // src: GUESS (low)
+        resolved = (TESLevItem*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(itempint), 0, (void*)TESForm_TypeDescriptor, (void*)TESLevItem_TypeDescriptor, 0);  // src: GUESS (low)
         this->leveledList = resolved;
         // cache miss: retry via ctx vtable slot 0x190 under a reentrancy guard
         if (!resolved && !g_BGSBipedModelList_ResolveListFormRef_flag) {

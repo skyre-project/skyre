@@ -53,7 +53,7 @@ extern "C" long long NavMeshInfoMap_ClearAllPrecomputedPathFlags(char* a1);
 extern "C" __int64 sub_1404c8780(char* a1, unsigned char a2, unsigned long long* a3);
 extern "C" unsigned int sub_1404c8960(TESObjectCELL* a1, void* a2);
 extern "C" void* Pathing_MakePathingLocation(Pathing* self, Struct_1411b6f20* result, TESObjectREFR* owner);
-extern "C" char* BSTArrayBase_ctor(char* a);
+extern "C" char* BSTArrayBase_ctor(char* a) throw(...);
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
@@ -142,7 +142,8 @@ static_assert(sizeof(Struct_1411f0590_t) == 0x48, "Struct_1411f0590_t layout");
 }
 extern "C" long long DAT_1433508f8;
 extern "C" char DAT_1420d3ff0[];
-extern "C" char* BSTArrayHeapAllocator_ctor(void*);
+extern "C" char* BSTArrayHeapAllocator_ctor(void*) throw(...);
+extern "C" void BSTArrayHeapAllocator_dtor(void*);
 
 // sub_1404c8360  name: PrecomputedNavmeshInfoPathMap::PrecomputedNavmeshInfoPathMap  // src: FO4_PDB (??0PrecomputedNavmeshInfoPathMap@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.8, 8.8 above the next one)
 // sub_1404c8360 -- calls sub_1411f0590(self) and returns self.
@@ -263,23 +264,46 @@ void PrecomputedNavmeshInfoPathMap::Destruct_1404c8380() {
     sub_1411f05f0(self);
 }
 
+namespace {
+// the constructor's parts: a singleton base that records the instance, the array's two halves, the table fields
+struct PathMapSingleton1411f0590 {
+    PathMapSingleton1411f0590() { BSPrecomputedNavmeshInfoPathMap_pInstance = (long long)this; }
+    __declspec(noinline) ~PathMapSingleton1411f0590() { BSPrecomputedNavmeshInfoPathMap_pInstance = 0; }
+};
+struct PathMapBuffer1411f0590 {
+    char bytes[0x10];
+    PathMapBuffer1411f0590() { BSTArrayHeapAllocator_ctor(this); }
+    ~PathMapBuffer1411f0590() { BSTArrayHeapAllocator_dtor(this); }
+};
+struct PathMapSize1411f0590 {
+    char bytes[0x8];
+    PathMapSize1411f0590() { BSTArrayBase_ctor((char*)this); }
+    ~PathMapSize1411f0590() { BSTArrayBase_dtor_e0ca0(this); }
+};
+struct PathMapArray1411f0590 {
+    PathMapBuffer1411f0590 buffer;    // 00
+    PathMapSize1411f0590 size;        // 10
+};
+struct PathMapTable1411f0590 {
+    char unk00[0x0C];
+    unsigned int unk0C, unk10, unk14;
+    void* sentinel;
+    unsigned long long unk20;
+    void* entries;
+    PathMapTable1411f0590() : unk0C(0), unk10(0), unk14(0), sentinel(g_SingletonManager_ctor_data), entries(0) {}
+};
+struct PathMapBody1411f0590 : PathMapSingleton1411f0590 {
+    PathMapArray1411f0590 array;      // 00
+    PathMapTable1411f0590 table;      // 18
+};
+}
+
 // sub_1411f0590  name: PrecomputedNavmeshInfoPathMap::SingletonManager  // src: GUESS (confidence: low) (stores `this` in a global slot, runs two member ctors, zeroes trailing fields)
 // sub_1411f0590 -- singleton-style constructor: registers `this` in DAT_1433508f8, runs two member ctors
 // (+0 and +0x10) and zeroes/initialises the remaining fields.
+// body: MUDCRAB (unmapped/support/Owner11f0590.cpp)
 long long PrecomputedNavmeshInfoPathMap::SingletonManager() {
     SKD_FN(1411f0590);
-    Struct_1411f0590_t* t = (Struct_1411f0590_t*)this;
-    BSPrecomputedNavmeshInfoPathMap_pInstance = (long long)t;
-    void* volatile sp = t;
-    try {
-        BSTArrayHeapAllocator_ctor(t);
-    } catch (...) { throw; }
-    try {
-        ((char* (*)(void*))BSTArrayBase_ctor)(&t->unk10);
-    } catch (...) { throw; }
-    *(long long*)&t->unk24[0] = 0;
-    t->unk2C = 0;
-    t->unk30 = g_SingletonManager_ctor_data;
-    t->unk40 = 0;
-    return (long long)t;
+    ((PathMapBody1411f0590*)this)->PathMapBody1411f0590::PathMapBody1411f0590();
+    return (long long)this;
 }

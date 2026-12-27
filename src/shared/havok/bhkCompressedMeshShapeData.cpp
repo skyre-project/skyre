@@ -525,8 +525,8 @@ __forceinline void ShareElements(clib::hkArrayOf<T>& array, const clib::hkArray&
     for (int i = 0; i < source.size; ++i) Share(array.items[i], ((const T*)source.data)[i]);
 }
 }
-extern "C" void bhkCompressedMeshShapeData_dtor_a7d20(bhkCompressedMeshShapeData* a1, __int64 a2, __int64 a3, __int64 a4);  // 1410a7d20
-extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
+extern "C" void bhkCompressedMeshShapeData_dtor_a7d20(bhkCompressedMeshShapeData* self) throw(...);  // 1410a7d20
+extern "C" void crt_global_delete(void* block, unsigned int size) throw(...);  // 141177a80
 extern "C" MemoryManager DAT_14369a810;
 extern "C" volatile int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
@@ -1054,27 +1054,21 @@ void bhkCompressedMeshShapeData::CopyTo(hkpCompressedMeshShape* shape /* src: GU
 
 // sub_1410abf90  name: bhkCompressedMeshShapeData::~bhkCompressedMeshShapeData  // src: COMMONLIB (vtable slot 0x0: ~bhkCompressedMeshShapeData() override)
 // sub_1410abf90: calls sub_1410a7d20, then dispatches on flag bits 0/2 (once-init + sub_140cde6a0 or sub_141177a80); returns a1.
-bhkCompressedMeshShapeData* bhkCompressedMeshShapeData::Destruct_1410abf90(__int64 flags /* src: GUESS (medium) */, __int64 arg3 /* src: GUESS (low) */, __int64 arg4 /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Obj10abf90.cpp)
+bhkCompressedMeshShapeData* bhkCompressedMeshShapeData::Destruct_1410abf90(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410abf90);
-    try {
-        unsigned char flagByte = flags;  // src: GUESS (high) low byte holds the dtor flag bits
-        // ClearData: releases the owned mesh arrays before the object itself is freed
-        bhkCompressedMeshShapeData_dtor_a7d20(this, flags, arg3, arg4);
-        if ((flagByte & 1) == 0)
-            return this;
-        if ((flagByte & 4) != 0) {
-            // flag bit 2 set: free through the separate deleter path
+    // releases the owned mesh arrays
+    bhkCompressedMeshShapeData_dtor_a7d20(this);
+    if (flags & 1) {
+        if (!(flags & 4)) {
+            if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
+            MemoryManager_Instance_cbuffer.Deallocate(this, true);
+        } else {
             crt_global_delete(this, 0x100);
-            return this;
         }
-        // one-time init of the memory manager handle before deallocating
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(this, true);
-        return this;
-    } catch (...) {
-        throw;
     }
+    return this;
 }
 
 // sub_1410a7b80  name: bhkCompressedMeshShapeData::Create  // src: GUESS (confidence: medium) (allocates 0x100 aligned block under tag 0x35, then passes it to the bhkCompressedMeshShapeData const)

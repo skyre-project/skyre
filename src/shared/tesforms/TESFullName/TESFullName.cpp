@@ -337,14 +337,13 @@ __int64 TESFullName::LoadWithAllocTag(__int64 arg /* src: GUESS (low) */) {
 
 // sub_1401e8370  name: TESFullName::CompareComponent  // src: FO4_PDB (order: between 1401e82d0 and 1401e83d0; same size, no other candidate close, 2 direct neighbours paired; FO4 size 89, here 89)
 // sub_1401e8370: dynamic_cast a2 to BaseFormComponent; if null return true, else negate sub_14020d3d0(a1+8, vfunc0x28(obj)).
+// body: MUDCRAB (unmapped/support/FreeFunction_1e8370.cpp)
 bool TESFullName::CompareComponent(BaseFormComponent* form /* src: GUESS (medium) */) {
     SKD_FN(1401e8370);
     Struct_1401e8370_self* self /* src: GUESS (medium) */ = (Struct_1401e8370_self*)this;
-    // Cast to BaseFormComponent via RTTI; a missing component means nothing to compare.
-    TESFullName* component = (TESFullName*)RTDynamicCast_a97da(form, 0, BaseFormComponent_TypeDescriptor, TESFullName_TypeDescriptor, 0);  // src: GUESS (high)
-    if (!component)
-        return true;
-    // Vtable slot 5 (offset 0x28) supplies the key that is looked up in self+8.
-    char* key = (char*)component->GetFullName();  // src: GUESS (low)
-    return !BGSLocalizedString_GetEquals(&self->unk08, key);
+    bool different = true;
+    if (TESFullName* component = (TESFullName*)RTDynamicCast_a97da(form, 0, BaseFormComponent_TypeDescriptor, TESFullName_TypeDescriptor, 0)) {  // src: GUESS (high)
+        different = !BGSLocalizedString_GetEquals(&self->unk08, (char*)component->GetFullName());
+    }
+    return different;
 }

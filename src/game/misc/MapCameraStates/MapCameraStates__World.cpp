@@ -684,7 +684,7 @@ void MapCameraStates__World::UpdateCameraAngles() {
 
 // sub_1409989f0  name: MapCameraStates::World::~World  // src: EXE (RTTI MapCameraStates::World; scalar deleting destructor slot 0 of vtbl_1419864b0)
 // MapCameraStates::World scalar deleting dtor: releases child at +0x68 (size 0x38), then self (size 0x78) if a2&1.
-MapCameraStates__World* MapCameraStates__World::Destruct_1409989f0(char flags /* src: GUESS (medium) */) {
+MapCameraStates__World* MapCameraStates__World::Destruct_1409989f0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1409989f0);
     MapCameraStates__World* self /* src: GUESS (high) */ = this;  // src: GUESS (confidence: low) (read off the code: self -> MapCameraStates__World)
     TESRegionDataNode* child = (TESRegionDataNode*)self->mapData;  // src: GUESS (medium) (child object at +0x68)

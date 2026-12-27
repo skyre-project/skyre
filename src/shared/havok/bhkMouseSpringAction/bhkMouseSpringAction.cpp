@@ -215,21 +215,28 @@ long long bhkMouseSpringAction::CreateCinfo(bool* isSerializableNull /* src: GUE
     return (long long)this->serializable;
 }
 
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope14109f4a0 {
+    unsigned int previous;
+    AllocTagScope14109f4a0(unsigned int tag) { previous = core1_tlsAllocTag; core1_tlsAllocTag = tag; }
+    ~AllocTagScope14109f4a0() { core1_tlsAllocTag = previous; }
+};
+}
+
 // sub_14109f4a0  name: bhkMouseSpringAction::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 // Sets TLS tag +0x768 to 0x31 for the scope; if a2 and a1->[0x18] is set, releases it via heap mgr and clears it.
+// body: MUDCRAB (leaves/ScopedScrapFree.cpp)
 void bhkMouseSpringAction::KillCinfo(char releaseBlock /* src: GUESS (medium) */) {
     SKD_FN(14109f4a0);
-    char* tagSlot = ((char**)__readgsqword(0x58))[(*(unsigned int*)&g_tls_index)] + 0x768;  // src: GUESS (medium)
-    TagScope_14109f4a0 tg((int*)tagSlot, 0x31);  // src: GUESS (low)
-    if (releaseBlock) {
-        u64 blockAddr = (u64)this->serializable;  // src: GUESS (medium)
-        if (blockAddr) {
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
-            heap->Deallocate(blockAddr);
-            this->serializable = 0;
-        }
+    AllocTagScope14109f4a0 tag(0x31);
+    if (releaseBlock && this->serializable) {
+        void* object = this->serializable;
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
+        MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Deallocate((unsigned long long)object);
+        this->serializable = 0;
     }
 }
 
@@ -291,14 +298,14 @@ __forceinline void SwapBytes(MouseSpringSettings* settings) {
 }
 
 // sub_14109f6a0  name: bhkMouseSpringAction::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
-long long bhkMouseSpringAction::LoadBinary_14109f6a0(NiStream* stream) {
+// body: MUDCRAB (unmapped/support/Obj109f6a0.cpp)
+void bhkMouseSpringAction::LoadBinary_14109f6a0(NiStream* stream) {
     SKD_FN(14109f6a0);
-    const long long result = bhkUnaryAction_LoadBinary(this, stream);
+    bhkUnaryAction_LoadBinary(this, stream);
     if (stream->sourceIsLittleEndian != 1) {  // a big-endian file
         bool scratch;  // src: GUESS (low) (out-parameter of Unk_2F, value unused)
         SwapBytes((MouseSpringSettings*)this->CreateCinfo(&scratch));
     }
-    return result;
 }
 
 // sub_14109f750  name: bhkMouseSpringAction::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)

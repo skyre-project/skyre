@@ -2,125 +2,118 @@
 // sub_1409b87d0: BSTScatterTable grow/rehash (24-byte entries, 32-bit key hash via sub_140ce2570)
 #include "types/MemoryManager.h"
 #include <stdint.h>
+#include <string.h>
 #include "global_names.h"  // global names
+
 struct MemoryManager;
+extern "C" MemoryManager DAT_14369a810;
+extern "C" volatile int DAT_14369ac98;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 
-extern "C" __declspec(dllimport) int* _errno(void);
-extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
-
-extern "C" MemoryManager DAT_14369a810;
-extern "C" volatile int DAT_14369ac98;
-
 namespace {
+
 struct Entry {
     uint32_t key;
-    uint32_t pad;
-    uint64_t val;
+    uint64_t value;
     Entry* next;
 };
 
-struct Table {
+struct ScatterTable {
     uint32_t pad0;
-    uint32_t capacity;
+    uint32_t size;
     uint32_t freeCount;
     uint32_t freeOffset;
     Entry* sentinel;
     uint64_t pad18;
-    Entry* entries;
+    Entry* table;
 };
+
 }  // namespace
 
-extern "C" void sub_1409b87d0(Table* self) {
-    uint32_t oldCap = self->capacity;  // src: GUESS (medium) old bucket count
-    Entry* oldEntries = self->entries;  // src: GUESS (medium) old bucket array
-    uint32_t newCap = oldCap ? (oldCap * 2) : 8;  // src: GUESS (medium) doubled capacity, minimum 8
+static __forceinline void InitMemoryManager() {
+    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
+}
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    }
-    Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * newCap, 0, false);  // src: GUESS (medium) new bucket array
-    self->entries = newEntries;
-    self->capacity = newCap;
-    self->freeCount = newCap;
-    self->freeOffset = newCap;
-
-    if (newEntries && newCap) {
-        Entry** pNext = &newEntries[0].next;  // src: GUESS (high) walks next links to clear them
-        uint32_t count = newCap;  // src: GUESS (high) loop counter
+// an empty slot, searched backwards from the last one taken
+static __forceinline Entry* GetNewEntry(ScatterTable* table, Entry* entries) {
+    Entry* entry = nullptr;
+    const unsigned freeCount = table->freeCount;
+    if (freeCount) {
+        const unsigned mask = table->size - 1;
         do {
-            *pNext = nullptr;
-            pNext += 3;
-            --count;
-        } while (count);
+            table->freeOffset = (table->freeOffset - 1) & mask;
+            Entry* candidate = &entries[table->freeOffset];
+            if (!candidate->next)
+                entry = candidate;
+        } while (!entry);
+        table->freeCount = freeCount - 1;
+    }
+    return entry;
+}
+
+// body: MUDCRAB (unmapped/support/FreeFunction_9b87d0.cpp)
+extern "C" void sub_1409b87d0(ScatterTable* self) {
+    unsigned oldCapacity = self->size;
+    Entry* oldEntries = (Entry*)self->table;
+    const unsigned newCapacity = oldCapacity ? (oldCapacity * 2) : 8;
+
+    InitMemoryManager();
+    Entry* newEntries = (Entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sizeof(Entry) * newCapacity, 0, false);
+
+    self->table = newEntries;
+    self->size = newCapacity;
+    self->freeCount = newCapacity;
+    self->freeOffset = newCapacity;
+
+    // every bucket starts empty
+    if (newEntries) {
+        Entry* entry = newEntries;
+        for (unsigned i = newCapacity; i != 0; --i) {
+            entry->next = nullptr;
+            ++entry;
+        }
     }
 
     if (oldEntries) {
-        for (Entry* it = oldEntries; oldCap; ++it) {  // src: GUESS (medium) iterator over old entries
-            --oldCap;
-            if (it->next != nullptr) {
-                unsigned hash1;  // src: GUESS (medium) hash of the entry key
-                BSCRC32_CRC_4Bytes(&hash1, it->key);
-                Entry* table = self->entries;  // src: GUESS (medium) current bucket array
-                if (table) {
-                    uint32_t mask = self->capacity - 1;  // src: GUESS (high) capacity - 1
-                    Entry* target = &table[hash1 & mask];  // src: GUESS (medium) home bucket of the entry
-                    if (target->next != nullptr) {
-                        uint32_t freeCnt = self->freeCount;  // src: GUESS (medium) free slots remaining
-                        Entry* freeSlot = nullptr;  // src: GUESS (medium) free slot found by backward scan
-                        if (freeCnt) {
-                            uint32_t offset = self->freeOffset;  // src: GUESS (medium) free scan cursor
-                            do {
-                                offset = (offset - 1) & mask;
-                                self->freeOffset = offset;
-                                Entry* cand = &table[offset];  // src: GUESS (medium) candidate free slot
-                                if (cand->next == nullptr) {
-                                    freeSlot = cand;
-                                }
-                            } while (!freeSlot);
-                            self->freeCount = freeCnt - 1;
-                        }
-
-                        unsigned hash2;  // src: GUESS (medium) hash of the occupant's key
-                        BSCRC32_CRC_4Bytes(&hash2, target->key);
-                        Entry* head = &table[hash2 & (self->capacity - 1)];  // src: GUESS (medium) occupant's home bucket
-                        if (target == head) {
-                            if (freeSlot) {
-                                *freeSlot = *it;
-                            } else {
-                                *_errno() = 0x16;
-                                _invalid_parameter_noinfo();
-                            }
-                            freeSlot->next = target->next;
-                            target->next = freeSlot;
-                        } else {
-                            for (Entry* cur = head->next; cur != target; cur = cur->next) {  // src: GUESS (medium) walk chain to find predecessor
-                                head = cur;
-                            }
-                            if (freeSlot) {
-                                *freeSlot = *target;
-                            } else {
-                                *_errno() = 0x16;
-                                _invalid_parameter_noinfo();
-                            }
-                            head->next = freeSlot;
-                            *target = *it;
-                            target->next = self->sentinel;
-                        }
-                    } else {
-                        *target = *it;
-                        target->next = self->sentinel;
+        Entry* old = oldEntries;
+        while (oldCapacity--) {
+            if (old->next) {
+                unsigned hash;
+                BSCRC32_CRC_4Bytes(&hash, old->key);
+                Entry* entries = (Entry*)self->table;
+                if (entries) {
+                    Entry* target = &entries[hash & (self->size - 1)];
+                    if (!target->next) {
+                        memcpy_s(target, sizeof(Entry), old, sizeof(Entry));
+                        target->next = (Entry*)self->sentinel;
                         --self->freeCount;
+                    } else {
+                        Entry* spare = GetNewEntry(self, entries);
+                        unsigned targetHash;
+                        BSCRC32_CRC_4Bytes(&targetHash, target->key);
+                        Entry* home = &entries[targetHash & (self->size - 1)];
+                        if (target == home) {
+                            memcpy_s(spare, sizeof(Entry), old, sizeof(Entry));
+                            spare->next = target->next;
+                            target->next = spare;
+                        } else {
+                            Entry* previous = home;
+                            while (previous->next != target)
+                                previous = previous->next;
+                            memcpy_s(spare, sizeof(Entry), target, sizeof(Entry));
+                            previous->next = spare;
+                            memcpy_s(target, sizeof(Entry), old, sizeof(Entry));
+                            target->next = (Entry*)self->sentinel;
+                        }
                     }
                 }
             }
+            ++old;
         }
-
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
+        InitMemoryManager();
         MemoryManager_Instance_cbuffer.Deallocate(oldEntries, false);
     }
 }

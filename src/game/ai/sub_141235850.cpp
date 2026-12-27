@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_141235850_ctrl) == 0x28, "Struct_141235850_ctrl layo
 extern "C" void IMovementState_GetRotation(void* a1, void* a2);  // 1411d66a0
 extern "C" long long MovementUtils_ComputeDirectionFromEulerAngles(long long a1, float* a2);  // 14120e310
 extern "C" long long* sub_141236cd0(void);
-extern "C" unsigned int sub_141218a40(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6);
+extern "C" void sub_141218a40(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6);
 
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;

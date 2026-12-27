@@ -22,5 +22,5 @@ extern "C" void sub_1415deb50(Struct_1415deb50_menu* menu /* src: GUESS (medium)
     sub_1415e5a00(menu->unk58, 0);
     OfflineLoadOrder_SaveIfChanged(menu);
     sub_1415ee420(menu->unk60, 7, 0, 0);
-    return sub_1415c1cc0(3u, "UIMenuOK", 0, 0);
+    ((void (*)(unsigned, const char*))sub_1415c1cc0)(3u, "UIMenuOK");  // the original passes two arguments
 }

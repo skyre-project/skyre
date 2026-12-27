@@ -82,7 +82,7 @@ struct BGSProcedureFollow : public BGSProcedureTyped {
     SKD_METHOD void Process(char** ctx /* src: GUESS (low) */); // sub_14046ee20
     SKD_METHOD unsigned* GetFollowTarget(unsigned* outDword /* src: GUESS (medium) */, Struct_14046ef90* ref /* src: GUESS (low) */); // sub_14046ef90
     SKD_METHOD BGSProcedureFollow* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1404724c0
-    static SKD_METHOD void InitSDM();                   // sub_14046f040
+    static __declspec(noinline) void InitSDM();                   // sub_14046f040
 };
 
 static_assert(sizeof(BGSProcedureFollow) == 0x38, "BGSProcedureFollow layout");

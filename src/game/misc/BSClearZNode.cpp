@@ -53,18 +53,36 @@ BSClearZNode* BSClearZNode::Construct() {
     return this;
 }
 
+namespace {
+// the NiNode part of a BSClearZNode, and the fields the destructor resets; src: SHAPE
+struct ClearZNodeBasePart {
+    void* vtbl;
+    ~ClearZNodeBasePart() { NiNode_dtor_e19d0((Node*)this); }
+    static void operator delete(void* p, size_t size) { operator_delete_sized(p, (unsigned int)size); }
+};
+struct ClearZNodePart : ClearZNodeBasePart {
+    unsigned char _pad_08[0x120];
+    bool unk128;   // 128
+    bool unk129;   // 129
+    float unk12C;  // 12C
+    float unk130;  // 130
+    ~ClearZNodePart() {
+        vtbl = BSClearZNode_vftable;
+        unk128 = false;
+        unk129 = false;
+        unk130 = 100.0f;
+        unk12C = 283840.0f;
+    }
+};
+}
+
 // sub_141563c30  name: BSClearZNode::~BSClearZNode  // src: FNV_XBOX_PDB (vtable slot 0x0 of BSClearZNode, by order between named slots)
 // sub_141563c30: BSClearZNode-style ctor; zero word at +0x128, consts at +0x12c/+0x130, base ctor, optional free(size 0x138) when bit0 of a2 set.
+// body: MUDCRAB (unmapped/support/BSClearZNode_1563c30.cpp)
 BSClearZNode* BSClearZNode::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {
     SKD_FN(141563c30);
-    // +0x128 is past the header's known prefix, so it stays a raw store
-    this->changeFarClip = 0;
-    *(void**)this = BSClearZNode_vftable;
-    // float constants stored as raw bit patterns
-    this->nearClip = 0x42C80000u;
-    this->farClip = 0x488A9800u;
-    NiNode_dtor_e19d0((Node*)this);
+    ((ClearZNodePart*)this)->~ClearZNodePart();
     if ((freeFlags & 1) != 0)
-        operator_delete_sized(this, 0x138u);
+        ClearZNodePart::operator delete(this, 0x138);
     return this;
 }

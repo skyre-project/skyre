@@ -111,8 +111,8 @@ struct Struct_141554cd0_base {
 static_assert(sizeof(Struct_141554cd0_base) == 0x10, "Struct_141554cd0_base layout");
 }
 extern "C" char DAT_1417f5d88[];
-extern "C" void crt_NiFree(char* str);  // 140eaca30
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void crt_NiFree(char* str) throw(...);  // 140eaca30
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" char DAT_1417f5d68[];
 extern "C" char DAT_141803408[];
 extern "C" char DAT_14182cf58[];
@@ -223,37 +223,48 @@ NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_CombatGroup(unsigned int flag
     return (NiTPrimitiveArray*)self;
 }
 
+namespace {
+struct PrimitiveArray140eebb50 {
+    const void* vtbl;
+    void* data;
+    ~PrimitiveArray140eebb50() {
+        vtbl = NiTArray_short_NiTMallocInterface_short_vftable;
+        crt_NiFree((char*)data);
+    }
+};
+}
+
 // sub_140eebb50  name: NiTPrimitiveArray<unsigned short>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of NiTArray<unsigned short,NiTMallocInterface<unsigned short> >; the LE vtable of the class has the same number of slots and this function there)
 // sub_140eebb50: scalar deleting destructor for NiTArray<unsigned short> (size 0x18 delete when flags&1)
-NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_UShort(unsigned int flags /* src: GUESS (medium) (bit 0 selects delete-this) */) {
+// body: MUDCRAB (gamebryo/nimain/NiTPrimitiveArray_ushort__eebb50.cpp)
+NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_UShort(unsigned int flags /* src: GUESS (medium) (bit 0 selects delete-this) */) noexcept {
     SKD_FN(140eebb50);
-    Struct_140eebb50_self* self = (Struct_140eebb50_self*)this;  // src: GUESS (medium) (object being destroyed)
-    try {
-        self->unk00 = NiTArray_short_NiTMallocInterface_short_vftable;  // reset vtable pointer first
-        crt_NiFree(self->unk08);  // free the data buffer at +8
-        if (flags & 1)
-            operator_delete_sized(self, 0x18);  // operator delete, size 0x18
-    } catch (...) {
-        throw;
+    ((PrimitiveArray140eebb50*)this)->~PrimitiveArray140eebb50();
+    if (flags & 1)
+        operator_delete_sized(this, 0x18);
+    return this;
+}
+
+namespace {
+struct PrimitiveArray140eee2c0 {
+    const void* vtbl;
+    void* data;
+    ~PrimitiveArray140eee2c0() {
+        vtbl = NiTArray_int_NiTMallocInterface_int_vftable;
+        crt_NiFree((char*)data);
     }
-    return (NiTPrimitiveArray*)self;
+};
 }
 
 // sub_140eee2c0  name: NiTPrimitiveArray<unsigned int>::`scalar deleting destructor'  // src: LE_MAP (??_G?$NiTPrimitiveArray@I@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$NiTPrimitiveArray@I)
 // NiTArray<unsigned int,...> scalar deleting destructor (sub_140eee2c0)
-NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_UInt(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (gamebryo/nimain/NiTPrimitiveArray_uint__eee2c0.cpp)
+NiTPrimitiveArray* NiTPrimitiveArray::DeletingDtor_UInt(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(140eee2c0);
-    Struct_140eee2c0_self* self /* src: GUESS (high) */ = (Struct_140eee2c0_self*)this;
-    try {
-        // Reset the vtable pointer, release the element buffer, then free self if bit 0 is set.
-        self->unk00 = NiTArray_int_NiTMallocInterface_int_vftable;
-        crt_NiFree(self->unk08);  // src: GUESS (low)
-        if (flags & 1)
-            operator_delete_sized(self, 0x18);
-    } catch (...) {
-        throw;
-    }
-    return (NiTPrimitiveArray*)self;  // src: GUESS (low)
+    ((PrimitiveArray140eee2c0*)this)->~PrimitiveArray140eee2c0();
+    if (flags & 1)
+        operator_delete_sized(this, 0x18);
+    return this;
 }
 
 // sub_140f1af80  name: NiTPrimitiveArray<char * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (NiTPrimitiveArray<char * __ptr64>::`scalar deleting destructor', vtable sim 0.68)

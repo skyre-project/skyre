@@ -1401,28 +1401,27 @@ long long Actor::GetFireNode(TESObjectWEAP* weapon /* src: GUESS (low) */) {
     return checkResult;  // src: GUESS (low)
 }
 
+namespace {
+__forceinline bool FlagIsClear_140692340(unsigned flags, unsigned bit) { return ((~(flags >> bit)) & 1) != 0; }
+}
+
 // sub_140692340  name: Actor::GetCachedMovementSpeed  // src: GUESS (confidence: low) (caches a float in the process state under flag 0x2000, recomputes via vslot 0x758, and is shared by )
 // Returns cached float at obj->[0xf8]->[0x50]+0x1c, refreshing via vslot 0x758 and setting flag 0x2000 when clear.
+// body: MUDCRAB (skyrim_shared/actors/Actor_692340.cpp)
 float Actor::GetCachedMovementSpeed_140692340() {
     SKD_FN(140692340);
     AIProcess* process = this->currentProcess;  // src: GUESS (medium)
-    if (process) {
-        CachedValues* state = process->cachedValues;  // src: GUESS (low)
-        if (state) {
-            if (state->flags & 0x2000)
-                return state->cachedRunSpeed;
-            // Cache is stale: recompute via the virtual getter and store it back.
-            float value = this->GetRunSpeed();  // src: GUESS (low)
-            process = this->currentProcess;
-            if (process) {
-                state = process->cachedValues;
-                if (state) {
-                    state->cachedRunSpeed = value;
-                    process->cachedValues->flags |= 0x2000u;
-                }
-            }
-            return value;  // src: GUESS (low)
+    if (process && process->cachedValues) {
+        if (!FlagIsClear_140692340(process->cachedValues->flags, 13))
+            return process->cachedValues->cachedRunSpeed;
+        // Cache is stale: recompute via the virtual getter and store it back.
+        const float value = this->GetRunSpeed();  // src: GUESS (low)
+        process = this->currentProcess;
+        if (process && process->cachedValues) {
+            process->cachedValues->cachedRunSpeed = value;
+            process->cachedValues->flags |= 0x2000u;
         }
+        return value;
     }
     return this->GetRunSpeed();
 }
@@ -2857,19 +2856,15 @@ void Actor::AddRemoveRelationsonOwnershipFactionsToPlayer(bool useFirstSink /* s
 
 // sub_14069dbd0  name: Actor::AddBackCrime  // src: FO4_PDB (order: between 14069dab0 and 14069df00; position, no other candidate close, 1 direct neighbour paired; FO4 size 107, here 96)
 // sub_14069dbd0: if this->+0x60 is set, call sub_1403b4b40(ptr,1); notify sub_140781c50; if item->+0xC matches the global stamp, call sub_140645fe0 and sub_140161c50(a1+0x70, item). (src: GUESS (low))
-unsigned long long Actor::AddBackCrime(Struct_14069dbd0* item /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj69dbd0.cpp)
+void Actor::AddBackCrime(Struct_14069dbd0* item /* src: GUESS (medium) */) {
     SKD_FN(14069dbd0);
-    TESFaction* ownedObj = (TESFaction*)item->crimeFaction;  // src: GUESS (low)
-    if (ownedObj) {
-        TESFaction_SetPCAnEnemy(ownedObj, 1);
-    }
+    if (item->crimeFaction)
+        TESFaction_SetPCAnEnemy((TESFaction*)item->crimeFaction, 1);
     // notify the global listener before the stamp check
     ProcessLists_AddtoGlobalCrimeList(((char*)ProcessLists_pInstance), (char*)item);
-    unsigned int stamp = hPlayer;  // src: GUESS (medium)
-    if (item->criminalHandle == stamp) {
+    if (item->criminalHandle == hPlayer)
         ExtraDataList_AddToPlayerCrimeList((char*)&this->extraList, item, Calendar_GetHour(Calendar_pInstance));
-    }
-    return stamp;  // src: GUESS (low)
 }
 
 // sub_14069dce0  name: Actor::QueueEquipObject  // src: LE_MAP (?QueueEquipObject@Actor@@QAEXPAVTESBoundObject@@AAUObjectEquipParams@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

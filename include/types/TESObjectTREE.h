@@ -150,7 +150,7 @@ struct TESObjectTREE : public TESBoundObject, public TESModel, public TESFullNam
     SKD_METHOD void Destruct();                         // sub_140287e40
     SKD_METHOD unsigned int InitItemImpl_140288260();   // sub_140288260
     SKD_METHOD char Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRef, bool arg3 /* src: GUESS (low) */, TESBoundObject* object /* src: GUESS (high) */, unsigned targetCount /* src: GUESS (medium) */);           // sub_140288330
-    SKD_METHOD TESObjectTREE* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_140288530
+    __declspec(noinline) TESObjectTREE* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept;       // sub_140288530
 };
 
 static_assert(sizeof(TESObjectTREE) == 0xC8, "TESObjectTREE layout");

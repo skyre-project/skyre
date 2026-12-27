@@ -174,9 +174,9 @@ extern "C" void NiNode_UpdateRigidDownwardPass(NiNode* self, char* updateData, u
 extern "C" void NiAVObject_Cull(NiAVObject* node, void* visitor, unsigned int a3);  // 140ee0f30
 struct Node;
 extern "C" char DAT_141a480a8[];
-extern "C" void crt_NiFree(char* a);  // 140eaca30
-extern "C" void NiNode_dtor_e19d0(Node* self);  // 140ee19d0
-extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
+extern "C" void crt_NiFree(char* a) throw(...);  // 140eaca30
+extern "C" void NiNode_dtor_e19d0(Node* self) throw(...);  // 140ee19d0
+extern "C" void operator_delete_sized(char*, unsigned long long) throw(...);  // 1415a743c
 namespace {
 // Struct_140eee080_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eee080_p_2 {
@@ -675,19 +675,33 @@ void NiSwitchNode::OnVisible(NiCullingProcess* process /* src: GUESS (high) */, 
     }
 }
 
+namespace {
+struct SwitchNodeBase140eee310 {
+    ~SwitchNodeBase140eee310() { NiNode_dtor_e19d0((Node*)this); }
+};
+struct ChildRevArray140eee310 {
+    const void* vtbl;
+    void* data;
+    ~ChildRevArray140eee310() {
+        vtbl = NiTArray_int_NiTMallocInterface_int_vftable;
+        crt_NiFree((char*)data);
+    }
+};
+struct SwitchNode140eee310 : SwitchNodeBase140eee310 {
+    unsigned char unk00[0x138];
+    ChildRevArray140eee310 childRevID;
+    ~SwitchNode140eee310() {}
+};
+}
+
 // sub_140eee310  name: NiSwitchNode::~NiSwitchNode  // src: COMMONLIB (vtable slot 0x0: ~NiSwitchNode() override)
 // sub_140eee310: NiTArray<unsigned> ctor-like init; sets vftable, calls helpers, conditional free thunk, returns self.
-NiSwitchNode* NiSwitchNode::DeletingDtor(unsigned int flag) {
+// body: MUDCRAB (gamebryo/nimain/NiSwitchNode_eee310.cpp)
+NiSwitchNode* NiSwitchNode::DeletingDtor(unsigned int flag) noexcept {
     SKD_FN(140eee310);
-    try {
-        this->childRevID.__vftable = NiTArray_int_NiTMallocInterface_int_vftable;
-        crt_NiFree((char*)this->childRevID.data);
-        NiNode_dtor_e19d0((Node*)this);
-        if ((flag & 1) != 0)
-            operator_delete_sized((char*)this, 0x150);
-    } catch (...) {
-        throw;
-    }
+    ((SwitchNode140eee310*)this)->~SwitchNode140eee310();
+    if (flag & 1)
+        operator_delete_sized((char*)this, 0x150);
     return this;
 }
 

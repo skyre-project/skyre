@@ -64,7 +64,7 @@ struct BGSProcedureFollowExecState : public BGSTypedItem {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void** Destruct();                       // sub_14046f830
-    SKD_METHOD __int64 CleanUp(Actor** actorSlot /* src: GUESS (low) (slot holding the actor pointer) */);           // sub_14046f970
+    __declspec(noinline) void CleanUp(Actor** actorSlot /* src: GUESS (low) (slot holding the actor pointer) */);           // sub_14046f970
     SKD_METHOD unsigned int RecycleChildren();          // sub_14046fad0
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */); // sub_14046fc90
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_14046ff60

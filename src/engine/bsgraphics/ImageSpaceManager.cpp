@@ -979,7 +979,7 @@ static_assert(sizeof(Struct_1414edfd0_self) == 0x1E0, "Struct_1414edfd0_self lay
 }
 extern "C" unsigned int ImageSpaceEffectTemporalAA_Render(void* p, long long a, int b);  // 141543e90
 extern "C" void ImageSpaceEffectDepthOfField_Render_3e620(void* p, unsigned int a, unsigned int b);  // 14153e620
-extern "C" long long sub_141540ae0(void* p, long long, unsigned int b);
+extern "C" unsigned int sub_141540ae0(void* p, unsigned int a, unsigned int b);
 extern "C" long long ImageSpaceManager_RenderEffect_ee060(void* p, unsigned int a, unsigned int b, int c, long long d);  // 1414ee060
 extern "C" ImageSpaceManager* DAT_1433d40a0;
 namespace {
@@ -1150,10 +1150,11 @@ void ImageSpaceManager::ResetToBaseData() {
 
 // sub_1414eeca0  name: ImageSpaceManager::ApplyModDataLimited  // src: FO4_PDB (matched by hand, confidence: medium: object order, body, callers; ImageSpaceManager::ApplyModDataLimited: adds the two halves of a modifier's data to the manager's with a factor; TESImageSpaceModifier::Apply ends with it)
 // sub_1414eeca0: calls sub_1415370b0(self+0xC8,...) then tail-calls sub_141537310(self+0xC8, a4, a3, f).
-void* ImageSpaceManager::ApplyModDataLimited(void* firstArg /* src: GUESS (low) (passed only to the first callee) */, void* sharedArg /* src: GUESS (low) (passed to both callees) */, void* secondArg /* src: GUESS (low) (passed only to the second callee) */, float f /* src: GUESS (low) (forwarded unchanged to both callees) */) {
+// body: MUDCRAB (unmapped/support/Obj14eeca0.cpp)
+void ImageSpaceManager::ApplyModDataLimited(void* firstArg /* src: GUESS (low) (passed only to the first callee) */, void* sharedArg /* src: GUESS (low) (passed to both callees) */, void* secondArg /* src: GUESS (low) (passed only to the second callee) */, float f /* src: GUESS (low) (forwarded unchanged to both callees) */) {
     SKD_FN(1414eeca0);
     ImageSpaceData_ApplyBaseModifier(&this->data, firstArg, sharedArg, f);
-    return sub_141537310(&this->data, secondArg, sharedArg, f);
+    ((void (*)(void*, void*))sub_141537310)(&this->data, secondArg);
 }
 
 // sub_1414eee10  name: ImageSpaceManager::InitEffects  // src: LE_MAP (?InitEffects@ImageSpaceManager@@IAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -1780,15 +1781,15 @@ void ImageSpaceManager::SetupEffects() {
 
 // sub_1414edfd0  name: ImageSpaceManager::ValidateResourceId  // src: GUESS (confidence: low) (chains lookups through three member pointers, returns resolved id, reports mismatch vs expected to e)
 // sub_1414edfd0: calls chain on a1 members; if a3 != result, reports via sub_1414ee060, else returns result.
-long long ImageSpaceManager::ValidateResourceId(s64 key /* src: GUESS (low) */, int expected /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/Obj14edfd0.cpp)
+void ImageSpaceManager::ValidateResourceId(s64 key /* src: GUESS (low) */, int expected /* src: GUESS (medium) */) {
     SKD_FN(1414edfd0);
     unsigned int id = ImageSpaceEffectTemporalAA_Render(this->BSImagespaceShaderISSILComposite, key, 2);  // src: GUESS (low)
     ImageSpaceEffectDepthOfField_Render_3e620(this->BSImagespaceShaderISBlur, id, id);
     unsigned int resolved = sub_141540ae0(this->BSImagespaceShaderISCompositeVolumetricLighting, id, id);  // src: GUESS (low)
     // Mismatch against the expected value is reported to the error sink.
     if (expected != (int)resolved)
-        return ImageSpaceManager_RenderEffect_ee060(ImageSpaceManager_pInstance, 0x22, resolved, expected, 0);  // src: GUESS (low)
-    return resolved;  // src: GUESS (low)
+        ImageSpaceManager_RenderEffect_ee060(ImageSpaceManager_pInstance, 0x22, resolved, expected, 0);  // src: GUESS (low)
 }
 
 // sub_1414ee2b0  name: ImageSpaceManager::RenderShapeWithBoundResources  // src: GUESS (confidence: low) (binds two entries to slots 0/1, calls vtable Render on a shape, then unbinds)

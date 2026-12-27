@@ -27,27 +27,27 @@ struct Struct_14078b620_self {
 static_assert(sizeof(Struct_14078b620_self) == 0x10, "Struct_14078b620_self layout");
 }
 
-extern "C" void* sub_14078b620(Struct_14078b620_self* self /* src: GUESS (medium) */);
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void sub_14078b620(Struct_14078b620_self* self /* src: GUESS (medium) */) throw(...);
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 
-extern "C" void* sub_14078b620(Struct_14078b620_self* self /* src: GUESS (medium) */) {
-    Struct_14078b620_child* node = (Struct_14078b620_child*)self->unk08;  // src: GUESS (medium) list head at +8
-    Opaque_14078b620_lastLink* lastLink = 0;  // src: GUESS (medium) link slot of the last visited node, returned
-    if (node) {
-        do {
-            lastLink = (Opaque_14078b620_lastLink*)(&node->unk08);
-            node = node->unk08;
-            *(void**)lastLink = 0;
-            Struct_14078b620_child* child = (Struct_14078b620_child*)self->unk08;  // src: GUESS (medium) head re-read after recursion
-            if (child) {
-                sub_14078b620((Struct_14078b620_self*)child);
-                lastLink = (Opaque_14078b620_lastLink*)(((void* (*)(void*, unsigned))operator_delete_sized)(child, 0x10));
-            }
-            self->unk08 = node;
-        } while (node);
-        self->unk00 = 0;
-    } else {
-        self->unk00 = 0;
+namespace {
+// a BSSimpleList node: deleting it runs this function on it (what follows it)
+struct ListNode_78b620 {
+    unsigned int item;          // 00
+    unsigned int _pad_04;
+    ListNode_78b620* next;      // 08
+    ~ListNode_78b620() { sub_14078b620((Struct_14078b620_self*)this); }
+    static void operator delete(void* p) { operator_delete_sized(p, 0x10); }
+};
+}
+
+extern "C" void sub_14078b620(Struct_14078b620_self* self /* src: GUESS (medium) */) throw(...) {
+    ListNode_78b620* head = (ListNode_78b620*)self;
+    while (ListNode_78b620* node = head->next) {
+        ListNode_78b620* next = node->next;
+        node->next = 0;
+        delete head->next;
+        head->next = next;
     }
-    return lastLink;  // src: GUESS (low)
+    head->item = 0;
 }

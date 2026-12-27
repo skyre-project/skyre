@@ -9,21 +9,31 @@ struct Struct_14024fbc0_node {
 };
 static_assert(sizeof(Struct_14024fbc0_node) == 0x10, "Struct_14024fbc0_node layout");
 }
-extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void* sub_14024fbc0(Struct_14024fbc0_node* node /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */);
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
+extern "C" void* sub_14024fbc0(Struct_14024fbc0_node* node /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */) noexcept;
 
-extern "C" void* sub_14024fbc0(Struct_14024fbc0_node* node /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */) {
-    Struct_14024fbc0_node* cursor = (Struct_14024fbc0_node*)node->unk08;  // src: GUESS (medium)
-    // Detach each child from the chain, tear it down recursively, then advance.
-    for (; cursor; node->unk08 = cursor) {
-        void** nextSlot = &cursor->unk08;  // src: GUESS (medium)
-        cursor = (Struct_14024fbc0_node*)*nextSlot;
-        *nextSlot = 0;
-        Struct_14024fbc0_node* child = (Struct_14024fbc0_node*)node->unk08;  // src: GUESS (medium)
-        if (child)
-            sub_14024fbc0(child, 1);
+namespace {
+// one node of the list; its destructor takes the other nodes off one at a time
+struct ListNode14024fbc0 {
+    void* unk00;
+    Struct_14024fbc0_node* next;
+    __forceinline ~ListNode14024fbc0() {
+        while (next) {
+            Struct_14024fbc0_node** link = &((ListNode14024fbc0*)next)->next;
+            Struct_14024fbc0_node* rest = *link;
+            *link = 0;
+            if (next)
+                sub_14024fbc0(next, 1);
+            next = rest;
+        }
+        unk00 = 0;
     }
-    node->unk00 = 0;
+};
+}
+
+// body: MUDCRAB (leaves/SimpleListDeletingDtor.cpp)
+extern "C" void* sub_14024fbc0(Struct_14024fbc0_node* node /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */) noexcept {
+    ((ListNode14024fbc0*)node)->~ListNode14024fbc0();
     if (flags & 1)
         operator_delete_sized(node, 0x10);
     return node;  // src: GUESS (low)

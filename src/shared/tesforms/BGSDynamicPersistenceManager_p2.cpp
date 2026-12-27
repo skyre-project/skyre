@@ -92,7 +92,7 @@ inline void PushId(char* a4Arg, unsigned v) {
 }
 }
 struct MemoryManager;
-extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a) throw(...);  // 140ce0cb0
 extern "C" void* DAT_14219e5b8;
 extern "C" void* DAT_1421a3e48;
 struct BGSDynamicPersistenceManager;
@@ -227,33 +227,62 @@ unsigned BGSDynamicPersistenceManager::PromoteReferences(clib::BSTArray<void>* a
     return savedTag;  // src: GUESS (low)
 }
 
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void sub_140ce0970(void* self) throw(...);  // BSTArrayBase::BSTArrayBase
+extern "C" void BSTArrayHeapAllocator_dtor(void*);
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope1402043d0 {
+    unsigned int previous;
+    explicit AllocTagScope1402043d0(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~AllocTagScope1402043d0() { core1_tlsAllocTag = previous; }
+};
+// the 0x28-byte record: a singleton base, the array's two halves and a text pointer with its lengths
+struct StoreSingleton1402043d0 {
+    StoreSingleton1402043d0() { BGSDynamicPersistenceManager_pInstance = (Struct_1402043d0*)this; }
+    __declspec(noinline) ~StoreSingleton1402043d0() { BGSDynamicPersistenceManager_pInstance = 0; }
+};
+struct StoreBuffer1402043d0 {
+    char bytes[0x10];
+    StoreBuffer1402043d0() { BSTArrayHeapAllocator_ctor(this); }
+    ~StoreBuffer1402043d0() { BSTArrayHeapAllocator_dtor(this); }
+};
+struct StoreSize1402043d0 {
+    char bytes[0x8];
+    StoreSize1402043d0() { sub_140ce0970(this); }
+    ~StoreSize1402043d0() { BSTArrayBase_dtor_e0ca0(this); }
+};
+struct StoreArray1402043d0 {
+    StoreBuffer1402043d0 buffer;
+    StoreSize1402043d0 size;
+};
+struct StoreText1402043d0 {
+    char* data;
+    unsigned short length;
+    unsigned short capacity;
+    StoreText1402043d0() : data(0), length(0), capacity(0) {}
+};
+struct StoreRecord1402043d0 : StoreSingleton1402043d0 {
+    StoreArray1402043d0 items;  // 00
+    StoreText1402043d0 text;    // 18
+    static void* operator new(size_t size) throw() {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        return ((void* (*)(MemoryManager*, unsigned long long, unsigned int, bool))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* block) { operator_delete_sized(block, 0x28); }
+};
+}
+
 // sub_1402043d0  name: BGSDynamicPersistenceManager::Create  // src: FO4_PDB (order: between 1402043b0 and 140204490; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 197, here 181)
 // Allocates a 0x28-byte record via the MM singleton, stores it in globals, with TLS tag 0x59 scope.
 // static
-long long BGSDynamicPersistenceManager::Create() {
+// body: MUDCRAB (unmapped/support/ItemStore2043d0_2043d0.cpp)
+void BGSDynamicPersistenceManager::Create() {
     SKD_FN(1402043d0);
-    try {
-        unsigned* slot = &core1_tlsAllocTag;  // src: GUESS (medium) pointer to the TLS tag slot
-        unsigned old = *slot;  // src: GUESS (medium) saved TLS tag, restored on exit
-        *slot = 0x59;
-        // Lazily run the MM one-time init until the flag reads 2.
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1402043d0* record = (Struct_1402043d0*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium) allocated 0x28-byte record
-        Struct_1402043d0* storedRecord = record;  // src: GUESS (medium) copy of record kept for the global store
-        if (record) {
-            BGSDynamicPersistenceManager_pInstance = record;
-            BSTArrayHeapAllocator_ctor(record);
-            ((char* (*)(void* a))BSTArrayBase_ctor)(&record->unk10);
-            record->unk18 = 0;
-            record->unk20 = 0;
-        }
-        pDynamicPersistenceManager = storedRecord;
-        *slot = old;
-        return 0;
-    } catch (...) {
-        throw;
-    }
+    AllocTagScope1402043d0 tag(0x59);
+    pDynamicPersistenceManager = (Struct_1402043d0*)new StoreRecord1402043d0;
 }
 
 // sub_140205600  name: BGSDynamicPersistenceManager::RunQueuedTasks  // src: FO4_PDB (?RunQueuedTasks@BGSDynamicPersistenceManager@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 9.2)

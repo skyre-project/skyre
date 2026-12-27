@@ -68,10 +68,10 @@ struct BGSProcedureActivate : public BGSProcedureTyped {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 InitExecState(void* arContext /* name src: FO4_PDB */);      // sub_14045ef20
-    SKD_METHOD __int64 InitActorLocation(Struct_14045f000* arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */);     // sub_14045f000
+    SKD_METHOD void InitActorLocation(Struct_14045f000* arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */);     // sub_14045f000
     SKD_METHOD long long Process(char* arContext /* name src: FO4_PDB */); // sub_14045f080
     SKD_METHOD BGSProcedureActivate* DeletingDtor(unsigned int flags);       // sub_1404618b0
-    static SKD_METHOD long long InitSDM();              // sub_14045f160
+    static __declspec(noinline) void InitSDM();              // sub_14045f160
 };
 
 static_assert(sizeof(BGSProcedureActivate) == 0x38, "BGSProcedureActivate layout");

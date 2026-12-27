@@ -1,3 +1,4 @@
+#include <new>
 // name: MovementTypeData::MovementTypeData(const MovementTypeData&)  // src: GUESS (confidence: medium) (copies the name string and the table of 5 speed pairs with the rotation speeds; MovementMessageMovementTypeChange keeps a copy)
 
 namespace {
@@ -34,20 +35,38 @@ static_assert(sizeof(Struct_1407a74f0_src) == 0x40, "Struct_1407a74f0_src layout
 }
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 
+namespace {
+// the five pairs and the number after them, copied one by one
+struct PairNumbers_7a74f0 {
+    float values[5][2];
+    unsigned int unk28;
+    PairNumbers_7a74f0(const PairNumbers_7a74f0& other) { *this = other; }
+    PairNumbers_7a74f0& operator=(const PairNumbers_7a74f0& other) {
+        for (int i = 0; i < 5; i++) {
+            for (int j = 0; j < 2; j++) {
+                values[i][j] = other.values[i][j];
+            }
+        }
+        unk28 = other.unk28;
+        return *this;
+    }
+};
+struct Point_7a74f0 {
+    float x, y, z;
+};
+struct NamePart_7a74f0 {
+    void* text;
+    NamePart_7a74f0(const NamePart_7a74f0& other) { BSFixedString_ctor_b1040(this, (void*)&other); }
+};
+struct Part_7a74f0 {
+    NamePart_7a74f0 name;        // 00
+    PairNumbers_7a74f0 numbers;  // 08
+    Point_7a74f0 point;          // 34
+};
+}
+
+// body: MUDCRAB (unmapped/support/Part71cc20.cpp)
 extern "C" void* sub_1407a74f0(Struct_1407a74f0_dst* dst /* src: GUESS (medium) */, Struct_1407a74f0_src* src /* src: GUESS (medium) */) {
-    BSFixedString_ctor_b1040(dst, src);
-    s64 pairsLeft = 5;  // src: GUESS (low)
-    unsigned* dstWord = &dst->unk0C;  // src: GUESS (medium)
-    s64 srcDelta = (char*)src - (char*)dst;  // src: GUESS (medium)
-    do {
-        dstWord[-1] = *(unsigned*)&((Struct_1407a74f0_dstWord*)((char*)dstWord + srcDelta))[-1].unk04;
-        *dstWord = *(unsigned*)((char*)dstWord + srcDelta);
-        dstWord += 2;
-        --pairsLeft;
-    } while (pairsLeft);
-    // copy the trailing fields that the loop above does not cover
-    dst->unk30 = src->unk30;
-    (*(unsigned long long*)&dst->unk34) = (*(unsigned long long*)&src->unk34);
-    dst->unk3C = src->unk3C;
+    new (dst) Part_7a74f0(*(Part_7a74f0*)src);
     return dst;
 }

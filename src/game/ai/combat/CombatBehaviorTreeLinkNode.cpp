@@ -44,19 +44,14 @@ CombatBehaviorTreeLinkNode* CombatBehaviorTreeLinkNode::DeletingDtor(unsigned in
 
 // sub_140875840  name: CombatBehaviorTreeLinkNode::Enter  // src: COMMONLIB (vtable slot 0x2: void Enter(CombatBehaviorThread* a_thread) override)
 // sub_140875840: resolve record via k=a1+0x28; tail-dispatch to sub_140873020 or set flag and sub_140872fa0
-void CombatBehaviorTreeLinkNode::Enter(CombatBehaviorThread* thread__p /* src: GUESS (high) */) {
+// body: MUDCRAB (unmapped/support/Obj875840.cpp)
+void CombatBehaviorTreeLinkNode::Enter(CombatBehaviorThread* thread /* src: GUESS (high) */) {
     SKD_FN(140875840);
-    CombatBehaviorThread* thread = thread__p;
-    CombatBehaviorTreeLinkNode* self /* src: GUESS (high) */ = this;
-    Struct_140874660* treeManager = (Struct_140874660*)CombatBehaviorTreeManager_func();  // src: GUESS (medium) (singleton manager returned by func)
-    CombatBehaviorTree* record = (CombatBehaviorTree*)BSTHashMap_Find_745d0((char*)treeManager, &*(long long*)&self->linkName.data);  // src: GUESS (medium) (lookup keyed by self+0x28) [retyped record -> CombatBehaviorTree: GUESS (confidence: low), read off the code]
-    CombatBehaviorTree* rec = record;  // src: GUESS (medium) (same value as record, typed as pointer)
-    if (rec) {
-        CombatBehaviorTreeNode* target = rec->root;  // src: GUESS (low) (pointer stored at record+0x10)
-        if (target) {
-            CombatBehaviorThread_SetCurrentNode(thread, target);
-            return;
-        }
+    // lookup keyed by the link name
+    CombatBehaviorTree* record = (CombatBehaviorTree*)BSTHashMap_Find_745d0((char*)CombatBehaviorTreeManager_func(), (long long*)&this->linkName.data);
+    if (record && record->root) {
+        CombatBehaviorThread_SetCurrentNode(thread, record->root);
+        return;
     }
     // no target found: flag the thread (+0x148) and fall back to Ascend
     thread->status = 1;

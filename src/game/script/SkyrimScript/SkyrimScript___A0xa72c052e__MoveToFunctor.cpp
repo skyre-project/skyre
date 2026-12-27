@@ -242,7 +242,7 @@ store30:
 
 // sub_140a4fdd0  name: SkyrimScript::`anonymous namespace'::MoveToFunctor::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
 // sub_140a4fdd0: release refcounted member at +0x38, run base cleanup, optional delete; returns this
-SkyrimScript___A0xa72c052e__MoveToFunctor* SkyrimScript___A0xa72c052e__MoveToFunctor::Destruct_140a4fdd0(char freeSelf /* src: GUESS (medium) */) {
+SkyrimScript___A0xa72c052e__MoveToFunctor* SkyrimScript___A0xa72c052e__MoveToFunctor::Destruct_140a4fdd0(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(140a4fdd0);
     BSScript__IVirtualMachine* refObj = (BSScript__IVirtualMachine*)this->virtualMachine;  // src: GUESS (medium)
     // Refcount lives at +8 of the object; the last release triggers its deleting dtor.

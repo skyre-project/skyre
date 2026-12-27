@@ -68,50 +68,41 @@ NiBoxSphereIntersector* NiBoxSphereIntersector::Construct(void* target /* src: G
     return this;  // src: GUESS (low)
 }
 
+namespace {
+struct Point140f43a40 {
+    float x, y, z;
+    Point140f43a40() {}
+    Point140f43a40(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Point140f43a40(const Point140f43a40& o) : x(o.x), y(o.y), z(o.z) {}
+    Point140f43a40& operator=(const Point140f43a40& o) { x = o.x; y = o.y; z = o.z; return *this; }
+    Point140f43a40& operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
+    Point140f43a40& operator+=(const Point140f43a40& o) { x += o.x; y += o.y; z += o.z; return *this; }
+    friend Point140f43a40 operator*(float f, const Point140f43a40& p) { return Point140f43a40(f * p.x, f * p.y, f * p.z); }
+};
+// an oriented box: centre, three axes, half sizes
+struct Box140f43a40 {
+    Point140f43a40 center;
+    Point140f43a40 axis[3];
+    float extent[3];
+};
+}
+
 // sub_140f43a40  name: NiBoxSphereIntersector::Pseudodistance  // src: FO4_PDB (NiBoxSphereIntersector::Pseudodistance, vtable sim 0.73)
 // Swept shape distance evaluation wrapper calling sub_140f44340
+// body: MUDCRAB (unmapped/support/Query_f43a40.cpp)
 float NiBoxSphereIntersector::Pseudodistance(float* boxDelta /* src: GUESS (medium) */, float* sphereDelta /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */) {
     SKD_FN(140f43a40);
-    NiBoxBV* boxAddr = this->box;  // src: GUESS (medium)
-    LocalTransform xform;  // src: GUESS (medium)
-    float boxX = boxAddr->boxCenterX;  // src: GUESS (medium)
-    xform.m[0] = boxX;
-    float boxY = *(float*)&boxAddr->boxCenterY;  // src: GUESS (medium)
-    xform.m[1] = boxY;
-    float boxZ = *(float*)&boxAddr->boxCenterZ;  // src: GUESS (medium)
-    xform.m[2] = boxZ;
-    xform.m[3] = *(float*)&boxAddr->boxAxis0X;
-    xform.m[4] = *(float*)&boxAddr->boxAxis0Y;
-    xform.m[5] = *(float*)&boxAddr->boxAxis0Z;
-    xform.m[6] = *(float*)&boxAddr->boxAxis1X;
-    xform.m[7] = *(float*)&boxAddr->boxAxis1Y;
-    xform.m[8] = *(float*)&boxAddr->boxAxis1Z;
-    xform.m[9] = *(float*)&boxAddr->boxAxis2X;
-    xform.m[10] = *(float*)&boxAddr->boxAxis2Y;
-    xform.m[11] = *(float*)&boxAddr->boxAxis2Z;
-    xform.tail0 = *(uint64_t*)((uintptr_t)boxAddr + 0x38);
-    xform.tail1 = boxAddr->boxExtent2;
-
-    xform.m[0] = scale * boxDelta[0] + boxX;
-    xform.m[1] = scale * boxDelta[1] + boxY;
-    xform.m[2] = scale * boxDelta[2] + boxZ;
-
-    NiSphereBV* sphereData = this->sphere;  // src: GUESS (medium)
-    float spherePos[3];  // src: GUESS (medium)
-    spherePos[0] = scale * sphereDelta[0];
-    spherePos[1] = scale * sphereDelta[1];
-    spherePos[2] = scale * sphereDelta[2];
-    spherePos[0] += sphereData->sphereCenterX;
-    spherePos[1] += ((float*)sphereData)[3];
-    spherePos[2] += ((float*)sphereData)[4];
-
-    float dist = NiSqrDistance_Compute_44340(  // src: GUESS (medium)
-        spherePos,
-        xform.m,
+    Box140f43a40 box = *(const Box140f43a40*)&this->box->boxCenterX;
+    box.center += scale * *(const Point140f43a40*)boxDelta;
+    Point140f43a40 moved = *(const Point140f43a40*)sphereDelta;
+    moved *= scale;
+    moved += *(const Point140f43a40*)&this->sphere->sphereCenterX;
+    float dist = NiSqrDistance_Compute_44340(
+        &moved,
+        &box,
         (float*)((uintptr_t)this + 0x54),
         (float*)((uintptr_t)this + 0x58),
         (float*)((uintptr_t)this + 0x5C));
-
     return dist * this->invRadiusSqr - 1.0f;
 }
 

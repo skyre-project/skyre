@@ -22,8 +22,8 @@ struct NiTPrimitiveArray {
     SKD_METHOD void* DeletingDtor_BGSCameraPath(unsigned int freeFlag /* src: GUESS (medium) */); // sub_1403184f0
     SKD_METHOD NiTPrimitiveArray* DeletingDtor_NiAVObject(unsigned int freeMemory /* src: GUESS (high) */); // sub_1404b02e0
     SKD_METHOD NiTPrimitiveArray* DeletingDtor_CombatGroup(unsigned int flags /* src: GUESS (medium) */); // sub_140854a10
-    SKD_METHOD NiTPrimitiveArray* DeletingDtor_UShort(unsigned int flags /* src: GUESS (medium) (bit 0 selects delete-this) */); // sub_140eebb50
-    SKD_METHOD NiTPrimitiveArray* DeletingDtor_UInt(unsigned int flags /* src: GUESS (medium) */);  // sub_140eee2c0
+    __declspec(noinline) NiTPrimitiveArray* DeletingDtor_UShort(unsigned int flags /* src: GUESS (medium) (bit 0 selects delete-this) */) noexcept; // sub_140eebb50
+    __declspec(noinline) NiTPrimitiveArray* DeletingDtor_UInt(unsigned int flags /* src: GUESS (medium) */) noexcept;  // sub_140eee2c0
     SKD_METHOD NiTPrimitiveArray* DeletingDtor_Char(unsigned int flag /* src: GUESS (medium) (bit0 selects whether to free the object) */);  // sub_140f1af80
     SKD_METHOD void* DeletingDtor_NiBoundingVolume(unsigned int flags /* src: GUESS (medium) */); // sub_140f3e2a0
     SKD_METHOD NiTPrimitiveArray* DeletingDtor_BSAnimReceiverType(unsigned int freeFlag /* src: GUESS (medium) */); // sub_140f6a740

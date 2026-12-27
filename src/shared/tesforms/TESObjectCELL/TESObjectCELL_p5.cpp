@@ -1483,21 +1483,28 @@ unsigned char TESObjectCELL::IsActorCellOwner(TESObjectREFR* apActor /* name src
     return 1;
 }
 
+namespace {
+__forceinline bool CellFlagBit1402bb7e0(unsigned short bits, int bit) { return ((bits >> bit) & 1) != 0; }
+__forceinline bool HasPublicOrHandChangedFlag1402bb7e0(unsigned short flags) {
+    if (CellFlagBit1402bb7e0(flags, 5))
+        return true;
+    if (CellFlagBit1402bb7e0(flags, 6))
+        return true;
+    return false;
+}
+}
+
 // sub_1402bb7e0  name: TESObjectCELL::IsActorTrespassing  // src: FO4_PDB (TESObjectCELL::IsActorTrespassing, Diaphora partial match (Same rare KOKA hash, ratio 0.854), agrees with candidate rank 1)
 // sub_1402bb7e0: gated predicate on (a1, a2); returns !sub_1402bb630(self_, a2) when flags allow.
+// body: MUDCRAB (skyrim_shared/world/TESObjectCELL_2bb7e0.cpp)
 bool TESObjectCELL::IsActorTrespassing(TESObjectREFR* apActor /* name src: FO4_PDB */) {
     SKD_FN(1402bb7e0);
-    // Early out when the argument matches the global and a flag byte bit is clear.
-    if ((long long)apActor == TESObjectREFR_pPlayerRefr && ((*(unsigned char*)&g_pPlayer->playerFlags.goToJailQueued) & 4) == 0)
-        return false;
-    if (this->GetOwner() == 0)  // GetOwner
-        return false;
-    unsigned short flags = this->cellFlags;  // src: GUESS (medium)
-    if ((flags & 0x20) != 0)
-        return false;
-    if ((flags & 0x40) != 0)
-        return false;
-    return this->IsActorCellOwner(apActor) == 0;  // IsOwnedBy
+    bool trespassing = false;
+    if ((long long)apActor != TESObjectREFR_pPlayerRefr || ((*(unsigned char*)&g_pPlayer->playerFlags.goToJailQueued) & 4)) {
+        if (this->GetOwner() && !HasPublicOrHandChangedFlag1402bb7e0(this->cellFlags))
+            trespassing = !this->IsActorCellOwner(apActor);
+    }
+    return trespassing;
 }
 
 // sub_1402bb860  name: TESObjectCELL::IsFormValidForCellTarget  // src: GUESS (confidence: low) (resolves target via self+0x48 and lightingTemplate/loadedData, then bool-checks form against it and )

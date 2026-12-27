@@ -73,7 +73,7 @@ struct TagScope_141090540 {
 struct NiStream;
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" unsigned NiStream_GetNumberOfLinkIDs(NiStream* self);  // 140ee53f0
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 extern "C" char unk_14369a810[];
 extern "C" __declspec(thread) unsigned g_tls_tag768;
@@ -167,23 +167,33 @@ bhkSerializable* bhkMalleableConstraint::GetOrCreateCInfo(bool* out /* src: GUES
     return this->serializable;
 }
 
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope141090540 {
+    unsigned int previous;
+    AllocTagScope141090540(unsigned int tag) { previous = core1_tlsAllocTag; core1_tlsAllocTag = tag; }
+    ~AllocTagScope141090540() { core1_tlsAllocTag = previous; }
+};
+// the object that starts 8 bytes before the serializable: only its virtual destructor is used
+struct ScrapObject141090540 {
+    virtual ~ScrapObject141090540();
+};
+}
+
 // sub_141090540  name: bhkMalleableConstraint::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 // sub_141090540: TLS tag-guarded release of a[0x18] object via vtable dispose and heap free.
+// body: MUDCRAB (leaves/ScopedScrapDtor.cpp)
 void bhkMalleableConstraint::ReleaseSerializable(char release /* src: GUESS (medium) */) {
     SKD_FN(141090540);
-    TagScope_141090540 tag;  // src: GUESS (low) RAII guard for the tag slot
-    if (release) {
-        char* serializableBase = (char*)this->serializable;  // src: GUESS (low) raw view of serializable
-        if (serializableBase) {
-            // The owning object sits 8 bytes before the serializable subobject.
-            char* owner = serializableBase - 8;  // src: GUESS (low)
-            ((PolymorphicObject*)owner)->DeletingDtor(0);
-            if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (high) heap returned by manager lookup
-            heap->Deallocate((u64)owner);
-            this->serializable = nullptr;
-        }
+    AllocTagScope141090540 tag(0x32);
+    if (release && this->serializable) {
+        ScrapObject141090540* object = (ScrapObject141090540*)((char*)this->serializable - 8);
+        object->~ScrapObject141090540();
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
+        MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Deallocate((unsigned long long)object);
+        this->serializable = 0;
     }
 }
 
@@ -199,16 +209,28 @@ void* bhkMalleableConstraint::LinkObject_1410906e0(NiStream* stream /* src: GUES
     return NiStream_GetObjectFromLinkID(stream);
 }
 
+namespace {
+// the destructor of the class and its base, inlined into the deleting destructor
+struct DtorBase141090960 {
+    ~DtorBase141090960() {
+        bhkConstraint_dtor_91830((bhkConstraint*)this);
+    }
+};
+struct DtorBody141090960 : DtorBase141090960 {
+    ~DtorBody141090960() {
+        *(void**)this = bhkMalleableConstraint_vftable;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --g_bhkMalleableConstraint_count;
+    }
+};
+}
+
 // sub_141090960  name: bhkMalleableConstraint::~bhkMalleableConstraint  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkMalleableConstraint, by order between named slots)
 // sub_141090960: bhkMalleableConstraint scalar deleting-dtor body (vtable set, base dtor, counter--, member cleanup, conditional free of 0x20 bytes)
-bhkMalleableConstraint* bhkMalleableConstraint::DeletingDtor_141090960(unsigned int flags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/BhkMalleableConstraint_1090960.cpp)
+bhkMalleableConstraint* bhkMalleableConstraint::DeletingDtor_141090960(unsigned int flags /* src: GUESS (medium) */) noexcept {
     SKD_FN(141090960);
-    // Install this class's vtable before the base destructors run.
-    *((void**)this) = bhkMalleableConstraint_vftable;
-    this->bhkSerializable::Kill();
-    --g_bhkMalleableConstraint_count;
-    bhkConstraint_dtor_91830(this);
-    // Bit 0 of flags is the deleting-destructor flag: free the 0x20-byte block.
+    ((DtorBody141090960*)this)->~DtorBody141090960();
     if (flags & 1)
         operator_delete_sized(this, 0x20);
     return this;
@@ -241,25 +263,40 @@ bhkMalleableConstraint* bhkMalleableConstraint::Create_141090600() {
     return (bhkMalleableConstraint*)obj;  // src: GUESS (low)
 }
 
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope141090740 {
+    unsigned int previous;
+    AllocTagScope141090740(unsigned int tag) { previous = core1_tlsAllocTag; core1_tlsAllocTag = tag; }
+    ~AllocTagScope141090740() { core1_tlsAllocTag = previous; }
+};
+// the new-expression of the function: memory from the MemoryManager singleton, then the constructor
+struct NewObject141090740 {
+    unsigned char unk00[0x20];
+    static void* operator new(unsigned long long size) {
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
+        return ((void* (*)(MemoryManager*, unsigned long long, unsigned int, bool))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* p, unsigned long long size) { operator_delete_sized(p, (unsigned int)size); }
+    NewObject141090740() {
+        ((bhkRefObject*)this)->Construct();
+        ((void**)this)[3] = 0;
+        *(void**)this = bhkConstraint_vftable;
+        ++bhkConstraint_iCount;
+        *(void**)this = bhkMalleableConstraint_vftable;
+        ++g_bhkMalleableConstraint_count;
+    }
+};
+}
+
 // sub_141090740  name: bhkMalleableConstraint::Create  // src: GUESS (confidence: medium) (allocates 0x20 bytes via MemoryManager, runs bhkRefObject ctor, sets vtable, returns or nullptr)
 // Allocates and constructs a bhkMalleableConstraint (under a TLS tag scope); returns it or nullptr.
 // static
+// body: MUDCRAB (leaves/EhContextCreateDerived5.cpp)
 bhkMalleableConstraint* bhkMalleableConstraint::Create_141090740() {
     SKD_FN(141090740);
-    ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + (*(unsigned*)&g_tls_index));  // src: GUESS (low) (TLS slot base)
-    TagScope_141090740 tag((unsigned*)&tlsBase->allocTag);  // src: GUESS (medium) (RAII tag scope)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    void** constraint = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) (allocated bhkMalleableConstraint)
-    if (constraint) {
-        ((bhkRefObject*)constraint)->Construct();  // src: GUESS (low) (bhkRefObject ctor)
-        constraint[3] = 0;
-        constraint[0] = bhkConstraint_vftable;
-        ++bhkConstraint_iCount;
-        constraint[0] = bhkMalleableConstraint_vftable;
-        ++g_bhkMalleableConstraint_count;
-    } else {
-        constraint = nullptr;
-    }
-    return (bhkMalleableConstraint*)constraint;  // src: GUESS (low)
+    AllocTagScope141090740 tag(0x32);
+    return (bhkMalleableConstraint*)new NewObject141090740;
 }

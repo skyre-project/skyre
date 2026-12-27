@@ -14,34 +14,44 @@ struct Struct_1404ebbf0_obj {
 };
 static_assert(sizeof(Struct_1404ebbf0_obj) == 0x10, "Struct_1404ebbf0_obj layout");
 }
-extern "C" void BSTArrayHeapAllocator_Deallocate(void*);  // 140ce0ed0
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void*) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayBase_dtor_e0ca0(void*) throw(...);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
-extern "C" void sub_1404ebbf0(clib::BSTArray<void>* self) {
-    char** items = (char**)self->data;  // src: GUESS (medium) element buffer of the array
-    unsigned* sizeField = &self->size;  // src: GUESS (medium) element count lives at +0x10
-    if (items) {
-        if (*sizeField != 0) {
-            unsigned long long remaining = *sizeField;  // src: GUESS (medium) loop counter over elements
-            do {
-                Struct_1404ebbf0_obj* obj = (Struct_1404ebbf0_obj*)*items;  // src: GUESS (medium) NiPointer target
-                // refcount at +8; last reference releases through the deleting dtor
-                if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1) {
-                    try {
+namespace {
+// the array's parts, destroyed in turn: the element count (+0x10), then the heap buffer
+struct PtrArrayBuffer1404ebbf0 {
+    char** data;
+    unsigned long long capacity;
+    ~PtrArrayBuffer1404ebbf0() noexcept(false) { BSTArrayHeapAllocator_dtor(this); }
+};
+struct PtrArraySize1404ebbf0 {
+    unsigned int size;
+    ~PtrArraySize1404ebbf0() { BSTArrayBase_dtor_e0ca0(this); }
+};
+struct PtrArray1404ebbf0 : PtrArrayBuffer1404ebbf0 {
+    PtrArraySize1404ebbf0 count;
+    ~PtrArray1404ebbf0() {
+        char** items = data;  // src: GUESS (medium) element buffer of the array
+        if (items) {
+            if (count.size != 0) {
+                unsigned long long remaining = count.size;  // src: GUESS (medium) loop counter over elements
+                do {
+                    Struct_1404ebbf0_obj* obj = (Struct_1404ebbf0_obj*)*items;  // src: GUESS (medium) NiPointer target
+                    // refcount at +8; last reference releases through the deleting dtor
+                    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1)
                         ((PolymorphicObject*)obj)->DeletingDtor(1);
-                    } catch (...) { throw; }
-                }
-                items++;
-                remaining--;
-            } while (remaining != 0);
+                    items++;
+                    remaining--;
+                } while (remaining != 0);
+            }
+            BSTArrayHeapAllocator_Deallocate(this);
+            count.size = 0;
         }
-        try {
-            BSTArrayHeapAllocator_Deallocate(self);
-        } catch (...) { throw; }
-        *sizeField = 0;
     }
-    try {
-        BSTArrayBase_dtor_e0ca0(sizeField);
-    } catch (...) { throw; }
-    BSTArrayHeapAllocator_dtor(self);
+};
+}
+
+// body: MUDCRAB (leaves/EhBSTArraySmartDtor.cpp)
+extern "C" void sub_1404ebbf0(clib::BSTArray<void>* self) noexcept {
+    ((PtrArray1404ebbf0*)self)->~PtrArray1404ebbf0();
 }

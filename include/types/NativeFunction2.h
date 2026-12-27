@@ -95,10 +95,10 @@ struct NativeFunction2 {
     SKD_METHOD NativeFunction2* DeletingDtor_Actor_UIntUInt(unsigned int flags /* src: GUESS (medium) */); // sub_140a0cef0
     SKD_METHOD NativeFunction2* DeletingDtor_Actor_FloatBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a0cf30
     SKD_METHOD NativeFunction2* DeletingDtor_Actor_BoolBool(unsigned int flags /* src: GUESS (high) */); // sub_140a0d0b0
-    SKD_METHOD unsigned int MarshallAndDispatch_Actor_FloatBool(unsigned* type, char* vm, unsigned stackId, unsigned long long* retVal, char** frame); // sub_140a112f0
+    __declspec(noinline) bool MarshallAndDispatch_Actor_FloatBool(unsigned* type, char* vm, unsigned stackId, unsigned long long* retVal, char** frame); // sub_140a112f0
     SKD_METHOD unsigned int MarshallAndDispatch_Actor_BoolBool(unsigned* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, void* frame__p); // sub_140a11c10
     SKD_METHOD NativeFunction2* DeletingDtor_Global_FloatFloat_ToFloat(unsigned int flags); // sub_140a31660
-    SKD_METHOD bool Invoke(void* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned int auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, void** arStackFrame /* name src: FO4_PDB */);           // sub_140a318c0
+    __declspec(noinline) bool Invoke(void* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned int auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, void** arStackFrame /* name src: FO4_PDB */);           // sub_140a318c0
     SKD_METHOD NativeFunction2* DeletingDtor_TESFaction_IntBool(unsigned int deleteFlag /* src: GUESS (medium) */); // sub_140a36450
     SKD_METHOD NativeFunction2* DeletingDtor_TESFaction_BoolBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a364d0
     SKD_METHOD NativeFunction2* DeletingDtor_TESFaction_BoolBool_ToBool(unsigned int flags /* src: GUESS (medium) */); // sub_140a36510

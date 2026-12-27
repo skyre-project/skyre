@@ -24,6 +24,7 @@ namespace {
 
 // Opaque_140476d70_manager: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140476d70_manager;
+extern "C" char vtbl_1418c8e50[];
 extern "C" long long BGSProcedureLockUnlockExecState_Process(void* a1, void* a2);  // 140476fd0
 extern "C" void* sub_14045adc0(void);  // 14045adc0
 extern "C" unsigned long long BSTScatterTable_Lookup_5d070(char* self, unsigned long long* keyPtr);  // 14045d070
@@ -41,11 +42,9 @@ extern "C" int DAT_1431ec8a4;
 extern "C" void* DAT_1420b1820;
 extern "C" char DAT_1418ce028[];
 extern "C" void AtExit_AutoRegisterFactory_8b820(void);  // 14178b820
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long param_1, long long* param_2, long long* param_3);  // 14045c9f0
-extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
+extern "C" void BSTScatterTable_InsertOrAssign_5c9f0(void* table, void* key, void* creator, unsigned int* result) throw(...);  // 14045c9f0  // 14045c9f0
+extern "C" void* ProcedureFactory_GetSingleton(void) throw(...);  // 14045d250
 extern "C" void BSFixedString_Release(void* p);  // 140eb1100
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -113,25 +112,34 @@ BGSProcedureUnlock* BGSProcedureUnlock::DeletingDtor(unsigned int shouldFree /* 
 
 // sub_140476db0  name: BGSProcedureUnlock::InitSDM  // src: LE_MAP (?InitSDM@BGSProcedureUnlock@@SAXXZ, matched by unique string "UnlockDoors")
 // static
+namespace {
+// a temporary BSFixedString; the constructor and the move assignment take it as a whole object
+struct ProcName140476db0 {
+    char* data;
+    ~ProcName140476db0() { BSFixedString_Release((void*)&data); }
+};
+extern "C" ProcName140476db0 BSFixedString_ctor_b0f90(const char* str) throw(...);  // 140eb0f90
+extern "C" void BSFixedString_MoveAssign(char* target, const ProcName140476db0& source) throw(...);  // 140eb1250
+// the static creator object of the procedure factory: one vtable pointer
+struct ProcCreatorRoot140476db0 {
+    const void* vtbl;
+    ~ProcCreatorRoot140476db0() { vtbl = vtbl_1418c8e50; }
+};
+struct ProcCreatorBase140476db0 : ProcCreatorRoot140476db0 {
+    ProcCreatorBase140476db0() {
+        void* self = this;
+        unsigned int result;
+        BSTScatterTable_InsertOrAssign_5c9f0((char*)ProcedureFactory_GetSingleton() + 8, BGSProcedureTyped_BGSProcedureBase_kProcedureUnlockParamTypes_ProcedureTypeName, &self, &result);
+    }
+};
+struct ProcCreator140476db0 : ProcCreatorBase140476db0 {
+    ProcCreator140476db0() { vtbl = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_18; }
+};
+}
+
+// body: MUDCRAB (leaves/StaticRegSingleton1.cpp)
 void BGSProcedureUnlock::InitSDM() {
     SKD_FN(140476db0);
-    {
-        Tmp t;  // src: GUESS (low) temporary BSFixedString holder
-        Opaque_140476db0_r* r = (Opaque_140476db0_r*)BSFixedString_ctor_b0f90(&t.buf, str_UnlockDoors);  // src: GUESS (low)
-        BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureUnlockParamTypes_ProcedureTypeName, (char*)r);
-    }
-    char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium) thread-local storage base from GS:[0x58]
-    int result = ((Struct_140476db0_tls*)(((char**)tls)[(unsigned long long)g_tls_index]))->unk2A08;  // src: GUESS (low) per-thread counter
-    if (BGSProcedureUnlock_InitSDM_guard > result) {
-        crt_Init_thread_header(&BGSProcedureUnlock_InitSDM_guard);
-        if (BGSProcedureUnlock_InitSDM_guard == -1) {
-            // One-time registration of the factory; runs only on the first initialisation.
-            Opaque_140476db0_v4* v4 = (Opaque_140476db0_v4*)&g_AutoRegisterFactory_BSFixedString_IProcedure_256_19;  // src: GUESS (low) out-param for the factory slot
-            Struct_14045c9f0* p = (Struct_14045c9f0*)((char*)ProcedureFactory_GetSingleton() + 8);  // src: GUESS (low) registry entry past header
-            BSTScatterTable_InsertOrAssign_5c9f0((long long)p, (long long*)BGSProcedureTyped_BGSProcedureBase_kProcedureUnlockParamTypes_ProcedureTypeName, (long long*)&v4);
-            g_AutoRegisterFactory_BSFixedString_IProcedure_256_19 = AutoRegisterCreator_BSFixedString_IProcedure_256_vftable_18;
-            crt_atexit(AtExit_AutoRegisterFactory_8b820);
-            crt_Init_thread_footer(&BGSProcedureUnlock_InitSDM_guard);
-        }
-    }
+    BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureUnlockParamTypes_ProcedureTypeName, BSFixedString_ctor_b0f90(str_UnlockDoors));
+    static ProcCreator140476db0 creator;
 }

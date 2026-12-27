@@ -238,17 +238,13 @@ long long NiParticlesData__SortData::QuickSort(int lo_index /* src: GUESS (high)
 
 // sub_1410149a0  name: NiParticlesData::SortData::~SortData  // src: FO4_PDB (??1SortData@NiParticlesData@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.9, 2.2 above the next one)
 // sub_1410149a0: release three owned sub-objects at +0,+8,+0x10 via vtable slot 2 (+0x10), each if non-null.
-void NiParticlesData__SortData::Destruct_1410149a0() {
+// body: MUDCRAB (unmapped/support/FreeFunction_10149a0.cpp)
+void NiParticlesData__SortData::Destruct_1410149a0() noexcept {
     SKD_FN(1410149a0);
-    NiParticlesData__SortData* subobjects /* src: GUESS (medium) */ = this;
-    try {
-        if (subobjects->unk00)
-            ((void (*)(void*))(*(const IUnknown_vtbl**)subobjects->unk00)->Release)(subobjects->unk00);  // class: GUESS (confidence: medium) (read, not recorded)
-        if (subobjects->unk08)
-            ((void (*)(void*))(*(const IUnknown_vtbl**)subobjects->unk08)->Release)(subobjects->unk08);  // class: GUESS (confidence: medium) (read, not recorded)
-        if (subobjects->unk10)
-            ((void (*)(void*))(*(const IUnknown_vtbl**)subobjects->unk10)->Release)(subobjects->unk10);  // class: GUESS (confidence: medium) (read, not recorded)
-    } catch (...) {
-        throw;
-    }
+    if (unk00)
+        ((void (*)(void*))(*(const IUnknown_vtbl**)unk00)->Release)(unk00);  // class: GUESS (confidence: medium) (read, not recorded)
+    if (unk08)
+        ((void (*)(void*))(*(const IUnknown_vtbl**)unk08)->Release)(unk08);  // class: GUESS (confidence: medium) (read, not recorded)
+    if (unk10)
+        ((void (*)(void*))(*(const IUnknown_vtbl**)unk10)->Release)(unk10);  // class: GUESS (confidence: medium) (read, not recorded)
 }

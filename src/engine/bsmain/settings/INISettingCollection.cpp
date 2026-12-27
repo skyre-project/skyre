@@ -177,11 +177,12 @@ unsigned int INISettingCollection::WriteSetting(SettingT* setting /* src: GUESS 
 // sub_140fd11f0  name: INISettingCollection::MainKey  // src: FO4_PDB (INISettingCollection::MainKey, Diaphora partial match (Same MD Index and constants, ratio 0.938), agrees with candidate rank 1)
 // sub_140fd11f0: if out != null, copy text after ':' of *(ctx+0x10) (or "MAIN") into out[0x40] via strcpy_s
 // static
+// body: MUDCRAB (unmapped/support/IniSettings_fd11f0.cpp)
 void INISettingCollection::MainKey(SettingT* arSetting /* name src: FO4_PDB */, char* apMainKey /* name src: FO4_PDB */) {
     SKD_FN(140fd11f0);
+    const char* src = "MAIN";  // src: GUESS (medium)
     if (apMainKey) {
         const char* text = arSetting->name;  // src: GUESS (medium)
-        const char* src = "MAIN";  // src: GUESS (medium)
         if (text) {
             // Category is the part after the ':' separator; no separator means the default.
             char* colon = crt_strchr_a97e0(text, 0x3A);  // src: GUESS (high)

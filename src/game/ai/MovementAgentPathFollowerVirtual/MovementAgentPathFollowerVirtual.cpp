@@ -290,14 +290,15 @@ MovementAgentPathFollowerVirtual* MovementAgentPathFollowerVirtual::Construct() 
 
 // sub_141229dc0  name: MovementAgentPathFollowerVirtual::GetPipelineStageInterface  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of MovementAgent; the LE vtable of the class has the same number of slots and this function there; 8 of 8 other sourced functions in this slot have the name)
 // sub_141229dc0: returns subobject at +0x20 or +0x18 matching key *typeIdPtr, or null
+// body: MUDCRAB (skyrim/ai/movement/MovementAgentPathFollowerVirtual_1229dc0.cpp)
 void* MovementAgentPathFollowerVirtual::GetPipelineStageInterface(void** typeIdPtr /* src: GUESS (medium) */) {
     SKD_FN(141229dc0);
-    Opaque_141229dc0_key* key = (Opaque_141229dc0_key*)*typeIdPtr;  // src: GUESS (medium)
-    if (key == IMovementPathManagerAgent_StageString)
-        return this ? ((char*)&this->__vftable_IMovementPathManagerAgent_) : nullptr;
-    if (key == IMovementPlannerAgent_StageString)
-        return this ? ((char*)&this->__vftable_IMovementPlannerAgent_) : nullptr;
-    return nullptr;
+    void* result = nullptr;
+    if ((Opaque_141229dc0_key*)*typeIdPtr == IMovementPathManagerAgent_StageString)
+        result = this ? ((char*)&this->__vftable_IMovementPathManagerAgent_) : nullptr;
+    else if ((Opaque_141229dc0_key*)*typeIdPtr == IMovementPlannerAgent_StageString)
+        result = this ? ((char*)&this->__vftable_IMovementPlannerAgent_) : nullptr;
+    return result;
 }
 
 // sub_141229e20  name: MovementAgentPathFollowerVirtual::RegisterWithController  // src: FO4_PDB (MovementAgentPathFollowerVirtual::RegisterWithController, vtable sim 0.88)

@@ -306,15 +306,32 @@ NiPSysColliderManager* NiPSysColliderManager::Construct_140faa030() {
     return this;
 }
 
+namespace {
+struct ModifierBase140faa120 {
+    ~ModifierBase140faa120() { ((NiPSysModifier*)this)->Destruct(); }
+};
+struct ColliderRef140faa120 {
+    NiPSysCollider* object;
+    ~ColliderRef140faa120() {
+        NiPSysCollider* p = object;
+        if (p && _InterlockedExchangeAdd((volatile long*)&p->_refCount, -1) == 1)
+            p->DeleteThis();
+    }
+};
+struct ColliderManager140faa120 : ModifierBase140faa120 {
+    unsigned char unk00[0x30];
+    ColliderRef140faa120 colliders;
+    ~ColliderManager140faa120() {}
+};
+}
+
 // sub_140faa120  name: NiPSysColliderManager::`scalar deleting destructor'  // src: LE_MAP (??_GNiPSysColliderManager@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtinherit, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences); was: NiPSysColliderManager::~NiPSysColliderManager (src: FNV_XBOX_PDB))
-NiPSysColliderManager* NiPSysColliderManager::DeletingDtor(unsigned int a2) {
+// body: MUDCRAB (leaves/BaseRefPtrDeletingDtor.cpp)
+NiPSysColliderManager* NiPSysColliderManager::DeletingDtor(unsigned int a2) noexcept {
     SKD_FN(140faa120);
-    NiPSysCollider* v = this->colliders;
-    if (v && _InterlockedExchangeAdd((volatile long*)(&v->_refCount), -1) == 1)
-        v->DeleteThis();
-    this->Destruct();
-    if ((a2 & 1) != 0)
-        operator_delete_sized(this, 0x38);
+    ((ColliderManager140faa120*)this)->~ColliderManager140faa120();
+    if (a2 & 1)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(this, 0x38);
     return this;
 }
 
@@ -337,22 +354,37 @@ NiPSysColliderManager* NiPSysColliderManager::CreateObject() {
     return nullptr;
 }
 
-// sub_140faa060  name: NiPSysColliderManager::Create  // src: GUESS (confidence: medium) (allocates 0x38 bytes via MemoryManager, runs base ctor sub_140fa12b0, sets vtable and null field, re)
-// sub_140faa060: allocate+construct NiPSysColliderManager (0x38) under TLS tag 0x42 scope.
-// static
-NiPSysColliderManager* NiPSysColliderManager::Create() {
-    SKD_FN(140faa060);
-    ModuleTlsBlock** tlsArr = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned* slot = &tlsArr[(*(unsigned*)&g_tls_index)]->allocTag;  // src: GUESS (medium)
-    TagScope_140faa060 tag(slot);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    NiPSysColliderManager* mgr = (NiPSysColliderManager*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
-    if (mgr) {
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope140faa060 {
+    unsigned int previous;
+    explicit AllocTagScope140faa060(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~AllocTagScope140faa060() { core1_tlsAllocTag = previous; }
+};
+struct NewColliderManager140faa060 {
+    char bytes[0x38];
+    static void* operator new(size_t size) throw() {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        return ((void* (*)(MemoryManager*, unsigned long long, unsigned int, bool))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* block) { operator_delete_sized(block, 0x38); }
+    NewColliderManager140faa060() {
+        NiPSysColliderManager* mgr = (NiPSysColliderManager*)this;
         mgr->Construct_140fa12b0();
         (*(void**)mgr) = NiPSysColliderManager_vftable;
         mgr->colliders = nullptr;
-        return mgr;
     }
-    return nullptr;
+};
+}
+
+// sub_140faa060  name: NiPSysColliderManager::Create  // src: GUESS (confidence: medium) (allocates 0x38 bytes via MemoryManager, runs base ctor sub_140fa12b0, sets vtable and null field, re)
+// sub_140faa060: allocate+construct NiPSysColliderManager (0x38) under TLS tag 0x42 scope.
+// static
+// body: MUDCRAB (leaves/EhContextCreateDerived3.cpp)
+NiPSysColliderManager* NiPSysColliderManager::Create() {
+    SKD_FN(140faa060);
+    AllocTagScope140faa060 tag(0x42);  // src: GUESS
+    return (NiPSysColliderManager*)(new NewColliderManager140faa060);
 }

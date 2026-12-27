@@ -41,18 +41,16 @@ extern "C" char str_141976e88[];
 
 // sub_14093a680  name: StealthMeter::RegisterHUDComponent  // src: COMMONLIB (vtable slot 0x3: void RegisterHUDComponent(FxDelegateArgs& a_params) override)
 // sub_14093a680: if a2->+0x30 > 9, initialise five a1 sub-slots from a2->+0x28 block (tail call to sub_1405759c0)
-long long* StealthMeter::RegisterHUDComponent_14093a680(FxDelegateArgs* params /* src: GUESS (medium) */) {
+void StealthMeter::RegisterHUDComponent_14093a680(FxDelegateArgs* params /* src: GUESS (medium) */) {
     SKD_FN(14093a680);
-    long long* retval;  // src: GUESS (low) (uninitialised; only returned on the fallthrough path)
     if (params->_numArgs > 9u) {
         // sub-slots are the GFxValue members at 0x10, 0x28, 0x40, 0x58, 0x70
         GFxValue_assign((long long*)&this->root, (long long*)params->_args);
         GFxValue_assign((long long*)&this->stealthMeter, (long long*)&((GFxValue*)params->_args)[4]);
         GFxValue_assign((long long*)&this->sneakAnim, (long long*)&((GFxValue*)params->_args)[5]);
         GFxValue_assign((long long*)&this->sneakTextHolder, (long long*)&((GFxValue*)params->_args)[8]);
-        return GFxValue_assign((long long*)&this->sneakText, (long long*)&((GFxValue*)params->_args)[9]);
+        GFxValue_assign((long long*)&this->sneakText, (long long*)&((GFxValue*)params->_args)[9]);
     }
-    return retval;  // src: GUESS (low)
 }
 
 // sub_14093a700  name: StealthMeter::ProcessMessage  // src: COMMONLIB (vtable slot 0x2: bool ProcessMessage(UIMessage* a_message) override)

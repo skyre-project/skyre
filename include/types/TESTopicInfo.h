@@ -148,7 +148,7 @@ struct TESTopicInfo : public TESForm {
     SKD_METHOD void ReleaseOwnedRefs();                 // sub_1403f44a0
     SKD_METHOD unsigned int Erase(unsigned long long* key /* src: GUESS (medium) */); // sub_1403f5850
     SKD_METHOD unsigned long long LookupLockedMapping(); // sub_1405ed570
-    SKD_METHOD void ClearResponseData_1403f41f0();      // sub_1403f41f0
+    __declspec(noinline) void ClearResponseData_1403f41f0() noexcept;  // sub_1403f41f0
     SKD_METHOD void SetInfoIndex(unsigned short b);     // sub_1403f2620
     SKD_METHOD void StartScene(void* ctx__p);           // sub_1403f4800
 };

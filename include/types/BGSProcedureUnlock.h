@@ -70,7 +70,7 @@ struct BGSProcedureUnlock : public BGSProcedureTyped {
     SKD_METHOD long long EvaluateUnlockConditions(void* arContext /* name src: FO4_PDB */); // sub_140476cf0
     SKD_METHOD unsigned long long GetDefaultObjectValue(); // sub_140476d70
     SKD_METHOD BGSProcedureUnlock* DeletingDtor(unsigned int shouldFree /* src: GUESS (medium) */);       // sub_1404779f0
-    static SKD_METHOD void InitSDM();                   // sub_140476db0
+    static __declspec(noinline) void InitSDM();                   // sub_140476db0
 };
 
 static_assert(sizeof(BGSProcedureUnlock) == 0x38, "BGSProcedureUnlock layout");

@@ -215,25 +215,29 @@ void NiMorphData::LoadBinary(NiStream* stream /* src: GUESS (low) */) {
     }
 }
 
+namespace {
+struct MorphTargetView {
+    unsigned char _pad_00[8];
+    void* name;  // 08
+    unsigned char _pad_10[0x10];
+};
+inline MorphTargetView* GetMorphTarget(NiMorphData* data, unsigned int index) {
+    return index < data->numTargets ? (MorphTargetView*)data->morphTargets + index : 0;
+}
+}
+
 // sub_140f814b0  name: NiMorphData::RegisterStreamables  // src: FO4_PDB (NiMorphData::RegisterStreamables, vttail_end sim 0.97)
 // sub_140f814b0: if predicate(a1,a2) holds, invoke a2->vfunc[0x40] on each 0x20-byte element of a1's array; returns 1 on success, else predicate result.
+// body: MUDCRAB (gamebryo/nimain/NiMorphData_f814b0.cpp)
 bool NiMorphData::RegisterStreamables(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(140f814b0);
-    char predicateResult = NiObject_RegisterStreamables(this, stream);  // src: GUESS (medium)
-    if (!predicateResult)
-        return predicateResult;  // src: GUESS (low)
-    unsigned int targetIndex = 0;  // src: GUESS (medium)
-    if (this->numTargets != 0) {
-        do {
-            long long targetEntry = 0;  // src: GUESS (medium)
-            if (targetIndex < this->numTargets)
-                targetEntry = (long long)this->morphTargets + ((long long)targetIndex << 5);
-            // register the 0x20-byte entry's name field (+8) as a fixed string
-            (*(const NiStream_vtbl**)(stream))->RegisterFixedString(stream, (void*)(targetEntry + 8));
-            ++targetIndex;
-        } while (targetIndex < this->numTargets);
+    if (!(char)NiObject_RegisterStreamables(this, stream))
+        return false;
+    for (unsigned int index = 0; index < this->numTargets; ++index) {
+        // register the 0x20-byte entry's name field (+8) as a fixed string
+        (*(const NiStream_vtbl**)(stream))->RegisterFixedString(stream, (void*)&GetMorphTarget(this, index)->name);
     }
-    return 1;
+    return true;
 }
 
 // sub_140f81530  name: NiMorphData::SaveBinary  // src: FO4_PDB (NiMorphData::SaveBinary, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.753), agrees with candidate rank 1)

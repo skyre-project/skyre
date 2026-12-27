@@ -39,6 +39,7 @@ extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
 #include <intrin.h>
+#include <string.h>
 namespace {
 struct Pay {
     unsigned long long q[4];
@@ -48,87 +49,96 @@ __forceinline void CopyPayload(void* dst, const void* src) { *(Pay*)dst = *(cons
 __forceinline Node*& Link(Struct_1414a9560_Link_n* n) { return *(Node**)&n->unk18; }
 }
 
-extern "C" void sub_1414a9560(clib::BSTScatterTableBody* table /* src: GUESS (medium) */) {
-    int oldCapacity /* src: GUESS (high) */ = table->capacity;
-    char* oldNodes /* src: GUESS (high) */ = (char*)table->entries;
-    unsigned newCapacity /* src: GUESS (high) */ = oldCapacity * 2;
-    _ReadWriteBarrier();
-    if (!oldCapacity) newCapacity = 8;
-    Struct_1414a9560_newNodes* newNodes /* src: GUESS (high) */ = (Struct_1414a9560_newNodes*)ScrapHeap_Allocate((void*)table->allocPad, (unsigned long long)newCapacity << 5, 8);
-    table->entries = newNodes;
-    table->capacity = newCapacity;
-    table->free = newCapacity;
-    table->good = newCapacity;
-    if (newNodes && newCapacity) {
-        // clear the payload qword of every new node
-        unsigned long long* zeroCursor /* src: GUESS (medium) */ = &newNodes->unk18;
-        do {
-            *zeroCursor = 0;
-            zeroCursor += 4;
-            --newCapacity;
-        } while (newCapacity);
+namespace {
+struct Entry_1414a9560 {
+    unsigned long long key[3];
+    Entry_1414a9560* next;  // 18
+};
+struct ScatterTable_1414a9560 {
+    unsigned pad0;
+    unsigned capacity;    // 04
+    unsigned freeCount;   // 08
+    unsigned freeOffset;  // 0C
+    Entry_1414a9560* sentinel;  // 10
+    void* allocator;            // 18
+    Entry_1414a9560* entries;   // 20
+
+    // an empty slot, searched backwards from the last one taken
+    __forceinline Entry_1414a9560* GetNewEntry(Entry_1414a9560* table) {
+        Entry_1414a9560* entry = nullptr;
+        const unsigned available = freeCount;
+        if (available) {
+            const unsigned mask = capacity - 1;
+            do {
+                freeOffset = (freeOffset - 1) & mask;
+                Entry_1414a9560* candidate = &table[freeOffset];
+                if (!candidate->next)
+                    entry = candidate;
+            } while (!entry);
+            freeCount = available - 1;
+        }
+        return entry;
     }
-    if (!oldNodes) return;
-    char* srcNode /* src: GUESS (high) */ = oldNodes;
-    while (oldCapacity) {
-        --oldCapacity;
-        if (Link((Struct_1414a9560_Link_n*)srcNode)) {
-            unsigned srcHash /* src: GUESS (medium) */;
-            BSCRC32_CRC_8Bytes(&srcHash, *(unsigned long long*)srcNode);
-            char* nodeBase /* src: GUESS (high) */ = (char*)table->entries;
-            if (nodeBase) {
-                int indexMask /* src: GUESS (high) */ = table->capacity - 1;
-                char* homeNode /* src: GUESS (medium) */ = (char*)&((Struct_Holder_cap_el*)nodeBase)[(unsigned long long)(srcHash & (unsigned)indexMask)];
-                if (!Link((Struct_1414a9560_Link_n*)homeNode)) {
-                    CopyPayload(homeNode, srcNode);
-                    Link((Struct_1414a9560_Link_n*)homeNode) = (Node*)table->sentinel;
-                    --*(int*)&table->free;
-                } else {
-                    // home slot is taken: find a free slot by scanning backwards
-                    int freeCount /* src: GUESS (high) */ = table->free;
-                    char* freeSlot /* src: GUESS (medium) */ = 0;
-                    if (freeCount) {
-                        int freeScan /* src: GUESS (medium) */ = table->good;
-                        char* candidate /* src: GUESS (medium) */;
-                        do {
-                            candidate = (char*)&((Struct_Holder_cap_el*)nodeBase)[(unsigned long long)((unsigned)indexMask & (unsigned)(freeScan - 1))];
-                            freeScan = indexMask & (freeScan - 1);
-                            table->good = freeScan;
-                            if (Link((Struct_1414a9560_Link_n*)candidate)) candidate = freeSlot;
-                            freeSlot = candidate;
-                        } while (!candidate);
-                        table->free = freeCount - 1;
-                    }
-                    unsigned homeHash /* src: GUESS (medium) */;
-                    BSCRC32_CRC_8Bytes(&homeHash, *(unsigned long long*)homeNode);
-                    char* otherHome /* src: GUESS (medium) */ = (char*)&((Struct_Holder_cap_el*)nodeBase)[(unsigned long long)(homeHash & (unsigned)(table->capacity - 1))];
-                    if (homeNode == otherHome) {
-                        if (freeSlot) {
-                            CopyPayload(freeSlot, srcNode);
-                        } else {
-                            *_errno() = 0x16;
-                            _invalid_parameter_noinfo();
-                        }
-                        Link((Struct_1414a9560_Link_n*)freeSlot) = Link((Struct_1414a9560_Link_n*)homeNode);
-                        Link((Struct_1414a9560_Link_n*)homeNode) = (Node*)freeSlot;
+};
+}  // namespace
+
+// body: MUDCRAB (bsscript/Function_14a9560.cpp)
+extern "C" void sub_1414a9560(clib::BSTScatterTableBody* body /* src: GUESS (medium) */) {
+    ScatterTable_1414a9560* self = (ScatterTable_1414a9560*)body;
+    const unsigned oldCapacity = self->capacity;
+    Entry_1414a9560* oldEntries = self->entries;
+    const unsigned newCapacity = oldCapacity ? (oldCapacity * 2) : 8;
+    Entry_1414a9560* newEntries = (Entry_1414a9560*)ScrapHeap_Allocate(self->allocator, sizeof(Entry_1414a9560) * (unsigned long long)newCapacity, 8);
+
+    self->entries = newEntries;
+    self->capacity = newCapacity;
+    self->freeCount = newCapacity;
+    self->freeOffset = newCapacity;
+
+    // every bucket starts empty
+    if (newEntries) {
+        Entry_1414a9560* entry = newEntries;
+        for (unsigned i = newCapacity; i != 0; --i, ++entry)
+            entry->next = nullptr;
+    }
+
+    if (oldEntries) {
+        Entry_1414a9560* old = oldEntries;
+        unsigned count = oldCapacity;
+        while (count--) {
+            if (old->next) {
+                unsigned hash;
+                BSCRC32_CRC_8Bytes(&hash, old->key[0]);
+                Entry_1414a9560* entries = self->entries;
+                if (entries) {
+                    Entry_1414a9560* target = &entries[hash & (self->capacity - 1)];
+                    if (!target->next) {
+                        *target = *old;
+                        target->next = self->sentinel;
+                        --self->freeCount;
                     } else {
-                        // occupant is not in its home slot: relocate it to the free slot
-                        char* prevNode /* src: GUESS (medium) */ = otherHome;
-                        for (char* chainNode /* src: GUESS (medium) */ = (char*)Link((Struct_1414a9560_Link_n*)otherHome); chainNode != homeNode; chainNode = (char*)Link((Struct_1414a9560_Link_n*)chainNode)) prevNode = chainNode;
-                        if (freeSlot) {
-                            CopyPayload(freeSlot, homeNode);
+                        Entry_1414a9560* spare = self->GetNewEntry(entries);
+                        unsigned targetHash;
+                        BSCRC32_CRC_8Bytes(&targetHash, target->key[0]);
+                        Entry_1414a9560* home = &entries[targetHash & (self->capacity - 1)];
+                        if (target == home) {
+                            memcpy_s(spare, sizeof(Entry_1414a9560), old, sizeof(Entry_1414a9560));
+                            spare->next = target->next;
+                            target->next = spare;
                         } else {
-                            *_errno() = 0x16;
-                            _invalid_parameter_noinfo();
+                            Entry_1414a9560* previous = home;
+                            while (previous->next != target)
+                                previous = previous->next;
+                            memcpy_s(spare, sizeof(Entry_1414a9560), target, sizeof(Entry_1414a9560));
+                            previous->next = spare;
+                            *target = *old;
+                            target->next = self->sentinel;
                         }
-                        Link((Struct_1414a9560_Link_n*)prevNode) = (Node*)freeSlot;
-                        CopyPayload(homeNode, srcNode);
-                        Link((Struct_1414a9560_Link_n*)homeNode) = (Node*)table->sentinel;
                     }
                 }
             }
+            ++old;
         }
-        srcNode += 0x20;
+        ScrapHeap_Deallocate(self->allocator, oldEntries);
     }
-    ScrapHeap_Deallocate((void*)table->allocPad, oldNodes);
 }

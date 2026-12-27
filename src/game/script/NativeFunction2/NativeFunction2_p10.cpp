@@ -1,6 +1,7 @@
 // NativeFunction2: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/NativeFunction2.h
 #include "types/BSScript__Stack.h"
+#include "types/BSScript__StackFrame.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/BSScript__NF_util__NativeFunctionBase.h"
 #include "types/NativeFunction2.h"
@@ -85,8 +86,8 @@ struct Struct_14149c7d0;
 namespace {
 struct Variant_140a112f0;
 }
-extern "C" void BSScript_Variable_Cleanup(Variant_140a112f0* variant);  // 141491a00
-extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
+extern "C" void BSScript_Variable_Cleanup(Variant_140a112f0* variant) throw(...);  // 141491a00
+extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src) throw(...);  // 141491b00
 namespace {
 struct Variant_140a112f0 {
     unsigned long long d[2];
@@ -302,61 +303,75 @@ NativeFunction2* NativeFunction2::DeletingDtor_Actor_BoolBool(unsigned int flags
     return this;
 }
 
+namespace {
+// ScriptType: the type of a script value: a raw type number, or the class of an object; src: SHAPE
+struct ScriptType {
+    union { unsigned type; unsigned long long raw; };
+    explicit ScriptType(unsigned t) { raw = 0; type = t; }
+    bool IsBuiltinArray() const { return type - 11 <= 4; }
+    bool IsObjectArray() const { return type >= 16 && (raw & 1); }
+    bool IsArray() const { return IsBuiltinArray() || IsObjectArray(); }
+    // the type number with script classes folded into "object" (1) and "object array" (11)
+    unsigned RawType() const {
+        if (type < 16) return type;
+        return IsArray() ? 11 : 1;
+    }
+};
+// ScriptValue: a Papyrus script value (BSScript::Variable) that lives for one native dispatch; src: SHAPE
+struct ScriptValue {
+    ScriptType kind;           // 00
+    unsigned long long value;  // 08
+    explicit ScriptValue(const ScriptType& t) : kind(t), value(0) {}
+    ScriptValue(const ScriptValue& other) : kind(0), value(0) { *this = other; }
+    ScriptValue& operator=(const ScriptValue& other) {
+        BSScript_Variable_Assign((unsigned long long*)this, (unsigned long long*)&other);
+        return *this;
+    }
+    ~ScriptValue() { BSScript_Variable_Cleanup((Variant_140a112f0*)this); }
+};
+}
+namespace {
+// an argument the script left out reads as zero
+inline float UnpackFloatArgument(BSScript__StackFrame* frame, unsigned index, unsigned page) {
+    if (index < frame->size) {
+        ScriptValue* value = (ScriptValue*)((BSScript__Stack*)frame->parent)->GetStackFrameVariable(frame, (void*)(unsigned long long)index, page);
+        return value->kind.RawType() == 4 ? *(float*)&value->value : 0.0f;
+    }
+    return 0.0f;
+}
+}
+namespace {
+// an argument the script left out reads as false
+inline bool UnpackBoolArgument(BSScript__StackFrame* frame, unsigned index, unsigned page) {
+    if (index < frame->size) {
+        ScriptValue* value = (ScriptValue*)((BSScript__Stack*)frame->parent)->GetStackFrameVariable(frame, (void*)(unsigned long long)index, page);
+        return value->kind.RawType() == 5 ? value->value != 0 : false;
+    }
+    return false;
+}
+}
+
 // sub_140a112f0  name: BSScript::NativeFunction2<Actor,void,float,bool>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction2@VActor@@XM_N@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction2@VActor@@XM_N@BSScript)
 // Papyrus NativeFunction2<TESObjectREFR, void, float, bool>::UnpackAndCall
-unsigned int NativeFunction2::MarshallAndDispatch_Actor_FloatBool(unsigned* type, char* vm, unsigned stackId, unsigned long long* retVal, char** frame) {
+// body: MUDCRAB (bsscript/NativeFunction2_a112f0.cpp)
+bool NativeFunction2::MarshallAndDispatch_Actor_FloatBool(unsigned* type, char* vm, unsigned stackId, unsigned long long* retVal, char** frame) {
     SKD_FN(140a112f0);
-    unsigned firstArgIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (medium)
-    unsigned count = ((Struct_140a112f0_frame*)frame)->unk38;  // src: GUESS (medium)
-    float arg0;  // src: GUESS (medium)
-    if (count > 0) {
-        Struct_140a112f0_arg0Var* arg0Var = (Struct_140a112f0_arg0Var*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, 0, firstArgIdx);  // src: GUESS (medium)
-        unsigned typeTag = arg0Var->unk00;  // src: GUESS (medium)
-        if (typeTag >= 0x10) {
-            bool isObject = (typeTag - 0xB) <= 4 || (typeTag & 1) != 0;  // src: GUESS (low)
-            typeTag = 1;
-            if (isObject)
-                typeTag = 0xB;
-        }
-        if (typeTag == 4)
-            arg0 = arg0Var->unk08;
-        else
-            arg0 = 0.0f;
-        count = ((Struct_140a112f0_frame*)frame)->unk38;
+    BSScript__StackFrame* stackFrame = (BSScript__StackFrame*)frame;
+    unsigned page = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)stackFrame->parent, (unsigned long long)stackFrame);
+    float arg0 = UnpackFloatArgument(stackFrame, 0, page);
+    bool arg1 = UnpackBoolArgument(stackFrame, 1, page);
+    typedef void (*Stub)(void*, unsigned, void*, float, bool);
+    Stub callback = (Stub)this->stub;
+    bool success = true;
+    void* base = (void*)((long long (*)(unsigned*, void*))BSScript_TypeTraits_Actor_ExtractFromVariable)((unsigned*)type, (void*)vm);
+    if (base) {
+        callback(vm, stackId, base, arg0, arg1);
     } else {
-        arg0 = 0.0f;
+        success = false;
     }
-
-    bool arg1;  // src: GUESS (medium)
-    if (count > 1) {
-        Struct_140a112f0_arg1Var* arg1Var = (Struct_140a112f0_arg1Var*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)1, firstArgIdx);  // src: GUESS (medium)
-        unsigned typeTag = arg1Var->unk00;  // src: GUESS (medium)
-        if (typeTag >= 0x10) {
-            bool isObject = (typeTag - 0xB) <= 4 || (typeTag & 1) != 0;  // src: GUESS (low)
-            typeTag = 1;
-            if (isObject)
-                typeTag = 0xB;
-        }
-        if (typeTag == 5)
-            arg1 = arg1Var->unk08 != 0;
-        else
-            arg1 = false;
-    } else {
-        arg1 = false;
-    }
-
-    typedef void(__fastcall * Callback)(char*, unsigned, long long, float, bool);
-    Callback callback = (Callback)this->stub;  // src: GUESS (medium)
-    bool ok = true;  // src: GUESS (medium)
-    long long baseObj = BSScript_TypeTraits_Actor_ExtractFromVariable(type);  // src: GUESS (medium)
-    if (baseObj)
-        callback(vm, stackId, baseObj, arg0, arg1);
-    else
-        ok = false;
-
-    Variant_140a112f0 tmp(BSScript_GetNoneVariable());  // src: GUESS (medium)
-    BSScript_Variable_Assign(retVal, tmp.d);
-    return (unsigned int)(bool)(ok);
+    ScriptValue none(*(const ScriptValue*)BSScript_GetNoneVariable());
+    *(ScriptValue*)retVal = none;
+    return success;
 }
 
 // sub_140a11c10  name: BSScript::NativeFunction2<Actor,void,bool,bool>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction2@VActor@@X_N_N@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction2@VActor@@X_N_N@BSScript)
@@ -416,35 +431,73 @@ NativeFunction2* NativeFunction2::DeletingDtor_Global_FloatFloat_ToFloat(unsigne
     return this;
 }
 
+namespace {
+// ScriptType: the type of a script value: a raw type number, or the class of an object; src: SHAPE
+struct ScriptType {
+    union { unsigned type; unsigned long long raw; };
+    explicit ScriptType(unsigned t) { raw = 0; type = t; }
+    bool IsBuiltinArray() const { return type - 11 <= 4; }
+    bool IsObjectArray() const { return type >= 16 && (raw & 1); }
+    bool IsArray() const { return IsBuiltinArray() || IsObjectArray(); }
+    // the type number with script classes folded into "object" (1) and "object array" (11)
+    unsigned RawType() const {
+        if (type < 16) return type;
+        return IsArray() ? 11 : 1;
+    }
+};
+// ScriptValue: a Papyrus script value (BSScript::Variable) that lives for one native dispatch; src: SHAPE
+struct ScriptValue {
+    ScriptType kind;           // 00
+    unsigned long long value;  // 08
+    explicit ScriptValue(const ScriptType& t) : kind(t), value(0) {}
+    ScriptValue(const ScriptValue& other) : kind(0), value(0) { *this = other; }
+    ScriptValue& operator=(const ScriptValue& other) {
+        BSScript_Variable_Assign((unsigned long long*)this, (unsigned long long*)&other);
+        return *this;
+    }
+    ~ScriptValue() { BSScript_Variable_Cleanup((Variant_140a112f0*)this); }
+};
+}
+namespace {
+// an argument the script left out reads as zero
+inline float UnpackFloatArgument(BSScript__StackFrame* frame, unsigned index, unsigned page) {
+    if (index < frame->size) {
+        ScriptValue* value = (ScriptValue*)((BSScript__Stack*)frame->parent)->GetStackFrameVariable(frame, (void*)(unsigned long long)index, page);
+        return value->kind.RawType() == 4 ? *(float*)&value->value : 0.0f;
+    }
+    return 0.0f;
+}
+}
+namespace {
+// the bits of a float, as a script value stores them
+inline unsigned ScriptFloatBits(float number) {
+    unsigned bits;
+    memcpy(&bits, &number, sizeof(bits));
+    return bits;
+}
+// packs a number as a script float: its bits are stored
+inline ScriptValue PackScriptFloat(float number) {
+    ScriptType type(4);
+    ScriptValue result(type);
+    result.value = ScriptFloatBits(number);
+    return result;
+}
+}
+
 // sub_140a318c0  name: BSScript::NativeFunction2<BSScript::StaticFunctionTag,float,float,float>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction2@UStaticFunctionTag@BSScript@@MMM@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction2@UStaticFunctionTag@BSScript@@MMM@BSScript)
 // sub_140a318c0: Papyrus native function dispatch wrapper (float(float, float))
+// body: MUDCRAB (bsscript/NativeFunction2_a318c0.cpp)
 bool NativeFunction2::Invoke(void* arSelf /* name src: FO4_PDB */, void* arVM /* name src: FO4_PDB */, unsigned int auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, void** arStackFrame /* name src: FO4_PDB */) {
     SKD_FN(140a318c0);
-    unsigned int offset = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*arStackFrame, (unsigned long long)arStackFrame);  // src: GUESS (medium) argument slot offset
-    unsigned int count = *((unsigned int*)arStackFrame + 14);  // src: GUESS (medium) argument count
-    float arg0;  // src: GUESS (medium) first float argument
-    if (count) {
-        unsigned int* arg0Var = (unsigned int*)((BSScript__Stack*)*arStackFrame)->GetStackFrameVariable(arStackFrame, 0, offset);  // src: GUESS (medium) first call argument slot
-        arg0 = UnpackFloat(arg0Var);
-        count = *((unsigned int*)arStackFrame + 14);
-    } else {
-        arg0 = 0.0f;
-    }
-
-    float arg1;  // src: GUESS (medium) second float argument
-    if (count > 1) {
-        unsigned int* arg1Var = (unsigned int*)((BSScript__Stack*)*arStackFrame)->GetStackFrameVariable(arStackFrame, (void*)1, offset);  // src: GUESS (medium) second call argument slot
-        arg1 = UnpackFloat(arg1Var);
-    } else {
-        arg1 = 0.0f;
-    }
-
-    typedef float (*CallbackFn)(void*, unsigned int, void*, float, float);
-    CallbackFn cb = (CallbackFn)this->stub;  // src: GUESS (low) native callback stored at +0x50
-    float cbResult = cb(arVM, auiStackID, nullptr, arg0, arg1);  // src: GUESS (low)
-
-    Variant_140a318c0 tmp(cbResult);  // src: GUESS (low)
-    BSScript_Variable_Assign(arRetVal, (unsigned long long*)&tmp);
+    BSScript__StackFrame* frame = (BSScript__StackFrame*)arStackFrame;
+    unsigned page = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);
+    float arg0 = UnpackFloatArgument(frame, 0, page);
+    float arg1 = UnpackFloatArgument(frame, 1, page);
+    typedef float (*Stub)(void*, unsigned, void*, float, float);
+    Stub callback = (Stub)this->stub;
+    float value = callback(arVM, auiStackID, 0, arg0, arg1);
+    ScriptValue packed = PackScriptFloat(value);
+    *(ScriptValue*)arRetVal = packed;
     return true;
 }
 

@@ -42,6 +42,7 @@ extern "C" char DAT_141857148[];
 
 // sub_140395b60  name: BGSQuestPerkEntry::InitItem  // src: LE_MAP (?InitItem@BGSQuestPerkEntry@@UAEXPAVTESForm@@@Z, matched by vtable slot 0x6 of BGSQuestPerkEntry)
 // Lazy TESQuest cast of a cached form handle; on miss, calls vslot 0x190 once under a re-entrancy guard.
+// body: MUDCRAB (unmapped/support/Obj395b60.cpp)
 TESQuest* BGSQuestPerkEntry::InitItem(TESForm* form /* src: GUESS (medium) */) {
     SKD_FN(140395b60);
     TESQuest* questPtr = this->quest;  // cached TESQuest, 0 on miss; src: GUESS (confidence: low) (read off the code: questPtr -> TESQuest)
@@ -49,8 +50,7 @@ TESQuest* BGSQuestPerkEntry::InitItem(TESForm* form /* src: GUESS (medium) */) {
         unsigned itempint /* name src: FO4_PDB */ = (unsigned)questPtr;  // name was: formHandle (GUESS medium)
         TESFile* file = TESForm_GetFile(form, -1);  // src: GUESS (low)
         TESForm_AddCompileIndex(&itempint, file);
-        TESForm* lookupForm = TESForm_GetFormByNumericID(itempint);  // src: GUESS (low)
-        questPtr = (TESQuest*)RTDynamicCast_a97da(lookupForm, 0, TESForm_TypeDescriptor, TESQuest_TypeDescriptor, 0);  // src: GUESS (low)
+        questPtr = (TESQuest*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(itempint), 0, TESForm_TypeDescriptor, TESQuest_TypeDescriptor, 0);  // src: GUESS (low)
         this->quest = questPtr;
         if (!questPtr && !g_BGSBipedModelList_ResolveListFormRef_flag[0]) {
             // re-entrancy guard: vslot 0x190 runs at most once at a time

@@ -291,7 +291,7 @@ struct TagScope_1410b31c0 {
     __forceinline ~TagScope_1410b31c0() { core1_tlsAllocTag = old; }
 };
 }
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
 // Struct_1410b30e0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b30e0_inner {
@@ -403,13 +403,14 @@ struct TagScope_1410b32d0 {
 
 // sub_1410b2610  name: bhkMoppBvTreeShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 195 of 200 other functions with a known name in this slot have it)
 // sub_1410b2610: calls sub_141089f30, dispatches vslot 0x178 on a1, stores sub_141094b10's out-value into the returned object's +0x10.
+// body: MUDCRAB (unmapped/support/Obj10b2610.cpp)
 long long bhkMoppBvTreeShape::LoadBinary(BSStream* input /* src: GUESS (low) */) {
     SKD_FN(1410b2610);
-    void* vtblOut;  // src: GUESS (low) out-param of the vslot call, value unused here
-    Opaque_1410b2610_outValue* outValue = nullptr;  // src: GUESS (medium) out-value of sub_141094b10, stored into target+0x10
+    bool vtblOut;  // src: GUESS (low) out-param of the vslot call, value unused here
     this->bhkBvTreeShape::LoadBinary(input);
     // vslot 0x178 (Unk_2F in the header, not yet named)
-    Struct_1410b2610_target* target = (Struct_1410b2610_target*)this->CreateCinfo((bool*)&vtblOut);  // src: GUESS (medium) object returned by vslot 0x178
+    Struct_1410b2610_target* target = (Struct_1410b2610_target*)this->CreateCinfo(&vtblOut);  // src: GUESS (medium) object returned by vslot 0x178
+    Opaque_1410b2610_outValue* outValue = nullptr;  // src: GUESS (medium) out-value of sub_141094b10, stored into target+0x10
     long long callResult = hkpMoppCode_Load(input, (void**)&outValue);  // src: GUESS (medium) return value passed through
     target->unk10 = outValue;
     return callResult;  // src: GUESS (low)
@@ -438,7 +439,8 @@ void bhkMoppBvTreeShape::LinkObject(BSStream* param2 /* src: GUESS (low) */) {
 
 // sub_1410b26f0  name: bhkMoppBvTreeShape::SaveBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x1b of NiObject; 188 of 190 other sourced functions in this slot have the name)
 // sub_1410b26f0: vcall +0x178 out-flag, conditional bswap32 of [ret+0x18] around sub_14108a040/sub_1410949f0, vcall +0x158, conditional re-bswap.
-long long bhkMoppBvTreeShape::LoadWithEndianSwap(NiStream* ctx /* src: GUESS (low) */) {
+// body: MUDCRAB (unmapped/support/Obj10b26f0.cpp)
+void bhkMoppBvTreeShape::LoadWithEndianSwap(NiStream* ctx /* src: GUESS (low) */) {
     SKD_FN(1410b26f0);
     unsigned char flag /* src: GUESS (medium) */;
     // Slot 0x2F returns a block whose +0x18 word is byte-swapped on non-native-endian streams.
@@ -450,13 +452,11 @@ long long bhkMoppBvTreeShape::LoadWithEndianSwap(NiStream* ctx /* src: GUESS (lo
     // sub_14108a040 is bhkBvTreeShape::SaveBinary and sub_1410949f0 is SerializeRecordWithPayload (per known names).
     this->bhkBvTreeShape::SaveBinary(ctx);
     sub_1410949f0(ctx, block->unk10);
-    long long result /* src: GUESS (medium) */ = ((long long (*)(void*, unsigned))(*(const bhkMoppBvTreeShape_vtbl**)this)->KillCinfo)(this, flag);
+    ((long long (*)(void*, unsigned))(*(const bhkMoppBvTreeShape_vtbl**)this)->KillCinfo)(this, flag);
     // Undo the swap only when the callee reported no out-flag.
     if (!flag && ctx->saveLittleEndian != 1) {
-        result = _byteswap_ulong(block->unk18);
-        block->unk18 = result;
+        block->unk18 = _byteswap_ulong(block->unk18);
     }
-    return result;
 }
 
 // sub_1410b29a0  name: bhkMoppBvTreeShape::~bhkMoppBvTreeShape  // src: GUESS (confidence: high) (installs bhkMoppBvTreeShape vtable, calls base dtor, decrements counter, then tail-calls a free rout)
@@ -539,21 +539,27 @@ bhkSerializable* bhkMoppBvTreeShape::GetOrCreateMoppInfo(bool* isNewInfo /* src:
     return this->serializable;
 }
 
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope1410b2cb0 {
+    unsigned int previous;
+    AllocTagScope1410b2cb0(unsigned int tag) { previous = core1_tlsAllocTag; core1_tlsAllocTag = tag; }
+    ~AllocTagScope1410b2cb0() { core1_tlsAllocTag = previous; }
+};
+}
+
 // sub_1410b2cb0  name: bhkMoppBvTreeShape::KillCinfo  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2b of bhkSerializable; 4 of 4 other sourced functions in this slot have the name)
 // sub_1410b2cb0: frees the scrap-heap block at a1+0x18 when a2 is non-zero
+// body: MUDCRAB (leaves/ScopedScrapFree.cpp)
 void bhkMoppBvTreeShape::KillCinfo(bool freeBlock /* src: GUESS (high) */) {
     SKD_FN(1410b2cb0);
-    TagScope_1410b2cb0 scope(0x39);
-    if (freeBlock) {
-        // the block pointer lives in the serializable slot (+0x18)
-        u64 block = (u64)this->serializable;  // src: GUESS (medium)
-        if (block) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
-            heap->Deallocate(block);
-            this->serializable = nullptr;
-        }
+    AllocTagScope1410b2cb0 tag(0x39);
+    if (freeBlock && this->serializable) {
+        void* object = this->serializable;
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
+        MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0)->Deallocate((unsigned long long)object);
+        this->serializable = 0;
     }
 }
 
@@ -678,16 +684,29 @@ void bhkMoppBvTreeShape::PostInit(bhkMoppBvTreeShape* self /* src: GUESS (medium
     ((void (*)(void***, bhkMoppBvTreeShape*))bhkSerializable_PostInit)((void***)this, self);
 }
 
+namespace {
+// the destructor of the class and its base, inlined into the deleting destructor
+struct DtorBase1410b34b0 {
+    ~DtorBase1410b34b0() {
+        ((bhkMoppBvTreeShape*)this)->Destruct();
+    }
+};
+struct DtorBody1410b34b0 : DtorBase1410b34b0 {
+    ~DtorBody1410b34b0() {
+        *(void**)this = vtbl_141a8d9c0;
+        ((bhkSerializable*)this)->bhkSerializable::Kill();
+        --g_bhkMoppBvTreeShape_count;
+    }
+};
+}
+
 // sub_1410b34b0  name: bhkMoppBvTreeShape::~bhkMoppBvTreeShape  // src: FNV_XBOX_PDB (vtable slot 0x0 of bhkMoppBvTreeShape, by order between named slots)
 // bhkMoppBvTreeShape scalar deleting destructor: vtable reset, base/member cleanup, optional free(0x28).
-bhkMoppBvTreeShape* bhkMoppBvTreeShape::DeletingDtor_1410b34b0(unsigned int deleteFlags /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/BhkMoppBvTreeShape_10b34b0.cpp)
+bhkMoppBvTreeShape* bhkMoppBvTreeShape::DeletingDtor_1410b34b0(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept {
     SKD_FN(1410b34b0);
-    (*(void**)this) = vtbl_141a8d9c0;
-    this->bhkSerializable::Kill();
-    --g_bhkMoppBvTreeShape_count;
-    this->Destruct();
-    // bit 0 of the flags requests freeing the object memory
-    if ((deleteFlags & 1) != 0)
+    ((DtorBody1410b34b0*)this)->~DtorBody1410b34b0();
+    if (deleteFlags & 1)
         operator_delete_sized(this, 0x28);
     return this;
 }
@@ -788,29 +807,42 @@ bhkMoppBvTreeShape* bhkMoppBvTreeShape::Create() {
     return obj;  // src: GUESS (low)
 }
 
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope1410b32d0 {
+    unsigned int previous;
+    AllocTagScope1410b32d0(unsigned int tag) { previous = core1_tlsAllocTag; core1_tlsAllocTag = tag; }
+    ~AllocTagScope1410b32d0() { core1_tlsAllocTag = previous; }
+};
+// the new-expression of the function: memory from the MemoryManager singleton, then the constructor
+struct NewObject1410b32d0 {
+    unsigned char unk00[0x28];
+    static void* operator new(unsigned long long size) {
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
+        return ((void* (*)(MemoryManager*, unsigned long long, unsigned int, bool))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* p, unsigned long long size) { operator_delete_sized(p, (unsigned int)size); }
+    NewObject1410b32d0() {
+        ((bhkShape*)this)->Construct();
+        ((bhkMoppBvTreeShape*)this)->serializable = 0;
+        *(void**)this = bhkShape_vftable;
+        ((bhkMoppBvTreeShape*)this)->materialID = 0;
+        ++bhkShape_iCount;
+        *(void**)this = bhkBvTreeShape_vftable;
+        ++bhkBvTreeShape_iCount;
+        *(void**)this = bhkMoppBvTreeShape_vftable;
+        ++g_bhkMoppBvTreeShape_count;
+    }
+};
+}
+
 // sub_1410b32d0  name: bhkMoppBvTreeShape::Create  // src: GUESS (confidence: medium) (allocates 0x28 bytes, runs bhkShape base ctor, sets vtables, returns new shape or null)
 // sub_1410b32d0: allocate a 0x28-byte bhkMoppBvTreeShape, run the bhkShape base ctors, return it (or null).
 // static
+// body: MUDCRAB (leaves/EhContextCreateDerived5.cpp)
 bhkMoppBvTreeShape* bhkMoppBvTreeShape::Create_1410b32d0() {
     SKD_FN(1410b32d0);
-    // per-thread TLS slot; the tag is set for the duration of the allocation and restored on exit
-    unsigned* tlsTagSlot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
-    TagScope_1410b32d0 tagScope(tlsTagSlot, 0x39);  // src: GUESS (low)
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkShape* shape = (bhkShape*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x28u, 0, 0);  // src: GUESS (medium)
-    if (shape) {
-        shape->Construct();  // src: GUESS (low)
-        ((bhkMoppBvTreeShape*)shape)->serializable = nullptr;  // serializable (+0x18) cleared
-        *(void**)shape = bhkShape_vftable;  // vtable of the most-derived class, set after base ctor
-        ((bhkMoppBvTreeShape*)shape)->materialID = 0;  // materialID (+0x20) cleared
-        ++bhkShape_iCount;
-        *(void**)shape = bhkBvTreeShape_vftable;
-        ++bhkBvTreeShape_iCount;
-        *(void**)shape = bhkMoppBvTreeShape_vftable;
-        ++g_bhkMoppBvTreeShape_count;
-    } else {
-        shape = nullptr;
-    }
-    return (bhkMoppBvTreeShape*)shape;  // src: GUESS (low)
+    AllocTagScope1410b32d0 tag(0x39);
+    return (bhkMoppBvTreeShape*)new NewObject1410b32d0;
 }

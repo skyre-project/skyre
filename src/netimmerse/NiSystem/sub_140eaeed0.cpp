@@ -15,11 +15,12 @@ static_assert(sizeof(Struct_140eaeed0_self) == 0x38, "Struct_140eaeed0_self layo
 }
 extern "C" __declspec(dllimport) unsigned long __stdcall SuspendThread(void* h);
 
-extern "C" unsigned long sub_140eaeed0(Struct_140eaeed0_self* self) {
+// body: MUDCRAB (unmapped/support/FreeFunction_eaeed0.cpp)
+extern "C" int sub_140eaeed0(Struct_140eaeed0_self* self) {
     Opaque_140eaeed0_threadHandle* threadHandle = (Opaque_140eaeed0_threadHandle*)(self->unk30);  // src: GUESS (high) (worker thread HANDLE per header comment)
-    if (!threadHandle) return 0xFFFFFFFFul;
-    unsigned long prevCount = SuspendThread(threadHandle);  // src: GUESS (high) (previous suspend count per comment)
+    if (!threadHandle) return -1;
+    int prevCount = (int)SuspendThread(threadHandle);  // src: GUESS (high) (previous suspend count per comment)
     // Only mark suspended when the call succeeded.
-    if (prevCount != 0xFFFFFFFFul) self->unk24 = 1;
+    if (prevCount != -1) self->unk24 = 1;
     return prevCount;  // src: GUESS (low)
 }

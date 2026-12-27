@@ -43,12 +43,12 @@ struct BSWin32SystemUtility : public BSSystemUtility {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BSWin32SystemUtility();             // slot 000
     virtual void Unk_03() override;                     // slot 003  retail: sub_14159e7e0
-    virtual SKD_METHOD int Unk_05() override;           // slot 005  sub_14159e800
+    virtual SKD_METHOD void Unk_05() override;           // slot 005  sub_14159e800
     virtual void DoUpdate() override;                   // slot 006  retail: sub_14159e920
     virtual void Unk_07() override;                     // slot 007  retail: sub_14159e930
     virtual SKD_METHOD int Unk_09(char* buffer /* src: GUESS (high) */, unsigned long size /* src: GUESS (high) */) override; // slot 009  sub_14159f510
     virtual SKD_METHOD int Unk_0E(char* buffer /* src: GUESS (high) */, unsigned long size /* src: GUESS (medium) */) override; // slot 00E  sub_14159f4e0
-    virtual SKD_METHOD void* Unk_11() override;         // slot 011  sub_14159e950
+    virtual SKD_METHOD void Unk_11() override;         // slot 011  sub_14159e950
     virtual bool vf13() override;                       // slot 013  retail: sub_14159ea40
 
     // flat union member was: const BSWin32SystemUtility_vtbl* vtbl;        // classhdr: vtable access

@@ -136,20 +136,16 @@ void ArrayOfTuplesImplementation__View::SetByteRange(const uint8_t* bytes /* src
 }
 
 // sub_140c62ef0  name: ArrayOfTuplesImplementation::View::setAll  // src: LE_MAP (?setAll@View@ArrayOfTuplesImplementation@@UAEXPBMH@Z, matched by vtable slot 0x1a of ArrayOfTuplesImplementation::View)
+// body: MUDCRAB (unmapped/support/ArrayOfTuplesImplementation_c62ef0.cpp)
 void ArrayOfTuplesImplementation__View::SetFloatValues(const float* values /* src: GUESS (medium) */, int count /* src: GUESS (medium) */) {
     SKD_FN(140c62ef0);
     ArrayOfTuplesImplementation* self /* src: GUESS (high) */ = (ArrayOfTuplesImplementation*)this;
-    if (count > 0) {
-        int index = 0;  // src: GUESS (medium)
-        s64 i = 0;  // src: GUESS (high)
-        s64 n = count;  // src: GUESS (medium)
-        for (; i < n; ++i) {
-            // Object is reached through unk10 -> +0x10; the base index comes from the field at +0x18.
-            char* obj = ((Struct_140c62ef0_unk10*)self->impl)->unk10;  // src: GUESS (medium)
-            (*(void (**)(void*, int, float))(*(char**)obj + 0x70))(
-                obj, index + (int)self->tupleCount, values[i]);
-            ++index;
-        }
+    int offset = 0;  // src: GUESS (medium)
+    for (s64 i = 0; i < count; ++offset, ++i) {  // src: GUESS (high)
+        // Object is reached through unk10 -> +0x10; the base index comes from the field at +0x18.
+        char* obj = ((Struct_140c62ef0_unk10*)self->impl)->unk10;  // src: GUESS (medium)
+        (*(void (**)(void*, int, float))(*(char**)obj + 0x70))(
+            obj, offset + (int)self->tupleCount, values[i]);
     }
 }
 

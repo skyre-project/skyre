@@ -227,8 +227,8 @@ __forceinline void InitWrapper(FreeListNode* slot /* src: GUESS (medium) */, Fre
 }
 extern "C" char DAT_14191c5e0[];
 extern "C" char DAT_14191c5b8[];
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, size_t size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, size_t size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
 extern "C" char DAT_1419914e0[];
 extern "C" void sub_1409ebf50(void* p);
 extern "C" void EmptyFunction_ec880(void* p);  // 1409ec880
@@ -596,21 +596,17 @@ BSTStaticFreeList* BSTStaticFreeList::Construct_1409ec060() {
     return listPtr;  // src: GUESS (low)
 }
 
+
 // sub_1414c88f0  name: BSTStaticFreeList<BSScript::Internal::FunctionMessage,1024>::~FunctionMessage,1024>  // src: EXE (stores the vtables BSTStaticFreeList<BSScript::Internal::FunctionMessage,1024> -> BSTFreeList<BSScript::Internal::FunctionMessage> into its object in this order (RTTI))
 // ctor: BSTStaticFreeList<FunctionMessage,1024> init, then BSTFreeList base vtable; optional delete
-BSTStaticFreeList* BSTStaticFreeList::DeletingDtor_FunctionMessage(unsigned int freeAfterInit /* src: GUESS (medium) */) {
+BSTStaticFreeList* BSTStaticFreeList::DeletingDtor_FunctionMessage(unsigned int freeAfterInit /* src: GUESS (medium) */) noexcept {
     SKD_FN(1414c88f0);
-    BSTStaticFreeList* self /* src: GUESS (high) */ = this;
-    try {
-        // first vtable: static free list; storage starts at +0x18
-        *(char**)self = BSTStaticFreeList_BSScript_Internal_FunctionMessage_1024_vftable;
-        CRT_EHVectorDestructorIterator(((Struct_1409ec060_self*)self)->unk18, 0x20, 0x400, (void (*)(void*))EmptyFunction_c72b0);  // src: GUESS (low)
-        *(char**)self = BSTFreeList_BSScript_Internal_FunctionMessage_vftable;
-        // bit 0 of the flag requests a delete of self
-        if ((freeAfterInit & 1) != 0)
-            ((void (*)(void*, unsigned long long))operator_delete_sized)(self, 0x8018);  // src: GUESS (low)
-        return self;  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    // first vtable: static free list; storage starts at +0x18
+    *(char**)this = BSTStaticFreeList_BSScript_Internal_FunctionMessage_1024_vftable;
+    CRT_EHVectorDestructorIterator(((Struct_1409ec060_self*)this)->unk18, 0x20, 0x400, (void (*)(void*))EmptyFunction_c72b0);  // src: GUESS (low)
+    *(char**)this = BSTFreeList_BSScript_Internal_FunctionMessage_vftable;
+    // bit 0 of the flag requests a delete of self
+    if (freeAfterInit & 1)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x8018);  // src: GUESS (low)
+    return this;  // src: GUESS (low)
 }

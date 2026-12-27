@@ -75,7 +75,7 @@ struct ImageSpaceManager {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void ResetToBaseData();                  // sub_1414eec10
-    SKD_METHOD void* ApplyModDataLimited(void* firstArg /* src: GUESS (low) (passed only to the first callee) */, void* sharedArg /* src: GUESS (low) (passed to both callees) */, void* secondArg /* src: GUESS (low) (passed only to the second callee) */, float f /* src: GUESS (low) (forwarded unchanged to both callees) */); // sub_1414eeca0
+    SKD_METHOD void ApplyModDataLimited(void* firstArg /* src: GUESS (low) (passed only to the first callee) */, void* sharedArg /* src: GUESS (low) (passed to both callees) */, void* secondArg /* src: GUESS (low) (passed only to the second callee) */, float f /* src: GUESS (low) (forwarded unchanged to both callees) */); // sub_1414eeca0
     SKD_METHOD void InitEffects();                      // sub_1414eee10
     SKD_METHOD void RenderEffectPasses(unsigned int rtA /* src: GUESS (low) */, unsigned int finalTarget /* src: GUESS (medium) */); // sub_1414edbf0
     SKD_METHOD void* Construct_1414ed370();             // sub_1414ed370
@@ -94,7 +94,7 @@ struct ImageSpaceManager {
     SKD_METHOD void Shutdown();                         // sub_1414ed480
     SKD_METHOD __int64 InitGeometry();                  // sub_1414ed950
     SKD_METHOD void SetupEffects();                     // sub_1414edb20
-    SKD_METHOD long long ValidateResourceId(long long key /* src: GUESS (low) */, int expected /* src: GUESS (medium) */); // sub_1414edfd0
+    SKD_METHOD void ValidateResourceId(long long key /* src: GUESS (low) */, int expected /* src: GUESS (medium) */); // sub_1414edfd0
     SKD_METHOD void RenderShapeWithBoundResources(ImageSpaceEffect* imageSpaceEffect /* src: GUESS (high) */, unsigned int argA /* src: GUESS (low) */, unsigned int argB /* src: GUESS (low) */, void* paramBlock__p); // sub_1414ee2b0
     SKD_METHOD void BindSlotsAndInvokeTarget(ImageSpaceEffect* target /* src: GUESS (high) */, int slotA /* src: GUESS (low) */, int slotB /* src: GUESS (low) */, int slotC /* src: GUESS (low) */, __int64 arg /* src: GUESS (low) */); // sub_1414ee400
     __declspec(noinline) void BSGraphics_BindTargetAndRender(unsigned int index /* src: GUESS (medium) */, NiSourceTexture* value /* src: GUESS (low) */, int flag /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */); // sub_1414ee590

@@ -32,24 +32,41 @@ struct TagScope {
 };
 }
 
-extern "C" bhkConvexSweepShape* sub_1410ac7e0() {
-    TagScope tag((int*)((char*)((void**)__readgsqword(0x58))[(unsigned)g_tls_index] + 0x768));
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    bhkShape* shape = (bhkShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28ull, 0, false);  // src: GUESS (medium) allocated bhkShape-family object
-    if (shape) {
-        shape->Construct();  // src: GUESS (low) base bhkRefObject ctor
-        ((void**)shape)[3] = 0;
-        *(void**)shape = bhkShape_vftable;
-        *(int*)((char*)shape + 0x20) = 0;
-        ++bhkShape_iCount;  // per-class instance counter
-        *(void**)shape = bhkSphereRepShape_vftable;
-        ++bhkSphereRepShape_iCount;  // per-class instance counter
-        *(void**)shape = bhkConvexShape_vftable;
-        ++bhkConvexShape_iCount;  // per-class instance counter
-        *(void**)shape = bhkConvexSweepShape_vftable;
-    } else {
-        shape = 0;
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+namespace {
+// sets the thread's allocation tag for a scope
+struct AllocTagScope1410ac7e0 {
+    unsigned int previous;
+    AllocTagScope1410ac7e0(unsigned int tag) { previous = core1_tlsAllocTag; core1_tlsAllocTag = tag; }
+    ~AllocTagScope1410ac7e0() { core1_tlsAllocTag = previous; }
+};
+// the new-expression of the function: memory from the MemoryManager singleton, then the constructor
+struct NewObject1410ac7e0 {
+    unsigned char unk00[0x28];
+    static void* operator new(unsigned long long size) {
+        if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
+        return ((void* (*)(MemoryManager*, unsigned long long, unsigned int, bool))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, size, 0, false);
     }
-    return (bhkConvexSweepShape*)shape;  // src: GUESS (low) allocated object or null on failure
+    static void operator delete(void* p, unsigned long long size) { operator_delete_sized(p, (unsigned int)size); }
+    NewObject1410ac7e0() {
+        ((bhkShape*)this)->Construct();
+        ((void**)this)[3] = 0;
+        *(void**)this = bhkShape_vftable;
+        *(int*)((char*)this + 0x20) = 0;
+        ++bhkShape_iCount;
+        *(void**)this = bhkSphereRepShape_vftable;
+        ++bhkSphereRepShape_iCount;
+        *(void**)this = bhkConvexShape_vftable;
+        ++bhkConvexShape_iCount;
+        *(void**)this = bhkConvexSweepShape_vftable;
+    }
+};
+}
+
+// body: MUDCRAB (leaves/EhContextCreateDerived5.cpp)
+extern "C" bhkConvexSweepShape* sub_1410ac7e0() throw(...) {
+    AllocTagScope1410ac7e0 tag(0x35);
+    return (bhkConvexSweepShape*)new NewObject1410ac7e0;
 }

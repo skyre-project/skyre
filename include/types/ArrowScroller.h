@@ -60,7 +60,7 @@ struct ArrowScroller : public UI_element {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void SetScrollPosition(float value /* src: GUESS (low) */); // sub_1415ebdb0
-    SKD_METHOD long long ReleaseChildren();             // sub_1415ebe80
+    SKD_METHOD void ReleaseChildren();             // sub_1415ebe80
     SKD_METHOD unsigned int HitTest(float* pos /* src: GUESS (medium) */, Struct_1415ec050* hitOut /* src: GUESS (low) */); // sub_1415ec050
     SKD_METHOD ArrowScroller* Construct(void* parent /* src: GUESS (medium) */);           // sub_1415ec7e0
     SKD_METHOD void sub_1415ebed0(Struct_1415ebed0* fn__p); // sub_1415ebed0
