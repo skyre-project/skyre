@@ -3,6 +3,7 @@
 #include "types/GTessellator__ScanChainType.h"
 #include "types/GTessellator.h"
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e91490_ent_el: the fields this code uses; src: SHAPE (1 accesses, class not known)

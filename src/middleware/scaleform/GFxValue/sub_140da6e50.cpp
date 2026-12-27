@@ -4,6 +4,7 @@
 #include "types/GASValue.h"
 #include "types/GASEnvironment.h"
 #include "types/GASFnCall.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 #pragma strict_gs_check(on)
 

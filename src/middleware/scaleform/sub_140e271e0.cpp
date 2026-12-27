@@ -17,6 +17,7 @@
 #include "types/GFxMeshSet.h"
 #include <math.h>
 #include <string.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 struct Struct_140e271e0_v31;

@@ -3,6 +3,7 @@
 // start point and the same edges.
 #include "types/GFxSwfPathData__PathsIterator.h"
 #include "types/GFxSwfPathData__EdgesIterator.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 

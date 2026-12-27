@@ -1,6 +1,7 @@
 // name: GMatrix2D::TransformByInverse  // src: GUESS (confidence: high) (the inverse of a 2x3 matrix applied to a point)
 // Finds the point that the matrix moves to `point`. A matrix that cannot be turned around counts as a mere movement.
 #include "types/GMatrix2D.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 struct Point {  // GPoint<float>

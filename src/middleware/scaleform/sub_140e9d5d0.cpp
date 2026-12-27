@@ -3,6 +3,7 @@
 // sub_140e9d5d0: large Scaleform renderer-state constructor: zeroes the context, links 30 vtable-tagged 0x28-byte slots, builds three
 // 256-entry byte lookup tables (floor(i * k)), initialises embedded intrusive list/hash headers.
 #include <math.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e9d5d0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)

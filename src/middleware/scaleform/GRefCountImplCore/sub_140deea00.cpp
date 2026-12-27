@@ -1,6 +1,7 @@
 // name: GFxScale9GridInfo::ComputeImgAdjustMatrices  // src: SCALEFORM_SDK (called from a matched function 0.752, 1 matched callees agree; declared void GFxScale9GridInfo::ComputeImgAdjustMatrices(void))
 // Computes for every image of the shape which transformation the nine parts make of it.
 #include "types/GFxScale9GridInfo.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 struct ImageRect {  // GFxScale9GridInfo::ImgAdjust

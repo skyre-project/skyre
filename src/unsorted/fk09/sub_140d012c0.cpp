@@ -1,6 +1,7 @@
 // name: IsMatrix4x4Valid  // src: GUESS (confidence: medium) (checks all 16 floats lie within [-FLT_MAX, FLT_MAX]; caller is SetDisplayInfo, which takes a matrix)
 // Checks if all 16 float components of a 4x4 matrix are within [-FLT_MAX, FLT_MAX].
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 extern "C" const float DAT_1417f4248;
 extern "C" const float DAT_1417ed6a8;
 

@@ -6,6 +6,7 @@
 #include "placeholder_slots.h"
 #include "types/GStringBuffer.h"
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 using gfx::FontHandle;
 using gfx::FontResource;
 

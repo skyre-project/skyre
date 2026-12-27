@@ -1,4 +1,5 @@
 #include "skd_ints.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 // name: ApplyEvaluatedValueToObjects  // src: GUESS (confidence: low) (evaluates a float via sub_140e36e10, then writes flag 0x20 and a short value into each listed object)
 // sub_140e360d0: conditional float-driven flag/value update over an array of object pointers
 

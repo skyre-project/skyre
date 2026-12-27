@@ -3,6 +3,7 @@
 // sub_140e02ee0: unpack packed colour/rotation record from src (a2) into dst (a1), with cos/sin rotation of a2 short fields.
 #include "types/GFxTextFilter.h"
 #include "types/GFxFilterDesc.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e02ee0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)

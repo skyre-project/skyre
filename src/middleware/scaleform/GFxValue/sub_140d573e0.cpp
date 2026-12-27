@@ -7,6 +7,7 @@
 #include "types/Struct_140d0f0b0.h"
 #include "types/GASFnCall.h"
 #include <windows.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 struct Val;
 

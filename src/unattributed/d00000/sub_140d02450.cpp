@@ -1,6 +1,7 @@
 // name: BuildSegmentBasisMatrix  // src: GUESS (confidence: medium) (zeroes a 4x4 output, builds an orthonormal frame from segment direction and up vector, writes -dot t)
 // Build 4x4 basis matrix from segment A->B and up vector (zero-init, normalized frame, -dot translation column).
 
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 namespace {
 // Struct_140d02450_out_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d02450_out_2 {

@@ -2,6 +2,7 @@
 // sub_140d0eff0: coerce a variant to an unsigned 32-bit integer.
 #include <math.h>
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d0eff0_v: the part of an object this function uses; src: SHAPE (a view, class not known)

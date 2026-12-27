@@ -1,6 +1,7 @@
 // name: GMatrix3D::PerspectiveViewVolRH  // src: SCALEFORM_SDK (declared in GMatrix3D.h; 2 * near plane by width and height, w row -1)
 // Builds a perspective projection matrix record (zero fields, -1 at +0x2C, scaled divisions).
 
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 namespace {
 // Struct_140d02120_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d02120_p_2 {

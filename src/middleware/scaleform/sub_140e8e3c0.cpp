@@ -1,6 +1,7 @@
 // name: AddSizeIfLarger  // src: GUESS (confidence: low) (stores a pair of numbers unless the last pair is at least as large in both)
 // Returns the number of an entry that is at least as large as the pair: the last one if it is large enough, else a new one.
 #include "gfx_paged_array.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 struct Size {

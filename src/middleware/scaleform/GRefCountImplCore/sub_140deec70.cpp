@@ -5,6 +5,7 @@
 #include "types/GImageInfoBase.h"
 #include "types/Struct_140deec70.h"
 #include "array_element.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140deec70_140deec70_el: the fields this code uses; src: SHAPE (1 accesses, class not known)

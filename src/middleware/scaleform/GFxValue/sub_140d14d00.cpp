@@ -2,6 +2,7 @@
 // sub_140d14d00: clear-and-free (a3==0) or rehash/grow (a3!=0) of a 0x48-byte-entry table at *a1.
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d14d00_old_b: the fields this code uses; src: SHAPE (1 accesses, class not known)

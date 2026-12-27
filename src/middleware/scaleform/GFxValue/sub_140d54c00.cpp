@@ -9,6 +9,7 @@
 #include "types/GFxMovieDefImpl.h"
 #include "types/GFxMovieRoot.h"
 #include <xmmintrin.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 struct Struct_140d54c00_st;

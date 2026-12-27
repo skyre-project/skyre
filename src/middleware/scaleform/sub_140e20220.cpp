@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <cstddef>
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e20220_pathStore: the path storage position the shape holds at +0x58; src: SHAPE (copied 16+8 bytes into the iterator)

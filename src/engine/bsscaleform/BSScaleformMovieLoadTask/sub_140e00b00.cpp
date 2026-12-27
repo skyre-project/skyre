@@ -5,6 +5,7 @@
 // new power-of-two array replaces it and the temp holder is released.
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e00b00_slotBase: the fields this code uses; src: SHAPE (7 accesses, class not known)

@@ -13,6 +13,7 @@
 #include "types/GFxScale9GridInfo.h"
 #include "array_element.h"
 #include <math.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_pushPt_a0: the fields this code uses; src: SHAPE (6 accesses, class not known)

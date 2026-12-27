@@ -3,6 +3,7 @@
 #include "types/Struct_140e323a0.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e2f980_table: the part of an object this function uses; src: SHAPE (a view, class not known)

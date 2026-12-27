@@ -2,6 +2,7 @@
 // Chooses how a glyph with a blur is drawn into the cache of glyph textures. If it would be too large for its place, the glyph and its blur
 // are made smaller, and `glyphScale' (256 = 1) says by how much.
 #include "gfx_glyph_cache.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 struct GlyphRasterCache {  // GFxGlyphRasterCache

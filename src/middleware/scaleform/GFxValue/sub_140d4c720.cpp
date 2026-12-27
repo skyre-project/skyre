@@ -3,6 +3,7 @@
 // sub_140d4c720: float-scaled seek/advance helper on a stream-like object; returns true.
 #include "types/GVClass_141a2e140.h"
 #include "types/GVClass_141a2e128.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d4c720_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)

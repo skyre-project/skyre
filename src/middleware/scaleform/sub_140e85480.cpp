@@ -1,4 +1,5 @@
 #include "array_element.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 // name: GRasterizer::AddShapeScaled  // src: GUESS (confidence: medium) (goes over a shape's edges, scales them to 1/256 pixel and adds each line)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e85480: walk the edge records of a2 (a2+0x28 count, 32-byte records in 64-record blocks at a2+0x40;

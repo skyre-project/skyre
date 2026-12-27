@@ -1,6 +1,7 @@
 // name: GASValue::ToInt32  // src: GUESS (confidence: medium) (the integer it holds, else the number cut to 32 bits)
 // Converts a Val to uint32: tag 4 returns the stored int; otherwise evaluates via sub_140d0e090 and casts double to uint32 with modular wrap.
 #include <math.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d0dfc0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)

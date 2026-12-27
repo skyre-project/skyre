@@ -1,6 +1,7 @@
 // name: GFxFontData::GetGlyphHeight  // src: SCALEFORM_SDK (slot 11 of GFxFontData's vtable 141a3df30 in the GFx 3.3.94 library)
 // sub_140e1a470: returns the advance of entry `index` in the object's record table, in pixels. An index of -1 or an empty table gives 1024; an index past the end gives 0.
 #include "types/GFxFontData.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // One 12-byte record of the table; src: SHAPE (class not known)

@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 extern "C" unsigned char DAT_141a3bc48[];
 
 // sub_140deefe0  name: GFxScale9GridInfo::Scale9Grid_TransformPoint  // src: GUESS (confidence: medium) (transforms an x,y pair via affine matrices; 9-slice region mask from bounds; called by Scale9Grid_Bu)

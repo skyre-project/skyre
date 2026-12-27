@@ -10,6 +10,7 @@
 #include "gfx_stream_context.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" GMemoryHeap* DAT_143275ae0;  // the global heap
 

@@ -1,6 +1,7 @@
 // name: GStrokerAA::calcWidths  // src: SCALEFORM_SDK (declared void calcWidths(WidthsType& w) const in GStrokerAA.h; fills the record the header declares, field by field)
 // Works out the widths of both sides of an anti-aliased line: the solid core, the soft edge around it, and what follows
 // from them for the corners.
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 struct GStrokerAA {
     int lineJoin;                       // 00
     int startLineCap;                   // 04

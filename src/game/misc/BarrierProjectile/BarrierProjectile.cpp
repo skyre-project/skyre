@@ -782,6 +782,7 @@ BarrierProjectile* BarrierProjectile::DeletingDtor(unsigned int flags /* src: GU
 
 // sub_1407df690  name: BarrierProjectile::UpdateImpl  // src: COMMONLIB (vtable slot 0xab: void UpdateImpl(float a_delta) override)
 // sub_1407df690: conditional tail call to sub_1407f9d70 based on float threshold at +0x19C
+#pragma float_control(precise, on, push)  // /fp:fast swaps the compare, the original does not
 void BarrierProjectile::UpdateImpl_1407df690() {
     SKD_FN(1407df690);
     Projectile* self = (Projectile*)this;
@@ -789,6 +790,7 @@ void BarrierProjectile::UpdateImpl_1407df690() {
     if (!(p->unkF0 > self->livingTime))
         self->Kill();
 }
+#pragma float_control(pop)
 
 // sub_1407df980  name: BarrierProjectile::OnLeaveCollidable  // src: LE_MAP (?OnLeaveCollidable@BarrierProjectile@@QAEXPBVhkpCollidable@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.9, gap 4.1)
 long long BarrierProjectile::OnLeaveCollidable(long long collidable /* src: GUESS (low) */) {

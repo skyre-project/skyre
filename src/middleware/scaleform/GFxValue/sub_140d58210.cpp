@@ -2,6 +2,7 @@
 // sub_140d58210: parses drag flag and optional bounding box arguments, updates state at +0x24e0.
 #include "types/GASFnCall.h"
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d58210_stateOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)

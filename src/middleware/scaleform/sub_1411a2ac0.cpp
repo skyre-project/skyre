@@ -2,6 +2,7 @@
 // The same as png_set_cHRM (1411a2850) for numbers that are times 100000 already. locals: src: GUESS (confidence: high) (named from their use)
 #include "skd_ints.h"
 #include "types/Struct_1411a3740.h"
+#pragma float_control(precise, on)  // libpng was compiled with the default float setting
 extern "C" void png_warning_a16f0(unsigned long long log, const char* msg);  // 1411a16f0
 
 namespace {

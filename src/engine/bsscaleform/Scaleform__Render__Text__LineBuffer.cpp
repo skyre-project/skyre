@@ -9,6 +9,7 @@
 #include "global_names.h"  // global names
 #include "types/Struct_140e33360_unk00_el.h"
 #include "mem_tag_smart_ptr_rwlock.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e33b60_unk00: the fields this code uses; src: SHAPE (3 accesses, class not known)

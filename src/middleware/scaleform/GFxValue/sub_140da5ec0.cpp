@@ -11,6 +11,7 @@
 #include <math.h>
 #include <new>
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 struct Val;
 extern "C" void* GASFnCall_Arg(void* self, int idx);  // 140d0c7f0

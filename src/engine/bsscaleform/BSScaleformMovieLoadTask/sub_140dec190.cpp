@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <math.h>
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 struct RefObj;

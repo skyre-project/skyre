@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Transforms the four corners of a 2D rectangle through a 4x4 matrix with optional perspective divide.
 
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 extern "C" void sub_140d00ad0(const float* a1, float* out /* src: GUESS (medium) */, const float* a3, bool a4) {
     float x0 = a3[0];
     float y0 = a3[1];

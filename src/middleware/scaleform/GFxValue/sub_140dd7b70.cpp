@@ -2,6 +2,7 @@
 // The rectangle around everything that the button shows at the moment. It is empty if there is nothing.
 #include <stddef.h>
 #include "gfx_text.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 enum MouseState : int { kMouseUp,

@@ -3,6 +3,7 @@
 // its quadratic curve segments. Reads the record with the reader object built by sub_140e24b00 (state byte
 // at +0x34: 1 = done, 2/3 = needs sub_140e2a5f0 pumping) and walks the curve segments via sub_140e27e20.
 
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 namespace {
 // Struct_140e206d0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e206d0_obj {

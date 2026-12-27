@@ -8,6 +8,7 @@
 #include "types/Struct_140d15060.h"
 #include "types/Struct_140d0f0b0.h"
 #include "types/GASFnCall.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d57620_v21: the part of an object this function uses; src: SHAPE (a view, class not known)

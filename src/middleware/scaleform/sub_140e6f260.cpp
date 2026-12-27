@@ -1,5 +1,6 @@
 // name: ClipTexturedRect  // src: GUESS (confidence: high) (cuts a rectangle to another one and shrinks the texture rectangle that is mapped to it in proportion)
 // Cuts a textured rectangle to a clipping rectangle. False if nothing is left; then the rectangle becomes empty.
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 namespace {
 
 struct Rect {

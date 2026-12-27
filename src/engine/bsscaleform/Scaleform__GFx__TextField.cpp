@@ -2,6 +2,7 @@
 // Layout: types/Scaleform__GFx__TextField.h
 #include "types/Scaleform__GFx__TextField.h"
 #include "types/GFxEditTextCharacter.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 namespace {
 // Struct_140d9e080_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d9e080_self {

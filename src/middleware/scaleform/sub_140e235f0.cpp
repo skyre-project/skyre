@@ -3,6 +3,7 @@
 // programs export it, becomes one rectangle again where that is possible.
 #include <math.h>
 #include "gfx_compound_shape.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 struct FillStyle {  // GFxFillStyle

@@ -1840,12 +1840,9 @@ extern "C" unsigned char sub_1405bb910(char* a) {
     if (((unsigned char)((unsigned int)(t4 >> 9)) & 0x1u) != 0) {
         return 0x1u;
     }
-    float t5 = *(float*)(a + 0x74);
-    float t6 = *(float*)(a + 0x70);
-    if (t5 > t6) {
+    if (*(float*)(a + 0x70) < *(float*)(a + 0x74))
         return 0;
-    }
-    return 0x1u;
+    return 1;
 }
 #pragma optimize("", on)
 extern "C" unsigned int sub_1405bb990(char* a, char* b) {

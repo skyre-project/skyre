@@ -2,6 +2,7 @@
 // sub_140e75880: converts HSI color (hue, saturation, intensity) to 8-bit RGB bytes
 #include <math.h>
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e75880_outRGB: a record only this function uses, as far as it is known; src: SHAPE (class not known)

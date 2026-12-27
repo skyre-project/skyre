@@ -5,6 +5,7 @@
 #include "types/GASEnvironment.h"
 #include <stdint.h>
 #include <string.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_GASEnvironment_StringContext_pContext: the fields this code uses; src: SHAPE (1 accesses, class not known)

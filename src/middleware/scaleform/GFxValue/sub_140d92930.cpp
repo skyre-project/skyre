@@ -12,6 +12,7 @@
 #include <string.h>
 #include "types/Struct_140d9e690.h"
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d92930_x80_b: the fields this code uses; src: SHAPE (1 accesses, class not known)

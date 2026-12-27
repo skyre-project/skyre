@@ -3,6 +3,7 @@
 // movie from the highest one down. The place of the mouse on the screen (from -1 to 1) is kept for characters in 3D space.
 #include "gfx_bounds.h"
 #include "gfx_local.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 struct Point {

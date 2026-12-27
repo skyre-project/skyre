@@ -12,6 +12,7 @@
 #include "types/Struct_140e279d0.h"
 #include "types/Struct_140e05a40.h"
 #include "types/GFxStream.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e29810_unk38: the part of an object this function uses; src: SHAPE (a view, class not known)

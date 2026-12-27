@@ -5,6 +5,7 @@
 // then walked backwards (prev) and forwards (next) from start until both reach end, emitting triangles into the
 // paged array at +0x2d8 (degenerate ones skipped). Vertices are paged at +0x1f8 (1024 x {float x, y}).
 
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 namespace {
 // Struct_AddTriangle_pages_el_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_AddTriangle_pages_el_2 {

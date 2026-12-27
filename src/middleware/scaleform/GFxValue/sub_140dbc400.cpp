@@ -3,6 +3,7 @@
 // sub_140dbc400: evaluates up to 7 numeric fields into a double result stored in the record at a1+8 (tag 3).
 #include "types/GASFnCall.h"
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140dbc400_p: the part of an object this function uses; src: SHAPE (a view, class not known)

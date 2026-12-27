@@ -6,6 +6,7 @@
 // with the entry of type 0 found in the 16-byte array at +0x40.
 #include "types/GFxMovieRoot.h"
 #include <xmmintrin.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d53280_movieLevels_el: the fields this code uses; src: SHAPE (2 accesses, class not known)

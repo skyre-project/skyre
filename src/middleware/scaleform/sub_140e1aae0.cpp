@@ -2,6 +2,7 @@
 // sub_140e1aae0: looks up a 0xC-byte entry by index in a list held by the object. An out-of-range index, or an entry whose
 // 16-bit value at +8 is zero, goes to the object's virtual slot 8 instead. The index 0xFFFFFFFF returns without a lookup.
 #include "types/GFxFontData.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e1aae0_entries_el: the fields this code uses; src: SHAPE (1 accesses, class not known)

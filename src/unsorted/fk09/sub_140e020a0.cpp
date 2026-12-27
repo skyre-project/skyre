@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
 extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530

@@ -2189,18 +2189,11 @@ extern "C" void sub_14121b3f0(char* a, char* b) {
     ((void(*)(char*, float))*(void**)(t2 + 0x8))(b, t1); return;
 }
 extern "C" unsigned char sub_14121d040(char* a) {
-    float t1 = *(float*)(a + 0x94);
-    float t2 = *(float*)(a + 0x3c);
-    if (t1 >= t2) {
+    if (*(float*)(a + 0x3c) <= *(float*)(a + 0x94))
         return 0;
-    }
-    float t3 = *(float*)(DAT_1420d4470);
-    float t4 = *(float*)(a + 0x48);
-    float t5 = *(float*)(a + 0x40);
-    if ((t3 * t4) >= t5) {
+    if (*(float*)(DAT_1420d4470) * *(float*)(a + 0x48) >= *(float*)(a + 0x40))
         return 0;
-    }
-    return 0x1u;
+    return 1;
 }
 #pragma optimize("t", on)
 extern "C" void sub_14121e4e0(char* a) {

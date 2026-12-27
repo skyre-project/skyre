@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e82a50: Scaleform stroker join; appends the offset vertices for one corner (miter-like or round) to the output path.
 
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 namespace {
 // Struct_PushPt_a0: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_PushPt_a0 {

@@ -11,6 +11,7 @@
 //   Returns 3 when queued/handled, 1 for type 8, 0 otherwise.
 #include "types/GFxMovieRoot.h"
 #include "array_element.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_padOf_a1_h: the fields this code uses; src: SHAPE (1 accesses, class not known)

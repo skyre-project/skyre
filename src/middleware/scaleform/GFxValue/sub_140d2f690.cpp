@@ -2,6 +2,7 @@
 // Resize (power-of-two grow via MM alloc, migrate live slots) or clear/free a refcounted slot table.
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d2f690_b: the fields this code uses; src: SHAPE (7 accesses, class not known)

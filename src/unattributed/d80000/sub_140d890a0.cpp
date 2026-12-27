@@ -8,6 +8,7 @@
 #include "types/GFxASCharacter.h"
 #include "types/GVClass_141a300e0.h"
 #include "skd_ints.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d890a0_markDirty_root: the fields this code uses; src: SHAPE (1 accesses, class not known)

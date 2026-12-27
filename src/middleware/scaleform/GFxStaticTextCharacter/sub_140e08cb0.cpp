@@ -2,6 +2,7 @@
 // sub_140e08cb0: tells whether a point in local coordinates lies inside the text definition's bounding rectangle
 // (edges included).
 #include <cstddef>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // the part of the static text definition this function uses; src: SHAPE (unk<offset>)

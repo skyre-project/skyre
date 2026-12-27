@@ -1,6 +1,7 @@
 // name: GFxFontData::GetGlyphBounds  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.765; declared GRect<float> & GFxFontData::GetGlyphBounds(unsigned int,GRect<float> *)const)
 // Computes a float rect (min/max x/y) for index a2 from a1's tables; a2==-1 uses virtual getters.
 #include "types/GFxFontData.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e1a2d0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)

@@ -6,6 +6,7 @@
 #include "gfx_local.h"
 #include "gfx_text.h"
 #include "gfx_value_set.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 enum ScaleMode { kNoScale,

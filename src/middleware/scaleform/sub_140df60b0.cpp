@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "gfx_unicode.h"
 #include "types/GFxTranslator.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 enum WordWrapType : unsigned {  // GFxTranslator::WWT_*

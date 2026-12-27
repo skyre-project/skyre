@@ -3,6 +3,7 @@
 // left for the drawing of that texture. The function owns the list that it gets.
 #include "gfx_filter.h"
 #include "gfx_object.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" void GArray_GFxFilterDesc_assign_30970(gfx::ArrayData* self, const gfx::ArrayData* other);  // 140d30970: operator= of a list of filters
 extern "C" void* GArray_GFxFilterDesc_ctor(gfx::ArrayData* self, const gfx::ArrayData* other);  // 140d301c0: and its copy constructor

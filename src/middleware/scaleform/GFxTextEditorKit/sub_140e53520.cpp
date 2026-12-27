@@ -4,6 +4,7 @@
 #include "types/Struct_140e4b740.h"
 #include "types/BSTask.h"
 #include <intrin.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e53520_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

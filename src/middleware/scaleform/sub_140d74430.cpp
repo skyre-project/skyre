@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <math.h>
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void HashSetBase_CheckResize(void* table_ptr, void* heap);  // 140d70fd0

@@ -6,6 +6,7 @@
 #include "gfx_keyboard.h"
 #include <float.h>
 #include <math.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 constexpr unsigned short kKeyTab = 9;

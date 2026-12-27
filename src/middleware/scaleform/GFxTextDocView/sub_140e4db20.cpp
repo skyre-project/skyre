@@ -2,6 +2,7 @@
 // sub_140e4db20 -- recompute (and cache at +0x174, keyed by the revision at +0x1c0/+0x178) the index of the
 // first visible row: walk back from the last row while the row's top is above (bottom - viewport + scroll).
 #include "types/GFxTextDocView.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e4db20_unk180: the fields this code uses; src: SHAPE (1 accesses, class not known)

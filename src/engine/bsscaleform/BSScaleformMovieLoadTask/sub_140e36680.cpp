@@ -1,4 +1,5 @@
 #include "skd_ints.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 // name: ApplyRecordDepthToObjects  // src: GUESS (confidence: low) (scans records for tag 3, computes a float, then ORs flag 4 and stores a short stamp into each object)
 // sub_140e36680: scan a 24-byte record array for tag 3, query sub_140e36e10 (BSScaleform::ParseFloat) for a float, and flag/stamp each object in a2 when it is nonzero.
 

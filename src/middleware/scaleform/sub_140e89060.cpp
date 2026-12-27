@@ -4,6 +4,7 @@
 // from it.
 #include <math.h>
 #include "gfx_stroker_aa.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 using gfx::StrokePoint;
 

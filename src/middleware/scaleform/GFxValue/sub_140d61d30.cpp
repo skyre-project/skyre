@@ -1,6 +1,7 @@
 // name: GFxSprite::GetRectBounds  // src: SCALEFORM_SDK (slot of a matched vtable 0.595, 1 matched callees agree; declared GRect<float> GFxSprite::GetRectBounds(GMatrix2D const &)const)
 // The rectangle around everything that is on the stage of the sprite, as it is seen when the sprite is drawn with a matrix.
 #include "gfx_bounds.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 struct Sprite {  // GFxSprite

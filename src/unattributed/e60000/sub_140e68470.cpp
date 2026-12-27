@@ -3,6 +3,7 @@
 // scale 1.0 when the largest |component| is below 0.01
 #include <intrin.h>
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e68470_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

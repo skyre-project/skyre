@@ -360,13 +360,8 @@ bool BGSSoundOutput::DoGetAudibility_14032b860(float distance /* src: GUESS (med
     // `this` is the BSISoundOutputModel sub-object at +0x20 (retail: BGSSoundOutput's vtable for BSISoundOutputModel, slot 0x5); the object is `outer`
     BGSSoundOutput* outer = reinterpret_cast<BGSSoundOutput*>(reinterpret_cast<char*>(this) - 0x20);
     BGSSoundOutput__DynamicAttenuationCharacteristics* obj = outer->attenuation;  // src: GUESS (medium) -- +0x10 is not a pointer in the header; kept as raw access
-    if (obj) {
-        float audibility = (*(float (**)(void*))(*(char**)obj + 8))(obj);  // src: GUESS (medium) -- vfunc at +0x8 of obj's vtable
-        return audibility > distance;
-    }
-    unsigned fltMaxBits = 0x7F7FFFFF;  // src: GUESS (high) -- FLT_MAX bit pattern
-    float fltMax = *(float*)&fltMaxBits;  // src: GUESS (high)
-    return fltMax > distance;
+    float audibility = obj ? (*(float (**)(void*))(*(char**)obj + 8))(obj) : 3.402823466e+38f;  // src: GUESS (medium) -- vfunc at +0x8 of obj's vtable, else FLT_MAX
+    return audibility > distance;
 }
 
 // sub_14032b8d0  name: BGSSoundOutput::DoGetSupportsMonitor  // src: COMMONLIB (vtable slot 0x9: [[nodiscard]] bool DoGetSupportsMonitor(std::uint32_t a_arg1) const override)

@@ -1,6 +1,7 @@
 // name: GMatrix2D::EncloseTransform  // src: GUESS (confidence: high) (the rectangle around the four corners after the transform)
 // Transforms a rectangle; the result is the upright rectangle around it.
 #include "gfx_text.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 struct Matrix {  // GMatrix2D: x' = xx * x + xy * y + x0, y' = yx * x + yy * y + y0

@@ -5,6 +5,7 @@
 // a6/a7/a8 = extra args. Returns the number of values pushed, or -1 when the target value's vfunc 0x80 test fails.
 #include "types/GASEnvironment.h"
 #include "types/GRefCountBaseGC_323.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140dc1230_movieRoot_h: the fields this code uses; src: SHAPE (1 accesses, class not known)

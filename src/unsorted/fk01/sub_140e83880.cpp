@@ -2,6 +2,7 @@
 // sub_140e83880: generates stroke contours (closed or open with caps) into a path builder
 #include "types/GCompoundShape.h"
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 struct GCompoundShape;
 
 extern "C" long long GCompoundShape_BeginPath_628b0(void* self, int a2, int a3, int a4);  // 140e628b0

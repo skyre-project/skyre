@@ -5,6 +5,7 @@
 // other id to sub_140d388f0 (ids 2, 3, 0xa and 0x6d-0x6f first notify vslot 0x2c0).
 #include "types/GFxEditTextCharacter.h"
 #include <string.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d9cd90_displayObj: the part of an object this function uses; src: SHAPE (a view, class not known)

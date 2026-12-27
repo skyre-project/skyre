@@ -2,6 +2,7 @@
 // sub_140e827a0: tessellates an arc and appends 2D points to a paged vertex container
 #include <math.h>
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_PushPoint_counterObj: the fields this code uses; src: SHAPE (1 accesses, class not known)

@@ -2,6 +2,7 @@
 // True if the point is in the visible rectangle of the text field.
 #include "types/GFxEditTextCharacter.h"
 #include "gfx_text.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 constexpr unsigned kHitTestDisabled = 0x800;

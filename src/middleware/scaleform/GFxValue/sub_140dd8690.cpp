@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dd8690: dispatch on a2 (0x24/0x45), build bounds from a1+0x118 and release a temp object
 #include "types/GFxButtonCharacter.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140dd8690_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)

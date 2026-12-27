@@ -3,6 +3,7 @@
 // (sub_140d346e0) misses, serves _currentframe/_totalframes-style numbers (ids 4, 5, 0xc), boolean flags
 // (0x1c, 0x21, 0x22, 0x45), the scale9/rect Rectangle object (0x24, floats / 20.0 twips) and a stored Value (0x25).
 #include "types/GFxSprite.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d62090_self: the fields this code uses; src: SHAPE (1 accesses, class not known)

@@ -34,12 +34,13 @@ The toolset: `cl` 19.16 on PATH, or vcvars64.bat found through vswhere (or SKYRE
 import argparse, collections, concurrent.futures as cf, csv, glob, gzip, hashlib, json, os, re, shutil, struct, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FLAGS = ["/c", "/nologo", "/FC", "/O2", "/GS-", "/Gy", "/Gw", "/MD", "/EHsc", "/std:c++14", "/bigobj"]
+FLAGS = ["/c", "/nologo", "/FC", "/O2", "/fp:fast", "/GS-", "/Gy", "/Gw", "/MD", "/EHsc", "/std:c++14", "/bigobj"]
 SRC_EXT = (".cpp",)
 HDR_EXT = (".h", ".hpp", ".inc")
 INCLUDE_RE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*["<]([^">]+)[">]', re.M)
 ALT_RE = re.compile(r"/alternatename:(sub_[0-9a-f]+)=(\S+)", re.I)
 CALL_RE = re.compile(rb'"/alternatename:(\w+(?:@@\d+)?)=(sub_14[0-9a-f]{7}(?:@@\d+)?)"')      # src/names/function_names.cpp
+FLAGS_RE = re.compile(r"^FLAGS = \[(.*?)\]", re.M | re.S)
 ANON_RE = re.compile(r"(?<=\?A0x)[0-9a-f]{8}|(?<=<lambda_)[0-9a-f]{32}")   # the compiler makes these from the path or the text of the source
 
 
@@ -140,6 +141,12 @@ def head_read(rel):
 
 
 # ------------------------------------------------------------------------------------------------ scope
+
+def flags_of(text):
+    """the compiler settings in a version of this file; the current ones if it has none"""
+    m = FLAGS_RE.search((text or b"").decode("utf-8", "replace"))
+    return re.findall(r'"([^"]+)"', m[1]) if m else FLAGS
+
 
 def units_to_build(changed):
     """changed .cpp files + every .cpp that reaches a changed header through #include (both trees' include graph
@@ -543,7 +550,13 @@ def main():
         nfn, nunits, diff, code = combine([f for p in a.combine for f in (glob.glob(p) or [p])])
         return verdict(sorted(k for k in diff if not k.startswith("other ")), sorted(k for k in diff if k.startswith("other ")), nfn, nunits, original, code)
     changed = base.changed()
-    units = units_to_build(changed)
+    base_flags = flags_of(base.read("tools/check.py"))
+    if base_flags != FLAGS:                      # other compiler settings: every unit can change
+        print("compiler settings differ from the base: every unit is built")
+        units = sorted(os.path.relpath(os.path.join(dp, f), ROOT).replace("\\", "/")
+                       for dp, _, fns in os.walk(os.path.join(ROOT, "src")) for f in fns if f.endswith(SRC_EXT))
+    else:
+        units = units_to_build(changed)
     # units that exist only on the base side (deleted / moved away) are built too
     units = sorted(set(units) | {p for p in changed if p.endswith(SRC_EXT) and p.startswith("src/")})
     print("changed files: %d; units to build: %d" % (len(changed), len(units)))
@@ -570,6 +583,12 @@ def main():
     try:
         # one tree at one path: include/ + the units, head versions first, then base versions
         shutil.copytree(os.path.join(ROOT, "include"), os.path.join(scratch, "include"))
+        for dp, _, fns in os.walk(os.path.join(ROOT, "src")):           # the few headers that lie beside their unit
+            for f in fns:
+                if f.endswith(HDR_EXT):
+                    dst = os.path.join(scratch, os.path.relpath(os.path.join(dp, f), ROOT))
+                    os.makedirs(os.path.dirname(dst), exist_ok=True)
+                    shutil.copyfile(os.path.join(dp, f), dst)
         results, code, built, aliases = {}, {}, {}, {}
         for side, read in (("head", head_read), ("base", base.read)):
             for rel in changed:
@@ -596,7 +615,7 @@ def main():
                 if not os.path.exists(src):
                     return rel, None, ""
                 obj = os.path.join(objdir, rel.replace("/", "__") + ".obj")
-                r = subprocess.run([cl] + FLAGS + ["/I" + os.path.join(scratch, "include"), "/Fo" + obj, src],
+                r = subprocess.run([cl] + (FLAGS if side == "head" else base_flags) + ["/I" + os.path.join(scratch, "include"), "/Fo" + obj, src],
                                    env=env, capture_output=True, text=True, cwd=scratch)
                 return rel, (obj if r.returncode == 0 and os.path.exists(obj) else False), r.stdout + r.stderr
 

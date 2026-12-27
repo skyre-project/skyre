@@ -4,6 +4,7 @@
 #include <math.h>
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 // Opaque_140debbe0_heap: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140debbe0_heap;

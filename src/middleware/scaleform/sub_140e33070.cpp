@@ -1,6 +1,7 @@
 // name: GFx_RecalculateRectToFit16Bit  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.613, 1 matched callees agree; declared void GFx_RecalculateRectToFit16Bit(GMatrix2D &,GRect<float> const &,GRect<float> *))
 // sub_140e33070: translates and scales a 2x3 matrix for a bounding box, clamping extents to 32767.0f
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" float* GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
 

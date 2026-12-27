@@ -1,5 +1,6 @@
 // name: ApplyPairResultToObjects  // src: GUESS (confidence: low) (Filed under an unrelated Scaleform class; it tests a float from a two-pointer helper, then sets flag)
 #include "skd_ints.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e36030_entries_el: the part of an object this function uses; src: SHAPE (a view, class not known)

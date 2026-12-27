@@ -4,6 +4,7 @@
 // Else it goes down both sides at once, keeps the corners not yet used on a stack and cuts triangles off it; when it can not
 // choose the next corner, or a triangle would turn the wrong way, it gives up (false) and the caller cuts the piece the usual way.
 #include "gfx_tessellator.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 

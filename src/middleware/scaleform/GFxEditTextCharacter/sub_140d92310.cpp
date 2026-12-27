@@ -9,6 +9,7 @@
 #include "types/GFxEditTextCharacter.h"
 #include "global_names.h"  // global names
 #include "types/GFxResourceBinding.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_GFxEditTextCharacter_unk110: the fields this code uses; src: SHAPE (11 accesses, class not known)

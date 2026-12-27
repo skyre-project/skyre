@@ -2,6 +2,7 @@
 // Sets how lines look from now on. If that is something new, a new path begins; a color without opacity means no line at all.
 #include "types/GFxMovieRoot.h"
 #include "gfx_drawing.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 constexpr unsigned kAlphaMask = 0xFF000000;

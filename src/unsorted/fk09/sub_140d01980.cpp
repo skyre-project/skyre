@@ -1,6 +1,7 @@
 // name: NiMatrix4::MakeOrthographic  // src: GUESS (confidence: medium) (writes 2/width, 2/height, 1/far-near, -near/far-near into a 4x4 matrix, zeroing the rest)
 // sub_140d01980: initializes a 4x4 orthographic projection matrix
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d01980_mat: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

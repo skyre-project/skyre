@@ -1,4 +1,5 @@
 #include "types/GCompoundShape.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 // name: GStroker::calcMiter  // src: GUESS (confidence: medium) (adds the corner point of a mitre join, or a bevel or arc when it is too long)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e83210: Scaleform stroker corner emitter; builds the offset corner points (intersection, bevel, miter or arc) into the output path.

@@ -1,5 +1,6 @@
 // name: ClosestPointOnRectangle  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.654; declared GPoint<float> ClosestPointOnRectangle(GRect<float> const &,GPoint<float> const &))
 // Clips a 2D segment (point endpoint vs. box) against an axis-aligned box; writes the clipped point to out, or a FLT_MAX pair if outside.
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 extern "C" float ComputeSegmentProjectionParam(float* segStart /* src: GUESS (low) */, float* segEnd /* src: GUESS (low) */, float* clipPoint /* src: GUESS (low) */);  // 140e07530
 
 extern "C" float* sub_140e08970(float* out /* src: GUESS (medium) */, float* box /* src: GUESS (medium) */, float* point /* src: GUESS (medium) */) {

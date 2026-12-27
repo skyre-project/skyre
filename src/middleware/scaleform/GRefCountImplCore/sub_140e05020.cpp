@@ -6,6 +6,7 @@
 #include "types/GFxResource.h"
 #include <string.h>
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e05020_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)

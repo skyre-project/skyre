@@ -1,6 +1,7 @@
 // name: GMatrix2D::SetInverse  // src: SCALEFORM_SDK (declared in GMatrix2D.h; the inverse, or the negated translation when the determinant is zero)
 // sub_140d03ac0: 2D affine matrix (2x3) inversion
 #include <stdint.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" void sub_140d03ac0(float* dst, const float* src) {
     float det = src[0] * src[4] - src[1] * src[3];

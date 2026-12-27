@@ -2,6 +2,7 @@
 // The script operator "/=": both sides become numbers. Dividing by zero gives infinity with the sign of the left side, or
 // "not a number" for 0 / 0.
 #include <stddef.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 struct GASEnvironment;
 

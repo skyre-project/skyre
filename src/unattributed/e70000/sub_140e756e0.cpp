@@ -1,6 +1,7 @@
 // name: RGBToHSV  // src: GUESS (confidence: medium) (converts RGB bytes to normalized floats, computes max/min chroma, hue sector divided by 6, writes H/)
 // RGB bytes -> HSV floats (H->a2, S->a3, V->a4); returns R byte or 0 on degenerate cases.
 #include <windows.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e756e0_rgb: a record only this function uses, as far as it is known; src: SHAPE (class not known)

@@ -204,6 +204,7 @@ char BSFrustumFOVController::InterpTargetIsCorrectType(void* pkTarget /* name sr
 }
 
 // sub_140f8d890  name: BSFrustumFOVController::GetTargetFloatValue  // src: FNV_XBOX_PDB (vtable slot 0x3d of BSFrustumFOVController, by order between named slots)
+#pragma float_control(precise, on, push)  // the original adds here, which /fp:fast turns into a multiplication
 void BSFrustumFOVController::GetTargetFloatValue(float* fValue /* name src: FO4_PDB */) {
     SKD_FN(140f8d890);
     // target's bytes at +0x154 are not in a shown header, so the field is read through a char*
@@ -211,6 +212,7 @@ void BSFrustumFOVController::GetTargetFloatValue(float* fValue /* name src: FO4_
     float atanResult = atanf_a9936(targetBytes->unk154);  // src: GUESS (medium)
     *fValue = atanResult + atanResult;
 }
+#pragma float_control(pop)
 
 // sub_140f8d970  name: BSFrustumFOVController::~BSFrustumFOVController  // src: FNV_XBOX_PDB (vtable slot 0x0 of BSFrustumFOVController, by order between named slots)
 BSFrustumFOVController* BSFrustumFOVController::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {

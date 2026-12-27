@@ -6,6 +6,7 @@
 // kept edges are found by insertion-sorting by bottom x and recorded as 12-byte {idA, idB, y} records (+0x170 paged
 // list), which are finally insertion-sorted by y. Returns bit0 = new edges were added, bit1 = an edge ran out of segments.
 #include <string.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_vpos_v_el: the fields this code uses; src: SHAPE (1 accesses, class not known)

@@ -1,6 +1,7 @@
 // name: BuildLookAtViewMatrix  // src: GUESS (confidence: medium) (normalizes eye-target vector, crosses with up hint, writes right/up/forward rows and dot-product tra)
 // sub_140d026a0 -- builds a 4x4 look-at view matrix (rows: right/up/forward axes + translation = -dot(axis, eye)) from eye=a2, target=a3, up=a4.
 
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 namespace {
 // Struct_140d026a0_matrix_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d026a0_matrix_2 {

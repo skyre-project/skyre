@@ -4,6 +4,7 @@
 // vertex (x,y) -> (-y,x) and the bounds, and sets the "rotated" flag at +8.
 #include "types/Struct_140e8db10.h"
 #include <string.h>
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140e91e80_v9_el: the fields this code uses; src: SHAPE (1 accesses, class not known)

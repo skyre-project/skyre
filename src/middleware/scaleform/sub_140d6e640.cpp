@@ -3,6 +3,7 @@
 // part just fills the view. With an angle of 0 there is no perspective.
 #include <math.h>
 #include "gfx_text.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 struct Vector3 {

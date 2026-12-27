@@ -1,4 +1,5 @@
 #include "types/Struct_140e8db10.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 // name: GTessellator::decomposePath  // src: GUESS (confidence: medium) (cuts a path into chains that only rise or fall and adds a record for each)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e90d90: Scaleform tessellator monotone-chain splitter. For one contour record (a2: {lo, hi, a5, a6} of vertex

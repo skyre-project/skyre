@@ -1,6 +1,7 @@
 // name: GMatrix3D::EncloseTransform_140d00cb0  // src: GUESS (confidence: medium) (the smallest rectangle around the four corners of another one after the transformation)
 // The rectangle around another one that is turned and moved in 3D space, with or without perspective.
 #include "gfx_text.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 struct Matrix3D {  // GMatrix3D

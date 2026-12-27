@@ -5,6 +5,7 @@
 #include "types/GFxMovieRoot.h"
 #include "types/Struct_140d8f0a0.h"
 #include "types/GFxEditTextCharacter.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 // Struct_140d8f0a0_v6: the part of an object this function uses; src: SHAPE (a view, class not known)

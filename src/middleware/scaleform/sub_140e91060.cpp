@@ -3,6 +3,7 @@
 // one step a time, it moves the first, the second or both to the next vertex of the loop, whichever gives the longest distance,
 // and keeps the pair with the longest distance seen so far.
 #include "gfx_paged_array.h"
+#pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
 
