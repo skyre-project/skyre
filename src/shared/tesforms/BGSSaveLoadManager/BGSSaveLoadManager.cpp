@@ -212,7 +212,7 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" BSThread* BSThread_ctor(void* p);  // 140ce3fa0
 extern "C" bool BSThread_Initialize(char* self, int stackSize);  // 140ce40a0
-extern "C" void BSThread_SetPriority(char* a);  // 140ce4260
+extern "C" void BSThread_SetPriority(char* a, int priority);  // 140ce4260
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" BSWin32SaveDataSystemUtility* BSWin32SaveDataSystemUtility_GetSingleton(void);  // 14159a8d0
 extern "C" char vtbl_14190ac28[];
@@ -794,7 +794,7 @@ BGSSaveLoadManager* BGSSaveLoadManager::Construct() {
     sub_1401b5440((EventSource*)&BSWin32SystemUtility_func()->sinks, &((Struct_140621be0_a0*)vtables)->unk10);
     sub_140967650(&((Struct_140621be0_a0*)vtables)->unk08);
     BSThread_Initialize(thread, 0x8000);
-    BSThread_SetPriority(thread);
+    BSThread_SetPriority(thread, -1);
     _InterlockedExchange((volatile long*)&this->unk34C, 0);
     LoadTexts(this);
     return this;

@@ -632,7 +632,7 @@ struct LockGuard_140ccff00 {
 }
 extern "C" char DAT_141a20498[];
 extern "C" void EmptyFunction_e4240();  // 140ce4240
-extern "C" void BSThread_SetPriority(char* owner /* src: GUESS (low) */);  // 140ce4260
+extern "C" void BSThread_SetPriority(char* owner /* src: GUESS (low) */, int priority);  // 140ce4260
 extern "C" void EmptyFunction_e4280();  // 140ce4280
 extern "C" void SetThreadName_aed40(unsigned int id, const char* name);  // 140eaed40
 struct BSAudioManager;
@@ -1975,7 +1975,7 @@ int BSAudioManager::StartAudioThread() {
             this->ownerThreadID = thread->threadID;
             EmptyFunction_e4240();
             EmptyFunction_e4280();
-            BSThread_SetPriority((char*)this->ownerThread);
+            BSThread_SetPriority((char*)this->ownerThread, 2);
             SetThreadName_aed40(this->ownerThread->threadID, str_LibAudioUpdate);
             thread = this->ownerThread;
         }
