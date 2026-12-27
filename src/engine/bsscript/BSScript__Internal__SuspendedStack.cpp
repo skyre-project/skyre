@@ -102,6 +102,6 @@ void BSScript__Internal__SuspendedStack::Destruct_1414c7a60() {
     Block1414c7a60* block = pair->block;
     if (block && _InterlockedExchangeAdd(&block->references, -1) == 1) {
         ((BSScript__Stack*)block)->Dtor();
-        delete block;
+        operator_delete_sized(block, sizeof(Block1414c7a60));
     }
 }

@@ -44,8 +44,8 @@ struct Struct_140429fd0_sinkCopy {
 static_assert(sizeof(Struct_140429fd0_sinkCopy) == 0x18, "Struct_140429fd0_sinkCopy layout");
 }
 
-extern "C" void sub_140429b70(void* slot, void* list, void* arg);  // 140429b70
-extern "C" void sub_14042e930(void* obj, void* node);  // 14042e930
+extern "C" void MergeSortLinkedListByKey_29ce0(void* slot, void* list, void* arg);  // 140429ce0
+extern "C" void BSResource_ReleaseEntry_2eb70(void* obj, void* node);  // 14042eb70
 
 namespace {
 // PopAll of one slot: takes the whole list under the slot's spin lock; false when the list was empty
@@ -86,12 +86,12 @@ extern "C" void sub_140429fd0(Struct_140429fd0_container* container /* src: GUES
             *tail = moreHead;
             tail = moreTail;
         }
-        sub_140429b70(slot, &list, arg);
+        MergeSortLinkedListByKey_29ce0(slot, &list, arg);
         Struct_140429fd0_node* node = list;
         while (node) {
             Struct_140429fd0_node* nextNode = node->pNext;
             node->pNext = nullptr;
-            sub_14042e930(sink->pObj, node);
+            BSResource_ReleaseEntry_2eb70(sink->pObj, node);
             BSResource__IEntryDB__NotifyLoadDone* pSub = sink->pSub;  // src: GUESS (low)
             if (pSub)
                 pSub->operator_();
